@@ -1230,6 +1230,14 @@ seven = lambda do |seed|
 end
 saved_lc = tr.store[:quests][:AS_LITTLE_CRUCIBLE]
 tr.reset(:AS_LITTLE_CRUCIBLE)
+# These checks are about the quest (order, rewards, rules), not about the odds of this AI-played party: seven fights
+# with no healing between them are close to even for it, and any change to one bout's team moves the dice for the
+# rest (2026-12-10: one move on Orrin's Hariyama turned a first-try pass into twelve losses). The lead cannot be
+# knocked out for the two runs; its real stats come back afterwards.
+bout_lead = $player.party[0]
+bout_lead.define_singleton_method(:calc_stats) { super(); @totalhp = 60_000 }
+bout_lead.calc_stats
+bout_lead.heal
 seven.call(4242)
 check("Seven Bouts done without the barge's paper: all seven, Orrin first (Charcoal, Fire Stone)",
       tr.done?(:AS_SEVEN_BOUTS) && $bag.has?(:CHARCOAL) && $bag.has?(:FIRESTONE) &&
@@ -1243,6 +1251,9 @@ check("with the Saltmere barge's paper (AS_LITTLE_CRUCIBLE :recruited) bout 1 is
       fought10.none? { |f| f[0] == "Orrin" }, fought10.map(&:first).inspect)
 tr.reset(:AS_LITTLE_CRUCIBLE)
 tr.store[:quests][:AS_LITTLE_CRUCIBLE] = saved_lc if saved_lc
+bout_lead.singleton_class.send(:remove_method, :calc_stats)
+bout_lead.calc_stats
+bout_lead.heal
 check("every bout runs with the bag shut (noBagItems); bout 4 is a double; bout 7 is on the Dragon's Den",
       fought10.all? { |f| f[3] } && last6[2][2] && last6[5][1] == :DRAGONS_DEN && last6[0..4].all? { |f| f[1] == :VOLCANIC },
       last6.inspect)

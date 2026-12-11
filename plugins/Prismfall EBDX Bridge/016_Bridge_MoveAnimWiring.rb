@@ -21,7 +21,8 @@
 #
 # Left on their type's generic animation on purpose (it already suits them): see docs/MOVE_ANIMATIONS.md, which
 # tools/audit_move_anims.py regenerates and which lists what every move plays.
-# Grassy Terrain is the one terrain without an animation of its own (it plays Ingrain); that is art, for Gemini.
+# Grassy Terrain has an animation of its own in the base, registered under the wrong name; ~Prismfall Base Fixes
+# 008 gives it its name back, and the Ingrain entry below only applies on a base where that file is missing.
 #===============================================================================
 module PrismfallEBDX
   # source animation => the moves that borrow it
@@ -116,7 +117,7 @@ module PrismfallEBDX
     :SEEDBOMB        => %i[GRAVAPPLE],
     :TRAILBLAZE      => %i[GRASSYGLIDE],
     :RAZORLEAF       => %i[LEAFAGE],
-    :PETALDANCE      => %i[FLOWERTRICK],
+    :PETALBLIZZARD   => %i[FLOWERTRICK],   # a thrown bouquet: petals at range (Petal Dance has the user charge in)
     :WOODHAMMER      => %i[IVYCUDGEL],
     :FRENZYPLANT     => %i[BLOOMDOOM],
     # ----- Electric

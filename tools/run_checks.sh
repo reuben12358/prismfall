@@ -9,6 +9,9 @@
 #                   No engine needed.
 #   headless suites tools/harness/run_*.rb in the engine test folder PRISM_RUN_DIR (Essentials scripts + plugins,
 #                   no window). Skipped, and reported as skipped, when the folder is not there.
+#                   The folder must be a copy of the PLAYABLE base project (option A of docs/SETUP.md, Generation 9
+#                   Pack 3.3.8; tools/harness/make_run_copy.py builds it). The report names the base the suites ran
+#                   on, and a run on anything else is marked as such.
 #   --sync          also runs tools/check_build_sync.sh (layers vs specs vs built maps; six more minutes, and it
 #                   needs mapgen/specs and maps_out clean).
 #
@@ -27,7 +30,8 @@ for a in "$@"; do
   case $a in --static) STATIC=1;; --sync) SYNC=1;; --no-report) WRITE=0;; *) echo "unknown option $a"; exit 2;; esac
 done
 PY=/usr/bin/python3; [ -x "$PY" ] || PY=python3
-RUN_DIR=${PRISM_RUN_DIR:-/home/claude/run_trh}
+RUN_DIR=${PRISM_RUN_DIR:-/home/claude/run_trhA}
+BASE_LINE=""
 LOGS=${TMPDIR:-/tmp}/prismfall_checks
 rm -rf "$LOGS"; mkdir -p "$LOGS/out"
 ROWS=$LOGS/rows.tsv; : > "$ROWS"
@@ -69,7 +73,9 @@ for f in plugins/*/*.rb mapgen/ruby/*.rb tools/harness/*.rb; do
 done
 record ruby_syntax "$([ $bad = 0 ] && echo PASS || echo FAIL)" "$n Ruby files, $bad with a syntax error"
 NONZERO='(^|[^0-9])[1-9][0-9]* (error|errors|error\(s\)|failed|missing)'
+check base_sync_current      120 "not current" "$PY" -I tools/gen_base_sync.py --check
 check validate_trainers      120 "$NONZERO" "$PY" -I tools/validate_trainers.py
+check validate_fields        120 "$NONZERO" ruby tools/validate_fields.rb
 check validate_encounters    120 "$NONZERO" "$PY" -I tools/validate_encounters.py
 check validate_map_trainers  120 "$NONZERO" "$PY" -I tools/validate_map_trainers.py
 check validate_badge_tiers   120 "$NONZERO" "$PY" -I tools/validate_badge_tiers.py
@@ -84,7 +90,7 @@ record script_lines_in_game INFO "$(timeout 240 "$PY" -I tools/script_sync.py 2>
 
 if [ $STATIC = 0 ]; then
   echo "== headless suites ($RUN_DIR)"
-  SUITES="all mega kestrel_k5 ruin_route finale_bosses prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis field_trainers glass_dunes war_legends weather_cells story_hooks trials trainers"
+  SUITES="base_sync all mega kestrel_k5 ruin_route finale_bosses prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis field_trainers glass_dunes war_legends weather_cells story_hooks trials trainers"
   if [ ! -d "$RUN_DIR/Data/Scripts" ] && [ ! -f "$RUN_DIR/Data/Scripts.rxdata" ]; then
     for s in $SUITES; do record "run_$s" SKIP "no engine test folder at $RUN_DIR (set PRISM_RUN_DIR)"; done
   else
@@ -106,6 +112,8 @@ if [ $STATIC = 0 ]; then
       check "run_$s" 2400 '([1-9][0-9]* failed|[1-9][0-9]* errors?\b|errors: [1-9])' ruby "tools/harness/run_$s.rb"
     done
     unset PRISM_OUT PRISM_COMPILE
+    BASE_LINE=$(grep -h -m1 '^\[harness\] base project:' "$LOGS/run_base_sync.log" 2>/dev/null | sed 's/^\[harness\] base project: //; s/ in .*//')
+    case "$BASE_LINE" in "option A"*) ;; *) BASE_LINE="${BASE_LINE:-unknown} - NOT the playable base, the numbers below are not the game's";; esac
     # "75/79 checks passed" style summaries: fail when the two numbers differ
     awk -F'\t' '{ if (match($3, /[0-9]+\/[0-9]+ checks passed/)) { split(substr($3, RSTART, RLENGTH), a, /[\/ ]/); if (a[1] != a[2] && $2 == "PASS") print $1 } }' "$ROWS" > "$LOGS/short.txt"
     while read -r name; do
@@ -135,6 +143,7 @@ if [ $WRITE = 1 ]; then
     if [ $nfail = 0 ]; then echo "**Result: all $nrun checks pass$([ $nskip != 0 ] && echo " ($nskip skipped)").**"
     else echo "**Result: $nfail of $nrun checks FAIL$([ $nskip != 0 ] && echo " ($nskip skipped)").**"; fi
     echo
+    [ -n "$BASE_LINE" ] && { echo "Headless suites ran on: **$BASE_LINE** (\`$RUN_DIR\`)."; echo; }
     echo "| Check | Result | Last line it printed |"
     echo "| :--- | :-: | :--- |"
     awk -F'\t' '{ r = $2; if (r == "FAIL") r = "**FAIL**"; printf "| `%s` | %s | %s |\n", $1, r, $3 }' "$ROWS"

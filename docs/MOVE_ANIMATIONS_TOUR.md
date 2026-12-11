@@ -35,5 +35,26 @@ Sword's slash; Tar Shot fires a stream of black globs; Life Dew is a blue healin
 the target; Pain Split and Spirit Break read as intended; Grassy Terrain grows Ingrain's roots at the user's feet
 under a green wash, the weakest fit of the twelve. The other 149 are listed in `MOVE_ANIMATIONS.md` to read through.
 
+**Fit review, later on 2026-12-10.** All 161 borrowed animations were compared with the move that borrows them: who
+the move is aimed at (user, own side, a foe, the field), contact or not, damaging or status, type. 48 pairs differ in
+one of the first three and each was read: 41 are right as they are (a self-targeted move's animation acts on "the
+target", which is the user; Z-moves filed as non-contact that are plainly tackles; Tar Shot on Octazooka's ink;
+Black Hole Eclipse on Dark Void). What changed:
+
+- **Grassy Terrain** turned out to have an animation of its own in the base. `Move Animations/GRASSYTERRAIN.rb`
+  registers it as `:MISTYTERRAIN` (both base projects), so nothing ever played it. Fixed as the file loads
+  (`plugins/~Prismfall Base Fixes/008_EBDX_AnimationNames.rb`); Ingrain is no longer borrowed.
+- **Frenzy Plant** has a full animation of its own that `VINEWHIP.rb`, loading after it, replaced with a recoloured
+  Vine Whip under the same name. Same fix. Bloom Doom borrows Frenzy Plant, so it gained too.
+- **Flower Trick** borrows Petal Blizzard (petals at range) now; Petal Dance has the user charge in.
+
+The same pass checked every animation file's name against what it registers and listed every animation defined in
+two files. The rest are harmless (a later file redefines an alias with the move's real animation).
+
+All three, and their neighbours (Misty Terrain, Vine Whip, Power Whip, Wish, Rock Polish), were played from both
+sides in the engine afterwards with frames kept: 18 animations, 0 flags. Grassy Terrain is a green glow over the
+field, Misty Terrain still pink, Frenzy Plant runs on its own green backdrop, Flower Trick streams petals from the
+user to the target. Now: 651 own, 160 borrowed, 43 generic.
+
 Run it again: `ANIM_DIR=player,foe ANIM_FOE=wired RUN=<run copy> DISPLAY_NUM=<n> bash tools/harness/visual/intro/run_intro.sh --capture tools/harness/visual/animtour/010_AnimTour.rb --plan animtour`
 (about an hour; `ANIM_ONLY=wired` plays only the 204 moves without their own animation).

@@ -29,22 +29,22 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   But nothing happened!
   Camerupt used Earth Power!
   Magma erupted from below!
-    HP Chansey (foe): 388 -> 254 / 388
+    HP Chansey (foe): 388 -> 242 / 388
   (end of round)
   The volcano erupted!
-    HP Chansey (foe): 254 -> 205 / 388
+    HP Chansey (foe): 242 -> 193 / 388
   Lava rained down around the wild Chansey!
   Camerupt rode the eruption!
     (anim: StatUp)
   Camerupt's Special Attack rose!
 
 --- Turn 2 ---
-  [Camerupt 172/172 | Chansey 205/388]
+  [Camerupt 172/172 | Chansey 193/388]
   The wild Chansey used Splash!
   But nothing happened!
-  Camerupt used Rock Slide!
-  The rocks came out superheated!
-    HP Chansey (foe): 205 -> 0 / 388
+  Camerupt used Flamethrower!
+  Camerupt drew fire up from the magma!
+    HP Chansey (foe): 193 -> 0 / 388
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Camerupt got 4741 Exp. Points!
@@ -63,8 +63,8 @@ AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)
   You are challenged by Matriarch Anja!
   Matriarch Anja sent out Ninetales!
     >> sent out (foe): Ninetales Lv.62 @LIGHTCLAY [SNOWWARNING]
-  Go! Togekiss!
-    >> sent out (player): Togekiss Lv.80 @LEFTOVERS [HUSTLE]
+  Go! Metagross!
+    >> sent out (player): Metagross Lv.80 @LEFTOVERS [CLEARBODY]
 ## FIELD CHANGE: NONE -> FROZEN_LAKE
   The battle is taking place on a frozen lake!
     [ability: Ninetales (foe)'s Snow Warning]
@@ -72,189 +72,243 @@ AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)
   It started to snow!
 
 --- Turn 1 ---
-  [Togekiss 250/250 | Ninetales 182/182]
+  [Metagross 60000/60000 | Ninetales 182/182]
   The opposing Ninetales used Aurora Veil!
   Aurora Veil made the opposing team stronger against physical and special moves!
-  Togekiss used Flamethrower!
+  Metagross used Meteor Mash!
     HP Ninetales (foe): 182 -> 0 / 182
   A critical hit!
+  It's extremely effective!
+  The opposing Ninetales fainted!
+    xx fainted: Ninetales (foe)
+  Metagross got 1601 Exp. Points!
+  (end of round)
+    (anim: Hail)
+  Matriarch Anja is about to send out Cetitan. Will you switch your Pokémon?  [auto: No]
+  Matriarch Anja sent out Cetitan!
+    >> sent out (foe): Cetitan Lv.64 @CHOPLEBERRY [SLUSHRUSH]
+
+--- Turn 2 ---
+  [Metagross 242/242 | Cetitan 312/312]
+  The opposing Cetitan used High Horsepower!
+    HP Metagross (player): 242 -> 152 / 242
   It's super effective!
   The lake ice groaned and cracked! (2 more)
   Anja: Hear that? That's the lake learning you.
-  The opposing Ninetales fainted!
-    xx fainted: Ninetales (foe)
-  Togekiss got 1601 Exp. Points!
-  (end of round)
-    (anim: Hail)
-  Matriarch Anja is about to send out Cloyster. Will you switch your Pokémon?  [auto: No]
-  Matriarch Anja sent out Cloyster!
-    >> sent out (foe): Cloyster Lv.62 @WHITEHERB [SKILLLINK]
-
---- Turn 2 ---
-  [Togekiss 250/250 | Cloyster 153/153]
-  Togekiss used Flamethrower!
-    HP Cloyster (foe): 153 -> 79 / 153
-  The lake ice groaned and cracked! (1 more)
-  The opposing Cloyster used Shell Smash!
-    (anim: StatDown)
-  The opposing Cloyster's Defense fell!
-  The opposing Cloyster's Special Defense fell!
+  Metagross used Meteor Mash!
+    HP Cetitan (foe): 312 -> 200 / 312
+  It's super effective!
     (anim: StatUp)
-  The opposing Cloyster's Attack rose sharply!
-  The opposing Cloyster's Special Attack rose sharply!
-  The opposing Cloyster's Speed rose sharply!
-    (anim: UseItem)
-  The opposing Cloyster returned its status to normal using its White Herb!
+  Metagross's Attack rose!
   (end of round)
     (anim: Hail)
+    (anim: UseItem)
+    HP Metagross (player): 152 -> 167 / 242
+  Metagross restored a little HP using its Leftovers!
 
 --- Turn 3 ---
-  [Togekiss 250/250 | Cloyster 79/153]
-  The opposing Cloyster used Icicle Spear!
-  The frozen lake lent its cold to Icicle Spear!
-    HP Togekiss (player): 250 -> 141 / 250
-    HP Togekiss (player): 141 -> 34 / 250
-    HP Togekiss (player): 34 -> 0 / 250
-  A critical hit!
-  Togekiss fainted!
-    xx fainted: Togekiss (player)
+  [Metagross 167/242 | Cetitan 200/312]
+  Metagross used Bullet Punch!
+    HP Cetitan (foe): 200 -> 125 / 312
   It's super effective!
-  Hit 3 times!
-  The cold sealed the cracks in the ice!
+  Metagross slid across the ice!
+    (anim: StatUp)
+  Metagross's Speed rose!
+  The opposing Cetitan used High Horsepower!
+    HP Metagross (player): 167 -> 78 / 242
+  It's super effective!
+  The lake ice groaned and cracked! (1 more)
   (end of round)
     (anim: Hail)
-  Go for it, Garchomp!
-    >> sent out (player): Garchomp Lv.80 @LIFEORB [SANDVEIL]
+    (anim: UseItem)
+    HP Metagross (player): 78 -> 93 / 242
+  Metagross restored a little HP using its Leftovers!
 
 --- Turn 4 ---
-  [Garchomp 287/287 | Cloyster 79/153]
-  The opposing Cloyster used Icicle Spear!
-  The frozen lake lent its cold to Icicle Spear!
-    HP Garchomp (player): 287 -> 31 / 287
-    HP Garchomp (player): 31 -> 0 / 287
-  Garchomp fainted!
-    xx fainted: Garchomp (player)
+  [Metagross 93/242 | Cetitan 125/312]
+  The opposing Cetitan used High Horsepower!
+    HP Metagross (player): 93 -> 0 / 242
   It's super effective!
-  Hit 2 times!
-  The cold sealed the cracks in the ice!
+## FIELD CHANGE: FROZEN_LAKE -> WATER_SURFACE
+  The ice gave way! The battle plunged into the freezing lake!
+  Metagross fainted!
+    xx fainted: Metagross (player)
   (end of round)
     (anim: Hail)
+  Just a little more! Hang in there, Togekiss!
+    >> sent out (player): Togekiss Lv.80 @LEFTOVERS [HUSTLE]
+
+--- Turn 5 ---
+  [Togekiss 250/250 | Cetitan 125/312]
+  The opposing Cetitan used Liquidation!
+  The opposing Cetitan rode the waves into the attack!
+    HP Togekiss (player): 250 -> 173 / 250
+  Togekiss used Flamethrower!
+  The flames hissed into steam on the waves...
+    HP Cetitan (foe): 125 -> 51 / 312
+  It's super effective!
+  (end of round)
+    (anim: Hail)
+    (anim: UseItem)
+    HP Togekiss (player): 173 -> 188 / 250
+  Togekiss restored a little HP using its Leftovers!
+
+--- Turn 6 ---
+  [Togekiss 188/250 | Cetitan 51/312]
+  Matriarch Anja used a Full Restore.
+    HP Cetitan (foe): 51 -> 312 / 312
+  The opposing Cetitan's HP was restored.
+  Togekiss used Flamethrower!
+  The flames hissed into steam on the waves...
+    HP Cetitan (foe): 312 -> 235 / 312
+  It's super effective!
+  (end of round)
+    (anim: Hail)
+    (anim: UseItem)
+    HP Togekiss (player): 188 -> 203 / 250
+  Togekiss restored a little HP using its Leftovers!
+
+--- Turn 7 ---
+  [Togekiss 203/250 | Cetitan 235/312]
+  The opposing Cetitan used Liquidation!
+  The opposing Cetitan rode the waves into the attack!
+    HP Togekiss (player): 203 -> 122 / 250
+    (anim: StatDown)
+  Togekiss's Defense fell!
+  Togekiss used Flamethrower!
+  The flames hissed into steam on the waves...
+    HP Cetitan (foe): 235 -> 160 / 312
+  It's super effective!
+  (end of round)
+    (anim: Hail)
+    (anim: UseItem)
+    HP Togekiss (player): 122 -> 137 / 250
+  Togekiss restored a little HP using its Leftovers!
+
+--- Turn 8 ---
+  [Togekiss 137/250 | Cetitan 160/312]
+  The opposing Cetitan used Ice Spinner!
+    HP Togekiss (player): 137 -> 0 / 250
+  It's super effective!
+  Togekiss fainted!
+    xx fainted: Togekiss (player)
+  (end of round)
+  The snow stopped.
+  The opposing team's Aurora Veil wore off!
   Go for it, Slowbro!
     >> sent out (player): Slowbro Lv.80 @LEFTOVERS [OBLIVIOUS]
 
---- Turn 5 ---
-  [Slowbro 266/266 | Cloyster 79/153]
-  The opposing Cloyster used Razor Shell!
-    HP Slowbro (player): 266 -> 216 / 266
-  It's not very effective...
-  Slowbro used Scald!
-    HP Cloyster (foe): 79 -> 38 / 153
-  It's not very effective...
-    (anim: Burn)
-  The opposing Cloyster was burned!
-  (end of round)
-    (anim: Hail)
-    (anim: UseItem)
-    HP Slowbro (player): 216 -> 232 / 266
-  Slowbro restored a little HP using its Leftovers!
-    (anim: Burn)
-    HP Cloyster (foe): 38 -> 29 / 153
-  The opposing Cloyster was hurt by its burn!
-
---- Turn 6 ---
-  [Slowbro 232/266 | Cloyster 29/153 BURN]
-  Matriarch Anja used a Full Restore.
-    HP Cloyster (foe): 29 -> 153 / 153
-  The opposing Cloyster's HP was restored.
-  Slowbro used Scald!
-    HP Cloyster (foe): 153 -> 111 / 153
-  It's not very effective...
-  (end of round)
-    (anim: Hail)
-    (anim: UseItem)
-    HP Slowbro (player): 232 -> 248 / 266
-  Slowbro restored a little HP using its Leftovers!
-
---- Turn 7 ---
-  [Slowbro 248/266 | Cloyster 111/153]
-  The opposing Cloyster used Razor Shell!
-    HP Slowbro (player): 248 -> 195 / 266
+--- Turn 9 ---
+  [Slowbro 266/266 | Cetitan 160/312]
+  The opposing Cetitan used Liquidation!
+  The opposing Cetitan rode the waves into the attack!
+    HP Slowbro (player): 266 -> 235 / 266
   It's not very effective...
     (anim: StatDown)
   Slowbro's Defense fell!
-  Slowbro used Psychic!
-    HP Cloyster (foe): 111 -> 18 / 153
-  (end of round)
-    (anim: Hail)
-    (anim: UseItem)
-    HP Slowbro (player): 195 -> 211 / 266
-  Slowbro restored a little HP using its Leftovers!
-
---- Turn 8 ---
-  [Slowbro 211/266 | Cloyster 18/153]
-  Matriarch Anja used a Full Restore.
-    HP Cloyster (foe): 18 -> 153 / 153
-  The opposing Cloyster's HP was restored.
   Slowbro used Scald!
-    HP Cloyster (foe): 153 -> 115 / 153
-  It's not very effective...
-  (end of round)
-  The snow stopped.
-    (anim: UseItem)
-    HP Slowbro (player): 211 -> 227 / 266
-  Slowbro restored a little HP using its Leftovers!
-  The opposing team's Aurora Veil wore off!
-
---- Turn 9 ---
-  [Slowbro 227/266 | Cloyster 115/153]
-  The opposing Cloyster used Razor Shell!
-    HP Slowbro (player): 227 -> 150 / 266
-  It's not very effective...
-  Slowbro used Psychic!
-    HP Cloyster (foe): 115 -> 0 / 153
-  The opposing Cloyster fainted!
-    xx fainted: Cloyster (foe)
-  Slowbro got 1665 Exp. Points!
+  Slowbro rode the waves into the attack!
+    HP Cetitan (foe): 160 -> 0 / 312
+  The opposing Cetitan fainted!
+    xx fainted: Cetitan (foe)
+  Slowbro got 1771 Exp. Points!
   (end of round)
     (anim: UseItem)
-    HP Slowbro (player): 150 -> 166 / 266
+    HP Slowbro (player): 235 -> 251 / 266
   Slowbro restored a little HP using its Leftovers!
+  Matriarch Anja is about to send out Glalie. Will you switch your Pokémon?  [auto: No]
   Matriarch Anja sent out Glalie!
     >> sent out (foe): Glalie Lv.63 @GLALITITE [INNERFOCUS]
 
 --- Turn 10 ---
-  [Slowbro 166/266 | Glalie 193/193]
+  [Slowbro 251/266 | Glalie 193/193]
   The opposing Glalie's Glalitite is reacting to Matriarch Anja's Mega Ring!
     (anim: MegaEvolution)
     (anim: MegaEvolution2)
   The opposing Glalie has Mega Evolved into Mega Glalie!
   Anja: The old ones knew how to close a crack. So does he.
   The opposing Glalie used Crunch!
-    HP Slowbro (player): 166 -> 32 / 266
+    HP Slowbro (player): 251 -> 128 / 266
   It's super effective!
-  Slowbro used Psychic!
-    HP Glalie (foe): 193 -> 78 / 193
+  Slowbro used Scald!
+  Slowbro rode the waves into the attack!
+    HP Glalie (foe): 193 -> 34 / 193
   (end of round)
     (anim: UseItem)
-    HP Slowbro (player): 32 -> 48 / 266
+    HP Slowbro (player): 128 -> 144 / 266
   Slowbro restored a little HP using its Leftovers!
 
 --- Turn 11 ---
-  [Slowbro 48/266 | Glalie 78/193]
-  The opposing Glalie used Double-Edge!
-  The frozen lake lent its cold to Double-Edge!
-    HP Slowbro (player): 48 -> 0 / 266
-  It's not very effective...
+  [Slowbro 144/266 | Glalie 34/193]
+  Matriarch Anja used a Full Restore.
+    HP Glalie (foe): 34 -> 193 / 193
+  The opposing Glalie's HP was restored.
+  Slowbro used Scald!
+  Slowbro rode the waves into the attack!
+    HP Glalie (foe): 193 -> 26 / 193
+    (anim: Burn)
+  The opposing Glalie was burned!
+  (end of round)
+    (anim: UseItem)
+    HP Slowbro (player): 144 -> 160 / 266
+  Slowbro restored a little HP using its Leftovers!
+    (anim: Burn)
+    HP Glalie (foe): 26 -> 14 / 193
+  The opposing Glalie was hurt by its burn!
+  The cool water soothed the opposing Glalie's burn!
+  The opposing Glalie's burn was healed.
+
+--- Turn 12 ---
+  [Slowbro 160/266 | Glalie 14/193]
+  The opposing Glalie used Crunch!
+    HP Slowbro (player): 160 -> 52 / 266
+  It's super effective!
+  Slowbro used Scald!
+  Slowbro rode the waves into the attack!
+    HP Glalie (foe): 14 -> 0 / 193
+  The opposing Glalie fainted!
+    xx fainted: Glalie (foe)
+  Slowbro got 1905 Exp. Points!
+  (end of round)
+    (anim: UseItem)
+    HP Slowbro (player): 53 -> 69 / 267
+  Slowbro restored a little HP using its Leftovers!
+  Matriarch Anja is about to send out Cloyster. Will you switch your Pokémon?  [auto: No]
+  Matriarch Anja sent out Cloyster!
+    >> sent out (foe): Cloyster Lv.62 @WHITEHERB [SKILLLINK]
+
+--- Turn 13 ---
+  [Slowbro 69/267 | Cloyster 153/153]
+  The opposing Cloyster used Rock Blast!
+    HP Slowbro (player): 69 -> 53 / 267
+    HP Slowbro (player): 53 -> 34 / 267
+    HP Slowbro (player): 34 -> 17 / 267
+    HP Slowbro (player): 17 -> 1 / 267
+    HP Slowbro (player): 1 -> 0 / 267
   Slowbro fainted!
     xx fainted: Slowbro (player)
-    HP Glalie (foe): 78 -> 62 / 193
-  The opposing Glalie is damaged by recoil!
+  Hit 5 times!
+  (end of round)
+  You're in charge, Garchomp!
+    >> sent out (player): Garchomp Lv.80 @LIFEORB [SANDVEIL]
+
+--- Turn 14 ---
+  [Garchomp 287/287 | Cloyster 153/153]
+  The opposing Cloyster used Icicle Spear!
+    HP Garchomp (player): 287 -> 194 / 287
+    HP Garchomp (player): 194 -> 110 / 287
+    HP Garchomp (player): 110 -> 18 / 287
+    HP Garchomp (player): 18 -> 0 / 287
+  Garchomp fainted!
+    xx fainted: Garchomp (player)
+  It's extremely effective!
+  Hit 4 times!
   You have no more Pokémon that can fight!
   You lost against Matriarch Anja!
   You gave $640 to the winner...
   battle result code: 2
   
-RESULT: player lost after 10 turn(s)
+RESULT: player lost after 13 turn(s)
 
 
 AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
@@ -266,7 +320,7 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
   Forgemaster Brann sent out Camerupt!
     >> sent out (foe): Camerupt Lv.54 @CAMERUPTITE [MAGMAARMOR]
   Go! Blissey!
-    >> sent out (player): Blissey Lv.39 @LEFTOVERS [SERENEGRACE]
+    >> sent out (player): Blissey Lv.39 @LEFTOVERS [NATURALCURE]
 ## FIELD CHANGE: NONE -> VOLCANIC
   Magma churns across the battlefield!
   The opposing Camerupt's armor hardened in the magma!
@@ -286,6 +340,7 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
   The opposing Camerupt drew fire up from the magma!
   The lava surged up with the opposing Camerupt!
     HP Blissey (player): 259 -> 0 / 259
+  A critical hit!
   Blissey fainted!
     xx fainted: Blissey (player)
   You have no more Pokémon that can fight!
@@ -309,7 +364,7 @@ Mega + Z: one trainer's double (Lucario @Lucarionite, Vaporeon @Waterium Z, MEGA
     >> sent out (foe): Vaporeon Lv.70 @WATERIUMZ [WATERABSORB]
   Go! Blissey and Snorlax!
     >> sent out (player): Blissey Lv.100 @LEFTOVERS [NATURALCURE]
-    >> sent out (player): Snorlax Lv.100 @LEFTOVERS [THICKFAT]
+    >> sent out (player): Snorlax Lv.100 @LEFTOVERS [IMMUNITY]
 ## FIELD CHANGE: NONE -> WATER_SURFACE
   The battle is taking place on the open water!
 
@@ -326,7 +381,7 @@ Mega + Z: one trainer's double (Lucario @Lucarionite, Vaporeon @Waterium Z, MEGA
   The opposing Vaporeon unleashed its full-force Z-Move!
   The opposing Vaporeon used Hydro Vortex!
   The opposing Vaporeon rode the waves into the attack!
-    HP Snorlax (player): 461 -> 320 / 461
+    HP Snorlax (player): 461 -> 305 / 461
   Snorlax was swept along by the current!
     (anim: StatDown)
   Snorlax's Speed fell!
@@ -338,39 +393,31 @@ Mega + Z: one trainer's double (Lucario @Lucarionite, Vaporeon @Waterium Z, MEGA
   The opposing Vaporeon is paralyzed! It may be unable to move!
   (end of round)
     (anim: UseItem)
-    HP Snorlax (player): 320 -> 348 / 461
+    HP Snorlax (player): 305 -> 333 / 461
   Snorlax restored a little HP using its Leftovers!
   The opposing Vaporeon soaked up the spray.
     HP Vaporeon (foe): 34 -> 52 / 283
 
 --- Turn 2 ---
-  [Blissey 651/651 | Lucario 99/199 | Snorlax 348/461 | Vaporeon 52/283 PARALYSIS]
+  [Blissey 651/651 | Lucario 99/199 | Snorlax 333/461 | Vaporeon 52/283 PARALYSIS]
   The opposing Lucario used Aura Sphere!
-    HP Snorlax (player): 348 -> 45 / 461
+    HP Snorlax (player): 333 -> 0 / 461
   It's super effective!
+  Snorlax fainted!
+    xx fainted: Snorlax (player)
   Blissey used Seismic Toss!
     HP Vaporeon (foe): 52 -> 0 / 283
   The opposing Vaporeon fainted!
     xx fainted: Vaporeon (foe)
   Blissey is at the level cap (Lv. 100) and can't gain Exp. Points.
-  Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
-  Snorlax used Body Slam!
-    HP Lucario (foe): 99 -> 16 / 199
-  It's not very effective...
   (end of round)
-    (anim: UseItem)
-    HP Snorlax (player): 45 -> 73 / 461
-  Snorlax restored a little HP using its Leftovers!
 
 --- Turn 3 ---
-  [Blissey 651/651 | Lucario 16/199 | Snorlax 73/461]
-  The opposing Lucario used Aura Sphere!
-    HP Snorlax (player): 73 -> 0 / 461
-  It's super effective!
-  Snorlax fainted!
-    xx fainted: Snorlax (player)
+  [Blissey 651/651 | Lucario 99/199]
+  The opposing Lucario used Flash Cannon!
+    HP Blissey (player): 651 -> 512 / 651
   Blissey used Seismic Toss!
-    HP Lucario (foe): 16 -> 0 / 199
+    HP Lucario (foe): 99 -> 0 / 199
   The opposing Lucario fainted!
     xx fainted: Lucario (foe)
   You defeated Union Boss Marisol!
@@ -388,7 +435,7 @@ Mega + Z: the player's side with the one ring (Mega Ring only) on Water Surface
   field: WATER_SURFACE | weather: None | terrain: None
   Oh! A wild Snorlax and Chansey appeared!
   Go! Lucario and Vaporeon!
-    >> sent out (player): Lucario Lv.70 @LUCARIONITE [INNERFOCUS]
+    >> sent out (player): Lucario Lv.70 @LUCARIONITE [STEADFAST]
     >> sent out (player): Vaporeon Lv.70 @WATERIUMZ [WATERABSORB]
 ## FIELD CHANGE: NONE -> WATER_SURFACE
   The battle is taking place on the open water!
@@ -406,42 +453,41 @@ Mega + Z: the player's side with the one ring (Mega Ring only) on Water Surface
   Vaporeon unleashed its full-force Z-Move!
   Vaporeon used Hydro Vortex!
   Vaporeon rode the waves into the attack!
-    HP Chansey (foe): 451 -> 306 / 451
+    HP Snorlax (foe): 325 -> 94 / 325
   The wild Chansey used Seismic Toss!
-    HP Vaporeon (player): 283 -> 213 / 283
-  The wild Snorlax used Body Slam!
-    HP Lucario (player): 199 -> 130 / 199
-  A critical hit!
-  It's not very effective...
-  (end of round)
-  Vaporeon soaked up the spray.
-    HP Vaporeon (player): 213 -> 231 / 283
-
---- Turn 2 ---
-  [Lucario 130/199 | Snorlax 325/325 | Vaporeon 231/283 | Chansey 306/451]
-  Lucario used Aura Sphere!
-    HP Chansey (foe): 306 -> 17 / 451
-  It's super effective!
-  Vaporeon used Scald!
-  Vaporeon rode the waves into the attack!
-    HP Snorlax (foe): 325 -> 222 / 325
-    (anim: Burn)
-  The wild Snorlax was burned!
-  The wild Chansey used Seismic Toss!
-    HP Lucario (player): 130 -> 60 / 199
+    HP Lucario (player): 199 -> 129 / 199
   The wild Snorlax used Rest!
     (anim: Sleep)
   The wild Snorlax slept and became healthy!
-    HP Snorlax (foe): 222 -> 325 / 325
+    HP Snorlax (foe): 94 -> 325 / 325
   The wild Snorlax's HP was restored.
   (end of round)
+
+--- Turn 2 ---
+  [Lucario 129/199 | Snorlax 325/325 SLEEP | Vaporeon 283/283 | Chansey 451/451]
+  Lucario used Flash Cannon!
+    HP Snorlax (foe): 325 -> 78 / 325
+  Vaporeon used Scald!
+  Vaporeon rode the waves into the attack!
+    HP Chansey (foe): 451 -> 376 / 451
+  The wild Chansey was swept along by the current!
+    (anim: StatDown)
+  The wild Chansey's Speed fell!
+    (anim: Sleep)
+  The wild Snorlax is fast asleep.
+  The wild Chansey used Seismic Toss!
+    HP Vaporeon (player): 283 -> 213 / 283
+  (end of round)
+    (anim: UseItem)
+    HP Snorlax (foe): 78 -> 98 / 325
+  The wild Snorlax restored a little HP using its Leftovers!
   Vaporeon soaked up the spray.
-    HP Vaporeon (player): 231 -> 249 / 283
+    HP Vaporeon (player): 213 -> 231 / 283
 
 --- Turn 3 ---
-  [Lucario 60/199 | Snorlax 325/325 SLEEP | Vaporeon 249/283 | Chansey 17/451]
+  [Lucario 129/199 | Snorlax 98/325 SLEEP | Vaporeon 231/283 | Chansey 376/451]
   Lucario used Aura Sphere!
-    HP Snorlax (foe): 325 -> 0 / 325
+    HP Snorlax (foe): 98 -> 0 / 325
   It's super effective!
   The wild Snorlax fainted!
     xx fainted: Snorlax (foe)
@@ -449,14 +495,38 @@ Mega + Z: the player's side with the one ring (Mega Ring only) on Water Surface
   Vaporeon got 2647 Exp. Points!
   Vaporeon used Scald!
   Vaporeon rode the waves into the attack!
-    HP Chansey (foe): 17 -> 0 / 451
+    HP Chansey (foe): 376 -> 254 / 451
+  A critical hit!
+    (anim: Burn)
+  The wild Chansey was burned!
+  The wild Chansey used Soft-Boiled!
+    HP Chansey (foe): 254 -> 451 / 451
+  The wild Chansey's HP was restored.
+  (end of round)
+    (anim: Burn)
+    HP Chansey (foe): 451 -> 423 / 451
+  The wild Chansey was hurt by its burn!
+  The cool water soothed the wild Chansey's burn!
+  The wild Chansey's burn was healed.
+  Vaporeon soaked up the spray.
+    HP Vaporeon (player): 231 -> 249 / 283
+
+--- Turn 4 ---
+  [Lucario 129/199 | Vaporeon 249/283 | Chansey 423/451]
+  Lucario used Aura Sphere!
+    HP Chansey (foe): 423 -> 92 / 451
+  It's super effective!
+  Vaporeon used Scald!
+  Vaporeon rode the waves into the attack!
+    HP Chansey (foe): 92 -> 0 / 451
+  A critical hit!
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Lucario got 5531 Exp. Points!
   Vaporeon got 5531 Exp. Points!
   battle result code: 1
   
-RESULT: player won after 2 turn(s)
+RESULT: player won after 3 turn(s)
 
 
 Species Z-move: the player's Snorlax with the Snorlium Z
@@ -466,7 +536,7 @@ Species Z-move: the player's Snorlax with the Snorlium Z
   field: NONE | weather: None | terrain: None
   Oh! A wild Chansey appeared!
   Go! Snorlax!
-    >> sent out (player): Snorlax Lv.70 @SNORLIUMZ [IMMUNITY]
+    >> sent out (player): Snorlax Lv.70 @SNORLIUMZ [THICKFAT]
 
 --- Turn 1 ---
   [Snorlax 325/325 | Chansey 451/451]
@@ -518,7 +588,7 @@ Per side (LIMIT :trainer, the shipped rule): two foe trainers, each with a Mega 
   Blissey used Seismic Toss!
     HP Lucario (foe): 199 -> 99 / 199
   Snorlax used Body Slam!
-    HP Metagross (foe): 234 -> 182 / 234
+    HP Metagross (foe): 213 -> 168 / 213
   It's not very effective...
   (end of round)
     (anim: UseItem)
@@ -526,7 +596,7 @@ Per side (LIMIT :trainer, the shipped rule): two foe trainers, each with a Mega 
   Snorlax restored a little HP using its Leftovers!
 
 --- Turn 2 ---
-  [Blissey 651/651 | Lucario 99/199 | Snorlax 381/461 | Metagross 182/234]
+  [Blissey 651/651 | Lucario 99/199 | Snorlax 381/461 | Metagross 168/213]
   The opposing Lucario used Flash Cannon!
     HP Snorlax (player): 381 -> 244 / 461
   The opposing Metagross used Meteor Mash!
@@ -540,7 +610,7 @@ Per side (LIMIT :trainer, the shipped rule): two foe trainers, each with a Mega 
   Blissey is at the level cap (Lv. 100) and can't gain Exp. Points.
   Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
   Snorlax used Body Slam!
-    HP Metagross (foe): 182 -> 126 / 234
+    HP Metagross (foe): 168 -> 119 / 213
   It's not very effective...
   (end of round)
     (anim: UseItem)
@@ -551,13 +621,13 @@ Per side (LIMIT :trainer, the shipped rule): two foe trainers, each with a Mega 
   Snorlax restored a little HP using its Leftovers!
 
 --- Turn 3 ---
-  [Blissey 320/651 | Snorlax 272/461 | Metagross 126/234]
+  [Blissey 320/651 | Snorlax 272/461 | Metagross 119/213]
   The opposing Metagross used Zen Headbutt!
     HP Blissey (player): 320 -> 0 / 651
   Blissey fainted!
     xx fainted: Blissey (player)
   Snorlax used Body Slam!
-    HP Metagross (foe): 126 -> 70 / 234
+    HP Metagross (foe): 119 -> 70 / 213
   It's not very effective...
   (end of round)
     (anim: UseItem)
@@ -565,7 +635,7 @@ Per side (LIMIT :trainer, the shipped rule): two foe trainers, each with a Mega 
   Snorlax restored a little HP using its Leftovers!
 
 --- Turn 4 ---
-  [Snorlax 300/461 | Metagross 70/234]
+  [Snorlax 300/461 | Metagross 70/213]
   The opposing Metagross used Zen Headbutt!
     HP Snorlax (player): 300 -> 25 / 461
   A critical hit!
@@ -576,7 +646,7 @@ Per side (LIMIT :trainer, the shipped rule): two foe trainers, each with a Mega 
   Snorlax restored a little HP using its Leftovers!
 
 --- Turn 5 ---
-  [Snorlax 53/461 | Metagross 70/234]
+  [Snorlax 53/461 | Metagross 70/213]
   The opposing Metagross used Zen Headbutt!
     HP Snorlax (player): 53 -> 0 / 461
   Snorlax fainted!
@@ -724,45 +794,44 @@ Tag battle (partner with a ring): the player's Lucario + partner Kestrel's Scizo
     (anim: MegaEvolution)
     (anim: MegaEvolution2)
   The ally Scizor has Mega Evolved into Mega Scizor!
-  The opposing Metagross used Earthquake!
-    HP Sharpedo (foe): 199 -> 128 / 199
-    HP Lucario (player): 199 -> 87 / 199
-    HP Scizor (player): 199 -> 159 / 199
-  It's super effective on Lucario!
   The opposing Sharpedo used Ice Fang!
-    HP Scizor (player): 159 -> 131 / 199
+    HP Scizor (player): 199 -> 172 / 199
   It's not very effective...
   Lucario used Aura Sphere!
-    HP Sharpedo (foe): 128 -> 0 / 199
+    HP Sharpedo (foe): 199 -> 0 / 199
+  A critical hit!
   It's super effective!
   The opposing Sharpedo fainted!
     xx fainted: Sharpedo (foe)
-  Lucario got 2255 Exp. Points!
+  Lucario got 2745 Exp. Points!
+  The opposing Metagross used Earthquake!
+    HP Lucario (player): 199 -> 76 / 199
+    HP Scizor (player): 172 -> 129 / 199
+  It's super effective on Lucario!
   The ally Scizor used X-Scissor!
-    HP Metagross (foe): 234 -> 164 / 234
+    HP Metagross (foe): 213 -> 151 / 213
   (end of round)
 
 --- Turn 2 ---
-  [Lucario 87/199 | Scizor 131/199 | Metagross 164/234]
+  [Lucario 76/199 | Scizor 129/199 | Metagross 151/213]
+  Lucario used Aura Sphere!
+    HP Metagross (foe): 151 -> 30 / 213
   The opposing Metagross used Zen Headbutt!
-    HP Lucario (player): 87 -> 0 / 199
+    HP Lucario (player): 76 -> 0 / 199
   Lucario fainted!
     xx fainted: Lucario (player)
   The ally Scizor used Swords Dance!
     (anim: StatUp)
   The ally Scizor's Attack rose sharply!
   (end of round)
-  Go for it, Blissey!
+  Your opponent's weak! Get 'em, Blissey!
     >> sent out (player): Blissey Lv.100 @LEFTOVERS [NATURALCURE]
 
 --- Turn 3 ---
-  [Blissey 651/651 | Scizor 131/199 | Metagross 164/234]
-  The opposing Metagross used Meteor Mash!
-    HP Blissey (player): 651 -> 238 / 651
-  Blissey used Seismic Toss!
-    HP Metagross (foe): 164 -> 64 / 234
-  The ally Scizor used X-Scissor!
-    HP Metagross (foe): 64 -> 0 / 234
+  [Blissey 651/651 | Scizor 129/199 | Metagross 30/213]
+  The ally Scizor used Bullet Punch!
+    HP Metagross (foe): 30 -> 0 / 213
+  It's not very effective...
   The opposing Metagross fainted!
     xx fainted: Metagross (foe)
   Blissey is at the level cap (Lv. 100) and can't gain Exp. Points.
@@ -785,8 +854,8 @@ Tag battle (partner without a ring): the player's Lucario + partner Kestrel's Sc
     >> sent out (foe): Sharpedo Lv.70 @SHARPEDONITE [ROUGHSKIN]
     >> sent out (foe): Metagross Lv.70 @METAGROSSITE [CLEARBODY]
   Lone Blade Kestrel sent out Scizor! Go! Lucario!
-    >> sent out (player): Scizor Lv.70 @SCIZORITE [SWARM]
-    >> sent out (player): Lucario Lv.70 @LUCARIONITE [STEADFAST]
+    >> sent out (player): Scizor Lv.70 @SCIZORITE [TECHNICIAN]
+    >> sent out (player): Lucario Lv.70 @LUCARIONITE [INNERFOCUS]
 
 --- Turn 1 ---
   [Lucario 199/199 | Sharpedo 199/199 | Scizor 199/199 | Metagross 213/213]
@@ -802,46 +871,42 @@ Tag battle (partner without a ring): the player's Lucario + partner Kestrel's Sc
     (anim: MegaEvolution)
     (anim: MegaEvolution2)
   The opposing Metagross has Mega Evolved into Mega Metagross!
-  The opposing Metagross used Earthquake!
-    HP Sharpedo (foe): 199 -> 128 / 199
-    HP Lucario (player): 199 -> 76 / 199
-    HP Scizor (player): 199 -> 145 / 199
-  It's super effective on Lucario!
-  The opposing Sharpedo used Ice Fang!
-    HP Lucario (player): 76 -> 34 / 199
-  It's not very effective...
   Lucario used Aura Sphere!
-    HP Sharpedo (foe): 128 -> 0 / 199
+    HP Sharpedo (foe): 199 -> 0 / 199
   It's super effective!
   The opposing Sharpedo fainted!
     xx fainted: Sharpedo (foe)
-  Lucario got 2255 Exp. Points!
+  Lucario got 2745 Exp. Points!
+  The opposing Metagross used Earthquake!
+    HP Lucario (player): 199 -> 76 / 199
+    HP Scizor (player): 199 -> 106 / 199
+  It's super effective on Lucario!
+  A critical hit on the ally Scizor!
   The ally Scizor used X-Scissor!
-    HP Metagross (foe): 234 -> 177 / 234
+    HP Metagross (foe): 213 -> 130 / 213
+  A critical hit!
   (end of round)
 
 --- Turn 2 ---
-  [Lucario 34/199 | Scizor 145/199 | Metagross 177/234]
-  The opposing Metagross used Meteor Mash!
-    HP Lucario (player): 34 -> 0 / 199
-  It's not very effective...
+  [Lucario 76/199 | Scizor 106/199 | Metagross 130/213]
+  Lucario used Aura Sphere!
+    HP Metagross (foe): 130 -> 22 / 213
+  The opposing Metagross used Zen Headbutt!
+    HP Lucario (player): 76 -> 0 / 199
   Lucario fainted!
     xx fainted: Lucario (player)
   The ally Scizor used Swords Dance!
     (anim: StatUp)
   The ally Scizor's Attack rose sharply!
   (end of round)
-  Go for it, Blissey!
+  Your opponent's weak! Get 'em, Blissey!
     >> sent out (player): Blissey Lv.100 @LEFTOVERS [NATURALCURE]
 
 --- Turn 3 ---
-  [Blissey 651/651 | Scizor 145/199 | Metagross 177/234]
-  The opposing Metagross used Meteor Mash!
-    HP Blissey (player): 651 -> 238 / 651
-  Blissey used Seismic Toss!
-    HP Metagross (foe): 177 -> 77 / 234
-  The ally Scizor used X-Scissor!
-    HP Metagross (foe): 77 -> 0 / 234
+  [Blissey 651/651 | Scizor 106/199 | Metagross 22/213]
+  The ally Scizor used Bullet Punch!
+    HP Metagross (foe): 22 -> 0 / 213
+  It's not very effective...
   The opposing Metagross fainted!
     xx fainted: Metagross (foe)
   Blissey is at the level cap (Lv. 100) and can't gain Exp. Points.
@@ -870,13 +935,13 @@ Per side: two foe trainers, each with a Z-crystal
 --- Turn 1 ---
   [Blissey 651/651 | Vaporeon 283/283 | Snorlax 461/461 | Jolteon 192/192]
   The opposing Jolteon used Thunderbolt!
-    HP Snorlax (player): 461 -> 400 / 461
+    HP Blissey (player): 651 -> 597 / 651
   Blissey used Seismic Toss!
     HP Vaporeon (foe): 283 -> 183 / 283
   The opposing Vaporeon surrounded itself with its Z-Power!
   The opposing Vaporeon unleashed its full-force Z-Move!
   The opposing Vaporeon used Hydro Vortex!
-    HP Blissey (player): 651 -> 565 / 651
+    HP Blissey (player): 597 -> 511 / 651
   Snorlax used Body Slam!
     HP Vaporeon (foe): 183 -> 0 / 283
   The opposing Vaporeon fainted!
@@ -885,16 +950,13 @@ Per side: two foe trainers, each with a Z-crystal
   Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
   (end of round)
     (anim: UseItem)
-    HP Blissey (player): 565 -> 605 / 651
+    HP Blissey (player): 511 -> 551 / 651
   Blissey restored a little HP using its Leftovers!
-    (anim: UseItem)
-    HP Snorlax (player): 400 -> 428 / 461
-  Snorlax restored a little HP using its Leftovers!
 
 --- Turn 2 ---
-  [Blissey 605/651 | Snorlax 428/461 | Jolteon 192/192]
+  [Blissey 551/651 | Snorlax 461/461 | Jolteon 192/192]
   The opposing Jolteon used Thunderbolt!
-    HP Snorlax (player): 428 -> 330 / 461
+    HP Snorlax (player): 461 -> 363 / 461
   A critical hit!
   Blissey used Seismic Toss!
     HP Jolteon (foe): 192 -> 92 / 192

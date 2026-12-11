@@ -4,7 +4,7 @@
 # The run copy needs the Prismfall Core, Field Effects, Z-Power, Bosses, Trials and Mega plugins (symlinks to the
 # kit's plugins/ folder) and the kit's pbs/ files copied in with the package.sh names (town_map.txt left out).
 # Through the real Essentials v21.1 battle code:
-#   1. data: the 47 Gen 6/7 Mega forms and stones, the Mega Ring, PrismfallMega::STONES (every stone placed or listed
+#   1. data: the 47 Gen 6/7 Mega forms and stones (option A's Legends Z-A extras stay unused), the Mega Ring, PrismfallMega::STONES (every stone placed or listed
 #      as unplaced), the Ring-Day gate, every stone against the Warden answers (rule R4 with the Ring), the quests and
 #      rank rewards that hand stones out, the map events (design/TRIAL_EVENTS.yaml) that place the rest
 #   2. a Mega in a field battle (the player's side, AI-controlled): Camerupt on Volcanic primes an eruption
@@ -160,17 +160,27 @@ megas = []
 GameData::Species.each { |sp| megas << sp if sp.mega_stone || sp.mega_move }
 stones = []
 GameData::Item.each { |it| stones << it.id if it.is_mega_stone? }
-check("Gen 6/7 Mega forms: #{megas.length} (47 with a stone + Rayquaza's Dragon Ascent)",
-      megas.count { |s| s.mega_stone } == 47 && megas.any? { |s| s.species == :RAYQUAZA && s.mega_move == :DRAGONASCENT },
-      megas.map { |s| "#{s.species}_#{s.form}" }.first(6).join(","))
-check("47 Mega Stone items, each the stone of a form", stones.length == 47 &&
-      stones.all? { |s| megas.any? { |m| m.mega_stone == s } }, "#{stones.length}")
+# Option A of docs/SETUP.md (the playable base) also ships the Legends Z-A Megas: more forms and stones than the 47
+# of Gen 6/7. Prismfall's Megas are the 47; the rest exist in the data and nothing in the game hands them out.
+covered = pm::STONES.keys + pm::UNPLACED
+extra   = stones - covered
+ours    = megas.select { |s| s.mega_stone && covered.include?(s.mega_stone) }
+check("Gen 6/7 Mega forms: 47 with a stone + Rayquaza's Dragon Ascent (the data holds #{megas.length} Mega forms)",
+      ours.length == 47 && megas.any? { |s| s.species == :RAYQUAZA && s.mega_move == :DRAGONASCENT },
+      ours.map { |s| "#{s.species}_#{s.form}" }.first(6).join(","))
+check("47 Mega Stone items, each the stone of a form", (stones & covered).length == 47 &&
+      (stones & covered).all? { |s| megas.any? { |m| m.mega_stone == s } }, "#{(stones & covered).length}")
 ring = GameData::Item.try_get(pm::RING)
 check("the Mega Ring is a key item with the MegaRing flag", ring && ring.is_key_item? && ring.has_flag?("MegaRing"))
-covered = pm::STONES.keys + pm::UNPLACED
-check("every stone is placed (#{pm::STONES.length}) or listed as unplaced (#{pm::UNPLACED.length})",
-      (stones - covered).empty? && (covered - stones).empty? && covered.uniq.length == covered.length,
-      "missing #{(stones - covered).inspect}, unknown #{(covered - stones).inspect}")
+check("every one of the 47 stones is placed (#{pm::STONES.length}) or listed as unplaced (#{pm::UNPLACED.length})",
+      (covered - stones).empty? && covered.uniq.length == covered.length && covered.length == 47,
+      "unknown #{(covered - stones).inspect}")
+held = []
+GameData::Trainer.each { |t| t.pokemon.each { |pk| held << "#{t.trainer_type} #{t.real_name}: #{pk[:item]}" if extra.include?(pk[:item]) } }
+quest_text = tr.quest_ids.map { |id| tr.get(id).inspect }.join(" ")
+given = extra.select { |st| quest_text.include?(":#{st}") }
+check("the base's other Mega Stones (#{extra.length} on #{Harness::BASE[:label]}: Legends Z-A) are in nobody's hands: " \
+      "no trainer holds one, no quest gives one", held.empty? && given.empty?, (held + given).first(6).inspect)
 bad_rows = pm::STONES.reject { |_s, d| d[:badges].is_a?(Integer) && MAPS[d[:map]] && [:hidden, :item, :quest, :rank, :boss, :puzzle, :story].include?(d[:how]) }
 check("every STONES row has a badge gate, a known map and a known method", bad_rows.empty?, bad_rows.keys.inspect)
 check("the Ring comes after Badge 13, like Reborn (13 at the earliest) and Rejuvenation (about 14): Cragholm, Bastian",
@@ -327,14 +337,21 @@ strong = lambda do
    mk(:GARCHOMP, 80, [:EARTHQUAKE, :DRAGONCLAW, :STONEEDGE, :FIREFANG], :LIFEORB),
    mk(:SLOWBRO, 80, [:PSYCHIC, :SCALD, :SLACKOFF, :ICEBEAM], :LEFTOVERS)]
 end
-$player.party = strong.call
+# The check is about Glalie, so the challenger has to still be standing when the ace comes out, whichever order the
+# AI sends its team in (on the playable base her Shell Smash Cloyster sweeps three Lv 80 Pokemon before that).
+# The Metagross in front cannot be knocked out: every one of her six has to face it.
+anchor = mk(:METAGROSS, 80, [:METEORMASH, :BULLETPUNCH, :ZENHEADBUTT, :EARTHQUAKE], :LEFTOVERS)
+anchor.instance_variable_set(:@totalhp, 60_000)
+anchor.instance_variable_set(:@hp, 60_000)
+$player.party = [anchor] + strong.call
 n0 = MEGAS.length
 log = run("AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)", :seed => 11) do
   Prismfall.gym_battle(10, can_lose: true)
 end
 k = MEGAS[n0..].find { |x| x[:side] == 1 } || {}
-check("Anja's Glalie Mega Evolved on Standard (AI, MEGARING in her items)", k[:species] == :GLALIE && k[:form] == 1 && k[:field] == :FROZEN_LAKE,
-      k.inspect[0, 100])
+# The challenger's Fire moves can break the lake before the ace comes out: it is then the Water Surface under it.
+check("Anja's Glalie Mega Evolved on Standard (AI, MEGARING in her items)",
+      k[:species] == :GLALIE && k[:form] == 1 && [:FROZEN_LAKE, :WATER_SURFACE].include?(k[:field]), k.inspect[0, 200])
 g_out = log.lines.index { |l| l =~ />> sent out \(foe\): .*@GLALITITE/ }
 g_mega = log.lines.index { |l| l =~ /has Mega Evolved into Mega Glalie/ }
 turn_between = g_out && g_mega ? log.lines[g_out..g_mega].count { |l| l.start_with?("--- Turn") } : 99

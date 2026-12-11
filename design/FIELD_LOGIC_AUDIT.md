@@ -596,20 +596,27 @@ conduct and cools. So the field has two stages:
 | -> Frozen Lake: 3 big Ice moves | keep | the flood freezes; Isenmar's Lapras |
 | -> Desert Superbloom: the tide runs out | keep | |
 
-### Eclipse Finalis (reworked 2026-12-10)
+### Eclipse Finalis (third version, 2026-12-10: the Eclipsed status)
+Built the way Rejuvenation builds Deux Finalis (a status of the field's own with its inflict, immune, cure and
+feed lists), on the clock the second version gave it. Nothing is taken from Deux Finalis itself.
+
 | Rule / transition | Verdict | Reason |
 |---|---|---|
-| The Clock: Penumbra 2 rounds, Totality 2, Diamond Ring 1, called a round ahead | keep | an eclipse is a sequence, not a state; the only field whose rules turn on a fixed cycle |
-| Syzygy: attacker, move and target of one type = that type is super effective against itself | keep | an eclipse is three bodies in one line |
-| Totality: every second type is swallowed (attack, defence, STAB, grounding) | keep | the shadow covers half of everything; single types are whole |
-| Totality: slicing moves cannot be blocked | keep | nobody parries a blade they cannot see; keeps the arena Kestrel's |
-| Diamond Ring: every stat change burns away | keep | the flare wipes the slate; sets a four-round limit on any setup |
-| Diamond Ring: every damaging move is a critical hit for the round | keep | in the glare nothing is hidden; Battle Armor and Lucky Chant still hold |
+| **Eclipsed**, the field's own status: no second type, healing halved, no guard against slicing moves | keep | the shadow hides half of a Pokémon; wounds close slowly in the dark; nobody parries a blade they cannot see |
+| Dark moves, Ghost moves and slicing moves x1.3 into an Eclipsed Pokémon | keep | what lives in the dark hunts what is lost in it |
+| Shadow moves Eclipse what they damage (Night Slash, Shadow Ball, Shadow Claw, Shadow Sneak and nine more) | keep | they throw the shadow |
+| Dark and Ghost types cannot be Eclipsed; nor can Illuminate, Keen Eye, Mind's Eye, Compound Eyes | keep | born to the dark, or able to see in it |
+| Dark Aura, Shadow Tag, Bad Dreams Eclipse the other side on entry; contact with King's Shield Eclipses the attacker | keep | abilities that cast a shadow; the Sovereign's shield has one |
+| A light move burns the user's own Eclipse off (Flash, Dazzling Gleam, Flash Cannon, Solar Beam and twelve more) | keep | the cure is light, and it costs a move |
+| The Clock: Penumbra 2 rounds, Totality 2, Diamond Ring 1, called a round ahead | keep | an eclipse is a sequence, not a state |
+| Totality: every Pokémon that can be Eclipsed is; light moves x1.5 | keep | the sun is gone; a light in full dark is blinding |
+| Diamond Ring: every Eclipse is driven off; every stat change burns away; every hit that round is a critical hit | keep | the flare wipes the slate and hides nothing |
+| Syzygy: attacker, move and target of one type = super effective | keep | three bodies in one line |
+| No sunlight: the sun ends with the field and cannot be called | keep | it is an eclipse |
 | Magical Seed: +1 Def, +1 Sp. Def, stat changes survive the flare while the holder stays in | keep | a corona |
-| Blades x1.5 and +1 crit; Dark / Steel / Ghost x1.3; Dragon x1.25; prism moves x1.25; Z-moves x1.2 | **cut** | flat boosts were the whole of the first version; they are what every other arena already does |
+| Totality swallows EVERY second type, the boss's Ghost type included (second version) | **cut** | the Sovereign lost her own immunities in her own arena; now the dark types keep theirs |
+| Blades x1.5 and +1 crit; Dark / Steel / Ghost x1.3; Dragon x1.25; prism moves x1.25; Z-moves x1.2 (first version) | **cut** | flat boosts are what every other arena already does |
 | Knockout Surge (+1 offence on a knockout) | **cut** | the Colosseum's knockout rule |
 | Rain lifts the field's rules; Water x1.3 in rain | **cut** | "weather hides the sky" is the Starlight Arena's rule |
-| Fairy neutral into Dark and Dragon | **cut** | no reason in an eclipse |
-| Healing moves cost 1/4 HP; King's Shield heals 1/8 | **cut** | no reason in an eclipse |
+| Fairy neutral into Dark and Dragon; healing moves cost 1/4 HP; King's Shield heals 1/8 | **cut** | no reason in an eclipse |
 | On entry Focus Energy for Stance Change, Sharpness, Super Luck, Justified | **cut** | a list of the boss's own abilities |
-

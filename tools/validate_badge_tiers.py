@@ -33,7 +33,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", default=os.path.join(ROOT, "pbs", "encounters_badgetiers.txt"))
     ap.add_argument("--base", default=os.path.join(ROOT, "pbs", "encounters.txt"))
-    ap.add_argument("--pbs", default="/home/claude/ref/ebdx/PBS")
+    ap.add_argument("--pbs", default="/home/claude/ref/ebdx_renovation/PBS")   # option A, the playable base
     ap.add_argument("--scripts", default="/home/claude/ref/essentials/Data/Scripts")
     ap.add_argument("--maps", default=os.path.join(ROOT, "design", "maps.json"))
     ap.add_argument("--strict", action="store_true")

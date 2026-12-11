@@ -57,7 +57,9 @@ em.register(:EL_TIMBURR, {
 
 em.register(:EL_TIDE_CRABRAWLER, {
   :species => :CRABRAWLER, :level => 25, :ability => :IRONFIST, :nature => :ADAMANT, :ivs => 20,
-  :moves => [:ROCKSMASH, :BUBBLE, :LEER, :POWERUPPUNCH],
+  # Power-Up Punch left Crabrawler's learnset in Gen 9 (it was a level-up move before): an event move here.
+  # Bubble Beam is its own Lv 13 move; nothing learns Bubble on the Gen 9 learnsets.
+  :moves => [:ROCKSMASH, :BUBBLEBEAM, :LEER, :POWERUPPUNCH], :special_moves => [:POWERUPPUNCH],
   :kind => :battle, :on_ko => :retry, :field => :BEACH, :badges => 2,
   :map => 527, :where => "The big tide-pool below Lacecliff Walk (after Badge 2 Dorian)", :chapter => 2,
   :quest => :EL_TIDE_POOL_FEUD, :trigger => "Side with Clobbopus in the tide-pool feud",

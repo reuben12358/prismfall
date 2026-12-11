@@ -15,7 +15,7 @@ World design rules:
     kingdom type share (~70%) for kingdom maps.
 Usage:
   python3 -I tools/validate_encounters.py [--summary] [--strict]
-      [--file pbs/encounters.txt] [--pbs /home/claude/ref/ebdx/PBS]
+      [--file pbs/encounters.txt] [--pbs /home/claude/ref/ebdx_renovation/PBS]
       [--scripts /home/claude/ref/essentials/Data/Scripts] [--maps design/maps.json]
 Exit 1 on errors (or on warnings with --strict). Pure standard library.
 """
@@ -79,7 +79,10 @@ def parse_species(pbs):
             tgt, meth = parts[i], parts[i + 1]
             par = parts[i + 2] if i + 2 < len(parts) else ""
             sp[cur]["evos"].append((tgt, meth, par))
-    for path, is_form in ((os.path.join(pbs, "pokemon.txt"), False), (os.path.join(pbs, "pokemon_forms.txt"), True)):
+    # option A of docs/SETUP.md (the playable base, the default) keeps its Gen 9 species in *_Gen_9_Pack.txt files
+    files = [("pokemon.txt", False), ("pokemon_base_Gen_9_Pack.txt", False),
+             ("pokemon_forms.txt", True), ("pokemon_forms_Gen_9_Pack.txt", True)]
+    for path, is_form in [(os.path.join(pbs, n), f) for n, f in files if os.path.exists(os.path.join(pbs, n))]:
         with open(path, encoding="utf-8-sig") as f:
             for line in f:
                 line = line.split("#")[0].strip() if not line.lstrip().startswith("Pokedex") else line.strip()
@@ -248,7 +251,7 @@ def gate_check(slots, eff, sp, gates, rules, tag, errors):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", default=os.path.join(ROOT, "pbs", "encounters.txt"))
-    ap.add_argument("--pbs", default="/home/claude/ref/ebdx/PBS")
+    ap.add_argument("--pbs", default="/home/claude/ref/ebdx_renovation/PBS")   # option A, the playable base
     ap.add_argument("--scripts", default="/home/claude/ref/essentials/Data/Scripts")
     ap.add_argument("--maps", default=os.path.join(ROOT, "design", "maps.json"))
     ap.add_argument("--summary", action="store_true")

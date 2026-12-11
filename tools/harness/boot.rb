@@ -2,13 +2,18 @@
 # Boots Pokemon Essentials v21.1 headlessly:
 #   1. RGSS stubs  2. every engine script in numbered order (except 999_Main)
 #   3. plugins through the real PluginManager  4. PBS through the real Compiler
-# Run from the harness run directory (default /home/claude/run), which holds
+# Run from the harness run directory (PRISM_RUN_DIR, default /home/claude/run_trhA), which holds
 # Data/Scripts, PBS/ and Plugins/ (the Prismfall plugins are symlinked to the
 # kit's plugins/ folder, so fixes made there are what gets tested; ~Prismfall Base Fixes is loaded from the kit
 # before the plugins if the run folder doesn't link it).
+#
+# WHICH BASE. The folder has to be a copy of the PLAYABLE base project, option A of docs/SETUP.md (EBDX Renovation,
+# Generation 9 Pack 3.3.8): tools/harness/make_run_copy.py builds it. Until 2026-12-10 the default was a copy of
+# option B (Gen 9 Pack 3.2.5), whose moves, stats, abilities and learnsets differ, so every suite tested numbers
+# the game is not played on. Harness::BASE says what this run is on, and every suite prints it.
 #===============================================================================
 HARNESS_DIR = File.expand_path(__dir__)
-RUN_DIR     = ENV["PRISM_RUN_DIR"] || "/home/claude/run"
+RUN_DIR     = ENV["PRISM_RUN_DIR"] || "/home/claude/run_trhA"
 Dir.chdir(RUN_DIR)
 $DEBUG = true            # Essentials debug mode (plugins + PBS get compiled)
 $stdout.sync = true
@@ -16,6 +21,18 @@ require File.join(HARNESS_DIR, "rgss_stub.rb")
 
 module Harness
   BOOT = { :scripts => [], :plugins => [], :load_errors => [] }
+
+  # { :gen9 => "3.3.8", :option => "A" or "B", :label => "option A (Generation 9 Pack 3.3.8)" }, read from the folder.
+  def self.detect_base
+    ver = nil
+    ["Plugins/Generation 9 Pack Scripts/meta.txt", "Plugins/Generation 9 Pack/meta.txt"].each do |f|
+      next if !File.exist?(f)
+      ver = File.read(f, :encoding => "UTF-8")[/^\s*Version\s*=\s*(\S+)/, 1]
+      break if ver
+    end
+    option = File.exist?("PBS/moves_Gen_9_Pack.txt") ? "A" : "B"
+    { :gen9 => ver, :option => option, :label => "option #{option} (Generation 9 Pack #{ver || '?'})" }
+  end
 
   def self.script_files(dir)
     out = []
@@ -44,6 +61,12 @@ module Harness
   end
 end
 
+Harness::BASE = Harness.detect_base
+puts "[harness] base project: #{Harness::BASE[:label]} in #{RUN_DIR}"
+if Harness::BASE[:option] != "A"
+  puts "[harness] WARNING: this is not the playable base (option A). Base Fixes syncs the battle data, but learnsets,"
+  puts "[harness]          Megas and items still differ. Build an option A copy with tools/harness/make_run_copy.py."
+end
 Harness.load_engine
 load File.join(HARNESS_DIR, "engine_shims.rb")
 

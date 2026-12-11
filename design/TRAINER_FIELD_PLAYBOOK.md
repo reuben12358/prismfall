@@ -645,38 +645,54 @@ Notes.
     does that, not his moves: his two Pokémon are the Pawn, which survives a hit, and the Queen, at ×1.5.
 - Nothing here has been played by a person.
 
-## 12. Kestrel on the reworked Eclipse Finalis (2026-12-10)
+## 12. Kestrel on Eclipse Finalis (third version, 2026-12-10)
 
-Eclipse Finalis was rebuilt on 2026-12-10 (FIELDS.md): a five-round clock (Penumbra 2, Totality 2, Diamond Ring 1),
-Syzygy, second types swallowed and unblockable slicing moves in Totality, and a flare that burns every stat change
-away. Only Kestrel's hidden Act V gauntlet (`117_Boss_KestrelK5Memory.rb`) is fought on it.
+Eclipse Finalis was rebuilt twice on 2026-12-10 (FIELDS.md). The third version keeps the second's clock (Penumbra 2,
+Totality 2, Diamond Ring 1), Syzygy and the flare, and is built around a status of the field's own, **Eclipsed**:
+no second type, half healing, no guard against slicing moves, and x1.3 from Dark moves, Ghost moves and slicing
+moves. Shadow moves inflict it, Dark and Ghost types cannot have it, a light move or the flare lifts it, and
+Totality puts it on everything that can have it. Only Kestrel's hidden Act V gauntlet
+(`117_Boss_KestrelK5Memory.rb`) is fought on it. His teams are unchanged: they were already built out of what the
+status is made of.
 
-| Who | What the team does with the field |
+| Who | What it does with the field |
 |---|---|
-| Phase 1 and Phase 2, all six | Absol, Gallade and Scizor carry slicing moves (Night Slash, Psycho Cut, Sacred Sword, Leaf Blade, X-Scissor): in Totality no Protect, King's Shield or Baneful Bunker stops them. Nobody on the team sets up, so the flare costs Kestrel nothing he chose to spend a turn on |
-| Every Gauntlet boost (the opening +1 Def / +1 Sp. Def, each Overdrive entry boost, Morwen's Mega surge) | rides through the flare in a **corona** (`ward_from_flare!`): the eclipse is the Gauntlet's own. The player's boosts burn every fifth round unless the holder carries a Magical Seed, which gives the same corona |
-| Morwen (Phase 3) | Gemini's set, unchanged: King's Shield, Shadow Claw, Sacred Sword (her slicing move: past every guard in Totality), Shadow Sneak. Iron Head for Shadow Sneak was tried, for a Steel STAB that Totality cannot take and Syzygy against Steel-types; it measured harder on her four-bar version and, with the Spooky Plate of v8, easier for two teams of three, so it was not kept |
-| The AI | does not set up or drop stats in the round before the flare (-40) or two rounds before it (-15), likes doing it right after (+8), and does not Protect in Totality against a foe with a slicing move (-30). `:ai_score` hook of the field |
+| Absol (Dark) | cannot be Eclipsed, so it keeps Protect-proof footing through Totality. Night Slash Eclipses what it hits, in Penumbra too; from then on Night Slash, Sucker Punch and Psycho Cut all feed on the target (x1.3) |
+| Gallade | four slicing moves; Night Slash marks the target, then Sacred Sword, Psycho Cut and Leaf Blade feed on it and walk through its Protect |
+| Scizor, Mawile | X-Scissor (slicing) and Sucker Punch (Dark) feed on an Eclipsed target; neither can mark one, so they want to come in behind Absol, Gallade or Alakazam, or in Totality |
+| Alakazam | Shadow Ball marks. Dazzling Gleam is a light move: x1.5 in Totality, and it burns Alakazam's own Eclipse off |
+| Salamence | the one member the field works against: Eclipsed, it is a grounded pure Dragon (Earthquake reaches it, Ice is only x2). Nothing on its set marks or feeds |
+| Morwen (Phase 3, Steel/Ghost) | cannot be Eclipsed: she keeps her Ghost type and its immunities through Totality (on the second version she lost them). Shadow Sneak marks with priority, Shadow Claw marks and feeds, Sacred Sword feeds and ignores the Eclipsed target's guard, and whoever touches her King's Shield is Eclipsed |
+| Every Gauntlet boost (the opening +1 Def / +1 Sp. Def, each Overdrive entry boost, Morwen's Mega surge) | rides through the flare in a **corona** (`ward_from_flare!`). The player's boosts burn every fifth round unless the holder carries a Magical Seed |
+| The AI (`:ai_score`) | no setup the round before the flare (-40) or two before (-15), setup right after it (+8); no Protect while Eclipsed against a slicing move (-30); healing while Eclipsed is worth less (-20); a shadow move into a target it would mark (+10); a light move when it would clear its own mark (+10) |
 
-How hard it is, measured with Gemini's gauntlet v8 (`c7b7c845`): AI on both sides, three Lv 95 challenger teams, 30
-battles a cell. Phase 2 is his six Overdrive Megas against a fresh team; no team won one in any cell. Phase 3 is
-Morwen (two shield pips, Spooky Plate, Mega at the first break) against a fresh team, though in the game she meets
-whatever survived Phase 2.
+What the player can do about it: bring Dark or Ghost types or Keen Eye / Illuminate / Mind's Eye / Compound Eyes
+(never Eclipsed), carry a light move on anything that relies on its second type or on healing, do the setting up in
+the round after the flare, and keep the Magical Seed for the Pokémon whose boosts have to last.
+
+How hard it is, measured on the playable base (option A) with Gemini's gauntlet v8: AI on both sides, three Lv 95
+challenger teams, 30 battles a cell. Phase 2 is his six Overdrive Megas against a fresh team; no team won one in
+any cell. Phase 3 is Morwen (two shield pips, Spooky Plate, Mega at the first break) against a fresh team, though
+in the game she meets whatever survived Phase 2.
 
 | | balanced | setup + guards | mirror types |
 |---|---|---|---|
-| Phase 2, his Megas knocked out of 6: no field | 1.47 | 1.77 | 1.90 |
-| Phase 2: the first Eclipse Finalis (flat boosts) | 1.20 | 0.47 | 0.97 |
-| Phase 2: the reworked field | 1.70 | 1.30 | 0.97 |
+| Phase 2, his Megas knocked out of 6: no field | 1.33 | 1.77 | 1.83 |
+| Phase 2: the first Eclipse Finalis (flat boosts) | 1.13 | 0.47 | 1.00 |
+| Phase 2: the second version (clock only) | 1.50 | 1.30 | 1.00 |
+| Phase 2: the third version (Eclipsed) | 1.53 | 1.20 | 1.03 |
 | Phase 3, battles the challenger won of 30 (and Pokémon it had left): no field | 30 (5.1) | 30 (5.2) | 30 (2.1) |
 | Phase 3: the first Eclipse Finalis | 15 (1.9) | 0 (0.0) | 28 (2.5) |
-| Phase 3: the reworked field | 30 (4.8) | 30 (5.0) | 28 (2.4) |
+| Phase 3: the second version | 30 (4.7) | 30 (5.0) | 28 (2.4) |
+| Phase 3: the third version | 30 (4.6) | 30 (4.5) | 27 (2.2) |
 
-Read: on the reworked field Kestrel's Phase 2 is as hard as on no field for a plain balanced team, harder for a team
-that leans on setting up and guarding (the flare and the blades), and much harder for a team of his own types
-(Syzygy cuts both ways and his are faster). It is easier than on the first version for two of the three teams, and
-**Phase 3 is much easier than on the first version**: Morwen costs a fresh team one to three Pokémon where she cost
-four to six. The first version multiplied nearly every move on his team by 1.25 to 1.5, gave Morwen a critical hit
-on every blade and raised his attack on every knockout; the rework took those away on purpose, and v8's Morwen (two
-pips, down from four bars) was tuned with them. If Phase 3 should bite as before, the lever is on her side (a third
-pip, or +2 for her Mega surge), not a field multiplier. Open, with Gemini and Reuben.
+Read: the status changes what the fight is about more than how hard it is. Phase 2 is where it was on the second
+version (as hard as no field for a plain balanced team, harder for one that sets up and guards, much harder for a
+team of his own types). Morwen takes about half a Pokémon more from a team that guards and heals. **Phase 3 is still
+far easier than on the first version**, which multiplied nearly every move on his team by 1.25 to 1.5, gave Morwen a
+critical hit on every blade and raised his attack on every knockout; v8's Morwen (two pips, down from four bars) was
+tuned with those. If Phase 3 should bite as before, the lever is on her side (a third pip, or +2 for her Mega
+surge), not a field multiplier. Open, with Gemini and Reuben.
+
+These numbers are from option A. The same proxy run on option B before the base data was synced had Mega Scizor's
+Speed, Sp. Atk and Sp. Def in the wrong order and Gallade's slicing moves without the Slicing flag (docs/SETUP.md).

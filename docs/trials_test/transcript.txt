@@ -58,7 +58,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   [Machoke 76/76 | Sizzlipede 52/52]
     |   Machoke used Rock Tomb!
     |     HP Sizzlipede (foe): 52 -> 0 / 52
-    |   It's super effective!
+    |   It's extremely effective!
     |   The opposing Sizzlipede fainted!
     |     xx fainted: Sizzlipede (foe)
     |   The crowd went wild for Machoke!
@@ -116,9 +116,8 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 2 ---
     |   [Machoke 76/76 | Houndour 52/52]
-    |   The opposing Houndour used Smog!
-    |   The opposing Houndour's attack missed!
-    |   Machoke used Rock Tomb!
+    |   Machoke used Karate Chop!
+    |   The pit erupted as Machoke pressed the attack!
     |     HP Houndour (foe): 52 -> 0 / 52
     |   It's super effective!
     |   The opposing Houndour fainted!
@@ -150,17 +149,27 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's evasiveness harshly fell!
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
-    |     HP Salandit (foe): 54 -> 27 / 54
+    |     HP Salandit (foe): 54 -> 25 / 54
     |   It's not very effective...
     |     (anim: StatDown)
     |   The opposing Salandit's Speed fell!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Machoke 76/76 | Salandit 27/54]
-    |   Machoke used Rock Tomb!
-    |     HP Salandit (foe): 27 -> 0 / 54
-    |   It's super effective!
+    |   [Machoke 76/76 | Salandit 25/54]
+    |   Ashkaar Officer Brakka used a Super Potion.
+    |     HP Salandit (foe): 25 -> 54 / 54
+    |   The opposing Salandit's HP was restored.
+    |   Machoke used Knock Off!
+    |     HP Salandit (foe): 54 -> 26 / 54
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Machoke 76/76 | Salandit 26/54]
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
+    |     HP Salandit (foe): 26 -> 0 / 54
+    |   It's not very effective...
     |   The opposing Salandit fainted!
     |     xx fainted: Salandit (foe)
     |   The crowd went wild for Machoke!
@@ -172,7 +181,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Numel!
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
-    | --- Turn 3 ---
+    | --- Turn 4 ---
     |   [Machoke 76/76 | Numel 59/59]
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
@@ -198,14 +207,14 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
-    | --- Turn 4 ---
+    | --- Turn 5 ---
     |   [Machoke 79/79 | Fletchinder 62/62]
     |   The opposing Fletchinder used Growl!
     |     (anim: StatDown)
     |   Machoke's Attack fell!
     |   Machoke used Rock Tomb!
     |     HP Fletchinder (foe): 62 -> 0 / 62
-    |   It's super effective!
+    |   It's extremely effective!
     |   The opposing Fletchinder fainted!
     |     xx fainted: Fletchinder (foe)
     |   The crowd went wild for Machoke!
@@ -250,11 +259,8 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 2 ---
     |   [Machoke 79/79 | Cinderpaw 68/68]
-    |   The wild Cinderpaw used Ember!
-    |     HP Machoke (player): 79 -> 57 / 79
-    |   Machoke used Vital Throw!
+    |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
-    |   Machoke slammed its foe into the cage!
     |     HP Cinderpaw (foe): 68 -> 0 / 68
     |   It's super effective!
     |   The wild Cinderpaw fainted!
@@ -659,19 +665,17 @@ Z: Aria (OCTAVE_SINGER v60) vs a neutral Snorlax
 
 --- Turn 3 ---
   [Snorlax 83/461 | Brine 150/389 PARALYSIS]
-    (anim: Paralysis)
-  The opposing Brine is paralyzed! It can't move!
-  Snorlax used Body Slam!
-    HP Brine (foe): 150 -> 0 / 389
-  The opposing Brine fainted!
-    xx fainted: Brine (foe)
-  Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
-  You defeated Chorister Aria!
-  The tide took the note. That's all right. It brings them back.
-  You got $5,520 for winning!
-  battle result code: 1
+  The opposing Brine used Scald!
+  The opposing Brine rode the waves into the attack!
+    HP Snorlax (player): 83 -> 0 / 461
+  Snorlax fainted!
+    xx fainted: Snorlax (player)
+  You have no more Pokémon that can fight!
+  You lost against Chorister Aria!
+  You gave $3,600 to the winner...
+  battle result code: 2
   
-RESULT: player won after 2 turn(s)
+RESULT: player lost after 2 turn(s)
 
 
 Z: Cadence (OCTAVE_SINGER v60) vs a neutral Snorlax
@@ -699,7 +703,7 @@ Z: Cadence (OCTAVE_SINGER v60) vs a neutral Snorlax
     xx fainted: Snorlax (player)
   You have no more Pokémon that can fight!
   You lost against Chorister Cadence!
-  You gave $3,600 to the winner...
+  You gave $1,052 to the winner...
   battle result code: 2
   
 RESULT: player lost after 0 turn(s)
@@ -738,7 +742,6 @@ Z: Sona (OCTAVE_SINGER v60) vs a neutral Snorlax
     xx fainted: Snorlax (player)
   You have no more Pokémon that can fight!
   You lost against Chorister Sona!
-  You gave $3,600 to the winner...
   battle result code: 2
   
 RESULT: player lost after 1 turn(s)
@@ -811,7 +814,6 @@ Z: Noct (OCTAVE_SINGER v60) vs a neutral Snorlax
     xx fainted: Snorlax (player)
   You have no more Pokémon that can fight!
   You lost against Chorister Noct!
-  You gave $2,972 to the winner...
   battle result code: 2
   
 RESULT: player lost after 4 turn(s)
@@ -3243,11 +3245,8 @@ RESULT: player lost after 5 turn(s)
     | 
     | --- Turn 2 ---
     |   [Swampert 183/195 | Doublade 140/140]
-    |   Swampert used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Doublade (foe): 140 -> 124 / 140
-    |   A critical hit!
-    |   It's not very effective...
+    |   Swampert used Protect!
+    |   Swampert protected itself!
     |   The opposing Doublade used Iron Defense!
     |     (anim: StatUp)
     |   The opposing Doublade's Defense rose sharply!
@@ -3257,19 +3256,21 @@ RESULT: player lost after 5 turn(s)
     |   Swampert restored a little HP using its Leftovers!
     | 
     | --- Turn 3 ---
-    |   [Swampert 195/195 | Doublade 124/140]
+    |   [Swampert 195/195 | Doublade 140/140]
+    |   The opposing Doublade used Shadow Sneak!
+    |     HP Swampert (player): 195 -> 163 / 195
     |   Swampert used Surf!
-    |     HP Doublade (foe): 124 -> 59 / 140
+    |     HP Doublade (foe): 140 -> 78 / 140
     |   Steam roars up from the cooling magma... (1 more)
-    |   The opposing Doublade used Iron Defense!
-    |     (anim: StatUp)
-    |   The opposing Doublade's Defense rose sharply!
     |   (end of round)
+    |     (anim: UseItem)
+    |     HP Swampert (player): 163 -> 175 / 195
+    |   Swampert restored a little HP using its Leftovers!
     | 
     | --- Turn 4 ---
-    |   [Swampert 195/195 | Doublade 59/140]
+    |   [Swampert 175/195 | Doublade 78/140]
     |   Swampert used Surf!
-    |     HP Doublade (foe): 59 -> 0 / 140
+    |     HP Doublade (foe): 78 -> 0 / 140
     | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
     |   The magma was quenched! It set into black glass, and steam roars from every crack!
     |   The opposing Doublade fainted!
@@ -3319,8 +3320,16 @@ RESULT: player lost after 5 turn(s)
   Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
   Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
   Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
-  Crucible Herald: DOWN! On the sand, honestly! The Crucible thanks the challenger!
-  Legate Varra Kosk: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
+  QUEST LOG: "Seven Bouts" Receive your brand from the Legate.
+  Crucible Herald: SEVEN! SEVEN FOR SEVEN! RING THE SAND!
+  Legate Varra Kosk: Seven bouts. No bag, no rest. And you didn't complain once, which I'm told is rarer than the winning.
+  Legate Varra Kosk: The Crucible's brand. Legion fighters will step aside for it on the Pyre Road. Some of them will want to fight you for it. Let them.
+  The Herald strikes the gong. Your brand goes up on the Wall of the Proven.
+  QUEST COMPLETE: "Seven Bouts"
+  You obtained a piece of Charcoal!
+  You put the piece of Charcoal in your Bag's Items pocket.
+  You obtained a Fire Stone!
+  You put the Fire Stone in your Bag's Items pocket.
     | talk CRUCIBLE_LEGATE
     | ====================
     |   (overworld message) Legate Varra Kosk: The Crucible's rite is seven bouts. Seven of the Legion, one after another, on the caldera floor.
@@ -3343,803 +3352,15 @@ RESULT: player lost after 5 turn(s)
     |   The power of the opposing Houndoom's Fire-type moves rose!
     | 
     | --- Turn 1 ---
-    |   [Swampert 195/195 | Houndoom 141/141]
-    |   The opposing Houndoom used Fire Fang!
-    |   The opposing Houndoom drew fire up from the magma!
-    |     HP Swampert (player): 195 -> 165 / 195
-    |   It's not very effective...
-    |   Swampert ignored orders!
-    |   Swampert used Protect!
-    |   But it failed!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Swampert (player): 165 -> 177 / 195
-    |   Swampert restored a little HP using its Leftovers!
-    | 
-    | --- Turn 2 ---
-    |   [Swampert 177/195 | Houndoom 141/141]
-    |   The opposing Houndoom used Fire Fang!
-    |   The opposing Houndoom drew fire up from the magma!
-    |     HP Swampert (player): 177 -> 146 / 195
-    |   It's not very effective...
-    |   Swampert used Surf!
-    |     HP Houndoom (foe): 141 -> 1 / 141
-    |   It's super effective!
-    |   Steam roars up from the cooling magma... (1 more)
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Swampert (player): 146 -> 158 / 195
-    |   Swampert restored a little HP using its Leftovers!
-    | 
-    | --- Turn 3 ---
-    |   [Swampert 158/195 | Houndoom 1/141]
-    |   The opposing Houndoom used Fire Fang!
-    |   The opposing Houndoom drew fire up from the magma!
-    |     HP Swampert (player): 158 -> 129 / 195
-    |   It's not very effective...
-    |   Swampert used Earthquake!
-    |     HP Houndoom (foe): 1 -> 0 / 141
-    |   It's super effective!
-    |   The opposing Houndoom fainted!
-    |     xx fainted: Houndoom (foe)
-    |   The ground heaves... the volcano is about to erupt!
-    |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Swampert (player): 129 -> 141 / 195
-    |   Swampert restored a little HP using its Leftovers!
-    |   The volcano erupted!
-    |     HP Swampert (player): 141 -> 129 / 195
-    |   Lava rained down around Swampert!
-    |   Ashkaar Soldier Orrin is about to send out Hariyama. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Soldier Orrin sent out Hariyama!
-    |     >> sent out (foe): Hariyama Lv.46 [THICKFAT]
-    | 
-    | --- Turn 4 ---
-    |   [Swampert 129/195 | Hariyama 204/204]
-    |   Swampert ignored orders!
-    |   Swampert used Earthquake!
-    |     HP Hariyama (foe): 204 -> 64 / 204
-    |   The ground heaves... the volcano is about to erupt!
-    |   The opposing Hariyama used Knock Off!
-    |     HP Swampert (player): 129 -> 88 / 195
-    |   Swampert dropped its Leftovers!
-    |   (end of round)
-    |   The volcano erupted!
-    |     HP Swampert (player): 88 -> 76 / 195
-    |   Lava rained down around Swampert!
-    |     HP Hariyama (foe): 64 -> 38 / 204
-    |   Lava rained down around the opposing Hariyama!
-    | 
-    | --- Turn 5 ---
-    |   [Swampert 76/195 | Hariyama 38/204]
-    |   Swampert used Earthquake!
-    |     HP Hariyama (foe): 38 -> 0 / 204
-    |   The opposing Hariyama fainted!
-    |     xx fainted: Hariyama (foe)
-    |   The ground heaves... the volcano is about to erupt!
-    |   You defeated Ashkaar Soldier Orrin!
-    |   Waited all morning for that. Worth it. Honestly.
-    |   You got $2,208 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ashkaar Soldier Tavi!
-    |   Ashkaar Soldier Tavi sent out Ponyta!
-    |     >> sent out (foe): Ponyta Lv.47 [FLASHFIRE]
-    |   Go! Swampert!
-    |     >> sent out (player): Swampert Lv.56 @LEFTOVERS [TORRENT]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    |   The power of the opposing Ponyta's Fire-type moves rose!
-    | 
-    | --- Turn 1 ---
-    |   [Swampert 76/195 | Ponyta 120/120]
-    |   The opposing Ponyta used Flame Wheel!
-    |   The opposing Ponyta drew fire up from the magma!
-    |     HP Swampert (player): 76 -> 43 / 195
-    |   It's not very effective...
-    |   Swampert ignored orders!
-    |   Swampert used Earthquake!
-    |     HP Ponyta (foe): 120 -> 0 / 120
-    |   It's super effective!
-    |   The opposing Ponyta fainted!
-    |     xx fainted: Ponyta (foe)
-    |   The ground heaves... the volcano is about to erupt!
-    |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Swampert (player): 43 -> 55 / 195
-    |   Swampert restored a little HP using its Leftovers!
-    |   The volcano erupted!
-    |     HP Swampert (player): 55 -> 43 / 195
-    |   Lava rained down around Swampert!
-    |   Ashkaar Soldier Tavi is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Soldier Tavi sent out Fletchinder!
-    |     >> sent out (foe): Fletchinder Lv.47 [FLAMEBODY]
-    | 
-    | --- Turn 2 ---
-    |   [Swampert 43/195 | Fletchinder 131/131]
-    |   The opposing Fletchinder used Acrobatics!
-    |     HP Swampert (player): 43 -> 0 / 195
-    |   A critical hit!
-    |   Swampert fainted!
-    |     xx fainted: Swampert (player)
-    |   (end of round)
-    |   You're in charge, Gyarados!
-    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
-    |     [ability: Gyarados (player)'s Intimidate]
-    |     (anim: StatDown)
-    |   The opposing Fletchinder's Attack fell!
-    | 
-    | --- Turn 3 ---
-    |   [Gyarados 189/189 | Fletchinder 131/131]
-    |   Gyarados used Waterfall!
-    |     HP Fletchinder (foe): 131 -> 0 / 131
-    |   It's super effective!
-    |     [ability: Fletchinder (foe)'s Flame Body]
-    |     (anim: Burn)
-    |   Gyarados was burned!
-    |   The opposing Fletchinder fainted!
-    |     xx fainted: Fletchinder (foe)
-    |   Gyarados is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   You defeated Ashkaar Soldier Tavi!
-    |   Three years on the Pyre Road. That was the best part. Don't tell anyone.
-    |   You got $2,256 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ashkaar Soldier Hollen!
-    |   Ashkaar Soldier Hollen sent out Camerupt!
-    |     >> sent out (foe): Camerupt Lv.47 [SOLIDROCK]
-    |   Go! Garchomp!
-    |     >> sent out (player): Garchomp Lv.56 @LEFTOVERS [SANDVEIL]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    | 
-    | --- Turn 1 ---
-    |   [Garchomp 204/204 | Camerupt 139/139]
-    |   Garchomp used Swords Dance!
-    |     (anim: StatUp)
-    |   Garchomp's Attack rose sharply!
-    |   The opposing Camerupt used Lava Plume!
-    |   The opposing Camerupt drew fire up from the magma!
-    |   The lava surged up with the opposing Camerupt!
-    |     HP Garchomp (player): 204 -> 149 / 204
-    |   It's not very effective...
-    |   The ground heaves... the volcano is about to erupt!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Garchomp (player): 149 -> 161 / 204
-    |   Garchomp restored a little HP using its Leftovers!
-    |   The volcano erupted!
-    |     HP Garchomp (player): 161 -> 148 / 204
-    |   Lava rained down around Garchomp!
-    |   The opposing Camerupt rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Camerupt's Special Attack rose!
-    | 
-    | --- Turn 2 ---
-    |   [Garchomp 148/204 | Camerupt 139/139]
-    |   Garchomp used Crunch!
-    |     HP Camerupt (foe): 139 -> 16 / 139
-    |   The opposing Camerupt used Lava Plume!
-    |   The opposing Camerupt drew fire up from the magma!
-    |   The lava surged up with the opposing Camerupt!
-    |     HP Garchomp (player): 148 -> 66 / 204
-    |   It's not very effective...
-    |   The ground heaves... the volcano is about to erupt!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Garchomp (player): 66 -> 78 / 204
-    |   Garchomp restored a little HP using its Leftovers!
-    |   The volcano erupted!
-    |     HP Garchomp (player): 78 -> 65 / 204
-    |   Lava rained down around Garchomp!
-    |   The opposing Camerupt rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Camerupt's Special Attack rose!
-    | 
-    | --- Turn 3 ---
-    |   [Garchomp 65/204 | Camerupt 16/139]
-    |   Garchomp ignored orders!
-    |   Garchomp used Swords Dance!
-    |     (anim: StatUp)
-    |   Garchomp's Attack rose sharply!
-    |   The opposing Camerupt used Lava Plume!
-    |   The opposing Camerupt drew fire up from the magma!
-    |   The lava surged up with the opposing Camerupt!
-    |     HP Garchomp (player): 65 -> 0 / 204
-    |   It's not very effective...
-    |   Garchomp fainted!
-    |     xx fainted: Garchomp (player)
-    |   The ground heaves... the volcano is about to erupt!
-    |   (end of round)
-    |   The volcano erupted!
-    |   The opposing Camerupt rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Camerupt's Special Attack rose!
-    |   Your opponent's weak! Get 'em, Gastrodon!
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
-    | 
-    | --- Turn 4 ---
-    |   [Gastrodon 207/207 | Camerupt 16/139]
-    |   Gastrodon used Earth Power!
-    |   Magma erupted from below!
-    |     HP Camerupt (foe): 16 -> 0 / 139
-    |   It's super effective!
-    |   The opposing Camerupt fainted!
-    |     xx fainted: Camerupt (foe)
-    |   The ground heaves... the volcano is about to erupt!
-    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |   The volcano erupted!
-    |     HP Gastrodon (player): 207 -> 194 / 207
-    |   Lava rained down around Gastrodon!
-    |   Ashkaar Soldier Hollen is about to send out Machoke. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Soldier Hollen sent out Machoke!
-    |     >> sent out (foe): Machoke Lv.48 [GUTS]
-    | 
-    | --- Turn 5 ---
-    |   [Gastrodon 194/207 | Machoke 152/152]
-    |   Gastrodon used Earth Power!
-    |   Magma erupted from below!
-    |     HP Machoke (foe): 152 -> 21 / 152
-    |   The ground heaves... the volcano is about to erupt!
-    |   The opposing Machoke used Knock Off!
-    |     HP Gastrodon (player): 194 -> 144 / 207
-    |   Gastrodon dropped its Leftovers!
-    |   (end of round)
-    |   The volcano erupted!
-    |     HP Gastrodon (player): 144 -> 131 / 207
-    |   Lava rained down around Gastrodon!
-    |     HP Machoke (foe): 21 -> 2 / 152
-    |   Lava rained down around the opposing Machoke!
-    | 
-    | --- Turn 6 ---
-    |   [Gastrodon 131/207 | Machoke 2/152]
-    |   Gastrodon ignored orders!
-    |   Gastrodon used Recover!
-    |     HP Gastrodon (player): 131 -> 207 / 207
-    |   Gastrodon's HP was restored.
-    |   The opposing Machoke used Low Sweep!
-    |     HP Gastrodon (player): 207 -> 157 / 207
-    |     (anim: StatDown)
-    |   Gastrodon's Speed fell!
-    |   (end of round)
-    | 
-    | --- Turn 7 ---
-    |   [Gastrodon 157/207 | Machoke 2/152]
-    |   The opposing Machoke used Low Sweep!
-    |     HP Gastrodon (player): 157 -> 107 / 207
-    |     (anim: StatDown)
-    |   Gastrodon's Speed fell!
-    |   Gastrodon used Surf!
-    |     HP Machoke (foe): 2 -> 0 / 152
-    |   Steam roars up from the cooling magma... (1 more)
-    |   The opposing Machoke fainted!
-    |     xx fainted: Machoke (foe)
-    |   You defeated Ashkaar Soldier Hollen!
-    |   The Slag Ward says hello. Loudly.
-    |   You got $2,304 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ember-Rider Ilka!
-    |   Ember-Rider Ilka sent out Growlithe and Torkoal!
-    |     >> sent out (foe): Growlithe Lv.48 [INTIMIDATE]
-    |     >> sent out (foe): Torkoal Lv.48 [WHITESMOKE]
-    |   Go! Gyarados and Lucario!
-    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
-    |     >> sent out (player): Lucario Lv.56 @LEFTOVERS [STEADFAST]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    |     [ability: Gyarados (player)'s Intimidate]
-    |     (anim: StatDown)
-    |   The opposing Growlithe's Attack fell!
-    |     [ability: Torkoal (foe)'s White Smoke]
-    |   The opposing Torkoal's stats cannot be lowered!
-    |     [ability: Growlithe (foe)'s Intimidate]
-    |     (anim: StatDown)
-    |   Gyarados's Attack fell!
-    |     (anim: StatDown)
-    |   Lucario's Attack fell!
-    | 
-    | --- Turn 1 ---
-    |   [Gyarados 189/189 BURN | Growlithe 128/128 | Lucario 161/161 | Torkoal 142/142]
-    |   Lucario ignored orders!
-    |   Lucario used Extreme Speed!
-    |     HP Growlithe (foe): 128 -> 75 / 128
-    |   Gyarados used Ice Fang!
-    |   The ice melted before it could land...
-    |     HP Growlithe (foe): 75 -> 68 / 128
-    |   It's not very effective...
-    |   The opposing Growlithe used Fire Fang!
-    |   The opposing Growlithe drew fire up from the magma!
-    |     HP Lucario (player): 161 -> 80 / 161
-    |   It's super effective!
-    |   The opposing Torkoal used Lava Plume!
-    |   The opposing Torkoal drew fire up from the magma!
-    |   The lava surged up with the opposing Torkoal!
-    |     HP Growlithe (foe): 68 -> 11 / 128
-    |     HP Gyarados (player): 189 -> 157 / 189
-    |     HP Lucario (player): 80 -> 0 / 161
-    |   It's not very effective on Gyarados...
-    |   It's not very effective on the opposing Growlithe...
-    |   It's super effective on Lucario!
-    |   Lucario fainted!
-    |     xx fainted: Lucario (player)
-    |   The ground heaves... the volcano is about to erupt!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 157 -> 168 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Gyarados (player): 168 -> 157 / 189
-    |   Gyarados was hurt by its burn!
-    |   The volcano erupted!
-    |   The opposing Growlithe rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Growlithe's Attack rose!
-    |   The opposing Torkoal rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Torkoal's Special Attack rose!
-    |   Your opponent's weak! Get 'em, Gastrodon!
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
-    | 
-    | --- Turn 2 ---
-    |   [Gyarados 157/189 BURN | Growlithe 11/128 | Gastrodon 107/207 | Torkoal 142/142]
-    |   Gyarados used Crunch!
-    |     HP Growlithe (foe): 11 -> 0 / 128
-    |   The opposing Growlithe fainted!
-    |     xx fainted: Growlithe (foe)
-    |   Gyarados is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   Gastrodon used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Torkoal (foe): 142 -> 127 / 142
-    |   It's not very effective...
-    |   The opposing Torkoal used Body Slam!
-    |     HP Gastrodon (player): 107 -> 75 / 207
-    |     (anim: Paralysis)
-    |   Gastrodon is paralyzed! It may be unable to move!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 157 -> 168 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 75 -> 87 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Gyarados (player): 168 -> 157 / 189
-    |   Gyarados was hurt by its burn!
-    |   Ember-Rider Ilka sent out Salazzle!
-    |     >> sent out (foe): Salazzle Lv.48 [CORROSION]
-    | 
-    | --- Turn 3 ---
-    |   [Gyarados 157/189 BURN | Salazzle 140/140 | Gastrodon 87/207 PARALYSIS | Torkoal 127/142]
-    |   The opposing Salazzle used Knock Off!
-    |     HP Gyarados (player): 157 -> 129 / 189
-    |   Gyarados dropped its Leftovers!
-    |   Gyarados won't obey!
-    |   The opposing Torkoal used Lava Plume!
-    |   The opposing Torkoal drew fire up from the magma!
-    |   The lava surged up with the opposing Torkoal!
-    |     HP Salazzle (foe): 140 -> 60 / 140
-    |     HP Gyarados (player): 129 -> 82 / 189
-    |     HP Gastrodon (player): 87 -> 37 / 207
-    |   It's not very effective on Gyarados...
-    |   It's not very effective on the opposing Salazzle...
-    |   It's not very effective on Gastrodon...
-    |   The ground heaves... the volcano is about to erupt!
-    |   Gastrodon won't obey!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 37 -> 49 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Gyarados (player): 82 -> 71 / 189
-    |   Gyarados was hurt by its burn!
-    |   The volcano erupted!
-    |   The opposing Salazzle rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Salazzle's Special Attack rose!
-    |   The opposing Torkoal rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Torkoal's Special Attack rose!
-    |     HP Gastrodon (player): 49 -> 36 / 207
-    |   Lava rained down around Gastrodon!
-    | 
-    | --- Turn 4 ---
-    |   [Gyarados 71/189 BURN | Salazzle 60/140 | Gastrodon 36/207 PARALYSIS | Torkoal 127/142]
-    |   The opposing Salazzle used Knock Off!
-    |     HP Gastrodon (player): 36 -> 6 / 207
-    |   Gastrodon dropped its Leftovers!
-    |   Gyarados used Ice Fang!
-    |   The ice melted before it could land...
-    |     HP Torkoal (foe): 127 -> 124 / 142
-    |   It's not very effective...
-    |   The opposing Torkoal used Lava Plume!
-    |   The opposing Torkoal drew fire up from the magma!
-    |   The lava surged up with the opposing Torkoal!
-    |     HP Salazzle (foe): 60 -> 0 / 140
-    |     HP Gyarados (player): 71 -> 4 / 189
-    |     HP Gastrodon (player): 6 -> 0 / 207
-    |   It's not very effective on Gyarados...
-    |   It's not very effective on the opposing Salazzle...
-    |   It's not very effective on Gastrodon...
-    |   The opposing Salazzle fainted!
-    |     xx fainted: Salazzle (foe)
-    |   Gastrodon fainted!
-    |     xx fainted: Gastrodon (player)
-    |   The ground heaves... the volcano is about to erupt!
-    |   (end of round)
-    |     (anim: Burn)
-    |     HP Gyarados (player): 4 -> 0 / 189
-    |   Gyarados was hurt by its burn!
-    |   Gyarados fainted!
-    |     xx fainted: Gyarados (player)
-    |   The volcano erupted!
-    |   The opposing Torkoal rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Torkoal's Special Attack rose!
-    |   Go for it, Milotic!
-    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
-    | 
-    | --- Turn 5 ---
-    |   [Milotic 189/189 | Torkoal 124/142]
-    |   Milotic used Surf!
-    |     HP Torkoal (foe): 124 -> 0 / 142
-    |   A critical hit!
-    |   It's super effective!
-    |   Steam roars up from the cooling magma... (1 more)
-    |   The opposing Torkoal fainted!
-    |     xx fainted: Torkoal (foe)
-    |   Milotic is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   You defeated Ember-Rider Ilka!
-    |   Two at once and still not enough. Fair's fair.
-    |   You got $3,840 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT FIVE! Legionnaire Senna! She asked to be fifth! She says the fifth bout is where people start lying to themselves!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ashkaar Soldier Senna!
-    |   Ashkaar Soldier Senna sent out Gabite!
-    |     >> sent out (foe): Gabite Lv.49 [ROUGHSKIN]
-    |   Go! Milotic!
-    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    | 
-    | --- Turn 1 ---
-    |   [Milotic 189/189 | Gabite 146/146]
-    |   Milotic used Toxic!
-    |     (anim: Toxic)
-    |   The opposing Gabite was badly poisoned!
-    |   The opposing Gabite used Bite!
-    |     HP Milotic (player): 189 -> 159 / 189
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 159 -> 170 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |     (anim: Toxic)
-    |     HP Gabite (foe): 146 -> 137 / 146
-    |   The opposing Gabite was hurt by poison!
-    | 
-    | --- Turn 2 ---
-    |   [Milotic 170/189 | Gabite 137/146 POISON]
-    |   Milotic used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Gabite (foe): 137 -> 0 / 146
-    |   It's super effective!
-    |   The opposing Gabite fainted!
-    |     xx fainted: Gabite (foe)
-    |   Milotic is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 170 -> 181 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |   Ashkaar Soldier Senna sent out Monferno!
-    |     >> sent out (foe): Monferno Lv.49 [IRONFIST]
-    | 
-    | --- Turn 3 ---
-    |   [Milotic 181/189 | Monferno 142/142]
-    |   Milotic ignored orders!
-    |   Milotic used Toxic!
-    |   Milotic's attack missed!
-    |   The opposing Monferno used Flame Wheel!
-    |   The opposing Monferno drew fire up from the magma!
-    |     HP Milotic (player): 181 -> 151 / 189
-    |   It's not very effective...
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 151 -> 162 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    | 
-    | --- Turn 4 ---
-    |   [Milotic 162/189 | Monferno 142/142]
-    |   Milotic used Surf!
-    |     HP Monferno (foe): 142 -> 0 / 142
-    |   It's super effective!
-    |   Steam roars up from the cooling magma... (1 more)
-    |   The opposing Monferno fainted!
-    |     xx fainted: Monferno (foe)
-    |   You defeated Ashkaar Soldier Senna!
-    |   Fifth bout. Nobody's lying to themselves now.
-    |   You got $2,352 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ashkaar Soldier Rusk!
-    |   Ashkaar Soldier Rusk sent out Shelgon!
-    |     >> sent out (foe): Shelgon Lv.49 [ROCKHEAD]
-    |   Go! Milotic!
-    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    | 
-    | --- Turn 1 ---
-    |   [Milotic 162/189 | Shelgon 143/143]
-    |   Milotic used Toxic!
-    |     (anim: Toxic)
-    |   The opposing Shelgon was badly poisoned!
-    |   The opposing Shelgon used Dragon Claw!
-    |     HP Milotic (player): 162 -> 101 / 189
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 101 -> 112 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |     (anim: Toxic)
-    |     HP Shelgon (foe): 143 -> 135 / 143
-    |   The opposing Shelgon was hurt by poison!
-    | 
-    | --- Turn 2 ---
-    |   [Milotic 112/189 | Shelgon 135/143 POISON]
-    |   Milotic ignored orders!
-    |   Milotic used Recover!
-    |     HP Milotic (player): 112 -> 189 / 189
-    |   Milotic's HP was restored.
-    |   The opposing Shelgon used Crunch!
-    |     HP Milotic (player): 189 -> 150 / 189
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 150 -> 161 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |     (anim: Toxic)
-    |     HP Shelgon (foe): 135 -> 118 / 143
-    |   The opposing Shelgon was hurt by poison!
-    | 
-    | --- Turn 3 ---
-    |   [Milotic 161/189 | Shelgon 118/143 POISON]
-    |   Milotic ignored orders!
-    |   Milotic used Toxic!
-    |   The opposing Shelgon is already poisoned!
-    |   The opposing Shelgon used Headbutt!
-    |     HP Milotic (player): 161 -> 124 / 189
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 124 -> 135 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |     (anim: Toxic)
-    |     HP Shelgon (foe): 118 -> 92 / 143
-    |   The opposing Shelgon was hurt by poison!
-    | 
-    | --- Turn 4 ---
-    |   [Milotic 135/189 | Shelgon 92/143 POISON]
-    |   Ashkaar Soldier Rusk withdrew Shelgon!
-    |     << recalled: Shelgon (foe)
-    |   Ashkaar Soldier Rusk sent out Pignite!
-    |     >> sent out (foe): Pignite Lv.49 [THICKFAT]
-    |   Milotic used Surf!
-    |     HP Pignite (foe): 167 -> 0 / 167
-    |   It's super effective!
-    |   Steam roars up from the cooling magma... (1 more)
-    |   The opposing Pignite fainted!
-    |     xx fainted: Pignite (foe)
-    |   Milotic is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 135 -> 146 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |   Ashkaar Soldier Rusk sent out Shelgon!
-    |     >> sent out (foe): Shelgon Lv.49 [ROCKHEAD]
-    | 
-    | --- Turn 5 ---
-    |   [Milotic 146/189 | Shelgon 92/143 POISON]
-    |   Milotic ignored orders!
-    |   Milotic used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Shelgon (foe): 92 -> 15 / 143
-    |   It's super effective!
-    |   The opposing Shelgon used Headbutt!
-    |     HP Milotic (player): 146 -> 110 / 189
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 110 -> 121 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |     (anim: Toxic)
-    |     HP Shelgon (foe): 15 -> 7 / 143
-    |   The opposing Shelgon was hurt by poison!
-    | 
-    | --- Turn 6 ---
-    |   [Milotic 121/189 | Shelgon 7/143 POISON]
-    |   Milotic pretended not to notice!
-    |   The opposing Shelgon used Dragon Claw!
-    |     HP Milotic (player): 121 -> 58 / 189
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 58 -> 69 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |     (anim: Toxic)
-    |     HP Shelgon (foe): 7 -> 0 / 143
-    |   The opposing Shelgon was hurt by poison!
-    |   The opposing Shelgon fainted!
-    |     xx fainted: Shelgon (foe)
-    |   You defeated Ashkaar Soldier Rusk!
-    |   ...
-    |   You got $2,352 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
-    |   (overworld message) Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
-    | 
-    | --- Battle start ---
-    |   field: DRAGONS_DEN | weather: None | terrain: None
-    |   You are challenged by Ashkaar Officer Corran!
-    |   Ashkaar Officer Corran sent out Dragonair!
-    |     >> sent out (foe): Dragonair Lv.50 [MARVELSCALE]
-    |   Go! Milotic!
-    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
-    | ## FIELD CHANGE: NONE -> DRAGONS_DEN
-    |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
-    | 
-    | --- Turn 1 ---
-    |   [Milotic 69/189 | Dragonair 142/142]
-    |   Milotic ignored orders!
-    |   Milotic used Recover!
-    |     HP Milotic (player): 69 -> 164 / 189
-    |   Milotic's HP was restored.
-    |   The opposing Dragonair used Dragon Tail!
-    |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Milotic (player): 164 -> 92 / 189
-    |   The wyrm statues' eyes begin to glow... (3 more)
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 92 -> 103 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    | 
-    | --- Turn 2 ---
-    |   [Milotic 103/189 | Dragonair 142/142]
-    |   Milotic won't obey!
-    |   The opposing Dragonair used Agility!
-    |     (anim: StatUp)
-    |   The opposing Dragonair's Speed rose sharply!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 103 -> 114 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    | 
-    | --- Turn 3 ---
-    |   [Milotic 114/189 | Dragonair 142/142]
-    |   Milotic ignored orders!
-    |   Milotic used Surf!
-    |   The lair's heat boiled the water away...
-    |     HP Dragonair (foe): 142 -> 102 / 142
-    |   A critical hit!
-    |   It's not very effective...
-    |   Steam hisses from the cooling magma... (2 more)
-    |   The opposing Dragonair used Dragon Tail!
-    |   The opposing Dragonair's attack missed!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 114 -> 125 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    | 
-    | --- Turn 4 ---
-    |   [Milotic 125/189 | Dragonair 102/142]
-    |   Milotic used Ice Beam!
-    |   The lair's heat sapped the cold...
-    |     HP Dragonair (foe): 102 -> 32 / 142
-    |   It's super effective!
-    |   Steam hisses from the cooling magma... (1 more)
-    |   The opposing Dragonair used Dragon Tail!
-    |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Milotic (player): 125 -> 50 / 189
-    |   The wyrm statues' eyes begin to glow... (2 more)
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 50 -> 61 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    | 
-    | --- Turn 5 ---
-    |   [Milotic 61/189 | Dragonair 32/142]
-    |   Milotic used Ice Beam!
-    |   The lair's heat sapped the cold...
-    |     HP Dragonair (foe): 32 -> 0 / 142
-    |   It's super effective!
-    | ## FIELD CHANGE: DRAGONS_DEN -> CAVE
-    |   The magma cooled to stone... The den falls cold and silent.
-    |   The opposing Dragonair fainted!
-    |     xx fainted: Dragonair (foe)
-    |   Milotic is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 61 -> 72 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |   Ashkaar Officer Corran sent out Hakamo-o!
-    |     >> sent out (foe): Hakamo-o Lv.50 [BULLETPROOF]
-    | 
-    | --- Turn 6 ---
-    |   [Milotic 72/189 | Hakamo-o 136/136]
-    |   Milotic turned away!
-    |   The opposing Hakamo-o used Dragon Claw!
-    |     HP Milotic (player): 72 -> 0 / 189
-    |   A critical hit!
-    |   Milotic fainted!
-    |     xx fainted: Milotic (player)
-    |   You have no more Pokémon that can fight!
-    |   You lost against Ashkaar Officer Corran!
-    |   You gave $4,480 to the winner...
-    |   battle result code: 2
-    |   (overworld message) Crucible Herald: DOWN! On the sand, honestly! The Crucible thanks the challenger!
-    |   (overworld message) Legate Varra Kosk: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
--- talk CRUCIBLE_LEGATE
-  Legate Varra Kosk: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
-  Fight the seven bouts?
-  Crucible Herald: ON THE SAND! FROM ELOWEN, WITH A WARDEN'S BADGES AND NOBODY'S PAPERS: CHALLENGER \PN!
-  Crucible Herald: BOUT ONE! Recruit Orrin! He's been waiting all morning and he's said so, under oath, four times!
-  Crucible Herald: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
-  Crucible Herald: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
-  Crucible Herald: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
-  Crucible Herald: BOUT FIVE! Legionnaire Senna! She asked to be fifth! She says the fifth bout is where people start lying to themselves!
-  Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
-  Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
-  Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
-  QUEST LOG: "Seven Bouts" Receive your brand from the Legate.
-  Crucible Herald: SEVEN! SEVEN FOR SEVEN! RING THE SAND!
-  Legate Varra Kosk: Seven bouts. No bag, no rest. And you didn't complain once, which I'm told is rarer than the winning.
-  Legate Varra Kosk: The Crucible's brand. Legion fighters will step aside for it on the Pyre Road. Some of them will want to fight you for it. Let them.
-  The Herald strikes the gong. Your brand goes up on the Wall of the Proven.
-  QUEST COMPLETE: "Seven Bouts"
-  You obtained a piece of Charcoal!
-  You put the piece of Charcoal in your Bag's Items pocket.
-  You obtained a Fire Stone!
-  You put the Fire Stone in your Bag's Items pocket.
-    | talk CRUCIBLE_LEGATE
-    | ====================
-    |   (overworld message) Legate Varra Kosk: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
-    |   (overworld message) Fight the seven bouts?
-    |   (overworld message) Crucible Herald: ON THE SAND! FROM ELOWEN, WITH A WARDEN'S BADGES AND NOBODY'S PAPERS: CHALLENGER \PN!
-    |   (overworld message) Crucible Herald: BOUT ONE! Recruit Orrin! He's been waiting all morning and he's said so, under oath, four times!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ashkaar Soldier Orrin!
-    |   Ashkaar Soldier Orrin sent out Houndoom!
-    |     >> sent out (foe): Houndoom Lv.46 [FLASHFIRE]
-    |   Go! Swampert!
-    |     >> sent out (player): Swampert Lv.56 @LEFTOVERS [TORRENT]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    |   The power of the opposing Houndoom's Fire-type moves rose!
-    | 
-    | --- Turn 1 ---
-    |   [Swampert 195/195 | Houndoom 141/141]
-    |   The opposing Houndoom used Fire Fang!
-    |   The opposing Houndoom drew fire up from the magma!
-    |     HP Swampert (player): 195 -> 144 / 195
-    |   A critical hit!
-    |   It's not very effective...
+    |   [Swampert 60000/60000 | Houndoom 141/141]
+    |   The opposing Houndoom used Smog!
+    |     HP Swampert (player): 60000 -> 59995 / 60000
+    |   It's mostly ineffective...
+    |     (anim: Poison)
+    |   Swampert was poisoned!
     |   Swampert used Earthquake!
     |     HP Houndoom (foe): 141 -> 0 / 141
+    |   A critical hit!
     |   It's super effective!
     |   The opposing Houndoom fainted!
     |     xx fainted: Houndoom (foe)
@@ -4147,70 +3368,38 @@ RESULT: player lost after 5 turn(s)
     |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Swampert (player): 144 -> 156 / 195
+    |     HP Swampert (player): 59995 -> 60000 / 60000
     |   Swampert restored a little HP using its Leftovers!
+    |     (anim: Poison)
+    |     HP Swampert (player): 60000 -> 52500 / 60000
+    |   Swampert was hurt by poison!
     |   The volcano erupted!
-    |     HP Swampert (player): 156 -> 144 / 195
+    |     HP Swampert (player): 52500 -> 48750 / 60000
     |   Lava rained down around Swampert!
     |   Ashkaar Soldier Orrin is about to send out Hariyama. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Orrin sent out Hariyama!
     |     >> sent out (foe): Hariyama Lv.46 [THICKFAT]
     | 
     | --- Turn 2 ---
-    |   [Swampert 144/195 | Hariyama 204/204]
-    |   Swampert used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Hariyama (foe): 204 -> 189 / 204
+    |   [Swampert 48750/60000 POISON | Hariyama 204/204]
+    |   Swampert used Earthquake!
+    |     HP Hariyama (foe): 204 -> 7 / 204
+    |   A critical hit!
+    |   The ground heaves... the volcano is about to erupt!
     |   The opposing Hariyama used Knock Off!
-    |     HP Swampert (player): 144 -> 102 / 195
+    |     HP Swampert (player): 48750 -> 48709 / 60000
     |   Swampert dropped its Leftovers!
     |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Swampert 102/195 | Hariyama 189/204]
-    |   Swampert used Earthquake!
-    |     HP Hariyama (foe): 189 -> 54 / 204
-    |   The ground heaves... the volcano is about to erupt!
-    |   The opposing Hariyama used Force Palm!
-    |     HP Swampert (player): 102 -> 58 / 195
-    |     (anim: Paralysis)
-    |   Swampert is paralyzed! It may be unable to move!
-    |   (end of round)
+    |     (anim: Poison)
+    |     HP Swampert (player): 48709 -> 41209 / 60000
+    |   Swampert was hurt by poison!
     |   The volcano erupted!
-    |     HP Hariyama (foe): 54 -> 28 / 204
-    |   Lava rained down around the opposing Hariyama!
-    |     HP Swampert (player): 58 -> 46 / 195
+    |     HP Swampert (player): 41209 -> 37459 / 60000
     |   Lava rained down around Swampert!
-    | 
-    | --- Turn 4 ---
-    |   [Swampert 46/195 PARALYSIS | Hariyama 28/204]
-    |     (anim: Paralysis)
-    |   Swampert is paralyzed! It can't move!
-    |   The opposing Hariyama used Vital Throw!
-    |     HP Swampert (player): 46 -> 2 / 195
-    |   (end of round)
-    | 
-    | --- Turn 5 ---
-    |   [Swampert 2/195 PARALYSIS | Hariyama 28/204]
-    |   The opposing Hariyama used Force Palm!
-    |     HP Swampert (player): 2 -> 0 / 195
-    |   Swampert fainted!
-    |     xx fainted: Swampert (player)
-    |   (end of round)
-    |   Your opponent's weak! Get 'em, Gastrodon!
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
-    | 
-    | --- Turn 6 ---
-    |   [Gastrodon 207/207 | Hariyama 28/204]
-    |   The opposing Hariyama used Knock Off!
-    |     HP Gastrodon (player): 207 -> 152 / 207
-    |   Gastrodon dropped its Leftovers!
-    |   Gastrodon used Surf!
-    |     HP Hariyama (foe): 28 -> 0 / 204
-    |   Steam roars up from the cooling magma... (1 more)
+    |     HP Hariyama (foe): 7 -> 0 / 204
+    |   Lava rained down around the opposing Hariyama!
     |   The opposing Hariyama fainted!
     |     xx fainted: Hariyama (foe)
-    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   You defeated Ashkaar Soldier Orrin!
     |   Waited all morning for that. Worth it. Honestly.
     |   You got $2,208 for winning!
@@ -4222,46 +3411,72 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Ashkaar Soldier Tavi!
     |   Ashkaar Soldier Tavi sent out Ponyta!
     |     >> sent out (foe): Ponyta Lv.47 [FLASHFIRE]
-    |   Go! Garchomp!
-    |     >> sent out (player): Garchomp Lv.56 @LEFTOVERS [SANDVEIL]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.56 @LEFTOVERS [TORRENT]
     | ## FIELD CHANGE: NONE -> VOLCANIC
     |   Magma churns across the battlefield!
     |   The power of the opposing Ponyta's Fire-type moves rose!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 204/204 | Ponyta 120/120]
-    |   Garchomp used Swords Dance!
-    |     (anim: StatUp)
-    |   Garchomp's Attack rose sharply!
-    |   The opposing Ponyta used Flame Wheel!
-    |   The opposing Ponyta drew fire up from the magma!
-    |     HP Garchomp (player): 204 -> 175 / 204
-    |   It's not very effective...
+    |   [Swampert 1/60000 POISON | Ponyta 120/120]
+    |   Good job, Swampert! Come back!
+    |     << recalled: Swampert (player)
+    |   You're in charge, Gastrodon!
+    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
+    |   The opposing Ponyta used Stomp!
+    |     HP Gastrodon (player): 207 -> 180 / 207
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Garchomp (player): 175 -> 187 / 204
-    |   Garchomp restored a little HP using its Leftovers!
+    |     HP Gastrodon (player): 180 -> 192 / 207
+    |   Gastrodon restored a little HP using its Leftovers!
     | 
     | --- Turn 2 ---
-    |   [Garchomp 187/204 | Ponyta 120/120]
-    |   Garchomp used Dragon Claw!
+    |   [Gastrodon 192/207 | Ponyta 120/120]
+    |   The opposing Ponyta used Flame Wheel!
+    |   The opposing Ponyta drew fire up from the magma!
+    |     HP Gastrodon (player): 192 -> 150 / 207
+    |   It's not very effective...
+    |   Gastrodon used Earth Power!
+    |   Magma erupted from below!
     |     HP Ponyta (foe): 120 -> 0 / 120
-    |   A critical hit!
+    |   It's super effective!
     |   The opposing Ponyta fainted!
     |     xx fainted: Ponyta (foe)
-    |   Garchomp is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   The ground heaves... the volcano is about to erupt!
+    |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Garchomp (player): 187 -> 199 / 204
-    |   Garchomp restored a little HP using its Leftovers!
+    |     HP Gastrodon (player): 150 -> 162 / 207
+    |   Gastrodon restored a little HP using its Leftovers!
+    |   The volcano erupted!
+    |     HP Gastrodon (player): 162 -> 149 / 207
+    |   Lava rained down around Gastrodon!
     |   Ashkaar Soldier Tavi is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Tavi sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.47 [FLAMEBODY]
     | 
     | --- Turn 3 ---
-    |   [Garchomp 199/204 | Fletchinder 131/131]
-    |   Garchomp used Crunch!
+    |   [Gastrodon 149/207 | Fletchinder 131/131]
+    |   The opposing Fletchinder used Acrobatics!
+    |     HP Gastrodon (player): 149 -> 83 / 207
+    |   Gastrodon ignored orders!
+    |   Gastrodon used Recover!
+    |     HP Gastrodon (player): 83 -> 187 / 207
+    |   Gastrodon's HP was restored.
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Gastrodon (player): 187 -> 199 / 207
+    |   Gastrodon restored a little HP using its Leftovers!
+    | 
+    | --- Turn 4 ---
+    |   [Gastrodon 199/207 | Fletchinder 131/131]
+    |   The opposing Fletchinder used Acrobatics!
+    |     HP Gastrodon (player): 199 -> 140 / 207
+    |   Gastrodon used Surf!
     |     HP Fletchinder (foe): 131 -> 0 / 131
+    |   It's super effective!
+    |   Steam roars up from the cooling magma... (1 more)
     |   The opposing Fletchinder fainted!
     |     xx fainted: Fletchinder (foe)
     |   You defeated Ashkaar Soldier Tavi!
@@ -4275,56 +3490,81 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Ashkaar Soldier Hollen!
     |   Ashkaar Soldier Hollen sent out Camerupt!
     |     >> sent out (foe): Camerupt Lv.47 [SOLIDROCK]
-    |   Go! Garchomp!
-    |     >> sent out (player): Garchomp Lv.56 @LEFTOVERS [SANDVEIL]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.56 @LEFTOVERS [TORRENT]
     | ## FIELD CHANGE: NONE -> VOLCANIC
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 199/204 | Camerupt 139/139]
-    |   Garchomp used Earthquake!
+    |   [Swampert 1/60000 POISON | Camerupt 139/139]
+    |   Good job, Swampert! Come back!
+    |     << recalled: Swampert (player)
+    |   You're in charge, Gastrodon!
+    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
+    |   The opposing Camerupt used Earth Power!
+    |   Magma erupted from below!
+    |     HP Gastrodon (player): 140 -> 66 / 207
+    |   The ground heaves... the volcano is about to erupt!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Gastrodon (player): 66 -> 78 / 207
+    |   Gastrodon restored a little HP using its Leftovers!
+    |   The volcano erupted!
+    |     HP Gastrodon (player): 78 -> 65 / 207
+    |   Lava rained down around Gastrodon!
+    |   The opposing Camerupt rode the eruption!
+    |     (anim: StatUp)
+    |   The opposing Camerupt's Special Attack rose!
+    | 
+    | --- Turn 2 ---
+    |   [Gastrodon 65/207 | Camerupt 139/139]
+    |   Gastrodon used Earth Power!
+    |   Magma erupted from below!
     |     HP Camerupt (foe): 139 -> 0 / 139
     |   It's super effective!
     |   The opposing Camerupt fainted!
     |     xx fainted: Camerupt (foe)
     |   The ground heaves... the volcano is about to erupt!
-    |   Garchomp is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Garchomp (player): 199 -> 204 / 204
-    |   Garchomp restored a little HP using its Leftovers!
+    |     HP Gastrodon (player): 65 -> 77 / 207
+    |   Gastrodon restored a little HP using its Leftovers!
     |   The volcano erupted!
-    |     HP Garchomp (player): 204 -> 191 / 204
-    |   Lava rained down around Garchomp!
+    |     HP Gastrodon (player): 77 -> 64 / 207
+    |   Lava rained down around Gastrodon!
     |   Ashkaar Soldier Hollen is about to send out Machoke. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Hollen sent out Machoke!
     |     >> sent out (foe): Machoke Lv.48 [GUTS]
     | 
-    | --- Turn 2 ---
-    |   [Garchomp 191/204 | Machoke 152/152]
-    |   Garchomp turned away!
-    |   The opposing Machoke used Knock Off!
-    |     HP Garchomp (player): 191 -> 152 / 204
-    |   Garchomp dropped its Leftovers!
-    |   (end of round)
-    | 
     | --- Turn 3 ---
-    |   [Garchomp 152/204 | Machoke 152/152]
-    |   Garchomp used Crunch!
-    |     HP Machoke (foe): 152 -> 124 / 152
-    |   It's not very effective...
-    |     (anim: StatDown)
-    |   The opposing Machoke's Defense fell!
-    |   The opposing Machoke used Strength!
-    |     HP Garchomp (player): 152 -> 122 / 204
+    |   [Gastrodon 64/207 | Machoke 152/152]
+    |   Gastrodon used Earth Power!
+    |   Magma erupted from below!
+    |     HP Machoke (foe): 152 -> 28 / 152
+    |   The ground heaves... the volcano is about to erupt!
+    |   The opposing Machoke used Knock Off!
+    |     HP Gastrodon (player): 64 -> 10 / 207
+    |   Gastrodon dropped its Leftovers!
     |   (end of round)
+    |   The volcano erupted!
+    |     HP Gastrodon (player): 10 -> 0 / 207
+    |   Lava rained down around Gastrodon!
+    |   Gastrodon fainted!
+    |     xx fainted: Gastrodon (player)
+    |     HP Machoke (foe): 28 -> 9 / 152
+    |   Lava rained down around the opposing Machoke!
+    |   Your opponent's weak! Get 'em, Lucario!
+    |     >> sent out (player): Lucario Lv.56 @LEFTOVERS [STEADFAST]
     | 
     | --- Turn 4 ---
-    |   [Garchomp 122/204 | Machoke 124/152]
-    |   Garchomp used Dragon Claw!
-    |     HP Machoke (foe): 124 -> 0 / 152
+    |   [Lucario 161/161 | Machoke 9/152]
+    |   Lucario used Flash Cannon!
+    |     HP Machoke (foe): 9 -> 0 / 152
     |   The opposing Machoke fainted!
     |     xx fainted: Machoke (foe)
+    |   Lucario is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   You defeated Ashkaar Soldier Hollen!
     |   The Slag Ward says hello. Loudly.
     |   You got $2,304 for winning!
@@ -4337,97 +3577,67 @@ RESULT: player lost after 5 turn(s)
     |   Ember-Rider Ilka sent out Growlithe and Torkoal!
     |     >> sent out (foe): Growlithe Lv.48 [INTIMIDATE]
     |     >> sent out (foe): Torkoal Lv.48 [WHITESMOKE]
-    |   Go! Garchomp and Gyarados!
+    |   Go! Swampert and Garchomp!
+    |     >> sent out (player): Swampert Lv.56 @LEFTOVERS [TORRENT]
     |     >> sent out (player): Garchomp Lv.56 @LEFTOVERS [SANDVEIL]
-    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
     | ## FIELD CHANGE: NONE -> VOLCANIC
     |   Magma churns across the battlefield!
-    |     [ability: Gyarados (player)'s Intimidate]
-    |     (anim: StatDown)
-    |   The opposing Growlithe's Attack fell!
-    |     [ability: Torkoal (foe)'s White Smoke]
-    |   The opposing Torkoal's stats cannot be lowered!
     |     [ability: Growlithe (foe)'s Intimidate]
     |     (anim: StatDown)
-    |   Garchomp's Attack fell!
+    |   Swampert's Attack fell!
     |     (anim: StatDown)
-    |   Gyarados's Attack fell!
+    |   Garchomp's Attack fell!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 122/204 | Growlithe 128/128 | Gyarados 189/189 | Torkoal 142/142]
-    |   Garchomp used Earthquake!
-    |   It doesn't affect Gyarados...
+    |   [Swampert 1/60000 POISON | Growlithe 128/128 | Garchomp 204/204 | Torkoal 142/142]
+    |   Garchomp is loafing around!
+    |   Swampert used Surf!
+    |     HP Garchomp (player): 204 -> 132 / 204
     |     HP Growlithe (foe): 128 -> 0 / 128
-    |     HP Torkoal (foe): 142 -> 75 / 142
+    |     HP Torkoal (foe): 142 -> 0 / 142
     |   It's super effective on the opposing Growlithe!
     |   It's super effective on the opposing Torkoal!
+    |   Steam roars up from the cooling magma... (1 more)
     |   The opposing Growlithe fainted!
     |     xx fainted: Growlithe (foe)
-    |   The ground heaves... the volcano is about to erupt!
-    |   Garchomp is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   Gyarados is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   Gyarados used Waterfall!
-    |     HP Torkoal (foe): 75 -> 9 / 142
-    |   It's super effective!
-    |   The opposing Torkoal used Lava Plume!
-    |   The opposing Torkoal drew fire up from the magma!
-    |   The lava surged up with the opposing Torkoal!
-    |     HP Garchomp (player): 122 -> 89 / 204
-    |     HP Gyarados (player): 189 -> 154 / 189
-    |   It's not very effective on Garchomp...
-    |   It's not very effective on Gyarados...
-    |     (anim: Burn)
-    |   Garchomp was burned!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Garchomp (player): 89 -> 101 / 204
-    |   Garchomp restored a little HP using its Leftovers!
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 154 -> 165 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Garchomp (player): 101 -> 89 / 204
-    |   Garchomp was hurt by its burn!
-    |   The volcano erupted!
-    |     HP Garchomp (player): 89 -> 76 / 204
-    |   Lava rained down around Garchomp!
-    |   The opposing Torkoal rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Torkoal's Special Attack rose!
-    |   Ember-Rider Ilka sent out Salazzle!
-    |     >> sent out (foe): Salazzle Lv.48 [CORROSION]
-    | 
-    | --- Turn 2 ---
-    |   [Garchomp 76/204 BURN | Salazzle 140/140 | Gyarados 165/189 | Torkoal 9/142]
-    |   The opposing Salazzle used Knock Off!
-    |     HP Garchomp (player): 76 -> 53 / 204
-    |   Garchomp dropped its Leftovers!
-    |   Garchomp used Crunch!
-    |     HP Torkoal (foe): 9 -> 0 / 142
     |   The opposing Torkoal fainted!
     |     xx fainted: Torkoal (foe)
-    |   Gyarados pretended not to notice!
+    |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   Garchomp is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gyarados (player): 165 -> 176 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Garchomp (player): 53 -> 41 / 204
-    |   Garchomp was hurt by its burn!
+    |     HP Garchomp (player): 132 -> 144 / 204
+    |   Garchomp restored a little HP using its Leftovers!
+    |     (anim: UseItem)
+    |     HP Swampert (player): 1 -> 3751 / 60000
+    |   Swampert restored a little HP using its Leftovers!
+    |     (anim: Poison)
+    |     HP Swampert (player): 3751 -> 0 / 60000
+    |   Swampert was hurt by poison!
+    |   Swampert fainted!
+    |     xx fainted: Swampert (player)
+    |   You're in charge, Gyarados!
+    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
+    |   Ember-Rider Ilka sent out Salazzle!
+    |     >> sent out (foe): Salazzle Lv.48 [CORROSION]
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Salazzle's Attack fell!
     | 
-    | --- Turn 3 ---
-    |   [Garchomp 41/204 BURN | Salazzle 140/140 | Gyarados 176/189]
+    | --- Turn 2 ---
+    |   [Gyarados 189/189 | Salazzle 140/140 | Garchomp 144/204]
     |   The opposing Salazzle used Knock Off!
-    |     HP Gyarados (player): 176 -> 148 / 189
-    |   Gyarados dropped its Leftovers!
-    |   Garchomp ignored orders!
-    |   Garchomp used Crunch!
-    |     HP Salazzle (foe): 140 -> 118 / 140
-    |   Gyarados used Waterfall!
-    |     HP Salazzle (foe): 118 -> 0 / 140
-    |   It's super effective!
+    |     HP Garchomp (player): 144 -> 130 / 204
+    |   Garchomp dropped its Leftovers!
+    |   Garchomp used Earthquake!
+    |   It doesn't affect Gyarados...
+    |     HP Salazzle (foe): 140 -> 0 / 140
+    |   A critical hit on the opposing Salazzle!
+    |   It's extremely effective on the opposing Salazzle!
     |   The opposing Salazzle fainted!
     |     xx fainted: Salazzle (foe)
+    |   The ground heaves... the volcano is about to erupt!
+    |   Gyarados is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   You defeated Ember-Rider Ilka!
     |   Two at once and still not enough. Fair's fair.
     |   You got $3,840 for winning!
@@ -4445,73 +3655,151 @@ RESULT: player lost after 5 turn(s)
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 41/204 BURN | Gabite 146/146]
+    |   [Garchomp 130/204 | Gabite 146/146]
+    |   Garchomp is loafing around!
+    |   The opposing Gabite used Dragon Breath!
+    |     HP Garchomp (player): 130 -> 83 / 204
+    |   It's super effective!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Garchomp (player): 83 -> 95 / 204
+    |   Garchomp restored a little HP using its Leftovers!
+    | 
+    | --- Turn 2 ---
+    |   [Garchomp 95/204 | Gabite 146/146]
+    |   Garchomp ignored orders!
+    |   Garchomp used Crunch!
+    |     HP Gabite (foe): 146 -> 85 / 146
+    |     [ability: Gabite (foe)'s Rough Skin]
+    |     HP Garchomp (player): 95 -> 70 / 204
+    |   Garchomp is hurt!
+    |   The opposing Gabite used Dragon Breath!
+    |     HP Garchomp (player): 70 -> 22 / 204
+    |   It's super effective!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Garchomp (player): 22 -> 34 / 204
+    |   Garchomp restored a little HP using its Leftovers!
+    | 
+    | --- Turn 3 ---
+    |   [Garchomp 34/204 | Gabite 85/146]
+    |   Garchomp ignored orders!
     |   Garchomp used Swords Dance!
     |     (anim: StatUp)
     |   Garchomp's Attack rose sharply!
     |   The opposing Gabite used Dragon Breath!
-    |     HP Garchomp (player): 41 -> 0 / 204
+    |     HP Garchomp (player): 34 -> 0 / 204
     |   It's super effective!
     |   Garchomp fainted!
     |     xx fainted: Garchomp (player)
     |   (end of round)
-    |   You're in charge, Gastrodon!
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
+    |   Go for it, Milotic!
+    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
     | 
-    | --- Turn 2 ---
-    |   [Gastrodon 152/207 | Gabite 146/146]
+    | --- Turn 4 ---
+    |   [Milotic 189/189 | Gabite 85/146]
+    |   Milotic pretended not to notice!
     |   The opposing Gabite used Dragon Breath!
-    |     HP Gastrodon (player): 152 -> 128 / 207
-    |   Gastrodon used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Gabite (foe): 146 -> 24 / 146
-    |   It's super effective!
+    |     HP Milotic (player): 189 -> 173 / 189
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gastrodon (player): 128 -> 140 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
+    |     HP Milotic (player): 173 -> 184 / 189
+    |   Milotic restored a little HP using its Leftovers!
     | 
-    | --- Turn 3 ---
-    |   [Gastrodon 140/207 | Gabite 24/146]
+    | --- Turn 5 ---
+    |   [Milotic 184/189 | Gabite 85/146]
+    |   Milotic ignored orders!
+    |   Milotic used Recover!
+    |     HP Milotic (player): 184 -> 189 / 189
+    |   Milotic's HP was restored.
+    |   The opposing Gabite used Bulldoze!
+    |     HP Milotic (player): 189 -> 148 / 189
+    |     (anim: StatDown)
+    |   Milotic's Speed fell!
+    |   The ground heaves... the volcano is about to erupt!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Milotic (player): 148 -> 159 / 189
+    |   Milotic restored a little HP using its Leftovers!
+    |   The volcano erupted!
+    |     HP Gabite (foe): 85 -> 76 / 146
+    |   Lava rained down around the opposing Gabite!
+    |     HP Milotic (player): 159 -> 147 / 189
+    |   Lava rained down around Milotic!
+    | 
+    | --- Turn 6 ---
+    |   [Milotic 147/189 | Gabite 76/146]
     |   The opposing Gabite used Bite!
-    |     HP Gastrodon (player): 140 -> 109 / 207
-    |   Gastrodon used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Gabite (foe): 24 -> 0 / 146
-    |   It's super effective!
+    |     HP Milotic (player): 147 -> 119 / 189
+    |   Milotic flinched and couldn't move!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Milotic (player): 119 -> 130 / 189
+    |   Milotic restored a little HP using its Leftovers!
+    | 
+    | --- Turn 7 ---
+    |   [Milotic 130/189 | Gabite 76/146]
+    |   The opposing Gabite used Dragon Breath!
+    |     HP Milotic (player): 130 -> 113 / 189
+    |   Milotic is loafing around!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Milotic (player): 113 -> 124 / 189
+    |   Milotic restored a little HP using its Leftovers!
+    | 
+    | --- Turn 8 ---
+    |   [Milotic 124/189 | Gabite 76/146]
+    |   The opposing Gabite used Bulldoze!
+    |     HP Milotic (player): 124 -> 83 / 189
+    |     (anim: StatDown)
+    |   Milotic's Speed fell!
+    |   The ground heaves... the volcano is about to erupt!
+    |     (anim: Sleep)
+    |   Milotic began to nap!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Milotic (player): 83 -> 94 / 189
+    |   Milotic restored a little HP using its Leftovers!
+    |   The volcano erupted!
+    |     HP Gabite (foe): 76 -> 67 / 146
+    |   Lava rained down around the opposing Gabite!
+    |     HP Milotic (player): 94 -> 82 / 189
+    |   Lava rained down around Milotic!
+    |   Milotic was jolted awake by the eruption!
+    | 
+    | --- Turn 9 ---
+    |   [Milotic 82/189 | Gabite 67/146]
+    |   The opposing Gabite used Bulldoze!
+    |     HP Milotic (player): 82 -> 38 / 189
+    |     (anim: StatDown)
+    |   Milotic's Speed fell!
+    |   The ground heaves... the volcano is about to erupt!
+    |   Milotic used Surf!
+    |     HP Gabite (foe): 67 -> 0 / 146
+    |   Steam roars up from the cooling magma... (1 more)
     |   The opposing Gabite fainted!
     |     xx fainted: Gabite (foe)
-    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   Milotic is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gastrodon (player): 109 -> 121 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
+    |     HP Milotic (player): 38 -> 49 / 189
+    |   Milotic restored a little HP using its Leftovers!
+    |   The volcano erupted!
+    |     HP Milotic (player): 49 -> 37 / 189
+    |   Lava rained down around Milotic!
     |   Ashkaar Soldier Senna is about to send out Monferno. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Senna sent out Monferno!
     |     >> sent out (foe): Monferno Lv.49 [IRONFIST]
     | 
-    | --- Turn 4 ---
-    |   [Gastrodon 121/207 | Monferno 142/142]
-    |   The opposing Monferno used Flame Wheel!
-    |   The opposing Monferno drew fire up from the magma!
-    |     HP Gastrodon (player): 121 -> 91 / 207
-    |   It's not very effective...
-    |   Gastrodon pretended not to notice!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 91 -> 103 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 5 ---
-    |   [Gastrodon 103/207 | Monferno 142/142]
-    |   The opposing Monferno used Power-Up Punch!
-    |     HP Gastrodon (player): 103 -> 74 / 207
-    |     (anim: StatUp)
-    |   The opposing Monferno's Attack rose!
-    |   Gastrodon used Surf!
+    | --- Turn 10 ---
+    |   [Milotic 37/189 | Monferno 142/142]
+    |   The opposing Monferno used Mach Punch!
+    |     HP Milotic (player): 37 -> 8 / 189
+    |   Milotic used Surf!
     |     HP Monferno (foe): 142 -> 0 / 142
     |   It's super effective!
-    |   Steam roars up from the cooling magma... (1 more)
+    | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
+    |   The magma was quenched! It set into black glass, and steam roars from every crack!
     |   The opposing Monferno fainted!
     |     xx fainted: Monferno (foe)
     |   You defeated Ashkaar Soldier Senna!
@@ -4534,143 +3822,93 @@ RESULT: player lost after 5 turn(s)
     |   The opposing Shelgon's Attack fell!
     | 
     | --- Turn 1 ---
-    |   [Gyarados 148/189 | Shelgon 143/143]
-    |   Gyarados is loafing around!
-    |   The opposing Shelgon used Dragon Claw!
-    |     HP Gyarados (player): 148 -> 110 / 189
+    |   [Gyarados 189/189 | Shelgon 143/143]
+    |   Gyarados ignored orders!
+    |   Gyarados used Ice Fang!
+    |   The ice melted before it could land...
+    |     HP Shelgon (foe): 143 -> 104 / 143
+    |   It's super effective!
+    |   The opposing Shelgon used Crunch!
+    |     HP Gyarados (player): 189 -> 166 / 189
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gyarados (player): 110 -> 121 / 189
+    |     HP Gyarados (player): 166 -> 177 / 189
     |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 2 ---
-    |   [Gyarados 121/189 | Shelgon 143/143]
-    |   Gyarados pretended not to notice!
+    |   [Gyarados 177/189 | Shelgon 104/143]
+    |   Gyarados won't obey!
     |   The opposing Shelgon used Headbutt!
-    |     HP Gyarados (player): 121 -> 100 / 189
+    |     HP Gyarados (player): 177 -> 155 / 189
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gyarados (player): 100 -> 111 / 189
+    |     HP Gyarados (player): 155 -> 166 / 189
     |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 3 ---
-    |   [Gyarados 111/189 | Shelgon 143/143]
-    |   The opposing Shelgon used Protect!
-    |   The opposing Shelgon protected itself!
-    |   Gyarados used Ice Fang!
-    |     (anim: Protect)
-    |   The opposing Shelgon protected itself!
+    |   [Gyarados 166/189 | Shelgon 104/143]
+    |   Gyarados ignored orders!
+    |   Gyarados used Dragon Dance!
+    |     (anim: StatUp)
+    |   Gyarados's Attack rose!
+    |   Gyarados's Speed rose!
+    |   The opposing Shelgon used Headbutt!
+    |     HP Gyarados (player): 166 -> 147 / 189
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gyarados (player): 111 -> 122 / 189
+    |     HP Gyarados (player): 147 -> 158 / 189
     |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 4 ---
-    |   [Gyarados 122/189 | Shelgon 143/143]
-    |   Gyarados used Ice Fang!
-    |   The ice melted before it could land...
-    |     HP Shelgon (foe): 143 -> 102 / 143
-    |   It's super effective!
-    |   The opposing Shelgon used Crunch!
-    |     HP Gyarados (player): 122 -> 98 / 189
-    |     (anim: StatDown)
-    |   Gyarados's Defense fell!
+    |   [Gyarados 158/189 | Shelgon 104/143]
+    |   Gyarados used Waterfall!
+    |     HP Shelgon (foe): 104 -> 52 / 143
+    |   It's not very effective...
+    |   The opposing Shelgon used Dragon Claw!
+    |     HP Gyarados (player): 158 -> 120 / 189
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gyarados (player): 98 -> 109 / 189
+    |     HP Gyarados (player): 120 -> 131 / 189
     |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 5 ---
-    |   [Gyarados 109/189 | Shelgon 102/143]
+    |   [Gyarados 131/189 | Shelgon 52/143]
     |   Gyarados used Ice Fang!
     |   The ice melted before it could land...
-    |     HP Shelgon (foe): 102 -> 60 / 143
+    |     HP Shelgon (foe): 52 -> 0 / 143
     |   It's super effective!
-    |   The opposing Shelgon used Dragon Claw!
-    |     HP Gyarados (player): 109 -> 57 / 189
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 57 -> 68 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    | 
-    | --- Turn 6 ---
-    |   [Gyarados 68/189 | Shelgon 60/143]
-    |   Gyarados used Waterfall!
-    |     HP Shelgon (foe): 60 -> 24 / 143
-    |   It's not very effective...
-    |   The opposing Shelgon flinched and couldn't move!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 68 -> 79 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    | 
-    | --- Turn 7 ---
-    |   [Gyarados 79/189 | Shelgon 24/143]
-    |   Gyarados used Waterfall!
-    |     HP Shelgon (foe): 24 -> 0 / 143
-    |   It's not very effective...
     |   The opposing Shelgon fainted!
     |     xx fainted: Shelgon (foe)
     |   Gyarados is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gyarados (player): 79 -> 90 / 189
+    |     HP Gyarados (player): 131 -> 142 / 189
     |   Gyarados restored a little HP using its Leftovers!
     |   Ashkaar Soldier Rusk is about to send out Pignite. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Rusk sent out Pignite!
     |     >> sent out (foe): Pignite Lv.49 [THICKFAT]
     | 
-    | --- Turn 8 ---
-    |   [Gyarados 90/189 | Pignite 167/167]
+    | --- Turn 6 ---
+    |   [Gyarados 142/189 | Pignite 167/167]
     |   Gyarados pretended not to notice!
-    |   The opposing Pignite used Assurance!
-    |     HP Gyarados (player): 90 -> 49 / 189
+    |   The opposing Pignite used Heat Crash!
+    |   The opposing Pignite drew fire up from the magma!
+    |   The opposing Pignite crashed down like a lava bomb!
+    |     HP Gyarados (player): 142 -> 116 / 189
+    |   It's not very effective...
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gyarados (player): 49 -> 60 / 189
+    |     HP Gyarados (player): 116 -> 127 / 189
     |   Gyarados restored a little HP using its Leftovers!
     | 
-    | --- Turn 9 ---
-    |   [Gyarados 60/189 | Pignite 167/167]
-    |   Gyarados turned away!
-    |   The opposing Pignite used Take Down!
-    |     HP Gyarados (player): 60 -> 0 / 189
-    |   Gyarados fainted!
-    |     xx fainted: Gyarados (player)
-    |     HP Pignite (foe): 167 -> 152 / 167
-    |   The opposing Pignite is damaged by recoil!
-    |   (end of round)
-    |   Go for it, Gastrodon!
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
-    | 
-    | --- Turn 10 ---
-    |   [Gastrodon 74/207 | Pignite 152/167]
-    |   The opposing Pignite used Heat Crash!
-    |   The opposing Pignite drew fire up from the magma!
-    |   The opposing Pignite crashed down like a lava bomb!
-    |     HP Gastrodon (player): 74 -> 42 / 207
-    |   It's not very effective...
-    |   Gastrodon is loafing around!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 42 -> 54 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 11 ---
-    |   [Gastrodon 54/207 | Pignite 152/167]
-    |   The opposing Pignite used Heat Crash!
-    |   The opposing Pignite drew fire up from the magma!
-    |   The opposing Pignite crashed down like a lava bomb!
-    |     HP Gastrodon (player): 54 -> 26 / 207
-    |   It's not very effective...
-    |   Gastrodon used Earth Power!
-    |   Magma erupted from below!
-    |     HP Pignite (foe): 152 -> 0 / 167
+    | --- Turn 7 ---
+    |   [Gyarados 127/189 | Pignite 167/167]
+    |   Gyarados used Waterfall!
+    |     HP Pignite (foe): 167 -> 0 / 167
+    |   A critical hit!
     |   It's super effective!
     |   The opposing Pignite fainted!
     |     xx fainted: Pignite (foe)
-    |   The ground heaves... the volcano is about to erupt!
-    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   You defeated Ashkaar Soldier Rusk!
     |   ...
     |   You got $2,352 for winning!
@@ -4683,189 +3921,217 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Ashkaar Officer Corran!
     |   Ashkaar Officer Corran sent out Dragonair!
     |     >> sent out (foe): Dragonair Lv.50 [MARVELSCALE]
-    |   Go! Lucario!
-    |     >> sent out (player): Lucario Lv.56 @LEFTOVERS [STEADFAST]
+    |   Go! Gyarados!
+    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
     | ## FIELD CHANGE: NONE -> DRAGONS_DEN
     |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Dragonair's Attack fell!
     | 
     | --- Turn 1 ---
-    |   [Lucario 161/161 | Dragonair 142/142]
-    |   Lucario, switch out! Come back!
-    |     << recalled: Lucario (player)
-    |   You're in charge, Gastrodon!
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
+    |   [Gyarados 127/189 | Dragonair 142/142]
+    |   Gyarados is loafing around!
     |   The opposing Dragonair used Agility!
     |     (anim: StatUp)
     |   The opposing Dragonair's Speed rose sharply!
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gastrodon (player): 26 -> 38 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
+    |     HP Gyarados (player): 127 -> 138 / 189
+    |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 2 ---
-    |   [Gastrodon 38/207 | Dragonair 142/142]
-    |   Gastrodon ignored orders!
-    |   Gastrodon used Ice Beam!
-    |   The lair's heat sapped the cold...
-    |     HP Dragonair (foe): 142 -> 84 / 142
-    |   It's super effective!
-    |   Steam hisses from the cooling magma... (2 more)
+    |   [Gyarados 138/189 | Dragonair 142/142]
+    |   Gyarados used Crunch!
+    |     HP Dragonair (foe): 142 -> 85 / 142
     |   The opposing Dragonair used Dragon Tail!
     |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Gastrodon (player): 38 -> 0 / 207
+    |     HP Gyarados (player): 138 -> 98 / 189
     |   The wyrm statues' eyes begin to glow... (3 more)
-    |   Gastrodon fainted!
-    |     xx fainted: Gastrodon (player)
-    |   (end of round)
-    |   Go for it, Lucario!
+    |     << recalled: Gyarados (player)
     |     >> sent out (player): Lucario Lv.56 @LEFTOVERS [STEADFAST]
+    |   Lucario was dragged out!
+    |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Lucario 161/161 | Dragonair 84/142]
-    |   Lucario ignored orders!
-    |   Lucario used Flash Cannon!
-    |     HP Dragonair (foe): 84 -> 11 / 142
+    |   [Lucario 161/161 | Dragonair 85/142]
+    |   Lucario used Nasty Plot!
+    |     (anim: StatUp)
+    |   Lucario's Special Attack rose sharply!
     |   The opposing Dragonair used Dragon Tail!
     |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Lucario (player): 161 -> 128 / 161
+    |     HP Lucario (player): 161 -> 139 / 161
     |   It's not very effective...
     |   The wyrm statues' eyes begin to glow... (2 more)
     |     << recalled: Lucario (player)
     |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
     |   Milotic was dragged out!
     |   (end of round)
+    |     (anim: UseItem)
+    |     HP Milotic (player): 8 -> 19 / 189
+    |   Milotic restored a little HP using its Leftovers!
     | 
     | --- Turn 4 ---
-    |   [Milotic 189/189 | Dragonair 11/142]
-    |   Milotic used Ice Beam!
-    |   The lair's heat sapped the cold...
-    |     HP Dragonair (foe): 11 -> 0 / 142
-    |   It's super effective!
-    |   Steam hisses from the cooling magma... (1 more)
+    |   [Milotic 19/189 | Dragonair 85/142]
+    |   Milotic ignored orders!
+    |   Milotic used Recover!
+    |     HP Milotic (player): 19 -> 114 / 189
+    |   Milotic's HP was restored.
+    |   The opposing Dragonair used Dragon Tail!
+    |   The ancient wyrms roared in answer to the opposing Dragonair!
+    |     HP Milotic (player): 114 -> 70 / 189
+    |   The wyrm statues' eyes begin to glow... (1 more)
+    |     << recalled: Milotic (player)
+    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
+    |   Gyarados was dragged out!
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Dragonair's Attack fell!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Gyarados (player): 98 -> 109 / 189
+    |   Gyarados restored a little HP using its Leftovers!
+    | 
+    | --- Turn 5 ---
+    |   [Gyarados 109/189 | Dragonair 85/142]
+    |   Gyarados ignored orders!
+    |   Gyarados used Waterfall!
+    |   The lair's heat boiled the water away...
+    |     HP Dragonair (foe): 85 -> 43 / 142
+    |   A critical hit!
+    |   It's not very effective...
+    |   Steam hisses from the cooling magma... (2 more)
+    |   The opposing Dragonair used Dragon Tail!
+    |   The ancient wyrms roared in answer to the opposing Dragonair!
+    |     HP Gyarados (player): 109 -> 78 / 189
+    | ## FIELD STAGE: DRAGONS_DEN is now stage 2
+    |   The den has awoken! Wyrmfire surges through the lair!
+    |     << recalled: Gyarados (player)
+    |     >> sent out (player): Lucario Lv.56 @LEFTOVERS [STEADFAST]
+    |   Lucario was dragged out!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Lucario (player): 139 -> 149 / 161
+    |   Lucario restored a little HP using its Leftovers!
+    |   The opposing Dragonair basked in the wyrmfire.
+    |     HP Dragonair (foe): 43 -> 52 / 142
+    | 
+    | --- Turn 6 ---
+    |   [Lucario 149/161 | Dragonair 52/142]
+    |   Lucario ignored orders!
+    |   Lucario used Aura Sphere!
+    |     HP Dragonair (foe): 52 -> 0 / 142
     |   The opposing Dragonair fainted!
     |     xx fainted: Dragonair (foe)
+    |   Gyarados is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   Lucario is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   Milotic is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
+    |     (anim: UseItem)
+    |     HP Lucario (player): 149 -> 159 / 161
+    |   Lucario restored a little HP using its Leftovers!
     |   Ashkaar Officer Corran is about to send out Hakamo-o. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Corran sent out Hakamo-o!
     |     >> sent out (foe): Hakamo-o Lv.50 [BULLETPROOF]
     | 
-    | --- Turn 5 ---
-    |   [Milotic 189/189 | Hakamo-o 136/136]
-    |   Milotic used Ice Beam!
-    |   The lair's heat sapped the cold...
-    |     HP Hakamo-o (foe): 136 -> 52 / 136
-    |   It's super effective!
-    | ## FIELD CHANGE: DRAGONS_DEN -> CAVE
-    |   The magma cooled to stone... The den falls cold and silent.
-    |   The opposing Hakamo-o used Dragon Claw!
-    |     HP Milotic (player): 189 -> 132 / 189
+    | --- Turn 7 ---
+    |   [Lucario 159/161 | Hakamo-o 136/136]
+    |   Lucario used Nasty Plot!
+    |     (anim: StatUp)
+    |   Lucario's Special Attack rose sharply!
+    |   The opposing Hakamo-o used Iron Defense!
+    |     (anim: StatUp)
+    |   The opposing Hakamo-o's Defense rose sharply!
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Milotic (player): 132 -> 143 / 189
-    |   Milotic restored a little HP using its Leftovers!
+    |     HP Lucario (player): 159 -> 161 / 161
+    |   Lucario restored a little HP using its Leftovers!
     | 
-    | --- Turn 6 ---
-    |   [Milotic 143/189 | Hakamo-o 52/136]
-    |   Milotic used Ice Beam!
-    |     HP Hakamo-o (foe): 52 -> 0 / 136
-    |   It's super effective!
+    | --- Turn 8 ---
+    |   [Lucario 161/161 | Hakamo-o 136/136]
+    |   Lucario ignored orders!
+    |   Lucario used Nasty Plot!
+    |     (anim: StatUp)
+    |   Lucario's Special Attack rose sharply!
+    |   The opposing Hakamo-o used Iron Defense!
+    |     (anim: StatUp)
+    |   The opposing Hakamo-o's Defense rose sharply!
+    |   (end of round)
+    | 
+    | --- Turn 9 ---
+    |   [Lucario 161/161 | Hakamo-o 136/136]
+    |   Lucario ignored orders!
+    |   Lucario used Aura Sphere!
+    |     [ability: Hakamo-o (foe)'s Bulletproof]
+    |   It doesn't affect the opposing Hakamo-o...
+    |   The opposing Hakamo-o used Iron Defense!
+    |     (anim: StatUp)
+    |   The opposing Hakamo-o's Defense rose sharply!
+    |   (end of round)
+    | 
+    | --- Turn 10 ---
+    |   [Lucario 161/161 | Hakamo-o 136/136]
+    |   Lucario used Flash Cannon!
+    |     HP Hakamo-o (foe): 136 -> 0 / 136
     |   The opposing Hakamo-o fainted!
     |     xx fainted: Hakamo-o (foe)
     |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 143 -> 154 / 189
-    |   Milotic restored a little HP using its Leftovers!
     |   Ashkaar Officer Corran is about to send out Magmar. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Corran sent out Magmar!
     |     >> sent out (foe): Magmar Lv.51 [FLAMEBODY]
     | 
-    | --- Turn 7 ---
-    |   [Milotic 154/189 | Magmar 149/149]
-    |   Milotic used Surf!
-    |     HP Magmar (foe): 149 -> 14 / 149
-    |   It's super effective!
-    |   The opposing Magmar used Lava Plume!
-    |     HP Milotic (player): 154 -> 132 / 189
-    |   It's not very effective...
-    |   The cave is heating up... (1 more)
-    |     (anim: Burn)
-    |   Milotic was burned!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 132 -> 143 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Milotic (player): 143 -> 132 / 189
-    |   Milotic was hurt by its burn!
-    | 
-    | --- Turn 8 ---
-    |   [Milotic 132/189 BURN | Magmar 14/149]
-    |   Milotic won't obey!
-    |   The opposing Magmar used Lava Plume!
-    |     HP Milotic (player): 132 -> 88 / 189
-    |   A critical hit!
-    |   It's not very effective...
-    | ## FIELD CHANGE: CAVE -> VOLCANIC
-    |   Magma broke through the cave floor!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 88 -> 99 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Milotic (player): 99 -> 88 / 189
-    |   Milotic was hurt by its burn!
-    | 
-    | --- Turn 9 ---
-    |   [Milotic 88/189 BURN | Magmar 14/149]
-    |   Milotic ignored orders!
-    |   Milotic used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Magmar (foe): 14 -> 1 / 149
-    |   It's not very effective...
-    |   The opposing Magmar used Confuse Ray!
-    |     (anim: Confusion)
-    |   Milotic became confused!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 88 -> 99 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Milotic (player): 99 -> 88 / 189
-    |   Milotic was hurt by its burn!
-    | 
-    | --- Turn 10 ---
-    |   [Milotic 88/189 BURN | Magmar 1/149]
-    |   Milotic won't obey!
-    |   The opposing Magmar used Lava Plume!
-    |   The opposing Magmar drew fire up from the magma!
-    |   The lava surged up with the opposing Magmar!
-    |     HP Milotic (player): 88 -> 38 / 189
-    |   It's not very effective...
-    |   The ground heaves... the volcano is about to erupt!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 38 -> 49 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Milotic (player): 49 -> 38 / 189
-    |   Milotic was hurt by its burn!
-    |   The volcano erupted!
-    |     HP Milotic (player): 38 -> 26 / 189
-    |   Lava rained down around Milotic!
-    |   The opposing Magmar rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Magmar's Special Attack rose!
-    | 
     | --- Turn 11 ---
-    |   [Milotic 26/189 BURN | Magmar 1/149]
-    |     (anim: Confusion)
-    |   Milotic is confused!
-    |   Milotic used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Magmar (foe): 1 -> 0 / 149
+    |   [Lucario 161/161 | Magmar 149/149]
+    |   Lucario pretended not to notice!
+    |   The opposing Magmar used Lava Plume!
+    |   Wyrmfire engulfed Lava Plume!
+    |     HP Lucario (player): 161 -> 0 / 161
+    |   It's super effective!
+    |   Lucario fainted!
+    |     xx fainted: Lucario (player)
+    |   (end of round)
+    |   You're in charge, Gyarados!
+    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Magmar's Attack fell!
+    | 
+    | --- Turn 12 ---
+    |   [Gyarados 78/189 | Magmar 149/149]
+    |   Gyarados is loafing around!
+    |   The opposing Magmar used Lava Plume!
+    |   Wyrmfire engulfed Lava Plume!
+    |     HP Gyarados (player): 78 -> 18 / 189
     |   It's not very effective...
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Gyarados (player): 18 -> 29 / 189
+    |   Gyarados restored a little HP using its Leftovers!
+    | 
+    | --- Turn 13 ---
+    |   [Gyarados 29/189 | Magmar 149/149]
+    |   Gyarados used Waterfall!
+    |   The wyrmfire boiled the water away...
+    |     HP Magmar (foe): 149 -> 46 / 149
+    |   It's super effective!
+    |   Steam hisses from the cooling magma... (2 more)
+    |   The opposing Magmar used Lava Plume!
+    |   Wyrmfire engulfed Lava Plume!
+    |     HP Gyarados (player): 29 -> 0 / 189
+    |   It's not very effective...
+    |   Gyarados fainted!
+    |     xx fainted: Gyarados (player)
+    |   (end of round)
+    |   Just a little more! Hang in there, Milotic!
+    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
+    | 
+    | --- Turn 14 ---
+    |   [Milotic 70/189 | Magmar 46/149]
+    |   Milotic used Surf!
+    |   The wyrmfire boiled the water away...
+    |     HP Magmar (foe): 46 -> 0 / 149
+    |   It's super effective!
+    |   Steam hisses from the cooling magma... (1 more)
     |   The opposing Magmar fainted!
     |     xx fainted: Magmar (foe)
     |   You defeated Ashkaar Officer Corran!
@@ -4898,8 +4164,17 @@ RESULT: player lost after 5 turn(s)
   Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
   Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
   Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
-  Crucible Herald: DOWN! On the sand, honestly! The Crucible thanks the challenger!
-  Legate Varra Kosk: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
+  QUEST LOG: "Seven Bouts" Receive your brand from the Legate.
+  Crucible Herald: SEVEN! SEVEN FOR SEVEN! RING THE SAND!
+  Legate Varra Kosk: Seven bouts. No bag, no rest. And you didn't complain once, which I'm told is rarer than the winning.
+  Legate Varra Kosk: The Crucible's brand. Legion fighters will step aside for it on the Pyre Road. Some of them will want to fight you for it. Let them.
+  The Herald strikes the gong. Your brand goes up on the Wall of the Proven.
+  QUEST COMPLETE: "Seven Bouts"
+  You obtained a piece of Charcoal!
+  You put the piece of Charcoal in your Bag's Items pocket.
+  You obtained a Fire Stone!
+  You put the Fire Stone in your Bag's Items pocket.
+  Your standing in The Trial by Flames rose to Pyre!
     | talk CRUCIBLE_LEGATE
     | ====================
     |   (overworld message) Legate Varra Kosk: The Crucible's rite is seven bouts. Seven of the Legion, one after another, on the caldera floor.
@@ -4924,10 +4199,10 @@ RESULT: player lost after 5 turn(s)
     |   The power of the opposing Ponyta's Fire-type moves rose!
     | 
     | --- Turn 1 ---
-    |   [Swampert 195/195 | Ponyta 120/120]
+    |   [Swampert 60000/60000 | Ponyta 120/120]
     |   The opposing Ponyta used Flame Wheel!
     |   The opposing Ponyta drew fire up from the magma!
-    |     HP Swampert (player): 195 -> 163 / 195
+    |     HP Swampert (player): 60000 -> 59968 / 60000
     |   It's not very effective...
     |   Swampert used Earthquake!
     |     HP Ponyta (foe): 120 -> 0 / 120
@@ -4938,31 +4213,35 @@ RESULT: player lost after 5 turn(s)
     |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Swampert (player): 163 -> 175 / 195
+    |     HP Swampert (player): 59968 -> 60000 / 60000
     |   Swampert restored a little HP using its Leftovers!
     |   The volcano erupted!
-    |     HP Swampert (player): 175 -> 163 / 195
+    |     HP Swampert (player): 60000 -> 56250 / 60000
     |   Lava rained down around Swampert!
     |   Ashkaar Soldier Tavi is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Tavi sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.47 [FLAMEBODY]
     | 
     | --- Turn 2 ---
-    |   [Swampert 163/195 | Fletchinder 131/131]
+    |   [Swampert 56250/60000 | Fletchinder 131/131]
     |   The opposing Fletchinder used Acrobatics!
-    |     HP Swampert (player): 163 -> 109 / 195
+    |     HP Swampert (player): 56250 -> 56196 / 60000
     |   Swampert ignored orders!
     |   Swampert used Protect!
     |   But it failed!
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Swampert (player): 109 -> 121 / 195
+    |     HP Swampert (player): 56196 -> 59946 / 60000
     |   Swampert restored a little HP using its Leftovers!
     | 
     | --- Turn 3 ---
-    |   [Swampert 121/195 | Fletchinder 131/131]
-    |   The opposing Fletchinder used Quick Attack!
-    |     HP Swampert (player): 121 -> 108 / 195
+    |   [Swampert 59946/60000 | Fletchinder 131/131]
+    |   The opposing Fletchinder used Flame Charge!
+    |   The opposing Fletchinder drew fire up from the magma!
+    |     HP Swampert (player): 59946 -> 59928 / 60000
+    |   It's not very effective...
+    |     (anim: StatUp)
+    |   The opposing Fletchinder's Speed rose!
     |   Swampert used Surf!
     |     HP Fletchinder (foe): 131 -> 0 / 131
     |   It's super effective!
@@ -4986,24 +4265,24 @@ RESULT: player lost after 5 turn(s)
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Swampert 108/195 | Camerupt 139/139]
+    |   [Swampert 123/60000 | Camerupt 139/139]
     |   Swampert used Surf!
     |     HP Camerupt (foe): 139 -> 0 / 139
-    |   It's super effective!
+    |   It's extremely effective!
     |   Steam roars up from the cooling magma... (1 more)
     |   The opposing Camerupt fainted!
     |     xx fainted: Camerupt (foe)
     |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Swampert (player): 108 -> 120 / 195
+    |     HP Swampert (player): 123 -> 3873 / 60000
     |   Swampert restored a little HP using its Leftovers!
     |   Ashkaar Soldier Hollen is about to send out Machoke. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Hollen sent out Machoke!
     |     >> sent out (foe): Machoke Lv.48 [GUTS]
     | 
     | --- Turn 2 ---
-    |   [Swampert 120/195 | Machoke 152/152]
+    |   [Swampert 3873/60000 | Machoke 152/152]
     |   Swampert used Surf!
     |     HP Machoke (foe): 152 -> 0 / 152
     |   A critical hit!
@@ -5035,945 +4314,146 @@ RESULT: player lost after 5 turn(s)
     |   Garchomp's Attack fell!
     | 
     | --- Turn 1 ---
-    |   [Swampert 120/195 | Growlithe 128/128 | Garchomp 204/204 | Torkoal 142/142]
-    |   Garchomp ignored orders!
+    |   [Swampert 1/60000 | Growlithe 128/128 | Garchomp 204/204 | Torkoal 142/142]
     |   Garchomp used Swords Dance!
     |     (anim: StatUp)
     |   Garchomp's Attack rose sharply!
-    |   Swampert used Surf!
-    |     HP Garchomp (player): 204 -> 154 / 204
-    |     HP Growlithe (foe): 128 -> 0 / 128
-    |     HP Torkoal (foe): 142 -> 21 / 142
-    |   It's super effective on the opposing Growlithe!
-    |   It's super effective on the opposing Torkoal!
-    |   Steam roars up from the cooling magma... (1 more)
-    |   The opposing Growlithe fainted!
-    |     xx fainted: Growlithe (foe)
-    |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   Garchomp is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   The opposing Torkoal used Lava Plume!
-    |   The opposing Torkoal drew fire up from the magma!
-    |   The lava surged up with the opposing Torkoal!
-    |     HP Swampert (player): 120 -> 89 / 195
-    |     HP Garchomp (player): 154 -> 118 / 204
-    |   It's not very effective on Swampert...
-    |   It's not very effective on Garchomp...
-    |     (anim: Burn)
-    |   Garchomp was burned!
-    |   The ground heaves... the volcano is about to erupt!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Garchomp (player): 118 -> 130 / 204
-    |   Garchomp restored a little HP using its Leftovers!
-    |     (anim: UseItem)
-    |     HP Swampert (player): 89 -> 101 / 195
-    |   Swampert restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Garchomp (player): 130 -> 118 / 204
-    |   Garchomp was hurt by its burn!
-    |   The volcano erupted!
-    |     HP Garchomp (player): 118 -> 105 / 204
-    |   Lava rained down around Garchomp!
-    |     HP Swampert (player): 101 -> 89 / 195
-    |   Lava rained down around Swampert!
-    |   The opposing Torkoal rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Torkoal's Special Attack rose!
-    |   Ember-Rider Ilka sent out Salazzle!
-    |     >> sent out (foe): Salazzle Lv.48 [CORROSION]
-    | 
-    | --- Turn 2 ---
-    |   [Swampert 89/195 | Salazzle 140/140 | Garchomp 105/204 BURN | Torkoal 21/142]
-    |   The opposing Salazzle used Knock Off!
-    |     HP Swampert (player): 89 -> 64 / 195
-    |   Swampert dropped its Leftovers!
-    |   Garchomp ignored orders!
-    |   Garchomp used Earthquake!
-    |     HP Swampert (player): 64 -> 20 / 195
-    |     HP Salazzle (foe): 140 -> 0 / 140
-    |     HP Torkoal (foe): 21 -> 0 / 142
-    |   It's super effective on the opposing Salazzle!
-    |   It's super effective on the opposing Torkoal!
-    |   The opposing Salazzle fainted!
-    |     xx fainted: Salazzle (foe)
-    |   The opposing Torkoal fainted!
-    |     xx fainted: Torkoal (foe)
-    |   The ground heaves... the volcano is about to erupt!
-    |   You defeated Ember-Rider Ilka!
-    |   Two at once and still not enough. Fair's fair.
-    |   You got $3,840 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT FIVE! Legionnaire Senna! She asked to be fifth! She says the fifth bout is where people start lying to themselves!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ashkaar Soldier Senna!
-    |   Ashkaar Soldier Senna sent out Gabite!
-    |     >> sent out (foe): Gabite Lv.49 [ROUGHSKIN]
-    |   Go! Swampert!
-    |     >> sent out (player): Swampert Lv.56 @LEFTOVERS [TORRENT]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    | 
-    | --- Turn 1 ---
-    |   [Swampert 20/195 | Gabite 146/146]
-    |   Swampert won't obey!
-    |   The opposing Gabite used Slash!
-    |     HP Swampert (player): 20 -> 0 / 195
+    |   Swampert turned away!
+    |   The opposing Growlithe used Fire Fang!
+    |   The opposing Growlithe drew fire up from the magma!
+    |     HP Swampert (player): 1 -> 0 / 60000
+    |   It's not very effective...
     |   Swampert fainted!
     |     xx fainted: Swampert (player)
+    |   The opposing Torkoal used Body Slam!
+    |     HP Garchomp (player): 204 -> 179 / 204
     |   (end of round)
+    |     (anim: UseItem)
+    |     HP Garchomp (player): 179 -> 191 / 204
+    |   Garchomp restored a little HP using its Leftovers!
     |   You're in charge, Gastrodon!
     |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
     | 
     | --- Turn 2 ---
-    |   [Gastrodon 207/207 | Gabite 146/146]
-    |   The opposing Gabite used Dragon Breath!
-    |     HP Gastrodon (player): 207 -> 187 / 207
-    |   Gastrodon used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Gabite (foe): 146 -> 2 / 146
-    |   It's super effective!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 187 -> 199 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 3 ---
-    |   [Gastrodon 199/207 | Gabite 2/146]
-    |   The opposing Gabite used Dragon Breath!
-    |     HP Gastrodon (player): 199 -> 176 / 207
-    |     (anim: Paralysis)
-    |   Gastrodon is paralyzed! It may be unable to move!
-    |   Gastrodon is loafing around!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 176 -> 188 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 4 ---
-    |   [Gastrodon 188/207 PARALYSIS | Gabite 2/146]
-    |   The opposing Gabite used Bite!
-    |     HP Gastrodon (player): 188 -> 159 / 207
-    |   Gastrodon ignored orders!
-    |     (anim: Paralysis)
-    |   Gastrodon is paralyzed! It can't move!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 159 -> 171 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 5 ---
-    |   [Gastrodon 171/207 PARALYSIS | Gabite 2/146]
-    |   The opposing Gabite used Bite!
-    |     HP Gastrodon (player): 171 -> 142 / 207
-    |   Gastrodon pretended not to notice!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 142 -> 154 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 6 ---
-    |   [Gastrodon 154/207 PARALYSIS | Gabite 2/146]
-    |   The opposing Gabite used Bite!
-    |     HP Gastrodon (player): 154 -> 123 / 207
-    |     (anim: Paralysis)
-    |   Gastrodon is paralyzed! It can't move!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 123 -> 135 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 7 ---
-    |   [Gastrodon 135/207 PARALYSIS | Gabite 2/146]
-    |   The opposing Gabite used Bite!
-    |     HP Gastrodon (player): 135 -> 107 / 207
-    |   Gastrodon pretended not to notice!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 107 -> 119 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 8 ---
-    |   [Gastrodon 119/207 PARALYSIS | Gabite 2/146]
-    |   The opposing Gabite used Bite!
-    |     HP Gastrodon (player): 119 -> 93 / 207
-    |   Gastrodon ignored orders!
-    |   Gastrodon used Recover!
-    |     HP Gastrodon (player): 93 -> 197 / 207
-    |   Gastrodon's HP was restored.
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 197 -> 207 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 9 ---
-    |   [Gastrodon 207/207 PARALYSIS | Gabite 2/146]
-    |   The opposing Gabite used Bite!
-    |     HP Gastrodon (player): 207 -> 177 / 207
-    |   Gastrodon used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Gabite (foe): 2 -> 0 / 146
-    |   It's super effective!
-    |   The opposing Gabite fainted!
-    |     xx fainted: Gabite (foe)
-    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 177 -> 189 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    |   Ashkaar Soldier Senna is about to send out Monferno. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Soldier Senna sent out Monferno!
-    |     >> sent out (foe): Monferno Lv.49 [IRONFIST]
-    | 
-    | --- Turn 10 ---
-    |   [Gastrodon 189/207 PARALYSIS | Monferno 142/142]
-    |   The opposing Monferno used Power-Up Punch!
-    |     HP Gastrodon (player): 189 -> 159 / 207
-    |     (anim: StatUp)
-    |   The opposing Monferno's Attack rose!
-    |   Gastrodon used Surf!
-    |     HP Monferno (foe): 142 -> 0 / 142
-    |   It's super effective!
-    |   Steam roars up from the cooling magma... (1 more)
-    |   The opposing Monferno fainted!
-    |     xx fainted: Monferno (foe)
-    |   You defeated Ashkaar Soldier Senna!
-    |   Fifth bout. Nobody's lying to themselves now.
-    |   You got $2,352 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ashkaar Soldier Rusk!
-    |   Ashkaar Soldier Rusk sent out Shelgon!
-    |     >> sent out (foe): Shelgon Lv.49 [ROCKHEAD]
-    |   Go! Garchomp!
-    |     >> sent out (player): Garchomp Lv.56 @LEFTOVERS [SANDVEIL]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    | 
-    | --- Turn 1 ---
-    |   [Garchomp 105/204 BURN | Shelgon 143/143]
-    |   Garchomp used Swords Dance!
-    |     (anim: StatUp)
-    |   Garchomp's Attack rose sharply!
-    |   The opposing Shelgon used Crunch!
-    |     HP Garchomp (player): 105 -> 78 / 204
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Garchomp (player): 78 -> 90 / 204
-    |   Garchomp restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Garchomp (player): 90 -> 78 / 204
-    |   Garchomp was hurt by its burn!
-    | 
-    | --- Turn 2 ---
-    |   [Garchomp 78/204 BURN | Shelgon 143/143]
+    |   [Gastrodon 207/207 | Growlithe 128/128 | Garchomp 191/204 | Torkoal 142/142]
     |   Garchomp ignored orders!
     |   Garchomp used Swords Dance!
     |     (anim: StatUp)
     |   Garchomp's Attack rose sharply!
-    |   The opposing Shelgon used Dragon Claw!
-    |     HP Garchomp (player): 78 -> 0 / 204
-    |   It's super effective!
-    |   Garchomp fainted!
-    |     xx fainted: Garchomp (player)
-    |   (end of round)
-    |   You're in charge, Lucario!
-    |     >> sent out (player): Lucario Lv.56 @LEFTOVERS [STEADFAST]
-    | 
-    | --- Turn 3 ---
-    |   [Lucario 161/161 | Shelgon 143/143]
-    |   The opposing Shelgon used Protect!
-    |   The opposing Shelgon protected itself!
-    |   Lucario ignored orders!
-    |   Lucario used Flash Cannon!
-    |     (anim: Protect)
-    |   The opposing Shelgon protected itself!
-    |   (end of round)
-    | 
-    | --- Turn 4 ---
-    |   [Lucario 161/161 | Shelgon 143/143]
-    |   Lucario used Flash Cannon!
-    |     HP Shelgon (foe): 143 -> 29 / 143
-    |   The opposing Shelgon used Crunch!
-    |     HP Lucario (player): 161 -> 142 / 161
+    |   The opposing Growlithe used Fire Fang!
+    |   The opposing Growlithe drew fire up from the magma!
+    |     HP Garchomp (player): 191 -> 169 / 204
     |   It's not very effective...
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Lucario (player): 142 -> 152 / 161
-    |   Lucario restored a little HP using its Leftovers!
-    | 
-    | --- Turn 5 ---
-    |   [Lucario 152/161 | Shelgon 29/143]
-    |   The opposing Shelgon used Protect!
-    |   The opposing Shelgon protected itself!
-    |   Lucario used Flash Cannon!
-    |     (anim: Protect)
-    |   The opposing Shelgon protected itself!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Lucario (player): 152 -> 161 / 161
-    |   Lucario restored a little HP using its Leftovers!
-    | 
-    | --- Turn 6 ---
-    |   [Lucario 161/161 | Shelgon 29/143]
-    |   Lucario used Flash Cannon!
-    |     HP Shelgon (foe): 29 -> 0 / 143
-    |   The opposing Shelgon fainted!
-    |     xx fainted: Shelgon (foe)
-    |   Lucario is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |   Ashkaar Soldier Rusk is about to send out Pignite. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Soldier Rusk sent out Pignite!
-    |     >> sent out (foe): Pignite Lv.49 [THICKFAT]
-    | 
-    | --- Turn 7 ---
-    |   [Lucario 161/161 | Pignite 167/167]
-    |   Lucario used Aura Sphere!
-    |     HP Pignite (foe): 167 -> 69 / 167
-    |   The opposing Pignite used Heat Crash!
-    |   The opposing Pignite drew fire up from the magma!
-    |   The opposing Pignite crashed down like a lava bomb!
-    |     HP Lucario (player): 161 -> 50 / 161
-    |   It's super effective!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Lucario (player): 50 -> 60 / 161
-    |   Lucario restored a little HP using its Leftovers!
-    | 
-    | --- Turn 8 ---
-    |   [Lucario 60/161 | Pignite 69/167]
-    |   Lucario is loafing around!
-    |   The opposing Pignite used Heat Crash!
-    |   The opposing Pignite drew fire up from the magma!
-    |   The opposing Pignite crashed down like a lava bomb!
-    |     HP Lucario (player): 60 -> 0 / 161
-    |   It's super effective!
-    |   Lucario fainted!
-    |     xx fainted: Lucario (player)
-    |   (end of round)
-    |   Just a little more! Hang in there, Gastrodon!
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
-    | 
-    | --- Turn 9 ---
-    |   [Gastrodon 159/207 PARALYSIS | Pignite 69/167]
-    |   The opposing Pignite used Assurance!
-    |     HP Gastrodon (player): 159 -> 127 / 207
-    |   Gastrodon ignored orders!
-    |   Gastrodon used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Pignite (foe): 69 -> 60 / 167
-    |   It's not very effective...
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 127 -> 139 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 10 ---
-    |   [Gastrodon 139/207 PARALYSIS | Pignite 60/167]
-    |   The opposing Pignite used Arm Thrust!
-    |     HP Gastrodon (player): 139 -> 124 / 207
-    |     HP Gastrodon (player): 124 -> 110 / 207
-    |   Hit 2 times!
-    |   Gastrodon used Surf!
-    |     HP Pignite (foe): 60 -> 0 / 167
-    |   It's super effective!
-    |   Steam roars up from the cooling magma... (1 more)
-    |   The opposing Pignite fainted!
-    |     xx fainted: Pignite (foe)
-    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   You defeated Ashkaar Soldier Rusk!
-    |   ...
-    |   You got $2,352 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
-    |   (overworld message) Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
-    | 
-    | --- Battle start ---
-    |   field: DRAGONS_DEN | weather: None | terrain: None
-    |   You are challenged by Ashkaar Officer Corran!
-    |   Ashkaar Officer Corran sent out Dragonair!
-    |     >> sent out (foe): Dragonair Lv.50 [MARVELSCALE]
-    |   Go! Gyarados!
-    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
-    | ## FIELD CHANGE: NONE -> DRAGONS_DEN
-    |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
-    |     [ability: Gyarados (player)'s Intimidate]
-    |     (anim: StatDown)
-    |   The opposing Dragonair's Attack fell!
-    | 
-    | --- Turn 1 ---
-    |   [Gyarados 189/189 | Dragonair 142/142]
-    |   Gyarados turned away!
-    |   The opposing Dragonair used Agility!
-    |     (anim: StatUp)
-    |   The opposing Dragonair's Speed rose sharply!
-    |   (end of round)
-    | 
-    | --- Turn 2 ---
-    |   [Gyarados 189/189 | Dragonair 142/142]
-    |   The opposing Dragonair used Thunder Wave!
-    |     (anim: Paralysis)
-    |   Gyarados is paralyzed! It may be unable to move!
-    |   Gyarados used Crunch!
-    |     HP Dragonair (foe): 142 -> 86 / 142
-    |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Gyarados 189/189 PARALYSIS | Dragonair 86/142]
-    |     (anim: Paralysis)
-    |   Gyarados is paralyzed! It can't move!
-    |   The opposing Dragonair used Dragon Tail!
-    |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Gyarados (player): 189 -> 145 / 189
-    |   The wyrm statues' eyes begin to glow... (3 more)
-    |     << recalled: Gyarados (player)
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
-    |   Gastrodon was dragged out!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 110 -> 122 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 4 ---
-    |   [Gastrodon 122/207 PARALYSIS | Dragonair 86/142]
-    |     (anim: Paralysis)
-    |   Gastrodon is paralyzed! It can't move!
-    |   The opposing Dragonair used Dragon Tail!
-    |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Gastrodon (player): 122 -> 76 / 207
-    |   The wyrm statues' eyes begin to glow... (2 more)
-    |     << recalled: Gastrodon (player)
-    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
-    |   Milotic was dragged out!
-    |   (end of round)
-    | 
-    | --- Turn 5 ---
-    |   [Milotic 189/189 | Dragonair 86/142]
-    |   Milotic used Ice Beam!
-    |   The lair's heat sapped the cold...
-    |     HP Dragonair (foe): 86 -> 19 / 142
-    |   It's super effective!
-    |   Steam hisses from the cooling magma... (2 more)
-    |   The opposing Dragonair used Dragon Tail!
-    |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Milotic (player): 189 -> 81 / 189
-    |   A critical hit!
-    |   The wyrm statues' eyes begin to glow... (1 more)
-    |     << recalled: Milotic (player)
-    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
-    |   Gyarados was dragged out!
-    |     [ability: Gyarados (player)'s Intimidate]
-    |     (anim: StatDown)
-    |   The opposing Dragonair's Attack fell!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 145 -> 156 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    | 
-    | --- Turn 6 ---
-    |   [Gyarados 156/189 PARALYSIS | Dragonair 19/142]
-    |   Gyarados is loafing around!
-    |   The opposing Dragonair used Dragon Tail!
-    |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Gyarados (player): 156 -> 125 / 189
-    | ## FIELD STAGE: DRAGONS_DEN is now stage 2
-    |   The den has awoken! Wyrmfire surges through the lair!
-    |     << recalled: Gyarados (player)
-    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
-    |   Milotic was dragged out!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 81 -> 92 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |   The opposing Dragonair basked in the wyrmfire.
-    |     HP Dragonair (foe): 19 -> 28 / 142
-    | 
-    | --- Turn 7 ---
-    |   [Milotic 92/189 | Dragonair 28/142]
-    |   Milotic ignored orders!
-    |   Milotic used Surf!
-    |   The wyrmfire boiled the water away...
-    |     HP Dragonair (foe): 28 -> 10 / 142
-    |   It's not very effective...
-    |   Steam hisses from the cooling magma... (2 more)
-    |   The opposing Dragonair used Dragon Tail!
-    |   The awakened wyrms roared as one with the opposing Dragonair!
-    |     HP Milotic (player): 92 -> 45 / 189
-    |     << recalled: Milotic (player)
-    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
-    |   Gyarados was dragged out!
-    |     [ability: Gyarados (player)'s Intimidate]
-    |     (anim: StatDown)
-    |   The opposing Dragonair's Attack fell!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 125 -> 136 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    |   The opposing Dragonair basked in the wyrmfire.
-    |     HP Dragonair (foe): 10 -> 19 / 142
-    | 
-    | --- Turn 8 ---
-    |   [Gyarados 136/189 PARALYSIS | Dragonair 19/142]
-    |   Gyarados, switch out! Come back!
-    |     << recalled: Gyarados (player)
-    |   Your opponent's weak! Get 'em, Gastrodon!
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
-    |   The opposing Dragonair used Dragon Tail!
-    |   The awakened wyrms roared as one with the opposing Dragonair!
-    |     HP Gastrodon (player): 76 -> 41 / 207
-    |     << recalled: Gastrodon (player)
-    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
-    |   Gyarados was dragged out!
-    |     [ability: Gyarados (player)'s Intimidate]
-    |     (anim: StatDown)
-    |   The opposing Dragonair's Attack fell!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 136 -> 147 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    |   The opposing Dragonair basked in the wyrmfire.
-    |     HP Dragonair (foe): 19 -> 28 / 142
-    | 
-    | --- Turn 9 ---
-    |   [Gyarados 147/189 PARALYSIS | Dragonair 28/142]
-    |   Gyarados ignored orders!
-    |   Gyarados used Waterfall!
-    |   The wyrmfire boiled the water away...
-    |     HP Dragonair (foe): 28 -> 6 / 142
-    |   It's not very effective...
-    |   Steam hisses from the cooling magma... (1 more)
-    |   The opposing Dragonair used Dragon Tail!
-    |   The awakened wyrms roared as one with the opposing Dragonair!
-    |     HP Gyarados (player): 147 -> 116 / 189
-    |     << recalled: Gyarados (player)
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
-    |   Gastrodon was dragged out!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 41 -> 53 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    |   The opposing Dragonair basked in the wyrmfire.
-    |     HP Dragonair (foe): 6 -> 15 / 142
-    | 
-    | --- Turn 10 ---
-    |   [Gastrodon 53/207 PARALYSIS | Dragonair 15/142]
-    |   Gastrodon used Surf!
-    |   The wyrmfire boiled the water away...
-    |     HP Dragonair (foe): 15 -> 0 / 142
-    |   It's not very effective...
-    | ## FIELD CHANGE: DRAGONS_DEN -> CAVE
-    |   The magma cooled to stone... The den falls cold and silent.
-    |   The opposing Dragonair fainted!
-    |     xx fainted: Dragonair (foe)
-    |   Gyarados is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   Milotic is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 53 -> 65 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    |   Ashkaar Officer Corran is about to send out Hakamo-o. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Officer Corran sent out Hakamo-o!
-    |     >> sent out (foe): Hakamo-o Lv.50 [BULLETPROOF]
-    | 
-    | --- Turn 11 ---
-    |   [Gastrodon 65/207 PARALYSIS | Hakamo-o 136/136]
-    |   The opposing Hakamo-o used Headbutt!
-    |     HP Gastrodon (player): 65 -> 30 / 207
-    |   Gastrodon used Ice Beam!
-    |     HP Hakamo-o (foe): 136 -> 22 / 136
-    |   It's super effective!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 30 -> 42 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 12 ---
-    |   [Gastrodon 42/207 PARALYSIS | Hakamo-o 22/136]
-    |   The opposing Hakamo-o used Headbutt!
-    |     HP Gastrodon (player): 42 -> 11 / 207
-    |     (anim: Paralysis)
-    |   Gastrodon is paralyzed! It can't move!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 11 -> 23 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 13 ---
-    |   [Gastrodon 23/207 PARALYSIS | Hakamo-o 22/136]
-    |   The opposing Hakamo-o used Headbutt!
-    |     HP Gastrodon (player): 23 -> 0 / 207
-    |   Gastrodon fainted!
-    |     xx fainted: Gastrodon (player)
-    |   (end of round)
-    |   Your opponent's weak! Get 'em, Milotic!
-    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
-    | 
-    | --- Turn 14 ---
-    |   [Milotic 45/189 | Hakamo-o 22/136]
-    |   Milotic used Ice Beam!
-    |     HP Hakamo-o (foe): 22 -> 0 / 136
-    |   It's super effective!
-    |   The opposing Hakamo-o fainted!
-    |     xx fainted: Hakamo-o (foe)
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 45 -> 56 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    |   Ashkaar Officer Corran is about to send out Magmar. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Officer Corran sent out Magmar!
-    |     >> sent out (foe): Magmar Lv.51 [FLAMEBODY]
-    | 
-    | --- Turn 15 ---
-    |   [Milotic 56/189 | Magmar 149/149]
-    |   Milotic ignored orders!
-    |   Milotic used Ice Beam!
-    |     HP Magmar (foe): 149 -> 125 / 149
-    |   It's not very effective...
-    |   The opposing Magmar used Lava Plume!
-    |     HP Milotic (player): 56 -> 36 / 189
-    |   It's not very effective...
-    |   The cave is heating up... (1 more)
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 36 -> 47 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    | 
-    | --- Turn 16 ---
-    |   [Milotic 47/189 | Magmar 125/149]
-    |   Milotic turned away!
-    |   The opposing Magmar used Lava Plume!
-    |     HP Milotic (player): 47 -> 17 / 189
-    |   It's not very effective...
-    | ## FIELD CHANGE: CAVE -> VOLCANIC
-    |   Magma broke through the cave floor!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 17 -> 28 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    | 
-    | --- Turn 17 ---
-    |   [Milotic 28/189 | Magmar 125/149]
-    |   Milotic used Toxic!
-    |     (anim: Toxic)
-    |   The opposing Magmar was badly poisoned!
-    |   The opposing Magmar used Fire Punch!
-    |   The opposing Magmar drew fire up from the magma!
-    |     HP Milotic (player): 28 -> 0 / 189
-    |   It's not very effective...
-    |   Milotic fainted!
-    |     xx fainted: Milotic (player)
-    |   (end of round)
-    |     (anim: Toxic)
-    |     HP Magmar (foe): 125 -> 116 / 149
-    |   The opposing Magmar was hurt by poison!
-    |   Go for it, Gyarados!
-    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
-    |     [ability: Gyarados (player)'s Intimidate]
-    |     (anim: StatDown)
-    |   The opposing Magmar's Attack fell!
-    | 
-    | --- Turn 18 ---
-    |   [Gyarados 116/189 PARALYSIS | Magmar 116/149 POISON]
-    |   The opposing Magmar used Confuse Ray!
-    |     (anim: Confusion)
-    |   Gyarados became confused!
-    |     (anim: Confusion)
-    |   Gyarados is confused!
-    |   Gyarados used Crunch!
-    |     HP Magmar (foe): 116 -> 47 / 149
-    |     (anim: StatDown)
-    |   The opposing Magmar's Defense fell!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 116 -> 127 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    |     (anim: Toxic)
-    |     HP Magmar (foe): 47 -> 29 / 149
-    |   The opposing Magmar was hurt by poison!
-    | 
-    | --- Turn 19 ---
-    |   [Gyarados 127/189 PARALYSIS | Magmar 29/149 POISON]
-    |   The opposing Magmar used Lava Plume!
-    |   The opposing Magmar drew fire up from the magma!
-    |   The lava surged up with the opposing Magmar!
-    |     HP Gyarados (player): 127 -> 64 / 189
-    |   It's not very effective...
-    |   The ground heaves... the volcano is about to erupt!
-    |   Gyarados is loafing around!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 64 -> 75 / 189
-    |   Gyarados restored a little HP using its Leftovers!
-    |     (anim: Toxic)
-    |     HP Magmar (foe): 29 -> 2 / 149
-    |   The opposing Magmar was hurt by poison!
-    |   The volcano erupted!
-    |   The opposing Magmar rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Magmar's Special Attack rose!
-    | 
-    | --- Turn 20 ---
-    |   [Gyarados 75/189 PARALYSIS | Magmar 2/149 POISON]
-    |   The opposing Magmar used Lava Plume!
-    |   The opposing Magmar drew fire up from the magma!
-    |   The lava surged up with the opposing Magmar!
-    |     HP Gyarados (player): 75 -> 0 / 189
-    |   It's not very effective...
-    |   Gyarados fainted!
-    |     xx fainted: Gyarados (player)
-    |   The ground heaves... the volcano is about to erupt!
-    |   You have no more Pokémon that can fight!
-    |   You lost against Ashkaar Officer Corran!
-    |   You gave $4,480 to the winner...
-    |   battle result code: 2
-    |   (overworld message) Crucible Herald: DOWN! On the sand, honestly! The Crucible thanks the challenger!
-    |   (overworld message) Legate Varra Kosk: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
--- talk CRUCIBLE_LEGATE
-  Legate Varra Kosk: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
-  Fight the seven bouts?
-  Crucible Herald: ON THE SAND! SIGNED ON THE SALTMERE BARGE, BRANDED BY SERGEANT BRAKKA HERSELF: EMBER-RECRUIT \PN!
-  Crucible Herald: The barge's paper is honoured. Bout one is FOUGHT. To bout two!
-  Crucible Herald: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
-  Crucible Herald: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
-  Crucible Herald: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
-  Crucible Herald: BOUT FIVE! Legionnaire Senna! She asked to be fifth! She says the fifth bout is where people start lying to themselves!
-  Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
-  Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
-  Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
-  QUEST LOG: "Seven Bouts" Receive your brand from the Legate.
-  Crucible Herald: SEVEN! SEVEN FOR SEVEN! RING THE SAND!
-  Legate Varra Kosk: Seven bouts. No bag, no rest. And you didn't complain once, which I'm told is rarer than the winning.
-  Legate Varra Kosk: The Crucible's brand. Legion fighters will step aside for it on the Pyre Road. Some of them will want to fight you for it. Let them.
-  The Herald strikes the gong. Your brand goes up on the Wall of the Proven.
-  QUEST COMPLETE: "Seven Bouts"
-  You obtained a piece of Charcoal!
-  You put the piece of Charcoal in your Bag's Items pocket.
-  You obtained a Fire Stone!
-  You put the Fire Stone in your Bag's Items pocket.
-  Your standing in The Trial by Flames rose to Pyre!
-    | talk CRUCIBLE_LEGATE
-    | ====================
-    |   (overworld message) Legate Varra Kosk: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
-    |   (overworld message) Fight the seven bouts?
-    |   (overworld message) Crucible Herald: ON THE SAND! SIGNED ON THE SALTMERE BARGE, BRANDED BY SERGEANT BRAKKA HERSELF: EMBER-RECRUIT \PN!
-    |   (overworld message) Crucible Herald: The barge's paper is honoured. Bout one is FOUGHT. To bout two!
-    |   (overworld message) Crucible Herald: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ashkaar Soldier Tavi!
-    |   Ashkaar Soldier Tavi sent out Ponyta!
-    |     >> sent out (foe): Ponyta Lv.47 [FLASHFIRE]
-    |   Go! Swampert!
-    |     >> sent out (player): Swampert Lv.56 @LEFTOVERS [TORRENT]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    |   The power of the opposing Ponyta's Fire-type moves rose!
-    | 
-    | --- Turn 1 ---
-    |   [Swampert 195/195 | Ponyta 120/120]
-    |   The opposing Ponyta used Flame Wheel!
-    |   The opposing Ponyta drew fire up from the magma!
-    |     HP Swampert (player): 195 -> 164 / 195
-    |   It's not very effective...
-    |   Swampert used Surf!
-    |     HP Ponyta (foe): 120 -> 0 / 120
-    |   It's super effective!
-    |   Steam roars up from the cooling magma... (1 more)
-    |   The opposing Ponyta fainted!
-    |     xx fainted: Ponyta (foe)
-    |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Swampert (player): 164 -> 176 / 195
-    |   Swampert restored a little HP using its Leftovers!
-    |   Ashkaar Soldier Tavi is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Soldier Tavi sent out Fletchinder!
-    |     >> sent out (foe): Fletchinder Lv.47 [FLAMEBODY]
-    | 
-    | --- Turn 2 ---
-    |   [Swampert 176/195 | Fletchinder 131/131]
-    |   The opposing Fletchinder used Acrobatics!
-    |     HP Swampert (player): 176 -> 124 / 195
-    |   Swampert used Surf!
-    |     HP Fletchinder (foe): 131 -> 0 / 131
-    |   It's super effective!
-    | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
-    |   The magma was quenched! It set into black glass, and steam roars from every crack!
-    |   The opposing Fletchinder fainted!
-    |     xx fainted: Fletchinder (foe)
-    |   You defeated Ashkaar Soldier Tavi!
-    |   Three years on the Pyre Road. That was the best part. Don't tell anyone.
-    |   You got $2,256 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ashkaar Soldier Hollen!
-    |   Ashkaar Soldier Hollen sent out Camerupt!
-    |     >> sent out (foe): Camerupt Lv.47 [SOLIDROCK]
-    |   Go! Swampert!
-    |     >> sent out (player): Swampert Lv.56 @LEFTOVERS [TORRENT]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    | 
-    | --- Turn 1 ---
-    |   [Swampert 124/195 | Camerupt 139/139]
-    |   Swampert used Surf!
-    |     HP Camerupt (foe): 139 -> 0 / 139
-    |   It's super effective!
-    |   Steam roars up from the cooling magma... (1 more)
-    |   The opposing Camerupt fainted!
-    |     xx fainted: Camerupt (foe)
-    |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Swampert (player): 124 -> 136 / 195
-    |   Swampert restored a little HP using its Leftovers!
-    |   Ashkaar Soldier Hollen is about to send out Machoke. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Soldier Hollen sent out Machoke!
-    |     >> sent out (foe): Machoke Lv.48 [GUTS]
-    | 
-    | --- Turn 2 ---
-    |   [Swampert 136/195 | Machoke 152/152]
-    |   Swampert used Earthquake!
-    |     HP Machoke (foe): 152 -> 48 / 152
-    |   The ground heaves... the volcano is about to erupt!
-    |   The opposing Machoke used Knock Off!
-    |     HP Swampert (player): 136 -> 95 / 195
-    |   Swampert dropped its Leftovers!
-    |   (end of round)
-    |   The volcano erupted!
-    |     HP Swampert (player): 95 -> 83 / 195
-    |   Lava rained down around Swampert!
-    |     HP Machoke (foe): 48 -> 29 / 152
-    |   Lava rained down around the opposing Machoke!
-    | 
-    | --- Turn 3 ---
-    |   [Swampert 83/195 | Machoke 29/152]
-    |   Swampert used Earthquake!
-    |     HP Machoke (foe): 29 -> 0 / 152
-    |   The opposing Machoke fainted!
-    |     xx fainted: Machoke (foe)
-    |   The ground heaves... the volcano is about to erupt!
-    |   You defeated Ashkaar Soldier Hollen!
-    |   The Slag Ward says hello. Loudly.
-    |   You got $2,304 for winning!
-    |   battle result code: 1
-    |   (overworld message) Crucible Herald: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
-    | 
-    | --- Battle start ---
-    |   field: VOLCANIC | weather: None | terrain: None
-    |   You are challenged by Ember-Rider Ilka!
-    |   Ember-Rider Ilka sent out Growlithe and Torkoal!
-    |     >> sent out (foe): Growlithe Lv.48 [INTIMIDATE]
-    |     >> sent out (foe): Torkoal Lv.48 [WHITESMOKE]
-    |   Go! Swampert and Garchomp!
-    |     >> sent out (player): Swampert Lv.56 @LEFTOVERS [TORRENT]
-    |     >> sent out (player): Garchomp Lv.56 @LEFTOVERS [SANDVEIL]
-    | ## FIELD CHANGE: NONE -> VOLCANIC
-    |   Magma churns across the battlefield!
-    |     [ability: Growlithe (foe)'s Intimidate]
-    |     (anim: StatDown)
-    |   Swampert's Attack fell!
-    |     (anim: StatDown)
-    |   Garchomp's Attack fell!
-    | 
-    | --- Turn 1 ---
-    |   [Swampert 83/195 | Growlithe 128/128 | Garchomp 204/204 | Torkoal 142/142]
-    |   Garchomp is loafing around!
-    |   Swampert used Surf!
-    |     HP Garchomp (player): 204 -> 157 / 204
+    |   Gastrodon used Earth Power!
+    |   Magma erupted from below!
     |     HP Growlithe (foe): 128 -> 0 / 128
-    |     HP Torkoal (foe): 142 -> 13 / 142
-    |   It's super effective on the opposing Growlithe!
-    |   It's super effective on the opposing Torkoal!
-    |   Steam roars up from the cooling magma... (1 more)
+    |   It's super effective!
     |   The opposing Growlithe fainted!
     |     xx fainted: Growlithe (foe)
-    |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   Garchomp is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   The opposing Torkoal used Lava Plume!
-    |   The opposing Torkoal drew fire up from the magma!
-    |   The lava surged up with the opposing Torkoal!
-    |     HP Swampert (player): 83 -> 49 / 195
-    |     HP Garchomp (player): 157 -> 124 / 204
-    |   It's not very effective on Swampert...
-    |   It's not very effective on Garchomp...
     |   The ground heaves... the volcano is about to erupt!
+    |   Garchomp is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   The opposing Torkoal used Body Slam!
+    |     HP Gastrodon (player): 207 -> 174 / 207
+    |     (anim: Paralysis)
+    |   Gastrodon is paralyzed! It may be unable to move!
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Garchomp (player): 124 -> 136 / 204
+    |     HP Garchomp (player): 169 -> 181 / 204
     |   Garchomp restored a little HP using its Leftovers!
     |     (anim: UseItem)
-    |     HP Swampert (player): 49 -> 61 / 195
-    |   Swampert restored a little HP using its Leftovers!
+    |     HP Gastrodon (player): 174 -> 186 / 207
+    |   Gastrodon restored a little HP using its Leftovers!
     |   The volcano erupted!
-    |     HP Garchomp (player): 136 -> 123 / 204
+    |     HP Garchomp (player): 181 -> 168 / 204
     |   Lava rained down around Garchomp!
-    |     HP Swampert (player): 61 -> 49 / 195
-    |   Lava rained down around Swampert!
     |   The opposing Torkoal rode the eruption!
     |     (anim: StatUp)
     |   The opposing Torkoal's Special Attack rose!
+    |     HP Gastrodon (player): 186 -> 173 / 207
+    |   Lava rained down around Gastrodon!
     |   Ember-Rider Ilka sent out Salazzle!
     |     >> sent out (foe): Salazzle Lv.48 [CORROSION]
     | 
-    | --- Turn 2 ---
-    |   [Swampert 49/195 | Salazzle 140/140 | Garchomp 123/204 | Torkoal 13/142]
+    | --- Turn 3 ---
+    |   [Gastrodon 173/207 PARALYSIS | Salazzle 140/140 | Garchomp 168/204 | Torkoal 142/142]
     |   The opposing Salazzle used Knock Off!
-    |     HP Swampert (player): 49 -> 23 / 195
-    |   Swampert dropped its Leftovers!
+    |     HP Gastrodon (player): 173 -> 144 / 207
+    |   Gastrodon dropped its Leftovers!
+    |   Garchomp ignored orders!
+    |   Garchomp used Swords Dance!
+    |     (anim: StatUp)
+    |   Garchomp's Attack rose sharply!
+    |   The opposing Torkoal used Clear Smog!
+    |     HP Garchomp (player): 168 -> 159 / 204
+    |   It's mostly ineffective...
+    |   Garchomp's stat changes were removed!
+    |     (anim: Paralysis)
+    |   Gastrodon is paralyzed! It can't move!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Garchomp (player): 159 -> 171 / 204
+    |   Garchomp restored a little HP using its Leftovers!
+    | 
+    | --- Turn 4 ---
+    |   [Gastrodon 144/207 PARALYSIS | Salazzle 140/140 | Garchomp 171/204 | Torkoal 142/142]
+    |   The opposing Salazzle used Knock Off!
+    |     HP Garchomp (player): 171 -> 151 / 204
+    |   Garchomp dropped its Leftovers!
     |   Garchomp pretended not to notice!
-    |   Swampert ignored orders!
-    |   Swampert used Protect!
-    |   Swampert protected itself!
     |   The opposing Torkoal used Lava Plume!
-    |     (anim: Protect)
-    |   Swampert protected itself!
     |   The opposing Torkoal drew fire up from the magma!
     |   The lava surged up with the opposing Torkoal!
-    |     HP Salazzle (foe): 140 -> 26 / 140
-    |     HP Garchomp (player): 123 -> 72 / 204
-    |   A critical hit on the opposing Salazzle!
+    |     HP Salazzle (foe): 140 -> 69 / 140
+    |     HP Gastrodon (player): 144 -> 88 / 207
+    |     HP Garchomp (player): 151 -> 96 / 204
+    |   It's not very effective on Gastrodon...
     |   It's not very effective on the opposing Salazzle...
     |   It's not very effective on Garchomp...
     |   The ground heaves... the volcano is about to erupt!
+    |   Gastrodon ignored orders!
+    |   Gastrodon used Ice Beam!
+    |   The ice melted before it could land...
+    |     HP Salazzle (foe): 69 -> 53 / 140
+    |   It's not very effective...
     |   (end of round)
-    |     (anim: UseItem)
-    |     HP Garchomp (player): 72 -> 84 / 204
-    |   Garchomp restored a little HP using its Leftovers!
     |   The volcano erupted!
     |   The opposing Salazzle rode the eruption!
     |     (anim: StatUp)
     |   The opposing Salazzle's Special Attack rose!
-    |     HP Garchomp (player): 84 -> 71 / 204
+    |     HP Garchomp (player): 96 -> 83 / 204
     |   Lava rained down around Garchomp!
-    |     HP Swampert (player): 23 -> 11 / 195
-    |   Lava rained down around Swampert!
     |   The opposing Torkoal rode the eruption!
     |     (anim: StatUp)
     |   The opposing Torkoal's Special Attack rose!
+    |     HP Gastrodon (player): 88 -> 75 / 207
+    |   Lava rained down around Gastrodon!
     | 
-    | --- Turn 3 ---
-    |   [Swampert 11/195 | Salazzle 26/140 | Garchomp 71/204 | Torkoal 13/142]
-    |   The opposing Salazzle used Knock Off!
-    |     HP Garchomp (player): 71 -> 49 / 204
-    |   Garchomp dropped its Leftovers!
-    |   Garchomp used Crunch!
-    |     HP Salazzle (foe): 26 -> 0 / 140
+    | --- Turn 5 ---
+    |   [Gastrodon 75/207 PARALYSIS | Salazzle 53/140 | Garchomp 83/204 | Torkoal 142/142]
+    |   The opposing Salazzle used Poison Fang!
+    |     HP Garchomp (player): 83 -> 74 / 204
+    |   It's not very effective...
+    |   Garchomp ignored orders!
+    |   Garchomp used Swords Dance!
+    |     (anim: StatUp)
+    |   Garchomp's Attack rose sharply!
+    |   The opposing Torkoal used Lava Plume!
+    |   The opposing Torkoal drew fire up from the magma!
+    |   The lava surged up with the opposing Torkoal!
+    |     HP Salazzle (foe): 53 -> 0 / 140
+    |     HP Gastrodon (player): 75 -> 8 / 207
+    |     HP Garchomp (player): 74 -> 9 / 204
+    |   It's not very effective on Gastrodon...
+    |   It's not very effective on the opposing Salazzle...
+    |   It's not very effective on Garchomp...
     |   The opposing Salazzle fainted!
     |     xx fainted: Salazzle (foe)
-    |   Swampert used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Torkoal (foe): 13 -> 0 / 142
-    |   It's not very effective...
+    |   The ground heaves... the volcano is about to erupt!
+    |   Gastrodon used Earth Power!
+    |   Magma erupted from below!
+    |     HP Torkoal (foe): 142 -> 0 / 142
+    |   It's super effective!
     |   The opposing Torkoal fainted!
     |     xx fainted: Torkoal (foe)
     |   You defeated Ember-Rider Ilka!
@@ -5987,94 +4467,124 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Ashkaar Soldier Senna!
     |   Ashkaar Soldier Senna sent out Gabite!
     |     >> sent out (foe): Gabite Lv.49 [ROUGHSKIN]
-    |   Go! Swampert!
-    |     >> sent out (player): Swampert Lv.56 @LEFTOVERS [TORRENT]
+    |   Go! Garchomp!
+    |     >> sent out (player): Garchomp Lv.56 @LEFTOVERS [SANDVEIL]
     | ## FIELD CHANGE: NONE -> VOLCANIC
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Swampert 11/195 | Gabite 146/146]
+    |   [Garchomp 9/204 | Gabite 146/146]
+    |   Garchomp ignored orders!
+    |   Garchomp used Crunch!
+    |     HP Gabite (foe): 146 -> 81 / 146
+    |     [ability: Gabite (foe)'s Rough Skin]
+    |     HP Garchomp (player): 9 -> 0 / 204
+    |   Garchomp is hurt!
+    |   Garchomp fainted!
+    |     xx fainted: Garchomp (player)
     |   The opposing Gabite used Dragon Breath!
-    |     HP Swampert (player): 11 -> 0 / 195
-    |   Swampert fainted!
-    |     xx fainted: Swampert (player)
+    |   But there was no target...
     |   (end of round)
-    |   You're in charge, Gastrodon!
+    |   Go for it, Gastrodon!
     |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
     | 
     | --- Turn 2 ---
-    |   [Gastrodon 207/207 | Gabite 146/146]
+    |   [Gastrodon 8/207 PARALYSIS | Gabite 81/146]
     |   The opposing Gabite used Dragon Breath!
-    |     HP Gastrodon (player): 207 -> 186 / 207
-    |   Gastrodon ignored orders!
-    |   Gastrodon used Recover!
-    |     HP Gastrodon (player): 186 -> 207 / 207
-    |   Gastrodon's HP was restored.
+    |     HP Gastrodon (player): 8 -> 0 / 207
+    |   Gastrodon fainted!
+    |     xx fainted: Gastrodon (player)
     |   (end of round)
+    |   Go for it, Milotic!
+    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
     | 
     | --- Turn 3 ---
-    |   [Gastrodon 207/207 | Gabite 146/146]
-    |   The opposing Gabite used Bite!
-    |     HP Gastrodon (player): 207 -> 181 / 207
-    |   Gastrodon used Ice Beam!
-    |   The ice melted before it could land...
-    |     HP Gabite (foe): 146 -> 21 / 146
-    |   It's super effective!
+    |   [Milotic 189/189 | Gabite 81/146]
+    |   Milotic used Toxic!
+    |   Milotic's attack missed!
+    |   The opposing Gabite used Bulldoze!
+    |     HP Milotic (player): 189 -> 146 / 189
+    |     (anim: StatDown)
+    |   Milotic's Speed fell!
+    |   The ground heaves... the volcano is about to erupt!
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gastrodon (player): 181 -> 193 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
+    |     HP Milotic (player): 146 -> 157 / 189
+    |   Milotic restored a little HP using its Leftovers!
+    |   The volcano erupted!
+    |     HP Gabite (foe): 81 -> 72 / 146
+    |   Lava rained down around the opposing Gabite!
+    |     HP Milotic (player): 157 -> 145 / 189
+    |   Lava rained down around Milotic!
     | 
     | --- Turn 4 ---
-    |   [Gastrodon 193/207 | Gabite 21/146]
-    |   The opposing Gabite used Dragon Breath!
-    |     HP Gastrodon (player): 193 -> 162 / 207
-    |   A critical hit!
-    |     (anim: Paralysis)
-    |   Gastrodon is paralyzed! It may be unable to move!
-    |   Gastrodon used Earth Power!
-    |   Magma erupted from below!
-    |     HP Gabite (foe): 21 -> 0 / 146
+    |   [Milotic 145/189 | Gabite 72/146]
+    |   The opposing Gabite used Bite!
+    |     HP Milotic (player): 145 -> 117 / 189
+    |   Milotic used Surf!
+    |     HP Gabite (foe): 72 -> 0 / 146
+    |   Steam roars up from the cooling magma... (1 more)
     |   The opposing Gabite fainted!
     |     xx fainted: Gabite (foe)
-    |   The ground heaves... the volcano is about to erupt!
-    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   Milotic is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gastrodon (player): 162 -> 174 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    |   The volcano erupted!
-    |     HP Gastrodon (player): 174 -> 161 / 207
-    |   Lava rained down around Gastrodon!
+    |     HP Milotic (player): 117 -> 128 / 189
+    |   Milotic restored a little HP using its Leftovers!
     |   Ashkaar Soldier Senna is about to send out Monferno. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Senna sent out Monferno!
     |     >> sent out (foe): Monferno Lv.49 [IRONFIST]
     | 
     | --- Turn 5 ---
-    |   [Gastrodon 161/207 PARALYSIS | Monferno 142/142]
+    |   [Milotic 128/189 | Monferno 142/142]
     |   The opposing Monferno used Power-Up Punch!
-    |     HP Gastrodon (player): 161 -> 131 / 207
+    |     HP Milotic (player): 128 -> 100 / 189
     |     (anim: StatUp)
     |   The opposing Monferno's Attack rose!
-    |   Gastrodon pretended not to notice!
+    |   Milotic ignored orders!
+    |   Milotic used Recover!
+    |     HP Milotic (player): 100 -> 189 / 189
+    |   Milotic's HP was restored.
     |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 131 -> 143 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
     | 
     | --- Turn 6 ---
-    |   [Gastrodon 143/207 PARALYSIS | Monferno 142/142]
+    |   [Milotic 189/189 | Monferno 142/142]
+    |   The opposing Monferno used Flame Wheel!
+    |   The opposing Monferno drew fire up from the magma!
+    |     HP Milotic (player): 189 -> 126 / 189
+    |   A critical hit!
+    |   It's not very effective...
+    |   Milotic is loafing around!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Milotic (player): 126 -> 137 / 189
+    |   Milotic restored a little HP using its Leftovers!
+    | 
+    | --- Turn 7 ---
+    |   [Milotic 137/189 | Monferno 142/142]
+    |   The opposing Monferno used Flame Wheel!
+    |   The opposing Monferno drew fire up from the magma!
+    |     HP Milotic (player): 137 -> 95 / 189
+    |   It's not very effective...
+    |   Milotic ignored orders!
+    |   Milotic used Recover!
+    |     HP Milotic (player): 95 -> 189 / 189
+    |   Milotic's HP was restored.
+    |   (end of round)
+    | 
+    | --- Turn 8 ---
+    |   [Milotic 189/189 | Monferno 142/142]
     |   The opposing Monferno used Power-Up Punch!
-    |     HP Gastrodon (player): 143 -> 96 / 207
+    |     HP Milotic (player): 189 -> 142 / 189
     |     (anim: StatUp)
     |   The opposing Monferno's Attack rose!
-    |   Gastrodon used Earth Power!
-    |   Magma erupted from below!
+    |   Milotic used Surf!
     |     HP Monferno (foe): 142 -> 0 / 142
     |   It's super effective!
+    | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
+    |   The magma was quenched! It set into black glass, and steam roars from every crack!
     |   The opposing Monferno fainted!
     |     xx fainted: Monferno (foe)
-    |   The ground heaves... the volcano is about to erupt!
     |   You defeated Ashkaar Soldier Senna!
     |   Fifth bout. Nobody's lying to themselves now.
     |   You got $2,352 for winning!
@@ -6086,133 +4596,121 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Ashkaar Soldier Rusk!
     |   Ashkaar Soldier Rusk sent out Shelgon!
     |     >> sent out (foe): Shelgon Lv.49 [ROCKHEAD]
-    |   Go! Garchomp!
-    |     >> sent out (player): Garchomp Lv.56 @LEFTOVERS [SANDVEIL]
+    |   Go! Gyarados!
+    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
     | ## FIELD CHANGE: NONE -> VOLCANIC
     |   Magma churns across the battlefield!
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Shelgon's Attack fell!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 49/204 | Shelgon 143/143]
-    |   Garchomp is loafing around!
-    |   The opposing Shelgon used Dragon Claw!
-    |     HP Garchomp (player): 49 -> 0 / 204
+    |   [Gyarados 189/189 | Shelgon 143/143]
+    |   Gyarados used Ice Fang!
+    |   The ice melted before it could land...
+    |     HP Shelgon (foe): 143 -> 107 / 143
     |   It's super effective!
-    |   Garchomp fainted!
-    |     xx fainted: Garchomp (player)
+    |   The opposing Shelgon used Crunch!
+    |     HP Gyarados (player): 189 -> 167 / 189
     |   (end of round)
-    |   You're in charge, Lucario!
-    |     >> sent out (player): Lucario Lv.56 @LEFTOVERS [STEADFAST]
+    |     (anim: UseItem)
+    |     HP Gyarados (player): 167 -> 178 / 189
+    |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 2 ---
-    |   [Lucario 161/161 | Shelgon 143/143]
-    |   Lucario used Nasty Plot!
-    |     (anim: StatUp)
-    |   Lucario's Special Attack rose sharply!
+    |   [Gyarados 178/189 | Shelgon 107/143]
+    |   Gyarados pretended not to notice!
     |   The opposing Shelgon used Crunch!
-    |     HP Lucario (player): 161 -> 143 / 161
-    |   It's not very effective...
+    |     HP Gyarados (player): 178 -> 155 / 189
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Lucario (player): 143 -> 153 / 161
-    |   Lucario restored a little HP using its Leftovers!
+    |     HP Gyarados (player): 155 -> 166 / 189
+    |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 3 ---
-    |   [Lucario 153/161 | Shelgon 143/143]
-    |   Lucario turned away!
+    |   [Gyarados 166/189 | Shelgon 107/143]
+    |   Gyarados won't obey!
     |   The opposing Shelgon used Crunch!
-    |     HP Lucario (player): 153 -> 134 / 161
-    |   It's not very effective...
+    |     HP Gyarados (player): 166 -> 144 / 189
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Lucario (player): 134 -> 144 / 161
-    |   Lucario restored a little HP using its Leftovers!
+    |     HP Gyarados (player): 144 -> 155 / 189
+    |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 4 ---
-    |   [Lucario 144/161 | Shelgon 143/143]
-    |   Lucario won't obey!
-    |   The opposing Shelgon used Dragon Claw!
-    |     HP Lucario (player): 144 -> 116 / 161
+    |   [Gyarados 155/189 | Shelgon 107/143]
+    |   Gyarados used Waterfall!
+    |     HP Shelgon (foe): 107 -> 74 / 143
     |   It's not very effective...
+    |   The opposing Shelgon used Crunch!
+    |     HP Gyarados (player): 155 -> 133 / 189
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Lucario (player): 116 -> 126 / 161
-    |   Lucario restored a little HP using its Leftovers!
+    |     HP Gyarados (player): 133 -> 144 / 189
+    |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 5 ---
-    |   [Lucario 126/161 | Shelgon 143/143]
-    |   Lucario used Flash Cannon!
-    |     HP Shelgon (foe): 143 -> 0 / 143
-    |   The opposing Shelgon fainted!
-    |     xx fainted: Shelgon (foe)
-    |   Lucario is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   [Gyarados 144/189 | Shelgon 74/143]
+    |   Gyarados used Ice Fang!
+    |   The ice melted before it could land...
+    |     HP Shelgon (foe): 74 -> 32 / 143
+    |   It's super effective!
+    |   The opposing Shelgon used Headbutt!
+    |     HP Gyarados (player): 144 -> 123 / 189
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Lucario (player): 126 -> 136 / 161
-    |   Lucario restored a little HP using its Leftovers!
+    |     HP Gyarados (player): 123 -> 134 / 189
+    |   Gyarados restored a little HP using its Leftovers!
+    | 
+    | --- Turn 6 ---
+    |   [Gyarados 134/189 | Shelgon 32/143]
+    |   The opposing Shelgon used Protect!
+    |   The opposing Shelgon protected itself!
+    |   Gyarados ignored orders!
+    |   Gyarados used Dragon Dance!
+    |     (anim: StatUp)
+    |   Gyarados's Attack rose!
+    |   Gyarados's Speed rose!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Gyarados (player): 134 -> 145 / 189
+    |   Gyarados restored a little HP using its Leftovers!
+    | 
+    | --- Turn 7 ---
+    |   [Gyarados 145/189 | Shelgon 32/143]
+    |   Gyarados used Ice Fang!
+    |   The ice melted before it could land...
+    |     HP Shelgon (foe): 32 -> 0 / 143
+    |   It's super effective!
+    |   The opposing Shelgon fainted!
+    |     xx fainted: Shelgon (foe)
+    |   Gyarados is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Gyarados (player): 145 -> 156 / 189
+    |   Gyarados restored a little HP using its Leftovers!
     |   Ashkaar Soldier Rusk is about to send out Pignite. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Rusk sent out Pignite!
     |     >> sent out (foe): Pignite Lv.49 [THICKFAT]
     | 
-    | --- Turn 6 ---
-    |   [Lucario 136/161 | Pignite 167/167]
-    |   Lucario ignored orders!
-    |   Lucario used Flash Cannon!
-    |     HP Pignite (foe): 167 -> 56 / 167
-    |   It's not very effective...
-    |   The opposing Pignite used Heat Crash!
-    |   The opposing Pignite drew fire up from the magma!
-    |   The opposing Pignite crashed down like a lava bomb!
-    |     HP Lucario (player): 136 -> 11 / 161
-    |   It's super effective!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Lucario (player): 11 -> 21 / 161
-    |   Lucario restored a little HP using its Leftovers!
-    | 
-    | --- Turn 7 ---
-    |   [Lucario 21/161 | Pignite 56/167]
-    |   Lucario ignored orders!
-    |   Lucario used Nasty Plot!
-    |     (anim: StatUp)
-    |   Lucario's Special Attack rose sharply!
-    |   The opposing Pignite used Arm Thrust!
-    |     HP Lucario (player): 21 -> 0 / 161
-    |   A critical hit!
-    |   Lucario fainted!
-    |     xx fainted: Lucario (player)
-    |   It's super effective!
-    |   Hit 1 time!
-    |   (end of round)
-    |   Just a little more! Hang in there, Gastrodon!
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
-    | 
     | --- Turn 8 ---
-    |   [Gastrodon 96/207 PARALYSIS | Pignite 56/167]
-    |   The opposing Pignite used Arm Thrust!
-    |     HP Gastrodon (player): 96 -> 81 / 207
-    |     HP Gastrodon (player): 81 -> 68 / 207
-    |     HP Gastrodon (player): 68 -> 47 / 207
-    |   A critical hit!
-    |   Hit 3 times!
-    |   Gastrodon turned away!
+    |   [Gyarados 156/189 | Pignite 167/167]
+    |   Gyarados turned away!
+    |   The opposing Pignite used Assurance!
+    |     HP Gyarados (player): 156 -> 128 / 189
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gastrodon (player): 47 -> 59 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
+    |     HP Gyarados (player): 128 -> 139 / 189
+    |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 9 ---
-    |   [Gastrodon 59/207 PARALYSIS | Pignite 56/167]
-    |   The opposing Pignite used Arm Thrust!
-    |     HP Gastrodon (player): 59 -> 45 / 207
-    |     HP Gastrodon (player): 45 -> 31 / 207
-    |   Hit 2 times!
-    |   Gastrodon used Surf!
-    |     HP Pignite (foe): 56 -> 0 / 167
+    |   [Gyarados 139/189 | Pignite 167/167]
+    |   Gyarados used Waterfall!
+    |     HP Pignite (foe): 167 -> 0 / 167
+    |   A critical hit!
     |   It's super effective!
-    |   Steam roars up from the cooling magma... (1 more)
     |   The opposing Pignite fainted!
     |     xx fainted: Pignite (foe)
-    |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   You defeated Ashkaar Soldier Rusk!
     |   ...
     |   You got $2,352 for winning!
@@ -6234,74 +4732,63 @@ RESULT: player lost after 5 turn(s)
     |   The opposing Dragonair's Attack fell!
     | 
     | --- Turn 1 ---
-    |   [Gyarados 189/189 | Dragonair 142/142]
-    |   Gyarados, switch out! Come back!
-    |     << recalled: Gyarados (player)
-    |   You're in charge, Gastrodon!
-    |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
+    |   [Gyarados 139/189 | Dragonair 142/142]
+    |   Gyarados used Ice Fang!
+    |   The lair's heat sapped the cold...
+    |     HP Dragonair (foe): 142 -> 44 / 142
+    |   A critical hit!
+    |   It's super effective!
+    |   Steam hisses from the cooling magma... (2 more)
     |   The opposing Dragonair used Agility!
     |     (anim: StatUp)
     |   The opposing Dragonair's Speed rose sharply!
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gastrodon (player): 31 -> 43 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
+    |     HP Gyarados (player): 139 -> 150 / 189
+    |   Gyarados restored a little HP using its Leftovers!
     | 
     | --- Turn 2 ---
-    |   [Gastrodon 43/207 PARALYSIS | Dragonair 142/142]
-    |   Gastrodon ignored orders!
-    |   Gastrodon used Earth Power!
-    |     HP Dragonair (foe): 142 -> 58 / 142
+    |   [Gyarados 150/189 | Dragonair 44/142]
+    |   Gyarados is loafing around!
     |   The opposing Dragonair used Dragon Tail!
     |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Gastrodon (player): 43 -> 0 / 207
+    |     HP Gyarados (player): 150 -> 109 / 189
     |   The wyrm statues' eyes begin to glow... (3 more)
-    |   Gastrodon fainted!
-    |     xx fainted: Gastrodon (player)
+    |     << recalled: Gyarados (player)
+    |     >> sent out (player): Lucario Lv.56 @LEFTOVERS [STEADFAST]
+    |   Lucario was dragged out!
     |   (end of round)
-    |   Just a little more! Hang in there, Gyarados!
-    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
-    |     [ability: Gyarados (player)'s Intimidate]
-    |     (anim: StatDown)
-    |   The opposing Dragonair's Attack fell!
     | 
     | --- Turn 3 ---
-    |   [Gyarados 189/189 | Dragonair 58/142]
-    |   Gyarados used Dragon Dance!
-    |     (anim: StatUp)
-    |   Gyarados's Attack rose!
-    |   Gyarados's Speed rose!
-    |   The wyrm statues' eyes followed Gyarados's dance!
-    |     (anim: StatUp)
-    |   Gyarados's Speed rose!
-    |   The opposing Dragonair used Dragon Tail!
-    |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Gyarados (player): 189 -> 158 / 189
-    |   The wyrm statues' eyes begin to glow... (2 more)
-    |     << recalled: Gyarados (player)
-    |     >> sent out (player): Milotic Lv.56 @LEFTOVERS [MARVELSCALE]
-    |   Milotic was dragged out!
-    |   (end of round)
-    | 
-    | --- Turn 4 ---
-    |   [Milotic 189/189 | Dragonair 58/142]
-    |   Milotic used Ice Beam!
-    |   The lair's heat sapped the cold...
-    |     HP Dragonair (foe): 58 -> 0 / 142
-    |   It's super effective!
-    |   Steam hisses from the cooling magma... (2 more)
+    |   [Lucario 161/161 | Dragonair 44/142]
+    |   The opposing Dragonair used Thunder Wave!
+    |   The opposing Dragonair's attack missed!
+    |   Lucario used Aura Sphere!
+    |     HP Dragonair (foe): 44 -> 0 / 142
     |   The opposing Dragonair fainted!
     |     xx fainted: Dragonair (foe)
     |   Gyarados is at the level cap (Lv. 52) and can't gain Exp. Points.
-    |   Milotic is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   Lucario is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |   Ashkaar Officer Corran is about to send out Hakamo-o. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Corran sent out Hakamo-o!
     |     >> sent out (foe): Hakamo-o Lv.50 [BULLETPROOF]
     | 
+    | --- Turn 4 ---
+    |   [Lucario 161/161 | Hakamo-o 136/136]
+    |   Lucario used Flash Cannon!
+    |     HP Hakamo-o (foe): 136 -> 60 / 136
+    |   The opposing Hakamo-o used Iron Defense!
+    |     (anim: StatUp)
+    |   The opposing Hakamo-o's Defense rose sharply!
+    |   (end of round)
+    | 
     | --- Turn 5 ---
-    |   [Milotic 189/189 | Hakamo-o 136/136]
-    |   Milotic turned away!
+    |   [Lucario 161/161 | Hakamo-o 60/136]
+    |   Lucario ignored orders!
+    |   Lucario used Nasty Plot!
+    |     (anim: StatUp)
+    |   Lucario's Special Attack rose sharply!
     |   The opposing Hakamo-o used Work Up!
     |     (anim: StatUp)
     |   The opposing Hakamo-o's Attack rose!
@@ -6309,62 +4796,21 @@ RESULT: player lost after 5 turn(s)
     |   (end of round)
     | 
     | --- Turn 6 ---
-    |   [Milotic 189/189 | Hakamo-o 136/136]
-    |   Milotic ignored orders!
-    |   Milotic used Surf!
-    |   The lair's heat boiled the water away...
-    |     HP Hakamo-o (foe): 136 -> 109 / 136
-    |   It's not very effective...
-    |   Steam hisses from the cooling magma... (1 more)
-    |   The opposing Hakamo-o used Dragon Claw!
-    |   The ancient wyrms roared in answer to the opposing Hakamo-o!
-    |     HP Milotic (player): 189 -> 17 / 189
-    |   A critical hit!
-    |   The wyrm statues' eyes begin to glow... (1 more)
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Milotic (player): 17 -> 28 / 189
-    |   Milotic restored a little HP using its Leftovers!
-    | 
-    | --- Turn 7 ---
-    |   [Milotic 28/189 | Hakamo-o 109/136]
-    |   Milotic used Ice Beam!
-    |   The lair's heat sapped the cold...
-    |     HP Hakamo-o (foe): 109 -> 19 / 136
-    |   It's super effective!
-    | ## FIELD CHANGE: DRAGONS_DEN -> CAVE
-    |   The magma cooled to stone... The den falls cold and silent.
-    |   The opposing Hakamo-o used Dragon Claw!
-    |     HP Milotic (player): 28 -> 0 / 189
-    |   Milotic fainted!
-    |     xx fainted: Milotic (player)
-    |   (end of round)
-    |   Your opponent's weak! Get 'em, Gyarados!
-    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
-    |     [ability: Gyarados (player)'s Intimidate]
-    |     (anim: StatDown)
-    |   The opposing Hakamo-o's Attack fell!
-    | 
-    | --- Turn 8 ---
-    |   [Gyarados 158/189 | Hakamo-o 19/136]
-    |   Gyarados used Ice Fang!
-    |     HP Hakamo-o (foe): 19 -> 0 / 136
-    |   It's super effective!
+    |   [Lucario 161/161 | Hakamo-o 60/136]
+    |   Lucario used Flash Cannon!
+    |     HP Hakamo-o (foe): 60 -> 0 / 136
     |   The opposing Hakamo-o fainted!
     |     xx fainted: Hakamo-o (foe)
     |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gyarados (player): 158 -> 169 / 189
-    |   Gyarados restored a little HP using its Leftovers!
+    |   Ashkaar Officer Corran is about to send out Magmar. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Corran sent out Magmar!
     |     >> sent out (foe): Magmar Lv.51 [FLAMEBODY]
     | 
-    | --- Turn 9 ---
-    |   [Gyarados 169/189 | Magmar 149/149]
-    |   Gyarados ignored orders!
-    |   Gyarados used Waterfall!
+    | --- Turn 7 ---
+    |   [Lucario 161/161 | Magmar 149/149]
+    |   Lucario ignored orders!
+    |   Lucario used Aura Sphere!
     |     HP Magmar (foe): 149 -> 0 / 149
-    |   It's super effective!
     |   The opposing Magmar fainted!
     |     xx fainted: Magmar (foe)
     |   You defeated Ashkaar Officer Corran!
@@ -6473,29 +4919,44 @@ RESULT: player lost after 5 turn(s)
     | --- Turn 1 ---
     |   [Swampert 195/195 | Krokorok 146/146]
     |   The opposing Krokorok used Crunch!
-    |     HP Swampert (player): 195 -> 139 / 195
-    |   Swampert is loafing around!
+    |     HP Swampert (player): 195 -> 144 / 195
+    |   Swampert ignored orders!
+    |   Swampert used Protect!
+    |   But it failed!
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Swampert (player): 139 -> 151 / 195
+    |     HP Swampert (player): 144 -> 156 / 195
     |   Swampert restored a little HP using its Leftovers!
     | 
     | --- Turn 2 ---
-    |   [Swampert 151/195 | Krokorok 146/146]
+    |   [Swampert 156/195 | Krokorok 146/146]
     |   The opposing Krokorok used Crunch!
-    |     HP Swampert (player): 151 -> 98 / 195
-    |   Swampert is loafing around!
+    |     HP Swampert (player): 156 -> 102 / 195
+    |   Swampert ignored orders!
+    |   Swampert used Earthquake!
+    |     HP Krokorok (foe): 146 -> 21 / 146
+    |     (anim: EatBerry)
+    |     HP Krokorok (foe): 21 -> 57 / 146
+    |   The opposing Krokorok restored its health using its Sitrus Berry!
+    |   The ground heaves... the volcano is about to erupt!
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Swampert (player): 98 -> 110 / 195
+    |     HP Swampert (player): 102 -> 114 / 195
     |   Swampert restored a little HP using its Leftovers!
+    |   The volcano erupted!
+    |     HP Krokorok (foe): 57 -> 39 / 146
+    |   Lava rained down around the opposing Krokorok!
+    |     HP Swampert (player): 114 -> 102 / 195
+    |   Lava rained down around Swampert!
     | 
     | --- Turn 3 ---
-    |   [Swampert 110/195 | Krokorok 146/146]
+    |   [Swampert 102/195 | Krokorok 39/146]
     |   The opposing Krokorok used Crunch!
-    |     HP Swampert (player): 110 -> 62 / 195
+    |     HP Swampert (player): 102 -> 55 / 195
+    |     (anim: StatDown)
+    |   Swampert's Defense fell!
     |   Swampert used Surf!
-    |     HP Krokorok (foe): 146 -> 0 / 146
+    |     HP Krokorok (foe): 39 -> 0 / 146
     |   It's super effective!
     |   Steam roars up from the cooling magma... (1 more)
     |   The opposing Krokorok fainted!
@@ -6503,7 +4964,7 @@ RESULT: player lost after 5 turn(s)
     |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Swampert (player): 62 -> 74 / 195
+    |     HP Swampert (player): 55 -> 67 / 195
     |   Swampert restored a little HP using its Leftovers!
     |   Ashkaar Officer Halden is about to send out Arcanine. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Halden sent out Arcanine!
@@ -6513,45 +4974,26 @@ RESULT: player lost after 5 turn(s)
     |   Swampert's Attack fell!
     | 
     | --- Turn 4 ---
-    |   [Swampert 74/195 | Arcanine 181/181]
+    |   [Swampert 67/195 | Arcanine 181/181]
     |   The opposing Arcanine used Flare Blitz!
     |   The opposing Arcanine drew fire up from the magma!
-    |     HP Swampert (player): 74 -> 0 / 195
-    |   A critical hit!
+    |     HP Swampert (player): 67 -> 0 / 195
     |   It's not very effective...
     |   Swampert fainted!
     |     xx fainted: Swampert (player)
-    |     HP Arcanine (foe): 181 -> 156 / 181
+    |     HP Arcanine (foe): 181 -> 159 / 181
     |   The opposing Arcanine is damaged by recoil!
     |   (end of round)
     |   Go for it, Gastrodon!
     |     >> sent out (player): Gastrodon Lv.56 @LEFTOVERS [STORMDRAIN]
     | 
     | --- Turn 5 ---
-    |   [Gastrodon 207/207 | Arcanine 156/181]
+    |   [Gastrodon 207/207 | Arcanine 159/181]
     |   The opposing Arcanine used Crunch!
-    |     HP Gastrodon (player): 207 -> 148 / 207
-    |     (anim: StatDown)
-    |   Gastrodon's Defense fell!
-    |   Gastrodon turned away!
-    |   (end of round)
-    |     (anim: UseItem)
-    |     HP Gastrodon (player): 148 -> 160 / 207
-    |   Gastrodon restored a little HP using its Leftovers!
-    | 
-    | --- Turn 6 ---
-    |   [Gastrodon 160/207 | Arcanine 156/181]
-    |   The opposing Arcanine used Flare Blitz!
-    |   The opposing Arcanine drew fire up from the magma!
-    |     HP Gastrodon (player): 160 -> 14 / 207
-    |   It's not very effective...
-    |     (anim: Burn)
-    |   Gastrodon was burned!
-    |     HP Arcanine (foe): 156 -> 107 / 181
-    |   The opposing Arcanine is damaged by recoil!
+    |     HP Gastrodon (player): 207 -> 153 / 207
     |   Gastrodon used Earth Power!
     |   Magma erupted from below!
-    |     HP Arcanine (foe): 107 -> 0 / 181
+    |     HP Arcanine (foe): 159 -> 0 / 181
     |   It's super effective!
     |   The opposing Arcanine fainted!
     |     xx fainted: Arcanine (foe)
@@ -6559,67 +5001,168 @@ RESULT: player lost after 5 turn(s)
     |   Gastrodon is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Gastrodon (player): 14 -> 26 / 207
+    |     HP Gastrodon (player): 153 -> 165 / 207
     |   Gastrodon restored a little HP using its Leftovers!
-    |     (anim: Burn)
-    |     HP Gastrodon (player): 26 -> 14 / 207
-    |   Gastrodon was hurt by its burn!
     |   The volcano erupted!
-    |     HP Gastrodon (player): 14 -> 1 / 207
+    |     HP Gastrodon (player): 165 -> 152 / 207
     |   Lava rained down around Gastrodon!
     |   Ashkaar Officer Halden is about to send out Druddigon. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Halden sent out Druddigon!
     |     >> sent out (foe): Druddigon Lv.54 @SITRUSBERRY [ROUGHSKIN]
     | 
+    | --- Turn 6 ---
+    |   [Gastrodon 152/207 | Druddigon 170/170]
+    |   The opposing Druddigon used Crunch!
+    |     HP Gastrodon (player): 152 -> 89 / 207
+    |     (anim: StatDown)
+    |   Gastrodon's Defense fell!
+    |   Gastrodon used Earth Power!
+    |   Magma erupted from below!
+    |     HP Druddigon (foe): 170 -> 88 / 170
+    |   The ground heaves... the volcano is about to erupt!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Gastrodon (player): 89 -> 101 / 207
+    |   Gastrodon restored a little HP using its Leftovers!
+    |   The volcano erupted!
+    |     HP Druddigon (foe): 88 -> 77 / 170
+    |   Lava rained down around the opposing Druddigon!
+    |     (anim: EatBerry)
+    |     HP Druddigon (foe): 77 -> 119 / 170
+    |   The opposing Druddigon restored its health using its Sitrus Berry!
+    |     HP Gastrodon (player): 101 -> 88 / 207
+    |   Lava rained down around Gastrodon!
+    | 
     | --- Turn 7 ---
-    |   [Gastrodon 1/207 BURN | Druddigon 170/170]
-    |   The opposing Druddigon used Metal Claw!
-    |     HP Gastrodon (player): 1 -> 0 / 207
-    |   It's not very effective...
+    |   [Gastrodon 88/207 | Druddigon 119/170]
+    |   The opposing Druddigon used Crunch!
+    |     HP Gastrodon (player): 88 -> 0 / 207
     |   Gastrodon fainted!
     |     xx fainted: Gastrodon (player)
     |   (end of round)
-    |   You're in charge, Garchomp!
+    |   Go for it, Garchomp!
     |     >> sent out (player): Garchomp Lv.56 @LEFTOVERS [SANDVEIL]
     | 
     | --- Turn 8 ---
-    |   [Garchomp 204/204 | Druddigon 170/170]
-    |   Garchomp used Dragon Claw!
-    |     HP Druddigon (foe): 170 -> 42 / 170
-    |   It's super effective!
-    |     [ability: Druddigon (foe)'s Rough Skin]
-    |     HP Garchomp (player): 204 -> 179 / 204
-    |   Garchomp is hurt!
-    |     (anim: EatBerry)
-    |     HP Druddigon (foe): 42 -> 84 / 170
-    |   The opposing Druddigon restored its health using its Sitrus Berry!
+    |   [Garchomp 204/204 | Druddigon 119/170]
+    |   Garchomp ignored orders!
+    |   Garchomp used Swords Dance!
+    |     (anim: StatUp)
+    |   Garchomp's Attack rose sharply!
     |   The opposing Druddigon used Crunch!
-    |     HP Garchomp (player): 179 -> 133 / 204
+    |     HP Garchomp (player): 204 -> 162 / 204
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Garchomp (player): 133 -> 145 / 204
+    |     HP Garchomp (player): 162 -> 174 / 204
     |   Garchomp restored a little HP using its Leftovers!
     | 
     | --- Turn 9 ---
-    |   [Garchomp 145/204 | Druddigon 84/170]
-    |   Garchomp used Earthquake!
-    |     HP Druddigon (foe): 84 -> 6 / 170
-    |   The ground heaves... the volcano is about to erupt!
-    |   The opposing Druddigon used Dragon Claw!
-    |     HP Garchomp (player): 145 -> 11 / 204
-    |   It's super effective!
+    |   [Garchomp 174/204 | Druddigon 119/170]
+    |   Garchomp is loafing around!
+    |   The opposing Druddigon used Crunch!
+    |     HP Garchomp (player): 174 -> 127 / 204
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Garchomp (player): 11 -> 23 / 204
+    |     HP Garchomp (player): 127 -> 139 / 204
     |   Garchomp restored a little HP using its Leftovers!
-    |   The volcano erupted!
-    |     HP Garchomp (player): 23 -> 10 / 204
-    |   Lava rained down around Garchomp!
-    |     HP Druddigon (foe): 6 -> 0 / 170
-    |   Lava rained down around the opposing Druddigon!
+    | 
+    | --- Turn 10 ---
+    |   [Garchomp 139/204 | Druddigon 119/170]
+    |   Garchomp ignored orders!
+    |   Garchomp used Crunch!
+    |     HP Druddigon (foe): 119 -> 28 / 170
+    |     [ability: Druddigon (foe)'s Rough Skin]
+    |     HP Garchomp (player): 139 -> 114 / 204
+    |   Garchomp is hurt!
+    |   The opposing Druddigon used Dragon Claw!
+    |     HP Garchomp (player): 114 -> 0 / 204
+    |   It's super effective!
+    |   Garchomp fainted!
+    |     xx fainted: Garchomp (player)
+    |   (end of round)
+    |   Your opponent's weak! Get 'em, Lucario!
+    |     >> sent out (player): Lucario Lv.56 @LEFTOVERS [STEADFAST]
+    | 
+    | --- Turn 11 ---
+    |   [Lucario 161/161 | Druddigon 28/170]
+    |   Ashkaar Officer Halden used a Hyper Potion.
+    |     HP Druddigon (foe): 28 -> 148 / 170
+    |   The opposing Druddigon's HP was restored.
+    |   Lucario used Flash Cannon!
+    |     HP Druddigon (foe): 148 -> 77 / 170
+    |   (end of round)
+    | 
+    | --- Turn 12 ---
+    |   [Lucario 161/161 | Druddigon 77/170]
+    |   Lucario turned away!
+    |   The opposing Druddigon used Crunch!
+    |     HP Lucario (player): 161 -> 133 / 161
+    |   It's not very effective...
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Lucario (player): 133 -> 143 / 161
+    |   Lucario restored a little HP using its Leftovers!
+    | 
+    | --- Turn 13 ---
+    |   [Lucario 143/161 | Druddigon 77/170]
+    |   Lucario is loafing around!
+    |   The opposing Druddigon used Crunch!
+    |     HP Lucario (player): 143 -> 111 / 161
+    |   It's not very effective...
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Lucario (player): 111 -> 121 / 161
+    |   Lucario restored a little HP using its Leftovers!
+    | 
+    | --- Turn 14 ---
+    |   [Lucario 121/161 | Druddigon 77/170]
+    |   Lucario used Flash Cannon!
+    |     HP Druddigon (foe): 77 -> 9 / 170
+    |   The opposing Druddigon used Dragon Claw!
+    |     HP Lucario (player): 121 -> 76 / 161
+    |   It's not very effective...
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Lucario (player): 76 -> 86 / 161
+    |   Lucario restored a little HP using its Leftovers!
+    | 
+    | --- Turn 15 ---
+    |   [Lucario 86/161 | Druddigon 9/170]
+    |   Ashkaar Officer Halden used a Hyper Potion.
+    |     HP Druddigon (foe): 9 -> 129 / 170
+    |   The opposing Druddigon's HP was restored.
+    |   Lucario used Extreme Speed!
+    |     HP Druddigon (foe): 129 -> 89 / 170
+    |     [ability: Druddigon (foe)'s Rough Skin]
+    |     HP Lucario (player): 86 -> 66 / 161
+    |   Lucario is hurt!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Lucario (player): 66 -> 76 / 161
+    |   Lucario restored a little HP using its Leftovers!
+    | 
+    | --- Turn 16 ---
+    |   [Lucario 76/161 | Druddigon 89/170]
+    |   Lucario used Flash Cannon!
+    |     HP Druddigon (foe): 89 -> 27 / 170
+    |   The opposing Druddigon used Crunch!
+    |     HP Lucario (player): 76 -> 47 / 161
+    |   It's not very effective...
+    |     (anim: StatDown)
+    |   Lucario's Defense fell!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Lucario (player): 47 -> 57 / 161
+    |   Lucario restored a little HP using its Leftovers!
+    | 
+    | --- Turn 17 ---
+    |   [Lucario 57/161 | Druddigon 27/170]
+    |   Lucario ignored orders!
+    |   Lucario used Flash Cannon!
+    |     HP Druddigon (foe): 27 -> 0 / 170
     |   The opposing Druddigon fainted!
     |     xx fainted: Druddigon (foe)
-    |   Garchomp is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   Lucario is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   You defeated Ashkaar Officer Halden!
     |   My oath stands down. Not because I lost. Because it wasn't true.
     |   You got $4,320 for winning!
@@ -6657,18 +5200,36 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Ashkaar Soldier Tamm!
     |   Ashkaar Soldier Tamm sent out Grit!
     |     >> sent out (foe): Grit Lv.46 [HYPERCUTTER]
-    |   Go! Garchomp!
-    |     >> sent out (player): Garchomp Lv.56 @LEFTOVERS [SANDVEIL]
+    |   Go! Gyarados!
+    |     >> sent out (player): Gyarados Lv.56 @LEFTOVERS [INTIMIDATE]
     | ## FIELD CHANGE: NONE -> DRAGONS_DEN
     |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     [ability: Grit (foe)'s Hyper Cutter]
+    |   The opposing Grit's Attack cannot be lowered!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 10/204 | Grit 113/113]
-    |   Garchomp used Earthquake!
-    |     HP Grit (foe): 113 -> 0 / 113
+    |   [Gyarados 189/189 | Grit 113/113]
+    |   Gyarados used Crunch!
+    |     HP Grit (foe): 113 -> 18 / 113
+    |     (anim: StatDown)
+    |   The opposing Grit's Defense fell!
+    |   The opposing Grit used Crunch!
+    |     HP Gyarados (player): 189 -> 156 / 189
+    |     (anim: StatDown)
+    |   Gyarados's Defense fell!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Gyarados (player): 156 -> 167 / 189
+    |   Gyarados restored a little HP using its Leftovers!
+    | 
+    | --- Turn 2 ---
+    |   [Gyarados 167/189 | Grit 18/113]
+    |   Gyarados used Crunch!
+    |     HP Grit (foe): 18 -> 0 / 113
     |   The opposing Grit fainted!
     |     xx fainted: Grit (foe)
-    |   Garchomp is at the level cap (Lv. 52) and can't gain Exp. Points.
+    |   Gyarados is at the level cap (Lv. 52) and can't gain Exp. Points.
     |   You defeated Ashkaar Soldier Tamm!
     |   That's one. Grit's not even upset.
     |   You got $2,208 for winning!
@@ -6694,8 +5255,20 @@ RESULT: player lost after 5 turn(s)
     | --- Turn 1 ---
     |   [Swampert 195/195 | Grit 115/115]
     |   Swampert ignored orders!
-    |   Swampert used Earthquake!
+    |   Swampert used Protect!
+    |   Swampert protected itself!
+    |   The opposing Grit used Crunch!
+    |     (anim: Protect)
+    |   Swampert protected itself!
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 195/195 | Grit 115/115]
+    |   Swampert used Surf!
+    |   The lair's heat boiled the water away...
     |     HP Grit (foe): 115 -> 0 / 115
+    |   It's super effective!
+    |   Steam hisses from the cooling magma... (2 more)
     |   The opposing Grit fainted!
     |     xx fainted: Grit (foe)
     |   Swampert is at the level cap (Lv. 52) and can't gain Exp. Points.
@@ -6765,11 +5338,11 @@ RESULT: player lost after 5 turn(s)
     | --- Turn 4 ---
     |   [Swampert 179/195 | Grit 128/128]
     |   The opposing Grit used Bug Buzz!
-    |     HP Swampert (player): 179 -> 151 / 195
+    |     HP Swampert (player): 179 -> 150 / 195
     |   Swampert used Ice Beam!
     |   The lair's heat sapped the cold...
     |     HP Grit (foe): 128 -> 0 / 128
-    |   It's super effective!
+    |   It's extremely effective!
     |   Steam hisses from the cooling magma... (2 more)
     |   The opposing Grit fainted!
     |     xx fainted: Grit (foe)
@@ -6843,7 +5416,7 @@ RESULT: player lost after 5 turn(s)
     |   field: FROZEN_LAKE | weather: None | terrain: None
     |   Oh! A wild the Old Bull appeared!
     |   Go! Lucario!
-    |     >> sent out (player): Lucario Lv.56 [STEADFAST]
+    |     >> sent out (player): Lucario Lv.56 [INNERFOCUS]
     | ## FIELD CHANGE: NONE -> FROZEN_LAKE
     |   The battle is taking place on a frozen lake!
     |   The Old Bull heaves up out of the hole and looks at you!
@@ -6854,7 +5427,7 @@ RESULT: player lost after 5 turn(s)
     | --- Turn 1 ---
     |   [Lucario 161/161 | the Old Bull 305/305]
     |   Lucario used Flash Cannon!
-    |     HP the Old Bull (foe): 305 -> 91 / 305
+    |     HP the Old Bull (foe): 305 -> 109 / 305
     |   It's super effective!
     |   The wild the Old Bull used Body Slam!
     |     HP Lucario (player): 161 -> 134 / 161
@@ -6862,9 +5435,9 @@ RESULT: player lost after 5 turn(s)
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Lucario 134/161 | the Old Bull 91/305]
+    |   [Lucario 134/161 | the Old Bull 109/305]
     |   Lucario used Aura Sphere!
-    |     HP the Old Bull (foe): 91 -> 1 / 305
+    |     HP the Old Bull (foe): 109 -> 1 / 305
     |   A critical hit!
     |   It's super effective!
     |   The wild the Old Bull's shield shattered!
@@ -6880,7 +5453,7 @@ RESULT: player lost after 5 turn(s)
     | --- Turn 3 ---
     |   [Lucario 109/161 | the Old Bull 305/305]
     |   Lucario used Flash Cannon!
-    |     HP the Old Bull (foe): 305 -> 91 / 305
+    |     HP the Old Bull (foe): 305 -> 109 / 305
     |   It's super effective!
     |     (anim: StatDown)
     |   The wild the Old Bull's Special Defense fell!
@@ -6892,51 +5465,80 @@ RESULT: player lost after 5 turn(s)
     |   (end of round)
     | 
     | --- Turn 4 ---
-    |   [Lucario 82/161 PARALYSIS | the Old Bull 91/305]
-    |   The wild the Old Bull used Icicle Crash!
-    |     HP Lucario (player): 82 -> 39 / 161
-    |   It's not very effective...
-    |   Lucario flinched and couldn't move!
-    |     [ability: Lucario (player)'s Steadfast]
-    |     (anim: StatUp)
-    |   Lucario's Speed rose!
-    |   (end of round)
-    | 
-    | --- Turn 5 ---
-    |   [Lucario 39/161 PARALYSIS | the Old Bull 91/305]
-    |   The wild the Old Bull used Icicle Crash!
-    |     HP Lucario (player): 39 -> 0 / 161
-    |   It's not very effective...
+    |   [Lucario 82/161 PARALYSIS | the Old Bull 109/305]
+    |   The wild the Old Bull used Liquidation!
+    |   The wild the Old Bull rode the waves into the attack!
+    |     HP Lucario (player): 82 -> 0 / 161
     |   Lucario fainted!
     |     xx fainted: Lucario (player)
     |   (end of round)
     |   Use next Pokémon?  [auto: Yes]
-    |   Just a little more! Hang in there, Swampert!
-    |     >> sent out (player): Swampert Lv.55 [TORRENT]
+    |   Just a little more! Hang in there, Tatsugiri!
+    |     >> sent out (player): Tatsugiri Lv.48 [COMMANDER]
+    | 
+    | --- Turn 5 ---
+    |   [Tatsugiri 135/135 | the Old Bull 109/305]
+    |   Tatsugiri used Muddy Water!
+    |   The wild the Old Bull avoided the attack!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Tatsugiri (player): 135 -> 59 / 135
+    |   (end of round)
     | 
     | --- Turn 6 ---
-    |   [Swampert 192/192 | the Old Bull 91/305]
-    |   Swampert used Surf!
-    |   Swampert rode the waves into the attack!
-    |     HP the Old Bull (foe): 91 -> 1 / 305
+    |   [Tatsugiri 59/135 | the Old Bull 109/305]
+    |   Tatsugiri used Dragon Pulse!
+    |     HP the Old Bull (foe): 109 -> 1 / 305
     |   The wild the Old Bull's shield shattered!
     |     HP the Old Bull (foe): 1 -> 305 / 305
     |   The wild the Old Bull blows a plume of freezing spray!
     |     (anim: StatUp)
     |   The wild the Old Bull's Attack rose!
     |   The wild the Old Bull used Body Slam!
-    |     HP Swampert (player): 192 -> 128 / 192
-    |     (anim: Paralysis)
-    |   Swampert is paralyzed! It may be unable to move!
+    |     HP Tatsugiri (player): 59 -> 0 / 135
+    |   Tatsugiri fainted!
+    |     xx fainted: Tatsugiri (player)
     |   (end of round)
+    |   Use next Pokémon?  [auto: Yes]
+    |   You're in charge, Garchomp!
+    |     >> sent out (player): Garchomp Lv.55 [SANDVEIL]
     | 
     | --- Turn 7 ---
-    |   [Swampert 128/192 PARALYSIS | the Old Bull 305/305]
-    |   The wild the Old Bull used Icicle Crash!
-    |     HP Swampert (player): 128 -> 26 / 192
+    |   [Garchomp 200/200 | the Old Bull 305/305]
+    |   Garchomp used Crunch!
+    |     HP the Old Bull (foe): 305 -> 262 / 305
+    |   The wild the Old Bull used Body Slam!
+    |     HP Garchomp (player): 200 -> 131 / 200
+    |   (end of round)
+    | 
+    | --- Turn 8 ---
+    |   [Garchomp 131/200 | the Old Bull 262/305]
+    |   Garchomp used Swords Dance!
+    |     (anim: StatUp)
+    |   Garchomp's Attack rose sharply!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Garchomp (player): 131 -> 63 / 200
+    |   (end of round)
+    | 
+    | --- Turn 9 ---
+    |   [Garchomp 63/200 | the Old Bull 262/305]
+    |   Garchomp used Crunch!
+    |     HP the Old Bull (foe): 262 -> 175 / 305
+    |     (anim: StatDown)
+    |   The wild the Old Bull's Defense fell!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Garchomp (player): 63 -> 0 / 200
+    |   Garchomp fainted!
+    |     xx fainted: Garchomp (player)
+    |   (end of round)
+    |   Use next Pokémon?  [auto: Yes]
+    |   Go for it, Swampert!
+    |     >> sent out (player): Swampert Lv.55 [TORRENT]
+    | 
+    | --- Turn 10 ---
+    |   [Swampert 192/192 | the Old Bull 175/305]
     |   Swampert used Surf!
     |   Swampert rode the waves into the attack!
-    |     HP the Old Bull (foe): 305 -> 0 / 305
+    |     HP the Old Bull (foe): 175 -> 0 / 305
     |   The wild the Old Bull fainted!
     |     xx fainted: the Old Bull (foe)
     |   Swampert got 1774 Exp. Points!

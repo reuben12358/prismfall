@@ -9,14 +9,14 @@
 # stubs FieldEffects.register, loads every 1xx_Field_*.rb file and checks:
 #   * every key is a known DSL key (top level, rules, matchers, hooks, specs)
 #   * every type/move/ability/item/flag/function code exists in PBS_DIR
-#     (default /home/claude/ref/ebdx/PBS = Essentials 21.1 + Gen 9 Pack) or in
+#     (default /home/claude/ref/ebdx_renovation/PBS = option A of docs/SETUP.md, the playable base) or in
 #     our pbs/items_*.txt (seed items)
 #   * value shapes (fractions, chances, multipliers, procs, transition targets)
 # Exit code 1 if any error was found.
 #===============================================================================
 ROOT       = File.expand_path("..", __dir__)
 PLUGIN_DIR = File.join(ROOT, "plugins", "Prismfall Field Effects")
-PBS_DIR    = ARGV[0] || "/home/claude/ref/ebdx/PBS"
+PBS_DIR    = ARGV[0] || "/home/claude/ref/ebdx_renovation/PBS"   # option A of docs/SETUP.md, the playable base
 
 load File.join(PLUGIN_DIR, "001_FieldEffects_Schema.rb")
 
@@ -54,11 +54,19 @@ def pbs_sections(path)
 end
 
 abort("PBS directory not found: #{PBS_DIR}") if !File.directory?(PBS_DIR)
-TYPES     = pbs_sections(File.join(PBS_DIR, "types.txt")).keys
-MOVES_RAW = pbs_sections(File.join(PBS_DIR, "moves.txt"))
+# A base file together with the split files beside it (option A keeps Gen 9 in <name>_Gen_9_Pack.txt, the Shadow
+# data in <name>_shadow_pkmn.txt); option B has everything in the one file.
+def pbs_all(name)
+  ret = {}
+  Dir[File.join(PBS_DIR, "#{name}.txt"), File.join(PBS_DIR, "#{name}_*.txt")].sort.each { |f| ret.merge!(pbs_sections(f)) }
+  return ret
+end
+TYPES     = pbs_all("types").keys
+MOVES_RAW = pbs_all("moves")
+Dir[File.join(ROOT, "pbs", "moves*.txt")].sort.each { |f| MOVES_RAW.merge!(pbs_sections(f)) }   # our Z-moves
 MOVES     = MOVES_RAW.keys
-ABILITIES = pbs_sections(File.join(PBS_DIR, "abilities.txt")).keys
-ITEMS     = pbs_sections(File.join(PBS_DIR, "items.txt")).keys +
+ABILITIES = pbs_all("abilities").keys
+ITEMS     = pbs_all("items").keys +
             Dir[File.join(ROOT, "pbs", "items*.txt")].flat_map { |f| pbs_sections(f).keys }
 FUNCTION_CODES = MOVES_RAW.values.map { |m| m["FunctionCode"] }.compact.uniq
 PBS_FLAGS = MOVES_RAW.values.flat_map { |m| (m["Flags"] || "").split(",").map(&:strip) }.uniq

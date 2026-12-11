@@ -218,8 +218,8 @@ Logic test only: no screens. Dialogue and battle logs: `transcript.txt`.
 | PASS | the Honest Court (Oath-Scribe, 247) records 'excellent' after the flinch: step :home | home |
 | PASS | Adequate Swords done: Metal Coat, +2 Ashkaar; the sign now reads (STILL.) | done |
 | PASS | Seven Bouts is on the Legate's rows, after Forte's and the Brazier Writ's |  |
-| PASS | Seven Bouts done without the barge's paper: all seven, Orrin first (Charcoal, Fire Stone) | ["Orrin", "Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran", "Orrin", "Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran"] |
-| PASS | with the Saltmere barge's paper (AS_LITTLE_CRUCIBLE :recruited) bout 1 is skipped: six fights | ["Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran", "Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran"] |
+| PASS | Seven Bouts done without the barge's paper: all seven, Orrin first (Charcoal, Fire Stone) | ["Orrin", "Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran"] |
+| PASS | with the Saltmere barge's paper (AS_LITTLE_CRUCIBLE :recruited) bout 1 is skipped: six fights | ["Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran"] |
 | PASS | every bout runs with the bag shut (noBagItems); bout 4 is a double; bout 7 is on the Dragon's Den | [["Tavi", :VOLCANIC, false, true], ["Hollen", :VOLCANIC, false, true], ["Ilka", :VOLCANIC, true, true], ["Senna", :VOLCANIC, false, true], ["Rusk", :VOLCANIC, f |
 | PASS | Trial of Truth locked before the Caldera Crisis (S120) |  |
 | PASS | still locked until the Light Stone scene (CH8_STEP 7): the witness hasn't heard Haskar yet | locked |

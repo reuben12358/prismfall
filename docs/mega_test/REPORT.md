@@ -3,14 +3,15 @@
 Real Essentials v21.1 battle code with Prismfall Core, Field Effects, Z-Power, Bosses, Trials and Mega; AI on both
 sides unless noted. Logic only: the EBDX animation is checked in the real engine (design/MEGA_EVOLUTION.md section 8).
 
-**79/79 checks passed.**
+**80/80 checks passed.**
 
 | | Check | Detail |
 |---|---|---|
-| PASS | Gen 6/7 Mega forms: 48 (47 with a stone + Rayquaza's Dragon Ascent) | VENUSAUR_1,CHARIZARD_1,CHARIZARD_2,BLASTOISE_1,BEEDRILL_1,PIDGEOT_1 |
+| PASS | Gen 6/7 Mega forms: 47 with a stone + Rayquaza's Dragon Ascent (the data holds 98 Mega forms) | VENUSAUR_1,CHARIZARD_1,CHARIZARD_2,BLASTOISE_1,BEEDRILL_1,PIDGEOT_1 |
 | PASS | 47 Mega Stone items, each the stone of a form | 47 |
 | PASS | the Mega Ring is a key item with the MegaRing flag |  |
-| PASS | every stone is placed (44) or listed as unplaced (3) | missing [], unknown [] |
+| PASS | every one of the 47 stones is placed (44) or listed as unplaced (3) | unknown [] |
+| PASS | the base's other Mega Stones (45 on option A (Generation 9 Pack 3.3.8): Legends Z-A) are in nobody's hands: no trainer holds one, no quest gives one | [] |
 | PASS | every STONES row has a badge gate, a known map and a known method | [] |
 | PASS | the Ring comes after Badge 13, like Reborn (13 at the earliest) and Rejuvenation (about 14): Cragholm, Bastian |  |
 | PASS | R4 with the Ring: no stone powers up an answer to the next 2 Wardens when it becomes usable |  |
@@ -27,7 +28,7 @@ sides unless noted. Logic only: the EBDX animation is checked in the real engine
 | PASS | Volcanic showpiece: a Fire-type Mega primes the volcano, which erupts at the end of the round |  |
 | PASS | the Mega happens before any move that turn | 17 < 21 |
 | PASS | only one Mega in the whole battle (1 turns) |  |
-| PASS | Anja's Glalie Mega Evolved on Standard (AI, MEGARING in her items) | {:side=>1, :idx=>1, :species=>:GLALIE, :form=>1, :ability=>:REFRIGERATE, :old_ability=>:INNERFOCUS,  |
+| PASS | Anja's Glalie Mega Evolved on Standard (AI, MEGARING in her items) | {:side=>1, :idx=>1, :species=>:GLALIE, :form=>1, :ability=>:REFRIGERATE, :old_ability=>:INNERFOCUS, :turn=>10, :field=>:WATER_SURFACE, :stage=>1, :primed=>nil, :kos=>nil, :hue=>nil, :crack=>nil, :stag |
 | PASS | the AI Mega Evolves the first turn its Glalie can act | 1 turn headers in between |
 | PASS | Brann's Camerupt Mega Evolves on Standard at Gym 7 (a designed weak Mega below Lv 50) | {:side=>1, :idx=>1, :species=>:CAMERUPT, :form=>1, :ability=>:SHEERFORCE, :old_ability=>:MAGMAARMOR, |
 | PASS | ...on Volcanic, and its Mega primes the eruption as designed (Brann's fight is kept as is, per the user) |  |

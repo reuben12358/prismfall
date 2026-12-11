@@ -2,23 +2,32 @@
 # ECLIPSE_FINALIS - the obsidian-and-prism crucible Kestrel's Resonance Gauntlet
 # opens under a burning eclipse (Act 5, Hidden Crypts / Ruin Eighteen Gates).
 #
-# Reworked 2026-12-10. The first version stacked flat boosts (blades x1.5,
-# Dark/Steel/Ghost x1.3, a knockout surge, "rain hides it"), which read as the
-# Colosseum's knockout rule laid over the Starlight Arena's sky rule. This one
-# is built only from what an eclipse IS, and shares no rule with either:
+# Third version, 2026-12-10. Reuben: "think Deux Finalis type field effect for
+# this fight, not the exact but along those lines". Rejuvenation's Deux Finalis
+# is built around a status of its own (Petrify): moves that inflict it, types
+# and abilities that shrug it off, moves and abilities that feed on it, and a
+# long tail of single-move and single-ability rules. This field is built the
+# same way around a status of its own, on the clock the second version gave it:
 #
+#   ECLIPSED       the field's own status. An Eclipsed Pokemon loses its second
+#                  type, heals half as much, cannot guard against slicing moves,
+#                  and takes x1.3 from Dark moves, Ghost moves and slicing moves.
+#                  Shadow moves inflict it; so do a few abilities, and touching
+#                  King's Shield. Dark- and Ghost-types and a few sharp-eyed
+#                  abilities are immune. It lasts until the Pokemon leaves the
+#                  field, lights itself with a light move, or the flare.
 #   THE CLOCK      five rounds, over and over: Penumbra (2), Totality (2),
-#                  Diamond Ring (1). Every change is called a round ahead.
-#   SYZYGY         (always) when the attacker, its move and its target share a
-#                  type, that type is super effective against itself.
-#   TOTALITY       every Pokemon's SECOND type is swallowed: it attacks,
-#                  defends, gets STAB and stands or flies as its first type
-#                  alone. Slicing moves cannot be blocked by Protect-like moves.
-#   DIAMOND RING   the flare burns every stat change on the field away, and for
-#                  that one round every damaging move is a critical hit.
+#                  Diamond Ring (1), each called a round ahead.
+#   TOTALITY       every Pokemon that can be is Eclipsed; light moves do x1.5.
+#   DIAMOND RING   the flare drives every Eclipse off and burns every stat
+#                  change away; for that round every damaging move is a crit.
+#   SYZYGY         (always) attacker, move and target of one type: that type is
+#                  super effective against itself.
+#   no sunlight    the sun cannot be called under an eclipse.
 #
-# For the HUD and lighting: FieldEffects.eclipse_clock(battle) and
-# FieldEffects::Eclipse.on_phase { |battle, phase, position| ... } (both below).
+# For the HUD and lighting: FieldEffects.eclipse_clock(battle),
+# FieldEffects::Eclipse.on_phase { |battle, phase, position| ... } and
+# FieldEffects::Eclipse.eclipsed?(battler) (all below).
 #
 # Family: Magical.
 #===============================================================================
@@ -27,19 +36,32 @@ module FieldEffects
     ID    = :ECLIPSE_FINALIS
     CYCLE = [:penumbra, :penumbra, :totality, :totality, :ring].freeze
     NAMES = { :penumbra => "Penumbra", :totality => "Totality", :ring => "Diamond Ring" }.freeze
-    # Guards a slicing move walks through during Totality (those that exist).
+    # Guards a slicing move walks through when the Pokemon behind them is Eclipsed.
     GUARDS      = [:Protect, :KingsShield, :SpikyShield, :BanefulBunker, :Obstruct,
                    :SilkTrap, :BurningBulwark].freeze
     SIDE_GUARDS = [:WideGuard, :QuickGuard, :MatBlock].freeze
-    # The slicing moves, by name. The "Slicing" flag decides, but the two base
-    # projects we support flag different moves (the older Gen 9 Pack leaves the
-    # flag off every move from before Gen 9), so the list makes the rule the same
-    # on both.
+    # The slicing moves, by name. The "Slicing" flag decides, but the list keeps
+    # the rule whole on a base project whose move data lacks the flag.
     BLADES = [:XSCISSOR, :FURYCUTTER, :NIGHTSLASH, :SACREDSWORD, :SECRETSWORD, :AIRSLASH,
               :AERIALACE, :AIRCUTTER, :SOLARBLADE, :LEAFBLADE, :RAZORLEAF, :SLASH, :CUT,
               :CROSSPOISON, :PSYCHOCUT, :BEHEMOTHBLADE, :RAZORSHELL, :DIRECLAW, :STONEAXE,
               :CEASELESSEDGE, :AQUACUTTER, :BITTERBLADE, :KOWTOWCLEAVE, :POPULATIONBOMB,
               :PSYBLADE, :MIGHTYCLEAVE, :TACHYONCUTTER].freeze
+    # Shadow moves: a Pokemon they damage is Eclipsed.
+    SHADOW_MOVES = [:NIGHTSLASH, :NIGHTDAZE, :NIGHTSHADE, :SHADOWBALL, :SHADOWCLAW, :SHADOWSNEAK,
+                    :SHADOWPUNCH, :SHADOWFORCE, :SHADOWBONE, :PHANTOMFORCE, :SPECTRALTHIEF,
+                    :MOONGEISTBEAM, :OMINOUSWIND].freeze
+    # Light moves: the user burns its own Eclipse off, and they do x1.5 in Totality.
+    LIGHT_MOVES = [:FLASH, :TAILGLOW, :MORNINGSUN, :MOONLIGHT, :DAZZLINGGLEAM, :FLASHCANNON,
+                   :LUSTERPURGE, :MIRRORSHOT, :SIGNALBEAM, :AURORABEAM, :SOLARBEAM, :SOLARBLADE,
+                   :PHOTONGEYSER, :PRISMATICLASER, :LIGHTOFRUIN, :LUMINACRASH].freeze
+    # Abilities that see in the dark (immune), and abilities that cast it (the
+    # other side is Eclipsed when their bearer enters).
+    SIGHTED = [:ILLUMINATE, :KEENEYE, :MINDSEYE, :COMPOUNDEYES].freeze
+    CASTERS = [:DARKAURA, :SHADOWTAG, :BADDREAMS].freeze
+    NIGHT_TYPES = [:DARK, :GHOST].freeze
+    FEED_MULT   = 1.3     # Dark, Ghost and slicing moves into an Eclipsed target
+    LIGHT_MULT  = 1.5     # light moves during Totality
 
     def self.on?(battle)
       return FieldEffects.current(battle) == ID
@@ -62,7 +84,7 @@ module FieldEffects
     # The clock of this battle (made on first use; cleared with the field).
     def self.clock(battle)
       st = FieldEffects.state(battle)
-      st[:eclipse] ||= { :round => 0, :warded => {}, :syzygy_shown => 0 }
+      st[:eclipse] ||= { :round => 0, :warded => {}, :marked => {}, :said => Hash.new(0) }
       return st[:eclipse]
     end
 
@@ -92,15 +114,65 @@ module FieldEffects
       return CYCLE.length
     end
 
-    # The type Totality hides on a battler (its second), or nil.
+    #---------------------------------------------------------------------------
+    # The Eclipsed status
+    #---------------------------------------------------------------------------
+    # Dark- and Ghost-types live in the dark, and a few abilities see through it.
+    # Reads the battler's own type list, never pbTypes: pbTypes asks this.
+    def self.immune?(battler)
+      return true if battler.types.any? { |t| NIGHT_TYPES.include?(t) }
+      return battler.hasActiveAbility?(SIGHTED)
+    end
+
+    # True while the battler is Eclipsed: marked by a shadow, or standing in
+    # Totality, and not immune.
+    def self.eclipsed?(battler)
+      return false if !battler
+      battle = battler.battle
+      return false if !battle || !battle.respond_to?(:field_effect) || battle.field_effect != ID
+      c = clock(battle)
+      return false if !c[:marked][battler.index] && CYCLE[c[:round] % CYCLE.length] != :totality
+      return false if battler.fainted?
+      return !immune?(battler)
+    end
+
+    # The type the Eclipse hides on a battler (its second), or nil.
     def self.eclipsed_type(battler)
-      return nil if !battler || !totality?(battler.battle)
+      return nil if !eclipsed?(battler)
       own = battler.types.uniq
       return (own.length >= 2) ? own[1] : nil
     end
 
+    # Puts a battler under the shadow. Returns true if it took.
+    def self.eclipse!(battle, battler, show = true)
+      return false if !battler || battler.fainted? || !on?(battle)
+      c = clock(battle)
+      return false if c[:marked][battler.index] || immune?(battler)
+      c[:marked][battler.index] = true
+      battle.pbDisplay(FieldEffects.format("{1} was eclipsed!", battler.pbThis)) if show
+      return true
+    end
+
+    # Lifts the shadow from a battler. Returns true if there was one.
+    def self.clear!(battle, battler, message = nil)
+      c = clock(battle)
+      return false if !battler || !c[:marked].delete(battler.index)
+      battle.pbDisplay(FieldEffects.format(message, battler.pbThis)) if message
+      return true
+    end
+
+    # A line shown only the first few times in a battle, so the player learns the
+    # rule without reading it on every hit.
+    def self.say(battle, key, text, *args)
+      c = clock(battle)
+      return if c[:said][key] >= 2
+      c[:said][key] += 1
+      battle.pbDisplay(FieldEffects.format(text, *args))
+    end
+
     #---------------------------------------------------------------------------
-    # Magical Seed: a corona that keeps the holder's stat changes through the flare
+    # The corona: stat changes that the flare does not burn (Magical Seed, and
+    # whatever a boss's own rules wrap in one).
     #---------------------------------------------------------------------------
     def self.ward(battle, battler)
       clock(battle)[:warded][battler.index] = true
@@ -120,7 +192,7 @@ module FieldEffects
       when 1
         battle.pbDisplay(FieldEffects.format("The shadow bites deeper into the sun. Totality falls next round!"))
       when 2
-        battle.pbDisplay(FieldEffects.format("Totality! The sun is gone, and every Pokémon's second type is swallowed by the dark!"))
+        battle.pbDisplay(FieldEffects.format("Totality! The sun is gone, and every Pokémon not born to the dark is eclipsed!"))
       when 3
         battle.pbDisplay(FieldEffects.format("A bead of light swells on the rim. The Diamond Ring flares next round!"))
       when 4
@@ -133,8 +205,14 @@ module FieldEffects
       tell_listeners(battle)
     end
 
-    # Burns every stat change on the field away (a warded Pokemon keeps its own).
+    # The flare drives every Eclipse off and burns every stat change on the
+    # field away (a Pokemon in a corona keeps its own).
     def self.flare(battle)
+      c = clock(battle)
+      if !c[:marked].empty?
+        c[:marked].clear
+        battle.pbDisplay(FieldEffects.format("The light drove every shadow off the field!"))
+      end
       burned = false
       battle.allBattlers.each do |b|
         next if b.fainted?
@@ -152,6 +230,15 @@ module FieldEffects
       return burned
     end
 
+    #---------------------------------------------------------------------------
+    # Blades and guards
+    #---------------------------------------------------------------------------
+    # The target of the success check in progress (set around
+    # pbSuccessCheckAgainstTarget, which is where a move asks about guards).
+    class << self
+      attr_accessor :guard_target
+    end
+
     # True if the target stood behind a guard that the move just walked through.
     def self.guard_pierced?(target)
       return false if !target || target.damageState.unaffected || target.damageState.missed
@@ -165,6 +252,12 @@ module FieldEffects
       return true if BLADES.include?(move.id)
       return move.respond_to?(:slicingMove?) && move.slicingMove?
     end
+
+    # Dark moves, Ghost moves and slicing moves feed on an Eclipsed target.
+    def self.feeds?(move, type)
+      return false if !move || !move.damagingMove?
+      return NIGHT_TYPES.include?(type) || cutting?(move)
+    end
   end
 
   #-----------------------------------------------------------------------------
@@ -173,6 +266,7 @@ module FieldEffects
   #     :position => 0..4 (round of the cycle), :rounds_left => rounds of this
   #     phase still to play, this one included, :next => the phase after it,
   #     :to_flare => rounds until the Diamond Ring flares (see rounds_to_flare),
+  #     :eclipsed => [battler indexes that are Eclipsed right now],
   #     :warded => [battler indexes whose stat changes survive the flare] }
   #   nil when the battle is not on Eclipse Finalis.
   #-----------------------------------------------------------------------------
@@ -185,6 +279,7 @@ module FieldEffects
     nxt   = Eclipse::CYCLE[(pos + left) % Eclipse::CYCLE.length]
     return { :phase => phase, :name => Eclipse::NAMES[phase], :position => pos,
              :rounds_left => left, :next => nxt, :to_flare => Eclipse.rounds_to_flare(battle),
+             :eclipsed => battle.allBattlers.select { |b| Eclipse.eclipsed?(b) }.map(&:index).sort,
              :warded => Eclipse.clock(battle)[:warded].keys.sort }
   end
 end
@@ -194,19 +289,36 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
   :backdrop      => "field_eclipse_finalis",
   :family        => :magical,
   :intro_message => "The eclipse seals the sanctum — Eclipse Finalis closes around the battlefield!",
-  :description   => "A fractured obsidian crucible under an eclipse that never ends, only turns. The battle runs on its clock: two rounds of Penumbra, two of Totality, one of the Diamond Ring, then round again. In Totality every Pokémon is cut down to its first type and no guard stops a blade; when the Diamond Ring flares, every stat change burns away and every blow is a critical hit. And all the while, Syzygy: when attacker, move and target share a type, that type is super effective against itself.",
+  :description   => "A fractured obsidian crucible under an eclipse that never ends, only turns. Its shadow is a status of its own: an Eclipsed Pokémon loses its second type, heals half as much, cannot guard against a blade, and is prey to everything dark. Shadow moves cast it, creatures of the dark ignore it, light burns it off. And the eclipse keeps time — Penumbra, Totality, Diamond Ring — so the whole field goes dark, and then the flare wipes it clean.",
   :notes         => [
+    "ECLIPSED is this field's own status. An Eclipsed Pokémon loses its second type (it attacks, defends and gets STAB as its first type alone, and a Dragon/Flying Pokémon stands on the ground as a pure Dragon), recovers only half the HP from any healing, and cannot block slicing moves with Protect, Detect, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Wide Guard, Quick Guard or Mat Block.",
+    "Dark-type moves, Ghost-type moves and slicing moves deal x1.3 to an Eclipsed Pokémon.",
+    "Shadow moves Eclipse what they damage: Night Slash, Night Daze, Night Shade, Shadow Ball, Shadow Claw, Shadow Sneak, Shadow Punch, Shadow Force, Shadow Bone, Phantom Force, Spectral Thief, Moongeist Beam, Ominous Wind.",
+    "Dark- and Ghost-type Pokémon cannot be Eclipsed. Neither can Pokémon with Illuminate, Keen Eye, Mind's Eye or Compound Eyes.",
+    "Dark Aura, Shadow Tag and Bad Dreams Eclipse the opposing Pokémon when their bearer enters. A Pokémon that makes contact with King's Shield is Eclipsed.",
+    "The Eclipse lasts until the Pokémon leaves the field, the Diamond Ring flares, or it uses a light move: Flash, Tail Glow, Morning Sun, Moonlight, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Solar Beam, Solar Blade, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash.",
     "The Clock: a five-round cycle — Penumbra (rounds 1-2), Totality (rounds 3-4), Diamond Ring (round 5), then Penumbra again. Every change is announced the round before it happens.",
+    "Totality: every Pokémon that can be Eclipsed is, for both rounds. Light moves deal x1.5.",
+    "Diamond Ring: the moment it flares, every Eclipse is driven off and every stat change on the field — raised or lowered, on both sides — burns away. For that one round every damaging move is a critical hit (Battle Armor, Shell Armor and Lucky Chant still stop them).",
     "Syzygy (always): when the attacker, its move and its target all share a type, that type is super effective against itself — Steel into Steel, Dark into Dark, Water into Water. Mirror duels are deadly.",
-    "Totality: every Pokémon's second type is eclipsed. It attacks, defends and gets STAB as its first type alone, and a Dragon/Flying Pokémon stands on the ground as a pure Dragon. Single-type Pokémon are untouched.",
-    "Totality: slicing moves (Night Slash, Psycho Cut, Leaf Blade, Sacred Sword, X-Scissor, Air Slash, Aerial Ace, Slash, Cross Poison, Razor Shell, Solar Blade, Behemoth Blade, Kowtow Cleave, Bitter Blade, Aqua Cutter and the rest of the Sharpness list) strike out of the dark and cannot be blocked by Protect, Detect, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Wide Guard, Quick Guard or Mat Block.",
-    "Diamond Ring: the moment it flares, every stat change on the field — raised or lowered, on both sides — burns away.",
-    "Diamond Ring: for that one round every damaging move is a critical hit (Battle Armor, Shell Armor and Lucky Chant still stop them).",
+    "No sunlight: harsh sunlight ends when the field appears and cannot be called while it stands.",
     "Magical Seed: +1 Defense and +1 Sp. Def, and a corona — the holder's stat changes survive the flare for as long as it stays in battle."
   ],
   :nature_power  => :SACREDSWORD,
   :camouflage    => :STEEL,
   :secret_power  => 8,
+  :weather       => { :block => [:Sun, :HarshSun], :block_message => "The eclipse swallowed the sunlight!" },
+  :damage_mods   => [
+    { :category => :damaging, :mult => FieldEffects::Eclipse::FEED_MULT,
+      :condition => proc { |_battle, user, target, move, type|
+        target && user && target.index != user.index &&
+          FieldEffects::Eclipse.feeds?(move, type) && FieldEffects::Eclipse.eclipsed?(target)
+      },
+      :message => "{1}'s {2} fed on the shadow!" },
+    { :moves => FieldEffects::Eclipse::LIGHT_MOVES, :category => :damaging, :mult => FieldEffects::Eclipse::LIGHT_MULT,
+      :condition => proc { |battle, _user, _target, _move, _type| FieldEffects::Eclipse.totality?(battle) },
+      :message => "{1}'s {2} blazed in the dark!" }
+  ],
   :crit_mods     => [
     { :category => :damaging, :always => true,
       :condition => proc { |battle, _user, _target, _move, _type| FieldEffects::Eclipse.ring?(battle) } }
@@ -217,10 +329,21 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
       battle.pbDisplay(FieldEffects.format("Penumbra. The shadow has only begun to cross the sun."))
       FieldEffects::Eclipse.tell_listeners(battle)
     },
-    # A Pokemon that leaves the field leaves its corona behind (the seed of the
-    # one coming in fires after this hook).
-    :on_entry => proc { |battle, battler|
-      FieldEffects::Eclipse.clock(battle)[:warded].delete(battler.index)
+    # A Pokemon that leaves the field leaves its shadow and its corona behind
+    # (the seed of the one coming in fires after this hook). One that enters
+    # with a shadow-casting ability Eclipses the other side.
+    :on_entry => proc { |battle, battler; c|
+      c = FieldEffects::Eclipse.clock(battle)
+      c[:warded].delete(battler.index)
+      c[:marked].delete(battler.index)
+      if battler.hasActiveAbility?(FieldEffects::Eclipse::CASTERS)
+        foes = battle.allOtherSideBattlers(battler.index).reject { |b| b.fainted? || c[:marked][b.index] || FieldEffects::Eclipse.immune?(b) }
+        if !foes.empty?
+          battle.pbShowAbilitySplash(battler)
+          foes.each { |b| FieldEffects::Eclipse.eclipse!(battle, b) }
+          battle.pbHideAbilitySplash(battler)
+        end
+      end
     },
     :end_of_round => proc { |battle|
       FieldEffects::Eclipse.advance(battle)
@@ -231,41 +354,61 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
       next nil if !user.pbHasType?(move_type)
       next 2.0
     },
-    :after_move => proc { |battle, user, targets, move, _num_hits; hit, c|
-      next if !user || !move || !move.damagingMove? || user.lastMoveFailed
-      hit = Array(targets).select { |t| t && t.index != user.index && !t.damageState.unaffected && !t.damageState.missed }
-      # Syzygy is called out the first few times, so the player learns the rule
-      # without reading it on every hit.
-      c = FieldEffects::Eclipse.clock(battle)
-      if c[:syzygy_shown] < 3 && move.calcType && user.pbHasType?(move.calcType) &&
-         hit.any? { |t| t.pbHasType?(move.calcType) && !t.damageState.protected }
-        c[:syzygy_shown] += 1
-        battle.pbDisplay(FieldEffects.format("Syzygy! {1}, its move and its target stood in one line!", user.pbThis))
+    :after_move => proc { |battle, user, targets, move, _num_hits; hit, ecl|
+      next if !user || !move || user.lastMoveFailed
+      ecl = FieldEffects::Eclipse
+      # A light move burns the user's own shadow off.
+      if ecl::LIGHT_MOVES.include?(move.id)
+        ecl.clear!(battle, user, "{1} burned the shadow off itself!")
       end
-      if FieldEffects::Eclipse.totality?(battle) && FieldEffects::Eclipse.cutting?(move) &&
-         hit.any? { |t| FieldEffects::Eclipse.guard_pierced?(t) }
+      next if !move.damagingMove?
+      all = Array(targets).select { |t| t && t.index != user.index }
+      hit = all.select { |t| !t.damageState.unaffected && !t.damageState.missed && !t.damageState.protected }
+      # Syzygy and the pierced guard are called out the first times only.
+      if move.calcType && user.pbHasType?(move.calcType) && hit.any? { |t| t.pbHasType?(move.calcType) }
+        ecl.say(battle, :syzygy, "Syzygy! {1}, its move and its target stood in one line!", user.pbThis)
+      end
+      if ecl.cutting?(move) && hit.any? { |t| ecl.eclipsed?(t) && ecl.guard_pierced?(t) }
         battle.pbDisplay(FieldEffects.format("{1}'s blade came out of the dark, past every guard!", user.pbThis))
       end
+      # Shadow moves Eclipse what they damage.
+      if ecl::SHADOW_MOVES.include?(move.id)
+        hit.each { |t| ecl.eclipse!(battle, t) if !t.fainted? }
+      end
+      # The shadow of the King's Shield falls on whoever touches it.
+      if !user.fainted? && move.pbContactMove?(user) &&
+         all.any? { |t| t.damageState.protected && t.effects[PBEffects::KingsShield] }
+        ecl.eclipse!(battle, user)
+      end
     },
-    # The clock is something to plan around.
-    :ai_score => proc { |score, move, user, ai, battle; fc, flare, b|
+    # The clock and the shadow are things to plan around.
+    :ai_score => proc { |score, move, user, ai, battle; fc, flare, b, ecl, foe|
       next score if !ai.trainer.medium_skill?
+      ecl   = FieldEffects::Eclipse
       fc    = move.move.function_code.to_s
-      flare = FieldEffects::Eclipse.rounds_to_flare(battle)
+      flare = ecl.rounds_to_flare(battle)
       b     = user.battler
       # Stat changes made now burn at the flare: worthless one round before it,
       # poor value two rounds before it. A corona keeps them.
-      if move.statusMove? && fc =~ /\A(RaiseUser|LowerTarget|RaiseTarget|LowerUser)/ &&
-         !FieldEffects::Eclipse.warded?(battle, b)
+      if move.statusMove? && fc =~ /\A(RaiseUser|LowerTarget|RaiseTarget|LowerUser)/ && !ecl.warded?(battle, b)
         score -= 40 if flare == 1
         score -= 15 if flare == 2
         score += 8  if flare == 5       # the flare has just passed: boosts last longest now
       end
-      # No guard holds against a blade in the dark.
-      if FieldEffects::Eclipse.totality?(battle) && fc.start_with?("ProtectUser") &&
-         battle.allOtherSideBattlers(b.index).any? { |o| o.moves.any? { |m| FieldEffects::Eclipse.cutting?(m) } }
+      # No guard holds against a blade once the guard's owner is Eclipsed.
+      if ecl.eclipsed?(b) && fc.start_with?("ProtectUser") &&
+         battle.allOtherSideBattlers(b.index).any? { |o| o.moves.any? { |m| ecl.cutting?(m) } }
         score -= 30
       end
+      # Healing is worth half in the shadow.
+      score -= 20 if ecl.eclipsed?(b) && fc.start_with?("HealUser")
+      # A shadow move is worth more against a target it would Eclipse; a light
+      # move more when it would burn the user's own shadow off.
+      foe = (ai.respond_to?(:target) && ai.target) ? ai.target.battler : nil
+      if ecl::SHADOW_MOVES.include?(move.id) && foe && foe.opposes?(b) && !ecl.eclipsed?(foe) && !ecl.immune?(foe)
+        score += 10
+      end
+      score += 10 if ecl::LIGHT_MOVES.include?(move.id) && ecl.clock(battle)[:marked][b.index]
       next score
     }
   },
@@ -278,12 +421,12 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
 })
 
 #===============================================================================
-# Engine side of the two Totality rules.
+# Engine side of the Eclipsed status.
 #===============================================================================
 if defined?(Battle::Battler)
   class Battle::Battler
-    # Totality: the second type is swallowed. Everything that asks a battler for
-    # its types (damage, STAB, effectiveness, "is it airborne", the AI) comes here.
+    # The second type is swallowed. Everything that asks a battler for its types
+    # (damage, STAB, effectiveness, "is it airborne", the AI) comes through here.
     alias prismfall_eclipse_pbTypes pbTypes unless method_defined?(:prismfall_eclipse_pbTypes)
     def pbTypes(withExtraType = false)
       ret = prismfall_eclipse_pbTypes(withExtraType)
@@ -292,15 +435,35 @@ if defined?(Battle::Battler)
       return ret if withExtraType && @effects[PBEffects::ExtraType] == hidden   # added on top, not its own
       return ret.reject { |t| t == hidden }
     end
+
+    # Wounds close slowly in the shadow: all healing is halved.
+    alias prismfall_eclipse_pbRecoverHP pbRecoverHP unless method_defined?(:prismfall_eclipse_pbRecoverHP)
+    def pbRecoverHP(amt, anim = true, anyAnim = true)
+      if amt > 1 && FieldEffects::Eclipse.eclipsed?(self)
+        amt = [(amt / 2.0).round, 1].max
+        FieldEffects::Eclipse.say(@battle, :heal, "The shadow dulled {1}'s healing.", pbThis(true))
+      end
+      return prismfall_eclipse_pbRecoverHP(amt, anim, anyAnim)
+    end
+
+    # A move asks about guards inside this check; remember whose guard it is.
+    alias prismfall_eclipse_pbSuccessCheckAgainstTarget pbSuccessCheckAgainstTarget unless method_defined?(:prismfall_eclipse_pbSuccessCheckAgainstTarget)
+    def pbSuccessCheckAgainstTarget(move, user, target, targets)
+      FieldEffects::Eclipse.guard_target = target
+      return prismfall_eclipse_pbSuccessCheckAgainstTarget(move, user, target, targets)
+    ensure
+      FieldEffects::Eclipse.guard_target = nil
+    end
   end
 end
 
 if defined?(Battle::Move)
   class Battle::Move
-    # Totality: a blade in the dark is not stopped by any guard.
+    # A blade in the dark is not stopped by the guard of a Pokemon that cannot see it.
     alias prismfall_eclipse_canProtectAgainst? canProtectAgainst? unless method_defined?(:prismfall_eclipse_canProtectAgainst?)
     def canProtectAgainst?
-      return false if FieldEffects::Eclipse.totality?(@battle) && FieldEffects::Eclipse.cutting?(self)
+      t = FieldEffects::Eclipse.guard_target
+      return false if t && FieldEffects::Eclipse.cutting?(self) && FieldEffects::Eclipse.eclipsed?(t)
       return prismfall_eclipse_canProtectAgainst?
     end
   end

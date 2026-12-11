@@ -3,8 +3,15 @@
 Prismfall trainer data validator.
 
 Checks /home/claude/fangame/pbs/trainers.txt and trainer_types.txt against the
-base-project reference PBS (/home/claude/ref/ebdx/PBS: Essentials v21.1 + EBDX + Gen 9 Pack) (species, forms, moves, abilities, items,
-natures) and against the SPINE trainer versioning scheme.
+base-project reference PBS (species, forms, moves, abilities, items, natures) and against the SPINE trainer
+versioning scheme.
+
+The reference is the PLAYABLE base project, option A of docs/SETUP.md (/home/claude/ref/ebdx_renovation/PBS:
+Essentials v21.1 + the EBDX Renovation port + Gen 9 Pack 3.3.8, whose Gen 9 data sits in *_Gen_9_Pack.txt files
+beside the stock ones). Until 2026-12-10 it was option B (/home/claude/ref/ebdx/PBS, Gen 9 Pack 3.2.5, older
+learnsets): 93 sets that passed there were illegal in the game people play. --ref still takes any PBS folder.
+On top of the reference's learnsets it accepts Prismfall's legacy TM moves
+(plugins/~Prismfall Base Fixes/007_BaseDataSync.rb, LEGACY_TUTOR_MOVES), which that plugin adds at run time.
 
 Usage:
   python3 tools/validate_trainers.py                 # validate, exit 1 on errors
@@ -31,7 +38,8 @@ import sys
 from collections import defaultdict, OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_REF = "/home/claude/ref/ebdx/PBS"   # Essentials 21.1 + EBDX + Gen 9 Pack (Gen 1-9)
+DEFAULT_REF = "/home/claude/ref/ebdx_renovation/PBS"   # option A: Essentials 21.1 + EBDX Renovation + Gen 9 Pack 3.3.8
+LEGACY_RB = os.path.normpath(os.path.join(HERE, "..", "plugins", "~Prismfall Base Fixes", "007_BaseDataSync.rb"))
 DEFAULT_PBS = os.path.normpath(os.path.join(HERE, "..", "pbs"))
 DEFAULT_BALANCE = os.path.normpath(os.path.join(HERE, "..", "design", "BALANCE.md"))
 
@@ -174,9 +182,19 @@ class RefData:
         self.ref_trainer_types = set()
         self._load()
 
+    def _sections(self, *names):
+        """Sections of a base PBS file together with the split files of the same kind that the base project
+        may keep beside it (the EBDX-port bundle keeps Gen 9 in *_Gen_9_Pack.txt files). Missing files are skipped."""
+        out = {}
+        for n in names:
+            path = os.path.join(self.ref_dir, n)
+            if os.path.exists(path):
+                out.update(parse_sections(path))
+        return out
+
     def _load(self):
         r = self.ref_dir
-        for sid, sec in parse_sections(os.path.join(r, "pokemon.txt")).items():
+        for sid, sec in self._sections("pokemon.txt", "pokemon_base_Gen_9_Pack.txt").items():
             self.species[sid] = self._species_entry(sid, 0, sec)
         # prevolutions (base forms)
         self.prevo = {}
@@ -186,7 +204,7 @@ class RefData:
         for evo, pre in MANUAL_PREVO.items():
             if evo in self.species and pre in self.species:
                 self.prevo.setdefault(evo, pre)
-        for key, sec in parse_sections(os.path.join(r, "pokemon_forms.txt")).items():
+        for key, sec in self._sections("pokemon_forms.txt", "pokemon_forms_Gen_9_Pack.txt").items():
             sp, form = csv(key)
             form = int(form)
             base = self.species[sp]
@@ -194,28 +212,50 @@ class RefData:
             self.species["%s_%d" % (sp, form)] = entry
             if "MegaStone" in sec:
                 self.mega_stones[sec["MegaStone"][0]] = (sp, form)
-        for mid, sec in parse_sections(os.path.join(r, "moves.txt")).items():
+        for mid, sec in self._sections("moves.txt", "moves_Gen_9_Pack.txt", "moves_shadow_pkmn.txt").items():
             self.moves.add(mid)
             self.move_info[mid] = {
                 "type": sec.get("Type", ["?"])[0],
                 "cat": sec.get("Category", ["?"])[0],
                 "power": sec.get("Power", ["0"])[0],
             }
-        for aid in parse_sections(os.path.join(r, "abilities.txt")):
+        for aid in self._sections("abilities.txt", "abilities_Gen_9_Pack.txt"):
             self.abilities.add(aid)
-        for iid, sec in parse_sections(os.path.join(r, "items.txt")).items():
+        for iid, sec in self._sections("items.txt", "items_Gen_9_Pack.txt", "items_shadow_pkmn.txt").items():
             flags = []
             for f in sec.get("Flags", []):
                 flags += csv(f)
             self.items[iid] = {"flags": set(flags), "name": sec.get("Name", [iid])[0]}
         for tid in parse_sections(os.path.join(r, "trainer_types.txt")):
             self.ref_trainer_types.add(tid)
+        self.legacy = self._load_legacy()
         self.ref_trainers = set()
         for key in parse_sections(os.path.join(r, "trainers.txt")):
             parts = [x.strip() for x in key.split(",")]
             if len(parts) >= 2:
                 ver = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 0
                 self.ref_trainers.add((parts[0], parts[1], ver))
+
+    def _load_legacy(self):
+        """LEGACY_TUTOR_MOVES of the Base Fixes plugin: { move: [species ids] }, added to the tutor lists here
+        exactly as the plugin adds them in the game."""
+        out = {}
+        if not os.path.exists(LEGACY_RB):
+            return out
+        src = open(LEGACY_RB, encoding="utf-8").read()
+        m = re.search(r"LEGACY_TUTOR_MOVES\s*=\s*\{(.*?)\n  \}\.freeze", src, re.S)
+        if not m:
+            return out
+        for mv, body in re.findall(r":(\w+)\s*=>\s*\[(.*?)\]", m.group(1), re.S):
+            body = re.sub(r"#[^\n]*", "", body)
+            ids = re.findall(r":(\w+)", body)
+            out[mv] = ids
+            if mv not in self.moves:
+                continue
+            for sid in ids:
+                if sid in self.species:
+                    self.species[sid]["tutor"].add(mv)
+        return out
 
     @staticmethod
     def _species_entry(sp, form, sec, base=None):

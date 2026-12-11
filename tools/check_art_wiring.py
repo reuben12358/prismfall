@@ -21,7 +21,7 @@ import re
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-STOCK_TYPES = "/home/claude/ref/ebdx/PBS/trainer_types.txt"   # the base project's classes (their sprites ship with the engine)
+STOCK_TYPES = "/home/claude/ref/ebdx_renovation/PBS/trainer_types.txt"   # the playable base project's classes (their sprites ship with the engine)
 G = os.path.join(ROOT, "graphics")
 QUIET = "--quiet" in sys.argv
 

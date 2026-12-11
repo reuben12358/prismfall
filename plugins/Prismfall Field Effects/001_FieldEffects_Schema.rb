@@ -85,7 +85,8 @@ module FieldEffects
 
   # Fields added after the SPINE roster (Revision 10). Valid transition targets
   # and listed after the roster in Field Notes.
-  EXTRA_FIELDS = [:WILDFIRE, :MEADOW, :GLASS_DUNES, :ECLIPSE_FINALIS].freeze
+  EXTRA_FIELDS = [:WILDFIRE, :MEADOW, :GLASS_DUNES, :STARLIGHT, :CHESS_BOARD, :DEEP_EARTH, :BACK_ALLEY, :CITY,
+                  :GLITCH, :MIRROR_ARENA, :ECLIPSE_FINALIS].freeze   # the finale's field stays last in Field Notes
   KNOWN_FIELDS = (ROSTER + EXTRA_FIELDS).freeze
 
   SEED_ITEMS = [:ELEMENTALSEED, :MAGICALSEED, :TELLURICSEED, :SYNTHETICSEED].freeze

@@ -1237,14 +1237,19 @@ A hall of reflections where nobody is quite where they seem. Hiding among the im
 
 > The eclipse seals the sanctum — Eclipse Finalis closes around the battlefield!
 
-A fractured obsidian crucible under an eclipse that never ends, only turns. The battle runs on its clock: two rounds of Penumbra, two of Totality, one of the Diamond Ring, then round again. In Totality every Pokémon is cut down to its first type and no guard stops a blade; when the Diamond Ring flares, every stat change burns away and every blow is a critical hit. And all the while, Syzygy: when attacker, move and target share a type, that type is super effective against itself.
+A fractured obsidian crucible under an eclipse that never ends, only turns. Its shadow is a status of its own: an Eclipsed Pokémon loses its second type, heals half as much, cannot guard against a blade, and is prey to everything dark. Shadow moves cast it, creatures of the dark ignore it, light burns it off. And the eclipse keeps time — Penumbra, Totality, Diamond Ring — so the whole field goes dark, and then the flare wipes it clean.
 
+- ECLIPSED is this field's own status. An Eclipsed Pokémon loses its second type (it attacks, defends and gets STAB as its first type alone, and a Dragon/Flying Pokémon stands on the ground as a pure Dragon), recovers only half the HP from any healing, and cannot block slicing moves with Protect, Detect, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Wide Guard, Quick Guard or Mat Block.
+- Dark-type moves, Ghost-type moves and slicing moves deal x1.3 to an Eclipsed Pokémon.
+- Shadow moves Eclipse what they damage: Night Slash, Night Daze, Night Shade, Shadow Ball, Shadow Claw, Shadow Sneak, Shadow Punch, Shadow Force, Shadow Bone, Phantom Force, Spectral Thief, Moongeist Beam, Ominous Wind.
+- Dark- and Ghost-type Pokémon cannot be Eclipsed. Neither can Pokémon with Illuminate, Keen Eye, Mind's Eye or Compound Eyes.
+- Dark Aura, Shadow Tag and Bad Dreams Eclipse the opposing Pokémon when their bearer enters. A Pokémon that makes contact with King's Shield is Eclipsed.
+- The Eclipse lasts until the Pokémon leaves the field, the Diamond Ring flares, or it uses a light move: Flash, Tail Glow, Morning Sun, Moonlight, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Solar Beam, Solar Blade, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash.
 - The Clock: a five-round cycle — Penumbra (rounds 1-2), Totality (rounds 3-4), Diamond Ring (round 5), then Penumbra again. Every change is announced the round before it happens.
+- Totality: every Pokémon that can be Eclipsed is, for both rounds. Light moves deal x1.5.
+- Diamond Ring: the moment it flares, every Eclipse is driven off and every stat change on the field — raised or lowered, on both sides — burns away. For that one round every damaging move is a critical hit (Battle Armor, Shell Armor and Lucky Chant still stop them).
 - Syzygy (always): when the attacker, its move and its target all share a type, that type is super effective against itself — Steel into Steel, Dark into Dark, Water into Water. Mirror duels are deadly.
-- Totality: every Pokémon's second type is eclipsed. It attacks, defends and gets STAB as its first type alone, and a Dragon/Flying Pokémon stands on the ground as a pure Dragon. Single-type Pokémon are untouched.
-- Totality: slicing moves (Night Slash, Psycho Cut, Leaf Blade, Sacred Sword, X-Scissor, Air Slash, Aerial Ace, Slash, Cross Poison, Razor Shell, Solar Blade, Behemoth Blade, Kowtow Cleave, Bitter Blade, Aqua Cutter and the rest of the Sharpness list) strike out of the dark and cannot be blocked by Protect, Detect, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Wide Guard, Quick Guard or Mat Block.
-- Diamond Ring: the moment it flares, every stat change on the field — raised or lowered, on both sides — burns away.
-- Diamond Ring: for that one round every damaging move is a critical hit (Battle Armor, Shell Armor and Lucky Chant still stop them).
+- No sunlight: harsh sunlight ends when the field appears and cannot be called while it stands.
 - Magical Seed: +1 Defense and +1 Sp. Def, and a corona — the holder's stat changes survive the flare for as long as it stays in battle.
 
 **Seed (MAGICALSEED):** DEFENSE +1, SPECIAL_DEFENSE +1; special effect.

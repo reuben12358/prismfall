@@ -23,8 +23,8 @@ You don't need the RTP: Essentials ships every graphic it uses.
 
 ## 2. Get the base project
 
-Both options are full v21.1 projects with everything pre-installed. Our plugins work with either: the bridge and
-Core were checked against both codebases.
+Both options are full v21.1 projects with everything pre-installed. Our plugins load on either, but **option A is
+the one the game is played and tested on** (see "Which base the tests run on" below). Use it unless it breaks for you.
 
 ### Option A (recommended): ChromeValiant's *Open-Source EBDX Renovation Project*
 
@@ -91,6 +91,33 @@ The top commit is *"framerate setup and last item hotfix"*.
 > 4. Replace `Plugins/Elite Battle DX` and `Plugins/Luka's Scripting Utilities` (and its meta.txt) with the copies from the repo above.
 >
 > This is exactly what the repo already contains, so only do it if you need a clean v21.1 install.
+
+### Which base the tests run on, and what differs between the two
+
+Everything that checks the game runs on **option A**: the headless suites (`tools/harness/run_*.rb`, in a folder
+built by `python3 -I tools/harness/make_run_copy.py --base <option A project> --dest <folder>`), the validators
+(`tools/validate_*.py` and `tools/validate_fields.rb`, whose reference is option A's `PBS/`), and the real-engine
+captures. Every suite prints the base it ran on and `docs/CHECKS_REPORT.md` names it. Until 2026-12-10 the suites
+and validators ran on option B's data while the game was played on option A.
+
+The two bases ship different Generation 9 Pack versions and their data is not the same:
+
+| | Option A (3.3.8) | Option B (3.2.5) | With Prismfall installed |
+|---|---|---|---|
+| Move data | 134 moves differ: 17 older slicing moves have the `Slicing` flag, wind and punching flags are set, Gen 9 recovery moves have 5 PP, 11 powers and 2 accuracies changed | older values | **Same on both.** `~Prismfall Base Fixes/007_BaseDataSync.rb` writes option A's value into the loaded data |
+| Stats and abilities | Gallade has Sharpness, Shiftry Wind Rider; Mega Scizor and Mega Metagross have their real stats; Zacian, Zamazenta, Cresselia as in Gen 9 (16 species and forms) | Gallade has no Sharpness; Mega Scizor's Speed, Sp. Atk and Sp. Def are in the wrong order | **Same on both** (the same file) |
+| Learnsets | Gen 9 (Scald, Toxic and others removed from many species) | through Gen 8 | **Differ.** Our trainers are legal on option A. On option B a TM can teach more |
+| Megas | the 47 of Gen 6/7 plus the Legends Z-A Megas (45 more stones) | the 47 | Prismfall hands out the 47; the others are in nobody's hands |
+| Shadow Pokémon data, item prices | present, higher prices | absent, older prices | Differ; Prismfall uses neither |
+
+`007_BaseDataSync.rb` is generated: `python3 -I tools/gen_base_sync.py` rewrites it from the two bases' PBS,
+`--check` says whether it is current, and `tools/harness/run_base_sync.rb` checks the loaded data on either base
+(option A: the table changes nothing; option B: 147 move fields and 16 species fields).
+
+One learnset rule is Prismfall's own, on both bases: **TM49 Scald** is a pickup in Ebb Hollow (Chapter 5) and three fields are built
+around the move, but option A's Gen 9 learnsets took it from most of the species that learned it through Gen 8.
+Those 91 species and forms (Pelipper, Toxapex, Politoed, Gastrodon, Golduck, the Water starters and so on) get it back
+as a TM move (`LEGACY_TUTOR_MOVES` in the same file; `tools/validate_trainers.py` reads it).
 
 ## 3. Drop in Prismfall
 

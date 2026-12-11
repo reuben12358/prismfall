@@ -65,9 +65,23 @@ def moves():
     return data
 
 
+def source_patches():
+    """The line replacements ~Prismfall Base Fixes makes in base-project plugin files as they are evaluated
+    (PRISMFALL_SOURCE_PATCHES): [(file name ending, line regex, replacement)]. The audit reads the base the way
+    the game runs it."""
+    out = []
+    for f in sorted(glob.glob(os.path.join(ROOT, 'plugins', '~Prismfall Base Fixes', '*.rb'))):
+        src = open(f, encoding='utf-8', errors='replace').read()
+        for m in re.finditer(r':file\s*=>\s*"([^"]+)"\s*,\s*:line\s*=>\s*/(.+?)/\s*,\s*:with\s*=>\s*"([^"]*)"', src, re.S):
+            out.append((m.group(1), m.group(2), m.group(3)))
+    return out
+
+
 def animations():
-    """Defined animation IDs, aliases {id: source}, and where each is defined."""
+    """Defined animation IDs, aliases {id: source}, and where each is defined. Files are read in load order and a
+    later definition of the same ID replaces an earlier one, as in the engine."""
     defined, alias = {}, {}
+    patches = source_patches()
     dirs = [os.path.join(GAME, 'Plugins', 'Elite Battle DX'), os.path.join(ROOT, 'plugins')]
     files = []
     for d in dirs:
@@ -75,6 +89,9 @@ def animations():
             files += [os.path.join(base, n) for n in names if n.endswith('.rb')]
     for f in sorted(files):
         src = open(f, encoding='utf-8', errors='replace').read()
+        for name, line, repl in patches:
+            if f.endswith(name):
+                src = re.sub(line, lambda _m: repl, src, count=1, flags=re.M)
         for m in re.finditer(r'EliteBattle\.defineMoveAnimation\(:([A-Z0-9_]+)(\s*,\s*:([A-Z0-9_]+))?', src):
             if m.group(3):                       # species-specific: not the move's general animation
                 continue
