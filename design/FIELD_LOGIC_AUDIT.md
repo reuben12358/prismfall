@@ -596,7 +596,7 @@ conduct and cools. So the field has two stages:
 | -> Frozen Lake: 3 big Ice moves | keep | the flood freezes; Isenmar's Lapras |
 | -> Desert Superbloom: the tide runs out | keep | |
 
-### Eclipse Finalis (fourth version, 2026-12-10 night: the black sun)
+### Eclipse Finalis (fourth version, 2026-12-10 night: the black sun; 2026-12-11: the toll drains, nature and history)
 Built from Reuben's blueprint ("permanent sunlight, permanent darkness, Dark / Ghost / Fire up, light moves drop
 accuracy if they land, abilities, moves and items buffed and nerfed, each non-Mega loses a stage of its strongest
 stat"), with the rule types every other field uses. A total eclipse that never ends: the sun's heat is real, its
@@ -607,13 +607,21 @@ only what the black sun adds.
 |---|---|---|
 | Harsh sunlight from the start, for good; every other weather burned away; Desolate Land's harsher sun gives way back to it | keep | the sun is up: its heat is the corona |
 | Fire x1.5, Water x0.5, Solar Beam needs no charge, Thunder and Hurricane 50% (all from the sun itself) | keep | the engine's own sun |
-| Every non-Mega loses one stage of its highest of Atk / Def / SpA / SpD on entry | keep | the eclipse bears down on whatever stands under it; the strongest part of it gives first |
-| Mega Evolving gives the stage back; a Mega that enters pays nothing; Primal Reversion too | keep | the light of Mega Evolution pierces the eclipse |
+| At the end of every turn, every non-Mega loses one stage of its highest of Atk / Def / SpA / SpD (before stat changes, so the same stat keeps paying); nothing on entry | keep (2026-12-11, was once on entry) | Reuben: "not immediately after the pokemon is sent out but after 1 turn, kinda like how swamp field lowers speed every turn". Reborn's Swamp drains Speed at the end of every turn the same way (Battle.rb, end of turn); switching out resets it, as it resets any stat change |
+| Mega Evolving gives back everything the toll took; a Mega pays nothing, turn after turn; Primal Reversion too | keep | the light of Mega Evolution pierces the eclipse |
+| A sound move gives back one stage the toll took from its user | added 2026-12-11 | people banged pots, pans and drums to scare off whatever was eating the sun (China's dragon, the Norse wolves, the Choctaw black squirrel; Griffith Observatory still marches with pots and pans) |
 | Clear Body, Hyper Cutter, Big Pecks, Mist, a Substitute stop the toll; Contrary turns it; Defiant and Competitive answer it | keep | it is a stat drop like any other (no one causes it, as with Sticky Web) |
 | Illuminate and Black Glasses are spared the toll | keep | a light of its own; eclipse glasses |
 | Dark x1.3, Ghost x1.3 | keep | creatures of the dark |
 | Fire moves burn twice as often | keep | Fire already has x1.5 from the sun; the black flame clings instead of hitting harder |
 | A light move that lands lowers the target's accuracy by one (Flash by two) | keep | a light in full dark blinds; Keen Eye, Mind's Eye, Black Glasses and a corona keep the eyes clear |
+| Light moves never miss | added 2026-12-11 | the 1919 eclipse (Eddington, Sobral and Principe): starlight passing the sun is bent by its gravity, the first proof of general relativity |
+| Tail Glow blinds every foe (accuracy -1 each), and still raises Sp. Atk by three | added 2026-12-11 | fireflies began flashing at totality in 2017 |
+| Biting moves x1.2 (Crunch, Bite, the Fangs, Hyper Fang, Jaw Lock...) | added 2026-12-11 | the beast that eats the sun: a dragon or heavenly dog in China, wolves in Norse myth, a frog in Vietnam, a jaguar or puma in the Americas |
+| Roost heals two thirds | added 2026-12-11 | birds go to roost at totality (chickens to their coops, vultures settling in and flying off when the light returns) |
+| Sticky Web fails; webs already laid fall when the field appears | added 2026-12-11 | orb-weaver spiders took their webs down at totality (Mexico, 1991) as they do every dusk, and spun them again after; artificially lit webs stayed up |
+| Tailwind blows two turns, not four | added 2026-12-11 | the "eclipse wind": wind speed drops in the moon's shadow (about 1.6 mph in UK and US measurements) |
+| A Pokemon can be frozen even in this sun | added 2026-12-11 | the air cools 5-15 °F under the shadow, heat or no heat (dewpoint rises too) |
 | Black Hole Eclipse, Moongeist Beam, Sunsteel Strike x1.5 | keep | the eclipse's own moves (Kestrel's Phase 2 Absol carries Darkinium Z) |
 | Phantom Force and Shadow Force strike in one turn | keep | the dark already hides the user (Desolation) |
 | Will-O-Wisp never misses | keep | black fire finds its mark in the dark |
@@ -621,12 +629,14 @@ only what the black sun adds.
 | Morning Sun, Synthesis, Moonlight heal a quarter (half under an umbrella) | keep | no light on the ground, and the moon is the thing in front of the sun |
 | Growth +1 / +1, not the sun's +2 / +2 | keep | nothing grows in the dark |
 | Flash Fire lit on entry; Rattled +1 Speed on entry; Dark Aura x1.5 | keep | the corona's heat; afraid of the dark; the dark answers it |
-| Chlorophyll, Leaf Guard, Flower Gift negated | keep | flowers close in an eclipse |
+| Chlorophyll, Leaf Guard, Flower Gift negated | keep | flowers close in an eclipse (mimosa closed its leaves at totality in 2017, as at sundown) |
 | Cloud Nine, Air Lock negated | keep | nothing hides the eclipse |
 | Fairy Aura x1.1 | keep | a fairy's light carries little here |
 | Heat Rock: the holder's Fire moves x1.2 | keep | it stores the corona's heat |
 | Magical Seed: +1 Sp. Def and a corona (the toll given back, no toll while it stays in, never blinded) | keep | a corona of its own; the Gauntlet gives Kestrel's side the same |
 | Non-Dark / non-Ghost accuracy x0.9 | **not added** | New Moon's rule; the blinding light does the dark's work here |
+| The armies stop fighting (the Eclipse of Thales, 585 BC: the Medes and Lydians made peace when day turned to night) | **not a rule** | a story beat, not a battle rule: offered to Gemini (gemini_recommends 2026-12-11 notes) |
+| Helium (found in the 1868 eclipse spectrum), Baily's beads, the diamond ring, shadow bands | **not added** | the diamond ring was the third version's clock; the others have no battle meaning that is not already here |
 | Transitions out of the field | **not added** | the Gauntlet's arena does not change mid-fight |
 
 | Earlier versions, all replaced the same night | Verdict | Reason |

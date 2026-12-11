@@ -173,6 +173,9 @@ walk = lambda do |qid, list, path|
           cmd_errors << "#{path}: unknown Octave singer #{sid}" if !tr::Octave::SINGERS[sid]
           walk.call(qid, [entry], "#{path}>#{sid}")
         end
+      elsif e[:beauty_contest]
+        cmd_errors << "#{path}: unknown Beauty Contest #{e[:beauty_contest]}" if !Prismfall::BeautyContest.exists?(e[:beauty_contest])
+        walk.call(qid, e[:won], path + ">won"); walk.call(qid, e[:lost], path + ">lost")
       elsif e[:trainer] || e[:gauntlet]
         (e[:gauntlet] || [e[:trainer]]).each do |t|
           cmd_errors << "#{path}: no trainer #{t.inspect}" if !GameData::Trainer.exists?(t[0], t[1], t[2] || 0)

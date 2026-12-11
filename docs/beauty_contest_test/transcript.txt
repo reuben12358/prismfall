@@ -1,0 +1,136 @@
+
+=== 1. The rules ===
+
+=== 2. A whole game, scripted ===
+
+=== 3. The rivals (:ZE_EXCHANGE: Dalia deep k2, Vex k1, Moll near 50), 2000 seeded games per strategy ===
+  follows the last target                win  66.4%   Casual  91.9%
+  one step under the last target         win  61.9%   Casual  88.4%
+  two steps under (thinks like Dalia)    win  11.9%   Casual  44.9%
+  always 0 (the textbook answer)         win   0.0%   Casual   0.2%
+  a nice number near 50                  win   0.0%   Casual   0.0%
+
+=== 4. The quest, through the scene script ===
+-- ZE_BEAUTY_CONTEST / talk
+  The Assessor: Out there they price inventions. In here, we price each other.
+  The Assessor: One chair is free. Win, and the prize on the table is yours. Will you sit?
+  NEW QUEST: "The Beauty Contest" Outlast the regulars in the Beauty Contest, in the Exchange's back room.
+  The Assessor: Everyone chooses a number from 0 to 100. The average, times 0.8, is the target. Closest wins the round; everyone else loses a point. At -10, you're out.
+  The Assessor: Each time someone is knocked out, a new rule joins the game. Last one standing wins.
+  The Assessor: Tester 100, Dalia 29, Vex 43, Moll 48. The average is 55; times 0.8, the target is 44.
+  The Assessor: Closest: Vex. Scores: Tester -1, Dalia -1, Vex 0, Moll -1.
+  The Assessor: Tester 100, Dalia 30, Vex 41, Moll 51. The average is 55.5; times 0.8, the target is 44.4.
+  The Assessor: Closest: Vex. Scores: Tester -2, Dalia -2, Vex 0, Moll -2.
+  The Assessor: Tester 100, Dalia 28, Vex 30, Moll 42. The average is 50; times 0.8, the target is 40.
+  The Assessor: Closest: Moll. Scores: Tester -3, Dalia -3, Vex -1, Moll -2.
+  The Assessor: Tester 100, Dalia 26, Vex 34, Moll 61. The average is 55.25; times 0.8, the target is 44.2.
+  The Assessor: Closest: Vex. Scores: Tester -4, Dalia -4, Vex -1, Moll -3.
+  The Assessor: Tester 100, Dalia 28, Vex 30, Moll 42. The average is 50; times 0.8, the target is 40.
+  The Assessor: Closest: Moll. Scores: Tester -5, Dalia -5, Vex -2, Moll -3.
+  The Assessor: Tester 100, Dalia 28, Vex 29, Moll 48. The average is 51.25; times 0.8, the target is 41.
+  The Assessor: Closest: Moll. Scores: Tester -6, Dalia -6, Vex -3, Moll -3.
+  The Assessor: Tester 100, Dalia 29, Vex 27, Moll 54. The average is 52.5; times 0.8, the target is 42.
+  The Assessor: Closest: Moll. Scores: Tester -7, Dalia -7, Vex -4, Moll -3.
+  The Assessor: Tester 100, Dalia 30, Vex 30, Moll 52. The average is 53; times 0.8, the target is 42.4.
+  The Assessor: Closest: Moll. Scores: Tester -8, Dalia -8, Vex -5, Moll -3.
+  The Assessor: Tester 100, Dalia 30, Vex 30, Moll 51. The average is 52.75; times 0.8, the target is 42.2.
+  The Assessor: Closest: Moll. Scores: Tester -9, Dalia -9, Vex -6, Moll -3.
+  The Assessor: Tester 100, Dalia 29, Vex 36, Moll 49. The average is 53.5; times 0.8, the target is 42.8.
+  The Assessor: Closest: Moll. Scores: Tester -10, Dalia -10, Vex -7, Moll -3.
+  The Assessor: Tester has reached -10. Tester is out.
+  The Assessor: Dalia has reached -10. Dalia is out.
+  The Assessor: A new rule. If two or more players choose the same number, that number is invalid. They all lose a point, even if it was the closest.
+  The Assessor: A new rule. If the winner hits the target exactly, every loser loses two points instead of one.
+  The Assessor: A new rule. With two of you left: if one of you chooses 0, whoever chooses 100 wins the round.
+  The Assessor: That's the game. Come back when you've watched the room a little longer.
+  (the losing game above, picks 100 every round)
+-- ZE_BEAUTY_CONTEST / talk
+  The Assessor: Out there they price inventions. In here, we price each other.
+  The Assessor: One chair is free. Win, and the prize on the table is yours. Will you sit?
+  The Assessor: Everyone chooses a number from 0 to 100. The average, times 0.8, is the target. Closest wins the round; everyone else loses a point. At -10, you're out.
+  The Assessor: Each time someone is knocked out, a new rule joins the game. Last one standing wins.
+  The Assessor: Tester 35, Dalia 32, Vex 37, Moll 47. The average is 37.75; times 0.8, the target is 30.2.
+  The Assessor: Closest: Dalia. Scores: Tester -1, Dalia 0, Vex -1, Moll -1.
+  The Assessor: Tester 30, Dalia 21, Vex 18, Moll 36. The average is 26.25; times 0.8, the target is 21.
+  The Assessor: Closest: Dalia. Scores: Tester -2, Dalia 0, Vex -2, Moll -2.
+  The Assessor: Tester 21, Dalia 14, Vex 21, Moll 37. The average is 23.25; times 0.8, the target is 18.6.
+  The Assessor: Closest: Tester and Vex. Scores: Tester -2, Dalia -1, Vex -2, Moll -3.
+  The Assessor: Tester 19, Dalia 12, Vex 20, Moll 40. The average is 22.75; times 0.8, the target is 18.2.
+  The Assessor: Closest: Tester. Scores: Tester -2, Dalia -2, Vex -3, Moll -4.
+  The Assessor: Tester 18, Dalia 10, Vex 10, Moll 40. The average is 19.5; times 0.8, the target is 15.6.
+  The Assessor: Closest: Tester. Scores: Tester -2, Dalia -3, Vex -4, Moll -5.
+  The Assessor: Tester 16, Dalia 13, Vex 16, Moll 38. The average is 20.75; times 0.8, the target is 16.6.
+  The Assessor: Closest: Tester and Vex. Scores: Tester -2, Dalia -4, Vex -4, Moll -6.
+  The Assessor: Tester 17, Dalia 13, Vex 11, Moll 48. The average is 22.25; times 0.8, the target is 17.8.
+  The Assessor: Closest: Tester. Scores: Tester -2, Dalia -5, Vex -5, Moll -7.
+  The Assessor: Tester 18, Dalia 14, Vex 18, Moll 44. The average is 23.5; times 0.8, the target is 18.8.
+  The Assessor: Closest: Tester and Vex. Scores: Tester -2, Dalia -6, Vex -5, Moll -8.
+  The Assessor: Tester 19, Dalia 10, Vex 14, Moll 32. The average is 18.75; times 0.8, the target is 15.
+  The Assessor: Closest: Vex. Scores: Tester -3, Dalia -7, Vex -5, Moll -9.
+  The Assessor: Tester 15, Dalia 8, Vex 16, Moll 33. The average is 18; times 0.8, the target is 14.4.
+  The Assessor: Closest: Tester. Scores: Tester -3, Dalia -8, Vex -6, Moll -10.
+  The Assessor: Moll has reached -10. Moll is out.
+  The Assessor: A new rule. If two or more players choose the same number, that number is invalid. They all lose a point, even if it was the closest.
+  The Assessor: Tester 14, Dalia 10, Vex 13. The average is 12.33; times 0.8, the target is 9.87.
+  The Assessor: Closest: Dalia. Scores: Tester -4, Dalia -8, Vex -7.
+  The Assessor: Tester 10, Dalia 4, Vex 6. The average is 6.67; times 0.8, the target is 5.33.
+  The Assessor: Closest: Vex. Scores: Tester -5, Dalia -9, Vex -7.
+  The Assessor: Tester 5, Dalia 5, Vex 10. The average is 6.67; times 0.8, the target is 5.33.
+  The Assessor: Tester and Dalia chose the same number: invalid. Closest: Vex. Scores: Tester -6, Dalia -10, Vex -7.
+  The Assessor: Dalia has reached -10. Dalia is out.
+  The Assessor: A new rule. If the winner hits the target exactly, every loser loses two points instead of one.
+  The Assessor: A new rule. With two of you left: if one of you chooses 0, whoever chooses 100 wins the round.
+  The Assessor: Tester 1, Vex 100. The average is 50.5; times 0.8, the target is 40.4.
+  The Assessor: Closest: Tester. Scores: Tester -6, Vex -8.
+  The Assessor: Tester 1, Vex 0. The average is 0.5; times 0.8, the target is 0.4.
+  The Assessor: Closest: Vex. Scores: Tester -7, Vex -8.
+  The Assessor: Tester 1, Vex 1. The average is 1; times 0.8, the target is 0.8.
+  The Assessor: Tester and Vex chose the same number: invalid. Nobody wins this round. Scores: Tester -8, Vex -9.
+  The Assessor: Tester 1, Vex 1. The average is 1; times 0.8, the target is 0.8.
+  The Assessor: Tester and Vex chose the same number: invalid. Nobody wins this round. Scores: Tester -9, Vex -10.
+  The Assessor: Vex has reached -10. Vex is out.
+  The Assessor: Well. The room priced you wrong. The prize is yours.
+  The board clacks: PRIZE AWARDED. Somewhere a small bell rings.
+  QUEST COMPLETE: "The Beauty Contest"
+  Tester obtained Feebas!
+  Your standing in The Prize Exchange rose to Licensee!
+-- ZE_BEAUTY_CONTEST / talk
+  The Assessor: Back for another game? The pot is $5000. The regulars are already seated.
+  The Assessor: Everyone chooses a number from 0 to 100. The average, times 0.8, is the target. Closest wins the round; everyone else loses a point. At -10, you're out.
+  The Assessor: Each time someone is knocked out, a new rule joins the game. Last one standing wins.
+  The Assessor: Tester 35, Dalia 32, Vex 37, Moll 45. The average is 37.25; times 0.8, the target is 29.8.
+  The Assessor: Closest: Dalia. Scores: Tester -1, Dalia 0, Vex -1, Moll -1.
+  The Assessor: Tester 30, Dalia 18, Vex 21, Moll 60. The average is 32.25; times 0.8, the target is 25.8.
+  The Assessor: Closest: Tester. Scores: Tester -1, Dalia -1, Vex -2, Moll -2.
+  The Assessor: Tester 26, Dalia 18, Vex 19, Moll 33. The average is 24; times 0.8, the target is 19.2.
+  The Assessor: Closest: Vex. Scores: Tester -2, Dalia -2, Vex -2, Moll -3.
+  The Assessor: Tester 19, Dalia 13, Vex 17, Moll 55. The average is 26; times 0.8, the target is 20.8.
+  The Assessor: Closest: Tester. Scores: Tester -2, Dalia -3, Vex -3, Moll -4.
+  The Assessor: Tester 21, Dalia 15, Vex 18, Moll 57. The average is 27.75; times 0.8, the target is 22.2.
+  The Assessor: Closest: Tester. Scores: Tester -2, Dalia -4, Vex -4, Moll -5.
+  The Assessor: Tester 22, Dalia 14, Vex 20, Moll 36. The average is 23; times 0.8, the target is 18.4.
+  The Assessor: Closest: Vex. Scores: Tester -3, Dalia -5, Vex -4, Moll -6.
+  The Assessor: Tester 18, Dalia 10, Vex 17, Moll 45. The average is 22.5; times 0.8, the target is 18.
+  The Assessor: Closest: Tester. Scores: Tester -3, Dalia -6, Vex -5, Moll -7.
+  The Assessor: Tester 18, Dalia 11, Vex 13, Moll 55. The average is 24.25; times 0.8, the target is 19.4.
+  The Assessor: Closest: Tester. Scores: Tester -3, Dalia -7, Vex -6, Moll -8.
+  The Assessor: Tester 19, Dalia 12, Vex 11, Moll 50. The average is 23; times 0.8, the target is 18.4.
+  The Assessor: Closest: Tester. Scores: Tester -3, Dalia -8, Vex -7, Moll -9.
+  The Assessor: Tester 18, Dalia 12, Vex 13, Moll 43. The average is 21.5; times 0.8, the target is 17.2.
+  The Assessor: Closest: Tester. Scores: Tester -3, Dalia -9, Vex -8, Moll -10.
+  The Assessor: Moll has reached -10. Moll is out.
+  The Assessor: A new rule. If two or more players choose the same number, that number is invalid. They all lose a point, even if it was the closest.
+  The Assessor: Tester 17, Dalia 9, Vex 8. The average is 11.33; times 0.8, the target is 9.07.
+  The Assessor: Closest: Dalia. Scores: Tester -4, Dalia -9, Vex -9.
+  The Assessor: Tester 9, Dalia 7, Vex 5. The average is 7; times 0.8, the target is 5.6.
+  The Assessor: Closest: Vex. Scores: Tester -5, Dalia -10, Vex -9.
+  The Assessor: Dalia has reached -10. Dalia is out.
+  The Assessor: A new rule. If the winner hits the target exactly, every loser loses two points instead of one.
+  The Assessor: A new rule. With two of you left: if one of you chooses 0, whoever chooses 100 wins the round.
+  The Assessor: Tester 1, Vex 0. The average is 0.5; times 0.8, the target is 0.4.
+  The Assessor: Closest: Vex. Scores: Tester -6, Vex -9.
+  The Assessor: Tester 1, Vex 100. The average is 50.5; times 0.8, the target is 40.4.
+  The Assessor: Closest: Tester. Scores: Tester -6, Vex -10.
+  The Assessor: Vex has reached -10. Vex is out.
+  The Assessor: Last one standing again. The room keeps pricing you wrong.
+  \PN received $5,000!

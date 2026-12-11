@@ -20,6 +20,27 @@ gave a blueprint: a permanent black sun. §1 now describes that, and the present
 
 ## 1. Eclipse Finalis
 
+> **2026-12-11, two changes from Reuben** (the table below is updated; the rest of this section is still true):
+> 1. **The toll drains every turn, Swamp-style**, instead of once on entry: "not immediately after the pokemon is
+>    sent out but after 1 turn, kinda like how swamp field lowers speed every turn". At the end of every turn each
+>    non-Mega loses a stage of its highest of Atk / Def / SpA / SpD; Mega Evolving and a corona give back all of it.
+> 2. **More from real eclipses** ("are there any other findings from eclipses historically that applies to nature"):
+>    spiders take their webs down at totality (Sticky Web fails, laid webs fall), birds go to roost (Roost heals two
+>    thirds), the eclipse wind dies down (Tailwind two turns), the air cools (freezing works despite the sun),
+>    fireflies flash (Tail Glow blinds both foes), the 1919 eclipse showed the sun bending light (light moves never
+>    miss), the beast that eats the sun (biting moves x1.2), and the pots and drums people banged to scare it off
+>    (a sound move wins back one stage of the toll). Sources and verdicts: `design/FIELD_LOGIC_AUDIT.md`.
+>
+> **For you, new:** (a) the toll now fires at the end of every turn for everyone on the field, so the darkening
+> pulse in point 1 below should be short (it can play up to four times a turn in doubles); (b) Tail Glow: a firefly
+> flash across the foes' side; (c) Sticky Web falling when the field appears ("In the dark, the spiders took down
+> the sticky web around ..."); (d) a story beat if you want it: **the Eclipse of Thales** (585 BC). Herodotus says
+> the Medes and Lydians were mid-battle when day turned to night; both armies stopped and made peace. A truce under
+> the black sun is yours to place (Kestrel's gauntlet, or anywhere the eclipse is named). (e) A Kestrel line that
+> teaches the drain ("The longer you stand under it, the less of you is left.").
+> Kestrel re-measured with the drain (playbook §12): Phase 2 is back near no field for two of three teams (his
+> Megas knocked out 1.40 / 1.53 / 0.47 of 6; it was 0.93 / 0.97 / 0.30 with the toll on entry); Phase 3 easier.
+
 **Replaced again at night, from Reuben's own blueprint.** After the third version (the Eclipsed status, the clock,
 the fade) he wrote: "honestly, no i think its the field itself", and laid it out: permanent sunlight, permanent
 darkness (Desolation's Darkness field), Dark / Ghost / Fire up, light moves drop accuracy when they land, abilities,
@@ -31,11 +52,12 @@ still yours. (Your backdrop already has a black sun in it; it could not fit bett
 | | |
 |---|---|
 | **The black sun** | harsh sunlight from the moment the field appears, for good (it never counts down); no other weather can form; Desolate Land's harsher sun gives way back to it. Fire x1.5, Water x0.5, Solar Beam needs no charge, Thunder / Hurricane 50% (the engine's own sun) |
-| **The toll** | every non-Mega loses one stage of its highest of Atk / Def / SpA / SpD each time it enters. Mega Evolving (or Primal Reversion) gives it back. Clear Body & co. and Mist stop it, Contrary flips it, Defiant / Competitive answer it; Illuminate and Black Glasses are spared |
+| **The toll** | (since 2026-12-11) at the end of every turn every non-Mega loses one stage of its highest of Atk / Def / SpA / SpD, turn after turn. Mega Evolving (or Primal Reversion) gives all of it back; a sound move one stage. Clear Body & co. and Mist stop it, Contrary flips it, Defiant / Competitive answer it; Illuminate and Black Glasses are spared |
 | Types | Dark x1.3, Ghost x1.3; Fire burns twice as often |
 | **Light blinds** | a light move that lands lowers the target's accuracy a stage (Flash, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Power Gem, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash, Techno Blast, Doom Desire; Flash -2 in all). Keen Eye, Mind's Eye, Black Glasses, a corona: eyes clear |
-| Moves up | Black Hole Eclipse, Moongeist Beam, Sunsteel Strike x1.5; Phantom Force and Shadow Force in one turn; Will-O-Wisp never misses |
-| Moves down | Solar Beam, Solar Blade x0.5; Morning Sun, Synthesis, Moonlight heal a quarter; Growth +1; every weather move fails |
+| Moves up | Black Hole Eclipse, Moongeist Beam, Sunsteel Strike x1.5; biting moves x1.2; light moves never miss; Phantom Force and Shadow Force in one turn; Will-O-Wisp never misses; Roost two thirds; Tail Glow blinds both foes |
+| Moves down | Solar Beam, Solar Blade x0.5; Morning Sun, Synthesis, Moonlight heal a quarter; Growth +1; every weather move fails; Sticky Web fails; Tailwind two turns |
+| The cold | freezing works despite the sun |
 | Abilities up | Flash Fire lit on entry; Rattled +1 Speed on entry; Dark Aura x1.5 |
 | Abilities down | Chlorophyll, Leaf Guard, Flower Gift, Cloud Nine, Air Lock negated; Fairy Aura x1.1 |
 | Items | Heat Rock: holder's Fire moves x1.2. Black Glasses: spared the toll, never blinded. Magical Seed: +1 Sp. Def and a corona |

@@ -515,11 +515,11 @@ module Prismfall
       return party
     end
 
-    # Eclipse Finalis takes one stage of every non-Mega's strongest stat as it
-    # enters, and its light moves blind (148_Field_EclipseFinalis.rb). The eclipse
-    # is the Gauntlet's own, so what the Gauntlet touches is wrapped in a corona,
-    # the same one a Magical Seed gives its holder: the stage comes back, is not
-    # taken again while it stays in, and its eyes stay clear. (The name is from
+    # Eclipse Finalis takes one stage of every non-Mega's strongest stat at the
+    # end of every turn, and its light moves blind (148_Field_EclipseFinalis.rb).
+    # The eclipse is the Gauntlet's own, so what the Gauntlet touches is wrapped in
+    # a corona, the same one a Magical Seed gives its holder: what was taken comes
+    # back, nothing more is taken while it stays in, and its eyes stay clear. (The name is from
     # the field's second version, which had a flare; the call sites are unchanged.)
     def self.ward_from_flare!(battle, battlers)
       return if !defined?(FieldEffects::Eclipse) || !FieldEffects::Eclipse.on?(battle)
@@ -651,7 +651,7 @@ module Prismfall
         battle.pbCommonAnimation("StatUp", battler)
         battle.pbDisplay(_INTL("Eclipse Resonance surged through Morwen's Attack, Defense, Sp. Def, and Speed!"))
       end
-      ward_from_flare!(battle, battler)   # her Mega: the eclipse's corona gives back the stage it took
+      ward_from_flare!(battle, battler)   # her Mega: the eclipse's corona gives back what it took
     end
 
     # Special Action triggered on Phase 2 Singles entry: LIVE Mega Evolution + Stat Boost!

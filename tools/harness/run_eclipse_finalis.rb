@@ -5,15 +5,18 @@
 # real Essentials v21.1 battle engine, both sides scripted move by move:
 #   1. The black sun: harsh sunlight that never ends; other weather burned away; Sunny Day fails; Desolate Land's
 #      sun gives way back to it; Cloud Nine and Air Lock cannot hide it; Fire x1.5, Water x0.5; Utility Umbrella.
-#   2. The eclipse's toll: every non-Mega loses a stage of its highest of Atk / Def / SpA / SpD on entry; Megas are
-#      spared and Mega Evolving gives it back; Clear Body, Contrary, Defiant; Illuminate and Black Glasses are spared.
+#   2. The eclipse's toll: at the end of every turn (never on entry) every non-Mega loses a stage of its highest of
+#      Atk / Def / SpA / SpD; Megas are spared and Mega Evolving gives it all back; Clear Body, Contrary, Defiant;
+#      Illuminate and Black Glasses are spared; a sound move scares one stage back.
 #   3. Creatures of the dark: Dark x1.3, Ghost x1.3, Fire burns twice as often, Heat Rock, Dark Aura, Fairy Aura.
 #   4. Light in the dark: a light move that lands blinds its target (-1 accuracy; Flash -2); what keeps eyes clear.
 #   5. Moves: Black Hole Eclipse, Moongeist Beam, Sunsteel Strike x1.5; Phantom Force in one turn; Will-O-Wisp never
 #      misses; Solar Beam x0.5; Morning Sun, Synthesis, Moonlight a quarter; Growth +1.
 #   6. Abilities: Flash Fire lit, Rattled, Chlorophyll / Leaf Guard / Flower Gift negated.
-#   7. The corona: Magical Seed and the Gauntlet's ward give the stage back and keep the eyes clear.
-#   8. The AI is told what the field does; AI-vs-AI battles on the field finish cleanly.
+#   7. The corona: Magical Seed and the Gauntlet's ward give back what the toll took, stop it, keep the eyes clear.
+#   8. Nature and history (2026-12-11): spiders take their webs down, birds roost, the eclipse wind dies, the cold,
+#      light bends around the sun, fireflies flash, the beast that eats the sun bites.
+#   9. The AI is told what the field does; AI-vs-AI battles on the field finish cleanly.
 #===============================================================================
 require "fileutils"
 load File.join(__dir__, "boot.rb")
@@ -241,53 +244,67 @@ check("Utility Umbrella shields its holder from the sun (its Flamethrower x1.0)"
 
 #-------------------------------------------------------------------------------
 section("2. The eclipse's toll")
+# The toll is taken at the end of every round (Reborn's Swamp drains Speed the same way), never on entry.
 toll = {}
 [[:MACHAMP, :NOGUARD, :ATTACK], [:ALAKAZAM, :SYNCHRONIZE, :SPECIAL_ATTACK], [:SHUCKLE, :STURDY, :DEFENSE],
  [:BLISSEY, :NATURALCURE, :SPECIAL_DEFENSE], [:MEW, :SYNCHRONIZE, :ATTACK]].each do |sp, ab, want|
-  got = nil
-  duel("Eclipse: the toll on #{sp}", striker(:MEW, [:SPLASH]), wall(sp, [:SPLASH], nil, ability: ab), [:SPLASH], [:SPLASH],
-       at_start: proc { |b| got = STG4.select { |st| b.battlers[1].stages[st] != 0 }.map { |st| [st, b.battlers[1].stages[st]] } })
-  toll[sp] = got
-  check("#{sp} loses one stage of its highest stat (#{want}#{sp == :MEW ? ', all four equal: the first in order' : ''})",
-        got == [[want, -1]], got.inspect)
+  entry = nil
+  rows, = duel("Eclipse: the toll on #{sp}", striker(:MEW, [:SPLASH]), wall(sp, [:SPLASH], nil, ability: ab), [:SPLASH] * 3, [:SPLASH] * 3,
+               at_start: proc { |b| entry = stages(b.battlers[1], STG4) }) { |b|
+    [STG4.select { |st| b.battlers[1].stages[st] != 0 }.map { |st| [st, b.battlers[1].stages[st]] }]
+  }
+  toll[sp] = [entry, rows.map { |r| r[2] }]
+  check("#{sp}: nothing on entry, then one stage of its highest stat (#{want}#{sp == :MEW ? ', all four equal: the first in order' : ''}) at the end of every turn",
+        entry == [0, 0, 0, 0] && rows.size == 3 && rows[0][2] == [[want, -1]] && rows[1][2] == [[want, -2]] && rows[2][2] == [[want, -3]],
+        toll[sp].inspect)
 end
 _, toll_log = duel("Eclipse: the toll is announced", striker(:MEW, [:SPLASH], nil, ability: :SYNCHRONIZE), wall(:MACHAMP, [:SPLASH], nil, ability: :NOGUARD),
-                   [:SPLASH], [:SPLASH])
-check("Said in the engine's words, with the field's line the first times", toll_log.text.include?("The black sun bore down on") &&
-      toll_log.text =~ /Machamp's Attack fell!/, "")
-mega = nil
-duel("Eclipse: a Mega enters", striker(:MEW, [:SPLASH]), wall(:WAILORD, [:SPLASH], nil, ability: :OBLIVIOUS),
-     [:SPLASH], [:SPLASH], at_start: proc { |b| mega = nil })
+                   [:SPLASH] * 3, [:SPLASH] * 3)
+check("Said in the engine's words every turn, with the field's line only the first two times",
+      toll_log.text.scan("The black sun bore down on").size == 2 && toll_log.text.scan(/Machamp's Attack fell!/).size == 3, "")
 mm = mk(:MAWILE, 50, [:SPLASH], :MAWILITE, ability: :HYPERCUTTER)
 mm.makeMega
 god(mm, :speed => 1)
-duel("Eclipse: an already-Mega Mawile enters", striker(:MEW, [:SPLASH]), mm, [:SPLASH], [:SPLASH],
-     at_start: proc { |b| mega = [b.battlers[1].mega?, STG4.map { |st| b.battlers[1].stages[st] }] })
-check("A Pokemon that enters as a Mega pays nothing", mega && mega[0] == true && mega[1] == [0, 0, 0, 0], mega.inspect)
+mega, = duel("Eclipse: an already-Mega Mawile", striker(:MEW, [:SPLASH]), mm, [:SPLASH] * 3, [:SPLASH] * 3) { |b|
+  [[b.battlers[1].mega?, stages(b.battlers[1], STG4)]]
+}
+check("A Mega pays nothing, turn after turn", mega.size == 3 && mega.all? { |r| r[2] == [true, [0, 0, 0, 0]] }, mega.map { |r| r[2] }.inspect)
 me = {}
-_, me_log = duel("Eclipse: Mega Evolving gives it back", god(mk(:LUCARIO, 80, [:SPLASH], :LUCARIONITE, ability: :STEADFAST)), wall,
-                 [:SPLASH], [:SPLASH],
-                 at_start: proc { |b|
-                   me[:before] = STG4.map { |st| b.battlers[0].stages[st] }
-                   b.pbMegaEvolve(0)
-                   me[:after] = STG4.map { |st| b.battlers[0].stages[st] }
-                   me[:mega] = b.battlers[0].mega?
-                 })
-check("Lucario pays on entry (Sp. Atk -1: 115 beats its 110 Attack), and Mega Evolving gives the stage back",
-      me[:before] == [0, 0, -1, 0] && me[:mega] && me[:after] == [0, 0, 0, 0] &&
-      me_log.text.include?("The light of Mega Evolution pierced the eclipse"), me.inspect)
+_, me_log = duel("Eclipse: Mega Evolving gives it all back", god(mk(:LUCARIO, 80, [:SPLASH], :LUCARIONITE, ability: :STEADFAST)), wall,
+                 [:SPLASH] * 3, [:SPLASH] * 3) { |b|
+  me[:rounds] = (me[:rounds] || 0) + 1
+  (me[:seen] ||= []) << stages(b.battlers[0], STG4)
+  if me[:rounds] == 2
+    b.pbMegaEvolve(0)
+    me[:after] = stages(b.battlers[0], STG4)
+    me[:mega]  = b.battlers[0].mega?
+  end
+  nil
+}
+check("Lucario pays two turns (Sp. Atk -2: 115 beats its 110 Attack); Mega Evolving gives both back; then it pays no more",
+      me[:seen] && me[:seen][0] == [0, 0, -1, 0] && me[:seen][1] == [0, 0, -2, 0] && me[:mega] && me[:after] == [0, 0, 0, 0] &&
+      me[:seen][2] == [0, 0, 0, 0] && me_log.text.include?("The light of Mega Evolution pierced the eclipse"), me.inspect)
 [[:WAILORD, :CLEARBODY, nil, "Clear Body stops it", [0, 0, 0, 0]],
- [:WAILORD, :CONTRARY, nil, "Contrary turns it into a raise (Attack +1)", [1, 0, 0, 0]],
- [:BISHARP, :DEFIANT, nil, "Defiant answers it (Attack -1, then +2)", [1, 0, 0, 0]],
+ [:WAILORD, :CONTRARY, nil, "Contrary turns it into a raise (Attack +2 over two turns)", [2, 0, 0, 0]],
+ [:BISHARP, :DEFIANT, nil, "Defiant answers it every turn (Attack -1 then +2, twice)", [2, 0, 0, 0]],
  [:WAILORD, :ILLUMINATE, nil, "Illuminate is spared (a light of its own)", [0, 0, 0, 0]],
  [:WAILORD, :OBLIVIOUS, :BLACKGLASSES, "Black Glasses are spared (eclipse glasses)", [0, 0, 0, 0]]].each do |sp, ab, item, what, want|
-  got = nil
-  _, lg = duel("Eclipse: the toll and #{ab}#{item ? " with #{item}" : ''}", striker(:MEW, [:SPLASH]), wall(sp, [:SPLASH], item, ability: ab),
-               [:SPLASH], [:SPLASH], at_start: proc { |b| got = STG4.map { |st| b.battlers[1].stages[st] } })
+  rows, lg = duel("Eclipse: the toll and #{ab}#{item ? " with #{item}" : ''}", striker(:MEW, [:SPLASH]), wall(sp, [:SPLASH], item, ability: ab),
+                  [:SPLASH] * 2, [:SPLASH] * 2) { |b| [stages(b.battlers[1], STG4)] }
+  got = rows.last && rows.last[2]
   extra = (ab == :ILLUMINATE) ? lg.text.include?("own light held the eclipse off") :
           (item ? lg.text.include?("let it look straight into the eclipse") : true)
-  check(what, got == want && extra, got.inspect)
+  check(what, rows.size == 2 && got == want && extra, rows.map { |r| r[2] }.inspect)
 end
+# The old remedy: a sound move scares one stage back.
+din = {}
+[[:quiet, [:SPLASH, :SPLASH, :SPLASH]], [:loud, [:SPLASH, :SPLASH, :HYPERVOICE]]].each do |k, moves|
+  rows, lg = duel("Eclipse: the pots and drums (#{k})", striker(:MEW, [:SPLASH]), wall(:MACHAMP, moves, nil, ability: :NOGUARD),
+                  [:SPLASH] * 3, moves) { |b| [b.battlers[1].stages[:ATTACK]] }
+  din[k] = [rows.map { |r| r[2] }, lg.text.include?("The din scared the black sun off")]
+end
+check("A sound move gives back one stage the toll took (Machamp: Attack -2 after three turns with Hyper Voice, -3 without)",
+      din[:quiet] == [[-1, -2, -3], false] && din[:loud] == [[-1, -2, -2], true], din.inspect)
 
 #-------------------------------------------------------------------------------
 section("3. Creatures of the dark")
@@ -405,26 +422,94 @@ check("...so a Leaf Guard Pokemon can be burned in the sun", lg == :BURN, lg.ins
 #-------------------------------------------------------------------------------
 section("7. The corona")
 sd = nil
-_, sd_log = duel("Eclipse: Magical Seed", striker(:MEW, [:DAZZLINGGLEAM]), wall(:WAILORD, [:SPLASH], :MAGICALSEED, ability: :OBLIVIOUS),
-                 [:DAZZLINGGLEAM], [:SPLASH],
-                 at_start: proc { |b| sd = [STG4.map { |st| b.battlers[1].stages[st] }, FieldEffects::Eclipse.warded?(b, b.battlers[1])] }) { |b|
-  sd << b.battlers[1].stages[:ACCURACY]
+sd_rows, = duel("Eclipse: Magical Seed", striker(:MEW, [:DAZZLINGGLEAM]), wall(:WAILORD, [:SPLASH], :MAGICALSEED, ability: :OBLIVIOUS),
+                [:DAZZLINGGLEAM, :SPLASH], [:SPLASH, :SPLASH],
+                at_start: proc { |b| sd = [stages(b.battlers[1], STG4), FieldEffects::Eclipse.warded?(b, b.battlers[1])] }) { |b|
+  [stages(b.battlers[1], STG4 + [:ACCURACY])]
+}
+check("Magical Seed: +1 Sp. Def and a corona on entry; in it, Wailord pays no toll turn after turn",
+      sd && sd[0] == [0, 0, 0, 1] && sd[1] == true && sd_rows.size == 2 && sd_rows.all? { |r| r[2][0, 4] == [0, 0, 0, 1] },
+      [sd, sd_rows.map { |r| r[2] }].inspect)
+check("...and keeps its eyes clear (Dazzling Gleam: accuracy 0)", sd_rows[0] && sd_rows[0][2][4] == 0, sd_rows.map { |r| r[2] }.inspect)
+wd = []
+_, wd_log = duel("Eclipse: the Gauntlet's corona", striker(:MEW, [:SPLASH]), wall(:MACHAMP, [:SPLASH], nil, ability: :NOGUARD),
+                 [:SPLASH] * 3, [:SPLASH] * 3) { |b|
+  wd << b.battlers[1].stages[:ATTACK]
+  if wd.size == 2
+    FieldEffects::Eclipse.ward(b, b.battlers[1])
+    wd << b.battlers[1].stages[:ATTACK]
+  end
   nil
 }
-check("Magical Seed: +1 Sp. Def, and its corona gives back the stage the eclipse took (Wailord's Attack: 0)",
-      sd && sd[0] == [0, 0, 0, 1] && sd[1] == true && sd_log.text.include?("gave back what the eclipse took"), sd.inspect)
-check("...and keeps its eyes clear (Dazzling Gleam: accuracy 0)", sd && sd[2] == 0, sd.inspect)
-wd = nil
-duel("Eclipse: the Gauntlet's corona", striker(:MEW, [:SPLASH]), wall(:MACHAMP, [:SPLASH], nil, ability: :NOGUARD), [:SPLASH], [:SPLASH],
-     at_start: proc { |b|
-       before = b.battlers[1].stages[:ATTACK]
-       FieldEffects::Eclipse.ward(b, b.battlers[1])
-       wd = [before, b.battlers[1].stages[:ATTACK], FieldEffects::Eclipse.warded?(b, b.battlers[1])]
-     })
-check("FieldEffects::Eclipse.ward (Kestrel's Gauntlet) gives the stage back the same way", wd == [-1, 0, true], wd.inspect)
+check("FieldEffects::Eclipse.ward (Kestrel's Gauntlet) gives back all the toll took (-2 -> 0) and stops it",
+      wd == [-1, -2, 0, 0] && wd_log.text.include?("gave back what the eclipse took"), wd.inspect)
 
 #-------------------------------------------------------------------------------
-section("8. The AI")
+section("8. Nature and history")
+web = nil
+_, web_log = duel("Eclipse: Sticky Web", striker(:MEW, [:STICKYWEB]), wall, [:STICKYWEB], [:SPLASH]) { |b|
+  web = b.sides[1].effects[PBEffects::StickyWeb]; nil
+}
+check("Sticky Web fails: the spiders take their webs down in the dark", web == false && web_log.text.include?("The web would not hold"), web.inspect)
+fell = nil
+_, fell_log = duel("Eclipse: webs already laid", striker(:MEW, [:SPLASH]), wall, [:SPLASH, :SPLASH], [:SPLASH, :SPLASH], field: :NONE,
+                   at_start: proc { |b| b.sides[0].effects[PBEffects::StickyWeb] = true }) { |b|
+  if fell.nil?
+    b.change_field(:ECLIPSE_FINALIS)
+    fell = b.sides[0].effects[PBEffects::StickyWeb]
+  end
+  nil
+}
+check("...and webs already laid fall when the field appears", fell == false &&
+      fell_log.text.include?("the spiders took down the sticky web around your team"), fell.inspect)
+roost = {}
+[[:on, :ECLIPSE_FINALIS], [:off, :NONE]].each do |k, f|
+  rows, lg = duel("Roost (#{k})", striker(:MEW, [:ROOST]), wall, [:ROOST], [:SPLASH], field: f,
+                  at_start: proc { |b| b.battlers[0].hp = 1 }) { |b| [b.battlers[0].hp - 1, b.battlers[0].totalhp] }
+  roost[k] = [rows[0] && rows[0][2], rows[0] && rows[0][3], lg.text.include?("settled in to roost")]
+end
+check("Roost heals two thirds (the birds go to roost at totality)",
+      roost[:on][0] == (roost[:on][1] * 2 / 3.0).round && roost[:off][0] == (roost[:off][1] / 2.0).round && roost[:on][2], roost.inspect)
+tw = {}
+[[:on, :ECLIPSE_FINALIS], [:off, :NONE]].each do |k, f|
+  rows, lg = duel("Tailwind (#{k})", striker(:MEW, [:TAILWIND]), wall, [:TAILWIND], [:SPLASH], field: f) { |b|
+    [b.sides[0].effects[PBEffects::Tailwind]]
+  }
+  tw[k] = [rows[0] && rows[0][2], lg.text.include?("eclipse wind is already dying down")]
+end
+check("Tailwind blows for two turns, not four (one turn left after the turn it is used; 3 elsewhere)",
+      tw[:on] == [1, true] && tw[:off] == [3, false], tw.inspect)
+fz = {}
+[[:on, :ECLIPSE_FINALIS], [:sunny, :NONE]].each do |k, f|
+  duel("Freezing (#{k})", striker(:MEW, [:SPLASH]), wall(:WAILORD, [:SPLASH], nil, ability: :OBLIVIOUS), [:SPLASH], [:SPLASH], field: f,
+       at_start: proc { |b|
+         (b.field.weather = :Sun; b.field.weatherDuration = 5) if f == :NONE
+         fz[k] = [b.pbWeather, b.battlers[1].pbCanFreeze?(b.battlers[0], false)]
+       })
+end
+check("The cold: a Pokemon can be frozen under the black sun (and not in ordinary sun)",
+      fz[:on] == [:Sun, true] && fz[:sunny] == [:Sun, false], fz.inspect)
+bent = {}
+[[:on, :ECLIPSE_FINALIS], [:off, :NONE]].each do |k, f|
+  rows, = duel("Flash Cannon into +6 evasion (#{k})", striker(:MEW, [:FLASHCANNON]), wall, [:FLASHCANNON], [:SPLASH], field: f,
+               at_start: proc { |b| b.battlers[1].stages[:EVASION] = 6 })
+  bent[k] = rows[0] && rows[0][1]
+end
+check("Light moves never miss: the sun bends light (Flash Cannon into +6 evasion hits; misses on no field)",
+      bent[:on].to_i > 0 && bent[:off] == 0, bent.inspect)
+bite, bite_log = field_ratio(:RATICATE, :HYPERFANG, :WAILORD)
+check("Biting moves x1.2, the beast that eats the sun (Hyper Fang: #{bite})", near(bite, 1.2) &&
+      bite_log.text.include?("bit down like the beast that eats the sun"), bite.to_s)
+tg = nil
+tg_log = double_round("Eclipse: Tail Glow", [striker(:VOLBEAT, [:TAILGLOW]), wall], [wall(:WAILORD, [:SPLASH], nil, ability: :OBLIVIOUS),
+                      wall(:WAILORD, [:SPLASH], nil, ability: :OBLIVIOUS)], :TAILGLOW, nil) { |b|
+  tg = [b.battlers[1].stages[:ACCURACY], b.battlers[3].stages[:ACCURACY], b.battlers[0].stages[:SPECIAL_ATTACK]]
+}
+check("Tail Glow flashes like a firefly and blinds every foe (accuracy -1, -1; Sp. Atk +3)",
+      tg == [-1, -1, 3] && tg_log.text.include?("flashed like a firefly"), tg.inspect)
+
+#-------------------------------------------------------------------------------
+section("9. The AI")
 ai_scores = {}
 ai_err = nil
 probe = proc { |b|

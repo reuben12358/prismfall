@@ -134,6 +134,14 @@ def render(list, depth, out)
           out << "#{pad}  - on #{k}:"
           render(e[k], depth + 2, out)
         end
+      elsif e[:beauty_contest]
+        out << "#{pad}- [the Beauty Contest (`#{e[:beauty_contest]}`): pick 0-100 each round, 0.8 of the average wins, out at -10; " \
+               "rules and rivals in 016_Trials_BeautyContest.rb]"
+        [:won, :lost].each do |k|
+          next if !e[k] || e[k].empty?
+          out << "#{pad}  - on #{k}:"
+          render(e[k], depth + 2, out)
+        end
       elsif e[:octave_verses]
         out << "#{pad}- [for each singer you helped, in that order:]"
         e[:octave_verses].each do |sid, entry|

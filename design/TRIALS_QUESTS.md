@@ -5,13 +5,13 @@
 > Map IDs are current `maps.json` IDs (names change; IDs don't). Chapters and order follow SPINE Revision 14.
 > **Status:** *wired* = scenes written and testable (map events in `design/TRIAL_EVENTS.yaml`); *designed* = `:stub`, off the boards until wired.
 
-**156 quests** (113 wired, 43 designed) across 9 Trials.
+**157 quests** (113 wired, 44 designed) across 9 Trials.
 
 | Trial | Quests | Wired |
 |---|---|---|
 | The Quiet Way (Elowen) | 38 | 35 |
 | The Tally (Isenmar) | 15 | 12 |
-| The Prize Exchange (Zenith) | 18 | 14 |
+| The Prize Exchange (Zenith) | 19 | 14 |
 | The Gutter Book (Nadir) | 14 | 7 |
 | The Trial by Flames (Ashkaar) | 15 | 11 |
 | The Rolls of Unearthing (Ossaria) | 15 | 7 |
@@ -97,6 +97,7 @@
 | **Product Recall** `ZE_ROTOM_RECALL` | 5 | `badges >= 3` | the Lumen Arcade floor manager · Lumen Arcade Dept. Store (183) | ★★ · 26 | Five display appliances have walked off the shop floor. They were not supposed to be able to walk. **Twist:** A hide-and-seek in the department store; each appliance (fan, mower, fridge, washer, oven) dashes between counters when you look away. Reward: a voucher the Sluiceworks Rotom can use to change form at the Arcade. | EXPCANDYM x2; +3 pts | Teaches Rotom forms before the Sluiceworks Rotom | designed |
 | **Tape & Lens** `CB_ROOK_TAMSIN_1` | 5 | `badges >= 4` | Warden Rook · Lumen City Plaza (180) | ★★ · 38 | Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roasts his camera persona. | MAGNET; +2 pts |  | wired |
 | **Static Fetch** `PD_DEX_YAMPER_SPARK` | 5 | `badges >= 4` | Dex · Lumen Lowlight Steps (180) | ★★ · 38 | Play fetch along Lowlight's alley steps with Dex and his energetic Yamper. | CELLBATTERY x2, ORANBERRY x5; +2 pts |  | wired |
+| **The Beauty Contest** `ZE_BEAUTY_CONTEST` | 5 | `badges >= 3` | the Assessor · the back room of the Prize Exchange floor (Lumen City, Council Ward) (194) | ★ · 26 | The Exchange's regulars play a number game in the back room: guess 0.8 of everyone's average. The Assessor keeps a prize for whoever outlasts them. **Twist:** The King of Diamonds' Beauty Contest (Alice in Borderland), the player against three Exchange regulars: everyone picks 0-100, 0.8 of the average is the target, closest wins, everyone else loses a point, out at -10; a new rule with each player knocked out (duplicates invalid; an exact hit doubles the loss; with two left, 100 beats 0). Losing costs nothing; the player can sit again at once. Dalia thinks two steps ahead and steps around crowded numbers; Vex one step; Moll picks a nice number near 50 and keeps the average up, which is the whole lesson: watch the room, not the maths (simulated: following the last target wins about 65%, the 'rational' 0 never). Casual: the player is out at -13. | Feebas Lv 24 (ADAPTABILITY); +3 pts | Zenith Trial points; repeat games pay $5000 (count :wins) | designed |
 | **Ten Years of Light** `ZE_LOWLIGHT_LAMPS` | 6 | `switch(114)` | a Lowlight lamp-tender · the Lowlight (Shattered) (608) | ★★ · 28 | After the Shatter, someone has been lighting small lamps at the feet of the glassed people. Nobody admits to it. **Twist:** It's Dex's Pichu, who escaped the Shatter and has been carrying spark-lamps to every glassed figure, starting with his. If you sit by the shrine it comes to you. No battle; it chooses you. It knows Volt Tackle. | Pichu "Spark" Lv 25 (LIGHTNINGROD); +3 pts | Dex shrine (S164); Homecoming foreshadowing | designed |
 | **Off the Air** `CB_ROOK_TAMSIN_2` | 6 | `badges >= 4` | Warden Rook · Darkened Lumen Rooftop (180) | ★★ · 42 | Sit with Rook and Tamsin as Rook powers down his billboards and hands Tamsin his backup Rotom relay. | WISEGLASSES; +2 pts |  | wired |
 | **Living Lighthouses** `SQ_GRID_AMPHAROS` | 6 | `badges >= 4` | Lowlight Warden · Lumen Tenements (180) | ★★ · 42 | Restore emergency warmth to Lowlight's darkened tenement blocks using voluntary Ampharos lighthouses. | LIGHTCLAY; +2 pts |  | wired |

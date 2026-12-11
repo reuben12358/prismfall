@@ -21,18 +21,30 @@
 # Moon already is in full, lends the dark: Dark and Ghost x1.3, the light moves
 # blind, the moves and abilities that need daylight do not get it).
 #
-#   on entry       every Pokemon that is not a Mega loses one stage of its
-#                  highest stat among Attack, Defense, Sp. Atk and Sp. Def.
-#                  Mega Evolving gives it back; so does a corona.
+#   the toll       at the end of every turn, every Pokemon that is not a Mega
+#                  loses one stage of its highest stat among Attack, Defense,
+#                  Sp. Atk and Sp. Def, the way Reborn's Swamp drains Speed
+#                  (Reuben, 2026-12-11: "not immediately after the pokemon is sent
+#                  out but after 1 turn, kinda like how swamp field lowers speed
+#                  every turn"). Mega Evolving gives back all it took; so does a
+#                  corona; a sound move scares one stage back (the pots and drums).
 #   the sun        Sun, set when the field appears and held: no other weather
 #                  can form, and Desolate Land's harsher sun gives way back to it.
 #   types          Dark x1.3, Ghost x1.3, Fire x1.5 (the sun) with its burn
 #                  chances doubled.
-#   light moves    blind what they hit: -1 accuracy (Flash -2 in all).
+#   light moves    never miss (the 1919 eclipse: the sun bends light) and blind
+#                  what they hit: -1 accuracy (Flash -2 in all; Tail Glow blinds
+#                  every foe, like fireflies flashing at totality).
 #   moves          buffed: Black Hole Eclipse, Moongeist Beam, Sunsteel Strike
-#                  x1.5; Phantom Force and Shadow Force strike in one turn;
-#                  Will-O-Wisp never misses. Nerfed: Solar Beam, Solar Blade x0.5;
-#                  Morning Sun, Synthesis, Moonlight heal a quarter; Growth +1.
+#                  x1.5; biting moves x1.2 (the beast that eats the sun);
+#                  Phantom Force and Shadow Force strike in one turn; Will-O-Wisp
+#                  never misses; Roost heals two thirds (birds go to roost).
+#                  Nerfed: Solar Beam, Solar Blade x0.5; Morning Sun, Synthesis,
+#                  Moonlight heal a quarter; Growth +1; Tailwind blows for two
+#                  turns (the eclipse wind dies down); Sticky Web fails (spiders
+#                  take their webs down).
+#   the cold       the air cools under the moon's shadow: a Pokemon can be
+#                  frozen even in this sun.
 #   abilities      buffed: Flash Fire is lit on entry; Rattled +1 Speed on
 #                  entry; Dark Aura x1.5; Illuminate is spared the eclipse.
 #                  Nerfed: Chlorophyll, Leaf Guard, Flower Gift, Cloud Nine and
@@ -40,11 +52,14 @@
 #   items          Black Glasses (eclipse glasses): spared the eclipse, never
 #                  blinded. Heat Rock: the holder's Fire moves x1.2. Magical
 #                  Seed: +1 Sp. Def and a corona.
-#   the corona     a Pokemon in one gets back the stage the eclipse took, is not
-#                  taken again while it stays in, and cannot be blinded. The
-#                  Magical Seed gives one; so does Kestrel's Gauntlet
+#   the corona     a Pokemon in one gets back what the eclipse took, loses no
+#                  more while it stays in, and cannot be blinded. The Magical
+#                  Seed gives one; so does Kestrel's Gauntlet
 #                  (117_Boss_KestrelK5Memory.rb, ward_from_flare!).
 #
+# The nature and history behind the 2026-12-11 additions (webs, roosting, the
+# eclipse wind, the cold, fireflies, the bent light, the pots and drums, the
+# sun-eating beast) are in design/FIELD_LOGIC_AUDIT.md.
 # The first three versions (flat boosts; a five-round clock; the Eclipsed
 # status) are in git history and in design/FIELD_LOGIC_AUDIT.md.
 # Family: Magical.
@@ -61,6 +76,10 @@ module FieldEffects
     LIGHT_HEALS  = [:MORNINGSUN, :SYNTHESIS, :MOONLIGHT].freeze
     # Moves that strike out of hiding: no turn spent vanishing in the dark.
     UNSEEN_MOVES = [:PHANTOMFORCE, :SHADOWFORCE].freeze
+    # The firefly's flash blinds every foe.
+    FIREFLY_MOVES = [:TAILGLOW].freeze
+    TAILWIND_TURNS = 2    # the eclipse wind dies down (4 elsewhere)
+    BITE_MULT      = 1.2  # the beast that eats the sun
     # The stats the eclipse takes from (the highest of them).
     SAP_STATS    = [:ATTACK, :DEFENSE, :SPECIAL_ATTACK, :SPECIAL_DEFENSE].freeze
     # Spared the eclipse: the abilities and items that see through it.
@@ -74,8 +93,8 @@ module FieldEffects
       return battle && battle.respond_to?(:field_effect) && battle.field_effect == ID
     end
 
-    # This battle's record (cleared with the field): which stat the eclipse took
-    # from each position, the coronas, and the lines already shown.
+    # This battle's record (cleared with the field): what the eclipse has taken
+    # from each position ({ :stat, :count }), the coronas, the lines shown.
     def self.state(battle)
       st = FieldEffects.state(battle)
       st[:eclipse] ||= { :sapped => {}, :warded => {}, :said => Hash.new(0) }
@@ -109,14 +128,13 @@ module FieldEffects
       return false
     end
 
-    # Takes one stage of the battler's strongest stat. Whatever stops a stat drop
-    # stops it (Clear Body, White Smoke, Full Metal Body, Hyper Cutter, Big Pecks,
-    # Mist, a Substitute), Contrary turns it around, and Defiant and Competitive
-    # answer it, as they answer Sticky Web.
+    # The toll, at the end of every turn: one stage of the battler's strongest
+    # stat, every turn it stays out. Whatever stops a stat drop stops it (Clear
+    # Body, White Smoke, Full Metal Body, Hyper Cutter, Big Pecks, Mist, a
+    # Substitute), Contrary turns it around, and Defiant and Competitive answer
+    # it, as they answer Sticky Web.
     def self.sap!(battle, battler)
       return false if !battler || battler.fainted? || !on?(battle)
-      s = state(battle)
-      return false if s[:sapped].key?(battler.index)
       if spared?(battle, battler)
         if battler.hasActiveItem?(SPARED_ITEMS) && !battler.mega?
           say(battle, :glasses, "{1}'s {2} let it look straight into the eclipse!", battler.pbThis, battler.itemName)
@@ -128,18 +146,32 @@ module FieldEffects
       stat = strongest_stat(battler)
       return false if !battler.pbCanLowerStatStage?(stat, nil, nil, false)
       say(battle, :sap, "The black sun bore down on {1}!", battler.pbThis(true))
-      return false if !battler.pbLowerStatStage(stat, 1, nil)
-      s[:sapped][battler.index] = stat
+      contrary = battler.hasActiveAbility?(:CONTRARY)
+      before = battler.stages[stat]
+      battler.pbLowerStatStage(stat, 1, nil)
+      return false if contrary || battler.stages[stat] >= before
+      rec = (state(battle)[:sapped][battler.index] ||= { :stat => stat, :count => 0 })
+      rec[:count] += before - battler.stages[stat]
       return true
     end
 
-    # Gives back the stage the eclipse took (Mega Evolution, a corona).
-    def self.restore!(battle, battler, message = nil)
+    def self.taken(battle, battler)
+      rec = state(battle)[:sapped][battler.index]
+      return (rec && rec[:count] > 0) ? rec : nil
+    end
+
+    # Gives back what the eclipse took: all of it (Mega Evolution, a corona) or
+    # `stages` of it (a sound move).
+    def self.restore!(battle, battler, message = nil, stages = nil)
       return false if !battler || battler.fainted? || !on?(battle)
-      stat = state(battle)[:sapped].delete(battler.index)
-      return false if !stat || !battler.pbCanRaiseStatStage?(stat, battler, nil, false)
+      rec = taken(battle, battler)
+      return false if !rec
+      n = stages ? [stages, rec[:count]].min : rec[:count]
+      return false if !battler.pbCanRaiseStatStage?(rec[:stat], battler, nil, false)
       battle.pbDisplay(FieldEffects.format(message, battler.pbThis)) if message
-      battler.pbRaiseStatStage(stat, 1, battler)
+      battler.pbRaiseStatStage(rec[:stat], n, battler)
+      rec[:count] -= n
+      state(battle)[:sapped].delete(battler.index) if rec[:count] <= 0
       return true
     end
 
@@ -149,7 +181,7 @@ module FieldEffects
     def self.ward(battle, battler)
       return if !battler || !on?(battle)
       state(battle)[:warded][battler.index] = true
-      restore!(battle, battler, "The corona around {1} gave back what the eclipse took!")
+      restore!(battle, battler, "The corona around {1} gave back what the eclipse took!") if taken(battle, battler)
     end
 
     def self.warded?(battle, battler)
@@ -186,18 +218,20 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
   :backdrop      => "field_eclipse_finalis",
   :family        => :magical,
   :intro_message => "The eclipse seals the sanctum — Eclipse Finalis closes around the battlefield!",
-  :description   => "A fractured obsidian crucible under a black sun. The eclipse never ends: the sun's heat is real, its light never reaches the ground. Fire and every creature of the dark thrive; light blinds whatever it touches; the moves and abilities that need daylight find none. The eclipse bears down on every Pokémon that enters, and only Mega Evolution, a corona, or eyes that can look into it escape the toll.",
+  :description   => "A fractured obsidian crucible under a black sun. The eclipse never ends: the sun's heat is real, its light never reaches the ground. Fire and every creature of the dark thrive; light blinds whatever it touches; the moves and abilities that need daylight find none; the air turns cold, the wind dies, the spiders pull down their webs. And every turn the eclipse bears down a little harder on every Pokémon that stands under it. Only Mega Evolution, a corona, eyes that can look into it, or the old remedy of making a racket hold it off.",
   :notes         => [
     "The black sun: harsh sunlight from the moment the field appears, for good. No other weather can form (Rain Dance, Sandstorm, Hail, Drizzle, Sand Stream, Snow Warning, Primordial Sea, Delta Stream all fail), and Desolate Land's harsher sun gives way back to it. Fire-type moves x1.5, Water-type moves x0.5, Solar Beam and Solar Blade need no charge, Thunder and Hurricane are 50% accurate, as in any sun. Utility Umbrella shields its holder from it.",
-    "The eclipse's toll: every Pokémon that is not a Mega loses one stage of its highest stat among Attack, Defense, Sp. Atk and Sp. Def when it enters. Mega Evolving gives the stage back. Clear Body, White Smoke, Full Metal Body, Hyper Cutter, Big Pecks, Mist and a Substitute stop it; Contrary turns it into a raise; Defiant and Competitive answer it.",
+    "The eclipse's toll: at the end of every turn, every Pokémon that is not a Mega loses one stage of its highest stat among Attack, Defense, Sp. Atk and Sp. Def — and again the next turn, for as long as it stays out (switching out resets it, as with any stat change). Mega Evolving gives back everything it took. Clear Body, White Smoke, Full Metal Body, Hyper Cutter, Big Pecks, Mist and a Substitute stop it; Contrary turns it into a raise; Defiant and Competitive answer it every turn.",
     "Spared the toll: Megas; Pokémon in a corona; Pokémon with Illuminate (a light of their own); Pokémon holding Black Glasses (eclipse glasses).",
-    "Creatures of the dark: Dark-type moves x1.3, Ghost-type moves x1.3. Fire-type moves burn twice as often (Flamethrower 20%, Fire Blast 20%, Lava Plume 60%...).",
-    "Light in the dark is blinding: a light move that lands lowers the target's accuracy by one stage — Flash, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Power Gem, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash, Techno Blast, Doom Desire (Flash by two in all). Keen Eye, Mind's Eye, Black Glasses and a corona keep the eyes clear.",
-    "Moves of the eclipse: Black Hole Eclipse, Moongeist Beam and Sunsteel Strike x1.5. Phantom Force and Shadow Force strike in a single turn. Will-O-Wisp never misses.",
+    "The old remedy: people banged pots and drums to scare off whatever was eating the sun. A Pokémon that uses a sound move (Hyper Voice, Bug Buzz, Snarl, Boomburst, Roar, Growl, Sing...) gets back one stage the toll took from it.",
+    "Creatures of the dark: Dark-type moves x1.3, Ghost-type moves x1.3. Fire-type moves burn twice as often (Flamethrower 20%, Fire Blast 20%, Lava Plume 60%...). The beast that eats the sun: biting moves (Crunch, Bite, the Fangs, Psychic Fangs, Jaw Lock...) x1.2.",
+    "Light in the dark: light moves never miss (the sun bends light around itself), and a light move that lands lowers the target's accuracy by one stage — Flash, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Power Gem, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash, Techno Blast, Doom Desire (Flash by two in all). Tail Glow flashes like a firefly at totality and blinds every foe. Keen Eye, Mind's Eye, Black Glasses and a corona keep the eyes clear.",
+    "Moves of the eclipse: Black Hole Eclipse, Moongeist Beam and Sunsteel Strike x1.5. Phantom Force and Shadow Force strike in a single turn. Will-O-Wisp never misses. Roost restores two thirds of the user's HP (the birds go to roost).",
     "Moves that need daylight find none: Solar Beam and Solar Blade x0.5 (no charge, little light). Morning Sun, Synthesis and Moonlight restore only a quarter of the user's HP. Growth raises Attack and Sp. Atk by one stage, not two. Sunny Day fails: the sun is already up.",
+    "The eclipse cools the air and stills the wind: a Pokémon can be frozen even in this sun, and Tailwind blows for only two turns. The spiders take their webs down: Sticky Web fails, and webs already laid fall when the field appears.",
     "Abilities: Flash Fire is lit by the corona when its bearer enters. Rattled raises Speed on entry. Dark Aura powers Dark moves x1.5. Chlorophyll, Leaf Guard and Flower Gift do nothing (the flowers close); Cloud Nine and Air Lock do nothing (nothing hides the eclipse). Fairy Aura powers Fairy moves only x1.1. Solar Power, Protosynthesis, Orichalcum Pulse and Harvest work as in any sun.",
     "Heat Rock: the holder's Fire-type moves x1.2 (it stores the corona's heat).",
-    "Magical Seed: +1 Sp. Def, and a corona: the holder gets back the stage the eclipse took, is not taken again while it stays in, and cannot be blinded."
+    "Magical Seed: +1 Sp. Def, and a corona: the holder gets back what the eclipse took, loses no more while it stays in, and cannot be blinded."
   ],
   :nature_power  => :SACREDSWORD,
   :camouflage    => :STEEL,
@@ -218,6 +252,8 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
   :damage_mods   => [
     { :types => [:FIRE], :category => :damaging, :user => { :items => [:HEATROCK] }, :mult => FieldEffects::Eclipse::HEAT_ROCK,
       :message => "{1}'s Heat Rock released the corona's heat!" },
+    { :flags => ["Biting"], :category => :damaging, :mult => FieldEffects::Eclipse::BITE_MULT,
+      :message => "{1} bit down like the beast that eats the sun!" },
     # Dark Aura x4/3 -> x1.5; Fairy Aura x4/3 -> x1.1 (not under Aura Break).
     { :types => [:DARK], :category => :damaging, :mult => 1.125,
       :condition => proc { |battle, _user, _target, _move, _type|
@@ -228,7 +264,8 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
         battle.pbCheckGlobalAbility(:FAIRYAURA) && !battle.pbCheckGlobalAbility(:AURABREAK)
       } }
   ],
-  :accuracy_mods => [{ :moves => [:WILLOWISP], :always_hit => true }],
+  :accuracy_mods => [{ :moves => [:WILLOWISP] + FieldEffects::Eclipse::LIGHT_MOVES, :always_hit => true }],
+  :move_fails    => [{ :moves => [:STICKYWEB], :message => "The spiders are taking their webs down in the dark! The web would not hold." }],
   :effect_chance_mods => [
     { :types => [:FIRE], :category => :damaging, :mult => 2.0,
       :condition => proc { |_battle, _user, _target, move, _type| move.function_code.to_s.include?("Burn") } }
@@ -245,9 +282,12 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
       battle.instance_variable_set(:@prismfall_eclipse_old_default, battle.field.defaultWeather)
       battle.pbDisplay(FieldEffects.format("A black sun hangs over the crucible. Its corona blazes, but no light reaches the ground."))
       FieldEffects::Eclipse.hold_the_sun(battle, true)
-      # A field that appears mid-battle takes its toll from whoever is already out.
-      if battle.turnCount > 0
-        battle.allBattlers.each { |b| FieldEffects::Eclipse.sap!(battle, b) }
+      # The spiders take their webs down.
+      [0, 1].each do |side|
+        next if !battle.sides[side].effects[PBEffects::StickyWeb]
+        battle.sides[side].effects[PBEffects::StickyWeb] = false
+        battle.pbDisplay(FieldEffects.format("In the dark, the spiders took down the sticky web around {1}!",
+                                             side == 0 ? "your team" : "the opposing team"))
       end
     },
     :on_end => proc { |battle, _new_id|
@@ -257,22 +297,39 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
         battle.field.weatherDuration = 5      # the sun the eclipse held now wears off like any other
       end
     },
-    # A Pokemon that leaves takes its toll and its corona with it; the one that
-    # comes in pays its own (before its seed: a Magical Seed then gives it back).
+    # A Pokemon that leaves takes its toll and its corona with it: the one that
+    # comes in starts clean, and pays from the end of the turn.
     :on_entry => proc { |battle, battler; s|
       s = FieldEffects::Eclipse.state(battle)
       s[:sapped].delete(battler.index)
       s[:warded].delete(battler.index)
-      FieldEffects::Eclipse.sap!(battle, battler)
     },
     :end_of_round => proc { |battle|
       FieldEffects::Eclipse.hold_the_sun(battle, false)
+      battle.pbPriority(true).each { |b| FieldEffects::Eclipse.sap!(battle, b) }
     },
     :after_move => proc { |battle, user, targets, move, _num_hits; ecl, hit, told|
       next if !user || !move || user.lastMoveFailed
       ecl = FieldEffects::Eclipse
-      next if !ecl::LIGHT_MOVES.include?(move.id)
       next if user.effects[PBEffects::TwoTurnAttack]   # only charging
+      # The pots and drums: a sound move scares one stage of the toll back.
+      if move.soundMove? && ecl.taken(battle, user)
+        ecl.restore!(battle, user, "The din scared the black sun off {1} for a moment!", 1)
+      end
+      # Fireflies flash at totality: Tail Glow blinds every foe.
+      if ecl::FIREFLY_MOVES.include?(move.id)
+        told = false
+        battle.allOtherSideBattlers(user.index).each do |t|
+          next if !ecl.can_be_blinded?(battle, t, user)
+          if !told
+            battle.pbDisplay(FieldEffects.format("{1} flashed like a firefly in the dark!", user.pbThis))
+            told = true
+          end
+          t.pbLowerStatStage(:ACCURACY, 1, user)
+        end
+        next
+      end
+      next if !ecl::LIGHT_MOVES.include?(move.id)
       hit = Array(targets).select { |t|
         t && t.index != user.index && !t.fainted? && !t.damageState.unaffected && !t.damageState.missed &&
           !t.damageState.protected && !t.damageState.substitute &&
@@ -289,7 +346,7 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
       end
     },
     # The AI is told what the field does to the moves it weighs.
-    :ai_score => proc { |score, move, user, ai, battle; ecl, fc, id, foe|
+    :ai_score => proc { |score, move, user, ai, battle; ecl, fc, id, foe, rec|
       next score if !ai.trainer.medium_skill?
       ecl = FieldEffects::Eclipse
       id  = move.id
@@ -306,6 +363,15 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
       end
       # Phantom Force and Shadow Force do not leave the user waiting.
       score += 15 if ecl::UNSEEN_MOVES.include?(id)
+      # The spiders took their webs down; the eclipse wind dies in two turns.
+      score -= 100 if id == :STICKYWEB
+      score -= 15 if id == :TAILWIND
+      # Roost heals two thirds; Tail Glow blinds every foe.
+      score += 10 if id == :ROOST && user.battler.hp < user.battler.totalhp / 2
+      score += 10 if ecl::FIREFLY_MOVES.include?(id)
+      # Make a racket: a sound move wins back a stage the toll took.
+      rec = ecl.taken(battle, user.battler)
+      score += 5 * [rec[:count], 3].min if rec && move.move.soundMove?
       next score
     }
   },
@@ -390,4 +456,57 @@ if defined?(Battle::Move::RaiseUserAtkSpAtk1Or2InSun)
       @statUp[1] = @statUp[3] = 1
     end
   end
+end
+
+# Roost: the birds go to roost at totality. Two thirds instead of half.
+if defined?(Battle::Move::HealUserHalfOfTotalHPLoseFlyingTypeThisTurn)
+  class Battle::Move::HealUserHalfOfTotalHPLoseFlyingTypeThisTurn
+    alias prismfall_eclipse_pbHealAmount pbHealAmount unless method_defined?(:prismfall_eclipse_pbHealAmount)
+    def pbHealAmount(user)
+      ret = prismfall_eclipse_pbHealAmount(user)
+      return ret if !FieldEffects::Eclipse.on?(@battle) || @id != :ROOST
+      FieldEffects::Eclipse.say(@battle, :roost, "Like the birds at totality, {1} settled in to roost!", user.pbThis)
+      return (user.totalhp * 2 / 3.0).round
+    end
+  end
+end
+
+# Tailwind: the eclipse wind is a breath, not a gale.
+if defined?(Battle::Move::StartUserSideDoubleSpeed)
+  class Battle::Move::StartUserSideDoubleSpeed
+    alias prismfall_eclipse_pbEffectGeneral pbEffectGeneral unless method_defined?(:prismfall_eclipse_pbEffectGeneral)
+    def pbEffectGeneral(user)
+      prismfall_eclipse_pbEffectGeneral(user)
+      return if !FieldEffects::Eclipse.on?(@battle)
+      side = user.pbOwnSide
+      return if side.effects[PBEffects::Tailwind] <= FieldEffects::Eclipse::TAILWIND_TURNS
+      side.effects[PBEffects::Tailwind] = FieldEffects::Eclipse::TAILWIND_TURNS
+      @battle.pbDisplay(_INTL("But the eclipse wind is already dying down..."))
+    end
+  end
+end
+
+# The cold under the moon's shadow: the black sun does not stop freezing.
+if defined?(Battle::Battler)
+  class Battle::Battler
+    alias prismfall_eclipse_pbCanInflictStatus? pbCanInflictStatus? unless method_defined?(:prismfall_eclipse_pbCanInflictStatus?)
+    def pbCanInflictStatus?(newStatus, user, showMessages, move = nil, ignoreStatus = false)
+      return prismfall_eclipse_pbCanInflictStatus?(newStatus, user, showMessages, move, ignoreStatus) if newStatus != :FROZEN
+      return prismfall_eclipse_pbCanInflictStatus?(newStatus, user, showMessages, move, ignoreStatus) if !FieldEffects::Eclipse.on?(@battle)
+      @prismfall_eclipse_cold = true
+      begin
+        return prismfall_eclipse_pbCanInflictStatus?(newStatus, user, showMessages, move, ignoreStatus)
+      ensure
+        @prismfall_eclipse_cold = false
+      end
+    end
+
+    alias prismfall_eclipse_effectiveWeather effectiveWeather unless method_defined?(:prismfall_eclipse_effectiveWeather)
+    def effectiveWeather
+      ret = prismfall_eclipse_effectiveWeather
+      return :None if @prismfall_eclipse_cold && [:Sun, :HarshSun].include?(ret)
+      return ret
+    end
+  end
+
 end
