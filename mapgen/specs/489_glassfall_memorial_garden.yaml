@@ -252,8 +252,9 @@ events:
     - '\pf[ROOK,happy,,Ch20: Eve Terrace - Rook]Rook: Tell them, Tam! Tell the future Champion our grand post-Plate business plan!'
     - '\pf[TAMSIN,happy,,Ch20: Eve Terrace - Tamsin]Tamsin: A plain stone shopfront halfway between Briarwick and Lumen — loom frames by the sunlit windows, Rook''s
       acoustic board in the back, zero Meridian contracts anywhere near the door!'
-    - '\pf[ROOK,neutral,,Ch20: Eve Terrace - Rook]Rook: And zero livestream metrics! Just real musicians from Saltmere, Dex yelling Fizzbolt flavors out on the sidewalk
-      once he wakes up — because he IS waking up tomorrow — and Rotom taking candid photos strictly when people ask.'
+    - '\pf[ROOK,neutral,,Ch20: Eve Terrace - Rook]Rook: And zero livestream metrics!'
+    - '\pf[ROOK,neutral,,Ch20: Eve Terrace - Rook]Rook: Just real musicians from Saltmere, Dex yelling Fizzbolt flavors out on the sidewalk once he wakes up — because
+      he IS waking up tomorrow — and Rotom taking candid photos strictly when people ask.'
     - '\pf[TAMSIN,blush,,Ch20: Eve Terrace - Tamsin]Tamsin: Oh, and we''re weaving you a proper travel coat, \PN. Plain wool. Zero kingdom colors.'
     trigger: action
     move: fixed

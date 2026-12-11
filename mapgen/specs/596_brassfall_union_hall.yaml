@@ -59,7 +59,7 @@ events:
           - right
           - turn_right
           wait: true
-      - 'Union Steward Gunnhild: (reading over your shoulder) Contract Seven. That''s ours.'
+      - 'Union Steward Gunnhild: Contract Seven. That''s ours.'
       - 'Union Steward Gunnhild: That''s what keeps Rimeholt''s children warm.'
       - 'Union Steward Gunnhild: And this is the same contract. Word for word. For Ashkaar.'
       - 'Union Steward Gunnhild: They''re selling the same fire to both of them.'

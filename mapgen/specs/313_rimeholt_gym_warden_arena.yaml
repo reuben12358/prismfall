@@ -46,7 +46,7 @@ events:
   name: Boathouse Shortcut Sign
   at: [15, 12]
   post: false
-  text: BOATHOUSE SHORTCUT — Step onto the glowing frost-rune pad to the right to return straight to the Gym Entrance (310)!
+  text: BOATHOUSE SHORTCUT — Step onto the glowing frost-rune pad to the right to return straight to the Gym Entrance!
 - type: event
   name: Warden Anja Sorrel
   at: [10, 5]

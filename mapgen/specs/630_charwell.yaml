@@ -200,12 +200,12 @@ events:
   name: Charwell North Sign
   at: [33, 5]
   post: false
-  text: CHARWELL — The Bone-Char Filter Town. ↑ The Leach Canyons (621) · ↓ Lantern Square & Wormwood Lea (634).
+  text: CHARWELL — The Bone-Char Filter Town. ↑ The Leach Canyons · ↓ Lantern Square & Wormwood Lea.
 - type: sign
   name: Charwell South Sign
   at: [33, 52]
   post: false
-  text: SOUTH TO WORMWOOD LEA (634) — Elowen's bitter water-meadows & the road to the Gutterfall.
+  text: SOUTH TO WORMWOOD LEA — Elowen's bitter water-meadows & the road to the Gutterfall.
 - type: sign
   name: Charwell PC Sign
   at: [26, 16]

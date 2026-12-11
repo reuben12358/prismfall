@@ -231,7 +231,7 @@ def main():
     for i, (x, y) in enumerate(regulars + rest[:84]):
         spr = SEATED[rnd.randrange(len(SEATED))]
         pg = {'graphic': {'sprite': spr, 'dir': 'up'}}
-        if talkable(x, y): pg['commands'] = ['(whispering) ' + LINES[rnd.randrange(len(LINES))]]
+        if talkable(x, y): pg['commands'] = ['' + LINES[rnd.randrange(len(LINES))]]
         if i < 10:
             ev.append({'type': 'event', 'name': 'Audience %d' % i, 'at': [x, y], 'pages': [pg]})
         else:                                                         # the rest of the town: 4 seats per head counted
@@ -307,7 +307,8 @@ def main():
                 say('DORIAN', 'happy', "Rehearsal at the Lantern Theatre, darling! Opening night at eight!"),
                 {'if': 'pfm_gym_won?(:LEADER_TAMSIN)', 'then': [
                     say('DORIAN', 'smug', "And a second badge! Then the old stage-left wing is yours. The revolve back there hasn't turned since "
-                        "my debut. Get it through all three acts. There's a prompt-book in the prop room I'd rather you found than the Crown's inspectors.")]}]}]},
+                        "my debut. Get it through all three acts."),
+                    say('DORIAN', 'smug', "There's a prompt-book in the prop room I'd rather you found than the Crown's inspectors.")]}]}]},
         {'type': 'event', 'name': 'Stage-left wing', 'at': [wx, wy], 'pages': [{'trigger': 'touch', 'commands': [
             {'if': 'pfm_gym_won?(:LEADER_TAMSIN)', 'then': [
                 {'se': 'Door exit'}, {'transfer': {'map': 151, 'x': P.STAGE_AT['exit'][0], 'y': P.STAGE_AT['exit'][1] - 1, 'dir': 'up'}}],
@@ -328,11 +329,11 @@ def main():
         {'type': 'event', 'name': 'Juno', 'at': list(T['juno']), 'pages': [
             {},
             {'cond': {'self': 'A'}, 'graphic': {'sprite': 'JUNO', 'dir': 'right'}, 'commands': [
-                {'if': "$game_self_switches[[154, 0, 'JUNO']]", 'then': [say('JUNO', 'happy', "(whispering) I'll be loud quietly.")], 'else': [
+                {'if': "$game_self_switches[[154, 0, 'JUNO']]", 'then': [say('JUNO', 'happy', "I'll be loud quietly.")], 'else': [
                     "(Juno is in the front row with a paper cone of salt-caramel.)",
                     say('JUNO', 'happy', "I made it! I'm AUDIENCE! Go on! I'll be loud!"),
                     "Audience Member: Shh!",
-                    say('JUNO', 'happy', "(whispering) I'll be loud quietly."),
+                    say('JUNO', 'happy', "I'll be loud quietly."),
                     {'script': "$game_self_switches[[154, 0, 'JUNO']] = true"}]}]}]},
         trainer(T['ferdie'], 'JUGGLER', 'Florian', 2, 'right', "A challenger in the aisle! The show starts NOW!",
                 "I'll be in the bar. There is no bar. I'll be in the lobby."),

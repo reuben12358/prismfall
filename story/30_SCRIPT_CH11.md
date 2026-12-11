@@ -206,6 +206,18 @@ Switch S129 CH11_KYOGRE_DONE = ON. V132 = 5.
 
 ---
 
+## Map 303 — Rimeholt Refugee Pens: **The Gate Kaito Won't Close** *(NEW 2026-12-11 — story weak-spot fix #5, design/STORY_WEAK_SPOTS.md)*
+```
+[Grey morning after the Thaw. Families from the drowned quarter wait in the Thane's wooden refugee pens. A man in a dojo jacket carries soup down the line with his SAWK and a sleepy RIOLU at his heels: KAITO REN, a long way from Ferrow's Landing.]
+[portrait: KAITO, happy] Heard Rimeholt needed hands. Ferrow's Landing has a lot of hands.
+[A Thane's guard swings the pen's iron gate shut with a bang and reaches for the latch. Riolu flinches flat against Kaito's boot. Kaito's own hand stops in mid-air, the ladle dripping.]
+[portrait: KAITO, angry] Leave that open.
+[name: Guard] Thane's orders. Keeps folk from wandering onto the ice.
+[name: Kaito] [very quietly] Then stand at it. Don't lock it. Nobody behind that gate did anything wrong.
+[The guard looks at Sawk — silent, enormous, not moving — and leaves the latch up.]
+[portrait: KAITO, neutral] [to you, not quite meeting your eyes] Sorry. Old habit. I'll tell you about it one day. Not today.
+```
+
 ## Dawn Over Net Row → **Gym 10: Warden Anja Sorrel** (`Ice`, `:FROZEN_LAKE`, Cap `64`, `V132 == 5 → 6`)
 ```
 [Map 314 — Net Row ends in open black water dotted with half-submerged roofs. Rain drips off Anja's Mamoswine-hide coat as she stands on a flooded pier beside Rook and a shivering Juno cradling a rescued infant.]

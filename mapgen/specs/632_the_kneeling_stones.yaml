@@ -163,7 +163,7 @@ events:
   name: West Marrow Road Sign
   at: [8, 37]
   post: false
-  text: WEST TO THE MARROW ROAD (620) — Fossil terraces & Duneholt.
+  text: WEST TO THE MARROW ROAD — Fossil terraces & Duneholt.
 - type: item
   name: Item 632 SmoothRock
   at: [15, 17]

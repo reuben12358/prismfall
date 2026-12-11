@@ -147,8 +147,8 @@ events:
     - 'Eirik: Ten years ago a winter killed four hundred people in this city.'
     - 'Eirik: Old people. Babies.'
     - 'Eirik: I buried them on the ice because the ground was too hard to dig.'
-    - 'Eirik: Then Meridian came with the towers, and nobody has died of cold in Rimeholt in eight years. You can say what you like about Meridian. I will sign whatever
-      they put in front of me, as long as nobody dies of cold.'
+    - 'Eirik: Then Meridian came with the towers, and nobody has died of cold in Rimeholt in eight years. You can say what you like about Meridian.'
+    - 'Eirik: I will sign whatever they put in front of me, as long as nobody dies of cold.'
     - move:
         who: Thane Eirik (Mead Hall)
         route: [turn_down, wait 20]

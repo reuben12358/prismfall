@@ -1723,9 +1723,8 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Dragon-Rider Scout: Climbing The Wyrmspine (872) east of town? Those volcanic roost-poles wake a full :DRAGONS_DEN field!', 'Dragon-Rider Scout: Look
-        for the steaming hot-spring cove on the lower flank — a huge Turtonator naps right in the vents, and an old dragon mother guards a clutch in the rib-cave
-        nearby.']
+    commands: ['Dragon-Rider Scout: Climbing The Wyrmspine east of town? Those volcanic roost-poles wake a full :DRAGONS_DEN field!', 'Dragon-Rider Scout: Look for
+        the steaming hot-spring cove on the lower flank — a huge Turtonator naps right in the vents, and an old dragon mother guards a clutch in the rib-cave nearby.']
 - type: event
   name: Elowen Garrison Herbalist
   at: [14, 10]

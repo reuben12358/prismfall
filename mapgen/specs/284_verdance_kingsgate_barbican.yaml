@@ -62,8 +62,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 693\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Thornguard Sentry: Hold there, traveller — runaway briar shoots as thick as a wrist have vaulted clear across the Briarway south of the Kingsgate. The royal
-        clippers are cutting a lane through; try the north arch into Verdance for now.'
+      - 'Thornguard Sentry: Hold there, traveller — runaway briar shoots as thick as a wrist have vaulted clear across the Briarway south of the Kingsgate.'
+      - 'Thornguard Sentry: The royal clippers are cutting a lane through; try the north arch into Verdance for now.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South to The Briarway 19
@@ -77,8 +77,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 693\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Thornguard Sentry: Hold there, traveller — runaway briar shoots as thick as a wrist have vaulted clear across the Briarway south of the Kingsgate. The royal
-        clippers are cutting a lane through; try the north arch into Verdance for now.'
+      - 'Thornguard Sentry: Hold there, traveller — runaway briar shoots as thick as a wrist have vaulted clear across the Briarway south of the Kingsgate.'
+      - 'Thornguard Sentry: The royal clippers are cutting a lane through; try the north arch into Verdance for now.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South to The Briarway 20
@@ -92,8 +92,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 693\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Thornguard Sentry: Hold there, traveller — runaway briar shoots as thick as a wrist have vaulted clear across the Briarway south of the Kingsgate. The royal
-        clippers are cutting a lane through; try the north arch into Verdance for now.'
+      - 'Thornguard Sentry: Hold there, traveller — runaway briar shoots as thick as a wrist have vaulted clear across the Briarway south of the Kingsgate.'
+      - 'Thornguard Sentry: The royal clippers are cutting a lane through; try the north arch into Verdance for now.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South to The Briarway 21
@@ -107,8 +107,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 693\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Thornguard Sentry: Hold there, traveller — runaway briar shoots as thick as a wrist have vaulted clear across the Briarway south of the Kingsgate. The royal
-        clippers are cutting a lane through; try the north arch into Verdance for now.'
+      - 'Thornguard Sentry: Hold there, traveller — runaway briar shoots as thick as a wrist have vaulted clear across the Briarway south of the Kingsgate.'
+      - 'Thornguard Sentry: The royal clippers are cutting a lane through; try the north arch into Verdance for now.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate Clerk

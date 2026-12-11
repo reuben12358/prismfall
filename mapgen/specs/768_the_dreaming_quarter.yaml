@@ -124,7 +124,7 @@ events:
   name: Dreaming Quarter Plaque
   at: [30, 24]
   post: false
-  text: THE DREAMING QUARTER (:BLEED) — Former lower canyon street of Cragholm. Walk gently among the sleepers' mirages. ↑ Cragholm Rim Return (360).
+  text: THE DREAMING QUARTER — Former lower canyon street of Cragholm. Walk gently among the sleepers' mirages. ↑ Cragholm Rim Return.
 - type: item
   name: Item 768 SpellTag
   at: [58, 30]

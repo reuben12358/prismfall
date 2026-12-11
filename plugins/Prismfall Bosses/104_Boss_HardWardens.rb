@@ -17,7 +17,8 @@ Prismfall::Bosses.register(:WARDEN_ACE_2BAR, {
 # Warden's sigils (2026-12-11, design/BOSS_AUDIT.md). Reuben: "look for necessary boss fights and optional boss
 # fights and find ways to creatively buff them". On Hard every Warden's ace is a 2-bar boss now, not only six, and
 # its break does that Warden's own thing on that Warden's field (the generic resolve above, plus one signature).
-# Brann's fight is locked (Reuben), so Brann keeps WARDEN_ACE_2BAR exactly as it was. Standard and Casual: unchanged.
+# Brann's fight is locked (Reuben), so Brann keeps WARDEN_ACE_2BAR exactly as it was. Dorian's ace is the Meloetta
+# Matinee (111_Boss_DorianMatinee.rb), whose second act carries his sigil. Standard and Casual: unchanged here.
 #-------------------------------------------------------------------------------
 module Prismfall
   module Bosses
@@ -67,8 +68,6 @@ module Prismfall
       WARDENS = [
         [:LEADER_KAITO,     "Kaito",     "The Colosseum chants Kaito's name! {1} squares up!",
          { :stats => { :ATTACK => 1 }, :clear_screens => true }],
-        [:LEADER_DORIAN,    "Dorian",    "Dorian: \"Act Two!\" The spotlight finds {1}!",
-         { :stats => { :SPEED => 1 } }],
         [:LEADER_TAMSIN,    "Tamsin",    "{1} won't let the pattern break!", { :proc => proc { |b, x, s| WEB.call(b, x, s) } }],
         [:LEADER_MARISOL,   "Marisol",   "The tide turns for {1}!", { :weather => :Rain }],
         [:LEADER_ROOK,      "Rook",      "Rook throws the breakers! The arena hums for {1}!", { :terrain => :Electric }],
@@ -119,4 +118,83 @@ Prismfall::Bosses::Sigils::WARDENS.each do |type, name, line, extra|
     :slot         => :ace,
     :boss         => bid
   })
+end
+
+#-------------------------------------------------------------------------------
+# A Warden's last stand (Standard, 2026-12-11; Reuben: "get to it then!", design/BOSS_AUDIT.md). When a Warden is
+# down to the last Pokemon of the gym team, they say one line and their sigil's field effect lands once (the same
+# weather, terrain, hazard or stat as Hard's sigil, without the second bar). Hard already has the sigil at the
+# break, Casual has neither. Brann (locked) and Dorian (his Matinee's second act) are left out. Gym teams only:
+# version 0 (Juno's Gym 9 is 30-32); rival fights, the Festival and rematches never trigger it.
+#-------------------------------------------------------------------------------
+module Prismfall
+  module Bosses
+    module Sigils
+      LAST_STANDS = {
+        "Kaito"     => "Last one standing. Good. That's where I'm at my best.",
+        "Tamsin"    => "One thread left, and I know exactly where it goes.",
+        "Marisol"   => "Union rule: nobody leaves the docks till the tide says so.",
+        "Rook"      => "Okay, chat, this is the part where the lights come on.",
+        "Sahar"     => "The sand buried worse than you. Let it try again.",
+        "Corvin"    => "Bedside manner's over. Let's see what you're made of.",
+        "Juno"      => "Everything that grows comes back. Watch.",
+        "Anja"      => "Rimeholt doesn't thaw for anyone. Not today.",
+        "Odessa"    => "Last letter in the bag. It's addressed to you.",
+        "Ilsa"      => "I've heard what you're going to do. Now hear me.",
+        "Bastian"   => "Deep seams hold longest. Dig in, old friend.",
+        "Ysolde"    => "The candles burn lowest just before the bell.",
+        "Magnus"    => "Every line at Strade Works runs to the last shift.",
+        "Nyx"       => "Lights out, love. This is where I live.",
+        "Celestine" => "And just when the hero thought the story was over...",
+        "Sigrun"    => "I swore an oath on this one. It doesn't break."
+      }.freeze
+
+      def self.gym_versions(name); return (name == "Juno") ? [30, 31, 32] : [0]; end
+
+      def self.apply_field_effect(battle, b, extra)
+        battle.pbStartWeather(b, extra[:weather], true) if extra[:weather]
+        battle.pbStartTerrain(b, extra[:terrain], true) if extra[:terrain]
+        (extra[:stats] || {}).each do |stat, n|
+          b.pbRaiseStatStage(stat, n, b) if b.pbCanRaiseStatStage?(stat, b)
+        end
+        if extra[:clear_screens]
+          side = b.pbOpposingSide
+          cleared = false
+          [PBEffects::Reflect, PBEffects::LightScreen, PBEffects::AuroraVeil].each do |e|
+            next if side.effects[e] == 0
+            side.effects[e] = 0
+            cleared = true
+          end
+          battle.pbDisplay(_INTL("The barriers around {1} shattered!", b.pbOpposingTeam(true))) if cleared
+        end
+        extra[:proc].call(battle, b, nil) if extra[:proc]
+      end
+
+      def self.last_stand(battle)
+        return if !battle.opponent || battle.decision != 0
+        return if !defined?(Prismfall::Difficulty) || Prismfall::Difficulty.current != :STANDARD
+        return if !defined?(FieldEffects::StoryHooks)
+        fired = (battle.instance_variable_get(:@prism_last_stands) || battle.instance_variable_set(:@prism_last_stands, {}))
+        WARDENS.each do |type, name, _line, extra|
+          next if !LAST_STANDS[name] || fired[name]
+          t = FieldEffects::StoryHooks.opposing_trainer(battle, [type, name], gym_versions(name))
+          next if !t || t.party.count { |p| p && p.able? } != 1
+          b = battle.battlers.find { |x| x && !x.fainted? && x.opposes? && t.party.include?(x.pokemon) }
+          next if !b
+          fired[name] = true
+          FieldEffects::StoryHooks.speak(battle, t, LAST_STANDS[name])
+          apply_field_effect(battle, b, extra)
+        end
+      end
+    end
+  end
+end
+
+class Battle
+  alias __sigils_pbOnBattlerEnteringBattle pbOnBattlerEnteringBattle
+  def pbOnBattlerEnteringBattle(battler_index, skip_event_reset = false)
+    ret = __sigils_pbOnBattlerEnteringBattle(battler_index, skip_event_reset)
+    Prismfall::Bosses::Sigils.last_stand(self) if opponent
+    return ret
+  end
 end

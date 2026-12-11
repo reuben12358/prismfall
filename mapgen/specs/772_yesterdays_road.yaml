@@ -204,21 +204,21 @@ events:
   name: North Vigil Gate Sign
   at: [38, 11]
   post: false
-  text: 'YESTERDAY''S ROAD (Antumbra, :INVERSE).
+  text: 'YESTERDAY''S ROAD (Antumbra).
 
-    ↑ Vigil & The Grave Glass (770) · → The Dreaming Quarter (768) · ↓ Lucent (340)'
+    ↑ Vigil & The Grave Glass · → The Dreaming Quarter · ↓ Lucent'
 - type: sign
   name: Dreaming Quarter Arch Sign
   at: [58, 28]
   post: false
-  text: 'EAST BLEED ARCH → THE DREAMING QUARTER (768).
+  text: 'EAST BLEED ARCH → THE DREAMING QUARTER.
 
     ''Where unfinished memories gather beside Cragholm''s rim.'''
 - type: sign
   name: South Lucent Gate Sign
   at: [38, 59]
   post: false
-  text: 'SOUTH COACHWAY → LUCENT, ATHENAEUM QUARTER (340).
+  text: 'SOUTH COACHWAY → LUCENT, ATHENAEUM QUARTER.
 
     ''Keep your Synod receipt until before you left.'''
 - type: item

@@ -39,7 +39,7 @@ events:
   post: false
   text: 'THORNWATCH — Old Thornwar Border Fort & Market Town.
 
-    East: The Wyrmspine (872) -> Wyrmrest  |  South: The Thornwar Marches (861)  |  Upper Bastion: Truce Bell.'
+    East: The Wyrmspine -> Wyrmrest  |  South: The Thornwar Marches  |  Upper Bastion: Truce Bell.'
 - type: sign
   name: Truce Bell Plaque
   at: [20, 9]
@@ -195,7 +195,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Wyrmspine Lookout: East lies The Wyrmspine (872) — vertebral crags, dragon roost-poles, and hot springs all the way up to Wyrmrest''s Last Gate!']
+    commands: ['Wyrmspine Lookout: East lies The Wyrmspine — vertebral crags, dragon roost-poles, and hot springs all the way up to Wyrmrest''s Last Gate!']
 - type: event
   name: Market Flygon
   at: [38, 34]

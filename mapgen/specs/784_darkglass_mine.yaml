@@ -278,9 +278,9 @@ events:
   name: Darkglass Mine 1F Survey Notice
   at: [19, 46]
   post: false
-  text: 'DARKGLASS MINE 1F (Ossaria, :DARK_CRYSTAL).
+  text: 'DARKGLASS MINE 1F (Ossaria).
 
-    ↓ Jawbone Ridge Headframe (780) · ← Cragholm Lift-Seam (363) · ↑ Deep Darkglass Gallery B1F (785)'
+    ↓ Jawbone Ridge Headframe · ← Cragholm Lift-Seam · ↑ Deep Darkglass Gallery B1F'
 - type: item
   name: Item DUSKSTONE
   at: [14, 26]

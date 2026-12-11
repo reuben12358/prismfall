@@ -33,326 +33,194 @@ tileset: 60
 events:
 - type: warp
   name: South Grave-Glass Portal to Vigil 1
-  at:
-  - 32
-  - 57
-  to:
-    map: 770
-    x: 37
-    y: 13
-    dir: down
+  at: [32, 57]
+  to: {map: 770, x: 37, y: 13, dir: down}
   se: Door enter
 - type: warp
   name: South Grave-Glass Portal to Vigil 2
-  at:
-  - 33
-  - 57
-  to:
-    map: 770
-    x: 37
-    y: 13
-    dir: down
+  at: [33, 57]
+  to: {map: 770, x: 37, y: 13, dir: down}
   se: Door enter
 - type: warp
   name: South Grave-Glass Portal to Vigil 3
-  at:
-  - 34
-  - 57
-  to:
-    map: 770
-    x: 37
-    y: 13
-    dir: down
+  at: [34, 57]
+  to: {map: 770, x: 37, y: 13, dir: down}
   se: Door enter
 - type: warp
   name: South Grave-Glass Portal to Vigil 4
-  at:
-  - 35
-  - 57
-  to:
-    map: 770
-    x: 37
-    y: 13
-    dir: down
+  at: [35, 57]
+  to: {map: 770, x: 37, y: 13, dir: down}
   se: Door enter
 - type: warp
   name: South Grave-Glass Portal to Vigil 5
-  at:
-  - 36
-  - 57
-  to:
-    map: 770
-    x: 37
-    y: 13
-    dir: down
+  at: [36, 57]
+  to: {map: 770, x: 37, y: 13, dir: down}
   se: Door enter
 - type: warp
   name: East Rim Trail to Spinefall Gorge 1
-  at:
-  - 87
-  - 26
-  to:
-    map: 761
-    x: 3
-    y: 76
-    dir: right
+  at: [87, 26]
+  to: {map: 761, x: 3, y: 76, dir: right}
   se: Door exit
 - type: warp
   name: East Rim Trail to Spinefall Gorge 2
-  at:
-  - 87
-  - 27
-  to:
-    map: 761
-    x: 3
-    y: 76
-    dir: right
+  at: [87, 27]
+  to: {map: 761, x: 3, y: 76, dir: right}
   se: Door exit
 - type: warp
   name: East Rim Trail to Spinefall Gorge 3
-  at:
-  - 87
-  - 28
-  to:
-    map: 761
-    x: 3
-    y: 76
-    dir: right
+  at: [87, 28]
+  to: {map: 761, x: 3, y: 76, dir: right}
   se: Door exit
 - type: warp
   name: East Rim Trail to Spinefall Gorge 4
-  at:
-  - 87
-  - 29
-  to:
-    map: 761
-    x: 3
-    y: 76
-    dir: right
+  at: [87, 29]
+  to: {map: 761, x: 3, y: 76, dir: right}
   se: Door exit
 - type: warp
   name: East Rim Trail to Spinefall Gorge 5
-  at:
-  - 87
-  - 30
-  to:
-    map: 761
-    x: 3
-    y: 76
-    dir: right
+  at: [87, 30]
+  to: {map: 761, x: 3, y: 76, dir: right}
   se: Door exit
 - type: event
   name: Vigil Medium (AN_SHADOWS_UP)
-  at:
-  - 44
-  - 30
+  at: [44, 30]
   pages:
-  - graphic:
-      sprite: trainer_CHANNELER
-      dir: down
+  - graphic: {sprite: trainer_CHANNELER, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[877]\n  pbMessage(_INTL(\"Vigil Medium: The stone-carver's\
-        \ shadow drifted gently back down from the sky-desert and snapped right to\
-        \ his boots. Thank you, traveller.\"))\nelse\n  pbMessage(_INTL(\"Vigil Medium:\
-        \ Look up across the Obsidian Barrows — here, shadows fall UPWARD toward the\
-        \ inverted desert hanging in the sky.\"))\n  pbMessage(_INTL(\"Vigil Medium:\
-        \ A poor stone-carver from Vigil lost his shadow this morning; it fell all\
-        \ the way up to the North Sky-Rim Monolith and got snagged!\"))\n  pbMessage(_INTL(\"\
-        Vigil Medium: Climb the northern cairn stair and tap the obsidian monolith\
-        \ to shake it loose — I'll reward you with Elemental Seeds!\"))\nend"
+    - {script: "if $game_switches[877]\n  pbMessage(_INTL(\"Vigil Medium: The stone-carver's shadow drifted gently back down from the sky-desert and snapped right\
+        \ to his boots. Thank you, traveller.\"))\nelse\n  pbMessage(_INTL(\"Vigil Medium: Look up across the Obsidian Barrows — here, shadows fall UPWARD toward\
+        \ the inverted desert hanging in the sky.\"))\n  pbMessage(_INTL(\"Vigil Medium: A poor stone-carver from Vigil lost his shadow this morning; it fell all\
+        \ the way up to the North Sky-Rim Monolith and got snagged!\"))\n  pbMessage(_INTL(\"Vigil Medium: Climb the northern cairn stair and tap the obsidian monolith\
+        \ to shake it loose — I'll reward you with Elemental Seeds!\"))\nend"}
 - type: event
   name: Upward-Falling Shadow Monolith
-  at:
-  - 47
-  - 9
+  at: [47, 9]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[877]\n  pbMessage(_INTL(\"NORTH SKY-DESERT MONOLITH\
-        \ — Inverted dunes shimmer upside-down above the black basalt rim. The loose\
-        \ shadow is safely back with its owner in Vigil.\"))\nelse\n  pbMessage(_INTL(\"\
-        Clinging upside-down to the crown of the obsidian monolith is a restless human\
-        \ shadow, tugging softly toward the inverted desert in the sky!\"))\n  pbMessage(_INTL(\"\
-        You chime the vigil brass beside the stone. With a soft sigh, the shadow peels\
-        \ free and glides south toward Vigil — leaving two Elemental Seeds in the\
-        \ ash!\"))\n  pbSEPlay(\"Item get\", 85, 100) rescue nil\n  pbReceiveItem(:ELEMENTALSEED,\
-        \ 2)\n  $game_switches[877] = true\n  pbMessage(_INTL(\"QUEST COMPLETE — SHADOWS\
-        \ FALL UPWARD (AN_SHADOWS_UP)!\"))\nend"
+    - {script: "if $game_switches[877]\n  pbMessage(_INTL(\"NORTH SKY-DESERT MONOLITH — Inverted dunes shimmer upside-down above the black basalt rim. The loose shadow\
+        \ is safely back with its owner in Vigil.\"))\nelse\n  pbMessage(_INTL(\"Clinging upside-down to the crown of the obsidian monolith is a restless human shadow,\
+        \ tugging softly toward the inverted desert in the sky!\"))\n  pbMessage(_INTL(\"You chime the vigil brass beside the stone. With a soft sigh, the shadow\
+        \ peels free and glides south toward Vigil — leaving two Elemental Seeds in the ash!\"))\n  pbSEPlay(\"Item get\", 85, 100) rescue nil\n  pbReceiveItem(:ELEMENTALSEED,\
+        \ 2)\n  $game_switches[877] = true\n  pbMessage(_INTL(\"QUEST COMPLETE — SHADOWS FALL UPWARD (AN_SHADOWS_UP)!\"))\nend"}
 - type: event
   name: Mirror With No Tomb Behind It
-  at:
-  - 11
-  - 21
+  at: [11, 21]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[876]\n  pbMessage(_INTL(\"THE MIRROR WITH NO TOMB\
-        \ — Pure volcanic glass framed against empty air. Nothing sleeps behind it,\
-        \ yet it reflects a bright desert sky.\"))\nelse\n  pbMessage(_INTL(\"Out\
-        \ on the western basalt spur stands an obsidian tomb-mirror with no cairn\
-        \ and no grave behind it — only sheer sky.\"))\n  pbMessage(_INTL(\"Resting\
-        \ cleanly on its narrow sill are a Reaper Cloth and a Dusk Stone!\"))\n  pbReceiveItem(:REAPERCLOTH)\n\
-        \  pbReceiveItem(:DUSKSTONE)\n  $game_switches[876] = true\nend"
+    - {script: "if $game_switches[876]\n  pbMessage(_INTL(\"THE MIRROR WITH NO TOMB — Pure volcanic glass framed against empty air. Nothing sleeps behind it, yet\
+        \ it reflects a bright desert sky.\"))\nelse\n  pbMessage(_INTL(\"Out on the western basalt spur stands an obsidian tomb-mirror with no cairn and no grave\
+        \ behind it — only sheer sky.\"))\n  pbMessage(_INTL(\"Resting cleanly on its narrow sill are a Reaper Cloth and a Dusk Stone!\"))\n  pbReceiveItem(:REAPERCLOTH)\n\
+        \  pbReceiveItem(:DUSKSTONE)\n  $game_switches[876] = true\nend"}
 - type: event
   name: Obsidian Barrow Embalmer
-  at:
-  - 31
-  - 47
+  at: [31, 47]
   pages:
-  - graphic:
-      sprite: trainer_EMBALMER
-      dir: right
+  - graphic: {sprite: trainer_EMBALMER, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Embalmer: Every tomb-mirror in the Barrows was cut from volcanic glass cooled
-      in the Prismfall. Half of them turned into gates.'
-    - 'Embalmer: Keep east along the ridge to drop down into Spinefall Gorge — Ossaria''s
-      bone-waterfall begins where the black glass ends.'
+    commands: ['Embalmer: Every tomb-mirror in the Barrows was cut from volcanic glass cooled in the Prismfall. Half of them turned into gates.', 'Embalmer: Keep
+        east along the ridge to drop down into Spinefall Gorge — Ossaria''s bone-waterfall begins where the black glass ends.']
 - type: event
   name: Grave Road Scout
-  at:
-  - 78
-  - 29
+  at: [78, 29]
   pages:
-  - graphic:
-      sprite: NPC 19
-      dir: left
+  - graphic: {sprite: NPC 19, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Scout: Spinefall Gorge lies just east off this spur! Bring Water or Rock climbers
-      if you mean to explore behind the fossil falls — and watch for Geode Hollow
-      in the east wall!'
+    commands: ['Scout: Spinefall Gorge lies just east off this spur! Bring Water or Rock climbers if you mean to explore behind the fossil falls — and watch for Geode
+        Hollow in the east wall!']
 - type: event
   name: Barrow Golurk
-  at:
-  - 39
-  - 36
+  at: [39, 36]
   pages:
-  - graphic:
-      sprite: Followers/GOLURK
-      dir: down
+  - graphic: {sprite: Followers/GOLURK, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/GOLURK
-    - An ancient Golurk stands immovable vigil beside the obsidian cairns, seals glowing
-      violet under the Inverse sky.
+    - {se: Cries/GOLURK}
+    - An ancient Golurk stands immovable vigil beside the obsidian cairns, seals glowing violet under the Inverse sky.
 - type: event
   name: Tomb Houndstone
-  at:
-  - 54
-  - 36
+  at: [54, 36]
   pages:
-  - graphic:
-      sprite: Followers/HOUNDSTONE
-      dir: left
+  - graphic: {sprite: Followers/HOUNDSTONE, dir: left}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/HOUNDSTONE
-    - A watchful Houndstone lifts its headstone-candle peacefully among the barrow
-      graves.
+    - {se: Cries/HOUNDSTONE}
+    - A watchful Houndstone lifts its headstone-candle peacefully among the barrow graves.
 - type: event
   name: Mirror Runerigus
-  at:
-  - 14
-  - 26
+  at: [14, 26]
   pages:
-  - graphic:
-      sprite: Followers/RUNERIGUS
-      dir: right
+  - graphic: {sprite: Followers/RUNERIGUS, dir: right}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/RUNERIGUS
+    - {se: Cries/RUNERIGUS}
     - A Runerigus drifts quietly before the lone mirror with no tomb behind it.
 - type: event
   name: Ridge Absol
-  at:
-  - 55
-  - 13
+  at: [55, 13]
   pages:
-  - graphic:
-      sprite: Followers/ABSOL
-      dir: down
+  - graphic: {sprite: Followers/ABSOL, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/ABSOL
+    - {se: Cries/ABSOL}
     - A silver-maned Absol gazes up toward the inverted desert hanging in the sky.
 - type: sign
   name: Obsidian Barrows South Sign
-  at:
-  - 38
-  - 52
+  at: [38, 52]
   post: false
   text: 'THE OBSIDIAN BARROWS (Borderland I, Antumbra/Ossaria, :INVERSE).
 
-    ↓ Vigil & The Grave Glass (770) · → Spinefall Gorge (761) · ↑ Sky-Desert Rim'
+    ↓ Vigil & The Grave Glass · → Spinefall Gorge · ↑ Sky-Desert Rim'
 - type: sign
   name: Barrow Necropolis Plaque
-  at:
-  - 43
-  - 29
+  at: [43, 29]
   post: false
-  text: NECROPOLIS OF TOMB-MIRRORS — 'Here Ossaria buried its elders facing glass,
-    and Antumbra answered back.'
+  text: NECROPOLIS OF TOMB-MIRRORS — 'Here Ossaria buried its elders facing glass, and Antumbra answered back.'
 - type: sign
   name: Spinefall East Sign
-  at:
-  - 80
-  - 27
+  at: [80, 27]
   post: false
-  text: 'EAST DESCENT → SPINEFALL GORGE (761) & CRAGHOLM.
+  text: 'EAST DESCENT → SPINEFALL GORGE & CRAGHOLM.
 
     ''Where the river comes down over the backbone of something a mile long.'''
 - type: item
   name: Item SPELLTAG
-  at:
-  - 23
-  - 46
+  at: [23, 46]
   item: SPELLTAG
 - type: item
   name: Item FULLRESTORE
-  at:
-  - 63
-  - 23
+  at: [63, 23]
   item: FULLRESTORE
 - type: item
   name: Hidden RAREBONE
-  at:
-  - 37
-  - 11
+  at: [37, 11]
   item: RAREBONE
   hidden: true
 - type: event
   name: 'Quest: Shadows Fall Upward'
-  at:
-  - 44
-  - 28
+  at: [44, 28]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_AN_SHADOWS_UP)
+    - {script: 'pf_trial_talk(:TRIAL_AN_SHADOWS_UP)'}
 - type: event
   name: Spectrier Pale Cairn
-  at:
-  - 45
-  - 29
+  at: [45, 29]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: down
+  - graphic: {sprite: NPC 20, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:PG_SPECTRIER_GROUND)
+    - {script: 'pf_trial_talk(:PG_SPECTRIER_GROUND)'}
 raw: data/raw/760.npy

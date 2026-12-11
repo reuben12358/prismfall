@@ -74,9 +74,9 @@ events:
   - graphic: {sprite: NPC 10, dir: right}
     trigger: action
     move: fixed
-    commands: ['Old Man (singing): "Sleep, old whale, under the white / Sleep while the Thane keeps the lamps alight / Wake when the ice remembers your name / Wake,
-        and the sea will be yours again."', 'Old Man: They used to sing that once a winter, at the long night. Now they sing it every night. Nobody says why.', 'Old
-        Man: You don''t say why about the whale.']
+    commands: ['Old Man: "Sleep, old whale, under the white / Sleep while the Thane keeps the lamps alight / Wake when the ice remembers your name / Wake, and the
+        sea will be yours again."', 'Old Man: They used to sing that once a winter, at the long night. Now they sing it every night. Nobody says why.', 'Old Man:
+        You don''t say why about the whale.']
 - type: event
   name: Parked War-Sled
   at: [28, 88]

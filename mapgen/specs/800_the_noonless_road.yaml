@@ -168,21 +168,21 @@ events:
   name: West Gravenmoor Sign
   at: [6, 11]
   post: false
-  text: 'THE NOONLESS ROAD (Antumbra, :INVERSE).
+  text: 'THE NOONLESS ROAD (Antumbra).
 
-    ← Gravenmoor (380) · ↑ Barrow of the Wardens (804) · → The Slag Mesa & Cogsworth (801)'
+    ← Gravenmoor · ↑ Barrow of the Wardens · → The Slag Mesa & Cogsworth'
 - type: sign
   name: Barrow Portal Sign
   at: [32, 7]
   post: false
-  text: '↑ BARROW OF THE WARDENS (804).
+  text: '↑ BARROW OF THE WARDENS.
 
     Eighteen alcoves on each side. Tread gently among the replica Plates.'
 - type: sign
   name: East Slag Mesa Sign
   at: [80, 26]
   post: false
-  text: '→ THE SLAG MESA (801, :WASTELAND) -> COGSWORTH.
+  text: '→ THE SLAG MESA -> COGSWORTH.
 
     Where Antumbra''s twilight meets Zenith''s cooled black slag.'
 - type: item

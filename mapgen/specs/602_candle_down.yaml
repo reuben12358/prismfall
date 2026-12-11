@@ -262,7 +262,7 @@ events:
   name: Candle Down West Sign
   at: [9, 52]
   post: false
-  text: CANDLE DOWN — The Crown Road. ← Wallshadow Row (594) · → Meridian Mainline (612) · ↑ The Highwold (603). "Light one for whoever you've lost."
+  text: CANDLE DOWN — The Crown Road. ← Wallshadow Row · → Meridian Mainline · ↑ The Highwold. "Light one for whoever you've lost."
 - type: sign
   name: Candle Down East Sign
   at: [100, 52]
@@ -272,7 +272,7 @@ events:
   name: Highwold Ascent Sign
   at: [57, 14]
   post: false
-  text: NORTH TO THE HIGHWOLD (603) — Sheepfolds, the Wold Stones & the road to Ossaria's Brass Dunes.
+  text: NORTH TO THE HIGHWOLD — Sheepfolds, the Wold Stones & the road to Ossaria's Brass Dunes.
 - type: sign
   name: Coaching Inn Sign
   at: [80, 22]

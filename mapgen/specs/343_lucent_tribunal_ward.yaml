@@ -246,7 +246,7 @@ events:
             who: player
             route: [turn_up]
             wait: true
-        - '\pf[ILSA,neutral,,Ilsa (corridor)]Ilsa: (very low) The woman in the grey hat, third row.'
+        - '\pf[ILSA,neutral,,Ilsa (corridor)]Ilsa: The woman in the grey hat, third row.'
         - 'Ilsa: Sable. Sabine Kroll, Meridian. I read it straight out of her.'
         - 'Ilsa: And I can''t say it in there, because a Provost''s reading isn''t evidence without something to hang it on.'
         - 'Ilsa: Keep that casing. Somebody will believe it, one day.'

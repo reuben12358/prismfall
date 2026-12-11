@@ -269,7 +269,7 @@ events:
       - - {script: 'pf_choose(:ch5_lowlight_testimony, :someone_else) rescue nil'}
         - {script: '2.times { pbSEPlay("Mining pick", 40, 150); pbWait(0.5) }'}
         - 'Director Marchetti: Thank you. I''ll remember you.'
-        - '\pf[LARCH,neutral]Larch: (quietly) Good.'
+        - '\pf[LARCH,neutral]Larch: Good.'
       - - {script: 'pf_choose(:ch5_lowlight_testimony, :unknown) rescue nil'}
         - 'Directorate Officer: Nobody does, tonight.'
       cancel: 0

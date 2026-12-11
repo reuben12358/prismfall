@@ -235,9 +235,9 @@ events:
   name: Geode Hollow 1F Survey Plaque
   at: [21, 45]
   post: false
-  text: 'GEODE HOLLOW 1F (Ossaria, :CRYSTAL_CAVERN).
+  text: 'GEODE HOLLOW 1F (Ossaria).
 
-    ↓ Spinefall Gorge (761) · ↑ Deep Amethyst Core B1F (765)
+    ↓ Spinefall Gorge · ↑ Deep Amethyst Core B1F
 
     ''Resonate West Quartz, then East Tourmaline, to part the crystal seams.'''
 - type: item

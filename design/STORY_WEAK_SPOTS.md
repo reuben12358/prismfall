@@ -9,6 +9,22 @@ told to us but never shown. Counts are mentions in that chapter's script.
 Dialogue and scenes are Gemini's; nothing in the story files was changed. Each spot has a suggested fix small
 enough to drop into the existing chapter.
 
+## Status (2026-12-11, later: Reuben, "work on improving it!")
+
+| # | Fix | Where it is now |
+|---|---|---|
+| 1 | Teo finishes Wenlow's round on the Drownings (or, if Teo was lost, Marisol will sit with his glass on rest-days now) | `36_SCRIPT_CH17.md`, Map 821 — *Finishing the Round* |
+| 2 | Juno gives Kestrel the Bride Tree blossom in the Air Halls; Juno's message from Verdance before the war; Kestrel tosses it back to her before K8 | `36_SCRIPT_CH17.md` Map 825 — *The Blossom*; `38_SCRIPT_CH19.md` — *A Message from Verdance*; `39_SCRIPT_CH20.md` (K8) |
+| 3 | Idris at the Ossuary gate ("Thank you for not obeying me"); Imre at the Antumbra threshold and at the tribunal's end | `26_SCRIPT_CH7.md` — *The Prince-Elector*; `32_SCRIPT_CH13.md` — *The Archseer* |
+| 4 | Ilsa's letter (Ch15 hand-off, Ch19 delivery, Ilsa at the oath); Odessa's drawer of unopened moon-sealed letters (Ch12), so Ch17's Moon Market is a reunion | `34_SCRIPT_CH15.md`, `38_SCRIPT_CH19.md`, `31_SCRIPT_CH12.md` |
+| 5 | Kaito: a message about the Ossuary's iron doors (Ch7); the refugee gate he won't let them lock (Ch11) | `26_SCRIPT_CH7.md`, `30_SCRIPT_CH11.md` |
+| 6 | Captain Brisk gets a reason (a Lowlight lamplighter whose lamps the Shatter put out). **In the game now**: the Ch9 Iron Pit scene, `layouts/story_ch9.py`, map 263 rebuilt. (The Ch9 *script* still has Sable + Teo as the tag pair while the game has Sable + Brisk: Gemini's call which is canon.) | `story_ch9.py` |
+| 7 | Hesper tells the PC what she saw from the lamp room in AF 290 (optional, after the Cathedral echo) | `34_SCRIPT_CH15.md` — *Hesper's Rag* |
+| 8 | Dorian's *Gilded King* playbill on the Gale Post noticeboard (Ch12). Nell: not yet | `31_SCRIPT_CH12.md` |
+
+The scenes are in the scripts, marked `NEW 2026-12-11`. Apart from Brisk they are not staged on the maps yet: that is
+the next step (story layers, as for every chapter), once Gemini has polished the lines.
+
 ## The weak spots, worst first
 
 ### 1. Teo is missing when Wenlow dies (Ch16-17)

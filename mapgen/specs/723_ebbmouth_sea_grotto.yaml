@@ -278,7 +278,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Tide-Guide: Since Marisol''s Guild cut the Meridian intake, the Ebb runs true again and uncovers this grotto at low tide.', 'Tide-Guide: Step south
-        out the cave mouth whenever you want to head right back up to Ebbmouth Harbour (160).']
+        out the cave mouth whenever you want to head right back up to Ebbmouth Harbour.']
 - type: event
   name: Tide-Pool Slowbro
   at: [21, 10]
@@ -305,7 +305,7 @@ events:
   post: false
   text: 'EBBMOUTH SEA GROTTO — Tidal Cavern.
 
-    ↓ Ebbmouth Harbour (160) · Crank the West & East brass sluice valves to drain the upper tide-pool shelf.'
+    ↓ Ebbmouth Harbour · Crank the West & East brass sluice valves to drain the upper tide-pool shelf.'
 - type: item
   name: Item WATERSTONE
   at: [8, 29]

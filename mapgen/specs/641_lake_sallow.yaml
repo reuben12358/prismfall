@@ -262,12 +262,12 @@ events:
   name: Scaldwater Ferry Sign
   at: [57, 8]
   post: false
-  text: NORTH-EAST TO SCALDWATER (650) — The Truce Baths & Sulfur Reach Pokémon Center.
+  text: NORTH-EAST TO SCALDWATER — The Truce Baths & Sulfur Reach Pokémon Center.
 - type: sign
   name: Miasma Caverns Lake Sign
   at: [19, 45]
   post: false
-  text: MIASMA CAVERNS (644) — Subterranean runoff grotto connecting Lake Sallow to Mirefen's sumps.
+  text: MIASMA CAVERNS — Subterranean runoff grotto connecting Lake Sallow to Mirefen's sumps.
 - type: sign
   name: Rocky Islet Shrine Plaque
   at: [41, 24]
@@ -277,7 +277,7 @@ events:
   name: Lantern Isle Pier Sign
   at: [47, 51]
   post: false
-  text: SOUTH PIER — LANTERN ISLE (658). Unlit lighthouse ahead across the steaming channel.
+  text: SOUTH PIER — LANTERN ISLE. Unlit lighthouse ahead across the steaming channel.
 - type: item
   name: Item 641 WaterStone
   at: [69, 38]

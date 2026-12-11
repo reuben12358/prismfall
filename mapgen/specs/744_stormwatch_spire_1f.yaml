@@ -60,8 +60,8 @@ events:
   - graphic: {sprite: trainer_WARDGUARD, dir: down}
     trigger: action
     move: fixed
-    commands: ['Directorate Guard (staring straight at his boots): Curfew shift on the lower coil bay. Nobody climbs past me unless they''re wearing rubber soles...
-        and honestly I''m not looking up.']
+    commands: ['Directorate Guard: Curfew shift on the lower coil bay. Nobody climbs past me unless they''re wearing rubber soles... and honestly I''m not looking
+        up.']
 - type: event
   name: Directorate Guard East
   at: [15, 19]
@@ -69,8 +69,8 @@ events:
   - graphic: {sprite: trainer_WARDGUARD, dir: down}
     trigger: action
     move: fixed
-    commands: ['Directorate Guard (yawning): Hear that thrum through the floorboards? Relay engineers say it''s just the storm-capacitors on 2F. Sure sounds heavier
-        than copper to me.']
+    commands: ['Directorate Guard: Hear that thrum through the floorboards? Relay engineers say it''s just the storm-capacitors on 2F. Sure sounds heavier than copper
+        to me.']
 - type: event
   name: Spire Maintenance Medic
   at: [8, 21]

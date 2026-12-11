@@ -358,9 +358,9 @@ events:
   name: B1F Darkglass Warning Sign
   at: [24, 47]
   post: false
-  text: 'DARKGLASS MINE B1F (Ossaria, :DARK_CRYSTAL).
+  text: 'DARKGLASS MINE B1F (Ossaria).
 
-    ↓ Ascend to Darkglass Mine 1F (784) · ↑ North Darkglass Gallery
+    ↓ Ascend to Darkglass Mine 1F · ↑ North Darkglass Gallery
 
     ''Two light moves relight the dark crystal!'''
 - type: item

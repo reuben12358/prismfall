@@ -160,19 +160,19 @@ events:
   post: false
   text: 'THE TETHERLINE. Cable crews only. Do not lean.
 
-    → Cloudstair Foot (724) · ↑ Skyreach Lower Gantries Lift (323)'
+    → Cloudstair Foot · ↑ Skyreach Lower Gantries Lift'
 - type: sign
   name: Lower Gantries Lift Sign
   at: [57, 7]
   post: false
-  text: 'SKYREACH CABLE LIFT — ↑ Lower Gantries (323).
+  text: 'SKYREACH CABLE LIFT — ↑ Lower Gantries.
 
     "Wind-dampeners locked. Keep hands inside the lift rail."'
 - type: sign
   name: Cloudstair Foot Sign
   at: [123, 36]
   post: false
-  text: 'THE CLOUDSTAIR — East Ahead (724).
+  text: 'THE CLOUDSTAIR — East Ahead.
 
     "Porters'' climb up the rock core to Skyreach''s Mast Ward."'
 - type: item

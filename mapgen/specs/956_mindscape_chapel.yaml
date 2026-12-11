@@ -91,7 +91,7 @@ events:
           - jump: [1, 0]
           wait: true
       - {script: pfm_mind_splash("Veiled woman")}
-      - 'Voice: (a man''s, through the light, very calm) Find the child.'
+      - 'Voice: Find the child.'
       - {script: pfm_memory_curtain}
       - {script: pfm_memory_off(40)}
       - {script: 'pfm_tone(230, 230, 240, 0, 0)'}

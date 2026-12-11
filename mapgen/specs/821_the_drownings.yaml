@@ -33,290 +33,176 @@ tileset: 55
 events:
 - type: warp
   name: Gate to Hanging Stair 1
-  at:
-  - 40
-  - 0
-  to:
-    map: 820
-    x: 36
-    y: 69
-    dir: up
+  at: [40, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
   se: Door exit
 - type: warp
   name: Gate to Hanging Stair 2
-  at:
-  - 41
-  - 0
-  to:
-    map: 820
-    x: 36
-    y: 69
-    dir: up
+  at: [41, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
   se: Door exit
 - type: warp
   name: Gate to Hanging Stair 3
-  at:
-  - 42
-  - 0
-  to:
-    map: 820
-    x: 36
-    y: 69
-    dir: up
+  at: [42, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
   se: Door exit
 - type: warp
   name: Gate to Hanging Stair 4
-  at:
-  - 43
-  - 0
-  to:
-    map: 820
-    x: 36
-    y: 69
-    dir: up
+  at: [43, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
   se: Door exit
 - type: warp
   name: Gate to Hanging Stair 5
-  at:
-  - 44
-  - 0
-  to:
-    map: 820
-    x: 36
-    y: 69
-    dir: up
+  at: [44, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
   se: Door exit
 - type: warp
   name: Pier to Underveil 1
-  at:
-  - 0
-  - 44
-  to:
-    map: 420
-    x: 74
-    y: 2
-    dir: down
+  at: [0, 44]
+  to: {map: 420, x: 74, y: 2, dir: down}
   se: Door enter
 - type: warp
   name: Pier to Underveil 2
-  at:
-  - 0
-  - 45
-  to:
-    map: 420
-    x: 74
-    y: 2
-    dir: down
+  at: [0, 45]
+  to: {map: 420, x: 74, y: 2, dir: down}
   se: Door enter
 - type: warp
   name: Pier to Underveil 3
-  at:
-  - 0
-  - 46
-  to:
-    map: 420
-    x: 74
-    y: 2
-    dir: down
+  at: [0, 46]
+  to: {map: 420, x: 74, y: 2, dir: down}
   se: Door enter
 - type: warp
   name: Pier to Underveil 4
-  at:
-  - 0
-  - 47
-  to:
-    map: 420
-    x: 74
-    y: 2
-    dir: down
+  at: [0, 47]
+  to: {map: 420, x: 74, y: 2, dir: down}
   se: Door enter
 - type: warp
   name: Pier to Underveil 5
-  at:
-  - 0
-  - 48
-  to:
-    map: 420
-    x: 74
-    y: 2
-    dir: down
+  at: [0, 48]
+  to: {map: 420, x: 74, y: 2, dir: down}
   se: Door enter
 - type: event
   name: Coastwatch Dive Master
-  at:
-  - 31
-  - 26
+  at: [31, 26]
   pages:
-  - graphic:
-      sprite: NPC 15
-      dir: down
+  - graphic: {sprite: NPC 15, dir: down}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Coastwatch Diver: Three deep-blue trenches drop straight down into Under the Drownings (822)\
-        \ — old Aurelian streets with fish swimming through the arches.\"))\npbMessage(_INTL(\"Coastwatch Diver: Surf out\
-        \ and use HM06 Dive anywhere over the dark indigo trenches, or take my winch bell straight down.\"))\nif pbConfirmMessage(_INTL(\"\
-        Descend in the diving bell to Under the Drownings (822)?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n\
-        \    $PokemonGlobal.surfing = false if $PokemonGlobal\n    $PokemonGlobal.diving = true if $PokemonGlobal\n    pbUpdateVehicle\
-        \ if defined?(pbUpdateVehicle)\n    $game_temp.player_new_map_id = 822\n    $game_temp.player_new_x = 31\n    $game_temp.player_new_y\
-        \ = 32\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"
+    - {script: "pbMessage(_INTL(\"Coastwatch Diver: Three deep-blue trenches drop straight down into Under the Drownings (822) — old Aurelian streets with fish swimming\
+        \ through the arches.\"))\npbMessage(_INTL(\"Coastwatch Diver: Surf out and use HM06 Dive anywhere over the dark indigo trenches, or take my winch bell straight\
+        \ down.\"))\nif pbConfirmMessage(_INTL(\"Descend in the diving bell to Under the Drownings (822)?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn\
+        \ do\n    $PokemonGlobal.surfing = false if $PokemonGlobal\n    $PokemonGlobal.diving = true if $PokemonGlobal\n    pbUpdateVehicle if defined?(pbUpdateVehicle)\n\
+        \    $game_temp.player_new_map_id = 822\n    $game_temp.player_new_x = 31\n    $game_temp.player_new_y = 32\n    $game_temp.player_new_direction = 8\n   \
+        \ $scene.transfer_player\n  end\nend"}
 - type: event
   name: Coastwatch Archive Door (838)
-  at:
-  - 71
-  - 18
+  at: [71, 18]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "acc = (defined?(pf_standing) ? pf_standing(:ACCORD).to_i : 0)\nif acc >= 4\n  if pbRgssExists?(\"Data/Map838.rxdata\"\
-        )\n    pbMessage(_INTL(\"The Accord seal recognizes your standing! The bronze Coastwatch bulkhead swings inward with\
-        \ a hiss of dry three-hundred-year-old air.\"))\n    pbSEPlay(\"Door enter\", 80, 100)\n    pbFadeOutIn do\n     \
-        \ $game_temp.player_new_map_id = 838\n      $game_temp.player_new_x = 17\n      $game_temp.player_new_y = 27\n   \
-        \   $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  else\n    pbMessage(_INTL(\"ACCORD\
-        \ ARCHIVE (838) — Your Accord standing unlocks the Coastwatch vault seal! Inside, Brann Holloway guards Maren's original\
-        \ Concordance Articles (Map 838 branch pending).\"))\n  end\nelse\n  pbMessage(_INTL(\"A heavy bronze Coastwatch vault\
-        \ door, exposed by the drained sea for the first time in three hundred years. Its Accord crest refuses to turn (requires\
-        \ high Accord Standing >= 4).\"))\nend"
+    - {script: "acc = (defined?(pf_standing) ? pf_standing(:ACCORD).to_i : 0)\nif acc >= 4\n  if pbRgssExists?(\"Data/Map838.rxdata\")\n    pbMessage(_INTL(\"The\
+        \ Accord seal recognizes your standing! The bronze Coastwatch bulkhead swings inward with a hiss of dry three-hundred-year-old air.\"))\n    pbSEPlay(\"Door\
+        \ enter\", 80, 100)\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 838\n      $game_temp.player_new_x = 17\n      $game_temp.player_new_y = 27\n\
+        \      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  else\n    pbMessage(_INTL(\"ACCORD ARCHIVE (838) — Your Accord standing\
+        \ unlocks the Coastwatch vault seal! Inside, Brann Holloway guards Maren's original Concordance Articles (Map 838 branch pending).\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        A heavy bronze Coastwatch vault door, exposed by the drained sea for the first time in three hundred years. Its Accord crest refuses to turn (requires high\
+        \ Accord Standing >= 4).\"))\nend"}
 - type: event
   name: Mudlark Collector
-  at:
-  - 41
-  - 48
+  at: [41, 48]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: left
+  - graphic: {sprite: NPC 20, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Mudlark: Sump went in a night. Fault pulled the plug.'
-    - 'Mudlark: Everything the Barons ever dropped in it''s lying out here. Cracked Poké Balls. Synchro-Collars. A grand piano.
-      I''m keeping the piano.'
+    commands: ['Mudlark: Sump went in a night. Fault pulled the plug.', 'Mudlark: Everything the Barons ever dropped in it''s lying out here. Cracked Poké Balls.
+        Synchro-Collars. A grand piano. I''m keeping the piano.']
 - type: event
   name: Stranded Grand Piano
-  at:
-  - 39
-  - 49
+  at: [39, 49]
   pages:
   - trigger: action
     through: true
-    commands:
-    - A salt-warped rosewood grand piano half-buried in tidal mud. Striking middle C rings out startlingly clear across the
-      Drownings.
+    commands: [A salt-warped rosewood grand piano half-buried in tidal mud. Striking middle C rings out startlingly clear across the Drownings.]
 - type: event
   name: 'Mega Stone: SWAMPERTITE'
-  at:
-  - 15
-  - 60
+  at: [15, 60]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "if $game_self_switches[[821, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only a smooth hollow in the mud-bank remains.\"\
-        ))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:SWAMPERTITE)\n  got = if defined?(pf_mega_stone)\n \
-        \   pf_mega_stone(:SWAMPERTITE, \"Half-buried in the warm tidal clay of the mud-bank islet: a glistening Swampertite!\"\
-        )\n  else\n    pbMessage(_INTL(\"Half-buried in the warm tidal clay of the mud-bank islet: a glistening Swampertite!\"\
-        ))\n    pbReceiveItem(:SWAMPERTITE)\n  end\n  if got\n    $game_self_switches[[821, @event_id, \"A\"]] = true\n  \
-        \  $game_map.need_refresh = true\n  end\nelsif $bag.has?(:SWAMPERTITE)\n  $game_self_switches[[821, @event_id, \"\
-        A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only a smooth hollow in the mud-bank remains.\"\
-        ))\nelse\n  pbMessage(_INTL(\"A mud-caked stone pulses beneath the tide-line of this surf islet — requires 15 Warden\
-        \ Badges to claim.\"))\nend"
-  - if:
-      selfswitch: A
+    - {script: "if $game_self_switches[[821, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only a smooth hollow in the mud-bank remains.\"))\nelsif $player && $player.badge_count\
+        \ >= 15 && !$bag.has?(:SWAMPERTITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:SWAMPERTITE, \"Half-buried in the warm tidal clay of the mud-bank\
+        \ islet: a glistening Swampertite!\")\n  else\n    pbMessage(_INTL(\"Half-buried in the warm tidal clay of the mud-bank islet: a glistening Swampertite!\"\
+        ))\n    pbReceiveItem(:SWAMPERTITE)\n  end\n  if got\n    $game_self_switches[[821, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\n\
+        elsif $bag.has?(:SWAMPERTITE)\n  $game_self_switches[[821, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only a smooth hollow\
+        \ in the mud-bank remains.\"))\nelse\n  pbMessage(_INTL(\"A mud-caked stone pulses beneath the tide-line of this surf islet — requires 15 Warden Badges to\
+        \ claim.\"))\nend"}
+  - if: {selfswitch: A}
     trigger: action
     through: true
-    commands:
-    - Only a smooth hollow in the mud-bank remains.
+    commands: [Only a smooth hollow in the mud-bank remains.]
 - type: trainer
   name: Old Fisher Aegir
-  at:
-  - 22
-  - 36
+  at: [22, 36]
   sprite: trainer_FISHERMAN
   dir: right
   sight: 3
-  trainer:
-  - FISHERMAN
-  - Aegir
+  trainer: [FISHERMAN, Aegir]
   intro: Thirty years I cast off these pilings, and now I can walk to my best fishing hole! Let's see what you caught!
   after: Ha! Strong line you've got. Try Diving in those indigo trenches if you want to see real sunken Aurelia!
   field: WATER_SURFACE
 - type: trainer
   name: Puddle Swimmer Ondine
-  at:
-  - 45
-  - 45
+  at: [45, 45]
   sprite: trainer_SWIMMER_F
   dir: up
   sight: 4
-  trainer:
-  - SWIMMER_F
-  - Ondine
+  trainer: [SWIMMER_F, Ondine]
   intro: The tide-line's a hundred yards out, so we're claiming the deep puddle-lakes! Ready for a Water Surface clash?
   after: Made a splash! Watch your step around the broken Aurelian arches — the stone's slick with kelp.
   field: WATER_SURFACE
 - type: trainer
   name: Mudlark Rolf
-  at:
-  - 63
-  - 41
+  at: [63, 41]
   sprite: trainer_SAILOR
   dir: left
   sight: 3
-  trainer:
-  - SAILOR
-  - Rolf
-  intro: Finders keepers on the drained coast! If you want past my salvage claim toward the Coastwatch cliff, battle me for
-    it!
+  trainer: [SAILOR, Rolf]
+  intro: Finders keepers on the drained coast! If you want past my salvage claim toward the Coastwatch cliff, battle me for it!
   after: Fair salvage! That old bronze door up the cliff stairs has the Accord's crest stamped right on it.
   field: WATER_SURFACE
 - type: event
   name: Drownings Wharf Medic
-  at:
-  - 37
-  - 16
+  at: [37, 16]
   pages:
-  - graphic:
-      sprite: NPC 06
-      dir: down
+  - graphic: {sprite: NPC 06, dir: down}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Coastwatch Medic: The drained Sump stinks of salt and old poison. Want me to patch up your\
-        \ party before you cross?\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal\
-        \ party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Coastwatch Medic:\
-        \ Good as new. Keep Dive ready if you head into the trenches!\"))\nend"
+    - {script: "pbMessage(_INTL(\"Coastwatch Medic: The drained Sump stinks of salt and old poison. Want me to patch up your party before you cross?\"))\nif pbConfirmMessage(_INTL(\"\
+        Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
+        Coastwatch Medic: Good as new. Keep Dive ready if you head into the trenches!\"))\nend"}
 - type: sign
   name: Drownings Sign
-  at:
-  - 45
-  - 16
+  at: [45, 16]
   post: false
-  text: 'THE DROWNINGS (Route 32) — West Pier: Underveil Lantern Tiers (420). Deep Trenches: Dive to Under the Drownings (822)
-    & Aurelia (824).'
+  text: 'THE DROWNINGS (Route 32) — West Pier: Underveil Lantern Tiers. Deep Trenches: Dive to Under the Drownings & Aurelia.'
 - type: sign
   name: Coastwatch Cliff Plaque
-  at:
-  - 65
-  - 21
+  at: [65, 21]
   post: false
   text: COASTWATCH ARCHIVE VAULT — Sealed AF 0 by the Accord. High Standing required.
 - type: item
   name: Item 821 DiveBall
-  at:
-  - 68
-  - 52
+  at: [68, 52]
   item: DIVEBALL
 - type: item
   name: Item 821 BigPearl
-  at:
-  - 12
-  - 49
+  at: [12, 49]
   item: BIGPEARL
 - type: item
   name: Hidden 821 MysticWater
-  at:
-  - 49
-  - 53
+  at: [49, 53]
   item: MYSTICWATER
   hidden: true
 raw: data/raw/821.npy

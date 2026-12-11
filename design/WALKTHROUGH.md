@@ -552,6 +552,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 *Bag: Super Potion; IV 18/20.*
 
+*Meloetta's Matinee (Standard and Hard): two bars. When the first breaks, the curtain falls on the Aria and she dances the rest in **Pirouette Forme** (Fighting; Low Sweep, Quick Attack, Headbutt, Aerial Ace); on Hard she also gets +1 Speed. Casual: one bar.*
+
 - **Hard:** Smeargle 27 @Focus Sash, Chatot 29 @Throat Spray, Hisuian Zorua 29 @Synthetic Seed, Ditto 28 @Quick Powder, Kecleon 29 @Sitrus Berry, Meloetta 30 @Sitrus Berry
 - **Casual:** Smeargle 21 @Oran Berry, Chatot 24 @Oran Berry, Hisuian Zorua 24 @Oran Berry, Meloetta 27
 

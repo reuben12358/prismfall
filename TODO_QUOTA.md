@@ -828,7 +828,9 @@ Added 2026-12-11 (later), Reuben on crests: "u can start work on it right now".
 Added 2026-12-11 (later), Reuben: "work on other balance items, start looking for parts of the story where the story itself is weak / look for necessary boss fights and optional boss fights and find ways to creatively buff them".
 
 - [x] **Boss audit** (design/BOSS_AUDIT.md): every boss fight listed with what it does. Hard: every Warden's ace (Brann locked, unchanged) is a 2-bar boss with a sigil of its own (`104_Boss_HardWardens.rb`, `run_warden_sigils.rb` 7/7). The eight optional event bosses' breaks now do something that belongs to them (`017_Trials_BossMoments.rb`, `run_boss_moments.rb` 10/10). run_checks: 41 checks, 0 failed.
-- [ ] Reuben to pick: Dorian's Matinee (1 bar, no break), Kyogre (weather) breaks, Hollow admin flickers, Standard Warden last-Pokémon moments (BOSS_AUDIT.md, "Still worth a look").
+- [x] Second boss pass (Reuben: "get to it then!"): Dorian's Matinee has a second act (Pirouette Forme; Hard +1 Speed), every Warden on Standard has a last stand (line + sigil effect on the last Pokémon; Brann locked), Thistle and Sable flicker the Bleed; Kyogre (weather) left as the scripted Ch11 loss. `run_warden_sigils.rb` 15/15.
 - [x] **Story weak spots** (design/STORY_WEAK_SPOTS.md): eight spots with fixes (Teo absent at Wenlow's death; Juno and Kestrel absent Ch16-19; Idris and Imre faceless; Ilsa-Sigrun and Odessa-Nyx with no middle; Kaito's gaps; Brisk; Hesper; minor).
-- [ ] Reuben to pick which story fixes to do; Gemini writes the scenes (`gemini_recommends/2026-12-11_claude-story-weak-spots/NOTES.md`); Claude stages them.
-
+- [x] Story weak-spot scenes written into the scripts (Reuben: "work on improving it!"): STORY_WEAK_SPOTS.md, Status. Brisk staged in game (Ch9).
+- [ ] (Gemini) polish the new scenes; (Claude) stage them on the maps.
+- [x] **Dialogue pass** (design/DIALOGUE_PASS.md): `layouts/story_zz_dialogue_pass.py` removes stage directions from spoken lines and names, splits walls of text, strips map numbers and field ids from signs; ~360 lines on 132 maps, rebuilt.
+- [ ] (Gemini) floor codes in speech, menu-like signpost NPCs, repeated puzzle examine text (DIALOGUE_PASS.md, Left for Gemini).

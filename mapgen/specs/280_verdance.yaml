@@ -94,7 +94,7 @@ events:
   name: West Bridleway Sign
   at: [5, 44]
   post: false
-  text: 'WEST BRIDLEWAY — ← The Hart''s Run (700) & The Hoarwood.
+  text: 'WEST BRIDLEWAY — ← The Hart''s Run & The Hoarwood.
 
     Royal Hunt Road toward Isenmar.'
 - type: warp

@@ -38,23 +38,22 @@ events:
   - commands:
     - if: pfm_get(:ch13_court).to_i == 1 || pfm_get(:ch13_court).to_i == 2
       then:
-      - &id005 {script: pfm_fade_out(0)}
-      - &id006 {script: 'pfm_cast({ "Valen (court)" => ["VALEN", 13, 6, 2], "Ilsa (court)" => ["ILSA", 15, 7, 2], "Clerk (court)" => ["NPC 22", 11, 9, 2], "Rowan
-          (court)" => ["ROWAN", 13, 10, 8], "Guard (court) 1" => ["trainer_WARDGUARD", 12, 10, 8], "Guard (court) 2" => ["trainer_WARDGUARD", 14, 10, 8], "Juno (court)"
-          => ["JUNO", 8, 13, 6], "Kaito (court)" => ["KAITO", 8, 14, 6], "Celestine (court)" => ["CELESTINE", 8, 15, 6], "Sigrun (court)" => ["SIGRUN", 8, 16, 6],
-          "Ellery (court)" => ["trainer_CANTOR", 16, 15, 8], "Chorister (court) 1" => ["trainer_CANTOR", 15, 16, 8], "Chorister (court) 2" => ["trainer_CANTOR", 16,
-          16, 8], "Chorister (court) 3" => ["trainer_CANTOR", 17, 16, 8], "Ossarian (court)" => ["trainer_GENTLEMAN", 18, 13, 4], "Thane observer (court)" => ["NPC
-          26", 19, 14, 4], "Dominar envoy (court)" => ["NPC 20", 18, 15, 4], "Lawyer (court) 1" => ["trainer_MERIDIAN_AGENT_M", 19, 12, 4], "Lawyer (court) 2" =>
-          ["trainer_MERIDIAN_AGENT_M", 20, 12, 4], "Press (court)" => ["NPC 14", 21, 14, 4], "Grey hat (court)" => ["NPC 12", 19, 16, 4] })'}
-      - &id007 {script: 'pfm_event("Juno (court)").opacity = 0 if pf_choice(:ch13_rowan_testimony) == :condemn && pfm_get(:ch13_court).to_i == 2'}
-      - &id008
-        move:
+      - {script: pfm_fade_out(0)}
+      - {script: 'pfm_cast({ "Valen (court)" => ["VALEN", 13, 6, 2], "Ilsa (court)" => ["ILSA", 15, 7, 2], "Clerk (court)" => ["NPC 22", 11, 9, 2], "Rowan (court)"
+          => ["ROWAN", 13, 10, 8], "Guard (court) 1" => ["trainer_WARDGUARD", 12, 10, 8], "Guard (court) 2" => ["trainer_WARDGUARD", 14, 10, 8], "Juno (court)" =>
+          ["JUNO", 8, 13, 6], "Kaito (court)" => ["KAITO", 8, 14, 6], "Celestine (court)" => ["CELESTINE", 8, 15, 6], "Sigrun (court)" => ["SIGRUN", 8, 16, 6], "Ellery
+          (court)" => ["trainer_CANTOR", 16, 15, 8], "Chorister (court) 1" => ["trainer_CANTOR", 15, 16, 8], "Chorister (court) 2" => ["trainer_CANTOR", 16, 16, 8],
+          "Chorister (court) 3" => ["trainer_CANTOR", 17, 16, 8], "Ossarian (court)" => ["trainer_GENTLEMAN", 18, 13, 4], "Thane observer (court)" => ["NPC 26", 19,
+          14, 4], "Dominar envoy (court)" => ["NPC 20", 18, 15, 4], "Lawyer (court) 1" => ["trainer_MERIDIAN_AGENT_M", 19, 12, 4], "Lawyer (court) 2" => ["trainer_MERIDIAN_AGENT_M",
+          20, 12, 4], "Press (court)" => ["NPC 14", 21, 14, 4], "Grey hat (court)" => ["NPC 12", 19, 16, 4] })'}
+      - {script: 'pfm_event("Juno (court)").opacity = 0 if pf_choice(:ch13_rowan_testimony) == :condemn && pfm_get(:ch13_court).to_i == 2'}
+      - move: &id003
           who: player
           route:
           - {script: 'moveto(15, 11)'}
           - turn_up
           wait: true
-      - &id009 {script: '$game_player.center($game_player.x, $game_player.y)'}
+      - {script: '$game_player.center($game_player.x, $game_player.y)'}
       - {script: 'pfm_tone(-4, -2, 10, 14, 40)'}
       - if: pfm_get(:ch13_court).to_i == 1
         then:
@@ -85,7 +84,7 @@ events:
             who: Clerk (court)
             route: [through_on, down 6, left 2, turn_left]
             wait: true
-        - '\pf[CELESTINE,happy,,Celestine (court)]Celestine: (when the clerk comes to her) I can''t lie anyway. It''d be rude to pretend.'
+        - '\pf[CELESTINE,happy,,Celestine (court)]Celestine: I can''t lie anyway. It''d be rude to pretend.'
         - move:
             who: Clerk (court)
             route: [right 2, up 6, turn_down, through_off]
@@ -99,7 +98,7 @@ events:
             - jump: [0, 0]
             wait: true
         - {script: 'pbSEPlay("Anim/metal", 70, 50)'}
-        - '\pf[ROWAN,neutral,,Rowan (court)]Rowan: (standing as far as the chain lets him) I wanted to pull the nails.'
+        - '\pf[ROWAN,neutral,,Rowan (court)]Rowan: I wanted to pull the nails.'
         - 'Rowan: I was wrong about how.'
         - 'Rowan: I was not wrong about why.'
         - if: pfm?(:wicks_letter_delivered)
@@ -108,7 +107,7 @@ events:
               who: Rowan (court)
               route: [turn_left]
               wait: true
-          - '\pf[ROWAN,sad,,Rowan (court)]Rowan: (to the Wardens'' row, quieter) Wick says the faithful are fed. Tell him I read it. Tell him twice.'
+          - '\pf[ROWAN,sad,,Rowan (court)]Rowan: Wick says the faithful are fed. Tell him I read it. Tell him twice.'
           - move:
               who: Rowan (court)
               route: [turn_up]
@@ -200,15 +199,13 @@ events:
         - choices: [Condemn him., Plead for mercy., Refuse to testify.]
           branches:
           - - {script: 'pf_choose(:ch13_rowan_testimony, :condemn)'}
-            - &id001
-              move:
+            - move: &id001
                 who: player
                 route: [up]
                 wait: true
-            - &id002 {script: '4.times { |i| pbSEPlay("Voice - Player", 70, 96 + i * 6); pbWait(0.55) }'}
-            - &id003 {wait: 30}
-            - &id004
-              move:
+            - {script: '4.times { |i| pbSEPlay("Voice - Player", 70, 96 + i * 6); pbWait(0.55) }'}
+            - {wait: 30}
+            - move: &id002
                 who: player
                 route: [down, turn_up]
                 wait: true
@@ -242,10 +239,10 @@ events:
                 - {opacity: 0}
                 wait: true
           - - {script: 'pf_choose(:ch13_rowan_testimony, :mercy)'}
-            - *id001
-            - *id002
-            - *id003
-            - *id004
+            - move: *id001
+            - {script: '4.times { |i| pbSEPlay("Voice - Player", 70, 96 + i * 6); pbWait(0.55) }'}
+            - {wait: 30}
+            - move: *id002
             - {wait: 40}
             - {script: 'pfm_face("Valen (court)", "Ilsa (court)")'}
             - {wait: 40}
@@ -253,7 +250,7 @@ events:
                 who: Valen (court)
                 route: [turn_down]
                 wait: true
-            - '\pf[VALEN,neutral,,Valen (court)]Valen: (after a long pause, and a look at Ilsa, who gives nothing back) House arrest. In Verdance.'
+            - '\pf[VALEN,neutral,,Valen (court)]Valen: House arrest. In Verdance.'
             - 'Valen: In the custody of the Warden of the Meadow Plate.'
             - 'Valen: To be sealed at the evening session.'
             - {script: 'pf_emote("Juno (court)", :exclaim)'}
@@ -311,7 +308,7 @@ events:
         - {script: pbBGMFade(1.5)}
         - {script: 'pfm_tone(-20, -6, 24, 40, 30)'}
         - {wait: 40}
-        - '\pf[ILSA,neutral,,Ilsa (court)]Ilsa: (not loudly; everybody hears it) Someone in this room recognises that box.'
+        - '\pf[ILSA,neutral,,Ilsa (court)]Ilsa: Someone in this room recognises that box.'
         - {script: 'pfm_face("Ilsa (court)", "Grey hat (court)")'}
         - 'Ilsa: Someone in the public gallery. Third row. Grey hat.'
         - '\pf[ILSA,angry,,Ilsa (court)]Ilsa: Sable is Sabine Kroll. Meridian Special Accounts.'
@@ -354,7 +351,7 @@ events:
         - {wait: 20}
         - if: pfm_ch13_kroll == true
           then:
-          - '\pf[KROLL,smug,,Grey hat (court)]Kroll: (as the guards close in) Inquiry. There''ll be an inquiry. You''ll see.'
+          - '\pf[KROLL,smug,,Grey hat (court)]Kroll: Inquiry. There''ll be an inquiry. You''ll see.'
           - {script: 'pbSEPlay("Anim/Smokescreen", 90, 80)
 
               pfm_glow(70, 70, 76, 10, 24)'}
@@ -418,11 +415,17 @@ events:
   - commands:
     - if: pfm_get(:ch13_court).to_i == 4
       then:
-      - *id005
-      - *id006
-      - *id007
-      - *id008
-      - *id009
+      - {script: pfm_fade_out(0)}
+      - {script: 'pfm_cast({ "Valen (court)" => ["VALEN", 13, 6, 2], "Ilsa (court)" => ["ILSA", 15, 7, 2], "Clerk (court)" => ["NPC 22", 11, 9, 2], "Rowan (court)"
+          => ["ROWAN", 13, 10, 8], "Guard (court) 1" => ["trainer_WARDGUARD", 12, 10, 8], "Guard (court) 2" => ["trainer_WARDGUARD", 14, 10, 8], "Juno (court)" =>
+          ["JUNO", 8, 13, 6], "Kaito (court)" => ["KAITO", 8, 14, 6], "Celestine (court)" => ["CELESTINE", 8, 15, 6], "Sigrun (court)" => ["SIGRUN", 8, 16, 6], "Ellery
+          (court)" => ["trainer_CANTOR", 16, 15, 8], "Chorister (court) 1" => ["trainer_CANTOR", 15, 16, 8], "Chorister (court) 2" => ["trainer_CANTOR", 16, 16, 8],
+          "Chorister (court) 3" => ["trainer_CANTOR", 17, 16, 8], "Ossarian (court)" => ["trainer_GENTLEMAN", 18, 13, 4], "Thane observer (court)" => ["NPC 26", 19,
+          14, 4], "Dominar envoy (court)" => ["NPC 20", 18, 15, 4], "Lawyer (court) 1" => ["trainer_MERIDIAN_AGENT_M", 19, 12, 4], "Lawyer (court) 2" => ["trainer_MERIDIAN_AGENT_M",
+          20, 12, 4], "Press (court)" => ["NPC 14", 21, 14, 4], "Grey hat (court)" => ["NPC 12", 19, 16, 4] })'}
+      - {script: 'pfm_event("Juno (court)").opacity = 0 if pf_choice(:ch13_rowan_testimony) == :condemn && pfm_get(:ch13_court).to_i == 2'}
+      - move: *id003
+      - {script: '$game_player.center($game_player.x, $game_player.y)'}
       - {script: 'pfm_event("Juno (court)").opacity = 255
 
           pfm_event("Grey hat (court)").opacity = 0 if pf_flag(:IRONREACH_EVIDENCE)'}

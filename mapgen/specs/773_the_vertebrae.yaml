@@ -186,23 +186,23 @@ events:
   name: South Vertebrae Trailhead Sign
   at: [28, 117]
   post: false
-  text: 'THE VERTEBRAE (Ossaria, :MOUNTAIN).
+  text: 'THE VERTEBRAE (Ossaria).
 
-    ↑ Cragholm Lift Towers (360) · ← The Jawbone Ridge (780) · ↓ Spinefall Gorge (761)
+    ↑ Cragholm Lift Towers · ← The Jawbone Ridge · ↓ Spinefall Gorge
 
     ''Each drum a step, each step a bone.'''
 - type: sign
   name: West Jawbone Spur Sign
   at: [6, 56]
   post: false
-  text: '← WEST RIDGE SPUR: THE JAWBONE RIDGE (780) & VIGIL (770).
+  text: '← WEST RIDGE SPUR: THE JAWBONE RIDGE & VIGIL.
 
     Mind the toothed cliffs and western smoke.'
 - type: sign
   name: North Cragholm Rim Sign
   at: [28, 5]
   post: false
-  text: '↑ CRAGHOLM CANYON CAPITAL (360).
+  text: '↑ CRAGHOLM CANYON CAPITAL.
 
     Meridian Deep Works notice: Authorised personnel — MIND YOUR HEADS.'
 - type: item

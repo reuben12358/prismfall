@@ -680,5 +680,5 @@ events:
   name: Caldera Rim Sign
   at: [24, 47]
   post: false
-  text: THE CINDERHORN CALDERA — Open Summit Crater. ↑ Summit Brazier Altar (drain C2 & C3 on 2F) · ← Mastery Ledge (drain C1 on 2F) · ↓ Cinderhorn 2F (665).
+  text: THE CINDERHORN CALDERA — Open Summit Crater. ↑ Summit Brazier Altar (drain C2 & C3 on 2F) · ← Mastery Ledge (drain C1 on 2F) · ↓ Cinderhorn 2F.
 raw: data/raw/666.npy

@@ -35,7 +35,7 @@ events:
   post: false
   text: 'DOMINAR''S TOLL — Ashkaar Border Fortress (Road 19: The Pilgrim Road).
 
-    West Ridge: The Pilgrim Pass (880)  |  East Canyon: The Rainbow Scar (868).'
+    West Ridge: The Pilgrim Pass  |  East Canyon: The Rainbow Scar.'
 - type: sign
   name: Toll-Keepers Ledger Plaque
   at: [23, 31]
@@ -47,7 +47,7 @@ events:
   name: West Pass Marker
   at: [8, 16]
   post: false
-  text: 'WEST: THE PILGRIM PASS (880) — Eighteen Wayside Shrines ahead. Keep your fire dry across the Leach.'
+  text: 'WEST: THE PILGRIM PASS — Eighteen Wayside Shrines ahead. Keep your fire dry across the Leach.'
 - type: event
   name: To Rainbow Scar 1
   at: [95, 47]

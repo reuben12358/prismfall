@@ -63,7 +63,7 @@ events:
   post: false
   text: 'THE GLASSFALL SCAR (AF 290) — Roped off for ten years beneath the arena''s shadow.
 
-    Here all eighteen Imprints bleed together in quiet glass. East Veil: Return to Sovereign''s Ascent 2F (885).'
+    Here all eighteen Imprints bleed together in quiet glass. East Veil: Return to Sovereign''s Ascent 2F.'
 - type: warp
   name: Return to Ascent 2F 1
   at: [38, 18]

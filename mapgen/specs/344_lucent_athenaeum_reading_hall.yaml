@@ -84,7 +84,7 @@ events:
           route: [turn_left, wait 10, turn_down]
           wait: true
       - {script: 'pbSEPlay("GUI storage put down", 40, 130)'}
-      - '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: (quietly, putting her earmuffs straight) Someone sealed a memory in you. A long time ago.'
+      - '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: Someone sealed a memory in you. A long time ago.'
       - 'Ilsa: I can hear the seal. It''s very well made.'
       - {script: 'pbSEPlay("Ring Glass Harmonic", 60, 90)'}
       - var: [CH13_STEP, 4]
@@ -186,7 +186,7 @@ events:
           - 'Kaito: A fist is a promise. Don''t make one you won''t keep.'
         - - {script: 'pf_choose(:ch13_kaito, :spare)'}
           - {wait: 50}
-          - '\pf[KAITO,neutral,,Warden Kaito]Kaito: (after a long time) ...Maybe. Maybe not tomorrow.'
+          - '\pf[KAITO,neutral,,Warden Kaito]Kaito: ...Maybe. Maybe not tomorrow.'
           - move:
               who: Warden Kaito
               route: [turn_up, wait 30, turn_left]
@@ -446,7 +446,7 @@ events:
         wait: true
     - {script: 'pfm_tone(14, 14, 20, 60, 30)'}
     - {wait: 40}
-    - '\pf[ILSA,sad,dots,Provost Ilsa Marr]Ilsa: (very quietly) The man in white was my father.'
+    - '\pf[ILSA,sad,dots,Provost Ilsa Marr]Ilsa: The man in white was my father.'
     - 'Ilsa: I''ve known for ten years.'
     - 'Ilsa: I read it out of him at my mother''s funeral, the winter after the Glassfall.'
     - 'Ilsa: I was twenty-one. I never said a word.'
@@ -460,7 +460,7 @@ events:
         - wait 12
         - turn_left
         wait: true
-    - 'Ilsa: (putting the earmuffs back on) The trial''s in the morning.'
+    - 'Ilsa: The trial''s in the morning.'
     - 'Ilsa: He''ll be sitting at the top of the court in that white coat, presiding. And I''ll be sitting next to him, and I''ll be hosting it, and neither of us
       will say anything at all. That''s the family business.'
     - if: pf_choice(:ch13_remember) == :not_yet

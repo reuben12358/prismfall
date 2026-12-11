@@ -249,7 +249,7 @@ events:
   name: Wormwood Lea South Sign
   at: [34, 50]
   post: false
-  text: SOUTH TO THE GUTTERFALL (633) — Steep escarpment drop into Nadir & Mirefen.
+  text: SOUTH TO THE GUTTERFALL — Steep escarpment drop into Nadir & Mirefen.
 - type: sign
   name: Ironway Ford Sign
   at: [61, 18]
@@ -264,7 +264,7 @@ events:
   name: Pilgrim Bridge Sign
   at: [9, 45]
   post: false
-  text: WEST TO THE PILGRIM PASS (880) — Crownland Sovereign Bridge.
+  text: WEST TO THE PILGRIM PASS — Crownland Sovereign Bridge.
 - type: item
   name: Item 634 LeafStone
   at: [60, 38]

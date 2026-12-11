@@ -23,7 +23,7 @@ Every break still cures the ace's status, clears its lowered stats and gives +1 
 | Gym | Warden | Sigil |
 |---|---|---|
 | 1 | Kaito | the Colosseum chants: +1 Attack, the player's screens shatter |
-| 2 | Dorian | "Act Two!": +1 Speed |
+| 2 | Dorian | his Matinee's second act (below) adds +1 Speed |
 | 3 | Tamsin | a Sticky Web under the player |
 | 4 | Marisol | rain |
 | 5 | Rook | Electric Terrain |
@@ -67,12 +67,14 @@ and Zygarde (Order: Complete at the last bar), Arceus (Prism Arena, AI script, r
 
 **Optional.** The eight event bosses above.
 
-## Still worth a look (not changed; ideas for Reuben)
+## Second pass (2026-12-11, Reuben: "get to it then!")
 
-- **Dorian's Matinee** has one bar and no break at all.
-- **Kyogre (weather)** (`KYOGRE_WEATHER`) has five bars and no break effects.
-- **Hollow and Meridian admins** (Thistle, Sable, Brisk, Quent) are plain trainer fights apart from Quent's NULL; a
-  flicker (Kestrel's K6 mechanism: the field flickers to another for a round when their n-th Pokémon enters) would
-  suit the Hollow's Bleed work.
-- **Story hooks for Wardens on Standard**: Celestine (Ruin) and Nyx (Ruin) have last-Pokémon / inverse moments; a
-  last-Pokémon line and field stage for every Warden on Standard is the next step if Hard's sigils feel right.
+| Fight | Now | Where |
+|---|---|---|
+| **Dorian's Matinee** (Gym 2 Meloetta) | Standard and Hard: two bars. At the break the curtain falls on the Aria ("Intermission's over, darling! Act Two!") and Meloetta dances the rest as **Pirouette Forme** (Low Sweep, Quick Attack, Headbutt, Aerial Ace); a Relic Song can't turn it back. Hard adds his sigil, +1 Speed. Casual: the one-bar Matinee. Stats still scaled for Badge 2 | `111_Boss_DorianMatinee.rb` |
+| **Every Warden on Standard** (Brann locked, Dorian has his Act Two) | a **last stand**: when the gym team is down to its last Pokémon the Warden says one line and their sigil's field effect lands once (Marisol's rain, Bastian's Stealth Rock, Odessa's tailwind...), with no second bar. Hard keeps the sigil at the break instead | `104_Boss_HardWardens.rb` (`LAST_STANDS`) |
+| **The Hollow's admins** | **Thistle** at the Briarwick pylon cuts the feed line when her third Pokémon comes out, and **Sable** at the Conclave grinds a sliver of Plate: the Bleed comes through for a round (Kestrel's K6 flicker) | `013_FieldEffects_StoryHooks.rb` (`FLICKERS`) |
+| Kyogre (weather) | unchanged on purpose: it is the Ch11 game-over fight (one round, then `GO_WEATHER`), not a boss to beat | — |
+
+Tested in `run_warden_sigils.rb` (15 checks: sigils on Hard, last stands on Standard, Brann untouched, Dorian's
+second act on both, Thistle's flicker).

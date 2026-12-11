@@ -672,8 +672,8 @@ events:
       - ['\pf[LARCH,sad,,Larch (chestnuts)]Larch: No. Neither do I. That''s the bit I don''t like.']
       - ['\pf[LARCH,sad,,Larch (chestnuts)]Larch: All right. Go to bed.', 'Larch: I''m going to write something down and then pretend I didn''t.']
       cancel: 3
-    - 'FIELD NOTES: "Brann reset the Crown''s stone ten years ago. It was ''smaller than it should''ve been''. Something in me answered when he said it. I don''t
-      know what that means. I''m writing it down so I can''t pretend I didn''t hear it."'
+    - 'FIELD NOTES: "Brann reset the Crown''s stone ten years ago. It was ''smaller than it should''ve been''. Something in me answered when he said it.'
+    - 'FIELD NOTES: I don''t know what that means. I''m writing it down so I can''t pretend I didn''t hear it."'
     - var: [CH8_STEP, 8]
     - {script: pfm_fade_in(30)}
     trigger: autorun

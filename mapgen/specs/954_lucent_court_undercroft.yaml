@@ -259,12 +259,12 @@ events:
               route: [through_on, up, up, up, up, up, up, up, turn_up, through_off]
               wait: true
           - {wait: 30}
-          - '\pf[JUNO,crying,,Juno (undercroft)]Juno: (not loudly) Uncle Rowan.'
+          - '\pf[JUNO,crying,,Juno (undercroft)]Juno: Uncle Rowan.'
           - move:
               who: player
               route: [turn_right]
               wait: true
-          - '\pf[MARCHETTI,neutral,dots,Marchetti (undercroft)]Marchetti: (on the floor, bleeding, to you, only) I owe you a life.'
+          - '\pf[MARCHETTI,neutral,dots,Marchetti (undercroft)]Marchetti: I owe you a life.'
           - var: [ROWAN_STATUS, 6]
         cancel: 0
       - switch: [CH13_FAULT, true]

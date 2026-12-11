@@ -111,12 +111,12 @@ events:
   name: East Spire Direction Sign
   at: [82, 36]
   post: false
-  text: 'EAST: CONCORDANCE SPIRE (UNDER CONSTRUCTION)  |  NORTHEAST: FESTIVAL GROUNDS — COURT OF EIGHT PAVILIONS.'
+  text: 'EAST: CONCORDANCE SPIRE (UNDER CONSTRUCTION) | NORTHEAST: FESTIVAL GROUNDS — COURT OF EIGHT PAVILIONS.'
 - type: sign
   name: West Market Direction Sign
   at: [8, 36]
   post: false
-  text: 'WEST: LOWER CROWNHAVEN MARKET RING  |  SOUTHWEST: PILGRIMS'' QUARTER.'
+  text: 'WEST: LOWER CROWNHAVEN MARKET RING | SOUTHWEST: PILGRIMS'' QUARTER.'
 - type: warp
   name: To Eighteen Gates 1
   at: [44, 5]

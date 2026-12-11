@@ -184,7 +184,7 @@ events:
   name: Ironway East Sign
   at: [71, 34]
   post: false
-  text: THE IRONWAY — Elowen / Ashkaar Ore-Rail Pass. → The Ashmarch & Cindervault (660) · ← Leach Ford & Ironreach.
+  text: THE IRONWAY — Elowen / Ashkaar Ore-Rail Pass. → The Ashmarch & Cindervault · ← Leach Ford & Ironreach.
 - type: sign
   name: Leach Ford Truce Sign
   at: [8, 44]

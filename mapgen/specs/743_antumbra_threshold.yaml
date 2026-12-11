@@ -326,7 +326,7 @@ events:
   name: Threshold Crossroads Sign
   at: [35, 42]
   post: false
-  text: ANTUMBRA THRESHOLD (Borderland H, :INVERSE). ↑ Monolith Gateway & Widdershins Walk (755) · → Looking-Glass Wood (752) · ↓ Mirror Mere (742).
+  text: ANTUMBRA THRESHOLD (Borderland H). ↑ Monolith Gateway & Widdershins Walk · → Looking-Glass Wood · ↓ Mirror Mere.
 - type: sign
   name: Mirror-Writing Signpost
   at: [41, 24]
@@ -384,7 +384,7 @@ events:
           who: Archseer Dask
           route: [turn_up]
           wait: true
-      - '\pf[DASK,neutral,,Archseer Dask]Dask: (ahead, not turning) Behind, welcome.'
+      - '\pf[DASK,neutral,,Archseer Dask]Dask: Behind, welcome.'
       - choices: [Look back., Keep walking.]
         branches:
         - - {script: pf_warn("Dask gave one rule for the Threshold. The voice behind you knows your name.")}

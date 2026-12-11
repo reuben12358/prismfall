@@ -308,7 +308,7 @@ events:
   post: false
   text: 'THE SLAG MESA (Borderland Elowen/Zenith, :WASTELAND).
 
-    ↓ The Hush (808) · ← The Noonless Road (800) · → Smokestack Parade & Cogsworth (811)'
+    ↓ The Hush · ← The Noonless Road · → Smokestack Parade & Cogsworth'
 - type: sign
   name: West Noonless Gate Sign
   at: [6, 26]
@@ -325,7 +325,7 @@ events:
   name: East Smokestack Parade Sign
   at: [79, 25]
   post: false
-  text: → THE SMOKESTACK PARADE (811) -> COGSWORTH FOUNDRY DISTRICT (400).
+  text: → THE SMOKESTACK PARADE -> COGSWORTH FOUNDRY DISTRICT.
 - type: item
   name: Item BLACKSLUDGE
   at: [14, 21]

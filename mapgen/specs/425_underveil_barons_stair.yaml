@@ -1927,7 +1927,7 @@ events:
   name: Barons Stair Sign
   at: [14, 47]
   post: false
-  text: BARONS' STAIR — Vertical Ascent to the Bell Tower of Aurel (426). Watch your step on the wet iron treads.
+  text: BARONS' STAIR — Vertical Ascent to the Bell Tower of Aurel. Watch your step on the wet iron treads.
 - type: event
   name: Shield line 1
   pages:

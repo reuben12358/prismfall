@@ -20,9 +20,9 @@ events:
   name: Gloamwood North Sign
   at: [66, 7]
   post: false
-  text: 'THE GLOAMWOOD — Road 18: The Truce Road (:FAIRY_TALE).
+  text: 'THE GLOAMWOOD — Road 18: The Truce Road.
 
-    North: Gloaming (440)  |  South-East: The Thornwar Marches (861) & Thornwatch (870).'
+    North: Gloaming  |  South-East: The Thornwar Marches & Thornwatch.'
 - type: sign
   name: Moon-Moth Pond Sign
   at: [41, 34]

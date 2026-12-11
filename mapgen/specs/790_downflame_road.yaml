@@ -210,7 +210,7 @@ events:
   post: false
   text: '↑ GRAVENMOOR (380, Antumbra).
 
-    DOWNFLAME ROAD (790, :INVERSE) — ''Downhill both ways; mind the hanging flames.'''
+    DOWNFLAME ROAD — ''Downhill both ways; mind the hanging flames.'''
 - type: sign
   name: Hilltop Lantern Hospice Sign
   at: [37, 14]
@@ -220,7 +220,7 @@ events:
   name: East Hindmoor Gate Sign
   at: [76, 26]
   post: false
-  text: '→ HINDMOOR (781) & VIGIL (770).
+  text: '→ HINDMOOR & VIGIL.
 
     Fog thickens east; do not stare straight at the standing pools.'
 - type: item

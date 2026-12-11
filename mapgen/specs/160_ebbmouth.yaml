@@ -1185,8 +1185,8 @@ events:
       - {script: 'pfm_tone(-110, -105, -40, 110, 30)'}
       - var: [EBB_STATE, 2]
       - {wait: 120}
-      - 'Dockworker (from a window): That''s not a stutter.'
-      - 'Dockworker (from a window): That''s... it''s not coming back.'
+      - 'Dockworker: That''s not a stutter.'
+      - 'Dockworker: That''s... it''s not coming back.'
       - {script: 'pbSEPlay("Door exit", 60, 90)'}
       - move:
           who: Townsfolk (night) 1

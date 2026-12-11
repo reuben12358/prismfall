@@ -72,8 +72,8 @@ events:
     - '\pf[VOSS,happy,,Voss]Voss: Kestrel. Come in. Sit, sit.'
     - 'Voss: You look like you''ve been rained on. Have you been rained on?'
     - {script: 'pbSEPlay("GUI storage put down", 70, 70)'}
-    - '\pf[KESTREL,neutral,,PLAYER]Kestrel: (putting the bundle on the desk) I brought them.'
-    - '\pf[VOSS,neutral,,Voss]Voss: (not touching the bundle) In a minute. Tea first. Milk?'
+    - '\pf[KESTREL,neutral,,PLAYER]Kestrel: I brought them.'
+    - '\pf[VOSS,neutral,,Voss]Voss: In a minute. Tea first. Milk?'
     - 'Voss: You take milk. You took milk when you were five and you came to the Lumen Gala with your mother and stole every sugar cube in the hall. I remember.'
     - move:
         who: Voss
@@ -107,16 +107,16 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: &id003
+  - commands:
     - if: pfm?(:il3_out) == true
       then: []
       else:
-      - move:
+      - move: &id003
           who: player
           route: [turn_up]
           wait: true
       - {script: 'pbSEPlay("GUI storage put down", 70, 60)'}
-      - '\pf[VOSS,neutral,,Voss]Voss: (handing Kestrel a thick folder, string-tied, stamped AF 290 · CROWNHAVEN · SOVEREIGN''S EYES ONLY) As promised. All of it.'
+      - '\pf[VOSS,neutral,,Voss]Voss: As promised. All of it.'
       - {script: 'pbSEPlay("GUI storage pick up", 60, 80)'}
       - {script: '3.times { pbSEPlay("GUI summary change page", 45, 90 + rand(20)); pbWait(0.35) }'}
       - 'Inside: transcripts. A Sovereign''s order in Valen''s hand: "Warden Vane to be held responsible. Her name to be struck." A press release written before the
@@ -133,21 +133,21 @@ events:
       - {script: 'pfm_set(:il3_contract)'}
       - 'Voss: I have to take a call. Five minutes. Read it properly. Read all of it.'
       - 'Voss: I''d hate you to think I''d hidden anything.'
-      - move:
+      - move: &id004
           who: Voss
           route: [through_on, right, right, right, down, down, down, down, down, down, left, left]
           wait: false
       - {wait: 44}
-      - move:
+      - move: &id005
           who: Calla
           route: [turn_left, wait 24, turn_up, wait 20, turn_down]
           wait: false
-      - move:
+      - move: &id006
           who: Voss
           route: [left, down, turn_down]
           wait: true
       - {script: 'pbSEPlay("Door exit", 60, 100)'}
-      - move:
+      - move: &id007
           who: Voss
           route:
           - {opacity: 0}
@@ -269,7 +269,7 @@ events:
                 - 203
                 - [8, 2, 3]
               - {wait: 60}
-              - '\pf[KESTREL,neutral,,PLAYER]Kestrel: (to his reflection) I''m going to make him say it.'
+              - '\pf[KESTREL,neutral,,PLAYER]Kestrel: I''m going to make him say it.'
               - 'Kestrel: In front of everyone. Her name.'
               - {script: pfm_pan_home(20)}
               - raw:
@@ -355,11 +355,10 @@ events:
               - {script: pfm_il3_return}
               - {heal: 0}
               - {script: pfm_fade_in(40)}
-            - - &id004 {script: pf_warn("Calla looked at that drawer. Mr. Voss said five minutes.")}
-              - &id005
-                choices: [Open it., No.]
+            - - {script: pf_warn("Calla looked at that drawer. Mr. Voss said five minutes.")}
+              - choices: &id008 [Open it., No.]
                 branches:
-                - - move:
+                - - move: &id009
                       who: player
                       route:
                       - {script: 'moveto(8, 8)'}
@@ -370,7 +369,7 @@ events:
                   - {script: pfm_il3_photo(true)}
                   - {wait: 90}
                   - {script: 'pbSEPlay("Door enter", 70, 90)'}
-                  - move:
+                  - move: &id010
                       who: Voss
                       route:
                       - {script: 'moveto(10, 12)'}
@@ -379,18 +378,18 @@ events:
                       - up
                       wait: true
                   - {script: pfm_il3_photo(false)}
-                  - move:
+                  - move: &id011
                       who: player
                       route: [turn_down]
                       wait: true
                   - '\pf[VOSS,neutral,,Voss]Voss: Ah.'
                   - {wait: 30}
-                  - move:
+                  - move: &id012
                       who: Voss
                       route: [turn_down, wait 16]
                       wait: true
                   - {script: 'pbSEPlay("Door exit", 35, 70)'}
-                  - move:
+                  - move: &id013
                       who: Voss
                       route: [wait 16, turn_up]
                       wait: true
@@ -401,7 +400,37 @@ events:
               - {jump_label: choose}
             cancel: 0
         else: [A contract on the desk. A pen beside it. Gold nib.]
-      else: *id003
+      else:
+      - if: pfm?(:il3_out) == true
+        then: []
+        else:
+        - move: *id003
+        - {script: 'pbSEPlay("GUI storage put down", 70, 60)'}
+        - '\pf[VOSS,neutral,,Voss]Voss: As promised. All of it.'
+        - {script: 'pbSEPlay("GUI storage pick up", 60, 80)'}
+        - {script: '3.times { pbSEPlay("GUI summary change page", 45, 90 + rand(20)); pbWait(0.35) }'}
+        - 'Inside: transcripts. A Sovereign''s order in Valen''s hand: "Warden Vane to be held responsible. Her name to be struck." A press release written before
+          the event it describes.'
+        - '\pf[KESTREL,shocked,dots,PLAYER]Kestrel: He wrote it. Before.'
+        - 'Kestrel: He wrote it before it happened.'
+        - '\pf[VOSS,sad,,Voss]Voss: Your mother was destroyed by a man who thinks he''s holding up the sky.'
+        - 'Voss: I''d like to help you take the sky off him.'
+        - '\pf[VOSS,neutral,,Voss]Voss: The Festival''s in the spring. Valen will be in the arena, in front of the whole realm.'
+        - 'Voss: Meridian would be honoured to sponsor an entrant who has something to say to him.'
+        - {script: 'pbSEPlay("GUI summary change page", 70, 70)'}
+        - {wait: 10}
+        - {script: 'pbSEPlay("GUI storage put down", 50, 140)'}
+        - {script: 'pfm_set(:il3_contract)'}
+        - 'Voss: I have to take a call. Five minutes. Read it properly. Read all of it.'
+        - 'Voss: I''d hate you to think I''d hidden anything.'
+        - move: *id004
+        - {wait: 44}
+        - move: *id005
+        - move: *id006
+        - {script: 'pbSEPlay("Door exit", 60, 100)'}
+        - move: *id007
+        - {wait: 30}
+        - {script: 'pfm_set(:il3_out)'}
     trigger: action
     move: fixed
     cond: *id002
@@ -413,8 +442,27 @@ events:
   - commands:
     - if: pfm?(:il3_out) == true && !pfm?(:il3_signed)
       then:
-      - *id004
-      - *id005
+      - {script: pf_warn("Calla looked at that drawer. Mr. Voss said five minutes.")}
+      - choices: *id008
+        branches:
+        - - move: *id009
+          - {wait: 30}
+          - 'FILE: UNIMPRINTED-01: KEYSTONE.'
+          - {script: pfm_il3_photo(true)}
+          - {wait: 90}
+          - {script: 'pbSEPlay("Door enter", 70, 90)'}
+          - move: *id010
+          - {script: pfm_il3_photo(false)}
+          - move: *id011
+          - '\pf[VOSS,neutral,,Voss]Voss: Ah.'
+          - {wait: 30}
+          - move: *id012
+          - {script: 'pbSEPlay("Door exit", 35, 70)'}
+          - move: *id013
+          - {wait: 50}
+          - {script: 'Prismfall.game_over(:GO_FINE_PRINT)'}
+        - []
+        cancel: 2
       else: [The desk's left-hand drawer. It isn't locked.]
     trigger: action
     move: fixed

@@ -188,7 +188,7 @@ events:
   name: West Approach Sign
   at: [6, 19]
   post: false
-  text: 'WEST: UPPER CROWNHAVEN — BASILICA CLOSE  |  EAST: GRAND PROCESSIONAL PLAZA.'
+  text: 'WEST: UPPER CROWNHAVEN — BASILICA CLOSE | EAST: GRAND PROCESSIONAL PLAZA.'
 - type: warp
   name: To Basilica Close 1
   at: [1, 19]

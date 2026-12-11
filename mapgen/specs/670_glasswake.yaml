@@ -270,8 +270,7 @@ events:
   name: Glasswake Crossroads Sign
   at: [34, 33]
   post: false
-  text: GLASSWAKE — Borderland Town of the Cinderglass Barrens. ↑ Grand Kiln & Pokémon Center (671) · → The Wyrmtongue (673) · ← Ashkaar Siege Camp (924) · ↓ Cinderglass
-    Barrens (662).
+  text: GLASSWAKE — Borderland Town of the Cinderglass Barrens. ↑ Grand Kiln & Pokémon Center · → The Wyrmtongue · ← Ashkaar Siege Camp · ↓ Cinderglass Barrens.
 - type: sign
   name: Black-Mirror Market Sign
   at: [41, 50]

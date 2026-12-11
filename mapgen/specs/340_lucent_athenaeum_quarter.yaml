@@ -27,527 +27,337 @@ tileset: 60
 rubric: true
 events:
 - type: door
-  at:
-  - 22
-  - 11
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [22, 11]
+  gfx: ['', 0, 2]
   name: Lucent Athenaeum
   link: LUC_ATHENAEUM
 - type: door
-  at:
-  - 10
-  - 21
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [10, 21]
+  gfx: ['', 0, 2]
   name: Lucent Pokémon Center
   link: LUC_PC
 - type: door
-  at:
-  - 7
-  - 33
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [7, 33]
+  gfx: ['', 0, 2]
   name: Lucent Mart
   link: LUC_MART
 - type: event
   name: Lucent Gym Door (350)
-  at:
-  - 35
-  - 16
+  at: [35, 16]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map350.rxdata")
       then:
-      - script: "if $game_variables[134].to_i < 4\n  pbMessage(_INTL(\"Athenaeum Usher:\
-          \ Provost Ilsa Marr asked to see every challenger at her reading desk inside\
-          \ the Great Reading Hall first — mind how loudly you think!\"))\n  pbMoveRoute($game_player,\
-          \ [PBMoveRoute::BACKWARD], true)\nelse\npbSEPlay(\"Door enter\", 80, 100)\n\
-          pbFadeOutIn do\n  $game_temp.player_new_map_id = 350\n  $game_temp.player_new_x\
-          \ = 10\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
-          \ = 8\n  $scene.transfer_player\nend\nend"
+      - {script: "if $game_variables[134].to_i < 4\n  pbMessage(_INTL(\"Athenaeum Usher: Provost Ilsa Marr asked to see every challenger at her reading desk inside\
+          \ the Great Reading Hall first — mind how loudly you think!\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nelse\npbSEPlay(\"Door enter\"\
+          , 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 350\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
+          \ = 8\n  $scene.transfer_player\nend\nend"}
       else:
-      - 'Athenaeum Usher: The Mind Hall mirrors are still settling after Provost Ilsa''s
-        morning reading. Visit the Great Reading Hall while the reflections align!'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Athenaeum Usher: The Mind Hall mirrors are still settling after Provost Ilsa''s morning reading. Visit the Great Reading Hall while the reflections align!'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: warp
   name: Mirror-Arch Portal to Speculum 4
-  at:
-  - 4
-  - 10
-  to:
-    map: 346
-    x: 22
-    y: 39
-    dir: up
+  at: [4, 10]
+  to: {map: 346, x: 22, y: 39, dir: up}
   se: Door enter
 - type: warp
   name: Mirror-Arch Portal to Speculum 5
-  at:
-  - 5
-  - 10
-  to:
-    map: 346
-    x: 22
-    y: 39
-    dir: up
+  at: [5, 10]
+  to: {map: 346, x: 22, y: 39, dir: up}
   se: Door enter
 - type: warp
   name: Mirror-Arch Portal to Speculum 6
-  at:
-  - 6
-  - 10
-  to:
-    map: 346
-    x: 22
-    y: 39
-    dir: up
+  at: [6, 10]
+  to: {map: 346, x: 22, y: 39, dir: up}
   se: Door enter
 - type: warp
   name: To Tribunal Ward 23
-  at:
-  - 45
-  - 23
-  to:
-    map: 343
-    x: 1
-    y: 17
-    dir: right
+  at: [45, 23]
+  to: {map: 343, x: 1, y: 17, dir: right}
   se: Door enter
 - type: warp
   name: To Tribunal Ward 24
-  at:
-  - 45
-  - 24
-  to:
-    map: 343
-    x: 1
-    y: 17
-    dir: right
+  at: [45, 24]
+  to: {map: 343, x: 1, y: 17, dir: right}
   se: Door enter
 - type: warp
   name: To Tribunal Ward 25
-  at:
-  - 45
-  - 25
-  to:
-    map: 343
-    x: 1
-    y: 17
-    dir: right
+  at: [45, 25]
+  to: {map: 343, x: 1, y: 17, dir: right}
   se: Door enter
 - type: event
   name: Widdershins Walk Gate 23
-  at:
-  - 0
-  - 23
+  at: [0, 23]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map755.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 755\n  $game_temp.player_new_x = 97\n  $game_temp.player_new_y = 40\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 755\n  $game_temp.player_new_x = 97\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Gate Scholar: The shadows along Widdershins Walk are bending back toward
-        the lamps right now. Give the glare off Mirror Mere a moment to settle before
-        walking back west!'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Gate Scholar: The shadows along Widdershins Walk are bending back toward the lamps right now. Give the glare off Mirror Mere a moment to settle before walking
+        back west!'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Widdershins Walk Gate 24
-  at:
-  - 0
-  - 24
+  at: [0, 24]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map755.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 755\n  $game_temp.player_new_x = 97\n  $game_temp.player_new_y = 40\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 755\n  $game_temp.player_new_x = 97\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Gate Scholar: The shadows along Widdershins Walk are bending back toward
-        the lamps right now. Give the glare off Mirror Mere a moment to settle before
-        walking back west!'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Gate Scholar: The shadows along Widdershins Walk are bending back toward the lamps right now. Give the glare off Mirror Mere a moment to settle before walking
+        back west!'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Widdershins Walk Gate 25
-  at:
-  - 0
-  - 25
+  at: [0, 25]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map755.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 755\n  $game_temp.player_new_x = 97\n  $game_temp.player_new_y = 40\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 755\n  $game_temp.player_new_x = 97\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Gate Scholar: The shadows along Widdershins Walk are bending back toward
-        the lamps right now. Give the glare off Mirror Mere a moment to settle before
-        walking back west!'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Gate Scholar: The shadows along Widdershins Walk are bending back toward the lamps right now. Give the glare off Mirror Mere a moment to settle before walking
+        back west!'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Dawn Secret Articles Autorun
-  at:
-  - 0
-  - 0
+  at: [0, 0]
   pages:
   - commands: []
     trigger: action
     move: fixed
     story: ch13
   - commands:
-    - script: pfm_fade_out(0)
+    - {script: pfm_fade_out(0)}
     - move:
         who: player
         route:
-        - script: moveto(22, 15)
+        - {script: 'moveto(22, 15)'}
         - turn_up
         wait: true
-    - script: pfm_tone(26, 8, -4, 30, 0)
-    - script: $game_map.autoplay
-    - wait: 20
+    - {script: 'pfm_tone(26, 8, -4, 30, 0)'}
+    - {script: $game_map.autoplay}
+    - {wait: 20}
     - raw:
       - 203
-      - - 8
-        - 5
-        - 2
-    - script: 4.times { pfm_flash(230, 240, 255, 4, 70); pbWait(0.4) }
-    - script: pbSEPlay("Anim/HealBell", 45, 48)
-    - wait: 40
-    - script: pfm_pan_home(24)
-    - script: pbSEPlay("Door exit", 70, 90)
-    - script: pfm_appear("Ilsa (steps)", 14)
+      - [8, 5, 2]
+    - {script: '4.times { pfm_flash(230, 240, 255, 4, 70); pbWait(0.4) }'}
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 48)'}
+    - {wait: 40}
+    - {script: pfm_pan_home(24)}
+    - {script: 'pbSEPlay("Door exit", 70, 90)'}
+    - {script: 'pfm_appear("Ilsa (steps)", 14)'}
     - move:
         who: Ilsa (steps)
-        route:
-        - down
-        - down
-        - turn_down
+        route: [down, down, turn_down]
         wait: true
     - '\pf[ILSA,neutral,,Ilsa (steps)]Ilsa: Father''s Secret Articles.'
     - 'Ilsa: The parts of the Concordance the Accord doesn''t teach.'
-    - 'Ilsa: I took them out of his desk at four this morning while he was looking
-      at the sky.'
+    - 'Ilsa: I took them out of his desk at four this morning while he was looking at the sky.'
     - 'Ilsa: Don''t read them yet. Go and find Bastian Ore first.'
     - 'Ilsa: Cragholm, in the Bone Sands. He was *there*. In AF 290.'
     - 'Ilsa: He''ll tell you what the Articles don''t.'
-    - script: pfm_item(:SECRETARTICLES, 1, "Secret Articles (sealed)")
+    - {script: 'pfm_item(:SECRETARTICLES, 1, "Secret Articles (sealed)")'}
     - move:
         who: Ilsa (steps)
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - '\pf[ILSA,sad,dots,Ilsa (steps)]Ilsa: (turning back to the doors) I''m going
-      to go and sit with my father now.'
+    - '\pf[ILSA,sad,dots,Ilsa (steps)]Ilsa: I''m going to go and sit with my father now.'
     - 'Ilsa: Neither of us will say anything at all.'
     - move:
         who: Ilsa (steps)
-        route:
-        - up
-        - up
-        - up
+        route: [up, up, up]
         wait: true
-    - script: pbSEPlay("Door exit", 60, 80)
+    - {script: 'pbSEPlay("Door exit", 60, 80)'}
     - move:
         who: Ilsa (steps)
         route:
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - wait: 40
-    - script: 6.times { pfm_flash(240, 246, 255, 3, 50); pbWait(0.25) }
-    - script: pfm_six_wings(3)
-    - wait: 20
-    - script: pbBGMFade(2.0)
-    - script: pfm_fade_out(40)
-    - script: pfm_card(:PF_ACT3_END, "END OF ACT III")
-    - var:
-      - CH13_STEP
-      - 10
-    - var:
-      - STORY_ACT
-      - 4
-    - var:
-      - STORY_CHAPTER
-      - 14
-    - script: pf_chapter_card(14) if defined?(pf_chapter_card)
-    - script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Through the Grave\
-        \ Glass at Vigil, north to Cragholm in the Bone Sands. Find Bastian Ore, the\
-        \ oldest Warden. He was there.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
-        \ = \"Through the Grave Glass at Vigil, north to Cragholm in the Bone Sands.\
-        \ Find Bastian Ore, the oldest Warden. He was there.\"\n  pbMessage(\"\\\\\
-        se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Through\
-        \ the Grave Glass at Vigil, north to Cragholm in the Bone Sands. Find Bastian\
-        \ Ore, the oldest Warden. He was there.\"))\nend"
-    - script: $game_map.autoplay
-    - script: pfm_fade_in(40)
+    - {wait: 40}
+    - {script: '6.times { pfm_flash(240, 246, 255, 3, 50); pbWait(0.25) }'}
+    - {script: pfm_six_wings(3)}
+    - {wait: 20}
+    - {script: pbBGMFade(2.0)}
+    - {script: pfm_fade_out(40)}
+    - {script: 'pfm_card(:PF_ACT3_END, "END OF ACT III")'}
+    - var: [CH13_STEP, 10]
+    - var: [STORY_ACT, 4]
+    - var: [STORY_CHAPTER, 14]
+    - {script: 'pf_chapter_card(14) if defined?(pf_chapter_card)'}
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Through the Grave Glass at Vigil, north to Cragholm in the Bone Sands. Find Bastian Ore, the\
+        \ oldest Warden. He was there.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"Through the Grave Glass at Vigil, north to Cragholm in the Bone\
+        \ Sands. Find Bastian Ore, the oldest Warden. He was there.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Through\
+        \ the Grave Glass at Vigil, north to Cragholm in the Bone Sands. Find Bastian Ore, the oldest Warden. He was there.\"))\nend"}
+    - {script: $game_map.autoplay}
+    - {script: pfm_fade_in(40)}
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH13_STEP
-      - 9
+      var: [CH13_STEP, 9]
     story: ch13
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH13_STEP
-      - 10
+      var: [CH13_STEP, 10]
     story: ch13
 - type: sign
   name: Athenaeum Sign
-  at:
-  - 18
-  - 15
+  at: [18, 15]
   post: false
-  text: 'LUCENT ATHENAEUM — Great Reading Hall & Sealed Stacks. Provost: ILSA MARR.
-    ''Silence is a courtesy to people who can hear you.'''
+  text: 'LUCENT ATHENAEUM — Great Reading Hall & Sealed Stacks. Provost: ILSA MARR. ''Silence is a courtesy to people who can hear you.'''
 - type: sign
   name: Lucent Gym Sign
-  at:
-  - 33
-  - 18
+  at: [33, 18]
   post: false
-  text: 'ATHENAEUM MIND HALL — LUCENT GYM. Warden: ILSA MARR (Psychic · Mindscape
-    Field). ''Your reflection keeps you honest.'''
+  text: 'ATHENAEUM MIND HALL — LUCENT GYM. Warden: ILSA MARR (Psychic · Mindscape Field). ''Your reflection keeps you honest.'''
 - type: sign
   name: Mirror-Arch Portal Sign
-  at:
-  - 9
-  - 11
+  at: [9, 11]
   post: false
-  text: ↑ THE SPECULUM — MIRROR CITY (INVERSE FIELD). Step beneath the Arch to ascend
-    to Lucent's reflection in the sky.
+  text: ↑ THE SPECULUM — MIRROR CITY (INVERSE FIELD). Step beneath the Arch to ascend to Lucent's reflection in the sky.
 - type: sign
   name: Tribunal Ward Sign
-  at:
-  - 41
-  - 23
+  at: [41, 23]
   post: false
-  text: → TRIBUNAL WARD — The Glass Court Rotunda, Accord Chancery & Wardens' Coach
-    Concourse.
+  text: → TRIBUNAL WARD — The Glass Court Rotunda, Accord Chancery & Wardens' Coach Concourse.
 - type: sign
   name: Widdershins Walk Sign
-  at:
-  - 4
-  - 23
+  at: [4, 23]
   post: false
   text: ← WIDDERSHINS WALK — Antumbra's Colonnaded Road toward Mirror Mere & the Threshold.
 - type: sign
   name: Lucent Notice Stele
-  at:
-  - 13
-  - 22
+  at: [13, 22]
   post: false
-  text: LUCENT CITY CHARTER — Keep voices low within fifty paces of the Athenaeum.
-    Do not stare directly upward at the Speculum's streets.
+  text: LUCENT CITY CHARTER — Keep voices low within fifty paces of the Athenaeum. Do not stare directly upward at the Speculum's streets.
 - type: sign
   name: Sky Telescope
-  at:
-  - 25
-  - 39
+  at: [25, 39]
   post: false
-  text: 'Through the brass eyepiece: upside-down spires hang from silver cloud-banks,
-    and tiny pedestrians stroll along the underside of the sky — one of them waves
+  text: 'Through the brass eyepiece: upside-down spires hang from silver cloud-banks, and tiny pedestrians stroll along the underside of the sky — one of them waves
     back.'
 - type: sign
   name: Dormitory Plaque
-  at:
-  - 15
-  - 32
+  at: [15, 32]
   post: false
   text: 'FELLOWS'' DORMITORY — Quiet hours: 00:00–24:00.'
 - type: sign
   name: Residence Plaque
-  at:
-  - 37
-  - 32
+  at: [37, 32]
   post: false
   text: SYNOD CHRONICLERS' HALL — Ink made from Mirror Mere silt; dries backwards.
 - type: sign
   name: Observatory Plaque
-  at:
-  - 30
-  - 38
+  at: [30, 38]
   post: false
-  text: ANTUMBRA SEISMOGRAPH & ASTROLABE OBSERVATORY — Eighteen harmonic needles tuned
-    to the Plates of Velmora.
+  text: ANTUMBRA SEISMOGRAPH & ASTROLABE OBSERVATORY — Eighteen harmonic needles tuned to the Plates of Velmora.
 - type: sign
   name: Fellows Tower Plaque
-  at:
-  - 41
-  - 11
+  at: [41, 11]
   post: false
   text: UPPER LECTORS' TOWER — Closed during the Accord Tribunal.
 - type: event
   name: Gate Scholar
-  at:
-  - 5
-  - 25
+  at: [5, 25]
   pages:
-  - graphic:
-      sprite: trainer_SCIENTIST
-      dir: right
+  - graphic: {sprite: trainer_SCIENTIST, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Gate Scholar: The Speculum. The Mind Plate''s half of us.'
-    - 'Gate Scholar: Don''t stare, it''s rude. They can see you staring.'
+    commands: ['Gate Scholar: The Speculum. The Mind Plate''s half of us.', 'Gate Scholar: Don''t stare, it''s rude. They can see you staring.']
 - type: event
   name: Seismograph Scholar
-  at:
-  - 20
-  - 15
+  at: [20, 15]
   pages:
-  - graphic:
-      sprite: trainer_PSYCHIC_M
-      dir: down
+  - graphic: {sprite: trainer_PSYCHIC_M, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[137]\n  pbMessage(_INTL(\"Seismograph Scholar (pale,\
-        \ holding a snapped brass needle): Every needle in the seismograph room broke\
-        \ at once. All eighteen.\"))\n  pbMessage(_INTL(\"Seismograph Scholar: Like\
-        \ something pulled on every Plate in the world at the same moment.\"))\nelse\n\
-        \  pbMessage(_INTL(\"Seismograph Scholar: All eighteen needles in our observatory\
-        \ hum at once — one for every Plate in Velmora.\"))\n  pbMessage(_INTL(\"\
-        Seismograph Scholar: Lately the dark-stone harmonic has been twitching under\
-        \ Cogsworth. Provost Ilsa told us to keep recording and say nothing.\"))\n\
-        end"
+    - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"Seismograph Scholar (pale, holding a snapped brass needle): Every needle in the seismograph room broke\
+        \ at once. All eighteen.\"))\n  pbMessage(_INTL(\"Seismograph Scholar: Like something pulled on every Plate in the world at the same moment.\"))\nelse\n \
+        \ pbMessage(_INTL(\"Seismograph Scholar: All eighteen needles in our observatory hum at once — one for every Plate in Velmora.\"))\n  pbMessage(_INTL(\"Seismograph\
+        \ Scholar: Lately the dark-stone harmonic has been twitching under Cogsworth. Provost Ilsa told us to keep recording and say nothing.\"))\nend"}
 - type: event
   name: Athenaeum Reader
-  at:
-  - 26
-  - 22
+  at: [26, 22]
   pages:
-  - graphic:
-      sprite: trainer_PSYCHIC_F
-      dir: left
+  - graphic: {sprite: trainer_PSYCHIC_F, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Athenaeum Reader: Provost Ilsa wears those padded earmuffs because every undisciplined
-      thought in this plaza sounds like brass cymbals to her.'
-    - 'Athenaeum Reader: If you''re visiting the Great Reading Hall up the north steps,
-      try thinking about something calm — definitely not kelp tea!'
+    commands: ['Athenaeum Reader: Provost Ilsa wears those padded earmuffs because every undisciplined thought in this plaza sounds like brass cymbals to her.', 'Athenaeum
+        Reader: If you''re visiting the Great Reading Hall up the north steps, try thinking about something calm — definitely not kelp tea!']
 - type: event
   name: Mirror-Arch Lector
-  at:
-  - 8
-  - 12
+  at: [8, 12]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: down
+  - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Mirror-Arch Lector: Step beneath that violet archway and you''ll emerge upside-down
-      in The Speculum above us.'
-    - 'Mirror-Arch Lector: Careful in battle up there — the Mirror City lies under
-      an Inverse Field, where every type resistance flips straight into weakness!'
+    commands: ['Mirror-Arch Lector: Step beneath that violet archway and you''ll emerge upside-down in The Speculum above us.', 'Mirror-Arch Lector: Careful in battle
+        up there — the Mirror City lies under an Inverse Field, where every type resistance flips straight into weakness!']
 - type: event
   name: Widdershins Traveler
-  at:
-  - 17
-  - 34
+  at: [17, 34]
   pages:
-  - graphic:
-      sprite: NPC 10
-      dir: up
+  - graphic: {sprite: NPC 10, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - 'Traveler: Walking in along Widdershins Walk, everybody keeps left going east
-      and right going west, and nobody can tell you why.'
-    - 'Traveler: Whatever you do, don''t turn sunwise three times on that road — my
-      uncle swears the colonnade vanished under his boots!'
+    commands: ['Traveler: Walking in along Widdershins Walk, everybody keeps left going east and right going west, and nobody can tell you why.', 'Traveler: Whatever
+        you do, don''t turn sunwise three times on that road — my uncle swears the colonnade vanished under his boots!']
 - type: event
   name: Observatory Apprentice
-  at:
-  - 28
-  - 39
+  at: [28, 39]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: left
+  - graphic: {sprite: NPC 14, dir: left}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[137]\n  pbMessage(_INTL(\"Observatory Apprentice:\
-        \ Look up — the Fault cracked the Speculum right across its keel! Broken colonnade\
-        \ fragments are hanging between earth and sky!\"))\n  if pbRgssExists?(\"\
-        Data/Map748.rxdata\")\n    if pbConfirmMessage(_INTL(\"Climb the fallen sky-colonnade\
-        \ fragments into The Shattered Sky?\"))\n      pbFadeOutIn do\n        $game_temp.player_new_map_id\
-        \ = 748\n        $game_temp.player_new_x = 18\n        $game_temp.player_new_y\
-        \ = 33\n        $game_temp.player_new_direction = 8\n        $scene.transfer_player\n\
-        \      end\n    end\n  else\n    pbMessage(_INTL(\"Observatory Apprentice:\
-        \ Synod surveyors are still rigging ropes up to the floating fragments of\
-        \ the Shattered Sky.\"))\n  end\nelse\n  pbMessage(_INTL(\"Observatory Apprentice:\
-        \ Follow the east avenue into the Tribunal Ward if you want to see the Glass\
-        \ Court Rotunda — Wardens' carriages have been rolling in all morning!\"))\n\
-        end"
+    - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"Observatory Apprentice: Look up — the Fault cracked the Speculum right across its keel! Broken colonnade\
+        \ fragments are hanging between earth and sky!\"))\n  if pbRgssExists?(\"Data/Map748.rxdata\")\n    if pbConfirmMessage(_INTL(\"Climb the fallen sky-colonnade\
+        \ fragments into The Shattered Sky?\"))\n      pbFadeOutIn do\n        $game_temp.player_new_map_id = 748\n        $game_temp.player_new_x = 18\n        $game_temp.player_new_y\
+        \ = 33\n        $game_temp.player_new_direction = 8\n        $scene.transfer_player\n      end\n    end\n  else\n    pbMessage(_INTL(\"Observatory Apprentice:\
+        \ Synod surveyors are still rigging ropes up to the floating fragments of the Shattered Sky.\"))\n  end\nelse\n  pbMessage(_INTL(\"Observatory Apprentice:\
+        \ Follow the east avenue into the Tribunal Ward if you want to see the Glass Court Rotunda — Wardens' carriages have been rolling in all morning!\"))\nend"}
 - type: event
   name: Plaza Espeon
-  at:
-  - 15
-  - 22
+  at: [15, 22]
   pages:
-  - graphic:
-      sprite: Followers/ESPEON
-      dir: right
+  - graphic: {sprite: Followers/ESPEON, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - Espeon gazes serenely at the upside-down city reflected in the mirror-pool.
-      Its forked tail twitches half a second before the breeze arrives!
+    commands: [Espeon gazes serenely at the upside-down city reflected in the mirror-pool. Its forked tail twitches half a second before the breeze arrives!]
 - type: event
   name: Arch Gothita
-  at:
-  - 10
-  - 9
+  at: [10, 9]
   pages:
-  - graphic:
-      sprite: Followers/GOTHITA
-      dir: down
+  - graphic: {sprite: Followers/GOTHITA, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Gothita stares straight up into the Mirror-Arch, nodding politely at an invisible
-      double.
+    commands: ['Gothita stares straight up into the Mirror-Arch, nodding politely at an invisible double.']
 - type: item
   name: Item
-  at:
-  - 10
-  - 7
+  at: [10, 7]
   item: LIGHTCLAY
   hidden: false
 - type: item
   name: Item
-  at:
-  - 36
-  - 36
+  at: [36, 36]
   item: PPUP
   hidden: false
 - type: item
   name: HiddenItem
-  at:
-  - 19
-  - 28
+  at: [19, 28]
   item: STARPIECE
   hidden: true
 - type: event
@@ -560,111 +370,90 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: ILSA
-      dir: down
-      opacity: 0
+    graphic: {sprite: ILSA, dir: down, opacity: 0}
     through: true
     cond:
-      var:
-      - CH13_STEP
-      - 9
+      var: [CH13_STEP, 9]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH13_STEP
-      - 10
+      var: [CH13_STEP, 10]
     through: true
-  at:
-  - 22
-  - 12
+  at: [22, 12]
   story: ch13
 - type: event
   name: South Coachway to the Grave Road (Ch14) 1
   pages:
-  - commands: &id001
+  - commands:
     - if: ($game_variables[102].to_i >= 14)
       then:
-      - se: Door exit
-      - transfer:
-          map: 772
-          x: 34
-          y: 61
-          dir: up
+      - {se: Door exit}
+      - transfer: &id001 {map: 772, x: 34, y: 61, dir: up}
       else:
-      - script: pbSEPlay("Player bump", 70, 70)
-      - move:
+      - {script: 'pbSEPlay("Player bump", 70, 70)'}
+      - move: &id002
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
     trigger: touch
     move: fixed
     through: true
-  at:
-  - 22
-  - 39
+  at: [22, 39]
   story: ch14
 - type: event
   name: South Coachway to the Grave Road (Ch14) 2
   pages:
-  - commands: *id001
+  - commands:
+    - if: ($game_variables[102].to_i >= 14)
+      then:
+      - {se: Door exit}
+      - transfer: *id001
+      else:
+      - {script: 'pbSEPlay("Player bump", 70, 70)'}
+      - move: *id002
     trigger: touch
     move: fixed
     through: true
-  at:
-  - 23
-  - 39
+  at: [23, 39]
   story: ch14
 - type: event
   name: South Coachway to the Grave Road (Ch14) 3
   pages:
-  - commands: *id001
+  - commands:
+    - if: ($game_variables[102].to_i >= 14)
+      then:
+      - {se: Door exit}
+      - transfer: *id001
+      else:
+      - {script: 'pbSEPlay("Player bump", 70, 70)'}
+      - move: *id002
     trigger: touch
     move: fixed
     through: true
-  at:
-  - 24
-  - 39
+  at: [24, 39]
   story: ch14
 - type: event
   name: Warden Kaito (Marrowgate Reveal)
-  at:
-  - 40
-  - 33
+  at: [40, 33]
   pages:
-  - graphic:
-      sprite: KAITO
-      dir: down
+  - graphic: {sprite: KAITO, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_variables[102].to_i < 12\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito:\
-        \ I'm checking the old Accord ledgers at the Athenaeum. Come find me once\
-        \ you've weathered Odessa's storm.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[KAITO,sad]Kaito:\
-        \ Ten years ago at Marrowgate, Meridian demanded an Accord Warden certify\
-        \ the Quarantine seal on Ferrow's ferry.\"))\n  pbMessage(_INTL(\"\\\\pf[KAITO,sad]Kaito:\
-        \ I moved my dojo to Ferrow's Landing so I could watch the harbour every day.\
-        \ I swore no rookie stepping off that pier would face the League unprepared.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[KAITO,happy]Kaito: You outgrew my rookie rack\
-        \ ten badges ago. Meet me at Crownhaven's Festival Grounds — no holding back,\
-        \ full veteran six!\"))\n  pfm_set(:kaito_marrowgate_told) if defined?(pfm_set)\n\
-        end"
+    - {script: "if $game_variables[102].to_i < 12\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: I'm checking the old Accord ledgers at the Athenaeum. Come find\
+        \ me once you've weathered Odessa's storm.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[KAITO,sad]Kaito: Ten years ago at Marrowgate, Meridian demanded an Accord\
+        \ Warden certify the Quarantine seal on Ferrow's ferry.\"))\n  pbMessage(_INTL(\"\\\\pf[KAITO,sad]Kaito: I moved my dojo to Ferrow's Landing so I could watch\
+        \ the harbour every day. I swore no rookie stepping off that pier would face the League unprepared.\"))\n  pbMessage(_INTL(\"\\\\pf[KAITO,happy]Kaito: You\
+        \ outgrew my rookie rack ten badges ago. Meet me at Crownhaven's Festival Grounds — no holding back, full veteran six!\"))\n  pfm_set(:kaito_marrowgate_told)\
+        \ if defined?(pfm_set)\nend"}
 - type: event
   name: Vesper (Lucent)
-  at:
-  - 22
-  - 23
+  at: [22, 23]
   pages:
-  - graphic:
-      sprite: VESPER
-      dir: down
+  - graphic: {sprite: VESPER, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:VESPER_LUCENT)
+    - {script: 'pf_trial_talk(:VESPER_LUCENT)'}
 raw: data/raw/340.npy

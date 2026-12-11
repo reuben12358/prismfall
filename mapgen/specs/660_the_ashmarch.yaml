@@ -277,7 +277,7 @@ events:
   name: War Fork Sign
   at: [64, 33]
   post: false
-  text: '↑ NORTH FORK: The Cinderglass Barrens (662) & Glasswake · ← WEST: The Ironway (661) · → EAST: Cindervault (243).'
+  text: '↑ NORTH FORK: The Cinderglass Barrens & Glasswake · ← WEST: The Ironway · → EAST: Cindervault.'
 - type: sign
   name: Cinderhorn Mouth Sign
   at: [89, 51]
@@ -287,7 +287,7 @@ events:
   name: Emberfall Ridge Sign
   at: [102, 11]
   post: false
-  text: '↑ EMBERFALL (668) — Ashkaar Fire-Imprint Bleed Zone. Caution: cold-flame anomalies ahead.'
+  text: '↑ EMBERFALL — Ashkaar Fire-Imprint Bleed Zone. Caution: cold-flame anomalies ahead.'
 - type: item
   name: Item 660 FireGem
   at: [38, 12]

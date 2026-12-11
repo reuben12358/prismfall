@@ -193,7 +193,7 @@ events:
   name: Caldera Gate Approach Sign
   at: [61, 11]
   post: false
-  text: NORTH TO CINDERVAULT — CALDERA GATE (243). Keep hands clear of eternal braziers.
+  text: NORTH TO CINDERVAULT — CALDERA GATE. Keep hands clear of eternal braziers.
 - type: item
   name: Item 652 Charcoal
   at: [58, 46]

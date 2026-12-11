@@ -160,14 +160,14 @@ events:
   post: false
   text: 'VERDIGRIS — The Green That Copper Turns in the Rain (Borderland G, Zenith/Elowen).
 
-    ← Candle Down (602) & Crown Road · → The Wired Wood (741)'
+    ← Candle Down & Crown Road · → The Wired Wood'
 - type: sign
   name: Verdigris East Sign
   at: [64, 26]
   post: false
-  text: 'EAST GATE → THE WIRED WOOD (741) & CONDUCTORS'' CAUSEWAY (740).
+  text: 'EAST GATE → THE WIRED WOOD & CONDUCTORS'' CAUSEWAY.
 
-    ↑ Verdigris Pokémon Center (751) & Copper-Foundry Guildhall'
+    ↑ Verdigris Pokémon Center & Copper-Foundry Guildhall'
 - type: sign
   name: Verdigris Rain-Fountain Plaque
   at: [31, 27]

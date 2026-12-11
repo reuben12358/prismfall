@@ -28,7 +28,8 @@ end
 
 section("1. Every Warden has a sigil on Hard; Brann keeps the old resolve")
 names = S::WARDENS.map { |w| w[1] }
-check("17 Wardens with a sigil, Brann not among them", names.size == 17 && !names.include?("Brann"), names.inspect)
+check("16 Wardens with a sigil here, Brann (locked) and Dorian (his Matinee carries it) not among them",
+      names.size == 16 && !names.include?("Brann") && !names.include?("Dorian"), names.inspect)
 missing = S::WARDENS.reject { |_t, n, _l, _e| B.exists?(S.boss_id(n)) && B.trainer_rules["HARD_#{n.upcase}".to_sym] }
 check("each sigil is a registered boss with a Hard rule", missing.empty?, missing.map { |w| w[1] }.inspect)
 brann = B.trainer_rules[:HARD_BRANN]
@@ -48,10 +49,10 @@ def mewtwo
   p
 end
 
-def gym(type, name, move = :PSYSTRIKE, &snap)
+def gym(type, name, move = :PSYSTRIKE, difficulty: :HARD, version: 0, &snap)
   Harness.new_game_state
   $prismfall = Prismfall::SaveState.new if defined?(Prismfall::SaveState)
-  Prismfall.set_difficulty(:HARD)
+  Prismfall.set_difficulty(difficulty)
   Prismfall.state.level_cap_override = 100 if Prismfall.state.respond_to?(:level_cap_override=)
   $player.party = [mewtwo]
   rows = []
@@ -82,9 +83,9 @@ def gym(type, name, move = :PSYSTRIKE, &snap)
       @battle.pbRegisterMove(idx, best, false)
     end
   end
-  log = Harness.run_battle("#{name} (Hard)", :seed => 7, :setup => setup) do
+  log = Harness.run_battle("#{name} v#{version} (#{difficulty})", :seed => 7, :setup => setup) do
     setBattleRule("canLose")
-    TrainerBattle.start(type, name, 0)
+    TrainerBattle.start(type, name, version)
   end
   TRANSCRIPT << "" << log.text
   log.errors.each { |e| check("no engine error vs #{name}", false, "#{e[:class]}: #{e[:message]} #{e[:backtrace].first(3).join(' ')}") }
@@ -98,6 +99,31 @@ r, log, rows = gym(:LEADER_BASTIAN, "Bastian") { |_bt, _f, me| me.pbOwnSide.effe
 check("Bastian's ace: crystal shards - Stealth Rock on the player's side", r && r[1] == true && log.text.include?("crystal from the cavern roof"), rows.last(3).inspect)
 r, log, rows = gym(:LEADER_SAHAR, "Sahar") { |bt, _f, _m| bt.pbWeather }
 check("Sahar's ace: the dunes come up - a sandstorm", r && r[1] == :Sandstorm && log.text.include?("dunes up off the floor"), rows.last(3).inspect)
+
+section("3. Standard: a Warden's last stand")
+r, log, rows = gym(:LEADER_MARISOL, "Marisol", difficulty: :STANDARD) { |bt, _f, _m| bt.pbWeather }
+check("Marisol on Standard: her last Pokemon gets her line, and the rain",
+      log.text.include?("Union rule") && rows.last && [:Rain, :HeavyRain].include?(rows.last[1]), rows.last(2).inspect)
+check("...and no second bar on Standard", rows.none? { |x| x[0] }, rows.last(2).inspect)
+r, log, rows = gym(:LEADER_MARISOL, "Marisol") { |bt, _f, _m| bt.pbWeather }
+check("Marisol on Hard: the sigil at the break, no last-stand line", !log.text.include?("Union rule") && log.text.include?("tide turns"), "")
+r, log, rows = gym(:LEADER_BRANN, "Brann", difficulty: :STANDARD) { |bt, _f, _m| bt.pbWeather }
+check("Brann (locked): no last stand on Standard", log.errors.empty? && !log.text.include?(Prismfall::Bosses::Sigils::LAST_STANDS.values.first), "")
+
+section("4. Dorian's Matinee: the second act")
+r, log, rows = gym(:LEADER_DORIAN, "Dorian", difficulty: :STANDARD) { |_bt, foe, _m| [foe.form, foe.moves.map(&:id), foe.stages[:SPEED]] }
+br = rows.find { |x| x[0] == 1 }
+check("Standard: Meloetta has two bars and dances Act Two as Pirouette Forme",
+      br && rows.last[1][0] == 1 && br[1][1].include?(:LOWSWEEP) && log.text.include?("Act Two"), rows.last(3).inspect)
+check("...with no Speed boost on Standard", br && br[1][2] == 0, br.inspect)
+r, log, rows = gym(:LEADER_DORIAN, "Dorian") { |_bt, foe, _m| [foe.form, foe.moves.map(&:id), foe.stages[:SPEED]] }
+br = rows.find { |x| x[0] == 1 }
+check("Hard: Act Two plus Dorian's sigil (+1 Speed)", br && rows.last[1][0] == 1 && br[1][2] == 1 && log.text.include?("spotlight swings"), rows.last(3).inspect)
+
+section("5. The Hollow's flickers")
+r, log, rows = gym(:HOLLOW_THISTLE, "Thistle", difficulty: :STANDARD) { |bt, _f, _m| bt.respond_to?(:field_id) ? bt.field_id : nil }
+check("Thistle at the pylon: her third Pokemon cuts the line and the Bleed comes through for a round",
+      log.text.include?("slashes the pylon's feed line") && log.text.include?("SILKWOOD -> BLEED"), log.text[-300..].to_s)
 
 fails = RESULTS.count { |x| x[1] == false }
 total = RESULTS.count { |x| !x[1].nil? }

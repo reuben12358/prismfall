@@ -66,6 +66,16 @@ Script: Prismfall.checkpoint
 Switch S134 CH13_ANTUMBRA_ENTERED = ON. V134 = 3.
 ```
 
+## Map 743 — Antumbra Threshold: **The Archseer** *(NEW 2026-12-11 — story weak-spot fix #3, design/STORY_WEAK_SPOTS.md)*
+```
+[Beyond the inverted mere, a tall pane of smoked glass stands across the road like a door. A figure waits behind it, visible only as a veil and a hand pressed flat to the other side: ARCHSEER IMRE DASK.]
+[name: Imre] The Synod has watched you cross half of Velmora with no Imprint on you at all. The glass doesn't know what to do with you.
+[name: Imre] Antumbra will sit at Ashby's tribunal in Lucent. We see what the others look away from. It is the only thing we are for.
+[name: Imre] Whatever is found there, we will say it aloud. Even if it is about one of us.
+[The hand lifts from the glass. The pane clears, and the road beyond it is open.]
+```
+- **At the tribunal's end** (`Dawn on the Athenaeum Steps`): `[name: Imre] [from the back of the hall, unveiled for one line] The Synod saw the Fault before you did. We will be watching what you do with it.`
+
 ## Map 755 Widdershins Walk → Lucent (`340–345`, `:MINDSCAPE`) (`V134 == 3 → 4`)
 ```
 [Lucent rises beneath its upside-down twin city, the Speculum, suspended cleanly in silver clouds. Tribunal crowds pack the alabaster squares; hawkers wave stacks of ink-wet pamphlets.]

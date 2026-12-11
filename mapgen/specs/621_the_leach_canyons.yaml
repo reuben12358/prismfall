@@ -178,12 +178,12 @@ events:
   name: Leach Canyons SW Sign
   at: [7, 48]
   post: false
-  text: THE LEACH CANYONS — ← The Rib Road (601) · → Bridge & Charwell (630).
+  text: THE LEACH CANYONS — ← The Rib Road · → Bridge & Charwell.
 - type: sign
   name: Charwell Approach Sign
   at: [54, 52]
   post: false
-  text: SOUTH TO CHARWELL (630) — Bone-Char Filter Town & Regional Pokémon Center.
+  text: SOUTH TO CHARWELL — Bone-Char Filter Town & Regional Pokémon Center.
 - type: item
   name: Item 621 GroundGem
   at: [10, 31]

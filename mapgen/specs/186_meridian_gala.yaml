@@ -91,11 +91,9 @@ events:
         route: [turn_right]
         wait: true
     - {wait: 20}
-    - '\pf[VOSS,neutral]Voss: Ten years ago this spring we switched on the first Lattice in Lumen, and the Lowlight saw electric light for the first time
-      in its history.'
+    - '\pf[VOSS,neutral]Voss: Ten years ago this spring we switched on the first Lattice in Lumen, and the Lowlight saw electric light for the first time in its history.'
     - 'Voss: I was a linesman once. I climbed those pylons in the rain. I know exactly what one lamp costs.'
-    - '\pf[VOSS,happy]Voss: They''ll tell you light is a gift. Light is work. Every lamp in this city was lit by someone who was told to be grateful for
-      the dark.'
+    - '\pf[VOSS,happy]Voss: They''ll tell you light is a gift. Light is work. Every lamp in this city was lit by someone who was told to be grateful for the dark.'
     - 'Voss: So I won''t ask you to be grateful tonight. I''ll ask you to look down, just once, at the city you built, and be proud of it.'
     - {script: 'pbSEPlay("Anim/Applause", 80, 100)'}
     - move:
@@ -272,7 +270,7 @@ events:
         wait: false
     - {wait: 50}
     - '\pf[THISTLE,angry]Thistle: You. Briarwick. The one he looked at—'
-    - '\pf[JUNO,angry]Juno: (stepping up beside you, shaking, blossoms everywhere) We''re not letting you.'
+    - '\pf[JUNO,angry]Juno: We''re not letting you.'
     - '\pf[THISTLE,sad]Thistle: Girl. You don''t know what you''re standing in front of.'
     - {script: 'setBattleRule("field", :NEON_GRID)'}
     - if: pfm_lumen_tag([:RIVAL_JUNO, "Juno", 13], [:HOLLOW_THISTLE, "Thistle", 1], [:HOLLOW_GRUNT_M, "Pallbearer", 5])
@@ -345,8 +343,8 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[VOSS,happy]Voss: \PN. You came. I hoped you would. How are you finding the place? Honestly. Everyone tells me "wonderful" and I can never tell
-      if they mean it.'
+    - '\pf[VOSS,happy]Voss: \PN. You came. I hoped you would. How are you finding the place? Honestly. Everyone tells me "wonderful" and I can never tell if they
+      mean it.'
     - choices: [It's wonderful., It's very bright., '...']
       branches:
       - ['\pf[VOSS,happy]Voss: You mean it. Good. I can tell, with you. I don''t know why.']
@@ -411,9 +409,9 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[CALLA,neutral]Calla: Oh — it''s you. From the dock. The... faulty unit.', '\pf[CALLA,panic]Calla: I mean the UNIT was faulty! Not you!
-        You''re not faulty. You''re a guest.', '\pf[CALLA,neutral]Calla: Mr Voss asked me to make sure you had everything. Do you have everything? Please
-        have everything. It''s on my list.']
+  - commands: ['\pf[CALLA,neutral]Calla: Oh — it''s you. From the dock. The... faulty unit.', '\pf[CALLA,panic]Calla: I mean the UNIT was faulty! Not you! You''re
+        not faulty. You''re a guest.', '\pf[CALLA,neutral]Calla: Mr Voss asked me to make sure you had everything. Do you have everything? Please have everything.
+        It''s on my list.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: down}
@@ -431,10 +429,10 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[QUENT,happy]Quent: Imelda! Imelda Larch! You CAME. They said you''d never come. I had a bet on.', '\pf[LARCH,deadpan]Larch: Percival.',
-      '\pf[QUENT,smug]Quent: And you must be — oh! Oh, you''re the null reading. From the dock. I''ve seen the file. I''d love a look at you sometime. Just
-        a little look. No probes.', '\pf[LARCH,angry]Larch: Percival. Go away.', '\pf[LARCH,sad]Larch: (when he''s gone) The best student I ever had. I
-        taught him that numbers don''t lie. I forgot to teach him that people do.']
+  - commands: ['\pf[QUENT,happy]Quent: Imelda! Imelda Larch! You CAME. They said you''d never come. I had a bet on.', '\pf[LARCH,deadpan]Larch: Percival.', '\pf[QUENT,smug]Quent:
+        And you must be — oh! Oh, you''re the null reading. From the dock. I''ve seen the file. I''d love a look at you sometime. Just a little look. No probes.',
+      '\pf[LARCH,angry]Larch: Percival. Go away.', '\pf[LARCH,sad]Larch: The best student I ever had. I taught him that numbers don''t lie. I forgot to teach him
+        that people do.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: left}
@@ -452,8 +450,8 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[HOLLIS,smug]Hollis: Chancellor Ambrose Hollis, the Accord''s humble administrator. You''re the challenger the Sovereign keeps not looking
-        at. How interesting.', 'Hollis: Do enjoy the champagne. It''s Meridian''s. Everything''s Meridian''s tonight. I find that very restful.']
+  - commands: ['\pf[HOLLIS,smug]Hollis: Chancellor Ambrose Hollis, the Accord''s humble administrator. You''re the challenger the Sovereign keeps not looking at.
+        How interesting.', 'Hollis: Do enjoy the champagne. It''s Meridian''s. Everything''s Meridian''s tonight. I find that very restful.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_GENTLEMAN, dir: down}
@@ -471,9 +469,8 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[RENATA,neutral]Renata: Renata Sallow. The Sallow Line; you''ll have seen the Dauntless. The Chair and I sit on the same Council and
-        agree on nothing but the wine.', 'Renata: He''ll say something moving about light in a minute. Everyone will clap, and tomorrow he''ll own another
-        city. Clap anyway. I do.']
+  - commands: ['\pf[RENATA,neutral]Renata: Renata Sallow. The Sallow Line; you''ll have seen the Dauntless. The Chair and I sit on the same Council and agree on nothing
+        but the wine.', 'Renata: He''ll say something moving about light in a minute. Everyone will clap, and tomorrow he''ll own another city. Clap anyway. I do.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_LADY, dir: right}
@@ -491,8 +488,8 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['Lucent Scholar: The Provost sent us in her place. She said she''d rather be "anywhere that isn''t a room with Him in it". She didn''t say
-        who Him was.']
+  - commands: ['Lucent Scholar: The Provost sent us in her place. She said she''d rather be "anywhere that isn''t a room with Him in it". She didn''t say who Him
+        was.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 20, dir: down}
@@ -510,8 +507,8 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[JUNO,happy]Juno: I''ve had seven cakes. Uncle Rowan said all of them. I''m doing my best.', '\pf[JUNO,neutral]Juno: He''d hate this.
-        He''d stand in the corner with a glass of water and tell the potted palm it was being kept prisoner.']
+  - commands: ['\pf[JUNO,happy]Juno: I''ve had seven cakes. Uncle Rowan said all of them. I''m doing my best.', '\pf[JUNO,neutral]Juno: He''d hate this. He''d stand
+        in the corner with a glass of water and tell the potted palm it was being kept prisoner.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_RIVAL2, dir: down}
@@ -563,8 +560,7 @@ events:
   name: Atrium window
   pages:
   - commands:
-    - You look down the Spire's shaft. A long way below, something black sits in a brass cradle and glows, not with light but with a deeper dark the light
-      bends round.
+    - You look down the Spire's shaft. A long way below, something black sits in a brass cradle and glows, not with light but with a deeper dark the light bends round.
     - 'Guest at the window: They say it breathes. Watch. ...There. Did you see?'
     - {wait: 20}
     - {script: 'pbSEPlay("Anim/Psych Up", 40, 30)

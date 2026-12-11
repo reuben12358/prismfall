@@ -283,17 +283,17 @@ events:
   name: Highwold Brass Dunes Sign
   at: [61, 74]
   post: false
-  text: SOUTH TO THE BRASS DUNES (600) — Where Elowen's chalk gives out and Ossaria's sand begins.
+  text: SOUTH TO THE BRASS DUNES — Where Elowen's chalk gives out and Ossaria's sand begins.
 - type: sign
   name: Highwold Rib Road Sign
   at: [122, 37]
   post: false
-  text: EAST TO THE RIB ROAD (601) — Ossaria Caravan Yard. Check water-skins before entering the bone sands!
+  text: EAST TO THE RIB ROAD — Ossaria Caravan Yard. Check water-skins before entering the bone sands!
 - type: sign
   name: Kingsmead Closure Sign
   at: [6, 37]
   post: false
-  text: WEST TO KINGSMEAD (756) — CLOSED BY ACCORD DECREE. Travellers redirect north-east toward Ossaria.
+  text: WEST TO KINGSMEAD — CLOSED BY ACCORD DECREE. Travellers redirect north-east toward Ossaria.
 - type: item
   name: Item 603 LeafStone
   at: [92, 19]

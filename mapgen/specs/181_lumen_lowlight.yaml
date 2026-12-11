@@ -164,8 +164,7 @@ events:
 - type: event
   name: Marta Vell
   pages:
-  - commands: ['Marta Vell: (pegging out washing between two windows) Mind the sheets, love. Everything I own is on this line. Including my husband''s dignity. (A
-        pair of very large long johns.)']
+  - commands: ['Marta Vell: Mind the sheets, love. Everything I own is on this line. Including my husband''s dignity. (A pair of very large long johns.)']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 11, dir: up}
@@ -173,8 +172,8 @@ events:
 - type: event
   name: Old Jory
   pages:
-  - commands: ['Old Jory: (the cobbler, laughing on his step) Hah! Rook Calder in the Lowlight! Ten years that Spire''s been up there and this is the first time it''s
-        sent anybody DOWN. (He laughs till he coughs.)']
+  - commands: ['Old Jory: Hah! Rook Calder in the Lowlight! Ten years that Spire''s been up there and this is the first time it''s sent anybody DOWN. (He laughs till
+        he coughs.)']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 03, dir: down}
@@ -182,7 +181,7 @@ events:
 - type: event
   name: Nessa
   pages:
-  - commands: ['Nessa: (on the hopscotch) You can''t stand on seven. Seven''s the Spire. Everybody knows you can''t stand on the Spire.']
+  - commands: ['Nessa: You can''t stand on seven. Seven''s the Spire. Everybody knows you can''t stand on the Spire.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 18, dir: down}
@@ -190,8 +189,8 @@ events:
 - type: event
   name: Hob Carrow
   pages:
-  - commands: ['Hob Carrow: (the lamp-tender, up a ladder) These are the old gas lamps. The Lattice ones don''t reach the Lowlight; the shadow eats them. So I light
-        ours by hand, every dusk. Ten years of light! Not down here.']
+  - commands: ['Hob Carrow: These are the old gas lamps. The Lattice ones don''t reach the Lowlight; the shadow eats them. So I light ours by hand, every dusk. Ten
+        years of light! Not down here.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 25, dir: down}
@@ -199,8 +198,8 @@ events:
 - type: event
   name: Linesman Aldo Fisk
   pages:
-  - commands: ['Linesman Aldo Fisk: (helmet under his arm) Twelve-hour shift on the Spire feeds. They''ve had the Plate vault running hot all month for the gala.
-        My hands still hum. Listen. (He holds out his hand. It does, faintly.)']
+  - commands: ['Linesman Aldo Fisk: Twelve-hour shift on the Spire feeds. They''ve had the Plate vault running hot all month for the gala. My hands still hum. Listen.
+        (He holds out his hand. It does, faintly.)']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 20, dir: left}
@@ -208,8 +207,7 @@ events:
 - type: event
   name: Sukie
   pages:
-  - commands: ['Sukie: (the lift-girl at the Nadir grille) Lift down''s at six, love, checkpoint or no checkpoint. Tell your friend in the flowers to hold her skirts,
-        the draught''s terrible.']
+  - commands: ['Sukie: Lift down''s at six, love, checkpoint or no checkpoint. Tell your friend in the flowers to hold her skirts, the draught''s terrible.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 06, dir: right}
@@ -234,8 +232,7 @@ events:
 - type: event
   name: Gran Osk
   pages:
-  - commands: ['Gran Osk: (feeding a Pidove) Forty years I''ve fed the birds in the Spire''s shadow. Same birds, I''m sure of it. Look at that one. He''s got my late
-        husband''s face.']
+  - commands: ['Gran Osk: Forty years I''ve fed the birds in the Spire''s shadow. Same birds, I''m sure of it. Look at that one. He''s got my late husband''s face.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 27, dir: down}
@@ -243,8 +240,7 @@ events:
 - type: event
   name: Benno
   pages:
-  - commands: ['Benno: (the noodle cart) Slag-fried noodles! Nadir recipe, topside prices! That''s a joke. They''re Nadir prices. Nobody topside buys noodles in the
-        shadow.']
+  - commands: ['Benno: Slag-fried noodles! Nadir recipe, topside prices! That''s a joke. They''re Nadir prices. Nobody topside buys noodles in the shadow.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 10, dir: down}
@@ -252,8 +248,8 @@ events:
 - type: event
   name: Mr Imrie
   pages:
-  - commands: ['Mr Imrie: (a schoolteacher on a bench, marking) "What does light mean to you?" For the anniversary. Eleven of my pupils wrote "free". One wrote "my
-        mum''s face when she gets home". Guess which one gets the prize.']
+  - commands: ['Mr Imrie: "What does light mean to you?" For the anniversary. Eleven of my pupils wrote "free". One wrote "my mum''s face when she gets home". Guess
+        which one gets the prize.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 23, dir: down}
@@ -309,11 +305,11 @@ events:
     - {script: 'pbSEPlay("Cries/PIDOVE", 70, 130)'}
     - {wait: 20}
     - '\pf[ROOK,shocked]Rook: —CHAT? Chat, are you there? Rotom, are we live?'
-    - 'Rotom Drone: (bzzt) ...signal lost.'
+    - 'Rotom Drone: ...signal lost.'
     - '\pf[ROOK,panic]Rook: We''re not live. We''re not LIVE. I haven''t been not-live since I was fourteen.'
     - switch: [424, true]
     - {script: '4.times { |i| pbSEPlay("Cries/ROTOM", 55, 130 + i * 12); pbWait(0.45) }'}
-    - 'Hob Carrow: (from his ladder) Rotom! The floods pulled ''em out of the Spire feed! They''re in the boxes, they''ll drink the whole block!'
+    - 'Hob Carrow: Rotom! The floods pulled ''em out of the Spire feed! They''re in the boxes, they''ll drink the whole block!'
     - '\pf[ROOK,neutral]Rook: Okay. Okay. I can do this. This is fine. This is content.'
     - '\pf[ROOK,panic]Rook: I can''t do this, my drone''s dead. You. You''ve got Pokémon that aren''t plugged into anything, right? Boxes. Corners. GO.'
     - selfswitch: [A, true]
@@ -351,7 +347,7 @@ events:
 - type: event
   name: Boom operator
   pages:
-  - commands: ['Boom operator: (holding a microphone on a pole over nothing) I''ve been holding this for four hours.']
+  - commands: ['Boom operator: I''ve been holding this for four hours.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 24, dir: up}
@@ -541,8 +537,7 @@ events:
         - jump: [0, 0]
         wait: true
     - '\pf[ROOK,happy]Rook: We''re back. WE''RE BACK. Chat! Chat, are you— (bzzt) —chat is saying "WHAT HAPPENED". Chat, you would not BELIEVE what happened.'
-    - '\pf[ROOK,neutral]Rook: (quieter, with the drone pointed away) Thanks. Really. I''m not good in the dark. Nobody up there''s good in the dark. That''s kind
-      of the whole problem with up there.'
+    - '\pf[ROOK,neutral]Rook: Thanks. Really. I''m not good in the dark. Nobody up there''s good in the dark. That''s kind of the whole problem with up there.'
     - '\pf[ROOK,happy]Rook: Gym''s open! Circuit Gym, west side of the Concourse. Come and lose on camera. It''s the best way to lose!'
     - '\pf[JUNO,happy]Juno: He''s lovely! Is he always like that?'
     - '\pf[ROOK,deadpan]Rook: Chat says yes. Chat says I''m "a lot".'

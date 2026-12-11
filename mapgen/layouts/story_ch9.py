@@ -555,6 +555,9 @@ VOTE = [
     N('Sable', "This is going to be a lovely story afterward."),
     N('Sable', "I'll tell it on every screen in Velmora."),
     N('Captain Brisk', "Until they listen."),
+    # Brisk had one line and no story (design/STORY_WEAK_SPOTS.md #6, 2026-12-11): why a lamplighter joined the Hollow.
+    N('Captain Brisk', "Lowlight had nine hundred street lamps. I lit forty of them every night, for eleven years."),
+    N('Captain Brisk', "The Shatter put every one of them out. Meridian sent us a form."),
     IF('pfm_ch9_tag', [
         S('pbSEPlay("Mining collapse", 100, 50)\npfm_shake(7, 8, 40)'),               # a long, grinding roar
         S('pfm_flash(150, 140, 120, 30, 255)'),                                        # half the gallery stair comes down

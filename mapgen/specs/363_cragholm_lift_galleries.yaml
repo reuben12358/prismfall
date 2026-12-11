@@ -57,8 +57,7 @@ events:
       - if: '($game_variables[135] == 9 && !pfm?(:ch14_thistle_held)) ? true : false'
         then:
         - '\pf[THISTLE,neutral]Thistle: I know where a thread will fall. This one falls here.'
-        - &id001
-          move:
+        - move: &id001
             who: player
             route: [dir_fix_on, backward, dir_fix_off]
             wait: true
@@ -70,7 +69,7 @@ events:
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
       - 'Miner: Not down the Darkglass side. Not today.'
-      - *id001
+      - move: *id001
     trigger: touch
     move: fixed
     story: ch14
@@ -722,7 +721,7 @@ events:
   - graphic: {sprite: trainer_HIKER, dir: up}
     trigger: action
     move: fixed
-    commands: ['Squeezebox Miner: (wheezes out a crooked Ossarian reel) Bellows has a hole in it, same as the mountain. Keeps the kids laughing, though!']
+    commands: ['Squeezebox Miner: Bellows has a hole in it, same as the mountain. Keeps the kids laughing, though!']
 - type: event
   name: Professor Larch
   at: [6, 28]
@@ -736,7 +735,8 @@ events:
     - '\pf[LARCH,happy,,Professor Larch]Larch: There you are. Odessa said you''d be "along when you''re along".'
     - 'Larch: She was right, which she''ll be insufferable about.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: You''ll want to know what I''ve been doing. Hiding, mostly, and reading my own papers back to myself on the screens
-      down here. They''ve cut it to pieces. I sound like a lunatic. I sound like a lunatic with excellent posture.'
+      down here.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: They''ve cut it to pieces. I sound like a lunatic. I sound like a lunatic with excellent posture.'
     - '\pf[LARCH,sad,,Professor Larch]Larch: One thing. Before anybody else gets to you, and they will try.'
     - 'Larch: If anyone from Meridian ever offers to "check you over", a Fellowship medical, a scan, a nice doctor with warm hands...'
     - 'Larch: no. Never, ever let them examine you.'
@@ -1534,12 +1534,12 @@ events:
                   wait: true
               else:
               - 'Orderly: It''s down, Doctor. Table''s ready.'
-              - &id002 {script: 'pfm_tone(120, 120, 130, 0, 30)'}
-              - &id003 {script: 'pbSEPlay("Mining ping", 80, 60) rescue nil'}
-              - &id004 {wait: 40}
-              - &id005 {script: 'pfm_tone(255, 255, 255, 0, 40)'}
-              - &id006 {wait: 60}
-              - &id007 {script: 'Prismfall.game_over(:GO_WILLING)'}
+              - {script: 'pfm_tone(120, 120, 130, 0, 30)'}
+              - {script: 'pbSEPlay("Mining ping", 80, 60) rescue nil'}
+              - {wait: 40}
+              - {script: 'pfm_tone(255, 255, 255, 0, 40)'}
+              - {wait: 60}
+              - {script: 'Prismfall.game_over(:GO_WILLING)'}
           - - {script: 'pbSEPlay("Battle ball drop", 80, 90) rescue nil'}
             - {wait: 14}
             - {script: 'pbSEPlay("Battle ball drop", 80, 100) rescue nil'}
@@ -1547,12 +1547,12 @@ events:
             - {script: 'pbSEPlay("Battle ball drop", 80, 110) rescue nil'}
             - {wait: 20}
             - '\pf[QUENT,happy,,Doctor Percival Quent]Quent: There. Painless, as promised.'
-            - *id002
-            - *id003
-            - *id004
-            - *id005
-            - *id006
-            - *id007
+            - {script: 'pfm_tone(120, 120, 130, 0, 30)'}
+            - {script: 'pbSEPlay("Mining ping", 80, 60) rescue nil'}
+            - {wait: 40}
+            - {script: 'pfm_tone(255, 255, 255, 0, 40)'}
+            - {wait: 60}
+            - {script: 'Prismfall.game_over(:GO_WILLING)'}
           cancel: 1
       - - move:
             who: Doctor Percival Quent

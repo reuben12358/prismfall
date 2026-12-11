@@ -43,7 +43,7 @@ events:
   name: Return Lift Plaque
   at: [18, 14]
   post: false
-  text: FAST-RETURN TURBINE LIFT — Step onto the east pad to descend directly to Cogsworth Gym Entrance (410).
+  text: FAST-RETURN TURBINE LIFT — Step onto the east pad to descend directly to Cogsworth Gym Entrance.
 - type: event
   name: Warden Magnus
   at: [11, 6]

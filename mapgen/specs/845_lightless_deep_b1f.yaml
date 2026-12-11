@@ -201,12 +201,12 @@ events:
   - graphic: {sprite: WENNA, dir: right}
     trigger: action
     move: fixed
-    commands: ['Thrall: (smiling, rocking gently) Company... it only wanted company...']
+    commands: ['Thrall: Company... it only wanted company...']
   - cond: {switch: 150}
     graphic: {sprite: WENNA, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freed Thrall: (sobbing quietly) The sweet smell is gone... it''s freezing down here.']
+    commands: ['Freed Thrall: The sweet smell is gone... it''s freezing down here.']
 - type: event
   name: Sanctum Thrall 2
   at: [7, 17]
@@ -214,12 +214,12 @@ events:
   - graphic: {sprite: BRYN, dir: right}
     trigger: action
     move: fixed
-    commands: ['Thrall: (holding a tin can) Mochi... mochi...']
+    commands: ['Thrall: Mochi... mochi...']
   - cond: {switch: 150}
     graphic: {sprite: BRYN, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freed Thrall: (setting down the tin can) My legs won''t stop shaking...']
+    commands: ['Freed Thrall: My legs won''t stop shaking...']
 - type: event
   name: Sanctum Thrall 3
   at: [10, 26]
@@ -227,12 +227,12 @@ events:
   - graphic: {sprite: COLL, dir: up}
     trigger: action
     move: fixed
-    commands: ['Thrall: (smiling at the dais) Don''t wake us up. Please don''t wake us up.']
+    commands: ['Thrall: Don''t wake us up. Please don''t wake us up.']
   - cond: {switch: 150}
     graphic: {sprite: COLL, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freed Thrall: (crying quietly) You woke us up... thank you... I think.']
+    commands: ['Freed Thrall: You woke us up... thank you... I think.']
 - type: event
   name: Sanctum Thrall 4
   at: [13, 27]
@@ -240,12 +240,12 @@ events:
   - graphic: {sprite: HOLLIS, dir: up}
     trigger: action
     move: fixed
-    commands: ['Thrall: (gazing at the pink glow) Everything in Underveil hurts. Nothing hurts here.']
+    commands: ['Thrall: Everything in Underveil hurts. Nothing hurts here.']
   - cond: {switch: 150}
     graphic: {sprite: HOLLIS, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freed Thrall: (wiping tears) Back to the real week, then. Back to the Market.']
+    commands: ['Freed Thrall: Back to the real week, then. Back to the Market.']
 - type: event
   name: Sanctum Thrall 5
   at: [22, 27]
@@ -253,12 +253,12 @@ events:
   - graphic: {sprite: KIT, dir: up}
     trigger: action
     move: fixed
-    commands: ['Thrall: (smiling) Stay for tea, topsider. Stay forever.']
+    commands: ['Thrall: Stay for tea, topsider. Stay forever.']
   - cond: {switch: 150}
     graphic: {sprite: KIT, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freed Thrall: (shivering) Did the pink crystals just die? Is it over?']
+    commands: ['Freed Thrall: Did the pink crystals just die? Is it over?']
 - type: event
   name: Sanctum Thrall 6
   at: [25, 26]
@@ -266,12 +266,12 @@ events:
   - graphic: {sprite: MARTIN, dir: up}
     trigger: action
     move: fixed
-    commands: ['Thrall: (humming softly) One more drop for the purple vines...']
+    commands: ['Thrall: One more drop for the purple vines...']
   - cond: {switch: 150}
     graphic: {sprite: MARTIN, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freed Thrall: (blinking in the dark) Who turned out the lights?! Wait... how did I get under the Sump?']
+    commands: ['Freed Thrall: Who turned out the lights?! Wait... how did I get under the Sump?']
 - type: event
   name: Sanctum Thrall 7
   at: [29, 22]
@@ -279,12 +279,12 @@ events:
   - graphic: {sprite: MAUD, dir: left}
     trigger: action
     move: fixed
-    commands: ['Thrall: (smiling blankly) Look how pretty the shell is.']
+    commands: ['Thrall: Look how pretty the shell is.']
   - cond: {switch: 150}
     graphic: {sprite: MAUD, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freed Thrall: (kneeling) My children will be worried sick...']
+    commands: ['Freed Thrall: My children will be worried sick...']
 - type: event
   name: Sanctum Thrall 8
   at: [29, 17]
@@ -292,12 +292,12 @@ events:
   - graphic: {sprite: NELL, dir: left}
     trigger: action
     move: fixed
-    commands: ['Thrall: (tending the dark stone) It remembers all our names.']
+    commands: ['Thrall: It remembers all our names.']
   - cond: {switch: 150}
     graphic: {sprite: NELL, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freed Thrall: (weeping softly) Thank you for breaking the chains.']
+    commands: ['Freed Thrall: Thank you for breaking the chains.']
 - type: event
   name: Sanctum Thrall 9
   at: [29, 13]
@@ -305,12 +305,12 @@ events:
   - graphic: {sprite: ZAINAB, dir: left}
     trigger: action
     move: fixed
-    commands: ['Thrall: (smiling faintly) No Barons, no Mandate, just peaches...']
+    commands: ['Thrall: No Barons, no Mandate, just peaches...']
   - cond: {switch: 150}
     graphic: {sprite: ZAINAB, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freed Thrall: (steadying her breath) Help the elders up the stairs first.']
+    commands: ['Freed Thrall: Help the elders up the stairs first.']
 - type: event
   name: Sanctum Thrall 10
   at: [7, 27]
@@ -318,12 +318,12 @@ events:
   - graphic: {sprite: trainer_SUMP_BARON, dir: right}
     trigger: action
     move: fixed
-    commands: ['Old Sump-Hand: (smiling) Mother Gutter brought us down first. She said it was kind.']
+    commands: ['Old Sump-Hand: Mother Gutter brought us down first. She said it was kind.']
   - cond: {switch: 150}
     graphic: {sprite: trainer_SUMP_BARON, dir: down}
     trigger: action
     move: fixed
-    commands: ['Old Sump-Hand: (quietly) Poor Mother Gutter... three hundred years in a single night.']
+    commands: ['Old Sump-Hand: Poor Mother Gutter... three hundred years in a single night.']
 - type: item
   name: Item SPELLTAG
   at: [29, 28]

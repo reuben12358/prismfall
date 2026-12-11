@@ -161,12 +161,12 @@ events:
   post: false
   text: 'THE WIRED WOOD (Borderland G, Zenith/Elowen, :SILKWOOD).
 
-    ↓ Conductors'' Causeway (740) · ← Verdigris (750) · ↗ Clockwork Orchards'
+    ↓ Conductors'' Causeway · ← Verdigris · ↗ Clockwork Orchards'
 - type: sign
   name: Verdigris Approach Sign
   at: [6, 16]
   post: false
-  text: 'WEST → VERDIGRIS (750).
+  text: 'WEST → VERDIGRIS.
 
     ''The green that copper turns in the rain, and the town that is both.'''
 - type: sign

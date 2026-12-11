@@ -234,16 +234,16 @@ events:
   name: North Antumbra Threshold Sign
   at: [37, 12]
   post: false
-  text: 'MIRROR MERE — GATEWAY A (Borderland H, :MINDSCAPE).
+  text: 'MIRROR MERE — GATEWAY A (Borderland H).
 
-    ↑ Antumbra Threshold (743) · → Glassmere (753) & Looking-Glass Wood (752)'
+    ↑ Antumbra Threshold · → Glassmere & Looking-Glass Wood'
 - type: sign
   name: East Trails Sign
   at: [54, 25]
   post: false
   text: 'MIRROR MERE SHORE.
 
-    ↗ Glassmere & Reading-Pool (753) · ↘ The Looking-Glass Wood (752) · ← Frozen Mere'
+    ↗ Glassmere & Reading-Pool · ↘ The Looking-Glass Wood · ← Frozen Mere'
 - type: item
   name: Item WISEGLASSES
   at: [10, 29]

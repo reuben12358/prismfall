@@ -151,6 +151,17 @@ V136 = 3.
 
 ---
 
+## Gravenmoor Gate: **A Letter That Can't Be Posted** *(NEW 2026-12-11 — story weak-spot fix #4, design/STORY_WEAK_SPOTS.md)*
+```
+[The Center Circular buzzes. ILSA, from Lucent; her voice is careful, as if she's listening for the answer before she asks.]
+[portrait: ILSA, neutral] You'll reach Wyrmrest before I could. I've written to Sigrun. I can't post it — she'd know the seal and burn it unread.
+[name: Ilsa] It isn't an apology. I don't know what it is. Will you carry it?
+> "I'll carry it."
+  \pf[PLAYER, neutral] I'll carry it.
+  [portrait: ILSA, happy] Thank you. Don't read it. ...You won't. I'd hear you thinking about it.
+[KEY ITEM: Ilsa's Letter (sealed with Lucent's grey wax).]
+```
+
 ## Map 383 — Vane Hall *(STRICT NO-JOKES ZONE BEGINS! `V136 == 3 → 4`)*
 *(Unlike Act I's playful Thistledown Manor, Vane Hall is genuinely aching and quiet. Zero emotes, zero speech-bubble pops!)*
 ```
@@ -382,6 +393,17 @@ QUEST LOG: "Eighteen Roads" — North-east across the Slag Mesa to Cogsworth Fou
 ```
 
 ---
+
+## Map 106 — Ferrow Lighthouse, the Lamp Room (optional, after `ECHO-1`): **Hesper's Rag** *(NEW 2026-12-11 — story weak-spot fix #7, design/STORY_WEAK_SPOTS.md)*
+```
+[The Center Circular, after the Cathedral echo: "Come and see me when you can. — Hesper, Ferrow Light." In the lamp room, HESPER polishes the great lens with the same grey rag she dropped the day you landed.]
+[portrait: HESPER, sad] I dropped this when you stepped off the ferry. You'll have wondered.
+[name: Hesper] I'd seen you once before. AF 290. Edda's night ferry, no lights, running the strait in a fog you couldn't see your hand in.
+[name: Hesper] A woman in a dark coat at the rail with a little one bundled against her. She looked up at my lamp the whole way across, like it was the only thing keeping her upright.
+[name: Hesper] I kept it lit till dawn. Burned through a week's oil. Never told the harbourmaster why.
+[She folds the rag and lays it on the sill.]
+[name: Hesper] When you came up that gangway with your hand at your chest, the way she held you... I knew. I just didn't know whose you were. Now I do.
+```
 
 ## Event, Sidequest & Roster Checklist (Chapter 15)
 - **All 6 Sidequests (`16_SIDEQUESTS_AND_BONDS.md`) Hooked:** `AN_SMILE_BEHIND_GLASS` (`380`), `AN_GIMMIGHOUL_COINS` (`380`), `AN_BEHIND_THE_GLASS` (opens post-`S143`), `IS_SAGA_OF_THE_ICE` (`920`), `CB_YSOLDE_KESTREL` (`383/384`), `PD_YAMASK_VANE` (`383`) + `OS_CARTERS_DEAD` completion (`925/930`) & `AN_ALDOUS_DOOR` (`380/384`).

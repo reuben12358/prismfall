@@ -178,14 +178,14 @@ events:
   name: West Slag Mesa Sign
   at: [8, 31]
   post: false
-  text: 'THE SMOKESTACK PARADE (Zenith, :FACTORY).
+  text: 'THE SMOKESTACK PARADE (Zenith).
 
-    ← The Slag Mesa (801) · ↓ Cogsworth Grand Archway (400) · ↑ Founding Patents Stacks 1-9'
+    ← The Slag Mesa · ↓ Cogsworth Grand Archway · ↑ Founding Patents Stacks 1-9'
 - type: sign
   name: South Cogsworth Archway Sign
   at: [57, 60]
   post: false
-  text: '↓ COGSWORTH FOUNDRY DISTRICT (400).
+  text: '↓ COGSWORTH FOUNDRY DISTRICT.
 
     Mind the third-shift steam bells.'
 - type: sign

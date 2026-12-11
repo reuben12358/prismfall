@@ -51,9 +51,9 @@ events:
     commands:
     - {script: "Pokemon.play_cry(:MAROWAK, 1, 90, 100) rescue nil\npbMessage(_INTL(\"(A ghostly Marowak twirls a bone lit with pale, freezing fire before the Emberfall\
         \ Shrine!)\"))\nif pbConfirmMessage(_INTL(\"Challenge the Cold-Fire Marowak?\"))\n  setBattleRule(\"field\", :BLEED) rescue nil\n  pkmn = Pokemon.new(:MAROWAK,\
-        \ 42)\n  pkmn.form = 1\n  pkmn.calc_stats\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(pkmn)\n  if [1, 4].include?($game_variables[97])\n    $game_switches[784] = true\n    pbMessage(_INTL(\"The cold-fire embers bow gently\
-        \ over the frost-glazed basalt.\"))\n  end\nelse\n  pbMessage(_INTL(\"Marowak resumes its slow, silent flame-dance beneath the twin magma cascades.\"))\n\
-        end"}
+        \ 42)\n  pkmn.form = 1\n  pkmn.calc_stats\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(pkmn)\n  if [1, 4].include?($game_variables[97])\n\
+        \    $game_switches[784] = true\n    pbMessage(_INTL(\"The cold-fire embers bow gently over the frost-glazed basalt.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        Marowak resumes its slow, silent flame-dance beneath the twin magma cascades.\"))\nend"}
   - cond: {switch: 784}
     trigger: action
     through: true
@@ -111,7 +111,7 @@ events:
   name: Emberfall Bleed Marker
   at: [8, 28]
   post: false
-  text: EMBERFALL — Ashkaar Fire-Imprint Bleed Zone. "The village burning cold." ← The Ashmarch (660) · → Cold-Fire Shrine.
+  text: EMBERFALL — Ashkaar Fire-Imprint Bleed Zone. "The village burning cold." ← The Ashmarch · → Cold-Fire Shrine.
 - type: item
   name: Item 668 FireStone
   at: [34, 10]

@@ -16,9 +16,9 @@ events:
 - type: event
   name: Plate cradle
   pages:
-  - commands: ['PLATE CRADLE: A cradle of brass and crystal on a plinth, where a Warden''s Plate should sit. It''s cold. There''s dust in it. A thick Meridian
-        cable runs past it into the floor, warm to the touch.', '\pf[JUNO,neutral]Juno: ...Where''s the Plate? Uncle Rowan''s sits in the Heartgarden where
-        anyone can see it. It''s warm. It hums at you.', '\pf[JUNO,sad]Juno: This is just a chair nobody sits in.']
+  - commands: ['PLATE CRADLE: A cradle of brass and crystal on a plinth, where a Warden''s Plate should sit. It''s cold. There''s dust in it. A thick Meridian cable
+        runs past it into the floor, warm to the touch.', '\pf[JUNO,neutral]Juno: ...Where''s the Plate? Uncle Rowan''s sits in the Heartgarden where anyone can see
+        it. It''s warm. It hums at you.', '\pf[JUNO,sad]Juno: This is just a chair nobody sits in.']
     trigger: action
     move: fixed
   at: [5, 15]
@@ -68,18 +68,18 @@ events:
       - '\pf[LARCH,deadpan]Larch: He''s arguing with a hat with a camera on it.'
       - '\pf[ROOK,shocked]Rook: Chat, the tea lady''s roasting me. Chat? Whose side are— CHAT.'
       - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_ROOK))'}
-      - (The PC sets it into the case. The first note, the second, the third... and a fourth, and all four together. This time the case doesn't just hum.
-        A thin, colourless light runs along every seam of it.)
+      - (The PC sets it into the case. The first note, the second, the third... and a fourth, and all four together. This time the case doesn't just hum. A thin,
+        colourless light runs along every seam of it.)
       - '\pf[ROOK,shocked]Rook: Whoa. WHOA. Rotom, get that. GET THAT.'
       - '\pf[ROOK,happy]Rook: Is that a special edition? Chat wants one. Chat wants six.'
       - '\pf[JUNO,shocked]Juno: It''s never glowed before. It hummed in Saltmere. It did a chord in Briarwick—'
-      - '\pf[LARCH,neutral]Larch: (very quietly, to nobody) Four.'
+      - '\pf[LARCH,neutral]Larch: Four.'
       - {script: 'pbReceiveItem(:TM57)'}
       - {script: 'pbReceiveItem(:TM70)'}
-      - '\pf[ROOK,neutral]Rook: Charge Beam: builds spark while you stay on the offensive. Flash, so you can see in the places I can''t. And that badge means Pokémon up to level
-        forty-eight''ll heed you.'
-      - '\pf[ROOK,happy]Rook: You''re coming to the gala, right? I have to stand next to the Chair and smile for ninety minutes. Come and stand next to
-        me so I''ve got somebody to smile AT.'
+      - '\pf[ROOK,neutral]Rook: Charge Beam: builds spark while you stay on the offensive. Flash, so you can see in the places I can''t. And that badge means Pokémon
+        up to level forty-eight''ll heed you.'
+      - '\pf[ROOK,happy]Rook: You''re coming to the gala, right? I have to stand next to the Chair and smile for ninety minutes. Come and stand next to me so I''ve
+        got somebody to smile AT.'
       - var: [CH5_STEP, 6]
       - selfswitch: [A, true]
       else: ['Rook: The comeback arc! Chat LOVES a comeback arc!']

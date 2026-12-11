@@ -45,8 +45,9 @@ events:
   commands:
   - 'Gym Guide: Challenger! This is the Loomhouse. Bug-types, and the Silkwood field. Fire and Flying do well. Grass does
     not. I say this to everyone and half of them bring a Bulbasaur.'
-  - 'Gym Guide: The gym''s up the stair, in the hollow of the elder itself. Tamsin''s Bug Pokémon have strung it with webs.
-    Step on a tight one and it throws you, three good bounds, the way you stepped on. Step on a sticky one and it keeps you.'
+  - 'Gym Guide: The gym''s up the stair, in the hollow of the elder itself. Tamsin''s Bug Pokémon have strung it with webs.'
+  - 'Gym Guide: Step on a tight one and it throws you, three good bounds, the way you stepped on. Step on a sticky one and
+    it keeps you.'
   - 'Gym Guide: The Joltik up there feed on the strands. When one sparks, every web on its strand changes its mind.'
   - 'Gym Guide: And Tamsin fights two at a time. A thread holds because it''s twisted with others.'
   - 'Gym Guide: Old Mother Loom never once went up there. Said the Bugs had better hands than hers. Tamsin added the safety
@@ -59,8 +60,9 @@ events:
   sprite: NPC 05
   dir: left
   commands:
-  - 'Weaver Tibb: The looms down here are Granny Loom''s. The webs up there are the Bugs''. Tamsin says that''s the difference
-    between a weaver and a Warden: a weaver makes cloth, a Warden makes room for things to make themselves.'
+  - 'Weaver Tibb: The looms down here are Granny Loom''s. The webs up there are the Bugs''.'
+  - 'Weaver Tibb: Tamsin says that''s the difference between a weaver and a Warden: a weaver makes cloth, a Warden makes room
+    for things to make themselves.'
 - type: event
   name: Apology card
   at:
@@ -428,9 +430,9 @@ events:
       - '\pf[JUNO,happy]Juno: It did one note in Saltmere! Dorian asked it to do it again and it wouldn''t!'
       - '\pf[TAMSIN,deadpan]Tamsin: It''s a very sensible box.'
       - script: pbReceiveItem(:TM101)
-      - '\pf[TAMSIN,neutral]Tamsin: Struggle Bug. Small threads still pull the loud ones down. That''s the Accord''s word
-        that Pokémon up to level forty will heed you. And the Cutter will give you Cut now. He''ll say no first. Wait for
-        the second answer.'
+      - '\pf[TAMSIN,neutral]Tamsin: Struggle Bug. Small threads still pull the loud ones down.'
+      - '\pf[TAMSIN,neutral]Tamsin: That''s the Accord''s word that Pokémon up to level forty will heed you. And the Cutter
+        will give you Cut now. He''ll say no first. Wait for the second answer.'
       - '\pf[TAMSIN,sad]Tamsin: \PN... could you come up to the loft? There''s something I should say to someone, and you''ve
         an honest sort of silence.'
       - tone:
@@ -485,7 +487,7 @@ events:
             - (No meeting. Within the week, the pylon is finished.)
       - '\pf[TAMSIN,neutral]Tamsin: Whatever''s making the wood ring, it''s in Cocoonfall Hollow, at the Glasswood''s heart.
         I can''t cross the Veil. Nobody can.'
-      - '\pf[JUNO,neutral,dots]Juno: (from the stairs, hatbox in her arms) ...They can.'
+      - '\pf[JUNO,neutral,dots]Juno: ...They can.'
       - '\pf[TAMSIN,shocked,shock]Tamsin: What?'
       - '\pf[TAMSIN,neutral]Tamsin: Then take this. It was Gran''s shuttle. It''s only wood. But she never dropped a thread
         while she held it.'
@@ -749,7 +751,7 @@ events:
     commands:
     - if: $game_self_switches[[131, 0, 'JUNO']]
       then:
-      - '\pf[JUNO,happy]Juno: (a whisper you can hear from the top of the tree) GO ON, \PN!'
+      - '\pf[JUNO,happy]Juno: GO ON, \PN!'
       else:
       - (Juno is at the foot of the hollow, holding a hatbox with great care.)
       - '\pf[JUNO,happy]Juno: Forty eggs! In a hatbox! Don''t knock the hatbox! And don''t fall on me!'

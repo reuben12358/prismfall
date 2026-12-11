@@ -25,6 +25,7 @@ events:
     - {script: 'WildBattle.start(:GREAVARD, 16)'}
     - selfswitch: [A, true]
   - cond: {self: A}
+    commands: []
 - type: item
   at: [19, 5]
   item: REVIVE
@@ -48,10 +49,10 @@ events:
       - choices: &id002 ['Thank you, but I have a gym to get to.', I'd love to.]
         cancel: 1
         branches:
-        - - 'Dame Rosamund: (sighs) They always do. The good ones always have somewhere to be.'
+        - - 'Dame Rosamund: They always do. The good ones always have somewhere to be.'
           - selfswitch: &id003 [A, true]
         - - 'Dame Rosamund: Wonderful! Wonderful! Places, everyone!'
-          - 'Fenwick: (very quietly) Oh, dear.'
+          - 'Fenwick: Oh, dear.'
           - {se: Anim/Wind1}
           - tone: &id004 [-255, -255, -255, 0, 12]
           - {wait: 18}
@@ -69,10 +70,10 @@ events:
     - choices: *id002
       cancel: 1
       branches:
-      - - 'Dame Rosamund: (sighs) They always do. The good ones always have somewhere to be.'
+      - - 'Dame Rosamund: They always do. The good ones always have somewhere to be.'
         - selfswitch: *id003
       - - 'Dame Rosamund: Wonderful! Wonderful! Places, everyone!'
-        - 'Fenwick: (very quietly) Oh, dear.'
+        - 'Fenwick: Oh, dear.'
         - {se: Anim/Wind1}
         - tone: *id004
         - {wait: 18}

@@ -465,7 +465,7 @@ events:
   - cond: {switch: 160, switch2: 227}
     graphic: {sprite: ILSA, dir: right}
     trigger: action
-    commands: ['\pf[ILSA,neutral]Ilsa: (Her earmuffs rest around her neck, not over her ears.) The square is finally quiet enough to listen to.']
+    commands: ['\pf[ILSA,neutral]Ilsa: The square is finally quiet enough to listen to.']
 - type: item
   name: Item SacredAsh
   at: [17, 15]

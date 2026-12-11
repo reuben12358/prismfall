@@ -65,10 +65,10 @@ events:
           - 'Child: Okay. Hold my hand. Not too tight.'
         - - {script: 'pf_choose(:ch13_remember, :scared)'}
           - '\pf[PLAYER,sad]\PN: I''m scared too.'
-          - 'Child: (taking your hand anyway) I know. That''s why I waited for you.'
+          - 'Child: I know. That''s why I waited for you.'
         - - {script: 'pf_choose(:ch13_remember, :not_yet)'}
           - '\pf[PLAYER,sad]\PN: ...Not yet.'
-          - 'Child: (nodding, very seriously) Okay. I''ll keep it. It''s heavy, though. Don''t leave it too long.'
+          - 'Child: Okay. I''ll keep it. It''s heavy, though. Don''t leave it too long.'
           - move:
               who: Child
               route: [turn_down, wait 30]

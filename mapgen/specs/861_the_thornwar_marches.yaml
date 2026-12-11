@@ -25,9 +25,9 @@ events:
   name: Thornwar Marches West Sign
   at: [9, 77]
   post: false
-  text: 'THE THORNWAR MARCHES — Elowen / Ashkaar Borderland (:MOUNTAIN).
+  text: 'THE THORNWAR MARCHES — Elowen / Ashkaar Borderland.
 
-    West: The Gloamwood (860)  |  North Ridge Switchbacks: Thornwatch (870).'
+    West: The Gloamwood  |  North Ridge Switchbacks: Thornwatch.'
 - type: sign
   name: Ruined Fort Marker
   at: [34, 38]
@@ -37,7 +37,7 @@ events:
   name: Thornwatch Approach Sign
   at: [33, 7]
   post: false
-  text: 'NORTH: THORNWATCH (870) — Old Thornwar Border Fort & Frontier Market Town.
+  text: 'NORTH: THORNWATCH — Old Thornwar Border Fort & Frontier Market Town.
 
     ''Three hundred years of border bells; charcoal and steel keep the peace.'''
 - type: warp

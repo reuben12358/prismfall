@@ -374,6 +374,20 @@ GLINT (two tiles off the fossil ribs): Something glints brightly out on the open
 > Stay on the bones.
 ```
 
+## Map 620 — Ossuary Skull Gate at Dusk: **The Prince-Elector** *(NEW 2026-12-11 — story weak-spot fix #3, design/STORY_WEAK_SPOTS.md)*
+```
+[Dusk on the Skull Gate. Ossarian lancers with Sandaconda at heel line the stair. Between them walks PRINCE-ELECTOR IDRIS KASSAN, sand-veil lowered, an aquifer engineer's slide rule hanging from his belt instead of a sword.]
+[name: Idris] Warden Ostrand. The Unown are awake, the deep-drill is shaking the aquifer, and half of Duneholt heard you confess on the steps.
+[name: Idris] Seal it again. For the dig's safety.
+[portrait: SAHAR, angry] I sealed it once because a man in white asked me to. I'm not doing it twice because a man in a veil does.
+[Idris studies her for a long moment. Then he looks at you.]
+[name: Idris] Ossaria buys its water through Meridian contracts, child. Every mural you read down there raises the price of a cup in Duneholt.
+[name: Idris] ...Leave it open. Lancers on the gate, day and night. If the Unown have something to say, I want to be the first to hear it.
+[He turns back down the stair. At the bottom he stops, and without looking round:]
+[name: Idris] Warden. Thank you for not obeying me.
+```
+- **Kaito, on the Center Circular** (after the gate scene, before the Pokémon Center): `[name: Kaito] Heard the Ossuary has iron doors. If anyone's still behind them, open them. — K.` *(Seed for Marrowgate, mystery #2: his flinch at iron latches, now as a request.)*
+
 ## Chapter 7 Close — Duneholt Pokémon Center (`201`) (`V127 == 6 → 7`)
 ```
 (A windblown Gale Post courier hands Juno a sealed packet smelling faintly of Verdance loam.)

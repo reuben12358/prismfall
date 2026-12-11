@@ -31,8 +31,8 @@ events:
 - type: event
   name: Juno tutorial 1
   at: [20, 90]
-  pages: &id001
-  - cond: {switch: CH1_K1_DONE}
+  pages:
+  - cond: &id001 {switch: CH1_K1_DONE}
     trigger: touch
     commands:
     - if: $game_self_switches[[520, 0, 'TUT']]
@@ -45,27 +45,57 @@ events:
 - type: event
   name: Juno tutorial 2
   at: [21, 90]
-  pages: *id001
+  pages:
+  - cond: *id001
+    trigger: touch
+    commands:
+    - if: $game_self_switches[[520, 0, 'TUT']]
+      then: []
+      else:
+      - '\pf[JUNO,happy]Juno: Catching tutorial! Weaken it, then throw. Don''t throw the Ball AT it, throw it NEAR it.'
+      - '\pf[JUNO,happy]Juno: I learned that the hard way. Sorry, Biscuit.'
+      - {script: 'pbReceiveItem(:POKEBALL, 5)'}
+      - {script: '$game_self_switches[[520, 0, ''TUT'']] = true'}
 - type: event
   name: Juno tutorial 3
   at: [22, 90]
-  pages: *id001
+  pages:
+  - cond: *id001
+    trigger: touch
+    commands:
+    - if: $game_self_switches[[520, 0, 'TUT']]
+      then: []
+      else:
+      - '\pf[JUNO,happy]Juno: Catching tutorial! Weaken it, then throw. Don''t throw the Ball AT it, throw it NEAR it.'
+      - '\pf[JUNO,happy]Juno: I learned that the hard way. Sorry, Biscuit.'
+      - {script: 'pbReceiveItem(:POKEBALL, 5)'}
+      - {script: '$game_self_switches[[520, 0, ''TUT'']] = true'}
 - type: event
   name: Juno tutorial 4
   at: [23, 90]
-  pages: *id001
+  pages:
+  - cond: *id001
+    trigger: touch
+    commands:
+    - if: $game_self_switches[[520, 0, 'TUT']]
+      then: []
+      else:
+      - '\pf[JUNO,happy]Juno: Catching tutorial! Weaken it, then throw. Don''t throw the Ball AT it, throw it NEAR it.'
+      - '\pf[JUNO,happy]Juno: I learned that the hard way. Sorry, Biscuit.'
+      - {script: 'pbReceiveItem(:POKEBALL, 5)'}
+      - {script: '$game_self_switches[[520, 0, ''TUT'']] = true'}
 - type: event
   name: Stile send-off 1
   at: [16, 98]
-  pages: &id002
+  pages:
   - commands: []
-  - cond:
+  - cond: &id002
       var: [STORY_CHAPTER, 2]
     trigger: touch
     commands:
     - if: pfm?(:ch2_sendoff)
       then: []
-      else: &id005
+      else:
       - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
         it -- so you go round by the coast.'
       - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
@@ -89,39 +119,282 @@ events:
 - type: event
   name: Stile send-off 2
   at: [17, 98]
-  pages: *id002
+  pages:
+  - commands: []
+  - cond: *id002
+    trigger: touch
+    commands:
+    - if: pfm?(:ch2_sendoff)
+      then: []
+      else:
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
+      - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
+      - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
+      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
+      - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
+      - {script: 'pfm_set(:ch2_sendoff)'}
+      - {script: 'pfm_juno_join(:saltmere)'}
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[520, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
 - type: event
   name: Stile send-off 3
   at: [18, 98]
-  pages: *id002
+  pages:
+  - commands: []
+  - cond: *id002
+    trigger: touch
+    commands:
+    - if: pfm?(:ch2_sendoff)
+      then: []
+      else:
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
+      - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
+      - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
+      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
+      - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
+      - {script: 'pfm_set(:ch2_sendoff)'}
+      - {script: 'pfm_juno_join(:saltmere)'}
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[520, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
 - type: event
   name: Hale Bell send-off N 1
   at: [23, 68]
-  pages: *id002
+  pages:
+  - commands: []
+  - cond: *id002
+    trigger: touch
+    commands:
+    - if: pfm?(:ch2_sendoff)
+      then: []
+      else:
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
+      - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
+      - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
+      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
+      - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
+      - {script: 'pfm_set(:ch2_sendoff)'}
+      - {script: 'pfm_juno_join(:saltmere)'}
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[520, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
 - type: event
   name: Hale Bell send-off N 2
   at: [24, 68]
-  pages: *id002
+  pages:
+  - commands: []
+  - cond: *id002
+    trigger: touch
+    commands:
+    - if: pfm?(:ch2_sendoff)
+      then: []
+      else:
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
+      - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
+      - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
+      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
+      - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
+      - {script: 'pfm_set(:ch2_sendoff)'}
+      - {script: 'pfm_juno_join(:saltmere)'}
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[520, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
 - type: event
   name: Hale Bell send-off N 3
   at: [25, 68]
-  pages: *id002
+  pages:
+  - commands: []
+  - cond: *id002
+    trigger: touch
+    commands:
+    - if: pfm?(:ch2_sendoff)
+      then: []
+      else:
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
+      - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
+      - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
+      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
+      - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
+      - {script: 'pfm_set(:ch2_sendoff)'}
+      - {script: 'pfm_juno_join(:saltmere)'}
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[520, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
 - type: event
   name: Hale Bell send-off S 1
   at: [21, 79]
-  pages: *id002
+  pages:
+  - commands: []
+  - cond: *id002
+    trigger: touch
+    commands:
+    - if: pfm?(:ch2_sendoff)
+      then: []
+      else:
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
+      - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
+      - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
+      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
+      - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
+      - {script: 'pfm_set(:ch2_sendoff)'}
+      - {script: 'pfm_juno_join(:saltmere)'}
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[520, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
 - type: event
   name: Hale Bell send-off S 2
   at: [22, 79]
-  pages: *id002
+  pages:
+  - commands: []
+  - cond: *id002
+    trigger: touch
+    commands:
+    - if: pfm?(:ch2_sendoff)
+      then: []
+      else:
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
+      - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
+      - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
+      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
+      - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
+      - {script: 'pfm_set(:ch2_sendoff)'}
+      - {script: 'pfm_juno_join(:saltmere)'}
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[520, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
 - type: event
   name: Hale Bell send-off S 3
   at: [23, 79]
-  pages: *id002
+  pages:
+  - commands: []
+  - cond: *id002
+    trigger: touch
+    commands:
+    - if: pfm?(:ch2_sendoff)
+      then: []
+      else:
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
+      - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
+      - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
+      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
+      - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
+      - {script: 'pfm_set(:ch2_sendoff)'}
+      - {script: 'pfm_juno_join(:saltmere)'}
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[520, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
 - type: event
   name: Hale Bell send-off S 4
   at: [24, 79]
-  pages: *id002
+  pages:
+  - commands: []
+  - cond: *id002
+    trigger: touch
+    commands:
+    - if: pfm?(:ch2_sendoff)
+      then: []
+      else:
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
+      - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
+      - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
+      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
+      - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
+      - {script: 'pfm_set(:ch2_sendoff)'}
+      - {script: 'pfm_juno_join(:saltmere)'}
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[520, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
 - type: event
   name: Accord barrier 1
   at: [2, 72]
@@ -138,13 +411,13 @@ events:
     trigger: touch
     through: true
     move: fixed
-    commands: &id004
+    commands:
     - if: '!Prismfall.has_badge?(1)'
       then:
       - {script: 'pfm_face("Accord guard", :player)'}
       - 'Accord Guard: Hold. That Badge Case is empty.'
       - 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down the east lane.'
-      - move:
+      - move: &id004
           who: player
           route: [dir_fix_on, backward, dir_fix_off]
           wait: true
@@ -164,7 +437,13 @@ events:
     trigger: touch
     through: true
     move: fixed
-    commands: *id004
+    commands:
+    - if: '!Prismfall.has_badge?(1)'
+      then:
+      - {script: 'pfm_face("Accord guard", :player)'}
+      - 'Accord Guard: Hold. That Badge Case is empty.'
+      - 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down the east lane.'
+      - move: *id004
     story: gym1_gate
 - type: event
   name: Accord barrier 3
@@ -181,7 +460,13 @@ events:
     trigger: touch
     through: true
     move: fixed
-    commands: *id004
+    commands:
+    - if: '!Prismfall.has_badge?(1)'
+      then:
+      - {script: 'pfm_face("Accord guard", :player)'}
+      - 'Accord Guard: Hold. That Badge Case is empty.'
+      - 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down the east lane.'
+      - move: *id004
     story: gym1_gate
 - type: event
   name: Accord barrier 4
@@ -198,7 +483,13 @@ events:
     trigger: touch
     through: true
     move: fixed
-    commands: *id004
+    commands:
+    - if: '!Prismfall.has_badge?(1)'
+      then:
+      - {script: 'pfm_face("Accord guard", :player)'}
+      - 'Accord Guard: Hold. That Badge Case is empty.'
+      - 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down the east lane.'
+      - move: *id004
     story: gym1_gate
 - type: cut_tree
   at: [13, 89]
@@ -214,7 +505,27 @@ events:
     commands:
     - if: pfm?(:ch2_sendoff)
       then: ['\pf[LARCH,neutral]Larch: Off you go. Lecture Two is already drafted.']
-      else: *id005
+      else:
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
+      - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
+      - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
+      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
+      - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
+      - {script: 'pfm_set(:ch2_sendoff)'}
+      - {script: 'pfm_juno_join(:saltmere)'}
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[520, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
   - cond: {self: A}
     commands: []
 - type: event
@@ -257,9 +568,9 @@ events:
   - cond:
       var: [STORY_CHAPTER, 2]
     graphic: {sprite: NPC 07, dir: right}
-    commands: ['Second Guard: (low) That''s the null one from the dock. Captain said let them through, whatever happens.', 'Accord Guard: Which captain?', 'Second
-        Guard: Didn''t say. Came down from Crownhaven with a white seal on it.', '\\pf[ACCORD_GUARD,deadpan,sweat,Accord guard](They notice you listening.)', 'Accord
-        Guard: Lovely weather.']
+    commands: ['Second Guard: That''s the null one from the dock. Captain said let them through, whatever happens.', 'Accord Guard: Which captain?', 'Second Guard:
+        Didn''t say. Came down from Crownhaven with a white seal on it.', '\\pf[ACCORD_GUARD,deadpan,sweat,Accord guard](They notice you listening.)', 'Accord Guard:
+        Lovely weather.']
 - type: event
   name: The Hale Bell
   at: [16, 70]

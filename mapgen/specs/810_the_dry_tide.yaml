@@ -179,21 +179,21 @@ events:
   name: Waystation Sign
   at: [43, 18]
   post: false
-  text: 'THE DRY TIDE (Ossaria, :DESERT).
+  text: 'THE DRY TIDE (Ossaria).
 
-    ← Stranded Ship''s Ribs & Bone-Carters'' Camp (930) · → Duneholt West Gate (200)'
+    ← Stranded Ship''s Ribs & Bone-Carters'' Camp · → Duneholt West Gate'
 - type: sign
   name: West Camp Sign
   at: [5, 33]
   post: false
-  text: '← THE BONE-CARTERS'' CAMP (930) & THE GLASS DUNES WAR FRONT.
+  text: '← THE BONE-CARTERS'' CAMP & THE GLASS DUNES WAR FRONT.
 
     Under the White Banner, all dead are carried home.'
 - type: sign
   name: East Duneholt Sign
   at: [89, 14]
   post: false
-  text: '→ DUNEHOLT - TERRACE BAZAAR (200).
+  text: '→ DUNEHOLT - TERRACE BAZAAR.
 
     Follow the sandstone canyon east to the Elector''s city.'
 - type: item

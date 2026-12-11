@@ -1723,7 +1723,7 @@ events:
       sprite: NPC 26
       dir: up
     commands:
-    - (whispering) The footlights make everyone look braver. Even me.
+    - The footlights make everyone look braver. Even me.
 - type: event
   name: Audience 2
   at:
@@ -1734,7 +1734,7 @@ events:
       sprite: trainer_PICNICKER
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
 - type: event
   name: Audience 3
   at:
@@ -1745,7 +1745,7 @@ events:
       sprite: trainer_PAINTER
       dir: up
     commands:
-    - (whispering) I came for the chandelier, honestly.
+    - I came for the chandelier, honestly.
 - type: event
   name: Audience 4
   at:
@@ -1756,7 +1756,7 @@ events:
       sprite: NPC 14
       dir: up
     commands:
-    - (whispering) Sound moves get a cheer in here. Watch the crowd when someone sings.
+    - Sound moves get a cheer in here. Watch the crowd when someone sings.
 - type: event
   name: Audience 5
   at:
@@ -1794,7 +1794,7 @@ events:
       sprite: trainer_GENTLEMAN
       dir: up
     commands:
-    - (whispering) Is he on yet? Is that him? That's the curtain. I knew that.
+    - Is he on yet? Is that him? That's the curtain. I knew that.
 - type: event
   name: Audience 9
   at:
@@ -1805,7 +1805,7 @@ events:
       sprite: NPC 24
       dir: up
     commands:
-    - (whispering) Is he on yet? Is that him? That's the curtain. I knew that.
+    - Is he on yet? Is that him? That's the curtain. I knew that.
 - type: event
   name: Audience 10
   at:
@@ -1817,7 +1817,7 @@ events:
       sprite: trainer_BEAUTY
       dir: up
     commands:
-    - (whispering) Shh! It's about to start.
+    - Shh! It's about to start.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -1833,7 +1833,7 @@ events:
       sprite: trainer_SCIENTIST
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -1863,7 +1863,7 @@ events:
       sprite: NPC 27
       dir: up
     commands:
-    - (whispering) Shh! It's about to start.
+    - Shh! It's about to start.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -1879,7 +1879,7 @@ events:
       sprite: NPC 23
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -1909,7 +1909,7 @@ events:
       sprite: NPC 19
       dir: up
     commands:
-    - '(whispering) Psst. If you''re the challenger: he hates being boring more than he hates losing.'
+    - 'Psst. If you''re the challenger: he hates being boring more than he hates losing.'
     cond:
       var:
       - STAGE_AUDIENCE
@@ -1939,7 +1939,7 @@ events:
       sprite: trainer_LADY
       dir: up
     commands:
-    - (whispering) The footlights make everyone look braver. Even me.
+    - The footlights make everyone look braver. Even me.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -1955,7 +1955,7 @@ events:
       sprite: NPC 02
       dir: up
     commands:
-    - (whispering) Shh! It's about to start.
+    - Shh! It's about to start.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -1971,7 +1971,7 @@ events:
       sprite: trainer_BEAUTY
       dir: up
     commands:
-    - (whispering) Shh! It's about to start.
+    - Shh! It's about to start.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2015,7 +2015,7 @@ events:
       sprite: NPC 14
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2031,7 +2031,7 @@ events:
       sprite: NPC 10
       dir: up
     commands:
-    - (whispering) Shh! It's about to start.
+    - Shh! It's about to start.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2061,7 +2061,7 @@ events:
       sprite: NPC 19
       dir: up
     commands:
-    - (whispering) Sound moves get a cheer in here. Watch the crowd when someone sings.
+    - Sound moves get a cheer in here. Watch the crowd when someone sings.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2077,7 +2077,7 @@ events:
       sprite: NPC 14
       dir: up
     commands:
-    - '(whispering) Psst. If you''re the challenger: he hates being boring more than he hates losing.'
+    - 'Psst. If you''re the challenger: he hates being boring more than he hates losing.'
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2107,7 +2107,7 @@ events:
       sprite: NPC 24
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2137,7 +2137,7 @@ events:
       sprite: NPC 17
       dir: up
     commands:
-    - (whispering) The footlights make everyone look braver. Even me.
+    - The footlights make everyone look braver. Even me.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2167,7 +2167,7 @@ events:
       sprite: NPC 13
       dir: up
     commands:
-    - (whispering) Is he on yet? Is that him? That's the curtain. I knew that.
+    - Is he on yet? Is that him? That's the curtain. I knew that.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2183,7 +2183,7 @@ events:
       sprite: NPC 24
       dir: up
     commands:
-    - (whispering) The footlights make everyone look braver. Even me.
+    - The footlights make everyone look braver. Even me.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2199,7 +2199,7 @@ events:
       sprite: NPC 06
       dir: up
     commands:
-    - (whispering) Sound moves get a cheer in here. Watch the crowd when someone sings.
+    - Sound moves get a cheer in here. Watch the crowd when someone sings.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2229,7 +2229,7 @@ events:
       sprite: trainer_LADY
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2245,7 +2245,7 @@ events:
       sprite: trainer_AROMALADY
       dir: up
     commands:
-    - (whispering) Shh! It's about to start.
+    - Shh! It's about to start.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2261,7 +2261,7 @@ events:
       sprite: trainer_PICNICKER
       dir: up
     commands:
-    - (whispering) I came for the chandelier, honestly.
+    - I came for the chandelier, honestly.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2291,7 +2291,7 @@ events:
       sprite: trainer_PAINTER
       dir: up
     commands:
-    - (whispering) I came for the chandelier, honestly.
+    - I came for the chandelier, honestly.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2377,7 +2377,7 @@ events:
       sprite: trainer_PICNICKER
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2393,7 +2393,7 @@ events:
       sprite: trainer_LADY
       dir: up
     commands:
-    - (whispering) The footlights make everyone look braver. Even me.
+    - The footlights make everyone look braver. Even me.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2409,7 +2409,7 @@ events:
       sprite: NPC 23
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2425,7 +2425,7 @@ events:
       sprite: trainer_BEAUTY
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2469,7 +2469,7 @@ events:
       sprite: NPC 02
       dir: up
     commands:
-    - '(whispering) Psst. If you''re the challenger: he hates being boring more than he hates losing.'
+    - 'Psst. If you''re the challenger: he hates being boring more than he hates losing.'
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2485,7 +2485,7 @@ events:
       sprite: NPC 24
       dir: up
     commands:
-    - '(whispering) Psst. If you''re the challenger: he hates being boring more than he hates losing.'
+    - 'Psst. If you''re the challenger: he hates being boring more than he hates losing.'
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2585,7 +2585,7 @@ events:
       sprite: NPC 21
       dir: up
     commands:
-    - (whispering) The footlights make everyone look braver. Even me.
+    - The footlights make everyone look braver. Even me.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2601,7 +2601,7 @@ events:
       sprite: trainer_GAMBLER
       dir: up
     commands:
-    - (whispering) Is he on yet? Is that him? That's the curtain. I knew that.
+    - Is he on yet? Is that him? That's the curtain. I knew that.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2617,7 +2617,7 @@ events:
       sprite: NPC 17
       dir: up
     commands:
-    - (whispering) Third night running. I know every line. Don't tell him.
+    - Third night running. I know every line. Don't tell him.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2633,7 +2633,7 @@ events:
       sprite: NPC 09
       dir: up
     commands:
-    - '(whispering) Psst. If you''re the challenger: he hates being boring more than he hates losing.'
+    - 'Psst. If you''re the challenger: he hates being boring more than he hates losing.'
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2663,7 +2663,7 @@ events:
       sprite: trainer_GAMBLER
       dir: up
     commands:
-    - (whispering) Third night running. I know every line. Don't tell him.
+    - Third night running. I know every line. Don't tell him.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2679,7 +2679,7 @@ events:
       sprite: trainer_SCIENTIST
       dir: up
     commands:
-    - (whispering) I came for the chandelier, honestly.
+    - I came for the chandelier, honestly.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2709,7 +2709,7 @@ events:
       sprite: NPC 24
       dir: up
     commands:
-    - (whispering) Third night running. I know every line. Don't tell him.
+    - Third night running. I know every line. Don't tell him.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2725,7 +2725,7 @@ events:
       sprite: NPC 17
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2741,7 +2741,7 @@ events:
       sprite: trainer_SAILOR
       dir: up
     commands:
-    - (whispering) My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2757,7 +2757,7 @@ events:
       sprite: NPC 17
       dir: up
     commands:
-    - (whispering) Third night running. I know every line. Don't tell him.
+    - Third night running. I know every line. Don't tell him.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2801,7 +2801,7 @@ events:
       sprite: trainer_BEAUTY
       dir: up
     commands:
-    - (whispering) Sound moves get a cheer in here. Watch the crowd when someone sings.
+    - Sound moves get a cheer in here. Watch the crowd when someone sings.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2817,7 +2817,7 @@ events:
       sprite: trainer_SCIENTIST
       dir: up
     commands:
-    - '(whispering) Psst. If you''re the challenger: he hates being boring more than he hates losing.'
+    - 'Psst. If you''re the challenger: he hates being boring more than he hates losing.'
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2875,7 +2875,7 @@ events:
       sprite: NPC 27
       dir: up
     commands:
-    - (whispering) The footlights make everyone look braver. Even me.
+    - The footlights make everyone look braver. Even me.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2989,7 +2989,7 @@ events:
       sprite: NPC 26
       dir: up
     commands:
-    - '(whispering) Psst. If you''re the challenger: he hates being boring more than he hates losing.'
+    - 'Psst. If you''re the challenger: he hates being boring more than he hates losing.'
     cond:
       var:
       - STAGE_AUDIENCE
@@ -3005,7 +3005,7 @@ events:
       sprite: trainer_BEAUTY
       dir: up
     commands:
-    - (whispering) The footlights make everyone look braver. Even me.
+    - The footlights make everyone look braver. Even me.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -3063,7 +3063,7 @@ events:
       sprite: trainer_PAINTER
       dir: up
     commands:
-    - (whispering) Third night running. I know every line. Don't tell him.
+    - Third night running. I know every line. Don't tell him.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -3300,8 +3300,8 @@ events:
     - if: pfm_gym_won?(:LEADER_TAMSIN)
       then:
       - '\pf[DORIAN,smug]Dorian: And a second badge! Then the old stage-left wing is yours. The revolve back there hasn''t
-        turned since my debut. Get it through all three acts. There''s a prompt-book in the prop room I''d rather you found
-        than the Crown''s inspectors.'
+        turned since my debut. Get it through all three acts.'
+      - '\pf[DORIAN,smug]Dorian: There''s a prompt-book in the prop room I''d rather you found than the Crown''s inspectors.'
 - type: event
   name: Stage-left wing
   at:
@@ -3366,12 +3366,12 @@ events:
     commands:
     - if: $game_self_switches[[154, 0, 'JUNO']]
       then:
-      - '\pf[JUNO,happy]Juno: (whispering) I''ll be loud quietly.'
+      - '\pf[JUNO,happy]Juno: I''ll be loud quietly.'
       else:
       - (Juno is in the front row with a paper cone of salt-caramel.)
       - '\pf[JUNO,happy]Juno: I made it! I''m AUDIENCE! Go on! I''ll be loud!'
       - 'Audience Member: Shh!'
-      - '\pf[JUNO,happy]Juno: (whispering) I''ll be loud quietly.'
+      - '\pf[JUNO,happy]Juno: I''ll be loud quietly.'
       - script: $game_self_switches[[154, 0, 'JUNO']] = true
 - type: trainer
   at:

@@ -32,338 +32,193 @@ tileset: 60
 events:
 - type: warp
   name: Gate to Cogsworth 1
-  at:
-  - 63
-  - 0
-  to:
-    map: 400
-    x: 43
-    y: 71
-    dir: up
+  at: [63, 0]
+  to: {map: 400, x: 43, y: 71, dir: up}
   se: Door exit
 - type: warp
   name: Gate to Cogsworth 2
-  at:
-  - 64
-  - 0
-  to:
-    map: 400
-    x: 43
-    y: 71
-    dir: up
+  at: [64, 0]
+  to: {map: 400, x: 43, y: 71, dir: up}
   se: Door exit
 - type: warp
   name: Gate to Cogsworth 3
-  at:
-  - 65
-  - 0
-  to:
-    map: 400
-    x: 43
-    y: 71
-    dir: up
+  at: [65, 0]
+  to: {map: 400, x: 43, y: 71, dir: up}
   se: Door exit
 - type: warp
   name: Gate to Cogsworth 4
-  at:
-  - 66
-  - 0
-  to:
-    map: 400
-    x: 43
-    y: 71
-    dir: up
+  at: [66, 0]
+  to: {map: 400, x: 43, y: 71, dir: up}
   se: Door exit
 - type: warp
   name: Gate to Cogsworth 5
-  at:
-  - 67
-  - 0
-  to:
-    map: 400
-    x: 43
-    y: 71
-    dir: up
+  at: [67, 0]
+  to: {map: 400, x: 43, y: 71, dir: up}
   se: Door exit
 - type: warp
   name: Gate to Hanging Stair 1
-  at:
-  - 0
-  - 23
-  to:
-    map: 820
-    x: 36
-    y: 2
-    dir: down
+  at: [0, 23]
+  to: {map: 820, x: 36, y: 2, dir: down}
   se: Door enter
 - type: warp
   name: Gate to Hanging Stair 2
-  at:
-  - 0
-  - 24
-  to:
-    map: 820
-    x: 36
-    y: 2
-    dir: down
+  at: [0, 24]
+  to: {map: 820, x: 36, y: 2, dir: down}
   se: Door enter
 - type: warp
   name: Gate to Hanging Stair 3
-  at:
-  - 0
-  - 25
-  to:
-    map: 820
-    x: 36
-    y: 2
-    dir: down
+  at: [0, 25]
+  to: {map: 820, x: 36, y: 2, dir: down}
   se: Door enter
 - type: warp
   name: Gate to Hanging Stair 4
-  at:
-  - 0
-  - 26
-  to:
-    map: 820
-    x: 36
-    y: 2
-    dir: down
+  at: [0, 26]
+  to: {map: 820, x: 36, y: 2, dir: down}
   se: Door enter
 - type: warp
   name: Gate to Hanging Stair 5
-  at:
-  - 0
-  - 27
-  to:
-    map: 820
-    x: 36
-    y: 2
-    dir: down
+  at: [0, 27]
+  to: {map: 820, x: 36, y: 2, dir: down}
   se: Door enter
 - type: warp
   name: Bleed Veil to Ironbloom 1
-  at:
-  - 87
-  - 22
-  to:
-    map: 828
-    x: 2
-    y: 27
-    dir: right
+  at: [87, 22]
+  to: {map: 828, x: 2, y: 27, dir: right}
   se: Door enter
 - type: warp
   name: Bleed Veil to Ironbloom 2
-  at:
-  - 87
-  - 23
-  to:
-    map: 828
-    x: 2
-    y: 27
-    dir: right
+  at: [87, 23]
+  to: {map: 828, x: 2, y: 27, dir: right}
   se: Door enter
 - type: warp
   name: Bleed Veil to Ironbloom 3
-  at:
-  - 87
-  - 24
-  to:
-    map: 828
-    x: 2
-    y: 27
-    dir: right
+  at: [87, 24]
+  to: {map: 828, x: 2, y: 27, dir: right}
   se: Door enter
 - type: warp
   name: Bleed Veil to Ironbloom 4
-  at:
-  - 87
-  - 25
-  to:
-    map: 828
-    x: 2
-    y: 27
-    dir: right
+  at: [87, 25]
+  to: {map: 828, x: 2, y: 27, dir: right}
   se: Door enter
 - type: warp
   name: Bleed Veil to Ironbloom 5
-  at:
-  - 87
-  - 26
-  to:
-    map: 828
-    x: 2
-    y: 27
-    dir: right
+  at: [87, 26]
+  to: {map: 828, x: 2, y: 27, dir: right}
   se: Door enter
 - type: event
   name: Underveil Brass Telescope
-  at:
-  - 47
-  - 39
+  at: [47, 39]
   pages:
   - trigger: action
     through: true
-    commands:
-    - You press your eye to the brass telescope bolted onto the central prow.
-    - Far below through the storm mist, the Hallow Strait has pulled back into miles of glistening tidal mud.
-    - Rising out of the drained Sump like broken teeth are the highest spires of drowned Aurelia — Underveil.
-    - Someone jammed the elevation screw with a copper penny so this lens stays fixed on a single lit green-shuttered window
-      down in the Lantern Tiers.
+    commands: [You press your eye to the brass telescope bolted onto the central prow., 'Far below through the storm mist, the Hallow Strait has pulled back into
+        miles of glistening tidal mud.', Rising out of the drained Sump like broken teeth are the highest spires of drowned Aurelia — Underveil., Someone jammed the
+        elevation screw with a copper penny so this lens stays fixed on a single lit green-shuttered window down in the Lantern Tiers.]
 - type: event
   name: Drownings Brass Telescope
-  at:
-  - 43
-  - 39
+  at: [43, 39]
   pages:
   - trigger: action
     through: true
-    commands:
-    - Through the west lens, the Hanging Stair zigzags down Zenith's sheer cliff face in tiers of riveted iron, rope bridges,
-      and cascading outflow falls.
-    - Halfway down the rock wall, Midstair's stalled lift cages sway gently in the updraft.
+    commands: ['Through the west lens, the Hanging Stair zigzags down Zenith''s sheer cliff face in tiers of riveted iron, rope bridges, and cascading outflow falls.',
+      'Halfway down the rock wall, Midstair''s stalled lift cages sway gently in the updraft.']
 - type: event
   name: Glassfall Sliver 1 (Brink Cairn)
-  at:
-  - 66
-  - 36
+  at: [66, 36]
   pages:
-  - graphic:
-      sprite: Object ball
-      dir: down
+  - graphic: {sprite: Object ball, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[722]\n  pbMessage(_INTL(\"Only wind-polished stones remain in the cliff-edge cairn.\"))\n\
-        else\n  pbMessage(_INTL(\"Wedged inside the weathered travellers' cairn on the Brink lip, a needle of colourless glass\
-        \ rings softly against the gale.\"))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n\
-        \  pbReceiveItem(:STARPIECE)\n  $game_switches[722] = true\n  pbMessage(_INTL(\"Recovered Nadir Glassfall Sliver (1/5)\
-        \ (plus a Star Piece) from the Brink's cliff-edge cairn!\"))\nend"
-  - if:
-      switch: 722
+    - {script: "if $game_switches[722]\n  pbMessage(_INTL(\"Only wind-polished stones remain in the cliff-edge cairn.\"))\nelse\n  pbMessage(_INTL(\"Wedged inside\
+        \ the weathered travellers' cairn on the Brink lip, a needle of colourless glass rings softly against the gale.\"))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall\
+        \ Sliver\") if defined?(pfm_item)\n  pbReceiveItem(:STARPIECE)\n  $game_switches[722] = true\n  pbMessage(_INTL(\"Recovered Nadir Glassfall Sliver (1/5) (plus\
+        \ a Star Piece) from the Brink's cliff-edge cairn!\"))\nend"}
+  - if: {switch: 722}
     trigger: action
     through: true
-    commands:
-    - Only wind-polished stones remain in the cliff-edge cairn.
+    commands: [Only wind-polished stones remain in the cliff-edge cairn.]
 - type: event
   name: 'Mega Stone: CHARIZARDITEY'
-  at:
-  - 74
-  - 46
+  at: [74, 46]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "if $game_self_switches[[832, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only the wind-carved hollow remains on\
-        \ the lower cliff ledge.\"))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:CHARIZARDITEY)\n  got = if\
-        \ defined?(pf_mega_stone)\n    pf_mega_stone(:CHARIZARDITEY, \"Caught in the wind-scoured ledge above Zenith's drop:\
-        \ a warm ember-veined Mega Stone!\")\n  else\n    pbMessage(_INTL(\"Caught in the wind-scoured ledge above Zenith's\
-        \ drop: a warm ember-veined Mega Stone!\"))\n    pbReceiveItem(:CHARIZARDITEY)\n  end\n  if got\n    $game_self_switches[[832,\
-        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:CHARIZARDITEY)\n  $game_self_switches[[832,\
-        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only the wind-carved hollow remains\
-        \ on the lower cliff ledge.\"))\nelse\n  pbMessage(_INTL(\"A scorched prism-stone glints inside a wind-scoured hollow\
-        \ above the sheer drop — requires 15 Warden Badges to claim.\"))\nend"
-  - if:
-      selfswitch: A
+    - {script: "if $game_self_switches[[832, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only the wind-carved hollow remains on the lower cliff ledge.\"))\nelsif $player\
+        \ && $player.badge_count >= 15 && !$bag.has?(:CHARIZARDITEY)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:CHARIZARDITEY, \"Caught in the wind-scoured\
+        \ ledge above Zenith's drop: a warm ember-veined Mega Stone!\")\n  else\n    pbMessage(_INTL(\"Caught in the wind-scoured ledge above Zenith's drop: a warm\
+        \ ember-veined Mega Stone!\"))\n    pbReceiveItem(:CHARIZARDITEY)\n  end\n  if got\n    $game_self_switches[[832, @event_id, \"A\"]] = true\n    $game_map.need_refresh\
+        \ = true\n  end\nelsif $bag.has?(:CHARIZARDITEY)\n  $game_self_switches[[832, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
+        Only the wind-carved hollow remains on the lower cliff ledge.\"))\nelse\n  pbMessage(_INTL(\"A scorched prism-stone glints inside a wind-scoured hollow above\
+        \ the sheer drop — requires 15 Warden Badges to claim.\"))\nend"}
+  - if: {selfswitch: A}
     trigger: action
     through: true
-    commands:
-    - Only the wind-carved hollow remains on the lower cliff ledge.
+    commands: [Only the wind-carved hollow remains on the lower cliff ledge.]
 - type: trainer
   name: Bird Keeper Skye
-  at:
-  - 34
-  - 25
+  at: [34, 25]
   sprite: trainer_BIRDKEEPER
   dir: down
   sight: 4
-  trainer:
-  - BIRDKEEPER
-  - Skye
+  trainer: [BIRDKEEPER, Skye]
   intro: Stand steady against the crosswind! Out here on the Brink, only Flying-types keep their footing!
   after: You held the line in a Stormfront gale. Watch your step going down the Hanging Stair!
   field: STORMFRONT
 - type: trainer
   name: Ace Watcher Astra
-  at:
-  - 56
-  - 26
+  at: [56, 26]
   sprite: trainer_PSYCHIC_F
   dir: up
   sight: 4
-  trainer:
-  - PSYCHIC_F
-  - Astra
+  trainer: [PSYCHIC_F, Astra]
   intro: The Fault dropped the sea three hundred feet in a single night. Let's see if your team handles pressure!
   after: Sharp focus. If you're heading east past the cordon, beware — the rust in Ironbloom is alive.
   field: STORMFRONT
 - type: event
   name: Brink Lookout
-  at:
-  - 63
-  - 7
+  at: [63, 7]
   pages:
-  - graphic:
-      sprite: NPC 15
-      dir: right
+  - graphic: {sprite: NPC 15, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Brink Lookout: Mind your hat past the viaduct towers! The wind shears straight up off the Hallow Strait.'
-    - 'Brink Lookout: West takes you down the Hanging Stair to Midstair and Underveil. East leads into Ironbloom — don''t
-      cross the violet shimmer unless you can stomach the Bleed.'
+    commands: ['Brink Lookout: Mind your hat past the viaduct towers! The wind shears straight up off the Hallow Strait.', 'Brink Lookout: West takes you down the
+        Hanging Stair to Midstair and Underveil. East leads into Ironbloom — don''t cross the violet shimmer unless you can stomach the Bleed.']
 - type: event
   name: Refugee Watcher
-  at:
-  - 16
-  - 27
+  at: [16, 27]
   pages:
-  - graphic:
-      sprite: NPC 08
-      dir: left
+  - graphic: {sprite: NPC 08, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Zenith Clerk: Smoke''s been rising from Underveil since dawn. Half the Hanging Stair is jammed with families climbing
-      up with whatever they could carry.'
+    commands: ['Zenith Clerk: Smoke''s been rising from Underveil since dawn. Half the Hanging Stair is jammed with families climbing up with whatever they could
+        carry.']
 - type: event
   name: Cordon Engineer
-  at:
-  - 81
-  - 24
+  at: [81, 24]
   pages:
-  - graphic:
-      sprite: trainer_ENGINEER
-      dir: left
+  - graphic: {sprite: trainer_ENGINEER, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Cordon Engineer: That violet veil east of here seals off Ironbloom — an old Gilder foundry where Cogsworth''s Steel
-      Imprint went wild.'
-    - 'Cordon Engineer: Our suits blister within ten paces. Only an Unimprinted trainer can walk straight through.'
+    commands: ['Cordon Engineer: That violet veil east of here seals off Ironbloom — an old Gilder foundry where Cogsworth''s Steel Imprint went wild.', 'Cordon Engineer:
+        Our suits blister within ten paces. Only an Unimprinted trainer can walk straight through.']
 - type: sign
   name: Brink Promenade Sign
-  at:
-  - 62
-  - 13
+  at: [62, 13]
   post: false
-  text: 'THE BRINK — Zenith South-East Rim. West: The Hanging Stair (820) & Midstair (830). East: Ironbloom Bleed Cordon (828).'
+  text: 'THE BRINK — Zenith South-East Rim. West: The Hanging Stair & Midstair. East: Ironbloom Bleed Cordon.'
 - type: sign
   name: Stairhead Warning Sign
-  at:
-  - 8
-  - 22
+  at: [8, 22]
   post: false
-  text: THE HANGING STAIR (820) — Steep scaffolding descent to Midstair and the Drownings. Directorate curfew in effect below.
+  text: THE HANGING STAIR — Steep scaffolding descent to Midstair and the Drownings. Directorate curfew in effect below.
 - type: item
   name: Item 832 Magnet
-  at:
-  - 17
-  - 10
+  at: [17, 10]
   item: MAGNET
 - type: item
   name: Item 832 MaxRevive
-  at:
-  - 59
-  - 45
+  at: [59, 45]
   item: MAXREVIVE
 raw: data/raw/832.npy
 size:

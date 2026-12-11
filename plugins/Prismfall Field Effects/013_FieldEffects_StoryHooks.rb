@@ -42,7 +42,18 @@ module FieldEffects
       { :trainer => [:RIVAL_KESTREL, "Kestrel"], :versions => [60, 61, 62], :on_sendout => 4,
         :field => :BLEED, :rounds => 1,
         :message => "Kestrel's Gauntlet is overloading!",
-        :revert_message => "The Gauntlet gutters. The nave's candles steady again." }
+        :revert_message => "The Gauntlet gutters. The nave's candles steady again." },
+      # The Hollow's admins (2026-12-11, design/BOSS_AUDIT.md: "get to it then!"). They work the Bleed; their
+      # fights show it. Thistle at the Briarwick pylon (Silkwood), and Sable at the Conclave (the Ch9 tag battle):
+      # the pylon line is cut / the Plate Splitter sparks, and the Bleed comes through for a round.
+      { :trainer => [:HOLLOW_THISTLE, "Thistle"], :versions => [0], :on_sendout => 3,
+        :field => :BLEED, :rounds => 1,
+        :message => "Thistle slashes the pylon's feed line! The Glasswood bleeds through the silk!",
+        :revert_message => "The line sparks out. The groves knit shut again." },
+      { :trainer => [:HOLLOW_SABLE, "Sable"], :versions => [0], :on_sendout => 3,
+        :field => :BLEED, :rounds => 1,
+        :message => "Sable grinds a sliver of Plate under her heel! The Conclave floor bleeds!",
+        :revert_message => "The sliver goes dark. The sand settles over the cracks." }
     ]
 
     CRYSTAL_TRAINER = :CHAMPION_VALEN

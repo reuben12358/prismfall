@@ -261,17 +261,17 @@ events:
   name: Leechmans Walk East Sign
   at: [69, 26]
   post: false
-  text: EAST TO LAKE SALLOW (641) — Sulfur hot-spring lake & Scaldwater ferry-stage.
+  text: EAST TO LAKE SALLOW — Sulfur hot-spring lake & Scaldwater ferry-stage.
 - type: sign
   name: Miasma Caverns Sump Sign
   at: [53, 20]
   post: false
-  text: MIASMA CAVERNS (644) — Subterranean runoff tunnels under Mirefen & Lake Sallow. Mind the gas curtains!
+  text: MIASMA CAVERNS — Subterranean runoff tunnels under Mirefen & Lake Sallow. Mind the gas curtains!
 - type: sign
   name: Weeping Fen Pier Sign
   at: [16, 52]
   post: false
-  text: SOUTH TO THE WEEPING FEN (648) — Drowned chapel marsh.
+  text: SOUTH TO THE WEEPING FEN — Drowned chapel marsh.
 - type: item
   name: Item 640 BlackSludge
   at: [17, 23]

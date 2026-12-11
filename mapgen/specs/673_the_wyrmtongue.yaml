@@ -143,12 +143,12 @@ events:
   name: Wyrmtongue Root Sign
   at: [8, 49]
   post: false
-  text: THE WYRMTONGUE — Forked Black-Lava Spit of Ashkaar. ← Glasswake (670) · ↑ Cinder Cape Warfort (927) · → Warfort Signal Beacon.
+  text: THE WYRMTONGUE — Forked Black-Lava Spit of Ashkaar. ← Glasswake · ↑ Cinder Cape Warfort · → Warfort Signal Beacon.
 - type: sign
   name: Fork Junction Sign
   at: [36, 27]
   post: false
-  text: 'WYRMTONGUE FORK — ↑ North Prong: Cinder Cape Warfort (927) · ← Left Tip: Sea-Cave Lookout · → East Prong: Signal Beacon.'
+  text: 'WYRMTONGUE FORK — ↑ North Prong: Cinder Cape Warfort · ← Left Tip: Sea-Cave Lookout · → East Prong: Signal Beacon.'
 - type: sign
   name: Beacon Prong Sign
   at: [52, 38]

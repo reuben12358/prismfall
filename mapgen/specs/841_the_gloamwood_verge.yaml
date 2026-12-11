@@ -302,7 +302,7 @@ events:
     graphic: {sprite: trainer_THORNGUARD, dir: down}
     trigger: action
     move: fixed
-    commands: ['Thornguard Sentry: (quietly) When Warden Celestine speaks, even the Crown''s writ folds itself up.']
+    commands: ['Thornguard Sentry: When Warden Celestine speaks, even the Crown''s writ folds itself up.']
 - type: event
   name: Thornguard Sentry E1
   at: [38, 42]
@@ -315,7 +315,7 @@ events:
     graphic: {sprite: trainer_THORNGUARD, dir: down}
     trigger: action
     move: fixed
-    commands: ['Thornguard Sentry: (quietly) When Warden Celestine speaks, even the Crown''s writ folds itself up.']
+    commands: ['Thornguard Sentry: When Warden Celestine speaks, even the Crown''s writ folds itself up.']
 - type: event
   name: Prince Caedmon's Compact Banner
   at: [36, 40]
@@ -408,9 +408,9 @@ events:
   name: West Mothwell Sign
   at: [7, 23]
   post: false
-  text: 'THE GLOAMWOOD VERGE (Elowen, :SILKWOOD).
+  text: 'THE GLOAMWOOD VERGE (Elowen).
 
-    ← Mothwell (850) · ↑ Border Stone & Knight''s Barrow · ↓ Thornguard Checkpoint -> Gloaming (440)'
+    ← Mothwell · ↑ Border Stone & Knight''s Barrow · ↓ Thornguard Checkpoint -> Gloaming'
 - type: sign
   name: Checkpoint Writ Sign
   at: [30, 39]
@@ -420,7 +420,7 @@ events:
   name: East Gloaming Sign
   at: [65, 63]
   post: false
-  text: '→ GLOAMING (440, :FAIRY_TALE).
+  text: '→ GLOAMING.
 
     In Gloaming, nobody can lie — and always ask the price before you say yes.'
 - type: item

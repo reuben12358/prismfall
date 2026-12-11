@@ -63,8 +63,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass. Sled-crews
-        are digging a track through; step north into Thane''s Harbour for now.'
+      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass.'
+      - 'Icewall Watchman: Sled-crews are digging a track through; step north into Thane''s Harbour for now.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South to Whalebone Road 17
@@ -78,8 +78,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass. Sled-crews
-        are digging a track through; step north into Thane''s Harbour for now.'
+      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass.'
+      - 'Icewall Watchman: Sled-crews are digging a track through; step north into Thane''s Harbour for now.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South to Whalebone Road 18
@@ -93,8 +93,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass. Sled-crews
-        are digging a track through; step north into Thane''s Harbour for now.'
+      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass.'
+      - 'Icewall Watchman: Sled-crews are digging a track through; step north into Thane''s Harbour for now.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South to Whalebone Road 19
@@ -108,8 +108,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass. Sled-crews
-        are digging a track through; step north into Thane''s Harbour for now.'
+      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass.'
+      - 'Icewall Watchman: Sled-crews are digging a track through; step north into Thane''s Harbour for now.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate Skald

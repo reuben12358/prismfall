@@ -77,7 +77,7 @@ events:
   - graphic: {sprite: pf_reflection_shade, dir: up, opacity: 185}
     trigger: action
     move: fixed
-    commands: ['Silent Inverted Shade: (Its hand is raised as though casting a ballot — and in the glass behind it, six black wings fold once, and vanish.)']
+    commands: ['Silent Inverted Shade: ...']
 - type: event
   name: Synod Sky-Surveyor
   at: [20, 32]
@@ -86,7 +86,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Sky-Surveyor: Careful on the iron grates between the fragments! When the Fault cracked the Speculum, whole pieces of Lucent''s sky-city stayed hanging
-        in the Bleed.', 'Sky-Surveyor: Step back onto the broken colonnade south of here whenever you want to climb down to Lucent''s Athenaeum Quarter (340).']
+        in the Bleed.', 'Sky-Surveyor: Step back onto the broken colonnade south of here whenever you want to climb down to Lucent''s Athenaeum Quarter.']
 - type: event
   name: Drifting Minior
   at: [56, 32]
@@ -111,8 +111,7 @@ events:
   name: Shattered Sky Plaque
   at: [16, 32]
   post: false
-  text: THE SHATTERED SKY (BLEED ZONE) — Fragments of the cracked Speculum. ↑ Inverted Glass Court · → Observatory & Crown Summit · ↓ Colonnade Descent to Lucent
-    (340).
+  text: THE SHATTERED SKY (BLEED ZONE) — Fragments of the cracked Speculum. ↑ Inverted Glass Court · → Observatory & Crown Summit · ↓ Colonnade Descent to Lucent.
 - type: item
   name: Item 748 CometShard
   at: [58, 31]

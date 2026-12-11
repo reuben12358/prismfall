@@ -303,7 +303,7 @@ events:
   name: Looking-Glass Crossroads Sign
   at: [28, 38]
   post: false
-  text: THE LOOKING-GLASS WOOD (Borderland H). ↑ Glassmere (753) · ← Mirror Mere (742) · → Mirror Maze & Kingsmead (756).
+  text: THE LOOKING-GLASS WOOD (Borderland H). ↑ Glassmere · ← Mirror Mere · → Mirror Maze & Kingsmead.
 - type: sign
   name: Mirror Maze Riddle Plaque
   at: [45, 38]

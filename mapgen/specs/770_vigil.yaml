@@ -33,590 +33,423 @@ tileset: 60
 events:
 - type: door
   name: Vigil Pokémon Center
-  at:
-  - 22
-  - 15
+  at: [22, 15]
   link: T770_PC
-  arrive:
-  - 22
-  - 16
-  - down
+  arrive: [22, 16, down]
 - type: event
   name: Grave Glass North Portal 1
-  at:
-  - 36
-  - 11
+  at: [36, 11]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map760.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y = 52\n\
-          \  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
+          \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian
-        Barrows under an upside-down desert sky.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Grave Glass North Portal 2
-  at:
-  - 37
-  - 11
+  at: [37, 11]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map760.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y = 52\n\
-          \  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
+          \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian
-        Barrows under an upside-down desert sky.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Grave Glass North Portal 3
-  at:
-  - 38
-  - 11
+  at: [38, 11]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map760.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y = 52\n\
-          \  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
+          \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian
-        Barrows under an upside-down desert sky.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Grave Glass North Portal 4
-  at:
-  - 39
-  - 11
+  at: [39, 11]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map760.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y = 52\n\
-          \  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
+          \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian
-        Barrows under an upside-down desert sky.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Yesterdays Road 1
-  at:
-  - 36
-  - 57
+  at: [36, 57]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map772.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y = 4\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back
-        up again toward Lucent.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Yesterdays Road 2
-  at:
-  - 37
-  - 57
+  at: [37, 57]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map772.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y = 4\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back
-        up again toward Lucent.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Yesterdays Road 3
-  at:
-  - 38
-  - 57
+  at: [38, 57]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map772.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y = 4\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back
-        up again toward Lucent.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Yesterdays Road 4
-  at:
-  - 39
-  - 57
+  at: [39, 57]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map772.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y = 4\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back
-        up again toward Lucent.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Yesterdays Road 5
-  at:
-  - 40
-  - 57
+  at: [40, 57]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map772.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y = 4\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back
-        up again toward Lucent.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Hindmoor 1
-  at:
-  - 0
-  - 32
+  at: [0, 32]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map781.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y = 28\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y\
+          \ = 28\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to
-        Gravenmoor.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Hindmoor 2
-  at:
-  - 0
-  - 33
+  at: [0, 33]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map781.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y = 28\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y\
+          \ = 28\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to
-        Gravenmoor.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Hindmoor 3
-  at:
-  - 0
-  - 34
+  at: [0, 34]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map781.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y = 28\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y\
+          \ = 28\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to
-        Gravenmoor.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Hindmoor 4
-  at:
-  - 0
-  - 35
+  at: [0, 35]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map781.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y = 28\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y\
+          \ = 28\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to
-        Gravenmoor.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Hindmoor 5
-  at:
-  - 0
-  - 36
+  at: [0, 36]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map781.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y = 28\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y\
+          \ = 28\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to
-        Gravenmoor.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Jawbone Ridge 1
-  at:
-  - 75
-  - 32
+  at: [75, 32]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map780.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y = 28\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke
-        over Skaldfast.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Jawbone Ridge 2
-  at:
-  - 75
-  - 33
+  at: [75, 33]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map780.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y = 28\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke
-        over Skaldfast.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Jawbone Ridge 3
-  at:
-  - 75
-  - 34
+  at: [75, 34]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map780.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y = 28\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke
-        over Skaldfast.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Jawbone Ridge 4
-  at:
-  - 75
-  - 35
+  at: [75, 35]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map780.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y = 28\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke
-        over Skaldfast.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Jawbone Ridge 5
-  at:
-  - 75
-  - 36
+  at: [75, 36]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map780.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y = 28\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke
-        over Skaldfast.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Grave Glass Embalmer
-  at:
-  - 38
-  - 13
+  at: [38, 13]
   pages:
   - commands:
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Ring Glass Harmonic", 40, 60)
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 60)'}
     - raw:
       - 203
-      - - 8
-        - 2
-        - 3
-    - wait: 30
-    - script: pfm_tone(-30, -30, -10, 20, 20)
-    - wait: 20
-    - script: pfm_fade_in(20)
-    - script: pfm_pan_home(20)
-    - script: pfm_face("Grave Glass Embalmer", :player)
-    - script: pfm_face(:player, "Grave Glass Embalmer")
+      - [8, 2, 3]
+    - {wait: 30}
+    - {script: 'pfm_tone(-30, -30, -10, 20, 20)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(20)}
+    - {script: pfm_pan_home(20)}
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - {script: 'pfm_face(:player, "Grave Glass Embalmer")'}
     - 'Embalmer: North? Through there? Living folk go through now and then.'
     - 'Embalmer: Mind you come out the far side the same shape.'
     - move:
         who: Grave Glass Embalmer
-        route:
-        - turn_up
-        - wait 24
+        route: [turn_up, wait 24]
         wait: true
-    - script: pfm_face("Grave Glass Embalmer", :player)
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
     - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
     - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pfm_glow(50, 30, 6, 30, 30)
-    - var:
-      - CH14_STEP
-      - 1
+    - {script: 'pfm_glow(50, 30, 6, 30, 30)'}
+    - var: [CH14_STEP, 1]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 19
-      dir: down
+    graphic: {sprite: NPC 19, dir: down}
     story: ch14
-  - commands:
-    - 'Embalmer: Mind you come out the far side the same shape.'
+  - commands: ['Embalmer: Mind you come out the far side the same shape.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 19
-      dir: down
+    graphic: {sprite: NPC 19, dir: down}
     cond:
-      var:
-      - CH14_STEP
-      - 1
+      var: [CH14_STEP, 1]
     story: ch14
 - type: event
   name: Gale Post Siege Courier
-  at:
-  - 18
-  - 16
+  at: [18, 16]
   pages:
-  - commands:
-    - 'Gale Post Courier: Every dispatch from the front passes through Vigil''s board
-      before heading into Antumbra.'
+  - commands: ['Gale Post Courier: Every dispatch from the front passes through Vigil''s board before heading into Antumbra.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
+    graphic: {sprite: NPC 20, dir: down}
     story: ch15
 - type: event
   name: House of Echoes Embalmer
-  at:
-  - 53
-  - 17
+  at: [53, 17]
   pages:
-  - graphic:
-      sprite: NPC 07
-      dir: down
+  - graphic: {sprite: NPC 07, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[776]\n  pbMessage(_INTL(\"Vigil Embalmer: One clean\
-        \ ballot in the urn, and the old Elector finally tipped his hat and returned\
-        \ behind the mirror. Tomb-law wins the day over the Synod!\"))\nelse\n  pbMessage(_INTL(\"\
-        Vigil Embalmer: A dead Ossarian Elector keeps walking out of his tomb-mirror\
-        \ to vote! The Veiled Synod claims his reflection, but Vigil says our dead\
-        \ are Vigil's.\"))\n  if pbConfirmMessage(_INTL(\"Witness the Unquiet Elector's\
-        \ final ballot right here in the House of Echoes courtyard?\"))\n    pbSEPlay(\"\
-        Mining ping\", 70, 120) rescue nil\n    pfm_flash(255, 225, 130, 12, 160)\n\
-        \    pbMessage(_INTL(\"The translucent Elector drops a dry clay shard into\
-        \ the bronze urn, nods gravely to you, and dissolves in gold dust — leaving\
-        \ his Galarian Yamask happily rattling beside the rail!\"))\n    Pokemon.play_cry(:YAMASK)\n\
-        \    pbReceiveItem(:SPELLTAG)\n    $game_switches[776] = true\n  end\nend"
+    - {script: "if $game_switches[776]\n  pbMessage(_INTL(\"Vigil Embalmer: One clean ballot in the urn, and the old Elector finally tipped his hat and returned behind\
+        \ the mirror. Tomb-law wins the day over the Synod!\"))\nelse\n  pbMessage(_INTL(\"Vigil Embalmer: A dead Ossarian Elector keeps walking out of his tomb-mirror\
+        \ to vote! The Veiled Synod claims his reflection, but Vigil says our dead are Vigil's.\"))\n  if pbConfirmMessage(_INTL(\"Witness the Unquiet Elector's final\
+        \ ballot right here in the House of Echoes courtyard?\"))\n    pbSEPlay(\"Mining ping\", 70, 120) rescue nil\n    pfm_flash(255, 225, 130, 12, 160)\n    pbMessage(_INTL(\"\
+        The translucent Elector drops a dry clay shard into the bronze urn, nods gravely to you, and dissolves in gold dust — leaving his Galarian Yamask happily\
+        \ rattling beside the rail!\"))\n    Pokemon.play_cry(:YAMASK)\n    pbReceiveItem(:SPELLTAG)\n    $game_switches[776] = true\n  end\nend"}
     story: ch14
 - type: event
   name: Unquiet Elector Echo
-  at:
-  - 56
-  - 17
+  at: [56, 17]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: left
-      opacity: 150
+  - graphic: {sprite: NPC 14, dir: left, opacity: 150}
     trigger: action
     move: fixed
-    commands:
-    - A translucent Ossarian nobleman holds a cracked slate ballot in both hands.
-    - 'Unquiet Elector: "I never got to cast the vote that would have stopped Kassan''s
-      grandfather. One ballot, traveller — then I''ll sleep."'
+    commands: [A translucent Ossarian nobleman holds a cracked slate ballot in both hands., 'Unquiet Elector: "I never got to cast the vote that would have stopped
+        Kassan''s grandfather. One ballot, traveller — then I''ll sleep."']
 - type: event
   name: Elector Galarian Yamask
-  at:
-  - 58
-  - 17
+  at: [58, 17]
   pages:
-  - graphic:
-      sprite: Followers/YAMASK_1
-      dir: left
+  - graphic: {sprite: Followers/YAMASK_1, dir: left}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/YAMASK_1
-    - Yamask proudly carries a rune-carved Ossarian tomb-shard along the House of
-      Echoes balustrade!
+    - {se: Cries/YAMASK_1}
+    - Yamask proudly carries a rune-carved Ossarian tomb-shard along the House of Echoes balustrade!
 - type: event
   name: Odessa Gale Post Mooring
-  at:
-  - 62
-  - 46
+  at: [62, 46]
   pages:
-  - graphic:
-      sprite: ODESSA
-      dir: left
+  - graphic: {sprite: ODESSA, dir: left}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"\\\\pf[ODESSA,happy]Odessa: Mail's mail! I fly both\
-        \ sides' letters out of Vigil's cliff pier now — same sack, read nothing,\
-        \ know everything.\"))\nch = pbMessage(_INTL(\"Want a Gale Post skiff hop,\
-        \ or just here for Mail Call?\"), [_INTL(\"Fly to Gravenmoor (380)\"), _INTL(\"\
-        Fly to Cragholm (360)\"), _INTL(\"Just catching up\")], 3)\nif ch == 0 &&\
-        \ pbRgssExists?(\"Data/Map380.rxdata\")\n  pbSEPlay(\"Door enter\", 80, 100)\n\
-        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 380\n    $game_temp.player_new_x\
-        \ = 16\n    $game_temp.player_new_y = 37\n    $game_temp.player_new_direction\
-        \ = 2\n    $scene.transfer_player\n  end\nelsif ch == 1 && pbRgssExists?(\"\
-        Data/Map360.rxdata\")\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 360\n    $game_temp.player_new_x\
-        \ = 44\n    $game_temp.player_new_y = 34\n    $game_temp.player_new_direction\
-        \ = 2\n    $scene.transfer_player\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[ODESSA,neutral]Odessa:\
-        \ Keep your boots dry in the Barrows, kid. You'd be amazed what a war says\
-        \ in its letters home.\"))\nend"
+    - {script: "pbMessage(_INTL(\"\\\\pf[ODESSA,happy]Odessa: Mail's mail! I fly both sides' letters out of Vigil's cliff pier now — same sack, read nothing, know\
+        \ everything.\"))\nch = pbMessage(_INTL(\"Want a Gale Post skiff hop, or just here for Mail Call?\"), [_INTL(\"Fly to Gravenmoor (380)\"), _INTL(\"Fly to\
+        \ Cragholm (360)\"), _INTL(\"Just catching up\")], 3)\nif ch == 0 && pbRgssExists?(\"Data/Map380.rxdata\")\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn\
+        \ do\n    $game_temp.player_new_map_id = 380\n    $game_temp.player_new_x = 16\n    $game_temp.player_new_y = 37\n    $game_temp.player_new_direction = 2\n\
+        \    $scene.transfer_player\n  end\nelsif ch == 1 && pbRgssExists?(\"Data/Map360.rxdata\")\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
+        \ = 360\n    $game_temp.player_new_x = 44\n    $game_temp.player_new_y = 34\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n  end\n\
+        else\n  pbMessage(_INTL(\"\\\\pf[ODESSA,neutral]Odessa: Keep your boots dry in the Barrows, kid. You'd be amazed what a war says in its letters home.\"))\n\
+        end"}
 - type: event
   name: Mirror-Polisher Artisan
-  at:
-  - 58
-  - 32
+  at: [58, 32]
   pages:
-  - graphic:
-      sprite: NPC 09
-      dir: down
+  - graphic: {sprite: NPC 09, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Mirror-Polisher: Ossaria brings us raw obsidian from the Cinderglass; Antumbra
-      teaches us how to silver the backs so echoes speak clear.'
+    commands: ['Mirror-Polisher: Ossaria brings us raw obsidian from the Cinderglass; Antumbra teaches us how to silver the backs so echoes speak clear.']
 - type: event
   name: Watchman Innkeeper
-  at:
-  - 25
-  - 47
+  at: [25, 47]
   pages:
-  - graphic:
-      sprite: NPC 08
-      dir: up
+  - graphic: {sprite: NPC 08, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - 'Innkeeper: Warm date-tea and salted lamb for every living traveller! The dead
-      don''t tip, though they do keep the drafts down.'
+    commands: ['Innkeeper: Warm date-tea and salted lamb for every living traveller! The dead don''t tip, though they do keep the drafts down.']
 - type: event
   name: Synod Medium
-  at:
-  - 43
-  - 41
+  at: [43, 41]
   pages:
-  - graphic:
-      sprite: trainer_CHANNELER
-      dir: left
+  - graphic: {sprite: trainer_CHANNELER, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Synod Medium: Stand on Vigil''s promenade at dusk and look straight up — when
-      the Glass is thin, Ossaria''s dunes hang upside down across the clouds.'
+    commands: ['Synod Medium: Stand on Vigil''s promenade at dusk and look straight up — when the Glass is thin, Ossaria''s dunes hang upside down across the clouds.']
 - type: sign
   name: Vigil Welcome Sign
-  at:
-  - 34
-  - 43
+  at: [34, 43]
   post: false
-  text: VIGIL — The Watch Kept Over the Dead (Borderland I, Antumbra/Ossaria). ↑ The
-    Grave Glass (760) · NW Pokémon Center (771) · NE House of Echoes · SE Gale Post
-    Pier.
+  text: VIGIL — The Watch Kept Over the Dead (Borderland I, Antumbra/Ossaria). ↑ The Grave Glass · NW Pokémon Center · NE House of Echoes · SE Gale Post Pier.
 - type: sign
   name: Vigil Center Board
-  at:
-  - 17
-  - 16
+  at: [17, 16]
   post: false
   text: VIGIL POKÉMON CENTER & GALE POST BOARD — Antumbra-Slate / Ossaria-Ochre Waystation.
 - type: item
   name: Item 770 SoftSand
-  at:
-  - 11
-  - 34
+  at: [11, 34]
   item: SOFTSAND
 - type: item
   name: Item 770 DuskStone
-  at:
-  - 64
-  - 17
+  at: [64, 17]
   item: DUSKSTONE
 - type: item
   name: Hidden 770 ReaperCloth
-  at:
-  - 51
-  - 47
+  at: [51, 47]
   item: REAPERCLOTH
   hidden: true
 - type: event
@@ -625,42 +458,34 @@ events:
   - commands: &id001
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Ring Glass Harmonic", 40, 60)
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 60)'}
     - raw:
       - 203
-      - - 8
-        - 2
-        - 3
-    - wait: 30
-    - script: pfm_tone(-30, -30, -10, 20, 20)
-    - wait: 20
-    - script: pfm_fade_in(20)
-    - script: pfm_pan_home(20)
-    - script: pfm_face("Grave Glass Embalmer", :player)
-    - script: pfm_face(:player, "Grave Glass Embalmer")
+      - [8, 2, 3]
+    - {wait: 30}
+    - {script: 'pfm_tone(-30, -30, -10, 20, 20)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(20)}
+    - {script: pfm_pan_home(20)}
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - {script: 'pfm_face(:player, "Grave Glass Embalmer")'}
     - 'Embalmer: North? Through there? Living folk go through now and then.'
     - 'Embalmer: Mind you come out the far side the same shape.'
     - move:
         who: Grave Glass Embalmer
-        route:
-        - turn_up
-        - wait 24
+        route: [turn_up, wait 24]
         wait: true
-    - script: pfm_face("Grave Glass Embalmer", :player)
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
     - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
     - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pfm_glow(50, 30, 6, 30, 30)
-    - var:
-      - CH14_STEP
-      - 1
+    - {script: 'pfm_glow(50, 30, 6, 30, 30)'}
+    - var: [CH14_STEP, 1]
     trigger: touch
     move: fixed
     through: true
@@ -668,13 +493,9 @@ events:
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH14_STEP
-      - 1
+      var: [CH14_STEP, 1]
     through: true
-  at:
-  - 36
-  - 12
+  at: [36, 12]
   story: ch14
 - type: event
   name: The Grave Glass (Ch14) 2
@@ -687,13 +508,9 @@ events:
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH14_STEP
-      - 1
+      var: [CH14_STEP, 1]
     through: true
-  at:
-  - 37
-  - 12
+  at: [37, 12]
   story: ch14
 - type: event
   name: The Grave Glass (Ch14) 3
@@ -706,13 +523,9 @@ events:
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH14_STEP
-      - 1
+      var: [CH14_STEP, 1]
     through: true
-  at:
-  - 38
-  - 12
+  at: [38, 12]
   story: ch14
 - type: event
   name: The Grave Glass (Ch14) 4
@@ -725,25 +538,17 @@ events:
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH14_STEP
-      - 1
+      var: [CH14_STEP, 1]
     through: true
-  at:
-  - 39
-  - 12
+  at: [39, 12]
   story: ch14
 - type: event
   name: 'Quest: The Unquiet Elector'
-  at:
-  - 38
-  - 29
+  at: [38, 29]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_OS_UNQUIET_ELECTOR)
+    - {script: 'pf_trial_talk(:TRIAL_OS_UNQUIET_ELECTOR)'}
 raw: data/raw/770.npy

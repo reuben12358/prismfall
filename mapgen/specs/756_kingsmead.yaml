@@ -186,19 +186,19 @@ events:
   name: Wallshadow South Sign
   at: [51, 84]
   post: false
-  text: 'KINGSMEAD (Elowen, :MEADOW).
+  text: 'KINGSMEAD (Elowen).
 
-    ↓ Wallshadow Row (594) · ↑ Horse-Fair & Royal Stud · → The Highwold (603) · ← Looking-Glass Wood (752)'
+    ↓ Wallshadow Row · ↑ Horse-Fair & Royal Stud · → The Highwold · ← Looking-Glass Wood'
 - type: sign
   name: Highwold East Sign
   at: [66, 26]
   post: false
-  text: EAST CROWN ROAD → THE HIGHWOLD (603) & VERDIGRIS (750).
+  text: EAST CROWN ROAD → THE HIGHWOLD & VERDIGRIS.
 - type: sign
   name: Looking-Glass West Sign
   at: [6, 43]
   post: false
-  text: 'WEST → THE LOOKING-GLASS WOOD (752) & GLASSMERE (753).
+  text: 'WEST → THE LOOKING-GLASS WOOD & GLASSMERE.
 
     Borderland H ahead — do not chase reflections that walk uphill.'
 - type: sign

@@ -173,7 +173,7 @@ events:
               - turn_left
               wait: true
           - {script: pfm_fade_in(10)}
-          - &id001 {script: 'pbSEPlay("Anim/HealBell", 85, 100)
+          - {script: 'pbSEPlay("Anim/HealBell", 85, 100)
 
               $player.heal_party'}
           - 'Nell: Here, take a breather by my chalk crate — every Ironreach Open entrant gets patched up between bouts!'
@@ -213,7 +213,9 @@ events:
               - turn_left
               wait: true
           - {script: pfm_fade_in(10)}
-          - *id001
+          - {script: 'pbSEPlay("Anim/HealBell", 85, 100)
+
+              $player.heal_party'}
           - 'Nell: Here, take a breather by my chalk crate — every Ironreach Open entrant gets patched up between bouts!'
           else:
           - {exit: true}
@@ -256,7 +258,9 @@ events:
               - turn_left
               wait: true
           - {script: pfm_fade_in(10)}
-          - *id001
+          - {script: 'pbSEPlay("Anim/HealBell", 85, 100)
+
+              $player.heal_party'}
           - 'Nell: Here, take a breather by my chalk crate — every Ironreach Open entrant gets patched up between bouts!'
           else:
           - {exit: true}
@@ -284,7 +288,7 @@ events:
           pbWait(0.05) while $game_map.scrolling?'}
       - {script: 'pf_act("Juno (with Rowan)", :hop) rescue nil'}
       - {wait: 24}
-      - &id002 {script: pfm_pan_home(16)}
+      - {script: pfm_pan_home(16)}
       - 'Pit Announcer: FOLKS. THE FINAL.'
       - 'Pit Announcer: ON THE LEFT: THE NULL KID. ON THE RIGHT: KESTREL VANE, OF TEAM COMPOST—'
       - move:
@@ -324,7 +328,7 @@ events:
         - {script: 'pbSEPlay("Mining ping", 40, 150)'}
         - {wait: 30}
         - There's only a lantern-hook, swinging.
-        - *id002
+        - {script: pfm_pan_home(16)}
         - '\pf[KESTREL,shocked,question,Kestrel]Kestrel: ...Who was that?'
         - 'Kestrel: Never mind. Doesn''t matter. Nothing matters till the vote.'
         - switch: [CH9_K4_DONE, true]
@@ -436,7 +440,9 @@ events:
         - {script: 'pbSetSelfSwitch(%EV[Kestrel]%, "A", true)'}
         - {script: 'pfm_set(:ch9_bracket)'}
         else:
-        - *id001
+        - {script: 'pbSEPlay("Anim/HealBell", 85, 100)
+
+            $player.heal_party'}
         - 'Nell: Here, take a breather by my chalk crate — every Ironreach Open entrant gets patched up between bouts!'
     trigger: action
     move: fixed
@@ -458,8 +464,8 @@ events:
   - graphic: {sprite: NPC 15, dir: left}
     trigger: action
     move: fixed
-    commands: ['Pit Announcer (megaphone echoing off the cavern ceiling): WELCOME TO THE IRON PIT, FOLKS! MINED OUT IN THE AUREL ERA, PACKED RED WITH HONEST SAND!',
-      'Pit Announcer: EIGHTEEN BANNERS ON THE NORTH DAIS FOR THE CONCLAVE, AND THREE IRONREACH OPEN STANDOUTS WAITING RIGHT INSIDE THE RAILS!']
+    commands: ['Pit Announcer: WELCOME TO THE IRON PIT, FOLKS! MINED OUT IN THE AUREL ERA, PACKED RED WITH HONEST SAND!', 'Pit Announcer: EIGHTEEN BANNERS ON THE
+        NORTH DAIS FOR THE CONCLAVE, AND THREE IRONREACH OPEN STANDOUTS WAITING RIGHT INSIDE THE RAILS!']
 - type: event
   name: Garret
   at: [35, 21]
@@ -980,7 +986,7 @@ events:
         - turn_down
         wait: false
     - {waitmove: true}
-    - *id002
+    - {script: pfm_pan_home(16)}
     - {script: pfm_fade_in(24)}
     trigger: autorun
     move: fixed
@@ -1155,7 +1161,7 @@ events:
     - {script: 'pbSEPlay("Ring Glass Harmonic", 50, 60)
 
         pfm_glow(70, 8, -20, 24, 30)'}
-    - *id002
+    - {script: pfm_pan_home(16)}
     - '\pf[HOLLIS,neutral,,Hollis]Hollis: The question before the Conclave.'
     - 'Hollis: That the Mandate granted at Lumen be extended to every land where a Lattice stands, and held by the Meridian Security Directorate until the Sovereign
       revokes it.'
@@ -1236,7 +1242,7 @@ events:
         - left
         - left
         wait: true
-    - *id002
+    - {script: pfm_pan_home(16)}
     - move:
         who: Hammer porter 1
         route:
@@ -1327,6 +1333,8 @@ events:
     - 'Sable: This is going to be a lovely story afterward.'
     - 'Sable: I''ll tell it on every screen in Velmora.'
     - 'Captain Brisk: Until they listen.'
+    - 'Captain Brisk: Lowlight had nine hundred street lamps. I lit forty of them every night, for eleven years.'
+    - 'Captain Brisk: The Shatter put every one of them out. Meridian sent us a form.'
     - if: pfm_ch9_tag
       then:
       - {script: 'pbSEPlay("Mining collapse", 100, 50)
@@ -1392,7 +1400,7 @@ events:
           - left
           - {opacity: 0}
           wait: false
-      - *id002
+      - {script: pfm_pan_home(16)}
       - move:
           who: Corvin
           route: [through_on, right, right, right, right, down, down, down, down, down, down, down, down, through_off]
@@ -1880,7 +1888,7 @@ events:
     - {wait: 20}
     - '\pf[NYX,neutral,,Nyx]Nyx: Everything has a price, sweetheart.'
     - 'Nyx: Yours just went up.'
-    - *id002
+    - {script: pfm_pan_home(16)}
     - var: [CH9_STEP, 11]
     - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Go to Verdance, as the Sovereign asked. Up the Root Road.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
         \ = \"Go to Verdance, as the Sovereign asked. Up the Root Road.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Go\
@@ -1903,7 +1911,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: &id003 []
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: HOLLIS, dir: down}
@@ -1915,7 +1923,7 @@ events:
     cond:
       var: [CH9_STEP, 7]
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: HOLLIS, dir: down}
@@ -1936,7 +1944,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: VALEN, dir: down}
@@ -1948,7 +1956,7 @@ events:
     cond:
       var: [CH9_STEP, 7]
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: VALEN, dir: down}
@@ -1969,7 +1977,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: TAMSIN, dir: down}
@@ -1990,7 +1998,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: BRANN, dir: down}
@@ -2002,7 +2010,7 @@ events:
     cond:
       var: [CH9_STEP, 7]
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: BRANN, dir: down}
@@ -2023,7 +2031,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: KAITO, dir: down}
@@ -2035,7 +2043,7 @@ events:
     cond:
       var: [CH9_STEP, 5]
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: KAITO, dir: down}
@@ -2047,7 +2055,7 @@ events:
     cond:
       var: [CH9_STEP, 7]
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: KAITO, dir: down}
@@ -2068,14 +2076,14 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: &id005
+  - commands:
     - if: pfm?(:ch9_juno_rowan)
       then: ['\pf[ROWAN,happy,,Rowan]Rowan: Somebody down here should be here for a game.']
       else:
       - if: pf_choice(:ch7_ledger) == :name_him
         then:
         - '\pf[JUNO,neutral,,Juno (with Rowan)]Juno: Hello.'
-        - move:
+        - move: &id001
             who: Juno (with Rowan)
             route: [turn_left, wait 30]
             wait: true
@@ -2086,14 +2094,14 @@ events:
           then:
           - '\pf[JUNO,happy,,Juno (with Rowan)]Juno: \PN! He''s here!'
           - 'Juno: Uncle Rowan, this is the one I write about!'
-          - move:
+          - move: &id002
               who: Corvin
               route: [turn_left]
               wait: true
           - {wait: 24}
           - {script: 'pfm_face(:player, "Corvin")'}
           - {wait: 10}
-          - move:
+          - move: &id003
               who: Corvin
               route: [turn_up]
               wait: true
@@ -2102,7 +2110,7 @@ events:
           else:
           - '\pf[JUNO,happy,exclaim,Juno (with Rowan)]Juno: \PN! Look who''s here!'
           - 'Juno: He came all this way and he didn''t even write first!'
-          - move:
+          - move: &id004
               who: Juno (with Rowan)
               route: [turn_left]
               wait: true
@@ -2114,22 +2122,22 @@ events:
       - 'Rowan: I feel I could pick them out of a crowd.'
       - 'Rowan: You held that Phantump at the station. It''s grown too. It still won''t go near anyone else.'
       - 'Rowan: You''re here for the Open. Good. Somebody down here should be here for a game.'
-      - move:
+      - move: &id005
           who: Rowan
           route: [turn_right, wait 20]
           wait: true
       - On the third finger of his left hand there's a pale band of skin where a ring was.
-      - move:
+      - move: &id006
           who: Juno (with Rowan)
           route: [turn_left]
           wait: true
       - '\pf[JUNO,happy,,Juno (with Rowan)]Juno: Where''s your ring?'
       - 'Rowan: Being sized.'
-      - move:
+      - move: &id007
           who: Rowan
           route: [turn_down]
           wait: true
-      - move:
+      - move: &id008
           who: Juno (with Rowan)
           route: [turn_down]
           wait: true
@@ -2154,7 +2162,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: &id006
+  - commands:
     - if: pfm?(:ch9_lease)
       then: [Both papers are gone. Both envoys' seals are missing from their sashes. The man in silk has left.]
       else:
@@ -2167,7 +2175,7 @@ events:
       - {wait: 20}
       - '\pf[VALEN,neutral,,Valen]Valen: Warden Sorrel. Envoy. Sit down.'
       - {wait: 20}
-      - move:
+      - move: &id009
           who: Envoy of Ossaria
           route: [turn_left, wait 12, turn_right, wait 12, turn_down]
           wait: true
@@ -2176,19 +2184,19 @@ events:
       - 'Envoy of Ossaria: A small matter of land. Sand, really. Nobody''s using it.'
       - {script: 'pfm_set(:ch9_lease)'}
       - {script: pfm_fade_out(12)}
-      - move:
+      - move: &id010
           who: Envoy of Ossaria
           route:
           - {opacity: 0}
           wait: true
-      - selfswitch: [A, true]
+      - selfswitch: &id011 [A, true]
       - {script: pfm_fade_in(12)}
     trigger: action
     move: fixed
     graphic: {sprite: ANJA, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: ANJA, dir: down}
@@ -2220,7 +2228,7 @@ events:
     graphic: {sprite: SAHAR, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: SAHAR, dir: down}
@@ -2232,7 +2240,7 @@ events:
     cond:
       var: [CH9_STEP, 7]
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: SAHAR, dir: down}
@@ -2260,7 +2268,7 @@ events:
     graphic: {sprite: CORVIN, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: CORVIN, dir: down}
@@ -2272,7 +2280,7 @@ events:
     cond:
       var: [CH9_STEP, 7]
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: CORVIN, dir: down}
@@ -2304,7 +2312,7 @@ events:
     graphic: {sprite: DORIAN, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: DORIAN, dir: down}
@@ -2336,7 +2344,7 @@ events:
     graphic: {sprite: MARISOL, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: MARISOL, dir: down}
@@ -2364,7 +2372,7 @@ events:
     graphic: {sprite: ROOK, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: ROOK, dir: down}
@@ -2392,7 +2400,7 @@ events:
     graphic: {sprite: ODESSA, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: ODESSA, dir: down}
@@ -2425,7 +2433,7 @@ events:
     graphic: {sprite: ILSA, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: ILSA, dir: down}
@@ -2462,7 +2470,7 @@ events:
     graphic: {sprite: BASTIAN, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: BASTIAN, dir: down}
@@ -2490,7 +2498,7 @@ events:
     graphic: {sprite: MAGNUS, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: MAGNUS, dir: down}
@@ -2523,7 +2531,7 @@ events:
     graphic: {sprite: CELESTINE, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: CELESTINE, dir: down}
@@ -2557,7 +2565,7 @@ events:
     graphic: {sprite: SIGRUN, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: SIGRUN, dir: down}
@@ -2594,7 +2602,7 @@ events:
     graphic: {sprite: NYX, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: NYX, dir: down}
@@ -2606,7 +2614,7 @@ events:
     cond:
       var: [CH9_STEP, 7]
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: NYX, dir: down}
@@ -2627,16 +2635,16 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: &id004 ['\pf[VOSS,happy,,Voss]Voss: Our ferry passenger.', 'Voss: I keep finding you in the middle of history. It''s becoming a habit, for both of us.',
-      'Voss: Zenith sits as an observer. Meridian, as a petitioner. I''m both, which means I don''t get a vote and I get to watch everyone else''s faces while they
-        cast theirs. It''s the best seat in the house.', '\pf[VOSS,neutral,,Voss]Voss: Seven notes now, isn''t it? In the case.', 'Voss: It must be quite a chord.',
-      '\pf[CALLA,neutral,,Calla]Calla: Sir, the Chancellor.', 'Voss: Of course. Excuse me. Enjoy the Open.']
+  - commands: ['\pf[VOSS,happy,,Voss]Voss: Our ferry passenger.', 'Voss: I keep finding you in the middle of history. It''s becoming a habit, for both of us.', 'Voss:
+        Zenith sits as an observer. Meridian, as a petitioner. I''m both, which means I don''t get a vote and I get to watch everyone else''s faces while they cast
+        theirs. It''s the best seat in the house.', '\pf[VOSS,neutral,,Voss]Voss: Seven notes now, isn''t it? In the case.', 'Voss: It must be quite a chord.', '\pf[CALLA,neutral,,Calla]Calla:
+        Sir, the Chancellor.', 'Voss: Of course. Excuse me. Enjoy the Open.']
     trigger: action
     move: fixed
     graphic: {sprite: VOSS, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: VOSS, dir: down}
@@ -2657,13 +2665,16 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id004
+  - commands: ['\pf[VOSS,happy,,Voss]Voss: Our ferry passenger.', 'Voss: I keep finding you in the middle of history. It''s becoming a habit, for both of us.', 'Voss:
+        Zenith sits as an observer. Meridian, as a petitioner. I''m both, which means I don''t get a vote and I get to watch everyone else''s faces while they cast
+        theirs. It''s the best seat in the house.', '\pf[VOSS,neutral,,Voss]Voss: Seven notes now, isn''t it? In the case.', 'Voss: It must be quite a chord.', '\pf[CALLA,neutral,,Calla]Calla:
+        Sir, the Chancellor.', 'Voss: Of course. Excuse me. Enjoy the Open.']
     trigger: action
     move: fixed
     graphic: {sprite: CALLA, dir: down}
     cond:
       var: [CH9_STEP, 2]
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: CALLA, dir: down}
@@ -2675,7 +2686,7 @@ events:
     cond:
       var: [CH9_STEP, 7]
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: CALLA, dir: down}
@@ -2696,7 +2707,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: YSOLDE, dir: left}
@@ -2708,7 +2719,7 @@ events:
     cond:
       var: [CH9_STEP, 3]
     through: true
-  - commands: *id003
+  - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: YSOLDE, dir: left}
@@ -2729,7 +2740,48 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id005
+  - commands:
+    - if: pfm?(:ch9_juno_rowan)
+      then: ['\pf[ROWAN,happy,,Rowan]Rowan: Somebody down here should be here for a game.']
+      else:
+      - if: pf_choice(:ch7_ledger) == :name_him
+        then:
+        - '\pf[JUNO,neutral,,Juno (with Rowan)]Juno: Hello.'
+        - move: *id001
+        - '\pf[ROWAN,neutral,,Rowan]Rowan: Juno says you''ve been to Mirefen.'
+        - 'Rowan: She says you were very honest with her there. She didn''t say about what.'
+        else:
+        - if: pf_choice(:ch7_ledger) == :ask_corvin
+          then:
+          - '\pf[JUNO,happy,,Juno (with Rowan)]Juno: \PN! He''s here!'
+          - 'Juno: Uncle Rowan, this is the one I write about!'
+          - move: *id002
+          - {wait: 24}
+          - {script: 'pfm_face(:player, "Corvin")'}
+          - {wait: 10}
+          - move: *id003
+          - {wait: 16}
+          - {script: 'pfm_face(:player, "Juno (with Rowan)")'}
+          else:
+          - '\pf[JUNO,happy,exclaim,Juno (with Rowan)]Juno: \PN! Look who''s here!'
+          - 'Juno: He came all this way and he didn''t even write first!'
+          - move: *id004
+          - 'Juno: The kettle. The famous kettle.'
+          - 'Juno: You''ve had forty years of kettles.'
+          - '\pf[ROWAN,happy,,Rowan]Rowan: Forty years and one bad morning. Leave it be, love.'
+      - '\pf[ROWAN,happy,,Rowan]Rowan: You''ve grown. Juno''s letters are half seeds and half you, did you know?'
+      - 'Rowan: I''ve been reading about your Pokémon for a season.'
+      - 'Rowan: I feel I could pick them out of a crowd.'
+      - 'Rowan: You held that Phantump at the station. It''s grown too. It still won''t go near anyone else.'
+      - 'Rowan: You''re here for the Open. Good. Somebody down here should be here for a game.'
+      - move: *id005
+      - On the third finger of his left hand there's a pale band of skin where a ring was.
+      - move: *id006
+      - '\pf[JUNO,happy,,Juno (with Rowan)]Juno: Where''s your ring?'
+      - 'Rowan: Being sized.'
+      - move: *id007
+      - move: *id008
+      - {script: 'pfm_set(:ch9_juno_rowan)'}
     trigger: action
     move: fixed
     graphic: {sprite: JUNO, dir: down}
@@ -2750,7 +2802,28 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id006
+  - commands:
+    - if: pfm?(:ch9_lease)
+      then: [Both papers are gone. Both envoys' seals are missing from their sashes. The man in silk has left.]
+      else:
+      - 'Envoy of the Dominar: Our fire warms our enemies'' beds, Warden. Every ember in Rimeholt''s towers was dug out of the Cinderhorn.'
+      - '\pf[ANJA,angry,,Anja]Anja: Then send me a bill, and I''ll send you a bill for every child who''d have died this winter without it, and we''ll see whose is
+        longer.'
+      - 'Envoy of the Dominar: You''ll get a bill. It won''t be written in ink.'
+      - {script: 'pf_act("Anja", :hop) rescue nil'}
+      - {script: 'pf_act("Envoy of the Dominar", :hop) rescue nil'}
+      - {wait: 20}
+      - '\pf[VALEN,neutral,,Valen]Valen: Warden Sorrel. Envoy. Sit down.'
+      - {wait: 20}
+      - move: *id009
+      - {script: 'pbSEPlay("GUI storage put down", 60, 120)'}
+      - 'Envoy of Ossaria: For your masters, with the Prince-Elector''s compliments.'
+      - 'Envoy of Ossaria: A small matter of land. Sand, really. Nobody''s using it.'
+      - {script: 'pfm_set(:ch9_lease)'}
+      - {script: pfm_fade_out(12)}
+      - move: *id010
+      - selfswitch: *id011
+      - {script: pfm_fade_in(12)}
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: down}
@@ -2771,7 +2844,28 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id006
+  - commands:
+    - if: pfm?(:ch9_lease)
+      then: [Both papers are gone. Both envoys' seals are missing from their sashes. The man in silk has left.]
+      else:
+      - 'Envoy of the Dominar: Our fire warms our enemies'' beds, Warden. Every ember in Rimeholt''s towers was dug out of the Cinderhorn.'
+      - '\pf[ANJA,angry,,Anja]Anja: Then send me a bill, and I''ll send you a bill for every child who''d have died this winter without it, and we''ll see whose is
+        longer.'
+      - 'Envoy of the Dominar: You''ll get a bill. It won''t be written in ink.'
+      - {script: 'pf_act("Anja", :hop) rescue nil'}
+      - {script: 'pf_act("Envoy of the Dominar", :hop) rescue nil'}
+      - {wait: 20}
+      - '\pf[VALEN,neutral,,Valen]Valen: Warden Sorrel. Envoy. Sit down.'
+      - {wait: 20}
+      - move: *id009
+      - {script: 'pbSEPlay("GUI storage put down", 60, 120)'}
+      - 'Envoy of Ossaria: For your masters, with the Prince-Elector''s compliments.'
+      - 'Envoy of Ossaria: A small matter of land. Sand, really. Nobody''s using it.'
+      - {script: 'pfm_set(:ch9_lease)'}
+      - {script: pfm_fade_out(12)}
+      - move: *id010
+      - selfswitch: *id011
+      - {script: pfm_fade_in(12)}
     trigger: action
     move: fixed
     graphic: {sprite: trainer_GENTLEMAN, dir: down}

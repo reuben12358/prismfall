@@ -352,9 +352,9 @@ events:
   name: Geode Hollow B1F Plaque
   at: [23, 46]
   post: false
-  text: 'GEODE HOLLOW B1F — THE AMETHYST CORE (:CRYSTAL_CAVERN).
+  text: 'GEODE HOLLOW B1F — THE AMETHYST CORE.
 
-    ↓ Ascend to Geode Hollow 1F (764)
+    ↓ Ascend to Geode Hollow 1F
 
     ''Align Amethyst (West) -> Sapphire (East) -> Emerald (North) to open the Core.'''
 - type: item

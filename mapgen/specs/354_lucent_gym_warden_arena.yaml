@@ -45,7 +45,7 @@ events:
 - type: sign
   name: Return Mirror Pad Sign
   at: [15, 11]
-  text: ENTRANCE MIRROR SHORTCUT — Step onto the golden-cyan mirror pad to return directly to Lucent Gym Entrance (350).
+  text: ENTRANCE MIRROR SHORTCUT — Step onto the golden-cyan mirror pad to return directly to Lucent Gym Entrance.
 - type: event
   name: Warden Ilsa Marr
   at: [10, 5]

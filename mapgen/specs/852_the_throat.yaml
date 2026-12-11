@@ -184,14 +184,14 @@ events:
   name: North Underveil Gate Sign
   at: [28, 6]
   post: false
-  text: 'THE THROAT (Nadir, :NEW_MOON).
+  text: 'THE THROAT (Nadir).
 
-    ↑ Underveil Sump Gate (420) · ↓ The Blindwater (840). ''Boats go in.'''
+    ↑ Underveil Sump Gate · ↓ The Blindwater. ''Boats go in.'''
 - type: sign
   name: South Blindwater Sign
   at: [28, 87]
   post: false
-  text: '↓ THE BLINDWATER (840, :CAVE).
+  text: '↓ THE BLINDWATER.
 
     Listen for the boatmen singing on the dark water.'
 - type: item

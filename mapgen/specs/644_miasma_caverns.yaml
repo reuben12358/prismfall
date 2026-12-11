@@ -977,6 +977,6 @@ events:
   name: Miasma Caverns 1F Sign
   at: [24, 46]
   post: false
-  text: 'MIASMA CAVERNS 1F — Sump Conservation Puzzle: Only TWO stone dams can be dry at once! Align A=DRY, B=FLOODED, C=DRY to purge the North Gas Curtain -> B1F
-    (645); align B=DRY & C=DRY for the NE Crystal Vault!'
+  text: 'MIASMA CAVERNS 1F — Sump Conservation Puzzle: Only TWO stone dams can be dry at once! Align A=DRY, B=FLOODED, C=DRY to purge the North Gas Curtain -> B1F;
+    align B=DRY & C=DRY for the NE Crystal Vault!'
 raw: data/raw/644.npy

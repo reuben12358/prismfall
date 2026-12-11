@@ -139,7 +139,8 @@ def main():
         say('JUNO', 'happy', "It did one note in Saltmere! Dorian asked it to do it again and it wouldn't!"),
         say('TAMSIN', 'deadpan', "It's a very sensible box."),
         {'script': 'pbReceiveItem(:TM101)'},
-        say('TAMSIN', 'neutral', "Struggle Bug. Small threads still pull the loud ones down. That's the Accord's word that Pokémon up to level forty will heed you. And the Cutter will give you Cut now. He'll say no first. Wait for the second answer."),
+        say('TAMSIN', 'neutral', "Struggle Bug. Small threads still pull the loud ones down."),
+        say('TAMSIN', 'neutral', "That's the Accord's word that Pokémon up to level forty will heed you. And the Cutter will give you Cut now. He'll say no first. Wait for the second answer."),
         say('TAMSIN', 'sad', "\\PN... could you come up to the loft? There's something I should say to someone, and you've an honest sort of silence."),
         {'tone': [-255, -255, -255, 0, 12]}, {'wait': 14}, {'tone': [-30, -20, -10, 30, 12]},
         "(The Warden's loft, high in the elder above the webs: a ledger open on a table, a contract with a gold sunburst seal. Tamsin won't sit.)",
@@ -165,7 +166,7 @@ def main():
                  say('TAMSIN', 'sad', "...Thank you. I think. I'll fix it quietly. I'll find the money somewhere."),
                  "(No meeting. Within the week, the pylon is finished.)"]]}]},
         say('TAMSIN', 'neutral', "Whatever's making the wood ring, it's in Cocoonfall Hollow, at the Glasswood's heart. I can't cross the Veil. Nobody can."),
-        "\\pf[JUNO,neutral,dots]Juno: (from the stairs, hatbox in her arms) ...They can.",
+        "\\pf[JUNO,neutral,dots]Juno: ...They can.",
         "\\pf[TAMSIN,shocked,shock]Tamsin: What?",
         say('TAMSIN', 'neutral', "Then take this. It was Gran's shuttle. It's only wood. But she never dropped a thread while she held it."),
         {'if': 'GameData::Item.exists?(:MOTHERLOOMSSHUTTLE)', 'then': [{'script': 'pbReceiveItem(:MOTHERLOOMSSHUTTLE)'}],
@@ -202,14 +203,14 @@ def main():
           {'type': 'npc', 'name': 'Gym guide', 'at': list(A['guide']), 'sprite': 'NPC 01', 'dir': 'right', 'commands': [
               "Gym Guide: Challenger! This is the Loomhouse. Bug-types, and the Silkwood field. Fire and Flying do well. Grass does not. "
               "I say this to everyone and half of them bring a Bulbasaur.",
-              "Gym Guide: The gym's up the stair, in the hollow of the elder itself. Tamsin's Bug Pokémon have strung it with webs. "
-              "Step on a tight one and it throws you, three good bounds, the way you stepped on. Step on a sticky one and it keeps you.",
+              "Gym Guide: The gym's up the stair, in the hollow of the elder itself. Tamsin's Bug Pokémon have strung it with webs.",
+              "Gym Guide: Step on a tight one and it throws you, three good bounds, the way you stepped on. Step on a sticky one and it keeps you.",
               "Gym Guide: The Joltik up there feed on the strands. When one sparks, every web on its strand changes its mind.",
               "Gym Guide: And Tamsin fights two at a time. A thread holds because it's twisted with others.",
               "Gym Guide: Old Mother Loom never once went up there. Said the Bugs had better hands than hers. Tamsin added the safety nets. And the apology cards."]},
           {'type': 'npc', 'name': 'Weaver Tibb', 'at': list(A['weaver']), 'sprite': 'NPC 05', 'dir': 'left', 'commands': [
-              "Weaver Tibb: The looms down here are Granny Loom's. The webs up there are the Bugs'. Tamsin says that's the difference "
-              "between a weaver and a Warden: a weaver makes cloth, a Warden makes room for things to make themselves."]},
+              "Weaver Tibb: The looms down here are Granny Loom's. The webs up there are the Bugs'.",
+              "Weaver Tibb: Tamsin says that's the difference between a weaver and a Warden: a weaver makes cloth, a Warden makes room for things to make themselves."]},
           sign('Apology card', A['card'], "A card pinned by the stair: \"The gym is UP. If a web throws you somewhere silly, the nets are soft. Sorry! — T.L.\""),
           sign('Portrait', A['portrait'], "A fierce old woman at a loom. Brass plate: \"Mother Loom, Warden AF 247–299. 'Twist it or lose it.'\""),
           {'type': 'item', 'at': list(A['item']), 'item': 'POTION'},
@@ -325,7 +326,7 @@ def main():
         {'type': 'event', 'name': 'Juno', 'at': list(A['juno']), 'pages': [
             {'commands': []},
             {'cond': {'self': 'A'}, 'graphic': {'sprite': 'JUNO', 'dir': 'up'}, 'commands': [
-                {'if': key(131, 'JUNO'), 'then': [say('JUNO', 'happy', "(a whisper you can hear from the top of the tree) GO ON, \\PN!")],
+                {'if': key(131, 'JUNO'), 'then': [say('JUNO', 'happy', "GO ON, \\PN!")],
                  'else': ["(Juno is at the foot of the hollow, holding a hatbox with great care.)",
                           say('JUNO', 'happy', "Forty eggs! In a hatbox! Don't knock the hatbox! And don't fall on me!"),
                           named('JUNO', "Go on, I'll be loud. Quietly. I learned that in Saltmere."), {'script': key(131, 'JUNO') + ' = true'}]}]}]}]

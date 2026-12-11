@@ -290,28 +290,28 @@ events:
   name: West Vigil Gate Sign
   at: [6, 26]
   post: false
-  text: 'THE JAWBONE RIDGE (Ossaria, :MOUNTAIN).
+  text: 'THE JAWBONE RIDGE (Ossaria).
 
-    ← Vigil & The Grave Glass (770) · ↑ Darkglass Mine (784) · → The Vertebrae (773) · ↘ Stonesleep (788)'
+    ← Vigil & The Grave Glass · ↑ Darkglass Mine · → The Vertebrae · ↘ Stonesleep'
 - type: sign
   name: Darkglass Headframe Notice
   at: [44, 16]
   post: false
-  text: 'DARKGLASS MINE HEADFRAME (784).
+  text: 'DARKGLASS MINE HEADFRAME.
 
     Directorate seal: CLOSED BY MANDATE. (A warm Lantern Hollow lantern hangs defiantly on the nail.)'
 - type: sign
   name: SE Stonesleep Rim Sign
   at: [74, 53]
   post: false
-  text: '↓ STONESLEEP (788, :BLEED).
+  text: '↓ STONESLEEP.
 
     Petrified fossil beds opened by the Duneholt collapse. ''Don''t touch anything that looks back.'''
 - type: sign
   name: East Vertebrae Sign
   at: [90, 26]
   post: false
-  text: → THE VERTEBRAE (773) & CRAGHOLM LIFT TOWERS (360).
+  text: → THE VERTEBRAE & CRAGHOLM LIFT TOWERS.
 - type: item
   name: Item FULLRESTORE
   at: [10, 23]

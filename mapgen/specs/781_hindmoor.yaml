@@ -301,9 +301,9 @@ events:
   name: East Vigil Gate Sign
   at: [62, 26]
   post: false
-  text: 'HINDMOOR (Antumbra, :INVERSE).
+  text: 'HINDMOOR (Antumbra).
 
-    → Vigil (770) · ← Downflame Road & Gravenmoor (790) · ↙ Hindmoor Staithe
+    → Vigil · ← Downflame Road & Gravenmoor · ↙ Hindmoor Staithe
 
     ''Only seen properly over your shoulder.'''
 - type: sign
@@ -317,7 +317,7 @@ events:
   name: West Downflame Sign
   at: [6, 28]
   post: false
-  text: '← DOWNFLAME ROAD (790) -> GRAVENMOOR (380).
+  text: '← DOWNFLAME ROAD -> GRAVENMOOR.
 
     Watch the candles whose flames hang below the wick.'
 - type: item

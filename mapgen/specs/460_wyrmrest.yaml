@@ -916,7 +916,7 @@ events:
   name: Last Gate Plaque
   at: [35, 62]
   post: false
-  text: 'THE LAST GATE — South: The Wyrmspine (872). East Crest: Wyrmscar Rift (864). North Arch: Rainbow Scar (868).'
+  text: 'THE LAST GATE — South: The Wyrmspine. East Crest: Wyrmscar Rift. North Arch: Rainbow Scar.'
 - type: event
   name: 'Ch19: Front Courier (Night Flight to Dry Tide)'
   pages:

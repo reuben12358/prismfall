@@ -128,12 +128,12 @@ events:
   post: false
   text: 'THE CORONATION ROAD — Imperial Processional Highway.
 
-    Walked once by every Sovereign, on foot, from Sovereign''s Ascent (886) to Crownhaven''s Eighteen Gates (480).'
+    Walked once by every Sovereign, on foot, from Sovereign''s Ascent to Crownhaven''s Eighteen Gates.'
 - type: sign
   name: Eighteen Gates Approach Sign
   at: [47, 9]
   post: false
-  text: 'NORTH ARCH: LOWER CROWNHAVEN — THE EIGHTEEN GATES (480).
+  text: 'NORTH ARCH: LOWER CROWNHAVEN — THE EIGHTEEN GATES.
 
     The Peace of Plates is in effect throughout the Festival of Champions!'
 - type: warp
@@ -298,7 +298,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Eighteen-Gates Herald: Step north through the grand arch into Lower Crownhaven (480)! The Festival of Champions awaits!']
+    commands: ['Eighteen-Gates Herald: Step north through the grand arch into Lower Crownhaven! The Festival of Champions awaits!']
 - type: event
   name: West Garden Pilgrim
   at: [20, 36]

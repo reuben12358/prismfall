@@ -378,6 +378,7 @@ V119 = 0. V141 = 12.
     [With his bare right hand, Kestrel RIPS the Meridian latches open, wrenches the Resonance Gauntlet clean off his left forearm, and hurls it spinning off the arena floor straight into the outer water moat!]
     [portrait: KESTREL, angry] Ten months ago I told you I don't do fair fights!
     [name: Kestrel] Turns out I lied! If I beat you, \PN — I beat YOU!
+    [NEW 2026-12-11 (weak-spot fix #2): Before the first move, Kestrel pulls the Bride Tree blossom from inside his coat and tosses it underhand across the arena floor to the Warden's box. JUNO catches it. Neither of them says a word.]
     [Instantly, Aegislash chimes in pure radiant gold — gliding smoothly forward to settle its hilt cleanly into Kestrel's bare, trembling palm for the very first time!]
     [High overhead, the arena scoreboard flickers — wiping MERIDIAN CONCORD clean beside Kestrel's portrait and replacing it with TEAM COMPOST, submitted quietly by Kestrel himself before dawn!]
     [if :ch18_kestrel_ring == :give_now]

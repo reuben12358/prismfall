@@ -92,8 +92,7 @@ events:
   - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
-    commands: ['Captive Prince (from the iron grate): Tell my uncle the food is terrible and the fish smells like glacier mud — and tell Warden Anja I didn''t drop
-        her notebooks.']
+    commands: ['Captive Prince: Tell my uncle the food is terrible and the fish smells like glacier mud — and tell Warden Anja I didn''t drop her notebooks.']
 - type: event
   name: Spring-Watch Scholar
   at: [50, 23]
@@ -125,7 +124,7 @@ events:
   name: Rime Keep Plaque
   at: [29, 45]
   post: false
-  text: SKALDFAST — RIME KEEP. ↑ Skaldfast Great Hall (923) · ← Hostage Watchtower · → Frozen Spring Overlook · ↓ Outer Walls (921).
+  text: SKALDFAST — RIME KEEP. ↑ Skaldfast Great Hall · ← Hostage Watchtower · → Frozen Spring Overlook · ↓ Outer Walls.
 - type: item
   name: Item 922 IceGem
   at: [56, 23]

@@ -193,7 +193,7 @@ events:
   name: Cinder Cape Gate Sign
   at: [28, 47]
   post: false
-  text: CINDER CAPE WARFORT — Ashkaar Dragonfire Dominion Staging Fortress. ↑ Citadel Keep & Logistics · → Ember Sea Dragon Launch Ramps · ↓ The Wyrmtongue (673).
+  text: CINDER CAPE WARFORT — Ashkaar Dragonfire Dominion Staging Fortress. ↑ Citadel Keep & Logistics · → Ember Sea Dragon Launch Ramps · ↓ The Wyrmtongue.
 - type: sign
   name: Launch Ramp Warning
   at: [60, 26]

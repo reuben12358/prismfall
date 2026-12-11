@@ -28,7 +28,7 @@ events:
   name: Bereaved 1
   pages:
   - commands:
-    - 'Bereaved: (on the stair) Turn round, little one. You don''t want to see this.'
+    - 'Bereaved: Turn round, little one. You don''t want to see this.'
     - if: pfm_lumen_battle(:HOLLOW_GRUNT_F, "Bereaved", 5)
       then:
       - 'Bereaved: He said not to hurt anyone. He said it nine times. Why did he have to say it nine times?'

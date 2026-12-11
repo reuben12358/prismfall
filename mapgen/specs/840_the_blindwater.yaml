@@ -188,19 +188,19 @@ events:
   post: false
   text: 'THE BLINDWATER (Borderland Nadir/Elowen, :CAVE).
 
-    ← The Throat (852) · ↑ Lightless Deep (844) · → Mothwell (850) · ↓ Inverted Ward (848)'
+    ← The Throat · ↑ Lightless Deep · → Mothwell · ↓ Inverted Ward'
 - type: sign
   name: East Mothwell Dock Sign
   at: [65, 23]
   post: false
-  text: '→ MOTHWELL (850).
+  text: '→ MOTHWELL.
 
     Lantern-moth hamlet where the Blindwater rises toward the Gloamwood.'
 - type: sign
   name: Lightless Deep Mouth Sign
   at: [31, 14]
   post: false
-  text: '↑ THE LIGHTLESS DEEP (844, :DARK_CRYSTAL).
+  text: '↑ THE LIGHTLESS DEEP.
 
     The air smells strangely warm and sweet like ripe peaches...'
 - type: sign

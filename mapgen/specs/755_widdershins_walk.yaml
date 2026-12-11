@@ -140,9 +140,9 @@ events:
   name: Widdershins South Sign
   at: [38, 51]
   post: false
-  text: 'WIDDERSHINS WALK (Antumbra, :INVERSE).
+  text: 'WIDDERSHINS WALK (Antumbra).
 
-    ↓ Antumbra Threshold (743) · → Lucent Athenaeum Quarter (340) · ↖ Sundial Court'
+    ↓ Antumbra Threshold · → Lucent Athenaeum Quarter · ↖ Sundial Court'
 - type: sign
   name: Sundial Court Plaque
   at: [24, 22]
@@ -152,7 +152,7 @@ events:
   name: Lucent East Gate Sign
   at: [92, 38]
   post: false
-  text: 'EAST → LUCENT, ATHENAEUM QUARTER (340).
+  text: 'EAST → LUCENT, ATHENAEUM QUARTER.
 
     ''Welcome to the City Behind the Glass. Keep your reflection in sight.'''
 - type: item

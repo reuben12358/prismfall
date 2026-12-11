@@ -37,9 +37,9 @@ events:
     trigger: action
     move: fixed
     commands: ['Gym Guide: Yo, Champ in the making! Welcome to Gloaming''s Storybook Cloister — Gym 17!', 'Gym Guide: Warden Celestine fights a Double Battle on the
-        :FAIRY_TALE Field (''the knight and the dragon''). Fairy, Steel, and blade moves get boosted, Dragon fire wakes the Dragon''s Den, and her Mimikyu holds a
-        Z-Crystal!', 'Gym Guide: Every sign and guest inside obeys Gloaming''s Oath — nobody can LIE, they can only PHRASE. Read the plaques ahead carefully, and
-        rest on the west bench anytime!']
+        :FAIRY_TALE Field (''the knight and the dragon'').', 'Gym Guide: Fairy, Steel, and blade moves get boosted, Dragon fire wakes the Dragon''s Den, and her Mimikyu
+        holds a Z-Crystal!', 'Gym Guide: Every sign and guest inside obeys Gloaming''s Oath — nobody can LIE, they can only PHRASE. Read the plaques ahead carefully,
+        and rest on the west bench anytime!']
 - type: sign
   name: Gym Statue West
   at: [9, 15]

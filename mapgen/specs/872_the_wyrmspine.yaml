@@ -20,9 +20,9 @@ events:
   name: Wyrmspine West Sign
   at: [9, 47]
   post: false
-  text: 'THE WYRMSPINE — Ashkaar''s Dragon Ridge Highway (:DRAGONS_DEN).
+  text: 'THE WYRMSPINE — Ashkaar''s Dragon Ridge Highway.
 
-    West: Thornwatch (870)  |  North Spine Crest: Wyrmrest''s Last Gate (460).'
+    West: Thornwatch  |  North Spine Crest: Wyrmrest''s Last Gate.'
 - type: sign
   name: Hot Spring Ledge Sign
   at: [41, 46]
@@ -32,7 +32,7 @@ events:
   name: Wyrmrest Last Gate Sign
   at: [71, 7]
   post: false
-  text: 'NORTH: WYRMREST (460) — The Last Gate of Ashkaar. Warden Sigrun Ashfall awaits.
+  text: 'NORTH: WYRMREST — The Last Gate of Ashkaar. Warden Sigrun Ashfall awaits.
 
     ''Say true or say nothing.'''
 - type: warp

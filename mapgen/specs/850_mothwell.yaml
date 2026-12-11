@@ -389,8 +389,7 @@ events:
   name: Mothwell Welcome Sign
   at: [33, 40]
   post: false
-  text: MOTHWELL — Where the Root River Meets the Lantern Moths (Borderland F, Nadir/Elowen). ↑ Pokémon Center (851) & Silk Guild · ← Blindwater (840) · → Gloamwood
-    Verge (841).
+  text: MOTHWELL — Where the Root River Meets the Lantern Moths (Borderland F, Nadir/Elowen). ↑ Pokémon Center & Silk Guild · ← Blindwater · → Gloamwood Verge.
 - type: sign
   name: Mothwell PC Sign
   at: [21, 16]

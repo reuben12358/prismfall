@@ -22,12 +22,12 @@ events:
   post: false
   text: 'SOVEREIGN''S ASCENT — SUMMIT OVERLOOK.
 
-    North Arch: The Coronation Road (893) & Crownhaven  |  South Cave Mouth: Sovereign''s Ascent 2F (885).'
+    North Arch: The Coronation Road & Crownhaven  |  South Cave Mouth: Sovereign''s Ascent 2F.'
 - type: sign
   name: Cave Mouth Marker
   at: [15, 30]
   post: false
-  text: SOVEREIGN'S ASCENT 2F (885) — Descent back toward Pilgrim's Rest and the Glassfall Scar fracture.
+  text: SOVEREIGN'S ASCENT 2F — Descent back toward Pilgrim's Rest and the Glassfall Scar fracture.
 - type: warp
   name: To Coronation Road 1
   at: [13, 0]
@@ -72,7 +72,7 @@ events:
     move: fixed
     step_anime: false
     commands: ['Wardguard Herald: Behold Crownhaven''s curtain walls across the caldera clouds! You''ve conquered Sovereign''s Ascent!', 'Wardguard Herald: Step north
-        through the rim arch onto The Coronation Road (893) — every Sovereign in history walked it on foot to the Eighteen Gates.']
+        through the rim arch onto The Coronation Road — every Sovereign in history walked it on foot to the Eighteen Gates.']
 - type: trainer
   name: Trainer(3)
   at: [17, 19]

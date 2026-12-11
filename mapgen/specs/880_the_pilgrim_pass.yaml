@@ -412,7 +412,7 @@ events:
   post: false
   text: 'THE PILGRIM PASS — Eighteen Wayside Shrines, One for Every Plate.
 
-    West: South Bridge over the Leach & Pilgrim''s Rest (890)  |  East: Dominar''s Toll (892).'
+    West: South Bridge over the Leach & Pilgrim''s Rest  |  East: Dominar''s Toll.'
 - type: sign
   name: Leach Bridge Plaque
   at: [76, 55]
@@ -422,7 +422,7 @@ events:
   name: Pilgrim Pass West Sign
   at: [5, 14]
   post: false
-  text: 'WEST: PILGRIM''S REST (890) — Last hearth before Sovereign''s Ascent and the Crownwall Gate.'
+  text: 'WEST: PILGRIM''S REST — Last hearth before Sovereign''s Ascent and the Crownwall Gate.'
 - type: sign
   name: High Overlook Cairn
   at: [13, 5]

@@ -463,7 +463,7 @@ events:
       - {script: 'pbSEPlay("Anim/Wind5", 70, 80)'}
       - {wait: 40}
       - {script: 'pbSEPlay("Anim/Wind1", 30, 120)'}
-      - 'Larch (off): —LECTURE FOURTEEN—'
+      - 'Larch: —LECTURE FOURTEEN—'
       - {script: 'pbSEPlay("Anim/Thunder1", 80, 70)
 
           pfm_flash(230, 220, 255, 6, 120)'}

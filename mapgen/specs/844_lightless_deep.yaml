@@ -138,8 +138,8 @@ events:
     commands:
     - {script: "ev = $game_map.events[@event_id]\nif $game_switches[150]\n  pbMoveRoute(ev, [PBMoveRoute::TURN_UP, PBMoveRoute::WAIT, 14, PBMoveRoute::TURN_DOWN,\
         \ PBMoveRoute::JUMP, 0, 0], true) if ev\n  Pokemon.play_cry(:OGERPON, 0, 85, 108) rescue nil\n  pbSEPlay(\"Exclaim\", 70, 122) rescue nil\nelse\n  pbMoveRoute(ev,\
-        \ [PBMoveRoute::TURN_UP, PBMoveRoute::JUMP, 0, 0], true) if ev\n  Pokemon.play_cry(:OGERPON, 0, 85, 96) rescue nil\n  $game_screen.start_shake(2, 4, 6) if $game_screen\n\
-        end"}
+        \ [PBMoveRoute::TURN_UP, PBMoveRoute::JUMP, 0, 0], true) if ev\n  Pokemon.play_cry(:OGERPON, 0, 85, 96) rescue nil\n  $game_screen.start_shake(2, 4, 6) if\
+        \ $game_screen\nend"}
 - type: event
   name: Ancient Crystal Mural (Loyal Three & Ogre)
   at: [16, 8]
@@ -369,12 +369,12 @@ events:
   - graphic: {sprite: WENNA, dir: down}
     trigger: action
     move: fixed
-    commands: ['Moon Baker: (smiling blankly, pouring water onto a peach-bulb) Isn''t it warm? Nobody ever shouts down here.']
+    commands: ['Moon Baker: Isn''t it warm? Nobody ever shouts down here.']
   - cond: {switch: 150}
     graphic: {sprite: WENNA, dir: down}
     trigger: action
     move: fixed
-    commands: ['Moon Baker: (blinking through tears) ...My oven. Did I leave the Market stalls open? How many days has it been?']
+    commands: ['Moon Baker: ...My oven. Did I leave the Market stalls open? How many days has it been?']
 - type: event
   name: Thrall 2 (Sump Dockhand)
   at: [13, 30]
@@ -382,12 +382,12 @@ events:
   - graphic: {sprite: BRYN, dir: up}
     trigger: action
     move: fixed
-    commands: ['Sump Dockhand: (smiling softly) One more can for the sweet-vines, then we rest forever...']
+    commands: ['Sump Dockhand: One more can for the sweet-vines, then we rest forever...']
   - cond: {switch: 150}
     graphic: {sprite: BRYN, dir: down}
     trigger: action
     move: fixed
-    commands: ['Sump Dockhand: (dropping his watering-can) Gods... my hands are blistered raw. What WAS that dream?']
+    commands: ['Sump Dockhand: Gods... my hands are blistered raw. What WAS that dream?']
 - type: event
   name: Thrall 3 (Market Porter)
   at: [16, 26]
@@ -395,12 +395,12 @@ events:
   - graphic: {sprite: COLL, dir: down}
     trigger: action
     move: fixed
-    commands: ['Market Porter: (not looking up) Mochi, mochi... sweet as summer...']
+    commands: ['Market Porter: Mochi, mochi... sweet as summer...']
   - cond: {switch: 150}
     graphic: {sprite: COLL, dir: down}
     trigger: action
     move: fixed
-    commands: ['Market Porter: (sitting on the rock, shivering) The pink light went out. Thank the light — I want to go home.']
+    commands: ['Market Porter: The pink light went out. Thank the light — I want to go home.']
 - type: event
   name: Thrall 4 (Tallow Chandler)
   at: [19, 28]
@@ -408,12 +408,12 @@ events:
   - graphic: {sprite: HOLLIS, dir: left}
     trigger: action
     move: fixed
-    commands: ['Tallow Chandler: (smiling) Stay a while, topsider. Just one bite and you won''t remember being tired.']
+    commands: ['Tallow Chandler: Stay a while, topsider. Just one bite and you won''t remember being tired.']
   - cond: {switch: 150}
     graphic: {sprite: HOLLIS, dir: down}
     trigger: action
     move: fixed
-    commands: ['Tallow Chandler: (rubbing her eyes) Wait — that''s Mother Gutter over there. Why does she look so old?!']
+    commands: ['Tallow Chandler: Wait — that''s Mother Gutter over there. Why does she look so old?!']
 - type: event
   name: Thrall 5 (Sewer Runner)
   at: [22, 26]
@@ -421,12 +421,12 @@ events:
   - graphic: {sprite: KIT, dir: down}
     trigger: action
     move: fixed
-    commands: ['Sewer Runner: (humming gently) Tend the vines, keep it company...']
+    commands: ['Sewer Runner: Tend the vines, keep it company...']
   - cond: {switch: 150}
     graphic: {sprite: KIT, dir: down}
     trigger: action
     move: fixed
-    commands: ['Sewer Runner: (sobbing quietly) I thought I was only down here ten minutes...']
+    commands: ['Sewer Runner: I thought I was only down here ten minutes...']
 - type: event
   name: Thrall 6 (Stall Clerk)
   at: [13, 33]
@@ -434,12 +434,12 @@ events:
   - graphic: {sprite: MARTIN, dir: right}
     trigger: action
     move: fixed
-    commands: ['Stall Clerk: (smiling without blinking) Even the Barons are gentle down here.']
+    commands: ['Stall Clerk: Even the Barons are gentle down here.']
   - cond: {switch: 150}
     graphic: {sprite: MARTIN, dir: down}
     trigger: action
     move: fixed
-    commands: ['Stall Clerk: (steadying himself) Let''s get everyone up the Blindwater stairs before the cold sets in.']
+    commands: ['Stall Clerk: Let''s get everyone up the Blindwater stairs before the cold sets in.']
 - type: event
   name: Thrall 7 (Silk Mender)
   at: [31, 24]
@@ -447,12 +447,12 @@ events:
   - graphic: {sprite: MAUD, dir: down}
     trigger: action
     move: fixed
-    commands: ['Silk Mender: (watering a glowing vine) It promised nobody in Nadir would ever be lonely again.']
+    commands: ['Silk Mender: It promised nobody in Nadir would ever be lonely again.']
   - cond: {switch: 150}
     graphic: {sprite: MAUD, dir: down}
     trigger: action
     move: fixed
-    commands: ['Silk Mender: (weeping softly) It felt so kind until the shell cracked. Now I just feel empty.']
+    commands: ['Silk Mender: It felt so kind until the shell cracked. Now I just feel empty.']
 - type: event
   name: Thrall 8 (Lantern Girl)
   at: [35, 26]
@@ -460,12 +460,12 @@ events:
   - graphic: {sprite: NELL, dir: left}
     trigger: action
     move: fixed
-    commands: ['Lantern Girl: (smiling) Don''t blow out the pink crystals, please. They keep the dark away.']
+    commands: ['Lantern Girl: Don''t blow out the pink crystals, please. They keep the dark away.']
   - cond: {switch: 150}
     graphic: {sprite: NELL, dir: down}
     trigger: action
     move: fixed
-    commands: ['Lantern Girl: (clutching her lantern) Where''s my sister? Is Underveil still free?']
+    commands: ['Lantern Girl: Where''s my sister? Is Underveil still free?']
 - type: event
   name: Thrall 9 (Spice Vendor)
   at: [31, 28]
@@ -473,12 +473,12 @@ events:
   - graphic: {sprite: ZAINAB, dir: right}
     trigger: action
     move: fixed
-    commands: ['Spice Vendor: (smiling peacefully) Sweetrot? No, dear, this is the sweetest thing in Velmora.']
+    commands: ['Spice Vendor: Sweetrot? No, dear, this is the sweetest thing in Velmora.']
   - cond: {switch: 150}
     graphic: {sprite: ZAINAB, dir: down}
     trigger: action
     move: fixed
-    commands: ['Spice Vendor: (shuddering) That smell... I never want to smell peaches again as long as I live.']
+    commands: ['Spice Vendor: That smell... I never want to smell peaches again as long as I live.']
 - type: event
   name: Thrall 10 (Moon Broker)
   at: [35, 22]
@@ -486,12 +486,12 @@ events:
   - graphic: {sprite: trainer_MOON_BROKER, dir: down}
     trigger: action
     move: fixed
-    commands: ['Moon Broker: (smiling blankly) Every ledger balances down in the pink crystal.']
+    commands: ['Moon Broker: Every ledger balances down in the pink crystal.']
   - cond: {switch: 150}
     graphic: {sprite: trainer_MOON_BROKER, dir: down}
     trigger: action
     move: fixed
-    commands: ['Moon Broker: (kneeling) Three weeks missing from my stall... how did it pull us all down here?']
+    commands: ['Moon Broker: Three weeks missing from my stall... how did it pull us all down here?']
 - type: event
   name: Thrall 11 (Lamp Runner)
   at: [31, 20]
@@ -499,12 +499,12 @@ events:
   - graphic: {sprite: trainer_LAMP_RUNNER, dir: right}
     trigger: action
     move: fixed
-    commands: ['Lamp Runner: (tending a bud) Hush... the little shell below is listening.']
+    commands: ['Lamp Runner: Hush... the little shell below is listening.']
   - cond: {switch: 150}
     graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
     trigger: action
     move: fixed
-    commands: ['Lamp Runner: (wiping his face) You broke the chains! Bless you, topsider!']
+    commands: ['Lamp Runner: You broke the chains! Bless you, topsider!']
 - type: event
   name: Thrall 12 (Gloom Weaver)
   at: [28, 9]
@@ -512,12 +512,12 @@ events:
   - graphic: {sprite: trainer_WEAVER, dir: left}
     trigger: action
     move: fixed
-    commands: ['Gloom Weaver: (smiling by the mural) Don''t read the scratches on the wall. The old story is nicer.']
+    commands: ['Gloom Weaver: Don''t read the scratches on the wall. The old story is nicer.']
   - cond: {switch: 150}
     graphic: {sprite: trainer_WEAVER, dir: down}
     trigger: action
     move: fixed
-    commands: ['Gloom Weaver: (staring at the mural) The Loyal Three were its thralls all along...']
+    commands: ['Gloom Weaver: The Loyal Three were its thralls all along...']
 - type: item
   name: Item BLACKSLUDGE
   at: [37, 27]

@@ -305,7 +305,7 @@ events:
   name: Scaldwater Town Sign
   at: [28, 35]
   post: false
-  text: SCALDWATER — Hot Springs of the Sulfur Reach. ↑ Truce Baths & Pokémon Center (651) · → The Pyre Road & Cindervault (652) · ↙ Lake Sallow (641).
+  text: SCALDWATER — Hot Springs of the Sulfur Reach. ↑ Truce Baths & Pokémon Center · → The Pyre Road & Cindervault · ↙ Lake Sallow.
 - type: sign
   name: Ferry Suspended Sign
   at: [19, 52]

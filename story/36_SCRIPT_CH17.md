@@ -46,6 +46,32 @@
 [portrait: ROOK, happy] Look at you, sounding like Professor Larch already. Deal. One message every night — zero sponsors, zero filter.
 [He gives your shoulder one tight squeeze, knuckles white on the iron gate, and rides the creaking cage back up into Zenith's glare. Your Starter nudges your palm once before stepping back beside your boots.]
 ```
+## Map 821 — The Drownings: **Finishing the Round** *(NEW 2026-12-11 — story weak-spot fix #1, design/STORY_WEAK_SPOTS.md)* *(STRICT NO-JOKES ZONE)*
+```
+[if TEO_SAVED]
+  [Map 821 — The Drownings. Stranded fishing boats list in the drained mud. On an upturned hull sits TEO, a faint frost of glass still on his fingertips, an Ebbmouth bandage tin open beside him — the same dented make as Wenlow's. A Wingull with a torn wing waits on his knee.]
+  [name: Teo] Don't. I know. Marisol called before the lift crews did.
+  [He winds gauze round the Wingull's wing, slow and much too careful, the way somebody showed him once.]
+  [name: Teo] He pulled the beam off my leg at Ironreach. Him and you. He was shaking so hard he dropped his tin twice.
+  [name: Teo] Then he went home to the Quiet Ward and stood in a doorway for a girl he'd never met.
+  [The Wingull tests its wing. Teo doesn't let go of it yet.]
+  > "He'd want you to finish the round."
+    \pf[PLAYER, sad] He'd want you to finish the round.
+    [name: Teo] [a short, wet laugh] He'd want me to stop tying it so tight. ...Yeah. I'm doing every boat on this bank. Every one he'd have stopped at.
+  > "Come down to Underveil with me."
+    \pf[PLAYER, neutral] Come down to Underveil with me.
+    [name: Teo] Not yet. Somebody has to do the boring part. That was always his job. It's mine now.
+  [He lifts the Wingull into the smoke-grey air. It flaps twice, unsteady, and holds.]
+  [name: Teo] Tell Dr. Mott the Ebbmouth docks still need a medic. Tell him I'm learning.
+[else]
+  [Map 821 — The Drownings. MARISOL stands knee-deep in the drained mud beside a stranded Ebb Guild skiff, sleeves rolled, the Union whistle silent round her neck.]
+  [name: Marisol] Wenlow came down to Ebbmouth every rest-day. Sat with Teo's glass on the quay and talked to it like it could hear.
+  [name: Marisol] Told it about the clinic. The noodles. You.
+  [She watches the smoke climb out of Nadir and doesn't wipe her face.]
+  [name: Marisol] Nobody's going to talk to my brother on rest-days now. So I will.
+  [name: Marisol] Go on. Underveil's waiting, and I've got boats to right.
+```
+
 - **The Brink (`832`, `:STORMFRONT`):** Cliff lip overlooking drained mud-flats where the Sump once stood, exposing drowned Aurelian spires below Underveil; **Glassfall Sliver #1**; 2 trainers (`Lv 81`: Bird Keeper Wren, Ace Trainer Ottoline).
 - **The Hanging Stair (`820`, `:SCRAPYARD`):** Chain-ladders bolted down the cliff as Nadir refugees climb upward past you; **Glassfall Sliver #2** atop scrap-tower; 3 trainers (`Lv 81–82`: Lift-Hand Cobb, Punk Ruin, Hollow Medic Iver).
 - **The Drownings (`821`, `:WATER_SURFACE`) & Under the Drownings (`822`, Dive):** Stranded fishing boats, drying kelp, Coastwatch cliff door to `838` Accord Archive; **Glassfall Sliver #4** on seabed; 5 trainers (`Lv 82–83`).
@@ -251,6 +277,25 @@ V138 = 7.
 - **Air Halls (`825`, `:CAVE`):** Dry vaulted chambers sealed by ancient air-locks; the unlocked **Calloway Door** scratched freshly with a crescent moon; static **Klefki "Doorkeeper"** (`Lv 78`, Prankster).
 
 ---
+
+## Map 825 — Aurelia, the Air Halls: **The Blossom** *(NEW 2026-12-11 — story weak-spot fix #2, design/STORY_WEAK_SPOTS.md)*
+```
+[Map 825 — a drowned colonnade, air pockets glittering against the ceiling. JUNO waits by a pillar, a Bride Tree blossom pinned at her collar. Footsteps on the wet marble behind you: KESTREL, the Resonance Gauntlet dark on his left arm.]
+[portrait: KESTREL, neutral] Voss wants \PN kept out of the Sun Court. I'm telling you so you can ignore it.
+[portrait: JUNO, neutral] You came all the way down here to tell us something we'd ignore.
+[portrait: KESTREL, sad] ...Yeah.
+[Juno unpins the blossom and holds it out. Kestrel doesn't take it.]
+[name: Juno] It's from the Bride Tree. It never wilts. Aunt Elin always said that was the saddest thing about it.
+[name: Juno] Keep it till you're ready to let something go. Then give it back.
+[Kestrel takes it. He turns it once in the Gauntlet's brass fingers, careful of the petals, then walks back up into the dark without another word.]
+[portrait: JUNO, sad] He held it like it might break.
+> "He'll give it back."
+  \pf[PLAYER, happy] He'll give it back.
+  [portrait: JUNO, happy] [quietly] I know. I just don't know what it'll cost him.
+> "Are you all right?"
+  \pf[PLAYER, neutral] Are you all right?
+  [portrait: JUNO, neutral] No. Ask me again after the Sun Court.
+```
 
 ## Map 826 — **THE SUN COURT OF DROWNED AURELIA** *(ACT IV CLIMAX — STRICT NO-JOKES ZONE! `V138 == 7 → 10`)*
 ```

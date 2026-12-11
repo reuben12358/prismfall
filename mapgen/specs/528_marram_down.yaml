@@ -126,7 +126,7 @@ events:
   - graphic: {sprite: NPC 25, dir: down}
     trigger: action
     move: random
-    commands: ['Ogre: (muffled) Can I take the mask off? It''s very hot in the Ogre.', 'Ogre: (muffled) Why does he look so sad, though? He''s the villain.']
+    commands: ['Ogre: Can I take the mask off? It''s very hot in the Ogre.', 'Ogre: Why does he look so sad, though? He''s the villain.']
 - type: event
   name: Director with script
   at: [75, 44]

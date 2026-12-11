@@ -54,8 +54,8 @@ events:
     trigger: action
     move: fixed
     step_anime: true
-    commands: ['Klink Foreman: Krr-clack! "The line moves when you move. Mr. Strade likes it that way."', 'Klink Foreman: Ahead lie the Gear-Bridge Assembly (411)
-        and the Crane & Press Bay (412). Pull the brass steam-valves in sequence, synchronize the four-beat tolerance clock, and feed iron crates to the steam presses!']
+    commands: ['Klink Foreman: Krr-clack! "The line moves when you move. Mr. Strade likes it that way."', 'Klink Foreman: Ahead lie the Gear-Bridge Assembly and the
+        Crane & Press Bay. Pull the brass steam-valves in sequence, synchronize the four-beat tolerance clock, and feed iron crates to the steam presses!']
 - type: event
   name: Foundry Rest Bench 4
   at: [4, 15]

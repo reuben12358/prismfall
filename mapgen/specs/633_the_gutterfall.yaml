@@ -764,12 +764,12 @@ events:
   name: Gutterfall North Rim Sign
   at: [41, 4]
   post: false
-  text: THE GUTTERFALL — Crownland Escarpment Drop into NADIR. ↑ Wormwood Lea (634) · ↓ Ladder-Town & Mirefen Lift (220).
+  text: THE GUTTERFALL — Crownland Escarpment Drop into NADIR. ↑ Wormwood Lea · ↓ Ladder-Town & Mirefen Lift.
 - type: sign
   name: Gutterfall Lift Notice
   at: [36, 87]
   post: false
-  text: GUTTERFALL LIFT CAGE → MIREFEN (220). "Down's a copper. Up's a silver. Stand clear of the counterweight!"
+  text: GUTTERFALL LIFT CAGE → MIREFEN. "Down's a copper. Up's a silver. Stand clear of the counterweight!"
 - type: item
   name: Item 633 PoisonBarb
   at: [59, 10]

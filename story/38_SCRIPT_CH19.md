@@ -90,6 +90,17 @@ V140 = 2.
 
 ---
 
+## Map 462 — Wyrmrest Citadel, the Rider Stairs: **Ilsa's Letter** *(NEW 2026-12-11 — story weak-spot fix #4, design/STORY_WEAK_SPOTS.md)*
+```
+[SIGRUN takes the grey-sealed letter from you, sees the wax, and goes very still.]
+[portrait: SIGRUN, neutral] Lucent wax. She sent it with you because she knew I'd burn anything else.
+[She breaks the seal anyway. Reads it once, fast. Reads it again slowly.]
+[portrait: SIGRUN, sad] She writes the way she talks. Too fast, and only the true parts.
+[She folds it twice and slides it inside her breastplate, over her heart.]
+[name: Sigrun] Tell her — no. I'll tell her myself. After the oath.
+```
+- **At the Oath** (`864/865`): `[Behind the gathered riders, a figure in white earmuffs has come up the Rift path: ILSA. She doesn't come closer. She stays for the whole oath, and when Sigrun rises, Ilsa is the first to look away — and the only one Sigrun looks for.]`
+
 ## Maps 864/865 — Wyrmscar Rift: **Sigrun's Confession & The Oath** (`V140 == 2 → 3`, `S153` — Key Event 1)
 A canyon of red glass and ancient dragon-ribs (`864 :CAVE → 865 :DRAGONS_DEN`). 2 Dragon Tamers (`Lv 88`: Riders Hjal & Ama). **Glassfall Sliver #4** glints inside an old dragon hoard.
 ```
@@ -237,6 +248,14 @@ V140 = 6.
 ```
 
 ---
+
+## Wyrmrest Gate: **A Message from Verdance** *(NEW 2026-12-11 — story weak-spot fix #2, design/STORY_WEAK_SPOTS.md)*
+```
+[The Center Circular on your belt chirps once. JUNO.]
+[portrait: JUNO, sad] Kestrel stood at the Verdance gate last night. An hour, maybe more. He didn't come in.
+[name: Juno] He had the blossom in his hand the whole time. Still white.
+[name: Juno] Come home in one piece, \PN. Both of you.
+```
 
 ## Maps 920, 924 & 925 — **The Vanguard Lines & Partner Tag Battle** (`V140 == 6 → 7`)
 *(100% Pokémon-native vanguard clashes — `Lv 90–92`, Player Cap `95`!)*

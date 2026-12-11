@@ -32,431 +32,262 @@ tileset: 52
 events:
 - type: warp
   name: Gate to Rime Keep 1
-  at:
-  - 37
-  - 11
-  to:
-    map: 922
-    x: 34
-    y: 51
-    dir: up
+  at: [37, 11]
+  to: {map: 922, x: 34, y: 51, dir: up}
   se: Door enter
 - type: warp
   name: Gate to Rime Keep 2
-  at:
-  - 38
-  - 11
-  to:
-    map: 922
-    x: 34
-    y: 51
-    dir: up
+  at: [38, 11]
+  to: {map: 922, x: 34, y: 51, dir: up}
   se: Door enter
 - type: warp
   name: Gate to Rime Keep 3
-  at:
-  - 39
-  - 11
-  to:
-    map: 922
-    x: 34
-    y: 51
-    dir: up
+  at: [39, 11]
+  to: {map: 922, x: 34, y: 51, dir: up}
   se: Door enter
 - type: warp
   name: Gate to Rime Keep 4
-  at:
-  - 40
-  - 11
-  to:
-    map: 922
-    x: 34
-    y: 51
-    dir: up
+  at: [40, 11]
+  to: {map: 922, x: 34, y: 51, dir: up}
   se: Door enter
 - type: warp
   name: Gate to Rime Keep 5
-  at:
-  - 41
-  - 11
-  to:
-    map: 922
-    x: 34
-    y: 51
-    dir: up
+  at: [41, 11]
+  to: {map: 922, x: 34, y: 51, dir: up}
   se: Door enter
 - type: warp
   name: Gate to Rime Keep 6
-  at:
-  - 42
-  - 11
-  to:
-    map: 922
-    x: 34
-    y: 51
-    dir: up
+  at: [42, 11]
+  to: {map: 922, x: 34, y: 51, dir: up}
   se: Door enter
 - type: warp
   name: East Road to Rimed Sands 1
-  at:
-  - 79
-  - 33
-  to:
-    map: 920
-    x: 2
-    y: 15
-    dir: right
+  at: [79, 33]
+  to: {map: 920, x: 2, y: 15, dir: right}
   se: Door exit
 - type: warp
   name: East Road to Rimed Sands 2
-  at:
-  - 79
-  - 34
-  to:
-    map: 920
-    x: 2
-    y: 15
-    dir: right
+  at: [79, 34]
+  to: {map: 920, x: 2, y: 15, dir: right}
   se: Door exit
 - type: warp
   name: East Road to Rimed Sands 3
-  at:
-  - 79
-  - 35
-  to:
-    map: 920
-    x: 2
-    y: 15
-    dir: right
+  at: [79, 35]
+  to: {map: 920, x: 2, y: 15, dir: right}
   se: Door exit
 - type: warp
   name: East Road to Rimed Sands 4
-  at:
-  - 79
-  - 36
-  to:
-    map: 920
-    x: 2
-    y: 15
-    dir: right
+  at: [79, 36]
+  to: {map: 920, x: 2, y: 15, dir: right}
   se: Door exit
 - type: warp
   name: East Road to Rimed Sands 5
-  at:
-  - 79
-  - 37
-  to:
-    map: 920
-    x: 2
-    y: 15
-    dir: right
+  at: [79, 37]
+  to: {map: 920, x: 2, y: 15, dir: right}
   se: Door exit
 - type: event
   name: West Road to Mast Glacier 1
-  at:
-  - 0
-  - 33
+  at: [0, 33]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map721.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 65\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+          \ = 65\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last
-        night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Road to Mast Glacier 2
-  at:
-  - 0
-  - 34
+  at: [0, 34]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map721.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 65\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+          \ = 65\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last
-        night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Road to Mast Glacier 3
-  at:
-  - 0
-  - 35
+  at: [0, 35]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map721.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 65\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+          \ = 65\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last
-        night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Road to Mast Glacier 4
-  at:
-  - 0
-  - 36
+  at: [0, 36]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map721.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 65\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+          \ = 65\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last
-        night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Road to Mast Glacier 5
-  at:
-  - 0
-  - 37
+  at: [0, 37]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map721.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 65\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+          \ = 65\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last
-        night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Bersi Gullsong (IS_SAGA_OF_THE_ICE)
-  at:
-  - 34
-  - 31
+  at: [34, 31]
   pages:
-  - graphic:
-      sprite: NPC 28
-      dir: down
+  - graphic: {sprite: NPC 28, dir: down}
     trigger: action
     commands:
-    - script: "badges = ($player ? $player.badge_count : 0)\nif badges >= 13\n  pbMessage(_INTL(\"\
-        Bersi Gullsong: You've walked the bone sands and stood on the glass — good.\
-        \ I've spent forty years singing half-truths for ale.\"))\n  pbMessage(_INTL(\"\
-        Bersi Gullsong: This time I'm singing Skaldfast straight: the frost-trenches,\
-        \ the flood, the glass, and the bone-carters. No boasts. Just what happened.\"\
-        ))\n  pbMessage(_INTL(\"Bersi Gullsong: Saga here hums the low verse whenever\
-        \ the glacier shifts. Stand with me by the hearth when the war's settled and\
-        \ witness the Saga of the Glass Dunes.\"))\nelse\n  pbMessage(_INTL(\"Bersi\
-        \ Gullsong: I'm Bersi, skald of Skaldfast. Bring me thirteen Warden Badges\
-        \ and boots dusted with Ossarian sand, and I'll sing you a war-saga with no\
-        \ lies in it.\"))\nend"
+    - {script: "badges = ($player ? $player.badge_count : 0)\nif badges >= 13\n  pbMessage(_INTL(\"Bersi Gullsong: You've walked the bone sands and stood on the glass\
+        \ — good. I've spent forty years singing half-truths for ale.\"))\n  pbMessage(_INTL(\"Bersi Gullsong: This time I'm singing Skaldfast straight: the frost-trenches,\
+        \ the flood, the glass, and the bone-carters. No boasts. Just what happened.\"))\n  pbMessage(_INTL(\"Bersi Gullsong: Saga here hums the low verse whenever\
+        \ the glacier shifts. Stand with me by the hearth when the war's settled and witness the Saga of the Glass Dunes.\"))\nelse\n  pbMessage(_INTL(\"Bersi Gullsong:\
+        \ I'm Bersi, skald of Skaldfast. Bring me thirteen Warden Badges and boots dusted with Ossarian sand, and I'll sing you a war-saga with no lies in it.\"))\n\
+        end"}
 - type: event
   name: Saga the Lapras
-  at:
-  - 36
-  - 31
+  at: [36, 31]
   pages:
-  - graphic:
-      sprite: Followers/LAPRAS
-      dir: left
+  - graphic: {sprite: Followers/LAPRAS, dir: left}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/LAPRAS
-    - Lapras ("Saga") lets out a low, resonant chorus that vibrates across the frozen
-      stones like a harp string!
+    - {se: Cries/LAPRAS}
+    - Lapras ("Saga") lets out a low, resonant chorus that vibrates across the frozen stones like a harp string!
 - type: event
   name: Trencher Bersi Spar
-  at:
-  - 48
-  - 34
+  at: [48, 34]
   pages:
-  - graphic:
-      sprite: trainer_ISENMAR_SOLDIER_M
-      dir: left
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: left}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Hird-Trencher: East wall's holding, but the recruits\
-        \ are stiff from the cold! Care to sharpen your team on a real Skaldfast winter\
-        \ drill?\"))\nif pbConfirmMessage(_INTL(\"Accept the sparring battle?\"))\n\
-        \  if TrainerBattle.start(:ISENMAR_TRENCHER, \"Bersi\")\n    pbMessage(_INTL(\"\
-        Hird-Trencher: Now THAT melts the rime off a shield! The Thane's lucky you're\
-        \ walking these walls.\"))\n  end\nelse\n  pbMessage(_INTL(\"Hird-Trencher:\
-        \ Keep your cloak dry — dragonfire runs don't wait for anyone.\"))\nend"
+    - {script: "pbMessage(_INTL(\"Hird-Trencher: East wall's holding, but the recruits are stiff from the cold! Care to sharpen your team on a real Skaldfast winter\
+        \ drill?\"))\nif pbConfirmMessage(_INTL(\"Accept the sparring battle?\"))\n  if TrainerBattle.start(:ISENMAR_TRENCHER, \"Bersi\")\n    pbMessage(_INTL(\"\
+        Hird-Trencher: Now THAT melts the rime off a shield! The Thane's lucky you're walking these walls.\"))\n  end\nelse\n  pbMessage(_INTL(\"Hird-Trencher: Keep\
+        \ your cloak dry — dragonfire runs don't wait for anyone.\"))\nend"}
 - type: event
   name: Skaldfast Field Medic
-  at:
-  - 47
-  - 36
+  at: [47, 36]
   pages:
-  - graphic:
-      sprite: NPC 06
-      dir: down
+  - graphic: {sprite: NPC 06, dir: down}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Field Medic: Frostbite, cinder-burn, or just miles\
-        \ of glacier mud — let me warm your team up by the cauldron.\"))\nif pbConfirmMessage(_INTL(\"\
-        Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n\
-        \  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
-        Field Medic: All patched and rested! Rime Keep lies straight up the northern\
-        \ stairs.\"))\nend"
+    - {script: "pbMessage(_INTL(\"Field Medic: Frostbite, cinder-burn, or just miles of glacier mud — let me warm your team up by the cauldron.\"))\nif pbConfirmMessage(_INTL(\"\
+        Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
+        Field Medic: All patched and rested! Rime Keep lies straight up the northern stairs.\"))\nend"}
 - type: event
   name: Ebb-Guild Sled Captain
-  at:
-  - 15
-  - 35
+  at: [15, 35]
   pages:
-  - graphic:
-      sprite: NPC 15
-      dir: right
+  - graphic: {sprite: NPC 15, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Ebb-Guild Sled Captain: Marisol''s runners hauled grain and harpoon-shafts
-      over the Mast Glacier with lamps shuttered.'
-    - 'Sled Captain: If you see the bone-carters'' white banner on the Rimed Sands
-      east of here, let them pass. Nobody shoots at a burial cart.'
+    commands: ['Ebb-Guild Sled Captain: Marisol''s runners hauled grain and harpoon-shafts over the Mast Glacier with lamps shuttered.', 'Sled Captain: If you see
+        the bone-carters'' white banner on the Rimed Sands east of here, let them pass. Nobody shoots at a burial cart.']
 - type: event
   name: Wall Captain
-  at:
-  - 56
-  - 35
+  at: [56, 35]
   pages:
-  - graphic:
-      sprite: trainer_ISENMAR_SOLDIER_M
-      dir: right
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Wall Captain: Look east across the drawbridge — that''s the Rimed Sands where
-      our Glaceon froze Ashkaar''s dunes a yard deep.'
-    - 'Wall Captain: Three nights ago a Charizard wing grazed that southeast turret.
-      Still smells like pine pitch and charcoal.'
+    commands: ['Wall Captain: Look east across the drawbridge — that''s the Rimed Sands where our Glaceon froze Ashkaar''s dunes a yard deep.', 'Wall Captain: Three
+        nights ago a Charizard wing grazed that southeast turret. Still smells like pine pitch and charcoal.']
 - type: event
   name: Keep Gate Guard
-  at:
-  - 36
-  - 13
+  at: [36, 13]
   pages:
-  - graphic:
-      sprite: trainer_ISENMAR_SOLDIER_M
-      dir: down
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Keep Guard: Beyond these doors lies Rime Keep, built straight over the frozen
-      spring, and above it the Great Hall.'
-    - 'Keep Guard: Thane Eirik''s captains hold council inside — step lightly on the
-      bridge.'
+    commands: ['Keep Guard: Beyond these doors lies Rime Keep, built straight over the frozen spring, and above it the Great Hall.', 'Keep Guard: Thane Eirik''s captains
+        hold council inside — step lightly on the bridge.']
 - type: event
   name: Glacier Scout
-  at:
-  - 22
-  - 16
+  at: [22, 16]
   pages:
-  - graphic:
-      sprite: NPC 11
-      dir: down
+  - graphic: {sprite: NPC 11, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Glacier Scout: Skaldfast is the oldest fastness in Isenmar. The first thanes
-      mortared these granite blocks with glacier melt.'
+    commands: ['Glacier Scout: Skaldfast is the oldest fastness in Isenmar. The first thanes mortared these granite blocks with glacier melt.']
 - type: event
   name: Garrison Mamoswine
-  at:
-  - 19
-  - 32
+  at: [19, 32]
   pages:
-  - graphic:
-      sprite: Followers/MAMOSWINE
-      dir: right
+  - graphic: {sprite: Followers/MAMOSWINE, dir: right}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/MAMOSWINE
-    - Mamoswine stomps its frosty tusks firmly against the sled-yard snow, ready to
-      haul supply runners across the ice!
+    - {se: Cries/MAMOSWINE}
+    - Mamoswine stomps its frosty tusks firmly against the sled-yard snow, ready to haul supply runners across the ice!
 - type: event
   name: Rampart Glaceon
-  at:
-  - 54
-  - 33
+  at: [54, 33]
   pages:
-  - graphic:
-      sprite: Followers/GLACEON
-      dir: right
+  - graphic: {sprite: Followers/GLACEON, dir: right}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/GLACEON
-    - Glaceon shivers with crystalline frost, glazing the eastern rampart stones against
-      dragonfire!
+    - {se: Cries/GLACEON}
+    - Glaceon shivers with crystalline frost, glazing the eastern rampart stones against dragonfire!
 - type: sign
   name: Skaldfast Courtyard Sign
-  at:
-  - 43
-  - 32
+  at: [43, 32]
   post: false
-  text: SKALDFAST — OUTER WALLS (Isenmar Border Fortress). ↑ Rime Keep & Great Hall
-    (922) · ← Mast Glacier · → The Rimed Sands (920).
+  text: SKALDFAST — OUTER WALLS (Isenmar Border Fortress). ↑ Rime Keep & Great Hall · ← Mast Glacier · → The Rimed Sands.
 - type: sign
   name: Breached Siege Gate Plaque
-  at:
-  - 69
-  - 38
+  at: [69, 38]
   post: false
-  text: 'EASTERN BREACH — CAUTION: Active front toward The Rimed Sands (920). Watch
-    for Ashkaar sorties and frozen trench-lines.'
+  text: 'EASTERN BREACH — CAUTION: Active front toward The Rimed Sands. Watch for Ashkaar sorties and frozen trench-lines.'
 - type: item
   name: Item 921 NeverMeltIce
-  at:
-  - 56
-  - 24
+  at: [56, 24]
   item: NEVERMELTICE
 - type: item
   name: Item 921 IcyRock
-  at:
-  - 20
-  - 43
+  at: [20, 43]
   item: ICYROCK
 - type: item
   name: Item 921 FullRestore
-  at:
-  - 58
-  - 15
+  at: [58, 15]
   item: FULLRESTORE
 - type: item
   name: Hidden 921 MaxRevive
-  at:
-  - 75
-  - 40
+  at: [75, 40]
   item: MAXREVIVE
   hidden: true
 - type: event
   name: 'Quest: The Saga of the Glass Dunes'
-  at:
-  - 40
-  - 30
+  at: [40, 30]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_IS_SAGA_OF_THE_ICE)
+    - {script: 'pf_trial_talk(:TRIAL_IS_SAGA_OF_THE_ICE)'}
 raw: data/raw/921.npy

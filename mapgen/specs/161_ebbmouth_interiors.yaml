@@ -1693,8 +1693,9 @@ events:
     - {wait: 24}
     - '\pf[LARCH,sad,,Professor Larch]Larch: Every one. Every single stutter is a draw peak.'
     - 'Larch: On the hour, every hour they need the load.'
-    - 'Larch: And last night. Midnight to five to one. That''s the night export: Meridian runs the Lattice flat out while the Guild''s asleep, fills the Prism Cells,
-      and ships them south to the Concert of Regions on the night boats.'
+    - 'Larch: And last night. Midnight to five to one.'
+    - 'Larch: That''s the night export: Meridian runs the Lattice flat out while the Guild''s asleep, fills the Prism Cells, and ships them south to the Concert of
+      Regions on the night boats.'
     - 'Larch: The quarantine has an exemption for that. It always did.'
     - 'Larch: The Hollow blew the intake at eight minutes to one.'
     - 'Larch: The river came back at eight minutes to one.'

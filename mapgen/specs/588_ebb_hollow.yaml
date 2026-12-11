@@ -29,8 +29,8 @@ events:
   pages:
   - trigger: autorun
     commands:
-    - 'FIELD NOTES: "EBB HOLLOW — BLEED. The Splash Plate''s reach has lifted a river off its bed. Water hangs; fish swim in air; the field leans on water.
-      (Larch, in the margin: ''If you''re reading this inside it, I''m not speaking to you.'')"'
+    - 'FIELD NOTES: "EBB HOLLOW — BLEED. The Splash Plate''s reach has lifted a river off its bed. Water hangs; fish swim in air; the field leans on water.'
+    - 'FIELD NOTES: "'
     - selfswitch: [A, true]
   - cond: {self: A}
     commands: []

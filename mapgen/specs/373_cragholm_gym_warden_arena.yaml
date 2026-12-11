@@ -45,7 +45,7 @@ events:
   name: Return Lift Sign
   at: [21, 15]
   post: false
-  text: FAST-RETURN CRYSTAL LIFT — Step onto the prism pad to return directly to Cragholm Gym Entrance (370).
+  text: FAST-RETURN CRYSTAL LIFT — Step onto the prism pad to return directly to Cragholm Gym Entrance.
 - type: event
   name: Warden Bastian Ore
   at: [13, 7]

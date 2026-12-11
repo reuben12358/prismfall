@@ -127,7 +127,7 @@ events:
   name: Brink Gate Sign
   at: [41, 70]
   post: false
-  text: SOUTH GATE — THE BRINK (832) & THE HANGING STAIR TO NADIR. Watch the plateau rail in high wind.
+  text: SOUTH GATE — THE BRINK & THE HANGING STAIR TO NADIR. Watch the plateau rail in high wind.
 - type: event
   name: Exit to 811 Smokestack Parade 10
   at: [10, 0]
@@ -736,11 +736,11 @@ events:
         who: Rally worker
         route: [left, left, turn_up]
         wait: false
-    - 'Voss (screen): Order. Light. Unity.'
-    - 'Voss (screen): For three hundred years the Bleed has eaten our children.'
-    - 'Voss (screen): Strade Works is building the machine that ends it.'
-    - 'Voss (screen): Every rivet you set this shift is a child who never turns to glass.'
-    - 'Voss (screen): Order. Light. Unity.'
+    - 'Voss: Order. Light. Unity.'
+    - 'Voss: For three hundred years the Bleed has eaten our children.'
+    - 'Voss: Strade Works is building the machine that ends it.'
+    - 'Voss: Every rivet you set this shift is a child who never turns to glass.'
+    - 'Voss: Order. Light. Unity.'
     - {script: 'pfm_c16_together(["Rally crowd 1", "Rally crowd 2", "Rally crowd 3", "Rally crowd 4", "Rally crowd 5", "Rally crowd 6", "Rally crowd 7", "Rally worker"])'}
     - 'The crowd: Order. Light. Unity.'
     - {wait: 20}
@@ -802,8 +802,7 @@ events:
   - commands:
     - {script: 'pfm_face("Citadel gateman", :player)'}
     - 'Gateman: Gate''s shut for the Director''s address. Nobody clocks in over the Director. Plaza''s south.'
-    - &id001
-      move:
+    - move: &id001
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
         wait: true
@@ -814,7 +813,7 @@ events:
     - {script: 'pfm_face("Citadel gateman", :player)'}
     - 'Gateman: Shift change. Mr. Strade walks the line himself at every change.'
     - 'Gateman: Go and have your soup. Canteen''s west.'
-    - *id001
+    - move: *id001
     trigger: touch
     move: fixed
     cond:
@@ -911,11 +910,11 @@ events:
     - {script: 'pfm_tone(-50, -46, -10, 20, 30)'}
     - {wait: 34}
     - {script: 'pfm_c16_screen(:sunburst)'}
-    - 'Voss (screen): Since the Fault drained the Sump, Nadir''s lower districts have fallen into lawlessness.'
-    - 'Voss (screen): Sweetrot gangs. Hollow terror cells.'
-    - 'Voss (screen): Tonight the Directorate restores order to the Underveil and the Mirefen.'
-    - 'Voss (screen): Topside, you have nothing to fear. Go home. Sleep.'
-    - 'Voss (screen): In the morning the air will be clear.'
+    - 'Voss: Since the Fault drained the Sump, Nadir''s lower districts have fallen into lawlessness.'
+    - 'Voss: Sweetrot gangs. Hollow terror cells.'
+    - 'Voss: Tonight the Directorate restores order to the Underveil and the Mirefen.'
+    - 'Voss: Topside, you have nothing to fear. Go home. Sleep.'
+    - 'Voss: In the morning the air will be clear.'
     - {script: 'pfm_c16_screen(:lift)'}
     - {script: 'pfm_cast({ "Rally worker" => ["NPC 20", $game_player.x + (1), $game_player.y + (0), 8] })'}
     - {wait: 50}

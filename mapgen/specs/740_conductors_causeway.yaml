@@ -180,9 +180,9 @@ events:
   name: Skybridge Arrival Sign
   at: [8, 64]
   post: false
-  text: 'CONDUCTORS'' CAUSEWAY (Zenith, :STORMFRONT).
+  text: 'CONDUCTORS'' CAUSEWAY (Zenith).
 
-    ← Skyreach Skybridge Ward (324) · ↑ The Wired Wood (741) · → Stormwatch Spire (744)'
+    ← Skyreach Skybridge Ward · ↑ The Wired Wood · → Stormwatch Spire'
 - type: sign
   name: Central Causeway Plaque
   at: [32, 40]
@@ -192,14 +192,14 @@ events:
   name: Stormwatch Pier Sign
   at: [64, 29]
   post: false
-  text: 'EAST SPUR → STORMWATCH SPIRE (744).
+  text: 'EAST SPUR → STORMWATCH SPIRE.
 
     Directorate meteorological station — authorised climbers and brave trainers only.'
 - type: sign
   name: Wired Wood Descent Sign
   at: [32, 4]
   post: false
-  text: 'NORTH DESCENT → THE WIRED WOOD (741) & VERDIGRIS (750).
+  text: 'NORTH DESCENT → THE WIRED WOOD & VERDIGRIS.
 
     Where Zenith''s copper lines meet Elowen''s canopy.'
 - type: item

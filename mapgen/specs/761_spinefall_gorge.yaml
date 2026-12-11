@@ -201,21 +201,21 @@ events:
   name: Obsidian Barrows West Sign
   at: [6, 74]
   post: false
-  text: 'SPINEFALL GORGE (Ossaria, :DESERT).
+  text: 'SPINEFALL GORGE (Ossaria).
 
-    ← The Obsidian Barrows (760) · ↑ Suspension Bridges & Vertebrae Rim · ↗ Geode Hollow (764)'
+    ← The Obsidian Barrows · ↑ Suspension Bridges & Vertebrae Rim · ↗ Geode Hollow'
 - type: sign
   name: Geode Hollow Portal Sign
   at: [56, 45]
   post: false
-  text: 'GEODE HOLLOW 1F (764, :CRYSTAL_CAVERN).
+  text: 'GEODE HOLLOW 1F.
 
     ''Tune the quartz & tourmaline resonance prisms to descend to the Amethyst Core.'''
 - type: sign
   name: Vertebrae North Sign
   at: [32, 6]
   post: false
-  text: 'NORTH RIM → THE VERTEBRAE (773) & CRAGHOLM (360).
+  text: 'NORTH RIM → THE VERTEBRAE & CRAGHOLM.
 
     ''Every drum of the stair was once a bone.'''
 - type: item

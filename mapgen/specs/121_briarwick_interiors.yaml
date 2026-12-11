@@ -2006,7 +2006,7 @@ events:
       - 'Wenna: You''re sleeping here tonight. That wasn''t a question. I don''t do questions after sundown.'
       - '\pf[JUNO,happy]Juno: You can have my bed! I''ll take the hayloft. I always take the hayloft when we have guests.'
       - 'Juno: We''ve never had guests. I''m very excited about the hayloft.'
-      - '\pf[COLL,deadpan]Coll: (from the yard) Hayloft''s got a Skiddo in it.'
+      - '\pf[COLL,deadpan]Coll: Hayloft''s got a Skiddo in it.'
       - 'Juno: I''m excited about the Skiddo.'
       - '\pf[WENNA,happy]Wenna: Supper''s whenever you come in. Coll made the bed, so it''s made badly. But it''s made.'
       - 'OBJECTIVE: Sleep at the Hale Farmhouse. (Nobody takes the Strand Road west after dark.)'
@@ -2050,11 +2050,10 @@ events:
     - choices: [Rest, Not now]
       cancel: 2
       branches:
-      - &id001
-        - tone: [-255, -255, -255, 0, 16]
+      - - tone: &id001 [-255, -255, -255, 0, 16]
         - {wait: 20}
         - {heal: true}
-        - tone: [0, 0, 0, 0, 16]
+        - tone: &id002 [0, 0, 0, 0, 16]
       - []
   - cond: {switch: CH1_ORCHARD_DONE}
     commands:
@@ -2068,7 +2067,7 @@ events:
           - tone: [-255, -255, -255, 0, 20]
           - {wait: 24}
           - (Crickets. A Skiddo bleats, briefly.)
-          - '\pf[JUNO,happy]Juno: (from the hayloft across the yard) \PN? You awake? You can see all eighteen from up here tonight.'
+          - '\pf[JUNO,happy]Juno: \PN? You awake? You can see all eighteen from up here tonight.'
           - '\pf[JUNO,neutral]Juno: Usually it''s only the near ones. Fourteen. Fifteen if Dad''s not snoring. They''re brighter every year. Nobody says why.'
           - '\pf[JUNO,happy]Juno: ...Night! Parsnip says night too. That was Parsnip.'
           - {heal: true}
@@ -2124,9 +2123,11 @@ events:
       - choices: [Rest, Not now]
         cancel: 2
         branches:
-        - *id001
+        - - tone: *id001
+          - {wait: 20}
+          - {heal: true}
+          - tone: *id002
         - []
-
 ---
 id: 526
 name: Woodward's Hut
