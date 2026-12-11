@@ -7,7 +7,8 @@
 # with the battle scene loaded.
 #   RUN_TIMEOUT=3000 bash tools/harness/visual/intro/run_intro.sh \
 #     --capture $PWD/tools/harness/visual/battlecheck/010_BattleCheck.rb --plan battlecheck
-#   BC_ONLY=tag,boss limits it; BC_TURNS (default 10) is the turn limit of each battle. No frames are kept.
+#   BC_ONLY=tag,boss limits it; BC_TURNS (default 10) is the turn limit of each battle. No frames are kept, except
+#   for the battles named in BC_SHOTS (every BC_EVERY-th frame, default 300, in Captures/<name>; a frame is 2.3 MB).
 # The p_* battles are the PLAYER's own actions, which the AI never takes: a Poke Ball (wild, at a trainer's Pokemon,
 # where balls are disabled, at two wild Pokemon), running, an item from the bag, a switch, the player's Mega and the
 # player's Z-move (the "Unleash its Z-Power?" box). The battle scene's four menus are answered from a script
@@ -102,7 +103,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
       $player.badges = Array.new(18) { true }
       $bag.add(:MEGARING) if !$bag.has?(:MEGARING)
       t0 = System.uptime
+      shots = (ENV["BC_SHOTS"] || "").split(",").include?(name)
+      DemoRun.every = [(ENV["BC_EVERY"] || 300).to_i, 30].max if shots     # battle() records into Captures/<name>
       battle(name, party, :turns => (turns || (ENV["BC_TURNS"] || 10).to_i)) { yield }
+      DemoRun.every = 1_000_000 if shots
       (pbDeregisterPartner rescue nil)
       $game_temp.clear_battle_rules rescue nil
       $player.heal_party
@@ -245,8 +249,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
         setBattleRule("canLose"); setBattleRule("field", :MIRROR_ARENA)
         TrainerBattle.start(:PAINTER, "Odilon", 0)
       end
-      # Eclipse Finalis (reworked 2026-12-10): twelve rounds are two full turns of its clock, against Kestrel's
-      # six from the hidden gauntlet (built by his own module, fought as a plain trainer battle)
+      # Eclipse Finalis (the black sun, 2026-12-10): twelve rounds against Kestrel's six from the hidden gauntlet
+      # (built by his own module, fought as a plain trainer battle)
       bc("eclipse", bc_team(95), 12) do
         k = Prismfall::KestrelMemoryGauntlet
         setBattleRule("canLose"); setBattleRule("field", :ECLIPSE_FINALIS)

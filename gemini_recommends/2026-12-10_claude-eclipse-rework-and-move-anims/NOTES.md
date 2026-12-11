@@ -15,119 +15,75 @@ eclipse", "start dropping random stats of Pokémon on the field unless they are 
 have a special animation to them", and on Kestrel: "I think its balanced just fine"): §1 has the fade and the
 single-move rules, the Phase 3 question is closed, and §6 is new (the Z-Power surge, and what it needs from you).
 
+**And replaced once more, later that night:** Reuben rejected the third field ("i think its the field itself") and
+gave a blueprint: a permanent black sun. §1 now describes that, and the presentation asks in it are new.
+
 ## 1. Eclipse Finalis
 
-`plugins/Prismfall Field Effects/148_Field_EclipseFinalis.rb` is rewritten (twice today; this is the third version).
-Backdrop, name, intro line, family, Nature Power and Camouflage are yours and unchanged. Rejuvenation's Deux Finalis
-is built around a status of its own (Petrify) with its lists of what inflicts it, what is immune, what feeds on it
-and what cures it. This field is built the same way around its own status, on the clock of the second version. No
-rule is copied from Deux Finalis.
+**Replaced again at night, from Reuben's own blueprint.** After the third version (the Eclipsed status, the clock,
+the fade) he wrote: "honestly, no i think its the field itself", and laid it out: permanent sunlight, permanent
+darkness (Desolation's Darkness field), Dark / Ghost / Fire up, light moves drop accuracy when they land, abilities,
+moves and items buffed and nerfed, and every non-Mega losing a stage of its strongest stat. That is what
+`plugins/Prismfall Field Effects/148_Field_EclipseFinalis.rb` is now. Everything below about the status, the clock,
+Totality, the Diamond Ring and Syzygy is gone. Backdrop, name, intro line, family, Nature Power and Camouflage are
+still yours. (Your backdrop already has a black sun in it; it could not fit better.)
 
 | | |
 |---|---|
-| **Eclipsed** (the field's status) | no second type (attack, defence, STAB, grounding); healing halved; no guard against slicing moves; ×1.3 from Dark moves, Ghost moves and slicing moves; and **the fade**: one random stat (Atk, Def, SpA, SpD, Spe) falls a stage at the end of every round |
-| Inflicted by | **shadow moves** on what they damage (Night Slash, Night Daze, Night Shade, Shadow Ball, Shadow Claw, Shadow Sneak, Shadow Punch, Shadow Force, Shadow Bone, Phantom Force, Spectral Thief, Ominous Wind) and **moon moves** (Moonblast, Moongeist Beam, Blood Moon); **Dark Aura, Shadow Tag, Bad Dreams** on the other side when their bearer enters; **contact with King's Shield**; and **Totality** on everything that can have it |
-| Immune | **Dark- and Ghost-types**; Keen Eye, Mind's Eye, Compound Eyes, Tinted Lens; Illuminate, which covers its allies too |
-| Blocked by | Safeguard (moves and abilities; not Totality); a Substitute takes the mark. The fade is stopped by whatever stops a stat drop (Clear Body, Mist, a Substitute), turned around by Contrary, held off by a corona |
-| Lifted by | leaving the field; the Diamond Ring's flare; using a **light move** (Flash, Tail Glow, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Power Gem, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash). Flash lights the user's allies too |
-| **The Clock** | five rounds, over and over: Penumbra (1-2), Totality (3-4), Diamond Ring (5). Every change is called the round before |
-| **Totality** | everything that can be Eclipsed is; light moves ×1.5; Phantom Force and Shadow Force strike in one turn; Night Shade ×1.5 |
-| **Diamond Ring** | the flare drives every Eclipse off and burns every stat change on the field away (faded stats come back); every damaging move that round is a critical hit |
-| Sun-fed moves | Totality: Solar Beam and Solar Blade ×0.5; Morning Sun, Synthesis, Moonlight heal a quarter. Ring's round: Solar Beam and Solar Blade fire at once for ×1.5, the heals restore two thirds, Growth +2, Weather Ball a doubled Fire move |
-| Single moves | **Black Hole Eclipse brings Totality at once**; Sucker Punch never fails against an Eclipsed target; Hex ×2 against one (in place of the ×1.3) |
-| **Syzygy** (always) | attacker, move and target share a type: that type is super effective against itself |
-| No sunlight | the sun ends with the field and cannot be called |
-| **Magical Seed** | +1 Def, +1 Sp. Def, and a corona: the holder does not fade, and its stat changes survive the flare while it stays in |
+| **The black sun** | harsh sunlight from the moment the field appears, for good (it never counts down); no other weather can form; Desolate Land's harsher sun gives way back to it. Fire x1.5, Water x0.5, Solar Beam needs no charge, Thunder / Hurricane 50% (the engine's own sun) |
+| **The toll** | every non-Mega loses one stage of its highest of Atk / Def / SpA / SpD each time it enters. Mega Evolving (or Primal Reversion) gives it back. Clear Body & co. and Mist stop it, Contrary flips it, Defiant / Competitive answer it; Illuminate and Black Glasses are spared |
+| Types | Dark x1.3, Ghost x1.3; Fire burns twice as often |
+| **Light blinds** | a light move that lands lowers the target's accuracy a stage (Flash, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Power Gem, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash, Techno Blast, Doom Desire; Flash -2 in all). Keen Eye, Mind's Eye, Black Glasses, a corona: eyes clear |
+| Moves up | Black Hole Eclipse, Moongeist Beam, Sunsteel Strike x1.5; Phantom Force and Shadow Force in one turn; Will-O-Wisp never misses |
+| Moves down | Solar Beam, Solar Blade x0.5; Morning Sun, Synthesis, Moonlight heal a quarter; Growth +1; every weather move fails |
+| Abilities up | Flash Fire lit on entry; Rattled +1 Speed on entry; Dark Aura x1.5 |
+| Abilities down | Chlorophyll, Leaf Guard, Flower Gift, Cloud Nine, Air Lock negated; Fairy Aura x1.1 |
+| Items | Heat Rock: holder's Fire moves x1.2. Black Glasses: spared the toll, never blinded. Magical Seed: +1 Sp. Def and a corona |
+| **The corona** | the toll given back, none taken while it stays in, eyes clear. The seed gives one; so does your Gauntlet |
 
-What this does for the fight: Morwen is a Ghost-type, so she is never Eclipsed. She keeps both types and her King's
-Shield through Totality (the second version took her Ghost type there), her Shadow Sneak and Shadow Claw put the
-status on what they hit, her Sacred Sword then ignores its Protect, and whoever touches King's Shield is Eclipsed.
-Absol is immune and marks with Night Slash; Gallade marks with Night Slash and cuts with the other three; Alakazam
-marks with Shadow Ball and has the light move. Your rosters needed no change: `design/TRAINER_FIELD_PLAYBOOK.md` §12
-goes through all seven. The one member the field works against is Salamence (Eclipsed, it is a grounded pure
-Dragon); if you want it on the right side of the rule, Shadow Claw over Fire Blast would do it. Yours.
+### What I changed in your Kestrel file (`117_Boss_KestrelK5Memory.rb`)
 
-Two things the new rules do for your fight without a line changed in it: in Phase 2 Absol holds Darkinium Z, so the
-moment it uses **Black Hole Eclipse the arena goes to Totality**, whatever the clock said; and every Pokémon you
-wrapped in a corona (`ward_from_flare!`) is also safe from the fade, so the challenger's team fades and his does
-not. A line for the first could be worth writing ("Then let it be night.").
+- Only the comment on `ward_from_flare!` (the function and its three calls are mine from the morning). The calls
+  now give the corona above: the opening Resonance Guard, every Overdrive entry and Morwen's Mega get back the stage
+  the eclipse took and keep their eyes clear. Rosters, items, lines: untouched.
+- Your teams fit the field as they are: Absol, Alakazam, Gallade and Morwen carry Dark and Ghost moves, Salamence
+  and Mawile carry Fire, Alakazam's Dazzling Gleam blinds. Scizor is the one it hurts (x4 to Fire in permanent sun;
+  its Occa Berry takes one hit).
 
-Cut along the way: blades ×1.5 and +1 crit, Dark/Steel/Ghost ×1.3, Dragon ×1.25, prism moves ×1.25, Z-moves ×1.2,
-Knockout Surge, the rain rules, Fairy neutrality, the healing penalty, King's Shield's heal, the on-entry Focus
-Energy (first version), and "Totality swallows every second type, the boss's included" (second version). Why each
-went is in `design/FIELD_LOGIC_AUDIT.md` (last section).
+### How hard Kestrel is now
 
-### What I changed in your Kestrel file (`117_Boss_KestrelK5Memory.rb`), as merged with your v8 (`c7b7c845`)
-
-- `ward_from_flare!` (new, 12 lines) and three calls to it: the opening Resonance Guard, every Overdrive entry boost
-  and Morwen's Mega surge are carried through the flare in a corona. Without it the field would have burned your
-  boosts every fifth round.
-- Nothing else. Rosters, levels, items, moves, lines, stages and cutscenes are as you pushed them. (I tried Iron Head
-  for Shadow Sneak on Morwen; with v8's Spooky Plate it measured easier for two teams of three, so it is not in.)
-- The merge of v8 put my third call into your new `trigger_aegislash_mega_break!` with a variable that function does
-  not have (`aegi`); fixed to `battler` in the merge commit. Worth knowing if you see that line.
-
-### How hard Kestrel is now, on v8
-
-`design/TRAINER_FIELD_PLAYBOOK.md` §12 has the table (AI on both sides, three Lv 95 teams of six with no
-legendaries, 30 battles a cell, measured on the playable base).
-
-- **Phase 2**: no test team won a battle on any version. His Megas knocked out of six: 1.1 / 0.5 / 1.0 on your field,
-  1.4 / 0.7 / 0.8 now (balanced / setup / mirror-type team). The fade is what took the last two down from 1.2 / 1.0.
-- **Phase 3**: against a fresh team v8's Morwen won 15, 30 and 2 battles of 30 on your field; now she wins 2, 0 and
-  4, costing the team 1.7 to 3.8 Pokémon.
-- **Reuben has settled it: "I think its balanced just fine."** He points out that the recorded runs that made the
-  fight look easy used legendaries the player cannot have and more than six Pokémon. Morwen stays as you built her.
-  (For your recordings: six Pokémon, nothing legendary, level cap 90-95, or the footage says something the game
-  does not.)
+`design/TRAINER_FIELD_PLAYBOOK.md` §12 has the table. **Phase 2 is the hardest it has been on any version**: his
+Megas knocked out of six fell to 0.9 / 1.0 / 0.3 (balanced / setup / mirror-type team; 1.3 / 1.8 / 1.8 on no
+field). The toll is why: his six are Megas under the corona and never pay it; the challenger pays a stage every
+time it comes in. Phase 3 is about where it was (challenger wins 30, 29, 28 of 30 against a fresh team). Reuben
+called the third version balanced; this is his design, so I have reported it and changed nothing. If you two want
+it softer: the toll once per Pokémon per battle instead of on every entry, or the Gauntlet's corona only on Morwen.
 
 ### For you: the presentation
 
-Nothing on screen marks the phases yet except one line of text a round. Two hooks, no need to touch the field file:
-
-```ruby
-FieldEffects.eclipse_clock(battle)
-# => { :phase => :penumbra | :totality | :ring, :name => "Penumbra", :position => 0..4,
-#      :rounds_left => 2, :next => :totality, :to_flare => 4, :warded => [1],
-#      :eclipsed => [0, 2] }   battler indexes that are Eclipsed right now   (nil off the field)
-
-FieldEffects::Eclipse.on_phase { |battle, phase, position| ... }   # at field start and after every round
-FieldEffects::Eclipse.eclipsed?(battler)                            # true while that battler is Eclipsed
-FieldEffects::Eclipse.eclipsed_type(battler)                        # the type the Eclipse is hiding on it, or nil
-```
-
-Asks, in order of how much they would help the player read the fight:
-1. **A clock on the HUD**: five pips (2 dim, 2 black, 1 gold), the current one lit. `:position` is the pip.
-2. **Lighting per phase**: a darker tone in Totality, a hard white-gold flash when the Diamond Ring flares
-   (`on_phase` with `phase == :ring`), back to your current tone in Penumbra.
-3. **The status itself**: there is no icon for Eclipsed. It needs one on the databox (a black disc with a thin
-   gold rim would read at a glance) for every index in `:eclipsed`, and the second type icon dimmed wherever the
-   battle UI shows types. Without it the player learns who is Eclipsed only from the "was eclipsed!" line. The
-   fade uses the engine's own stat-drop animation and "X's Attack fell!" line, so it already shows.
-4. **A corona** on battlers listed in `:warded` (Kestrel's side has it from entry; the player's seed holder too).
-5. Sound: a low drone into Totality, a bell or glass ring for the flare, a short dark sting when a Pokémon is
-   Eclipsed outside Totality ("{1} was eclipsed!") and a bright one when a light move burns it off.
+Withdrawn: the five-pip clock, the phase lighting, the Eclipsed icon and the corona glow on `:warded` battlers.
+There is no clock and no status any more, and `FieldEffects.eclipse_clock` / `Eclipse.on_phase` are gone.
+What would still help:
+1. **The toll on screen.** It uses the engine's own stat-drop animation and "X's Attack fell!" after the line "The
+   black sun bore down on X!". A darkening pulse from the sun in your backdrop down onto the Pokémon as it enters
+   would make it read as the eclipse doing it.
+2. **Blinding.** "X's Dazzling Gleam was blinding in the dark!" then the accuracy drop. A white flash over the
+   target would sell it.
+3. **The sun.** EBDX draws its usual sun glare (`w_sunny`) on your backdrop. In the engine it shows as faint rays
+   over the dark; check that it reads as the corona and not as daylight. A darker or redder glare would be yours to
+   draw.
+4. **The corona** (Magical Seed holder, Kestrel's side): a thin ring of light round the battler.
+5. Sound: a low drone when the black sun bears down, a glass ring for the blinding light.
 
 ### For you: lines that state a rule
 
-I rewrote the field paragraph and the Morwen bullet in the walkthrough (`tools/walkthrough/template.md`,
-`template_render.md`, `design/WALKTHROUGH.md`, the same text in all three; I did not run your rebuild pipeline). Your
-old paragraph also listed rules the field never had (Mega-Resonance, Fighting/Psychic ×1.3, Elemental Seed).
-Your v8 Morwen bullet still claimed "guaranteed 100% crit via Stance Change Focus Energy + Eclipse Finalis blade
-bonus" and a Rain tip; I replaced both with what the field does now. One contradiction that is yours to settle: the
-walkthrough says `S971` is "required ... to unlock `END_GOLDEN_DAWN`", while `story/10_CHOICES_ENDINGS.md` says the
-gauntlet does not gate it ("without trapping `END_GOLDEN_DAWN` behind Hour-1 `K1` losses").
-Still describing the first version, and left for you because they are your logs: `gemini_brain/references/
-research_log.md` 174-175, `decisions_log.md` 80, `docs/RC_PLAYTEST_REPORT.md` 115. Kestrel's battle lines never
-state a rule, so none needed changing. A line where he names the rule ("Totality. Now you fight half of what you
-are." / Morwen's first Shadow Sneak: "She has marked you.") would teach it better than the field text does; yours to
-write. The walkthrough paragraph and the Morwen tip are rewritten again for the third version (same three files).
+The walkthrough paragraph and the Morwen tip are rewritten for the black sun (same three files). A Kestrel line
+for the toll would teach it best ("Under this sun, everything gives way. Everything but them.").
 
 ### Tests
 
-`tools/harness/run_eclipse_finalis.rb` is rewritten for the third version (126 checks, both sides scripted move by
-move, a double battle for Flash and Illuminate). `run_kestrel_k5.rb` passes unchanged, and twelve rounds against his Phase 1 six on the field ran in the real
-engine with no exception.
+`tools/harness/run_eclipse_finalis.rb` is rewritten for the black sun (58 checks). `run_kestrel_k5.rb` passes
+unchanged; twelve rounds against his Phase 1 six on the field ran in the engine with no exception.
 
 ## 2. Move animations
 
