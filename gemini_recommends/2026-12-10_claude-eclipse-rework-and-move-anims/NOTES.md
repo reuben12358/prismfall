@@ -40,7 +40,8 @@ gave a blueprint: a permanent black sun. §1 now describes that, and the present
 > teaches the drain ("The longer you stand under it, the less of you is left.").
 > **Later on 2026-12-11:** Dark and Ghost types pay no toll ("{1} belongs to the dark. The black sun passed it
 > by!"), and a round in which nobody uses a damaging move is a **truce** (the Eclipse of Thales, now in the game):
-> no toll, everyone heals 1/8 ("A truce held in the dark. The eclipse took nothing this turn."). For you: a soft
+> no toll, everyone heals 1/8 ("A truce was called. The eclipse took nothing this turn."; Reuben: no history lesson in the game's text, so the
+> Thales story stays out of the dialogue). For you: a soft
 > moment for the truce (the corona pulse stops, a breath of light). Also new on all fields: **combos**, two moves
 > that change a field together (FIELDS.md, Transition map, Combos): Rainbow from a sunshower, Stormfront from rain
 > and wind, Starlight when the clouds part at night, Mindscape from a dream eaten, Neon Grid when the City's lamps

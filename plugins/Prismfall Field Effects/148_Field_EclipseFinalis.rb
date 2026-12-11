@@ -151,12 +151,9 @@ module FieldEffects
     # when day turned to night and made peace). A round in which nobody uses a
     # damaging move is a truce: the eclipse takes nothing, and everyone catches
     # their breath (1/8 of their HP).
+    # In-game text stays in the world: no history lesson (Reuben, 2026-12-11).
     def self.truce!(battle)
-      if (state(battle)[:said][:truce]) < 1
-        state(battle)[:said][:truce] += 1
-        battle.pbDisplay(_INTL("Neither side struck under the black sun. Like the armies at the Halys, everyone lowered their arms..."))
-      end
-      battle.pbDisplay(_INTL("A truce held in the dark. The eclipse took nothing this turn."))
+      battle.pbDisplay(_INTL("A truce was called. The eclipse took nothing this turn."))
       battle.pbPriority(true).each do |b|
         next if b.fainted? || !b.canHeal?
         b.pbRecoverHP((b.totalhp * TRUCE_HEAL).floor)
@@ -256,7 +253,7 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
     "The black sun: harsh sunlight from the moment the field appears, for good. No other weather can form (Rain Dance, Sandstorm, Hail, Drizzle, Sand Stream, Snow Warning, Primordial Sea, Delta Stream all fail), and Desolate Land's harsher sun gives way back to it. Fire-type moves x1.5, Water-type moves x0.5, Solar Beam and Solar Blade need no charge, Thunder and Hurricane are 50% accurate, as in any sun. Utility Umbrella shields its holder from it.",
     "The eclipse's toll: at the end of every turn, every Pokémon that is not a Mega loses one stage of its highest stat among Attack, Defense, Sp. Atk and Sp. Def — and again the next turn, for as long as it stays out (switching out resets it, as with any stat change). Mega Evolving gives back everything it took. Clear Body, White Smoke, Full Metal Body, Hyper Cutter, Big Pecks, Mist and a Substitute stop it; Contrary turns it into a raise; Defiant and Competitive answer it every turn.",
     "Spared the toll: Megas; Dark and Ghost types (creatures of the dark); Pokémon in a corona; Pokémon with Illuminate (a light of their own); Pokémon holding Black Glasses (eclipse glasses).",
-    "The truce: a turn in which neither side uses a damaging move is a truce. The eclipse takes nothing that turn, and every Pokémon on the field heals 1/8 of its HP (the Eclipse of Thales, 585 BC: two armies stopped fighting when day turned to night).",
+    "The truce: a turn in which neither side uses a damaging move is a truce. The eclipse takes nothing that turn, and every Pokémon on the field heals 1/8 of its HP.",
     "The old remedy: people banged pots and drums to scare off whatever was eating the sun. A Pokémon that uses a sound move (Hyper Voice, Bug Buzz, Snarl, Boomburst, Roar, Growl, Sing...) gets back one stage the toll took from it.",
     "Creatures of the dark: Dark-type moves x1.3, Ghost-type moves x1.3. Fire-type moves burn twice as often (Flamethrower 20%, Fire Blast 20%, Lava Plume 60%...). The beast that eats the sun: biting moves (Crunch, Bite, the Fangs, Psychic Fangs, Jaw Lock...) x1.2.",
     "Light in the dark: light moves never miss (the sun bends light around itself), and a light move that lands lowers the target's accuracy by one stage — Flash, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Power Gem, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash, Techno Blast, Doom Desire (Flash by two in all). Tail Glow flashes like a firefly at totality and blinds every foe. Keen Eye, Mind's Eye, Black Glasses and a corona keep the eyes clear.",

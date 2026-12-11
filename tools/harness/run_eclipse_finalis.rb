@@ -324,7 +324,7 @@ trows, tr_log = duel("Eclipse: a truce", striker(:MEW, [:SPLASH]), wall(:MACHAMP
 }
 t = trows.map { |r| r[2, 2] }
 check("A turn in which nobody strikes is a truce: no toll, and everyone heals 1/8 (Machamp Attack 0, 1000 -> #{1000 + tr.to_i / 8})",
-      t[0] == [0, 1000 + tr.to_i / 8] && tr_log.text.include?("A truce held in the dark") && tr_log.text.include?("caught its breath"), t.inspect)
+      t[0] == [0, 1000 + tr.to_i / 8] && tr_log.text.include?("A truce was called") && tr_log.text.include?("caught its breath"), t.inspect)
 check("...and the next turn, with a Tackle thrown, the toll is back (Attack -1)", t[1] && t[1][0] == -1, t.inspect)
 
 #-------------------------------------------------------------------------------
