@@ -620,6 +620,23 @@ and Water Surface.
 | Mud Shot -2 Speed, Struggle Bug -2, String Shot, Spider Web, Attack Order (Rejuvenation's Swamp) | **not added** | Rejuvenation's version piles more Speed loss on a field that already drains it; Silkwood has the web rules |
 | Corrosive Mire cleansed -> Swamp (instead of Water Surface) | **not changed** | Corvin's Gym 7 is on the Mire; purifying it to Water Surface is the player's way out of his Poison boosts, and a Swamp keeps Poison x1.5 into grounded targets |
 
+### Field combos (2026-12-11)
+Two moves that change a field together, only where the result could happen there (`015_FieldEffects_Combos.rb`;
+FIELDS.md, Transition map, Combos). The idea is from the Reborn forums (fields made by move combinations); Reuben:
+"lets look into those such that it is logically possible on that field, not applicable for all times".
+
+| Combo | Verdict | Reason |
+|---|---|---|
+| Rain Dance + Sunny Day by day -> Rainbow, under an open sky (Meadow, Beach, Water Surface, Mountain) | added | sun through rain; never at night, never in a cave |
+| Rain Dance + a wind move -> Stormfront, under an open sky | added | rain and a gale |
+| Moonlight + a star move at night -> Starlight Arena (Mountain, Snowy Mountain, Meadow, Beach, Water Surface) | added | a clear night sky; the community's own example was Dark Pulse + Meteor Mash, but darkness does not make stars |
+| A sleep move, then Dream Eater or Nightmare -> Mindscape (New Moon, Starlight, Fairy Tale) | added | into the dream; in that order only |
+| Charge or Electric Terrain, then a lighting move at night -> Neon Grid (City) | added | the street lamps come on |
+| Gravity + a quake -> Deep Earth (Cave) | added | the floor gives way over the deep (Deep Earth had no way in) |
+| Fire + Water Pledge -> Rainbow; Fire + Grass Pledge -> Wildfire (Meadow, Silkwood) | added | mainline's own pledge rainbow and sea of fire; Water + Grass -> Swamp is the Swamp's |
+| Hail + Ice Beam -> Frozen Lake; Sunny Day + Fire -> Wildfire faster | **not added** | a quicker way to a transition the field already has (big Ice x3, Fire x3) |
+| Any combo on Eclipse Finalis, Prism Arena, the Bleed, Glitch | **not added** | boss and borrowing arenas keep their own logic |
+
 ### Eclipse Finalis (fourth version, 2026-12-10 night: the black sun; 2026-12-11: the toll drains, nature and history)
 Built from Reuben's blueprint ("permanent sunlight, permanent darkness, Dark / Ghost / Fire up, light moves drop
 accuracy if they land, abilities, moves and items buffed and nerfed, each non-Mega loses a stage of its strongest
@@ -634,6 +651,8 @@ only what the black sun adds.
 | At the end of every turn, every non-Mega loses one stage of its highest of Atk / Def / SpA / SpD (before stat changes, so the same stat keeps paying); nothing on entry | keep (2026-12-11, was once on entry) | Reuben: "not immediately after the pokemon is sent out but after 1 turn, kinda like how swamp field lowers speed every turn". Reborn's Swamp drains Speed at the end of every turn the same way (Battle.rb, end of turn); switching out resets it, as it resets any stat change |
 | Mega Evolving gives back everything the toll took; a Mega pays nothing, turn after turn; Primal Reversion too | keep | the light of Mega Evolution pierces the eclipse |
 | A sound move gives back one stage the toll took from its user | added 2026-12-11 | people banged pots, pans and drums to scare off whatever was eating the sun (China's dragon, the Norse wolves, the Choctaw black squirrel; Griffith Observatory still marches with pots and pans) |
+| Dark and Ghost types pay no toll | added 2026-12-11 | creatures of the dark belong to the eclipse (Reuben's own idea of 2026-12-10, "unless they are a certain type"; "sure") |
+| A round in which nobody uses a damaging move is a truce: no toll, everyone heals 1/8 | added 2026-12-11 | the Eclipse of Thales (585 BC): mid-battle, day turned to night and the Medes and Lydians stopped fighting and made peace (Reuben: "i like that") |
 | Clear Body, Hyper Cutter, Big Pecks, Mist, a Substitute stop the toll; Contrary turns it; Defiant and Competitive answer it | keep | it is a stat drop like any other (no one causes it, as with Sticky Web) |
 | Illuminate and Black Glasses are spared the toll | keep | a light of its own; eclipse glasses |
 | Dark x1.3, Ghost x1.3 | keep | creatures of the dark |

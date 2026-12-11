@@ -38,6 +38,14 @@ gave a blueprint: a permanent black sun. §1 now describes that, and the present
 > the Medes and Lydians were mid-battle when day turned to night; both armies stopped and made peace. A truce under
 > the black sun is yours to place (Kestrel's gauntlet, or anywhere the eclipse is named). (e) A Kestrel line that
 > teaches the drain ("The longer you stand under it, the less of you is left.").
+> **Later on 2026-12-11:** Dark and Ghost types pay no toll ("{1} belongs to the dark. The black sun passed it
+> by!"), and a round in which nobody uses a damaging move is a **truce** (the Eclipse of Thales, now in the game):
+> no toll, everyone heals 1/8 ("A truce held in the dark. The eclipse took nothing this turn."). For you: a soft
+> moment for the truce (the corona pulse stops, a breath of light). Also new on all fields: **combos**, two moves
+> that change a field together (FIELDS.md, Transition map, Combos): Rainbow from a sunshower, Stormfront from rain
+> and wind, Starlight when the clouds part at night, Mindscape from a dream eaten, Neon Grid when the City's lamps
+> come on, Deep Earth through a sinkhole, and the pledges. They use the existing transition art; if you want a
+> special beat for any of them (the lamps coming on street by street), say which.
 > Kestrel re-measured with the drain (playbook §12): Phase 2 is back near no field for two of three teams (his
 > Megas knocked out 1.40 / 1.53 / 0.47 of 6; it was 0.93 / 0.97 / 0.30 with the toll on entry); Phase 3 easier.
 

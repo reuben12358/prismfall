@@ -28,6 +28,10 @@
 #                  out but after 1 turn, kinda like how swamp field lowers speed
 #                  every turn"). Mega Evolving gives back all it took; so does a
 #                  corona; a sound move scares one stage back (the pots and drums).
+#                  Dark and Ghost types belong to the dark and pay nothing.
+#   the truce      a round in which nobody uses a damaging move: the eclipse
+#                  takes nothing and everyone heals 1/8 (the Eclipse of Thales,
+#                  585 BC: two armies stopped fighting when day turned to night).
 #   the sun        Sun, set when the field appears and held: no other weather
 #                  can form, and Desolate Land's harsher sun gives way back to it.
 #   types          Dark x1.3, Ghost x1.3, Fire x1.5 (the sun) with its burn
@@ -85,6 +89,8 @@ module FieldEffects
     # Spared the eclipse: the abilities and items that see through it.
     SPARED_ABILITIES = [:ILLUMINATE].freeze
     SPARED_ITEMS     = [:BLACKGLASSES].freeze
+    NIGHT_TYPES      = [:DARK, :GHOST].freeze
+    TRUCE_HEAL       = 1 / 8r
     TYPE_MULT    = 1.3    # Dark and Ghost moves
     HEAT_ROCK    = 1.2    # the holder's Fire moves
     BLACK_SUN_WEATHERS = [:Sun, :HarshSun].freeze
@@ -123,6 +129,7 @@ module FieldEffects
     def self.spared?(battle, battler)
       return true if battler.mega? || (battler.respond_to?(:primal?) && battler.primal?)
       return true if warded?(battle, battler)
+      return true if night_creature?(battler)
       return true if battler.hasActiveAbility?(SPARED_ABILITIES)
       return true if battler.hasActiveItem?(SPARED_ITEMS)
       return false
@@ -133,10 +140,36 @@ module FieldEffects
     # Body, White Smoke, Full Metal Body, Hyper Cutter, Big Pecks, Mist, a
     # Substitute), Contrary turns it around, and Defiant and Competitive answer
     # it, as they answer Sticky Web.
+    # Creatures of the dark (Dark and Ghost types) belong to the eclipse: it takes
+    # nothing from them (Reuben, 2026-12-10: "start dropping random stats of
+    # pokemon on the field unless they are a certain type"; 2026-12-11: "sure").
+    def self.night_creature?(battler)
+      return NIGHT_TYPES.any? { |t| battler.pbHasType?(t) }
+    end
+
+    # Thales' truce (585 BC, the Halys: the Medes and the Lydians stopped fighting
+    # when day turned to night and made peace). A round in which nobody uses a
+    # damaging move is a truce: the eclipse takes nothing, and everyone catches
+    # their breath (1/8 of their HP).
+    def self.truce!(battle)
+      if (state(battle)[:said][:truce]) < 1
+        state(battle)[:said][:truce] += 1
+        battle.pbDisplay(_INTL("Neither side struck under the black sun. Like the armies at the Halys, everyone lowered their arms..."))
+      end
+      battle.pbDisplay(_INTL("A truce held in the dark. The eclipse took nothing this turn."))
+      battle.pbPriority(true).each do |b|
+        next if b.fainted? || !b.canHeal?
+        b.pbRecoverHP((b.totalhp * TRUCE_HEAL).floor)
+        battle.pbDisplay(_INTL("{1} caught its breath.", b.pbThis))
+      end
+    end
+
     def self.sap!(battle, battler)
       return false if !battler || battler.fainted? || !on?(battle)
       if spared?(battle, battler)
-        if battler.hasActiveItem?(SPARED_ITEMS) && !battler.mega?
+        if night_creature?(battler) && !battler.mega? && !warded?(battle, battler)
+          say(battle, :night, "{1} belongs to the dark. The black sun passed it by!", battler.pbThis)
+        elsif battler.hasActiveItem?(SPARED_ITEMS) && !battler.mega?
           say(battle, :glasses, "{1}'s {2} let it look straight into the eclipse!", battler.pbThis, battler.itemName)
         elsif battler.hasActiveAbility?(SPARED_ABILITIES) && !battler.mega?
           say(battle, :illuminate, "{1}'s own light held the eclipse off!", battler.pbThis)
@@ -218,11 +251,12 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
   :backdrop      => "field_eclipse_finalis",
   :family        => :magical,
   :intro_message => "The eclipse seals the sanctum — Eclipse Finalis closes around the battlefield!",
-  :description   => "A fractured obsidian crucible under a black sun. The eclipse never ends: the sun's heat is real, its light never reaches the ground. Fire and every creature of the dark thrive; light blinds whatever it touches; the moves and abilities that need daylight find none; the air turns cold, the wind dies, the spiders pull down their webs. And every turn the eclipse bears down a little harder on every Pokémon that stands under it. Only Mega Evolution, a corona, eyes that can look into it, or the old remedy of making a racket hold it off.",
+  :description   => "A fractured obsidian crucible under a black sun. The eclipse never ends: the sun's heat is real, its light never reaches the ground. Fire and every creature of the dark thrive; light blinds whatever it touches; the moves and abilities that need daylight find none; the air turns cold, the wind dies, the spiders pull down their webs. And every turn the eclipse bears down a little harder on every Pokémon that stands under it, unless it belongs to the dark. Only Mega Evolution, a corona, eyes that can look into it, the old remedy of making a racket, or a turn in which nobody strikes hold it off.",
   :notes         => [
     "The black sun: harsh sunlight from the moment the field appears, for good. No other weather can form (Rain Dance, Sandstorm, Hail, Drizzle, Sand Stream, Snow Warning, Primordial Sea, Delta Stream all fail), and Desolate Land's harsher sun gives way back to it. Fire-type moves x1.5, Water-type moves x0.5, Solar Beam and Solar Blade need no charge, Thunder and Hurricane are 50% accurate, as in any sun. Utility Umbrella shields its holder from it.",
     "The eclipse's toll: at the end of every turn, every Pokémon that is not a Mega loses one stage of its highest stat among Attack, Defense, Sp. Atk and Sp. Def — and again the next turn, for as long as it stays out (switching out resets it, as with any stat change). Mega Evolving gives back everything it took. Clear Body, White Smoke, Full Metal Body, Hyper Cutter, Big Pecks, Mist and a Substitute stop it; Contrary turns it into a raise; Defiant and Competitive answer it every turn.",
-    "Spared the toll: Megas; Pokémon in a corona; Pokémon with Illuminate (a light of their own); Pokémon holding Black Glasses (eclipse glasses).",
+    "Spared the toll: Megas; Dark and Ghost types (creatures of the dark); Pokémon in a corona; Pokémon with Illuminate (a light of their own); Pokémon holding Black Glasses (eclipse glasses).",
+    "The truce: a turn in which neither side uses a damaging move is a truce. The eclipse takes nothing that turn, and every Pokémon on the field heals 1/8 of its HP (the Eclipse of Thales, 585 BC: two armies stopped fighting when day turned to night).",
     "The old remedy: people banged pots and drums to scare off whatever was eating the sun. A Pokémon that uses a sound move (Hyper Voice, Bug Buzz, Snarl, Boomburst, Roar, Growl, Sing...) gets back one stage the toll took from it.",
     "Creatures of the dark: Dark-type moves x1.3, Ghost-type moves x1.3. Fire-type moves burn twice as often (Flamethrower 20%, Fire Blast 20%, Lava Plume 60%...). The beast that eats the sun: biting moves (Crunch, Bite, the Fangs, Psychic Fangs, Jaw Lock...) x1.2.",
     "Light in the dark: light moves never miss (the sun bends light around itself), and a light move that lands lowers the target's accuracy by one stage — Flash, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Power Gem, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash, Techno Blast, Doom Desire (Flash by two in all). Tail Glow flashes like a firefly at totality and blinds every foe. Keen Eye, Mind's Eye, Black Glasses and a corona keep the eyes clear.",
@@ -304,11 +338,20 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
       s[:sapped].delete(battler.index)
       s[:warded].delete(battler.index)
     },
-    :end_of_round => proc { |battle|
+    :end_of_round => proc { |battle; s|
       FieldEffects::Eclipse.hold_the_sun(battle, false)
-      battle.pbPriority(true).each { |b| FieldEffects::Eclipse.sap!(battle, b) }
+      s = FieldEffects::Eclipse.state(battle)
+      struck = s[:struck]
+      s[:struck] = false
+      if struck
+        battle.pbPriority(true).each { |b| FieldEffects::Eclipse.sap!(battle, b) }
+      else
+        FieldEffects::Eclipse.truce!(battle)
+      end
     },
     :after_move => proc { |battle, user, targets, move, _num_hits; ecl, hit, told|
+      # Any damaging move used this round, landed or not, breaks the truce.
+      FieldEffects::Eclipse.state(battle)[:struck] = true if move && move.damagingMove?
       next if !user || !move || user.lastMoveFailed
       ecl = FieldEffects::Eclipse
       next if user.effects[PBEffects::TwoTurnAttack]   # only charging

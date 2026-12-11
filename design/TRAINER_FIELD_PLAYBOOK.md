@@ -678,23 +678,25 @@ Eclipse Finalis is now Reuben's black sun (FIELDS.md): permanent harsh sunlight 
 every turn every non-Mega loses a stage of its highest of Attack / Defense / Sp. Atk / Sp. Def, Swamp-style (Mega
 Evolving gives back all of it; a sound move one stage); Dark and Ghost x1.3; Fire x1.5 from the sun and burning
 twice as often; light moves never miss and blind what they hit; biting moves x1.2; Roost two thirds; Tailwind two
-turns; Sticky Web fails; freezing still possible; a set of moves, abilities and items bent around it. Only Kestrel's hidden Act V gauntlet (`117_Boss_KestrelK5Memory.rb`) is
+turns; Sticky Web fails; freezing still possible; a set of moves, abilities and items bent around it. Since
+2026-12-11 Dark and Ghost types pay no toll, and a round in which nobody uses a damaging move is a truce (no toll,
+everyone heals 1/8). Only Kestrel's hidden Act V gauntlet (`117_Boss_KestrelK5Memory.rb`) is
 fought on it. His teams are unchanged: they already carry Dark, Ghost and Fire.
 
 | Who | What it does with the field |
 |---|---|
-| Absol (Dark) | Night Slash and Sucker Punch x1.3. Pays the toll on Attack every turn in Phase 1; in Phase 2 it enters, Mega Evolves and is wrapped in the Gauntlet's corona, so it pays nothing. Darkinium Z: **Black Hole Eclipse x1.5 on top of the Dark x1.3** |
+| Absol (Dark) | Night Slash and Sucker Punch x1.3. A creature of the dark: it never pays the toll (since 2026-12-11), Mega or not. Darkinium Z: **Black Hole Eclipse x1.5 on top of the Dark x1.3** |
 | Scizor | the field's victim: Fire is x1.5 in the sun and x4 on it. The Occa Berry takes one hit |
 | Salamence | Fire Blast x1.5 (the sun), burns 20% of the time. Earthquake and Dragon Claw untouched |
 | Alakazam | Shadow Ball x1.3; Dazzling Gleam blinds what it hits (accuracy -1) |
 | Mawile | Fire Fang x1.5 (the sun) x1.2 (a bite), burns 20% of the time |
 | Gallade | Night Slash x1.3; the rest untouched |
-| Morwen (Phase 3, Steel/Ghost) | Shadow Claw and Shadow Sneak x1.3. She enters as plain Aegislash and pays the toll every turn; her Mega at the first bar break gives all of it back. Fire is x1.5 against her Steel half |
+| Morwen (Phase 3, Steel/Ghost) | Shadow Claw and Shadow Sneak x1.3. A Ghost, so the eclipse takes nothing from her (since 2026-12-11). Fire is x1.5 against her Steel half |
 | The Gauntlet's corona (`ward_from_flare!`: the opening Resonance Guard, every Overdrive entry, Morwen's Mega) | gives back everything the eclipse took, takes none while the Pokémon stays in, and keeps its eyes clear. The challenger's side gets the same only from a Magical Seed |
 | The AI (`:ai_score`) | never sets weather (-80: the black sun holds); daylight heals -20; Growth -10; Tailwind -15; Sticky Web -100; a light move that will blind its target +10; Tail Glow +10; Roost +10 below half HP; Phantom Force and Shadow Force +15 (one turn here); a sound move +5 per stage the toll has taken (up to +15) |
 
 What the player can do about it:
-- **Not pay the toll.** Bring the Mega, Clear Body / White Smoke / Full Metal Body (or Hyper Cutter / Big Pecks
+- **Not pay the toll.** Bring Dark and Ghost types (they never pay), the Mega, Clear Body / White Smoke / Full Metal Body (or Hyper Cutter / Big Pecks
   for the right stat), Illuminate, Black Glasses, or a Magical Seed (which also keeps the eyes clear). Contrary
   turns the toll into a raise every turn; Defiant and Competitive answer it with +2 every turn. The toll grows the
   longer a Pokémon stays in: hit fast, or switch to reset it. A sound move (Hyper Voice, Bug Buzz, Snarl,
@@ -720,12 +722,14 @@ whatever survived Phase 2).
 | Phase 2: the first Eclipse Finalis (flat boosts) | 1.13 | 0.47 | 1.00 |
 | Phase 2: the third version (the Eclipsed status, the fade) | 1.40 | 0.73 | 0.80 |
 | Phase 2: the black sun, toll on entry (2026-12-10) | 0.93 | 0.97 | 0.30 |
-| Phase 2: **the black sun, toll every turn (2026-12-11)** | 1.40 | 1.53 | 0.47 |
+| Phase 2: the black sun, toll every turn (2026-12-11) | 1.40 | 1.53 | 0.47 |
+| Phase 2: **+ Dark/Ghost spared, + the truce (2026-12-11 later)** | 1.43 | 1.53 | 0.67 |
 | Phase 3, battles the challenger won of 30 (Pokémon left): no field | 30 (5.1) | 30 (5.2) | 30 (2.1) |
 | Phase 3: the first Eclipse Finalis | 15 (1.9) | 0 (0.0) | 28 (2.5) |
 | Phase 3: the third version | 28 (4.0) | 30 (4.3) | 26 (2.2) |
 | Phase 3: the black sun, toll on entry | 30 (4.9) | 29 (4.0) | 28 (1.7) |
-| Phase 3: **the black sun, toll every turn** | 30 (5.1) | 30 (4.8) | 30 (3.8) |
+| Phase 3: the black sun, toll every turn | 30 (5.1) | 30 (4.8) | 30 (3.8) |
+| Phase 3: **+ Dark/Ghost spared, + the truce** | 29 (4.2) | 30 (4.0) | 29 (2.5) |
 
 Read (2026-12-11): with the toll taken at the end of every turn instead of on entry, Phase 2 is back near no
 field for two of the three teams (1.40 and 1.53 Megas knocked out, against 1.33 and 1.77) and still hard for the
@@ -735,5 +739,10 @@ never pays at all; one that stays in pays more and more. Phase 3 is easier than 
 3.8-5.1 Pokémon). The AI challenger uses none of the answers above. Reuben judged the third version balanced; the
 black sun is his design, so it is reported, not tuned. The lever if Phase 2's mirror case matters: the Gauntlet's
 corona only on Morwen.
+
+2026-12-11, later: Dark and Ghost types pay nothing, and a round with no damaging move is a truce. Phase 2 moves
+a little toward the challenger (the mirror team 0.47 -> 0.67 of his Megas knocked out); Phase 3 is a little harder,
+because Morwen is a Ghost and no longer pays (challengers keep 4.2 / 4.0 / 2.5 Pokémon, not 5.1 / 4.8 / 3.8). The AI
+challenger never stalls for a truce on purpose. A player can: Protect into his set-up turn is a truce.
 
 These numbers are from option A.

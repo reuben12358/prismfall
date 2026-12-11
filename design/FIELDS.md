@@ -125,6 +125,29 @@ effects and the old field's after-move effects, still play out as on the old fie
 | The Bleed, Prism Arena | none (they borrow other fields' effects: the Bleed in rotation, and on the Steamline and the Glass Dunes only from the war's fields; the Prism Arena at each knockout, the field of the blow's type) |
 | Grand Stage, Neon Grid, New Moon | stage changes only |
 
+### Combos (2026-12-11)
+
+Two moves that change a field together: the second lands within the same round as the first or the round after, by
+anyone on either side. Each works only on the fields listed, some only by day or at night
+(`015_FieldEffects_Combos.rb`; the in-game Field Notes list them). Reuben: "fields by combos is a good idea, lets look
+into those such that it is logically possible on that field, not applicable for all times".
+
+| Combo | Moves | Where | When | Becomes | Why |
+|---|---|---|---|---|---|
+| Sunshower | Rain Dance + Sunny Day (either order) | Meadow, Beach, Water Surface, Mountain | by day | Rainbow | a rainbow is sunlight through rain, under an open sky |
+| Gathering storm | Rain Dance + a wind move (Hurricane, Tailwind, Gust, Twister, Air Cutter, Whirlwind) | Meadow, Beach, Water Surface, Mountain | any | Stormfront | rain and a gale make a storm |
+| The clouds part | Moonlight + a star move (Swift, Meteor Mash, Meteor Beam, Cosmic Power, Draco Meteor, Doom Desire) | Mountain, Snowy Mountain, Meadow, Beach, Water Surface | at night | Starlight Arena | moonlight and a falling star on a clear night |
+| Into the dream | a sleep move, **then** Dream Eater or Nightmare | New Moon, Starlight Arena, Fairy Tale | any | Mindscape | sleep, then something that feeds on dreams, on the fields of night and stories |
+| Lamps lit | Charge or Electric Terrain, then Flash, Discharge, Parabolic Charge or Rising Voltage | City | at night | Neon Grid | the street's lamps and signs, charged and lit after dark |
+| Sinkhole | Gravity + Earthquake, Fissure or Magnitude | Cave | any | Deep Earth | gravity and a quake open the floor over the deep |
+| Pledges | Fire + Water Pledge | no field, Meadow, Beach, Water Surface, Mountain | any | Rainbow | mainline's own pledge rainbow |
+| | Fire + Grass Pledge | Meadow, Silkwood | any | Wildfire | mainline's sea of fire, on ground that burns |
+| | Water + Grass Pledge | no field, Meadow, Beach, Wasteland | any | Swamp | (149_Field_Swamp.rb) |
+
+Rain Dance, Sunny Day, Tailwind, Moonlight, Cosmic Power, Electric Terrain and Gravity count even when they "fail"
+(Rain Dance in the rain: it is raining). Gyms and bosses on those fields can be changed by combos like by any other
+transition.
+
 ## Silkwood (`:SILKWOOD`)
 
 *Telluric field. Backdrop `field_silkwood`. Nature Power: BUGBUZZ. Natural type: BUG.*
@@ -212,6 +235,11 @@ Swimmers ride the currents, electricity races across the surface and flames hiss
 - over sand only (the sea came in over a Desert or the Glass Dunes this battle): Blue Flare or Fusion Flare, even if the move fails → **Glass Dunes**
 - over sand only: 2 other searing moves (Eruption, Blast Burn, Magma Storm, Burn Up, Overheat, Armor Cannon, V-create), even if they fail → **Glass Dunes**
 - over sand only: 2 rounds of sun (1 of extremely harsh sunlight) → **Desert** stage 2 (Superbloom)
+
+**Combos:**
+- RAINDANCE + SUNNYDAY by day, within a round of each other → **Rainbow**
+- RAINDANCE + HURRICANE/TAILWIND/GUST/TWISTER/AIRCUTTER/WHIRLWIND, within a round of each other → **Stormfront**
+- MOONLIGHT + SWIFT/METEORMASH/METEORBEAM/COSMICPOWER/DRACOMETEOR/DOOMDESIRE at night, within a round of each other → **Starlight Arena**
 
 **Seed (ELEMENTALSEED):** SPEED +1; effects: aqua_ring.
 
@@ -745,6 +773,9 @@ A darkness ladder. Creatures of the dark hide and strike from it; stars and true
 - *Stage 3* (`field_new_moon_lamplight`): Lamplight: the undercity's lamps are lit. Lamplighters' fire and current flare, thieves work the shadows between the lamps.
   - DARK-type moves x3 → stage 1
 
+**Combos:**
+- HYPNOSIS/SLEEPPOWDER/SPORE/SING/GRASSWHISTLE/LOVELYKISS/DARKVOID/YAWN then DREAMEATER/NIGHTMARE, within a round of each other → **Mindscape**
+
 **Seed (MAGICALSEED):** ACCURACY +1; effects: focus_energy; special effect.
 
 ## Fairy Tale (`:FAIRY_TALE`)
@@ -768,6 +799,9 @@ Fairies cast spells, knights draw gleaming blades and dragons breathe dragonfire
 
 **Changes:**
 - DRAGON-type moves x3 → **Dragon's Den**
+
+**Combos:**
+- HYPNOSIS/SLEEPPOWDER/SPORE/SING/GRASSWHISTLE/LOVELYKISS/DARKVOID/YAWN then DREAMEATER/NIGHTMARE, within a round of each other → **Mindscape**
 
 **Seed (MAGICALSEED):** SPECIAL_ATTACK +1, SPECIAL_DEFENSE +1.
 
@@ -831,6 +865,9 @@ Rock Pokemon own the walls and every sound echoes; the low ceiling grounds flier
   - DRACOMETEOR → **Dragon's Den**
   - DRAGONPULSE, DRAGONENERGY, CLANGINGSCALES x2 → **Dragon's Den**
 
+**Combos:**
+- GRAVITY + EARTHQUAKE/FISSURE/MAGNITUDE, within a round of each other → **Deep Earth**
+
 **Seed (TELLURICSEED):** DEFENSE +1; effects: stealth_rock.
 
 ## Mountain (`:MOUNTAIN`)
@@ -852,6 +889,11 @@ High, rocky and windswept: boulders tumble, fliers ride the ridge winds, throws 
 - weather Hail → **Snowy Mountain**
 - BLIZZARD, MOUNTAINGALE, SHEERCOLD, GLACIATE x2 → **Snowy Mountain**
 - ERUPTION, LAVAPLUME, MAGMASTORM, FIREPLEDGE x2 → **Volcanic Field**
+
+**Combos:**
+- RAINDANCE + SUNNYDAY by day, within a round of each other → **Rainbow**
+- RAINDANCE + HURRICANE/TAILWIND/GUST/TWISTER/AIRCUTTER/WHIRLWIND, within a round of each other → **Stormfront**
+- MOONLIGHT + SWIFT/METEORMASH/METEORBEAM/COSMICPOWER/DRACOMETEOR/DOOMDESIRE at night, within a round of each other → **Starlight Arena**
 
 **Seed (TELLURICSEED):** SPEED +1; effects: tailwind.
 
@@ -877,6 +919,9 @@ Ice Pokemon ride the blizzard: snow abilities always work, boulders freeze, snow
 - weather Sun/HarshSun → **Mountain**
 - HEATWAVE, LAVAPLUME, FIREPLEDGE, BLASTBURN, INFERNO +7 more x2 → **Mountain**
 
+**Combos:**
+- MOONLIGHT + SWIFT/METEORMASH/METEORBEAM/COSMICPOWER/DRACOMETEOR/DOOMDESIRE at night, within a round of each other → **Starlight Arena**
+
 **Seed (TELLURICSEED):** DEFENSE +1; effects: defense_curl.
 
 ## Beach (`:BEACH`)
@@ -901,6 +946,11 @@ Sand and surf: shore-dwellers dig and splash, the calm sea air rewards focus, an
 **Changes:**
 - weather HeavyRain → **Water Surface**
 - SURF, MUDDYWATER, WATERSPOUT, ORIGINPULSE, WATERPLEDGE +1 more x3 → **Water Surface**
+
+**Combos:**
+- RAINDANCE + SUNNYDAY by day, within a round of each other → **Rainbow**
+- RAINDANCE + HURRICANE/TAILWIND/GUST/TWISTER/AIRCUTTER/WHIRLWIND, within a round of each other → **Stormfront**
+- MOONLIGHT + SWIFT/METEORMASH/METEORBEAM/COSMICPOWER/DRACOMETEOR/DOOMDESIRE at night, within a round of each other → **Starlight Arena**
 
 **Seed (TELLURICSEED):** DEFENSE +1; effects: aqua_ring.
 
@@ -1024,6 +1074,11 @@ Elowen's open countryside: grazers stampede, bugs and birds work the wildflowers
 - terrain Grassy → **Flower Garden**
 - GROWTH, ROTOTILLER, FLOWERSHIELD, FLORALHEALING, AROMATHERAPY +2 more x2 (even if they fail) → **Flower Garden**
 
+**Combos:**
+- RAINDANCE + SUNNYDAY by day, within a round of each other → **Rainbow**
+- RAINDANCE + HURRICANE/TAILWIND/GUST/TWISTER/AIRCUTTER/WHIRLWIND, within a round of each other → **Stormfront**
+- MOONLIGHT + SWIFT/METEORMASH/METEORBEAM/COSMICPOWER/DRACOMETEOR/DOOMDESIRE at night, within a round of each other → **Starlight Arena**
+
 **Seed (TELLURICSEED):** EVASION +1; effects: ingrain.
 
 ## Glass Dunes (`:GLASS_DUNES`)
@@ -1090,6 +1145,9 @@ A summit above the weather on a clear night. Stargazers and creatures of the nig
 **Changes:**
 - BLACKHOLEECLIPSE → **New Moon**
 - DARKVOID (even if they fail) → **New Moon**
+
+**Combos:**
+- HYPNOSIS/SLEEPPOWDER/SPORE/SING/GRASSWHISTLE/LOVELYKISS/DARKVOID/YAWN then DREAMEATER/NIGHTMARE, within a round of each other → **Mindscape**
 
 **Seed (MAGICALSEED):** SPECIAL_ATTACK +1; effects: wish.
 
@@ -1184,6 +1242,9 @@ The open street. Plain hard knocks, smoke and soot, the things that live in the 
 **Changes:**
 - THIEF, COVET, PURSUIT → **Back Alley**
 
+**Combos:**
+- CHARGE/ELECTRICTERRAIN + FLASH/DISCHARGE/PARABOLICCHARGE/RISINGVOLTAGE at night, within a round of each other → **Neon Grid**
+
 **Seed (SYNTHETICSEED):** ATTACK +1, ACCURACY +1.
 
 ## Glitch (`:GLITCH`)
@@ -1237,11 +1298,12 @@ A hall of reflections where nobody is quite where they seem. Hiding among the im
 
 > The eclipse seals the sanctum — Eclipse Finalis closes around the battlefield!
 
-A fractured obsidian crucible under a black sun. The eclipse never ends: the sun's heat is real, its light never reaches the ground. Fire and every creature of the dark thrive; light blinds whatever it touches; the moves and abilities that need daylight find none; the air turns cold, the wind dies, the spiders pull down their webs. And every turn the eclipse bears down a little harder on every Pokémon that stands under it. Only Mega Evolution, a corona, eyes that can look into it, or the old remedy of making a racket hold it off.
+A fractured obsidian crucible under a black sun. The eclipse never ends: the sun's heat is real, its light never reaches the ground. Fire and every creature of the dark thrive; light blinds whatever it touches; the moves and abilities that need daylight find none; the air turns cold, the wind dies, the spiders pull down their webs. And every turn the eclipse bears down a little harder on every Pokémon that stands under it, unless it belongs to the dark. Only Mega Evolution, a corona, eyes that can look into it, the old remedy of making a racket, or a turn in which nobody strikes hold it off.
 
 - The black sun: harsh sunlight from the moment the field appears, for good. No other weather can form (Rain Dance, Sandstorm, Hail, Drizzle, Sand Stream, Snow Warning, Primordial Sea, Delta Stream all fail), and Desolate Land's harsher sun gives way back to it. Fire-type moves x1.5, Water-type moves x0.5, Solar Beam and Solar Blade need no charge, Thunder and Hurricane are 50% accurate, as in any sun. Utility Umbrella shields its holder from it.
 - The eclipse's toll: at the end of every turn, every Pokémon that is not a Mega loses one stage of its highest stat among Attack, Defense, Sp. Atk and Sp. Def — and again the next turn, for as long as it stays out (switching out resets it, as with any stat change). Mega Evolving gives back everything it took. Clear Body, White Smoke, Full Metal Body, Hyper Cutter, Big Pecks, Mist and a Substitute stop it; Contrary turns it into a raise; Defiant and Competitive answer it every turn.
-- Spared the toll: Megas; Pokémon in a corona; Pokémon with Illuminate (a light of their own); Pokémon holding Black Glasses (eclipse glasses).
+- Spared the toll: Megas; Dark and Ghost types (creatures of the dark); Pokémon in a corona; Pokémon with Illuminate (a light of their own); Pokémon holding Black Glasses (eclipse glasses).
+- The truce: a turn in which neither side uses a damaging move is a truce. The eclipse takes nothing that turn, and every Pokémon on the field heals 1/8 of its HP (the Eclipse of Thales, 585 BC: two armies stopped fighting when day turned to night).
 - The old remedy: people banged pots and drums to scare off whatever was eating the sun. A Pokémon that uses a sound move (Hyper Voice, Bug Buzz, Snarl, Boomburst, Roar, Growl, Sing...) gets back one stage the toll took from it.
 - Creatures of the dark: Dark-type moves x1.3, Ghost-type moves x1.3. Fire-type moves burn twice as often (Flamethrower 20%, Fire Blast 20%, Lava Plume 60%...). The beast that eats the sun: biting moves (Crunch, Bite, the Fangs, Psychic Fangs, Jaw Lock...) x1.2.
 - Light in the dark: light moves never miss (the sun bends light around itself), and a light move that lands lowers the target's accuracy by one stage — Flash, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Power Gem, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash, Techno Blast, Doom Desire (Flash by two in all). Tail Glow flashes like a firefly at totality and blinds every foe. Keen Eye, Mind's Eye, Black Glasses and a corona keep the eyes clear.

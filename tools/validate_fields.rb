@@ -467,6 +467,38 @@ FieldEffects.registered.each do |id, entries|
   end
 end
 
+# Combos (015_FieldEffects_Combos.rb): every field they name exists, every move exists, a time is :day or :night.
+# The file is loaded on its own, with the engine methods it wraps stubbed.
+module FieldEffects
+  class << self
+    def check_move_transitions(*_a); end
+    def raw_state(*_a); end
+    def current(*_a); end
+    def night?; false; end
+  end
+end
+combo_file = File.join(PLUGIN_DIR, "015_FieldEffects_Combos.rb")
+if File.exist?(combo_file)
+  begin
+    load combo_file
+  rescue Exception => e
+    err("015_FieldEffects_Combos.rb", "failed to load: #{e.class}: #{e.message}")
+  end
+  if defined?(FieldEffects::COMBOS)
+    FieldEffects::COMBOS.each do |cid, c|
+      where = "015_FieldEffects_Combos.rb :#{cid}"
+      (c[:on] + [c[:to]]).each { |f| err(where, "unknown field :#{f}") if f != :NONE && !all_ids.include?(f) }
+      (c[:first] + c[:then]).each { |m| err(where, "unknown move :#{m}") if !MOVES.include?(m) }
+      err(where, ":when must be :day or :night") if c[:when] && ![:day, :night].include?(c[:when])
+      err(where, "turns a field into itself") if c[:on].include?(c[:to])
+      err(where, "no :message") if !c[:message]
+    end
+    FieldEffects::PLEDGE_FIELDS.each do |eff, r|
+      (r[:on] + [r[:to]]).each { |f| err("015 pledge #{eff}", "unknown field :#{f}") if f != :NONE && !all_ids.include?(f) }
+    end
+  end
+end
+
 # Seed items must exist in our PBS
 FieldEffects::SEED_ITEMS.each do |seed|
   err("pbs/items_fields.txt", "seed item :#{seed} is not defined") if !ITEMS.include?(seed)

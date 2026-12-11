@@ -20,6 +20,28 @@ module FieldEffects
 end
 Dir[File.join(PLUGIN_DIR, "1*.rb")].sort.each { |f| load f }
 R = FieldEffects.reg
+# Combos (015_FieldEffects_Combos.rb), with the engine methods it wraps stubbed.
+module FieldEffects
+  class << self
+    def check_move_transitions(*_a); end
+    def raw_state(*_a); end
+    def current(*_a); end
+    def night?; false; end
+  end
+end
+combo_file = File.join(PLUGIN_DIR, "015_FieldEffects_Combos.rb")
+load combo_file if File.exist?(combo_file)
+COMBO_LINES = Hash.new { |h, k| h[k] = [] }
+if defined?(FieldEffects::COMBOS)
+  FieldEffects::COMBOS.each_value do |c|
+    either = c.key?(:either_order) ? c[:either_order] : true
+    a = c[:first].map(&:to_s).join("/")
+    b = c[:then].map(&:to_s).join("/")
+    time = { :day => " by day", :night => " at night" }[c[:when]] || ""
+    line = "#{a} #{either ? '+' : 'then'} #{b}#{time}, within a round of each other → **#{R[c[:to]] ? R[c[:to]][:name] : c[:to]}**"
+    c[:on].each { |f| COMBO_LINES[f] << line }
+  end
+end
 
 # Rules whose trigger or destination is a proc: how to say them in words ([field, transition :id] => [trigger, dest]).
 DOC = {
@@ -95,6 +117,10 @@ R.each do |id, d|
     out << "- *Stage #{n}* (`#{s[:backdrop] || d[:backdrop]}`): #{s[:description]}"
     next if !s[:transitions] && !HOOK_CHANGES.dig(id, n)
     (Array(s[:transitions]).map { |t| line(id, t) }.uniq + Array(HOOK_CHANGES.dig(id, n))).each { |l| out << "  - #{l}" }
+  end
+  if !COMBO_LINES[id].empty?
+    out << "" << "**Combos:**"
+    COMBO_LINES[id].each { |l| out << "- #{l}" }
   end
   Array(d[:seed].is_a?(Hash) ? [d[:seed]] : d[:seed]).each do |s|
     bits = []

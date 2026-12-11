@@ -30,6 +30,11 @@ Plugin folder: `plugins/Prismfall Bosses/` (Essentials v21.1, Ruby 3.1-safe). `m
 - **Statuses.** While bars remain, `pbCanInflictStatus?`, `pbCanSynchronizeStatus?`, `pbCanSleepYawn?`,
   `pbCanConfuse?` and `pbCanAttract?` refuse the listed statuses ("{1}'s shield repelled the effect!"). Self-inflicted
   ones (Rest, Flame Orb) still work. EBDX's own boss immunity flag is switched off for our bosses so only this config applies.
+- **One-hit KOs (2026-12-11).** Fissure, Sheer Cold, Guillotine and Horn Drill, a Destiny Bond and a Perish Song
+  count down can each take one bar from a boss (they already stop at the bar), and only **once per boss per fight**:
+  whichever lands first spends it. After that the OHKO moves fail ("{1}'s shield repelled it! A one-hit KO only gets
+  through once."), Destiny Bond does nothing ("could not take it down again") and the boss's perish count is cleared.
+  `009_Bosses_KOLimit.rb`, `tools/harness/run_boss_ko.rb`. Reuben: "one rule we dont have / we should add that".
 - **AI.** Wild bosses get trainer skill 100 (best-skill v21 AI, `:ai_skill` to change). Trainer bosses use their trainer's
   skill (Core's difficulty floor applies). `:ai_script` forces moves per bar, turn by turn.
 - **Capture.** By default bosses can't be caught: Poké Balls are disabled (no ball is used up), and a thrown ball is deflected as a fallback.
