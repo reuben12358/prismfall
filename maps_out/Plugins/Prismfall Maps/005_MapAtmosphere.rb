@@ -252,7 +252,7 @@ module PrismfallMaps
     482 => [6, 4, 8, 0],   # Crownhaven - The Eighteen Gates
     483 => [6, 6, 10, 0],   # Upper Crownhaven - Basilica Close
     484 => [6, 4, 8, 0],   # Basilica of First Light
-    485 => [-14, -14, -4, 16],   # Basilica Crypts
+    485 => [-18, -16, -4, 18],   # Basilica Crypts
     486 => [6, 6, 8, 0],   # Accord Palace - Court of Wardens
     487 => [8, 4, 2, 0],   # Accord Palace - Sovereign's Throne Room
     488 => [6, 6, 8, 0],   # Accord Palace - Gallery of Plates

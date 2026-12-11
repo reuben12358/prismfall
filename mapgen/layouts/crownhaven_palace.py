@@ -485,10 +485,12 @@ def build_484():
 
 
 # =================================================================================================
-# 7. MAP 485 — BASILICA CRYPTS (37x35, TS 59 PF Rejuv Manor, :HOLLOW_CATHEDRAL)
+# 7. MAP 485 — BASILICA CRYPTS (37x52, TS 59 PF Rejuv Manor, :HOLLOW_CATHEDRAL)
+#    Includes hidden Sunken Reflection Vault (Morwen's Vigil, y=37..49) accessed via the
+#    secluded stone causeway behind Princess Maren's Tomb — Act V Hidden Kestrel Confrontation!
 # =================================================================================================
 def build_485():
-    W, H = 37, 35
+    W, H = 37, 52
     m = CrownhavenHall(W, H, seed=485, wall_pal='L', floor_pal='T', kit_default='cvL')
     R_box = m.room_box
 
@@ -501,8 +503,12 @@ def build_485():
     R_box(3, 13, 9, 22, FLOOR, 'L', 'T')
     # - East Sealed Archive of AF 290 (FLOOR)
     R_box(27, 13, 33, 22, FLOOR, 'L', 'T')
-    # - South Sanctuary Tomb of Princess Maren (First Sovereign, AF 0) surrounded by underground Cave Pool!
+    # - South Sanctuary Tomb of Princess Maren (First Sovereign, AF 0) flanked by underground spring pools
     R_box(9, 24, 27, 32, FLOOR, 'L', 'T')
+    # - Hidden Southern Causeway Bridge (y=33..36) slipping behind Maren's Tomb across the spring!
+    R_box(9, 32, 27, 36, FLOOR, 'L', 'T')
+    # - Secluded Sunken Reflection Vault ("Morwen's Vigil", y=37..49) — wide candlelit subterranean island!
+    R_box(5, 37, 31, 49, FLOOR, 'L', 'T')
 
     # Wide stone stairs descending from Entry Chamber into Hall of Sovereigns
     m.stairs(16, 9, w=5, n=3, c='.')
@@ -513,16 +519,29 @@ def build_485():
     m.floor_zone(10, 10, 26, 23, 'slate')
     m.floor_zone(3, 13, 9, 22, 'low')
     m.floor_zone(27, 13, 33, 22, 'low')
-    m.floor_zone(9, 24, 27, 32, 'slate')
-    m.floor_zone(14, 26, 22, 31, 'pave')      # Princess Maren's Tomb Apron
+    m.floor_zone(9, 24, 27, 36, 'slate')
+    m.floor_zone(14, 26, 22, 31, 'pave')       # Princess Maren's Tomb Apron
+    m.floor_zone(5, 37, 31, 49, 'slate')       # Hidden Sunken Reflection Vault (dark solemn slate!)
 
-    # Twin Underground Cave Pool Springs flanking Princess Maren's Tomb!
-    m.cls[26:32, 10:14] = 'w'
-    m.cls[26:32, 23:27] = 'w'
+    # Twin Underground Cave Pool Springs flanking Princess Maren's Tomb + Hidden Causeway Water!
+    m.cls[26:32, 9:14]  = 'w'
+    m.cls[26:32, 23:28] = 'w'
+    m.cls[32:37, 9:17]  = 'w'                  # West water flanking hidden 3-wide causeway (x=17..19)
+    m.cls[32:37, 20:28] = 'w'                  # East water flanking hidden 3-wide causeway
+    # Deep mirror-still subterranean water wrapping ALL sides of the Sunken Reflection Island!
+    m.cls[37:50, 5:11]  = 'w'                  # West reflection basin (flush to west stone wall!)
+    m.cls[37:50, 26:32] = 'w'                  # East reflection basin (flush to east stone wall!)
+    m.cls[47:50, 5:32]  = 'w'                  # South reflection horizon directly behind Morwen's Vigil!
+    m.cls[37:39, 11:16] = 'w'                  # NW water inlet carving island silhouette
+    m.cls[37:39, 21:26] = 'w'                  # NE water inlet carving island silhouette
 
     m.gold_inlay(14, 26, 22, 31)
     m.gold_line([(18, y) for y in range(13, 27)], kind='v')
     m.rug('B', 16, 27, 20, 30, medallion=True)
+
+    # Subtle golden ritual ring inlaid into the dark slate sparring court of the Sunken Reflection Vault
+    m.gold_inlay(13, 40, 23, 45)
+    m.gold_line([(18, y) for y in range(33, 40)], kind='v')
 
     # Entry Staircase ascending to 484 Basilica of First Light
     for dx, k in enumerate('lmr'):
@@ -562,6 +581,22 @@ def build_485():
         m.on('nr_col', px, py)
     for bx, by in ((15, 12), (21, 12), (15, 22), (21, 22), (16, 6), (20, 6)):
         m.on('fw_brazier', bx, by)
+
+    # Sunken Reflection Vault (Morwen's Vigil) Architecture & Candlelit Framing:
+    # - Four corner monumental colonnade pillars framing the 16x12 viewport cleanly (seated 100% on stone)
+    for px, py in ((12, 39), (24, 39), (12, 45), (24, 45)):
+        m.on('nr_col', px, py)
+    # - Four warm eternal braziers lighting the central reflection sparring court
+    for bx, by in ((14, 40), (22, 40), (14, 45), (22, 45)):
+        m.on('fw_brazier', bx, by)
+    # - Flanking tall candelabras beside the hidden causeway entrance & unmarked vigil stone
+    for cx, cy in ((16, 39), (20, 39), (16, 45), (20, 45)):
+        m.on('mn_candelabra', cx, cy)
+    # - Weathered ancient ruins flanking the outer east/west island rim (exact mirror symmetry around x=18)
+    m.on('nr_ruin', 11, 43)
+    m.on('nr_ruin', 23, 43)
+    # - Morwen Vane's Unmarked Vigil Stone overlooking the southern mirror water (solid!)
+    m.on('mn_plinth', 18, 45)
 
     E = []
     # Bidirectional Entry Stair -> 484 Basilica of First Light
@@ -603,29 +638,90 @@ def build_485():
         'pages': [{'trigger': 'action', 'commands': [{'script': archive_rb}]}],
     })
 
-    # Crypt NPCs & Collectibles
+    # Morwen's Unmarked Vigil Stone at the southern rim of the Sunken Reflection Vault
+    E.append(CC._sign('Unmarked Vigil Stone', (18, 45),
+                      "An unmarked plinth of pale Ferrow granite set quietly beside the reflection spring.\n"
+                      "Fresh beeswax has run down one corner—someone has kept a taper lit here long after the Choir sealed the AF 290 records."))
+
+    # Crypt NPCs & Collectibles (Dusk Stone relocated to West Vault [8, 20] so Maren's Tomb & Reflection Vault stay clean!)
     E.append(CC._make_npc('Crypt Keeper', (16, 15), 'NPC 27', 'right', [
         "Crypt Keeper: Every Sovereign before Valen rests down here in cool silence. Look closely at the dates on their stones — the Blessing never gave anyone a long life.",
-        "Crypt Keeper: Princess Maren lies at the southern spring. She never wanted a statue in the square — only running water and honest stone.",
+        "Crypt Keeper: Princess Maren lies at the southern spring. Beyond her tomb lies an old sunken basin where the water never ripples — hardly a soul walks down that causeway anymore.",
     ]))
     E.append(CC._make_npc('Choir Historian', (28, 18), 'trainer_PSYCHIC_F', 'right', [
         "Historian: The Choir's official scrolls say the AF 290 Glassfall was a Warden's fault... yet this sealed plinth in the east vault tells a very different truth.",
     ]))
     E.append(CC._visible_item((7, 17), 'SPELLTAG', name='Item SpellTag'))
     E.append(CC._visible_item((30, 21), 'DAWNSTONE', name='Item DawnStone'))
-    E.append(CC._visible_item((15, 29), 'DUSKSTONE', name='Item DuskStone'))
+    E.append(CC._visible_item((8, 20), 'DUSKSTONE', name='Item DuskStone'))
     E.append(CC._hidden_item((21, 19), 'MAXREVIVE', name='Hidden MaxRevive'))
+
+    # Hidden Act V Pre-Festival Kestrel Confrontation in the Sunken Reflection Vault [18, 42]
+    kestrel_rb = (
+        'kmg = defined?(Prismfall::KestrelMemoryGauntlet) ? Prismfall::KestrelMemoryGauntlet : nil\n'
+        'if $game_switches[971]\n'
+        '  pbMessage(_INTL("The reflection water lies still beneath the braziers. Beside the unmarked stone rests a single cracked brass clasp—and nothing else."))\n'
+        'elsif kmg && kmg.festival_started?\n'
+        '  pbMessage(_INTL("The sunken dais is empty. Six faint scorch-rings and a torn strip of Meridian black cloth lie beside the water."))\n'
+        'elsif kmg && kmg.eligible_for_secret_fight?(route: :normal)\n'
+        '  Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)\n'
+        '  pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: ...Quiet down here, isn\'t it? Half the Choir walks past Maren\'s tomb every week and never once looks past the water."))\n'
+        '  pbMessage(_INTL("\\\\pf[KESTREL,sad,,Kestrel Vane]Kestrel: You read the sealed ledger in the east vault, didn\'t you? Funny—twelve years I let Voss bolt Meridian\'s iron to my arm thinking my mother dropped her Plate. Turns out she just stepped in front of a five-year-old kid so the light wouldn\'t take us both."))\n'
+        '  pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Tomorrow the opening bells ring across Crownhaven. Voss wants me standing under his marble banners in black-and-gold like his prize hound. I\'m not giving him that show. The second those horns blow, I\'m done with his dais."))\n'
+        '  pbMessage(_INTL("\\\\pf[KESTREL,angry,,Kestrel Vane]Kestrel: Before I cut loose from this city... there\'s one unfinished match from Wayfarer Meadow I refuse to leave behind. No crowds, no referees, no Choir watching from the balcony. Just the two of us."))\n'
+        '  if pbConfirmMessage(_INTL("Step onto the reflection dais and settle things with Kestrel?"))\n'
+        '    kmg.run(route: :normal)\n'
+        '  else\n'
+        '    pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: I\'ll stay by the water until the opening bells sound. Don\'t keep me waiting too long."))\n'
+        '  end\n'
+        'else\n'
+        '  pbMessage(_INTL("\\\\pf[KESTREL,sad,,Kestrel Vane]Kestrel: Just needed somewhere nobody from Meridian could find me before tomorrow. Leave me with the water a little while."))\n'
+        'end'
+    )
+    E.append({
+        'type': 'event',
+        'name': 'Ch20: Hidden Crypt Alcove (Kestrel)',
+        'at': [18, 42],
+        'pages': [
+            {
+                'trigger': 'action', 'move': 'fixed', 'through': True,
+                'commands': [
+                    "Cold spring water mirrors the flickering braziers around this sunken island. Faint scorch-rings scar the center stones where someone trained alone.",
+                ],
+            },
+            {
+                'cond': {'switch': 970},
+                'graphic': {'sprite': 'KESTREL', 'dir': 'down'},
+                'trigger': 'action', 'move': 'fixed', 'through': False,
+                'commands': [{'script': kestrel_rb}],
+            },
+            {
+                'cond': {'switch': 156},
+                'trigger': 'action', 'move': 'fixed', 'through': True,
+                'commands': [
+                    "The sunken dais is empty. Six faint scorch-rings and a torn strip of Meridian black cloth lie beside the water.",
+                ],
+            },
+            {
+                'cond': {'switch': 971},
+                'trigger': 'action', 'move': 'fixed', 'through': True,
+                'commands': [
+                    "The reflection water lies still beneath the braziers. Beside the unmarked stone rests a single cracked brass clasp—and nothing else.",
+                ],
+            },
+        ],
+    })
 
     m.paint()
     Lr = RC.resolve(m.L, TID_MANOR)
-    _apply_interior_wall_ao(Lr, TID_MANOR, skip_pts=[(18, 5), (21, 19)])
+    _apply_interior_wall_ao(Lr, TID_MANOR, skip_pts=[(18, 5), (21, 19), (18, 42)])
     Lr[2, 19, 21] = 0
 
     PG.guard(Lr, TID_MANOR, [tuple(e['at']) for e in E], 'Map 485 Basilica Crypts')
     CC._verify_map_strict(
         Lr, TID_MANOR, E, start=(18, 6), label='485 Basilica Crypts',
         check_rubric=False, outdoor=False,
-        must_be_clear=[(18, 5), (18, 6), (18, 12), (18, 25)],
+        must_be_clear=[(18, 5), (18, 6), (18, 12), (18, 25), (18, 34), (18, 41), (18, 42), (17, 42), (19, 42)],
         max_cut_pct=2.0,
     )
 
@@ -635,7 +731,7 @@ def build_485():
         'parent': 480,
         'bgm': 'Cave',
         'map_audio': {'bgm': 'Dungeon - Ruins', 'bgs': ''},
-        'tone': [-14, -14, -4, 16],
+        'tone': [-18, -16, -4, 18],
         'metadata': {
             'ShowArea': True,
             'MapPosition': CH_POS,
@@ -645,7 +741,7 @@ def build_485():
         'events': E,
     }
     CC._write_spec(485, Lr, spec, '485_basilica_crypts.yaml',
-                   '# GENERATED by mapgen/layouts/crownhaven_palace.py (Batch 5C-1 Grand v2): 485 Basilica Crypts (37x35, TS 59).\n')
+                   '# GENERATED by mapgen/layouts/crownhaven_palace.py (Batch 5C-1 Grand v2 + Act V Hidden Sunken Reflection Vault): 485 Basilica Crypts (37x52, TS 59).\n')
     return Lr
 
 
