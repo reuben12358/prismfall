@@ -596,24 +596,46 @@ conduct and cools. So the field has two stages:
 | -> Frozen Lake: 3 big Ice moves | keep | the flood freezes; Isenmar's Lapras |
 | -> Desert Superbloom: the tide runs out | keep | |
 
-### Eclipse Finalis (third version, 2026-12-10: the Eclipsed status)
+### Eclipse Finalis (third version, 2026-12-10: the Eclipsed status, the fade, moves by the clock)
 Built the way Rejuvenation builds Deux Finalis (a status of the field's own with its inflict, immune, cure and
-feed lists), on the clock the second version gave it. Nothing is taken from Deux Finalis itself.
+feed lists, and a tail of single-move rules), on the clock the second version gave it. Nothing is taken from Deux
+Finalis itself. The fade and the move rules of the second table were added the same evening, at Reuben's word
+("dropping random stats of Pokémon on the field unless they are a certain type", "more moves getting buffed/nerfed
+around the concept of eclipse").
 
 | Rule / transition | Verdict | Reason |
 |---|---|---|
 | **Eclipsed**, the field's own status: no second type, healing halved, no guard against slicing moves | keep | the shadow hides half of a Pokémon; wounds close slowly in the dark; nobody parries a blade they cannot see |
+| **The fade**: an Eclipsed Pokémon loses one stage of a random stat at the end of every round | keep | what the shadow covers dims a little more each round; the flare gives it all back, so the clock has a tide |
 | Dark moves, Ghost moves and slicing moves x1.3 into an Eclipsed Pokémon | keep | what lives in the dark hunts what is lost in it |
-| Shadow moves Eclipse what they damage (Night Slash, Shadow Ball, Shadow Claw, Shadow Sneak and nine more) | keep | they throw the shadow |
-| Dark and Ghost types cannot be Eclipsed; nor can Illuminate, Keen Eye, Mind's Eye, Compound Eyes | keep | born to the dark, or able to see in it |
+| Shadow moves Eclipse what they damage (Night Slash, Shadow Ball, Shadow Claw, Shadow Sneak and eight more); so do moon moves (Moonblast, Moongeist Beam, Blood Moon) | keep | they throw the shadow; the moon is what casts it |
+| Dark and Ghost types cannot be Eclipsed; nor can Keen Eye, Mind's Eye, Compound Eyes, Tinted Lens; Illuminate covers its allies too | keep | born to the dark, able to see in it, wearing eclipse glasses, or carrying a lamp |
 | Dark Aura, Shadow Tag, Bad Dreams Eclipse the other side on entry; contact with King's Shield Eclipses the attacker | keep | abilities that cast a shadow; the Sovereign's shield has one |
-| A light move burns the user's own Eclipse off (Flash, Dazzling Gleam, Flash Cannon, Solar Beam and twelve more) | keep | the cure is light, and it costs a move |
+| Safeguard keeps moves and abilities from Eclipsing its side; a Substitute takes the shadow | keep | it is a status, and those are what stop one |
+| A light move burns the user's own Eclipse off (Flash, Dazzling Gleam, Flash Cannon, Power Gem and nine more); Flash lights its allies | keep | the cure is light, and it costs a move |
 | The Clock: Penumbra 2 rounds, Totality 2, Diamond Ring 1, called a round ahead | keep | an eclipse is a sequence, not a state |
 | Totality: every Pokémon that can be Eclipsed is; light moves x1.5 | keep | the sun is gone; a light in full dark is blinding |
 | Diamond Ring: every Eclipse is driven off; every stat change burns away; every hit that round is a critical hit | keep | the flare wipes the slate and hides nothing |
 | Syzygy: attacker, move and target of one type = super effective | keep | three bodies in one line |
 | No sunlight: the sun ends with the field and cannot be called | keep | it is an eclipse |
-| Magical Seed: +1 Def, +1 Sp. Def, stat changes survive the flare while the holder stays in | keep | a corona |
+| Magical Seed: +1 Def, +1 Sp. Def, no fade, and stat changes survive the flare while the holder stays in | keep | a corona |
+
+| Single moves | Verdict | Reason |
+|---|---|---|
+| Sun-fed moves starve in Totality: Solar Beam and Solar Blade x0.5; Morning Sun, Synthesis, Moonlight heal a quarter | keep | there is no sun to draw on (moonlight is sunlight too) |
+| ...and drink the flare in the Diamond Ring's round: Solar Beam and Solar Blade at once and x1.5, the heals two thirds, Growth +2, Weather Ball a doubled Fire move | keep | the first light back is the hardest |
+| Black Hole Eclipse brings Totality at once | keep | it is named for it; Kestrel's Absol carries Darkinium Z |
+| Sucker Punch never fails against an Eclipsed target | keep | it cannot see the blow coming, whatever it meant to do |
+| Hex x2 against an Eclipsed target (in place of the x1.3) | keep | Hex doubles against a status, and this is one |
+| Phantom Force and Shadow Force strike in one turn in Totality | keep | the user is unseen already |
+| Night Shade x1.5 in Totality | keep | a deeper night |
+| Chlorophyll, Solar Power, Flower Gift, Leaf Guard, Harvest never wake | keep | follows from "no sunlight"; said in the notes so nobody brings a sun team |
+| Sleep moves never miss in Totality | **not added** | animals do go quiet in totality, but it would let the challenger put Kestrel's team to sleep on a timer |
+| Stars come out in Totality (star moves boosted) | **not added** | the Starlight Arena's ground |
+| A blanket accuracy drop for Eclipsed Pokémon | **not added** | the fade already makes the shadow cost something, without dice on every move |
+
+| Cut from earlier versions | Verdict | Reason |
+|---|---|---|
 | Totality swallows EVERY second type, the boss's Ghost type included (second version) | **cut** | the Sovereign lost her own immunities in her own arena; now the dark types keep theirs |
 | Blades x1.5 and +1 crit; Dark / Steel / Ghost x1.3; Dragon x1.25; prism moves x1.25; Z-moves x1.2 (first version) | **cut** | flat boosts are what every other arena already does |
 | Knockout Surge (+1 offence on a knockout) | **cut** | the Colosseum's knockout rule |

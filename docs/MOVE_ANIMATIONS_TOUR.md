@@ -56,5 +56,15 @@ sides in the engine afterwards with frames kept: 18 animations, 0 flags. Grassy 
 field, Misty Terrain still pink, Frenzy Plant runs on its own green backdrop, Flower Trick streams petals from the
 user to the target. Now: 651 own, 160 borrowed, 43 generic.
 
+**Z-moves, 2026-12-10 night.** A Z-move used to replay the animation of the move it was made from (the Z-Power
+plugin swapped the ID), so the rows wired to the Z-moves' own names were never reached in a battle. Now the plugin
+plays the Z-move's own animation when the scene has one, after a Z-Power surge in the colour of the move's type
+(`017_Bridge_ZPowerSurge.rb`, the common animation `ZPower`). Three Z-moves moved off a weak generic: Savage
+Spin-Out to Megahorn, Never-Ending Nightmare to Shadow Force, All-Out Pummeling to Close Combat by name.
+`ANIM_Z=1` makes the tour play each Z-move with its surge: all 21 from both sides, 42 animations, 0 flags (no
+exception, no sprite left tinted, moved or hidden after the surge). Three battles with a Z-move then ran in the
+engine without an exception (`battlecheck`, `BC_ONLY=z_user,z_gym,p_z`). `docs/zmove_surge.gif` shows two of them.
+Now: 651 own, 163 borrowed, 40 generic.
+
 Run it again: `ANIM_DIR=player,foe ANIM_FOE=wired RUN=<run copy> DISPLAY_NUM=<n> bash tools/harness/visual/intro/run_intro.sh --capture tools/harness/visual/animtour/010_AnimTour.rb --plan animtour`
 (about an hour; `ANIM_ONLY=wired` plays only the 204 moves without their own animation).

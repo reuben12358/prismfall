@@ -10,6 +10,11 @@ exact but along those lines / fix the one thing I found / find the inconsistent 
 the THIRD version of the field (the Eclipsed status), §2 has three more animation fixes, §3 is resolved, and §5 is
 new (sets I changed on your trainers, and one quest that measures too hard).
 
+**Updated again at night** after Reuben's next message ("more moves getting buffed/nerfed around the concept of
+eclipse", "start dropping random stats of Pokémon on the field unless they are a certain type", "z moves dont really
+have a special animation to them", and on Kestrel: "I think its balanced just fine"): §1 has the fade and the
+single-move rules, the Phase 3 question is closed, and §6 is new (the Z-Power surge, and what it needs from you).
+
 ## 1. Eclipse Finalis
 
 `plugins/Prismfall Field Effects/148_Field_EclipseFinalis.rb` is rewritten (twice today; this is the third version).
@@ -20,16 +25,19 @@ rule is copied from Deux Finalis.
 
 | | |
 |---|---|
-| **Eclipsed** (the field's status) | no second type (attack, defence, STAB, grounding); healing halved; no guard against slicing moves; ×1.3 from Dark moves, Ghost moves and slicing moves |
-| Inflicted by | **shadow moves** on what they damage (Night Slash, Night Daze, Night Shade, Shadow Ball, Shadow Claw, Shadow Sneak, Shadow Punch, Shadow Force, Shadow Bone, Phantom Force, Spectral Thief, Moongeist Beam, Ominous Wind); **Dark Aura, Shadow Tag, Bad Dreams** on the other side when their bearer enters; **contact with King's Shield**; and **Totality** on everything that can have it |
-| Immune | **Dark- and Ghost-types**; Illuminate, Keen Eye, Mind's Eye, Compound Eyes |
-| Lifted by | leaving the field; the Diamond Ring's flare; using a **light move** (Flash, Tail Glow, Morning Sun, Moonlight, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Solar Beam, Solar Blade, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash) |
+| **Eclipsed** (the field's status) | no second type (attack, defence, STAB, grounding); healing halved; no guard against slicing moves; ×1.3 from Dark moves, Ghost moves and slicing moves; and **the fade**: one random stat (Atk, Def, SpA, SpD, Spe) falls a stage at the end of every round |
+| Inflicted by | **shadow moves** on what they damage (Night Slash, Night Daze, Night Shade, Shadow Ball, Shadow Claw, Shadow Sneak, Shadow Punch, Shadow Force, Shadow Bone, Phantom Force, Spectral Thief, Ominous Wind) and **moon moves** (Moonblast, Moongeist Beam, Blood Moon); **Dark Aura, Shadow Tag, Bad Dreams** on the other side when their bearer enters; **contact with King's Shield**; and **Totality** on everything that can have it |
+| Immune | **Dark- and Ghost-types**; Keen Eye, Mind's Eye, Compound Eyes, Tinted Lens; Illuminate, which covers its allies too |
+| Blocked by | Safeguard (moves and abilities; not Totality); a Substitute takes the mark. The fade is stopped by whatever stops a stat drop (Clear Body, Mist, a Substitute), turned around by Contrary, held off by a corona |
+| Lifted by | leaving the field; the Diamond Ring's flare; using a **light move** (Flash, Tail Glow, Dazzling Gleam, Flash Cannon, Luster Purge, Mirror Shot, Signal Beam, Aurora Beam, Power Gem, Photon Geyser, Prismatic Laser, Light of Ruin, Lumina Crash). Flash lights the user's allies too |
 | **The Clock** | five rounds, over and over: Penumbra (1-2), Totality (3-4), Diamond Ring (5). Every change is called the round before |
-| **Totality** | everything that can be Eclipsed is; light moves ×1.5 |
-| **Diamond Ring** | the flare drives every Eclipse off and burns every stat change on the field away; every damaging move that round is a critical hit |
+| **Totality** | everything that can be Eclipsed is; light moves ×1.5; Phantom Force and Shadow Force strike in one turn; Night Shade ×1.5 |
+| **Diamond Ring** | the flare drives every Eclipse off and burns every stat change on the field away (faded stats come back); every damaging move that round is a critical hit |
+| Sun-fed moves | Totality: Solar Beam and Solar Blade ×0.5; Morning Sun, Synthesis, Moonlight heal a quarter. Ring's round: Solar Beam and Solar Blade fire at once for ×1.5, the heals restore two thirds, Growth +2, Weather Ball a doubled Fire move |
+| Single moves | **Black Hole Eclipse brings Totality at once**; Sucker Punch never fails against an Eclipsed target; Hex ×2 against one (in place of the ×1.3) |
 | **Syzygy** (always) | attacker, move and target share a type: that type is super effective against itself |
 | No sunlight | the sun ends with the field and cannot be called |
-| **Magical Seed** | +1 Def, +1 Sp. Def, and a corona: the holder's stat changes survive the flare while it stays in |
+| **Magical Seed** | +1 Def, +1 Sp. Def, and a corona: the holder does not fade, and its stat changes survive the flare while it stays in |
 
 What this does for the fight: Morwen is a Ghost-type, so she is never Eclipsed. She keeps both types and her King's
 Shield through Totality (the second version took her Ghost type there), her Shadow Sneak and Shadow Claw put the
@@ -38,6 +46,11 @@ Absol is immune and marks with Night Slash; Gallade marks with Night Slash and c
 marks with Shadow Ball and has the light move. Your rosters needed no change: `design/TRAINER_FIELD_PLAYBOOK.md` §12
 goes through all seven. The one member the field works against is Salamence (Eclipsed, it is a grounded pure
 Dragon); if you want it on the right side of the rule, Shadow Claw over Fire Blast would do it. Yours.
+
+Two things the new rules do for your fight without a line changed in it: in Phase 2 Absol holds Darkinium Z, so the
+moment it uses **Black Hole Eclipse the arena goes to Totality**, whatever the clock said; and every Pokémon you
+wrapped in a corona (`ward_from_flare!`) is also safe from the fade, so the challenger's team fades and his does
+not. A line for the first could be worth writing ("Then let it be night.").
 
 Cut along the way: blades ×1.5 and +1 crit, Dark/Steel/Ghost ×1.3, Dragon ×1.25, prism moves ×1.25, Z-moves ×1.2,
 Knockout Surge, the rain rules, Fairy neutrality, the healing penalty, King's Shield's heal, the on-entry Focus
@@ -56,19 +69,17 @@ went is in `design/FIELD_LOGIC_AUDIT.md` (last section).
 
 ### How hard Kestrel is now, on v8
 
-`design/TRAINER_FIELD_PLAYBOOK.md` §12 has the table (AI on both sides, three Lv 95 teams, 30 battles a cell, now
-measured on the playable base).
+`design/TRAINER_FIELD_PLAYBOOK.md` §12 has the table (AI on both sides, three Lv 95 teams of six with no
+legendaries, 30 battles a cell, measured on the playable base).
 
 - **Phase 2**: no test team won a battle on any version. His Megas knocked out of six: 1.1 / 0.5 / 1.0 on your field,
-  1.5 / 1.2 / 1.0 on the third version (balanced / setup / mirror-type team).
-- **Phase 3 is still much easier than on your field, and you should decide what to do about it.** Against a fresh
-  team, v8's Morwen (two pips, Spooky Plate) won 15, 30 and 2 battles of 30 on your field; on the third version she
-  wins 0, 0 and 3, costing the team 1.4 to 3.8 Pokémon (the status made her about half a Pokémon more expensive for
-  a team that guards and heals). Your field gave her a critical hit on every blade (x2.25 with the blade boost), a
-  heal on King's Shield and +1 Attack per knockout; those are gone, and two pips were tuned with them. She does meet
-  a depleted team in the real fight, so she is not a formality, but she is no longer a wall. The lever is hers, not
-  the field's: a third pip, +2 on the Mega surge, or a Weakness Policy back. Your call and Reuben's; I have not
-  touched it.
+  1.4 / 0.7 / 0.8 now (balanced / setup / mirror-type team). The fade is what took the last two down from 1.2 / 1.0.
+- **Phase 3**: against a fresh team v8's Morwen won 15, 30 and 2 battles of 30 on your field; now she wins 2, 0 and
+  4, costing the team 1.7 to 3.8 Pokémon.
+- **Reuben has settled it: "I think its balanced just fine."** He points out that the recorded runs that made the
+  fight look easy used legendaries the player cannot have and more than six Pokémon. Morwen stays as you built her.
+  (For your recordings: six Pokémon, nothing legendary, level cap 90-95, or the footage says something the game
+  does not.)
 
 ### For you: the presentation
 
@@ -91,7 +102,8 @@ Asks, in order of how much they would help the player read the fight:
    (`on_phase` with `phase == :ring`), back to your current tone in Penumbra.
 3. **The status itself**: there is no icon for Eclipsed. It needs one on the databox (a black disc with a thin
    gold rim would read at a glance) for every index in `:eclipsed`, and the second type icon dimmed wherever the
-   battle UI shows types. Without it the player learns who is Eclipsed only from the "was eclipsed!" line.
+   battle UI shows types. Without it the player learns who is Eclipsed only from the "was eclipsed!" line. The
+   fade uses the engine's own stat-drop animation and "X's Attack fell!" line, so it already shows.
 4. **A corona** on battlers listed in `:warded` (Kestrel's side has it from entry; the player's seed holder too).
 5. Sound: a low drone into Totality, a bell or glass ring for the flare, a short dark sting when a Pokémon is
    Eclipsed outside Totality ("{1} was eclipsed!") and a bright one when a light move burns it off.
@@ -113,8 +125,8 @@ write. The walkthrough paragraph and the Morwen tip are rewritten again for the 
 
 ### Tests
 
-`tools/harness/run_eclipse_finalis.rb` is rewritten for the third version (90 checks, both sides scripted move by
-move). `run_kestrel_k5.rb` passes unchanged, and twelve rounds against his Phase 1 six on the field ran in the real
+`tools/harness/run_eclipse_finalis.rb` is rewritten for the third version (126 checks, both sides scripted move by
+move, a double battle for Flash and Illuminate). `run_kestrel_k5.rb` passes unchanged, and twelve rounds against his Phase 1 six on the field ran in the real
 engine with no exception.
 
 ## 2. Move animations
@@ -236,4 +248,49 @@ eight of them to Officer Corran's dragons in the last bout, two each to Senna an
 a person would do better, but a quest whose outcome flips on one move of the first opponent is tuned on the edge.
 The test no longer depends on it (its lead cannot be knocked out; the checks are about order, rewards and rules).
 Worth a look from you: a heal after bout 4, or Corran a level or two lower.
+
+## 6. Z-moves had no presentation of their own. They have a first one now; the art is yours
+
+Reuben: "z moves dont really have a special animation to them, we should look into it". He was right twice over.
+A Z-move was two lines of text followed by the animation of **the move it was made from**: Gigavolt Havoc made
+from Thunderbolt played Thunderbolt. The bigger animations I had wired to the Z-moves' own names in the morning
+were never reached in a battle.
+
+What is in now, all from pieces Elite Battle DX already ships (no new art, no new sound):
+
+- **The surge** (`plugins/Prismfall EBDX Bridge/017_Bridge_ZPowerSurge.rb`, the common animation `ZPower`): between
+  "surrounded itself with its Z-Power!" and "unleashed its full-force Z-Move!" the databoxes go, the camera closes
+  on the user, light gathers into it while an aura **in the colour of the move's type** rises around it, rays break
+  out, the screen flashes in that colour, the scene shakes and the user cries out. About 2.5 seconds. It is built
+  like EBDX's Aura Flare, from the Mega Evolution sprites (`ebMega001`-`006`).
+- **The move itself** now plays the animation filed under the Z-move's own name (`Prismfall Z-Power/002`): Inferno
+  Overdrive is Fire Blast, Black Hole Eclipse is Dark Void, Bloom Doom is the big Frenzy Plant, Tectonic Rage is
+  Precipice Blades, and so on. All 21 have a row in `016_Bridge_MoveAnimWiring.rb`; three that were on a weak
+  generic moved up (Savage Spin-Out to Megahorn, Never-Ending Nightmare to Shadow Force, All-Out Pummeling to
+  Close Combat by name).
+- Checked: all 21 Z-moves with their surge from both sides in the engine (42 animations, no flag), three real
+  battles with a Z-move (a trainer's, Celestine's Mimikyu, the player's), and a headless check that the surge sits
+  between the two lines. `docs/zmove_surge.gif` shows Inferno Overdrive and Black Hole Eclipse.
+
+**What it needs from you**, in order of how much it would add. The code already looks for the first three and uses
+them when the file exists:
+
+1. **A symbol at the burst.** `Graphics/EBDX/Animations/Moves/zpower_symbol_<TYPE>.png` (one per type: the crystal's
+   sigil, drawn over the user as the flash peaks) or one `zpower_symbol.png` for all types. Today the burst shows
+   EBDX's generic impact star tinted in the type's colour.
+2. **A sound.** `Audio/SE/Anim/ZPower.ogg` plays at the burst in place of the user's cry.
+3. **The colours** are in `Z_SURGE_COLORS` in that file, close to your Prism Arena HUD's. Change them freely.
+4. **The trainer.** In the games the trainer strikes the Z-pose with the ring. A cut-in of the trainer (your VS
+   cut-in art would do) before the surge is the piece that would make it read as "the trainer's one big call".
+   Say the word and I will add the hook for it (`PrismfallZ.surge_info(battle)` gives the user, the move and the
+   type; the trainer is the battler's owner).
+5. **Bespoke Z-move animations.** The 18 type Z-moves and the three species ones are still borrowed from the
+   biggest ordinary move of their type. An animation defined under the Z-move's own ID
+   (`EliteBattle.defineMoveAnimation(:INFERNOOVERDRIVE) do ... end`) replaces the borrowed one by itself. If you
+   only do a few, do the ones your bosses use: Kestrel's six (Black Hole Eclipse, Corkscrew Crash, Devastating
+   Drake, Shattered Psyche, Twinkle Tackle, All-Out Pummeling), Celestine's Let's Snuggle Forever, Vesper's
+   Extreme Evoboost.
+6. A full-screen break like your `MEGAEVOLUTION2` shatter (`PrimegaShatter.define(:ZPOWER2, ...)`) with a Z symbol
+   and backdrop would be the top tier. It needs a symbol and a background texture; the call would go where the
+   surge is now.
 

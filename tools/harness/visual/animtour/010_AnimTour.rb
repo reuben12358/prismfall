@@ -10,6 +10,8 @@
 #   ANIM_FOE=wired                    with ANIM_DIR=player,foe: the foe's side only for moves without their own animation
 #   ANIM_SHOTS=KINGSSHIELD,THUNDER    keep every 4th frame of these in Captures/anim_<MOVE>
 #   ANIM_FROM=BATONPASS               start at that move, in PBS order (to resume a tour)
+#   ANIM_Z=1                          Z-moves get their Z-Power surge first (the common animation "ZPower", as in a
+#                                     battle), so a tour of ANIM_ONLY=<the Z-moves> shows what the player sees
 # One line per move and direction in demo.log:
 #   ANIM <MOVE> <player|foe> <own|alias|generic|tackle>:<ANIMATION> <seconds> [flags]
 # Flags:  EXCEPTION <class: message>   the scene raised
@@ -86,6 +88,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("animtour")
       dirs = (ENV["ANIM_DIR"] || "player").split(",")
       foe_only_wired = (ENV["ANIM_FOE"] == "wired")           # the foe's side only for moves without their own animation
       shots = ENV["ANIM_SHOTS"].to_s.split(",").map { |x| x.strip.to_sym }
+      zids  = (ENV["ANIM_Z"] == "1" && defined?(PrismfallZ)) ? PrismfallZ.zmove_ids : []
       DemoRun.log("anim tour: #{ids.length} moves, directions #{dirs.inspect}, #{anims.count { |_k, v| v.is_a?(Proc) }} animations, " \
                   "#{anims.count { |_k, v| v.is_a?(Symbol) }} aliases")
       flagged = 0
@@ -104,6 +107,15 @@ if ENV["DEMO_PLAN"].to_s.start_with?("animtour")
           if shots.include?(id)
             DemoRun.record("anim_#{id}#{dir == 'foe' ? '_foe' : ''}")
             DemoRun.every = 4
+          end
+          if zids.include?(id)
+            battle.instance_variable_set(:@prismfall_z_surge, { :type => data.type, :move => id, :user => user.index })
+            begin
+              scene.pbCommonAnimation("ZPower", user, nil)
+            rescue Exception => e
+              raise if e.is_a?(SystemExit)
+              flags << "EXCEPTION in the surge #{e.class}: #{e.message.to_s[0, 160]} @ #{(e.backtrace || []).first(2).join(' < ')[0, 200]}"
+            end
           end
           stages.each do |hit|
             begin

@@ -72,6 +72,8 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 2 ---
     |   [Machoke 76/76 | Carkol 63/63]
+    |   The opposing Carkol used Tackle!
+    |     HP Machoke (player): 76 -> 70 / 76
     |   Machoke used Karate Chop!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Carkol (foe): 63 -> 0 / 63
@@ -99,7 +101,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The crowd roars as the fighters enter the pit!
     | 
     | --- Turn 1 ---
-    |   [Machoke 76/76 | Capsakid 52/52]
+    |   [Machoke 70/76 | Capsakid 52/52]
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Capsakid (foe): 52 -> 0 / 52
@@ -115,8 +117,10 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     >> sent out (foe): Houndour Lv.20 [EARLYBIRD]
     | 
     | --- Turn 2 ---
-    |   [Machoke 76/76 | Houndour 52/52]
-    |   Machoke used Karate Chop!
+    |   [Machoke 70/76 | Houndour 52/52]
+    |   The opposing Houndour used Incinerate!
+    |     HP Machoke (player): 70 -> 52 / 76
+    |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Houndour (foe): 52 -> 0 / 52
     |   It's super effective!
@@ -143,33 +147,13 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The crowd roars as the fighters enter the pit!
     | 
     | --- Turn 1 ---
-    |   [Machoke 76/76 | Salandit 54/54]
+    |   [Machoke 52/76 | Salandit 54/54]
     |   The opposing Salandit used Sweet Scent!
     |     (anim: StatDown)
     |   Machoke's evasiveness harshly fell!
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
-    |     HP Salandit (foe): 54 -> 25 / 54
-    |   It's not very effective...
-    |     (anim: StatDown)
-    |   The opposing Salandit's Speed fell!
-    |   (end of round)
-    | 
-    | --- Turn 2 ---
-    |   [Machoke 76/76 | Salandit 25/54]
-    |   Ashkaar Officer Brakka used a Super Potion.
-    |     HP Salandit (foe): 25 -> 54 / 54
-    |   The opposing Salandit's HP was restored.
-    |   Machoke used Knock Off!
-    |     HP Salandit (foe): 54 -> 26 / 54
-    |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Machoke 76/76 | Salandit 26/54]
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
-    |     HP Salandit (foe): 26 -> 0 / 54
-    |   It's not very effective...
+    |   Machoke used Rock Tomb!
+    |     HP Salandit (foe): 54 -> 0 / 54
+    |   It's super effective!
     |   The opposing Salandit fainted!
     |     xx fainted: Salandit (foe)
     |   The crowd went wild for Machoke!
@@ -181,9 +165,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Numel!
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
-    | --- Turn 4 ---
-    |   [Machoke 76/76 | Numel 59/59]
-    |   Machoke used Low Sweep!
+    | --- Turn 2 ---
+    |   [Machoke 52/76 | Numel 59/59]
+    |   Machoke used Karate Chop!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Numel (foe): 59 -> 0 / 59
     |   The opposing Numel fainted!
@@ -207,8 +191,8 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
-    | --- Turn 5 ---
-    |   [Machoke 79/79 | Fletchinder 62/62]
+    | --- Turn 3 ---
+    |   [Machoke 55/79 | Fletchinder 62/62]
     |   The opposing Fletchinder used Growl!
     |     (anim: StatDown)
     |   Machoke's Attack fell!
@@ -239,7 +223,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Cinderpaw shakes its ember mane. The barge deck shudders under its paws!
     | 
     | --- Turn 1 ---
-    |   [Machoke 79/79 | Cinderpaw 68/68]
+    |   [Machoke 55/79 | Cinderpaw 68/68]
     |   The wild Cinderpaw used Work Up!
     |     (anim: StatUp)
     |   The wild Cinderpaw's Attack rose!
@@ -258,9 +242,12 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Machoke 79/79 | Cinderpaw 68/68]
-    |   Machoke used Low Sweep!
+    |   [Machoke 55/79 | Cinderpaw 68/68]
+    |   The wild Cinderpaw used Ember!
+    |     HP Machoke (player): 55 -> 32 / 79
+    |   Machoke used Vital Throw!
     |   The pit erupted as Machoke pressed the attack!
+    |   Machoke slammed its foe into the cage!
     |     HP Cinderpaw (foe): 68 -> 0 / 68
     |   It's super effective!
     |   The wild Cinderpaw fainted!
@@ -540,6 +527,7 @@ Z: player's Vaporeon (AI-controlled) with the ring vs a wild Snorlax that only P
   The wild Snorlax used Protect!
   The wild Snorlax protected itself!
   Vaporeon surrounded itself with its Z-Power!
+    (anim: ZPower)
   Vaporeon unleashed its full-force Z-Move!
   Vaporeon used Hydro Vortex!
   The wild Snorlax couldn't fully protect itself and got hurt!
@@ -597,6 +585,7 @@ Z: Lyra (OCTAVE_SINGER v60) vs a neutral Snorlax
 --- Turn 1 ---
   [Snorlax 461/461 | Moss 269/269]
   The opposing Moss surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Moss unleashed its full-force Z-Move!
   The opposing Moss used Bloom Doom!
   The blooming garden poured its strength into Bloom Doom!
@@ -640,6 +629,7 @@ Z: Aria (OCTAVE_SINGER v60) vs a neutral Snorlax
 --- Turn 1 ---
   [Snorlax 461/461 | Brine 389/389]
   The opposing Brine surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Brine unleashed its full-force Z-Move!
   The opposing Brine used Hydro Vortex!
   The opposing Brine rode the waves into the attack!
@@ -695,6 +685,7 @@ Z: Cadence (OCTAVE_SINGER v60) vs a neutral Snorlax
 --- Turn 1 ---
   [Snorlax 461/461 | Snare 269/269]
   The opposing Snare surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Snare unleashed its full-force Z-Move!
   The opposing Snare used Gigavolt Havoc!
   The opposing Snare drew power straight from the grid!
@@ -725,6 +716,7 @@ Z: Sona (OCTAVE_SINGER v60) vs a neutral Snorlax
 --- Turn 1 ---
   [Snorlax 461/461 | Noon 269/269]
   The opposing Noon surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Noon unleashed its full-force Z-Move!
   The opposing Noon used Shattered Psyche!
   The Mindscape gave the opposing Noon's thoughts real shape!
@@ -763,6 +755,7 @@ Z: Noct (OCTAVE_SINGER v60) vs a neutral Snorlax
 --- Turn 1 ---
   [Snorlax 461/461 | Wick 324/324]
   The opposing Wick surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Wick unleashed its full-force Z-Move!
   The opposing Wick used Black Hole Eclipse!
   The opposing Wick struck from the depths of the new moon!
@@ -835,6 +828,7 @@ Z: Forte (OCTAVE_SINGER v60) vs a neutral Snorlax
 --- Turn 1 ---
   [Snorlax 461/461 | Bellows 269/269]
   The opposing Bellows surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Bellows unleashed its full-force Z-Move!
   The opposing Bellows used Inferno Overdrive!
   The opposing Bellows drew fire up from the magma!
@@ -875,6 +869,7 @@ Z: Lento (OCTAVE_SINGER v60) vs a neutral Snorlax
 --- Turn 1 ---
   [Snorlax 461/461 | Hush 269/269]
   The opposing Hush surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Hush unleashed its full-force Z-Move!
   The opposing Hush used Subzero Slammer!
   The frozen lake lent its cold to Subzero Slammer!
@@ -928,6 +923,7 @@ Z: Carol (OCTAVE_SINGER v60) vs a neutral Snorlax
 --- Turn 1 ---
   [Snorlax 461/461 | Ribbon 324/324]
   The opposing Ribbon surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Ribbon unleashed its full-force Z-Move!
   The opposing Ribbon used Twinkle Tackle!
   The storybook's magic sparkled through Twinkle Tackle!
@@ -1840,6 +1836,7 @@ RESULT: player lost after 2 turn(s)
     | --- Turn 1 ---
     |   [Magikarp 18/18 | Moss 269/269]
     |   The opposing Moss surrounded itself with its Z-Power!
+    |     (anim: ZPower)
     |   The opposing Moss unleashed its full-force Z-Move!
     |   The opposing Moss used Bloom Doom!
     |   The blooming garden poured its strength into Bloom Doom!
@@ -1905,6 +1902,7 @@ RESULT: player lost after 2 turn(s)
     | --- Turn 1 ---
     |   [Snorlax 524/524 | Moss 269/269]
     |   The opposing Moss surrounded itself with its Z-Power!
+    |     (anim: ZPower)
     |   The opposing Moss unleashed its full-force Z-Move!
     |   The opposing Moss used Bloom Doom!
     |   The blooming garden poured its strength into Bloom Doom!
@@ -2014,6 +2012,7 @@ RESULT: player lost after 2 turn(s)
     |     HP Brine (foe): 389 -> 360 / 389
     |   It's not very effective...
     |   The opposing Brine surrounded itself with its Z-Power!
+    |     (anim: ZPower)
     |   The opposing Brine unleashed its full-force Z-Move!
     |   The opposing Brine used Hydro Vortex!
     |   The opposing Brine rode the waves into the attack!
@@ -2202,6 +2201,7 @@ RESULT: player lost after 2 turn(s)
     |   Tyranitar used Crunch!
     |     HP Hush (foe): 269 -> 123 / 269
     |   The opposing Hush surrounded itself with its Z-Power!
+    |     (anim: ZPower)
     |   The opposing Hush unleashed its full-force Z-Move!
     |   The opposing Hush used Subzero Slammer!
     |   The frozen lake lent its cold to Subzero Slammer!
@@ -2249,6 +2249,7 @@ RESULT: player lost after 2 turn(s)
     |   Tyranitar used Ice Punch!
     |     HP Wick (foe): 324 -> 234 / 324
     |   The opposing Wick surrounded itself with its Z-Power!
+    |     (anim: ZPower)
     |   The opposing Wick unleashed its full-force Z-Move!
     |   The opposing Wick used Black Hole Eclipse!
     |   The opposing Wick struck from the depths of the new moon!
@@ -2313,6 +2314,7 @@ RESULT: player lost after 2 turn(s)
     |     (anim: StatUp)
     |   Volcarona's Special Attack rose!
     |   The opposing Ribbon surrounded itself with its Z-Power!
+    |     (anim: ZPower)
     |   The opposing Ribbon unleashed its full-force Z-Move!
     |   The opposing Ribbon used Twinkle Tackle!
     |   The storybook's magic sparkled through Twinkle Tackle!
@@ -2402,6 +2404,7 @@ Z: the reward Eevee holding the Eevium Z on the Grand Stage
 --- Turn 1 ---
   [Eevee 178/178 | Snorlax 280/280]
   Eevee surrounded itself with its Z-Power!
+    (anim: ZPower)
   Eevee unleashed its full-force Z-Move!
   Eevee used Extreme Evoboost!
     (anim: StatUp)
@@ -2450,6 +2453,7 @@ Champions rule: Vesper's Amen vs a Lv 100 Lugia
 ## FIELD STAGE: GRAND_STAGE is now stage 2
   What a hit! The audience leaps to its feet!
   The opposing Amen surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Amen unleashed its full-force Z-Move!
   The opposing Amen used Extreme Evoboost!
     (anim: StatUp)
@@ -2501,6 +2505,7 @@ Champions rule: the player's Eevee, Fight menu, Last Resort -> Yes
   [Eevee 178/178 | Amen 256/256]
   Unleash Eevee's Z-Power? (Last Resort becomes Extreme Evoboost)  [player answers: Yes]
   The opposing Amen surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Amen unleashed its full-force Z-Move!
   The opposing Amen used Extreme Evoboost!
     (anim: StatUp)
@@ -2512,6 +2517,7 @@ Champions rule: the player's Eevee, Fight menu, Last Resort -> Yes
 ## FIELD STAGE: GRAND_STAGE is now stage 2
   A Z-Move! The audience leaps to its feet!
   Eevee surrounded itself with its Z-Power!
+    (anim: ZPower)
   Eevee unleashed its full-force Z-Move!
   Eevee used Extreme Evoboost!
     (anim: StatUp)
@@ -2590,6 +2596,7 @@ Champions rule: the player's Eevee, Fight menu, Last Resort -> No
   Unleash Eevee's Z-Power? (Last Resort becomes Extreme Evoboost)  [player answers: No]
   This move can't be used!
   The opposing Amen surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Amen unleashed its full-force Z-Move!
   The opposing Amen used Extreme Evoboost!
     (anim: StatUp)

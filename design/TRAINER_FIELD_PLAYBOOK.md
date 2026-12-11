@@ -647,52 +647,66 @@ Notes.
 
 ## 12. Kestrel on Eclipse Finalis (third version, 2026-12-10)
 
-Eclipse Finalis was rebuilt twice on 2026-12-10 (FIELDS.md). The third version keeps the second's clock (Penumbra 2,
-Totality 2, Diamond Ring 1), Syzygy and the flare, and is built around a status of the field's own, **Eclipsed**:
-no second type, half healing, no guard against slicing moves, and x1.3 from Dark moves, Ghost moves and slicing
-moves. Shadow moves inflict it, Dark and Ghost types cannot have it, a light move or the flare lifts it, and
-Totality puts it on everything that can have it. Only Kestrel's hidden Act V gauntlet
+Eclipse Finalis was rebuilt on 2026-12-10 (FIELDS.md). It keeps the second version's clock (Penumbra 2, Totality 2,
+Diamond Ring 1), Syzygy and the flare, and is built around a status of the field's own, **Eclipsed**: no second
+type, half healing, no guard against slicing moves, x1.3 from Dark moves, Ghost moves and slicing moves, and **the
+fade** (one random stat falls a stage at the end of every round under the shadow). Shadow and moon moves inflict
+it, Dark and Ghost types cannot have it, a light move or the flare lifts it, and Totality puts it on everything
+that can have it. A handful of single moves follow the clock (below). Only Kestrel's hidden Act V gauntlet
 (`117_Boss_KestrelK5Memory.rb`) is fought on it. His teams are unchanged: they were already built out of what the
 status is made of.
 
 | Who | What it does with the field |
 |---|---|
-| Absol (Dark) | cannot be Eclipsed, so it keeps Protect-proof footing through Totality. Night Slash Eclipses what it hits, in Penumbra too; from then on Night Slash, Sucker Punch and Psycho Cut all feed on the target (x1.3) |
+| Absol (Dark) | cannot be Eclipsed. Night Slash Eclipses what it hits, in Penumbra too; from then on Night Slash, Sucker Punch and Psycho Cut all feed on the target (x1.3), **Sucker Punch never fails against it**, and it fades every round. In Phase 2 Absol holds Darkinium Z: **Black Hole Eclipse brings Totality at once**, whatever the clock said |
 | Gallade | four slicing moves; Night Slash marks the target, then Sacred Sword, Psycho Cut and Leaf Blade feed on it and walk through its Protect |
-| Scizor, Mawile | X-Scissor (slicing) and Sucker Punch (Dark) feed on an Eclipsed target; neither can mark one, so they want to come in behind Absol, Gallade or Alakazam, or in Totality |
+| Scizor, Mawile | X-Scissor (slicing) and Sucker Punch (Dark, never failing against an Eclipsed target) feed on one; neither can mark, so they want to come in behind Absol, Gallade or Alakazam, or in Totality |
 | Alakazam | Shadow Ball marks. Dazzling Gleam is a light move: x1.5 in Totality, and it burns Alakazam's own Eclipse off |
 | Salamence | the one member the field works against: Eclipsed, it is a grounded pure Dragon (Earthquake reaches it, Ice is only x2). Nothing on its set marks or feeds |
-| Morwen (Phase 3, Steel/Ghost) | cannot be Eclipsed: she keeps her Ghost type and its immunities through Totality (on the second version she lost them). Shadow Sneak marks with priority, Shadow Claw marks and feeds, Sacred Sword feeds and ignores the Eclipsed target's guard, and whoever touches her King's Shield is Eclipsed |
-| Every Gauntlet boost (the opening +1 Def / +1 Sp. Def, each Overdrive entry boost, Morwen's Mega surge) | rides through the flare in a **corona** (`ward_from_flare!`). The player's boosts burn every fifth round unless the holder carries a Magical Seed |
-| The AI (`:ai_score`) | no setup the round before the flare (-40) or two before (-15), setup right after it (+8); no Protect while Eclipsed against a slicing move (-30); healing while Eclipsed is worth less (-20); a shadow move into a target it would mark (+10); a light move when it would clear its own mark (+10) |
+| Morwen (Phase 3, Steel/Ghost) | cannot be Eclipsed: she keeps her Ghost type and its immunities through Totality, and never fades. Shadow Sneak marks with priority, Shadow Claw marks and feeds, Sacred Sword feeds and ignores the Eclipsed target's guard, and whoever touches her King's Shield is Eclipsed |
+| Every Gauntlet boost (the opening +1 Def / +1 Sp. Def, each Overdrive entry boost, Morwen's Mega surge) | rides through the flare in a **corona** (`ward_from_flare!`), and a Pokémon in a corona does not fade. The player's boosts burn every fifth round, and the player's Pokémon fade, unless the holder carries a Magical Seed |
+| The AI (`:ai_score`) | no setup the round before the flare (-40) or two before (-15), setup right after it (+8); no Protect while Eclipsed against a slicing move (-30); healing while Eclipsed is worth less (-20); a shadow move into a target it would mark (+10); a light move when it would clear its own mark (+15); sun-fed moves down in Totality (-15) and up in the Ring's round (+15); Black Hole Eclipse up while it is not dark yet (+15) |
 
-What the player can do about it: bring Dark or Ghost types or Keen Eye / Illuminate / Mind's Eye / Compound Eyes
-(never Eclipsed), carry a light move on anything that relies on its second type or on healing, do the setting up in
-the round after the flare, and keep the Magical Seed for the Pokémon whose boosts have to last.
+What the player can do about it:
+- **Not be Eclipsed.** Dark- or Ghost-types, Keen Eye, Mind's Eye, Compound Eyes, Tinted Lens; Illuminate covers the
+  partner as well in Phase 1's doubles. Safeguard keeps his shadow moves from marking the side (Totality still
+  takes it), and a Substitute takes the mark.
+- **Lift it.** Any light move (Dazzling Gleam, Flash Cannon, Power Gem, Flash for both partners), or a switch.
+- **Stop the fade.** Clear Body, White Smoke, Mist, a Substitute; Contrary profits from it; a Magical Seed's corona
+  holds it off one Pokémon.
+- **Use the clock.** Set up in the round after the flare. Solar Beam and Solar Blade fire at once for x1.5 in the
+  Ring's round and are halved in Totality; Morning Sun, Synthesis and Moonlight heal two thirds in the Ring's
+  round and a quarter in Totality.
+- **Use the status.** His five that are not Dark or Ghost are Eclipsed in Totality too: Hex doubles against them,
+  Sucker Punch cannot fail, Phantom Force strikes in one turn, and they fade unless they are in a corona.
 
 How hard it is, measured on the playable base (option A) with Gemini's gauntlet v8: AI on both sides, three Lv 95
-challenger teams, 30 battles a cell. Phase 2 is his six Overdrive Megas against a fresh team; no team won one in
-any cell. Phase 3 is Morwen (two shield pips, Spooky Plate, Mega at the first break) against a fresh team, though
-in the game she meets whatever survived Phase 2.
+challenger teams of six (no legendaries: Garchomp / Metagross / Gyarados / Gengar / Tyranitar / Togekiss; a
+setup-and-guard six; a six of his own types), 30 battles a cell. Phase 2 is his six Overdrive Megas against a
+fresh team; no team won one in any cell. Phase 3 is Morwen (two shield pips, Spooky Plate, Mega at the first
+break) against a FRESH team, which is the generous part of this table: in the game she meets whatever survived
+Phase 2.
 
 | | balanced | setup + guards | mirror types |
 |---|---|---|---|
 | Phase 2, his Megas knocked out of 6: no field | 1.33 | 1.77 | 1.83 |
 | Phase 2: the first Eclipse Finalis (flat boosts) | 1.13 | 0.47 | 1.00 |
 | Phase 2: the second version (clock only) | 1.50 | 1.30 | 1.00 |
-| Phase 2: the third version (Eclipsed) | 1.53 | 1.20 | 1.03 |
+| Phase 2: the status, before the fade | 1.53 | 1.20 | 1.03 |
+| Phase 2: **as it is now** (status, fade, move rules) | 1.40 | 0.73 | 0.80 |
 | Phase 3, battles the challenger won of 30 (and Pokémon it had left): no field | 30 (5.1) | 30 (5.2) | 30 (2.1) |
 | Phase 3: the first Eclipse Finalis | 15 (1.9) | 0 (0.0) | 28 (2.5) |
 | Phase 3: the second version | 30 (4.7) | 30 (5.0) | 28 (2.4) |
-| Phase 3: the third version | 30 (4.6) | 30 (4.5) | 27 (2.2) |
+| Phase 3: the status, before the fade | 30 (4.6) | 30 (4.5) | 27 (2.2) |
+| Phase 3: **as it is now** | 28 (4.0) | 30 (4.3) | 26 (2.2) |
 
-Read: the status changes what the fight is about more than how hard it is. Phase 2 is where it was on the second
-version (as hard as no field for a plain balanced team, harder for one that sets up and guards, much harder for a
-team of his own types). Morwen takes about half a Pokémon more from a team that guards and heals. **Phase 3 is still
-far easier than on the first version**, which multiplied nearly every move on his team by 1.25 to 1.5, gave Morwen a
-critical hit on every blade and raised his attack on every knockout; v8's Morwen (two pips, down from four bars) was
-tuned with those. If Phase 3 should bite as before, the lever is on her side (a third pip, or +2 for her Mega
-surge), not a field multiplier. Open, with Gemini and Reuben.
+Read: the fade is what bites. His Pokémon are in a corona and the challenger's are not, so a team that stays in
+and guards, or one of his own types, takes about a third fewer of his Megas than before it. Morwen costs a fresh
+team about half a Pokémon more. The AI challenger uses none of the answers listed above; a player who brings them
+gets most of that back.
+
+**Reuben, 2026-12-10: the fight is balanced as it is** (the recorded runs that made it look easy used legendaries and
+more than six Pokémon). Morwen is not being changed. Closed.
 
 These numbers are from option A. The same proxy run on option B before the base data was synced had Mega Scizor's
 Speed, Sp. Atk and Sp. Def in the wrong order and Gallade's slicing moves without the Slicing flag (docs/SETUP.md).

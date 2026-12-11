@@ -378,6 +378,7 @@ Mega + Z: one trainer's double (Lucario @Lucarionite, Vaporeon @Waterium Z, MEGA
     (anim: StatUp)
   The opposing Lucario's Special Attack rose sharply!
   The opposing Vaporeon surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Vaporeon unleashed its full-force Z-Move!
   The opposing Vaporeon used Hydro Vortex!
   The opposing Vaporeon rode the waves into the attack!
@@ -450,6 +451,7 @@ Mega + Z: the player's side with the one ring (Mega Ring only) on Water Surface
     (anim: StatUp)
   Lucario's Special Attack rose sharply!
   Vaporeon surrounded itself with its Z-Power!
+    (anim: ZPower)
   Vaporeon unleashed its full-force Z-Move!
   Vaporeon used Hydro Vortex!
   Vaporeon rode the waves into the attack!
@@ -543,6 +545,7 @@ Species Z-move: the player's Snorlax with the Snorlium Z
   The wild Chansey used Splash!
   But nothing happened!
   Snorlax surrounded itself with its Z-Power!
+    (anim: ZPower)
   Snorlax unleashed its full-force Z-Move!
   Snorlax used Pulverizing Pancake!
     HP Chansey (foe): 451 -> 0 / 451
@@ -939,6 +942,7 @@ Per side: two foe trainers, each with a Z-crystal
   Blissey used Seismic Toss!
     HP Vaporeon (foe): 283 -> 183 / 283
   The opposing Vaporeon surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Vaporeon unleashed its full-force Z-Move!
   The opposing Vaporeon used Hydro Vortex!
     HP Blissey (player): 597 -> 511 / 651
@@ -989,12 +993,14 @@ Per side: two foe trainers, each with a Z-crystal
 --- Turn 1 ---
   [Blissey 651/651 | Vaporeon 283/283 | Snorlax 461/461 | Jolteon 192/192]
   The opposing Jolteon surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Jolteon unleashed its full-force Z-Move!
   The opposing Jolteon used Gigavolt Havoc!
     HP Snorlax (player): 461 -> 350 / 461
   Blissey used Seismic Toss!
     HP Vaporeon (foe): 283 -> 183 / 283
   The opposing Vaporeon surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Vaporeon unleashed its full-force Z-Move!
   The opposing Vaporeon used Hydro Vortex!
     HP Blissey (player): 651 -> 576 / 651
@@ -1056,6 +1062,7 @@ Per side: one foe trainer's Mega and the other's Z-move are both allowed
   Blissey used Seismic Toss!
     HP Lucario (foe): 199 -> 99 / 199
   The opposing Vaporeon surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Vaporeon unleashed its full-force Z-Move!
   The opposing Vaporeon used Hydro Vortex!
     HP Blissey (player): 581 -> 498 / 651
@@ -1843,6 +1850,7 @@ Celestine's Mimikyu @ Mimikium Z (Let's Snuggle Forever) on Fairy Tale
   You're in charge, Chansey!
     >> sent out (player): Chansey Lv.80 @EVIOLITE [SERENEGRACE]
   The opposing Mimikyu surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Mimikyu unleashed its full-force Z-Move!
   Celestine: This is the part where it hugs you. Hold still. It's worse if you don't.
   The opposing Mimikyu used Let's Snuggle Forever!
@@ -1961,6 +1969,7 @@ No line for a trainer without one: Marisol's Mega Lucario + Hydro Vortex
     (anim: StatUp)
   The opposing Lucario's Special Attack rose sharply!
   The opposing Vaporeon surrounded itself with its Z-Power!
+    (anim: ZPower)
   The opposing Vaporeon unleashed its full-force Z-Move!
   The opposing Vaporeon used Hydro Vortex!
   The opposing Vaporeon rode the waves into the attack!

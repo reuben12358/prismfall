@@ -3,7 +3,7 @@
 Real Essentials v21.1 battle code with Prismfall Core, Field Effects, Z-Power, Bosses, Trials and Mega; AI on both
 sides unless noted. Logic only: the EBDX animation is checked in the real engine (design/MEGA_EVOLUTION.md section 8).
 
-**80/80 checks passed.**
+**81/81 checks passed.**
 
 | | Check | Detail |
 |---|---|---|
@@ -83,7 +83,8 @@ sides unless noted. Logic only: the EBDX animation is checked in the real engine
 | PASS | The Brazier Writ: a lie at the brazier burns the writ (no stone, quest still open) |  |
 | PASS | ...the truth earns the Salamencite |  |
 | PASS | Celestine's Mimikyu unleashed Let's Snuggle Forever | [{:side=>1, :idx=>1, :z=>:LETSSNUGGLEFOREVER, :turn=>1, :owner=>0}] |
-| PASS | ...and Celestine said her Z-move line once, right after the unleash (before the move hits) | speech [["Celestine", :zmove]], unleash at 842, line at 888 |
+| PASS | the Z-Power surge plays between the two lines (common animation "ZPower" on the user), once | surrounded at 783, surge at 823, unleashed at 861 |
+| PASS | ...and Celestine said her Z-move line once, right after the unleash (before the move hits) | speech [["Celestine", :zmove]], unleash at 861, line at 907 |
 | PASS | ...in the battle transcript as "Celestine: This is the part where it hugs you. Hold still. It's worse if you don't." |  |
 | PASS | a trainer with no lines says nothing on her Mega or her Z-move | speech [] |
 | PASS | Celestine has no Mega line (her one power play is the Z-move, SPINE Rev 23) |  |

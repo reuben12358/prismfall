@@ -731,6 +731,11 @@ text = log.text
 i_z = text.index("unleashed its full-force Z-Move")
 i_s = text.index("This is the part where it hugs you")
 check("Celestine's Mimikyu unleashed Let's Snuggle Forever", cz.length == 1 && cz[0][:z] == :LETSSNUGGLEFOREVER, cz.inspect)
+i_a = text.index("surrounded itself with its Z-Power")
+i_g = text.index("(anim: ZPower)")
+check("the Z-Power surge plays between the two lines (common animation \"ZPower\" on the user), once",
+      i_a && i_g && i_z && i_a < i_g && i_g < i_z && text.scan("(anim: ZPower)").length == 1,
+      "surrounded at #{i_a.inspect}, surge at #{i_g.inspect}, unleashed at #{i_z.inspect}")
 check("...and Celestine said her Z-move line once, right after the unleash (before the move hits)",
       sp.length == 1 && sp[0][:event] == :zmove && sp[0][:owner] == "Celestine" && i_z && i_s && i_s > i_z,
       "speech #{sp.map { |x| [x[:owner], x[:event]] }}, unleash at #{i_z.inspect}, line at #{i_s.inspect}")

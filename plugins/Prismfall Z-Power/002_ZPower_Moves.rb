@@ -9,7 +9,9 @@
 #     the Z-move is unleashed instead
 #   * accuracy 0 in PBS (never misses); no CanProtect flag, so Protect-style
 #     moves don't stop it, and it deals 1/4 damage to a protecting target
-#   * shows the base move's animation (Elite Battle DX has those)
+#   * shows the animation filed under its own name when the battle scene has one (with Elite Battle DX and the
+#     Prismfall bridge every Z-move does: the biggest animation of its type), after the Z-Power surge that
+#     PrismfallZ.on_unleash plays; otherwise the base move's animation
 # Bookkeeping after use (Encore, Disable, Choice lock, Copycat, Last Resort)
 # points at the base move, as in Gen 7.
 #===============================================================================
@@ -18,6 +20,16 @@ class Battle::Move
 end
 
 module PrismfallZ
+  # True if the battle scene can play an animation filed under the Z-move's own name: its own, or one the EBDX
+  # bridge wires to it (016_Bridge_MoveAnimWiring.rb). False without Elite Battle DX, and in the headless harness.
+  def self.own_animation?(zid)
+    return false if !defined?(PrismfallEBDX) || !PrismfallEBDX.respond_to?(:move_animation_for)
+    kind, = PrismfallEBDX.move_animation_for(zid)
+    return [:own, :alias].include?(kind)
+  rescue StandardError
+    return false
+  end
+
   module MoveMixin
     attr_reader :prism_base, :prism_executed
 
@@ -50,7 +62,7 @@ module PrismfallZ
     end
 
     def pbShowAnimation(id, user, targets, hitNum = 0, showAnimation = true)
-      if id == @id
+      if id == @id && !PrismfallZ.own_animation?(@id)
         id = (@prism_base && damagingMove?) ? @prism_base.id : (PrismfallZ::STATUS_ANIMS[@id] || id)
       end
       super(id, user, targets, hitNum, showAnimation)

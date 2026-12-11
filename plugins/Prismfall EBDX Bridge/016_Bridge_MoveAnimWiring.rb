@@ -181,7 +181,14 @@ module PrismfallEBDX
     :DOUBLEHIT       => %i[DOUBLEIRONBASH],
     :MIRRORCOAT      => %i[METALBURST],
     :HYPERDRILL      => %i[CORKSCREWCRASH],
-    :PAYDAY          => %i[MAKEITRAIN]
+    :PAYDAY          => %i[MAKEITRAIN],
+    # ----- the three Z-moves that were on their type's generic (Bug Bite, Shadow Claw, and Close Combat by luck).
+    # A Z-move plays the animation filed under its OWN name since 2026-12-10 (Z-Power 002), after the surge of
+    # 017_Bridge_ZPowerSurge.rb; before that it replayed the move it was made from. Every Z-move has a row in this
+    # table, each on the biggest animation of its type that the engine ships.
+    :MEGAHORN        => %i[SAVAGESPINOUT],
+    :SHADOWFORCE     => %i[NEVERENDINGNIGHTMARE],
+    :CLOSECOMBAT     => %i[ALLOUTPUMMELING]
   }.freeze
 
   # Holes in animationmap.txt: what a move of this type plays when it has no animation and no wiring.

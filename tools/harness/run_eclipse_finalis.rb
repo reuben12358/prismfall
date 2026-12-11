@@ -11,6 +11,10 @@
 #   6. Magical Seed: +1 Def / +1 Sp. Def and a corona that keeps stat changes through the flare.
 #   7. The AI plans around the clock and the shadow; AI-vs-AI battles on the field finish cleanly.
 #   8. The Eclipsed status: who gets it, who cannot, what it does, what feeds on it, what lifts it. No sunlight.
+#   9. The fade: an Eclipsed Pokemon loses a random stat stage every round; what stops it; the flare gives it back.
+#  10. Moves that live on sunlight starve in Totality and drink the flare in the Diamond Ring's round.
+#  11. Single moves and abilities: Black Hole Eclipse, Sucker Punch, Hex, Phantom Force, Night Shade, moon moves,
+#      Substitute, Safeguard, Flash and Illuminate in a double battle.
 #===============================================================================
 require "fileutils"
 load File.join(__dir__, "boot.rb")
@@ -130,12 +134,55 @@ def duel(title, mine, theirs, my_moves, their_moves, field: :ECLIPSE_FINALIS, at
   [rows, log]
 end
 
-def wall(species = :WAILORD, moves = [:SPLASH], item = nil, ability: nil)
+# Both test Pokemon have Clear Body unless a check names another ability: the fade (section 9) lowers a stat of
+# every Eclipsed Pokemon each round, and sections 1-8 measure one rule at a time.
+def wall(species = :WAILORD, moves = [:SPLASH], item = nil, ability: :CLEARBODY)
   god(mk(species, 50, moves, item, ability: ability), :speed => 1)
 end
 
-def striker(species, moves, item = nil, ability: nil)
+def striker(species, moves, item = nil, ability: :CLEARBODY)
   god(mk(species, 100, moves, item, ability: ability))
+end
+
+# One round of a double battle: `at_start` runs before the first move, battler 0 uses `move`, everything else
+# Splashes, `after` runs at the end of the round. Returns the log.
+def double_round(title, mine, theirs, move, at_start, &after)
+  fresh
+  $player.party = mine
+  setup = lambda do |battle|
+    battle.define_singleton_method(:pbRandom) { |x| x / 2 }
+    started = false
+    rounds = 0
+    ai = battle.instance_variable_get(:@battleAI)
+    ai.define_singleton_method(:pbDefaultChooseEnemyCommand) do |idx|
+      b = @battle.battlers[idx]
+      if !started
+        started = true
+        at_start&.call(@battle)
+      end
+      if rounds >= 1
+        @battle.decision = 3
+        next
+      end
+      want = (idx == 0) ? move : :SPLASH
+      i = b.moves.index { |m| m.id == want }
+      if !i
+        b.moves[0] = Battle::Move.from_pokemon_move(@battle, Pokemon::Move.new(want))
+        i = 0
+      end
+      @battle.pbRegisterMove(idx, i, false)
+    end
+    battle.define_singleton_method(:pbEndOfRoundPhase) do
+      ret = super()
+      rounds += 1
+      after&.call(self)
+      ret
+    end
+  end
+  run(title, setup) do
+    setBattleRule("canLose"); setBattleRule("double"); setBattleRule("field", :ECLIPSE_FINALIS)
+    TrainerBattle.start_core(foe_trainer(theirs))
+  end
 end
 
 # Damage of the first hit of `move` on the field, divided by the same hit on no field.
@@ -247,7 +294,8 @@ bl = blunt_rows.map { |r| r[1] }
 check("A move that is not a slicing move is still blocked in Totality", bl[1] == 0 && bl[3] == 0 && bl[2] > 0, bl.inspect)
 check("...does not feed on the shadow (same damage in Totality) and gets no blade message",
       bl[2] == bl[0] && !blunt_log.text.include?("came out of the dark") && !blunt_log.text.include?("fed on the shadow"), bl.inspect)
-ks_rows, ks_log = duel("Eclipse: Leaf Blade into a Water-type's King's Shield", striker(:MEW, [:LEAFBLADE]), wall(:WAILORD, [:SPLASH, :KINGSSHIELD]),
+ks_rows, ks_log = duel("Eclipse: Leaf Blade into a Water-type's King's Shield", striker(:MEW, [:LEAFBLADE], nil, ability: :SYNCHRONIZE),
+                       wall(:WAILORD, [:SPLASH, :KINGSSHIELD]),
                        [:LEAFBLADE] * 3, [:KINGSSHIELD, :SPLASH, :KINGSSHIELD]) { |b|
   [b.battlers[0].stages[:ATTACK], FieldEffects.eclipse_clock(b)[:eclipsed]]
 }
@@ -273,7 +321,7 @@ check("Tackle, Crunch, Shadow Claw and Iron Head are not blades; neither is a st
 #-------------------------------------------------------------------------------
 section("5. Diamond Ring")
 ring_rows, ring_log = duel("Eclipse: boosts and drops up to the flare",
-                           striker(:MEW, [:SWORDSDANCE, :SCREECH, :SPLASH]), wall(:WAILORD, [:AMNESIA, :SPLASH]),
+                           striker(:MEW, [:SWORDSDANCE, :SCREECH, :SPLASH]), wall(:WAILORD, [:AMNESIA, :SPLASH], nil, ability: :OBLIVIOUS),
                            [:SWORDSDANCE, :SCREECH, :SPLASH, :SPLASH, :SWORDSDANCE, :SPLASH],
                            [:AMNESIA, :SPLASH, :SPLASH, :SPLASH, :SPLASH, :SPLASH]) { |b|
   [b.battlers[0].stages[:ATTACK], b.battlers[1].stages[:SPECIAL_DEFENSE], b.battlers[1].stages[:DEFENSE]]
@@ -297,7 +345,8 @@ armor_rows, = duel("Eclipse: Tackle into Battle Armor", striker(:MEW, [:TACKLE])
                    [:TACKLE] * 5, [:SPLASH] * 5) { |b| [b.battlers[1].damageState.critical ? true : false] }
 check("Battle Armor still stops the Diamond Ring's critical hits", armor_rows.none? { |r| r[2] } && armor_rows[4][1] == armor_rows[0][1],
       armor_rows.map { |r| [r[1], r[2]] }.inspect)
-status_rows, = duel("Eclipse: Diamond Ring leaves status moves alone", striker(:MEW, [:GROWL]), wall, [:SPLASH] * 4 + [:GROWL], [:SPLASH] * 5) { |b|
+status_rows, = duel("Eclipse: Diamond Ring leaves status moves alone", striker(:MEW, [:GROWL]), wall(:WAILORD, [:SPLASH], nil, ability: :OBLIVIOUS),
+                    [:SPLASH] * 4 + [:GROWL], [:SPLASH] * 5) { |b|
   [b.battlers[1].stages[:ATTACK]]
 }
 check("A status move in the Diamond Ring round works as usual (Growl: -1 Attack)", status_rows[4][2] == -1, status_rows.map { |r| r[2] }.inspect)
@@ -335,7 +384,7 @@ probe = proc { |b|
       ai.trainer.instance_variable_set(:@skill, 100)   # the test trainer is a Youngster; the hints are for skilled AI
       user = ai.user
       row = {}
-      (user.battler.moves + [Battle::Move.from_pokemon_move(b, Pokemon::Move.new(:SURF))]).each do |m|
+      (user.battler.moves + [:SURF, :MORNINGSUN, :BLACKHOLEECLIPSE].map { |x| Battle::Move.from_pokemon_move(b, Pokemon::Move.new(x)) }).each do |m|
         ai.move.set_up(m)
         row[m.id] = hook.call(100, ai.move, user, ai, b)
       end
@@ -361,6 +410,12 @@ if ai_err.nil? && ai_scores.length == 4
   check("Healing is marked down while its user is Eclipsed (Recover 80 in Totality, 100 in Penumbra)",
         ai_scores[:totality_1][:RECOVER] == 80 && ai_scores[:penumbra_1][:RECOVER] == 100, [ai_scores[:totality_1], ai_scores[:penumbra_1]].inspect)
   check("Attacks are never touched by the clock", ai_scores.values.all? { |r| r[:SURF] == 100 }, ai_scores.map { |k, r| [k, r[:SURF]] }.inspect)
+  check("A sun-fed move is marked down in Totality (Morning Sun 65: -15, and -20 for healing while Eclipsed) and up in the Ring (115)",
+        ai_scores[:totality_1][:MORNINGSUN] == 65 && ai_scores[:ring][:MORNINGSUN] == 115 && ai_scores[:penumbra_1][:MORNINGSUN] == 100,
+        ai_scores.map { |k, r| [k, r[:MORNINGSUN]] }.inspect)
+  check("Black Hole Eclipse is marked up while it is not dark yet (115), not in Totality (100)",
+        ai_scores[:penumbra_1][:BLACKHOLEECLIPSE] == 115 && ai_scores[:totality_1][:BLACKHOLEECLIPSE] == 100,
+        ai_scores.map { |k, r| [k, r[:BLACKHOLEECLIPSE]] }.inspect)
 end
 
 teams = [
@@ -407,8 +462,8 @@ check("A Pokemon that was never marked is Eclipsed only for Totality (the attack
       sh_rows.map { |r| r[2] }.inspect)
 
 # immunity
-[[:UMBREON, nil, "a Dark-type"], [:GENGAR, nil, "a Ghost-type"], [:WAILORD, :KEENEYE, "Keen Eye"], [:WAILORD, :ILLUMINATE, "Illuminate"],
- [:WAILORD, :COMPOUNDEYES, "Compound Eyes"]].each do |sp, abil, what|
+[[:UMBREON, :CLEARBODY, "a Dark-type"], [:GENGAR, :CLEARBODY, "a Ghost-type"], [:WAILORD, :KEENEYE, "Keen Eye"],
+ [:WAILORD, :ILLUMINATE, "Illuminate"], [:WAILORD, :COMPOUNDEYES, "Compound Eyes"], [:WAILORD, :TINTEDLENS, "Tinted Lens"]].each do |sp, abil, what|
   rows, log = duel("Eclipse: Shadow Ball into #{what}", striker(:MEW, [:SHADOWBALL, :DARKPULSE]), wall(sp, [:SPLASH], nil, ability: abil),
                    [:SHADOWBALL, :DARKPULSE, :DARKPULSE], [:SPLASH] * 3) { |b| [ecl.call(b)] }
   check("#{what} cannot be Eclipsed: not by a shadow move, not by Totality, and nothing feeds on it",
@@ -461,6 +516,150 @@ check("The sun cannot be called: Sunny Day leaves no weather, and the field says
 sun2 = []
 duel("Eclipse: Rain Dance still works", striker(:MEW, [:RAINDANCE, :SPLASH]), wall, [:RAINDANCE, :SPLASH], [:SPLASH] * 2) { |b| sun2 << b.field.weather; nil }
 check("Other weather is untouched (Rain Dance brings rain)", sun2.first == :Rain, sun2.inspect)
+
+#-------------------------------------------------------------------------------
+section("9. The fade")
+STG = [:ATTACK, :DEFENSE, :SPECIAL_ATTACK, :SPECIAL_DEFENSE, :SPEED]
+total = proc { |bt| STG.sum { |st| bt.stages[st] } }
+fd_rows, fd_log = duel("Eclipse: the fade", striker(:MEW, [:SHADOWBALL, :SPLASH], nil, ability: :SYNCHRONIZE),
+                       wall(:SALAMENCE, [:SPLASH], nil, ability: :MOXIE),
+                       [:SHADOWBALL, :SPLASH, :SPLASH, :SPLASH, :SPLASH], [:SPLASH] * 5) { |b|
+  [total.call(b.battlers[0]), total.call(b.battlers[1])]
+}
+fd = fd_rows.map { |r| r[2, 2] }
+check("An Eclipsed Pokemon loses one stat stage at the end of every round it is Eclipsed (the marked one: -1, -2, -3)",
+      fd[0][1] == -1 && fd[1][1] == -2 && fd[2][1] == -3, fd.inspect)
+check("One that is only Eclipsed by Totality fades once, at the end of its first round (the attacker: 0, 0, -1)",
+      fd[0][0] == 0 && fd[1][0] == 0 && fd[2][0] == -1, fd.inspect)
+check("The round the flare ends has no fade, and the flare gives everything back (round 4: 0 and 0; round 5 too)",
+      fd[3] == [0, 0] && fd[4] == [0, 0], fd.inspect)
+check("It is said in the engine's own words, with one line from the field the first times",
+      fd_log.text.include?("The shadow gnaws at everything it covers!") && fd_log.text.scan("The shadow gnaws").length == 2 &&
+      fd_log.text =~ /Salamence's .+ fell!/, fd_log.text.scan("The shadow gnaws").length)
+# which stat: the battle's own dice
+picked = nil
+duel("Eclipse: the fade picks by the battle's dice", striker(:MEW, [:SPLASH]), wall(:SALAMENCE, [:SPLASH], nil, ability: :MOXIE), [:SPLASH], [:SPLASH],
+     at_start: proc { |b|
+       FieldEffects::Eclipse.eclipse!(b, b.battlers[1], false)
+       k = -1
+       b.define_singleton_method(:pbRandom) { |x| (k += 1) % x }
+       5.times { FieldEffects::Eclipse.fade(b) }
+       picked = STG.map { |st| b.battlers[1].stages[st] }
+       b.define_singleton_method(:pbRandom) { |x| x / 2 }
+       b.battlers[1].pbResetStatStages
+     })
+check("Any of the five can fall: Attack, Defense, Sp. Atk, Sp. Def, Speed (five fades on five rolls: one stage each)",
+      picked == [-1, -1, -1, -1, -1], picked.inspect)
+[[:UMBREON, :SYNCHRONIZE, nil, "A Dark-type never fades (it is never Eclipsed)", 0],
+ [:WAILORD, :CLEARBODY, nil, "Clear Body stops the fade, and nothing is printed about it", 0],
+ [:WAILORD, :CONTRARY, nil, "Contrary turns the fade around (+1)", 1],
+ [:WAILORD, :OBLIVIOUS, :MAGICALSEED, "A corona (Magical Seed) holds the fade off: +1 Def and +1 Sp. Def from the seed, nothing lost", 2]].each do |sp, abil, item, what, want|
+  rows, log = duel("Eclipse: fade and #{abil}#{item ? ' with a seed' : ''}", striker(:MEW, [:SPLASH]), wall(sp, [:SPLASH], item, ability: abil),
+                   [:SPLASH] * 3, [:SPLASH] * 3) { |b| [total.call(b.battlers[1])] }
+  check(what, rows[2][2] == want && !log.text.include?("prevents stat loss"), rows.map { |r| r[2] }.inspect)
+end
+mist_rows, = duel("Eclipse: fade and Mist", striker(:MEW, [:SPLASH]), wall(:WAILORD, [:MIST, :SPLASH], nil, ability: :OBLIVIOUS),
+                  [:SPLASH] * 3, [:SPLASH, :MIST, :SPLASH]) { |b| [total.call(b.battlers[1])] }
+check("Mist stops the fade for its side", mist_rows[2][2] == 0, mist_rows.map { |r| r[2] }.inspect)
+
+#-------------------------------------------------------------------------------
+section("10. Moves that live on sunlight")
+# Solar Beam charges for a round (rounds 1 and 3), so the attacker is asked for a move in rounds 1, 3 and 5 only.
+sb_rows, sb_log = duel("Eclipse: Solar Beam by the clock", striker(:MEW, [:SOLARBEAM]), wall(:SNORLAX), [:SOLARBEAM] * 3, [:SPLASH] * 6)
+sb = sb_rows.map { |r| r[1] }
+check("Solar Beam charges in Penumbra and fires the round after (rounds 1-2)", sb[0] == 0 && sb[1] > 0, sb.inspect)
+check("In Totality it starves: charged in round 3, half damage in round 4", sb[2] == 0 && near(ratio(sb[3], sb[1]), 0.5), sb.inspect)
+check("In the Diamond Ring's round it fires at once, x1.5 (and a critical hit like every hit that round: x2.25 in all)",
+      near(ratio(sb[4], sb[1]), 2.25) && sb_log.text.include?("drank the flare!"), sb.inspect)
+heals = []
+duel("Eclipse: Moonlight by the clock", striker(:UMBREON, [:MOONLIGHT, :SPLASH]), wall,
+     [:MOONLIGHT, :SPLASH, :MOONLIGHT, :SPLASH, :MOONLIGHT], [:SPLASH] * 5,
+     at_start: proc { |b| b.battlers[0].hp = 1 }) { |b|
+  heals << b.battlers[0].hp - 1
+  b.battlers[0].hp = 1
+  nil
+}
+check("Moonlight restores half in Penumbra, a quarter in Totality, two thirds in the Diamond Ring's round (60,000 HP: 30,000 / 15,000 / 40,000)",
+      heals.values_at(0, 2, 4) == [30_000, 15_000, 40_000], heals.inspect)
+wb_rows, = duel("Eclipse: Weather Ball by the clock", striker(:MEW, [:WEATHERBALL, :SPLASH]), wall(:SNORLAX),
+                [:WEATHERBALL, :SPLASH, :SPLASH, :SPLASH, :WEATHERBALL], [:SPLASH] * 5)
+check("Weather Ball in the Diamond Ring's round is the Fire move it is in sunlight (x2, x1.5 as a Fire move in sun, and the round's critical hit: x4.5)",
+      near(ratio(wb_rows[4][1], wb_rows[0][1]), 4.5), wb_rows.map { |r| r[1] }.inspect)
+gr_rows, = duel("Eclipse: Growth by the clock", striker(:MEW, [:GROWTH, :SPLASH]), wall,
+                [:SPLASH, :SPLASH, :SPLASH, :SPLASH, :GROWTH], [:SPLASH] * 5) { |b| [b.battlers[0].stages[:ATTACK], b.battlers[0].stages[:SPECIAL_ATTACK]] }
+check("Growth in the Diamond Ring's round raises Attack and Sp. Atk by two", gr_rows[4][2, 2] == [2, 2], gr_rows[4][2, 2].inspect)
+check("The lists hold: Solar Blade and Synthesis are sun-fed too; Solar Beam and Moonlight no longer count as light moves",
+      [:SOLARBLADE, :SYNTHESIS, :MORNINGSUN].all? { |m| FieldEffects::Eclipse::SUN_FED.include?(m) } &&
+      ([:SOLARBEAM, :SOLARBLADE, :MOONLIGHT, :MORNINGSUN] & FieldEffects::Eclipse::LIGHT_MOVES).empty? &&
+      FieldEffects::Eclipse::LIGHT_MOVES.include?(:POWERGEM), "")
+
+#-------------------------------------------------------------------------------
+section("11. Single moves and abilities")
+pos = proc { |b| FieldEffects.eclipse_clock(b)[:position] }
+bh_rows, bh_log = duel("Eclipse: Black Hole Eclipse", striker(:MEW, [:BLACKHOLEECLIPSE, :SPLASH]), wall,
+                       [:BLACKHOLEECLIPSE, :SPLASH, :SPLASH, :SPLASH, :BLACKHOLEECLIPSE, :SPLASH], [:SPLASH] * 6) { |b| [pos.call(b), ecl.call(b)] }
+check("Black Hole Eclipse in Penumbra brings Totality at once (after round 1 the clock is in Totality's second round, both Eclipsed)",
+      bh_rows[0][2] == 3 && bh_rows[0][3] == [0, 1] && bh_log.text.include?("The black hole swallowed the sun! Totality falls at once!"),
+      bh_rows.map { |r| r[2, 2] }.inspect)
+check("...and the clock runs on from there: Diamond Ring in round 3, Penumbra in rounds 4 and 5",
+      bh_rows[1][2] == 4 && bh_rows[2][2] == 0 && bh_rows[3][2] == 1, bh_rows.map { |r| r[2] }.inspect)
+check("Used again at the end of Penumbra (round 5) it does the same", bh_rows[4][2] == 3, bh_rows.map { |r| r[2] }.inspect)
+sp_rows, sp_log = duel("Eclipse: Sucker Punch into a Pokemon that is not attacking", striker(:MEW, [:SUCKERPUNCH]), wall,
+                       [:SUCKERPUNCH] * 3, [:SPLASH] * 3)
+sp = sp_rows.map { |r| r[1] }
+check("Sucker Punch fails against a target that is not attacking in Penumbra, and lands on it once it is Eclipsed (Totality)",
+      sp[0] == 0 && sp[1] == 0 && sp[2] > 0 && sp_log.text.scan("But it failed!").length == 2, sp.inspect)
+sp2_rows, = duel("Eclipse: Sucker Punch into a Dark-type that is not attacking", striker(:MEW, [:SUCKERPUNCH]), wall(:UMBREON),
+                 [:SUCKERPUNCH] * 3, [:SPLASH] * 3)
+check("...but still fails against one that cannot be Eclipsed", sp2_rows.all? { |r| r[1] == 0 }, sp2_rows.map { |r| r[1] }.inspect)
+hx_rows, hx_log = duel("Eclipse: Hex", striker(:MEW, [:HEX]), wall, [:HEX] * 3, [:SPLASH] * 3)
+check("Hex deals double to an Eclipsed target, and that is all it gets (x2.0, not x2.6)",
+      near(ratio(hx_rows[2][1], hx_rows[0][1]), 2.0) && hx_log.text.include?("found a target already lost in the dark!"), hx_rows.map { |r| r[1] }.inspect)
+hp_rows, = duel("Eclipse: Hex into a paralysed target", striker(:MEW, [:HEX]), wall, [:HEX] * 3, [:SPLASH] * 3,
+                at_start: proc { |b| b.battlers[1].status = :PARALYSIS })
+check("A target that already has a status is not doubled twice", near(ratio(hp_rows[2][1], hp_rows[0][1]), 1.0), hp_rows.map { |r| r[1] }.inspect)
+# Phantom Force: asked for a move in rounds 1, 3 and 4
+pf_rows, pf_log = duel("Eclipse: Phantom Force", striker(:MEW, [:PHANTOMFORCE, :SPLASH]), wall, [:PHANTOMFORCE, :PHANTOMFORCE, :SPLASH], [:SPLASH] * 6)
+pf = pf_rows.map { |r| r[1] }
+check("Phantom Force takes its two rounds in Penumbra (vanish in round 1, strike in round 2)", pf[0] == 0 && pf[1] > 0, pf.inspect)
+check("The round it only vanishes, it Eclipses nothing (one 'was eclipsed' in the battle, after the strike)",
+      pf_log.text.scan("was eclipsed!").length == 1 && pf_log.text.index("was eclipsed!") > pf_log.text.index("HP Wailord"), "")
+check("In Totality it vanishes and strikes in the same round (round 3), feeding on the target its first strike Eclipsed (x1.3)",
+      near(ratio(pf[2], pf[1]), 1.3) && pf[3] == 0, pf.inspect)
+ns_rows, = duel("Eclipse: Night Shade", striker(:MEW, [:NIGHTSHADE]), wall, [:NIGHTSHADE] * 3, [:SPLASH] * 3)
+check("Night Shade deals the user's level in Penumbra and half as much again in Totality (100, 100, 150)",
+      ns_rows.map { |r| r[1] } == [100, 100, 150], ns_rows.map { |r| r[1] }.inspect)
+mb_rows, mb_log = duel("Eclipse: Moonblast", striker(:MEW, [:MOONBLAST]), wall, [:MOONBLAST], [:SPLASH]) { |b| [ecl.call(b)] }
+check("A moon move Eclipses what it damages (Moonblast)", mb_rows[0][2] == [1] && mb_log.text.include?("Wailord was eclipsed!"), mb_rows[0][2].inspect)
+su_rows, su_log = duel("Eclipse: Shadow Ball into a Substitute", striker(:MEW, [:SPLASH, :SHADOWBALL]), wall(:WAILORD, [:SUBSTITUTE, :SPLASH]),
+                       [:SPLASH, :SHADOWBALL], [:SUBSTITUTE, :SPLASH]) { |b| [FieldEffects::Eclipse.clock(b)[:marked].keys] }
+check("A Substitute takes the shadow: the Pokemon behind it is not marked", su_rows[1][2] == [] && !su_log.text.include?("was eclipsed!"), su_rows.map { |r| r[2] }.inspect)
+sg_rows, sg_log = duel("Eclipse: Shadow Ball into Safeguard", striker(:MEW, [:SPLASH, :SHADOWBALL]), wall(:WAILORD, [:SAFEGUARD, :SPLASH]),
+                       [:SPLASH, :SHADOWBALL, :SPLASH], [:SAFEGUARD, :SPLASH, :SPLASH]) { |b|
+  [FieldEffects::Eclipse.clock(b)[:marked].keys, ecl.call(b)]
+}
+check("Safeguard keeps a shadow move from Eclipsing its side, and says so; Totality takes it anyway",
+      sg_rows[1][2] == [] && sg_log.text.include?("veiled by Safeguard") && sg_rows[1][3].include?(1), sg_rows.map { |r| r[2, 2] }.inspect)
+# a double battle: Flash, and Illuminate beside an ally
+fl = {}
+double_round("Eclipse: Flash in a double battle", [striker(:MEW, [:FLASH, :SPLASH]), striker(:WAILORD, [:SPLASH])],
+             [wall, wall(:SNORLAX)], :FLASH,
+             proc { |b|
+               [0, 2].each { |i| FieldEffects::Eclipse.eclipse!(b, b.battlers[i], false) }
+               fl[:before] = FieldEffects.eclipse_clock(b)[:eclipsed]
+             }) { |b| fl[:after] = FieldEffects::Eclipse.clock(b)[:marked].keys.sort }
+check("Flash burns the shadow off the user and off its ally (both marked before, neither after)",
+      fl[:before] == [0, 2] && fl[:after] == [], fl.inspect)
+il = {}
+double_round("Eclipse: Illuminate beside an ally", [striker(:MEW, [:SPLASH]), striker(:LANTURN, [:SPLASH], nil, ability: :ILLUMINATE)],
+             [wall, wall(:SNORLAX)], :SPLASH,
+             proc { |b|
+               il[:ally_immune] = FieldEffects::Eclipse.immune?(b.battlers[0])
+               il[:took] = FieldEffects::Eclipse.eclipse!(b, b.battlers[0], false)
+               il[:foe_immune] = FieldEffects::Eclipse.immune?(b.battlers[1])
+             })
+check("Illuminate keeps the shadow off its bearer's ally as well, and not off the other side",
+      il[:ally_immune] == true && il[:took] == false && il[:foe_immune] == false, il.inspect)
 
 #-------------------------------------------------------------------------------
 fails = RESULTS.count { |_n, ok, _d| ok == false }

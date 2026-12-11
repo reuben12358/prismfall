@@ -141,12 +141,22 @@ module PrismfallZ
     end
   end
 
+  # The Z-move being unleashed, for whatever draws the surge: { :type, :move, :user (battler index) }, or nil
+  # before the first Z-move of the battle.
+  def self.surge_info(battle)
+    return battle.instance_variable_get(:@prismfall_z_surge)
+  end
+
   # The Z-move has passed every "can it move?" check: spend the Z-Power.
   def self.on_unleash(battle, user, z)
     base = z.prism_base
     used(battle)[owner_key(battle, user.index)] = true
     log(battle).push([user.index, z.id, base ? base.id : nil])
     battle.pbDisplay(_INTL("{1} surrounded itself with its Z-Power!", user.pbThis))
+    # The surge: the common animation "ZPower" on the user, between the two lines. The EBDX Bridge defines it
+    # (017_Bridge_ZPowerSurge.rb) and reads surge_info for the type's colour; with no such animation nothing plays.
+    battle.instance_variable_set(:@prismfall_z_surge, { :type => z.type, :move => z.id, :user => user.index })
+    battle.pbCommonAnimation("ZPower", user)
     battle.pbDisplay(_INTL("{1} unleashed its full-force Z-Move!", user.pbThis))
     if base
       user.pbSetPP(base, base.pp - 1) if base.pp > 0 && base.total_pp > 0
