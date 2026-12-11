@@ -626,7 +626,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 #### The Grey Saltings (541)
 
-- **Field:** Beach (`:BEACH`). Door: Brinewife's Rest (542). Secret: the Drowned Lane at night.
+- **Field:** Swamp (`:SWAMP`). Door: Brinewife's Rest (542). Secret: the Drowned Lane at night.
 
 | Method | Pokémon (levels, rate) |
 |---|---|
@@ -1262,7 +1262,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
 |---|---|---|
-| The Reedholms (580) | Water Surface (`:WATER_SURFACE`) | Grass: Lotad 32–36, Psyduck 32–36, Buizel 32–36, Azurill 32–36, Croagunk 33–37, Shellos 32–36, Surskit 32–36, Wiglett 32–36, Tympole 32–36, Wooper 32–36; Surf: Lotad 39, Wooper 39, Surskit 39, Tympole 39, Palpitoad 39; Old Rod: Magikarp 31–36, Goldeen 31–36, Barboach 31–36, Tympole 31–36; Good Rod: Basculin 34–39, Goldeen 34–39, Chewtle 34–39, Stunfisk 34–39, Barboach 34–39 |
+| The Reedholms (580) | Swamp (`:SWAMP`) | Grass: Lotad 32–36, Psyduck 32–36, Buizel 32–36, Azurill 32–36, Croagunk 33–37, Shellos 32–36, Surskit 32–36, Wiglett 32–36, Tympole 32–36, Wooper 32–36; Surf: Lotad 39, Wooper 39, Surskit 39, Tympole 39, Palpitoad 39; Old Rod: Magikarp 31–36, Goldeen 31–36, Barboach 31–36, Tympole 31–36; Good Rod: Basculin 34–39, Goldeen 34–39, Chewtle 34–39, Stunfisk 34–39, Barboach 34–39 |
 | The Icecutters' Haul (592) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | _no wild encounters_ |
 | Brassfall (590) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | _no wild encounters_ |
 | The Icefall Locks (581) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | Grass: Snover 34–38, Magnemite 34–38, Pawmi 34–37, Wattrel 34–37, Voltorb 34–38, Yamper 34–37, Pachirisu 34–38, Dedenne 34–38, Togedemaru 35–38, Tadbulb 34–38, Bergmite 34–38, Diglett 34–38, Plusle 34–38, Minun 34–38 |
@@ -2038,7 +2038,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
 |---|---|---|
-| Leechman's Walk (640) | Corrosive Mire (`:CORROSIVE_MIRE`) | Grass: Ekans 44–48, Gulpin 44–48, Stunky 44–48, Salandit 44–48, Bellsprout 44–48, Foongus 44–48, Shroodle 44–48, Toedscool 44–48, Croagunk 44–48, Seviper 44–48, Zangoose 44–48, Lombre 44–48, Carnivine 45–48; Surf: Wooper 44–49, Lombre 44–49, Skrelp 44–49, Mareanie 44–49, Quagsire 44–49; Old Rod: Magikarp 43–47, Qwilfish 43–47; Good Rod: Qwilfish 44–48, Skrelp 44–48, Corphish 44–48 |
+| Leechman's Walk (640) | Swamp (`:SWAMP`) | Grass: Ekans 44–48, Gulpin 44–48, Stunky 44–48, Salandit 44–48, Bellsprout 44–48, Foongus 44–48, Shroodle 44–48, Toedscool 44–48, Croagunk 44–48, Seviper 44–48, Zangoose 44–48, Lombre 44–48, Carnivine 45–48; Surf: Wooper 44–49, Lombre 44–49, Skrelp 44–49, Mareanie 44–49, Quagsire 44–49; Old Rod: Magikarp 43–47, Qwilfish 43–47; Good Rod: Qwilfish 44–48, Skrelp 44–48, Corphish 44–48 |
 | Lake Sallow (641) | Cinderglass (`:ASHEN_WASTE`) | Grass: Salandit 45–49, Numel 45–49, Scraggy 45–49, Charcadet 45–49, Pansear 45–49, Croagunk 45–49, Maschiff 45–49, Grimer 45–49, Houndour 45–49, Marill 45–49, Capsakid 45–49, Buneary 45–49; Surf: Surskit 45–49, Ducklett 45–49, Buizel 45–49, Marill 45–49, Masquerain 45–49, Psyduck 45–49; Old Rod: Magikarp 43–47, Goldeen 43–47; Good Rod: Goldeen 44–48, Poliwhirl 44–48, Basculin 44–48, Feebas 44–48 |
 | Scaldwater (650) | Cinderglass (`:ASHEN_WASTE`) | _no wild encounters_ |
 | Lantern Isle (658) | Beach (`:BEACH`) | Grass: Trumbeak 46–50, Steenee 46–50, Rockruff 46–50, Fomantis 46–50, Passimian 46–50, Oranguru 46–50, Comfey 46–50, Stufful 46–50, Minior 46–50, Tropius 46–50, Komala 46–50, Alolan Exeggutor 47–50, Turtonator 47–50, Drampa 47–50; Surf: Tentacool 46–50, Wingull 46–50, Pyukumuku 46–50, Mareanie 46–50, Wishiwashi 46–50, Mantyke 46–50; Old Rod: Magikarp 43–48, Wishiwashi 43–48; Good Rod: Wishiwashi 46–51, Bruxish 46–51, Corsola 46–51, Alomomola 46–51 |

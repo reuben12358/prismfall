@@ -51,8 +51,8 @@ module FieldEffects
   } unless const_defined?(:ENCOUNTER_FIELDS, false)
   # Fields that already ARE the right place for that encounter (no override).
   ENCOUNTER_KEEP_FIELDS = {
-    :water   => [:WATER_SURFACE, :UNDERWATER, :CORROSIVE_MIRE, :BLEED, :PRISM_ARENA, :RAINBOW],
-    :fishing => [:WATER_SURFACE, :UNDERWATER, :CORROSIVE_MIRE, :FROZEN_LAKE, :BEACH, :BLEED, :RAINBOW]
+    :water   => [:WATER_SURFACE, :UNDERWATER, :CORROSIVE_MIRE, :SWAMP, :BLEED, :PRISM_ARENA, :RAINBOW],
+    :fishing => [:WATER_SURFACE, :UNDERWATER, :CORROSIVE_MIRE, :SWAMP, :FROZEN_LAKE, :BEACH, :BLEED, :RAINBOW]
   } unless const_defined?(:ENCOUNTER_KEEP_FIELDS, false)
   # Wild battles on maps with no field of their own (no MAP_FIELDS /
   # MAP_DEFAULT_FIELDS entry, or :NONE): the encounter type supplies one.
@@ -66,7 +66,7 @@ module FieldEffects
   # (map metadata BattleEnvironment / terrain tag) decides. nil = no field.
   ENVIRONMENT_FIELDS = {
     :Grass => :MEADOW, :TallGrass => :MEADOW, :Forest => :SILKWOOD, :ForestGrass => :SILKWOOD,
-    :MovingWater => :WATER_SURFACE, :StillWater => :WATER_SURFACE, :Puddle => :MEADOW,
+    :MovingWater => :WATER_SURFACE, :StillWater => :WATER_SURFACE, :Puddle => :SWAMP,
     :Underwater => :UNDERWATER, :Cave => :CAVE, :Rock => :MOUNTAIN, :Sand => :BEACH,
     :Snow => :SNOWY_MOUNTAIN, :Ice => :FROZEN_LAKE, :Volcano => :VOLCANIC,
     :Graveyard => :HOLLOW_CATHEDRAL, :Sky => :STORMFRONT, :Space => :MINDSCAPE,
@@ -86,7 +86,7 @@ module FieldEffects
   # Fields added after the SPINE roster (Revision 10). Valid transition targets
   # and listed after the roster in Field Notes.
   EXTRA_FIELDS = [:WILDFIRE, :MEADOW, :GLASS_DUNES, :STARLIGHT, :CHESS_BOARD, :DEEP_EARTH, :BACK_ALLEY, :CITY,
-                  :GLITCH, :MIRROR_ARENA, :ECLIPSE_FINALIS].freeze   # the finale's field stays last in Field Notes
+                  :GLITCH, :MIRROR_ARENA, :SWAMP, :ECLIPSE_FINALIS].freeze   # the finale's field stays last in Field Notes
   KNOWN_FIELDS = (ROSTER + EXTRA_FIELDS).freeze
 
   SEED_ITEMS = [:ELEMENTALSEED, :MAGICALSEED, :TELLURICSEED, :SYNTHETICSEED].freeze

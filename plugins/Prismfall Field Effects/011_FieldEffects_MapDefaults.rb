@@ -261,7 +261,7 @@ module FieldEffects
     527 => :BEACH,   # Lacecliff Walk
     528 => :BEACH,   # Marram Down
     540 => :MEADOW,   # Thistledown Lea
-    541 => :BEACH,   # The Grey Saltings
+    541 => :SWAMP,   # The Grey Saltings
     542 => :NONE,   # The Brinewife's Rest
     544 => :CAVE,   # Brinecut Mine 1F
     545 => :CAVE,   # Brinecut Mine B1F
@@ -287,7 +287,7 @@ module FieldEffects
     577 => :SNOWY_MOUNTAIN,   # Frostwick Pass
     578 => :SILKWOOD,   # Rimewood Path
     579 => :SILKWOOD,   # The Wolfsrime
-    580 => :WATER_SURFACE,   # The Reedholms
+    580 => :SWAMP,   # The Reedholms
     581 => :SNOWY_MOUNTAIN,   # The Icefall Locks
     582 => :NONE,   # Lumen West Gate
     584 => :SCRAPYARD,   # Voltaic Sluiceworks
@@ -320,7 +320,7 @@ module FieldEffects
     632 => :DESERT,   # The Kneeling Stones
     633 => :CORROSIVE_MIRE,   # The Gutterfall
     634 => :MEADOW,   # Wormwood Lea
-    640 => :CORROSIVE_MIRE,   # Leechman's Walk
+    640 => :SWAMP,   # Leechman's Walk
     641 => :ASHEN_WASTE,   # Lake Sallow
     644 => :CORROSIVE_MIRE,   # Miasma Caverns
     645 => :CORROSIVE_MIRE,   # Miasma Caverns B1F
@@ -472,6 +472,7 @@ module FieldEffects
     821 => :BEACH,   # The Drownings
   })
   MAP_BORROW_POOLS.merge!({
+    648 => [:SWAMP, :CORROSIVE_MIRE, :HOLLOW_CATHEDRAL, :WATER_SURFACE],   # The Weeping Fen
     925 => [:VOLCANIC, :ASHEN_WASTE, :FROZEN_LAKE, :SNOWY_MOUNTAIN, :DESERT, :WATER_SURFACE, :GLASS_DUNES],   # The Steamline
     926 => [:VOLCANIC, :ASHEN_WASTE, :FROZEN_LAKE, :SNOWY_MOUNTAIN, :DESERT, :WATER_SURFACE, :GLASS_DUNES],   # The Glass Dunes
   })

@@ -596,6 +596,30 @@ conduct and cools. So the field has two stages:
 | -> Frozen Lake: 3 big Ice moves | keep | the flood freezes; Isenmar's Lapras |
 | -> Desert Superbloom: the tide runs out | keep | |
 
+### Swamp (2026-12-11)
+Reuben: "not having a swamp field doesnt make sense coz we have a deep forest". Reborn's Swamp Field (Battle.rb
+end of turn; fieldtext.rb `:SWAMP`), reshaped: the Corrosive Mire stays Mirefen's poisoned marsh, the Swamp is the
+plain one. The Grey Saltings (541, was Beach), the Reedholms (580, was Water Surface), Leechman's Walk (640, was the
+Nadir default Corrosive Mire). The Weeping Fen's Bleed (648) borrows from Swamp, Corrosive Mire, Hollow Cathedral
+and Water Surface.
+
+| Rule | Verdict | Reason |
+|---|---|---|
+| End of every turn: every grounded Pokemon loses a stage of Speed | keep (Reborn) | the mud; Reborn spares the airborne, Quick Feet, Swift Swim, Heavy-Duty Boots, Clear Body and White Smoke |
+| Rooted Pokemon (Ingrain, the Telluric Seed) do not sink | **ours** | Reborn makes Ingrain *hurt* here unless the user is Poison or Steel, and its seed gives Ingrain: the seed then fought its own field. Roots holding a Pokemon up out of the mud is the reading that makes both the move and the seed worth having |
+| Defiant and Competitive do not answer the mud | ours | nobody lowered it (Reborn's drain has no attacker either); the Eclipse's toll, a boss arena, still lets them answer |
+| Mud Bomb, Mud Shot, Mud-Slap, Muddy Water, Surf, Sludge Wave, Gunk Shot, Brine, Smack Down, Thousand Arrows x1.5; Smack Down and Thousand Arrows also Water | keep (Reborn) | the murk (Reborn's Hydro Vortex is not in our base) |
+| Poison x1.5 into a grounded target | keep (Reborn) | the poison spreads through the water; Gunk Shot stacks to x2.25 |
+| Earthquake, Magnitude, Bulldoze x0.25 | keep (Reborn) | the ground is soup |
+| Self-Destruct, Explosion, Mind Blown fail; Misty Explosion too | keep (Reborn) + one | the damp |
+| Sleep Powder never misses; a sleeper loses 1/16 a turn | keep (Reborn) | "strength sapped by the swamp" |
+| Aqua Ring x2; Dry Skin 1/16; Water Compaction +2 Def a turn grounded; Gooey and Tangling Hair two stages; Strength Sap +30% | keep (Reborn) | |
+| Water Pledge + Grass Pledge make a Swamp | keep (Reborn), narrowed | only open ground floods (no field, Meadow, Beach, Wasteland): a gym's or a boss's field stays its own |
+| Two Sludge Waves or Acid Sprays -> Corrosive Mire | **ours** | the same rule Water Surface has; the plain marsh poisoned is Mirefen's |
+| Roar: "What are ya doin' in my swamp?!" | keep (Reborn) | |
+| Mud Shot -2 Speed, Struggle Bug -2, String Shot, Spider Web, Attack Order (Rejuvenation's Swamp) | **not added** | Rejuvenation's version piles more Speed loss on a field that already drains it; Silkwood has the web rules |
+| Corrosive Mire cleansed -> Swamp (instead of Water Surface) | **not changed** | Corvin's Gym 7 is on the Mire; purifying it to Water Surface is the player's way out of his Poison boosts, and a Swamp keeps Poison x1.5 into grounded targets |
+
 ### Eclipse Finalis (fourth version, 2026-12-10 night: the black sun; 2026-12-11: the toll drains, nature and history)
 Built from Reuben's blueprint ("permanent sunlight, permanent darkness, Dark / Ghost / Fire up, light moves drop
 accuracy if they land, abilities, moves and items buffed and nerfed, each non-Mega loses a stage of its strongest

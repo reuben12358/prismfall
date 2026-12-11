@@ -459,7 +459,7 @@ maps:
   527: {name: "Lacecliff Walk", kind: route, field: BEACH, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The Lace Arches: a run of sea-cut chalk arches with the path going through three of them."}
   528: {name: "Marram Down", kind: route, field: BEACH, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The Saltmere Beacon on the highest dune, and the first view of the port and its salt lake."}
   540: {name: "Thistledown Lea", kind: route, field: MEADOW, built: true, battles: [trainer], encounters: [GoodRod, Land, LandNight, OldRod, SuperRod, Water], source: hand, why: "river meadows and wildflowers"}
-  541: {name: "The Grey Saltings", kind: route, field: BEACH, built: true, battles: [trainer], encounters: [GoodRod, Land, LandNight, OldRod, RockSmash, SuperRod, Water], source: spec, why: "world spec"}
+  541: {name: "The Grey Saltings", kind: route, field: SWAMP, built: true, battles: [trainer], encounters: [GoodRod, Land, LandNight, OldRod, RockSmash, SuperRod, Water], source: hand, why: "salt marsh: boardwalks over still-water pools and salt pans (2026-12-11, was BEACH)"}
   542: {name: "The Brinewife's Rest", kind: interior, field: NONE, built: true, battles: [], source: hand, why: "rest house"}
   544: {name: "Brinecut Mine 1F", kind: dungeon, field: CAVE, built: true, battles: [trainer], encounters: [Cave, RockSmash], source: spec, why: "world spec"}
   545: {name: "Brinecut Mine B1F", kind: dungeon, field: CAVE, built: true, battles: [trainer], encounters: [Cave, Water], source: spec, why: "world spec"}
@@ -485,7 +485,7 @@ maps:
   577: {name: "Frostwick Pass", kind: route, field: SNOWY_MOUNTAIN, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The Handfast Arch: half whale-jaw, half living briar, raised when the border was last agreed."}
   578: {name: "Rimewood Path", kind: route, field: SILKWOOD, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The Blaze-Trees, and the Lantern Birch where trappers leave a light for whoever is late."}
   579: {name: "The Wolfsrime", kind: route, field: SILKWOOD, battles: [event_wild], encounters: [Land, LandNight], source: hand, why: "the old drove road under the rimed oldwood (the first Rimewood Path layout): Rimewood silk under snow"}
-  580: {name: "The Reedholms", kind: route, field: WATER_SURFACE, battles: [], encounters: [GoodRod, Land, OldRod, SuperRod, Water], source: biome, why: "rainy reed-islet delta (Gemini review 2026-11-21)"}
+  580: {name: "The Reedholms", kind: route, field: SWAMP, battles: [], encounters: [GoodRod, Land, OldRod, SuperRod, Water], source: hand, why: "rainy reed-bed delta of still channels and boardwalks (2026-12-11 Swamp; Gemini review 2026-11-21 had WATER_SURFACE)"}
   581: {name: "The Icefall Locks", kind: route, field: SNOWY_MOUNTAIN, battles: [], encounters: [Land], source: name, why: "name: \"Icefall\""}
   582: {name: "Lumen West Gate", kind: interior, field: NONE, source: rule, why: "interior with no battle venue in its spec"}
   584: {name: "Voltaic Sluiceworks", kind: dungeon, field: SCRAPYARD, battles: [], encounters: [Cave, GoodRod, OldRod, SuperRod, Water], source: spec, why: "world spec"}
@@ -518,11 +518,11 @@ maps:
   632: {name: "The Kneeling Stones", kind: route, field: DESERT, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The stones themselves, and the crossroads post: Duneholt, Charwell, Vigil."}
   633: {name: "The Gutterfall", kind: route, field: CORROSIVE_MIRE, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The blue waterfall and the ladder-town clinging beside it."}
   634: {name: "Wormwood Lea", kind: route, field: MEADOW, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The Leach's water-meadows, the wormwood stills, and the ford where the Ironway crosses."}
-  640: {name: "Leechman's Walk", kind: route, field: CORROSIVE_MIRE, battles: [], encounters: [GoodRod, Land, OldRod, SuperRod, Water], source: kingdom, why: "Nadir route default"}
+  640: {name: "Leechman's Walk", kind: route, field: SWAMP, battles: [], encounters: [GoodRod, Land, OldRod, SuperRod, Water], source: hand, why: "the leech-gatherers' plank causeway out across the open marsh, away from Zenith's outfall (2026-12-11, was the Nadir default CORROSIVE_MIRE)"}
   641: {name: "Lake Sallow", kind: route, field: ASHEN_WASTE, battles: [], encounters: [GoodRod, Land, OldRod, SuperRod, Water], source: hand, why: "Sulfur Reach: steam vents and geysers around the hot-spring lake (surfing -> Water Surface)"}
   644: {name: "Miasma Caverns", kind: dungeon, field: CORROSIVE_MIRE, battles: [], encounters: [Cave, Water], source: spec, why: "world spec"}
   645: {name: "Miasma Caverns B1F", kind: dungeon, field: CORROSIVE_MIRE, battles: [], encounters: [Cave], source: spec, why: "world spec"}
-  648: {name: "The Weeping Fen", kind: bleed_zone, field: BLEED, battles: [], encounters: [Land], source: spec, why: "world spec"}
+  648: {name: "The Weeping Fen", kind: bleed_zone, field: BLEED, borrow: [SWAMP, CORROSIVE_MIRE, HOLLOW_CATHEDRAL, WATER_SURFACE], battles: [], encounters: [Land], source: spec, why: "world spec; the Bleed borrows the fen around it: swamp, the mire, the drowned chapel, the upward rain (2026-12-11)"}
   650: {name: "Scaldwater", kind: town, field: ASHEN_WASTE, source: borderland, why: "blend of Nadir/Ashkaar"}
   651: {name: "Scaldwater Pokémon Center", kind: interior, field: NONE, source: name, why: "name: \"Pokémon Center\""}
   652: {name: "The Pyre Road", kind: route, field: ASHEN_WASTE, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The avenue of pyres and Cindervault's Caldera Gate."}

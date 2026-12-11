@@ -275,7 +275,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[527] = :BEACH   # Lacecliff Walk
   FieldEffects::MAP_FIELDS[528] = :BEACH   # Marram Down
   FieldEffects::MAP_FIELDS[540] = :MEADOW   # Thistledown Lea
-  FieldEffects::MAP_FIELDS[541] = :BEACH   # The Grey Saltings
+  FieldEffects::MAP_FIELDS[541] = :SWAMP   # The Grey Saltings
   FieldEffects::MAP_FIELDS[542] = :NONE   # The Brinewife's Rest
   FieldEffects::MAP_FIELDS[544] = :CAVE   # Brinecut Mine 1F
   FieldEffects::MAP_FIELDS[545] = :CAVE   # Brinecut Mine B1F
@@ -301,7 +301,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[577] = :SNOWY_MOUNTAIN   # Frostwick Pass
   FieldEffects::MAP_FIELDS[578] = :SILKWOOD   # Rimewood Path
   FieldEffects::MAP_FIELDS[579] = :SILKWOOD   # The Wolfsrime
-  FieldEffects::MAP_FIELDS[580] = :WATER_SURFACE   # The Reedholms
+  FieldEffects::MAP_FIELDS[580] = :SWAMP   # The Reedholms
   FieldEffects::MAP_FIELDS[581] = :SNOWY_MOUNTAIN   # The Icefall Locks
   FieldEffects::MAP_FIELDS[582] = :NONE   # Lumen West Gate
   FieldEffects::MAP_FIELDS[584] = :SCRAPYARD   # Voltaic Sluiceworks
@@ -335,7 +335,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[632] = :DESERT   # The Kneeling Stones
   FieldEffects::MAP_FIELDS[633] = :CORROSIVE_MIRE   # The Gutterfall
   FieldEffects::MAP_FIELDS[634] = :MEADOW   # Wormwood Lea
-  FieldEffects::MAP_FIELDS[640] = :CORROSIVE_MIRE   # Leechman's Walk
+  FieldEffects::MAP_FIELDS[640] = :SWAMP   # Leechman's Walk
   FieldEffects::MAP_FIELDS[641] = :ASHEN_WASTE   # Lake Sallow
   FieldEffects::MAP_FIELDS[644] = :CORROSIVE_MIRE   # Miasma Caverns
   FieldEffects::MAP_FIELDS[645] = :CORROSIVE_MIRE   # Miasma Caverns B1F

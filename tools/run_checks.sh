@@ -90,7 +90,7 @@ record script_lines_in_game INFO "$(timeout 240 "$PY" -I tools/script_sync.py 2>
 
 if [ $STATIC = 0 ]; then
   echo "== headless suites ($RUN_DIR)"
-  SUITES="base_sync all mega kestrel_k5 ruin_route finale_bosses prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest trainers"
+  SUITES="base_sync all mega kestrel_k5 ruin_route finale_bosses prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest trainers"
   if [ ! -d "$RUN_DIR/Data/Scripts" ] && [ ! -f "$RUN_DIR/Data/Scripts.rxdata" ]; then
     for s in $SUITES; do record "run_$s" SKIP "no engine test folder at $RUN_DIR (set PRISM_RUN_DIR)"; done
   else

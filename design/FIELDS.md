@@ -1254,6 +1254,27 @@ A fractured obsidian crucible under a black sun. The eclipse never ends: the sun
 
 **Seed (MAGICALSEED):** SPECIAL_DEFENSE +1; special effect.
 
+## Swamp (`:SWAMP`)
+
+*Telluric field. Backdrop `field_swamp`. Nature Power: MUDDYWATER. Natural type: WATER.*
+
+> The field is swamped!
+
+Mud, reeds and black water. Everything that stands in it sinks a little more every turn; whatever swims, flies or puts down roots does not. The murk feeds mud and water attacks, poison spreads through it, quakes drown in it, and nothing dry enough to explode will.
+
+- The mud: at the end of every turn every grounded Pokémon loses one stage of Speed. Spared: Flying types and anything else airborne, Swift Swim, Quick Feet, Heavy-Duty Boots, and rooted Pokémon (Ingrain, the Telluric Seed). Clear Body, White Smoke, Full Metal Body, Mist and a Substitute stop it; Contrary turns it into a raise.
+- The murk: Mud Bomb, Mud Shot, Mud-Slap, Muddy Water, Surf, Sludge Wave, Gunk Shot, Brine, Smack Down, Thousand Arrows x1.5; Smack Down and Thousand Arrows also hit as Water. Poison-type moves x1.5 against grounded targets.
+- The ground is soup: Earthquake, Magnitude, Bulldoze x0.25. The damp: Self-Destruct, Explosion, Misty Explosion and Mind Blown fail.
+- Sleep Powder never misses. A sleeping Pokémon loses 1/16 of its HP every turn.
+- Aqua Ring heals twice as much. Dry Skin heals 1/16 a turn. Water Compaction raises Defense by two every turn on the ground. Gooey and Tangling Hair lower Speed by two. Strength Sap heals 30% more.
+- Water Pledge and Grass Pledge together flood a Meadow, a Beach or a Wasteland into a Swamp. 2 Sludge Waves or Acid Sprays poison it -> Corrosive Mire.
+- Telluric Seed: +1 Defense, +1 Sp. Def, and Ingrain: the roots hold it up out of the mud.
+
+**Changes:**
+- SLUDGEWAVE, ACIDSPRAY x2 (even if they fail) → **Corrosive Mire**
+
+**Seed (TELLURICSEED):** DEFENSE +1, SPECIAL_DEFENSE +1; effects: ingrain.
+
 ## Every battle has a field
 
 Data: `FIELD_DEFAULTS.yaml`. The engine picks, in order: the event's `setBattleRule("field", …)` → diving

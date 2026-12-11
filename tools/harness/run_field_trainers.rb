@@ -1,7 +1,7 @@
 #===============================================================================
 # Prismfall - headless check of the trainers who fight on the fields added 2026-12-09 (Starlight Arena, Chess Board,
-# Deep Earth, Back Alley, City, Glitch, Mirror Arena). Teams: tools/trainer_field_sets.py. Maps:
-# mapgen/layouts/story_new_fields.py.
+# Deep Earth, Back Alley, City, Glitch, Mirror Arena) and 2026-12-11 (Swamp). Teams: tools/trainer_field_sets.py.
+# Maps: mapgen/layouts/story_new_fields.py; the Swamp's are design/FIELD_DEFAULTS.yaml (541, 580, 640).
 #   PRISM_RUN_DIR=<private run copy> [PRISM_COMPILE=1] ruby tools/harness/run_field_trainers.rb
 # For every such trainer, on Standard, Hard and Casual:
 #   * the team is built for the field: how many of its Pokemon carry a move the field boosts, changes or reacts to
@@ -54,7 +54,19 @@ ROSTER = [
   [:SWIMMER_F, "Ondine", 1, :MIRROR_ARENA, "Mirror Mere"],
   [:PAINTER, "Odilon", 0, :MIRROR_ARENA, "Mirror Mere"],
   [:SCIENTIST, "Halloway", 0, :GLITCH, "Meridian Black Site"],
-  [:SUPERNERD, "Fuse", 0, :GLITCH, "Meridian Black Site"]
+  [:SUPERNERD, "Fuse", 0, :GLITCH, "Meridian Black Site"],
+  [:SAILOR, "Morrow", 0, :SWAMP, "The Grey Saltings"],
+  [:TUBER_F, "Pip", 0, :SWAMP, "The Grey Saltings"],
+  [:CAMPER, "Ned", 0, :SWAMP, "The Grey Saltings"],
+  [:YOUNGSTER, "Jorun", 0, :SWAMP, "The Reedholms"],
+  [:POKEMONBREEDER, "Solveig", 0, :SWAMP, "The Reedholms"],
+  [:FISHERMAN, "Tarjei", 0, :SWAMP, "The Reedholms"],
+  [:SAILOR, "Aksel", 0, :SWAMP, "The Reedholms"],
+  [:BIRDKEEPER, "Sunniva", 0, :SWAMP, "The Reedholms"],
+  [:FISHERMAN, "Gil", 0, :SWAMP, "Leechman's Walk"],
+  [:POKEMONRANGER_F, "Fenella", 0, :SWAMP, "Leechman's Walk"],
+  [:CUEBALL, "Brakk", 0, :SWAMP, "Leechman's Walk"],
+  [:BUGCATCHER, "Midge", 0, :SWAMP, "Leechman's Walk"]
 ].freeze
 
 # Moves a field reacts to in its engine code and not in its rule lists.
@@ -65,7 +77,8 @@ EXTRA = {
   :CITY         => [:RECYCLE],
   :CHESS_BOARD  => [:KINGSSHIELD, :OBSTRUCT, :ALLYSWITCH],
   :MIRROR_ARENA => [],
-  :GLITCH       => []
+  :GLITCH       => [],
+  :SWAMP        => [:AQUARING, :INGRAIN, :STRENGTHSAP, :ROAR, :WATERPLEDGE, :GRASSPLEDGE]
 }.freeze
 
 # Does the field boost, change or react to this move (for this species)? Read from the field's registered rules.
@@ -239,6 +252,18 @@ check("742 Mirror Mere: Lowell and Ondine bring version 1, Odilon his own team, 
       m742.include?('TrainerBattle.start(:PAINTER, "Odilon")') && !m742.include?('setBattleRule("field"'), "")
 check("699 Meridian Black Site: the two researchers are on the map",
       m699.include?('TrainerBattle.start(:SCIENTIST, "Halloway")') && m699.include?('TrainerBattle.start(:SUPERNERD, "Fuse")'), "")
+# The Swamp maps: the map's own field decides (FIELD_DEFAULTS.yaml). The Reedholms' five trainer events still ask
+# for Water Surface by name (mapgen/layouts/act1_frontier_routes.py, Gemini's): reported here, not failed, until
+# their field= is dropped (gemini_recommends 2026-12-11 brief).
+m541, m580, m640 = map.call(541), map.call(580), map.call(640)
+[[541, m541, %w[CAMPER:Ned SAILOR:Morrow TUBER_F:Pip]], [640, m640, %w[BUGCATCHER:Midge CUEBALL:Brakk FISHERMAN:Gil POKEMONRANGER_F:Fenella]]].each do |id, m, who|
+  on = who.all? { |w| t, n = w.split(":"); m.include?("TrainerBattle.start(:#{t}, \"#{n}\")") }
+  check("#{id}: its trainers are on the map and fight on the map's field, the Swamp (no event names another)",
+        on && !m.include?('setBattleRule("field"') && (FE::MAP_FIELDS[id] || FE::MAP_DEFAULT_FIELDS[id]) == :SWAMP,
+        [on, m.scan(/setBattleRule\("field", :\w+\)/), FE::MAP_FIELDS[id], FE::MAP_DEFAULT_FIELDS[id]].inspect)
+end
+asks = m580.scan(/setBattleRule\("field", :(\w+)\)/).flatten
+puts "NOTE  580 The Reedholms: the map is the Swamp (#{(FE::MAP_FIELDS[580] || FE::MAP_DEFAULT_FIELDS[580]).inspect}); its trainer events still ask for #{asks.uniq.inspect} x#{asks.length} (Gemini's layout)"
 
 #-------------------------------------------------------------------------------
 fails = RESULTS.count { |_n, ok, _d| ok == false }

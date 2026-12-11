@@ -249,6 +249,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
         setBattleRule("canLose"); setBattleRule("field", :MIRROR_ARENA)
         TrainerBattle.start(:PAINTER, "Odilon", 0)
       end
+      # Swamp (2026-12-11): Leechman's Walk's ranger, Sleep Powder and the Telluric Seed; no art of its own yet
+      bc("swamp", bc_team(52), 10) do
+        setBattleRule("canLose"); setBattleRule("field", :SWAMP)
+        TrainerBattle.start(:POKEMONRANGER_F, "Fenella", 0)
+      end
       # Eclipse Finalis (the black sun, 2026-12-10): twelve rounds against Kestrel's six from the hidden gauntlet
       # (built by his own module, fought as a plain trainer battle)
       bc("eclipse", bc_team(95), 12) do

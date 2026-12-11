@@ -645,6 +645,33 @@ Notes.
     does that, not his moves: his two Pokémon are the Pawn, which survives a hit, and the Queen, at ×1.5.
 - Nothing here has been played by a person.
 
+## 11b. The trainers on the Swamp (2026-12-11)
+
+The Swamp (FIELDS.md) went onto three marsh maps. Their twelve trainers keep their species and levels; their moves
+were set for the field in `tools/trainer_field_sets.py` (same table as §11), and `run_field_trainers.rb` checks every
+one on Standard, Hard and Casual: at least half the team carries a move the Swamp boosts or reacts to, nothing is
+switched off by it, a seeded battle runs, and the AI reaches for those moves.
+
+| Where | Trainer | What the team does with it |
+|---|---|---|
+| The Grey Saltings (541, Ch2, Lv 17-19) | Sailor Morrow | Finneon swims (Swift Swim: never sinks) and fires Brine (x1.5); Remoraid Mud Shot (x1.5, and Speed -1 on top of the mud's); Crabrawler Mud-Slap |
+| | Tuber Pip | Surskit swims and Mud Shots; Minccino sings the player to sleep, where the swamp saps 1/16 a turn |
+| | Camper Ned | Bunnelby Mud Shot and Mud-Slap; Nacli Smack Down (x1.5, and Water as well as Rock) and Mud Shot. Casual's Bunnelby (Lv 17) has Tackle for Double Kick |
+| The Reedholms (580, Ch5, Lv 28-38) | Youngster Jorun | Paldean Wooper Mud Shot, Yawn and Sludge Wave (two of them poison the swamp into the Corrosive Mire, where it is stronger still); Whismur's Roar; Azurill Mud-Slap; Furret Surf |
+| | Breeder Solveig | water starters: Mudkip Muddy Water and Mud Shot, Oshawott and Piplup Brine, Piplup and Squirtle Aqua Ring (heals double here) |
+| | Fisherman Tarjei | Wiglett with **Gooey** (two Speed stages a contact) and Muddy Water; Luvdisc and Lombre swim (Swift Swim); Luvdisc Aqua Ring, Lombre Muddy Water |
+| | Sailor Aksel | Lotad Muddy Water, Dewpider Aqua Ring, Shellder Brine |
+| | Bird Keeper Sunniva | fliers never sink: Zubat Poison Fang (x1.5 into anything grounded), Butterfree Sleep Powder (never misses here); Mothim Roost |
+| Leechman's Walk (640, Act II, Lv 45-50) | Fisherman Gil | Clauncher Smack Down and Muddy Water, Clamperl Brine and Aqua Ring, Hisuian Qwilfish Barb Barrage (Poison x1.5 into grounded) and Brine, Lanturn Brine and Aqua Ring |
+| | Ranger Fenella | Victreebel holds the **Telluric Seed** (+1 Def/Sp. Def and rooted: it never sinks), Sleep Powder and Strength Sap (+30%); Carnivine floats (Levitate) with Sleep Powder and Ingrain; Quilladin Mud Shot |
+| | Cue Ball Brakk | Croagunk with **Dry Skin** (drinks the murk) and Poison Jab; Primeape Smack Down; Skuntank Gunk Shot (x1.5 murk, x1.5 Poison into grounded: x2.25) in place of the Explosion that would fail here |
+| | Bug Catcher Midge | Seviper Poison Jab, Swalot Sludge Bomb and Yawn; Lokix as it was |
+
+**Open:** the Reedholms' five trainer events still name Water Surface in their own event script
+(`mapgen/layouts/act1_frontier_routes.py`, `field='WATER_SURFACE'`), so until that is dropped those five fight on
+Water Surface (their new moves work there too: Brine x1.3, Muddy Water x1.2). Wild battles on the map are already
+the Swamp. Asked of Gemini (gemini_recommends 2026-12-11 swamp brief).
+
 ## 12. Kestrel on Eclipse Finalis (fourth version, 2026-12-10 night: the black sun; the toll drains since 2026-12-11)
 
 Eclipse Finalis is now Reuben's black sun (FIELDS.md): permanent harsh sunlight that gives no light; at the end of

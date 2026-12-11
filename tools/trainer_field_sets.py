@@ -22,6 +22,9 @@ WHO FIGHTS WHERE (the map side is mapgen/layouts/story_new_fields.py; the fields
   MIRROR_ARENA  Mirror Mere (742): Fisherman Lowell and Swimmer Ondine (their second teams, version 1: version 0 is
                 fought at the Sump Docks and on the Drownings), Painter Odilon.
   GLITCH        Meridian Black Site (699): Researcher Halloway, Technician Fuse (new).
+  SWAMP         (2026-12-11) The Grey Saltings (541): Sailor Morrow, Tuber Pip, Camper Ned. The Reedholms (580):
+                Youngster Jorun, Breeder Solveig, Fisherman Tarjei, Sailor Aksel, Bird Keeper Sunniva. Leechman's Walk
+                (640): Fisherman Gil, Ranger Fenella, Cue Ball Brakk, Bug Catcher Midge.
 """
 import os
 import re
@@ -158,6 +161,82 @@ EDITS = {
         'GOLDUCK':   {'Moves': 'ICEBEAM,PSYBEAM,SCALD,FLASH'},
         'GARDEVOIR': {'Moves': 'SIGNALBEAM,DAZZLINGGLEAM,PSYCHIC,CALMMIND'},
         'FLORGES':   {'Moves': 'MOONBLAST,DAZZLINGGLEAM,ENERGYBALL,LIGHTSCREEN'},
+    }),
+    # ---- Swamp (2026-12-11) -------------------------------------------------------------------------------------
+    # The mud takes a stage of Speed from every grounded Pokemon every turn, unless it swims (Swift Swim), runs (Quick
+    # Feet), flies or is rooted. Mud and murk moves (Mud Bomb, Mud Shot, Mud-Slap, Muddy Water, Surf, Brine, Smack
+    # Down, Sludge Wave, Gunk Shot) are x1.5; Poison x1.5 into a grounded target; Sleep Powder never misses and the
+    # swamp saps sleepers; Aqua Ring heals double; Gooey takes two stages; Dry Skin drinks the murk. Earthquake x0.25,
+    # Explosion fails. Levels stay early on the Grey Saltings: level-up moves and the odd tutor move, nothing more.
+    # The Grey Saltings (541), Chapter 2.
+    ('SAILOR', 'Morrow', 0): same({
+        'FINNEON':    {'Moves': 'WATERGUN,BRINE,GUST,RAINDANCE'},
+        'REMORAID':   {'Moves': 'WATERGUN,MUDSHOT,PSYBEAM,FOCUSENERGY'},
+        'CRABRAWLER': {'Moves': 'BUBBLEBEAM,ROCKSMASH,MUDSLAP,LEER'},
+    }),
+    ('TUBER_F', 'Pip', 0): same({
+        'SURSKIT':  {'Moves': 'BUBBLEBEAM,MUDSHOT,QUICKATTACK,SWEETSCENT'},
+        'MINCCINO': {'Moves': 'SING,ECHOEDVOICE,MUDSLAP,CHARM'},
+    }),
+    ('CAMPER', 'Ned', 0): {
+        0:   {'BUNNELBY': {'Moves': 'MUDSHOT,MUDSLAP,DOUBLEKICK,QUICKATTACK'},
+              'NACLI':    {'Moves': 'SMACKDOWN,MUDSHOT,HEADBUTT,HARDEN'}},
+        100: {'BUNNELBY': {'Moves': 'MUDSHOT,MUDSLAP,DOUBLEKICK,QUICKATTACK'},
+              'NACLI':    {'Moves': 'SMACKDOWN,MUDSHOT,HEADBUTT,HARDEN'}},
+        200: {'BUNNELBY': {'Moves': 'MUDSHOT,MUDSLAP,TACKLE,QUICKATTACK'},          # Casual's Lv 17: no Double Kick yet
+              'NACLI':    {'Moves': 'SMACKDOWN,MUDSHOT,HEADBUTT,HARDEN'}},
+    },
+    # The Reedholms (580), Chapter 5. Paldean Wooper's Sludge Wave twice turns the swamp into the Corrosive Mire.
+    ('YOUNGSTER', 'Jorun', 0): same({
+        'AZURILL': {'Moves': 'SLAM,BUBBLEBEAM,MUDSLAP,CHARM'},
+        'WOOPER':  {'Moves': 'MUDSHOT,SLUDGEWAVE,YAWN,POISONTAIL'},
+        'WHISMUR': {'Moves': 'ECHOEDVOICE,STOMP,ROAR,MUDSLAP'},
+        'FURRET':  {'Moves': 'SLAM,SURF,FURYSWIPES,QUICKATTACK'},
+    }),
+    ('POKEMONBREEDER', 'Solveig', 0): same({
+        'OSHAWOTT': {'Moves': 'RAZORSHELL,WATERPULSE,BRINE,FOCUSENERGY'},
+        'MUDKIP':   {'Moves': 'MUDDYWATER,MUDSHOT,TAKEDOWN,PROTECT'},
+        'PIPLUP':   {'Moves': 'BRINE,FURYATTACK,AQUARING,BUBBLEBEAM'},
+        'SQUIRTLE': {'Moves': 'AQUATAIL,BITE,AQUARING,RAPIDSPIN'},
+    }),
+    ('FISHERMAN', 'Tarjei', 0): same({
+        'WIGLETT': {'Moves': 'MUDDYWATER,MUDSLAP,AQUAJET,SLAM', 'Ability': 'GOOEY'},
+        'LUVDISC': {'Moves': 'WATERPULSE,DRAININGKISS,AQUARING,SWEETKISS'},
+        'LOMBRE':  {'Moves': 'MUDDYWATER,MEGADRAIN,KNOCKOFF,LEECHSEED'},
+    }),
+    ('SAILOR', 'Aksel', 0): same({
+        'LOTAD':    {'Moves': 'BUBBLEBEAM,MEGADRAIN,MUDDYWATER,MIST'},
+        'DEWPIDER': {'Moves': 'BUBBLEBEAM,BUGBITE,BITE,AQUARING'},
+        'SHELLDER': {'Moves': 'BRINE,AURORABEAM,ICESHARD,RAZORSHELL'},
+    }),
+    # Fliers never sink: Sunniva's birds and bugs keep their Speed while the player's walkers lose theirs.
+    ('BIRDKEEPER', 'Sunniva', 0): same({
+        'ZUBAT':      {'Moves': 'POISONFANG,AIRCUTTER,BITE,SUPERSONIC'},
+        'BUTTERFREE': {'Moves': 'SLEEPPOWDER,AIRSLASH,BUGBUZZ,PSYBEAM'},
+        'MOTHIM':     {'Moves': 'PSYBEAM,GUST,POISONPOWDER,ROOST'},
+    }),
+    # Leechman's Walk (640), Act II. Hisuian Qwilfish's Barb Barrage and Skuntank's Gunk Shot hit grounded targets
+    # x1.5 (Gunk Shot x1.5 again as murk); Victreebel holds the Telluric Seed (roots: it never sinks) and never misses
+    # with Sleep Powder; Croagunk's Dry Skin drinks the murk.
+    ('FISHERMAN', 'Gil', 0): same({
+        'CLAUNCHER': {'Moves': 'WATERPULSE,AURASPHERE,MUDDYWATER,SMACKDOWN'},
+        'CLAMPERL':  {'Moves': 'WHIRLPOOL,BRINE,AQUARING,IRONDEFENSE'},
+        'QWILFISH':  {'Moves': 'BARBBARRAGE,BRINE,TOXICSPIKES,PINMISSILE'},
+        'LANTURN':   {'Moves': 'DISCHARGE,BRINE,AQUARING,CONFUSERAY'},
+    }),
+    ('POKEMONRANGER_F', 'Fenella', 0): same({
+        'QUILLADIN':  {'Moves': 'SEEDBOMB,BODYSLAM,MUDSHOT,BULKUP'},
+        'CARNIVINE':  {'Moves': 'SEEDBOMB,CRUNCH,SLEEPPOWDER,INGRAIN'},
+        'VICTREEBEL': {'Moves': 'LEAFBLADE,SLUDGEBOMB,SLEEPPOWDER,STRENGTHSAP', 'Item': 'TELLURICSEED'},
+    }),
+    ('CUEBALL', 'Brakk', 0): same({
+        'CROAGUNK':  {'Moves': 'POISONJAB,SUCKERPUNCH,LOWKICK,TOXIC', 'Ability': 'DRYSKIN'},
+        'PRIMEAPE':  {'Moves': 'CROSSCHOP,RAGEFIST,SMACKDOWN,SCREECH'},
+        'SKUNTANK':  {'Moves': 'GUNKSHOT,NIGHTSLASH,SUCKERPUNCH,TOXIC'},
+    }),
+    ('BUGCATCHER', 'Midge', 0): same({
+        'SEVIPER': {'Moves': 'POISONJAB,CRUNCH,COIL,HAZE'},
+        'SWALOT':  {'Moves': 'SLUDGEBOMB,YAWN,ENCORE,GASTROACID'},
     }),
 }
 
