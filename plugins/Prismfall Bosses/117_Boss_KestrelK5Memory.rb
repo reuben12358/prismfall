@@ -108,7 +108,7 @@ module Prismfall
         evs: { ATTACK: 252, SPEED: 252, HP: 4 },
         moves: [:NIGHTSLASH, :PSYCHOCUT, :PLAYROUGH, :SUCKERPUNCH],
         boosts: { ATTACK: 1, SPEED: 1 },
-        bark: "Kestrel: Resonance Overdrive—Absol, tear the shadows wide open!" },
+        bark: "Kestrel: No limiters left—Absol, carve straight through!" },
       { species: :SCIZOR,    level: 100, item: :STEELIUMZ,   ability: :TECHNICIAN,
         evs: { HP: 252, ATTACK: 252, DEFENSE: 4 },
         moves: [:BULLETPUNCH, :IRONHEAD, :XSCISSOR, :CLOSECOMBAT],
@@ -125,19 +125,21 @@ module Prismfall
         evs: { HP: 252, ATTACK: 252, SPECIAL_DEFENSE: 4 },
         moves: [:PLAYROUGH, :IRONHEAD, :SUCKERPUNCH, :FIREFANG],
         boosts: { DEFENSE: 1, SPECIAL_DEFENSE: 1 },
-        bark: "Kestrel: Don't flinch now—Mawile, lock them down!" },
+        bark: "Kestrel: Still breathing? Good—Mawile, hold the line!" },
       { species: :GALLADE,   level: 100, item: :FIGHTINIUMZ, ability: :SHARPNESS,
         evs: { ATTACK: 252, SPEED: 252, HP: 4 },
         moves: [:SACREDSWORD, :PSYCHOCUT, :NIGHTSLASH, :LEAFBLADE],
         ace_shield: true,
         boosts: { ATTACK: 1, DEFENSE: 1, SPECIAL_DEFENSE: 1, SPEED: 1 },
-        bark: "Kestrel: Everything we swore on the dock—Gallade, ALL OF IT!" }
+        bark: "Kestrel: Everything from Wayfarer Meadow to right here—Gallade, ALL OF IT!" }
     ].freeze
 
     # Act 5 Phase 3 Surprise Immediate Continuation: Kestrel's Aegislash ("Morwen")!
-    # Starts as standard Aegislash on Shield Bar 1 -> Mega Evolves LIVE into Eclipse
-    # Sovereign Aegislash the instant Shield Bar #1 breaks! (Spooky Plate avoids
-    # Weakness Policy double-stat-popup stall!)
+    # 3 Shield Pips (bars: 3):
+    #   Bar 1: Standard Aegislash -> Shield Break #1 LIVE Mega Evolution into Custom
+    #          Eclipse Sovereign Aegislash (+1 Atk/Def/SpD/Spe unified surge)
+    #   Bar 2: Mega Eclipse Sovereign -> Shield Break #2 crisp 1-beat Sovereign Surge (+1 Atk/+1 Spe)
+    #   Final Bar 3: Final stand!
     PHASE3_AEGISLASH_SPEC = {
       species: :AEGISLASH,
       name: "Morwen",
@@ -156,10 +158,10 @@ module Prismfall
         stage_1d: [],
         stage_1e: [],
         stage_2: [
-          "Kestrel: ...All six down. Even with everything roaring at once..."
+          "Kestrel: ...All six down. Even with the iron gone..."
         ],
         stage_3: [
-          "Kestrel: ...Thank you, Mum. And thank you, \\PN. That's the best fight I've ever had."
+          "Kestrel: ...Thank you, Mum. And thank you, \\PN. I finally feel like myself again."
         ]
       },
       ruin: {
@@ -169,10 +171,10 @@ module Prismfall
         stage_1d: [],
         stage_1e: [],
         stage_2: [
-          "Kestrel: ...All six down. Still wasn't enough to stop you..."
+          "Kestrel: ...All six down. Still wasn't enough to slow you down..."
         ],
         stage_3: [
-          "Kestrel: ...Guess even my mother's blade couldn't wake you up. Go, then. Finish burning the sky."
+          "Kestrel: ...Even my mother's blade couldn't pull you back. Go on, then—finish burning the sky."
         ]
       }
     }.freeze
@@ -216,7 +218,7 @@ module Prismfall
       if @active_route == :ruin
         return "Kestrel: Every stone behind me is someone who bled for this city—try to walk through me!"
       end
-      return "Kestrel: Twelve years of wearing Voss's iron... let's see if you still know how to break my guard!"
+      return "Kestrel: Twelve years of carrying Voss's iron—show me you still remember how to break my guard!"
     end
 
     def self.suppress_victory_fanfare?
@@ -374,7 +376,7 @@ module Prismfall
       end
       if !Prismfall::Bosses.exists?(PHASE3_AEGISLASH_BOSS_ID)
         Prismfall::Bosses.register(PHASE3_AEGISLASH_BOSS_ID, {
-          :bars            => 2, # 2 Shield Pips on HUD: Bar 1 Standard Aegislash -> Live Mega Evolution -> Final Bar 2!
+          :bars            => 3, # 3 Shield Pips on HUD: Bar 1 Standard Aegislash -> Live Mega Evolution -> Bar 2 Mega -> Break #2 Sovereign Surge -> Final Bar 3!
           :status_immunity => true,
           :can_run         => false,
           :vfx_theme       => :overdrive,
@@ -385,12 +387,28 @@ module Prismfall
       @boss_defs_registered = true
     end
 
+    def self.first_fight_bgm
+      if defined?(FileTest) && FileTest.respond_to?(:audio_exist?) &&
+         FileTest.audio_exist?("Audio/BGM/Battle - Kestrel Echoes")
+        return "Battle - Kestrel Echoes"
+      end
+      return "Battle - Kestrel"
+    end
+
     def self.last_stand_bgm
       if defined?(FileTest) && FileTest.respond_to?(:audio_exist?) &&
          FileTest.audio_exist?("Audio/BGM/Battle - Kestrel Last Stand")
         return "Battle - Kestrel Last Stand"
       end
       return "Battle - Boss Final Bar"
+    end
+
+    def self.post_battle_bgm
+      if defined?(FileTest) && FileTest.respond_to?(:audio_exist?) &&
+         FileTest.audio_exist?("Audio/BGM/Mood - Kestrel Dawn")
+        return "Mood - Kestrel Dawn"
+      end
+      return nil
     end
 
     # Captures exact 6v6 K1 teams when player fights Kestrel K1 with 6 mons vs 6 mons.
@@ -652,6 +670,28 @@ module Prismfall
         battle.pbDisplay(_INTL("Eclipse Resonance surged through Morwen's Attack, Defense, Sp. Def, and Speed!"))
       end
       ward_from_flare!(battle, battler)   # her Mega: the eclipse's corona gives back what it took
+    end
+
+    # Crisp 1-beat Sovereign Desperation Surge when Aegislash's 2nd Shield Bar breaks (-> Final Bar 3)!
+    # ONE animation + ONE message (~2s total, zero 30s spam!).
+    def self.trigger_aegislash_second_break!(battle, battler)
+      return if !battle || !battler || battler.fainted?
+      if @active_route == :ruin
+        battle.pbDisplayPaused(_INTL("Kestrel: Still standing, Morwen—hold this gate!"))
+      else
+        battle.pbDisplayPaused(_INTL("Kestrel: Still standing, Morwen—don't give an inch!"))
+      end
+      raised = false
+      [:ATTACK, :SPEED].each do |st_id|
+        next if battler.stages[st_id] >= 6
+        battler.stages[st_id] = [battler.stages[st_id] + 1, 6].min
+        raised = true
+      end
+      if raised
+        battle.pbCommonAnimation("StatUp", battler)
+        battle.pbDisplay(_INTL("Eclipse fire blazed across Morwen's blade—its Attack and Speed rose!"))
+      end
+      ward_from_flare!(battle, battler)
     end
 
     # Special Action triggered on Phase 2 Singles entry: LIVE Mega Evolution + Stat Boost!
@@ -926,11 +966,11 @@ module Prismfall
       in_past_party = false
       begin
         # STAGE 1A: Present Double Battle (Mons #1 & #2, Lv 100, :ECLIPSE_FINALIS, 1 Rift Shield each)
-        # Full Kestrel battle start WITH real Poké Ball throw!
+        # Full Kestrel battle start WITH real Poké Ball throw + Original Fight #1 Theme!
         w1 = PHASE1_ROSTER[0..1].map { |s| build_pkmn(s, shield_id: PHASE1_SHIELD_BOSS_ID) }
         t1a = build_trainer("Kestrel", w1)
         return false if !run_stage(t1a, size: "double", field: present_field, can_lose: false,
-                                   music: "Battle - Kestrel", transition_mode: :enter,
+                                   music: first_fight_bgm, transition_mode: :enter,
                                    intermediate: true, stage_kind: :open, stage_key: :stage_1a)
         present_state = $player.party.map { |p| Marshal.dump(p) }
         present_leads = (@last_active_indices || []).dup
@@ -952,7 +992,7 @@ module Prismfall
         w2 = PHASE1_ROSTER[2..3].map { |s| build_pkmn(s, shield_id: PHASE1_SHIELD_BOSS_ID) }
         t1c = build_trainer("Kestrel", w2)
         return false if !run_stage(t1c, size: "double", field: present_field, can_lose: false,
-                                   music: "Battle - Kestrel", transition_mode: :seamless,
+                                   music: first_fight_bgm, transition_mode: :seamless,
                                    intermediate: true, stage_kind: :present_throw, stage_key: :stage_1c)
         present_state = $player.party.map { |p| Marshal.dump(p) }
         present_leads = (@last_active_indices || []).dup
@@ -967,7 +1007,7 @@ module Prismfall
                   intermediate: true, stage_kind: :split, stage_key: :stage_1d)
 
         # TRANSITION 4 (Past -> Present) -> STAGE 1E: Final Present Double Battle (Mons #5 & #6 WITH Poké Ball throw!)
-        # Ends cleanly back onto Map 485 / Map 482 so Overworld Dialogue plays BEFORE the 3-Act Intermission!
+        # Ends cleanly back onto Map 485 Sunken Reflection Vault / Map 482 so Overworld Dialogue plays BEFORE the 3-Act Intermission!
         fracture_transition(to_past: false, route: @active_route)
         $player.party = present_state.map { |b| Marshal.load(b) }
         reorder_party_preserving_leads!($player.party, present_leads)
@@ -975,27 +1015,26 @@ module Prismfall
         w3 = PHASE1_ROSTER[4..5].map { |s| build_pkmn(s, shield_id: PHASE1_SHIELD_BOSS_ID) }
         t1e = build_trainer("Kestrel", w3, allow_mega: true)
         return false if !run_stage(t1e, size: "double", field: present_field, can_lose: false,
-                                   music: "Battle - Kestrel", transition_mode: :exit_to_intermission,
+                                   music: first_fight_bgm, transition_mode: :exit_to_intermission,
                                    intermediate: true, stage_kind: :present_throw, stage_key: :stage_1e)
 
         #-----------------------------------------------------------------------
-        # POST-PHASE-1 OVERWORLD DIALOGUE (Back on Map 485 Crypts / Map 482 Gate!)
+        # POST-PHASE-1 OVERWORLD DIALOGUE (Back on Map 485 Sunken Reflection Vault / Map 482!)
         # Followed directly by the 3-Act Rejuvenation Damien/Nim Intermission:
-        #   Overworld Dialogue -> Adv Anim #1 -> Pic Text Shatter CG -> Adv Anim #2
-        #   -> RETRIGGER REAL B2W2 Battle VS Cut-In (:RIVAL_KESTREL_OVERDRIVE!)
-        #   -> Phase 2 6v6 Singles!
+        #   Overworld Dialogue -> Adv Anim #1 (2-Plate Sakuga) -> Pic Text Shatter CG
+        #   -> Adv Anim #2 (2-Plate Sakuga) -> RETRIGGER REAL B2W2 VS Cut-In -> Phase 2!
         #-----------------------------------------------------------------------
         pbMEStop rescue nil
         if defined?(pbMessage)
           Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
           if @active_route == :ruin
-            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: ...Six down. Even my old tricks couldn't slow you down for a single breath."))
-            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: No—I can't let you cross the Eighteen Gates while I can still stand! My wrist is burning straight through Voss's iron!"))
-            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: If breaking this gauntlet is the only way left to stop you... then so be it!"))
+            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: ...Six down. Even my old tricks couldn't slow your stride for half a breath."))
+            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: No—I'm not folding here! The limiter's cracking straight through the iron—every last one of them is still begging to fight!"))
+            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: If tearing this gauntlet apart is the only way left to stop you at these gates... then watch it burn!"))
           else
-            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: ...Hah. Twelve years of grinding under Voss's iron, and you STILL read my left shoulder every single time."))
-            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: Wait—my wrist is burning right through the latch. All six of them are screaming to come back out."))
-            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: If this gauntlet is what's keeping me from reaching you... then watch what happens when I stop holding back!"))
+            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: ...Six down. Twelve years of grinding under Meridian's thumb, and you still read my left shoulder before I even swing."))
+            pbMessage(_INTL("\\pf[KESTREL,neutral]Kestrel: Wait—hear that? The latch is cracking. All six of them are pushing back against the limiter at once."))
+            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: Good. I'm tired of fighting with Voss's leash clamped around my wrist. Brace yourself, \\PN—let's see what's left when the iron comes off!"))
           end
           Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
         end
@@ -1013,7 +1052,7 @@ module Prismfall
 
         #-----------------------------------------------------------------------
         # PHASE 2: 6v6 SINGLES — RETRIGGERED REAL OVERDRIVE VS CUT-IN ("UNBOUND BLADE")
-        #          + Custom "Battle - Kestrel Last Stand" BGM + LIVE Mega + Stat Boost!
+        #          + Original "Battle - Kestrel Last Stand" BGM + LIVE Mega + Stat Boost!
         #-----------------------------------------------------------------------
         @active_overdrive = true
         @overdrive_done = {}
@@ -1031,9 +1070,11 @@ module Prismfall
         #-----------------------------------------------------------------------
         # PHASE 3: SEAMLESS BATTLE CONTINUATION — AEGISLASH ("Morwen") RETURNS!
         # Battle refuses to end even after all 6 Phase 2 Pokémon faint (NO literal
-        # time rewind!). Standard Aegislash returns on Bar 1 (2 shield pips on HUD)
-        # and MEGA EVOLVES LIVE into Custom Eclipse Sovereign Aegislash the instant
-        # Shield Bar #1 breaks! Zero heal! Player's surviving active mon stays out!
+        # time rewind!). 3 Shield Pips (bars: 3):
+        #   - Bar 1: Standard Aegislash -> Shield Break #1 LIVE Mega Evolution into
+        #            Custom Eclipse Sovereign Aegislash (+1 Atk/Def/SpD/Spe)
+        #   - Bar 2: Mega Eclipse Sovereign -> Shield Break #2 crisp 1-beat Surge
+        #   - Final Bar 3: Final stand! Zero heal; surviving player mon stays out!
         #-----------------------------------------------------------------------
         @aegislash_mega_evolved = false
         p2_leads = (@last_active_indices || []).dup
@@ -1052,13 +1093,19 @@ module Prismfall
         return false if !won_p3
 
         #-----------------------------------------------------------------------
-        # CLOSING AURA-DISSIPATION SEQUENCE -> SMOOTH RETURN TO MAP 485
+        # CLOSING AURA-DISSIPATION -> SMOOTH RETURN TO MAP 485 SUNKEN REFLECTION VAULT
+        # Starts our hopeful/somber post-battle theme ("Mood - Kestrel Dawn") cleanly!
         #-----------------------------------------------------------------------
         if defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:kestrel_final_victory_anim)
           PrismfallCutscenes.kestrel_final_victory_anim(route: @active_route, from_snap: live_snapshot)
         end
         lower_curtain!
-        restore_map_audio!
+        epilogue_bgm = post_battle_bgm
+        if epilogue_bgm && defined?(pbBGMPlay)
+          pbBGMPlay(epilogue_bgm, 95, 100) rescue nil
+        else
+          restore_map_audio!
+        end
         if defined?(Viewport) && defined?(Graphics)
           vp_out = Viewport.new(0, 0, Graphics.width, Graphics.height)
           vp_out.z = 99_999
@@ -1068,27 +1115,35 @@ module Prismfall
             Graphics.update
             Input.update if defined?(Input)
             pbUpdateSceneMap if defined?(pbUpdateSceneMap)
-            vp_out.color.alpha = [255 * (1.0 - (System.uptime - t0) / 0.45), 0].max
+            vp_out.color.alpha = [255 * (1.0 - (System.uptime - t0) / 0.55), 0].max
             break if vp_out.color.alpha <= 0
           end
           vp_out.dispose
         end
 
-        # POST-BATTLE SPOKEN SCENE (ZERO narration!) + SOLE LIFE ORB + S971
+        # POST-BATTLE INTIMATE 1-ON-1 REFLECTION (ZERO phantom Juno, ZERO narration!)
+        # + SOLE LIFE ORB + S971
         if defined?(pbMessage)
+          Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
           if @active_route == :ruin
-            pbMessage(_INTL("\\pf[KESTREL,crying]Kestrel: My mother called this a Life Orb. Every swing burns a tenth of your pulse."))
-            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: Take it. Maybe you'll finally feel what it costs when you swing."))
+            pbMessage(_INTL("\\pf[KESTREL,crying]Kestrel: ...My mother called this a Life Orb. Every swing burns a tenth of your own pulse."))
+            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: Take it. Maybe when you stand in front of Valen tomorrow, you'll finally feel what everything you broke actually cost."))
           else
-            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: My mother called this a Life Orb. Every swing burns a tenth of your pulse."))
-            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: I bolted Voss's iron over my wrist for twelve years thinking pain meant I hadn't forgotten her."))
-            pbMessage(_INTL("\\pf[KESTREL,neutral]Kestrel: Take it. I'm done stepping onto Voss's dais for Meridian—if anyone's carrying her spark onto that Festival stage, it should be you."))
-            pbMessage(_INTL("\\pf[JUNO,happy]Juno: Wait—how long were you two hiding down in the crypts?! Hold still, you idiot—let me tie this ribbon over your scraped wrist."))
-            pbMessage(_INTL("\\pf[KESTREL,happy]Kestrel: ...Heh. Thanks, Juno."))
+            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: ...Hah. Look at my right hand. First time in twelve years it doesn't ache from that brass clamp."))
+            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: My mother left this stone in her coat pocket the morning of the Glassfall. A Life Orb—she told me every strike you pour your whole soul into takes a piece of your pulse with it."))
+            pbMessage(_INTL("\\pf[KESTREL,neutral]Kestrel: I held onto it down here because I thought carrying her weight alone meant I hadn't forgotten her. Guess it took you knocking every last wall down to prove I didn't have to."))
+            pbMessage(_INTL("\\pf[KESTREL,happy]Kestrel: Take it, \\PN. I'm done standing under Voss's banners—when those Festival bells ring tomorrow, carry her spark onto that stage for both of us."))
+            pbMessage(_INTL("\\pf[KESTREL,happy]Kestrel: ...And hey. Once all this Crown business is finally over, meet me back by the water. Next round's on flat ground, bare-handed from the first turn."))
           end
+          Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
         end
         $game_switches[SW_KESTREL_MEMORY_CLEAR] = true if $game_switches
         pbReceiveItem(:LIFEORB) if defined?(pbReceiveItem)
+        if epilogue_bgm
+          pbBGMFade(1.2) rescue nil
+          16.times { Graphics.update; pbUpdateSceneMap if defined?(pbUpdateSceneMap) } if defined?(Graphics)
+          restore_map_audio!
+        end
         return true
       ensure
         @active_overdrive  = false
@@ -1260,18 +1315,20 @@ if defined?(Battle)
             end
             lines.each { |ln| pbDisplayPaused_pf_k5(ln) }
           end
+          # Always clear/hide battle message windows before stock pbEndOfBattle runs so
+          # ZERO empty white RPG Maker text boxes ever flash (fixes Stage 1E end-of-battle box!).
+          if @scene && @scene.respond_to?(:sprites) && @scene.sprites
+            ["messageBox", "messageWindow", "helpwindow", "cmdWindow"].each do |k|
+              sp = @scene.sprites[k]
+              sp.visible = false if sp && !sp.disposed?
+            end
+            @scene.clearMessageWindow(true) if @scene.respond_to?(:clearMessageWindow)
+            Graphics.update if defined?(Graphics)
+          end
           # Freeze the LIVE ending battlefield onto the curtain BEFORE Battle::Scene disposes
           # so Timeline Conversions, Aegislash Return, and Closing Anim have ZERO black blink!
           # (Stage 1E uses :exit_to_intermission to cleanly end back to Map 485 Overworld Dialogue!)
           if kmg.transition_mode != :exit && kmg.transition_mode != :exit_to_intermission
-            if @scene && @scene.respond_to?(:sprites) && @scene.sprites
-              ["messageBox", "messageWindow", "helpwindow", "cmdWindow"].each do |k|
-                sp = @scene.sprites[k]
-                sp.visible = false if sp && !sp.disposed?
-              end
-              @scene.clearMessageWindow(true) if @scene.respond_to?(:clearMessageWindow)
-              Graphics.update if defined?(Graphics)
-            end
             kmg.capture_live_curtain!
           end
         end
@@ -1291,6 +1348,20 @@ if defined?(Battle::Scene)
       kmg = defined?(Prismfall::KestrelMemoryGauntlet) ? Prismfall::KestrelMemoryGauntlet : nil
       return if kmg && kmg.suppress_victory_fanfare?
       return pbTrainerBattleSuccess_pf_k5
+    end
+
+    if method_defined?(:pbDisplayPausedMessage)
+      alias pbDisplayPausedMessage_pf_k5 pbDisplayPausedMessage unless method_defined?(:pbDisplayPausedMessage_pf_k5)
+      def pbDisplayPausedMessage(msg)
+        kmg = defined?(Prismfall::KestrelMemoryGauntlet) ? Prismfall::KestrelMemoryGauntlet : nil
+        if kmg && kmg.active_stage? && @battle && @battle.instance_variable_get(:@pf_k5_in_end_battle)
+          s = msg.to_s.strip
+          return if s.empty? || s == "..." ||
+                    s.start_with?("You defeated ") || s.start_with?("You lost against ") ||
+                    s.start_with?("You have no more Pok") || s.start_with?("You blacked out")
+        end
+        return pbDisplayPausedMessage_pf_k5(msg)
+      end
     end
 
     # Build stationary on-platform Kestrel sprite (used for post-stage dialogue presentation)
@@ -1369,8 +1440,11 @@ if defined?(Battle::Scene)
     if method_defined?(:pbShowOpponent)
       alias pbShowOpponent_pf_k5 pbShowOpponent unless method_defined?(:pbShowOpponent_pf_k5)
       def pbShowOpponent(*args)
-        if @battle && @battle.instance_variable_get(:@pf_k5_in_end_battle) &&
-           @battle.instance_variable_get(:@pf_k5_shown_opponent)
+        # During KestrelMemoryGauntlet pbEndOfBattle, we ALREADY handle opponent display
+        # ourselves when stage_end_lines is non-empty. Never let stock pbEndOfBattle call
+        # EBDX's pbShowOpponent (which invokes pbSetMessageMode(false, true) and opens an
+        # empty white RPG Maker message box when stage_end_lines is empty, e.g., Stage 1E!).
+        if @battle && @battle.instance_variable_get(:@pf_k5_in_end_battle)
           return
         end
         return pbShowOpponent_pf_k5(*args)
@@ -1698,13 +1772,17 @@ if defined?(pbBattleAnimation) && !defined?(pbBattleAnimation_pf_k5)
   end
 end
 
-# Live Mid-Battle Mega Evolution Hook for Phase 3 Aegislash ("Morwen"):
-# Triggers immediately when Shield Bar #1 breaks!
+# Live Mid-Battle Mega Evolution & Sovereign Surge Hooks for 3-Shield Phase 3 Aegislash ("Morwen"):
+#   - Shield Break #1 (Bar 1 -> Bar 2): LIVE Mega Evolution into Eclipse Sovereign Aegislash!
+#   - Shield Break #2 (Bar 2 -> Final Bar 3): Crisp 1-beat Sovereign Desperation Surge!
 EventHandlers.add(:prismfall_boss_bar_broken, :prismfall_kestrel_aegislash_mega,
   proc { |battle, battler, boss_id, break_num, _bars_left|
     next if boss_id != Prismfall::KestrelMemoryGauntlet::PHASE3_AEGISLASH_BOSS_ID
-    next if break_num != 1
-    Prismfall::KestrelMemoryGauntlet.trigger_aegislash_mega_break!(battle, battler)
+    if break_num == 1
+      Prismfall::KestrelMemoryGauntlet.trigger_aegislash_mega_break!(battle, battler)
+    elsif break_num == 2
+      Prismfall::KestrelMemoryGauntlet.trigger_aegislash_second_break!(battle, battler)
+    end
   }
 )
 

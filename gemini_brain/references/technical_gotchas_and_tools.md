@@ -49,12 +49,12 @@ PRISMFALL_GFX=/home/antigravity/pf_engine_run/game/Graphics \
 # 2. Full map reachability + STANDON check (no rebuild needed)
 /usr/bin/python3 -I mapgen/reach.py [map_ids]
 
-# 3. Static event audit (MUST pass --base and --essentials for real checks;
-#    note stock Essentials ruby methods still require source Scripts for method-kind,
-#    so filter out method-kind or check trainer/graphic/item/species/registry/flag/script!)
+# 3. Static event audit (MUST pass --base and --essentials for real checks).
+#    --essentials MUST be the EXTRACTED Scripts folder (e.g. /tmp/pf_harness_run/Data/Scripts,
+#    created by tools/harness runs). Pointing it at pf_engine_run/base yields ~7,000 false errors.
 /usr/bin/python3 -I tools/check_map_events.py \
   --base /home/antigravity/pf_engine_run/game \
-  --essentials /home/antigravity/pf_engine_run/base
+  --essentials /tmp/pf_harness_run/Data/Scripts
 
 # 4. Art wiring audit (0 errors target)
 /usr/bin/python3 -I tools/check_art_wiring.py
@@ -87,3 +87,8 @@ PRISMFALL_GFX=/home/antigravity/pf_engine_run/game/Graphics \
 - **Studio Hub & Archives:** `M/prismfall_studio_hub.md` (active `<= 6` rows), `M/scratch/archived_studios/` (`67` archived HTMLs).
 - **Ruby Compile-Stage Checker:** `/home/antigravity/.gemini/jetski/brain/4123a7e48787cfdd82db6b2f78ce71b9/scratch/check_scripts.py`.
 15. **Headless `mkxp-z` Audio & Plugin Compile Gotcha:** Always pass **`ALSOFT_DRIVERS=null SDL_AUDIODRIVER=dummy LIBGL_ALWAYS_SOFTWARE=1`** AND **`./mkxp-z.x86_64 debug`** when launching `mkxp-z` under `xvfb-run`! Without `ALSOFT_DRIVERS=null`, OpenAL Soft blocks on a hidden `"Could not detect an available audio device."` modal; without `debug`, deleting `Data/PluginScripts.rxdata` will refuse to recompile plugins and hang on a missing-file dialog.
+16. **Agent tool calls are killed at ~10 minutes (exit -1).** Run long jobs (mkxp-z captures, OST renders, video encodes, standalone builds) fully detached: `(nohup sh -c '<cmd> > log 2>&1; echo "EXIT $?" >> log' >/dev/null 2>&1 &)`, then poll the log for a completion marker.
+17. **`pkill -f <pattern>` kills its own shell** (exit 143) because the pattern appears in the shell's command line. List with `ps -eo pid,args | grep "[p]attern"` and `kill <pid>` explicitly. Also check for stale `mkxp-z` engines from earlier sessions before a capture — on the 2-core VM they silently halve capture speed.
+18. **Single-map mapgen build API** (when `build.py --strict` for everything would time out): `/usr/bin/python3 -I`, `sys.path.insert(0, "pf_wt/mapgen")`, `import build as B, rmarshal as M, render as R`, `ctx = B.Ctx()`; output lands in `pf_wt/maps_out/Data/`. (`ctx={}`, `import rxdata`, `marshal_rx`, `render_map.py` are all wrong.) Hand-edit `005_MapAtmosphere.rb` tones only for that map, then sync to the engine.
+19. **Harness run dir:** `tools/harness/run_eclipse_finalis.rb` needs `PRISM_RUN_DIR=/tmp/pf_harness_run` (its `Plugins` symlink to the live repo + engine plugins), otherwise `Errno::ENOENT Data/Scripts`.
+20. **Audio QA is measurement-only — the agent cannot hear.** BGM rules: 44.1 kHz stereo Ogg q6, exact `LOOPSTART`/`LOOPLENGTH` tags, master true-peak ceiling **-2.0 dBTP** (Vorbis decode overshoots ~0.3 dB; target decoded peak ≤ -1.5), seam-check with `tools/audio/check_loop_seams.py` (relative to the natural `LS-1 → LS` transition), and ship 8s wrap clips so Reuben can judge by ear.

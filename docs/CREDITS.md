@@ -209,8 +209,16 @@ Nintendo / Game Freak / Creatures Inc.; arrangers are credited for their arrange
 ### Planned final soundtrack & current remix integrations
 - **GlitchxCity** — Pokémon remixes. youtube.com/@GlitchxCity · soundcloud.com/glitchxcity · glitchxcity.bandcamp.com
   Terms: per-video ("Refer to each video description about usage"); no re-uploads; credit by name with a link.
-  - `Battle - Kestrel Last Stand.ogg` — *Pokémon Rejuvenation — Battle! VS Madame X* — **GlitchxCity** — https://soundcloud.com/glitchxcity/pokemon-rejuvenation-battle-vs-madame-x (loop-mastered to `LOOPSTART=258908` / `LOOPLENGTH=8210936`, `-14.06 LUFS` for private non-commercial fan-build playtesting; clear with GlitchxCity & the Rejuvenation Team or swap to a public remix such as CatchDalgo's *Battle! Sada & Turo* before any public release).
+  (The temporary *Battle! VS Madame X* stand-in for the Kestrel Last Stand slot was removed on 2026-12-10 and
+  replaced by the original v9 themes below.)
 - **Vetrom** (if used) — Pokémon remixes; credit by name with a link.
+
+### Original Prismfall themes (composed in-project, CC0)
+Written from scratch for Prismfall (MIDI → FluidSynth / MuseScore General → custom mix & master by
+`tools/audio/compose_kestrel_v9_ost.py`; seams QA-checked by `tools/audio/check_loop_seams.py`), 44.1 kHz stereo Ogg q6, sample-exact mkxp-z loop tags:
+- `Battle - Kestrel Echoes.ogg` — Act V Kestrel Fight #1 (2-3-2-3-2 memory gauntlet).
+- `Battle - Kestrel Last Stand.ogg` — Act V Kestrel Fight #2 (6v6 Unbound Blade + Aegislash "Morwen").
+- `Mood - Kestrel Dawn.ogg` — post-battle reflection after Fight #2.
 
 ### Thanks
 Team Aqua's Hideout for the open asset repo; the Pokémon Tectonic team for open-sourcing their game.

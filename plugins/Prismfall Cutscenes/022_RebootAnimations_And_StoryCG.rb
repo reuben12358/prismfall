@@ -144,16 +144,51 @@ module PrismfallCutscenes
     return nil
   end
 
+  # Helper: safely load a 512x384 picture bitmap
+  def self.pf_load_picture_safe(name)
+    return nil if !pbResolveBitmap("Graphics/Pictures/#{name}")
+    RPG::Cache.picture(name) rescue nil
+  end
+
+  # Helper: safely load an animation VFX sprite sheet (Graphics/Animations/<name>.png)
+  def self.pf_load_vfx_sheet(name)
+    return nil if !pbResolveBitmap("Graphics/Animations/#{name}")
+    RPG::Cache.animation(name, 0) rescue (RPG::Cache.load_bitmap("Graphics/Animations/", name) rescue nil)
+  end
+
+  # Helper: set src_rect on a grid VFX sprite (cols x rows)
+  def self.pf_set_vfx_cell(sp, bmp, cols, rows, cell_idx)
+    return if !sp || !bmp || bmp.disposed?
+    total = cols * rows
+    idx = cell_idx % total
+    cw = bmp.width / cols
+    ch = bmp.height / rows
+    sp.src_rect.set((idx % cols) * cw, (idx / cols) * ch, cw, ch)
+    sp.ox = cw / 2
+    sp.oy = ch / 2
+  end
+
+  # Helper: render sleek widescreen cinematic letterbox bars with warm gold hairline
+  def self.pf_draw_letterbox(bmp, w, h, bar_h)
+    bmp.clear
+    return if bar_h <= 0
+    bmp.fill_rect(0, 0, w, bar_h, Color.new(6, 5, 12, 242))
+    bmp.fill_rect(0, bar_h - 1, w, 1, Color.new(255, 178, 86, 195))
+    bmp.fill_rect(0, h - bar_h, w, bar_h, Color.new(6, 5, 12, 242))
+    bmp.fill_rect(0, h - bar_h, w, 1, Color.new(255, 178, 86, 195))
+  end
+
   #-----------------------------------------------------------------------------
-  # ADVANCED ANIMATION #1 (Rejuv V14 Damien/Nim-inspired pre-CG spectacle):
-  # Plays directly off Stage 1E's live battleground snapshot (ZERO black cut!):
-  #   - Widescreen letterbox slams in as camera punches tight onto Eclipse Finalis
-  #   - Animated Kestrel (`act_ch19_kestrel_shield`) braces/kneels under Voss's
-  #     overloading Meridian Resonance Gauntlet while floor lightning cracks out
-  #   - Six colored Mega-Resonance Poké Balls burst free & whip into a 3D depth-
-  #     sorted accelerating orbital vortex around Kestrel with comet trails
-  #   - Converging prismatic pillar surges to peak whiteout -> hands off seamlessly
-  #     to the Full-Screen Shatter CG (ZERO black frame!).
+  # ADVANCED ANIMATION #1 (Pre-CG Resonance Gauntlet Overload — Sakuga 2-Plate):
+  #   Beat A (f = 0..63):  Live Map 485/482 crossfade -> pf_kestrel_anim1_overload
+  #                        (subterranean sanctuary close-up, iron gauntlet cracking
+  #                         with golden-violet lightning + Ken Burns push-in +
+  #                         real additive pf_vfx_prism_lightning sprite arcs!)
+  #   Beat B (f = 64..131): Impact hitstop -> pf_kestrel_anim1_sixorbs (all 6 open
+  #                         Poké Balls levitating in a rainbow Mega arc blasting
+  #                         into his fracturing gauntlet + 6 ascending glass chimes +
+  #                         real additive pf_vfx_beam_clash_core & shockwave_ring!)
+  #   Handoff: Rising warm-gold flash straight into pf_kestrel_gauntlet_shatter CG!
   #-----------------------------------------------------------------------------
   def self.kestrel_overdrive_anim_1(route: :normal, from_snap: nil)
     return if !defined?(Viewport) || !defined?(Sprite) || !defined?(Bitmap)
@@ -162,90 +197,68 @@ module PrismfallCutscenes
     vp = Viewport.new(0, 0, w, h)
     vp.z = 100_040
 
-    bg      = Sprite.new(vp)
+    plate   = Sprite.new(vp)
     snap_sp = Sprite.new(vp)
-    vfx_bk  = Sprite.new(vp)
-    actor   = Sprite.new(vp)
-    vfx_ft  = Sprite.new(vp)
+    vfx_1   = Sprite.new(vp)
+    vfx_2   = Sprite.new(vp)
     bars    = Sprite.new(vp)
     flash   = Sprite.new(vp)
     owned   = []
 
     begin
-      # 1. Backdrop (Eclipse Finalis HD with dynamic camera zoom!)
-      bg_bmp = pf_load_eclipse_backdrop
-      if bg_bmp
-        bg.bitmap = bg_bmp
-        bg.ox = bg_bmp.width / 2
-        bg.oy = bg_bmp.height / 2
-        bg.x  = w / 2
-        bg.y  = h / 2
-        base_z = [w.to_f / bg_bmp.width, h.to_f / bg_bmp.height].max
-        bg.zoom_x = base_z * 1.05
-        bg.zoom_y = base_z * 1.05
-        bg.tone   = Tone.new(-36, -42, -18, 25)
+      bmp_a = pf_load_picture_safe("pf_kestrel_anim1_overload") || pf_load_eclipse_backdrop
+      bmp_b = pf_load_picture_safe("pf_kestrel_anim1_sixorbs")  || bmp_a
+
+      if bmp_a
+        plate.bitmap = bmp_a
+        plate.ox = bmp_a.width / 2
+        plate.oy = bmp_a.height / 2
+        plate.x  = w / 2
+        plate.y  = h / 2
+        base_za  = [w.to_f / bmp_a.width, h.to_f / bmp_a.height].max
+        plate.zoom_x = base_za
+        plate.zoom_y = base_za
       else
         fb = Bitmap.new(w, h)
         fb.fill_rect(0, 0, w, h, Color.new(16, 10, 26, 255))
         owned << fb
-        bg.bitmap = fb
-        base_z = 1.0
+        plate.bitmap = fb
+        base_za = 1.0
       end
-      bg.z = 1
+      base_zb = bmp_b ? [w.to_f / bmp_b.width, h.to_f / bmp_b.height].max : 1.0
+      plate.z = 1
 
-      # 2. Frozen live Stage 1E battlefield snapshot (cloned safely so curtain can update freely)
       if from_snap && !from_snap.disposed?
         sb = Bitmap.new(from_snap.width, from_snap.height)
         sb.blt(0, 0, from_snap, from_snap.rect)
         owned << sb
         snap_sp.bitmap = sb
-        snap_sp.z = 2
+        snap_sp.z = 3
         snap_sp.opacity = 255
       else
         snap_sp.visible = false
       end
 
-      # 3. Back VFX plane (behind Kestrel for 3D orbital depth!)
-      bk_bmp = Bitmap.new(w, h)
-      owned << bk_bmp
-      vfx_bk.bitmap = bk_bmp
-      vfx_bk.z = 5
+      # Real additive pixel VFX sheets (ZERO programmer-art rectangles/lines!)
+      lit_bmp  = pf_load_vfx_sheet("pf_vfx_prism_lightning")
+      core_bmp = pf_load_vfx_sheet("pf_vfx_beam_clash_core")
+      ring_bmp = pf_load_vfx_sheet("pf_vfx_shockwave_ring")
 
-      # 4. Animated Kestrel acting sprite (`act_ch19_kestrel_shield.png`: 4x4 of 64x64)
-      act_bmp = pbResolveBitmap("Graphics/Characters/act_ch19_kestrel_shield") ?
-                  (RPG::Cache.load_bitmap("Graphics/Characters/", "act_ch19_kestrel_shield") rescue nil) : nil
-      if act_bmp
-        cw = act_bmp.width / 4
-        ch = act_bmp.height / 4
-        actor.bitmap = act_bmp
-        actor.src_rect.set(0, 0, cw, ch)
-        actor.ox = cw / 2
-        actor.oy = ch - 4
-        actor.x  = w / 2
-        actor.y  = (h * 0.72).to_i
-        actor.zoom_x = 2.0
-        actor.zoom_y = 2.0
-        actor.opacity = 0
-        actor.z = 10
-      else
-        actor.visible = false
-      end
+      vfx_1.blend_type = 1
+      vfx_1.z = 10
+      vfx_1.visible = false
 
-      # 5. Front VFX plane (in front of Kestrel!)
-      ft_bmp = Bitmap.new(w, h)
-      owned << ft_bmp
-      vfx_ft.bitmap = ft_bmp
-      vfx_ft.z = 15
+      vfx_2.blend_type = 1
+      vfx_2.z = 12
+      vfx_2.visible = false
 
-      # 6. Widescreen cinematic letterbox bars
       bar_bmp = Bitmap.new(w, h)
       owned << bar_bmp
       bars.bitmap = bar_bmp
       bars.z = 22
 
-      # 7. Flash plane
       fl_bmp = Bitmap.new(w, h)
-      fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 240, 210, 255))
+      fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 242, 212, 255))
       owned << fl_bmp
       flash.bitmap = fl_bmp
       flash.opacity = 0
@@ -255,187 +268,160 @@ module PrismfallCutscenes
         Prismfall::KestrelMemoryGauntlet.lower_curtain!
       end
 
-      orbs = [
-        { col: Color.new(178, 108, 255, 255), phase: 0.0 },
-        { col: Color.new(255,  78,  86, 255), phase: Math::PI / 3.0 },
-        { col: Color.new( 86, 206, 255, 255), phase: 2.0 * Math::PI / 3.0 },
-        { col: Color.new(255, 224,  88, 255), phase: Math::PI },
-        { col: Color.new(255, 118, 212, 255), phase: 4.0 * Math::PI / 3.0 },
-        { col: Color.new( 92, 255, 194, 255), phase: 5.0 * Math::PI / 3.0 }
-      ]
-
       pbSEPlay("Heartbeat Sub-Pulse", 95, 95) rescue nil
-      pbSEPlay("Mirror Crack", 90, 96) rescue nil
+      pbSEPlay("Mirror Crack", 92, 96) rescue nil
 
-      total = 148
+      total = 132
       total.times do |f|
-        # Key audio beats
-        pbSEPlay("Glitch Tear Static", 85, 105) rescue nil if f == 22
-        pbSEPlay("Beam charge", 95, 92) rescue nil if f == 44
-        if f >= 58 && f <= 93 && ((f - 58) % 7 == 0)
-          oi = (f - 58) / 7
+        # Key cinematic SFX beats
+        pbSEPlay("Glitch Tear Static", 86, 105) rescue nil if f == 20
+        pbSEPlay("Beam charge", 95, 96) rescue nil if f == 46
+        pbSEPlay("Impact Hitstop Boom", 96, 104) rescue nil if f == 64
+        if f >= 68 && f <= 103 && ((f - 68) % 7 == 0)
+          oi = (f - 68) / 7
           pbSEPlay("Ring Glass Harmonic", 88, 86 + oi * 10) rescue nil
         end
-        pbSEPlay("Prism Arena Swell", 96, 104) rescue nil if f == 104
-        pbSEPlay("Beam fire", 100, 95) rescue nil if f == 124
+        pbSEPlay("Prism Arena Swell", 96, 106) rescue nil if f == 104
+        pbSEPlay("Beam fire", 100, 96) rescue nil if f == 116
 
-        # Crossfade from Stage 1E snapshot into Eclipse camera punch-in
-        if f < 18
-          k = f / 17.0
-          snap_sp.opacity = ((1.0 - k) * 255).to_i if snap_sp.visible
-          actor.opacity   = (k * 255).to_i if actor.visible
-        else
-          snap_sp.opacity = 0 if snap_sp.visible
-          actor.opacity   = 255 if actor.visible
-        end
+        # Sleek cinematic letterbox bars sliding in cleanly
+        bar_h = [(f * 3), 26].min
+        pf_draw_letterbox(bar_bmp, w, h, bar_h)
 
-        # Dynamic camera zoom in toward Kestrel (1.05x -> 1.44x) + shake
-        cam_t = [f / 130.0, 1.0].min
-        cam_ease = 1.0 - ((1.0 - cam_t) ** 2)
-        if bg_bmp
-          zz = base_z * (1.05 + 0.39 * cam_ease)
-          bg.zoom_x = zz
-          bg.zoom_y = zz
-          bg.y = (h / 2) + (18 * cam_ease).round
-        end
-
-        shake_amp = if f >= 122 then 7
-                    elsif f >= 94 then 4
-                    elsif f >= 36 && f < 56 then 3
-                    elsif f < 10 then 2
-                    else 0
-                    end
-        sx = (shake_amp > 0) ? (((f % 2 == 0) ? 1 : -1) * shake_amp) : 0
-        sy = (shake_amp > 0) ? (((f % 3 == 0) ? 1 : -1) * (shake_amp / 2)) : 0
-        vp.ox = sx
-        vp.oy = sy
-
-        # Animate Kestrel acting frames across the overload arc
-        if actor.visible && act_bmp
-          cell = if f < 20 then 3          # Gauntlet raised forward
-                 elsif f < 36 then 4       # Bracing / recoiling
-                 elsif f < 56 then 5       # Straining as gauntlet sparks
-                 elsif f < 78 then 6       # Kneeling crouched front
-                 elsif f < 104 then 7      # Wide stance, gauntlet flaring
-                 else 10                   # Full prismatic aura blazing!
-                 end
-          cw = act_bmp.width / 4
-          ch = act_bmp.height / 4
-          actor.src_rect.set((cell % 4) * cw, (cell / 4) * ch, cw, ch)
-          az = 2.0 + 0.55 * cam_ease
-          actor.zoom_x = az
-          actor.zoom_y = az
-          actor.x = (w / 2) + ((f >= 24 && f < 95 && f % 4 < 2) ? 2 : 0)
-          actor.y = (h * 0.72).to_i + (14 * cam_ease).round
-          if f >= 104
-            pulse = 40 + ((f - 104) * 3)
-            actor.tone = Tone.new([pulse, 165].min, [pulse * 0.7, 130].min, [pulse, 185].min, 0)
-          elsif f >= 36 && (f % 8 < 2)
-            actor.tone = Tone.new(120, 75, 145, 0)
+        if f < 64
+          # BEAT A: Subterranean Sanctuary Overload Close-Up (pf_kestrel_anim1_overload)
+          if f < 14
+            k = f / 13.0
+            snap_sp.opacity = ((1.0 - k) * 255).to_i if snap_sp.visible
           else
-            actor.tone = Tone.new(0, 0, 0, 0)
+            snap_sp.opacity = 0 if snap_sp.visible
           end
-        end
 
-        # Widescreen cinematic bars sliding in (0..16f)
-        bar_h = [(f * 3), 40].min
-        bar_bmp.clear
-        if bar_h > 0
-          bar_bmp.fill_rect(0, 0, w, bar_h, Color.new(6, 5, 12, 245))
-          bar_bmp.fill_rect(0, bar_h - 2, w, 2, Color.new(255, 168, 76, 210))
-          bar_bmp.fill_rect(0, h - bar_h, w, bar_h, Color.new(6, 5, 12, 245))
-          bar_bmp.fill_rect(0, h - bar_h, w, 2, Color.new(255, 168, 76, 210))
-        end
+          t = f / 63.0
+          ease = 1.0 - ((1.0 - t) ** 2)
+          zz = base_za * (1.02 + 0.12 * ease)
+          plate.zoom_x = zz
+          plate.zoom_y = zz
+          # Gentle camera push toward Kestrel's cracking iron gauntlet on left-center
+          plate.x = (w / 2) + (18 * ease).round
+          plate.y = (h / 2) - (8 * ease).round
 
-        bk_bmp.clear
-        ft_bmp.clear
-        kx = w / 2
-        ky = (h * 0.58).to_i
-
-        # Floor fracture lightning arcs crawling outward during overload (f = 20..136)
-        if f >= 20
-          bolt_n = (f >= 94) ? 5 : 3
-          bolt_n.times do |bi|
-            ang = ((bi * 67 + f * 7) % 360) * Math::PI / 180.0
-            dist = 70 + ((f * 5 + bi * 43) % 135)
-            tx = kx + (Math.cos(ang) * dist).round
-            ty = ky + 28 + (Math.sin(ang) * dist * 0.42).round
-            ocol = (bi.even?) ? Color.new(255, 164, 64, 210) : Color.new(206, 98, 255, 210)
-            ccol = Color.new(255, 248, 224, 245)
-            pf_draw_jagged_bolt(ft_bmp, kx, ky + 4, tx, ty, ocol, ccol, f + bi * 13, 10, 6)
+          # Subtle electric pulse tint on surge ticks
+          if f >= 20 && (f % 10 < 2)
+            plate.tone = Tone.new(32, 20, 42, 0)
+          else
+            plate.tone = Tone.new(0, 0, 0, 0)
           end
-        end
 
-        # Six Poké Balls bursting free into 3D depth-sorted orbital vortex (f = 58..138)
-        if f >= 58
-          vt = (f - 58) / 80.0
-          ang_speed = 0.10 + vt * 0.28
-          rad_x = (138.0 * (1.0 - vt * 0.68)).clamp(24.0, 148.0)
-          rad_y = (34.0 + vt * 22.0)
-          orbs.each_with_index do |orb, idx|
-            next if f < 58 + idx * 7
-            age = f - (58 + idx * 7)
-            base_ang = orb[:phase] + age * ang_speed + (vt * vt * 7.5)
-            # Draw 5-step fading pixel comet trail + orb core on back/front layer by sin(angle)
-            5.downto(0) do |tr|
-              a = base_ang - tr * 0.18
-              ox = (kx + Math.cos(a) * rad_x).round
-              oy = (ky - 6 + Math.sin(a) * rad_y - vt * 16).round
-              front = Math.sin(a) >= 0
-              target_bmp = front ? ft_bmp : bk_bmp
-              c = orb[:col]
-              if tr == 0
-                sz = front ? 12 : 9
-                target_bmp.fill_rect(ox - sz, oy - sz, sz * 2, sz * 2, Color.new(c.red, c.green, c.blue, 115))
-                target_bmp.fill_rect(ox - (sz / 2), oy - (sz / 2), sz, sz, c)
-                target_bmp.fill_rect(ox - 2, oy - 2, 5, 5, Color.new(255, 255, 255, 255))
-              else
-                ta = ((1.0 - tr / 6.0) * 165).to_i
-                ts = [7 - tr, 2].max
-                target_bmp.fill_rect(ox - ts / 2, oy - ts / 2, ts, ts, Color.new(c.red, c.green, c.blue, ta))
-              end
-            end
+          # Real additive pixel lightning crackling across the fracturing iron gauntlet
+          if lit_bmp && f >= 14
+            vfx_1.bitmap = lit_bmp
+            pf_set_vfx_cell(vfx_1, lit_bmp, 4, 2, (f / 4))
+            vfx_1.x = 136 + (16 * ease).round
+            vfx_1.y = 228 - (6 * ease).round
+            vfx_1.zoom_x = 1.25 + 0.20 * ease
+            vfx_1.zoom_y = 1.25 + 0.20 * ease
+            vfx_1.opacity = (f < 22) ? ((f - 14) * 24) : (165 + (f % 4) * 18)
+            vfx_1.visible = true
+          else
+            vfx_1.visible = false
           end
-        end
 
-        # Expanding prismatic diamond shockwaves + rising eclipse pillar (f = 104..147)
-        if f >= 104
-          pt = (f - 104) / 43.0
-          pw = (14 + pt * 130).round
-          bk_bmp.fill_rect(kx - pw, 0, pw * 2, h, Color.new(255, 165, 72, (70 + pt * 120).to_i))
-          bk_bmp.fill_rect(kx - (pw / 2), 0, pw, h, Color.new(255, 240, 210, (90 + pt * 145).to_i))
-          [104, 114, 124].each_with_index do |t0, ridx|
-            rf = f - t0
-            next if rf < 0
-            rr = 18 + rf * 13
-            ra = [245 - rf * 10, 0].max
-            next if ra <= 0
-            rc = (ridx == 1) ? Color.new(212, 102, 255, ra) : Color.new(255, 198, 92, ra)
-            36.times do |k|
-              ang = k * Math::PI * 2.0 / 36.0
-              rx = kx + (Math.cos(ang) * rr).round
-              ry = ky + (Math.sin(ang) * rr * 0.52).round
-              ft_bmp.fill_rect(rx - 2, ry - 2, 5, 5, rc)
-            end
+          if core_bmp && f >= 44
+            ct = (f - 44) / 20.0
+            vfx_2.bitmap = core_bmp
+            pf_set_vfx_cell(vfx_2, core_bmp, 4, 2, ((f - 44) / 3))
+            vfx_2.x = 138 + (16 * ease).round
+            vfx_2.y = 232 - (6 * ease).round
+            vfx_2.zoom_x = 0.85 + ct * 0.75
+            vfx_2.zoom_y = 0.85 + ct * 0.75
+            vfx_2.opacity = [(ct * 225).to_i, 230].min
+            vfx_2.visible = true
+          else
+            vfx_2.visible = false
           end
+
+          shake_amp = (f >= 48) ? 4 : ((f >= 20 && f < 32) ? 2 : 0)
+        else
+          # BEAT B: Six-Orb Resonance Surge (pf_kestrel_anim1_sixorbs)
+          if f == 64 && bmp_b
+            plate.bitmap = bmp_b
+            plate.ox = bmp_b.width / 2
+            plate.oy = bmp_b.height / 2
+          end
+          snap_sp.opacity = 0 if snap_sp.visible
+
+          bf = f - 64
+          bt = bf / 67.0
+          bease = 1.0 - ((1.0 - bt) ** 3)
+          # Punch-in on impact -> dramatic sweeping zoom-out revealing all 6 levitating Poké Balls!
+          zz = base_zb * (1.15 - 0.13 * bease)
+          plate.zoom_x = zz
+          plate.zoom_y = zz
+          plate.x = w / 2
+          plate.y = h / 2
+          plate.tone = (bf >= 42) ? Tone.new([(bf - 42) * 3, 95].min, [(bf - 42) * 2, 70].min, [(bf - 42) * 3, 95].min, 0) : Tone.new(0, 0, 0, 0)
+
+          # Additive core flare blazing right over Kestrel's clenched fracturing gauntlet
+          if core_bmp
+            vfx_1.bitmap = core_bmp
+            pf_set_vfx_cell(vfx_1, core_bmp, 4, 2, (bf / 3))
+            vfx_1.x = 222
+            vfx_1.y = 224
+            sc = 1.15 + 0.55 * bt + (bf % 4) * 0.05
+            vfx_1.zoom_x = sc
+            vfx_1.zoom_y = sc
+            vfx_1.opacity = [175 + (bf * 2), 245].min
+            vfx_1.visible = true
+          else
+            vfx_1.visible = false
+          end
+
+          # Expanding pixel shockwave ring on peak convergence (f = 100..131)
+          if ring_bmp && f >= 100
+            rf = f - 100
+            vfx_2.bitmap = ring_bmp
+            pf_set_vfx_cell(vfx_2, ring_bmp, 4, 2, (rf / 4))
+            vfx_2.x = 222
+            vfx_2.y = 224
+            vfx_2.zoom_x = 1.10 + rf * 0.065
+            vfx_2.zoom_y = 1.10 + rf * 0.065
+            vfx_2.opacity = [240 - rf * 6, 0].max
+            vfx_2.visible = true
+          else
+            vfx_2.visible = false
+          end
+
+          shake_amp = if f >= 112 then 6
+                      elsif bf < 8 then 5
+                      elsif f >= 96 then 3
+                      else 0
+                      end
         end
 
-        # Peak converging whiteout (f = 128..147) -> holds white for seamless handoff to Shatter CG!
-        if f >= 128
-          flash.opacity = [((f - 127) * 14), 255].min
-        elsif f < 6
-          flash.opacity = [160 - f * 30, 0].max
+        vp.ox = (shake_amp > 0) ? (((f % 2 == 0) ? 1 : -1) * shake_amp) : 0
+        vp.oy = (shake_amp > 0) ? (((f % 3 == 0) ? 1 : -1) * (shake_amp / 2)) : 0
+
+        # Impact flash cuts + seamless peak warm-white handoff into Shatter CG
+        if f < 6
+          flash.opacity = [175 - f * 32, 0].max
+        elsif f >= 64 && f < 74
+          flash.opacity = [220 - (f - 64) * 24, 0].max
+        elsif f >= 114
+          flash.opacity = [((f - 113) * 15), 255].min
         else
           flash.opacity = 0
         end
         Graphics.update
       end
-      # Hand off directly at peak white (zero black blink!)
-      Prismfall::KestrelMemoryGauntlet.set_curtain_color!(Color.new(255, 240, 210, 255)) if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:set_curtain_color!)
+
+      if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:set_curtain_color!)
+        Prismfall::KestrelMemoryGauntlet.set_curtain_color!(Color.new(255, 242, 212, 255))
+      end
       2.times { Graphics.update }
     ensure
       vp.ox = 0; vp.oy = 0
-      [bg, snap_sp, vfx_bk, actor, vfx_ft, bars, flash].each { |sp| sp.dispose if sp && !sp.disposed? }
+      [plate, snap_sp, vfx_1, vfx_2, bars, flash].each { |sp| sp.dispose if sp && !sp.disposed? }
       owned.each { |b| b.dispose if b && !b.disposed? }
       vp.dispose if vp && !vp.disposed?
     end
@@ -443,7 +429,8 @@ module PrismfallCutscenes
 
   #-----------------------------------------------------------------------------
   # PIC TEXT: Full-Screen Gauntlet Shatter CG (dialogue directly on screen over
-  # art — ZERO portrait, ZERO black cut, ZERO narration!) + 6-Orb Surge!
+  # harmonized art — ZERO portrait, ZERO black cut, ZERO narration!) + Real
+  # Additive Pixel-VFX 6-Orb Surge!
   #-----------------------------------------------------------------------------
   def self.kestrel_gauntlet_shatter(route: :normal, from_white: false)
     return if !defined?(Viewport) || !defined?(Sprite)
@@ -452,13 +439,13 @@ module PrismfallCutscenes
     Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
     lines = if route == :ruin
               [
-                "Kestrel: Even after everything you burned... I still see the kid who shared half a kelp bun on the dock!",
-                "Kestrel: If Voss's gauntlet is the only thing left that can stop you... THEN BREAK IT OFF ME!"
+                "Kestrel: Even through all the ash you left behind... I still see the kid who split a kelp bun with me on Ferrow's dock!",
+                "Kestrel: If Voss's gauntlet is the only shield left for this city... THEN BREAK IT OFF ME!"
               ]
             else
               [
-                "Kestrel: Every time I look at you, I still see the kid who shared half a kelp bun on the dock!",
-                "Kestrel: If Voss's gauntlet is the only thing keeping me upright... BREAK IT OFF ME!"
+                "Kestrel: Every time we cross paths, I still see the kid who split a cold kelp bun with me on Ferrow's dock!",
+                "Kestrel: If Voss's iron is the last thing standing between us... THEN HELP ME SHATTER IT!"
               ]
             end
 
@@ -476,23 +463,45 @@ module PrismfallCutscenes
     vp.z = 99_960
     bg    = Sprite.new(vp)
     pic   = Sprite.new(vp)
-    vfx   = Sprite.new(vp)
+    orb_sp = []
+    ring_sp = Sprite.new(vp)
+    lit_sp  = Sprite.new(vp)
     flash = Sprite.new(vp)
+    owned = []
     begin
-      bg.bitmap = Bitmap.new(w, h)
-      bg.bitmap.fill_rect(0, 0, w, h, Color.new(0, 0, 0, 255))
+      bg_b = Bitmap.new(w, h)
+      bg_b.fill_rect(0, 0, w, h, Color.new(0, 0, 0, 255))
+      owned << bg_b
+      bg.bitmap = bg_b
       bg.opacity = 255
 
       bmp = RPG::Cache.picture("pf_kestrel_gauntlet_shatter")
       pic.bitmap = bmp
-      pic.zoom_x = w.to_f / bmp.width if bmp.width > 0
-      pic.zoom_y = h.to_f / bmp.height if bmp.height > 0
+      pic.ox = bmp.width / 2
+      pic.oy = bmp.height / 2
+      pic.x  = w / 2
+      pic.y  = h / 2
+      base_z = [w.to_f / bmp.width, h.to_f / bmp.height].max
+      pic.zoom_x = base_z
+      pic.zoom_y = base_z
       pic.opacity = from_white ? 255 : 0
 
-      vfx.bitmap = Bitmap.new(w, h)
-      vfx.z = 10
-      flash.bitmap = Bitmap.new(w, h)
-      flash.bitmap.fill_rect(0, 0, w, h, Color.new(255, 240, 210, 255))
+      core_bmp = pf_load_vfx_sheet("pf_vfx_beam_clash_core")
+      ring_bmp = pf_load_vfx_sheet("pf_vfx_shockwave_ring")
+      lit_bmp  = pf_load_vfx_sheet("pf_vfx_prism_lightning")
+
+      ring_sp.blend_type = 1
+      ring_sp.z = 12
+      ring_sp.visible = false
+
+      lit_sp.blend_type = 1
+      lit_sp.z = 13
+      lit_sp.visible = false
+
+      fl_b = Bitmap.new(w, h)
+      fl_b.fill_rect(0, 0, w, h, Color.new(255, 242, 212, 255))
+      owned << fl_b
+      flash.bitmap = fl_b
       flash.z = 20
       flash.opacity = from_white ? 255 : 0
 
@@ -508,12 +517,12 @@ module PrismfallCutscenes
         else
           pic.opacity = [(i + 1) * 15, 255].min
         end
-        pic.x = (i < 10) ? ((i % 2 == 0) ? 3 : -3) : 0
+        pic.x = (w / 2) + ((i < 10) ? ((i % 2 == 0) ? 3 : -3) : 0)
         Graphics.update
       end
       flash.opacity = 0
       pic.opacity = 255
-      pic.x = 0
+      pic.x = w / 2
       18.times { Graphics.update }
 
       # Beat 2: Dialogue directly ON TOP of full-screen CG — ZERO portrait, ZERO black cut!
@@ -524,111 +533,132 @@ module PrismfallCutscenes
         end
       end
 
-      # Beat 3: SHOW, DON'T TELL (Zero narration!) — All 6 Poké Balls / Mega Orbs ignite
-      # sequentially in an arc above Kestrel, fire beams into his shattering gauntlet,
-      # and detonate into blinding prismatic Mega-Resonance light!
-      gauntlet_x = (w * 0.44).to_i
-      gauntlet_y = (h * 0.50).to_i
-      orbs = [
-        { x: (w * 0.56).to_i, y: (h * 0.34).to_i, col: Color.new(175, 110, 255, 255) }, # Absol (Dark/Violet)
-        { x: (w * 0.68).to_i, y: (h * 0.22).to_i, col: Color.new(255, 86, 86, 255)   }, # Scizor (Crimson)
-        { x: (w * 0.77).to_i, y: (h * 0.21).to_i, col: Color.new(90, 210, 255, 255)  }, # Salamence (Sky/Dragon)
-        { x: (w * 0.85).to_i, y: (h * 0.28).to_i, col: Color.new(255, 228, 92, 255)  }, # Alakazam (Psychic Gold)
-        { x: (w * 0.90).to_i, y: (h * 0.40).to_i, col: Color.new(255, 126, 210, 255) }, # Mawile (Fairy Pink)
-        { x: (w * 0.91).to_i, y: (h * 0.53).to_i, col: Color.new(96, 255, 198, 255)  }  # Gallade (Emerald Blade)
+      # Beat 3: SHOW, DON'T TELL (Zero narration, ZERO clunky fill_rect squares!)
+      # Real additive pixel flare sprites ignite sequentially over the 6 painted Mega
+      # orbs on the CG, converge onto the exploding gauntlet, and blow out to warm white!
+      gauntlet_x = 304
+      gauntlet_y = 194
+      orb_pts = [
+        [332, 134], [360,  98], [396,  84],
+        [442, 102], [468, 142], [472, 192]
       ]
+      orb_pts.each do |ox, oy|
+        sp = Sprite.new(vp)
+        sp.bitmap = core_bmp if core_bmp
+        sp.blend_type = 1
+        sp.x = ox
+        sp.y = oy
+        sp.z = 11
+        sp.visible = false
+        orb_sp << sp
+      end
+
       chime_se  = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Ring Glass Harmonic")) ? "Ring Glass Harmonic" : "Flash"
       charge_se = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Beam charge")) ? "Beam charge" : "Flash"
       burst_se  = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Glass Shatter Burst")) ? "Glass Shatter Burst" : "Battle damage super"
 
-      flash.bitmap.fill_rect(0, 0, w, h, Color.new(255, 230, 255, 255))
-      72.times do |f|
-        if f <= 35 && (f % 7 == 0)
-          idx = f / 7
+      fl_b.fill_rect(0, 0, w, h, Color.new(255, 236, 200, 255))
+      64.times do |f|
+        if f <= 30 && (f % 6 == 0)
+          idx = f / 6
           pbSEPlay(chime_se, 88, 86 + idx * 11) rescue nil
         end
-        pbSEPlay(charge_se, 95, 105) rescue nil if f == 38
-        pbSEPlay(burst_se, 100, 90) rescue nil if f == 56
+        pbSEPlay(charge_se, 95, 106) rescue nil if f == 34
+        pbSEPlay(burst_se, 100, 92) rescue nil if f == 48
 
-        if f >= 34
-          amp = (f >= 54) ? 7 : ((f >= 44) ? 4 : 2)
-          pic.x = (f % 2 == 0) ? amp : -amp
-          pic.y = (f % 3 == 0) ? (amp / 2) : -(amp / 2)
+        # Gentle zoom-punch + intensifying shake toward the shattering gauntlet
+        zt = f / 63.0
+        pic.zoom_x = base_z * (1.0 + 0.08 * zt)
+        pic.zoom_y = base_z * (1.0 + 0.08 * zt)
+        if f >= 30
+          amp = (f >= 46) ? 6 : ((f >= 38) ? 4 : 2)
+          pic.x = (w / 2) + ((f % 2 == 0) ? amp : -amp)
+          pic.y = (h / 2) + ((f % 3 == 0) ? (amp / 2) : -(amp / 2))
         end
 
-        vfx.bitmap.clear
-        orbs.each_with_index do |orb, idx|
-          start_f = idx * 7
-          next if f < start_f
+        orb_sp.each_with_index do |sp, idx|
+          start_f = idx * 6
+          next if !core_bmp || f < start_f
           age = f - start_f
-          pulse = 10 + ((age % 8) < 4 ? (age % 4) * 2 : (8 - (age % 8)) * 2)
-          ox = orb[:x]
-          oy = orb[:y]
-          c  = orb[:col]
-          vfx.bitmap.fill_rect(ox - pulse, oy - pulse, pulse * 2, pulse * 2, Color.new(c.red, c.green, c.blue, 95))
-          vfx.bitmap.fill_rect(ox - 7, oy - 7, 14, 14, Color.new(c.red, c.green, c.blue, 215))
-          vfx.bitmap.fill_rect(ox - 4, oy - 4, 8, 8, Color.new(255, 255, 255, 255))
-          vfx.bitmap.fill_rect(ox - pulse - 6, oy - 1, (pulse + 6) * 2, 2, Color.new(255, 255, 255, 200))
-          vfx.bitmap.fill_rect(ox - 1, oy - pulse - 6, 2, (pulse + 6) * 2, Color.new(255, 255, 255, 200))
-
-          if f >= 36
-            t_max = [(f - 36) / 14.0, 1.0].min
-            22.times do |s|
-              t = (s / 21.0) * t_max
-              bx = (ox + (gauntlet_x - ox) * t).to_i
-              by = (oy + (gauntlet_y - oy) * t).to_i
-              vfx.bitmap.fill_rect(bx - 3, by - 3, 6, 6, Color.new(c.red, c.green, c.blue, 175))
-              vfx.bitmap.fill_rect(bx - 1, by - 1, 3, 3, Color.new(255, 255, 255, 235))
-            end
+          sp.visible = true
+          pf_set_vfx_cell(sp, core_bmp, 4, 2, (age / 3))
+          if f < 34
+            sp.x = orb_pts[idx][0]
+            sp.y = orb_pts[idx][1]
+            sc = 0.42 + (age % 6) * 0.04
+            sp.zoom_x = sc
+            sp.zoom_y = sc
+            sp.opacity = [140 + age * 12, 235].min
+          else
+            # Converge cleanly into the shattering gauntlet!
+            ct = [(f - 34) / 14.0, 1.0].min
+            ce = ct * ct
+            sp.x = (orb_pts[idx][0] + (gauntlet_x - orb_pts[idx][0]) * ce).round
+            sp.y = (orb_pts[idx][1] + (gauntlet_y - orb_pts[idx][1]) * ce).round
+            sc = 0.55 + ct * 0.40
+            sp.zoom_x = sc
+            sp.zoom_y = sc
+            sp.opacity = (f < 52) ? 245 : [245 - (f - 52) * 20, 0].max
           end
         end
 
-        if f >= 40
-          [40, 48, 56].each_with_index do |t0, ridx|
-            rf = f - t0
-            next if rf < 0
-            rad = 12 + rf * 14
-            ra  = [255 - rf * 9, 0].max
-            next if ra <= 0
-            rc = ridx == 0 ? Color.new(255, 210, 96, ra) : Color.new(255, 96, 224, ra)
-            40.times do |s|
-              a = s * Math::PI * 2.0 / 40.0
-              rx = (gauntlet_x + Math.cos(a) * rad).to_i
-              ry = (gauntlet_y + Math.sin(a) * rad).to_i
-              vfx.bitmap.fill_rect(rx - 3, ry - 3, 6, 6, rc)
-            end
-          end
+        if lit_bmp && f >= 36
+          lit_sp.bitmap = lit_bmp
+          pf_set_vfx_cell(lit_sp, lit_bmp, 4, 2, ((f - 36) / 3))
+          lit_sp.x = gauntlet_x
+          lit_sp.y = gauntlet_y
+          lit_sp.zoom_x = 1.40 + (f - 36) * 0.03
+          lit_sp.zoom_y = 1.40 + (f - 36) * 0.03
+          lit_sp.opacity = 225
+          lit_sp.visible = true
         end
 
-        if f >= 54
-          flash.opacity = [((f - 53) * 15), 255].min
+        if ring_bmp && f >= 42
+          rf = f - 42
+          ring_sp.bitmap = ring_bmp
+          pf_set_vfx_cell(ring_sp, ring_bmp, 4, 2, (rf / 3))
+          ring_sp.x = gauntlet_x
+          ring_sp.y = gauntlet_y
+          ring_sp.zoom_x = 0.85 + rf * 0.09
+          ring_sp.zoom_y = 0.85 + rf * 0.09
+          ring_sp.opacity = [245 - rf * 8, 0].max
+          ring_sp.visible = true
+        end
+
+        if f >= 46
+          flash.opacity = [((f - 45) * 15), 255].min
         end
         Graphics.update
       end
-      Prismfall::KestrelMemoryGauntlet.set_curtain_color!(Color.new(255, 230, 255, 255)) if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:set_curtain_color!)
+      if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:set_curtain_color!)
+        Prismfall::KestrelMemoryGauntlet.set_curtain_color!(Color.new(255, 236, 200, 255))
+      end
       2.times { Graphics.update }
     ensure
-      [bg, vfx, flash].each do |sp|
-        if sp && !sp.disposed?
-          sp.bitmap.dispose if sp.bitmap && !sp.bitmap.disposed?
-          sp.dispose
-        end
-      end
-      pic.dispose if pic && !pic.disposed?
+      orb_sp.each { |sp| sp.dispose if sp && !sp.disposed? }
+      [bg, pic, ring_sp, lit_sp, flash].each { |sp| sp.dispose if sp && !sp.disposed? }
+      owned.each { |b| b.dispose if b && !b.disposed? }
       vp.dispose if vp && !vp.disposed?
     end
   end
 
   #-----------------------------------------------------------------------------
-  # ADVANCED ANIMATION #2 (Post-CG Resonance Overdrive Awakening -> Real VS Cut-In):
-  # Picks up seamlessly from Shatter CG's blinding white flash (ZERO black cut!):
-  #   - Voss's iron Resonance Gauntlet shards scatter in slow-motion physics arcs
-  #   - Bare-wristed Kestrel rises in blazing Eclipse Finalis stormlight
-  #   - A rotating 6-point Mega-Resonance Hexagram locks around the burning solar
-  #     eclipse and slams a colossal prism pillar straight into the arena floor
-  #   - Surges to blinding crimson-white curtain -> hands STRAIGHT into the REAL
-  #     retriggered full-screen B2W2 PrismfallVS Battle Cut-In (:RIVAL_KESTREL_OVERDRIVE
-  #     "UNBOUND BLADE" / Kestrel with intense battle-damaged Overdrive VS art!).
+  # ADVANCED ANIMATION #2 (Post-CG Unbound Blade Awakening -> Real VS Cut-In):
+  # Picks up seamlessly from Shatter CG's blinding flash (ZERO black cut, ZERO
+  # odd zoomed chibi, ZERO flat solid-orange rectangle!):
+  #   Beat A (f = 0..53):  pf_kestrel_anim2_shatter — explosive impact frame as
+  #                        Voss's iron gauntlet violently shatters off Kestrel's
+  #                        right arm in flying gears/plates against the Total
+  #                        Solar Eclipse + real additive pf_vfx_glass_shards &
+  #                        pf_vfx_beam_clash_core bursts!
+  #   Beat B (f = 54..117): Blinding crimson-gold cut -> pf_kestrel_anim2_unbound
+  #                        — heroic commanding zoom-out revealing bare-wristed
+  #                        Unbound Blade Kestrel beneath the colossal burning
+  #                        Total Solar Eclipse & 6 orbiting Mega orbs + real
+  #                        additive pf_vfx_ruin_gold_aura & shockwave_ring!
+  #   Handoff: Captures live blazing Unbound Awakening frame onto the curtain so
+  #            the retriggered REAL B2W2 PrismfallVS Cut-In (:RIVAL_KESTREL_OVERDRIVE
+  #            "UNBOUND BLADE") slashes STRAIGHT across it!
   #-----------------------------------------------------------------------------
   def self.kestrel_overdrive_anim_2(route: :normal)
     return if !defined?(Viewport) || !defined?(Sprite) || !defined?(Bitmap)
@@ -637,73 +667,57 @@ module PrismfallCutscenes
     vp = Viewport.new(0, 0, w, h)
     vp.z = 100_040
 
-    bg      = Sprite.new(vp)
-    vfx_bk  = Sprite.new(vp)
-    actor   = Sprite.new(vp)
-    vfx_ft  = Sprite.new(vp)
-    bars    = Sprite.new(vp)
-    flash   = Sprite.new(vp)
-    owned   = []
+    plate  = Sprite.new(vp)
+    vfx_1  = Sprite.new(vp)
+    vfx_2  = Sprite.new(vp)
+    bars   = Sprite.new(vp)
+    flash  = Sprite.new(vp)
+    owned  = []
 
     begin
-      bg_bmp = pf_load_eclipse_backdrop
-      if bg_bmp
-        bg.bitmap = bg_bmp
-        bg.ox = bg_bmp.width / 2
-        bg.oy = bg_bmp.height / 2
-        bg.x  = w / 2
-        bg.y  = h / 2
-        base_z = [w.to_f / bg_bmp.width, h.to_f / bg_bmp.height].max
-        bg.zoom_x = base_z * 1.45
-        bg.zoom_y = base_z * 1.45
+      bmp_a = pf_load_picture_safe("pf_kestrel_anim2_shatter") || pf_load_eclipse_backdrop
+      bmp_b = pf_load_picture_safe("pf_kestrel_anim2_unbound") || bmp_a
+
+      if bmp_a
+        plate.bitmap = bmp_a
+        plate.ox = bmp_a.width / 2
+        plate.oy = bmp_a.height / 2
+        plate.x  = w / 2
+        plate.y  = h / 2
+        base_za  = [w.to_f / bmp_a.width, h.to_f / bmp_a.height].max
+        plate.zoom_x = base_za * 1.15
+        plate.zoom_y = base_za * 1.15
       else
         fb = Bitmap.new(w, h)
         fb.fill_rect(0, 0, w, h, Color.new(20, 8, 30, 255))
         owned << fb
-        bg.bitmap = fb
-        base_z = 1.0
+        plate.bitmap = fb
+        base_za = 1.0
       end
-      bg.z = 1
+      base_zb = bmp_b ? [w.to_f / bmp_b.width, h.to_f / bmp_b.height].max : 1.0
+      plate.z = 1
 
-      bk_bmp = Bitmap.new(w, h)
-      owned << bk_bmp
-      vfx_bk.bitmap = bk_bmp
-      vfx_bk.z = 5
+      shard_bmp = pf_load_vfx_sheet("pf_vfx_glass_shards")
+      core_bmp  = pf_load_vfx_sheet("pf_vfx_beam_clash_core")
+      aura_bmp  = pf_load_vfx_sheet("pf_vfx_ruin_gold_aura")
+      ring_bmp  = pf_load_vfx_sheet("pf_vfx_shockwave_ring")
 
-      act_bmp = pbResolveBitmap("Graphics/Characters/act_ch19_kestrel_shield") ?
-                  (RPG::Cache.load_bitmap("Graphics/Characters/", "act_ch19_kestrel_shield") rescue nil) : nil
-      if act_bmp
-        cw = act_bmp.width / 4
-        ch = act_bmp.height / 4
-        actor.bitmap = act_bmp
-        actor.src_rect.set(2 * cw, 2 * ch, cw, ch)
-        actor.ox = cw / 2
-        actor.oy = ch - 4
-        actor.x  = w / 2
-        actor.y  = (h * 0.74).to_i
-        actor.zoom_x = 2.45
-        actor.zoom_y = 2.45
-        actor.z = 10
-      else
-        actor.visible = false
-      end
+      vfx_1.blend_type = 1
+      vfx_1.z = 10
+      vfx_1.visible = false
 
-      ft_bmp = Bitmap.new(w, h)
-      owned << ft_bmp
-      vfx_ft.bitmap = ft_bmp
-      vfx_ft.z = 15
+      vfx_2.blend_type = 1
+      vfx_2.z = 12
+      vfx_2.visible = false
 
       bar_bmp = Bitmap.new(w, h)
-      bar_bmp.fill_rect(0, 0, w, 36, Color.new(6, 5, 12, 245))
-      bar_bmp.fill_rect(0, 34, w, 2, Color.new(255, 172, 78, 220))
-      bar_bmp.fill_rect(0, h - 36, w, 36, Color.new(6, 5, 12, 245))
-      bar_bmp.fill_rect(0, h - 36, w, 2, Color.new(255, 172, 78, 220))
+      pf_draw_letterbox(bar_bmp, w, h, 26)
       owned << bar_bmp
       bars.bitmap = bar_bmp
       bars.z = 24
 
       fl_bmp = Bitmap.new(w, h)
-      fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 230, 255, 255))
+      fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 236, 200, 255))
       owned << fl_bmp
       flash.bitmap = fl_bmp
       flash.opacity = 255
@@ -713,138 +727,125 @@ module PrismfallCutscenes
         Prismfall::KestrelMemoryGauntlet.lower_curtain!
       end
 
-      shards = 14.times.map do |k|
-        ang = -Math::PI * 0.92 + (k / 13.0) * (Math::PI * 0.84)
-        spd = 2.6 + (k % 5) * 1.15
-        {
-          x: (w / 2).to_f + ((k % 3) - 1) * 8,
-          y: (h * 0.56).to_f,
-          vx: Math.cos(ang) * spd * 1.45,
-          vy: Math.sin(ang) * spd - 2.2,
-          sz: (k % 3 == 0) ? 8 : 5,
-          col: (k % 3 == 0) ? Color.new(255, 198, 92, 255) : ((k % 2 == 0) ? Color.new(96, 108, 134, 255) : Color.new(210, 128, 255, 255))
-        }
-      end
-
-      node_cols = [
-        Color.new(178, 108, 255, 255), Color.new(255,  82,  86, 255),
-        Color.new( 86, 206, 255, 255), Color.new(255, 224,  88, 255),
-        Color.new(255, 118, 212, 255), Color.new( 92, 255, 194, 255)
-      ]
-
       pbSEPlay("PF_Mask_Crack", 100, 92) rescue (pbSEPlay("Glass Shatter Burst", 100, 92) rescue nil)
 
-      total = 112
+      total = 118
       total.times do |f|
-        pbSEPlay("Void Eat Bass Implosion", 98, 96) rescue nil if f == 44
-        pbSEPlay("PF_Badge_Chord_18", 92, 104) rescue nil if f == 66
-        pbSEPlay("Impact Hitstop Boom", 100, 98) rescue nil if f == 82
-        pbSEPlay("Field Shatter", 96, 94) rescue nil if f == 84
+        pbSEPlay("Void Eat Bass Implosion", 96, 98) rescue nil if f == 34
+        pbSEPlay("Impact Hitstop Boom", 100, 98) rescue nil if f == 54
+        pbSEPlay("PF_Badge_Chord_18", 94, 104) rescue nil if f == 56
+        pbSEPlay("Field Shatter", 96, 94) rescue nil if f == 60
 
-        zm_t = [f / 80.0, 1.0].min
-        zm_ease = 1.0 - ((1.0 - zm_t) ** 3)
-        if bg_bmp
-          zz = base_z * (1.45 - 0.38 * zm_ease)
-          bg.zoom_x = zz
-          bg.zoom_y = zz
-        end
-        if actor.visible && act_bmp
-          cw = act_bmp.width / 4
-          ch = act_bmp.height / 4
-          cell = (f < 48) ? 10 : ((f < 82) ? 9 : 15)
-          actor.src_rect.set((cell % 4) * cw, (cell / 4) * ch, cw, ch)
-          az = 2.45 - 0.40 * zm_ease
-          actor.zoom_x = az
-          actor.zoom_y = az
-          actor.tone = (f >= 82 && f < 98) ? Tone.new(225, 180, 120, 0) : Tone.new(0, 0, 0, 0)
+        if f < 54
+          # BEAT A: Explosive Iron Gauntlet Shatter Frame (pf_kestrel_anim2_shatter)
+          t = f / 53.0
+          ease = 1.0 - ((1.0 - t) ** 3)
+          zz = base_za * (1.16 - 0.12 * ease)
+          plate.zoom_x = zz
+          plate.zoom_y = zz
+          plate.x = (w / 2) + (10 * (1.0 - ease)).round
+          plate.y = h / 2
+          plate.tone = (f < 8) ? Tone.new(90 - f * 10, 65 - f * 7, 35 - f * 4, 0) : Tone.new(0, 0, 0, 0)
+
+          # Flying metallic/prismatic shard burst radiating off his shattering right wrist
+          if shard_bmp && f < 46
+            vfx_1.bitmap = shard_bmp
+            pf_set_vfx_cell(vfx_1, shard_bmp, 4, 2, (f / 5))
+            vfx_1.x = 124
+            vfx_1.y = 214
+            vfx_1.zoom_x = 1.65 + t * 1.45
+            vfx_1.zoom_y = 1.65 + t * 1.45
+            vfx_1.opacity = [240 - f * 4, 0].max
+            vfx_1.visible = true
+          else
+            vfx_1.visible = false
+          end
+
+          if core_bmp && f < 32
+            vfx_2.bitmap = core_bmp
+            pf_set_vfx_cell(vfx_2, core_bmp, 4, 2, (f / 3))
+            vfx_2.x = 122
+            vfx_2.y = 216
+            vfx_2.zoom_x = 1.15 + t * 0.85
+            vfx_2.zoom_y = 1.15 + t * 0.85
+            vfx_2.opacity = [225 - f * 7, 0].max
+            vfx_2.visible = true
+          else
+            vfx_2.visible = false
+          end
+
+          shake_amp = (f < 14) ? 7 : ((f >= 42) ? 3 : 0)
+        else
+          # BEAT B: Unbound Blade Eclipse Awakening (pf_kestrel_anim2_unbound)
+          if f == 54 && bmp_b
+            plate.bitmap = bmp_b
+            plate.ox = bmp_b.width / 2
+            plate.oy = bmp_b.height / 2
+          end
+          bf = f - 54
+          bt = bf / 63.0
+          bease = 1.0 - ((1.0 - bt) ** 3)
+          # Sweeping commanding zoom-out unveiling the colossal Total Solar Eclipse behind Kestrel!
+          zz = base_zb * (1.18 - 0.18 * bease)
+          plate.zoom_x = zz
+          plate.zoom_y = zz
+          plate.x = w / 2
+          plate.y = (h / 2) + (8 * (1.0 - bease)).round
+          plate.tone = (bf < 8) ? Tone.new(110 - bf * 14, 70 - bf * 9, 45 - bf * 5, 0) : Tone.new(0, 0, 0, 0)
+
+          # Subtle golden-crimson eclipse aura & shockwave ripple (never washes out Kestrel!)
+          if aura_bmp
+            vfx_1.bitmap = aura_bmp
+            pf_set_vfx_cell(vfx_1, aura_bmp, 4, 2, (bf / 5))
+            vfx_1.x = w / 2
+            vfx_1.y = (h * 0.44).to_i
+            vfx_1.zoom_x = 2.05 - 0.15 * bease
+            vfx_1.zoom_y = 2.05 - 0.15 * bease
+            vfx_1.opacity = (bf < 14) ? (bf * 9) : 118
+            vfx_1.visible = true
+          else
+            vfx_1.visible = false
+          end
+
+          if ring_bmp && bf < 36
+            vfx_2.bitmap = ring_bmp
+            pf_set_vfx_cell(vfx_2, ring_bmp, 4, 2, (bf / 4))
+            vfx_2.x = w / 2
+            vfx_2.y = (h * 0.34).to_i
+            vfx_2.zoom_x = 1.05 + bf * 0.08
+            vfx_2.zoom_y = 1.05 + bf * 0.08
+            vfx_2.opacity = [235 - bf * 7, 0].max
+            vfx_2.visible = true
+          else
+            vfx_2.visible = false
+          end
+
+          shake_amp = (bf < 12) ? 8 : 0
         end
 
-        shake_amp = if (f >= 82 && f < 98) then 8
-                    elsif (f < 10) then 4
-                    else 0
-                    end
         vp.ox = (shake_amp > 0) ? (((f % 2 == 0) ? 1 : -1) * shake_amp) : 0
         vp.oy = (shake_amp > 0) ? (((f % 3 == 0) ? 1 : -1) * (shake_amp / 2)) : 0
 
-        bk_bmp.clear
-        ft_bmp.clear
-        cx = w / 2
-        cy = 132
-
-        # Phase A (f = 0..64): Iron gauntlet shards scattering outward
-        if f < 64
-          fade_a = (f < 42) ? 255 : [((64 - f) * 11), 0].max
-          shards.each do |sh|
-            sh[:x] += sh[:vx]
-            sh[:y] += sh[:vy]
-            sh[:vy] += 0.14
-            c = Color.new(sh[:col].red, sh[:col].green, sh[:col].blue, fade_a)
-            ft_bmp.fill_rect(sh[:x].to_i - sh[:sz] / 2, sh[:y].to_i - sh[:sz] / 2, sh[:sz], sh[:sz], c)
-            ft_bmp.fill_rect(sh[:x].to_i - 1, sh[:y].to_i - 1, 2, 2, Color.new(255, 255, 255, fade_a))
-          end
-        end
-
-        # Rising golden-crimson embers around bare-wristed Kestrel
-        16.times do |m|
-          mt = ((f * 3 + m * 13) % 60) / 60.0
-          mx = (w / 2) + (Math.sin(m * 1.7 + f * 0.08) * (42 + (m % 4) * 18)).round
-          my = (h * 0.78).to_i - (mt * 195).round
-          ma = ((1.0 - mt) * 235).to_i
-          ec = (m % 3 == 0) ? Color.new(255, 206, 92, ma) : ((m % 3 == 1) ? Color.new(255, 86, 128, ma) : Color.new(194, 118, 255, ma))
-          ft_bmp.fill_rect(mx - 2, my - 4, 4, 8, ec)
-        end
-
-        # Phase B (f = 34..111): Rotating 6-Point Mega-Resonance Hexagram + Colossal Eclipse Pillar Slam!
-        if f >= 34
-          ht = [(f - 34) / 36.0, 1.0].min
-          rad = (f < 82) ? (116.0 - 18.0 * ht) : [98.0 + (f - 82) * 14.0, 260.0].min
-          rot = (f - 34) * 0.045
-          hex_a = (f < 82) ? (220 * ht).to_i : [220 - (f - 82) * 10, 0].max
-          if hex_a > 0
-            pts = 6.times.map do |k|
-              ang = rot + k * Math::PI / 3.0
-              [cx + (Math.cos(ang) * rad).round, cy + (Math.sin(ang) * rad * 0.72).round]
-            end
-            gold_c = Color.new(255, 202, 86, hex_a)
-            viol_c = Color.new(208, 102, 255, hex_a)
-            6.times do |k|
-              p1 = pts[k]; p2 = pts[(k + 1) % 6]; p3 = pts[(k + 2) % 6]
-              pf_draw_pixel_line(bk_bmp, p1[0], p1[1], p2[0], p2[1], viol_c, 2)
-              pf_draw_pixel_line(bk_bmp, p1[0], p1[1], p3[0], p3[1], gold_c, 2)
-              nc = node_cols[k]
-              bk_bmp.fill_rect(p1[0] - 6, p1[1] - 6, 12, 12, Color.new(nc.red, nc.green, nc.blue, hex_a))
-              bk_bmp.fill_rect(p1[0] - 3, p1[1] - 3, 6, 6, Color.new(255, 255, 255, hex_a))
-            end
-          end
-
-          if f >= 82
-            bt = (f - 82) / 28.0
-            bw = [(96 * (1.0 - bt * 0.45)).round, 24].max
-            ba = [((1.0 - bt * 0.5) * 245).to_i, 0].max
-            bk_bmp.fill_rect(cx - bw, 0, bw * 2, h, Color.new(255, 118, 68, (ba * 0.78).to_i))
-            bk_bmp.fill_rect(cx - (bw / 2), 0, bw, h, Color.new(255, 246, 224, ba))
-          end
-        end
-
         if f < 14
           flash.opacity = [255 - (f + 1) * 19, 0].max
-        elsif f >= 82 && f < 94
-          fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 215, 145, 255)) if f == 82
-          flash.opacity = [220 - (f - 82) * 18, 0].max
+        elsif f >= 54 && f < 66
+          fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 208, 136, 255)) if f == 54
+          flash.opacity = [235 - (f - 54) * 20, 0].max
         else
           flash.opacity = 0
         end
         Graphics.update
       end
-      # Capture the LIVE blazing Eclipse Finalis + Hexagram Beam frame onto the curtain so
-      # the retriggered B2W2 PrismfallVS lightning strikes directly across Eclipse Finalis!
+
+      # Capture the LIVE blazing Unbound Blade Eclipse Awakening frame onto the curtain so
+      # the retriggered B2W2 PrismfallVS lightning strikes directly across Kestrel's eclipse silhouette!
       if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:capture_live_curtain!)
         Prismfall::KestrelMemoryGauntlet.capture_live_curtain!
       end
       2.times { Graphics.update }
     ensure
       vp.ox = 0; vp.oy = 0
-      [bg, vfx_bk, actor, vfx_ft, bars, flash].each { |sp| sp.dispose if sp && !sp.disposed? }
+      [plate, vfx_1, vfx_2, bars, flash].each { |sp| sp.dispose if sp && !sp.disposed? }
       owned.each { |b| b.dispose if b && !b.disposed? }
       vp.dispose if vp && !vp.disposed?
     end
@@ -954,13 +955,13 @@ module PrismfallCutscenes
         vp.z = 99_960
         refusal = if route == :ruin
                     [
-                      "Kestrel: ...No. My legs aren't giving out yet.",
-                      "Kestrel: I'm not letting you cross this gate while I can still stand!"
+                      "Kestrel: ...No. My knees aren't hitting the stone yet.",
+                      "Kestrel: I'm not letting you cross this gate while there's still breath in my lungs!"
                     ]
                   else
                     [
-                      "Kestrel: ...No. Not like this.",
-                      "Kestrel: I'm not letting this end while I can still stand!"
+                      "Kestrel: ...No. My knees aren't hitting the stone yet.",
+                      "Kestrel: Not while there's still breath in my lungs!"
                     ]
                   end
         refusal.each do |ln|
@@ -1049,20 +1050,20 @@ module PrismfallCutscenes
       end
 
       #-------------------------------------------------------------------------
-      # BEAT 3: Crisp 2-line beat -> seamless handoff into Stage 7!
+      # BEAT 3: Crisp 2-line beat -> seamless handoff into Stage 7 (3 Shields)!
       #-------------------------------------------------------------------------
       if defined?(pbMessage)
         Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
         vp.z = 99_960
         spoken = if route == :ruin
                    [
-                     "Kestrel: ...Morwen? You won't let me fall alone at the Eighteen Gates...",
-                     "Kestrel: Then stand beside me—one last blade!"
+                     "Kestrel: ...Morwen? You broke out of your ball on your own to hold these gates...",
+                     "Kestrel: Then stand beside me—one last stand!"
                    ]
                  else
                    [
-                     "Kestrel: ...Morwen? You came back out on your own...",
-                     "Kestrel: ...Heh. Then stand with me one last time, partner!"
+                     "Kestrel: ...Morwen? You broke out of your ball on your own...",
+                     "Kestrel: ...Heh. Alright then, partner. One last stand—together!"
                    ]
                  end
         spoken.each do |ln|

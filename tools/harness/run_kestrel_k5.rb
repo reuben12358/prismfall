@@ -153,27 +153,42 @@ assert_eq("PartyLineupEBDX 6-ball preview hook wired for Stage 1A/1C/1E",
           k5_src.include?("class PartyLineupEBDX") && k5_src.include?("PF_K5_PREVIEW_BALL"), true)
 assert_eq("Phase 2 uses :vs_reenter & overdrive: true",
           k5_src.include?("transition_mode: :vs_reenter") && k5_src.include?("overdrive: true"), true)
-assert_eq("Phase 3 Aegislash lowered to 2 shield pips (bars: 2)", k5_src.include?(":bars            => 2, # 2 Shield Pips"), true)
-assert_eq("Phase 3 live Mega Evolution on Shield Bar #1 break wired",
+assert_eq("Phase 3 Aegislash upgraded to 3 shield pips (bars: 3)", k5_src.include?(":bars            => 3, # 3 Shield Pips"), true)
+assert_eq("Phase 3 live Mega Evolution (Break #1) + Sovereign Surge (Break #2) wired",
           k5_src.include?(":prismfall_boss_bar_broken") &&
           k5_src.include?("trigger_aegislash_mega_break!") &&
+          k5_src.include?("trigger_aegislash_second_break!") &&
           k5_src.include?("aegislash_mega_evolved?"), true)
+assert_eq("Empty battle text box eradicated (pbShowOpponent + pbDisplayPausedMessage guarded)",
+          k5_src.include?("pbDisplayPausedMessage_pf_k5") &&
+          k5_src.include?("Never let stock pbEndOfBattle call"), true)
+assert_eq("Zero phantom Juno dialogue in 117_Boss_KestrelK5Memory.rb",
+          !k5_src.include?("\\pf[JUNO"), true)
 assert_eq("Phase 3 custom Eclipse Sovereign sprite hook wired",
           k5_src.include?("PF_AEGISLASH_ECLIPSE_SHIELD") && k5_src.include?("PF_AEGISLASH_ECLIPSE_BLADE"), true)
-assert_eq("Custom Battle - Kestrel Last Stand BGM wired", k5_src.include?("Battle - Kestrel Last Stand"), true)
+assert_eq("All 3 original v9 themes wired (Echoes, Last Stand, Dawn)",
+          k5_src.include?("Battle - Kestrel Echoes") &&
+          k5_src.include?("Battle - Kestrel Last Stand") &&
+          k5_src.include?("Mood - Kestrel Dawn"), true)
 
 bp_src = File.read(File.join(ROOT, "plugins/Prismfall EBDX Bridge/012_Bridge_BattlePresentation.rb"), encoding: "UTF-8")
 assert_eq("Ally back-sprite scaling bumped (+20% fuller foreground)",
           bp_src.include?(":back_single  => 0.67") && bp_src.include?(":back_double  => 0.58"), true)
 
 cg_src = File.read(File.join(ROOT, "plugins/Prismfall Cutscenes/022_RebootAnimations_And_StoryCG.rb"), encoding: "UTF-8")
-assert_eq("Dual Adv Anims + Seamless Aegislash Return (NO clockwork dial!) + Closing Victory Anim defined",
+assert_eq("Dual Sakuga Adv Anims (ZERO odd zoomed chibi!) + Seamless Aegislash Return + Closing Victory Anim defined",
           cg_src.include?("def self.kestrel_overdrive_anim_1") &&
           cg_src.include?("def self.kestrel_overdrive_anim_2") &&
+          cg_src.include?("pf_kestrel_anim1_overload") &&
+          cg_src.include?("pf_kestrel_anim2_unbound") &&
+          !cg_src.include?("act_ch19_kestrel_shield") &&
           cg_src.include?("def self.kestrel_aegislash_return_anim") &&
           !cg_src.include?("Minute & Hour hands whipping") &&
           cg_src.include?("def self.kestrel_final_victory_anim"), true)
 
+assert_eq("All 5 Kestrel Adv Anim & Shatter sakuga CG plates exist on disk",
+          %w[pf_kestrel_anim1_overload pf_kestrel_anim1_sixorbs pf_kestrel_gauntlet_shatter
+             pf_kestrel_anim2_shatter pf_kestrel_anim2_unbound].all? { |p| pbResolveBitmap("Graphics/Pictures/#{p}") }, true)
 assert_eq("Eclipse Finalis battleback SD + HD exist on disk",
           pbResolveBitmap("Graphics/EBDX/Battlebacks/battlebg/field_eclipse_finalis") &&
           pbResolveBitmap("Graphics/EBDX/Battlebacks/battlebg/field_eclipse_finalis_hd"), true)
@@ -185,9 +200,14 @@ assert_eq("Custom Eclipse Sovereign Aegislash Shield/Blade sprites exist (static
           pbResolveBitmap("Graphics/Pokemon/Front/PF_AEGISLASH_ECLIPSE_BLADE") &&
           pbResolveBitmap("Graphics/EBDX/Battlers/Front/PF_AEGISLASH_ECLIPSE_SHIELD") &&
           pbResolveBitmap("Graphics/EBDX/Battlers/Front/PF_AEGISLASH_ECLIPSE_BLADE"), true)
-assert_eq("Custom Battle - Kestrel Last Stand.ogg exists & in manifest",
-          File.exist?(File.join(ROOT, "audio/gemini_cc0/BGM/Battle - Kestrel Last Stand.ogg")) &&
-          File.read(File.join(ROOT, "audio/manifest.tsv"), encoding: "UTF-8").include?("Battle - Kestrel Last Stand"), true)
+man_src = File.read(File.join(ROOT, "audio/manifest.tsv"), encoding: "UTF-8")
+assert_eq("All 3 original Kestrel v9 themes exist on disk & in audio/manifest.tsv",
+          ["Battle - Kestrel Echoes", "Battle - Kestrel Last Stand", "Mood - Kestrel Dawn"].all? { |t|
+            File.exist?(File.join(ROOT, "audio/gemini_cc0/BGM/#{t}.ogg")) && man_src.include?(t)
+          }, true)
+map485_src = File.read(File.join(ROOT, "mapgen/specs/485_basilica_crypts.yaml"), encoding: "UTF-8")
+assert_eq("Map 485 overhauled with Sunken Reflection Vault Kestrel event at [18, 42]",
+          map485_src.include?("Unmarked Vigil Stone") && map485_src.include?("Sunken Reflection Vault"), true)
 
 tt_src = File.read(File.join(ROOT, "pbs/trainer_types.txt"), encoding: "UTF-8")
 tt_young = tt_src[/\[RIVAL_KESTREL_YOUNG\][\s\S]*?(?=\n\[|\z)/]
@@ -235,4 +255,4 @@ assert_eq("Dynamic Title Ruin -> title_ruin", Prismfall::DynamicTitle.title_name
 missing_panos = Prismfall::Panoramas::MAP_PANORAMAS.values.uniq.reject { |p| pbResolveBitmap("Graphics/Panoramas/#{p}") }
 assert_eq("All 5 Parallax Panoramas exist on disk", missing_panos, [])
 
-puts "\nALL REBOOT, KESTREL K5 v8 & 2V2 ANIMATION HARNESS CHECKS PASSED 100%!"
+puts "\nALL REBOOT, KESTREL K5 v9 & 2V2 ANIMATION HARNESS CHECKS PASSED 100%!"
