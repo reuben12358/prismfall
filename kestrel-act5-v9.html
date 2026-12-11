@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Act V Kestrel Gauntlet v9 — Original OST (Echoes · Last Stand · Dawn), 3-Shield Aegislash, Sunken Reflection Vault</title>
+<style>
+  :root { --bg:#0b0f19; --card:#131a2a; --card2:#182136; --border:#263352; --text:#e6edf7; --muted:#94a3b8; --gold:#f5c451; --cyan:#38bdf8; --red:#f43f5e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:1120px; margin:0 auto; padding:24px 18px 64px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  a.back { color:var(--cyan); text-decoration:none; font-size:13px; font-weight:700; }
+  h1 { margin:0 0 6px; font-size:24px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .pill { font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(34,197,94,.16); border:1px solid rgba(34,197,94,.5); color:#86efac; }
+  .pill.gold { background:rgba(245,196,81,.15); border-color:rgba(245,196,81,.5); color:var(--gold); }
+  .pill.red { background:rgba(244,63,94,.16); border-color:rgba(244,63,94,.55); color:#fda4af; }
+  .pill.cyan { background:rgba(56,189,248,.16); border-color:rgba(56,189,248,.5); color:#7dd3fc; }
+  .sub { color:var(--muted); margin:0 0 20px; font-size:14px; }
+  .tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .tab { cursor:pointer; border:1px solid var(--border); background:var(--card2); color:var(--text); padding:10px 16px; border-radius:10px; font-weight:700; font-size:14px; }
+  .tab.active { background:var(--gold); color:#111622; border-color:var(--gold); }
+  .player-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:20px; }
+  video { width:100%; max-height:72vh; background:#000; border-radius:10px; image-rendering:pixelated; display:block; }
+  .chapters { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .chap { cursor:pointer; border:1px solid var(--border); background:var(--card2); color:#cbd5e1; padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:600; }
+  .chap:hover { border-color:var(--gold); color:#fff; }
+  .dl-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:1px solid var(--border); font-size:13px; color:var(--muted); }
+  .btn { display:inline-block; cursor:pointer; border:none; text-decoration:none; padding:7px 13px; border-radius:8px; font-weight:700; font-size:12.5px; background:var(--cyan); color:#0b1322; }
+  .btn.gold { background:var(--gold); color:#111622; }
+  .btn.sec { background:var(--card2); color:#e2e8f0; border:1px solid var(--border); }
+  .note { background:rgba(245,196,81,.08); border:1px solid rgba(245,196,81,.45); border-radius:12px; padding:12px 14px; margin-bottom:18px; font-size:13.5px; color:#f8e7b5; }
+  .audio-card { background:linear-gradient(135deg, rgba(244,63,94,.10) 0%, rgba(19,26,42,.98) 55%, rgba(245,196,81,.08) 100%); border:1px solid rgba(244,63,94,.40); border-radius:14px; padding:16px 18px; margin-bottom:16px; }
+  .audio-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  .audio-head h2 { margin:0; font-size:17px; color:#fff; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  audio { width:100%; margin:8px 0 8px; border-radius:8px; }
+  .desc { margin:2px 0 10px; font-size:13.5px; color:#cbd5e1; }
+  .audio-specs { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:#cbd5e1; }
+  .chip { background:rgba(15,23,42,.75); border:1px solid var(--border); border-radius:999px; padding:3px 10px; }
+  .seam-box { margin-top:12px; padding:10px 14px; border-radius:10px; background:rgba(11,15,25,.7); border:1px solid rgba(56,189,248,.35); }
+  .seam-box h3 { margin:0 0 4px; font-size:13.5px; color:#7dd3fc; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .seam-box p { margin:0 0 6px; font-size:12.5px; color:#cbd5e1; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:22px 0; }
+  .stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .stat h3 { margin:0 0 6px; font-size:13px; color:var(--gold); text-transform:uppercase; letter-spacing:.5px; }
+  .stat p { margin:0; font-size:13.5px; color:#cbd5e1; }
+  .sb-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:20px; }
+  .sb-card h2 { margin:0 0 10px; font-size:18px; }
+  .sb-card img { width:100%; border-radius:10px; border:1px solid var(--border); display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">← Back to Prismfall Master Review Hub</a>
+    <span class="pill">LIVE mkxp-z CAPTURE · ORIGINAL OST · 3-SHIELD AEGISLASH</span>
+  </div>
+  <h1>Act V Hidden Kestrel Gauntlet <span class="pill red">v9</span></h1>
+  <p class="sub">Full live <code>mkxp-z</code> capture of the reworked fight, with three original themes (no Madame X): <strong>Echoes</strong> for Fight #1, <strong>Last Stand</strong> for Fight #2 and <strong>Dawn</strong> for the aftermath. All three loop seamlessly in-game. Archive: <a href="kestrel-act5-v8.html" style="color:var(--cyan);">v8 page</a>.</p>
+
+  <div class="note"><strong>Honest note on the music:</strong> the agent that composed these tracks cannot hear audio. Loudness, peak level, spectrum balance and the loop seams were checked with measurements only, never by ear. Please judge the themes by listening — the 8s loop-wrap clips below let you check each loop point quickly.</div>
+
+  <div class="tabs">
+    <button id="tab-hl" class="tab active" onclick="loadVideo('hl')">⚡ Highlights (200s · 17.0 MB)</button>
+    <button id="tab-full" class="tab" onclick="loadVideo('full')">🎬 Full uncut run (504s · 68.5 MB)</button>
+  </div>
+
+  <div class="player-card">
+    <video id="vid" controls playsinline preload="metadata" poster="media/334_kestrel_act5_v9_proof.png">
+      <source id="vid-src" src="media/kestrel_act5_v9_highlights_web.mp4" type="video/mp4" />
+    </video>
+    <div id="chaps" class="chapters"></div>
+    <div class="dl-row">
+      <span id="vid-meta"></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="media/kestrel_act5_v9_highlights_web.mp4" download>⬇ Highlights MP4</a>
+        <a class="btn sec" href="media/kestrel_act5_v9_live_web.mp4" download>⬇ Full MP4</a>
+      </div>
+    </div>
+  </div>
+
+  
+    <div class="audio-card">
+      <div class="audio-head">
+        <h2>🎵 Battle - Kestrel Echoes <span class="pill gold">Fight #1 — the 2-3-2-3-2 present/past gauntlet</span></h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="testLoop('ech')">🔁 Jump to 6s before loop point</button>
+          <a class="btn gold" href="media/Battle_Kestrel_Echoes.ogg" download="Battle - Kestrel Echoes.ogg">⬇ In-game .ogg (1.98 MB)</a>
+        </div>
+      </div>
+      <audio id="a-ech" controls preload="metadata" data-ls="5.92592" data-le="100.74073">
+        <source src="media/Battle_Kestrel_Echoes.ogg" type="audio/ogg" />
+        <source src="media/Battle_Kestrel_Echoes.mp3" type="audio/mpeg" />
+      </audio>
+      <p class="desc">Driving minor-key battle theme built to carry all five present/past stages. It plays continuously across every timeline fracture, so the past sections feel like memories inside one fight rather than separate battles.</p>
+      <div class="audio-specs">
+        <span class="chip">44.1 kHz stereo Ogg Vorbis q6</span>
+        <span class="chip">-14.5 LUFS · peak -1.83 dBFS</span>
+        <span class="chip">LOOPSTART=261333 (5.926s)</span>
+        <span class="chip">LOOPLENGTH=4181333 (94.815s)</span>
+      </div>
+      <div class="seam-box">
+        <h3>Loop-wrap clip (8s) <span class="pill cyan">wrap at 0:04</span></h3>
+        <p>Decoded from the tagged .ogg: the last 4s before LOOPEND spliced straight into the first 4s after LOOPSTART — exactly what the engine plays when the track loops.</p>
+        <audio controls preload="metadata" style="margin:4px 0 0;"><source src="media/Battle_-_Kestrel_Echoes_wrap8s.mp3" type="audio/mpeg" /></audio>
+      </div>
+    </div>
+    <div class="audio-card">
+      <div class="audio-head">
+        <h2>🎵 Battle - Kestrel Last Stand <span class="pill gold">Fight #2 — 6v6 singles + Aegislash &quot;Morwen&quot;</span></h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="testLoop('ls')">🔁 Jump to 6s before loop point</button>
+          <a class="btn gold" href="media/Battle_Kestrel_Last_Stand.ogg" download="Battle - Kestrel Last Stand.ogg">⬇ In-game .ogg (1.95 MB)</a>
+        </div>
+      </div>
+      <audio id="a-ls" controls preload="metadata" data-ls="11.16279" data-le="100.46512">
+        <source src="media/Battle_Kestrel_Last_Stand.ogg" type="audio/ogg" />
+        <source src="media/Battle_Kestrel_Last_Stand.mp3" type="audio/mpeg" />
+      </audio>
+      <p class="desc">Heavier, faster climax theme that starts on the retriggered VS cut-in and runs through the Aegislash continuation (3 shields, live Mega on break #1).</p>
+      <div class="audio-specs">
+        <span class="chip">44.1 kHz stereo Ogg Vorbis q6</span>
+        <span class="chip">-15.0 LUFS · peak -1.74 dBFS</span>
+        <span class="chip">LOOPSTART=492279 (11.163s)</span>
+        <span class="chip">LOOPLENGTH=3938233 (89.302s)</span>
+      </div>
+      <div class="seam-box">
+        <h3>Loop-wrap clip (8s) <span class="pill cyan">wrap at 0:04</span></h3>
+        <p>Decoded from the tagged .ogg: the last 4s before LOOPEND spliced straight into the first 4s after LOOPSTART — exactly what the engine plays when the track loops.</p>
+        <audio controls preload="metadata" style="margin:4px 0 0;"><source src="media/Battle_-_Kestrel_Last_Stand_wrap8s.mp3" type="audio/mpeg" /></audio>
+      </div>
+    </div>
+    <div class="audio-card">
+      <div class="audio-head">
+        <h2>🎵 Mood - Kestrel Dawn <span class="pill gold">After Fight #2 — hopeful / somber aftermath</span></h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="testLoop('dawn')">🔁 Jump to 6s before loop point</button>
+          <a class="btn gold" href="media/Mood_Kestrel_Dawn.ogg" download="Mood - Kestrel Dawn.ogg">⬇ In-game .ogg (1.71 MB)</a>
+        </div>
+      </div>
+      <audio id="a-dawn" controls preload="metadata" data-ls="12.63159" data-le="88.42107">
+        <source src="media/Mood_Kestrel_Dawn.ogg" type="audio/ogg" />
+        <source src="media/Mood_Kestrel_Dawn.mp3" type="audio/mpeg" />
+      </audio>
+      <p class="desc">Quiet, warm piece for the post-battle dialogue. Starts after the closing animation once the curtain lifts; brighter top end so it reads as dawn rather than mourning.</p>
+      <div class="audio-specs">
+        <span class="chip">44.1 kHz stereo Ogg Vorbis q6</span>
+        <span class="chip">-16.3 LUFS · peak -1.77 dBFS</span>
+        <span class="chip">LOOPSTART=557053 (12.632s)</span>
+        <span class="chip">LOOPLENGTH=3342316 (75.789s)</span>
+      </div>
+      <div class="seam-box">
+        <h3>Loop-wrap clip (8s) <span class="pill cyan">wrap at 0:04</span></h3>
+        <p>Decoded from the tagged .ogg: the last 4s before LOOPEND spliced straight into the first 4s after LOOPSTART — exactly what the engine plays when the track loops.</p>
+        <audio controls preload="metadata" style="margin:4px 0 0;"><source src="media/Mood_-_Kestrel_Dawn_wrap8s.mp3" type="audio/mpeg" /></audio>
+      </div>
+    </div>
+
+  <div class="grid">
+    <div class="stat"><h3>No empty textbox after Fight #1</h3><p>The 2-3-2-3-2 gauntlet now ends cleanly: the battle closes and Kestrel speaks immediately, with no blank message window left over from the last KO.</p></div>
+    <div class="stat"><h3>Adv Anim #1 &amp; #2 rebuilt</h3><p>Both advanced animations were rebuilt as two-beat sequences on four new CG plates — crossfade in from the live map, push-in/pan, impact hitstop and a flash cut into the second beat — instead of a static slideshow. The pic-text shatter CG was also redrawn.</p></div>
+    <div class="stat"><h3>Aegislash "Morwen": 3 shields</h3><p>After Gallade falls, Morwen returns to Kestrel's side and the battle continues with no heal. Break #1 → live Mega Evolution with one combined +1 surge (single animation). Break #2 → one short +1 Atk / +1 Spe surge. Bar 3 is the finish — no long buff chains.</p></div>
+    <div class="stat"><h3>Sunken Reflection Vault (Map 485)</h3><p>New 37×52 flooded vault replacing the old crypt, with a darker tone. The dialogue was rewritten around Kestrel only — Juno has no lines, because she isn't in the scene.</p></div>
+  </div>
+
+  <div class="sb-card">
+    <h2>16-panel proof storyboard (v9, live mkxp-z)</h2>
+    <a href="media/334_kestrel_act5_v9_proof.png" target="_blank"><img src="media/334_kestrel_act5_v9_proof.png" alt="16-panel v9 proof storyboard" /></a>
+  </div>
+</div>
+
+<script>
+const MODES = {
+ "hl": {
+  "src": "media/kestrel_act5_v9_highlights_web.mp4",
+  "meta": "1024×768 · 20 fps H.264 + AAC · 200s · 17.0 MB · highlights",
+  "chapters": [
+   [
+    "6-Ball Preview + Echoes theme",
+    0.0
+   ],
+   [
+    "1A KO → straight to the past",
+    24.8
+   ],
+   [
+    "Back to present → 1C ball throw",
+    30.1
+   ],
+   [
+    "Fight #1 ends → vault dialogue → Adv Anims",
+    41.1
+   ],
+   [
+    "New VS cut-in → Last Stand theme",
+    57.8
+   ],
+   [
+    "Ace Mega Gallade shield break",
+    76.0
+   ],
+   [
+    "Morwen returns to Kestrel",
+    91.7
+   ],
+   [
+    "Break #1 → live Mega Evolution",
+    144.9
+   ],
+   [
+    "Break #2 → +1 Atk / +1 Spe",
+    162.6
+   ],
+   [
+    "Closing animation",
+    179.3
+   ],
+   [
+    "Post-battle → Dawn theme",
+    180.3
+   ]
+  ]
+ },
+ "full": {
+  "src": "media/kestrel_act5_v9_live_web.mp4",
+  "meta": "1024×768 · 20 fps H.264 + AAC · 504s · 68.5 MB · full uncut run",
+  "chapters": [
+   [
+    "Map 485: Sunken Reflection Vault",
+    0.0
+   ],
+   [
+    "Stage 1A (present) — 6-ball preview",
+    8.0
+   ],
+   [
+    "Past 1B (#1, #3, #5)",
+    73.8
+   ],
+   [
+    "Stage 1C — ball throw",
+    92.3
+   ],
+   [
+    "Past 1D (#2, #4, #6)",
+    162.0
+   ],
+   [
+    "Stage 1E — ball throw",
+    180.1
+   ],
+   [
+    "Fight #1 ends → vault dialogue",
+    238.2
+   ],
+   [
+    "Adv Anim #1",
+    245.2
+   ],
+   [
+    "Pic text CG",
+    247.4
+   ],
+   [
+    "Adv Anim #2",
+    251.6
+   ],
+   [
+    "Fight #2: VS cut-in + Last Stand",
+    253.6
+   ],
+   [
+    "Ace Mega Gallade",
+    361.6
+   ],
+   [
+    "Morwen returns",
+    396.2
+   ],
+   [
+    "Aegislash bar 1",
+    405.2
+   ],
+   [
+    "Break #1 → Mega",
+    449.5
+   ],
+   [
+    "Break #2 → surge",
+    467.1
+   ],
+   [
+    "Closing anim",
+    483.9
+   ],
+   [
+    "Post-battle + Dawn",
+    484.9
+   ]
+  ]
+ }
+};
+document.querySelectorAll("audio[data-ls]").forEach(a => {
+  const ls = parseFloat(a.dataset.ls), le = parseFloat(a.dataset.le);
+  a.addEventListener("timeupdate", () => { if (a.currentTime >= le - 0.04) a.currentTime = ls; });
+  a.addEventListener("ended", () => { a.currentTime = ls; a.play(); });
+});
+function testLoop(key) {
+  const a = document.getElementById("a-" + key);
+  a.currentTime = Math.max(0, parseFloat(a.dataset.le) - 6.0);
+  a.play();
+}
+function loadVideo(mode) {
+  const m = MODES[mode];
+  document.getElementById("tab-hl").classList.toggle("active", mode === "hl");
+  document.getElementById("tab-full").classList.toggle("active", mode === "full");
+  const vid = document.getElementById("vid");
+  document.getElementById("vid-src").src = m.src;
+  document.getElementById("vid-meta").textContent = m.meta;
+  vid.load();
+  const box = document.getElementById("chaps");
+  box.innerHTML = "";
+  m.chapters.forEach(([label, t]) => {
+    const b = document.createElement("button");
+    b.className = "chap"; b.textContent = label;
+    b.onclick = () => { vid.currentTime = t; vid.play(); };
+    box.appendChild(b);
+  });
+}
+loadVideo("hl");
+</script>
+</body>
+</html>
