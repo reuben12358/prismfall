@@ -35,6 +35,10 @@ Plugin folder: `plugins/Prismfall Bosses/` (Essentials v21.1, Ruby 3.1-safe). `m
   whichever lands first spends it. After that the OHKO moves fail ("{1}'s shield repelled it! A one-hit KO only gets
   through once."), Destiny Bond does nothing ("could not take it down again") and the boss's perish count is cleared.
   `009_Bosses_KOLimit.rb`, `tools/harness/run_boss_ko.rb`. Reuben: "one rule we dont have / we should add that".
+- **Warden sigils and event-boss moments (2026-12-11).** On Hard every Warden's ace (Brann's excepted, locked) is a
+  2-bar boss whose break adds that Warden's own sigil (rain, a web, Toxic Spikes, a tailwind...): `104_Boss_HardWardens.rb`.
+  The eight optional event bosses' breaks do something of their own too (`Prismfall Trials/017_Trials_BossMoments.rb`).
+  Every boss fight and what it does: `design/BOSS_AUDIT.md`.
 - **AI.** Wild bosses get trainer skill 100 (best-skill v21 AI, `:ai_skill` to change). Trainer bosses use their trainer's
   skill (Core's difficulty floor applies). `:ai_script` forces moves per bar, turn by turn.
 - **Capture.** By default bosses can't be caught: Poké Balls are disabled (no ball is used up), and a thrown ball is deflected as a fallback.

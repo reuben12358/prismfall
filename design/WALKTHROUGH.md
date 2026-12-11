@@ -1913,13 +1913,13 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Whimsicott | 49 | Focus Sash | Prankster | Misty Terrain, Encore, Tailwind, Moonblast |
 | Floette | 49 | Eviolite | Flower Veil | Moonblast, Energy Ball, Wish, Protect |
 | Lilligant | 50 | Synthetic Seed | Own Tempo | Petal Dance, Quiver Dance, Sleep Powder, Giga Drain |
-| Shiinotic | 50 | Coba Berry | Effect Spore | Spore, Strength Sap, Moonblast, Giga Drain |
+| Shiinotic | 50 | Glowcap | Effect Spore | Spore, Strength Sap, Moonblast, Giga Drain |
 | Roserade | 51 | Occa Berry | Technician | Leaf Storm, Sludge Bomb, Dazzling Gleam, Synthesis |
 | Steenee "Sweetpea" | 52 | Eviolite | Oblivious | Seed Bomb, Play Rough, Low Sweep, Rapid Spin |
 
 *Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Whimsicott 50 @Focus Sash, Floette 50 @Eviolite, Lilligant 51 @Synthetic Seed, Shiinotic 51 @Coba Berry, Roserade 52 @Occa Berry, Steenee 53 @Eviolite
+- **Hard:** Whimsicott 50 @Focus Sash, Floette 50 @Eviolite, Lilligant 51 @Synthetic Seed, Shiinotic 51 @Glowcap, Roserade 52 @Occa Berry, Steenee 53 @Eviolite
 - **Casual:** Whimsicott 47, Roserade 48, Steenee 49 @Sitrus Berry
 
 *Field note:* `:CORROSIVE_MIRE` adds Poison typing to Grass moves and lets Poison hit Steel super effectively, though Juno's Whimsicott may cleanse the mire with `Misty Terrain`. Fire and Flying answer her cleanly.
@@ -2261,8 +2261,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Sable & Hammer Captain Brisk** (Tag Battle with Kestrel, `:COLOSSEUM`)
 
-- **Sable:** Skuntank 56 @Shuca Berry, Toxicroak 57 @Focus Sash, Drapion 58 @Shuca Berry (chase battle uses Drapion 58 @Scope Lens)
-- **Brisk:** Ariados 54 @Focus Sash, Venomoth 55 @Coba Berry, Scolipede 56 @Shuca Berry
+- **Sable:** Skuntank 56 @Stench Gland, Toxicroak 57 @Focus Sash, Drapion 58 @Shuca Berry (chase battle uses Drapion 58 @Scope Lens)
+- **Brisk:** Ariados 54 @Spinner's Spool, Venomoth 55 @Coba Berry, Scolipede 56 @Shuca Berry
 
 **The Mourner (Rowan Ashby)** (`HOLLOW_MOURNER`, Ironreach Reliquary 264, `:COLOSSEUM` → `:BLEED`)
 
@@ -2504,13 +2504,13 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Whimsicott | 58 | Telluric Seed | Prankster | Grassy Terrain, Encore, Tailwind, Moonblast |
 | Florges (White Flower) "Everbloom" | 58 | Occa Berry | Flower Veil | Moonblast, Energy Ball, Calm Mind, Synthesis |
 | Lilligant | 59 | Occa Berry | Chlorophyll | Quiver Dance, Petal Dance, Pollen Puff, Sleep Powder |
-| Shiinotic | 60 | Coba Berry | Effect Spore | Spore, Strength Sap, Moonblast, Giga Drain |
+| Shiinotic | 60 | Glowcap | Effect Spore | Spore, Strength Sap, Moonblast, Giga Drain |
 | Roserade | 60 | Focus Sash | Technician | Leaf Storm, Sludge Bomb, Weather Ball, Shadow Ball |
 | Tsareena "Sweetpea" | 62 | Coba Berry | Queenly Majesty | Power Whip, High Jump Kick, Triple Axel, Knock Off |
 
 *Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Whimsicott 59 @Focus Sash, Florges (White Flower) 60 @Telluric Seed, Lilligant 60 @Occa Berry, Shiinotic 61 @Kebia Berry, Roserade 61 @Focus Sash, Tsareena 63 @Choice Band
+- **Hard:** Whimsicott 59 @Focus Sash, Florges (White Flower) 60 @Telluric Seed, Lilligant 60 @Occa Berry, Shiinotic 61 @Glowcap, Roserade 61 @Focus Sash, Tsareena 63 @Choice Band
 - **Casual:** Whimsicott 55, Lilligant 56, Roserade 56, Tsareena 57 @Sitrus Berry
 
 *Field note:* `:FLOWER_GARDEN` starts at **Stage 1 + the number of hedges left standing in your gym puzzle** (max 5: Grass ×1.1 → ×2.0, Bug & Fire scale up too!). Whimsicott's Telluric Seed and Grassy Terrain push growth higher.

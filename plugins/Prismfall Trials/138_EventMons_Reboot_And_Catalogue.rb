@@ -39,7 +39,8 @@ em.register(:AS_BOSS_HAXORUS, {
     :stat_mults => { :HP => 1.25, :ATTACK => 1.15 },
     :intro => "Legate Kosk's battle-scarred Haxorus steps onto the ash circle, axes ringing!",
     :breaks => {
-      1 => { :message => "Haxorus slams its tail into the basalt — the legionnaires roar!", :stats => { :ATTACK => 1, :SPEED => 1 } }
+      1 => { :message => "Haxorus slams its tail into the basalt — the legionnaires roar!", :stats => { :ATTACK => 1, :SPEED => 1 },
+             :proc => Prismfall::Trials::BossMoments::WHETSTONE }
     }
   },
   :map => 460, :where => "Wyrmrest Proving Ground", :quest => :AS_DRAGONSWORN,

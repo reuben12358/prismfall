@@ -823,4 +823,12 @@ Added 2026-12-11 (later), Reuben on crests: "u can start work on it right now".
 
 - [x] **Imprint Relics** (design/IMPRINT_RELICS.md): eighteen species relics (Noctowl, Sawsbuck, Ariados, Kricketune, Ledian, Lumineon, Whiscash, Relicanth, Seaking, Shiinotic, Palossand, Druddigon, Magcargo, Hypno, Galvantula, Dewgong, Skuntank, Hariyama), none for a species with a Mega; several read the field, the clock or the weather. `Prismfall Core/040_ImprintRelics.rb`, `pbs/items_relics.txt`, placed by `mapgen/layouts/story_relics.py` on 18 maps (rebuilt), walkthrough item lists updated. `run_relics.rb` 60 of 60.
 - [ ] **(Gemini)** relic icons and optional pickup lines (`gemini_recommends/2026-12-11_claude-imprint-relics/NOTES.md`).
-- [ ] Trainers and bosses holding relics: in the boss pass.
+- [x] Trainers holding relics: Juno (Shiinotic @ Glowcap), Sable (Skuntank @ Stench Gland), Brisk and Thistle (Ariados @ Spinner's Spool, Toxic Thread), Standard and Hard.
+
+Added 2026-12-11 (later), Reuben: "work on other balance items, start looking for parts of the story where the story itself is weak / look for necessary boss fights and optional boss fights and find ways to creatively buff them".
+
+- [x] **Boss audit** (design/BOSS_AUDIT.md): every boss fight listed with what it does. Hard: every Warden's ace (Brann locked, unchanged) is a 2-bar boss with a sigil of its own (`104_Boss_HardWardens.rb`, `run_warden_sigils.rb` 7/7). The eight optional event bosses' breaks now do something that belongs to them (`017_Trials_BossMoments.rb`, `run_boss_moments.rb` 10/10). run_checks: 41 checks, 0 failed.
+- [ ] Reuben to pick: Dorian's Matinee (1 bar, no break), Kyogre (weather) breaks, Hollow admin flickers, Standard Warden last-Pokémon moments (BOSS_AUDIT.md, "Still worth a look").
+- [x] **Story weak spots** (design/STORY_WEAK_SPOTS.md): eight spots with fixes (Teo absent at Wenlow's death; Juno and Kestrel absent Ch16-19; Idris and Imre faceless; Ilsa-Sigrun and Odessa-Nyx with no middle; Kaito's gaps; Brisk; Hesper; minor).
+- [ ] Reuben to pick which story fixes to do; Gemini writes the scenes (`gemini_recommends/2026-12-11_claude-story-weak-spots/NOTES.md`); Claude stages them.
+
