@@ -834,3 +834,10 @@ Added 2026-12-11 (later), Reuben: "work on other balance items, start looking fo
 - [ ] (Gemini) polish the new scenes; (Claude) stage them on the maps.
 - [x] **Dialogue pass** (design/DIALOGUE_PASS.md): `layouts/story_zz_dialogue_pass.py` removes stage directions from spoken lines and names, splits walls of text, strips map numbers and field ids from signs; ~360 lines on 132 maps, rebuilt.
 - [ ] (Gemini) floor codes in speech, menu-like signpost NPCs, repeated puzzle examine text (DIALOGUE_PASS.md, Left for Gemini).
+
+Added 2026-12-11 evening, Reuben: "no fights before ending of act 1 needs shields unless its a singular boss pokemon, we need to ease people into the game".
+
+- [x] Act I trainer fights never get multi-bar bosses on any difficulty (`Prismfall::Bosses.act_one?`, 006_Bosses_Start.rb): Hard sigils from Gym 5 on; Dorian's Matinee back to one bar; wild lone bosses keep theirs. `run_warden_sigils.rb` 16/16.
+- [x] **Familiar Faces** (Reuben: cameo later characters early as a hidden quest): ten later Wardens out in Act I unnamed; meeting one starts a hidden quest; they recognise you at their gym; all ten met and beaten pays out. design/FAMILIAR_FACES.md, `018_Trials_FamiliarFaces.rb`, `story_familiar_faces.py` (10 maps rebuilt), `run_familiar_faces.rb` 10/10.
+- [ ] (Gemini) polish the cameo lines; next set of faces: the kingdom rulers.
+

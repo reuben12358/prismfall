@@ -159,6 +159,25 @@ module Prismfall
       return list.last
     end
 
+    # Act I (Prologue - Ch5, Gyms 1-4) eases players in: no trainer fight there has shields. A rule whose boss would
+    # have more than one bar is skipped; a one-bar rule (Dorian's Matinee, which holds Meloetta back) still applies.
+    # Lone wild bosses (the Glass Matriarch, the event bosses) keep their bars. Reuben, 2026-12-11: "no fights before
+    # ending of act 1 needs shields unless its a singular boss pokemon, we need to ease people into the game".
+    ACT_ONE_LAST_CHAPTER = 5
+    ACT_ONE_GYMS = 4
+
+    def self.act_one?
+      ch = (defined?(Prismfall::MainQuest) ? Prismfall::MainQuest.chapter : 0) rescue 0
+      return ch <= ACT_ONE_LAST_CHAPTER if ch > 0
+      badges = ($player && $player.respond_to?(:badge_count)) ? $player.badge_count.to_i : 0
+      return badges < ACT_ONE_GYMS
+    end
+
+    def self.shielded_rule?(rule)
+      data = get(rule[:boss])
+      return data && bars_for(data) > 1
+    end
+
     def self.apply_trainer_rules(trainer)
       return if !trainer || !trainer.respond_to?(:party)
       pt = @pending_trainer
@@ -166,8 +185,10 @@ module Prismfall
         @pending_trainer = nil
         make_boss(pick_party_member(trainer.party, pt[:slot], pt[:species]), pt[:boss])
       end
+      act_one = act_one?
       @trainer_rules.each_value do |rule|
         next if !rule_matches?(rule, trainer)
+        next if act_one && shielded_rule?(rule)
         pkmn = pick_party_member(trainer.party, rule[:slot] || :ace, rule[:species])
         make_boss(pkmn, rule[:boss]) if pkmn && !pkmn.prismfall_boss_id
       end

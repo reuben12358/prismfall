@@ -1537,3 +1537,16 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_SQ_INES_TRUNK)'}
+- type: npc
+  name: Familiar Face celestine
+  at: [44, 39]
+  sprite: CELESTINE
+  dir: down
+  commands:
+  - if: Prismfall::FamiliarFaces.met?(:celestine)
+    then: ['Storyteller: Come back when you''re further along. I''ll know the next part by then.']
+    else:
+    - 'Storyteller: Once upon a time, a ferry came in out of the fog with one more passenger than it left with.'
+    - 'Storyteller: No, that''s not how it ends. I don''t tell endings to people who are still in the middle of them.'
+    - {script: 'Prismfall::FamiliarFaces.meet(:celestine)'}
+  story: familiar_faces_celestine

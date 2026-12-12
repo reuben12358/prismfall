@@ -896,3 +896,16 @@ events:
     through: true
   at: [17, 24]
   story: ch4
+- type: npc
+  name: Familiar Face sahar
+  at: [15, 14]
+  sprite: SAHAR
+  dir: up
+  commands:
+  - if: Prismfall::FamiliarFaces.met?(:sahar)
+    then: ['Scholar: Don''t tell anyone you saw me copying them.']
+    else:
+    - 'Scholar: These marks on the mill-stone aren''t mason''s marks. They''re older than the mill. Older than the quay.'
+    - 'Scholar: Someone sealed a lot of old words away once. A few of them washed up here.'
+    - {script: 'Prismfall::FamiliarFaces.meet(:sahar)'}
+  story: familiar_faces_sahar

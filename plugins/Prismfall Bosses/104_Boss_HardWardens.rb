@@ -138,7 +138,7 @@ module Prismfall
         "Sahar"     => "The sand buried worse than you. Let it try again.",
         "Corvin"    => "Bedside manner's over. Let's see what you're made of.",
         "Juno"      => "Everything that grows comes back. Watch.",
-        "Anja"      => "Rimeholt doesn't thaw for anyone. Not today.",
+        "Anja"      => nil,   # she already has a last-Pokemon line (014_FieldEffects_WardenLines.rb): the hail only
         "Odessa"    => "Last letter in the bag. It's addressed to you.",
         "Ilsa"      => "I've heard what you're going to do. Now hear me.",
         "Bastian"   => "Deep seams hold longest. Dig in, old friend.",
@@ -176,13 +176,13 @@ module Prismfall
         return if !defined?(FieldEffects::StoryHooks)
         fired = (battle.instance_variable_get(:@prism_last_stands) || battle.instance_variable_set(:@prism_last_stands, {}))
         WARDENS.each do |type, name, _line, extra|
-          next if !LAST_STANDS[name] || fired[name]
+          next if !LAST_STANDS.key?(name) || fired[name]
           t = FieldEffects::StoryHooks.opposing_trainer(battle, [type, name], gym_versions(name))
           next if !t || t.party.count { |p| p && p.able? } != 1
           b = battle.battlers.find { |x| x && !x.fainted? && x.opposes? && t.party.include?(x.pokemon) }
           next if !b
           fired[name] = true
-          FieldEffects::StoryHooks.speak(battle, t, LAST_STANDS[name])
+          FieldEffects::StoryHooks.speak(battle, t, LAST_STANDS[name]) if LAST_STANDS[name]
           apply_field_effect(battle, b, extra)
         end
       end

@@ -108,3 +108,16 @@ events:
   name: Item
   at: [4, 44]
   item: XSPEED
+- type: npc
+  name: Familiar Face magnus
+  at: [22, 24]
+  sprite: MAGNUS
+  dir: down
+  commands:
+  - if: Prismfall::FamiliarFaces.met?(:magnus)
+    then: ['Industrialist: Count the rivets. I do.']
+    else:
+    - 'Industrialist: Lumen buys my lampposts by the thousand and calls them art.'
+    - 'Industrialist: Art doesn''t hold up in a gale. Steel does.'
+    - {script: 'Prismfall::FamiliarFaces.meet(:magnus)'}
+  story: familiar_faces_magnus

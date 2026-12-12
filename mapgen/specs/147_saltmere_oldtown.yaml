@@ -91,8 +91,7 @@ events:
   name: Rival Theatre Barker
   pages:
   - commands:
-    - 'Rival Theatre Barker: TONIGHT at the Little Lantern: "THE PAGEANT OF THE PAGEANT", a play about a man who stages a pageant! Starring nobody you''d
-      know!'
+    - 'Rival Theatre Barker: TONIGHT at the Little Lantern: "THE PAGEANT OF THE PAGEANT", a play about a man who stages a pageant! Starring nobody you''d know!'
     - selfswitch: [A, true]
     trigger: action
     move: fixed
@@ -334,3 +333,16 @@ events:
   move: fixed
   text: Mind your purse. Not because of thieves. Because of the caramel.
   at: [43, 16]
+- type: npc
+  name: Familiar Face ysolde
+  at: [42, 36]
+  sprite: YSOLDE
+  dir: up
+  commands:
+  - if: Prismfall::FamiliarFaces.met?(:ysolde)
+    then: ['Veiled Woman: Mind the wax. It remembers footsteps.']
+    else:
+    - 'Veiled Woman: Every old town keeps one candle lit for someone nobody else remembers.'
+    - 'Veiled Woman: I came to light theirs. They''d do the same for mine.'
+    - {script: 'Prismfall::FamiliarFaces.meet(:ysolde)'}
+  story: familiar_faces_ysolde

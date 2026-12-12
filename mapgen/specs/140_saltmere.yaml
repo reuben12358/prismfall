@@ -787,3 +787,16 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:PG_OPERA_STAGE)'}
+- type: npc
+  name: Familiar Face sigrun
+  at: [44, 43]
+  sprite: SIGRUN
+  dir: left
+  commands:
+  - if: Prismfall::FamiliarFaces.met?(:sigrun)
+    then: ['Rider: Don''t feed the gulls. She''ll take it personally.']
+    else:
+    - 'Rider: Saltmere''s fish is the only thing worth flying this far south for.'
+    - 'Rider: My dragon disagrees. She thinks it''s the gulls.'
+    - {script: 'Prismfall::FamiliarFaces.meet(:sigrun)'}
+  story: familiar_faces_sigrun

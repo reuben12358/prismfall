@@ -49,12 +49,13 @@ def mewtwo
   p
 end
 
-def gym(type, name, move = :PSYSTRIKE, difficulty: :HARD, version: 0, &snap)
+def gym(type, name, move = :PSYSTRIKE, difficulty: :HARD, version: 0, badges: 18, &snap)
   Harness.new_game_state
   $prismfall = Prismfall::SaveState.new if defined?(Prismfall::SaveState)
   Prismfall.set_difficulty(difficulty)
   Prismfall.state.level_cap_override = 100 if Prismfall.state.respond_to?(:level_cap_override=)
   $player.party = [mewtwo]
+  $player.badges = Array.new(18) { |i| i < badges }
   rows = []
   turns = 0
   setup = lambda do |battle|
@@ -93,8 +94,8 @@ def gym(type, name, move = :PSYSTRIKE, difficulty: :HARD, version: 0, &snap)
   [broke ? rows[broke] : nil, log, rows]
 end
 
-r, log, rows = gym(:LEADER_MARISOL, "Marisol", :THUNDERBOLT) { |bt, _f, _m| bt.pbWeather }
-check("Marisol's ace: the tide turns - rain", r && [:Rain, :HeavyRain].include?(r[1]) && log.text.include?("tide turns"), rows.last(3).inspect)
+r, log, rows = gym(:LEADER_CORVIN, "Corvin") { |_bt, _f, me| me.pbOwnSide.effects[PBEffects::ToxicSpikes] }
+check("Corvin's ace: the mire churns - two layers of Toxic Spikes", r && r[1] == 2 && log.text.include?("churns the mire"), rows.last(3).inspect)
 r, log, rows = gym(:LEADER_BASTIAN, "Bastian") { |_bt, _f, me| me.pbOwnSide.effects[PBEffects::StealthRock] }
 check("Bastian's ace: crystal shards - Stealth Rock on the player's side", r && r[1] == true && log.text.include?("crystal from the cavern roof"), rows.last(3).inspect)
 r, log, rows = gym(:LEADER_SAHAR, "Sahar") { |bt, _f, _m| bt.pbWeather }
@@ -105,20 +106,23 @@ r, log, rows = gym(:LEADER_MARISOL, "Marisol", difficulty: :STANDARD) { |bt, _f,
 check("Marisol on Standard: her last Pokemon gets her line, and the rain",
       log.text.include?("Union rule") && rows.last && [:Rain, :HeavyRain].include?(rows.last[1]), rows.last(2).inspect)
 check("...and no second bar on Standard", rows.none? { |x| x[0] }, rows.last(2).inspect)
-r, log, rows = gym(:LEADER_MARISOL, "Marisol") { |bt, _f, _m| bt.pbWeather }
-check("Marisol on Hard: the sigil at the break, no last-stand line", !log.text.include?("Union rule") && log.text.include?("tide turns"), "")
+r, log, rows = gym(:LEADER_SAHAR, "Sahar", difficulty: :STANDARD) { |bt, _f, _m| bt.pbWeather }
+check("Sahar on Hard gets the sigil, on Standard the last stand (no second bar)", rows.none? { |x| x[0] } && log.text.include?("buried worse than you"), "")
+
+section("3b. Act I: no shields in trainer fights (Prologue-Ch5, Gyms 1-4)")
+r, log, rows = gym(:LEADER_MARISOL, "Marisol", :THUNDERBOLT, badges: 3) { |bt, _f, _m| bt.pbWeather }
+check("Marisol (Gym 4) on Hard with three badges: her ace has no shield", rows.none? { |x| x[0] } && !log.text.include?("tide turns"), rows.last(2).inspect)
+r, log, rows = gym(:LEADER_KAITO, "Kaito", badges: 0) { |_bt, _f, _m| nil }
+check("Kaito (Gym 1) on Hard: no shield", rows.none? { |x| x[0] }, rows.last(2).inspect)
 r, log, rows = gym(:LEADER_BRANN, "Brann", difficulty: :STANDARD) { |bt, _f, _m| bt.pbWeather }
 check("Brann (locked): no last stand on Standard", log.errors.empty? && !log.text.include?(Prismfall::Bosses::Sigils::LAST_STANDS.values.first), "")
 
-section("4. Dorian's Matinee: the second act")
-r, log, rows = gym(:LEADER_DORIAN, "Dorian", difficulty: :STANDARD) { |_bt, foe, _m| [foe.form, foe.moves.map(&:id), foe.stages[:SPEED]] }
-br = rows.find { |x| x[0] == 1 }
-check("Standard: Meloetta has two bars and dances Act Two as Pirouette Forme",
-      br && rows.last[1][0] == 1 && br[1][1].include?(:LOWSWEEP) && log.text.include?("Act Two"), rows.last(3).inspect)
-check("...with no Speed boost on Standard", br && br[1][2] == 0, br.inspect)
-r, log, rows = gym(:LEADER_DORIAN, "Dorian") { |_bt, foe, _m| [foe.form, foe.moves.map(&:id), foe.stages[:SPEED]] }
-br = rows.find { |x| x[0] == 1 }
-check("Hard: Act Two plus Dorian's sigil (+1 Speed)", br && rows.last[1][0] == 1 && br[1][2] == 1 && log.text.include?("spotlight swings"), rows.last(3).inspect)
+section("4. Dorian's Matinee (Gym 2, Act I): one bar on every difficulty")
+[:STANDARD, :HARD].each do |d|
+  r, log, rows = gym(:LEADER_DORIAN, "Dorian", difficulty: d, badges: 1) { |_bt, foe, _m| foe.form }
+  st = rows.map { |x| x[0] }.compact
+  check("#{d}: the Matinee still holds Meloetta back, with no second bar", st.all? { |b| b == 1 } && !log.text.include?("Act Two"), rows.last(2).inspect)
+end
 
 section("5. The Hollow's flickers")
 r, log, rows = gym(:HOLLOW_THISTLE, "Thistle", difficulty: :STANDARD) { |bt, _f, _m| bt.respond_to?(:field_id) ? bt.field_id : nil }

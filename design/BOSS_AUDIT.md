@@ -1,5 +1,12 @@
 # Boss audit (2026-12-11)
 
+> **Act I rule (Reuben, 2026-12-11 evening):** "no fights before ending of act 1 needs shields unless its a singular
+> boss pokemon, we need to ease people into the game". Before the end of Act I (Prologue-Ch5, Gyms 1-4) no trainer
+> fight gets a multi-bar boss, on any difficulty: `Prismfall::Bosses.act_one?` (the main-quest chapter, or fewer than
+> four badges) skips such rules (`006_Bosses_Start.rb`). Lone wild bosses (the Glass Matriarch, the Crown, the
+> Silkthief, Cinderpaw, the Postmaster) keep their bars. So the Hard sigils below apply from Gym 5 on, and Dorian's
+> Matinee is back to one bar on every difficulty. The Standard last stands are not shields and stay.
+
 Reuben: "look for necessary boss fights and optional boss fights and find ways to creatively buff them". Every boss
 fight in the game, what it already does, and what changed. Brann's Gym fight is locked; Kestrel's fights were judged
 balanced (Gemini's v9 three-shield Aegislash is his); bosses are never nerfed except on Casual.
@@ -71,7 +78,7 @@ and Zygarde (Order: Complete at the last bar), Arceus (Prism Arena, AI script, r
 
 | Fight | Now | Where |
 |---|---|---|
-| **Dorian's Matinee** (Gym 2 Meloetta) | Standard and Hard: two bars. At the break the curtain falls on the Aria ("Intermission's over, darling! Act Two!") and Meloetta dances the rest as **Pirouette Forme** (Low Sweep, Quick Attack, Headbutt, Aerial Ace); a Relic Song can't turn it back. Hard adds his sigil, +1 Speed. Casual: the one-bar Matinee. Stats still scaled for Badge 2 | `111_Boss_DorianMatinee.rb` |
+| ~~**Dorian's Matinee**~~ (Gym 2 Meloetta) | *Taken out again the same evening (Act I rule): one bar on every difficulty, as before.* Was: Standard and Hard: two bars. At the break the curtain falls on the Aria ("Intermission's over, darling! Act Two!") and Meloetta dances the rest as **Pirouette Forme** (Low Sweep, Quick Attack, Headbutt, Aerial Ace); a Relic Song can't turn it back. Hard adds his sigil, +1 Speed. Casual: the one-bar Matinee. Stats still scaled for Badge 2 | `111_Boss_DorianMatinee.rb` |
 | **Every Warden on Standard** (Brann locked, Dorian has his Act Two) | a **last stand**: when the gym team is down to its last Pokémon the Warden says one line and their sigil's field effect lands once (Marisol's rain, Bastian's Stealth Rock, Odessa's tailwind...), with no second bar. Hard keeps the sigil at the break instead | `104_Boss_HardWardens.rb` (`LAST_STANDS`) |
 | **The Hollow's admins** | **Thistle** at the Briarwick pylon cuts the feed line when her third Pokémon comes out, and **Sable** at the Conclave grinds a sliver of Plate: the Bleed comes through for a round (Kestrel's K6 flicker) | `013_FieldEffects_StoryHooks.rb` (`FLICKERS`) |
 | Kyogre (weather) | unchanged on purpose: it is the Ch11 game-over fight (one round, then `GO_WEATHER`), not a boss to beat | — |

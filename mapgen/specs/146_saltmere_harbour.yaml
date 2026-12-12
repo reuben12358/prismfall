@@ -154,10 +154,9 @@ events:
       else:
       - At the end of the breakwater, a man in a velvet coat lowers a silver-topped cane he very clearly does not need.
       - '\pf[DORIAN,happy]Dorian: *Enter, stage left, a stranger!* No -- a challenger. That''s a Badge Case. On booing day! The gods of theater are kind.'
-      - '\pf[DORIAN,smug]Dorian: Dorian Pell. Warden of Saltmere, Pageant-Master to the Accord, and for thirty-one consecutive years, Saltmere''s Most Eligible
-        Something.'
-      - '\pf[DORIAN,neutral]Dorian: You saw the barge? The Queen sends it every week. Our charter says we answer to no crown. Every week we remind her,
-        in the only language a crown understands.'
+      - '\pf[DORIAN,smug]Dorian: Dorian Pell. Warden of Saltmere, Pageant-Master to the Accord, and for thirty-one consecutive years, Saltmere''s Most Eligible Something.'
+      - '\pf[DORIAN,neutral]Dorian: You saw the barge? The Queen sends it every week. Our charter says we answer to no crown. Every week we remind her, in the only
+        language a crown understands.'
       - choices: ['Booing?', 'Isn''t that rude?', '...']
         cancel: 2
         branches:
@@ -171,8 +170,8 @@ events:
   - cond: {switch: CH3_PAGEANT_DONE}
     graphic: {sprite: trainer_GENTLEMAN, dir: down}
     trigger: action
-    commands: ['\pf[DORIAN,sad]Dorian: I''ve stood on this breakwater for thirty years telling a queen she can''t have us. Last night someone walked onto
-        my stage and took us anyway.']
+    commands: ['\pf[DORIAN,sad]Dorian: I''ve stood on this breakwater for thirty years telling a queen she can''t have us. Last night someone walked onto my stage
+        and took us anyway.']
   at: [26, 61]
 - type: event
   name: Salt-caramel (Juno)
@@ -195,8 +194,8 @@ events:
         - ['\pf[JUNO,deadpan]Juno: It''s not about larches. ...It''s a bit about larches.']
         - []
       - '\pf[JUNO,neutral]Juno: Everyone asks about the flowers. "Which play, dear?" "Are you a bride, dear?" I''m fifteen.'
-      - '\pf[JUNO,neutral]Juno: They''re from Aunt Elin. She''s the Bride Tree, in Uncle Rowan''s garden. When I was three she went to glass, except she
-        didn''t, she went to blossom, and she never stopped.'
+      - '\pf[JUNO,neutral]Juno: They''re from Aunt Elin. She''s the Bride Tree, in Uncle Rowan''s garden. When I was three she went to glass, except she didn''t,
+        she went to blossom, and she never stopped.'
       - '\pf[JUNO,happy]Juno: I''d worn some to her wedding party. She''d only been married a year. So I just... kept wearing them. They don''t wilt.'
       - '\pf[JUNO,neutral]Juno: Uncle Rowan says that''s the problem. I don''t know what he means. I think it''s the best thing in the world.'
       - '\pf[JUNO,sad]Juno: ...Mostly I think that.'
@@ -360,3 +359,16 @@ events:
   move: fixed
   text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
   at: [83, 57]
+- type: npc
+  name: Familiar Face anja
+  at: [46, 35]
+  sprite: ANJA
+  dir: down
+  commands:
+  - if: Prismfall::FamiliarFaces.met?(:anja)
+    then: ['Ice-Seller: Still here. Still cold.']
+    else:
+    - 'Ice-Seller: Lake ice from the north. Cut in winter, sailed south, sold in summer.'
+    - 'Ice-Seller: Southern ice melts before you''ve finished talking. Ours waits.'
+    - {script: 'Prismfall::FamiliarFaces.meet(:anja)'}
+  story: familiar_faces_anja

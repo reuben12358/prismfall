@@ -2259,3 +2259,16 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_PD_WAILMER_TIDE)'}
+- type: npc
+  name: Familiar Face odessa
+  at: [33, 29]
+  sprite: ODESSA
+  dir: right
+  commands:
+  - if: Prismfall::FamiliarFaces.met?(:odessa)
+    then: ['Courier: Nothing for you today.']
+    else:
+    - 'Courier: Gale Post. Letter for... no. Not you. Sorry. You''ve got a face like somebody who gets letters.'
+    - 'Courier: Wind''s coming round from the north. Everything''s late when it does that.'
+    - {script: 'Prismfall::FamiliarFaces.meet(:odessa)'}
+  story: familiar_faces_odessa

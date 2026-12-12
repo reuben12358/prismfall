@@ -573,3 +573,16 @@ events:
   at: [55, 38]
   item: CELLBATTERY
   hidden: true
+- type: npc
+  name: Familiar Face nyx
+  at: [30, 24]
+  sprite: NYX
+  dir: left
+  commands:
+  - if: Prismfall::FamiliarFaces.met?(:nyx)
+    then: ['Woman in a Dark Coat: Keep a light by you, love.']
+    else:
+    - 'Woman in a Dark Coat: Lamp oil. Six tins. Lowlight''s going to need it, the way things are going.'
+    - 'Woman in a Dark Coat: When the lights go out up here, people look up. Where I''m from, we look around.'
+    - {script: 'Prismfall::FamiliarFaces.meet(:nyx)'}
+  story: familiar_faces_nyx

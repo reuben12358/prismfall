@@ -744,3 +744,16 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_PD_MAGNEMITE_OUTAGE)'}
+- type: npc
+  name: Familiar Face ilsa
+  at: [52, 36]
+  sprite: ILSA
+  dir: down
+  commands:
+  - if: Prismfall::FamiliarFaces.met?(:ilsa)
+    then: ['Girl in Earmuffs: Still quiet. Thank you.']
+    else:
+    - 'Girl in Earmuffs: It''s so loud here. Not the trains. The thinking.'
+    - 'Girl in Earmuffs: You''re quiet, though. Like a room with the door shut. ...Sorry. That''s a strange thing to say.'
+    - {script: 'Prismfall::FamiliarFaces.meet(:ilsa)'}
+  story: familiar_faces_ilsa

@@ -35,6 +35,8 @@ Plugin folder: `plugins/Prismfall Bosses/` (Essentials v21.1, Ruby 3.1-safe). `m
   whichever lands first spends it. After that the OHKO moves fail ("{1}'s shield repelled it! A one-hit KO only gets
   through once."), Destiny Bond does nothing ("could not take it down again") and the boss's perish count is cleared.
   `009_Bosses_KOLimit.rb`, `tools/harness/run_boss_ko.rb`. Reuben: "one rule we dont have / we should add that".
+- **No shields in Act I trainer fights (2026-12-11).** Before the end of Act I (Prologue-Ch5, Gyms 1-4) a trainer
+  fight never gets a multi-bar boss on any difficulty (`act_one?` in `006_Bosses_Start.rb`); lone wild bosses keep theirs.
 - **Warden sigils and event-boss moments (2026-12-11).** On Hard every Warden's ace (Brann's excepted, locked) is a
   2-bar boss whose break adds that Warden's own sigil (rain, a web, Toxic Spikes, a tailwind...): `104_Boss_HardWardens.rb`.
   The eight optional event bosses' breaks do something of their own too (`Prismfall Trials/017_Trials_BossMoments.rb`).
