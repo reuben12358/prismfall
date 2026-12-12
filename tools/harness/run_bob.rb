@@ -12,8 +12,8 @@ def check(name, ok, detail = "")
   puts "#{ok ? 'PASS' : 'FAIL'}  #{name}#{ok || detail.to_s.empty? ? '' : "  -- #{detail}"}"
 end
 
-CREW = [[:PYUKUMUKU, "SpongeBob"], [:STARMIE, "Patrick"], [:OCTILLERY, "Squidward"], [:FLOATZEL, "Sandy"],
-        [:WISHIWASHI, "Plankton"], [:KINGLER, "Mr. Krabs"]]
+CREW = [[:STARMIE, "Patrick"], [:GRAPPLOCT, "Squidward"], [:GREEDENT, "Sandy"], [:DUOSION, "Plankton"],
+        [:MAGCARGO, "Gary"], [:KINGLER, "Mr. Krabs"]]
 Harness.new_game_state
 $prismfall = Prismfall::SaveState.new if defined?(Prismfall::SaveState)
 Prismfall.set_difficulty(:STANDARD)

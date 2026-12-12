@@ -9,8 +9,9 @@
 # Bob keeps a bait shack on Lantern Isle (Lake Sallow, Ch9). He won't sell to anyone his crew hasn't met, and his
 # crew only meets people at the bottom of the lake: the fight is on the Underwater field (his diving bell), and you
 # can lose it without whiting out. Beat him and his shop opens for good. His crew is in pbs/trainers.txt
-# ([SAILOR,Bob], v0 / 100 / 200): SpongeBob (Pyukumuku), Patrick (Starmie), Squidward (Octillery), Sandy (Floatzel),
-# Plankton (Wishiwashi) and Mr. Krabs (Kingler).
+# ([SAILOR,Bob], v0 / 100 / 200), each the Pokemon that looks most like the character, whatever its type (Reuben:
+# "it doesnt have to be a water type ... u can skip spongebob coz u know... the trainer is named bob"): Patrick
+# (Starmie), Squidward (Grapploct), Sandy (Greedent), Plankton (Duosion), Gary (Magcargo) and Mr. Krabs (Kingler).
 #===============================================================================
 module Prismfall
   module Bob

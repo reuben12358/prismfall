@@ -12,19 +12,23 @@ sailor (`trainer_SAILOR`) at (31,28). Not on any board.
 lake. "I'm ready! Are you ready?" The fight is on the **Underwater** field (his diving bell), and losing just sends
 you back up (no white-out). Win, and the shop is open for good; the first Prism Scale is on the house.
 
-**His crew** (`[SAILOR,Bob]`, Standard Lv 52-55; Hard +3 levels, 31 IVs; Casual -4, no items):
+**His crew** (`[SAILOR,Bob]`, Standard Lv 52-55; Hard +3 levels, 31 IVs; Casual -4, no items). Each is the Pokémon
+that looks most like the character, whatever its type; no SpongeBob, because the trainer is Bob (Reuben, same
+evening: "aside from patrick, everyone else can be a different pokemon, it doesnt have to be a water type ... u can
+skip spongebob coz u know... the trainer is named bob").
 
 | Name | Pokémon | Why | Set |
 |---|---|---|---|
-| SpongeBob | Pyukumuku | cheerful, unkillable, keeps bouncing back | Innards Out; Counter, Mirror Coat, Recover, Soak; Leftovers |
-| Patrick | Starmie | a starfish (who mostly sleeps) | Natural Cure; Rest, Sleep Talk, Surf, Thunderbolt; Chesto Berry |
-| Squidward | Octillery | the grumpy octopus | Sniper; Octazooka, Ice Beam, Sludge Bomb, Gunk Shot; Scope Lens |
-| Sandy | Floatzel | the squirrel in a diving suit, karate | Swift Swim; Liquidation, Brick Break, Aqua Jet, Bulk Up; Mystic Water |
-| Plankton | Wishiwashi | tiny, until it schools and has a plan | Schooling; Hydro Pump, Earthquake, Endeavor, Double-Edge; Sitrus Berry |
-| Mr. Krabs | Kingler (ace) | the crab, who takes your stuff | Hyper Cutter; Crabhammer, Thief, Swords Dance, X-Scissor; Life Orb |
+| Patrick | Starmie | the starfish (who mostly sleeps) | Natural Cure; Rest, Sleep Talk, Surf, Thunderbolt; Chesto Berry |
+| Squidward | Grapploct | an upright blue octopus with a permanent scowl | Technician; Octolock, Liquidation, Drain Punch, Taunt; Mystic Water |
+| Sandy | Greedent | the squirrel (Cheek Pouch, for Sandy *Cheeks*) | Cheek Pouch; Stuff Cheeks, Body Slam, Super Fang, Crunch; Sitrus Berry |
+| Plankton | Duosion | a tiny green single-celled genius who won't stay small in his own head | Magic Guard; Psychic, Calm Mind, Recover, Shadow Ball; Eviolite |
+| Gary | Magcargo | the snail in a shell (Bob's pet) | Weak Armor; Earth Power, Power Gem, Shell Smash, Recover; **Ember Shell** (its Imprint Relic: Shell Smash costs it no defences) |
+| Mr. Krabs | Kingler (ace) | the red crab, who takes your stuff | Hyper Cutter; Crabhammer, Thief, Swords Dance, X-Scissor; Life Orb |
 
-Underwater suits them: Water x1.5, Thunderbolt never misses, Octazooka and Crabhammer boosted, Swift Swim acts as
-rain, and the player's Fire moves fizzle.
+The Underwater field is now home only to Patrick and Mr. Krabs: the others are land Pokémon in a diving bell, so
+they move at half Speed and their physical non-Water hits are halved; they lean on Liquidation, Earth Power (which
+hits as Water down there), Psychic and Shell Smash. Fire would fizzle, so Gary uses none.
 
 **His shop:** Prism Scale (Feebas), Deep Sea Tooth and Deep Sea Scale (Clamperl), Dragon Scale (Seadra), King's
 Rock (Poliwhirl, Slowpoke), Water Stone, and the two old water fossils, Helix (Omanyte) and Dome (Kabuto), which
