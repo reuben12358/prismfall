@@ -21,14 +21,15 @@ skip spongebob coz u know... the trainer is named bob").
 |---|---|---|---|
 | Patrick | Starmie | the starfish (who mostly sleeps) | Natural Cure; Rest, Sleep Talk, Surf, Thunderbolt; Chesto Berry |
 | Squidward | Grapploct | an upright blue octopus with a permanent scowl | Technician; Octolock, Liquidation, Drain Punch, Taunt; Mystic Water |
-| Sandy | Greedent | the squirrel (Cheek Pouch, for Sandy *Cheeks*) | Cheek Pouch; Stuff Cheeks, Body Slam, Super Fang, Crunch; Sitrus Berry |
-| Plankton | Duosion | a tiny green single-celled genius who won't stay small in his own head | Magic Guard; Psychic, Calm Mind, Recover, Shadow Ball; Eviolite |
-| Gary | Magcargo | the snail in a shell (Bob's pet) | Weak Armor; Earth Power, Power Gem, Shell Smash, Recover; **Ember Shell** (its Imprint Relic: Shell Smash costs it no defences) |
+| Sandy | Greedent | the squirrel (Cheek Pouch, for Sandy *Cheeks*), and Superpower for her karate | Cheek Pouch; Superpower, Body Slam, Super Fang, Crunch; Sitrus Berry |
+| Jellyfish | Jellicent (female) | the jellyfish | Water Absorb; Water Spout, Shadow Ball, Recover, Toxic; Leftovers |
+| Gary | Magcargo | the snail in a shell (Bob's pet) | Weak Armor; Earth Power, Power Gem, Shell Smash, Recover; **Elemental Seed**: on the Underwater field it gives him +1 Speed and Aqua Ring and makes him pure Water, so the deep stops slowing him |
 | Mr. Krabs | Kingler (ace) | the red crab, who takes your stuff | Hyper Cutter; Crabhammer, Thief, Swords Dance, X-Scissor; Life Orb |
 
-The Underwater field is now home only to Patrick and Mr. Krabs: the others are land Pokémon in a diving bell, so
-they move at half Speed and their physical non-Water hits are halved; they lean on Liquidation, Earth Power (which
-hits as Water down there), Psychic and Shell Smash. Fire would fizzle, so Gary uses none.
+Underwater suits Patrick, Jellyfish (Water Absorb drinks the sea) and Mr. Krabs, and Gary once his seed turns him
+Water. Squidward and Sandy are land Pokémon in a diving bell: half Speed, and their physical non-Water hits are
+halved (Squidward has Liquidation for that). Fire would fizzle, so Gary uses none. (Plankton, a Duosion, was in the
+crew for an hour; Reuben swapped him for Jellyfish.)
 
 **His shop:** Prism Scale (Feebas), Deep Sea Tooth and Deep Sea Scale (Clamperl), Dragon Scale (Seadra), King's
 Rock (Poliwhirl, Slowpoke), Water Stone, and the two old water fossils, Helix (Omanyte) and Dome (Kabuto), which

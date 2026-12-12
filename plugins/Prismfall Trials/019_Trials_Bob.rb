@@ -11,7 +11,8 @@
 # can lose it without whiting out. Beat him and his shop opens for good. His crew is in pbs/trainers.txt
 # ([SAILOR,Bob], v0 / 100 / 200), each the Pokemon that looks most like the character, whatever its type (Reuben:
 # "it doesnt have to be a water type ... u can skip spongebob coz u know... the trainer is named bob"): Patrick
-# (Starmie), Squidward (Grapploct), Sandy (Greedent), Plankton (Duosion), Gary (Magcargo) and Mr. Krabs (Kingler).
+# (Starmie), Squidward (Grapploct), Sandy (Greedent, with Superpower for her karate), Jellyfish (a female Jellicent),
+# Gary (Magcargo, holding the Underwater field's Elemental Seed) and Mr. Krabs (Kingler).
 #===============================================================================
 module Prismfall
   module Bob

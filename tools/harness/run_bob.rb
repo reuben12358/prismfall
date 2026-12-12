@@ -12,7 +12,7 @@ def check(name, ok, detail = "")
   puts "#{ok ? 'PASS' : 'FAIL'}  #{name}#{ok || detail.to_s.empty? ? '' : "  -- #{detail}"}"
 end
 
-CREW = [[:STARMIE, "Patrick"], [:GRAPPLOCT, "Squidward"], [:GREEDENT, "Sandy"], [:DUOSION, "Plankton"],
+CREW = [[:STARMIE, "Patrick"], [:GRAPPLOCT, "Squidward"], [:GREEDENT, "Sandy"], [:JELLICENT, "Jellyfish"],
         [:MAGCARGO, "Gary"], [:KINGLER, "Mr. Krabs"]]
 Harness.new_game_state
 $prismfall = Prismfall::SaveState.new if defined?(Prismfall::SaveState)
@@ -21,6 +21,8 @@ Prismfall.set_difficulty(:STANDARD)
   tr = pbLoadTrainer(:SAILOR, "Bob", v) rescue nil
   got = tr ? tr.party.map { |p| [p.species, p.name] } : nil
   check("Bob's crew v#{v}: #{got && got.map(&:last).join(', ')}", got == CREW, got.inspect)
+  jelly = tr && tr.party.find { |p| p.species == :JELLICENT }
+  check("  Jellyfish is female (v#{v})", jelly && jelly.female?, jelly && jelly.gender.inspect)
 end
 
 me = Pokemon.new(:MEWTWO, 60)
@@ -29,11 +31,14 @@ me.calc_stats
 me.instance_variable_set(:@totalhp, 60_000); me.instance_variable_set(:@hp, 60_000)
 $player.party = [me]
 field = nil
+gary = nil
 setup = lambda do |battle|
   battle.define_singleton_method(:pbRandom) { |x| 0 }
   n = 0
   battle.instance_variable_get(:@battleAI).define_singleton_method(:pbDefaultChooseEnemyCommand) do |idx|
     field ||= FieldEffects.current(@battle) if defined?(FieldEffects)
+    g = @battle.battlers[1]
+    gary ||= [g.pbTypes.dup, g.effects[PBEffects::AquaRing]] if g && !g.fainted? && g.species == :MAGCARGO
     next @battle.pbRegisterMove(idx, 0, false) if !@battle.pbOwnedByPlayer?(idx)
     n += 1
     if n > 40
@@ -52,6 +57,7 @@ end
 check("the fight is on the Underwater field", field == :UNDERWATER, field.inspect)
 check("the fight runs to the end with no engine error", log.errors.empty? && won == true,
       (log.errors.map { |e| e[:message] } + [won.inspect]).join("; "))
+check("Gary's Elemental Seed takes him into the deep: pure Water, Aqua Ring", gary && gary[0] == [:WATER] && gary[1], gary.inspect)
 check("Bob's line when you win: \"Order up... for YOU\"", log.text.include?("Order up"), "")
 
 missing = Prismfall::Bob::STOCK.reject { |i| GameData::Item.exists?(i) && GameData::Item.get(i).price > 0 }
