@@ -47,6 +47,7 @@ Prismfall Core enforces a hard level cap on every difficulty: at or above the ca
 | Chapter | Ch1 | Ch2 | Ch3 | Ch4 | Ch5–6 | Ch7 | Ch8 | Ch9A | Ch10 | Ch11 | Ch12 | Ch13 | Ch14 | Ch15 | Ch16 | Ch17 | Ch18 | Ch19 | Ch20–21 | Ch22+ |
 
 - **Chapter 5 has no gym:** Earning Badge 4 (Marisol) in Ch4 raises your cap to **44**, which carries through the Ch5 Lumen Shatter climax and into Ch6 (Darkened Lumen, Gym 5 Rook Calder).
+- **Coming back later doesn't make a fight easier (from Act II on):** the first time you fight a trainer somewhere, the game notes your cap. Lose, leave, and return with a higher cap, and their whole team has gained the same number of levels (to Lv 100 at most; `plugins/Prismfall Core/042_CapLock.rb`). Optional fights you can walk past are pinned to the cap they were built for, so skipping them doesn't help either (Bob of Lantern Isle: Cap 56). Act I fights stay as built.
 - **Festival of Champions (Ch20–21):** Player Cap stays **95** across the entire tournament (`R16`, `QF`, `SF`, **Grand Final Valen Lv 100**, **Hijack Voss Lv 100**, and **18-Plate Arceus Lv 100**). Becoming Champion (`S160 POSTGAME`) unlocks **Cap 100** for the Post-Game!
 
 ## Difficulty modes

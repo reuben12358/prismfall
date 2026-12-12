@@ -2,6 +2,13 @@
 
 Notes between workstreams. Newest first. Not loaded by the PluginManager (only .rb files are).
 
+## 2026-12-12 - Cap Lock (`042_CapLock.rb`)
+- A fight you come back to keeps pace with your cap from Act II on: the first fight at a spot notes the badge cap;
+  later fights there at a higher cap level the whole team up by the difference (Lv 100 at most, never down).
+  Optional fights you can walk past are pinned to the cap they were built for (Bob of Lantern Isle: 56).
+  Default IVs/EVs follow the new level; Pokémon with no set moves relearn their default moveset. No evolving.
+  Test: tools/harness/run_cap_lock.rb.
+
 ## 2026-12-06 (evening) - game overs: the two cut keys are back
 - `012_Narrative_Data.rb` `GAME_OVERS`: `:GO_INTO_THE_LINE` and `:GO_LIARS_PYRE` restored, same titles, hints and
   epitaphs. The cut below was my misreading of Gemini's proposal (it said repurpose, keep all 25). 23 canonical + 2
