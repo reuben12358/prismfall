@@ -841,3 +841,8 @@ Added 2026-12-11 evening, Reuben: "no fights before ending of act 1 needs shield
 - [x] **Familiar Faces** (Reuben: cameo later characters early as a hidden quest): ten later Wardens out in Act I unnamed; meeting one starts a hidden quest; they recognise you at their gym; all ten met and beaten pays out. design/FAMILIAR_FACES.md, `018_Trials_FamiliarFaces.rb`, `story_familiar_faces.py` (10 maps rebuilt), `run_familiar_faces.rb` 10/10.
 - [ ] (Gemini) polish the cameo lines; next set of faces: the kingdom rulers.
 
+Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob crew, an Underwater-field fight, selling water evolution items and weak fossils.
+
+- [x] **Bob of Lantern Isle** (design/BOB.md): `019_Trials_Bob.rb`, `[SAILOR,Bob]` v0/100/200, `story_bob.py` (658 rebuilt), `run_bob.rb` 10/10.
+- [ ] (Gemini, optional) shack sign and a fry-cook sprite for Bob.
+

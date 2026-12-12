@@ -10,8 +10,8 @@ Logic test only: no screens. Dialogue and battle logs: `transcript.txt`.
 | PASS | event Pokemon: species/forms/abilities/moves/items valid (138) |  |
 | PASS | design/TRIAL_EVENTS.yaml: 323 events, keys and Condition strings valid |  |
 | PASS | every wired scene is reachable from a TALK row or another scene | [] |
-| PASS | quest scenes, conditions, steps, rewards, trainers valid (158 quests) |  |
-| PASS | every Trial has at least 8 quests | {:ELOWEN=>39, :ISENMAR=>15, :ZENITH=>19, :NADIR=>14, :ASHKAAR=>15, :OSSARIA=>15, :ANTUMBRA=>11, :CROWNHAVEN=>11, :POSTGAME=>19} |
+| PASS | quest scenes, conditions, steps, rewards, trainers valid (159 quests) |  |
+| PASS | every Trial has at least 8 quests | {:ELOWEN=>39, :ISENMAR=>15, :ZENITH=>19, :NADIR=>14, :ASHKAAR=>16, :OSSARIA=>15, :ANTUMBRA=>11, :CROWNHAVEN=>11, :POSTGAME=>19} |
 | PASS | Revision 16: event Pokemon declare :badges and it matches the quest data (33 declared) |  |
 | PASS | Revision 16: no event Pokemon is a type answer to the next 2 Wardens when it can be obtained |  |
 | PASS | at least 8 event Pokemon in Chapters 0-2 | 12 |

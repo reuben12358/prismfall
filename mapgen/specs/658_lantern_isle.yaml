@@ -167,4 +167,12 @@ events:
   at: [19, 6]
   post: false
   text: LANTERN ISLE — Lake Sallow. ↑ Ferry Pier back to Lake Sallow · ↗ Unlit Lighthouse Headland · ↓ Sheltered Cove.
+- type: npc
+  name: Bob
+  at: [31, 28]
+  sprite: trainer_SAILOR
+  dir: down
+  commands:
+  - {script: 'Prismfall::Bob.talk'}
+  story: bob
 raw: data/raw/658.npy
