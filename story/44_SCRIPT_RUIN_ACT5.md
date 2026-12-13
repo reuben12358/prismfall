@@ -184,9 +184,9 @@
       [bubble: KESTREL, angry] "I won't let you burn what Mum died to buy! Aegislash — hold the Gate!"
       [bubble: KESTREL, crying] "Even if I have to drag you back out of that Ledger myself — I won't move!"
     # Note: Upgrades into the ALL Lv 100 Secret Act 5 Dual-Timeline Memory Gauntlet (route: :ruin, FORCED SET MODE, :ECLIPSE_FINALIS —
-    #   Original Battle - Kestrel Echoes BGM, Stage 1A/1C/1E Poké Ball throws, 4 textless live-frame Present/Past K1 [1,3,5]/[2,4,6]
+    #   Original Battle - Kestrel Unbound BGM, Stage 1A/1C/1E Poké Ball throws, 4 textless live-frame Present/Past K1 [1,3,5]/[2,4,6]
     #   conversions, 2-Plate Sakuga Adv Anim 1 -> Shatter CG -> 2-Plate Sakuga Adv Anim 2 -> REAL Retriggered Unbound Blade VS Cut-In
-    #   + Original Battle - Kestrel Last Stand BGM, Phase 2 6v6 SINGLES All-Mega+Boost+6-Z Overdrive, AND Seamless "Morwen Returns" ->
+    #   + the same Battle - Kestrel Unbound BGM, Phase 2 6v6 SINGLES All-Mega+Boost+6-Z Overdrive, AND Seamless "Morwen Returns" ->
     #   3-Shield Custom Eclipse Sovereign Aegislash "Morwen" Finale + Mood - Kestrel Dawn post-battle) when undefeated K1–K7 + K1 6v6 win,
     #   awarding sole :LIFEORB before RG7_FINAL_CROWN!
 
