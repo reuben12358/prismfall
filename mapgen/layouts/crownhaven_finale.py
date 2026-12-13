@@ -504,6 +504,7 @@ def _finale_stage_controller_rb():
         '      pf_ring_light if defined?(pf_ring_light)\n'
         '      setBattleRule("field", :PRISM_ARENA) if defined?(FieldEffects)\n'
         '      setBattleRule("canLose")\n'
+        '      setBattleRule("outcomeVar", 1)\n'
         '      pk = Pokemon.new(:ARCEUS, 100)\n'
         '      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP)) rescue nil\n'
         '      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1])) ? true : false)\n'

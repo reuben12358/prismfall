@@ -1848,7 +1848,7 @@ module Prismfall
                          bg_mid: Color.new(64, 16, 28, 255),
                          accent: Color.new(255, 198, 76, 255),
                          duration: 1.25, se: "Ace Eye-Flash Zing", from_left: true, crop_y: 4,
-                         caption: 'KESTREL: "No more holding back — Aegislash, UNBOUND!"')
+                         caption: 'KESTREL: "No more holding back — this is all I have!"')
 
         # Beat 4: Final 2-frame Black Flash impact snap + heroic Unbound hold -> capture_live_curtain!
         eng.speedlines!(true, opacity: 175)
@@ -2270,7 +2270,8 @@ module Prismfall
       eng = Engine.new(capture_dir: capture_dir, capture_fps: capture_fps)
       hidden_events = []
       begin
-        eng.transfer_map(263, 20, 19, hide_player: true)
+        # Canon Map 264 (The Reliquary) — no-dialogue Shot-4 insert with Juno & Nell at gallery edge!
+        eng.transfer_map(264, 11, 14, hide_player: true)
         if $game_map && $game_map.events
           $game_map.events.each_value do |ev|
             hidden_events << [ev, ev.transparent]
@@ -2278,106 +2279,72 @@ module Prismfall
           end
         end
 
-        eng.play_bgm("Battle - Warden", volume: 82)   # [Claude 2026-12-13] was "Battle - Gym Leader", which no file is named
-        eng.letterbox(true, height: 28, duration: 0.28)
-        eng.set_tone(-16, -20, 6, 18, duration: 0.28)
+        eng.letterbox(true, height: 28, duration: 0.22)
+        eng.set_tone(-14, -18, 6, 16, duration: 0.22)
 
-        # Sable north of the chalk ring; crowd spectators along the south pit apron; Mourner enters from west!
-        sable = eng.spawn_actor(:sable, sheet: "SABLE", tx: 20.0, ty: 14.4, dir: :down)
-        mourner = eng.spawn_actor(:mourner, sheet: "MOURNER", tx: 16.6, ty: 20.4, dir: :right)
-        spec1 = eng.spawn_actor(:spec1, sheet: "NPC 06", tx: 18.6, ty: 22.8, dir: :up)
-        spec2 = eng.spawn_actor(:spec2, sheet: "NPC 15", tx: 20.0, ty: 23.0, dir: :up)
-        spec3 = eng.spawn_actor(:spec3, sheet: "NPC 02", tx: 21.4, ty: 22.8, dir: :up)
-        eng.set_camera_tile(20.0, 18.8)
+        # Canon Map 264 gallery edge: Juno (7,17) & Nell (8,17); Mourner vaults from upper stair (15,9)!
+        juno    = eng.spawn_actor(:juno, sheet: "JUNO", tx: 7.2, ty: 17.0, dir: :up)
+        nell    = eng.spawn_actor(:nell, sheet: "NELL", tx: 8.2, ty: 17.0, dir: :up)
+        mourner = eng.spawn_actor(:mourner, sheet: "MOURNER", tx: 14.8, ty: 9.2, dir: :left)
+        eng.set_camera_tile(10.5, 13.8)
 
-        # Beat 1: Sable activates the Splitter Beacon in center-north of the chalk ring!
-        eng.spawn_vfx("splitter", sheet: "pf_vfx_splitter_beacon", tx: 20.0, ty: 15.8,
+        # Beat 1: Violet Splitter overload arcs down from the northern Reliquary ring toward Juno & Nell!
+        eng.spawn_vfx("splitter", sheet: "pf_vfx_splitter_beacon", tx: 11.0, ty: 10.2,
                       grid: [4, 1], frames: [0, 1, 2, 3], ticks: 3, loops: 99,
-                      blend: :add, scale: 1.05, opacity: 245)
-        eng.play_se("Beam charge", volume: 82, pitch: 88)
-        eng.shake(power: 3.5, duration: 0.26)
-        eng.wait(0.36)
-
-        eng.say(:SABLE, :smug, "Let the whole Pit see what your precious Light looks like up close!")
-
-        # Beat 2: Unstable violet Bleed lightning surges SOUTH toward the spectators!
+                      blend: :add, scale: 1.08, opacity: 245)
         eng.play_se("PF_SFX_TitanLightning", volume: 86, pitch: 106)
-        [16.8, 18.0, 19.2].each_with_index do |ly, li|
-          eng.spawn_vfx("bleed_arc_#{li}", sheet: "pf_vfx_prism_lightning", tx: 20.0, ty: ly,
-                        grid: [4, 2], frames: 0..7, ticks: 2, blend: :add, scale: 1.05)
+        [[10.6, 11.4], [9.6, 12.6], [8.8, 13.6]].each_with_index do |(lx, ly), li|
+          eng.spawn_vfx("bleed_arc_#{li}", sheet: "pf_vfx_prism_lightning", tx: lx, ty: ly,
+                        grid: [4, 2], frames: 0..7, ticks: 2, blend: :add, scale: 1.02)
         end
-        spec1.show_emote(:exclaim, duration: 0.40)
-        spec2.tremble(duration: 0.45, amp: 2.0, freq: 44.0)
-        spec3.tremble(duration: 0.45, amp: 2.0, freq: 44.0)
-        eng.shake(power: 5.5, duration: 0.28)
-        eng.wait(0.22)
-
-        # Beat 3: Mourner sprints into blast lane -> HGSS Trevenant (:up) sprints in front & roots down!
-        mourner.move_to(20.0, 20.9, duration: 0.26, walk: false, dir: :up, arc_h: 12.0, ease: :out_cubic)
+        juno.show_emote(:exclaim, duration: 0.42)
+        nell.tremble(duration: 0.48, amp: 2.0, freq: 44.0)
+        eng.shake(power: 5.0, duration: 0.26)
         eng.wait(0.20)
+
+        # Beat 2: Mourner vaults diagonally down the stair -> HGSS TREVENANT sprints into the blast lane!
+        mourner.move_to(11.0, 13.4, duration: 0.30, walk: false, dir: :down, arc_h: 16.0, ease: :out_cubic)
         eng.play_se("Battle throw", volume: 82)
-        eng.spawn_vfx("trv_in", sheet: "pf_vfx_duskball_release", tx: 20.0, ty: 19.5,
-                      grid: [4, 2], frames: 0..7, ticks: 2, blend: :add, scale: 0.88)
-        eng.wait(0.14)
-        trevenant = eng.spawn_battler(:trevenant, species: :TREVENANT, tx: 20.0, ty: 19.5,
-                                      dir: :up, scale: 1.15)
-        eng.play_mon_cry(:TREVENANT, volume: 82)
-        trevenant.dash_strike!(20.0, 18.6, frames: 6, afterimages: true,
-                               tint: Color.new(95, 240, 145, 205), arc_h: 8.0,
-                               dir: :up, settle: true)
+        eng.spawn_vfx("trv_in", sheet: "pf_vfx_duskball_release", tx: 9.5, ty: 14.8,
+                      grid: [4, 2], frames: 0..7, ticks: 2, blend: :add, scale: 0.90)
+        eng.wait(0.16)
+        trevenant = eng.spawn_battler(:trevenant, species: :TREVENANT, tx: 9.5, ty: 14.8,
+                                      dir: :up, scale: 1.18)
+        eng.play_mon_cry(:TREVENANT, volume: 84)
+        mourner.set_dir(:up) if mourner.respond_to?(:set_dir)
 
-        # Trevenant roots down with emerald-cyan Protect dome + spectral root wall!
-        trevenant.spin_burst!(frames: 6, tint: Color.new(105, 248, 195, 225),
-                              se: "Anim/HealBell", pitch: 84, end_dir: :up)
-        [18.8, 20.0, 21.2].each_with_index do |rx, ri|
-          eng.spawn_vfx("root_w_#{ri}", sheet: "pf_vfx_ingrain_roots", tx: rx, ty: 18.0,
-                        grid: [4, 2], frames: 0..7, ticks: 2, blend: :normal, scale: 0.72)
-        end
-        eng.spawn_vfx("trv_prot", sheet: "pf_vfx_pokemon_moves", tx: 20.0, ty: 18.4,
-                      grid: [4, 5], frames: [12, 13, 14, 15], ticks: 3, blend: :add, scale: 1.65)
-        eng.shake(power: 6.5, duration: 0.30)
-        eng.wait(0.32)
-
-        # Beat 4: MID-CLASH ASH-BARK MASK SHATTER! Shockwave cracks Mourner's mask -> ROWAN UNMASKED!
-        eng.play_se("Glass Shatter Burst", volume: 88, pitch: 98)
-        eng.flash(color: [235, 255, 225], power: 155, duration: 0.18)
-        eng.spawn_vfx("mask_sh", sheet: "pf_vfx_glass_shards", tx: 20.0, ty: 20.6,
-                      grid: [4, 2], frames: [0, 1, 2, 3], ticks: 3, blend: :add, scale: 0.92)
-        eng.remove_actor(:mourner)
-        rowan = eng.spawn_actor(:rowan, sheet: "ROWAN", tx: 20.0, ty: 20.9, dir: :up)
-        rowan.flash_color(240, 255, 220, 180, duration: 0.20)
-        eng.wait(0.30)
-
-        # Beat 5: TREVENANT GLOWING GREEN WOOD HAMMER IMPACT! Shatters Sable's Splitter crystal!
-        trevenant.windup_charge!(frames: 9, tint: Color.new(96, 248, 128, 235), dir: :up,
+        # Beat 3: HGSS TREVENANT glowing emerald WOOD HAMMER wind-up + lunge impact!
+        trevenant.windup_charge!(frames: 8, tint: Color.new(96, 248, 128, 235), dir: :up,
                                  se: "Anim/Blow5", pitch: 82)
-        trevenant.dash_strike!(20.0, 16.4, frames: 6, afterimages: true,
-                               tint: Color.new(110, 248, 135, 220), arc_h: 18.0,
-                               se: "Anim/Blow5", pitch: 88, dir: :up, settle: false)
-        eng.stop_vfx("splitter")
-        eng.spawn_vfx("spl_shatter", sheet: "pf_vfx_glass_shards", tx: 20.0, ty: 15.8,
-                      grid: [4, 2], frames: [0, 1, 2, 3], ticks: 3, blend: :add, scale: 1.15)
-        eng.spawn_vfx("wh_boom", sheet: "pf_vfx_pokemon_moves", tx: 20.0, ty: 15.9,
-                      grid: [4, 5], frames: [18, 19], ticks: 2, blend: :add, scale: 1.45)
+        trevenant.dash_strike!(9.5, 13.2, frames: 6, afterimages: true,
+                               tint: Color.new(110, 248, 135, 220), arc_h: 14.0,
+                               se: "Anim/Blow5", pitch: 88, dir: :up, settle: true)
+        eng.spawn_vfx("wh_boom", sheet: "pf_vfx_pokemon_moves", tx: 9.5, ty: 12.6,
+                      grid: [4, 5], frames: [18, 19], ticks: 2, blend: :add, scale: 1.48)
         eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.10,
                           se: "PF_SFX_BlackFlash", se2: nil,
-                          shake_power: 10.5, shake_dur: 0.32)
-        eng.stamp_ground_scar(20.0, 16.0, variant: 1, scale: 0.98)
-        sable.show_emote(:shock, duration: 0.40)
-        eng.knockback_slide!(:sable, 20.0, 13.0, duration: 0.26, arc_h: 8.0)
-        trevenant.hop_back!(0.0, 2.2, frames: 8, height: 14.0)
+                          shake_power: 9.5, shake_dur: 0.30)
+        eng.stamp_ground_scar(9.5, 13.4, variant: 1, scale: 0.96)
+
+        # Beat 4: Trevenant roots down & raises the 3-tile canon spectral root wall at (8..10, 14)!
+        trevenant.hop_back!(0.0, 1.4, frames: 6, height: 10.0)
         trevenant.face!(:up)
-        eng.wait(0.24)
+        trevenant.spin_burst!(frames: 6, tint: Color.new(105, 248, 195, 225),
+                              se: "Anim/Earth4", pitch: 60, end_dir: :up)
+        [8.0, 9.0, 10.0].each_with_index do |rx, ri|
+          eng.spawn_vfx("root_w_#{ri}", sheet: "pf_vfx_ingrain_roots", tx: rx, ty: 14.0,
+                        grid: [4, 2], frames: 0..7, ticks: 2, blend: :normal, scale: 0.78, stay: :forever)
+        end
+        eng.spawn_vfx("trv_prot", sheet: "pf_vfx_pokemon_moves", tx: 9.0, ty: 14.1,
+                      grid: [4, 5], frames: [12, 13, 14, 15], ticks: 3, blend: :add, scale: 1.65)
+        eng.play_se("Glass Quench", volume: 86, pitch: 72)
+        eng.shake(power: 6.0, duration: 0.28)
+        eng.stop_vfx("splitter")
+        eng.wait(0.45)
 
-        # Beat 6: Sable retreats north; unmasked Rowan stands guard before the crowd
-        sable.move_to(20.0, 10.4, duration: 0.44, walk: true, dir: :up)
-        eng.wait(0.46)
-        sable.visible = false
-
-        eng.say(:ROWAN, :neutral, "The mask is gone. The oath stays. Nobody in this Pit burns on my watch.")
-        eng.wait(0.24)
-        eng.letterbox(false, duration: 0.28)
-        eng.wait(0.18)
+        # Ends cleanly on the root wall (ZERO dialogue -> hands straight into Map 264 live Shot 5 unmasking!)
+        eng.letterbox(false, duration: 0.24)
+        eng.wait(0.14)
       ensure
         hidden_events.each { |ev, was| ev.transparent = was rescue nil }
         eng.dispose
@@ -2386,22 +2353,24 @@ module Prismfall
     end
 
     #===========================================================================
-    # SAKUGA STORY FIGHT #6 (ACT III CRISIS — Map 309 Rimeholt Sinking Quarter):
-    # "TIDE & PERMAFROST — KYOGRE AT RIMEHOLT HARBOR" (Sakuga v5 — HGSS Followers!)
+    # SAKUGA STORY FIGHT #6 (ACT III CRISIS — Map 300 Rimeholt Tower Four):
+    # "TIDE & PERMAFROST — KYOGRE AT TOWER FOUR" (Sakuga v5 — HGSS Followers!)
     #
-    # - Staged on canon Map 309 (Rimeholt Sinking Quarter open steaming black
-    #   harbor fracture seam y=19..23 framed right below the icy quay y=17!)
-    # - Massive 128x128 HGSS KYOGRE (:up) breaches the dark harbor seam firing
+    # - Canon-aligned per Claude v13 review: Map 300 Tower Four platform
+    #   (38..41, 33..34) with ANJA + JUNO + sheltered children (NO Valen/Marisol).
+    # - Massive 128x128 HGSS KYOGRE (:up) breaches south of Tower Four firing
     #   swirling azure ORIGIN PULSE orbs!
-    # - HGSS MILOTIC (:down) erects iridescent MIRROR COAT prism shield & HGSS
-    #   LAPRAS (:down) fires sub-zero FREEZE-DRY (2x SE vs Water)!
+    # - Anja's HGSS LAPRAS (:down) fires sub-zero FREEZE-DRY (2x SE vs Water) &
+    #   Juno's HGSS SHIINOTIC (:down) pops a luminescent Fairy barrier/Moonblast!
+    # - Kyogre shatters the frost crust and surges UPWARD as Anja hands directly
+    #   into the live boss fight: "It's not going under. It's coming UP—"
     # - ZERO forced cut-in!
     #===========================================================================
     def play_ch11_kyogre_harbor_sakuga(capture_dir: nil, capture_fps: 30)
       eng = Engine.new(capture_dir: capture_dir, capture_fps: capture_fps)
       hidden_events = []
       begin
-        eng.transfer_map(309, 20, 19, hide_player: true)
+        eng.transfer_map(300, 39, 34, hide_player: true)
         if $game_map && $game_map.events
           $game_map.events.each_value do |ev|
             hidden_events << [ev, ev.transparent]
@@ -2413,39 +2382,43 @@ module Prismfall
         eng.letterbox(true, height: 28, duration: 0.28)
         eng.set_tone(-28, -22, 10, 18, duration: 0.28)
 
-        # Marisol & Valen bracing along the open icy quay edge north of the steaming harbor seam!
-        marisol = eng.spawn_actor(:marisol, sheet: "MARISOL", tx: 18.0, ty: 17.0, dir: :down)
-        valen   = eng.spawn_actor(:valen, sheet: "VALEN", tx: 23.0, ty: 17.0, dir: :down)
-        eng.set_camera_tile(20.5, 19.4)
-        eng.wait(0.28)
+        # Canon Tower Four cast: Anja (38,33) + Juno (40,33) + sheltered children!
+        anja   = eng.spawn_actor(:anja, sheet: "ANJA", tx: 38.0, ty: 33.0, dir: :down)
+        juno   = eng.spawn_actor(:juno, sheet: "JUNO", tx: 40.2, ty: 33.0, dir: :down)
+        child1 = eng.spawn_actor(:child1, sheet: "NPC 02", tx: 36.8, ty: 33.6, dir: :down)
+        child2 = eng.spawn_actor(:child2, sheet: "NPC 26", tx: 41.4, ty: 33.6, dir: :down)
+        eng.set_camera_tile(39.1, 35.4)
+        eng.wait(0.24)
 
-        # Beat 1: The black ice-fracture seam erupts -> massive 128x128 HGSS KYOGRE (:up) breaches!
-        eng.spawn_vfx("k_fissure", sheet: "pf_vfx_ice_fissure", tx: 20.5, ty: 21.4,
+        # Beat 1: Black water south of Tower Four erupts -> massive 128x128 HGSS KYOGRE (:up) breaches!
+        eng.spawn_vfx("k_fissure", sheet: "pf_vfx_ice_fissure", tx: 39.1, ty: 37.4,
                       grid: [4, 2], frames: [0, 1, 2, 3], ticks: 2, blend: :normal, scale: 1.25)
         eng.play_se("Anim/Water2", volume: 84, pitch: 76)
         eng.shake(power: 6.5, duration: 0.34)
-        eng.wait(0.22)
-        kyogre = eng.spawn_battler(:kyogre, species: :KYOGRE, tx: 20.5, ty: 21.4,
-                                   dir: :up, scale: 0.92)
-        kyogre.hop(height: 18, duration: 0.30)
+        eng.wait(0.20)
+        kyogre = eng.spawn_battler(:kyogre, species: :KYOGRE, tx: 39.1, ty: 37.4,
+                                   dir: :up, scale: 0.94)
+        kyogre.hop(height: 18, duration: 0.28)
         eng.play_mon_cry(:KYOGRE, volume: 86)
-        eng.spawn_vfx("k_spray", sheet: "pf_vfx_deluge_rain", tx: 20.5, ty: 20.6,
+        eng.spawn_vfx("k_spray", sheet: "pf_vfx_deluge_rain", tx: 39.1, ty: 36.6,
                       grid: [4, 2], frames: [0, 1, 2, 3], ticks: 2, blend: :add, scale: 1.25)
-        eng.wait(0.40)
+        child1.tremble(duration: 0.42, amp: 1.8, freq: 44.0)
+        child2.tremble(duration: 0.42, amp: 1.8, freq: 44.0)
+        eng.wait(0.36)
 
-        # Beat 2: Marisol & Valen deploy HGSS MILOTIC (:down) + LAPRAS (:down) onto the icy harbor rim!
+        # Beat 2: Anja deploys her canon HGSS LAPRAS (:down) & Juno deploys HGSS SHIINOTIC (:down)!
         eng.play_se("Battle throw", volume: 80)
-        eng.spawn_vfx("mil_in", sheet: "Light1", tx: 18.4, ty: 18.3,
+        eng.spawn_vfx("lap_in", sheet: "Light1", tx: 38.0, ty: 34.4,
                       grid: [5, 3], frames: [5, 6, 7, 8], ticks: 2, blend: :add, scale: 0.56)
-        eng.spawn_vfx("lap_in", sheet: "Light1", tx: 22.6, ty: 18.3,
+        eng.spawn_vfx("shi_in", sheet: "Light1", tx: 40.2, ty: 34.4,
                       grid: [5, 3], frames: [5, 6, 7, 8], ticks: 2, blend: :add, scale: 0.56)
         eng.wait(0.14)
-        milotic = eng.spawn_battler(:milotic, species: :MILOTIC, tx: 18.4, ty: 18.3,
-                                    dir: :down, scale: 1.08)
-        lapras  = eng.spawn_battler(:lapras, species: :LAPRAS, tx: 22.6, ty: 18.3,
-                                    dir: :down, scale: 1.08)
-        eng.play_mon_cry(:MILOTIC, volume: 78)
-        eng.wait(0.30)
+        lapras    = eng.spawn_battler(:lapras, species: :LAPRAS, tx: 38.0, ty: 34.4,
+                                      dir: :down, scale: 1.08)
+        shiinotic = eng.spawn_battler(:shiinotic, species: :SHIINOTIC, tx: 40.2, ty: 34.4,
+                                      dir: :down, scale: 1.06)
+        eng.play_mon_cry(:LAPRAS, volume: 78)
+        eng.wait(0.28)
 
         # Beat 3: KYOGRE ORIGIN PULSE! Charges swirling azure hydro vortex & fires twin orbs NORTH!
         kyogre.windup_charge!(frames: 10, tint: Color.new(75, 175, 255, 230), dir: :up,
@@ -2453,60 +2426,61 @@ module Prismfall
                               vfx_frames: [0, 1, 2, 3], vfx_scale: 1.08, vfx_dist: 0.65,
                               se: "Beam charge", pitch: 86)
 
-        # Beat 4: MILOTIC IRIDESCENT MIRROR COAT PRISM SHIELD intercepts & reflects Origin Pulse!
-        milotic.spin_burst!(frames: 6, tint: Color.new(245, 190, 255, 225),
-                            se: "Ring Glass Harmonic", pitch: 112, end_dir: :down)
-        eng.spawn_vfx("mc_shield", sheet: "pf_vfx_sakuga_v4_moves", tx: 19.6, ty: 19.1,
+        # Beat 4: Juno's SHIINOTIC raises luminescent Fairy barrier while Anja's LAPRAS charges FREEZE-DRY!
+        shiinotic.spin_burst!(frames: 6, tint: Color.new(245, 190, 255, 225),
+                              se: "Ring Glass Harmonic", pitch: 112, end_dir: :down)
+        eng.spawn_vfx("sh_shield", sheet: "pf_vfx_sakuga_v4_moves", tx: 39.2, ty: 35.2,
                       grid: [4, 4], frames: [8, 9, 10, 11, 10, 11], ticks: 3,
                       blend: :add, scale: 1.55, opacity: 245)
-        eng.fire_projectile!(:kyogre, to_tx: 19.4, to_ty: 19.0,
+        eng.fire_projectile!(:kyogre, to_tx: 38.3, to_ty: 35.1,
                              sheet: "pf_vfx_sakuga_v4_moves", grid: [4, 4], frames: [4, 5, 6, 7],
                              duration: 0.24, scale: 1.15, blend: :add,
                              launch_se: "Beam fire", launch_pitch: 84,
                              hit_se: "Anim/Flash2", hit_pitch: 118, wait_arrival: false)
-        eng.fire_projectile!(:kyogre, to_tx: 21.4, to_ty: 19.0,
+        eng.fire_projectile!(:kyogre, to_tx: 40.0, to_ty: 35.1,
                              sheet: "pf_vfx_sakuga_v4_moves", grid: [4, 4], frames: [4, 5, 6, 7],
                              duration: 0.26, scale: 1.15, blend: :add,
                              launch_se: nil, hit_se: "Anim/Flash2", hit_pitch: 112)
         eng.shake(power: 5.5, duration: 0.22)
 
-        # Milotic reflects Mirror Coat counter-beam + Lapras fires sub-zero FREEZE-DRY (2x SE vs Water!)
+        # Anja's LAPRAS fires sub-zero FREEZE-DRY (2x SE vs Water!) + Shiinotic Moonblast orb!
         eng.play_mon_cry(:LAPRAS, volume: 80)
         lapras.windup_charge!(frames: 7, tint: Color.new(135, 238, 255, 230), dir: :down,
                               se: "Anim/Ice8", pitch: 102)
-        eng.fire_projectile!(:milotic, to_tx: 20.1, to_ty: 21.2,
+        eng.fire_projectile!(:shiinotic, to_tx: 39.5, to_ty: 37.2,
                              sheet: "pf_vfx_sakuga_v4_moves", grid: [4, 4], frames: [8, 9, 10, 11],
                              duration: 0.24, scale: 1.15, blend: :add,
                              launch_se: "Ring Glass Harmonic", launch_pitch: 126,
                              hit_se: nil, wait_arrival: false)
-        eng.fire_projectile!(:lapras, to_tx: 20.8, to_ty: 21.2,
+        eng.fire_projectile!(:lapras, to_tx: 38.7, to_ty: 37.2,
                              sheet: "pf_vfx_sakuga_v4_moves", grid: [4, 4], frames: [12, 13, 14, 15],
                              duration: 0.26, scale: 1.35, blend: :add,
                              launch_se: "Anim/Ice8", launch_pitch: 102,
                              hit_se: "Battle damage super", hit_pitch: 96)
 
-        # Beat 5: SINGLE EARNED CLIMAX IMPACT! Freeze-Dry + Mirror Coat shatter Kyogre's surge!
-        eng.spawn_vfx("fd_nova", sheet: "pf_vfx_sakuga_v4_moves", tx: 20.5, ty: 21.2,
+        # Beat 5: FREEZE-DRY CLASH! Frost locks across the wave... then Kyogre shatters it & surges UPWARD!
+        eng.spawn_vfx("fd_nova", sheet: "pf_vfx_sakuga_v4_moves", tx: 39.1, ty: 37.2,
                       grid: [4, 4], frames: [12, 13, 14, 15], ticks: 2, blend: :add, scale: 1.75)
         eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.10,
                           se: "PF_SFX_FireForce_Shockwave", se2: nil,
                           shake_power: 10.5, shake_dur: 0.34)
-        kyogre.flash_color(140, 235, 255, 225, duration: 0.28)
-        eng.knockback_slide!(:kyogre, 20.5, 22.8, duration: 0.30, arc_h: 8.0)
-        eng.wait(0.28)
-
-        # Beat 6: Kyogre roars and dives back beneath the foaming fracture seam; Marisol & Valen hold the harbor!
-        eng.play_mon_cry(:KYOGRE, volume: 82, pitch: 90)
-        eng.spawn_vfx("k_dive", sheet: "pf_vfx_deluge_rain", tx: 20.5, ty: 22.6,
-                      grid: [4, 2], frames: [0, 1, 2, 3], ticks: 2, blend: :add, scale: 1.25)
-        kyogre.visible = false
-        eng.wait(0.32)
-
-        eng.say(:MARISOL, :neutral, "Mirror Coat bought us the breath — and your Freeze-Dry drove it back under.")
-        eng.say(:VALEN, :neutral, "It's only testing the ice, Marisol. Sound the bells again.")
+        kyogre.flash_color(140, 235, 255, 225, duration: 0.24)
         eng.wait(0.24)
-        eng.letterbox(false, duration: 0.28)
+
+        # Beat 6: Kyogre surges UPWARD toward Tower Four -> hands directly into live Kyogre boss fight!
+        eng.play_mon_cry(:KYOGRE, volume: 90, pitch: 96)
+        eng.play_se("Anim/Water5", volume: 90, pitch: 70)
+        kyogre.dash_strike!(39.1, 36.2, frames: 7, afterimages: true,
+                            tint: Color.new(65, 165, 255, 220), arc_h: 12.0,
+                            dir: :up, settle: true)
+        eng.spawn_vfx("k_surge", sheet: "pf_vfx_deluge_rain", tx: 39.1, ty: 36.0,
+                      grid: [4, 2], frames: [0, 1, 2, 3], ticks: 2, blend: :add, scale: 1.40)
+        eng.shake(power: 8.0, duration: 0.36)
+        anja.show_emote(:exclaim, duration: 0.45)
+        eng.say(:ANJA, :shocked, "It's not going under. It's coming UP—")
         eng.wait(0.18)
+        eng.letterbox(false, duration: 0.24)
+        eng.wait(0.14)
       ensure
         hidden_events.each { |ev, was| ev.transparent = was rescue nil }
         eng.dispose

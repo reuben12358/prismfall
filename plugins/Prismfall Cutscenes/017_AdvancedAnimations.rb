@@ -1336,9 +1336,9 @@ module Prismfall
           s.bitmap.dispose if s.bitmap && !s.bitmap.disposed? && s != @bar_bot
           s.dispose
         end
-        @bmp_cache.each_value { |b| b.dispose if b && !b.disposed? }
+        @bmp_cache.each_value { |b| (b.dispose if b && !b.disposed?) rescue nil }
         @bmp_cache.clear
-        [@actor_vp, @vfx_vp, @zoom_vp, @ui_vp].each { |v| v.dispose if v && !v.disposed? }
+        [@actor_vp, @vfx_vp, @zoom_vp, @ui_vp].each { |v| (v.dispose if v && !v.disposed?) rescue nil }
         restore_session                                                       # [PF] was: tone.set(0, 0, 0, 0)
       end
 
@@ -2562,16 +2562,17 @@ module Prismfall
           eng.spawn_vfx(nil, sheet: "pf_vfx_duskball_release", tx: 15.0, ty: 16.35,
                         grid: [4, 2], frames: 4..7, ticks: [2, 3, 3, 3],
                         blend: :add, scale: 1.4, z_layer: :above)
-          eng.spawn_actor(:trevenant, sheet: "act_ch9_trevenant_ingrain_up", tx: 15.0, ty: 16.35,
-                          grid: [4, 4], is_charset: false, z_bias: 8)
+          eng.spawn_actor(:trevenant, sheet: "Followers/TREVENANT", tx: 15.0, ty: 16.35,
+                          dir: :up, grid: [4, 4], is_charset: true, z_bias: 8)
           eng.play_cry(:TREVENANT, volume: 100)
 
           #=====================================================================
-          # ACT III — UP-FACING TREVENANT INGRAIN SLAM & 5-TILE NORTH ROOT WALL!
+          # ACT III — UP-FACING HGSS TREVENANT INGRAIN SLAM & 5-TILE NORTH ROOT WALL!
           #=====================================================================
+          eng.actor(:trevenant).hop(height: 16, duration: 0.28)
           eng.actor(:trevenant).play_clip(
-            sheet: "act_ch9_trevenant_ingrain_up", grid: [4, 4], frames: 0..8,
-            ticks: [4, 4, 5, 7, 10, 2, 6, 6, 6],
+            sheet: "Followers/TREVENANT", grid: [4, 4], frames: [12, 13, 14, 15, 12, 13, 14, 15, 12],
+            ticks: [4, 4, 5, 6, 8, 2, 6, 6, 6],
             se: { 6 => "Anim/Earth4", 7 => "Anim/LeechSeedPlanted" },
             shake: { 6 => [6, 0.45] },
             flash: { 6 => [[168, 255, 176], 125, 0.22] },
@@ -2600,8 +2601,8 @@ module Prismfall
 
           # --- WAVE 1: HOLD! (Two-volley 6 crimson spears -> emerald deflects) ---
           eng.actor(:trevenant).play_clip(
-            sheet: "act_ch9_trevenant_ingrain_up", grid: [4, 4], frames: [8, 9, 8, 9, 8, 9, 8],
-            ticks: [7, 6, 7, 6, 7, 6, 14], stay: true
+            sheet: "Followers/TREVENANT", grid: [4, 4], frames: [12, 13, 14, 15],
+            ticks: [7, 6, 7, 6], loops: :forever
           )
           eng.actor(:mourner).play_clip(
             sheet: "act_ch9_mourner_throw_up", grid: [4, 4], frames: [10, 11, 10, 11],
@@ -2643,9 +2644,10 @@ module Prismfall
           eng.wait(0.24)
 
           eng.actor(:trevenant).play_clip(
-            sheet: "act_ch9_trevenant_ingrain_up", grid: [4, 4], frames: [10, 11, 10, 11, 10, 11, 10, 11],
-            ticks: [6, 6, 6, 6, 6, 6, 6, 10], stay: true
+            sheet: "Followers/TREVENANT", grid: [4, 4], frames: [12, 13, 14, 15],
+            ticks: [5, 5, 5, 5], loops: :forever
           )
+          eng.actor(:trevenant).tremble(duration: 0.60, amp: 1.8, freq: 38.0)
           eng.actor(:mourner).play_clip(
             sheet: "act_ch9_mourner_throw_up", grid: [4, 4], frames: [11, 12, 11, 12, 11, 12],
             ticks: [7, 7, 7, 7, 7, 14], stay: true
@@ -2721,9 +2723,10 @@ module Prismfall
           # --- WAVE 3: PENETRATION!! Center root wall BLOWS OPEN! ---
           eng.zoom_map(1.28, duration: 0.70, focus: [15.0, 15.9], ease: :in_out)
           eng.actor(:trevenant).play_clip(
-            sheet: "act_ch9_trevenant_ingrain_up", grid: [4, 4], frames: [11, 10, 12, 13],
-            ticks: [6, 6, 10, 18], stay: true
+            sheet: "Followers/TREVENANT", grid: [4, 4], frames: [12, 13, 14, 15],
+            ticks: [4, 4, 4, 4], loops: :forever
           )
+          eng.actor(:trevenant).tremble(duration: 0.70, amp: 2.2, freq: 44.0)
           w3_xs = [14.0, 16.0, 14.6, 15.4, 15.0, 14.8, 15.2, 15.0]
           w3_xs.each_with_index do |sx, si|
             eng.spawn_vfx(nil, sheet: "pf_vfx_glass_shards", tx: sx, ty: 10.5,
@@ -2971,12 +2974,12 @@ module Prismfall
                           blend: :normal, untoned: false, scale: 0.65, z_layer: :mid, origin: :foot)
           end
 
-          # Scarred Trevenant remaining rooted facing NORTH toward the breached wall (100% Row 3 back view!)
-          eng.spawn_actor(:trevenant, sheet: "act_ch9_trevenant_ingrain_up", tx: 15.0, ty: 16.35,
-                          grid: [4, 4], is_charset: false, z_bias: 6)
+          # Scarred HGSS Trevenant remaining rooted facing NORTH toward the breached wall!
+          eng.spawn_actor(:trevenant, sheet: "Followers/TREVENANT", tx: 15.0, ty: 16.35,
+                          dir: :up, grid: [4, 4], is_charset: true, z_bias: 6)
           eng.actor(:trevenant).play_clip(
-            sheet: "act_ch9_trevenant_ingrain_up", grid: [4, 4], frames: [14, 14, 15],
-            ticks: [18, 18, 80], stay: true
+            sheet: "Followers/TREVENANT", grid: [4, 4], frames: [12, 13, 14, 15],
+            ticks: [14, 14, 14, 14], loops: :forever
           )
 
           # Juno & Nell matching exact side-view continuity (ZERO Protagonist!)
@@ -3522,12 +3525,13 @@ module Prismfall
                           blend: :add, scale: gsc, z_layer: :above, origin: :foot)
           end
 
-          # Primal Kyogre breaches vertically out of Lake Rime!
-          eng.spawn_actor(:kyogre, sheet: "act_war1_primal_kyogre", tx: 18.0, ty: 15.1,
-                          grid: [4, 2], is_charset: false, z_bias: 20)
+          # Kyogre breaches vertically out of Lake Rime using native animated 4x4 HGSS Follower sprite!
+          eng.spawn_actor(:kyogre, sheet: "Followers/KYOGRE", tx: 18.0, ty: 15.1,
+                          dir: :down, grid: [4, 4], is_charset: true, z_bias: 20)
+          eng.actor(:kyogre).hop(height: 22, duration: 0.36)
           eng.actor(:kyogre).play_clip(
-            sheet: "act_war1_primal_kyogre", grid: [4, 2], frames: [0, 1, 2, 3, 4, 5, 3],
-            ticks: [5, 5, 6, 10, 6, 8, 28], loops: 1, stay: true
+            sheet: "Followers/KYOGRE", grid: [4, 4], frames: [0, 1, 2, 3],
+            ticks: [6, 6, 6, 6], loops: :forever
           )
           eng.wait(0.25)
 
@@ -4235,11 +4239,12 @@ module Prismfall
           eng.spawn_vfx(nil, sheet: "pf_vfx_w3_origin_beam", tx: 25.3, ty: 9.8,
                         grid: [4, 2], frames: 4..7, ticks: [3, 4, 4, 5],
                         blend: :add, scale: 1.18, z_layer: :above, origin: :foot)
-          eng.spawn_actor(:kyogre, sheet: "act_war1_primal_kyogre", tx: 25.3, ty: 9.8,
-                          grid: [4, 2], is_charset: false, z_bias: 20)
+          eng.spawn_actor(:kyogre, sheet: "Followers/KYOGRE", tx: 25.3, ty: 9.8,
+                          dir: :right, grid: [4, 4], is_charset: true, z_bias: 20)
+          eng.actor(:kyogre).hop(height: 18, duration: 0.32)
           eng.actor(:kyogre).play_clip(
-            sheet: "act_war1_primal_kyogre", grid: [4, 2], frames: [0, 1, 2, 3],
-            ticks: [4, 4, 5, 14], stay: true
+            sheet: "Followers/KYOGRE", grid: [4, 4], frames: [8, 9, 10, 11],
+            ticks: [6, 6, 6, 6], loops: :forever
           )
           eng.play_cry(:KYOGRE_1, volume: 100)
           eng.wait(1.35)
@@ -4256,11 +4261,12 @@ module Prismfall
           eng.spawn_vfx(nil, sheet: "pf_vfx_w3_blue_flare", tx: 34.7, ty: 9.8,
                         grid: [4, 2], frames: 4..7, ticks: [3, 3, 4, 4],
                         blend: :add, scale: 1.15, z_layer: :above, origin: :foot)
-          eng.spawn_actor(:reshiram, sheet: "act_war1_reshiram", tx: 34.7, ty: 9.8,
-                          grid: [4, 2], is_charset: false, z_bias: 20)
+          eng.spawn_actor(:reshiram, sheet: "Followers/RESHIRAM", tx: 34.7, ty: 9.8,
+                          dir: :left, grid: [4, 4], is_charset: true, z_bias: 20)
+          eng.actor(:reshiram).hop(height: 18, duration: 0.32)
           eng.actor(:reshiram).play_clip(
-            sheet: "act_war1_reshiram", grid: [4, 2], frames: [0, 1, 2, 3],
-            ticks: [5, 4, 5, 14], stay: true
+            sheet: "Followers/RESHIRAM", grid: [4, 4], frames: [4, 5, 6, 7],
+            ticks: [6, 6, 6, 6], loops: :forever
           )
           eng.play_cry(:RESHIRAM, volume: 100)
           eng.wait(1.15)
@@ -4284,12 +4290,16 @@ module Prismfall
           eng.wait(0.24)
           eng.say(:VALEN, :shocked, "Nobody crosses that seam— BRACE!!", hold: 0.95)
 
-          # Both titans enter charge poses (frame 4) with pure-pixel swirling muzzle vortices!
+          # Both titans accelerate into charge loops with pure-pixel swirling muzzle vortices!
           eng.actor(:valen).play_clip(
             sheet: "act_ch19_valen_command", grid: [4, 4], frames: [8, 9], ticks: [8, 12], stay: true
           )
-          eng.actor(:kyogre).set_cell(4)
-          eng.actor(:reshiram).set_cell(4)
+          eng.actor(:kyogre).play_clip(
+            sheet: "Followers/KYOGRE", grid: [4, 4], frames: [8, 9, 10, 11], ticks: [3, 3, 3, 3], loops: :forever
+          )
+          eng.actor(:reshiram).play_clip(
+            sheet: "Followers/RESHIRAM", grid: [4, 4], frames: [4, 5, 6, 7], ticks: [3, 3, 3, 3], loops: :forever
+          )
           eng.play_se("Anim/Charge_Beam", volume: 95)
           eng.play_se("Anim/Fire5", volume: 82)
           eng.spawn_vfx(:muzzle_l, sheet: "pf_vfx_w3_origin_beam", tx: 26.75, ty: 9.8,
@@ -4302,8 +4312,8 @@ module Prismfall
           eng.wait(1.05)
 
           # ORIGIN PULSE vs BLUE FLARE LAUNCH!
-          eng.actor(:kyogre).set_cell(5)
-          eng.actor(:reshiram).set_cell(5)
+          eng.actor(:kyogre).tremble(duration: 0.65, amp: 2.0, freq: 38.0)
+          eng.actor(:reshiram).tremble(duration: 0.65, amp: 2.0, freq: 38.0)
           eng.actor(:valen).set_cell(10)
           eng.play_se("Anim/HyperBeam", volume: 100)
           eng.play_se("Anim/Fire6", volume: 95)
@@ -4475,10 +4485,10 @@ module Prismfall
             frames: [8, 9, 10, 11], ticks: [5, 6, 7, 8], stay: true
           )
           eng.actor(:kyogre).play_clip(
-            sheet: "act_war1_primal_kyogre", grid: [4, 2], frames: [6, 7], ticks: [12, 24], stay: true
+            sheet: "Followers/KYOGRE", grid: [4, 4], frames: [8, 9, 10, 11], ticks: [9, 9, 9, 9], loops: :forever
           )
           eng.actor(:reshiram).play_clip(
-            sheet: "act_war1_reshiram", grid: [4, 2], frames: [6, 7], ticks: [12, 24], stay: true
+            sheet: "Followers/RESHIRAM", grid: [4, 4], frames: [4, 5, 6, 7], ticks: [9, 9, 9, 9], loops: :forever
           )
           eng.wait(1.15)
 
@@ -4796,12 +4806,12 @@ module Prismfall
           eng.spawn_actor(:kestrel,   sheet: "KESTREL",              tx: 52.4, ty: 25.4, dir: :up, is_charset: true)
           eng.actor(:valen).set_cell(0)
 
-          # Bound Arceus suspended high above terrace framed by pure-pixel Golden Astral Rune Seals!
-          eng.spawn_actor(:arceus, sheet: "act_ch21_arceus_bound", tx: 48.5, ty: 21.0,
-                          grid: [4, 2], is_charset: false, z_bias: 35)
+          # Bound Arceus suspended high above terrace using native animated 4x4 HGSS Follower sprite!
+          eng.spawn_actor(:arceus, sheet: "Followers/ARCEUS", tx: 48.5, ty: 21.0,
+                          dir: :down, grid: [4, 4], is_charset: true, z_bias: 35)
           eng.actor(:arceus).play_clip(
-            sheet: "act_ch21_arceus_bound", grid: [4, 2], frames: [0, 1, 0, 1],
-            ticks: [10, 10, 10, 10], loops: :forever
+            sheet: "Followers/ARCEUS", grid: [4, 4], frames: [0, 1, 2, 3],
+            ticks: [8, 8, 8, 8], loops: :forever
           )
           eng.spawn_vfx(:locks_main, sheet: "pf_vfx_w3_arceus_locks", tx: 48.5, ty: 19.6,
                         grid: [4, 2], frames: [0, 1], ticks: [9, 9], loops: :forever,
@@ -4859,8 +4869,9 @@ module Prismfall
                         grid: [4, 2], frames: [2, 3], ticks: [10, 12], stay: :forever,
                         blend: :add, scale: 1.12, z_layer: :above)
           eng.actor(:arceus).play_clip(
-            sheet: "act_ch21_arceus_bound", grid: [4, 2], frames: [2, 3], ticks: [14, 16], stay: true
+            sheet: "Followers/ARCEUS", grid: [4, 4], frames: [0, 1, 2, 3], ticks: [4, 4, 4, 4], loops: :forever
           )
+          eng.actor(:arceus).tremble(duration: 1.40, amp: 2.0, freq: 34.0)
 
           # Continuous spiraling pure-pixel divine light pillar (ZERO flat pink rectangle!)
           eng.play_se("Anim/Charge_Beam", volume: 95)
@@ -4972,8 +4983,8 @@ module Prismfall
 
           # Freed Radiant Arceus descends serenely IN FRONT OF pure-pixel golden starburst (:floor z=5 BEHIND Arceus!)
           eng.actor(:arceus).play_clip(
-            sheet: "act_ch21_arceus_bound", grid: [4, 2], frames: [4, 5, 6, 7],
-            ticks: [7, 8, 10, 24], stay: true
+            sheet: "Followers/ARCEUS", grid: [4, 4], frames: [0, 1, 2, 3],
+            ticks: [10, 10, 10, 10], loops: :forever
           )
           eng.actor(:arceus).move_to(48.5, 21.8, duration: 1.40, walk: false, ease: :out_cubic)
           eng.spawn_vfx(:arceus_dawn, sheet: "pf_vfx_w3_prism_light", tx: 48.5, ty: 20.6,

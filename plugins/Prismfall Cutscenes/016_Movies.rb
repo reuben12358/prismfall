@@ -193,11 +193,11 @@ module Prismfall
       # Sakuga NPC Fight #4 (Act III Clash): Warden Ilsa vs Warden Sigrun on canon Map 343
       :CH13_ILSA_VS_SIGRUN_SAKUGA => { :play => :play_ch13_ilsa_vs_sigrun_sakuga, :staged => [343], :canon => [343],
                                        :aliases => [:ILSA_SIGRUN_SAKUGA, :TRIBUNAL_CLASH] },
-      # Sakuga Story Fight #5 (Act II Climax): Rowan Unmasking & Trevenant Protect/Wood Hammer on canon Map 263
-      :CH09_ROWAN_UNMASKING_SAKUGA => { :play => :play_ch09_rowan_unmasking_sakuga, :staged => [263], :canon => [263],
+      # Sakuga Story Fight #5 (Act II Climax): Rowan Unmasking Shot-4 Insert on canon Map 264 (Reliquary)
+      :CH09_ROWAN_UNMASKING_SAKUGA => { :play => :play_ch09_rowan_unmasking_sakuga, :staged => [264], :canon => [264],
                                         :aliases => [:ROWAN_SAKUGA, :CH09_ROWAN_SAKUGA] },
-      # Sakuga Story Fight #6 (Act III Crisis): Kyogre Origin Pulse vs Milotic Mirror Coat & Lapras Freeze-Dry on canon Map 309
-      :CH11_KYOGRE_HARBOR_SAKUGA => { :play => :play_ch11_kyogre_harbor_sakuga, :staged => [309], :canon => [309],
+      # Sakuga Story Fight #6 (Act III Crisis): Kyogre Breach at Tower Four on canon Map 300 (Rimeholt Harbour)
+      :CH11_KYOGRE_HARBOR_SAKUGA => { :play => :play_ch11_kyogre_harbor_sakuga, :staged => [300], :canon => [300],
                                       :aliases => [:KYOGRE_SAKUGA, :CH11_KYOGRE_SAKUGA] }
     }
 

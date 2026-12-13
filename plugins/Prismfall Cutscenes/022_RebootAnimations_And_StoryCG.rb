@@ -910,17 +910,26 @@ module PrismfallCutscenes
       vfx.bitmap = vfx_bmp
       vfx.z = 10
 
-      # Standard Aegislash returns first (Mega Evolves LIVE into Eclipse Sovereign on Shield Break #1!)
-      aegi_bmp = pbResolveBitmap("Graphics/Pokemon/Front/AEGISLASH") ?
-                   (RPG::Cache.load_bitmap("Graphics/Pokemon/Front/", "AEGISLASH") rescue nil) : nil
+      # Standard Aegislash returns first using native animated 4x4 HGSS Follower sprite!
+      # (Mega Evolves LIVE into Eclipse Sovereign on Shield Break #1!)
+      aegi_is_follower = false
+      aegi_bmp = if pbResolveBitmap("Graphics/Characters/Followers/AEGISLASH")
+                   aegi_is_follower = true
+                   (RPG::Cache.load_bitmap("Graphics/Characters/Followers/", "AEGISLASH") rescue nil)
+                 elsif pbResolveBitmap("Graphics/Pokemon/Front/AEGISLASH")
+                   (RPG::Cache.load_bitmap("Graphics/Pokemon/Front/", "AEGISLASH") rescue nil)
+                 end
+      aegi_cw = aegi_bmp ? (aegi_is_follower ? aegi_bmp.width / 4 : aegi_bmp.width) : 64
+      aegi_ch = aegi_bmp ? (aegi_is_follower ? aegi_bmp.height / 4 : aegi_bmp.height) : 64
       if aegi_bmp
         mon.bitmap = aegi_bmp
-        mon.ox = aegi_bmp.width / 2
-        mon.oy = aegi_bmp.height / 2
+        mon.src_rect.set(0, aegi_is_follower ? aegi_ch : 0, aegi_cw, aegi_ch)
+        mon.ox = aegi_cw / 2
+        mon.oy = aegi_ch / 2
         mon.x  = w + 64
         mon.y  = 48
-        mon.zoom_x = (aegi_bmp.width <= 104) ? 1.50 : 1.0
-        mon.zoom_y = (aegi_bmp.height <= 104) ? 1.50 : 1.0
+        mon.zoom_x = aegi_is_follower ? 1.85 : ((aegi_cw <= 104) ? 1.50 : 1.0)
+        mon.zoom_y = aegi_is_follower ? 1.85 : ((aegi_ch <= 104) ? 1.50 : 1.0)
         mon.z  = 14
         mon.opacity = 0
       else
@@ -1045,6 +1054,12 @@ module PrismfallCutscenes
         end
 
         if mon.visible
+          if aegi_is_follower
+            # Row 1 (:left) while swooping in from upper right; snaps to Row 0 (:down) upon halting beside Kestrel!
+            a_row = (f < 34) ? 1 : 0
+            a_col = (f / 5) % 4
+            mon.src_rect.set(a_col * aegi_cw, a_row * aegi_ch, aegi_cw, aegi_ch)
+          end
           mon.x = cur_x
           mon.y = cur_y
           mon.opacity = [(f * 16), 255].min

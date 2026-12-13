@@ -30,28 +30,43 @@ module Prismfall
       return (!suf.empty? && pbResolveBitmap("Graphics/Titles/#{cand}")) ? cand : base
     end
 
-    def self.current_title_name(base: "title")
+    @cached_sig = nil
+    @cached_state = [0, false, false]
+
+    def self.peek_save_state
+      return [0, false, false] unless defined?(SaveData) && SaveData.exists?
+      path = SaveData::FILE_PATH
+      st = File.stat(path) rescue nil
+      return [0, false, false] unless st
+      sig = [path, st.mtime.to_i, st.size]
+      return @cached_state if @cached_sig == sig
       chapter = 0
       postgame = false
       ruin = false
       begin
-        if defined?(SaveData) && SaveData.exists?
-          save = SaveData.read_from_file(SaveData::FILE_PATH)
-          if save.is_a?(Hash)
-            vars = save[:variables]
-            sws  = save[:switches]
-            chapter  = vars[102].to_i if vars && vars.respond_to?(:[])
-            postgame = !!sws[160]     if sws  && sws.respond_to?(:[])
-            pf = save[:prismfall]
-            if pf && pf.respond_to?(:narrative) && pf.narrative.is_a?(Hash)
-              ruin = !!pf.narrative[:ruin_route]
-              postgame ||= !!pf.narrative[:postgame]
-            end
+        # Read-only Marshal peek: avoids SaveData.read_from_file conversions/writes on title renders.
+        save = File.open(path, "rb") { |f| Marshal.load(f) }
+        if save.is_a?(Hash)
+          vars = save[:variables]
+          sws  = save[:switches]
+          chapter  = vars[102].to_i if vars && vars.respond_to?(:[])
+          postgame = !!sws[160]     if sws  && sws.respond_to?(:[])
+          pf = save[:prismfall]
+          if pf && pf.respond_to?(:narrative) && pf.narrative.is_a?(Hash)
+            ruin = !!pf.narrative[:ruin_route]
+            postgame ||= !!pf.narrative[:postgame]
           end
         end
       rescue StandardError
         # Corrupt/incompatible save falls back gracefully to Act I title.png
       end
+      @cached_sig = sig
+      @cached_state = [chapter, postgame, ruin]
+      return @cached_state
+    end
+
+    def self.current_title_name(base: "title")
+      chapter, postgame, ruin = peek_save_state
       return title_name_for(chapter: chapter, postgame: postgame, ruin: ruin, base: base)
     end
   end
