@@ -94,3 +94,16 @@ Installed in `plugins/Prismfall Cutscenes/018_ExpressiveDialogue.rb` (hooks `Por
   - **True Highs & Lows + Soulful Composition:** Study Silver GSC Rival v.II (`191 BPM`, `8` unique chords), Corbeau (`199 BPM`, `7.9 dB` RMS swing, `21.4 dB` Sub swing), and Rogue Mega (`173 BPM`). Hold back brightness in Verse 1 (`hi -9 to -6.5 dB`), carve out Pre-Drop lows (`sub -21 dB`), then explode at `~0:45` (`sub +19 dB` AND `hi/air +7 dB` simultaneously!). Use real SoundFont instruments (`MuseScore_General_Full.sf3` + `Red_Zeppelin_4_LV2.sf2`), expressive 2-octave leaping motifs with chromatic passing tones & call-response counter-melodies, and GlitchxCity's signature quarter-note off-beat sidechain bounce (`0.55 → 0.98`).
   - **Game Soundbytes MUST Be Unnoticeable (LOCKED):** NEVER expose game soundbytes to fill dead space! GlitchxCity's ear-candy sits **`-15 to -18 dB` below the full mix**, bandpass-filtered and tucked strictly inside crash/snare transients so it adds subconscious Pokémon DNA without distracting.
   - **Honesty:** Always report audio honestly as measured/spectrogram-audited only (agent cannot hear audio).
+
+
+## Sakuga v4 Policy, Type-Chart Law, Kestrel v13 OST & Silver K1–K4 Lock (2026-12-13)
+- **Natural Cut-In Usage ONLY (LOCKED):** Do NOT spam command cut-ins in every fight! Keep cut-ins ONLY where dramatic showmanship fits naturally (**Ch01 Kaito Exhibition Match** + **Ch20 Kestrel Unbound Overdrive Climax**). **NEVER** force command cut-ins into stealth/ambush or grounded scenes (**Ch17 Nyx**, **Ch05 Valen Spire**, **Ch13 Ilsa vs. Sigrun**, **Ch09B Rowan**, **Ch11 Kyogre**).
+- **100% Pokémon Type-Chart Accuracy Law (LOCKED):** NEVER animate a move into an immune type!
+  - Ch13 Ilsa vs. Sigrun: Garchomp uses **Steel-type Iron Head** (`2× SE` vs. Fairy Mega Gardevoir, NEVER Dragon Rush into Fairy!) clashing with Mega Gardevoir's **Moonblast** (`2× SE` vs. Dragon).
+  - Ch05 Valen Spire: Gallade uses **Night Slash** (Dark `2× SE` vs. Ghost Chandelure) + **Sacred Sword** (Fighting `2× SE` vs. Dark Houndoom; NEVER Psycho Cut into Dark!).
+  - Ch11 Kyogre Harbor: Lapras counters Kyogre with **Freeze-Dry** (Ice `2× SE` vs. Water!).
+- **Kinetic Sakuga Pacing:** Keep combat crisp and energetic (~30–35% faster than v12's overly slow holds).
+- **Kestrel Music Lock (2026-12-13):**
+  - **K1–K4 Regular Rival Fights (`[RIVAL_KESTREL]`, Acts I–IV):** **`Battle - Kestrel.ogg`** = **GlitchxCity's Silver GSC Rival v.II Remix** (`-13.6 LUFS`, `-4.2 dBTP`, `LOOPSTART=0`, credited in `docs/CREDITS.md`).
+  - **K5 Act V Climactic Finale (`Battle - Kestrel Unbound.ogg`):** Original v13 **8-Movement Anthem** (`compose_kestrel_v13_anthem.py`, 190 BPM `Fm → Gm +2st`, `-13.2 LUFS`, `LRA 7.3 LU`, `seam_diff=0.0`) — built directly on v12 with ZERO copy-paste repetition across all 8 movements (Intro Ostinato, V1, Pre-Drop, Drop 1A, Drop 1B Guitar-vs-Violin Duel + Major Lift, Half-Time V2, 3+3+2 Hemiola Bridge, G-Minor Drop 2A Descant + Neoclassical Shred Drop 2B).
+  - **Post-Battle Resolution:** `Mood - Kestrel Dawn.ogg`.

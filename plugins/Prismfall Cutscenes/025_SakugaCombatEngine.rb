@@ -122,8 +122,11 @@ module Prismfall
       DEX_TO_SPECIES = {
         "057"   => "PRIMEAPE",
         "068"   => "MACHAMP",
+        "131"   => "LAPRAS",
         "229"   => "HOUNDOOM",
         "282_1" => "GARDEVOIR_1",
+        "350"   => "MILOTIC",
+        "382"   => "KYOGRE",
         "437"   => "BRONZONG",
         "445"   => "GARCHOMP",
         "448"   => "LUCARIO",
@@ -133,7 +136,8 @@ module Prismfall
         "571"   => "ZOROARK",
         "609"   => "CHANDELURE",
         "623"   => "GOLURK",
-        "681_1" => "AEGISLASH_1"
+        "681_1" => "AEGISLASH_1",
+        "709"   => "TREVENANT"
       }.freeze
 
       def bitmap_available?(path)
@@ -208,6 +212,9 @@ module Prismfall
         when "448"   then 0   # Lucario
         when "068"   then 0   # Machamp
         when "057"   then 4   # Primeape
+        when "131"   then 3   # Lapras
+        when "350"   then 5   # Milotic
+        when "382"   then 14  # Kyogre (breaching icy sea surface)
         when "437"   then 16  # Bronzong (hovering bronze bell)
         when "475"   then 1   # Gallade
         when "609"   then 12  # Chandelure (hovering chandelier)
@@ -215,6 +222,7 @@ module Prismfall
         when "282_1" then 6   # Mega Gardevoir
         when "282"   then 3   # Gardevoir
         when "445"   then 1   # Garchomp
+        when "709"   then 4   # Trevenant
         when "149"   then 1   # Dragonite
         when "359_1" then 2   # Mega Absol
         when "212_1" then 1   # Mega Scizor
@@ -1168,14 +1176,16 @@ module Prismfall
     Engine.prepend(SakugaExtensions)
 
     #===========================================================================
-    # FLAGSHIP SAKUGA NPC FIGHT #1 (v3 — Anime Move Poses, Back-Facing Golurk!):
+    # FLAGSHIP SAKUGA NPC FIGHT #1 (v4 — Snappy Kinetic Pace, Zero Forced Cut-In!):
     # "UNDERVEIL NOCTURNE — NYX'S SHADOW INTERCEPT" (Canon Ch17, Map 433)
     #
-    # - Nyx (redrawn Gen-5 B2W2 shadow-broker OW) + Weavile & Zoroark (Front, facing South)
-    # - Meridian Directorate (redrawn OW) + Golurk (Back sprite, facing NORTH toward Nyx!)
-    # - Authentic anime Pokémon moves: Shadow Punch fist, Ice Shard, Golurk canon
-    #   rocket-jet hover & Flash Cannon, Zoroark Illusion smoke + Night Daze,
-    #   Weavile Night Slash — ZERO Super Saiyan, ZERO SFX spam!
+    # - Nyx (shadow-broker OW) + Weavile & Zoroark (Front, facing South)
+    # - Meridian Directorate + Golurk (Back sprite, facing NORTH toward Nyx!)
+    # - Type-chart verified: Golurk Shadow Punch (dodged) & Flash Cannon (dodged);
+    #   Weavile Ice Shard (2x SE vs Ground Golurk), Zoroark Night Daze (2x SE vs
+    #   Ghost Golurk), Weavile Night Slash (2x SE vs Ghost Golurk).
+    # - NO forced command cut-in: Nyx gives a silent 1-step shadow gesture + sharp
+    #   indigo flash, then Zoroark & Weavile execute ruthlessly at snappy anime pace!
     #===========================================================================
     module_function
 
@@ -1192,173 +1202,169 @@ module Prismfall
         end
 
         eng.play_bgm("Battle - Gym Leader", volume: 82)
-        eng.letterbox(true, height: 28, duration: 0.45)
-        eng.set_tone(-14, -18, 12, 18, duration: 0.45)
+        eng.letterbox(true, height: 28, duration: 0.28)
+        eng.set_tone(-14, -18, 12, 18, duration: 0.28)
 
         nyx = eng.spawn_actor(:nyx, sheet: "NYX", tx: 11.0, ty: 6.4, dir: :down)
         cap = eng.spawn_actor(:cap, sheet: "trainer_MERIDIAN_DIRECTORATE", tx: 11.0, ty: 19.0, dir: :up)
 
-        # Beat 1: Nyx steps smoothly down the crimson dais (new sleek Gen-5 sprite!)
+        # Beat 1: Nyx steps smoothly down the crimson dais
         eng.set_camera_tile(11.0, 9.2)
-        nyx.move_to(11.0, 9.2, duration: 0.90, walk: true, dir: :down)
-        eng.wait(0.95)
+        nyx.move_to(11.0, 9.2, duration: 0.58, walk: true, dir: :down)
+        eng.wait(0.60)
         eng.say(:NYX, :smug, "You brought a siege automaton down my back stairs?")
 
         # Beat 2: Pan south to Meridian Breacher -> releases Golurk FACING NORTH (side: :back!)
-        eng.pan_camera_to(11.0, 16.0, duration: 0.65, ease: :in_out)
-        eng.wait(0.68)
+        eng.pan_camera_to(11.0, 16.0, duration: 0.42, ease: :in_out)
+        eng.wait(0.44)
         eng.play_se("Battle throw", volume: 80)
         eng.spawn_vfx("g_ball", sheet: "Light1", tx: 11.0, ty: 15.8,
                       grid: [5, 3], frames: [5, 6, 7, 8, 9], ticks: 2, blend: :add, scale: 0.58)
-        eng.wait(0.22)
-        # Golurk spawns with side: :back so it faces UP/NORTH directly at Nyx — NEVER at its own trainer!
+        eng.wait(0.14)
         golurk = eng.spawn_battler(:golurk, dex: "623", tx: 11.0, ty: 15.8,
-                                   scale: 0.88, side: :back, anim_fps: 22.0)
+                                   scale: 0.88, side: :back, anim_fps: 24.0)
         eng.play_mon_cry(:GOLURK, volume: 80)
-        eng.shake(power: 3.5, duration: 0.25)
-        eng.wait(0.75)
+        eng.shake(power: 3.5, duration: 0.18)
+        eng.wait(0.42)
 
         # Beat 3: Pull back to full battle court -> Nyx deploys Weavile & Zoroark facing SOUTH!
-        eng.pan_camera_to(11.0, 13.4, duration: 0.58, ease: :in_out)
-        eng.wait(0.55)
+        eng.pan_camera_to(11.0, 13.4, duration: 0.38, ease: :in_out)
+        eng.wait(0.36)
         eng.play_se("Battle throw", volume: 80)
         weavile = eng.spawn_battler(:weavile, dex: "461", tx: 8.6, ty: 12.1,
                                     scale: 0.72, side: :front, anim_fps: 24.0)
         zoroark = eng.spawn_battler(:zoroark, dex: "571", tx: 13.4, ty: 12.1,
                                     scale: 0.76, side: :front, anim_fps: 24.0)
         eng.spawn_vfx("nyx_in_l", sheet: "pf_vfx_pokemon_moves", tx: 8.6, ty: 11.9,
-                      grid: [4, 5], frames: [16, 17], ticks: 3, scale: 0.85)
+                      grid: [4, 5], frames: [16, 17], ticks: 2, scale: 0.85)
         eng.spawn_vfx("nyx_in_r", sheet: "pf_vfx_pokemon_moves", tx: 13.4, ty: 11.9,
-                      grid: [4, 5], frames: [16, 17], ticks: 3, scale: 0.85)
+                      grid: [4, 5], frames: [16, 17], ticks: 2, scale: 0.85)
         eng.play_mon_cry(:WEAVILE, volume: 78)
-        eng.wait(0.85)
+        eng.wait(0.48)
 
-        # Beat 4: GOLURK SHADOW PUNCH! Raises violet ghostly gauntlet (F1) -> launches clenched spectral fist NORTH!
+        # Beat 4: GOLURK SHADOW PUNCH! Raises violet gauntlet (F1) -> launches spectral fist NORTH!
         golurk.set_pose_sheet!("pf_pose_golurk_back_attack", frame_idx: 0, foot_pad: 8)
-        eng.wait(0.24)
+        eng.wait(0.14)
         golurk.set_pose_frame!(1)
         eng.play_se("Anim/Darkness6", volume: 78, pitch: 96)
-        eng.wait(0.45)
+        eng.wait(0.28)
         eng.fire_projectile!(:golurk, to_tx: 8.8, to_ty: 11.8,
                              sheet: "pf_vfx_pokemon_moves", grid: [4, 5], frames: [0, 1, 2, 3],
-                             duration: 0.44, scale: 0.95, ticks: 2, blend: :normal,
+                             duration: 0.28, scale: 0.95, ticks: 2, blend: :normal,
                              launch_se: "Anim/Blow5", launch_pitch: 92,
                              hit_se: "Battle damage normal", hit_pitch: 95)
-        weavile.hop(height: 18, duration: 0.36)
-        weavile.move_to(7.4, 12.6, duration: 0.36, ease: :out_cubic)
-        eng.wait(0.26)
+        weavile.hop(height: 18, duration: 0.24)
+        weavile.move_to(7.4, 12.6, duration: 0.24, ease: :out_cubic)
+        eng.wait(0.16)
         eng.spawn_vfx("sp_hit", sheet: "pf_vfx_pokemon_moves", tx: 8.8, ty: 11.8,
-                      grid: [4, 5], frames: [18, 19], ticks: 3, blend: :add, scale: 0.85)
+                      grid: [4, 5], frames: [18, 19], ticks: 2, blend: :add, scale: 0.85)
         eng.stamp_ground_scar(8.8, 12.1, variant: 0, scale: 0.72)
-        eng.shake(power: 4.5, duration: 0.24)
+        eng.shake(power: 4.5, duration: 0.18)
         golurk.clear_pose_sheet!
-        eng.wait(0.45)
+        eng.wait(0.26)
 
-        # Beat 5: WEAVILE ICE SHARD COUNTER! Twin crystalline ice spears ping off Golurk's iron shoulder!
-        weavile.squash_to(1.12, 0.88, duration: 0.14)
-        eng.wait(0.14)
-        weavile.squash_to(1.0, 1.0, duration: 0.14)
+        # Beat 5: WEAVILE ICE SHARD COUNTER! (Ice = 2x SUPER EFFECTIVE vs Ground/Ghost Golurk!)
+        weavile.squash_to(1.12, 0.88, duration: 0.09)
+        eng.wait(0.09)
+        weavile.squash_to(1.0, 1.0, duration: 0.09)
         2.times do |ii|
           eng.fire_projectile!(:weavile, to_tx: 10.6 + ii * 0.7, to_ty: 15.5,
                                sheet: "pf_vfx_pokemon_moves", grid: [4, 5], frames: [7],
-                               duration: 0.28, scale: 0.82, blend: :add,
+                               duration: 0.20, scale: 0.82, blend: :add,
                                launch_se: (ii == 0 ? "Anim/Ice8" : nil), launch_pitch: 108,
-                               hit_se: "Battle damage weak", hit_pitch: 105)
-          eng.wait(0.16)
+                               hit_se: "Battle damage super", hit_pitch: 105)
+          eng.wait(0.10)
         end
-        golurk.flash_color(170, 235, 255, 165, duration: 0.22)
-        eng.wait(0.55)
+        golurk.flash_color(170, 235, 255, 175, duration: 0.16)
+        eng.wait(0.32)
 
-        # Beat 6: CANON ANIME GOLURK ROCKET-JET THRUSTER HOVER -> FLASH CANNON! (Zero Super Saiyan!)
+        # Beat 6: CANON ANIME GOLURK ROCKET-JET THRUSTER HOVER -> FLASH CANNON! (Steel vs Ice/Dark, dodged!)
         golurk.set_pose_sheet!("pf_pose_golurk_back_attack", frame_idx: 2, foot_pad: 8)
         eng.play_se("Fly", volume: 82, pitch: 86)
-        golurk.crouch_to(-22.0, duration: 0.42)
-        eng.wait(0.62)
-        golurk.crouch_to(0.0, duration: 0.22)
-        eng.wait(0.24)
+        golurk.crouch_to(-22.0, duration: 0.28)
+        eng.wait(0.38)
+        golurk.crouch_to(0.0, duration: 0.14)
+        eng.wait(0.15)
         golurk.set_pose_frame!(3)
         eng.play_se("Beam charge", volume: 80, pitch: 105)
-        eng.wait(0.44)
+        eng.wait(0.26)
         eng.fire_projectile!(:golurk, to_tx: 11.0, to_ty: 10.8,
                              sheet: "pf_vfx_pokemon_moves", grid: [4, 5], frames: [4],
-                             duration: 0.34, scale: 1.15, blend: :add,
+                             duration: 0.24, scale: 1.15, blend: :add,
                              launch_se: "Beam fire", launch_pitch: 104,
                              hit_se: nil)
-        weavile.move_to(7.8, 13.8, duration: 0.34, ease: :out_cubic)
-        zoroark.move_to(14.0, 13.6, duration: 0.34, ease: :out_cubic)
-        eng.shake(power: 5.0, duration: 0.28)
-        eng.wait(0.48)
-        golurk.clear_pose_sheet!
-        eng.wait(0.35)
-
-        # Beat 7: MOTIVATED NYX TACTICAL COMMAND CUT-IN!
-        eng.anime_cutin!("NYX",
-                         bg_color: Color.new(14, 8, 26, 255),
-                         bg_mid: Color.new(44, 16, 62, 255),
-                         accent: Color.new(212, 92, 255, 255),
-                         duration: 1.25, se: "Ace Eye-Flash Zing", crop_y: 4,
-                         caption: "NYX: \"Zoroark, Illusion. Weavile — Night Slash.\"")
-
-        # Beat 8: ZOROARK ILLUSION SMOKE SWAP + NIGHT DAZE!
-        eng.spawn_vfx("il_smoke_z", sheet: "pf_vfx_pokemon_moves", tx: 14.0, ty: 13.5,
-                      grid: [4, 5], frames: [16, 17], ticks: 3, scale: 1.15)
-        eng.spawn_vfx("il_smoke_f", sheet: "pf_vfx_pokemon_moves", tx: 11.0, ty: 14.3,
-                      grid: [4, 5], frames: [16, 17], ticks: 3, scale: 1.15)
-        eng.play_se("Anim/Darkness2", volume: 78, pitch: 108)
-        zoroark.set_tile(11.0, 14.3)
+        weavile.move_to(7.8, 13.8, duration: 0.24, ease: :out_cubic)
+        zoroark.move_to(14.0, 13.6, duration: 0.24, ease: :out_cubic)
+        eng.shake(power: 5.0, duration: 0.20)
         eng.wait(0.28)
+        golurk.clear_pose_sheet!
+        eng.wait(0.18)
+
+        # Beat 7: SILENT SHADOW-OPS SIGNAL (NO forced cut-in! Subtle 1-step forward + sharp dark flash!)
+        nyx.move_to(11.0, 9.8, duration: 0.22, walk: true, dir: :down)
+        eng.play_se("Anim/Darkness2", volume: 80, pitch: 112)
+        eng.flash(color: [148, 62, 224], power: 92, duration: 0.14)
+        eng.wait(0.22)
+
+        # Beat 8: ZOROARK ILLUSION SMOKE SWAP + NIGHT DAZE! (Dark = 2x SE vs Ghost Golurk!)
+        eng.spawn_vfx("il_smoke_z", sheet: "pf_vfx_pokemon_moves", tx: 14.0, ty: 13.5,
+                      grid: [4, 5], frames: [16, 17], ticks: 2, scale: 1.15)
+        eng.spawn_vfx("il_smoke_f", sheet: "pf_vfx_pokemon_moves", tx: 11.0, ty: 14.3,
+                      grid: [4, 5], frames: [16, 17], ticks: 2, scale: 1.15)
+        zoroark.set_tile(11.0, 14.3)
+        eng.wait(0.18)
 
         zoroark.set_pose_sheet!("pf_pose_zoroark_nightdaze", frame_idx: 1, foot_pad: 10)
         eng.play_mon_cry(:ZOROARK, volume: 78)
-        eng.wait(0.42)
+        eng.wait(0.26)
         zoroark.set_pose_frame!(2)
         eng.play_se("Anim/Darkness6", volume: 86, pitch: 88)
-        golurk.flash_color(245, 72, 130, 195, duration: 0.30)
-        eng.knockback_slide!(:golurk, 11.0, 16.5, duration: 0.36, arc_h: 8.0)
-        eng.shake(power: 6.5, duration: 0.30)
-        eng.wait(0.32)
+        golurk.flash_color(245, 72, 130, 195, duration: 0.22)
+        eng.knockback_slide!(:golurk, 11.0, 16.5, duration: 0.24, arc_h: 8.0)
+        eng.shake(power: 6.5, duration: 0.22)
+        eng.wait(0.20)
         zoroark.set_pose_frame!(3)
-        eng.wait(0.24)
+        eng.wait(0.14)
         zoroark.clear_pose_sheet!
-        zoroark.move_to(13.6, 13.0, duration: 0.32, ease: :out_cubic)
+        zoroark.move_to(13.6, 13.0, duration: 0.22, ease: :out_cubic)
 
-        # Beat 9: WEAVILE NIGHT SLASH FINISHER! (ONE earned anime climax impact!)
+        # Beat 9: WEAVILE NIGHT SLASH FINISHER! (Dark = 2x SE vs Ghost Golurk! ONE earned impact!)
         weavile.set_pose_sheet!("pf_pose_weavile_nightslash", frame_idx: 1, foot_pad: 10)
-        eng.wait(0.34)
+        eng.wait(0.22)
         weavile.set_pose_frame!(2)
-        eng.lunge_strike!(:weavile, 11.0, 15.6, duration: 0.24, ghosts: 5,
+        eng.lunge_strike!(:weavile, 11.0, 15.6, duration: 0.18, ghosts: 5,
                           ghost_tint: Color.new(165, 58, 255, 195), se: "Cut", pitch: 106, settle: false)
         eng.spawn_vfx("ns_slash", sheet: "pf_vfx_pokemon_moves", tx: 11.0, ty: 15.7,
                       grid: [4, 5], frames: [8, 9], ticks: 2, blend: :add, scale: 1.35)
-        eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.14,
+        eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.10,
                           se: "PF_SFX_BlackFlash", se2: nil,
-                          shake_power: 10.0, shake_dur: 0.38)
+                          shake_power: 10.0, shake_dur: 0.28)
         eng.stamp_ground_scar(11.0, 16.5, variant: 1, scale: 0.92)
-        golurk.flash_color(255, 120, 255, 220, duration: 0.36)
-        golurk.tremble(duration: 0.55, amp: 3.5, freq: 44.0)
-        eng.wait(0.34)
-        weavile.set_pose_frame!(3)
+        golurk.flash_color(255, 120, 255, 220, duration: 0.24)
+        golurk.tremble(duration: 0.36, amp: 3.5, freq: 44.0)
         eng.wait(0.22)
+        weavile.set_pose_frame!(3)
+        eng.wait(0.14)
         weavile.clear_pose_sheet!
-        weavile.move_to(8.8, 12.6, duration: 0.42, ease: :out_cubic)
-        eng.wait(0.65)
+        weavile.move_to(8.8, 12.6, duration: 0.28, ease: :out_cubic)
+        eng.wait(0.38)
 
         # Beat 10: Breacher recalls defeated Golurk & retreats; Nyx delivers closing line
-        eng.pan_camera_to(11.0, 14.2, duration: 0.48, ease: :out_cubic)
-        cap.show_emote(:shock, duration: 0.55)
+        eng.pan_camera_to(11.0, 14.2, duration: 0.32, ease: :out_cubic)
+        cap.show_emote(:shock, duration: 0.38)
         eng.play_se("Battle recall", volume: 82)
         eng.spawn_vfx("g_recall", sheet: "Light1", tx: 11.0, ty: 16.5,
                       grid: [5, 3], frames: [5, 6, 7, 8], ticks: 2, blend: :add, scale: 0.55)
         golurk.visible = false
-        cap.move_to(11.0, 19.8, duration: 0.72, walk: true, dir: :down)
-        eng.wait(0.75)
+        cap.move_to(11.0, 19.8, duration: 0.48, walk: true, dir: :down)
+        eng.wait(0.50)
         cap.visible = false
 
         eng.say(:NYX, :smug, "Tell Voss his freight-shaft toys cost more than they're worth.")
         eng.say(:NYX, :neutral, "Down here, shadows bite first.")
-        eng.wait(0.40)
-        eng.letterbox(false, duration: 0.42)
-        eng.wait(0.28)
+        eng.wait(0.24)
+        eng.letterbox(false, duration: 0.28)
+        eng.wait(0.18)
       ensure
         hidden_events.each { |ev, was| ev.transparent = was rescue nil }
         eng.dispose
@@ -1638,12 +1644,15 @@ module Prismfall
 
     #===========================================================================
     # SAKUGA NPC FIGHT #2 (EARLY-GAME ACT I — Map 111 Accord Proving Ring):
-    # "ONE AGAINST TWO — KAITO REN'S AURA PROVING" (Sakuga v3!)
+    # "ONE AGAINST TWO — KAITO REN'S AURA PROVING" (Sakuga v4!)
     #
-    # FLIPPED PER REUBEN'S FEEDBACK: TWO rogue Blackbelt challengers (Machamp +
-    # Primeape) ambush Kaito's SOLO Lucario 2v1! Kaito stays ice-calm, dodges
-    # Machamp's Cross Chop + Primeape's lunge, commands Aura Sphere (motivated
-    # cut-in!), and Lucario executes full anime cupped-hands Aura Sphere!
+    # - TWO rogue Blackbelt challengers (Machamp + Primeape) ambush Kaito's SOLO
+    #   Lucario 2v1!
+    # - Type-chart verified: Machamp Cross Chop (Fighting vs Steel/Fighting = 2x SE,
+    #   dodged!), Primeape rush (parried!), Lucario Aura Sphere (Fighting vs Fighting
+    #   = neutral valid!).
+    # - KEPT natural exhibition cut-in (KAITO) + 100% clean 2-arm anime Lucario
+    #   Aura Sphere + ~30-35% faster kinetic pacing!
     #===========================================================================
     def play_ch01_kaito_dojo_sakuga(capture_dir: nil, capture_fps: 30)
       eng = Engine.new(capture_dir: capture_dir, capture_fps: capture_fps)
@@ -1658,15 +1667,14 @@ module Prismfall
         end
 
         eng.play_bgm("Battle - Gym Leader", volume: 82)
-        eng.letterbox(true, height: 28, duration: 0.42)
-        eng.set_tone(6, -2, -10, 6, duration: 0.42)
+        eng.letterbox(true, height: 28, duration: 0.28)
+        eng.set_tone(6, -2, -10, 6, duration: 0.28)
 
-        # Kaito ALONE on the left vs. TWO hot-headed challengers ganging up on the right!
         kaito  = eng.spawn_actor(:kaito, sheet: "KAITO", tx: 5.8, ty: 12.6, dir: :right)
         chall1 = eng.spawn_actor(:chall1, sheet: "trainer_BLACKBELT", tx: 14.4, ty: 11.4, dir: :left)
         chall2 = eng.spawn_actor(:chall2, sheet: "trainer_BLACKBELT", tx: 14.4, ty: 13.8, dir: :left)
         eng.set_camera_tile(10.0, 12.6)
-        eng.wait(0.45)
+        eng.wait(0.28)
 
         # Beat 1: Both challengers throw out Machamp & Primeape 2-on-1!
         eng.play_se("Battle throw", volume: 80)
@@ -1674,104 +1682,101 @@ module Prismfall
                       grid: [5, 3], frames: [5, 6, 7, 8, 9], ticks: 2, blend: :add, scale: 0.56)
         eng.spawn_vfx("ch2_in", sheet: "Light1", tx: 12.2, ty: 13.8,
                       grid: [5, 3], frames: [5, 6, 7, 8, 9], ticks: 2, blend: :add, scale: 0.56)
-        eng.wait(0.22)
+        eng.wait(0.14)
         machamp  = eng.spawn_battler(:machamp, dex: "068", tx: 12.2, ty: 11.6,
-                                     scale: 0.80, mirror: false, anim_fps: 22.0)
+                                     scale: 0.80, mirror: false, anim_fps: 24.0)
         primeape = eng.spawn_battler(:primeape, dex: "057", tx: 12.2, ty: 13.8,
                                      scale: 0.72, mirror: false, anim_fps: 24.0)
         eng.play_mon_cry(:MACHAMP, volume: 78)
-        eng.wait(0.55)
+        eng.wait(0.32)
 
         # Kaito steps forward calmly and releases his SOLO Lucario (mirror: true -> faces RIGHT!)
-        kaito.move_to(6.2, 12.6, duration: 0.35, walk: true, dir: :right)
-        eng.wait(0.32)
+        kaito.move_to(6.2, 12.6, duration: 0.24, walk: true, dir: :right)
+        eng.wait(0.22)
         eng.play_se("Battle throw", volume: 80)
         eng.spawn_vfx("luc_in", sheet: "Light1", tx: 8.2, ty: 12.6,
                       grid: [5, 3], frames: [5, 6, 7, 8, 9], ticks: 2, blend: :add, scale: 0.58)
-        eng.wait(0.20)
+        eng.wait(0.14)
         lucario = eng.spawn_battler(:lucario, dex: "448", tx: 8.2, ty: 12.6,
                                     scale: 0.82, mirror: true, anim_fps: 24.0)
         eng.play_mon_cry(:LUCARIO, volume: 80)
-        eng.wait(0.70)
+        eng.wait(0.40)
 
-        # Beat 2: 2v1 AMBUSH! Machamp winds up Cross Chop (custom pose!) + Primeape darts in below!
+        # Beat 2: 2v1 AMBUSH! Machamp winds up Cross Chop + Primeape darts in below!
         machamp.set_pose_sheet!("pf_pose_machamp_crosschop", frame_idx: 1, foot_pad: 8)
-        eng.wait(0.38)
+        eng.wait(0.24)
         machamp.set_pose_frame!(2)
-        eng.lunge_strike!(:machamp, 9.5, 12.1, duration: 0.28, ghosts: 4,
+        eng.lunge_strike!(:machamp, 9.5, 12.1, duration: 0.20, ghosts: 4,
                           ghost_tint: Color.new(255, 165, 65, 180), se: "Anim/Blow5", pitch: 94, settle: false)
-        # Lucario sidesteps cleanly downward & dodges Machamp's Cross Chop!
-        lucario.hop(height: 14, duration: 0.28)
-        lucario.move_to(7.8, 13.6, duration: 0.28, ease: :out_cubic)
-        eng.wait(0.28)
+        lucario.hop(height: 14, duration: 0.20)
+        lucario.move_to(7.8, 13.6, duration: 0.20, ease: :out_cubic)
+        eng.wait(0.18)
         eng.stamp_ground_scar(9.4, 12.3, variant: 0, scale: 0.72)
-        eng.shake(power: 4.5, duration: 0.22)
+        eng.shake(power: 4.5, duration: 0.16)
         machamp.clear_pose_sheet!
-        machamp.move_to(11.8, 11.7, duration: 0.34, ease: :out_cubic)
+        machamp.move_to(11.8, 11.7, duration: 0.24, ease: :out_cubic)
 
-        # Primeape immediately rushes in from the right trying to catch Lucario off-balance!
-        eng.lunge_strike!(:primeape, 9.2, 13.6, duration: 0.26, ghosts: 4,
+        # Primeape rushes in -> Lucario parries & kicks it back beside Machamp!
+        eng.lunge_strike!(:primeape, 9.2, 13.6, duration: 0.18, ghosts: 4,
                           ghost_tint: Color.new(240, 190, 130, 175), se: "Anim/Fury Swipes", pitch: 106, settle: false)
-        # Lucario plants feet, absorbs/parries Primeape cleanly and kicks it back beside Machamp!
-        lucario.squash_to(1.15, 0.88, duration: 0.12)
+        lucario.squash_to(1.15, 0.88, duration: 0.08)
         eng.play_se("Battle damage normal", volume: 82, pitch: 108)
         eng.spawn_vfx("luc_parry", sheet: "pf_vfx_pokemon_moves", tx: 9.0, ty: 13.5,
                       grid: [4, 5], frames: [18, 19], ticks: 2, blend: :add, scale: 0.72)
-        primeape.flash_color(255, 240, 195, 185, duration: 0.20)
-        eng.knockback_slide!(:primeape, 11.9, 13.5, duration: 0.36, arc_h: 10.0)
-        lucario.squash_to(1.0, 1.0, duration: 0.14)
-        lucario.move_to(7.8, 12.6, duration: 0.32, ease: :out_cubic)
-        eng.wait(0.45)
+        primeape.flash_color(255, 240, 195, 185, duration: 0.16)
+        eng.knockback_slide!(:primeape, 11.9, 13.5, duration: 0.24, arc_h: 10.0)
+        lucario.squash_to(1.0, 1.0, duration: 0.10)
+        lucario.move_to(7.8, 12.6, duration: 0.22, ease: :out_cubic)
+        eng.wait(0.24)
 
-        # Beat 3: MOTIVATED KAITO COMMAND CUT-IN!
+        # Beat 3: NATURAL EXHIBITION KAITO CUT-IN! (Earned anime showcase beat!)
         eng.anime_cutin!("KAITO",
                          bg_color: Color.new(26, 12, 10, 255),
                          bg_mid: Color.new(66, 24, 18, 255),
                          accent: Color.new(255, 168, 72, 255),
-                         duration: 1.25, se: "Ace Eye-Flash Zing", from_left: true, crop_y: 4,
+                         duration: 0.95, se: "Ace Eye-Flash Zing", from_left: true, crop_y: 4,
                          caption: "KAITO: \"Hold your center, Lucario — Aura Sphere!\"")
 
-        # Beat 4: FULL ANIME HAND-MOTION AURA SPHERE! (Cupped back -> full orb between palms -> double-palm thrust!)
+        # Beat 4: 100% CLEAN 2-ARM ANIME AURA SPHERE! (Stance -> side cup -> full orb -> palm thrust!)
         lucario.set_pose_sheet!("pf_pose_lucario_aurasphere", frame_idx: 0, foot_pad: 10)
-        eng.wait(0.22)
-        lucario.set_pose_frame!(1) # Hands cupped back at hip gathering aura spark!
+        eng.wait(0.14)
+        lucario.set_pose_frame!(1)
         eng.play_se("Beam charge", volume: 78, pitch: 112)
-        eng.wait(0.46)
-        lucario.set_pose_frame!(2) # Hands cupped forward holding FULL swirling blue Aura Sphere!
+        eng.wait(0.28)
+        lucario.set_pose_frame!(2)
         eng.play_mon_cry(:LUCARIO, volume: 78, pitch: 104)
-        eng.wait(0.55)
-        lucario.set_pose_frame!(3) # Double-palm thrust launch!
+        eng.wait(0.36)
+        lucario.set_pose_frame!(3)
         eng.fire_projectile!(:lucario, to_tx: 11.8, to_ty: 12.6,
                              sheet: "pf_vfx_aurasphere", grid: [4, 1], frames: [0, 1, 2, 3],
-                             duration: 0.36, scale: 1.05, ticks: 2, blend: :add,
+                             duration: 0.24, scale: 1.05, ticks: 2, blend: :add,
                              launch_se: "Beam fire", launch_pitch: 110,
                              hit_se: nil)
-        # ONE earned anime climax impact as Aura Sphere blasts BOTH challengers back!
         eng.spawn_vfx("aura_boom", sheet: "pf_vfx_pokemon_moves", tx: 11.8, ty: 12.6,
-                      grid: [4, 5], frames: [18, 19], ticks: 3, blend: :add, scale: 1.35)
-        eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.14,
+                      grid: [4, 5], frames: [18, 19], ticks: 2, blend: :add, scale: 1.35)
+        eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.10,
                           se: "PF_SFX_BlackFlash", se2: nil,
-                          shake_power: 9.5, shake_dur: 0.36)
+                          shake_power: 9.5, shake_dur: 0.26)
         eng.stamp_ground_scar(11.9, 12.6, variant: 1, scale: 0.95)
-        machamp.flash_color(130, 230, 255, 220, duration: 0.34)
-        primeape.flash_color(130, 230, 255, 220, duration: 0.34)
-        eng.knockback_slide!(:machamp, 13.0, 11.4, duration: 0.42, arc_h: 12.0)
-        eng.knockback_slide!(:primeape, 13.0, 13.8, duration: 0.42, arc_h: 12.0)
-        eng.wait(0.32)
+        machamp.flash_color(130, 230, 255, 220, duration: 0.22)
+        primeape.flash_color(130, 230, 255, 220, duration: 0.22)
+        eng.knockback_slide!(:machamp, 13.0, 11.4, duration: 0.28, arc_h: 12.0)
+        eng.knockback_slide!(:primeape, 13.0, 13.8, duration: 0.28, arc_h: 12.0)
+        eng.wait(0.18)
         lucario.clear_pose_sheet!
-        eng.wait(0.55)
+        eng.wait(0.32)
 
-        # Beat 5: Both challengers recall their Pokémon & bow out; Kaito delivers calm closing line
-        chall1.show_emote(:shock, duration: 0.50)
-        chall2.show_emote(:shock, duration: 0.50)
+        # Beat 5: Both challengers recall & bow out; Kaito delivers calm closing line
+        chall1.show_emote(:shock, duration: 0.36)
+        chall2.show_emote(:shock, duration: 0.36)
         eng.play_se("Battle recall", volume: 80)
         machamp.visible = false
         primeape.visible = false
-        eng.wait(0.45)
+        eng.wait(0.28)
         eng.say(:KAITO, :neutral, "Two against one only doubles the noise. Bring discipline next time.")
-        eng.wait(0.38)
-        eng.letterbox(false, duration: 0.40)
-        eng.wait(0.25)
+        eng.wait(0.24)
+        eng.letterbox(false, duration: 0.28)
+        eng.wait(0.18)
       ensure
         hidden_events.each { |ev, was| ev.transparent = was rescue nil }
         eng.dispose
@@ -1781,12 +1786,17 @@ module Prismfall
 
     #===========================================================================
     # SAKUGA NPC FIGHT #3 (ACT I CLIMAX — Map 195 Lumen City Spire District):
-    # "THE SOVEREIGN'S ANSWER — VALEN'S EFFORTLESS INTERCEPT" (Sakuga v3!)
+    # "THE SOVEREIGN'S ANSWER — VALEN'S EFFORTLESS INTERCEPT" (Sakuga v4!)
     #
-    # - Valen (VALEN.png) + Bronzong & Gallade (facing RIGHT)
-    # - Redrawn Gen-5 Hollow Admin + Grunts (facing LEFT) + Chandelure & Houndoom
-    # - Authentic anime Protect/Safeguard hexagonal barrier blocking Shadow Ball
-    #   + Flamethrower, motivated Valen cut-in, Gallade Psycho Cut crescent sweep!
+    # - NO forced command cut-in: Valen's silent Sovereign composure exudes 10x
+    #   more authority as Bronzong & Gallade dismantle the ambush cleanly!
+    # - 100% TYPE-CHART VERIFIED:
+    #     * Houndoom is Dark/Fire (IMMUNE to Psychic!)
+    #     * Chandelure is Ghost/Fire (IMMUNE to Fighting!)
+    #     * Gallade uses pf_pose_gallade_twinblades -> fires violet NIGHT SLASH
+    #       (Dark = 2x SE!) at Chandelure AND golden-cyan SACRED SWORD
+    #       (Fighting = 2x SE!) at Houndoom — ZERO immune moves!
+    # - Snappy ~30-35% faster kinetic pacing (~9-10s)!
     #===========================================================================
     def play_ch05_valen_spire_sakuga(capture_dir: nil, capture_fps: 30)
       eng = Engine.new(capture_dir: capture_dir, capture_fps: capture_fps)
@@ -1801,15 +1811,15 @@ module Prismfall
         end
 
         eng.play_bgm("Battle - Gym Leader", volume: 82)
-        eng.letterbox(true, height: 28, duration: 0.42)
-        eng.set_tone(-10, -8, 12, 12, duration: 0.42)
+        eng.letterbox(true, height: 28, duration: 0.28)
+        eng.set_tone(-10, -8, 12, 12, duration: 0.28)
 
         valen  = eng.spawn_actor(:valen, sheet: "VALEN", tx: 17.4, ty: 28.0, dir: :right)
         hadmin = eng.spawn_actor(:hadmin, sheet: "trainer_HOLLOW_ADMIN", tx: 27.0, ty: 28.0, dir: :left)
         hgr1   = eng.spawn_actor(:hgr1, sheet: "trainer_HOLLOW_GRUNT_M", tx: 27.8, ty: 26.5, dir: :left)
         hgr2   = eng.spawn_actor(:hgr2, sheet: "trainer_HOLLOW_GRUNT_F", tx: 27.8, ty: 29.5, dir: :left)
         eng.set_camera_tile(22.4, 28.0)
-        eng.wait(0.55)
+        eng.wait(0.32)
 
         # Beat 1: Hollow ambushers unleash Chandelure & Houndoom facing LEFT!
         eng.play_se("Battle throw", volume: 80)
@@ -1817,102 +1827,98 @@ module Prismfall
                       grid: [5, 3], frames: [5, 6, 7, 8], ticks: 2, blend: :add, scale: 0.56)
         eng.spawn_vfx("h_in_2", sheet: "Light1", tx: 24.5, ty: 29.2,
                       grid: [5, 3], frames: [5, 6, 7, 8], ticks: 2, blend: :add, scale: 0.56)
-        eng.wait(0.22)
+        eng.wait(0.14)
         chandelure = eng.spawn_battler(:chandelure, dex: "609", tx: 24.5, ty: 26.9,
-                                       scale: 0.72, mirror: false, anim_fps: 22.0)
+                                       scale: 0.72, mirror: false, anim_fps: 24.0)
         houndoom   = eng.spawn_battler(:houndoom, dex: "229", tx: 24.5, ty: 29.2,
-                                       scale: 0.76, mirror: false, anim_fps: 22.0)
+                                       scale: 0.76, mirror: false, anim_fps: 24.0)
         eng.play_mon_cry(:HOUNDOOM, volume: 78)
-        eng.wait(0.60)
+        eng.wait(0.36)
 
         # Valen calmly sends out Bronzong (facing RIGHT) to guard the plaza!
         eng.play_se("Battle throw", volume: 80)
         bronzong = eng.spawn_battler(:bronzong, dex: "437", tx: 20.5, ty: 28.0,
-                                     scale: 0.78, mirror: true, anim_fps: 20.0)
+                                     scale: 0.78, mirror: true, anim_fps: 22.0)
         eng.play_mon_cry(:BRONZONG, volume: 76)
-        eng.wait(0.55)
+        eng.wait(0.34)
 
-        # Beat 2: Chandelure Shadow Ball + Houndoom Flamethrower -> Bronzong HEXAGONAL SAFEGUARD BARRIER!
-        chandelure.squash_to(1.12, 0.90, duration: 0.16)
-        houndoom.squash_to(1.12, 0.90, duration: 0.16)
-        eng.wait(0.18)
-        # Bronzong erects anime hexagonal Protect/Safeguard shield right in front of itself!
+        # Beat 2: Chandelure Shadow Ball + Houndoom Flamethrower -> Bronzong HEXAGONAL PROTECT/SAFEGUARD!
+        chandelure.squash_to(1.12, 0.90, duration: 0.10)
+        houndoom.squash_to(1.12, 0.90, duration: 0.10)
+        eng.wait(0.12)
         eng.play_se("Anim/HealBell", volume: 82, pitch: 94)
         eng.spawn_vfx("bz_shield", sheet: "pf_vfx_pokemon_moves", tx: 21.4, ty: 28.0,
-                      grid: [4, 5], frames: [12, 13, 13, 14, 15, 15], ticks: 4,
+                      grid: [4, 5], frames: [12, 13, 13, 14, 15, 15], ticks: 3,
                       blend: :add, scale: 1.55, opacity: 235)
         eng.fire_projectile!(:chandelure, to_tx: 21.4, to_ty: 27.6,
                              sheet: "pf_vfx_pokemon_moves", grid: [4, 5], frames: [5],
-                             duration: 0.36, scale: 0.95, blend: :normal,
+                             duration: 0.24, scale: 0.95, blend: :normal,
                              launch_se: "Anim/Darkness6", launch_pitch: 108,
-                             hit_se: "Anim/Flash2", hit_pitch: 112)
+                             hit_se: "Anim/Flash2", hit_pitch: 112, wait_arrival: false)
         eng.fire_projectile!(:houndoom, to_tx: 21.4, to_ty: 28.4,
                              sheet: "pf_vfx_pokemon_moves", grid: [4, 5], frames: [6],
-                             duration: 0.36, scale: 0.95, blend: :add,
+                             duration: 0.24, scale: 0.95, blend: :add,
                              launch_se: "Anim/Fire3", launch_pitch: 102,
-                             hit_se: nil)
-        chandelure.squash_to(1.0, 1.0, duration: 0.16)
-        houndoom.squash_to(1.0, 1.0, duration: 0.16)
-        eng.shake(power: 3.5, duration: 0.24)
-        eng.wait(0.65)
+                             hit_se: "Anim/Flash2", hit_pitch: 106)
+        chandelure.squash_to(1.0, 1.0, duration: 0.10)
+        houndoom.squash_to(1.0, 1.0, duration: 0.10)
+        eng.shake(power: 3.5, duration: 0.16)
+        eng.wait(0.34)
 
-        # Beat 3: MOTIVATED VALEN COMMAND CUT-IN -> Gallade enters & sweeps Psycho Cut!
-        eng.anime_cutin!("VALEN",
-                         bg_color: Color.new(26, 20, 10, 255),
-                         bg_mid: Color.new(64, 48, 18, 255),
-                         accent: Color.new(255, 224, 118, 255),
-                         duration: 1.25, se: "Ace Eye-Flash Zing", from_left: true, crop_y: 4,
-                         caption: "VALEN: \"Enough. Gallade — Psycho Cut.\"")
-
+        # Beat 3: SOVEREIGN SILENCE (NO forced cut-in! Valen takes one composed step forward & deploys Gallade!)
+        valen.move_to(18.0, 28.0, duration: 0.26, walk: true, dir: :right)
+        eng.wait(0.24)
         eng.play_se("Battle throw", volume: 80)
         gallade = eng.spawn_battler(:gallade, dex: "475", tx: 19.6, ty: 27.1,
                                     scale: 0.80, mirror: true, anim_fps: 24.0)
         eng.play_mon_cry(:GALLADE, volume: 78)
-        eng.wait(0.45)
+        eng.wait(0.28)
 
-        # Gallade custom Psycho Cut pose (F1 blade draw -> F2 sweeping slash!) -> twin glowing crescent waves!
-        gallade.set_pose_sheet!("pf_pose_gallade_psychocut", frame_idx: 1, foot_pad: 10)
-        eng.wait(0.36)
+        # Beat 4: GALLADE TWIN-BLADE DISMANTLE!
+        #   - Violet NIGHT SLASH (Dark = 2x SE!) -> Chandelure (Ghost/Fire)
+        #   - Golden-Cyan SACRED SWORD (Fighting = 2x SE!) -> Houndoom (Dark/Fire)
+        gallade.set_pose_sheet!("pf_pose_gallade_twinblades", frame_idx: 1, foot_pad: 10)
+        eng.wait(0.24)
         gallade.set_pose_frame!(2)
         eng.fire_projectile!(:gallade, to_tx: 24.5, to_ty: 26.9,
-                             sheet: "pf_vfx_pokemon_moves", grid: [4, 5], frames: [10],
-                             duration: 0.32, scale: 1.15, blend: :add,
-                             launch_se: "Cut", launch_pitch: 112, hit_se: nil)
+                             sheet: "pf_vfx_sakuga_v4_moves", grid: [4, 4], frames: [2, 3],
+                             duration: 0.22, scale: 1.18, blend: :add,
+                             launch_se: "Cut", launch_pitch: 112, hit_se: nil, wait_arrival: false)
         eng.fire_projectile!(:gallade, to_tx: 24.5, to_ty: 29.2,
-                             sheet: "pf_vfx_pokemon_moves", grid: [4, 5], frames: [11],
-                             duration: 0.34, scale: 1.15, blend: :add,
-                             launch_se: nil, hit_se: "Battle damage super", hit_pitch: 102)
-        eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.14,
+                             sheet: "pf_vfx_sakuga_v4_moves", grid: [4, 4], frames: [0, 1],
+                             duration: 0.24, scale: 1.18, blend: :add,
+                             launch_se: nil, hit_se: "Battle damage super", hit_pitch: 104)
+        eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.10,
                           se: "PF_SFX_BlackFlash", se2: nil,
-                          shake_power: 9.0, shake_dur: 0.34)
-        eng.spawn_vfx("pc_hit_1", sheet: "pf_vfx_pokemon_moves", tx: 24.5, ty: 26.9,
+                          shake_power: 9.0, shake_dur: 0.26)
+        eng.spawn_vfx("ns_hit_1", sheet: "pf_vfx_pokemon_moves", tx: 24.5, ty: 26.9,
                       grid: [4, 5], frames: [18, 19], ticks: 2, blend: :add, scale: 1.0)
-        eng.spawn_vfx("pc_hit_2", sheet: "pf_vfx_pokemon_moves", tx: 24.5, ty: 29.2,
+        eng.spawn_vfx("ss_hit_2", sheet: "pf_vfx_pokemon_moves", tx: 24.5, ty: 29.2,
                       grid: [4, 5], frames: [18, 19], ticks: 2, blend: :add, scale: 1.0)
-        chandelure.flash_color(245, 195, 255, 220, duration: 0.32)
-        houndoom.flash_color(245, 195, 255, 220, duration: 0.32)
-        eng.knockback_slide!(:chandelure, 25.8, 26.7, duration: 0.40, arc_h: 10.0)
-        eng.knockback_slide!(:houndoom, 25.8, 29.4, duration: 0.40, arc_h: 10.0)
+        chandelure.flash_color(215, 130, 255, 220, duration: 0.22)
+        houndoom.flash_color(255, 225, 135, 220, duration: 0.22)
+        eng.knockback_slide!(:chandelure, 25.8, 26.7, duration: 0.26, arc_h: 10.0)
+        eng.knockback_slide!(:houndoom, 25.8, 29.4, duration: 0.26, arc_h: 10.0)
         gallade.set_pose_frame!(3)
-        eng.wait(0.28)
+        eng.wait(0.18)
         gallade.clear_pose_sheet!
-        eng.wait(0.55)
+        eng.wait(0.32)
 
-        # Beat 4: Hollow squad recalls and retreats cleanly
-        hadmin.show_emote(:shock, duration: 0.50)
+        # Beat 5: Hollow squad recalls and retreats cleanly
+        hadmin.show_emote(:shock, duration: 0.36)
         eng.play_se("Battle recall", volume: 80)
         chandelure.visible = false
         houndoom.visible = false
-        hadmin.move_to(29.5, 28.0, duration: 0.65, walk: true, dir: :right)
-        hgr1.move_to(30.2, 26.5, duration: 0.65, walk: true, dir: :right)
-        hgr2.move_to(30.2, 29.5, duration: 0.65, walk: true, dir: :right)
-        eng.wait(0.70)
+        hadmin.move_to(29.5, 28.0, duration: 0.46, walk: true, dir: :right)
+        hgr1.move_to(30.2, 26.5, duration: 0.46, walk: true, dir: :right)
+        hgr2.move_to(30.2, 29.5, duration: 0.46, walk: true, dir: :right)
+        eng.wait(0.48)
         hadmin.visible = false; hgr1.visible = false; hgr2.visible = false
 
         eng.say(:VALEN, :neutral, "Order holds because someone stands in front of the glass.")
-        eng.wait(0.38)
-        eng.letterbox(false, duration: 0.40)
-        eng.wait(0.25)
+        eng.wait(0.24)
+        eng.letterbox(false, duration: 0.28)
+        eng.wait(0.18)
       ensure
         hidden_events.each { |ev, was| ev.transparent = was rescue nil }
         eng.dispose
@@ -1922,13 +1928,16 @@ module Prismfall
 
     #===========================================================================
     # SAKUGA NPC FIGHT #4 (ACT III CLIMAX — Map 343 Lucent Tribunal Ward):
-    # "GLASS & FANG — ILSA VS. SIGRUN" (Sakuga v3 — Anime Moonblast vs. Dragon Rush!)
+    # "GLASS & STEEL — ILSA VS. SIGRUN" (Sakuga v4 — Moonblast vs. Iron Head!)
     #
-    # - Ilsa (ILSA) + Mega Gardevoir (facing RIGHT) charging a HUGE glowing pink
-    #   Moonblast orb right in front of her (pf_pose_gardevoir_moonblast)
-    # - Sigrun (SIGRUN) + Garchomp (facing LEFT) erupting in a roaring translucent
-    #   cyan/cobalt anime Dragon Rush silhouette (pf_pose_garchomp_dragonrush)
-    #   smashing straight through Moonblast at center court!
+    # - 100% TYPE-CHART VERIFIED MUTUAL SUPER-EFFECTIVE ANIME CLASH:
+    #     * Ilsa's Mega Gardevoir (Psychic/Fairy, clean 2-arm pf_pose_gardevoir_moonblast)
+    #       unleashes MOONBLAST (Fairy = 2x SUPER EFFECTIVE vs Dragon Garchomp!)
+    #     * Sigrun's Garchomp (Dragon/Ground, gleaming chrome pf_pose_garchomp_ironhead)
+    #       counters with STEEL-TYPE IRON HEAD (Steel = 2x SUPER EFFECTIVE vs Fairy
+    #       Mega Gardevoir — NEVER Dragon Rush into Fairy immunity!!)
+    # - NO forced double command cut-ins: crisp on-map Warden standoff + immediate
+    #   snappy anime clash (~10-11s)!
     #===========================================================================
     def play_ch13_ilsa_vs_sigrun_sakuga(capture_dir: nil, capture_fps: 30)
       eng = Engine.new(capture_dir: capture_dir, capture_fps: capture_fps)
@@ -1943,96 +1952,347 @@ module Prismfall
         end
 
         eng.play_bgm("Battle - Gym Leader", volume: 84)
-        eng.letterbox(true, height: 28, duration: 0.42)
-        eng.set_tone(-6, -10, 14, 8, duration: 0.42)
+        eng.letterbox(true, height: 28, duration: 0.28)
+        eng.set_tone(-6, -10, 14, 8, duration: 0.28)
 
         ilsa   = eng.spawn_actor(:ilsa, sheet: "ILSA", tx: 14.8, ty: 19.0, dir: :right)
         sigrun = eng.spawn_actor(:sigrun, sheet: "SIGRUN", tx: 27.2, ty: 19.0, dir: :left)
         eng.set_camera_tile(21.0, 19.0)
-        eng.wait(0.55)
+        eng.wait(0.32)
 
-        # Beat 1: Simultaneous ace deployment — Mega Gardevoir (faces RIGHT) vs. Garchomp (faces LEFT)!
+        # Beat 1: Simultaneous ace deployment — Mega Gardevoir (RIGHT) vs. Garchomp (LEFT)!
         eng.play_se("Battle throw", volume: 80)
         eng.spawn_vfx("il_in", sheet: "Light1", tx: 17.6, ty: 19.0,
                       grid: [5, 3], frames: [5, 6, 7, 8, 9], ticks: 2, blend: :add, scale: 0.60)
         eng.spawn_vfx("sg_in", sheet: "Light1", tx: 24.4, ty: 19.0,
                       grid: [5, 3], frames: [5, 6, 7, 8, 9], ticks: 2, blend: :add, scale: 0.60)
-        eng.wait(0.22)
+        eng.wait(0.14)
         gardevoir = eng.spawn_battler(:gardevoir, dex: "282_1", tx: 17.6, ty: 19.0,
                                       scale: 0.80, mirror: false, anim_fps: 24.0)
         garchomp  = eng.spawn_battler(:garchomp, dex: "445", tx: 24.4, ty: 19.0,
                                       scale: 0.84, mirror: false, anim_fps: 24.0)
         eng.play_mon_cry(:GARDEVOIR, volume: 78)
-        eng.wait(0.55)
+        eng.wait(0.30)
         eng.play_mon_cry(:GARCHOMP, volume: 78)
-        eng.wait(0.55)
-
-        # Beat 2: MOTIVATED ILSA COMMAND CUT-IN!
-        eng.anime_cutin!("ILSA",
-                         bg_color: Color.new(20, 10, 34, 255),
-                         bg_mid: Color.new(54, 22, 82, 255),
-                         accent: Color.new(255, 162, 240, 255),
-                         duration: 1.25, se: "Ace Eye-Flash Zing", from_left: true, crop_y: 4,
-                         caption: "ILSA: \"You leave me no choice. Gardevoir — Moonblast!\"")
-
-        # Beat 3: MEGA GARDEVOIR ANIME MOONBLAST POSE! (Raised arm -> HUGE luminous orb right in front of her!)
-        gardevoir.set_pose_sheet!("pf_pose_gardevoir_moonblast", frame_idx: 0, foot_pad: 10)
-        eng.wait(0.20)
-        gardevoir.set_pose_frame!(1) # Graceful arm lifted, lunar starlight igniting!
-        eng.play_se("Beam charge", volume: 80, pitch: 118)
-        eng.wait(0.46)
-        gardevoir.set_pose_frame!(2) # HUGE glowing pink-pearl Moonblast orb hovering right in front of her!
-        eng.wait(0.62)
-        gardevoir.set_pose_frame!(3) # Sweeping forward release!
-        eng.play_se("Beam fire", volume: 82, pitch: 116)
-        # Launch the radiant Moonblast orb moving toward center court!
-        moon_orb = eng.spawn_vfx("moon_orb", sheet: "pf_vfx_moonblast", tx: 19.0, ty: 18.6,
-                                 grid: [4, 1], frames: [0, 1, 2, 3], ticks: 3, loops: 99,
-                                 blend: :add, scale: 0.92, opacity: 245,
-                                 move_to: [21.0, 18.6, 0.42])
         eng.wait(0.28)
+
+        # Beat 2: Sharp Warden standoff exchange (NO forced cut-ins!) -> Immediate clash!
+        eng.say(:ILSA, :angry, "Step off the Tribunal floor, Sigrun. Gardevoir — Moonblast!")
+
+        # Beat 3: MEGA GARDEVOIR CLEAN 2-ARM ANIME MOONBLAST! (Fairy = 2x SE vs Dragon!)
+        gardevoir.set_pose_sheet!("pf_pose_gardevoir_moonblast", frame_idx: 0, foot_pad: 10)
+        eng.wait(0.12)
+        gardevoir.set_pose_frame!(1)
+        eng.play_se("Beam charge", volume: 80, pitch: 118)
+        eng.wait(0.28)
+        gardevoir.set_pose_frame!(2)
+        eng.wait(0.38)
+        gardevoir.set_pose_frame!(3)
+        eng.play_se("Beam fire", volume: 82, pitch: 116)
+        moon_orb = eng.spawn_vfx("moon_orb", sheet: "pf_vfx_moonblast", tx: 19.0, ty: 18.6,
+                                 grid: [4, 1], frames: [0, 1, 2, 3], ticks: 2, loops: 99,
+                                 blend: :add, scale: 0.94, opacity: 245,
+                                 move_to: [21.0, 18.6, 0.30])
+        eng.wait(0.16)
         gardevoir.clear_pose_sheet!
 
-        # Beat 4: MOTIVATED SIGRUN COUNTER-COMMAND CUT-IN!
-        eng.anime_cutin!("SIGRUN",
-                         bg_color: Color.new(10, 18, 32, 255),
-                         bg_mid: Color.new(22, 46, 86, 255),
-                         accent: Color.new(96, 228, 255, 255),
-                         duration: 1.25, se: "Ace Eye-Flash Zing", from_left: false, crop_y: 4,
-                         caption: "SIGRUN: \"Break straight through it! Dragon Rush!\"")
-
-        # Beat 5: GARCHOMP FULL ANIME DRAGON RUSH! (Crouch -> draconic ignition -> roaring dragon head lunge!)
-        garchomp.set_pose_sheet!("pf_pose_garchomp_dragonrush", frame_idx: 0, foot_pad: 14)
-        eng.wait(0.18)
-        garchomp.set_pose_frame!(1) # Cyan draconic flames igniting!
-        eng.play_mon_cry(:GARCHOMP, volume: 80, pitch: 96)
-        eng.wait(0.36)
-        garchomp.set_pose_frame!(2) # FULL roaring translucent cyan/cobalt anime Dragon Rush head!
-        eng.lunge_strike!(:garchomp, 21.1, 19.0, duration: 0.36, ghosts: 6,
-                          ghost_tint: Color.new(72, 215, 255, 200),
-                          se: "Beam clash", pitch: 96, settle: false)
-        garchomp.set_pose_frame!(3) # Dragon jaws clamping straight through Moonblast!
+        # Beat 4: SIGRUN IMMEDIATE STEEL COUNTER -> GARCHOMP CHROME IRON HEAD! (Steel = 2x SE vs Fairy!)
+        garchomp.set_pose_sheet!("pf_pose_garchomp_ironhead", frame_idx: 0, foot_pad: 14)
+        eng.wait(0.10)
+        garchomp.set_pose_frame!(1)
+        eng.play_se("PF_SFX_SwordUnsheathe", volume: 82, pitch: 112)
+        eng.play_mon_cry(:GARCHOMP, volume: 80, pitch: 98)
+        eng.wait(0.24)
+        garchomp.set_pose_frame!(2)
+        eng.lunge_strike!(:garchomp, 21.1, 19.0, duration: 0.24, ghosts: 6,
+                          ghost_tint: Color.new(212, 232, 255, 210),
+                          se: "Beam clash", pitch: 102, settle: false)
+        garchomp.set_pose_frame!(3)
         moon_orb.stop! if moon_orb
 
-        # Beat 6: SINGLE EARNED CLIMAX CLASH AT CENTER COURT!
+        # Beat 5: MUTUAL 2x SUPER-EFFECTIVE CLIMAX CLASH AT CENTER COURT!
         eng.spawn_vfx("clash_burst", sheet: "pf_vfx_pokemon_moves", tx: 21.0, ty: 18.8,
-                      grid: [4, 5], frames: [18, 19], ticks: 3, blend: :add, scale: 1.55)
-        eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.16,
+                      grid: [4, 5], frames: [18, 19], ticks: 2, blend: :add, scale: 1.55)
+        eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.10,
                           se: "PF_SFX_FireForce_Shockwave", se2: nil,
-                          shake_power: 11.0, shake_dur: 0.42)
+                          shake_power: 11.0, shake_dur: 0.32)
         eng.stamp_ground_scar(21.0, 19.1, variant: 1, scale: 1.05)
 
-        # Both aces skid cleanly back to their wardens' sides in poised standoff!
         garchomp.clear_pose_sheet!
-        eng.knockback_slide!(:gardevoir, 17.4, 19.0, duration: 0.42, arc_h: 8.0)
-        eng.knockback_slide!(:garchomp, 24.6, 19.0, duration: 0.42, arc_h: 10.0)
-        eng.wait(0.65)
-
-        eng.say(:ILSA, :neutral, "That's enough, Sigrun. Save the dragon for the war.")
-        eng.say(:SIGRUN, :neutral, "Then stop hiding behind the glass, Ilsa.")
+        gardevoir.flash_color(220, 238, 255, 200, duration: 0.24)
+        garchomp.flash_color(255, 175, 245, 200, duration: 0.24)
+        eng.knockback_slide!(:gardevoir, 17.4, 19.0, duration: 0.28, arc_h: 8.0)
+        eng.knockback_slide!(:garchomp, 24.6, 19.0, duration: 0.28, arc_h: 10.0)
         eng.wait(0.38)
-        eng.letterbox(false, duration: 0.40)
-        eng.wait(0.25)
+
+        eng.say(:ILSA, :neutral, "Steel against Fairy... still sharp as ever, Sigrun.")
+        eng.say(:SIGRUN, :neutral, "Then stop hiding behind the glass, Ilsa.")
+        eng.wait(0.24)
+        eng.letterbox(false, duration: 0.28)
+        eng.wait(0.18)
+      ensure
+        hidden_events.each { |ev, was| ev.transparent = was rescue nil }
+        eng.dispose
+      end
+      true
+    end
+
+    #===========================================================================
+    # SAKUGA STORY FIGHT #5 (ACT II CLIMAX — Map 263 Ironreach Pit):
+    # "SHATTERED BARK — ROWAN'S UNMASKING" (Sakuga v4!)
+    #
+    # - Staged on canon Map 263 (Ironreach Pit octagonal chalk-ring colosseum!)
+    # - Sable triggers an overloaded Splitter surging unstable violet Bleed
+    #   lightning straight toward the arena spectators -> Masked Mourner steps
+    #   into the blast lane -> Rowan's TREVENANT (709) leaps in with rooted
+    #   PROTECT + WOOD HAMMER shielding the crowd as Rowan's ash-bark mask
+    #   shatters mid-clash!
+    # - 100% Type-Chart Valid (Ghost/Grass Trevenant Protect + Wood Hammer vs
+    #   Splitter Bleed surge), ZERO forced cut-ins, snappy ~10-11s pace!
+    #===========================================================================
+    def play_ch09_rowan_unmasking_sakuga(capture_dir: nil, capture_fps: 30)
+      eng = Engine.new(capture_dir: capture_dir, capture_fps: capture_fps)
+      hidden_events = []
+      begin
+        eng.transfer_map(263, 20, 19, hide_player: true)
+        if $game_map && $game_map.events
+          $game_map.events.each_value do |ev|
+            hidden_events << [ev, ev.transparent]
+            ev.transparent = true
+          end
+        end
+
+        eng.play_bgm("Battle - Gym Leader", volume: 82)
+        eng.letterbox(true, height: 28, duration: 0.28)
+        eng.set_tone(-16, -20, 6, 18, duration: 0.28)
+
+        # Sable north of the chalk ring; crowd spectators along the south pit apron; Mourner enters from west!
+        sable = eng.spawn_actor(:sable, sheet: "SABLE", tx: 20.0, ty: 14.4, dir: :down)
+        mourner = eng.spawn_actor(:mourner, sheet: "MOURNER", tx: 16.6, ty: 20.4, dir: :right)
+        spec1 = eng.spawn_actor(:spec1, sheet: "NPC 06", tx: 18.6, ty: 22.8, dir: :up)
+        spec2 = eng.spawn_actor(:spec2, sheet: "NPC 15", tx: 20.0, ty: 23.0, dir: :up)
+        spec3 = eng.spawn_actor(:spec3, sheet: "NPC 02", tx: 21.4, ty: 22.8, dir: :up)
+        eng.set_camera_tile(20.0, 18.8)
+
+        # Beat 1: Sable activates the Splitter Beacon in center-north of the chalk ring!
+        eng.spawn_vfx("splitter", sheet: "pf_vfx_splitter_beacon", tx: 20.0, ty: 15.8,
+                      grid: [4, 1], frames: [0, 1, 2, 3], ticks: 3, loops: 99,
+                      blend: :add, scale: 1.05, opacity: 245)
+        eng.play_se("Beam charge", volume: 82, pitch: 88)
+        eng.shake(power: 3.5, duration: 0.26)
+        eng.wait(0.36)
+
+        eng.say(:SABLE, :smug, "Let the whole Pit see what your precious Light looks like up close!")
+
+        # Beat 2: Unstable violet Bleed lightning surges SOUTH toward the spectators!
+        eng.play_se("PF_SFX_TitanLightning", volume: 86, pitch: 106)
+        [16.8, 18.0, 19.2].each_with_index do |ly, li|
+          eng.spawn_vfx("bleed_arc_#{li}", sheet: "pf_vfx_prism_lightning", tx: 20.0, ty: ly,
+                        grid: [4, 2], frames: 0..7, ticks: 2, blend: :add, scale: 1.05)
+        end
+        spec1.show_emote(:exclaim, duration: 0.40)
+        spec2.tremble(duration: 0.45, amp: 2.0, freq: 44.0)
+        spec3.tremble(duration: 0.45, amp: 2.0, freq: 44.0)
+        eng.shake(power: 5.5, duration: 0.28)
+        eng.wait(0.22)
+
+        # Beat 3: Mourner sprints into the blast lane & unleashes TREVENANT (709) to shield the crowd!
+        mourner.move_to(20.0, 20.9, duration: 0.26, walk: false, dir: :up, arc_h: 12.0, ease: :out_cubic)
+        eng.wait(0.20)
+        eng.play_se("Battle throw", volume: 82)
+        eng.spawn_vfx("trv_in", sheet: "pf_vfx_duskball_release", tx: 20.0, ty: 18.9,
+                      grid: [4, 2], frames: 0..7, ticks: 2, blend: :add, scale: 0.88)
+        eng.wait(0.14)
+        trevenant = eng.spawn_battler(:trevenant, dex: "709", tx: 20.0, ty: 18.9,
+                                      scale: 0.86, mirror: false, anim_fps: 22.0)
+        eng.play_mon_cry(:TREVENANT, volume: 82)
+
+        # Trevenant erects rooted PROTECT barrier + spectral root wall catching the Bleed lightning!
+        trevenant.set_pose_sheet!("pf_pose_trevenant_woodhammer", frame_idx: 3, foot_pad: 8)
+        eng.play_se("Anim/HealBell", volume: 82, pitch: 84)
+        [18.8, 20.0, 21.2].each_with_index do |rx, ri|
+          eng.spawn_vfx("root_w_#{ri}", sheet: "pf_vfx_ingrain_roots", tx: rx, ty: 18.0,
+                        grid: [4, 2], frames: 0..7, ticks: 2, blend: :normal, scale: 0.72)
+        end
+        eng.spawn_vfx("trv_prot", sheet: "pf_vfx_pokemon_moves", tx: 20.0, ty: 18.4,
+                      grid: [4, 5], frames: [12, 13, 14, 15], ticks: 3, blend: :add, scale: 1.65)
+        eng.shake(power: 6.5, duration: 0.30)
+        eng.wait(0.36)
+
+        # Beat 4: MID-CLASH ASH-BARK MASK SHATTER! Shockwave shard cracks Mourner's mask -> ROWAN UNMASKED!
+        eng.play_se("Glass Shatter Burst", volume: 88, pitch: 98)
+        eng.flash(color: [235, 255, 225], power: 155, duration: 0.18)
+        eng.spawn_vfx("mask_sh", sheet: "pf_vfx_glass_shards", tx: 20.0, ty: 20.6,
+                      grid: [4, 2], frames: [0, 1, 2, 3], ticks: 3, blend: :add, scale: 0.92)
+        eng.remove_actor(:mourner)
+        rowan = eng.spawn_actor(:rowan, sheet: "ROWAN", tx: 20.0, ty: 20.9, dir: :up)
+        rowan.flash_color(240, 255, 220, 180, duration: 0.20)
+        eng.wait(0.32)
+
+        # Beat 5: TREVENANT WOOD HAMMER COUNTER-SLAM! Smashes Sable's Splitter into sparks!
+        trevenant.set_pose_frame!(1)
+        eng.wait(0.24)
+        trevenant.set_pose_frame!(2)
+        eng.lunge_strike!(:trevenant, 20.0, 16.4, duration: 0.22, ghosts: 5,
+                          ghost_tint: Color.new(118, 245, 130, 195), se: "Anim/Blow5", pitch: 86, settle: false)
+        eng.stop_vfx("splitter")
+        eng.spawn_vfx("wh_boom", sheet: "pf_vfx_pokemon_moves", tx: 20.0, ty: 15.9,
+                      grid: [4, 5], frames: [18, 19], ticks: 2, blend: :add, scale: 1.45)
+        eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.10,
+                          se: "PF_SFX_BlackFlash", se2: nil,
+                          shake_power: 10.5, shake_dur: 0.32)
+        eng.stamp_ground_scar(20.0, 16.0, variant: 1, scale: 0.98)
+        sable.show_emote(:shock, duration: 0.40)
+        eng.knockback_slide!(:sable, 20.0, 13.0, duration: 0.26, arc_h: 8.0)
+        eng.wait(0.24)
+        trevenant.clear_pose_sheet!
+        trevenant.move_to(20.0, 18.6, duration: 0.28, ease: :out_cubic)
+        eng.wait(0.30)
+
+        # Beat 6: Sable retreats north; unmasked Rowan stands guard before the crowd
+        sable.move_to(20.0, 10.4, duration: 0.44, walk: true, dir: :up)
+        eng.wait(0.46)
+        sable.visible = false
+
+        eng.say(:ROWAN, :neutral, "The mask is gone. The oath stays. Nobody in this Pit burns on my watch.")
+        eng.wait(0.24)
+        eng.letterbox(false, duration: 0.28)
+        eng.wait(0.18)
+      ensure
+        hidden_events.each { |ev, was| ev.transparent = was rescue nil }
+        eng.dispose
+      end
+      true
+    end
+
+    #===========================================================================
+    # SAKUGA STORY FIGHT #6 (ACT III CRISIS — Map 309 Rimeholt Sinking Quarter):
+    # "TIDE & PERMAFROST — KYOGRE AT RIMEHOLT HARBOR" (Sakuga v4!)
+    #
+    # - Staged on canon Map 309 (Rimeholt Sinking Quarter open steaming black
+    #   harbor fracture seam y=19..23 framed right below the icy quay y=17!)
+    # - KYOGRE (382) breaches the icy black harbor water firing ORIGIN PULSE
+    #   (massive swirling azure hydro orbs!)
+    # - Marisol's MILOTIC (350) projects an iridescent MIRROR COAT prism barrier
+    #   reflecting Kyogre's Special Water attack!
+    # - Valen's LAPRAS (131) counter-strikes with FREEZE-DRY (Ice move that is
+    #   2x SUPER EFFECTIVE on pure Water-type Kyogre!!).
+    # - 100% Type-Chart Verified, ZERO forced cut-ins, snappy ~11-12s pace!
+    #===========================================================================
+    def play_ch11_kyogre_harbor_sakuga(capture_dir: nil, capture_fps: 30)
+      eng = Engine.new(capture_dir: capture_dir, capture_fps: capture_fps)
+      hidden_events = []
+      begin
+        eng.transfer_map(309, 20, 19, hide_player: true)
+        if $game_map && $game_map.events
+          $game_map.events.each_value do |ev|
+            hidden_events << [ev, ev.transparent]
+            ev.transparent = true
+          end
+        end
+
+        eng.play_bgm("Battle - Legendary", volume: 82)
+        eng.letterbox(true, height: 28, duration: 0.28)
+        eng.set_tone(-28, -22, 10, 18, duration: 0.28)
+
+        # Marisol & Valen bracing along the open icy quay edge north of the steaming harbor seam!
+        marisol = eng.spawn_actor(:marisol, sheet: "MARISOL", tx: 18.0, ty: 17.0, dir: :down)
+        valen   = eng.spawn_actor(:valen, sheet: "VALEN", tx: 23.0, ty: 17.0, dir: :down)
+        eng.set_camera_tile(20.5, 19.4)
+        eng.wait(0.28)
+
+        # Beat 1: The black ice-fracture seam erupts -> KYOGRE (382) BREACHES the harbor!
+        eng.spawn_vfx("k_fissure", sheet: "pf_vfx_ice_fissure", tx: 20.5, ty: 21.4,
+                      grid: [4, 2], frames: [0, 1, 2, 3], ticks: 2, blend: :normal, scale: 1.25)
+        eng.play_se("Anim/Water2", volume: 84, pitch: 76)
+        eng.shake(power: 6.5, duration: 0.34)
+        eng.wait(0.22)
+        kyogre = eng.spawn_battler(:kyogre, dex: "382", tx: 20.5, ty: 21.4,
+                                   scale: 0.94, mirror: false, anim_fps: 22.0)
+        kyogre.hop(height: 16, duration: 0.30)
+        eng.play_mon_cry(:KYOGRE, volume: 86)
+        eng.spawn_vfx("k_spray", sheet: "pf_vfx_deluge_rain", tx: 20.5, ty: 20.6,
+                      grid: [4, 2], frames: [0, 1, 2, 3], ticks: 2, blend: :add, scale: 1.25)
+        eng.wait(0.42)
+
+        # Beat 2: Marisol & Valen deploy MILOTIC (350) + LAPRAS (131) onto the icy harbor rim!
+        eng.play_se("Battle throw", volume: 80)
+        eng.spawn_vfx("mil_in", sheet: "Light1", tx: 18.4, ty: 18.3,
+                      grid: [5, 3], frames: [5, 6, 7, 8], ticks: 2, blend: :add, scale: 0.56)
+        eng.spawn_vfx("lap_in", sheet: "Light1", tx: 22.6, ty: 18.3,
+                      grid: [5, 3], frames: [5, 6, 7, 8], ticks: 2, blend: :add, scale: 0.56)
+        eng.wait(0.14)
+        milotic = eng.spawn_battler(:milotic, dex: "350", tx: 18.4, ty: 18.3,
+                                    scale: 0.78, mirror: true, anim_fps: 24.0)
+        lapras  = eng.spawn_battler(:lapras, dex: "131", tx: 22.6, ty: 18.3,
+                                    scale: 0.78, mirror: false, anim_fps: 22.0)
+        eng.play_mon_cry(:MILOTIC, volume: 78)
+        eng.wait(0.32)
+
+        # Beat 3: KYOGRE ORIGIN PULSE! Twin massive azure hydro orbs roar northward at the quay!
+        kyogre.squash_to(1.14, 0.88, duration: 0.14)
+        eng.play_se("Beam charge", volume: 82, pitch: 86)
+        eng.spawn_vfx("op_charge", sheet: "pf_vfx_origin_pulse", tx: 20.5, ty: 20.9,
+                      grid: [4, 2], frames: [0, 1, 2, 3], ticks: 2, blend: :add, scale: 1.10)
+        eng.wait(0.28)
+        kyogre.squash_to(1.0, 1.0, duration: 0.12)
+
+        # Beat 4: MILOTIC MIRROR COAT PRISM BARRIER intercepts & reflects Kyogre's Special Origin Pulse!
+        eng.play_se("Ring Glass Harmonic", volume: 84, pitch: 112)
+        eng.spawn_vfx("mc_shield", sheet: "pf_vfx_sakuga_v4_moves", tx: 19.6, ty: 19.1,
+                      grid: [4, 4], frames: [8, 9, 10, 11, 10, 11], ticks: 3,
+                      blend: :add, scale: 1.55, opacity: 245)
+        eng.fire_projectile!(:kyogre, to_tx: 19.4, to_ty: 19.0,
+                             sheet: "pf_vfx_sakuga_v4_moves", grid: [4, 4], frames: [4, 5, 6, 7],
+                             duration: 0.24, scale: 1.15, blend: :add,
+                             launch_se: "Beam fire", launch_pitch: 84,
+                             hit_se: "Anim/Flash2", hit_pitch: 118, wait_arrival: false)
+        eng.fire_projectile!(:kyogre, to_tx: 21.4, to_ty: 19.0,
+                             sheet: "pf_vfx_sakuga_v4_moves", grid: [4, 4], frames: [4, 5, 6, 7],
+                             duration: 0.26, scale: 1.15, blend: :add,
+                             launch_se: nil, hit_se: "Anim/Flash2", hit_pitch: 112)
+        eng.shake(power: 5.5, duration: 0.22)
+
+        # Milotic reflects the prism Mirror Coat counter-beam + Lapras fires FREEZE-DRY (2x SE vs Water Kyogre!)
+        eng.play_mon_cry(:LAPRAS, volume: 80)
+        milotic.squash_to(0.90, 1.14, duration: 0.10)
+        lapras.squash_to(0.90, 1.14, duration: 0.10)
+        eng.wait(0.12)
+        eng.fire_projectile!(:milotic, to_tx: 20.1, to_ty: 21.2,
+                             sheet: "pf_vfx_sakuga_v4_moves", grid: [4, 4], frames: [8, 9, 10, 11],
+                             duration: 0.24, scale: 1.15, blend: :add,
+                             launch_se: "Ring Glass Harmonic", launch_pitch: 126,
+                             hit_se: nil, wait_arrival: false)
+        eng.fire_projectile!(:lapras, to_tx: 20.8, to_ty: 21.2,
+                             sheet: "pf_vfx_sakuga_v4_moves", grid: [4, 4], frames: [12, 13, 14, 15],
+                             duration: 0.26, scale: 1.35, blend: :add,
+                             launch_se: "Anim/Ice8", launch_pitch: 102,
+                             hit_se: "Battle damage super", hit_pitch: 96)
+        milotic.squash_to(1.0, 1.0, duration: 0.10)
+        lapras.squash_to(1.0, 1.0, duration: 0.10)
+
+        # Beat 5: SINGLE EARNED CLIMAX IMPACT! Freeze-Dry + Mirror Coat shatter Kyogre's surge!
+        eng.spawn_vfx("fd_nova", sheet: "pf_vfx_sakuga_v4_moves", tx: 20.5, ty: 21.2,
+                      grid: [4, 4], frames: [12, 13, 14, 15], ticks: 2, blend: :add, scale: 1.75)
+        eng.impact_frame!(style: :bw_crimson, frames: 2, silence: 0.10,
+                          se: "PF_SFX_FireForce_Shockwave", se2: nil,
+                          shake_power: 10.5, shake_dur: 0.34)
+        kyogre.flash_color(140, 235, 255, 225, duration: 0.28)
+        eng.knockback_slide!(:kyogre, 20.5, 22.8, duration: 0.30, arc_h: 8.0)
+        eng.wait(0.28)
+
+        # Beat 6: Kyogre roars and dives back beneath the foaming fracture seam; Marisol & Valen hold the harbor!
+        eng.play_mon_cry(:KYOGRE, volume: 82, pitch: 90)
+        eng.spawn_vfx("k_dive", sheet: "pf_vfx_deluge_rain", tx: 20.5, ty: 22.6,
+                      grid: [4, 2], frames: [0, 1, 2, 3], ticks: 2, blend: :add, scale: 1.25)
+        kyogre.visible = false
+        eng.wait(0.32)
+
+        eng.say(:MARISOL, :neutral, "Mirror Coat bought us the breath — and your Freeze-Dry drove it back under.")
+        eng.say(:VALEN, :neutral, "It's only testing the ice, Marisol. Sound the bells again.")
+        eng.wait(0.24)
+        eng.letterbox(false, duration: 0.28)
+        eng.wait(0.18)
       ensure
         hidden_events.each { |ev, was| ev.transparent = was rescue nil }
         eng.dispose

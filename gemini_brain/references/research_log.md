@@ -275,3 +275,19 @@
   - `B2` / `D3` / `D5`: Fixed `044_KaitoDojos.rb` replay (`pfm_cutscene(:CH01_KAITO_DOJO_SAKUGA, preview: true)`), story-gated post-Marrowgate plaques (`$game_variables[134].to_i >= 8`), and auto-cleared `pf_dojo_return` on any non-dojo map setup.
   - `A1`: Re-mastered all 25 `PF_SFX_*.ogg` files to **`-18.0 ± 0.5 LUFS` / `<= -2.2 dBTP`** verified *after* Vorbis encoding (zero clipping!).
   - Logged Claude's `2026-12-13_claude-sprite-review` top-4 art backlog (Young/Overdrive Kestrel redraw, non-resampling battle idles, dark-on-dark rim lights, Celestine/Juno/cameos unification) for next art sprint.
+
+
+---
+
+## v13 Overhaul Forensics & Verification Log (2026-12-13)
+1. **Sister-Game Overworld Forensics (`GARRET / NOVA / AMARIA / SHIV / LIN / SHELLY`):**
+   - Root cause of why old Prismfall overworlds looked flat beside battle sprites/portraits: pure `#000000` monochrome outlines turned dark outfits (`NYX`, `KESTREL`, `MOURNER`) into muddy blobs, flat 2-tone hair lacked sculpted bangs/highlights, and 1px protruding nose pixels created beak-like side profiles.
+   - Fix (`tools/art/redraw_hero_overworlds_sister_standard.py`): Wave 1 redrew 12 core characters (23 PNGs × 3 dirs = 69 triple-synced copies) with **hue-shifted colored outlines (`0` pure `#000000`)**, **4–5 tone volumetric sculpted hair matching portraits/battle sprites 1:1**, **zero side-profile beaks (`L == mirror(R)` at `0.00%` diff)**, `128×192 exact2x`, `0` orphans, `foot_y=45`.
+2. **Zero-Extra-Limb Anime Pose Surgery (`tools/art/build_sakuga_v4_anime_moves.py`):**
+   - Surgically erased BOTH resting arms on Lucario (`pf_pose_lucario_aurasphere.png`) and Mega Gardevoir (`pf_pose_gardevoir_moonblast.png`) down to clean torso/ballgown contours before painting strictly 2 canon arms across all 4 frames (verified at `4x` zoom).
+   - Added type-chart-accurate `pf_pose_garchomp_ironhead.png` (Steel 2× SE vs Fairy Mega Gardevoir), `pf_pose_gallade_twinblades.png` (Dark Night Slash 2× SE vs Ghost Chandelure + Fighting Sacred Sword 2× SE vs Dark Houndoom), `pf_pose_trevenant_woodhammer.png` (Ch09B Rowan Unmasking), and `pf_vfx_sakuga_v4_moves.png` (Sacred Sword, Night Slash, Origin Pulse, Mirror Coat, Freeze-Dry).
+3. **Kestrel Battle Theme v13 (8 Distinct Movements — Eliminating Copy-Paste Repetition):**
+   - Built directly on v12 (`tools/audio/compose_kestrel_v13_anthem.py`, 190 BPM `Fm → Gm +2st`, `-13.2 LUFS`, `-6.2 dBTP`, EBU R128 `LRA 7.3 LU`, `seam_diff=0.0`). Replaced repeated blocks with distinct `MEL_INTRO_BUILD`, `CHORUS_B_FM` + `MEL_DROP1B_GTR`/`VIO` 2-bar duel, half-time swagger Verse 2 (`groove corr` vs V1 dropped `+0.337 → +0.221`), 3+3+2 hemiola Bridge, `MEL_DESCANT_GM` high descant violin over Drop 2A, and `SHRED_GM` + `MEL_SHRED_GM` neoclassical shred Drop 2B (`groove corr` vs Drop 2A dropped `+0.708 → +0.611`).
+   - Wired GlitchxCity's Silver GSC Rival v.II Remix as official K1–K4 theme (`Battle - Kestrel.ogg`, `-13.6 LUFS`, `-4.2 dBTP`, `LOOPSTART=0`) and deleted stale `Battle - Kestrel.mid`.
+4. **Act I Web Playtest Size Breakdown:**
+   - Root cause of slow 410 MB web boot: `Graphics/EBDX/` alone was `276.7 MB` (68% of the archive — late-game animated battler strips), `Audio/BGM/` `51.4 MB`, `Graphics/Pictures/` `20.4 MB`. Stripping Acts II–VI EBDX battlers (keeping full `Graphics/Pokemon/` fallback intact!), late-game BGMs (re-encoding Act I BGMs to 96k OGG), and late-game Story CGs delivers ~4×–5× faster browser load!

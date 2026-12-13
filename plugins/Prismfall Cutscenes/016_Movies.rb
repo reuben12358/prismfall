@@ -192,7 +192,13 @@ module Prismfall
                                      :aliases => [:VALEN_SAKUGA, :SPIRE_DEFENSE] },
       # Sakuga NPC Fight #4 (Act III Clash): Warden Ilsa vs Warden Sigrun on canon Map 343
       :CH13_ILSA_VS_SIGRUN_SAKUGA => { :play => :play_ch13_ilsa_vs_sigrun_sakuga, :staged => [343], :canon => [343],
-                                       :aliases => [:ILSA_SIGRUN_SAKUGA, :TRIBUNAL_CLASH] }
+                                       :aliases => [:ILSA_SIGRUN_SAKUGA, :TRIBUNAL_CLASH] },
+      # Sakuga Story Fight #5 (Act II Climax): Rowan Unmasking & Trevenant Protect/Wood Hammer on canon Map 263
+      :CH09_ROWAN_UNMASKING_SAKUGA => { :play => :play_ch09_rowan_unmasking_sakuga, :staged => [263], :canon => [263],
+                                        :aliases => [:ROWAN_SAKUGA, :CH09_ROWAN_SAKUGA] },
+      # Sakuga Story Fight #6 (Act III Crisis): Kyogre Origin Pulse vs Milotic Mirror Coat & Lapras Freeze-Dry on canon Map 309
+      :CH11_KYOGRE_HARBOR_SAKUGA => { :play => :play_ch11_kyogre_harbor_sakuga, :staged => [309], :canon => [309],
+                                      :aliases => [:KYOGRE_SAKUGA, :CH11_KYOGRE_SAKUGA] }
     }
 
     # Ch5: story/24_SCRIPT_CH5.md keeps the glass Lowlight for map 608 after the boss (SH-1 beat 4: "no streets

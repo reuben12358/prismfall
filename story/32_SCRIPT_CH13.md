@@ -401,13 +401,13 @@ Switch S136 CH13_TRIBUNAL_DONE = ON. V134 = 8.
 [Between sessions, the Accord Council spills fractured onto Map 343's Golden Tribunal Medallion Plaza outside the Glass Court Rotunda. Envoys shout over each other while clerks clutch unsealed writs. Halfway down the marble stairs, SIGRUN ASHFALL turns sharply on ILSA MARR — both hands already on their belt clasps.]
 [portrait: SIGRUN, angry] Fifteen years of Marrowgate buried under white wax, and you're still asking everyone to keep their voices down?!
 [portrait: ILSA, neutral] Lower your chin, Sigrun. Screaming in the courtyard hands Voss the entire continent by sundown.
-[portrait: SIGRUN, angry] Then let's see what your court rules are worth without your father's seal! Garchomp — Dragon Rush!
+[portrait: SIGRUN, angry] Then let's see what your court rules are worth without your father's seal! Garchomp — Iron Head!
 [Ilsa's jaw locks clean. Her Keystone flashes cold lilac as Mega Gardevoir glides out onto the medallion.]
 [portrait: ILSA, angry] Gardevoir — Moonblast!
 CUTSCENE: pfm_cutscene(:CH13_ILSA_VS_SIGRUN_SAKUGA)
-  # Live-map Sakuga v3 choreography on Map 343 Golden Tribunal Medallion Plaza:
-  # Ilsa's Mega Gardevoir (Moonblast) and Sigrun's Garchomp (Dragon Rush) lock in a blinding mid-courtyard clash
-  # that fractures the marble medallion before both Wardens pull their aces back one breath short of drawing blood!
+  # Live-map Sakuga v4 choreography on Map 343 Golden Tribunal Medallion Plaza (snappy pace, zero forced cut-ins):
+  # Ilsa's Mega Gardevoir (Moonblast — Fairy, 2x SE vs Dragon) and Sigrun's Garchomp (Iron Head — Steel, 2x SE vs Fairy)
+  # lock in a blinding mutual super-effective clash right over the marble medallion before both Wardens pull back!
 [Glass dust drifts down over the cracked medallion. Neither Warden moves forward. Behind their anger sits the heavy quiet of two women raised under the same Sovereign's shadow.]
 [portrait: SIGRUN, angry] Keep your gilded verdicts, Ilsa. Truth isn't voted on.
 [portrait: ILSA, neutral] And impulse isn't justice, Sigrun.
