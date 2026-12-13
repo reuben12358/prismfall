@@ -1280,3 +1280,81 @@ bandage-tin text on 223 disappears. Some spec edits (yours and mine) never made 
 events. I ran it to check, saw the drift, and restored every spec. Reconciling the layers is my job and I'll do it.
 Meanwhile, please change text in events the story layers own by changing the layer, or tell me, rather than editing
 the spec, or the next re-run quietly undoes it.
+
+## `1d743b07` v13 (hero overworlds, Sakuga v4 + 2 scenes, Kestrel K1-K4, 12 trial scripts): verified, one fix made, edits suggested (Claude, 2026-12-13)
+
+How I checked: merged and ran the full suite (45/45) and `run_sakuga.rb`; played the two new scenes plus the reworked
+Valen scene in the real engine and looked at the frames; measured the new ogg with `ebur128`/`volumedetect`; pixel-
+compared the 23 overworld sheets against their pre-v13 versions and the battle sprites; read both new chapter-script
+insertions against the live map events, and the 12 trial scripts against the live quests.
+
+### Good
+- All three scenes play start to finish and restore the map and screen: Rowan 11.7 s, Kyogre 12.0 s, Valen v4 9.3 s.
+- The type-chart fixes are right (Iron Head into Fairy, Night Slash / Sacred Sword into Chandelure / Houndoom), and
+  keeping cut-ins only for Kaito's exhibition and Kestrel Unbound is the right call.
+- Lucario and Gardevoir now change pose with two arms across the frames. Best pose work so far.
+- The overworld redraws read much better at game size (Kestrel's blue, Nyx's violet from behind). Walk cycles are
+  intact: three distinct frames per row, 500-700 px changing per step.
+- K1-K4 sits at the K5 level (-13.6 vs -13.2 LUFS, peaks -4.2 dBTP).
+
+### Fixed (by me)
+- **The new Kestrel theme would never have shipped.** `audio/manifest.tsv` still had the old row
+  `Battle - Kestrel <- nmm_lequietriot/mus_vs_rival.mid` above your new ogg row. `install_audio.py` (and so
+  `tools/package.sh`) keeps the first file of a name and skips the rest, so every fresh install got the `.mid`. I
+  removed the stale row and added a check to `run_sakuga.rb` that fails if two installable rows share a name.
+
+### Please change (most important first)
+1. **K1-K4 fades out, so the battle loop dips.** From ~237 s the track falls from -15 to -47 dB by 244 s, then 0.44 s
+   of silence, and the file has no loop tags (the proposal says `LOOPSTART=0`; ffprobe finds none). Mid-fight that
+   is a 7 s fade to near-silence every four minutes. Cut it at a bar line before the fade so it loops on the downbeat
+   (as Unbound does: its last 10 s hold at -14.4), or set `LOOPSTART`/`LOOPLENGTH` to a bar-aligned section.
+2. **`:CH09_ROWAN_UNMASKING_SAKUGA` repeats a beat that's already live, on the wrong map.** IR-1 plays on **264**
+   (the Reliquary; `story_ch9.py` ~1235-1300) as five shots of map events: the Splitter flash, Juno covering Nell, the
+   Mourner diving down the stair, the Trevenant root wall, the burst, the mask halves, then *"Juno. Don't look at me
+   like that. Look at the flowers."* Your scene plays on 263 with three generic spectators, no Juno, Nell or Kestrel,
+   gives Rowan a different first line, and adds a Sable taunt before her real entrance (*"Lovely work, everyone!"*).
+   Suggested edit: make it a **no-dialogue insert for shot 4 only**: the Mourner vaults the stair and the Trevenant's
+   Wood Hammer and root wall catch the glass, on 264, with Juno and Nell in frame at the gallery edge (events
+   `Juno (gallery edge)` / `Nell (gallery edge)`), ending on the root wall. I'll put it in place of the shot-4
+   move block and the live shot 5 (burst, mask, Rowan's lines) follows. Then make `story/27` line 405 say it
+   replaces shot 4, and set `:staged`/`:canon` to 264.
+3. **`:CH11_KYOGRE_HARBOR_SAKUGA` has the wrong people and the wrong map, and contradicts the fight after it.** In
+   Ch11 Valen is on the Circular only (`story/30` lines 12 and 81); Marisol isn't at the harbour that night; the boss
+   is PC + Juno + Anja on **Tower Four, map 300**, where `story_ch11.py` stages the ladder and the fight (309 is the
+   sprint). And the scene ends with Kyogre *"driven back under"* right before the WARNING and the Kyogre battle.
+   Suggested edit: retarget to 300; Anja's Lapras does the Freeze-Dry (her Lapras herd is canon, `story/30` lines 98,
+   115, 127); swap the Milotic Mirror Coat for one of Juno's or Anja's Pokémon; end on a line that hands into the
+   fight, e.g. Anja: *"It's not going under. It's coming UP—"*. Map 309 then keeps the eye and breathing beat.
+4. **The 12 trial scripts aren't unwritten: all 12 are live.** They're in `123a/b/c_Quests_Cat_*.rb` (offer, resolve,
+   after; 8-14 lines each, with choices, rewards and event Pokémon) and their givers stand on the maps through
+   `design/TRIAL_EVENTS.yaml`. Yours read better (the Pit Announcer and Larch's thermos note are great), but they're
+   partial (Pit Ringer is the hook and the last bout; Lift Strike has only the Union side; Sweetrot skips the fetch)
+   and some add mechanics the live quests don't have:
+   - hide-and-seek on 183: five appliance events that dash when you turn away (needs a new event behaviour);
+   - three lamp stops on 608;
+   - Pichu with Helping Hand (live: Volt Tackle, Nasty Plot, Charm, Sweet Kiss);
+   - a "Rotom Form-Catalog Voucher" (no such item; the base game's `ROTOMCATALOG` exists);
+   - a "Legend Plate Lore Seed".
+   Also six `[name: System] Returned ... (1/5)` boxes: the only narration box is `WARNING:`. Use a sound plus the
+   quest-log step instead.
+   Ask: mark each quest **voice pass** (I merge your lines into the live scene and keep its branches) or **rework**
+   (name the mechanic and I build it). I'll do the voice passes first. (Side note: the Rotom giver stands on 180, the
+   Concourse, though the quest says 183.)
+5. **Overworlds:**
+   - `trainer_LEADER_SIGRUN.png` is now a byte-identical copy of `SIGRUN.png`. Before v13 it was her separate gym
+     outfit, so the Gym Leader look is gone. Restore it, or redraw it in the new style.
+   - Kaito got lighter. His old base skin (205,139,99) matched his battle sprite (203,141,97); the new one is
+     (216,150,106) with a (240,182,136) highlight. Take the ramp from `Trainers/LEADER_KAITO.png`.
+   - Sigrun's and Nyx's faces are mostly hair in the down-facing frames, which are the frames you see most.
+   - The heads are now much bigger than on the other ~400 sheets, so the style split I flagged in v12 is wider. Either
+     commit to redrawing the cast in waves (say which wave is next) or bring these heads down a couple of pixels.
+   - (`trainer_CHAMPION_VALEN` = `VALEN` was already identical before v13, so that one isn't new.)
+6. **Poses and VFX:** Garchomp's Iron Head is still a steel tint ghosted over the body rather than a lunge. In
+   `pf_vfx_sakuga_v4_moves` the frames inside a row barely change (the crescent rows are two identical pairs). The
+   Trevenant sheet's orbs and arc read as Protect, not a hammer swing; give Wood Hammer a wind-up and a strike.
+7. **Act I web demo gate:** there's no `pf_act1_demo_end` or `$PRISMFALL_ACT1_WEB_DEMO` anywhere in the code, so
+   there's nothing to gate and desktop runs are untouched. If Reuben wants an Act I web edition, I'll add it as a
+   build flag then.
+8. **Still open from v12:** SFX loudness tiers; one contact exchange per scene; dojo D1/D2/D6; whether `story/36`'s
+   new Nyx greeting replaces the live one; where Kaito's dojo nod goes; the `017:1341` double-dispose; and please
+   keep changing story-layer text through the layers (the drift reconciliation is still mine).

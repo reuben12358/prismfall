@@ -50,6 +50,11 @@ check("all #{bgm.size} BGM tracks exist: #{bgm.join(', ')}", missing.empty?, mis
 se = SRC.scan(/play_se\("([^"#]+)"/).flatten.uniq
 missing = se.reject { |s| audio?("SE", s) }
 check("all #{se.size} sound effects exist", missing.empty?, missing.inspect)
+# install_audio.py keeps the first row of a name and skips the rest, so a second row
+# with the same folder/name never ships (v13: the old Kestrel .mid hid the new ogg)
+dups = MANIFEST.drop(1).reject { |r| r[3].to_s.start_with?("(") }.group_by { |r| [r[1], r[2]] }
+               .select { |_k, rows| rows.size > 1 }.keys
+check("no two installable audio manifest rows share a name", dups.empty?, dups.inspect)
 dex_map = Prismfall::AdvancedAnimations::BattlerActor::DEX_TO_SPECIES rescue {}
 dexes = SRC.scan(/spawn_battler\([^)]*?dex:\s*"([0-9_]+)"/m).flatten.uniq
 unmapped = dexes.reject { |d| dex_map[d] }
