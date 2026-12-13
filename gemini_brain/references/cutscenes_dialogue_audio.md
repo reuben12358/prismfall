@@ -107,3 +107,10 @@ Installed in `plugins/Prismfall Cutscenes/018_ExpressiveDialogue.rb` (hooks `Por
   - **K1–K4 Regular Rival Fights (`[RIVAL_KESTREL]`, Acts I–IV):** **`Battle - Kestrel.ogg`** = **GlitchxCity's Silver GSC Rival v.II Remix** (`-13.6 LUFS`, `-4.2 dBTP`, `LOOPSTART=0`, credited in `docs/CREDITS.md`).
   - **K5 Act V Climactic Finale (`Battle - Kestrel Unbound.ogg`):** Original v13 **8-Movement Anthem** (`compose_kestrel_v13_anthem.py`, 190 BPM `Fm → Gm +2st`, `-13.2 LUFS`, `LRA 7.3 LU`, `seam_diff=0.0`) — built directly on v12 with ZERO copy-paste repetition across all 8 movements (Intro Ostinato, V1, Pre-Drop, Drop 1A, Drop 1B Guitar-vs-Violin Duel + Major Lift, Half-Time V2, 3+3+2 Hemiola Bridge, G-Minor Drop 2A Descant + Neoclassical Shred Drop 2B).
   - **Post-Battle Resolution:** `Mood - Kestrel Dawn.ogg`.
+
+
+## Kestrel Theme v14 Forensic Lesson (2026-12-13)
+- **Root causes of "confusing / repetitive after 0:48" in v12–v13:**
+  1. Conditional guitar octave folding (`m - 12 if m > 84 else m`) randomly dropped high melody notes by 12 semitones mid-phrase right at `0:45–0:48` (`MEL_CHORUS` `F6/Eb6/Db6`), making the lead sound broken. **Rule:** ALWAYS transpose lead stems by a fixed octave across the whole track; NEVER conditionally fold individual notes mid-melody!
+  2. Unsorted mod-12 pitch classes (`60 + pc`) caused upside-down chord inversions AND a relentless 16th-note (`12.7 notes/s`) bleep-arp loop ran nonstop for 128 bars starting at `0:45.5`. **Rule:** ALWAYS use voice-led ascending chord helpers and NEVER run a continuous 4-note 16th-note arp loop across drops!
+  3. Always share ONE `kick_pattern(bar)` function between acoustic drums and EDM sub-kick so double-kicks never clash out of phase.

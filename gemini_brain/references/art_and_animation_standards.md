@@ -219,3 +219,13 @@ Passing technical metrics (`exact2x=True`, `semi=0`, `0.00%` L/R mirror diff) is
     4. **Bright Expressive Eyes & Rich 18–25 Color Layered Outfits:** Always keep `128×192`, `exact2x=True`, `semi=0`, `orphans=0`, `foot_y=45` across all 16 frames, with lively `+1px` walk bounce.
 - **Zero 3-Hand / Extra-Limb Rule for Custom Anime Move Pose Sheets (`tools/art/build_sakuga_v4_anime_moves.py`):**
   - When repainting a Pokémon's arms for an anime move pose (`pf_pose_lucario_aurasphere.png`, `pf_pose_gardevoir_moonblast.png`, etc.), **ALWAYS surgically erase ALL original resting arms/paws cleanly down to the torso/dress outline BEFORE drawing the new pose arms**, and inspect at `4x` zoom to guarantee **strictly 2 arms** across every frame (`0` ghost limbs!).
+
+
+---
+
+## v14 Overworld & Sakuga HGSS Follower Standard (LOCKED 2026-12-13)
+- **NEVER Procedurally Paint Human Overworlds With Python Rectangles (LOCKED):** Procedural rectangle-drawn overworlds look blocky and off-likeness. ALWAYS either:
+  1. **Surgically preserve beloved pre-v13 overworlds** when only 1 tiny feature needs fixing (e.g., `JUNO` untouched; `KESTREL` +eyeballs only; `MARISOL` eyes 1px closer only; `MOURNER` & `HOLLOW_ADMIN` clean boots only; `ROWAN`/`ILSA`/`VALEN` kept), AND **NEVER** touch Reborn/Desolation collab characters (`GARRET/NOVA/AMARIA/SHIV/LIN/SHELLY/MELIA/VENAM/TITANIA/ALEXANDRA`)!
+  2. **For full from-scratch overworld redos (`NYX`, `KAITO`, `SIGRUN`, `MERIDIAN_DIRECTORATE`, `SABLE`):** Generate via `generate_image` (NB3) anchored directly on the character's **Portrait + VS Cut-In + Battle Sprite** + golden OW style sheet, then extract at **crisp native `32×48` pixel detail** (`tools/art/extract_v14_nb3_overworlds.py`, `h=42..43, foot_y=45, semi=0, 0 orphans, exact L==mirror(R)`) so eyes, hair, and outfits match the portrait 1:1 at first glance!
+- **Sakuga v5 — Native HGSS Pokémon Follower Sprites (LOCKED):** NEVER bolt custom painted arms onto static Gen-5 battle sprites (`pf_pose_*` deprecated for overworld fights)! ALWAYS use native 4-directional animated **HGSS Follower Sprites** (`Graphics/Characters/Followers/<SPECIES>.png`, `4×4` charsets) with directional dashes, afterimages, hops, spins, and layered anime move VFX in `025_SakugaCombatEngine.rb`!
+- **Channel 1 Art Feedback & Comment Studio (`channel1-characters.html` v7.5+):** MUST always embed live 4-dir Overworld sprites (`ow_strip`) directly on character cards alongside VS Cut-In, 2D Battle Anim, and Portrait so Reuben can review and comment on any bad art in one place.
