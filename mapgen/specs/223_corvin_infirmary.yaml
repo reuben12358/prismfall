@@ -900,8 +900,8 @@ events:
     - selfswitch: [A, true]
     trigger: autorun
     move: fixed
-    cond: &id001
-      var: &id002 [INTERLUDE_ACTIVE, 4]
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
       switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
@@ -925,7 +925,9 @@ events:
     trigger: parallel
     move: fixed
     through: true
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands:
     - {script: pbBGMFade(0.5) rescue nil}
     - {wait: 40}
@@ -1004,7 +1006,9 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 19, dir: down}
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed
@@ -1043,7 +1047,9 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 14, dir: down}
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed
@@ -1082,7 +1088,9 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 25, dir: down}
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed
@@ -1121,7 +1129,9 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 19, dir: down}
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed
@@ -1160,7 +1170,9 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 14, dir: down}
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed
@@ -1199,7 +1211,9 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 25, dir: down}
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed
@@ -1224,13 +1238,15 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: pf_sweetrot_cot, dir: down}
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: pf_sweetrot_cot, dir: left}
     cond:
-      var: *id002
+      var: [INTERLUDE_ACTIVE, 4]
       switch: CH16_PURGE_BEGUN
       self: A
   at: [3, 6]
@@ -1252,13 +1268,15 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: pf_sweetrot_cot, dir: down}
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: pf_sweetrot_cot, dir: left}
     cond:
-      var: *id002
+      var: [INTERLUDE_ACTIVE, 4]
       switch: CH16_PURGE_BEGUN
       self: A
   at: [8, 6]
@@ -1280,13 +1298,15 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: pf_sweetrot_cot, dir: down}
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: pf_sweetrot_cot, dir: left}
     cond:
-      var: *id002
+      var: [INTERLUDE_ACTIVE, 4]
       switch: CH16_PURGE_BEGUN
       self: A
   at: [13, 6]
@@ -1308,13 +1328,15 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: pf_sweetrot_cot, dir: down}
-    cond: *id001
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed
     graphic: {sprite: pf_sweetrot_cot, dir: left}
     cond:
-      var: *id002
+      var: [INTERLUDE_ACTIVE, 4]
       switch: CH16_PURGE_BEGUN
       self: A
   at: [18, 6]

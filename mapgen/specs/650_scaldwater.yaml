@@ -153,13 +153,12 @@ events:
   - commands:
     - if: $game_variables[@@CH8_STEP] == 1
       then:
-      - &id001
-        move:
+      - move:
           who: Hollow Faithful (Low Bath)
           route: [turn_left]
           wait: true
-      - &id002 {script: '2.times { pbSEPlay("Anim/Water2", 40, 110); pbWait(0.5) }'}
-      - &id003 {wait: 12}
+      - {script: '2.times { pbSEPlay("Anim/Water2", 40, 110); pbWait(0.5) }'}
+      - {wait: 12}
       - move:
           who: Hollow Faithful (Low Bath)
           route: [face_player]
@@ -187,9 +186,12 @@ events:
       - if: $game_variables[@@CH8_STEP] >= 2
         then: ['Hollow Faithful: He said to say it like that: "hello". He''s not good at messages.']
         else:
-        - *id001
-        - *id002
-        - *id003
+        - move:
+            who: Hollow Faithful (Low Bath)
+            route: [turn_left]
+            wait: true
+        - {script: '2.times { pbSEPlay("Anim/Water2", 40, 110); pbWait(0.5) }'}
+        - {wait: 12}
     trigger: action
     move: fixed
     graphic: {sprite: trainer_HOLLOW_GRUNT_F, dir: down}

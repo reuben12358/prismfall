@@ -547,7 +547,7 @@ events:
     - if: $game_variables[126] == 0
       then:
       - 'Concourse Porter: A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.'
-      - move: &id001
+      - move:
           who: player
           route: [dir_fix_on, backward, dir_fix_off]
           wait: true
@@ -555,9 +555,9 @@ events:
       - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer: &id002 {map: 612, x: 55, y: 36, dir: right}
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer: &id003 {map: 612, x: 57, y: 61, dir: up}
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
       - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
@@ -575,14 +575,17 @@ events:
     - if: $game_variables[126] == 0
       then:
       - 'Concourse Porter: A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.'
-      - move: *id001
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       else:
       - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer: *id002
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer: *id003
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
       - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
@@ -600,14 +603,17 @@ events:
     - if: $game_variables[126] == 0
       then:
       - 'Concourse Porter: A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.'
-      - move: *id001
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       else:
       - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer: *id002
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer: *id003
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
       - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
@@ -625,14 +631,17 @@ events:
     - if: $game_variables[126] == 0
       then:
       - 'Concourse Porter: A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.'
-      - move: *id001
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       else:
       - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer: *id002
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer: *id003
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
       - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
@@ -650,14 +659,17 @@ events:
     - if: $game_variables[126] == 0
       then:
       - 'Concourse Porter: A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.'
-      - move: *id001
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       else:
       - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer: *id002
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer: *id003
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
       - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
@@ -675,14 +687,17 @@ events:
     - if: $game_variables[126] == 0
       then:
       - 'Concourse Porter: A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.'
-      - move: *id001
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       else:
       - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer: *id002
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer: *id003
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
       - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed

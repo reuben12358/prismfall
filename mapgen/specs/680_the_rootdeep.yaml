@@ -153,12 +153,11 @@ events:
               - left
               - {opacity: 0}
               wait: true
-          - &id001 {script: 'pbSEPlay("Elevator end", 70, 60)
+          - {script: 'pbSEPlay("Elevator end", 70, 60)
 
               pfm_shake(1, 12, 12)'}
-          - &id002 {wait: 20}
-          - &id003
-            move:
+          - {wait: 20}
+          - move:
               who: Refugee family
               route:
               - graphic: [NPC 14, 0, 8, 0]
@@ -169,36 +168,32 @@ events:
               - through_off
               - turn_up
               wait: false
-          - &id004
-            move:
+          - move:
               who: Old Man with Pidove
               route: [through_on, right, right, up, up, up, up, through_off, turn_down]
               wait: false
-          - &id005
-            move:
+          - move:
               who: Lift Pidove
               route:
               - {opacity: 0}
               wait: false
-          - &id006
-            move:
+          - move:
               who: Refugee Woman
               route:
               - graphic: [NPC 21, 0, 2, 0]
               - {opacity: 255}
               wait: true
-          - &id007 {waitmove: true}
-          - &id008 {script: 'pfm_face(:player, "Refugee Woman")'}
+          - {waitmove: true}
+          - {script: 'pfm_face(:player, "Refugee Woman")'}
           - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
           - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
           - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
           - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
-          - &id009 {script: 'pfm_face(:player, "Old Man with Pidove")'}
+          - {script: 'pfm_face(:player, "Old Man with Pidove")'}
           - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
           - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
           - 'Old Man with a Pidove: I think she''s having me on.'
-          - &id010
-            move:
+          - move:
               who: Refugee Woman
               route:
               - through_on
@@ -207,8 +202,7 @@ events:
               - up
               - {opacity: 0}
               wait: false
-          - &id011
-            move:
+          - move:
               who: Refugee family
               route:
               - through_on
@@ -216,19 +210,17 @@ events:
               - up
               - {opacity: 0}
               wait: false
-          - &id012
-            move:
+          - move:
               who: Old Man with Pidove
               route:
               - through_on
               - up
               - {opacity: 0}
               wait: true
-          - &id013 {waitmove: true}
-          - &id014 {script: 'pbSEPlay("Elevator end", 60, 80)'}
-          - &id015 {wait: 30}
-          - &id016
-            var: [CH10_STEP, 1]
+          - {waitmove: true}
+          - {script: 'pbSEPlay("Elevator end", 60, 80)'}
+          - {wait: 30}
+          - var: [CH10_STEP, 1]
         cancel: 0
       else:
       - if: pf_cond("standing(:HOLLOW) >= 4") == true
@@ -257,29 +249,74 @@ events:
         - {wait: 20}
         - transfer: {map: 698, x: 27, y: 44, dir: up}
         else:
-        - *id001
-        - *id002
-        - *id003
-        - *id004
-        - *id005
-        - *id006
-        - *id007
-        - *id008
+        - {script: 'pbSEPlay("Elevator end", 70, 60)
+
+            pfm_shake(1, 12, 12)'}
+        - {wait: 20}
+        - move:
+            who: Refugee family
+            route:
+            - graphic: [NPC 14, 0, 8, 0]
+            - {opacity: 255}
+            - through_on
+            - up
+            - up
+            - through_off
+            - turn_up
+            wait: false
+        - move:
+            who: Old Man with Pidove
+            route: [through_on, right, right, up, up, up, up, through_off, turn_down]
+            wait: false
+        - move:
+            who: Lift Pidove
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Refugee Woman
+            route:
+            - graphic: [NPC 21, 0, 2, 0]
+            - {opacity: 255}
+            wait: true
+        - {waitmove: true}
+        - {script: 'pfm_face(:player, "Refugee Woman")'}
         - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
         - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
         - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
         - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
-        - *id009
+        - {script: 'pfm_face(:player, "Old Man with Pidove")'}
         - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
         - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
         - 'Old Man with a Pidove: I think she''s having me on.'
-        - *id010
-        - *id011
-        - *id012
-        - *id013
-        - *id014
-        - *id015
-        - *id016
+        - move:
+            who: Refugee Woman
+            route:
+            - through_on
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Refugee family
+            route:
+            - through_on
+            - up
+            - up
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Old Man with Pidove
+            route:
+            - through_on
+            - up
+            - {opacity: 0}
+            wait: true
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Elevator end", 60, 80)'}
+        - {wait: 30}
+        - var: [CH10_STEP, 1]
     trigger: touch
     move: fixed
     cond:
@@ -352,12 +389,11 @@ events:
               - left
               - {opacity: 0}
               wait: true
-          - &id017 {script: 'pbSEPlay("Elevator end", 70, 60)
+          - {script: 'pbSEPlay("Elevator end", 70, 60)
 
               pfm_shake(1, 12, 12)'}
-          - &id018 {wait: 20}
-          - &id019
-            move:
+          - {wait: 20}
+          - move:
               who: Refugee family
               route:
               - graphic: [NPC 14, 0, 8, 0]
@@ -368,36 +404,32 @@ events:
               - through_off
               - turn_up
               wait: false
-          - &id020
-            move:
+          - move:
               who: Old Man with Pidove
               route: [through_on, right, right, up, up, up, up, through_off, turn_down]
               wait: false
-          - &id021
-            move:
+          - move:
               who: Lift Pidove
               route:
               - {opacity: 0}
               wait: false
-          - &id022
-            move:
+          - move:
               who: Refugee Woman
               route:
               - graphic: [NPC 21, 0, 2, 0]
               - {opacity: 255}
               wait: true
-          - &id023 {waitmove: true}
-          - &id024 {script: 'pfm_face(:player, "Refugee Woman")'}
+          - {waitmove: true}
+          - {script: 'pfm_face(:player, "Refugee Woman")'}
           - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
           - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
           - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
           - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
-          - &id025 {script: 'pfm_face(:player, "Old Man with Pidove")'}
+          - {script: 'pfm_face(:player, "Old Man with Pidove")'}
           - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
           - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
           - 'Old Man with a Pidove: I think she''s having me on.'
-          - &id026
-            move:
+          - move:
               who: Refugee Woman
               route:
               - through_on
@@ -406,8 +438,7 @@ events:
               - up
               - {opacity: 0}
               wait: false
-          - &id027
-            move:
+          - move:
               who: Refugee family
               route:
               - through_on
@@ -415,19 +446,17 @@ events:
               - up
               - {opacity: 0}
               wait: false
-          - &id028
-            move:
+          - move:
               who: Old Man with Pidove
               route:
               - through_on
               - up
               - {opacity: 0}
               wait: true
-          - &id029 {waitmove: true}
-          - &id030 {script: 'pbSEPlay("Elevator end", 60, 80)'}
-          - &id031 {wait: 30}
-          - &id032
-            var: [CH10_STEP, 1]
+          - {waitmove: true}
+          - {script: 'pbSEPlay("Elevator end", 60, 80)'}
+          - {wait: 30}
+          - var: [CH10_STEP, 1]
         cancel: 0
       else:
       - if: pf_cond("standing(:HOLLOW) >= 4") == true
@@ -456,29 +485,74 @@ events:
         - {wait: 20}
         - transfer: {map: 698, x: 27, y: 44, dir: up}
         else:
-        - *id017
-        - *id018
-        - *id019
-        - *id020
-        - *id021
-        - *id022
-        - *id023
-        - *id024
+        - {script: 'pbSEPlay("Elevator end", 70, 60)
+
+            pfm_shake(1, 12, 12)'}
+        - {wait: 20}
+        - move:
+            who: Refugee family
+            route:
+            - graphic: [NPC 14, 0, 8, 0]
+            - {opacity: 255}
+            - through_on
+            - up
+            - up
+            - through_off
+            - turn_up
+            wait: false
+        - move:
+            who: Old Man with Pidove
+            route: [through_on, right, right, up, up, up, up, through_off, turn_down]
+            wait: false
+        - move:
+            who: Lift Pidove
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Refugee Woman
+            route:
+            - graphic: [NPC 21, 0, 2, 0]
+            - {opacity: 255}
+            wait: true
+        - {waitmove: true}
+        - {script: 'pfm_face(:player, "Refugee Woman")'}
         - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
         - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
         - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
         - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
-        - *id025
+        - {script: 'pfm_face(:player, "Old Man with Pidove")'}
         - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
         - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
         - 'Old Man with a Pidove: I think she''s having me on.'
-        - *id026
-        - *id027
-        - *id028
-        - *id029
-        - *id030
-        - *id031
-        - *id032
+        - move:
+            who: Refugee Woman
+            route:
+            - through_on
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Refugee family
+            route:
+            - through_on
+            - up
+            - up
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Old Man with Pidove
+            route:
+            - through_on
+            - up
+            - {opacity: 0}
+            wait: true
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Elevator end", 60, 80)'}
+        - {wait: 30}
+        - var: [CH10_STEP, 1]
     trigger: touch
     move: fixed
     cond:
@@ -551,12 +625,11 @@ events:
               - left
               - {opacity: 0}
               wait: true
-          - &id033 {script: 'pbSEPlay("Elevator end", 70, 60)
+          - {script: 'pbSEPlay("Elevator end", 70, 60)
 
               pfm_shake(1, 12, 12)'}
-          - &id034 {wait: 20}
-          - &id035
-            move:
+          - {wait: 20}
+          - move:
               who: Refugee family
               route:
               - graphic: [NPC 14, 0, 8, 0]
@@ -567,36 +640,32 @@ events:
               - through_off
               - turn_up
               wait: false
-          - &id036
-            move:
+          - move:
               who: Old Man with Pidove
               route: [through_on, right, right, up, up, up, up, through_off, turn_down]
               wait: false
-          - &id037
-            move:
+          - move:
               who: Lift Pidove
               route:
               - {opacity: 0}
               wait: false
-          - &id038
-            move:
+          - move:
               who: Refugee Woman
               route:
               - graphic: [NPC 21, 0, 2, 0]
               - {opacity: 255}
               wait: true
-          - &id039 {waitmove: true}
-          - &id040 {script: 'pfm_face(:player, "Refugee Woman")'}
+          - {waitmove: true}
+          - {script: 'pfm_face(:player, "Refugee Woman")'}
           - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
           - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
           - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
           - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
-          - &id041 {script: 'pfm_face(:player, "Old Man with Pidove")'}
+          - {script: 'pfm_face(:player, "Old Man with Pidove")'}
           - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
           - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
           - 'Old Man with a Pidove: I think she''s having me on.'
-          - &id042
-            move:
+          - move:
               who: Refugee Woman
               route:
               - through_on
@@ -605,8 +674,7 @@ events:
               - up
               - {opacity: 0}
               wait: false
-          - &id043
-            move:
+          - move:
               who: Refugee family
               route:
               - through_on
@@ -614,19 +682,17 @@ events:
               - up
               - {opacity: 0}
               wait: false
-          - &id044
-            move:
+          - move:
               who: Old Man with Pidove
               route:
               - through_on
               - up
               - {opacity: 0}
               wait: true
-          - &id045 {waitmove: true}
-          - &id046 {script: 'pbSEPlay("Elevator end", 60, 80)'}
-          - &id047 {wait: 30}
-          - &id048
-            var: [CH10_STEP, 1]
+          - {waitmove: true}
+          - {script: 'pbSEPlay("Elevator end", 60, 80)'}
+          - {wait: 30}
+          - var: [CH10_STEP, 1]
         cancel: 0
       else:
       - if: pf_cond("standing(:HOLLOW) >= 4") == true
@@ -655,29 +721,74 @@ events:
         - {wait: 20}
         - transfer: {map: 698, x: 27, y: 44, dir: up}
         else:
-        - *id033
-        - *id034
-        - *id035
-        - *id036
-        - *id037
-        - *id038
-        - *id039
-        - *id040
+        - {script: 'pbSEPlay("Elevator end", 70, 60)
+
+            pfm_shake(1, 12, 12)'}
+        - {wait: 20}
+        - move:
+            who: Refugee family
+            route:
+            - graphic: [NPC 14, 0, 8, 0]
+            - {opacity: 255}
+            - through_on
+            - up
+            - up
+            - through_off
+            - turn_up
+            wait: false
+        - move:
+            who: Old Man with Pidove
+            route: [through_on, right, right, up, up, up, up, through_off, turn_down]
+            wait: false
+        - move:
+            who: Lift Pidove
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Refugee Woman
+            route:
+            - graphic: [NPC 21, 0, 2, 0]
+            - {opacity: 255}
+            wait: true
+        - {waitmove: true}
+        - {script: 'pfm_face(:player, "Refugee Woman")'}
         - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
         - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
         - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
         - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
-        - *id041
+        - {script: 'pfm_face(:player, "Old Man with Pidove")'}
         - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
         - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
         - 'Old Man with a Pidove: I think she''s having me on.'
-        - *id042
-        - *id043
-        - *id044
-        - *id045
-        - *id046
-        - *id047
-        - *id048
+        - move:
+            who: Refugee Woman
+            route:
+            - through_on
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Refugee family
+            route:
+            - through_on
+            - up
+            - up
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Old Man with Pidove
+            route:
+            - through_on
+            - up
+            - {opacity: 0}
+            wait: true
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Elevator end", 60, 80)'}
+        - {wait: 30}
+        - var: [CH10_STEP, 1]
     trigger: touch
     move: fixed
     cond:
@@ -750,12 +861,11 @@ events:
               - left
               - {opacity: 0}
               wait: true
-          - &id049 {script: 'pbSEPlay("Elevator end", 70, 60)
+          - {script: 'pbSEPlay("Elevator end", 70, 60)
 
               pfm_shake(1, 12, 12)'}
-          - &id050 {wait: 20}
-          - &id051
-            move:
+          - {wait: 20}
+          - move:
               who: Refugee family
               route:
               - graphic: [NPC 14, 0, 8, 0]
@@ -766,36 +876,32 @@ events:
               - through_off
               - turn_up
               wait: false
-          - &id052
-            move:
+          - move:
               who: Old Man with Pidove
               route: [through_on, right, right, up, up, up, up, through_off, turn_down]
               wait: false
-          - &id053
-            move:
+          - move:
               who: Lift Pidove
               route:
               - {opacity: 0}
               wait: false
-          - &id054
-            move:
+          - move:
               who: Refugee Woman
               route:
               - graphic: [NPC 21, 0, 2, 0]
               - {opacity: 255}
               wait: true
-          - &id055 {waitmove: true}
-          - &id056 {script: 'pfm_face(:player, "Refugee Woman")'}
+          - {waitmove: true}
+          - {script: 'pfm_face(:player, "Refugee Woman")'}
           - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
           - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
           - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
           - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
-          - &id057 {script: 'pfm_face(:player, "Old Man with Pidove")'}
+          - {script: 'pfm_face(:player, "Old Man with Pidove")'}
           - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
           - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
           - 'Old Man with a Pidove: I think she''s having me on.'
-          - &id058
-            move:
+          - move:
               who: Refugee Woman
               route:
               - through_on
@@ -804,8 +910,7 @@ events:
               - up
               - {opacity: 0}
               wait: false
-          - &id059
-            move:
+          - move:
               who: Refugee family
               route:
               - through_on
@@ -813,19 +918,17 @@ events:
               - up
               - {opacity: 0}
               wait: false
-          - &id060
-            move:
+          - move:
               who: Old Man with Pidove
               route:
               - through_on
               - up
               - {opacity: 0}
               wait: true
-          - &id061 {waitmove: true}
-          - &id062 {script: 'pbSEPlay("Elevator end", 60, 80)'}
-          - &id063 {wait: 30}
-          - &id064
-            var: [CH10_STEP, 1]
+          - {waitmove: true}
+          - {script: 'pbSEPlay("Elevator end", 60, 80)'}
+          - {wait: 30}
+          - var: [CH10_STEP, 1]
         cancel: 0
       else:
       - if: pf_cond("standing(:HOLLOW) >= 4") == true
@@ -854,29 +957,74 @@ events:
         - {wait: 20}
         - transfer: {map: 698, x: 27, y: 44, dir: up}
         else:
-        - *id049
-        - *id050
-        - *id051
-        - *id052
-        - *id053
-        - *id054
-        - *id055
-        - *id056
+        - {script: 'pbSEPlay("Elevator end", 70, 60)
+
+            pfm_shake(1, 12, 12)'}
+        - {wait: 20}
+        - move:
+            who: Refugee family
+            route:
+            - graphic: [NPC 14, 0, 8, 0]
+            - {opacity: 255}
+            - through_on
+            - up
+            - up
+            - through_off
+            - turn_up
+            wait: false
+        - move:
+            who: Old Man with Pidove
+            route: [through_on, right, right, up, up, up, up, through_off, turn_down]
+            wait: false
+        - move:
+            who: Lift Pidove
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Refugee Woman
+            route:
+            - graphic: [NPC 21, 0, 2, 0]
+            - {opacity: 255}
+            wait: true
+        - {waitmove: true}
+        - {script: 'pfm_face(:player, "Refugee Woman")'}
         - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
         - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
         - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
         - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
-        - *id057
+        - {script: 'pfm_face(:player, "Old Man with Pidove")'}
         - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
         - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
         - 'Old Man with a Pidove: I think she''s having me on.'
-        - *id058
-        - *id059
-        - *id060
-        - *id061
-        - *id062
-        - *id063
-        - *id064
+        - move:
+            who: Refugee Woman
+            route:
+            - through_on
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Refugee family
+            route:
+            - through_on
+            - up
+            - up
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Old Man with Pidove
+            route:
+            - through_on
+            - up
+            - {opacity: 0}
+            wait: true
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Elevator end", 60, 80)'}
+        - {wait: 30}
+        - var: [CH10_STEP, 1]
     trigger: touch
     move: fixed
     cond:
@@ -949,12 +1097,11 @@ events:
               - left
               - {opacity: 0}
               wait: true
-          - &id065 {script: 'pbSEPlay("Elevator end", 70, 60)
+          - {script: 'pbSEPlay("Elevator end", 70, 60)
 
               pfm_shake(1, 12, 12)'}
-          - &id066 {wait: 20}
-          - &id067
-            move:
+          - {wait: 20}
+          - move:
               who: Refugee family
               route:
               - graphic: [NPC 14, 0, 8, 0]
@@ -965,36 +1112,32 @@ events:
               - through_off
               - turn_up
               wait: false
-          - &id068
-            move:
+          - move:
               who: Old Man with Pidove
               route: [through_on, right, right, up, up, up, up, through_off, turn_down]
               wait: false
-          - &id069
-            move:
+          - move:
               who: Lift Pidove
               route:
               - {opacity: 0}
               wait: false
-          - &id070
-            move:
+          - move:
               who: Refugee Woman
               route:
               - graphic: [NPC 21, 0, 2, 0]
               - {opacity: 255}
               wait: true
-          - &id071 {waitmove: true}
-          - &id072 {script: 'pfm_face(:player, "Refugee Woman")'}
+          - {waitmove: true}
+          - {script: 'pfm_face(:player, "Refugee Woman")'}
           - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
           - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
           - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
           - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
-          - &id073 {script: 'pfm_face(:player, "Old Man with Pidove")'}
+          - {script: 'pfm_face(:player, "Old Man with Pidove")'}
           - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
           - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
           - 'Old Man with a Pidove: I think she''s having me on.'
-          - &id074
-            move:
+          - move:
               who: Refugee Woman
               route:
               - through_on
@@ -1003,8 +1146,7 @@ events:
               - up
               - {opacity: 0}
               wait: false
-          - &id075
-            move:
+          - move:
               who: Refugee family
               route:
               - through_on
@@ -1012,19 +1154,17 @@ events:
               - up
               - {opacity: 0}
               wait: false
-          - &id076
-            move:
+          - move:
               who: Old Man with Pidove
               route:
               - through_on
               - up
               - {opacity: 0}
               wait: true
-          - &id077 {waitmove: true}
-          - &id078 {script: 'pbSEPlay("Elevator end", 60, 80)'}
-          - &id079 {wait: 30}
-          - &id080
-            var: [CH10_STEP, 1]
+          - {waitmove: true}
+          - {script: 'pbSEPlay("Elevator end", 60, 80)'}
+          - {wait: 30}
+          - var: [CH10_STEP, 1]
         cancel: 0
       else:
       - if: pf_cond("standing(:HOLLOW) >= 4") == true
@@ -1053,29 +1193,74 @@ events:
         - {wait: 20}
         - transfer: {map: 698, x: 27, y: 44, dir: up}
         else:
-        - *id065
-        - *id066
-        - *id067
-        - *id068
-        - *id069
-        - *id070
-        - *id071
-        - *id072
+        - {script: 'pbSEPlay("Elevator end", 70, 60)
+
+            pfm_shake(1, 12, 12)'}
+        - {wait: 20}
+        - move:
+            who: Refugee family
+            route:
+            - graphic: [NPC 14, 0, 8, 0]
+            - {opacity: 255}
+            - through_on
+            - up
+            - up
+            - through_off
+            - turn_up
+            wait: false
+        - move:
+            who: Old Man with Pidove
+            route: [through_on, right, right, up, up, up, up, through_off, turn_down]
+            wait: false
+        - move:
+            who: Lift Pidove
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Refugee Woman
+            route:
+            - graphic: [NPC 21, 0, 2, 0]
+            - {opacity: 255}
+            wait: true
+        - {waitmove: true}
+        - {script: 'pfm_face(:player, "Refugee Woman")'}
         - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
         - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
         - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
         - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
-        - *id073
+        - {script: 'pfm_face(:player, "Old Man with Pidove")'}
         - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
         - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
         - 'Old Man with a Pidove: I think she''s having me on.'
-        - *id074
-        - *id075
-        - *id076
-        - *id077
-        - *id078
-        - *id079
-        - *id080
+        - move:
+            who: Refugee Woman
+            route:
+            - through_on
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Refugee family
+            route:
+            - through_on
+            - up
+            - up
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Old Man with Pidove
+            route:
+            - through_on
+            - up
+            - {opacity: 0}
+            wait: true
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Elevator end", 60, 80)'}
+        - {wait: 30}
+        - var: [CH10_STEP, 1]
     trigger: touch
     move: fixed
     cond:

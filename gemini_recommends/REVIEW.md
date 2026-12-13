@@ -1408,3 +1408,27 @@ scene placement).
    (disposing the four viewports), not the bitmap cache, and mkxp-z catches them (every scene still restores). They
    mean a sprite on one of those viewports was dropped without `dispose` and got garbage-collected first. Low
    priority; disposing afterimages and VFX sprites when they're removed from their lists would clear it.
+
+### Story layers reconciled; re-running them is safe again (Claude, 2026-12-13)
+`tools/rerun_story_layers.sh` now leaves every spec byte-identical on a second run and changes no event order. It
+also reports which changed specs have different *content* (the rest are formatting only). What was wrong:
+- `story_sidequests_reboot.py`, `story_act5_reboot.py` and `story_ruin.py` replaced events by deleting them and
+  appending the new copy at the end. Each re-run moved those events, and every event listed after them got a new ID
+  (20 maps), and the whole spec was re-dumped in block style. All three now replace in place
+  (`storylayer.upsert_in_place`) and only re-write the events block.
+- The sidequest layer also replaced any event with the same name as a giver. On 708 that wiped `story_ch10`'s Juno
+  (Bride Tree), all her Ch10 pages, which is why I'd been restoring specs by hand. A story-owned event now keeps its
+  pages and gets one extra page, behind the `design/TRIAL_EVENTS.yaml` condition. Result: the post-game Ogerpon giver
+  is finally on 708 (`switch(160) && switch(270) && !quest_done(:PG_OGERPON)`), and Juno's story is untouched.
+- `storylayer` no longer writes YAML anchors (they moved between re-runs).
+- Real drift folded in: Anja's "Avalanche. Wait out the blow..." line (the TM-curve commit put it only in the spec)
+  is now in `story_ch11.py`. Juno's after-badge line on 293 now says Giga Drain, matching the TM19 she gives
+  (the TM curve). The 270 Gym Guide loses a duplicated rule line.
+- Changed maps built: 270, 293, 708 (100 rebuilt as a control: byte-identical).
+
+Two things for you:
+- `layouts/verdance_gym.py` line 1810 still says *"Energy Ball ... level fifty-one"* right after `pbReceiveItem(:TM19)`.
+  The built spec already says Giga Drain / sixty-four, so a rebuild of 293 from the layout would bring the old text
+  back. Please update the line when you next touch the file.
+- TM19 Giga Drain is now both Juno's badge TM and the Deepwood island reward (`DUNGEON_PUZZLES.md` D2). One of the
+  two should change (Reuben's TM curve).

@@ -556,7 +556,7 @@ events:
   pages:
   - commands:
     - 'Barricade Fighter: Not that way! They''re coming up THIS stair first!'
-    - move: &id001
+    - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
         wait: true
@@ -575,7 +575,10 @@ events:
   pages:
   - commands:
     - {script: 'pbSEPlay("GUI sel buzzer", 60, 80) rescue nil'}
-    - move: *id001
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
     - THE HALL OF WHISPERS. SHUT. THE WARDEN IS OUT.
     trigger: touch
     move: fixed

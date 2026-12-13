@@ -74,7 +74,7 @@ events:
   - commands: []
   - cond: {switch: WAR_SIDE_MID}
     trigger: action
-    commands: &id001
+    commands:
     - if: '!pfm?(:war_partner_done)'
       then:
       - {script: 'pfm_shake(2, 6, 12)'}
@@ -95,10 +95,46 @@ events:
           - It wheels away over the flood and comes round again. The crest shakes.
   - cond: {switch: WAR_SIDE_ASH}
     trigger: action
-    commands: *id001
+    commands:
+    - if: '!pfm?(:war_partner_done)'
+      then:
+      - {script: 'pfm_shake(2, 6, 12)'}
+      - The ground is shaking. Over the sea the clouds are turning the wrong way. Not yet.
+      - 'The lines first: the side you did not choose is between you and the crest.'
+      else:
+      - if: pfm?(:war_battle_done)
+        then: ['The glass hums underfoot, quietly. It is over.']
+        else:
+        - {script: "legend = (pf_choice(:war_legend) rescue nil)\nif legend != :neither\n  Prismfall::Bosses.wild_battle($game_switches[605] ? :KYOGRE_GLASS_DUNES\
+            \ : :RESHIRAM_GLASS_DUNES)\nend"}
+        - if: ((pf_choice(:war_legend) rescue nil) == :neither) || ((Prismfall::Bosses.last_result || {})[:result] == :turned_back)
+          then:
+          - {script: 'Prismfall::Cutscene.play(:WAR_CLIMAX) rescue nil'}
+          - {script: 'pfm_set(:war_battle_done)'}
+          else:
+          - {script: 'pfm_shake(3, 8, 14)'}
+          - It wheels away over the flood and comes round again. The crest shakes.
   - cond: {switch: WAR_SIDE_ISE}
     trigger: action
-    commands: *id001
+    commands:
+    - if: '!pfm?(:war_partner_done)'
+      then:
+      - {script: 'pfm_shake(2, 6, 12)'}
+      - The ground is shaking. Over the sea the clouds are turning the wrong way. Not yet.
+      - 'The lines first: the side you did not choose is between you and the crest.'
+      else:
+      - if: pfm?(:war_battle_done)
+        then: ['The glass hums underfoot, quietly. It is over.']
+        else:
+        - {script: "legend = (pf_choice(:war_legend) rescue nil)\nif legend != :neither\n  Prismfall::Bosses.wild_battle($game_switches[605] ? :KYOGRE_GLASS_DUNES\
+            \ : :RESHIRAM_GLASS_DUNES)\nend"}
+        - if: ((pf_choice(:war_legend) rescue nil) == :neither) || ((Prismfall::Bosses.last_result || {})[:result] == :turned_back)
+          then:
+          - {script: 'Prismfall::Cutscene.play(:WAR_CLIMAX) rescue nil'}
+          - {script: 'pfm_set(:war_battle_done)'}
+          else:
+          - {script: 'pfm_shake(3, 8, 14)'}
+          - It wheels away over the flood and comes round again. The crest shakes.
 - type: event
   name: Goat-path
   at: [30, 46]

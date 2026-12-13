@@ -206,7 +206,7 @@ events:
   pages:
   - commands:
     - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
-      then: &id001
+      then:
       - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
       - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
       - 'Directorate Officer: By Mandate. You''re the obstruction from Duneholt.'
@@ -246,7 +246,36 @@ events:
   pages:
   - commands:
     - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
-      then: *id001
+      then:
+      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
+      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - 'Directorate Officer: By Mandate. You''re the obstruction from Duneholt.'
+      - 'Directorate Officer: You''re to be escorted to the nearest checkpoint for questioning.'
+      - 'Directorate Officer: That''s not a request. It''s not even an escort.'
+      - 'Directorate Officer: It''s an arrest with good manners.'
+      - {script: 'pfm_set(:ch7_escort)'}
+      - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
+        then:
+        - 'Directorate Officer: ...You''ll be in another report.'
+        - move:
+            who: Officer (escort) 1
+            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            wait: true
+        - move:
+            who: Officer (escort) 2
+            route: [face_player]
+            wait: false
+        - {wait: 20}
+        - move:
+            who: Officer (escort) 1
+            route: [through_on, away_player, away_player]
+            wait: false
+        - move:
+            who: Officer (escort) 2
+            route: [through_on, away_player, away_player]
+            wait: true
+        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
+        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
     trigger: touch
     move: fixed
     through: true
@@ -257,7 +286,36 @@ events:
   pages:
   - commands:
     - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
-      then: *id001
+      then:
+      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
+      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - 'Directorate Officer: By Mandate. You''re the obstruction from Duneholt.'
+      - 'Directorate Officer: You''re to be escorted to the nearest checkpoint for questioning.'
+      - 'Directorate Officer: That''s not a request. It''s not even an escort.'
+      - 'Directorate Officer: It''s an arrest with good manners.'
+      - {script: 'pfm_set(:ch7_escort)'}
+      - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
+        then:
+        - 'Directorate Officer: ...You''ll be in another report.'
+        - move:
+            who: Officer (escort) 1
+            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            wait: true
+        - move:
+            who: Officer (escort) 2
+            route: [face_player]
+            wait: false
+        - {wait: 20}
+        - move:
+            who: Officer (escort) 1
+            route: [through_on, away_player, away_player]
+            wait: false
+        - move:
+            who: Officer (escort) 2
+            route: [through_on, away_player, away_player]
+            wait: true
+        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
+        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
     trigger: touch
     move: fixed
     through: true
@@ -268,7 +326,36 @@ events:
   pages:
   - commands:
     - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
-      then: *id001
+      then:
+      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
+      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - 'Directorate Officer: By Mandate. You''re the obstruction from Duneholt.'
+      - 'Directorate Officer: You''re to be escorted to the nearest checkpoint for questioning.'
+      - 'Directorate Officer: That''s not a request. It''s not even an escort.'
+      - 'Directorate Officer: It''s an arrest with good manners.'
+      - {script: 'pfm_set(:ch7_escort)'}
+      - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
+        then:
+        - 'Directorate Officer: ...You''ll be in another report.'
+        - move:
+            who: Officer (escort) 1
+            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            wait: true
+        - move:
+            who: Officer (escort) 2
+            route: [face_player]
+            wait: false
+        - {wait: 20}
+        - move:
+            who: Officer (escort) 1
+            route: [through_on, away_player, away_player]
+            wait: false
+        - move:
+            who: Officer (escort) 2
+            route: [through_on, away_player, away_player]
+            wait: true
+        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
+        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
     trigger: touch
     move: fixed
     through: true
@@ -279,7 +366,36 @@ events:
   pages:
   - commands:
     - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
-      then: *id001
+      then:
+      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
+      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - 'Directorate Officer: By Mandate. You''re the obstruction from Duneholt.'
+      - 'Directorate Officer: You''re to be escorted to the nearest checkpoint for questioning.'
+      - 'Directorate Officer: That''s not a request. It''s not even an escort.'
+      - 'Directorate Officer: It''s an arrest with good manners.'
+      - {script: 'pfm_set(:ch7_escort)'}
+      - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
+        then:
+        - 'Directorate Officer: ...You''ll be in another report.'
+        - move:
+            who: Officer (escort) 1
+            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            wait: true
+        - move:
+            who: Officer (escort) 2
+            route: [face_player]
+            wait: false
+        - {wait: 20}
+        - move:
+            who: Officer (escort) 1
+            route: [through_on, away_player, away_player]
+            wait: false
+        - move:
+            who: Officer (escort) 2
+            route: [through_on, away_player, away_player]
+            wait: true
+        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
+        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
     trigger: touch
     move: fixed
     through: true
@@ -290,7 +406,36 @@ events:
   pages:
   - commands:
     - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
-      then: *id001
+      then:
+      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
+      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - 'Directorate Officer: By Mandate. You''re the obstruction from Duneholt.'
+      - 'Directorate Officer: You''re to be escorted to the nearest checkpoint for questioning.'
+      - 'Directorate Officer: That''s not a request. It''s not even an escort.'
+      - 'Directorate Officer: It''s an arrest with good manners.'
+      - {script: 'pfm_set(:ch7_escort)'}
+      - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
+        then:
+        - 'Directorate Officer: ...You''ll be in another report.'
+        - move:
+            who: Officer (escort) 1
+            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            wait: true
+        - move:
+            who: Officer (escort) 2
+            route: [face_player]
+            wait: false
+        - {wait: 20}
+        - move:
+            who: Officer (escort) 1
+            route: [through_on, away_player, away_player]
+            wait: false
+        - move:
+            who: Officer (escort) 2
+            route: [through_on, away_player, away_player]
+            wait: true
+        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
+        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
     trigger: touch
     move: fixed
     through: true
@@ -301,7 +446,36 @@ events:
   pages:
   - commands:
     - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
-      then: *id001
+      then:
+      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
+      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - 'Directorate Officer: By Mandate. You''re the obstruction from Duneholt.'
+      - 'Directorate Officer: You''re to be escorted to the nearest checkpoint for questioning.'
+      - 'Directorate Officer: That''s not a request. It''s not even an escort.'
+      - 'Directorate Officer: It''s an arrest with good manners.'
+      - {script: 'pfm_set(:ch7_escort)'}
+      - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
+        then:
+        - 'Directorate Officer: ...You''ll be in another report.'
+        - move:
+            who: Officer (escort) 1
+            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            wait: true
+        - move:
+            who: Officer (escort) 2
+            route: [face_player]
+            wait: false
+        - {wait: 20}
+        - move:
+            who: Officer (escort) 1
+            route: [through_on, away_player, away_player]
+            wait: false
+        - move:
+            who: Officer (escort) 2
+            route: [through_on, away_player, away_player]
+            wait: true
+        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
+        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
     trigger: touch
     move: fixed
     through: true

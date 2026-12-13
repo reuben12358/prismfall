@@ -78,9 +78,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 240\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y = 26\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - &id001 {script: 'pbSEPlay("Player bump", 80, 80)'}
-      - &id002
-        move:
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
           who: player
           route: [dir_fix_on, backward, dir_fix_off]
           wait: true
@@ -96,8 +95,11 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 240\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y = 26\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - *id001
-      - *id002
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Hearthguild Warden: Stair''s roped till the bells clear. Up''s for families first.'
 - type: event
   name: To Caldera Gate
@@ -110,8 +112,11 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 243\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - &id003 {script: 'pbSEPlay("Player bump", 80, 80)'}
-      - *id002
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Hearthguild Warden: Cart track''s barricaded. Ash is coming down faster than we can sweep it.'
 - type: event
   name: To Caldera Gate
@@ -124,8 +129,11 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 243\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - *id003
-      - *id002
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Hearthguild Warden: Cart track''s barricaded. Ash is coming down faster than we can sweep it.'
 - type: event
   name: To Caldera Gate
@@ -138,8 +146,11 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 243\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - *id003
-      - *id002
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Hearthguild Warden: Cart track''s barricaded. Ash is coming down faster than we can sweep it.'
 - type: event
   name: Evacuating Mother

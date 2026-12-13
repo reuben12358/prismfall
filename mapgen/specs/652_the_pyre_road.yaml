@@ -214,7 +214,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: &id001
+  - commands:
     - {script: 'pfm_shadow_pass(70, 60)'}
     - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
@@ -284,7 +284,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -305,7 +354,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -326,7 +424,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -347,7 +494,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -368,7 +564,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -389,7 +634,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -410,7 +704,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -431,7 +774,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -452,7 +844,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -473,7 +914,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -494,7 +984,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
@@ -515,7 +1054,56 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:

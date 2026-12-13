@@ -1178,9 +1178,8 @@ events:
           wait: true
       - {script: 'pfm_tone(14, -4, -20, 10, 14)'}
       - '\pf[KESTREL,neutral,,Kestrel (brow)]Kestrel: Again. I''m not done being right.'
-      - &id001 {script: 'pfm_set(:ch6_k3_tried)'}
-      - &id002
-        if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 3, field: :DESERT)'
+      - {script: 'pfm_set(:ch6_k3_tried)'}
+      - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 3, field: :DESERT)'
         then:
         - '\pf[KESTREL,sad,,Kestrel (brow)]Kestrel: ...'
         - 'Kestrel: No. Not closer.'
@@ -1315,8 +1314,82 @@ events:
       - '\pf[KESTREL,angry,,Kestrel (brow)]Kestrel: And everywhere I go there''s you. In front of me.'
       - 'Kestrel: Getting there first. Leaning on things.'
       - 'Kestrel: Fight me. I need to know if I''m getting closer.'
-      - *id001
-      - *id002
+      - {script: 'pfm_set(:ch6_k3_tried)'}
+      - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 3, field: :DESERT)'
+        then:
+        - '\pf[KESTREL,sad,,Kestrel (brow)]Kestrel: ...'
+        - 'Kestrel: No. Not closer.'
+        - move:
+            who: Kestrel (brow)
+            route: [turn_down]
+            wait: true
+        - {wait: 50}
+        - {script: 'pbSEPlay("GUI menu open", 40, 60)
+
+            pfm_glow(26, 26, 40, 20, 20)'}
+        - {wait: 20}
+        - 'Kestrel: Gran''s trunk. It was hers. Her Warden''s veil.'
+        - 'Kestrel: Gran kept it in a trunk that wasn''t even locked, for six years, and never said.'
+        - {script: 'pfm_face("Kestrel (brow)", :player)'}
+        - '\pf[KESTREL,angry,,Kestrel (brow)]Kestrel: Everyone keeps telling me to let it go.'
+        - 'Kestrel: My mother had a seat, and a Plate, and a city that loved her.'
+        - 'Kestrel: Then one night she had nothing. Let WHAT go?'
+        - 'Kestrel: They say she died in exile. Of the wilting. They sent a box.'
+        - 'Kestrel: Nobody saw a body.'
+        - 'Kestrel: Nobody in Gravenmoor will say where she''s buried.'
+        - '\pf[KESTREL,sad,,Kestrel (brow)]Kestrel: And now there''s a man in a mask who talks like her, and the whole realm''s saying it. Every inn from here to
+          Ebbmouth.'
+        - 'Kestrel: The Mourner''s Morwen Vane. She didn''t die.'
+        - 'Kestrel: She was made to disappear, and she came back.'
+        - 'Kestrel: She wasn''t killed by the Bleed. She was made to disappear.'
+        - choices: [Then go and find out., 'It might not be her, Kestrel.', '...']
+          branches:
+          - - {script: 'pf_choose(:ch6_kestrel_rumor, :encourage)'}
+            - '\pf[KESTREL,shocked,jolt,Kestrel (brow)]Kestrel: ...You think it''s her.'
+            - '\pf[KESTREL,happy,,Kestrel (brow)]Kestrel: You think it could be her.'
+            - 'Kestrel: Everyone else says "let it go". You said "go".'
+            - 'Kestrel: Then I''m going. All the way.'
+            - 'Kestrel: Wherever he turns up next, I''ll be closest.'
+          - - {script: 'pf_choose(:ch6_kestrel_rumor, :warn)'}
+            - '\pf[KESTREL,angry,,Kestrel (brow)]Kestrel: I know it might not be her. I KNOW.'
+            - 'Kestrel: Don''t you think I know?'
+            - '\pf[KESTREL,sad,,Kestrel (brow)]Kestrel: ...I just need it not to be nobody.'
+            - move:
+                who: Kestrel (brow)
+                route: [turn_up]
+                wait: true
+          - - {script: 'pf_choose(:ch6_kestrel_rumor, :silent)'}
+            - '\pf[KESTREL,sad,,Kestrel (brow)]Kestrel: Yeah. That''s what Gran says, too.'
+            - 'Kestrel: Nothing, very loudly.'
+          cancel: 3
+        - '\pf[KESTREL,neutral,,Kestrel (brow)]Kestrel: The cell''s gone south and down, to Nadir.'
+        - 'Kestrel: Mirefen, the char-burners said. I''m going after them.'
+        - 'Kestrel: Don''t follow me. You will anyway.'
+        - 'Kestrel: Just don''t do it where I can see.'
+        - move:
+            who: Kestrel (brow)
+            route:
+            - through_on
+            - down
+            - down
+            - down
+            - down
+            - right
+            - right
+            - right
+            - right
+            - right
+            - right
+            - right
+            - right
+            - right
+            - right
+            - right
+            - right
+            - {opacity: 0}
+            wait: true
+        - switch: [CH6_K3_DONE, true]
+        - var: [CH6_STEP, 8]
     trigger: autorun
     move: fixed
     cond:

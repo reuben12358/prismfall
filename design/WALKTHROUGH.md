@@ -2553,7 +2553,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Picnicker Daisy**: Lilligant 56, Escavalier 57, Leavanny 58, Leafeon 59 *(map 291)*
 - **Aroma Lady Lavender**: Cherrim 56, Appletun 57, Ferrothorn 58, Tangrowth 59 *(map 292)*
 - **Pokémon Breeder Flora**: Lurantis 56, Flapple 57, Bellossom 58, Victreebel 59 *(map 292)*
-- **Badge / Seal:** **Bloom Seal (Badge 9)**. **TM53 Energy Ball.**
+- **Badge / Seal:** **Bloom Seal (Badge 9)**. **TM19 Giga Drain.**
 - **Level cap after:** **64**.
 
 ---

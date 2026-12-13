@@ -440,8 +440,7 @@ events:
   pages:
   - commands:
     - {script: 'pbSEPlay("GUI sel buzzer", 60, 80) rescue nil'}
-    - &id001
-      move:
+    - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
         wait: true
@@ -463,7 +462,10 @@ events:
     through: true
   - commands:
     - {script: 'pbSEPlay("GUI sel buzzer", 60, 80) rescue nil'}
-    - *id001
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
     trigger: touch
     move: fixed
     cond: {switch: CH16_ZEKROM_DONE}

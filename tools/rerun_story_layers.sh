@@ -22,4 +22,18 @@ done
 cd ..
 echo "--- specs changed by the re-run (none = every layer was already applied):"
 git status --short mapgen/specs
+# content vs format: a spec whose parsed YAML equals the committed one builds the same map
+"$PY" -I - <<'EOF'
+import subprocess, yaml
+files = [l[3:] for l in subprocess.run(['git', 'status', '--short', 'mapgen/specs'], capture_output=True,
+                                       text=True).stdout.splitlines() if l[:2].strip() == 'M']
+content = []
+for f in files:
+    old = list(yaml.safe_load_all(subprocess.run(['git', 'show', 'HEAD:' + f], capture_output=True, text=True).stdout))
+    new = list(yaml.safe_load_all(open(f, encoding='utf-8')))
+    if old != new:
+        content.append(f)
+print('--- of those, content changed (the rest are formatting only): %d' % len(content))
+for f in content: print('    ' + f)
+EOF
 exit $rc_all

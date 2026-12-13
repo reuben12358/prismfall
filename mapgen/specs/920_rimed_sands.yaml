@@ -93,7 +93,7 @@ events:
     - {script: 'setBattleRule("field", :FROZEN_LAKE)'}
     - if: TrainerBattle.start(:ISENMAR_HIRDMAN, "Hjalmar", 0, :ISENMAR_HIRDMAN, "Torunn", 0)
       then:
-      - &id001 {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
+      - {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
       - 'Sigrun: It broke. Now the sky.'
       - 'Sigrun: The crest. South, over the Steamline. Go.'
       - {script: 'pfm_set(:war_partner_done)
@@ -101,7 +101,7 @@ events:
           $game_variables[140] = 6 if $game_variables[140] < 6'}
       - selfswitch: [A, true]
       else:
-      - *id001
+      - {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
   - cond: {switch: WAR_SIDE_ASH, self: A}
     graphic: {sprite: trainer_COOLTRAINER_M, dir: left}
     trigger: action

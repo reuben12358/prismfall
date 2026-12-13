@@ -1107,6 +1107,13 @@ events:
     cond:
       var: [CH10_STEP, 8]
     story: ch10
+  - graphic: {sprite: JUNO, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: switch(160) && switch(270) && !quest_done(:PG_OGERPON)'}
+    - {script: 'pf_trial_talk(:PG_JUNO_BRIDE_TREE)'}
+    story: sidequests
 - type: event
   name: Ogerpon Mask Altar
   at: [29, 26]

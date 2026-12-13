@@ -2083,7 +2083,7 @@ events:
       - if: pf_choice(:ch7_ledger) == :name_him
         then:
         - '\pf[JUNO,neutral,,Juno (with Rowan)]Juno: Hello.'
-        - move: &id001
+        - move:
             who: Juno (with Rowan)
             route: [turn_left, wait 30]
             wait: true
@@ -2094,14 +2094,14 @@ events:
           then:
           - '\pf[JUNO,happy,,Juno (with Rowan)]Juno: \PN! He''s here!'
           - 'Juno: Uncle Rowan, this is the one I write about!'
-          - move: &id002
+          - move:
               who: Corvin
               route: [turn_left]
               wait: true
           - {wait: 24}
           - {script: 'pfm_face(:player, "Corvin")'}
           - {wait: 10}
-          - move: &id003
+          - move:
               who: Corvin
               route: [turn_up]
               wait: true
@@ -2110,7 +2110,7 @@ events:
           else:
           - '\pf[JUNO,happy,exclaim,Juno (with Rowan)]Juno: \PN! Look who''s here!'
           - 'Juno: He came all this way and he didn''t even write first!'
-          - move: &id004
+          - move:
               who: Juno (with Rowan)
               route: [turn_left]
               wait: true
@@ -2122,22 +2122,22 @@ events:
       - 'Rowan: I feel I could pick them out of a crowd.'
       - 'Rowan: You held that Phantump at the station. It''s grown too. It still won''t go near anyone else.'
       - 'Rowan: You''re here for the Open. Good. Somebody down here should be here for a game.'
-      - move: &id005
+      - move:
           who: Rowan
           route: [turn_right, wait 20]
           wait: true
       - On the third finger of his left hand there's a pale band of skin where a ring was.
-      - move: &id006
+      - move:
           who: Juno (with Rowan)
           route: [turn_left]
           wait: true
       - '\pf[JUNO,happy,,Juno (with Rowan)]Juno: Where''s your ring?'
       - 'Rowan: Being sized.'
-      - move: &id007
+      - move:
           who: Rowan
           route: [turn_down]
           wait: true
-      - move: &id008
+      - move:
           who: Juno (with Rowan)
           route: [turn_down]
           wait: true
@@ -2175,7 +2175,7 @@ events:
       - {wait: 20}
       - '\pf[VALEN,neutral,,Valen]Valen: Warden Sorrel. Envoy. Sit down.'
       - {wait: 20}
-      - move: &id009
+      - move:
           who: Envoy of Ossaria
           route: [turn_left, wait 12, turn_right, wait 12, turn_down]
           wait: true
@@ -2184,12 +2184,12 @@ events:
       - 'Envoy of Ossaria: A small matter of land. Sand, really. Nobody''s using it.'
       - {script: 'pfm_set(:ch9_lease)'}
       - {script: pfm_fade_out(12)}
-      - move: &id010
+      - move:
           who: Envoy of Ossaria
           route:
           - {opacity: 0}
           wait: true
-      - selfswitch: &id011 [A, true]
+      - selfswitch: [A, true]
       - {script: pfm_fade_in(12)}
     trigger: action
     move: fixed
@@ -2747,7 +2747,10 @@ events:
       - if: pf_choice(:ch7_ledger) == :name_him
         then:
         - '\pf[JUNO,neutral,,Juno (with Rowan)]Juno: Hello.'
-        - move: *id001
+        - move:
+            who: Juno (with Rowan)
+            route: [turn_left, wait 30]
+            wait: true
         - '\pf[ROWAN,neutral,,Rowan]Rowan: Juno says you''ve been to Mirefen.'
         - 'Rowan: She says you were very honest with her there. She didn''t say about what.'
         else:
@@ -2755,17 +2758,26 @@ events:
           then:
           - '\pf[JUNO,happy,,Juno (with Rowan)]Juno: \PN! He''s here!'
           - 'Juno: Uncle Rowan, this is the one I write about!'
-          - move: *id002
+          - move:
+              who: Corvin
+              route: [turn_left]
+              wait: true
           - {wait: 24}
           - {script: 'pfm_face(:player, "Corvin")'}
           - {wait: 10}
-          - move: *id003
+          - move:
+              who: Corvin
+              route: [turn_up]
+              wait: true
           - {wait: 16}
           - {script: 'pfm_face(:player, "Juno (with Rowan)")'}
           else:
           - '\pf[JUNO,happy,exclaim,Juno (with Rowan)]Juno: \PN! Look who''s here!'
           - 'Juno: He came all this way and he didn''t even write first!'
-          - move: *id004
+          - move:
+              who: Juno (with Rowan)
+              route: [turn_left]
+              wait: true
           - 'Juno: The kettle. The famous kettle.'
           - 'Juno: You''ve had forty years of kettles.'
           - '\pf[ROWAN,happy,,Rowan]Rowan: Forty years and one bad morning. Leave it be, love.'
@@ -2774,13 +2786,25 @@ events:
       - 'Rowan: I feel I could pick them out of a crowd.'
       - 'Rowan: You held that Phantump at the station. It''s grown too. It still won''t go near anyone else.'
       - 'Rowan: You''re here for the Open. Good. Somebody down here should be here for a game.'
-      - move: *id005
+      - move:
+          who: Rowan
+          route: [turn_right, wait 20]
+          wait: true
       - On the third finger of his left hand there's a pale band of skin where a ring was.
-      - move: *id006
+      - move:
+          who: Juno (with Rowan)
+          route: [turn_left]
+          wait: true
       - '\pf[JUNO,happy,,Juno (with Rowan)]Juno: Where''s your ring?'
       - 'Rowan: Being sized.'
-      - move: *id007
-      - move: *id008
+      - move:
+          who: Rowan
+          route: [turn_down]
+          wait: true
+      - move:
+          who: Juno (with Rowan)
+          route: [turn_down]
+          wait: true
       - {script: 'pfm_set(:ch9_juno_rowan)'}
     trigger: action
     move: fixed
@@ -2815,14 +2839,21 @@ events:
       - {wait: 20}
       - '\pf[VALEN,neutral,,Valen]Valen: Warden Sorrel. Envoy. Sit down.'
       - {wait: 20}
-      - move: *id009
+      - move:
+          who: Envoy of Ossaria
+          route: [turn_left, wait 12, turn_right, wait 12, turn_down]
+          wait: true
       - {script: 'pbSEPlay("GUI storage put down", 60, 120)'}
       - 'Envoy of Ossaria: For your masters, with the Prince-Elector''s compliments.'
       - 'Envoy of Ossaria: A small matter of land. Sand, really. Nobody''s using it.'
       - {script: 'pfm_set(:ch9_lease)'}
       - {script: pfm_fade_out(12)}
-      - move: *id010
-      - selfswitch: *id011
+      - move:
+          who: Envoy of Ossaria
+          route:
+          - {opacity: 0}
+          wait: true
+      - selfswitch: [A, true]
       - {script: pfm_fade_in(12)}
     trigger: action
     move: fixed
@@ -2857,14 +2888,21 @@ events:
       - {wait: 20}
       - '\pf[VALEN,neutral,,Valen]Valen: Warden Sorrel. Envoy. Sit down.'
       - {wait: 20}
-      - move: *id009
+      - move:
+          who: Envoy of Ossaria
+          route: [turn_left, wait 12, turn_right, wait 12, turn_down]
+          wait: true
       - {script: 'pbSEPlay("GUI storage put down", 60, 120)'}
       - 'Envoy of Ossaria: For your masters, with the Prince-Elector''s compliments.'
       - 'Envoy of Ossaria: A small matter of land. Sand, really. Nobody''s using it.'
       - {script: 'pfm_set(:ch9_lease)'}
       - {script: pfm_fade_out(12)}
-      - move: *id010
-      - selfswitch: *id011
+      - move:
+          who: Envoy of Ossaria
+          route:
+          - {opacity: 0}
+          wait: true
+      - selfswitch: [A, true]
       - {script: pfm_fade_in(12)}
     trigger: action
     move: fixed

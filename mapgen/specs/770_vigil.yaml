@@ -455,7 +455,7 @@ events:
 - type: event
   name: The Grave Glass (Ch14) 1
   pages:
-  - commands: &id001
+  - commands:
     - move:
         who: player
         route: [turn_up]
@@ -500,7 +500,37 @@ events:
 - type: event
   name: The Grave Glass (Ch14) 2
   pages:
-  - commands: *id001
+  - commands:
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 60)'}
+    - raw:
+      - 203
+      - [8, 2, 3]
+    - {wait: 30}
+    - {script: 'pfm_tone(-30, -30, -10, 20, 20)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(20)}
+    - {script: pfm_pan_home(20)}
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - {script: 'pfm_face(:player, "Grave Glass Embalmer")'}
+    - 'Embalmer: North? Through there? Living folk go through now and then.'
+    - 'Embalmer: Mind you come out the far side the same shape.'
+    - move:
+        who: Grave Glass Embalmer
+        route: [turn_up, wait 24]
+        wait: true
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
+    - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_glow(50, 30, 6, 30, 30)'}
+    - var: [CH14_STEP, 1]
     trigger: touch
     move: fixed
     through: true
@@ -515,7 +545,37 @@ events:
 - type: event
   name: The Grave Glass (Ch14) 3
   pages:
-  - commands: *id001
+  - commands:
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 60)'}
+    - raw:
+      - 203
+      - [8, 2, 3]
+    - {wait: 30}
+    - {script: 'pfm_tone(-30, -30, -10, 20, 20)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(20)}
+    - {script: pfm_pan_home(20)}
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - {script: 'pfm_face(:player, "Grave Glass Embalmer")'}
+    - 'Embalmer: North? Through there? Living folk go through now and then.'
+    - 'Embalmer: Mind you come out the far side the same shape.'
+    - move:
+        who: Grave Glass Embalmer
+        route: [turn_up, wait 24]
+        wait: true
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
+    - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_glow(50, 30, 6, 30, 30)'}
+    - var: [CH14_STEP, 1]
     trigger: touch
     move: fixed
     through: true
@@ -530,7 +590,37 @@ events:
 - type: event
   name: The Grave Glass (Ch14) 4
   pages:
-  - commands: *id001
+  - commands:
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 60)'}
+    - raw:
+      - 203
+      - [8, 2, 3]
+    - {wait: 30}
+    - {script: 'pfm_tone(-30, -30, -10, 20, 20)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(20)}
+    - {script: pfm_pan_home(20)}
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - {script: 'pfm_face(:player, "Grave Glass Embalmer")'}
+    - 'Embalmer: North? Through there? Living folk go through now and then.'
+    - 'Embalmer: Mind you come out the far side the same shape.'
+    - move:
+        who: Grave Glass Embalmer
+        route: [turn_up, wait 24]
+        wait: true
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
+    - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_glow(50, 30, 6, 30, 30)'}
+    - var: [CH14_STEP, 1]
     trigger: touch
     move: fixed
     through: true

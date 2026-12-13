@@ -21,6 +21,8 @@ if HERE not in sys.path:
 
 import passguard as PG
 import render as R
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storylayer as SL
 
 SPEC_DIR = os.path.join(HERE, 'specs')
 RAW_DIR = os.path.join(HERE, 'data', 'raw')
@@ -143,6 +145,29 @@ def _scan_quests(path):
     return out
 
 
+def _talk_event(ev_name, at, spr, talk_key):
+    return {'type': 'event', 'name': ev_name, 'at': [int(at[0]), int(at[1])],
+            'pages': [{'graphic': {'sprite': spr, 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+                       'commands': [{'script': f'pf_trial_talk(:{talk_key})'}]}]}
+
+
+def _story_owned(e):
+    return bool(e.get('story')) or any(isinstance(p, dict) and p.get('story') for p in e.get('pages') or [])
+
+
+def _trial_conditions():
+    """{(map id, talk key): condition} from design/TRIAL_EVENTS.yaml, for pages added to story-owned events."""
+    path = os.path.join(ROOT, 'design', 'TRIAL_EVENTS.yaml')
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    for mid, m in ((yaml.safe_load(open(path, encoding='utf-8')) or {}).get('maps') or {}).items():
+        for ev in (m or {}).get('events') or []:
+            if isinstance(ev, dict) and ev.get('key') and ev.get('condition'):
+                out[(int(mid), ev['key'])] = ev['condition']
+    return out
+
+
 def _find_free_spots(mid, spec, count, used):
     raw_path = os.path.join(RAW_DIR, f'{mid}.npy')
     if not os.path.exists(raw_path):
@@ -220,57 +245,69 @@ def apply():
         spr = SPRITE_OVERRIDE.get((mid, talk_key), spr)
         by_map.setdefault(mid, []).append((talk_key, ev_name, spr))
 
+    # [Claude 2026-12-13] Edit in place. The old loop removed every same-named event and appended the new one at the
+    # end, so each re-run (a) shifted event IDs on ~20 maps, (b) re-dumped the whole spec in block style, and (c)
+    # replaced story events that share a giver's name (708's Juno (Bride Tree), story_ch10, lost all its Ch10 pages).
+    # Now: an event that already calls its talk key is left alone; a story-owned event of the same name gets one extra
+    # page (tagged, behind the design/TRIAL_EVENTS.yaml condition) instead of being replaced; a plain event of the same
+    # name is replaced where it stands; only new events are appended. Only the events block is re-written.
+    conds = _trial_conditions()
     touched_maps = []
     total_placed = 0
     for mid in sorted(by_map):
         fp = specs_by_id[mid]
-        spec = yaml.safe_load(open(fp, encoding='utf-8'))
-        existing = spec.get('events', [])
-        existing_by_name = {e.get('name'): e for e in existing}
-        spec_text = open(fp, encoding='utf-8').read()
-        to_add = []
-        for talk_key, ev_name, spr in by_map[mid]:
-            if f':{talk_key})' in spec_text and ev_name not in existing_by_name:
-                continue
-            to_add.append((talk_key, ev_name, spr))
-        if not to_add:
+        chunks = open(fp, encoding='utf-8').read().split('\n---\n')
+        ci = next((i for i, c in enumerate(chunks) if (yaml.safe_load(c) or {}).get('id') == mid), None)
+        if ci is None:
+            print(f'  [WARN] map {mid}: no document with that id in {os.path.basename(fp)}')
             continue
-        kept = [e for e in existing if e.get('name') not in {ev_name for _, ev_name, _ in to_add}]
-        used = {tuple(e['at']) for e in kept if 'at' in e}
-
-        pinned = []
+        spec = yaml.safe_load(chunks[ci])
+        existing = spec.get('events') or []
+        spec_text = chunks[ci]
+        changed = False
         auto_items = []
-        for item in to_add:
-            ec = EXPLICIT_COORDS.get((mid, item[1]))
-            if ec is None and item[1] in existing_by_name and 'at' in existing_by_name[item[1]]:
-                ec = tuple(existing_by_name[item[1]]['at'])
-            if ec is not None:
-                pinned.append((item, ec))
-                used.add(ec)
+        used = {tuple(e['at']) for e in existing if 'at' in e}
+        for talk_key, ev_name, spr in by_map[mid]:
+            talk = f'pf_trial_talk(:{talk_key})'
+            i = next((k for k, e in enumerate(existing) if e.get('name') == ev_name), None)
+            if i is None:
+                if f':{talk_key})' in spec_text:
+                    continue                                   # placed under another name already
+                ec = EXPLICIT_COORDS.get((mid, ev_name))
+                if ec is not None:
+                    existing.append(_talk_event(ev_name, ec, spr, talk_key)); used.add(tuple(ec))
+                    changed = True; total_placed += 1
+                else:
+                    auto_items.append((talk_key, ev_name, spr))
+                continue
+            e = existing[i]
+            if talk in str(e):
+                continue                                       # already there: no re-write
+            if _story_owned(e):
+                cond = conds.get((mid, talk_key))
+                if not cond:
+                    print(f'  [WARN] map {mid}: {ev_name!r} is a story event and TRIAL_EVENTS.yaml has no condition for '
+                          f'{talk_key}; not placed')
+                    continue
+                page = {'graphic': {'sprite': spr, 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+                        'commands': [{'comment': f'Condition: {cond}'}, {'script': talk}], 'story': 'sidequests'}
+                e['pages'] = [p for p in e.get('pages', []) if p.get('story') != 'sidequests'] + [page]
             else:
-                auto_items.append(item)
-
-        spots = _find_free_spots(mid, spec, len(auto_items), used) if auto_items else []
-        if len(spots) < len(auto_items):
-            print(f'  [WARN] map {mid}: only {len(spots)}/{len(auto_items)} free spots!')
-        for (talk_key, ev_name, spr), (x, y) in pinned + list(zip(auto_items, spots)):
-            kept.append({
-                'type': 'event',
-                'name': ev_name,
-                'at': [x, y],
-                'pages': [{
-                    'graphic': {'sprite': spr, 'dir': 'down'},
-                    'trigger': 'action',
-                    'move': 'fixed',
-                    'commands': [{'script': f'pf_trial_talk(:{talk_key})'}],
-                }],
-            })
-            total_placed += 1
-        if kept == existing:
+                existing[i] = _talk_event(ev_name, e.get('at') or EXPLICIT_COORDS.get((mid, ev_name)), spr, talk_key)
+            changed = True; total_placed += 1
+        if auto_items:
+            spots = _find_free_spots(mid, spec, len(auto_items), used)
+            if len(spots) < len(auto_items):
+                print(f'  [WARN] map {mid}: only {len(spots)}/{len(auto_items)} free spots!')
+            for (talk_key, ev_name, spr), (x, y) in zip(auto_items, spots):
+                existing.append(_talk_event(ev_name, (x, y), spr, talk_key))
+                changed = True; total_placed += 1
+        if not changed:
             continue
-        spec['events'] = kept
-        with open(fp, 'w', encoding='utf-8') as f:
-            yaml.safe_dump(spec, f, sort_keys=False, allow_unicode=True)
+        lines = chunks[ci].split('\n')
+        k = max(n for n, l in enumerate(lines) if l.startswith('events:'))
+        chunks[ci] = SL._events_chunk(lines, k, existing, ci == len(chunks) - 1)
+        open(fp, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         touched_maps.append(mid)
 
     print(f'[story_sidequests_reboot] Updated {len(touched_maps)} maps ({total_placed} total tracked): {touched_maps}')

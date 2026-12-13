@@ -30,6 +30,11 @@ def merge(evs, events, pages, tag):
     return evs
 
 
+class _NoAliasDumper(yaml.SafeDumper):
+    def ignore_aliases(self, data):
+        return True
+
+
 def _events_chunk(lines, k, evs, last):
     """Rewrite a map document's `events:` block (it starts at line k) with `evs`, keeping every top-level key AFTER the
     block (Gemini's PC kit writes `take_events:` and `parent:` there) byte for byte.
@@ -38,7 +43,10 @@ def _events_chunk(lines, k, evs, last):
     stood in the Dominar's tent with nothing to play)."""
     end = next((n for n in range(k + 1, len(lines)) if lines[n] and not lines[n].startswith((' ', '-', '#'))), len(lines))
     rest = lines[end:]
-    body = yaml.safe_dump({'events': evs}, sort_keys=False, default_flow_style=None, width=160, allow_unicode=True)
+    # no YAML anchors: which copy of a shared list gets the &id depends on the order the layers ran, so anchors made
+    # every re-run rewrite specs whose content hadn't changed
+    body = yaml.dump({'events': evs}, Dumper=_NoAliasDumper, sort_keys=False, default_flow_style=None, width=160,
+                     allow_unicode=True)
     return ('\n'.join(lines[:k]) + '\n' + body.rstrip('\n') + ('\n' + '\n'.join(rest) if rest else '')
             + ('\n' if last and not rest else ''))
 
@@ -56,6 +64,34 @@ def patch(spec_file, mid, events, pages=None, tag='story'):
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return len(evs)
     raise SystemExit('storylayer %s: no map %d in %s' % (tag, mid, path))
+
+
+def upsert_in_place(path, mid, events, drop=lambda name: False):
+    """For layers that place their own (untagged) events by name: each event replaces the same-named one WHERE IT
+    STANDS (event IDs follow list order, so moving an event to the end renumbers everything after it); new names are
+    appended; events for which drop(name) is true and that aren't in `events` are removed. Only the events block of
+    map `mid` is re-written, and only if something changed. Returns True if the file changed."""
+    chunks = open(path, encoding='utf-8').read().split('\n---\n')
+    for i, chunk in enumerate(chunks):
+        doc = yaml.safe_load(chunk)
+        if not doc or doc.get('id') != mid: continue
+        existing = doc.get('events') or []
+        new = {e['name']: e for e in events}
+        out, placed = [], set()
+        for e in existing:
+            n = e.get('name')
+            if n in new:
+                if n not in placed: out.append(new[n]); placed.add(n)
+            elif not drop(n or ''):
+                out.append(e)
+        out += [e for e in events if e['name'] not in placed]
+        if out == existing: return False
+        lines = chunk.split('\n')
+        k = max(n for n, l in enumerate(lines) if l.startswith('events:'))
+        chunks[i] = _events_chunk(lines, k, out, i == len(chunks) - 1)
+        open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
+        return True
+    raise SystemExit('storylayer: no map %d in %s' % (mid, path))
 
 
 def sync_pages(spec_file, mid, source, names, tag='story'):

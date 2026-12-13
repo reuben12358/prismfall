@@ -214,8 +214,8 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    cond: &id002
-      var: &id003 [INTERLUDE_ACTIVE, 2]
+    cond:
+      var: [INTERLUDE_ACTIVE, 2]
     through: true
     story: ch9
 - type: event
@@ -662,7 +662,7 @@ events:
         route:
         - {opacity: 0}
         wait: false
-    - &id001 {script: pfm_pan_home(16)}
+    - {script: pfm_pan_home(16)}
     - {script: pbBGSPlay($game_map.bgs) rescue nil}
     - {script: pfm_fade_in(30)}
     trigger: autorun
@@ -935,7 +935,7 @@ events:
         route:
         - {opacity: 0}
         wait: false
-    - *id001
+    - {script: pfm_pan_home(16)}
     - {script: pfm_fade_in(24)}
     trigger: autorun
     move: fixed
@@ -1232,7 +1232,7 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - &id004 {script: 'pfm_tone(26, 8, -14, 10, 30)'}
+    - {script: 'pfm_tone(26, 8, -14, 10, 30)'}
     - move:
         who: player
         route: [turn_down]
@@ -1243,12 +1243,13 @@ events:
     - selfswitch: [A, true]
     trigger: autorun
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: *id003
+      var: [INTERLUDE_ACTIVE, 2]
       self: A
   - commands: []
     trigger: action
@@ -1290,7 +1291,8 @@ events:
       - {script: 'pfm_set(:il2_tree)'}
     trigger: action
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 2]
   - commands: []
     trigger: action
     move: fixed
@@ -1333,7 +1335,8 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: Followers/TREVENANT, dir: up}
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 2]
   - commands: []
     trigger: action
     move: fixed
@@ -1349,7 +1352,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: &id005
+  - commands:
     - if: pfm?(:il2_tree) && pfm?(:il2_trev) && pfm?(:il2_shed)
       then:
       - move:
@@ -1381,7 +1384,7 @@ events:
           - {script: 'moveto(19, 24)'}
           - turn_down
           wait: true
-      - *id004
+      - {script: 'pfm_tone(26, 8, -14, 10, 30)'}
       - {script: 'pbSEPlay("Ring Glass Harmonic", 30, 160)
 
           pfm_flash(255, 220, 235, 10, 60)'}
@@ -1409,7 +1412,8 @@ events:
       - 'Rowan: Not yet.'
     trigger: touch
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 2]
     through: true
   - commands: []
     trigger: action
@@ -1426,10 +1430,68 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id005
+  - commands:
+    - if: pfm?(:il2_tree) && pfm?(:il2_trev) && pfm?(:il2_shed)
+      then:
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 70)
+
+          pfm_glow(10, 50, 10, 24, 30)'}
+      - {wait: 20}
+      - He takes the mask out of his satchel. Ash-bark, one carved white lily. He doesn't put it on. He folds it into his coat, lily-side in, next to the real one.
+      - '\pf[ROWAN,sad,,PLAYER]Rowan: One more.'
+      - 'Rowan: Then I''ll find the other way. I promise.'
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 24}
+      - 'Rowan: I promise, love.'
+      - move:
+          who: player
+          route: [through_on, left, left, left, left, through_off]
+          wait: true
+      - {script: pfm_fade_out(24)}
+      - move:
+          who: player
+          route:
+          - {opacity: 0}
+          - {script: 'moveto(19, 24)'}
+          - turn_down
+          wait: true
+      - {script: 'pfm_tone(26, 8, -14, 10, 30)'}
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 30, 160)
+
+          pfm_flash(255, 220, 235, 10, 60)'}
+      - {wait: 70}
+      - {script: pfm_fade_out(30)}
+      - {script: pf_interlude_end}
+      - {script: 'pfm_card(:PF_ACT2_END, "END OF ACT II")'}
+      - var: [CH9_STEP, 12]
+      - var: [STORY_ACT, 3]
+      - var: [STORY_CHAPTER, 10]
+      - {script: 'pf_chapter_card(10) if defined?(pf_chapter_card)'}
+      - move:
+          who: player
+          route:
+          - {opacity: 255}
+          wait: true
+      - transfer: {map: 261, x: 5, y: 13, dir: down}
+      - {heal: 0}
+      - {script: pfm_fade_in(40)}
+      else:
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Rowan: Not yet.'
     trigger: touch
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 2]
     through: true
   - commands: []
     trigger: action
@@ -1446,10 +1508,68 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id005
+  - commands:
+    - if: pfm?(:il2_tree) && pfm?(:il2_trev) && pfm?(:il2_shed)
+      then:
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 70)
+
+          pfm_glow(10, 50, 10, 24, 30)'}
+      - {wait: 20}
+      - He takes the mask out of his satchel. Ash-bark, one carved white lily. He doesn't put it on. He folds it into his coat, lily-side in, next to the real one.
+      - '\pf[ROWAN,sad,,PLAYER]Rowan: One more.'
+      - 'Rowan: Then I''ll find the other way. I promise.'
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 24}
+      - 'Rowan: I promise, love.'
+      - move:
+          who: player
+          route: [through_on, left, left, left, left, through_off]
+          wait: true
+      - {script: pfm_fade_out(24)}
+      - move:
+          who: player
+          route:
+          - {opacity: 0}
+          - {script: 'moveto(19, 24)'}
+          - turn_down
+          wait: true
+      - {script: 'pfm_tone(26, 8, -14, 10, 30)'}
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 30, 160)
+
+          pfm_flash(255, 220, 235, 10, 60)'}
+      - {wait: 70}
+      - {script: pfm_fade_out(30)}
+      - {script: pf_interlude_end}
+      - {script: 'pfm_card(:PF_ACT2_END, "END OF ACT II")'}
+      - var: [CH9_STEP, 12]
+      - var: [STORY_ACT, 3]
+      - var: [STORY_CHAPTER, 10]
+      - {script: 'pf_chapter_card(10) if defined?(pf_chapter_card)'}
+      - move:
+          who: player
+          route:
+          - {opacity: 255}
+          wait: true
+      - transfer: {map: 261, x: 5, y: 13, dir: down}
+      - {heal: 0}
+      - {script: pfm_fade_in(40)}
+      else:
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Rowan: Not yet.'
     trigger: touch
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 2]
     through: true
   - commands: []
     trigger: action
@@ -1466,10 +1586,68 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id005
+  - commands:
+    - if: pfm?(:il2_tree) && pfm?(:il2_trev) && pfm?(:il2_shed)
+      then:
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 70)
+
+          pfm_glow(10, 50, 10, 24, 30)'}
+      - {wait: 20}
+      - He takes the mask out of his satchel. Ash-bark, one carved white lily. He doesn't put it on. He folds it into his coat, lily-side in, next to the real one.
+      - '\pf[ROWAN,sad,,PLAYER]Rowan: One more.'
+      - 'Rowan: Then I''ll find the other way. I promise.'
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 24}
+      - 'Rowan: I promise, love.'
+      - move:
+          who: player
+          route: [through_on, left, left, left, left, through_off]
+          wait: true
+      - {script: pfm_fade_out(24)}
+      - move:
+          who: player
+          route:
+          - {opacity: 0}
+          - {script: 'moveto(19, 24)'}
+          - turn_down
+          wait: true
+      - {script: 'pfm_tone(26, 8, -14, 10, 30)'}
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 30, 160)
+
+          pfm_flash(255, 220, 235, 10, 60)'}
+      - {wait: 70}
+      - {script: pfm_fade_out(30)}
+      - {script: pf_interlude_end}
+      - {script: 'pfm_card(:PF_ACT2_END, "END OF ACT II")'}
+      - var: [CH9_STEP, 12]
+      - var: [STORY_ACT, 3]
+      - var: [STORY_CHAPTER, 10]
+      - {script: 'pf_chapter_card(10) if defined?(pf_chapter_card)'}
+      - move:
+          who: player
+          route:
+          - {opacity: 255}
+          wait: true
+      - transfer: {map: 261, x: 5, y: 13, dir: down}
+      - {heal: 0}
+      - {script: pfm_fade_in(40)}
+      else:
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Rowan: Not yet.'
     trigger: touch
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 2]
     through: true
   - commands: []
     trigger: action
@@ -1486,10 +1664,68 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id005
+  - commands:
+    - if: pfm?(:il2_tree) && pfm?(:il2_trev) && pfm?(:il2_shed)
+      then:
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 70)
+
+          pfm_glow(10, 50, 10, 24, 30)'}
+      - {wait: 20}
+      - He takes the mask out of his satchel. Ash-bark, one carved white lily. He doesn't put it on. He folds it into his coat, lily-side in, next to the real one.
+      - '\pf[ROWAN,sad,,PLAYER]Rowan: One more.'
+      - 'Rowan: Then I''ll find the other way. I promise.'
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 24}
+      - 'Rowan: I promise, love.'
+      - move:
+          who: player
+          route: [through_on, left, left, left, left, through_off]
+          wait: true
+      - {script: pfm_fade_out(24)}
+      - move:
+          who: player
+          route:
+          - {opacity: 0}
+          - {script: 'moveto(19, 24)'}
+          - turn_down
+          wait: true
+      - {script: 'pfm_tone(26, 8, -14, 10, 30)'}
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 30, 160)
+
+          pfm_flash(255, 220, 235, 10, 60)'}
+      - {wait: 70}
+      - {script: pfm_fade_out(30)}
+      - {script: pf_interlude_end}
+      - {script: 'pfm_card(:PF_ACT2_END, "END OF ACT II")'}
+      - var: [CH9_STEP, 12]
+      - var: [STORY_ACT, 3]
+      - var: [STORY_CHAPTER, 10]
+      - {script: 'pf_chapter_card(10) if defined?(pf_chapter_card)'}
+      - move:
+          who: player
+          route:
+          - {opacity: 255}
+          wait: true
+      - transfer: {map: 261, x: 5, y: 13, dir: down}
+      - {heal: 0}
+      - {script: pfm_fade_in(40)}
+      else:
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Rowan: Not yet.'
     trigger: touch
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 2]
     through: true
   - commands: []
     trigger: action

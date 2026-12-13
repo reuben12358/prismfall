@@ -2210,7 +2210,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: &id001
+  - commands:
     - {script: 'pbSEPlay("Mining ping", 60, 130)
 
         pbWait(0.12)
@@ -2240,7 +2240,22 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pbSEPlay("Mining ping", 60, 130)
+
+        pbWait(0.12)
+
+        pbSEPlay("Mining ping", 60, 110)'}
+    - if: '!pfm?(:pc_arch)'
+      then:
+      - if: pf_choice(:pro_fellowship) == :accept
+        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
+        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
+      - 'Nurse: They put them in every Center last week. Under the Mandate.'
+      - 'Nurse: It''s very polite. It says hello to everyone by name.'
+      - 'Nurse: It says hello to me by name.'
+      - '\pfe[dots]Nurse: I''ve never told it my name.'
+      - {script: 'pfm_set(:pc_arch)'}
     trigger: touch
     move: fixed
     cond:
@@ -2255,7 +2270,22 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: *id001
+  - commands:
+    - {script: 'pbSEPlay("Mining ping", 60, 130)
+
+        pbWait(0.12)
+
+        pbSEPlay("Mining ping", 60, 110)'}
+    - if: '!pfm?(:pc_arch)'
+      then:
+      - if: pf_choice(:pro_fellowship) == :accept
+        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
+        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
+      - 'Nurse: They put them in every Center last week. Under the Mandate.'
+      - 'Nurse: It''s very polite. It says hello to everyone by name.'
+      - 'Nurse: It says hello to me by name.'
+      - '\pfe[dots]Nurse: I''ve never told it my name.'
+      - {script: 'pfm_set(:pc_arch)'}
     trigger: touch
     move: fixed
     cond:

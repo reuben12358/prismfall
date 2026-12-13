@@ -57,7 +57,7 @@ events:
       - if: '($game_variables[135] == 9 && !pfm?(:ch14_thistle_held)) ? true : false'
         then:
         - '\pf[THISTLE,neutral]Thistle: I know where a thread will fall. This one falls here.'
-        - move: &id001
+        - move:
             who: player
             route: [dir_fix_on, backward, dir_fix_off]
             wait: true
@@ -69,7 +69,10 @@ events:
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
       - 'Miner: Not down the Darkglass side. Not today.'
-      - move: *id001
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
     trigger: touch
     move: fixed
     story: ch14

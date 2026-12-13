@@ -90,13 +90,13 @@ events:
     - selfswitch: [A, true]
     trigger: autorun
     move: fixed
-    cond: &id002
-      var: &id001 [INTERLUDE_ACTIVE, 3]
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: *id001
+      var: [INTERLUDE_ACTIVE, 3]
       self: A
   at: [0, 0]
   story: interlude3
@@ -111,7 +111,7 @@ events:
     - if: pfm?(:il3_out) == true
       then: []
       else:
-      - move: &id003
+      - move:
           who: player
           route: [turn_up]
           wait: true
@@ -133,21 +133,21 @@ events:
       - {script: 'pfm_set(:il3_contract)'}
       - 'Voss: I have to take a call. Five minutes. Read it properly. Read all of it.'
       - 'Voss: I''d hate you to think I''d hidden anything.'
-      - move: &id004
+      - move:
           who: Voss
           route: [through_on, right, right, right, down, down, down, down, down, down, left, left]
           wait: false
       - {wait: 44}
-      - move: &id005
+      - move:
           who: Calla
           route: [turn_left, wait 24, turn_up, wait 20, turn_down]
           wait: false
-      - move: &id006
+      - move:
           who: Voss
           route: [left, down, turn_down]
           wait: true
       - {script: 'pbSEPlay("Door exit", 60, 100)'}
-      - move: &id007
+      - move:
           who: Voss
           route:
           - {opacity: 0}
@@ -158,7 +158,8 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: VOSS, dir: down}
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
   at: [10, 5]
   story: interlude3
 - type: event
@@ -172,7 +173,8 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: CALLA, dir: down}
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
   at: [12, 11]
   story: interlude3
 - type: event
@@ -356,9 +358,9 @@ events:
               - {heal: 0}
               - {script: pfm_fade_in(40)}
             - - {script: pf_warn("Calla looked at that drawer. Mr. Voss said five minutes.")}
-              - choices: &id008 [Open it., No.]
+              - choices: [Open it., No.]
                 branches:
-                - - move: &id009
+                - - move:
                       who: player
                       route:
                       - {script: 'moveto(8, 8)'}
@@ -369,7 +371,7 @@ events:
                   - {script: pfm_il3_photo(true)}
                   - {wait: 90}
                   - {script: 'pbSEPlay("Door enter", 70, 90)'}
-                  - move: &id010
+                  - move:
                       who: Voss
                       route:
                       - {script: 'moveto(10, 12)'}
@@ -378,18 +380,18 @@ events:
                       - up
                       wait: true
                   - {script: pfm_il3_photo(false)}
-                  - move: &id011
+                  - move:
                       who: player
                       route: [turn_down]
                       wait: true
                   - '\pf[VOSS,neutral,,Voss]Voss: Ah.'
                   - {wait: 30}
-                  - move: &id012
+                  - move:
                       who: Voss
                       route: [turn_down, wait 16]
                       wait: true
                   - {script: 'pbSEPlay("Door exit", 35, 70)'}
-                  - move: &id013
+                  - move:
                       who: Voss
                       route: [wait 16, turn_up]
                       wait: true
@@ -404,7 +406,10 @@ events:
       - if: pfm?(:il3_out) == true
         then: []
         else:
-        - move: *id003
+        - move:
+            who: player
+            route: [turn_up]
+            wait: true
         - {script: 'pbSEPlay("GUI storage put down", 70, 60)'}
         - '\pf[VOSS,neutral,,Voss]Voss: As promised. All of it.'
         - {script: 'pbSEPlay("GUI storage pick up", 60, 80)'}
@@ -423,17 +428,32 @@ events:
         - {script: 'pfm_set(:il3_contract)'}
         - 'Voss: I have to take a call. Five minutes. Read it properly. Read all of it.'
         - 'Voss: I''d hate you to think I''d hidden anything.'
-        - move: *id004
+        - move:
+            who: Voss
+            route: [through_on, right, right, right, down, down, down, down, down, down, left, left]
+            wait: false
         - {wait: 44}
-        - move: *id005
-        - move: *id006
+        - move:
+            who: Calla
+            route: [turn_left, wait 24, turn_up, wait 20, turn_down]
+            wait: false
+        - move:
+            who: Voss
+            route: [left, down, turn_down]
+            wait: true
         - {script: 'pbSEPlay("Door exit", 60, 100)'}
-        - move: *id007
+        - move:
+            who: Voss
+            route:
+            - {opacity: 0}
+            - {script: 'moveto(1, 1)'}
+            wait: true
         - {wait: 30}
         - {script: 'pfm_set(:il3_out)'}
     trigger: action
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
   at: [10, 7]
   story: interlude3
 - type: event
@@ -443,22 +463,43 @@ events:
     - if: pfm?(:il3_out) == true && !pfm?(:il3_signed)
       then:
       - {script: pf_warn("Calla looked at that drawer. Mr. Voss said five minutes.")}
-      - choices: *id008
+      - choices: [Open it., No.]
         branches:
-        - - move: *id009
+        - - move:
+              who: player
+              route:
+              - {script: 'moveto(8, 8)'}
+              - turn_up
+              wait: true
           - {wait: 30}
           - 'FILE: UNIMPRINTED-01: KEYSTONE.'
           - {script: pfm_il3_photo(true)}
           - {wait: 90}
           - {script: 'pbSEPlay("Door enter", 70, 90)'}
-          - move: *id010
+          - move:
+              who: Voss
+              route:
+              - {script: 'moveto(10, 12)'}
+              - turn_up
+              - {opacity: 255}
+              - up
+              wait: true
           - {script: pfm_il3_photo(false)}
-          - move: *id011
+          - move:
+              who: player
+              route: [turn_down]
+              wait: true
           - '\pf[VOSS,neutral,,Voss]Voss: Ah.'
           - {wait: 30}
-          - move: *id012
+          - move:
+              who: Voss
+              route: [turn_down, wait 16]
+              wait: true
           - {script: 'pbSEPlay("Door exit", 35, 70)'}
-          - move: *id013
+          - move:
+              who: Voss
+              route: [wait 16, turn_up]
+              wait: true
           - {wait: 50}
           - {script: 'Prismfall.game_over(:GO_FINE_PRINT)'}
         - []
@@ -466,7 +507,8 @@ events:
       else: [The desk's left-hand drawer. It isn't locked.]
     trigger: action
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
   at: [8, 7]
   story: interlude3
 - type: event
@@ -476,7 +518,8 @@ events:
         a key.']
     trigger: action
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
   at: [9, 7]
   story: interlude3
 - type: event
@@ -485,7 +528,8 @@ events:
   - commands: ['A kettle on a hot-plate, a tin of tea and two mugs. One of them is chipped.']
     trigger: action
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
   at: [11, 7]
   story: interlude3
 - type: event
@@ -497,7 +541,8 @@ events:
     - '\pf[KESTREL,neutral,,PLAYER]Kestrel: ...It looks like a lock.'
     trigger: action
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
   at: [16, 8]
   story: interlude3
 - type: event
@@ -518,7 +563,8 @@ events:
           wait: true
     trigger: touch
     move: fixed
-    cond: *id002
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
     through: true
   at: [10, 13]
   story: interlude3

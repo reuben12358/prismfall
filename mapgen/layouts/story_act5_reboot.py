@@ -12,19 +12,17 @@ import yaml
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEC_DIR = os.path.join(HERE, 'specs')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storylayer as SL
 
 
 def _upsert(spec_file, events):
+    # [Claude 2026-12-13] in place (storylayer.upsert_in_place): replacing by delete-and-append moved these events to
+    # the end of the list on every re-run, renumbering the events after them, and re-dumped the whole spec.
     path = os.path.join(SPEC_DIR, spec_file)
-    spec = yaml.safe_load(open(path, encoding='utf-8'))
-    existing = spec.get('events', [])
-    names = {e['name'] for e in events}
-    kept = [e for e in existing if e.get('name') not in names]
-    kept.extend(events)
-    spec['events'] = kept
-    with open(path, 'w', encoding='utf-8') as f:
-        yaml.safe_dump(spec, f, sort_keys=False, allow_unicode=True)
-    print(f'  [story_act5_reboot] updated {spec_file}: +{len(events)} event(s)')
+    mid = int(spec_file.split('_')[0])
+    if SL.upsert_in_place(path, mid, events):
+        print(f'  [story_act5_reboot] updated {spec_file}: {len(events)} event(s)')
 
 
 def apply():

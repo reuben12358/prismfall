@@ -191,13 +191,13 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: &id001 ['\pf[KASSAN,smug,,Prince-Elector Kassan (Ch14)]Kassan: Warm rock is very good for the economy.']
+  - commands: ['\pf[KASSAN,smug,,Prince-Elector Kassan (Ch14)]Kassan: Warm rock is very good for the economy.']
     trigger: action
     move: fixed
     graphic: {sprite: KASSAN, dir: down}
     cond:
       var: [CH14_STEP, 10]
-  - commands: *id001
+  - commands: ['\pf[KASSAN,smug,,Prince-Elector Kassan (Ch14)]Kassan: Warm rock is very good for the economy.']
     trigger: action
     move: fixed
     graphic: {sprite: KASSAN, dir: down}

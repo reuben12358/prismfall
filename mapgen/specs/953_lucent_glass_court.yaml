@@ -47,7 +47,7 @@ events:
           14, 4], "Dominar envoy (court)" => ["NPC 20", 18, 15, 4], "Lawyer (court) 1" => ["trainer_MERIDIAN_AGENT_M", 19, 12, 4], "Lawyer (court) 2" => ["trainer_MERIDIAN_AGENT_M",
           20, 12, 4], "Press (court)" => ["NPC 14", 21, 14, 4], "Grey hat (court)" => ["NPC 12", 19, 16, 4] })'}
       - {script: 'pfm_event("Juno (court)").opacity = 0 if pf_choice(:ch13_rowan_testimony) == :condemn && pfm_get(:ch13_court).to_i == 2'}
-      - move: &id003
+      - move:
           who: player
           route:
           - {script: 'moveto(15, 11)'}
@@ -199,13 +199,13 @@ events:
         - choices: [Condemn him., Plead for mercy., Refuse to testify.]
           branches:
           - - {script: 'pf_choose(:ch13_rowan_testimony, :condemn)'}
-            - move: &id001
+            - move:
                 who: player
                 route: [up]
                 wait: true
             - {script: '4.times { |i| pbSEPlay("Voice - Player", 70, 96 + i * 6); pbWait(0.55) }'}
             - {wait: 30}
-            - move: &id002
+            - move:
                 who: player
                 route: [down, turn_up]
                 wait: true
@@ -239,10 +239,16 @@ events:
                 - {opacity: 0}
                 wait: true
           - - {script: 'pf_choose(:ch13_rowan_testimony, :mercy)'}
-            - move: *id001
+            - move:
+                who: player
+                route: [up]
+                wait: true
             - {script: '4.times { |i| pbSEPlay("Voice - Player", 70, 96 + i * 6); pbWait(0.55) }'}
             - {wait: 30}
-            - move: *id002
+            - move:
+                who: player
+                route: [down, turn_up]
+                wait: true
             - {wait: 40}
             - {script: 'pfm_face("Valen (court)", "Ilsa (court)")'}
             - {wait: 40}
@@ -424,7 +430,12 @@ events:
           14, 4], "Dominar envoy (court)" => ["NPC 20", 18, 15, 4], "Lawyer (court) 1" => ["trainer_MERIDIAN_AGENT_M", 19, 12, 4], "Lawyer (court) 2" => ["trainer_MERIDIAN_AGENT_M",
           20, 12, 4], "Press (court)" => ["NPC 14", 21, 14, 4], "Grey hat (court)" => ["NPC 12", 19, 16, 4] })'}
       - {script: 'pfm_event("Juno (court)").opacity = 0 if pf_choice(:ch13_rowan_testimony) == :condemn && pfm_get(:ch13_court).to_i == 2'}
-      - move: *id003
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(15, 11)'}
+          - turn_up
+          wait: true
       - {script: '$game_player.center($game_player.x, $game_player.y)'}
       - {script: 'pfm_event("Juno (court)").opacity = 255
 

@@ -389,10 +389,10 @@ events:
     - if: ($game_variables[102].to_i >= 14)
       then:
       - {se: Door exit}
-      - transfer: &id001 {map: 772, x: 34, y: 61, dir: up}
+      - transfer: {map: 772, x: 34, y: 61, dir: up}
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
-      - move: &id002
+      - move:
           who: player
           route: [dir_fix_on, backward, dir_fix_off]
           wait: true
@@ -408,10 +408,13 @@ events:
     - if: ($game_variables[102].to_i >= 14)
       then:
       - {se: Door exit}
-      - transfer: *id001
+      - transfer: {map: 772, x: 34, y: 61, dir: up}
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
-      - move: *id002
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
     trigger: touch
     move: fixed
     through: true
@@ -424,10 +427,13 @@ events:
     - if: ($game_variables[102].to_i >= 14)
       then:
       - {se: Door exit}
-      - transfer: *id001
+      - transfer: {map: 772, x: 34, y: 61, dir: up}
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
-      - move: *id002
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
     trigger: touch
     move: fixed
     through: true

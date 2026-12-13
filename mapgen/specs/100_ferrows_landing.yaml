@@ -646,12 +646,12 @@ events:
   name: Kestrel K1
   pages:
   - commands:
-    - move: &id001
+    - move:
         who: Kestrel K1
         route: [face_player]
         wait: true
     - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: You came in on the last ferry? Great. Velmora''s sinking and they''re still letting tourists on.'
-    - choices: &id002 [I was born here., I'm not a tourist., '...']
+    - choices: [I was born here., I'm not a tourist., '...']
       branches:
       - ['\pf[KESTREL,shocked,question,Kestrel K1]Kestrel: ...Then you left, and came BACK? That''s worse.']
       - ['\pf[KESTREL,smug,,Kestrel K1]Kestrel: Prove it.']
@@ -659,12 +659,12 @@ events:
       cancel: 3
     - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: Fair warning, ferry kid — I brought a full team of six trained up to Level 20. Want to fight right now, or do you need
       time in the grass first?'
-    - choices: &id003 [Let's battle now! (Lv 20 — 6v6), Wait — let me catch and train a full team of six first.]
+    - choices: [Let's battle now! (Lv 20 — 6v6), Wait — let me catch and train a full team of six first.]
       branches:
       - ['\pf[KESTREL,smug,,Kestrel K1]Kestrel: Suit yourself. Don''t cry about the level gap.']
       - - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: Smart. There''s wild Pokémon north up the lane and around the cliffs. Come talk to me when you''ve got six ready.'
         - {script: 'pfm_set(:k1_deferred)'}
-        - selfswitch: &id004 [A, true]
+        - selfswitch: [A, true]
         - {exit: true}
       cancel: 2
     - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 1, can_lose: true)'
@@ -675,7 +675,7 @@ events:
       else: ['\pf[KESTREL,smug,,Kestrel K1]Kestrel: Boat fare: wasted.', '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: ...Your partner didn''t quit, though. Mine would''ve
           bitten me. Huh.']
     - {heal: true}
-    - move: &id005
+    - move:
         who: Juno (lab yard)
         route:
         - graphic: [JUNO, 0, 2, 0]
@@ -691,8 +691,8 @@ events:
     - '\pf[JUNO,happy,,Juno (lab yard)]Juno: Team Compost! Because we break things down and make them better!'
     - '\pf[KESTREL,deadpan,,Kestrel K1]Kestrel: I''m not in it.'
     - '\pf[JUNO,happy,,Juno (lab yard)]Juno: He''s in it.'
-    - anim: &id006 [Kestrel K1, 3]
-    - move: &id007
+    - anim: [Kestrel K1, 3]
+    - move:
         who: Kestrel K1
         route:
         - through_on
@@ -704,15 +704,18 @@ events:
         - left
         - {opacity: 0}
         wait: true
-    - switch: &id008 [CH1_K1_DONE, true]
+    - switch: [CH1_K1_DONE, true]
     trigger: autorun
     move: fixed
     graphic: {sprite: trainer_RIVAL1, dir: up}
     cond: {switch: CH1_STARTER_GOT}
   - commands:
-    - move: *id001
+    - move:
+        who: Kestrel K1
+        route: [face_player]
+        wait: true
     - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: You came in on the last ferry? Great. Velmora''s sinking and they''re still letting tourists on.'
-    - choices: *id002
+    - choices: [I was born here., I'm not a tourist., '...']
       branches:
       - ['\pf[KESTREL,shocked,question,Kestrel K1]Kestrel: ...Then you left, and came BACK? That''s worse.']
       - ['\pf[KESTREL,smug,,Kestrel K1]Kestrel: Prove it.']
@@ -720,12 +723,12 @@ events:
       cancel: 3
     - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: Fair warning, ferry kid — I brought a full team of six trained up to Level 20. Want to fight right now, or do you need
       time in the grass first?'
-    - choices: *id003
+    - choices: [Let's battle now! (Lv 20 — 6v6), Wait — let me catch and train a full team of six first.]
       branches:
       - ['\pf[KESTREL,smug,,Kestrel K1]Kestrel: Suit yourself. Don''t cry about the level gap.']
       - - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: Smart. There''s wild Pokémon north up the lane and around the cliffs. Come talk to me when you''ve got six ready.'
         - {script: 'pfm_set(:k1_deferred)'}
-        - selfswitch: *id004
+        - selfswitch: [A, true]
         - {exit: true}
       cancel: 2
     - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 1, can_lose: true)'
@@ -736,15 +739,36 @@ events:
       else: ['\pf[KESTREL,smug,,Kestrel K1]Kestrel: Boat fare: wasted.', '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: ...Your partner didn''t quit, though. Mine would''ve
           bitten me. Huh.']
     - {heal: true}
-    - move: *id005
+    - move:
+        who: Juno (lab yard)
+        route:
+        - graphic: [JUNO, 0, 2, 0]
+        - {opacity: 255}
+        - through_on
+        - down
+        - down
+        - through_off
+        - face_player
+        wait: true
     - '\pf[JUNO,happy,sparkle,Juno (lab yard)]Juno: That was amazing! Both of you! We should have a team name!'
     - '\pf[KESTREL,deadpan,,Kestrel K1]Kestrel: There''s no team.'
     - '\pf[JUNO,happy,,Juno (lab yard)]Juno: Team Compost! Because we break things down and make them better!'
     - '\pf[KESTREL,deadpan,,Kestrel K1]Kestrel: I''m not in it.'
     - '\pf[JUNO,happy,,Juno (lab yard)]Juno: He''s in it.'
-    - anim: *id006
-    - move: *id007
-    - switch: *id008
+    - anim: [Kestrel K1, 3]
+    - move:
+        who: Kestrel K1
+        route:
+        - through_on
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - {opacity: 0}
+        wait: true
+    - switch: [CH1_K1_DONE, true]
     trigger: action
     move: fixed
     graphic: {sprite: trainer_RIVAL1, dir: down}

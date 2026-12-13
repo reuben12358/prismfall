@@ -160,9 +160,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 245\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 22\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - &id001 {script: 'pbSEPlay("Player bump", 80, 80)'}
-      - &id002
-        move:
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
           who: player
           route: [dir_fix_on, backward, dir_fix_off]
           wait: true
@@ -178,8 +177,11 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 245\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 22\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - *id001
-      - *id002
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Oath-Guard: The Rampart''s closed while the Dominar''s envoys are in audience. Say true: I''d let you up if I could.'
 - type: event
   name: To Pyre Keep Rampart
@@ -192,8 +194,11 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 245\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 22\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - *id001
-      - *id002
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Oath-Guard: The Rampart''s closed while the Dominar''s envoys are in audience. Say true: I''d let you up if I could.'
 - type: event
   name: To The Dragon Roosts
@@ -206,11 +211,14 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 248\n  $game_temp.player_new_x = 12\n  $game_temp.player_new_y = 20\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - &id003 {script: 'pbSEPlay("Anim/Wind1", 70, 90)
+      - {script: 'pbSEPlay("Anim/Wind1", 70, 90)
 
           pfm_shake(2, 10, 6)'}
-      - &id004 {script: 'pbSEPlay("Player bump", 80, 80)'}
-      - *id002
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Roost-keeper: Back! Back! The updrafts off the rim''ll have you over the edge without a wing-pass!'
 - type: event
   name: To The Dragon Roosts
@@ -223,9 +231,14 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 248\n  $game_temp.player_new_x = 12\n  $game_temp.player_new_y = 20\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - *id003
-      - *id004
-      - *id002
+      - {script: 'pbSEPlay("Anim/Wind1", 70, 90)
+
+          pfm_shake(2, 10, 6)'}
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Roost-keeper: Back! Back! The updrafts off the rim''ll have you over the edge without a wing-pass!'
 - type: event
   name: To The Dragon Roosts
@@ -238,9 +251,14 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 248\n  $game_temp.player_new_x = 12\n  $game_temp.player_new_y = 20\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - *id003
-      - *id004
-      - *id002
+      - {script: 'pbSEPlay("Anim/Wind1", 70, 90)
+
+          pfm_shake(2, 10, 6)'}
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Roost-keeper: Back! Back! The updrafts off the rim''ll have you over the edge without a wing-pass!'
 - type: event
   name: To The Ashmarch
@@ -253,8 +271,11 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - &id005 {script: 'pbSEPlay("Door slide", 80, 60)'}
-      - *id002
+      - {script: 'pbSEPlay("Door slide", 80, 60)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Hearthguild Warden: West Pass is chained till the bells stop. Nobody out on the Ashmarch with the mountain like this.'
 - type: event
   name: To The Ashmarch
@@ -267,8 +288,11 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - *id005
-      - *id002
+      - {script: 'pbSEPlay("Door slide", 80, 60)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Hearthguild Warden: West Pass is chained till the bells stop. Nobody out on the Ashmarch with the mountain like this.'
 - type: event
   name: To The Ashmarch
@@ -281,8 +305,11 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - *id005
-      - *id002
+      - {script: 'pbSEPlay("Door slide", 80, 60)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - 'Hearthguild Warden: West Pass is chained till the bells stop. Nobody out on the Ashmarch with the mountain like this.'
 - type: event
   name: Hearthguild Bell-Ringer
@@ -561,9 +588,9 @@ events:
       else:
       - {script: 'pfm_tone(14, 8, -6, 0, 20)'}
     - {wait: 20}
-    - &id006 {script: '6.times { |i| pbSEPlay("Anim/Earth4", 90, (i.even? ? 60 : 50)); pfm_shake(1, 20, 3); pbWait(0.42) }'}
+    - {script: '6.times { |i| pbSEPlay("Anim/Earth4", 90, (i.even? ? 60 : 50)); pfm_shake(1, 20, 3); pbWait(0.42) }'}
     - {wait: 10}
-    - *id006
+    - {script: '6.times { |i| pbSEPlay("Anim/Earth4", 90, (i.even? ? 60 : 50)); pfm_shake(1, 20, 3); pbWait(0.42) }'}
     - move:
         who: Herald
         route:
@@ -659,7 +686,7 @@ events:
     - 'Dominar''s Herald: Say true: this is not war.'
     - {wait: 30}
     - 'Dominar''s Herald: It is the door to it.'
-    - *id006
+    - {script: '6.times { |i| pbSEPlay("Anim/Earth4", 90, (i.even? ? 60 : 50)); pfm_shake(1, 20, 3); pbWait(0.42) }'}
     - move:
         who: Herald
         route:

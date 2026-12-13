@@ -177,7 +177,7 @@ events:
           - '\pf[JUNO,happy]Juno: Here, for your partner. They''re from the farm.'
           - {script: 'pbReceiveItem(:ORANBERRY, 2)'}
           - '\pf[JUNO,happy]Juno: Go on, then. The Playhouse is in the Old Town. I''ll be in the cheap seats. I''ll be LOUD.'
-          - switch: &id001 [CH3_J1_DONE, true]
+          - switch: [CH3_J1_DONE, true]
         - - '\pf[JUNO,deadpan]Juno: My partner''s weak to yours and I chose it on purpose. I''ve never been less sure of anything. Let''s go!'
           - if: 'Prismfall.rival_battle(:RIVAL_JUNO, "Juno", 1, can_lose: true)'
             then: ['\pf[JUNO,happy]Juno: You''re good. You''re REALLY good. That''s so annoying. I''m so happy.']
@@ -185,7 +185,7 @@ events:
           - '\pf[JUNO,happy]Juno: Here, for your partner. They''re from the farm.'
           - {script: 'pbReceiveItem(:ORANBERRY, 2)'}
           - '\pf[JUNO,happy]Juno: Go on, then. The Playhouse is in the Old Town. I''ll be in the cheap seats. I''ll be LOUD.'
-          - switch: *id001
+          - switch: [CH3_J1_DONE, true]
       else: ['\pf[JUNO,happy]Juno: Tarts first! Then the green! Then the GYM!']
   - cond: {switch: CH3_J1_DONE}
     commands: []

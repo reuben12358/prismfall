@@ -831,6 +831,7 @@ ANJA_WIN = [
     N('Anja', "My family's line is a hundred fathoms of rope with a knot in it for every name the lake's ever learned."),
     N('Anja', "You're the newest knot."),
     S('pbReceiveItem(:TM72)'),
+    N('Anja', "Avalanche. Wait out the blow, then bring the whole shelf down."),       # TM curve (37685347), was spec-only
     N('Anja', "One more thing, and I'll say it to you like I say it to the children."),
     N('Anja', "When the lake breathes, you run. You don't look. You don't help. You run, to the towers, and you help from there."),
     MV(ANJA_W, ['turn_left', 'wait 30']),                                       # quietly, not to the PC

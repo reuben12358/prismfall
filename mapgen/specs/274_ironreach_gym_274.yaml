@@ -109,7 +109,7 @@ events:
       - 'Kaito: Brick Break. It goes through walls.'
       - 'Kaito: You''ve come a long way since Ferrow''s Landing, kid.'
       - if: $game_switches[343]
-        then: &id001 ['\pf[KAITO,sad,,Warden Kaito Ren]Kaito: You opened it. It was empty, wasn''t it.', 'Kaito: ...I always hoped it would be.']
+        then: ['\pf[KAITO,sad,,Warden Kaito Ren]Kaito: You opened it. It was empty, wasn''t it.', 'Kaito: ...I always hoped it would be.']
       - move:
           who: player
           route: [turn_down]
@@ -129,7 +129,7 @@ events:
     story: ch9
   - commands:
     - if: $game_switches[343]
-      then: *id001
+      then: ['\pf[KAITO,sad,,Warden Kaito Ren]Kaito: You opened it. It was empty, wasn''t it.', 'Kaito: ...I always hoped it would be.']
       else: ['\pf[KAITO,sad,,Warden Kaito Ren]Kaito: A fist is a promise.', 'Kaito: Don''t make one you won''t keep.']
     trigger: action
     move: fixed

@@ -131,7 +131,7 @@ events:
             - {script: 'pfm_tone(255, 255, 255, 0, 24)'}
             - {wait: 50}
             - {script: 'Prismfall.game_over(:GO_OVERTIME)'}
-            else: &id001
+            else:
             - move:
                 who: player
                 route: [through_on, turn_down, down, down, through_off]
@@ -145,8 +145,34 @@ events:
             - {script: 'pfm_tone(0, 0, 0, 0, 0)'}
             - selfswitch: [B, true]
             - transfer: {map: 405, x: 12, y: 4, dir: down}
-          else: *id001
-        else: *id001
+          else:
+          - move:
+              who: player
+              route: [through_on, turn_down, down, down, through_off]
+              wait: false
+          - {wait: 14}
+          - {script: 'pbSEPlay("Door slide", 100, 60) rescue nil'}
+          - {script: 'pfm_shake(5, 14, 14)'}
+          - {script: 'pfm_flash(255, 255, 255, 14, 255)'}
+          - {script: 'pbSEPlay("Mining collapse", 90, 70) rescue nil'}
+          - {script: 'pfm_cast({ "Rook (core)" => ["", 0, 0, 2], "Zekrom (bound)" => ["", 0, 0, 2] })'}
+          - {script: 'pfm_tone(0, 0, 0, 0, 0)'}
+          - selfswitch: [B, true]
+          - transfer: {map: 405, x: 12, y: 4, dir: down}
+        else:
+        - move:
+            who: player
+            route: [through_on, turn_down, down, down, through_off]
+            wait: false
+        - {wait: 14}
+        - {script: 'pbSEPlay("Door slide", 100, 60) rescue nil'}
+        - {script: 'pfm_shake(5, 14, 14)'}
+        - {script: 'pfm_flash(255, 255, 255, 14, 255)'}
+        - {script: 'pbSEPlay("Mining collapse", 90, 70) rescue nil'}
+        - {script: 'pfm_cast({ "Rook (core)" => ["", 0, 0, 2], "Zekrom (bound)" => ["", 0, 0, 2] })'}
+        - {script: 'pfm_tone(0, 0, 0, 0, 0)'}
+        - selfswitch: [B, true]
+        - transfer: {map: 405, x: 12, y: 4, dir: down}
       else:
       - {script: 'pfm_cast({ "Rook (core)" => ["", 0, 0, 2] })'}
       - selfswitch: [A, false]

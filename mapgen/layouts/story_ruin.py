@@ -26,6 +26,8 @@ if HERE not in sys.path:
 
 import passguard as PG
 import render as R
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storylayer as SL
 
 SPEC_DIR = os.path.join(HERE, 'specs')
 RAW_DIR = os.path.join(HERE, 'data', 'raw')
@@ -106,13 +108,11 @@ def _upsert(mid, events, remove_prefixes=()):
     for ev_copy, (x, y) in zip(auto_events, spots):
         ev_copy['at'] = [x, y]
         resolved.append(ev_copy)
-    kept.extend(resolved)
-    if kept == existing:
-        return
-    spec['events'] = kept
-    with open(fp, 'w', encoding='utf-8') as f:
-        yaml.safe_dump(spec, f, sort_keys=False, allow_unicode=True)
-    print(f'[story_ruin] map {mid}: upserted {len(events)} events')
+    # [Claude 2026-12-13] in place (storylayer.upsert_in_place): delete-and-append moved these events to the end on
+    # every re-run (renumbering the events after them) and re-dumped the whole spec.
+    if SL.upsert_in_place(fp, mid, resolved,
+                          drop=lambda n: n in names or any(n.startswith(p) for p in remove_prefixes)):
+        print(f'[story_ruin] map {mid}: upserted {len(events)} events')
 
 
 def apply():

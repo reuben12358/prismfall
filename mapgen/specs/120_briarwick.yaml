@@ -592,7 +592,7 @@ events:
   pages:
   - commands:
     - if: pfm_gym_won?(:LEADER_TAMSIN)
-      then: &id001 ['Weaver at loom: She told us. All of it, or you did. Either way the looms stopped for a whole minute. First time since the funeral.']
+      then: ['Weaver at loom: She told us. All of it, or you did. Either way the looms stopped for a whole minute. First time since the funeral.']
       else:
       - 'Weaver at loom: Clack-clack. Sixty picks a minute.'
       - 'Weaver at loom: Don''t talk to me on the downstroke.'
@@ -602,7 +602,7 @@ events:
     graphic: {sprite: NPC 16, dir: down}
   - commands:
     - if: pfm_gym_won?(:LEADER_TAMSIN)
-      then: *id001
+      then: ['Weaver at loom: She told us. All of it, or you did. Either way the looms stopped for a whole minute. First time since the funeral.']
       else: ['Weaver at loom: That was the downstroke.']
     trigger: action
     move: fixed

@@ -396,7 +396,7 @@ events:
   pages:
   - commands:
     - {script: 'pbSEPlay("Door slide", 70, 50)'}
-    - move: &id001
+    - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
         wait: true
@@ -414,7 +414,10 @@ events:
     - if: '!pfm_get(:ch9_teo_shafts)'
       then:
       - {script: 'pbSEPlay("Door slide", 70, 50)'}
-      - move: *id001
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - Low voices echo from the Old Aurel Shafts below the Proving Hall. Better take the service stairs up from the Gym first.
     trigger: touch
     move: fixed
@@ -434,7 +437,10 @@ events:
   pages:
   - commands:
     - {script: 'pbSEPlay("Door slide", 70, 50)'}
-    - move: *id001
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
     - GONE TO THE CONCLAVE. OPEN AFTER THE OPEN. — K.
     trigger: touch
     move: fixed
@@ -449,7 +455,10 @@ events:
     - if: '!pfm_get(:ch9_teo_shafts)'
       then:
       - {script: 'pbSEPlay("Door slide", 70, 50)'}
-      - move: *id001
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - Low voices echo from the Old Aurel Shafts below the Proving Hall. Better take the service stairs up from the Gym first.
     trigger: touch
     move: fixed
@@ -469,7 +478,10 @@ events:
   pages:
   - commands:
     - {script: 'pbSEPlay("Door slide", 70, 50)'}
-    - move: *id001
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
     - GONE TO THE CONCLAVE. OPEN AFTER THE OPEN. — K.
     trigger: touch
     move: fixed
@@ -484,7 +496,10 @@ events:
     - if: '!pfm_get(:ch9_teo_shafts)'
       then:
       - {script: 'pbSEPlay("Door slide", 70, 50)'}
-      - move: *id001
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - Low voices echo from the Old Aurel Shafts below the Proving Hall. Better take the service stairs up from the Gym first.
     trigger: touch
     move: fixed
@@ -504,7 +519,10 @@ events:
   pages:
   - commands:
     - {script: 'pbSEPlay("Door slide", 70, 50)'}
-    - move: *id001
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
     - GONE TO THE CONCLAVE. OPEN AFTER THE OPEN. — K.
     trigger: touch
     move: fixed
@@ -519,7 +537,10 @@ events:
     - if: '!pfm_get(:ch9_teo_shafts)'
       then:
       - {script: 'pbSEPlay("Door slide", 70, 50)'}
-      - move: *id001
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
       - Low voices echo from the Old Aurel Shafts below the Proving Hall. Better take the service stairs up from the Gym first.
     trigger: touch
     move: fixed

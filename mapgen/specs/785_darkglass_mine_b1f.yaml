@@ -449,7 +449,7 @@ events:
           wait: false
       - {script: pfm_lamps_shot(5)}
       - if: pfm_ch14_marchetti
-        then: &id004
+        then:
         - {script: pfm_dark(true)}
         - {script: 'pbSEPlay("Battle recall", 80, 100)'}
         - {script: 'pfm_vanish("Marchetti''s Houndoom", 10)'}
@@ -489,8 +489,7 @@ events:
                   route: [turn_right, wait 8]
                   wait: true
               - 'Marchetti: Gallery''s empty! Pull back to the lifts!'
-              - &id001
-                move:
+              - move:
                   who: Directorate Trooper (Darkglass)
                   route:
                   - through_on
@@ -502,8 +501,7 @@ events:
                   - left
                   - {opacity: 0}
                   wait: true
-              - &id002
-                move:
+              - move:
                   who: Director Helene Marchetti (Ch14 Raid)
                   route:
                   - through_on
@@ -520,23 +518,73 @@ events:
             - - {script: 'pf_choose(:ch14_marchetti, :none)'}
               - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
                 very tired.'
-              - &id003
-                move:
+              - move:
                   who: Director Helene Marchetti (Ch14 Raid)
                   route: [turn_right, wait 8]
                   wait: true
               - 'Marchetti: Fall back. We''ll come back with more lamps.'
-              - *id001
-              - *id002
+              - move:
+                  who: Directorate Trooper (Darkglass)
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - left
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 120}
+                  - left
+                  - {opacity: 0}
+                  wait: true
             cancel: 2
           else:
           - {script: 'pf_choose(:ch14_marchetti, :none)'}
           - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
             very tired.'
-          - *id003
+          - move:
+              who: Director Helene Marchetti (Ch14 Raid)
+              route: [turn_right, wait 8]
+              wait: true
           - 'Marchetti: Fall back. We''ll come back with more lamps.'
-          - *id001
-          - *id002
+          - move:
+              who: Directorate Trooper (Darkglass)
+              route:
+              - through_on
+              - {speed: 4}
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: Director Helene Marchetti (Ch14 Raid)
+              route:
+              - through_on
+              - turn_left
+              - wait 10
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 120}
+              - left
+              - {opacity: 0}
+              wait: true
         - switch: [CH14_RAID_DONE, true]
         - var: [CH14_STEP, 10]
         - {script: pfm_fade_out(24)}
@@ -547,8 +595,7 @@ events:
         - {exit: true}
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
-      - &id005
-        move:
+      - move:
           who: player
           route: [dir_fix_on, backward, dir_fix_off]
           wait: true
@@ -637,12 +684,156 @@ events:
           wait: false
       - {script: pfm_lamps_shot(5)}
       - if: pfm_ch14_marchetti
-        then: *id004
+        then:
+        - {script: pfm_dark(true)}
+        - {script: 'pbSEPlay("Battle recall", 80, 100)'}
+        - {script: 'pfm_vanish("Marchetti''s Houndoom", 10)'}
+        - {wait: 40}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [step_anime_on, wait 30, step_anime_off]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: Well. That''s that.'
+        - if: '((pfm_has?(:SPLITTER_CASING) ? true : false) || pf_flag(:IRONREACH_EVIDENCE) == true)'
+          then:
+          - choices: [Show her the evidence., Say nothing.]
+            branches:
+            - - {script: 'pf_choose(:ch14_marchetti, :show_evidence)'}
+              - move:
+                  who: player
+                  route: [up, wait 10]
+                  wait: true
+              - {script: 'pbSEPlay("GUI menu open", 70, 80)'}
+              - {wait: 20}
+              - '\pf[PLAYER,angry]\PN: Your own Special Accounts bombed Skyreach.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [step_anime_on, wait 14, step_anime_off, wait 20, turn_left, wait 24, turn_down, wait 24, turn_left, wait 24, turn_down, wait 30]
+                  wait: true
+              - '\pf[MARCHETTI,neutral,dots,Director Helene Marchetti (Ch14 Raid)]Marchetti: ...I was on those catwalks.'
+              - 'Marchetti: I had people on those catwalks.'
+              - {wait: 60}
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [step_anime_on, wait 14, step_anime_off]
+                  wait: true
+              - {script: 'pbSEPlay("GUI menu close", 70, 80)'}
+              - 'Marchetti: Keep that. Somewhere dry.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [turn_right, wait 8]
+                  wait: true
+              - 'Marchetti: Gallery''s empty! Pull back to the lifts!'
+              - move:
+                  who: Directorate Trooper (Darkglass)
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - left
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 120}
+                  - left
+                  - {opacity: 0}
+                  wait: true
+            - - {script: 'pf_choose(:ch14_marchetti, :none)'}
+              - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
+                very tired.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [turn_right, wait 8]
+                  wait: true
+              - 'Marchetti: Fall back. We''ll come back with more lamps.'
+              - move:
+                  who: Directorate Trooper (Darkglass)
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - left
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 120}
+                  - left
+                  - {opacity: 0}
+                  wait: true
+            cancel: 2
+          else:
+          - {script: 'pf_choose(:ch14_marchetti, :none)'}
+          - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
+            very tired.'
+          - move:
+              who: Director Helene Marchetti (Ch14 Raid)
+              route: [turn_right, wait 8]
+              wait: true
+          - 'Marchetti: Fall back. We''ll come back with more lamps.'
+          - move:
+              who: Directorate Trooper (Darkglass)
+              route:
+              - through_on
+              - {speed: 4}
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: Director Helene Marchetti (Ch14 Raid)
+              route:
+              - through_on
+              - turn_left
+              - wait 10
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 120}
+              - left
+              - {opacity: 0}
+              wait: true
+        - switch: [CH14_RAID_DONE, true]
+        - var: [CH14_STEP, 10]
+        - {script: pfm_fade_out(24)}
+        - {wait: 20}
+        - {script: 'pfm_cast({ "Directorate Trooper (Darkglass)" => ["", 0, 0, 2] })'}
+        - transfer: {map: 363, x: 24, y: 28, dir: up}
         else:
         - {exit: true}
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
-      - *id005
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
     trigger: touch
     move: fixed
     cond:
@@ -728,12 +919,156 @@ events:
           wait: false
       - {script: pfm_lamps_shot(5)}
       - if: pfm_ch14_marchetti
-        then: *id004
+        then:
+        - {script: pfm_dark(true)}
+        - {script: 'pbSEPlay("Battle recall", 80, 100)'}
+        - {script: 'pfm_vanish("Marchetti''s Houndoom", 10)'}
+        - {wait: 40}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [step_anime_on, wait 30, step_anime_off]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: Well. That''s that.'
+        - if: '((pfm_has?(:SPLITTER_CASING) ? true : false) || pf_flag(:IRONREACH_EVIDENCE) == true)'
+          then:
+          - choices: [Show her the evidence., Say nothing.]
+            branches:
+            - - {script: 'pf_choose(:ch14_marchetti, :show_evidence)'}
+              - move:
+                  who: player
+                  route: [up, wait 10]
+                  wait: true
+              - {script: 'pbSEPlay("GUI menu open", 70, 80)'}
+              - {wait: 20}
+              - '\pf[PLAYER,angry]\PN: Your own Special Accounts bombed Skyreach.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [step_anime_on, wait 14, step_anime_off, wait 20, turn_left, wait 24, turn_down, wait 24, turn_left, wait 24, turn_down, wait 30]
+                  wait: true
+              - '\pf[MARCHETTI,neutral,dots,Director Helene Marchetti (Ch14 Raid)]Marchetti: ...I was on those catwalks.'
+              - 'Marchetti: I had people on those catwalks.'
+              - {wait: 60}
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [step_anime_on, wait 14, step_anime_off]
+                  wait: true
+              - {script: 'pbSEPlay("GUI menu close", 70, 80)'}
+              - 'Marchetti: Keep that. Somewhere dry.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [turn_right, wait 8]
+                  wait: true
+              - 'Marchetti: Gallery''s empty! Pull back to the lifts!'
+              - move:
+                  who: Directorate Trooper (Darkglass)
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - left
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 120}
+                  - left
+                  - {opacity: 0}
+                  wait: true
+            - - {script: 'pf_choose(:ch14_marchetti, :none)'}
+              - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
+                very tired.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [turn_right, wait 8]
+                  wait: true
+              - 'Marchetti: Fall back. We''ll come back with more lamps.'
+              - move:
+                  who: Directorate Trooper (Darkglass)
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - left
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 120}
+                  - left
+                  - {opacity: 0}
+                  wait: true
+            cancel: 2
+          else:
+          - {script: 'pf_choose(:ch14_marchetti, :none)'}
+          - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
+            very tired.'
+          - move:
+              who: Director Helene Marchetti (Ch14 Raid)
+              route: [turn_right, wait 8]
+              wait: true
+          - 'Marchetti: Fall back. We''ll come back with more lamps.'
+          - move:
+              who: Directorate Trooper (Darkglass)
+              route:
+              - through_on
+              - {speed: 4}
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: Director Helene Marchetti (Ch14 Raid)
+              route:
+              - through_on
+              - turn_left
+              - wait 10
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 120}
+              - left
+              - {opacity: 0}
+              wait: true
+        - switch: [CH14_RAID_DONE, true]
+        - var: [CH14_STEP, 10]
+        - {script: pfm_fade_out(24)}
+        - {wait: 20}
+        - {script: 'pfm_cast({ "Directorate Trooper (Darkglass)" => ["", 0, 0, 2] })'}
+        - transfer: {map: 363, x: 24, y: 28, dir: up}
         else:
         - {exit: true}
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
-      - *id005
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
     trigger: touch
     move: fixed
     cond:
@@ -819,12 +1154,156 @@ events:
           wait: false
       - {script: pfm_lamps_shot(5)}
       - if: pfm_ch14_marchetti
-        then: *id004
+        then:
+        - {script: pfm_dark(true)}
+        - {script: 'pbSEPlay("Battle recall", 80, 100)'}
+        - {script: 'pfm_vanish("Marchetti''s Houndoom", 10)'}
+        - {wait: 40}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [step_anime_on, wait 30, step_anime_off]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: Well. That''s that.'
+        - if: '((pfm_has?(:SPLITTER_CASING) ? true : false) || pf_flag(:IRONREACH_EVIDENCE) == true)'
+          then:
+          - choices: [Show her the evidence., Say nothing.]
+            branches:
+            - - {script: 'pf_choose(:ch14_marchetti, :show_evidence)'}
+              - move:
+                  who: player
+                  route: [up, wait 10]
+                  wait: true
+              - {script: 'pbSEPlay("GUI menu open", 70, 80)'}
+              - {wait: 20}
+              - '\pf[PLAYER,angry]\PN: Your own Special Accounts bombed Skyreach.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [step_anime_on, wait 14, step_anime_off, wait 20, turn_left, wait 24, turn_down, wait 24, turn_left, wait 24, turn_down, wait 30]
+                  wait: true
+              - '\pf[MARCHETTI,neutral,dots,Director Helene Marchetti (Ch14 Raid)]Marchetti: ...I was on those catwalks.'
+              - 'Marchetti: I had people on those catwalks.'
+              - {wait: 60}
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [step_anime_on, wait 14, step_anime_off]
+                  wait: true
+              - {script: 'pbSEPlay("GUI menu close", 70, 80)'}
+              - 'Marchetti: Keep that. Somewhere dry.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [turn_right, wait 8]
+                  wait: true
+              - 'Marchetti: Gallery''s empty! Pull back to the lifts!'
+              - move:
+                  who: Directorate Trooper (Darkglass)
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - left
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 120}
+                  - left
+                  - {opacity: 0}
+                  wait: true
+            - - {script: 'pf_choose(:ch14_marchetti, :none)'}
+              - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
+                very tired.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [turn_right, wait 8]
+                  wait: true
+              - 'Marchetti: Fall back. We''ll come back with more lamps.'
+              - move:
+                  who: Directorate Trooper (Darkglass)
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - left
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 120}
+                  - left
+                  - {opacity: 0}
+                  wait: true
+            cancel: 2
+          else:
+          - {script: 'pf_choose(:ch14_marchetti, :none)'}
+          - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
+            very tired.'
+          - move:
+              who: Director Helene Marchetti (Ch14 Raid)
+              route: [turn_right, wait 8]
+              wait: true
+          - 'Marchetti: Fall back. We''ll come back with more lamps.'
+          - move:
+              who: Directorate Trooper (Darkglass)
+              route:
+              - through_on
+              - {speed: 4}
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: Director Helene Marchetti (Ch14 Raid)
+              route:
+              - through_on
+              - turn_left
+              - wait 10
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 120}
+              - left
+              - {opacity: 0}
+              wait: true
+        - switch: [CH14_RAID_DONE, true]
+        - var: [CH14_STEP, 10]
+        - {script: pfm_fade_out(24)}
+        - {wait: 20}
+        - {script: 'pfm_cast({ "Directorate Trooper (Darkglass)" => ["", 0, 0, 2] })'}
+        - transfer: {map: 363, x: 24, y: 28, dir: up}
         else:
         - {exit: true}
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
-      - *id005
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
     trigger: touch
     move: fixed
     cond:
@@ -910,12 +1389,156 @@ events:
           wait: false
       - {script: pfm_lamps_shot(5)}
       - if: pfm_ch14_marchetti
-        then: *id004
+        then:
+        - {script: pfm_dark(true)}
+        - {script: 'pbSEPlay("Battle recall", 80, 100)'}
+        - {script: 'pfm_vanish("Marchetti''s Houndoom", 10)'}
+        - {wait: 40}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [step_anime_on, wait 30, step_anime_off]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: Well. That''s that.'
+        - if: '((pfm_has?(:SPLITTER_CASING) ? true : false) || pf_flag(:IRONREACH_EVIDENCE) == true)'
+          then:
+          - choices: [Show her the evidence., Say nothing.]
+            branches:
+            - - {script: 'pf_choose(:ch14_marchetti, :show_evidence)'}
+              - move:
+                  who: player
+                  route: [up, wait 10]
+                  wait: true
+              - {script: 'pbSEPlay("GUI menu open", 70, 80)'}
+              - {wait: 20}
+              - '\pf[PLAYER,angry]\PN: Your own Special Accounts bombed Skyreach.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [step_anime_on, wait 14, step_anime_off, wait 20, turn_left, wait 24, turn_down, wait 24, turn_left, wait 24, turn_down, wait 30]
+                  wait: true
+              - '\pf[MARCHETTI,neutral,dots,Director Helene Marchetti (Ch14 Raid)]Marchetti: ...I was on those catwalks.'
+              - 'Marchetti: I had people on those catwalks.'
+              - {wait: 60}
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [step_anime_on, wait 14, step_anime_off]
+                  wait: true
+              - {script: 'pbSEPlay("GUI menu close", 70, 80)'}
+              - 'Marchetti: Keep that. Somewhere dry.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [turn_right, wait 8]
+                  wait: true
+              - 'Marchetti: Gallery''s empty! Pull back to the lifts!'
+              - move:
+                  who: Directorate Trooper (Darkglass)
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - left
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 120}
+                  - left
+                  - {opacity: 0}
+                  wait: true
+            - - {script: 'pf_choose(:ch14_marchetti, :none)'}
+              - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
+                very tired.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [turn_right, wait 8]
+                  wait: true
+              - 'Marchetti: Fall back. We''ll come back with more lamps.'
+              - move:
+                  who: Directorate Trooper (Darkglass)
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - left
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 120}
+                  - left
+                  - {opacity: 0}
+                  wait: true
+            cancel: 2
+          else:
+          - {script: 'pf_choose(:ch14_marchetti, :none)'}
+          - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
+            very tired.'
+          - move:
+              who: Director Helene Marchetti (Ch14 Raid)
+              route: [turn_right, wait 8]
+              wait: true
+          - 'Marchetti: Fall back. We''ll come back with more lamps.'
+          - move:
+              who: Directorate Trooper (Darkglass)
+              route:
+              - through_on
+              - {speed: 4}
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: Director Helene Marchetti (Ch14 Raid)
+              route:
+              - through_on
+              - turn_left
+              - wait 10
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 120}
+              - left
+              - {opacity: 0}
+              wait: true
+        - switch: [CH14_RAID_DONE, true]
+        - var: [CH14_STEP, 10]
+        - {script: pfm_fade_out(24)}
+        - {wait: 20}
+        - {script: 'pfm_cast({ "Directorate Trooper (Darkglass)" => ["", 0, 0, 2] })'}
+        - transfer: {map: 363, x: 24, y: 28, dir: up}
         else:
         - {exit: true}
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
-      - *id005
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
     trigger: touch
     move: fixed
     cond:

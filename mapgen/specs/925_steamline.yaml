@@ -167,7 +167,7 @@ events:
     - {script: setBattleRule("double")}
     - if: TrainerBattle.start(:ISENMAR_HIRDMAN, "Styr", 0, :ASHKAAR_EMBER_RIDER, "Kessa", 0)
       then:
-      - &id001 {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
+      - {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
       - 'Sigrun: Still standing. Both of us. Look up.'
       - 'Sigrun: The crest is just south. Go.'
       - {script: 'pfm_set(:war_partner_done)
@@ -175,7 +175,7 @@ events:
           $game_variables[140] = 6 if $game_variables[140] < 6'}
       - selfswitch: [A, true]
       else:
-      - *id001
+      - {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
   - cond: {switch: WAR_SIDE_MID, self: A}
     graphic: {sprite: trainer_COOLTRAINER_M, dir: up}
     trigger: action
