@@ -1,116 +1,173 @@
-# Saltmere Harbour Office (143), Saltwife's House (144) by wave15_act1_interiors_craft.py; 145 Lantern Theatre preserved.
 id: 143
 name: Saltmere Harbour Office
 parent: 140
 bgm: Lerucean Town
 metadata:
-  MapPosition: [0, 10, 25]
-tone: [4, 4, -4, 0]
+  MapPosition:
+  - 0
+  - 10
+  - 25
+tone:
+- 4
+- 4
+- -4
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/143.npy
 events:
 - type: exit
-  at: [11, 13]
+  at:
+  - 11
+  - 13
   link: SM_HARBOUR
 - type: npc
   name: Harbourmaster
-  at: [11, 6]
+  at:
+  - 11
+  - 6
   sprite: trainer_SAILOR
   dir: down
   commands:
-  - {script: 'pfm_audience(:harbourmaster)'}
+  - script: pfm_audience(:harbourmaster)
   - 'Harbourmaster: Free port means free. No Crown tariffs, no Meridian tolls. Long may it last.'
 - type: event
   name: Customs clerk
-  at: [15, 7]
+  at:
+  - 15
+  - 7
   pages:
-  - graphic: {sprite: NPC 12, dir: down}
+  - graphic:
+      sprite: NPC 12
+      dir: down
     trigger: action
-    commands: ['Customs clerk: Manifests to the left, complaints to the right, the kiosk to the far right.', 'Customs clerk: The kiosk is a Meridian grant. It counts
-        people. We count crates. One of us is happier.']
+    commands:
+    - 'Customs clerk: Manifests to the left, complaints to the right, the kiosk to the far right.'
+    - 'Customs clerk: The kiosk is a Meridian grant. It counts people. We count crates. One of us is happier.'
 - type: event
   name: Tide board
-  at: [10, 9]
+  at:
+  - 10
+  - 9
   pages:
   - trigger: action
-    commands: ['THE TIDE BOARD. High water 6:12 and 18:40. Under it in chalk: ''Legion barge expected. Do not stare.''']
+    commands:
+    - 'THE TIDE BOARD. High water 6:12 and 18:40. Under it in chalk: ''Legion barge expected. Do not stare.'''
 - type: event
   name: Seized crates
-  at: [4, 8]
+  at:
+  - 4
+  - 8
   pages:
   - trigger: action
-    commands: ['Crates stamped SEIZED - ISENMAR CUSTOMS. Someone has added, in pencil, "...in Saltmere? Seized by whom?"']
+    commands:
+    - Crates stamped SEIZED - ISENMAR CUSTOMS. Someone has added, in pencil, "...in Saltmere? Seized by whom?"
 - type: event
   name: Sailor waiting
-  at: [5, 10]
+  at:
+  - 5
+  - 10
   pages:
-  - graphic: {sprite: trainer_SAILOR, dir: right}
+  - graphic:
+      sprite: trainer_SAILOR
+      dir: right
     trigger: action
-    commands: ['Sailor: Three hours for a stamp. In Isenmar it takes three days. I am, therefore, delighted.']
-
+    commands:
+    - Three hours for a stamp. In Isenmar it takes three days. I am, therefore, delighted.
 ---
 id: 144
 name: Saltwife's House
 parent: 140
 bgm: Lerucean Town
 metadata:
-  MapPosition: [0, 10, 25]
-tone: [6, 4, -8, 0]
+  MapPosition:
+  - 0
+  - 10
+  - 25
+tone:
+- 6
+- 4
+- -8
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/144.npy
 events:
 - type: exit
-  at: [9, 12]
+  at:
+  - 9
+  - 12
   link: SM_HOUSE1
 - type: npc
   name: Saltwife
-  at: [9, 7]
+  at:
+  - 9
+  - 7
   sprite: NPC 28
   dir: down
   commands:
-  - {script: 'pfm_audience(:saltwife)'}
+  - script: pfm_audience(:saltwife)
   - 'Saltwife: Forty years raking the pans. The salt tastes the same as ever. Only place in Velmora that can say so.'
 - type: event
   name: Salt crocks
-  at: [4, 8]
+  at:
+  - 4
+  - 8
   pages:
   - trigger: action
-    commands: ['Salt crocks, one per year, labelled in a careful hand. The oldest says AF 260. It is still full.']
+    commands:
+    - Salt crocks, one per year, labelled in a careful hand. The oldest says AF 260. It is still full.
 - type: event
   name: Rake
-  at: [12, 9]
+  at:
+  - 12
+  - 9
   pages:
   - trigger: action
-    commands: [A salt rake worn pale at the grip. The teeth are filed to the exact gap of the Upper Town's pan bunds.]
-
+    commands:
+    - A salt rake worn pale at the grip. The teeth are filed to the exact gap of the Upper Town's pan bunds.
 ---
 id: 145
 name: Pageant Hall
 parent: 140
 biome: interior
 bgm: Lerucean Town
-tone: [4, 0, -6, 0]
+tone:
+- 4
+- 0
+- -6
+- 0
 metadata:
-  MapPosition: [0, 10, 25]
+  MapPosition:
+  - 0
+  - 10
+  - 25
 raw: data/raw/145.npy
 tileset: 54
 events:
 - type: exit
-  at: [18, 24]
+  at:
+  - 18
+  - 24
   link: SM_PAGEANT
 - type: exit
-  at: [19, 24]
+  at:
+  - 19
+  - 24
   link: SM_PAGEANT
 - type: event
   name: Pageant
-  at: [18, 7]
+  at:
+  - 18
+  - 7
   pages:
-  - graphic: {sprite: trainer_GENTLEMAN, dir: down}
+  - graphic:
+      sprite: trainer_GENTLEMAN
+      dir: down
     commands:
     - if: '!pfm_gym_won?(:LEADER_DORIAN)'
-      then: ['Stage manager: Rehearsals, rehearsals. Opening night is after the Warden''s own show - come back with his badge!']
+      then:
+      - 'Stage manager: Rehearsals, rehearsals. Opening night is after the Warden''s own show - come back with his badge!'
       else:
       - if: (pfm_cutscene(:CH2_PAGEANT) rescue false)
         then:
@@ -121,9 +178,15 @@ events:
           - 'Dorian Pell: The prologue of The Gilded King. Ansel Crewe wrote it in AF 52. They hanged him for it.'
           - 'Dorian Pell: I''ve never staged it. I''m a coward with excellent diction.'
           - 'One line is underlined: "If heaven will not kneel, we''ll build a chain."'
-          - switch: [CH3_PAGEANT_DONE, true]
-          - var: [STORY_CHAPTER, 3]
-          - selfswitch: [A, true]
+          - switch:
+            - CH3_PAGEANT_DONE
+            - true
+          - var:
+            - STORY_CHAPTER
+            - 3
+          - selfswitch:
+            - A
+            - true
         else:
         - 'Opening night: the Pageant of the Prismfall. You sit with Juno and Dorian in the front row.'
         - Mid-performance the stage lights go grey.
@@ -142,229 +205,380 @@ events:
           - 'Dorian Pell: The prologue of The Gilded King. Ansel Crewe wrote it in AF 52. They hanged him for it.'
           - 'Dorian Pell: I''ve never staged it. I''m a coward with excellent diction.'
           - 'One line is underlined: "If heaven will not kneel, we''ll build a chain."'
-          - switch: [CH3_PAGEANT_DONE, true]
-          - var: [STORY_CHAPTER, 3]
-          - selfswitch: [A, true]
-  - cond: {self: A}
+          - switch:
+            - CH3_PAGEANT_DONE
+            - true
+          - var:
+            - STORY_CHAPTER
+            - 3
+          - selfswitch:
+            - A
+            - true
+  - cond:
+      self: A
 - type: event
   name: Prop shelf
-  at: [2, 5]
+  at:
+  - 2
+  - 5
   pages:
   - trigger: action
-    commands: ['The prop room shelf: crowns, a papier-mache Plate, three identical daggers and a labelled jar of "STAGE BLOOD (JAM)".']
+    commands:
+    - 'The prop room shelf: crowns, a papier-mache Plate, three identical daggers and a labelled jar of "STAGE BLOOD (JAM)".'
 - type: event
   name: Torn backdrop
-  at: [34, 4]
+  at:
+  - 34
+  - 4
   pages:
   - trigger: action
-    commands: ['An old drop, torn top to bottom: a forest on one side, a throne room on the other. Someone has been painting the tear shut, leaf by leaf.']
+    commands:
+    - 'An old drop, torn top to bottom: a forest on one side, a throne room on the other. Someone has been painting the tear
+      shut, leaf by leaf.'
 - type: event
   name: Dorian's mirror
-  at: [31, 3]
+  at:
+  - 31
+  - 3
   pages:
   - trigger: action
-    commands: ['Dorian''s mirror, ringed with bulbs. Telegrams tucked in the frame: ''BREAK A LEG'', ''BREAK BOTH'', ''PAY YOUR RENT''.']
+    commands:
+    - 'Dorian''s mirror, ringed with bulbs. Telegrams tucked in the frame: ''BREAK A LEG'', ''BREAK BOTH'', ''PAY YOUR RENT''.'
 - type: event
   name: Chorus singer
-  at: [4, 6]
+  at:
+  - 4
+  - 6
   pages:
-  - graphic: {sprite: NPC 13, dir: right}
+  - graphic:
+      sprite: NPC 13
+      dir: right
     trigger: action
-    commands: ['Chorus singer: We sing the hymns between the scenes. Tonight the hymn was screaming. We were very good at it.']
+    commands:
+    - 'Chorus singer: We sing the hymns between the scenes. Tonight the hymn was screaming. We were very good at it.'
 - type: event
   name: Chorus singer 2
-  at: [7, 4]
+  at:
+  - 7
+  - 4
   pages:
-  - graphic: {sprite: NPC 17, dir: down}
+  - graphic:
+      sprite: NPC 17
+      dir: down
     trigger: action
-    commands: ['Chorus singer: The Octave lend us their voices for the Pageant. They make the rest of us sound like gulls.']
+    commands:
+    - 'Chorus singer: The Octave lend us their voices for the Pageant. They make the rest of us sound like gulls.'
 - type: event
   name: Usher
-  at: [25, 12]
+  at:
+  - 25
+  - 12
   pages:
-  - graphic: {sprite: NPC 18, dir: down}
+  - graphic:
+      sprite: NPC 18
+      dir: down
     trigger: action
-    commands: ['Usher: Programmes, a copper! The Pageant of the Prismfall! Dorian Pell in the role of everyone!']
+    commands:
+    - 'Usher: Programmes, a copper! The Pageant of the Prismfall! Dorian Pell in the role of everyone!'
 - type: event
   name: Vesper
-  at: [5, 5]
+  at:
+  - 5
+  - 5
   pages:
   - commands: []
-  - cond: {switch: CH3_PAGEANT_DONE}
-    graphic: {sprite: NPC 14, dir: down}
+  - cond:
+      switch: CH3_PAGEANT_DONE
+    graphic:
+      sprite: NPC 14
+      dir: down
     trigger: action
     commands:
-    - Chorus singers in Prism Choir white sit on prop crates with blankets round them. A young woman in the same white kneels on the boards beside Understudy.
+    - Chorus singers in Prism Choir white sit on prop crates with blankets round them. A young woman in the same white kneels
+      on the boards beside Understudy.
     - 'Vesper: Oh. Hello, little one. You''re new.'
-    - 'Vesper: I''m Vesper. Vesper Lindqvist. We''re the Octave: eight singers, eight Eevee. I just conduct. The Choir lends us to the Pageant for the hymns.'
+    - 'Vesper: I''m Vesper. Vesper Lindqvist. We''re the Octave: eight singers, eight Eevee. I just conduct. The Choir lends
+      us to the Pageant for the hymns.'
     - 'Vesper: It hasn''t decided which Imprint it belongs to yet.'
     - 'Vesper: Neither have you, I think.'
-    - choices: ['What does that mean?', '...']
+    - choices:
+      - What does that mean?
+      - '...'
       cancel: 1
       branches:
-      - ['Vesper: Only what it says. I sing; I don''t explain. The Hierophant says I''d make a terrible priest.']
-      - ['Vesper: You don''t have to answer. Nobody answers me. It''s restful.']
-    - 'Vesper: We all lost our homes in the Glassfall. The Choir raised us, and when the others were grown it sent each of them to live beside a Plate, one each.
-      They say an Eevee becomes what it lives beside.'
+      - - 'Vesper: Only what it says. I sing; I don''t explain. The Hierophant says I''d make a terrible priest.'
+      - - 'Vesper: You don''t have to answer. Nobody answers me. It''s restful.'
+    - 'Vesper: We all lost our homes in the Glassfall. The Choir raised us, and when the others were grown it sent each of
+      them to live beside a Plate, one each. They say an Eevee becomes what it lives beside.'
     - 'Vesper: Would you sing a duet with us before we go? It helps, after a fright. Lyra, come here.'
-    - A girl in Choir grey steps forward, humming, with an Eevee at her heels — the Octave's Elowen singer, going home to Briarwick.
-    - choices: [Sing., Not tonight.]
+    - A girl in Choir grey steps forward, humming, with an Eevee at her heels — the Octave's Elowen singer, going home to
+      Briarwick.
+    - choices:
+      - Sing.
+      - Not tonight.
       cancel: 1
       branches:
-      - - {script: setBattleRule("double")}
-        - {script: setBattleRule("canLose")}
-        - {script: 'TrainerBattle.start(:OCTAVE_VESPER, "Vesper", 0, :OCTAVE_SINGER, "Lyra", 0)'}
+      - - script: setBattleRule("double")
+        - script: setBattleRule("canLose")
+        - script: TrainerBattle.start(:OCTAVE_VESPER, "Vesper", 0, :OCTAVE_SINGER, "Lyra", 0)
         - 'Vesper: There. Your hands have stopped shaking. So have mine.'
-      - ['Vesper: Then at the Festival. We''ll all be there. We always are.']
+      - - 'Vesper: Then at the Festival. We''ll all be there. We always are.'
     - 'Vesper: Look after it. Whatever it becomes, it''ll become it because of you.'
-    - switch: [VESPER_MET_SALTMERE, true]
-    - {script: 'pf_trial_talk(:VESPER_SALTMERE)'}
-  - cond: {switch: VESPER_MET_SALTMERE}
-    graphic: {sprite: NPC 14, dir: down}
+    - switch:
+      - VESPER_MET_SALTMERE
+      - true
+    - script: pf_trial_talk(:VESPER_SALTMERE)
+  - cond:
+      switch: VESPER_MET_SALTMERE
+    graphic:
+      sprite: NPC 14
+      dir: down
     trigger: action
     commands:
-    - {script: 'pf_trial_talk(:VESPER_SALTMERE)'}
+    - script: pf_trial_talk(:VESPER_SALTMERE)
 - type: event
   name: Lyra
-  at: [6, 5]
+  at:
+  - 6
+  - 5
   pages:
   - commands: []
-  - cond: {switch: CH3_PAGEANT_DONE}
-    graphic: {sprite: NPC 16, dir: left}
+  - cond:
+      switch: CH3_PAGEANT_DONE
+    graphic:
+      sprite: NPC 16
+      dir: left
     trigger: action
-    commands: ['Lyra: Sorry — it''s the Briarwick tune. The Wood hums it back if you sing it right. My Eevee thinks so, anyway.']
+    commands:
+    - 'Lyra: Sorry — it''s the Briarwick tune. The Wood hums it back if you sing it right. My Eevee thinks so, anyway.'
 - type: event
   name: Eevee (Lyra)
-  at: [7, 6]
+  at:
+  - 7
+  - 6
   pages:
   - commands: []
-  - cond: {switch: CH3_PAGEANT_DONE}
-    graphic: {sprite: Followers/EEVEE, dir: left}
+  - cond:
+      switch: CH3_PAGEANT_DONE
+    graphic:
+      sprite: Followers/EEVEE
+      dir: left
     trigger: action
-    commands: ['The Eevee sniffs at Understudy, then sits very straight, as if it has been told to.']
+    commands:
+    - The Eevee sniffs at Understudy, then sits very straight, as if it has been told to.
 - type: event
   name: Audience
-  at: [34, 20]
+  at:
+  - 34
+  - 20
   pages:
-  - graphic: {sprite: NPC 02, dir: up}
+  - graphic:
+      sprite: NPC 02
+      dir: up
     trigger: action
-    commands: [Shh! It's starting!]
+    commands:
+    - Shh! It's starting!
 - type: event
   name: Audience 2
-  at: [15, 15]
+  at:
+  - 15
+  - 15
   pages:
-  - graphic: {sprite: NPC 04, dir: up}
+  - graphic:
+      sprite: NPC 04
+      dir: up
     trigger: action
-    commands: [The Loyal Three piece is my favourite.]
+    commands:
+    - The Loyal Three piece is my favourite.
 - type: event
   name: Audience 3
-  at: [31, 22]
+  at:
+  - 31
+  - 22
   pages:
-  - graphic: {sprite: NPC 06, dir: up}
+  - graphic:
+      sprite: NPC 06
+      dir: up
     trigger: action
-    commands: ['Is that the real Dorian Pell? Of course it is. Who else would wear that coat.']
+    commands:
+    - Is that the real Dorian Pell? Of course it is. Who else would wear that coat.
 - type: event
   name: Audience 4
-  at: [34, 21]
+  at:
+  - 34
+  - 21
   pages:
-  - graphic: {sprite: NPC 09, dir: up}
+  - graphic:
+      sprite: NPC 09
+      dir: up
     trigger: action
-    commands: [I come every year. The Plates fall a little differently every time.]
+    commands:
+    - I come every year. The Plates fall a little differently every time.
 - type: event
   name: Audience 5
-  at: [28, 22]
+  at:
+  - 28
+  - 22
   pages:
-  - graphic: {sprite: NPC 10, dir: up}
+  - graphic:
+      sprite: NPC 10
+      dir: up
     trigger: action
-    commands: [Psst — the chandelier is new. The rope isn't.]
+    commands:
+    - Psst — the chandelier is new. The rope isn't.
 - type: event
   name: Audience 6
-  at: [22, 16]
+  at:
+  - 22
+  - 16
   pages:
-  - graphic: {sprite: NPC 13, dir: up}
+  - graphic:
+      sprite: NPC 13
+      dir: up
     trigger: action
-    commands: [Shh! It's starting!]
+    commands:
+    - Shh! It's starting!
 - type: event
   name: Audience 7
-  at: [15, 14]
+  at:
+  - 15
+  - 14
   pages:
-  - graphic: {sprite: trainer_LADY, dir: up}
+  - graphic:
+      sprite: trainer_LADY
+      dir: up
     trigger: action
-    commands: [The Loyal Three piece is my favourite.]
+    commands:
+    - The Loyal Three piece is my favourite.
 - type: event
   name: Audience 8
-  at: [15, 17]
+  at:
+  - 15
+  - 17
   pages:
-  - graphic: {sprite: trainer_GENTLEMAN, dir: up}
+  - graphic:
+      sprite: trainer_GENTLEMAN
+      dir: up
     trigger: action
-    commands: ['Is that the real Dorian Pell? Of course it is. Who else would wear that coat.']
+    commands:
+    - Is that the real Dorian Pell? Of course it is. Who else would wear that coat.
 - type: event
   name: Audience 9
-  at: [3, 22]
+  at:
+  - 3
+  - 22
   pages:
-  - graphic: {sprite: trainer_BEAUTY, dir: up}
+  - graphic:
+      sprite: trainer_BEAUTY
+      dir: up
     trigger: action
-    commands: [I come every year. The Plates fall a little differently every time.]
+    commands:
+    - I come every year. The Plates fall a little differently every time.
 - type: event
   name: Audience 10
-  at: [11, 22]
+  at:
+  - 11
+  - 22
   pages:
-  - graphic: {sprite: NPC 21, dir: up}
+  - graphic:
+      sprite: NPC 21
+      dir: up
     trigger: action
-    commands: [Psst — the chandelier is new. The rope isn't.]
+    commands:
+    - Psst — the chandelier is new. The rope isn't.
 - type: event
   name: Audience 11
-  at: [22, 14]
+  at:
+  - 22
+  - 14
   pages:
-  - graphic: {sprite: NPC 24, dir: up}
+  - graphic:
+      sprite: NPC 24
+      dir: up
     trigger: action
-    commands: [Shh! It's starting!]
+    commands:
+    - Shh! It's starting!
 - type: event
   name: Audience 12
-  at: [3, 16]
+  at:
+  - 3
+  - 16
   pages:
-  - graphic: {sprite: NPC 26, dir: up}
+  - graphic:
+      sprite: NPC 26
+      dir: up
     trigger: action
-    commands: [The Loyal Three piece is my favourite.]
+    commands:
+    - The Loyal Three piece is my favourite.
 - type: event
   name: Audience 13
-  at: [34, 19]
+  at:
+  - 34
+  - 19
   pages:
-  - graphic: {sprite: NPC 02, dir: up}
+  - graphic:
+      sprite: NPC 02
+      dir: up
     trigger: action
-    commands: ['Is that the real Dorian Pell? Of course it is. Who else would wear that coat.']
+    commands:
+    - Is that the real Dorian Pell? Of course it is. Who else would wear that coat.
 - type: event
   name: Audience 14
-  at: [4, 22]
+  at:
+  - 4
+  - 22
   pages:
-  - graphic: {sprite: NPC 04, dir: up}
+  - graphic:
+      sprite: NPC 04
+      dir: up
     trigger: action
-    commands: [I come every year. The Plates fall a little differently every time.]
+    commands:
+    - I come every year. The Plates fall a little differently every time.
 - type: event
   name: Audience 15
-  at: [34, 22]
+  at:
+  - 34
+  - 22
   pages:
-  - graphic: {sprite: NPC 06, dir: up}
+  - graphic:
+      sprite: NPC 06
+      dir: up
     trigger: action
-    commands: [Psst — the chandelier is new. The rope isn't.]
+    commands:
+    - Psst — the chandelier is new. The rope isn't.
 - type: event
   name: Audience 16
-  at: [15, 16]
+  at:
+  - 15
+  - 16
   pages:
-  - graphic: {sprite: NPC 09, dir: up}
+  - graphic:
+      sprite: NPC 09
+      dir: up
     trigger: action
-    commands: [Shh! It's starting!]
+    commands:
+    - Shh! It's starting!
 - type: event
   name: Audience 17
-  at: [15, 19]
+  at:
+  - 15
+  - 19
   pages:
-  - graphic: {sprite: NPC 10, dir: up}
+  - graphic:
+      sprite: NPC 10
+      dir: up
     trigger: action
-    commands: [The Loyal Three piece is my favourite.]
+    commands:
+    - The Loyal Three piece is my favourite.
 - type: event
   name: Audience 18
-  at: [15, 22]
+  at:
+  - 15
+  - 22
   pages:
-  - graphic: {sprite: NPC 13, dir: up}
+  - graphic:
+      sprite: NPC 13
+      dir: up
     trigger: action
-    commands: ['Is that the real Dorian Pell? Of course it is. Who else would wear that coat.']
+    commands:
+    - Is that the real Dorian Pell? Of course it is. Who else would wear that coat.

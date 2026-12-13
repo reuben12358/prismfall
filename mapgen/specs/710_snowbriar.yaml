@@ -112,22 +112,17 @@ events:
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[842]\n  pbMessage(_INTL(\"Lodge-Keeper: Word travels\
-        \ fast through the Bride-briar hedges — you met the White Stag in the Hoarwood!\
-        \ Have a warm mug by our hearth whenever you pass through.\"))\nelsif $game_switches[841]\n\
-        \  pbMessage(_INTL(\"Lodge-Keeper: Look for the White Stag in the north-west\
-        \ dawn glade of The Hoarwood — just past the upper frosted pines.\"))\n  pbMessage(_INTL(\"\
-        Lodge-Keeper: Elowen law says it belongs to the Crown's lodge. The Isenmar\
-        \ trappers say it's nobody's. Make your own call when you find it.\"))\nelse\n\
-        \  pbMessage(_INTL(\"Lodge-Keeper: Meridian's heaters? Not up here. We burn\
-        \ wood, like people. The wood doesn't send you a bill with a seal on it.\"\
-        ))\n  pbMessage(_INTL(\"Lodge-Keeper: Say — you've got nine Seals on you?\
-        \ A white stag has been sighted up in the north-west pine glade of The Hoarwood.\
-        \ Both the Crown and the trappers are watching.\"))\n  if pbConfirmMessage(_INTL(\"\
-        Take the Lodge-Keeper's notice and track the White Stag in The Hoarwood?\"\
-        ))\n    $game_switches[841] = true\n    pbMessage(_INTL(\"Lodge-Keeper: Fair\
-        \ trails to you! Keep east into the Hoarwood and climb up to the north-west\
-        \ pine clearing.\"))\n  end\nend"
+    - script: "if $game_switches[842]\n  pbMessage(_INTL(\"Lodge-Keeper: Word travels fast through the Bride-briar hedges\
+        \ — you met the White Stag in the Hoarwood! Have a warm mug by our hearth whenever you pass through.\"))\nelsif $game_switches[841]\n\
+        \  pbMessage(_INTL(\"Lodge-Keeper: Look for the White Stag in the north-west dawn glade of The Hoarwood — just past\
+        \ the upper frosted pines.\"))\n  pbMessage(_INTL(\"Lodge-Keeper: Elowen law says it belongs to the Crown's lodge.\
+        \ The Isenmar trappers say it's nobody's. Make your own call when you find it.\"))\nelse\n  pbMessage(_INTL(\"Lodge-Keeper:\
+        \ Meridian's heaters? Not up here. We burn wood, like people. The wood doesn't send you a bill with a seal on it.\"\
+        ))\n  pbMessage(_INTL(\"Lodge-Keeper: Say — you've got nine Seals on you? A white stag has been sighted up in the\
+        \ north-west pine glade of The Hoarwood. Both the Crown and the trappers are watching.\"))\n  if pbConfirmMessage(_INTL(\"\
+        Take the Lodge-Keeper's notice and track the White Stag in The Hoarwood?\"))\n    $game_switches[841] = true\n   \
+        \ pbMessage(_INTL(\"Lodge-Keeper: Fair trails to you! Keep east into the Hoarwood and climb up to the north-west pine\
+        \ clearing.\"))\n  end\nend"
 - type: event
   name: Juno (Thane Speech Rehearsal 2)
   at:
@@ -140,11 +135,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - '\pf[JUNO,neutral]Juno (practising to your second Pokémon by the hearth-fire):
-      "—so the bloc asks only that Isenmar''s heat be drawn at a rate the lake can
-      bear."'
-    - '\pf[JUNO,happy]Juno: ...Oh! Your Pokémon nodded off! That''s better, right?
-      It''s shorter. Shorter''s better!'
+    - '\pf[JUNO,neutral]Juno (practising to your second Pokémon by the hearth-fire): "—so the bloc asks only that Isenmar''s
+      heat be drawn at a rate the lake can bear."'
+    - '\pf[JUNO,happy]Juno: ...Oh! Your Pokémon nodded off! That''s better, right? It''s shorter. Shorter''s better!'
 - type: event
   name: Rimeholt Sledge-Driver
   at:
@@ -157,10 +150,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Sledge-Driver: Just got back over Frostfang from Rimeholt. Ice under the harbour''s
-      grey as a gull.'
-    - 'Sledge-Driver: You can see the fish through it. You shouldn''t be able to see
-      the fish through it.'
+    - 'Sledge-Driver: Just got back over Frostfang from Rimeholt. Ice under the harbour''s grey as a gull.'
+    - 'Sledge-Driver: You can see the fish through it. You shouldn''t be able to see the fish through it.'
 - type: event
   name: Snowbriar Trials Board
   at:
@@ -169,9 +160,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_trial_board)\n  pf_trial_board(:ISENMAR)\nelse\n  pbMessage(_INTL(\"\
-        SNOWBRIAR TALLY BOARD — Borderland A2 (Elowen / Isenmar) Trials & Hunting\
-        \ Notices.\"))\nend"
+    - script: "if defined?(pf_trial_board)\n  pf_trial_board(:ISENMAR)\nelse\n  pbMessage(_INTL(\"SNOWBRIAR TALLY BOARD —\
+        \ Borderland A2 (Elowen / Isenmar) Trials & Hunting Notices.\"))\nend"
 - type: event
   name: Hoarwood Trapper
   at:
@@ -184,8 +174,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Trapper: My kids have never seen the White Stag up close — Elowen wardens keep
-      chasing everyone off the north-west glade. Hope somebody kind finds it first.'
+    - My kids have never seen the White Stag up close — Elowen wardens keep chasing everyone off the north-west glade. Hope
+      somebody kind finds it first.
 - type: event
   name: Bride-Briar Furrier
   at:
@@ -198,9 +188,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Furrier: Stop into our Snowbriar Pokémon Center on the upper terrace — they
-      keep spiced cedar cider simmering on the hearth and post the Wardens'' Circular
-      inside!'
+    - 'Furrier: Stop into our Snowbriar Pokémon Center on the upper terrace — they keep spiced cedar cider simmering on the
+      hearth and post the Wardens'' Circular inside!'
 - type: event
   name: Lodge Mamoswine
   at:
@@ -214,8 +203,7 @@ events:
     move: fixed
     commands:
     - se: Cries/MAMOSWINE
-    - A shaggy sled-Mamoswine stamps its hooves cheerfully in the packed snow beside
-      the timber sledges!
+    - A shaggy sled-Mamoswine stamps its hooves cheerfully in the packed snow beside the timber sledges!
 - type: event
   name: Square Frosmoth
   at:
@@ -229,8 +217,7 @@ events:
     move: fixed
     commands:
     - se: Cries/FROSMOTH
-    - Frosmoth hovers gently near the edge of the hearth-fire's glow, scales glittering
-      like fresh frost.
+    - Frosmoth hovers gently near the edge of the hearth-fire's glow, scales glittering like fresh frost.
 - type: event
   name: Camp Abomasnow
   at:
@@ -244,8 +231,7 @@ events:
     move: fixed
     commands:
     - se: Cries/ABOMASNOW
-    - The trappers' friendly Abomasnow guards the woodpile and shares warm berries
-      with the children.
+    - The trappers' friendly Abomasnow guards the woodpile and shares warm berries with the children.
 - type: item
   name: Item 710 NeverMeltIce
   at:
@@ -271,16 +257,15 @@ events:
   - 66
   - 27
   post: false
-  text: SNOWBRIAR — Royal Alpine Hearth-Lodge Waystation (Elowen / Isenmar Borderland
-    A2). ↑ Pokémon Center & Royal Lodge · → The Hoarwood & Frostfang Pass.
+  text: SNOWBRIAR — Royal Alpine Hearth-Lodge Waystation (Elowen / Isenmar Borderland A2). ↑ Pokémon Center & Royal Lodge
+    · → The Hoarwood & Frostfang Pass.
 - type: sign
   name: Hearth Square Sign
   at:
   - 36
   - 35
   post: false
-  text: SNOWBRIAR HEARTH SQUARE — Wood-fired hearths, furrier stalls & sled-hire.
-    Keep the fire fed for storm-bound riders!
+  text: SNOWBRIAR HEARTH SQUARE — Wood-fired hearths, furrier stalls & sled-hire. Keep the fire fed for storm-bound riders!
 - type: event
   name: 'Quest: The White Stag'
   at:
@@ -294,4 +279,116 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_IS_WHITE_STAG)
+- type: event
+  name: Snowbriar Door (12,15)
+  at:
+  - 12
+  - 15
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - The heavy whalebone-ribbed door is barred against the fjord gale. Peat smoke curls steadily from the chimney.
+  story: acts2_5_overhaul
+- type: event
+  name: Snowbriar Door (15,15)
+  at:
+  - 15
+  - 15
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - 'Locked tight. A carved rune-board hangs beside the latch: ''OUT ON THE ICE-FLOE — RETURN AT DUSK.'''
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Snowbriar Door (40,15)
+  at:
+  - 40
+  - 15
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - The thick pine door is bolted against the draft. Warm hearthlight glows around the frosted shutters.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Snowbriar Door (15,31)
+  at:
+  - 15
+  - 31
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - Latched from inside. Pairs of iron-spiked ice-cleats lean neatly against the timber wall.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Snowbriar Door (63,41)
+  at:
+  - 63
+  - 41
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - The heavy whalebone-ribbed door is barred against the fjord gale. Peat smoke curls steadily from the chimney.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Snowbriar Door (14,47)
+  at:
+  - 14
+  - 47
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - 'Locked tight. A carved rune-board hangs beside the latch: ''OUT ON THE ICE-FLOE — RETURN AT DUSK.'''
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
 raw: data/raw/710.npy

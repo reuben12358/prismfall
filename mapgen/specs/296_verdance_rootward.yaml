@@ -105,13 +105,11 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map690.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 690\n  $game_temp.player_new_x\
-          \ = 4\n  $game_temp.player_new_y = 18\n  $game_temp.player_new_direction\
-          \ = 6\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 690\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 18\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
-      - 'Rootward Freight-Hand: Careful by the eastern root-arch — the freight-lift
-        down toward Lanternroot and the Rootdeep is hauled up for inspection after
-        the last landslide. Stay on the Verdance terraces until the cables clear.'
+      - 'Rootward Freight-Hand: Careful by the eastern root-arch — the freight-lift down toward Lanternroot and the Rootdeep
+        is hauled up for inspection after the last landslide. Stay on the Verdance terraces until the cables clear.'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: East to Lanternroot 23
@@ -124,13 +122,11 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map690.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 690\n  $game_temp.player_new_x\
-          \ = 4\n  $game_temp.player_new_y = 18\n  $game_temp.player_new_direction\
-          \ = 6\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 690\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 18\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
-      - 'Rootward Freight-Hand: Careful by the eastern root-arch — the freight-lift
-        down toward Lanternroot and the Rootdeep is hauled up for inspection after
-        the last landslide. Stay on the Verdance terraces until the cables clear.'
+      - 'Rootward Freight-Hand: Careful by the eastern root-arch — the freight-lift down toward Lanternroot and the Rootdeep
+        is hauled up for inspection after the last landslide. Stay on the Verdance terraces until the cables clear.'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: East to Lanternroot 24
@@ -143,13 +139,11 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map690.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 690\n  $game_temp.player_new_x\
-          \ = 4\n  $game_temp.player_new_y = 18\n  $game_temp.player_new_direction\
-          \ = 6\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 690\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 18\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
-      - 'Rootward Freight-Hand: Careful by the eastern root-arch — the freight-lift
-        down toward Lanternroot and the Rootdeep is hauled up for inspection after
-        the last landslide. Stay on the Verdance terraces until the cables clear.'
+      - 'Rootward Freight-Hand: Careful by the eastern root-arch — the freight-lift down toward Lanternroot and the Rootdeep
+        is hauled up for inspection after the last landslide. Stay on the Verdance terraces until the cables clear.'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: Rootward Laundress
@@ -163,20 +157,16 @@ events:
     trigger: action
     move: fixed
     commands:
-    - script: "pbMessage(_INTL(\"Rootward Laundress: Scrub, wring, hang — and half\
-        \ an hour later the sheets are dusted yellow with upper-town pollen all over\
-        \ again.\"))\npbMessage(_INTL(\"Rootward Laundress: Folks up on the Market\
-        \ Terraces call it a blessing that nothing ever rots in Verdance. Try burying\
-        \ someone you loved in soil that won't take a leaf.\"))\npbMessage(_INTL(\"\
-        Rootward Laundress: We're planning one proper old-Elowen wake by the dead\
-        \ well — a candle allowed to burn out, a flower from beyond the walls that\
-        \ can actually wilt, and a song nobody's sung since the Bleed.\"))\nif $game_switches[125]\n\
-        \  pbMessage(_INTL(\"Rootward Laundress: Young Juno came down yesterday with\
-        \ her gloves still muddy and asked if she could sit by the well with us. That\
-        \ girl's got her uncle's heart without his secrets.\"))\nelsif $game_switches[124]\n\
-        \  pbMessage(_INTL(\"Rootward Laundress: ...After what came out at Ironreach,\
-        \ even the Hollow folk down here say old Rowan understood that much: everything\
-        \ that grows has to be allowed to die.\"))\nend"
+    - script: "pbMessage(_INTL(\"Rootward Laundress: Scrub, wring, hang — and half an hour later the sheets are dusted yellow\
+        \ with upper-town pollen all over again.\"))\npbMessage(_INTL(\"Rootward Laundress: Folks up on the Market Terraces\
+        \ call it a blessing that nothing ever rots in Verdance. Try burying someone you loved in soil that won't take a leaf.\"\
+        ))\npbMessage(_INTL(\"Rootward Laundress: We're planning one proper old-Elowen wake by the dead well — a candle allowed\
+        \ to burn out, a flower from beyond the walls that can actually wilt, and a song nobody's sung since the Bleed.\"\
+        ))\nif $game_switches[125]\n  pbMessage(_INTL(\"Rootward Laundress: Young Juno came down yesterday with her gloves\
+        \ still muddy and asked if she could sit by the well with us. That girl's got her uncle's heart without his secrets.\"\
+        ))\nelsif $game_switches[124]\n  pbMessage(_INTL(\"Rootward Laundress: ...After what came out at Ironreach, even the\
+        \ Hollow folk down here say old Rowan understood that much: everything that grows has to be allowed to die.\"))\n\
+        end"
 - type: event
   name: Rootward Resident
   at:
@@ -189,13 +179,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[124]\n  pbMessage(_INTL(\"Rootward Resident: Print\
-        \ whatever you like in the Gazette — Rowan Ashby watered the apple trees in\
-        \ this alley every autumn for twenty years without charging a copper.\"))\n\
-        \  pbMessage(_INTL(\"Rootward Resident: If that makes a man Hollow, half the\
-        \ Rootward's Hollow too.\"))\nelse\n  pbMessage(_INTL(\"Rootward Resident:\
-        \ All the runoff from the Glasshouse Ward trickles right down into our channel.\
-        \ They get the roses up top; we get the grey dirt and the damp.\"))\nend"
+    - script: "if $game_switches[124]\n  pbMessage(_INTL(\"Rootward Resident: Print whatever you like in the Gazette — Rowan\
+        \ Ashby watered the apple trees in this alley every autumn for twenty years without charging a copper.\"))\n  pbMessage(_INTL(\"\
+        Rootward Resident: If that makes a man Hollow, half the Rootward's Hollow too.\"))\nelse\n  pbMessage(_INTL(\"Rootward\
+        \ Resident: All the runoff from the Glasshouse Ward trickles right down into our channel. They get the roses up top;\
+        \ we get the grey dirt and the damp.\"))\nend"
 - type: event
   name: Washerwoman
   at:
@@ -208,8 +196,8 @@ events:
     trigger: action
     move: random
     commands:
-    - 'Washerwoman: Best place to dry linen in Verdance is right under the retaining
-      arch — the pollen doesn''t drift quite so thick in the shade.'
+    - 'Washerwoman: Best place to dry linen in Verdance is right under the retaining arch — the pollen doesn''t drift quite
+      so thick in the shade.'
 - type: event
   name: Grey-Soil Digger
   at:
@@ -222,9 +210,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Grey-Soil Digger: Spade down two feet anywhere in Rootward and you hit roots
-      thick as harbour pilings, dry as bone. Whatever''s feeding the upper gardens
-      is starving the floor.'
+    - 'Grey-Soil Digger: Spade down two feet anywhere in Rootward and you hit roots thick as harbour pilings, dry as bone.
+      Whatever''s feeding the upper gardens is starving the floor.'
 - type: sign
   name: Rootward Sign
   at:
@@ -240,32 +227,32 @@ events:
   - 21
   - 24
   post: false
-  text: THE ROOTWARD DEAD WELL — Dry since AF 288. Someone has tied three white linen
-    ribbons and a burnt-down candle stub to the stone coping.
+  text: THE ROOTWARD DEAD WELL — Dry since AF 288. Someone has tied three white linen ribbons and a burnt-down candle stub
+    to the stone coping.
 - type: sign
   name: Dead Well Plaque 1
   at:
   - 22
   - 24
   post: false
-  text: THE ROOTWARD DEAD WELL — Dry since AF 288. Someone has tied three white linen
-    ribbons and a burnt-down candle stub to the stone coping.
+  text: THE ROOTWARD DEAD WELL — Dry since AF 288. Someone has tied three white linen ribbons and a burnt-down candle stub
+    to the stone coping.
 - type: sign
   name: Dead Well Plaque 2
   at:
   - 21
   - 25
   post: false
-  text: THE ROOTWARD DEAD WELL — Dry since AF 288. Someone has tied three white linen
-    ribbons and a burnt-down candle stub to the stone coping.
+  text: THE ROOTWARD DEAD WELL — Dry since AF 288. Someone has tied three white linen ribbons and a burnt-down candle stub
+    to the stone coping.
 - type: sign
   name: Dead Well Plaque
   at:
   - 22
   - 25
   post: false
-  text: THE ROOTWARD DEAD WELL — Dry since AF 288. Someone has tied three white linen
-    ribbons and a burnt-down candle stub to the stone coping.
+  text: THE ROOTWARD DEAD WELL — Dry since AF 288. Someone has tied three white linen ribbons and a burnt-down candle stub
+    to the stone coping.
 - type: item
   name: Item (Cleanse Tag)
   at:
@@ -298,3 +285,175 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_EL_ROOTWARD_WAKE)
+- type: event
+  name: Verdance Door (6,12)
+  at:
+  - 6
+  - 12
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
+  story: acts2_5_overhaul
+- type: event
+  name: Verdance Door (8,12)
+  at:
+  - 8
+  - 12
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Verdance Door (14,13)
+  at:
+  - 14
+  - 13
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Verdance Door (17,13)
+  at:
+  - 17
+  - 13
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - 'A neat parchment hangs from the knocker: ''CLOSED FOR ROYAL COURT SESSION.'''
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Verdance Door (26,13)
+  at:
+  - 26
+  - 13
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - Bolted from within. Through the frosted panes you see rows of glass seed-jars catching the light.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Verdance Door (31,13)
+  at:
+  - 31
+  - 13
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - The door is latched. A wicker basket of pressed lavender rests on the stone threshold.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Verdance Door (37,13)
+  at:
+  - 37
+  - 13
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Verdance Door (6,27)
+  at:
+  - 6
+  - 27
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul
+- type: event
+  name: Verdance Door (36,28)
+  at:
+  - 36
+  - 28
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul

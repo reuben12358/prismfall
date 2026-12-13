@@ -40,9 +40,8 @@ events:
   pages:
   - trigger: touch
     commands:
-    - ZENITH FREIGHT DEPOT — COPPERDUNE TERMINAL. The heavy brass doors are bolted
-      during the midday shift; manifest boards list brass rails, coal, and drill-heads
-      bound north for Duneholt.
+    - ZENITH FREIGHT DEPOT — COPPERDUNE TERMINAL. The heavy brass doors are bolted during the midday shift; manifest boards
+      list brass rails, coal, and drill-heads bound north for Duneholt.
     - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -53,15 +52,12 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("RAILWAY CAR No. 9 — Half-buried in drifting ochre
-        sand at the end of the broken brass viaduct."))
+    - script: 'pbMessage(_INTL("RAILWAY CAR No. 9 — Half-buried in drifting ochre sand at the end of the broken brass viaduct."))
 
-        pbMessage(_INTL("Its manifest says ''MACHINE PARTS — LUMEN'', yet dry incense
-        and ancient Ossarian tomb-seal wax smell sharp through the bolted sliding
-        door."))
+        pbMessage(_INTL("Its manifest says ''MACHINE PARTS — LUMEN'', yet dry incense and ancient Ossarian tomb-seal wax smell
+        sharp through the bolted sliding door."))
 
-        pbMessage(_INTL("Chalked across the brass bumper: ''RIDDLE ANSWER I: THE IRON
-        HORSE THAT STOPPED AT SAND — CAR NINE.''"))
+        pbMessage(_INTL("Chalked across the brass bumper: ''RIDDLE ANSWER I: THE IRON HORSE THAT STOPPED AT SAND — CAR NINE.''"))
 
         pfm_set(:cd_riddle_1, true) rescue nil'
   fixed: true
@@ -84,8 +80,8 @@ events:
   pages:
   - trigger: touch
     commands:
-    - OSSARIAN BONE-EXCHANGE & CARAVANSERAI HOUSE. Scales inside weigh fossils against
-      Zenith coal and copper ingots — closed while the noon caravans trade outside.
+    - OSSARIAN BONE-EXCHANGE & CARAVANSERAI HOUSE. Scales inside weigh fossils against Zenith coal and copper ingots — closed
+      while the noon caravans trade outside.
     - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -96,9 +92,8 @@ events:
   pages:
   - trigger: touch
     commands:
-    - COPPER SMELTER & AMPHORA WORKSHOP. The clay kiln glows orange inside, melting
-      salvaged brass rails into desert cookware — too hot inside to enter without
-      smith's gloves.
+    - COPPER SMELTER & AMPHORA WORKSHOP. The clay kiln glows orange inside, melting salvaged brass rails into desert cookware
+      — too hot inside to enter without smith's gloves.
     - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -109,12 +104,11 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("An ancient sandstone caravan boundary stele worn smooth
-        by blowing grit. Carved across its face is a coiled serpent drinking from
-        a golden sun-well."))
+    - script: 'pbMessage(_INTL("An ancient sandstone caravan boundary stele worn smooth by blowing grit. Carved across its
+        face is a coiled serpent drinking from a golden sun-well."))
 
-        pbMessage(_INTL("Beneath the carving, a bone-trader noted: ''RIDDLE ANSWER
-        II: THE SERPENT THAT NEVER SHEDS ITS SKIN — THE MURAL.''"))
+        pbMessage(_INTL("Beneath the carving, a bone-trader noted: ''RIDDLE ANSWER II: THE SERPENT THAT NEVER SHEDS ITS SKIN
+        — THE MURAL.''"))
 
         pfm_set(:cd_riddle_2, true) rescue nil'
   fixed: true
@@ -130,8 +124,7 @@ events:
       then:
       - script: pf_trial_board(:OSSARIA)
       else:
-      - COPPERDUNE CARAVANSERAI RACK — The Rolls of Unearthing. Clay tablets posted
-        by Ossaria's bone-traders and dig crews.
+      - COPPERDUNE CARAVANSERAI RACK — The Rolls of Unearthing. Clay tablets posted by Ossaria's bone-traders and dig crews.
   fixed: true
 - type: event
   name: West to The Brass Dunes
@@ -144,14 +137,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map600.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 600\n  $game_temp.player_new_x\
-          \ = 128\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
-          \ = 4\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 600\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y\
+          \ = 36\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
       else:
       - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - West along the buried rail embankment lies the Brass Dunes. Sand-drifts have
-        buried the viaduct's approach ramp — wait for the rail gangers to clear the
-        line.
+      - West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp —
+        wait for the rail gangers to clear the line.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -165,14 +156,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map600.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 600\n  $game_temp.player_new_x\
-          \ = 128\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
-          \ = 4\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 600\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y\
+          \ = 36\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
       else:
       - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - West along the buried rail embankment lies the Brass Dunes. Sand-drifts have
-        buried the viaduct's approach ramp — wait for the rail gangers to clear the
-        line.
+      - West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp —
+        wait for the rail gangers to clear the line.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -186,14 +175,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map600.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 600\n  $game_temp.player_new_x\
-          \ = 128\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
-          \ = 4\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 600\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y\
+          \ = 36\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
       else:
       - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - West along the buried rail embankment lies the Brass Dunes. Sand-drifts have
-        buried the viaduct's approach ramp — wait for the rail gangers to clear the
-        line.
+      - West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp —
+        wait for the rail gangers to clear the line.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -207,13 +194,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map601.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x\
-          \ = 36\n  $game_temp.player_new_y = 118\n  $game_temp.player_new_direction\
-          \ = 8\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+          \ = 118\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
       else:
       - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall
-        of red canyon sandstorm is rolling south down the pass.
+      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south
+        down the pass.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -227,13 +213,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map601.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x\
-          \ = 36\n  $game_temp.player_new_y = 118\n  $game_temp.player_new_direction\
-          \ = 8\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+          \ = 118\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
       else:
       - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall
-        of red canyon sandstorm is rolling south down the pass.
+      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south
+        down the pass.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -247,13 +232,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map601.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x\
-          \ = 36\n  $game_temp.player_new_y = 118\n  $game_temp.player_new_direction\
-          \ = 8\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+          \ = 118\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
       else:
       - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall
-        of red canyon sandstorm is rolling south down the pass.
+      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south
+        down the pass.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -267,13 +251,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map601.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x\
-          \ = 36\n  $game_temp.player_new_y = 118\n  $game_temp.player_new_direction\
-          \ = 8\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+          \ = 118\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
       else:
       - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall
-        of red canyon sandstorm is rolling south down the pass.
+      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south
+        down the pass.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -287,13 +270,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map613.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 32\n  $game_temp.player_new_direction\
-          \ = 6\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 32\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
       - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise
-        waiting until the midday glare cools before crossing.
+      - East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools
+        before crossing.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -307,13 +289,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map613.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 32\n  $game_temp.player_new_direction\
-          \ = 6\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 32\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
       - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise
-        waiting until the midday glare cools before crossing.
+      - East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools
+        before crossing.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: event
@@ -327,13 +308,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map613.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 32\n  $game_temp.player_new_direction\
-          \ = 6\n  $scene.transfer_player\nend"
+      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 32\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
       - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise
-        waiting until the midday glare cools before crossing.
+      - East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools
+        before crossing.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
   fixed: true
 - type: sign
@@ -342,8 +322,8 @@ events:
   - 17
   - 18
   post: false
-  text: COPPERDUNE — THE BRASS DUNES JUNCTION. ← Brass Dunes · ↑ Rib Road & Duneholt
-    · → Sunbleach Flats. Trade in bones, copper, and Zenith rail iron.
+  text: COPPERDUNE — THE BRASS DUNES JUNCTION. ← Brass Dunes · ↑ Rib Road & Duneholt · → Sunbleach Flats. Trade in bones,
+    copper, and Zenith rail iron.
   fixed: true
 - type: sign
   name: Freight Depot Sign
@@ -351,8 +331,7 @@ events:
   - 13
   - 10
   post: false
-  text: 'ZENITH FREIGHT DEPOT — Track Terminus. Notice: Viaduct spans past Car No.
-    9 are buried under shifting dunes.'
+  text: 'ZENITH FREIGHT DEPOT — Track Terminus. Notice: Viaduct spans past Car No. 9 are buried under shifting dunes.'
   fixed: true
 - type: sign
   name: Caravanserai Board Sign
@@ -360,8 +339,8 @@ events:
   - 27
   - 15
   post: false
-  text: THE ROLLS OF UNEARTHING — Copperdune Caravanserai Rack. Inspect the clay tablet
-    rack beside this post for Ossaria Trial notices.
+  text: THE ROLLS OF UNEARTHING — Copperdune Caravanserai Rack. Inspect the clay tablet rack beside this post for Ossaria
+    Trial notices.
   fixed: true
 - type: event
   name: Noon Sandile
@@ -377,13 +356,12 @@ events:
     commands:
     - script: 'Pokemon.play_cry(:SANDILE, 0, 95, 100) rescue nil
 
-        pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER,
-        PBMoveRoute::JUMP, 0, 0]) rescue nil
+        pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0]) rescue nil
 
         pbWait(0.3)
 
-        pbMessage(_INTL("Sandile: Krooo! It snaps its jaws happily beside the warm
-        oasis rim — Riddle Answer III: the Sandile that only surfaces at noon!"))
+        pbMessage(_INTL("Sandile: Krooo! It snaps its jaws happily beside the warm oasis rim — Riddle Answer III: the Sandile
+        that only surfaces at noon!"))
 
         pfm_set(:cd_riddle_3, true) rescue nil'
   fixed: true
@@ -399,24 +377,18 @@ events:
     trigger: action
     move: fixed
     commands:
-    - script: "if (pfm_get(:cd_riddle_done) rescue false)\n  pbMessage(_INTL(\"Riddle\
-        \ Trader: Still can't believe the third answer wasn't a goat! Safe trails\
-        \ up the Rib Road, clever traveler.\"))\nelse\n  c1 = (pfm_get(:cd_riddle_1)\
-        \ rescue false)\n  c2 = (pfm_get(:cd_riddle_2) rescue false)\n  c3 = (pfm_get(:cd_riddle_3)\
-        \ rescue false)\n  pbMessage(_INTL(\"Riddle Trader: Three riddles of Copperdune!\
-        \ Find all three answers hidden round town and I'll pay you handsomely:\"\
-        ))\n  pbMessage(_INTL(\"1) What iron horse ran out of track and stopped at\
-        \ sand?\\n2) What desert serpent never sheds its skin?\\n3) What sharp-toothed\
-        \ bather only surfaces beside the oasis at noon?\"))\n  if c1 && c2 && c3\n\
-        \    if pbConfirmMessage(_INTL(\"You've seen all three right here in Copperdune!\
-        \ Tell her: Car Nine, the Sandstone Mural, and the Oasis Sandile?\"))\n  \
-        \    pbMessage(_INTL(\"Riddle Trader: Car Nine! The Mural! ...And a SANDILE?!\
-        \ Oh! I always thought the third one was a goat!\"))\n      pbSEPlay(\"Mining\
-        \ reveal\", 90, 100)\n      pbReceiveItem(:SOFTSAND, 1)\n      pbReceiveItem(:RAREBONE,\
-        \ 1)\n      pfm_set(:cd_riddle_done, true) rescue nil\n    end\n  else\n \
-        \   got = [c1, c2, c3].count(true)\n    pbMessage(_INTL(\"Riddle Trader: Looks\
-        \ like you've spotted {1} of the 3 landmarks so far. Check the old rail car,\
-        \ the south caravan stele, and the oasis bank!\", got))\n  end\nend"
+    - script: "if (pfm_get(:cd_riddle_done) rescue false)\n  pbMessage(_INTL(\"Riddle Trader: Still can't believe the third\
+        \ answer wasn't a goat! Safe trails up the Rib Road, clever traveler.\"))\nelse\n  c1 = (pfm_get(:cd_riddle_1) rescue\
+        \ false)\n  c2 = (pfm_get(:cd_riddle_2) rescue false)\n  c3 = (pfm_get(:cd_riddle_3) rescue false)\n  pbMessage(_INTL(\"\
+        Riddle Trader: Three riddles of Copperdune! Find all three answers hidden round town and I'll pay you handsomely:\"\
+        ))\n  pbMessage(_INTL(\"1) What iron horse ran out of track and stopped at sand?\\n2) What desert serpent never sheds\
+        \ its skin?\\n3) What sharp-toothed bather only surfaces beside the oasis at noon?\"))\n  if c1 && c2 && c3\n    if\
+        \ pbConfirmMessage(_INTL(\"You've seen all three right here in Copperdune! Tell her: Car Nine, the Sandstone Mural,\
+        \ and the Oasis Sandile?\"))\n      pbMessage(_INTL(\"Riddle Trader: Car Nine! The Mural! ...And a SANDILE?! Oh! I\
+        \ always thought the third one was a goat!\"))\n      pbSEPlay(\"Mining reveal\", 90, 100)\n      pbReceiveItem(:SOFTSAND,\
+        \ 1)\n      pbReceiveItem(:RAREBONE, 1)\n      pfm_set(:cd_riddle_done, true) rescue nil\n    end\n  else\n    got\
+        \ = [c1, c2, c3].count(true)\n    pbMessage(_INTL(\"Riddle Trader: Looks like you've spotted {1} of the 3 landmarks\
+        \ so far. Check the old rail car, the south caravan stele, and the oasis bank!\", got))\n  end\nend"
   fixed: true
 - type: event
   name: Bone-trader
@@ -445,8 +417,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Freight Clerk: Meridian deep-drill crews come through here every week, north,
-      with drill-heads the size of houses.'
+    - 'Freight Clerk: Meridian deep-drill crews come through here every week, north, with drill-heads the size of houses.'
     - 'Freight Clerk: They go out shiny and come back scraped.'
   fixed: true
 - type: event
@@ -461,10 +432,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Freight Foreman: Car Nine on the siding''s been sitting twice as heavy as its
-      manifest all morning.'
-    - 'Freight Foreman: Meridian swears it''s machine parts bound for Lumen. The Ossarian
-      tomb-guild says grave goods. Nobody''s game to break the seal.'
+    - 'Freight Foreman: Car Nine on the siding''s been sitting twice as heavy as its manifest all morning.'
+    - 'Freight Foreman: Meridian swears it''s machine parts bound for Lumen. The Ossarian tomb-guild says grave goods. Nobody''s
+      game to break the seal.'
   fixed: true
 - type: event
   name: Caravan Child
@@ -479,8 +449,8 @@ events:
     move: random
     commands:
     - 'Caravan Child: My mum says the ground under Duneholt''s warm.'
-    - 'Caravan Child: She says the sleeping red giant''s turning over in his bed.
-      I said, is he going to get up? She said not while I''m talking.'
+    - 'Caravan Child: She says the sleeping red giant''s turning over in his bed. I said, is he going to get up? She said
+      not while I''m talking.'
   fixed: true
 - type: event
   name: Copper Smelter
@@ -494,8 +464,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Copper Smelter: Zenith brings coal and brass rails; Ossaria brings bone-meal
-      and desert copper. Copperdune lives in the slag between the two!'
+    - 'Copper Smelter: Zenith brings coal and brass rails; Ossaria brings bone-meal and desert copper. Copperdune lives in
+      the slag between the two!'
   fixed: true
 - type: item
   at:
@@ -543,3 +513,23 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_OS_TOMB_FREIGHT)
+- type: event
+  name: Copperdune Door (7,25)
+  at:
+  - 7
+  - 25
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - se: GUI sel buzzer
+    - The door is bolted tight. A small weathered placard hangs quietly on the latch.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+  story: acts2_5_overhaul

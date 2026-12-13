@@ -1,12 +1,21 @@
-# Briarwick & Gossamer Wood interiors (121-125, 523, 526). Crafted by layouts/wave15_act1_interiors_craft.py.
 id: 121
 name: Briarwick Pokémon Center
 parent: 120
 bgm: Poke Center
 metadata:
-  HealingSpot: [120, 47, 26]
-  MapPosition: [0, 12, 22]
-tone: [8, 6, -8, 0]
+  HealingSpot:
+  - 120
+  - 47
+  - 26
+  MapPosition:
+  - 0
+  - 12
+  - 22
+tone:
+- 8
+- 6
+- -8
+- 0
 biome: interior
 palette: interior
 map: '....................
@@ -46,820 +55,1363 @@ map: '....................
   '
 tiles:
 - tile: 5533
-  at: [6, 1]
+  at:
+  - 6
+  - 1
   layer: 0
 - tile: 5534
-  at: [7, 1]
+  at:
+  - 7
+  - 1
   layer: 0
 - tile: 5534
-  at: [8, 1]
+  at:
+  - 8
+  - 1
   layer: 0
 - tile: 5534
-  at: [9, 1]
+  at:
+  - 9
+  - 1
   layer: 0
 - tile: 5534
-  at: [10, 1]
+  at:
+  - 10
+  - 1
   layer: 0
 - tile: 5534
-  at: [11, 1]
+  at:
+  - 11
+  - 1
   layer: 0
 - tile: 5534
-  at: [12, 1]
+  at:
+  - 12
+  - 1
   layer: 0
 - tile: 5535
-  at: [13, 1]
+  at:
+  - 13
+  - 1
   layer: 0
 - tile: 5533
-  at: [2, 2]
+  at:
+  - 2
+  - 2
   layer: 0
 - tile: 5534
-  at: [3, 2]
+  at:
+  - 3
+  - 2
   layer: 0
 - tile: 5534
-  at: [4, 2]
+  at:
+  - 4
+  - 2
   layer: 0
 - tile: 5534
-  at: [5, 2]
+  at:
+  - 5
+  - 2
   layer: 0
 - tile: 5562
-  at: [6, 2]
+  at:
+  - 6
+  - 2
   layer: 0
 - tile: 5563
-  at: [7, 2]
+  at:
+  - 7
+  - 2
   layer: 0
 - tile: 5544
-  at: [8, 2]
+  at:
+  - 8
+  - 2
   layer: 0
 - tile: 5548
-  at: [9, 2]
+  at:
+  - 9
+  - 2
   layer: 0
 - tile: 5548
-  at: [10, 2]
+  at:
+  - 10
+  - 2
   layer: 0
 - tile: 5544
-  at: [11, 2]
+  at:
+  - 11
+  - 2
   layer: 0
 - tile: 5564
-  at: [12, 2]
+  at:
+  - 12
+  - 2
   layer: 0
 - tile: 5561
-  at: [13, 2]
+  at:
+  - 13
+  - 2
   layer: 0
 - tile: 5534
-  at: [14, 2]
+  at:
+  - 14
+  - 2
   layer: 0
 - tile: 5534
-  at: [15, 2]
+  at:
+  - 15
+  - 2
   layer: 0
 - tile: 5534
-  at: [16, 2]
+  at:
+  - 16
+  - 2
   layer: 0
 - tile: 5535
-  at: [17, 2]
+  at:
+  - 17
+  - 2
   layer: 0
 - tile: 5541
-  at: [2, 3]
+  at:
+  - 2
+  - 3
   layer: 0
 - tile: 5563
-  at: [3, 3]
+  at:
+  - 3
+  - 3
   layer: 0
 - tile: 5544
-  at: [4, 3]
+  at:
+  - 4
+  - 3
   layer: 0
 - tile: 5547
-  at: [5, 3]
+  at:
+  - 5
+  - 3
   layer: 0
 - tile: 5547
-  at: [6, 3]
+  at:
+  - 6
+  - 3
   layer: 0
 - tile: 5555
-  at: [7, 3]
+  at:
+  - 7
+  - 3
   layer: 0
 - tile: 5552
-  at: [8, 3]
+  at:
+  - 8
+  - 3
   layer: 0
 - tile: 5556
-  at: [9, 3]
+  at:
+  - 9
+  - 3
   layer: 0
 - tile: 5556
-  at: [10, 3]
+  at:
+  - 10
+  - 3
   layer: 0
 - tile: 5552
-  at: [11, 3]
+  at:
+  - 11
+  - 3
   layer: 0
 - tile: 5555
-  at: [12, 3]
+  at:
+  - 12
+  - 3
   layer: 0
 - tile: 5547
-  at: [13, 3]
+  at:
+  - 13
+  - 3
   layer: 0
 - tile: 5547
-  at: [14, 3]
+  at:
+  - 14
+  - 3
   layer: 0
 - tile: 5547
-  at: [15, 3]
+  at:
+  - 15
+  - 3
   layer: 0
 - tile: 5564
-  at: [16, 3]
+  at:
+  - 16
+  - 3
   layer: 0
 - tile: 5543
-  at: [17, 3]
+  at:
+  - 17
+  - 3
   layer: 0
 - tile: 5541
-  at: [2, 4]
+  at:
+  - 2
+  - 4
   layer: 0
 - tile: 5571
-  at: [3, 4]
+  at:
+  - 3
+  - 4
   layer: 0
 - tile: 5552
-  at: [4, 4]
+  at:
+  - 4
+  - 4
   layer: 0
 - tile: 5555
-  at: [5, 4]
+  at:
+  - 5
+  - 4
   layer: 0
 - tile: 5572
-  at: [6, 4]
+  at:
+  - 6
+  - 4
   layer: 0
 - tile: 5352
-  at: [7, 4]
+  at:
+  - 7
+  - 4
   layer: 0
 - tile: 5355
-  at: [8, 4]
+  at:
+  - 8
+  - 4
   layer: 0
 - tile: 5353
-  at: [9, 4]
+  at:
+  - 9
+  - 4
   layer: 0
 - tile: 5354
-  at: [10, 4]
+  at:
+  - 10
+  - 4
   layer: 0
 - tile: 5355
-  at: [11, 4]
+  at:
+  - 11
+  - 4
   layer: 0
 - tile: 5353
-  at: [12, 4]
+  at:
+  - 12
+  - 4
   layer: 0
 - tile: 5571
-  at: [13, 4]
+  at:
+  - 13
+  - 4
   layer: 0
 - tile: 5555
-  at: [14, 4]
+  at:
+  - 14
+  - 4
   layer: 0
 - tile: 5555
-  at: [15, 4]
+  at:
+  - 15
+  - 4
   layer: 0
 - tile: 5572
-  at: [16, 4]
+  at:
+  - 16
+  - 4
   layer: 0
 - tile: 5543
-  at: [17, 4]
+  at:
+  - 17
+  - 4
   layer: 0
 - tile: 5541
-  at: [2, 5]
+  at:
+  - 2
+  - 5
   layer: 0
 - tile: 501
-  at: [3, 5]
+  at:
+  - 3
+  - 5
   layer: 0
 - tile: 501
-  at: [4, 5]
+  at:
+  - 4
+  - 5
   layer: 0
 - tile: 5355
-  at: [5, 5]
+  at:
+  - 5
+  - 5
   layer: 0
 - tile: 5353
-  at: [6, 5]
+  at:
+  - 6
+  - 5
   layer: 0
 - tile: 5362
-  at: [7, 5]
+  at:
+  - 7
+  - 5
   layer: 0
 - tile: 5363
-  at: [8, 5]
+  at:
+  - 8
+  - 5
   layer: 0
 - tile: 5361
-  at: [9, 5]
+  at:
+  - 9
+  - 5
   layer: 0
 - tile: 5362
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   layer: 0
 - tile: 5363
-  at: [11, 5]
+  at:
+  - 11
+  - 5
   layer: 0
 - tile: 5361
-  at: [12, 5]
+  at:
+  - 12
+  - 5
   layer: 0
 - tile: 5354
-  at: [13, 5]
+  at:
+  - 13
+  - 5
   layer: 0
 - tile: 5355
-  at: [14, 5]
+  at:
+  - 14
+  - 5
   layer: 0
 - tile: 501
-  at: [15, 5]
+  at:
+  - 15
+  - 5
   layer: 0
 - tile: 501
-  at: [16, 5]
+  at:
+  - 16
+  - 5
   layer: 0
 - tile: 5543
-  at: [17, 5]
+  at:
+  - 17
+  - 5
   layer: 0
 - tile: 5541
-  at: [2, 6]
+  at:
+  - 2
+  - 6
   layer: 0
 - tile: 501
-  at: [3, 6]
+  at:
+  - 3
+  - 6
   layer: 0
 - tile: 501
-  at: [4, 6]
+  at:
+  - 4
+  - 6
   layer: 0
 - tile: 5363
-  at: [5, 6]
+  at:
+  - 5
+  - 6
   layer: 0
 - tile: 5361
-  at: [6, 6]
+  at:
+  - 6
+  - 6
   layer: 0
 - tile: 5362
-  at: [7, 6]
+  at:
+  - 7
+  - 6
   layer: 0
 - tile: 5363
-  at: [8, 6]
+  at:
+  - 8
+  - 6
   layer: 0
 - tile: 5361
-  at: [9, 6]
+  at:
+  - 9
+  - 6
   layer: 0
 - tile: 5362
-  at: [10, 6]
+  at:
+  - 10
+  - 6
   layer: 0
 - tile: 5363
-  at: [11, 6]
+  at:
+  - 11
+  - 6
   layer: 0
 - tile: 5361
-  at: [12, 6]
+  at:
+  - 12
+  - 6
   layer: 0
 - tile: 5362
-  at: [13, 6]
+  at:
+  - 13
+  - 6
   layer: 0
 - tile: 5363
-  at: [14, 6]
+  at:
+  - 14
+  - 6
   layer: 0
 - tile: 501
-  at: [15, 6]
+  at:
+  - 15
+  - 6
   layer: 0
 - tile: 501
-  at: [16, 6]
+  at:
+  - 16
+  - 6
   layer: 0
 - tile: 5543
-  at: [17, 6]
+  at:
+  - 17
+  - 6
   layer: 0
 - tile: 5541
-  at: [2, 7]
+  at:
+  - 2
+  - 7
   layer: 0
 - tile: 501
-  at: [3, 7]
+  at:
+  - 3
+  - 7
   layer: 0
 - tile: 501
-  at: [4, 7]
+  at:
+  - 4
+  - 7
   layer: 0
 - tile: 5363
-  at: [5, 7]
+  at:
+  - 5
+  - 7
   layer: 0
 - tile: 5361
-  at: [6, 7]
+  at:
+  - 6
+  - 7
   layer: 0
 - tile: 5362
-  at: [7, 7]
+  at:
+  - 7
+  - 7
   layer: 0
 - tile: 5363
-  at: [8, 7]
+  at:
+  - 8
+  - 7
   layer: 0
 - tile: 5361
-  at: [9, 7]
+  at:
+  - 9
+  - 7
   layer: 0
 - tile: 5362
-  at: [10, 7]
+  at:
+  - 10
+  - 7
   layer: 0
 - tile: 5363
-  at: [11, 7]
+  at:
+  - 11
+  - 7
   layer: 0
 - tile: 5361
-  at: [12, 7]
+  at:
+  - 12
+  - 7
   layer: 0
 - tile: 5362
-  at: [13, 7]
+  at:
+  - 13
+  - 7
   layer: 0
 - tile: 5363
-  at: [14, 7]
+  at:
+  - 14
+  - 7
   layer: 0
 - tile: 501
-  at: [15, 7]
+  at:
+  - 15
+  - 7
   layer: 0
 - tile: 501
-  at: [16, 7]
+  at:
+  - 16
+  - 7
   layer: 0
 - tile: 5543
-  at: [17, 7]
+  at:
+  - 17
+  - 7
   layer: 0
 - tile: 5541
-  at: [2, 8]
+  at:
+  - 2
+  - 8
   layer: 0
 - tile: 501
-  at: [3, 8]
+  at:
+  - 3
+  - 8
   layer: 0
 - tile: 501
-  at: [4, 8]
+  at:
+  - 4
+  - 8
   layer: 0
 - tile: 5363
-  at: [5, 8]
+  at:
+  - 5
+  - 8
   layer: 0
 - tile: 5361
-  at: [6, 8]
+  at:
+  - 6
+  - 8
   layer: 0
 - tile: 5362
-  at: [7, 8]
+  at:
+  - 7
+  - 8
   layer: 0
 - tile: 5363
-  at: [8, 8]
+  at:
+  - 8
+  - 8
   layer: 0
 - tile: 5361
-  at: [9, 8]
+  at:
+  - 9
+  - 8
   layer: 0
 - tile: 5362
-  at: [10, 8]
+  at:
+  - 10
+  - 8
   layer: 0
 - tile: 5363
-  at: [11, 8]
+  at:
+  - 11
+  - 8
   layer: 0
 - tile: 5361
-  at: [12, 8]
+  at:
+  - 12
+  - 8
   layer: 0
 - tile: 5362
-  at: [13, 8]
+  at:
+  - 13
+  - 8
   layer: 0
 - tile: 5363
-  at: [14, 8]
+  at:
+  - 14
+  - 8
   layer: 0
 - tile: 501
-  at: [15, 8]
+  at:
+  - 15
+  - 8
   layer: 0
 - tile: 501
-  at: [16, 8]
+  at:
+  - 16
+  - 8
   layer: 0
 - tile: 5543
-  at: [17, 8]
+  at:
+  - 17
+  - 8
   layer: 0
 - tile: 5541
-  at: [2, 9]
+  at:
+  - 2
+  - 9
   layer: 0
 - tile: 501
-  at: [3, 9]
+  at:
+  - 3
+  - 9
   layer: 0
 - tile: 501
-  at: [4, 9]
+  at:
+  - 4
+  - 9
   layer: 0
 - tile: 5363
-  at: [5, 9]
+  at:
+  - 5
+  - 9
   layer: 0
 - tile: 5361
-  at: [6, 9]
+  at:
+  - 6
+  - 9
   layer: 0
 - tile: 5362
-  at: [7, 9]
+  at:
+  - 7
+  - 9
   layer: 0
 - tile: 5363
-  at: [8, 9]
+  at:
+  - 8
+  - 9
   layer: 0
 - tile: 5361
-  at: [9, 9]
+  at:
+  - 9
+  - 9
   layer: 0
 - tile: 5362
-  at: [10, 9]
+  at:
+  - 10
+  - 9
   layer: 0
 - tile: 5363
-  at: [11, 9]
+  at:
+  - 11
+  - 9
   layer: 0
 - tile: 5361
-  at: [12, 9]
+  at:
+  - 12
+  - 9
   layer: 0
 - tile: 5362
-  at: [13, 9]
+  at:
+  - 13
+  - 9
   layer: 0
 - tile: 5363
-  at: [14, 9]
+  at:
+  - 14
+  - 9
   layer: 0
 - tile: 501
-  at: [15, 9]
+  at:
+  - 15
+  - 9
   layer: 0
 - tile: 501
-  at: [16, 9]
+  at:
+  - 16
+  - 9
   layer: 0
 - tile: 5543
-  at: [17, 9]
+  at:
+  - 17
+  - 9
   layer: 0
 - tile: 5541
-  at: [2, 10]
+  at:
+  - 2
+  - 10
   layer: 0
 - tile: 501
-  at: [3, 10]
+  at:
+  - 3
+  - 10
   layer: 0
 - tile: 501
-  at: [4, 10]
+  at:
+  - 4
+  - 10
   layer: 0
 - tile: 5363
-  at: [5, 10]
+  at:
+  - 5
+  - 10
   layer: 0
 - tile: 5361
-  at: [6, 10]
+  at:
+  - 6
+  - 10
   layer: 0
 - tile: 5362
-  at: [7, 10]
+  at:
+  - 7
+  - 10
   layer: 0
 - tile: 5363
-  at: [8, 10]
+  at:
+  - 8
+  - 10
   layer: 0
 - tile: 5361
-  at: [9, 10]
+  at:
+  - 9
+  - 10
   layer: 0
 - tile: 5362
-  at: [10, 10]
+  at:
+  - 10
+  - 10
   layer: 0
 - tile: 5363
-  at: [11, 10]
+  at:
+  - 11
+  - 10
   layer: 0
 - tile: 5361
-  at: [12, 10]
+  at:
+  - 12
+  - 10
   layer: 0
 - tile: 5362
-  at: [13, 10]
+  at:
+  - 13
+  - 10
   layer: 0
 - tile: 5363
-  at: [14, 10]
+  at:
+  - 14
+  - 10
   layer: 0
 - tile: 501
-  at: [15, 10]
+  at:
+  - 15
+  - 10
   layer: 0
 - tile: 501
-  at: [16, 10]
+  at:
+  - 16
+  - 10
   layer: 0
 - tile: 5543
-  at: [17, 10]
+  at:
+  - 17
+  - 10
   layer: 0
 - tile: 5541
-  at: [2, 11]
+  at:
+  - 2
+  - 11
   layer: 0
 - tile: 501
-  at: [3, 11]
+  at:
+  - 3
+  - 11
   layer: 0
 - tile: 501
-  at: [4, 11]
+  at:
+  - 4
+  - 11
   layer: 0
 - tile: 5363
-  at: [5, 11]
+  at:
+  - 5
+  - 11
   layer: 0
 - tile: 5361
-  at: [6, 11]
+  at:
+  - 6
+  - 11
   layer: 0
 - tile: 5362
-  at: [7, 11]
+  at:
+  - 7
+  - 11
   layer: 0
 - tile: 5363
-  at: [8, 11]
+  at:
+  - 8
+  - 11
   layer: 0
 - tile: 5361
-  at: [9, 11]
+  at:
+  - 9
+  - 11
   layer: 0
 - tile: 5362
-  at: [10, 11]
+  at:
+  - 10
+  - 11
   layer: 0
 - tile: 5363
-  at: [11, 11]
+  at:
+  - 11
+  - 11
   layer: 0
 - tile: 5361
-  at: [12, 11]
+  at:
+  - 12
+  - 11
   layer: 0
 - tile: 5362
-  at: [13, 11]
+  at:
+  - 13
+  - 11
   layer: 0
 - tile: 5363
-  at: [14, 11]
+  at:
+  - 14
+  - 11
   layer: 0
 - tile: 501
-  at: [15, 11]
+  at:
+  - 15
+  - 11
   layer: 0
 - tile: 501
-  at: [16, 11]
+  at:
+  - 16
+  - 11
   layer: 0
 - tile: 5543
-  at: [17, 11]
+  at:
+  - 17
+  - 11
   layer: 0
 - tile: 5549
-  at: [2, 12]
+  at:
+  - 2
+  - 12
   layer: 0
 - tile: 5550
-  at: [3, 12]
+  at:
+  - 3
+  - 12
   layer: 0
 - tile: 5554
-  at: [4, 12]
+  at:
+  - 4
+  - 12
   layer: 0
 - tile: 5360
-  at: [5, 12]
+  at:
+  - 5
+  - 12
   layer: 0
 - tile: 5361
-  at: [6, 12]
+  at:
+  - 6
+  - 12
   layer: 0
 - tile: 5362
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   layer: 0
 - tile: 5363
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   layer: 0
 - tile: 5361
-  at: [9, 12]
+  at:
+  - 9
+  - 12
   layer: 0
 - tile: 5362
-  at: [10, 12]
+  at:
+  - 10
+  - 12
   layer: 0
 - tile: 5363
-  at: [11, 12]
+  at:
+  - 11
+  - 12
   layer: 0
 - tile: 5361
-  at: [12, 12]
+  at:
+  - 12
+  - 12
   layer: 0
 - tile: 5362
-  at: [13, 12]
+  at:
+  - 13
+  - 12
   layer: 0
 - tile: 5363
-  at: [14, 12]
+  at:
+  - 14
+  - 12
   layer: 0
 - tile: 5553
-  at: [15, 12]
+  at:
+  - 15
+  - 12
   layer: 0
 - tile: 5550
-  at: [16, 12]
+  at:
+  - 16
+  - 12
   layer: 0
 - tile: 5551
-  at: [17, 12]
+  at:
+  - 17
+  - 12
   layer: 0
 - tile: 5549
-  at: [4, 13]
+  at:
+  - 4
+  - 13
   layer: 0
 - tile: 5550
-  at: [5, 13]
+  at:
+  - 5
+  - 13
   layer: 0
 - tile: 5550
-  at: [6, 13]
+  at:
+  - 6
+  - 13
   layer: 0
 - tile: 5554
-  at: [7, 13]
+  at:
+  - 7
+  - 13
   layer: 0
 - tile: 5360
-  at: [8, 13]
+  at:
+  - 8
+  - 13
   layer: 0
 - tile: 5361
-  at: [9, 13]
+  at:
+  - 9
+  - 13
   layer: 0
 - tile: 5362
-  at: [10, 13]
+  at:
+  - 10
+  - 13
   layer: 0
 - tile: 5553
-  at: [11, 13]
+  at:
+  - 11
+  - 13
   layer: 0
 - tile: 5550
-  at: [12, 13]
+  at:
+  - 12
+  - 13
   layer: 0
 - tile: 5550
-  at: [13, 13]
+  at:
+  - 13
+  - 13
   layer: 0
 - tile: 5550
-  at: [14, 13]
+  at:
+  - 14
+  - 13
   layer: 0
 - tile: 5551
-  at: [15, 13]
+  at:
+  - 15
+  - 13
   layer: 0
 - tile: 5549
-  at: [7, 14]
+  at:
+  - 7
+  - 14
   layer: 0
 - tile: 5550
-  at: [8, 14]
+  at:
+  - 8
+  - 14
   layer: 0
 - tile: 5550
-  at: [9, 14]
+  at:
+  - 9
+  - 14
   layer: 0
 - tile: 5550
-  at: [10, 14]
+  at:
+  - 10
+  - 14
   layer: 0
 - tile: 5551
-  at: [11, 14]
+  at:
+  - 11
+  - 14
   layer: 0
 - tile: 5453
-  at: [6, 3]
+  at:
+  - 6
+  - 3
   layer: 1
 - tile: 8547
-  at: [13, 3]
+  at:
+  - 13
+  - 3
   layer: 1
 - tile: 8548
-  at: [14, 3]
+  at:
+  - 14
+  - 3
   layer: 1
 - tile: 8549
-  at: [15, 3]
+  at:
+  - 15
+  - 3
   layer: 1
 - tile: 5461
-  at: [6, 4]
+  at:
+  - 6
+  - 4
   layer: 1
 - tile: 8555
-  at: [13, 4]
+  at:
+  - 13
+  - 4
   layer: 1
 - tile: 8556
-  at: [14, 4]
+  at:
+  - 14
+  - 4
   layer: 1
 - tile: 8557
-  at: [15, 4]
+  at:
+  - 15
+  - 4
   layer: 1
 - tile: 5967
-  at: [5, 5]
+  at:
+  - 5
+  - 5
   layer: 1
 - tile: 5952
-  at: [8, 5]
+  at:
+  - 8
+  - 5
   layer: 1
 - tile: 6043
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   layer: 1
 - tile: 6044
-  at: [11, 5]
+  at:
+  - 11
+  - 5
   layer: 1
 - tile: 5955
-  at: [12, 5]
+  at:
+  - 12
+  - 5
   layer: 1
 - tile: 5702
-  at: [6, 6]
+  at:
+  - 6
+  - 6
   layer: 1
 - tile: 5960
-  at: [8, 6]
+  at:
+  - 8
+  - 6
   layer: 1
 - tile: 5961
-  at: [9, 6]
+  at:
+  - 9
+  - 6
   layer: 1
 - tile: 5962
-  at: [10, 6]
+  at:
+  - 10
+  - 6
   layer: 1
 - tile: 5961
-  at: [11, 6]
+  at:
+  - 11
+  - 6
   layer: 1
 - tile: 5963
-  at: [12, 6]
+  at:
+  - 12
+  - 6
   layer: 1
 - tile: 8579
-  at: [14, 6]
+  at:
+  - 14
+  - 6
   layer: 1
 - tile: 8580
-  at: [15, 6]
+  at:
+  - 15
+  - 6
   layer: 1
 - tile: 5454
-  at: [3, 7]
+  at:
+  - 3
+  - 7
   layer: 1
 - tile: 5455
-  at: [4, 7]
+  at:
+  - 4
+  - 7
   layer: 1
 - tile: 5423
-  at: [16, 7]
+  at:
+  - 16
+  - 7
   layer: 1
 - tile: 5411
-  at: [8, 8]
+  at:
+  - 8
+  - 8
   layer: 1
 - tile: 5412
-  at: [9, 8]
+  at:
+  - 9
+  - 8
   layer: 1
 - tile: 5413
-  at: [10, 8]
+  at:
+  - 10
+  - 8
   layer: 1
 - tile: 4117
-  at: [3, 9]
+  at:
+  - 3
+  - 9
   layer: 1
 - tile: 5419
-  at: [8, 9]
+  at:
+  - 8
+  - 9
   layer: 1
 - tile: 5420
-  at: [9, 9]
+  at:
+  - 9
+  - 9
   layer: 1
 - tile: 5421
-  at: [10, 9]
+  at:
+  - 10
+  - 9
   layer: 1
 - tile: 4077
-  at: [12, 9]
+  at:
+  - 12
+  - 9
   layer: 1
 - tile: 3474
-  at: [13, 9]
+  at:
+  - 13
+  - 9
   layer: 1
 - tile: 3475
-  at: [14, 9]
+  at:
+  - 14
+  - 9
   layer: 1
 - tile: 4125
-  at: [3, 10]
+  at:
+  - 3
+  - 10
   layer: 1
 - tile: 5419
-  at: [8, 10]
+  at:
+  - 8
+  - 10
   layer: 1
 - tile: 5420
-  at: [9, 10]
+  at:
+  - 9
+  - 10
   layer: 1
 - tile: 5421
-  at: [10, 10]
+  at:
+  - 10
+  - 10
   layer: 1
 - tile: 5419
-  at: [8, 11]
+  at:
+  - 8
+  - 11
   layer: 1
 - tile: 5420
-  at: [9, 11]
+  at:
+  - 9
+  - 11
   layer: 1
 - tile: 5421
-  at: [10, 11]
+  at:
+  - 10
+  - 11
   layer: 1
 - tile: 5439
-  at: [15, 11]
+  at:
+  - 15
+  - 11
   layer: 1
 - tile: 5423
-  at: [6, 12]
+  at:
+  - 6
+  - 12
   layer: 1
 - tile: 5427
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   layer: 1
 - tile: 5428
-  at: [9, 12]
+  at:
+  - 9
+  - 12
   layer: 1
 - tile: 5429
-  at: [10, 12]
+  at:
+  - 10
+  - 12
   layer: 1
 - tile: 7178
-  at: [12, 12]
+  at:
+  - 12
+  - 12
   layer: 1
 - tile: 5512
-  at: [8, 13]
+  at:
+  - 8
+  - 13
   layer: 1
 - tile: 5513
-  at: [9, 13]
+  at:
+  - 9
+  - 13
   layer: 1
 - tile: 5514
-  at: [10, 13]
+  at:
+  - 10
+  - 13
   layer: 1
 - tile: 5959
-  at: [5, 4]
+  at:
+  - 5
+  - 4
   layer: 2
 - tile: 6035
-  at: [10, 4]
+  at:
+  - 10
+  - 4
   layer: 2
 - tile: 6036
-  at: [11, 4]
+  at:
+  - 11
+  - 4
   layer: 2
 - tile: 8571
-  at: [14, 5]
+  at:
+  - 14
+  - 5
   layer: 2
 - tile: 8572
-  at: [15, 5]
+  at:
+  - 15
+  - 5
   layer: 2
 - tile: 5446
-  at: [3, 6]
+  at:
+  - 3
+  - 6
   layer: 2
 - tile: 5447
-  at: [4, 6]
+  at:
+  - 4
+  - 6
   layer: 2
 - tile: 3428
-  at: [6, 6]
+  at:
+  - 6
+  - 6
   layer: 2
 - tile: 5415
-  at: [16, 6]
+  at:
+  - 16
+  - 6
   layer: 2
 - tile: 4109
-  at: [3, 8]
+  at:
+  - 3
+  - 8
   layer: 2
 - tile: 3466
-  at: [13, 8]
+  at:
+  - 13
+  - 8
   layer: 2
 - tile: 3467
-  at: [14, 8]
+  at:
+  - 14
+  - 8
   layer: 2
 - tile: 5431
-  at: [15, 10]
+  at:
+  - 15
+  - 10
   layer: 2
 - tile: 5415
-  at: [6, 11]
+  at:
+  - 6
+  - 11
   layer: 2
 events:
 - type: exit
-  at: [9, 13]
+  at:
+  - 9
+  - 13
   link: BW_PC
 - type: event
   name: Trainer
   pages:
-  - commands: ['Trainer: The gym''s all webs. Step on the wrong one and it throws you into the net. Tamsin apologises to you all the way down.']
+  - commands:
+    - 'Trainer: The gym''s all webs. Step on the wrong one and it throws you into the net. Tamsin apologises to you all the
+      way down.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
-  at: [5, 10]
+    graphic:
+      sprite: NPC 20
+      dir: down
+  at:
+  - 5
+  - 10
 - type: event
   name: Trainer 2
   pages:
-  - commands: ['Trainer: She fights two at once. Two! Bring a partner that likes company.']
+  - commands:
+    - 'Trainer: She fights two at once. Two! Bring a partner that likes company.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: left}
-  at: [12, 10]
+    graphic:
+      sprite: NPC 22
+      dir: left
+  at:
+  - 12
+  - 10
 - type: event
   name: Gale Post desk
   pages:
@@ -867,48 +1419,67 @@ events:
     - if: $game_switches[@@CH2_MATRIARCH_DONE] && pfm?(:ch2_close) && !pfm?(:gale2)
       then:
       - GALE POST. A letter is waiting.
-      - '"Heard about the Hollow. Lecture Two enclosed. It is nine pages. Page nine says I''m proud of you. Do not skip to page nine. — I.L."'
-      - {script: 'pfm_set(:gale2)'}
-      - var: [STORY_CHAPTER, 4]
+      - '"Heard about the Hollow. Lecture Two enclosed. It is nine pages. Page nine says I''m proud of you. Do not skip to
+        page nine. — I.L."'
+      - script: pfm_set(:gale2)
+      - var:
+        - STORY_CHAPTER
+        - 4
       else:
       - if: '!pfm?(:gale1)'
         then:
         - GALE POST. A letter is waiting.
         - '"Lecture Two is drafted. Do not make me send it. Eat something. — I.L."'
-        - {script: 'pfm_item(:POTION, 2)'}
-        - {script: 'pfm_item(:KELPTEABAG, 1, "Kelp Tea Bag")'}
+        - script: pfm_item(:POTION, 2)
+        - script: pfm_item(:KELPTEABAG, 1, "Kelp Tea Bag")
         - You could throw it away. You don't.
-        - {script: 'pfm_set(:gale1)'}
-        else: ['GALE POST. Write to Tidewatch Station, Ferrow''s Landing. Larch reads every letter twice and answers half.']
+        - script: pfm_set(:gale1)
+        else:
+        - GALE POST. Write to Tidewatch Station, Ferrow's Landing. Larch reads every letter twice and answers half.
     trigger: action
     move: fixed
-  at: [6, 6]
+  at:
+  - 6
+  - 6
 take_events:
 - template: pokecenter
   name: Nurse
-  at: [9, 5]
-  replace_text: {'\rHello, and welcome to the Pokémon Center.': '\rWe heal for free. The scanner at the door is new. It told me I''m "Insect, Briarwick". I''ve lived
-      here forty years, I''d worked it out.'}
+  at:
+  - 9
+  - 5
+  replace_text:
+    \rHello, and welcome to the Pokémon Center.: \rWe heal for free. The scanner at the door is new. It told me I'm "Insect,
+      Briarwick". I've lived here forty years, I'd worked it out.
   prepend:
   - if: $player.party_count == 0
     then:
     - \rOh, you don't have one yet! Come back when you do. I'll act surprised.
-    - {exit: true}
+    - exit: true
 - template: pokecenter
   name: Healing balls
-  at: [11, 5]
+  at:
+  - 11
+  - 5
 - template: pokecenter
   name: PC
-  at: [5, 5]
-
+  at:
+  - 5
+  - 5
 ---
 id: 122
 name: Briarwick Mart
 parent: 120
 bgm: Poke Mart
 metadata:
-  MapPosition: [0, 12, 22]
-tone: [8, 5, -8, 0]
+  MapPosition:
+  - 0
+  - 12
+  - 22
+tone:
+- 8
+- 5
+- -8
+- 0
 biome: interior
 palette: interior
 map: '....................
@@ -946,752 +1517,1243 @@ map: '....................
   '
 tiles:
 - tile: 5533
-  at: [3, 2]
+  at:
+  - 3
+  - 2
   layer: 0
 - tile: 5534
-  at: [4, 2]
+  at:
+  - 4
+  - 2
   layer: 0
 - tile: 5534
-  at: [5, 2]
+  at:
+  - 5
+  - 2
   layer: 0
 - tile: 5534
-  at: [6, 2]
+  at:
+  - 6
+  - 2
   layer: 0
 - tile: 5534
-  at: [7, 2]
+  at:
+  - 7
+  - 2
   layer: 0
 - tile: 5534
-  at: [8, 2]
+  at:
+  - 8
+  - 2
   layer: 0
 - tile: 5534
-  at: [9, 2]
+  at:
+  - 9
+  - 2
   layer: 0
 - tile: 5534
-  at: [10, 2]
+  at:
+  - 10
+  - 2
   layer: 0
 - tile: 5534
-  at: [11, 2]
+  at:
+  - 11
+  - 2
   layer: 0
 - tile: 5534
-  at: [12, 2]
+  at:
+  - 12
+  - 2
   layer: 0
 - tile: 5534
-  at: [13, 2]
+  at:
+  - 13
+  - 2
   layer: 0
 - tile: 5534
-  at: [14, 2]
+  at:
+  - 14
+  - 2
   layer: 0
 - tile: 5534
-  at: [15, 2]
+  at:
+  - 15
+  - 2
   layer: 0
 - tile: 5535
-  at: [16, 2]
+  at:
+  - 16
+  - 2
   layer: 0
 - tile: 5533
-  at: [2, 3]
+  at:
+  - 2
+  - 3
   layer: 0
 - tile: 5562
-  at: [3, 3]
+  at:
+  - 3
+  - 3
   layer: 0
 - tile: 5563
-  at: [4, 3]
+  at:
+  - 4
+  - 3
   layer: 0
 - tile: 5544
-  at: [5, 3]
+  at:
+  - 5
+  - 3
   layer: 0
 - tile: 5547
-  at: [6, 3]
+  at:
+  - 6
+  - 3
   layer: 0
 - tile: 5547
-  at: [7, 3]
+  at:
+  - 7
+  - 3
   layer: 0
 - tile: 5547
-  at: [8, 3]
+  at:
+  - 8
+  - 3
   layer: 0
 - tile: 5544
-  at: [9, 3]
+  at:
+  - 9
+  - 3
   layer: 0
 - tile: 5547
-  at: [10, 3]
+  at:
+  - 10
+  - 3
   layer: 0
 - tile: 5547
-  at: [11, 3]
+  at:
+  - 11
+  - 3
   layer: 0
 - tile: 5547
-  at: [12, 3]
+  at:
+  - 12
+  - 3
   layer: 0
 - tile: 5547
-  at: [13, 3]
+  at:
+  - 13
+  - 3
   layer: 0
 - tile: 5547
-  at: [14, 3]
+  at:
+  - 14
+  - 3
   layer: 0
 - tile: 5564
-  at: [15, 3]
+  at:
+  - 15
+  - 3
   layer: 0
 - tile: 5543
-  at: [16, 3]
+  at:
+  - 16
+  - 3
   layer: 0
 - tile: 5541
-  at: [2, 4]
+  at:
+  - 2
+  - 4
   layer: 0
 - tile: 5563
-  at: [3, 4]
+  at:
+  - 3
+  - 4
   layer: 0
 - tile: 5555
-  at: [4, 4]
+  at:
+  - 4
+  - 4
   layer: 0
 - tile: 5552
-  at: [5, 4]
+  at:
+  - 5
+  - 4
   layer: 0
 - tile: 5555
-  at: [6, 4]
+  at:
+  - 6
+  - 4
   layer: 0
 - tile: 5555
-  at: [7, 4]
+  at:
+  - 7
+  - 4
   layer: 0
 - tile: 5555
-  at: [8, 4]
+  at:
+  - 8
+  - 4
   layer: 0
 - tile: 5552
-  at: [9, 4]
+  at:
+  - 9
+  - 4
   layer: 0
 - tile: 5555
-  at: [10, 4]
+  at:
+  - 10
+  - 4
   layer: 0
 - tile: 5555
-  at: [11, 4]
+  at:
+  - 11
+  - 4
   layer: 0
 - tile: 5555
-  at: [12, 4]
+  at:
+  - 12
+  - 4
   layer: 0
 - tile: 5555
-  at: [13, 4]
+  at:
+  - 13
+  - 4
   layer: 0
 - tile: 5555
-  at: [14, 4]
+  at:
+  - 14
+  - 4
   layer: 0
 - tile: 5572
-  at: [15, 4]
+  at:
+  - 15
+  - 4
   layer: 0
 - tile: 5543
-  at: [16, 4]
+  at:
+  - 16
+  - 4
   layer: 0
 - tile: 5541
-  at: [2, 5]
+  at:
+  - 2
+  - 5
   layer: 0
 - tile: 5571
-  at: [3, 5]
+  at:
+  - 3
+  - 5
   layer: 0
 - tile: 5352
-  at: [4, 5]
+  at:
+  - 4
+  - 5
   layer: 0
 - tile: 5355
-  at: [5, 5]
+  at:
+  - 5
+  - 5
   layer: 0
 - tile: 5353
-  at: [6, 5]
+  at:
+  - 6
+  - 5
   layer: 0
 - tile: 5354
-  at: [7, 5]
+  at:
+  - 7
+  - 5
   layer: 0
 - tile: 5355
-  at: [8, 5]
+  at:
+  - 8
+  - 5
   layer: 0
 - tile: 5353
-  at: [9, 5]
+  at:
+  - 9
+  - 5
   layer: 0
 - tile: 5354
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   layer: 0
 - tile: 5355
-  at: [11, 5]
+  at:
+  - 11
+  - 5
   layer: 0
 - tile: 5353
-  at: [12, 5]
+  at:
+  - 12
+  - 5
   layer: 0
 - tile: 5354
-  at: [13, 5]
+  at:
+  - 13
+  - 5
   layer: 0
 - tile: 5355
-  at: [14, 5]
+  at:
+  - 14
+  - 5
   layer: 0
 - tile: 5353
-  at: [15, 5]
+  at:
+  - 15
+  - 5
   layer: 0
 - tile: 5543
-  at: [16, 5]
+  at:
+  - 16
+  - 5
   layer: 0
 - tile: 5541
-  at: [2, 6]
+  at:
+  - 2
+  - 6
   layer: 0
 - tile: 5352
-  at: [3, 6]
+  at:
+  - 3
+  - 6
   layer: 0
 - tile: 5362
-  at: [4, 6]
+  at:
+  - 4
+  - 6
   layer: 0
 - tile: 5363
-  at: [5, 6]
+  at:
+  - 5
+  - 6
   layer: 0
 - tile: 5361
-  at: [6, 6]
+  at:
+  - 6
+  - 6
   layer: 0
 - tile: 5362
-  at: [7, 6]
+  at:
+  - 7
+  - 6
   layer: 0
 - tile: 5363
-  at: [8, 6]
+  at:
+  - 8
+  - 6
   layer: 0
 - tile: 5361
-  at: [9, 6]
+  at:
+  - 9
+  - 6
   layer: 0
 - tile: 5362
-  at: [10, 6]
+  at:
+  - 10
+  - 6
   layer: 0
 - tile: 5363
-  at: [11, 6]
+  at:
+  - 11
+  - 6
   layer: 0
 - tile: 5361
-  at: [12, 6]
+  at:
+  - 12
+  - 6
   layer: 0
 - tile: 5362
-  at: [13, 6]
+  at:
+  - 13
+  - 6
   layer: 0
 - tile: 501
-  at: [14, 6]
+  at:
+  - 14
+  - 6
   layer: 0
 - tile: 501
-  at: [15, 6]
+  at:
+  - 15
+  - 6
   layer: 0
 - tile: 5543
-  at: [16, 6]
+  at:
+  - 16
+  - 6
   layer: 0
 - tile: 5541
-  at: [2, 7]
+  at:
+  - 2
+  - 7
   layer: 0
 - tile: 5360
-  at: [3, 7]
+  at:
+  - 3
+  - 7
   layer: 0
 - tile: 5362
-  at: [4, 7]
+  at:
+  - 4
+  - 7
   layer: 0
 - tile: 5363
-  at: [5, 7]
+  at:
+  - 5
+  - 7
   layer: 0
 - tile: 5361
-  at: [6, 7]
+  at:
+  - 6
+  - 7
   layer: 0
 - tile: 5362
-  at: [7, 7]
+  at:
+  - 7
+  - 7
   layer: 0
 - tile: 5363
-  at: [8, 7]
+  at:
+  - 8
+  - 7
   layer: 0
 - tile: 5361
-  at: [9, 7]
+  at:
+  - 9
+  - 7
   layer: 0
 - tile: 5362
-  at: [10, 7]
+  at:
+  - 10
+  - 7
   layer: 0
 - tile: 5363
-  at: [11, 7]
+  at:
+  - 11
+  - 7
   layer: 0
 - tile: 5361
-  at: [12, 7]
+  at:
+  - 12
+  - 7
   layer: 0
 - tile: 5362
-  at: [13, 7]
+  at:
+  - 13
+  - 7
   layer: 0
 - tile: 501
-  at: [14, 7]
+  at:
+  - 14
+  - 7
   layer: 0
 - tile: 501
-  at: [15, 7]
+  at:
+  - 15
+  - 7
   layer: 0
 - tile: 5543
-  at: [16, 7]
+  at:
+  - 16
+  - 7
   layer: 0
 - tile: 5541
-  at: [2, 8]
+  at:
+  - 2
+  - 8
   layer: 0
 - tile: 5360
-  at: [3, 8]
+  at:
+  - 3
+  - 8
   layer: 0
 - tile: 5362
-  at: [4, 8]
+  at:
+  - 4
+  - 8
   layer: 0
 - tile: 5363
-  at: [5, 8]
+  at:
+  - 5
+  - 8
   layer: 0
 - tile: 5361
-  at: [6, 8]
+  at:
+  - 6
+  - 8
   layer: 0
 - tile: 5362
-  at: [7, 8]
+  at:
+  - 7
+  - 8
   layer: 0
 - tile: 5363
-  at: [8, 8]
+  at:
+  - 8
+  - 8
   layer: 0
 - tile: 5361
-  at: [9, 8]
+  at:
+  - 9
+  - 8
   layer: 0
 - tile: 5362
-  at: [10, 8]
+  at:
+  - 10
+  - 8
   layer: 0
 - tile: 5363
-  at: [11, 8]
+  at:
+  - 11
+  - 8
   layer: 0
 - tile: 5361
-  at: [12, 8]
+  at:
+  - 12
+  - 8
   layer: 0
 - tile: 5362
-  at: [13, 8]
+  at:
+  - 13
+  - 8
   layer: 0
 - tile: 501
-  at: [14, 8]
+  at:
+  - 14
+  - 8
   layer: 0
 - tile: 501
-  at: [15, 8]
+  at:
+  - 15
+  - 8
   layer: 0
 - tile: 5543
-  at: [16, 8]
+  at:
+  - 16
+  - 8
   layer: 0
 - tile: 5541
-  at: [2, 9]
+  at:
+  - 2
+  - 9
   layer: 0
 - tile: 5360
-  at: [3, 9]
+  at:
+  - 3
+  - 9
   layer: 0
 - tile: 5362
-  at: [4, 9]
+  at:
+  - 4
+  - 9
   layer: 0
 - tile: 5363
-  at: [5, 9]
+  at:
+  - 5
+  - 9
   layer: 0
 - tile: 5361
-  at: [6, 9]
+  at:
+  - 6
+  - 9
   layer: 0
 - tile: 5362
-  at: [7, 9]
+  at:
+  - 7
+  - 9
   layer: 0
 - tile: 5363
-  at: [8, 9]
+  at:
+  - 8
+  - 9
   layer: 0
 - tile: 5361
-  at: [9, 9]
+  at:
+  - 9
+  - 9
   layer: 0
 - tile: 5362
-  at: [10, 9]
+  at:
+  - 10
+  - 9
   layer: 0
 - tile: 5363
-  at: [11, 9]
+  at:
+  - 11
+  - 9
   layer: 0
 - tile: 5361
-  at: [12, 9]
+  at:
+  - 12
+  - 9
   layer: 0
 - tile: 5362
-  at: [13, 9]
+  at:
+  - 13
+  - 9
   layer: 0
 - tile: 501
-  at: [14, 9]
+  at:
+  - 14
+  - 9
   layer: 0
 - tile: 501
-  at: [15, 9]
+  at:
+  - 15
+  - 9
   layer: 0
 - tile: 5543
-  at: [16, 9]
+  at:
+  - 16
+  - 9
   layer: 0
 - tile: 5541
-  at: [2, 10]
+  at:
+  - 2
+  - 10
   layer: 0
 - tile: 5360
-  at: [3, 10]
+  at:
+  - 3
+  - 10
   layer: 0
 - tile: 5362
-  at: [4, 10]
+  at:
+  - 4
+  - 10
   layer: 0
 - tile: 5363
-  at: [5, 10]
+  at:
+  - 5
+  - 10
   layer: 0
 - tile: 5361
-  at: [6, 10]
+  at:
+  - 6
+  - 10
   layer: 0
 - tile: 5362
-  at: [7, 10]
+  at:
+  - 7
+  - 10
   layer: 0
 - tile: 5363
-  at: [8, 10]
+  at:
+  - 8
+  - 10
   layer: 0
 - tile: 5361
-  at: [9, 10]
+  at:
+  - 9
+  - 10
   layer: 0
 - tile: 5362
-  at: [10, 10]
+  at:
+  - 10
+  - 10
   layer: 0
 - tile: 5363
-  at: [11, 10]
+  at:
+  - 11
+  - 10
   layer: 0
 - tile: 5361
-  at: [12, 10]
+  at:
+  - 12
+  - 10
   layer: 0
 - tile: 5362
-  at: [13, 10]
+  at:
+  - 13
+  - 10
   layer: 0
 - tile: 501
-  at: [14, 10]
+  at:
+  - 14
+  - 10
   layer: 0
 - tile: 501
-  at: [15, 10]
+  at:
+  - 15
+  - 10
   layer: 0
 - tile: 5543
-  at: [16, 10]
+  at:
+  - 16
+  - 10
   layer: 0
 - tile: 5549
-  at: [2, 11]
+  at:
+  - 2
+  - 11
   layer: 0
 - tile: 5550
-  at: [3, 11]
+  at:
+  - 3
+  - 11
   layer: 0
 - tile: 5554
-  at: [4, 11]
+  at:
+  - 4
+  - 11
   layer: 0
 - tile: 5360
-  at: [5, 11]
+  at:
+  - 5
+  - 11
   layer: 0
 - tile: 5361
-  at: [6, 11]
+  at:
+  - 6
+  - 11
   layer: 0
 - tile: 5362
-  at: [7, 11]
+  at:
+  - 7
+  - 11
   layer: 0
 - tile: 5363
-  at: [8, 11]
+  at:
+  - 8
+  - 11
   layer: 0
 - tile: 5361
-  at: [9, 11]
+  at:
+  - 9
+  - 11
   layer: 0
 - tile: 5362
-  at: [10, 11]
+  at:
+  - 10
+  - 11
   layer: 0
 - tile: 5363
-  at: [11, 11]
+  at:
+  - 11
+  - 11
   layer: 0
 - tile: 5361
-  at: [12, 11]
+  at:
+  - 12
+  - 11
   layer: 0
 - tile: 5362
-  at: [13, 11]
+  at:
+  - 13
+  - 11
   layer: 0
 - tile: 5553
-  at: [14, 11]
+  at:
+  - 14
+  - 11
   layer: 0
 - tile: 5550
-  at: [15, 11]
+  at:
+  - 15
+  - 11
   layer: 0
 - tile: 5551
-  at: [16, 11]
+  at:
+  - 16
+  - 11
   layer: 0
 - tile: 5549
-  at: [4, 12]
+  at:
+  - 4
+  - 12
   layer: 0
 - tile: 5550
-  at: [5, 12]
+  at:
+  - 5
+  - 12
   layer: 0
 - tile: 5554
-  at: [6, 12]
+  at:
+  - 6
+  - 12
   layer: 0
 - tile: 5360
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   layer: 0
 - tile: 5363
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   layer: 0
 - tile: 5361
-  at: [9, 12]
+  at:
+  - 9
+  - 12
   layer: 0
 - tile: 5553
-  at: [10, 12]
+  at:
+  - 10
+  - 12
   layer: 0
 - tile: 5550
-  at: [11, 12]
+  at:
+  - 11
+  - 12
   layer: 0
 - tile: 5550
-  at: [12, 12]
+  at:
+  - 12
+  - 12
   layer: 0
 - tile: 5550
-  at: [13, 12]
+  at:
+  - 13
+  - 12
   layer: 0
 - tile: 5551
-  at: [14, 12]
+  at:
+  - 14
+  - 12
   layer: 0
 - tile: 5549
-  at: [6, 13]
+  at:
+  - 6
+  - 13
   layer: 0
 - tile: 5550
-  at: [7, 13]
+  at:
+  - 7
+  - 13
   layer: 0
 - tile: 5550
-  at: [8, 13]
+  at:
+  - 8
+  - 13
   layer: 0
 - tile: 5550
-  at: [9, 13]
+  at:
+  - 9
+  - 13
   layer: 0
 - tile: 5551
-  at: [10, 13]
+  at:
+  - 10
+  - 13
   layer: 0
 - tile: 8547
-  at: [11, 3]
+  at:
+  - 11
+  - 3
   layer: 1
 - tile: 8548
-  at: [12, 3]
+  at:
+  - 12
+  - 3
   layer: 1
 - tile: 8549
-  at: [13, 3]
+  at:
+  - 13
+  - 3
   layer: 1
 - tile: 8555
-  at: [11, 4]
+  at:
+  - 11
+  - 4
   layer: 1
 - tile: 8556
-  at: [12, 4]
+  at:
+  - 12
+  - 4
   layer: 1
 - tile: 8557
-  at: [13, 4]
+  at:
+  - 13
+  - 4
   layer: 1
 - tile: 4066
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   layer: 1
 - tile: 5952
-  at: [11, 5]
+  at:
+  - 11
+  - 5
   layer: 1
 - tile: 5955
-  at: [14, 5]
+  at:
+  - 14
+  - 5
   layer: 1
 - tile: 2764
-  at: [4, 6]
+  at:
+  - 4
+  - 6
   layer: 1
 - tile: 2765
-  at: [5, 6]
+  at:
+  - 5
+  - 6
   layer: 1
 - tile: 2764
-  at: [7, 6]
+  at:
+  - 7
+  - 6
   layer: 1
 - tile: 2765
-  at: [8, 6]
+  at:
+  - 8
+  - 6
   layer: 1
 - tile: 5960
-  at: [11, 6]
+  at:
+  - 11
+  - 6
   layer: 1
 - tile: 5961
-  at: [12, 6]
+  at:
+  - 12
+  - 6
   layer: 1
 - tile: 5962
-  at: [13, 6]
+  at:
+  - 13
+  - 6
   layer: 1
 - tile: 5963
-  at: [14, 6]
+  at:
+  - 14
+  - 6
   layer: 1
 - tile: 7383
-  at: [15, 6]
+  at:
+  - 15
+  - 6
   layer: 1
 - tile: 5411
-  at: [7, 7]
+  at:
+  - 7
+  - 7
   layer: 1
 - tile: 5412
-  at: [8, 7]
+  at:
+  - 8
+  - 7
   layer: 1
 - tile: 5412
-  at: [9, 7]
+  at:
+  - 9
+  - 7
   layer: 1
 - tile: 5413
-  at: [10, 7]
+  at:
+  - 10
+  - 7
   layer: 1
 - tile: 7391
-  at: [15, 7]
+  at:
+  - 15
+  - 7
   layer: 1
 - tile: 5419
-  at: [7, 8]
+  at:
+  - 7
+  - 8
   layer: 1
 - tile: 5420
-  at: [8, 8]
+  at:
+  - 8
+  - 8
   layer: 1
 - tile: 5420
-  at: [9, 8]
+  at:
+  - 9
+  - 8
   layer: 1
 - tile: 5421
-  at: [10, 8]
+  at:
+  - 10
+  - 8
   layer: 1
 - tile: 2728
-  at: [4, 9]
+  at:
+  - 4
+  - 9
   layer: 1
 - tile: 2729
-  at: [5, 9]
+  at:
+  - 5
+  - 9
   layer: 1
 - tile: 5419
-  at: [7, 9]
+  at:
+  - 7
+  - 9
   layer: 1
 - tile: 5420
-  at: [8, 9]
+  at:
+  - 8
+  - 9
   layer: 1
 - tile: 5420
-  at: [9, 9]
+  at:
+  - 9
+  - 9
   layer: 1
 - tile: 5421
-  at: [10, 9]
+  at:
+  - 10
+  - 9
   layer: 1
 - tile: 2782
-  at: [11, 9]
+  at:
+  - 11
+  - 9
   layer: 1
 - tile: 2783
-  at: [12, 9]
+  at:
+  - 12
+  - 9
   layer: 1
 - tile: 5423
-  at: [3, 10]
+  at:
+  - 3
+  - 10
   layer: 1
 - tile: 5427
-  at: [7, 10]
+  at:
+  - 7
+  - 10
   layer: 1
 - tile: 5428
-  at: [8, 10]
+  at:
+  - 8
+  - 10
   layer: 1
 - tile: 5428
-  at: [9, 10]
+  at:
+  - 9
+  - 10
   layer: 1
 - tile: 5429
-  at: [10, 10]
+  at:
+  - 10
+  - 10
   layer: 1
 - tile: 8579
-  at: [13, 10]
+  at:
+  - 13
+  - 10
   layer: 1
 - tile: 8580
-  at: [14, 10]
+  at:
+  - 14
+  - 10
   layer: 1
 - tile: 7177
-  at: [6, 11]
+  at:
+  - 6
+  - 11
   layer: 1
 - tile: 4180
-  at: [11, 11]
+  at:
+  - 11
+  - 11
   layer: 1
 - tile: 4181
-  at: [12, 11]
+  at:
+  - 12
+  - 11
   layer: 1
 - tile: 5512
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   layer: 1
 - tile: 5513
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   layer: 1
 - tile: 5514
-  at: [9, 12]
+  at:
+  - 9
+  - 12
   layer: 1
 - tile: 2748
-  at: [4, 4]
+  at:
+  - 4
+  - 4
   layer: 2
 - tile: 2749
-  at: [5, 4]
+  at:
+  - 5
+  - 4
   layer: 2
 - tile: 2748
-  at: [7, 4]
+  at:
+  - 7
+  - 4
   layer: 2
 - tile: 2749
-  at: [8, 4]
+  at:
+  - 8
+  - 4
   layer: 2
 - tile: 4058
-  at: [10, 4]
+  at:
+  - 10
+  - 4
   layer: 2
 - tile: 4059
-  at: [11, 4]
+  at:
+  - 11
+  - 4
   layer: 2
 - tile: 2756
-  at: [4, 5]
+  at:
+  - 4
+  - 5
   layer: 2
 - tile: 2757
-  at: [5, 5]
+  at:
+  - 5
+  - 5
   layer: 2
 - tile: 2756
-  at: [7, 5]
+  at:
+  - 7
+  - 5
   layer: 2
 - tile: 2757
-  at: [8, 5]
+  at:
+  - 8
+  - 5
   layer: 2
 - tile: 7375
-  at: [15, 5]
+  at:
+  - 15
+  - 5
   layer: 2
 - tile: 2720
-  at: [4, 8]
+  at:
+  - 4
+  - 8
   layer: 2
 - tile: 2721
-  at: [5, 8]
+  at:
+  - 5
+  - 8
   layer: 2
 - tile: 2720
-  at: [8, 8]
+  at:
+  - 8
+  - 8
   layer: 2
 - tile: 2721
-  at: [9, 8]
+  at:
+  - 9
+  - 8
   layer: 2
 - tile: 2774
-  at: [11, 8]
+  at:
+  - 11
+  - 8
   layer: 2
 - tile: 2775
-  at: [12, 8]
+  at:
+  - 12
+  - 8
   layer: 2
 - tile: 5415
-  at: [3, 9]
+  at:
+  - 3
+  - 9
   layer: 2
 - tile: 2728
-  at: [8, 9]
+  at:
+  - 8
+  - 9
   layer: 2
 - tile: 2729
-  at: [9, 9]
+  at:
+  - 9
+  - 9
   layer: 2
 - tile: 8571
-  at: [13, 9]
+  at:
+  - 13
+  - 9
   layer: 2
 - tile: 8572
-  at: [14, 9]
+  at:
+  - 14
+  - 9
   layer: 2
 - tile: 4172
-  at: [11, 10]
+  at:
+  - 11
+  - 10
   layer: 2
 - tile: 4173
-  at: [12, 10]
+  at:
+  - 12
+  - 10
   layer: 2
 events:
 - type: exit
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   link: BW_MART
 - type: event
   name: Customer
   pages:
-  - commands: ['Customer: I asked for a Synthetic Seed and the old ladies in the queue went silent. I put it back.']
+  - commands:
+    - I asked for a Synthetic Seed and the old ladies in the queue went silent. I put it back.
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 23, dir: up}
-  at: [6, 10]
+    graphic:
+      sprite: NPC 23
+      dir: up
+  at:
+  - 6
+  - 10
 take_events:
 - template: mart
   name: Mart
-  at: [12, 5]
+  at:
+  - 12
+  - 5
   prepend:
   - if: '!pfm?(:bw_mart_hi)'
     then:
     - 'Clerk: Antidotes go fast here. The moths don''t mean it.'
-    - {script: 'pfm_set(:bw_mart_hi)'}
-
+    - script: pfm_set(:bw_mart_hi)
 ---
 id: 123
 name: Weavers' Guildhall
 parent: 120
 bgm: Lerucean Town
 metadata:
-  MapPosition: [0, 12, 22]
-tone: [8, 4, -10, 0]
+  MapPosition:
+  - 0
+  - 12
+  - 22
+tone:
+- 8
+- 4
+- -10
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/123.npy
 events:
 - type: exit
-  at: [10, 14]
+  at:
+  - 10
+  - 14
   link: BW_GUILD
 - type: event
   name: Hett
@@ -1699,82 +2761,108 @@ events:
   - commands:
     - if: $game_switches[@@CH2_MATRIARCH_DONE] && pfm?(:ledger_read) && !pfm?(:hett_reward)
       then:
-      - 'Hett: From the guild''s teaching chest. Old Mother Loom would''ve wanted a stranger to have it. She never trusted us with it.'
-      - {script: pfm_money(2000)}
-      - {script: 'pfm_item(:BIGROOT, 1, "Big Root")'}
-      - {script: 'pfm_set(:hett_reward)'}
-      - {script: 'pfm_quest_done(:locked_ledger)'}
+      - 'Hett: From the guild''s teaching chest. Old Mother Loom would''ve wanted a stranger to have it. She never trusted
+        us with it.'
+      - script: pfm_money(2000)
+      - script: pfm_item(:BIGROOT, 1, "Big Root")
+      - script: pfm_set(:hett_reward)
+      - script: pfm_quest_done(:locked_ledger)
       else:
       - if: pfm_gym_won?(:LEADER_TAMSIN)
-        then: ['Hett: She signed WHAT? Alone? ...Poor fool child. Her gran would''ve made the whole village sign it with her, and then it''d be all our fault. That''s
-            what a guild''s FOR.']
+        then:
+        - 'Hett: She signed WHAT? Alone? ...Poor fool child. Her gran would''ve made the whole village sign it with her, and
+          then it''d be all our fault. That''s what a guild''s FOR.'
         else:
         - if: pfm?(:ledger_read) && !pfm?(:ledger_told)
           then:
-          - 'Hett: ...Alone. She signed it alone. Don''t say anything yet. Let me think how to say it kindly. I''m out of practice.'
-          - {script: 'pfm_set(:ledger_told)'}
+          - 'Hett: ...Alone. She signed it alone. Don''t say anything yet. Let me think how to say it kindly. I''m out of
+            practice.'
+          - script: pfm_set(:ledger_told)
           else:
           - if: pfm?(:hett_talked) && !pfm_quest?(:locked_ledger)
             then:
-            - 'Hett: You''re a stranger, so you can do what I can''t. The guild ledger''s in the Warden''s loft and it''s locked. Old Mother Loom kept the key in
-              the gym. "Where the first thread starts," she used to say.'
-            - {script: 'pfm_quest(:locked_ledger, "The Locked Ledger", "Find the ledger key in the Loomhouse.")'}
+            - 'Hett: You''re a stranger, so you can do what I can''t. The guild ledger''s in the Warden''s loft and it''s
+              locked. Old Mother Loom kept the key in the gym. "Where the first thread starts," she used to say.'
+            - script: pfm_quest(:locked_ledger, "The Locked Ledger", "Find the ledger key in the Loomhouse.")
             else:
             - if: pfm_quest?(:locked_ledger)
-              then: ['Hett: Where the first thread starts. In the Loomhouse. Mind the planks.']
+              then:
+              - 'Hett: Where the first thread starts. In the Loomhouse. Mind the planks.'
               else:
               - 'Hett: Old Mother Loom ran this guild forty years and never once missed a moth-count. The girl''s missed three.'
               - 'Hett: I''m not saying she''s hiding something. I''m saying the ledger''s locked and it never used to be.'
-              - {script: 'pfm_set(:hett_talked)'}
+              - script: pfm_set(:hett_talked)
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: down}
-  at: [8, 7]
+    graphic:
+      sprite: NPC 14
+      dir: down
+  at:
+  - 8
+  - 7
 - type: event
   name: Apprentice (guild)
   pages:
-  - commands: ['Apprentice: The loft is the Warden''s. We''re not to go up. I go up to look at the moths'' tally board. Don''t tell Hett.']
+  - commands:
+    - The loft is the Warden's. We're not to go up. I go up to look at the moths' tally board. Don't tell Hett.
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: right}
-  at: [12, 10]
+    graphic:
+      sprite: NPC 24
+      dir: right
+  at:
+  - 12
+  - 10
 - type: sign
   name: Moth tally board
   post: false
-  text: A board of chalk tallies, one column per morning. The last column has fourteen strokes, and then the chalk was pressed so hard it snapped.
-  at: [4, 5]
+  text: A board of chalk tallies, one column per morning. The last column has fourteen strokes, and then the chalk was pressed
+    so hard it snapped.
+  at:
+  - 4
+  - 5
 - type: sign
   name: Silk bolts
   post: false
-  text: Bolts of Briarwick silk, every shade of green. None of them has ever tangled. Somebody has labelled one "THE QUEEN'S (UNPAID)".
-  at: [3, 11]
+  text: Bolts of Briarwick silk, every shade of green. None of them has ever tangled. Somebody has labelled one "THE QUEEN'S
+    (UNPAID)".
+  at:
+  - 3
+  - 11
 - type: event
   name: Loft manager
   pages:
   - commands:
-    - {script: 'pbSetSelfSwitch(%EV[Tamsin (loft)]%, "A", true) if pfm_gym_won?(:LEADER_TAMSIN) && pf_choice(:ch2_tamsin).nil?'}
-    - {erase: true}
+    - script: pbSetSelfSwitch(%EV[Tamsin (loft)]%, "A", true) if pfm_gym_won?(:LEADER_TAMSIN) && pf_choice(:ch2_tamsin).nil?
+    - erase: true
     trigger: parallel
     move: fixed
-  at: [17, 12]
+  at:
+  - 17
+  - 12
 - type: event
   name: Guild ledger
   pages:
   - commands:
     - if: pfm?(:ledger_read)
-      then: ['The last page: "Received of the Meridian Concord, for stewardship rights, Lattice 15: ₽400,000. Signed, T. Loom, Warden." The line for "Guild witnesses"
-          is blank.']
+      then:
+      - 'The last page: "Received of the Meridian Concord, for stewardship rights, Lattice 15: ₽400,000. Signed, T. Loom,
+        Warden." The line for "Guild witnesses" is blank.'
       else:
       - if: pfm_has?(:LEDGERKEY)
         then:
         - The brass key turns.
-        - 'LEDGER, last page: "Received of the Meridian Concord, for stewardship rights, Lattice 15: ₽400,000. Signed, T. Loom, Warden."'
+        - 'LEDGER, last page: "Received of the Meridian Concord, for stewardship rights, Lattice 15: ₽400,000. Signed, T.
+          Loom, Warden."'
         - One signature. The line for "Guild witnesses" is blank.
-        - {script: 'pfm_set(:ledger_read)'}
-        else: [The guild ledger. It's locked. It never used to be.]
+        - script: pfm_set(:ledger_read)
+        else:
+        - The guild ledger. It's locked. It never used to be.
     trigger: action
     move: fixed
-  at: [28, 6]
+  at:
+  - 28
+  - 6
 - type: event
   name: Tamsin (loft)
   pages:
@@ -1784,63 +2872,107 @@ events:
   - commands:
     - 'The loft: a ledger open on a table, a contract with a gold sunburst seal. Tamsin won''t sit.'
     - if: pfm?(:ledger_read)
-      then: ['\pf[TAMSIN,sad,,Tamsin (loft)]Tamsin: You''ve read it. Hett has too. I can tell by how gently she''s speaking to me.']
+      then:
+      - '\pf[TAMSIN,sad,,Tamsin (loft)]Tamsin: You''ve read it. Hett has too. I can tell by how gently she''s speaking to
+        me.'
     - '\pf[TAMSIN,sad,,Tamsin (loft)]Tamsin: That masked woman at the pylon. She was right. I signed it.'
-    - '\pf[TAMSIN,sad,,Tamsin (loft)]Tamsin: Briarwick''s bankrupt. It has been for three years. Gran hid it. I found the accounts the week I buried her.'
-    - '\pf[TAMSIN,sad,,Tamsin (loft)]Tamsin: Meridian offered four hundred thousand for "stewardship rights". One pylon. Free light. I signed it by myself, at night,
-      so nobody would have to know how bad it was.'
-    - '\pf[TAMSIN,crying,,Tamsin (loft)]Tamsin: And now the Glasswood''s walking up the survey line like it was invited. Fourteen moths this week. I count them. I
-      count them every morning.'
+    - '\pf[TAMSIN,sad,,Tamsin (loft)]Tamsin: Briarwick''s bankrupt. It has been for three years. Gran hid it. I found the
+      accounts the week I buried her.'
+    - '\pf[TAMSIN,sad,,Tamsin (loft)]Tamsin: Meridian offered four hundred thousand for "stewardship rights". One pylon. Free
+      light. I signed it by myself, at night, so nobody would have to know how bad it was.'
+    - '\pf[TAMSIN,crying,,Tamsin (loft)]Tamsin: And now the Glasswood''s walking up the survey line like it was invited. Fourteen
+      moths this week. I count them. I count them every morning.'
     - '\pf[TAMSIN,sad,,Tamsin (loft)]Tamsin: The guild meets tonight. Tell me what to do. Please. I''ve run out of thread.'
-    - choices: [Tell them the truth. I'll stand next to you., 'They deserve to know. If you won''t say it, I will.', It's your secret. I won't tell.]
+    - choices:
+      - Tell them the truth. I'll stand next to you.
+      - They deserve to know. If you won't say it, I will.
+      - It's your secret. I won't tell.
       branches:
-      - - {script: 'pf_choose(:ch2_tamsin, :help_confess)'}
+      - - script: pf_choose(:ch2_tamsin, :help_confess)
         - '\pf[TAMSIN,shocked,,Tamsin (loft)]Tamsin: Next to me. Not in front?'
-        - '\pf[TAMSIN,neutral,,Tamsin (loft)]Tamsin: ...A thread holds because it''s twisted with others. I''ve had that on the SIGN.'
-        - tone: [-255, -255, -255, 0, 20]
-        - {wait: 24}
+        - '\pf[TAMSIN,neutral,,Tamsin (loft)]Tamsin: ...A thread holds because it''s twisted with others. I''ve had that on
+          the SIGN.'
+        - tone:
+          - -255
+          - -255
+          - -255
+          - 0
+          - 20
+        - wait: 24
         - The guild meeting. Tamsin speaks. Her voice cracks twice.
         - 'Hett: Then we sign it WITH you, girl, and then we tear it up together.'
         - 'The contract is renegotiated: a smaller pylon, off the grove.'
-        - tone: [-8, 8, -18, 0, 20]
-        - {wait: 20}
-      - - {script: 'pf_choose(:ch2_tamsin, :expose)'}
+        - tone:
+          - -8
+          - 8
+          - -18
+          - 0
+          - 20
+        - wait: 20
+      - - script: pf_choose(:ch2_tamsin, :expose)
         - '\pf[TAMSIN,panic,,Tamsin (loft)]Tamsin: No— wait— not like—'
-        - tone: [-255, -255, -255, 0, 20]
-        - {wait: 24}
+        - tone:
+          - -255
+          - -255
+          - -255
+          - 0
+          - 20
+        - wait: 24
         - The guild meeting. You lay the contract on the table. Uproar. The looms stop.
         - Tamsin stands very still, then tears the contract in half herself, in front of them.
         - '\pf[TAMSIN,sad,,Tamsin (loft)]Tamsin: I''m sorry. I''m so sorry. That''s the last time I''ll say it tonight.'
-        - tone: [-8, 8, -18, 0, 20]
-        - {wait: 20}
-      - - {script: 'pf_choose(:ch2_tamsin, :keep_secret)'}
+        - tone:
+          - -8
+          - 8
+          - -18
+          - 0
+          - 20
+        - wait: 20
+      - - script: pf_choose(:ch2_tamsin, :keep_secret)
         - '\pf[TAMSIN,sad,,Tamsin (loft)]Tamsin: ...Thank you. I think. I''ll fix it quietly. I''ll find the money somewhere.'
       cancel: 0
-    - '\pf[TAMSIN,neutral,,Tamsin (loft)]Tamsin: Whatever''s making the wood ring, it''s in Cocoonfall Hollow, at the Glasswood''s heart. I can''t cross the Veil.
-      Nobody can.'
+    - '\pf[TAMSIN,neutral,,Tamsin (loft)]Tamsin: Whatever''s making the wood ring, it''s in Cocoonfall Hollow, at the Glasswood''s
+      heart. I can''t cross the Veil. Nobody can.'
     - move:
         who: Juno (loft)
         route:
-        - graphic: [JUNO, 0, 8, 0]
-        - {opacity: 255}
+        - graphic:
+          - JUNO
+          - 0
+          - 8
+          - 0
+        - opacity: 255
         wait: true
     - '\pf[JUNO,neutral,,Juno (loft)]Juno: ...They can.'
     - '\pf[TAMSIN,shocked,shock,Tamsin (loft)]Tamsin: What?'
-    - '\pf[TAMSIN,neutral,,Tamsin (loft)]Tamsin: Then take this. It was Gran''s shuttle. It''s only wood. But she never dropped a thread while she held it.'
-    - {script: 'pfm_item(:MOTHERLOOMSSHUTTLE, 1, "Mother Loom''s Shuttle")'}
+    - '\pf[TAMSIN,neutral,,Tamsin (loft)]Tamsin: Then take this. It was Gran''s shuttle. It''s only wood. But she never dropped
+      a thread while she held it.'
+    - script: pfm_item(:MOTHERLOOMSSHUTTLE, 1, "Mother Loom's Shuttle")
     - Worn smooth by fifty years of one hand.
-    - {script: 'pfm_quest(:ringing_wood, "The Ringing Wood", "Cut through the Deepwood to Cocoonfall Hollow.")'}
-    - selfswitch: [B, true]
+    - script: pfm_quest(:ringing_wood, "The Ringing Wood", "Cut through the Deepwood to Cocoonfall Hollow.")
+    - selfswitch:
+      - B
+      - true
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_LASS, dir: down}
-    cond: {self: A}
-  - commands: ['\pf[TAMSIN,neutral]Tamsin: Cocoonfall Hollow. Through the Deepwood. The Cutter will open the way. ...Come back, will you?']
+    graphic:
+      sprite: trainer_LASS
+      dir: down
+    cond:
+      self: A
+  - commands:
+    - '\pf[TAMSIN,neutral]Tamsin: Cocoonfall Hollow. Through the Deepwood. The Cutter will open the way. ...Come back, will
+      you?'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_LASS, dir: down}
-    cond: {self: B}
-  at: [30, 6]
+    graphic:
+      sprite: trainer_LASS
+      dir: down
+    cond:
+      self: B
+  at:
+  - 30
+  - 6
 - type: event
   name: Juno (loft)
   pages:
@@ -1848,98 +2980,154 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [26, 10]
+  at:
+  - 26
+  - 10
 - type: warp
   name: Loft stairs up
-  at: [16, 6]
-  to: {map: 123, x: 27, y: 9, dir: right}
+  at:
+  - 16
+  - 6
+  to:
+    map: 123
+    x: 27
+    y: 9
+    dir: right
   se: Door exit
 - type: warp
   name: Loft stairs down
-  at: [25, 9]
-  to: {map: 123, x: 15, y: 7, dir: down}
+  at:
+  - 25
+  - 9
+  to:
+    map: 123
+    x: 15
+    y: 7
+    dir: down
   se: Door exit
-
 ---
 id: 124
 name: Treetop House
 parent: 120
 bgm: Lerucean Town
 metadata:
-  MapPosition: [0, 12, 22]
-tone: [10, 6, -8, 0]
+  MapPosition:
+  - 0
+  - 12
+  - 22
+tone:
+- 10
+- 6
+- -8
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/124.npy
 events:
 - type: exit
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   link: BW_HOUSE1
 - type: exit
-  at: [29, 14]
+  at:
+  - 29
+  - 14
   link: BW_CHAPEL
 - type: event
   name: Retired Weaver
   pages:
-  - commands: ['Retired Weaver: I wove Old Mother Loom''s shroud. She''d picked the pattern at thirty. "Plan ahead," she said. Tamsin plans ahead too. She plans for
-        everything to go wrong.']
+  - commands:
+    - 'Retired Weaver: I wove Old Mother Loom''s shroud. She''d picked the pattern at thirty. "Plan ahead," she said. Tamsin
+      plans ahead too. She plans for everything to go wrong.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: down}
-  at: [8, 8]
+    graphic:
+      sprite: NPC 10
+      dir: down
+  at:
+  - 8
+  - 8
 - type: sign
   name: Bookshelf
   post: false
-  text: '"A Child''s Pageant of the Loyal Three." The last page, where the Ogre is driven out, has been torn away. Someone has drawn the Ogre a little house instead.'
-  at: [9, 5]
+  text: '"A Child''s Pageant of the Loyal Three." The last page, where the Ogre is driven out, has been torn away. Someone
+    has drawn the Ogre a little house instead.'
+  at:
+  - 9
+  - 5
 - type: sign
   name: Loom
   post: false
   text: A narrow tape loom, threaded with a shroud pattern half a century old. Nobody has woven on it since spring.
-  at: [3, 8]
+  at:
+  - 3
+  - 8
 - type: sign
   name: Chapel mural
   post: false
-  text: Eighteen colored stones falling from a white sky into green land. Above them, a silver crown with one clear stone. The stone is whole.
-  at: [29, 5]
+  text: Eighteen colored stones falling from a white sky into green land. Above them, a silver crown with one clear stone.
+    The stone is whole.
+  at:
+  - 29
+  - 5
 - type: event
   name: Child in pew
   pages:
-  - commands: ['Child: Mum says the Crown got hurt once. She says don''t ask the chaplain. So I''m asking you.']
+  - commands:
+    - Mum says the Crown got hurt once. She says don't ask the chaplain. So I'm asking you.
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 07, dir: up}
-  at: [28, 9]
+    graphic:
+      sprite: NPC 07
+      dir: up
+  at:
+  - 28
+  - 9
 - type: sign
   name: Chapel window
   post: false
   text: Eighteen panes of colored glass around one clear pane. The clear one has no lead around it, as if it were added first.
-  at: [33, 5]
-
+  at:
+  - 33
+  - 5
 ---
 id: 125
 name: Cutter's House
 parent: 120
 bgm: Lerucean Town
 metadata:
-  MapPosition: [0, 12, 22]
-tone: [6, 2, -10, 0]
+  MapPosition:
+  - 0
+  - 12
+  - 22
+tone:
+- 6
+- 2
+- -10
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/125.npy
 events:
 - type: exit
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   link: BW_HOUSE2
 - type: event
   name: Cutter
   pages:
   - commands:
     - 'Cutter: No.'
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_HIKER, dir: down}
+    graphic:
+      sprite: trainer_HIKER
+      dir: down
   - commands:
     - 'Cutter: ...What''s the tree?'
     - if: pfm_gym_won?(:LEADER_TAMSIN)
@@ -1947,62 +3135,93 @@ events:
       - if: '!pfm?(:hm_cut)'
         then:
         - 'Cutter: Right. Here. Cut the dead ones. If you cut a live one I''ll know. I won''t know how. I''ll just know.'
-        - {script: 'pfm_item(:HM01, 1)'}
-        - {script: 'pfm_set(:hm_cut)'}
-        else: ['Cutter: Dead ones only. I''ll know.']
-      else: ['Cutter: Come back with the Warden''s badge. I don''t hand Cut to people the wood hasn''t met.']
+        - script: pfm_item(:HM01, 1)
+        - script: pfm_set(:hm_cut)
+        else:
+        - 'Cutter: Dead ones only. I''ll know.'
+      else:
+      - 'Cutter: Come back with the Warden''s badge. I don''t hand Cut to people the wood hasn''t met.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_HIKER, dir: down}
-    cond: {self: A}
-  at: [8, 8]
+    graphic:
+      sprite: trainer_HIKER
+      dir: down
+    cond:
+      self: A
+  at:
+  - 8
+  - 8
 - type: sign
   name: Axe rack
   post: false
   text: Four axes, sharpened to different moods.
-  at: [6, 5]
-
+  at:
+  - 6
+  - 5
 ---
 id: 523
 name: Hale Farmhouse
 parent: 521
 bgm: Route 2
 metadata:
-  MapPosition: [0, 14, 23]
-tone: [12, 6, -10, 0]
+  MapPosition:
+  - 0
+  - 14
+  - 23
+tone:
+- 12
+- 6
+- -10
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/523.npy
 events:
 - type: exit
-  at: [10, 13]
+  at:
+  - 10
+  - 13
   link: R2_FARM
 - type: sign
-  at: [9, 6]
+  at:
+  - 9
+  - 6
   post: false
   name: Kitchen table
   text: Six chairs. One has "JUNO" carved in it. One newer carving beside it says "\PN". The knife is still on the table.
 - type: event
   name: Wenna
-  at: [7, 8]
+  at:
+  - 7
+  - 8
   pages:
-  - graphic: {sprite: NPC 16, dir: right}
-    commands: ['\pf[WENNA,happy]Wenna: I had Coll carve it. Don''t make it strange. Sit when you like.']
-  - cond: {switch: CH1_ORCHARD_DONE}
-    graphic: {sprite: NPC 16, dir: right}
+  - graphic:
+      sprite: NPC 16
+      dir: right
+    commands:
+    - '\pf[WENNA,happy]Wenna: I had Coll carve it. Don''t make it strange. Sit when you like.'
+  - cond:
+      switch: CH1_ORCHARD_DONE
+    graphic:
+      sprite: NPC 16
+      dir: right
     commands:
     - if: $game_self_switches[[523, 0, 'BISCUIT']]
       then:
       - if: $game_variables[102] < 2
-        then: ['\pf[WENNA,neutral]Wenna: Going up to the lighthouse? Give Hesper my love, and don''t let her give you any back. Bed''s yours whenever.']
-        else: ['\pf[WENNA,happy]Wenna: I had Coll carve it. Don''t make it strange. Sit when you like.']
+        then:
+        - '\pf[WENNA,neutral]Wenna: Going up to the lighthouse? Give Hesper my love, and don''t let her give you any back.
+          Bed''s yours whenever.'
+        else:
+        - '\pf[WENNA,happy]Wenna: I had Coll carve it. Don''t make it strange. Sit when you like.'
       else:
       - (Biscuit hops off your head and into Wenna's apron pocket. He rattles.)
       - '\pf[WENNA,happy]Wenna: Oh, you wretched animal. Thank you. Both of you. Here. And another tart, for the nerves. Mine.'
-      - {script: 'pbReceiveItem(:ORANBERRY, 3)'}
-      - {script: 'pfm_quest_done(:biscuit)'}
-      - {script: '$game_self_switches[[523, 0, ''BISCUIT'']] = true'}
-      - '\pf[WENNA,neutral]Wenna: Now. It''s getting dark, you''ve glass in your hair, and the inn''s full of people with nowhere to be.'
+      - script: pbReceiveItem(:ORANBERRY, 3)
+      - script: pfm_quest_done(:biscuit)
+      - script: $game_self_switches[[523, 0, 'BISCUIT']] = true
+      - '\pf[WENNA,neutral]Wenna: Now. It''s getting dark, you''ve glass in your hair, and the inn''s full of people with
+        nowhere to be.'
       - 'Wenna: You''re sleeping here tonight. That wasn''t a question. I don''t do questions after sundown.'
       - '\pf[JUNO,happy]Juno: You can have my bed! I''ll take the hayloft. I always take the hayloft when we have guests.'
       - 'Juno: We''ve never had guests. I''m very excited about the hayloft.'
@@ -2012,120 +3231,177 @@ events:
       - 'OBJECTIVE: Sleep at the Hale Farmhouse. (Nobody takes the Strand Road west after dark.)'
 - type: event
   name: Parsnip
-  at: [11, 12]
+  at:
+  - 11
+  - 12
   pages:
   - commands: []
   - cond:
-      var: [STORY_CHAPTER, 2]
-    graphic: {sprite: Followers/SKIDDO, dir: left}
+      var:
+      - STORY_CHAPTER
+      - 2
+    graphic:
+      sprite: Followers/SKIDDO
+      dir: left
     step_anime: true
     commands:
-    - {se: Cries/SKIDDO}
+    - se: Cries/SKIDDO
     - Parsnip chews your sleeve. Baa-aa!
   - cond:
-      var: [STORY_CHAPTER, 3]
+      var:
+      - STORY_CHAPTER
+      - 3
     commands: []
 - type: npc
   name: Farmer Hale
-  at: [13, 10]
+  at:
+  - 13
+  - 10
   sprite: NPC 25
   dir: left
   text: 'Farmer Hale: Juno''s dad. Coll''s out in the yard teaching headbutts again. Mind the apple trees, and mind Coll.'
 - type: sign
-  at: [13, 5]
+  at:
+  - 13
+  - 5
   post: false
   name: Bookshelf
   text: '"Berries of the South Coast", annotated in tiny handwriting: "WRONG." "ALSO WRONG." "Ask Uncle Rowan."'
 - type: sign
-  at: [11, 5]
+  at:
+  - 11
+  - 5
   post: false
   name: Juno's seed packets
   text: Seed packets pinned to the wall like butterflies. One is labeled "MYSTERY (do not eat) (I ate one) (do NOT eat)".
 - type: event
   name: Bed
-  at: [16, 7]
+  at:
+  - 16
+  - 7
   pages:
   - commands:
     - You could rest here.
-    - choices: [Rest, Not now]
+    - choices:
+      - Rest
+      - Not now
       cancel: 2
       branches:
-      - - tone: &id001 [-255, -255, -255, 0, 16]
-        - {wait: 20}
-        - {heal: true}
-        - tone: &id002 [0, 0, 0, 0, 16]
+      - - tone: &id001
+          - -255
+          - -255
+          - -255
+          - 0
+          - 16
+        - wait: 20
+        - heal: true
+        - tone: &id002
+          - 0
+          - 0
+          - 0
+          - 0
+          - 16
       - []
-  - cond: {switch: CH1_ORCHARD_DONE}
+  - cond:
+      switch: CH1_ORCHARD_DONE
     commands:
     - if: $game_variables[102] < 2
       then:
       - Juno's bed. The pillow smells of crushed mint and seed packets. Sleep here tonight?
-      - choices: [Sleep., Not yet.]
+      - choices:
+        - Sleep.
+        - Not yet.
         cancel: 2
         branches:
-        - - {script: pfm_juno_part}
-          - tone: [-255, -255, -255, 0, 20]
-          - {wait: 24}
+        - - script: pfm_juno_part
+          - tone:
+            - -255
+            - -255
+            - -255
+            - 0
+            - 20
+          - wait: 24
           - (Crickets. A Skiddo bleats, briefly.)
           - '\pf[JUNO,happy]Juno: \PN? You awake? You can see all eighteen from up here tonight.'
-          - '\pf[JUNO,neutral]Juno: Usually it''s only the near ones. Fourteen. Fifteen if Dad''s not snoring. They''re brighter every year. Nobody says why.'
+          - '\pf[JUNO,neutral]Juno: Usually it''s only the near ones. Fourteen. Fifteen if Dad''s not snoring. They''re brighter
+            every year. Nobody says why.'
           - '\pf[JUNO,happy]Juno: ...Night! Parsnip says night too. That was Parsnip.'
-          - {heal: true}
-          - tone: [-255, -255, -255, 0, 20]
-          - {wait: 24}
+          - heal: true
+          - tone:
+            - -255
+            - -255
+            - -255
+            - 0
+            - 20
+          - wait: 24
           - (Night. Tidewatch Station, one lamp. Larch alone at the bench with a cold cup and the notebook.)
-          - '"Subject reads NULL. Calms Bleed-struck fauna on approach. No tint after one day; I do not expect one after a hundred."'
+          - '"Subject reads NULL. Calms Bleed-struck fauna on approach. No tint after one day; I do not expect one after a
+            hundred."'
           - '"Second such reading in my life."'
           - '"The first was in Crownhaven, AF 290."'
           - '"God help us, Ines."'
-          - (She closes the notebook. Across the harbor the lighthouse lamp turns. In its beam, for one frame, a figure in a too-big coat stands on the gallery, looking
-            at the station.)
-          - var: [STORY_CHAPTER, 2]
-          - tone: [0, 0, 0, 0, 20]
+          - (She closes the notebook. Across the harbor the lighthouse lamp turns. In its beam, for one frame, a figure in
+            a too-big coat stands on the gallery, looking at the station.)
+          - var:
+            - STORY_CHAPTER
+            - 2
+          - tone:
+            - 0
+            - 0
+            - 0
+            - 0
+            - 20
           - if: '!pfm?(:ch2_sendoff)'
             then:
-            - (Morning. Bramble tea, too many tarts, and Parsnip the Skiddo in the doorway, chewing the doormat. Wenna is packing a basket that keeps getting bigger.
-              Coll is reading yesterday's Gale Post upside down. Juno has straw in her blossoms.)
+            - (Morning. Bramble tea, too many tarts, and Parsnip the Skiddo in the doorway, chewing the doormat. Wenna is
+              packing a basket that keeps getting bigger. Coll is reading yesterday's Gale Post upside down. Juno has straw
+              in her blossoms.)
             - '\pf[JUNO,happy]Juno: Morning! Parsnip and I have reached an understanding.'
             - '\pf[WENNA,neutral]Wenna: Eat. You''ve two days of cliff ahead of you, and Saltmere charges for air.'
-            - '\pf[WENNA,sad]Wenna: Rowan was off before the cock crowed. Didn''t even take a tart. Twenty years I''ve known that man and he''s never not taken a
-              tart.'
+            - '\pf[WENNA,sad]Wenna: Rowan was off before the cock crowed. Didn''t even take a tart. Twenty years I''ve known
+              that man and he''s never not taken a tart.'
             - '\pf[JUNO,neutral]Juno: Warden business. It''s always Warden business.'
             - '\pf[JUNO,happy]Juno: He''ll turn up in Saltmere, though. He never misses the Pageant.'
             - (The door opens. Larch, in yesterday's coat, holding yesterday's cup. She has not slept.)
             - '\pf[LARCH,deadpan]Larch: Don''t get up. Nobody ever does.'
             - '\pf[WENNA,happy]Wenna: Imelda! Tart?'
             - '\pf[LARCH,neutral]Larch: Two. ...Three. I''ve been up all night writing about your guest.'
-            - 'Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across it -- so you go round by the
-              coast.'
-            - 'Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling" and mean it about a third
-              of the time.'
-            - 'Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
+            - 'Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked
+              across it -- so you go round by the coast.'
+            - 'Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call
+              you "darling" and mean it about a third of the time.'
+            - 'Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two
+              by post.'
             - 'Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
             - '\pf[WENNA,deadpan]Wenna: Forty-one. One''s for the cart.'
-            - 'Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+            - 'Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use
+              REAL glitter.'
             - '\pf[LARCH,deadpan]Larch: They use salt.'
             - '\pf[JUNO,shocked]Juno: ...Why would you tell me that.'
-            - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-            - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
-            - '\pf[COLL,neutral]Coll: Bell''s on your way. At the fork. I tied the clapper the night they shut the strait. Nothing left to ring for.'
+            - script: pfm_item(:TOWNMAP, 1, "Town Map")
+            - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own
+              kettle.)
+            - '\pf[COLL,neutral]Coll: Bell''s on your way. At the fork. I tied the clapper the night they shut the strait.
+              Nothing left to ring for.'
             - 'Coll: You come back with all eighteen, I''ll untie it.'
             - '\pf[COLL,deadpan]Coll: Don''t make it strange.'
             - '\pf[WENNA,shocked]Wenna: That''s MY line.'
             - 'Coll: It''s a good line.'
-            - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
-            - {script: 'pfm_set(:ch2_sendoff)'}
-            - {script: 'pfm_juno_join(:saltmere)'}
+            - script: pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")
+            - script: pfm_set(:ch2_sendoff)
+            - script: pfm_juno_join(:saltmere)
             else: []
-        - [(The bed will keep.)]
+        - - (The bed will keep.)
       else:
       - You could rest here.
-      - choices: [Rest, Not now]
+      - choices:
+        - Rest
+        - Not now
         cancel: 2
         branches:
         - - tone: *id001
-          - {wait: 20}
-          - {heal: true}
+          - wait: 20
+          - heal: true
           - tone: *id002
         - []
 ---
@@ -2134,30 +3410,45 @@ name: Woodward's Hut
 parent: 524
 bgm: Route 3
 metadata:
-  MapPosition: [0, 13, 23]
-tone: [4, 2, -10, 0]
+  MapPosition:
+  - 0
+  - 13
+  - 23
+tone:
+- 4
+- 2
+- -10
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/526.npy
 events:
 - type: exit
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   link: WOOD_HUT
 - type: event
   name: Woodward
-  at: [8, 8]
+  at:
+  - 8
+  - 8
   pages:
-  - graphic: {sprite: trainer_HIKER, dir: down}
+  - graphic:
+      sprite: trainer_HIKER
+      dir: down
     commands:
     - 'Woodward: Past my hut it''s all glass. I''ve stopped chopping. You can''t burn it and it cuts the axe.'
     - if: $game_self_switches[[526, 0, 'POTIONS']]
       then: []
       else:
       - 'Woodward: Here. For whatever you think you''re doing.'
-      - {script: 'pbReceiveItem(:POTION, 3)'}
-      - {script: '$game_self_switches[[526, 0, ''POTIONS'']] = true'}
+      - script: pbReceiveItem(:POTION, 3)
+      - script: $game_self_switches[[526, 0, 'POTIONS']] = true
 - type: sign
-  at: [5, 5]
+  at:
+  - 5
+  - 5
   post: false
   name: Bookshelf
   text: '"Tally of the east trees. Midwinter: 0 glass. Thaw: 40. Spring: 300. I have stopped counting. - W."'
