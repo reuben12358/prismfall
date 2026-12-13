@@ -1,11 +1,10 @@
 #===============================================================================
 # Prismfall Core - headless test of the Cap Lock (042_CapLock.rb)
 #   PRISM_RUN_DIR=<private run copy> ruby tools/harness/run_cap_lock.rb
-# A fight you come back to keeps pace with your cap from Act II on: Bob of Lantern Isle (pinned to Lv 56) early, at
-# home and late, on every difficulty and after the Champion; an ordinary trainer first fought at one cap and fought
-# again at a higher one (default moves relearned, set IVs kept); the same trainer somewhere new; Act I left alone;
-# every first fight as built; the Festival's Lv 100 field; the note kept in the save; a levelled fight through the
-# real engine.
+# Optional fights keep pace with your cap from Act II on; mandatory ones never move. Bob of Lantern Isle early, at
+# home and late, on every difficulty and after the Champion; side-quest homes (chapter, unlock); a quest scene's
+# fights; an Act I quest left alone; cameo homes; default moves relearned; every fight outside an optional one as
+# built; a levelled Bob through the real engine.
 #===============================================================================
 load File.join(__dir__, "boot.rb")
 load File.join(HARNESS_DIR, "log_scene.rb")
@@ -29,29 +28,29 @@ def pbs_levels(type, name, version)
   return d ? d.pokemon.map { |p| p[:level].to_i } : nil
 end
 
-def fresh_save!
-  $prismfall = Prismfall::SaveState.new
-  Prismfall.set_difficulty(:STANDARD)
+def bob_now
+  return levels(Prismfall::CapLock.optional_quest(:SQ_BOB) { pbLoadTrainer(:SAILOR, "Bob", 0) })
 end
 
 Harness.new_game_state
-fresh_save!
+$prismfall = Prismfall::SaveState.new
+Prismfall.set_difficulty(:STANDARD)
 CL = Prismfall::CapLock
-check("Act II starts at Rook's cap, Lv 44", CL.act_two_cap == 44, CL.act_two_cap.inspect)
 
-# Bob: pinned to the cap he was built for
-CL.map_override = 658   # Lantern Isle
+check("chapter caps follow the walkthrough table (Ch4 40, Ch5 44, Ch6 44, Ch9 56, Ch16 83, Ch19 90, Ch20 95, Ch22 100)",
+      [4, 5, 6, 9, 16, 19, 20, 22].map { |c| CL.chapter_cap(c) } == [40, 44, 44, 56, 83, 90, 95, 100],
+      [4, 5, 6, 9, 16, 19, 20, 22].map { |c| CL.chapter_cap(c) }.inspect)
+
+# Bob
 bob = pbs_levels(:SAILOR, "Bob", 0)
-check("Bob is pinned to the Brann cap, Lv 56", CL.home_cap(:SAILOR, "Bob", 0) == 56)
+check("Bob's home is Chapter 9's cap, Lv 56", CL.quest_home(:SQ_BOB) == [56, 9], CL.quest_home(:SQ_BOB).inspect)
 badges!(6)
-check("at cap 52 (Lantern Isle opens) he's as built: #{bob.inspect}", levels(pbLoadTrainer(:SAILOR, "Bob", 0)) == bob)
+check("at cap 52 (Lantern Isle opens) he's as built: #{bob.inspect}", bob_now == bob)
 badges!(7)
-check("at cap 56 he's as built", levels(pbLoadTrainer(:SAILOR, "Bob", 0)) == bob)
-fresh_save!
+check("at cap 56 he's as built", bob_now == bob)
 badges!(11)
-tr = pbLoadTrainer(:SAILOR, "Bob", 0)
-check("walk past him and come back at cap 72: 16 levels up even on a first fight: #{levels(tr).inspect}",
-      levels(tr) == bob.map { |l| l + 16 })
+check("at cap 72, 16 levels up (first visit or a comeback alike): #{bob_now.inspect}", bob_now == bob.map { |l| l + 16 })
+tr = CL.optional_quest(:SQ_BOB) { pbLoadTrainer(:SAILOR, "Bob", 0) }
 check("  same crew, names, moves and items",
       tr.party.map { |p| [p.species, p.name, p.moves.map(&:id), p.item_id] } ==
         GameData::Trainer.get(:SAILOR, "Bob", 0).pokemon.map { |d| [d[:species], d[:real_name], d[:moves], d[:item]] })
@@ -61,92 +60,73 @@ check("  stats are the new level's, at full HP",
 check("  Jellyfish is still female", tr.party.find { |p| p.species == :JELLICENT }&.female?)
 Prismfall.set_difficulty(:HARD)
 hard = pbs_levels(:SAILOR, "Bob", 100)
-check("Hard: his Hard team, 16 up", levels(pbLoadTrainer(:SAILOR, "Bob", 0)) == hard.map { |l| l + 16 })
+check("Hard: his Hard team, 16 up", bob_now == hard.map { |l| l + 16 })
 Prismfall.set_difficulty(:CASUAL)
-casual = pbs_levels(:SAILOR, "Bob", 200)
-check("Casual: his Casual team, 16 up", levels(pbLoadTrainer(:SAILOR, "Bob", 0)) == casual.map { |l| l + 16 })
+check("Casual: his Casual team, 16 up", bob_now == pbs_levels(:SAILOR, "Bob", 200).map { |l| l + 16 })
 Prismfall.set_difficulty(:HARD)
 badges!(18)
 Prismfall::LevelCap.unlock_finale!
-check("after the Champion (cap 100) the Hard team tops out at Lv 100",
-      levels(pbLoadTrainer(:SAILOR, "Bob", 0)) == hard.map { |l| [l + 44, 100].min },
-      levels(pbLoadTrainer(:SAILOR, "Bob", 0)).inspect)
+check("after the Champion (cap 100) the Hard team tops out at Lv 100", bob_now == hard.map { |l| [l + 44, 100].min },
+      bob_now.inspect)
 Prismfall::LevelCap.lock_finale!
+Prismfall.set_difficulty(:STANDARD)
 
-# An ordinary trainer: lose at one cap, come back at a higher one
-fresh_save!
-CL.map_override = 602   # Candle Down
-aldous = GameData::Trainer.get(:GENTLEMAN, "Aldous", 0)
-built = aldous.pokemon.map { |p| p[:level] }
-badges!(5)
-check("Gentleman Aldous, first fight at cap 48: as built #{built.inspect}", levels(pbLoadTrainer(:GENTLEMAN, "Aldous", 0)) == built)
-badges!(9)
-t2 = pbLoadTrainer(:GENTLEMAN, "Aldous", 0)
-check("  back at cap 64: 16 levels up #{levels(t2).inspect}", levels(t2) == built.map { |l| l + 16 })
-i = aldous.pokemon.index { |p| !p[:moves] || p[:moves].empty? }
+# Mandatory fights never move
+badges!(11)
+check("Bob outside his optional fight (a plain load) is as built at cap 72", levels(pbLoadTrainer(:SAILOR, "Bob", 0)) == bob)
+badges!(17)
+moved = []
+GameData::Trainer.each do |t|
+  next if t.version >= 100 || t.pokemon.empty?
+  moved << "#{t.trainer_type} #{t.real_name} #{t.version}" if levels(pbLoadTrainer(t.trainer_type, t.real_name, t.version)) !=
+                                                               t.pokemon.map { |p| p[:level] }
+end
+check("every trainer fought outside an optional fight is as built at cap 90 (gyms, rivals, story, routes)",
+      moved.empty?, moved.first(5).join(", "))
+
+# Side quests
+check("Ashkaar Ashes (Chapter 8, badges >= 6): home 52", CL.quest_home(:AS_ASHES) == [52, 8], CL.quest_home(:AS_ASHES).inspect)
+check("Shiv (Chapter 18 = 88, but badges >= 17 = 90): home 90", CL.quest_home(:AN_SHIV) == [90, 18], CL.quest_home(:AN_SHIV).inspect)
+ser = pbs_levels(:MERIDIAN_DIRECTORATE, "Sergeant", 6)
+badges!(6)
+check("the Ashes Sergeant at cap 52: as built #{ser.inspect}",
+      levels(CL.optional_quest(:AS_ASHES) { pbLoadTrainer(:MERIDIAN_DIRECTORATE, "Sergeant", 6) }) == ser)
+badges!(10)
+t2 = CL.optional_quest(:AS_ASHES) { pbLoadTrainer(:MERIDIAN_DIRECTORATE, "Sergeant", 6) }
+check("  at cap 68: 16 levels up #{levels(t2).inspect}", levels(t2) == ser.map { |l| l + 16 })
+sd = GameData::Trainer.get(:MERIDIAN_DIRECTORATE, "Sergeant", 6)
+i = sd.pokemon.index { |p| !p[:moves] || p[:moves].empty? }
 if i
   ref = Pokemon.new(t2.party[i].species, t2.party[i].level)
   check("  #{t2.party[i].name} (no set moves) relearns its default moves at Lv #{t2.party[i].level}",
         t2.party[i].moves.map(&:id) == ref.moves.map(&:id))
 end
-j = aldous.pokemon.index { |p| p[:iv] }
-check("  set IVs stay as set", j.nil? || aldous.pokemon[j][:iv].all? { |k, v| t2.party[j].iv[k] == v })
-CL.map_override = 612
-check("  the same trainer somewhere new is a new fight, as built", levels(pbLoadTrainer(:GENTLEMAN, "Aldous", 0)) == built)
-CL.map_override = 602
-badges!(4)
-check("  never fewer than built (cap back at 44)", levels(pbLoadTrainer(:GENTLEMAN, "Aldous", 0)) == built)
-
-# Act I: left alone
-fresh_save!
-CL.map_override = 520
-dory = pbs_levels(:LASS, "Dory", 0)
-badges!(0)
-pbLoadTrainer(:LASS, "Dory", 0)
+cad = pbs_levels(:OCTAVE_SINGER, "Cadence", 50)
 badges!(17)
-check("an Act I fight (Lass Dory, first fought at cap 20) is as built at cap 90",
-      levels(pbLoadTrainer(:LASS, "Dory", 0)) == dory)
+check("an Act I side quest (Octave: Off Beat, Chapter 5) is as built at cap 90",
+      levels(CL.optional_quest(:ZE_OCTAVE_OFF_BEAT) { pbLoadTrainer(:OCTAVE_SINGER, "Cadence", 50) }) == cad)
 
-# Every first fight is as built (only pinned fights can open levelled)
-fresh_save!
-CL.map_override = 999
-badges!(17)
-moved = []
-GameData::Trainer.each do |t|
-  next if t.version >= 100 || t.pokemon.empty?
-  next if CL::PINNED.has_key?([t.trainer_type, t.real_name])
-  got = levels(pbLoadTrainer(t.trainer_type, t.real_name, t.version))
-  moved << "#{t.trainer_type} #{t.real_name} #{t.version}" if got != t.pokemon.map { |p| p[:level] }
-end
-check("every unpinned trainer's first fight is as built (cap 90)", moved.empty?, moved.first(5).join(", "))
+# A quest scene's fights run as optional ones
+seen = nil
+Prismfall::Trials.quest(:TEST_CAPLOCK, { :trial => :ELOWEN, :title => "test", :chapter => 12, :unlock => "badges >= 11",
+                                         :scenes => { :main => [{ :script => proc { |ctx| seen = CL.context } }] } })
+Prismfall::Trials::Script.run_scene(:TEST_CAPLOCK, :main)
+check("a side quest's scene runs under its home (Chapter 12 = 68, badges >= 11 = 72)", seen == [72, 12], seen.inspect)
+check("  and nothing is left running after it", CL.context.nil?)
 
-# The Festival's Lv 100 field
-fresh_save!
-CL.map_override = 499
-badges!(18)
-fest = []
-GameData::Trainer.each do |t|
-  next if t.version >= 100 || !t.trainer_type.to_s.start_with?("FESTIVAL_") || t.pokemon.empty?
-  fest << t if t.pokemon.map { |p| p[:level] }.min >= 100
-end
-fest.each { |t| pbLoadTrainer(t.trainer_type, t.real_name, t.version) }
-Prismfall::LevelCap.unlock_finale!
-stay = fest.all? { |t| levels(pbLoadTrainer(t.trainer_type, t.real_name, t.version)).all? { |l| l == 100 } }
-check("the Festival's #{fest.size} Lv 100 teams stay Lv 100 after the Champion", !fest.empty? && stay)
-Prismfall::LevelCap.lock_finale!
-
-# The note is part of the save
-fresh_save!
-CL.map_override = 602
-badges!(5)
-pbLoadTrainer(:GENTLEMAN, "Aldous", 0)
-back = Marshal.load(Marshal.dump(Prismfall.state))
-check("the first-fight note survives a save and load",
-      back.custom[:cap_lock][[:GENTLEMAN, "Aldous", 0, 602]] == 48, back.custom[:cap_lock].inspect)
+# Cameo fights
+check("Garret's cameo takes his side quest's home (Chapter 9, Lv 56)", CL.cameo_home(:FESTIVAL_GARRET, "Garret", 1) == [56, 9],
+      CL.cameo_home(:FESTIVAL_GARRET, "Garret", 1).inspect)
+check("Nova's cameo (no quest) goes by her top level: Lv 90", CL.cameo_home(:FESTIVAL_NOVA, "Nova", 1) == [90, nil],
+      CL.cameo_home(:FESTIVAL_NOVA, "Nova", 1).inspect)
+garret = pbs_levels(:FESTIVAL_GARRET, "Garret", 1)
+badges!(12)
+check("Garret at cap 76: 20 levels up", levels(CL.optional_cameo(:FESTIVAL_GARRET, "Garret", 1) {
+  pbLoadTrainer(:FESTIVAL_GARRET, "Garret", 1) }) == garret.map { |l| l + 20 })
+inner = CL.optional_quest(:AS_ASHES) { CL.optional_cameo(:FESTIVAL_NOVA, "Nova", 1) { CL.context } }
+check("a cameo fought inside a quest scene keeps the quest's home", inner == [52, 8], inner.inspect)
 
 # Through the real engine: Bob at cap 72 on the Underwater field
-fresh_save!
-CL.map_override = 658
 badges!(11)
 me = Pokemon.new(:MEWTWO, 100)
 me.moves = [:PSYSTRIKE, :THUNDERBOLT].map { |m| Pokemon::Move.new(m) }
@@ -173,13 +153,12 @@ won = nil
 log = Harness.run_battle("CapLock Bob", :seed => 7, :setup => setup) do
   setBattleRule("field", :UNDERWATER)
   setBattleRule("canLose")
-  won = TrainerBattle.start(:SAILOR, "Bob")
+  won = CL.optional_quest(:SQ_BOB) { TrainerBattle.start(:SAILOR, "Bob") }
 end
 check("in battle his Pokemon are the levelled ones: #{seen.map { |s| "#{s[0]} #{s[1]}" }.join(', ')}",
       !seen.empty? && seen.all? { |s| s[1] >= 69 }, seen.inspect)
 check("the fight runs to the end with no engine error", log.errors.empty? && won == true,
       (log.errors.map { |e| e[:message] } + [won.inspect]).join("; "))
-CL.map_override = nil
 
 fails = RESULTS.count { |x| !x[1] }
 puts "", "#{RESULTS.size - fails}/#{RESULTS.size} checks passed"

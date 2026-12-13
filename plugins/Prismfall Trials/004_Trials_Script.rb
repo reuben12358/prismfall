@@ -123,8 +123,10 @@ module Prismfall
         list = (q[:scenes] || {})[scene]
         raise ArgumentError, "Quest #{quest_id} has no scene #{scene.inspect}" if !list
         ctx = { :quest => quest_id, :scene => scene, :result => nil, :depth => 0 }
+        # Side quests are optional fights: their trainers keep pace with your cap (Prismfall Core 042_CapLock.rb).
+        lock = defined?(Prismfall::CapLock) ? Prismfall::CapLock : nil
         begin
-          exec(list, ctx)
+          (lock) ? lock.optional_quest(quest_id) { exec(list, ctx) } : exec(list, ctx)
         rescue Halt
         end
         Prismfall::Trials.refresh_map

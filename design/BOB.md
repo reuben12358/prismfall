@@ -35,9 +35,9 @@ crew for an hour; Reuben swapped him for Jellyfish.)
 Rock (Poliwhirl, Slowpoke), Water Stone, and the two old water fossils, Helix (Omanyte) and Dome (Kabuto), which
 Sahar's Dig Lab in Duneholt revives. Standard prices.
 
-**No coming back stronger:** his fight is pinned to Cap 56 (the Cap Lock, `plugins/Prismfall Core/042_CapLock.rb`).
-Take him on with a higher cap and his crew has gained the difference: at Cap 72 they're Lv 69-71. Below 56 they're
-as built.
+**No coming back stronger:** he's an optional fight, so the Cap Lock keeps his crew level with you
+(`plugins/Prismfall Core/042_CapLock.rb`). His home is SQ_BOB's Chapter 9 cap, 56: take him on with a higher cap
+and his crew has gained the difference (at Cap 72 they're Lv 69-71). At 56 or below they're as built.
 
 - Code: `plugins/Prismfall Trials/019_Trials_Bob.rb`; map: `mapgen/layouts/story_bob.py` (658 rebuilt);
   test: `tools/harness/run_bob.rb` (14 checks, in run_checks); the pin: `tools/harness/run_cap_lock.rb`.

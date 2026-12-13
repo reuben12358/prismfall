@@ -26,7 +26,8 @@ module Prismfall
     set_field_rule(field) if field
     foes = [[trainer_type, trainer_name, version, lose_text]]
     foes << [second[0], second[1], second[2] || 0, second[3]] if second
-    won = TrainerBattle.start(*foes) ? true : false
+    # Cameo fights are optional: they keep pace with your cap (042_CapLock.rb).
+    won = Prismfall::CapLock.optional_cameo(trainer_type, trainer_name, version) { TrainerBattle.start(*foes) } ? true : false
     if won
       foes.each do |f|
         first = Ledger.record_cameo(f[0])
