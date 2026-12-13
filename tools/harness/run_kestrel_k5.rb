@@ -166,9 +166,8 @@ assert_eq("Zero phantom Juno dialogue in 117_Boss_KestrelK5Memory.rb",
           !k5_src.include?("\\pf[JUNO"), true)
 assert_eq("Phase 3 custom Eclipse Sovereign sprite hook wired",
           k5_src.include?("PF_AEGISLASH_ECLIPSE_SHIELD") && k5_src.include?("PF_AEGISLASH_ECLIPSE_BLADE"), true)
-assert_eq("All 3 original v9 themes wired (Echoes, Last Stand, Dawn)",
-          k5_src.include?("Battle - Kestrel Echoes") &&
-          k5_src.include?("Battle - Kestrel Last Stand") &&
+assert_eq("Unified beat-droppy v10 Kestrel theme + Dawn post-battle theme wired",
+          k5_src.include?("Battle - Kestrel Unbound") &&
           k5_src.include?("Mood - Kestrel Dawn"), true)
 
 bp_src = File.read(File.join(ROOT, "plugins/Prismfall EBDX Bridge/012_Bridge_BattlePresentation.rb"), encoding: "UTF-8")
@@ -176,19 +175,25 @@ assert_eq("Ally back-sprite scaling bumped (+20% fuller foreground)",
           bp_src.include?(":back_single  => 0.67") && bp_src.include?(":back_double  => 0.58"), true)
 
 cg_src = File.read(File.join(ROOT, "plugins/Prismfall Cutscenes/022_RebootAnimations_And_StoryCG.rb"), encoding: "UTF-8")
-assert_eq("Dual Sakuga Adv Anims (ZERO odd zoomed chibi!) + Seamless Aegislash Return + Closing Victory Anim defined",
+sak_src = File.read(File.join(ROOT, "plugins/Prismfall Cutscenes/025_SakugaCombatEngine.rb"), encoding: "UTF-8")
+assert_eq("Live-Map In-Engine Kestrel Overdrive Anims + Sakuga Engine + Nyx NPC Fight wired",
           cg_src.include?("def self.kestrel_overdrive_anim_1") &&
           cg_src.include?("def self.kestrel_overdrive_anim_2") &&
-          cg_src.include?("pf_kestrel_anim1_overload") &&
-          cg_src.include?("pf_kestrel_anim2_unbound") &&
-          !cg_src.include?("act_ch19_kestrel_shield") &&
+          cg_src.include?("play_k5_overdrive_anim_1") &&
+          cg_src.include?("play_k5_overdrive_anim_2") &&
+          sak_src.include?("def play_ch17_nyx_vs_meridian_sakuga") &&
+          sak_src.include?("def impact_frame!") &&
           cg_src.include?("def self.kestrel_aegislash_return_anim") &&
-          !cg_src.include?("Minute & Hour hands whipping") &&
           cg_src.include?("def self.kestrel_final_victory_anim"), true)
 
-assert_eq("All 5 Kestrel Adv Anim & Shatter sakuga CG plates exist on disk",
-          %w[pf_kestrel_anim1_overload pf_kestrel_anim1_sixorbs pf_kestrel_gauntlet_shatter
-             pf_kestrel_anim2_shatter pf_kestrel_anim2_unbound].all? { |p| pbResolveBitmap("Graphics/Pictures/#{p}") }, true)
+assert_eq("Kestrel Unbound acting sheet + Sakuga VFX sheets + Shatter CG exist on disk",
+          pbResolveBitmap("Graphics/Characters/act_k5_kestrel_unbound") &&
+          pbResolveBitmap("Graphics/Animations/pf_vfx_k5_orbs") &&
+          pbResolveBitmap("Graphics/Animations/pf_vfx_sakuga_speedlines") &&
+          pbResolveBitmap("Graphics/Animations/pf_vfx_sakuga_slash") &&
+          pbResolveBitmap("Graphics/Animations/pf_vfx_sakuga_crater") &&
+          pbResolveBitmap("Graphics/Animations/pf_vfx_sakuga_aura") &&
+          pbResolveBitmap("Graphics/Pictures/pf_kestrel_gauntlet_shatter"), true)
 assert_eq("Eclipse Finalis battleback SD + HD exist on disk",
           pbResolveBitmap("Graphics/EBDX/Battlebacks/battlebg/field_eclipse_finalis") &&
           pbResolveBitmap("Graphics/EBDX/Battlebacks/battlebg/field_eclipse_finalis_hd"), true)
@@ -201,9 +206,11 @@ assert_eq("Custom Eclipse Sovereign Aegislash Shield/Blade sprites exist (static
           pbResolveBitmap("Graphics/EBDX/Battlers/Front/PF_AEGISLASH_ECLIPSE_SHIELD") &&
           pbResolveBitmap("Graphics/EBDX/Battlers/Front/PF_AEGISLASH_ECLIPSE_BLADE"), true)
 man_src = File.read(File.join(ROOT, "audio/manifest.tsv"), encoding: "UTF-8")
-assert_eq("All 3 original Kestrel v9 themes exist on disk & in audio/manifest.tsv",
-          ["Battle - Kestrel Echoes", "Battle - Kestrel Last Stand", "Mood - Kestrel Dawn"].all? { |t|
+assert_eq("v10 Kestrel Unbound + Dawn themes & Iconic Anime SFX exist on disk & in audio/manifest.tsv",
+          ["Battle - Kestrel Unbound", "Mood - Kestrel Dawn"].all? { |t|
             File.exist?(File.join(ROOT, "audio/gemini_cc0/BGM/#{t}.ogg")) && man_src.include?(t)
+          } && ["PF_SFX_FireForce_Boom", "PF_SFX_TimeStop", "PF_SFX_BlackFlash", "PF_SFX_FlashStep_Sonido", "PF_SFX_InstantTransmission"].all? { |s|
+            File.exist?(File.join(ROOT, "audio/gemini_cc0/SE/#{s}.ogg")) && man_src.include?(s)
           }, true)
 map485_src = File.read(File.join(ROOT, "mapgen/specs/485_basilica_crypts.yaml"), encoding: "UTF-8")
 assert_eq("Map 485 overhauled with Sunken Reflection Vault Kestrel event at [18, 42]",
@@ -213,8 +220,8 @@ tt_src = File.read(File.join(ROOT, "pbs/trainer_types.txt"), encoding: "UTF-8")
 tt_young = tt_src[/\[RIVAL_KESTREL_YOUNG\][\s\S]*?(?=\n\[|\z)/]
 tt_over  = tt_src[/\[RIVAL_KESTREL_OVERDRIVE\][\s\S]*?(?=\n\[|\z)/]
 assert_eq("RIVAL_KESTREL_YOUNG Name is Past", tt_young && tt_young.include?("Name = Past"), true)
-assert_eq("RIVAL_KESTREL_OVERDRIVE Name is Unbound Blade + Custom BGM",
-          tt_over && tt_over.include?("Name = Unbound Blade") && tt_over.include?("Battle - Kestrel Last Stand"), true)
+assert_eq("RIVAL_KESTREL_OVERDRIVE Name is Unbound Blade + Unified v10 BGM",
+          tt_over && tt_over.include?("Name = Unbound Blade") && tt_over.include?("Battle - Kestrel Unbound"), true)
 
 vs_src = File.read(File.join(ROOT, "plugins/Prismfall EBDX Bridge/010_Bridge_VersusIntro.rb"), encoding: "UTF-8")
 assert_eq("PrismfallVS maps :RIVAL_KESTREL_OVERDRIVE -> KESTREL_OVERDRIVE (:red)",

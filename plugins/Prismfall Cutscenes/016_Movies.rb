@@ -180,7 +180,10 @@ module Prismfall
       :RUIN_CH20_KESTREL_STAND => { :play => :play_ruin_ch20_kestrel_stand, :staged => [482], :canon => [482],
                                     :aliases => [:RUIN_KESTREL_GATES] },
       :RUIN_CH21_ZERO_LIGHT    => { :play => :play_ruin_ch21_zero_light,    :staged => [491], :canon => [491],
-                                    :aliases => [:RUIN_FINAL_CROWN] }
+                                    :aliases => [:RUIN_FINAL_CROWN] },
+      # Sakuga NPC Fight #1 (025_SakugaCombatEngine.rb): Nyx vs Meridian Breacher on canon Map 433
+      :CH17_NYX_SAKUGA         => { :play => :play_ch17_nyx_vs_meridian_sakuga, :staged => [433], :canon => [433],
+                                    :aliases => [:NYX_SAKUGA, :UNDERVEIL_INTERCEPT] }
     }
 
     # Ch5: story/24_SCRIPT_CH5.md keeps the glass Lowlight for map 608 after the boss (SH-1 beat 4: "no streets

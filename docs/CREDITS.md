@@ -275,5 +275,7 @@ replaced or cleared with their authors before any release.
 
 ---
 
-## Original CC0 Sound Effects & Voice Blips (`audio/gemini_cc0/`)
+## Original CC0 Sound Effects, OST & Voice Blips (`audio/gemini_cc0/`)
+- **Prismfall Original OST (CC0 1.0):** `Battle - Kestrel Unbound.ogg` (v10 beat-droppy synth / Karplus-Strong guitar / Red Zeppelin 4 drum kit / orchestral climax; `LOOPSTART=470400`, `LOOPLENGTH=4233600`) and `Mood - Kestrel Dawn.ogg`.
 - **Prismfall Synthesized CC0 SFX & Jingles** (Public Domain / CC0 1.0): `PF_Badge_Chord_18`, `PF_Foundry_Bell`, `PF_K5_Memory_Fracture`, `Festival highlight start/hit/result`, 8 Character Voice Blips, and 3 re-looped BGS ambiences (`audio/manifest.tsv`).
+- **Curated Iconic Anime Sound Design Pack (`PF_SFX_*`, 24 SEs):** Fangame tribute sound-effect library curated from MyInstants community SFX buttons (Fire Force / JoJo / Fate / JJK / Bleach / DBZ / One Piece / AoT / Naruto / Katana Zero style pure-SFX hits, silence-trimmed & mastered to `44.1 kHz Stereo Ogg q6`, `-1.5 dBTP`; non-commercial Pokémon fangame use, all original anime sound design credit to Yasumasa Koyama, Sound Garden, David Production, ufotable, MAPPA, Studio Pierrot, Toei Animation, and respective studios).

@@ -764,5 +764,5 @@ Name = Unbound Blade
 Gender = Male
 BaseMoney = 100
 SkillLevel = 100
-BattleBGM = Battle - Kestrel Last Stand
+BattleBGM = Battle - Kestrel Unbound
 VictoryBGM = Battle victory leader

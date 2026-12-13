@@ -2029,6 +2029,7 @@ module Prismfall
 
           # THE SHATTER!! (ZERO geometric shockwave circle — pure ballistic crystal shards + lightning!)
           eng.play_se("Anim/Explosion7", volume: 100)
+          eng.play_se("PF_SFX_FireForce_Boom", volume: 96)
           eng.play_se("Anim/Ice8", volume: 96)
           eng.play_se("Anim/HealBell", volume: 88, pitch: 72)
           eng.impact_beat(hitstop_sec: 0.14)
@@ -2881,6 +2882,8 @@ module Prismfall
           eng.spawn_vfx(nil, sheet: "pf_vfx_ingrain_roots_breach", tx: ix, ty: iy,
                         grid: [4, 2], frames: [7], hold: 0.24, blend: :add, scale: 1.05, z_layer: :above)
           eng.play_se("Cut", volume: 100, pitch: 78)
+          eng.play_se("PF_SFX_SwordParry", volume: 96)
+          eng.play_se("PF_SFX_SpaceScrape", volume: 86)
           eng.play_se("Anim/Ice8", volume: 96, pitch: 118)
           eng.impact_beat(hitstop_sec: 0.25)
           eng.flash(color: [255, 242, 248], power: 235, duration: 0.22)
@@ -3506,6 +3509,8 @@ module Prismfall
           eng.set_tone(-44, -22, 18, 20, duration: 0.0)
           eng.pan_camera_to(18.0, 14.5, duration: 0.0)
           eng.play_se("Anim/Explosion7", volume: 92)
+          eng.play_se("PF_SFX_FireForce_Shockwave", volume: 94)
+          eng.play_se("PF_SFX_WillpowerWave", volume: 88)
           eng.play_se("Anim/Water3", volume: 96)
           eng.impact_beat(hitstop_sec: 0.14)
           eng.shake(power: 6, duration: 0.55, decay: true)
@@ -5152,6 +5157,8 @@ module Prismfall
           # Aurelius raises ONE single gilded Poke Ball atop the 5x5 sunburst as the hall inverts royal gold!
           eng.actor(:aurelius).set_pose("act_ruin_aurelius_pose", 3)
           eng.play_se("Anim/Saint7", volume: 94, pitch: 108)
+          eng.play_se("PF_SFX_WillpowerWave", volume: 90, pitch: 92)
+          eng.play_se("PF_SFX_AuraBurst", volume: 86)
           eng.flash(color: [255, 224, 120], power: 185, duration: 0.38)
           eng.shake(power: 4, duration: 0.34)
           eng.set_tone(-22, -34, -58, 22, duration: 0.65)

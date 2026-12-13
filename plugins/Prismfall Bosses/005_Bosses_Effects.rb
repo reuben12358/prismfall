@@ -54,8 +54,10 @@ module Prismfall
       if defined?(pbSEPlay)
         se1 = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Boss Shield Break")) ? "Boss Shield Break" : "Battle damage super"
         se2 = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Glass Shatter Burst")) ? "Glass Shatter Burst" : nil
+        se3 = (theme == :overdrive && FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/PF_SFX_BlackFlash")) ? "PF_SFX_BlackFlash" : nil
         pbSEPlay(se1, 100, (theme == :overdrive ? 92 : 104)) rescue nil
         pbSEPlay(se2, 90, (theme == :overdrive ? 88 : 110)) rescue nil if se2
+        pbSEPlay(se3, 88, 100) rescue nil if se3
       end
       return if !defined?(Viewport) || !defined?(Sprite) || !defined?(Bitmap) || !defined?(Graphics)
       scene = battle.respond_to?(:scene) ? battle.scene : nil

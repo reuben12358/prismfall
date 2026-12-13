@@ -191,6 +191,9 @@ module PrismfallCutscenes
   #   Handoff: Rising warm-gold flash straight into pf_kestrel_gauntlet_shatter CG!
   #-----------------------------------------------------------------------------
   def self.kestrel_overdrive_anim_1(route: :normal, from_snap: nil)
+    if defined?(Prismfall::AdvancedAnimations) && Prismfall::AdvancedAnimations.respond_to?(:play_k5_overdrive_anim_1)
+      return Prismfall::AdvancedAnimations.play_k5_overdrive_anim_1(route: route, from_snap: from_snap)
+    end
     return if !defined?(Viewport) || !defined?(Sprite) || !defined?(Bitmap)
     w = Graphics.width
     h = Graphics.height
@@ -661,6 +664,9 @@ module PrismfallCutscenes
   #            "UNBOUND BLADE") slashes STRAIGHT across it!
   #-----------------------------------------------------------------------------
   def self.kestrel_overdrive_anim_2(route: :normal)
+    if defined?(Prismfall::AdvancedAnimations) && Prismfall::AdvancedAnimations.respond_to?(:play_k5_overdrive_anim_2)
+      return Prismfall::AdvancedAnimations.play_k5_overdrive_anim_2(route: route)
+    end
     return if !defined?(Viewport) || !defined?(Sprite) || !defined?(Bitmap)
     w = Graphics.width
     h = Graphics.height

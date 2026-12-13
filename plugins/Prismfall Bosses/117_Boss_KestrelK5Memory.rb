@@ -389,16 +389,16 @@ module Prismfall
 
     def self.first_fight_bgm
       if defined?(FileTest) && FileTest.respond_to?(:audio_exist?) &&
-         FileTest.audio_exist?("Audio/BGM/Battle - Kestrel Echoes")
-        return "Battle - Kestrel Echoes"
+         FileTest.audio_exist?("Audio/BGM/Battle - Kestrel Unbound")
+        return "Battle - Kestrel Unbound"
       end
       return "Battle - Kestrel"
     end
 
     def self.last_stand_bgm
       if defined?(FileTest) && FileTest.respond_to?(:audio_exist?) &&
-         FileTest.audio_exist?("Audio/BGM/Battle - Kestrel Last Stand")
-        return "Battle - Kestrel Last Stand"
+         FileTest.audio_exist?("Audio/BGM/Battle - Kestrel Unbound")
+        return "Battle - Kestrel Unbound"
       end
       return "Battle - Boss Final Bar"
     end
@@ -573,6 +573,9 @@ module Prismfall
         cy = centers.map(&:last).sum / [centers.length, 1].max
 
         pbSEPlay("Boss Shield Break", 85, 118) rescue (pbSEPlay("Battle recall", 85, 118) rescue nil)
+        if FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/PF_SFX_AuraBurst")
+          pbSEPlay("PF_SFX_AuraBurst", 84, 106) rescue nil
+        end
         begin
           24.times do |f|
             vfx.bitmap.clear
@@ -758,6 +761,10 @@ module Prismfall
                (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Field Shatter")) ? "Field Shatter" : "Battle damage super"
              end
         pbSEPlay(se, 100, to_past ? 96 : 110) rescue nil
+        ase = to_past ? "PF_SFX_TimeSkip" : "PF_SFX_TimeResume"
+        if FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/#{ase}")
+          pbSEPlay(ase, 88, 100) rescue nil
+        end
       end
       return if !defined?(Viewport) || !defined?(Sprite) || !defined?(Bitmap) || !defined?(Graphics)
 
