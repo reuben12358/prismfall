@@ -37,7 +37,8 @@ PACK = [
     ("naruto_sharingan",      "PF_SFX_EyeLockFlash",          1.9, 0.0,  "Eye",       "Naruto — Sharingan Eye-Lock Zing"),
     ("katana_parry",          "PF_SFX_SwordParry",            1.0, 0.0,  "Blade",     "Anime / Katana — Razor Steel Parry"),
     ("katana_schwing",        "PF_SFX_SwordUnsheathe",        1.6, 0.0,  "Blade",     "Anime — Blade Unsheathe Ring"),
-    ("fate_enuma_elish",      "PF_SFX_SpatialTear",           2.3, 0.0,  "Spatial",   "Fate — Enuma Elish Spatial Wind-Tear"),
+    ("jojo_muda",             "PF_SFX_MudaMuda",              3.0, 0.0,  "Flurry",    "JoJo — Muda Muda Rapid Punch Flurry (Approved Comedy Exception)"),
+    ("jojo_ora",              "PF_SFX_OraOra",                3.0, 0.0,  "Flurry",    "JoJo — Ora Ora Rapid Punch Flurry (Approved Comedy Exception)"),
 ]
 
 

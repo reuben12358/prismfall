@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Generate crisp exact2x hard-alpha pixel art for:
-1) Sakuga Combat VFX (speedlines, razor slashes, ground crater, aura flame pillar)
-2) Kestrel Act 5 Overdrive VFX (6 glowing Poké Ball orbs)
-3) Kestrel Unbound 8-frame acting sheet (act_k5_kestrel_unbound.png) derived pixel-exact from KESTREL.png
+"""Generate crisp exact2x hard-alpha Gen-5 B2W2 / Rejuvenation V14 pixel art for:
+1) pf_vfx_sakuga_speedlines.png  (1024x768 = 2x2 of 512x384, thin outer-border-only anime speedlines)
+2) pf_vfx_sakuga_slash.png       (512x256 = 4x2 of 128x128, full-cell cel-shaded sweeping crescents + X-star)
+3) pf_vfx_sakuga_crater.png      (256x128 = 2x1 of 128x128, top-lit RPG Maker stone impact craters + rubble)
+4) pf_vfx_sakuga_aura.png        (512x256 = 4x2 of 128x128, hollow-core layered rising energy wisps + ground ring)
+5) pf_vfx_k5_orbs.png            (256x64  = 4x1 of 64x64, crisp Mega-Resonance Poke Ball energy orbs)
+6) act_k5_kestrel_unbound.png    (256x128 = 4x2 of 64x64, pixel-matched from KESTREL.png & pose_KESTREL.png)
 
-Triple-syncs every output (independent copies, nlink==1, identical SHA-256) to:
+Triple-syncs every output (independent copies, nlink==1, identical SHA-256, semi==0) to:
   - /home/antigravity/pf_wt/graphics/<subpath>
   - /home/antigravity/pf_wt/art/out/Graphics/<subpath>
   - /home/antigravity/pf_engine_run/game/Graphics/<subpath>
@@ -20,7 +23,7 @@ from PIL import Image, ImageDraw
 REPO_GFX = "/home/antigravity/pf_wt/graphics"
 ARTOUT_GFX = "/home/antigravity/pf_wt/art/out/Graphics"
 ENGINE_GFX = "/home/antigravity/pf_engine_run/game/Graphics"
-QA_DIR = "/tmp/sakuga_art_qa"
+QA_DIR = "/tmp/sakuga_v2_qa"
 os.makedirs(QA_DIR, exist_ok=True)
 
 
@@ -34,6 +37,11 @@ def verify_and_triple_sync(img: Image.Image, subpath: str):
     alpha = arr[..., 3]
     semi = int(np.sum((alpha > 0) & (alpha < 255)))
     assert semi == 0, f"{subpath} has {semi} semi-transparent pixels!"
+    # Verify exact2x pixel-doubling integrity
+    dx = int(np.sum(arr[:, 0::2] != arr[:, 1::2]))
+    dy = int(np.sum(arr[0::2, :] != arr[1::2, :]))
+    assert dx == 0 and dy == 0, f"{subpath} failed exact2x check (dx={dx}, dy={dy})!"
+
     out_paths = [
         os.path.join(REPO_GFX, subpath),
         os.path.join(ARTOUT_GFX, subpath),
@@ -50,38 +58,49 @@ def verify_and_triple_sync(img: Image.Image, subpath: str):
     assert len(set(shas)) == 1, f"SHA mismatch on {subpath}"
     for p in out_paths:
         assert os.stat(p).st_nlink == 1, f"Hardlink detected on {p}"
-    print(f"SYNCED {subpath:46s} {img.size} semi=0 sha={shas[0][:10]}")
+    print(f"SYNCED {subpath:46s} {img.size} exact2x=OK semi=0 sha={shas[0][:10]}")
 
 
 def build_speedlines():
-    """2x2 grid of 512x384 (native 256x192) crisp pixel anime radial speedlines."""
+    """2x2 grid of 512x384 (native 256x192): sleek thin 1px anime speedlines strictly around outer ~24% border!"""
     nw, nh = 256, 192
     sheet = Image.new("RGBA", (nw * 2, nh * 2), (0, 0, 0, 0))
-    rng = random.Random(20261212)
+    rng = random.Random(20261213)
+    cx, cy = nw / 2.0, nh / 2.0
+
     for fi in range(4):
         cell = Image.new("RGBA", (nw, nh), (0, 0, 0, 0))
         px = cell.load()
-        cx, cy = nw / 2.0, nh / 2.0
-        # 58 sharp radial wedge streaks pointing inward from screen edges
-        n_rays = 58
+        # 76 razor-thin radial needles framing ONLY the outer perimeter (center 74% stays crystal clear!)
+        n_rays = 76
         for i in range(n_rays):
-            ang = (2.0 * math.pi * i / n_rays) + fi * 0.042 + rng.uniform(-0.018, 0.018)
-            r_in = rng.uniform(54.0, 92.0)
-            r_out = 175.0
-            thick = rng.choice([1, 1, 2])
-            col = (245, 250, 255, 255) if (i + fi) % 3 != 0 else (180, 215, 255, 255)
+            ang = (2.0 * math.pi * i / n_rays) + fi * 0.028 + rng.uniform(-0.012, 0.012)
             ca, sa = math.cos(ang), math.sin(ang)
-            pa, pb = -sa, ca
-            steps = int(r_out - r_in)
+            # Elliptical clear zone matching 4:3 screen aspect so top/bottom & left/right borders feel balanced
+            # Radius to screen border along this angle:
+            r_edge_x = (nw * 0.52) / max(abs(ca), 1e-4)
+            r_edge_y = (nh * 0.52) / max(abs(sa), 1e-4)
+            r_edge = min(r_edge_x, r_edge_y) + 6.0
+            # Inner start strictly in outer 18%..30% ring
+            frac_in = rng.uniform(0.70, 0.85)
+            r_in = r_edge * frac_in
+            is_accent = ((i + fi) % 4 == 0)
+            col_tip = (195, 225, 255, 255) if not is_accent else (150, 175, 240, 255)
+            col_core = (242, 248, 255, 255) if not is_accent else (210, 228, 255, 255)
+            steps = max(4, int((r_edge - r_in) * 1.4))
             for s in range(steps):
-                r = r_in + s
-                # Taper width smoothly from 1px at tip to thick+1 at edge
-                w_rad = 0 if s < 14 else (1 if s < 42 else thick)
-                for off in range(-w_rad, w_rad + 1):
-                    x = int(round(cx + ca * r + pa * off))
-                    y = int(round(cy + sa * r + pb * off))
-                    if 0 <= x < nw and 0 <= y < nh:
-                        px[x, y] = col
+                u = s / float(max(steps - 1, 1))
+                r = r_in + (r_edge - r_in) * u
+                x = int(round(cx + ca * r))
+                y = int(round(cy + sa * r))
+                if 0 <= x < nw and 0 <= y < nh:
+                    px[x, y] = col_tip if u < 0.35 else col_core
+                    # Only widen to 2px at the very outermost 20% of the screen edge for sleek taper
+                    if u > 0.78 and (i % 2 == 0):
+                        nx = int(round(cx + ca * r - sa))
+                        ny = int(round(cy + sa * r + ca))
+                        if 0 <= nx < nw and 0 <= ny < nh:
+                            px[nx, ny] = col_tip
         gx, gy = (fi % 2) * nw, (fi // 2) * nh
         sheet.paste(cell, (gx, gy))
     full = exact2x(sheet)
@@ -90,198 +109,334 @@ def build_speedlines():
 
 
 def build_slashes():
-    """4x2 grid of 128x128 (native 64x64) razor anime crescent slashes + X-impact flash."""
+    """4x2 grid of 128x128 (native 64x64): crisp cel-shaded sweeping anime crescent slashes + X-impact burst."""
     cw, ch = 64, 64
     sheet = Image.new("RGBA", (cw * 4, ch * 2), (0, 0, 0, 0))
-    pal_ice = [(255, 255, 255, 255), (170, 240, 255, 255), (75, 165, 255, 255), (28, 52, 130, 255)]
-    pal_red = [(255, 255, 245, 255), (255, 155, 120, 255), (225, 42, 68, 255), (90, 12, 32, 255)]
+    # Row 0: Ice-Cyan / Shadow-Violet (Weavile)
+    pal_ice = [
+        (255, 255, 255, 255),  # white-hot core
+        (168, 244, 255, 255),  # electric ice cyan
+        (82, 148, 255, 255),   # vivid azure-violet
+        (36, 38, 118, 255),    # crisp dark ink edge
+    ]
+    # Row 1: Crimson / Gold-Rose (Zoroark / Overclock / Kestrel)
+    pal_red = [
+        (255, 252, 236, 255),  # white-gold core
+        (255, 168, 120, 255),  # bright ember-rose
+        (232, 46, 86, 255),    # deep crimson-magenta
+        (84, 14, 42, 255),     # crisp dark ink edge
+    ]
 
     for row, pal in enumerate([pal_ice, pal_red]):
         for col_idx in range(4):
             cell = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
             px = cell.load()
-            cx, cy = 32.0, 32.0
             if col_idx < 3:
-                # Sweeping diagonal crescent arc expanding across frames 0..2
-                start_a = -2.35 + col_idx * 0.45
-                end_a = start_a + (1.65 - col_idx * 0.25)
-                rad = 18.0 + col_idx * 4.5
+                # Offset arc center so the sweeping crescent slashes BOLDLY across the center of the 64x64 cell!
+                # Sweeps diagonally from top-left to bottom-right
+                cx_a = 18.0 + col_idx * 2.0
+                cy_a = 46.0 - col_idx * 2.0
+                rad = 26.0 + col_idx * 3.5
+                ang_start = -1.65 + col_idx * 0.25
+                ang_end = 0.22 + col_idx * 0.12
+                peak_w = [5.2, 7.2, 4.0][col_idx]
+
                 for y in range(ch):
                     for x in range(cw):
-                        dx, dy = x - cx, y - cy
+                        dx, dy = x - cx_a, y - cy_a
                         r = math.hypot(dx, dy)
                         a = math.atan2(dy, dx)
-                        if start_a <= a <= end_a:
-                            u = (a - start_a) / max(0.001, (end_a - start_a))
-                            # Crescent thickness peaks in middle, tapers sharp at ends
-                            thick = math.sin(u * math.pi) * (7.5 - col_idx * 1.4)
-                            d = abs(r - rad)
-                            if d <= thick:
-                                if d <= thick * 0.32:
+                        if ang_start <= a <= ang_end:
+                            u = (a - ang_start) / max(0.001, (ang_end - ang_start))
+                            # Asymmetric blade profile: sharper leading tip, sleek tapered tail
+                            blade_t = (math.sin(u * math.pi) ** 0.75) * peak_w
+                            # Inner crescent curve shifted slightly for authentic katana smear
+                            d = r - rad
+                            if -blade_t * 0.85 <= d <= blade_t * 0.55:
+                                # Distance from bright leading edge (d ~ +0.18 * blade_t)
+                                core_d = abs(d - blade_t * 0.15)
+                                if core_d <= blade_t * 0.22:
                                     px[x, y] = pal[0]
-                                elif d <= thick * 0.65:
+                                elif core_d <= blade_t * 0.48:
                                     px[x, y] = pal[1]
-                                elif d <= thick * 0.88:
+                                elif -blade_t * 0.72 <= d <= blade_t * 0.46:
                                     px[x, y] = pal[2]
                                 else:
                                     px[x, y] = pal[3]
+
+                # Add a sleek parallel secondary claw-echo streak on frames 1 & 2
+                if col_idx in (1, 2):
+                    rad2 = rad - 7.5
+                    for y in range(ch):
+                        for x in range(cw):
+                            if px[x, y][3] > 0:
+                                continue
+                            dx, dy = x - cx_a, y - cy_a
+                            r = math.hypot(dx, dy)
+                            a = math.atan2(dy, dx)
+                            if (ang_start + 0.18) <= a <= (ang_end - 0.12):
+                                u = (a - (ang_start + 0.18)) / max(0.001, (ang_end - ang_start - 0.30))
+                                w2 = math.sin(u * math.pi) * (2.4 if col_idx == 1 else 1.6)
+                                if abs(r - rad2) <= w2:
+                                    px[x, y] = pal[0] if abs(r - rad2) <= w2 * 0.4 else pal[1]
+
+                # Add crisp 4-pixel diamond sparks trailing off frame 2
+                if col_idx == 2:
+                    for sx, sy, sc in [(14, 16, pal[0]), (48, 42, pal[0]), (38, 18, pal[1]), (24, 28, pal[1]), (52, 28, pal[0])]:
+                        px[sx, sy] = sc
+                        for ox, oy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                            if 0 <= sx + ox < cw and 0 <= sy + oy < ch and px[sx + ox, sy + oy][3] == 0:
+                                px[sx + ox, sy + oy] = pal[2]
             else:
-                # Frame 3: Crisp 4-point anime X-slash parry spark burst
+                # Frame 3: Crisp anime X-cross slash star with sleek razor needles
+                cx, cy = 31.5, 31.5
                 for y in range(ch):
                     for x in range(cw):
                         dx, dy = x - cx, y - cy
                         r = math.hypot(dx, dy)
-                        # Two sharp diagonal blades + inner diamond
-                        d1 = abs(dx - dy) * 0.707
-                        d2 = abs(dx + dy) * 0.707
-                        m = min(d1, d2)
-                        t = max(0.0, 4.5 - r * 0.14)
-                        if (m <= t and r <= 29) or r <= 6.5:
-                            if r <= 4.0 or m <= t * 0.35:
+                        # Diagonal X needles
+                        d1 = abs(dx - dy) * 0.7071
+                        d2 = abs(dx + dy) * 0.7071
+                        # Subtle horizontal glint needle
+                        d3 = abs(dy)
+                        t_diag = max(0.0, 3.8 * (1.0 - r / 30.0))
+                        t_horz = max(0.0, 2.0 * (1.0 - r / 26.0))
+                        in_d = min(d1, d2) <= t_diag and r <= 30.0
+                        in_h = d3 <= t_horz and r <= 24.0
+                        in_c = r <= 5.5
+                        if in_d or in_h or in_c:
+                            m = min(d1, d2)
+                            if r <= 3.5 or (in_d and m <= t_diag * 0.35) or (in_h and d3 <= 0.7):
                                 px[x, y] = pal[0]
-                            elif m <= t * 0.7 or r <= 6.5:
+                            elif r <= 5.0 or (in_d and m <= t_diag * 0.68):
                                 px[x, y] = pal[1]
-                            else:
+                            elif (in_d and m <= t_diag * 0.88) or in_h:
                                 px[x, y] = pal[2]
+                            else:
+                                px[x, y] = pal[3]
             sheet.paste(cell, (col_idx * cw, row * ch))
+
     full = exact2x(sheet)
     verify_and_triple_sync(full, "Animations/pf_vfx_sakuga_slash.png")
     return full
 
 
 def build_crater():
-    """2x1 grid of 128x128 (native 64x64) cracked-stone impact craters stamped on floor."""
+    """2x1 grid of 128x128 (native 64x64): sculpted RPG Maker top-down stone floor impact craters + rubble."""
     cw, ch = 64, 64
     sheet = Image.new("RGBA", (cw * 2, ch), (0, 0, 0, 0))
-    c_void = (14, 12, 22, 255)
-    c_dark = (34, 30, 48, 255)
-    c_mid  = (62, 58, 82, 255)
-    c_hi   = (106, 102, 132, 255)
-    c_glow = (230, 72, 92, 255)
+    # Sculpted stone shading matching Underveil / Reflection Vault dark-slate masonry
+    c_ink  = (14, 14, 24, 255)
+    c_pit  = (24, 24, 38, 255)
+    c_shd  = (42, 42, 62, 255)
+    c_mid  = (68, 70, 96, 255)
+    c_hi   = (114, 118, 150, 255)
+    c_rim  = (156, 160, 192, 255)
+    c_glow = (242, 118, 78, 255)
+    c_hot  = (255, 220, 148, 255)
 
     for variant in range(2):
         cell = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
         px = cell.load()
         cx, cy = 32.0, 34.0
-        rng = random.Random(900 + variant * 17)
-        # Elliptical smashed pit (isometric top-down squash 1.0 x 0.62)
+        rng = random.Random(2026 + variant * 31)
+        # Subtle isometric impact bowl (top-down RPG lighting: north inner wall dark, south inner bevel lit!)
+        pit_r = 12.5 if variant == 0 else 15.0
         for y in range(ch):
             for x in range(cw):
-                dx = (x - cx)
-                dy = (y - cy) / 0.62
+                dx = x - cx
+                dy = (y - cy) / 0.56
                 r = math.hypot(dx, dy)
                 ang = math.atan2(dy, dx)
-                jag = 2.4 * math.sin(ang * 7 + variant) + 1.5 * math.cos(ang * 13)
+                jag = 1.6 * math.sin(ang * 5 + variant * 1.2) + 1.1 * math.cos(ang * 9 - variant)
                 rr = r + jag
-                if rr < 11.5:
-                    px[x, y] = c_void if (variant == 0 or rr < 7.0) else c_glow
-                elif rr < 16.5:
-                    px[x, y] = c_dark
-                elif rr < 19.2:
-                    px[x, y] = c_hi if dy > 0 else c_mid
-        # 10 jagged radial fracture lines
-        for i in range(10):
-            ang = (2 * math.pi * i / 10.0) + rng.uniform(-0.18, 0.18)
-            length = rng.uniform(21.0, 29.0)
-            x, y = cx + math.cos(ang) * 14.0, cy + math.sin(ang) * 9.0
-            for step in range(int(length - 14)):
-                x += math.cos(ang) + rng.uniform(-0.35, 0.35)
-                y += math.sin(ang) * 0.62 + rng.uniform(-0.25, 0.25)
+                if rr < pit_r * 0.58:
+                    px[x, y] = c_ink
+                elif rr < pit_r * 0.85:
+                    # Inner bowl shading: north side deeper shadow, south side catches top light
+                    px[x, y] = c_pit if dy < 1.5 else c_shd
+                elif rr < pit_r:
+                    # Broken rim bevel: south lip bright highlight, north lip mid-dark
+                    px[x, y] = c_hi if dy > 2.5 else (c_shd if dy < -2.0 else c_mid)
+                elif rr < pit_r + 1.6:
+                    px[x, y] = c_ink if dy < 0 else c_rim
+
+        # 11 clean hairline fracture cracks radiating across the stone floor (1px ink + 1px highlight)
+        n_cracks = 9 if variant == 0 else 12
+        for i in range(n_cracks):
+            ang = (2.0 * math.pi * i / n_cracks) + rng.uniform(-0.16, 0.16)
+            length = rng.uniform(19.0, 27.5 if variant == 1 else 24.5)
+            x = cx + math.cos(ang) * (pit_r * 0.72)
+            y = cy + math.sin(ang) * (pit_r * 0.72 * 0.56)
+            steps = int(length - pit_r * 0.65)
+            for st in range(steps):
+                x += math.cos(ang) + rng.uniform(-0.28, 0.28)
+                y += math.sin(ang) * 0.56 + rng.uniform(-0.18, 0.18)
                 ix, iy = int(round(x)), int(round(y))
-                if 1 <= ix < cw - 1 and 1 <= iy < ch - 1:
-                    px[ix, iy] = c_void
-                    if step < 7:
-                        px[ix, iy + 1] = c_hi
-                    elif variant == 1 and step < 4:
-                        px[ix, iy] = c_glow
+                if 2 <= ix < cw - 2 and 2 <= iy < ch - 2:
+                    if variant == 1 and st < 5 and (i % 2 == 0):
+                        px[ix, iy] = c_hot if st < 2 else c_glow
+                    else:
+                        px[ix, iy] = c_ink
+                    if st < steps - 3 and px[ix, iy + 1][3] == 0:
+                        px[ix, iy + 1] = c_hi if st < 6 else c_mid
+
+        # Small crisp dislodged stone rubble chips around the rim
+        rubble_pts = [
+            (cx - 17, cy + 5), (cx + 18, cy + 3), (cx - 12, cy - 10),
+            (cx + 13, cy - 9), (cx - 4, cy + 12), (cx + 9, cy + 11),
+        ]
+        if variant == 1:
+            rubble_pts += [(cx - 21, cy - 2), (cx + 22, cy - 4)]
+        for rx, ry in rubble_pts:
+            ix, iy = int(round(rx)), int(round(ry))
+            if 2 <= ix < cw - 3 and 2 <= iy < ch - 3:
+                px[ix, iy] = c_hi
+                px[ix + 1, iy] = c_mid
+                px[ix, iy + 1] = c_shd
+                px[ix + 1, iy + 1] = c_ink
+
         sheet.paste(cell, (variant * cw, 0))
+
     full = exact2x(sheet)
     verify_and_triple_sync(full, "Animations/pf_vfx_sakuga_crater.png")
     return full
 
 
 def build_aura():
-    """4x2 grid of 128x128 (native 64x64) surging pixel anime aura pillars (row0 cyan/violet, row1 crimson/gold)."""
+    """4x2 grid of 128x128 (native 64x64): sleek hollow-core rising energy wisps & ground pressure ring!
+    NEVER obscures the actor in the center with a solid triangular blob!"""
     cw, ch = 64, 64
     sheet = Image.new("RGBA", (cw * 4, ch * 2), (0, 0, 0, 0))
     pals = [
-        [(245, 252, 255, 255), (140, 220, 255, 255), (96, 82, 235, 255), (42, 24, 110, 255)],
-        [(255, 250, 225, 255), (255, 195, 78, 255), (235, 52, 76, 255), (110, 14, 34, 255)],
+        # Row 0: Cool Ice-Cyan / Shadow-Violet (Weavile / Nyx / Kestrel charge)
+        [(245, 252, 255, 255), (146, 224, 255, 255), (118, 92, 245, 255), (48, 28, 128, 255)],
+        # Row 1: Blazing Sovereign Gold / Crimson (Golurk Overclock / Kestrel Unbound)
+        [(255, 252, 228, 255), (255, 204, 92, 255), (232, 62, 86, 255), (110, 20, 44, 255)],
     ]
+
     for r_idx, pal in enumerate(pals):
         for f_idx in range(4):
             cell = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
             px = cell.load()
-            phase = f_idx * (math.pi / 2.0)
-            for y in range(6, ch - 4):
-                ny = (ch - 4 - y) / float(ch - 10)  # 0 at base, 1 at tip
-                base_w = (1.0 - ny * 0.72) * 19.0
-                for x in range(8, cw - 8):
-                    dx = x - 32.0
-                    # Rising flickering tongue distortion
-                    wobble = (
-                        3.4 * math.sin(ny * 8.5 - phase + dx * 0.16)
-                        + 2.2 * math.cos(ny * 14.0 - phase * 2.0 - dx * 0.24)
-                    )
-                    # Hollow-core ring at bottom + rising spires
-                    dist = abs(dx) - wobble * 0.45
-                    if dist < base_w:
-                        # Cut some sharp vertical flame notches at top
-                        tip_cut = ny + 0.14 * math.sin(dx * 0.55 + phase)
-                        if tip_cut < 0.96:
-                            u = dist / max(1.0, base_w)
-                            if u < 0.30 and ny < 0.55:
-                                px[x, y] = pal[0]
-                            elif u < 0.62:
-                                px[x, y] = pal[1]
-                            elif u < 0.86:
-                                px[x, y] = pal[2]
-                            else:
-                                px[x, y] = pal[3]
+            phase = f_idx * (math.pi * 0.5)
+
+            # 1) Ground elliptical pressure ring around the actor's feet (y ~ 53)
+            cx, gy = 31.5, 53.5
+            rx = 18.0 + 1.5 * math.sin(phase)
+            ry = 6.2 + 0.5 * math.sin(phase)
+            for y in range(44, 63):
+                for x in range(8, 56):
+                    nx = (x - cx) / rx
+                    ny = (y - gy) / ry
+                    rr = math.hypot(nx, ny)
+                    # Crisp 1.5px thin elliptical energy ring
+                    if 0.84 <= rr <= 1.06:
+                        if 0.92 <= rr <= 0.99:
+                            px[x, y] = pal[0]
+                        elif 0.88 <= rr <= 1.03:
+                            px[x, y] = pal[1]
+                        else:
+                            px[x, y] = pal[2]
+
+            # 2) Slender curling energy wisps rising strictly along the LEFT and RIGHT flanks (hollow center!)
+            wisp_specs = [
+                (-14.5, 52.0, 34.0, 0.0, 1.0),
+                ( 14.5, 52.0, 34.0, 1.6, -1.0),
+                (-19.5, 50.0, 24.0, 2.8, 1.0),
+                ( 19.5, 50.0, 24.0, 4.2, -1.0),
+                (-10.0, 48.0, 28.0, 3.6, 1.0),
+                ( 10.0, 48.0, 28.0, 5.1, -1.0),
+            ]
+            for bx, by, h_wisp, ph_off, side in wisp_specs:
+                # Cycle each wisp vertically across frames
+                t_shift = ((f_idx * 0.25 + ph_off / (2 * math.pi)) % 1.0)
+                steps = int(h_wisp * 1.4)
+                for s in range(steps):
+                    u = s / float(max(steps - 1, 1))
+                    # Wisp fades/tapers at bottom and top
+                    y = by - u * h_wisp - t_shift * 5.0
+                    # Gentle inward-then-outward S-curve around actor silhouette
+                    sway = math.sin(u * 4.8 - phase + ph_off) * 2.4 + side * (u * 2.5)
+                    x = 31.5 + bx + sway
+                    thick = math.sin(u * math.pi) * 2.1
+                    if thick < 0.35:
+                        continue
+                    ix, iy = int(round(x)), int(round(y))
+                    r_int = int(math.ceil(thick))
+                    for ox in range(-r_int, r_int + 1):
+                        if abs(ox) <= thick:
+                            xx, yy = ix + ox, iy
+                            if 2 <= xx < cw - 2 and 4 <= yy < ch - 2:
+                                if abs(ox) <= thick * 0.35 and u < 0.72:
+                                    px[xx, yy] = pal[0]
+                                elif abs(ox) <= thick * 0.72:
+                                    px[xx, yy] = pal[1]
+                                else:
+                                    px[xx, yy] = pal[2]
+
+            # 3) Floating crisp rising energy motes (1-2px pixels)
+            motes = [
+                (14, 16, 0), (49, 20, 1), (11, 30, 2), (52, 34, 3),
+                (18, 10, 2), (45, 13, 0), (22, 22, 3), (42, 24, 1),
+            ]
+            for mx, my, mp in motes:
+                yy = my - ((f_idx + mp) % 4) * 3
+                if 3 <= yy < ch - 6:
+                    px[mx, yy] = pal[0]
+                    if yy + 1 < ch - 4:
+                        px[mx, yy + 1] = pal[1]
+
             sheet.paste(cell, (f_idx * cw, r_idx * ch))
+
     full = exact2x(sheet)
     verify_and_triple_sync(full, "Animations/pf_vfx_sakuga_aura.png")
     return full
 
 
 def build_k5_orbs():
-    """4x1 grid of 64x64 (native 32x32) crisp pixel Poké Ball energy orbs (violet->gold pulse)."""
+    """4x1 grid of 64x64 (native 32x32): crisp pixel Mega-Resonance Poke Ball energy orbs."""
     cw, ch = 32, 32
     sheet = Image.new("RGBA", (cw * 4, ch), (0, 0, 0, 0))
     palettes = [
-        ((255, 255, 255, 255), (210, 175, 255, 255), (145, 78, 240, 255), (56, 22, 118, 255)),
-        ((255, 255, 245, 255), (255, 224, 150, 255), (230, 145, 58, 255), (112, 46, 20, 255)),
-        ((255, 255, 255, 255), (255, 244, 188, 255), (255, 196, 72, 255), (145, 72, 24, 255)),
-        ((255, 255, 255, 255), (232, 196, 255, 255), (195, 108, 255, 255), (84, 30, 148, 255)),
+        # (core white, upper shell hi, upper shell mid, outline/band)
+        ((255, 255, 255, 255), (218, 186, 255, 255), (146, 78, 244, 255), (42, 18, 92, 255)),
+        ((255, 255, 248, 255), (255, 226, 152, 255), (236, 146, 56, 255), (88, 34, 16, 255)),
+        ((255, 255, 255, 255), (255, 246, 194, 255), (255, 198, 72, 255), (108, 48, 18, 255)),
+        ((255, 255, 255, 255), (192, 232, 255, 255), (120, 140, 255, 255), (36, 26, 102, 255)),
     ]
     for fi, (c0, c1, c2, c3) in enumerate(palettes):
         cell = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
         px = cell.load()
         cx, cy = 15.5, 15.5
-        rad = 6.2 + (0.8 if fi in (1, 2) else 0.0)
-        # Pixel Poké Ball core + crisp 4-point star glint
+        rad = 5.6 + (0.4 if fi in (1, 2) else 0.0)
         for y in range(ch):
             for x in range(cw):
                 dx, dy = x - cx, y - cy
                 r = math.hypot(dx, dy)
                 if r <= rad:
-                    if abs(dy) < 0.9 and r > 2.2:
-                        px[x, y] = c3  # equatorial Poké Ball band
-                    elif r <= 1.9:
-                        px[x, y] = c0  # center button
-                    elif r <= 2.9:
+                    if abs(dy) < 0.85 and r > 2.0:
+                        px[x, y] = c3
+                    elif r <= 1.65:
+                        px[x, y] = c0
+                    elif r <= 2.55:
                         px[x, y] = c3
                     elif dy < 0:
-                        px[x, y] = c1 if r < rad - 1.2 else c2
+                        # Top shell with crisp specular glint upper-left
+                        if math.hypot(dx + 1.8, dy + 2.2) <= 1.5:
+                            px[x, y] = c0
+                        else:
+                            px[x, y] = c1 if r < rad - 1.2 else c2
                     else:
-                        px[x, y] = c0 if r < rad - 1.8 else c1
-                elif r <= rad + 1.1:
+                        px[x, y] = c0 if r < rad - 1.5 else c1
+                elif r <= rad + 1.0:
                     px[x, y] = c3
-        # Crisp cardinal pixel sparkle rays
-        ray_len = 3 if fi % 2 == 0 else 5
-        for k in range(1, ray_len + 1):
-            col = c0 if k <= 2 else c1
-            for rx, ry in [(15 + int(rad) + k, 15), (15 - int(rad) - k, 15), (15, 15 + int(rad) + k), (15, 15 - int(rad) - k)]:
+        # Sleek 1px diamond star twinkle on cardinal tips
+        tip_len = 3 if fi % 2 == 0 else 4
+        for k in range(1, tip_len + 1):
+            col = c0 if k <= 1 else c1
+            d_off = int(rad + 1) + k
+            for rx, ry in [(15 + d_off, 15), (15 - d_off, 15), (15, 15 + d_off), (15, 15 - d_off)]:
                 if 0 <= rx < cw and 0 <= ry < ch:
                     px[rx, ry] = col
         sheet.paste(cell, (fi * cw, 0))
@@ -291,158 +446,124 @@ def build_k5_orbs():
 
 
 def build_kestrel_unbound_sheet():
-    """4x2 grid of 64x64 (native 32x32) Kestrel Unbound acting sheet built strictly from KESTREL.png native pixels."""
+    """4x2 grid of 64x64 (native 32x32) built 100% from authentic Gen-5 B2W2 KESTREL.png & pose_KESTREL.png!
+    ZERO crude stick-arms — every frame preserves exact Gen-5 B2W2 head, hair, coat & body silhouette."""
     k_img = Image.open(os.path.join(ENGINE_GFX, "Characters/KESTREL.png")).convert("RGBA")
-    # Down-idle frame is top-left 32x48 -> downsample 2x nearest to native 16x24
-    idle_2x = k_img.crop((0, 0, 32, 48))
-    idle_nat = idle_2x.resize((16, 24), Image.NEAREST)
-    # Also grab pointing frame from pose_KESTREL.png (cell 1 of 4: x=32..64, y=0..48)
-    pose_img = Image.open(os.path.join(ENGINE_GFX, "Characters/pose_KESTREL.png")).convert("RGBA")
-    point_nat = pose_img.crop((32, 0, 64, 48)).resize((16, 24), Image.NEAREST)
+    p_img = Image.open(os.path.join(ENGINE_GFX, "Characters/pose_KESTREL.png")).convert("RGBA")
 
-    # Exact Kestrel native palette
+    # Both KESTREL.png and pose_KESTREL.png are exact2x (16x24 native doubled to 32x48)
+    idle_nat = k_img.crop((0, 0, 32, 48)).resize((16, 24), Image.NEAREST)
+    pose0_nat = p_img.crop((0, 0, 32, 48)).resize((16, 24), Image.NEAREST)    # Arms crossed stoic
+    pose1_nat = p_img.crop((32, 0, 64, 48)).resize((16, 24), Image.NEAREST)   # Right arm raised gesturing!
+    pose2_nat = p_img.crop((64, 0, 96, 48)).resize((16, 24), Image.NEAREST)   # Head bowed, hair shadowing eyes, arms braced wide!
+    pose3_nat = p_img.crop((96, 0, 128, 48)).resize((16, 24), Image.NEAREST)  # Right hand raised near brow/chest!
+
     OUT1 = (1, 1, 9, 255)
-    OUT2 = (7, 8, 22, 255)
-    HAIR_M = (53, 64, 105, 255)
-    HAIR_D = (23, 35, 66, 255)
-    HAIR_H = (101, 132, 185, 255)
-    COAT_M = (51, 49, 68, 255)
-    COAT_D = (30, 28, 48, 255)
-    COAT_H = (79, 82, 113, 255)
-    SKIN = (219, 175, 149, 255)
-    SKIN_D = (209, 138, 105, 255)
     SCARF_M = (209, 54, 68, 255)
     SCARF_D = (150, 26, 43, 255)
-    # Gauntlet iron + overload violet + unbound gold
-    IRON_D = (68, 72, 86, 255)
-    IRON_L = (138, 146, 168, 255)
-    VIO_M  = (178, 92, 255, 255)
-    VIO_H  = (242, 218, 255, 255)
+    IRON_D = (74, 78, 96, 255)
+    IRON_L = (146, 154, 178, 255)
+    VIO_M  = (176, 92, 255, 255)
+    VIO_H  = (244, 222, 255, 255)
     GOLD_M = (255, 198, 76, 255)
-    GOLD_H = (255, 248, 212, 255)
+    GOLD_H = (255, 248, 214, 255)
+    SKIN   = (219, 175, 149, 255)
 
     cw, ch = 32, 32
     sheet = Image.new("RGBA", (cw * 4, ch * 2), (0, 0, 0, 0))
 
     def place_base(src_16x24, dy=0):
         c = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-        # Center 16px inside 32px -> x=8..24; feet at native row 30 (matching idle row 22 + 8 -> 30)
         c.paste(src_16x24, (8, 7 + dy))
         return c
 
-    # Frame 0: Exact idle front
+    def add_scarf_flutter(img, strength=1):
+        px = img.load()
+        if strength == 1:
+            pts = [
+                (22, 17, SCARF_M), (23, 17, SCARF_M), (24, 16, SCARF_D),
+                (22, 18, SCARF_D), (23, 18, SCARF_D),
+                (23, 16, OUT1), (25, 16, OUT1), (24, 17, OUT1),
+            ]
+        else:
+            pts = [
+                (22, 17, SCARF_M), (23, 17, SCARF_M), (24, 16, SCARF_M), (25, 16, SCARF_D), (26, 15, SCARF_D),
+                (22, 18, SCARF_D), (23, 18, SCARF_D), (24, 17, SCARF_D), (25, 17, OUT1),
+                (23, 16, OUT1), (24, 15, OUT1), (26, 14, OUT1), (27, 15, OUT1),
+                # Subtle left-side scarf flutter too
+                (8, 17, SCARF_M), (7, 16, SCARF_D), (6, 16, OUT1), (7, 17, OUT1),
+            ]
+        for xx, yy, col in pts:
+            if 0 <= xx < cw and 0 <= yy < ch and px[xx, yy][3] == 0:
+                px[xx, yy] = col
+
+    # Frame 0: Exact KESTREL.png down-idle (100% seamless handoff from live map event!)
     f0 = place_base(idle_nat, dy=0)
 
-    # Frame 1: Head bowed slightly (shift head rows 0..10 down 1px), eyes shut (dark lids)
-    f1 = place_base(idle_nat, dy=0)
-    p1 = f1.load()
-    # Copy head down 1px
-    head_crop = idle_nat.crop((0, 0, 16, 11))
-    f1.paste(head_crop, (8, 8), head_crop)
-    # Darken eyes (native rows ~15..16 in cell -> shut lids)
-    for ex in (12, 13, 18, 19):
-        if p1[ex, 16][3] > 0:
-            p1[ex, 16] = OUT1
+    # Frame 1: Arms crossed stoic focus (pose_KESTREL cell 0)
+    f1 = place_base(pose0_nat, dy=0)
 
-    # Frame 2: Gauntlet fist clenched at chest (blended cleanly into coat sleeve)
-    f2 = place_base(idle_nat, dy=0)
+    # Frame 2: Right hand raised to chest/brow, gauntlet crackling with violet resonance (pose_KESTREL cell 3)
+    f2 = place_base(pose3_nat, dy=0)
     p2 = f2.load()
-    # Forearm across chest (x=12..17, y=19..22)
-    for xx in range(13, 18):
-        p2[xx, 19] = OUT1
-        p2[xx, 20] = IRON_L if xx == 15 else IRON_D
-        p2[xx, 21] = VIO_M if xx == 16 else IRON_D
-        p2[xx, 22] = OUT1
-    p2[16, 20] = VIO_H
-    p2[12, 20] = OUT1; p2[12, 21] = OUT1
-    p2[18, 20] = OUT1; p2[18, 21] = OUT1
+    # Subtle metallic-violet spark glints beside existing raised right hand (viewer-left x=7..9, y=15..18)
+    for sx, sy, col in [(7, 16, VIO_H), (6, 17, VIO_M), (8, 14, VIO_M)]:
+        if p2[sx, sy][3] == 0:
+            p2[sx, sy] = col
 
-    # Frame 3: Right arm raised naturally to head height (chibi proportion, angled slightly out)
-    f3 = place_base(idle_nat, dy=0)
+    # Frame 3: Commanding raised right arm (pose_KESTREL cell 1) + gauntlet surge!
+    f3 = place_base(pose1_nat, dy=0)
     p3 = f3.load()
-    # Erase lower-left hanging arm pixels so the arm actually lifts up
-    for yy in range(20, 25):
-        for xx in range(9, 12):
-            p3[xx, yy] = (0, 0, 0, 0)
-    # Shoulder & angled upper arm going up-left (x=7..11, y=13..19)
-    for xx, yy, col in [
-        (10, 18, COAT_M), (11, 18, COAT_D), (9, 18, OUT1),
-        (9, 17, COAT_H), (10, 17, COAT_M), (8, 17, OUT1),
-        (8, 16, COAT_H), (9, 16, COAT_M), (7, 16, OUT1), (10, 16, OUT1),
-        (8, 15, IRON_D), (9, 15, IRON_L), (7, 15, OUT1), (10, 15, OUT1),
-        (7, 14, IRON_D), (8, 14, VIO_H),  (9, 14, IRON_L), (6, 14, OUT1), (10, 14, OUT1),
-        (7, 13, IRON_L), (8, 13, VIO_M),  (9, 13, IRON_D), (6, 13, OUT1), (10, 13, OUT1),
-        (7, 12, OUT1),   (8, 12, OUT1),   (9, 12, OUT1),
-    ]:
-        p3[xx, yy] = col
-    # Subtle violet sparks right around the raised gauntlet fist
-    for sx, sy, col in [(5, 13, VIO_H), (8, 11, GOLD_H), (6, 11, VIO_M), (10, 11, VIO_M)]:
-        p3[sx, sy] = col
+    # Accentuate Kestrel's real raised right hand (viewer-left x=8..10, y=18..20) with iron gauntlet + violet core
+    for xx, yy in [(8, 18), (9, 18), (8, 19), (9, 19)]:
+        if p3[xx, yy][3] > 0:
+            p3[xx, yy] = VIO_H if (xx == 8 and yy == 18) else IRON_L
+    for sx, sy, col in [(7, 17, VIO_H), (6, 18, VIO_M), (8, 16, GOLD_H), (7, 20, VIO_M)]:
+        if p3[sx, sy][3] == 0:
+            p3[sx, sy] = col
+    add_scarf_flutter(f3, strength=1)
 
-    # Frame 4: Tremble + blazing overload cracks + wind-whipped scarf
-    f4 = f3.copy()
+    # Frame 4: Peak Overload! Head bowed, eyes shadowed, arms braced wide (pose_KESTREL cell 2) + surging cracks + scarf!
+    f4 = place_base(pose2_nat, dy=0)
     p4 = f4.load()
-    p4[7, 14] = VIO_M; p4[8, 14] = GOLD_H; p4[9, 14] = VIO_H
-    p4[7, 13] = GOLD_H; p4[8, 13] = VIO_H; p4[9, 13] = GOLD_M
-    for sx, sy, col in [(5, 12, GOLD_H), (5, 15, VIO_H), (8, 10, GOLD_H), (6, 10, VIO_H), (10, 10, GOLD_M)]:
-        p4[sx, sy] = col
-    # Wind-whipped red scarf streaming right
-    for xx, yy, col in [
-        (21, 18, OUT1), (22, 18, SCARF_M), (23, 18, SCARF_M), (24, 17, SCARF_M), (25, 17, SCARF_D), (26, 17, OUT1),
-        (22, 19, SCARF_D), (23, 19, SCARF_D), (24, 18, SCARF_D), (22, 17, OUT1), (23, 17, OUT1), (24, 16, OUT1),
-    ]:
-        p4[xx, yy] = col
+    # Right gauntlet forearm (viewer-left x=8..10, y=22..24) crackling violet-gold!
+    for xx, yy, col in [(8, 22, IRON_L), (9, 22, VIO_H), (8, 23, GOLD_H), (9, 23, VIO_M)]:
+        if p4[xx, yy][3] > 0:
+            p4[xx, yy] = col
+    for sx, sy, col in [(6, 21, VIO_H), (5, 23, GOLD_H), (7, 25, VIO_M), (10, 14, VIO_H), (24, 21, VIO_M)]:
+        if p4[sx, sy][3] == 0:
+            p4[sx, sy] = col
+    add_scarf_flutter(f4, strength=2)
 
-    # Frame 5: Dynamic 45-degree diagonal recoil (arms angled down-out, coat & scarf flaring!)
-    f5 = place_base(idle_nat, dy=0)
+    # Frame 5: Gauntlet Shatter! Same braced pose_KESTREL cell 2 dropped 1px on impact + iron/gold shards bursting!
+    f5 = place_base(pose2_nat, dy=1)
     p5 = f5.load()
-    # Left arm (viewer-left, Kestrel's right) thrown outward & slightly down-diagonal
-    for xx, yy, col in [
-        (9, 18, COAT_H), (8, 19, COAT_M), (7, 20, IRON_D), (6, 21, GOLD_H),
-        (9, 19, COAT_D), (8, 20, COAT_D), (7, 21, IRON_L), (6, 20, IRON_D),
-        (8, 18, OUT1), (7, 19, OUT1), (6, 19, OUT1), (5, 20, OUT1), (5, 21, OUT1), (6, 22, OUT1), (7, 22, OUT1),
+    for sx, sy, col in [
+        (5, 20, IRON_L), (4, 23, GOLD_H), (6, 26, IRON_D), (7, 19, GOLD_H),
+        (5, 25, VIO_H), (25, 20, GOLD_M), (26, 23, GOLD_H),
     ]:
-        p5[xx, yy] = col
-    # Right arm (viewer-right, Kestrel's left) braced outward-down
-    for xx, yy, col in [
-        (22, 18, COAT_H), (23, 19, COAT_M), (24, 20, COAT_D), (25, 21, SKIN),
-        (22, 19, COAT_D), (23, 20, COAT_D), (24, 21, COAT_D),
-        (23, 18, OUT1), (24, 19, OUT1), (25, 20, OUT1), (26, 21, OUT1), (25, 22, OUT1), (24, 22, OUT1),
-    ]:
-        p5[xx, yy] = col
-    # Flared coat hems
-    for yy in range(23, 28):
-        spread = (yy - 22) // 2
-        p5[9 - spread, yy] = OUT1; p5[10 - spread, yy] = COAT_M; p5[11 - spread, yy] = COAT_D
-        p5[22 + spread, yy] = OUT1; p5[21 + spread, yy] = COAT_M; p5[20 + spread, yy] = COAT_D
-    # Billowing red scarf wings
-    for xx, yy in [(6, 16), (7, 16), (8, 17), (23, 17), (24, 16), (25, 16), (26, 15)]:
-        p5[xx, yy] = SCARF_M
-        p5[xx, yy + 1] = SCARF_D
-    # Shattering gauntlet shards bursting off right hand
-    for sx, sy, col in [(4, 18, IRON_L), (3, 21, GOLD_H), (5, 23, VIO_H), (8, 14, GOLD_M)]:
-        p5[sx, sy] = col
+        if p5[sx, sy][3] == 0:
+            p5[sx, sy] = col
+    add_scarf_flutter(f5, strength=2)
 
-    # Frame 6: Gauntlet shattered — bare right hand glowing warm gold, coat billowing
-    f6 = f5.copy()
+    # Frame 6: Bare hand unbound — warm golden glow around bare right hand (pose_KESTREL cell 2 settled)
+    f6 = place_base(pose2_nat, dy=0)
     p6 = f6.load()
-    for sx, sy in [(4, 18), (3, 21), (5, 23), (8, 14)]:
-        p6[sx, sy] = (0, 0, 0, 0)
-    # Bare hand + crisp warm gold glow
-    p6[7, 20] = COAT_M; p6[7, 21] = SKIN_D; p6[6, 21] = SKIN; p6[6, 20] = SKIN
-    for gx, gy, col in [(5, 21, GOLD_H), (6, 22, GOLD_M), (5, 20, GOLD_M), (4, 21, GOLD_M), (6, 19, GOLD_H)]:
-        p6[gx, gy] = col
+    for xx, yy in [(8, 23), (9, 23)]:
+        if p6[xx, yy][3] > 0:
+            p6[xx, yy] = SKIN
+    for sx, sy, col in [(7, 23, GOLD_H), (6, 24, GOLD_M), (7, 25, GOLD_M), (8, 25, GOLD_H)]:
+        if p6[sx, sy][3] == 0:
+            p6[sx, sy] = col
+    add_scarf_flutter(f6, strength=1)
 
-    # Frame 7: Unbound battle stance (built from pose_KESTREL pointing frame + gold aura + wind scarf!)
-    f7 = place_base(point_nat, dy=0)
+    # Frame 7: Unbound Blade Stance! Commanding pose_KESTREL cell 1 with wind-swept red scarf + golden bare hand!
+    f7 = place_base(pose1_nat, dy=0)
     p7 = f7.load()
-    for xx, yy, col in [(22, 17, SCARF_M), (23, 17, SCARF_M), (24, 16, SCARF_M), (25, 16, SCARF_D), (26, 15, SCARF_D),
-                        (22, 18, SCARF_D), (23, 18, SCARF_D)]:
-        p7[xx, yy] = col
-    # Subtle golden glint on extended hand
-    for gx, gy, col in [(7, 18, GOLD_H), (8, 17, GOLD_M), (6, 19, GOLD_M)]:
-        if p7[gx, gy][3] == 0:
-            p7[gx, gy] = col
+    for sx, sy, col in [(7, 17, GOLD_H), (6, 18, GOLD_M), (8, 16, GOLD_H), (7, 19, GOLD_M)]:
+        if p7[sx, sy][3] == 0:
+            p7[sx, sy] = col
+    add_scarf_flutter(f7, strength=2)
 
     frames = [f0, f1, f2, f3, f4, f5, f6, f7]
     for i, fr in enumerate(frames):
@@ -461,29 +582,39 @@ def main():
     s_orb = build_k5_orbs()
     s_kes = build_kestrel_unbound_sheet()
 
-    # Build a crisp dark-background QA proof contact sheet
-    proof = Image.new("RGBA", (1024, 620), (16, 18, 28, 255))
+    # Build dark-background QA proof contact sheet for visual verification
+    proof = Image.new("RGBA", (1120, 680), (18, 20, 30, 255))
     d = ImageDraw.Draw(proof)
     # Top left: Kestrel Unbound 8 frames at 2x (512x256)
-    proof.paste(s_kes.resize((512, 256), Image.NEAREST), (16, 26), s_kes.resize((512, 256), Image.NEAREST))
-    d.text((16, 8), "act_k5_kestrel_unbound.png (4x2, 64x64 cells, shown 2x)", fill=(245, 240, 200))
-    # Top right: K5 Orbs + Crater
-    proof.paste(s_orb.resize((460, 115), Image.NEAREST), (544, 26), s_orb.resize((460, 115), Image.NEAREST))
-    d.text((544, 8), "pf_vfx_k5_orbs.png (4x1, 64x64)", fill=(245, 240, 200))
-    proof.paste(s_crt, (544, 166), s_crt)
-    d.text((544, 148), "pf_vfx_sakuga_crater.png (2x1, 128x128)", fill=(245, 240, 200))
-    # Bottom left: Slashes
-    proof.paste(s_sls.resize((460, 230), Image.NEAREST), (16, 310), s_sls.resize((460, 230), Image.NEAREST))
-    d.text((16, 292), "pf_vfx_sakuga_slash.png (4x2, 128x128)", fill=(245, 240, 200))
-    # Bottom middle: Aura
-    proof.paste(s_aur.resize((320, 160), Image.NEAREST), (496, 310), s_aur.resize((320, 160), Image.NEAREST))
-    d.text((496, 292), "pf_vfx_sakuga_aura.png (4x2)", fill=(245, 240, 200))
-    # Bottom right: Speedlines cell 0
-    spd0 = s_spd.crop((0, 0, 512, 384)).resize((180, 135), Image.NEAREST)
-    proof.paste(spd0, (828, 310), spd0)
-    d.text((828, 292), "speedlines f0", fill=(245, 240, 200))
+    kes2 = s_kes.resize((512, 256), Image.NEAREST)
+    proof.paste(kes2, (16, 26), kes2)
+    d.text((16, 8), "act_k5_kestrel_unbound.png v2 (from KESTREL.png & pose_KESTREL.png)", fill=(255, 240, 190))
 
-    qa_path = os.path.join(QA_DIR, "sakuga_and_k5_art_proof.png")
+    # Top right: Orbs + Craters
+    orb2 = s_orb.resize((440, 110), Image.NEAREST)
+    proof.paste(orb2, (560, 26), orb2)
+    d.text((560, 8), "pf_vfx_k5_orbs.png v2", fill=(255, 240, 190))
+    proof.paste(s_crt, (560, 162), s_crt)
+    d.text((560, 144), "pf_vfx_sakuga_crater.png v2 (top-lit stone + rubble)", fill=(255, 240, 190))
+
+    # Bottom left: Slashes
+    sls2 = s_sls.resize((460, 230), Image.NEAREST)
+    proof.paste(sls2, (16, 320), sls2)
+    d.text((16, 302), "pf_vfx_sakuga_slash.png v2 (full-cell sweeping crescents + X-star)", fill=(255, 240, 190))
+
+    # Bottom middle: Hollow-core Aura
+    aur2 = s_aur.resize((340, 170), Image.NEAREST)
+    proof.paste(aur2, (496, 320), aur2)
+    d.text((496, 302), "pf_vfx_sakuga_aura.png v2 (hollow-core wisps + ring)", fill=(255, 240, 190))
+
+    # Bottom right: Speedlines cell 0 (showing clean center!)
+    spd0 = s_spd.crop((0, 0, 512, 384)).resize((240, 180), Image.NEAREST)
+    # Draw subtle dark border box around speedlines preview
+    d.rectangle([854, 318, 1098, 502], fill=(28, 32, 48, 255), outline=(90, 100, 130, 255))
+    proof.paste(spd0, (856, 320), spd0)
+    d.text((854, 302), "speedlines v2 f0 (outer 24% only)", fill=(255, 240, 190))
+
+    qa_path = os.path.join(QA_DIR, "sakuga_v2_art_proof.png")
     proof.convert("RGB").save(qa_path)
     print(f"QA PROOF: {qa_path}")
 

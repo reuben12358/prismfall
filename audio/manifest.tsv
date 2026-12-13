@@ -146,7 +146,7 @@ Voice - Wenlow (sound effect)	SE	Voice - Wenlow	gemini_cc0/SE/Voice - Wenlow.ogg
 Voice - Ysolde (sound effect)	SE	Voice - Ysolde	gemini_cc0/SE/Voice - Ysolde.ogg	(Gemini CC0 v4.3)		-
 Void Eat Bass Implosion (sound effect)	SE	Void Eat Bass Implosion	gemini_cc0/SE/Void Eat Bass Implosion.ogg	(Gemini CC0 v4.3)		-
 Kestrel K5 Memory Fracture (sound effect)	SE	PF_K5_Memory_Fracture	gemini_cc0/SE/PF_K5_Memory_Fracture.ogg	(Gemini CC0 v4.3)		-
-Kestrel Unbound Blade (Act 5 unified battle theme — Past + Present + Unbound 6v6 + Aegislash)	BGM	Battle - Kestrel Unbound	gemini_cc0/BGM/Battle - Kestrel Unbound.ogg	Original Prismfall OST (v10 beat-droppy synth/KS-guitar/Red-Zeppelin-4/orchestra, CC0; LOOPSTART=470400, LOOPLENGTH=4233600)		V
+Kestrel Unbound Blade (Act 5 unified battle theme — Past + Present + Unbound 6v6 + Aegislash)	BGM	Battle - Kestrel Unbound	gemini_cc0/BGM/Battle - Kestrel Unbound.ogg	Original Prismfall OST (v11 GlitchxCity-calibrated 3:10.9 / 176 BPM epic + 27 non-vocal game soundbytes, CC0; LOOPSTART=962182, LOOPLENGTH=7456909)		V
 Kestrel Dawn (Act 5 post-battle reflection)	BGM	Mood - Kestrel Dawn	gemini_cc0/BGM/Mood - Kestrel Dawn.ogg	Original Prismfall OST (in-project composition, CC0; LOOPSTART=557053, LOOPLENGTH=3342316)		V
 Iconic Anime SFX: Fire Force Sub-Bass Boom	SE	PF_SFX_FireForce_Boom	gemini_cc0/SE/PF_SFX_FireForce_Boom.ogg	Curated Anime Sound Design Pack (MyInstants fan SFX archive, mastered 44.1kHz Ogg q6 -1.5 dBTP)		V
 Iconic Anime SFX: Fire Force Shockwave Drop	SE	PF_SFX_FireForce_Shockwave	gemini_cc0/SE/PF_SFX_FireForce_Shockwave.ogg	Curated Anime Sound Design Pack (MyInstants fan SFX archive, mastered 44.1kHz Ogg q6 -1.5 dBTP)		V
@@ -171,4 +171,5 @@ Iconic Anime SFX: AoT Transformation Sky-Lightning	SE	PF_SFX_TitanLightning	gemi
 Iconic Anime SFX: Naruto Eye-Lock Zing	SE	PF_SFX_EyeLockFlash	gemini_cc0/SE/PF_SFX_EyeLockFlash.ogg	Curated Anime Sound Design Pack (MyInstants fan SFX archive, mastered 44.1kHz Ogg q6 -1.5 dBTP)		V
 Iconic Anime SFX: Katana Razor Steel Parry	SE	PF_SFX_SwordParry	gemini_cc0/SE/PF_SFX_SwordParry.ogg	Curated Anime Sound Design Pack (MyInstants fan SFX archive, mastered 44.1kHz Ogg q6 -1.5 dBTP)		V
 Iconic Anime SFX: Katana Blade Unsheathe Ring	SE	PF_SFX_SwordUnsheathe	gemini_cc0/SE/PF_SFX_SwordUnsheathe.ogg	Curated Anime Sound Design Pack (MyInstants fan SFX archive, mastered 44.1kHz Ogg q6 -1.5 dBTP)		V
-Iconic Anime SFX: Fate Spatial Wind-Tear	SE	PF_SFX_SpatialTear	gemini_cc0/SE/PF_SFX_SpatialTear.ogg	Curated Anime Sound Design Pack (MyInstants fan SFX archive, mastered 44.1kHz Ogg q6 -1.5 dBTP)		V
+Iconic Anime SFX: JoJo Muda Muda Rapid Flurry	SE	PF_SFX_MudaMuda	gemini_cc0/SE/PF_SFX_MudaMuda.ogg	Curated Anime Sound Design Pack (MyInstants fan SFX archive, mastered 44.1kHz Ogg q6 -1.5 dBTP)		V
+Iconic Anime SFX: JoJo Ora Ora Rapid Flurry	SE	PF_SFX_OraOra	gemini_cc0/SE/PF_SFX_OraOra.ogg	Curated Anime Sound Design Pack (MyInstants fan SFX archive, mastered 44.1kHz Ogg q6 -1.5 dBTP)		V

@@ -182,8 +182,17 @@ module Prismfall
       :RUIN_CH21_ZERO_LIGHT    => { :play => :play_ruin_ch21_zero_light,    :staged => [491], :canon => [491],
                                     :aliases => [:RUIN_FINAL_CROWN] },
       # Sakuga NPC Fight #1 (025_SakugaCombatEngine.rb): Nyx vs Meridian Breacher on canon Map 433
-      :CH17_NYX_SAKUGA         => { :play => :play_ch17_nyx_vs_meridian_sakuga, :staged => [433], :canon => [433],
-                                    :aliases => [:NYX_SAKUGA, :UNDERVEIL_INTERCEPT] }
+      :CH17_NYX_SAKUGA          => { :play => :play_ch17_nyx_vs_meridian_sakuga, :staged => [433], :canon => [433],
+                                     :aliases => [:NYX_SAKUGA, :UNDERVEIL_INTERCEPT] },
+      # Sakuga NPC Fight #2 (Early-Game Act I): Kaito Ren 5-Stance Dojo Demo on canon Map 111
+      :CH01_KAITO_DOJO_SAKUGA   => { :play => :play_ch01_kaito_dojo_sakuga,      :staged => [111], :canon => [111],
+                                     :aliases => [:KAITO_SAKUGA, :KAITO_DOJO_DEMO] },
+      # Sakuga NPC Fight #3 (Act I Climax): Champion Valen Spire Defense vs Hollow on canon Map 195
+      :CH05_VALEN_SPIRE_SAKUGA  => { :play => :play_ch05_valen_spire_sakuga,     :staged => [195], :canon => [195],
+                                     :aliases => [:VALEN_SAKUGA, :SPIRE_DEFENSE] },
+      # Sakuga NPC Fight #4 (Act III Clash): Warden Ilsa vs Warden Sigrun on canon Map 343
+      :CH13_ILSA_VS_SIGRUN_SAKUGA => { :play => :play_ch13_ilsa_vs_sigrun_sakuga, :staged => [343], :canon => [343],
+                                       :aliases => [:ILSA_SIGRUN_SAKUGA, :TRIBUNAL_CLASH] }
     }
 
     # Ch5: story/24_SCRIPT_CH5.md keeps the glass Lowlight for map 608 after the boss (SH-1 beat 4: "no streets
