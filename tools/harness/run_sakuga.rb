@@ -56,9 +56,19 @@ dups = MANIFEST.drop(1).reject { |r| r[3].to_s.start_with?("(") }.group_by { |r|
                .select { |_k, rows| rows.size > 1 }.keys
 check("no two installable audio manifest rows share a name", dups.empty?, dups.inspect)
 dex_map = Prismfall::AdvancedAnimations::BattlerActor::DEX_TO_SPECIES rescue {}
-dexes = SRC.scan(/spawn_battler\([^)]*?dex:\s*"([0-9_]+)"/m).flatten.uniq
+# Sakuga v5: fighters are HGSS followers (species: => Graphics/Characters/Followers/<SPECIES>.png)
+species = SRC.scan(/spawn_(?:battler|pokemon)\([^)]*?species:\s*:([A-Z_0-9]+)/m).flatten.uniq
+nofollow = species.reject do |sp|
+  GameData::Species.exists?(sp.sub(/_\d+\z/, "").to_sym) &&
+    (file_in?("Graphics/Characters/Followers/#{sp}", [".png"]) ||
+     file_in?("Graphics/Characters/Followers/#{sp.sub(/_\d+\z/, '')}", [".png"]))
+end
+check("every follower the scenes spawn (#{species.size}) is a species with a Followers sheet",
+      !species.empty? && nofollow.empty?, nofollow.inspect)
+# the Mega echoes in Kestrel Unbound still spawn battler sprites by dex number (mega_specs)
+dexes = (SRC.scan(/spawn_battler\([^)]*?dex:\s*"([0-9_]+)"/m) + SRC.scan(/\["(\d{3}(?:_\d+)?)",\s*[\d.]+,\s*(?:true|false)\]/)).flatten.uniq
 unmapped = dexes.reject { |d| dex_map[d] }
-check("every battler the scenes spawn (#{dexes.size}) maps to a species", !dexes.empty? && unmapped.empty?, unmapped.inspect)
+check("every battler spawned by dex number (#{dexes.size}) maps to a species", !dexes.empty? && unmapped.empty?, unmapped.inspect)
 nosprite = dexes.map { |d| dex_map[d] }.compact.reject do |sp|
   base = sp.sub(/_\d+\z/, "")
   GameData::Species.exists?(base.to_sym) &&

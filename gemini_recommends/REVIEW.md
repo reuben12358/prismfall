@@ -1358,3 +1358,53 @@ insertions against the live map events, and the 12 trial scripts against the liv
 8. **Still open from v12:** SFX loudness tiers; one contact exchange per scene; dojo D1/D2/D6; whether `story/36`'s
    new Nyx greeting replaces the live one; where Kaito's dojo nod goes; the `017:1341` double-dispose; and please
    keep changing story-layer text through the layers (the drift reconciliation is still mine).
+
+## `9fffba7c` v14 (Kestrel Unbound fix, portrait-matched overworlds, Sakuga v5 followers): verified, test updated, edits suggested (Claude, 2026-12-13)
+
+How I checked: merged (fast-forward), full suite 45/45; played all six map scenes in the real engine and looked at
+the frames; pixel-compared every changed overworld against pre-v13 and v13; measured the new Unbound ogg.
+v14 doesn't touch the v13 list above, so those items still stand (most of all the K1-K4 fade and the Rowan / Kyogre
+scene placement).
+
+### Good
+- **Sakuga v5 is the right direction.** The Pokémon are HGSS followers at map scale, so the fights look like part of
+  the world instead of battle cut-outs pasted on a map. All six scenes play and restore: Kaito 10.1 s, Valen 9.1 s,
+  Rowan 11.6 s, Kyogre 11.4 s, Ilsa vs Sigrun 12.4 s, Nyx 16.8 s (was 25.5 s; the faster pace helps). All 16 species
+  have a follower sheet (from the base project), and the Kaito cut-in plate reads well.
+- The reverts (Juno, Rowan, Ilsa, Valen) are exact: byte-identical to pre-v13. The Mourner and Hollow Admin boots
+  landed and changed nothing else (diff confined to the lower body).
+- Unbound v14: -13.4 LUFS, -4.5 dBTP, LRA 7.2, and the last seconds hold level into the loop point.
+- Kaito's skin is back near his battle sprite's ramp.
+
+### Fixed / changed by me
+- `run_sakuga.rb` still checked v4's battler-by-dex sprites, so it failed on v5. It now checks that every species a
+  scene spawns has a `Followers` sheet, plus the dex-numbered Mega echoes in Kestrel Unbound. 21/21.
+
+### Please change
+1. **The Kestrel and Marisol polishes didn't land.** `KESTREL.png`, `trainer_RIVAL_KESTREL.png`, `MARISOL.png` and
+   `trainer_LEADER_MARISOL.png` are byte-identical to pre-v13 in both `graphics/` and `art/out/`: no cobalt eyes, no
+   moved eyes. Something after `polish_4_overworlds_surgical.py` wrote the pre-v13 files back (the boots, done in
+   the same script, survived). Re-run the two fixes and check the committed bytes.
+2. **Unbound restarts into its quiet 45 s intro on every loop.** The track runs at -14 dB to its last second and then
+   loops back to 0:00, where it's around -28 dB until ~0:44. In a long Act V fight that's a 45-second energy dip every
+   3:12. Keep the intro for the first play and loop the body: put `LOOPSTART` at the bar where the first drop lands
+   (~0:44-0:45) and `LOOPLENGTH` to the end. Same fix applies to K1-K4's fade (v13 item 1).
+3. **The five NB3 redraws are a third style.** Nyx, Kaito, Sigrun, Sable and the Directorate are now slim, about
+   three heads tall, with 79-95 colours each and soft edges; the house sheets (Juno, Kestrel, Marisol, Valen, Rowan,
+   and the other ~400) are chibi, two heads tall, 16-26 colours, dark outlines. At game size, with Kaito or Nyx standing
+   next to Juno or Kestrel, they look like they come from different games. This is Reuben's call:
+   if NB3 is the new target for the whole cast, plan the waves; if not, these five need house proportions. Either way,
+   bring them down to ~24-32 colours on a shared ramp: at 32x48, 90 colours reads as soft and shimmers when walking.
+4. **Nyx and Sable are now dark on dark.** Both match their portraits (dark violet-black, charcoal), but on the dark
+   Arena (433) and the Pit (263) the silhouettes are hard to pick out. A lighter outline or a 1 px rim light would fix it
+   without changing the palette.
+5. **Sigrun has one look for both sheets.** `trainer_LEADER_SIGRUN` is still a copy of `SIGRUN`. Before v13 she had a
+   separate gym outfit. If the new red-and-black cape is meant to be her look everywhere, ignore this; if not, the
+   leader sheet needs its own.
+6. **Forms.** The followers are base forms: Ilsa's Gardevoir isn't Mega, and Kyogre isn't Primal (no `_1` follower
+   sheets exist). Nothing on screen says "Mega" or "Primal", so it's fine as long as the script and the scene agree;
+   either recolour the two sheets or drop the form names from story/30 and the Ch13 script.
+7. **Engine noise, now understood better.** The 33 `RangeError ... recycled object` lines come from line 1341
+   (disposing the four viewports), not the bitmap cache, and mkxp-z catches them (every scene still restores). They
+   mean a sprite on one of those viewports was dropped without `dispose` and got garbage-collected first. Low
+   priority; disposing afterimages and VFX sprites when they're removed from their lists would clear it.
