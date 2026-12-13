@@ -514,6 +514,10 @@ V142 = 9.
    [Cut — Gloaming Hilltop at midnight: Barefoot in the grass, sixty-one-year-old Celestine Aubade tilts her silver-streaked head up to drink in her very first real star-filled night sky.]
    [portrait: CELESTINE, happy] Oh... they're even brighter than the old songs claimed. And I cannot lie.
 
+   [Cut — Verdance Autumn Orchard (Weak Spot #8 — Nell's Closing Beat): Beneath orange-gold apple boughs, JUNO holds a fresh wooden orchard slate steady while NELL — a head taller, white chalk smudged across both cheeks — finishes lettering "SEASON ONE" with fierce concentration.]
+   [name: Nell] Told you I had the neatest S in Ironreach. Now it's the neatest S in Verdance too!
+   [portrait: JUNO, happy] Best S in Velmora, Nell. Come on — Aunt Elin's cider's getting cold and Sweetpea already stole a tart!
+
    [Cut — Cragholm hearth: Old Bastian Ore closes his eyes peacefully in his favorite miner's chair with Pip holding his calloused hand — "with nothing in his keeping."]
    [Cut — Pilgrim's Rest mailbox: Corvin's crisp parchment invoice — "Item: one (1) world, saved. Paid in full. Total: ₽0. P.S. Taking Sunday off."]
    [Cut — Basilica Roof (if PC_SPARED_VOSS): Aurelian Voss watches a plain morning sunrise beside Professor Larch with two steaming mugs.]

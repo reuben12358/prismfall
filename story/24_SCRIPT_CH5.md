@@ -159,6 +159,26 @@ BATTLE: TRAINER_DEX (Friendly Lowlight Spar) | Field: :NEON_GRID | Singles | Lv 
 
 ---
 
+## Map 195 — Lumen City, Spire District: **Spire Bulwark (`:CH05_VALEN_SPIRE_SAKUGA`)** *(Switch-Gated, First Entry Before Gala)*
+```
+[Crossing the Golden Compass Plaza toward Meridian Spire's grand staircase, Gala guests scatter as three masked Hollow operatives drop out of the storm-drains behind a flaring Chandelure and a snarling Houndoom.]
+[name: Hollow Admin] Gala's cancelled! Clear the marble before the Spire's grid blows out from underneath you!
+[portrait: TAMSIN, panic] Watch the fire! Get the crowd back toward the fountain—!
+[Before your hand even reaches your belt, quiet footsteps descend the Spire steps. In plain white Sovereign's robes with one grey glove over his left hand, CHAMPION VALEN CORRIGAN steps squarely onto the compass medallion — unhurried, eyes flat and calm.]
+[portrait: VALEN, neutral] Not on this plaza. Bronzong — Safeguard.
+CUTSCENE: pfm_cutscene(:CH05_VALEN_SPIRE_SAKUGA)
+  # Live-map Sakuga v3 choreography on Map 195 Golden Compass Plaza:
+  # Hollow's Chandelure & Houndoom fire a dark-flame barrage; Valen's Bronzong absorbs it cold behind Safeguard,
+  # then Valen's Gallade blinks across the plaza and ends both attackers with a surgical Psycho Cut!
+[The Hollow squad recalls its downed Pokémon in panic and bolts east into the tram tunnels. Valen doesn't chase. He adjusts his grey cuff by a fraction of an inch.]
+[portrait: VALEN, neutral] The Spire stands on more than stone. Stand down.
+[He turns back up the marble steps without once raising his voice or looking back — leaving Juno and Tamsin staring in hushed silence.]
+[portrait: JUNO, shocked] ...He didn't even blink. That's the Sovereign?
+[portrait: TAMSIN, sad] Not a hair out of place. Somehow that's scarier than shouting.
+```
+
+---
+
 ## Maps 185 / 186 — Meridian Spire (The Luminescence Gala & The Expanded Voss/Larch Confrontation)
 
 ### EV "Gala Reception — Pins, Silk & Champagne Glass" (Map 185, Grand Atrium Floor)

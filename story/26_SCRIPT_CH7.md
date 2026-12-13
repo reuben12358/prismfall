@@ -374,19 +374,25 @@ GLINT (two tiles off the fossil ribs): Something glints brightly out on the open
 > Stay on the bones.
 ```
 
-## Map 620 — Ossuary Skull Gate at Dusk: **The Prince-Elector** *(NEW 2026-12-11 — story weak-spot fix #3, design/STORY_WEAK_SPOTS.md)*
+## Map 620 — Ossuary Skull Gate at Dusk: **The Prince-Elector** *(Voice-Polished — story weak-spot fix #3, design/STORY_WEAK_SPOTS.md)*
 ```
-[Dusk on the Skull Gate. Ossarian lancers with Sandaconda at heel line the stair. Between them walks PRINCE-ELECTOR IDRIS KASSAN, sand-veil lowered, an aquifer engineer's slide rule hanging from his belt instead of a sword.]
-[name: Idris] Warden Ostrand. The Unown are awake, the deep-drill is shaking the aquifer, and half of Duneholt heard you confess on the steps.
-[name: Idris] Seal it again. For the dig's safety.
-[portrait: SAHAR, angry] I sealed it once because a man in white asked me to. I'm not doing it twice because a man in a veil does.
-[Idris studies her for a long moment. Then he looks at you.]
-[name: Idris] Ossaria buys its water through Meridian contracts, child. Every mural you read down there raises the price of a cup in Duneholt.
-[name: Idris] ...Leave it open. Lancers on the gate, day and night. If the Unown have something to say, I want to be the first to hear it.
-[He turns back down the stair. At the bottom he stops, and without looking round:]
+[Dusk on the Skull Gate. Ossarian lancers line the limestone stair with Sandaconda coiled at heel. Between them climbs PRINCE-ELECTOR IDRIS KASSAN, silk sand-veil lowered, a brass aquifer slide rule clipped where a sword belongs.]
+[name: Idris] Warden Ostrand. The Unown are awake, the deep-drill is rattling our wells, and half of Duneholt heard you confess on these steps.
+[name: Idris] Seal the gate again. Call it dig safety if you like.
+[portrait: SAHAR, angry] I sealed it once because a man in white asked nicely. I'm not burying it twice for a veil and a slide rule.
+[Idris studies her for a quiet beat, then turns his dark, measuring eyes onto you.]
+[name: Idris] Ossaria buys half its water off Meridian contracts, traveler. Every mural you scrape clean raises the price of a cup in Duneholt.
+[He glances down into the dark stair where faint chalk-white glyphs pulse like heat lightning, and exhales once through his nose.]
+[name: Idris] ...Leave the gate open. Double lancers on the stair, dusk to dawn.
+[name: Idris] If the Unown have a warning for this desert, I'd rather read it before Voss sends an invoice.
+[Idris turns back down the limestone steps. At the landing he pauses without looking round.]
 [name: Idris] Warden. Thank you for not obeying me.
 ```
-- **Kaito, on the Center Circular** (after the gate scene, before the Pokémon Center): `[name: Kaito] Heard the Ossuary has iron doors. If anyone's still behind them, open them. — K.` *(Seed for Marrowgate, mystery #2: his flinch at iron latches, now as a request.)*
+- **Kaito, on the Center Circular** *(Voice-Polished — story weak-spot fix #5; Marrowgate foreshadowing)* (pings as you approach Duneholt's Pokémon Center after the gate scene):
+  ```
+  [Your Center Circular buzzes once — a terse text dispatch from Ferrow's Landing.]
+  [portrait: KAITO, neutral] Heard the Ossuary has iron doors. If anyone's still behind them, open them. — K.
+  ```
 
 ## Chapter 7 Close — Duneholt Pokémon Center (`201`) (`V127 == 6 → 7`)
 ```

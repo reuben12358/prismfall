@@ -1478,7 +1478,7 @@ def build_645():
     E.append(P6B._trainer_event(
         'Burglar Soot', [10, 29], 'trainer_BURGLAR', 'right',
         'BURGLAR', 'Soot',
-        'Burglar Soot: Whatever Lumen flushes down the pipes crystallizes right down here on B1F! Hands off my salvage!',
+        'Burglar Soot: Whatever Lumen flushes down the pipes crystallizes right down here in the sump! Hands off my salvage!',
         'Burglar Soot: Whatever Lumen pours down, somebody down here sells.',
         field='CORROSIVE_MIRE', sight=4,
     ))

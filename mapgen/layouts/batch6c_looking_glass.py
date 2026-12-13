@@ -434,13 +434,13 @@ def build_752():
     P6A._warp_strip(
         E, 'East Road to Kingsmead', [(83, y) for y in range(30, 35)],
         756, 2, 45, 'right', se='Door exit',
-        blocked='Borderland Wayfarer: Thick silver mist has rolled down from the Crownwall onto Kingsmead\'s paddocks. Wait for the morning bell to cross east!'
+        blocked='Borderland Wayfarer: I never cross into Kingsmead once Crownwall silver-mist drops over the paddocks. Wait for the morning bell — lost two pack-mules in it once.'
     )
     # Guarded West Gate -> 742 Mirror Mere
     P6A._warp_strip(
         E, 'West Trail to Mirror Mere', [(0, y) for y in range(26, 30)],
         742, 58, 30, 'left', se='Door exit',
-        blocked='Mirror-Watch Guide: Mirror Mere froze solid in midsummer — Lector Saffi in Glassmere (north) can read the Rite of Reflection before you cross!'
+        blocked='Mirror-Watch Guide: Mirror Mere froze flat in midsummer and swallowed my lantern shadow whole. Go ask Lector Saffi north in Glassmere before you set a boot on it.'
     )
 
     # --- BFS-PROVEN 3-REFLECTION MIRROR-MAZE PUZZLE -> GARDEVOIRITE! ---
@@ -1043,7 +1043,7 @@ def build_754():
             'Bread-Courier: I brought twelve warm rye loaves through the Looking-Glass Wood. Walked backwards past the twin ponds and arrived ten minutes before I left!',
         ]),
         P6A._npc('Twilight Wayfarer', anc['npc_spots'][2], 'NPC 14', 'up', [
-            'Wayfarer: Before heading west across Mirror Mere into Antumbra, make sure your team is comfortable fighting on :MINDSCAPE and :INVERSE fields.',
+            'Wayfarer: Watched my own Machamp bounce clean off a Rattata on the mirror-ice west of here. Past Mirror Mere, strength turns backwards and loud thoughts hit twice as hard.',
         ]),
     ]
     take_events = [

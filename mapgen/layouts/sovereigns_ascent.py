@@ -421,7 +421,7 @@ def build_884():
     # Wardguard Escort Sergeant (Canon Ch19 forty-third step remark!)
     E.append(CC._make_npc('Wardguard Escort', (25, 35), 'trainer_WARDGUARD', 'left', [
         "Wardguard Escort: Welcome to Sovereign's Ascent, eighteen-badge Challenger!",
-        "Wardguard Escort: Cross either bridge over the subterranean stream and take the stone stairs up to 2F. Watch your step on the loose forty-third tread!",
+        "Wardguard Escort: Cross either bridge over the subterranean stream and take the stone stairs to the upper gallery. Watch your step on the loose forty-third tread!",
     ]))
 
     # Ace Trainer & Veteran Gauntlet (4 PBS-verified Lv 80-90 Trainers!)
@@ -445,8 +445,8 @@ def build_884():
     ))
     E.append(PA._trainer_event(
         (23, 10), 'WARDGUARD', 'Aldous', 'down',
-        "Wardguard Veteran Aldous: Before you climb to the prism veins of 2F, prove your eighteen Seals against Crownhaven's own Wardguard!",
-        "Wardguard Veteran Aldous: Magnificent! Climb on to Sovereign's Ascent 2F!",
+        "Wardguard Veteran Aldous: Before you climb to the upper prism veins, prove your eighteen Seals against Crownhaven's own Wardguard!",
+        "Wardguard Veteran Aldous: Magnificent! Climb on to the upper gallery!",
         sight=3, field='CAVE', sprite='trainer_WARDGUARD',
     ))
 

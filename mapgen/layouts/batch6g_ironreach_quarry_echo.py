@@ -1231,7 +1231,7 @@ def build_684():
     ))
     E.append(P6A._npc('Quarry Foreman', [30, 44], 'NPC 21', 'left', [
         'Foreman: Grudgestone\'s derrick cables run on counterweight conservation — only TWO haul-spans can hold load at once!',
-        'Foreman: Balance East (A=SLACK, B=RAISED, C=RAISED) for the Central Brake to B1F, or West (A=RAISED, B=SLACK, C=RAISED) to reach the NW Mastery Seam!',
+        'Foreman: Balance East (A=SLACK, B=RAISED, C=RAISED) for the Central Brake to the lower pit, or West (A=RAISED, B=SLACK, C=RAISED) for the NW Mastery Seam!',
     ]))
     E.append(P6A._sign('Grudgestone Quarry 1F Sign', [24, 46],
                        'GRUDGESTONE QUARRY 1F — Counterweight Puzzle: Only TWO haul-spans stay raised at once! Balance A=SLACK, B=RAISED, C=RAISED to unlock the North B1F Descent; balance A=RAISED, C=RAISED for the NW Mastery Seam!'))
@@ -1505,14 +1505,14 @@ def build_685():
     E.append(P6B._trainer_event(
         'Crush Girl Rhona', [11, 29], 'trainer_CRUSHGIRL', 'right',
         'CRUSHGIRL', 'Rhona',
-        'Crush Girl Rhona: You made it past the counterweight winches on 1F? Good — down here on B1F we don\'t pull punches!',
+        'Crush Girl Rhona: You made it past the counterweight winches upstairs? Good — down here in the pit we don\'t pull punches!',
         'Crush Girl Rhona: Nobody books a fight this deep unless they mean it.',
         field='CAVE', sight=4,
     ))
     E.append(P6B._trainer_event(
         'Poké Maniac Digby', [43, 29], 'trainer_POKEMANIAC', 'left',
         'POKEMANIAC', 'Digby',
-        'Poké Maniac Digby: I followed shed dragon-scales straight through the B1F scree — and walked right into a challenger!',
+        'Poké Maniac Digby: I followed shed dragon-scales straight through the deep-pit scree — and walked right into a challenger!',
         'Poké Maniac Digby: Scales in the scree. I followed them to you. Mistake.',
         field='CAVE', sight=4,
     ))

@@ -438,16 +438,16 @@ module Prismfall
           pbMEPlay("Pkmn healing") rescue nil
           pbMessage(_INTL("Your Pokémon are restored to full vigor. Step back onto the mats whenever you're ready!"))
         when 1
-          badges = ($player) ? $player.badge_count : 0
-          lines = (badges >= 12) ? lore[:post_ch13] : lore[:pre_ch13]
+          post_tribunal = ($game_variables && $game_variables[134].to_i >= 8)
+          lines = post_tribunal ? lore[:post_ch13] : lore[:pre_ch13]
           pbMessage(_INTL("— {1} —", lore[:title]))
           lines.each { |ln| pbMessage(_INTL("{1}", ln)) }
           seen_map[region] = true
           seen_count = seen_map.keys.length
         when 2
-          if defined?(pf_play_movie)
-            pbMessage(_INTL("Watch closely — this is how Warden Kaito Ren drills the Five Stances with Sawk and Lucario!"))
-            pf_play_movie(:CH01_KAITO_DOJO_SAKUGA)
+          if defined?(pfm_cutscene)
+            pbMessage(_INTL("Watch closely — this is how Warden Kaito Ren and his solo Lucario dismantle a 2-on-1 ambush!"))
+            pfm_cutscene(:CH01_KAITO_DOJO_SAKUGA, preview: true)
           else
             pbMessage(_INTL("The Senior Disciple demonstrates Kaito's Five-Stance breathwork in silence."))
           end
@@ -660,6 +660,10 @@ class Game_Map
   if !method_defined?(:__pf_kaito_dojo_setup)
     alias __pf_kaito_dojo_setup setup
     def setup(map_id)
+      if defined?(Prismfall::KaitoDojos) && $PokemonGlobal &&
+         map_id != Prismfall::KaitoDojos::DOJO_MAP_ID
+        $PokemonGlobal.pf_dojo_return = nil
+      end
       __pf_kaito_dojo_setup(map_id)
       Prismfall::KaitoDojos.populate_map(self) if defined?(Prismfall::KaitoDojos)
     end

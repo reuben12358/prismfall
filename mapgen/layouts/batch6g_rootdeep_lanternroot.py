@@ -291,7 +291,7 @@ def build_680():
         '  elsif h_high\n'
         '    pbMessage(_INTL("(A boy in a grey cowl too big for him steps out from behind an overgrown ore cart, cradling an Alolan Grimer.)"))\n'
         '    pbMessage(_INTL("Hollow Runner: You\'re the one who walks in. Brother Wick wants you — not for anything bad! He said to say \'not for anything bad\' twice. Not for anything bad."))\n'
-        '    pbMessage(_INTL("Hollow Runner: Behind the hanging root curtain at the bottom of Grudgestone Quarry B1F, the Hollow Sanctuary is open for you now."))\n'
+        '    pbMessage(_INTL("Hollow Runner: Behind the hanging root curtain at the deep floor of Grudgestone Quarry, the Hollow Sanctuary is open for you now."))\n'
         f'    $game_switches[{S_HOLLOW_SANC_OPEN}] = true\n'
         '  else\n'
         '    pbMessage(_INTL("(The great freight-lift cage groans down empty and rises full — a Nadir family with lashed furniture, an old man holding a Pidove cage, a woman carrying a pit-fighter\'s belt.)"))\n'
@@ -674,12 +674,12 @@ def build_690():
     # Guarded East Downs Trail -> future `681 Prism Falls`
     P6A._warp_strip(
         E, 'East Trail to Prism Falls', [(75, y) for y in range(27, 31)], 681, 2, 40, 'right', se='Door exit',
-        blocked='Elowen Wayfarer: The rainbow mist over Prism Falls is thick across the eastern downs right now — rest in Lanternroot before heading toward Verdance!',
+        blocked='Elowen Wayfarer: I always sleep at Lanternroot when rainbow mist rolls off Prism Falls. Lost a whole wool-cart in it once — Verdance isn\'t going anywhere.',
     )
     # Guarded West Crown Road Trail -> Elowen western ridge
     P6A._warp_strip(
         E, 'West Trail to Crown Road', [(0, y) for y in range(24, 28)], 594, 4, 40, 'left', se='Door exit',
-        blocked='Road Warden: The western ridge path toward the Crown Road is closed for root-pruning today.',
+        blocked='Road Warden: Briar-root heaved three flagstones clean out of the Crown Road ridge overnight. Give my saws an hour before you break an ankle.',
     )
 
     # CANON CH10 BEAT "THE ENVELOPE" (`story/28_SCRIPT_CH10.md` L178-188, `V131 == 1 -> 2`!)
@@ -943,7 +943,7 @@ def build_691():
             'Ore-Assayer: Came up on the morning freight-lift with four tons of Grudgestone ore — first thing I did was grab a mug of warm root-tea!',
         ]),
         P6A._npc('Elowen Pilgrim', anc['npc_spots'][2], 'NPC 08', 'up', [
-            'Pilgrim: Once you\'re healed up, head east across the downs toward Prism Falls — they say the rainbow there casts a solid shadow!',
+            'Pilgrim: My knees still ache from walking east across the downs to Prism Falls. Worth it, though — stood right under the rainbow and watched it cast a solid shadow on my boots.',
         ]),
     ]
     take_events = [

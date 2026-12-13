@@ -427,18 +427,18 @@ def build_784():
     E.append(_trainer_ev(
         'Directorate Officer Grane', (40, 32), 'trainer_MERIDIAN_DIRECTORATE', 'left',
         'MERIDIAN_DIRECTORATE', 'Grane',
-        'Halt! Darkglass Mine is under Meridian Directorate cordon! Director Marchetti went down to B1F after Professor Larch — nobody follows!',
-        'Noted. Your name goes straight onto the Directorate list... go ahead down to B1F if you dare.',
+        'Halt! Darkglass Mine is under Meridian Directorate cordon! Director Marchetti went down to the lower shaft after Professor Larch — nobody follows!',
+        'Noted. Your name goes straight onto the Directorate list... go ahead down into the lower shaft if you dare.',
         field='DARK_CRYSTAL', sight=3,
     ))
 
     # REFUGEE MINER REST LANTERN (FREE FULL HEAL IN ZONE 0!)
     rest_784_rb = (
-        'pbMessage(_INTL("Cragholm Lamp-Runner: Bastian sent me to keep one emergency lamp lit in here — the Directorate shot out every bulb down the Darkglass gallery! Need a quick rest?"))\n'
+        'pbMessage(_INTL("Cragholm Lamp-Runner: Bastian sent me to keep one emergency lamp lit in here — the Directorate smashed out every bulb down the Darkglass gallery! Need a quick rest?"))\n'
         'if pbConfirmMessage(_INTL("Restore your party\'s HP and PP by the emergency miner\'s lamp?"))\n'
         '  pbSEPlay("Heal party", 80, 100)\n'
         '  pbFadeOutIn { $player.heal_party if $player }\n'
-        '  pbMessage(_INTL("Lamp-Runner: Flip the West Junction Breaker first to open the east grate, then pull the Hoist Lever to unlock B1F!"))\n'
+        '  pbMessage(_INTL("Lamp-Runner: Flip the West Junction Breaker first to open the east grate, then pull the Hoist Lever to unlock the deep shaft!"))\n'
         'end'
     )
     E.append({

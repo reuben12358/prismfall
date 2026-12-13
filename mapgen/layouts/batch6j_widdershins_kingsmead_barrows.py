@@ -1259,7 +1259,7 @@ def build_761():
         '  pbFadeOutIn do\n'
         '    $player.heal_party if $player\n'
         '  end\n'
-        '  pbMessage(_INTL("Maren: Good as new! Mind the resonance prisms inside Geode Hollow — tune both on 1F to unlock the deep amethyst core!"))\n'
+        '  pbMessage(_INTL("Maren: Good as new! Mind the resonance prisms inside Geode Hollow — tune both in the upper hall to open the deep amethyst core!"))\n'
         'end'
     )
     E.append({

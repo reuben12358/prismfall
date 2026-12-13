@@ -1533,7 +1533,7 @@ def build_891():
          'pages': [{'trigger': 'action', 'commands': [{'script': rest_rb}]}]},
         CC._make_npc('Veteran Pilgrim', anc['npc_spots'][0], 'NPC 14', 'right', [
             "Veteran Pilgrim: Heading into Sovereign's Ascent? Bring plenty of Full Restores — Tyranitar, Garchomp, and Metagross prowl the upper galleries!",
-            "Veteran Pilgrim: And if you step through the shimmering violet fracture on 2F, you'll stand in the Glassfall Scar itself. Tread gently there.",
+            "Veteran Pilgrim: And if you step through the shimmering violet fracture in the upper gallery, you'll stand in the Glassfall Scar itself. Tread gently there.",
         ]),
         CC._make_npc('Off-Duty Ashkaar Outrider', anc['npc_spots'][1], 'trainer_ASHKAAR_SOLDIER_F', 'left', [
             "Ashkaar Outrider: Down at Dominar's Toll we're soldiers collecting a three-hundred-year tax.",

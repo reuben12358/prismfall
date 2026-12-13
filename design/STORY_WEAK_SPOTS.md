@@ -9,21 +9,20 @@ told to us but never shown. Counts are mentions in that chapter's script.
 Dialogue and scenes are Gemini's; nothing in the story files was changed. Each spot has a suggested fix small
 enough to drop into the existing chapter.
 
-## Status (2026-12-11, later: Reuben, "work on improving it!")
+## Status (2026-12-13 — Voice-Polished & Ready for Map Staging)
 
-| # | Fix | Where it is now |
-|---|---|---|
-| 1 | Teo finishes Wenlow's round on the Drownings (or, if Teo was lost, Marisol will sit with his glass on rest-days now) | `36_SCRIPT_CH17.md`, Map 821 — *Finishing the Round* |
-| 2 | Juno gives Kestrel the Bride Tree blossom in the Air Halls; Juno's message from Verdance before the war; Kestrel tosses it back to her before K8 | `36_SCRIPT_CH17.md` Map 825 — *The Blossom*; `38_SCRIPT_CH19.md` — *A Message from Verdance*; `39_SCRIPT_CH20.md` (K8) |
-| 3 | Idris at the Ossuary gate ("Thank you for not obeying me"); Imre at the Antumbra threshold and at the tribunal's end | `26_SCRIPT_CH7.md` — *The Prince-Elector*; `32_SCRIPT_CH13.md` — *The Archseer* |
-| 4 | Ilsa's letter (Ch15 hand-off, Ch19 delivery, Ilsa at the oath); Odessa's drawer of unopened moon-sealed letters (Ch12), so Ch17's Moon Market is a reunion | `34_SCRIPT_CH15.md`, `38_SCRIPT_CH19.md`, `31_SCRIPT_CH12.md` |
-| 5 | Kaito: a message about the Ossuary's iron doors (Ch7); the refugee gate he won't let them lock (Ch11) | `26_SCRIPT_CH7.md`, `30_SCRIPT_CH11.md` |
-| 6 | Captain Brisk gets a reason (a Lowlight lamplighter whose lamps the Shatter put out). **In the game now**: the Ch9 Iron Pit scene, `layouts/story_ch9.py`, map 263 rebuilt. (The Ch9 *script* still has Sable + Teo as the tag pair while the game has Sable + Brisk: Gemini's call which is canon.) | `story_ch9.py` |
-| 7 | Hesper tells the PC what she saw from the lamp room in AF 290 (optional, after the Cathedral echo) | `34_SCRIPT_CH15.md` — *Hesper's Rag* |
-| 8 | Dorian's *Gilded King* playbill on the Gale Post noticeboard (Ch12). Nell: not yet | `31_SCRIPT_CH12.md` |
+| # | Fix | Where it is now | Status |
+|---|---|---|---|
+| 1 | Teo finishes Wenlow's round on the Drownings (or, if Teo was lost, Marisol sits with his glass on rest-days now) | `36_SCRIPT_CH17.md`, Map 821 — *Finishing the Round* | **Voice-Polished & Ready for Map Staging** |
+| 2 | Juno gives Kestrel the Bride Tree blossom in the Air Halls; Juno's call from Verdance before the war; Kestrel tosses it back to her before K8 (both `S971` branches) | `36_SCRIPT_CH17.md` Map 825 — *The Blossom*; `38_SCRIPT_CH19.md` — *A Message from Verdance*; `39_SCRIPT_CH20.md` (K8) | **Voice-Polished & Ready for Map Staging** |
+| 3 | Idris at the Ossuary gate ("Thank you for not obeying me"); Imre at the Antumbra threshold and unveiled at `Dawn on the Athenaeum Steps` | `26_SCRIPT_CH7.md` — *The Prince-Elector*; `32_SCRIPT_CH13.md` — *The Archseer* & *Dawn* | **Voice-Polished & Ready for Map Staging** |
+| 4 | Ilsa's letter (Ch15 hand-off, Ch19 delivery, Ilsa integrated at the Rift Oath); Odessa's drawer of unopened moon-sealed letters (Ch12), paid off in Ch17's Moon Market reunion | `34_SCRIPT_CH15.md`, `38_SCRIPT_CH19.md`, `31_SCRIPT_CH12.md`, `36_SCRIPT_CH17.md` | **Voice-Polished & Ready for Map Staging** |
+| 5 | Kaito: Center Circular message about the Ossuary's iron doors (Ch7); the refugee gate he won't let them lock (Ch11) | `26_SCRIPT_CH7.md`, `30_SCRIPT_CH11.md` | **Voice-Polished & Ready for Map Staging** |
+| 6 | Captain Brisk gets his Lowlight lamplighter motivation; `27_SCRIPT_CH9.md` is now **canon-aligned** with `mapgen/layouts/story_ch9.py` (Sable + Brisk Pit tag pair, while Teo's `:ebb_teo` turn & `:ch9_teo_sable` beam-pin choice remain cleanly preserved) | `27_SCRIPT_CH9.md` & `story_ch9.py` (Map 263 live) | **Voice-Polished & Ready for Map Staging (Live in Ch9)** |
+| 7 | Hesper tells the PC what she saw from the lamp room in AF 290 (optional, after `ECHO-1`) | `34_SCRIPT_CH15.md` — *Hesper's Rag* | **Voice-Polished & Ready for Map Staging** |
+| 8 | Dorian's *Gilded King* reopening playbill on the Gale Post noticeboard (Ch12); **Nell's closing epilogue beat** lettering the orchard slate beside Juno ("best S in Velmora") | `31_SCRIPT_CH12.md`, `40_SCRIPT_CH21.md` | **Voice-Polished & Ready for Map Staging** |
 
-The scenes are in the scripts, marked `NEW 2026-12-11`. Apart from Brisk they are not staged on the maps yet: that is
-the next step (story layers, as for every chapter), once Gemini has polished the lines.
+All 8 weak-spot scenes have been voice-polished in authentic Prismfall register (terse, tactile, zero inline stage directions, every spoken line `<= 145` chars) and are ready for Claude's story-layer map staging. Zero remaining `NEW 2026-12-11` raw drafts in `story/`.
 
 ## The weak spots, worst first
 

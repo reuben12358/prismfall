@@ -147,6 +147,7 @@ flowchart LR
 - **EXACT LOCKED Gym 1 Team (Cap 20, 100% neutral into Grass/Fire/Water):**
   `Tyrogue (17)` · `Mankey (17)` · `Riolu (18)` · `Pawmo (18, Iron Fist)` · `Combusken (19, Speed Boost)` · **Ace: `Sawk (20, Sturdy)`**.
 - **180-Hour Festival Quarterfinal Payoff (Ch20, Lv 95):** No Veteran-Swap — all six titans unleashed: `Machamp (95)` · `Conkeldurr (95)` · `Hawlucha (95)` · `Mienshao (95)` · `Sawk (95, Sturdy)` · **Ace: `Mega Lucario (95)`** *(evolved directly from his Gym 1 Riolu!)*.
+- **Kaito's Proving Dojos (Regional EV-Training Halls):** After returning his Wardguard Captain's cord following AF 285 Marrowgate and declining Valen's council seat, Kaito spent his pension founding open-door cedar proving halls across Velmora's 8 regions (each marked by cedar doors — never iron latches — and a regional chronicle plaque whose Marrowgate reflection unlocks after Ch13's Tribunal, `V134 >= 8`).
 
 ### 2. Dorian Pell — Normal — `LEADER_DORIAN` — Cap `30` *(Spotlight Seal)*
 - **Venue & Field:** **Saltmere Playhouse (Elowen)** · `:GRAND_STAGE`.

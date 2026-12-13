@@ -383,6 +383,22 @@ SE: belt_snap
 MOVE: Kestrel heads west down the Strand Road steps.
 ```
 
+### EV "Sakuga Set-Piece — Accord Center-Ring (`:CH01_KAITO_DOJO_SAKUGA`)" (Map 111 · First Entry, Switch-Gated)
+```
+[First entry into Map 111 — Accord Proving Ring, before Kaito's Five Stances. Two hot-headed rogue challengers shove past the chalk line together, ignoring the dojo etiquette plaque.]
+[name: Rogue Challenger] One badge-holder, two of us! Your fancy Accord rules don't say we have to queue like schoolchildren!
+[name: Rogue Partner] Machamp, Primeape — box his Lucario in and break its guard!
+[Kaito doesn't raise his voice or step back half an inch. His solo LUCARIO plants both heels on the center chalk, calm as cold iron.]
+[portrait: KAITO, neutral] Two against one on borrowed footing. Hold center, Lucario.
+CUTSCENE: pfm_cutscene(:CH01_KAITO_DOJO_SAKUGA)
+  # Live-map Sakuga v3 choreography on Map 111: Machamp & Primeape rush Lucario 2v1 from both flanks;
+  # Lucario holds center, parries both lunges, charges an Aura Sphere, and drops both challengers cleanly!
+[Both rogues recall their stunned Pokémon in flustered silence. Kaito bows once — crisp, unhurried — and waits until they bow back and clear the mat.]
+[portrait: KAITO, neutral] Power without stance shatters on the first counter. That is the Accord way.
+[He glances toward you at the sliding cedar door and taps the five rookie Poké Balls clipped neatly behind his sash.]
+[portrait: KAITO, smug] Don't look nervous, ferry kid. I save Lucario for fools who rush the ring. You get the rookie belt — once you earn the chalk.
+```
+
 ### EV "Kaito's Five Stances — The Dojo Rookie Ladder & Riolu's Trust" (Dojo Courtyard & Side Mats · Bridging Lv 5 → Lv 20)
 ```
 [Inside the sunlit cedar training hall, five numbered wooden plaques hang along the eaves: FOOTING, BREATH, LISTENING, WEIGHT, RETURNING. Kaito Ren leans against a wooden post with his arms folded while four apprentices spar briskly on straw mats.]
@@ -496,6 +512,7 @@ SE: cry_riolu_whine
   [portrait: KAITO, neutral] Careful what doors you push open, kid. Some were bolted for a reason.
 (All branches:)
 [portrait: KAITO, neutral] Head west down the Strand Road to Saltmere. Dorian Pell's stage will teach you rhythm.
+[name: Kaito] My Senior Disciples keep Proving Dojos inside every major city's Pokémon Center — spar them whenever your footing slips.
 [name: Kaito] I'm transferring down to Nadir's Ironreach Pit before summer.
 [portrait: KAITO, sad] Trouble's coming to the lower wards—and Nadir only listens to fists that don't lie.
 [portrait: KAITO, happy] Train hard, \PN. Next time we meet in a ring, I won't swap my belt.

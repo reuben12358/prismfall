@@ -1342,7 +1342,7 @@ def build_400():
         "Directorate Sentry: Strade Works Foundry Floor — authorized shifts and certified engineers only. Keep your lanyard visible on the sorting line.",
     ]))
     E.append(_make_npc('Brink Lookout', (43, 61), 'NPC 08', 'down', [
-        "Lookout: Walk across that steel catwalk over the canal to reach the Bathysphere Works — or head south through the viaduct towers to The Brink!",
+        "Lookout: My shift ends at nine and I still hate that swaying steel catwalk over to the Bathysphere Works. Better than the viaduct south to The Brink, though — wind there takes your hat clean off.",
     ]))
 
     # (k) 2 Verified [FREE] PBS Town Trainers on 400 (100% open sightlines!)

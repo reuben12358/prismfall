@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """
+[SUPERSEDED FOR BATTLE THEMES -> see tools/audio/compose_kestrel_v12_reboot.py]
+Battle themes ("Battle - Kestrel Echoes.ogg" and "Battle - Kestrel Last Stand.ogg")
+were superseded by the single unified "Battle - Kestrel Unbound.ogg" (now rebuilt
+from scratch in tools/audio/compose_kestrel_v12_reboot.py). Retained for historical
+reference and for "Mood - Kestrel Dawn.ogg" (post-battle dawn theme).
+
 Pokémon Prismfall v9 — Original Kestrel Act V Soundtrack Suite
 Composes, renders, mixes, masters, and loop-verifies THREE 100% ORIGINAL
 seamless-looping studio themes sharing Kestrel & Morwen's signature leitmotif:
 
-  1. "Battle - Kestrel Echoes.ogg"      (Fight #1 · 162 BPM · E minor -> G maj -> C#m -> Em)
-  2. "Battle - Kestrel Last Stand.ogg"  (Fight #2 · 172 BPM · D minor -> F min -> Bb/Dm -> Dm)
+  1. "Battle - Kestrel Echoes.ogg"      (SUPERSEDED by Battle - Kestrel Unbound.ogg)
+  2. "Battle - Kestrel Last Stand.ogg"  (SUPERSEDED by Battle - Kestrel Unbound.ogg)
   3. "Mood - Kestrel Dawn.ogg"          (Post-Battle · 76 BPM · D minor -> F major hopeful dawn)
 
 Production Architecture (Zero GM Buzz / Zero Buzzy Sawtooth!):

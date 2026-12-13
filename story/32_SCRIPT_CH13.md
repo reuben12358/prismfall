@@ -66,15 +66,15 @@ Script: Prismfall.checkpoint
 Switch S134 CH13_ANTUMBRA_ENTERED = ON. V134 = 3.
 ```
 
-## Map 743 — Antumbra Threshold: **The Archseer** *(NEW 2026-12-11 — story weak-spot fix #3, design/STORY_WEAK_SPOTS.md)*
+## Map 743 — Antumbra Threshold: **The Archseer** *(Voice-Polished — story weak-spot fix #3, design/STORY_WEAK_SPOTS.md)*
 ```
-[Beyond the inverted mere, a tall pane of smoked glass stands across the road like a door. A figure waits behind it, visible only as a veil and a hand pressed flat to the other side: ARCHSEER IMRE DASK.]
-[name: Imre] The Synod has watched you cross half of Velmora with no Imprint on you at all. The glass doesn't know what to do with you.
-[name: Imre] Antumbra will sit at Ashby's tribunal in Lucent. We see what the others look away from. It is the only thing we are for.
-[name: Imre] Whatever is found there, we will say it aloud. Even if it is about one of us.
-[The hand lifts from the glass. The pane clears, and the road beyond it is open.]
+[Past the inverted mere, a tall pane of smoked mirror-glass stands square across the flagstones like an unhinged door. Behind it waits a veiled silhouette with one bare palm pressed flat against the cool glass: ARCHSEER IMRE DASK.]
+[name: Imre] The Synod watched you cross half of Velmora carrying no Imprint at all. Our glass does not know how to hold your reflection.
+[name: Imre] Antumbra will sit at Ashby's tribunal in Lucent. Six crowns look away when the record turns ugly; looking is the only work we have.
+[name: Imre] Whatever lies under that glass floor, we will speak it aloud. Even if the name belongs to one of us.
+[The bare palm lifts cleanly from the smoked glass. The pane clears to empty air, leaving the white road to Lucent open.]
 ```
-- **At the tribunal's end** (`Dawn on the Athenaeum Steps`): `[name: Imre] [from the back of the hall, unveiled for one line] The Synod saw the Fault before you did. We will be watching what you do with it.`
+- *(Payoff staged below at the Tribunal's close in `Dawn on the Athenaeum Steps`.)*
 
 ## Map 755 Widdershins Walk → Lucent (`340–345`, `:MINDSCAPE`) (`V134 == 3 → 4`)
 ```
@@ -396,6 +396,26 @@ Switch S136 CH13_TRIBUNAL_DONE = ON. V134 = 8.
 
 ---
 
+### Map 343 — Lucent, Tribunal Ward: **Verdict vs. Fang (`:CH13_ILSA_VS_SIGRUN_SAKUGA`)** *(Switch-Gated, Outside Glass Court Rotunda)*
+```
+[Between sessions, the Accord Council spills fractured onto Map 343's Golden Tribunal Medallion Plaza outside the Glass Court Rotunda. Envoys shout over each other while clerks clutch unsealed writs. Halfway down the marble stairs, SIGRUN ASHFALL turns sharply on ILSA MARR — both hands already on their belt clasps.]
+[portrait: SIGRUN, angry] Fifteen years of Marrowgate buried under white wax, and you're still asking everyone to keep their voices down?!
+[portrait: ILSA, neutral] Lower your chin, Sigrun. Screaming in the courtyard hands Voss the entire continent by sundown.
+[portrait: SIGRUN, angry] Then let's see what your court rules are worth without your father's seal! Garchomp — Dragon Rush!
+[Ilsa's jaw locks clean. Her Keystone flashes cold lilac as Mega Gardevoir glides out onto the medallion.]
+[portrait: ILSA, angry] Gardevoir — Moonblast!
+CUTSCENE: pfm_cutscene(:CH13_ILSA_VS_SIGRUN_SAKUGA)
+  # Live-map Sakuga v3 choreography on Map 343 Golden Tribunal Medallion Plaza:
+  # Ilsa's Mega Gardevoir (Moonblast) and Sigrun's Garchomp (Dragon Rush) lock in a blinding mid-courtyard clash
+  # that fractures the marble medallion before both Wardens pull their aces back one breath short of drawing blood!
+[Glass dust drifts down over the cracked medallion. Neither Warden moves forward. Behind their anger sits the heavy quiet of two women raised under the same Sovereign's shadow.]
+[portrait: SIGRUN, angry] Keep your gilded verdicts, Ilsa. Truth isn't voted on.
+[portrait: ILSA, neutral] And impulse isn't justice, Sigrun.
+[Sigrun recalls Garchomp without looking back and strides toward the east gate — leaving Ilsa standing alone over the cracked marble, fingers white around her unpinned earmuffs. Bridges directly to Ilsa's Ch15 letter and Ch19 Oath!]
+```
+
+---
+
 ### **THE FAULT** (`V134 == 8 → 9`, `S137`) — Meridian Test-Fires the Arbiter Engine!
 ```
 [Evening session. Valen lifts his white seal with a trembling bare right hand to close the court record—when water in every glass carafe begins shivering in tight concentric rings!]
@@ -444,6 +464,8 @@ Switch S137 CH13_FAULT = ON. V134 = 9.
 ## Dawn on the Athenaeum Steps — **"Father's Secret Articles"** (**END OF ACT III**, `V134 == 9 → 10`)
 ```
 [Cold dawn glitters across shattered mirror-panes on Lucent's marble steps. Overhead, the upside-down Speculum carries a vast jagged fissure from spire to spire. Far across the southern horizon, an eerie grey haze rises where the sea drained out of Zenith's Sump.]
+[Near the shattered gallery doors, ARCHSEER IMRE DASK stands unveiled for a single breath — pale eyes clear as rainwater — before drawing the grey veil back across their brow.]
+[name: Imre] The Synod saw the Fault coming before the first glass broke. We will be watching what you do with it.
 [Waiting near the lower colonnade stands KAITO REN beside his tall, quiet LUCARIO—who steps smoothly over and rests one blue paw gently against your foreign Starter's shoulder, remembering the sunlit dojo floor a hundred miles back.]
 [if choice(:kaito_marrowgate) == :testify]
   [portrait: KAITO, neutral] First morning in fifteen years I woke up without checking the latch on my door, \PN.

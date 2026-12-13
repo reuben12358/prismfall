@@ -1887,13 +1887,22 @@ def frame_pages(k, gfx, cmds, solid=False):
     return pages
 
 
-def gust_pages(parity, tile):
+_GUST_EXAMS = (
+    'Salt spray, frozen solid in mid-air. Every droplet hangs exactly where it hung five seconds ago.',
+    'A wall of sea-mist locked rigid mid-gust. Cold brine beads on your knuckles without ever falling.',
+    'Crystallized wind off the salt flat. Step in rhythm with the wagon, and the gust clears a breath later.',
+    'White sea-foam suspended waist-high like blown glass — humming softly until the next step turns the clock.',
+)
+
+
+def gust_pages(parity, tile, idx=0):
     """a frozen salt gust: solid on the frames of the given parity (0: frames 0, 2, 4; 1: frames 1, 3), gone otherwise"""
     pages = []
     for j in range(5):
         pg = {'cond': {'var': ['D8_FRAME', j]}} if j else {}
         if j % 2 == parity:
-            pg.update({'graphic': {'tile': tile}, 'trigger': 'action', 'commands': ['Salt spray, frozen in mid-air. It hangs exactly where it hung a moment ago.']})
+            txt = _GUST_EXAMS[(idx + j) % len(_GUST_EXAMS)]
+            pg.update({'graphic': {'tile': tile}, 'trigger': 'action', 'commands': [txt]})
         else:
             pg.update({'through': True, 'commands': []})
         pages.append(pg)
@@ -1972,7 +1981,7 @@ def build_568():
     walls = [(23, y, 0) for y in range(2, 16)] + [(26, y, 1) for y in range(2, 16)] + [(x, 22, 0) for x in (3, 4, 5)] + [(x, 24, 1) for x in (3, 4, 5)]
     for i, (x, y, par) in enumerate(walls):
         if m.cls[y, x] in 'Sdw.s':
-            ev.append({'type': 'event', 'name': 'Frozen gust %d' % (i + 1), 'at': [x, y], 'fixed': True, 'pages': gust_pages(par, gtile)})
+            ev.append({'type': 'event', 'name': 'Frozen gust %d' % (i + 1), 'at': [x, y], 'fixed': True, 'pages': gust_pages(par, gtile, idx=i)})
     ev += [item((31, 9), 'TM10'), item((4, 25), 'BLEEDSHARD') if False else
            obj('Bleed Shard', (4, 25), ['A shard of something like glass, pink at the edges, humming one note.',
                                          {'if': '!pfm?(:bleed_shard_3)', 'then': [{'se': 'Mining item get'}, {'script': 'pfm_flash(255, 180, 225, 10, 140)'}, {'script': 'pfm_set(:bleed_shard_3)'}, 'Bleed Shard #3. You pocket it. It keeps humming.'],

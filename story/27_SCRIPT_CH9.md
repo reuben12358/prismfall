@@ -352,29 +352,38 @@ SE: Feedback shriek across the brass horns! SABLE'S voice blasts across ten thou
 [portrait: SABLE, smug] Voting to hand Nadir to Meridian?! Allow the Hammer to cast the deciding vote!
 [A red-violet alarm strobe ignites around the central FIST PLATE RELIQUARY on the upper ring — clamped inside a pulsing obsidian PLATE SPLITTER!]
 [portrait: KAITO, angry] Evacuate the lower stands! Wardens — shield the galleries!
-[Sable drops onto the Pit floor flanked by Teo and Hammer operatives to block the reliquary stair! Kestrel darts straight to your left shoulder, Doublade flaring blue!]
-[portrait: KESTREL, angry] That's the woman from the shafts! We break through her NOW!
+[Sable drops onto the Pit floor flanked by Hollow Admin CAPTAIN BRISK and Hammer porters to seal the reliquary stair — while Teo moves with the upper scaffolding crew! Kestrel vaults straight to your left shoulder, Doublade flaring blue!]
+[portrait: KESTREL, angry] That's not him. That's NOT the Mourner. That's the Hammer.
+[name: Kestrel] With me. Now. Don't argue.
+[portrait: SABLE, happy] Oh, it's the walking one, and the Vane boy.
+[name: Sable] This is going to be a lovely story afterward. I'll tell it on every screen in Velmora.
+[Captain Brisk steps evenly beside her, brass oil-lighter clipped to his coat, eyes hollow and steady.]
+[name: Captain Brisk] Until they listen.
+[name: Captain Brisk] Lowlight had nine hundred street lamps. I lit forty of them every night, for eleven years.
+[name: Captain Brisk] The Shatter put every one of them out. Meridian sent us a form.
 ```
 ```
-WARNING: PAST-CAP TAG BATTLE! Sable & Teo/Hammer field Lv 58–60 Pokémon (Player Cap: 56)!
+WARNING: PAST-CAP TAG BATTLE! Sable & Captain Brisk field Lv 58–60 Pokémon (Player Cap: 56)!
 TAG BATTLE: PC + KESTREL (Scizor 58, Counter-Starter 58, Doublade 59)
         vs. HOLLOW_SABLE "Sable" (Weavile 58, Toxicroak 59, Drapion 60)
-          + HOLLOW_TEO "Teo" (Sharpedo 58, Crawdaunt 58, Golisopod 59)
-Field: :COLOSSEUM.
+          + HOLLOW_ADMIN "Captain Brisk" (Ariados 58, Skuntank 58, Krookodile 59)
+Field: :COLOSSEUM. *(Canon-aligned with mapgen/layouts/story_ch9.py — Weak Spot #6 resolved!)*
 ```
-**[DELAYED ACT I CHOICE PAYOFF — `:ebb_teo`!]**
+**[DELAYED ACT I CHOICE PAYOFF — `:ebb_teo` (Feeding Directly Into `:ch9_teo_sable`)!]**
 ```
+[As Sable & Brisk fall back beneath a collapsing half-gallery, the Splitter's violet whine shakes the upper scaffolding right above Juno, Marisol, and Wenlow!]
 [if :ebb_teo == :cover || :ebb_teo == :talk_down]
-  [Mid-battle, the Splitter's violet whine shakes the upper gallery directly above Juno and Wenlow!]
+  [On the upper catwalk, TEO freezes staring at the pulsing obsidian clamp — his hand dropping off his belt.]
   [portrait: TEO, shocked] Wait — Sable! You told us that was a lamp-breaker! That's a PLATE SPLITTER!
   [name: Teo] My sister's in those stands! Wenlow's right there!
-  [portrait: SABLE, smug] Acceptable margin, dock-boy. Finish them!
-  [portrait: TEO, angry] Like hell! Sharpedo — Golisopod — TURN ON HER!
-  [Teo pivots mid-battle and drives his own Pokémon straight into Sable's flank! Sable curses softly and unleashes her Hammer Lieutenant's Krookodile 58, Skuntank 59, Grimmsnarl 59 to cover her retreat toward the reliquary!]
-  [Wenlow rushes straight through the smoke to pull his bleeding childhood friend clear of falling stone!]
+  [portrait: SABLE, smug] Acceptable margin, dock-boy. Keep moving!
+  [portrait: TEO, angry] Like hell! Sharpedo — Golisopod — clear the upper stair! Get the crowd back!
+  [Teo breaks ranks straight toward the shaking scaffolding to pull dock-folk clear — just as a heavy steel tie-beam shears loose above him!]
 [else]
-  [Teo fights bitterly beside Sable until his squad falls back into the collapsing scaffolding!]
-[WIN: Sable leaps back toward the Meridian service tunnel as falling rock seals the lower stair — leaving only you racing up the upper gallery toward the reliquary!]
+  [Teo holds the upper catwalk bitterly beside the retreating Hammer crew until the collapsing gallery drops a steel beam across his path!]
+[WIN: Half the gallery stair collapses in dust; Kestrel vaults ahead shouting for you to climb while Dr. Corvin Mott sprints over the rubble to patch your team up before the reliquary!]
+[portrait: CORVIN, deadpan] Hold still. I'm not asking.
+[name: Corvin] There. Now go and get hurt somewhere else.
 V130 = 8.
 ```
 

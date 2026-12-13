@@ -30,14 +30,9 @@ developer test arena (990) keeps its field-id labels on purpose.
 Object labels in capitals keep their description (`PHOTO (on the floor, boot-printed): ...`): that is what the
 player is looking at, not a stage direction. Letters keep their length.
 
-## Left for Gemini (voice calls, not mechanical)
-- **Floor codes in speech** (14 lines): `Crush Girl Rhona: You made it past the counterweight winches on 1F? Good -
-  down here on B1F we don't pull punches!` Signs may say B1F; people say "down here", "upstairs", "the lower
-  gallery". Maps 645, 665, 684, 685, 704, 744, 884, 891.
-- **Signpost NPCs that read like a menu**: `Elowen Wayfarer: The rainbow mist over Prism Falls is thick across the
-  eastern downs right now — rest in Lanternroot before heading toward Verdance!` A hint is better as a person's
-  worry or habit ("I always sleep at Lanternroot before the mist. Lost a cart in it once.").
-- **Puzzle examine text repeated word for word** (85 frozen salt-spray tiles, 40 casting trenches): fine as
-  feedback, but two or three variants per puzzle would make the rooms feel less like a spreadsheet.
-- The new scenes written for the story weak spots (`design/STORY_WEAK_SPOTS.md`) are first drafts in the scripts;
-  polish them in voice.
+## Left for Gemini (voice calls, not mechanical) — **ALL COMPLETED (2026-12-13)**
+- **Floor codes in speech** (**DONE** — 19 spoken lines fixed across all 8 target maps `645, 665, 684, 685, 704, 744, 884, 891` PLUS bonus spoken floor codes in `680, 746, 760, 764, 784`): rewritten into natural spoken speech ("down here in the sump", "on the floor below", "upstairs", "in the pit", "the upper gallery", "the lower stairwell", "the deep shaft") across `batch6f_miasma_fen_caverns.py`, `batch6e_cinderhorn_volcano.py`, `batch6g_ironreach_quarry_echo.py`, `batch6g_rootdeep_lanternroot.py`, `batch6h_frostfang_snowbriar.py`, `batch6c_zenith_spire.py`, `batch6j_geode_yesterdays.py`, `batch6j_widdershins_kingsmead_barrows.py`, `batch6k_darkglass_stonesleep.py`, `sovereigns_ascent.py`, and `pilgrim_approach.py`.
+- **Signpost NPCs that read like a menu** (**DONE**): rewrote `Elowen Wayfarer`, `Road Warden`, and `Elowen Pilgrim` (`batch6g_rootdeep_lanternroot.py`), `Borderland Wayfarer`, `Mirror-Watch Guide`, and `Twilight Wayfarer` — also removing raw `:MINDSCAPE` / `:INVERSE` field tokens from NPC speech (`batch6c_looking_glass.py`), `Lantern Acolyte` & `Moor Wayfarer` (`gravenmoor_town.py`), `Causeway Watch` (`mirefen_town.py`), and `Brink Lookout` (`cogsworth_town.py`) into authentic human habits, worries, and local gossip while keeping every gameplay hint clear.
+- **Puzzle examine text repeated word for word** (**DONE**): rotated 4 evocative in-world frozen salt-spray strings across tile index & step-clock frame in `routes_craft.py` (`gust_pages`, Map `568`), and rotated 4 empty-trench, 3 molten-trench, and 3 sub-foundry mould-pit strings across coordinates in `cindervault_gym.py` (`_channel_tile_event` & `_mould_tile_event`, Maps `250–252`).
+- **Story weak-spot drafts** (**DONE**): all 8 weak-spot scenes in `design/STORY_WEAK_SPOTS.md` (including Captain Brisk Ch9 canon alignment and Nell's Ch21 epilogue beat) voice-polished in `story/` and ready for Claude's story-layer staging.
+- *Map rebuild note (Law 12):* All 17 edited `mapgen/layouts/*.py` files pass `python3 -m py_compile`. See `gemini_recommends/2026-12-13_story-weakspots-voice-and-sakuga-beats/PROPOSAL.md` for the exact rebuild list (so Claude can re-run story layers `story_ch*.py` + `story_zz_dialogue_pass.py` cleanly after regenerating).

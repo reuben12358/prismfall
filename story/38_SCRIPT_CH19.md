@@ -90,16 +90,15 @@ V140 = 2.
 
 ---
 
-## Map 462 — Wyrmrest Citadel, the Rider Stairs: **Ilsa's Letter** *(NEW 2026-12-11 — story weak-spot fix #4, design/STORY_WEAK_SPOTS.md)*
+## Map 462 — Wyrmrest Citadel, the Rider Stairs: **Ilsa's Letter** *(Voice-Polished — story weak-spot fix #4, design/STORY_WEAK_SPOTS.md)*
 ```
-[SIGRUN takes the grey-sealed letter from you, sees the wax, and goes very still.]
-[portrait: SIGRUN, neutral] Lucent wax. She sent it with you because she knew I'd burn anything else.
-[She breaks the seal anyway. Reads it once, fast. Reads it again slowly.]
-[portrait: SIGRUN, sad] She writes the way she talks. Too fast, and only the true parts.
-[She folds it twice and slides it inside her breastplate, over her heart.]
-[name: Sigrun] Tell her — no. I'll tell her myself. After the oath.
+[SIGRUN takes the slim grey-wax packet from your hand — not the quick Corviknight courier slip from the parapet, but the real letter Ilsa couldn't trust to the post. Seeing Lucent's plain wax, Sigrun goes stone-still.]
+[portrait: SIGRUN, neutral] Lucent wax. Sent by your hand because she knew I'd feed anything from the post straight to the brazier.
+[She cracks the seal with one thumbnail anyway. Reads it once, fast. Reads it a second time, much slower.]
+[portrait: SIGRUN, sad] Writes the exact way she talks. Too fast, too neat, and only the parts that sting.
+[She folds the sheet twice along the crease and slides it inside her dragonhide breastplate, flat over her ribs.]
+[portrait: SIGRUN, neutral] Tell her — no. Leave it. I'll answer her myself once the fire's done with us.
 ```
-- **At the Oath** (`864/865`): `[Behind the gathered riders, a figure in white earmuffs has come up the Rift path: ILSA. She doesn't come closer. She stays for the whole oath, and when Sigrun rises, Ilsa is the first to look away — and the only one Sigrun looks for.]`
 
 ## Maps 864/865 — Wyrmscar Rift: **Sigrun's Confession & The Oath** (`V140 == 2 → 3`, `S153` — Key Event 1)
 A canyon of red glass and ancient dragon-ribs (`864 :CAVE → 865 :DRAGONS_DEN`). 2 Dragon Tamers (`Lv 88`: Riders Hjal & Ama). **Glassfall Sliver #4** glints inside an old dragon hoard.
@@ -119,6 +118,7 @@ A canyon of red glass and ancient dragon-ribs (`864 :CAVE → 865 :DRAGONS_DEN`)
 ### **The Draco Brazier (`CHOICE :ch19_oath` & `GO_LIARS_PYRE`)**
 ```
 [At the Rift's cathedral heart roars a towering brazier of blinding white flame beneath the empty Draco Plate niche. Your foreign Starter steps softly out from behind your ankle, ears lifted toward the heat without flinching.]
+[At the back edge of the gathered riders, out of the firelight, stands a solitary figure in Lucent wool with white earmuffs hanging loose at her throat: ILSA MARR. She never steps closer. She stays for the entire oath, and when Sigrun rises from the knee, Ilsa is the first to look away — and the only face in the canyon Sigrun looks for.]
 [portrait: SIGRUN, neutral] No speeches, no Accord polish. Say aloud what you mean to do with the Plates at Crownhaven.
 [name: Sigrun] In Ashkaar, the white fire is our oldest court. Reshiram's breath doesn't care how noble your voice sounds — it only knows whether your chest believes your tongue.
 > "I'm going to give them back." (return)
@@ -249,12 +249,12 @@ V140 = 6.
 
 ---
 
-## Wyrmrest Gate: **A Message from Verdance** *(NEW 2026-12-11 — story weak-spot fix #2, design/STORY_WEAK_SPOTS.md)*
+## Wyrmrest Gate: **A Message from Verdance** *(Voice-Polished — story weak-spot fix #2, design/STORY_WEAK_SPOTS.md)*
 ```
-[The Center Circular on your belt chirps once. JUNO.]
-[portrait: JUNO, sad] Kestrel stood at the Verdance gate last night. An hour, maybe more. He didn't come in.
-[name: Juno] He had the blossom in his hand the whole time. Still white.
-[name: Juno] Come home in one piece, \PN. Both of you.
+[At Wyrmrest's cold stone arch, your Center Circular chirps once. JUNO — wind rustling the Bride Tree behind her voice.]
+[portrait: JUNO, sad] Kestrel stood outside Verdance's gate last night. Over an hour. Never touched the latch.
+[name: Juno] He held that blossom between his fingers the whole time. Still white, not a crease on the petals.
+[portrait: JUNO, neutral] Don't do anything heroic on those dunes, \PN. Just come back in one piece. Both of you.
 ```
 
 ## Maps 920, 924 & 925 — **The Vanguard Lines & Partner Tag Battle** (`V140 == 6 → 7`)

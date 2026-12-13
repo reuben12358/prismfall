@@ -1575,12 +1575,12 @@ def build_381():
         rest_names=('Hearth Rest Bench W', 'Hearth Rest Bench E'),
         extra_events=[
             _make_npc('Lantern Acolyte', s0, 'trainer_CHANNELER', 'right', [
-                "Lantern Acolyte: Inside the Hollow Cathedral, Warden Ysolde fights a Double Battle under the Hollow Cathedral Field.",
-                "Lantern Acolyte: Ghost moves chime louder in that nave, and Magical Seeds grant Ghost typing and Special Defense. Bring a partner who watches your flank!",
+                "Lantern Acolyte: Warden Ysolde never fights one-on-one in the Cathedral — she says grief doesn't come alone, and neither should a challenger.",
+                "Lantern Acolyte: Ghost moves ring loud off those vaulted stones, and folks swear Magical Seeds turn your partner half-spectral inside. Watch your flank.",
             ]),
             _make_npc('Moor Wayfarer', s1, 'NPC 14', 'left', [
-                "Wayfarer: The bells in Gravenmoor sound like they're ringing from two centuries ago.",
-                "Wayfarer: If you haven't climbed up to Vane Hall yet, take the north-west stairs — Ysolde won't unbar the Cathedral until Kestrel's finished walking his old house.",
+                "Wayfarer: Bells here sound two centuries behind the clock. Gives me the shivers every time I stop to tie my laces.",
+                "Wayfarer: Saw the Vane boy climbing the north-west stairs to his old house earlier. Ysolde won't unbar the Cathedral until he's done walking those rooms.",
             ]),
         ],
         tone=[-10, -12, 8, 12],

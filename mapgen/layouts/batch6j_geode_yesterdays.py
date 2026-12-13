@@ -436,7 +436,7 @@ def build_764():
         '  pbFadeOutIn do\n'
         '    $player.heal_party if $player\n'
         '  end\n'
-        '  pbMessage(_INTL("Tamsen: Remember — tune the West Quartz Prism first to clear the bridge, then the East Tourmaline Prism to open the B1F stairwell!"))\n'
+        '  pbMessage(_INTL("Tamsen: Remember — tune the West Quartz Prism first to clear the bridge, then the East Tourmaline Prism to open the lower stairwell!"))\n'
         'end'
     )
     E.append({

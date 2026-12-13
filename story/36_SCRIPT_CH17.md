@@ -46,30 +46,31 @@
 [portrait: ROOK, happy] Look at you, sounding like Professor Larch already. Deal. One message every night — zero sponsors, zero filter.
 [He gives your shoulder one tight squeeze, knuckles white on the iron gate, and rides the creaking cage back up into Zenith's glare. Your Starter nudges your palm once before stepping back beside your boots.]
 ```
-## Map 821 — The Drownings: **Finishing the Round** *(NEW 2026-12-11 — story weak-spot fix #1, design/STORY_WEAK_SPOTS.md)* *(STRICT NO-JOKES ZONE)*
+## Map 821 — The Drownings: **Finishing the Round** *(Voice-Polished — story weak-spot fix #1, design/STORY_WEAK_SPOTS.md)* *(STRICT NO-JOKES ZONE)*
 ```
 [if TEO_SAVED]
-  [Map 821 — The Drownings. Stranded fishing boats list in the drained mud. On an upturned hull sits TEO, a faint frost of glass still on his fingertips, an Ebbmouth bandage tin open beside him — the same dented make as Wenlow's. A Wingull with a torn wing waits on his knee.]
-  [name: Teo] Don't. I know. Marisol called before the lift crews did.
-  [He winds gauze round the Wingull's wing, slow and much too careful, the way somebody showed him once.]
-  [name: Teo] He pulled the beam off my leg at Ironreach. Him and you. He was shaking so hard he dropped his tin twice.
-  [name: Teo] Then he went home to the Quiet Ward and stood in a doorway for a girl he'd never met.
-  [The Wingull tests its wing. Teo doesn't let go of it yet.]
+  [Map 821 — The Drownings. Stranded fishing skiffs tilt sideways in the drained mud. On an upturned hull sits TEO, a pale frost of old glass still edging his knuckles, an Ebbmouth bandage tin open beside him — the exact dented tin Wenlow carried. A Wingull with a torn primary waits steady on his knee.]
+  [portrait: TEO, sad] Don't say it. I know. Mari called me before the lift crews even stopped shouting.
+  [He winds linen gauze around the Wingull's wing, slow and stubbornly neat, the way Wenlow taught him on Ebbmouth's quay.]
+  [name: Teo] He hauled that steel beam off my leg at Ironreach. Him and you. Shaking so hard he dropped his tin twice in the dust.
+  [name: Teo] Then he walked back to the Quiet Ward and stood in a doorway for a girl whose name he didn't even know.
+  [The Wingull spreads its wrapped wing once. Teo keeps one careful thumb on its shoulder a second longer.]
   > "He'd want you to finish the round."
     \pf[PLAYER, sad] He'd want you to finish the round.
-    [name: Teo] [a short, wet laugh] He'd want me to stop tying it so tight. ...Yeah. I'm doing every boat on this bank. Every one he'd have stopped at.
+    [Teo lets out one short, rough breath that almost becomes a laugh and stops halfway.]
+    [portrait: TEO, neutral] He'd tell me I tied the knot too tight. ...Yeah. I'm checking every hull on this bank. Every boat he'd have stopped at.
   > "Come down to Underveil with me."
     \pf[PLAYER, neutral] Come down to Underveil with me.
-    [name: Teo] Not yet. Somebody has to do the boring part. That was always his job. It's mine now.
-  [He lifts the Wingull into the smoke-grey air. It flaps twice, unsteady, and holds.]
-  [name: Teo] Tell Dr. Mott the Ebbmouth docks still need a medic. Tell him I'm learning.
+    [portrait: TEO, neutral] Not yet. Somebody has to do the boring part while you fight the big fights. That was always his job. Guess it's mine now.
+  [He lifts the Wingull into the grey harbor draft. It beats twice, unsteady, and catches the wind.]
+  [portrait: TEO, sad] Tell Dr. Mott the Ebbmouth docks still owe him an apprentice. Tell him I'm learning.
 [else]
-  [Map 821 — The Drownings. MARISOL stands knee-deep in the drained mud beside a stranded Ebb Guild skiff, sleeves rolled, the Union whistle silent round her neck.]
-  [name: Marisol] Wenlow came down to Ebbmouth every rest-day. Sat with Teo's glass on the quay and talked to it like it could hear.
-  [name: Marisol] Told it about the clinic. The noodles. You.
-  [She watches the smoke climb out of Nadir and doesn't wipe her face.]
-  [name: Marisol] Nobody's going to talk to my brother on rest-days now. So I will.
-  [name: Marisol] Go on. Underveil's waiting, and I've got boats to right.
+  [Map 821 — The Drownings. MARISOL stands knee-deep in black tidal silt beside a canted Ebb Guild skiff, sleeves rolled to the elbows, her brass union whistle hanging silent against her collar.]
+  [portrait: MARISOL, sad] Wenlow came back to Ebbmouth every rest-day. Sat by Teo's glass on the quay and talked to it like my brother could answer.
+  [name: Marisol] Told him about Corvin's clinic. The noodle pot. You.
+  [She watches the thin column of Nadir smoke climb past the cliff rim and does not wipe her cheek.]
+  [portrait: MARISOL, neutral] Nobody's left to sit with my brother on rest-days now. So I'll take the bench.
+  [name: Marisol] Go on. Underveil needs you, and I've got hulls to right before the tide remembers where it belongs.
 ```
 
 - **The Brink (`832`, `:STORMFRONT`):** Cliff lip overlooking drained mud-flats where the Sump once stood, exposing drowned Aurelian spires below Underveil; **Glassfall Sliver #1**; 2 trainers (`Lv 81`: Bird Keeper Wren, Ace Trainer Ottoline).
@@ -135,7 +136,9 @@ V138 = 1.
 [portrait: NYX, deadpan] Three minutes late, Gale. Did the updrafts scuff your goggles, or did you stop to admire yourself in a puddle?
 [portrait: ODESSA, neutral] Had to dodge two Meridian air-skiffs over the Brink and a rookery of angry Honchkrow — which, for the record, sounded a lot like you when you're hungry.
 [Odessa drops smoothly down to the crate stack, grinning too wide while her eyes sweep over the scorched stalls and the soot smudged across Nyx's collarbone.]
-[portrait: ODESSA, sad] ...Hey. You actually intact under all that velvet, Calloway?
+[portrait: NYX, neutral] ...Wait. You kept them, then. Every grey envelope, every black crescent seal.
+[Odessa freezes half a beat, eyes flicking sharply to you and back to Nyx before she covers it with a crooked smirk.]
+[portrait: ODESSA, sad] Gale Post doesn't throw mail out, Calloway. ...Hey. You actually intact under all that velvet?
 [portrait: NYX, neutral] Intact enough to notice your left wing-strap is frayed. Fix it before dusk or I'll send Weavile up there to ground you myself.
 [portrait: ODESSA, smug] Look at her, caring in public. Careful — ruin your brand. Next crate's at dusk. Keep your neck whole till then, Nyx.
 [Odessa vaults back onto her Corviknight's harness-rope and vanishes into the cavern rafters — hooking CB_ODESSA_NYX_2!]
@@ -186,10 +189,26 @@ Switch S149 CH17_NADIR_INDEPENDENT = ON. Variable V111 NADIR_STATE = 3. V138 = 3
 - `430` Vestibule (sight in darkness) · `431` Gallery of Shadows · `432` Vault (knowledge shifts walls) · `433` Arena · `434` The Ledger (optional Mastery: Magical Seed ×2 + Black Glasses).
 - **Gym 16 Trainers (6, Lv 82–85):** Burglar ×2, Gambler, Rocker, Hollow Defector, Informant.
 
+### Map 433 — First Entry: **Shadows Bite First (`:CH17_NYX_SAKUGA`)** *(Switch-Gated, Before Gym 16 Battle)*
+```
+[The instant you step through the obsidian doors of Map 433 — Hall of Whispers, a Meridian Directorate breach-officer blows the side grate inward behind a red-collared, overclocked GOLURK! Heavy stone feet stomp straight onto Nyx's crimson carpet, its core whistling with crimson Flash Cannon static.]
+[name: Directorate Breacher] Warden Calloway! Underveil's unauthorized broadcast is over! Golurk — Shadow Punch, flatten the dais!
+[Unhurried, NYX steps down the crimson carpet without even unbuttoning her velvet coat. A smirk touches one corner of her mouth.]
+[portrait: NYX, smug] Muddy boots on my runner, and a collared tin soldier to boot. Zoroark, Weavile — show him the door.
+CUTSCENE: pfm_cutscene(:CH17_NYX_SAKUGA)
+  # Live-map Sakuga v3 choreography on Map 433 Hall of Whispers crimson carpet:
+  # Overclocked Golurk swings Shadow Punch and charges Flash Cannon; Nyx's Zoroark shatters its aim with Illusion & Night Daze,
+  # while Weavile weaves through the blast with Ice Shard and finishes it cleanly with a crimson-silver Night Slash!
+[The overclocked Golurk crashes to one knee, collar sparking dead; the rattled Directorate officer recalls it in a panic and scrambles back up the freight grate.]
+[portrait: NYX, smug] Tell Voss his freight-shaft toys cost more than they're worth.
+[portrait: NYX, neutral] Down here, shadows bite first.
+```
+
 ### Map 433 — Warden Nyx Calloway (`Dark`, Double Battle, Full 6-Mon · Cap `86`)
 ```
-[A circular obsidian floor lit only by hanging crescent mirrors. Nyx leans lazily against the far pillar, velvet coat unpinned, her Umbreon and Weavile pacing twin circles through the shadows.]
-[portrait: NYX, smug] Sixteen doors down, sweetheart, and you still walk into a dark room without checking the corners.
+[A circular obsidian floor lit only by hanging crescent mirrors, a fresh scorch-mark still cooling along the crimson carpet. Nyx leans lazily against the far pillar, velvet coat unpinned, her Umbreon and Weavile pacing twin circles through the shadows.]
+[portrait: NYX, smug] Forgive the scorch-mark on the carpet, sweetheart — Meridian's house-call left soot on my hem.
+[name: Nyx] Sixteen doors down, and you still walk into a dark room right behind a Directorate raid without checking the corners.
 [portrait: NYX, neutral] Nothing on my floor is what it looks like. Not the shadows, not the mirrors, not me — and certainly not whatever is sitting quietly behind your ribs.
 [name: Nyx] If you're diving into drowned Aurelia tonight, you need eyes that don't blink when a lie smiles at you.
 [portrait: NYX, smug] Let's see which of us hides better in the dark.
@@ -278,23 +297,24 @@ V138 = 7.
 
 ---
 
-## Map 825 — Aurelia, the Air Halls: **The Blossom** *(NEW 2026-12-11 — story weak-spot fix #2, design/STORY_WEAK_SPOTS.md)*
+## Map 825 — Aurelia, the Air Halls: **The Blossom** *(Voice-Polished — story weak-spot fix #2, design/STORY_WEAK_SPOTS.md)*
 ```
-[Map 825 — a drowned colonnade, air pockets glittering against the ceiling. JUNO waits by a pillar, a Bride Tree blossom pinned at her collar. Footsteps on the wet marble behind you: KESTREL, the Resonance Gauntlet dark on his left arm.]
-[portrait: KESTREL, neutral] Voss wants \PN kept out of the Sun Court. I'm telling you so you can ignore it.
-[portrait: JUNO, neutral] You came all the way down here to tell us something we'd ignore.
+[Map 825 — a drowned stone colonnade, silver air-pockets trembling against the vaulted ceiling. JUNO waits beside a fluted pillar with a single white Bride Tree blossom pinned to her collar. Slow boots echo on wet marble behind you: KESTREL, the Meridian Resonance Gauntlet humming low and dark along his left sleeve.]
+[portrait: KESTREL, neutral] Voss wants \PN kept clear of the Sun Court. I'm telling you early so you can ignore it properly.
+[portrait: JUNO, neutral] You climbed all the way under the sea to hand us an order you knew we'd ignore.
 [portrait: KESTREL, sad] ...Yeah.
-[Juno unpins the blossom and holds it out. Kestrel doesn't take it.]
-[name: Juno] It's from the Bride Tree. It never wilts. Aunt Elin always said that was the saddest thing about it.
-[name: Juno] Keep it till you're ready to let something go. Then give it back.
-[Kestrel takes it. He turns it once in the Gauntlet's brass fingers, careful of the petals, then walks back up into the dark without another word.]
-[portrait: JUNO, sad] He held it like it might break.
+[Juno unpins the white blossom from her collar and holds it out across the wet stone. Kestrel stares at it without moving his hand.]
+[portrait: JUNO, sad] Plucked from the Bride Tree. Never wilts, never drops. Aunt Elin always said that was the cruelest trick about it.
+[name: Juno] Hold onto it until you're ready to let something go. Then give it back to me.
+[Kestrel reaches out with his gauntleted left hand and lifts the stem between two brass-plated fingers — absurdly gentle with the petals — before turning back up the dark stair without another word.]
+[portrait: JUNO, sad] He held it like one wrong squeeze would crush it.
 > "He'll give it back."
   \pf[PLAYER, happy] He'll give it back.
-  [portrait: JUNO, happy] [quietly] I know. I just don't know what it'll cost him.
+  [Juno watches the empty stair for a long second, her fingers still resting where the pin was.]
+  [portrait: JUNO, happy] I know he will. I just don't know what he's going to have to break first.
 > "Are you all right?"
   \pf[PLAYER, neutral] Are you all right?
-  [portrait: JUNO, neutral] No. Ask me again after the Sun Court.
+  [portrait: JUNO, neutral] Not really. Ask me again once we see what's behind that door.
 ```
 
 ## Map 826 — **THE SUN COURT OF DROWNED AURELIA** *(ACT IV CLIMAX — STRICT NO-JOKES ZONE! `V138 == 7 → 10`)*

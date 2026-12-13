@@ -642,7 +642,7 @@ def build_220():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     640, 2, 36, 'right',
-                    "Causeway Watch: Leechman's Walk east toward Lake Sallow is thick with sulfur marsh gas right now. Check in at Corvin's Infirmary and earn your Remedy Badge before heading out across the causeway.",
+                    "Causeway Watch: Sulfur mist's sitting thick over Leechman's Walk today. Nobody walks out toward Lake Sallow without Dr. Corvin's Remedy Seal and a fresh mask — I've hauled enough coughing couriers back already.",
                     step_back='left',
                 ),
             }],

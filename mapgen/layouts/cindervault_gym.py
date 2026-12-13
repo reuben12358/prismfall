@@ -161,13 +161,34 @@ def _paint_trough_curbs(m, cols, ys):
                 m.L[2, y, x] = 0
 
 
+_EMPTY_TRENCH_EXAMS = (
+    "An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.",
+    "Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.",
+    "A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.",
+    "Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.",
+)
+
+_MOLTEN_TRENCH_EXAMS = (
+    "White-hot molten iron surges through the trench — too blistering to step across! Turn a quench valve to harden it.",
+    "Liquid iron pulses bright amber along the channel. Hit a quench wheel to cool it into a walkable bridge.",
+    "Blinding heat shimmers off the brimming iron trough — quench it solid before putting a boot on it.",
+)
+
+_MOULD_PIT_EXAMS = (
+    "An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.",
+    "A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.",
+    "Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.",
+)
+
+
 def _channel_tile_event(name, x, y, var_id, empty_tile, bridge_tile=T_IRON_GRATE, molten_msg=None):
     """3-state castable channel over PF Magma layer 0:
       - var == 0: recessed forged-iron & dark volcanic slag casting trench (pas=0xf, pri=0)
       - var == 1: blank graphic -> animated PF Magma on L[0] shines through (pas=0xf)!
       - var >= 2: solid iron bridge (lm_grate, pas=0x0, pri=0 -> overrides magma -> WALKABLE!)
     """
-    msg = molten_msg or "White-hot molten iron surges through the channel — far too hot to step across! Turn a quench valve to cast it into iron."
+    empty_txt = _EMPTY_TRENCH_EXAMS[(x + y) % len(_EMPTY_TRENCH_EXAMS)]
+    msg = molten_msg or _MOLTEN_TRENCH_EXAMS[(x + y) % len(_MOLTEN_TRENCH_EXAMS)]
     return {
         'type': 'event',
         'name': name,
@@ -176,7 +197,7 @@ def _channel_tile_event(name, x, y, var_id, empty_tile, bridge_tile=T_IRON_GRATE
             {
                 'graphic': {'tile': empty_tile},
                 'trigger': 'action',
-                'commands': ["An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first."],
+                'commands': [empty_txt],
             },
             {
                 'cond': {'var': [var_id, 1]},
@@ -198,6 +219,7 @@ def _mould_tile_event(name, x, y, sw_id, bridge_tile=T_IRON_PLATE):
       - sw OFF: blank -> recessed forged-iron/slag trough underneath (pas=0xf, impassable pit)
       - sw ON: solid cast-iron deck (Q_f0, pas=0x0, pri=0 -> WALKABLE!)
     """
+    mould_txt = _MOULD_PIT_EXAMS[(x + y) % len(_MOULD_PIT_EXAMS)]
     return {
         'type': 'event',
         'name': name,
@@ -205,7 +227,7 @@ def _mould_tile_event(name, x, y, sw_id, bridge_tile=T_IRON_PLATE):
         'pages': [
             {
                 'trigger': 'action',
-                'commands': ["An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here."],
+                'commands': [mould_txt],
             },
             {
                 'cond': {'switch': sw_id},

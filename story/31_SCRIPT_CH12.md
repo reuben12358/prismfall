@@ -85,18 +85,20 @@ V133 = 4.
 
 ---
 
-## Map 325 — Gale Post Hall, the Sorting Room: **Letters from Below** *(NEW 2026-12-11 — story weak-spot fix #4, design/STORY_WEAK_SPOTS.md)*
+## Map 325 — Gale Post Hall, the Sorting Room: **Letters from Below** *(Voice-Polished — story weak-spot fix #4 & #8, design/STORY_WEAK_SPOTS.md)*
 ```
-[Night in the sorting room. Mail-bags hang from the rafters like sleeping Swablu. ODESSA GALE sorts the last sack by lamplight and stops at one envelope: soot-grey paper, a thin crescent moon pressed into black wax.]
-[She doesn't open it. She slides open a deep drawer under the counter. It is full of the same envelope — dozens of them, every seal unbroken.]
-[portrait: ODESSA, neutral] Someone from below writes every season. Always the same moon.
+[Late night in the sorting room. Canvas mail-sacks sway from the rafters like roosting Swablu. ODESSA GALE empties the Nadir freight pouch under a brass hood-lamp and stops dead on one envelope: soot-grey rag paper, sealed with a thin crescent moon in black wax.]
+[She doesn't slit it open. She pulls out the deep cedar drawer beneath the counter. Inside lie dozens of identical grey envelopes, stacked tight by date — every black crescent unbroken.]
+[portrait: ODESSA, neutral] Someone down under the grates writes every change of season. Always the same ink. Always that moon.
 > "You've never opened one?"
   \pf[PLAYER, neutral] You've never opened one?
-  [portrait: ODESSA, sad] If I open one I'll have to answer it. And then I'd have to go down there. ...Gale Post carries everyone's letters but its own.
-[She closes the drawer gently, the way you'd close a door on someone sleeping.]
+  [portrait: ODESSA, sad] Open one and I'd owe an answer. Answer it and I'd have to climb back down those stairs.
+  [name: Odessa] Gale Post delivers everybody's bad news except its own.
+[She eases the drawer shut with two fingers, soft as closing a door on someone asleep.]
 ```
-- **Noticeboard, same room:** a fresh playbill, `THE GILDED KING — Act II, reopening at the Saltmere Playhouse. Banned twice. Come and see why. — D. Pell.` *(Keeps Dorian and mystery #11 in sight between Ch2 and Ch20.)*
-- **Payoff:** Ch17's Moon Market (`Nyx, Odessa & Nadir Independence`) is now a reunion: Nyx's first line to Odessa can be `You kept them, then. All of them.`
+- **Noticeboard, same room** *(Voice-Polished — story weak-spot fix #8)*: pinned fresh beneath the gale-warnings is a hand-inked playbill:
+  `THE GILDED KING — Act II, reopening at Saltmere Playhouse. Banned twice by people who sat in the front row. Come see why. — D. Pell.`
+- **Payoff (`36_SCRIPT_CH17.md`):** Ch17's Moon Market (`Nyx, Odessa & Nadir Independence`) now lands as a sharp reunion where Nyx nods directly to the unbroken seals.
 
 ## Maps 330–334 — Gale Post Gym (**Gym 11 — Warden Odessa Gale**, `:STORMFRONT` Doubles, Cap `68`)
 *(Coupled wind-vane & mail-chute puzzle; Kit offers hints. Map `334` Dead-Letter Archive holds ten years of quarantine mail — including a dusty black-ribbon bundle addressed to `"I."`)*

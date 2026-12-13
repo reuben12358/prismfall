@@ -804,7 +804,7 @@ def build_665():
 
     # Hint Guide Engineer (explains the exact puzzle loop clearly without spoiling!)
     E.append(P6A._npc('Hearthguild Vent-Watcher', [24, 41], 'trainer_ENGINEER', 'right', [
-        'Vent-Watcher: See those two lava channels north (B1) and east (B2)? They drain when you pull the matching vents down on 1F!',
+        'Vent-Watcher: See those two lava channels north (B1) and east (B2)? They drain when you pull the matching vents on the floor below!',
         'Vent-Watcher: Never drain all five mountain vents without bleeding pressure first! Use the East Bleeder Valve inside Pool B2 to buy room for all three Caldera bridges.',
     ]))
 

@@ -264,7 +264,7 @@ def build_704():
 
     # Pass-Warden Scout NPC
     E.append(P6A._npc('Pass-Warden Scout', [35, 57], 'NPC 21', 'left', [
-        'Pass-Warden Scout: Watch your footing on the upper granite switchbacks — Bryn\'s keeping watch up at the 2F summit cairn, and she hasn\'t slept since the smoke started east of the Mast Glacier.',
+        'Pass-Warden Scout: Watch your footing on the upper granite switchbacks — Bryn\'s keeping watch up at the high summit cairn, and she hasn\'t slept since the smoke started east of the Mast Glacier.',
     ]))
 
     # ALL 2 VERIFIED PBS TRAINERS FOR MAP 704 (`pbs/trainers.txt`!)
@@ -936,7 +936,7 @@ def build_711():
 
     screen_rb = (
         'pbMessage(_INTL("FROSTFANG PASS & HOARWOOD WEATHER MONITOR:"))\n'
-        'pbMessage(_INTL("\'Summit Visibility: Clear north-east past the Mast Glacier. Wind: Strong. Keep wood-fires lit along the 1F switchbacks.\'"))\n'
+        'pbMessage(_INTL("\'Summit Visibility: Clear north-east past the Mast Glacier. Wind: Strong. Keep wood-fires lit along the lower switchbacks.\'"))\n'
     )
     # CANON WARDENS' CIRCULAR BOARD (`story/30_SCRIPT_CH11.md`!)
     board_rb = (

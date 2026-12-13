@@ -292,24 +292,24 @@ def build_744():
     E.append(_trainer_event(
         'Storm Chaser Nim', [11, 16], 'trainer_SUPERNERD', 'left',
         'SUPERNERD', 'Nim',
-        'I rigged copper telemetry probes all down the 1F turbine aisle! Let\'s see how your party handles live Stormfront current!',
-        'The readings spiked straight off the needle! Wait till you hear what\'s humming inside the 2F core housing!',
+        'I rigged copper telemetry probes all down this turbine aisle! Let\'s see how your party handles live Stormfront current!',
+        'The readings spiked straight off the needle! Wait till you hear what\'s humming inside the upper core housing!',
         field='STORMFRONT', sight=3,
     ))
 
     # Two Canonical Directorate Night-Shift Guards who "don't look up" (story/31_SCRIPT_CH12.md L180)
     E.append(P6A._npc('Directorate Guard West', [5, 19], 'trainer_WARDGUARD', 'down', [
-        'Directorate Guard (staring straight at his boots): Curfew shift on the lower coil bay. Nobody climbs past me unless they\'re wearing rubber soles... and honestly I\'m not looking up.',
+        'Directorate Guard: Curfew shift on the lower coil bay. Nobody climbs past me without rubber soles... and honestly, I\'m keeping my eyes on my boots.',
     ]))
     E.append(P6A._npc('Directorate Guard East', [15, 19], 'trainer_WARDGUARD', 'down', [
-        'Directorate Guard (yawning): Hear that thrum through the floorboards? Relay engineers say it\'s just the storm-capacitors on 2F. Sure sounds heavier than copper to me.',
+        'Directorate Guard: Hear that thrum through the ceiling? Relay engineers swear it\'s just the storm-capacitors upstairs. Sure sounds heavier than copper to me.',
     ]))
 
     # Lobby Recharge Medic Console (Free Full Party Heal!)
     E.append(P6A._medic_npc(
         'Spire Maintenance Medic', [8, 21], 'NPC 18', 'right',
         'Relay Medic: Wild Magneton and Vikavolt chew through rubber insulation on the lower landings. Want a quick ground-charge heal for your team?',
-        'Relay Medic: Grounded and topped off! Take the central spiral stair north to the 2F capacitor catwalks.'
+        'Relay Medic: Grounded and topped off! Take the central spiral stair north up to the capacitor catwalks.'
     ))
 
     # Ambient Spire Magneton + Plaque + Collectibles
@@ -762,7 +762,7 @@ def build_746():
         '  pbSEPlay("Explosion", 90, 90)\n'
         '  $game_screen.start_flash(Color.new(255, 255, 255, 220), 20)\n'
         '  pbMessage(_INTL("MONITOR: ◆ SIGNAL LOST ◆ — Smoke erupts from the northern relay dishes! A Splitter charge just tore the lower mast!"))\n'
-        '  pbMessage(_INTL("\\\\pf[ODESSA,angry]Odessa: Up! UP! That wasn\'t the storm — check the 2F debris for whatever blew the mast, and run for Gale Post Hall!"))\n'
+        '  pbMessage(_INTL("\\\\pf[ODESSA,angry]Odessa: Up! UP! That wasn\'t the storm — check the gallery debris below for whatever blew the mast, and run for Gale Post Hall!"))\n'
         f'  $game_switches[{S_CH12_LARCH_PAPERS}] = true\n'
         f'  $game_variables[{V_CH12_STEP}] = 6\n'
         f'elsif $game_switches[{S_CH12_LARCH_PAPERS}]\n'

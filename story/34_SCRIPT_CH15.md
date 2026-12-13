@@ -151,15 +151,15 @@ V136 = 3.
 
 ---
 
-## Gravenmoor Gate: **A Letter That Can't Be Posted** *(NEW 2026-12-11 — story weak-spot fix #4, design/STORY_WEAK_SPOTS.md)*
+## Gravenmoor Gate: **A Letter That Can't Be Posted** *(Voice-Polished — story weak-spot fix #4, design/STORY_WEAK_SPOTS.md)*
 ```
-[The Center Circular buzzes. ILSA, from Lucent; her voice is careful, as if she's listening for the answer before she asks.]
-[portrait: ILSA, neutral] You'll reach Wyrmrest before I could. I've written to Sigrun. I can't post it — she'd know the seal and burn it unread.
-[name: Ilsa] It isn't an apology. I don't know what it is. Will you carry it?
+[The Center Circular on your belt chirps once. ILSA MARR, calling from Lucent's quiet corridor — her voice clipped and careful, listening ahead of your answer.]
+[portrait: ILSA, neutral] You'll reach Wyrmrest before any courier I could trust. I wrote to Sigrun. I can't post it — she'd spot my wax and feed it to a brazier.
+[name: Ilsa] It isn't an apology. Honestly, I'm not sure what it is. Will you put it in her hand?
 > "I'll carry it."
   \pf[PLAYER, neutral] I'll carry it.
-  [portrait: ILSA, happy] Thank you. Don't read it. ...You won't. I'd hear you thinking about it.
-[KEY ITEM: Ilsa's Letter (sealed with Lucent's grey wax).]
+  [portrait: ILSA, happy] Thank you. Don't break the wax. ...Not that you would. I'd hear you thinking about it from three kingdoms away.
+[A Gale Post runner drops a slim packet into your pack at the gate — KEY ITEM: ILSA'S LETTER, sealed in Lucent's plain grey wax.]
 ```
 
 ## Map 383 — Vane Hall *(STRICT NO-JOKES ZONE BEGINS! `V136 == 3 → 4`)*
@@ -394,15 +394,17 @@ QUEST LOG: "Eighteen Roads" — North-east across the Slag Mesa to Cogsworth Fou
 
 ---
 
-## Map 106 — Ferrow Lighthouse, the Lamp Room (optional, after `ECHO-1`): **Hesper's Rag** *(NEW 2026-12-11 — story weak-spot fix #7, design/STORY_WEAK_SPOTS.md)*
+## Map 106 — Ferrow Lighthouse, the Lamp Room (optional, after `ECHO-1`): **Hesper's Rag** *(Voice-Polished — story weak-spot fix #7, design/STORY_WEAK_SPOTS.md)*
 ```
-[The Center Circular, after the Cathedral echo: "Come and see me when you can. — Hesper, Ferrow Light." In the lamp room, HESPER polishes the great lens with the same grey rag she dropped the day you landed.]
-[portrait: HESPER, sad] I dropped this when you stepped off the ferry. You'll have wondered.
-[name: Hesper] I'd seen you once before. AF 290. Edda's night ferry, no lights, running the strait in a fog you couldn't see your hand in.
-[name: Hesper] A woman in a dark coat at the rail with a little one bundled against her. She looked up at my lamp the whole way across, like it was the only thing keeping her upright.
-[name: Hesper] I kept it lit till dawn. Burned through a week's oil. Never told the harbourmaster why.
-[She folds the rag and lays it on the sill.]
-[name: Hesper] When you came up that gangway with your hand at your chest, the way she held you... I knew. I just didn't know whose you were. Now I do.
+[After the Cathedral echo, your Center Circular pings: "Come climb the stairs when you've got breath. — Hesper, Ferrow Light." Up in the lamp room, HESPER polishes the brass Fresnel lens with the same grey oil-rag she dropped the day you landed.]
+[portrait: HESPER, sad] Dropped this clean on the boards when you stepped off the Dovetail. Expect you wondered why.
+[name: Hesper] Seen you once before, sprog. AF 290. Edda's night ferry running dark through a pea-soup strait fog.
+[name: Hesper] Woman in a wet black coat stood by the rail, small bundle tucked inside her lapel. Never once took her eyes off my lantern.
+[name: Hesper] Looked at that flame like it was the only nail holding her upright.
+[name: Hesper] I kept the wick high till sunrise. Burned through a week's whale-oil. Never wrote it in the harbour log.
+[She folds the grey rag twice and lays it square on the salt-frosted sill.]
+[portrait: HESPER, neutral] You came up that gangway ten years later with one hand pressed to your ribs, same way she held you.
+[name: Hesper] Knew you on sight. Just didn't know whose heart you were carrying. Now I do.
 ```
 
 ## Event, Sidequest & Roster Checklist (Chapter 15)
