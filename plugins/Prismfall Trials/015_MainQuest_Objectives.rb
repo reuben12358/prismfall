@@ -19,10 +19,10 @@ module Prismfall
       0 => {   # Prologue: S101 the ferry, S102 the customs scan
         0 => ["The last ferry", "Lean on the Dovetail's port rail and wait for land. Somebody will object."],
         1 => ["Customs", "Go down the gangway to Ferrow's Landing and through the customs gate."],
-        2 => ["Mum's letter", "Find Imelda Larch at the research station on the headland."]
+        2 => ["Mum's letter", "Find Prof. Larch at Tidewatch Station (NE stairs past Mart)."]
       },
       1 => {   # S103 the starter, S104 K1, S105 the Orchard
-        0 => ["Mum's letter", "Find Imelda Larch at Tidewatch Station, the research station on the headland."],
+        0 => ["Mum's letter", "Find Prof. Larch at Tidewatch Station (NE stairs past Mart)."],
         1 => ["Team Compost", "Kestrel Vane wants a battle. He is waiting outside Tidewatch Station."],
         2 => ["Biscuit", "Juno's errand. Follow the Ferrymen's Mile and Windfall Row to the Glassed Orchard."],
         3 => ["A bed at the Hales'", "Biscuit is safe. Sleep at the Hale farmhouse on Windfall Row."]

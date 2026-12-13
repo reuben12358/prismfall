@@ -128,8 +128,7 @@ events:
       tile: 18119
     trigger: action
     commands:
-    - (Tape across the forest lane. Beyond it, a mile into the trees, something catches
-      the light the wrong way.)
+    - (Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)
   - cond:
       var:
       - BRIARWICK_GLASSWOOD
@@ -159,14 +158,11 @@ events:
       dir: right
     trigger: action
     commands:
-    - 'Cordon Warden: Forest road''s shut. The Glasswood''s across it. Nobody walks
-      it till the Warden in Briarwick says so.'
-    - 'Cordon Warden: Go round by the coast like everyone else. Saltmere, then the
-      Weavers'' Road up the river. It''s two days. It''s a nice two days.'
-    - '\pf[JUNO,sad]Juno: It used to be four hours. Uncle Rowan and I walked it every
-      summer with a donkey called Parsnip.'
-    - '\pf[JUNO,neutral]Juno: Parsnip hated the forest. Parsnip was right, as it turns
-      out.'
+    - 'Cordon Warden: Forest road''s shut. The Glasswood''s across it. Nobody walks it till the Warden in Briarwick says so.'
+    - 'Cordon Warden: Go round by the coast like everyone else. Saltmere, then the Weavers'' Road up the river. It''s two
+      days. It''s a nice two days.'
+    - '\pf[JUNO,sad]Juno: It used to be four hours. Uncle Rowan and I walked it every summer with a donkey called Parsnip.'
+    - '\pf[JUNO,neutral]Juno: Parsnip hated the forest. Parsnip was right, as it turns out.'
   - cond:
       var:
       - BRIARWICK_GLASSWOOD
@@ -176,15 +172,13 @@ events:
       dir: right
     trigger: action
     commands:
-    - 'Cordon Warden: The glass went back a mile overnight. Road''s open. Don''t ask
-      me how. I just roll up tape.'
+    - 'Cordon Warden: The glass went back a mile overnight. Road''s open. Don''t ask me how. I just roll up tape.'
 - type: sign
   name: Road sign
   at:
   - 56
   - 64
-  text: 'WINDFALL ROW -- <- Gossamer Wood & Briarwick (ROAD CLOSED BY ORDER OF THE
-    ACCORD).
+  text: 'WINDFALL ROW -- <- Gossamer Wood & Briarwick (ROAD CLOSED BY ORDER OF THE ACCORD).
 
     Orchard law: keep what has fallen, and nothing else.'
   post: false
@@ -260,10 +254,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Hay-cart Driver: Used to take me four hours to Briarwick and back by the forest
-      road.'
-    - 'Hay-cart Driver: Now it''s all glass and I go round by Saltmere. Two days.
-      Glass doesn''t pay my horse.'
+    - Used to take me four hours to Briarwick and back by the forest road.
+    - Now it's all glass and I go round by Saltmere. Two days. Glass doesn't pay my horse.
 - type: event
   name: Coll (Headbutt tutor)
   at:
@@ -275,8 +267,7 @@ events:
       dir: down
     trigger: action
     commands:
-    - 'Coll: Want your partner to learn to headbutt trees? Things fall out. Usually
-      Pokémon. Once, a boot.'
+    - 'Coll: Want your partner to learn to headbutt trees? Things fall out. Usually Pokémon. Once, a boot.'
     - &id003
       script: pbMoveTutorChoose(:HEADBUTT)
   - cond:
@@ -286,11 +277,10 @@ events:
     commands:
     - if: $game_variables[102] < 2
       then:
-      - '\pf[COLL,neutral]Coll: Skiddo''s called Parsnip. Second Parsnip. First one
-        was a Mudbray. Juno doesn''t hold with new names.'
+      - '\pf[COLL,neutral]Coll: Skiddo''s called Parsnip. Second Parsnip. First one was a Mudbray. Juno doesn''t hold with
+        new names.'
       else: []
-    - 'Coll: Want your partner to learn to headbutt trees? Things fall out. Usually
-      Pokémon. Once, a boot.'
+    - 'Coll: Want your partner to learn to headbutt trees? Things fall out. Usually Pokémon. Once, a boot.'
     - *id003
 - type: event
   name: Parsnip
@@ -327,8 +317,8 @@ events:
   - 22
   post: false
   name: Wayside shrine
-  text: A wayside shrine to the Loyal Three. Someone has tied a strand of silver silk
-    around it. It hums, very faintly, if you hold your breath.
+  text: A wayside shrine to the Loyal Three. Someone has tied a strand of silver silk around it. It hums, very faintly, if
+    you hold your breath.
 - type: berry
   at:
   - 36
@@ -364,8 +354,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - 'THE CIDER PRESS. A screw press as big as a cart, smelling of last autumn. A
-      sign: "WINDFALLS ONLY. WE CAN TELL."'
+    - 'THE CIDER PRESS. A screw press as big as a cart, smelling of last autumn. A sign: "WINDFALLS ONLY. WE CAN TELL."'
 - type: event
   name: Cider-maker
   at:
@@ -378,8 +367,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Cider-maker: Windfalls make the best cider. The tree already decided they were
-      ready. Who am I to argue with a tree?'
+    - Windfalls make the best cider. The tree already decided they were ready. Who am I to argue with a tree?
     - selfswitch:
       - A
       - true
@@ -391,8 +379,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Cider-maker: Cellar door? Cellar''s for the barrels. And the barrels are for
-      later.'
+    - Cellar door? Cellar's for the barrels. And the barrels are for later.
 - type: event
   name: Cellar door
   at:
@@ -410,8 +397,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - The old mill. The sails came down in the Reform and nobody put them back. The
-      Wingull live in it now. They pay no rent.
+    - The old mill. The sails came down in the Reform and nobody put them back. The Wingull live in it now. They pay no rent.
 - type: event
   name: Farm stand keeper
   at:
@@ -424,8 +410,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Farm stand: Berries a copper a punnet! Apples two! Plums are free if you can
-      reach them!'
+    - 'Farm stand: Berries a copper a punnet! Apples two! Plums are free if you can reach them!'
 - type: event
   name: Beehive wall
   at:
@@ -434,8 +419,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - A drystone wall with hives set into it like windows. The Combee inside sound
-      busy and important.
+    - A drystone wall with hives set into it like windows. The Combee inside sound busy and important.
 - type: event
   name: Orchard hand
   at:
@@ -448,8 +432,7 @@ events:
     trigger: action
     move: random
     commands:
-    - 'Orchard hand: Every tree here is a Headbutt tree, if you know how. Coll knows
-      how. Coll knows too much about it.'
+    - Every tree here is a Headbutt tree, if you know how. Coll knows how. Coll knows too much about it.
 - type: event
   name: Scarecrow
   at:
@@ -470,8 +453,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - (A walled garden behind the thirteenth row. An Applin is asleep in the long
-      grass, curled up like a windfall.)
+    - (A walled garden behind the thirteenth row. An Applin is asleep in the long grass, curled up like a windfall.)
     - 'It does not wake. Orchard law: keep what has fallen, and nothing else.'
 - type: item
   at:
@@ -543,3 +525,78 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_PD_MANKEY_ORCHARD)
+- type: event
+  name: Forest Cordon Guard 1
+  at:
+  - 1
+  - 9
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - The Accord cordon seals the road into Gossamer Wood until the orchard and Saltmere business are settled.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - right
+        - dir_fix_off
+        wait: true
+  - cond:
+      var:
+      - BRIARWICK_GLASSWOOD
+      - 1
+    through: true
+    commands: []
+  story: act1_overhaul
+- type: event
+  name: Forest Cordon Guard 2
+  at:
+  - 1
+  - 10
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - The Accord cordon seals the road into Gossamer Wood until the orchard and Saltmere business are settled.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - right
+        - dir_fix_off
+        wait: true
+  - cond:
+      var:
+      - BRIARWICK_GLASSWOOD
+      - 1
+    through: true
+    commands: []
+  story: act1_overhaul
+- type: event
+  name: Forest Cordon Guard 3
+  at:
+  - 1
+  - 11
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - The Accord cordon seals the road into Gossamer Wood until the orchard and Saltmere business are settled.
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - right
+        - dir_fix_off
+        wait: true
+  - cond:
+      var:
+      - BRIARWICK_GLASSWOOD
+      - 1
+    through: true
+    commands: []
+  story: act1_overhaul

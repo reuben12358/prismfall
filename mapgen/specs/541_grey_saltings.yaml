@@ -1,310 +1,470 @@
-# The Grey Saltings (541). WRITTEN BY layouts/wave12_saltmere_routes_craft.py (Wave 12 Rejuv V14 Craft).
 id: 541
 name: The Grey Saltings
 parent: 0
 bgm: Route 2
-metadata: {Outdoor: true, ShowArea: true, BattleBack: field}
+metadata:
+  Outdoor: true
+  ShowArea: true
+  BattleBack: field
 rubric: true
 yards_ok: true
 biome: route
 field: BEACH
-tone: [0, 0, 4, 18]
-fog: {name: prismfall_seamist, opacity: 40, blend: 0, zoom: 200, sx: 1, sy: 0}
+tone:
+- 0
+- 0
+- 4
+- 18
+fog:
+  name: prismfall_seamist
+  opacity: 40
+  blend: 0
+  zoom: 200
+  sx: 1
+  sy: 0
 walk_from:
-- [4, 84]
-- [33, 108]
-- [36, 1]
+- - 4
+  - 84
+- - 33
+  - 108
+- - 36
+  - 1
 connections:
-- {dir: S, offset: 30, to: 140, to_offset: 43}
-- {dir: N, offset: 34, to: 552, to_offset: 38}
+- dir: S
+  offset: 30
+  to: 140
+  to_offset: 43
+- dir: N
+  offset: 34
+  to: 552
+  to_offset: 38
 raw: data/raw/541.npy
 tileset: 56
 events:
 - type: warp
   name: Mine back door
-  at: [52, 35]
+  at:
+  - 52
+  - 35
   link: R4_MINE
-  arrive: [52, 36, down]
+  arrive:
+  - 52
+  - 36
+  - down
   se: Door exit
 - type: event
   name: Tide
-  at: [1, 1]
+  at:
+  - 1
+  - 1
   pages:
   - trigger: parallel
     commands:
-    - {script: "night = PBDayNight.isNight?\nchanged = false\n$game_map.events.each_value do |e|\n  next if !e.name.start_with?('Low water')\n  key = [541,\
-        \ e.id, 'A']\n  next if $game_self_switches[key] == night\n  $game_self_switches[key] = night\n  changed = true\nend\n$game_map.need_refresh = true\
-        \ if changed"}
-    - {wait: 40}
+    - script: "night = PBDayNight.isNight?\nchanged = false\n$game_map.events.each_value do |e|\n  next if !e.name.start_with?('Low\
+        \ water')\n  key = [541, e.id, 'A']\n  next if $game_self_switches[key] == night\n  $game_self_switches[key] = night\n\
+        \  changed = true\nend\n$game_map.need_refresh = true if changed"
+    - wait: 40
 - type: event
   name: Low water lane 1
-  at: [10, 84]
+  at:
+  - 10
+  - 84
   pages:
   - commands: []
-  - cond: {self: A}
-    graphic: {tile: 22769}
+  - cond:
+      self: A
+    graphic:
+      tile: 22769
     commands: []
 - type: event
   name: Low water lane 2
-  at: [11, 84]
+  at:
+  - 11
+  - 84
   pages:
   - commands: []
-  - cond: {self: A}
-    graphic: {tile: 22770}
+  - cond:
+      self: A
+    graphic:
+      tile: 22770
     commands: []
 - type: event
   name: Low water lane 3
-  at: [12, 84]
+  at:
+  - 12
+  - 84
   pages:
   - commands: []
-  - cond: {self: A}
-    graphic: {tile: 22769}
+  - cond:
+      self: A
+    graphic:
+      tile: 22769
     commands: []
 - type: event
   name: Low water lane 4
-  at: [13, 84]
+  at:
+  - 13
+  - 84
   pages:
   - commands: []
-  - cond: {self: A}
-    graphic: {tile: 22770}
+  - cond:
+      self: A
+    graphic:
+      tile: 22770
     commands: []
 - type: event
   name: Low water lane 5
-  at: [14, 84]
+  at:
+  - 14
+  - 84
   pages:
   - commands: []
-  - cond: {self: A}
-    graphic: {tile: 22769}
+  - cond:
+      self: A
+    graphic:
+      tile: 22769
     commands: []
 - type: event
   name: Low water lane 6
-  at: [15, 84]
+  at:
+  - 15
+  - 84
   pages:
   - commands: []
-  - cond: {self: A}
-    graphic: {tile: 22770}
+  - cond:
+      self: A
+    graphic:
+      tile: 22770
     commands: []
 - type: event
   name: Low water plank 1
-  at: [25, 38]
+  at:
+  - 25
+  - 38
   pages:
   - commands: []
-  - cond: {self: A}
-    graphic: {tile: 22817}
+  - cond:
+      self: A
+    graphic:
+      tile: 22817
     commands: []
 - type: event
   name: Low water plank 2
-  at: [27, 45]
+  at:
+  - 27
+  - 45
   pages:
   - commands: []
-  - cond: {self: A}
-    graphic: {tile: 22817}
+  - cond:
+      self: A
+    graphic:
+      tile: 22817
     commands: []
 - type: event
   name: Low water plank 3
-  at: [44, 77]
+  at:
+  - 44
+  - 77
   pages:
   - commands: []
-  - cond: {self: A}
-    graphic: {tile: 22817}
+  - cond:
+      self: A
+    graphic:
+      tile: 22817
     commands: []
 - type: sign
   name: Road sign
-  at: [36, 104]
+  at:
+  - 36
+  - 104
   text: 'THE GREY SALTINGS -- The Weavers'' Road. v Saltmere (North Gate) - ^ The Dyers'' Ford, Thistledown Lea & Briarwick.
 
     Mind the pans. The pans do not mind you.'
   post: false
 - type: event
   name: The Saltings
-  at: [33, 99]
+  at:
+  - 33
+  - 99
   pages:
   - trigger: touch
     commands:
-    - Salt pans run to the horizon between white stacks and the smoke of the boiling-house. Behind them stands a chalk cliff with a mine mouth in it.
+    - Salt pans run to the horizon between white stacks and the smoke of the boiling-house. Behind them stands a chalk cliff
+      with a mine mouth in it.
     - '\pf[JUNO,neutral]Juno: This is where Saltmere''s salt comes from. "Grey" is the salt before it''s washed.'
     - '\pf[JUNO,neutral]Juno: ...And the weather. It''s mostly the weather.'
-    - selfswitch: [A, true]
-  - cond: {self: A}
+    - selfswitch:
+      - A
+      - true
+  - cond:
+      self: A
     commands: []
 - type: trainer
-  at: [28, 58]
+  at:
+  - 28
+  - 58
   sight: 4
   dir: right
   sprite: trainer_SAILOR
-  trainer: [SAILOR, Morrow]
+  trainer:
+  - SAILOR
+  - Morrow
   intro: Salt barge went down in the mud in '88. Still there. Still salty.
   after: You're heavier than you look. In battle, I mean.
 - type: trainer
-  at: [38, 72]
+  at:
+  - 38
+  - 72
   sight: 4
   dir: left
   sprite: trainer_TUBER_F
-  trainer: [TUBER_F, Pip]
+  trainer:
+  - TUBER_F
+  - Pip
   intro: My floaty is a Wailmer! No it's not. It's a floaty.
   after: Waaah! My floaty popped!
 - type: trainer
-  at: [36, 34]
+  at:
+  - 36
+  - 34
   sight: 4
   dir: down
   sprite: trainer_CAMPER
-  trainer: [CAMPER, Ned]
+  trainer:
+  - CAMPER
+  - Ned
   intro: Sand in my tent! Sand in my boots! Sand in my battle!
   after: Sand in my tent AND I lost. Great day.
 - type: event
   name: Salt Raker
-  at: [18, 94]
+  at:
+  - 18
+  - 94
   pages:
-  - graphic: {sprite: NPC 19, dir: down}
+  - graphic:
+      sprite: NPC 19
+      dir: down
     trigger: action
     move: random
-    commands: ['Salt Raker: You''re the ones from the Pageant? Everyone''s heard.', 'Salt Raker: The rakers say the Mourner''s a Saltmere man. The boilers
-        say he''s from Verdance. Nobody says it loud.']
+    commands:
+    - You're the ones from the Pageant? Everyone's heard.
+    - The rakers say the Mourner's a Saltmere man. The boilers say he's from Verdance. Nobody says it loud.
 - type: event
   name: Samphire Picker
-  at: [16, 70]
+  at:
+  - 16
+  - 70
   pages:
-  - graphic: {sprite: NPC 27, dir: down}
-    trigger: action
-    move: fixed
-    commands: ['Samphire Picker: Pick from the edges. The middle''s the Plate''s. Don''t ask me what that means. My mother said it.']
-- type: event
-  name: Children building Sandygast castles
-  at: [20, 74]
-  pages:
-  - graphic: {sprite: NPC 16, dir: down}
-    trigger: action
-    move: fixed
-    commands: ['Children: Don''t step on that one! That one''s ALIVE. ...That one too.']
-- type: event
-  name: Sandygast
-  at: [21, 76]
-  pages:
-  - graphic: {sprite: Followers/SANDYGAST, dir: down}
+  - graphic:
+      sprite: NPC 27
+      dir: down
     trigger: action
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:SANDYGAST, 0, 75, 100) rescue nil'}
+    - Pick from the edges. The middle's the Plate's. Don't ask me what that means. My mother said it.
+- type: event
+  name: Children building Sandygast castles
+  at:
+  - 20
+  - 74
+  pages:
+  - graphic:
+      sprite: NPC 16
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - Don't step on that one! That one's ALIVE. ...That one too.
+- type: event
+  name: Sandygast
+  at:
+  - 21
+  - 76
+  pages:
+  - graphic:
+      sprite: Followers/SANDYGAST
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: Pokemon.play_cry(:SANDYGAST, 0, 75, 100) rescue nil
     - A sand castle. It is watching you.
 - type: event
   name: Squawkabilly watcher
-  at: [45, 65]
+  at:
+  - 45
+  - 65
   pages:
-  - graphic: {sprite: NPC 09, dir: down}
+  - graphic:
+      sprite: NPC 09
+      dir: down
     trigger: action
     move: fixed
-    commands: ['Watcher: Squawkabilly. Four colours, one flock, and every one of them thinks it''s the real one.', '\pf[JUNO,happy]Juno: Squawkabilly! Four
-        colors! In the wild they argue about which one''s the real one!']
+    commands:
+    - Squawkabilly. Four colours, one flock, and every one of them thinks it's the real one.
+    - '\pf[JUNO,happy]Juno: Squawkabilly! Four colors! In the wild they argue about which one''s the real one!'
 - type: event
   name: Salt-barge wreck
-  at: [14, 20]
+  at:
+  - 14
+  - 20
   pages:
   - trigger: action
-    commands: ['The wreck of a salt barge, sunk to the gunwales in the mud. The name board says HONEST WEIGHT.']
+    commands:
+    - The wreck of a salt barge, sunk to the gunwales in the mud. The name board says HONEST WEIGHT.
 - type: item
-  at: [16, 22]
+  at:
+  - 16
+  - 22
   item: BIGPEARL
   hidden: true
   name: HiddenItem (salt-barge wreck)
 - type: event
   name: Ring Boss
-  at: [45, 101]
+  at:
+  - 45
+  - 101
   pages:
-  - graphic: {sprite: NPC 21, dir: down}
+  - graphic:
+      sprite: NPC 21
+      dir: down
     trigger: action
     commands:
     - if: pfm?(:crab_ring)
-      then: ['Ring Boss: Champion of the mudflat! The bucket''s yours. The glory''s mine.']
+      then:
+      - 'Ring Boss: Champion of the mudflat! The bucket''s yours. The glory''s mine.'
       else:
       - 'Ring Boss: Crabrawler ring! Three bouts, no biting, best of three, winner gets the bucket!'
-      - choices: [Step into the ring., Not now.]
+      - choices:
+        - Step into the ring.
+        - Not now.
         cancel: 2
         branches:
-        - - {script: setBattleRule("cannotRun")}
+        - - script: setBattleRule("cannotRun")
           - if: WildBattle.start(:CRABRAWLER, 15)
             then:
-            - {script: setBattleRule("cannotRun")}
+            - script: setBattleRule("cannotRun")
             - if: WildBattle.start(:CRABRAWLER, 15)
               then:
-              - {script: setBattleRule("cannotRun")}
+              - script: setBattleRule("cannotRun")
               - if: WildBattle.start(:CRABRAWLER, 16)
                 then:
                 - 'Ring Boss: Champion! Here''s the bucket.'
                 - It contains a KING'S ROCK.
-                - {script: 'pbReceiveItem(:KINGSROCK)'}
-                - {script: 'pfm_set(:crab_ring)'}
-                else: ['Ring Boss: Out of the ring on bout three! Catch your breath and step back in whenever you''re ready.']
-              else: ['Ring Boss: Out of the ring on bout two! Catch your breath and step back in whenever you''re ready.']
-            else: ['Ring Boss: Out of the ring! Catch your breath and step back in whenever you''re ready.']
-        - ['Ring Boss: The ring is always open. The ring never closes. The tide closes it, twice a day.']
+                - script: pbReceiveItem(:KINGSROCK)
+                - script: pfm_set(:crab_ring)
+                else:
+                - 'Ring Boss: Out of the ring on bout three! Catch your breath and step back in whenever you''re ready.'
+              else:
+              - 'Ring Boss: Out of the ring on bout two! Catch your breath and step back in whenever you''re ready.'
+            else:
+            - 'Ring Boss: Out of the ring! Catch your breath and step back in whenever you''re ready.'
+        - - 'Ring Boss: The ring is always open. The ring never closes. The tide closes it, twice a day.'
 - type: event
   name: Road Stone II
-  at: [37, 6]
+  at:
+  - 37
+  - 6
   pages:
   - trigger: action
-    commands: ['ROAD STONE II. THE WEAVERS'' ROAD. "Saltmere 1, Briarwick 4." A ribbon of undyed silk is tied round it.']
+    commands:
+    - ROAD STONE II. THE WEAVERS' ROAD. "Saltmere 1, Briarwick 4." A ribbon of undyed silk is tied round it.
 - type: event
   name: The boiling-house
-  at: [28, 88]
+  at:
+  - 28
+  - 88
   pages:
   - trigger: action
-    commands: ['THE BOILING-HOUSE. Brine in, salt out, smoke up. A notice: "NO SWIMMING IN THE PANS. THIS MEANS YOU, TERRENCE."']
+    commands:
+    - 'THE BOILING-HOUSE. Brine in, salt out, smoke up. A notice: "NO SWIMMING IN THE PANS. THIS MEANS YOU, TERRENCE."'
 - type: event
   name: The Drowned Lane
-  at: [20, 83]
+  at:
+  - 20
+  - 83
   pages:
   - trigger: action
     commands:
     - Ruts in the mud run straight into the channel and on under the water, toward the islet.
     - if: PBDayNight.isNight?
-      then: ['The tide is out. The old cart road shows above the water, all the way across.']
-      else: ['The rakers say the old cart road comes up at night, when the tide goes out.']
+      then:
+      - The tide is out. The old cart road shows above the water, all the way across.
+      else:
+      - The rakers say the old cart road comes up at night, when the tide goes out.
 - type: event
   name: Wreckers' cache
-  at: [4, 83]
+  at:
+  - 4
+  - 83
   pages:
   - trigger: action
-    commands: ['A wreckers'' cache: a tarred chest, padlocked. The lock is stamped SALTMERE HARBOUR OFFICE.']
+    commands:
+    - 'A wreckers'' cache: a tarred chest, padlocked. The lock is stamped SALTMERE HARBOUR OFFICE.'
 - type: item
-  at: [3, 85]
+  at:
+  - 3
+  - 85
   item: BIGPEARL
 - type: item
-  at: [5, 82]
+  at:
+  - 5
+  - 82
   item: STARDUST
   hidden: true
   name: HiddenItem (the Drowned Lane)
 - type: item
-  at: [10, 34]
+  at:
+  - 10
+  - 34
   item: POTION
 - type: item
-  at: [60, 12]
+  at:
+  - 60
+  - 12
   item: GREATBALL
 - type: item
-  at: [52, 6]
+  at:
+  - 52
+  - 6
   item: NUGGET
   hidden: true
   name: HiddenItem (Brinecut top)
 - type: item
-  at: [14, 100]
+  at:
+  - 14
+  - 100
   item: PEARL
   hidden: true
   name: HiddenItem (salt pans)
 - type: event
   name: Low-water planks
-  at: [25, 34]
+  at:
+  - 25
+  - 34
   pages:
   - trigger: action
-    commands: ['Plank rests on the boardwalk posts, empty. The salt-rakers lay the missing boards at low water, when the pools drain.']
+    commands:
+    - Plank rests on the boardwalk posts, empty. The salt-rakers lay the missing boards at low water, when the pools drain.
 - type: door
-  at: [12, 58]
-  gfx: ['', 0, 2]
+  at:
+  - 12
+  - 58
+  gfx:
+  - ''
+  - 0
+  - 2
   name: The Brinewife's Rest door
   link: R4_REST
 - type: rock_smash
-  at: [50, 25]
+  at:
+  - 50
+  - 25
   name: Rock
   fixed: true
 - type: rock_smash
-  at: [55, 18]
+  at:
+  - 55
+  - 18
   name: Rock
   fixed: true
