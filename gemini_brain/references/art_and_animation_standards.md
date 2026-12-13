@@ -205,3 +205,17 @@ Passing technical metrics (`exact2x=True`, `semi=0`, `0.00%` L/R mirror diff) is
   2. **Protagonist overworlds (`Walk`/`Run`/`Bike`/`Surf`/`Fish`):** ALWAYS transfer directly from our approved Game Freak pixel structure (e.g. `PLAYER_E` for light/bright hair so bangs use **soft hair shadow**, NEVER dark `#401814` visor bricks!) and graft minimal hair/headband accents cleanly inside `16×24`. NEVER hand-type whole ASCII heads from scratch.
 
 
+
+
+---
+
+## v13 Sister-Game Overworld Standard & Zero-Extra-Limb Anime Move Poses (2026-12-13)
+- **Sister-Game Overworld Standard (`tools/art/redraw_hero_overworlds_sister_standard.py`):**
+  - Benchmark directly beside Rejuvenation / Desolation / Reborn overworlds (`AMARIA`, `GARRET`, `LIN`, `NOVA`, `SHELLY`, `SHIV`) AND our own battle sprites/portraits at `4x` zoom.
+  - **Mandatory Craft Rules:**
+    1. **Hue-Shifted Colored Outlines (`0` pure `#000000`):** Use rich midnight navy, deep plum, warm mahogany/sepia, slate-indigo, or dark forest outlines so dark characters (`NYX`, `KESTREL`, `MOURNER`) stay crisp and vibrant rather than muddy black blobs.
+    2. **Volumetric 4–5 Tone Sculpted Hair:** Match the character's battle sprite & neutral portrait 1:1 (bangs, buns, braids, hats, bandanas, hair ornaments).
+    3. **Zero Side-Profile Beak Noses:** Keep clean smooth anime-chibi side cheeks on Left/Right profiles (`Left == mirror(Right)` at `0.00%` diff).
+    4. **Bright Expressive Eyes & Rich 18–25 Color Layered Outfits:** Always keep `128×192`, `exact2x=True`, `semi=0`, `orphans=0`, `foot_y=45` across all 16 frames, with lively `+1px` walk bounce.
+- **Zero 3-Hand / Extra-Limb Rule for Custom Anime Move Pose Sheets (`tools/art/build_sakuga_v4_anime_moves.py`):**
+  - When repainting a Pokémon's arms for an anime move pose (`pf_pose_lucario_aurasphere.png`, `pf_pose_gardevoir_moonblast.png`, etc.), **ALWAYS surgically erase ALL original resting arms/paws cleanly down to the torso/dress outline BEFORE drawing the new pose arms**, and inspect at `4x` zoom to guarantee **strictly 2 arms** across every frame (`0` ghost limbs!).

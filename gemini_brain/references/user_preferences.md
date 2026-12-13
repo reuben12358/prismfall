@@ -74,3 +74,10 @@ Consolidated from direct user feedback across the entire Prismfall build (~356 s
   - **Respect character aura & facing:** Major characters like Nyx and faction trainers (Hollow/Meridian) must look sharp in overworld sprite form (`VALEN.png` Gen-5 B2W2 craft); Pokémon must always face their opponent (south-side battlers use `Back/*.png` facing NORTH, never facing down at their own trainer), and underdog hero showcases like Ch1 Kaito must be 1v2 (Kaito's solo Lucario dismantling 2 challengers), never Kaito 2v1ing someone.
 - **Hype Battle Music & Unnoticeable Ear-Candy Law (P0, 2026-12-13):** Never deliver "soulless" flat loops. Study the actual downloaded GlitchxCity tracks (*Silver*, *Corbeau*, *Rogue Mega*) for true highs/lows, chord richness, leaping melodies, and sidechain bounce; weave game soundbytes **unnoticeably** (`-15 to -18 dB` tucked inside percussion/crashes) — **NEVER** exposed to fill dead space.
 
+
+
+### v13 Locked Directives (2026-12-13)
+- **Kestrel Music Split (LOCKED):** Use **GlitchxCity's Silver GSC Rival v.II Remix** (`Battle - Kestrel.ogg`) as Kestrel's official theme for his 4 regular fights (`K1–K4`, Acts I–IV); keep building on our original **v13 `Battle - Kestrel Unbound.ogg`** (with zero copy-paste section repetition) for Act V's K5 climactic finale.
+- **Overworld Craft Bar:** Overworlds must hold up directly next to Rejuvenation / Desolation / Reborn sprites (`GARRET / NOVA / AMARIA / SHIV`) and our own portraits/battle sprites — hue-shifted colored outlines, 4–5 tone sculpted hair, bright eyes, zero side-profile beaks.
+- **Sakuga Cut-Ins & Pace:** Use trainer cut-ins ONLY where showmanship feels natural (Kaito Exhibition Match, Kestrel Unbound Climax — NOT in stealth/ambush scenes like Nyx); keep battle choreography fast & kinetic (never sluggish); enforce 100% Pokémon type-chart accuracy and strictly 2 arms on Lucario/Gardevoir move poses.
+- **Web Playtest Release Strategy:** Ship the browser playtest **1 act at a time** (starting with fast-loading **Act I Web Playtest Edition**, Ch0–Ch5, ~70–115 MB) so friends can jump in fast without waiting on a 410 MB full-game download.

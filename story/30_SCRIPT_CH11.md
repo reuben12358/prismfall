@@ -191,6 +191,10 @@ V132 = 4.
 ```
 (Atop Tower Four's bedrock platform, Anja hauls survivors up the ladder while torrential tropical rain hammers the frozen sea — sweeping east across the Mast Glacier straight toward Ossaria's dunes!)
 (Primal Kyogre breaches beside the steel pilings with an earth-shaking oceanic roar!)
+CUTSCENE: pfm_cutscene(:CH11_KYOGRE_HARBOR_SAKUGA)
+  # Live-map Sakuga v4 on Rimeholt Harbor: Primal Kyogre unleashes Origin Pulse across the breaking pier;
+  # Marisol's Milotic catches the surge in a prismatic Mirror Coat barrier while Lapras answers with Freeze-Dry
+  # (Ice move that hits Water-type Kyogre for 2x Super-Effective damage!) to buy the harbor refugees time!
 WARNING: PAST-CAP MULTI-BAR LEGENDARY BOSS! Primal Kyogre surges at Lv 67–68 (Player Cap: 64)!
 BATTLE: Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR) — Multi-Bar Boss (Lv 67–68, No Catch!)
   Bar 1 (:FROZEN_LAKE → :WATER_SURFACE) · Bar 2 (Primal Surge — Legend Plate shard flares painfully!)

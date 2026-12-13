@@ -401,12 +401,13 @@ Field: :COLOSSEUM. *(Trevenant fights defensively with Protect after Bar 1 — b
 LoseText: "Not now — you don't understand — get BACK!"
 ```
 ```
-=== CUTSCENE: IRON-1 — THE BROKEN MASK & STARTER BEAT 3 (In-Engine, ~45 s, NO-JOKES ZONE) ===
+=== CUTSCENE: IRON-1 — THE BROKEN MASK & STARTER BEAT 3 (In-Engine Sakuga v4, NO-JOKES ZONE) ===
+CUTSCENE: pfm_cutscene(:CH09_ROWAN_UNMASKING_SAKUGA)
 [The Plate Splitter reaches critical pitch and DETONATES HALF THE FIST PLATE'S IMPRINT!]
 SE: Cathedral-loud glass shatter + 7 px shake! Field flips :COLOSSEUM -> :BLEED!
 [A jagged tidal wave of razor crystal races straight across the Pit floor toward the lower front row — where JUNO throws her arms protectively over chalk-girl Nell!]
 [portrait: ROOK, panic] JUNO! GET BACK!
-[THE MOURNER vaults straight off the reliquary step between Juno and the crystal surge! His towering TREVENANT plunges its roots straight through solid stone, raising an interlocking timber wall that takes the full brunt of the blast!]
+[THE MOURNER vaults straight off the reliquary step between Juno and the crystal surge! His towering TREVENANT plunges its roots straight through solid stone, unleashing Wood Hammer and an interlocking timber barrier that shatters the crystal wave!]
 [One stray crystal lance ricochets cleanly across the Mourner's ash-bark mask.]
 [In slow motion, a white crack splits the mask down the bridge of the nose — both halves tumble onto the chalk floor beside a single crushed Verdance lily.]
 BGM: ABSOLUTE SILENCE. Ten thousand voices go dead quiet.

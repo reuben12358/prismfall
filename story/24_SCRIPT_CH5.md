@@ -167,9 +167,10 @@ BATTLE: TRAINER_DEX (Friendly Lowlight Spar) | Field: :NEON_GRID | Singles | Lv 
 [Before your hand even reaches your belt, quiet footsteps descend the Spire steps. In plain white Sovereign's robes with one grey glove over his left hand, CHAMPION VALEN CORRIGAN steps squarely onto the compass medallion — unhurried, eyes flat and calm.]
 [portrait: VALEN, neutral] Not on this plaza. Bronzong — Safeguard.
 CUTSCENE: pfm_cutscene(:CH05_VALEN_SPIRE_SAKUGA)
-  # Live-map Sakuga v3 choreography on Map 195 Golden Compass Plaza:
-  # Hollow's Chandelure & Houndoom fire a dark-flame barrage; Valen's Bronzong absorbs it cold behind Safeguard,
-  # then Valen's Gallade blinks across the plaza and ends both attackers with a surgical Psycho Cut!
+  # Live-map Sakuga v4 choreography on Map 195 Golden Compass Plaza (snappy pace, zero forced cut-in):
+  # Hollow's Chandelure (Shadow Ball) & Houndoom (Flamethrower) fire a dark-flame barrage; Valen's Bronzong absorbs it
+  # behind hexagonal Safeguard, then Valen's Gallade blinks across the plaza with type-accurate twin blades:
+  # Night Slash (Dark, 2x SE vs Ghost Chandelure) and Sacred Sword (Fighting, 2x SE vs Dark Houndoom)!
 [The Hollow squad recalls its downed Pokémon in panic and bolts east into the tram tunnels. Valen doesn't chase. He adjusts his grey cuff by a fraction of an inch.]
 [portrait: VALEN, neutral] The Spire stands on more than stone. Stand down.
 [He turns back up the marble steps without once raising his voice or looking back — leaving Juno and Tamsin staring in hushed silence.]
