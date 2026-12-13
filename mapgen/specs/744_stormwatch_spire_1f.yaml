@@ -50,8 +50,8 @@ events:
   dir: left
   sight: 3
   trainer: [SUPERNERD, Nim]
-  intro: I rigged copper telemetry probes all down the 1F turbine aisle! Let's see how your party handles live Stormfront current!
-  after: The readings spiked straight off the needle! Wait till you hear what's humming inside the 2F core housing!
+  intro: I rigged copper telemetry probes all down this turbine aisle! Let's see how your party handles live Stormfront current!
+  after: The readings spiked straight off the needle! Wait till you hear what's humming inside the upper core housing!
   field: STORMFRONT
 - type: event
   name: Directorate Guard West
@@ -60,8 +60,7 @@ events:
   - graphic: {sprite: trainer_WARDGUARD, dir: down}
     trigger: action
     move: fixed
-    commands: ['Directorate Guard: Curfew shift on the lower coil bay. Nobody climbs past me unless they''re wearing rubber soles... and honestly I''m not looking
-        up.']
+    commands: ['Directorate Guard: Curfew shift on the lower coil bay. Nobody climbs past me without rubber soles... and honestly, I''m keeping my eyes on my boots.']
 - type: event
   name: Directorate Guard East
   at: [15, 19]
@@ -69,7 +68,7 @@ events:
   - graphic: {sprite: trainer_WARDGUARD, dir: down}
     trigger: action
     move: fixed
-    commands: ['Directorate Guard: Hear that thrum through the floorboards? Relay engineers say it''s just the storm-capacitors on 2F. Sure sounds heavier than copper
+    commands: ['Directorate Guard: Hear that thrum through the ceiling? Relay engineers swear it''s just the storm-capacitors upstairs. Sure sounds heavier than copper
         to me.']
 - type: event
   name: Spire Maintenance Medic
@@ -80,7 +79,7 @@ events:
     commands:
     - {script: "pbMessage(_INTL(\"Relay Medic: Wild Magneton and Vikavolt chew through rubber insulation on the lower landings. Want a quick ground-charge heal for\
         \ your team?\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party\
-        \ if $player\n  end\n  pbMessage(_INTL(\"Relay Medic: Grounded and topped off! Take the central spiral stair north to the 2F capacitor catwalks.\"))\nend"}
+        \ if $player\n  end\n  pbMessage(_INTL(\"Relay Medic: Grounded and topped off! Take the central spiral stair north up to the capacitor catwalks.\"))\nend"}
 - type: event
   name: Lobby Magneton
   at: [5, 14]

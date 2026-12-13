@@ -1722,7 +1722,7 @@ events:
     move: fixed
     step_anime: false
     commands: ['Veteran Pilgrim: Heading into Sovereign''s Ascent? Bring plenty of Full Restores — Tyranitar, Garchomp, and Metagross prowl the upper galleries!',
-      'Veteran Pilgrim: And if you step through the shimmering violet fracture on 2F, you''ll stand in the Glassfall Scar itself. Tread gently there.']
+      'Veteran Pilgrim: And if you step through the shimmering violet fracture in the upper gallery, you''ll stand in the Glassfall Scar itself. Tread gently there.']
 - type: event
   name: Off-Duty Ashkaar Outrider
   at: [14, 10]

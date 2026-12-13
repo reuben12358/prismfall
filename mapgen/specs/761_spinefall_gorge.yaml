@@ -167,7 +167,7 @@ events:
     - {script: "pbMessage(_INTL(\"Fossil-Surveyor Maren: Heading up the east stair into Geode Hollow? The crystal cavern inside shifts colour every turn — rest your\
         \ team by our campfire first!\"))\nif pbConfirmMessage(_INTL(\"Rest at the Spinefall Surveyor Camp to restore HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80,\
         \ 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Maren: Good as new! Mind the resonance prisms inside Geode Hollow\
-        \ — tune both on 1F to unlock the deep amethyst core!\"))\nend"}
+        \ — tune both in the upper hall to open the deep amethyst core!\"))\nend"}
 - type: event
   name: Gorge Suspension-Bridge Engineer
   at: [20, 47]

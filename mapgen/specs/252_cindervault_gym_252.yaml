@@ -40,7 +40,7 @@ events:
   at: [12, 17]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.]
   - cond: {switch: 435}
     graphic: {tile: 25901}
     trigger: action
@@ -50,7 +50,7 @@ events:
   at: [13, 17]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 435}
     graphic: {tile: 25901}
     trigger: action
@@ -60,7 +60,7 @@ events:
   at: [14, 17]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.]
   - cond: {switch: 435}
     graphic: {tile: 25901}
     trigger: action
@@ -70,7 +70,7 @@ events:
   at: [15, 17]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.]
   - cond: {switch: 435}
     graphic: {tile: 25901}
     trigger: action
@@ -80,7 +80,7 @@ events:
   at: [16, 17]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 435}
     graphic: {tile: 25901}
     trigger: action
@@ -90,7 +90,7 @@ events:
   at: [12, 18]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 435}
     graphic: {tile: 25901}
     trigger: action
@@ -100,7 +100,7 @@ events:
   at: [13, 18]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.]
   - cond: {switch: 435}
     graphic: {tile: 25901}
     trigger: action
@@ -110,7 +110,7 @@ events:
   at: [14, 18]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.]
   - cond: {switch: 435}
     graphic: {tile: 25901}
     trigger: action
@@ -120,7 +120,7 @@ events:
   at: [15, 18]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 435}
     graphic: {tile: 25901}
     trigger: action
@@ -130,7 +130,7 @@ events:
   at: [16, 18]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.]
   - cond: {switch: 435}
     graphic: {tile: 25901}
     trigger: action
@@ -140,7 +140,7 @@ events:
   at: [12, 11]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.]
   - cond: {switch: 436}
     graphic: {tile: 25901}
     trigger: action
@@ -150,7 +150,7 @@ events:
   at: [13, 11]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 436}
     graphic: {tile: 25901}
     trigger: action
@@ -160,7 +160,7 @@ events:
   at: [14, 11]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.]
   - cond: {switch: 436}
     graphic: {tile: 25901}
     trigger: action
@@ -170,7 +170,7 @@ events:
   at: [15, 11]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.]
   - cond: {switch: 436}
     graphic: {tile: 25901}
     trigger: action
@@ -180,7 +180,7 @@ events:
   at: [16, 11]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 436}
     graphic: {tile: 25901}
     trigger: action
@@ -190,7 +190,7 @@ events:
   at: [12, 12]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 436}
     graphic: {tile: 25901}
     trigger: action
@@ -200,7 +200,7 @@ events:
   at: [13, 12]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.]
   - cond: {switch: 436}
     graphic: {tile: 25901}
     trigger: action
@@ -210,7 +210,7 @@ events:
   at: [14, 12]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.]
   - cond: {switch: 436}
     graphic: {tile: 25901}
     trigger: action
@@ -220,7 +220,7 @@ events:
   at: [15, 12]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 436}
     graphic: {tile: 25901}
     trigger: action
@@ -230,7 +230,7 @@ events:
   at: [16, 12]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.]
   - cond: {switch: 436}
     graphic: {tile: 25901}
     trigger: action
@@ -240,7 +240,7 @@ events:
   at: [20, 5]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.]
   - cond: {switch: 437}
     graphic: {tile: 25901}
     trigger: action
@@ -250,7 +250,7 @@ events:
   at: [21, 5]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.]
   - cond: {switch: 437}
     graphic: {tile: 25901}
     trigger: action
@@ -260,7 +260,7 @@ events:
   at: [22, 5]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 437}
     graphic: {tile: 25901}
     trigger: action
@@ -270,7 +270,7 @@ events:
   at: [23, 5]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.]
   - cond: {switch: 437}
     graphic: {tile: 25901}
     trigger: action
@@ -280,7 +280,7 @@ events:
   at: [24, 5]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.]
   - cond: {switch: 437}
     graphic: {tile: 25901}
     trigger: action
@@ -290,7 +290,7 @@ events:
   at: [20, 6]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.]
   - cond: {switch: 437}
     graphic: {tile: 25901}
     trigger: action
@@ -300,7 +300,7 @@ events:
   at: [21, 6]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 437}
     graphic: {tile: 25901}
     trigger: action
@@ -310,7 +310,7 @@ events:
   at: [22, 6]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.]
   - cond: {switch: 437}
     graphic: {tile: 25901}
     trigger: action
@@ -320,7 +320,7 @@ events:
   at: [23, 6]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.]
   - cond: {switch: 437}
     graphic: {tile: 25901}
     trigger: action
@@ -330,7 +330,7 @@ events:
   at: [24, 6]
   pages:
   - trigger: action
-    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from upstairs will harden into a bridge here.]
+    commands: [An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.]
   - cond: {switch: 437}
     graphic: {tile: 25901}
     trigger: action
@@ -346,8 +346,7 @@ events:
 
         pbMessage(_INTL("The cracked iron mould split cleanly under the pour, revealing a recessed stone coffer!"))
 
-        pbMessage(_INTL("Engraved on a blackened iron smithing hammer inside: ''BRANN HOLLOWAY — AF 280 FESTIVAL MATCH vs. VALEN. SOME THINGS YOU FORGE
-        TO BREAK RIGHT.''"))
+        pbMessage(_INTL("Engraved on a blackened iron smithing hammer inside: ''BRANN HOLLOWAY — AF 280 FESTIVAL MATCH vs. VALEN. SOME THINGS YOU FORGE TO BREAK RIGHT.''"))
 
         pbReceiveItem(:ELEMENTALSEED, 2)
 
@@ -367,12 +366,12 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "c = pbMessage(_INTL(\"Mould-Runner: Down here we catch whatever Brann's crucibles didn't quench upstairs. Want me to clear the moulds and\
-        \ send you back to the Pour Floor?\"),\n              [_INTL(\"Reset foundry & return upstairs\"), _INTL(\"Leave it\")], 2)\nif c == 0\n  pbSEPlay(\"\
-        Anim/Water2\", 85, 95)\n  pbFadeOutIn do\n    [335, 336, 337, 338, 435, 436, 437].each { |v| $game_variables[v] = 0 }\n    [335, 336, 337, 435,\
-        \ 436, 437].each { |s| $game_switches[s] = false }\n    $game_temp.player_new_map_id = 251\n    $game_temp.player_new_x = 14\n    $game_temp.player_new_y\
-        \ = 23\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n    $game_map.need_refresh = true\n  end\n  pbMessage(_INTL(\"Crucibles\
-        \ refilled, moulds cleared, and the quench cistern topped up to 1 charge!\"))\nend"}
+    - {script: "c = pbMessage(_INTL(\"Mould-Runner: Down here we catch whatever Brann's crucibles didn't quench upstairs. Want me to clear the moulds and send you\
+        \ back to the Pour Floor?\"),\n              [_INTL(\"Reset foundry & return upstairs\"), _INTL(\"Leave it\")], 2)\nif c == 0\n  pbSEPlay(\"Anim/Water2\"\
+        , 85, 95)\n  pbFadeOutIn do\n    [335, 336, 337, 338, 435, 436, 437].each { |v| $game_variables[v] = 0 }\n    [335, 336, 337, 435, 436, 437].each { |s| $game_switches[s]\
+        \ = false }\n    $game_temp.player_new_map_id = 251\n    $game_temp.player_new_x = 14\n    $game_temp.player_new_y = 23\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n    $game_map.need_refresh = true\n  end\n  pbMessage(_INTL(\"Crucibles refilled, moulds cleared, and the quench cistern\
+        \ topped up to 1 charge!\"))\nend"}
 - type: trainer
   name: Trainer(3)
   at: [8, 21]
@@ -402,5 +401,4 @@ events:
   name: Mould Floor Notice
   at: [11, 22]
   post: false
-  text: 'MOULD FLOOR (SUB-LEVEL): Mould M1 links to Ladder H (west) · Mould M2 opens Brann''s Cracked-Mould Vault · Mould M3 crosses from Chute C2 to the
-    North Ladder.'
+  text: 'MOULD FLOOR (SUB-LEVEL): Mould M1 links to Ladder H (west) · Mould M2 opens Brann''s Cracked-Mould Vault · Mould M3 crosses from Chute C2 to the North Ladder.'

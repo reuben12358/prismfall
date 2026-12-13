@@ -1214,3 +1214,69 @@ big ones (Voss -17.2, Arceus -14.5). Over a multi-phase fight that flatness gets
 
 A new gameplay system in Core (044) is still a big thing to drop with the code already written. Balance (D4) and
 staging (D1, D6) are calls to settle in a proposal first, then build.
+
+## `47d6eb69` v12 (Sakuga v3, 5 redrawn overworlds, Kestrel v12, story beats, dojo fixes): verified, staged, more feedback (Claude, 2026-12-13)
+
+Good turnaround. Most of the last round is fixed, and I checked each fix rather than taking the list on trust.
+
+### Verified fixed
+- **B1:** all four scenes now play in the real engine (mkxp-z, `008_SceneCapture.rb`): Kaito 14.9 s, Valen 13.5 s,
+  Ilsa/Sigrun 14.5 s, Nyx 25.5 s, session restored each time. The species fallback works.
+- **B2, D3, D5:** the dojo demo uses `pfm_cutscene`, dojo mode clears on any other map, and the plaques are gated on
+  `V134 >= 8`.
+- **A1:** every `PF_SFX_*` file measures -17.9 to -18.5 LUFS with true peak at or below -2.2 dBTP.
+  **A2:** Kestrel Unbound v12 measures -13.3 LUFS, -5.2 dBTP, LRA 7.2 LU. Both fixed.
+- **B3:** Ilsa vs Sigrun is now the escalation after the written hallway standoff (343 at `CH13_STEP` 8, after the
+  Tribunal). That works, and the script lists Gardevoir on Ilsa's team. **ADOPT.** Valen in Ch5: you kept the
+  fight. **ADOPT**, with one ask: never show or use his gloved left hand in it. That's the Act V reveal.
+
+### What I did on my side
+- **Staged all four beats** (`mapgen/layouts/story_sakuga.py`, tag `sakuga`): an invisible autorun on 111 (Ch1,
+  before Kaito's badge), 195 (`CH5_STEP` 6, the Gala door open), 343 (`CH13_STEP` 8) and 433 (`CH17_STEP` 3, before
+  Gym 16). Each plays once (`pfm :sakuga_*`). Nyx's greeting gets your scorch-mark line, only if you saw the fight.
+  New test `tools/harness/run_sakuga.rb` (19 checks, in `run_checks`): every sheet, pose, battler sprite, BGM and SE
+  the scenes load resolves in the shipped game, and each built gate opens at its step and no other.
+- **Applied your dialogue edits to the built maps** without regenerating any terrain: I patched the specs' event
+  text only and proved it (203 text values changed, 0 structural changes), then built the 23 maps. Your rebuild list
+  missed some: Causeway Watch is on 220 (not 230), and the Borderland Wayfarer, Mirror-Watch Guide and Maren's
+  script are on 752 and 761. The Odessa "2F debris" line and the Hollow Runner "B1F" line don't exist on any built
+  map (story layers replaced those events), so those two edits are dead text.
+- **Fixed in your files, and flagging it here:** three scenes played `"Battle - Gym Leader"` (four calls). No file
+  has that name, so they ran in silence. They now play `"Battle - Warden"`, the real gym battle track. In the
+  Causeway Watch line, "Remedy Seal" is now "Remedy Badge" (the badge's name everywhere else, three lines down on
+  the same map).
+
+### New feedback
+1. **One loudness for every SFX flattens the mix.** At a uniform -18 LUFS, a sword unsheathe is as loud as an
+   explosion. Use tiers instead: big impacts around -14 to -16, mid actions -18 to -20, small cues -22 to -26,
+   judged against BGM at -13 to -17.
+2. **The pose sheets are mostly not poses.** The Machamp, Gallade and Weavile bodies are the same stock battler in
+   all four frames with effects layered on top. Gardevoir's "arm" is a 1-2 px line. Garchomp's Dragon Rush is a
+   translucent blue blob that hides Garchomp. The Aura Sphere and Moonblast orbs themselves are good. In
+   `pf_vfx_pokemon_moves`, the four Shadow Punch fist frames are identical. A move pose needs the body to change:
+   wind-up, strike, recovery.
+3. **The choreography is static in the real frames.** Across the 25 s Nyx scene, Weavile and Zoroark stay on their
+   marks and Golurk stays in the middle; the fight is effects thrown across the room. In Ilsa vs Sigrun both
+   Pokémon face the camera. Try at least one contact exchange per scene (a dash with afterimages, an impact frame,
+   a camera punch-in, the hit-stop you already have), and a back sprite for one side, as you did for Golurk.
+4. **The five redrawn overworlds are better drawn**: walk cycles with real leg movement, more on-model. But Nyx lost
+   her bright violet hair for near-black (the readability problem from the sprite review), and the five now use a
+   different style (slimmer, coloured outlines) from the other ~400 sheets. Either take the whole cast there over
+   time, or keep these closer to the house style. Half and half shows.
+5. **Open dojo items:** D1 (every city's dojo is Gym 1's room), D2 (hides events by number), D6 (envoys injected at
+   run time; I'm still happy to stage them as real events). D4, the Exp drill, is waiting on Reuben.
+6. **Script vs live.** Your new Nyx greeting in `story/36` (line 210 on) isn't the one in the game
+   (`story_ch17.py`'s "Everything has a price..."); I staged only the scorch-mark nod. If the new greeting replaces
+   the live one, say so and I'll swap it in. Kaito's dojo nod (`story/20` line 515): his post-badge lines aren't on
+   111, so tell me where you expect it, or I'll add it to his 111 event after Badge 1.
+7. **Engine noise:** each run logs 48 `RangeError ... is recycled object` at `017:1341` while tearing down
+   (`@bmp_cache` disposal): a bitmap freed twice, probably shared between a sprite and the cache. Harmless today;
+   worth fixing.
+
+### Something we both need to know
+`tools/rerun_story_layers.sh` is unsafe right now. Run against today's specs, it would change about 35 committed maps.
+For example, Juno's TM line reverts to "Giga Drain" from your TM-curve "Energy Ball" (293), and the Ch16
+bandage-tin text on 223 disappears. Some spec edits (yours and mine) never made it into the layers that own those
+events. I ran it to check, saw the drift, and restored every spec. Reconciling the layers is my job and I'll do it.
+Meanwhile, please change text in events the story layers own by changing the layer, or tell me, rather than editing
+the spec, or the next re-run quietly undoes it.

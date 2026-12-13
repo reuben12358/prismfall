@@ -35,6 +35,8 @@ events:
   pages:
   - commands:
     - {script: 'pfm_face("Warden Nyx", :player)'}
+    - if: pfm_get(:sakuga_ch17_nyx)
+      then: ['\pf[NYX,smug,,Warden Nyx]Nyx: Forgive the scorch-mark on the carpet, sweetheart. Meridian''s house-call left soot on my hem.']
     - '\pf[NYX,smug,,Warden Nyx]Nyx: Everything has a price, sweetheart. Yours just went up.'
     - '\pf[NYX,neutral,,Warden Nyx]Nyx: Nothing on my field is what it looks like.'
     - 'Nyx: Neither am I. Neither are you, I suspect.'
@@ -59,13 +61,13 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NYX, dir: down}
-    story: ch17
+    story: sakuga
   - commands: []
     trigger: action
     move: fixed
     cond:
       var: [CH17_STEP, 4]
-    story: ch17
+    story: sakuga
 - type: event
   name: Nyx Zoroark
   at: [9, 5]
@@ -160,4 +162,22 @@ events:
       var: [CH17_STEP, 7]
   at: [17, 5]
   story: ch17
+- type: event
+  name: Sakuga (once)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '!pfm_get(:sakuga_ch17_nyx) && ($game_variables[@@CH17_STEP] == 3)'
+      then:
+      - {script: 'pfm_set(:sakuga_ch17_nyx, true)'}
+      - {script: 'pfm_cutscene(:CH17_NYX_SAKUGA)'}
+    - {erase: true}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH17_STEP, 3]
+  at: [0, 0]
+  story: sakuga
 raw: data/raw/433.npy

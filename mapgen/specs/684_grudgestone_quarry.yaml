@@ -924,7 +924,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Foreman: Grudgestone''s derrick cables run on counterweight conservation — only TWO haul-spans can hold load at once!', 'Foreman: Balance East (A=SLACK,
-        B=RAISED, C=RAISED) for the Central Brake to B1F, or West (A=RAISED, B=SLACK, C=RAISED) to reach the NW Mastery Seam!']
+        B=RAISED, C=RAISED) for the Central Brake to the lower pit, or West (A=RAISED, B=SLACK, C=RAISED) for the NW Mastery Seam!']
 - type: sign
   name: Grudgestone Quarry 1F Sign
   at: [24, 46]

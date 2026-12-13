@@ -472,7 +472,8 @@ events:
   - graphic: {sprite: NPC 08, dir: down}
     trigger: action
     move: fixed
-    commands: ['Lookout: Walk across that steel catwalk over the canal to reach the Bathysphere Works — or head south through the viaduct towers to The Brink!']
+    commands: ['Lookout: My shift ends at nine and I still hate that swaying steel catwalk over to the Bathysphere Works. Better than the viaduct south to The Brink,
+        though — wind there takes your hat clean off.']
 - type: trainer
   name: Trainer(3)
   at: [39, 43]
@@ -802,7 +803,7 @@ events:
   - commands:
     - {script: 'pfm_face("Citadel gateman", :player)'}
     - 'Gateman: Gate''s shut for the Director''s address. Nobody clocks in over the Director. Plaza''s south.'
-    - move: &id001
+    - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
         wait: true
@@ -813,7 +814,10 @@ events:
     - {script: 'pfm_face("Citadel gateman", :player)'}
     - 'Gateman: Shift change. Mr. Strade walks the line himself at every change.'
     - 'Gateman: Go and have your soup. Canteen''s west.'
-    - move: *id001
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
     trigger: touch
     move: fixed
     cond:
@@ -1150,7 +1154,7 @@ events:
   - trigger: action
     through: true
     commands: []
-  - cond: &id002 {switch: 194}
+  - cond: {switch: 194}
     graphic: {sprite: MAGNUS, dir: down}
     trigger: action
     move: fixed
@@ -1164,7 +1168,7 @@ events:
   - trigger: action
     through: true
     commands: []
-  - cond: *id002
+  - cond: {switch: 194}
     graphic: {sprite: NPC 07, dir: down}
     trigger: action
     move: fixed
@@ -1177,7 +1181,7 @@ events:
   - trigger: action
     through: true
     commands: []
-  - cond: *id002
+  - cond: {switch: 194}
     graphic: {sprite: NPC 11, dir: down}
     trigger: action
     move: fixed

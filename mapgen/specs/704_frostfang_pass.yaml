@@ -92,8 +92,8 @@ events:
   - graphic: {sprite: NPC 21, dir: left}
     trigger: action
     move: fixed
-    commands: ['Pass-Warden Scout: Watch your footing on the upper granite switchbacks — Bryn''s keeping watch up at the 2F summit cairn, and she hasn''t slept since
-        the smoke started east of the Mast Glacier.']
+    commands: ['Pass-Warden Scout: Watch your footing on the upper granite switchbacks — Bryn''s keeping watch up at the high summit cairn, and she hasn''t slept
+        since the smoke started east of the Mast Glacier.']
 - type: trainer
   name: Hiker Bjarne
   at: [33, 44]

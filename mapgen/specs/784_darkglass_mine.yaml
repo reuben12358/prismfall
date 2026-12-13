@@ -229,8 +229,8 @@ events:
   dir: left
   sight: 3
   trainer: [MERIDIAN_DIRECTORATE, Grane]
-  intro: Halt! Darkglass Mine is under Meridian Directorate cordon! Director Marchetti went down to B1F after Professor Larch — nobody follows!
-  after: Noted. Your name goes straight onto the Directorate list... go ahead down to B1F if you dare.
+  intro: Halt! Darkglass Mine is under Meridian Directorate cordon! Director Marchetti went down to the lower shaft after Professor Larch — nobody follows!
+  after: Noted. Your name goes straight onto the Directorate list... go ahead down into the lower shaft if you dare.
   field: DARK_CRYSTAL
 - type: event
   name: Cragholm Lamp-Runner (Rest Camp)
@@ -240,10 +240,10 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"Cragholm Lamp-Runner: Bastian sent me to keep one emergency lamp lit in here — the Directorate shot out every bulb down the Darkglass\
+    - {script: "pbMessage(_INTL(\"Cragholm Lamp-Runner: Bastian sent me to keep one emergency lamp lit in here — the Directorate smashed out every bulb down the Darkglass\
         \ gallery! Need a quick rest?\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP by the emergency miner's lamp?\"))\n  pbSEPlay(\"Heal party\"\
         , 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Lamp-Runner: Flip the West Junction Breaker first to open the east grate,\
-        \ then pull the Hoist Lever to unlock B1F!\"))\nend"}
+        \ then pull the Hoist Lever to unlock the deep shaft!\"))\nend"}
 - type: event
   name: Seam Sableye
   at: [12, 31]

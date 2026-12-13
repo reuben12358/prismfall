@@ -642,7 +642,7 @@ def build_220():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     640, 2, 36, 'right',
-                    "Causeway Watch: Sulfur mist's sitting thick over Leechman's Walk today. Nobody walks out toward Lake Sallow without Dr. Corvin's Remedy Seal and a fresh mask — I've hauled enough coughing couriers back already.",
+                    "Causeway Watch: Sulfur mist's sitting thick over Leechman's Walk today. Nobody walks out toward Lake Sallow without Dr. Corvin's Remedy Badge and a fresh mask — I've hauled enough coughing couriers back already.",
                     step_back='left',
                 ),
             }],

@@ -287,4 +287,22 @@ events:
     through: true
   at: [22, 9]
   story: ch13
+- type: event
+  name: Sakuga (once)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '!pfm_get(:sakuga_ch13_ilsa_sigrun) && ($game_variables[@@CH13_STEP] == 8)'
+      then:
+      - {script: 'pfm_set(:sakuga_ch13_ilsa_sigrun, true)'}
+      - {script: 'pfm_cutscene(:CH13_ILSA_VS_SIGRUN_SAKUGA)'}
+    - {erase: true}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH13_STEP, 8]
+  at: [1, 0]
+  story: sakuga
 raw: data/raw/343.npy

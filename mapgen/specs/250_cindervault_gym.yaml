@@ -41,7 +41,7 @@ events:
   pages:
   - graphic: {tile: 25882}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.]
   - cond:
       var: [339, 1]
     trigger: action
@@ -57,7 +57,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [339, 1]
     trigger: action
@@ -73,7 +73,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.]
   - cond:
       var: [339, 1]
     trigger: action
@@ -89,7 +89,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: ['Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.']
   - cond:
       var: [339, 1]
     trigger: action
@@ -105,7 +105,7 @@ events:
   pages:
   - graphic: {tile: 25884}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.]
   - cond:
       var: [339, 1]
     trigger: action
@@ -121,7 +121,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [339, 1]
     trigger: action
@@ -137,7 +137,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.]
   - cond:
       var: [339, 1]
     trigger: action
@@ -153,7 +153,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: ['Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.']
   - cond:
       var: [339, 1]
     trigger: action
@@ -169,7 +169,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.]
   - cond:
       var: [339, 1]
     trigger: action
@@ -185,7 +185,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [339, 1]
     trigger: action
@@ -203,20 +203,20 @@ events:
     trigger: action
     commands:
     - {script: "v = $game_variables[339].to_i\nif v == 0\n  pbSEPlay(\"Anim/Fire4\", 90, 85)\n  pfm_shake(3, 8, 12)\n  $game_variables[339] = 1\n  $game_map.need_refresh\
-        \ = true\n  pbMessage(_INTL(\"CLANK! The crucible tips — glowing molten iron surges across the casting trench!\"))\n  pbMessage(_INTL(\"Too hot\
-        \ to walk across yet. Turn the Quench Wheel on the east deck to cool it into solid iron.\"))\nelsif v == 1\n  pbMessage(_INTL(\"The trench is already\
-        \ brimming with molten iron! Turn the Quench Wheel on the east side to harden it.\"))\nelse\n  pbMessage(_INTL(\"The crucible lever is locked —\
-        \ the bridge ahead is already quenched solid.\"))\nend"}
+        \ = true\n  pbMessage(_INTL(\"CLANK! The crucible tips — glowing molten iron surges across the casting trench!\"))\n  pbMessage(_INTL(\"Too hot to walk across\
+        \ yet. Turn the Quench Wheel on the east deck to cool it into solid iron.\"))\nelsif v == 1\n  pbMessage(_INTL(\"The trench is already brimming with molten\
+        \ iron! Turn the Quench Wheel on the east side to harden it.\"))\nelse\n  pbMessage(_INTL(\"The crucible lever is locked — the bridge ahead is already quenched\
+        \ solid.\"))\nend"}
   - cond:
       var: [339, 1]
     graphic: {tile: 23911}
     trigger: action
     commands:
     - {script: "v = $game_variables[339].to_i\nif v == 0\n  pbSEPlay(\"Anim/Fire4\", 90, 85)\n  pfm_shake(3, 8, 12)\n  $game_variables[339] = 1\n  $game_map.need_refresh\
-        \ = true\n  pbMessage(_INTL(\"CLANK! The crucible tips — glowing molten iron surges across the casting trench!\"))\n  pbMessage(_INTL(\"Too hot\
-        \ to walk across yet. Turn the Quench Wheel on the east deck to cool it into solid iron.\"))\nelsif v == 1\n  pbMessage(_INTL(\"The trench is already\
-        \ brimming with molten iron! Turn the Quench Wheel on the east side to harden it.\"))\nelse\n  pbMessage(_INTL(\"The crucible lever is locked —\
-        \ the bridge ahead is already quenched solid.\"))\nend"}
+        \ = true\n  pbMessage(_INTL(\"CLANK! The crucible tips — glowing molten iron surges across the casting trench!\"))\n  pbMessage(_INTL(\"Too hot to walk across\
+        \ yet. Turn the Quench Wheel on the east deck to cool it into solid iron.\"))\nelsif v == 1\n  pbMessage(_INTL(\"The trench is already brimming with molten\
+        \ iron! Turn the Quench Wheel on the east side to harden it.\"))\nelse\n  pbMessage(_INTL(\"The crucible lever is locked — the bridge ahead is already quenched\
+        \ solid.\"))\nend"}
 - type: event
   name: Teach Quench Wheel
   at: [17, 13]
@@ -224,20 +224,18 @@ events:
   - graphic: {tile: 24000}
     trigger: action
     commands:
-    - {script: "v = $game_variables[339].to_i\nif v == 0\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Nothing in the trench to quench!\
-        \ Pull the Crucible Lever on the west deck to pour molten iron first.\"))\nelsif v == 1\n  pbSEPlay(\"Anim/Water3\", 95, 90)\n  pbSEPlay(\"Anim/metal\"\
-        , 85, 85)\n  $game_variables[339] = 2\n  $game_switches[338] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"HISS! Cold quench water\
-        \ floods the iron — steam roars up, and the molten stream hardens into a solid iron bridge!\"))\nelse\n  pbMessage(_INTL(\"The iron bridge is quenched\
-        \ and cool enough to cross.\"))\nend"}
+    - {script: "v = $game_variables[339].to_i\nif v == 0\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Nothing in the trench to quench! Pull the Crucible\
+        \ Lever on the west deck to pour molten iron first.\"))\nelsif v == 1\n  pbSEPlay(\"Anim/Water3\", 95, 90)\n  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[339]\
+        \ = 2\n  $game_switches[338] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"HISS! Cold quench water floods the iron — steam roars up, and the\
+        \ molten stream hardens into a solid iron bridge!\"))\nelse\n  pbMessage(_INTL(\"The iron bridge is quenched and cool enough to cross.\"))\nend"}
   - cond: {switch: 338}
     graphic: {tile: 24001}
     trigger: action
     commands:
-    - {script: "v = $game_variables[339].to_i\nif v == 0\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Nothing in the trench to quench!\
-        \ Pull the Crucible Lever on the west deck to pour molten iron first.\"))\nelsif v == 1\n  pbSEPlay(\"Anim/Water3\", 95, 90)\n  pbSEPlay(\"Anim/metal\"\
-        , 85, 85)\n  $game_variables[339] = 2\n  $game_switches[338] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"HISS! Cold quench water\
-        \ floods the iron — steam roars up, and the molten stream hardens into a solid iron bridge!\"))\nelse\n  pbMessage(_INTL(\"The iron bridge is quenched\
-        \ and cool enough to cross.\"))\nend"}
+    - {script: "v = $game_variables[339].to_i\nif v == 0\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Nothing in the trench to quench! Pull the Crucible\
+        \ Lever on the west deck to pour molten iron first.\"))\nelsif v == 1\n  pbSEPlay(\"Anim/Water3\", 95, 90)\n  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[339]\
+        \ = 2\n  $game_switches[338] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"HISS! Cold quench water floods the iron — steam roars up, and the\
+        \ molten stream hardens into a solid iron bridge!\"))\nelse\n  pbMessage(_INTL(\"The iron bridge is quenched and cool enough to cross.\"))\nend"}
 - type: event
   name: Gym Guide
   at: [9, 19]
@@ -245,10 +243,9 @@ events:
   - graphic: {sprite: NPC 21, dir: right}
     trigger: action
     move: fixed
-    commands: ['Gym Guide: Yo, challenger! Welcome to The Foundry — Fire-types on the Volcanic field!', 'Gym Guide: Rock moves hit like Fire here, and everybody
-        leans on Lava Plume. Bring Water. Bring a lot of Water.', 'Gym Guide: The puzzle''s simple: Pour, then quench. Molten''s a wall, iron''s a bridge,
-        and what you don''t quench runs down to the moulds below.', 'Gym Guide: Warden Brann says the bridge you don''t finish is the one that carries you.
-        He says it a lot.']
+    commands: ['Gym Guide: Yo, challenger! Welcome to The Foundry — Fire-types on the Volcanic field!', 'Gym Guide: Rock moves hit like Fire here, and everybody leans
+        on Lava Plume. Bring Water. Bring a lot of Water.', 'Gym Guide: The puzzle''s simple: Pour, then quench. Molten''s a wall, iron''s a bridge, and what you
+        don''t quench runs down to the moulds below.', 'Gym Guide: Warden Brann says the bridge you don''t finish is the one that carries you. He says it a lot.']
 - type: event
   name: Foundry Medic
   at: [15, 19]
@@ -257,9 +254,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"Foundry Medic: The caldera heat takes it out of a team fast. Let me patch your Pokémon up before you step onto the casting\
-        \ floor!\"))\npbMEPlay(\"Pkmn healing\")\npbFadeOutIn do\n  $player.heal_party\nend\npbMessage(_INTL(\"Foundry Medic: Good as tempered steel! Come\
-        \ right back here whenever you need a cool compress and a breather.\"))"}
+    - {script: "pbMessage(_INTL(\"Foundry Medic: The caldera heat takes it out of a team fast. Let me patch your Pokémon up before you step onto the casting floor!\"\
+        ))\npbMEPlay(\"Pkmn healing\")\npbFadeOutIn do\n  $player.heal_party\nend\npbMessage(_INTL(\"Foundry Medic: Good as tempered steel! Come right back here whenever\
+        \ you need a cool compress and a breather.\"))"}
 - type: event
   name: Foundry Foreman
   at: [15, 14]
@@ -267,8 +264,8 @@ events:
   - graphic: {sprite: trainer_HIKER, dir: down}
     trigger: action
     move: fixed
-    commands: ['Foreman: Pull the west lever to pour molten iron into the trench, then turn the east wheel to quench it solid.', 'Foreman: And remember
-        on the Pour Floor upstairs: what you don''t quench runs down to the moulds below. Waste not.']
+    commands: ['Foreman: Pull the west lever to pour molten iron into the trench, then turn the east wheel to quench it solid.', 'Foreman: And remember on the Pour
+        Floor upstairs: what you don''t quench runs down to the moulds below. Waste not.']
 - type: trainer
   name: Trainer(3)
   at: [7, 16]

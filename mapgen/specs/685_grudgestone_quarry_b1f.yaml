@@ -101,7 +101,7 @@ events:
   dir: right
   sight: 4
   trainer: [CRUSHGIRL, Rhona]
-  intro: 'Crush Girl Rhona: You made it past the counterweight winches on 1F? Good — down here on B1F we don''t pull punches!'
+  intro: 'Crush Girl Rhona: You made it past the counterweight winches upstairs? Good — down here in the pit we don''t pull punches!'
   after: 'Crush Girl Rhona: Nobody books a fight this deep unless they mean it.'
   field: CAVE
 - type: trainer
@@ -111,7 +111,7 @@ events:
   dir: left
   sight: 4
   trainer: [POKEMANIAC, Digby]
-  intro: 'Poké Maniac Digby: I followed shed dragon-scales straight through the B1F scree — and walked right into a challenger!'
+  intro: 'Poké Maniac Digby: I followed shed dragon-scales straight through the deep-pit scree — and walked right into a challenger!'
   after: 'Poké Maniac Digby: Scales in the scree. I followed them to you. Mistake.'
   field: CAVE
 - type: item

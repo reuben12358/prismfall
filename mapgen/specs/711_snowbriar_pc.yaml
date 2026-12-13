@@ -1642,7 +1642,7 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("FROSTFANG PASS & HOARWOOD WEATHER MONITOR:"))
 
-        pbMessage(_INTL("''Summit Visibility: Clear north-east past the Mast Glacier. Wind: Strong. Keep wood-fires lit along the 1F switchbacks.''"))
+        pbMessage(_INTL("''Summit Visibility: Clear north-east past the Mast Glacier. Wind: Strong. Keep wood-fires lit along the lower switchbacks.''"))
 
         '}
 - type: event

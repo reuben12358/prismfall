@@ -47,7 +47,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
           \ = 45\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Borderland Wayfarer: Thick silver mist has rolled down from the Crownwall onto Kingsmead''s paddocks. Wait for the morning bell to cross east!'
+      - 'Borderland Wayfarer: I never cross into Kingsmead once Crownwall silver-mist drops over the paddocks. Wait for the morning bell — lost two pack-mules in
+        it once.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Road to Kingsmead 2
@@ -61,7 +62,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
           \ = 45\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Borderland Wayfarer: Thick silver mist has rolled down from the Crownwall onto Kingsmead''s paddocks. Wait for the morning bell to cross east!'
+      - 'Borderland Wayfarer: I never cross into Kingsmead once Crownwall silver-mist drops over the paddocks. Wait for the morning bell — lost two pack-mules in
+        it once.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Road to Kingsmead 3
@@ -75,7 +77,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
           \ = 45\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Borderland Wayfarer: Thick silver mist has rolled down from the Crownwall onto Kingsmead''s paddocks. Wait for the morning bell to cross east!'
+      - 'Borderland Wayfarer: I never cross into Kingsmead once Crownwall silver-mist drops over the paddocks. Wait for the morning bell — lost two pack-mules in
+        it once.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Road to Kingsmead 4
@@ -89,7 +92,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
           \ = 45\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Borderland Wayfarer: Thick silver mist has rolled down from the Crownwall onto Kingsmead''s paddocks. Wait for the morning bell to cross east!'
+      - 'Borderland Wayfarer: I never cross into Kingsmead once Crownwall silver-mist drops over the paddocks. Wait for the morning bell — lost two pack-mules in
+        it once.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Road to Kingsmead 5
@@ -103,7 +107,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
           \ = 45\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Borderland Wayfarer: Thick silver mist has rolled down from the Crownwall onto Kingsmead''s paddocks. Wait for the morning bell to cross east!'
+      - 'Borderland Wayfarer: I never cross into Kingsmead once Crownwall silver-mist drops over the paddocks. Wait for the morning bell — lost two pack-mules in
+        it once.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Trail to Mirror Mere 1
@@ -117,7 +122,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 742\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y\
           \ = 30\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Mirror-Watch Guide: Mirror Mere froze solid in midsummer — Lector Saffi in Glassmere (north) can read the Rite of Reflection before you cross!'
+      - 'Mirror-Watch Guide: Mirror Mere froze flat in midsummer and swallowed my lantern shadow whole. Go ask Lector Saffi north in Glassmere before you set a boot
+        on it.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Trail to Mirror Mere 2
@@ -131,7 +137,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 742\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y\
           \ = 30\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Mirror-Watch Guide: Mirror Mere froze solid in midsummer — Lector Saffi in Glassmere (north) can read the Rite of Reflection before you cross!'
+      - 'Mirror-Watch Guide: Mirror Mere froze flat in midsummer and swallowed my lantern shadow whole. Go ask Lector Saffi north in Glassmere before you set a boot
+        on it.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Trail to Mirror Mere 3
@@ -145,7 +152,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 742\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y\
           \ = 30\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Mirror-Watch Guide: Mirror Mere froze solid in midsummer — Lector Saffi in Glassmere (north) can read the Rite of Reflection before you cross!'
+      - 'Mirror-Watch Guide: Mirror Mere froze flat in midsummer and swallowed my lantern shadow whole. Go ask Lector Saffi north in Glassmere before you set a boot
+        on it.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Trail to Mirror Mere 4
@@ -159,7 +167,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 742\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y\
           \ = 30\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Mirror-Watch Guide: Mirror Mere froze solid in midsummer — Lector Saffi in Glassmere (north) can read the Rite of Reflection before you cross!'
+      - 'Mirror-Watch Guide: Mirror Mere froze flat in midsummer and swallowed my lantern shadow whole. Go ask Lector Saffi north in Glassmere before you set a boot
+        on it.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Reflection Stone

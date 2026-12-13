@@ -106,8 +106,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 640\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Causeway Watch: Leechman''s Walk east toward Lake Sallow is thick with sulfur marsh gas right now. Check in at Corvin''s Infirmary and earn your Remedy Badge
-        before heading out across the causeway.'
+      - 'Causeway Watch: Sulfur mist''s sitting thick over Leechman''s Walk today. Nobody walks out toward Lake Sallow without Dr. Corvin''s Remedy Badge and a fresh
+        mask — I''ve hauled enough coughing couriers back already.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'}
 - type: event
   name: East Causeway 17
@@ -120,8 +120,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 640\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Causeway Watch: Leechman''s Walk east toward Lake Sallow is thick with sulfur marsh gas right now. Check in at Corvin''s Infirmary and earn your Remedy Badge
-        before heading out across the causeway.'
+      - 'Causeway Watch: Sulfur mist''s sitting thick over Leechman''s Walk today. Nobody walks out toward Lake Sallow without Dr. Corvin''s Remedy Badge and a fresh
+        mask — I''ve hauled enough coughing couriers back already.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'}
 - type: event
   name: East Causeway 18
@@ -134,8 +134,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 640\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Causeway Watch: Leechman''s Walk east toward Lake Sallow is thick with sulfur marsh gas right now. Check in at Corvin''s Infirmary and earn your Remedy Badge
-        before heading out across the causeway.'
+      - 'Causeway Watch: Sulfur mist''s sitting thick over Leechman''s Walk today. Nobody walks out toward Lake Sallow without Dr. Corvin''s Remedy Badge and a fresh
+        mask — I''ve hauled enough coughing couriers back already.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'}
 - type: event
   name: South Weeping Fen Pier 20
@@ -423,39 +423,39 @@ events:
               - {script: $game_player.opacity = 255; $game_player.through = false}
               - {script: 'Prismfall.game_over(:GO_SWEET_TOOTH)'}
             - - 'Sweet Vendor: Mother Gutter will be so disappointed.'
-              - move: &id001
+              - move:
                   who: Mother Gutter
                   route:
                   - {opacity: 255}
                   - turn_right
                   wait: false
-              - move: &id002
+              - move:
                   who: Muk (barge)
                   route:
                   - {opacity: 255}
                   - step_anime_on
                   wait: true
-              - move: &id003
+              - move:
                   who: Mother Gutter
                   route:
                   - {speed: 2}
                   - down
                   wait: false
-              - move: &id004
+              - move:
                   who: Muk (barge)
                   route:
                   - {speed: 2}
                   - down
                   wait: true
               - '\pf[GUTTER,happy,,Mother Gutter]Mother Gutter: No she won''t, dear. She''s patient. Peaches are patient.'
-              - move: &id005
+              - move:
                   who: Mother Gutter
                   route:
                   - down
                   - down
                   - {opacity: 0}
                   wait: false
-              - move: &id006
+              - move:
                   who: Muk (barge)
                   route:
                   - down
@@ -464,13 +464,45 @@ events:
                   wait: true
             cancel: 2
         - - 'Sweet Vendor: Mother Gutter will be so disappointed.'
-          - move: *id001
-          - move: *id002
-          - move: *id003
-          - move: *id004
+          - move:
+              who: Mother Gutter
+              route:
+              - {opacity: 255}
+              - turn_right
+              wait: false
+          - move:
+              who: Muk (barge)
+              route:
+              - {opacity: 255}
+              - step_anime_on
+              wait: true
+          - move:
+              who: Mother Gutter
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Muk (barge)
+              route:
+              - {speed: 2}
+              - down
+              wait: true
           - '\pf[GUTTER,happy,,Mother Gutter]Mother Gutter: No she won''t, dear. She''s patient. Peaches are patient.'
-          - move: *id005
-          - move: *id006
+          - move:
+              who: Mother Gutter
+              route:
+              - down
+              - down
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: Muk (barge)
+              route:
+              - down
+              - down
+              - {opacity: 0}
+              wait: true
         cancel: 2
       else:
       - choices: [Take it., No.]
@@ -481,13 +513,45 @@ events:
               pfm_sweetrot(1)'}
           - {script: 'pf_emote(:player, :dots, wait: true)'}
         - - 'Sweet Vendor: Mother Gutter will be so disappointed.'
-          - move: *id001
-          - move: *id002
-          - move: *id003
-          - move: *id004
+          - move:
+              who: Mother Gutter
+              route:
+              - {opacity: 255}
+              - turn_right
+              wait: false
+          - move:
+              who: Muk (barge)
+              route:
+              - {opacity: 255}
+              - step_anime_on
+              wait: true
+          - move:
+              who: Mother Gutter
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Muk (barge)
+              route:
+              - {speed: 2}
+              - down
+              wait: true
           - '\pf[GUTTER,happy,,Mother Gutter]Mother Gutter: No she won''t, dear. She''s patient. Peaches are patient.'
-          - move: *id005
-          - move: *id006
+          - move:
+              who: Mother Gutter
+              route:
+              - down
+              - down
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: Muk (barge)
+              route:
+              - down
+              - down
+              - {opacity: 0}
+              wait: true
         cancel: 2
     trigger: action
     move: fixed
@@ -603,7 +667,7 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: up}
-    cond: &id007
+    cond:
       var: [INTERLUDE_ACTIVE, 4]
       switch: CH16_PURGE_BEGUN
   - commands: []
@@ -638,7 +702,9 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
-    cond: *id007
+    cond:
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
   - commands: []
     trigger: action
     move: fixed

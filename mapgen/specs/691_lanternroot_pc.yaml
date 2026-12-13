@@ -1713,7 +1713,8 @@ events:
   - graphic: {sprite: NPC 08, dir: up}
     trigger: action
     move: fixed
-    commands: ['Pilgrim: Once you''re healed up, head east across the downs toward Prism Falls — they say the rainbow there casts a solid shadow!']
+    commands: ['Pilgrim: My knees still ache from walking east across the downs to Prism Falls. Worth it, though — stood right under the rainbow and watched it cast
+        a solid shadow on my boots.']
 take_events:
 - template: pokecenter
   name: Nurse

@@ -121,3 +121,21 @@ events:
     - 'Industrialist: Art doesn''t hold up in a gale. Steel does.'
     - {script: 'Prismfall::FamiliarFaces.meet(:magnus)'}
   story: familiar_faces_magnus
+- type: event
+  name: Sakuga (once)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '!pfm_get(:sakuga_ch5_valen) && ($game_variables[@@CH5_STEP] == 6)'
+      then:
+      - {script: 'pfm_set(:sakuga_ch5_valen, true)'}
+      - {script: 'pfm_cutscene(:CH05_VALEN_SPIRE_SAKUGA)'}
+    - {erase: true}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH5_STEP, 6]
+  at: [0, 0]
+  story: sakuga

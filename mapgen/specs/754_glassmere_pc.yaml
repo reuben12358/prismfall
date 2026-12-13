@@ -1745,7 +1745,8 @@ events:
   - graphic: {sprite: NPC 14, dir: up}
     trigger: action
     move: fixed
-    commands: ['Wayfarer: Before heading west across Mirror Mere into Antumbra, make sure your team is comfortable fighting on :MINDSCAPE and :INVERSE fields.']
+    commands: ['Wayfarer: Watched my own Machamp bounce clean off a Rattata on the mirror-ice west of here. Past Mirror Mere, strength turns backwards and loud thoughts
+        hit twice as hard.']
 take_events:
 - template: pokecenter
   name: Nurse

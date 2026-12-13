@@ -1191,7 +1191,7 @@ module Prismfall
           end
         end
 
-        eng.play_bgm("Battle - Gym Leader", volume: 82)
+        eng.play_bgm("Battle - Warden", volume: 82)   # [Claude 2026-12-13] was "Battle - Gym Leader", which no file is named
         eng.letterbox(true, height: 28, duration: 0.45)
         eng.set_tone(-14, -18, 12, 18, duration: 0.45)
 
@@ -1657,7 +1657,7 @@ module Prismfall
           end
         end
 
-        eng.play_bgm("Battle - Gym Leader", volume: 82)
+        eng.play_bgm("Battle - Warden", volume: 82)   # [Claude 2026-12-13] was "Battle - Gym Leader", which no file is named
         eng.letterbox(true, height: 28, duration: 0.42)
         eng.set_tone(6, -2, -10, 6, duration: 0.42)
 
@@ -1800,7 +1800,7 @@ module Prismfall
           end
         end
 
-        eng.play_bgm("Battle - Gym Leader", volume: 82)
+        eng.play_bgm("Battle - Warden", volume: 82)   # [Claude 2026-12-13] was "Battle - Gym Leader", which no file is named
         eng.letterbox(true, height: 28, duration: 0.42)
         eng.set_tone(-10, -8, 12, 12, duration: 0.42)
 
@@ -1942,7 +1942,7 @@ module Prismfall
           end
         end
 
-        eng.play_bgm("Battle - Gym Leader", volume: 84)
+        eng.play_bgm("Battle - Warden", volume: 84)   # [Claude 2026-12-13] was "Battle - Gym Leader", which no file is named
         eng.letterbox(true, height: 28, duration: 0.42)
         eng.set_tone(-6, -10, 14, 8, duration: 0.42)
 

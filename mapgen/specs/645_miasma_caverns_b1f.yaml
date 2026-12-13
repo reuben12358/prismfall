@@ -76,7 +76,7 @@ events:
   dir: right
   sight: 4
   trainer: [BURGLAR, Soot]
-  intro: 'Burglar Soot: Whatever Lumen flushes down the pipes crystallizes right down here on B1F! Hands off my salvage!'
+  intro: 'Burglar Soot: Whatever Lumen flushes down the pipes crystallizes right down here in the sump! Hands off my salvage!'
   after: 'Burglar Soot: Whatever Lumen pours down, somebody down here sells.'
   field: CORROSIVE_MIRE
 - type: trainer

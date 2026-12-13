@@ -41,7 +41,7 @@ events:
   pages:
   - graphic: {tile: 25882}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [435, 1]
     trigger: action
@@ -57,7 +57,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.]
   - cond:
       var: [435, 1]
     trigger: action
@@ -73,7 +73,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: ['Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.']
   - cond:
       var: [435, 1]
     trigger: action
@@ -89,7 +89,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.]
   - cond:
       var: [435, 1]
     trigger: action
@@ -105,7 +105,7 @@ events:
   pages:
   - graphic: {tile: 25884}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [435, 1]
     trigger: action
@@ -121,7 +121,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.]
   - cond:
       var: [435, 1]
     trigger: action
@@ -137,7 +137,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: ['Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.']
   - cond:
       var: [435, 1]
     trigger: action
@@ -153,7 +153,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.]
   - cond:
       var: [435, 1]
     trigger: action
@@ -169,7 +169,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [435, 1]
     trigger: action
@@ -185,7 +185,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.]
   - cond:
       var: [435, 1]
     trigger: action
@@ -201,7 +201,7 @@ events:
   pages:
   - graphic: {tile: 25882}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: ['Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.']
   - cond:
       var: [436, 1]
     trigger: action
@@ -217,7 +217,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.]
   - cond:
       var: [436, 1]
     trigger: action
@@ -233,7 +233,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [436, 1]
     trigger: action
@@ -249,7 +249,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.]
   - cond:
       var: [436, 1]
     trigger: action
@@ -265,7 +265,7 @@ events:
   pages:
   - graphic: {tile: 25884}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: ['Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.']
   - cond:
       var: [436, 1]
     trigger: action
@@ -281,7 +281,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.]
   - cond:
       var: [436, 1]
     trigger: action
@@ -297,7 +297,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [436, 1]
     trigger: action
@@ -313,7 +313,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.]
   - cond:
       var: [436, 1]
     trigger: action
@@ -329,7 +329,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: ['Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.']
   - cond:
       var: [436, 1]
     trigger: action
@@ -345,7 +345,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.]
   - cond:
       var: [436, 1]
     trigger: action
@@ -361,7 +361,7 @@ events:
   pages:
   - graphic: {tile: 25882}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [437, 1]
     trigger: action
@@ -377,7 +377,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.]
   - cond:
       var: [437, 1]
     trigger: action
@@ -393,7 +393,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: ['Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.']
   - cond:
       var: [437, 1]
     trigger: action
@@ -409,7 +409,7 @@ events:
   pages:
   - graphic: {tile: 25883}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.]
   - cond:
       var: [437, 1]
     trigger: action
@@ -425,7 +425,7 @@ events:
   pages:
   - graphic: {tile: 25884}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [437, 1]
     trigger: action
@@ -441,7 +441,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.]
   - cond:
       var: [437, 1]
     trigger: action
@@ -457,7 +457,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: ['Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.']
   - cond:
       var: [437, 1]
     trigger: action
@@ -473,7 +473,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.]
   - cond:
       var: [437, 1]
     trigger: action
@@ -489,7 +489,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.]
   - cond:
       var: [437, 1]
     trigger: action
@@ -505,7 +505,7 @@ events:
   pages:
   - graphic: {tile: 23977}
     trigger: action
-    commands: [An empty forged-iron casting trench drops down toward the lower moulds. Pour molten iron into it first.]
+    commands: [A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.]
   - cond:
       var: [437, 1]
     trigger: action
@@ -522,48 +522,45 @@ events:
   - graphic: {tile: 23910}
     trigger: action
     commands:
-    - {script: "if $game_switches[335]\n  pbMessage(_INTL(\"Crucible K1 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry\
-        \ if you want a fresh cast.\"))\nelse\n  aim = $game_variables[335].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X2\"\n  alt_lbl = (aim == 0) ? \"\
-        X2\" : \"X1\"\n  c = pbMessage(_INTL(\"Crucible K1 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim\
-        \ spout at {1}\", alt_lbl), _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n\
-        \    $game_variables[335] = (aim == 0) ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible\
-        \ K1 now aims at Channel {1}.\", alt_lbl))\n  elsif c == 1\n    tgt_var = (aim == 0) ? 435 : 436\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"\
-        Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n    $game_switches[335] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"ROAR! Crucible K1 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var]\
-        \ = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n\
-        \    else\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Crucible K1 pours into Channel {1}, which is already brimming molten.\"\
-        , tgt_lbl))\n    end\n  end\nend"}
+    - {script: "if $game_switches[335]\n  pbMessage(_INTL(\"Crucible K1 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry if\
+        \ you want a fresh cast.\"))\nelse\n  aim = $game_variables[335].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X2\"\n  alt_lbl = (aim == 0) ? \"X2\" : \"X1\"\n\
+        \  c = pbMessage(_INTL(\"Crucible K1 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim spout at {1}\", alt_lbl),\
+        \ _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n    $game_variables[335] = (aim == 0)\
+        \ ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible K1 now aims at Channel {1}.\", alt_lbl))\n  elsif\
+        \ c == 1\n    tgt_var = (aim == 0) ? 435 : 436\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n \
+        \   $game_switches[335] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"ROAR! Crucible\
+        \ K1 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n\
+        \      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n    else\n      $game_map.need_refresh = true\n  \
+        \    pbMessage(_INTL(\"Crucible K1 pours into Channel {1}, which is already brimming molten.\", tgt_lbl))\n    end\n  end\nend"}
   - cond:
       var: [335, 1]
     graphic: {tile: 23911}
     trigger: action
     commands:
-    - {script: "if $game_switches[335]\n  pbMessage(_INTL(\"Crucible K1 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry\
-        \ if you want a fresh cast.\"))\nelse\n  aim = $game_variables[335].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X2\"\n  alt_lbl = (aim == 0) ? \"\
-        X2\" : \"X1\"\n  c = pbMessage(_INTL(\"Crucible K1 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim\
-        \ spout at {1}\", alt_lbl), _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n\
-        \    $game_variables[335] = (aim == 0) ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible\
-        \ K1 now aims at Channel {1}.\", alt_lbl))\n  elsif c == 1\n    tgt_var = (aim == 0) ? 435 : 436\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"\
-        Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n    $game_switches[335] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"ROAR! Crucible K1 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var]\
-        \ = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n\
-        \    else\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Crucible K1 pours into Channel {1}, which is already brimming molten.\"\
-        , tgt_lbl))\n    end\n  end\nend"}
+    - {script: "if $game_switches[335]\n  pbMessage(_INTL(\"Crucible K1 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry if\
+        \ you want a fresh cast.\"))\nelse\n  aim = $game_variables[335].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X2\"\n  alt_lbl = (aim == 0) ? \"X2\" : \"X1\"\n\
+        \  c = pbMessage(_INTL(\"Crucible K1 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim spout at {1}\", alt_lbl),\
+        \ _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n    $game_variables[335] = (aim == 0)\
+        \ ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible K1 now aims at Channel {1}.\", alt_lbl))\n  elsif\
+        \ c == 1\n    tgt_var = (aim == 0) ? 435 : 436\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n \
+        \   $game_switches[335] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"ROAR! Crucible\
+        \ K1 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n\
+        \      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n    else\n      $game_map.need_refresh = true\n  \
+        \    pbMessage(_INTL(\"Crucible K1 pours into Channel {1}, which is already brimming molten.\", tgt_lbl))\n    end\n  end\nend"}
   - cond: {switch: 335}
     graphic: {tile: 25973}
     trigger: action
     commands:
-    - {script: "if $game_switches[335]\n  pbMessage(_INTL(\"Crucible K1 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry\
-        \ if you want a fresh cast.\"))\nelse\n  aim = $game_variables[335].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X2\"\n  alt_lbl = (aim == 0) ? \"\
-        X2\" : \"X1\"\n  c = pbMessage(_INTL(\"Crucible K1 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim\
-        \ spout at {1}\", alt_lbl), _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n\
-        \    $game_variables[335] = (aim == 0) ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible\
-        \ K1 now aims at Channel {1}.\", alt_lbl))\n  elsif c == 1\n    tgt_var = (aim == 0) ? 435 : 436\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"\
-        Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n    $game_switches[335] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"ROAR! Crucible K1 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var]\
-        \ = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n\
-        \    else\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Crucible K1 pours into Channel {1}, which is already brimming molten.\"\
-        , tgt_lbl))\n    end\n  end\nend"}
+    - {script: "if $game_switches[335]\n  pbMessage(_INTL(\"Crucible K1 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry if\
+        \ you want a fresh cast.\"))\nelse\n  aim = $game_variables[335].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X2\"\n  alt_lbl = (aim == 0) ? \"X2\" : \"X1\"\n\
+        \  c = pbMessage(_INTL(\"Crucible K1 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim spout at {1}\", alt_lbl),\
+        \ _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n    $game_variables[335] = (aim == 0)\
+        \ ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible K1 now aims at Channel {1}.\", alt_lbl))\n  elsif\
+        \ c == 1\n    tgt_var = (aim == 0) ? 435 : 436\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n \
+        \   $game_switches[335] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"ROAR! Crucible\
+        \ K1 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n\
+        \      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n    else\n      $game_map.need_refresh = true\n  \
+        \    pbMessage(_INTL(\"Crucible K1 pours into Channel {1}, which is already brimming molten.\", tgt_lbl))\n    end\n  end\nend"}
 - type: event
   name: Crucible K2
   at: [8, 19]
@@ -571,48 +568,45 @@ events:
   - graphic: {tile: 23910}
     trigger: action
     commands:
-    - {script: "if $game_switches[336]\n  pbMessage(_INTL(\"Crucible K2 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry\
-        \ if you want a fresh cast.\"))\nelse\n  aim = $game_variables[336].to_i\n  tgt_lbl = (aim == 0) ? \"X2\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"\
-        X3\" : \"X2\"\n  c = pbMessage(_INTL(\"Crucible K2 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim\
-        \ spout at {1}\", alt_lbl), _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n\
-        \    $game_variables[336] = (aim == 0) ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible\
-        \ K2 now aims at Channel {1}.\", alt_lbl))\n  elsif c == 1\n    tgt_var = (aim == 0) ? 436 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"\
-        Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n    $game_switches[336] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"ROAR! Crucible K2 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var]\
-        \ = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n\
-        \    else\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Crucible K2 pours into Channel {1}, which is already brimming molten.\"\
-        , tgt_lbl))\n    end\n  end\nend"}
+    - {script: "if $game_switches[336]\n  pbMessage(_INTL(\"Crucible K2 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry if\
+        \ you want a fresh cast.\"))\nelse\n  aim = $game_variables[336].to_i\n  tgt_lbl = (aim == 0) ? \"X2\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"X3\" : \"X2\"\n\
+        \  c = pbMessage(_INTL(\"Crucible K2 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim spout at {1}\", alt_lbl),\
+        \ _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n    $game_variables[336] = (aim == 0)\
+        \ ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible K2 now aims at Channel {1}.\", alt_lbl))\n  elsif\
+        \ c == 1\n    tgt_var = (aim == 0) ? 436 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n \
+        \   $game_switches[336] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"ROAR! Crucible\
+        \ K2 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n\
+        \      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n    else\n      $game_map.need_refresh = true\n  \
+        \    pbMessage(_INTL(\"Crucible K2 pours into Channel {1}, which is already brimming molten.\", tgt_lbl))\n    end\n  end\nend"}
   - cond:
       var: [336, 1]
     graphic: {tile: 23911}
     trigger: action
     commands:
-    - {script: "if $game_switches[336]\n  pbMessage(_INTL(\"Crucible K2 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry\
-        \ if you want a fresh cast.\"))\nelse\n  aim = $game_variables[336].to_i\n  tgt_lbl = (aim == 0) ? \"X2\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"\
-        X3\" : \"X2\"\n  c = pbMessage(_INTL(\"Crucible K2 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim\
-        \ spout at {1}\", alt_lbl), _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n\
-        \    $game_variables[336] = (aim == 0) ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible\
-        \ K2 now aims at Channel {1}.\", alt_lbl))\n  elsif c == 1\n    tgt_var = (aim == 0) ? 436 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"\
-        Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n    $game_switches[336] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"ROAR! Crucible K2 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var]\
-        \ = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n\
-        \    else\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Crucible K2 pours into Channel {1}, which is already brimming molten.\"\
-        , tgt_lbl))\n    end\n  end\nend"}
+    - {script: "if $game_switches[336]\n  pbMessage(_INTL(\"Crucible K2 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry if\
+        \ you want a fresh cast.\"))\nelse\n  aim = $game_variables[336].to_i\n  tgt_lbl = (aim == 0) ? \"X2\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"X3\" : \"X2\"\n\
+        \  c = pbMessage(_INTL(\"Crucible K2 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim spout at {1}\", alt_lbl),\
+        \ _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n    $game_variables[336] = (aim == 0)\
+        \ ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible K2 now aims at Channel {1}.\", alt_lbl))\n  elsif\
+        \ c == 1\n    tgt_var = (aim == 0) ? 436 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n \
+        \   $game_switches[336] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"ROAR! Crucible\
+        \ K2 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n\
+        \      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n    else\n      $game_map.need_refresh = true\n  \
+        \    pbMessage(_INTL(\"Crucible K2 pours into Channel {1}, which is already brimming molten.\", tgt_lbl))\n    end\n  end\nend"}
   - cond: {switch: 336}
     graphic: {tile: 25973}
     trigger: action
     commands:
-    - {script: "if $game_switches[336]\n  pbMessage(_INTL(\"Crucible K2 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry\
-        \ if you want a fresh cast.\"))\nelse\n  aim = $game_variables[336].to_i\n  tgt_lbl = (aim == 0) ? \"X2\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"\
-        X3\" : \"X2\"\n  c = pbMessage(_INTL(\"Crucible K2 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim\
-        \ spout at {1}\", alt_lbl), _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n\
-        \    $game_variables[336] = (aim == 0) ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible\
-        \ K2 now aims at Channel {1}.\", alt_lbl))\n  elsif c == 1\n    tgt_var = (aim == 0) ? 436 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"\
-        Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n    $game_switches[336] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"ROAR! Crucible K2 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var]\
-        \ = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n\
-        \    else\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Crucible K2 pours into Channel {1}, which is already brimming molten.\"\
-        , tgt_lbl))\n    end\n  end\nend"}
+    - {script: "if $game_switches[336]\n  pbMessage(_INTL(\"Crucible K2 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry if\
+        \ you want a fresh cast.\"))\nelse\n  aim = $game_variables[336].to_i\n  tgt_lbl = (aim == 0) ? \"X2\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"X3\" : \"X2\"\n\
+        \  c = pbMessage(_INTL(\"Crucible K2 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim spout at {1}\", alt_lbl),\
+        \ _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n    $game_variables[336] = (aim == 0)\
+        \ ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible K2 now aims at Channel {1}.\", alt_lbl))\n  elsif\
+        \ c == 1\n    tgt_var = (aim == 0) ? 436 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n \
+        \   $game_switches[336] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"ROAR! Crucible\
+        \ K2 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n\
+        \      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n    else\n      $game_map.need_refresh = true\n  \
+        \    pbMessage(_INTL(\"Crucible K2 pours into Channel {1}, which is already brimming molten.\", tgt_lbl))\n    end\n  end\nend"}
 - type: event
   name: Crucible K3
   at: [11, 19]
@@ -620,48 +614,45 @@ events:
   - graphic: {tile: 23910}
     trigger: action
     commands:
-    - {script: "if $game_switches[337]\n  pbMessage(_INTL(\"Crucible K3 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry\
-        \ if you want a fresh cast.\"))\nelse\n  aim = $game_variables[337].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"\
-        X3\" : \"X1\"\n  c = pbMessage(_INTL(\"Crucible K3 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim\
-        \ spout at {1}\", alt_lbl), _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n\
-        \    $game_variables[337] = (aim == 0) ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible\
-        \ K3 now aims at Channel {1}.\", alt_lbl))\n  elsif c == 1\n    tgt_var = (aim == 0) ? 435 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"\
-        Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n    $game_switches[337] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"ROAR! Crucible K3 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var]\
-        \ = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n\
-        \    else\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Crucible K3 pours into Channel {1}, which is already brimming molten.\"\
-        , tgt_lbl))\n    end\n  end\nend"}
+    - {script: "if $game_switches[337]\n  pbMessage(_INTL(\"Crucible K3 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry if\
+        \ you want a fresh cast.\"))\nelse\n  aim = $game_variables[337].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"X3\" : \"X1\"\n\
+        \  c = pbMessage(_INTL(\"Crucible K3 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim spout at {1}\", alt_lbl),\
+        \ _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n    $game_variables[337] = (aim == 0)\
+        \ ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible K3 now aims at Channel {1}.\", alt_lbl))\n  elsif\
+        \ c == 1\n    tgt_var = (aim == 0) ? 435 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n \
+        \   $game_switches[337] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"ROAR! Crucible\
+        \ K3 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n\
+        \      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n    else\n      $game_map.need_refresh = true\n  \
+        \    pbMessage(_INTL(\"Crucible K3 pours into Channel {1}, which is already brimming molten.\", tgt_lbl))\n    end\n  end\nend"}
   - cond:
       var: [337, 1]
     graphic: {tile: 23911}
     trigger: action
     commands:
-    - {script: "if $game_switches[337]\n  pbMessage(_INTL(\"Crucible K3 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry\
-        \ if you want a fresh cast.\"))\nelse\n  aim = $game_variables[337].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"\
-        X3\" : \"X1\"\n  c = pbMessage(_INTL(\"Crucible K3 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim\
-        \ spout at {1}\", alt_lbl), _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n\
-        \    $game_variables[337] = (aim == 0) ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible\
-        \ K3 now aims at Channel {1}.\", alt_lbl))\n  elsif c == 1\n    tgt_var = (aim == 0) ? 435 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"\
-        Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n    $game_switches[337] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"ROAR! Crucible K3 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var]\
-        \ = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n\
-        \    else\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Crucible K3 pours into Channel {1}, which is already brimming molten.\"\
-        , tgt_lbl))\n    end\n  end\nend"}
+    - {script: "if $game_switches[337]\n  pbMessage(_INTL(\"Crucible K3 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry if\
+        \ you want a fresh cast.\"))\nelse\n  aim = $game_variables[337].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"X3\" : \"X1\"\n\
+        \  c = pbMessage(_INTL(\"Crucible K3 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim spout at {1}\", alt_lbl),\
+        \ _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n    $game_variables[337] = (aim == 0)\
+        \ ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible K3 now aims at Channel {1}.\", alt_lbl))\n  elsif\
+        \ c == 1\n    tgt_var = (aim == 0) ? 435 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n \
+        \   $game_switches[337] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"ROAR! Crucible\
+        \ K3 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n\
+        \      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n    else\n      $game_map.need_refresh = true\n  \
+        \    pbMessage(_INTL(\"Crucible K3 pours into Channel {1}, which is already brimming molten.\", tgt_lbl))\n    end\n  end\nend"}
   - cond: {switch: 337}
     graphic: {tile: 25973}
     trigger: action
     commands:
-    - {script: "if $game_switches[337]\n  pbMessage(_INTL(\"Crucible K3 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry\
-        \ if you want a fresh cast.\"))\nelse\n  aim = $game_variables[337].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"\
-        X3\" : \"X1\"\n  c = pbMessage(_INTL(\"Crucible K3 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim\
-        \ spout at {1}\", alt_lbl), _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n\
-        \    $game_variables[337] = (aim == 0) ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible\
-        \ K3 now aims at Channel {1}.\", alt_lbl))\n  elsif c == 1\n    tgt_var = (aim == 0) ? 435 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"\
-        Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n    $game_switches[337] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"ROAR! Crucible K3 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var]\
-        \ = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n\
-        \    else\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Crucible K3 pours into Channel {1}, which is already brimming molten.\"\
-        , tgt_lbl))\n    end\n  end\nend"}
+    - {script: "if $game_switches[337]\n  pbMessage(_INTL(\"Crucible K3 is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry if\
+        \ you want a fresh cast.\"))\nelse\n  aim = $game_variables[337].to_i\n  tgt_lbl = (aim == 0) ? \"X1\" : \"X3\"\n  alt_lbl = (aim == 0) ? \"X3\" : \"X1\"\n\
+        \  c = pbMessage(_INTL(\"Crucible K3 is brimming with molten iron, aimed at Channel {1}.\", tgt_lbl),\n                [_INTL(\"Aim spout at {1}\", alt_lbl),\
+        \ _INTL(\"Pour into {1}\", tgt_lbl), _INTL(\"Leave it\")], 3)\n  if c == 0\n    pbSEPlay(\"Strength push\", 85, 100)\n    $game_variables[337] = (aim == 0)\
+        \ ? 1 : 0\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"The bronze spout grinds round — Crucible K3 now aims at Channel {1}.\", alt_lbl))\n  elsif\
+        \ c == 1\n    tgt_var = (aim == 0) ? 435 : 437\n    cur = $game_variables[tgt_var].to_i\n    pbSEPlay(\"Anim/Fire4\", 95, 85)\n    pfm_shake(3, 8, 12)\n \
+        \   $game_switches[337] = true\n    if cur == 0\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"ROAR! Crucible\
+        \ K3 pours white-hot molten iron into Channel {1}!\", tgt_lbl))\n    elsif cur == 2\n      $game_variables[tgt_var] = 1\n      $game_map.need_refresh = true\n\
+        \      pbMessage(_INTL(\"HISS! Fresh molten iron re-melts the iron bridge in Channel {1}!\", tgt_lbl))\n    else\n      $game_map.need_refresh = true\n  \
+        \    pbMessage(_INTL(\"Crucible K3 pours into Channel {1}, which is already brimming molten.\", tgt_lbl))\n    end\n  end\nend"}
 - type: event
   name: Quench Valve Q1
   at: [21, 19]
@@ -669,23 +660,23 @@ events:
   - graphic: {tile: 24000}
     trigger: action
     commands:
-    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q1 (X1): The quench cistern\
-        \ is dry — the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[435].to_i == 1\n  pbSEPlay(\"Anim/Water3\"\
-        , 95, 90)\n  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[435] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
-        HISS! Quench water surges into X1 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[435].to_i\
-        \ == 2\n  pbMessage(_INTL(\"X1 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve\
-        \ Q1: Nothing molten in X1 to quench yet!\"))\nend"}
+    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q1 (X1): The quench cistern is dry —\
+        \ the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[435].to_i == 1\n  pbSEPlay(\"Anim/Water3\", 95, 90)\n\
+        \  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[435] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"HISS! Quench\
+        \ water surges into X1 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[435].to_i == 2\n  pbMessage(_INTL(\"\
+        X1 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q1: Nothing molten in X1 to quench\
+        \ yet!\"))\nend"}
   - cond:
       var: [338, 1]
     graphic: {tile: 24001}
     trigger: action
     commands:
-    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q1 (X1): The quench cistern\
-        \ is dry — the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[435].to_i == 1\n  pbSEPlay(\"Anim/Water3\"\
-        , 95, 90)\n  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[435] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
-        HISS! Quench water surges into X1 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[435].to_i\
-        \ == 2\n  pbMessage(_INTL(\"X1 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve\
-        \ Q1: Nothing molten in X1 to quench yet!\"))\nend"}
+    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q1 (X1): The quench cistern is dry —\
+        \ the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[435].to_i == 1\n  pbSEPlay(\"Anim/Water3\", 95, 90)\n\
+        \  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[435] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"HISS! Quench\
+        \ water surges into X1 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[435].to_i == 2\n  pbMessage(_INTL(\"\
+        X1 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q1: Nothing molten in X1 to quench\
+        \ yet!\"))\nend"}
 - type: event
   name: Quench Valve Q2
   at: [22, 20]
@@ -693,23 +684,23 @@ events:
   - graphic: {tile: 24000}
     trigger: action
     commands:
-    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q2 (X2): The quench cistern\
-        \ is dry — the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[436].to_i == 1\n  pbSEPlay(\"Anim/Water3\"\
-        , 95, 90)\n  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[436] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
-        HISS! Quench water surges into X2 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[436].to_i\
-        \ == 2\n  pbMessage(_INTL(\"X2 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve\
-        \ Q2: Nothing molten in X2 to quench yet!\"))\nend"}
+    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q2 (X2): The quench cistern is dry —\
+        \ the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[436].to_i == 1\n  pbSEPlay(\"Anim/Water3\", 95, 90)\n\
+        \  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[436] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"HISS! Quench\
+        \ water surges into X2 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[436].to_i == 2\n  pbMessage(_INTL(\"\
+        X2 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q2: Nothing molten in X2 to quench\
+        \ yet!\"))\nend"}
   - cond:
       var: [338, 1]
     graphic: {tile: 24001}
     trigger: action
     commands:
-    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q2 (X2): The quench cistern\
-        \ is dry — the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[436].to_i == 1\n  pbSEPlay(\"Anim/Water3\"\
-        , 95, 90)\n  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[436] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
-        HISS! Quench water surges into X2 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[436].to_i\
-        \ == 2\n  pbMessage(_INTL(\"X2 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve\
-        \ Q2: Nothing molten in X2 to quench yet!\"))\nend"}
+    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q2 (X2): The quench cistern is dry —\
+        \ the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[436].to_i == 1\n  pbSEPlay(\"Anim/Water3\", 95, 90)\n\
+        \  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[436] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"HISS! Quench\
+        \ water surges into X2 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[436].to_i == 2\n  pbMessage(_INTL(\"\
+        X2 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q2: Nothing molten in X2 to quench\
+        \ yet!\"))\nend"}
 - type: event
   name: Quench Valve Q3
   at: [21, 21]
@@ -717,23 +708,23 @@ events:
   - graphic: {tile: 24000}
     trigger: action
     commands:
-    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q3 (X3): The quench cistern\
-        \ is dry — the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[437].to_i == 1\n  pbSEPlay(\"Anim/Water3\"\
-        , 95, 90)\n  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[437] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
-        HISS! Quench water surges into X3 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[437].to_i\
-        \ == 2\n  pbMessage(_INTL(\"X3 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve\
-        \ Q3: Nothing molten in X3 to quench yet!\"))\nend"}
+    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q3 (X3): The quench cistern is dry —\
+        \ the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[437].to_i == 1\n  pbSEPlay(\"Anim/Water3\", 95, 90)\n\
+        \  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[437] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"HISS! Quench\
+        \ water surges into X3 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[437].to_i == 2\n  pbMessage(_INTL(\"\
+        X3 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q3: Nothing molten in X3 to quench\
+        \ yet!\"))\nend"}
   - cond:
       var: [338, 1]
     graphic: {tile: 24001}
     trigger: action
     commands:
-    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q3 (X3): The quench cistern\
-        \ is dry — the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[437].to_i == 1\n  pbSEPlay(\"Anim/Water3\"\
-        , 95, 90)\n  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[437] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
-        HISS! Quench water surges into X3 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[437].to_i\
-        \ == 2\n  pbMessage(_INTL(\"X3 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve\
-        \ Q3: Nothing molten in X3 to quench yet!\"))\nend"}
+    - {script: "if $game_variables[338].to_i >= 1\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q3 (X3): The quench cistern is dry —\
+        \ the foundry only holds ONE quench charge per cast! Ask Hessa to reset.\"))\nelsif $game_variables[437].to_i == 1\n  pbSEPlay(\"Anim/Water3\", 95, 90)\n\
+        \  pbSEPlay(\"Anim/metal\", 85, 85)\n  $game_variables[437] = 2\n  $game_variables[338] = 1\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"HISS! Quench\
+        \ water surges into X3 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)\"))\nelsif $game_variables[437].to_i == 2\n  pbMessage(_INTL(\"\
+        X3 is already cast in solid iron.\"))\nelse\n  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n  pbMessage(_INTL(\"Quench Valve Q3: Nothing molten in X3 to quench\
+        \ yet!\"))\nend"}
 - type: event
   name: Slag Chute C1
   at: [14, 22]
@@ -741,13 +732,13 @@ events:
   - graphic: {tile: 25938}
     trigger: touch
     commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Drop down Slag Chute C1 to the Mould Floor? (Any molten iron upstairs will drain into the moulds below!)\"))\n\
-        \  drained = []\n  [[435, 435, \"M1\"], [436, 436, \"M2\"], [437, 437, \"M3\"]].each do |v, s, nm|\n    if $game_variables[v].to_i == 1\n      $game_variables[v]\
-        \ = 0\n      $game_switches[s] = true\n      drained.push(nm)\n    end\n  end\n  if !drained.empty?\n    pbSEPlay(\"Anim/Earth4\", 90, 80)\n   \
-        \ pbSEPlay(\"Anim/metal\", 85, 85)\n    pfm_shake(3, 8, 12)\n    pbMessage(_INTL(\"A deep roar shakes the floor below! Unquenched molten iron drains\
-        \ straight into mould(s): {1}!\", drained.join(\", \")))\n  end\n  pbSEPlay(\"Door exit\", 85, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
-        \ = 252\n    $game_temp.player_new_x = 14\n    $game_temp.player_new_y = 23\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n\
-        \  end\nelse\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"}
+    - {script: "if pbConfirmMessage(_INTL(\"Drop down Slag Chute C1 to the Mould Floor? (Any molten iron upstairs will drain into the moulds below!)\"))\n  drained\
+        \ = []\n  [[435, 435, \"M1\"], [436, 436, \"M2\"], [437, 437, \"M3\"]].each do |v, s, nm|\n    if $game_variables[v].to_i == 1\n      $game_variables[v] =\
+        \ 0\n      $game_switches[s] = true\n      drained.push(nm)\n    end\n  end\n  if !drained.empty?\n    pbSEPlay(\"Anim/Earth4\", 90, 80)\n    pbSEPlay(\"\
+        Anim/metal\", 85, 85)\n    pfm_shake(3, 8, 12)\n    pbMessage(_INTL(\"A deep roar shakes the floor below! Unquenched molten iron drains straight into mould(s):\
+        \ {1}!\", drained.join(\", \")))\n  end\n  pbSEPlay(\"Door exit\", 85, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 252\n    $game_temp.player_new_x\
+        \ = 14\n    $game_temp.player_new_y = 23\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n  end\nelse\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD],\
+        \ true)\nend"}
 - type: event
   name: Slag Chute C2
   at: [23, 8]
@@ -755,13 +746,13 @@ events:
   - graphic: {tile: 25938}
     trigger: touch
     commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Drop down Slag Chute C2 to the Mould Floor? (Any molten iron upstairs will drain into the moulds below!)\"))\n\
-        \  drained = []\n  [[435, 435, \"M1\"], [436, 436, \"M2\"], [437, 437, \"M3\"]].each do |v, s, nm|\n    if $game_variables[v].to_i == 1\n      $game_variables[v]\
-        \ = 0\n      $game_switches[s] = true\n      drained.push(nm)\n    end\n  end\n  if !drained.empty?\n    pbSEPlay(\"Anim/Earth4\", 90, 80)\n   \
-        \ pbSEPlay(\"Anim/metal\", 85, 85)\n    pfm_shake(3, 8, 12)\n    pbMessage(_INTL(\"A deep roar shakes the floor below! Unquenched molten iron drains\
-        \ straight into mould(s): {1}!\", drained.join(\", \")))\n  end\n  pbSEPlay(\"Door exit\", 85, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
-        \ = 252\n    $game_temp.player_new_x = 23\n    $game_temp.player_new_y = 9\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n\
-        \  end\nelse\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"}
+    - {script: "if pbConfirmMessage(_INTL(\"Drop down Slag Chute C2 to the Mould Floor? (Any molten iron upstairs will drain into the moulds below!)\"))\n  drained\
+        \ = []\n  [[435, 435, \"M1\"], [436, 436, \"M2\"], [437, 437, \"M3\"]].each do |v, s, nm|\n    if $game_variables[v].to_i == 1\n      $game_variables[v] =\
+        \ 0\n      $game_switches[s] = true\n      drained.push(nm)\n    end\n  end\n  if !drained.empty?\n    pbSEPlay(\"Anim/Earth4\", 90, 80)\n    pbSEPlay(\"\
+        Anim/metal\", 85, 85)\n    pfm_shake(3, 8, 12)\n    pbMessage(_INTL(\"A deep roar shakes the floor below! Unquenched molten iron drains straight into mould(s):\
+        \ {1}!\", drained.join(\", \")))\n  end\n  pbSEPlay(\"Door exit\", 85, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 252\n    $game_temp.player_new_x\
+        \ = 23\n    $game_temp.player_new_y = 9\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n  end\nelse\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD],\
+        \ true)\nend"}
 - type: warp
   name: Ladder H down to 252
   at: [5, 14]
@@ -780,29 +771,27 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "st_fn = proc do |v|\n  x = $game_variables[v].to_i\n  x == 0 ? \"Empty\" : (x == 1 ? \"MOLTEN\" : \"IRON BRIDGE\")\nend\nm_fn = proc { |s|\
-        \ $game_switches[s] ? \"CAST IRON\" : \"Empty pit\" }\ncmds = [_INTL(\"Check foundry status\"), _INTL(\"Reset the foundry\"), _INTL(\"Ask for a\
-        \ hint\")]\ncan_skip = ($game_switches[301] == true)\ncmds.push(_INTL(\"Skip puzzle (puzzleskip)\")) if can_skip\ncmds.push(_INTL(\"Never mind\"\
-        ))\nc = pbMessage(_INTL(\"Apprentice Hessa: Brann says pour where it hurts, not where it's easy. Need a hand on the Pour Floor?\"), cmds, cmds.length)\n\
-        if c == 0\n  q = ($game_variables[338].to_i == 0) ? \"1 charge ready\" : \"DRY (0 left)\"\n  k1 = $game_switches[335] ? \"Spent\" : ($game_variables[335].to_i\
-        \ == 0 ? \"aimed X1\" : \"aimed X2\")\n  k2 = $game_switches[336] ? \"Spent\" : ($game_variables[336].to_i == 0 ? \"aimed X2\" : \"aimed X3\")\n\
-        \  k3 = $game_switches[337] ? \"Spent\" : ($game_variables[337].to_i == 0 ? \"aimed X1\" : \"aimed X3\")\n  pbMessage(_INTL(\"Crucibles: K1={1},\
-        \ K2={2}, K3={3}. Quench cistern: {4}.\", k1, k2, k3, q))\n  pbMessage(_INTL(\"Upstairs channels: X1={1}, X2={2}, X3={3}.\\nMoulds below: M1={4},\
-        \ M2={5}, M3={6}.\",\n                  st_fn.call(435), st_fn.call(436), st_fn.call(437),\n                  m_fn.call(435), m_fn.call(436), m_fn.call(437)))\n\
-        elsif c == 1\n  if pbConfirmMessage(_INTL(\"Reset all crucibles, channels, moulds, and refill the quench cistern?\"))\n    pbSEPlay(\"Anim/Water2\"\
-        , 85, 95)\n    pbFadeOutIn do\n      [335, 336, 337, 338, 435, 436, 437].each { |v| $game_variables[v] = 0 }\n      [335, 336, 337, 435, 436, 437].each\
-        \ { |s| $game_switches[s] = false }\n      $game_player.moveto(14, 23)\n      $game_player.turn_up\n      $game_map.need_refresh = true\n    end\n\
-        \    pbMessage(_INTL(\"Crucibles refilled, moulds cleared, and the quench cistern topped up to 1 charge!\"))\n  end\nelsif c == 2\n  h = (pfm_get(:g7_hint).to_i\
-        \ rescue 0)\n  if h == 0\n    pbMessage(_INTL(\"Hessa (Hint 1): Brann never wastes a pour. Whatever channel is still MOLTEN when you drop down a\
-        \ chute drains down and casts the matching mould below!\"))\n  elsif h == 1\n    pbMessage(_INTL(\"Hessa (Hint 2): You only get ONE quench upstairs.\
-        \ Look at the floor below: M1 and M3 can carry you across, but M2 only leads to Brann's side vault — NOT to the second chute! So which single channel\
-        \ MUST be quenched upstairs?\"))\n  else\n    pbMessage(_INTL(\"Hessa (Full Solution): 1) Aim K1->X2, K2->X3, K3->X1 and pour all three. 2) Pull\
-        \ Quench Valve Q2 ONLY (X2 becomes iron). 3) Drop down Chute C1 (X1 and X3 drain to cast M1 and M3 below!). 4) Cross M1 -> climb Ladder H -> cross\
-        \ X2 -> drop Chute C2 -> cross M3 -> climb North Ladder to Brann!\"))\n  end\n  (pfm_set(:g7_hint, [h + 1, 2].min) rescue nil)\nelsif can_skip &&\
-        \ c == 3\n  pbSEPlay(\"Anim/metal\", 90, 90)\n  $game_variables[435] = 0\n  $game_variables[436] = 2\n  $game_variables[437] = 0\n  $game_variables[338]\
-        \ = 1\n  $game_switches[335] = true\n  $game_switches[336] = true\n  $game_switches[337] = true\n  $game_switches[435] = true\n  $game_switches[437]\
-        \ = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Hessa throws the master bypass! M1 and M3 are cast below, and X2 is quenched upstairs\
-        \ — head down Chute C1!\"))\nend"}
+    - {script: "st_fn = proc do |v|\n  x = $game_variables[v].to_i\n  x == 0 ? \"Empty\" : (x == 1 ? \"MOLTEN\" : \"IRON BRIDGE\")\nend\nm_fn = proc { |s| $game_switches[s]\
+        \ ? \"CAST IRON\" : \"Empty pit\" }\ncmds = [_INTL(\"Check foundry status\"), _INTL(\"Reset the foundry\"), _INTL(\"Ask for a hint\")]\ncan_skip = ($game_switches[301]\
+        \ == true)\ncmds.push(_INTL(\"Skip puzzle (puzzleskip)\")) if can_skip\ncmds.push(_INTL(\"Never mind\"))\nc = pbMessage(_INTL(\"Apprentice Hessa: Brann says\
+        \ pour where it hurts, not where it's easy. Need a hand on the Pour Floor?\"), cmds, cmds.length)\nif c == 0\n  q = ($game_variables[338].to_i == 0) ? \"\
+        1 charge ready\" : \"DRY (0 left)\"\n  k1 = $game_switches[335] ? \"Spent\" : ($game_variables[335].to_i == 0 ? \"aimed X1\" : \"aimed X2\")\n  k2 = $game_switches[336]\
+        \ ? \"Spent\" : ($game_variables[336].to_i == 0 ? \"aimed X2\" : \"aimed X3\")\n  k3 = $game_switches[337] ? \"Spent\" : ($game_variables[337].to_i == 0 ?\
+        \ \"aimed X1\" : \"aimed X3\")\n  pbMessage(_INTL(\"Crucibles: K1={1}, K2={2}, K3={3}. Quench cistern: {4}.\", k1, k2, k3, q))\n  pbMessage(_INTL(\"Upstairs\
+        \ channels: X1={1}, X2={2}, X3={3}.\\nMoulds below: M1={4}, M2={5}, M3={6}.\",\n                  st_fn.call(435), st_fn.call(436), st_fn.call(437),\n   \
+        \               m_fn.call(435), m_fn.call(436), m_fn.call(437)))\nelsif c == 1\n  if pbConfirmMessage(_INTL(\"Reset all crucibles, channels, moulds, and refill\
+        \ the quench cistern?\"))\n    pbSEPlay(\"Anim/Water2\", 85, 95)\n    pbFadeOutIn do\n      [335, 336, 337, 338, 435, 436, 437].each { |v| $game_variables[v]\
+        \ = 0 }\n      [335, 336, 337, 435, 436, 437].each { |s| $game_switches[s] = false }\n      $game_player.moveto(14, 23)\n      $game_player.turn_up\n    \
+        \  $game_map.need_refresh = true\n    end\n    pbMessage(_INTL(\"Crucibles refilled, moulds cleared, and the quench cistern topped up to 1 charge!\"))\n \
+        \ end\nelsif c == 2\n  h = (pfm_get(:g7_hint).to_i rescue 0)\n  if h == 0\n    pbMessage(_INTL(\"Hessa (Hint 1): Brann never wastes a pour. Whatever channel\
+        \ is still MOLTEN when you drop down a chute drains down and casts the matching mould below!\"))\n  elsif h == 1\n    pbMessage(_INTL(\"Hessa (Hint 2): You\
+        \ only get ONE quench upstairs. Look at the floor below: M1 and M3 can carry you across, but M2 only leads to Brann's side vault — NOT to the second chute!\
+        \ So which single channel MUST be quenched upstairs?\"))\n  else\n    pbMessage(_INTL(\"Hessa (Full Solution): 1) Aim K1->X2, K2->X3, K3->X1 and pour all\
+        \ three. 2) Pull Quench Valve Q2 ONLY (X2 becomes iron). 3) Drop down Chute C1 (X1 and X3 drain to cast M1 and M3 below!). 4) Cross M1 -> climb Ladder H ->\
+        \ cross X2 -> drop Chute C2 -> cross M3 -> climb North Ladder to Brann!\"))\n  end\n  (pfm_set(:g7_hint, [h + 1, 2].min) rescue nil)\nelsif can_skip && c\
+        \ == 3\n  pbSEPlay(\"Anim/metal\", 90, 90)\n  $game_variables[435] = 0\n  $game_variables[436] = 2\n  $game_variables[437] = 0\n  $game_variables[338] = 1\n\
+        \  $game_switches[335] = true\n  $game_switches[336] = true\n  $game_switches[337] = true\n  $game_switches[435] = true\n  $game_switches[437] = true\n  $game_map.need_refresh\
+        \ = true\n  pbMessage(_INTL(\"Hessa throws the master bypass! M1 and M3 are cast below, and X2 is quenched upstairs — head down Chute C1!\"))\nend"}
 - type: trainer
   name: Trainer(2)
   at: [17, 20]
@@ -827,8 +816,8 @@ events:
   name: Crucible Schematic
   at: [7, 22]
   post: false
-  text: 'POUR FLOOR SCHEMATIC: K1 aims X1/X2 · K2 aims X2/X3 · K3 aims X1/X3. ONE quench charge per cast (Q1/Q2/Q3). Step onto Slag Chute C1 or C2 to drain
-    molten channels into the Mould Floor below!'
+  text: 'POUR FLOOR SCHEMATIC: K1 aims X1/X2 · K2 aims X2/X3 · K3 aims X1/X3. ONE quench charge per cast (Q1/Q2/Q3). Step onto Slag Chute C1 or C2 to drain molten
+    channels into the Mould Floor below!'
 - type: sign
   name: Upper Chute Plaque
   at: [8, 8]

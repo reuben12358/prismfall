@@ -668,8 +668,8 @@ events:
   - graphic: {sprite: trainer_ENGINEER, dir: right}
     trigger: action
     move: fixed
-    commands: ['Vent-Watcher: See those two lava channels north (B1) and east (B2)? They drain when you pull the matching vents down on 1F!', 'Vent-Watcher: Never
-        drain all five mountain vents without bleeding pressure first! Use the East Bleeder Valve inside Pool B2 to buy room for all three Caldera bridges.']
+    commands: ['Vent-Watcher: See those two lava channels north (B1) and east (B2)? They drain when you pull the matching vents on the floor below!', 'Vent-Watcher:
+        Never drain all five mountain vents without bleeding pressure first! Use the East Bleeder Valve inside Pool B2 to buy room for all three Caldera bridges.']
 - type: item
   name: Item 665 MaxPotion
   at: [47, 43]
