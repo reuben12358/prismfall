@@ -230,7 +230,7 @@ tr.quest(:EL_SHELLY, {
 tr.quest(:EL_DROVERS_BELL, {
   :trial => :ELOWEN, :title => "Bracken Comes In", :giver => "the old drover", :map => 579,
   :where => "the Wolfsrime, by the cold kiln", :rank => 1, :points => 2, :joint => { :ISENMAR => 1 }, :rec_level => 21,
-  :chapter => 4, :unlock => "badges >= 2", :board => false, :tags => [:spiritual, :event_mon],
+  :chapter => 4, :unlock => "badges >= 2 && var(102) >= 4", :board => false, :tags => [:spiritual, :event_mon],
   :summary => "Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell.",
   :steps => { :ask => "Ring the drover's bell up the Wolfsrime and follow whatever answers it.",
               :return => "Bring Bracken down to the old drover by the cold kiln." },

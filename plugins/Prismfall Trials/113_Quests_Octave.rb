@@ -160,7 +160,7 @@ tr.quest(:EL_OCTAVE_MOSS, {
 tr.quest(:IS_OCTAVE_DROWNED_NOTE, {
   :trial => :ISENMAR, :title => "The Drowned Note", :giver => "Aria of the Octave", :map => 160,
   :where => "the river steps, Ebbmouth; the Mill Quay wheel (167)", :rank => 1, :points => 3, :rec_level => 22,
-  :chapter => 4, :unlock => "badges >= 2", :board => true, :tags => [:octave, :search, :duel],
+  :chapter => 4, :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:octave, :search, :duel],
   :summary => "A singer's Vaporeon melted into the Ebb when the river stuttered and hasn't come out. She can still hear it, sometimes.",
   :steps => { :listen => "Listen for Brine's note at three places on the Ebb: the river steps, the fish-market slip and the Mill Quay steps.",
               :wheel => "Aria thinks Brine is hiding under the Mill Quay wheel.",

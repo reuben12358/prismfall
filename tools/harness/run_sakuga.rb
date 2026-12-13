@@ -92,6 +92,22 @@ SCENES.each do |id, (map, flag, gate)|
   opens = (0..14).select { |v| $game_variables[var] = v; eval(cond) }
   check("  the built gate opens at #{gate[0]} = #{gate[1]} and no other step", opens == [gate[1]], [cond, opens].inspect)
 end
+# the two v15 scenes play inside a story sequence, not from their own autorun event
+INLINE = { :CH09_ROWAN_UNMASKING_SAKUGA => [264, "Glass Shatter Burst"],    # shot 4 of IR-1, before shot 5's burst
+           :CH11_KYOGRE_HARBOR_SAKUGA   => [300, "wild_battle(:KYOGRE_ISENMAR)"] }   # right before the Kyogre fight
+INLINE.each do |id, (map, after)|
+  e = reg[id]
+  check("#{id} is registered, staged on #{map} and its play method exists",
+        e && Array(e[:staged]).include?(map) && Prismfall::AdvancedAnimations.respond_to?(e[:play]), e.inspect[0, 120])
+  bytes = File.binread(File.join(REPO, "maps_out", "Data", format("Map%03d.rxdata", map)))
+  i = bytes.index("pfm_cutscene(:#{id})"); j = bytes.index(after)
+  check("  map #{map} plays it once, before #{after}", i && j && i < j && bytes.scan("pfm_cutscene(:#{id})").size == 1,
+        [i, j].inspect)
+end
+# the engine reuses the live map: a scene played mid-sequence must not reload it (events would snap back)
+src17 = File.read(File.join(REPO, "plugins", "Prismfall Cutscenes", "017_AdvancedAnimations.rb"))
+check("transfer_map to the map the player is on does not reload it, and restore_session only reloads after a reload",
+      src17.include?("if $game_map && $game_map.map_id == map_id") && src17.include?("$game_map.setup(s[:map_id]) if reload"))
 k = File.binread(File.join(REPO, "maps_out", "Data", "Map111.rxdata"))[/!pfm_get\(:sakuga_ch1_kaito\) && \((.*?\)\)?)\)/n, 1]
 check("Kaito's fight is gated on his badge not yet won", k.to_s.include?("pfm_gym_won?(:LEADER_KAITO)"), k.inspect)
 nod = File.binread(File.join(REPO, "maps_out", "Data", "Map433.rxdata"))

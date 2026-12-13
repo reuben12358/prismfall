@@ -1130,7 +1130,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
   - *Mastery — Bride Bower (297):* **P2 ×2, P3 ×3, P5 ×1** for **Telluric Seed ×2**, **Miracle Seed** and a pressed Bride Tree petal.
 - **Gym Trainers:**
 {{TRLIST:290,291,292,293,294}}
-- **Badge / Seal:** **Bloom Seal (Badge 9)**. **TM19 Giga Drain.**
+- **Badge / Seal:** **Bloom Seal (Badge 9)**. **TM53 Energy Ball.**
 - **Level cap after:** **64**.
 
 ---

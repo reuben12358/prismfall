@@ -9,6 +9,7 @@
 #   SCENE_AUTO=1          timed boxes (AdvancedAnimations.auto_advance) instead of the plan pressing USE
 #   SCENE_SAFE=1          photosensitive mode        SCENE_PLAYER=2  the other protagonist
 #   SCENE_EVERY=15        capture every Nth frame (BMP, ~0.6 MB each: keep it sparse and delete the frames)
+#   SCENE_NUDGE=name,x,y  move that event before each scene; same_events= / nudged= say whether the map was kept
 #===============================================================================
 if ENV["DEMO_PLAN"].to_s.start_with?("scenes")
   class << DemoRun
@@ -43,6 +44,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("scenes")
       ids.each do |id|
         record("ch00_scene_#{id}")
         before = scene_state
+        # SCENE_NUDGE="event name,x,y": move one event first; a live-map scene (home = the scene's map) must leave it
+        # there and keep the same event objects (017 transfer_map no longer reloads the map it is on)
+        nudge = (ENV["SCENE_NUDGE"] || "").split(",")
+        nev = nudge.empty? ? nil : $game_map.events.values.find { |e| e.name == nudge[0] }
+        nev.moveto(nudge[1].to_i, nudge[2].to_i) if nev
+        evs_before = $game_map.events.values.map(&:object_id).sort
         f0 = DemoRun.frame
         t0 = System.uptime
         ok = pfm_cutscene(id, preview: true)
@@ -51,7 +58,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("scenes")
         30.times { Graphics.update; Input.update; $scene.update }     # control is back with the map loop
         stop
         log("RESULT #{id}: played=#{ok} status=#{Prismfall::Cutscene.scene_status(id).inspect} secs=#{secs} frames=#{DemoRun.frame - f0} " \
-            "restored=#{before == after} before=#{before.inspect} after=#{after.inspect} | #{Prismfall::Cutscene.scene_log.last}")
+            "restored=#{before == after} before=#{before.inspect} after=#{after.inspect} " \
+            "same_events=#{evs_before == $game_map.events.values.map(&:object_id).sort}" \
+            "#{nev ? " nudged=#{nev.name}@#{nev.x},#{nev.y}" : ''} | #{Prismfall::Cutscene.scene_log.last}")
       end
       log("RESULT no_audio_file: #{Prismfall::Cutscene.missing_audio.inspect}")
       self.auto = false

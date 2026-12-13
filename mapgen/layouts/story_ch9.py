@@ -1274,14 +1274,27 @@ GET_BACK = [
     S('pbSEPlay("Glass Quench", 90, 80)\npfm_shake(2, 20, 30)'),                       # 3: the glass runs, frost on a window
     MV(JUNO264, ['turn_up']), {'anim': [JUNO264, 3]},
     P('JUNO', 'shocked', "NELL. Get DOWN—", 'exclaim', JUNO264),
-    # 4: he throws himself down the stair between the glass and the gallery; the Trevenant goes with him
-    MV(MOURNER, [{'graphic': ['act_ch9_mourner_dive_side', 0, 4, 0]}, 'through_on', {'speed': 6}, 'left', 'left',
-                 'down', 'left', 'down', 'left', 'down', 'down', {'graphic': ['MOURNER', 0, 8, 0]}], wait=False),
-    MV(TREV, ['through_on', {'speed': 6}, 'left', 'left', 'down', 'left', 'down', 'left', 'down', 'turn_up']),
-    {'waitmove': True},
-    S('pbSEPlay("Anim/Earth4", 100, 50)\npfm_shake(7, 14, 24)'),
-    *[MV(r, [{'graphic': ['act_ch9_trevenant_ingrain_up', 0, 8, 0]}, {'opacity': 255}], wait=False) for r in ROOTS],
-    {'wait': 20}, S('pbSEPlay("Glass Quench", 100, 60)'), {'wait': 30},             # the glass climbs the roots and stops
+    # 4: he throws himself down the stair between the glass and the gallery; the Trevenant goes with him.
+    #    Gemini's sakuga insert (:CH09_ROWAN_UNMASKING_SAKUGA, v15: no dialogue, ends on the root wall) plays the dive;
+    #    under a short black the map events take the same places, and shot 5 follows. If the scene can't play, the
+    #    map events do the dive themselves, as before.
+    IF('pfm_cutscene(:CH09_ROWAN_UNMASKING_SAKUGA)', [
+        S('pfm_fade_out(6)'),
+        MV(MOURNER, ['through_on', {'speed': 6}, 'left', 'left', 'down', 'left', 'down', 'left', 'down', 'down',
+                     {'graphic': ['MOURNER', 0, 8, 0]}], wait=False),
+        MV(TREV, [{'graphic': ['Followers/TREVENANT', 0, 2, 0]}, {'opacity': 255}, 'through_on', {'speed': 6},
+                  'left', 'left', 'down', 'left', 'down', 'left', 'down', 'turn_up']),
+        {'waitmove': True},
+        *[MV(r, [{'graphic': ['act_ch9_trevenant_ingrain_up', 0, 8, 0]}, {'opacity': 255}], wait=False) for r in ROOTS],
+        {'wait': 8}, S('pfm_fade_in(12)')],
+       [MV(MOURNER, [{'graphic': ['act_ch9_mourner_dive_side', 0, 4, 0]}, 'through_on', {'speed': 6}, 'left', 'left',
+                     'down', 'left', 'down', 'left', 'down', 'down', {'graphic': ['MOURNER', 0, 8, 0]}], wait=False),
+        MV(TREV, ['through_on', {'speed': 6}, 'left', 'left', 'down', 'left', 'down', 'left', 'down', 'turn_up']),
+        {'waitmove': True},
+        S('pbSEPlay("Anim/Earth4", 100, 50)\npfm_shake(7, 14, 24)'),
+        *[MV(r, [{'graphic': ['act_ch9_trevenant_ingrain_up', 0, 8, 0]}, {'opacity': 255}], wait=False) for r in ROOTS],
+        {'wait': 20}]),
+    S('pbSEPlay("Glass Quench", 100, 60)'), {'wait': 30},                            # the glass climbs the roots and stops
     S('pbSEPlay("Glass Shatter Burst", 100, 90)\npfm_flash(230, 240, 255, 12, 255)'),  # 5: the burst catches him full in the face
     S('pbSEPlay("Anim/Slash10", 90, 70)'),                                            # a crack like a branch breaking
     MV(MOURNER, [{'graphic': ['act_ch9_mourner_unmask', 0, 2, 0]}]),

@@ -106,59 +106,115 @@ events:
         wait: true
     - anim: [Juno (gallery edge), 3]
     - '\pf[JUNO,shocked,exclaim,Juno (gallery edge)]Juno: NELL. Get DOWN—'
-    - move:
-        who: The Mourner
-        route:
-        - graphic: [act_ch9_mourner_dive_side, 0, 4, 0]
-        - through_on
-        - {speed: 6}
-        - left
-        - left
-        - down
-        - left
-        - down
-        - left
-        - down
-        - down
-        - graphic: [MOURNER, 0, 8, 0]
-        wait: false
-    - move:
-        who: Trevenant (reliquary)
-        route:
-        - through_on
-        - {speed: 6}
-        - left
-        - left
-        - down
-        - left
-        - down
-        - left
-        - down
-        - turn_up
-        wait: true
-    - {waitmove: true}
-    - {script: 'pbSEPlay("Anim/Earth4", 100, 50)
+    - if: pfm_cutscene(:CH09_ROWAN_UNMASKING_SAKUGA)
+      then:
+      - {script: pfm_fade_out(6)}
+      - move:
+          who: The Mourner
+          route:
+          - through_on
+          - {speed: 6}
+          - left
+          - left
+          - down
+          - left
+          - down
+          - left
+          - down
+          - down
+          - graphic: [MOURNER, 0, 8, 0]
+          wait: false
+      - move:
+          who: Trevenant (reliquary)
+          route:
+          - graphic: [Followers/TREVENANT, 0, 2, 0]
+          - {opacity: 255}
+          - through_on
+          - {speed: 6}
+          - left
+          - left
+          - down
+          - left
+          - down
+          - left
+          - down
+          - turn_up
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: Root wall 1
+          route:
+          - graphic: [act_ch9_trevenant_ingrain_up, 0, 8, 0]
+          - {opacity: 255}
+          wait: false
+      - move:
+          who: Root wall 2
+          route:
+          - graphic: [act_ch9_trevenant_ingrain_up, 0, 8, 0]
+          - {opacity: 255}
+          wait: false
+      - move:
+          who: Root wall 3
+          route:
+          - graphic: [act_ch9_trevenant_ingrain_up, 0, 8, 0]
+          - {opacity: 255}
+          wait: false
+      - {wait: 8}
+      - {script: pfm_fade_in(12)}
+      else:
+      - move:
+          who: The Mourner
+          route:
+          - graphic: [act_ch9_mourner_dive_side, 0, 4, 0]
+          - through_on
+          - {speed: 6}
+          - left
+          - left
+          - down
+          - left
+          - down
+          - left
+          - down
+          - down
+          - graphic: [MOURNER, 0, 8, 0]
+          wait: false
+      - move:
+          who: Trevenant (reliquary)
+          route:
+          - through_on
+          - {speed: 6}
+          - left
+          - left
+          - down
+          - left
+          - down
+          - left
+          - down
+          - turn_up
+          wait: true
+      - {waitmove: true}
+      - {script: 'pbSEPlay("Anim/Earth4", 100, 50)
 
-        pfm_shake(7, 14, 24)'}
-    - move:
-        who: Root wall 1
-        route:
-        - graphic: [act_ch9_trevenant_ingrain_up, 0, 8, 0]
-        - {opacity: 255}
-        wait: false
-    - move:
-        who: Root wall 2
-        route:
-        - graphic: [act_ch9_trevenant_ingrain_up, 0, 8, 0]
-        - {opacity: 255}
-        wait: false
-    - move:
-        who: Root wall 3
-        route:
-        - graphic: [act_ch9_trevenant_ingrain_up, 0, 8, 0]
-        - {opacity: 255}
-        wait: false
-    - {wait: 20}
+          pfm_shake(7, 14, 24)'}
+      - move:
+          who: Root wall 1
+          route:
+          - graphic: [act_ch9_trevenant_ingrain_up, 0, 8, 0]
+          - {opacity: 255}
+          wait: false
+      - move:
+          who: Root wall 2
+          route:
+          - graphic: [act_ch9_trevenant_ingrain_up, 0, 8, 0]
+          - {opacity: 255}
+          wait: false
+      - move:
+          who: Root wall 3
+          route:
+          - graphic: [act_ch9_trevenant_ingrain_up, 0, 8, 0]
+          - {opacity: 255}
+          wait: false
+      - {wait: 20}
     - {script: 'pbSEPlay("Glass Quench", 100, 60)'}
     - {wait: 30}
     - {script: 'pbSEPlay("Glass Shatter Burst", 100, 90)

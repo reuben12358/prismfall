@@ -53,9 +53,7 @@ raw: data/raw/561.npy
 tileset: 52
 events:
 - name: Kestrel (built K2, retired)
-  at:
-  - 11
-  - 7
+  at: [11, 7]
   type: event
   pages:
   - commands: []
@@ -65,233 +63,155 @@ events:
 - type: warp
   name: Gullcry north mouth
   link: R6_CAVE_N
-  arrive:
-  - 6
-  - 50
-  - down
+  arrive: [6, 50, down]
   se: Door exit
-  at:
-  - 6
-  - 49
+  at: [6, 49]
 - type: warp
   name: Gullcry south mouth
   link: R6_CAVE_S
-  arrive:
-  - 6
-  - 76
-  - down
+  arrive: [6, 76, down]
   se: Door exit
-  at:
-  - 6
-  - 75
+  at: [6, 75]
 - type: trainer
   sight: 4
   dir: up
   sprite: trainer_BIRDKEEPER
-  trainer:
-  - BIRDKEEPER
-  - Wren
+  trainer: [BIRDKEEPER, Wren]
   intro: The gulls here are huge!
   after: Gullcry Caves are full of them.
-  at:
-  - 20
-  - 108
+  at: [20, 108]
 - type: trainer
   sight: 4
   dir: down
   sprite: trainer_SAILOR
-  trainer:
-  - SAILOR
-  - Haldor
+  trainer: [SAILOR, Haldor]
   intro: Cliff path's shut! Battle while you wait!
   after: The caves are slippery. Mind the tide pools.
-  at:
-  - 38
-  - 80
+  at: [38, 80]
 - type: trainer
   sight: 4
   dir: left
   sprite: trainer_COOLTRAINER_F
-  trainer:
-  - COOLTRAINER_F
-  - Astrid
+  trainer: [COOLTRAINER_F, Astrid]
   intro: Isenmar breeds tough trainers. Let me show you.
   after: Ebbmouth's just north. Smell the eel?
-  at:
-  - 22
-  - 30
+  at: [22, 30]
 - type: trainer
   sight: 4
   dir: right
   sprite: trainer_FISHERMAN
-  trainer:
-  - FISHERMAN
-  - Kjell
+  trainer: [FISHERMAN, Kjell]
   intro: Sea-cliff fishing is an art!
   after: The sea's restless lately.
-  at:
-  - 44
-  - 50
+  at: [44, 50]
 - type: sign
   name: Landslide sign
-  at:
-  - 16
-  - 74
+  at: [16, 74]
   text: 'LANDSLIDE - ROAD CLOSED
 
     Detour through Gullcry Caves. The north mouth comes out above the slide.'
   post: false
 - type: sign
   name: Road sign
-  at:
-  - 14
-  - 124
+  at: [14, 124]
   text: GULLCRY CLIFFS -- The Hoar Road, Isenmar. ^ Ebbmouth - v The Rimewood. Mind the edge. The gulls won't.
   post: false
 - type: event
   name: Whalebone waymarker
-  at:
-  - 15
-  - 112
+  at: [15, 112]
   pages:
   - trigger: action
-    commands:
-    - 'A whale''s rib, stood on end. Notches count the miles to Ebbmouth: four.'
+    commands: ['A whale''s rib, stood on end. Notches count the miles to Ebbmouth: four.']
 - type: event
   name: 'Whalebone waymarker '
-  at:
-  - 21
-  - 40
+  at: [21, 40]
   pages:
   - trigger: action
-    commands:
-    - Another rib. Two notches. Someone has added a third, smaller, and a gull.
+    commands: ['Another rib. Two notches. Someone has added a third, smaller, and a gull.']
 - type: event
   name: Cod-skull cairn
-  at:
-  - 23
-  - 52
+  at: [23, 52]
   pages:
   - trigger: action
-    commands:
-    - A cairn of cod skulls. Isenmar fishers leave one for a good season and two for a bad one.
-    - There are a lot of twos.
+    commands: [A cairn of cod skulls. Isenmar fishers leave one for a good season and two for a bad one., There are a lot of twos.]
 - type: event
   name: Signal-fire platform
-  at:
-  - 50
-  - 39
+  at: [50, 39]
   pages:
   - trigger: action
-    commands:
-    - THE SIGNAL FIRE. Lit when the herring come in, and once, forty years ago, when the sea froze to Ebbmouth.
-    - The wood is stacked and dry. Nobody has lit it this year.
+    commands: ['THE SIGNAL FIRE. Lit when the herring come in, and once, forty years ago, when the sea froze to Ebbmouth.', The wood is stacked and dry. Nobody has
+        lit it this year.]
 - type: event
   name: Road Stone III-c
-  at:
-  - 14
-  - 4
+  at: [14, 4]
   pages:
   - trigger: action
-    commands:
-    - ROAD STONE III-c. THE HOAR ROAD. "Ebbmouth 1." Somebody has chiselled a fish under it.
+    commands: [ROAD STONE III-c. THE HOAR ROAD. "Ebbmouth 1." Somebody has chiselled a fish under it.]
 - type: event
   name: Gull stacks
-  at:
-  - 46
-  - 10
+  at: [46, 10]
   pages:
   - trigger: action
-    commands:
-    - Sea stacks white with gulls. The noise never stops. That is the whole name of the place.
+    commands: [Sea stacks white with gulls. The noise never stops. That is the whole name of the place.]
 - type: event
   name: Gannet feather
-  at:
-  - 52
-  - 16
+  at: [52, 16]
   pages:
   - trigger: action
-    commands:
-    - A gannet feather is tied to a stake at the edge. Below it, a rope-and-plank stair goes over the face.
+    commands: ['A gannet feather is tied to a stake at the edge. Below it, a rope-and-plank stair goes over the face.']
 - type: event
   name: Cramorant
-  at:
-  - 46
-  - 26
+  at: [46, 26]
   pages:
-  - graphic:
-      sprite: Followers/CRAMORANT
-      dir: left
+  - graphic: {sprite: Followers/CRAMORANT, dir: left}
     trigger: action
     move: fixed
     commands:
-    - script: Pokemon.play_cry(:CRAMORANT, 0, 85, 100) rescue nil
+    - {script: 'Pokemon.play_cry(:CRAMORANT, 0, 85, 100) rescue nil'}
     - It has swallowed something that is not a fish. It looks very pleased with itself.
     - if: '!pfm?(:gannet_cramorant)'
       then:
-      - se: Mining ping
+      - {se: Mining ping}
       - It coughs. Something glints on the rocks.
-      - script: pbReceiveItem(:BIGPEARL)
-      - script: pfm_set(:gannet_cramorant)
+      - {script: 'pbReceiveItem(:BIGPEARL)'}
+      - {script: 'pfm_set(:gannet_cramorant)'}
 - type: event
   name: Net-mender
-  at:
-  - 36
-  - 112
+  at: [36, 112]
   pages:
-  - graphic:
-      sprite: NPC 26
-      dir: down
+  - graphic: {sprite: NPC 26, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - The slide took the cliff road in the thaw. The caves are dry enough. Take the south mouth, come out above it.
+    commands: ['The slide took the cliff road in the thaw. The caves are dry enough. Take the south mouth, come out above it.']
 - type: event
   name: Stilt-hut fisher
-  at:
-  - 44
-  - 108
+  at: [44, 108]
   pages:
-  - graphic:
-      sprite: NPC 21
-      dir: down
+  - graphic: {sprite: NPC 21, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Huts on stilts because the sea comes up the shingle in storms. Also because it annoys the gulls.
+    commands: [Huts on stilts because the sea comes up the shingle in storms. Also because it annoys the gulls.]
 - type: item
-  at:
-  - 5
-  - 120
+  at: [5, 120]
   item: GREATBALL
 - type: item
-  at:
-  - 52
-  - 52
+  at: [52, 52]
   item: MYSTICWATER
 - type: item
-  at:
-  - 38
-  - 6
+  at: [38, 6]
   item: NEVERMELTICE
   hidden: true
   name: HiddenItem (tor)
 - type: item
-  at:
-  - 40
-  - 28
+  at: [40, 28]
   item: ETHER
 - type: item
-  at:
-  - 48
-  - 116
+  at: [48, 116]
   item: PEARL
   hidden: true
   name: HiddenItem (shingle)
 - type: item
-  at:
-  - 34
-  - 84
+  at: [34, 84]
   item: ICEHEAL
   hidden: true
   name: HiddenItem (slide toe)
@@ -304,21 +224,14 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: KESTREL
-      dir: up
+    graphic: {sprite: KESTREL, dir: up}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      switch: CH4_K2_DONE
-  at:
-  - 12
-  - 0
+    cond: {switch: CH4_K2_DONE}
+  at: [12, 0]
   story: ch4
 - type: event
   name: Gullcry gap 1
@@ -332,53 +245,43 @@ events:
       then:
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: Kestrel K2
-          route:
-          - turn_down
+          route: [turn_down]
           wait: true
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: Back again. Good. I needed the practice of beating you.'
       else:
-      - script: pfm_set(:ch4_k2_tried)
+      - {script: 'pfm_set(:ch4_k2_tried)'}
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
-      - script: pbSEPlay("Cries/WINGULL", 60, 110)
-      - wait: 20
-      - script: pbSEPlay("Cries/WINGULL", 50, 95)
-      - wait: 30
+      - {script: 'pbSEPlay("Cries/WINGULL", 60, 110)'}
+      - {wait: 20}
+      - {script: 'pbSEPlay("Cries/WINGULL", 50, 95)'}
+      - {wait: 30}
       - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Don''t. Whatever you''re about to say. Don''t.'
       - 'Kestrel: Three of them. Grey cloaks.'
       - 'Kestrel: Over the pass two days ago, into that town last night.'
       - 'Kestrel: I''ve been one day behind them since Saltmere.'
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: And now there''s you. Standing in my one gap. Breathing loudly.'
-      - choices:
-        - I'm going to Ebbmouth too.
-        - Who are they?
-        - '...'
+      - choices: [I'm going to Ebbmouth too., 'Who are they?', '...']
         branches:
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Of course you are. Everyone''s going to Ebbmouth.'
-          - 'Kestrel: It''s very popular, for a town that smells of eel.'
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Hollow. The ones who cut the ropes in Saltmere.'
-          - 'Kestrel: One of them talks to the Mourner.'
-          - 'Kestrel: I''m going to find out what he says back.'
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Gran does that. I told you. The staring.'
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Of course you are. Everyone''s going to Ebbmouth.', 'Kestrel: It''s very popular, for a town that smells of eel.']
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Hollow. The ones who cut the ropes in Saltmere.', 'Kestrel: One of them talks to the Mourner.', 'Kestrel: I''m
+            going to find out what he says back.']
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Gran does that. I told you. The staring.']
         cancel: 3
       - move:
           who: Kestrel K2
-          route:
-          - turn_down
-          - wait 10
+          route: [turn_down, wait 10]
           wait: true
-      - script: pbSEPlay("Anim/Sword1", 45, 60)
-      - wait: 24
-      - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Gran gave me something before I left. She came down the lighthouse stairs
-        at four in the morning, put it in my hands and went back up. Didn''t say a word.'
+      - {script: 'pbSEPlay("Anim/Sword1", 45, 60)'}
+      - {wait: 24}
+      - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Gran gave me something before I left. She came down the lighthouse stairs at four in the morning, put it in my hands
+        and went back up. Didn''t say a word.'
       - 'Kestrel: Then she shouted down the stairs:'
       - 'Kestrel: "It was your mother''s blade''s child. Don''t you dare lose it."'
       - 'Kestrel: Honedge. Most she''s said to me in a year.'
@@ -389,18 +292,15 @@ events:
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: ...'
       - 'Kestrel: Morwen held. It HELD.'
       - 'Kestrel: It''s the rest of them that — tch.'
-      - script: pbSEPlay("Battle recall", 70, 100)
-      - wait: 50
-      - script: 2.times { pbSEPlay("Battle damage weak", 35, 150); pbWait(0.3) }
-      - wait: 16
+      - {script: 'pbSEPlay("Battle recall", 70, 100)'}
+      - {wait: 50}
+      - {script: '2.times { pbSEPlay("Battle damage weak", 35, 150); pbWait(0.3) }'}
+      - {wait: 16}
       - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: You were in the Lantern. You heard him.'
       - 'Kestrel: Under the doubling.'
-      - choices:
-        - Do you think the Mourner is your mother?
-        - He sounds just like her, doesn't he.
-        - '...'
+      - choices: ['Do you think the Mourner is your mother?', 'He sounds just like her, doesn''t he.', '...']
         branches:
-        - - script: pf_choose(:ch4_kestrel_mourner, :kind)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :kind)'}
           - '\pf[KESTREL,sad,,Kestrel K2]Kestrel: Don''t.'
           - 'Kestrel: ...Don''t ask it like that.'
           - 'Kestrel: Like it''s a thing you can just ask.'
@@ -409,34 +309,29 @@ events:
           - 'Kestrel: The form said "personal effects".'
           - 'Kestrel: So I don''t think anything. I''m just going to look at his face.'
           - 'Kestrel: ...Thanks for asking it quiet. I suppose.'
-        - - script: pf_choose(:ch4_kestrel_mourner, :blunt)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :blunt)'}
           - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: You never heard her.'
           - 'Kestrel: You don''t get to say what she sounds like.'
           - move:
               who: Kestrel K2
               route:
               - through_on
-              - speed: 5
+              - {speed: 5}
               - down
               wait: false
-          - script: 'pbSEPlay("Player bump", 90, 90)
+          - {script: 'pbSEPlay("Player bump", 90, 90)
 
-              pfm_shake(3, 14, 6)'
+              pfm_shake(3, 14, 6)'}
           - move:
               who: player
-              route:
-              - dir_fix_on
-              - right
-              - dir_fix_off
+              route: [dir_fix_on, right, dir_fix_off]
               wait: true
           - move:
               who: Kestrel K2
-              route:
-              - down
-              - turn_up
+              route: [down, turn_up]
               wait: true
           - 'Kestrel: Stay out of Ebbmouth, ferry kid.'
-        - - script: pf_choose(:ch4_kestrel_mourner, :silent)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :silent)'}
           - '\pf[KESTREL,sad,,Kestrel K2]Kestrel: ...She''d never wear a mask. She hated masks.'
           - 'Kestrel: Gravenmoor''s all veils. Everybody in mourning all the time.'
           - 'Kestrel: She said a face is the only honest thing a Warden owns.'
@@ -447,37 +342,26 @@ events:
           who: Kestrel K2
           route:
           - through_on
-          - speed: 5
+          - {speed: 5}
           - up
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - switch:
-        - CH4_K2_DONE
-        - true
-      - var:
-        - KESTREL_STAGE
-        - 1
-      - var:
-        - CH4_STEP
-        - 1
+      - switch: [CH4_K2_DONE, true]
+      - var: [KESTREL_STAGE, 1]
+      - var: [CH4_STEP, 1]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
     through: true
   - commands: []
     trigger: touch
     move: fixed
-    cond:
-      switch: CH4_K2_DONE
+    cond: {switch: CH4_K2_DONE}
     through: true
-  at:
-  - 10
-  - 1
+  at: [10, 1]
   story: ch4
 - type: event
   name: Gullcry gap 2
@@ -491,53 +375,43 @@ events:
       then:
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: Kestrel K2
-          route:
-          - turn_down
+          route: [turn_down]
           wait: true
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: Back again. Good. I needed the practice of beating you.'
       else:
-      - script: pfm_set(:ch4_k2_tried)
+      - {script: 'pfm_set(:ch4_k2_tried)'}
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
-      - script: pbSEPlay("Cries/WINGULL", 60, 110)
-      - wait: 20
-      - script: pbSEPlay("Cries/WINGULL", 50, 95)
-      - wait: 30
+      - {script: 'pbSEPlay("Cries/WINGULL", 60, 110)'}
+      - {wait: 20}
+      - {script: 'pbSEPlay("Cries/WINGULL", 50, 95)'}
+      - {wait: 30}
       - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Don''t. Whatever you''re about to say. Don''t.'
       - 'Kestrel: Three of them. Grey cloaks.'
       - 'Kestrel: Over the pass two days ago, into that town last night.'
       - 'Kestrel: I''ve been one day behind them since Saltmere.'
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: And now there''s you. Standing in my one gap. Breathing loudly.'
-      - choices:
-        - I'm going to Ebbmouth too.
-        - Who are they?
-        - '...'
+      - choices: [I'm going to Ebbmouth too., 'Who are they?', '...']
         branches:
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Of course you are. Everyone''s going to Ebbmouth.'
-          - 'Kestrel: It''s very popular, for a town that smells of eel.'
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Hollow. The ones who cut the ropes in Saltmere.'
-          - 'Kestrel: One of them talks to the Mourner.'
-          - 'Kestrel: I''m going to find out what he says back.'
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Gran does that. I told you. The staring.'
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Of course you are. Everyone''s going to Ebbmouth.', 'Kestrel: It''s very popular, for a town that smells of eel.']
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Hollow. The ones who cut the ropes in Saltmere.', 'Kestrel: One of them talks to the Mourner.', 'Kestrel: I''m
+            going to find out what he says back.']
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Gran does that. I told you. The staring.']
         cancel: 3
       - move:
           who: Kestrel K2
-          route:
-          - turn_down
-          - wait 10
+          route: [turn_down, wait 10]
           wait: true
-      - script: pbSEPlay("Anim/Sword1", 45, 60)
-      - wait: 24
-      - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Gran gave me something before I left. She came down the lighthouse stairs
-        at four in the morning, put it in my hands and went back up. Didn''t say a word.'
+      - {script: 'pbSEPlay("Anim/Sword1", 45, 60)'}
+      - {wait: 24}
+      - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Gran gave me something before I left. She came down the lighthouse stairs at four in the morning, put it in my hands
+        and went back up. Didn''t say a word.'
       - 'Kestrel: Then she shouted down the stairs:'
       - 'Kestrel: "It was your mother''s blade''s child. Don''t you dare lose it."'
       - 'Kestrel: Honedge. Most she''s said to me in a year.'
@@ -548,18 +422,15 @@ events:
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: ...'
       - 'Kestrel: Morwen held. It HELD.'
       - 'Kestrel: It''s the rest of them that — tch.'
-      - script: pbSEPlay("Battle recall", 70, 100)
-      - wait: 50
-      - script: 2.times { pbSEPlay("Battle damage weak", 35, 150); pbWait(0.3) }
-      - wait: 16
+      - {script: 'pbSEPlay("Battle recall", 70, 100)'}
+      - {wait: 50}
+      - {script: '2.times { pbSEPlay("Battle damage weak", 35, 150); pbWait(0.3) }'}
+      - {wait: 16}
       - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: You were in the Lantern. You heard him.'
       - 'Kestrel: Under the doubling.'
-      - choices:
-        - Do you think the Mourner is your mother?
-        - He sounds just like her, doesn't he.
-        - '...'
+      - choices: ['Do you think the Mourner is your mother?', 'He sounds just like her, doesn''t he.', '...']
         branches:
-        - - script: pf_choose(:ch4_kestrel_mourner, :kind)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :kind)'}
           - '\pf[KESTREL,sad,,Kestrel K2]Kestrel: Don''t.'
           - 'Kestrel: ...Don''t ask it like that.'
           - 'Kestrel: Like it''s a thing you can just ask.'
@@ -568,34 +439,29 @@ events:
           - 'Kestrel: The form said "personal effects".'
           - 'Kestrel: So I don''t think anything. I''m just going to look at his face.'
           - 'Kestrel: ...Thanks for asking it quiet. I suppose.'
-        - - script: pf_choose(:ch4_kestrel_mourner, :blunt)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :blunt)'}
           - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: You never heard her.'
           - 'Kestrel: You don''t get to say what she sounds like.'
           - move:
               who: Kestrel K2
               route:
               - through_on
-              - speed: 5
+              - {speed: 5}
               - down
               wait: false
-          - script: 'pbSEPlay("Player bump", 90, 90)
+          - {script: 'pbSEPlay("Player bump", 90, 90)
 
-              pfm_shake(3, 14, 6)'
+              pfm_shake(3, 14, 6)'}
           - move:
               who: player
-              route:
-              - dir_fix_on
-              - right
-              - dir_fix_off
+              route: [dir_fix_on, right, dir_fix_off]
               wait: true
           - move:
               who: Kestrel K2
-              route:
-              - down
-              - turn_up
+              route: [down, turn_up]
               wait: true
           - 'Kestrel: Stay out of Ebbmouth, ferry kid.'
-        - - script: pf_choose(:ch4_kestrel_mourner, :silent)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :silent)'}
           - '\pf[KESTREL,sad,,Kestrel K2]Kestrel: ...She''d never wear a mask. She hated masks.'
           - 'Kestrel: Gravenmoor''s all veils. Everybody in mourning all the time.'
           - 'Kestrel: She said a face is the only honest thing a Warden owns.'
@@ -606,37 +472,26 @@ events:
           who: Kestrel K2
           route:
           - through_on
-          - speed: 5
+          - {speed: 5}
           - up
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - switch:
-        - CH4_K2_DONE
-        - true
-      - var:
-        - KESTREL_STAGE
-        - 1
-      - var:
-        - CH4_STEP
-        - 1
+      - switch: [CH4_K2_DONE, true]
+      - var: [KESTREL_STAGE, 1]
+      - var: [CH4_STEP, 1]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
     through: true
   - commands: []
     trigger: touch
     move: fixed
-    cond:
-      switch: CH4_K2_DONE
+    cond: {switch: CH4_K2_DONE}
     through: true
-  at:
-  - 11
-  - 1
+  at: [11, 1]
   story: ch4
 - type: event
   name: Gullcry gap 3
@@ -650,53 +505,43 @@ events:
       then:
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: Kestrel K2
-          route:
-          - turn_down
+          route: [turn_down]
           wait: true
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: Back again. Good. I needed the practice of beating you.'
       else:
-      - script: pfm_set(:ch4_k2_tried)
+      - {script: 'pfm_set(:ch4_k2_tried)'}
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
-      - script: pbSEPlay("Cries/WINGULL", 60, 110)
-      - wait: 20
-      - script: pbSEPlay("Cries/WINGULL", 50, 95)
-      - wait: 30
+      - {script: 'pbSEPlay("Cries/WINGULL", 60, 110)'}
+      - {wait: 20}
+      - {script: 'pbSEPlay("Cries/WINGULL", 50, 95)'}
+      - {wait: 30}
       - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Don''t. Whatever you''re about to say. Don''t.'
       - 'Kestrel: Three of them. Grey cloaks.'
       - 'Kestrel: Over the pass two days ago, into that town last night.'
       - 'Kestrel: I''ve been one day behind them since Saltmere.'
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: And now there''s you. Standing in my one gap. Breathing loudly.'
-      - choices:
-        - I'm going to Ebbmouth too.
-        - Who are they?
-        - '...'
+      - choices: [I'm going to Ebbmouth too., 'Who are they?', '...']
         branches:
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Of course you are. Everyone''s going to Ebbmouth.'
-          - 'Kestrel: It''s very popular, for a town that smells of eel.'
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Hollow. The ones who cut the ropes in Saltmere.'
-          - 'Kestrel: One of them talks to the Mourner.'
-          - 'Kestrel: I''m going to find out what he says back.'
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Gran does that. I told you. The staring.'
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Of course you are. Everyone''s going to Ebbmouth.', 'Kestrel: It''s very popular, for a town that smells of eel.']
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Hollow. The ones who cut the ropes in Saltmere.', 'Kestrel: One of them talks to the Mourner.', 'Kestrel: I''m
+            going to find out what he says back.']
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Gran does that. I told you. The staring.']
         cancel: 3
       - move:
           who: Kestrel K2
-          route:
-          - turn_down
-          - wait 10
+          route: [turn_down, wait 10]
           wait: true
-      - script: pbSEPlay("Anim/Sword1", 45, 60)
-      - wait: 24
-      - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Gran gave me something before I left. She came down the lighthouse stairs
-        at four in the morning, put it in my hands and went back up. Didn''t say a word.'
+      - {script: 'pbSEPlay("Anim/Sword1", 45, 60)'}
+      - {wait: 24}
+      - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Gran gave me something before I left. She came down the lighthouse stairs at four in the morning, put it in my hands
+        and went back up. Didn''t say a word.'
       - 'Kestrel: Then she shouted down the stairs:'
       - 'Kestrel: "It was your mother''s blade''s child. Don''t you dare lose it."'
       - 'Kestrel: Honedge. Most she''s said to me in a year.'
@@ -707,18 +552,15 @@ events:
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: ...'
       - 'Kestrel: Morwen held. It HELD.'
       - 'Kestrel: It''s the rest of them that — tch.'
-      - script: pbSEPlay("Battle recall", 70, 100)
-      - wait: 50
-      - script: 2.times { pbSEPlay("Battle damage weak", 35, 150); pbWait(0.3) }
-      - wait: 16
+      - {script: 'pbSEPlay("Battle recall", 70, 100)'}
+      - {wait: 50}
+      - {script: '2.times { pbSEPlay("Battle damage weak", 35, 150); pbWait(0.3) }'}
+      - {wait: 16}
       - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: You were in the Lantern. You heard him.'
       - 'Kestrel: Under the doubling.'
-      - choices:
-        - Do you think the Mourner is your mother?
-        - He sounds just like her, doesn't he.
-        - '...'
+      - choices: ['Do you think the Mourner is your mother?', 'He sounds just like her, doesn''t he.', '...']
         branches:
-        - - script: pf_choose(:ch4_kestrel_mourner, :kind)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :kind)'}
           - '\pf[KESTREL,sad,,Kestrel K2]Kestrel: Don''t.'
           - 'Kestrel: ...Don''t ask it like that.'
           - 'Kestrel: Like it''s a thing you can just ask.'
@@ -727,34 +569,29 @@ events:
           - 'Kestrel: The form said "personal effects".'
           - 'Kestrel: So I don''t think anything. I''m just going to look at his face.'
           - 'Kestrel: ...Thanks for asking it quiet. I suppose.'
-        - - script: pf_choose(:ch4_kestrel_mourner, :blunt)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :blunt)'}
           - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: You never heard her.'
           - 'Kestrel: You don''t get to say what she sounds like.'
           - move:
               who: Kestrel K2
               route:
               - through_on
-              - speed: 5
+              - {speed: 5}
               - down
               wait: false
-          - script: 'pbSEPlay("Player bump", 90, 90)
+          - {script: 'pbSEPlay("Player bump", 90, 90)
 
-              pfm_shake(3, 14, 6)'
+              pfm_shake(3, 14, 6)'}
           - move:
               who: player
-              route:
-              - dir_fix_on
-              - right
-              - dir_fix_off
+              route: [dir_fix_on, right, dir_fix_off]
               wait: true
           - move:
               who: Kestrel K2
-              route:
-              - down
-              - turn_up
+              route: [down, turn_up]
               wait: true
           - 'Kestrel: Stay out of Ebbmouth, ferry kid.'
-        - - script: pf_choose(:ch4_kestrel_mourner, :silent)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :silent)'}
           - '\pf[KESTREL,sad,,Kestrel K2]Kestrel: ...She''d never wear a mask. She hated masks.'
           - 'Kestrel: Gravenmoor''s all veils. Everybody in mourning all the time.'
           - 'Kestrel: She said a face is the only honest thing a Warden owns.'
@@ -765,37 +602,26 @@ events:
           who: Kestrel K2
           route:
           - through_on
-          - speed: 5
+          - {speed: 5}
           - up
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - switch:
-        - CH4_K2_DONE
-        - true
-      - var:
-        - KESTREL_STAGE
-        - 1
-      - var:
-        - CH4_STEP
-        - 1
+      - switch: [CH4_K2_DONE, true]
+      - var: [KESTREL_STAGE, 1]
+      - var: [CH4_STEP, 1]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
     through: true
   - commands: []
     trigger: touch
     move: fixed
-    cond:
-      switch: CH4_K2_DONE
+    cond: {switch: CH4_K2_DONE}
     through: true
-  at:
-  - 12
-  - 1
+  at: [12, 1]
   story: ch4
 - type: event
   name: Gullcry gap 4
@@ -809,53 +635,43 @@ events:
       then:
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: Kestrel K2
-          route:
-          - turn_down
+          route: [turn_down]
           wait: true
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: Back again. Good. I needed the practice of beating you.'
       else:
-      - script: pfm_set(:ch4_k2_tried)
+      - {script: 'pfm_set(:ch4_k2_tried)'}
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
-      - script: pbSEPlay("Cries/WINGULL", 60, 110)
-      - wait: 20
-      - script: pbSEPlay("Cries/WINGULL", 50, 95)
-      - wait: 30
+      - {script: 'pbSEPlay("Cries/WINGULL", 60, 110)'}
+      - {wait: 20}
+      - {script: 'pbSEPlay("Cries/WINGULL", 50, 95)'}
+      - {wait: 30}
       - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Don''t. Whatever you''re about to say. Don''t.'
       - 'Kestrel: Three of them. Grey cloaks.'
       - 'Kestrel: Over the pass two days ago, into that town last night.'
       - 'Kestrel: I''ve been one day behind them since Saltmere.'
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: And now there''s you. Standing in my one gap. Breathing loudly.'
-      - choices:
-        - I'm going to Ebbmouth too.
-        - Who are they?
-        - '...'
+      - choices: [I'm going to Ebbmouth too., 'Who are they?', '...']
         branches:
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Of course you are. Everyone''s going to Ebbmouth.'
-          - 'Kestrel: It''s very popular, for a town that smells of eel.'
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Hollow. The ones who cut the ropes in Saltmere.'
-          - 'Kestrel: One of them talks to the Mourner.'
-          - 'Kestrel: I''m going to find out what he says back.'
-        - - '\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Gran does that. I told you. The staring.'
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Of course you are. Everyone''s going to Ebbmouth.', 'Kestrel: It''s very popular, for a town that smells of eel.']
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Hollow. The ones who cut the ropes in Saltmere.', 'Kestrel: One of them talks to the Mourner.', 'Kestrel: I''m
+            going to find out what he says back.']
+        - ['\pf[KESTREL,deadpan,,Kestrel K2]Kestrel: Gran does that. I told you. The staring.']
         cancel: 3
       - move:
           who: Kestrel K2
-          route:
-          - turn_down
-          - wait 10
+          route: [turn_down, wait 10]
           wait: true
-      - script: pbSEPlay("Anim/Sword1", 45, 60)
-      - wait: 24
-      - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Gran gave me something before I left. She came down the lighthouse stairs
-        at four in the morning, put it in my hands and went back up. Didn''t say a word.'
+      - {script: 'pbSEPlay("Anim/Sword1", 45, 60)'}
+      - {wait: 24}
+      - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: Gran gave me something before I left. She came down the lighthouse stairs at four in the morning, put it in my hands
+        and went back up. Didn''t say a word.'
       - 'Kestrel: Then she shouted down the stairs:'
       - 'Kestrel: "It was your mother''s blade''s child. Don''t you dare lose it."'
       - 'Kestrel: Honedge. Most she''s said to me in a year.'
@@ -866,18 +682,15 @@ events:
       - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: ...'
       - 'Kestrel: Morwen held. It HELD.'
       - 'Kestrel: It''s the rest of them that — tch.'
-      - script: pbSEPlay("Battle recall", 70, 100)
-      - wait: 50
-      - script: 2.times { pbSEPlay("Battle damage weak", 35, 150); pbWait(0.3) }
-      - wait: 16
+      - {script: 'pbSEPlay("Battle recall", 70, 100)'}
+      - {wait: 50}
+      - {script: '2.times { pbSEPlay("Battle damage weak", 35, 150); pbWait(0.3) }'}
+      - {wait: 16}
       - '\pf[KESTREL,neutral,,Kestrel K2]Kestrel: You were in the Lantern. You heard him.'
       - 'Kestrel: Under the doubling.'
-      - choices:
-        - Do you think the Mourner is your mother?
-        - He sounds just like her, doesn't he.
-        - '...'
+      - choices: ['Do you think the Mourner is your mother?', 'He sounds just like her, doesn''t he.', '...']
         branches:
-        - - script: pf_choose(:ch4_kestrel_mourner, :kind)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :kind)'}
           - '\pf[KESTREL,sad,,Kestrel K2]Kestrel: Don''t.'
           - 'Kestrel: ...Don''t ask it like that.'
           - 'Kestrel: Like it''s a thing you can just ask.'
@@ -886,34 +699,29 @@ events:
           - 'Kestrel: The form said "personal effects".'
           - 'Kestrel: So I don''t think anything. I''m just going to look at his face.'
           - 'Kestrel: ...Thanks for asking it quiet. I suppose.'
-        - - script: pf_choose(:ch4_kestrel_mourner, :blunt)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :blunt)'}
           - '\pf[KESTREL,angry,,Kestrel K2]Kestrel: You never heard her.'
           - 'Kestrel: You don''t get to say what she sounds like.'
           - move:
               who: Kestrel K2
               route:
               - through_on
-              - speed: 5
+              - {speed: 5}
               - down
               wait: false
-          - script: 'pbSEPlay("Player bump", 90, 90)
+          - {script: 'pbSEPlay("Player bump", 90, 90)
 
-              pfm_shake(3, 14, 6)'
+              pfm_shake(3, 14, 6)'}
           - move:
               who: player
-              route:
-              - dir_fix_on
-              - right
-              - dir_fix_off
+              route: [dir_fix_on, right, dir_fix_off]
               wait: true
           - move:
               who: Kestrel K2
-              route:
-              - down
-              - turn_up
+              route: [down, turn_up]
               wait: true
           - 'Kestrel: Stay out of Ebbmouth, ferry kid.'
-        - - script: pf_choose(:ch4_kestrel_mourner, :silent)
+        - - {script: 'pf_choose(:ch4_kestrel_mourner, :silent)'}
           - '\pf[KESTREL,sad,,Kestrel K2]Kestrel: ...She''d never wear a mask. She hated masks.'
           - 'Kestrel: Gravenmoor''s all veils. Everybody in mourning all the time.'
           - 'Kestrel: She said a face is the only honest thing a Warden owns.'
@@ -924,35 +732,24 @@ events:
           who: Kestrel K2
           route:
           - through_on
-          - speed: 5
+          - {speed: 5}
           - up
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - switch:
-        - CH4_K2_DONE
-        - true
-      - var:
-        - KESTREL_STAGE
-        - 1
-      - var:
-        - CH4_STEP
-        - 1
+      - switch: [CH4_K2_DONE, true]
+      - var: [KESTREL_STAGE, 1]
+      - var: [CH4_STEP, 1]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
     through: true
   - commands: []
     trigger: touch
     move: fixed
-    cond:
-      switch: CH4_K2_DONE
+    cond: {switch: CH4_K2_DONE}
     through: true
-  at:
-  - 13
-  - 1
+  at: [13, 1]
   story: ch4

@@ -779,6 +779,7 @@ check("Lyra: the quiet answer -> Leafeon -> duel won -> quest done, helped 1st",
       "#{tr.state(:EL_OCTAVE_MOSS)} pos #{oc.position(:LYRA)}")
 # Out of gym order on purpose: Cadence (Zenith) before Aria (Isenmar), Forte before Sona and Noct.
 $player.badges = Array.new(18) { |i| i < 6 }
+$game_variables[102] = 6   # the story chapter follows the badges: Aria's Ebbmouth is gated to Chapter 4 (v16)
 otalk(:OCTAVE_CADENCE, ["How do we fix it?"])
 srand(12)
 2.times { otalk(:LATTICE_JUNCTION) }
@@ -1077,6 +1078,10 @@ check("a second cameo win doesn't complete it twice", tr.record(:EL_SHELLY)[:tim
 badges9.call(1)
 check("Bracken locked with 1 badge", tr.state(:EL_DROVERS_BELL) == :locked)
 badges9.call(2)
+$game_variables[102] = 3   # Chapter 3: two or three badges, the Hoar Road still shut
+check("Bracken still locked at 2 badges before Chapter 4 (the Wolfsrime is behind the v16 gates)",
+      tr.state(:EL_DROVERS_BELL) == :locked)
+$game_variables[102] = 4
 otalk(:DROVER, ["I'll ring it."])
 $player.party = [mk(:CROCONAW, 22, [:BITE, :WATERGUN, :SCARYFACE, :ICEFANG])]
 srand(2024)

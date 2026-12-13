@@ -147,7 +147,7 @@ module Prismfall
     # Pokemon rewards wait for the chapter they were designed for (EVENT_POKEMON.md; the test checks the gates).
     RANK_REWARDS = {
       :ELOWEN  => { 2 => { :items => [[:SOOTHEBELL, 1]] }, 3 => { :items => [[:TM20, 1]] },
-                    4 => { :pokemon => :EL_RANK_COMFEY, :badges => 8 }, 5 => { :items => [[:MAGICALSEED, 3], [:TM53, 1]] } },
+                    4 => { :pokemon => :EL_RANK_COMFEY, :badges => 8 }, 5 => { :items => [[:MAGICALSEED, 3], [:TM86, 1]] } },   # TM86 Grass Knot (TM53 is Juno's Gym 9 TM)
       :ISENMAR => { 2 => { :items => [[:MYSTICWATER, 1]] }, 3 => { :items => [[:TM13, 1], [:GLALITITE, 1]] },
                     4 => { :items => [[:NEVERMELTICE, 1]] }, 5 => { :pokemon => :IS_RANK_LAPRAS, :badges => 9 } },
       :ZENITH  => { 2 => { :items => [[:EXPCANDYS, 3]] }, 3 => { :items => [[:CELLBATTERY, 2], [:MANECTITE, 1]] },

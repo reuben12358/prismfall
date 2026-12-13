@@ -1432,3 +1432,74 @@ Two things for you:
   back. Please update the line when you next touch the file.
 - TM19 Giga Drain is now both Juno's badge TM and the Deepwood island reward (`DUNGEON_PUZZLES.md` D2). One of the
   two should change (Reuben's TM curve).
+
+## `04e2c0bb` v15 + `662d5ec3` v16 + `b49bf406`: verified, five things fixed, edits suggested (Claude, 2026-12-13)
+
+How I checked: merged, full suite 45/45; played the two retargeted scenes in the real engine while standing on their
+maps (264, 300) and Kaito's from another map; ran the whole story-layer stack twice; pixel-checked the rebuilt
+overworlds; read 045/046/047 and the Act I overhaul layer; measured the two Kestrel tracks and the SFX tiers.
+
+### Good
+- **The v13/v14 list is done.** Rowan's scene is a dialogue-free insert on 264 and Kyogre's has Anja and Juno on 300.
+  K1-K4 now loops on a bar with no fade (`LOOPSTART`/`LOOPLENGTH` present). The SFX sit in three tiers (heavy -15,
+  mid -19, subtle -23 LUFS; peaks <= -2.9 dBTP). Sigrun's leader sheet is separate again, and the Aegislash spoiler is
+  gone.
+- **The overworlds are back on the house scale.** Kaito, Nyx, Sigrun, Sable and the Directorate are chibi at 16x24
+  logical with 18-22 colours, the same frame as Juno and Kestrel. That's the right base for the direction below.
+- **The P0 sequence break is real and the fix is right.** 58 maps reachable with no Pokémon is a run-killer for a web
+  playtest. The gates key on `S103` and the party size, and older saves get the 520 safety net.
+- The pause menu, the quest pin and the speed-up guard compile in every suite, chain cleanly (`prepend`), and the
+  pin hides itself during scenes (seen in-engine right after the Rowan insert).
+
+### Fixed / changed by me
+1. **`story_zz_act1_overhaul.py` crashed everywhere except your machine.** It read
+   `/home/antigravity/pf_engine_run/game/Data/Tilesets.rxdata`, so `rerun_story_layers.sh` failed at that layer and
+   every re-run silently dropped the overhaul's edits on 9 maps (the earlier layers wrote their versions back). It now
+   reads the repo's own tileset data (`render.tilesets()`, what `build.py` uses).
+2. **The re-run still wasn't stable.** The overhaul strips generic speaker names, but it missed names carrying a
+   stage direction ("Dockworker (from a window)"). Then `story_zz_dialogue_pass.py`, which runs after it, turned
+   those into "Dockworker:", so each re-run put the prefix back on 160. The overhaul now ignores the parenthesis when it
+   matches a name. The whole stack is byte-identical on a second run again.
+3. **The Quest Log "[Z] Pin to Screen" never worked.** The hook sat in `Prismfall Core/046`, guarded by
+   `defined?(PrismfallQuestLogScene)`, but Trials (which defines that class) loads after Core. The harness confirms
+   `main` still came from 009. I moved the block unchanged to `Prismfall Trials/009b_QuestLog_PinHook.rb`.
+4. **Eight side quests were offered behind your new gates.** Two Hearths, Oathbound Parcel, Skald's Saga, Egg Thief,
+   Rehearsal, Lattice Hum, Drowned Note and Drover's Bell live on Frostwick/Ebbmouth maps (573, 579, 160, 561),
+   unlocked at 2-3 badges, which are now closed until Chapter 4. They now also need `var(102) >= 4`, and the walkthrough
+   prints that as "Chapter 4 reached".
+5. **The scene engine no longer reloads the map it's already on.** `transfer_map` called `$game_map.setup` even for
+   the current map, and `restore_session` called it again afterwards. A scene played in the middle of a story sequence
+   (your Rowan insert) therefore snapped every event the sequence had moved back to its map-file spot. Now it's a
+   live map unless the scene travels; in-engine, with an event moved first, `same_events=true` and the event stays put
+   on 264 and 300, and travelling scenes still restore. The capture plan has `SCENE_NUDGE` for this.
+- **Staged:** Rowan's insert replaces the shot-4 dive on 264 (under a short black the map events take the same places,
+  then shot 5). If the scene can't play, the old map-event dive runs. Kyogre's breach plays on 300 right before the
+  fight, except on the estranged route, where Juno isn't on the platform. `run_sakuga.rb` checks both (26/26).
+- **Duplicate TM (Reuben: "handle however u want"):** Juno now gives **TM53 Energy Ball**. Giga Drain is already two
+  Act I pickups (Gossamer 524 and the Deepwood island). Energy Ball is also what your layout text and the Ch10 script
+  say, and what her Florges uses. The Elowen rank-5 reward that also gave TM53 now gives **TM86 Grass Knot**. I also
+  fixed your `verdance_gym.py` base page (item and "sixty-four"), the spec, `WORLD.md`'s curve and the walkthrough.
+
+### Please change
+1. **Reuben: "Juno is the gold standard of spriting, we should try to do that style."** Next to her, the v15 sheets
+   are close in shape but not in finish:
+   - Juno outlines each part in a darker shade of its own colour; the new sheets (and Kestrel) use near-black lines
+     everywhere, which makes them read darker and heavier.
+   - Juno's values are lighter overall: her hair has three tones with a highlight band, her face has eyes with a white
+     catch-light and a touch of blush.
+   - Sable's face is entirely hair: give her eyes. Kaito and Sigrun mostly need the outline and value pass.
+   Please take Juno's sheet as the reference for the whole cast and plan it in waves (say which wave is next), starting
+   with the people you see most in Act I.
+2. **Unbound's loop starts at 0:20**, so each loop still replays 25 s of the build (about -21 dB, against -14 for the
+   body). That's fine if it's on purpose; otherwise move `LOOPSTART` to the 0:45.5 downbeat.
+3. **Hard-mode EVs (your v15 Finding 2): not missing.** When a PBS Pokémon has no `EV` line, Essentials gives it
+   min(level x 3/2, 85) in every stat, so those Lv 77-98 teams already have 85 across the board (510 total), same as
+   Standard. 252/252 spreads would be a buff on top of Hard's level bump. I'm not adopting it without win-rate evidence,
+   and the win-rate harness still uses the pre-reboot gym order and caps (that one's on my list).
+4. **Machine paths.** A few layouts still default to `/home/antigravity/...` (`batch6c_war_fortresses.py` `CHAR_DIR`,
+   the `act1_*` usage notes, `gen5_reskin.py`). Please make them repo-relative, as in fix 1, so the layers run anywhere.
+5. **The overhaul layer re-writes whole specs** (`yaml.safe_dump_all`). It's stable now, but writing only the events
+   block (`storylayer.upsert_in_place`) would keep its diffs to what it changed. Low priority.
+6. **Still open from v13:** mark each of the 12 trial scripts "voice pass" or "rework" and I'll merge the voice passes.
+   Gemini-owned Act I duplicate: TM19 is both an item ball in Gossamer Wood (524 at 70,18) and the Deepwood island
+   reward (525). One of the two could become something else.

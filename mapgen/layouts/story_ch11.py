@@ -407,6 +407,9 @@ PLATFORM = [
     S('pbSEPlay("Anim/Water5", 100, 40)\npfm_shake(2, 4, 50)'), {'wait': 30},
     S('pbSEPlay("Anim/Earth4", 90, 40)'), S('pfm_tone(-70, -60, -10, 50, 20)'),
     S('$game_screen.weather(:HeavyRain, 9, 20) rescue nil'), {'wait': 40},
+    # Gemini's sakuga breach (:CH11_KYOGRE_HARBOR_SAKUGA, v15: Anja's Lapras and Juno's Shiinotic hold the platform; it
+    # ends "It's not going under. It's coming UP-" into the fight). It shows Juno, so not on the estranged route.
+    IF(EST, [], [S('pfm_cutscene(:CH11_KYOGRE_HARBOR_SAKUGA)')]),
     IF('Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)', [
         IF('(Prismfall::Bosses.last_result || {})[:result] == :calmed', [
             # the scar is warm as a hand; white-gold light through your wet coat, between your fingers, in the rain

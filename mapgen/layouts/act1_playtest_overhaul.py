@@ -33,24 +33,17 @@ MAPGEN = os.path.dirname(HERE)
 ROOT = os.path.dirname(MAPGEN)
 SPECS_DIR = os.path.join(MAPGEN, "specs")
 RAW_DIR = os.path.join(MAPGEN, "data", "raw")
-GAME_DATA = "/home/antigravity/pf_engine_run/game/Data"
-
 sys.path.insert(0, MAPGEN)
-import rmarshal
+import render as R
 
 TAG = "act1_overhaul"
 BACK_ROUTE = {"move": {"who": "player", "route": ["dir_fix_on", "backward", "dir_fix_off"], "wait": True}}
 
-# Load tileset passability once for exact solid vs walkable-recess door detection
-ts_raw = rmarshal.loads(open(os.path.join(GAME_DATA, "Tilesets.rxdata"), "rb").read())
-TS_INFO = {}
-for i, t in enumerate(ts_raw):
-    if t is None:
-        continue
-    TS_INFO[i] = (
-        t.ivars["passages"].data.ravel(),
-        t.ivars["priorities"].data.ravel(),
-    )
+# Load tileset passability once for exact solid vs walkable-recess door detection.
+# [Claude 2026-12-13] from the repo's own tileset data (what build.py uses: mapgen/data/tilesets.json +
+# maps_out/tilesets_prismfall.json), not a Tilesets.rxdata on one machine's engine copy, so the layer runs
+# anywhere rerun_story_layers.sh does.
+TS_INFO = {tid: (np.asarray(t["passages"]), np.asarray(t["priorities"])) for tid, t in R.tilesets().items()}
 
 
 def load_spec(mid):
@@ -794,7 +787,10 @@ def strip_generic_names_in_cmds(cmds):
             if c.startswith("\\pf["):
                 continue
             m = SPEAKER_RE.match(c)
-            if m and m.group(1).strip() in GENERIC_SPEAKERS:
+            # [Claude 2026-12-13] a stage direction in the name ("Dockworker (from a window)") still names a generic
+            # speaker; without this, story_zz_dialogue_pass (which runs after this layer) turned it into "Dockworker:"
+            # and every re-run of the layers put the prefix back on map 160
+            if m and re.sub(r"\s*\([^)]*\)", "", m.group(1)).strip() in GENERIC_SPEAKERS:
                 cmds[i] = m.group(2)
                 changed += 1
         elif isinstance(c, dict):

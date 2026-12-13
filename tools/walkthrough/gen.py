@@ -447,6 +447,7 @@ def unlock_text(u, reqs=None):
     if u:
         u = re.sub(r'switch\((\d+)\)', lambda m: 'S%s %s' % (m.group(1), SWITCH.get(m.group(1), '')), u)
         u = u.replace('badges >= ', 'Badges ≥ ').replace('&&', 'and')
+        u = re.sub(r'var\(102\) >= (\d+)', r'Chapter \1 reached', u)   # V102 = STORY_CHAPTER
         u = u.replace('ruin_act4', 'Altered Act IV (`S194`)').replace('ruin_route', 'Full Act V Ruin Route (`S193`)')
         parts.append(u)
     if reqs:

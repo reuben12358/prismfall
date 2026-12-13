@@ -1226,7 +1226,7 @@ overgrown already; watering it collapses it, but it also feeds P1." 3 both solut
 
 ### 293 Warden Arena (21×17)
 Juno (J3), **single battle** (story editor, 2026-11-21: the doubles are Gyms 2, 6, 11, 16, 17 in Core `GYMS` and BALANCE;
-`story/28_SCRIPT_CH10.md`). Field `:FLOWER_GARDEN` at stage `1 + min(V345, 4)`. Badge 9 + TM19 Giga Drain. Juno,
+`story/28_SCRIPT_CH10.md`). Field `:FLOWER_GARDEN` at stage `1 + min(V345, 4)`. Badge 9 + TM53 Energy Ball. Juno,
 if the stage is 4+: "You let it grow? For me? ...That's either kind or tactical and I'm too nervous to ask which."
 
 ### 297 The Bride Bower — MASTERY (optional, 21×15; gate in 292, open after S346)

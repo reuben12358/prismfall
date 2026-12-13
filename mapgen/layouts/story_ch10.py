@@ -522,13 +522,13 @@ J3 = [
         N('Juno', "I didn't know what he meant."),
         P('JUNO', 'sad', "I still don't.", '', JE),
         S('pfm_fade_in(30)'),                                                        # like a pilot light, back to the room's light
-        S('pbReceiveItem(:TM19)'),
-        P('JUNO', 'neutral', "Giga Drain. Take only what you need to keep growing.", '', JE),
+        S('pbReceiveItem(:TM53)'),   # [Claude 2026-12-13] TM19 Giga Drain is also two Act I pickups (524, 525)
+        P('JUNO', 'neutral', "Energy Ball. It's the first move I ever taught anything.", '', JE),
         N('Juno', "And that badge means Pokémon up to level sixty-four will listen to you."),
         N('Juno', "I checked. Twice. I'm very nervous about getting the numbers wrong."),
         S('$game_variables[@@CH10_STEP] = 9 if $game_variables[@@CH10_STEP] < 9'),
         {'selfswitch': ['A', True]}], [S('pfm_set(:ch10_j3_lost)')])]
-J3_AFTER = [P('JUNO', 'neutral', "Giga Drain. Take only what you need to keep growing.", '', JE)]
+J3_AFTER = [P('JUNO', 'neutral', "Energy Ball. It's the first move I ever taught anything.", '', JE)]
 
 
 # ============================================================================================ the Lift Road, 708, 682

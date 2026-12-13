@@ -1247,11 +1247,20 @@ module Prismfall
         @zoom_task = nil
         @zoom_sp.visible = false
         $game_temp.player_transferring = false
-        $game_map.setup(map_id)
-        $game_player.moveto(cam_tx.round, cam_ty.round)
-        $game_player.transparent = hide_player
-        $scene.disposeSpritesets if $scene.respond_to?(:disposeSpritesets)
-        $scene.createSpritesets  if $scene.respond_to?(:createSpritesets)
+        # [Claude 2026-12-13] Live map: a scene played on the map the player is standing on (every sakuga scene, the
+        # Ch4 Ebbmouth scenes) must not reload it. $game_map.setup re-creates every event from the map file, so a
+        # scene played in the middle of a story sequence (Rowan's shot-4 insert on 264) put the events the sequence
+        # had moved back where the map file has them, and restore_session reloaded the map again afterwards.
+        if $game_map && $game_map.map_id == map_id
+          $game_player.transparent = hide_player
+        else
+          @session[:reloaded] = true if @session
+          $game_map.setup(map_id)
+          $game_player.moveto(cam_tx.round, cam_ty.round)
+          $game_player.transparent = hide_player
+          $scene.disposeSpritesets if $scene.respond_to?(:disposeSpritesets)
+          $scene.createSpritesets  if $scene.respond_to?(:createSpritesets)
+        end
         set_camera_tile(cam_tx, cam_ty)
         apply_tone
         # Force 1 silent update so Spriteset_Map refreshes cleanly before next capture
@@ -1379,8 +1388,9 @@ module Prismfall
         return if !s
         if s[:travelled] && $game_map && $game_player
           $game_temp.player_transferring = false if $game_temp
-          $game_map.setup(s[:map_id])
-          $game_player.moveto(s[:x], s[:y])
+          reload = s[:reloaded] || $game_map.map_id != s[:map_id]            # [Claude 2026-12-13] live map: no reload
+          $game_map.setup(s[:map_id]) if reload
+          $game_player.moveto(s[:x], s[:y]) if reload || $game_player.x != s[:x] || $game_player.y != s[:y]
           case s[:dir]
           when 2 then $game_player.turn_down
           when 4 then $game_player.turn_left
@@ -1389,7 +1399,7 @@ module Prismfall
           end
           $game_player.transparent = s[:transparent]
           s[:followers].each { |event, was| event.transparent = was }
-          if $scene.respond_to?(:createSpritesets)
+          if reload && $scene.respond_to?(:createSpritesets)
             $scene.disposeSpritesets if $scene.respond_to?(:disposeSpritesets)
             $scene.createSpritesets
           end
