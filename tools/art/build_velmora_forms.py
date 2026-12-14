@@ -239,31 +239,31 @@ PALETTES = {
     },
     "TRAPINCH": {
         "normal": make_map({
-            # Soot-black & volcanic ash-grey carapace
-            "#ff947b": "#a89f98",
-            "#ef7342": "#8a817a",
-            "#c55a4a": "#5a5552",
-            "#734242": "#35312f",
-            # Belly / inner mouth -> glowing warm caldera embers
+            # Rich volcanic soot-black & caldera charcoal jaws/carapace (matching Vibrava/Flygon)
+            "#ff947b": "#7e7672",
+            "#ef7342": "#5a5552",
+            "#c55a4a": "#3b3735",
+            "#734242": "#221e1d",
+            # Belly + open mouth interior -> glowing warm caldera embers
             "#cecec5": "#ffe08a",
             "#a5ada5": "#ffb347",
             "#848484": "#f07a2a",
-            "#424231": "#4f2c1c",
-            "#292929": "#262220",
-            "#212121": "#181616",
-            "#ffffff": "#fff8e8",
+            "#424231": "#ff7b24",
+            "#292929": "#c43e14",
+            "#212121": "#161414",
+            "#ffffff": "#fff4c4",
         }),
         "shiny": make_map({
-            # Obsidian ash + blue flame core
-            "#ff947b": "#9aa4b0",
-            "#ef7342": "#747e8c",
-            "#c55a4a": "#4b525c",
-            "#734242": "#2c3138",
+            # Obsidian basalt + electric blue volcanic flame inside jaws & belly
+            "#ff947b": "#7c8694",
+            "#ef7342": "#4b5360",
+            "#c55a4a": "#2e343e",
+            "#734242": "#181c22",
             "#cecec5": "#ccf6ff",
             "#a5ada5": "#66d9ff",
             "#848484": "#2296eb",
-            "#424231": "#1c3b5c",
-            "#292929": "#1d2229",
+            "#424231": "#38c4ff",
+            "#292929": "#1366c4",
             "#212121": "#12151a",
             "#ffffff": "#f0fbff",
         }),
