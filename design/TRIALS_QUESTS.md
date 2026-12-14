@@ -5,15 +5,15 @@
 > Map IDs are current `maps.json` IDs (names change; IDs don't). Chapters and order follow SPINE Revision 14.
 > **Status:** *wired* = scenes written and testable (map events in `design/TRIAL_EVENTS.yaml`); *designed* = `:stub`, off the boards until wired.
 
-**157 quests** (113 wired, 44 designed) across 9 Trials.
+**159 quests** (115 wired, 44 designed) across 9 Trials.
 
 | Trial | Quests | Wired |
 |---|---|---|
-| The Quiet Way (Elowen) | 38 | 35 |
+| The Quiet Way (Elowen) | 39 | 36 |
 | The Tally (Isenmar) | 15 | 12 |
 | The Prize Exchange (Zenith) | 19 | 14 |
 | The Gutter Book (Nadir) | 14 | 7 |
-| The Trial by Flames (Ashkaar) | 15 | 11 |
+| The Trial by Flames (Ashkaar) | 16 | 12 |
 | The Rolls of Unearthing (Ossaria) | 15 | 7 |
 | The Rite of Reflection (Antumbra) | 11 | 5 |
 | The Hall of Petitions (Crownhaven) | 11 | 3 |
@@ -37,7 +37,7 @@
 | **The Last Plank** `EL_LAST_PLANK` | 2 | `badges >= 2` | the lantern rope (Brother Teasel's hand) · the empty ferry berth (100) | ★ · 26 | Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." | POTION x2; +2 pts | none; a Fighting type only after Dorian's badge (Badge 2 post-Reboot: no Fighting answer before Dorian) | wired |
 | **The Tide-Pool Feud** `EL_TIDE_POOL_FEUD` | 2 | `badges >= 2` | Dobbs the shell-gatherer · the shell-gatherers' steps on Lacecliff Walk (527) | ★ · 26 | A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. | SUPERPOTION x2; +2 pts | none; the side you help punches open a sea-cave under the cliff (flag :sea_cave, items inside) | wired |
 | **The Borrowed Lanterns** `EL_LANTERNS` | 2 | `switch(103)` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 12 | The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. | SILKSCARF; left_one: $400, RES+1; +3 pts | Resonance (Harmony +1 if you leave the stagehand her lantern) | wired |
-| **A Hole in the Sky** `EL_PAINT_LOFT` | 2 | `badges >= 1 && switch(108)` | Marguerite Fane · the Lantern Theatre paint loft (145) | ★ · 13 | The Mourner walked straight through the Pageant's painted sky. The scene-painter needs a new backdrop, and a second opinion. | +1 pts | none; the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage) | wired |
+| **A Hole in the Sky** `EL_PAINT_LOFT` | 2 | `badges >= 1 && switch(108)` | Marguerite Fane · the Lantern Theatre paint loft (145) | ★ · 13 | The Mourner walked straight through the Pageant's painted sky. The scene-painter needs a new backdrop, and a second opinion. | +1 pts | the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage); Brush joins you in EL_BRUSH_COMES_HOME (12 badges: Smeargle is A-band, Act IV) | wired |
 | **The Sound of Saltmere** `EL_SOUND_OF_SALTMERE` | 2 | `badges >= 1; after EL_LANTERNS` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 14 | A koan: find the sound Saltmere makes when nobody is performing. | +3 pts | Resonance (Harmony +1) | wired |
 | **The Orchard Sings** `EL_GLASS_FOAL` | 2 | `badges >= 1 && switch(105)` | Brother Teasel · the Ferrow's Landing wayshrine (100) | ★ · 15 | Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass. | MOONSTONE; +3 pts | Resonance (Harmony +1 if you approach slowly) | wired |
 | **The Crown in the Sand** `EL_SAND_CROWN` | 2 | `badges >= 1 && switch(108)` | the sand-sculptor · the sand Crown on Marram Down (528) | ★ · 18 | Since the Pageant went grey, someone walks out from Saltmere and kicks down the sand Crown on Marram Down every night. Every morning it's back, taller. The sculptor didn't rebuild it. | TM54; centrepiece: STARDUST x2, RES+1; +3 pts | the Pageant hijack (Ch2 key event): Saltmere's anger at the Sovereign; Resonance (Harmony +1 if you leave the Sandygast to be the Crown) | wired |
@@ -58,8 +58,9 @@
 | **The Rootward Wake** `EL_ROOTWARD_WAKE` | 10 | `badges >= 8` | a Rootward laundress · the Rootward slums, Verdance (296) | ★★★ · 44 | In Verdance nothing rots, so nothing is ever properly buried. The Rootward wants one funeral done right. **Twist:** Fetch a candle that's allowed to burn out, a flower picked from outside Verdance (it wilts on the way: that's the point) and a song nobody's sung since the Bleed. A Phantump comes to the wake and sits with the mourners. If Rowan's arc has turned (S124), one mourner is a Hollow sympathiser and says so. | CLEANSETAG, TM20; +3 pts | Resonance; Rowan's theme ('everything that grows must be allowed to die') | designed |
 | **What the Bride Tree Hears** `EL_EVER_BLOOM` | 10 | `badges >= 8 && switch(125)` | Juno · the Heartgarden, Verdance (294) | ★★★ · 46 | Juno wants to know whether her Aunt Elin can still hear her. The Quiet Way says the Root carries voices. Juno says she'd like proof. **Twist:** A Mindscape-light puzzle under the Heartgarden: the roots repeat whatever you place against them, late, like an echo. Juno places a seed packet. Nothing. She places her bouquet. The roots hum the counting rhyme. Juno laughs and cries at once. Reward: a white Floette grown from the Bride Tree's blossoms (Juno names it Ever-Bloom). | Floette "Ever-Bloom" Lv 44 (FLOWERVEIL), JUNO+2; +4 pts | Juno bond (+2); Elin / Homecoming foreshadowing | designed |
 | **The Bride Tree's Heart** `EL_BRIDE_TREE_HEART` | 11 | `badges >= 9` | Juno Hale · the Heartgarden, Verdance, under the Bride Tree (after J3) (294) | ★ ·  | Juno is waiting under the Bride Tree. | VENUSAURITE; +0 pts | Sets up J4: the Grass Warden's ring won't answer Juno yet (it does by the Festival: her Mega Gardevoir). | wired |
-| **The Old Pincer** `EL_OLD_PINCER` | 14 | `badges >= 12` | the Woodward · the Woodward's Hut, Gossamer Wood; the fight is in the Gossamer Heartwood (526) | ★★ · 62 | A lantern from the Woodward: 'THE OLD PINCER HAS TAKEN THE HEARTWOOD SAP. BRING SOMEONE STRONG.' | PINSIRITE; +3 pts |  | wired |
+| **Something Bigger to Paint** `EL_BRUSH_COMES_HOME` | 14 | `badges >= 12 && quest_done(:EL_PAINT_LOFT); after EL_PAINT_LOFT` | Marguerite Fane · the Lantern Theatre paint loft (after A Hole in the Sky, 12 badges) (145) | ★ ·  | Marguerite says Brush has finished the Pageant's sets. | +0 pts | Gives Brush the Smeargle with the palette chosen in A Hole in the Sky | wired |
 | **The Doll Who Waited** `EL_DOLL_WHO_WAITED` | 16 | `badges >= 14` | A doll in the attic · Thistledown Manor attic (547) | ★ · 68 | A lantern with a child's scrawl: 'SOMETHING KNOCKS IN THE THISTLEDOWN ATTIC. IT WANTS ITS BUTTONS.' | BANETTITE, GHOSTIUMZ; +2 pts |  | wired |
+| **The Old Pincer** `EL_OLD_PINCER` | 18 | `badges >= 16` | the Woodward · the Woodward's Hut, Gossamer Wood; the fight is in the Gossamer Heartwood (526) | ★★ · 86 | A lantern from the Woodward: 'THE OLD PINCER HAS TAKEN THE HEARTWOOD SAP. BRING SOMEONE STRONG.' | PINSIRITE; +3 pts |  | wired |
 | **Encore** `EL_ENCORE` | 18 | `badges >= 16` | Dorian Pell · the Grand Stage, Pell Playhouse, Saltmere (154) | ★ · 80 | A gilt-edged lantern: 'ONE NIGHT ONLY. THE PLAYHOUSE REQUIRES A STAR. - D.P.' | LOPUNNITE, NORMALIUMZ; +2 pts |  | wired |
 | **The Twilight Cloister** `EL_TWILIGHT_CLOISTER` | 18 | `badges >= 16` | the Abbess · the Twilight Cloister, Gloaming (440) | ★★★★★ · 78 | The last trial of the Quiet Way: walk the dusk-chapels from end to end without saying anything at all. **Twist:** Every chapel stages a scene that begs a response (a child asks the way, a Thornguard insults you, a ghost of someone you failed). Each choice list has a silent option, worded differently each time. Speaking costs nothing but resets you to the first chapel. Celestine watches from the eighth and finally speaks to you as herself. | MAGICALSEED x3; +5 pts | Resonance (Harmony +2); unlocks the Quiet Way's Evergreen rank | wired |
 | **Ruin Contract: Snuff the Dusk Lanterns** `RUIN_CT_MOTH_ASH` | 18 | `ruin_route` | Ash Broker · Gloaming Shadow Arch (Act V Ruin) (440) | ★ · 87 | Snuff the ward-lanterns protecting Gloaming's perimeter so Bleed floods the canopy. | $22000, CHOICESCARF, SILVERPOWDER; +5 pts |  | wired |
@@ -141,9 +142,10 @@
 | **The Trial of Truth** `AS_TRIAL_OF_TRUTH` | 8 | `badges >= 6 && switch(120) && var(129) >= 7` | Herald Pyke · the Hall of Oaths, Pyre Keep (247) | ★★★ · 41 | Ashkaar judges a lie by combat. A Legion officer swears that on the night of the caldera crisis the Dominion's hands were clean. You were there. **Twist:** Whatever you say is a choice with consequences; contradicting the officer starts an ASHKAAR_OFFICER duel on :VOLCANIC under 'oath rules'. Win and the Legion admits the Dominar's order publicly, which nobody in the hall has seen before. | FLAMEORB; silent: ; +4 pts | Caldera result (V110) and the Light Stone (:ch8_lightstone); Ashkaar war politics (S121) | wired |
 | **The Egg Run** `AS_EGG_RUN` | 9 | `badges >= 7` | the Roost-mistress · the Dragon Roosts, Cindervault (248) | ★★★ · 42 | Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold. **Twist:** A warmth meter (steps since the last vent) instead of a timer; egg-hunter ambushes (trainer battles) at the vents. At the far roost the egg hatches early in your hands. It decides you're its roost. | Axew Lv 1; +4 pts | none; earliest Axew (wild only from Badge 17) | designed |
 | **The Heavy Latch** `CB_KAITO_2` | 9 | `badges >= 7` | Warden Kaito · Ironreach Conclave (260) | ★★★ · 55 | Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory. | EXPERTBELT; +3 pts |  | wired |
-| **The Forge Remembers** `AS_FORGE_REMEMBERS` | 17 | `badges >= 15 && quest_done(:OS_RING_DAY); after OS_RING_DAY` | Brann Holloway · the Hearthguild Hall, Cindervault (after the Ring) (244) | ★ ·  | Brann found something in the slag. | CAMERUPTITE; +0 pts |  | wired |
+| **Blacksmith's Pride** `AS_BLACKSMITHS_PRIDE` | 15 | `badges >= 13 && quest_done(:OS_RING_DAY) && !mega_ring; after OS_RING_DAY` | Brann Holloway · the Hearthguild Hall, Cindervault, and Corvin Mott's Infirmary, Mirefen (after the Ring-Day) (244) | ★ ·  | Bastian says the split ring is Brann's business. | +0 pts | The Mega Ring's forging (AS_FORGE_REMEMBERS hands it over at 15 badges). Brann's hands shake near the chip: the Ch17 confession pays it off. | wired |
+| **The Forge Remembers** `AS_FORGE_REMEMBERS` | 17 | `badges >= 15 && quest_done(:AS_BLACKSMITHS_PRIDE); after AS_BLACKSMITHS_PRIDE` | Brann Holloway · the Hearthguild Hall, Cindervault (after Blacksmith's Pride and Gym 15) (244) | ★ ·  | Brann's ring is out of the ash. | MEGARING, CAMERUPTITE; +0 pts | Gives the Mega Ring (Mega Evolution and Z-moves open, PrismfallMega::RING_BADGES) and the Cameruptite; takes the Split Ring. | wired |
 | **Old Cinder** `AS_OLD_CINDER` | 17 | `badges >= 15` | Roost-keeper Tarn · Pyre Keep, the Dragon Roosts (248) | ★ · 72 | WRIT: The war-Charizard Old Cinder will not leave the high roost. Its rider fell at the front. Bring it down, honourably. | CHARIZARDITEX, DRAGONIUMZ; +3 pts |  | wired |
-| **The Brazier Writ** `AS_BRAZIER_WRIT` | 17 | `badges >= 15` | Legate Varra Kosk · the Crucible, Cindervault (240) | ★★ · 75 | WRIT OF THE BRAZIER: the Crucible keeps one heartstone for one who earns it without being born to a dragon. | SALAMENCITE, FIRIUMZ; +4 pts |  | wired |
+| **The Brazier Writ** `AS_BRAZIER_WRIT` | 18 | `badges >= 16` | Legate Varra Kosk · the Crucible, Cindervault (240) | ★★ · 86 | WRIT OF THE BRAZIER: the Crucible keeps one heartstone for one who earns it without being born to a dragon. | SALAMENCITE, FIRIUMZ; +4 pts |  | wired |
 | **Dragonsworn** `AS_DRAGONSWORN` | 19 | `badges >= 17` | Legate Varra Kosk · the Wyrmrest proving ground (460) | ★★★★★ · 83 | The highest brand in Ashkaar. Stand in the Dragon's Den and fight the Legate's own dragon while the legions watch. **Twist:** ASHKAAR_OFFICER Legate team ending in a boss Haxorus. Afterwards you're offered the Dragonsworn oath (to the Dominar). Refusing is also honoured: 'Strength that won't kneel. Good.' | MUSCLEBAND; +5 pts | DOMINAR_SWAYED flavour; Sigrun bond (she watches) | designed |
 | **Ruin Contract: The Forged Sea-Chart** `RUIN_CT_FORGED_DISPATCH` | 19 | `ruin_route` | Smuggler Captain · Wyrmrest Wall Cistern (Act V Ruin) (460) | ★ · 90 | Plant falsified Isenmar fleet counts in Ashkaar's war tent to guarantee total Dry Tide collision. | $25000, CHOICEBAND, DRAGONGEM; +5 pts |  | wired |
 
@@ -159,7 +161,7 @@
 | **Something in the Sinkholes** `OS_SINKFIELD` | 7 | `badges >= 5` | a Sinkwells water-carrier · Sinkfield (628) | ★★ · 31 | Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes. **Twist:** Boss Galarian Stunfisk (trap-jaw) on :DESERT/:BLEED that hides in random sinkholes between turns of a little overworld puzzle; beaten, it gives back the carriers' Pokemon and joins. | Galarian Stunfisk Lv 31 (MIMICRY); +4 pts | Bleed zone; Imprinted variant | designed |
 | **Two Ghosts in the Sand** `CB_JUNO_KESTREL_2` | 7 | `badges >= 5` | Juno · Duneholt Terrace (200) | ★★ · 46 | Share a campfire outside Duneholt's Ossuary as Juno and Kestrel talk about Aunt Elin and Morwen. | EXPCANDYL, JUNO+2; +2 pts |  | wired |
 | **The Painted Slab** `PD_RUNERIGUS_SLAB` | 7 | `badges >= 5` | Ossarian Archivist · Duneholt Ruins (200) | ★★ · 46 | Piece together a painted clay tablet in Duneholt's ruins without waking its ancient wrath. | SOFTSAND, Galarian Yamask Lv 44 (WANDERINGSPIRIT); +2 pts |  | wired |
-| **The Ring-Day** `OS_RING_DAY` | 14 | `badges >= 13 && !mega_ring` | Bastian Ore · Bastian's lamp-room, the lowest of the Cragholm Lift Galleries (after Gym 13) (363) | ★ ·  | Bastian wants you in his lamp-room. | MEGARING, AGGRONITE; +0 pts | Gives the Mega Ring (Mega Evolution and, SPINE Rev 23, Z-moves open) and the Aggronite. Foreshadows the PC's splinter: the ring sings. | wired |
+| **The Ring-Day** `OS_RING_DAY` | 14 | `badges >= 13 && !mega_ring` | Bastian Ore · Bastian's lamp-room, the lowest of the Cragholm Lift Galleries (after Gym 13) (363) | ★ ·  | Bastian wants you in his lamp-room. | SPLITRING, AGGRONITE; +0 pts | Gives the Split Ring (Brann's old ring; the Mega Ring itself comes from AS_FORGE_REMEMBERS at 15 badges) and the Aggronite. Foreshadows the PC's splinter: the ring sings, and sings its own band apart. | wired |
 | **Amber, Again** `OS_AMBER_AGAIN` | 14 | `badges >= 12` | Sahar Ostrand · Sahar's Dig Lab, Duneholt (209) | ★ · 60 | TABLET: The Old Amber held two things. The Warden kept one. Bring her the other, alive. | AERODACTYLITE; +2 pts |  | wired |
 | **The Unquiet Elector** `OS_UNQUIET_ELECTOR` | 14 | `badges >= 12` | an embalmer of Vigil · Vigil (770) | ★★★ · 62 | A dead Elector keeps walking out of his tomb-mirror to vote. The Veiled Synod says the dead are theirs. Vigil says the dead are Vigil's. **Twist:** A mirror-mystery across the Obsidian Barrows; the Elector never got to cast the vote that would have stopped the Prince-Elector's grandfather. You stage it. He votes, and rests. His Galarian Yamask stays with you. | Galarian Yamask Lv 60 (WANDERINGSPIRIT); +4 pts | Tomb-law vs the Synod (WORLD 'The Unquiet Elector'); Antumbra joint points | designed |
 | **Where the Well Went** `OS_UNDERSANDS` | 14 | `badges >= 12 && switch(137)` | Sahar's foreman · the Duneholt Undersands (783) | ★★★★ · 62 | Duneholt's well is dry. The diggers think the water went down. They want someone to follow it. **Twist:** Strength-boulder escort through collapsing galleries; the crew can fall behind. At the bottom: warm stone breathing like something asleep. | TELLURICSEED x2, EXPCANDYL x2; +4 pts | Groudon arc prelude (S140); V109 DUNEHOLT_WELL | designed |
@@ -172,16 +174,16 @@
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
 | **The Still Water** `AN_OCTAVE_STILL_WATER` | 13 | `badges >= 11` | Lento of the Octave (the Rite, read at Glassmere) · the frozen Mirror Mere, past Glassmere (753) (742) | ★ · 58 | Mirror-writing in the reading-pool: the Mirror Mere froze in summer. Its singer won't leave the ice. Her reflection is under it. | $4000, MIRRORHERB; +4 pts | The Octave: Lento (7 of 8 in gym order); the Rite of Reflection | wired |
-| **Your Other Half** `AN_OTHER_HALF` | 13 | `badges >= 11` | a Glassmere fisherwoman · Glassmere (753) | ★ · 56 | Her husband came back from the Mere reversed: left-handed, kinder, and worse at fishing. She'd like the old one back. Probably. **Twist:** Swap through the Mere twice; the reflection doesn't want to go back. The fisherwoman chooses (you can influence it). The couple's Indeedee also came back reversed, and stays with you. | Indeedee Lv 55 (PSYCHICSURGE); +3 pts | WORLD 'Your Other Half'; mirror gag (running gag 8) | designed |
+| **Your Other Half** `AN_OTHER_HALF` | 13 | `badges >= 11` | a Glassmere fisherwoman · Glassmere (753) | ★ · 56 | Her husband came back from the Mere reversed: left-handed, kinder, and worse at fishing. She'd like the old one back. Probably. **Twist:** Swap through the Mere twice; the reflection doesn't want to go back. The fisherwoman chooses (you can influence it). The couple's Indeedee also came back reversed, and stays with you. | Indeedee Lv 70 (PSYCHICSURGE); +3 pts | WORLD 'Your Other Half'; mirror gag (running gag 8) | designed |
 | **Better Marks** `AN_STUDENT` | 13 | `badges >= 11` | a Lucent student · the Athenaeum, Lucent (344) | ★★ · 58 | Her reflection has been attending lectures for her. It gets better marks. She is furious and wants to sit the final herself. **Twist:** Battle the REFLECTION trainer type (her team, mirrored). She passes with a lower mark than her reflection got, and is prouder of it. | TWISTEDSPOON; +3 pts | 15_COMEDY Antumbra bit | designed |
 | **The Echo That Answers First** `AN_ECHO_HALL` | 13 | `badges >= 12` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★★ · 60 | An echo in the Speculum answers questions before they're asked. The Lectors would like to ask it one. **Twist:** A reverse-dialogue puzzle: answers come first and you assemble the question from them. | TM48; +4 pts | Mindscape lore; Ilsa (Ch13) foreshadowing | designed |
 | **Shadows Fall Upward** `AN_SHADOWS_UP` | 13 | `badges >= 12` | a Vigil medium · the Obsidian Barrows (760) | ★★★ · 60 | In the Barrows, shadows fall upward. Somebody's shadow has fallen all the way up and got stuck on the inverted desert in the sky. **Twist:** Light-source puzzle on the Inverse field: move lamps so the stuck shadow is cast back down onto the sand. | ELEMENTALSEED x2; +4 pts | Antumbra / Ossaria borderland I | designed |
 | **It Keeps the Rain In** `AN_UMBRELLA` | 13 | `badges >= 11` | a man with an umbrella · the Antumbra Threshold (743) | ★ · 55 | His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up. **Twist:** The answer is to open it indoors (which is outdoors here). The tiny storm inside it was a Hatenna that hates noise and was hiding from the Threshold's echoes; it comes with you. | Hatenna Lv 54 (MAGICBOUNCE); +2 pts | 15_COMEDY Antumbra bit | wired |
-| **The Smile Behind the Glass** `AN_SMILE_BEHIND_GLASS` | 15 | `badges >= 13` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★ · 64 | MIRROR-WRITING: Somebody's reflection in the Speculum is smiling with too many teeth. | MAWILITE; +3 pts |  | wired |
 | **Nine Hundred and Ninety-Nine** `AN_GIMMIGHOUL_COINS` | 15 | `badges >= 13` | a lantern-priest · Gravenmoor (380) | ★★ · 64 | Gimmighoul coins keep turning up in the Gravenmoor collection plates. The priests want to know where they're coming from. **Twist:** Wraps the existing Gimmighoul coins hunt in a Trial quest; the chest is a Gimmighoul who has been tithing. | RELICGOLD, GIMMIGHOULCOIN x9; +3 pts | POKEMON_AVAILABILITY §3 Gimmighoul hunt | wired |
 | **Behind the Glass** `AN_BEHIND_THE_GLASS` | 15 | `badges >= 14 && switch(143)` | Archseer Dask's reflection · the Palace of Glass, Lucent (347) | ★★★★★ · 70 | Antumbra's last rite: spend one night as your own reflection. **Twist:** A short playable stretch as the PC's reflection, which sees everything the PC did and has opinions. No joke after this one is safe in a mirror. | ABILITYPATCH; +5 pts | Mirror gag payoff (running gag 8); Ruin Route seed | designed |
 | **Ruin Contract: Silence the Outer Chapels** `RUIN_CT_DEAD_BELLS` | 15 | `ruin_act4` | Hollow Whisperer · Gravenmoor Nave Steps (Altered Act IV) (380) | ★ · 80 | Silence the outer Synod bell-wardens so Gravenmoor's Dead Phase spills across the valley. | $16000, WEAKNESSPOLICY, DUSKSTONE; +4 pts |  | wired |
 | **Dreamwalker** `AN_SHIV` | 18 | `badges >= 17` | Lector Saffi Ivarne · the dusk-chapels of Gloaming (440) | ★★★★ · 82 | A stranger has been walking through other people's dreams in Gloaming and leaving them better rested. The Lectors want a word. **Twist:** Board pointer for the Shiv cameo; her event completes the quest. | MAGICALSEED; +3 pts | CAMEOS.md #7 'Dreamwalker' (FESTIVAL_SHIV) | designed |
+| **The Smile Behind the Glass** `AN_SMILE_BEHIND_GLASS` | 21 | `badges >= 18` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★ · 92 | MIRROR-WRITING: Somebody's reflection in the Speculum is smiling with too many teeth. | MAWILITE; +3 pts |  | wired |
 
 ### The Hall of Petitions — Crownhaven
 
@@ -744,7 +746,7 @@ The Mourner walked straight through the Pageant's painted sky. The scene-painter
 
 **Quest log steps:** `ask`: Help Marguerite Fane and her Smeargle choose the colours for the new backdrop.
 
-**Reward:** +1 pts. **Touches:** none; the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage).
+**Reward:** +1 pts. **Touches:** the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage); Brush joins you in EL_BRUSH_COMES_HOME (12 badges: Smeargle is A-band, Act IV).
 
 **Scene `offer`** (event: `pf_quest_run(:EL_PAINT_LOFT, :offer)`)
 
@@ -779,34 +781,50 @@ The Mourner walked straight through the Pageant's painted sky. The scene-painter
 **Scene `finish_sea`** (event: `pf_quest_run(:EL_PAINT_LOFT, :finish_sea)`)
 
 - [continue: finish]
-- [receive Smeargle "Brush" Lv 14 (TECHNICIAN) (sea palette)]
 - [quest complete: sea]
 
 **Scene `finish_dawn`** (event: `pf_quest_run(:EL_PAINT_LOFT, :finish_dawn)`)
 
 - [continue: finish]
-- [receive Smeargle "Brush" Lv 14 (TECHNICIAN) (dawn palette)]
 - [quest complete: dawn]
 
 **Scene `finish_earth`** (event: `pf_quest_run(:EL_PAINT_LOFT, :finish_earth)`)
 
 - [continue: finish]
-- [receive Smeargle "Brush" Lv 14 (TECHNICIAN) (earth palette)]
 - [quest complete: earth]
 
 **Scene `finish_night`** (event: `pf_quest_run(:EL_PAINT_LOFT, :finish_night)`)
 
 - [continue: finish]
-- [receive Smeargle "Brush" Lv 14 (TECHNICIAN) (night palette)]
 - [quest complete: night]
 
 **Scene `finish`** (event: `pf_quest_run(:EL_PAINT_LOFT, :finish)`)
 
 - **Marguerite Fane** _(shocked)_: He's... he's painted Dorian's face in the corner. He always paints Dorian's face in the corner.
 - **Marguerite Fane** _(happy)_: That's how I know he's better.
-- *Brush finishes, puts down his tail, and walks over to stand beside you. He doesn't walk back.*
-- **Marguerite Fane** _(neutral)_: Oh, I see. He's moving on. Painters do.
-- **Marguerite Fane** _(happy)_: Take him. Saltmere's painted. Paint something bigger.
+- [stage] Brush finishes, puts down his tail, and walks over to stand beside you. Then he looks back at the rigging: eleven more backdrops, rolled and waiting.
+- **Marguerite Fane** _(neutral)_: Oh, I see. He wants to go with you. Painters do.
+- **Marguerite Fane** _(sad)_: Not yet, though. The whole Pageant's sets are his to finish, and he never leaves a sky half done.
+- **Marguerite Fane** _(happy)_: Come back when you're somebody, Warden. Twelve seals, say. He'll be done, and you'll have something bigger for him to paint.
+
+#### Something Bigger to Paint (`EL_BRUSH_COMES_HOME`)
+
+*Chapter 14 · Marguerite Fane, the Lantern Theatre paint loft (after A Hole in the Sky, 12 badges) (map 145) · rank 1 · 0 points · unlock `badges >= 12 && quest_done(:EL_PAINT_LOFT)`*
+
+Marguerite says Brush has finished the Pageant's sets.
+
+**Quest log steps:** `ask`: Brush is waiting in the Lantern Theatre paint loft.
+
+**Reward:** +0 pts. **Touches:** Gives Brush the Smeargle with the palette chosen in A Hole in the Sky.
+
+**Scene `home`** (event: `pf_quest_run(:EL_BRUSH_COMES_HOME, :home)`)
+
+- **Marguerite Fane** _(happy)_: There you are. Twelve seals! I said somebody, I didn't mean the whole Accord.
+- **Marguerite Fane** _(neutral)_: He finished the last sky last week. Then he sat by the door. Every day. Facing the street.
+- [stage] Brush is already at your side, tail-brush up, the colours you picked dried into the fur.
+- **Marguerite Fane** _(happy)_: Go on. Paint something bigger. Both of you.
+- [script]
+- [quest complete]
 
 #### The Sound of Saltmere (`EL_SOUND_OF_SALTMERE`)
 
@@ -1334,7 +1352,7 @@ A lantern with a child's scrawl: 'SOMETHING KNOCKS IN THE THISTLEDOWN ATTIC. IT 
 
 #### The Old Pincer (`EL_OLD_PINCER`)
 
-*Chapter 14 · the Woodward, the Woodward's Hut, Gossamer Wood; the fight is in the Gossamer Heartwood (map 526) · rank 2 · 3 points · unlock `badges >= 12`*
+*Chapter 18 · the Woodward, the Woodward's Hut, Gossamer Wood; the fight is in the Gossamer Heartwood (map 526) · rank 2 · 3 points · unlock `badges >= 16`*
 
 A lantern from the Woodward: 'THE OLD PINCER HAS TAKEN THE HEARTWOOD SAP. BRING SOMEONE STRONG.'
 
@@ -1357,7 +1375,7 @@ A lantern from the Woodward: 'THE OLD PINCER HAS TAKEN THE HEARTWOOD SAP. BRING 
 **Scene `fight`** (event: `pf_quest_run(:EL_OLD_PINCER, :fight)`)
 
 - *The sap tree weeps amber. Wrapped around its trunk, a Pinsir the size of a cart clacks its horns at you.*
-- [battle] Pinsir "Old Pincer" Lv 62 (MOXIE)
+- [battle] Pinsir "Old Pincer" Lv 78 (MOXIE)
   - on won:
     - *The Old Pincer lets go of the trunk and sits down heavily in the moss. Something drops from between its horns: a stone the brown of old bark.*
     - *It watches you pick it up, then wanders off into the Heartwood to sleep.*
@@ -3912,26 +3930,92 @@ Writ of Flame: a Choir singer wants a Writ. The Crucible will hear her if she br
 
 - **Forte** _(happy)_: I'm a Legion recruit AND I'm in the Octave. Vesper cried. Happy crying. I think.
 
+#### Blacksmith's Pride (`AS_BLACKSMITHS_PRIDE`)
+
+*Chapter 15 · Brann Holloway, the Hearthguild Hall, Cindervault, and Corvin Mott's Infirmary, Mirefen (after the Ring-Day) (map 244) · rank 1 · 0 points · unlock `badges >= 13 && quest_done(:OS_RING_DAY) && !mega_ring`*
+
+Bastian says the split ring is Brann's business.
+
+**Quest log steps:** `ask`: Take the split ring to Brann at the Hearthguild Hall in Cindervault. · `setter`: Brann can't hold the chip steady. Ask Wenlow, at Corvin Mott's Infirmary in Mirefen, to set it. · `return`: Wenlow has set the chip. Take the ring back to Brann.
+
+**Reward:** +0 pts. **Touches:** The Mega Ring's forging (AS_FORGE_REMEMBERS hands it over at 15 badges). Brann's hands shake near the chip: the Ch17 confession pays it off..
+
+**Scene `split`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :split)`)
+
+- [stage] Brann is at the great anvil. He looks up, sees what's in your palm, and puts the hammer down very slowly.
+- **Brann** _(shocked)_: ...That's my ring. The odd one. What did Ore do to it, sit on it?
+- **Brann** _(angry)_: Split. My band. Forty-one rings I've cut for Warden seats and not one has so much as tarnished.
+- **Brann** _(neutral)_: It sang, he says. It sang and it split. ...No. Don't tell me any more about the singing. I'll cut you a new band, today, and it'll hold.
+- [quest accepted]
+- [stage] He works without a word. The old gold goes into the crucible; the new band comes out of it, and he files it, and files it again. Then he picks up the chip with his tongs, and the tongs shake.
+- **Brann** _(sad)_: ...Huh. Thirty years, and these hands have never once shaken over a setting.
+- **Brann** _(deadpan)_: It's the heat. It's the coffee. It's not the chip.
+- **Brann** _(neutral)_: I'm not setting a singing stone with shaking hands. I need steady ones. Mott's apprentice. The lad who pulled a slag splinter out of my eye in the summer and didn't blink once. Wenlow.
+- **Brann** _(smug)_: Take him the band and the chip. Mirefen, the Infirmary. Tell him the Fire Warden's asking. That ought to frighten him into it.
+- [quest step: setter]
+
+**Scene `waiting`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :waiting)`)
+
+- **Brann** _(neutral)_: Mirefen. Mott's Infirmary. The lad with the bandage tin. Go on, my hands won't steady by staring at them.
+
+**Scene `wenlow`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :wenlow)`)
+
+- **Wenlow** _(happy)_: Oh! It's you! Hi! Sorry, I'm on rounds, mind the tray—
+- **Wenlow** _(shocked)_: Wait. The FIRE WARDEN wants ME to set a WARDEN'S RING? Brann Holloway? The one with the eyebrows?
+- **Wenlow** _(neutral)_: ...Okay. Okay. It's just a splinter going the other way. Sit there. Hold the band, like this, don't move.
+- [stage] He takes the chip with his own tweezers, the ones from the dented bandage tin. Somewhere behind you a patient turns over in their sleep. The chip goes into the band and the band closes round it, and the chip sings, one clear note.
+- **Wenlow** _(happy)_: It didn't even wobble! Tell him it didn't even wobble.
+- **Wenlow** _(neutral)_: Hey, it's humming at you. Not at me. ...That's a bit sad. Go on, take it back to him before he melts something out of nerves.
+- [quest step: return]
+
+**Scene `return`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :return)`)
+
+- [stage] Brann turns the ring under the forge light for a long time.
+- **Brann** _(neutral)_: ...Clean. Not a hair out of true. The lad's got a surgeon's hands, whatever Mott tells him.
+- [continue: finish]
+
+**Scene `alone`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :alone)`)
+
+- **Brann** _(sad)_: ...You heard about Mirefen. So did I.
+- **Brann** _(neutral)_: I was going to ask the lad. Steadiest hands I ever saw on a boy.
+- [stage] He sets the chip himself. The tongs shake, and he lets them, and waits, and tries again. On the third try the band closes round it and the chip sings.
+- **Brann** _(deadpan)_: There. It's only crooked if you look at it.
+- [continue: finish]
+
+**Scene `finish`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :finish)`)
+
+- **Brann** _(neutral)_: It's not done. A Holloway ring cools in the caldera ash until the gold forgets it was ever two pieces. And I've got my pride.
+- **Brann** _(smug)_: Strade's lot in Cogsworth say a press can do what a smith does. Go and beat Magnus Strade. Then come back and tell me his presses ever made a ring that sings.
+- [quest complete]
+
 #### The Forge Remembers (`AS_FORGE_REMEMBERS`)
 
-*Chapter 17 · Brann Holloway, the Hearthguild Hall, Cindervault (after the Ring) (map 244) · rank 1 · 0 points · unlock `badges >= 15 && quest_done(:OS_RING_DAY)`*
+*Chapter 17 · Brann Holloway, the Hearthguild Hall, Cindervault (after Blacksmith's Pride and Gym 15) (map 244) · rank 1 · 0 points · unlock `badges >= 15 && quest_done(:AS_BLACKSMITHS_PRIDE)`*
 
-Brann found something in the slag.
+Brann's ring is out of the ash.
 
 **Quest log steps:** `ask`: Brann wants a word at the Hearthguild.
 
-**Reward:** CAMERUPTITE; +0 pts. **Touches:** .
+**Reward:** MEGARING, CAMERUPTITE; +0 pts. **Touches:** Gives the Mega Ring (Mega Evolution and Z-moves open, PrismfallMega::RING_BADGES) and the Cameruptite; takes the Split Ring..
 
 **Scene `spare`** (event: `pf_quest_run(:AS_FORGE_REMEMBERS, :spare)`)
 
 - **Brann** _(happy)_: There you are! War on the doorstep and you still come by. Sit. No, not there, that's hot.
-- **Brann** _(shocked)_: ...That's my ring. The odd one. So old Ore finally gave it away. Ten years it sulked in his lamp-room.
+- **Brann** _(neutral)_: So. Strade. Did his presses ever make anything that sings? ...No. I didn't think so.
+- [stage] He brushes the ash off a small iron box and opens it: a plain gold band, and set in it a chip of stone with no colour at all.
+- **Brann** _(neutral)_: Out of the ash this morning. One piece. The gold's forgotten it was ever two.
+- [if `switch(146)`]
+  - **Brann** _(sad)_: The lad's hands are in this band. I'd like you to remember that every time you use it.
+- [else]
+  - **Brann** _(happy)_: Tell Mott's boy his setting held. Tell him the Fire Warden said so.
+- [hand over SPLITRING]
 - [if `choice(:ch8_lightstone) == :dominar`]
   - **Brann** _(sad)_: I haven't forgotten the Light Stone, mind. 'It's his people's,' you said. ...No. I'm not going to talk about it. The ring doesn't hold it against you, so I won't. Not today.
-- **Brann** _(neutral)_: Kiln, my Camerupt. If you've met her, you remember her. She likes to erupt on people.
+- **Brann** _(neutral)_: And here. Kiln, my Camerupt. If you've met her, you remember her. She likes to erupt on people.
 - **Brann** _(neutral)_: Every heartstone's got a twin somewhere. Hers turned up in the slag this spring, still warm. The caldera makes them like other mountains make gravel.
-- **Brann** _(smug)_: I'd give it to a Warden. You'll do better than most Wardens.
 - [script]
+- [if `mega_stones > 1`]
+  - **Brann** _(neutral)_: Feel that? Every heartstone in your bag just woke up. They've been waiting on you a while, I'd guess.
 - **Brann** _(deadpan)_: Your ring still singing? ...No. Don't tell me. I sleep badly enough.
 
 #### Old Cinder (`AS_OLD_CINDER`)
@@ -3971,7 +4055,7 @@ WRIT: The war-Charizard Old Cinder will not leave the high roost. Its rider fell
 
 #### The Brazier Writ (`AS_BRAZIER_WRIT`)
 
-*Chapter 17 · Legate Varra Kosk, the Crucible, Cindervault (map 240) · rank 2 · 4 points · unlock `badges >= 15`*
+*Chapter 18 · Legate Varra Kosk, the Crucible, Cindervault (map 240) · rank 2 · 4 points · unlock `badges >= 16`*
 
 WRIT OF THE BRAZIER: the Crucible keeps one heartstone for one who earns it without being born to a dragon.
 
@@ -4486,7 +4570,7 @@ Bastian wants you in his lamp-room.
 
 **Quest log steps:** `ask`: Bastian is waiting in his lamp-room in the deep seams.
 
-**Reward:** MEGARING, AGGRONITE; +0 pts. **Touches:** Gives the Mega Ring (Mega Evolution and, SPINE Rev 23, Z-moves open) and the Aggronite. Foreshadows the PC's splinter: the ring sings..
+**Reward:** SPLITRING, AGGRONITE; +0 pts. **Touches:** Gives the Split Ring (Brann's old ring; the Mega Ring itself comes from AS_FORGE_REMEMBERS at 15 badges) and the Aggronite. Foreshadows the PC's splinter: the ring sings, and sings its own band apart..
 
 **Scene `ringday`** (event: `pf_quest_run(:OS_RING_DAY, :ringday)`)
 
@@ -4506,12 +4590,14 @@ Bastian wants you in his lamp-room.
 - **Pip** _(shocked)_: Grandad. Grandad, it's SINGING.
 - **Bastian** _(neutral)_: Is it? Can't hear a thing. Half-deaf, me.
 - **Bastian** _(sad)_: ...I can feel it in the table, though. Holloway swore they don't sing. Thirty years at his anvil, and not one of them ever sang.
+- [stage] The note climbs. With a tick like a cooling kettle the gold band splits clean through, and the chip lies loose in your palm, still singing.
+- **Pip** _(shocked)_: Grandad, it BROKE. The ring. It sang itself in half.
+- **Bastian** _(deadpan)_: ...Split like a dropped bell. Never seen one of his split, either.
 - [stage] Larch has lowered her book.
-- **Bastian** _(worried)_: Well. It isn't sulking, anyway. Here: an iron heart to start you off. The Aron down the east seam wear these like warts.
+- **Bastian** _(worried)_: Well. It isn't sulking, anyway. That band's Holloway's work, so it's Holloway's business. Take it back to him, chip and all. He'll want to see it with his own eyes before he believes it.
+- **Bastian** _(neutral)_: Here: an iron heart, for when he's mended it. The Aron down the east seam wear these like warts.
 - [script]
-- [if `mega_stones > 1`]
-  - *The other stones in your Bag are warm now, and quiet, as if they had stopped waiting.*
-- **Bastian** _(happy)_: Wear it. If the Directorate comes down my lifts tonight, I'd like them to meet a ferry child with a Warden's ring.
+- **Bastian** _(happy)_: Keep it in your pocket. If the Directorate comes down my lifts tonight, I'd like them to meet a ferry child with a Warden's chip on them.
 
 #### Amber, Again (`OS_AMBER_AGAIN`)
 
@@ -4745,7 +4831,7 @@ Mirror-writing in the reading-pool: the Mirror Mere froze in summer. Its singer 
 
 #### The Smile Behind the Glass (`AN_SMILE_BEHIND_GLASS`)
 
-*Chapter 15 · Lector Saffi Ivarne, the Speculum, Lucent (map 346) · rank 2 · 3 points · unlock `badges >= 13`*
+*Chapter 21 · Lector Saffi Ivarne, the Speculum, Lucent (map 346) · rank 2 · 3 points · unlock `badges >= 18`*
 
 MIRROR-WRITING: Somebody's reflection in the Speculum is smiling with too many teeth.
 

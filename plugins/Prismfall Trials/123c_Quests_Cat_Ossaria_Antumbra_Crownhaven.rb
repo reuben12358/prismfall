@@ -447,8 +447,8 @@ tr.quest(:OS_BONEWRIGHT, {
 #===============================================================================
 tr.quest(:AN_OTHER_HALF, {
   :trial => :ANTUMBRA, :title => "Your Other Half", :giver => "a Glassmere fisherwoman", :map => 753,
-  :where => "Glassmere", :rank => 1, :points => 3, :rec_level => 56, :chapter => 13,
-  :unlock => "badges >= 11", :board => true, :tags => [:mystery, :spiritual, :event_mon, :borderland],
+  :where => "Glassmere", :rank => 1, :points => 3, :rec_level => 70, :chapter => 14,
+  :unlock => "badges >= 12", :board => true, :tags => [:mystery, :spiritual, :event_mon, :borderland],
   :summary => "Her husband came back from the Mere reversed: left-handed, kinder, and worse at fishing. She'd like the old one back. Probably.",
   :steps => { :ask => "Find the original husband on the other side of the Mere.",
               :choose => "Two husbands. One house." },

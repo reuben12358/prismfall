@@ -39,10 +39,11 @@ em.register(:EL_SCARECROW_SPAR, {
 em.register(:EL_KECLEON, {
   :species => :KECLEON, :level => 13, :ability => :PROTEAN, :nature => :JOLLY, :ivs => 20,
   :moves => [:FURYSWIPES, :FEINT, :BIND, :THIEF],
-  :kind => :battle, :on_ko => :retry, :field => :GRAND_STAGE, :badges => 0,
+  :kind => :battle, :catchable => false, :on_ko => :retry, :field => :GRAND_STAGE, :badges => 0,
   :map => 145, :where => "Lantern Theatre prop room, Saltmere", :chapter => 2,
   :quest => :EL_LANTERNS, :trigger => "Spot the prop lantern that blinks",
-  :why => "A search-puzzle find before Gym 1: Protean (every move gets STAB), the Lantern Theatre's quick-change co-star. No Ghost moves, so Protean can't turn it into a Normal-immune ghost"
+  :why => "A spar since 2026-12-14, not a catch: Kecleon is B-band (Smogon peak), so it waits for Act III (9 seals), " \
+          "where the Rehearsal's tall grass has it. Protean (every move gets STAB), the Lantern Theatre's quick-change co-star"
 })
 
 #--- Chapter 2 after Badge 2 Dorian ("Post-Dorian Fighting Quests"): back along the Strand Road
@@ -76,17 +77,17 @@ em.register(:EL_TIDE_CLOBBOPUS, {
 })
 
 em.register(:EL_SMEARGLE, {
-  :species => :SMEARGLE, :level => 14, :ability => :TECHNICIAN, :nature => :TIMID, :ivs => 20,
+  :species => :SMEARGLE, :level => 70, :ability => :TECHNICIAN, :nature => :TIMID, :ivs => 20,
   :moves => [:SKETCH, :AQUAJET, :ICYWIND], :nickname => "Brush", :obtain_text => "the Lantern Theatre paint loft",
-  :kind => :gift, :badges => 1,
+  :kind => :gift, :badges => 12,
   :variants => {
     :sea   => { :moves => [:SKETCH, :AQUAJET, :ICYWIND] },
     :night => { :moves => [:SKETCH, :ASTONISH, :CONFUSERAY] },
     :dawn  => { :moves => [:SKETCH, :FAIRYWIND, :CHARM] },
     :earth => { :moves => [:SKETCH, :MUDSLAP, :SANDATTACK] }
   },
-  :map => 145, :where => "Lantern Theatre paint loft, Saltmere", :chapter => 2,
-  :quest => :EL_PAINT_LOFT, :trigger => "Choose the colours of the new backdrop",
+  :map => 145, :where => "Lantern Theatre paint loft, Saltmere", :chapter => 14,
+  :quest => :EL_BRUSH_COMES_HOME, :trigger => "Choose the colours of the backdrop (Ch2); Brush joins at 12 seals",
   :why => "Coverage of your choice plus Sketch and Technician; no Fire or Grass palette before Tamsin and Marisol (Revision 16)"
 })
 
@@ -112,10 +113,11 @@ em.register(:EL_GLASS_PONYTA, {
 em.register(:EL_HERACROSS, {
   :species => :HERACROSS, :level => 19, :ability => :MOXIE, :nature => :ADAMANT, :ivs => 25,
   :moves => [:FURYATTACK, :HORNATTACK, :REVENGE, :ENDURE],
-  :kind => :battle, :on_ko => :retry, :field => :SILKWOOD, :badges => 2,
+  :kind => :battle, :catchable => false, :on_ko => :retry, :field => :SILKWOOD, :badges => 2,
   :map => 524, :where => "The sap tree on the old trail, Gossamer Wood (after Badge 2)", :chapter => 3,
   :quest => :EL_HORN_AND_PINCER, :trigger => "Side with Pinsir; Heracross fights you",
-  :why => "Reborn's Pinsir/Heracross duel, after Tamsin (Revision 16): a strong Bug earned by exploration. Moxie; wild ones are 3% Headbutt finds without it"
+  :why => "Reborn's Pinsir/Heracross duel, after Tamsin (Revision 16). A spar since 2026-12-14: Heracross is A-band, so " \
+          "it waits for Act IV (12 seals), when the Gossamer's trees and the Royal Chase have it wild"
 })
 
 em.register(:EL_PINSIR, {

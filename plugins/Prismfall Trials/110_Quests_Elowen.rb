@@ -477,7 +477,7 @@ tr.quest(:EL_PAINT_LOFT, {
   :summary => "The Mourner walked straight through the Pageant's painted sky. The scene-painter needs a new backdrop, and a second opinion.",
   :steps => { :ask => "Help Marguerite Fane and her Smeargle choose the colours for the new backdrop." },
   :reward => {},
-  :touches => "none; the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage)",
+  :touches => "the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage); Brush joins you in EL_BRUSH_COMES_HOME (12 badges: Smeargle is A-band, Act IV)",
   :scenes => {
     :offer => [
       { :map => "The paint loft. A torn backdrop of the Plates falling hangs from the rigging with a person-shaped hole in it." },
@@ -497,16 +497,37 @@ tr.quest(:EL_PAINT_LOFT, {
           ["The dunes on the way in.", [{ :flag => [:palette, :earth] }, "Brush paints ochre and sand. The new sky has a road in it, going somewhere.", { :run => :finish_earth }]],
           ["After the show.", [{ :flag => [:palette, :night] }, "Brush paints violet and black and one small star.", { :run => :finish_night }]]] }
     ],
-    :finish_sea   => [{ :run => :finish }, { :gift => :EL_SMEARGLE, :variant => :sea },   { :complete => :sea }],
-    :finish_dawn  => [{ :run => :finish }, { :gift => :EL_SMEARGLE, :variant => :dawn },  { :complete => :dawn }],
-    :finish_earth => [{ :run => :finish }, { :gift => :EL_SMEARGLE, :variant => :earth }, { :complete => :earth }],
-    :finish_night => [{ :run => :finish }, { :gift => :EL_SMEARGLE, :variant => :night }, { :complete => :night }],
+    :finish_sea   => [{ :run => :finish }, { :complete => :sea }],
+    :finish_dawn  => [{ :run => :finish }, { :complete => :dawn }],
+    :finish_earth => [{ :run => :finish }, { :complete => :earth }],
+    :finish_night => [{ :run => :finish }, { :complete => :night }],
     :finish => [
       [:FANE, :shocked, "He's... he's painted Dorian's face in the corner. He always paints Dorian's face in the corner."],
       [:FANE, :happy, "That's how I know he's better."],
-      "Brush finishes, puts down his tail, and walks over to stand beside you. He doesn't walk back.",
-      [:FANE, :neutral, "Oh, I see. He's moving on. Painters do."],
-      [:FANE, :happy, "Take him. Saltmere's painted. Paint something bigger."]
+      { :map => "Brush finishes, puts down his tail, and walks over to stand beside you. Then he looks back at the rigging: eleven more backdrops, rolled and waiting." },
+      [:FANE, :neutral, "Oh, I see. He wants to go with you. Painters do."],
+      [:FANE, :sad, "Not yet, though. The whole Pageant's sets are his to finish, and he never leaves a sky half done."],
+      [:FANE, :happy, "Come back when you're somebody, Warden. Twelve seals, say. He'll be done, and you'll have something bigger for him to paint."]
+    ]
+  }
+})
+
+# 12 badges (Smeargle is A-band by its peak Smogon tier, so Act IV; 2026-12-14): Brush has finished the Pageant's sets.
+tr.quest(:EL_BRUSH_COMES_HOME, {
+  :trial => :ELOWEN, :title => "Something Bigger to Paint", :giver => "Marguerite Fane", :map => 145,
+  :where => "the Lantern Theatre paint loft (after A Hole in the Sky, 12 badges)", :points => 0, :chapter => 14,
+  :unlock => "badges >= 12 && quest_done(:EL_PAINT_LOFT)", :requires => [:EL_PAINT_LOFT], :board => false, :hidden => true,
+  :tags => [:gift, :event_mon], :summary => "Marguerite says Brush has finished the Pageant's sets.",
+  :steps => { :ask => "Brush is waiting in the Lantern Theatre paint loft." },
+  :touches => "Gives Brush the Smeargle with the palette chosen in A Hole in the Sky",
+  :scenes => {
+    :home => [
+      [:FANE, :happy, "There you are. Twelve seals! I said somebody, I didn't mean the whole Accord."],
+      [:FANE, :neutral, "He finished the last sky last week. Then he sat by the door. Every day. Facing the street."],
+      { :map => "Brush is already at your side, tail-brush up, the colours you picked dried into the fur." },
+      [:FANE, :happy, "Go on. Paint something bigger. Both of you."],
+      { :script => proc { |_ctx| Prismfall::EventMons.gift(:EL_SMEARGLE, Prismfall::Trials.outcome(:EL_PAINT_LOFT) || :sea) } },
+      { :complete => true }
     ]
   }
 })

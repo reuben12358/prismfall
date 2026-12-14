@@ -228,7 +228,11 @@ def write_md(out, megas, ring, ring_badges):
          '**D** the rest. **Now** is the band by its latest generation alone, to show what the peak rule moved. '
          '**Floor** = the first act the band may appear in: D Act I, C Act II, B Act III, A Act IV, S Act V. '
          '**Stage** = the stretch of the story (maps.json segment; `tools/availability/stages.py`). Starters and their '
-         'evolutions are exempt. Velmoran forms are our own and not rated.', '']
+         'evolutions are exempt. Velmoran forms are our own and not rated.', '',
+         'The game enforces the floors (2026-12-14): wild slots sit in badge-tier overlays from the act\'s seals '
+         '(`tools/availability/wild_floors.py`), evolutions wait for them (`plugins/Prismfall Core/051_EvolutionFloors.rb`: '
+         'S 16, A 12, B 9, C 5 Warden Seals; B waits for the ninth because Ironreach, the end of Act II, is walked holding '
+         'eight), and the early gifts and catches that were too strong became spars or wait.', '']
     from collections import Counter
     L += ['## Bands by act', '', '| Act | Stages | S | A | B | C | D | Velmoran |', '|---|---|---|---|---|---|---|---|']
     for act, lo, hi in (('Act I', 0, 3), ('Act II', 4, 7), ('Act III', 8, 11), ('Act IV', 12, 15), ('Act V', 16, 18),

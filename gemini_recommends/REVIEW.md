@@ -1741,3 +1741,36 @@ cost most at **Rook** (46% -> 29%), **Brann** (58% -> 25%) and **Odessa** (62% -
 **Corvin (29%), Magnus (17-21%) and Sigrun (8%) are hard with or without the floors.**
 Also fixed on the way: a base Essentials AI crash when a Trick Room user scores it under Tailwind
 (`~Prismfall Base Fixes/009_AI_TrickRoomSpeeds.rb`).
+
+---
+
+## 2026-12-14, later (Claude): the strong Pokémon moved to their acts
+
+Reuben (15:24): "move them later", and the Wardens "are meant to be hard". Nothing in `design/POKEMON_STRENGTH.md`
+comes before its act any more (179 did this morning).
+
+**How (mechanics, data):**
+- **Evolutions wait** for the act's Warden Seals (S 16, A 12, B 9, C 5): `plugins/Prismfall Core/051_EvolutionFloors.rb`,
+  table generated into `052_EvolutionFloors_Data.rb` (221 species; starters' lines and Velmoran forms exempt). The
+  pre-evolution keeps its level and moves and evolves at the first chance after the seal. The player gets one line
+  where they tried (a level-up, a battle's end, a stone): "Magikarp can't evolve into Gyarados until you hold 12
+  Warden Seals." `tools/harness/run_evolution_floors.rb` 18/18.
+- **Wild:** 180 slots on 80 maps moved into badge-tier overlays on the same maps (`pbs/encounters_badgetiers.txt`,
+  108 new sections, by `tools/availability/wild_floors.py`): e.g. Skarmory on Lacecliff Walk from 12 seals, Scyther in
+  Gossamer Wood from 9, Annihilape at the Echo Coliseum from 16. The base tables' other slots took the weight.
+- **Gifts and one-offs:** Kecleon (Lantern Theatre), Heracross (the sap tree) and the Ironreach sump Sableye are spars
+  now (their wild ones come later); Brush the Smeargle stays at the paint loft until 12 seals (new hidden quest
+  `EL_BRUSH_COMES_HOME`, same palette); the Glassmere Indeedee at 12; `mapgen/layouts/story_zzz_strength_floors.py`:
+  the Turbine Hall Rotom appears from 9 seals (Lv 58), the Lowlight junction-box Rotom are story fights you can't catch,
+  the Hallowed Stone's Spiritomb wakes from 9 (Lv 58), Sahar revives Old Amber from 12, the Gem-Seam Guardian Sableye is
+  a fight before 12.
+
+**Yours:**
+1. **Rumours:** 108 new ones in `plugins/Prismfall Trials/140_BadgeTier_Rumours.rb` (under "Strength floors") are
+   functional ("Folk on {map} talk of a steel bird shedding razor feathers"); 17 old ones lost the Pokémon that moved
+   (Hawlucha, Skarmory, Scyther, Absol, Bouffalant...) and three tiers emptied and went. Voice them as you like.
+2. **New lines to voice:** the paint loft's new ending and `EL_BRUSH_COMES_HOME` (`110_Quests_Elowen.rb`), the Fossil
+   Tech's Old Amber line (209), the Hallowed Stone's cold-keystone line (625).
+3. **Carry into your layouts** so the layer has nothing left to do: 181, 209, 585, 625, 685.
+4. `pbs/encounters.txt`'s header says the World lead generates it: the base tables changed (the moved slots and the
+   reweighting); regenerate from the new tables, not the old ones.

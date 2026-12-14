@@ -423,10 +423,19 @@ section("4. Gift variant and quiet deeds")
 #-------------------------------------------------------------------------------
 $game_switches[108] = true
 scene(:EL_PAINT_LOFT, :offer, ["Let's paint.", "The dunes on the way in."])
-brush = ($player.party + $PokemonStorage.boxes.flat_map { |b| b.pokemon.compact }).find { |p| p.isSpecies?(:SMEARGLE) }
-check("Smeargle 'Brush' got the earth palette (no Fire or Grass palette before Tamsin/Marisol)",
-      brush && brush.hasMove?(:MUDSLAP) && brush.hasMove?(:SKETCH) && !brush.hasMove?(:EMBER),
-      brush ? brush.moves.map(&:id).inspect : "none")
+find_brush = lambda { ($player.party + $PokemonStorage.boxes.flat_map { |b| b.pokemon.compact }).find { |p| p.isSpecies?(:SMEARGLE) } }
+check("Brush paints the earth palette but stays to finish the Pageant's sets (Smeargle is A-band: Act IV)",
+      tr.done?(:EL_PAINT_LOFT) && tr.outcome(:EL_PAINT_LOFT) == :earth && find_brush.call.nil? &&
+      tr.state(:EL_BRUSH_COMES_HOME) == :locked)
+saved_b = $player.badges.dup
+$player.badges = Array.new(18) { |i| i < 12 }
+check("at 12 seals Marguerite has him ready", tr.state(:EL_BRUSH_COMES_HOME) == :available && pf_trial_ready?(:FANE))
+scene(:EL_BRUSH_COMES_HOME, :home)
+brush = find_brush.call
+check("Smeargle 'Brush' joins with the earth palette (no Fire or Grass palette)",
+      brush && brush.hasMove?(:MUDSLAP) && brush.hasMove?(:SKETCH) && !brush.hasMove?(:EMBER) && brush.level == 70,
+      brush ? "#{brush.level} #{brush.moves.map(&:id).inspect}" : "none")
+$player.badges = saved_b
 scene(:EL_FIRST_LESSON, :offer, ["I'll try."])
 scene(:EL_FIRST_LESSON, :deed_rope, ["Turn it."])
 check("a deed moves First Lesson to :return", tr.at?(:EL_FIRST_LESSON, :return) && tr.deeds == 1)

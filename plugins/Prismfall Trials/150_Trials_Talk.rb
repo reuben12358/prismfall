@@ -78,7 +78,8 @@ module Prismfall
       :SILENCE_ROPEWALK => { :rows => [[:EL_SOUND_OF_SALTMERE, "quest_step(:SELF) == :ask", :silence_ropewalk]] },
       :BREAKWATER_END => { :rows => [[:EL_SOUND_OF_SALTMERE, "quest_step(:SELF) == :breakwater", :breakwater]],
                            :idle => "The end of the breakwater. Fog, and the sea breathing." },
-      :FANE => { :rows => [[:EL_PAINT_LOFT, "quest_state(:SELF) == :available", :offer]],
+      :FANE => { :rows => [[:EL_PAINT_LOFT, "quest_state(:SELF) == :available", :offer],
+                           [:EL_BRUSH_COMES_HOME, "quest_state(:SELF) == :available", :home]],
                  :idle => "Marguerite Fane is painting a sky. It is going well. She would like you to stop watching." },
       :BRAKKA => { :board => :ASHKAAR, :rows => [
         [:AS_LITTLE_CRUCIBLE, "quest_state(:SELF) == :available", :offer],

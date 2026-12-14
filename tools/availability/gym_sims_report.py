@@ -10,6 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DOCS = os.path.join(ROOT, 'docs')
 ACT = {1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V'}
 FLOOR = {'S': 16, 'A': 12, 'B': 8, 'C': 4, 'D': 0, 'V': 0}
+BEFORE = '99a10d0'
 
 
 def held_back(n, wtype):
@@ -18,8 +19,12 @@ def held_back(n, wtype):
     import stages as ST
     spec = importlib.util.spec_from_file_location('bb', os.path.join(ROOT, 'tools', 'availability', 'by_badge.py'))
     BB = importlib.util.module_from_spec(spec); spec.loader.exec_module(BB)
-    rows = list(csv.DictReader(open(os.path.join(ROOT, 'design', 'pokemon_by_badge.csv'), encoding='utf-8')))
-    st = {r['id']: r for r in csv.DictReader(open(os.path.join(ROOT, 'design', 'pokemon_strength.csv'), encoding='utf-8'))}
+    # the distribution before the move (commit 99a10d0, the day the floors were set): what the floors took away
+    import io, subprocess
+    before = lambda f: io.StringIO(subprocess.run(['git', '-C', ROOT, 'show', BEFORE + ':design/' + f], capture_output=True,
+                                                  text=True, check=True).stdout)
+    rows = list(csv.DictReader(before('pokemon_by_badge.csv')))
+    st = {r['id']: r for r in csv.DictReader(before('pokemon_strength.csv'))}
     s = max(x for x in range(19) if ST.next_gym(x) <= n)
     out = [r for r in rows if int(r['stage']) <= s and r['legendary'] != 'yes' and st[r['id']]['starter'] != 'yes'
            and FLOOR.get(st[r['id']]['band'], 0) > s and BB.answers([t.upper() for t in r['types'].split('/')], wtype)]
@@ -44,7 +49,7 @@ def verdict(t, p, pb):
     if pw >= 0.6: return 'makes it'
     if pw >= 0.3: return 'makes it with work' + (' (the floors cost %d points)' % round(100 * (bw - pw)) if bw - pw >= 0.15 else '')
     if bw < 0.35: return 'hard with or without the floors'
-    return '**the floors wall it** (%d%% without them)' % round(100 * bw)
+    return '**the floors wall it** (%d%% before)' % round(100 * bw)
 
 
 def main():
@@ -59,14 +64,15 @@ def main():
          'fight (`Prismfall.gym_battle`, its field, single or double) at its level cap. %d seeded fights per cell.' % runs, '',
          '**The pool** for Gym n: every Pokémon in `design/pokemon_by_badge.csv` the player can have before Gym n, minus '
          'legendaries and the other 26 starters, minus any whose band (Smogon peak since Gen 4) isn\'t open yet: D Act I, '
-         'C Act II, B Act III, A Act IV, S Act V (one banded too high stays unevolved). Plus one starter of 27 by seed. '
-         '**Baseline** = the same with no floors (everything the current distribution gives).', '',
+         'C Act II, B Act III (from the 9th seal), A Act IV, S Act V (one banded too high stays unevolved). Plus one starter of 27 '
+         'by seed. Since 2026-12-14 that IS the game: the strong Pokémon were moved to their acts (wild tables, evolution '
+         'floors, gifts). **Before** = the distribution as it was before the move, every Pokémon allowed (`docs/gym_sims_baseline.json`).', '',
          '**TYPICAL** = a casual player: catches drawn toward stronger species with types spread, 1-2 levels under the '
          'cap, level-up moves and the TMs out by then, everyday held items. **PREPARED** = a careful player: the six best '
          'answers in the pool to that Warden\'s real team, all at the cap, good IVs/EVs, moves picked for the fight, role '
          'items, and from the Ring (15 badges) a Mega and a Z-crystal. Six Pokémon from Gym 1 on, as in BALANCE.md §9. '
          'The AI plays worse than a person, so read these as relative: the floors\' effect is the gap to the baseline.', '',
-         '| Gym | Warden | Act | Pool (floors / all) | Typical, floors | Typical, all | Prepared, floors | Prepared, all | With the floors |',
+         '| Gym | Warden | Act | Pool (now / before) | Typical, now | Typical, before | Prepared, now | Prepared, before | Now |',
          '|---|---|---|---|---|---|---|---|---|']
     for n in gyms:
         tf, pf = get(fl, n, 'TYPICAL'), get(fl, n, 'PREPARED')
@@ -76,11 +82,11 @@ def main():
             n, r['warden'], str(r['type']).title(), ', double' if r['double'] else '', ACT.get(r['act'], r['act']),
             r['pool'], (pb or tb or {}).get('pool', '-'), pct(tf), pct(tb), pct(pf), pct(pb), verdict(tf, pf, pb)))
     tot = lambda rows, st: (sum(r['wins'] for r in rows if r['style'] == st), sum(r['runs'] for r in rows if r['style'] == st))
-    for name, rows in (('floors', fl), ('baseline', bl)):
+    for name, rows in (('now', fl), ('before', bl)):
         for st in ('TYPICAL', 'PREPARED'):
             w, n = tot(rows, st)
             if not n: continue
-            if name == 'floors' and st == 'TYPICAL': L.append('')
+            if name == 'now' and st == 'TYPICAL': L.append('')
             L.append('- %s, %s: %d of %d won (%d%%).' % (st.title(), name, w, n, round(100.0 * w / n)))
     hit = []
     for n in gyms:
@@ -94,7 +100,7 @@ def main():
                 round(100.0 * pf['wins'] / pf['runs']), what))
     if hit:
         L += ['', '## Where the floors cost a careful player most', '',
-              'Prepared win rate without the floors -> with them, and the answers to that Warden\'s type the player could '
+              'Prepared win rate before -> now, and the answers to that Warden\'s type the player could '
               'catch by then that the floors keep out (band in brackets):', ''] + hit
     crashed = sum(r.get('crashed', 0) for r in fl + bl)
     L += ['', 'Crashed fights: %d.' % crashed, '',

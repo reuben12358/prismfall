@@ -565,7 +565,9 @@ events:
       tile: 26038
   - commands:
     - The box glows from inside. Something in it is giggling.
-    - script: setBattleRule("field", :NEON_GRID)
+    - script: 'setBattleRule("field", :NEON_GRID)
+
+        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (9 seals)'
     - if: (WildBattle.start(:ROTOM, 24) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
@@ -626,7 +628,9 @@ events:
       tile: 26038
   - commands:
     - The box glows from inside. Something in it is giggling.
-    - script: setBattleRule("field", :NEON_GRID)
+    - script: 'setBattleRule("field", :NEON_GRID)
+
+        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (9 seals)'
     - if: (WildBattle.start(:ROTOM, 24) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
@@ -687,7 +691,9 @@ events:
       tile: 26038
   - commands:
     - The box glows from inside. Something in it is giggling.
-    - script: setBattleRule("field", :NEON_GRID)
+    - script: 'setBattleRule("field", :NEON_GRID)
+
+        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (9 seals)'
     - if: (WildBattle.start(:ROTOM, 24) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
@@ -748,7 +754,9 @@ events:
       tile: 26038
   - commands:
     - The box glows from inside. Something in it is giggling.
-    - script: setBattleRule("field", :NEON_GRID)
+    - script: 'setBattleRule("field", :NEON_GRID)
+
+        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (9 seals)'
     - if: (WildBattle.start(:ROTOM, 26) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.

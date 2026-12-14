@@ -880,7 +880,7 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] Peak Smogon band since Gen 4, act floors (D I, C II, B III, A IV, S V); availability by post-reboot stage and act (`tools/availability/stages.py`); the Sheet re-imported with acts, peak bands and the sims.
 - [x] The Ring: Ring-Day gives the Split Ring; Blacksmith's Pride (Brann, Wenlow) and The Forge Remembers (15 badges); 12 stones and 3 crystals re-gated (`story_zzz_ring_gates.py`); run_mega 92/92.
 - [x] Gym sims with only the available Pokémon (`docs/GYM_SIMS.md`): prepared 51% with the floors / 57% without; typical 2% / 5%.
-- [ ] **(Reuben)** The floors put 179 Pokémon too early today. Which way: move them later (encounters, gifts, evolution gates), or loosen the floor where the sims show a wall (Rook, Brann, Odessa lose their A/B answers)?
-- [ ] **(Reuben / trainers)** Corvin (29%), Magnus (17-21%) and Sigrun (8%) are hard for a prepared team with or without the floors; a casual team wins ~2-5% anywhere on Standard. Tune, or is that the intended Standard?
+- [x] **(Reuben)** The floors put 179 Pokémon too early: "move them later". Done: evolution floors (051), 180 wild slots to overlays, the early gifts and catches gated; 0 early now.
+- [x] **(Reuben / trainers)** Corvin, Magnus and Sigrun are hard with or without the floors: "they are meant to be hard". No tuning.
 - [ ] **(Gemini)** Voice Blacksmith's Pride, the Ring-Day's split and The Forge Remembers; `Graphics/Items/SPLITRING.png`; optional staging for the split and the forge; carry the stone gates into the 12 layouts; regenerate the walkthrough; settle S179 `WENLOW_ALIVE` (never set).
-
+- [ ] **(Gemini)** Voice the 108 new badge-tier rumours and the 17 trimmed ones, Brush's return and the paint loft's new ending, the Fossil Tech's amber line and the Hallowed Stone's cold line; carry 181/209/585/625/685 into your layouts; regenerate `pbs/encounters.txt` from the moved tables.

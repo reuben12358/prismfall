@@ -29,7 +29,6 @@ Hoothoot,HOOTHOOT,0,Act I,0,D,D,LC,SV,,,,wild,"The Ferrymen's Mile (grass (night
 Hoppip,HOPPIP,0,Act I,0,D,D,LC,SV,,,,wild,"Lacecliff Walk (grass, 5%, Lv 13-16)",,250,0,
 Horsea,HORSEA,0,Act I,0,D,D,LC,SV,,,,wild,"Saltmere - Promenade & Market (Old Rod, 20%, Lv 15-19)",,295,0,
 Illumise,ILLUMISE,0,Act I,0,D,D,ZU,SV,(DUU),SV,RU,wild,"Marram Down (grass (night), 10%, Lv 14-17)",,430,0,
-Kecleon,KECLEON,0,Act I,0,B,D,NU,XY,DUU,XY,RU,event,"Lantern Theatre prop room, Saltmere (battle, Lv 13; quest EL_LANTERNS)",,440,8,8
 Krabby,KRABBY,0,Act I,0,D,D,LC,SwSh,,,LC,wild,"Lacecliff Walk (grass, 7%, Lv 13-16)",,325,0,
 Kricketot (Velmoran),KRICKETOT_1,0,Act I,0,V,,LC,SV,,,,wild,"Marram Down (grass, 9%, Lv 14-17)",,194,,
 Lechonk,LECHONK,0,Act I,0,D,D,LC,SV,,,,wild,"The Ferrymen's Mile (grass, 15%, Lv 3-5)",,254,0,
@@ -72,7 +71,6 @@ Spinarak,SPINARAK,0,Act I,0,D,D,LC,SV,,,,wild,"The Ferrymen's Mile (grass (night
 Sprigatito,SPRIGATITO,0,Act I,0,D,D,LC,SV,,,,starter,"Larch's Wayfarer Sanctuary (one of 27, Lv 5)",yes,310,0,
 Squawkabilly,SQUAWKABILLY,0,Act I,0,D,D,ZU,SV,(DUU),SV,RU,wild,"Windfall Row (Headbutt, 20%, Lv 6-8)",,417,0,
 Squirtle,SQUIRTLE,0,Act I,0,D,D,LC,SV,,,,starter,"Larch's Wayfarer Sanctuary (one of 27, Lv 5)",yes,314,0,
-Sudowoodo,SUDOWOODO,0,Act I,0,D,D,ZU,SV,(DUU),SV,RU,event,"Hale orchard, Windfall Row (the 'scarecrow') (battle, Lv 10; quest EL_SCARECROW)",,410,0,
 Tandemaus,TANDEMAUS,0,Act I,0,D,D,LC,SV,,,,wild,"Marram Down (grass, 16%, Lv 14-17)",,305,0,
 Tarountula,TAROUNTULA,0,Act I,0,D,D,LC,SV,,,,wild,"The Ferrymen's Mile (grass (night), 15%, Lv 3-5)",,210,0,
 Tentacool,TENTACOOL,0,Act I,0,D,D,PU,BW,,,,wild,"Ferrow's Landing (Old Rod, 30%, Lv 11-15)",,335,0,
@@ -88,7 +86,6 @@ Wooloo,WOOLOO,0,Act I,0,D,D,LC,SwSh,,,LC,wild,"The Ferrymen's Mile (grass, 13%, 
 Wurmple,WURMPLE,0,Act I,0,D,D,LC,SM,,,LC,static,The Glassed Orchard (one-off wild battle),,195,0,
 Yungoos,YUNGOOS,0,Act I,0,D,D,LC,SV,,,,wild,"The Ferrymen's Mile (grass, 9%, Lv 3-5)",,253,0,
 Zigzagoon,ZIGZAGOON,0,Act I,0,D,D,NFE,SwSh,,,NFE,wild,"Windfall Row (grass, 12%, Lv 5-7)",,240,0,
-Ambipom,AMBIPOM,0,Act I,0,B,D,UU,BW,DUU,XY,RU,evolution,from Aipom,,482,8,8
 Bayleef,BAYLEEF,0,Act I,0,D,D,NFE,SV,,,,evolution,from Chikorita,yes,405,0,
 Beautifly,BEAUTIFLY,0,Act I,0,D,D,ZU,SM,(DUU),SM,RU,evolution,from Silcoon,,395,0,
 Braixen,BRAIXEN,0,Act I,0,D,D,NFE,SV,,,,evolution,from Fennekin,yes,409,0,
@@ -102,12 +99,9 @@ Crocalor,CROCALOR,0,Act I,0,D,D,NFE,SV,,,,evolution,from Fuecoco,yes,411,0,
 Croconaw,CROCONAW,0,Act I,0,D,D,NFE,SV,,,,evolution,from Totodile,yes,405,0,
 Dartrix,DARTRIX,0,Act I,0,D,D,NFE,SV,,,,evolution,from Rowlet,yes,420,0,
 Dewott,DEWOTT,0,Act I,0,D,D,NFE,SV,,,,evolution,from Oshawott,yes,413,0,
-Diggersby,DIGGERSBY,0,Act I,0,A,B,UUBL,SM,(DUU),SwSh,RU,evolution,from Bunnelby,,423,12,12
 Drizzile,DRIZZILE,0,Act I,0,D,D,NFE,SV,,,,evolution,from Sobble,yes,420,0,
 Dustox,DUSTOX,0,Act I,0,D,D,ZU,SM,(DUU),SM,RU,evolution,from Cascoon,,385,0,
 Eldegoss,ELDEGOSS,0,Act I,0,D,D,PU,SwSh,(DUU),SwSh,RU,evolution,from Gossifleur,,460,0,
-Espeon,ESPEON,0,Act I,0,A,D,(OU),BW,DOU,BW,RU,evolution,from Eevee,,525,12,12
-Fletchinder,FLETCHINDER,0,Act I,0,C,D,RU,XY,NFE,XY,,evolution,from Fletchling,,382,4,4
 Floragato,FLORAGATO,0,Act I,0,D,D,NFE,SV,,,,evolution,from Sprigatito,yes,410,0,
 Frogadier,FROGADIER,0,Act I,0,D,D,NFE,SV,,,,evolution,from Froakie,yes,405,0,
 Glaceon,GLACEON,0,Act I,0,D,D,PU,DPP,(DUU),SV,RU,evolution,from Eevee,,525,0,
@@ -117,8 +111,6 @@ Gumshoos,GUMSHOOS,0,Act I,0,D,D,ZU,SV,(DUU),SV,RU,evolution,from Yungoos,,418,0,
 Herdier,HERDIER,0,Act I,0,D,D,NFE,SwSh,,,NFE,evolution,from Lillipup,,370,0,
 Ivysaur,IVYSAUR,0,Act I,0,D,D,NFE,SV,,,,evolution,from Bulbasaur,yes,405,0,
 Kricketune (Velmoran),KRICKETUNE_1,0,Act I,0,V,,ZU,SV,(DUU),SV,RU,evolution,from Kricketot (Velmoran),,384,,
-Leafeon,LEAFEON,0,Act I,0,B,D,UU,DPP,(DUU),SV,RU,evolution,from Eevee,,525,8,8
-Linoone,LINOONE,0,Act I,0,B,C,RUBL,SM,(DUU),SwSh,RU,evolution,from Zigzagoon,,420,8,8
 Lopunny,LOPUNNY,0,Act I,0,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Buneary,,480,0,
 Luxio,LUXIO,0,Act I,0,D,D,NFE,SV,,,,evolution,from Shinx,,363,0,
 Marshtomp,MARSHTOMP,0,Act I,0,D,D,NFE,SV,,,,evolution,from Mudkip,yes,405,0,
@@ -142,13 +134,10 @@ Silcoon,SILCOON,0,Act I,0,D,D,NFE,SM,,,NFE,evolution,from Wurmple,,205,0,
 Skiploom,SKIPLOOM,0,Act I,0,D,D,NFE,SV,,,,evolution,from Hoppip,,340,0,
 Spidops,SPIDOPS,0,Act I,0,D,D,ZU,SV,(DUU),SV,RU,evolution,from Tarountula,,404,0,
 Steenee,STEENEE,0,Act I,0,D,D,NFE,SV,,,,evolution,from Bounsweet,,290,0,
-Sylveon,SYLVEON,0,Act I,0,A,D,UU,SM,DOU,XY,RU,evolution,from Eevee,,525,12,12
 Thievul,THIEVUL,0,Act I,0,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Nickit,,455,0,
 Thwackey,THWACKEY,0,Act I,0,D,D,ZU,SwSh,NFE,SwSh,,evolution,from Grookey,yes,420,0,
 Torracat,TORRACAT,0,Act I,0,D,D,NFE,SV,,,,evolution,from Litten,yes,420,0,
 Trumbeak,TRUMBEAK,0,Act I,0,D,D,NFE,SV,,,,evolution,from Pikipek,,355,0,
-Tsareena,TSAREENA,0,Act I,0,A,D,RU,SM,DOU,SwSh,RU,evolution,from Steenee,,510,12,12
-Umbreon,UMBREON,0,Act I,0,A,C,(OU),DPP,(DUU),SV,RU,evolution,from Eevee,,525,12,12
 Wartortle,WARTORTLE,0,Act I,0,D,D,NU,BW,NFE,BW,,evolution,from Squirtle,yes,405,0,
 Wormadam,WORMADAM,0,Act I,0,D,D,ZU,SM,(DUU),SM,RU,evolution,from Burmy,,424,0,
 Applin,APPLIN,1,Act I,2,D,D,LC,SV,,,,wild,"Windfall Row (grass, 4%, Lv 13-16, after Badge 1)",,260,0,
@@ -184,16 +173,15 @@ Goldeen (Velmoran),GOLDEEN_1,1,Act I,2,V,,LC,SwSh,,,LC,wild,"The Dyers' Ford (Ol
 Greavard,GREAVARD,1,Act I,2,D,D,LC,SV,,,,wild,"Thistledown Manor (cave, 18%, Lv 23-26)",,290,0,
 Grubbin,GRUBBIN,1,Act I,2,D,D,LC,SV,,,,wild,"Gossamer Wood (grass, 4%, Lv 26-28)",,300,0,
 Helioptile,HELIOPTILE,1,Act I,2,D,D,LC,SwSh,,,LC,wild,"Marram Down (grass, 3%, Lv 13-16, after Badge 1)",,289,0,
-Heracross,HERACROSS,1,Act I,2,A,D,UUBL,DPP,(DUU),SV,RU,wild,"Gossamer Wood (Headbutt, 3%, Lv 27-28)",,500,12,11
 Joltik,JOLTIK,1,Act I,2,D,D,LC,SV,,,,wild,"Gossamer Wood (grass, 4%, Lv 17-20, after Badge 2)",,319,0,
 Karrablast,KARRABLAST,1,Act I,2,D,D,LC,SwSh,,,LC,wild,"Gossamer Wood (Headbutt, 15%, Lv 26-28)",,315,0,
-Klawf,KLAWF,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,wild,"Brinecut Mine 1F (Rock Smash, 5%, Lv 27-29)",,450,0,
+Klawf,KLAWF,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,wild,"Brinecut Mine 1F (Rock Smash, 6%, Lv 27-29)",,450,0,
 Litwick,LITWICK,1,Act I,2,D,D,LC,SV,,,,wild,"Thistledown Manor (cave, 3%, Lv 17-20, after Badge 2)",,275,0,
 Luvdisc,LUVDISC,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,wild,"Ferrow's Landing (Old Rod, 3%, Lv 17-20, after Badge 2)",,330,0,
 Machop,MACHOP,1,Act I,2,D,D,LC,SwSh,,,LC,wild,"Brinecut Mine 1F (cave, 13%, Lv 24-27)",,305,0,
 Mankey,MANKEY,1,Act I,2,D,D,LC,SV,,,,wild,"Thistledown Lea (grass, 8%, Lv 25-28)",,305,0,
 Mareep,MAREEP,1,Act I,2,D,D,LC,SV,,,,wild,"The Dyers' Ford (grass, 4%, Lv 23-26)",,280,0,
-Mawile,MAWILE,1,Act I,2,D,D,PU,XY,(DUU),SwSh,RU,wild,"Brinecut Mine B1F (cave, 12%, Lv 26-28)",,380,0,
+Mawile,MAWILE,1,Act I,2,D,D,PU,XY,(DUU),SwSh,RU,wild,"Brinecut Mine B1F (cave, 14%, Lv 26-28)",,380,0,
 Meditite,MEDITITE,1,Act I,2,D,D,NFE,SV,,,,wild,"Brinecut Mine 1F (cave, 8%, Lv 24-27)",,280,0,
 Misdreavus,MISDREAVUS,1,Act I,2,D,D,NU,BW,NFE,XY,,wild,"Thistledown Manor (cave, 8%, Lv 24-27)",,435,0,
 Morelull,MORELULL,1,Act I,2,D,D,LC,SwSh,,,LC,wild,"Gossamer Wood (grass (night), 10%, Lv 26-28)",,285,0,
@@ -214,19 +202,16 @@ Pyukumuku,PYUKUMUKU,1,Act I,2,D,D,ZU,SwSh,(DUU),SwSh,RU,wild,"Lacecliff Walk (gr
 Ralts,RALTS,1,Act I,2,D,D,LC,SV,,,,event,"End of the Saltmere breakwater, at night (gift, Lv 13; quest EL_SOUND_OF_SALTMERE)",,198,0,
 Remoraid,REMORAID,1,Act I,2,D,D,LC,SwSh,,,LC,wild,"The Grey Saltings (Old Rod, 50%, Lv 23-27)",,300,0,
 Roggenrola,ROGGENROLA,1,Act I,2,D,D,LC,SwSh,,,LC,wild,"Brinecut Mine 1F (cave, 4%, Lv 23-27)",,280,0,
-Sableye,SABLEYE,1,Act I,2,A,D,UU,BW,DOU,BW,RU,wild,"Brinecut Mine B1F (cave, 12%, Lv 26-28)",,380,12,11
 Scatterbug,SCATTERBUG,1,Act I,2,D,D,LC,SV,,,,wild,"Gossamer Wood (grass, 10%, Lv 25-27)",,200,0,
 Seedot,SEEDOT,1,Act I,2,D,D,LC,SV,,,,wild,"Gossamer Wood (grass, 5%, Lv 26-28)",,220,0,
 Sentret,SENTRET,1,Act I,2,D,D,LC,SV,,,,wild,"The Dyers' Ford (grass, 10%, Lv 23-26)",,215,0,
 Sewaddle,SEWADDLE,1,Act I,2,D,D,LC,SV,,,,wild,"Gossamer Wood (grass, 8%, Lv 26-28)",,310,0,
 Shelmet,SHELMET,1,Act I,2,D,D,LC,SwSh,,,LC,wild,"Gossamer Wood (Headbutt, 15%, Lv 26-28)",,305,0,
 Shroomish,SHROOMISH,1,Act I,2,D,D,LC,SV,,,,wild,"Gossamer Wood (grass, 8%, Lv 26-28)",,295,0,
-Shuckle,SHUCKLE,1,Act I,2,B,D,RUBL,XY,(DUU),SwSh,RU,wild,"Brinecut Mine 1F (Rock Smash, 15%, Lv 26-29)",,505,8,7
 Shuppet,SHUPPET,1,Act I,2,D,D,LC,SV,,,,wild,"Thistledown Manor (cave, 20%, Lv 23-26)",,295,0,
 Sinistea,SINISTEA,1,Act I,2,D,D,LC,SV,,,,wild,"Thistledown Manor (cave, 12%, Lv 24-27)",,308,0,
 Sizzlipede,SIZZLIPEDE,1,Act I,2,D,D,LC,SwSh,,,LC,wild,"Gossamer Wood (grass, 3%, Lv 26-28)",,305,0,
 Skiddo,SKIDDO,1,Act I,2,D,D,LC,SV,,,,wild,"The Dyers' Ford (grass, 8%, Lv 23-26)",,350,0,
-Smeargle,SMEARGLE,1,Act I,2,A,D,(OU),DPP,(DUU),SV,RU,wild,"The Dyers' Ford (grass, 3%, Lv 17-20, after Badge 2)",,250,12,11
 Snom,SNOM,1,Act I,2,D,D,LC,SV,,,,event,"Gossamer Wood (gift, Lv 26; quest None)",,185,0,
 Snubbull,SNUBBULL,1,Act I,2,D,D,LC,SV,,,,wild,"Thistledown Lea (grass (night), 10%, Lv 24-27)",,300,0,
 Spearow,SPEAROW,1,Act I,2,D,D,LC,SM,,,LC,wild,"Thistledown Lea (grass, 10%, Lv 24-27)",,262,0,
@@ -249,11 +234,9 @@ Zubat,ZUBAT,1,Act I,2,D,D,LC,SwSh,,,LC,wild,"Brinecut Mine 1F (cave, 18%, Lv 23-
 Ampharos,AMPHAROS,1,Act I,2,D,D,NU,BW,(DUU),SV,RU,evolution,from Flaaffy,,510,0,
 Arboliva,ARBOLIVA,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Dolliv,,510,0,
 Ariados,ARIADOS,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Spinarak,,400,0,
-Azumarill,AZUMARILL,1,Act I,2,A,B,OU,XY,DOU,XY,RUBL,evolution,from Marill,,420,12,11
 Beedrill,BEEDRILL,1,Act I,2,D,D,ZU,SM,(DUU),SM,RU,evolution,from Kakuna,,395,0,
 Bibarel,BIBAREL,1,Act I,2,D,D,ZU,SM,(DUU),SM,RU,evolution,from Bidoof,,410,0,
 Boldore,BOLDORE,1,Act I,2,D,D,NFE,SwSh,,,NFE,evolution,from Roggenrola,,390,0,
-Breloom,BRELOOM,1,Act I,2,A,C,OU,BW,DOU,XY,RU,evolution,from Shroomish,,460,12,11
 Butterfree,BUTTERFREE,1,Act I,2,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Metapod,,395,0,
 Cacturne,CACTURNE,1,Act I,2,D,D,NU,BW,(DUU),SV,RU,evolution,from Cacnea,,475,0,
 Centiskorch,CENTISKORCH,1,Act I,2,D,D,ZUBL,SwSh,(DUU),SwSh,RU,evolution,from Sizzlipede,,525,0,
@@ -262,36 +245,25 @@ Cherrim,CHERRIM,1,Act I,2,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Cherubi,,450,
 Cinderace,CINDERACE,1,Act I,2,S,A,Uber,SwSh,DUU,SwSh,OU,evolution,from Raboot,yes,530,16,
 Coalossal,COALOSSAL,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Carkol,,510,0,
 Crabominable,CRABOMINABLE,1,Act I,2,D,D,ZUBL,SM,(DUU),SV,RU,evolution,from Crabrawler,,478,0,
-Crawdaunt,CRAWDAUNT,1,Act I,2,B,C,UU,SwSh,DUU,SM,RU,evolution,from Corphish,,468,8,7
-Crobat,CROBAT,1,Act I,2,A,C,UUBL,DPP,DUU,XY,RU,evolution,from Golbat,,535,12,11
-Crustle,CRUSTLE,1,Act I,2,C,D,RU,BW,(DUU),SwSh,RU,evolution,from Dwebble,,485,4,3
 Dachsbun,DACHSBUN,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Fidough,,477,0,
 Decidueye,DECIDUEYE,1,Act I,2,D,D,NU,SV,(DUU),SV,RU,evolution,from Dartrix,yes,530,0,
 Dodrio,DODRIO,1,Act I,2,D,D,NU,DPP,(DUU),SV,RU,evolution,from Doduo,,470,0,
 Dolliv,DOLLIV,1,Act I,2,D,D,NFE,SV,,,,evolution,from Smoliv,,354,0,
 Dottler,DOTTLER,1,Act I,2,D,D,NFE,SwSh,,,NFE,evolution,from Blipbug,,335,0,
 Dubwool,DUBWOOL,1,Act I,2,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Wooloo,,490,0,
-Dugtrio,DUGTRIO,1,Act I,2,A,D,(OU),XY,(DUU),SV,RU,evolution,from Diglett,,425,12,11
-Excadrill,EXCADRILL,1,Act I,2,A,B,OU,SM,DOU,SM,UU,evolution,from Drilbur,,508,12,11
 Fearow,FEAROW,1,Act I,2,D,D,ZU,SM,(DUU),SM,RU,evolution,from Spearow,,442,0,
 Feraligatr,FERALIGATR,1,Act I,2,B,C,UU,SM,(DUU),SV,RU,evolution,from Croconaw,yes,530,8,
 Flaaffy,FLAAFFY,1,Act I,2,D,D,NFE,SV,,,,evolution,from Mareep,,365,0,
 Floette,FLOETTE,1,Act I,2,D,D,NFE,SV,,,,evolution,from Flabébé,,371,0,
-Forretress,FORRETRESS,1,Act I,2,A,C,OU,BW,(DUU),SV,RU,evolution,from Pineco,,465,12,11
 Frosmoth,FROSMOTH,1,Act I,2,D,D,PU,SwSh,(DUU),SV,RU,evolution,from Snom,,475,0,
 Furret,FURRET,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Sentret,,415,0,
-Gardevoir,GARDEVOIR,1,Act I,2,B,C,UU,XY,DUU,SM,RU,evolution,from Kirlia,,518,8,7
-Gastrodon,GASTRODON,1,Act I,2,A,C,(OU),BW,DOU,SwSh,RU,evolution,from Shellos,,475,12,11
 Gloom,GLOOM,1,Act I,2,D,D,NFE,SV,,,,evolution,from Oddish,,395,0,
 Gogoat,GOGOAT,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Skiddo,,531,0,
-Golbat,GOLBAT,1,Act I,2,C,D,RU,XY,NFE,SM,NFE,evolution,from Zubat,,455,4,3
-Granbull,GRANBULL,1,Act I,2,C,D,RU,XY,(DUU),SV,RU,evolution,from Snubbull,,450,4,3
 Grapploct,GRAPPLOCT,1,Act I,2,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Clobbopus,,480,0,
 Graveler,GRAVELER,1,Act I,2,D,D,NFE,SV,,,,evolution,from Geodude,,390,0,
 Greedent,GREEDENT,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Skwovet,,460,0,
 Gurdurr,GURDURR,1,Act I,2,D,D,NU,XY,NFE,SV,NFE,evolution,from Timburr,,405,0,
 Haunter,HAUNTER,1,Act I,2,D,D,NU,XY,NFE,SwSh,,evolution,from Gastly,,405,0,
-Houndstone,HOUNDSTONE,1,Act I,2,B,B,NU,SV,DUU,SV,RU,evolution,from Greavard,,488,8,7
 Incineroar,INCINEROAR,1,Act I,2,A,A,RU,SwSh,DOU,SV,RU,evolution,from Torracat,yes,530,12,
 Inteleon,INTELEON,1,Act I,2,D,D,PUBL,SV,(DUU),SV,RU,evolution,from Drizzile,yes,530,0,
 Jumpluff,JUMPLUFF,1,Act I,2,D,D,NU,DPP,(DUU),SV,RU,evolution,from Skiploom,,460,0,
@@ -299,126 +271,99 @@ Kakuna,KAKUNA,1,Act I,2,D,D,NFE,SM,,,NFE,evolution,from Weedle,,205,0,
 Kingler,KINGLER,1,Act I,2,D,D,PUBL,SwSh,(DUU),SwSh,RU,evolution,from Krabby,,475,0,
 Kirlia,KIRLIA,1,Act I,2,D,D,NFE,SV,,,,evolution,from Ralts,,278,0,
 Lairon,LAIRON,1,Act I,2,D,D,NFE,SwSh,,,NFE,evolution,from Aron,,430,0,
-Lanturn,LANTURN,1,Act I,2,B,D,UU,DPP,DUU,XY,RU,evolution,from Chinchou,,460,8,7
 Leavanny,LEAVANNY,1,Act I,2,D,D,PU,XY,(DUU),SV,RU,evolution,from Swadloon,,500,0,
 Liepard,LIEPARD,1,Act I,2,D,D,NU,XY,(DUU),SwSh,RU,evolution,from Purrloin,,446,0,
-Lokix,LOKIX,1,Act I,2,B,B,UU,SV,(DUU),SV,RU,evolution,from Nymble,,450,8,7
 Loudred,LOUDRED,1,Act I,2,D,D,NFE,SwSh,,,NFE,evolution,from Whismur,,360,0,
 Lumineon,LUMINEON,1,Act I,2,D,D,PU,XY,(DUU),SV,RU,evolution,from Finneon,,460,0,
 Luxray,LUXRAY,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Luxio,,523,0,
 Machoke,MACHOKE,1,Act I,2,D,D,PUBL,XY,NFE,XY,NFE,evolution,from Machop,,405,0,
 Marill,MARILL,1,Act I,2,D,D,NFE,SV,,,,evolution,from Azurill,,250,0,
 Masquerain,MASQUERAIN,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Surskit,,454,0,
-Maushold,MAUSHOLD,1,Act I,2,B,B,RU,SV,DUU,SV,RU,evolution,from Tandemaus,,470,8,7
 Meganium,MEGANIUM,1,Act I,2,D,D,NU,DPP,(DUU),SV,RU,evolution,from Bayleef,yes,525,0,
 Metapod,METAPOD,1,Act I,2,D,D,NFE,SwSh,,,NFE,evolution,from Caterpie,,205,0,
 Naclstack,NACLSTACK,1,Act I,2,D,D,NFE,SV,,,,evolution,from Nacli,,355,0,
-Nidoking,NIDOKING,1,Act I,2,B,B,UU,SwSh,DUU,XY,RU,evolution,from Nidorino,,505,8,7
-Nidoqueen,NIDOQUEEN,1,Act I,2,B,C,UU,XY,(DUU),SwSh,RU,evolution,from Nidorina,,505,8,7
 Nuzleaf,NUZLEAF,1,Act I,2,D,D,NFE,SV,,,,evolution,from Seedot,,340,0,
 Octillery,OCTILLERY,1,Act I,2,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Remoraid,,480,0,
 Orbeetle,ORBEETLE,1,Act I,2,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Dottler,,505,0,
 Palpitoad,PALPITOAD,1,Act I,2,D,D,NFE,SwSh,,,NFE,evolution,from Tympole,,384,0,
-Pangoro,PANGORO,1,Act I,2,B,C,RUBL,XY,(DUU),SwSh,RU,evolution,from Pancham,,495,8,7
-Pelipper,PELIPPER,1,Act I,2,A,A,OU,SwSh,DOU,SwSh,RU,evolution,from Wingull,,440,12,11
 Persian,PERSIAN,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Meowth,,440,0,
 Poliwhirl,POLIWHIRL,1,Act I,2,D,D,NFE,SV,,,,evolution,from Poliwag,,385,0,
 Primarina,PRIMARINA,1,Act I,2,A,A,OU,SV,DOU,SV,RUBL,evolution,from Brionne,yes,530,12,
-Primeape,PRIMEAPE,1,Act I,2,B,D,UU,DPP,(DUU),SM,NFE,evolution,from Mankey,,455,8,7
 Probopass,PROBOPASS,1,Act I,2,D,D,NU,BW,(DUU),SV,RU,evolution,from Nosepass,,525,0,
 Pyroar,PYROAR,1,Act I,2,D,D,NU,XY,(DUU),SV,RU,evolution,from Litleo,,507,0,
-Quagsire,QUAGSIRE,1,Act I,2,A,C,UUBL,SM,(DUU),SV,RU,evolution,from Wooper,,430,12,11
-Ribombee,RIBOMBEE,1,Act I,2,C,D,RU,SM,(DUU),SV,RU,evolution,from Cutiefly,,464,4,3
 Rillaboom,RILLABOOM,1,Act I,2,A,A,OU,SV,DOU,SV,OU,evolution,from Thwackey,yes,530,12,
 Roselia,ROSELIA,1,Act I,2,D,D,NU,BW,NFE,SM,NFE,evolution,from Budew,,400,0,
 Sawsbuck,SAWSBUCK,1,Act I,2,D,D,NU,BW,(DUU),SV,RU,evolution,from Deerling,,475,0,
-Scolipede,SCOLIPEDE,1,Act I,2,A,B,UUBL,SM,(DUU),SwSh,RUBL,evolution,from Whirlipede,,485,12,11
 Seadra,SEADRA,1,Act I,2,D,D,NFE,SV,,,,evolution,from Horsea,,440,0,
 Seaking (Velmoran),SEAKING_1,1,Act I,2,V,,ZU,SwSh,(DUU),SwSh,RU,evolution,from Goldeen (Velmoran),,450,,
 Shiinotic,SHIINOTIC,1,Act I,2,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Morelull,,405,0,
 Skuntank,SKUNTANK,1,Act I,2,D,D,NU,XY,(DUU),SV,RU,evolution,from Stunky,,479,0,
-Snorlax,SNORLAX,1,Act I,2,S,D,(OU),DPP,DUber,SM,RU,evolution,from Munchlax,,540,16,15
 Spewpa,SPEWPA,1,Act I,2,D,D,NFE,SV,,,,evolution,from Scatterbug,,213,0,
 Stoutland,STOUTLAND,1,Act I,2,D,D,PU,SM,(DUU),SwSh,RU,evolution,from Herdier,,500,0,
 Swadloon,SWADLOON,1,Act I,2,D,D,NFE,SV,,,,evolution,from Sewaddle,,380,0,
 Swanna,SWANNA,1,Act I,2,D,D,PUBL,BW,(DUU),SV,RU,evolution,from Ducklett,,473,0,
 Swoobat,SWOOBAT,1,Act I,2,D,D,PU,BW,(DUU),SwSh,RU,evolution,from Woobat,,425,0,
-Talonflame,TALONFLAME,1,Act I,2,A,B,OU,XY,DOU,XY,RU,evolution,from Fletchinder,,499,12,11
-Tentacruel,TENTACRUEL,1,Act I,2,A,D,OU,BW,(DUU),SV,RU,evolution,from Tentacool,,515,12,11
 Tinkatuff,TINKATUFF,1,Act I,2,D,D,NFE,SV,,,,evolution,from Tinkatink,,380,0,
 Torterra,TORTERRA,1,Act I,2,B,C,UU,DPP,(DUU),SV,RU,evolution,from Grotle,yes,525,8,
 Toucannon,TOUCANNON,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Trumbeak,,485,0,
 Tranquill,TRANQUILL,1,Act I,2,D,D,NFE,SwSh,,,NFE,evolution,from Pidove,,358,0,
 Unfezant,UNFEZANT,1,Act I,2,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Tranquill,,488,0,
-Ursaring,URSARING,1,Act I,2,B,D,UU,DPP,(DUU),SM,,evolution,from Teddiursa,,500,8,7
-Venomoth,VENOMOTH,1,Act I,2,B,D,RUBL,SM,(DUU),SV,RU,evolution,from Venonat,,450,8,7
 Venusaur,VENUSAUR,1,Act I,2,A,D,(OU),BW,DOU,XY,RU,evolution,from Ivysaur,yes,525,12,
 Vespiquen,VESPIQUEN,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Combee,,474,0,
-Vikavolt,VIKAVOLT,1,Act I,2,B,D,NU,SM,DUU,SM,RU,evolution,from Charjabug,,500,8,7
 Vivillon,VIVILLON,1,Act I,2,D,D,NU,SM,(DUU),SV,RU,evolution,from Spewpa,,411,0,
 Watchog,WATCHOG,1,Act I,2,D,D,ZU,SM,(DUU),SM,RU,evolution,from Patrat,,420,0,
 Whirlipede,WHIRLIPEDE,1,Act I,2,D,D,ZUBL,BW,NFE,BW,NFE,evolution,from Venipede,,360,0,
 Wugtrio,WUGTRIO,1,Act I,2,D,D,ZU,SV,(DUU),SV,RU,evolution,from Wiglett,,425,0,
 Zebstrika,ZEBSTRIKA,1,Act I,2,D,D,PU,XY,(DUU),SV,RU,evolution,from Blitzle,,497,0,
-Zoroark,ZOROARK,1,Act I,2,B,D,UU,BW,(DUU),SV,RU,evolution,from Zorua,,510,8,7
-Absol,ABSOL,2,Act I,3,B,D,UU,DPP,(DUU),SwSh,RU,wild,"Frostwick Pass (grass, 2%, Lv 21-24, after Badge 3)",,465,8,6
 Bergmite,BERGMITE,2,Act I,3,D,D,LC,SV,,,,wild,"Frostwick Pass (grass, 10%, Lv 28-32)",,304,0,
 Bombirdier,BOMBIRDIER,2,Act I,3,D,D,PU,SV,(DUU),SV,RU,event,"The egg ledges of the Gullcry Cliffs (boss, Lv 24; quest IS_EGG_THIEF)",,485,0,
 Bronzor (Velmoran),BRONZOR_1,2,Act I,3,V,,PU,BW,LC,SM,,wild,"Brinecut Mine 1F (cave, 3%, Lv 21-24, after Badge 3)",,300,,
-Castform,CASTFORM,2,Act I,3,D,D,ZU,SM,(DUU),SM,RU,wild,"The Rehearsal (grass, 5%, Lv 31-33)",,420,0,
+Castform,CASTFORM,2,Act I,3,D,D,ZU,SM,(DUU),SM,RU,wild,"The Rehearsal (grass, 7%, Lv 31-33)",,420,0,
 Cetoddle,CETODDLE,2,Act I,3,D,D,LC,SV,,,,wild,"Frostflat Causeway (grass, 8%, Lv 27-30)",,334,0,
 Charcadet,CHARCADET,2,Act I,3,D,D,LC,SV,,,,event,"Ferrow Lighthouse lamp room (Hesper keeps it by the lamp until you hold two badges) (gift, Lv 18; quest ZE_FORM_7B)",,255,0,
 Chatot,CHATOT,2,Act I,3,D,D,PU,XY,(DUU),SM,RU,wild,"Gullcry Cliffs (grass, 6%, Lv 29-32)",,411,0,
 Clauncher,CLAUNCHER,2,Act I,3,D,D,LC,SV,,,,wild,"Gullcry Caves 1F (cave, 3%, Lv 21-24, after Badge 3)",,330,0,
 Corsola,CORSOLA,2,Act I,3,D,D,ZU,SwSh,(DUU),SwSh,RU,wild,"Gullcry Caves 1F (cave, 8%, Lv 28-32)",,410,0,
 Cramorant,CRAMORANT,2,Act I,3,D,D,PU,SV,(DUU),SV,RU,wild,"Gullcry Cliffs (grass, 8%, Lv 29-32)",,475,0,
-Cryogonal,CRYOGONAL,2,Act I,3,C,D,RU,BW,(DUU),SV,RU,wild,"Rimewood Glade (grass, 3%, Lv 32)",,515,4,2
 Cubchoo,CUBCHOO,2,Act I,3,D,D,LC,SV,,,,wild,"Frostwick Pass (grass, 14%, Lv 28-32)",,305,0,
 Delibird,DELIBIRD,2,Act I,3,D,D,ZU,SV,(DUU),SV,RU,wild,"Frostwick Pass (grass, 10%, Lv 28-32)",,330,0,
-Dewpider,DEWPIDER,2,Act I,3,D,D,LC,SV,,,,wild,"Cocoonfall Hollow (grass, 13%, Lv 29-32)",,269,0,
-Ditto,DITTO,2,Act I,3,D,D,NU,BW,(DUU),SV,RU,wild,"The Rehearsal (grass, 12%, Lv 30-33)",,288,0,
+Dewpider,DEWPIDER,2,Act I,3,D,D,LC,SV,,,,wild,"Cocoonfall Hollow (grass, 15%, Lv 29-32)",,269,0,
+Ditto,DITTO,2,Act I,3,D,D,NU,BW,(DUU),SV,RU,wild,"The Rehearsal (grass, 15%, Lv 30-33)",,288,0,
 Dunsparce,DUNSPARCE,2,Act I,3,D,D,ZU,SwSh,(DUU),SwSh,,wild,"Frostflat Causeway (grass, 8%, Lv 27-30)",,415,0,
-Durant,DURANT,2,Act I,3,B,B,RUBL,SwSh,(DUU),SwSh,RU,wild,"Cocoonfall Hollow (grass, 8%, Lv 30-32)",,484,8,6
 Eiscue,EISCUE,2,Act I,3,D,D,ZU,SV,(DUU),SV,RU,wild,"Rimewood Glade (grass, 5%, Lv 30-32)",,470,0,
 Emolga,EMOLGA,2,Act I,3,D,D,ZU,SwSh,(DUU),SwSh,RU,wild,"Rimewood Glade (grass (night), 5%, Lv 29-31)",,428,0,
 Flamigo,FLAMIGO,2,Act I,3,D,D,NU,SV,(DUU),SV,RU,wild,"Gullcry Cliffs (grass, 3%, Lv 21-24, after Badge 3)",,500,0,
 Fomantis,FOMANTIS,2,Act I,3,D,D,LC,SV,,,,wild,"Gossamer Deepwood (grass, 3%, Lv 21-24, after Badge 3)",,250,0,
-Furfrou,FURFROU,2,Act I,3,D,D,ZU,SM,(DUU),SM,RU,wild,"The Rehearsal (grass, 5%, Lv 31-33)",,472,0,
-Girafarig,GIRAFARIG,2,Act I,3,D,D,ZU,SM,(DUU),SM,,wild,"The Rehearsal (grass, 5%, Lv 31-33)",,455,0,
-Glameow,GLAMEOW,2,Act I,3,D,D,LC,SM,,,LC,wild,"Frostflat Causeway (grass, 12%, Lv 27-30)",,310,0,
+Furfrou,FURFROU,2,Act I,3,D,D,ZU,SM,(DUU),SM,RU,wild,"The Rehearsal (grass, 8%, Lv 31-33)",,472,0,
+Girafarig,GIRAFARIG,2,Act I,3,D,D,ZU,SM,(DUU),SM,,wild,"The Rehearsal (grass, 6%, Lv 31-33)",,455,0,
+Glameow,GLAMEOW,2,Act I,3,D,D,LC,SM,,,LC,wild,"Frostflat Causeway (grass, 14%, Lv 27-30)",,310,0,
 Glimmet,GLIMMET,2,Act I,3,D,D,LC,SV,,,,wild,"Brinecut Mine 1F (cave, 3%, Lv 21-24, after Badge 3)",,350,0,
-Hawlucha,HAWLUCHA,2,Act I,3,A,B,OU,SM,(DUU),SV,UUBL,wild,"The Ferrymen's Mile (grass, 2%, Lv 21-24, after Badge 3)",,500,12,10
 Honedge,HONEDGE,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"Thistledown Manor (cave, 3%, Lv 21-24, after Badge 3)",,325,0,
 Impidimp,IMPIDIMP,2,Act I,3,D,D,LC,SV,,,,wild,"The Rehearsal (grass, 3%, Lv 21-24, after Badge 3)",,265,0,
-Indeedee,INDEEDEE,2,Act I,3,B,B,NUBL,SwSh,DUU,SV,RU,wild,"The Rehearsal (grass, 5%, Lv 31-33)",,475,8,6
-Kangaskhan,KANGASKHAN,2,Act I,3,B,D,UU,DPP,(DUU),SwSh,RU,wild,"Frostflat Causeway (grass, 2%, Lv 29-31)",,490,8,6
 Larvesta,LARVESTA,2,Act I,3,D,D,LC,SV,,,,wild,"Cocoonfall Hollow (grass, 2%, Lv 31-32)",,360,0,
-Ledyba (Velmoran),LEDYBA_1,2,Act I,3,V,,LC,SM,,,LC,wild,"Gossamer Deepwood (grass, 12%, Lv 29-31)",,265,,
+Ledyba (Velmoran),LEDYBA_1,2,Act I,3,V,,LC,SM,,,LC,wild,"Gossamer Deepwood (grass, 13%, Lv 29-31)",,265,,
 Lotad,LOTAD,2,Act I,3,D,D,LC,SV,,,,wild,"The Dyers' Ford (grass, 3%, Lv 21-24, after Badge 3)",,220,0,
 Magikarp,MAGIKARP,2,Act I,3,D,D,LC,SV,,,,wild,"Frostwick (Old Rod, 50%, Lv 27-32)",,200,0,
 Maractus,MARACTUS,2,Act I,3,D,D,PU,BW,(DUU),SwSh,RU,wild,"Marram Down (grass, 3%, Lv 21-24, after Badge 3)",,461,0,
 Milcery,MILCERY,2,Act I,3,D,D,LC,SV,,,,wild,"Rimewood Glade (grass, 3%, Lv 21-24, after Badge 3)",,270,0,
-Miltank,MILTANK,2,Act I,3,B,D,UU,DPP,(DUU),SwSh,RU,wild,"Frostflat Causeway (grass, 5%, Lv 28-31)",,490,8,6
-Mime Jr.,MIMEJR,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"The Rehearsal (grass, 8%, Lv 30-33)",,310,0,
+Mime Jr.,MIMEJR,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"The Rehearsal (grass, 11%, Lv 30-33)",,310,0,
 Nincada,NINCADA,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"Gossamer Deepwood (grass, 4%, Lv 29-31)",,266,0,
 Oricorio,ORICORIO,2,Act I,3,D,D,ZUBL,SV,(DUU),SV,RU,wild,"Gullcry Cliffs (grass, 8%, Lv 29-32)",,476,0,
-Paras,PARAS,2,Act I,3,D,D,LC,SM,,,LC,wild,"Gossamer Deepwood (grass, 12%, Lv 29-31)",,285,0,
+Paras,PARAS,2,Act I,3,D,D,LC,SM,,,LC,wild,"Gossamer Deepwood (grass, 13%, Lv 29-31)",,285,0,
 Pawmi,PAWMI,2,Act I,3,D,D,LC,SV,,,,wild,"Windfall Row (grass, 3%, Lv 21-24, after Badge 3)",,240,0,
-Porygon,PORYGON,2,Act I,3,D,D,NFE,SV,,,,wild,"The Rehearsal (grass, 5%, Lv 31-33)",,395,0,
+Porygon,PORYGON,2,Act I,3,D,D,NFE,SV,,,,wild,"The Rehearsal (grass, 8%, Lv 31-33)",,395,0,
 Rellor,RELLOR,2,Act I,3,D,D,LC,SV,,,,wild,"Gossamer Deepwood (grass, 11%, Lv 29-31)",,270,0,
-Scyther,SCYTHER,2,Act I,3,B,D,UU,DPP,NFE,SV,NFE,wild,"Gossamer Deepwood (grass, 5%, Lv 30-32)",,500,8,6
 Seel,SEEL,2,Act I,3,D,D,LC,SV,,,,wild,"Gullcry Caves 1F (cave, 10%, Lv 28-32)",,325,0,
-Skitty,SKITTY,2,Act I,3,D,D,LC,SM,,,LC,wild,"Frostflat Causeway (grass, 8%, Lv 27-30)",,260,0,
-Skorupi,SKORUPI,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"Cocoonfall Hollow (grass, 10%, Lv 29-32)",,330,0,
+Skitty,SKITTY,2,Act I,3,D,D,LC,SM,,,LC,wild,"Frostflat Causeway (grass, 9%, Lv 27-30)",,260,0,
+Skorupi,SKORUPI,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"Cocoonfall Hollow (grass, 12%, Lv 29-32)",,330,0,
 Slowpoke,SLOWPOKE,2,Act I,3,D,D,LC,SV,,,,wild,"Gullcry Caves 1F (cave, 9%, Lv 28-32)",,315,0,
 Smoochum,SMOOCHUM,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"Frostwick Pass (grass (night), 14%, Lv 28-32)",,305,0,
-Sneasel,SNEASEL,2,Act I,3,C,D,RU,XY,NFE,SV,NFE,wild,"Rimewood Path (grass (night), 3%, Lv 30-32)",,430,4,2
 Snorunt,SNORUNT,2,Act I,3,D,D,LC,SV,,,,wild,"Frostwick Pass (grass, 16%, Lv 28-31)",,300,0,
-Snover,SNOVER,2,Act I,3,C,D,NUBL,DPP,,,,wild,"The Wolfsrime (grass, 14%, Lv 28-32)",,334,4,2
-Spheal,SPHEAL,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"Frostflat Causeway (grass, 10%, Lv 27-30)",,290,0,
-Spinda,SPINDA,2,Act I,3,D,D,ZU,SM,(DUU),SM,RU,wild,"Frostflat Causeway (grass, 8%, Lv 27-30)",,360,0,
-Spritzee,SPRITZEE,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"Rimewood Glade (grass, 8%, Lv 29-32)",,341,0,
+Spheal,SPHEAL,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"Frostflat Causeway (grass, 11%, Lv 27-30)",,290,0,
+Spinda,SPINDA,2,Act I,3,D,D,ZU,SM,(DUU),SM,RU,wild,"Frostflat Causeway (grass, 9%, Lv 27-30)",,360,0,
+Spritzee,SPRITZEE,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"Rimewood Glade (grass, 9%, Lv 29-32)",,341,0,
 Stantler,STANTLER,2,Act I,3,D,D,ZU,SM,(DUU),SM,,wild,"Frostwick Pass (grass, 6%, Lv 30-32)",,465,0,
+Sudowoodo,SUDOWOODO,2,Act I,3,D,D,ZU,SV,(DUU),SV,RU,event,"Hale orchard, Windfall Row (the scarecrow's rematch, after Badge 2) (battle, Lv 20; quest EL_SCARECROW)",,410,0,
 Swablu,SWABLU,2,Act I,3,D,D,LC,SV,,,,wild,"Spinners' Rise (grass, 10%, Lv 27-30)",,310,0,
 Swinub,SWINUB,2,Act I,3,D,D,LC,SV,,,,wild,"Spinners' Rise (grass, 4%, Lv 28-30)",,250,0,
 Taillow,TAILLOW,2,Act I,3,D,D,LC,SM,,,LC,wild,"Gullcry Cliffs (grass, 8%, Lv 28-31)",,270,0,
@@ -430,51 +375,29 @@ Wailmer,WAILMER,2,Act I,3,D,D,LC,SwSh,,,LC,event,"Ebbmouth Harbour (gift, Lv 32;
 Wattrel,WATTREL,2,Act I,3,D,D,LC,SV,,,,wild,"Gullcry Cliffs (grass, 3%, Lv 21-24, after Badge 3)",,280,0,
 Wimpod,WIMPOD,2,Act I,3,D,D,LC,SwSh,,,LC,wild,"Gullcry Caves 1F (cave, 10%, Lv 28-32)",,230,0,
 Wishiwashi,WISHIWASHI,2,Act I,3,D,D,PU,SwSh,(DUU),SwSh,RU,wild,"Gullcry Cliffs (Old Rod, 20%, Lv 28-32)",,175,0,
-Yanma,YANMA,2,Act I,3,D,D,ZU,DPP,,,,wild,"Gossamer Deepwood (grass, 12%, Lv 29-31)",,390,0,
-Abomasnow,ABOMASNOW,2,Act I,3,A,B,UUBL,DPP,DOU,BW,RU,evolution,from Snover,,494,12,10
-Altaria,ALTARIA,2,Act I,3,B,D,UU,DPP,(DUU),SV,RU,evolution,from Swablu,,490,8,6
-Amoonguss,AMOONGUSS,2,Act I,3,A,A,OU,XY,DOU,SV,UU,evolution,from Foongus,,464,12,10
-Araquanid,ARAQUANID,2,Act I,3,B,D,RU,SM,DUU,SM,RU,evolution,from Dewpider,,454,8,6
+Yanma,YANMA,2,Act I,3,D,D,ZU,DPP,,,,wild,"Gossamer Deepwood (grass, 13%, Lv 29-31)",,390,0,
 Avalugg,AVALUGG,2,Act I,3,D,D,PU,SV,(DUU),SV,RU,evolution,from Bergmite,,514,0,
 Banette,BANETTE,2,Act I,3,D,D,PU,BW,(DUU),SV,RU,evolution,from Shuppet,,455,0,
-Barbaracle,BARBARACLE,2,Act I,3,C,C,NUBL,SwSh,(DUU),SwSh,RU,evolution,from Binacle,,500,4,2
 Beartic,BEARTIC,2,Act I,3,D,D,ZU,SV,(DUU),SV,RU,evolution,from Cubchoo,,505,0,
 Blastoise,BLASTOISE,2,Act I,3,B,B,UU,BW,DUU,SwSh,RU,evolution,from Wartortle,yes,530,8,
 Blaziken,BLAZIKEN,2,Act I,3,S,A,Uber,SM,DOU,BW,UUBL,evolution,from Combusken,yes,530,16,
 Bronzong (Velmoran),BRONZONG_1,2,Act I,3,V,,OU,DPP,DOU,BW,RU,evolution,from Bronzor (Velmoran),,500,,
-Cetitan,CETITAN,2,Act I,3,C,C,NUBL,SV,(DUU),SV,RU,evolution,from Cetoddle,,521,4,2
 Charizard,CHARIZARD,2,Act I,3,A,D,NU,XY,DOU,BW,RU,evolution,from Charmeleon,yes,534,12,
 Chesnaught,CHESNAUGHT,2,Act I,3,B,C,UU,SM,(DUU),SV,RU,evolution,from Quilladin,yes,530,8,
-Clawitzer,CLAWITZER,2,Act I,3,C,D,RU,XY,(DUU),SV,RU,evolution,from Clauncher,,500,4,2
-Corviknight,CORVIKNIGHT,2,Act I,3,A,A,OU,SV,(DUU),SV,OU,evolution,from Corvisquire,,495,12,10
 Delcatty,DELCATTY,2,Act I,3,D,D,ZU,SM,(DUU),SM,RU,evolution,from Skitty,,400,0,
 Delphox,DELPHOX,2,Act I,3,C,D,RU,XY,(DUU),SV,RU,evolution,from Braixen,yes,534,4,
 Dewgong,DEWGONG,2,Act I,3,D,D,ZU,SV,(DUU),SV,RU,evolution,from Seel,,475,0,
-Doublade,DOUBLADE,2,Act I,3,B,D,UU,SM,NFE,SwSh,NFE,evolution,from Honedge,,448,8,6
-Drapion,DRAPION,2,Act I,3,B,D,UU,DPP,(DUU),SwSh,RU,evolution,from Skorupi,,500,8,6
-Dusclops,DUSCLOPS,2,Act I,3,B,D,UU,BW,NFE,SM,,evolution,from Duskull,,455,8,6
 Emboar,EMBOAR,2,Act I,3,C,D,RU,XY,(DUU),SV,RU,evolution,from Pignite,yes,528,4,
 Empoleon,EMPOLEON,2,Act I,3,A,C,OU,DPP,(DUU),SV,RU,evolution,from Prinplup,yes,530,12,
-Exploud,EXPLOUD,2,Act I,3,C,D,RU,XY,(DUU),SwSh,RU,evolution,from Loudred,,490,4,2
-Galvantula,GALVANTULA,2,Act I,3,B,D,UU,XY,(DUU),SV,RU,evolution,from Joltik,,472,8,6
-Garganacl,GARGANACL,2,Act I,3,A,A,UUBL,SV,DUU,SV,RU,evolution,from Naclstack,,500,12,10
-Glimmora,GLIMMORA,2,Act I,3,A,A,OU,SV,DOU,SV,UU,evolution,from Glimmet,,525,12,10
-Golisopod,GOLISOPOD,2,Act I,3,C,C,RU,SwSh,(DUU),SwSh,RU,evolution,from Wimpod,,530,4,2
 Greninja,GRENINJA,2,Act I,3,S,B,Uber,XY,DUU,SM,UUBL,evolution,from Frogadier,yes,530,16,
-Gyarados,GYARADOS,2,Act I,3,A,B,OU,BW,DOU,BW,UUBL,evolution,from Magikarp,,540,12,10
 Infernape,INFERNAPE,2,Act I,3,A,D,OU,DPP,DOU,BW,RU,evolution,from Monferno,yes,534,12,
-Jynx,JYNX,2,Act I,3,C,D,NUBL,BW,(DUU),SwSh,RU,evolution,from Smoochum,,455,4,2
 Kilowattrel,KILOWATTREL,2,Act I,3,D,D,PU,SV,(DUU),SV,RU,evolution,from Wattrel,,490,0,
 Ledian (Velmoran),LEDIAN_1,2,Act I,3,V,,ZU,SM,(DUU),SM,RU,evolution,from Ledyba (Velmoran),,390,,
 Lombre,LOMBRE,2,Act I,3,D,D,NFE,SV,,,,evolution,from Lotad,,340,0,
 Lurantis,LURANTIS,2,Act I,3,D,D,PU,SM,(DUU),SV,RU,evolution,from Fomantis,,480,0,
-Mamoswine,MAMOSWINE,2,Act I,3,A,B,OU,BW,DOU,BW,RUBL,evolution,from Piloswine,,530,12,10
-Medicham,MEDICHAM,2,Act I,3,C,D,RU,XY,(DUU),SV,RU,evolution,from Meditite,,410,4,2
 Meowscarada,MEOWSCARADA,2,Act I,3,A,A,UUBL,SV,DUU,SV,UUBL,evolution,from Floragato,yes,530,12,
 Morgrem,MORGREM,2,Act I,3,D,D,NFE,SV,,,,evolution,from Impidimp,,370,0,
 Mr. Mime,MRMIME,2,Act I,3,D,D,PU,XY,(DUU),SwSh,RU,evolution,from Mime Jr.,,460,0,
-Ninjask,NINJASK,2,Act I,3,A,D,(OU),DPP,(DUU),SwSh,RU,evolution,from Nincada,,456,12,10
-Palafin,PALAFIN,2,Act I,3,S,S,Uber,SV,(DUU),SV,Uber,evolution,from Finizen,,457,16,14
 Parasect,PARASECT,2,Act I,3,D,D,ZU,SM,(DUU),SM,RU,evolution,from Paras,,405,0,
 Pawmo,PAWMO,2,Act I,3,D,D,NFE,SV,,,,evolution,from Pawmi,,350,0,
 Pidgeot,PIDGEOT,2,Act I,3,D,D,ZU,SM,(DUU),SM,RU,evolution,from Pidgeotto,,479,0,
@@ -483,155 +406,129 @@ Purugly,PURUGLY,2,Act I,3,D,D,PU,BW,(DUU),SM,RU,evolution,from Glameow,,452,0,
 Quaquaval,QUAQUAVAL,2,Act I,3,A,A,UUBL,SV,(DUU),SV,RUBL,evolution,from Quaxwell,yes,530,12,
 Rapidash,RAPIDASH,2,Act I,3,D,D,PU,XY,(DUU),SwSh,RU,evolution,from Ponyta,,500,0,
 Rapidash (form 1),RAPIDASH_1,2,Act I,3,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Ponyta (form 1),,500,0,
-Revavroom,REVAVROOM,2,Act I,3,B,B,UU,SV,(DUU),SV,RU,evolution,from Varoom,,500,8,6
 Samurott,SAMUROTT,2,Act I,3,D,D,NU,SM,(DUU),SV,RU,evolution,from Dewott,yes,528,0,
 Sandaconda,SANDACONDA,2,Act I,3,D,D,PU,SwSh,(DUU),SV,RU,evolution,from Silicobra,,510,0,
 Sceptile,SCEPTILE,2,Act I,3,B,D,UU,DPP,(DUU),SV,RU,evolution,from Grovyle,yes,530,8,
 Sealeo,SEALEO,2,Act I,3,D,D,NFE,SwSh,,,NFE,evolution,from Spheal,,410,0,
-Seismitoad,SEISMITOAD,2,Act I,3,C,C,RU,SwSh,(DUU),SwSh,RU,evolution,from Palpitoad,,509,4,2
 Serperior,SERPERIOR,2,Act I,3,A,B,OU,SM,(DUU),SV,UU,evolution,from Servine,yes,528,12,
 Shedinja,SHEDINJA,2,Act I,3,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Nincada,,236,0,
 Skeledirge,SKELEDIRGE,2,Act I,3,B,B,UU,SV,(DUU),SV,RU,evolution,from Crocalor,yes,530,8,
-Slowbro,SLOWBRO,2,Act I,3,A,C,OU,SwSh,(DUU),SV,UU,evolution,from Slowpoke,,490,12,10
 Swampert,SWAMPERT,2,Act I,3,A,D,OU,DPP,(DUU),SV,UU,evolution,from Marshtomp,yes,535,12,
-Swellow,SWELLOW,2,Act I,3,B,C,UU,DPP,(DUU),SM,RU,evolution,from Taillow,,455,8,6
-Tangrowth,TANGROWTH,2,Act I,3,A,B,OU,XY,(DUU),SwSh,RU,evolution,from Tangela,,535,12,10
-Tinkaton,TINKATON,2,Act I,3,B,B,UU,SV,(DUU),SV,RU,evolution,from Tinkatuff,,506,8,6
 Toedscruel,TOEDSCRUEL,2,Act I,3,D,D,ZU,SV,(DUU),SV,RU,evolution,from Toedscool,,515,0,
 Typhlosion,TYPHLOSION,2,Act I,3,C,D,RU,XY,(DUU),SV,RU,evolution,from Quilava,yes,534,4,
 Vanillish,VANILLISH,2,Act I,3,D,D,NFE,SwSh,,,NFE,evolution,from Vanillite,,395,0,
 Wailord,WAILORD,2,Act I,3,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Wailmer,,500,0,
-Yanmega,YANMEGA,2,Act I,3,A,C,UUBL,DPP,(DUU),SV,RU,evolution,from Yanma,,515,12,10
-Alomomola,ALOMOMOLA,3,Act I,4,A,A,OU,SV,(DUU),SV,OU,wild,"Ebb Hollow (grass, 5%, Lv 37-39)",,470,12,9
 Arrokuda,ARROKUDA,3,Act I,4,D,D,LC,SV,,,,wild,"Ferrow's Landing (Good Rod, 25%, Lv 19)",,280,0,
 Barboach,BARBOACH,3,Act I,4,D,D,LC,SV,,,,wild,"The Dyers' Ford (Good Rod, 5%, Lv 29)",,288,0,
-Bouffalant,BOUFFALANT,3,Act I,4,C,D,RU,BW,(DUU),SwSh,RU,wild,"Thistledown Lea (grass, 3%, Lv 25-28, after Badge 4)",,490,4,1
 Bramblin,BRAMBLIN,3,Act I,4,D,D,LC,SV,,,,wild,"Gossamer Wood (grass, 3%, Lv 25-28, after Badge 4)",,275,0,
-Bruxish,BRUXISH,3,Act I,4,B,D,NUBL,SM,DUU,SM,RU,wild,"Ebb Hollow (grass, 5%, Lv 37-39)",,475,8,5
 Carvanha,CARVANHA,3,Act I,4,D,D,LC,SwSh,,,LC,wild,"Saltmere - Promenade & Market (Good Rod, 25%, Lv 19)",,305,0,
 Chewtle,CHEWTLE,3,Act I,4,D,D,LC,SV,,,,wild,"Ferrow's Landing (Good Rod, 25%, Lv 19)",,284,0,
 Corsola (form 1),CORSOLA_1,3,Act I,4,D,D,NFE,SwSh,,,NFE,event,"Ebb Hollow, over the last boundary stone by the eel-weir (Bleed) (battle, Lv 24; quest IS_EBB_HOLLOW)",,410,0,
-Cufant,CUFANT,3,Act I,4,D,D,LC,SV,,,,wild,"Sluiceworks Turbine Hall (cave, 10%, Lv 36-39)",,330,0,
+Cufant,CUFANT,3,Act I,4,D,D,LC,SV,,,,wild,"Sluiceworks Turbine Hall (cave, 12%, Lv 36-39)",,330,0,
 Dhelmise,DHELMISE,3,Act I,4,D,D,NU,SwSh,(DUU),SwSh,RU,wild,"Saltmere - Promenade & Market (Good Rod, 2%, Lv 25-28, after Badge 4)",,517,0,
 Drampa,DRAMPA,3,Act I,4,D,D,PUBL,SwSh,(DUU),SwSh,RU,wild,"Gullcry Cliffs (grass, 2%, Lv 25-28, after Badge 4)",,485,0,
 Drifloon (Velmoran),DRIFLOON_1,3,Act I,4,V,,NFE,SwSh,,,NFE,wild,"Thistledown Manor (cave, 2%, Lv 25-28, after Badge 4)",,348,,
-Elekid,ELEKID,3,Act I,4,D,D,LC,SV,,,,wild,"Sluiceworks Turbine Hall (cave, 5%, Lv 36-39)",,360,0,
+Elekid,ELEKID,3,Act I,4,D,D,LC,SV,,,,wild,"Sluiceworks Turbine Hall (cave, 6%, Lv 36-39)",,360,0,
 Feebas,FEEBAS,3,Act I,4,D,D,LC,SV,,,,wild,"Ebb Hollow (grass, 5%, Lv 36-39)",,200,0,
-Ferroseed,FERROSEED,3,Act I,4,C,D,RU,BW,NFE,SwSh,LC,wild,"Voltaic Sluiceworks (cave, 10%, Lv 34-38)",,305,4,1
-Frillish,FRILLISH,3,Act I,4,D,D,LC,SwSh,,,LC,wild,"Ebb Hollow (grass, 10%, Lv 36-39)",,335,0,
-Grimer,GRIMER,3,Act I,4,D,D,LC,SV,,,,wild,"Voltaic Sluiceworks (cave, 8%, Lv 34-38)",,325,0,
+Frillish,FRILLISH,3,Act I,4,D,D,LC,SwSh,,,LC,wild,"Ebb Hollow (grass, 12%, Lv 36-39)",,335,0,
+Grimer,GRIMER,3,Act I,4,D,D,LC,SV,,,,wild,"Voltaic Sluiceworks (cave, 9%, Lv 34-38)",,325,0,
 Hatenna,HATENNA,3,Act I,4,D,D,LC,SV,,,,wild,"Rimewood Glade (grass, 2%, Lv 25-28, after Badge 4)",,265,0,
 Klink,KLINK,3,Act I,4,D,D,LC,SwSh,,,LC,wild,"The Arc-Lamp Mile (grass, 10%, Lv 35-38)",,300,0,
-Koffing,KOFFING,3,Act I,4,D,D,LC,SV,,,,wild,"Voltaic Sluiceworks (cave, 8%, Lv 34-38)",,340,0,
+Koffing,KOFFING,3,Act I,4,D,D,LC,SV,,,,wild,"Voltaic Sluiceworks (cave, 9%, Lv 34-38)",,340,0,
 Magnemite,MAGNEMITE,3,Act I,4,D,D,LC,SV,,,,wild,"The Arc-Lamp Mile (grass, 10%, Lv 35-38)",,325,0,
 Mantyke,MANTYKE,3,Act I,4,D,D,LC,SwSh,,,LC,wild,"Saltmere - Promenade & Market (Good Rod, 3%, Lv 21-24, after Badge 3)",,345,0,
 Mareanie,MAREANIE,3,Act I,4,D,D,ZU,SM,LC,SM,,wild,"The Grey Saltings (grass, 3%, Lv 25-28, after Badge 4)",,305,0,
-Mimikyu,MIMIKYU,3,Act I,4,B,C,UU,SM,DUU,SM,RU,wild,"The Rehearsal (grass, 2%, Lv 25-28, after Badge 4)",,476,8,5
-Orthworm,ORTHWORM,3,Act I,4,D,D,ZU,SV,(DUU),SV,RU,wild,"Sluiceworks Turbine Hall (cave, 10%, Lv 36-39)",,480,0,
-Qwilfish,QWILFISH,3,Act I,4,B,D,UU,DPP,(DUU),SV,RU,wild,"Gullcry Caves 1F (Good Rod, 15%, Lv 32-34)",,440,8,5
+Orthworm,ORTHWORM,3,Act I,4,D,D,ZU,SV,(DUU),SV,RU,wild,"Sluiceworks Turbine Hall (cave, 12%, Lv 36-39)",,480,0,
 Relicanth,RELICANTH,3,Act I,4,D,D,PU,XY,(DUU),SwSh,RU,wild,"Gullcry Caves 1F (cave, 2%, Lv 25-28, after Badge 4)",,485,0,
 Riolu,RIOLU,3,Act I,4,D,D,PUBL,BW,LC,BW,,wild,"Thistledown Lea (grass, 1%, Lv 25-28, after Badge 4)",,285,0,
-Rotom,ROTOM,3,Act I,4,B,D,UU,DPP,(DUU),SV,RU,static,Sluiceworks Turbine Hall (one-off wild battle),,440,8,5
 Shellder,SHELLDER,3,Act I,4,D,D,NFE,SV,,,,wild,"Lacecliff Walk (Good Rod, 15%, Lv 19)",,305,0,
-Skarmory,SKARMORY,3,Act I,4,A,B,OU,SM,(DUU),SV,UU,wild,"Lacecliff Walk (grass, 2%, Lv 25-28, after Badge 4)",,465,12,9
 Skrelp,SKRELP,3,Act I,4,D,D,LC,SV,,,,wild,"The Grey Saltings (Good Rod, 15%, Lv 29)",,320,0,
 Staryu,STARYU,3,Act I,4,D,D,LC,SwSh,,,LC,wild,"Ferrow's Landing (Good Rod, 5%, Lv 19)",,340,0,
 Stonjourner,STONJOURNER,3,Act I,4,D,D,ZU,SV,(DUU),SV,RU,wild,"Brinecut Mine 1F (cave, 2%, Lv 25-28, after Badge 4)",,470,0,
 Stufful,STUFFUL,3,Act I,4,D,D,LC,SwSh,,,LC,wild,"The Ferrymen's Mile (grass, 3%, Lv 25-28, after Badge 4)",,340,0,
 Stunfisk,STUNFISK,3,Act I,4,D,D,PU,XY,(DUU),SwSh,RU,wild,"The Reedholms (Good Rod, 5%, Lv 34-39)",,471,0,
-Tadbulb,TADBULB,3,Act I,4,D,D,LC,SV,,,,wild,"Voltaic Sluiceworks (cave, 11%, Lv 34-38)",,272,0,
-Togedemaru,TOGEDEMARU,3,Act I,4,B,D,NU,SM,DUU,SM,RU,wild,"Sluiceworks Turbine Hall (cave, 10%, Lv 36-39)",,435,8,5
+Tadbulb,TADBULB,3,Act I,4,D,D,LC,SV,,,,wild,"Voltaic Sluiceworks (cave, 12%, Lv 34-38)",,272,0,
 Togepi,TOGEPI,3,Act I,4,D,D,LC,SwSh,,,LC,wild,"The Ferrymen's Mile (grass, 2%, Lv 25-28, after Badge 4)",,245,0,
-Toxel,TOXEL,3,Act I,4,D,D,LC,SV,,,,wild,"Voltaic Sluiceworks (cave, 8%, Lv 34-38)",,242,0,
+Toxel,TOXEL,3,Act I,4,D,D,LC,SV,,,,wild,"Voltaic Sluiceworks (cave, 9%, Lv 34-38)",,242,0,
 Tropius (Velmoran),TROPIUS_1,3,Act I,4,V,,ZU,SV,(DUU),SV,RU,wild,"Marram Down (grass, 2%, Lv 25-28, after Badge 4)",,460,,
-Trubbish,TRUBBISH,3,Act I,4,D,D,ZUBL,BW,LC,BW,LC,wild,"Voltaic Sluiceworks (cave, 8%, Lv 34-38)",,329,0,
+Trubbish,TRUBBISH,3,Act I,4,D,D,ZUBL,BW,LC,BW,LC,wild,"Voltaic Sluiceworks (cave, 9%, Lv 34-38)",,329,0,
 Tynamo,TYNAMO,3,Act I,4,D,D,LC,SV,,,,wild,"Voltaic Sluiceworks (Old Rod, 30%, Lv 33-38)",,275,0,
 Veluza,VELUZA,3,Act I,4,D,D,ZU,SV,(DUU),SV,RU,wild,"Frostwick (Good Rod, 2%, Lv 25-28, after Badge 4)",,478,0,
 Voltorb,VOLTORB,3,Act I,4,D,D,LC,SV,,,,wild,"The Arc-Lamp Mile (grass (night), 20%, Lv 34-37)",,330,0,
 Yamper,YAMPER,3,Act I,4,D,D,LC,SwSh,,,LC,wild,"The Arc-Lamp Mile (grass, 20%, Lv 34-37)",,270,0,
-Aggron,AGGRON,3,Act I,4,B,D,UU,DPP,(DUU),SwSh,RU,evolution,from Lairon,,530,8,5
-Barraskewda,BARRASKEWDA,3,Act I,4,A,C,OU,SwSh,(DUU),SV,RU,evolution,from Arrokuda,,490,12,9
 Bellibolt,BELLIBOLT,3,Act I,4,D,D,NU,SV,(DUU),SV,RU,evolution,from Tadbulb,,495,0,
-Bewear,BEWEAR,3,Act I,4,C,C,RU,SM,(DUU),SwSh,RU,evolution,from Stufful,,500,4,1
 Boltund,BOLTUND,3,Act I,4,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Yamper,,490,0,
 Copperajah,COPPERAJAH,3,Act I,4,D,D,NU,SV,(DUU),SV,RU,evolution,from Cufant,,500,0,
 Cursola,CURSOLA,3,Act I,4,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Corsola (form 1),,510,0,
-Drednaw,DREDNAW,3,Act I,4,C,C,NUBL,SV,(DUU),SV,RU,evolution,from Chewtle,,485,4,1
 Drifblim (Velmoran),DRIFBLIM_1,3,Act I,4,V,,NU,BW,(DUU),SV,RU,evolution,from Drifloon (Velmoran),,498,,
 Eelektrik,EELEKTRIK,3,Act I,4,D,D,NFE,SV,,,,evolution,from Tynamo,,405,0,
-Eelektross,EELEKTROSS,3,Act I,4,C,D,RU,XY,(DUU),SV,RU,evolution,from Eelektrik,,515,4,1
 Electabuzz,ELECTABUZZ,3,Act I,4,D,D,NU,BW,NFE,BW,,evolution,from Elekid,,490,0,
 Electrode,ELECTRODE,3,Act I,4,D,D,NU,BW,(DUU),SV,RU,evolution,from Voltorb,,490,0,
-Ferrothorn,FERROTHORN,3,Act I,4,A,A,OU,SwSh,DOU,SM,OU,evolution,from Ferroseed,,489,12,9
 Garbodor,GARBODOR,3,Act I,4,D,D,NU,SM,(DUU),SwSh,RU,evolution,from Trubbish,,474,0,
 Glalie,GLALIE,3,Act I,4,D,D,PU,DPP,(DUU),SV,RU,evolution,from Snorunt,,480,0,
-Grimmsnarl,GRIMMSNARL,3,Act I,4,A,A,NU,SwSh,DOU,SV,RU,evolution,from Morgrem,,510,12,9
-Hatterene,HATTERENE,3,Act I,4,A,A,OU,SV,DOU,SV,OU,evolution,from Hattrem,,510,12,9
 Hattrem,HATTREM,3,Act I,4,D,D,NFE,SV,,,,evolution,from Hatenna,,370,0,
-Jellicent,JELLICENT,3,Act I,4,A,D,OU,BW,DOU,BW,RU,evolution,from Frillish,,480,12,9
-Jolteon,JOLTEON,3,Act I,4,A,D,(OU),BW,DOU,BW,RU,evolution,from Eevee,,525,12,9
 Klang,KLANG,3,Act I,4,D,D,PU,BW,,,NFE,evolution,from Klink,,440,0,
 Lampent,LAMPENT,3,Act I,4,D,D,NFE,SV,,,,evolution,from Litwick,,370,0,
-Lucario,LUCARIO,3,Act I,4,A,C,OU,BW,DOU,BW,RU,evolution,from Riolu,,525,12,9
-Magneton,MAGNETON,3,Act I,4,B,D,UU,SM,NFE,SV,NFE,evolution,from Magnemite,,465,8,5
-Magnezone,MAGNEZONE,3,Act I,4,A,C,OU,SwSh,(DUU),SV,RU,evolution,from Magneton,,535,12,9
-Mantine,MANTINE,3,Act I,4,C,D,RU,SM,(DUU),SwSh,RU,evolution,from Mantyke,,485,4,1
-Milotic,MILOTIC,3,Act I,4,A,D,UU,XY,DOU,SM,RU,evolution,from Feebas,,540,12,9
 Muk,MUK,3,Act I,4,D,D,PU,XY,(DUU),SV,RU,evolution,from Grimer,,500,0,
 Palossand,PALOSSAND,3,Act I,4,D,D,NU,SM,(DUU),SV,RU,evolution,from Sandygast,,480,0,
-Sharpedo,SHARPEDO,3,Act I,4,B,C,UU,BW,(DUU),SwSh,RU,evolution,from Carvanha,,460,8,5
-Togetic,TOGETIC,3,Act I,4,B,D,RU,XY,DUU,XY,NFE,evolution,from Togepi,,405,8,5
-Toxapex,TOXAPEX,3,Act I,4,A,B,OU,SwSh,(DUU),SV,OU,evolution,from Mareanie,,495,12,9
-Toxtricity,TOXTRICITY,3,Act I,4,C,C,RU,SV,(DUU),SV,RU,evolution,from Toxel,,502,4,1
 Walrein,WALREIN,3,Act I,4,D,D,ZUBL,DPP,(DUU),SwSh,RU,evolution,from Sealeo,,530,0,
-Weezing,WEEZING,3,Act I,4,B,D,UU,DPP,(DUU),SV,RU,evolution,from Koffing,,490,8,5
 Whiscash,WHISCASH,3,Act I,4,D,D,ZU,SV,(DUU),SV,RU,evolution,from Barboach,,468,0,
-Aerodactyl,AERODACTYL,4,Act II,5,A,D,OU,DPP,(DUU),SwSh,RU,fossil,"Dig Lab, Duneholt (Oldamber: item on Brinecut Mine B1F)",,515,12,8
 Baltoy (Velmoran),BALTOY_1,4,Act II,5,V,,LC,SwSh,,,LC,wild,"The Rib Road (grass, 10%, Lv 38-42)",,300,,
+Bouffalant,BOUFFALANT,4,Act II,5,C,D,RU,BW,(DUU),SwSh,RU,wild,"Thistledown Lea (grass, 3%, Lv 42-45, after Badge 5)",,490,4,
+Cryogonal,CRYOGONAL,4,Act II,5,C,D,RU,BW,(DUU),SV,RU,wild,"Cocoonfall Hollow (grass, 3%, Lv 42-45, after Badge 5)",,515,4,
 Electrike,ELECTRIKE,4,Act II,5,D,D,LC,SwSh,,,LC,wild,"The Brass Dunes (grass, 10%, Lv 36-40)",,295,0,
-Golett,GOLETT,4,Act II,5,D,D,LC,SV,,,,wild,"Static Tunnels (cave, 8%, Lv 37-41)",,303,0,
+Ferroseed,FERROSEED,4,Act II,5,C,D,RU,BW,NFE,SwSh,LC,wild,"Voltaic Sluiceworks (cave, 5%, Lv 42-45, after Badge 5)",,305,4,
+Golbat,GOLBAT,4,Act II,5,C,D,RU,XY,NFE,SM,NFE,wild,"Static Tunnels Depths (cave, 20%, Lv 39-42)",,455,4,
+Golett,GOLETT,4,Act II,5,D,D,LC,SV,,,,wild,"Static Tunnels (cave, 9%, Lv 37-41)",,303,0,
 Heatmor,HEATMOR,4,Act II,5,D,D,ZU,SwSh,(DUU),SwSh,RU,wild,"The Rib Road (grass, 4%, Lv 39-42)",,484,0,
 Hippopotas,HIPPOPOTAS,4,Act II,5,C,D,NUBL,DPP,,,,wild,"The Brass Dunes (grass, 8%, Lv 36-40)",,330,4,
 Phanpy,PHANPY,4,Act II,5,D,D,LC,SV,,,,wild,"The Brass Dunes (grass, 8%, Lv 36-40)",,330,0,
 Pichu,PICHU,4,Act II,5,D,D,LC,SV,,,,event,"Dex's shrine in the Shattered Lowlight (gift, Lv 25; quest ZE_LOWLIGHT_LAMPS)",,205,0,
-Pikachu,PIKACHU,4,Act II,5,D,D,ZU,SV,(DUU),SV,RU,wild,"The Lowlight (Shattered) (grass, 8%, Lv 39-43)",,320,0,
+Pikachu,PIKACHU,4,Act II,5,D,D,ZU,SV,(DUU),SV,RU,wild,"The Lowlight (Shattered) (grass, 9%, Lv 39-43)",,320,0,
 Rockruff,ROCKRUFF,4,Act II,5,D,D,LC,SV,,,,wild,"The Rib Road (grass, 6%, Lv 38-42)",,280,0,
 Rufflet,RUFFLET,4,Act II,5,D,D,NFE,SV,,,,wild,"The Brass Dunes (grass, 10%, Lv 36-40)",,350,0,
 Sandile,SANDILE,4,Act II,5,D,D,LC,SV,,,,wild,"The Rib Road (grass, 18%, Lv 38-42)",,292,0,
 Sandshrew,SANDSHREW,4,Act II,5,D,D,LC,SV,,,,wild,"The Brass Dunes (grass, 10%, Lv 36-40)",,300,0,
 Sigilyph,SIGILYPH,4,Act II,5,C,C,RU,XY,(DUU),SwSh,RU,wild,"The Rib Road (grass, 6%, Lv 39-42)",,490,4,
+Sneasel,SNEASEL,4,Act II,5,C,D,RU,XY,NFE,SV,NFE,wild,"Frostflat Causeway (grass, 3%, Lv 42-45, after Badge 5)",,430,4,
+Snover,SNOVER,4,Act II,5,C,D,NUBL,DPP,,,,wild,"The Rimewood (grass, 5%, Lv 42-45, after Badge 5)",,334,4,
 Trapinch (Velmoran),TRAPINCH_1,4,Act II,5,V,,NFE,SM,,,,wild,"The Brass Dunes (grass, 8%, Lv 36-40)",,290,,
 Vullaby,VULLABY,4,Act II,5,D,D,PU,XY,LC,XY,,wild,"The Brass Dunes (grass, 8%, Lv 36-40)",,370,0,
+Barbaracle,BARBARACLE,4,Act II,5,C,C,NUBL,SwSh,(DUU),SwSh,RU,evolution,from Binacle,,500,4,
 Bellossom,BELLOSSOM,4,Act II,5,D,D,PU,DPP,(DUU),SV,RU,evolution,from Gloom,,490,0,
+Bewear,BEWEAR,4,Act II,5,C,C,RU,SM,(DUU),SwSh,RU,evolution,from Stufful,,500,4,
+Cetitan,CETITAN,4,Act II,5,C,C,NUBL,SV,(DUU),SV,RU,evolution,from Cetoddle,,521,4,
+Clawitzer,CLAWITZER,4,Act II,5,C,D,RU,XY,(DUU),SV,RU,evolution,from Clauncher,,500,4,
 Claydol (Velmoran),CLAYDOL_1,4,Act II,5,V,,UU,BW,(DUU),SwSh,RU,evolution,from Baltoy (Velmoran),,500,,
-Cloyster,CLOYSTER,4,Act II,5,S,C,Uber,BW,DOU,BW,RU,evolution,from Shellder,,525,16,12
-Donphan,DONPHAN,4,Act II,5,A,B,(OU),BW,(DUU),SV,RU,evolution,from Phanpy,,500,12,8
-Dragalge,DRAGALGE,4,Act II,5,B,D,RUBL,XY,(DUU),SV,RU,evolution,from Skrelp,,494,8,4
+Crustle,CRUSTLE,4,Act II,5,C,D,RU,BW,(DUU),SwSh,RU,evolution,from Dwebble,,485,4,
+Drednaw,DREDNAW,4,Act II,5,C,C,NUBL,SV,(DUU),SV,RU,evolution,from Chewtle,,485,4,
+Eelektross,EELEKTROSS,4,Act II,5,C,D,RU,XY,(DUU),SV,RU,evolution,from Eelektrik,,515,4,
+Exploud,EXPLOUD,4,Act II,5,C,D,RU,XY,(DUU),SwSh,RU,evolution,from Loudred,,490,4,
+Fletchinder,FLETCHINDER,4,Act II,5,C,D,RU,XY,NFE,XY,,evolution,from Fletchling,,382,4,
 Flygon (Velmoran),FLYGON_1,4,Act II,5,V,,OU,DPP,(DUU),SV,RU,evolution,from Vibrava (Velmoran),,520,,
+Golisopod,GOLISOPOD,4,Act II,5,C,C,RU,SwSh,(DUU),SwSh,RU,evolution,from Wimpod,,530,4,
 Golurk,GOLURK,4,Act II,5,D,D,NU,SwSh,(DUU),SV,RU,evolution,from Golett,,483,0,
-Heliolisk,HELIOLISK,4,Act II,5,B,D,UU,XY,(DUU),SwSh,RU,evolution,from Helioptile,,481,8,4
-Hippowdon,HIPPOWDON,4,Act II,5,A,B,OU,XY,DUU,SV,UU,evolution,from Hippopotas,,525,12,8
+Granbull,GRANBULL,4,Act II,5,C,D,RU,XY,(DUU),SV,RU,evolution,from Snubbull,,450,4,
+Jynx,JYNX,4,Act II,5,C,D,NUBL,BW,(DUU),SwSh,RU,evolution,from Smoochum,,455,4,
 Krokorok,KROKOROK,4,Act II,5,D,D,PU,BW,,,,evolution,from Sandile,,351,0,
-Krookodile,KROOKODILE,4,Act II,5,B,C,UU,SwSh,DUU,SwSh,RU,evolution,from Krokorok,,519,8,4
 Lilligant,LILLIGANT,4,Act II,5,C,D,RU,BW,(DUU),SV,RU,evolution,from Petilil,,480,4,
-Ludicolo,LUDICOLO,4,Act II,5,A,D,UU,DPP,DOU,XY,RU,evolution,from Lombre,,480,12,8
 Lycanroc,LYCANROC,4,Act II,5,D,D,PU,SwSh,(DUU),SV,RU,evolution,from Rockruff,,487,0,
 Manectric,MANECTRIC,4,Act II,5,C,D,RU,BW,(DUU),SwSh,RU,evolution,from Electrike,,475,4,
-Noivern,NOIVERN,4,Act II,5,B,C,RUBL,XY,(DUU),SV,RU,evolution,from Noibat,,535,8,4
+Mantine,MANTINE,4,Act II,5,C,D,RU,SM,(DUU),SwSh,RU,evolution,from Mantyke,,485,4,
+Medicham,MEDICHAM,4,Act II,5,C,D,RU,XY,(DUU),SV,RU,evolution,from Meditite,,410,4,
 Poliwrath,POLIWRATH,4,Act II,5,C,D,RU,BW,(DUU),SV,RU,evolution,from Poliwhirl,,510,4,
-Raichu,RAICHU,4,Act II,5,A,D,PU,XY,DOU,XY,RU,evolution,from Pikachu,,485,12,8
+Ribombee,RIBOMBEE,4,Act II,5,C,D,RU,SM,(DUU),SV,RU,evolution,from Cutiefly,,464,4,
 Sandslash,SANDSLASH,4,Act II,5,C,D,RU,BW,(DUU),SV,RU,evolution,from Sandshrew,,450,4,
+Seismitoad,SEISMITOAD,4,Act II,5,C,C,RU,SwSh,(DUU),SwSh,RU,evolution,from Palpitoad,,509,4,
 Shiftry,SHIFTRY,4,Act II,5,D,D,NU,XY,(DUU),SV,RU,evolution,from Nuzleaf,,480,0,
-Starmie,STARMIE,4,Act II,5,A,D,OU,BW,DUU,SM,RU,evolution,from Staryu,,520,12,8
 Sunflora,SUNFLORA,4,Act II,5,D,D,ZU,SV,(DUU),SV,RU,evolution,from Sunkern,,425,0,
+Toxtricity,TOXTRICITY,4,Act II,5,C,C,RU,SV,(DUU),SV,RU,evolution,from Toxel,,502,4,
 Vanilluxe,VANILLUXE,4,Act II,5,C,D,NUBL,SM,(DUU),SwSh,RU,evolution,from Vanillish,,535,4,
-Vaporeon,VAPOREON,4,Act II,5,A,D,(OU),BW,DOU,BW,RU,evolution,from Eevee,,525,12,8
 Vibrava (Velmoran),VIBRAVA_1,4,Act II,5,V,,NFE,SV,,,,evolution,from Trapinch (Velmoran),,340,,
 Vileplume,VILEPLUME,4,Act II,5,C,D,NUBL,SM,(DUU),SV,RU,evolution,from Gloom,,490,4,
-Whimsicott,WHIMSICOTT,4,Act II,5,A,A,UU,XY,DOU,SV,RU,evolution,from Cottonee,,480,12,8
 Croagunk,CROAGUNK,5,Act II,6,D,D,LC,SV,,,,wild,"The Leach Canyons (grass, 8%, Lv 42-46)",,300,0,
 Cubone,CUBONE,5,Act II,6,D,D,LC,SwSh,,,LC,wild,"Ossuary of Dunes (cave, 10%, Lv 41-45)",,320,0,
-Diglett (form 1),DIGLETT_1,5,Act II,6,D,D,LC,SV,,,,wild,"Sinkfield (grass, 10%, Lv 43-47)",,265,0,
+Diglett (form 1),DIGLETT_1,5,Act II,6,D,D,LC,SV,,,,wild,"Sinkfield (grass, 12%, Lv 43-47)",,265,0,
 Ekans,EKANS,5,Act II,6,D,D,LC,SV,,,,wild,"The Leach Canyons (grass, 8%, Lv 42-46)",,288,0,
 Grimer (form 1),GRIMER_1,5,Act II,6,D,D,LC,SV,,,,event,"the Mirefen noodle cart (gift, Lv 30; quest NA_NOODLE_SCORE)",,325,0,
 Gulpin,GULPIN,5,Act II,6,D,D,LC,SV,,,,wild,"The Leach Canyons (grass, 8%, Lv 42-46)",,302,0,
@@ -639,50 +536,40 @@ Lunatone,LUNATONE,5,Act II,6,D,D,ZU,SwSh,(DUU),SwSh,RU,wild,"Ossuary of Dunes (c
 Makuhita,MAKUHITA,5,Act II,6,D,D,LC,SV,,,,wild,"The Leach Canyons (grass, 8%, Lv 42-46)",,237,0,
 Maschiff,MASCHIFF,5,Act II,6,D,D,LC,SV,,,,wild,"The Leach Canyons (grass, 8%, Lv 42-46)",,340,0,
 Mudbray,MUDBRAY,5,Act II,6,D,D,LC,SV,,,,wild,"The Marrow Road (grass, 10%, Lv 40-44)",,385,0,
-Mudsdale,MUDSDALE,5,Act II,6,D,D,NU,SwSh,(DUU),SV,RU,wild,"Sinkfield (grass, 5%, Lv 43-47)",,500,0,
+Mudsdale,MUDSDALE,5,Act II,6,D,D,NU,SwSh,(DUU),SV,RU,wild,"Sinkfield (grass, 7%, Lv 43-47)",,500,0,
 Shroodle,SHROODLE,5,Act II,6,D,D,LC,SV,,,,wild,"The Leach Canyons (grass, 8%, Lv 42-46)",,290,0,
 Solrock,SOLROCK,5,Act II,6,D,D,PU,DPP,(DUU),SwSh,RU,wild,"Ossuary of Dunes - Script Vault (cave, 6%, Lv 43-46)",,460,0,
-Spiritomb,SPIRITOMB,5,Act II,6,B,D,UU,DPP,(DUU),SV,RU,static,Ossuary of Dunes - Script Vault (one-off wild battle),,485,8,3
-Stunfisk (form 1),STUNFISK_1,5,Act II,6,D,D,ZU,SwSh,(DUU),SwSh,RU,wild,"Sinkfield (grass, 10%, Lv 43-47)",,471,0,
+Stunfisk (form 1),STUNFISK_1,5,Act II,6,D,D,ZU,SwSh,(DUU),SwSh,RU,wild,"Sinkfield (grass, 12%, Lv 43-47)",,471,0,
 Unown,UNOWN,5,Act II,6,D,D,ZU,SM,(DUU),SM,RU,wild,"Ossuary of Dunes (cave, 5%, Lv 41-45)",,336,0,
 Yamask,YAMASK,5,Act II,6,D,D,LC,SwSh,,,LC,wild,"Ossuary of Dunes (cave, 10%, Lv 41-45)",,303,0,
 Yamask (form 1),YAMASK_1,5,Act II,6,D,D,LC,SwSh,,,LC,event,"Duneholt Ruins (gift, Lv 44; quest None)",,303,0,
-Aegislash,AEGISLASH,5,Act II,6,S,A,Uber,SM,DOU,SM,UU,evolution,from Doublade,,500,16,11
 Arbok,ARBOK,5,Act II,6,D,D,PU,XY,(DUU),SV,RU,evolution,from Ekans,,448,0,
-Chandelure,CHANDELURE,5,Act II,6,A,D,UUBL,BW,DOU,BW,RU,evolution,from Lampent,,520,12,7
-Cofagrigus,COFAGRIGUS,5,Act II,6,B,D,UU,BW,DUU,SM,RU,evolution,from Yamask,,483,8,3
 Dugtrio (form 1),DUGTRIO_1,5,Act II,6,D,D,PU,SM,(DUU),SV,RU,evolution,from Diglett (form 1),,425,0,
 Grafaiai,GRAFAIAI,5,Act II,6,D,D,PU,SV,(DUU),SV,RU,evolution,from Shroodle,,485,0,
-Hariyama,HARIYAMA,5,Act II,6,B,D,UU,DPP,DUU,SM,RU,evolution,from Makuhita,,474,8,3
 Honchkrow (Velmoran),HONCHKROW_1,5,Act II,6,V,,UUBL,DPP,(DUU),SV,RU,evolution,from Murkrow (Velmoran),,505,,
 Klinklang,KLINKLANG,5,Act II,6,C,D,RU,BW,(DUU),SwSh,RU,evolution,from Klang,,520,4,
 Mabosstiff,MABOSSTIFF,5,Act II,6,D,D,ZU,SV,(DUU),SV,RU,evolution,from Maschiff,,505,0,
 Marowak,MAROWAK,5,Act II,6,D,D,PU,XY,(DUU),SwSh,RU,evolution,from Cubone,,425,0,
-Mismagius,MISMAGIUS,5,Act II,6,B,D,UU,BW,(DUU),SV,RU,evolution,from Misdreavus,,495,8,3
-Muk (form 1),MUK_1,5,Act II,6,B,C,UU,SM,DUU,SM,RU,evolution,from Grimer (form 1),,500,8,3
 Runerigus,RUNERIGUS,5,Act II,6,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Yamask (form 1),,483,0,
 Swalot,SWALOT,5,Act II,6,D,D,ZU,SV,(DUU),SV,RU,evolution,from Gulpin,,467,0,
-Toxicroak,TOXICROAK,5,Act II,6,A,D,(OU),BW,DOU,BW,RU,evolution,from Croagunk,,490,12,7
 Bellsprout,BELLSPROUT,6,Act II,7,D,D,LC,SV,,,,wild,"Leechman's Walk (grass, 8%, Lv 44-48)",,300,0,
 Buizel,BUIZEL,6,Act II,7,D,D,LC,SV,,,,wild,"Thistledown Lea (surfing, 25%, Lv 29)",,330,0,
 Capsakid,CAPSAKID,6,Act II,7,D,D,LC,SV,,,,wild,"Lake Sallow (grass, 8%, Lv 45-49)",,304,0,
 Carnivine,CARNIVINE,6,Act II,7,D,D,ZU,SM,(DUU),SM,RU,wild,"Leechman's Walk (grass, 5%, Lv 45-48)",,454,0,
-Comfey,COMFEY,6,Act II,7,B,B,RU,SV,DUU,SV,RU,wild,"Lantern Isle (grass, 8%, Lv 46-50)",,485,8,2
 Deino,DEINO,6,Act II,7,D,D,LC,SV,,,,event,"The Crucible, Cindervault (egg, Lv 1; quest None)",,300,0,
 Exeggutor (form 1),EXEGGUTOR_1,6,Act II,7,D,D,NU,SM,(DUU),SV,RU,wild,"Lantern Isle (grass, 5%, Lv 47-50)",,530,0,
 Floatzel,FLOATZEL,6,Act II,7,D,D,NU,BW,(DUU),SV,RU,wild,"Thistledown Lea (surfing, 10%, Lv 29)",,495,0,
 Golduck,GOLDUCK,6,Act II,7,D,D,PU,BW,(DUU),SV,RU,wild,"Thistledown Lea (surfing, 5%, Lv 29)",,500,0,
 Houndour,HOUNDOUR,6,Act II,7,D,D,LC,SV,,,,wild,"Lake Sallow (grass, 8%, Lv 45-49)",,330,0,
 Kabuto,KABUTO,6,Act II,7,D,D,LC,SwSh,,,LC,fossil,"Dig Lab, Duneholt (Domefossil: Bob's shack, Lantern Isle)",,355,0,
-Komala,KOMALA,6,Act II,7,D,D,ZU,SV,(DUU),SV,RU,wild,"Lantern Isle (grass, 5%, Lv 46-50)",,480,0,
+Komala,KOMALA,6,Act II,7,D,D,ZU,SV,(DUU),SV,RU,wild,"Lantern Isle (grass, 6%, Lv 46-50)",,480,0,
 Lapras,LAPRAS,6,Act II,7,D,D,NU,BW,(DUU),SV,RU,static,Lantern Isle (one-off wild battle),,535,0,
-Minior,MINIOR,6,Act II,7,D,D,NU,SM,(DUU),SV,RU,wild,"Lantern Isle (grass, 6%, Lv 46-50)",,440,0,
+Minior,MINIOR,6,Act II,7,D,D,NU,SM,(DUU),SV,RU,wild,"Lantern Isle (grass, 8%, Lv 46-50)",,440,0,
 Numel,NUMEL,6,Act II,7,D,D,LC,SV,,,,wild,"Lake Sallow (grass, 10%, Lv 45-49)",,305,0,
 Omanyte,OMANYTE,6,Act II,7,D,D,ZUBL,BW,LC,BW,LC,fossil,"Dig Lab, Duneholt (Helixfossil: Bob's shack, Lantern Isle)",,355,0,
-Oranguru,ORANGURU,6,Act II,7,B,D,ZU,SV,DUU,SM,RU,wild,"Lantern Isle (grass, 8%, Lv 46-50)",,490,8,2
 Pansear,PANSEAR,6,Act II,7,D,D,LC,SM,,,LC,wild,"Lake Sallow (grass, 8%, Lv 45-49)",,316,0,
-Passimian,PASSIMIAN,6,Act II,7,D,D,NU,SwSh,(DUU),SV,RU,wild,"Lantern Isle (grass, 8%, Lv 46-50)",,490,0,
-Psyduck,PSYDUCK,6,Act II,7,D,D,LC,SV,,,,wild,"The Dyers' Ford (surfing, 20%, Lv 29)",,320,0,
+Passimian,PASSIMIAN,6,Act II,7,D,D,NU,SwSh,(DUU),SV,RU,wild,"Lantern Isle (grass, 10%, Lv 46-50)",,490,0,
+Psyduck,PSYDUCK,6,Act II,7,D,D,LC,SV,,,,wild,"The Dyers' Ford (surfing, 22%, Lv 29)",,320,0,
 Salandit,SALANDIT,6,Act II,7,D,D,LC,SV,,,,wild,"Leechman's Walk (grass, 8%, Lv 44-48)",,320,0,
 Scraggy,SCRAGGY,6,Act II,7,D,D,PU,BW,,,,wild,"Lake Sallow (grass, 10%, Lv 45-49)",,348,0,
 Seviper,SEVIPER,6,Act II,7,D,D,ZU,SV,(DUU),SV,RU,wild,"Leechman's Walk (grass, 6%, Lv 44-48)",,458,0,
@@ -692,134 +579,234 @@ Zangoose,ZANGOOSE,6,Act II,7,D,D,NU,XY,(DUU),SV,RU,wild,"Leechman's Walk (grass,
 Braviary,BRAVIARY,6,Act II,7,C,D,RU,XY,(DUU),SV,RU,evolution,from Rufflet,,510,4,
 Camerupt,CAMERUPT,6,Act II,7,D,D,NU,BW,(DUU),SV,RU,evolution,from Numel,,460,0,
 Flareon,FLAREON,6,Act II,7,D,D,PU,XY,(DUU),SV,RU,evolution,from Eevee,,525,0,
-Houndoom,HOUNDOOM,6,Act II,7,B,D,UU,BW,(DUU),SV,RU,evolution,from Houndour,,500,8,2
-Kabutops,KABUTOPS,6,Act II,7,B,D,UU,DPP,(DUU),SwSh,RU,evolution,from Kabuto,,495,8,2
-Mandibuzz,MANDIBUZZ,6,Act II,7,B,B,UU,SV,(DUU),SV,RU,evolution,from Vullaby,,510,8,2
-Omastar,OMASTAR,6,Act II,7,B,D,UU,DPP,(DUU),SwSh,RU,evolution,from Omanyte,,495,8,2
 Salazzle,SALAZZLE,6,Act II,7,C,D,RU,SM,(DUU),SV,RU,evolution,from Salandit,,480,4,
 Scovillain,SCOVILLAIN,6,Act II,7,D,D,ZU,SV,(DUU),SV,RU,evolution,from Capsakid,,486,0,
-Scrafty,SCRAFTY,6,Act II,7,A,B,UU,BW,DOU,SM,RU,evolution,from Scraggy,,488,12,6
 Simisear,SIMISEAR,6,Act II,7,D,D,ZUBL,XY,(DUU),SM,RU,evolution,from Pansear,,498,0,
 Victreebel,VICTREEBEL,6,Act II,7,D,D,PUBL,XY,(DUU),SV,RU,evolution,from Weepinbell,,490,0,
 Weepinbell,WEEPINBELL,6,Act II,7,D,D,NFE,SV,,,,evolution,from Bellsprout,,390,0,
 Zweilous,ZWEILOUS,6,Act II,7,D,D,PU,BW,,,,evolution,from Deino,,420,0,
 Axew,AXEW,7,Act II,8,D,D,LC,SV,,,,event,"the far roost, the Cinderhorn (egg, Lv 1; quest AS_EGG_RUN)",,320,0,
-Cyclizar,CYCLIZAR,7,Act II,8,C,C,RU,SV,(DUU),SV,RU,wild,"The Ironway (grass, 6%, Lv 50-54)",,501,4,
-Darumaka (form 2),DARUMAKA_2,7,Act II,8,D,D,LC,SwSh,,,LC,wild,"Emberfall (grass, 8%, Lv 52-55)",,315,0,
+Cyclizar,CYCLIZAR,7,Act II,8,C,C,RU,SV,(DUU),SV,RU,wild,"The Ironway (grass, 7%, Lv 50-54)",,501,4,
+Darumaka (form 2),DARUMAKA_2,7,Act II,8,D,D,LC,SwSh,,,LC,wild,"Emberfall (grass, 11%, Lv 52-55)",,315,0,
 Druddigon,DRUDDIGON,7,Act II,8,C,D,RU,XY,(DUU),SwSh,RU,wild,"The Ironway (grass, 4%, Lv 51-54)",,485,4,
 Falinks,FALINKS,7,Act II,8,D,D,ZU,SV,(DUU),SV,RU,event,"the Iron Pit, Ironreach (boss, Lv 38; quest NA_PIT_RINGER)",,470,0,
 Gabite,GABITE,7,Act II,8,D,D,PU,XY,NFE,XY,,wild,"The Rib Road (grass, 2%, Lv 41-44, after Badge 8)",,410,0,
-Gligar,GLIGAR,7,Act II,8,B,D,UU,SM,NFE,SV,NFE,wild,"The Ironway (grass, 8%, Lv 50-54)",,430,8,1
-Growlithe,GROWLITHE,7,Act II,8,D,D,LC,SV,,,,wild,"The Ashmarch (grass, 8%, Lv 48-52)",,350,0,
+Growlithe,GROWLITHE,7,Act II,8,D,D,LC,SV,,,,wild,"The Ashmarch (grass, 10%, Lv 48-52)",,350,0,
 Magby,MAGBY,7,Act II,8,D,D,NFE,SV,,,,wild,"The Ashmarch (grass, 6%, Lv 48-52)",,365,0,
 Magcargo,MAGCARGO,7,Act II,8,D,D,ZU,SV,(DUU),SV,RU,wild,"The Cinderglass Barrens (grass, 6%, Lv 51-54)",,430,0,
-Magmar,MAGMAR,7,Act II,8,D,D,PU,DPP,,,,wild,"The Cinderhorn 2F (cave, 8%, Lv 51-54)",,495,0,
-Marowak (form 1),MAROWAK_1,7,Act II,8,B,C,RU,SwSh,DUU,SM,RU,wild,"Emberfall (grass, 10%, Lv 52-55)",,425,8,1
+Magmar,MAGMAR,7,Act II,8,D,D,PU,DPP,,,,wild,"The Cinderhorn 2F (cave, 9%, Lv 51-54)",,495,0,
 Metang,METANG,7,Act II,8,D,D,NU,BW,NFE,XY,,wild,"Static Tunnels Depths (cave, 1%, Lv 41-44, after Badge 8)",,420,0,
-Mienfoo,MIENFOO,7,Act II,8,D,D,LC,SV,,,,wild,"The Ironway (grass, 8%, Lv 50-54)",,350,0,
+Mienfoo,MIENFOO,7,Act II,8,D,D,LC,SV,,,,wild,"The Ironway (grass, 11%, Lv 50-54)",,350,0,
 Pupitar,PUPITAR,7,Act II,8,D,D,NFE,SV,,,,wild,"Static Tunnels Depths (cave, 2%, Lv 41-44, after Badge 8)",,410,0,
-Rhyhorn,RHYHORN,7,Act II,8,D,D,LC,SV,,,,wild,"The Petrified Ashwood (grass, 8%, Lv 50-54)",,345,0,
-Sawk,SAWK,7,Act II,8,C,D,RU,XY,(DUU),SwSh,RU,wild,"The Ironway (grass, 6%, Lv 50-54)",,465,4,
+Rhyhorn,RHYHORN,7,Act II,8,D,D,LC,SV,,,,wild,"The Petrified Ashwood (grass, 10%, Lv 50-54)",,345,0,
+Sawk,SAWK,7,Act II,8,C,D,RU,XY,(DUU),SwSh,RU,wild,"The Ironway (grass, 8%, Lv 50-54)",,465,4,
 Shelgon,SHELGON,7,Act II,8,D,D,ZU,DPP,,,,wild,"The Cinderhorn Caldera (grass, 1%, Lv 41-44, after Badge 8)",,420,0,
 Sliggoo,SLIGGOO,7,Act II,8,D,D,NFE,SV,,,,wild,"The Weeping Fen (grass, 3%, Lv 41-44, after Badge 8)",,452,0,
-Slugma,SLUGMA,7,Act II,8,D,D,LC,SV,,,,wild,"The Ashmarch (grass, 12%, Lv 48-52)",,250,0,
-Throh,THROH,7,Act II,8,D,D,PUBL,XY,(DUU),SwSh,RU,wild,"The Ironway (grass, 6%, Lv 50-54)",,465,0,
-Torkoal,TORKOAL,7,Act II,8,A,A,UU,SwSh,DOU,SV,RU,wild,"The Ashmarch (grass, 6%, Lv 48-52)",,470,12,5
-Vulpix (form 1),VULPIX_1,7,Act II,8,D,D,NFE,SV,,,,wild,"Emberfall (grass, 8%, Lv 52-55)",,299,0,
-Arcanine,ARCANINE,7,Act II,8,A,D,UU,XY,DOU,XY,RU,evolution,from Growlithe,,555,12,5
-Darmanitan (form 2),DARMANITAN_2,7,Act II,8,S,S,Uber,SwSh,(DUU),SwSh,Uber,evolution,from Darumaka (form 2),,480,16,9
+Slugma,SLUGMA,7,Act II,8,D,D,LC,SV,,,,wild,"The Ashmarch (grass, 14%, Lv 48-52)",,250,0,
+Throh,THROH,7,Act II,8,D,D,PUBL,XY,(DUU),SwSh,RU,wild,"The Ironway (grass, 8%, Lv 50-54)",,465,0,
+Vulpix (form 1),VULPIX_1,7,Act II,8,D,D,NFE,SV,,,,wild,"Emberfall (grass, 11%, Lv 52-55)",,299,0,
 Fraxure,FRAXURE,7,Act II,8,D,D,PU,BW,NFE,XY,,evolution,from Axew,,410,0,
-Garchomp,GARCHOMP,7,Act II,8,S,A,Uber,DPP,DOU,SM,OU,evolution,from Gabite,,600,16,9
-Goodra,GOODRA,7,Act II,8,B,D,UU,XY,DUU,XY,RU,evolution,from Sliggoo,,600,8,1
-Haxorus,HAXORUS,7,Act II,8,A,B,(OU),BW,(DUU),SV,RUBL,evolution,from Fraxure,,540,12,5
-Metagross,METAGROSS,7,Act II,8,A,B,OU,DPP,DOU,SwSh,RU,evolution,from Metang,,600,12,5
-Mienshao,MIENSHAO,7,Act II,8,A,B,UUBL,SwSh,DUU,SM,RUBL,evolution,from Mienfoo,,510,12,5
-Ninetales (form 1),NINETALES_1,7,Act II,8,A,A,OU,SwSh,DOU,SV,RU,evolution,from Vulpix (form 1),,505,12,5
 Rhydon,RHYDON,7,Act II,8,C,D,RU,BW,NFE,SV,NFE,evolution,from Rhyhorn,,485,4,
-Salamence,SALAMENCE,7,Act II,8,S,B,Uber,DPP,DOU,BW,RUBL,evolution,from Shelgon,,600,16,9
-Tyranitar,TYRANITAR,7,Act II,8,A,A,OU,SwSh,DOU,SV,UU,evolution,from Pupitar,,600,12,5
-Volcarona,VOLCARONA,7,Act II,8,S,S,Uber,SV,DOU,SM,OU,evolution,from Larvesta,,550,16,9
-Annihilape,ANNIHILAPE,8,Act III,8,S,S,Uber,SV,DUber,SV,Uber,wild,"Echo Coliseum (grass, 6%, Lv 56-59)",,535,16,8
-Chansey,CHANSEY,8,Act III,8,A,D,OU,SM,NFE,SV,NFE,wild,"The Royal Chase (grass, 3%, Lv 53-58)",,450,12,4
-Chimecho,CHIMECHO,8,Act III,8,D,D,ZU,SV,(DUU),SV,RU,wild,"Prism Falls (grass, 6%, Lv 54-58)",,455,0,
-Clefairy,CLEFAIRY,8,Act III,8,D,D,PU,SM,NFE,SwSh,,wild,"Prism Falls (grass, 8%, Lv 54-58)",,323,0,
-Exeggcute,EXEGGCUTE,8,Act III,8,D,D,LC,SV,,,,wild,"The Royal Chase (grass, 6%, Lv 53-58)",,325,0,
-Farfetch'd (form 1),FARFETCHD_1,8,Act III,8,D,D,LC,SwSh,,,LC,wild,"The Royal Chase (grass, 6%, Lv 53-58)",,377,0,
+Chimecho,CHIMECHO,8,Act III,8,D,D,ZU,SV,(DUU),SV,RU,wild,"Prism Falls (grass, 7%, Lv 54-58)",,455,0,
+Clefairy,CLEFAIRY,8,Act III,8,D,D,PU,SM,NFE,SwSh,,wild,"Prism Falls (grass, 10%, Lv 54-58)",,323,0,
+Comfey,COMFEY,8,Act III,8,B,B,RU,SV,DUU,SV,RU,event,"Hall of the Listening Root, Verdance (gift, Lv 35; quest None)",,485,8,
+Exeggcute,EXEGGCUTE,8,Act III,8,D,D,LC,SV,,,,wild,"The Royal Chase (grass, 7%, Lv 53-58)",,325,0,
+Farfetch'd (form 1),FARFETCHD_1,8,Act III,8,D,D,LC,SwSh,,,LC,wild,"The Royal Chase (grass, 10%, Lv 53-58)",,377,0,
 Floette (form 4),FLOETTE_4,8,Act III,8,D,D,NFE,SV,,,,event,"the Heartgarden, Verdance (gift, Lv 44; quest EL_EVER_BLOOM)",,371,0,
-Hitmonchan,HITMONCHAN,8,Act III,8,C,D,RU,BW,(DUU),SV,RU,wild,"Echo Coliseum (grass, 8%, Lv 56-59)",,455,4,
-Hitmonlee,HITMONLEE,8,Act III,8,B,D,UU,DPP,(DUU),SV,RU,wild,"Echo Coliseum (grass, 8%, Lv 56-59)",,455,8,
-Hitmontop,HITMONTOP,8,Act III,8,A,D,UU,BW,DOU,XY,RU,wild,"Echo Coliseum (grass, 8%, Lv 56-59)",,455,12,4
-Jigglypuff,JIGGLYPUFF,8,Act III,8,D,D,NFE,SV,,,,wild,"Prism Falls (grass, 8%, Lv 54-58)",,270,0,
-Klefki,KLEFKI,8,Act III,8,B,D,UU,SM,(DUU),SV,RU,wild,"Prism Falls (grass, 6%, Lv 54-58)",,470,8,
-Lickitung,LICKITUNG,8,Act III,8,D,D,LC,SwSh,,,LC,wild,"The Royal Chase (grass, 6%, Lv 53-58)",,385,0,
+Hitmonchan,HITMONCHAN,8,Act III,8,C,D,RU,BW,(DUU),SV,RU,wild,"Echo Coliseum (grass, 14%, Lv 56-59)",,455,4,
+Jigglypuff,JIGGLYPUFF,8,Act III,8,D,D,NFE,SV,,,,wild,"Prism Falls (grass, 10%, Lv 54-58)",,270,0,
+Lickitung,LICKITUNG,8,Act III,8,D,D,LC,SwSh,,,LC,wild,"The Royal Chase (grass, 9%, Lv 53-58)",,385,0,
 Pawniard,PAWNIARD,8,Act III,8,D,D,PU,XY,LC,SM,,wild,"Grudgestone Quarry (cave, 8%, Lv 53-57)",,340,0,
 Sirfetch'd,SIRFETCHD,8,Act III,8,C,C,NUBL,SwSh,(DUU),SwSh,RU,wild,"Echo Coliseum (grass, 4%, Lv 56-59)",,507,4,
-Swirlix,SWIRLIX,8,Act III,8,D,D,NFE,SwSh,,,NFE,wild,"Prism Falls (grass, 8%, Lv 54-58)",,341,0,
-Bisharp,BISHARP,8,Act III,8,A,C,OU,SwSh,DOU,XY,UU,evolution,from Pawniard,,490,12,4
-Blissey,BLISSEY,8,Act III,8,A,C,OU,SwSh,(DUU),SV,RU,evolution,from Chansey,,540,12,4
+Swirlix,SWIRLIX,8,Act III,8,D,D,NFE,SwSh,,,NFE,wild,"Prism Falls (grass, 10%, Lv 54-58)",,341,0,
 Cinccino,CINCCINO,8,Act III,8,C,D,RU,XY,(DUU),SV,RU,evolution,from Minccino,,470,4,
-Clefable,CLEFABLE,8,Act III,8,A,A,OU,SV,DUU,SM,UU,evolution,from Clefairy,,483,12,4
-Exeggutor,EXEGGUTOR,8,Act III,8,B,D,UU,DPP,(DUU),SV,RU,evolution,from Exeggcute,,530,8,
-Florges,FLORGES,8,Act III,8,B,D,UU,XY,(DUU),SV,RU,evolution,from Floette,,552,8,
-Florges (form 4),FLORGES_4,8,Act III,8,B,D,UU,XY,(DUU),SV,RU,evolution,from Floette (form 4),,552,8,
 Lickilicky,LICKILICKY,8,Act III,8,D,D,NU,BW,(DUU),SwSh,RU,evolution,from Lickitung,,515,0,
-Roserade,ROSERADE,8,Act III,8,A,C,OU,DPP,(DUU),SwSh,RU,evolution,from Roselia,,515,12,4
-Togekiss,TOGEKISS,8,Act III,8,A,B,UUBL,XY,DOU,XY,RU,evolution,from Togetic,,545,12,4
 Wigglytuff,WIGGLYTUFF,8,Act III,8,D,D,ZU,SV,(DUU),SV,RU,evolution,from Jigglypuff,,435,0,
+Absol,ABSOL,9,Act III,9,B,D,UU,DPP,(DUU),SwSh,RU,wild,"Frostflat Causeway (grass, 2%, Lv 58-61, after Badge 9)",,465,8,
+Altaria,ALTARIA,9,Act III,9,B,D,UU,DPP,(DUU),SV,RU,wild,"Prism Falls (grass, 5%, Lv 58-61, after Badge 9)",,490,8,
 Arctibax,ARCTIBAX,9,Act III,9,D,D,NFE,SV,,,,wild,"Frostfang Pass 2F (cave, 4%, Lv 60-63)",,423,0,
 Bagon,BAGON,9,Act III,9,D,D,LC,SV,,,,wild,"Frostfang Pass 2F (cave, 4%, Lv 60-63)",,300,0,
 Beldum,BELDUM,9,Act III,9,D,D,LC,SV,,,,wild,"Frostfang Pass (cave, 2%, Lv 58-62)",,300,0,
 Brambleghast,BRAMBLEGHAST,9,Act III,9,D,D,NU,SV,(DUU),SV,RU,wild,"The Bride Grove (grass, 4%, Lv 60-63)",,480,0,
+Bruxish,BRUXISH,9,Act III,9,B,D,NUBL,SM,DUU,SM,RU,wild,"Saltmere - Promenade & Market (Good Rod, 3%, Lv 58-61, after Badge 9)",,475,8,
+Drapion,DRAPION,9,Act III,9,B,D,UU,DPP,(DUU),SwSh,RU,wild,"The Rootdeep (cave, 4%, Lv 58-61, after Badge 9)",,500,8,
+Durant,DURANT,9,Act III,9,B,B,RUBL,SwSh,(DUU),SwSh,RU,wild,"Cocoonfall Hollow (grass, 5%, Lv 58-61, after Badge 9)",,484,8,
 Frigibax,FRIGIBAX,9,Act III,9,D,D,LC,SV,,,,wild,"Frostfang Pass (cave, 4%, Lv 58-62)",,320,0,
-Gourgeist,GOURGEIST,9,Act III,9,D,D,ZU,SwSh,(DUU),SwSh,RU,wild,"The Bride Grove (grass, 6%, Lv 60-63)",,494,0,
+Galvantula,GALVANTULA,9,Act III,9,B,D,UU,XY,(DUU),SV,RU,wild,"Gossamer Heartwood (grass, 6%, Lv 57-62)",,472,8,
+Gligar,GLIGAR,9,Act III,9,B,D,UU,SM,NFE,SV,NFE,wild,"The Ironway (grass, 5%, Lv 58-61, after Badge 9)",,430,8,
+Gourgeist,GOURGEIST,9,Act III,9,D,D,ZU,SwSh,(DUU),SwSh,RU,wild,"The Bride Grove (grass, 8%, Lv 60-63)",,494,0,
+Hariyama,HARIYAMA,9,Act III,9,B,D,UU,DPP,DUU,SM,RU,wild,"Grudgestone Quarry (cave, 5%, Lv 58-61, after Badge 9)",,474,8,
+Hitmonlee,HITMONLEE,9,Act III,9,B,D,UU,DPP,(DUU),SV,RU,wild,"Echo Coliseum (grass, 5%, Lv 58-61, after Badge 9)",,455,8,
+Houndoom,HOUNDOOM,9,Act III,9,B,D,UU,BW,(DUU),SV,RU,wild,"The Cinderhorn Caldera (grass, 5%, Lv 58-61, after Badge 9)",,500,8,
+Indeedee,INDEEDEE,9,Act III,9,B,B,NUBL,SwSh,DUU,SV,RU,wild,"The Rehearsal (grass, 4%, Lv 58-61, after Badge 9)",,475,8,
+Kangaskhan,KANGASKHAN,9,Act III,9,B,D,UU,DPP,(DUU),SwSh,RU,wild,"Frostflat Causeway (grass, 2%, Lv 58-61, after Badge 9)",,490,8,
+Kecleon,KECLEON,9,Act III,9,B,D,NU,XY,DUU,XY,RU,wild,"The Rehearsal (grass, 4%, Lv 58-61, after Badge 9)",,440,8,
+Klefki,KLEFKI,9,Act III,9,B,D,UU,SM,(DUU),SV,RU,wild,"Prism Falls (grass, 5%, Lv 58-61, after Badge 9)",,470,8,
+Lanturn,LANTURN,9,Act III,9,B,D,UU,DPP,DUU,XY,RU,wild,"Voltaic Sluiceworks (surfing, 5%, Lv 58-61, after Badge 9)",,460,8,
+Lokix,LOKIX,9,Act III,9,B,B,UU,SV,(DUU),SV,RU,wild,"The Hart's Run (grass, 6%, Lv 56-60)",,450,8,
+Magneton,MAGNETON,9,Act III,9,B,D,UU,SM,NFE,SV,NFE,wild,"Static Tunnels Depths (cave, 5%, Lv 58-61, after Badge 9)",,465,8,
+Marowak (form 1),MAROWAK_1,9,Act III,9,B,C,RU,SwSh,DUU,SM,RU,wild,"Emberfall (grass, 5%, Lv 58-61, after Badge 9)",,425,8,
+Miltank,MILTANK,9,Act III,9,B,D,UU,DPP,(DUU),SwSh,RU,wild,"Frostflat Causeway (grass, 5%, Lv 58-61, after Badge 9)",,490,8,
+Mimikyu,MIMIKYU,9,Act III,9,B,C,UU,SM,DUU,SM,RU,wild,"The Rehearsal (grass, 2%, Lv 58-61, after Badge 9)",,476,8,
 Mr. Mime (form 1),MRMIME_1,9,Act III,9,D,D,NFE,SwSh,,,NFE,wild,"Frostfang Pass 2F (cave, 4%, Lv 60-63)",,460,0,
-Pumpkaboo,PUMPKABOO,9,Act III,9,D,D,LC,SwSh,,,LC,wild,"The Hart's Run (grass, 8%, Lv 56-60)",,335,0,
+Oranguru,ORANGURU,9,Act III,9,B,D,ZU,SV,DUU,SM,RU,wild,"Lantern Isle (grass, 5%, Lv 58-61, after Badge 9)",,490,8,
+Pangoro,PANGORO,9,Act III,9,B,C,RUBL,XY,(DUU),SwSh,RU,wild,"Echo Coliseum (grass, 5%, Lv 58-61, after Badge 9)",,495,8,
+Primeape,PRIMEAPE,9,Act III,9,B,D,UU,DPP,(DUU),SM,NFE,wild,"The Ironway (grass, 5%, Lv 58-61, after Badge 9)",,455,8,
+Pumpkaboo,PUMPKABOO,9,Act III,9,D,D,LC,SwSh,,,LC,wild,"The Hart's Run (grass, 10%, Lv 56-60)",,335,0,
+Qwilfish,QWILFISH,9,Act III,9,B,D,UU,DPP,(DUU),SV,RU,wild,"Mirefen (Old Rod, 5%, Lv 58-61, after Badge 9)",,440,8,
+Rotom,ROTOM,9,Act III,9,B,D,UU,DPP,(DUU),SV,RU,static,Sluiceworks Turbine Hall (one-off wild battle),,440,8,
 Sandshrew (form 1),SANDSHREW_1,9,Act III,9,C,D,NUBL,SwSh,LC,SwSh,,wild,"The Hoarwood (grass, 8%, Lv 58-62)",,300,4,
 Sawsbuck (form 3),SAWSBUCK_3,9,Act III,9,D,D,NU,BW,(DUU),SV,RU,event,"the Northern Rimewood (battle, Lv 48; quest IS_WHITE_STAG)",,475,0,
+Scyther,SCYTHER,9,Act III,9,B,D,UU,DPP,NFE,SV,NFE,wild,"Windfall Row (grass, 2%, Lv 58-61, after Badge 9)",,500,8,
+Shuckle,SHUCKLE,9,Act III,9,B,D,RUBL,XY,(DUU),SwSh,RU,wild,"Windfall Row (Headbutt, 3%, Lv 58-61, after Badge 9)",,505,8,
+Spiritomb,SPIRITOMB,9,Act III,9,B,D,UU,DPP,(DUU),SV,RU,static,Ossuary of Dunes - Script Vault (one-off wild battle),,485,8,
 Tatsugiri (form 1),TATSUGIRI_1,9,Act III,9,D,D,PU,SV,(DUU),SV,RU,event,"the ice-fishing flats, Rimeholt (gift, Lv 48; quest IS_ELEVEN_YEARS)",,475,0,
-Trevenant,TREVENANT,9,Act III,9,D,D,PU,XY,(DUU),SV,RU,wild,"The Bride Grove (grass, 6%, Lv 60-63)",,474,0,
-Baxcalibur,BAXCALIBUR,9,Act III,9,S,S,Uber,SV,DUU,SV,Uber,evolution,from Arctibax,,600,16,7
-Froslass,FROSLASS,9,Act III,9,A,D,UUBL,BW,(DUU),SV,RU,evolution,from Snorunt,,480,12,3
-Gallade,GALLADE,9,Act III,9,A,C,UUBL,DPP,(DUU),SV,RU,evolution,from Kirlia,,518,12,3
-Hydreigon,HYDREIGON,9,Act III,9,A,B,(OU),BW,DOU,XY,UU,evolution,from Zweilous,,600,12,3
+Togedemaru,TOGEDEMARU,9,Act III,9,B,D,NU,SM,DUU,SM,RU,wild,"Sluiceworks Turbine Hall (cave, 5%, Lv 58-61, after Badge 9)",,435,8,
+Trevenant,TREVENANT,9,Act III,9,D,D,PU,XY,(DUU),SV,RU,wild,"The Bride Grove (grass, 9%, Lv 60-63)",,474,0,
+Ursaring,URSARING,9,Act III,9,B,D,UU,DPP,(DUU),SM,,wild,"The Hoarwood (grass, 6%, Lv 58-62)",,500,8,
+Weezing,WEEZING,9,Act III,9,B,D,UU,DPP,(DUU),SV,RU,wild,"Miasma Caverns B1F (cave, 5%, Lv 58-61, after Badge 9)",,490,8,
+Aggron,AGGRON,9,Act III,9,B,D,UU,DPP,(DUU),SwSh,RU,evolution,from Lairon,,530,8,
+Ambipom,AMBIPOM,9,Act III,9,B,D,UU,BW,DUU,XY,RU,evolution,from Aipom,,482,8,
+Araquanid,ARAQUANID,9,Act III,9,B,D,RU,SM,DUU,SM,RU,evolution,from Dewpider,,454,8,
+Cofagrigus,COFAGRIGUS,9,Act III,9,B,D,UU,BW,DUU,SM,RU,evolution,from Yamask,,483,8,
+Crawdaunt,CRAWDAUNT,9,Act III,9,B,C,UU,SwSh,DUU,SM,RU,evolution,from Corphish,,468,8,
+Doublade,DOUBLADE,9,Act III,9,B,D,UU,SM,NFE,SwSh,NFE,evolution,from Honedge,,448,8,
+Dragalge,DRAGALGE,9,Act III,9,B,D,RUBL,XY,(DUU),SV,RU,evolution,from Skrelp,,494,8,
+Dusclops,DUSCLOPS,9,Act III,9,B,D,UU,BW,NFE,SM,,evolution,from Duskull,,455,8,
+Exeggutor,EXEGGUTOR,9,Act III,9,B,D,UU,DPP,(DUU),SV,RU,evolution,from Exeggcute,,530,8,
+Florges,FLORGES,9,Act III,9,B,D,UU,XY,(DUU),SV,RU,evolution,from Floette,,552,8,
+Florges (form 4),FLORGES_4,9,Act III,9,B,D,UU,XY,(DUU),SV,RU,evolution,from Floette (form 4),,552,8,
+Gardevoir,GARDEVOIR,9,Act III,9,B,C,UU,XY,DUU,SM,RU,evolution,from Kirlia,,518,8,
+Goodra,GOODRA,9,Act III,9,B,D,UU,XY,DUU,XY,RU,evolution,from Sliggoo,,600,8,
+Heliolisk,HELIOLISK,9,Act III,9,B,D,UU,XY,(DUU),SwSh,RU,evolution,from Helioptile,,481,8,
+Houndstone,HOUNDSTONE,9,Act III,9,B,B,NU,SV,DUU,SV,RU,evolution,from Greavard,,488,8,
+Kabutops,KABUTOPS,9,Act III,9,B,D,UU,DPP,(DUU),SwSh,RU,evolution,from Kabuto,,495,8,
+Krookodile,KROOKODILE,9,Act III,9,B,C,UU,SwSh,DUU,SwSh,RU,evolution,from Krokorok,,519,8,
+Leafeon,LEAFEON,9,Act III,9,B,D,UU,DPP,(DUU),SV,RU,evolution,from Eevee,,525,8,
+Linoone,LINOONE,9,Act III,9,B,C,RUBL,SM,(DUU),SwSh,RU,evolution,from Zigzagoon,,420,8,
+Mandibuzz,MANDIBUZZ,9,Act III,9,B,B,UU,SV,(DUU),SV,RU,evolution,from Vullaby,,510,8,
+Maushold,MAUSHOLD,9,Act III,9,B,B,RU,SV,DUU,SV,RU,evolution,from Tandemaus,,470,8,
+Mismagius,MISMAGIUS,9,Act III,9,B,D,UU,BW,(DUU),SV,RU,evolution,from Misdreavus,,495,8,
 Mr. Rime,MRRIME,9,Act III,9,D,D,ZU,SwSh,(DUU),SwSh,RU,evolution,from Mr. Mime (form 1),,520,0,
+Muk (form 1),MUK_1,9,Act III,9,B,C,UU,SM,DUU,SM,RU,evolution,from Grimer (form 1),,500,8,
+Nidoking,NIDOKING,9,Act III,9,B,B,UU,SwSh,DUU,XY,RU,evolution,from Nidorino,,505,8,
+Nidoqueen,NIDOQUEEN,9,Act III,9,B,C,UU,XY,(DUU),SwSh,RU,evolution,from Nidorina,,505,8,
+Noivern,NOIVERN,9,Act III,9,B,C,RUBL,XY,(DUU),SV,RU,evolution,from Noibat,,535,8,
+Omastar,OMASTAR,9,Act III,9,B,D,UU,DPP,(DUU),SwSh,RU,evolution,from Omanyte,,495,8,
+Revavroom,REVAVROOM,9,Act III,9,B,B,UU,SV,(DUU),SV,RU,evolution,from Varoom,,500,8,
 Sandslash (form 1),SANDSLASH_1,9,Act III,9,C,D,NUBL,SwSh,(DUU),SV,RU,evolution,from Sandshrew (form 1),,450,4,
+Sharpedo,SHARPEDO,9,Act III,9,B,C,UU,BW,(DUU),SwSh,RU,evolution,from Carvanha,,460,8,
+Swellow,SWELLOW,9,Act III,9,B,C,UU,DPP,(DUU),SM,RU,evolution,from Taillow,,455,8,
+Tinkaton,TINKATON,9,Act III,9,B,B,UU,SV,(DUU),SV,RU,evolution,from Tinkatuff,,506,8,
+Togetic,TOGETIC,9,Act III,9,B,D,RU,XY,DUU,XY,NFE,evolution,from Togepi,,405,8,
+Venomoth,VENOMOTH,9,Act III,9,B,D,RUBL,SM,(DUU),SV,RU,evolution,from Venonat,,450,8,
+Vikavolt,VIKAVOLT,9,Act III,9,B,D,NU,SM,DUU,SM,RU,evolution,from Charjabug,,500,8,
+Zoroark,ZOROARK,9,Act III,9,B,D,UU,BW,(DUU),SV,RU,evolution,from Zorua,,510,8,
 Arctovish,ARCTOVISH,10,Act III,10,D,D,ZUBL,SwSh,(DUU),SwSh,RU,wild,"Stillwater (grass, 3%, Lv 64-67)",,505,0,
-Arctozolt,ARCTOZOLT,10,Act III,10,A,A,UUBL,SwSh,(DUU),SwSh,RU,wild,"Stillwater (grass, 3%, Lv 64-67)",,505,12,2
-Staraptor,STARAPTOR,10,Act III,10,A,D,UUBL,SM,DUU,XY,RU,wild,"Cloudstair - Summit (grass, 10%, Lv 65-67)",,485,12,2
 Staravia,STARAVIA,10,Act III,10,D,D,NFE,SV,,,,wild,"The Mast Glacier (grass, 6%, Lv 62-66)",,340,0,
-Xatu,XATU,10,Act III,10,B,D,UU,BW,(DUU),SwSh,RU,wild,"Cloudstair - Summit (grass, 8%, Lv 65-67)",,470,8,
+Xatu,XATU,10,Act III,10,B,D,UU,BW,(DUU),SwSh,RU,wild,"Cloudstair - Summit (grass, 9%, Lv 65-67)",,470,8,
 Archeops,ARCHEOPS,11,Act III,11,C,D,RU,BW,(DUU),SwSh,RU,wild,"The Shattered Sky (grass, 4%, Lv 68-71)",,567,4,
-Beheeyem,BEHEEYEM,11,Act III,11,D,D,PU,XY,(DUU),SwSh,RU,wild,"The Shattered Sky (grass, 8%, Lv 68-71)",,485,0,
+Beheeyem,BEHEEYEM,11,Act III,11,D,D,PU,XY,(DUU),SwSh,RU,wild,"The Shattered Sky (grass, 10%, Lv 68-71)",,485,0,
 Duosion,DUOSION,11,Act III,11,D,D,PU,BW,,,,wild,"Antumbra Threshold (grass, 8%, Lv 66-70)",,370,0,
-Espathra,ESPATHRA,11,Act III,11,S,S,Uber,SV,DUber,SV,Uber,wild,"Mirror Mere (grass, 4%, Lv 66-70)",,481,16,5
 Flittle,FLITTLE,11,Act III,11,D,D,NFE,SV,,,,wild,"Mirror Mere (grass, 6%, Lv 66-70)",,255,0,
 Gimmighoul,GIMMIGHOUL,11,Act III,11,D,D,LC,SV,,,,wild,"Antumbra Threshold (grass, 4%, Lv 66-70)",,300,0,
-Gothorita,GOTHORITA,11,Act III,11,D,D,PUBL,BW,NFE,BW,,wild,"Antumbra Threshold (grass, 8%, Lv 66-70)",,390,0,
-Indeedee (form 1),INDEEDEE_1,11,Act III,11,A,A,NUBL,SwSh,DOU,SV,RU,event,"Glassmere (gift, Lv 55; quest AN_OTHER_HALF)",,475,12,1
+Gothorita,GOTHORITA,11,Act III,11,D,D,PUBL,BW,NFE,BW,,wild,"Antumbra Threshold (grass, 10%, Lv 66-70)",,390,0,
 Inkay,INKAY,11,Act III,11,D,D,LC,SV,,,,wild,"Antumbra Threshold (grass, 8%, Lv 66-70)",,288,0,
 Meowstic,MEOWSTIC,11,Act III,11,D,D,ZU,SV,(DUU),SV,RU,wild,"Antumbra Threshold (grass, 6%, Lv 66-70)",,466,0,
 Oricorio (form 1),ORICORIO_1,11,Act III,11,B,B,RUBL,SV,(DUU),SV,RU,wild,"Conductors' Causeway (grass, 6%, Lv 64-68)",,476,8,
 Pawmot,PAWMOT,11,Act III,11,D,D,PU,SV,(DUU),SV,RU,wild,"Stormwatch Spire 2F (cave, 6%, Lv 67-70)",,490,0,
-Porygon2,PORYGON2,11,Act III,11,A,B,UU,XY,DOU,SwSh,NFE,wild,"Stormwatch Spire 1F (cave, 4%, Lv 65-69)",,515,12,1
 Rabsca,RABSCA,11,Act III,11,D,D,ZU,SV,(DUU),SV,RU,wild,"Mirror Mere (grass, 6%, Lv 66-70)",,470,0,
-Reuniclus,REUNICLUS,11,Act III,11,A,C,OU,BW,DOU,BW,RU,wild,"The Shattered Sky (grass, 4%, Lv 68-71)",,490,12,1
 Spoink,SPOINK,11,Act III,11,D,D,LC,SV,,,,wild,"Antumbra Threshold (grass, 4%, Lv 66-70)",,330,0,
-Wynaut,WYNAUT,11,Act III,11,S,D,Uber,DPP,,,LC,wild,"Antumbra Threshold (grass, 4%, Lv 66-70)",,260,16,5
-Gholdengo,GHOLDENGO,11,Act III,11,A,A,OU,SV,DOU,SV,OU,evolution,from Gimmighoul,,550,12,1
-Gothitelle,GOTHITELLE,11,Act III,11,A,D,UUBL,BW,DOU,SM,RU,evolution,from Gothorita,,490,12,1
 Grumpig,GRUMPIG,11,Act III,11,D,D,NU,DPP,(DUU),SV,RU,evolution,from Spoink,,470,0,
 Malamar,MALAMAR,11,Act III,11,D,D,NU,SM,(DUU),SV,RU,evolution,from Inkay,,482,0,
-Wobbuffet,WOBBUFFET,11,Act III,11,S,D,Uber,DPP,(DUU),SwSh,RU,evolution,from Wynaut,,405,16,5
+Abomasnow,ABOMASNOW,12,Act IV,12,A,B,UUBL,DPP,DOU,BW,RU,wild,"Frostfang Pass (cave, 5%, Lv 70-73, after Badge 12)",,494,12,
+Aerodactyl,AERODACTYL,12,Act IV,12,A,D,OU,DPP,(DUU),SwSh,RU,wild,"Cloudstair - Lower (grass, 3%, Lv 70-73, after Badge 12)",,515,12,
+Alomomola,ALOMOMOLA,12,Act IV,12,A,A,OU,SV,(DUU),SV,OU,wild,"Ebb Hollow (grass, 5%, Lv 70-73, after Badge 12)",,470,12,
+Amoonguss,AMOONGUSS,12,Act IV,12,A,A,OU,XY,DOU,SV,UU,wild,"The Rootdeep (cave, 4%, Lv 70-73, after Badge 12)",,464,12,
+Arctozolt,ARCTOZOLT,12,Act IV,12,A,A,UUBL,SwSh,(DUU),SwSh,RU,wild,"Stillwater (grass, 3%, Lv 70-73, after Badge 12)",,505,12,
+Azumarill,AZUMARILL,12,Act IV,12,A,B,OU,XY,DOU,XY,RUBL,wild,"Spinefall Gorge (surfing, 15%, Lv 68-74)",,420,12,
+Barraskewda,BARRASKEWDA,12,Act IV,12,A,C,OU,SwSh,(DUU),SV,RU,wild,"Ferrow's Landing (Super Rod, 5%, Lv 70-73, after Badge 12)",,490,12,
+Breloom,BRELOOM,12,Act IV,12,A,C,OU,BW,DOU,XY,RU,wild,"The Rootdeep (cave, 4%, Lv 70-73, after Badge 12)",,460,12,
+Chansey,CHANSEY,12,Act IV,12,A,D,OU,SM,NFE,SV,NFE,wild,"The Royal Chase (grass, 3%, Lv 70-73, after Badge 12)",,450,12,
+Donphan,DONPHAN,12,Act IV,12,A,B,(OU),BW,(DUU),SV,RU,wild,"Spinefall Gorge (grass, 10%, Lv 70-74)",,500,12,
 Dragonair,DRAGONAIR,12,Act IV,12,D,D,PU,DPP,NFE,BW,,wild,"Spinefall Gorge (Super Rod, 15%, Lv 68-74)",,420,0,
 Dratini,DRATINI,12,Act IV,12,D,D,LC,SV,,,,wild,"Spinefall Gorge (Good Rod, 10%, Lv 63-71)",,300,0,
 Duraludon,DURALUDON,12,Act IV,12,D,D,NU,SV,(DUU),SwSh,RU,wild,"Geode Hollow B1F (cave, 4%, Lv 71-74)",,535,0,
+Ferrothorn,FERROTHORN,12,Act IV,12,A,A,OU,SwSh,DOU,SM,OU,wild,"The Bride Grove (grass, 4%, Lv 70-73, after Badge 12)",,489,12,
+Forretress,FORRETRESS,12,Act IV,12,A,C,OU,BW,(DUU),SV,RU,wild,"Gossamer Heartwood (grass, 4%, Lv 70-73, after Badge 12)",,465,12,
+Froslass,FROSLASS,12,Act IV,12,A,D,UUBL,BW,(DUU),SV,RU,wild,"Stillwater (grass, 5%, Lv 70-73, after Badge 12)",,480,12,
+Garganacl,GARGANACL,12,Act IV,12,A,A,UUBL,SV,DUU,SV,RU,wild,"Spinefall Gorge (grass, 6%, Lv 70-74)",,500,12,
+Gastrodon,GASTRODON,12,Act IV,12,A,C,(OU),BW,DOU,SwSh,RU,wild,"The Grey Saltings (surfing, 5%, Lv 70-73, after Badge 12)",,475,12,
+Glimmora,GLIMMORA,12,Act IV,12,A,A,OU,SV,DOU,SV,UU,wild,"Geode Hollow (cave, 4%, Lv 69-74)",,525,12,
+Gothitelle,GOTHITELLE,12,Act IV,12,A,D,UUBL,BW,DOU,SM,RU,wild,"The Obsidian Barrows (grass, 6%, Lv 68-72)",,490,12,
+Grimmsnarl,GRIMMSNARL,12,Act IV,12,A,A,NU,SwSh,DOU,SV,RU,wild,"The Dreaming Quarter (grass, 4%, Lv 72-75)",,510,12,
+Gyarados,GYARADOS,12,Act IV,12,A,B,OU,BW,DOU,BW,UUBL,wild,"Spinefall Gorge (surfing, 10%, Lv 68-74)",,540,12,
+Hatterene,HATTERENE,12,Act IV,12,A,A,OU,SV,DOU,SV,OU,wild,"The Dreaming Quarter (grass, 4%, Lv 72-75)",,510,12,
+Hawlucha,HAWLUCHA,12,Act IV,12,A,B,OU,SM,(DUU),SV,UUBL,wild,"The Ferrymen's Mile (grass, 2%, Lv 70-73, after Badge 12)",,500,12,
+Heracross,HERACROSS,12,Act IV,12,A,D,UUBL,DPP,(DUU),SV,RU,wild,"Gossamer Wood (Headbutt, 3%, Lv 70-73, after Badge 12)",,500,12,
+Hippowdon,HIPPOWDON,12,Act IV,12,A,B,OU,XY,DUU,SV,UU,wild,"Spinefall Gorge (grass, 8%, Lv 70-74)",,525,12,
+Hitmontop,HITMONTOP,12,Act IV,12,A,D,UU,BW,DOU,XY,RU,wild,"Echo Coliseum (grass, 4%, Lv 70-73, after Badge 12)",,455,12,
 Hypno,HYPNO,12,Act IV,12,D,D,NU,DPP,(DUU),SV,RU,wild,"The Dreaming Quarter (grass, 8%, Lv 72-75)",,483,0,
+Indeedee (form 1),INDEEDEE_1,12,Act IV,12,A,A,NUBL,SwSh,DOU,SV,RU,event,"Glassmere (gift, Lv 70; quest AN_OTHER_HALF)",,475,12,
+Lucario,LUCARIO,12,Act IV,12,A,C,OU,BW,DOU,BW,RU,wild,"Echo Coliseum (grass, 4%, Lv 70-73, after Badge 12)",,525,12,
+Magnezone,MAGNEZONE,12,Act IV,12,A,C,OU,SwSh,(DUU),SV,RU,wild,"Stormwatch Spire 2F (cave, 2%, Lv 70-73, after Badge 12)",,535,12,
+Mienshao,MIENSHAO,12,Act IV,12,A,B,UUBL,SwSh,DUU,SM,RUBL,wild,"Echo Coliseum (grass, 4%, Lv 70-73, after Badge 12)",,510,12,
+Milotic,MILOTIC,12,Act IV,12,A,D,UU,XY,DOU,SM,RU,wild,"Spinefall Gorge (Super Rod, 5%, Lv 68-74)",,540,12,
 Musharna,MUSHARNA,12,Act IV,12,D,D,NU,BW,(DUU),SwSh,RU,wild,"The Obsidian Barrows (grass, 6%, Lv 68-72)",,487,0,
+Ninjask,NINJASK,12,Act IV,12,A,D,(OU),DPP,(DUU),SwSh,RU,wild,"Gossamer Heartwood (grass, 4%, Lv 70-73, after Badge 12)",,456,12,
+Pelipper,PELIPPER,12,Act IV,12,A,A,OU,SwSh,DOU,SwSh,RU,wild,"Ferrow's Landing (surfing, 5%, Lv 70-73, after Badge 12)",,440,12,
+Porygon2,PORYGON2,12,Act IV,12,A,B,UU,XY,DOU,SwSh,NFE,wild,"Stormwatch Spire 1F (cave, 4%, Lv 70-73, after Badge 12)",,515,12,
+Quagsire,QUAGSIRE,12,Act IV,12,A,C,UUBL,SM,(DUU),SV,RU,wild,"Duneholt - Terrace Bazaar (surfing, 5%, Lv 70-73, after Badge 12)",,430,12,
+Reuniclus,REUNICLUS,12,Act IV,12,A,C,OU,BW,DOU,BW,RU,wild,"The Dreaming Quarter (grass, 6%, Lv 72-75)",,490,12,
+Sableye,SABLEYE,12,Act IV,12,A,D,UU,BW,DOU,BW,RU,wild,"Geode Hollow (cave, 8%, Lv 69-74)",,380,12,
+Scolipede,SCOLIPEDE,12,Act IV,12,A,B,UUBL,SM,(DUU),SwSh,RUBL,wild,"Miasma Caverns B1F (cave, 5%, Lv 70-73, after Badge 12)",,485,12,
+Scrafty,SCRAFTY,12,Act IV,12,A,B,UU,BW,DOU,SM,RU,wild,"Grudgestone Quarry B1F (cave, 4%, Lv 70-73, after Badge 12)",,488,12,
+Skarmory,SKARMORY,12,Act IV,12,A,B,OU,SM,(DUU),SV,UU,wild,"Lacecliff Walk (grass, 2%, Lv 70-73, after Badge 12)",,465,12,
 Slowking,SLOWKING,12,Act IV,12,B,B,UU,SV,DUU,XY,RU,wild,"The Dreaming Quarter (grass, 6%, Lv 72-75)",,490,8,
 Slowpoke (form 1),SLOWPOKE_1,12,Act IV,12,D,D,LC,SV,,,,wild,"The Dreaming Quarter (grass, 6%, Lv 72-75)",,315,0,
+Smeargle,SMEARGLE,12,Act IV,12,A,D,(OU),DPP,(DUU),SV,RU,wild,"The Dyers' Ford (grass, 3%, Lv 70-73, after Badge 12)",,250,12,
+Staraptor,STARAPTOR,12,Act IV,12,A,D,UUBL,SM,DUU,XY,RU,wild,"Cloudstair - Summit (grass, 4%, Lv 70-73, after Badge 12)",,485,12,
 Steelix,STEELIX,12,Act IV,12,B,C,UU,DPP,(DUU),SwSh,RU,wild,"Geode Hollow (cave, 4%, Lv 69-74)",,510,8,
+Talonflame,TALONFLAME,12,Act IV,12,A,B,OU,XY,DOU,XY,RU,wild,"Cloudstair - Summit (grass, 4%, Lv 70-73, after Badge 12)",,499,12,
+Tentacruel,TENTACRUEL,12,Act IV,12,A,D,OU,BW,(DUU),SV,RU,wild,"Ferrow's Landing (surfing, 5%, Lv 70-73, after Badge 12)",,515,12,
+Torkoal,TORKOAL,12,Act IV,12,A,A,UU,SwSh,DOU,SV,RU,wild,"The Ashmarch (grass, 5%, Lv 70-73, after Badge 12)",,470,12,
+Toxapex,TOXAPEX,12,Act IV,12,A,B,OU,SwSh,(DUU),SV,OU,wild,"Mirefen (Super Rod, 5%, Lv 70-73, after Badge 12)",,495,12,
+Toxicroak,TOXICROAK,12,Act IV,12,A,D,(OU),BW,DOU,BW,RU,wild,"The Rootdeep (cave, 4%, Lv 70-73, after Badge 12)",,490,12,
+Tsareena,TSAREENA,12,Act IV,12,A,D,RU,SM,DOU,SwSh,RU,wild,"The Hart's Run (grass, 4%, Lv 70-73, after Badge 12)",,510,12,
+Arcanine,ARCANINE,12,Act IV,12,A,D,UU,XY,DOU,XY,RU,evolution,from Growlithe,,555,12,
+Bisharp,BISHARP,12,Act IV,12,A,C,OU,SwSh,DOU,XY,UU,evolution,from Pawniard,,490,12,
+Blissey,BLISSEY,12,Act IV,12,A,C,OU,SwSh,(DUU),SV,RU,evolution,from Chansey,,540,12,
+Chandelure,CHANDELURE,12,Act IV,12,A,D,UUBL,BW,DOU,BW,RU,evolution,from Lampent,,520,12,
+Clefable,CLEFABLE,12,Act IV,12,A,A,OU,SV,DUU,SM,UU,evolution,from Clefairy,,483,12,
+Corviknight,CORVIKNIGHT,12,Act IV,12,A,A,OU,SV,(DUU),SV,OU,evolution,from Corvisquire,,495,12,
+Crobat,CROBAT,12,Act IV,12,A,C,UUBL,DPP,DUU,XY,RU,evolution,from Golbat,,535,12,
+Diggersby,DIGGERSBY,12,Act IV,12,A,B,UUBL,SM,(DUU),SwSh,RU,evolution,from Bunnelby,,423,12,
 Dragonite,DRAGONITE,12,Act IV,12,A,A,OU,SV,DOU,SV,OU,evolution,from Dragonair,,600,12,
+Dugtrio,DUGTRIO,12,Act IV,12,A,D,(OU),XY,(DUU),SV,RU,evolution,from Diglett,,425,12,
+Espeon,ESPEON,12,Act IV,12,A,D,(OU),BW,DOU,BW,RU,evolution,from Eevee,,525,12,
+Excadrill,EXCADRILL,12,Act IV,12,A,B,OU,SM,DOU,SM,UU,evolution,from Drilbur,,508,12,
+Gallade,GALLADE,12,Act IV,12,A,C,UUBL,DPP,(DUU),SV,RU,evolution,from Kirlia,,518,12,
+Gholdengo,GHOLDENGO,12,Act IV,12,A,A,OU,SV,DOU,SV,OU,evolution,from Gimmighoul,,550,12,
+Haxorus,HAXORUS,12,Act IV,12,A,B,(OU),BW,(DUU),SV,RUBL,evolution,from Fraxure,,540,12,
+Hydreigon,HYDREIGON,12,Act IV,12,A,B,(OU),BW,DOU,XY,UU,evolution,from Zweilous,,600,12,
+Jellicent,JELLICENT,12,Act IV,12,A,D,OU,BW,DOU,BW,RU,evolution,from Frillish,,480,12,
+Jolteon,JOLTEON,12,Act IV,12,A,D,(OU),BW,DOU,BW,RU,evolution,from Eevee,,525,12,
+Ludicolo,LUDICOLO,12,Act IV,12,A,D,UU,DPP,DOU,XY,RU,evolution,from Lombre,,480,12,
+Mamoswine,MAMOSWINE,12,Act IV,12,A,B,OU,BW,DOU,BW,RUBL,evolution,from Piloswine,,530,12,
+Metagross,METAGROSS,12,Act IV,12,A,B,OU,DPP,DOU,SwSh,RU,evolution,from Metang,,600,12,
+Ninetales (form 1),NINETALES_1,12,Act IV,12,A,A,OU,SwSh,DOU,SV,RU,evolution,from Vulpix (form 1),,505,12,
+Raichu,RAICHU,12,Act IV,12,A,D,PU,XY,DOU,XY,RU,evolution,from Pikachu,,485,12,
+Roserade,ROSERADE,12,Act IV,12,A,C,OU,DPP,(DUU),SwSh,RU,evolution,from Roselia,,515,12,
+Slowbro,SLOWBRO,12,Act IV,12,A,C,OU,SwSh,(DUU),SV,UU,evolution,from Slowpoke,,490,12,
+Starmie,STARMIE,12,Act IV,12,A,D,OU,BW,DUU,SM,RU,evolution,from Staryu,,520,12,
+Sylveon,SYLVEON,12,Act IV,12,A,D,UU,SM,DOU,XY,RU,evolution,from Eevee,,525,12,
+Tangrowth,TANGROWTH,12,Act IV,12,A,B,OU,XY,(DUU),SwSh,RU,evolution,from Tangela,,535,12,
+Togekiss,TOGEKISS,12,Act IV,12,A,B,UUBL,XY,DOU,XY,RU,evolution,from Togetic,,545,12,
+Tyranitar,TYRANITAR,12,Act IV,12,A,A,OU,SwSh,DOU,SV,UU,evolution,from Pupitar,,600,12,
+Umbreon,UMBREON,12,Act IV,12,A,C,(OU),DPP,(DUU),SV,RU,evolution,from Eevee,,525,12,
+Vaporeon,VAPOREON,12,Act IV,12,A,D,(OU),BW,DOU,BW,RU,evolution,from Eevee,,525,12,
+Whimsicott,WHIMSICOTT,12,Act IV,12,A,A,UU,XY,DOU,SV,RU,evolution,from Cottonee,,480,12,
+Yanmega,YANMEGA,12,Act IV,12,A,C,UUBL,DPP,(DUU),SV,RU,evolution,from Yanma,,515,12,
 Armaldo,ARMALDO,13,Act IV,13,D,D,NU,BW,(DUU),SwSh,RU,wild,"Stonesleep (grass, 4%, Lv 76-79)",,495,0,
 Aurorus,AURORUS,13,Act IV,13,D,D,NU,XY,(DUU),SwSh,RU,wild,"Stonesleep (grass, 4%, Lv 76-79)",,521,0,
 Bastiodon,BASTIODON,13,Act IV,13,D,D,NU,BW,(DUU),SV,RU,wild,"Stonesleep (grass, 4%, Lv 76-79)",,495,0,
@@ -834,7 +821,6 @@ Tyrantrum,TYRANTRUM,13,Act IV,13,B,D,RUBL,XY,(DUU),SwSh,RU,wild,"Stonesleep (gra
 Hakamo-o,HAKAMOO,13,Act IV,13,D,D,NFE,SV,,,,evolution,from Jangmo-o,,420,0,
 Kommo-o,KOMMOO,13,Act IV,13,A,A,OU,SM,DOU,SM,UUBL,evolution,from Hakamo-o,,600,12,
 Obstagoon,OBSTAGOON,13,Act IV,13,B,B,RUBL,SwSh,(DUU),SwSh,RU,evolution,from Linoone (form 1),,520,8,
-Dragapult,DRAGAPULT,14,Act IV,14,S,A,OU,SV,DOU,SwSh,Uber,wild,"The Hush (grass, 2%, Lv 79-82)",,600,16,2
 Drakloak,DRAKLOAK,14,Act IV,14,D,D,NFE,SV,,,,wild,"The Noonless Road (grass, 4%, Lv 75-79)",,410,0,
 Dusknoir,DUSKNOIR,14,Act IV,14,A,D,(OU),DPP,(DUU),SV,RU,wild,"Giratina's Reverse Depths (grass, 6%, Lv 78-82)",,525,12,
 Gengar,GENGAR,14,Act IV,14,A,C,OU,BW,DOU,XY,RUBL,wild,"Giratina's Reverse Depths (grass, 6%, Lv 78-82)",,500,12,
@@ -842,7 +828,6 @@ Meowth (form 2),MEOWTH_2,14,Act IV,14,D,D,LC,SV,,,,wild,"The Slag Mesa (grass, 6
 Poltchageist,POLTCHAGEIST,14,Act IV,14,D,D,LC,SV,,,,wild,"The Noonless Road (grass, 6%, Lv 75-79)",,308,0,
 Polteageist,POLTEAGEIST,14,Act IV,14,A,A,UUBL,SV,(DUU),SV,RUBL,wild,"The Hush (grass, 6%, Lv 79-82)",,508,12,
 Perrserker,PERRSERKER,14,Act IV,14,D,D,ZUBL,SwSh,(DUU),SV,RU,evolution,from Meowth (form 2),,440,0,
-Dracovish,DRACOVISH,15,Act IV,15,S,S,Uber,SwSh,DOU,SwSh,Uber,wild,"Aurelia - Drowned Spires (grass, 3%, Lv 80-84)",,505,16,1
 Gorebyss,GOREBYSS,15,Act IV,15,D,D,NU,BW,(DUU),SM,RU,wild,"Under the Drownings (grass, 6%, Lv 79-84)",,485,0,
 Huntail,HUNTAIL,15,Act IV,15,D,D,PU,BW,(DUU),SM,RU,wild,"Under the Drownings (grass, 6%, Lv 79-84)",,485,0,
 Kingdra,KINGDRA,15,Act IV,15,A,D,OU,DPP,DOU,SM,RU,wild,"The Drownings (Super Rod, 5%, Lv 79-85)",,540,12,
@@ -850,11 +835,26 @@ Morpeko,MORPEKO,15,Act IV,15,D,D,ZU,SV,(DUU),SV,RU,gift,Underveil - Moon Market 
 Pincurchin,PINCURCHIN,15,Act IV,15,D,D,ZU,SV,(DUU),SV,RU,wild,"The Drownings (grass, 10%, Lv 79-83)",,435,0,
 Scizor,SCIZOR,15,Act IV,15,A,B,OU,XY,DOU,XY,UU,wild,"The Hanging Stair (grass, 4%, Lv 78-82)",,500,12,
 Weavile,WEAVILE,15,Act IV,15,A,B,OU,SwSh,DOU,XY,UUBL,evolution,from Sneasel,,510,12,
+Aegislash,AEGISLASH,16,Act V,16,S,A,Uber,SM,DOU,SM,UU,wild,"The Hush (grass, 4%, Lv 82-85, after Badge 16)",,500,16,
 Alcremie,ALCREMIE,16,Act V,16,D,D,ZUBL,SV,(DUU),SV,RU,wild,"The Gloamwood Verge (grass, 4%, Lv 81-86)",,495,0,
+Annihilape,ANNIHILAPE,16,Act V,16,S,S,Uber,SV,DUber,SV,Uber,wild,"Echo Coliseum (grass, 5%, Lv 82-85, after Badge 16)",,535,16,
 Aromatisse,AROMATISSE,16,Act V,16,B,D,RU,XY,DUU,XY,RU,wild,"The Gloamwood Verge (grass, 6%, Lv 81-86)",,462,8,
 Dedenne,DEDENNE,16,Act V,16,D,D,ZU,SV,(DUU),SV,RU,wild,"The Gloamwood Verge (grass, 4%, Lv 81-86)",,431,0,
+Dracovish,DRACOVISH,16,Act V,16,S,S,Uber,SwSh,DOU,SwSh,Uber,wild,"Aurelia - Drowned Spires (grass, 3%, Lv 82-85, after Badge 16)",,505,16,
+Dragapult,DRAGAPULT,16,Act V,16,S,A,OU,SV,DOU,SwSh,Uber,wild,"The Hush (grass, 2%, Lv 82-85, after Badge 16)",,600,16,
+Espathra,ESPATHRA,16,Act V,16,S,S,Uber,SV,DUber,SV,Uber,wild,"Mirror Mere (grass, 4%, Lv 82-85, after Badge 16)",,481,16,
 Slaking,SLAKING,16,Act V,16,D,D,ZU,SV,(DUU),SV,RU,wild,"The Inverted Ward (grass, 4%, Lv 83-87)",,670,0,
 Slurpuff,SLURPUFF,16,Act V,16,A,C,UUBL,XY,(DUU),SwSh,RU,wild,"The Gloamwood Verge (grass, 6%, Lv 81-86)",,480,12,
+Snorlax,SNORLAX,16,Act V,16,S,D,(OU),DPP,DUber,SM,RU,wild,"The Inverted Ward (grass, 4%, Lv 83-87)",,540,16,
+Wynaut,WYNAUT,16,Act V,16,S,D,Uber,DPP,,,LC,wild,"Antumbra Threshold (grass, 4%, Lv 82-85, after Badge 16)",,260,16,
+Baxcalibur,BAXCALIBUR,16,Act V,16,S,S,Uber,SV,DUU,SV,Uber,evolution,from Arctibax,,600,16,
+Cloyster,CLOYSTER,16,Act V,16,S,C,Uber,BW,DOU,BW,RU,evolution,from Shellder,,525,16,
+Darmanitan (form 2),DARMANITAN_2,16,Act V,16,S,S,Uber,SwSh,(DUU),SwSh,Uber,evolution,from Darumaka (form 2),,480,16,
+Garchomp,GARCHOMP,16,Act V,16,S,A,Uber,DPP,DOU,SM,OU,evolution,from Gabite,,600,16,
+Palafin,PALAFIN,16,Act V,16,S,S,Uber,SV,(DUU),SV,Uber,evolution,from Finizen,,457,16,
+Salamence,SALAMENCE,16,Act V,16,S,B,Uber,DPP,DOU,BW,RUBL,evolution,from Shelgon,,600,16,
+Volcarona,VOLCARONA,16,Act V,16,S,S,Uber,SV,DOU,SM,OU,evolution,from Larvesta,,550,16,
+Wobbuffet,WOBBUFFET,16,Act V,16,S,D,Uber,DPP,(DUU),SwSh,RU,evolution,from Wynaut,,405,16,
 Dracozolt,DRACOZOLT,17,Act V,17,A,A,UUBL,SwSh,DUU,SwSh,RU,wild,"Wyrmscar Rift (cave, 4%, Lv 85-88)",,505,12,
 Goomy,GOOMY,17,Act V,17,D,D,LC,SV,,,,gift,The Thornwar Marches (story gift),,300,0,
 Conkeldurr,CONKELDURR,18,Act V,18,A,B,OU,BW,DOU,XY,RUBL,wild,"Sovereign's Ascent 1F (cave, 4%, Lv 86-91)",,505,12,

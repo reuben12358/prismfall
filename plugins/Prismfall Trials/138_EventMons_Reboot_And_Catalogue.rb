@@ -24,7 +24,7 @@ end
 em.register(:NA_SUMP_SABLEYE, {
   :species => :SABLEYE, :level => 40, :ability => :PRANKSTER, :kind => :battle, :chapter => 9,
   :moves => [:SHADOWCLAW, :KNOCKOFF, :POWERGEM, :CONFUSERAY], :field => :DARK_CRYSTAL,
-  :can_run => true, :catchable => true,
+  :can_run => true, :catchable => false,   # A-band: Act IV (12 seals) has it wild in the Brinecut Mine
   :map => 260, :where => "Ironreach Flooded Sumps", :quest => :NA_LAMPLIGHTER_KIDS,
   :intro => "Two jewel-bright eyes blink from atop the glitter pile — a territorial Sableye lunges!",
   :why => "Guards its gem hoard in the flooded shafts"

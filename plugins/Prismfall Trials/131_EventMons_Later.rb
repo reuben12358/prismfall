@@ -81,9 +81,9 @@ later.call(:IS_TATSUGIRI, { :species => :TATSUGIRI, :form => 1, :level => 48, :a
   :why => "Dragon/Water with Commander for doubles" })
 
 #--- Antumbra --------------------------------------------------------------------------
-later.call(:AN_INDEEDEE, { :species => :INDEEDEE, :form => 1, :level => 55, :ability => :PSYCHICSURGE, :kind => :gift, :chapter => 13,
+later.call(:AN_INDEEDEE, { :species => :INDEEDEE, :form => 1, :level => 70, :ability => :PSYCHICSURGE, :kind => :gift, :chapter => 14, :badges => 12,
   :map => 753, :where => "Glassmere", :quest => :AN_OTHER_HALF, :trigger => "Choose between two husbands",
-  :why => "Psychic Surge setter that came back 'reversed' (the female form, male household)" })
+  :why => "Psychic Surge setter that came back 'reversed' (the female form, male household); A-band in doubles, so Act IV (12 seals)" })
 later.call(:AN_HATENNA, { :species => :HATENNA, :level => 54, :ability => :MAGICBOUNCE, :kind => :gift, :chapter => 13,
   :map => 743, :where => "the Antumbra Threshold", :quest => :AN_UMBRELLA, :trigger => "Open the umbrella indoors (which is outdoors)",
   :why => "Magic Bounce Hatterene line" })
