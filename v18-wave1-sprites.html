@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pokémon Prismfall — v18 Wave 1 Juno-Standard OWs &amp; Swamp Field</title>
+<style>
+  :root { --bg:#0b0f19; --card:#131a2a; --border:#263352; --text:#e6edf7; --muted:#94a3b8; --gold:#f5c451; --cyan:#38bdf8; --green:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:1180px; margin:0 auto; padding:24px 20px 60px; }
+  .top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+  h1 { margin:0; font-size:24px; }
+  .btn { display:inline-block; text-decoration:none; padding:8px 14px; border-radius:9px; font-weight:700; font-size:13px; background:var(--cyan); color:#0b1322; }
+  .btn.sec { background:#182136; color:#e2e8f0; border:1px solid var(--border); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:22px; }
+  .card h2 { margin:0 0 8px; font-size:19px; color:var(--gold); }
+  .sub { color:var(--muted); margin:0 0 14px; font-size:14px; }
+  img.pixel { image-rendering:pixelated; width:100%; max-width:980px; border-radius:10px; border:1px solid var(--border); display:block; }
+  img.art { width:100%; max-width:720px; border-radius:10px; border:1px solid var(--border); display:block; }
+  ul { color:#cbd5e1; font-size:14px; padding-left:20px; }
+  li { margin:5px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>✨ v18 Visual Drop — Wave 1 Juno-Standard Overworlds &amp; Swamp Field</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="act1-maps.html">🗺️ Act I All Maps Studio</a>
+      <a class="btn sec" href="index.html">← Master Hub</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. Wave 1 Juno-Standard Overworld Sprites (14 Distinct Sheets / 24 Files)</h2>
+    <p class="sub">Matched pixel-for-pixel to <code>JUNO.png</code> on the exact <code>16×24</code> logical grid (zero mixels): selective material-tinted outlines (near-black dropped from <code>26–37%</code> to <code>5.4–8.8%</code>), 3-tone crown hair highlight bands, portrait-matched irises, restored Sable eyes, preserved separate <code>trainer_LEADER_SIGRUN</code> armor, and Kaito's exact battle-sprite bronze skin tone.</p>
+    <img class="pixel" src="media/v18_wave1_juno_ow_before_after.png" alt="Wave 1 Juno-Standard Overworld Sprites Before vs After" />
+    <ul>
+      <li><strong>Wave 1 Shipped:</strong> Kestrel, Larch, Dorian, Tamsin, Marisol, Rook, Valen (+ Champion Valen), Sable (both eyes visible!), Nyx, Kaito, Sigrun (+ separate Gym Leader Sigrun), Meridian Directorate.</li>
+      <li><strong>Wave 2 Ready Next:</strong> Edda, Teo, Wenna, Coll, Hesper, Dex, Calla, Wenlow, Vesper, Sahar, Corvin, Brann, Anja, Magnus, Ilsa.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>2. New Swamp Field (<code>:SWAMP</code>) Battleback Art (<code>384×308</code> &amp; <code>864×693</code> HD)</h2>
+    <p class="sub">Wired into <code>Prismfall EBDX Bridge/001_Bridge_Config.rb</code> (with drifting marsh mist &amp; rising firefly/midge FX + field transition flashes) and aligned to Map 541 (The Grey Saltings) &amp; Map 580 (The Reedholms, including all 5 trainers). Verified <code>33/33 PASS</code> in <code>run_swamp.rb</code>.</p>
+    <img class="art" src="media/v18_field_swamp_hd.png" alt="Swamp Field Battleback HD" />
+  </div>
+</div>
+</body>
+</html>
