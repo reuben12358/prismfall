@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pokémon Prismfall — Velmoran Regional Forms Studio (All 12 Species)</title>
+<style>
+  :root { --bg:#0b0f19; --card:#131a2a; --card2:#182136; --border:#263352; --text:#e6edf7; --muted:#94a3b8; --gold:#f5c451; --green:#22c55e; --cyan:#38bdf8; --red:#f43f5e; --purple:#a855f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+  .wrap { max-width:1360px; margin:0 auto; padding:22px 18px 70px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+  h1 { margin:0; font-size:24px; }
+  .pill { font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(168,85,247,.18); border:1px solid rgba(168,85,247,.55); color:#d8b4fe; margin-left:8px; }
+  .sub { color:var(--muted); margin:0 0 18px; font-size:14px; }
+  .toolbar { position:sticky; top:0; z-index:20; background:rgba(11,15,25,.94); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+  .btn { display:inline-flex; align-items:center; gap:6px; border:none; cursor:pointer; text-decoration:none; padding:7px 13px; border-radius:8px; font-weight:700; font-size:13px; background:var(--gold); color:#111622; }
+  .btn.cyan { background:var(--cyan); color:#0b1322; }
+  .btn.green { background:var(--green); color:#05140c; }
+  .btn.sec { background:var(--card2); color:#e2e8f0; border:1px solid var(--border); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(580px,1fr)); gap:16px; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .card.v-keep { border-color:var(--green); }
+  .card.v-tweak { border-color:var(--gold); }
+  .card.v-redo { border-color:var(--red); }
+  .head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+  .title { font-size:18px; font-weight:800; color:#fff; }
+  .meta { font-size:12px; color:var(--muted); }
+  .tag { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:#1e293b; border:1px solid #334155; color:#cbd5e1; }
+  .tag.type { background:rgba(56,189,248,.16); border-color:rgba(56,189,248,.45); color:#7dd3fc; }
+  .dex { font-size:13px; color:#cbd5e1; font-style:italic; background:var(--card2); padding:8px 11px; border-radius:8px; border-left:3px solid var(--purple); }
+  .sprites { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; background:#1d2436; border:1px solid #2e3a57; border-radius:10px; padding:10px; align-items:end; text-align:center; }
+  .slot { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .slot span { font-size:10.5px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.4px; }
+  .px { image-rendering:pixelated; }
+  .anim-box { width:96px; height:96px; display:flex; align-items:center; justify-content:center; }
+  .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .vbtn { border:1px solid var(--border); background:var(--card2); color:#cbd5e1; padding:5px 10px; border-radius:7px; font-size:12px; font-weight:700; cursor:pointer; }
+  .vbtn.active.keep { background:var(--green); color:#04130a; border-color:var(--green); }
+  .vbtn.active.tweak { background:var(--gold); color:#141004; border-color:var(--gold); }
+  .vbtn.active.redo { background:var(--red); color:#fff; border-color:var(--red); }
+  textarea { width:100%; background:#0f1524; color:#e6edf7; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-family:inherit; font-size:13px; min-height:46px; resize:vertical; }
+  .toast { position:fixed; bottom:20px; right:20px; background:var(--green); color:#04130a; font-weight:800; padding:10px 16px; border-radius:10px; opacity:0; transform:translateY(10px); transition:.2s; pointer-events:none; z-index:99; }
+  .toast.show { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>✨ Velmoran Regional Forms Studio <span class="pill">ALL 12 SPECIES · 144 ASSETS LIVE</span></h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn cyan" href="act1-maps.html">🗺️ Act I Maps Studio</a>
+      <a class="btn sec" href="index.html">← Master Hub</a>
+    </div>
+  </div>
+  <p class="sub">Every Velmoran Form from <code>design/VELMORA_FORMS.md</code> — live animated EBDX idle preview, Front &amp; Back, Shiny Front &amp; Back, Party Icon &amp; HGSS Overworld Follower. Mark Keep / Tweak / Redo, leave notes, and copy your Markdown report in 1 click!</p>
+
+  <div class="toolbar">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button class="btn sec" id="toggleBg">🌗 Toggle Light/Dark BG</button>
+      <span id="summary" style="font-size:13px;color:var(--muted);font-weight:700;"></span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn green" id="copyMd">📋 Copy Markdown Feedback Report</button>
+      <button class="btn sec" id="clearAll">Reset Feedback</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+<div class="toast" id="toast">Copied Markdown feedback report!</div>
+
+<script>
+const FORMS = [
+  {
+    "id": "TROPIUS",
+    "name": "Velmoran Tropius",
+    "title": "The Gloamfruit Pok\u00e9mon",
+    "kingdom": "Elowen (Gloamwood)",
+    "types": "Grass / Fairy",
+    "was": "Grass / Flying",
+    "abilities": "Harvest / Sweet Veil \u00b7 HA: Gloam Harvest",
+    "sig": "Lantern Fruit (Fairy \u00b7 80 BP \u00b7 30% \u22121 Atk)",
+    "dex": "Born in the Gloamwood's endless dusk, its fruit stores what little light falls there and glows all night. Lost travelers follow the glow home, and Elowen children tie ribbons to its neck in thanks.",
+    "shiny_note": "Night-blue leaves with glowing mint gloamfruit.",
+    "ebdx_f_h": 94,
+    "ebdx_b_h": 85
+  },
+  {
+    "id": "GOLDEEN",
+    "name": "Velmoran Goldeen",
+    "title": "The Ice Horn Pok\u00e9mon",
+    "kingdom": "Isenmar",
+    "types": "Water / Ice",
+    "was": "Water",
+    "abilities": "Swift Swim / Slush Rush \u00b7 HA: Lightning Rod",
+    "sig": "Ice Shard / Barbed Harpoon Line",
+    "dex": "It rams holes in the sea ice to breathe. Isenmar children race them across the frozen harbor, skating behind on a rope tied to the tail.",
+    "shiny_note": "Aurora-green markings on frost-white scales.",
+    "ebdx_f_h": 75,
+    "ebdx_b_h": 75
+  },
+  {
+    "id": "SEAKING",
+    "name": "Velmoran Seaking",
+    "title": "The Harpoon Pok\u00e9mon",
+    "kingdom": "Isenmar",
+    "types": "Water / Ice",
+    "was": "Water",
+    "abilities": "Swift Swim / Slush Rush \u00b7 HA: Lightning Rod",
+    "sig": "Harpoon Lance (Ice \u00b7 85 BP \u00b7 Traps target)",
+    "dex": "Its horn grows barbed from ramming through sea ice, and once it strikes it does not let go. In Isenmar a fisher's worth is judged by the Seaking they have ridden.",
+    "shiny_note": "Aurora-green markings on frost-white scales.",
+    "ebdx_f_h": 74,
+    "ebdx_b_h": 96
+  },
+  {
+    "id": "DRIFLOON",
+    "name": "Velmoran Drifloon",
+    "title": "The Spark Balloon Pok\u00e9mon",
+    "kingdom": "Zenith (Lumen)",
+    "types": "Electric / Flying",
+    "was": "Ghost / Flying",
+    "abilities": "Aftermath / Unburden \u00b7 HA: Electromorphosis",
+    "sig": "Glowing Paper Sky-Lantern + Spark Cords",
+    "dex": "It drifts up the cliffs of the City Above on warm air, crackling. A child who holds its string gets a static shock, but never floats away.",
+    "shiny_note": "Moonlit silver-blue paper lantern & crimson lamplighter cap.",
+    "ebdx_f_h": 69,
+    "ebdx_b_h": 70
+  },
+  {
+    "id": "DRIFBLIM",
+    "name": "Velmoran Drifblim",
+    "title": "The Sky Lantern Pok\u00e9mon",
+    "kingdom": "Zenith (Lumen)",
+    "types": "Electric / Flying",
+    "was": "Ghost / Flying",
+    "abilities": "Aftermath / Unburden \u00b7 HA: Electromorphosis",
+    "sig": "Sky Lantern (Flying \u00b7 70 BP \u00b7 +1 Sp. Atk every hit)",
+    "dex": "Lumen's lamplighters release them at dusk. They hang over the City Above all night, glowing with stored lightning, and are reeled back in at dawn.",
+    "shiny_note": "Moonlit silver-blue paper lantern & crimson lamplighter cap.",
+    "ebdx_f_h": 73,
+    "ebdx_b_h": 72
+  },
+  {
+    "id": "TRAPINCH",
+    "name": "Velmoran Trapinch",
+    "title": "The Ash Pit Pok\u00e9mon",
+    "kingdom": "Ashkaar",
+    "types": "Fire",
+    "was": "Ground",
+    "abilities": "Hyper Cutter / Arena Trap \u00b7 HA: Sheer Force",
+    "sig": "Volcanic Soot Jaws + Molten Ember Core",
+    "dex": "It digs its funnel in warm ash on the caldera's rim. Anything that slides in lands on embers, and its jaws are waiting.",
+    "shiny_note": "Electric blue volcanic flame.",
+    "ebdx_f_h": 48,
+    "ebdx_b_h": 48
+  },
+  {
+    "id": "VIBRAVA",
+    "name": "Velmoran Vibrava",
+    "title": "The Ember Hum Pok\u00e9mon",
+    "kingdom": "Ashkaar",
+    "types": "Fire / Dragon",
+    "was": "Ground / Dragon",
+    "abilities": "Levitate",
+    "sig": "Cinder Song (Fire \u00b7 90 BP \u00b7 Sound spread \u00b7 10% Burn)",
+    "dex": "Its wings can't lift it far yet. It beats them to fan the coals of Ashkaar's forges, and smiths pay for the low hum it makes.",
+    "shiny_note": "Blazing blue-flame veins on smoked obsidian wings.",
+    "ebdx_f_h": 62,
+    "ebdx_b_h": 63
+  },
+  {
+    "id": "FLYGON",
+    "name": "Velmoran Flygon",
+    "title": "The Cinderwing Pok\u00e9mon",
+    "kingdom": "Ashkaar",
+    "types": "Fire / Dragon",
+    "was": "Ground / Dragon",
+    "abilities": "Levitate",
+    "sig": "Cinder Song (Fire \u00b7 90 BP \u00b7 Sound spread \u00b7 10% Burn)",
+    "dex": "Ashkaar's legions ride them over the caldera. The cinder veil their wings hum into being is how a scout tells a friendly rider from a raider.",
+    "shiny_note": "Blazing blue-flame veins & molten ice-blue goggles.",
+    "ebdx_f_h": 81,
+    "ebdx_b_h": 89
+  },
+  {
+    "id": "LEDYBA",
+    "name": "Velmoran Ledyba",
+    "title": "The Shadowbox Pok\u00e9mon",
+    "kingdom": "Nadir",
+    "types": "Bug / Fighting",
+    "was": "Bug / Flying",
+    "abilities": "Iron Fist / Early Bird \u00b7 HA: Scrappy",
+    "sig": "Flurry Jab (Fighting \u00b7 25 BP \u00d7 2\u20135 \u00b7 Iron Fist)",
+    "dex": "Its spots faded long ago in Nadir's lightless mines. The colonies that came back up still box their own shadows for hours, four fists blurring.",
+    "shiny_note": "Gilded gold shell with obsidian spots & royal-blue pit tape.",
+    "ebdx_f_h": 51,
+    "ebdx_b_h": 47
+  },
+  {
+    "id": "LEDIAN",
+    "name": "Velmoran Ledian",
+    "title": "The Pit Brawler Pok\u00e9mon",
+    "kingdom": "Nadir",
+    "types": "Bug / Fighting",
+    "was": "Bug / Flying",
+    "abilities": "Iron Fist / Early Bird \u00b7 HA: Scrappy",
+    "sig": "Flurry Jab (Fighting \u00b7 25 BP \u00d7 2\u20135 \u00b7 Iron Fist)",
+    "dex": "The crowds at the Pit swear they hear one blow when it lands four. The pale stars on its shell are scars, one for every bout it has won.",
+    "shiny_note": "Gilded gold shell with black scar-stars & royal-blue pit tape.",
+    "ebdx_f_h": 64,
+    "ebdx_b_h": 64
+  },
+  {
+    "id": "BRONZOR",
+    "name": "Velmoran Bronzor",
+    "title": "The Mirror Pok\u00e9mon",
+    "kingdom": "Antumbra",
+    "types": "Ghost / Psychic",
+    "was": "Steel / Psychic",
+    "abilities": "Levitate \u00b7 HA: Cursed Body",
+    "sig": "Cracked Glass Inlay + Cold Black Mirror Back",
+    "dex": "Its back is a cold black mirror. In Antumbra it hangs above doorways, and whoever touches it sees, for an instant, the face of someone they have lost.",
+    "shiny_note": "Antique gold frame with crimson cracked glass.",
+    "ebdx_f_h": 59,
+    "ebdx_b_h": 60
+  },
+  {
+    "id": "BRONZONG",
+    "name": "Velmoran Bronzong",
+    "title": "The Mourning Bell Pok\u00e9mon",
+    "kingdom": "Antumbra",
+    "types": "Ghost / Psychic",
+    "was": "Steel / Psychic",
+    "abilities": "Levitate \u00b7 HA: Cursed Body",
+    "sig": "Knell (Ghost \u00b7 70 BP \u00b7 140 BP after ally faint)",
+    "dex": "Antumbra's chapels rang it once for every soul the glass took. Now it rings by itself, and the mourners know what it means before the news comes.",
+    "shiny_note": "Antique gilded gold bell with crimson stained glass & ruby mourning ribbons.",
+    "ebdx_f_h": 95,
+    "ebdx_b_h": 95
+  }
+];
+const STORE_KEY = "pf_velmora_forms_feedback_v1";
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+let lightBg = false;
+
+function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); updateSummary(); }
+function updateSummary() {
+  let k=0, t=0, r=0, n=0;
+  FORMS.forEach(f => {
+    const s = state[f.id] || {};
+    if (s.v === 'keep') k++;
+    if (s.v === 'tweak') t++;
+    if (s.v === 'redo') r++;
+    if (s.note && s.note.trim()) n++;
+  });
+  document.getElementById('summary').textContent = `Reviewed: ${k+t+r}/12  (Keep ${k} · Tweak ${t} · Redo ${r} · Notes ${n})`;
+}
+
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  FORMS.forEach(f => {
+    const s = state[f.id] || {};
+    const card = document.createElement('div');
+    card.className = 'card' + (s.v ? ' v-' + s.v : '');
+    const bgCol = lightBg ? '#dbe4f0' : '#1d2436';
+    card.innerHTML = `
+      <div class="head">
+        <div>
+          <div class="title">${f.name} <span style="font-size:13px;font-weight:600;color:#94a3b8;">— ${f.title}</span></div>
+          <div class="meta">${f.kingdom} · ${f.abilities} · <strong>${f.sig}</strong></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="tag type">${f.types}</span>
+          <span class="tag">was ${f.was}</span>
+        </div>
+      </div>
+      <div class="dex">"${f.dex}" <span style="font-style:normal;color:#94a3b8;">(Shiny: ${f.shiny_note})</span></div>
+      <div class="sprites" style="background:${bgCol};">
+        <div class="slot"><img class="px" width="96" height="96" src="media/velmora_forms/${f.id}_vanilla.png" /><span>Vanilla</span></div>
+        <div class="slot"><canvas class="px ebdx-anim" data-src="media/velmora_forms/${f.id}_ebdx_front.png" data-h="${f.ebdx_f_h}" width="96" height="96"></canvas><span>Live EBDX</span></div>
+        <div class="slot"><img class="px" width="96" height="96" src="media/velmora_forms/${f.id}_back.png" /><span>Back</span></div>
+        <div class="slot"><canvas class="px ebdx-anim" data-src="media/velmora_forms/${f.id}_ebdx_front_shiny.png" data-h="${f.ebdx_f_h}" width="96" height="96"></canvas><span>Shiny Live</span></div>
+        <div class="slot"><img class="px" width="96" height="96" src="media/velmora_forms/${f.id}_back_shiny.png" /><span>Shiny Back</span></div>
+        <div class="slot">
+          <canvas class="px icon-anim" data-src="media/velmora_forms/${f.id}_icon.png" width="64" height="64"></canvas>
+          <canvas class="px foll-anim" data-src="media/velmora_forms/${f.id}_follower.png" width="64" height="64"></canvas>
+          <span>Icon + OW</span>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="vbtn keep ${s.v==='keep'?'active':''}" data-id="${f.id}" data-v="keep">✅ Keep</button>
+        <button class="vbtn tweak ${s.v==='tweak'?'active':''}" data-id="${f.id}" data-v="tweak">🔧 Needs Tweak</button>
+        <button class="vbtn redo ${s.v==='redo'?'active':''}" data-id="${f.id}" data-v="redo">🔄 Redo</button>
+      </div>
+      <textarea placeholder="Optional feedback on ${f.name} (colors, silhouette, shiny, icon, follower)..." data-id="${f.id}">${s.note || ''}</textarea>
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll('.vbtn').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.id, v = btn.dataset.v;
+      state[id] = state[id] || {};
+      state[id].v = (state[id].v === v) ? '' : v;
+      save(); render();
+    };
+  });
+  grid.querySelectorAll('textarea').forEach(ta => {
+    ta.oninput = () => {
+      const id = ta.dataset.id;
+      state[id] = state[id] || {};
+      state[id].note = ta.value;
+      save();
+    };
+  });
+  startAnimations();
+  updateSummary();
+}
+
+let animTimer = null;
+function startAnimations() {
+  if (animTimer) clearInterval(animTimer);
+  const ebdxItems = [...document.querySelectorAll('.ebdx-anim')].map(cv => {
+    const img = new Image(); img.src = cv.dataset.src;
+    return { cv, ctx: cv.getContext('2d'), img, h: parseInt(cv.dataset.h, 10) };
+  });
+  const iconItems = [...document.querySelectorAll('.icon-anim')].map(cv => {
+    const img = new Image(); img.src = cv.dataset.src;
+    return { cv, ctx: cv.getContext('2d'), img };
+  });
+  const follItems = [...document.querySelectorAll('.foll-anim')].map(cv => {
+    const img = new Image(); img.src = cv.dataset.src;
+    return { cv, ctx: cv.getContext('2d'), img };
+  });
+  let tick = 0;
+  animTimer = setInterval(() => {
+    tick++;
+    ebdxItems.forEach(it => {
+      if (!it.img.complete || !it.img.naturalWidth) return;
+      const n = Math.max(1, Math.floor(it.img.naturalWidth / it.h));
+      const f = tick % n;
+      it.ctx.imageSmoothingEnabled = false;
+      it.ctx.clearRect(0, 0, 96, 96);
+      const dx = Math.floor((96 - it.h) / 2);
+      const dy = Math.floor((96 - it.h) / 2);
+      it.ctx.drawImage(it.img, f * it.h, 0, it.h, it.h, dx, dy, it.h, it.h);
+    });
+    iconItems.forEach(it => {
+      if (!it.img.complete || !it.img.naturalWidth) return;
+      const f = Math.floor(tick / 2) % 2;
+      it.ctx.imageSmoothingEnabled = false;
+      it.ctx.clearRect(0, 0, 64, 64);
+      it.ctx.drawImage(it.img, f * 64, 0, 64, 64, 0, 0, 64, 64);
+    });
+    follItems.forEach(it => {
+      if (!it.img.complete || !it.img.naturalWidth) return;
+      const f = Math.floor(tick / 2) % 4;
+      it.ctx.imageSmoothingEnabled = false;
+      it.ctx.clearRect(0, 0, 64, 64);
+      it.ctx.drawImage(it.img, f * 64, 0, 64, 64, 0, 0, 64, 64);
+    });
+  }, 150);
+}
+
+document.getElementById('toggleBg').onclick = () => { lightBg = !lightBg; render(); };
+document.getElementById('clearAll').onclick = () => { if (confirm('Clear all Velmoran Forms feedback?')) { state = {}; save(); render(); } };
+document.getElementById('copyMd').onclick = () => {
+  const lines = ['# Velmoran Regional Forms Feedback', ''];
+  FORMS.forEach(f => {
+    const s = state[f.id] || {};
+    if (s.v || (s.note && s.note.trim())) {
+      const tag = s.v ? `[${s.v.toUpperCase()}]` : '[NOTE]';
+      lines.push(`- **${f.name}** ${tag}: ${(s.note || '(no extra note)').trim()}`);
+    }
+  });
+  if (lines.length === 2) lines.push('- All 12 Velmoran Forms look good!');
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  });
+};
+
+render();
+</script>
+</body>
+</html>
