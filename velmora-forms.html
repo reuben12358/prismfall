@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Pokémon Prismfall — Velmoran Regional Forms Studio (All 12 Species)</title>
+<title>Pokémon Prismfall — Velmoran Regional Forms Studio (All 18 Species · Wave 1 + Wave 2)</title>
 <style>
   :root { --bg:#0b0f19; --card:#131a2a; --card2:#182136; --border:#263352; --text:#e6edf7; --muted:#94a3b8; --gold:#f5c451; --green:#22c55e; --cyan:#38bdf8; --red:#f43f5e; --purple:#a855f7; }
   * { box-sizing:border-box; }
@@ -12,15 +12,18 @@
   .topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
   h1 { margin:0; font-size:24px; }
   .pill { font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(168,85,247,.18); border:1px solid rgba(168,85,247,.55); color:#d8b4fe; margin-left:8px; }
+  .pill.new { background:rgba(34,197,94,.18); border-color:rgba(34,197,94,.55); color:#86efac; }
   .sub { color:var(--muted); margin:0 0 18px; font-size:14px; }
   .toolbar { position:sticky; top:0; z-index:20; background:rgba(11,15,25,.94); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
   .btn { display:inline-flex; align-items:center; gap:6px; border:none; cursor:pointer; text-decoration:none; padding:7px 13px; border-radius:8px; font-weight:700; font-size:13px; background:var(--gold); color:#111622; }
   .btn.cyan { background:var(--cyan); color:#0b1322; }
   .btn.green { background:var(--green); color:#05140c; }
   .btn.sec { background:var(--card2); color:#e2e8f0; border:1px solid var(--border); }
+  .btn.sec.active { background:var(--purple); color:#fff; border-color:var(--purple); }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(580px,1fr)); gap:16px; }
   @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
   .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .card.w2 { border-color:#4c2b73; }
   .card.v-keep { border-color:var(--green); }
   .card.v-tweak { border-color:var(--gold); }
   .card.v-redo { border-color:var(--red); }
@@ -29,6 +32,7 @@
   .meta { font-size:12px; color:var(--muted); }
   .tag { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:#1e293b; border:1px solid #334155; color:#cbd5e1; }
   .tag.type { background:rgba(56,189,248,.16); border-color:rgba(56,189,248,.45); color:#7dd3fc; }
+  .tag.w2tag { background:rgba(34,197,94,.18); border-color:rgba(34,197,94,.55); color:#86efac; }
   .dex { font-size:13px; color:#cbd5e1; font-style:italic; background:var(--card2); padding:8px 11px; border-radius:8px; border-left:3px solid var(--purple); }
   .sprites { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; background:#1d2436; border:1px solid #2e3a57; border-radius:10px; padding:10px; align-items:end; text-align:center; }
   .slot { display:flex; flex-direction:column; align-items:center; gap:4px; }
@@ -48,17 +52,21 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <h1>✨ Velmoran Regional Forms Studio <span class="pill">ALL 12 SPECIES · 144 ASSETS LIVE</span></h1>
+    <h1>✨ Velmoran Regional Forms Studio <span class="pill">ALL 18 SPECIES · 216 ASSETS LIVE</span><span class="pill new">★ WAVE 2 ADDED!</span></h1>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn green" href="channel1-characters.html#bw-picker">★ 16-Page Flipbooks</a>
       <a class="btn cyan" href="act1-maps.html">🗺️ Act I Maps Studio</a>
       <a class="btn sec" href="index.html">← Master Hub</a>
     </div>
   </div>
-  <p class="sub">Every Velmoran Form from <code>design/VELMORA_FORMS.md</code> — live animated EBDX idle preview, Front &amp; Back, Shiny Front &amp; Back, Party Icon &amp; HGSS Overworld Follower. Mark Keep / Tweak / Redo, leave notes, and copy your Markdown report in 1 click!</p>
+  <p class="sub">All 18 Velmoran Forms from <code>design/VELMORA_FORMS.md</code> — <strong>Wave 2 NEW (Baltoy/Claydol, Murkrow/Honchkrow, Kricketot/Kricketune)</strong> + Wave 1 (12 species). Every form preserves its exact authentic Gen 5 animated EBDX idle loop (16–75 frames), Front &amp; Back, Shiny Front &amp; Back, Party Icon &amp; HGSS Follower!</p>
 
   <div class="toolbar">
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <button class="btn sec" id="toggleBg">🌗 Toggle Light/Dark BG</button>
+      <button class="btn sec active" id="fltAll">All 18 Forms</button>
+      <button class="btn sec" id="fltW2">✨ Wave 2 NEW (6)</button>
+      <button class="btn sec" id="fltW1">Wave 1 (12)</button>
+      <button class="btn sec" id="toggleBg">🌗 Light/Dark BG</button>
       <span id="summary" style="font-size:13px;color:var(--muted);font-weight:700;"></span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -74,7 +82,98 @@
 <script>
 const FORMS = [
   {
+    "id": "BALTOY",
+    "wave": 2,
+    "name": "Velmoran Baltoy",
+    "title": "The Tomb Idol Pok\u00e9mon",
+    "kingdom": "Ossaria",
+    "types": "Rock / Ghost",
+    "was": "Ground / Psychic",
+    "abilities": "Levitate \u00b7 HA: Mummy",
+    "sig": "Sun-Baked Terracotta + Funeral Ochre & Spectral-Green Glow",
+    "dex": "Ossaria buried a clay Baltoy with every Elector to guard the tomb. When the Bleed came they woke, and they still spin through the ossuaries at night, counting the dead.",
+    "shiny_note": "Black volcanic basalt with gleaming gold funeral paint.",
+    "ebdx_f_h": 41,
+    "ebdx_b_h": 39
+  },
+  {
+    "id": "CLAYDOL",
+    "wave": 2,
+    "name": "Velmoran Claydol",
+    "title": "The Tomb Warden Pok\u00e9mon",
+    "kingdom": "Ossaria",
+    "types": "Rock / Ghost",
+    "was": "Ground / Psychic",
+    "abilities": "Levitate \u00b7 HA: Mummy",
+    "sig": "Tombstone (Rock \u00b7 90 BP \u00b7 Dual Rock+Ghost effectiveness!)",
+    "dex": "Its eyes are painted on, and they open only for grave robbers. The Mural Gallery's curators leave a Claydol standing at the frieze every night and find the floor swept clean by morning.",
+    "shiny_note": "Black volcanic basalt with gleaming gold eyes & funeral bands.",
+    "ebdx_f_h": 72,
+    "ebdx_b_h": 72
+  },
+  {
+    "id": "MURKROW",
+    "wave": 2,
+    "name": "Velmoran Murkrow",
+    "title": "The Gilt Crow Pok\u00e9mon",
+    "kingdom": "Crownhaven",
+    "types": "Steel / Dark",
+    "was": "Dark / Flying",
+    "abilities": "Insomnia / Super Luck \u00b7 HA: Prankster",
+    "sig": "Gunmetal Steel-Plated Plumage + Gilt Gold Leaf",
+    "dex": "Three centuries of gilt dust from the Basilica's crown-spire have plated its feathers. Crownhaven says the Crown stands as long as the crows roost on it.",
+    "shiny_note": "White-silver polished steel feathers with rose-gold tips.",
+    "ebdx_f_h": 44,
+    "ebdx_b_h": 47
+  },
+  {
+    "id": "HONCHKROW",
+    "wave": 2,
+    "name": "Velmoran Honchkrow",
+    "title": "The Ravenmaster Pok\u00e9mon",
+    "kingdom": "Crownhaven",
+    "types": "Steel / Dark",
+    "was": "Dark / Flying",
+    "abilities": "Insomnia / Super Luck \u00b7 HA: Moxie",
+    "sig": "Iron Verdict (Steel \u00b7 60 BP \u00b7 120 BP if target moved first!)",
+    "dex": "The Crown's ravenmaster. It never strikes first: it waits for the accused to speak, then answers with an iron beak. The palace guard salute it in the halls.",
+    "shiny_note": "White-silver plated feathers, rose-gold trim & dark velvet court collar.",
+    "ebdx_f_h": 77,
+    "ebdx_b_h": 81
+  },
+  {
+    "id": "KRICKETOT",
+    "wave": 2,
+    "name": "Velmoran Kricketot",
+    "title": "The Chime Pok\u00e9mon",
+    "kingdom": "Elowen / Crownhaven",
+    "types": "Bug / Steel",
+    "was": "Bug",
+    "abilities": "Shed Skin \u00b7 HA: Punk Rock",
+    "sig": "Brass Bell-Plate Armor + Choir-Red Crest & Ivory Collar",
+    "dex": "Its antennae ring when they touch like tiny brass bells. Elowen children carry one in a jar to practice their singing, and it rings back the right note.",
+    "shiny_note": "Burnished silver bell plates with a deep royal choir-blue body.",
+    "ebdx_f_h": 45,
+    "ebdx_b_h": 47
+  },
+  {
+    "id": "KRICKETUNE",
+    "wave": 2,
+    "name": "Velmoran Kricketune",
+    "title": "The Bellwing Pok\u00e9mon",
+    "kingdom": "Crownhaven Basilica",
+    "types": "Bug / Steel",
+    "was": "Bug",
+    "abilities": "Punk Rock / Swarm \u00b7 HA: Technician",
+    "sig": "Vesper Toll (Steel \u00b7 70 BP \u00b7 Sound spread \u00b7 Punk Rock + Quiver Dance!)",
+    "dex": "Crownhaven's choirmasters took them from the Elowen meadows to the Basilica belfries, and in three hundred years their wings tuned themselves to the bells. They sing Vespers with the choir.",
+    "shiny_note": "Burnished silver bell-wings with a deep royal choir-blue body.",
+    "ebdx_f_h": 69,
+    "ebdx_b_h": 69
+  },
+  {
     "id": "TROPIUS",
+    "wave": 1,
     "name": "Velmoran Tropius",
     "title": "The Gloamfruit Pok\u00e9mon",
     "kingdom": "Elowen (Gloamwood)",
@@ -89,6 +188,7 @@ const FORMS = [
   },
   {
     "id": "GOLDEEN",
+    "wave": 1,
     "name": "Velmoran Goldeen",
     "title": "The Ice Horn Pok\u00e9mon",
     "kingdom": "Isenmar",
@@ -103,6 +203,7 @@ const FORMS = [
   },
   {
     "id": "SEAKING",
+    "wave": 1,
     "name": "Velmoran Seaking",
     "title": "The Harpoon Pok\u00e9mon",
     "kingdom": "Isenmar",
@@ -117,6 +218,7 @@ const FORMS = [
   },
   {
     "id": "DRIFLOON",
+    "wave": 1,
     "name": "Velmoran Drifloon",
     "title": "The Spark Balloon Pok\u00e9mon",
     "kingdom": "Zenith (Lumen)",
@@ -131,6 +233,7 @@ const FORMS = [
   },
   {
     "id": "DRIFBLIM",
+    "wave": 1,
     "name": "Velmoran Drifblim",
     "title": "The Sky Lantern Pok\u00e9mon",
     "kingdom": "Zenith (Lumen)",
@@ -145,6 +248,7 @@ const FORMS = [
   },
   {
     "id": "TRAPINCH",
+    "wave": 1,
     "name": "Velmoran Trapinch",
     "title": "The Ash Pit Pok\u00e9mon",
     "kingdom": "Ashkaar",
@@ -159,6 +263,7 @@ const FORMS = [
   },
   {
     "id": "VIBRAVA",
+    "wave": 1,
     "name": "Velmoran Vibrava",
     "title": "The Ember Hum Pok\u00e9mon",
     "kingdom": "Ashkaar",
@@ -173,6 +278,7 @@ const FORMS = [
   },
   {
     "id": "FLYGON",
+    "wave": 1,
     "name": "Velmoran Flygon",
     "title": "The Cinderwing Pok\u00e9mon",
     "kingdom": "Ashkaar",
@@ -187,6 +293,7 @@ const FORMS = [
   },
   {
     "id": "LEDYBA",
+    "wave": 1,
     "name": "Velmoran Ledyba",
     "title": "The Shadowbox Pok\u00e9mon",
     "kingdom": "Nadir",
@@ -201,6 +308,7 @@ const FORMS = [
   },
   {
     "id": "LEDIAN",
+    "wave": 1,
     "name": "Velmoran Ledian",
     "title": "The Pit Brawler Pok\u00e9mon",
     "kingdom": "Nadir",
@@ -215,6 +323,7 @@ const FORMS = [
   },
   {
     "id": "BRONZOR",
+    "wave": 1,
     "name": "Velmoran Bronzor",
     "title": "The Mirror Pok\u00e9mon",
     "kingdom": "Antumbra",
@@ -229,6 +338,7 @@ const FORMS = [
   },
   {
     "id": "BRONZONG",
+    "wave": 1,
     "name": "Velmoran Bronzong",
     "title": "The Mourning Bell Pok\u00e9mon",
     "kingdom": "Antumbra",
@@ -245,6 +355,7 @@ const FORMS = [
 const STORE_KEY = "pf_velmora_forms_feedback_v1";
 let state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
 let lightBg = false;
+let waveFilter = "all";
 
 function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); updateSummary(); }
 function updateSummary() {
@@ -256,17 +367,19 @@ function updateSummary() {
     if (s.v === 'redo') r++;
     if (s.note && s.note.trim()) n++;
   });
-  document.getElementById('summary').textContent = `Reviewed: ${k+t+r}/12  (Keep ${k} · Tweak ${t} · Redo ${r} · Notes ${n})`;
+  document.getElementById('summary').textContent = `Reviewed: ${k+t+r}/${FORMS.length}  (Keep ${k} · Tweak ${t} · Redo ${r} · Notes ${n})`;
 }
 
 function render() {
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
-  FORMS.forEach(f => {
+  const visible = FORMS.filter(f => waveFilter === 'all' || String(f.wave) === waveFilter);
+  visible.forEach(f => {
     const s = state[f.id] || {};
     const card = document.createElement('div');
-    card.className = 'card' + (s.v ? ' v-' + s.v : '');
+    card.className = 'card' + (f.wave === 2 ? ' w2' : '') + (s.v ? ' v-' + s.v : '');
     const bgCol = lightBg ? '#dbe4f0' : '#1d2436';
+    const wBadge = f.wave === 2 ? '<span class="tag w2tag">✨ NEW WAVE 2</span>' : '';
     card.innerHTML = `
       <div class="head">
         <div>
@@ -274,6 +387,7 @@ function render() {
           <div class="meta">${f.kingdom} · ${f.abilities} · <strong>${f.sig}</strong></div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${wBadge}
           <span class="tag type">${f.types}</span>
           <span class="tag">was ${f.was}</span>
         </div>
@@ -366,10 +480,20 @@ function startAnimations() {
   }, 65);
 }
 
+function setWaveFilter(w) {
+  waveFilter = w;
+  document.getElementById('fltAll').classList.toggle('active', w === 'all');
+  document.getElementById('fltW2').classList.toggle('active', w === '2');
+  document.getElementById('fltW1').classList.toggle('active', w === '1');
+  render();
+}
+document.getElementById('fltAll').onclick = () => setWaveFilter('all');
+document.getElementById('fltW2').onclick = () => setWaveFilter('2');
+document.getElementById('fltW1').onclick = () => setWaveFilter('1');
 document.getElementById('toggleBg').onclick = () => { lightBg = !lightBg; render(); };
 document.getElementById('clearAll').onclick = () => { if (confirm('Clear all Velmoran Forms feedback?')) { state = {}; save(); render(); } };
 document.getElementById('copyMd').onclick = () => {
-  const lines = ['# Velmoran Regional Forms Feedback', ''];
+  const lines = ['# Velmoran Regional Forms Feedback (All 18 Species)', ''];
   FORMS.forEach(f => {
     const s = state[f.id] || {};
     if (s.v || (s.note && s.note.trim())) {
@@ -377,7 +501,7 @@ document.getElementById('copyMd').onclick = () => {
       lines.push(`- **${f.name}** ${tag}: ${(s.note || '(no extra note)').trim()}`);
     }
   });
-  if (lines.length === 2) lines.push('- All 12 Velmoran Forms look good!');
+  if (lines.length === 2) lines.push('- All 18 Velmoran Forms look good!');
   navigator.clipboard.writeText(lines.join('\n')).then(() => {
     const t = document.getElementById('toast');
     t.classList.add('show');
