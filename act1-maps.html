@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokémon Prismfall — Act I All Maps in Order (Feedback Studio)</title>
+<style>
+  :root {
+    --bg:#0b0f18; --panel:#121928; --panel2:#182136; --border:#273452;
+    --gold:#e8c973; --cyan:#6dd3ff; --text:#ecf1fa; --muted:#95a4c0;
+    --ok:#3dd68c; --warn:#f6b84c; --bad:#f26464;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+  header {
+    position:sticky; top:0; z-index:40; background:rgba(11,15,24,.94); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border); padding:12px 18px;
+  }
+  .top-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .title { display:flex; align-items:center; gap:10px; }
+  .title h1 { margin:0; font-size:18px; color:var(--gold); letter-spacing:.3px; }
+  .badge { font-size:12px; padding:3px 8px; border-radius:999px; background:#1c2740; color:var(--cyan); border:1px solid #2c3e66; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button, .btn {
+    background:#1b253d; color:var(--text); border:1px solid #304269; border-radius:8px;
+    padding:7px 12px; font-size:12.5px; cursor:pointer; font-weight:600; transition:.15s;
+    text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  }
+  button:hover, .btn:hover { background:#263454; border-color:var(--gold); }
+  .btn-gold { background:linear-gradient(135deg,#d8b153,#a87d24); color:#0b0f18; border:none; }
+  .btn-gold:hover { filter:brightness(1.1); }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center; }
+  .pill { padding:5px 10px; font-size:12px; border-radius:999px; background:#141c2e; border:1px solid var(--border); color:var(--muted); }
+  .pill.active { background:#253558; color:var(--gold); border-color:var(--gold); }
+  input[type="search"] {
+    background:#0e1422; border:1px solid var(--border); color:var(--text); border-radius:8px;
+    padding:6px 10px; font-size:12.5px; width:210px;
+  }
+  main { max-width:1580px; margin:0 auto; padding:18px; }
+  .ch-header {
+    margin:26px 0 12px; padding:10px 14px; border-left:4px solid var(--gold);
+    background:linear-gradient(90deg,rgba(232,201,115,.12),transparent);
+    border-radius:0 8px 8px 0; display:flex; align-items:center; justify-content:space-between;
+  }
+  .ch-header h2 { margin:0; font-size:16px; color:var(--gold); }
+  .ch-count { font-size:12px; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:16px; }
+  .card {
+    background:var(--panel); border:1px solid var(--border); border-radius:12px; overflow:hidden;
+    display:flex; flex-direction:column; transition:border-color .15s;
+  }
+  .card.v-keep { border-color:rgba(61,214,140,.65); }
+  .card.v-polish { border-color:rgba(246,184,76,.75); }
+  .card.v-redo { border-color:rgba(242,100,100,.85); }
+  .card-head {
+    padding:10px 12px; background:var(--panel2); border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .map-title { font-weight:700; font-size:14px; display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .ord { font-size:11px; color:#0b0f18; background:var(--gold); font-weight:800; padding:2px 6px; border-radius:5px; }
+  .mid { font-family:ui-monospace,monospace; font-size:11.5px; color:var(--cyan); background:#0d1526; padding:2px 6px; border-radius:5px; border:1px solid #223255; }
+  .cat { font-size:11px; padding:2px 6px; border-radius:5px; background:#1c2538; color:#c8d4ec; }
+  .cat-City { background:#273a5a; color:#9cd8ff; }
+  .cat-Route { background:#1f3b2e; color:#96efb8; }
+  .cat-Gym { background:#44264a; color:#f2b4ff; }
+  .cat-Dungeon { background:#452c22; color:#ffb894; }
+  .dims { font-size:11px; color:var(--muted); font-family:ui-monospace,monospace; }
+  .img-wrap {
+    position:relative; background:#070a11; aspect-ratio:16/10; overflow:hidden; cursor:zoom-in;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .img-wrap img { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; transition:transform .2s; }
+  .img-wrap:hover img { transform:scale(1.02); }
+  .zoom-hint {
+    position:absolute; right:8px; bottom:8px; font-size:11px; background:rgba(10,14,24,.82);
+    color:var(--gold); padding:3px 7px; border-radius:6px; border:1px solid rgba(232,201,115,.4);
+  }
+  .card-body { padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+  .story-note { font-size:12px; color:var(--muted); margin:0; line-height:1.35; }
+  .verdicts { display:flex; gap:6px; }
+  .vbtn { flex:1; justify-content:center; padding:6px 8px; font-size:12px; }
+  .vbtn.active-keep { background:rgba(61,214,140,.22); border-color:var(--ok); color:var(--ok); }
+  .vbtn.active-polish { background:rgba(246,184,76,.22); border-color:var(--warn); color:var(--warn); }
+  .vbtn.active-redo { background:rgba(242,100,100,.22); border-color:var(--bad); color:var(--bad); }
+  .tags { display:flex; flex-wrap:wrap; gap:5px; }
+  .tag { font-size:11px; padding:3px 7px; border-radius:999px; background:#0f1625; border:1px solid #24314f; color:var(--muted); cursor:pointer; }
+  .tag.on { background:#342646; border-color:#c68bff; color:#f0dcff; }
+  textarea {
+    width:100%; min-height:52px; resize:vertical; background:#0c1220; color:var(--text);
+    border:1px solid var(--border); border-radius:8px; padding:7px 9px; font-size:12.5px; font-family:inherit;
+  }
+  textarea:focus { outline:none; border-color:var(--gold); }
+  /* Lightbox */
+  #lb {
+    position:fixed; inset:0; z-index:100; background:rgba(5,8,14,.95); display:none;
+    flex-direction:column;
+  }
+  #lb.open { display:flex; }
+  .lb-top {
+    display:flex; align-items:center; justify-content:space-between; padding:10px 16px;
+    background:#101726; border-bottom:1px solid var(--border); gap:10px; flex-wrap:wrap;
+  }
+  .lb-canvas { flex:1; overflow:auto; display:flex; align-items:center; justify-content:center; padding:16px; }
+  .lb-canvas.zoom100 { align-items:flex-start; justify-content:flex-start; }
+  .lb-canvas img { max-width:100%; max-height:100%; image-rendering:pixelated; cursor:zoom-in; }
+  .lb-canvas.zoom100 img { max-width:none; max-height:none; cursor:zoom-out; }
+  .lb-foot {
+    padding:10px 16px; background:#101726; border-top:1px solid var(--border);
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  }
+  .lb-foot textarea { flex:1; min-width:260px; min-height:42px; }
+  #toast {
+    position:fixed; bottom:20px; right:20px; z-index:200; background:#192842; color:var(--gold);
+    border:1px solid var(--gold); padding:10px 14px; border-radius:10px; font-size:13px;
+    font-weight:600; display:none; box-shadow:0 8px 30px rgba(0,0,0,.5);
+  }
+  @media (max-width:520px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <div class="title">
+      <h1>Pokémon Prismfall — Act I All Maps in Order</h1>
+      <span class="badge" id="statsBadge">0 / 121 reviewed</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="./">← Master Hub</a>
+      <button class="btn-gold" id="copyBtn">Copy Feedback Report</button>
+      <button id="exportBtn">Download JSON</button>
+      <button id="clearBtn" style="color:#f49999">Reset Notes</button>
+    </div>
+  </div>
+  <div class="filters">
+    <button class="pill active" data-ch="all">All Act I (121)</button>
+    <button class="pill" data-ch="ch0">Ch 0 · Ferry</button>
+    <button class="pill" data-ch="ch1">Ch 1 · Ferrow</button>
+    <button class="pill" data-ch="ch2">Ch 2 · Saltmere</button>
+    <button class="pill" data-ch="ch3">Ch 3 · Briarwick</button>
+    <button class="pill" data-ch="ch4">Ch 4 · Frostwick/Ebbmouth</button>
+    <button class="pill" data-ch="ch5">Ch 5 · Brassfall/Lumen</button>
+    <span style="color:var(--border)">|</span>
+    <button class="pill active" data-scope="all">All Maps</button>
+    <button class="pill" data-scope="outdoor">Cities &amp; Routes Only</button>
+    <button class="pill" data-scope="gyms">Gyms &amp; Dungeons</button>
+    <button class="pill" data-scope="flagged">Flagged / Commented</button>
+    <input type="search" id="searchBox" placeholder="Search map ID or name...">
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div id="lb">
+  <div class="lb-top">
+    <div class="map-title" id="lbTitle"></div>
+    <div class="actions">
+      <button id="lbPrev">← Prev</button>
+      <button id="lbNext">Next →</button>
+      <button id="lbZoom">Toggle 1:1 Pixel Zoom</button>
+      <button id="lbClose">Close (Esc)</button>
+    </div>
+  </div>
+  <div class="lb-canvas" id="lbCanvas"><img id="lbImg" alt=""></div>
+  <div class="lb-foot">
+    <div class="verdicts" style="min-width:260px" id="lbVerdicts"></div>
+    <div class="tags" id="lbTags"></div>
+    <textarea id="lbNote" placeholder="Leave exact feedback for this map (tiles, staircases, doors, NPCs, seams, layout)..."></textarea>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const MAPS = [{"order": 1, "id": 110, "name": "The Dovetail - Cabin", "chapter": "ch0", "chapterLabel": "Ch. 0 · Prologue — The Last Ferry", "category": "Interior", "note": "Opening cabin aboard the Dovetail ferry.", "tiles": "20×15", "img": "media/act1_maps/map_110.webp", "imgW": 640, "imgH": 480}, {"order": 2, "id": 109, "name": "The Dovetail - Deck", "chapter": "ch0", "chapterLabel": "Ch. 0 · Prologue — The Last Ferry", "category": "Outdoor", "note": "Deck of the Dovetail arriving at Ferrow's Landing.", "tiles": "34×22", "img": "media/act1_maps/map_109.webp", "imgW": 1088, "imgH": 704}, {"order": 3, "id": 100, "name": "Ferrow's Landing", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "City", "note": "Starting harbor town — Customs, Poké Mart, NE headland to Tidewatch Station, Kaito's Ring.", "tiles": "68×60", "img": "media/act1_maps/map_100.webp", "imgW": 2176, "imgH": 1920}, {"order": 4, "id": 108, "name": "Quarantine Customs Hall", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Interior", "note": "Quarantine Customs Hall right off the pier.", "tiles": "25×19", "img": "media/act1_maps/map_108.webp", "imgW": 800, "imgH": 608}, {"order": 5, "id": 101, "name": "Ferrow's Landing Pokémon Center", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Interior", "note": "Ferrow's Landing Pokémon Center.", "tiles": "20×17", "img": "media/act1_maps/map_101.webp", "imgW": 640, "imgH": 544}, {"order": 6, "id": 102, "name": "Ferrow's Landing Mart", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Interior", "note": "Ferrow's Landing Poké Mart.", "tiles": "20×16", "img": "media/act1_maps/map_102.webp", "imgW": 640, "imgH": 512}, {"order": 7, "id": 103, "name": "Larch Research Station", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Interior", "note": "Tidewatch Research Station — Prof. Larch starter pickup & Juno battle.", "tiles": "28×19", "img": "media/act1_maps/map_103.webp", "imgW": 896, "imgH": 608}, {"order": 8, "id": 104, "name": "Tidewater Inn", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Interior", "note": "Tidewater Inn.", "tiles": "21×18", "img": "media/act1_maps/map_104.webp", "imgW": 672, "imgH": 576}, {"order": 9, "id": 105, "name": "Ferrow Lighthouse 1F", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Interior", "note": "Ferrow Lighthouse 1F.", "tiles": "20×16", "img": "media/act1_maps/map_105.webp", "imgW": 640, "imgH": 512}, {"order": 10, "id": 106, "name": "Ferrow Lighthouse Lamp Room", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Interior", "note": "Ferrow Lighthouse Lamp Room.", "tiles": "20×15", "img": "media/act1_maps/map_106.webp", "imgW": 640, "imgH": 480}, {"order": 11, "id": 107, "name": "Dockmaster's House", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Interior", "note": "Dockmaster's House.", "tiles": "20×16", "img": "media/act1_maps/map_107.webp", "imgW": 640, "imgH": 512}, {"order": 12, "id": 520, "name": "The Ferrymen's Mile", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Route", "note": "Route 1 north out of Ferrow's Landing (meets 521 N & 527 W).", "tiles": "64×110", "img": "media/act1_maps/map_520.webp", "imgW": 1396, "imgH": 2400}, {"order": 13, "id": 521, "name": "Windfall Row", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Route", "note": "Windfall Row — Hales' farmstead & route to the Glassed Orchard.", "tiles": "120×70", "img": "media/act1_maps/map_521.webp", "imgW": 2400, "imgH": 1400}, {"order": 14, "id": 522, "name": "The Glassed Orchard", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Dungeon", "note": "The Glassed Orchard — first Bleed zone, Biscuit rescue & Bleed Veil.", "tiles": "44×40", "img": "media/act1_maps/map_522.webp", "imgW": 1408, "imgH": 1280}, {"order": 15, "id": 523, "name": "Hale Farmhouse", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Interior", "note": "Hale Farmhouse — Ch. 1 close & overnight rest.", "tiles": "21×17", "img": "media/act1_maps/map_523.webp", "imgW": 672, "imgH": 544}, {"order": 16, "id": 526, "name": "Woodward's Hut", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Interior", "note": "Woodward's Hut.", "tiles": "20×16", "img": "media/act1_maps/map_526.webp", "imgW": 640, "imgH": 512}, {"order": 17, "id": 111, "name": "Accord Proving Ring", "chapter": "ch1", "chapterLabel": "Ch. 1 · Ferrow's Landing & The Glassed Orchard", "category": "Gym", "note": "Accord Proving Ring — Gym 1 (Warden Kaito Ren, Fighting).", "tiles": "21×17", "img": "media/act1_maps/map_111.webp", "imgW": 672, "imgH": 544}, {"order": 18, "id": 527, "name": "Lacecliff Walk", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Route", "note": "Lacecliff Walk — coastal clifftop path west from Ferrymen's Mile.", "tiles": "140×64", "img": "media/act1_maps/map_527.webp", "imgW": 2400, "imgH": 1097}, {"order": 19, "id": 528, "name": "Marram Down", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Route", "note": "Marram Down — dune downs & beached ship hull approaching Saltmere.", "tiles": "110×80", "img": "media/act1_maps/map_528.webp", "imgW": 2400, "imgH": 1745}, {"order": 20, "id": 140, "name": "Saltmere", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "City", "note": "Saltmere — Lantern Pageant coastal city & Dorian Pell's Playhouse.", "tiles": "88×72", "img": "media/act1_maps/map_140.webp", "imgW": 2400, "imgH": 1964}, {"order": 21, "id": 146, "name": "Saltmere - Harbour & Breakwater", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "City", "note": "Saltmere — Harbour & Breakwater district.", "tiles": "88×72", "img": "media/act1_maps/map_146.webp", "imgW": 2400, "imgH": 1964}, {"order": 22, "id": 147, "name": "Saltmere - Old Town", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "City", "note": "Saltmere — Old Town district.", "tiles": "88×72", "img": "media/act1_maps/map_147.webp", "imgW": 2400, "imgH": 1964}, {"order": 23, "id": 141, "name": "Saltmere Pokémon Center", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Interior", "note": "Saltmere Pokémon Center.", "tiles": "25×18", "img": "media/act1_maps/map_141.webp", "imgW": 800, "imgH": 576}, {"order": 24, "id": 142, "name": "Saltmere Mart", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Interior", "note": "Saltmere Poké Mart.", "tiles": "11×9", "img": "media/act1_maps/map_142.webp", "imgW": 352, "imgH": 288}, {"order": 25, "id": 143, "name": "Saltmere Harbour Office", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Interior", "note": "Saltmere Harbour Office.", "tiles": "23×17", "img": "media/act1_maps/map_143.webp", "imgW": 736, "imgH": 544}, {"order": 26, "id": 144, "name": "Saltwife's House", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Interior", "note": "Saltwife's House.", "tiles": "20×16", "img": "media/act1_maps/map_144.webp", "imgW": 640, "imgH": 512}, {"order": 27, "id": 145, "name": "Pageant Hall", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Interior", "note": "Pageant Hall.", "tiles": "38×26", "img": "media/act1_maps/map_145.webp", "imgW": 1216, "imgH": 832}, {"order": 28, "id": 148, "name": "Saltmere Lantern House", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Interior", "note": "Saltmere Lantern House.", "tiles": "20×16", "img": "media/act1_maps/map_148.webp", "imgW": 640, "imgH": 512}, {"order": 29, "id": 150, "name": "Pell Playhouse - Lobby", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Gym", "note": "Pell Playhouse — Lobby (Gym 2, Dorian Pell).", "tiles": "25×15", "img": "media/act1_maps/map_150.webp", "imgW": 800, "imgH": 480}, {"order": 30, "id": 154, "name": "Pell Playhouse - Auditorium", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Gym", "note": "Pell Playhouse — Auditorium stage.", "tiles": "25×30", "img": "media/act1_maps/map_154.webp", "imgW": 800, "imgH": 960}, {"order": 31, "id": 151, "name": "Pell Playhouse Backstage - The Old Revolve", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Gym", "note": "Pell Playhouse Backstage — The Old Revolve.", "tiles": "25×21", "img": "media/act1_maps/map_151.webp", "imgW": 800, "imgH": 672}, {"order": 32, "id": 152, "name": "Pell Playhouse Backstage - Fly Loft", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Gym", "note": "Pell Playhouse Backstage — Fly Loft.", "tiles": "25×15", "img": "media/act1_maps/map_152.webp", "imgW": 800, "imgH": 480}, {"order": 33, "id": 153, "name": "Pell Playhouse Backstage - The Trap Room", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Gym", "note": "Pell Playhouse Backstage — The Trap Room.", "tiles": "20×15", "img": "media/act1_maps/map_153.webp", "imgW": 640, "imgH": 480}, {"order": 34, "id": 541, "name": "The Grey Saltings", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Route", "note": "The Grey Saltings — first Swamp field tidal marsh.", "tiles": "70×110", "img": "media/act1_maps/map_541.webp", "imgW": 1527, "imgH": 2400}, {"order": 35, "id": 542, "name": "The Brinewife's Rest", "chapter": "ch2", "chapterLabel": "Ch. 2 · Coastal Road & Saltmere", "category": "Interior", "note": "The Brinewife's Rest.", "tiles": "20×16", "img": "media/act1_maps/map_542.webp", "imgW": 640, "imgH": 512}, {"order": 36, "id": 540, "name": "Thistledown Lea", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Route", "note": "Thistledown Lea — upland moorland north of Saltmere.", "tiles": "130×64", "img": "media/act1_maps/map_540.webp", "imgW": 2400, "imgH": 1182}, {"order": 37, "id": 546, "name": "Thistledown Manor", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Dungeon", "note": "Thistledown Manor.", "tiles": "56×40", "img": "media/act1_maps/map_546.webp", "imgW": 1792, "imgH": 1280}, {"order": 38, "id": 547, "name": "Thistledown Manor - Attic", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Dungeon", "note": "Thistledown Manor — Attic.", "tiles": "24×16", "img": "media/act1_maps/map_547.webp", "imgW": 768, "imgH": 512}, {"order": 39, "id": 544, "name": "Brinecut Mine 1F", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Dungeon", "note": "Brinecut Mine 1F.", "tiles": "48×38", "img": "media/act1_maps/map_544.webp", "imgW": 1536, "imgH": 1216}, {"order": 40, "id": 545, "name": "Brinecut Mine B1F", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Dungeon", "note": "Brinecut Mine B1F.", "tiles": "40×30", "img": "media/act1_maps/map_545.webp", "imgW": 1280, "imgH": 960}, {"order": 41, "id": 552, "name": "The Dyers' Ford", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Route", "note": "The Dyers' Ford — river crossing between Saltmere & Briarwick.", "tiles": "80×72", "img": "media/act1_maps/map_552.webp", "imgW": 2400, "imgH": 2160}, {"order": 42, "id": 524, "name": "Gossamer Wood", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Route", "note": "Gossamer Wood — silkwood forest east toward Briarwick.", "tiles": "90×110", "img": "media/act1_maps/map_524.webp", "imgW": 1964, "imgH": 2400}, {"order": 43, "id": 548, "name": "Cocoonfall Hollow", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Dungeon", "note": "Cocoonfall Hollow.", "tiles": "38×34", "img": "media/act1_maps/map_548.webp", "imgW": 1216, "imgH": 1088}, {"order": 44, "id": 525, "name": "Gossamer Deepwood", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Dungeon", "note": "Gossamer Deepwood — Lantern Hollow puzzle.", "tiles": "44×40", "img": "media/act1_maps/map_525.webp", "imgW": 1408, "imgH": 1280}, {"order": 45, "id": 120, "name": "Briarwick", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "City", "note": "Briarwick — woodland weavers' town & Loomhouse Gym.", "tiles": "72×64", "img": "media/act1_maps/map_120.webp", "imgW": 2304, "imgH": 2048}, {"order": 46, "id": 121, "name": "Briarwick Pokémon Center", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Interior", "note": "Briarwick Pokémon Center.", "tiles": "20×17", "img": "media/act1_maps/map_121.webp", "imgW": 640, "imgH": 544}, {"order": 47, "id": 122, "name": "Briarwick Mart", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Interior", "note": "Briarwick Poké Mart.", "tiles": "20×16", "img": "media/act1_maps/map_122.webp", "imgW": 640, "imgH": 512}, {"order": 48, "id": 123, "name": "Weavers' Guildhall", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Interior", "note": "Weavers' Guildhall.", "tiles": "41×18", "img": "media/act1_maps/map_123.webp", "imgW": 1312, "imgH": 576}, {"order": 49, "id": 124, "name": "Treetop House", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Interior", "note": "Treetop House.", "tiles": "40×18", "img": "media/act1_maps/map_124.webp", "imgW": 1280, "imgH": 576}, {"order": 50, "id": 125, "name": "Cutter's House", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Interior", "note": "Cutter's House.", "tiles": "20×16", "img": "media/act1_maps/map_125.webp", "imgW": 640, "imgH": 512}, {"order": 51, "id": 126, "name": "Briarwick Lantern House", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Interior", "note": "Briarwick Lantern House.", "tiles": "20×16", "img": "media/act1_maps/map_126.webp", "imgW": 640, "imgH": 512}, {"order": 52, "id": 133, "name": "Briarwick - The Spindle", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Interior", "note": "Briarwick — The Spindle.", "tiles": "19×17", "img": "media/act1_maps/map_133.webp", "imgW": 608, "imgH": 544}, {"order": 53, "id": 130, "name": "Loomhouse Gym - Lobby", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Gym", "note": "Loomhouse Gym — Lobby (Gym 3, Tamsin Bell).", "tiles": "20×16", "img": "media/act1_maps/map_130.webp", "imgW": 640, "imgH": 512}, {"order": 54, "id": 131, "name": "Loomhouse Gym - The Canopy", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Gym", "note": "Loomhouse Gym — The Canopy.", "tiles": "25×35", "img": "media/act1_maps/map_131.webp", "imgW": 800, "imgH": 1120}, {"order": 55, "id": 132, "name": "Loomhouse Upper Lofts - Canopy Lofts", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Gym", "note": "Loomhouse Upper Lofts — Canopy Lofts.", "tiles": "25×26", "img": "media/act1_maps/map_132.webp", "imgW": 800, "imgH": 832}, {"order": 56, "id": 134, "name": "Loomhouse Upper Lofts - Granny's Knot", "chapter": "ch3", "chapterLabel": "Ch. 3 · Gossamer Wood & Briarwick", "category": "Gym", "note": "Loomhouse Upper Lofts — Granny's Knot.", "tiles": "20×15", "img": "media/act1_maps/map_134.webp", "imgW": 640, "imgH": 480}, {"order": 57, "id": 566, "name": "Spinners' Rise", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Route", "note": "Spinners' Rise — northern road climbing from Briarwick.", "tiles": "80×120", "img": "media/act1_maps/map_566.webp", "imgW": 1600, "imgH": 2400}, {"order": 58, "id": 560, "name": "Frostflat Causeway", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Route", "note": "Frostflat Causeway — west coastal causeway from Saltmere.", "tiles": "64×30", "img": "media/act1_maps/map_560.webp", "imgW": 2048, "imgH": 960}, {"order": 59, "id": 577, "name": "Frostwick Pass", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Route", "note": "Frostwick Pass — snowy approach into Frostwick.", "tiles": "72×96", "img": "media/act1_maps/map_577.webp", "imgW": 1800, "imgH": 2400}, {"order": 60, "id": 570, "name": "Frostwick", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "City", "note": "Frostwick — timber & frost town below the Hoar Road.", "tiles": "60×48", "img": "media/act1_maps/map_570.webp", "imgW": 1920, "imgH": 1536}, {"order": 61, "id": 571, "name": "Frostwick Pokémon Center", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "Frostwick Pokémon Center.", "tiles": "21×16", "img": "media/act1_maps/map_571.webp", "imgW": 672, "imgH": 512}, {"order": 62, "id": 572, "name": "The Exchange", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "The Exchange (Frostwick Mart).", "tiles": "21×16", "img": "media/act1_maps/map_572.webp", "imgW": 672, "imgH": 512}, {"order": 63, "id": 573, "name": "The Two Hearths", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "The Two Hearths.", "tiles": "27×18", "img": "media/act1_maps/map_573.webp", "imgW": 864, "imgH": 576}, {"order": 64, "id": 574, "name": "Rime-silk Loft", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "Rime-silk Loft.", "tiles": "20×17", "img": "media/act1_maps/map_574.webp", "imgW": 640, "imgH": 544}, {"order": 65, "id": 575, "name": "Border House", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "Border House.", "tiles": "21×16", "img": "media/act1_maps/map_575.webp", "imgW": 672, "imgH": 512}, {"order": 66, "id": 576, "name": "Halvard's Smokehouse", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "Halvard's Smokehouse.", "tiles": "20×15", "img": "media/act1_maps/map_576.webp", "imgW": 640, "imgH": 480}, {"order": 67, "id": 578, "name": "Rimewood Path", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Route", "note": "Rimewood Path — frozen trail north of Frostwick.", "tiles": "80×88", "img": "media/act1_maps/map_578.webp", "imgW": 2182, "imgH": 2400}, {"order": 68, "id": 579, "name": "The Wolfsrime", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Route", "note": "The Wolfsrime — deep snowy spruce ridge.", "tiles": "80×88", "img": "media/act1_maps/map_579.webp", "imgW": 2182, "imgH": 2400}, {"order": 69, "id": 562, "name": "The Rimewood", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Route", "note": "The Rimewood — Frost Loom puzzle route.", "tiles": "48×56", "img": "media/act1_maps/map_562.webp", "imgW": 1536, "imgH": 1792}, {"order": 70, "id": 563, "name": "Rimewood Glade", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Route", "note": "Rimewood Glade.", "tiles": "34×30", "img": "media/act1_maps/map_563.webp", "imgW": 1088, "imgH": 960}, {"order": 71, "id": 561, "name": "Gullcry Cliffs", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Route", "note": "Gullcry Cliffs — sea-cliff approach into Ebbmouth.", "tiles": "64×130", "img": "media/act1_maps/map_561.webp", "imgW": 1182, "imgH": 2400}, {"order": 72, "id": 564, "name": "Gullcry Caves", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Dungeon", "note": "Gullcry Caves 1F.", "tiles": "46×40", "img": "media/act1_maps/map_564.webp", "imgW": 1472, "imgH": 1280}, {"order": 73, "id": 565, "name": "Gullcry Caves B1F", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Dungeon", "note": "Gullcry Caves B1F.", "tiles": "32×30", "img": "media/act1_maps/map_565.webp", "imgW": 1024, "imgH": 960}, {"order": 74, "id": 568, "name": "The Rehearsal", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Dungeon", "note": "The Rehearsal.", "tiles": "34×26", "img": "media/act1_maps/map_568.webp", "imgW": 1088, "imgH": 832}, {"order": 75, "id": 160, "name": "Ebbmouth", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "City", "note": "Ebbmouth — Nordic tidal port, K2, & 'The Night the Ebb Stopped'.", "tiles": "60×54", "img": "media/act1_maps/map_160.webp", "imgW": 1920, "imgH": 1728}, {"order": 76, "id": 167, "name": "Ebbmouth - Mill Quay", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "City", "note": "Ebbmouth — Mill Quay.", "tiles": "40×30", "img": "media/act1_maps/map_167.webp", "imgW": 1280, "imgH": 960}, {"order": 77, "id": 161, "name": "Ebbmouth Pokémon Center", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "Ebbmouth Pokémon Center.", "tiles": "21×16", "img": "media/act1_maps/map_161.webp", "imgW": 672, "imgH": 512}, {"order": 78, "id": 162, "name": "Ebbmouth Mart", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "Ebbmouth Poké Mart.", "tiles": "11×9", "img": "media/act1_maps/map_162.webp", "imgW": 352, "imgH": 288}, {"order": 79, "id": 163, "name": "Anglers' Guild", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "Anglers' Guild.", "tiles": "13×10", "img": "media/act1_maps/map_163.webp", "imgW": 416, "imgH": 320}, {"order": 80, "id": 164, "name": "Reyes House", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "Reyes House.", "tiles": "10×9", "img": "media/act1_maps/map_164.webp", "imgW": 320, "imgH": 288}, {"order": 81, "id": 165, "name": "Net-mender's House", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "Net-mender's House.", "tiles": "10×9", "img": "media/act1_maps/map_165.webp", "imgW": 320, "imgH": 288}, {"order": 82, "id": 166, "name": "Reyes Cellar (Hollow cell)", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "Reyes Cellar (Hollow cell).", "tiles": "17×13", "img": "media/act1_maps/map_166.webp", "imgW": 544, "imgH": 416}, {"order": 83, "id": 168, "name": "The Net Loft", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Interior", "note": "The Net Loft.", "tiles": "21×17", "img": "media/act1_maps/map_168.webp", "imgW": 672, "imgH": 544}, {"order": 84, "id": 170, "name": "Tidelock Gym - Lock Hall", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Gym", "note": "Tidelock Gym — Lock Hall (Gym 4, Marisol Reyes).", "tiles": "24×20", "img": "media/act1_maps/map_170.webp", "imgW": 768, "imgH": 640}, {"order": 85, "id": 171, "name": "Tidelock Gym - Basins (Low Water)", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Gym", "note": "Tidelock Gym — Basins (Low Water).", "tiles": "30×26", "img": "media/act1_maps/map_171.webp", "imgW": 960, "imgH": 832}, {"order": 86, "id": 172, "name": "Tidelock Gym - Basins (Mid Water)", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Gym", "note": "Tidelock Gym — Basins (Mid Water).", "tiles": "30×26", "img": "media/act1_maps/map_172.webp", "imgW": 960, "imgH": 832}, {"order": 87, "id": 173, "name": "Tidelock Gym - Basins (High Water)", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Gym", "note": "Tidelock Gym — Basins (High Water).", "tiles": "30×26", "img": "media/act1_maps/map_173.webp", "imgW": 960, "imgH": 832}, {"order": 88, "id": 174, "name": "Tidelock Gym - Warden's Pool", "chapter": "ch4", "chapterLabel": "Ch. 4 · Frostwick, Ebbmouth & Tidelock Gym", "category": "Gym", "note": "Tidelock Gym — Warden's Pool.", "tiles": "21×19", "img": "media/act1_maps/map_174.webp", "imgW": 672, "imgH": 608}, {"order": 89, "id": 580, "name": "The Reedholms", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Route", "note": "The Reedholms — Swamp-field marshland east of Ebbmouth.", "tiles": "110×90", "img": "media/act1_maps/map_580.webp", "imgW": 2400, "imgH": 1964}, {"order": 90, "id": 581, "name": "The Icefall Locks", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Route", "note": "The Icefall Locks — canal locks & ice elevator.", "tiles": "72×120", "img": "media/act1_maps/map_581.webp", "imgW": 1440, "imgH": 2400}, {"order": 91, "id": 590, "name": "Brassfall", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "City", "note": "Brassfall — industrial mining & foundry border town.", "tiles": "40×36", "img": "media/act1_maps/map_590.webp", "imgW": 1280, "imgH": 1152}, {"order": 92, "id": 591, "name": "Brassfall Pokémon Center", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Interior", "note": "Brassfall Pokémon Center.", "tiles": "21×16", "img": "media/act1_maps/map_591.webp", "imgW": 672, "imgH": 512}, {"order": 93, "id": 596, "name": "Brassfall Union Hall", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Interior", "note": "Brassfall Union Hall.", "tiles": "17×11", "img": "media/act1_maps/map_596.webp", "imgW": 544, "imgH": 352}, {"order": 94, "id": 592, "name": "The Icecutters' Haul", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Route", "note": "The Icecutters' Haul.", "tiles": "110×70", "img": "media/act1_maps/map_592.webp", "imgW": 2400, "imgH": 1527}, {"order": 95, "id": 593, "name": "The Arc-Lamp Mile", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Route", "note": "The Arc-Lamp Mile — lit industrial avenue toward Lumen.", "tiles": "110×64", "img": "media/act1_maps/map_593.webp", "imgW": 2400, "imgH": 1396}, {"order": 96, "id": 594, "name": "Wallshadow Row", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Route", "note": "Wallshadow Row — outer walls of Lumen City.", "tiles": "150×80", "img": "media/act1_maps/map_594.webp", "imgW": 2400, "imgH": 1280}, {"order": 97, "id": 595, "name": "Coppice Ride", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Route", "note": "Coppice Ride — Kingsferry crossing & approach.", "tiles": "110×72", "img": "media/act1_maps/map_595.webp", "imgW": 2400, "imgH": 1571}, {"order": 98, "id": 582, "name": "Lumen West Gate", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Route", "note": "Lumen West Gate.", "tiles": "17×13", "img": "media/act1_maps/map_582.webp", "imgW": 544, "imgH": 416}, {"order": 99, "id": 584, "name": "Voltaic Sluiceworks", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Dungeon", "note": "Voltaic Sluiceworks.", "tiles": "40×32", "img": "media/act1_maps/map_584.webp", "imgW": 1280, "imgH": 1024}, {"order": 100, "id": 585, "name": "Sluiceworks Turbine Hall", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Dungeon", "note": "Sluiceworks Turbine Hall.", "tiles": "30×24", "img": "media/act1_maps/map_585.webp", "imgW": 960, "imgH": 768}, {"order": 101, "id": 588, "name": "Ebb Hollow", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Dungeon", "note": "Ebb Hollow.", "tiles": "34×30", "img": "media/act1_maps/map_588.webp", "imgW": 1088, "imgH": 960}, {"order": 102, "id": 180, "name": "Lumen City - The Concourse", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "City", "note": "Lumen City — The Concourse (main metropolis hub).", "tiles": "96×72", "img": "media/act1_maps/map_180.webp", "imgW": 2400, "imgH": 1800}, {"order": 103, "id": 181, "name": "Lumen City - The Lowlight", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "City", "note": "Lumen City — The Lowlight (neon under-quarter & Valen reveal).", "tiles": "60×44", "img": "media/act1_maps/map_181.webp", "imgW": 1920, "imgH": 1408}, {"order": 104, "id": 194, "name": "Lumen City - Council Ward", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "City", "note": "Lumen City — Council Ward.", "tiles": "48×40", "img": "media/act1_maps/map_194.webp", "imgW": 1536, "imgH": 1280}, {"order": 105, "id": 195, "name": "Lumen City - Spire District", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "City", "note": "Lumen City — Spire District.", "tiles": "44×48", "img": "media/act1_maps/map_195.webp", "imgW": 1408, "imgH": 1536}, {"order": 106, "id": 196, "name": "Lumen City - Skyport Terrace", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "City", "note": "Lumen City — Skyport Terrace.", "tiles": "40×36", "img": "media/act1_maps/map_196.webp", "imgW": 1280, "imgH": 1152}, {"order": 107, "id": 182, "name": "Lumen Pokémon Center", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Interior", "note": "Lumen Pokémon Center.", "tiles": "25×18", "img": "media/act1_maps/map_182.webp", "imgW": 800, "imgH": 576}, {"order": 108, "id": 183, "name": "Lumen Arcade 1F", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Interior", "note": "Lumen Arcade 1F.", "tiles": "21×12", "img": "media/act1_maps/map_183.webp", "imgW": 672, "imgH": 384}, {"order": 109, "id": 184, "name": "Lumen Arcade Dept. Store 2F", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Interior", "note": "Lumen Arcade Dept. Store 2F.", "tiles": "21×15", "img": "media/act1_maps/map_184.webp", "imgW": 672, "imgH": 480}, {"order": 110, "id": 187, "name": "Glide Cycles", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Interior", "note": "Glide Cycles.", "tiles": "19×12", "img": "media/act1_maps/map_187.webp", "imgW": 608, "imgH": 384}, {"order": 111, "id": 188, "name": "Lumen Fossil Lab", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Interior", "note": "Lumen Fossil Lab.", "tiles": "19×12", "img": "media/act1_maps/map_188.webp", "imgW": 608, "imgH": 384}, {"order": 112, "id": 189, "name": "Lumen Apartment", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Interior", "note": "Lumen Apartment.", "tiles": "19×12", "img": "media/act1_maps/map_189.webp", "imgW": 608, "imgH": 384}, {"order": 113, "id": 197, "name": "Zenith Council Hall - Council Chamber", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Interior", "note": "Zenith Council Hall — Council Chamber.", "tiles": "31×23", "img": "media/act1_maps/map_197.webp", "imgW": 992, "imgH": 736}, {"order": 114, "id": 185, "name": "Meridian Spire - Lobby", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Dungeon", "note": "Meridian Spire — Lobby.", "tiles": "25×17", "img": "media/act1_maps/map_185.webp", "imgW": 800, "imgH": 544}, {"order": 115, "id": 186, "name": "Meridian Spire - Gala Hall", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Dungeon", "note": "Meridian Spire — Gala Hall (Act I Gala & Raid).", "tiles": "29×20", "img": "media/act1_maps/map_186.webp", "imgW": 928, "imgH": 640}, {"order": 116, "id": 198, "name": "Meridian Spire - Executive Gallery", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Dungeon", "note": "Meridian Spire — Executive Gallery.", "tiles": "31×19", "img": "media/act1_maps/map_198.webp", "imgW": 992, "imgH": 608}, {"order": 117, "id": 199, "name": "Meridian Spire - Dark Stone Core", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Dungeon", "note": "Meridian Spire — Dark Stone Core (The Shatter).", "tiles": "25×25", "img": "media/act1_maps/map_199.webp", "imgW": 800, "imgH": 800}, {"order": 118, "id": 190, "name": "Circuit Gym - Switchroom", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Gym", "note": "Circuit Gym — Switchroom (Gym 5, Rook Vance).", "tiles": "21×15", "img": "media/act1_maps/map_190.webp", "imgW": 672, "imgH": 480}, {"order": 119, "id": 191, "name": "Circuit Gym - Breadboard Hall", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Gym", "note": "Circuit Gym — Breadboard Hall.", "tiles": "27×25", "img": "media/act1_maps/map_191.webp", "imgW": 864, "imgH": 800}, {"order": 120, "id": 192, "name": "Circuit Gym - Live Wire Hall", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Gym", "note": "Circuit Gym — Live Wire Hall.", "tiles": "27×28", "img": "media/act1_maps/map_192.webp", "imgW": 864, "imgH": 896}, {"order": 121, "id": 193, "name": "Circuit Gym - Core", "chapter": "ch5", "chapterLabel": "Ch. 5 · Brassfall, Lumen City & Act I Climax", "category": "Gym", "note": "Circuit Gym — Core.", "tiles": "21×20", "img": "media/act1_maps/map_193.webp", "imgW": 672, "imgH": 640}];
+const TAGS = ["Stray Props","Random Stairs","Doors","Border Seam","Weird NPCs","Layout/Pathing","Tiles/Polish"];
+const STORE_KEY = "pf_act1_maps_feedback_v1";
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { state = {}; }
+
+let curCh = "all", curScope = "all", curQuery = "";
+let visibleMaps = [];
+let lbIdx = -1;
+
+function save() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  updateStats();
+}
+function getEntry(id) {
+  if (!state[id]) state[id] = { verdict: "", tags: [], note: "" };
+  return state[id];
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.style.display = "none", 2200);
+}
+function updateStats() {
+  let reviewed = 0, fixes = 0;
+  for (const m of MAPS) {
+    const e = state[m.id];
+    if (e && (e.verdict || e.note.trim() || (e.tags && e.tags.length))) {
+      reviewed++;
+      if (e.verdict === "polish" || e.verdict === "redo") fixes++;
+    }
+  }
+  document.getElementById("statsBadge").textContent = `${reviewed} / ${MAPS.length} reviewed · ${fixes} flagged`;
+}
+
+function render() {
+  const q = curQuery.trim().toLowerCase();
+  visibleMaps = MAPS.filter(m => {
+    if (curCh !== "all" && m.chapter !== curCh) return false;
+    if (curScope === "outdoor" && !["City","Route","Outdoor"].includes(m.category)) return false;
+    if (curScope === "gyms" && !["Gym","Dungeon"].includes(m.category)) return false;
+    if (curScope === "flagged") {
+      const e = state[m.id];
+      if (!e || (!e.verdict && !e.note.trim() && !(e.tags && e.tags.length))) return false;
+    }
+    if (q && !(`${m.id} ${m.name} ${m.note} ${m.category}`).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  const groups = [];
+  for (const m of visibleMaps) {
+    let g = groups[groups.length - 1];
+    if (!g || g.key !== m.chapter) {
+      g = { key: m.chapter, label: m.chapterLabel, items: [] };
+      groups.push(g);
+    }
+    g.items.push(m);
+  }
+
+  if (!groups.length) {
+    app.innerHTML = `<p style="color:var(--muted);text-align:center;padding:60px">No maps match that filter.</p>`;
+    return;
+  }
+
+  for (const g of groups) {
+    const hdr = document.createElement("div");
+    hdr.className = "ch-header";
+    hdr.innerHTML = `<h2>${g.label}</h2><span class="ch-count">${g.items.length} maps</span>`;
+    app.appendChild(hdr);
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    for (const m of g.items) {
+      const e = getEntry(m.id);
+      const card = document.createElement("div");
+      card.className = "card" + (e.verdict ? " v-" + e.verdict : "");
+      card.dataset.mid = m.id;
+      card.innerHTML = `
+        <div class="card-head">
+          <div class="map-title">
+            <span class="ord">#${String(m.order).padStart(3,"0")}</span>
+            <span class="mid">Map ${m.id}</span>
+            <span>${m.name}</span>
+            <span class="cat cat-${m.category}">${m.category}</span>
+          </div>
+          <span class="dims">${m.tiles}</span>
+        </div>
+        <div class="img-wrap">
+          <img src="${m.img}" loading="lazy" alt="Map ${m.id} ${m.name}">
+          <span class="zoom-hint">Click to Zoom</span>
+        </div>
+        <div class="card-body">
+          <p class="story-note">${m.note}</p>
+          <div class="verdicts">
+            <button class="vbtn ${e.verdict==='keep'?'active-keep':''}" data-v="keep">✓ Keep</button>
+            <button class="vbtn ${e.verdict==='polish'?'active-polish':''}" data-v="polish">✎ Needs Polish</button>
+            <button class="vbtn ${e.verdict==='redo'?'active-redo':''}" data-v="redo">✕ Redo</button>
+          </div>
+          <div class="tags">
+            ${TAGS.map(t => `<span class="tag ${e.tags.includes(t)?'on':''}" data-t="${t}">${t}</span>`).join("")}
+          </div>
+          <textarea placeholder="Notes for Map ${m.id} (${m.name})...">${e.note || ""}</textarea>
+        </div>`;
+
+      card.querySelector(".img-wrap").addEventListener("click", () => openLightbox(m.id));
+      card.querySelectorAll(".vbtn").forEach(b => b.addEventListener("click", () => {
+        const v = b.dataset.v;
+        e.verdict = (e.verdict === v) ? "" : v;
+        save();
+        card.className = "card" + (e.verdict ? " v-" + e.verdict : "");
+        card.querySelectorAll(".vbtn").forEach(x => {
+          x.className = "vbtn" + (e.verdict === x.dataset.v ? " active-" + x.dataset.v : "");
+        });
+      }));
+      card.querySelectorAll(".tag").forEach(tg => tg.addEventListener("click", () => {
+        const t = tg.dataset.t;
+        const i = e.tags.indexOf(t);
+        if (i >= 0) e.tags.splice(i, 1); else e.tags.push(t);
+        tg.classList.toggle("on", i < 0);
+        save();
+      }));
+      card.querySelector("textarea").addEventListener("input", ev => {
+        e.note = ev.target.value;
+        save();
+      });
+      grid.appendChild(card);
+    }
+    app.appendChild(grid);
+  }
+  updateStats();
+}
+
+function openLightbox(mid) {
+  lbIdx = visibleMaps.findIndex(m => m.id === mid);
+  if (lbIdx < 0) return;
+  document.getElementById("lb").classList.add("open");
+  document.getElementById("lbCanvas").classList.remove("zoom100");
+  syncLightbox();
+}
+function syncLightbox() {
+  const m = visibleMaps[lbIdx];
+  if (!m) return;
+  const e = getEntry(m.id);
+  document.getElementById("lbTitle").innerHTML =
+    `<span class="ord">#${String(m.order).padStart(3,"0")}</span> <span class="mid">Map ${m.id}</span> <span>${m.name}</span> <span class="cat cat-${m.category}">${m.category}</span> <span class="dims">${m.tiles}</span>`;
+  document.getElementById("lbImg").src = m.img;
+  const vBox = document.getElementById("lbVerdicts");
+  vBox.innerHTML = [
+    ["keep","✓ Keep"],["polish","✎ Needs Polish"],["redo","✕ Redo"]
+  ].map(([v,lbl]) => `<button class="vbtn ${e.verdict===v?'active-'+v:''}" data-v="${v}">${lbl}</button>`).join("");
+  vBox.querySelectorAll(".vbtn").forEach(b => b.addEventListener("click", () => {
+    e.verdict = (e.verdict === b.dataset.v) ? "" : b.dataset.v;
+    save(); syncLightbox(); render();
+  }));
+  const tBox = document.getElementById("lbTags");
+  tBox.innerHTML = TAGS.map(t => `<span class="tag ${e.tags.includes(t)?'on':''}" data-t="${t}">${t}</span>`).join("");
+  tBox.querySelectorAll(".tag").forEach(tg => tg.addEventListener("click", () => {
+    const t = tg.dataset.t;
+    const i = e.tags.indexOf(t);
+    if (i >= 0) e.tags.splice(i, 1); else e.tags.push(t);
+    save(); syncLightbox(); render();
+  }));
+  const ta = document.getElementById("lbNote");
+  ta.value = e.note || "";
+  ta.oninput = () => {
+    e.note = ta.value; save();
+    const cardTa = document.querySelector(`.card[data-mid="${m.id}"] textarea`);
+    if (cardTa) cardTa.value = ta.value;
+  };
+}
+
+document.getElementById("lbClose").onclick = () => document.getElementById("lb").classList.remove("open");
+document.getElementById("lbPrev").onclick = () => { if (lbIdx > 0) { lbIdx--; syncLightbox(); } };
+document.getElementById("lbNext").onclick = () => { if (lbIdx < visibleMaps.length - 1) { lbIdx++; syncLightbox(); } };
+const toggleZoom = () => document.getElementById("lbCanvas").classList.toggle("zoom100");
+document.getElementById("lbZoom").onclick = toggleZoom;
+document.getElementById("lbImg").onclick = toggleZoom;
+window.addEventListener("keydown", ev => {
+  if (!document.getElementById("lb").classList.contains("open")) return;
+  if (ev.target.tagName === "TEXTAREA") {
+    if (ev.key === "Escape") document.getElementById("lb").classList.remove("open");
+    return;
+  }
+  if (ev.key === "Escape") document.getElementById("lb").classList.remove("open");
+  if (ev.key === "ArrowLeft" && lbIdx > 0) { lbIdx--; syncLightbox(); }
+  if (ev.key === "ArrowRight" && lbIdx < visibleMaps.length - 1) { lbIdx++; syncLightbox(); }
+});
+
+document.querySelectorAll("[data-ch]").forEach(b => b.addEventListener("click", () => {
+  curCh = b.dataset.ch;
+  document.querySelectorAll("[data-ch]").forEach(x => x.classList.toggle("active", x === b));
+  render();
+}));
+document.querySelectorAll("[data-scope]").forEach(b => b.addEventListener("click", () => {
+  curScope = b.dataset.scope;
+  document.querySelectorAll("[data-scope]").forEach(x => x.classList.toggle("active", x === b));
+  render();
+}));
+document.getElementById("searchBox").addEventListener("input", ev => { curQuery = ev.target.value; render(); });
+
+function buildMarkdown() {
+  const lines = ["# Pokémon Prismfall — Act I Map Feedback", ""];
+  let count = 0;
+  for (const m of MAPS) {
+    const e = state[m.id];
+    if (!e || (!e.verdict && !e.note.trim() && !(e.tags && e.tags.length))) continue;
+    count++;
+    const v = e.verdict ? e.verdict.toUpperCase() : "NOTE";
+    const tgs = e.tags && e.tags.length ? ` [${e.tags.join(", ")}]` : "";
+    lines.push(`- **#${String(m.order).padStart(3,"0")} Map ${m.id} — ${m.name} (${m.chapter.toUpperCase()}, ${m.category})** · **${v}**${tgs}`);
+    if (e.note && e.note.trim()) lines.push(`  - ${e.note.trim().replace(/\n/g, "\n  - ")}`);
+  }
+  if (!count) return "No maps rated or commented yet.";
+  return lines.join("\n");
+}
+
+document.getElementById("copyBtn").onclick = async () => {
+  const md = buildMarkdown();
+  try { await navigator.clipboard.writeText(md); toast("Copied Markdown feedback report!"); }
+  catch { prompt("Copy your Markdown feedback report:", md); }
+};
+document.getElementById("exportBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), feedback: state }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "prismfall_act1_map_feedback.json";
+  a.click();
+};
+document.getElementById("clearBtn").onclick = () => {
+  if (confirm("Clear all saved Act I map ratings & comments?")) {
+    state = {}; save(); render(); toast("Cleared all notes.");
+  }
+};
+
+render();
+</script>
+</body>
+</html>
