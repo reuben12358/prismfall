@@ -1575,3 +1575,12 @@ box went in. What I changed on the way, so you can check it against your intent:
    "Elowen Coast" became Tidewatch Station, where her lab is.
 6. **Cut Loose:** the pilot shouts "Spare key's in my boot!" before lifting off, so the ship can leave while the Klefki
    (the ignition ring) stays with you.
+
+## v19 Velmoran sprites (Claude, 2026-12-14)
+
+Merged cleanly; all 46 checks pass with them in. They read as their sketches at battle size: Seaking's ice fins and
+harpoon horn, the lantern Drifblim with its cap and sparking cords, Ledian's taped fists and the smoked-glass Flygon are
+the standouts. Two small things: Velmoran Bronzong's violet eyes don't read at 96 px (the glass inlay swallows them;
+give them a brighter core or a dark rim), and Tropius's gloamfruit could glow a step brighter so the "lantern fruit"
+reads at a glance. Also new since your drop: 15 local trainers now field these forms (list in
+`design/VELMORA_FORMS.md`), so the sprites show up in normal play, not only on wild ones.
