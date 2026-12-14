@@ -1689,3 +1689,55 @@ list reads so it no longer counts wild slots and items the player can't reach. W
 5. 821: the Coastwatch Archive Door tells the player "(Map 838 branch pending)".
 6. Low: 441 doors that only say they're locked, 11 map edges where a walkable road runs into the black past the next
    map, and speakers with no portrait art.
+
+---
+
+## 2026-12-14 (Claude): the Ring at the end of Act IV, strength by act, gym sims
+
+Reuben, 13:32: S band only in Act V, A in IV, B in III, C in II, D in I; a Pokémon's band is its **peak** Smogon tier
+since Gen 4; the Mega-Z Ring moves to the end of Act IV "behind a sidequest involving brann and wenlo where he forges
+the ring for you... blacksmith's pride"; and gym simulations with only what's available. SPINE Revision 26.
+
+**Done (mechanics, quests, gates, tests):**
+- **The Ring-Day still plays** (Ch14, Bastian, story_ch14's four scene parts unchanged), and the ring still sings,
+  but the note climbs and the band splits: Pip "it BROKE", Bastian "Split like a dropped bell... Take it back to him".
+  The PC gets the **Split Ring** (`SPLITRING`, new key item in `pbs/items_zpower.txt`) and the Aggronite.
+- **Blacksmith's Pride** (`AS_BLACKSMITHS_PRIDE`, Hearthguild Hall 244, from 13 badges): Brann sees his band split and
+  his pride won't stand it; he cuts a new band on the spot, then his tongs shake on the singing chip ("It's the coffee.
+  It's not the chip." Ch17's confession is the real reason), so he sends the PC to Wenlow, who pulled a slag splinter
+  out of his eye in the summer. Wenlow sets the chip at the Mirefen Infirmary with the tweezers from his bandage tin
+  ("It didn't even wobble!"). If the Sump Purge has begun (S146), Brann sets it alone, for the lad. Either way his
+  pride keeps it in the caldera ash until the PC has beaten Magnus's presses.
+- **The Forge Remembers** (`AS_FORGE_REMEMBERS`, 15 badges, rewritten): the Ring out of the ash, a line for Wenlow
+  (alive or not), the Cameruptite, and the stones in the Bag wake. `RING_BADGES = 15`.
+- Twelve stones and three crystals moved later so none powers up an answer to the next Warden when the Ring wakes it
+  and no S-rated Mega comes before Act V (`design/MEGA_EVOLUTION.md` top note and §5.1 "was N"). Their map events
+  keep their places; `mapgen/layouts/story_zzz_ring_gates.py` moves the badge check (and the number the event's own
+  message gives). Quests: the Old Pincer 16, the Brazier Writ 16, the Smile Behind the Glass 18.
+- `tools/harness/run_mega.rb` 93/93 with the new flow (both of Brann's roads), `run_trials.rb` 274/274; the Old Pincer (boss) is Lv 78 at 16 badges, like the Matriarch.
+
+**Yours (voice, art, maps):**
+1. **Voice the new lines** (functional drafts in `plugins/Prismfall Trials/114_Quests_Megas.rb`): the split at the end
+   of `:ringday`, all of `AS_BLACKSMITHS_PRIDE` (Brann, Wenlow), the new `AS_FORGE_REMEMBERS`. Keep `:ringday`'s three
+   top-level strings (story_ch14 plays the scene in four parts); stage directions are `{ :map => ... }`.
+2. **Art:** `Graphics/Items/SPLITRING.png` (a gold band split through, a colourless chip loose beside it). It shows the
+   fallback icon until then.
+3. **Staging, if you want it:** the band splitting has no visual yet (only Pip's and Bastian's lines carry it); the
+   forging at the anvil and Wenlow's setting are dialogue scenes on the talk events. A `pfm_ring_sings`-style beat for
+   the split, and a forge cutscene, would land them.
+4. **Carry the stone gates into your layouts** so the layer has nothing left to do: 681, 703, 732, 345, 752, 383, 804,
+   403, 805, 780, 785, 384 (the `badge_count >= N` in each Mega Stone / Z-Crystal event and its "(Requires N ...)").
+5. **Walkthrough:** `tools/walkthrough/template.md` and gen.py's stone chapters are updated; regenerate when you next run it.
+6. **Flag S179 `WENLOW_ALIVE` is never set by anything**, so 223's third Wenlow page never shows and
+   `CORVIN_INFIRMARY`'s `!switch(179)` is always true. Blacksmith's Pride uses S146 (`CH16_PURGE_BEGUN`, the page that
+   empties Wenlow's spot) instead. Either set S179 on at Wenlow's debut and off when Interlude IV ends, or retire it.
+7. **The availability floors:** 179 Pokémon come before their act under the new rule (`design/POKEMON_STRENGTH.md`,
+   the Sheet's "Too early"). Moving them is encounter and gift work; see the sims below before we pick which.
+
+**Gym sims** (`docs/GYM_SIMS.md`, `tools/harness/run_gym_sims.rb`, 24 fights a cell, Standard, AI on both sides):
+a careful (prepared) player wins 51% with the floors and 57% without; a casual (typical) team wins 2% / 5%. The floors
+cost most at **Rook** (46% -> 29%), **Brann** (58% -> 25%) and **Odessa** (62% -> 29%): their answers are A/B-band
+(Brann: Gyarados, Milotic, Mamoswine, Hippowdon, Vaporeon...; Odessa: Tyranitar, Magnezone, Jolteon, Aerodactyl...).
+**Corvin (29%), Magnus (17-21%) and Sigrun (8%) are hard with or without the floors.**
+Also fixed on the way: a base Essentials AI crash when a Trick Room user scores it under Tailwind
+(`~Prismfall Base Fixes/009_AI_TrickRoomSpeeds.rb`).

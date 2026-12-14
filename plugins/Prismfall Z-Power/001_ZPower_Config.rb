@@ -11,7 +11,7 @@
 #   * once per trainer per battle; the crystal is never used up and cannot be
 #     knocked off, stolen, swapped or flung
 #   * the player needs a ring: since SPINE Rev 23 that is the Warden's ring
-#     (MEGARING, from Bastian at 13 badges), the same one that opens Megas; the
+#     (MEGARING, forged by Brann at 15 badges), the same one that opens Megas; the
 #     old Z-Power Ring still counts for saves that hold it. NPC trainers only
 #     need the crystal on their Pokemon. Wild Pokemon never use Z-Power.
 #   * one Z-move per SIDE per battle (Prismfall Mega's Z_LIMIT); Megas are one per trainer (its LIMIT)
@@ -22,7 +22,7 @@
 # Elite Battle DX (see design/EEVEE_OCTAVE.md section 5.1).
 #===============================================================================
 module PrismfallZ
-  RING = :MEGARING            # the one ring (SPINE Rev 23): Bastian's, Ch14
+  RING = :MEGARING            # the one ring (SPINE Rev 23): Brann's, forged late in Act IV (AS_FORGE_REMEMBERS)
   LEGACY_RINGS = [:ZPOWERRING] # still accepted, so an old save that holds it loses nothing
 
   def self.player_ring?

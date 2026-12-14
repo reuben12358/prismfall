@@ -11,6 +11,18 @@
 > User (Rev 21): "see how late reborn/rejuv give out the mega ring, its usually like later gyms" and "Every important
 > story fight after level 50-55 ish should have mega evolutions", then, of Brann's Mega Camerupt: "he could have one as
 > long as its considered 'Weak'".
+> **2026-12-14 (user): "push mega-z-ring towards end of act 4 behind a sidequest involving brann and wenlo where he forges
+> the ring for you."** The Ring now comes at **15 badges** (after Magnus, before Nyx; cap 86). The Ring-Day (§4) still
+> plays after Gym 13 and the ring still sings, but it sings its band in half: Bastian gives the **Split Ring**
+> (`SPLITRING`). **Blacksmith's Pride** (`AS_BLACKSMITHS_PRIDE`, Hearthguild Hall 244, from 13 badges): Brann cuts a new
+> band, his tongs shake on the chip (Ch17's confession is why), and he sends the PC to Wenlow, whose steady hands set it
+> at the Mirefen Infirmary (223, `WENLOW_INFIRMARY`) before the Sump Purge (S146); after it, Brann sets it alone. His
+> pride keeps the ring until the PC has beaten Strade's presses: **The Forge Remembers** (`AS_FORGE_REMEMBERS`, 15
+> badges) hands over the Mega Ring and the Cameruptite. With only three Wardens left at the Ring, rule R4 for stones
+> and crystals looks one Warden ahead (`RING_HORIZON = 1`), and a Mega rated **S** by its peak Smogon tier since Gen 4
+> (`design/POKEMON_STRENGTH.md`) waits for Act V (`S_MEGA_BADGES = 16`). Twelve stones and three crystals moved later
+> (§5.1, "was N"; map events by `mapgen/layouts/story_zzz_ring_gates.py`).
+>
 > SPINE Rev 21: the Mega Ring comes **after Badge 13** (cap 63) from a story beat; earlier stones "hum and wait". From an
 > ace of about 50 (Gym 10 on) **every important story fight has a Mega**, any tier, before the player has a ring; below
 > that only a **weak** Mega, and only where the design calls for it. No theme exceptions. The Eevee Octave keeps Z.
@@ -205,6 +217,8 @@ Sigrun, Scolipede for Tamsin's Festival team. Their stones would go after badge 
 ---------------------------------------------------------------------------------------------------
 ## 4. The Mega Ring beat: "The Ring-Day" (Chapter 14, Cragholm, after Gym 13)
 
+> 2026-12-14: the Ring-Day now ends with the band split (the Split Ring); the Ring itself is Brann's, at 15 badges (see the note at the top). What follows is the Rev 21 design of the scene, which still plays as written up to the split.
+
 SPINE Rev 21 withdrew the Ch8 Ring-Day (7 badges); `story/archive/22_SCRIPT_CH8_withdrawn.md` keeps the old scene.
 
 - **When:** right after **Gym 13** (Bastian, Crystal Cavern, cap 63), **13 badges**, before Larch takes the badge case
@@ -254,43 +268,43 @@ SPINE Rev 21 withdrew the Ch8 Ring-Day (7 badges); `story/archive/22_SCRIPT_CH8_
 | 2 | Glalitite | Mega Glalie (Ice) | The Tally, rank 3 (Harpooner) (306) | Trial rank reward `ISENMAR` | was 11, Frostfang Pass 2F |
 | 3 | Ampharosite | Mega Ampharos (Electric/Dragon) | Ferrow Lighthouse lamp room: Hesper's lamp lens (106) | quest `EL_LAMP_LENS` |  |
 | 8 | Sceptilite | Mega Sceptile (Grass/Dragon) | The Royal Chase, the old hunting lodge's mantel (682) | item |  |
-| 8 | Blastoisinite | Mega Blastoise (Water) | Prism Falls, behind the falls (Surf) (681) | hidden item |  |
 | 9 | Venusaurite | Mega Venusaur (Grass/Poison) | The Heartgarden, Verdance: Juno, after J3 (294) | story gift `EL_BRIDE_TREE_HEART` |  |
-| 9 | Beedrillite | Mega Beedrill (Bug/Poison) | Gossamer Heartwood, inside the old hive (703) | hidden item |  |
-| 10 | Altarianite | Mega Altaria (Dragon/Fairy) | The Tetherline, a cloud-nest on a tether pylon (732) | item |  |
 | 10 | Slowbronite | Mega Slowbro (Water/Psychic) | Ebbmouth Sea Grotto, the tide-pool shelf (723) | hidden item |  |
-| 12 | Alakazite | Mega Alakazam (Psychic) | Lucent Athenaeum, the Sealed Stacks: the Unread Shelf (345) | **puzzle** |  |
 | 12 | Aerodactylite | Mega Aerodactyl (Rock/Flying) | Sahar's Dig Lab, Duneholt: bring her a revived Aerodactyl (209) | quest `OS_AMBER_AGAIN` |  |
-| 12 | Pinsirite | Mega Pinsir (Bug/Flying) | Gossamer Heartwood: the Old Pincer (703) | **boss** `EL_OLD_PINCER` |  |
-| **13** | **Aggronite** (+ **Mega Ring**) | Mega Aggron (Steel) | Cragholm Lift Galleries, Bastian's lamp-room in the deep seams: with the Mega Ring (363) | story gift `OS_RING_DAY` | was 7, Brann (244) |
-| 13 | Gardevoirite | Mega Gardevoir (Psychic/Fairy) | The Looking-Glass Wood, the heart of the mirror maze (752) | **puzzle** |  |
-| 13 | Mawilite | Mega Mawile (Steel/Fairy) | The Speculum, Lucent: the smile behind the glass (Rite of Reflection rank 2) (346) | quest `AN_SMILE_BEHIND_GLASS` |  |
-| 13 | Scizorite | Mega Scizor (Bug/Steel) | Vane Hall, Gravenmoor: Morwen Vane's trophy case (383) | item |  |
+| **13** | **Aggronite** (+ the **Split Ring**) | Mega Aggron (Steel) | Cragholm Lift Galleries, Bastian's lamp-room in the deep seams: with the split ring (363) | story gift `OS_RING_DAY` | was 7, Brann (244) |
 | 13 | Abomasite | Mega Abomasnow (Grass/Ice) | The Hoarwood, under the frost-giant pine (701) | hidden item |  |
 | 14 | Absolite | Mega Absol (Dark) | The Slag Mesa, under the warning-cairn on the mesa's lip (801) | hidden item | was 2, Frostwick Pass |
-| 14 | Sablenite | Mega Sableye (Dark/Ghost) | Barrow of the Wardens, a looted grave-niche the Sableye mine for its gems (804) | hidden item | was 8, Grudgestone Quarry |
 | 14 | Banettite | Mega Banette (Ghost) | Thistledown Manor attic: the doll who waited (547) | quest `EL_DOLL_WHO_WAITED` | was 9 |
 | 14 | Pidgeotite | Mega Pidgeot (Normal/Flying) | Gale Post Hall, Skyreach: the dead-letter bag (325) | quest `ZE_RETURN_TO_SENDER` | was 10 |
-| 14 | Metagrossite | Mega Metagross (Steel/Psychic) | Strade Works Foundry Floor, the sorting-line puzzle (403) | **puzzle** |  |
-| 14 | Gengarite | Mega Gengar (Ghost/Poison) | Barrow Sanctum, the altar of the nameless Warden (805) | item |  |
 | 15 | Sharpedonite | Mega Sharpedo (Water/Dark) | Underveil Sump Docks, a harpooned Sharpedo jaw in the net-loft (424) | hidden item | was 2, Tally rank 3 |
 | 15 | Swampertite | Mega Swampert (Water/Ground) | The Drownings, a mud-bank islet (Surf) (821) | hidden item | was 8, the Rootdeep |
 | 15 | Charizardite Y | Mega Charizard Y (Fire/Flying) | The Brink, the wind-scoured ledge above the drop (832) | hidden item | was 10, Cloudstair Summit |
-| 15 | Cameruptite | Mega Camerupt (Fire/Ground) | Hearthguild Hall, Cindervault: Brann's spare (244) | quest `AS_FORGE_REMEMBERS` | was 10 |
+| 15 | Cameruptite | Mega Camerupt (Fire/Ground) | Hearthguild Hall, Cindervault: Brann's spare, with the **Mega Ring** (244) | quest `AS_FORGE_REMEMBERS` | was 10 |
 | 15 | Charizardite X | Mega Charizard X (Fire/Dragon) | Pyre Keep Dragon Roosts: Old Cinder, a retired Legion war-Charizard (248) | **boss** `AS_OLD_CINDER` | was 11 |
 | 15 | Gyaradosite | Mega Gyarados (Water/Dark) | Aurelia - Drowned Spires, the flooded bell (Dive) (824) | hidden item |  |
 | 15 | Houndoominite | Mega Houndoom (Dark/Fire) | Underveil Moon Market: the Barons' kennel (Gutter Book) (423) | quest `NA_MOON_MARKET_DOGS` |  |
 | 15 | Tyranitarite | Mega Tyranitar (Rock/Dark) | Cragholm rack: the tyrant's heart (Rolls of Unearthing rank 2) (360) | quest `OS_TYRANT_HEART` |  |
 | 15 | Garchompite | Mega Garchomp (Dragon/Ground) | The Dry Tide, a sand-sunk caravan (810) | hidden item |  |
-| 15 | Salamencite | Mega Salamence (Dragon/Flying) | The Crucible, Cindervault: the brazier writ (Trial by Flames rank 2) (240) | quest `AS_BRAZIER_WRIT` |  |
+| 16 | Blastoisinite | Mega Blastoise (Water) | Prism Falls, behind the falls (Surf) (681) | hidden item | was 8 (Ring at 15, 2026-12-14) |
+| 16 | Altarianite | Mega Altaria (Dragon/Fairy) | The Tetherline, a cloud-nest on a tether pylon (732) | item | was 10 (Ring at 15, 2026-12-14) |
+| 16 | Alakazite | Mega Alakazam (Psychic) | Lucent Athenaeum, the Sealed Stacks: the Unread Shelf (345) | **puzzle** | was 12 (Ring at 15, 2026-12-14) |
+| 16 | Pinsirite | Mega Pinsir (Bug/Flying) | Gossamer Heartwood: the Old Pincer (703) | **boss** `EL_OLD_PINCER` | was 12 (Ring at 15, 2026-12-14) |
+| 16 | Gardevoirite | Mega Gardevoir (Psychic/Fairy) | The Looking-Glass Wood, the heart of the mirror maze (752) | **puzzle** | was 13 (Ring at 15, 2026-12-14) |
+| 16 | Sablenite | Mega Sableye (Dark/Ghost) | Barrow of the Wardens, a looted grave-niche the Sableye mine for its gems (804) | hidden item | was 8, Grudgestone Quarry; was 14 (Ring at 15, 2026-12-14) |
+| 16 | Salamencite | Mega Salamence (Dragon/Flying) | The Crucible, Cindervault: the brazier writ (Trial by Flames rank 2) (240) | quest `AS_BRAZIER_WRIT` | was 15 (Ring at 15, 2026-12-14) |
 | 16 | Galladite | Mega Gallade (Psychic/Fighting) | The Gloamwood Verge, the knight's barrow (841) | item |  |
 | 16 | Medichamite | Mega Medicham (Fighting/Psychic) | The Iron Pit, the meditation shelf above the top tier (Rock Climb) (263) | hidden item |  |
 | 16 | Heracronite | Mega Heracross (Bug/Fighting) | Gossamer Wood, the old sap tree (524) | hidden item |  |
 | 16 | Lopunnite | Mega Lopunny (Normal/Fighting) | Pell Playhouse, the Grand Stage: Dorian's encore (154) | quest `EL_ENCORE` |  |
 | 16 | Kangaskhanite | Mega Kangaskhan (Normal) | Frostflat Causeway: the Causeway Matriarch (560) | **boss** `IS_CAUSEWAY_MATRIARCH` |  |
+| 17 | Beedrillite | Mega Beedrill (Bug/Poison) | Gossamer Heartwood, inside the old hive (703) | hidden item | was 9 (Ring at 15, 2026-12-14) |
+| 17 | Scizorite | Mega Scizor (Bug/Steel) | Vane Hall, Gravenmoor: Morwen Vane's trophy case (383) | item | was 13 (Ring at 15, 2026-12-14) |
+| 17 | Metagrossite | Mega Metagross (Steel/Psychic) | Strade Works Foundry Floor, the sorting-line puzzle (403) | **puzzle** | was 14 (Ring at 15, 2026-12-14) |
+| 17 | Gengarite | Mega Gengar (Ghost/Poison) | Barrow Sanctum, the altar of the nameless Warden (805) | item | was 14 (Ring at 15, 2026-12-14) |
 | 17 | Steelixite | Mega Steelix (Steel/Ground) | Wyrmscar Rift, an iron-snake's shed skin in the rift wall (864) | hidden item | was 4, Static Tunnels |
 | 17 | Blazikenite | Mega Blaziken (Fire/Fighting) | Thornwatch, the war-brazier on the gate tower (870) | hidden item |  |
 | 17 | Lucarionite | Mega Lucario (Fighting/Steel) | The Last Rung, Ironreach: the Memory Kata (Gutter Book rank 2) (260) | quest `NA_MEMORY_KATA` |  |
+| 18 | Mawilite | Mega Mawile (Steel/Fairy) | The Speculum, Lucent: the smile behind the glass (Rite of Reflection rank 2) (346) | quest `AN_SMILE_BEHIND_GLASS` | was 13 (Ring at 15, 2026-12-14) |
 | 18 | Audinite | Mega Audino (Normal/Fairy) | Corvin Mott's Infirmary, Mirefen: Corvin (post-game) (223) | quest `NA_BEDSIDE_MANNER` | was 8 |
 | 18 | Latiasite | Mega Latias (Dragon/Psychic) | Shardfall Isles, the eon nest (post-game) (905) | item |  |
 | 18 | Latiosite | Mega Latios (Dragon/Psychic) | Shardfall Isles, the eon nest (post-game) (905) | item |  |

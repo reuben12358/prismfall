@@ -20,11 +20,22 @@
 # Events: :prismfall_mega_evolved (battle, battler, old_ability_id)
 #===============================================================================
 module PrismfallMega
-  RING = :MEGARING          # the base project's Mega Ring (Flags = KeyItem,MegaRing). Bastian gives it in Chapter 14.
+  RING = :MEGARING          # the base project's Mega Ring (Flags = KeyItem,MegaRing). Brann forges it (late Act IV).
                             # SPINE Rev 23: the same ring wakes Z-crystals (PrismfallZ::RING is this item too).
-  # The Ring beat (SPINE Revision 21, "like Reborn and Rejuvenation": Reborn's Mega-Z Ring after Badge 13 at the
-  # earliest, Rejuvenation's at about 14): Cragholm, after Gym 13 (cap 63, before Gym 14). Quest OS_RING_DAY.
-  RING_BADGES = 13
+  # The Ring (Reuben, 2026-12-14: "push mega-z-ring towards end of act 4 behind a sidequest involving brann and wenlo
+  # where he forges the ring for you"). The Ring-Day (Ch14, Cragholm, after Gym 13, quest OS_RING_DAY) still hands the
+  # PC Brann's old ring and it still sings, but the band splits: Bastian gives the SPLITRING. "Blacksmith's Pride"
+  # (AS_BLACKSMITHS_PRIDE): Brann cuts a new band, his hands won't hold steady on the singing chip, and Wenlow sets it
+  # at the Mirefen Infirmary (Brann does it alone if Wenlow is gone). Brann won't hand his best work over until the PC
+  # has beaten Magnus's press-steel: "The Forge Remembers" (AS_FORGE_REMEMBERS) gives the Ring at 15 badges, before
+  # Gym 16 (stage 15, Underveil; cap 86).
+  RING_BADGES = 15
+  SPLIT_RING = :SPLITRING   # Brann's old ring with its band split, from the Ring-Day to the forge (does nothing)
+  # Rule R4 for stones and crystals with the Ring this late: when one becomes usable (at max(its badges, RING_BADGES))
+  # it must not power up an answer to the NEXT Warden (one, not the gifts' two: only three Wardens are left at the
+  # Ring), and a Mega rated S (design/POKEMON_STRENGTH.md, peak Smogon tier since Gen 4) waits for Act V (16 badges).
+  RING_HORIZON = 1
+  S_MEGA_BADGES = 16
 
   # :trainer = one Mega per trainer per battle (Essentials' rule; Prismfall's since 2026-11-25, so both trainers of a
   # tag pair can Mega: every Ch21 tag foe is written with one). :side = one per side (the SPINE Rev 20 rule, kept
@@ -52,7 +63,7 @@ module PrismfallMega
 
   # Shown once when the player picks up a Z-crystal before the Ring.
   CRYSTAL_TEASER_TEXT = "The crystal is cold, and it rings very faintly against your fingers... then it falls silent, as if listening for something."
-  # Shown once when the player picks up a Mega Stone before the Ring (13 badges).
+  # Shown once when the player picks up a Mega Stone before the Ring (15 badges).
   TEASER_TEXT = "The stone is warm, and it hums faintly in your hand... then goes quiet, as if it were waiting for something."
 
   #-----------------------------------------------------------------------------
@@ -62,37 +73,27 @@ module PrismfallMega
   #   :map     map id (design/maps.json), :where (text), :source (quest id, Trial, event key)
   # The headless test (tools/harness/run_mega.rb) checks every entry against the Warden answers (rule R4 with the
   # Ring: a stone obtained at b badges is usable at max(b, RING_BADGES) and must not power up a type that answers
-  # the next two Wardens), against the quests that hand it out, and against design/TRIAL_EVENTS.yaml ("Mega Evolution" maps).
+  # the next RING_HORIZON Wardens; an S-rated Mega not before S_MEGA_BADGES), against the quests that hand it out, and
+  # against design/TRIAL_EVENTS.yaml ("Mega Evolution" maps). The map events are gated by story_zzz_ring_gates.py.
   #-----------------------------------------------------------------------------
   STONES = {
-    # Before the Ring (13 badges): "they hum and wait", as in Reborn. Only stones whose types answer neither Warden 14
-    # (Ghost) nor Warden 15 (Steel) may come this early: they all become usable at 13 (SPINE Revision 21).
+    # Before the Ring (15 badges): "they hum and wait", as in Reborn. They all become usable at 15, so none may answer
+    # Warden 16 (Nyx, Dark: Fighting, Bug, Fairy) or be rated S (2026-12-14; SPINE Revision 21 had the Ring at 13).
     :MANECTITE     => { :badges => 2,  :how => :rank,   :map => 194, :where => "The Prize Exchange, rank 3 (Fellow)", :source => :ZENITH },
     :GLALITITE     => { :badges => 2,  :how => :rank,   :map => 306, :where => "The Tally, rank 3 (Harpooner)", :source => :ISENMAR },
     :AMPHAROSITE   => { :badges => 3,  :how => :quest,  :map => 106, :where => "Ferrow Lighthouse lamp room: Hesper's lamp lens", :source => :EL_LAMP_LENS },
     :SCEPTILITE    => { :badges => 8,  :how => :item,   :map => 682, :where => "The Royal Chase, the old hunting lodge's mantel", :source => :MEGA_STONE_SCEPTILITE },
-    :BLASTOISINITE => { :badges => 8,  :how => :hidden, :map => 681, :where => "Prism Falls, behind the falls (Surf)", :source => :MEGA_STONE_BLASTOISINITE },
     :VENUSAURITE   => { :badges => 9,  :how => :story,  :map => 294, :where => "The Heartgarden, Verdance: Juno, after J3", :source => :EL_BRIDE_TREE_HEART },
-    :BEEDRILLITE   => { :badges => 9,  :how => :hidden, :map => 703, :where => "Gossamer Heartwood, inside the old hive", :source => :MEGA_STONE_BEEDRILLITE },
-    :ALTARIANITE   => { :badges => 10, :how => :item,   :map => 732, :where => "The Tetherline, a cloud-nest on a tether pylon", :source => :MEGA_STONE_ALTARIANITE },
     :SLOWBRONITE   => { :badges => 10, :how => :hidden, :map => 723, :where => "Ebbmouth Sea Grotto, the tide-pool shelf", :source => :MEGA_STONE_SLOWBRONITE },
-    :ALAKAZITE     => { :badges => 12, :how => :puzzle, :map => 345, :where => "Lucent Athenaeum, the Sealed Stacks: the Unread Shelf", :source => :MEGA_STONE_ALAKAZITE },
     :AERODACTYLITE => { :badges => 12, :how => :quest,  :map => 209, :where => "Sahar's Dig Lab, Duneholt: bring her a revived Aerodactyl", :source => :OS_AMBER_AGAIN },
-    :PINSIRITE     => { :badges => 12, :how => :boss,   :map => 703, :where => "Gossamer Heartwood: the Old Pincer", :source => :EL_OLD_PINCER },
-    # The Ring (13 badges): Cragholm, after Gym 13
+    # 13 badges: the Ring-Day (Cragholm, after Gym 13), where Bastian gives the split ring and an iron heart to go with it
     :AGGRONITE     => { :badges => 13, :how => :story,  :map => 363, :where => "Cragholm Lift Galleries, Bastian's lamp-room in the deep seams: with the Mega Ring", :source => :OS_RING_DAY },
-    :GARDEVOIRITE  => { :badges => 13, :how => :puzzle, :map => 752, :where => "The Looking-Glass Wood, the heart of the mirror maze", :source => :MEGA_STONE_GARDEVOIRITE },
-    :MAWILITE      => { :badges => 13, :how => :quest,  :map => 346, :where => "The Speculum, Lucent: the smile behind the glass (Rite of Reflection rank 2)", :source => :AN_SMILE_BEHIND_GLASS },
-    :SCIZORITE     => { :badges => 13, :how => :item,   :map => 383, :where => "Vane Hall, Gravenmoor: Morwen Vane's trophy case", :source => :MEGA_STONE_SCIZORITE },
     :ABOMASITE     => { :badges => 13, :how => :hidden, :map => 701, :where => "The Hoarwood, under the frost-giant pine", :source => :MEGA_STONE_ABOMASITE },
-    # 14 badges (after Ysolde): Dark, Ghost and Normal Megas no longer answer the next two Wardens
+    # 14 badges (after Ysolde)
     :ABSOLITE      => { :badges => 14, :how => :hidden, :map => 801, :where => "The Slag Mesa, under the warning-cairn on the mesa's lip", :source => :MEGA_STONE_ABSOLITE },
-    :SABLENITE     => { :badges => 14, :how => :hidden, :map => 804, :where => "Barrow of the Wardens, a looted grave-niche the Sableye mine for its gems", :source => :MEGA_STONE_SABLENITE },
     :BANETTITE     => { :badges => 14, :how => :quest,  :map => 547, :where => "Thistledown Manor attic: the doll who waited", :source => :EL_DOLL_WHO_WAITED },
     :PIDGEOTITE    => { :badges => 14, :how => :quest,  :map => 325, :where => "Gale Post Hall, Skyreach: the dead-letter bag", :source => :ZE_RETURN_TO_SENDER },
-    :METAGROSSITE  => { :badges => 14, :how => :puzzle, :map => 403, :where => "Strade Works Foundry Floor, the sorting-line puzzle", :source => :MEGA_STONE_METAGROSSITE },
-    :GENGARITE     => { :badges => 14, :how => :item,   :map => 805, :where => "Barrow Sanctum, the altar of the nameless Warden", :source => :MEGA_STONE_GENGARITE },
-    # 15 badges (after Magnus): Fire and Ground Megas
+    # 15 badges (after Magnus): the Ring (Brann's, AS_FORGE_REMEMBERS) and the Fire, Ground and Water Megas
     :SHARPEDONITE  => { :badges => 15, :how => :hidden, :map => 424, :where => "Underveil Sump Docks, a harpooned Sharpedo jaw in the net-loft", :source => :MEGA_STONE_SHARPEDONITE },
     :SWAMPERTITE   => { :badges => 15, :how => :hidden, :map => 821, :where => "The Drownings, a mud-bank islet (Surf)", :source => :MEGA_STONE_SWAMPERTITE },
     :CHARIZARDITEY => { :badges => 15, :how => :hidden, :map => 832, :where => "The Brink, the wind-scoured ledge above the drop", :source => :MEGA_STONE_CHARIZARDITEY },
@@ -102,24 +103,36 @@ module PrismfallMega
     :HOUNDOOMINITE => { :badges => 15, :how => :quest,  :map => 423, :where => "Underveil Moon Market: the Barons' kennel (Gutter Book)", :source => :NA_MOON_MARKET_DOGS },
     :TYRANITARITE  => { :badges => 15, :how => :quest,  :map => 360, :where => "Cragholm rack: the tyrant's heart (Rolls of Unearthing rank 2)", :source => :OS_TYRANT_HEART },
     :GARCHOMPITE   => { :badges => 15, :how => :hidden, :map => 810, :where => "The Dry Tide, a sand-sunk caravan", :source => :MEGA_STONE_GARCHOMPITE },
-    :SALAMENCITE   => { :badges => 15, :how => :quest,  :map => 240, :where => "The Crucible, Cindervault: the brazier writ (Trial by Flames rank 2)", :source => :AS_BRAZIER_WRIT },
+    # 16 badges (Act V, after Nyx): the S-rated Megas, and the Bug and Fairy ones (Celestine's Fairy answers only Poison and Steel)
+    :BLASTOISINITE => { :badges => 16, :how => :hidden, :map => 681, :where => "Prism Falls, behind the falls (Surf)", :source => :MEGA_STONE_BLASTOISINITE },
+    :ALTARIANITE   => { :badges => 16, :how => :item,   :map => 732, :where => "The Tetherline, a cloud-nest on a tether pylon", :source => :MEGA_STONE_ALTARIANITE },
+    :ALAKAZITE     => { :badges => 16, :how => :puzzle, :map => 345, :where => "Lucent Athenaeum, the Sealed Stacks: the Unread Shelf", :source => :MEGA_STONE_ALAKAZITE },
+    :PINSIRITE     => { :badges => 16, :how => :boss,   :map => 703, :where => "Gossamer Heartwood: the Old Pincer", :source => :EL_OLD_PINCER },
+    :GARDEVOIRITE  => { :badges => 16, :how => :puzzle, :map => 752, :where => "The Looking-Glass Wood, the heart of the mirror maze", :source => :MEGA_STONE_GARDEVOIRITE },
+    :SABLENITE     => { :badges => 16, :how => :hidden, :map => 804, :where => "Barrow of the Wardens, a looted grave-niche the Sableye mine for its gems", :source => :MEGA_STONE_SABLENITE },
+    :SALAMENCITE   => { :badges => 16, :how => :quest,  :map => 240, :where => "The Crucible, Cindervault: the brazier writ (Trial by Flames rank 2)", :source => :AS_BRAZIER_WRIT },
     :GALLADITE     => { :badges => 16, :how => :item,   :map => 841, :where => "The Gloamwood Verge, the knight's barrow", :source => :MEGA_STONE_GALLADITE },
     :MEDICHAMITE   => { :badges => 16, :how => :hidden, :map => 263, :where => "The Iron Pit, the meditation shelf above the top tier (Rock Climb)", :source => :MEGA_STONE_MEDICHAMITE },
     :HERACRONITE   => { :badges => 16, :how => :hidden, :map => 524, :where => "Gossamer Wood, the old sap tree", :source => :MEGA_STONE_HERACRONITE },
     :LOPUNNITE     => { :badges => 16, :how => :quest,  :map => 154, :where => "Pell Playhouse, the Grand Stage: Dorian's encore", :source => :EL_ENCORE },
     :KANGASKHANITE => { :badges => 16, :how => :boss,   :map => 560, :where => "Frostflat Causeway: the Causeway Matriarch", :source => :IS_CAUSEWAY_MATRIARCH },
-    # 17 badges: Steel/Ground is safe only before the last Warden (Dragon)
+    # 17 badges (after Celestine): Steel and Poison no longer answer the next Warden (Sigrun, Dragon)
+    :BEEDRILLITE   => { :badges => 17, :how => :hidden, :map => 703, :where => "Gossamer Heartwood, inside the old hive", :source => :MEGA_STONE_BEEDRILLITE },
+    :SCIZORITE     => { :badges => 17, :how => :item,   :map => 383, :where => "Vane Hall, Gravenmoor: Morwen Vane's trophy case", :source => :MEGA_STONE_SCIZORITE },
+    :METAGROSSITE  => { :badges => 17, :how => :puzzle, :map => 403, :where => "Strade Works Foundry Floor, the sorting-line puzzle", :source => :MEGA_STONE_METAGROSSITE },
+    :GENGARITE     => { :badges => 17, :how => :item,   :map => 805, :where => "Barrow Sanctum, the altar of the nameless Warden", :source => :MEGA_STONE_GENGARITE },
     :STEELIXITE    => { :badges => 17, :how => :hidden, :map => 864, :where => "Wyrmscar Rift, an iron-snake's shed skin in the rift wall", :source => :MEGA_STONE_STEELIXITE },
     :BLAZIKENITE   => { :badges => 17, :how => :hidden, :map => 870, :where => "Thornwatch, the war-brazier on the gate tower", :source => :MEGA_STONE_BLAZIKENITE },
     :LUCARIONITE   => { :badges => 17, :how => :quest,  :map => 260, :where => "The Last Rung, Ironreach: the Memory Kata (Gutter Book rank 2)", :source => :NA_MEMORY_KATA },
-    # Post-game (Normal/Fairy answers Ysolde, Nyx and Sigrun: Audino waits for the eighteenth badge)
+    # Post-game (Fairy answers Sigrun: Mawile and Audino wait for the eighteenth badge)
+    :MAWILITE      => { :badges => 18, :how => :quest,  :map => 346, :where => "The Speculum, Lucent: the smile behind the glass (Rite of Reflection rank 2)", :source => :AN_SMILE_BEHIND_GLASS },
     :AUDINITE      => { :badges => 18, :how => :quest,  :map => 223, :where => "Corvin Mott's Infirmary, Mirefen: Wenlow (post-game)", :source => :NA_BEDSIDE_MANNER },
     :LATIASITE     => { :badges => 18, :how => :item,   :map => 905, :where => "Shardfall Isles, the eon nest (post-game)", :source => :MEGA_STONE_LATIASITE },
     :LATIOSITE     => { :badges => 18, :how => :item,   :map => 905, :where => "Shardfall Isles, the eon nest (post-game)", :source => :MEGA_STONE_LATIOSITE }
   }.freeze
   #-----------------------------------------------------------------------------
   # Z-crystal distribution (SPINE Rev 23, design/Z_MOVES.md section 3): the same keys as STONES, the same rule R4 (the
-  # crystal's type must not answer the next two Wardens when it becomes usable, at max(badges, RING_BADGES)), checked by
+  # crystal's type must not answer the next RING_HORIZON Wardens when it becomes usable, at max(badges, RING_BADGES)), checked by
   # tools/harness/run_mega.rb. The Eevium Z is the Eevee Octave's reward (Ch20) and isn't listed.
   #-----------------------------------------------------------------------------
   Z_CRYSTALS = {
@@ -129,11 +142,8 @@ module PrismfallMega
     :ROCKIUMZ    => { :badges => 8,  :how => :hidden, :map => 685, :where => "Grudgestone Quarry B1F, the gem seam", :source => :Z_CRYSTAL_ROCKIUMZ },
     :GRASSIUMZ   => { :badges => 8,  :how => :hidden, :map => 680, :where => "The Rootdeep, a root-wrapped ledge on the underground river (Surf)", :source => :Z_CRYSTAL_GRASSIUMZ },
     :FLYINIUMZ   => { :badges => 10, :how => :hidden, :map => 726, :where => "Cloudstair Summit, the wind-scoured ledge", :source => :Z_CRYSTAL_FLYINIUMZ },
-    # 13 badges: the Ring
+    # 13 badges
     :PSYCHIUMZ   => { :badges => 13, :how => :hidden, :map => 781, :where => "Hindmoor, the humming standing stone", :source => :Z_CRYSTAL_PSYCHIUMZ },
-    :BUGINIUMZ   => { :badges => 13, :how => :hidden, :map => 780, :where => "The Jawbone Ridge, in the resin of a dead tree", :source => :Z_CRYSTAL_BUGINIUMZ },
-    :FAIRIUMZ    => { :badges => 13, :how => :hidden, :map => 785, :where => "Darkglass Mine B1F, a pink glint under the shot-out lamps", :source => :Z_CRYSTAL_FAIRIUMZ },
-    :MIMIKIUMZ   => { :badges => 13, :how => :item,   :map => 384, :where => "Lantern Hospice, Gravenmoor: a Pikachu-shaped rag doll on an empty cot", :source => :Z_CRYSTAL_MIMIKIUMZ },
     # 14 badges
     :POISONIUMZ  => { :badges => 14, :how => :hidden, :map => 811, :where => "The Smokestack Parade, a soot-black vent", :source => :Z_CRYSTAL_POISONIUMZ },
     :GHOSTIUMZ   => { :badges => 14, :how => :quest,  :map => 547, :where => "Thistledown Manor attic: the doll who waited (with the Banettite)", :source => :EL_DOLL_WHO_WAITED },
@@ -144,7 +154,10 @@ module PrismfallMega
     :DARKINIUMZ  => { :badges => 15, :how => :quest,  :map => 423, :where => "Underveil Moon Market: the Barons' kennel (with the Houndoominite)", :source => :NA_MOON_MARKET_DOGS },
     :DRAGONIUMZ  => { :badges => 15, :how => :boss,   :map => 248, :where => "Pyre Keep Dragon Roosts: Old Cinder's harness (with the Charizardite X)", :source => :AS_OLD_CINDER },
     :WATERIUMZ   => { :badges => 15, :how => :hidden, :map => 822, :where => "Under the Drownings, a drowned shrine (Dive)", :source => :Z_CRYSTAL_WATERIUMZ },
-    # 16-17 badges
+    # 16-17 badges (the Bug and Fairy crystals wait for Nyx)
+    :BUGINIUMZ   => { :badges => 16, :how => :hidden, :map => 780, :where => "The Jawbone Ridge, in the resin of a dead tree", :source => :Z_CRYSTAL_BUGINIUMZ },
+    :FAIRIUMZ    => { :badges => 16, :how => :hidden, :map => 785, :where => "Darkglass Mine B1F, a pink glint under the shot-out lamps", :source => :Z_CRYSTAL_FAIRIUMZ },
+    :MIMIKIUMZ   => { :badges => 16, :how => :item,   :map => 384, :where => "Lantern Hospice, Gravenmoor: a Pikachu-shaped rag doll on an empty cot", :source => :Z_CRYSTAL_MIMIKIUMZ },
     :NORMALIUMZ  => { :badges => 16, :how => :quest,  :map => 154, :where => "Pell Playhouse: Dorian's encore (with the Lopunnite)", :source => :EL_ENCORE },
     :SNORLIUMZ   => { :badges => 16, :how => :item,   :map => 850, :where => "Mothwell, the hay barn with a Snorlax-sized dent", :source => :Z_CRYSTAL_SNORLIUMZ },
     :FIGHTINIUMZ => { :badges => 17, :how => :quest,  :map => 260, :where => "The Last Rung, Ironreach: the Memory Kata (with the Lucarionite)", :source => :NA_MEMORY_KATA }

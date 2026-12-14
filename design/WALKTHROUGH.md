@@ -124,7 +124,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **Dive (HM06)** | Cogsworth's bathysphere works, after Badge 15 Magnus (Ch16) | **15 badges** (Magnus) |
 
 - **Fishing Rods:** **Old Rod** from Fisherman Odo (Ferrow's Landing, Ch1); **Good Rod** from the Anglers' Guildmaster (Ebbmouth, Ch4); **Super Rod** from Rimeholt's ice-fisher (Ch11).
-- **Mega Evolution & Z-Moves:** Share a single **Warden's Ring (Mega Ring)**, gifted by Bastian Ore on Ring-Day after Badge 13 in Cragholm (Ch14, `OS_RING_DAY`). Mega Stones and Z-Crystals found earlier hum and wait in your Bag until Ring-Day.
+- **Mega Evolution & Z-Moves:** Share a single **Warden's Ring (Mega Ring)**. On Ring-Day after Badge 13 in Cragholm (Ch14, `OS_RING_DAY`) Bastian Ore gives you Brann's old ring, and it sings its band in half (the **Split Ring**). In **Blacksmith's Pride** (`AS_BLACKSMITHS_PRIDE`) Brann cuts a new band at the Hearthguild Hall and Wenlow sets the chip at the Mirefen Infirmary (before the Sump Purge; Brann sets it alone after); **The Forge Remembers** (`AS_FORGE_REMEMBERS`) hands you the Mega Ring after Badge 15 Magnus. Mega Stones and Z-Crystals found earlier hum and wait in your Bag until then.
 
 ## Chapter index
 
@@ -144,7 +144,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **11** | The Thaw | **10 Anja Sorrel**, Rimeholt (Rime Seal) | 68 | The Thaw & **Kyogre**; Isenmar–Ashkaar Pokémon War declared; Ebbmouth Strike |
 | **12** | Dead Letters | **11 Odessa Gale**, Skyreach (Gale Seal, Double) | 72 | **The Larch Papers** broadcast; Plate Splitter false flag; K5 (Dead-Letter Archive); Interlude III |
 | **13** | Behind the Glass | **12 Ilsa Marr**, Lucent (Lucid Seal) | 76 | AF 290 Mindscape memory; Rowan's Tribunal & Kaito's Marrowgate confession; **The Fault** *(Tier 1 Ruin entry at Map 743)* |
-| **14** | The Deep Seams | **13 Bastian Ore**, Cragholm (Seam Seal) | 80 | Bastian's AF 290 eyewitness account; **Ring-Day (Mega Ring + Aggronite)**; Badge-case telemetry; **Groudon** |
+| **14** | The Deep Seams | **13 Bastian Ore**, Cragholm (Seam Seal) | 80 | Bastian's AF 290 eyewitness account; **Ring-Day (Split Ring + Aggronite)**; Badge-case telemetry; **Groudon** |
 | **15** | The Hollow Cathedral | **14 Ysolde Ashgrave**, Gravenmoor (Candle Seal) | 83 | Morwen's Chandelure echo; K6 shatters; **Giratina** in Reverse Depths |
 | **16** | Clear Air | **15 Magnus Strade**, Cogsworth (Gear Seal) | 86 | Arbiter blueprints & **Zekrom freed**; Interlude IV (**Wenlow's Protect sacrifice** in the Sump Raid) |
 | **17** | The Drowned Crown | **16 Nyx Calloway**, Underveil (Umbra Seal, Double) | 88 | Nadir independence; **Drowned Aurelia Sun Court** & Legend Plate splinter; Voss's offer *(Tier 2 Hard PONR Ruin lock at Map 826)* |
@@ -1216,7 +1216,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Greavard "Bracken"** Lv 20 (Fluffy): battle, the old den on the Wolfsrime.
 - **Wailmer** Lv 32 (Water Veil): gift, Ebbmouth Harbour.
 
-**Mega Stones and Z-Crystals (hum and wait until Badge 13 Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring, Badge 15):**
 
 - **Icium Z** (Z-crystal, from Badge 2): Frostwick Pass, the avalanche gully (Rock Smash) (map 577). hidden; "rings and waits".
 
@@ -1406,7 +1406,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Galarian Corsola** Lv 24 (Cursed Body): battle, Ebb Hollow, over the last boundary stone by the eel-weir (Bleed).
 - **Porygon** Lv 24 (Download): gift, the helpdesk in the Meridian Spire lobby.
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 - **Ampharosite** (Mega Stone, from Badge 3): Ferrow Lighthouse lamp room: Hesper's lamp lens (map 106). quest EL_LAMP_LENS.
 
@@ -1509,7 +1509,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Pichu "Spark"** Lv 25 (Lightning Rod): gift, Dex's shrine in the Shattered Lowlight.
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 - **Manectite** (Mega Stone, from Badge 2): The Prize Exchange, rank 3 (Fellow) (map 194). Trial rank reward ZENITH.
 
@@ -1749,7 +1749,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trapinch** Lv 27 (Sheer Force): gift, Copperdune.
 - **Galarian Yamask** Lv 44 (Wandering Spirit): gift, Duneholt Ruins.
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 - **Steelium Z** (Z-crystal, from Badge 4): Static Tunnels Depths, the magnetite seam (Flash) (map 605). hidden; "rings and waits".
 
@@ -2532,7 +2532,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Scatterbug "Gerald"** Lv 40 (Compound Eyes): gift, the Royal Chase.
 - **Floette (White Flower) "Ever-Bloom"** Lv 44 (Flower Veil): gift, the Heartgarden, Verdance.
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 - **Sceptilite** (Mega Stone, from Badge 8): The Royal Chase, the old hunting lodge's mantel (map 682). item.
 - **Blastoisinite** (Mega Stone, from Badge 8): Prism Falls, behind the falls (Surf) (map 681). hidden item.
@@ -2764,7 +2764,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Tatsugiri (Droopy)** Lv 48 (Commander): gift, the ice-fishing flats, Rimeholt.
 - **Cetitan "the Old Bull"** Lv 52 (Thick Fat): boss, the ice-hole by Tower Two, Rimeholt (at dusk).
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 - **Glalitite** (Mega Stone, from Badge 2): The Tally, rank 3 (Harpooner) (map 306). Trial rank reward ISENMAR.
 - **Venusaurite** (Mega Stone, from Badge 9): The Heartgarden, Verdance: Juno, after J3 (map 294). story gift EL_BRIDE_TREE_HEART.
@@ -2956,7 +2956,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Klefki** Lv 50 (Prankster): gift, Anchorhold.
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 - **Altarianite** (Mega Stone, from Badge 10): The Tetherline, a cloud-nest on a tether pylon (map 732). item.
 - **Flyinium Z** (Z-crystal, from Badge 10): Cloudstair Summit, the wind-scoured ledge (map 726). hidden; "rings and waits".
@@ -3176,7 +3176,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Indeedee (Female)** Lv 55 (Psychic Surge): gift, Glassmere.
 - **Hatenna** Lv 54 (Magic Bounce): gift, the Antumbra Threshold.
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 - **Alakazite** (Mega Stone, from Badge 12): Lucent Athenaeum, the Sealed Stacks: the Unread Shelf (map 345). **puzzle**.
 

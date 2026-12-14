@@ -1,5 +1,11 @@
 # PROJECT SPINE — "Pokémon Prismfall" (working title)
 
+## >>> REVISION 26 (user, 2026-12-14 13:32): strength by act, peak tiers, the Ring at the end of Act IV <<<
+- **Strength floors by act:** "S band only appears in act 5, a in act 4, b in act 3, c in act 2 and d in act 1". Bands are Smogon's: S Uber/AG/DUber, A OU/UUBL/DOU, B UU/RUBL/DUU, C RU/NUBL, D the rest (`tools/availability/smogon_strength.py`, `design/POKEMON_STRENGTH.md`). Starters (1 of 27) are exempt.
+- **A Pokemon's band is its peak since Gen 4:** "take the pokemon's strongest state since generation 4 and use that as its band strength" (Garchomp and Weavile count by their best days; story singles and doubles play isn't today's ladder).
+- **The Mega-Z Ring moves to the end of Act IV**, "behind a sidequest involving brann and wenlo where he forges the ring for you. Something about blacksmith's pride": the Ring-Day (Ch14) gives Brann's old ring, which sings its band in half (the Split Ring); **Blacksmith's Pride** (Brann cuts a new band, Wenlow sets the chip) and **The Forge Remembers** (the Ring, 15 badges). Stones and crystals: rule R4 looks one Warden ahead at the Ring, and S-rated Megas wait for Act V (`design/MEGA_EVOLUTION.md`, top note).
+- **Gym simulations with only what's available:** "using ONLY the pokemon available to you in the availability listed above, run simulations to see whether the teams would make them or not" (`tools/harness/run_gym_sims.rb`, `docs/GYM_SIMS.md`).
+
 ## >>> REVISION 25 (user, 2026-11-21 15:18): battle start and teaser Z-crystals <<<
 - **Trainer battle start = B2W2 Elite Four VS sequence** (the creator's Shauntal reference video; supersedes the Rejuvenation band from earlier the same day). Built in `plugins/Prismfall EBDX Bridge/010_Bridge_VersusIntro.rb`. Named cast with a VS bust get it; generic trainers keep EBDX's transition. No in-battle VS overlay. The trainer's strip is a one-shot pose played during "You are challenged by...!", holding the last frame.
 - **Early teaser Z-crystals stay** (creator: "that's fine"): Icium Z (Badge 2), Steelium Z (4), Rockium Z and Grassium Z (8), Flyinium Z (10) as in `design/Z_MOVES.md`. They ring and wait, unusable until Bastian's ring at Badge 13 (Rev 23's one ring). The rest of the 18 are spread from Badge 13 on. Read Rev 23's "spread from 13 badges on" as "usable from 13 badges on".

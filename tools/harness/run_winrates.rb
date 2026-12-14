@@ -488,7 +488,7 @@ MODES.each do |mode|
         bag = (mode == :HARD && ENV["PRISM_HARD_BAG"] != "1") ? [] : (f[:r4] ? WR4::BAG[WR4.bag_for(f[:badges])] : WR::BAG[f[:bag]]).dup
         $bag.clear if $bag.respond_to?(:clear)
         bag.each { |it| $bag.add(it) }
-        $bag.add(:MEGARING) if f[:r4] && f[:badges] >= 13   # SPINE Rev 21/23: the ring from Badge 13 (Megas and Z-moves)
+        $bag.add(:MEGARING) if f[:r4] && f[:badges] >= PrismfallMega::RING_BADGES   # the ring (Megas and Z-moves): Badge 15 since SPINE Rev 26
         foe_left = nil
         log = Harness.run_battle("#{f[:label]} #{mode} #{sname} seed #{s}", :seed => seed,
                                  :setup => proc { |b|

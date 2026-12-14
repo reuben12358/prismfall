@@ -76,10 +76,10 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $player && $player.badge_count >= 12\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:ALAKAZITE, \"Behind the last book nobody ever read,\
+    - {script: "if $player && $player.badge_count >= 16\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:ALAKAZITE, \"Behind the last book nobody ever read,\
         \ a stone that seems to read you.\")\n  else\n    pbReceiveItem(:ALAKAZITE)\n  end\n  if got\n    $game_self_switches[[345, @event_id, \"A\"]] = true\n  \
         \  $game_map.need_refresh = true\n  end\nelse\n  pbMessage(_INTL(\"Behind the last uncut folio pulses a faint violet Mega Stone — it resists your grasp, waiting\
-        \ for the bearer of Lucent's Candour Badge (12 Badges).\"))\nend"}
+        \ for the bearer of Lucent's Candour Badge (16 Badges).\"))\nend"}
   - cond: {self: A}
     trigger: touch
     commands: []

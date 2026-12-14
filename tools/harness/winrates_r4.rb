@@ -11,7 +11,7 @@
 #   * evolution: by level at or under the level; stones, trade (Linking Cord), friendship and the rest from Lumen
 #     (3 badges) on
 #   * TMs (WORLD.md 6): gym TMs 1..b, field TMs by segment, HMs by badge, Protect / Thunder Wave from the Lumen mart
-#   * the Mega Ring after Badge 13 (MEGARING + the stones and Z-crystals of PrismfallMega::STONES / Z_CRYSTALS by then)
+#   * the Mega Ring after Badge PrismfallMega::RING_BADGES (15 since SPINE Rev 26; MEGARING + the stones and Z-crystals of PrismfallMega::STONES / Z_CRYSTALS by then)
 # TYPICAL (default): the starter at the cap plus five catches drawn by encounter rate x (final BST / 450)^4, with a
 #   penalty for a type already on the team (a player keeps the strong ones and spreads types; no foe knowledge);
 #   cap - 0..2; random natures, IV 5-25, EVs min(1.5 x level, 85) (what battling leaves); the three best attacks by
@@ -22,7 +22,7 @@
 #   defence by type, weighed by the battle field's type multipliers as the field notes give them, BST), rare finds included; every catch at the cap, IV 20-31, a fitting nature,
 #   252/252 EVs from 8 badges (85 each before); moves chosen against the foe's types with every TM out by then (Bleed
 #   zones too), a setup or recovery move, Protect in doubles; Life Orb / Choice / Leftovers / Focus Sash / Assault Vest
-#   by role; from 13 badges one Mega (the best member with a stone out by then) and one Z-crystal.
+#   by role; from the Ring (PrismfallMega::RING_BADGES) one Mega (the best member with a stone out by then) and one Z-crystal.
 #===============================================================================
 module WR4
   POOL = JSON.parse(File.read(File.join(HARNESS_DIR, "winrate_pools.json")))["species"]
@@ -279,7 +279,7 @@ module WR4
   end
 
   def self.mega_for(species, b)
-    return nil if b < 13
+    return nil if b < PrismfallMega::RING_BADGES
     PrismfallMega::STONES.each do |stone, h|
       next if h[:badges] > b
       found = false
@@ -290,7 +290,7 @@ module WR4
   end
 
   def self.zcrystal_for(type, b)
-    return nil if b < 13
+    return nil if b < PrismfallMega::RING_BADGES
     PrismfallMega::Z_CRYSTALS.each do |cr, h|
       next if h[:badges] > b
       it = GameData::Item.try_get(cr)
@@ -381,7 +381,7 @@ module WR4
     if prepared
       order = party.sort_by { |pk| -power.call(pk) }
       party.each { |pk| pk.item = nil }
-      if b >= 13   # the ring: one Mega, one Z-crystal
+      if b >= PrismfallMega::RING_BADGES   # the ring: one Mega, one Z-crystal
         mpk = order.find { |pk| mega_for(pk.species, b) }
         mpk.item = mega_for(mpk.species, b) if mpk
         order.each do |pk|
@@ -433,7 +433,7 @@ module WR4
                   end
         used << pk.item
       end
-      if b >= 13   # a typical player uses a Mega if one of the team's stones is out by then (6 in 10)
+      if b >= PrismfallMega::RING_BADGES   # a typical player uses a Mega if one of the team's stones is out by then (6 in 10)
         cand = party.select { |pk| mega_for(pk.species, b) }
         if !cand.empty? && rng.rand < 0.6
           pk = cand.sample(random: rng)

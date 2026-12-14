@@ -31,6 +31,16 @@ VE = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(VE)
 
 POSTGAME = 19
+sys.path.insert(0, HERE)
+import stages as ST                                   # what a segment means since the 2026-12-07 reboot
+UNLOCK = {"OldRod": 0, "GoodRod": 3, "SuperRod": 10, "RockSmash": ST.stage_for_badges(2), "Water": ST.stage_for_badges(7)}
+
+
+def unlock_stage(etype):
+    """the first stretch an encounter method works in (Rock Smash at 2 badges, Surf at 7; rods where they're given)"""
+    for k, b in UNLOCK.items():
+        if etype.startswith(k): return b
+    return 0
 _vf = open(os.path.join(ROOT, "plugins", "Prismfall Core", "048_VelmoraForms.rb"), encoding="utf-8").read()
 VELMORA = re.findall(r":([A-Z]+)", _vf[_vf.index("SPECIES = ["):_vf.index("].freeze", _vf.index("SPECIES = ["))])
 FOSSILS = {"HELIXFOSSIL": "OMANYTE", "DOMEFOSSIL": "KABUTO", "OLDAMBER": "AERODACTYL", "ROOTFOSSIL": "LILEEP",
@@ -178,7 +188,8 @@ def main():
     sp, names = load_species(a.base)
     maps = map_info()
     gl = gyms()
-    cap = lambda b: VE.cap_for(b if b < 19 else None)
+    cap = ST.cap_for
+    nextg = lambda b: gl[ST.next_gym(b) - 1] if ST.next_gym(b) <= 18 else None
 
     def disp(key):
         base, _, form = key.partition("_")
@@ -226,7 +237,7 @@ def main():
             if tier_b:   # an overlay adds its weights to the map's own table (weights out of its ~100)
                 tot += sum(s[0] for s in enc.get((mid, ver), {}).get("types", {}).get(et, []))
             for w, s, lo, hi, _ in slots:
-                b = max(mb, VE.base_unlock(et), vmin, tier_b)
+                b = max(mb, unlock_stage(et), vmin, ST.stage_for_badges(tier_b) if tier_b else 0)
                 key = player_form(s) if "_" not in s else s
                 where = f"{maps.get(mid, {}).get('name', d['name'] or mid)} ({METHOD_NAMES.get(et, et)}, {round(100 * w / tot)}%, Lv {lo}" + \
                         (f"-{hi}" if hi != lo else "") + (f", after Badge {tier_b}" if tier_b else "") + ")"
@@ -244,7 +255,8 @@ def main():
         q = quests.get(mon.get("quest") or "", {})
         ch = mon.get("chapter") or 0
         floor = POSTGAME if ch >= 22 else min(18, max(0, ch - 2))     # chapter = badges + 2 from Ch3; 22 = post-game
-        b = max(mon["badges"] or 0, unlock_badges(q.get("unlock")), seg_of(mon["map"], maps) if mon.get("map") else 0, floor)
+        b = max(ST.stage_for_badges(mon["badges"] or 0), ST.stage_for_badges(unlock_badges(q.get("unlock"))),
+                seg_of(mon["map"], maps) if mon.get("map") else 0, floor)
         s = mon["species"] + (f"_{mon['form']}" if mon.get("form") else "")
         if not mon.get("form"): s = player_form(mon["species"])
         lvl = f", Lv {mon['level']}" if mon.get("level") else ""
@@ -257,7 +269,7 @@ def main():
         if it not in items or b < items[it][0]: items[it] = (b, "Bob's shack, Lantern Isle")
     for q in tj["quests"]:
         if q.get("stub"): continue
-        b = max(unlock_badges(q.get("unlock")), seg_of(q["map"], maps) if q.get("map") else 0)
+        b = max(ST.stage_for_badges(unlock_badges(q.get("unlock"))), seg_of(q["map"], maps) if q.get("map") else 0)
         for it in q.get("items") or []:
             if it not in items or b < items[it][0]: items[it] = (b, f"reward of {q['title']}")
     # 4. story gifts (pbAddPokemon in map scripts) and fossils (Dig Lab, 209)
@@ -308,49 +320,56 @@ def main():
         d = sp[key]
         if any(f in d.get("flags", "") for f in VE.SPECIAL_FLAGS): legend = True
         else: legend = False
-        nxt = gl[b] if b < 18 else None
+        nxt = nextg(b)
         rows.append({"pokemon": disp(key), "id": key, "types": "/".join(t.title() for t in d["types"]), "bst": d["bst"],
-                     "badges": b, "how": how, "where": where, "evolves_by": note,
+                     "stage": b, "act": ST.ACTS[ST.act_of(b)], "badges": ST.badges_held(b),
+                     "before": (f"Gym {nxt['n']} {nxt['warden']}" if nxt else ("Festival" if b == 18 else "post-game")),
+                     "how": how, "where": where, "evolves_by": note,
                      "next_warden": f"{nxt['warden']} ({nxt['type'].title()})" if nxt else "",
                      "answers_next": answers(d["types"], nxt["type"]) if nxt else "", "legendary": "yes" if legend else ""})
-    rows.sort(key=lambda r: (r["badges"], r["how"] == "evolution", r["pokemon"]))
-    cols = ["pokemon", "id", "types", "bst", "badges", "how", "where", "evolves_by", "next_warden", "answers_next", "legendary"]
+    rows.sort(key=lambda r: (r["stage"], r["how"] == "evolution", r["pokemon"]))
+    cols = ["pokemon", "id", "types", "bst", "stage", "act", "badges", "before", "how", "where", "evolves_by", "next_warden",
+            "answers_next", "legendary"]
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=cols, lineterminator="\n")
     w.writeheader(); w.writerows(rows)
     csv_text = buf.getvalue()
 
-    md = ["# POKEMON_BY_BADGE — which Pokémon you can have with how many badges", "",
+    md = ["# POKEMON_BY_BADGE — which Pokémon you can have at each stretch of the story", "",
           "> **Generated** by `python3 -I tools/availability/by_badge.py` (don't edit by hand). Layout after the Reborn and",
           "> Rejuvenation community availability guides: one section per badge stretch, each Pokémon with the earliest way to",
           "> get it, and the answers to the next Warden marked. Sortable copy: `design/pokemon_by_badge.csv`.",
-          "> **Counts:** a wild slot from max(map segment, its method: Good Rod 3, Rock Smash 2, Surf 6, Super Rod 10 badges);",
+          "> **Stages** are maps.json's segments: since the 2026-12-07 reboot a stage leads to the gym `tools/availability/stages.py`",
+          "> names (Kaito's Gym 1 sits in Ferrow's Landing, so Briarwick, stage 1, leads to Tamsin's Gym 3), with that gym's cap.",
+          "> **Counts:** a wild slot from max(map stage, its method: Rock Smash with 2 badges, Surf with 7, the Good Rod from stage 3, the Super Rod from 10);",
           "> an evolution once its level is under that stretch's cap or its item/Linking Cord can be had; wild and gift",
           "> Pokémon of a Velmoran species are the Velmoran form. **Answers:** `hits` = one of its types is super effective on",
           "> the next Warden's type, `immune` = it ignores that type (typing only, not moves). Legendaries are listed only where",
           "> the game hands one out.", ""]
-    md += ["## Summary", "", "| Badges held | Next Warden | Cap | New Pokémon | Of them evolutions | Total | Answers in total |",
-           "|---|---|---|---|---|---|---|"]
+    md += ["## Summary", "", "| Stage | Act | Badges held | Next Warden | Cap | New Pokémon | Of them evolutions | Total | Answers in total |",
+           "|---|---|---|---|---|---|---|---|---|"]
     total = 0
     by_b = defaultdict(list)
-    for r in rows: by_b[r["badges"]].append(r)
+    for r in rows: by_b[r["stage"]].append(r)
     for b in range(0, POSTGAME + 1):
         rs = by_b.get(b, [])
         total += len(rs)
-        nxt = gl[b] if b < 18 else None
+        nxt = nextg(b)
         if nxt:
-            ans = sum(1 for r in rows if r["badges"] <= b and answers([t.upper() for t in r["types"].split("/")], nxt["type"]))
+            ans = sum(1 for r in rows if r["stage"] <= b and answers([t.upper() for t in r["types"].split("/")], nxt["type"]))
         else:
             ans = ""
         label = f"Gym {nxt['n']} {nxt['warden']} ({nxt['type'].title()}, {nxt['city']})" if nxt else ("Festival of Champions" if b == 18 else "post-game")
-        md.append(f"| {b} | {label} | {cap(b)} | {len(rs)} | {sum(1 for r in rs if r['how'] == 'evolution')} | {total} | {ans} |")
+        md.append(f"| {b} | {ST.ACTS[ST.act_of(b)]} | {ST.badges_held(b)} | {label} | {cap(b)} | {len(rs)} | "
+                  f"{sum(1 for r in rs if r['how'] == 'evolution')} | {total} | {ans} |")
     md.append("")
     for b in range(0, POSTGAME + 1):
         rs = by_b.get(b, [])
         if not rs: continue
-        nxt = gl[b] if b < 18 else None
-        head = (f"## {b} badge{'s' if b != 1 else ''} — before Gym {nxt['n']}: {nxt['warden']} ({nxt['type'].title()}), cap {cap(b)}"
-                if nxt else ("## 18 badges — the Festival of Champions" if b == 18 else "## Post-game"))
+        nxt = nextg(b)
+        head = (f"## Stage {b} ({ST.ACTS[ST.act_of(b)]}, {ST.badges_held(b)} badge{'s' if ST.badges_held(b) != 1 else ''}) — "
+                f"before Gym {nxt['n']}: {nxt['warden']} ({nxt['type'].title()}), cap {cap(b)}"
+                if nxt else ("## Stage 18 (Act V, 18 badges) — the Festival of Champions" if b == 18 else "## Post-game"))
         md += [head, "", "| Pokémon | Types | BST | How | Where / from | Evolves by | Answers |", "|---|---|---|---|---|---|---|"]
         for r in rs:
             md.append(f"| {r['pokemon']} | {r['types']} | {r['bst']} | {r['how']} | {r['where']} | {r['evolves_by']} | {r['answers_next']} |")
@@ -369,7 +388,7 @@ def main():
         return 1 if stale else 0
     open(out_md, "w", encoding="utf-8").write(md_text)
     open(out_csv, "w", encoding="utf-8").write(csv_text)
-    print(f"by_badge: {len(rows)} Pokémon (species and forms); {sum(1 for r in rows if r['badges'] == 0)} before Badge 1; "
+    print(f"by_badge: {len(rows)} Pokémon (species and forms); {sum(1 for r in rows if r['stage'] == 0)} before Badge 1; "
           f"wrote design/POKEMON_BY_BADGE.md and design/pokemon_by_badge.csv")
     return 0
 

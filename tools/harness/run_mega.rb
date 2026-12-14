@@ -183,9 +183,16 @@ check("the base's other Mega Stones (#{extra.length} on #{Harness::BASE[:label]}
       "no trainer holds one, no quest gives one", held.empty? && given.empty?, (held + given).first(6).inspect)
 bad_rows = pm::STONES.reject { |_s, d| d[:badges].is_a?(Integer) && MAPS[d[:map]] && [:hidden, :item, :quest, :rank, :boss, :puzzle, :story].include?(d[:how]) }
 check("every STONES row has a badge gate, a known map and a known method", bad_rows.empty?, bad_rows.keys.inspect)
-check("the Ring comes after Badge 13, like Reborn (13 at the earliest) and Rejuvenation (about 14): Cragholm, Bastian",
-      pm::RING_BADGES == 13 && pm::STONES[:AGGRONITE][:map] == 363 && pm::STONES[:AGGRONITE][:source] == :OS_RING_DAY &&
-      tr.get(:OS_RING_DAY) && tr.get(:OS_RING_DAY)[:unlock].include?("badges >= 13"))
+fr = tr.get(:AS_FORGE_REMEMBERS)
+check("the Ring comes at the end of Act IV (Reuben, 2026-12-14): Bastian's Ring-Day (13) gives the split ring, Brann's " \
+      "Blacksmith's Pride forges a new band and The Forge Remembers hands the Ring over at 15",
+      pm::RING_BADGES == 15 && pm::STONES[:AGGRONITE][:map] == 363 && pm::STONES[:AGGRONITE][:source] == :OS_RING_DAY &&
+      tr.get(:OS_RING_DAY) && tr.get(:OS_RING_DAY)[:unlock].include?("badges >= 13") &&
+      !tr.get(:OS_RING_DAY)[:reward][:items].any? { |i, _n| i == pm::RING } &&
+      tr.get(:OS_RING_DAY)[:reward][:items].any? { |i, _n| i == pm::SPLIT_RING } && tr.get(:AS_BLACKSMITHS_PRIDE) &&
+      fr && fr[:unlock].include?("badges >= 15") && fr[:reward][:items].any? { |i, _n| i == pm::RING } &&
+      GameData::Item.exists?(pm::SPLIT_RING) && GameData::Item.get(pm::SPLIT_RING).is_key_item? &&
+      !GameData::Item.get(pm::SPLIT_RING).has_flag?("MegaRing"))
 
 # Warden answers: warden_gates.json where the trainer designer has set them (R9), else the type chart (super-effective
 # attacking types, plus types immune to the Warden's type).
@@ -207,6 +214,9 @@ gates["wardens"].each do |w|
     answers[n] = a.uniq
   end
 end
+# The Ring this late leaves three Wardens: a stone or crystal must not power up an answer to the next RING_HORIZON of
+# them when it becomes usable (the gifts' horizon stays gift_horizon), and an S-rated Mega waits for S_MEGA_BADGES.
+ring_h = pm::RING_HORIZON
 gate_errors = []
 mega_types = {}
 pm::STONES.each do |stone, d|
@@ -214,15 +224,21 @@ pm::STONES.each do |stone, d|
   types = form.types.uniq
   mega_types[stone] = types
   usable = [d[:badges], pm::RING_BADGES].max
-  (1..horizon).each do |k|
+  (1..ring_h).each do |k|
     n = usable + k
     next if n > 18 || !answers[n]
     hit = types & answers[n]
     gate_errors << "#{stone} (#{types.join('/')}) usable at #{usable} answers Warden #{n} (#{hit.join(',')})" if !hit.empty?
   end
 end
-check("R4 with the Ring: no stone powers up an answer to the next #{horizon} Wardens when it becomes usable",
+check("R4 with the Ring: no stone powers up an answer to the next #{ring_h} Warden(s) when it becomes usable",
       gate_errors.empty?, gate_errors.first(4).join("; "))
+# S band: design/POKEMON_STRENGTH.md's Mega table (tools/availability/smogon_strength.py, peak Smogon tier since Gen 4)
+strength_md = File.read(File.expand_path("../../design/POKEMON_STRENGTH.md", HARNESS_DIR))
+s_megas = strength_md.scan(/^\| ([A-Z]+ITE[XY]?) \| \w+ \| S \|/).flatten.map(&:to_sym)
+early_sm = s_megas.select { |st| pm::STONES[st] && [pm::STONES[st][:badges], pm::RING_BADGES].max < pm::S_MEGA_BADGES }
+check("the S-rated Megas (#{s_megas.length}, peak Smogon tier since Gen 4) wait for Act V (#{pm::S_MEGA_BADGES} badges)",
+      s_megas.length >= 5 && early_sm.empty?, early_sm.inspect)
 teasers = pm::STONES.select { |_s, d| d[:badges] < pm::RING_BADGES }.keys
 # Reborn hands out 4-5 stones before its ring and Rejuvenation about 6; ours were placed for a ring at 7 badges and the
 # safe ones stay as "hum and wait" collectibles (SPINE Rev 21), so the band is wider.
@@ -487,7 +503,7 @@ zc.each do |cr, d|
   zerr << "#{cr}: not a crystal item" if !GameData::Item.exists?(cr) || !PrismfallZ.crystal?(cr)
   t = PrismfallZ::CRYSTALS[cr] || (ex = PrismfallZ::EXCLUSIVE[cr]) && GameData::Move.get(ex[:zmove]).type
   usable = [d[:badges], pm::RING_BADGES].max
-  (1..horizon).each do |k|
+  (1..ring_h).each do |k|
     n = usable + k
     next if n > 18 || !answers[n]
     zerr << "#{cr} (#{t}) usable at #{usable} answers Warden #{n}" if answers[n].include?(t)
@@ -506,7 +522,7 @@ zc.each do |cr, d|
   end
 end
 check("Z-crystals: all #{type_cr.length} type crystals + #{zc.length - type_cr.length} species crystals placed once, R4 with the Ring, " \
-      "sources and gates (#{zc.count { |_c, d| d[:badges] < pm::RING_BADGES }} ring and wait before 13)", zerr.empty?, zerr.first(4).join("; "))
+      "sources and gates (#{zc.count { |_c, d| d[:badges] < pm::RING_BADGES }} ring and wait before #{pm::RING_BADGES})", zerr.empty?, zerr.first(4).join("; "))
 snz = mk(:SNORLAX, 70, [:GIGAIMPACT, :BODYSLAM, :REST, :PROTECT], :SNORLIUMZ)
 z0 = ZS.length
 wild("Species Z-move: the player's Snorlax with the Snorlium Z", [snz], foe_wall(70))
@@ -678,32 +694,76 @@ set_badges(12)
 check("the Ring-Day is locked before Gym 13", tr.state(:OS_RING_DAY) == :locked)
 set_badges(13)
 check("after Gym 13 the Ring-Day is available in Bastian's lamp-room", tr.state(:OS_RING_DAY) == :available && pf_trial_ready?(:BASTIAN_LAMPROOM))
+check("Brann has nothing for you before the Ring-Day", !pf_trial_ready?(:BRANN_HEARTHGUILD))
 t0 = TRANSCRIPT.length
 pf_trial_talk(:BASTIAN_LAMPROOM)
-check("Bastian gives the Mega Ring and the Aggronite; the quest finishes quietly", $bag.has?(:MEGARING) && $bag.has?(:AGGRONITE) &&
+check("Bastian gives the split ring and the Aggronite, not the Mega Ring; the quest finishes quietly",
+      $bag.has?(:SPLITRING) && $bag.has?(:AGGRONITE) && !$bag.has?(:MEGARING) && !pm.ring? &&
       tr.done?(:OS_RING_DAY) && TRANSCRIPT[t0..].none? { |l| l.include?("Wall of the Proven") })
 lines = TRANSCRIPT[t0..].join("\n")
-check("the ring sings, Pip hears it, and the earlier stones stop waiting", lines.include?("sings") && lines.include?("SINGING") &&
-      lines.include?("stopped waiting"))
+check("the ring sings, Pip hears it, and it sings its band in half", lines.include?("sings") && lines.include?("SINGING") &&
+      lines.include?("BROKE") && lines.include?("Holloway's business"))
 check("no early reveal: Bastian never says 'reset' or names the Legend Plate", lines !~ /reset|Legend Plate/i)
-check("Brann's spare (Cameruptite) waits for 15 badges", tr.state(:AS_FORGE_REMEMBERS) == :locked)
-set_badges(15)
-Prismfall::Choices.make(:ch8_lightstone, :dominar)
+# story_ch14.py plays the scene in four parts (mapgen/ruby/026_Cragholm.rb: each top-level string ends a part)
+check("the Ring-Day's scene still splits into the four parts story_ch14.py plays",
+      tr.get(:OS_RING_DAY)[:scenes][:ringday].count { |e| e.is_a?(String) } + 1 == 4)
+check("Brann's Blacksmith's Pride opens after the Ring-Day; the Ring (The Forge Remembers) waits for 15 badges",
+      tr.state(:AS_BLACKSMITHS_PRIDE) == :available && pf_trial_ready?(:BRANN_HEARTHGUILD) && tr.state(:AS_FORGE_REMEMBERS) == :locked)
+$game_switches[146] = false
 t0 = TRANSCRIPT.length
 pf_trial_talk(:BRANN_HEARTHGUILD)
 lines = TRANSCRIPT[t0..].join("\n")
-check("at 15 badges Brann knows his ring, gives the Cameruptite, and is hurt about the Light Stone (it went to the Dominar)",
-      $bag.has?(:CAMERUPTITE) && tr.done?(:AS_FORGE_REMEMBERS) && lines.include?("my ring") && lines.include?("Light Stone"))
-set_badges(12)
-$player.party = [mk(:CHARIZARD, 75, [:FLAMETHROWER, :AIRSLASH, :ROOST, :DRAGONPULSE], :CHARIZARDITEY),
-                 mk(:TOGEKISS, 75, [:AIRSLASH, :DAZZLINGGLEAM, :ROOST, :FLAMETHROWER], :LEFTOVERS)]
+check("Brann: his band split, he cuts a new one, his tongs shake on the chip, and he sends you to Wenlow",
+      tr.step(:AS_BLACKSMITHS_PRIDE) == :setter && lines.include?("Split. My band") && lines.include?("Wenlow") && !pm.ring?)
+check("while Wenlow is on his rounds, Brann only points you to Mirefen", (pf_trial_talk(:BRANN_HEARTHGUILD); tr.step(:AS_BLACKSMITHS_PRIDE) == :setter))
+t0 = TRANSCRIPT.length
+check("Wenlow (Mirefen Infirmary) has the Blacksmith's Pride row before the Sump Purge", pf_trial_ready?(:WENLOW_INFIRMARY))
+pf_trial_talk(:WENLOW_INFIRMARY)
+lines = TRANSCRIPT[t0..].join("\n")
+check("Wenlow sets the chip ('It didn't even wobble'), still no ring", tr.step(:AS_BLACKSMITHS_PRIDE) == :return &&
+      lines.include?("didn't even wobble") && !pm.ring?)
+t0 = TRANSCRIPT.length
+pf_trial_talk(:BRANN_HEARTHGUILD)
+lines = TRANSCRIPT[t0..].join("\n")
+check("back at the anvil Brann admires the setting and sends you to beat Magnus first (pride); still no ring at 13",
+      tr.done?(:AS_BLACKSMITHS_PRIDE) && lines.include?("surgeon's hands") && lines.include?("Magnus") && !pm.ring? &&
+      tr.state(:AS_FORGE_REMEMBERS) == :locked)
+set_badges(14)
+check("...nor at 14", tr.state(:AS_FORGE_REMEMBERS) == :locked && !pm.ring?)
+set_badges(15)
+Prismfall::Choices.make(:ch8_lightstone, :dominar)
+pf_mega_stone(:GARCHOMPITE)
+t0 = TRANSCRIPT.length
+pf_trial_talk(:BRANN_HEARTHGUILD)
+lines = TRANSCRIPT[t0..].join("\n")
+check("at 15 badges Brann hands over the Ring and the Cameruptite, takes the split ring, is hurt about the Light Stone, " \
+      "and the stones in the Bag wake",
+      pm.ring? && $bag.has?(:CAMERUPTITE) && !$bag.has?(:SPLITRING) && tr.done?(:AS_FORGE_REMEMBERS) &&
+      lines.include?("Light Stone") && lines.include?("Mott's boy") && lines.include?("woke up"))
+# The other road: the Sump Purge has begun (S146) before Wenlow set the chip, so Brann sets it alone.
+tr.reset(:AS_BLACKSMITHS_PRIDE)
+tr.start(:AS_BLACKSMITHS_PRIDE, false)
+tr.set_step(:AS_BLACKSMITHS_PRIDE, :setter, false)
+$game_switches[146] = true
+check("after the Sump Purge Wenlow's row is gone", !(pf_trial_ready?(:WENLOW_INFIRMARY) && tr.step(:AS_BLACKSMITHS_PRIDE) == :setter &&
+      Prismfall::Trials::TALK[:WENLOW_INFIRMARY][:rows].any? { |q, c, _s| q == :AS_BLACKSMITHS_PRIDE && tr.cond(c, q) }))
+t0 = TRANSCRIPT.length
+pf_trial_talk(:BRANN_HEARTHGUILD)
+lines = TRANSCRIPT[t0..].join("\n")
+check("...and Brann sets the chip himself, for the lad", tr.done?(:AS_BLACKSMITHS_PRIDE) && lines.include?("Steadiest hands") &&
+      lines.include?("Magnus"))
+$game_switches[146] = false
+set_badges(16)   # the Old Pincer waits for 16 badges since the Ring moved to 15 (Bug answers Nyx); Lv 78 like the Matriarch
+$player.party = [mk(:CHARIZARD, 86, [:FLAMETHROWER, :AIRSLASH, :ROOST, :DRAGONPULSE], :CHARIZARDITEY),
+                 mk(:TOGEKISS, 86, [:AIRSLASH, :DAZZLINGGLEAM, :ROOST, :FLAMETHROWER], :LEFTOVERS)]
 scene(:EL_OLD_PINCER, :offer, ["I'll go."])
 n0 = MEGAS.length
 scene(:EL_OLD_PINCER, :fight)
 check("the Old Pincer (a 2-bar wild boss on Silkwood) guards the Pinsirite; beating it pays out",
       $bag.has?(:PINSIRITE) && tr.done?(:EL_OLD_PINCER), "status #{Prismfall::EventMons.status(:EL_OLD_PINCER).inspect}")
 check("the player's Charizard Mega Evolved in the boss fight", MEGAS[n0..].any? { |x| x[:side] == 0 && x[:species] == :CHARIZARD })
-set_badges(15)
+check("the Brazier Writ (Salamencite) waits for Act V", (set_badges(15); tr.state(:AS_BRAZIER_WRIT) == :locked))
+set_badges(16)
 tr.add_points(:ASHKAAR, 10, false)
 scene(:AS_BRAZIER_WRIT, :offer, ["For the glory of Ashkaar."])
 check("The Brazier Writ: a lie at the brazier burns the writ (no stone, quest still open)", !$bag.has?(:SALAMENCITE) && tr.active?(:AS_BRAZIER_WRIT))

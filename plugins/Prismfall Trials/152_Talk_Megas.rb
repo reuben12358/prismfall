@@ -12,7 +12,14 @@ Prismfall::Trials::TALK.merge!({
   :BASTIAN_LAMPROOM => { :rows => [[:OS_RING_DAY, "quest_state(:SELF) == :available", :ringday]],
                          :idle => "Bastian is cleaning a lamp he can't possibly need. He hums, flat, a note behind the tune." },
   #--- Cindervault, the Hearthguild Hall (244): Brann ------------------------------------
-  :BRANN_HEARTHGUILD => { :rows => [[:AS_FORGE_REMEMBERS, "quest_state(:SELF) == :available", :spare]],
+  # Blacksmith's Pride (the new band; Wenlow sets the chip, or Brann alone once the Sump Purge has begun, S146), then
+  # The Forge Remembers (the Ring and the Cameruptite, 15 badges)
+  :BRANN_HEARTHGUILD => { :rows => [
+    [:AS_BLACKSMITHS_PRIDE, "quest_state(:SELF) == :available", :split],
+    [:AS_BLACKSMITHS_PRIDE, "quest_step(:SELF) == :setter && switch(146)", :alone],
+    [:AS_BLACKSMITHS_PRIDE, "quest_step(:SELF) == :setter", :waiting],
+    [:AS_BLACKSMITHS_PRIDE, "quest_step(:SELF) == :return", :return],
+    [:AS_FORGE_REMEMBERS, "quest_state(:SELF) == :available", :spare]],
     :idle => "Brann hums at the anvil, badly, and very loudly." },
   #--- Verdance, the Heartgarden (294): Juno, after J3 --------------------------------------
   :JUNO_BRIDE_TREE => { :rows => [[:EL_BRIDE_TREE_HEART, "quest_state(:SELF) == :available", :heart]],
@@ -42,6 +49,7 @@ Prismfall::Trials::TALK.merge!({
                    :idle => "A scarred Charizard is curled round an empty saddle." },
   #--- Mirefen, Corvin Mott's Infirmary (223): Wenlow and the Quiet Ward ---------------------
   :WENLOW_INFIRMARY => { :board => :NADIR, :rows => [
+    [:AS_BLACKSMITHS_PRIDE, "quest_step(:SELF) == :setter && !switch(146)", :wenlow],
     [:NA_BEDSIDE_MANNER, "quest_state(:SELF) == :available", :offer],
     [:NA_BEDSIDE_MANNER, "quest_step(:SELF) == :return", :return]] },
   :CORVIN_INFIRMARY => { :rows => [

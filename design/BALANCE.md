@@ -251,7 +251,7 @@ battle** (since 2026-11-25: both trainers of a tag pair can Mega, and a partner 
 one Z-move per side; a side may use both. The AI Megas the first turn its Mega holder can act.
 An NPC Megas only if its trainer's `Items` include `MEGARING`. A Pokémon with a Z-crystal can't Mega.
 
-**SPINE Rev 21 (user):** the player's Mega Ring comes after Badge 13. **From an ace of about Lv 50 (Gym 10 on) every
+**SPINE Rev 21 (user):** the player's Mega Ring comes after Badge 13 (SPINE Rev 26, 2026-12-14: after Badge 15, Brann's). **From an ace of about Lv 50 (Gym 10 on) every
 important story fight has one Mega on every difficulty, if the story gives that fighter a ring** (Wardens, Valen,
 Meridian's own tech, Juno; "keep it in theme/story", no one-off rings: the Mega-less list is MEGA_EVOLUTION.md §6.3) below that only a **weak** Mega (MEGA_EVOLUTION §6.1: Camerupt,
 Glalie, Abomasnow, Banette, Audino, Steelix, Pidgeot, Beedrill, Sableye, Ampharos, Manectric, Houndoom, Absol, Sharpedo),
@@ -291,7 +291,7 @@ story's ring-less fighters without one, no stone beside a Z-crystal, partners an
 | Directorate Captain (97) | Scizor | |
 | Cameo Garret | v1 (46): none now; v2 (100): Lucario on every mode | `cameos.py` |
 
-**Z-moves (SPINE Rev 23, `design/Z_MOVES.md`):** the player's one ring (the Mega Ring, after Badge 13) wakes Z-crystals
+**Z-moves (SPINE Rev 23, `design/Z_MOVES.md`):** the player's one ring (the Mega Ring, after Badge 15 since SPINE Rev 26) wakes Z-crystals
 too; NPCs need a story reason for a crystal and never hold a stone and a crystal at once. Z users: the Eevee Octave
 (unchanged) and Celestine (instead of her Mega). In `gen.py` a Z user simply holds its crystal; `run_mega.rb` allows
 it in place of a Mega only for the listed Z users.
@@ -633,7 +633,7 @@ QH (`tools/harness/winrates_r4.rb`). 60 fights a cell (20 per starter), each mod
 at the player's hard level cap, on the battle's own field. Two player models, both built only from what the game has
 handed out by that badge count (wild tables and badge tiers: `tools/trainer_gen/pools.py` → `winrate_pools.json`;
 gifts, quest Pokémon, the three starter eggs and the Act IV fossils; level, stone, trade and friendship evolutions
-from Lumen on; gym TMs, field TMs and HMs by badge; the Mega Ring, its stones and the Z-crystals from 13 badges):
+from Lumen on; gym TMs, field TMs and HMs by badge; the Mega Ring, its stones and the Z-crystals from 15 badges (SPINE Rev 26)):
 - **Typical:** the starter at the cap and five catches drawn by encounter rate × (final BST / 450)^4, spreading types,
   cap−0..2, random natures, IV 5–25, battle EVs (min(1.5 × level, 85)), the three best attacks it can have plus a
   fourth or a setup move, a Sitrus and a few found items, a Mega only if a team member's stone is out (6 in 10), no

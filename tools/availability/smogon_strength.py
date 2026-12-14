@@ -1,27 +1,30 @@
 #!/usr/bin/env python3
 """smogon_strength.py - how strong each Pokemon in the by-badge list is by Smogon's tiers, and which strong ones the
-player can get earlier than their strength allows (Reuben, 2026-12-14: "we want to have all strong pokemon locked
-behind later chapters aside from starters").
+player can get before their act (Reuben, 2026-12-14: "we want to have all strong pokemon locked behind later chapters
+aside from starters"; 13:32: "S band only appears in act 5, a in act 4, b in act 3, c in act 2 and d in act 1", and
+"take the pokemon's strongest state since generation 4 and use that as its band strength").
 
-Strength comes from Pokemon Showdown's formats-data (Smogon's own tiers): Gen 9 singles (`tier`), Gen 9 doubles
-(`doublesTier`) and National Dex singles (`natDexTier`); a species that isn't in Gen 9 takes its Gen 8 (or Gen 7)
-singles and doubles tiers, the last ones it had. A Pokemon's band is its best showing in either format:
+Strength comes from Pokemon Showdown's formats-data (Smogon's own tiers) for every generation from 4 to 9: singles
+(`tier`) and doubles (`doublesTier`, from Gen 5), plus Gen 9 National Dex (`natDexTier`) where it is UU or higher (its
+lowest tier, RU, holds over 500 Pokemon and says nothing). A Pokemon's band is its PEAK: the best tier it has held in any
+of those generations in either format, so a Garchomp (Gen 4 Uber) or a Weavile (Gen 4 OU) is rated by its best days.
 
   S   Uber / AG / DUber                   the legendary-grade ones
-  A   OU / UUBL / DOU                     the standard of competitive play
+  A   OU / UUBL / DOU / (OU)              the standard of competitive play
   B   UU / RUBL / DUU                     strong
   C   RU / NUBL                           solid
   D   NU and below, (DUU), NFE, LC        the rest
+A generation's catch-all bottom tier counts as D (Gen 5 doubles has only DUber, DOU and DUU, so its DUU is the rest).
 
-Floors (the earliest badge count each band should appear at; the proposal, set in FLOORS below):
-  S at 14 badges (Act IV), A at 8 (Act III), B at 3 (Act II), C and D any time.
-Starters (and their evolutions) are exempt: the player picks 1 of 27. Mega Stones are rated by the Mega's National Dex
-tier and come at max(the Mega Ring's badges, the stone's).
+Floors (the first stretch of the story a band may appear in; stretches are maps.json segments, see stages.py):
+  D Act I (any time), C Act II (stage 4), B Act III (stage 8), A Act IV (stage 12), S Act V (stage 16).
+Starters (and their evolutions) are exempt: the player picks 1 of 27. Mega Stones are rated by the Mega's peak (Gen 6
+and 7 singles and doubles, National Dex) and come at max(the Mega Ring's stage, the stone's).
 
 Velmoran forms are Prismfall's own (new types and stats): Smogon has nothing to say about them, so they are listed
 apart with their base stat total.
 
-    python3 -I tools/availability/smogon_strength.py --showdown DIR    # DIR: data/formats-data.ts and the gen8/gen7 mods
+    python3 -I tools/availability/smogon_strength.py --showdown DIR    # DIR: data/formats-data.ts and the gen4-8 mods
     python3 -I tools/availability/smogon_strength.py                   # from the saved snapshot design/smogon_tiers.json
 Writes design/POKEMON_STRENGTH.md and design/pokemon_strength.csv. Reads design/pokemon_by_badge.csv (run by_badge.py
 first)."""
@@ -29,15 +32,20 @@ import argparse, csv, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = '/home/claude/ref/ebdx_renovation'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stages as ST
 SNAP = os.path.join(ROOT, 'design', 'smogon_tiers.json')
 
 S_SCORE = {'AG': 8, 'Uber': 7, 'OU': 6, 'UUBL': 5.5, 'UU': 5, 'RUBL': 4.5, 'RU': 4, 'NUBL': 3.5, 'NU': 3,
            'PUBL': 2.5, 'PU': 2, 'ZUBL': 1.5, 'ZU': 1, 'NFE': 0.5, 'LC': 0, 'LC Uber': 0.5}
 D_SCORE = {'DUber': 7, 'DOU': 6, 'DUU': 4.5, '(DUU)': 2, 'DNU': 2, 'NFE': 0.5, 'LC': 0}
 BANDS = [('S', 7), ('A', 5.5), ('B', 4.5), ('C', 3.5), ('D', -1)]
-FLOORS = {'S': 14, 'A': 8, 'B': 3, 'C': 0, 'D': 0}
-ACT = lambda b: ('Act I' if b <= 2 else 'Act II' if b <= 7 else 'Act III' if b <= 13 else 'Act IV-V' if b <= 18
-                 else 'post-game')
+FLOORS = {'S': 16, 'A': 12, 'B': 8, 'C': 4, 'D': 0}          # stages: Act V, IV, III, II, I
+FLOOR_ACT = {'S': 'Act V', 'A': 'Act IV', 'B': 'Act III', 'C': 'Act II', 'D': 'Act I'}
+GENS = [('gen9', 'SV'), ('gen8', 'SwSh'), ('gen7', 'SM'), ('gen6', 'XY'), ('gen5', 'BW'), ('gen4', 'DPP')]
+CATCH_ALL = {('gen5', 'doublesTier'): 'DUU'}                  # a generation's bottom tier that holds "the rest"
+NO_TIER = ('Illegal', 'Unreleased', 'CAP', 'CAP LC', 'CAP NFE')
+ACT = lambda st: ST.ACTS[ST.act_of(st)]
 MEGA = {'MANECTITE': 'manectricmega', 'GLALITITE': 'glaliemega', 'AMPHAROSITE': 'ampharosmega',
         'SCEPTILITE': 'sceptilemega', 'BLASTOISINITE': 'blastoisemega', 'VENUSAURITE': 'venusaurmega',
         'BEEDRILLITE': 'beedrillmega', 'ALTARIANITE': 'altariamega', 'SLOWBRONITE': 'slowbromega',
@@ -71,9 +79,9 @@ def parse_formats(path):
 
 
 def snapshot(sd):
-    data = {'gen9': parse_formats(os.path.join(sd, 'data_formats-data.ts')),
-            'gen8': parse_formats(os.path.join(sd, 'data_mods_gen8_formats-data.ts')),
-            'gen7': parse_formats(os.path.join(sd, 'data_mods_gen7_formats-data.ts'))}
+    data = {'gen9': parse_formats(os.path.join(sd, 'data_formats-data.ts'))}
+    for g in (8, 7, 6, 5, 4):
+        data['gen%d' % g] = parse_formats(os.path.join(sd, 'data_mods_gen%d_formats-data.ts' % g))
     return data
 
 
@@ -102,29 +110,37 @@ def sd_id(key, forms):
     return b                                          # a cosmetic form (flower colour, season, sex): the species' tier
 
 
-def tiers_for(sid, data):
-    """(singles tier, its generation, doubles tier, its generation, natdex tier)"""
-    g9 = data['gen9'].get(sid, {})
-    s = d = None; sg = dg = ''
-    if g9.get('tier') and g9['tier'] not in ('Illegal', 'Unreleased'): s, sg = g9['tier'], 'SV'
-    if g9.get('doublesTier') and not g9.get('isNonstandard'): d, dg = g9['doublesTier'], 'SV'
-    for gen, lab in (('gen8', 'SwSh'), ('gen7', 'USUM')):
-        e = data[gen].get(sid, {})
-        if s is None and e.get('tier') and e['tier'] not in ('Illegal', 'Unreleased') and not e.get('isNonstandard'):
-            s, sg = e['tier'], lab
-        if d is None and e.get('doublesTier') and not e.get('isNonstandard'): d, dg = e['doublesTier'], lab
-    return s, sg, d, dg, g9.get('natDexTier')
+def sc(t, table):
+    if not t: return -1
+    if t in table: return table[t]
+    u = t.strip('()')
+    return table[u] - 0.5 if u in table else -1          # "(OU)": in the tier, low usage
 
 
-def score(s, d, nd):
-    def sc(t, table):
-        if not t: return -1
-        if t in table: return table[t]
-        u = t.strip('()')
-        return table.get(u, -1) - 0.5 if u in table else -1      # "(OU)": in the tier, low usage
-    v = max(sc(s, S_SCORE), sc(d, D_SCORE))
-    if v < 0: v = sc(nd, S_SCORE)                    # no tier in any recent format: National Dex alone
-    return v
+def gen_tiers(sid, data, gen):
+    """(singles, doubles) tiers a species held in one generation, or None where it had none"""
+    e = data.get(gen, {}).get(sid, {})
+    if e.get('isNonstandard') in ('Past', 'Future', 'CAP', 'LGPE', 'Custom'): return None, None
+    s = e.get('tier') if e.get('tier') not in (None,) + NO_TIER else None
+    d = e.get('doublesTier') if e.get('doublesTier') not in (None,) + NO_TIER else None
+    if d and CATCH_ALL.get((gen, 'doublesTier')) == d: d = '(DUU)'
+    return s, d
+
+
+def peak(sid, data, gens=GENS):
+    """the best singles tier (and its generation), the best doubles tier (and its generation), the National Dex tier,
+    the peak score, and the score now (the latest generation the species has tiers in)"""
+    bs = bd = None; bsg = bdg = ''; now = None
+    for gen, lab in gens:
+        s, d = gen_tiers(sid, data, gen)
+        if now is None and (s or d): now = max(sc(s, S_SCORE), sc(d, D_SCORE))
+        if s and sc(s, S_SCORE) > sc(bs, S_SCORE): bs, bsg = s, lab
+        if d and sc(d, D_SCORE) > sc(bd, D_SCORE): bd, bdg = d, lab
+    nd = data['gen9'].get(sid, {}).get('natDexTier')
+    v = max(sc(bs, S_SCORE), sc(bd, D_SCORE))
+    if sc(nd, S_SCORE) >= S_SCORE['UU']: v = max(v, sc(nd, S_SCORE))
+    if now is None: now = sc(nd, S_SCORE) if sc(nd, S_SCORE) >= S_SCORE['UU'] else -1
+    return bs, bsg, bd, bdg, nd, v, now
 
 
 def band(v):
@@ -156,24 +172,25 @@ def main():
 
     out = []
     for r in rows:
-        key = r['id']; b = int(r['badges'])
+        key = r['id']; b = int(r['stage'])
         velmoran = '(Velmoran)' in r['pokemon'] or (key.endswith('_1') and forms.get(key, '') == '' and
                                                      not key.startswith(('GIRATINA', 'INDEEDEE', 'ORICORIO')))
         sid = sd_id(key, forms)
-        s, sg, d, dg, nd = tiers_for(sid, data)
-        v = score(s, d, nd)
+        s, sg, d, dg, nd, v, now = peak(sid, data)
         bd = 'V' if velmoran else band(v)
         floor = FLOORS.get(bd)
         early = (floor is not None and b < floor and not from_starter(r) and r['legendary'] != 'yes' or
                  (r['legendary'] == 'yes' and b < 19))
-        out.append(dict(pokemon=r['pokemon'], id=key, badges=b, act=ACT(b), band=bd, singles=s or '', singles_gen=sg,
+        out.append(dict(pokemon=r['pokemon'], id=key, stage=b, act=ACT(b), badges=int(r['badges']), band=bd,
+                        band_now='' if velmoran else band(now), singles=s or '', singles_gen=sg,
                         doubles=d or '', doubles_gen=dg, natdex=nd or '', how=r['how'], where=r['where'],
                         starter='yes' if from_starter(r) else '', bst=r['bst'], floor=floor if floor is not None else '',
                         too_early=(floor - b) if (early and floor is not None and b < floor) else ''))
 
     # Mega Stones: the Mega's National Dex tier, available at max(ring, stone)
     mega_src = open(os.path.join(ROOT, 'plugins', 'Prismfall Mega', '001_Mega_Config.rb'), encoding='utf-8').read()
-    ring = int(re.search(r'RING_BADGES\s*=\s*(\d+)', mega_src).group(1))
+    ring_badges = int(re.search(r'RING_BADGES\s*=\s*(\d+)', mega_src).group(1))
+    ring = ST.stage_for_badges(ring_badges)
     unreached = set(json.load(open(os.path.join(ROOT, 'design', 'map_faults.json'))).get('unreached', [])) \
         if os.path.exists(os.path.join(ROOT, 'design', 'map_faults.json')) else set()
     megas = []
@@ -184,59 +201,62 @@ def main():
         mp = re.search(r':map\s*=>\s*(\d+)', rest)
         where = re.search(r':where\s*=>\s*"([^"]*)"', rest)
         where = where.group(1) if where else ''
-        e9, e7 = data['gen9'].get(sid, {}), data['gen7'].get(sid, {})
-        nd = e9.get('natDexTier', '')
-        s7 = e7.get('tier', '') if not e7.get('isNonstandard') else ''
-        d7 = e7.get('doublesTier', '') if not e7.get('isNonstandard') else ''
-        v = max(score(nd or None, None, None), score(s7 or None, d7 or None, None))
+        s7, sg7, d7, dg7, nd, v, _ = peak(sid, data, [g for g in GENS if g[0] in ('gen7', 'gen6')])
         bd = band(v)
-        avail = max(ring, sb)
+        avail = max(ring, ST.stage_for_badges(sb))
         lost = mp is not None and int(mp.group(1)) in unreached
-        megas.append(dict(stone=stone, mega=sid, badges=avail, stone_badges=sb, natdex=nd, usum=s7, usum_doubles=d7,
+        megas.append(dict(stone=stone, mega=sid, stage=avail, stone_badges=sb, natdex=nd or '',
+                          usum=(s7 + ' ' + sg7) if s7 else '', usum_doubles=(d7 + ' ' + dg7) if d7 else '',
                           band=bd, floor=FLOORS[bd], too_early=(FLOORS[bd] - avail) if avail < FLOORS[bd] else '',
                           where=where + (' (on a map nothing leads to)' if lost else '')))
 
     with open(os.path.join(ROOT, 'design', 'pokemon_strength.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
         w.writeheader(); w.writerows(out)
-    write_md(out, megas, ring)
+    write_md(out, megas, ring, ring_badges)
     early = [o for o in out if o['too_early'] != '']
     print('smogon_strength: %d Pokemon rated; %d strong ones come before their floor; %d Mega Stones' % (
         len(out), len(early), len(megas)))
 
 
-def write_md(out, megas, ring):
-    L = ['# Pokémon strength by badge (Smogon tiers)', '',
+def write_md(out, megas, ring, ring_badges):
+    L = ['# Pokémon strength by act (Smogon tiers, peak since Gen 4)', '',
          'Generated by `tools/availability/smogon_strength.py` from `design/pokemon_by_badge.csv` and Smogon\'s tiers '
-         '(Pokémon Showdown\'s formats-data, saved in `design/smogon_tiers.json`).', '',
-         '**Band** = a Pokémon\'s best showing in Smogon singles or doubles: **S** Uber/AG/DUber, **A** OU/UUBL/DOU, '
-         '**B** UU/RUBL/DUU, **C** RU/NUBL, **D** the rest. Gen 9 tiers where the species is in Gen 9, else its last '
-         '(Gen 8, then Gen 7). **Floor** = the earliest badge count the band should appear at: S 14 (Act IV), A 8 (Act '
-         'III), B 3 (Act II). Starters and their evolutions are exempt. Velmoran forms are our own and not rated.', '']
+         '(Pokémon Showdown\'s formats-data for Gens 4–9, saved in `design/smogon_tiers.json`).', '',
+         '**Band** = the best tier a Pokémon has held in Smogon singles or doubles in any generation from 4 to 9 (and '
+         'National Dex at UU or higher): **S** Uber/AG/DUber, **A** OU/UUBL/DOU, **B** UU/RUBL/DUU, **C** RU/NUBL, '
+         '**D** the rest. **Now** is the band by its latest generation alone, to show what the peak rule moved. '
+         '**Floor** = the first act the band may appear in: D Act I, C Act II, B Act III, A Act IV, S Act V. '
+         '**Stage** = the stretch of the story (maps.json segment; `tools/availability/stages.py`). Starters and their '
+         'evolutions are exempt. Velmoran forms are our own and not rated.', '']
     from collections import Counter
-    L += ['## Bands by act', '', '| Act | Badges | S | A | B | C | D | Velmoran |', '|---|---|---|---|---|---|---|---|']
-    for act, lo, hi in (('Act I', 0, 2), ('Act II', 3, 7), ('Act III', 8, 13), ('Act IV-V', 14, 18), ('post-game', 19, 19)):
-        c = Counter(o['band'] for o in out if lo <= o['badges'] <= hi and o['starter'] != 'yes')
+    L += ['## Bands by act', '', '| Act | Stages | S | A | B | C | D | Velmoran |', '|---|---|---|---|---|---|---|---|']
+    for act, lo, hi in (('Act I', 0, 3), ('Act II', 4, 7), ('Act III', 8, 11), ('Act IV', 12, 15), ('Act V', 16, 18),
+                        ('post-game', 19, 19)):
+        c = Counter(o['band'] for o in out if lo <= o['stage'] <= hi and o['starter'] != 'yes')
         L.append('| %s | %d-%d | %d | %d | %d | %d | %d | %d |' % (act, lo, hi, c['S'], c['A'], c['B'], c['C'], c['D'], c['V']))
-    early = sorted([o for o in out if o['too_early'] != ''], key=lambda o: (-int(o['too_early']), o['band'], o['badges']))
-    L += ['', '## Strong Pokémon that come before their floor (%d)' % len(early), '',
-          '| Pokémon | Band | Singles | Doubles | Badges | Floor | Early by | How | Where / from |',
-          '|---|---|---|---|---|---|---|---|---|']
+    moved = [o for o in out if o['band'] not in ('V', o['band_now']) and o['band_now']]
+    L += ['', 'The peak rule raised %d Pokémon above their current band.' % len(moved)]
+    early = sorted([o for o in out if o['too_early'] != ''], key=lambda o: (o['band'], o['stage'], o['pokemon']))
+    L += ['', '## Pokémon that come before their act (%d)' % len(early), '',
+          '| Pokémon | Band (now) | Peak singles | Peak doubles | Stage | Act | Floor | Early by | How | Where / from |',
+          '|---|---|---|---|---|---|---|---|---|---|']
     for o in early:
-        L.append('| %s | %s | %s %s | %s %s | %d | %d | %s | %s | %s |' % (
-            o['pokemon'], o['band'], o['singles'], o['singles_gen'], o['doubles'], o['doubles_gen'], o['badges'],
-            o['floor'], o['too_early'], o['how'], o['where'].replace('|', '/')))
-    me = [m for m in megas if m['too_early'] != '']
-    L += ['', '## Mega Stones', '', 'Megas need the Mega Ring (Badge %d), so a stone counts from max(%d, its own badge).'
-          % (ring, ring), '', '| Stone | Mega | Band | NatDex | USUM singles / doubles | Usable at | Floor | Where |',
+        L.append('| %s | %s (%s) | %s %s | %s %s | %d | %s | %s | %s | %s | %s |' % (
+            o['pokemon'], o['band'], o['band_now'], o['singles'], o['singles_gen'], o['doubles'], o['doubles_gen'],
+            o['stage'], o['act'], FLOOR_ACT.get(o['band'], ''), o['too_early'], o['how'], o['where'].replace('|', '/')))
+    L += ['', '## Mega Stones', '', 'Megas need the Mega Ring (Badge %d, stage %d), so a stone counts from max(%d, its '
+          'own stage).' % (ring_badges, ring, ring), '',
+          '| Stone | Mega | Band | NatDex | Peak singles / doubles (XY–SM) | Usable at stage | Floor | Where |',
           '|---|---|---|---|---|---|---|---|']
-    for m in sorted(megas, key=lambda m: (m['band'], m['badges'])):
-        L.append('| %s | %s | %s | %s | %s / %s | %d%s | %d | %s |' % (
-            m['stone'], m['mega'], m['band'], m['natdex'], m['usum'], m['usum_doubles'], m['badges'],
-            ' **(early by %d)**' % m['too_early'] if m['too_early'] != '' else '', m['floor'], m['where'].replace('|', '/')))
+    for m in sorted(megas, key=lambda m: (m['band'], m['stage'])):
+        L.append('| %s | %s | %s | %s | %s / %s | %d%s | %s | %s |' % (
+            m['stone'], m['mega'], m['band'], m['natdex'], m['usum'], m['usum_doubles'], m['stage'],
+            ' **(early by %d)**' % m['too_early'] if m['too_early'] != '' else '', FLOOR_ACT[m['band']],
+            m['where'].replace('|', '/')))
     v = [o for o in out if o['band'] == 'V']
-    L += ['', '## Velmoran forms (not rated)', '', '| Pokémon | Badges | BST | Where / from |', '|---|---|---|---|']
-    L += ['| %s | %d | %s | %s |' % (o['pokemon'], o['badges'], o['bst'], o['where'].replace('|', '/')) for o in v]
+    L += ['', '## Velmoran forms (not rated)', '', '| Pokémon | Stage | BST | Where / from |', '|---|---|---|---|']
+    L += ['| %s | %d | %s | %s |' % (o['pokemon'], o['stage'], o['bst'], o['where'].replace('|', '/')) for o in v]
     L += ['', '## Every rated Pokémon', '', 'See `design/pokemon_strength.csv` (one row each, with its tiers).']
     open(os.path.join(ROOT, 'design', 'POKEMON_STRENGTH.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 

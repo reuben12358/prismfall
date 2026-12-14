@@ -12,7 +12,9 @@
 # Map events: design/TRIAL_EVENTS.yaml ("Mega Evolution" maps); talk rows: 152_Talk_Megas.rb; bosses:
 # 132_EventMons_Megas.rb. Story quests (the Ring-Day, Juno, Brann's spare) are
 # hidden and finish quietly (no Trial gong). SPINE Revision 21 moved the Ring to
-# 13 badges: the Ring-Day is now Bastian's, in Cragholm after Gym 13 (Ch14).
+# 13 badges: the Ring-Day is Bastian's, in Cragholm after Gym 13 (Ch14). 2026-12-14 (Reuben): the Ring comes at the
+# end of Act IV instead. The Ring-Day still plays, the old ring still sings, but its band splits: Brann forges a new
+# one in "Blacksmith's Pride", Wenlow sets the chip, and "The Forge Remembers" hands it over at 15 badges.
 #===============================================================================
 tr = Prismfall::Trials
 tr::SPEAKERS.merge!({
@@ -24,19 +26,21 @@ tr::SPEAKERS.merge!({
 mega_teaser = { :if => "!mega_ring", :then => ["The stone is warm, and it hums faintly in your hand... then goes quiet, as if it were waiting for something."] }
 
 #===============================================================================
-# THE RING-DAY (Chapter 14, Cragholm, after Gym 13; SPINE Revision 21)
+# THE RING-DAY (Chapter 14, Cragholm, after Gym 13; SPINE Revision 21; the split, 2026-12-14)
 #===============================================================================
 # Bastian Ore gives the PC the odd ring Brann cut "ten years back". He never says why it sings, and never names the
 # Legend Plate or the reset (09_MYSTERIES #5 and #6 are Ch15-17 reveals): the clue is the ring itself, and Brann's Ch8
-# chestnut slip ("ten years back") for a player who puts the two together.
+# chestnut slip ("ten years back") for a player who puts the two together. The chip sings itself loose and the band
+# splits, so the PC leaves with the SPLITRING (PrismfallMega::SPLIT_RING): Mega Evolution waits for Brann's new band.
+# The scene is played in parts by story_ch14.py (each top-level string ends a part), so it keeps its three strings.
 tr.quest(:OS_RING_DAY, {
   :trial => :OSSARIA, :title => "The Ring-Day", :giver => "Bastian Ore", :map => 363,
   :where => "Bastian's lamp-room, the lowest of the Cragholm Lift Galleries (after Gym 13)", :points => 0, :chapter => 14,
   :unlock => "badges >= 13 && !mega_ring", :board => false, :hidden => true, :tags => [:story, :mega],
   :summary => "Bastian wants you in his lamp-room.",
   :steps => { :ask => "Bastian is waiting in his lamp-room in the deep seams." },
-  :reward => { :items => [[:MEGARING, 1], [:AGGRONITE, 1]] },
-  :touches => "Gives the Mega Ring (Mega Evolution and, SPINE Rev 23, Z-moves open) and the Aggronite. Foreshadows the PC's splinter: the ring sings.",
+  :reward => { :items => [[:SPLITRING, 1], [:AGGRONITE, 1]] },
+  :touches => "Gives the Split Ring (Brann's old ring; the Mega Ring itself comes from AS_FORGE_REMEMBERS at 15 badges) and the Aggronite. Foreshadows the PC's splinter: the ring sings, and sings its own band apart.",
   :scenes => {
     :ringday => [
       { :map => "The lowest gallery of the deep seams. Bastian's lamp-room: a cot, a kettle and forty years of lamps. Pip is perched on a crate; Larch sits by the door with a book she isn't reading." },
@@ -55,34 +59,111 @@ tr.quest(:OS_RING_DAY, {
       [:PIP, :shocked, "Grandad. Grandad, it's SINGING."],
       [:BASTIAN, :neutral, "Is it? Can't hear a thing. Half-deaf, me."],
       [:BASTIAN, :sad, "...I can feel it in the table, though. Holloway swore they don't sing. Thirty years at his anvil, and not one of them ever sang."],
+      { :map => "The note climbs. With a tick like a cooling kettle the gold band splits clean through, and the chip lies loose in your palm, still singing." },
+      [:PIP, :shocked, "Grandad, it BROKE. The ring. It sang itself in half."],
+      [:BASTIAN, :deadpan, "...Split like a dropped bell. Never seen one of his split, either."],
       { :map => "Larch has lowered her book." },
-      [:BASTIAN, :worried, "Well. It isn't sulking, anyway. Here: an iron heart to start you off. The Aron down the east seam wear these like warts."],
+      [:BASTIAN, :worried, "Well. It isn't sulking, anyway. That band's Holloway's work, so it's Holloway's business. Take it back to him, chip and all. He'll want to see it with his own eyes before he believes it."],
+      [:BASTIAN, :neutral, "Here: an iron heart, for when he's mended it. The Aron down the east seam wear these like warts."],
       { :script => proc { |_ctx| Prismfall::Trials.complete(:OS_RING_DAY, nil, false) } },
-      { :if => "mega_stones > 1", :then => ["The other stones in your Bag are warm now, and quiet, as if they had stopped waiting."] },
-      [:BASTIAN, :happy, "Wear it. If the Directorate comes down my lifts tonight, I'd like them to meet a ferry child with a Warden's ring."]
+      [:BASTIAN, :happy, "Keep it in your pocket. If the Directorate comes down my lifts tonight, I'd like them to meet a ferry child with a Warden's chip on them."]
     ]
   }
 })
 
-# 15 badges (Mega Camerupt is Fire/Ground: rule R4 keeps it until Magnus is behind you): Brann's spare heartstone,
-# the twin of his own Camerupt's. Brann sees his odd ring on the PC's hand.
+#===============================================================================
+# BLACKSMITH'S PRIDE (Act IV, after the Ring-Day; Reuben 2026-12-14)
+#===============================================================================
+# Brann sees his band split and won't stand for it: he cuts a new one on the spot. But his hands won't hold steady on
+# the singing chip (Ch17's confession says why: he weighed the cracked Crown and knew a splinter was missing), so he
+# swallows his pride and sends the PC for the steadiest hands he knows, Wenlow's (the slag splinter in Ch8). Wenlow
+# sets the chip at the Mirefen Infirmary while his rounds go on around him. If the Sump Purge has begun (S146: Wenlow
+# is gone from the ward, and dies that night), Brann sets it himself. Either way, Brann won't hand over his best work
+# until the PC has beaten Strade's presses: "The Forge Remembers" opens at 15 badges.
+tr.quest(:AS_BLACKSMITHS_PRIDE, {
+  :trial => :ASHKAAR, :title => "Blacksmith's Pride", :giver => "Brann Holloway", :map => 244,
+  :where => "the Hearthguild Hall, Cindervault, and Corvin Mott's Infirmary, Mirefen (after the Ring-Day)", :points => 0,
+  :chapter => 15, :unlock => "badges >= 13 && quest_done(:OS_RING_DAY) && !mega_ring", :requires => [:OS_RING_DAY],
+  :board => false, :hidden => true, :tags => [:story, :mega],
+  :summary => "Bastian says the split ring is Brann's business.",
+  :steps => { :ask => "Take the split ring to Brann at the Hearthguild Hall in Cindervault.",
+              :setter => "Brann can't hold the chip steady. Ask Wenlow, at Corvin Mott's Infirmary in Mirefen, to set it.",
+              :return => "Wenlow has set the chip. Take the ring back to Brann." },
+  :touches => "The Mega Ring's forging (AS_FORGE_REMEMBERS hands it over at 15 badges). Brann's hands shake near the chip: the Ch17 confession pays it off.",
+  :scenes => {
+    :split => [
+      { :map => "Brann is at the great anvil. He looks up, sees what's in your palm, and puts the hammer down very slowly." },
+      [:BRANN, :shocked, "...That's my ring. The odd one. What did Ore do to it, sit on it?"],
+      [:BRANN, :angry, "Split. My band. Forty-one rings I've cut for Warden seats and not one has so much as tarnished."],
+      [:BRANN, :neutral, "It sang, he says. It sang and it split. ...No. Don't tell me any more about the singing. I'll cut you a new band, today, and it'll hold."],
+      { :accept => true },
+      { :map => "He works without a word. The old gold goes into the crucible; the new band comes out of it, and he files it, and files it again. Then he picks up the chip with his tongs, and the tongs shake." },
+      [:BRANN, :sad, "...Huh. Thirty years, and these hands have never once shaken over a setting."],
+      [:BRANN, :deadpan, "It's the heat. It's the coffee. It's not the chip."],
+      [:BRANN, :neutral, "I'm not setting a singing stone with shaking hands. I need steady ones. Mott's apprentice. The lad who pulled a slag splinter out of my eye in the summer and didn't blink once. Wenlow."],
+      [:BRANN, :smug, "Take him the band and the chip. Mirefen, the Infirmary. Tell him the Fire Warden's asking. That ought to frighten him into it."],
+      { :step => :setter }
+    ],
+    :waiting => [
+      [:BRANN, :neutral, "Mirefen. Mott's Infirmary. The lad with the bandage tin. Go on, my hands won't steady by staring at them."]
+    ],
+    :wenlow => [
+      [:WENLOW, :happy, "Oh! It's you! Hi! Sorry, I'm on rounds, mind the tray—"],
+      [:WENLOW, :shocked, "Wait. The FIRE WARDEN wants ME to set a WARDEN'S RING? Brann Holloway? The one with the eyebrows?"],
+      [:WENLOW, :neutral, "...Okay. Okay. It's just a splinter going the other way. Sit there. Hold the band, like this, don't move."],
+      { :map => "He takes the chip with his own tweezers, the ones from the dented bandage tin. Somewhere behind you a patient turns over in their sleep. The chip goes into the band and the band closes round it, and the chip sings, one clear note." },
+      [:WENLOW, :happy, "It didn't even wobble! Tell him it didn't even wobble."],
+      [:WENLOW, :neutral, "Hey, it's humming at you. Not at me. ...That's a bit sad. Go on, take it back to him before he melts something out of nerves."],
+      { :step => :return }
+    ],
+    :return => [
+      { :map => "Brann turns the ring under the forge light for a long time." },
+      [:BRANN, :neutral, "...Clean. Not a hair out of true. The lad's got a surgeon's hands, whatever Mott tells him."],
+      { :run => :finish }
+    ],
+    :alone => [
+      [:BRANN, :sad, "...You heard about Mirefen. So did I."],
+      [:BRANN, :neutral, "I was going to ask the lad. Steadiest hands I ever saw on a boy."],
+      { :map => "He sets the chip himself. The tongs shake, and he lets them, and waits, and tries again. On the third try the band closes round it and the chip sings." },
+      [:BRANN, :deadpan, "There. It's only crooked if you look at it."],
+      { :run => :finish }
+    ],
+    :finish => [
+      [:BRANN, :neutral, "It's not done. A Holloway ring cools in the caldera ash until the gold forgets it was ever two pieces. And I've got my pride."],
+      [:BRANN, :smug, "Strade's lot in Cogsworth say a press can do what a smith does. Go and beat Magnus Strade. Then come back and tell me his presses ever made a ring that sings."],
+      { :complete => true }
+    ]
+  }
+})
+
+# 15 badges (Mega Camerupt is Fire/Ground: rule R4 keeps it until Magnus is behind you): the Ring, out of the ash, and
+# Brann's spare heartstone, the twin of his own Camerupt's.
 tr.quest(:AS_FORGE_REMEMBERS, {
   :trial => :ASHKAAR, :title => "The Forge Remembers", :giver => "Brann Holloway", :map => 244,
-  :where => "the Hearthguild Hall, Cindervault (after the Ring)", :points => 0, :chapter => 17,
-  :unlock => "badges >= 15 && quest_done(:OS_RING_DAY)", :requires => [:OS_RING_DAY], :board => false, :hidden => true,
-  :tags => [:story, :mega], :summary => "Brann found something in the slag.",
+  :where => "the Hearthguild Hall, Cindervault (after Blacksmith's Pride and Gym 15)", :points => 0, :chapter => 17,
+  :unlock => "badges >= 15 && quest_done(:AS_BLACKSMITHS_PRIDE)", :requires => [:AS_BLACKSMITHS_PRIDE], :board => false,
+  :hidden => true, :tags => [:story, :mega], :summary => "Brann's ring is out of the ash.",
   :steps => { :ask => "Brann wants a word at the Hearthguild." },
-  :reward => { :items => [[:CAMERUPTITE, 1]] },
+  :reward => { :items => [[:MEGARING, 1], [:CAMERUPTITE, 1]] },
+  :touches => "Gives the Mega Ring (Mega Evolution and Z-moves open, PrismfallMega::RING_BADGES) and the Cameruptite; takes the Split Ring.",
   :scenes => {
     :spare => [
       [:BRANN, :happy, "There you are! War on the doorstep and you still come by. Sit. No, not there, that's hot."],
-      [:BRANN, :shocked, "...That's my ring. The odd one. So old Ore finally gave it away. Ten years it sulked in his lamp-room."],
+      [:BRANN, :neutral, "So. Strade. Did his presses ever make anything that sings? ...No. I didn't think so."],
+      { :map => "He brushes the ash off a small iron box and opens it: a plain gold band, and set in it a chip of stone with no colour at all." },
+      [:BRANN, :neutral, "Out of the ash this morning. One piece. The gold's forgotten it was ever two."],
+      { :if => "switch(146)", :then => [
+          [:BRANN, :sad, "The lad's hands are in this band. I'd like you to remember that every time you use it."]],
+        :else => [
+          [:BRANN, :happy, "Tell Mott's boy his setting held. Tell him the Fire Warden said so."]] },
+      { :take => [:SPLITRING, 1] },
       { :if => "choice(:ch8_lightstone) == :dominar", :then => [
           [:BRANN, :sad, "I haven't forgotten the Light Stone, mind. 'It's his people's,' you said. ...No. I'm not going to talk about it. The ring doesn't hold it against you, so I won't. Not today."]] },
-      [:BRANN, :neutral, "Kiln, my Camerupt. If you've met her, you remember her. She likes to erupt on people."],
+      [:BRANN, :neutral, "And here. Kiln, my Camerupt. If you've met her, you remember her. She likes to erupt on people."],
       [:BRANN, :neutral, "Every heartstone's got a twin somewhere. Hers turned up in the slag this spring, still warm. The caldera makes them like other mountains make gravel."],
-      [:BRANN, :smug, "I'd give it to a Warden. You'll do better than most Wardens."],
       { :script => proc { |_ctx| Prismfall::Trials.complete(:AS_FORGE_REMEMBERS, nil, false) } },
+      { :if => "mega_stones > 1", :then => [
+          [:BRANN, :neutral, "Feel that? Every heartstone in your bag just woke up. They've been waiting on you a while, I'd guess."]] },
       [:BRANN, :deadpan, "Your ring still singing? ...No. Don't tell me. I sleep badly enough."]
     ]
   }
@@ -173,11 +254,11 @@ tr.quest(:EL_DOLL_WHO_WAITED, {
   }
 })
 
-# 12 badges: the Old Pincer of the Gossamer Heartwood (boss).
+# 16 badges (12 until 2026-12-14: with the Ring at 15, Bug answers Nyx): the Old Pincer of the Gossamer Heartwood (boss).
 tr.quest(:EL_OLD_PINCER, {
   :trial => :ELOWEN, :title => "The Old Pincer", :giver => "the Woodward", :map => 526,
   :where => "the Woodward's Hut, Gossamer Wood; the fight is in the Gossamer Heartwood", :rank => 2, :points => 3,
-  :rec_level => 62, :chapter => 14, :unlock => "badges >= 12", :board => true, :tags => [:mega, :boss],
+  :rec_level => 86, :chapter => 18, :unlock => "badges >= 16", :board => true, :tags => [:mega, :boss],
   :summary => "A lantern from the Woodward: 'THE OLD PINCER HAS TAKEN THE HEARTWOOD SAP. BRING SOMEONE STRONG.'",
   :steps => { :ask => "The Woodward wants the Old Pincer out of the Heartwood's sap tree.",
               :fight => "Face the Old Pincer at the sap tree in the Gossamer Heartwood." },
@@ -322,11 +403,11 @@ tr.quest(:AS_OLD_CINDER, {
   }
 })
 
-# 15 badges, Trial by Flames rank 2: the brazier writ (Salamencite). (Not the stub AS_DRAGONSWORN, the final Ashkaar trial.)
+# 16 badges (Mega Salamence is rated S: Act V), Trial by Flames rank 2: the brazier writ (Salamencite). (Not the stub AS_DRAGONSWORN, the final Ashkaar trial.)
 tr.quest(:AS_BRAZIER_WRIT, {
   :trial => :ASHKAAR, :title => "The Brazier Writ", :giver => "Legate Varra Kosk", :map => 240,
-  :where => "the Crucible, Cindervault", :rank => 2, :points => 4, :rec_level => 75, :chapter => 17,
-  :unlock => "badges >= 15", :board => true, :tags => [:mega, :oath],
+  :where => "the Crucible, Cindervault", :rank => 2, :points => 4, :rec_level => 86, :chapter => 18,
+  :unlock => "badges >= 16", :board => true, :tags => [:mega, :oath],
   :summary => "WRIT OF THE BRAZIER: the Crucible keeps one heartstone for one who earns it without being born to a dragon.",
   :steps => { :ask => "Answer the brazier's question before Legate Kosk." },
   :reward => { :items => [[:SALAMENCITE, 1], [:FIRIUMZ, 1]] },
@@ -525,11 +606,11 @@ tr.quest(:OS_TYRANT_HEART, {
 #===============================================================================
 # ANTUMBRA - the Rite of Reflection
 #===============================================================================
-# 13 badges, Rite of Reflection rank 2: the smile behind the glass (Mawilite).
+# 18 badges (Mega Mawile is rated S, and Fairy answers Sigrun), Rite of Reflection rank 2: the smile behind the glass (Mawilite).
 tr.quest(:AN_SMILE_BEHIND_GLASS, {
   :trial => :ANTUMBRA, :title => "The Smile Behind the Glass", :giver => "Lector Saffi Ivarne", :map => 346,
-  :where => "the Speculum, Lucent", :rank => 2, :points => 3, :rec_level => 64, :chapter => 15,
-  :unlock => "badges >= 13", :board => true, :tags => [:mega, :mirror],
+  :where => "the Speculum, Lucent", :rank => 2, :points => 3, :rec_level => 92, :chapter => 21,
+  :unlock => "badges >= 18", :board => true, :tags => [:mega, :mirror],
   :summary => "MIRROR-WRITING: Somebody's reflection in the Speculum is smiling with too many teeth.",
   :steps => { :ask => "A reflection in the Speculum smiles with too many teeth. Face it.",
               :return => "Tell Lector Saffi what was behind the glass." },

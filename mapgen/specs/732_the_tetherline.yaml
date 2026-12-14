@@ -103,10 +103,10 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $player && $player.badge_count >= 10\n  if defined?(pf_mega_stone)\n    pf_mega_stone(:ALTARIANITE, \"A nest like a small cloud. Something blue\
+    - {script: "if $player && $player.badge_count >= 16\n  if defined?(pf_mega_stone)\n    pf_mega_stone(:ALTARIANITE, \"A nest like a small cloud. Something blue\
         \ is tucked inside.\")\n  else\n    pbMessage(_INTL(\"A nest like a small cloud. Something blue is tucked inside.\"))\n    pbReceiveItem(:ALTARIANITE)\n \
         \ end\n  $game_self_switches[[$game_map.map_id, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"A cloud-soft nest of\
-        \ white feathers rests atop the tether pylon. Something blue glints inside... (Requires 10 Warden Seals.)\"))\nend"}
+        \ white feathers rests atop the tether pylon. Something blue glints inside... (Requires 16 Warden Seals.)\"))\nend"}
   - cond: {self_switch: A}
     trigger: action
     through: true

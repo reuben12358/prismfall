@@ -26,9 +26,9 @@ em.register(:AS_OLD_CINDER, {
 })
 
 em.register(:EL_OLD_PINCER, {
-  :species => :PINSIR, :level => 62, :ability => :MOXIE, :nature => :ADAMANT, :ivs => 28, :nickname => "Old Pincer",
+  :species => :PINSIR, :level => 78, :ability => :MOXIE, :nature => :ADAMANT, :ivs => 28, :nickname => "Old Pincer",
   :moves => [:XSCISSOR, :CLOSECOMBAT, :STONEEDGE, :SWORDSDANCE],
-  :kind => :boss, :field => :SILKWOOD, :badges => 12,
+  :kind => :boss, :field => :SILKWOOD, :badges => 16,
   :boss => { :bars => { :CASUAL => 1, :STANDARD => 2, :HARD => 3, :default => 2 },
              :stat_mults => { :HP => 1.25, :DEFENSE => 1.1 },
              :intro => "The Old Pincer unwinds from the sap tree, horns clacking like shears!",

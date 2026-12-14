@@ -104,24 +104,18 @@ events:
         ))\nend"
 - type: event
   name: 'Z-Crystal: MIMIKIUMZ'
-  at:
-  - 6
-  - 13
+  at: [6, 13]
   pages:
-  - graphic:
-      sprite: Object ball
-      dir: down
+  - graphic: {sprite: Object ball, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $player && $player.badge_count >= 13\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:MIMIKIUMZ, \"\
-        Sewn into the belly of the rag doll, where its heart would be: a sliver of glass.\")\n  else\n    pbMessage(_INTL(\"\
-        Sewn into the belly of the rag doll, where its heart would be: a sliver of glass.\"))\n    pbReceiveItem(:MIMIKIUMZ)\n\
-        \  end\n  if got\n    $game_self_switches[[384, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\n\
-        else\n  pbMessage(_INTL(\"A worn Pikachu-shaped rag doll rests beside an empty cot. Something warm and crystalline\
-        \ glints inside its stitching. (Requires 13 Badges.)\"))\nend"
-  - cond:
-      self: A
+    - {script: "if $player && $player.badge_count >= 16\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:MIMIKIUMZ, \"Sewn into the belly of the rag doll, where\
+        \ its heart would be: a sliver of glass.\")\n  else\n    pbMessage(_INTL(\"Sewn into the belly of the rag doll, where its heart would be: a sliver of glass.\"\
+        ))\n    pbReceiveItem(:MIMIKIUMZ)\n  end\n  if got\n    $game_self_switches[[384, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelse\n\
+        \  pbMessage(_INTL(\"A worn Pikachu-shaped rag doll rests beside an empty cot. Something warm and crystalline glints inside its stitching. (Requires 16 Badges.)\"\
+        ))\nend"}
+  - cond: {self: A}
     trigger: touch
     commands: []
 - type: event

@@ -271,7 +271,7 @@ EVENTS[247] = EVENTS.get(247, []) + [
     ev('Tribune Halden', '@Great Oath-Brazier', 'HALDEN', 'trainer_ASHKAAR_OFFICER', condition='quest_active(:AS_TRIAL_OF_TRUTH)')]
 # The Forge Remembers (Ch17, after the Ring-Day): Brann back at his own table; 244's other Brann events are Ch8 actors.
 EVENTS[244] = EVENTS.get(244, []) + [
-    ev('Brann (Hearthguild)', '@Warden Chair', 'BRANN_HEARTHGUILD', 'trainer_LEADER_BRANN', condition='badges >= 15')]
+    ev('Brann (Hearthguild)', '@Warden Chair', 'BRANN_HEARTHGUILD', 'trainer_LEADER_BRANN', condition='badges >= 13')]   # Blacksmith's Pride from the Ring-Day
 # Ch18 Mega quests on maps that exist now: Dorian's encore on the Grand Stage (Gym 1's Dorian, 154) and the Causeway
 # Matriarch on the Frostflat Causeway's crown (560; the road is four tiles wide there, so she never shuts it).
 PATCHES[154] = dict(PATCHES.get(154, {}), **{'Dorian': 'DORIAN_ENCORE'})

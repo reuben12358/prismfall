@@ -124,7 +124,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **Dive (HM06)** | Cogsworth's bathysphere works, after Badge 15 Magnus (Ch16) | **15 badges** (Magnus) |
 
 - **Fishing Rods:** **Old Rod** from Fisherman Odo (Ferrow's Landing, Ch1); **Good Rod** from the Anglers' Guildmaster (Ebbmouth, Ch4); **Super Rod** from Rimeholt's ice-fisher (Ch11).
-- **Mega Evolution & Z-Moves:** Share a single **Warden's Ring (Mega Ring)**, gifted by Bastian Ore on Ring-Day after Badge 13 in Cragholm (Ch14, `OS_RING_DAY`). Mega Stones and Z-Crystals found earlier hum and wait in your Bag until Ring-Day.
+- **Mega Evolution & Z-Moves:** Share a single **Warden's Ring (Mega Ring)**. On Ring-Day after Badge 13 in Cragholm (Ch14, `OS_RING_DAY`) Bastian Ore gives you Brann's old ring, and it sings its band in half (the **Split Ring**). In **Blacksmith's Pride** (`AS_BLACKSMITHS_PRIDE`) Brann cuts a new band at the Hearthguild Hall and Wenlow sets the chip at the Mirefen Infirmary (before the Sump Purge; Brann sets it alone after); **The Forge Remembers** (`AS_FORGE_REMEMBERS`) hands you the Mega Ring after Badge 15 Magnus. Mega Stones and Z-Crystals found earlier hum and wait in your Bag until then.
 
 ## Chapter index
 
@@ -144,7 +144,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **11** | The Thaw | **10 Anja Sorrel**, Rimeholt (Rime Seal) | 68 | The Thaw & **Kyogre**; Isenmar–Ashkaar Pokémon War declared; Ebbmouth Strike |
 | **12** | Dead Letters | **11 Odessa Gale**, Skyreach (Gale Seal, Double) | 72 | **The Larch Papers** broadcast; Plate Splitter false flag; K5 (Dead-Letter Archive); Interlude III |
 | **13** | Behind the Glass | **12 Ilsa Marr**, Lucent (Lucid Seal) | 76 | AF 290 Mindscape memory; Rowan's Tribunal & Kaito's Marrowgate confession; **The Fault** *(Tier 1 Ruin entry at Map 743)* |
-| **14** | The Deep Seams | **13 Bastian Ore**, Cragholm (Seam Seal) | 80 | Bastian's AF 290 eyewitness account; **Ring-Day (Mega Ring + Aggronite)**; Badge-case telemetry; **Groudon** |
+| **14** | The Deep Seams | **13 Bastian Ore**, Cragholm (Seam Seal) | 80 | Bastian's AF 290 eyewitness account; **Ring-Day (Split Ring + Aggronite)**; Badge-case telemetry; **Groudon** |
 | **15** | The Hollow Cathedral | **14 Ysolde Ashgrave**, Gravenmoor (Candle Seal) | 83 | Morwen's Chandelure echo; K6 shatters; **Giratina** in Reverse Depths |
 | **16** | Clear Air | **15 Magnus Strade**, Cogsworth (Gear Seal) | 86 | Arbiter blueprints & **Zekrom freed**; Interlude IV (**Wenlow's Protect sacrifice** in the Sump Raid) |
 | **17** | The Drowned Crown | **16 Nyx Calloway**, Underveil (Umbra Seal, Double) | 88 | Nadir independence; **Drowned Aurelia Sun Court** & Legend Plate splinter; Voss's offer *(Tier 2 Hard PONR Ruin lock at Map 826)* |
@@ -695,7 +695,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 {{EVENTMONS:4}}
 
-**Mega Stones and Z-Crystals (hum and wait until Badge 13 Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring, Badge 15):**
 
 {{STONES:4}}
 
@@ -759,7 +759,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 {{EVENTMONS:5}}
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 {{STONES:5}}
 
@@ -812,7 +812,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 {{EVENTMONS:6}}
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 {{STONES:6}}
 
@@ -883,7 +883,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 {{EVENTMONS:7}}
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 {{STONES:7}}
 
@@ -1117,7 +1117,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 {{EVENTMONS:10}}
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 {{STONES:10}}
 
@@ -1187,7 +1187,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 {{EVENTMONS:11}}
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 {{STONES:11}}
 
@@ -1262,7 +1262,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 {{EVENTMONS:12}}
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 {{STONES:12}}
 
@@ -1340,7 +1340,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 {{EVENTMONS:13}}
 
-**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+**Mega Stones and Z-Crystals (hum and wait until Brann's Mega Ring):**
 
 {{STONES:13}}
 

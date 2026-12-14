@@ -62,7 +62,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch15")
       self.every = (ENV["CK_EVERY"] || 4).to_i
       $player.party = Ch15Cap.party
       13.times { |i| $player.badges[i] = true }
-      $bag.add(:MEGARING) rescue nil
+      $bag.add(:SPLITRING) rescue nil   # no Mega Ring before 15 badges (SPINE Rev 26)
       segs = (ENV["CK_SEGS"] || "ABCDEFG").upcase
       sepia = Tone.new(30, 0, -40, 200)
 

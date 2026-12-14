@@ -1,6 +1,6 @@
 # Z_MOVES — Z-moves in the main game (SPINE Revision 23)
 
-> SPINE Rev 23 (user): Z-moves join the main game, tied to the Mega Ring, Reborn/Rejuvenation-style. The ring Bastian
+> SPINE Rev 23 (user): Z-moves join the main game, tied to the Mega Ring, Reborn/Rejuvenation-style. The ring (Brann's, at 15 badges since 2026-12-14; Bastian's at 13 before)
 > gives after Badge 13 enables both Mega Evolution and Z-moves, still one of each per side per battle. All 18 type
 > crystals are spread from 13 badges on (finds, quests, boss drops), with the same "no counter to the next two Wardens"
 > rule as stones. The Eevee Octave's reward becomes the Eevee plus the Eevium Z, with no separate ring. Some late fights
@@ -11,8 +11,8 @@ Ring as the post-game reward). The battle code is unchanged: `plugins/Prismfall 
 and `plugins/Prismfall Mega` (one Mega per trainer, one Z per side). Stones: `design/MEGA_EVOLUTION.md`.
 
 ## 1. One ring
-- **The item:** the base project's **Mega Ring** (`MEGARING`), the Warden's ring Bastian gives in Cragholm after
-  Gym 13 (`OS_RING_DAY`, MEGA_EVOLUTION.md §4). `PrismfallZ::RING = :MEGARING`; the player's check is
+- **The item:** the base project's **Mega Ring** (`MEGARING`), the Warden's ring (Brann forges it at 15 badges since 2026-12-14, SPINE Rev 26; before that Bastian gave it in Cragholm after
+  Gym 13 (`OS_RING_DAY`, MEGA_EVOLUTION.md §4)). `PrismfallZ::RING = :MEGARING`; the player's check is
   `PrismfallZ.player_ring?`. The name stays the base item's ("Mega Ring"); in the story it is a Warden's ring.
 - **Why it answers crystals** (Bastian says it in the Ring-Day scene, Vesper again at the Octave): a Z-crystal is a
   sliver of **Glassfall glass**, tuned by the Choir to one Imprint; the ring's chip is grind off the Crown's own stone.

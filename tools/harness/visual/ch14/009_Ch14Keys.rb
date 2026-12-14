@@ -104,7 +104,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14")
                        "Thistle: I know where a thread will fall. This one falls here.",
                        "Marchetti: You're not under arrest. You're under — no. I'm not saying 'protection' again. Fight me or step aside."])
         end
-        $bag.add(:MEGARING) rescue nil
+        $bag.add(:SPLITRING) rescue nil   # the Ring-Day gives the split ring; the Mega Ring is Brann's, at 15 badges (SPINE Rev 26)
         DemoRun.battle("ch14_D_marchetti", Ch14Cap.party, turns: (ENV["CK_DT"] || 8).to_i) do
           setBattleRule("field", :DARK_CRYSTAL); setBattleRule("canLose")
           TrainerBattle.start(:MERIDIAN_MARCHETTI, "Helene", 1)

@@ -131,9 +131,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $player && $player.badge_count >= 9\n  if defined?(pf_mega_stone)\n    pf_mega_stone(:BEEDRILLITE)\n  else\n    pbReceiveItem(:BEEDRILLITE)\n \
-        \ end\n  $game_self_switches[[$game_map.map_id, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"Inside the amber hollow\
-        \ of the Old Hive Tree glints a wasp-striped Mega Stone... (Requires 9 Warden Seals.)\"))\nend"}
+    - {script: "if $player && $player.badge_count >= 17\n  if defined?(pf_mega_stone)\n    pf_mega_stone(:BEEDRILLITE)\n  else\n    pbReceiveItem(:BEEDRILLITE)\n\
+        \  end\n  $game_self_switches[[$game_map.map_id, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"Inside the amber hollow\
+        \ of the Old Hive Tree glints a wasp-striped Mega Stone... (Requires 17 Warden Seals.)\"))\nend"}
   - cond: {self_switch: A}
     trigger: action
     through: true

@@ -100,9 +100,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $player && $player.badge_count >= 8\n  if defined?(pf_mega_stone)\n    pf_mega_stone(:BLASTOISINITE)\n  else\n    pbReceiveItem(:BLASTOISINITE)\n\
+    - {script: "if $player && $player.badge_count >= 16\n  if defined?(pf_mega_stone)\n    pf_mega_stone(:BLASTOISINITE)\n  else\n    pbReceiveItem(:BLASTOISINITE)\n\
         \  end\n  $game_self_switches[[$game_map.map_id, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"A cool cerulean prism-stone\
-        \ pulses behind the waterfall curtain... (Requires 8 Warden Seals.)\"))\nend"}
+        \ pulses behind the waterfall curtain... (Requires 16 Warden Seals.)\"))\nend"}
   - cond: {self_switch: A}
     trigger: action
     through: true

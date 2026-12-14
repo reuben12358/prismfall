@@ -1,7 +1,7 @@
 # Pokémon Prismfall - Z-Power items (Essentials v21.1 items format, merged as PBS/items_zpower.txt).
 # Owner: Prismfall Z-Power (design/EEVEE_OCTAVE.md section 5). The crystals are slivers of the Crown's glass from the
 # Glassfall, each tuned by the Prism Choir to one Imprint; held, they are never used up and can't be taken. SPINE Rev 23:
-# the player's Warden's ring (the base MEGARING, from Bastian at 13 badges) wakes them as it wakes heartstones; the old
+# the player's Warden's ring (the base MEGARING, forged by Brann at 15 badges) wakes them as it wakes heartstones; the old
 # Z-Power Ring stays defined only for saves that hold it (nobody hands it out). NPC trainers only need the crystal.
 # Flag ZCrystal marks them unlosable in battle.
 #-------------------------------
@@ -180,3 +180,11 @@ Pocket = 8
 Price = 0
 Flags = KeyItem,ZRing
 Description = An old cantor's ring of the Prism Choir. A Warden's ring does the same: with either, your Pokemon can draw on a held Z-Crystal once a battle.
+#-------------------------------
+[SPLITRING]
+Name = Split Ring
+NamePlural = Split Rings
+Pocket = 8
+Price = 0
+Flags = KeyItem
+Description = Brann Holloway's old Warden's ring from under Bastian's mountain. The gold band split when the colourless chip sang, and the chip still hums.
