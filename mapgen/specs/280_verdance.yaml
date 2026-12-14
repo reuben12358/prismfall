@@ -206,7 +206,7 @@ events:
     - 'Royal Herald: Her Majesty Queen Maelis Thorne, in these troubled times, of Her great love for Her people, throws open
       to them the Royal Chase, Her Majesty''s own hunting reserve, for their recreation and the catching of game.'
     - 'Royal Herald: God save the Queen.'
-    - That's for the papers. It's still a lovely park.
+    - 'Florist: That''s for the papers. It''s still a lovely park.'
     - switch:
       - CH10_ROYAL_CHASE_OPEN
       - true

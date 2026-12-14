@@ -399,8 +399,8 @@ events:
         wait: true
     - script: pbSEPlay("Sweet Scent", 45, 120)
     - wait: 16
-    - Sweetrot! Try one. First one's free.
-    - First one's always free, sweetling.
+    - 'Sweet Vendor: Sweetrot! Try one. First one''s free.'
+    - 'Sweet Vendor: First one''s always free, sweetling.'
     - choices:
       - Take one.
       - No, thank you.
@@ -418,8 +418,8 @@ events:
         - turn_right
         wait: true
     - script: pf_emote("Singing Child", :music)
-    - ♪ One for the sweet and two for the tongue,
-    - the peach that keeps you, keeps you young... ♪
+    - 'Child: ♪ One for the sweet and two for the tongue,'
+    - 'Child: the peach that keeps you, keeps you young... ♪'
     - selfswitch:
       - A
       - true
@@ -437,9 +437,9 @@ events:
         wait: true
     - if: $game_variables[@@SWEETROT_TAKEN] >= 1
       then:
-      - First one's always free, sweetling.
+      - 'Sweet Vendor: First one''s always free, sweetling.'
       else:
-      - Next time. There's always a next time, down here.
+      - 'Sweet Vendor: Next time. There''s always a next time, down here.'
     trigger: action
     move: fixed
     graphic:
@@ -469,8 +469,8 @@ events:
         wait: true
     - script: pbSEPlay("GUI storage pick up", 60, 110)
     - wait: 12
-    - I saved you the best one. The pink.
-    - Nobody else gets the pink.
+    - 'Sweet Vendor: I saved you the best one. The pink.'
+    - 'Sweet Vendor: Nobody else gets the pink.'
     - if: $game_variables[@@SWEETROT_TAKEN] >= 2
       then:
       - choices:
@@ -959,8 +959,8 @@ events:
     move: fixed
   - commands:
     - script: pfm_approach("Sweet Vendor (walkway)", 3, 1)
-    - You look like you've had a day.
-    - Here. This one's half price. Because I like you.
+    - 'Sweet Vendor: You look like you''ve had a day.'
+    - 'Sweet Vendor: Here. This one''s half price. Because I like you.'
     - choices:
       - Take one.
       - No.
@@ -1388,9 +1388,9 @@ events:
         - up
         - turn_up
         wait: true
-    - Surf's yours, if the Doctor says so.
-    - Lake Sallow's east, past Leechman's Walk. Then up into Ashkaar.
-    - Mind the sulfur. Mind the dragons. Mind everything.
+    - 'Ferryman: Surf''s yours, if the Doctor says so.'
+    - 'Ferryman: Lake Sallow''s east, past Leechman''s Walk. Then up into Ashkaar.'
+    - 'Ferryman: Mind the sulfur. Mind the dragons. Mind everything.'
     - move:
         who: Mirefen Woman (morning)
         route:

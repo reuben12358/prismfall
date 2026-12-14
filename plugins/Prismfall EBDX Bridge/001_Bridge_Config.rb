@@ -106,6 +106,11 @@ module PrismfallEBDX
     [:MOUNTAIN, :SNOWY_MOUNTAIN]      => :white,
     [:SNOWY_MOUNTAIN, :MOUNTAIN]      => :white,
     [:BEACH, :WATER_SURFACE]          => [150, 210, 255],
+    [:BEACH, :SWAMP]                  => [105, 130, 80],
+    [:MEADOW, :SWAMP]                 => [105, 130, 80],
+    [:WASTELAND, :SWAMP]              => [105, 130, 80],
+    [:SWAMP, :CORROSIVE_MIRE]         => [120, 40, 140],
+    [:SWAMP, :WATER_SURFACE]          => [150, 210, 255],
     [:WASTELAND, :MEADOW]             => [200, 255, 170],
     [:WASTELAND, :FLOWER_GARDEN]      => [200, 255, 170],
     [:MEADOW, :WILDFIRE]              => [255, 120, 30],
@@ -256,6 +261,17 @@ module PrismfallEBDX
         { :type => :rise, :count => 18, :shape => :glow, :size => 5, :colors => TOXIC,
           :area => [0, 120, 384, 308], :speed => [0.3, 0.8], :sway => 6, :zoom => [0.4, 0.9], :opacity => [140, 220],
           :layers => [:back, :mid, :front], :blend => 1 }
+      ]
+    },
+    :SWAMP => {
+      :fallback => :FOREST, :outdoor => true, :tone => [-14, -8, -14, 35], :transition => [105, 130, 80],
+      :fx => [
+        { :type => :drift, :count => 9, :shape => :puff, :size => 16, :colors => [[195, 210, 195], [165, 185, 165]],
+          :area => [0, 145, 384, 295], :dir => 1, :speed => [0.2, 0.45], :sway => 5, :zoom => [0.8, 1.4],
+          :opacity => [45, 90], :layers => [:back, :mid] },
+        { :type => :rise, :count => 12, :shape => :dot, :size => 2, :colors => [[215, 235, 155], [175, 205, 135]],
+          :area => [0, 130, 384, 300], :speed => [0.2, 0.5], :sway => 12, :zoom => [0.45, 0.85],
+          :opacity => [110, 190], :layers => [:back, :mid, :front] }
       ]
     },
     :VOLCANIC => {

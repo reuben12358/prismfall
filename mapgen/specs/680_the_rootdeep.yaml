@@ -376,9 +376,9 @@ events:
             - right
             wait: true
         - script: pfm_face(:player, "Hollow Runner (lift)")
-        - You're the one who walks in. Brother Wick wants you.
-        - Not for anything bad. He said to say "not for anything bad" twice.
-        - Not for anything bad.
+        - 'Hollow Runner: You''re the one who walks in. Brother Wick wants you.'
+        - 'Hollow Runner: Not for anything bad. He said to say "not for anything bad" twice.'
+        - 'Hollow Runner: Not for anything bad.'
         - switch:
           - HOLLOW_SANCTUARY_OPEN
           - true
@@ -447,14 +447,14 @@ events:
             wait: true
         - waitmove: true
         - script: pfm_face(:player, "Refugee Woman")
-        - They put the scanners on the cage-foot the morning after the Conclave.
-        - Hand on the plate, every time. They said it's for our safety.
-        - My husband's tint came up "Hollow-adjacent".
-        - He's never been Hollow anything. He sells noodles.
+        - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+        - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+        - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+        - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
         - script: pfm_face(:player, "Old Man with Pidove")
-        - Sixty years in Nadir. Never been up.
-        - Is it true the sky's blue? My granddaughter says it's blue.
-        - I think she's having me on.
+        - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+        - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+        - 'Old Man with a Pidove: I think she''s having me on.'
         - move:
             who: Refugee Woman
             route:
@@ -678,9 +678,9 @@ events:
             - right
             wait: true
         - script: pfm_face(:player, "Hollow Runner (lift)")
-        - You're the one who walks in. Brother Wick wants you.
-        - Not for anything bad. He said to say "not for anything bad" twice.
-        - Not for anything bad.
+        - 'Hollow Runner: You''re the one who walks in. Brother Wick wants you.'
+        - 'Hollow Runner: Not for anything bad. He said to say "not for anything bad" twice.'
+        - 'Hollow Runner: Not for anything bad.'
         - switch:
           - HOLLOW_SANCTUARY_OPEN
           - true
@@ -749,14 +749,14 @@ events:
             wait: true
         - waitmove: true
         - script: pfm_face(:player, "Refugee Woman")
-        - They put the scanners on the cage-foot the morning after the Conclave.
-        - Hand on the plate, every time. They said it's for our safety.
-        - My husband's tint came up "Hollow-adjacent".
-        - He's never been Hollow anything. He sells noodles.
+        - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+        - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+        - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+        - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
         - script: pfm_face(:player, "Old Man with Pidove")
-        - Sixty years in Nadir. Never been up.
-        - Is it true the sky's blue? My granddaughter says it's blue.
-        - I think she's having me on.
+        - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+        - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+        - 'Old Man with a Pidove: I think she''s having me on.'
         - move:
             who: Refugee Woman
             route:
@@ -980,9 +980,9 @@ events:
             - right
             wait: true
         - script: pfm_face(:player, "Hollow Runner (lift)")
-        - You're the one who walks in. Brother Wick wants you.
-        - Not for anything bad. He said to say "not for anything bad" twice.
-        - Not for anything bad.
+        - 'Hollow Runner: You''re the one who walks in. Brother Wick wants you.'
+        - 'Hollow Runner: Not for anything bad. He said to say "not for anything bad" twice.'
+        - 'Hollow Runner: Not for anything bad.'
         - switch:
           - HOLLOW_SANCTUARY_OPEN
           - true
@@ -1051,14 +1051,14 @@ events:
             wait: true
         - waitmove: true
         - script: pfm_face(:player, "Refugee Woman")
-        - They put the scanners on the cage-foot the morning after the Conclave.
-        - Hand on the plate, every time. They said it's for our safety.
-        - My husband's tint came up "Hollow-adjacent".
-        - He's never been Hollow anything. He sells noodles.
+        - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+        - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+        - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+        - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
         - script: pfm_face(:player, "Old Man with Pidove")
-        - Sixty years in Nadir. Never been up.
-        - Is it true the sky's blue? My granddaughter says it's blue.
-        - I think she's having me on.
+        - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+        - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+        - 'Old Man with a Pidove: I think she''s having me on.'
         - move:
             who: Refugee Woman
             route:
@@ -1282,9 +1282,9 @@ events:
             - right
             wait: true
         - script: pfm_face(:player, "Hollow Runner (lift)")
-        - You're the one who walks in. Brother Wick wants you.
-        - Not for anything bad. He said to say "not for anything bad" twice.
-        - Not for anything bad.
+        - 'Hollow Runner: You''re the one who walks in. Brother Wick wants you.'
+        - 'Hollow Runner: Not for anything bad. He said to say "not for anything bad" twice.'
+        - 'Hollow Runner: Not for anything bad.'
         - switch:
           - HOLLOW_SANCTUARY_OPEN
           - true
@@ -1353,14 +1353,14 @@ events:
             wait: true
         - waitmove: true
         - script: pfm_face(:player, "Refugee Woman")
-        - They put the scanners on the cage-foot the morning after the Conclave.
-        - Hand on the plate, every time. They said it's for our safety.
-        - My husband's tint came up "Hollow-adjacent".
-        - He's never been Hollow anything. He sells noodles.
+        - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+        - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+        - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+        - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
         - script: pfm_face(:player, "Old Man with Pidove")
-        - Sixty years in Nadir. Never been up.
-        - Is it true the sky's blue? My granddaughter says it's blue.
-        - I think she's having me on.
+        - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+        - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+        - 'Old Man with a Pidove: I think she''s having me on.'
         - move:
             who: Refugee Woman
             route:
@@ -1584,9 +1584,9 @@ events:
             - right
             wait: true
         - script: pfm_face(:player, "Hollow Runner (lift)")
-        - You're the one who walks in. Brother Wick wants you.
-        - Not for anything bad. He said to say "not for anything bad" twice.
-        - Not for anything bad.
+        - 'Hollow Runner: You''re the one who walks in. Brother Wick wants you.'
+        - 'Hollow Runner: Not for anything bad. He said to say "not for anything bad" twice.'
+        - 'Hollow Runner: Not for anything bad.'
         - switch:
           - HOLLOW_SANCTUARY_OPEN
           - true
@@ -1655,14 +1655,14 @@ events:
             wait: true
         - waitmove: true
         - script: pfm_face(:player, "Refugee Woman")
-        - They put the scanners on the cage-foot the morning after the Conclave.
-        - Hand on the plate, every time. They said it's for our safety.
-        - My husband's tint came up "Hollow-adjacent".
-        - He's never been Hollow anything. He sells noodles.
+        - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+        - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+        - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+        - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
         - script: pfm_face(:player, "Old Man with Pidove")
-        - Sixty years in Nadir. Never been up.
-        - Is it true the sky's blue? My granddaughter says it's blue.
-        - I think she's having me on.
+        - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+        - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+        - 'Old Man with a Pidove: I think she''s having me on.'
         - move:
             who: Refugee Woman
             route:

@@ -456,6 +456,45 @@ GENERIC_SPEAKERS_ACTS2_5 = {
 }
 
 PREFIX_RE = re.compile(r"^([A-Z][A-Za-z0-9'\- \(\)\.]{1,40}):\s+(.+)$")   # [Claude] names may carry "(stage direction)"
+PF_SPEAKER_RE = re.compile(r"^\\pf[a-z]*\[([^,\]]+)")
+
+
+def collect_event_speakers_a25(cmds, out):
+    if not isinstance(cmds, list):
+        return
+    for c in cmds:
+        if isinstance(c, str):
+            pm = PF_SPEAKER_RE.match(c)
+            if pm:
+                out.add(pm.group(1).strip().upper())
+                continue
+            m = PREFIX_RE.match(c)
+            if m:
+                out.add(re.sub(r"\s*\([^)]*\)", "", m.group(1)).strip().upper())
+        elif isinstance(c, dict):
+            for k in ("then", "else", "commands"):
+                if isinstance(c.get(k), list):
+                    collect_event_speakers_a25(c[k], out)
+            if isinstance(c.get("branches"), list):
+                for br in c["branches"]:
+                    if isinstance(br, list):
+                        collect_event_speakers_a25(br, out)
+            if isinstance(c.get("choices"), list):
+                for ch in c["choices"]:
+                    if isinstance(ch, dict) and isinstance(ch.get("do"), list):
+                        collect_event_speakers_a25(ch["do"], out)
+
+
+def event_is_single_speaker_a25(ev):
+    speakers = set()
+    if isinstance(ev.get("commands"), list):
+        collect_event_speakers_a25(ev["commands"], speakers)
+    if isinstance(ev.get("say"), list):
+        collect_event_speakers_a25(ev["say"], speakers)
+    for pg in ev.get("pages", []):
+        if isinstance(pg, dict) and isinstance(pg.get("commands"), list):
+            collect_event_speakers_a25(pg["commands"], speakers)
+    return len(speakers) <= 1
 
 
 def strip_generic_prefixes_acts2_5():
@@ -502,6 +541,9 @@ def strip_generic_prefixes_acts2_5():
             ev_changed = False
             for e in doc.get("events", []):
                 if not isinstance(e, dict):
+                    continue
+                # Preserve speaker labels inside multi-speaker story scenes
+                if not event_is_single_speaker_a25(e):
                     continue
                 if isinstance(e.get("commands"), list):
                     if clean_cmds(e["commands"]):

@@ -216,13 +216,13 @@ events:
         route:
         - turn_down
         wait: true
-    - Two notices. One from a man we elected for life and can't get rid of.
-    - One from a company we never elected at all.
-    - And the western wells have changed hands twice this year.
-    - Both times the new owners had an accent.
+    - 'Caravan-mother: Two notices. One from a man we elected for life and can''t get rid of.'
+    - 'Caravan-mother: One from a company we never elected at all.'
+    - 'Caravan-mother: And the western wells have changed hands twice this year.'
+    - 'Caravan-mother: Both times the new owners had an accent.'
     - script: pfm_face("Gate Guard", :player)
-    - Welcome to Duneholt. Water's a bone a cup.
-    - It was free last year.
+    - 'Gate Guard: Welcome to Duneholt. Water''s a bone a cup.'
+    - 'Gate Guard: It was free last year.'
     - script: $PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil
     - script: pfm_quest(:ch6_eighteen_roads, "Eighteen Roads", "Earn the fifth badge at the Dig, Duneholt's gym.")
     - var:

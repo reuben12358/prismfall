@@ -76,7 +76,7 @@ events:
         - {script: pfm_fade_in(8)}
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
-      - Not down the Darkglass side. Not today.
+      - 'Miner: Not down the Darkglass side. Not today.'
       - move:
           who: player
           route: [dir_fix_on, backward, dir_fix_off]

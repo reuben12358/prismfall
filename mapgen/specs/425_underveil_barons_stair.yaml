@@ -404,8 +404,8 @@ events:
             - 0
           wait: true
       - script: pbSEPlay("Player bump", 70, 120) rescue nil
-      - Not you. You're the one thing they want alive.
-      - Don't make them choose.
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
       - choices:
         - Stay back.
         - Pull free.
@@ -737,8 +737,8 @@ events:
             - 0
           wait: true
       - script: pbSEPlay("Player bump", 70, 120) rescue nil
-      - Not you. You're the one thing they want alive.
-      - Don't make them choose.
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
       - choices:
         - Stay back.
         - Pull free.
@@ -1102,8 +1102,8 @@ events:
             - 0
           wait: true
       - script: pbSEPlay("Player bump", 70, 120) rescue nil
-      - Not you. You're the one thing they want alive.
-      - Don't make them choose.
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
       - choices:
         - Stay back.
         - Pull free.
@@ -1435,8 +1435,8 @@ events:
             - 0
           wait: true
       - script: pbSEPlay("Player bump", 70, 120) rescue nil
-      - Not you. You're the one thing they want alive.
-      - Don't make them choose.
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
       - choices:
         - Stay back.
         - Pull free.
@@ -1768,8 +1768,8 @@ events:
             - 0
           wait: true
       - script: pbSEPlay("Player bump", 70, 120) rescue nil
-      - Not you. You're the one thing they want alive.
-      - Don't make them choose.
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
       - choices:
         - Stay back.
         - Pull free.

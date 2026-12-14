@@ -2,7 +2,7 @@ id: 580
 name: The Reedholms
 parent: 0
 bgm: Route 2
-field: WATER_SURFACE
+field: SWAMP
 rubric: true
 map_audio:
   bgm: Route - Isenmar
@@ -354,8 +354,6 @@ events:
   - Jorun
   intro: 'Jorun: I cut reeds out here every morning before breakfast — bet my team''s just as quick!'
   after: 'Jorun: I cut reeds faster than I battle. Don''t tell my da.'
-  rules:
-  - setBattleRule("field", :WATER_SURFACE)
 - type: trainer
   at:
   - 42
@@ -368,8 +366,6 @@ events:
   - Solveig
   intro: 'Solveig: All five of my water starters love the rain on the Reedholms! Come say hello!'
   after: 'Solveig: Hush, hush. You''ve set all five of them off.'
-  rules:
-  - setBattleRule("field", :WATER_SURFACE)
 - type: trainer
   at:
   - 44
@@ -382,8 +378,6 @@ events:
   - Tarjei
   intro: 'Tarjei: The eels won''t bite while the boards are shaking — so you''ll have to do!'
   after: 'Tarjei: The eels just sat there and watched. Same as always.'
-  rules:
-  - setBattleRule("field", :WATER_SURFACE)
 - type: trainer
   at:
   - 86
@@ -396,8 +390,6 @@ events:
   - Aksel
   intro: 'Aksel: Pole''s jammed in the silt and my boots are soaked! Let''s settle this on the planks!'
   after: 'Aksel: Punt''s stuck, pole''s stuck, and now this.'
-  rules:
-  - setBattleRule("field", :WATER_SURFACE)
 - type: trainer
   at:
   - 70
@@ -410,8 +402,6 @@ events:
   - Sunniva
   intro: 'Sunniva: You startled the birds on Heron Islet! My team''s already airborne!'
   after: 'Sunniva: They''ve gone back to the heron islet. I don''t blame them.'
-  rules:
-  - setBattleRule("field", :WATER_SURFACE)
 - type: item
   at:
   - 73

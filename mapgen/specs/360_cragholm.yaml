@@ -340,8 +340,8 @@ events:
         - turn_right
         wait: true
     - script: pfm_pan_home(24)
-    - —registered with the Deep Works office by sundown, Warden.
-    - Every miner. Every name.
+    - 'Directorate Officer: —registered with the Deep Works office by sundown, Warden.'
+    - 'Directorate Officer: Every miner. Every name.'
     - '\pf[BASTIAN,neutral,,Bastian Ore (Top Lift)]Bastian: Eh?'
     - move:
         who: Directorate Officer
@@ -350,7 +350,7 @@ events:
           - 0
           - 0
         wait: true
-    - EVERY NAME.
+    - 'Directorate Officer: EVERY NAME.'
     - '\pf[BASTIAN,happy,,Bastian Ore (Top Lift)]Bastian: Lovely weather for it.'
     - move:
         who: Directorate Officer
@@ -485,10 +485,10 @@ events:
         - down
         - turn_left
         wait: true
-    - Warden Ore! Are you sheltering fugitives?
+    - 'Directorate Officer: Warden Ore! Are you sheltering fugitives?'
     - script: pfm_face("Bastian Ore (Top Lift)", "Directorate Officer")
     - '\pf[BASTIAN,happy,,Bastian Ore (Top Lift)]Bastian: Eh? Ferrets? No ferrets here, son.'
-    - FUGITIVES.
+    - 'Directorate Officer: FUGITIVES.'
     - '\pf[BASTIAN,happy,,Bastian Ore (Top Lift)]Bastian: Oh, I''ve had it for years. Doctor says it''s the dust.'
     - wait: 20
     - script: pbSEPlay("Mining iron", 30, 170)
@@ -502,7 +502,7 @@ events:
         wait: true
     - '\pf[BASTIAN,shocked,shock,Bastian Ore (Top Lift)]Bastian: Pip! Those are the ginger ones! Put two back!'
     - script: pfm_face("Bastian Ore (Top Lift)", "Directorate Officer")
-    - '...'
+    - 'Directorate Officer: ...'
     - '\pf[BASTIAN,happy,,Bastian Ore (Top Lift)]Bastian: Eh?'
     - move:
         who: Directorate Officer

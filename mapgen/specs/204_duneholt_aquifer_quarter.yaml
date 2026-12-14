@@ -44,894 +44,617 @@ tileset: 56
 events:
 - type: sign
   name: Caravanserai Door Plate
-  at:
-  - 7
-  - 11
+  at: [7, 11]
   post: false
   text: CARAVANSERAI OF THE WELL. Cool cistern rooms for desert drovers.
   fixed: true
 - type: sign
   name: Archive Door Plate
-  at:
-  - 18
-  - 10
+  at: [18, 10]
   post: false
   text: WELL-KEEPER'S ARCHIVE. Leather ledgers tracking the aquifer level back three centuries.
   fixed: true
 - type: sign
   name: Tea-House Door Plate
-  at:
-  - 28
-  - 10
+  at: [28, 10]
   post: false
   text: AQUIFER TEA-HOUSE. Steeped with mint grown right along the canal rim.
   fixed: true
 - type: sign
   name: Aquifer Quarter Sign
-  at:
-  - 5
-  - 17
+  at: [5, 17]
   post: false
   text: DUNEHOLT — AQUIFER QUARTER. ← Terrace Bazaar · ↓ The Sinkwells · → Meridian Deep-Works.
   fixed: true
 - type: sign
   name: Deep-Works Warning Sign
-  at:
-  - 32
-  - 28
+  at: [32, 28]
   post: false
   text: MERIDIAN DEEP-WORKS — BY LICENSE OF PRINCE-ELECTOR KASSAN. Authorized drill crews & Directorate officers only.
   fixed: true
 - type: event
   name: Meridian Foreman
-  at:
-  - 34
-  - 21
+  at: [34, 21]
   pages:
-  - graphic:
-      sprite: trainer_SCIENTIST
-      dir: down
+  - graphic: {sprite: trainer_SCIENTIST, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Meridian Foreman: Watch your footing on the derrick terrace — those brass collars run straight down into the deep aquifer
-      seam.'
-    - 'Meridian Foreman: Licensed by Prince-Elector Kassan himself. If the well drops another rung, take it up with the Palace.'
+    commands: ['Meridian Foreman: Watch your footing on the derrick terrace — those brass collars run straight down into the deep aquifer seam.', 'Meridian Foreman:
+        Licensed by Prince-Elector Kassan himself. If the well drops another rung, take it up with the Palace.']
   fixed: true
 - type: event
   name: Directorate Sergeant
-  at:
-  - 36
-  - 20
+  at: [36, 20]
   pages:
-  - graphic:
-      sprite: trainer_MERIDIAN_DIRECTORATE
-      dir: left
+  - graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Meridian Security Directorate. Move along, citizen.
-    - We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under Accord protection.
+    commands: ['Meridian Security Directorate. Move along, citizen.', We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under
+        Accord protection.]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH6_STEP
-      - 3
+      var: [CH6_STEP, 3]
     story: ch6
-  - commands:
-    - Meridian Security Directorate. Move along, citizen.
-    - We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under Accord protection.
+  - commands: ['Meridian Security Directorate. Move along, citizen.', We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under
+        Accord protection.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_MERIDIAN_DIRECTORATE
-      dir: down
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}
     cond:
-      var:
-      - CH6_STEP
-      - 4
+      var: [CH6_STEP, 4]
     story: ch6
   fixed: true
 - type: event
   name: Caravan-mother
-  at:
-  - 21
-  - 11
+  at: [21, 11]
   pages:
-  - graphic:
-      sprite: NPC 04
-      dir: down
+  - graphic: {sprite: NPC 04, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Every time that brass drill coughs on the east shelf, the water in the great well slops against the stone.
-    - Keep an eye on the children down by the rail if you're walking past.
+    commands: ['Every time that brass drill coughs on the east shelf, the water in the great well slops against the stone.', Keep an eye on the children down by the
+        rail if you're walking past.]
   fixed: true
 - type: event
   name: Caravan Boy
-  at:
-  - 19
-  - 26
+  at: [19, 26]
   pages:
-  - graphic:
-      sprite: NPC 05
-      dir: up
+  - graphic: {sprite: NPC 05, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - 'Caravan Boy: Look down into the well! You can count the old stone rungs where the water used to reach!'
-    - 'Caravan Boy: Someone says there''s an Earth Plate resting way down underneath all that blue.'
+    commands: ['Caravan Boy: Look down into the well! You can count the old stone rungs where the water used to reach!', 'Caravan Boy: Someone says there''s an Earth
+        Plate resting way down underneath all that blue.']
   fixed: true
 - type: event
   name: Aquifer Well-Keeper
-  at:
-  - 10
-  - 21
+  at: [10, 21]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: right
+  - graphic: {sprite: NPC 20, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Well-Keeper: These oasis wheels lift turquoise spring water straight up to the Bazaar cisterns.'
-    - 'Well-Keeper: Head south past the lower stone bridge to reach the Sinkwells — they''ve been feeling the drawdown worst
-      of all.'
-  - commands:
-    - 'Well-keeper: Six hundred years, there was water at the bottom of that. Then Meridian put Drill Nine through the floor
-      of it. Now there''s something at the bottom that breathes.'
+    commands: ['Well-Keeper: These oasis wheels lift turquoise spring water straight up to the Bazaar cisterns.', 'Well-Keeper: Head south past the lower stone bridge
+        to reach the Sinkwells — they''ve been feeling the drawdown worst of all.']
+  - commands: ['Well-keeper: Six hundred years, there was water at the bottom of that. Then Meridian put Drill Nine through the floor of it. Now there''s something
+        at the bottom that breathes.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: right
+    graphic: {sprite: NPC 20, dir: right}
     cond:
-      var:
-      - CH14_STEP
-      - 10
+      var: [CH14_STEP, 10]
     story: ch14
-  - graphic:
-      sprite: NPC 20
-      dir: right
+  - graphic: {sprite: NPC 20, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Well-Keeper: These oasis wheels lift turquoise spring water straight up to the Bazaar cisterns.'
-    - 'Well-Keeper: Head south past the lower stone bridge to reach the Sinkwells — they''ve been feeling the drawdown worst
-      of all.'
+    commands: ['Well-Keeper: These oasis wheels lift turquoise spring water straight up to the Bazaar cisterns.', 'Well-Keeper: Head south past the lower stone bridge
+        to reach the Sinkwells — they''ve been feeling the drawdown worst of all.']
     cond:
-      var:
-      - CH14_STEP
-      - 12
+      var: [CH14_STEP, 12]
     story: ch14
   fixed: true
 - type: item
-  at:
-  - 8
-  - 30
+  at: [8, 30]
   item: MYSTICWATER
   fixed: true
 - type: item
-  at:
-  - 29
-  - 21
+  at: [29, 21]
   item: PEARL
   hidden: true
   name: HiddenItem (waterwheel bank)
   fixed: true
 - type: event
   name: Great Well State (17,19)
-  at:
-  - 17
-  - 19
+  at: [17, 19]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (18,19)
-  at:
-  - 18
-  - 19
+  at: [18, 19]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (19,19)
-  at:
-  - 19
-  - 19
+  at: [19, 19]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (20,19)
-  at:
-  - 20
-  - 19
+  at: [20, 19]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (21,19)
-  at:
-  - 21
-  - 19
+  at: [21, 19]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (22,19)
-  at:
-  - 22
-  - 19
+  at: [22, 19]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (17,20)
-  at:
-  - 17
-  - 20
+  at: [17, 20]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (18,20)
-  at:
-  - 18
-  - 20
+  at: [18, 20]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (19,20)
-  at:
-  - 19
-  - 20
+  at: [19, 20]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (20,20)
-  at:
-  - 20
-  - 20
+  at: [20, 20]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (21,20)
-  at:
-  - 21
-  - 20
+  at: [21, 20]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (22,20)
-  at:
-  - 22
-  - 20
+  at: [22, 20]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (17,21)
-  at:
-  - 17
-  - 21
+  at: [17, 21]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (18,21)
-  at:
-  - 18
-  - 21
+  at: [18, 21]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (19,21)
-  at:
-  - 19
-  - 21
+  at: [19, 21]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (20,21)
-  at:
-  - 20
-  - 21
+  at: [20, 21]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (21,21)
-  at:
-  - 21
-  - 21
+  at: [21, 21]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (22,21)
-  at:
-  - 22
-  - 21
+  at: [22, 21]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (17,22)
-  at:
-  - 17
-  - 22
+  at: [17, 22]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (18,22)
-  at:
-  - 18
-  - 22
+  at: [18, 22]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (19,22)
-  at:
-  - 19
-  - 22
+  at: [19, 22]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (20,22)
-  at:
-  - 20
-  - 22
+  at: [20, 22]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (21,22)
-  at:
-  - 21
-  - 22
+  at: [21, 22]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (22,22)
-  at:
-  - 22
-  - 22
+  at: [22, 22]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (17,23)
-  at:
-  - 17
-  - 23
+  at: [17, 23]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (18,23)
-  at:
-  - 18
-  - 23
+  at: [18, 23]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (19,23)
-  at:
-  - 19
-  - 23
+  at: [19, 23]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (20,23)
-  at:
-  - 20
-  - 23
+  at: [20, 23]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (21,23)
-  at:
-  - 21
-  - 23
+  at: [21, 23]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Great Well State (22,23)
-  at:
-  - 22
-  - 23
+  at: [22, 23]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 24376
+      var: [109, 1]
+    graphic: {tile: 24376}
     trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
 - type: event
   name: Dry Well Rope Warning
-  at:
-  - 16
-  - 19
+  at: [16, 19]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
-    graphic:
-      tile: 18118
+      var: [109, 1]
+    graphic: {tile: 18118}
     trigger: action
-    commands:
-    - Hemp rope is tied across the sandstone coping. Warm, dry air rises out of the empty well-shaft below.
+    commands: ['Hemp rope is tied across the sandstone coping. Warm, dry air rises out of the empty well-shaft below.']
   - cond:
-      var:
-      - 109
-      - 2
+      var: [109, 2]
     trigger: action
     commands: []
   fixed: true
@@ -942,104 +665,75 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_fade_out(1)
+    - {script: pfm_fade_out(1)}
     - move:
         who: player
         route:
-        - script: moveto(21, 17)
+        - {script: 'moveto(21, 17)'}
         - turn_down
         wait: true
-    - script: pfm_cast({ "Sahar (well-head)" => ["SAHAR", 17, 17, 2], "Pebble child (well-head)" => ["NPC 05", 22, 18, 2],
-        "Crowd 1 (well-head)" => ["NPC 04", 19, 17, 2], "Crowd 2 (well-head)" => ["NPC 20", 23, 17, 2], "Crowd 3 (well-head)"
-        => ["NPC 22", 16, 16, 2], "Crowd 4 (well-head)" => ["NPC 10", 25, 16, 2], "Crowd 5 (well-head)" => ["NPC 18", 20,
-        16, 2] })
-    - script: pfm_fade_in(30)
-    - wait: 20
+    - {script: 'pfm_cast({ "Sahar (well-head)" => ["SAHAR", 17, 17, 2], "Pebble child (well-head)" => ["NPC 05", 22, 18, 2], "Crowd 1 (well-head)" => ["NPC 04", 19,
+        17, 2], "Crowd 2 (well-head)" => ["NPC 20", 23, 17, 2], "Crowd 3 (well-head)" => ["NPC 22", 16, 16, 2], "Crowd 4 (well-head)" => ["NPC 10", 25, 16, 2], "Crowd
+        5 (well-head)" => ["NPC 18", 20, 16, 2] })'}
+    - {script: pfm_fade_in(30)}
+    - {wait: 20}
     - move:
         who: Pebble child (well-head)
-        route:
-        - step_anime_on
-        - wait 8
-        - step_anime_off
+        route: [step_anime_on, wait 8, step_anime_off]
         wait: true
-    - wait: 70
-    - script: pbSEPlay("Mining ping", 40, 170)
-    - wait: 30
-    - script: pbSEPlay("Crowd gasp", 60, 100)
-    - wait: 14
-    - script: pbSEPlay("Crowd cheer", 70, 100)
+    - {wait: 70}
+    - {script: 'pbSEPlay("Mining ping", 40, 170)'}
+    - {wait: 30}
+    - {script: 'pbSEPlay("Crowd gasp", 60, 100)'}
+    - {wait: 14}
+    - {script: 'pbSEPlay("Crowd cheer", 70, 100)'}
     - move:
         who: Crowd 1 (well-head)
         route:
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
         wait: false
     - move:
         who: Crowd 4 (well-head)
         route:
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
         wait: false
     - move:
         who: Pebble child (well-head)
         route:
-        - jump:
-          - 0
-          - 0
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
+        - jump: [0, 0]
         wait: true
-    - wait: 30
+    - {wait: 30}
     - move:
         who: Sahar (well-head)
-        route:
-        - up
-        - turn_left
-        - wait 30
+        route: [up, turn_left, wait 30]
         wait: true
     - '\pf[SAHAR,sad,,Sahar (well-head)]Sahar: The King woke the red one and the blue one.'
     - 'Sahar: Somebody''s going to bring the blue one here again, you know.'
     - 'Sahar: The sand remembers the sea. It doesn''t want it back.'
     - move:
         who: Sahar (well-head)
-        route:
-        - step_anime_on
-        - wait 12
-        - step_anime_off
-        - down
-        - turn_right
+        route: [step_anime_on, wait 12, step_anime_off, down, turn_right]
         wait: true
     - '\pf[SAHAR,neutral,,Sahar (well-head)]Sahar: Right. That''s enough feelings for one aquifer.'
     - 'Sahar: The collapse has opened the old fossil beds east of town. Stonesleep.'
     - 'Sahar: Bring me anything with teeth.'
-    - selfswitch:
-      - A
-      - true
-    - script: pfm_fade_out(16)
-    - script: pfm_cast({ "Sahar (well-head)" => ["", 0, 0, 2], "Pebble child (well-head)" => ["", 0, 0, 2], "Crowd 1 (well-head)"
-        => ["", 0, 0, 2], "Crowd 2 (well-head)" => ["", 0, 0, 2], "Crowd 3 (well-head)" => ["", 0, 0, 2], "Crowd 4 (well-head)"
-        => ["", 0, 0, 2], "Crowd 5 (well-head)" => ["", 0, 0, 2] })
-    - script: pfm_fade_in(16)
+    - selfswitch: [A, true]
+    - {script: pfm_fade_out(16)}
+    - {script: 'pfm_cast({ "Sahar (well-head)" => ["", 0, 0, 2], "Pebble child (well-head)" => ["", 0, 0, 2], "Crowd 1 (well-head)" => ["", 0, 0, 2], "Crowd 2 (well-head)"
+        => ["", 0, 0, 2], "Crowd 3 (well-head)" => ["", 0, 0, 2], "Crowd 4 (well-head)" => ["", 0, 0, 2], "Crowd 5 (well-head)" => ["", 0, 0, 2] })'}
+    - {script: pfm_fade_in(16)}
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH14_STEP
-      - 12
+      var: [CH14_STEP, 12]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH14_STEP
-      - 12
+      var: [CH14_STEP, 12]
       self: A
-  at:
-  - 5
-  - 0
+  at: [5, 0]
   story: ch14
 - type: event
   name: Down the Dry Well (Ch14)
@@ -1050,32 +744,21 @@ events:
   - commands:
     - if: 'pbRgssExists?("Data/Map783.rxdata") ? true : false'
       then:
-      - se: Door enter
-      - script: pfm_fade_out(10)
-      - transfer:
-          map: 783
-          x: 27
-          y: 48
-          dir: up
-      - script: pfm_fade_in(10)
+      - {se: Door enter}
+      - {script: pfm_fade_out(10)}
+      - transfer: {map: 783, x: 27, y: 48, dir: up}
+      - {script: pfm_fade_in(10)}
       else:
-      - script: 'pbSEPlay("Anim/Wind1", 60, 40)
+      - {script: 'pbSEPlay("Anim/Wind1", 60, 40)
 
-          pfm_glow(50, 20, 0, 10, 10)'
+          pfm_glow(50, 20, 0, 10, 10)'}
       - 'Sahar''s Foreman: Ropes aren''t rigged yet. Nobody goes down till the crew''s ready.'
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 18118
+    graphic: {sprite: '', dir: down, tile: 18118}
     cond:
-      var:
-      - CH14_STEP
-      - 11
-  at:
-  - 21
-  - 18
+      var: [CH14_STEP, 11]
+  at: [21, 18]
   story: ch14
 - type: event
   name: Sahar (well-head)
@@ -1084,9 +767,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 6
-  - 0
+  at: [6, 0]
   story: ch14
 - type: event
   name: Pebble child (well-head)
@@ -1095,9 +776,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 7
-  - 0
+  at: [7, 0]
   story: ch14
 - type: event
   name: Crowd 1 (well-head)
@@ -1106,9 +785,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 8
-  - 0
+  at: [8, 0]
   story: ch14
 - type: event
   name: Crowd 2 (well-head)
@@ -1117,9 +794,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 9
-  - 0
+  at: [9, 0]
   story: ch14
 - type: event
   name: Crowd 3 (well-head)
@@ -1128,9 +803,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 10
-  - 0
+  at: [10, 0]
   story: ch14
 - type: event
   name: Crowd 4 (well-head)
@@ -1139,9 +812,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 11
-  - 0
+  at: [11, 0]
   story: ch14
 - type: event
   name: Crowd 5 (well-head)
@@ -1150,9 +821,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 12
-  - 0
+  at: [12, 0]
   story: ch14
 - type: event
   name: The Deep-works
@@ -1161,54 +830,45 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: "if pfm_get(:ch6_met_sahar)\n  $game_self_switches[[@map_id, @event_id, \"B\"]] = true\n  $game_map.need_refresh\
-        \ = true\nend"
-    - wait: 10
+    - {script: "if pfm_get(:ch6_met_sahar)\n  $game_self_switches[[@map_id, @event_id, \"B\"]] = true\n  $game_map.need_refresh = true\nend"}
+    - {wait: 10}
     trigger: parallel
     move: fixed
     cond:
-      var:
-      - CH6_STEP
-      - 3
+      var: [CH6_STEP, 3]
   - commands:
-    - script: pfm_fade_out(8)
+    - {script: pfm_fade_out(8)}
     - move:
         who: player
         route:
-        - script: moveto(30, 20)
+        - {script: 'moveto(30, 20)'}
         - turn_right
         wait: true
-    - script: pfm_fade_in(16)
+    - {script: pfm_fade_in(16)}
     - raw:
       - 203
-      - - 4
-        - 5
-        - 3
-    - wait: 30
-    - script: pfm_pan_home(30)
-    - script: 'pbSEPlay("Anim/Earth4", 80, 45)
+      - [4, 5, 3]
+    - {wait: 30}
+    - {script: pfm_pan_home(30)}
+    - {script: 'pbSEPlay("Anim/Earth4", 80, 45)
 
-        pfm_shake(2, 8, 30)'
-    - wait: 24
-    - script: pbSEPlay("Water1", 70, 60)
-    - wait: 20
-    - script: 'pbSEPlay("Anim/Explosion7", 80, 60)
+        pfm_shake(2, 8, 30)'}
+    - {wait: 24}
+    - {script: 'pbSEPlay("Water1", 70, 60)'}
+    - {wait: 20}
+    - {script: 'pbSEPlay("Anim/Explosion7", 80, 60)
 
         pfm_shake(5, 14, 16)
 
-        pfm_glow(70, 60, 40, 16, 10)'
-    - wait: 10
+        pfm_glow(70, 60, 40, 16, 10)'}
+    - {wait: 10}
     - move:
         who: Drilbur 1
         route:
-        - graphic:
-          - Followers/DRILBUR
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [Followers/DRILBUR, 0, 4, 0]
+        - {opacity: 255}
         - through_on
-        - speed: 4
+        - {speed: 4}
         - left
         - left
         - up
@@ -1218,14 +878,10 @@ events:
         who: Drilbur 2
         route:
         - wait 8
-        - graphic:
-          - Followers/DRILBUR
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [Followers/DRILBUR, 0, 4, 0]
+        - {opacity: 255}
         - through_on
-        - speed: 4
+        - {speed: 4}
         - left
         - left
         - turn_left
@@ -1234,14 +890,10 @@ events:
         who: Drilbur 3
         route:
         - wait 16
-        - graphic:
-          - Followers/DRILBUR
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [Followers/DRILBUR, 0, 4, 0]
+        - {opacity: 255}
         - through_on
-        - speed: 4
+        - {speed: 4}
         - left
         - left
         - down
@@ -1251,56 +903,39 @@ events:
         who: Excadrill (Ochre)
         route:
         - wait 24
-        - graphic:
-          - Followers/EXCADRILL
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [Followers/EXCADRILL, 0, 4, 0]
+        - {opacity: 255}
         - through_on
-        - speed: 3
+        - {speed: 3}
         - left
         - turn_left
         wait: true
     - move:
         who: Meridian Foreman
-        route:
-        - turn_right
+        route: [turn_right]
         wait: true
     - 'Meridian Foreman: The cores! The CORES are loose!'
     - 'Meridian Foreman: Somebody''s cut the collars—'
     - move:
         who: Bereaved (fence) 1
         route:
-        - graphic:
-          - trainer_HOLLOW_GRUNT_M
-          - 0
-          - 6
-          - 0
-        - opacity: 255
+        - graphic: [trainer_HOLLOW_GRUNT_M, 0, 6, 0]
+        - {opacity: 255}
         wait: true
     - move:
         who: Bereaved (fence) 2
         route:
-        - graphic:
-          - trainer_HOLLOW_GRUNT_F
-          - 0
-          - 6
-          - 0
-        - opacity: 255
+        - graphic: [trainer_HOLLOW_GRUNT_F, 0, 6, 0]
+        - {opacity: 255}
         wait: true
-    - script: 3.times { pbSEPlay("Mining pick", 50, 150); pbWait(0.35) }
+    - {script: '3.times { pbSEPlay("Mining pick", 50, 150); pbWait(0.35) }'}
     - move:
         who: Caravan boy (drill)
         route:
-        - graphic:
-          - NPC 05
-          - 0
-          - 6
-          - 0
-        - opacity: 255
+        - graphic: [NPC 05, 0, 6, 0]
+        - {opacity: 255}
         - through_on
-        - speed: 5
+        - {speed: 5}
         - right
         - right
         - right
@@ -1310,46 +945,35 @@ events:
         who: Caravan girl (drill)
         route:
         - wait 6
-        - graphic:
-          - NPC 09
-          - 0
-          - 6
-          - 0
-        - opacity: 255
+        - graphic: [NPC 09, 0, 6, 0]
+        - {opacity: 255}
         - through_on
-        - speed: 5
+        - {speed: 5}
         - right
         - right
         - turn_right
         wait: true
     - move:
         who: Drilbur 1
-        route:
-        - left
+        route: [left]
         wait: false
     - move:
         who: Drilbur 2
-        route:
-        - left
+        route: [left]
         wait: false
     - move:
         who: Drilbur 3
-        route:
-        - left
+        route: [left]
         wait: true
-    - Go on! Go on, you're free, GO!
+    - 'Bereaved: Go on! Go on, you''re free, GO!'
     - 'Caravan Boy: This way! This way, little one!'
     - move:
         who: Sergeant (drill)
         route:
-        - graphic:
-          - trainer_MERIDIAN_DIRECTORATE
-          - 0
-          - 2
-          - 0
-        - opacity: 255
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 2, 0]
+        - {opacity: 255}
         - through_on
-        - speed: 5
+        - {speed: 5}
         - down
         - down
         - down
@@ -1360,14 +984,10 @@ events:
         who: Officer (drill) 1
         route:
         - wait 6
-        - graphic:
-          - trainer_MERIDIAN_DIRECTORATE
-          - 0
-          - 2
-          - 0
-        - opacity: 255
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 2, 0]
+        - {opacity: 255}
         - through_on
-        - speed: 5
+        - {speed: 5}
         - down
         - down
         - down
@@ -1378,71 +998,52 @@ events:
         who: Officer (drill) 2
         route:
         - wait 12
-        - graphic:
-          - trainer_MERIDIAN_DIRECTORATE
-          - 0
-          - 2
-          - 0
-        - opacity: 255
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 2, 0]
+        - {opacity: 255}
         - through_on
-        - speed: 5
+        - {speed: 5}
         - down
         - down
         - down
         - down
         - turn_down
         wait: true
-    - By Mandate of the Accord! Everyone STOP!
-    - Those are Meridian assets!
-    - Those children are aiding saboteurs. Take them.
+    - 'Directorate Sergeant: By Mandate of the Accord! Everyone STOP!'
+    - 'Directorate Sergeant: Those are Meridian assets!'
+    - 'Directorate Sergeant: Those children are aiding saboteurs. Take them.'
     - move:
         who: Officer (drill) 1
-        route:
-        - down
-        - left
-        - turn_left
+        route: [down, left, turn_left]
         wait: true
     - move:
         who: Caravan boy (drill)
         route:
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
         wait: false
     - move:
         who: Mother (terrace)
         route:
-        - graphic:
-          - NPC 04
-          - 0
-          - 2
-          - 0
-        - opacity: 255
+        - graphic: [NPC 04, 0, 2, 0]
+        - {opacity: 255}
         wait: true
-    - script: pfm_emote("Mother (terrace)", 3)
-    - script: pbSEPlay("Anim/Scream", 70, 100) rescue nil
+    - {script: 'pfm_emote("Mother (terrace)", 3)'}
+    - {script: 'pbSEPlay("Anim/Scream", 70, 100) rescue nil'}
     - move:
         who: Excadrill (Ochre)
-        route:
-        - through_on
-        - left
-        - turn_right
+        route: [through_on, left, turn_right]
         wait: true
-    - script: pbSEPlay("Cries/EXCADRILL", 80, 110) rescue nil
-    - wait: 10
-    - script: pfm_face("Bereaved (fence) 1", :player)
-    - You! The one from the Lowlight!
-    - Help us get them into the dunes!
-    - script: pfm_face("Sergeant (drill)", :player)
-    - You! Guest of the Chair!
-    - Help us secure the site!
-    - choices:
-      - Help the Hollow get the freed Pokémon into the dunes.
-      - Help the Directorate secure the site.
-      - Shout for Sahar.
+    - {script: 'pbSEPlay("Cries/EXCADRILL", 80, 110) rescue nil'}
+    - {wait: 10}
+    - {script: 'pfm_face("Bereaved (fence) 1", :player)'}
+    - 'Bereaved: You! The one from the Lowlight!'
+    - 'Bereaved: Help us get them into the dunes!'
+    - {script: 'pfm_face("Sergeant (drill)", :player)'}
+    - 'Directorate Sergeant: You! Guest of the Chair!'
+    - 'Directorate Sergeant: Help us secure the site!'
+    - choices: [Help the Hollow get the freed Pokémon into the dunes., Help the Directorate secure the site., Shout for Sahar.]
       branches:
-      - - script: pf_choose(:ch6_drillsite, :hollow)
-        - script: setBattleRule("field", :DESERT)
+      - - {script: 'pf_choose(:ch6_drillsite, :hollow)'}
+        - {script: 'setBattleRule("field", :DESERT)'}
         - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Sergeant", 6)
           then:
           - 'Directorate Sergeant: This is obstruction of the Mandate. You''ll be in a report by tonight.'
@@ -1450,7 +1051,7 @@ events:
               who: Drilbur 1
               route:
               - through_on
-              - speed: 5
+              - {speed: 5}
               - left
               - left
               - left
@@ -1460,14 +1061,14 @@ events:
               - left
               - left
               - left
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Drilbur 2
               route:
               - wait 6
               - through_on
-              - speed: 5
+              - {speed: 5}
               - left
               - left
               - left
@@ -1477,14 +1078,14 @@ events:
               - left
               - left
               - left
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Drilbur 3
               route:
               - wait 12
               - through_on
-              - speed: 5
+              - {speed: 5}
               - left
               - left
               - left
@@ -1494,14 +1095,14 @@ events:
               - left
               - left
               - left
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Bereaved (fence) 2
               route:
               - wait 4
               - through_on
-              - speed: 5
+              - {speed: 5}
               - left
               - left
               - left
@@ -1511,14 +1112,14 @@ events:
               - left
               - left
               - left
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Caravan girl (drill)
               route:
               - wait 10
               - through_on
-              - speed: 5
+              - {speed: 5}
               - left
               - left
               - left
@@ -1528,21 +1129,17 @@ events:
               - left
               - left
               - left
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Excadrill (Ochre)
-              route:
-              - wait 30
-              - turn_right
-              - wait 30
-              - turn_left
+              route: [wait 30, turn_right, wait 30, turn_left]
               wait: true
-          - script: 'pbSEPlay("Anim/Earth4", 80, 70)
+          - {script: 'pbSEPlay("Anim/Earth4", 80, 70)
 
-              pfm_shake(2, 12, 10)'
-          - script: pfm_vanish("Excadrill (Ochre)", 20)
-          - script: pfm_face("Bereaved (fence) 1", :player)
+              pfm_shake(2, 12, 10)'}
+          - {script: 'pfm_vanish("Excadrill (Ochre)", 20)'}
+          - {script: 'pfm_face("Bereaved (fence) 1", :player)'}
           - 'Bereaved: The red giant thanks you. So do we.'
           - 'Bereaved: ...So does Ochre, the big one.'
           - 'Bereaved: That was her name, before they put a number on her.'
@@ -1550,7 +1147,7 @@ events:
               who: Bereaved (fence) 1
               route:
               - through_on
-              - speed: 5
+              - {speed: 5}
               - left
               - left
               - left
@@ -1560,38 +1157,31 @@ events:
               - left
               - left
               - left
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Caravan boy (drill)
               route:
               - through_on
-              - speed: 5
+              - {speed: 5}
               - left
               - left
               - up
               - up
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Sergeant (drill)
-              route:
-              - turn_down
-              - wait 40
-              - turn_left
+              route: [turn_down, wait 40, turn_left]
               wait: true
-          - wait: 10
+          - {wait: 10}
           - move:
               who: Sahar (drill)
               route:
-              - graphic:
-                - SAHAR
-                - 0
-                - 2
-                - 0
-              - opacity: 255
+              - graphic: [SAHAR, 0, 2, 0]
+              - {opacity: 255}
               - through_on
-              - speed: 3
+              - {speed: 3}
               - down
               - down
               - down
@@ -1602,22 +1192,21 @@ events:
               - turn_right
               - through_off
               wait: true
-          - script: pfm_face("Sahar (drill)", :player)
+          - {script: 'pfm_face("Sahar (drill)", :player)'}
           - move:
               who: Sahar (drill)
-              route:
-              - turn_left
+              route: [turn_left]
               wait: true
-          - script: 'pbSEPlay("Anim/Earth4", 70, 40)
+          - {script: 'pbSEPlay("Anim/Earth4", 70, 40)
 
-              pfm_shake(1, 16, 20)'
-          - wait: 10
-          - script: pbSEPlay("Water1", 60, 50)
+              pfm_shake(1, 16, 20)'}
+          - {wait: 10}
+          - {script: 'pbSEPlay("Water1", 60, 50)'}
           - '\pf[SAHAR,sad,,Sahar (drill)]Sahar: It dropped again. Did you feel it?'
           - 'Sahar: A whole rung, just now.'
-          - script: pfm_face("Sahar (drill)", :player)
-          - 'Sahar: They put collars on diggers and sent them down to drink my well for a man in Lumen. And now the Hollow
-            have let them go, and the shaft''s open, and the water will run down it like a drain.'
+          - {script: 'pfm_face("Sahar (drill)", :player)'}
+          - 'Sahar: They put collars on diggers and sent them down to drink my well for a man in Lumen. And now the Hollow have let them go, and the shaft''s open,
+            and the water will run down it like a drain.'
           - 'Sahar: Come to the Dig when you''re ready.'
           - 'Sahar: I''d like to hit something that''s allowed to hit back.'
           - move:
@@ -1630,105 +1219,95 @@ events:
               - up
               - up
               - up
-              - opacity: 0
+              - {opacity: 0}
               wait: true
-          - script: pfm_fade_out(16)
+          - {script: pfm_fade_out(16)}
           - move:
               who: Sergeant (drill)
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Officer (drill) 1
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Officer (drill) 2
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Bereaved (fence) 1
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Bereaved (fence) 2
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Caravan boy (drill)
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Caravan girl (drill)
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Mother (terrace)
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Excadrill (Ochre)
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Drilbur 1
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Drilbur 2
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Drilbur 3
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
-          - var:
-            - CH6_STEP
-            - 4
-          - script: pfm_fade_in(16)
+          - var: [CH6_STEP, 4]
+          - {script: pfm_fade_in(16)}
           else:
-          - exit: true
-      - - script: pf_choose(:ch6_drillsite, :directorate)
-        - script: setBattleRule("field", :DESERT)
+          - {exit: true}
+      - - {script: 'pf_choose(:ch6_drillsite, :directorate)'}
+        - {script: 'setBattleRule("field", :DESERT)'}
         - if: TrainerBattle.start(:HOLLOW_GRUNT_M, "Bereaved", 7)
           then:
           - move:
               who: Bereaved (fence) 1
               route:
               - through_on
-              - jump:
-                - -1
-                - -2
-              - opacity: 0
+              - jump: [-1, -2]
+              - {opacity: 0}
               wait: false
           - move:
               who: Bereaved (fence) 2
               route:
               - through_on
-              - jump:
-                - -1
-                - 2
-              - opacity: 0
+              - jump: [-1, 2]
+              - {opacity: 0}
               wait: false
-          - script: 3.times { pbSEPlay("Mining pick", 50, 140); pbWait(0.3) }
+          - {script: '3.times { pbSEPlay("Mining pick", 50, 140); pbWait(0.3) }'}
           - move:
               who: Officer (drill) 2
-              route:
-              - through_on
-              - right
-              - right
-              - turn_left
+              route: [through_on, right, right, turn_left]
               wait: false
           - move:
               who: Drilbur 1
@@ -1737,7 +1316,7 @@ events:
               - right
               - right
               - right
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Drilbur 2
@@ -1747,7 +1326,7 @@ events:
               - right
               - right
               - right
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Drilbur 3
@@ -1757,29 +1336,25 @@ events:
               - right
               - right
               - right
-              - opacity: 0
+              - {opacity: 0}
               wait: true
-          - script: 'pbSEPlay("Cries/EXCADRILL", 90, 90) rescue nil
+          - {script: 'pbSEPlay("Cries/EXCADRILL", 90, 90) rescue nil
 
-              pfm_shake(3, 14, 16)'
+              pfm_shake(3, 14, 16)'}
           - move:
               who: Excadrill (Ochre)
               route:
-              - jump:
-                - 0
-                - 0
+              - jump: [0, 0]
               - through_on
               - right
-              - jump:
-                - 0
-                - 0
+              - jump: [0, 0]
               - right
-              - opacity: 0
+              - {opacity: 0}
               wait: true
-          - script: pfm_face("Sergeant (drill)", :player)
+          - {script: 'pfm_face("Sergeant (drill)", :player)'}
           - 'Directorate Sergeant: Good work. Very good work.'
           - 'Directorate Sergeant: The Directorate remembers its friends.'
-          - script: pfm_item(:MANDATEPASS, 1, "Mandate Pass")
+          - {script: 'pfm_item(:MANDATEPASS, 1, "Mandate Pass")'}
           - move:
               who: Officer (drill) 1
               route:
@@ -1787,7 +1362,7 @@ events:
               - up
               - up
               - up
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Caravan boy (drill)
@@ -1797,21 +1372,17 @@ events:
               - up
               - up
               - up
-              - opacity: 0
+              - {opacity: 0}
               wait: false
-          - script: pfm_face("Mother (terrace)", :player)
-          - wait: 60
+          - {script: 'pfm_face("Mother (terrace)", :player)'}
+          - {wait: 60}
           - move:
               who: Sahar (drill)
               route:
-              - graphic:
-                - SAHAR
-                - 0
-                - 2
-                - 0
-              - opacity: 255
+              - graphic: [SAHAR, 0, 2, 0]
+              - {opacity: 255}
               - through_on
-              - speed: 3
+              - {speed: 3}
               - down
               - down
               - down
@@ -1822,22 +1393,21 @@ events:
               - turn_right
               - through_off
               wait: true
-          - script: pfm_face("Sahar (drill)", :player)
+          - {script: 'pfm_face("Sahar (drill)", :player)'}
           - move:
               who: Sahar (drill)
-              route:
-              - turn_left
+              route: [turn_left]
               wait: true
-          - script: 'pbSEPlay("Anim/Earth4", 70, 40)
+          - {script: 'pbSEPlay("Anim/Earth4", 70, 40)
 
-              pfm_shake(1, 16, 20)'
-          - wait: 10
-          - script: pbSEPlay("Water1", 60, 50)
+              pfm_shake(1, 16, 20)'}
+          - {wait: 10}
+          - {script: 'pbSEPlay("Water1", 60, 50)'}
           - '\pf[SAHAR,sad,,Sahar (drill)]Sahar: It dropped again. Did you feel it?'
           - 'Sahar: A whole rung, just now.'
-          - script: pfm_face("Sahar (drill)", :player)
-          - 'Sahar: They put collars on diggers and sent them down to drink my well for a man in Lumen. And now the Hollow
-            have let them go, and the shaft''s open, and the water will run down it like a drain.'
+          - {script: 'pfm_face("Sahar (drill)", :player)'}
+          - 'Sahar: They put collars on diggers and sent them down to drink my well for a man in Lumen. And now the Hollow have let them go, and the shaft''s open,
+            and the water will run down it like a drain.'
           - 'Sahar: Come to the Dig when you''re ready.'
           - 'Sahar: I''d like to hit something that''s allowed to hit back.'
           - move:
@@ -1850,93 +1420,86 @@ events:
               - up
               - up
               - up
-              - opacity: 0
+              - {opacity: 0}
               wait: true
-          - script: pfm_fade_out(16)
+          - {script: pfm_fade_out(16)}
           - move:
               who: Sergeant (drill)
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Officer (drill) 1
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Officer (drill) 2
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Bereaved (fence) 1
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Bereaved (fence) 2
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Caravan boy (drill)
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Caravan girl (drill)
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Mother (terrace)
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Excadrill (Ochre)
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Drilbur 1
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Drilbur 2
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
           - move:
               who: Drilbur 3
               route:
-              - opacity: 0
+              - {opacity: 0}
               wait: false
-          - var:
-            - CH6_STEP
-            - 4
-          - script: pfm_fade_in(16)
+          - var: [CH6_STEP, 4]
+          - {script: pfm_fade_in(16)}
           else:
-          - exit: true
-      - - script: pf_choose(:ch6_drillsite, :sanctuary)
+          - {exit: true}
+      - - {script: 'pf_choose(:ch6_drillsite, :sanctuary)'}
         - move:
             who: player
-            route:
-            - turn_up
+            route: [turn_up]
             wait: true
-        - script: '[90, 55, 30].each { |v| pbSEPlay("Anim/Saint7", v, 90); pbWait(0.55) }'
+        - {script: '[90, 55, 30].each { |v| pbSEPlay("Anim/Saint7", v, 90); pbWait(0.55) }'}
         - move:
             who: Sahar (drill)
             route:
-            - graphic:
-              - SAHAR
-              - 0
-              - 2
-              - 0
-            - opacity: 255
+            - graphic: [SAHAR, 0, 2, 0]
+            - {opacity: 255}
             - through_on
-            - speed: 3
+            - {speed: 3}
             - down
             - down
             - down
@@ -1947,9 +1510,9 @@ events:
             - turn_right
             - through_off
             wait: true
-        - script: pfm_face("Sergeant (drill)", "Sahar (drill)")
-        - script: pfm_face("Bereaved (fence) 1", "Sahar (drill)")
-        - script: pfm_face(:player, "Sahar (drill)")
+        - {script: 'pfm_face("Sergeant (drill)", "Sahar (drill)")'}
+        - {script: 'pfm_face("Bereaved (fence) 1", "Sahar (drill)")'}
+        - {script: 'pfm_face(:player, "Sahar (drill)")'}
         - '\pf[SAHAR,angry,,Sahar (drill)]Sahar: Sergeant. Let go of that child.'
         - 'Directorate Sergeant: Warden, with respect, the Mandate—'
         - 'Sahar: The Mandate is two weeks old.'
@@ -1960,27 +1523,21 @@ events:
         - 'Sahar: It''s short. I''ll lend you mine.'
         - move:
             who: Sergeant (drill)
-            route:
-            - turn_up
-            - wait 24
+            route: [turn_up, wait 24]
             wait: false
         - move:
             who: Officer (drill) 1
-            route:
-            - wait 12
-            - turn_left
-            - wait 24
+            route: [wait 12, turn_left, wait 24]
             wait: true
         - move:
             who: Sergeant (drill)
-            route:
-            - turn_left
+            route: [turn_left]
             wait: true
         - move:
             who: Caravan boy (drill)
             route:
             - through_on
-            - speed: 4
+            - {speed: 4}
             - left
             - left
             - left
@@ -1990,14 +1547,14 @@ events:
         - 'Directorate Sergeant: This goes in my report.'
         - '\pf[SAHAR,deadpan,,Sahar (drill)]Sahar: Spell my name right. It has an H in it nobody hears.'
         - '\pf[SAHAR,sad,,Sahar (drill)]Sahar: That law covers children, Sergeant.'
-        - script: pfm_face("Sahar (drill)", "Drilbur 1")
+        - {script: 'pfm_face("Sahar (drill)", "Drilbur 1")'}
         - 'Sahar: It doesn''t cover them.'
         - 'Sahar: I can''t stop you. I''m sorry.'
         - move:
             who: Bereaved (fence) 1
             route:
             - through_on
-            - speed: 5
+            - {speed: 5}
             - left
             - left
             - left
@@ -2007,13 +1564,13 @@ events:
             - left
             - left
             - left
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Bereaved (fence) 2
             route:
             - through_on
-            - speed: 5
+            - {speed: 5}
             - left
             - left
             - left
@@ -2023,9 +1580,9 @@ events:
             - left
             - left
             - left
-            - opacity: 0
+            - {opacity: 0}
             wait: false
-        - script: 2.times { pbSEPlay("Mining pick", 50, 140); pbWait(0.3) }
+        - {script: '2.times { pbSEPlay("Mining pick", 50, 140); pbWait(0.3) }'}
         - move:
             who: Drilbur 1
             route:
@@ -2033,13 +1590,13 @@ events:
             - right
             - right
             - right
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Drilbur 3
             route:
             - through_on
-            - speed: 5
+            - {speed: 5}
             - left
             - left
             - left
@@ -2049,24 +1606,20 @@ events:
             - left
             - left
             - left
-            - opacity: 0
+            - {opacity: 0}
             wait: false
-        - script: 'pbSEPlay("Cries/EXCADRILL", 90, 90) rescue nil
+        - {script: 'pbSEPlay("Cries/EXCADRILL", 90, 90) rescue nil
 
-            pfm_shake(3, 14, 16)'
+            pfm_shake(3, 14, 16)'}
         - move:
             who: Excadrill (Ochre)
             route:
-            - jump:
-              - 0
-              - 0
+            - jump: [0, 0]
             - through_on
             - right
-            - jump:
-              - 0
-              - 0
+            - jump: [0, 0]
             - right
-            - opacity: 0
+            - {opacity: 0}
             wait: true
         - move:
             who: Drilbur 2
@@ -2075,13 +1628,13 @@ events:
             - right
             - right
             - right
-            - opacity: 0
+            - {opacity: 0}
             wait: true
         - move:
             who: Caravan girl (drill)
             route:
             - through_on
-            - speed: 4
+            - {speed: 4}
             - left
             - left
             - turn_right
@@ -2089,28 +1642,26 @@ events:
             wait: true
         - move:
             who: Sahar (drill)
-            route:
-            - turn_up
+            route: [turn_up]
             wait: true
-        - wait: 30
+        - {wait: 30}
         - 'Sahar: Two hundred and ninety-six years, and the law still thinks a digger is a shovel.'
-        - wait: 20
-        - script: pfm_face("Sahar (drill)", :player)
+        - {wait: 20}
+        - {script: 'pfm_face("Sahar (drill)", :player)'}
         - move:
             who: Sahar (drill)
-            route:
-            - turn_left
+            route: [turn_left]
             wait: true
-        - script: 'pbSEPlay("Anim/Earth4", 70, 40)
+        - {script: 'pbSEPlay("Anim/Earth4", 70, 40)
 
-            pfm_shake(1, 16, 20)'
-        - wait: 10
-        - script: pbSEPlay("Water1", 60, 50)
+            pfm_shake(1, 16, 20)'}
+        - {wait: 10}
+        - {script: 'pbSEPlay("Water1", 60, 50)'}
         - '\pf[SAHAR,sad,,Sahar (drill)]Sahar: It dropped again. Did you feel it?'
         - 'Sahar: A whole rung, just now.'
-        - script: pfm_face("Sahar (drill)", :player)
-        - 'Sahar: They put collars on diggers and sent them down to drink my well for a man in Lumen. And now the Hollow have
-          let them go, and the shaft''s open, and the water will run down it like a drain.'
+        - {script: 'pfm_face("Sahar (drill)", :player)'}
+        - 'Sahar: They put collars on diggers and sent them down to drink my well for a man in Lumen. And now the Hollow have let them go, and the shaft''s open,
+          and the water will run down it like a drain.'
         - 'Sahar: Come to the Dig when you''re ready.'
         - 'Sahar: I''d like to hit something that''s allowed to hit back.'
         - move:
@@ -2123,91 +1674,83 @@ events:
             - up
             - up
             - up
-            - opacity: 0
+            - {opacity: 0}
             wait: true
-        - script: pfm_fade_out(16)
+        - {script: pfm_fade_out(16)}
         - move:
             who: Sergeant (drill)
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Officer (drill) 1
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Officer (drill) 2
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Bereaved (fence) 1
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Bereaved (fence) 2
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Caravan boy (drill)
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Caravan girl (drill)
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Mother (terrace)
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Excadrill (Ochre)
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Drilbur 1
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Drilbur 2
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Drilbur 3
             route:
-            - opacity: 0
+            - {opacity: 0}
             wait: false
-        - var:
-          - CH6_STEP
-          - 4
-        - script: pfm_fade_in(16)
+        - var: [CH6_STEP, 4]
+        - {script: pfm_fade_in(16)}
       cancel: 0
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH6_STEP
-      - 3
+      var: [CH6_STEP, 3]
       self: B
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH6_STEP
-      - 4
-  at:
-  - 1
-  - 0
+      var: [CH6_STEP, 4]
+  at: [1, 0]
   story: ch6
 - type: event
   name: Drilbur 1
@@ -2216,9 +1759,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 37
-  - 21
+  at: [37, 21]
   story: ch6
 - type: event
   name: Drilbur 2
@@ -2227,9 +1768,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 38
-  - 21
+  at: [38, 21]
   story: ch6
 - type: event
   name: Drilbur 3
@@ -2238,9 +1777,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 37
-  - 22
+  at: [37, 22]
   story: ch6
 - type: event
   name: Excadrill (Ochre)
@@ -2249,9 +1786,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 38
-  - 22
+  at: [38, 22]
   story: ch6
 - type: event
   name: Bereaved (fence) 1
@@ -2260,9 +1795,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 33
-  - 18
+  at: [33, 18]
   story: ch6
 - type: event
   name: Bereaved (fence) 2
@@ -2271,9 +1804,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 33
-  - 22
+  at: [33, 22]
   story: ch6
 - type: event
   name: Caravan boy (drill)
@@ -2282,9 +1813,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 26
-  - 21
+  at: [26, 21]
   story: ch6
 - type: event
   name: Caravan girl (drill)
@@ -2293,9 +1822,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 26
-  - 19
+  at: [26, 19]
   story: ch6
 - type: event
   name: Sergeant (drill)
@@ -2304,9 +1831,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 36
-  - 12
+  at: [36, 12]
   story: ch6
 - type: event
   name: Officer (drill) 1
@@ -2315,9 +1840,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 37
-  - 12
+  at: [37, 12]
   story: ch6
 - type: event
   name: Officer (drill) 2
@@ -2326,9 +1849,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 38
-  - 12
+  at: [38, 12]
   story: ch6
 - type: event
   name: Mother (terrace)
@@ -2337,9 +1858,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 30
-  - 12
+  at: [30, 12]
   story: ch6
 - type: event
   name: Sahar (drill)
@@ -2348,9 +1867,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 27
-  - 12
+  at: [27, 12]
   story: ch6
 - type: event
   name: Voss (Oasis Tea)
@@ -2360,85 +1877,70 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_tone(24, 10, -14, 0, 24)
-    - wait: 16
+    - {script: 'pfm_tone(24, 10, -14, 0, 24)'}
+    - {wait: 16}
     - move:
         who: Voss (Oasis Tea)
-        route:
-        - face_player
+        route: [face_player]
         wait: true
     - move:
         who: Rook (Oasis Tea)
         route:
-        - graphic:
-          - ROOK
-          - 0
-          - 6
-          - 0
-        - opacity: 255
+        - graphic: [ROOK, 0, 6, 0]
+        - {opacity: 255}
         - through_on
         - turn_right
         wait: true
-    - script: pfm_face("Rook (Oasis Tea)", "Voss (Oasis Tea)")
+    - {script: 'pfm_face("Rook (Oasis Tea)", "Voss (Oasis Tea)")'}
     - '\pf[ROOK,shocked,exclaim,Rook (Oasis Tea)]Rook: Voss?! Where are your guards?!'
-    - '\pf[VOSS,happy,,Voss (Oasis Tea)]Voss: Sent them back to the railhead two hours ago, Rook. Sit down. Nobody is arresting
-      anyone over mint tea.'
+    - '\pf[VOSS,happy,,Voss (Oasis Tea)]Voss: Sent them back to the railhead two hours ago, Rook. Sit down. Nobody is arresting anyone over mint tea.'
     - 'Voss: And take that hood down before you melt in Ossarian heat. You''ve got desert dust in your hair anyway.'
-    - script: pbSEPlay("Anim/Water1", 55, 125)
-    - wait: 18
-    - script: pbSEPlay("GUI storage put down", 60, 105)
-    - wait: 12
-    - '\pf[ROOK,angry,,Rook (Oasis Tea)]Rook: I''m not drinking your tea, Chairman. I just watched your collared drill rigs
-      blow scalding steam at kids down there!'
-    - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: ...I heard. The field foreman exceeded the bore schedule by six hours. He''s already
-      been relieved of his commission.'
+    - {script: 'pbSEPlay("Anim/Water1", 55, 125)'}
+    - {wait: 18}
+    - {script: 'pbSEPlay("GUI storage put down", 60, 105)'}
+    - {wait: 12}
+    - '\pf[ROOK,angry,,Rook (Oasis Tea)]Rook: I''m not drinking your tea, Chairman. I just watched your collared drill rigs blow scalding steam at kids down there!'
+    - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: ...I heard. The field foreman exceeded the bore schedule by six hours. He''s already been relieved of his commission.'
     - 'Voss: How is your father''s knee, Rook? Still acting up whenever Zenith''s fog drops down to fourth tier?'
-    - wait: 22
+    - {wait: 22}
     - '\pf[ROOK,shocked,,Rook (Oasis Tea)]Rook: ...What? How do you even—'
-    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Calder & Sons Appliances, corner of Fourth and Brass. Your mother kept a dented
-      copper coffee pot behind the counter that whistled flat on B-minor.'
-    - 'Voss: She fixed my linesman''s soldering iron for free in AF 291 when I couldn''t pay rent. I didn''t buy your family''s
-      debt because I wanted a billboard, Rook.'
-    - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: I bought it because your father shouldn''t have lost his shop to a rate spike
-      I failed to smooth out in time.'
-    - '\pf[ROOK,sad,,Rook (Oasis Tea)]Rook: ...Don''t. Don''t stand there talking like a neighbor when Dex is standing frozen
-      in glass under your Spire.'
-    - script: pbSEPlay("GUI storage put down", 55, 90)
-    - wait: 18
+    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Calder & Sons Appliances, corner of Fourth and Brass. Your mother kept a dented copper coffee pot behind the counter
+      that whistled flat on B-minor.'
+    - 'Voss: She fixed my linesman''s soldering iron for free in AF 291 when I couldn''t pay rent. I didn''t buy your family''s debt because I wanted a billboard,
+      Rook.'
+    - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: I bought it because your father shouldn''t have lost his shop to a rate spike I failed to smooth out in time.'
+    - '\pf[ROOK,sad,,Rook (Oasis Tea)]Rook: ...Don''t. Don''t stand there talking like a neighbor when Dex is standing frozen in glass under your Spire.'
+    - {script: 'pbSEPlay("GUI storage put down", 55, 90)'}
+    - {wait: 18}
     - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: Twelve citizens in Lowlight. I memorized all twelve names before sunrise.'
     - 'Voss: Now let me show you a different list, \PN—since Imelda always prefers starting in the middle of the story.'
-    - script: pbSEPlay("GUI trainer card open", 75, 95)
-    - wait: 16
+    - {script: 'pbSEPlay("GUI trainer card open", 75, 95)'}
+    - {wait: 16}
     - ISENMAR REGIONAL MORTALITY REGISTER — RIMEHOLT HARBOUR & NET ROW, AF 286–295.
-    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Read column three. Before Meridian built Rimeholt''s geothermal heating Lattice:
-      four hundred and twelve elders and infants lost to February frost in a single bad winter.'
+    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Read column three. Before Meridian built Rimeholt''s geothermal heating Lattice: four hundred and twelve elders and
+      infants lost to February frost in a single bad winter.'
     - 'Voss: Now turn the page to AF 295—the first winter our coils held forty degrees across Lake Rime. Eleven.'
     - '\pf[ROOK,shocked,,Rook (Oasis Tea)]Rook: ...Four hundred down to eleven...?'
-    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: A forest burns deadwood to feed its saplings, \PN. A river cuts granite to
-      reach the sea.'
-    - 'Voss: Nothing that keeps millions of people alive runs at zero friction. Every turbine wears its bearings; every fire
-      spends its timber.'
+    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: A forest burns deadwood to feed its saplings, \PN. A river cuts granite to reach the sea.'
+    - 'Voss: Nothing that keeps millions of people alive runs at zero friction. Every turbine wears its bearings; every fire spends its timber.'
     - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: Imelda told you what the Lattice costs.'
     - 'Voss: Did she tell you what turning it off costs?'
-    - wait: 26
-    - choices:
-      - Saving Rimeholt doesn't justify chaining Pokémon or freezing Lowlight.
-      - Then why hide the Bleed? Why lie to the people paying the price?
-      - Say nothing—keep staring at the ledger numbers.
+    - {wait: 26}
+    - choices: [Saving Rimeholt doesn't justify chaining Pokémon or freezing Lowlight., 'Then why hide the Bleed? Why lie to the people paying the price?', Say nothing—keep
+          staring at the ledger numbers.]
       branches:
-      - - script: pf_bond_add(:VOSS, 1)
+      - - {script: 'pf_bond_add(:VOSS, 1)'}
         - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Good. Hold onto that anger—it means you aren''t numb yet.'
         - 'Voss: Just ask yourself how many mothers in Rimeholt would trade their baby''s crib for cleaner ethics.'
-      - - script: pf_bond_add(:VOSS, 2)
+      - - {script: 'pf_bond_add(:VOSS, 2)'}
         - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: ...Because panic shuts the turbines before the replacement is finished.'
         - 'Voss: One more autumn, \PN. Once the engine finishes, nobody freezes AND nobody turns to glass.'
-      - - script: pf_bond_add(:VOSS, 1)
+      - - {script: 'pf_bond_add(:VOSS, 1)'}
         - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Take your time with those figures. Most people look away after line four.'
       cancel: 3
-    - script: pbSEPlay("GUI storage put down", 60, 85)
-    - wait: 16
-    - '\pf[VOSS,happy,,Voss (Oasis Tea)]Voss: Keep the tea—mint settles desert dust. And tell your parents hello when you''re
-      ready to call home, Rook.'
+    - {script: 'pbSEPlay("GUI storage put down", 60, 85)'}
+    - {wait: 16}
+    - '\pf[VOSS,happy,,Voss (Oasis Tea)]Voss: Keep the tea—mint settles desert dust. And tell your parents hello when you''re ready to call home, Rook.'
     - 'Voss: Good luck against Sahar, \PN. She doesn''t forgive sloppy footwork.'
     - move:
         who: Voss (Oasis Tea)
@@ -2449,10 +1951,10 @@ events:
         - right
         - right
         - right
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - wait: 40
-    - script: pfm_face("Rook (Oasis Tea)", :player)
+    - {wait: 40}
+    - {script: 'pfm_face("Rook (Oasis Tea)", :player)'}
     - '\pf[ROOK,sad,,Rook (Oasis Tea)]Rook: ...I hate him. Tell me I still get to hate him.'
     - 'Rook: Because... stars, \PN. Those Rimeholt numbers had Accord seals stamped on every single page.'
     - 'Rook: What if he''s half-right?!'
@@ -2462,40 +1964,29 @@ events:
         - through_on
         - left
         - down
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - script: 'pfm_tone(0, 0, 0, 0, 24)
+    - {script: 'pfm_tone(0, 0, 0, 0, 24)
 
-        pfm_set(:ch7_voss_oasis_tea, true)'
-    - selfswitch:
-      - A
-      - true
+        pfm_set(:ch7_voss_oasis_tea, true)'}
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: VOSS
-      dir: down
+    graphic: {sprite: VOSS, dir: down}
     cond:
-      var:
-      - CH6_STEP
-      - 4
+      var: [CH6_STEP, 4]
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 8
+      var: [STORY_CHAPTER, 8]
     through: true
-  at:
-  - 24
-  - 14
+  at: [24, 14]
   story: ch7_voss_tea
 - type: event
   name: Rook (Oasis Tea)
@@ -2504,7 +1995,5 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 23
-  - 15
+  at: [23, 15]
   story: ch7_voss_tea

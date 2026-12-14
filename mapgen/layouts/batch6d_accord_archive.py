@@ -279,7 +279,7 @@ def build_838():
 # =================================================================================================
 def _render_live_map(mid):
     """Render built MapNNN.rxdata with live character/follower sprites and ZERO magenta debug boxes."""
-    os.environ.setdefault('PRISMFALL_GFX', '/home/antigravity/pf_engine_run/game/Graphics')
+    os.environ.setdefault('PRISMFALL_GFX', os.path.join(ROOT, 'graphics'))
     R.GFX = os.environ['PRISMFALL_GFX']
     R._CHARS.clear()
     path = os.path.join(ROOT, 'maps_out', 'Data', f'Map{mid:03d}.rxdata')

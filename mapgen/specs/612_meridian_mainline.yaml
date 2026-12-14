@@ -660,14 +660,14 @@ events:
         route:
         - turn_right
         wait: true
-    - Mandate checkpoint. Papers and tint. Hand on the plate.
+    - 'Directorate Officer: Mandate checkpoint. Papers and tint. Hand on the plate.'
     - move:
         who: Queued Drover
         route:
         - turn_up
         wait: true
-    - Two weeks ago this was a road.
-    - It's still a road, sir. It's a road with a checkpoint on it.
+    - 'Drover: Two weeks ago this was a road.'
+    - 'Directorate Officer: It''s still a road, sir. It''s a road with a checkpoint on it.'
     - move:
         who: player
         route:
@@ -678,7 +678,7 @@ events:
     - script: pbSEPlay("Voltorb Flip mark", 80, 130)
     - wait: 40
     - script: pfm_flash(255, 90, 90, 6, 50)
-    - '...Hold on.'
+    - 'Directorate Officer: ...Hold on.'
     - move:
         who: Directorate Checkpoint Officer
         route:
@@ -689,16 +689,16 @@ events:
     - script: pfm_face("Directorate Checkpoint Officer", :player)
     - if: pf_choice(:ch5_lowlight_testimony) == :someone_else
       then:
-      - You're flagged. By the Director herself.
-      - '"Do not obstruct. Report movements." That''s all it says.'
-      - So I'm not obstructing you.
-      - And I'm reporting that you went north. Have a nice trip.
+      - 'Directorate Officer: You''re flagged. By the Director herself.'
+      - 'Directorate Officer: "Do not obstruct. Report movements." That''s all it says.'
+      - 'Directorate Officer: So I''m not obstructing you.'
+      - 'Directorate Officer: And I''m reporting that you went north. Have a nice trip.'
       else:
-      - You're on the Chair's guest list. Gala, Lumen.
-      - '...You were THERE?'
-      - Go on through. And — I'm sorry. About the Lowlight.
-      - My sister's on the Spire feeds. She was off that night.
-      - She's not been off since.
+      - 'Directorate Officer: You''re on the Chair''s guest list. Gala, Lumen.'
+      - 'Directorate Officer: ...You were THERE?'
+      - 'Directorate Officer: Go on through. And — I''m sorry. About the Lowlight.'
+      - 'Directorate Officer: My sister''s on the Spire feeds. She was off that night.'
+      - 'Directorate Officer: She''s not been off since.'
     - script: pbSEPlay("Door slide", 90, 70)
     - switch:
       - 576
@@ -706,8 +706,8 @@ events:
     - script: $game_map.need_refresh = true
     - wait: 20
     - script: pfm_face("Queued Drover", :player)
-    - Oh, very nice. Very fair.
-    - Some of us have been here since six.
+    - 'Drover: Oh, very nice. Very fair.'
+    - 'Drover: Some of us have been here since six.'
     - script: pbBGSFade(1.0)
     - var:
       - CH6_STEP

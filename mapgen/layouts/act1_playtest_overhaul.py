@@ -777,6 +777,39 @@ GENERIC_SPEAKERS = {
 }
 
 SPEAKER_RE = re.compile(r"^([A-Z][A-Za-z0-9 '\-\(\)\.]{1,36}):\s+(.+)$", re.DOTALL)
+PF_SPEAKER_RE = re.compile(r"^\\pf[a-z]*\[([^,\]]+)")
+
+
+def collect_event_speakers(cmds, out):
+    if not isinstance(cmds, list):
+        return
+    for c in cmds:
+        if isinstance(c, str):
+            pm = PF_SPEAKER_RE.match(c)
+            if pm:
+                out.add(pm.group(1).strip().upper())
+                continue
+            m = SPEAKER_RE.match(c)
+            if m:
+                out.add(re.sub(r"\s*\([^)]*\)", "", m.group(1)).strip().upper())
+        elif isinstance(c, dict):
+            for k in ("then", "else", "commands"):
+                if isinstance(c.get(k), list):
+                    collect_event_speakers(c[k], out)
+            if isinstance(c.get("branches"), list):
+                for br in c["branches"]:
+                    if isinstance(br, list):
+                        collect_event_speakers(br, out)
+
+
+def event_is_single_speaker(ev):
+    speakers = set()
+    for pg in ev.get("pages", []):
+        if isinstance(pg, dict) and isinstance(pg.get("commands"), list):
+            collect_event_speakers(pg["commands"], speakers)
+    if isinstance(ev.get("commands"), list):
+        collect_event_speakers(ev["commands"], speakers)
+    return len(speakers) <= 1
 
 
 def strip_generic_names_in_cmds(cmds):
@@ -820,6 +853,9 @@ def clean_generic_npc_names_act1():
         cnt = 0
         for e in doc.get("events", []):
             if not isinstance(e, dict):
+                continue
+            # Keep speaker labels inside multi-speaker story scenes (e.g. Map 160 The Night the Ebb Stopped)
+            if not event_is_single_speaker(e):
                 continue
             for pg in e.get("pages", []):
                 if isinstance(pg.get("commands"), list):

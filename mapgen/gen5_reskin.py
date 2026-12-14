@@ -1646,7 +1646,7 @@ def main():
         nargs="+",
         default=[
             str(REPO / "maps_out/Graphics"),
-            "/home/antigravity/pf_engine_run/game/Graphics",
+            os.environ.get("PRISMFALL_GFX", str(REPO / "graphics")),
         ],
         help="Ordered source directories containing pristine Tilesets/ and Autotiles/",
     )
