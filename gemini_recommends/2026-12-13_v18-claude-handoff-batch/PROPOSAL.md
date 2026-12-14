@@ -20,8 +20,10 @@
 
 ---
 
-## 2. Wave 1 Juno-Standard Overworld Sprite Pass (14 Distinct Sheets / 24 Files)
-**Script:** `tools/art/polish_juno_standard_wave1.py` (100% repo-relative, exact `16×24` logical grid → `2×2` nearest-neighbor `128×192`, zero mixels, dual-synced to `graphics/Characters/` and `art/out/Graphics/Characters/`).
+## 2. Wave 1 Juno-Standard Overworld Sprite Pass — **REVERTED (Reuben, 2026-12-13)**
+> **REVERTED:** Reuben reviewed the Wave 1 automated re-shading pass and rejected it (*"revert them all, they look horrible now, the earlier versions looked much better"*). All 24 overworld files (`graphics/Characters/` and `art/out/Graphics/Characters/`) have been restored byte-for-byte to `9aee4abc`, `tools/art/polish_juno_standard_wave1.py` has been deleted, and Wave 2 automated re-shading is cancelled.
+
+~~**Script:** `tools/art/polish_juno_standard_wave1.py` (100% repo-relative, exact `16×24` logical grid → `2×2` nearest-neighbor `128×192`, zero mixels, dual-synced to `graphics/Characters/` and `art/out/Graphics/Characters/`).~~
 
 Matches `JUNO.png` (gold standard: selective material-tinted outlines instead of heavy near-black cages, luminous 3-tone crown highlight bands, portrait-matched irises, warm skin shading/blush, `near_black` reduced from `26–37%` → `5.4–8.8%`):
 
