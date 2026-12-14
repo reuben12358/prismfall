@@ -1,737 +1,635 @@
 #!/usr/bin/env python3
-"""Velmoran Regional Forms Complete Sprite Builder (12 Species x 12 Asset Types = 144 Sprites).
-
-Builds crisp Gen-5 pixel-art sprites for all 12 Velmoran Regional Forms defined in
-`design/VELMORA_FORMS.md`:
-  - TROPIUS (Grass/Fairy, Gloamfruit)
-  - GOLDEEN, SEAKING (Water/Ice, Ice Horn / Harpoon)
-  - DRIFLOON, DRIFBLIM (Electric/Flying, Spark Balloon / Sky Lantern)
-  - TRAPINCH, VIBRAVA, FLYGON (Fire / Fire-Dragon, Ash Pit / Ember Hum / Cinderwing)
-  - LEDYBA, LEDIAN (Bug/Fighting, Shadowbox / Pit Brawler)
-  - BRONZOR, BRONZONG (Ghost/Psychic, Mirror / Mourning Bell)
-
-Outputs (`<SPECIES>_1.png`) dual-synced to `graphics/` and `art/out/Graphics/` (plus
-optional `PRISMFALL_GFX` engine copy):
-  1. Pokemon/Front/<SPECIES>_1.png          (96x96 RGBA)
-  2. Pokemon/Back/<SPECIES>_1.png           (96x96 RGBA)
-  3. Pokemon/Front shiny/<SPECIES>_1.png    (96x96 RGBA)
-  4. Pokemon/Back shiny/<SPECIES>_1.png     (96x96 RGBA)
-  5. Pokemon/Icons/<SPECIES>_1.png          (128x64, 2x 64x64 bounce frames)
-  6. Pokemon/Icons shiny/<SPECIES>_1.png    (128x64)
-  7. EBDX/Battlers/Front/<SPECIES>_1.png    (8-frame animated HxH horizontal strip)
-  8. EBDX/Battlers/Back/<SPECIES>_1.png     (8-frame animated HxH horizontal strip)
-  9. EBDX/Battlers/FrontShiny/<SPECIES>_1.png
- 10. EBDX/Battlers/BackShiny/<SPECIES>_1.png
- 11. Characters/Followers/<SPECIES>_1.png   (256x256 4x4 HGSS follower sheet)
- 12. Characters/Followers shiny/<SPECIES>_1.png (256x256)
 """
-from __future__ import annotations
-
-import colorsys
-import glob
-import math
+Velmoran Regional Forms v2 Sprite Builder (12 species x 12 assets = 144 files).
+Preserves 100% of the authentic Gen 5 animated EBDX idle loops (16-64 frames)
+by exact discrete RGB palette remapping faithfully matched to design/VELMORA_FORMS.md.
+Fixes Tropius front/back consistency (zero mystery scarf) and guarantees exact
+Front <-> Back <-> Shiny <-> Icon <-> Follower visual parity.
+"""
 import os
-from collections import deque
+import shutil
+import colorsys
 from pathlib import Path
-import numpy as np
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parents[2]
-GFX_ROOT = ROOT / "graphics"
-ARTOUT_ROOT = ROOT / "art" / "out" / "Graphics"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+ENGINE_GFX = Path(os.environ.get("PRISMFALL_GFX", "/home/antigravity/pf_engine_run/game/Graphics"))
+BASE_GFX = Path(os.environ.get("PRISMFALL_BASE_GFX", "/home/antigravity/pf_engine_run/base/Graphics"))
 
-# Exact native EBDX square frame heights matching each base species so in-battle scale is 100% authentic!
-SPECIES_META = {
-    "TROPIUS":  {"dex": 357, "ebdx_f": 94, "ebdx_b": 85, "anim": "pulse_sway", "float": False},
-    "GOLDEEN":  {"dex": 118, "ebdx_f": 75, "ebdx_b": 75, "anim": "swim",       "float": True},
-    "SEAKING":  {"dex": 119, "ebdx_f": 74, "ebdx_b": 96, "anim": "swim",       "float": True},
-    "DRIFLOON": {"dex": 425, "ebdx_f": 69, "ebdx_b": 70, "anim": "lantern",    "float": True},
-    "DRIFBLIM": {"dex": 426, "ebdx_f": 73, "ebdx_b": 72, "anim": "lantern",    "float": True},
-    "TRAPINCH": {"dex": 328, "ebdx_f": 48, "ebdx_b": 48, "anim": "ember",      "float": False},
-    "VIBRAVA":  {"dex": 329, "ebdx_f": 62, "ebdx_b": 63, "anim": "hover_ember","float": True},
-    "FLYGON":   {"dex": 330, "ebdx_f": 81, "ebdx_b": 89, "anim": "hover_ember","float": True},
-    "LEDYBA":   {"dex": 165, "ebdx_f": 51, "ebdx_b": 47, "anim": "boxer",      "float": False},
-    "LEDIAN":   {"dex": 166, "ebdx_f": 64, "ebdx_b": 64, "anim": "boxer",      "float": False},
-    "BRONZOR":  {"dex": 436, "ebdx_f": 59, "ebdx_b": 60, "anim": "ghost_bell", "float": True},
-    "BRONZONG": {"dex": 437, "ebdx_f": 95, "ebdx_b": 95, "anim": "ghost_bell", "float": True},
+DEX = {
+    "TROPIUS": "357",
+    "GOLDEEN": "118",
+    "SEAKING": "119",
+    "DRIFLOON": "425",
+    "DRIFBLIM": "426",
+    "TRAPINCH": "328",
+    "VIBRAVA": "329",
+    "FLYGON": "330",
+    "LEDYBA": "165",
+    "LEDIAN": "166",
+    "BRONZOR": "436",
+    "BRONZONG": "437",
+}
+
+def hx(s):
+    s = s.lstrip("#")
+    return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
+
+def make_map(d):
+    return {hx(k): hx(v) for k, v in d.items()}
+
+# Exact discrete RGB maps (Vanilla EBDX color -> Velmoran Normal / Shiny)
+# Grounded directly on design/VELMORA_FORMS.md palettes & verified against vanilla_palettes_chart.png
+PALETTES = {
+    "TROPIUS": {
+        "normal": make_map({
+            # Leaves -> deep moss-teal edged in pale silver-lilac
+            "#6bc56b": "#c9c3e6",  # leaf highlight / translucent edge
+            "#52ad52": "#5e8f77",  # moss mid
+            "#3a8c4a": "#3e6b5a",  # moss base
+            "#216321": "#23453a",  # moss deep shadow
+            # Neck fruit -> luminous rose-gold gloamfruit
+            "#ffff6b": "#fff4cf",  # glow highlight
+            "#efbd3a": "#e9a6b5",  # rose-gold fruit body
+            # Bark body -> twilight forest bark
+            "#b5946b": "#8f7159",
+            "#947352": "#7a5e48",
+            "#7b5a4a": "#5b4636",
+            "#523a31": "#382920",
+            # Eyes & mouth -> gentle lilac
+            "#e66b8c": "#d4b8f0",
+            "#9c4a63": "#7c5a9e",
+            "#ffffff": "#fff8f0",
+            "#000000": "#18141c",
+        }),
+        "shiny": make_map({
+            # Night-blue leaves + mint glowing fruit
+            "#6bc56b": "#c2e4ff",
+            "#52ad52": "#4e76b2",
+            "#3a8c4a": "#2e4d82",
+            "#216321": "#192d52",
+            "#ffff6b": "#ecfff6",
+            "#efbd3a": "#7ef0bd",
+            "#b5946b": "#877a8c",
+            "#947352": "#6b5f70",
+            "#7b5a4a": "#4e4454",
+            "#523a31": "#302836",
+            "#e66b8c": "#9ef7d4",
+            "#9c4a63": "#48997a",
+            "#ffffff": "#f4ffff",
+            "#000000": "#141824",
+        }),
+    },
+    "GOLDEEN": {
+        "normal": make_map({
+            # Frost-white body
+            "#ffffff": "#f2f8fc",
+            "#efefef": "#ddecf6",
+            "#d6d6de": "#b9cfdd",
+            "#8c8c94": "#7593a8",
+            "#52525a": "#435c70",
+            # Orange markings -> glacier steel-blue
+            "#ffc57b": "#8ec5e6",
+            "#ef7b42": "#5c97be",
+            "#d64210": "#3c6e91",
+            "#ad1000": "#224662",
+            # Horn -> ivory harpoon
+            "#ceb57b": "#e8dfc8",
+            # Eyes & mouth -> frost cyan / pale rose
+            "#42ada5": "#84e8ff",
+            "#006b63": "#2a7da0",
+            "#f7848c": "#d8a4b8",
+            "#ad5273": "#8c526e",
+            "#101010": "#141d26",
+        }),
+        "shiny": make_map({
+            # Frost-white body + aurora green markings
+            "#ffffff": "#f2fcf8",
+            "#efefef": "#dcf5ec",
+            "#d6d6de": "#b8dcd0",
+            "#8c8c94": "#6e9e90",
+            "#52525a": "#3d665c",
+            "#ffc57b": "#a8ffd8",
+            "#ef7b42": "#58e0aa",
+            "#d64210": "#2ca37a",
+            "#ad1000": "#16684e",
+            "#ceb57b": "#efe6ce",
+            "#42ada5": "#b0ffe8",
+            "#006b63": "#2c8a72",
+            "#f7848c": "#a8e6cf",
+            "#ad5273": "#5c9984",
+            "#101010": "#12211c",
+        }),
+    },
+    "SEAKING": {
+        "normal": make_map({
+            # Frost-white body
+            "#f7f7ff": "#f2f8fc",
+            "#dedee6": "#b9cfdd",
+            "#cec5c5": "#9eb7c9",
+            "#8c7b84": "#728fa4",
+            "#5a5a63": "#486175",
+            "#52525a": "#395063",
+            # Orange markings -> glacier steel-blue
+            "#f79463": "#8ec5e6",
+            "#f77b5a": "#72b0d6",
+            "#e67342": "#5a94bc",
+            "#c54229": "#3c6e91",
+            "#943119": "#224662",
+            # Horn -> barbed ivory harpoon
+            "#ffdebd": "#e8dfc8",
+            # Mouth/eye accents
+            "#ffc5ce": "#d6e6f2",
+            "#a53a42": "#4a5f78",
+            "#101010": "#141d26",
+        }),
+        "shiny": make_map({
+            # Aurora green markings
+            "#f7f7ff": "#f2fcf8",
+            "#dedee6": "#b8dcd0",
+            "#cec5c5": "#9ac4b6",
+            "#8c7b84": "#6c9c8e",
+            "#5a5a63": "#406b5f",
+            "#52525a": "#32584e",
+            "#f79463": "#a8ffd8",
+            "#f77b5a": "#7ef2c2",
+            "#e67342": "#54db9f",
+            "#c54229": "#2ca37a",
+            "#943119": "#16684e",
+            "#ffdebd": "#efe6ce",
+            "#ffc5ce": "#d0f5e8",
+            "#a53a42": "#3a7866",
+            "#101010": "#12211c",
+        }),
+    },
+    "DRIFLOON": {
+        "normal": make_map({
+            # Paper sky-lantern cream & amber with glowing core + darker paper ribs
+            "#c5b5ff": "#fff2b0",  # glowing lantern core
+            "#946be6": "#f6e7c4",  # warm lantern paper
+            "#7b42a5": "#e0b977",  # amber shaded paper
+            "#633184": "#bd9252",  # warm rib mid
+            "#4a316b": "#a07a45",  # visible paper ribs
+            # Yellow X/hearts -> electric spark gold & brass
+            "#ffde08": "#fff36b",
+            "#ceb500": "#e8b828",
+            "#8c6b21": "#8c6526",
+            # White cloud puff -> lamplighter cap cream/brass
+            "#ffffff": "#fffbe8",
+            "#c5d6e6": "#d9ccb0",
+            "#5a5a63": "#5a4a3a",  # tether cords
+            "#101010": "#261c14",
+        }),
+        "shiny": make_map({
+            # Moonlit blue paper lantern
+            "#c5b5ff": "#e4f6ff",
+            "#946be6": "#b0d9fa",
+            "#7b42a5": "#72ace6",
+            "#633184": "#4c82bd",
+            "#4a316b": "#335c91",
+            "#ffde08": "#fff688",
+            "#ceb500": "#d8be48",
+            "#8c6b21": "#7d6b2e",
+            "#ffffff": "#f4faff",
+            "#c5d6e6": "#a8c2dc",
+            "#5a5a63": "#3d4e66",
+            "#101010": "#141d2b",
+        }),
+    },
+    "DRIFBLIM": {
+        "normal": make_map({
+            # Warm cream-and-amber sky lantern glowing from inside
+            "#d6b5ff": "#fff2b0",
+            "#a584c5": "#f6e7c4",
+            "#9c73de": "#edd39e",
+            "#8452ad": "#e0b977",
+            "#5a427b": "#b88d50",
+            "#423a5a": "#8c6635",
+            # Yellow X/bands -> bright electric sparks & brass
+            "#ffde08": "#fff36b",
+            "#bd9c00": "#d9a626",
+            "#63523a": "#5a4a3a",
+            # White cloud puff -> lamplighter cream cap
+            "#ffffff": "#fffbe8",
+            "#c5c5e6": "#d9ccb0",
+            "#5a5a63": "#5a4a3a",
+            # Red eyes -> bright electric sky-spark cyan
+            "#e64a52": "#66e6ff",
+            "#943a5a": "#2b86b8",
+            "#101010": "#261c14",
+        }),
+        "shiny": make_map({
+            # Moonlit blue paper lantern
+            "#d6b5ff": "#e4f6ff",
+            "#a584c5": "#b8defa",
+            "#9c73de": "#92c4f0",
+            "#8452ad": "#6ca4de",
+            "#5a427b": "#4778b3",
+            "#423a5a": "#2c5182",
+            "#ffde08": "#fff688",
+            "#bd9c00": "#c8b040",
+            "#63523a": "#3f4f66",
+            "#ffffff": "#f4faff",
+            "#c5c5e6": "#aec6de",
+            "#5a5a63": "#3d4e66",
+            "#e64a52": "#ffe866",
+            "#943a5a": "#b88e28",
+            "#101010": "#141d2b",
+        }),
+    },
+    "TRAPINCH": {
+        "normal": make_map({
+            # Soot-black & volcanic ash-grey carapace
+            "#ff947b": "#a89f98",
+            "#ef7342": "#8a817a",
+            "#c55a4a": "#5a5552",
+            "#734242": "#35312f",
+            # Belly / inner mouth -> glowing warm caldera embers
+            "#cecec5": "#ffe08a",
+            "#a5ada5": "#ffb347",
+            "#848484": "#f07a2a",
+            "#424231": "#4f2c1c",
+            "#292929": "#262220",
+            "#212121": "#181616",
+            "#ffffff": "#fff8e8",
+        }),
+        "shiny": make_map({
+            # Obsidian ash + blue flame core
+            "#ff947b": "#9aa4b0",
+            "#ef7342": "#747e8c",
+            "#c55a4a": "#4b525c",
+            "#734242": "#2c3138",
+            "#cecec5": "#ccf6ff",
+            "#a5ada5": "#66d9ff",
+            "#848484": "#2296eb",
+            "#424231": "#1c3b5c",
+            "#292929": "#1d2229",
+            "#212121": "#12151a",
+            "#ffffff": "#f0fbff",
+        }),
+    },
+    "VIBRAVA": {
+        "normal": make_map({
+            # Wings -> glowing ember-orange & gold veins
+            "#94de84": "#ffe08a",
+            "#6bc56b": "#ffb347",
+            "#4a944a": "#f07a2a",
+            "#4a524a": "#a84616",
+            # Body -> ash-grey & cinder charcoal
+            "#ffffa5": "#c4bbb4",
+            "#e6d68c": "#9c938c",
+            "#bdad7b": "#7a726c",
+            "#737352": "#544f4b",
+            "#bdbdde": "#d6cfc9",
+            "#6b7373": "#5a5552",
+            "#3a3a42": "#353230",
+            "#ffffff": "#fff8e8",
+            "#000000": "#1a1716",
+        }),
+        "shiny": make_map({
+            # Blue flame wings on dark ash body
+            "#94de84": "#ccf6ff",
+            "#6bc56b": "#66d9ff",
+            "#4a944a": "#2296eb",
+            "#4a524a": "#145399",
+            "#ffffa5": "#b8c2ce",
+            "#e6d68c": "#8e98a6",
+            "#bdad7b": "#68717d",
+            "#737352": "#464d57",
+            "#bdbdde": "#d2dce8",
+            "#6b7373": "#4f5661",
+            "#3a3a42": "#2d323b",
+            "#ffffff": "#f0fbff",
+            "#000000": "#12151c",
+        }),
+    },
+    "FLYGON": {
+        "normal": make_map({
+            # Main dragon body -> volcanic ash-grey & basalt
+            "#deff8c": "#b3aaa2",
+            "#b5de73": "#8a817a",
+            "#8ca552": "#5a5552",
+            "#526321": "#363331",
+            # Smoked glass wings & chest accents
+            "#94d69c": "#706864",
+            "#84bd63": "#5e5753",
+            "#6ba573": "#46413f",
+            "#5a7b52": "#3b3836",
+            "#315a5a": "#262423",
+            # Red wing rims, tail banner & eye lenses -> molten ember gold & fire orange
+            "#ffa5b5": "#ffe08a",
+            "#de6373": "#ffb347",
+            "#ce3a4a": "#f07a2a",
+            "#84293a": "#b04412",
+            "#ffffff": "#fff8e8",
+            "#101010": "#181616",
+        }),
+        "shiny": make_map({
+            # Blue flame wings/lenses on obsidian ash body
+            "#deff8c": "#aeb8c4",
+            "#b5de73": "#828d99",
+            "#8ca552": "#545d66",
+            "#526321": "#31373e",
+            "#94d69c": "#636d78",
+            "#84bd63": "#505963",
+            "#6ba573": "#3d454e",
+            "#5a7b52": "#303740",
+            "#315a5a": "#1e2329",
+            "#ffa5b5": "#ccf6ff",
+            "#de6373": "#66d9ff",
+            "#ce3a4a": "#2296eb",
+            "#84293a": "#145399",
+            "#ffffff": "#f0fbff",
+            "#101010": "#12151a",
+        }),
+    },
+    "LEDYBA": {
+        "normal": make_map({
+            # Shell -> charcoal slate
+            "#ff9c21": "#756e80",
+            "#f75a19": "#4c4752",
+            "#b54231": "#36323b",
+            "#6b2919": "#221f26",
+            # Belly -> warm bone-tan
+            "#ffffbd": "#f5ebd0",
+            "#ffe69c": "#e8d9a8",
+            "#d6b57b": "#c4b07c",
+            "#a57b00": "#8f7a4a",
+            # Fists/cloth wraps -> crimson pit tape
+            "#d6cece": "#d65e4c",
+            "#ada5a5": "#c24a3a",
+            # Spots/legs -> faded slate / dark charcoal
+            "#5a5252": "#7a7378",
+            "#6b63b5": "#d9d2c3",  # pale faded spot/wing highlight
+            "#4a3173": "#5c5566",
+            "#ffffff": "#f7f2e8",
+            "#101010": "#16141a",
+        }),
+        "shiny": make_map({
+            # Gold shell with black stars & crimson tape
+            "#ff9c21": "#ffea88",
+            "#f75a19": "#e0b338",
+            "#b54231": "#b3841e",
+            "#6b2919": "#73500e",
+            "#ffffbd": "#f7f0d8",
+            "#ffe69c": "#e6d8b0",
+            "#d6b57b": "#bfa978",
+            "#a57b00": "#8a7446",
+            "#d6cece": "#d65e4c",
+            "#ada5a5": "#b83e2e",
+            "#5a5252": "#242228",
+            "#6b63b5": "#383440",
+            "#4a3173": "#1d1a22",
+            "#ffffff": "#fffaf0",
+            "#101010": "#161418",
+        }),
+    },
+    "LEDIAN": {
+        "normal": make_map({
+            # Shell -> charcoal pit-brawler armor
+            "#ff8484": "#756e80",
+            "#ff4a42": "#4c4752",
+            "#c53a5a": "#36323b",
+            "#732110": "#221f26",
+            # Body/face -> warm parchment tan
+            "#f7e673": "#f0e3b8",
+            "#ceb53a": "#d9c68f",
+            "#a57b00": "#9e8854",
+            # Four fists -> crimson pit-tape wraps
+            "#d6d6d6": "#de6452",
+            "#b5b5b5": "#c24a3a",
+            # Pale scar-stars & dark accents
+            "#525252": "#66606e",
+            "#006bde": "#d9d2c3",  # pale scar-star / pit brow highlight
+            "#00105a": "#4a4454",
+            "#ffffff": "#f7f2e8",
+            "#101010": "#16141a",
+        }),
+        "shiny": make_map({
+            # Gold champion shell + black stars + crimson tape
+            "#ff8484": "#ffea88",
+            "#ff4a42": "#e0b338",
+            "#c53a5a": "#b3841e",
+            "#732110": "#73500e",
+            "#f7e673": "#f2e7c4",
+            "#ceb53a": "#d4c290",
+            "#a57b00": "#968252",
+            "#d6d6d6": "#de6452",
+            "#b5b5b5": "#b83e2e",
+            "#525252": "#26232b",
+            "#006bde": "#36323d",
+            "#00105a": "#1a181f",
+            "#ffffff": "#fffaf0",
+            "#101010": "#161418",
+        }),
+    },
+    "BRONZOR": {
+        "normal": make_map({
+            # Dark verdigris bronze + black mirror back / lavender glass highlight
+            "#63c5e6": "#b9b4d9",  # cracked glass / pale mirror highlight
+            "#42a5c5": "#6e9c8c",  # verdigris
+            "#2984a5": "#4f6159",  # mid dark bronze
+            "#195a7b": "#2e3b36",  # dark verdigris bronze
+            "#103a4a": "#1c2421",  # black-mirror shadow
+            # Eyes -> spectral pale violet glow
+            "#ffde73": "#e6d8ff",
+            "#94b58c": "#9c8ac4",
+            "#101010": "#121616",
+        }),
+        "shiny": make_map({
+            # Gold bell with crimson glass
+            "#63c5e6": "#ff8aa0",
+            "#42a5c5": "#f2d06b",
+            "#2984a5": "#c99b32",
+            "#195a7b": "#8c681c",
+            "#103a4a": "#4f390e",
+            "#ffde73": "#ff6b88",
+            "#94b58c": "#b82c48",
+            "#101010": "#1c150e",
+        }),
+    },
+    "BRONZONG": {
+        "normal": make_map({
+            # Dark verdigris mourning bronze
+            "#73d6ef": "#8db8a8",
+            "#42adce": "#6e9c8c",
+            "#3194b5": "#4f6159",
+            "#217384": "#364740",
+            "#214a5a": "#25302c",
+            "#103a4a": "#18211e",
+            # Cracked glass inlay bands -> pale lavender glass
+            "#bdd6de": "#e6d8ff",
+            "#a5c5ce": "#d0c7eb",
+            "#8cadb5": "#b9b4d9",
+            # Eyes -> glowing spectral violet
+            "#ff4a4a": "#e6d8ff",
+            "#9c6b7b": "#8a6ec4",
+            "#101010": "#121616",
+        }),
+        "shiny": make_map({
+            # Gold mourning bell with crimson cracked glass
+            "#73d6ef": "#ffe48f",
+            "#42adce": "#e8bd4c",
+            "#3194b5": "#c4942b",
+            "#217384": "#916b1b",
+            "#214a5a": "#5e430f",
+            "#103a4a": "#3b2908",
+            "#bdd6de": "#ff9cb0",
+            "#a5c5ce": "#eb5c78",
+            "#8cadb5": "#bd2d4b",
+            "#ff4a4a": "#ff7a96",
+            "#9c6b7b": "#9e243e",
+            "#101010": "#1c150e",
+        }),
+    },
 }
 
 
-def clamp(v: float, lo: int = 0, hi: int = 255) -> int:
-    return max(lo, min(hi, int(round(v))))
-
-
-def detect_grid_pitch(img_rgb: np.ndarray) -> float:
-    """Estimate native pixel pitch of an upscaled pixel-art JPEG via gradient autocorrelation."""
-    gray = img_rgb.mean(axis=2)
-    # Sum absolute horizontal & vertical gradients
-    gx = np.abs(np.diff(gray, axis=1)).mean(axis=0)
-    gy = np.abs(np.diff(gray, axis=0)).mean(axis=1)
-    # Test candidate pitches from 8.0 to 18.0 (step 0.05) maximizing periodic peak alignment
-    best_p, best_score = 10.6667, -1.0
-    for p100 in range(800, 1805, 5):
-        p = p100 / 100.0
-        idx = np.round(np.arange(p, len(gx) - 1, p)).astype(int)
-        if len(idx) < 20:
-            continue
-        score = gx[idx].mean() + gy[idx].mean()
-        # Subtract midpoint signal so harmonic multiples don't beat true fundamental pitch
-        mid = np.round(np.arange(p * 0.5, len(gx) - 1, p)).astype(int)
-        score -= 0.75 * (gx[mid].mean() + gy[mid].mean())
-        if score > best_score:
-            best_score = score
-            best_p = p
-    return best_p
-
-
-def extract_crisp_sprite(jpg_path: Path, ref_vanilla_path: Path, species: str, side: str) -> Image.Image:
-    """Extract a razor-sharp 96x96 transparent Gen-5 pixel-art sprite from an NB3 1024x1024 render."""
-    raw = np.array(Image.open(jpg_path).convert("RGB"))
-    H, W, _ = raw.shape
-
-    # Step 1: Sample cleanly onto 96x96 native grid using center-cell median to destroy JPEG ringing!
-    # Our NB3 references were 96x96 upscaled 4x -> 384x384, and NB3 outputs 1024x1024 at the EXACT 96x96 framing!
-    grid = np.zeros((96, 96, 4), dtype=np.uint8)
-    step = W / 96.0
-    for y in range(96):
-        y0 = int(round((y + 0.25) * step))
-        y1 = max(y0 + 1, int(round((y + 0.75) * step)))
-        for x in range(96):
-            x0 = int(round((x + 0.25) * step))
-            x1 = max(x0 + 1, int(round((x + 0.75) * step)))
-            patch = raw[y0:y1, x0:x1].reshape(-1, 3)
-            med = np.median(patch, axis=0)
-            grid[y, x, 0] = clamp(med[0])
-            grid[y, x, 1] = clamp(med[1])
-            grid[y, x, 2] = clamp(med[2])
-            grid[y, x, 3] = 255
-
-    # Step 2: Flood-fill background transparency ONLY from outer border (never kills interior white/cream!)
-    bg_mask = np.zeros((96, 96), dtype=bool)
-    q = deque()
-    for x in range(96):
-        for y in (0, 95):
-            if min(grid[y, x, :3]) >= 225:
-                bg_mask[y, x] = True
-                q.append((y, x))
-    for y in range(96):
-        for x in (0, 95):
-            if not bg_mask[y, x] and min(grid[y, x, :3]) >= 225:
-                bg_mask[y, x] = True
-                q.append((y, x))
-
-    while q:
-        cy, cx = q.popleft()
-        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-            ny, nx = cy + dy, cx + dx
-            if 0 <= ny < 96 and 0 <= nx < 96 and not bg_mask[ny, nx]:
-                r, g, b = int(grid[ny, nx, 0]), int(grid[ny, nx, 1]), int(grid[ny, nx, 2])
-                # High-brightness near-white pixel connected to exterior background
-                if min(r, g, b) >= 232 and (max(r, g, b) - min(r, g, b)) <= 22:
-                    bg_mask[ny, nx] = True
-                    q.append((ny, nx))
-
-    # Also clear interior enclosed pure-white holes ONLY for species that have true enclosed background gaps
-    # (Bronzong bell arch hole, Flygon tail loop, Ledyba/Ledian between limbs, Vibrava between wings)
-    if species in ("BRONZONG", "FLYGON", "VIBRAVA", "LEDYBA", "LEDIAN", "TROPIUS"):
-        # Any pure-white connected component (min>=246, diff<=8) that is NOT Goldeen/Seaking frost body
-        pure_white = (grid[:, :, :3].min(axis=2) >= 246) & ((grid[:, :, :3].max(axis=2) - grid[:, :, :3].min(axis=2)) <= 8) & (~bg_mask)
-        # Keep Tropius glowing fruit core (warm yellow/cream has b < 235), so pure_white >=246 with diff<=8 is safe!
-        visited = np.zeros((96, 96), dtype=bool)
-        for sy in range(96):
-            for sx in range(96):
-                if pure_white[sy, sx] and not visited[sy, sx]:
-                    comp = []
-                    cq = deque([(sy, sx)])
-                    visited[sy, sx] = True
-                    touches_dark = 0
-                    border_cnt = 0
-                    while cq:
-                        cy, cx = cq.popleft()
-                        comp.append((cy, cx))
-                        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                            ny, nx = cy + dy, cx + dx
-                            if 0 <= ny < 96 and 0 <= nx < 96:
-                                if pure_white[ny, nx] and not visited[ny, nx]:
-                                    visited[ny, nx] = True
-                                    cq.append((ny, nx))
-                                elif not pure_white[ny, nx] and not bg_mask[ny, nx]:
-                                    border_cnt += 1
-                                    if grid[ny, nx, :3].max() <= 90:
-                                        touches_dark += 1
-                    # True architectural hole (like Bronzong's bell arch) is framed by dark outline pixels!
-                    if len(comp) >= 4 and border_cnt > 0 and (touches_dark / border_cnt) >= 0.60:
-                        for cy, cx in comp:
-                            bg_mask[cy, cx] = True
-
-    grid[bg_mask] = (0, 0, 0, 0)
-
-    # Step 3: Remove 1px bright anti-aliased fringe halos touching transparent pixels!
-    # Keep Goldeen/Seaking's legitimate frost-white edge pixels (they have crisp blue/dark outlines already!)
-    halo_thresh = 236 if species in ("GOLDEEN", "SEAKING") else 224
-    for _ in range(2):
-        to_clear = []
-        for y in range(1, 95):
-            for x in range(1, 95):
-                if grid[y, x, 3] == 0:
-                    continue
-                r, g, b = int(grid[y, x, 0]), int(grid[y, x, 1]), int(grid[y, x, 2])
-                if min(r, g, b) >= halo_thresh and (max(r, g, b) - min(r, g, b)) <= 24:
-                    # Check if touching transparent on >= 2 sides (stray white fringe!)
-                    t_cnt = sum(1 for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)) if grid[y + dy, x + dx, 3] == 0)
-                    if t_cnt >= 2:
-                        to_clear.append((y, x))
-        for y, x in to_clear:
-            grid[y, x] = (0, 0, 0, 0)
-
-    # Step 4: Drop tiny disconnected noise specks (< 3 pixels) unless Drifloon/Drifblim electric sparks!
-    if species not in ("DRIFLOON", "DRIFBLIM"):
-        opa = grid[:, :, 3] > 0
-        vis = np.zeros((96, 96), dtype=bool)
-        for sy in range(96):
-            for sx in range(96):
-                if opa[sy, sx] and not vis[sy, sx]:
-                    comp = []
-                    cq = deque([(sy, sx)])
-                    vis[sy, sx] = True
-                    while cq:
-                        cy, cx = cq.popleft()
-                        comp.append((cy, cx))
-                        for dy in (-1, 0, 1):
-                            for dx in (-1, 0, 1):
-                                ny, nx = cy + dy, cx + dx
-                                if 0 <= ny < 96 and 0 <= nx < 96 and opa[ny, nx] and not vis[ny, nx]:
-                                    vis[ny, nx] = True
-                                    cq.append((ny, nx))
-                    if len(comp) <= 2:
-                        for cy, cx in comp:
-                            grid[cy, cx] = (0, 0, 0, 0)
-
-    # Step 5: Palette cleanup (crisp Gen 5 max 24 colors on opaque pixels, zero JPEG speckle!)
-    opa_mask = grid[:, :, 3] > 0
-    if opa_mask.any():
-        rgb_im = Image.fromarray(grid[:, :, :3], mode="RGB")
-        # Build adaptive palette on opaque pixels only via PIL median-cut
-        opa_pixels = grid[opa_mask][:, :3]
-        strip = Image.fromarray(opa_pixels.reshape(1, -1, 3), mode="RGB")
-        q_strip = strip.quantize(colors=24, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
-        grid[opa_mask, :3] = np.array(q_strip).reshape(-1, 3)
-
-    # Step 6: Align baseline/center cleanly to match the vanilla 96x96 reference sprite!
-    im = Image.fromarray(grid, mode="RGBA")
-    bbox = im.getbbox()
-    if bbox and ref_vanilla_path.exists():
-        ref = Image.open(ref_vanilla_path).convert("RGBA")
-        rb = ref.getbbox()
-        if rb:
-            crop = im.crop(bbox)
-            cw, ch = crop.size
-            rw, rh = rb[2] - rb[0], rb[3] - rb[1]
-            # Keep natural proportions; only gently clamp if >12% off vanilla height so scale matches 1:1
-            scale = 1.0
-            if ch > int(rh * 1.15) or ch < int(rh * 0.85):
-                scale = rh / float(ch)
-                nw = max(8, min(92, int(round(cw * scale))))
-                nh = max(8, min(92, int(round(ch * scale))))
-                crop = crop.resize((nw, nh), Image.NEAREST)
-                cw, ch = crop.size
-            # Anchor horizontally at vanilla center-x and vertically at vanilla bottom-y!
-            ref_cx = (rb[0] + rb[2]) // 2
-            ref_by = rb[3]
-            dx = max(1, min(95 - cw, ref_cx - cw // 2))
-            dy = max(1, min(95 - ch, ref_by - ch))
-            aligned = Image.new("RGBA", (96, 96), (0, 0, 0, 0))
-            aligned.alpha_composite(crop, (dx, dy))
-            return aligned
-    return im
-
-
-def make_shiny(im: Image.Image, species: str) -> Image.Image:
-    """Apply each Velmoran Form's exact canonical Shiny palette from design/VELMORA_FORMS.md."""
-    arr = np.array(im.convert("RGBA")).copy()
-    h, w, _ = arr.shape
-
+def remap_image_exact(im: Image.Image, cmap: dict) -> Image.Image:
+    """Remap every opaque pixel using exact dict lookup (nearest fallback if any stray color exists)."""
+    rgba = im.convert("RGBA")
+    px = rgba.load()
+    w, h = rgba.size
+    keys = list(cmap.keys())
+    cache = dict(cmap)
     for y in range(h):
         for x in range(w):
-            if arr[y, x, 3] == 0:
+            r, g, b, a = px[x, y]
+            if a == 0:
                 continue
-            r, g, b = int(arr[y, x, 0]), int(arr[y, x, 1]), int(arr[y, x, 2])
-            if max(r, g, b) < 28:
-                continue  # keep dark ink outlines crisp
-            hue, sat, val = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
-            hd = hue * 360.0
-
-            if species == "TROPIUS":
-                # Shiny: night-blue leaves + glowing mint fruit!
-                if 110 <= hd <= 200 and sat > 0.14:
-                    # Moss-teal leaves -> rich twilight night-blue
-                    nh = 224 / 360.0
-                    ns = min(0.85, sat * 1.18 + 0.08)
-                    nv = max(0.18, val * 0.96)
-                elif (hd <= 68 or hd >= 315) and val > 0.65 and sat > 0.15:
-                    # Golden-rose gloamfruit + glow -> luminous mint-emerald glow!
-                    nh = 154 / 360.0
-                    ns = min(0.75, sat * 0.95 + 0.06)
-                    nv = min(1.0, val * 1.04)
-                elif 220 <= hd <= 300 and sat > 0.08:
-                    # Silver-lilac veins/ribbons -> cool moonlit ice-blue
-                    nh = 198 / 360.0
-                    ns = min(0.55, sat * 1.15)
-                    nv = min(0.98, val * 1.03)
-                else:
-                    # Bark-brown body -> slightly cooler deep redwood-slate bark
-                    nh = (hd - 14) % 360 / 360.0
-                    ns = sat * 0.72
-                    nv = val * 0.92
-                nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-
-            elif species in ("GOLDEEN", "SEAKING"):
-                # Shiny: aurora-green markings replacing steel-blue!
-                if 175 <= hd <= 245 and sat > 0.12:
-                    nh = 152 / 360.0
-                    ns = min(0.88, sat * 1.25 + 0.08)
-                    nv = min(0.96, val * 1.08)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                else:
-                    nr, ng, nb = r / 255.0, g / 255.0, b / 255.0
-
-            elif species in ("DRIFLOON", "DRIFBLIM"):
-                # Shiny: moonlit blue paper + icy cyan sparks + crimson/gold cap!
-                if 20 <= hd <= 68 and sat > 0.14:
-                    # Warm cream/amber paper, ribs, core glow, sparks -> moonlit silver-blue lantern!
-                    nh = 208 / 360.0 if val < 0.85 else 196 / 360.0
-                    ns = min(0.72, sat * 0.88 + 0.06)
-                    nv = min(1.0, val * 1.02)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif 195 <= hd <= 255 and sat > 0.18:
-                    # Navy lamplighter cap -> deep royal burgundy/crimson cap so it contrasts blue paper!
-                    nh = 342 / 360.0
-                    ns = min(0.75, sat * 1.15)
-                    nv = min(0.85, val * 1.08)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                else:
-                    nr, ng, nb = r / 255.0, g / 255.0, b / 255.0
-
-            elif species in ("TRAPINCH", "VIBRAVA", "FLYGON"):
-                # Shiny: blazing BLUE flame replacing ember-orange & molten-gold!
-                if (hd <= 62 or hd >= 340) and sat > 0.24:
-                    nh = (206 - (hd * 0.28 if hd <= 62 else 0)) / 360.0
-                    ns = min(0.95, sat * 1.05 + 0.05)
-                    nv = min(1.0, val * 1.05)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                else:
-                    # Ash-grey scales -> cool obsidian blue-slate
-                    nh = 218 / 360.0
-                    ns = min(0.28, sat + 0.10)
-                    nv = val * 0.96
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-
-            elif species in ("LEDYBA", "LEDIAN"):
-                # Shiny: rich GOLD shell with BLACK scar-stars!
-                if (hd <= 22 or hd >= 342) and sat > 0.35:
-                    # Red pit-tape -> crisp royal-cobalt pit tape!
-                    nh = 222 / 360.0
-                    ns = min(0.88, sat * 1.05)
-                    nv = min(0.92, val * 1.04)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif sat < 0.22 and 0.16 <= val <= 0.48:
-                    # Charcoal shell -> gleaming metallic GOLD shell!
-                    nh = 43 / 360.0
-                    ns = 0.78
-                    nv = min(0.95, val * 2.15 + 0.12)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif sat < 0.20 and 0.62 <= val <= 0.88:
-                    # Pale bone scar-stars on shell -> sleek obsidian BLACK stars!
-                    nr, ng, nb = 0.16, 0.15, 0.20
-                else:
-                    nr, ng, nb = r / 255.0, g / 255.0, b / 255.0
-
-            elif species in ("BRONZOR", "BRONZONG"):
-                # Shiny: gilded GOLD bell with CRIMSON cracked glass!
-                if 115 <= hd <= 195 and sat > 0.08:
-                    # Verdigris dark green-bronze -> antique gilded GOLD bronze!
-                    nh = 43 / 360.0
-                    ns = min(0.80, sat * 1.85 + 0.24)
-                    nv = min(0.94, val * 1.55 + 0.10)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif 220 <= hd <= 315 and sat > 0.08:
-                    # Lavender cracked glass & violet eyes & plum ribbons -> CRIMSON glass & velvet ruby!
-                    nh = 348 / 360.0
-                    ns = min(0.85, sat * 1.55 + 0.28)
-                    nv = min(0.98, val * 1.02)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                else:
-                    nr, ng, nb = r / 255.0, g / 255.0, b / 255.0
-            else:
-                nr, ng, nb = r / 255.0, g / 255.0, b / 255.0
-
-            arr[y, x, 0] = clamp(nr * 255)
-            arr[y, x, 1] = clamp(ng * 255)
-            arr[y, x, 2] = clamp(nb * 255)
-
-    return Image.fromarray(arr, mode="RGBA")
+            rgb = (r, g, b)
+            nr, ng, nb = cache.get(rgb, (None, None, None))
+            if nr is None:
+                # Nearest RGB fallback for icons/followers that have 1-2 extra shades
+                best = min(keys, key=lambda k: (k[0]-r)**2 + (k[1]-g)**2 + (k[2]-b)**2)
+                nr, ng, nb = cmap[best]
+                cache[rgb] = (nr, ng, nb)
+            px[x, y] = (nr, ng, nb, 255)
+    return rgba
 
 
-def build_party_icon(front_96: Image.Image) -> Image.Image:
-    """Create a crisp 128x64 (2 x 64x64 bounce frames) Gen-5 party icon from the 96x96 Front sprite."""
-    bbox = front_96.getbbox()
-    if not bbox:
-        return Image.new("RGBA", (128, 64), (0, 0, 0, 0))
-    crop = front_96.crop(bbox)
-    cw, ch = crop.size
-    # Fit inside 48x48 box (leaves clean margin inside 64x64 just like official Essentials icons!)
-    scale = min(48.0 / cw, 48.0 / ch, 1.0)
-    nw = max(12, int(round(cw * scale)))
-    nh = max(12, int(round(ch * scale)))
-    icon_spr = crop.resize((nw, nh), Image.NEAREST)
-
-    sheet = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
-    x0 = (64 - nw) // 2
-    y0 = max(4, 56 - nh)
-    # Frame 0: resting; Frame 1: lively 3px hop!
-    sheet.alpha_composite(icon_spr, (x0, y0))
-    sheet.alpha_composite(icon_spr, (64 + x0, max(1, y0 - 3)))
-    return sheet
-
-
-def pulse_glow_pixels(frame: Image.Image, species: str, shiny: bool, boost: float) -> Image.Image:
-    """Subtly pulse luminous areas (gloamfruit, lantern core/sparks, ember veins, spectral eyes) for EBDX animation."""
-    if abs(boost) < 0.01:
-        return frame
-    arr = np.array(frame.convert("RGBA")).copy()
-    h, w, _ = arr.shape
-    for y in range(h):
-        for x in range(w):
-            if arr[y, x, 3] == 0:
-                continue
-            r, g, b = int(arr[y, x, 0]), int(arr[y, x, 1]), int(arr[y, x, 2])
-            hue, sat, val = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
-            hd = hue * 360.0
-            glow = False
-            if species == "TROPIUS":
-                glow = ((hd <= 68 or hd >= 315) and val > 0.65 and sat > 0.14) if not shiny else (130 <= hd <= 185 and val > 0.62)
-            elif species in ("DRIFLOON", "DRIFBLIM"):
-                glow = (val > 0.74 and (25 <= hd <= 68 if not shiny else 180 <= hd <= 230))
-            elif species in ("TRAPINCH", "VIBRAVA", "FLYGON"):
-                glow = ((hd <= 58 or hd >= 345) and sat > 0.35 and val > 0.55) if not shiny else (180 <= hd <= 235 and sat > 0.35 and val > 0.55)
-            elif species in ("BRONZOR", "BRONZONG"):
-                glow = (230 <= hd <= 305 and val > 0.72) if not shiny else ((hd >= 325 or hd <= 20) and val > 0.65)
-            if glow:
-                nv = max(0.2, min(1.0, val * (1.0 + boost)))
-                nr, ng, nb = colorsys.hsv_to_rgb(hue, sat, nv)
-                arr[y, x, 0] = clamp(nr * 255)
-                arr[y, x, 1] = clamp(ng * 255)
-                arr[y, x, 2] = clamp(nb * 255)
-    return Image.fromarray(arr, mode="RGBA")
+def make_essentials_160(ebdx_strip: Image.Image) -> Image.Image:
+    """Create crisp 160x160 2x centered Essentials Pokemon/Front|Back from Frame 0 of EBDX strip."""
+    fh = ebdx_strip.height
+    f0 = ebdx_strip.crop((0, 0, fh, fh))
+    # Crop tight to non-transparent bbox
+    bbox = f0.getbbox()
+    if bbox:
+        f0 = f0.crop(bbox)
+    # Upscale 2x nearest-neighbor (clamp if larger than 156)
+    tw, th = f0.width * 2, f0.height * 2
+    if tw > 156 or th > 156:
+        scale = min(156 / f0.width, 156 / f0.height)
+        tw, th = max(1, int(round(f0.width * scale))), max(1, int(round(f0.height * scale)))
+    f0_2x = f0.resize((tw, th), Image.NEAREST)
+    canvas = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+    # Bottom-aligned with 6px margin (matching standard Essentials battler baseline)
+    ox = (160 - tw) // 2
+    oy = max(2, 160 - th - 6)
+    canvas.alpha_composite(f0_2x, (ox, oy))
+    return canvas
 
 
-def build_ebdx_strip(spr_96: Image.Image, target_h: int, species: str, shiny: bool, anim_kind: str) -> Image.Image:
-    """Build an 8-frame horizontal square strip (8*H x H) at native EBDX scale with smooth Gen-5 idle motion + glow pulse."""
-    bbox = spr_96.getbbox()
-    if not bbox:
-        return Image.new("RGBA", (target_h * 8, target_h), (0, 0, 0, 0))
-    crop = spr_96.crop(bbox)
-    cw, ch = crop.size
-
-    # Scale cleanly so the sprite sits comfortably inside target_h x target_h with 4px breathing headroom
-    max_inner = max(16, target_h - 4)
-    scale = min(max_inner / float(cw), max_inner / float(ch), 1.0)
-    nw = max(10, int(round(cw * scale)))
-    nh = max(10, int(round(ch * scale)))
-    base = crop.resize((nw, nh), Image.NEAREST)
-
-    n_frames = 8
-    strip = Image.new("RGBA", (target_h * n_frames, target_h), (0, 0, 0, 0))
-
-    for i in range(n_frames):
-        phase = (2.0 * math.pi * i) / n_frames
-        s = math.sin(phase)
-        c = math.cos(phase)
-
-        dx = 0
-        dy = 0
-        glow_boost = 0.0
-        fr_img = base
-
-        if anim_kind in ("lantern", "ghost_bell", "hover_ember"):
-            # Smooth buoyant floating bob (-2..+2 px) + glow pulse!
-            dy = int(round(s * 2.0))
-            dx = int(round(c * 1.0)) if anim_kind == "lantern" else 0
-            glow_boost = 0.14 * s
-        elif anim_kind == "swim":
-            # Graceful aquatic figure-eight bob
-            dy = int(round(s * 2.0))
-            dx = int(round(math.sin(phase * 2.0) * 1.0))
-        elif anim_kind == "boxer":
-            # Quick shadowboxer bounce!
-            dy = -1 if i in (1, 2, 5, 6) else 0
-            dx = 1 if i in (2, 3) else (-1 if i in (6, 7) else 0)
-        elif anim_kind == "pulse_sway":
-            # Gentle grounded breathing + warm gloamfruit lantern pulse
-            dy = -1 if i in (2, 3, 4) else 0
-            glow_boost = 0.16 * s
-        elif anim_kind == "ember":
-            # Subtle grounded stomp + molten mouth pulse
-            dy = -1 if i in (3, 4) else 0
-            glow_boost = 0.15 * s
-
-        fr_img = pulse_glow_pixels(fr_img, species, shiny, glow_boost)
-
-        # Anchor: floating species centered vertically; grounded species anchored at bottom-2!
-        bx = (target_h - nw) // 2 + dx
-        if SPECIES_META[species]["float"]:
-            by = (target_h - nh) // 2 + dy
-        else:
-            by = (target_h - 2 - nh) + dy
-        bx = max(0, min(target_h - nw, bx))
-        by = max(0, min(target_h - nh, by))
-        strip.alpha_composite(fr_img, (i * target_h + bx, by))
-
-    return strip
+def sync_all_roots(rel_path: str, img: Image.Image):
+    """Triple-sync independent copies to graphics/, art/out/Graphics/, and ENGINE_GFX."""
+    targets = [
+        REPO_ROOT / "graphics" / rel_path,
+        REPO_ROOT / "art" / "out" / "Graphics" / rel_path,
+        ENGINE_GFX / rel_path,
+    ]
+    for t in targets:
+        t.parent.mkdir(parents=True, exist_ok=True)
+        img.save(t, format="PNG", optimize=True)
 
 
-def build_follower_sheet(base_follower_path: Path, species: str, shiny: bool) -> Image.Image:
-    """Create a 256x256 (4x4 64x64) HGSS follower sheet re-paletted to match the Velmoran Form's exact look."""
-    base = Image.open(base_follower_path).convert("RGBA")
-    arr = np.array(base).copy()
-    h, w, _ = arr.shape
+def main():
+    M = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0")
+    qa_dir = M / "scratch" / "velmora_v2"
+    qa_dir.mkdir(parents=True, exist_ok=True)
 
-    for y in range(h):
-        for x in range(w):
-            if arr[y, x, 3] == 0:
-                continue
-            r, g, b = int(arr[y, x, 0]), int(arr[y, x, 1]), int(arr[y, x, 2])
-            if max(r, g, b) < 30:
-                continue
-            hue, sat, val = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
-            hd = hue * 360.0
-            nr, ng, nb = r / 255.0, g / 255.0, b / 255.0
+    # QA canvas: 12 rows x (Front, Back, FrontShiny, BackShiny, Icon, Follower, FollowerShiny)
+    row_h = 104
+    qa = Image.new("RGBA", (820, len(DEX) * row_h + 36), (24, 28, 38, 255))
+    dr = ImageDraw.Draw(qa)
+    dr.text((12, 10), "VELMORAN REGIONAL FORMS v2 — Authentic 16-64f Recolored Gen 5 EBDX + Icons + Followers", fill=(235, 240, 255, 255))
 
-            if species == "TROPIUS":
-                # Green leaves -> moss-teal (or night-blue shiny); yellow bananas -> glowing golden-rose (or mint shiny); brown -> darker bark
-                if 72 <= hd <= 158 and sat > 0.18:
-                    nh = (156 / 360.0) if not shiny else (224 / 360.0)
-                    ns = min(0.70, sat * 0.72 + 0.08) if not shiny else min(0.82, sat * 0.95 + 0.10)
-                    nv = val * 0.80
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif 40 <= hd < 72 and sat > 0.25 and val > 0.55:
-                    # Bananas -> glowing gloamfruit (pulse slightly brighter on cols 1 & 3!)
-                    col = (x // (w // 4))
-                    pulse = 1.12 if col in (1, 3) else 0.96
-                    nh = (352 / 360.0 if val < 0.78 else 44 / 360.0) if not shiny else (154 / 360.0)
-                    ns = 0.42 if not shiny else 0.55
-                    nv = min(1.0, val * 1.10 * pulse)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif 15 <= hd < 45 and sat > 0.18:
-                    nh = 26 / 360.0
-                    ns = sat * 0.80
-                    nv = val * 0.82
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-
-            elif species in ("GOLDEEN", "SEAKING"):
-                # Orange/red markings -> steel-blue (or aurora-green shiny); white -> frost-white
-                if (hd <= 42 or hd >= 330) and sat > 0.28:
-                    nh = (205 / 360.0) if not shiny else (152 / 360.0)
-                    ns = min(0.78, sat * 0.85)
-                    nv = val * 0.84 if not shiny else min(0.95, val * 0.96)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif sat < 0.22 and val > 0.72:
-                    nr, ng, nb = 0.90, 0.95, 0.98
-
-            elif species in ("DRIFLOON", "DRIFBLIM"):
-                # Purple balloon -> glowing cream-amber paper lantern (or moonlit blue shiny); white puff -> dark navy lamplighter cap
-                if 240 <= hd <= 335 and sat > 0.14:
-                    nh = (40 / 360.0) if not shiny else (208 / 360.0)
-                    ns = 0.42 if not shiny else 0.48
-                    nv = min(0.98, val * 1.25 + 0.12)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif sat < 0.18 and val > 0.72:
-                    # Top puff -> navy lamplighter cap (crimson in shiny)
-                    nh = (224 / 360.0) if not shiny else (344 / 360.0)
-                    ns = 0.56
-                    nv = 0.34
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif (hd <= 20 or hd >= 335) and sat > 0.30:
-                    # Any pinkish/red accents -> warm brass/gold (or icy blue shiny)
-                    nh = (38 / 360.0) if not shiny else (198 / 360.0)
-                    ns = 0.72
-                    nv = min(0.95, val)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-
-            elif species in ("TRAPINCH", "VIBRAVA", "FLYGON"):
-                # Green/sand -> ash-grey charcoal; red/orange accents -> blazing ember-orange (or blue flame shiny)
-                if species == "TRAPINCH":
-                    # Entire orange Trapinch body -> volcanic ash-grey stone; bright mouth/belly highlights -> glowing ember (or blue flame shiny)
-                    if (hd <= 52 or hd >= 335) and sat > 0.20:
-                        if val > 0.90 and sat < 0.45:
-                            # Glowing mouth/eye highlight
-                            nh = (28 / 360.0) if not shiny else (202 / 360.0)
-                            ns = 0.88
-                            nv = 0.98
-                            nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                        else:
-                            nh = (24 / 360.0) if not shiny else (218 / 360.0)
-                            ns = 0.10 if not shiny else 0.24
-                            nv = val * 0.58
-                            nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                    elif sat < 0.22 and val > 0.72:
-                        # Pale cream belly/mouth teeth -> glowing ember-orange (or blue flame shiny)
-                        nh = (26 / 360.0) if not shiny else (202 / 360.0)
-                        ns = 0.85
-                        nv = 0.96
-                        nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif 68 <= hd <= 165 and sat > 0.16:
-                    # Green scales/wings -> dark ash-grey (with subtle ember/blue gleam on bright wing highlights)
-                    if val > 0.74:
-                        nh = (24 / 360.0) if not shiny else (204 / 360.0)
-                        ns = 0.84
-                        nv = 0.96
-                    else:
-                        nh = (28 / 360.0) if not shiny else (218 / 360.0)
-                        ns = 0.12 if not shiny else 0.22
-                        nv = val * 0.62
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif (hd <= 52 or hd >= 335) and sat > 0.28:
-                    nh = (32 / 360.0) if not shiny else (202 / 360.0)
-                    ns = 0.86
-                    nv = min(1.0, val * 1.08)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-
-            elif species in ("LEDYBA", "LEDIAN"):
-                # Red shell -> charcoal (or gold shiny); white gloves -> crimson pit-tape (or royal-blue shiny); blue shading -> charcoal
-                if (hd <= 24 or hd >= 338) and sat > 0.28:
-                    if not shiny:
-                        nr, ng, nb = val * 0.34, val * 0.32, val * 0.38
-                    else:
-                        nh, ns, nv = 43 / 360.0, 0.78, min(0.95, val * 1.08)
-                        nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif 195 <= hd <= 265 and sat > 0.18:
-                    # Dark blue body/antennae shading -> clean dark charcoal
-                    nr, ng, nb = val * 0.30, val * 0.28, val * 0.34
-                elif sat < 0.18 and val > 0.75:
-                    # Bright white gloves -> crimson pit-tape (or royal blue shiny)
-                    nh = (6 / 360.0) if not shiny else (222 / 360.0)
-                    ns = 0.72
-                    nv = 0.78
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif 30 <= hd <= 62 and sat > 0.35:
-                    nr, ng, nb = r / 255.0, g / 255.0, b / 255.0
-
-            elif species in ("BRONZOR", "BRONZONG"):
-                # Bright cyan-blue bronze -> dark verdigris green-black (or antique gold shiny); red/yellow eyes -> pale violet (or crimson shiny)
-                if 160 <= hd <= 230 and sat > 0.14:
-                    if not shiny:
-                        nh, ns, nv = 156 / 360.0, min(0.38, sat * 0.65), val * 0.56
-                    else:
-                        nh, ns, nv = 43 / 360.0, 0.72, min(0.92, val * 1.08)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-                elif (hd <= 55 or hd >= 330) and sat > 0.25:
-                    nh = (268 / 360.0) if not shiny else (348 / 360.0)
-                    ns = 0.45 if not shiny else 0.78
-                    nv = min(0.98, val * 1.15)
-                    nr, ng, nb = colorsys.hsv_to_rgb(nh, ns, nv)
-
-            arr[y, x, 0] = clamp(nr * 255)
-            arr[y, x, 1] = clamp(ng * 255)
-            arr[y, x, 2] = clamp(nb * 255)
-
-    return Image.fromarray(arr, mode="RGBA")
-
-
-def main() -> None:
-    artifact_dir = Path(os.environ.get(
-        "VELMORA_RAW_DIR",
-        "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0"
-    ))
-    base_gfx = Path(os.environ.get("PRISMFALL_GFX", str(ROOT.parent / "pf_engine_run" / "game" / "Graphics")))
-
-    out_roots = [GFX_ROOT, ARTOUT_ROOT]
-    if base_gfx.is_dir():
-        out_roots.append(base_gfx)
-
-    def save_all(rel: str, img: Image.Image) -> None:
-        for rt in out_roots:
-            p = rt / rel
-            p.parent.mkdir(parents=True, exist_ok=True)
-            img.save(p)
-
-    # Proof canvas: 12 rows x (Vanilla Front | Velmoran Front | Velmoran Back | Shiny Front | Shiny Back | Icon | Follower)
-    rows_data = []
     total_written = 0
+    for idx, (sp, num) in enumerate(DEX.items()):
+        pals = PALETTES[sp]
+        # 1-4: EBDX animated Front, Back, FrontShiny, BackShiny
+        ebdx_f = Image.open(ENGINE_GFX / "EBDX" / "Battlers" / "Front" / f"{num}.png").convert("RGBA")
+        ebdx_b = Image.open(ENGINE_GFX / "EBDX" / "Battlers" / "Back" / f"{num}.png").convert("RGBA")
 
-    for sp, meta in SPECIES_META.items():
-        sp_low = sp.lower()
-        f_matches = sorted(artifact_dir.glob(f"vf_{sp_low}_front_*.jpg"))
-        b_matches = sorted(artifact_dir.glob(f"vf_{sp_low}_back_*.jpg"))
-        if not f_matches or not b_matches:
-            raise FileNotFoundError(f"Missing NB3 render for {sp}: front={f_matches} back={b_matches}")
+        vf_ebdx = remap_image_exact(ebdx_f, pals["normal"])
+        vb_ebdx = remap_image_exact(ebdx_b, pals["normal"])
+        vfs_ebdx = remap_image_exact(ebdx_f, pals["shiny"])
+        vbs_ebdx = remap_image_exact(ebdx_b, pals["shiny"])
 
-        ref_f = base_gfx / "Pokemon" / "Front" / f"{sp}.png"
-        ref_b = base_gfx / "Pokemon" / "Back" / f"{sp}.png"
-        ref_fl = base_gfx / "Characters" / "Followers" / f"{sp}.png"
+        sync_all_roots(f"EBDX/Battlers/Front/{sp}_1.png", vf_ebdx)
+        sync_all_roots(f"EBDX/Battlers/Back/{sp}_1.png", vb_ebdx)
+        sync_all_roots(f"EBDX/Battlers/FrontShiny/{sp}_1.png", vfs_ebdx)
+        sync_all_roots(f"EBDX/Battlers/BackShiny/{sp}_1.png", vbs_ebdx)
 
-        front = extract_crisp_sprite(f_matches[-1], ref_f, sp, "front")
-        back = extract_crisp_sprite(b_matches[-1], ref_b, sp, "back")
-        front_s = make_shiny(front, sp)
-        back_s = make_shiny(back, sp)
+        # 5-8: Essentials Pokemon/Front, Back, Front shiny, Back shiny (160x160 crisp 2x from Frame 0)
+        sync_all_roots(f"Pokemon/Front/{sp}_1.png", make_essentials_160(vf_ebdx))
+        sync_all_roots(f"Pokemon/Back/{sp}_1.png", make_essentials_160(vb_ebdx))
+        sync_all_roots(f"Pokemon/Front shiny/{sp}_1.png", make_essentials_160(vfs_ebdx))
+        sync_all_roots(f"Pokemon/Back shiny/{sp}_1.png", make_essentials_160(vbs_ebdx))
 
-        icon = build_party_icon(front)
-        icon_s = build_party_icon(front_s)
+        # 9-10: Party Icons (128x64 2-frame bounce from vanilla icon)
+        icon_src = None
+        for cand in [BASE_GFX / "Pokemon" / "Icons" / f"{sp}.png", ENGINE_GFX / "Pokemon" / "Icons" / f"{sp}.png"]:
+            if cand.exists():
+                icon_src = Image.open(cand).convert("RGBA")
+                break
+        assert icon_src is not None, f"Missing vanilla icon for {sp}"
+        v_icon = remap_image_exact(icon_src, pals["normal"])
+        vs_icon = remap_image_exact(icon_src, pals["shiny"])
+        sync_all_roots(f"Pokemon/Icons/{sp}_1.png", v_icon)
+        sync_all_roots(f"Pokemon/Icons shiny/{sp}_1.png", vs_icon)
 
-        ebdx_f = build_ebdx_strip(front, meta["ebdx_f"], sp, False, meta["anim"])
-        ebdx_b = build_ebdx_strip(back, meta["ebdx_b"], sp, False, meta["anim"])
-        ebdx_fs = build_ebdx_strip(front_s, meta["ebdx_f"], sp, True, meta["anim"])
-        ebdx_bs = build_ebdx_strip(back_s, meta["ebdx_b"], sp, True, meta["anim"])
+        # 11-12: Followers (4x4 HGSS from vanilla follower)
+        fol_src = None
+        for cand in [BASE_GFX / "Characters" / "Followers" / f"{sp}.png", ENGINE_GFX / "Characters" / "Followers" / f"{sp}.png"]:
+            if cand.exists():
+                fol_src = Image.open(cand).convert("RGBA")
+                break
+        assert fol_src is not None, f"Missing vanilla follower for {sp}"
+        v_fol = remap_image_exact(fol_src, pals["normal"])
+        vs_fol = remap_image_exact(fol_src, pals["shiny"])
+        sync_all_roots(f"Characters/Followers/{sp}_1.png", v_fol)
+        sync_all_roots(f"Characters/Followers shiny/{sp}_1.png", vs_fol)
 
-        foll = build_follower_sheet(ref_fl, sp, False)
-        foll_s = build_follower_sheet(ref_fl, sp, True)
-
-        # Write all 12 asset files for this species!
-        save_all(f"Pokemon/Front/{sp}_1.png", front)
-        save_all(f"Pokemon/Back/{sp}_1.png", back)
-        save_all(f"Pokemon/Front shiny/{sp}_1.png", front_s)
-        save_all(f"Pokemon/Back shiny/{sp}_1.png", back_s)
-        save_all(f"Pokemon/Icons/{sp}_1.png", icon)
-        save_all(f"Pokemon/Icons shiny/{sp}_1.png", icon_s)
-        save_all(f"EBDX/Battlers/Front/{sp}_1.png", ebdx_f)
-        save_all(f"EBDX/Battlers/Back/{sp}_1.png", ebdx_b)
-        save_all(f"EBDX/Battlers/FrontShiny/{sp}_1.png", ebdx_fs)
-        save_all(f"EBDX/Battlers/BackShiny/{sp}_1.png", ebdx_bs)
-        save_all(f"Characters/Followers/{sp}_1.png", foll)
-        save_all(f"Characters/Followers shiny/{sp}_1.png", foll_s)
         total_written += 12
 
-        rows_data.append((sp, Image.open(ref_f).convert("RGBA"), front, back, front_s, back_s, icon, foll))
-        print(f"  [{sp:9s}] Front=96x96  Back=96x96  EBDX_F={ebdx_f.size}  EBDX_B={ebdx_b.size}  Icon={icon.size}  Foll={foll.size}")
+        # Draw row onto QA sheet
+        y0 = 36 + idx * row_h
+        dr.rectangle([6, y0+2, 814, y0+row_h-2], fill=(34, 40, 54, 255), outline=(58, 68, 88, 255))
+        nf = vf_ebdx.width // vf_ebdx.height
+        nb = vb_ebdx.width // vb_ebdx.height
+        dr.text((14, y0+10), f"{sp}_1", fill=(245, 248, 255, 255))
+        dr.text((14, y0+28), f"F:{nf}f {vf_ebdx.height}px", fill=(160, 210, 255, 255))
+        dr.text((14, y0+44), f"B:{nb}f {vb_ebdx.height}px", fill=(160, 210, 255, 255))
 
-    # Build a crisp master visual QA proof sheet (6 species left col, 6 species right col)
-    proof_out = os.environ.get("PROOF_OUT")
-    if proof_out:
-        cell_w, cell_h = 650, 124
-        canvas = Image.new("RGBA", (cell_w * 2 + 24, cell_h * 6 + 64), (24, 28, 38, 255))
-        draw = ImageDraw.Draw(canvas)
-        draw.text((16, 12), "VELMORAN REGIONAL FORMS — ALL 12 SPECIES SPRITE QA SHEET (144 ASSETS INSTALLED)", fill=(248, 232, 160, 255))
-        draw.text((16, 32), "Columns per row: [Vanilla Ref] | [Velmoran Front] [Back] | [Shiny Front] [Back] | [Icon] [Follower]", fill=(168, 184, 208, 255))
-        for idx, (sp, vf, fr, bk, fs, bs, ic, fl) in enumerate(rows_data):
-            col = idx // 6
-            row = idx % 6
-            x0 = 12 + col * cell_w
-            y0 = 56 + row * cell_h
-            draw.rectangle([x0, y0, x0 + cell_w - 8, y0 + cell_h - 6], fill=(42, 48, 62, 255), outline=(82, 94, 118, 255))
-            draw.text((x0 + 8, y0 + 4), sp, fill=(255, 255, 255, 255))
-            # Draw each sprite cleanly on dark-slate check surface so zero white-halo bugs can hide!
-            items = [vf, fr, bk, fs, bs]
-            for j, im in enumerate(items):
-                canvas.alpha_composite(im, (x0 + 6 + j * 98, y0 + 20))
-            # Icon frame 0 + Follower Down frame 0
-            canvas.alpha_composite(ic.crop((0, 0, 64, 64)), (x0 + 500, y0 + 36))
-            canvas.alpha_composite(fl.crop((0, 0, 64, 64)), (x0 + 572, y0 + 36))
-        Path(proof_out).parent.mkdir(parents=True, exist_ok=True)
-        canvas.save(proof_out)
-        print("Saved master QA sheet:", proof_out)
+        def place(im, cx, maxs=92):
+            c = im.copy()
+            c.thumbnail((maxs, maxs), Image.NEAREST)
+            qa.alpha_composite(c, (cx - c.width//2, y0 + (row_h - c.height)//2))
 
-    print(f"\nDONE! Built {total_written} Velmoran Form sprites across {len(out_roots)} roots.")
+        fh, bh = vf_ebdx.height, vb_ebdx.height
+        place(vf_ebdx.crop((0, 0, fh, fh)), 165)
+        place(vb_ebdx.crop((0, 0, bh, bh)), 270)
+        place(vfs_ebdx.crop((0, 0, fh, fh)), 380)
+        place(vbs_ebdx.crop((0, 0, bh, bh)), 485)
+        place(v_icon.crop((0, 0, 64, 64)), 585, 64)
+        fw, flh = v_fol.width // 4, v_fol.height // 4
+        place(v_fol.crop((0, 0, fw, flh)), 675, 80)
+        place(vs_fol.crop((0, 0, fw, flh)), 760, 80)
+        print(f"  Built {sp:9s}_1 : EBDX F={nf:2d}f ({vf_ebdx.size}), B={nb:2d}f ({vb_ebdx.size})")
 
+    qa_path = qa_dir / "velmora_v2_all12_qa.png"
+    qa.save(qa_path)
+    print(f"DONE: {total_written} assets triple-synced. QA sheet: {qa_path}")
 
 if __name__ == "__main__":
     main()
