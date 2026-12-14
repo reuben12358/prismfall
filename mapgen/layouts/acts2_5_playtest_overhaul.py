@@ -35,15 +35,14 @@ MAPGEN_DIR = os.path.dirname(HERE)
 ROOT = os.path.dirname(MAPGEN_DIR)
 SPECS_DIR = os.path.join(MAPGEN_DIR, "specs")
 RAW_DIR = os.path.join(MAPGEN_DIR, "data", "raw")
-GAME_DATA = "/home/antigravity/pf_engine_run/game/Data"
 
 for p in (MAPGEN_DIR, HERE):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-import rmarshal
 import rkit
 import citykit
+import render as R
 
 TAG = "acts2_5_overhaul"
 BACK_ROUTE = {"move": {"who": "player", "route": ["dir_fix_on", "backward", "dir_fix_off"], "wait": True}}
@@ -54,16 +53,9 @@ ACT1_IDS = {
     578, 580, 590, 592, 593, 594, 595,
 }
 
-# Load tileset passability once for exact solid vs walkable-recess door detection
-ts_raw = rmarshal.loads(open(os.path.join(GAME_DATA, "Tilesets.rxdata"), "rb").read())
-TS_INFO = {}
-for i, t in enumerate(ts_raw):
-    if t is None:
-        continue
-    TS_INFO[i] = (
-        t.ivars["passages"].data.ravel(),
-        t.ivars["priorities"].data.ravel(),
-    )
+# Load tileset passability once for exact solid vs walkable-recess door detection.
+# [Claude 2026-12-13] from the repo's own tileset data (what build.py uses), not one machine's engine copy.
+TS_INFO = {tid: (np.asarray(t["passages"]), np.asarray(t["priorities"])) for tid, t in R.tilesets().items()}
 
 # Load exact STAMPS building door signatures
 ALL_STAMPS = {}
@@ -463,7 +455,7 @@ GENERIC_SPEAKERS_ACTS2_5 = {
     "Ice-Seller", "Salt Raker", "Salt raker", "Fishwife", "Busker",
 }
 
-PREFIX_RE = re.compile(r"^([A-Z][A-Za-z0-9'\- ]{1,30}):\s+(.+)$")
+PREFIX_RE = re.compile(r"^([A-Z][A-Za-z0-9'\- \(\)\.]{1,40}):\s+(.+)$")   # [Claude] names may carry "(stage direction)"
 
 
 def strip_generic_prefixes_acts2_5():
@@ -480,7 +472,8 @@ def strip_generic_prefixes_acts2_5():
                 if c.startswith("\\"):
                     continue
                 m = PREFIX_RE.match(c)
-                if m and m.group(1) in GENERIC_SPEAKERS_ACTS2_5:
+                # [Claude 2026-12-13] "Name (stage direction)" is still a generic speaker (see act1_playtest_overhaul.py)
+                if m and re.sub(r"\s*\([^)]*\)", "", m.group(1)).strip() in GENERIC_SPEAKERS_ACTS2_5:
                     cmds[i] = m.group(2)
                     total_lines += 1
                     changed = True

@@ -3417,137 +3417,87 @@ tiles:
 events:
 - type: exit
   name: Exit West
-  at:
-  - 11
-  - 17
+  at: [11, 17]
   link: LC_PC
-  arrive:
-  - 12
-  - 16
-  - up
+  arrive: [12, 16, up]
 - type: exit
   name: Exit Center
-  at:
-  - 12
-  - 17
+  at: [12, 17]
   link: LC_PC
-  arrive:
-  - 12
-  - 16
-  - up
+  arrive: [12, 16, up]
 - type: exit
   name: Exit East
-  at:
-  - 13
-  - 17
+  at: [13, 17]
   link: LC_PC
-  arrive:
-  - 12
-  - 16
-  - up
+  arrive: [12, 16, up]
 - type: event
   name: News screen
-  at:
-  - 20
-  - 2
+  at: [20, 2]
   pages:
   - trigger: action
-    commands:
-    - 'The news screen: TEN YEARS OF LIGHT. Highlights of the anniversary parade, on a loop.'
-  - cond:
-      switch: CH5_MANDATE
+    commands: ['The news screen: TEN YEARS OF LIGHT. Highlights of the anniversary parade, on a loop.']
+  - cond: {switch: CH5_MANDATE}
     trigger: action
-    commands:
-    - 'The news screen: the Sovereign, gravely: "Meridian is granted the Mandate wherever a Lattice stands. Velmora endures."'
+    commands: ['The news screen: the Sovereign, gravely: "Meridian is granted the Mandate wherever a Lattice stands. Velmora endures."']
 - type: event
   name: Wardens Circular Board
-  at:
-  - 16
-  - 14
+  at: [16, 14]
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Lumen Concourse: TEN YEARS OF LIGHT gala banners line the Spire District.
-        Circuit Gym remains open for Accord challengers."))'
+    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Lumen Concourse: TEN YEARS OF LIGHT gala banners line the Spire District. Circuit Gym remains open for Accord
+        challengers."))'}
 - type: event
   name: Guest Rest Bench
-  at:
-  - 3
-  - 11
+  at: [3, 11]
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
 - type: event
   name: Guest Rest Bench East
-  at:
-  - 4
-  - 11
+  at: [4, 11]
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
 - type: event
   name: Gale Post desk
-  at:
-  - 20
-  - 10
+  at: [20, 10]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: left
+  - graphic: {sprite: NPC 14, dir: left}
     trigger: action
     move: fixed
     commands:
-    - 'GALE POST DESK: "I''ve been invited to the Spire''s gala. I am not going. There is nothing in that building I want
-      to see again. — I.L."'
-    - script: pfm_item(:KELPTEA, 1, "KELP TEA BAG") rescue nil
+    - 'GALE POST DESK: "I''ve been invited to the Spire''s gala. I am not going. There is nothing in that building I want to see again. — I.L."'
+    - {script: 'pfm_item(:KELPTEA, 1, "KELP TEA BAG") rescue nil'}
     - Four. She's not even pretending these are a joke any more.
-    - selfswitch:
-      - A
-      - true
-  - cond:
-      self: A
-    graphic:
-      sprite: NPC 14
-      dir: left
+    - selfswitch: [A, true]
+  - cond: {self: A}
+    graphic: {sprite: NPC 14, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Gale Post: Nothing else for you today. Lumen''s mail is all gala invitations this week.'
+    commands: ['Gale Post: Nothing else for you today. Lumen''s mail is all gala invitations this week.']
 - type: event
   name: Concourse Commuter
-  at:
-  - 6
-  - 12
+  at: [6, 12]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: left
+  - graphic: {sprite: NPC 20, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Commuter: Even the healing pods here tap Meridian''s clean Concourse mains — quietest glass-and-steel atrium in the
-      whole capital.'
-    - 'Commuter: Heading to Circuit Gym? Watch the Electric Terrain switches in the Switchroom!'
+    commands: ['Commuter: Even the healing pods here tap Meridian''s clean Concourse mains — quietest glass-and-steel atrium in the whole capital.', 'Commuter: Heading
+        to Circuit Gym? Watch the Electric Terrain switches in the Switchroom!']
 - type: event
   name: Skyport Courier
-  at:
-  - 18
-  - 7
+  at: [18, 7]
   pages:
-  - graphic:
-      sprite: NPC 17
-      dir: up
+  - graphic: {sprite: NPC 17, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - Airship shuttles up on Skyport Terrace run like clockwork when the Spire isn't hogging the berth. Lumen Arcade next
-      door stocks every TM and stone you'll need.
+    commands: [Airship shuttles up on Skyport Terrace run like clockwork when the Spire isn't hogging the berth. Lumen Arcade next door stocks every TM and stone
+        you'll need.]
 - type: event
   name: Lamplight
   pages:
@@ -3555,48 +3505,30 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_fade_out(0)
-    - wait: 16
+    - {script: pfm_fade_out(0)}
+    - {wait: 16}
     - if: pfm_il1_start
       then:
-      - script: pfm_card(:PF_IL1_CARD, "The same night. Ferrow's Landing.")
-      - transfer:
-          map: 106
-          x: 2
-          y: 5
-          dir: up
+      - {script: 'pfm_card(:PF_IL1_CARD, "The same night. Ferrow''s Landing.")'}
+      - transfer: {map: 106, x: 2, y: 5, dir: up}
       else:
-      - script: pfm_card(:PF_ACT1_END, "END OF ACT I")
-      - var:
-        - CH5_STEP
-        - 13
-      - var:
-        - STORY_ACT
-        - 2
-      - var:
-        - STORY_CHAPTER
-        - 6
-      - switch:
-        - EDDA_SMUGGLER
-        - true
-      - script: pf_chapter_card(6) if defined?(pf_chapter_card)
-      - script: pfm_fade_in(30)
+      - {script: 'pfm_card(:PF_ACT1_END, "END OF ACT I")'}
+      - var: [CH5_STEP, 13]
+      - var: [STORY_ACT, 2]
+      - var: [STORY_CHAPTER, 6]
+      - switch: [EDDA_SMUGGLER, true]
+      - {script: 'pf_chapter_card(6) if defined?(pf_chapter_card)'}
+      - {script: pfm_fade_in(30)}
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 12
+      var: [CH5_STEP, 12]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 13
-  at:
-  - 0
-  - 0
+      var: [CH5_STEP, 13]
+  at: [0, 0]
   story: interlude1
 take_events:
 - template: pokecenter

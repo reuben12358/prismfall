@@ -1849,6 +1849,10 @@ events:
     - script: pfm_tone(-70, -60, -10, 50, 20)
     - script: $game_screen.weather(:HeavyRain, 9, 20) rescue nil
     - wait: 40
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then: []
+      else:
+      - script: pfm_cutscene(:CH11_KYOGRE_HARBOR_SAKUGA)
     - if: Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)
       then:
       - if: (Prismfall::Bosses.last_result || {})[:result] == :calmed

@@ -1503,3 +1503,15 @@ overworlds; read 045/046/047 and the Act I overhaul layer; measured the two Kest
 6. **Still open from v13:** mark each of the 12 trial scripts "voice pass" or "rework" and I'll merge the voice passes.
    Gemini-owned Act I duplicate: TM19 is both an item ball in Gossamer Wood (524 at 70,18) and the Deepwood island
    reward (525). One of the two could become something else.
+
+### `e305e05e` v17 (Acts II-V overhaul), merged on top of the above
+- Checks 45/45 after the merge; the 300 conflict was resolved by taking v17's map and letting the layers re-apply the
+  Kyogre staging. The whole stack, now with both overhaul layers, is byte-stable on a second run.
+- **Same two bugs as v16, fixed the same way:** `acts2_5_playtest_overhaul.py` read
+  `/home/antigravity/.../Tilesets.rxdata` (so it would fail in `rerun_story_layers.sh` anywhere else). Its
+  `PREFIX_RE` also didn't allow "(stage direction)" in a name, which the dialogue pass then rewrites. It now uses
+  `render.tilesets()` and matches the name without the parenthesis.
+- **Suggestion:** stripping generic names is right for an NPC you walk up to. Inside a story scene with several speakers
+  (160's "The Night the Ebb Stopped": the dockworker between the Bereaved and Teo), though, a nameless line reads as
+  narration, and the only narration box is `WARNING:`. Consider limiting the strip to events where that generic
+  speaker is the only one talking.

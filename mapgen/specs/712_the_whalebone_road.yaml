@@ -34,208 +34,119 @@ tileset: 52
 events:
 - type: warp
   name: North Icewall Gate to Rimeholt 1
-  at:
-  - 34
-  - 1
-  to:
-    map: 303
-    x: 17
-    y: 21
-    dir: up
+  at: [34, 1]
+  to: {map: 303, x: 17, y: 21, dir: up}
   se: Door exit
 - type: warp
   name: North Icewall Gate to Rimeholt 2
-  at:
-  - 35
-  - 1
-  to:
-    map: 303
-    x: 17
-    y: 21
-    dir: up
+  at: [35, 1]
+  to: {map: 303, x: 17, y: 21, dir: up}
   se: Door exit
 - type: warp
   name: North Icewall Gate to Rimeholt 3
-  at:
-  - 36
-  - 1
-  to:
-    map: 303
-    x: 17
-    y: 21
-    dir: up
+  at: [36, 1]
+  to: {map: 303, x: 17, y: 21, dir: up}
   se: Door exit
 - type: warp
   name: North Icewall Gate to Rimeholt 4
-  at:
-  - 37
-  - 1
-  to:
-    map: 303
-    x: 17
-    y: 21
-    dir: up
+  at: [37, 1]
+  to: {map: 303, x: 17, y: 21, dir: up}
   se: Door exit
 - type: warp
   name: North Icewall Gate to Rimeholt 5
-  at:
-  - 38
-  - 1
-  to:
-    map: 303
-    x: 17
-    y: 21
-    dir: up
+  at: [38, 1]
+  to: {map: 303, x: 17, y: 21, dir: up}
   se: Door exit
 - type: warp
   name: South Ascent to Frostfang Pass 2F 1
-  at:
-  - 34
-  - 119
-  to:
-    map: 705
-    x: 27
-    y: 6
-    dir: down
+  at: [34, 119]
+  to: {map: 705, x: 27, y: 6, dir: down}
   se: Door enter
 - type: warp
   name: South Ascent to Frostfang Pass 2F 2
-  at:
-  - 35
-  - 119
-  to:
-    map: 705
-    x: 27
-    y: 6
-    dir: down
+  at: [35, 119]
+  to: {map: 705, x: 27, y: 6, dir: down}
   se: Door enter
 - type: warp
   name: South Ascent to Frostfang Pass 2F 3
-  at:
-  - 36
-  - 119
-  to:
-    map: 705
-    x: 27
-    y: 6
-    dir: down
+  at: [36, 119]
+  to: {map: 705, x: 27, y: 6, dir: down}
   se: Door enter
 - type: warp
   name: South Ascent to Frostfang Pass 2F 4
-  at:
-  - 37
-  - 119
-  to:
-    map: 705
-    x: 27
-    y: 6
-    dir: down
+  at: [37, 119]
+  to: {map: 705, x: 27, y: 6, dir: down}
   se: Door enter
 - type: warp
   name: South Ascent to Frostfang Pass 2F 5
-  at:
-  - 38
-  - 119
-  to:
-    map: 705
-    x: 27
-    y: 6
-    dir: down
+  at: [38, 119]
+  to: {map: 705, x: 27, y: 6, dir: down}
   se: Door enter
 - type: event
   name: Sled-Singer Skald
-  at:
-  - 29
-  - 87
+  at: [29, 87]
   pages:
-  - graphic:
-      sprite: NPC 10
-      dir: right
+  - graphic: {sprite: NPC 10, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - '"Sleep, old whale, under the white / Sleep while the Thane keeps the lamps alight / Wake when the ice remembers your
-      name / Wake, and the sea will be yours again."'
-    - They used to sing that once a winter, at the long night. Now they sing it every night. Nobody says why.
-    - You don't say why about the whale.
+    commands: ['"Sleep, old whale, under the white / Sleep while the Thane keeps the lamps alight / Wake when the ice remembers your name / Wake, and the sea will
+        be yours again."', 'They used to sing that once a winter, at the long night. Now they sing it every night. Nobody says why.', You don't say why about the
+        whale.]
 - type: event
   name: Parked War-Sled
-  at:
-  - 28
-  - 88
+  at: [28, 88]
   pages:
-  - graphic:
-      sprite: pfw_sled
-      dir: right
+  - graphic: {sprite: pfw_sled, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - A cedar-runner coastal sled bundled with seal-oil lamps and salt-dried char.
+    commands: [A cedar-runner coastal sled bundled with seal-oil lamps and salt-dried char.]
 - type: event
   name: Juno (Whalebone Arch)
-  at:
-  - 34
-  - 24
+  at: [34, 24]
   pages:
-  - graphic:
-      sprite: JUNO
-      dir: right
+  - graphic: {sprite: JUNO, dir: right}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[854]\n  pbMessage(_INTL(\"Juno: It listened to me, \\\\PN. Right under the whale-ribs. I\
-        \ think I'm actually ready to face Rimeholt's Icewall Gate.\"))\nelse\n  pbMessage(_INTL(\"Juno clears her throat\
-        \ under the towering whale-rib arch and addresses your third Pokémon squarely:\"))\n  pbMessage(_INTL(\"Juno: 'Your\
-        \ Majesty. Your sister's city is warm. I came to ask what it costs, and who pays.'\"))\n  pbMessage(_INTL(\"(Your\
-        \ Pokémon sits straight up and looks at her properly for the first time.)\"))\n  pbMessage(_INTL(\"Juno: ...It listened.\
-        \ Did you see? It *listened*!\"))\n  $game_switches[854] = true\nend"
+    - {script: "if $game_switches[854]\n  pbMessage(_INTL(\"Juno: It listened to me, \\\\PN. Right under the whale-ribs. I think I'm actually ready to face Rimeholt's\
+        \ Icewall Gate.\"))\nelse\n  pbMessage(_INTL(\"Juno clears her throat under the towering whale-rib arch and addresses your third Pokémon squarely:\"))\n \
+        \ pbMessage(_INTL(\"Juno: 'Your Majesty. Your sister's city is warm. I came to ask what it costs, and who pays.'\"))\n  pbMessage(_INTL(\"(Your Pokémon sits\
+        \ straight up and looks at her properly for the first time.)\"))\n  pbMessage(_INTL(\"Juno: ...It listened. Did you see? It *listened*!\"))\n  $game_switches[854]\
+        \ = true\nend"}
 - type: event
   name: Blank 9th Arch Inner Carving
-  at:
-  - 41
-  - 17
+  at: [41, 17]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[853]\n  pbMessage(_INTL(\"THE NINTH ARCH — Blank to the wind outside. Cut shallowly on the\
-        \ inner curve of the bone: 'FOR THE ONE WHO KEPT THE LAMPS LOW.'\"))\nelse\n  pbMessage(_INTL(\"You step beneath the\
-        \ blank ninth rib-arch and run a gloved hand along its sheltered inner curve...\"))\n  pbMessage(_INTL(\"Someone carved\
-        \ a small name inside the bone where the wind can't scour it: 'ANJA — WHO KEPT COUNT OF THE ICE.'\"))\n  pbMessage(_INTL(\"\
-        Tucked in a frost-sealed hollow behind the carving rest a Never-Melt Ice and a Pearl String!\"))\n  pbReceiveItem(:NEVERMELTICE)\n\
-        \  pbReceiveItem(:PEARLSTRING)\n  $game_switches[853] = true\nend"
+    - {script: "if $game_switches[853]\n  pbMessage(_INTL(\"THE NINTH ARCH — Blank to the wind outside. Cut shallowly on the inner curve of the bone: 'FOR THE ONE\
+        \ WHO KEPT THE LAMPS LOW.'\"))\nelse\n  pbMessage(_INTL(\"You step beneath the blank ninth rib-arch and run a gloved hand along its sheltered inner curve...\"\
+        ))\n  pbMessage(_INTL(\"Someone carved a small name inside the bone where the wind can't scour it: 'ANJA — WHO KEPT COUNT OF THE ICE.'\"))\n  pbMessage(_INTL(\"\
+        Tucked in a frost-sealed hollow behind the carving rest a Never-Melt Ice and a Pearl String!\"))\n  pbReceiveItem(:NEVERMELTICE)\n  pbReceiveItem(:PEARLSTRING)\n\
+        \  $game_switches[853] = true\nend"}
 - type: trainer
   name: Skald Bragi
-  at:
-  - 33
-  - 66
+  at: [33, 66]
   sprite: trainer_ROCKER
   dir: right
   sight: 3
-  trainer:
-  - ROCKER
-  - Bragi
+  trainer: [ROCKER, Bragi]
   intro: Nine arches, nine thanes, and a tenth song waiting for whoever steps past the wind! Show me a verse worth singing!
   after: That'll be a verse. Not a kind one.
   field: SNOWY_MOUNTAIN
 - type: trainer
   name: Sled-Driver Orm
-  at:
-  - 39
-  - 104
+  at: [39, 104]
   sprite: trainer_SAILOR
   dir: left
   sight: 3
-  trainer:
-  - SAILOR
-  - Orm
+  trainer: [SAILOR, Orm]
   intro: Fresh down from Frostfang Pass? Clear the center lane — my sled team doesn't brake for southern shoes!
   after: War-sled's faster than a ship and steers worse.
   field: SNOWY_MOUNTAIN
 - type: sign
   name: Whalebone Road South Sign
-  at:
-  - 32
-  - 111
+  at: [32, 111]
   post: false
   text: 'THE WHALEBONE ROAD — Isenmar.
 
@@ -244,50 +155,36 @@ events:
     "One arch per Thane. Count them as you climb."'
 - type: sign
   name: Whalebone Road North Sign
-  at:
-  - 32
-  - 9
+  at: [32, 9]
   post: false
   text: 'RIMEHOLT ICEWALL GATE — Ahead.
 
     "The ninth arch waits blank for the next naming."'
 - type: event
   name: Coastal Sealeo
-  at:
-  - 20
-  - 74
+  at: [20, 74]
   pages:
-  - graphic:
-      sprite: Followers/AVALUGG
-      dir: right
+  - graphic: {sprite: Followers/AVALUGG, dir: right}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/AVALUGG
+    - {se: Cries/AVALUGG}
     - A frost-armored Avalugg rests calmly beside the fjord overlook, watching the sea ice shift!
 - type: item
   name: Item ICESTONE
-  at:
-  - 23
-  - 56
+  at: [23, 56]
   item: ICESTONE
 - type: item
   name: Item MAXPOTION
-  at:
-  - 48
-  - 70
+  at: [48, 70]
   item: MAXPOTION
 - type: item
   name: Item FULLHEAL
-  at:
-  - 24
-  - 17
+  at: [24, 17]
   item: FULLHEAL
 - type: item
   name: Hidden STARDUST
-  at:
-  - 48
-  - 90
+  at: [48, 90]
   item: STARDUST
   hidden: true
 raw: data/raw/712.npy

@@ -820,7 +820,7 @@ events:
   - trigger: action
     through: true
     commands: []
-  - cond: &id001
+  - cond:
       switch: 194
     graphic:
       sprite: BASTIAN
@@ -839,7 +839,8 @@ events:
   - trigger: action
     through: true
     commands: []
-  - cond: *id001
+  - cond:
+      switch: 194
     graphic:
       sprite: NPC 05
       dir: down
@@ -856,7 +857,8 @@ events:
   - trigger: action
     through: true
     commands: []
-  - cond: *id001
+  - cond:
+      switch: 194
     graphic:
       sprite: NPC 10
       dir: down

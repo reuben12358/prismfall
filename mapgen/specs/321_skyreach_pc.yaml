@@ -3527,114 +3527,85 @@ tiles:
 events:
 - type: exit
   name: Exit West
-  at:
-  - 11
-  - 17
+  at: [11, 17]
   link: SR_PC
-  arrive:
-  - 12
-  - 16
-  - up
+  arrive: [12, 16, up]
 - type: exit
   name: Exit Center
-  at:
-  - 12
-  - 17
+  at: [12, 17]
   link: SR_PC
-  arrive:
-  - 12
-  - 16
-  - up
+  arrive: [12, 16, up]
 - type: exit
   name: Exit East
-  at:
-  - 13
-  - 17
+  at: [13, 17]
   link: SR_PC
-  arrive:
-  - 12
-  - 16
-  - up
+  arrive: [12, 16, up]
 - type: event
   name: Mandate Arch Screen
-  at:
-  - 19
-  - 2
+  at: [19, 2]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_variables[133].to_i >= 7\n  pbMessage(_INTL(\"MANDATE ARCH SCREEN: ◆ FELLOWSHIP STATUS: SUSPENDED\
-        \ ◆ Please present yourself to a Directorate officer.\"))\nelse\n  pbMessage(_INTL(\"MANDATE ARCH SCREEN: ◆ PRIORITY\
-        \ GUEST ◆ Welcome to Skyreach, {1}. Curfew begins at 21:00.\", $player ? $player.name : \"Traveller\"))\nend"
+    - {script: "if $game_variables[133].to_i >= 7\n  pbMessage(_INTL(\"MANDATE ARCH SCREEN: ◆ FELLOWSHIP STATUS: SUSPENDED ◆ Please present yourself to a Directorate\
+        \ officer.\"))\nelse\n  pbMessage(_INTL(\"MANDATE ARCH SCREEN: ◆ PRIORITY GUEST ◆ Welcome to Skyreach, {1}. Curfew begins at 21:00.\", $player ? $player.name\
+        \ : \"Traveller\"))\nend"}
 - type: event
   name: Wardens Circular Board
-  at:
-  - 22
-  - 14
+  at: [22, 14]
   pages:
   - trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"WARDENS' CIRCULAR — Posted from the Elowen border:\"))\npbMessage(_INTL(\"\\\"THORNGUARD\
-        \ COUNTED FOUR THOUSAND AND TWELVE. THEY COUNTED THE BABIES TWICE. I MADE THEM. — J.H., WARDEN OF VERDANCE.\\\"\"\
-        ))\npbMessage(_INTL(\"Margin reply (Dorian Pell): *(Applause.)*\"))\nif (pf_choice(:ch11_anja) == :let_confess rescue\
-        \ false)\n  pbMessage(_INTL(\"Margin reply (Anja Sorrel): \\\"Twice is right. They\\'re heavy.\\\"\"))\nend"
+    - {script: "pbMessage(_INTL(\"WARDENS' CIRCULAR — Posted from the Elowen border:\"))\npbMessage(_INTL(\"\\\"THORNGUARD COUNTED FOUR THOUSAND AND TWELVE. THEY\
+        \ COUNTED THE BABIES TWICE. I MADE THEM. — J.H., WARDEN OF VERDANCE.\\\"\"))\npbMessage(_INTL(\"Margin reply (Dorian Pell): *(Applause.)*\"))\nif (pf_choice(:ch11_anja)\
+        \ == :let_confess rescue false)\n  pbMessage(_INTL(\"Margin reply (Anja Sorrel): \\\"Twice is right. They\\'re heavy.\\\"\"))\nend"}
 - type: event
   name: Guest Rest Bench
-  at:
-  - 3
-  - 11
+  at: [3, 11]
   pages:
   - commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
     trigger: action
     move: fixed
     story: ch12
   - commands:
     - if: pbConfirmMessage(_INTL("A quiet cushioned alcove beside the lounge. Take a short breather here?"))
       then:
-      - script: pfm_fade_out(20)
-      - script: $player.heal_party if $player
+      - {script: pfm_fade_out(20)}
+      - {script: $player.heal_party if $player}
       - move:
           who: player
           route:
-          - script: moveto(1, 12)
+          - {script: 'moveto(1, 12)'}
           - turn_left
           wait: true
-      - wait: 40
-      - script: pfm_tone(-58, -62, -6, 50, 30)
-      - script: 'pbSEPlay("Anim/Knock", 70, 110)
+      - {wait: 40}
+      - {script: 'pfm_tone(-58, -62, -6, 50, 30)'}
+      - {script: 'pbSEPlay("Anim/Knock", 70, 110)
 
           pbWait(0.3)
 
-          pbSEPlay("Anim/Knock", 70, 110)'
-      - wait: 20
+          pbSEPlay("Anim/Knock", 70, 110)'}
+      - {wait: 20}
       - move:
           who: Odessa (window)
           route:
-          - graphic:
-            - ODESSA
-            - 0
-            - 6
-            - 0
-          - opacity: 255
+          - graphic: [ODESSA, 0, 6, 0]
+          - {opacity: 255}
           - through_on
-          - jump:
-            - 0
-            - 0
+          - jump: [0, 0]
           wait: true
-      - script: pf_emote(:player, :exclaim)
+      - {script: 'pf_emote(:player, :exclaim)'}
       - '\pf[ODESSA,neutral,,Odessa (window)]Odessa: Curfew''s on, so we''re going over the roofs. Keep low.'
       - 'Odessa: Don''t look at the searchlights; they''re slower than they look and faster than you think.'
-      - script: Prismfall.checkpoint
-      - script: pfm_fade_out(24)
+      - {script: Prismfall.checkpoint}
+      - {script: pfm_fade_out(24)}
       - move:
           who: Odessa (window)
           route:
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - script: 'pbSEPlay("Anim/Wind5", 60, 70)
+      - {script: 'pbSEPlay("Anim/Wind5", 60, 70)
 
           pbWait(0.8)
 
@@ -3644,10 +3615,10 @@ events:
 
           pbWait(0.8)
 
-          6.times { |i| pbSEPlay("Mining iron", 30, 90 + i * 4); pbWait(0.3) }'
+          6.times { |i| pbSEPlay("Mining iron", 30, 90 + i * 4); pbWait(0.3) }'}
       - if: pbRgssExists?("Data/Map744.rxdata")
         then:
-        - script: '$game_temp.player_new_map_id = 744
+        - {script: '$game_temp.player_new_map_id = 744
 
             $game_temp.player_new_x = 10
 
@@ -3655,125 +3626,100 @@ events:
 
             $game_temp.player_new_direction = 8
 
-            $scene.transfer_player'
+            $scene.transfer_player'}
         else:
-        - script: pbSEPlay("Player bump", 70, 70)
-        - wait: 20
-        - script: pfm_fade_in(20)
+        - {script: 'pbSEPlay("Player bump", 70, 70)'}
+        - {wait: 20}
+        - {script: pfm_fade_in(20)}
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 5
+      var: [CH12_STEP, 5]
     story: ch12
   - commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 6
+      var: [CH12_STEP, 6]
     story: ch12
   - commands:
     - if: pbConfirmMessage(_INTL("A quiet cushioned alcove beside the lounge. Take a short breather here?")) == true
       then:
-      - script: Prismfall.checkpoint
-      - script: pfm_fade_out(24)
-      - script: $player.heal_party if $player
-      - script: pfm_il3_mark
-      - wait: 30
+      - {script: Prismfall.checkpoint}
+      - {script: pfm_fade_out(24)}
+      - {script: $player.heal_party if $player}
+      - {script: pfm_il3_mark}
+      - {wait: 30}
       - if: pf_interlude_start(3) == true
         then:
-        - script: pfm_card(:PF_IL3_CARD, "The same night. Lumen.")
-        - transfer:
-            map: 983
-            x: 10
-            y: 12
-            dir: up
+        - {script: 'pfm_card(:PF_IL3_CARD, "The same night. Lumen.")'}
+        - transfer: {map: 983, x: 10, y: 12, dir: up}
         else:
-        - var:
-          - CH12_STEP
-          - 9
-        - script: pfm_fade_in(30)
+        - var: [CH12_STEP, 9]
+        - {script: pfm_fade_in(30)}
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 8
+      var: [CH12_STEP, 8]
     story: ch12
   - commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 9
+      var: [CH12_STEP, 9]
     story: ch12
 - type: event
   name: Guest Rest Bench East
-  at:
-  - 4
-  - 11
+  at: [4, 11]
   pages:
   - commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
     trigger: action
     move: fixed
     story: ch12
   - commands:
     - if: pbConfirmMessage(_INTL("A quiet cushioned alcove beside the lounge. Take a short breather here?"))
       then:
-      - script: pfm_fade_out(20)
-      - script: $player.heal_party if $player
+      - {script: pfm_fade_out(20)}
+      - {script: $player.heal_party if $player}
       - move:
           who: player
           route:
-          - script: moveto(1, 12)
+          - {script: 'moveto(1, 12)'}
           - turn_left
           wait: true
-      - wait: 40
-      - script: pfm_tone(-58, -62, -6, 50, 30)
-      - script: 'pbSEPlay("Anim/Knock", 70, 110)
+      - {wait: 40}
+      - {script: 'pfm_tone(-58, -62, -6, 50, 30)'}
+      - {script: 'pbSEPlay("Anim/Knock", 70, 110)
 
           pbWait(0.3)
 
-          pbSEPlay("Anim/Knock", 70, 110)'
-      - wait: 20
+          pbSEPlay("Anim/Knock", 70, 110)'}
+      - {wait: 20}
       - move:
           who: Odessa (window)
           route:
-          - graphic:
-            - ODESSA
-            - 0
-            - 6
-            - 0
-          - opacity: 255
+          - graphic: [ODESSA, 0, 6, 0]
+          - {opacity: 255}
           - through_on
-          - jump:
-            - 0
-            - 0
+          - jump: [0, 0]
           wait: true
-      - script: pf_emote(:player, :exclaim)
+      - {script: 'pf_emote(:player, :exclaim)'}
       - '\pf[ODESSA,neutral,,Odessa (window)]Odessa: Curfew''s on, so we''re going over the roofs. Keep low.'
       - 'Odessa: Don''t look at the searchlights; they''re slower than they look and faster than you think.'
-      - script: Prismfall.checkpoint
-      - script: pfm_fade_out(24)
+      - {script: Prismfall.checkpoint}
+      - {script: pfm_fade_out(24)}
       - move:
           who: Odessa (window)
           route:
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - script: 'pbSEPlay("Anim/Wind5", 60, 70)
+      - {script: 'pbSEPlay("Anim/Wind5", 60, 70)
 
           pbWait(0.8)
 
@@ -3783,10 +3729,10 @@ events:
 
           pbWait(0.8)
 
-          6.times { |i| pbSEPlay("Mining iron", 30, 90 + i * 4); pbWait(0.3) }'
+          6.times { |i| pbSEPlay("Mining iron", 30, 90 + i * 4); pbWait(0.3) }'}
       - if: pbRgssExists?("Data/Map744.rxdata")
         then:
-        - script: '$game_temp.player_new_map_id = 744
+        - {script: '$game_temp.player_new_map_id = 744
 
             $game_temp.player_new_x = 10
 
@@ -3794,113 +3740,78 @@ events:
 
             $game_temp.player_new_direction = 8
 
-            $scene.transfer_player'
+            $scene.transfer_player'}
         else:
-        - script: pbSEPlay("Player bump", 70, 70)
-        - wait: 20
-        - script: pfm_fade_in(20)
+        - {script: 'pbSEPlay("Player bump", 70, 70)'}
+        - {wait: 20}
+        - {script: pfm_fade_in(20)}
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 5
+      var: [CH12_STEP, 5]
     story: ch12
   - commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 6
+      var: [CH12_STEP, 6]
     story: ch12
   - commands:
     - if: pbConfirmMessage(_INTL("A quiet cushioned alcove beside the lounge. Take a short breather here?")) == true
       then:
-      - script: Prismfall.checkpoint
-      - script: pfm_fade_out(24)
-      - script: $player.heal_party if $player
-      - script: pfm_il3_mark
-      - wait: 30
+      - {script: Prismfall.checkpoint}
+      - {script: pfm_fade_out(24)}
+      - {script: $player.heal_party if $player}
+      - {script: pfm_il3_mark}
+      - {wait: 30}
       - if: pf_interlude_start(3) == true
         then:
-        - script: pfm_card(:PF_IL3_CARD, "The same night. Lumen.")
-        - transfer:
-            map: 983
-            x: 10
-            y: 12
-            dir: up
+        - {script: 'pfm_card(:PF_IL3_CARD, "The same night. Lumen.")'}
+        - transfer: {map: 983, x: 10, y: 12, dir: up}
         else:
-        - var:
-          - CH12_STEP
-          - 9
-        - script: pfm_fade_in(30)
+        - var: [CH12_STEP, 9]
+        - {script: pfm_fade_in(30)}
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 8
+      var: [CH12_STEP, 8]
     story: ch12
   - commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 9
+      var: [CH12_STEP, 9]
     story: ch12
 - type: event
   name: Grounded Porter
-  at:
-  - 2
-  - 9
+  at: [2, 9]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: up
+  - graphic: {sprite: NPC 20, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - My legs still shake from climbing the Cloudstair with sixty pounds of Rimeholt dispatches. Warm tea by this stove is
-      worth a badge of its own.
+    commands: [My legs still shake from climbing the Cloudstair with sixty pounds of Rimeholt dispatches. Warm tea by this stove is worth a badge of its own.]
 - type: event
   name: Airship Navigator
-  at:
-  - 18
-  - 10
+  at: [18, 10]
   pages:
-  - graphic:
-      sprite: trainer_COOLTRAINER_M
-      dir: right
+  - graphic: {sprite: trainer_COOLTRAINER_M, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Navigator: Heading into Odessa''s Gale Post Gym? Respect the Stormfront field!'
-    - 'Navigator: Flying and Electric moves pack an extra wallop, Hurricane and Thunder never miss, and Tailwind holds for
-      six whole turns — bring Rock, Ice, or Electric answers!'
+    commands: ['Navigator: Heading into Odessa''s Gale Post Gym? Respect the Stormfront field!', 'Navigator: Flying and Electric moves pack an extra wallop, Hurricane
+        and Thunder never miss, and Tailwind holds for six whole turns — bring Rock, Ice, or Electric answers!']
 - type: event
   name: Gale Post Desk Clerk
-  at:
-  - 20
-  - 13
+  at: [20, 13]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: up
+  - graphic: {sprite: NPC 14, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - 'Gale Post Clerk: Welcome to Skyreach''s Mast Ward lounge! Every airship parcel bound for Crownhaven or the frozen north
-      gets charted on that map table right behind me.'
-    - 'Gale Post Clerk: Step across the plaza east to Gale Post Hall if you''re looking for Postmaster Halloran or Warden
-      Odessa!'
+    commands: ['Gale Post Clerk: Welcome to Skyreach''s Mast Ward lounge! Every airship parcel bound for Crownhaven or the frozen north gets charted on that map table
+        right behind me.', 'Gale Post Clerk: Step across the plaza east to Gale Post Hall if you''re looking for Postmaster Halloran or Warden Odessa!']
 - type: event
   name: Dawn news
   pages:
@@ -3908,32 +3819,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - wait: 10
-    - script: pfm_screens(3)
-    - script: pfm_tone(-30, -10, 40, 30, 12)
+    - {wait: 10}
+    - {script: pfm_screens(3)}
+    - {script: 'pfm_tone(-30, -10, 40, 30, 12)'}
     - 'SCREEN: "—Hollow sympathiser Imelda Larch, who last night bombed Skyreach''s Stormwatch relay in an attempt to—"'
-    - 'SCREEN (Meridian Spokesman): "We are cooperating fully with the Directorate. Professor Larch''s state of mind has been
-      a concern to her former colleagues for some time."'
-    - script: pbSEPlay("Glitch Tear Static", 50, 80)
+    - 'SCREEN (Meridian Spokesman): "We are cooperating fully with the Directorate. Professor Larch''s state of mind has been a concern to her former colleagues for
+      some time."'
+    - {script: 'pbSEPlay("Glitch Tear Static", 50, 80)'}
     - 'SCREEN: ◆ LARCH: WANTED FOR QUESTIONING ◆'
-    - script: pfm_fade_in(16)
-    - selfswitch:
-      - A
-      - true
+    - {script: pfm_fade_in(16)}
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 7
+      var: [CH12_STEP, 7]
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
-  at:
-  - 0
-  - 0
+    cond: {self: A}
+  at: [0, 0]
   story: ch12
 - type: event
   name: Odessa (window)
@@ -3942,9 +3846,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 0
-  - 12
+  at: [0, 12]
   story: ch12
 take_events:
 - template: pokecenter
