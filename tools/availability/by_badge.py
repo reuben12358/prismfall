@@ -279,6 +279,7 @@ def main():
             evos = d["evos"] or sp.get(d["base"], {}).get("evos", [])
             form = key.partition("_")[2]
             for tgt, meth, par in evos:
+                if meth == "None": continue               # the base PBS's placeholder: only another form evolves that way
                 tkey = f"{tgt}_{form}" if form and f"{tgt}_{form}" in sp else tgt
                 if tkey not in sp: continue
                 need, note = b0, ""

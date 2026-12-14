@@ -13,26 +13,26 @@
 
 | Badges held | Next Warden | Cap | New Pokémon | Of them evolutions | Total | Answers in total |
 |---|---|---|---|---|---|---|
-| 0 | Gym 1 Kaito Ren (Fighting, Ferrow's Landing) | 20 | 154 | 65 | 154 | 27 |
-| 1 | Gym 2 Dorian Pell (Normal, Saltmere) | 30 | 152 | 78 | 306 | 27 |
-| 2 | Gym 3 Tamsin Loom (Bug, Briarwick) | 35 | 135 | 62 | 441 | 107 |
-| 3 | Gym 4 Marisol Reyes (Water, Ebbmouth) | 40 | 125 | 76 | 566 | 123 |
-| 4 | Gym 5 Rook Calder (Electric, Lumen City) | 44 | 68 | 36 | 634 | 43 |
-| 5 | Gym 6 Sahar Ostrand (Ground, Duneholt) | 48 | 37 | 19 | 671 | 299 |
-| 6 | Gym 7 Corvin Mott (Poison, Mirefen) | 52 | 39 | 13 | 710 | 125 |
-| 7 | Gym 8 Brann Holloway (Fire, Cindervault) | 56 | 27 | 9 | 737 | 210 |
-| 8 | Gym 9 Juno Hale (Grass, Verdance) | 60 | 37 | 17 | 774 | 306 |
-| 9 | Gym 10 Anja Sorrel (Ice, Rimeholt) | 64 | 17 | 5 | 791 | 202 |
-| 10 | Gym 11 Odessa Gale (Flying, Skyreach) | 68 | 5 | 0 | 796 | 143 |
-| 11 | Gym 12 Ilsa Marr (Psychic, Lucent) | 72 | 22 | 5 | 818 | 187 |
-| 12 | Gym 13 Bastian Ore (Rock, Cragholm) | 76 | 9 | 1 | 827 | 381 |
-| 13 | Gym 14 Ysolde Ashgrave (Ghost, Gravenmoor) | 80 | 13 | 2 | 840 | 224 |
-| 14 | Gym 15 Magnus Strade (Steel, Cogsworth) | 83 | 7 | 0 | 847 | 177 |
-| 15 | Gym 16 Nyx Calloway (Dark, Underveil) | 86 | 8 | 1 | 855 | 187 |
-| 16 | Gym 17 Celestine Aubade (Fairy, Gloaming) | 88 | 5 | 0 | 860 | 129 |
-| 17 | Gym 18 Sigrun Ashfall (Dragon, Wyrmrest) | 90 | 2 | 0 | 862 | 144 |
-| 18 | Festival of Champions | 95 | 10 | 2 | 872 |  |
-| 19 | post-game | 100 | 74 | 3 | 946 |  |
+| 0 | Gym 1 Kaito Ren (Fighting, Ferrow's Landing) | 20 | 152 | 63 | 152 | 27 |
+| 1 | Gym 2 Dorian Pell (Normal, Saltmere) | 30 | 151 | 77 | 303 | 26 |
+| 2 | Gym 3 Tamsin Loom (Bug, Briarwick) | 35 | 130 | 57 | 433 | 107 |
+| 3 | Gym 4 Marisol Reyes (Water, Ebbmouth) | 40 | 125 | 76 | 558 | 123 |
+| 4 | Gym 5 Rook Calder (Electric, Lumen City) | 44 | 68 | 36 | 626 | 42 |
+| 5 | Gym 6 Sahar Ostrand (Ground, Duneholt) | 48 | 37 | 19 | 663 | 297 |
+| 6 | Gym 7 Corvin Mott (Poison, Mirefen) | 52 | 39 | 13 | 702 | 122 |
+| 7 | Gym 8 Brann Holloway (Fire, Cindervault) | 56 | 27 | 9 | 729 | 208 |
+| 8 | Gym 9 Juno Hale (Grass, Verdance) | 60 | 38 | 17 | 767 | 302 |
+| 9 | Gym 10 Anja Sorrel (Ice, Rimeholt) | 64 | 18 | 6 | 785 | 200 |
+| 10 | Gym 11 Odessa Gale (Flying, Skyreach) | 68 | 5 | 0 | 790 | 143 |
+| 11 | Gym 12 Ilsa Marr (Psychic, Lucent) | 72 | 22 | 5 | 812 | 184 |
+| 12 | Gym 13 Bastian Ore (Rock, Cragholm) | 76 | 9 | 1 | 821 | 377 |
+| 13 | Gym 14 Ysolde Ashgrave (Ghost, Gravenmoor) | 80 | 14 | 3 | 835 | 222 |
+| 14 | Gym 15 Magnus Strade (Steel, Cogsworth) | 83 | 8 | 1 | 843 | 175 |
+| 15 | Gym 16 Nyx Calloway (Dark, Underveil) | 86 | 8 | 1 | 851 | 186 |
+| 16 | Gym 17 Celestine Aubade (Fairy, Gloaming) | 88 | 5 | 0 | 856 | 126 |
+| 17 | Gym 18 Sigrun Ashfall (Dragon, Wyrmrest) | 90 | 2 | 0 | 858 | 144 |
+| 18 | Festival of Champions | 95 | 10 | 2 | 868 |  |
+| 19 | post-game | 100 | 74 | 3 | 942 |  |
 
 ## 0 badges — before Gym 1: Kaito Ren (Fighting), cap 20
 
@@ -167,9 +167,7 @@
 | Nidorina | Poison | 365 | evolution | from Nidoran♀ | Lv 16 |  |
 | Nidorino | Poison | 365 | evolution | from Nidoran♂ | Lv 16 |  |
 | Noctowl | Normal/Flying | 452 | evolution | from Hoothoot | Lv 20 | hits |
-| Obstagoon | Dark/Normal | 520 | evolution | from Linoone | None |  |
 | Oinkologne | Normal | 489 | evolution | from Lechonk | Lv 18 |  |
-| Perrserker | Steel | 440 | evolution | from Meowth | None |  |
 | Pidgeotto | Normal/Flying | 349 | evolution | from Pidgey | Lv 18 | hits |
 | Pignite | Fire/Fighting | 418 | evolution | from Tepig | Lv 17 |  |
 | Prinplup | Water | 405 | evolution | from Piplup | Lv 16 |  |
@@ -274,7 +272,6 @@
 | Ampharos | Electric | 510 | evolution | from Flaaffy | Lv 30 |  |
 | Ariados | Bug/Poison | 400 | evolution | from Spinarak | Lv 22 |  |
 | Azumarill | Water/Fairy | 420 | evolution | from Marill | Lv 18 |  |
-| Basculegion | Water/Ghost | 530 | evolution | from Basculin | None | immune |
 | Beedrill | Bug/Poison | 395 | evolution | from Kakuna | Lv 10 |  |
 | Bibarel | Normal/Water | 410 | evolution | from Bidoof | Lv 15 |  |
 | Boldore | Rock | 390 | evolution | from Roggenrola | Lv 25 |  |
@@ -433,10 +430,8 @@
 | Cacturne | Grass/Dark | 475 | evolution | from Cacnea | Lv 32 |  |
 | Cetitan | Ice | 521 | evolution | from Cetoddle | Icestone |  |
 | Cinderace | Fire | 530 | evolution | from Raboot | Lv 35 | hits |
-| Clodsire | Poison/Ground | 430 | evolution | from Wooper | None |  |
 | Coalossal | Rock/Fire | 510 | evolution | from Carkol | Lv 34 | hits |
 | Crustle | Bug/Rock | 485 | evolution | from Dwebble | Lv 34 | hits |
-| Cursola | Ghost | 510 | evolution | from Corsola | None |  |
 | Decidueye | Grass/Ghost | 530 | evolution | from Dartrix | Lv 34 |  |
 | Delcatty | Normal | 400 | evolution | from Skitty | Moonstone |  |
 | Dewgong | Water/Ice | 475 | evolution | from Seel | Lv 34 |  |
@@ -458,7 +453,6 @@
 | Mamoswine | Ice/Ground | 530 | evolution | from Piloswine | HasMove ANCIENTPOWER |  |
 | Meganium | Grass | 525 | evolution | from Bayleef | Lv 32 |  |
 | Mr. Mime | Psychic/Fairy | 460 | evolution | from Mime Jr. | HasMove MIMIC |  |
-| Mr. Rime | Ice/Psychic | 520 | evolution | from Mr. Mime | None |  |
 | Ninjask | Bug/Flying | 456 | evolution | from Nincada | Lv 20 | hits |
 | Pangoro | Fighting/Dark | 495 | evolution | from Pancham | Lv 32 |  |
 | Parasect | Bug/Grass | 405 | evolution | from Paras | Lv 24 |  |
@@ -474,9 +468,7 @@
 | Seaking (Velmoran) | Water/Ice | 450 | evolution | from Goldeen (Velmoran) | Lv 33 |  |
 | Sealeo | Ice/Water | 410 | evolution | from Spheal | Lv 32 |  |
 | Shedinja | Bug/Ghost | 236 | evolution | from Nincada | Lv 20 |  |
-| Sirfetch'd | Fighting | 507 | evolution | from Farfetch'd | None |  |
 | Skuntank | Poison/Dark | 479 | evolution | from Stunky | Lv 34 |  |
-| Sneasler | Fighting/Poison | 510 | evolution | from Sneasel | None |  |
 | Stoutland | Normal | 500 | evolution | from Herdier | Lv 32 |  |
 | Swanna | Water/Flying | 473 | evolution | from Ducklett | Lv 35 | hits |
 | Swellow | Normal/Flying | 455 | evolution | from Taillow | Lv 22 | hits |
@@ -560,6 +552,7 @@
 | Clawitzer | Water | 500 | evolution | from Clauncher | Lv 37 |  |
 | Copperajah | Steel | 500 | evolution | from Cufant | Lv 34 |  |
 | Corviknight | Flying/Steel | 495 | evolution | from Corvisquire | Lv 38 |  |
+| Cursola | Ghost | 510 | evolution | from Corsola (form 1) | Lv 38 |  |
 | Delphox | Fire/Psychic | 534 | evolution | from Braixen | Lv 36 |  |
 | Doublade | Steel/Ghost | 448 | evolution | from Honedge | Lv 35 |  |
 | Drapion | Poison/Dark | 500 | evolution | from Skorupi | Lv 40 |  |
@@ -593,7 +586,6 @@
 | Milotic | Water | 540 | evolution | from Feebas | Beauty 170 |  |
 | Morgrem | Dark/Fairy | 370 | evolution | from Impidimp | Lv 32 |  |
 | Muk | Poison | 500 | evolution | from Grimer | Lv 38 |  |
-| Overqwil | Dark/Poison | 510 | evolution | from Qwilfish | None |  |
 | Palafin | Water | 457 | evolution | from Finizen | Lv 38 |  |
 | Pawmo | Electric/Fighting | 350 | evolution | from Pawmi | Lv 18 | hits |
 | Pidgeot | Normal/Flying | 479 | evolution | from Pidgeotto | Lv 36 |  |
@@ -730,7 +722,7 @@
 | Mismagius | Ghost | 495 | evolution | from Misdreavus | Duskstone |  |
 | Muk (form 1) | Poison/Dark | 500 | evolution | from Grimer (form 1) | Lv 38 |  |
 | Noivern | Flying/Dragon | 535 | evolution | from Noibat | Lv 48 | immune |
-| Runerigus | Ground/Ghost | 483 | evolution | from Yamask | None |  |
+| Runerigus | Ground/Ghost | 483 | evolution | from Yamask (form 1) | EventAfterDamageTaken 2 |  |
 | Swalot | Poison | 467 | evolution | from Gulpin | Lv 26 |  |
 | Toxicroak | Poison/Fighting | 490 | evolution | from Croagunk | Lv 37 |  |
 | Vanilluxe | Ice | 535 | evolution | from Vanillish | Lv 47 | hits |
@@ -833,6 +825,7 @@
 | Pawniard | Dark/Steel | 340 | wild | Grudgestone Quarry (cave, 8%, Lv 53-57) |  |  |
 | Pupitar | Rock/Ground | 410 | wild | Static Tunnels Depths (cave, 2%, Lv 41-44, after Badge 8) |  |  |
 | Shelgon | Dragon | 420 | wild | The Cinderhorn Caldera (grass, 1%, Lv 41-44, after Badge 8) |  |  |
+| Sirfetch'd | Fighting | 507 | wild | Echo Coliseum (grass, 4%, Lv 56-59) |  |  |
 | Sliggoo | Dragon | 452 | wild | The Weeping Fen (grass, 3%, Lv 41-44, after Badge 8) |  |  |
 | Swirlix | Fairy | 341 | wild | Prism Falls (grass, 8%, Lv 54-58) |  |  |
 | Bisharp | Dark/Steel | 490 | evolution | from Pawniard | Lv 52 |  |
@@ -873,6 +866,7 @@
 | Froslass | Ice/Ghost | 480 | evolution | from Snorunt | Dawnstone |  |
 | Gallade | Psychic/Fighting | 518 | evolution | from Kirlia | Dawnstone | hits |
 | Hydreigon | Dark/Dragon | 600 | evolution | from Zweilous | Lv 64 |  |
+| Mr. Rime | Ice/Psychic | 520 | evolution | from Mr. Mime (form 1) | Lv 42 |  |
 | Sandslash (form 1) | Ice/Steel | 450 | evolution | from Sandshrew (form 1) | Icestone | hits |
 
 ## 10 badges — before Gym 11: Odessa Gale (Flying), cap 68
@@ -943,6 +937,7 @@
 | Tyrantrum | Rock/Dragon | 521 | wild | Stonesleep (grass, 4%, Lv 76-79) |  |  |
 | Hakamo-o | Dragon/Fighting | 420 | evolution | from Jangmo-o | Lv 35 |  |
 | Kommo-o | Dragon/Fighting | 600 | evolution | from Hakamo-o | Lv 45 |  |
+| Obstagoon | Dark/Normal | 520 | evolution | from Linoone (form 1) | Lv 35 | hits+immune |
 
 ## 14 badges — before Gym 15: Magnus Strade (Steel), cap 83
 
@@ -955,6 +950,7 @@
 | Meowth (form 2) | Steel | 290 | wild | The Slag Mesa (grass, 6%, Lv 77-81) |  |  |
 | Poltchageist | Grass/Ghost | 308 | wild | The Noonless Road (grass, 6%, Lv 75-79) |  |  |
 | Polteageist | Ghost | 508 | wild | The Hush (grass, 6%, Lv 79-82) |  |  |
+| Perrserker | Steel | 440 | evolution | from Meowth (form 2) | Lv 28 |  |
 
 ## 15 badges — before Gym 16: Nyx Calloway (Dark), cap 86
 
