@@ -64,7 +64,7 @@ PY
   (cd "$B/SDL_ttf" && gcc $CF $(pkg-config --cflags freetype2) -c SDL_ttf.c && ar rcs "$P/lib/libSDL2_ttf.a" SDL_ttf.o \
      && cp SDL_ttf.h "$P/include/SDL2/")
   (cd "$B/SDL_sound/src" && rm -f SDL_sound_skeleton.c && gcc $CF -I. -c *.c libmodplug/*.c timidity/*.c; \
-     rm -f SDL_sound_coreaudio.o; ar rcs "$P/lib/libSDL2_sound.a" *.o && cp SDL_sound.h "$P/include/" "$P/include/SDL2/")
+     rm -f SDL_sound_coreaudio.o; ar rcs "$P/lib/libSDL2_sound.a" *.o && cp SDL_sound.h "$P/include/" && cp SDL_sound.h "$P/include/SDL2/")
   for d in physfs uchardet; do
     mkdir -p "$B/$d/b" && (cd "$B/$d/b" && cmake .. -DCMAKE_INSTALL_PREFIX="$P" -DCMAKE_INSTALL_LIBDIR=lib \
       -DPHYSFS_BUILD_SHARED=OFF -DPHYSFS_BUILD_TEST=OFF -DPHYSFS_BUILD_DOCS=OFF -DBUILD_SHARED_LIBS=OFF -DBUILD_BINARY=OFF \

@@ -1,0 +1,282 @@
+"""Velmoran forms (design/VELMORA_FORMS.md): builds pbs/pokemon_forms_velmora.txt, pbs/moves_velmora.txt and
+pbs/abilities_velmora.txt from the spec below, checking that every move and ability exists, that each form keeps its
+species' base stat total, and that the species has no form 1 already (a Mega or another regional form).
+usage: python3 -I tools/gen_velmora_forms.py <base project PBS dir> pbs"""
+import os, re, sys
+
+BASE, OUT = sys.argv[1], sys.argv[2]
+
+
+def sections(*names):
+    out = {}
+    for n in names:
+        p = os.path.join(BASE, n)
+        if not os.path.exists(p):
+            continue
+        cur = None
+        for line in open(p, encoding='utf-8-sig'):
+            line = line.rstrip('\n')
+            m = re.match(r'^\[(.+)\]$', line)
+            if m:
+                cur = out.setdefault(m.group(1), {})
+                continue
+            if cur is not None and ' = ' in line and not line.startswith('#'):
+                k, v = line.split(' = ', 1)
+                cur[k.strip()] = v.strip()
+    return out
+
+
+SPECIES = sections('pokemon.txt', 'pokemon_Gen_9_Pack.txt')
+TAKEN = {k.split(',')[0] + ',' + k.split(',')[1] for k in sections('pokemon_forms.txt', 'pokemon_forms_Gen_9_Pack.txt')}
+MOVES = set(sections('moves.txt', 'moves_Gen_9_Pack.txt'))
+ABILS = set(sections('abilities.txt', 'abilities_Gen_9_Pack.txt'))
+
+# ---- new moves (existing function codes only) -------------------------------------------------------------
+NEW_MOVES = [
+    dict(id='LANTERNFRUIT', Name='Lantern Fruit', Type='FAIRY', Category='Special', Power=80, Accuracy=100,
+         TotalPP=10, Target='NearOther', FunctionCode='LowerTargetAttack1', Flags='CanProtect,CanMirrorMove',
+         EffectChance=30,
+         Description="The user hurls a fruit that glows with stored light. The glare may also lower the target's Attack."),
+    dict(id='HARPOONLANCE', Name='Harpoon Lance', Type='ICE', Category='Physical', Power=85, Accuracy=100,
+         TotalPP=10, Target='NearOther', FunctionCode='TrapTargetInBattle', Flags='Contact,CanProtect,CanMirrorMove',
+         EffectChance=100,
+         Description="The user drives its barbed horn into the target like a harpoon. The target can't escape."),
+    dict(id='SKYLANTERN', Name='Sky Lantern', Type='FLYING', Category='Special', Power=70, Accuracy=95,
+         TotalPP=10, Target='NearOther', FunctionCode='RaiseUserSpAtk1', Flags='CanProtect,CanMirrorMove',
+         EffectChance=100,
+         Description="The user rises on a column of warm air and crashes down, glowing brighter. Raises the user's Sp. Atk."),
+    dict(id='CINDERSONG', Name='Cinder Song', Type='FIRE', Category='Special', Power=90, Accuracy=100,
+         TotalPP=10, Target='AllNearFoes', FunctionCode='BurnTarget', Flags='CanProtect,CanMirrorMove,Sound',
+         EffectChance=10,
+         Description="The user's wings hum a low note that fans cinders over the foes. This may also leave them with a burn."),
+    dict(id='FLURRYJAB', Name='Flurry Jab', Type='FIGHTING', Category='Physical', Power=25, Accuracy=100,
+         TotalPP=10, Target='NearOther', FunctionCode='HitTwoToFiveTimes',
+         Flags='Contact,CanProtect,CanMirrorMove,Punching',
+         Description="The user throws punches with all four fists, a heartbeat apart. It hits two to five times in a row."),
+    dict(id='KNELL', Name='Knell', Type='GHOST', Category='Special', Power=70, Accuracy=100,
+         TotalPP=10, Target='NearOther', FunctionCode='DoublePowerIfAllyFaintedLastTurn',
+         Flags='CanProtect,CanMirrorMove,Sound',
+         Description="The user tolls a mournful chime. If an ally fainted in the previous turn, this move's power is doubled."),
+]
+NEW_ABILITIES = [
+    dict(id='GLOAMHARVEST', Name='Gloam Harvest',
+         Description="Restores a used Berry at the end of every turn. Its fruit ripens without sunlight."),
+]
+MOVES |= {m['id'] for m in NEW_MOVES}
+ABILS |= {a['id'] for a in NEW_ABILITIES}
+
+STEEL_ONLY = {'GYROBALL', 'HEAVYSLAM', 'IRONDEFENSE', 'FLASHCANNON', 'IRONHEAD', 'METALSOUND', 'STEELBEAM',
+              'STEELROLLER', 'METALCLAW', 'BULLETPUNCH', 'IRONTAIL', 'AUTOTOMIZE', 'MIRRORSHOT', 'STEELWING'}
+FLYING_ONLY = {'AERIALACE', 'AIRCUTTER', 'AIRSLASH', 'DUALWINGBEAT', 'FLY', 'HURRICANE', 'ROOST', 'STEELWING',
+               'BRAVEBIRD', 'SKYATTACK', 'ACROBATICS', 'TWISTER', 'GUST', 'WHIRLWIND', 'BOUNCE', 'SKYDROP'}
+
+# ---- the forms (stats HP, Atk, Def, SpA, SpD, Spe; written in PBS order HP,Atk,Def,Spe,SpA,SpD) --------------
+FORMS = [
+    dict(sp='TROPIUS', types='GRASS,FAIRY', stats=(104, 55, 80, 88, 95, 38),
+         abil='HARVEST,SWEETVEIL', hidden='GLOAMHARVEST',
+         moves='1,LEER,1,GROWTH,1,RAZORLEAF,1,LEAFSTORM,1,FAIRYWIND,6,SWEETSCENT,10,STOMP,16,MAGICALLEAF,'
+               '21,DRAININGKISS,26,AROMATICMIST,30,WIDEGUARD,36,LANTERNFRUIT,41,STRENGTHSAP,46,MOONBLAST,50,MOONLIGHT',
+         tutor_drop=FLYING_ONLY | {'TAILWIND', 'DRAGONDANCE', 'OUTRAGE'},
+         tutor_add='CALMMIND,CHARM,DAZZLINGGLEAM,DRAININGKISS,MISTYTERRAIN,MOONBLAST,PLAYROUGH,POLLENPUFF,TRICKROOM,'
+                   'LIFEDEW,HEALPULSE',
+         egg='CURSE,LEAFBLADE,LEECHSEED,NATUREPOWER,SYNTHESIS,WISH,YAWN,HEALBELL',
+         height='2.1', weight='96.0', color='Green', category='Gloamfruit',
+         dex="Born in the Gloamwood's endless dusk, its fruit stores what little light falls there and glows all "
+             "night. Lost travelers follow the glow home, and Elowen children tie ribbons to its neck in thanks."),
+    dict(sp='GOLDEEN', types='WATER,ICE', stats=(45, 72, 62, 33, 50, 58),
+         abil='SWIFTSWIM,SLUSHRUSH', hidden='LIGHTNINGROD',
+         moves='1,TAILWHIP,1,PECK,5,POWDERSNOW,10,WATERPULSE,15,HORNATTACK,20,ICESHARD,25,AQUARING,30,FLAIL,'
+               '35,WATERFALL,40,ICICLECRASH,45,MEGAHORN,50,HORNDRILL',
+         tutor_add='ICICLESPEAR,ICESPINNER,AVALANCHE,SNOWSCAPE,ICEFANG,CHILLINGWATER',
+         egg='AQUAJET,AQUATAIL,BODYSLAM,HAZE,ICEFANG,MUDSHOT,PSYBEAM,SKITTERSMACK',
+         height='0.6', weight='16.0', category='Ice Horn',
+         dex="It rams holes in the sea ice to breathe. Isenmar children race them across the frozen harbor, "
+             "skating behind on a rope tied to the tail."),
+    dict(sp='SEAKING', types='WATER,ICE', stats=(80, 105, 72, 50, 71, 72),
+         abil='SWIFTSWIM,SLUSHRUSH', hidden='LIGHTNINGROD',
+         moves='0,HARPOONLANCE,1,TAILWHIP,1,POWDERSNOW,1,WATERPULSE,1,PECK,15,HORNATTACK,20,ICESHARD,25,AQUARING,'
+               '30,FLAIL,37,WATERFALL,44,ICICLECRASH,51,MEGAHORN,58,HORNDRILL',
+         tutor_add='ICICLESPEAR,ICESPINNER,AVALANCHE,SNOWSCAPE,ICEFANG,CHILLINGWATER,LIQUIDATION',
+         height='1.3', weight='44.0', category='Harpoon',
+         dex="Its horn grows barbed from ramming through sea ice, and once it strikes it does not let go. In "
+             "Isenmar a fisher's worth is judged by the Seaking they have ridden."),
+    dict(sp='DRIFLOON', types='ELECTRIC,FLYING', stats=(90, 40, 34, 70, 70, 44),
+         abil='AFTERMATH,UNBURDEN', hidden='ELECTROMORPHOSIS',
+         moves='1,THUNDERSHOCK,1,MINIMIZE,4,GUST,8,CHARGE,12,SHOCKWAVE,16,ELECTROBALL,20,AIRCUTTER,24,STOCKPILE,'
+               '24,SPITUP,24,SWALLOW,29,DISCHARGE,32,TAILWIND,36,BATONPASS,40,THUNDERBOLT,44,EXPLOSION',
+         tutor_drop={'SHADOWBALL', 'HEX', 'PHANTOMFORCE', 'SHADOWCLAW', 'OMINOUSWIND', 'SPITE', 'CURSE',
+                     'NIGHTSHADE', 'SHADOWSNEAK', 'DESTINYBOND', 'POLTERGEIST'},
+         tutor_add='THUNDERBOLT,THUNDER,THUNDERWAVE,VOLTSWITCH,ELECTROBALL,CHARGEBEAM,ELECTRICTERRAIN,DISCHARGE,'
+                   'RISINGVOLTAGE,EERIEIMPULSE,AIRCUTTER,AIRSLASH,HURRICANE',
+         egg='CLEARSMOG,DEFOG,HAZE,MEMENTO,TAILWIND,WEATHERBALL,ELECTRIFY',
+         height='0.4', weight='1.0', category='Spark Balloon',
+         dex="It drifts up the cliffs of the City Above on warm air, crackling. A child who holds its string "
+             "gets a static shock, but never floats away."),
+    dict(sp='DRIFBLIM', types='ELECTRIC,FLYING', stats=(130, 50, 60, 100, 70, 88),
+         abil='AFTERMATH,UNBURDEN', hidden='ELECTROMORPHOSIS',
+         moves='0,SKYLANTERN,1,STRENGTHSAP,1,GUST,1,MINIMIZE,1,THUNDERSHOCK,1,CHARGE,12,SHOCKWAVE,16,ELECTROBALL,'
+               '20,AIRCUTTER,24,STOCKPILE,24,SPITUP,24,SWALLOW,31,DISCHARGE,36,TAILWIND,42,BATONPASS,48,THUNDERBOLT,'
+               '54,EXPLOSION',
+         tutor_drop={'SHADOWBALL', 'HEX', 'PHANTOMFORCE', 'SHADOWCLAW', 'OMINOUSWIND', 'SPITE', 'CURSE',
+                     'NIGHTSHADE', 'SHADOWSNEAK', 'DESTINYBOND', 'POLTERGEIST'},
+         tutor_add='THUNDERBOLT,THUNDER,THUNDERWAVE,VOLTSWITCH,ELECTROBALL,CHARGEBEAM,ELECTRICTERRAIN,DISCHARGE,'
+                   'RISINGVOLTAGE,EERIEIMPULSE,AIRCUTTER,AIRSLASH,HURRICANE',
+         height='1.2', weight='14.0', category='Sky Lantern',
+         dex="Lumen's lamplighters release them at dusk. They hang over the City Above all night, glowing with "
+             "stored lightning, and are reeled back in at dawn."),
+    dict(sp='TRAPINCH', types='FIRE', stats=(45, 100, 45, 45, 45, 10),
+         abil='HYPERCUTTER,ARENATRAP', hidden='SHEERFORCE',
+         moves='1,ASTONISH,1,EMBER,8,BITE,12,FIRESPIN,16,INCINERATE,20,BULLDOZE,24,DIG,28,CRUNCH,32,SUNNYDAY,'
+               '36,FIREFANG,40,EARTHQUAKE,44,SUPERPOWER,48,FISSURE',
+         tutor_add='FLAMETHROWER,FIREBLAST,FLAMECHARGE,FIREFANG,WILLOWISP,HEATWAVE,OVERHEAT,TEMPERFLARE',
+         egg='BUGBITE,ENDURE,FLAIL,FIRELASH,GUST,MUDSHOT,QUICKATTACK,SIGNALBEAM',
+         height='0.7', weight='16.0', category='Ash Pit',
+         dex="It digs its funnel in warm ash on the caldera's rim. Anything that slides in lands on embers, "
+             "and its jaws are waiting."),
+    dict(sp='VIBRAVA', types='FIRE,DRAGON', stats=(50, 70, 50, 50, 50, 70),
+         abil='LEVITATE', hidden=None,
+         moves='-1,SUPERSONIC,-1,FISSURE,-1,CRUNCH,-1,SUPERPOWER,-1,ASTONISH,-1,BULLDOZE,0,DRAGONBREATH,1,BITE,'
+               '1,DIG,1,EMBER,12,FIRESPIN,16,INCINERATE,20,DRAGONTAIL,24,SCREECH,28,BUGBUZZ,32,SUNNYDAY,'
+               '38,CINDERSONG,44,FLAMETHROWER,50,UPROAR,56,DRAGONRUSH,62,BOOMBURST',
+         tutor_add='FLAMETHROWER,FIREBLAST,FLAMECHARGE,FIREFANG,WILLOWISP,HEATWAVE,OVERHEAT,TEMPERFLARE',
+         height='1.1', weight='15.5', category='Ember Hum',
+         dex="Its wings can't lift it far yet. It beats them to fan the coals of Ashkaar's forges, and smiths "
+             "pay for the low hum it makes."),
+    dict(sp='FLYGON', types='FIRE,DRAGON', stats=(80, 90, 75, 105, 70, 100),
+         abil='LEVITATE', hidden=None,
+         moves='-1,BITE,-1,FISSURE,-1,DIG,-1,CRUNCH,-1,SUPERPOWER,-1,ASTONISH,-1,DRAGONDANCE,-1,FEINT,'
+               '0,DRAGONCLAW,1,EMBER,1,SUPERSONIC,1,DRAGONBREATH,1,BULLDOZE,12,FIRESPIN,16,INCINERATE,20,DRAGONTAIL,'
+               '24,SCREECH,28,BUGBUZZ,32,SUNNYDAY,38,CINDERSONG,44,FLAMETHROWER,52,DRAGONPULSE,60,OVERHEAT,68,BOOMBURST',
+         tutor_add='FLAMETHROWER,FIREBLAST,FLAMECHARGE,FIREFANG,WILLOWISP,HEATWAVE,OVERHEAT,TEMPERFLARE,'
+                   'SCORCHINGSANDS,DRACOMETEOR',
+         height='2.0', weight='84.0', category='Cinderwing',
+         dex="Ashkaar's legions ride them over the caldera. The cinder veil their wings hum into being is how "
+             "a scout tells a friendly rider from a raider."),
+    dict(sp='LEDYBA', types='BUG,FIGHTING', stats=(45, 50, 35, 25, 55, 55),
+         abil='IRONFIST,EARLYBIRD', hidden='SCRAPPY',
+         moves='1,TACKLE,1,FOCUSENERGY,5,MACHPUNCH,8,ROCKSMASH,12,REFLECT,12,LIGHTSCREEN,12,SAFEGUARD,15,BUGBITE,'
+               '19,DETECT,22,FLURRYJAB,26,BATONPASS,29,AGILITY,33,DRAINPUNCH,36,LUNGE,40,CLOSECOMBAT',
+         tutor_drop=FLYING_ONLY,
+         tutor_add='BULKUP,BRICKBREAK,DRAINPUNCH,ICEPUNCH,THUNDERPUNCH,FIREPUNCH,POWERUPPUNCH,FOCUSPUNCH,LOWKICK,'
+                   'CLOSECOMBAT,UTURN,COACHING,AURASPHERE',
+         egg='BUGBITE,COUNTER,DIZZYPUNCH,FEINT,MACHPUNCH,POWERUPPUNCH,VACUUMWAVE,BULLETPUNCH',
+         height='0.9', weight='11.5', category='Shadowbox',
+         dex="Its spots faded long ago in Nadir's lightless mines. The colonies that came back up still box "
+             "their own shadows for hours, four fists blurring."),
+    dict(sp='LEDIAN', types='BUG,FIGHTING', stats=(60, 95, 60, 30, 60, 85),
+         abil='IRONFIST,EARLYBIRD', hidden='SCRAPPY',
+         moves='0,FLURRYJAB,1,TACKLE,1,FOCUSENERGY,1,MACHPUNCH,1,ROCKSMASH,12,REFLECT,12,LIGHTSCREEN,12,SAFEGUARD,'
+               '15,BUGBITE,20,DETECT,24,BULKUP,29,BATONPASS,33,AGILITY,38,DRAINPUNCH,42,LUNGE,47,CLOSECOMBAT',
+         tutor_drop=FLYING_ONLY,
+         tutor_add='BULKUP,BRICKBREAK,DRAINPUNCH,ICEPUNCH,THUNDERPUNCH,FIREPUNCH,POWERUPPUNCH,FOCUSPUNCH,LOWKICK,'
+                   'CLOSECOMBAT,UTURN,COACHING,AURASPHERE',
+         height='1.4', weight='38.0', category='Pit Brawler',
+         dex="The crowds at the Pit swear they hear one blow when it lands four. The pale stars on its shell are "
+             "scars, one for every bout it has won."),
+    dict(sp='BRONZOR', types='GHOST,PSYCHIC', stats=(57, 20, 76, 40, 84, 23),
+         abil='LEVITATE', hidden='CURSEDBODY',
+         moves='1,CONFUSION,1,ASTONISH,4,CONFUSERAY,8,DISABLE,12,IMPRISON,16,HEX,20,HYPNOSIS,24,SAFEGUARD,'
+               '28,EXTRASENSORY,32,SHADOWBALL,36,CALMMIND,40,TRICKROOM,44,FUTURESIGHT',
+         tutor_drop=STEEL_ONLY,
+         tutor_add='SHADOWBALL,HEX,WILLOWISP,NIGHTSHADE,SHADOWSNEAK,CONFUSERAY,PAINSPLIT,SPITE,CALMMIND',
+         height='0.5', weight='42.0', category='Mirror',
+         dex="Its back is a cold black mirror. In Antumbra it hangs above doorways, and whoever touches it sees, "
+             "for an instant, the face of someone they have lost."),
+    dict(sp='BRONZONG', types='GHOST,PSYCHIC', stats=(80, 50, 95, 115, 115, 45),
+         abil='LEVITATE', hidden='CURSEDBODY',
+         moves='0,KNELL,1,CONFUSION,1,ASTONISH,1,CONFUSERAY,1,DISABLE,1,WEATHERBALL,1,BLOCK,12,IMPRISON,16,HEX,'
+               '20,HYPNOSIS,24,SAFEGUARD,28,EXTRASENSORY,32,SHADOWBALL,38,CALMMIND,44,PERISHSONG,50,FUTURESIGHT,'
+               '56,TRICKROOM',
+         tutor_drop=STEEL_ONLY,
+         tutor_add='SHADOWBALL,HEX,WILLOWISP,NIGHTSHADE,SHADOWSNEAK,CONFUSERAY,PAINSPLIT,SPITE,CALMMIND',
+         height='1.3', weight='120.0', category='Mourning Bell',
+         dex="Antumbra's chapels rang it once for every soul the glass took. Now it rings by itself, and the "
+             "mourners know what it means before the news comes."),
+]
+
+
+def fail(msg):
+    print('ERROR', msg)
+    sys.exit(1)
+
+
+def move_list(s, where):
+    toks = s.split(',')
+    if len(toks) % 2:
+        fail(f'{where}: odd move list')
+    for lvl, mv in zip(toks[0::2], toks[1::2]):
+        int(lvl)
+        if mv not in MOVES:
+            fail(f'{where}: unknown move {mv}')
+    return s
+
+
+def ids(s, pool, where):
+    out = [x for x in s.split(',') if x]
+    for x in out:
+        if x not in pool:
+            fail(f'{where}: unknown {x}')
+    return out
+
+
+lines = ['# See design/VELMORA_FORMS.md. Generated by tools/gen_velmora_forms.py: edit the spec there, not this file.',
+         '#-------------------------------']
+for f in FORMS:
+    sp = f['sp']
+    base = SPECIES.get(sp) or fail(f'no species {sp}')
+    if f'{sp},1' in TAKEN:
+        fail(f'{sp}: form 1 already exists in the base PBS (a Mega or a regional form)')
+    bh, ba, bd, bs, bsa, bsd = [int(x) for x in base['BaseStats'].split(',')]
+    hp, at, de, sa, sd, spe = f['stats']
+    if hp + at + de + sa + sd + spe != bh + ba + bd + bs + bsa + bsd:
+        fail(f'{sp}: BST {hp + at + de + sa + sd + spe} != base {bh + ba + bd + bs + bsa + bsd}')
+    tutor = [t for t in base.get('TutorMoves', '').split(',') if t and t not in f.get('tutor_drop', set())]
+    for t in f.get('tutor_add', '').split(','):
+        if t and t not in tutor:
+            tutor.append(t)
+    ids(','.join(tutor), MOVES, sp + ' tutor')
+    for t in f['types'].split(','):
+        if t not in {'NORMAL', 'FIRE', 'WATER', 'GRASS', 'ELECTRIC', 'ICE', 'FIGHTING', 'POISON', 'GROUND', 'FLYING',
+                     'PSYCHIC', 'BUG', 'ROCK', 'GHOST', 'DRAGON', 'DARK', 'STEEL', 'FAIRY'}:
+            fail(f'{sp}: type {t}')
+    ids(f['abil'], ABILS, sp + ' abilities')
+    lines.append(f'[{sp},1]')
+    lines.append('FormName = Velmoran')
+    lines.append(f"Types = {f['types']}")
+    lines.append(f'BaseStats = {hp},{at},{de},{spe},{sa},{sd}')
+    lines.append(f"Abilities = {f['abil']}")
+    if f.get('hidden'):
+        ids(f['hidden'], ABILS, sp + ' hidden')
+        lines.append(f"HiddenAbilities = {f['hidden']}")
+    lines.append('Moves = ' + move_list(f['moves'], sp))
+    lines.append('TutorMoves = ' + ','.join(sorted(tutor)))
+    if f.get('egg'):
+        ids(f['egg'], MOVES, sp + ' egg')
+        lines.append(f"EggMoves = {f['egg']}")
+    lines.append(f"Height = {f['height']}")
+    lines.append(f"Weight = {f['weight']}")
+    if f.get('color'):
+        lines.append(f"Color = {f['color']}")
+    lines.append(f"Category = {f['category']}")
+    lines.append(f"Pokedex = {f['dex']}")
+    lines.append('Generation = 9')
+    lines.append('#-------------------------------')
+    print(f"{sp:10s} {f['types']:16s} BST {hp + at + de + sa + sd + spe}  tutor {len(tutor)}")
+
+open(os.path.join(OUT, 'pokemon_forms_velmora.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+ml = ['# Velmoran forms\' signature moves (design/VELMORA_FORMS.md). Existing function codes only.',
+      '#-------------------------------']
+for m in NEW_MOVES:
+    ml.append(f"[{m['id']}]")
+    for k in ('Name', 'Type', 'Category', 'Power', 'Accuracy', 'TotalPP', 'Target', 'FunctionCode', 'Flags',
+              'EffectChance', 'Description'):
+        if k in m:
+            ml.append(f'{k} = {m[k]}')
+    ml.append('#-------------------------------')
+open(os.path.join(OUT, 'moves_velmora.txt'), 'w', encoding='utf-8').write('\n'.join(ml) + '\n')
+al = ['# Velmoran forms\' abilities (design/VELMORA_FORMS.md); effects in Prismfall Core/048_VelmoraForms.rb.',
+      '#-------------------------------']
+for a in NEW_ABILITIES:
+    al += [f"[{a['id']}]", f"Name = {a['Name']}", f"Description = {a['Description']}", '#-------------------------------']
+open(os.path.join(OUT, 'abilities_velmora.txt'), 'w', encoding='utf-8').write('\n'.join(al) + '\n')
+print('wrote 3 files')

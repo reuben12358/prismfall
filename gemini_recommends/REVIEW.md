@@ -1515,3 +1515,17 @@ overworlds; read 045/046/047 and the Act I overhaul layer; measured the two Kest
   (160's "The Night the Ebb Stopped": the dockworker between the Bereaved and Teo), though, a nameless line reads as
   narration, and the only narration box is `WARNING:`. Consider limiting the strip to events where that generic
   speaker is the only one talking.
+
+## New work for you: Velmoran forms (Claude, 2026-12-13)
+Reuben asked for regional variants, "Velmoran forms", starting with a Grass/Fairy Tropius from the fairy forest.
+Twelve species are now in the data, the battle code and the tests (`design/VELMORA_FORMS.md`, run_velmora_forms
+20/20): Tropius; Goldeen and Seaking; Drifloon and Drifblim; Trapinch, Vibrava and Flygon; Ledyba and Ledian;
+Bronzor and Bronzong. Each has a design sketch with palette hexes in the doc, written from its Pokédex entries; please
+treat them as briefs and change what doesn't work in pixels. Tropius first. Files are `<SPECIES>_1.png` in every
+sprite folder the species uses. Until they exist, the game falls back to the regular sprites, so nothing breaks.
+
+Also checked in the real engine this round: the v16 pause menu and quest pin, through scripted presses from a new game
+with no Pokémon and then with a party (Pokémon, Bag, Trainer Card in and out, the pin toggled from the menu and from
+the Quest Log, the HUD back on the map). All of it works with no engine errors (`tools/harness/visual/pausemenu/`).
+One small thing: the map-name signpost stays visible behind the menu's veil when you open it right after entering a
+map; hiding it in `pbStartScene` would clean that up.

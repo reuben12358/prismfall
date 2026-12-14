@@ -1,0 +1,78 @@
+# Velmoran forms' signature moves (design/VELMORA_FORMS.md). Existing function codes only.
+#-------------------------------
+[LANTERNFRUIT]
+Name = Lantern Fruit
+Type = FAIRY
+Category = Special
+Power = 80
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = LowerTargetAttack1
+Flags = CanProtect,CanMirrorMove
+EffectChance = 30
+Description = The user hurls a fruit that glows with stored light. The glare may also lower the target's Attack.
+#-------------------------------
+[HARPOONLANCE]
+Name = Harpoon Lance
+Type = ICE
+Category = Physical
+Power = 85
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = TrapTargetInBattle
+Flags = Contact,CanProtect,CanMirrorMove
+EffectChance = 100
+Description = The user drives its barbed horn into the target like a harpoon. The target can't escape.
+#-------------------------------
+[SKYLANTERN]
+Name = Sky Lantern
+Type = FLYING
+Category = Special
+Power = 70
+Accuracy = 95
+TotalPP = 10
+Target = NearOther
+FunctionCode = RaiseUserSpAtk1
+Flags = CanProtect,CanMirrorMove
+EffectChance = 100
+Description = The user rises on a column of warm air and crashes down, glowing brighter. Raises the user's Sp. Atk.
+#-------------------------------
+[CINDERSONG]
+Name = Cinder Song
+Type = FIRE
+Category = Special
+Power = 90
+Accuracy = 100
+TotalPP = 10
+Target = AllNearFoes
+FunctionCode = BurnTarget
+Flags = CanProtect,CanMirrorMove,Sound
+EffectChance = 10
+Description = The user's wings hum a low note that fans cinders over the foes. This may also leave them with a burn.
+#-------------------------------
+[FLURRYJAB]
+Name = Flurry Jab
+Type = FIGHTING
+Category = Physical
+Power = 25
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = HitTwoToFiveTimes
+Flags = Contact,CanProtect,CanMirrorMove,Punching
+Description = The user throws punches with all four fists, a heartbeat apart. It hits two to five times in a row.
+#-------------------------------
+[KNELL]
+Name = Knell
+Type = GHOST
+Category = Special
+Power = 70
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = DoublePowerIfAllyFaintedLastTurn
+Flags = CanProtect,CanMirrorMove,Sound
+Description = The user tolls a mournful chime. If an ally fainted in the previous turn, this move's power is doubled.
+#-------------------------------

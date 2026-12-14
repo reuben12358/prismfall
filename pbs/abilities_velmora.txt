@@ -1,0 +1,6 @@
+# Velmoran forms' abilities (design/VELMORA_FORMS.md); effects in Prismfall Core/048_VelmoraForms.rb.
+#-------------------------------
+[GLOAMHARVEST]
+Name = Gloam Harvest
+Description = Restores a used Berry at the end of every turn. Its fruit ripens without sunlight.
+#-------------------------------
