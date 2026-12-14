@@ -45,10 +45,9 @@ events:
     commands:
     - {script: "pbMessage(_INTL(\"Bathysphere Diver: Look down into that indigo trench — three sunken drop-offs lead straight to the Hallow Strait Seabed.\"))\npbMessage(_INTL(\"\
         Bathysphere Diver: You can Surf out and use Dive anywhere over the dark trenches, or take my diving bell straight down to the sunken cathedral.\"))\nif pbConfirmMessage(_INTL(\"\
-        Descend in the diving bell to the Hallow Strait Seabed (901)?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $PokemonGlobal.surfing = false\
-        \ if $PokemonGlobal\n    $PokemonGlobal.diving = true if $PokemonGlobal\n    pbUpdateVehicle if defined?(pbUpdateVehicle)\n    $game_temp.player_new_map_id\
-        \ = 901\n    $game_temp.player_new_x = 29\n    $game_temp.player_new_y = 32\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
-        end"}
+        Descend in the diving bell to the Hallow Strait Seabed?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $PokemonGlobal.surfing = false if\
+        \ $PokemonGlobal\n    $PokemonGlobal.diving = true if $PokemonGlobal\n    pbUpdateVehicle if defined?(pbUpdateVehicle)\n    $game_temp.player_new_map_id =\
+        \ 901\n    $game_temp.player_new_x = 29\n    $game_temp.player_new_y = 32\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"}
 - type: event
   name: Warden Marisol
   at: [26, 22]

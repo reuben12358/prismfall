@@ -187,17 +187,14 @@ events:
       mine. Go on ahead to the Throne Vault.'
 - type: event
   name: Floodgate Dive Hatch
-  at:
-  - 24
-  - 34
+  at: [24, 34]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "pbMessage(_INTL(\"A bronze floor-grate opens onto the flooded column shaft down to Aurelia - Drowned Spires\
-        \ (824).\"))\nif pbConfirmMessage(_INTL(\"Drop back into the Drowned Spires (824) through the air-pocket shaft?\"\
-        ))\npbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 824\n  $game_temp.player_new_x\
-        \ = 39\n  $game_temp.player_new_y = 47\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend\nend"
+    - {script: "pbMessage(_INTL(\"A bronze floor-grate opens onto the flooded column shaft down to Aurelia - Drowned Spires.\"))\nif pbConfirmMessage(_INTL(\"Drop\
+        \ back into the Drowned Spires through the air-pocket shaft?\"))\npbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 824\n\
+        \  $game_temp.player_new_x = 39\n  $game_temp.player_new_y = 47\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend\nend"}
 - type: event
   name: Amaria
   at:

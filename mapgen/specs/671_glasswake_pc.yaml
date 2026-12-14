@@ -2818,21 +2818,19 @@ events:
         '
 - type: event
   name: Glasswake Waystation Board
-  at:
-  - 15
-  - 12
+  at: [15, 12]
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("GLASSWAKE WAYSTATION BOARD — Ashkaar / Ossaria Border:"))
+    - {script: 'pbMessage(_INTL("GLASSWAKE WAYSTATION BOARD — Ashkaar / Ossaria Border:"))
 
         pbMessage(_INTL("1. GRAND KILN: Speak with the Glassblower''s Apprentice for custom dragon-armour lenses."))
 
-        pbMessage(_INTL("2. WYRMTONGUE EAST: Basalt causeway runs straight out to Cinder Cape Warfort (927)."))
+        pbMessage(_INTL("2. WYRMTONGUE EAST: Basalt causeway runs straight out to Cinder Cape Warfort."))
 
         pbMessage(_INTL("3. AMBER FOSSILS: Display case east houses Ossarian sand-fossils fused in volcanic glass."))
 
-        '
+        '}
 - type: event
   name: Glasswake Hearth Sofa W
   at:

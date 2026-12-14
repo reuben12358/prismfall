@@ -176,7 +176,7 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Prism Scholar: Gloaming's Fairy Imprint spilled north right over Wyrmrest's rim and fractured into all eighteen colours!\
         \ Care to steady your team in the prism light?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"\
-        Prism Scholar: Radiant and restored! Walk west through the crystal gap to reach Dominar's Toll (892) and Crownhaven's Pilgrim Road.\"))\nelse\n  pbMessage(_INTL(\"\
+        Prism Scholar: Radiant and restored! Walk west through the crystal gap to reach Dominar's Toll and Crownhaven's Pilgrim Road.\"))\nelse\n  pbMessage(_INTL(\"\
         The hearth stays lit whenever your team needs warmth.\"))\nend"}
 - type: event
   name: Sylveon Watcher
@@ -186,7 +186,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Prism Watcher: Rare Sylveon, Togekiss, Florges, and Alcremie dance through the rainbow-bloom clearings here — they love the :RAINBOW field!']
+    commands: ['Prism Watcher: Rare Sylveon, Togekiss, Florges, and Alcremie dance through the rainbow-bloom clearings here — they love the Rainbow field!']
 - type: event
   name: Scar Sylveon
   at: [15, 18]

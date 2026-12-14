@@ -1641,3 +1641,51 @@ no gym or HM is out of reach, no soft-lock in a story segment) and `tools/harnes
 5. **Shelly's cameo (525)** gives the Silver Powder and Bright Powder and counts the cameo even when you lose her
    practice battle (cameos can't be lost, so the event always reaches the reward). That's a design call; if the reward
    should need a win, wrap it in `if Prismfall.cameo_battle(...)`.
+
+## Every map, 2026-12-14 (Claude): faults for you
+
+Reuben asked for a pass over every map looking for faults. `tools/audit/map_faults.py` now does it on the built maps
+and writes **`docs/MAP_FAULTS.md`** (re-run it after map work: `python3 -I tools/audit/map_faults.py --all --md
+docs/MAP_FAULTS.md`; fixed lines drop out). Its findings also feed `design/map_faults.json`, which the Pokémon-by-badge
+list reads so it no longer counts wild slots and items the player can't reach. What I fixed through
+`story_zzz_break_fixes.py` and plugins, and what's yours:
+
+**Fixed (please carry into your layouts so the layer has nothing left to do):**
+- `underveil_town.py`: the gate from 420 to the Hanging Stair landed at 36,148 on the 72x72 map 820 (off the map). It
+  now lands beside the lift cage back down to 420 (40,38).
+- Map numbers and field ids in shown text, on 49 maps: "Pilgrim's Rest (890)", "(Map 824)", ":NEW_MOON", ":DRAGON"
+  now read "Pilgrim's Rest", "New Moon Field", "Dragon". The layer only touches message strings.
+- `deepwood.py` (525): Shelly's reward now needs a win (Reuben's call); a loss heals and she stays for another try.
+- 39 sounds the maps play don't exist ("Heal party" on 99 healers, "Item get" played as an SE, "Door open",
+  "Buzzer", Anim/ names without the folder, the PF_ stings). `050_SoundFallbacks.rb` plays the nearest stock sound
+  until the real file exists; the table is in `docs/MAP_FAULTS.md`. The PF_ stings are yours to make.
+
+**Yours, by weight:**
+1. **Maps nothing leads to** (23; the content on them is lost):
+   - **184 Lumen Arcade Dept. Store 2F**: the TM & Evo Clerk (all four stones and the Linking Cord) and the Vitamin
+     Clerk. The 1F (183) has no way up; 184's escalator lands at 183 16,6. With it gone, every Linking Cord evolution waits
+     for Badge 18 in the availability list.
+   - **565 Gullcry Caves B1F**: 564 has no ladder down (565's ladder up lands at 564 29,6). TM55 Brine, Shell Bell.
+   - **723 Ebbmouth Sea Grotto**: no way in at all; the Slowbronite and five battles are there.
+   - **900 Hallow Strait, 901 Seabed, 905 Shardfall Isles**: no way in (Captain Edda's ferry runs from 900 itself).
+     The four Tapu monoliths (the post-game Shardfall tier) and the Prism Scale are there.
+   - **960-963 the Ruin route** (Ledger Hall, Glassed Orchard Ruin, Gilded Chain Foundry, Ruined Crown): exits back to
+     483/522 exist, no way in.
+   - **286-289 Briar Hall**: the Warp on 285 at 48,21 can't be walked to.
+   - **194/197 Council Ward and Chamber, 195 Spire District, 196/959 Skyport Terrace and Customs**: Lumen's Concourse
+     (180) has no door to any of them. **198/199** Executive Gallery and Dark Stone Core: no lift from the Spire.
+   - **956 Mindscape Chapel**: its "Memory (street)" door on 955 stands at 0,0.
+   - Check by hand (puzzle rooms the walk can't model): 545 Brinecut Mine B1F (544's ladder down at 30,6 looked cut
+     off), 132/134, 172-174, 316, 409, 954.
+2. **Wild tables nothing can trigger** (no grass tiles on the map at all): 580 Reedholms, 581 Icefall Locks, 746
+   Stormwatch Spire Roof, 860 Gloamwood, 861 Thornwar Marches, 880 Pilgrim Pass, 886 Sovereign's Ascent Summit. Tag
+   the grass in tilesets 52/55/60, paint grass, or make the tables Cave. The Icefall Locks alone held 11 Electric types
+   the list showed at Badge 3.
+3. **Routes with walkable grass and no wild Pokémon** (21, e.g. 603 The Highwold with 1,365 grass tiles, 712
+   Whalebone Road, 693 Briarway, 594 Wallshadow Row). Either they get tables or the grass goes; the walkthrough already
+   says "no wild encounters" for some of them.
+4. **Stage directions in message boxes** (202 lines, the house rule allows only `WARNING:` boxes): "(Biscuit hops off
+   your head ...)", "(Larch has drawn a skull ...)", "({1} of 6 lit.)". All listed under text in the report.
+5. 821: the Coastwatch Archive Door tells the player "(Map 838 branch pending)".
+6. Low: 441 doors that only say they're locked, 11 map edges where a walkable road runs into the black past the next
+   map, and speakers with no portrait art.

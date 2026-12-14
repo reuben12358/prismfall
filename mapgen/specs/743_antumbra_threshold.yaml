@@ -278,7 +278,7 @@ events:
         \    pbMessage(_INTL(\"Opening it under the pavilion eaves makes the miniature raincloud blink — a shy Hatenna hops out of the umbrella spokes, happy for\
         \ the quiet!\"))\n    pbMessage(_INTL(\"Man with Umbrella: Well I'll be! That little Hatenna was hiding from the Threshold's echoes inside my ribs! Here,\
         \ take this Spell Tag for your trouble.\"))\n    pbReceiveItem(:SPELLTAG)\n    $game_switches[773] = true\n  else\n    pbMessage(_INTL(\"Man with Umbrella:\
-        \ Now it's raining sideways! Try thinking backwards — on :INVERSE, indoors is outdoors!\"))\n  end\nend"}
+        \ Now it's raining sideways! Try thinking backwards — on Inverse Field, indoors is outdoors!\"))\n  end\nend"}
 - type: event
   name: Umbrella Hatenna
   at: [67, 16]
@@ -299,7 +299,7 @@ events:
   dir: right
   sight: 3
   trainer: [PSYCHIC_M, Thaddeus]
-  intro: 'Psychic Thaddeus: Careful where you step on the Threshold — here on :INVERSE, every weakness flips on its head!'
+  intro: 'Psychic Thaddeus: Careful where you step on the Threshold — here on Inverse Field, every weakness flips on its head!'
   after: 'Psychic Thaddeus: The roots are overhead. You get used to it. I haven''t.'
   field: INVERSE
 - type: trainer
@@ -319,8 +319,8 @@ events:
   - graphic: {sprite: NPC 07, dir: right}
     trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"Lantern-Keeper: The dusk at the Threshold drains teams fast, especially with :INVERSE flipping every type chart. Warm your hands\
-        \ by my brazier?\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party\
+    - {script: "pbMessage(_INTL(\"Lantern-Keeper: The dusk at the Threshold drains teams fast, especially with Inverse Field flipping every type chart. Warm your\
+        \ hands by my brazier?\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party\
         \ if $player\n  end\n  pbMessage(_INTL(\"Lantern-Keeper: All restored! Remember Dask's rule as you walk north: never look back across the Glass.\"))\nend"}
 - type: sign
   name: Threshold Crossroads Sign

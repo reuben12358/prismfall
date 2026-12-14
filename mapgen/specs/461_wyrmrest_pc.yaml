@@ -1679,7 +1679,7 @@ events:
     - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Ashkaar Mountain Dispatch: Wyrmrest stands as the eighteenth and final Warden Gate before Crownhaven''s Festival
         of Champions."))
 
-        pbMessage(_INTL("FIELD BRIEFING (:DRAGONS_DEN): Inside Sigrun''s Weighing Hall, heat surges into Awakened Wyrmfire — Dragon x2, Fire x1.5, Ice halved, and
+        pbMessage(_INTL("FIELD BRIEFING (Dragon''s Den): Inside Sigrun''s Weighing Hall, heat surges into Awakened Wyrmfire — Dragon x2, Fire x1.5, Ice halved, and
         Dragons heal each turn! An Elemental Seed grants +1 Atk, +1 Speed & Flash Fire."))
 
         '}

@@ -168,8 +168,8 @@ events:
         \ flew for the Festival. Walk proud onto the Pilgrim Pass!\"))\n  else\n    pbMessage(_INTL(\"Captain Orrin: Toll paid in fire and iron. The gate is yours\
         \ — climb on to Pilgrim's Rest.\"))\n  end\nelse\n  pbMessage(_INTL(\"Captain Orrin: Halt, wayfarer. Dominar's Toll spans this whole canyon for a reason.\"\
         ))\n  pbMessage(_INTL(\"Captain Orrin: The Dominar's toll. A battle. It's always a battle. It's a very old toll.\"))\n  if pbConfirmMessage(_INTL(\"Answer\
-        \ Captain Orrin's toll-challenge on :MOUNTAIN?\"))\n    setBattleRule(\"field\", :MOUNTAIN)\n    if TrainerBattle.start(:ASHKAAR_OFFICER, \"Orrin\")\n   \
-        \   $game_switches[699] = true\n      if $game_switches[226]\n        pbMessage(_INTL(\"Captain Orrin: ...Wait — that's Lady Sigrun's eighteenth Seal, and\
+        \ Captain Orrin's toll-challenge on Mountain?\"))\n    setBattleRule(\"field\", :MOUNTAIN)\n    if TrainerBattle.start(:ASHKAAR_OFFICER, \"Orrin\")\n    \
+        \  $game_switches[699] = true\n      if $game_switches[226]\n        pbMessage(_INTL(\"Captain Orrin: ...Wait — that's Lady Sigrun's eighteenth Seal, and\
         \ the Dominar's own truce writ. (He snaps a crisp salute and waves you through.) Habit.\"))\n      else\n        pbMessage(_INTL(\"Captain Orrin: Clean steel,\
         \ honest fire! Take the ridge west to the Pilgrim Pass — and mind the bridge over the Leach.\"))\n      end\n      pbReceiveItem(:DRAGONSCALE)\n    end\n\
         \  else\n    pbMessage(_INTL(\"Captain Orrin: Catch your breath by the pilgrims' fire below. My Dragons will wait.\"))\n  end\nend"}

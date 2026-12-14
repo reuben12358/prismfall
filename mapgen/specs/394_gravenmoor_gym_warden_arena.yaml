@@ -40,11 +40,11 @@ events:
     dir_fix: true
     commands:
     - {script: "if $game_variables[136].to_i == 5\n  ch = pbMessage(_INTL(\"Sanctuary Bell Shortcut: Where do you want to step?\"), [_INTL(\"Rush to Living Nave (391\
-        \ — Kestrel!)\"), _INTL(\"Return to Gym Entrance (390)\"), _INTL(\"Stay\")], 3)\n  if ch == 0\n    pbSEPlay(\"Anim/HealBell\", 85, 115) rescue nil\n    pbFadeOutIn\
+        \ — Kestrel!)\"), _INTL(\"Return to Gym Entrance\"), _INTL(\"Stay\")], 3)\n  if ch == 0\n    pbSEPlay(\"Anim/HealBell\", 85, 115) rescue nil\n    pbFadeOutIn\
         \ do\n      $game_temp.player_new_map_id = 391\n      $game_temp.player_new_x = 14\n      $game_temp.player_new_y = 20\n      $game_temp.player_new_direction\
         \ = 8\n      $scene.transfer_player\n    end\n  elsif ch == 1\n    pbSEPlay(\"Anim/HealBell\", 85, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id\
         \ = 390\n      $game_temp.player_new_x = 12\n      $game_temp.player_new_y = 18\n      $game_temp.player_new_direction = 2\n      $scene.transfer_player\n\
-        \    end\n  end\nelse\n  if pbConfirmMessage(_INTL(\"Ring the Sanctuary Bell to return directly to Gravenmoor Gym Entrance (390)?\"))\n    pbSEPlay(\"Anim/HealBell\"\
+        \    end\n  end\nelse\n  if pbConfirmMessage(_INTL(\"Ring the Sanctuary Bell to return directly to Gravenmoor Gym Entrance?\"))\n    pbSEPlay(\"Anim/HealBell\"\
         , 85, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 390\n      $game_temp.player_new_x = 12\n      $game_temp.player_new_y = 18\n\
         \      $game_temp.player_new_direction = 2\n      $scene.transfer_player\n    end\n  end\nend"}
 - type: event

@@ -475,25 +475,18 @@ events:
     - Yamask proudly carries a rune-carved Ossarian tomb-shard along the House of Echoes balustrade!
 - type: event
   name: Odessa Gale Post Mooring
-  at:
-  - 62
-  - 46
+  at: [62, 46]
   pages:
-  - graphic:
-      sprite: ODESSA
-      dir: left
+  - graphic: {sprite: ODESSA, dir: left}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"\\\\pf[ODESSA,happy]Odessa: Mail's mail! I fly both sides' letters out of Vigil's cliff pier\
-        \ now — same sack, read nothing, know everything.\"))\nch = pbMessage(_INTL(\"Want a Gale Post skiff hop, or just\
-        \ here for Mail Call?\"), [_INTL(\"Fly to Gravenmoor (380)\"), _INTL(\"Fly to Cragholm (360)\"), _INTL(\"Just catching\
-        \ up\")], 3)\nif ch == 0 && pbRgssExists?(\"Data/Map380.rxdata\")\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 380\n    $game_temp.player_new_x = 16\n    $game_temp.player_new_y = 37\n\
-        \    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n  end\nelsif ch == 1 && pbRgssExists?(\"Data/Map360.rxdata\"\
-        )\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 360\n    $game_temp.player_new_x\
-        \ = 44\n    $game_temp.player_new_y = 34\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n  end\n\
-        else\n  pbMessage(_INTL(\"\\\\pf[ODESSA,neutral]Odessa: Keep your boots dry in the Barrows, kid. You'd be amazed what\
-        \ a war says in its letters home.\"))\nend"
+    - {script: "pbMessage(_INTL(\"\\\\pf[ODESSA,happy]Odessa: Mail's mail! I fly both sides' letters out of Vigil's cliff pier now — same sack, read nothing, know\
+        \ everything.\"))\nch = pbMessage(_INTL(\"Want a Gale Post skiff hop, or just here for Mail Call?\"), [_INTL(\"Fly to Gravenmoor\"), _INTL(\"Fly to Cragholm\"\
+        ), _INTL(\"Just catching up\")], 3)\nif ch == 0 && pbRgssExists?(\"Data/Map380.rxdata\")\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
+        \ = 380\n    $game_temp.player_new_x = 16\n    $game_temp.player_new_y = 37\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n  end\n\
+        elsif ch == 1 && pbRgssExists?(\"Data/Map360.rxdata\")\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 360\n  \
+        \  $game_temp.player_new_x = 44\n    $game_temp.player_new_y = 34\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n  end\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[ODESSA,neutral]Odessa: Keep your boots dry in the Barrows, kid. You'd be amazed what a war says in its letters home.\"))\nend"}
 - type: event
   name: Mirror-Polisher Artisan
   at:

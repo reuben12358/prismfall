@@ -69,16 +69,20 @@ events:
       - '\pf[SHELLY,neutral]Shelly: You just... walked in. Where I''m from, nobody walks into the sick places and comes out the same.'
       - '\pf[SHELLY,happy]Shelly: Before I go, could we have one practice battle? Doubles? I''m supposed to be good at this and I don''t want to be rusty when I get
         home.'
-      - {script: 'Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true, field: :SILKWOOD)'}
-      - '\pf[SHELLY,happy]Shelly: Your forest sounds like home used to, before the city got sick. Look after it?'
-      - {script: 'pbReceiveItem(:SILVERPOWDER)'}
-      - {script: 'pbReceiveItem(:BRIGHTPOWDER)'}
-      - switch: [CAMEO_SHELLY_DONE, true]
-      - {script: '$game_variables[123] += 1'}
-      - {se: Anim/Water1}
-      - {script: 'pfm_flash(210, 235, 255, 12, 150)'}
-      - She steps into the pond's reflection and is gone. One pink ribbon floats on the water.
-      - selfswitch: [A, true]
+      - if: 'Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true, field: :SILKWOOD)'
+        then:
+        - '\pf[SHELLY,happy]Shelly: Your forest sounds like home used to, before the city got sick. Look after it?'
+        - {script: 'pbReceiveItem(:SILVERPOWDER)'}
+        - {script: 'pbReceiveItem(:BRIGHTPOWDER)'}
+        - switch: [CAMEO_SHELLY_DONE, true]
+        - {script: '$game_variables[123] += 1'}
+        - {se: Anim/Water1}
+        - {script: 'pfm_flash(210, 235, 255, 12, 150)'}
+        - She steps into the pond's reflection and is gone. One pink ribbon floats on the water.
+        - selfswitch: [A, true]
+        else:
+        - {heal: true}
+        - '\pf[SHELLY,sad]Shelly: Oh no, I''m sorry, I didn''t mean to go that hard. Let them rest. I''ll be right here when you want another try.'
       else:
       - if: $game_self_switches[[525, 0, 'SHELLY']]
         then: ['\pf[SHELLY,sad]Shelly: The pond''s behind that shimmer. I can''t go near it. You can, can''t you?']

@@ -306,7 +306,7 @@ events:
   name: South Hush Trailhead Sign
   at: [30, 54]
   post: false
-  text: 'THE SLAG MESA (Borderland Elowen/Zenith, :WASTELAND).
+  text: 'THE SLAG MESA (Borderland Elowen/Zenith, Wasteland).
 
     ↓ The Hush · ← The Noonless Road · → Smokestack Parade & Cogsworth'
 - type: sign

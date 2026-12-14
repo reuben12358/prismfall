@@ -274,11 +274,9 @@ events:
     - A silver-maned Absol gazes up toward the inverted desert hanging in the sky.
 - type: sign
   name: Obsidian Barrows South Sign
-  at:
-  - 38
-  - 52
+  at: [38, 52]
   post: false
-  text: 'THE OBSIDIAN BARROWS (Borderland I, Antumbra/Ossaria, :INVERSE).
+  text: 'THE OBSIDIAN BARROWS (Borderland I, Antumbra/Ossaria, Inverse Field).
 
     ↓ Vigil & The Grave Glass · → Spinefall Gorge · ↑ Sky-Desert Rim'
 - type: sign

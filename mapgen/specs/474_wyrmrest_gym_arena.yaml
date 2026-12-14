@@ -43,9 +43,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if pbConfirmMessage(_INTL(\"A wyrmfire signal beacon burns beside the steps — return directly to the Weighing Hall Entrance (470)?\"))\n  pbSEPlay(\"\
-        Anim/Teleport\", 75, 110) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 470\n    $game_temp.player_new_x = 12\n    $game_temp.player_new_y\
-        \ = 18\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n  end\nend"}
+    - {script: "if pbConfirmMessage(_INTL(\"A wyrmfire signal beacon burns beside the steps — return directly to the Weighing Hall Entrance?\"))\n  pbSEPlay(\"Anim/Teleport\"\
+        , 75, 110) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 470\n    $game_temp.player_new_x = 12\n    $game_temp.player_new_y = 18\n    $game_temp.player_new_direction\
+        \ = 2\n    $scene.transfer_player\n  end\nend"}
 - type: event
   name: Sigrun Ace Salamence
   at: [14, 7]

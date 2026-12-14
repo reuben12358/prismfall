@@ -95,7 +95,7 @@ events:
     commands:
     - {script: "if $game_switches[706]\n  pbMessage(_INTL(\"Warm volcanic steam curls gently from the empty basking plank.\"))\nelse\n  Pokemon.play_cry(:TURTONATOR,\
         \ 0, 90, 100) rescue nil\n  pbMessage(_INTL(\"A massive Turtonator sleeps half-submerged in the steaming hot spring, tendrils of pale steam curling off its\
-        \ armoured shell!\"))\n  if pbConfirmMessage(_INTL(\"Challenge Turtonator \\\"Ember\\\" (Lv. 80) on :DRAGONS_DEN?\"))\n    setBattleRule(\"field\", :DRAGONS_DEN)\n\
+        \ armoured shell!\"))\n  if pbConfirmMessage(_INTL(\"Challenge Turtonator \\\"Ember\\\" (Lv. 80) on Dragon's Den?\"))\n    setBattleRule(\"field\", :DRAGONS_DEN)\n\
         \    WildBattle.start(:TURTONATOR, 80)\n    $game_switches[706] = true\n    $game_map.need_refresh = true\n  end\nend"}
   - cond: {switch: 706}
     trigger: touch

@@ -110,8 +110,8 @@ events:
         \ By the old charter of Pilgrim's Rest, accept the five Imprint Stones kept by the wayside shrines!\"))\n  [:FIRESTONE, :WATERSTONE, :THUNDERSTONE, :LEAFSTONE,\
         \ :ICESTONE].each { |it| pbReceiveItem(it) }\n  $game_switches[698] = true\n  pbMessage(_INTL(\"Shrine-Keeper: ...Did you chance upon the unfinished nineteenth\
         \ stone up on the northern crag? Keep that silence close in Crownhaven.\"))\nelse\n  pbMessage(_INTL(\"Shrine-Keeper: Welcome to Pilgrim's Rest! I tend the\
-        \ pilgrimage ledger for the Eighteen Shrines along the Pilgrim Pass (880).\"))\n  pbMessage(_INTL(\"Shrine-Keeper: Light all eighteen roadside shrines — one\
-        \ for every Plate — and return to me for the five Imprint Stones! (Ashkaar charges a toll at six, though words or steel work just as well.)\"))\n  pbMessage(_INTL(\"\
+        \ pilgrimage ledger for the Eighteen Shrines along the Pilgrim Pass.\"))\n  pbMessage(_INTL(\"Shrine-Keeper: Light all eighteen roadside shrines — one for\
+        \ every Plate — and return to me for the five Imprint Stones! (Ashkaar charges a toll at six, though words or steel work just as well.)\"))\n  pbMessage(_INTL(\"\
         Shrine-Keeper: You have kindled {1} of 18 wayside shrines so far.\", cnt))\nend"}
 - type: event
   name: Wardguard Sergeant

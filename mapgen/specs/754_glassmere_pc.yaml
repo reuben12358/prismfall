@@ -1685,7 +1685,7 @@ events:
     - {script: 'pbMessage(_INTL("GLASSMERE SCREEN (flickering slightly backwards): ''...tonight''s tide on the Mirror Mere stands at zero inches; sky reflections
         forecast clear stars during daytime.''"))
 
-        pbMessage(_INTL("FIELD ADVISORY: Looking-Glass Wood & Glassmere fight on :MINDSCAPE — Psychic moves and reflections resonate strongly here."))
+        pbMessage(_INTL("FIELD ADVISORY: Looking-Glass Wood & Glassmere fight on Mindscape — Psychic moves and reflections resonate strongly here."))
 
         '}
 - type: event
@@ -1696,9 +1696,9 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("GLASSMERE WAYFARER BOARD — Borderland H Advisories:"))
 
-        pbMessage(_INTL("1. LOOKING-GLASS WOOD (752): Follow the twin pond reflections to reach the Mirror Maze heart (GARDEVOIRITE)."))
+        pbMessage(_INTL("1. LOOKING-GLASS WOOD: Follow the twin pond reflections to reach the Mirror Maze heart (GARDEVOIRITE)."))
 
-        pbMessage(_INTL("2. MIRROR MERE (742): Frozen solid in midsummer — speak with Lector Saffi at the eastern reading-pool before crossing."))
+        pbMessage(_INTL("2. MIRROR MERE: Frozen solid in midsummer — speak with Lector Saffi at the eastern reading-pool before crossing."))
 
         pbMessage(_INTL("3. REFLECTION ETIQUETTE: If your reflection waves first, simply tip your hat and keep walking."))
 

@@ -1679,7 +1679,7 @@ events:
     - {script: 'pbMessage(_INTL("BORDER WATCH DISPATCH — Road 18 (The Truce Road): Clear passage reported from Gloaming through Thornwatch up to Wyrmrest''s Last
         Gate."))
 
-        pbMessage(_INTL("WEATHER ADVISORY: Volcanic updrafts strengthen along The Wyrmspine (872); keep Ice, Fairy, and Dragon counters sharp!"))
+        pbMessage(_INTL("WEATHER ADVISORY: Volcanic updrafts strengthen along The Wyrmspine; keep Ice, Fairy, and Dragon counters sharp!"))
 
         '}
 - type: event
@@ -1690,13 +1690,13 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("THORNWATCH GARRISON INFIRMARY BOARD — Frontier Advisories:"))
 
-        pbMessage(_INTL("1. THE WYRMSPINE (872): East ridge fights on :DRAGONS_DEN! Dragon & Fire attacks surge; watch for a steaming Turtonator sleeping in the hot-spring
+        pbMessage(_INTL("1. THE WYRMSPINE: East ridge fights on Dragon''s Den! Dragon & Fire attacks surge; watch for a steaming Turtonator sleeping in the hot-spring
         cove."))
 
         pbMessage(_INTL("2. TRUCE BELL: Watch-Captain Brome stands guard on the upper bastion, and the foundry smith east of the hall is seeking help recasting the
         bell."))
 
-        pbMessage(_INTL("3. RAIN-CAMP: Travellers heading back west into The Thornwar Marches (861) report a friendly Goomy lingering by the deserters'' campfire."))
+        pbMessage(_INTL("3. RAIN-CAMP: Travellers heading back west into The Thornwar Marches report a friendly Goomy lingering by the deserters'' campfire."))
 
         '}
 - type: event
@@ -1723,7 +1723,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Dragon-Rider Scout: Climbing The Wyrmspine east of town? Those volcanic roost-poles wake a full :DRAGONS_DEN field!', 'Dragon-Rider Scout: Look for
+    commands: ['Dragon-Rider Scout: Climbing The Wyrmspine east of town? Those volcanic roost-poles wake a full Dragon''s Den field!', 'Dragon-Rider Scout: Look for
         the steaming hot-spring cove on the lower flank — a huge Turtonator naps right in the vents, and an old dragon mother guards a clutch in the rib-cave nearby.']
 - type: event
   name: Elowen Garrison Herbalist

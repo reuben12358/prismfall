@@ -61,5 +61,5 @@ events:
   name: Nocturnal Field Guide
   at: [14, 5]
   post: false
-  text: 'UNDERVEIL FIELD LEDGER: Magical Seeds grant +1 Accuracy & Focus Energy on :NEW_MOON! Elemental Seeds grant +1 Speed & Sp.Def on :UNDERWATER!'
+  text: 'UNDERVEIL FIELD LEDGER: Magical Seeds grant +1 Accuracy & Focus Energy on New Moon! Elemental Seeds grant +1 Speed & Sp.Def on Underwater!'
 raw: data/raw/422.npy

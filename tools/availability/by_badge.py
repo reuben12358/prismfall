@@ -135,6 +135,9 @@ def unlock_badges(cond):
     return max([int(x) for x in m] or [0])
 
 
+UNREACHED = set()
+
+
 def scan_specs(maps):
     """(items: {ITEM: (badges, where)}, gifts: [(species, badges, map, script)])"""
     items, gifts = {}, []
@@ -148,6 +151,7 @@ def scan_specs(maps):
             if not isinstance(doc, dict) or "id" not in doc: continue
             mid = int(doc["id"]); b = seg_of(mid, maps); nm = doc.get("name") or maps.get(mid, {}).get("name", "")
             if mid == 990: continue                     # the developer test arena
+            if mid in UNREACHED: continue               # nothing leads there (tools/audit/map_faults.py)
             txt = json.dumps(doc, ensure_ascii=False)
             for m in re.finditer(r'"item": "([A-Z0-9_]+)"', txt): give(m.group(1), b, f"item on {nm}")
             for m in re.finditer(r'"items": \[([^\]]*)\]', txt):
@@ -195,6 +199,13 @@ def main():
     def player_form(s):
         return f"{s}_1" if s in VELMORA and f"{s}_1" in sp else s
 
+    # what tools/audit/map_faults.py found the player can't use: maps nothing leads to, wild tables nothing triggers
+    # (re-run it with --all --md docs/MAP_FAULTS.md after map work; it rewrites design/map_faults.json)
+    mf_path = os.path.join(ROOT, "design", "map_faults.json")
+    mf = json.load(open(mf_path, encoding="utf-8")) if os.path.exists(mf_path) else {}
+    unreached = set(mf.get("unreached", []))
+    UNREACHED.update(unreached)
+    dead_tables = {int(k): set(v) for k, v in (mf.get("dead_tables") or {}).items()}
     # 1. wild slots
     errs = []
     enc = VE.parse_encounters(os.path.join(ROOT, "pbs", "encounters.txt"), VE.parse_enc_types(""), errs)
@@ -208,7 +219,9 @@ def main():
             unused_versions.add((mid, ver)); continue        # nothing switches encounter_version 1/2 on yet
         vmin = POSTGAME if ver == 3 else 0
         mb = seg_of(mid, maps)
+        if mid in unreached: continue
         for et, slots in d["types"].items():
+            if et in dead_tables.get(mid, ()) or (et.startswith("Land") and "Land" in dead_tables.get(mid, ())): continue
             tot = sum(s[0] for s in slots) or 1
             if tier_b:   # an overlay adds its weights to the map's own table (weights out of its ~100)
                 tot += sum(s[0] for s in enc.get((mid, ver), {}).get("types", {}).get(et, []))
@@ -227,6 +240,7 @@ def main():
     quests = {q["id"]: q for q in tj["quests"]}
     for mon in tj["mons"]:
         if mon.get("stub"): continue
+        if mon.get("map") in unreached: continue
         q = quests.get(mon.get("quest") or "", {})
         ch = mon.get("chapter") or 0
         floor = POSTGAME if ch >= 22 else min(18, max(0, ch - 2))     # chapter = badges + 2 from Ch3; 22 = post-game

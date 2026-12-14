@@ -88,10 +88,10 @@ events:
   - graphic: {sprite: NPC 15, dir: down}
     trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"Coastwatch Diver: Three deep-blue trenches drop straight down into Under the Drownings (822) — old Aurelian streets with fish swimming\
+    - {script: "pbMessage(_INTL(\"Coastwatch Diver: Three deep-blue trenches drop straight down into Under the Drownings — old Aurelian streets with fish swimming\
         \ through the arches.\"))\npbMessage(_INTL(\"Coastwatch Diver: Surf out and use HM06 Dive anywhere over the dark indigo trenches, or take my winch bell straight\
-        \ down.\"))\nif pbConfirmMessage(_INTL(\"Descend in the diving bell to Under the Drownings (822)?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn\
-        \ do\n    $PokemonGlobal.surfing = false if $PokemonGlobal\n    $PokemonGlobal.diving = true if $PokemonGlobal\n    pbUpdateVehicle if defined?(pbUpdateVehicle)\n\
+        \ down.\"))\nif pbConfirmMessage(_INTL(\"Descend in the diving bell to Under the Drownings?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n \
+        \   $PokemonGlobal.surfing = false if $PokemonGlobal\n    $PokemonGlobal.diving = true if $PokemonGlobal\n    pbUpdateVehicle if defined?(pbUpdateVehicle)\n\
         \    $game_temp.player_new_map_id = 822\n    $game_temp.player_new_x = 31\n    $game_temp.player_new_y = 32\n    $game_temp.player_new_direction = 8\n   \
         \ $scene.transfer_player\n  end\nend"}
 - type: event
@@ -104,8 +104,8 @@ events:
     - {script: "acc = (defined?(pf_standing) ? pf_standing(:ACCORD).to_i : 0)\nif acc >= 4\n  if pbRgssExists?(\"Data/Map838.rxdata\")\n    pbMessage(_INTL(\"The\
         \ Accord seal recognizes your standing! The bronze Coastwatch bulkhead swings inward with a hiss of dry three-hundred-year-old air.\"))\n    pbSEPlay(\"Door\
         \ enter\", 80, 100)\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 838\n      $game_temp.player_new_x = 17\n      $game_temp.player_new_y = 27\n\
-        \      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  else\n    pbMessage(_INTL(\"ACCORD ARCHIVE (838) — Your Accord standing\
-        \ unlocks the Coastwatch vault seal! Inside, Brann Holloway guards Maren's original Concordance Articles (Map 838 branch pending).\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        \      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  else\n    pbMessage(_INTL(\"ACCORD ARCHIVE — Your Accord standing unlocks\
+        \ the Coastwatch vault seal! Inside, Brann Holloway guards Maren's original Concordance Articles (Map 838 branch pending).\"))\n  end\nelse\n  pbMessage(_INTL(\"\
         A heavy bronze Coastwatch vault door, exposed by the drained sea for the first time in three hundred years. Its Accord crest refuses to turn (requires high\
         \ Accord Standing >= 4).\"))\nend"}
 - type: event

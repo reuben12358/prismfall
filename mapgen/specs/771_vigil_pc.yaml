@@ -2894,18 +2894,12 @@ events:
       wings in their mirrors now.
 - type: event
   name: Bone-Road Scout
-  at:
-  - 7
-  - 12
+  at: [7, 12]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: up
+  - graphic: {sprite: NPC 20, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - 'Scout: If you''re bound for the Obsidian Barrows or Hindmoor, keep a Ghost-resist or Dark counter handy for :INVERSE
-      fields!'
+    commands: ['Scout: If you''re bound for the Obsidian Barrows or Hindmoor, keep a Ghost-resist or Dark counter handy for Inverse Field fields!']
 - type: event
   name: The Siege news
   pages:

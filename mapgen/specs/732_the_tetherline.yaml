@@ -91,9 +91,9 @@ events:
     commands:
     - 'Loader: Up the Cloudstair. It''s the porters'' way.'
     - 'Loader: Nobody official''s climbed it in years. They''ll be looking at the lifts.'
-    - {script: "if pbConfirmMessage(_INTL(\"Catch a return mail-run back across the clouds to Anchorhold (730)?\"))\n  pbSEPlay(\"Door exit\", 85, 100) rescue nil\n\
-        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 730\n    $game_temp.player_new_x = 28\n    $game_temp.player_new_y = 13\n    $game_temp.player_new_direction\
-        \ = 2\n    $scene.transfer_player\n  end\nend"}
+    - {script: "if pbConfirmMessage(_INTL(\"Catch a return mail-run back across the clouds to Anchorhold?\"))\n  pbSEPlay(\"Door exit\", 85, 100) rescue nil\n  pbFadeOutIn\
+        \ do\n    $game_temp.player_new_map_id = 730\n    $game_temp.player_new_x = 28\n    $game_temp.player_new_y = 13\n    $game_temp.player_new_direction = 2\n\
+        \    $scene.transfer_player\n  end\nend"}
     story: ch12
 - type: event
   name: 'Mega Stone: ALTARIANITE'

@@ -186,7 +186,7 @@ events:
   name: West Throat Landing Sign
   at: [8, 23]
   post: false
-  text: 'THE BLINDWATER (Borderland Nadir/Elowen, :CAVE).
+  text: 'THE BLINDWATER (Borderland Nadir/Elowen, Cave).
 
     ← The Throat · ↑ Lightless Deep · → Mothwell · ↓ Inverted Ward'
 - type: sign
@@ -207,7 +207,7 @@ events:
   name: Inverted Ward Sign
   at: [19, 54]
   post: false
-  text: '↓ THE INVERTED WARD (848, :INVERSE — Optional Bleed Zone).
+  text: '↓ THE INVERTED WARD (848, Inverse Field — Optional Bleed Zone).
 
     Abandoned Choir hospital turned upside-down by the thinning Glass.'
 - type: item

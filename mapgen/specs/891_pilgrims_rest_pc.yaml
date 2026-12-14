@@ -1678,8 +1678,8 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("CROWN-GATE DISPATCH — Festival of Champions approaches! All eighteen kingdom delegations have arrived atop Crownhaven."))
 
-        pbMessage(_INTL("FIELD ADVISORY: Sovereign''s Ascent 1F & 2F fight on :CAVE, the Summit on :MOUNTAIN, the Glassfall Scar on :BLEED, and the Coronation Road
-        on :GRAND_STAGE."))
+        pbMessage(_INTL("FIELD ADVISORY: Sovereign''s Ascent 1F & 2F fight on Cave, the Summit on Mountain, the Glassfall Scar on The Bleed, and the Coronation Road
+        on Grand Stage."))
 
         '}
 - type: event
@@ -1690,11 +1690,11 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("PILGRIM''S REST WAYFARER BOARD — Final Ascent Notices:"))
 
-        pbMessage(_INTL("1. EIGHTEEN SHRINES: Light all eighteen roadside shrines on The Pilgrim Pass (880) and report to the Shrine-Keeper at the north gate."))
+        pbMessage(_INTL("1. EIGHTEEN SHRINES: Light all eighteen roadside shrines on The Pilgrim Pass and report to the Shrine-Keeper at the north gate."))
 
         pbMessage(_INTL("2. SOVEREIGN''S ASCENT (884–886): Heavy Rock, Ground, Steel, and Dragon wild Pokémon ahead — keep Ice, Water, and Fighting moves ready!"))
 
-        pbMessage(_INTL("3. CAUTION ON 2F: A violet Bleed shimmer has opened on the west crystal gallery leading into the AF 290 Glassfall Scar (888)."))
+        pbMessage(_INTL("3. CAUTION ON 2F: A violet Bleed shimmer has opened on the west crystal gallery leading into the AF 290 Glassfall Scar."))
 
         '}
 - type: event

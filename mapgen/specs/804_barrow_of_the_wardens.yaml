@@ -256,7 +256,7 @@ events:
   dir: down
   sight: 3
   trainer: [GENTLEMAN, Faraday]
-  intro: 'Revenant Lord Faraday: None walk the Barrow of the Wardens unweighed! Show the sleeping eighteen how you fight on :CAVE!'
+  intro: 'Revenant Lord Faraday: None walk the Barrow of the Wardens unweighed! Show the sleeping eighteen how you fight on Cave!'
   after: 'Revenant Lord Faraday: Steady footsteps. Even the ancient lamps lean toward you — pass on to the Vigil Braziers and the Sanctum above.'
   field: CAVE
   story_trainer: ch15

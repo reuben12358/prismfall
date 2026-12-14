@@ -12,6 +12,8 @@ exist and compile; this looks at what the events DO with the game's state:
                 now ends it before its next command, but the rest of the script the battle ran in still runs, so
                 LOSING such a battle still pays out.  (Fix: put the rest behind the battle's result, as
                 mapgen/layouts/story_zzz_battle_guards.py does.)
+  loss_pays     a battle the player may lose (canLose, a cameo) whose result nobody reads, followed by a reward:
+                losing still pays.
   autorun_loop  an Autorun page that changes nothing that would switch it off (its own condition or a later page's,
                 Erase Event, a transfer): it runs again the moment it ends and the game freezes in place.
   dead_gate     a page or branch that waits for a switch, a variable value, a self switch or a pfm flag that nothing
@@ -283,7 +285,21 @@ def main():
                         re.search(re.escape(mm.group(1)) + r'.*\)\s*(\?|&&|\|\||==|!=)', line) or \
                         re.search(r'\w\s*=\s*if\b[^\n]*\n(?:[^\n]*\n){0,4}[^\n]*' + re.escape(mm.group(1)), txt)
                     used = used or re.search(r'outcomeVar', txt)   # read back from the variable
-                    if used or CANLOSE.search(txt) or canlose_seen: continue
+                    after_txt = txt[txt.index(mm.group(1)):]
+                    used = used or re.search(r'\$game_variables\[\s*1\s*\]|pbGet\(\s*1\s*\)|last_result', after_txt)
+                    if used: continue
+                    if CANLOSE.search(txt) or canlose_seen or mm.group(1) == 'Prismfall.cameo_battle':
+                        # a battle the player may lose: the event always goes on, so a reward after it is paid on a loss
+                        paid = []
+                        for j, code2, ind2, txt2 in bl[bi + 1:]:
+                            if ind2 < ind: break                    # out of the battle's branch
+                            if txt2 and GIFT.search(txt2): paid.append(GIFT.search(txt2).group(1))
+                            if lst[j].code == 115: break
+                        paid += [GIFT.search(x).group(1) for x in txt[txt.index(mm.group(1)):].split('\n')[1:] if GIFT.search(x)]
+                        if paid:
+                            report('loss_pays', mid, ev, pi, '%s can be lost and its result is ignored; a loss still gives: %s'
+                                   % (mm.group(1), ', '.join(dict.fromkeys(paid))))
+                        continue
                     after = []                                      # later commands: the blackout guard ends them
                     rest = txt[txt.index(mm.group(1)):].split('\n')
                     ind0 = len(line) - len(line.lstrip(' '))

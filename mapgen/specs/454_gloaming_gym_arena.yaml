@@ -43,7 +43,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if pbConfirmMessage(_INTL(\"A glowing moth-lantern hangs beside the steps — return directly to the Storybook Cloister Entrance (450)?\"))\n  pbSEPlay(\"\
+    - {script: "if pbConfirmMessage(_INTL(\"A glowing moth-lantern hangs beside the steps — return directly to the Storybook Cloister Entrance?\"))\n  pbSEPlay(\"\
         Anim/Teleport\", 75, 110) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 450\n    $game_temp.player_new_x = 12\n    $game_temp.player_new_y\
         \ = 18\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n  end\nend"}
 - type: event

@@ -2624,19 +2624,17 @@ events:
   - up
 - type: event
   name: Dispatch Monitor
-  at:
-  - 16
-  - 2
+  at: [16, 2]
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("ACCORD BROADCAST — Elowen Twilight Dispatch: The Crownhaven Festival approaches. Only two
-        Warden Seals remain across Velmora: Gloaming and Wyrmrest."))
+    - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Elowen Twilight Dispatch: The Crownhaven Festival approaches. Only two Warden Seals remain across Velmora: Gloaming
+        and Wyrmrest."))
 
-        pbMessage(_INTL("FIELD BRIEFING (:FAIRY_TALE): Fairy, Steel, and Dragon lore shape Celestine''s Double Battle arena
-        — three Dragon attacks wake the Dragon''s Den beneath the castle!"))
+        pbMessage(_INTL("FIELD BRIEFING (Fairy Tale): Fairy, Steel, and Dragon lore shape Celestine''s Double Battle arena — three Dragon attacks wake the Dragon''s
+        Den beneath the castle!"))
 
-        '
+        '}
 - type: event
   name: Wardens Circular Board
   at:

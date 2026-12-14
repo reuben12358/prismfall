@@ -69,7 +69,7 @@ events:
         \ Speak to the White Flame — or to Reshiram itself — when you are ready to be weighed.\"))\n    $game_switches[153] = true\n    $game_variables[140] = 3 if\
         \ $game_variables[140].to_i < 3\n    $game_map.need_refresh = true\n  end\nelsif !$game_switches[154]\n  pbSEPlay(\"Anim/Fire2\", 85, 105) rescue nil\n  $game_screen.start_flash(Color.new(255,\
         \ 252, 245, 180), 16) rescue nil\n  pbMessage(_INTL(\"Pure white fire surges around the altar — Reshiram unfolds its radiant wings above the Draco Brazier,\
-        \ weighing the truth of your oath!\"))\n  if pbConfirmMessage(_INTL(\"Face Reshiram's White-Flame Trial on :DRAGONS_DEN?\"))\n    Pokemon.play_cry(:RESHIRAM,\
+        \ weighing the truth of your oath!\"))\n  if pbConfirmMessage(_INTL(\"Face Reshiram's White-Flame Trial on Dragon's Den?\"))\n    Pokemon.play_cry(:RESHIRAM,\
         \ 0, 100, 100) rescue nil\n    $game_screen.start_shake(6, 6, 18) rescue nil\n    pf_won = if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n\
         \      Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)\n    else\n      setBattleRule(\"field\", :DRAGONS_DEN)\n      WildBattle.start(:RESHIRAM, 85)\n\
         \    end\n    if pf_won\n    $game_screen.start_flash(Color.new(255, 255, 255, 180), 20) rescue nil\n    pbMessage(_INTL(\"White flame settles like snow across\
@@ -113,7 +113,7 @@ events:
         \ Speak to the White Flame — or to Reshiram itself — when you are ready to be weighed.\"))\n    $game_switches[153] = true\n    $game_variables[140] = 3 if\
         \ $game_variables[140].to_i < 3\n    $game_map.need_refresh = true\n  end\nelsif !$game_switches[154]\n  pbSEPlay(\"Anim/Fire2\", 85, 105) rescue nil\n  $game_screen.start_flash(Color.new(255,\
         \ 252, 245, 180), 16) rescue nil\n  pbMessage(_INTL(\"Pure white fire surges around the altar — Reshiram unfolds its radiant wings above the Draco Brazier,\
-        \ weighing the truth of your oath!\"))\n  if pbConfirmMessage(_INTL(\"Face Reshiram's White-Flame Trial on :DRAGONS_DEN?\"))\n    Pokemon.play_cry(:RESHIRAM,\
+        \ weighing the truth of your oath!\"))\n  if pbConfirmMessage(_INTL(\"Face Reshiram's White-Flame Trial on Dragon's Den?\"))\n    Pokemon.play_cry(:RESHIRAM,\
         \ 0, 100, 100) rescue nil\n    $game_screen.start_shake(6, 6, 18) rescue nil\n    pf_won = if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n\
         \      Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)\n    else\n      setBattleRule(\"field\", :DRAGONS_DEN)\n      WildBattle.start(:RESHIRAM, 85)\n\
         \    end\n    if pf_won\n    $game_screen.start_flash(Color.new(255, 255, 255, 180), 20) rescue nil\n    pbMessage(_INTL(\"White flame settles like snow across\
@@ -137,19 +137,18 @@ events:
     move: fixed
     commands:
     - {script: "if !$game_switches[153]\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Step up to the White-Flame Draco Brazier between us and speak your oath\
-        \ aloud. Say true or say nothing.\"))\nelsif !$game_switches[154]\n  opts = [_INTL(\"Ask about Reshiram\"), _INTL(\"Fly back to Wyrmrest (460)\")]\n  has_930\
-        \ = pbRgssExists?(\"Data/Map930.rxdata\")\n  opts.push(_INTL(\"Fly to the Bone-Carters' Camp (930)\")) if has_930\n  opts.push(_INTL(\"Stay in the Depths\"\
-        ))\n  c = pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Your oath woke the Light Stone's flame. Speak to the brazier — or ride Dreamwing back up when you're\
-        \ ready.\"), opts, opts.length)\n  if c == 0\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Reshiram only weighs those who have spoken truth into the\
-        \ brazier. Bring Fairy, Ground, Rock, or Dragon answers — :DRAGONS_DEN fuels its white fire!\"))\n  elsif c == 1\n    Pokemon.play_cry(:SALAMENCE, 0, 85,\
-        \ 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 460\n      $game_temp.player_new_x = 80\n      $game_temp.player_new_y = 15\n\
-        \      $game_temp.player_new_direction = 4\n      $scene.transfer_player\n    end\n  elsif has_930 && c == 2\n    Pokemon.play_cry(:SALAMENCE, 0, 85, 100)\
-        \ rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 930\n      $game_temp.player_new_x = 21\n      $game_temp.player_new_y = 22\n     \
-        \ $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,happy]Sigrun: Reshiram already\
-        \ flew north for Crownhaven. Meet me inside Wyrmrest's Weighing Hall for your eighteenth Seal!\"))\n  if pbConfirmMessage(_INTL(\"Ride Dreamwing straight\
-        \ back to Wyrmrest (460)?\"))\n    Pokemon.play_cry(:SALAMENCE, 0, 85, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 460\n   \
-        \   $game_temp.player_new_x = 44\n      $game_temp.player_new_y = 16\n      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n \
-        \ end\nend"}
+        \ aloud. Say true or say nothing.\"))\nelsif !$game_switches[154]\n  opts = [_INTL(\"Ask about Reshiram\"), _INTL(\"Fly back to Wyrmrest\")]\n  has_930 =\
+        \ pbRgssExists?(\"Data/Map930.rxdata\")\n  opts.push(_INTL(\"Fly to the Bone-Carters' Camp\")) if has_930\n  opts.push(_INTL(\"Stay in the Depths\"))\n  c\
+        \ = pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Your oath woke the Light Stone's flame. Speak to the brazier — or ride Dreamwing back up when you're ready.\"\
+        ), opts, opts.length)\n  if c == 0\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Reshiram only weighs those who have spoken truth into the brazier.\
+        \ Bring Fairy, Ground, Rock, or Dragon answers — Dragon's Den fuels its white fire!\"))\n  elsif c == 1\n    Pokemon.play_cry(:SALAMENCE, 0, 85, 100) rescue\
+        \ nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 460\n      $game_temp.player_new_x = 80\n      $game_temp.player_new_y = 15\n      $game_temp.player_new_direction\
+        \ = 4\n      $scene.transfer_player\n    end\n  elsif has_930 && c == 2\n    Pokemon.play_cry(:SALAMENCE, 0, 85, 100) rescue nil\n    pbFadeOutIn do\n   \
+        \   $game_temp.player_new_map_id = 930\n      $game_temp.player_new_x = 21\n      $game_temp.player_new_y = 22\n      $game_temp.player_new_direction = 8\n\
+        \      $scene.transfer_player\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,happy]Sigrun: Reshiram already flew north for Crownhaven. Meet me inside\
+        \ Wyrmrest's Weighing Hall for your eighteenth Seal!\"))\n  if pbConfirmMessage(_INTL(\"Ride Dreamwing straight back to Wyrmrest?\"))\n    Pokemon.play_cry(:SALAMENCE,\
+        \ 0, 85, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 460\n      $game_temp.player_new_x = 44\n      $game_temp.player_new_y\
+        \ = 16\n      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  end\nend"}
 - type: event
   name: Rift-Shrine Keeper (AS_LIGHT_STONE_HOME)
   at: [23, 12]

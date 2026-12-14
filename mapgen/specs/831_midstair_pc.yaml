@@ -1706,10 +1706,10 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("MIDSTAIR TELEMETRY — Stormfront winds howling across The Brink (832); Sump water levels fallen 100 yards at The Drownings (821)."))
+    - {script: 'pbMessage(_INTL("MIDSTAIR TELEMETRY — Stormfront winds howling across The Brink; Sump water levels fallen 100 yards at The Drownings."))
 
-        pbMessage(_INTL("FIELD ADVISORY: Hanging Stair & Midstair fight on :SCRAPYARD, The Brink on :STORMFRONT, Drownings on :WATER_SURFACE, and Sunken Aurelia on
-        :UNDERWATER / :CAVE."))
+        pbMessage(_INTL("FIELD ADVISORY: Hanging Stair & Midstair fight on Scrapyard, The Brink on Stormfront, Drownings on Water Surface, and Sunken Aurelia on Underwater
+        / Cave."))
 
         '}
 - type: event
@@ -1720,9 +1720,9 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("MIDSTAIR CLIFFSIDE WAYSTATION BOARD — Act IV Notices:"))
 
-        pbMessage(_INTL("1. HANGING STAIR (820): West catwalk rejoins the switchback descent to The Drownings (821)."))
+        pbMessage(_INTL("1. HANGING STAIR: West catwalk rejoins the switchback descent to The Drownings."))
 
-        pbMessage(_INTL("2. LOWER LIFT DOCK: South terrace cage descends directly into Underveil - Lantern Tiers (420)."))
+        pbMessage(_INTL("2. LOWER LIFT DOCK: South terrace cage descends directly into Underveil - Lantern Tiers."))
 
         pbMessage(_INTL("3. DIVE ADVISORY: Bring HM06 Dive (from Cogsworth Bathysphere Works) before exploring The Drownings and sunken Aurelia!"))
 

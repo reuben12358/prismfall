@@ -94,30 +94,24 @@ events:
   se: Door enter
 - type: event
   name: Cogsworth Supply-Lift Cage
-  at:
-  - 15
-  - 3
+  at: [15, 3]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "pbMessage(_INTL(\"COGSWORTH SUPPLY-LIFT HEAD — Cables groan upward toward Zenith's foundry rim.\"))\nif pbConfirmMessage(_INTL(\"\
-        Ride the cable cage back up to Cogsworth (400)?\"))\npbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-        \ = 400\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y = 62\n  $game_temp.player_new_direction = 2\n \
-        \ $scene.transfer_player\nend\nend"
+    - {script: "pbMessage(_INTL(\"COGSWORTH SUPPLY-LIFT HEAD — Cables groan upward toward Zenith's foundry rim.\"))\nif pbConfirmMessage(_INTL(\"Ride the cable cage\
+        \ back up to Cogsworth?\"))\npbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 400\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y\
+        \ = 62\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend\nend"}
 - type: event
   name: Underveil Descent Lift Cage
-  at:
-  - 20
-  - 36
+  at: [20, 36]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "pbMessage(_INTL(\"UNDERVEILED LOWER LIFT — Lantern glow and coal smoke drift up from the Lantern Tiers below.\"\
-        ))\nif pbConfirmMessage(_INTL(\"Descend the lift shaft to Underveil - Lantern Tiers (420)?\"))\npbSEPlay(\"Door enter\"\
-        , 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 11\n  $game_temp.player_new_y\
-        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend\nend"
+    - {script: "pbMessage(_INTL(\"UNDERVEILED LOWER LIFT — Lantern glow and coal smoke drift up from the Lantern Tiers below.\"))\nif pbConfirmMessage(_INTL(\"Descend\
+        \ the lift shaft to Underveil - Lantern Tiers?\"))\npbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x\
+        \ = 11\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend\nend"}
 - type: event
   name: Rook Calder (Midstair Goodbye)
   at:

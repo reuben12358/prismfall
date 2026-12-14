@@ -1320,651 +1320,330 @@ events:
         end"
 - type: event
   name: Valen
-  at:
-  - 12
-  - 7
+  at: [12, 7]
   pages:
-  - graphic:
-      sprite: VALEN
-      dir: down
+  - graphic: {sprite: VALEN, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[160]\n  if defined?(Prismfall::Trials) && Prismfall::Trials.active?(:PG_ARCEUS)\
-        \ && !$game_switches[294] && !(Prismfall.ruin_route? rescue false)\n    pbMessage(_INTL(\"\
-        The eighteen Wardens kneel around the quiet Concordance Ring, empty-handed,\
-        \ because they want to see.\"))\n    pbMessage(_INTL(\"Arceus: Little light.\
-        \ You came back. I said I would not take what is not given. Will you give\
-        \ me a test?\"))\n    if pbConfirmMessage(_INTL(\"Begin the 18-Plate Convergence\
-        \ battle with Arceus?\"))\n      pf_ring_light if defined?(pf_ring_light)\n\
-        \      setBattleRule(\"field\", :PRISM_ARENA) if defined?(FieldEffects)\n\
-        \      setBattleRule(\"canLose\")\n      pk = Pokemon.new(:ARCEUS, 100)\n\
-        \      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP))\
-        \ rescue nil\n      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1]))\
-        \ ? true : false)\n      if won\n        $game_switches[294] = true\n    \
-        \    (Prismfall::Trials.complete(:PG_ARCEUS) if defined?(Prismfall::Trials))\
-        \ rescue nil\n        pbMessage(_INTL(\"Arceus: Not chained. Not bought. Given.\"\
-        ))\n      end\n    end\n  else\n    pbMessage(_INTL(\"The Concordance Ring\
-        \ lies still beneath clear sunlight pouring through the Prism Oculus.\"))\n\
-        \    if defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"Inspect\
-        \ the Festival Bracket archive or challenge an Exhibition bout?\"))\n    \
-        \  ch = pbMessage(_INTL(\"Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"\
-        ), _INTL(\"Exhibition Match\"), _INTL(\"Step back\")], 3)\n      if ch ==\
-        \ 0\n        Prismfall::Festival.show_bracket rescue nil\n      elsif ch ==\
-        \ 1\n        res = (Prismfall::Festival.exhibition_menu rescue nil)\n    \
-        \    pbMessage(_INTL(\"No exhibitions are scheduled today.\")) if res.nil?\n\
-        \      end\n    end\n  end\nelsif !$game_switches[156]\n  # ---- CH20 DAY\
-        \ 1: THE OPENING CEREMONY & WHITE VISION ----\n  pbMessage(_INTL(\"Dusk inside\
-        \ the Meridian Prism Arena. Forty thousand spectators fill the marble galleries\
-        \ while the Choir chants from the loft.\"))\n  if pbConfirmMessage(_INTL(\"\
-        Begin the Opening Ceremony of the Festival of Champions?\"))\n    (Prismfall::Festival.start(force:\
-        \ true) if defined?(Prismfall::Festival) && !Prismfall::Festival.started?)\
-        \ rescue nil\n    (Prismfall::Festival.set_day(1) if defined?(Prismfall::Festival))\
-        \ rescue nil\n    pbMessage(_INTL(\"One by one, in gym order from Ferrow's\
-        \ Landing to Wyrmrest, eighteen Wardens descend the Sovereign's Stair and\
-        \ seat their Plates inside the Concordance Ring.\"))\n    pf_ring_light if\
-        \ defined?(pf_ring_light)\n    pbMessage(_INTL(\"At the Ring's centre stands\
-        \ Sovereign Valen in white, the cracked Crown on his brow. Slowly, he pulls\
-        \ off his grey glove.\"))\n    pbMessage(_INTL(\"His arm is clear crystal\
-        \ all the way to the shoulder, catching eighteen colours at once. A hush ripples\
-        \ through forty thousand people.\"))\n    pbMessage(_INTL(\"The Choir sings\
-        \ the half-Hymn. The Ring flares in eighteen colours, and the shard inside\
-        \ your chest answers.\"))\n    pf_ceremony_vision(hold: 0.6) if defined?(pf_ceremony_vision)\n\
-        \    pbMessage(_INTL(\"In the blinding white: a vast wheel of light with eighteen\
-        \ empty places — and one eye opening.\"))\n    pbMessage(_INTL(\"???: ...Little\
-        \ light. You have carried me far.\"))\n    if defined?(pf_ceremony_vision_end)\n\
-        \      pf_ceremony_vision_end(12)\n      $game_screen.start_tone_change(Tone.new(6,\
-        \ 5, 6, 0), 16) if $game_screen\n      pbWait(0.8) if defined?(pbWait)\n \
-        \   end\n    pbMessage(_INTL(\"You catch your breath as the white fades. Down\
-        \ on the Ring, Sovereign Valen is looking straight at you. Across the floor,\
-        \ Ilsa pulls off her earmuffs and flinches.\"))\n    if (Prismfall::Choices.get(:ch16_rook)\
-        \ == :hold rescue false)\n      pbMessage(_INTL(\"Suddenly every screen in\
-        \ the arena flickers — Rook's Rotom hijacks the broadcast with Spire footage\
-        \ of Sabine Kroll! Voss barely blinks: \\\"Rogue contractor. The inquiry continues.\\\
-        \"\"))\n    end\n    $game_switches[156] = true\n    $game_variables[141]\
-        \ = 2 if $game_variables[141].to_i < 2\n    pbMessage(_INTL(\"OPENING CEREMONY\
-        \ COMPLETE — Round of 16 opens on the Altar Stage! (Look for the Arena Usher\
-        \ in Lower Crownhaven, and check the Eighteen Gates banners!)\"))\n  end\n\
-        else\n  # ---- LIVE FESTIVAL BRACKET & CH21 SOVEREIGN FINALE ----\n  if defined?(Prismfall::Festival)\n\
-        \    Prismfall::Festival.start(force: true) if !Prismfall::Festival.active?\
-        \ && !Prismfall::Festival.finished?\n    st = Prismfall::Festival.current_stage\n\
-        \    sid = (st ? st[:id] : nil)\n    if sid == :R16\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 2 — ROUND OF 16! Scheduled\
-        \ opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
-        Step onto the Concordance Ring for your Round of 16 match?\"))\n        Prismfall::Festival.set_day(2)\n\
-        \        if Prismfall::Festival.next_match\n          $game_variables[141]\
-        \ = 3 if $game_variables[141].to_i < 3\n          pbMessage(_INTL(\"Altar\
-        \ Stage Herald: Victory in the Round of 16! Visit the Festival Grounds and\
-        \ Memorial Garden on Day 3 before the Quarterfinals!\"))\n        end\n  \
-        \    end\n    elsif sid == :QF\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 4 — QUARTERFINAL! Scheduled\
-        \ opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
-        Step onto the Concordance Ring for your Quarterfinal match?\"))\n        Prismfall::Festival.set_day(4)\n\
-        \        if Prismfall::Festival.next_match\n          $game_variables[141]\
-        \ = 6 if $game_variables[141].to_i < 6\n          pbMessage(_INTL(\"Altar\
-        \ Stage Herald: Semifinalist! Before Day 6, visit Accord Palace and Basilica\
-        \ Square for the Night of Masques and Valen's Audience.\"))\n        end\n\
-        \      end\n    elsif sid == :SF\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 6 — SEMIFINAL! Scheduled\
-        \ opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
-        Step onto the Concordance Ring for the Semifinal against {1}?\", opp))\n \
-        \       Prismfall::Festival.set_day(6)\n        if Prismfall::Festival.next_match\n\
-        \          $game_variables[114] = 5\n          $game_variables[141] = 13 if\
-        \ $game_variables[141].to_i < 13\n          pbMessage(_INTL(\"Quiet settles\
-        \ across forty thousand seats. Ysolde walks out onto the arena floor holding\
-        \ a sealed envelope: Morwen's letter.\"))\n          if (pf_cond(\"flag(:KESTREL_FALLEN)\"\
-        ) rescue false)\n            pbMessage(_INTL(\"Kestrel has already been carried\
-        \ off by Meridian medics, his hand wrapped in white. Ysolde stands on the\
-        \ floor with the unread letter, then tucks it inside her coat.\"))\n     \
-        \     else\n            pbMessage(_INTL(\"Kestrel breaks the wax seal right\
-        \ there on the Ring. The arena screens cut away tactfully to the sky.\"))\n\
-        \            pbMessage(_INTL(\"\\\"Kestrel — I didn't fail. I chose. Be the\
-        \ kind of Vane that's nearest when it matters. I love you more than my seat,\
-        \ more than my name, more than my Plate. — Mum.\\\"\"))\n            pbMessage(_INTL(\"\
-        \\\\pf[KESTREL,sad]Kestrel: ...Then you take him. Take him for both of us.\"\
-        ))\n          end\n          $game_variables[141] = 15\n          $game_variables[102]\
-        \ = 21 if $game_variables[102].to_i < 21\n          pbMessage(_INTL(\"CHAPTER\
-        \ 21 — \\\"SOVEREIGN\\\" BEGINS. Dawn of Day 7 awaits on the Altar Stage.\
-        \ Heal in the Hall of Eighteen Doors before facing Sovereign Valen!\"))\n\
-        \        end\n      end\n    elsif sid == :FINAL\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 7 — THE CHAMPIONSHIP FINAL!\
-        \ {1} awaits inside the Concordance Ring (Player Cap 95 vs. Champion Lv 100,\
-        \ :PRISM_ARENA).\", opp))\n      if pbConfirmMessage(_INTL(\"Begin the Festival\
-        \ Final against {1}?\", opp))\n        $game_variables[102] = 21\n       \
-        \ Prismfall::Festival.set_day(7)\n        if (pf_cond(\"flag(:VALEN_COLLAPSED)\"\
-        ) rescue false)\n          pbMessage(_INTL(\"Valen lies on a stretcher at\
-        \ the Ring's edge. In the centre stands his sworn champion: \\\"He asked me\
-        \ to. Last thing he asked.\\\"\"))\n        else\n          pbMessage(_INTL(\"\
-        Sovereign Valen stands at the heart of the Ring, no glove at all now, clear\
-        \ crystal climbing to his collarbone.\"))\n          pbMessage(_INTL(\"\\\\\
-        pf[VALEN,neutral]Sovereign Valen: Come on, then. Show me there's another door.\"\
-        ))\n        end\n        if Prismfall::Festival.next_match\n          $game_variables[142]\
-        \ = 1\n          pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen: (On\
-        \ one knee, smiling through a ragged breath.) Velmora has a new champion.\"\
-        ))\n          # ---- CORONATION (:ch21_crown) ----\n          pbMessage(_INTL(\"\
-        Valen lifts the cracked Crown from his brow and approaches the Ring's centre\
-        \ while forty thousand rise to their feet.\"))\n          pbMessage(_INTL(\"\
-        \\\\pf[VALEN,neutral]Sovereign Valen: (Very quietly.) I'm sorry. Hold still.\"\
-        ))\n          cc = pbMessage(_INTL(\"Valen raises the Crown above your head.\"\
-        ), [_INTL(\"Kneel.\"), _INTL(\"Stand.\"), _INTL(\"Step back.\")], 1)\n   \
-        \       csym = [:kneel, :stand, :step_back][cc] || :stand\n          pf_choose(:ch21_crown,\
-        \ csym) if defined?(pf_choose)\n          $game_variables[142] = 2\n     \
-        \     # ---- THE HIJACK ----\n          pbMessage(_INTL(\"THE EIGHTEEN PLATES\
-        \ IN THE RING SCREAM!\"))\n          pfm_cutscene(:HJ_RINGS) if defined?(pfm_cutscene)\n\
-        \          pfm_cutscene(:HJ_CRADLE) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_LOCKS)\
-        \ if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_CROWN) if defined?(pfm_cutscene)\n\
-        \          pfm_cutscene(:HJ_DESCENT) if defined?(pfm_cutscene)\n         \
-        \ hj = (defined?(Prismfall::Finale) ? Prismfall::Finale.hijacker : :VOSS)\n\
-        \          if hj == :AURELIUS\n            pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded\
-        \ King Aurelius: Three hundred years later, and my cradle still opens on cue.\"\
-        ))\n          elsif hj == :QUENT\n            pbMessage(_INTL(\"\\\\pf[QUENT,happy]Dr.\
-        \ Quent: Oh, the readings! Oh, Aurelian never let me drive!\"))\n        \
-        \  else\n            pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Aurelian Voss:\
-        \ You carried my key through eighteen doors. Let me show you what it opens.\"\
-        ))\n            pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Aurelian Voss: Stand\
-        \ up. Stand with me. It doesn't have to hurt.\"))\n          end\n       \
-        \   hand_res = (defined?(pf_finale_hand) ? pf_finale_hand : :refused)\n  \
-        \        if hand_res != :concord && hand_res != :game_over\n            $game_variables[142]\
-        \ = 3\n            pbMessage(_INTL(\"Across Velmora, your allies answer —\
-        \ Professor Larch raises her board of eleven lamps!\"))\n            pf_finale_montage(cut:\
-        \ 0.6) if defined?(pf_finale_montage)\n            $game_variables[142] =\
-        \ 4\n            pbMessage(_INTL(\"Directorate officers close in around the\
-        \ cracking Ring! Your partner vaults the barrier beside you — speak again\
-        \ to press the assault!\"))\n          end\n        end\n      end\n    elsif\
-        \ sid == :HIJACK\n      if $game_variables[142].to_i < 5\n        pbMessage(_INTL(\"\
-        The Meridian commanders close around the golden cradle! Time to break through\
-        \ together!\"))\n        if pbConfirmMessage(_INTL(\"Launch the Tag Battle\
-        \ and confront the Engine's operator?\"))\n          won_tag = (defined?(pf_finale_tag_battle)\
-        \ ? pf_finale_tag_battle : true)\n          if won_tag\n            $game_variables[142]\
-        \ = 5\n          else\n            pbMessage(_INTL(\"Regroup and strike again\
-        \ — your allies are still holding the perimeter!\"))\n          end\n    \
-        \    end\n      end\n      if $game_variables[142].to_i >= 5\n        pbMessage(_INTL(\"\
-        The path to the golden cradle is open! Confront the Hijacker (Level Cap 100,\
-        \ :PRISM_ARENA)!\"))\n        if pbConfirmMessage(_INTL(\"Challenge the Hijacker\
-        \ inside the Arbiter Engine?\"))\n          if Prismfall::Festival.next_match\n\
-        \            $game_variables[142] = 6\n            pbMessage(_INTL(\"The harness\
-        \ sparks — and the operator drives its spike straight into the cradle's palm!\
-        \ The sky over Crownhaven splits open like a blinding eye!\"))\n         \
-        \   pfm_cutscene(:CH21_BLEED_SKY) if defined?(pfm_cutscene)\n            pbMessage(_INTL(\"\
-        Arceus is dragged down through the sky, gold chains snapping from all eighteen\
-        \ pylons onto its wheel. Judgment gathers straight above the cradle!\"))\n\
-        \            sv = pbMessage(_INTL(\"Judgment falls toward the harness!\"),\
-        \ [_INTL(\"Shield him with the shard.\"), _INTL(\"Let it judge.\")], 1)\n\
-        \            pf_choose(:ch21_spare_voss, sv == 0 ? :shield : :let_judge) if\
-        \ defined?(pf_choose)\n            $game_variables[142] = 7\n            pbMessage(_INTL(\"\
-        Sovereign Valen steps back into the Concordance Ring, puts the cracked Crown\
-        \ on his head, and grips two pylons — flesh hand and glass hand — holding\
-        \ the Bleed back from forty thousand people.\"))\n            if $game_switches[227]\n\
-        \              pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: (Her hands steady\
-        \ on her father's shoulders.) I've got you. Little owl's got you.\"))\n  \
-        \          end\n            pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign\
-        \ Valen: Go. Free it. I'll hold the door. I've had thirty years of practice.\"\
-        ))\n            $game_variables[142] = 8\n          end\n        end\n   \
-        \   end\n    elsif sid == :ARCEUS\n      pbMessage(_INTL(\"TRUE FINALE — ARCEUS!\
-        \ Eighteen golden locks bind the Creator above the Concordance Ring. Every\
-        \ bar tests the Wardens' consent.\"))\n      if pbConfirmMessage(_INTL(\"\
-        Face Arceus and break the Gilded Chain?\"))\n        if Prismfall::Festival.next_match\n\
-        \          pf_pylons_sync if defined?(pf_pylons_sync)\n          $game_switches[159]\
-        \ = true\n          $game_variables[142] = 9\n          pbMessage(_INTL(\"\
-        The final lock shatters. The Ring goes quiet.\"))\n          pfm_cutscene(:CH21_VALEN_LIGHT)\
-        \ if defined?(pfm_cutscene)\n          if $game_switches[227]\n          \
-        \  pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen: Little owl.\"))\n\
-        \          end\n          pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen:\
-        \ \\\\PN.\"))\n          pbMessage(_INTL(\"His crystal becomes pure morning\
-        \ light, and he is gone. The empty Crown rolls across the marble floor and\
-        \ comes to rest.\"))\n          $game_variables[142] = 10\n          pbMessage(_INTL(\"\
-        The colourless splinter lifts out of your chest without pain and meets the\
-        \ Crown's shard. The Legend Plate is whole for the first time in three hundred\
-        \ years.\"))\n          pbMessage(_INTL(\"Arceus: Little light. You have carried\
-        \ me far. You may give my heart back, and the rest of me with it — or keep\
-        \ what was borrowed and hold this land quiet.\"))\n          pbMessage(_INTL(\"\
-        Arceus: I will not take what is not given. I learned that here.\"))\n    \
-        \      opts = [_INTL(\"\\\"Go home. Take them with you.\\\"\"), _INTL(\"\\\
-        \"I'll keep them. I'll keep everyone safe.\\\"\")]\n          syms = [:return,\
-        \ :keep]\n          if (pf_cond(\"flag(:BORROWED_OPEN)\") rescue false)\n\
-        \            opts.push(_INTL(\"(You hesitate.)\"))\n            syms.push(:borrowed)\n\
-        \          end\n          if (pf_cond(\"flag(:CONCORD_OPEN)\") rescue false)\n\
-        \            opts.push(_INTL(\"\\\"Stay. Stay and power the world.\\\"\"))\n\
-        \            syms.push(:concord)\n          end\n          if (pf_cond(\"\
-        flag(:UNMAKE_OPEN)\") rescue false)\n            opts.push(_INTL(\"\\\"No.\
-        \ No more gods.\\\"\"))\n            syms.push(:unmake)\n          end\n \
-        \         fch = pbMessage(_INTL(\"Speak your answer to Arceus:\"), opts, 1)\n\
-        \          fsym = syms[fch] || :return\n          pf_choose(:ch21_final, fsym)\
-        \ if defined?(pf_choose)\n          $game_variables[142] = 11\n          $game_screen.start_tone_change(Tone.new(6,\
-        \ 5, 6, 0), 20) if $game_screen\n          if defined?(Prismfall) && Prismfall.respond_to?(:trigger_ending)\n\
-        \            $game_variables[142] = 12\n            Prismfall.trigger_ending\n\
-        \          else\n            $game_switches[160] = true\n            $game_variables[142]\
-        \ = 12\n          end\n        end\n      end\n    else\n      pbMessage(_INTL(\"\
-        The Concordance Ring hums softly beneath the Prism Oculus.\"))\n    end\n\
-        \  end\nend"
-  - cond:
-      switch: 160
-    graphic:
-      sprite: NPC 20
-      dir: down
+    - {script: "if $game_switches[160]\n  if defined?(Prismfall::Trials) && Prismfall::Trials.active?(:PG_ARCEUS) && !$game_switches[294] && !(Prismfall.ruin_route?\
+        \ rescue false)\n    pbMessage(_INTL(\"The eighteen Wardens kneel around the quiet Concordance Ring, empty-handed, because they want to see.\"))\n    pbMessage(_INTL(\"\
+        Arceus: Little light. You came back. I said I would not take what is not given. Will you give me a test?\"))\n    if pbConfirmMessage(_INTL(\"Begin the 18-Plate\
+        \ Convergence battle with Arceus?\"))\n      pf_ring_light if defined?(pf_ring_light)\n      setBattleRule(\"field\", :PRISM_ARENA) if defined?(FieldEffects)\n\
+        \      setBattleRule(\"canLose\")\n      pk = Pokemon.new(:ARCEUS, 100)\n      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP))\
+        \ rescue nil\n      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1])) ? true : false)\n      if won\n        $game_switches[294] = true\n\
+        \        (Prismfall::Trials.complete(:PG_ARCEUS) if defined?(Prismfall::Trials)) rescue nil\n        pbMessage(_INTL(\"Arceus: Not chained. Not bought. Given.\"\
+        ))\n      end\n    end\n  else\n    pbMessage(_INTL(\"The Concordance Ring lies still beneath clear sunlight pouring through the Prism Oculus.\"))\n    if\
+        \ defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"Inspect the Festival Bracket archive or challenge an Exhibition bout?\"))\n      ch = pbMessage(_INTL(\"\
+        Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"), _INTL(\"Exhibition Match\"), _INTL(\"Step back\")], 3)\n      if ch == 0\n        Prismfall::Festival.show_bracket\
+        \ rescue nil\n      elsif ch == 1\n        res = (Prismfall::Festival.exhibition_menu rescue nil)\n        pbMessage(_INTL(\"No exhibitions are scheduled\
+        \ today.\")) if res.nil?\n      end\n    end\n  end\nelsif !$game_switches[156]\n  # ---- CH20 DAY 1: THE OPENING CEREMONY & WHITE VISION ----\n  pbMessage(_INTL(\"\
+        Dusk inside the Meridian Prism Arena. Forty thousand spectators fill the marble galleries while the Choir chants from the loft.\"))\n  if pbConfirmMessage(_INTL(\"\
+        Begin the Opening Ceremony of the Festival of Champions?\"))\n    (Prismfall::Festival.start(force: true) if defined?(Prismfall::Festival) && !Prismfall::Festival.started?)\
+        \ rescue nil\n    (Prismfall::Festival.set_day(1) if defined?(Prismfall::Festival)) rescue nil\n    pbMessage(_INTL(\"One by one, in gym order from Ferrow's\
+        \ Landing to Wyrmrest, eighteen Wardens descend the Sovereign's Stair and seat their Plates inside the Concordance Ring.\"))\n    pf_ring_light if defined?(pf_ring_light)\n\
+        \    pbMessage(_INTL(\"At the Ring's centre stands Sovereign Valen in white, the cracked Crown on his brow. Slowly, he pulls off his grey glove.\"))\n   \
+        \ pbMessage(_INTL(\"His arm is clear crystal all the way to the shoulder, catching eighteen colours at once. A hush ripples through forty thousand people.\"\
+        ))\n    pbMessage(_INTL(\"The Choir sings the half-Hymn. The Ring flares in eighteen colours, and the shard inside your chest answers.\"))\n    pf_ceremony_vision(hold:\
+        \ 0.6) if defined?(pf_ceremony_vision)\n    pbMessage(_INTL(\"In the blinding white: a vast wheel of light with eighteen empty places — and one eye opening.\"\
+        ))\n    pbMessage(_INTL(\"???: ...Little light. You have carried me far.\"))\n    if defined?(pf_ceremony_vision_end)\n      pf_ceremony_vision_end(12)\n\
+        \      $game_screen.start_tone_change(Tone.new(6, 5, 6, 0), 16) if $game_screen\n      pbWait(0.8) if defined?(pbWait)\n    end\n    pbMessage(_INTL(\"You\
+        \ catch your breath as the white fades. Down on the Ring, Sovereign Valen is looking straight at you. Across the floor, Ilsa pulls off her earmuffs and flinches.\"\
+        ))\n    if (Prismfall::Choices.get(:ch16_rook) == :hold rescue false)\n      pbMessage(_INTL(\"Suddenly every screen in the arena flickers — Rook's Rotom\
+        \ hijacks the broadcast with Spire footage of Sabine Kroll! Voss barely blinks: \\\"Rogue contractor. The inquiry continues.\\\"\"))\n    end\n    $game_switches[156]\
+        \ = true\n    $game_variables[141] = 2 if $game_variables[141].to_i < 2\n    pbMessage(_INTL(\"OPENING CEREMONY COMPLETE — Round of 16 opens on the Altar\
+        \ Stage! (Look for the Arena Usher in Lower Crownhaven, and check the Eighteen Gates banners!)\"))\n  end\nelse\n  # ---- LIVE FESTIVAL BRACKET & CH21 SOVEREIGN\
+        \ FINALE ----\n  if defined?(Prismfall::Festival)\n    Prismfall::Festival.start(force: true) if !Prismfall::Festival.active? && !Prismfall::Festival.finished?\n\
+        \    st = Prismfall::Festival.current_stage\n    sid = (st ? st[:id] : nil)\n    if sid == :R16\n      opp = Prismfall::Festival.current_opponent_name\n \
+        \     pbMessage(_INTL(\"Altar Stage Herald: DAY 2 — ROUND OF 16! Scheduled opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
+        Step onto the Concordance Ring for your Round of 16 match?\"))\n        Prismfall::Festival.set_day(2)\n        if Prismfall::Festival.next_match\n      \
+        \    $game_variables[141] = 3 if $game_variables[141].to_i < 3\n          pbMessage(_INTL(\"Altar Stage Herald: Victory in the Round of 16! Visit the Festival\
+        \ Grounds and Memorial Garden on Day 3 before the Quarterfinals!\"))\n        end\n      end\n    elsif sid == :QF\n      opp = Prismfall::Festival.current_opponent_name\n\
+        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 4 — QUARTERFINAL! Scheduled opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
+        Step onto the Concordance Ring for your Quarterfinal match?\"))\n        Prismfall::Festival.set_day(4)\n        if Prismfall::Festival.next_match\n     \
+        \     $game_variables[141] = 6 if $game_variables[141].to_i < 6\n          pbMessage(_INTL(\"Altar Stage Herald: Semifinalist! Before Day 6, visit Accord\
+        \ Palace and Basilica Square for the Night of Masques and Valen's Audience.\"))\n        end\n      end\n    elsif sid == :SF\n      opp = Prismfall::Festival.current_opponent_name\n\
+        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 6 — SEMIFINAL! Scheduled opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
+        Step onto the Concordance Ring for the Semifinal against {1}?\", opp))\n        Prismfall::Festival.set_day(6)\n        if Prismfall::Festival.next_match\n\
+        \          $game_variables[114] = 5\n          $game_variables[141] = 13 if $game_variables[141].to_i < 13\n          pbMessage(_INTL(\"Quiet settles across\
+        \ forty thousand seats. Ysolde walks out onto the arena floor holding a sealed envelope: Morwen's letter.\"))\n          if (pf_cond(\"flag(:KESTREL_FALLEN)\"\
+        ) rescue false)\n            pbMessage(_INTL(\"Kestrel has already been carried off by Meridian medics, his hand wrapped in white. Ysolde stands on the floor\
+        \ with the unread letter, then tucks it inside her coat.\"))\n          else\n            pbMessage(_INTL(\"Kestrel breaks the wax seal right there on the\
+        \ Ring. The arena screens cut away tactfully to the sky.\"))\n            pbMessage(_INTL(\"\\\"Kestrel — I didn't fail. I chose. Be the kind of Vane that's\
+        \ nearest when it matters. I love you more than my seat, more than my name, more than my Plate. — Mum.\\\"\"))\n            pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
+        \ ...Then you take him. Take him for both of us.\"))\n          end\n          $game_variables[141] = 15\n          $game_variables[102] = 21 if $game_variables[102].to_i\
+        \ < 21\n          pbMessage(_INTL(\"CHAPTER 21 — \\\"SOVEREIGN\\\" BEGINS. Dawn of Day 7 awaits on the Altar Stage. Heal in the Hall of Eighteen Doors before\
+        \ facing Sovereign Valen!\"))\n        end\n      end\n    elsif sid == :FINAL\n      opp = Prismfall::Festival.current_opponent_name\n      pbMessage(_INTL(\"\
+        Altar Stage Herald: DAY 7 — THE CHAMPIONSHIP FINAL! {1} awaits inside the Concordance Ring (Player Cap 95 vs. Champion Lv 100, Prism Arena).\", opp))\n  \
+        \    if pbConfirmMessage(_INTL(\"Begin the Festival Final against {1}?\", opp))\n        $game_variables[102] = 21\n        Prismfall::Festival.set_day(7)\n\
+        \        if (pf_cond(\"flag(:VALEN_COLLAPSED)\") rescue false)\n          pbMessage(_INTL(\"Valen lies on a stretcher at the Ring's edge. In the centre stands\
+        \ his sworn champion: \\\"He asked me to. Last thing he asked.\\\"\"))\n        else\n          pbMessage(_INTL(\"Sovereign Valen stands at the heart of the\
+        \ Ring, no glove at all now, clear crystal climbing to his collarbone.\"))\n          pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: Come on, then.\
+        \ Show me there's another door.\"))\n        end\n        if Prismfall::Festival.next_match\n          $game_variables[142] = 1\n          pbMessage(_INTL(\"\
+        \\\\pf[VALEN,happy]Sovereign Valen: (On one knee, smiling through a ragged breath.) Velmora has a new champion.\"))\n          # ---- CORONATION (:ch21_crown)\
+        \ ----\n          pbMessage(_INTL(\"Valen lifts the cracked Crown from his brow and approaches the Ring's centre while forty thousand rise to their feet.\"\
+        ))\n          pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: (Very quietly.) I'm sorry. Hold still.\"))\n          cc = pbMessage(_INTL(\"Valen raises\
+        \ the Crown above your head.\"), [_INTL(\"Kneel.\"), _INTL(\"Stand.\"), _INTL(\"Step back.\")], 1)\n          csym = [:kneel, :stand, :step_back][cc] || :stand\n\
+        \          pf_choose(:ch21_crown, csym) if defined?(pf_choose)\n          $game_variables[142] = 2\n          # ---- THE HIJACK ----\n          pbMessage(_INTL(\"\
+        THE EIGHTEEN PLATES IN THE RING SCREAM!\"))\n          pfm_cutscene(:HJ_RINGS) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_CRADLE) if defined?(pfm_cutscene)\n\
+        \          pfm_cutscene(:HJ_LOCKS) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_CROWN) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_DESCENT)\
+        \ if defined?(pfm_cutscene)\n          hj = (defined?(Prismfall::Finale) ? Prismfall::Finale.hijacker : :VOSS)\n          if hj == :AURELIUS\n           \
+        \ pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded King Aurelius: Three hundred years later, and my cradle still opens on cue.\"))\n          elsif hj == :QUENT\n\
+        \            pbMessage(_INTL(\"\\\\pf[QUENT,happy]Dr. Quent: Oh, the readings! Oh, Aurelian never let me drive!\"))\n          else\n            pbMessage(_INTL(\"\
+        \\\\pf[VOSS,neutral]Aurelian Voss: You carried my key through eighteen doors. Let me show you what it opens.\"))\n            pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Aurelian\
+        \ Voss: Stand up. Stand with me. It doesn't have to hurt.\"))\n          end\n          hand_res = (defined?(pf_finale_hand) ? pf_finale_hand : :refused)\n\
+        \          if hand_res != :concord && hand_res != :game_over\n            $game_variables[142] = 3\n            pbMessage(_INTL(\"Across Velmora, your allies\
+        \ answer — Professor Larch raises her board of eleven lamps!\"))\n            pf_finale_montage(cut: 0.6) if defined?(pf_finale_montage)\n            $game_variables[142]\
+        \ = 4\n            pbMessage(_INTL(\"Directorate officers close in around the cracking Ring! Your partner vaults the barrier beside you — speak again to press\
+        \ the assault!\"))\n          end\n        end\n      end\n    elsif sid == :HIJACK\n      if $game_variables[142].to_i < 5\n        pbMessage(_INTL(\"The\
+        \ Meridian commanders close around the golden cradle! Time to break through together!\"))\n        if pbConfirmMessage(_INTL(\"Launch the Tag Battle and confront\
+        \ the Engine's operator?\"))\n          won_tag = (defined?(pf_finale_tag_battle) ? pf_finale_tag_battle : true)\n          if won_tag\n            $game_variables[142]\
+        \ = 5\n          else\n            pbMessage(_INTL(\"Regroup and strike again — your allies are still holding the perimeter!\"))\n          end\n        end\n\
+        \      end\n      if $game_variables[142].to_i >= 5\n        pbMessage(_INTL(\"The path to the golden cradle is open! Confront the Hijacker (Level Cap 100,\
+        \ Prism Arena)!\"))\n        if pbConfirmMessage(_INTL(\"Challenge the Hijacker inside the Arbiter Engine?\"))\n          if Prismfall::Festival.next_match\n\
+        \            $game_variables[142] = 6\n            pbMessage(_INTL(\"The harness sparks — and the operator drives its spike straight into the cradle's palm!\
+        \ The sky over Crownhaven splits open like a blinding eye!\"))\n            pfm_cutscene(:CH21_BLEED_SKY) if defined?(pfm_cutscene)\n            pbMessage(_INTL(\"\
+        Arceus is dragged down through the sky, gold chains snapping from all eighteen pylons onto its wheel. Judgment gathers straight above the cradle!\"))\n  \
+        \          sv = pbMessage(_INTL(\"Judgment falls toward the harness!\"), [_INTL(\"Shield him with the shard.\"), _INTL(\"Let it judge.\")], 1)\n         \
+        \   pf_choose(:ch21_spare_voss, sv == 0 ? :shield : :let_judge) if defined?(pf_choose)\n            $game_variables[142] = 7\n            pbMessage(_INTL(\"\
+        Sovereign Valen steps back into the Concordance Ring, puts the cracked Crown on his head, and grips two pylons — flesh hand and glass hand — holding the Bleed\
+        \ back from forty thousand people.\"))\n            if $game_switches[227]\n              pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: (Her hands steady on\
+        \ her father's shoulders.) I've got you. Little owl's got you.\"))\n            end\n            pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: Go.\
+        \ Free it. I'll hold the door. I've had thirty years of practice.\"))\n            $game_variables[142] = 8\n          end\n        end\n      end\n    elsif\
+        \ sid == :ARCEUS\n      pbMessage(_INTL(\"TRUE FINALE — ARCEUS! Eighteen golden locks bind the Creator above the Concordance Ring. Every bar tests the Wardens'\
+        \ consent.\"))\n      if pbConfirmMessage(_INTL(\"Face Arceus and break the Gilded Chain?\"))\n        if Prismfall::Festival.next_match\n          pf_pylons_sync\
+        \ if defined?(pf_pylons_sync)\n          $game_switches[159] = true\n          $game_variables[142] = 9\n          pbMessage(_INTL(\"The final lock shatters.\
+        \ The Ring goes quiet.\"))\n          pfm_cutscene(:CH21_VALEN_LIGHT) if defined?(pfm_cutscene)\n          if $game_switches[227]\n            pbMessage(_INTL(\"\
+        \\\\pf[VALEN,happy]Sovereign Valen: Little owl.\"))\n          end\n          pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen: \\\\PN.\"))\n        \
+        \  pbMessage(_INTL(\"His crystal becomes pure morning light, and he is gone. The empty Crown rolls across the marble floor and comes to rest.\"))\n      \
+        \    $game_variables[142] = 10\n          pbMessage(_INTL(\"The colourless splinter lifts out of your chest without pain and meets the Crown's shard. The\
+        \ Legend Plate is whole for the first time in three hundred years.\"))\n          pbMessage(_INTL(\"Arceus: Little light. You have carried me far. You may\
+        \ give my heart back, and the rest of me with it — or keep what was borrowed and hold this land quiet.\"))\n          pbMessage(_INTL(\"Arceus: I will not\
+        \ take what is not given. I learned that here.\"))\n          opts = [_INTL(\"\\\"Go home. Take them with you.\\\"\"), _INTL(\"\\\"I'll keep them. I'll keep\
+        \ everyone safe.\\\"\")]\n          syms = [:return, :keep]\n          if (pf_cond(\"flag(:BORROWED_OPEN)\") rescue false)\n            opts.push(_INTL(\"\
+        (You hesitate.)\"))\n            syms.push(:borrowed)\n          end\n          if (pf_cond(\"flag(:CONCORD_OPEN)\") rescue false)\n            opts.push(_INTL(\"\
+        \\\"Stay. Stay and power the world.\\\"\"))\n            syms.push(:concord)\n          end\n          if (pf_cond(\"flag(:UNMAKE_OPEN)\") rescue false)\n\
+        \            opts.push(_INTL(\"\\\"No. No more gods.\\\"\"))\n            syms.push(:unmake)\n          end\n          fch = pbMessage(_INTL(\"Speak your\
+        \ answer to Arceus:\"), opts, 1)\n          fsym = syms[fch] || :return\n          pf_choose(:ch21_final, fsym) if defined?(pf_choose)\n          $game_variables[142]\
+        \ = 11\n          $game_screen.start_tone_change(Tone.new(6, 5, 6, 0), 20) if $game_screen\n          if defined?(Prismfall) && Prismfall.respond_to?(:trigger_ending)\n\
+        \            $game_variables[142] = 12\n            Prismfall.trigger_ending\n          else\n            $game_switches[160] = true\n            $game_variables[142]\
+        \ = 12\n          end\n        end\n      end\n    else\n      pbMessage(_INTL(\"The Concordance Ring hums softly beneath the Prism Oculus.\"))\n    end\n\
+        \  end\nend"}
+  - cond: {switch: 160}
+    graphic: {sprite: NPC 20, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[160]\n  if defined?(Prismfall::Trials) && Prismfall::Trials.active?(:PG_ARCEUS)\
-        \ && !$game_switches[294] && !(Prismfall.ruin_route? rescue false)\n    pbMessage(_INTL(\"\
-        The eighteen Wardens kneel around the quiet Concordance Ring, empty-handed,\
-        \ because they want to see.\"))\n    pbMessage(_INTL(\"Arceus: Little light.\
-        \ You came back. I said I would not take what is not given. Will you give\
-        \ me a test?\"))\n    if pbConfirmMessage(_INTL(\"Begin the 18-Plate Convergence\
-        \ battle with Arceus?\"))\n      pf_ring_light if defined?(pf_ring_light)\n\
-        \      setBattleRule(\"field\", :PRISM_ARENA) if defined?(FieldEffects)\n\
-        \      setBattleRule(\"canLose\")\n      pk = Pokemon.new(:ARCEUS, 100)\n\
-        \      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP))\
-        \ rescue nil\n      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1]))\
-        \ ? true : false)\n      if won\n        $game_switches[294] = true\n    \
-        \    (Prismfall::Trials.complete(:PG_ARCEUS) if defined?(Prismfall::Trials))\
-        \ rescue nil\n        pbMessage(_INTL(\"Arceus: Not chained. Not bought. Given.\"\
-        ))\n      end\n    end\n  else\n    pbMessage(_INTL(\"The Concordance Ring\
-        \ lies still beneath clear sunlight pouring through the Prism Oculus.\"))\n\
-        \    if defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"Inspect\
-        \ the Festival Bracket archive or challenge an Exhibition bout?\"))\n    \
-        \  ch = pbMessage(_INTL(\"Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"\
-        ), _INTL(\"Exhibition Match\"), _INTL(\"Step back\")], 3)\n      if ch ==\
-        \ 0\n        Prismfall::Festival.show_bracket rescue nil\n      elsif ch ==\
-        \ 1\n        res = (Prismfall::Festival.exhibition_menu rescue nil)\n    \
-        \    pbMessage(_INTL(\"No exhibitions are scheduled today.\")) if res.nil?\n\
-        \      end\n    end\n  end\nelsif !$game_switches[156]\n  # ---- CH20 DAY\
-        \ 1: THE OPENING CEREMONY & WHITE VISION ----\n  pbMessage(_INTL(\"Dusk inside\
-        \ the Meridian Prism Arena. Forty thousand spectators fill the marble galleries\
-        \ while the Choir chants from the loft.\"))\n  if pbConfirmMessage(_INTL(\"\
-        Begin the Opening Ceremony of the Festival of Champions?\"))\n    (Prismfall::Festival.start(force:\
-        \ true) if defined?(Prismfall::Festival) && !Prismfall::Festival.started?)\
-        \ rescue nil\n    (Prismfall::Festival.set_day(1) if defined?(Prismfall::Festival))\
-        \ rescue nil\n    pbMessage(_INTL(\"One by one, in gym order from Ferrow's\
-        \ Landing to Wyrmrest, eighteen Wardens descend the Sovereign's Stair and\
-        \ seat their Plates inside the Concordance Ring.\"))\n    pf_ring_light if\
-        \ defined?(pf_ring_light)\n    pbMessage(_INTL(\"At the Ring's centre stands\
-        \ Sovereign Valen in white, the cracked Crown on his brow. Slowly, he pulls\
-        \ off his grey glove.\"))\n    pbMessage(_INTL(\"His arm is clear crystal\
-        \ all the way to the shoulder, catching eighteen colours at once. A hush ripples\
-        \ through forty thousand people.\"))\n    pbMessage(_INTL(\"The Choir sings\
-        \ the half-Hymn. The Ring flares in eighteen colours, and the shard inside\
-        \ your chest answers.\"))\n    pf_ceremony_vision(hold: 0.6) if defined?(pf_ceremony_vision)\n\
-        \    pbMessage(_INTL(\"In the blinding white: a vast wheel of light with eighteen\
-        \ empty places — and one eye opening.\"))\n    pbMessage(_INTL(\"???: ...Little\
-        \ light. You have carried me far.\"))\n    if defined?(pf_ceremony_vision_end)\n\
-        \      pf_ceremony_vision_end(12)\n      $game_screen.start_tone_change(Tone.new(6,\
-        \ 5, 6, 0), 16) if $game_screen\n      pbWait(0.8) if defined?(pbWait)\n \
-        \   end\n    pbMessage(_INTL(\"You catch your breath as the white fades. Down\
-        \ on the Ring, Sovereign Valen is looking straight at you. Across the floor,\
-        \ Ilsa pulls off her earmuffs and flinches.\"))\n    if (Prismfall::Choices.get(:ch16_rook)\
-        \ == :hold rescue false)\n      pbMessage(_INTL(\"Suddenly every screen in\
-        \ the arena flickers — Rook's Rotom hijacks the broadcast with Spire footage\
-        \ of Sabine Kroll! Voss barely blinks: \\\"Rogue contractor. The inquiry continues.\\\
-        \"\"))\n    end\n    $game_switches[156] = true\n    $game_variables[141]\
-        \ = 2 if $game_variables[141].to_i < 2\n    pbMessage(_INTL(\"OPENING CEREMONY\
-        \ COMPLETE — Round of 16 opens on the Altar Stage! (Look for the Arena Usher\
-        \ in Lower Crownhaven, and check the Eighteen Gates banners!)\"))\n  end\n\
-        else\n  # ---- LIVE FESTIVAL BRACKET & CH21 SOVEREIGN FINALE ----\n  if defined?(Prismfall::Festival)\n\
-        \    Prismfall::Festival.start(force: true) if !Prismfall::Festival.active?\
-        \ && !Prismfall::Festival.finished?\n    st = Prismfall::Festival.current_stage\n\
-        \    sid = (st ? st[:id] : nil)\n    if sid == :R16\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 2 — ROUND OF 16! Scheduled\
-        \ opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
-        Step onto the Concordance Ring for your Round of 16 match?\"))\n        Prismfall::Festival.set_day(2)\n\
-        \        if Prismfall::Festival.next_match\n          $game_variables[141]\
-        \ = 3 if $game_variables[141].to_i < 3\n          pbMessage(_INTL(\"Altar\
-        \ Stage Herald: Victory in the Round of 16! Visit the Festival Grounds and\
-        \ Memorial Garden on Day 3 before the Quarterfinals!\"))\n        end\n  \
-        \    end\n    elsif sid == :QF\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 4 — QUARTERFINAL! Scheduled\
-        \ opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
-        Step onto the Concordance Ring for your Quarterfinal match?\"))\n        Prismfall::Festival.set_day(4)\n\
-        \        if Prismfall::Festival.next_match\n          $game_variables[141]\
-        \ = 6 if $game_variables[141].to_i < 6\n          pbMessage(_INTL(\"Altar\
-        \ Stage Herald: Semifinalist! Before Day 6, visit Accord Palace and Basilica\
-        \ Square for the Night of Masques and Valen's Audience.\"))\n        end\n\
-        \      end\n    elsif sid == :SF\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 6 — SEMIFINAL! Scheduled\
-        \ opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
-        Step onto the Concordance Ring for the Semifinal against {1}?\", opp))\n \
-        \       Prismfall::Festival.set_day(6)\n        if Prismfall::Festival.next_match\n\
-        \          $game_variables[114] = 5\n          $game_variables[141] = 13 if\
-        \ $game_variables[141].to_i < 13\n          pbMessage(_INTL(\"Quiet settles\
-        \ across forty thousand seats. Ysolde walks out onto the arena floor holding\
-        \ a sealed envelope: Morwen's letter.\"))\n          if (pf_cond(\"flag(:KESTREL_FALLEN)\"\
-        ) rescue false)\n            pbMessage(_INTL(\"Kestrel has already been carried\
-        \ off by Meridian medics, his hand wrapped in white. Ysolde stands on the\
-        \ floor with the unread letter, then tucks it inside her coat.\"))\n     \
-        \     else\n            pbMessage(_INTL(\"Kestrel breaks the wax seal right\
-        \ there on the Ring. The arena screens cut away tactfully to the sky.\"))\n\
-        \            pbMessage(_INTL(\"\\\"Kestrel — I didn't fail. I chose. Be the\
-        \ kind of Vane that's nearest when it matters. I love you more than my seat,\
-        \ more than my name, more than my Plate. — Mum.\\\"\"))\n            pbMessage(_INTL(\"\
-        \\\\pf[KESTREL,sad]Kestrel: ...Then you take him. Take him for both of us.\"\
-        ))\n          end\n          $game_variables[141] = 15\n          $game_variables[102]\
-        \ = 21 if $game_variables[102].to_i < 21\n          pbMessage(_INTL(\"CHAPTER\
-        \ 21 — \\\"SOVEREIGN\\\" BEGINS. Dawn of Day 7 awaits on the Altar Stage.\
-        \ Heal in the Hall of Eighteen Doors before facing Sovereign Valen!\"))\n\
-        \        end\n      end\n    elsif sid == :FINAL\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 7 — THE CHAMPIONSHIP FINAL!\
-        \ {1} awaits inside the Concordance Ring (Player Cap 95 vs. Champion Lv 100,\
-        \ :PRISM_ARENA).\", opp))\n      if pbConfirmMessage(_INTL(\"Begin the Festival\
-        \ Final against {1}?\", opp))\n        $game_variables[102] = 21\n       \
-        \ Prismfall::Festival.set_day(7)\n        if (pf_cond(\"flag(:VALEN_COLLAPSED)\"\
-        ) rescue false)\n          pbMessage(_INTL(\"Valen lies on a stretcher at\
-        \ the Ring's edge. In the centre stands his sworn champion: \\\"He asked me\
-        \ to. Last thing he asked.\\\"\"))\n        else\n          pbMessage(_INTL(\"\
-        Sovereign Valen stands at the heart of the Ring, no glove at all now, clear\
-        \ crystal climbing to his collarbone.\"))\n          pbMessage(_INTL(\"\\\\\
-        pf[VALEN,neutral]Sovereign Valen: Come on, then. Show me there's another door.\"\
-        ))\n        end\n        if Prismfall::Festival.next_match\n          $game_variables[142]\
-        \ = 1\n          pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen: (On\
-        \ one knee, smiling through a ragged breath.) Velmora has a new champion.\"\
-        ))\n          # ---- CORONATION (:ch21_crown) ----\n          pbMessage(_INTL(\"\
-        Valen lifts the cracked Crown from his brow and approaches the Ring's centre\
-        \ while forty thousand rise to their feet.\"))\n          pbMessage(_INTL(\"\
-        \\\\pf[VALEN,neutral]Sovereign Valen: (Very quietly.) I'm sorry. Hold still.\"\
-        ))\n          cc = pbMessage(_INTL(\"Valen raises the Crown above your head.\"\
-        ), [_INTL(\"Kneel.\"), _INTL(\"Stand.\"), _INTL(\"Step back.\")], 1)\n   \
-        \       csym = [:kneel, :stand, :step_back][cc] || :stand\n          pf_choose(:ch21_crown,\
-        \ csym) if defined?(pf_choose)\n          $game_variables[142] = 2\n     \
-        \     # ---- THE HIJACK ----\n          pbMessage(_INTL(\"THE EIGHTEEN PLATES\
-        \ IN THE RING SCREAM!\"))\n          pfm_cutscene(:HJ_RINGS) if defined?(pfm_cutscene)\n\
-        \          pfm_cutscene(:HJ_CRADLE) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_LOCKS)\
-        \ if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_CROWN) if defined?(pfm_cutscene)\n\
-        \          pfm_cutscene(:HJ_DESCENT) if defined?(pfm_cutscene)\n         \
-        \ hj = (defined?(Prismfall::Finale) ? Prismfall::Finale.hijacker : :VOSS)\n\
-        \          if hj == :AURELIUS\n            pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded\
-        \ King Aurelius: Three hundred years later, and my cradle still opens on cue.\"\
-        ))\n          elsif hj == :QUENT\n            pbMessage(_INTL(\"\\\\pf[QUENT,happy]Dr.\
-        \ Quent: Oh, the readings! Oh, Aurelian never let me drive!\"))\n        \
-        \  else\n            pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Aurelian Voss:\
-        \ You carried my key through eighteen doors. Let me show you what it opens.\"\
-        ))\n            pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Aurelian Voss: Stand\
-        \ up. Stand with me. It doesn't have to hurt.\"))\n          end\n       \
-        \   hand_res = (defined?(pf_finale_hand) ? pf_finale_hand : :refused)\n  \
-        \        if hand_res != :concord && hand_res != :game_over\n            $game_variables[142]\
-        \ = 3\n            pbMessage(_INTL(\"Across Velmora, your allies answer —\
-        \ Professor Larch raises her board of eleven lamps!\"))\n            pf_finale_montage(cut:\
-        \ 0.6) if defined?(pf_finale_montage)\n            $game_variables[142] =\
-        \ 4\n            pbMessage(_INTL(\"Directorate officers close in around the\
-        \ cracking Ring! Your partner vaults the barrier beside you — speak again\
-        \ to press the assault!\"))\n          end\n        end\n      end\n    elsif\
-        \ sid == :HIJACK\n      if $game_variables[142].to_i < 5\n        pbMessage(_INTL(\"\
-        The Meridian commanders close around the golden cradle! Time to break through\
-        \ together!\"))\n        if pbConfirmMessage(_INTL(\"Launch the Tag Battle\
-        \ and confront the Engine's operator?\"))\n          won_tag = (defined?(pf_finale_tag_battle)\
-        \ ? pf_finale_tag_battle : true)\n          if won_tag\n            $game_variables[142]\
-        \ = 5\n          else\n            pbMessage(_INTL(\"Regroup and strike again\
-        \ — your allies are still holding the perimeter!\"))\n          end\n    \
-        \    end\n      end\n      if $game_variables[142].to_i >= 5\n        pbMessage(_INTL(\"\
-        The path to the golden cradle is open! Confront the Hijacker (Level Cap 100,\
-        \ :PRISM_ARENA)!\"))\n        if pbConfirmMessage(_INTL(\"Challenge the Hijacker\
-        \ inside the Arbiter Engine?\"))\n          if Prismfall::Festival.next_match\n\
-        \            $game_variables[142] = 6\n            pbMessage(_INTL(\"The harness\
-        \ sparks — and the operator drives its spike straight into the cradle's palm!\
-        \ The sky over Crownhaven splits open like a blinding eye!\"))\n         \
-        \   pfm_cutscene(:CH21_BLEED_SKY) if defined?(pfm_cutscene)\n            pbMessage(_INTL(\"\
-        Arceus is dragged down through the sky, gold chains snapping from all eighteen\
-        \ pylons onto its wheel. Judgment gathers straight above the cradle!\"))\n\
-        \            sv = pbMessage(_INTL(\"Judgment falls toward the harness!\"),\
-        \ [_INTL(\"Shield him with the shard.\"), _INTL(\"Let it judge.\")], 1)\n\
-        \            pf_choose(:ch21_spare_voss, sv == 0 ? :shield : :let_judge) if\
-        \ defined?(pf_choose)\n            $game_variables[142] = 7\n            pbMessage(_INTL(\"\
-        Sovereign Valen steps back into the Concordance Ring, puts the cracked Crown\
-        \ on his head, and grips two pylons — flesh hand and glass hand — holding\
-        \ the Bleed back from forty thousand people.\"))\n            if $game_switches[227]\n\
-        \              pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: (Her hands steady\
-        \ on her father's shoulders.) I've got you. Little owl's got you.\"))\n  \
-        \          end\n            pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign\
-        \ Valen: Go. Free it. I'll hold the door. I've had thirty years of practice.\"\
-        ))\n            $game_variables[142] = 8\n          end\n        end\n   \
-        \   end\n    elsif sid == :ARCEUS\n      pbMessage(_INTL(\"TRUE FINALE — ARCEUS!\
-        \ Eighteen golden locks bind the Creator above the Concordance Ring. Every\
-        \ bar tests the Wardens' consent.\"))\n      if pbConfirmMessage(_INTL(\"\
-        Face Arceus and break the Gilded Chain?\"))\n        if Prismfall::Festival.next_match\n\
-        \          pf_pylons_sync if defined?(pf_pylons_sync)\n          $game_switches[159]\
-        \ = true\n          $game_variables[142] = 9\n          pbMessage(_INTL(\"\
-        The final lock shatters. The Ring goes quiet.\"))\n          pfm_cutscene(:CH21_VALEN_LIGHT)\
-        \ if defined?(pfm_cutscene)\n          if $game_switches[227]\n          \
-        \  pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen: Little owl.\"))\n\
-        \          end\n          pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen:\
-        \ \\\\PN.\"))\n          pbMessage(_INTL(\"His crystal becomes pure morning\
-        \ light, and he is gone. The empty Crown rolls across the marble floor and\
-        \ comes to rest.\"))\n          $game_variables[142] = 10\n          pbMessage(_INTL(\"\
-        The colourless splinter lifts out of your chest without pain and meets the\
-        \ Crown's shard. The Legend Plate is whole for the first time in three hundred\
-        \ years.\"))\n          pbMessage(_INTL(\"Arceus: Little light. You have carried\
-        \ me far. You may give my heart back, and the rest of me with it — or keep\
-        \ what was borrowed and hold this land quiet.\"))\n          pbMessage(_INTL(\"\
-        Arceus: I will not take what is not given. I learned that here.\"))\n    \
-        \      opts = [_INTL(\"\\\"Go home. Take them with you.\\\"\"), _INTL(\"\\\
-        \"I'll keep them. I'll keep everyone safe.\\\"\")]\n          syms = [:return,\
-        \ :keep]\n          if (pf_cond(\"flag(:BORROWED_OPEN)\") rescue false)\n\
-        \            opts.push(_INTL(\"(You hesitate.)\"))\n            syms.push(:borrowed)\n\
-        \          end\n          if (pf_cond(\"flag(:CONCORD_OPEN)\") rescue false)\n\
-        \            opts.push(_INTL(\"\\\"Stay. Stay and power the world.\\\"\"))\n\
-        \            syms.push(:concord)\n          end\n          if (pf_cond(\"\
-        flag(:UNMAKE_OPEN)\") rescue false)\n            opts.push(_INTL(\"\\\"No.\
-        \ No more gods.\\\"\"))\n            syms.push(:unmake)\n          end\n \
-        \         fch = pbMessage(_INTL(\"Speak your answer to Arceus:\"), opts, 1)\n\
-        \          fsym = syms[fch] || :return\n          pf_choose(:ch21_final, fsym)\
-        \ if defined?(pf_choose)\n          $game_variables[142] = 11\n          $game_screen.start_tone_change(Tone.new(6,\
-        \ 5, 6, 0), 20) if $game_screen\n          if defined?(Prismfall) && Prismfall.respond_to?(:trigger_ending)\n\
-        \            $game_variables[142] = 12\n            Prismfall.trigger_ending\n\
-        \          else\n            $game_switches[160] = true\n            $game_variables[142]\
-        \ = 12\n          end\n        end\n      end\n    else\n      pbMessage(_INTL(\"\
-        The Concordance Ring hums softly beneath the Prism Oculus.\"))\n    end\n\
-        \  end\nend"
+    - {script: "if $game_switches[160]\n  if defined?(Prismfall::Trials) && Prismfall::Trials.active?(:PG_ARCEUS) && !$game_switches[294] && !(Prismfall.ruin_route?\
+        \ rescue false)\n    pbMessage(_INTL(\"The eighteen Wardens kneel around the quiet Concordance Ring, empty-handed, because they want to see.\"))\n    pbMessage(_INTL(\"\
+        Arceus: Little light. You came back. I said I would not take what is not given. Will you give me a test?\"))\n    if pbConfirmMessage(_INTL(\"Begin the 18-Plate\
+        \ Convergence battle with Arceus?\"))\n      pf_ring_light if defined?(pf_ring_light)\n      setBattleRule(\"field\", :PRISM_ARENA) if defined?(FieldEffects)\n\
+        \      setBattleRule(\"canLose\")\n      pk = Pokemon.new(:ARCEUS, 100)\n      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP))\
+        \ rescue nil\n      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1])) ? true : false)\n      if won\n        $game_switches[294] = true\n\
+        \        (Prismfall::Trials.complete(:PG_ARCEUS) if defined?(Prismfall::Trials)) rescue nil\n        pbMessage(_INTL(\"Arceus: Not chained. Not bought. Given.\"\
+        ))\n      end\n    end\n  else\n    pbMessage(_INTL(\"The Concordance Ring lies still beneath clear sunlight pouring through the Prism Oculus.\"))\n    if\
+        \ defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"Inspect the Festival Bracket archive or challenge an Exhibition bout?\"))\n      ch = pbMessage(_INTL(\"\
+        Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"), _INTL(\"Exhibition Match\"), _INTL(\"Step back\")], 3)\n      if ch == 0\n        Prismfall::Festival.show_bracket\
+        \ rescue nil\n      elsif ch == 1\n        res = (Prismfall::Festival.exhibition_menu rescue nil)\n        pbMessage(_INTL(\"No exhibitions are scheduled\
+        \ today.\")) if res.nil?\n      end\n    end\n  end\nelsif !$game_switches[156]\n  # ---- CH20 DAY 1: THE OPENING CEREMONY & WHITE VISION ----\n  pbMessage(_INTL(\"\
+        Dusk inside the Meridian Prism Arena. Forty thousand spectators fill the marble galleries while the Choir chants from the loft.\"))\n  if pbConfirmMessage(_INTL(\"\
+        Begin the Opening Ceremony of the Festival of Champions?\"))\n    (Prismfall::Festival.start(force: true) if defined?(Prismfall::Festival) && !Prismfall::Festival.started?)\
+        \ rescue nil\n    (Prismfall::Festival.set_day(1) if defined?(Prismfall::Festival)) rescue nil\n    pbMessage(_INTL(\"One by one, in gym order from Ferrow's\
+        \ Landing to Wyrmrest, eighteen Wardens descend the Sovereign's Stair and seat their Plates inside the Concordance Ring.\"))\n    pf_ring_light if defined?(pf_ring_light)\n\
+        \    pbMessage(_INTL(\"At the Ring's centre stands Sovereign Valen in white, the cracked Crown on his brow. Slowly, he pulls off his grey glove.\"))\n   \
+        \ pbMessage(_INTL(\"His arm is clear crystal all the way to the shoulder, catching eighteen colours at once. A hush ripples through forty thousand people.\"\
+        ))\n    pbMessage(_INTL(\"The Choir sings the half-Hymn. The Ring flares in eighteen colours, and the shard inside your chest answers.\"))\n    pf_ceremony_vision(hold:\
+        \ 0.6) if defined?(pf_ceremony_vision)\n    pbMessage(_INTL(\"In the blinding white: a vast wheel of light with eighteen empty places — and one eye opening.\"\
+        ))\n    pbMessage(_INTL(\"???: ...Little light. You have carried me far.\"))\n    if defined?(pf_ceremony_vision_end)\n      pf_ceremony_vision_end(12)\n\
+        \      $game_screen.start_tone_change(Tone.new(6, 5, 6, 0), 16) if $game_screen\n      pbWait(0.8) if defined?(pbWait)\n    end\n    pbMessage(_INTL(\"You\
+        \ catch your breath as the white fades. Down on the Ring, Sovereign Valen is looking straight at you. Across the floor, Ilsa pulls off her earmuffs and flinches.\"\
+        ))\n    if (Prismfall::Choices.get(:ch16_rook) == :hold rescue false)\n      pbMessage(_INTL(\"Suddenly every screen in the arena flickers — Rook's Rotom\
+        \ hijacks the broadcast with Spire footage of Sabine Kroll! Voss barely blinks: \\\"Rogue contractor. The inquiry continues.\\\"\"))\n    end\n    $game_switches[156]\
+        \ = true\n    $game_variables[141] = 2 if $game_variables[141].to_i < 2\n    pbMessage(_INTL(\"OPENING CEREMONY COMPLETE — Round of 16 opens on the Altar\
+        \ Stage! (Look for the Arena Usher in Lower Crownhaven, and check the Eighteen Gates banners!)\"))\n  end\nelse\n  # ---- LIVE FESTIVAL BRACKET & CH21 SOVEREIGN\
+        \ FINALE ----\n  if defined?(Prismfall::Festival)\n    Prismfall::Festival.start(force: true) if !Prismfall::Festival.active? && !Prismfall::Festival.finished?\n\
+        \    st = Prismfall::Festival.current_stage\n    sid = (st ? st[:id] : nil)\n    if sid == :R16\n      opp = Prismfall::Festival.current_opponent_name\n \
+        \     pbMessage(_INTL(\"Altar Stage Herald: DAY 2 — ROUND OF 16! Scheduled opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
+        Step onto the Concordance Ring for your Round of 16 match?\"))\n        Prismfall::Festival.set_day(2)\n        if Prismfall::Festival.next_match\n      \
+        \    $game_variables[141] = 3 if $game_variables[141].to_i < 3\n          pbMessage(_INTL(\"Altar Stage Herald: Victory in the Round of 16! Visit the Festival\
+        \ Grounds and Memorial Garden on Day 3 before the Quarterfinals!\"))\n        end\n      end\n    elsif sid == :QF\n      opp = Prismfall::Festival.current_opponent_name\n\
+        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 4 — QUARTERFINAL! Scheduled opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
+        Step onto the Concordance Ring for your Quarterfinal match?\"))\n        Prismfall::Festival.set_day(4)\n        if Prismfall::Festival.next_match\n     \
+        \     $game_variables[141] = 6 if $game_variables[141].to_i < 6\n          pbMessage(_INTL(\"Altar Stage Herald: Semifinalist! Before Day 6, visit Accord\
+        \ Palace and Basilica Square for the Night of Masques and Valen's Audience.\"))\n        end\n      end\n    elsif sid == :SF\n      opp = Prismfall::Festival.current_opponent_name\n\
+        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 6 — SEMIFINAL! Scheduled opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
+        Step onto the Concordance Ring for the Semifinal against {1}?\", opp))\n        Prismfall::Festival.set_day(6)\n        if Prismfall::Festival.next_match\n\
+        \          $game_variables[114] = 5\n          $game_variables[141] = 13 if $game_variables[141].to_i < 13\n          pbMessage(_INTL(\"Quiet settles across\
+        \ forty thousand seats. Ysolde walks out onto the arena floor holding a sealed envelope: Morwen's letter.\"))\n          if (pf_cond(\"flag(:KESTREL_FALLEN)\"\
+        ) rescue false)\n            pbMessage(_INTL(\"Kestrel has already been carried off by Meridian medics, his hand wrapped in white. Ysolde stands on the floor\
+        \ with the unread letter, then tucks it inside her coat.\"))\n          else\n            pbMessage(_INTL(\"Kestrel breaks the wax seal right there on the\
+        \ Ring. The arena screens cut away tactfully to the sky.\"))\n            pbMessage(_INTL(\"\\\"Kestrel — I didn't fail. I chose. Be the kind of Vane that's\
+        \ nearest when it matters. I love you more than my seat, more than my name, more than my Plate. — Mum.\\\"\"))\n            pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
+        \ ...Then you take him. Take him for both of us.\"))\n          end\n          $game_variables[141] = 15\n          $game_variables[102] = 21 if $game_variables[102].to_i\
+        \ < 21\n          pbMessage(_INTL(\"CHAPTER 21 — \\\"SOVEREIGN\\\" BEGINS. Dawn of Day 7 awaits on the Altar Stage. Heal in the Hall of Eighteen Doors before\
+        \ facing Sovereign Valen!\"))\n        end\n      end\n    elsif sid == :FINAL\n      opp = Prismfall::Festival.current_opponent_name\n      pbMessage(_INTL(\"\
+        Altar Stage Herald: DAY 7 — THE CHAMPIONSHIP FINAL! {1} awaits inside the Concordance Ring (Player Cap 95 vs. Champion Lv 100, Prism Arena).\", opp))\n  \
+        \    if pbConfirmMessage(_INTL(\"Begin the Festival Final against {1}?\", opp))\n        $game_variables[102] = 21\n        Prismfall::Festival.set_day(7)\n\
+        \        if (pf_cond(\"flag(:VALEN_COLLAPSED)\") rescue false)\n          pbMessage(_INTL(\"Valen lies on a stretcher at the Ring's edge. In the centre stands\
+        \ his sworn champion: \\\"He asked me to. Last thing he asked.\\\"\"))\n        else\n          pbMessage(_INTL(\"Sovereign Valen stands at the heart of the\
+        \ Ring, no glove at all now, clear crystal climbing to his collarbone.\"))\n          pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: Come on, then.\
+        \ Show me there's another door.\"))\n        end\n        if Prismfall::Festival.next_match\n          $game_variables[142] = 1\n          pbMessage(_INTL(\"\
+        \\\\pf[VALEN,happy]Sovereign Valen: (On one knee, smiling through a ragged breath.) Velmora has a new champion.\"))\n          # ---- CORONATION (:ch21_crown)\
+        \ ----\n          pbMessage(_INTL(\"Valen lifts the cracked Crown from his brow and approaches the Ring's centre while forty thousand rise to their feet.\"\
+        ))\n          pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: (Very quietly.) I'm sorry. Hold still.\"))\n          cc = pbMessage(_INTL(\"Valen raises\
+        \ the Crown above your head.\"), [_INTL(\"Kneel.\"), _INTL(\"Stand.\"), _INTL(\"Step back.\")], 1)\n          csym = [:kneel, :stand, :step_back][cc] || :stand\n\
+        \          pf_choose(:ch21_crown, csym) if defined?(pf_choose)\n          $game_variables[142] = 2\n          # ---- THE HIJACK ----\n          pbMessage(_INTL(\"\
+        THE EIGHTEEN PLATES IN THE RING SCREAM!\"))\n          pfm_cutscene(:HJ_RINGS) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_CRADLE) if defined?(pfm_cutscene)\n\
+        \          pfm_cutscene(:HJ_LOCKS) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_CROWN) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_DESCENT)\
+        \ if defined?(pfm_cutscene)\n          hj = (defined?(Prismfall::Finale) ? Prismfall::Finale.hijacker : :VOSS)\n          if hj == :AURELIUS\n           \
+        \ pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded King Aurelius: Three hundred years later, and my cradle still opens on cue.\"))\n          elsif hj == :QUENT\n\
+        \            pbMessage(_INTL(\"\\\\pf[QUENT,happy]Dr. Quent: Oh, the readings! Oh, Aurelian never let me drive!\"))\n          else\n            pbMessage(_INTL(\"\
+        \\\\pf[VOSS,neutral]Aurelian Voss: You carried my key through eighteen doors. Let me show you what it opens.\"))\n            pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Aurelian\
+        \ Voss: Stand up. Stand with me. It doesn't have to hurt.\"))\n          end\n          hand_res = (defined?(pf_finale_hand) ? pf_finale_hand : :refused)\n\
+        \          if hand_res != :concord && hand_res != :game_over\n            $game_variables[142] = 3\n            pbMessage(_INTL(\"Across Velmora, your allies\
+        \ answer — Professor Larch raises her board of eleven lamps!\"))\n            pf_finale_montage(cut: 0.6) if defined?(pf_finale_montage)\n            $game_variables[142]\
+        \ = 4\n            pbMessage(_INTL(\"Directorate officers close in around the cracking Ring! Your partner vaults the barrier beside you — speak again to press\
+        \ the assault!\"))\n          end\n        end\n      end\n    elsif sid == :HIJACK\n      if $game_variables[142].to_i < 5\n        pbMessage(_INTL(\"The\
+        \ Meridian commanders close around the golden cradle! Time to break through together!\"))\n        if pbConfirmMessage(_INTL(\"Launch the Tag Battle and confront\
+        \ the Engine's operator?\"))\n          won_tag = (defined?(pf_finale_tag_battle) ? pf_finale_tag_battle : true)\n          if won_tag\n            $game_variables[142]\
+        \ = 5\n          else\n            pbMessage(_INTL(\"Regroup and strike again — your allies are still holding the perimeter!\"))\n          end\n        end\n\
+        \      end\n      if $game_variables[142].to_i >= 5\n        pbMessage(_INTL(\"The path to the golden cradle is open! Confront the Hijacker (Level Cap 100,\
+        \ Prism Arena)!\"))\n        if pbConfirmMessage(_INTL(\"Challenge the Hijacker inside the Arbiter Engine?\"))\n          if Prismfall::Festival.next_match\n\
+        \            $game_variables[142] = 6\n            pbMessage(_INTL(\"The harness sparks — and the operator drives its spike straight into the cradle's palm!\
+        \ The sky over Crownhaven splits open like a blinding eye!\"))\n            pfm_cutscene(:CH21_BLEED_SKY) if defined?(pfm_cutscene)\n            pbMessage(_INTL(\"\
+        Arceus is dragged down through the sky, gold chains snapping from all eighteen pylons onto its wheel. Judgment gathers straight above the cradle!\"))\n  \
+        \          sv = pbMessage(_INTL(\"Judgment falls toward the harness!\"), [_INTL(\"Shield him with the shard.\"), _INTL(\"Let it judge.\")], 1)\n         \
+        \   pf_choose(:ch21_spare_voss, sv == 0 ? :shield : :let_judge) if defined?(pf_choose)\n            $game_variables[142] = 7\n            pbMessage(_INTL(\"\
+        Sovereign Valen steps back into the Concordance Ring, puts the cracked Crown on his head, and grips two pylons — flesh hand and glass hand — holding the Bleed\
+        \ back from forty thousand people.\"))\n            if $game_switches[227]\n              pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: (Her hands steady on\
+        \ her father's shoulders.) I've got you. Little owl's got you.\"))\n            end\n            pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: Go.\
+        \ Free it. I'll hold the door. I've had thirty years of practice.\"))\n            $game_variables[142] = 8\n          end\n        end\n      end\n    elsif\
+        \ sid == :ARCEUS\n      pbMessage(_INTL(\"TRUE FINALE — ARCEUS! Eighteen golden locks bind the Creator above the Concordance Ring. Every bar tests the Wardens'\
+        \ consent.\"))\n      if pbConfirmMessage(_INTL(\"Face Arceus and break the Gilded Chain?\"))\n        if Prismfall::Festival.next_match\n          pf_pylons_sync\
+        \ if defined?(pf_pylons_sync)\n          $game_switches[159] = true\n          $game_variables[142] = 9\n          pbMessage(_INTL(\"The final lock shatters.\
+        \ The Ring goes quiet.\"))\n          pfm_cutscene(:CH21_VALEN_LIGHT) if defined?(pfm_cutscene)\n          if $game_switches[227]\n            pbMessage(_INTL(\"\
+        \\\\pf[VALEN,happy]Sovereign Valen: Little owl.\"))\n          end\n          pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen: \\\\PN.\"))\n        \
+        \  pbMessage(_INTL(\"His crystal becomes pure morning light, and he is gone. The empty Crown rolls across the marble floor and comes to rest.\"))\n      \
+        \    $game_variables[142] = 10\n          pbMessage(_INTL(\"The colourless splinter lifts out of your chest without pain and meets the Crown's shard. The\
+        \ Legend Plate is whole for the first time in three hundred years.\"))\n          pbMessage(_INTL(\"Arceus: Little light. You have carried me far. You may\
+        \ give my heart back, and the rest of me with it — or keep what was borrowed and hold this land quiet.\"))\n          pbMessage(_INTL(\"Arceus: I will not\
+        \ take what is not given. I learned that here.\"))\n          opts = [_INTL(\"\\\"Go home. Take them with you.\\\"\"), _INTL(\"\\\"I'll keep them. I'll keep\
+        \ everyone safe.\\\"\")]\n          syms = [:return, :keep]\n          if (pf_cond(\"flag(:BORROWED_OPEN)\") rescue false)\n            opts.push(_INTL(\"\
+        (You hesitate.)\"))\n            syms.push(:borrowed)\n          end\n          if (pf_cond(\"flag(:CONCORD_OPEN)\") rescue false)\n            opts.push(_INTL(\"\
+        \\\"Stay. Stay and power the world.\\\"\"))\n            syms.push(:concord)\n          end\n          if (pf_cond(\"flag(:UNMAKE_OPEN)\") rescue false)\n\
+        \            opts.push(_INTL(\"\\\"No. No more gods.\\\"\"))\n            syms.push(:unmake)\n          end\n          fch = pbMessage(_INTL(\"Speak your\
+        \ answer to Arceus:\"), opts, 1)\n          fsym = syms[fch] || :return\n          pf_choose(:ch21_final, fsym) if defined?(pf_choose)\n          $game_variables[142]\
+        \ = 11\n          $game_screen.start_tone_change(Tone.new(6, 5, 6, 0), 20) if $game_screen\n          if defined?(Prismfall) && Prismfall.respond_to?(:trigger_ending)\n\
+        \            $game_variables[142] = 12\n            Prismfall.trigger_ending\n          else\n            $game_switches[160] = true\n            $game_variables[142]\
+        \ = 12\n          end\n        end\n      end\n    else\n      pbMessage(_INTL(\"The Concordance Ring hums softly beneath the Prism Oculus.\"))\n    end\n\
+        \  end\nend"}
 - type: event
   name: Altar of the Blessing
-  at:
-  - 12
-  - 5
+  at: [12, 5]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[160]\n  if defined?(Prismfall::Trials) && Prismfall::Trials.active?(:PG_ARCEUS)\
-        \ && !$game_switches[294] && !(Prismfall.ruin_route? rescue false)\n    pbMessage(_INTL(\"\
-        The eighteen Wardens kneel around the quiet Concordance Ring, empty-handed,\
-        \ because they want to see.\"))\n    pbMessage(_INTL(\"Arceus: Little light.\
-        \ You came back. I said I would not take what is not given. Will you give\
-        \ me a test?\"))\n    if pbConfirmMessage(_INTL(\"Begin the 18-Plate Convergence\
-        \ battle with Arceus?\"))\n      pf_ring_light if defined?(pf_ring_light)\n\
-        \      setBattleRule(\"field\", :PRISM_ARENA) if defined?(FieldEffects)\n\
-        \      setBattleRule(\"canLose\")\n      pk = Pokemon.new(:ARCEUS, 100)\n\
-        \      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP))\
-        \ rescue nil\n      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1]))\
-        \ ? true : false)\n      if won\n        $game_switches[294] = true\n    \
-        \    (Prismfall::Trials.complete(:PG_ARCEUS) if defined?(Prismfall::Trials))\
-        \ rescue nil\n        pbMessage(_INTL(\"Arceus: Not chained. Not bought. Given.\"\
-        ))\n      end\n    end\n  else\n    pbMessage(_INTL(\"The Concordance Ring\
-        \ lies still beneath clear sunlight pouring through the Prism Oculus.\"))\n\
-        \    if defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"Inspect\
-        \ the Festival Bracket archive or challenge an Exhibition bout?\"))\n    \
-        \  ch = pbMessage(_INTL(\"Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"\
-        ), _INTL(\"Exhibition Match\"), _INTL(\"Step back\")], 3)\n      if ch ==\
-        \ 0\n        Prismfall::Festival.show_bracket rescue nil\n      elsif ch ==\
-        \ 1\n        res = (Prismfall::Festival.exhibition_menu rescue nil)\n    \
-        \    pbMessage(_INTL(\"No exhibitions are scheduled today.\")) if res.nil?\n\
-        \      end\n    end\n  end\nelsif !$game_switches[156]\n  # ---- CH20 DAY\
-        \ 1: THE OPENING CEREMONY & WHITE VISION ----\n  pbMessage(_INTL(\"Dusk inside\
-        \ the Meridian Prism Arena. Forty thousand spectators fill the marble galleries\
-        \ while the Choir chants from the loft.\"))\n  if pbConfirmMessage(_INTL(\"\
-        Begin the Opening Ceremony of the Festival of Champions?\"))\n    (Prismfall::Festival.start(force:\
-        \ true) if defined?(Prismfall::Festival) && !Prismfall::Festival.started?)\
-        \ rescue nil\n    (Prismfall::Festival.set_day(1) if defined?(Prismfall::Festival))\
-        \ rescue nil\n    pbMessage(_INTL(\"One by one, in gym order from Ferrow's\
-        \ Landing to Wyrmrest, eighteen Wardens descend the Sovereign's Stair and\
-        \ seat their Plates inside the Concordance Ring.\"))\n    pf_ring_light if\
-        \ defined?(pf_ring_light)\n    pbMessage(_INTL(\"At the Ring's centre stands\
-        \ Sovereign Valen in white, the cracked Crown on his brow. Slowly, he pulls\
-        \ off his grey glove.\"))\n    pbMessage(_INTL(\"His arm is clear crystal\
-        \ all the way to the shoulder, catching eighteen colours at once. A hush ripples\
-        \ through forty thousand people.\"))\n    pbMessage(_INTL(\"The Choir sings\
-        \ the half-Hymn. The Ring flares in eighteen colours, and the shard inside\
-        \ your chest answers.\"))\n    pf_ceremony_vision(hold: 0.6) if defined?(pf_ceremony_vision)\n\
-        \    pbMessage(_INTL(\"In the blinding white: a vast wheel of light with eighteen\
-        \ empty places — and one eye opening.\"))\n    pbMessage(_INTL(\"???: ...Little\
-        \ light. You have carried me far.\"))\n    if defined?(pf_ceremony_vision_end)\n\
-        \      pf_ceremony_vision_end(12)\n      $game_screen.start_tone_change(Tone.new(6,\
-        \ 5, 6, 0), 16) if $game_screen\n      pbWait(0.8) if defined?(pbWait)\n \
-        \   end\n    pbMessage(_INTL(\"You catch your breath as the white fades. Down\
-        \ on the Ring, Sovereign Valen is looking straight at you. Across the floor,\
-        \ Ilsa pulls off her earmuffs and flinches.\"))\n    if (Prismfall::Choices.get(:ch16_rook)\
-        \ == :hold rescue false)\n      pbMessage(_INTL(\"Suddenly every screen in\
-        \ the arena flickers — Rook's Rotom hijacks the broadcast with Spire footage\
-        \ of Sabine Kroll! Voss barely blinks: \\\"Rogue contractor. The inquiry continues.\\\
-        \"\"))\n    end\n    $game_switches[156] = true\n    $game_variables[141]\
-        \ = 2 if $game_variables[141].to_i < 2\n    pbMessage(_INTL(\"OPENING CEREMONY\
-        \ COMPLETE — Round of 16 opens on the Altar Stage! (Look for the Arena Usher\
-        \ in Lower Crownhaven, and check the Eighteen Gates banners!)\"))\n  end\n\
-        else\n  # ---- LIVE FESTIVAL BRACKET & CH21 SOVEREIGN FINALE ----\n  if defined?(Prismfall::Festival)\n\
-        \    Prismfall::Festival.start(force: true) if !Prismfall::Festival.active?\
-        \ && !Prismfall::Festival.finished?\n    st = Prismfall::Festival.current_stage\n\
-        \    sid = (st ? st[:id] : nil)\n    if sid == :R16\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 2 — ROUND OF 16! Scheduled\
-        \ opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
-        Step onto the Concordance Ring for your Round of 16 match?\"))\n        Prismfall::Festival.set_day(2)\n\
-        \        if Prismfall::Festival.next_match\n          $game_variables[141]\
-        \ = 3 if $game_variables[141].to_i < 3\n          pbMessage(_INTL(\"Altar\
-        \ Stage Herald: Victory in the Round of 16! Visit the Festival Grounds and\
-        \ Memorial Garden on Day 3 before the Quarterfinals!\"))\n        end\n  \
-        \    end\n    elsif sid == :QF\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 4 — QUARTERFINAL! Scheduled\
-        \ opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
-        Step onto the Concordance Ring for your Quarterfinal match?\"))\n        Prismfall::Festival.set_day(4)\n\
-        \        if Prismfall::Festival.next_match\n          $game_variables[141]\
-        \ = 6 if $game_variables[141].to_i < 6\n          pbMessage(_INTL(\"Altar\
-        \ Stage Herald: Semifinalist! Before Day 6, visit Accord Palace and Basilica\
-        \ Square for the Night of Masques and Valen's Audience.\"))\n        end\n\
-        \      end\n    elsif sid == :SF\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 6 — SEMIFINAL! Scheduled\
-        \ opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
-        Step onto the Concordance Ring for the Semifinal against {1}?\", opp))\n \
-        \       Prismfall::Festival.set_day(6)\n        if Prismfall::Festival.next_match\n\
-        \          $game_variables[114] = 5\n          $game_variables[141] = 13 if\
-        \ $game_variables[141].to_i < 13\n          pbMessage(_INTL(\"Quiet settles\
-        \ across forty thousand seats. Ysolde walks out onto the arena floor holding\
-        \ a sealed envelope: Morwen's letter.\"))\n          if (pf_cond(\"flag(:KESTREL_FALLEN)\"\
-        ) rescue false)\n            pbMessage(_INTL(\"Kestrel has already been carried\
-        \ off by Meridian medics, his hand wrapped in white. Ysolde stands on the\
-        \ floor with the unread letter, then tucks it inside her coat.\"))\n     \
-        \     else\n            pbMessage(_INTL(\"Kestrel breaks the wax seal right\
-        \ there on the Ring. The arena screens cut away tactfully to the sky.\"))\n\
-        \            pbMessage(_INTL(\"\\\"Kestrel — I didn't fail. I chose. Be the\
-        \ kind of Vane that's nearest when it matters. I love you more than my seat,\
-        \ more than my name, more than my Plate. — Mum.\\\"\"))\n            pbMessage(_INTL(\"\
-        \\\\pf[KESTREL,sad]Kestrel: ...Then you take him. Take him for both of us.\"\
-        ))\n          end\n          $game_variables[141] = 15\n          $game_variables[102]\
-        \ = 21 if $game_variables[102].to_i < 21\n          pbMessage(_INTL(\"CHAPTER\
-        \ 21 — \\\"SOVEREIGN\\\" BEGINS. Dawn of Day 7 awaits on the Altar Stage.\
-        \ Heal in the Hall of Eighteen Doors before facing Sovereign Valen!\"))\n\
-        \        end\n      end\n    elsif sid == :FINAL\n      opp = Prismfall::Festival.current_opponent_name\n\
-        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 7 — THE CHAMPIONSHIP FINAL!\
-        \ {1} awaits inside the Concordance Ring (Player Cap 95 vs. Champion Lv 100,\
-        \ :PRISM_ARENA).\", opp))\n      if pbConfirmMessage(_INTL(\"Begin the Festival\
-        \ Final against {1}?\", opp))\n        $game_variables[102] = 21\n       \
-        \ Prismfall::Festival.set_day(7)\n        if (pf_cond(\"flag(:VALEN_COLLAPSED)\"\
-        ) rescue false)\n          pbMessage(_INTL(\"Valen lies on a stretcher at\
-        \ the Ring's edge. In the centre stands his sworn champion: \\\"He asked me\
-        \ to. Last thing he asked.\\\"\"))\n        else\n          pbMessage(_INTL(\"\
-        Sovereign Valen stands at the heart of the Ring, no glove at all now, clear\
-        \ crystal climbing to his collarbone.\"))\n          pbMessage(_INTL(\"\\\\\
-        pf[VALEN,neutral]Sovereign Valen: Come on, then. Show me there's another door.\"\
-        ))\n        end\n        if Prismfall::Festival.next_match\n          $game_variables[142]\
-        \ = 1\n          pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen: (On\
-        \ one knee, smiling through a ragged breath.) Velmora has a new champion.\"\
-        ))\n          # ---- CORONATION (:ch21_crown) ----\n          pbMessage(_INTL(\"\
-        Valen lifts the cracked Crown from his brow and approaches the Ring's centre\
-        \ while forty thousand rise to their feet.\"))\n          pbMessage(_INTL(\"\
-        \\\\pf[VALEN,neutral]Sovereign Valen: (Very quietly.) I'm sorry. Hold still.\"\
-        ))\n          cc = pbMessage(_INTL(\"Valen raises the Crown above your head.\"\
-        ), [_INTL(\"Kneel.\"), _INTL(\"Stand.\"), _INTL(\"Step back.\")], 1)\n   \
-        \       csym = [:kneel, :stand, :step_back][cc] || :stand\n          pf_choose(:ch21_crown,\
-        \ csym) if defined?(pf_choose)\n          $game_variables[142] = 2\n     \
-        \     # ---- THE HIJACK ----\n          pbMessage(_INTL(\"THE EIGHTEEN PLATES\
-        \ IN THE RING SCREAM!\"))\n          pfm_cutscene(:HJ_RINGS) if defined?(pfm_cutscene)\n\
-        \          pfm_cutscene(:HJ_CRADLE) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_LOCKS)\
-        \ if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_CROWN) if defined?(pfm_cutscene)\n\
-        \          pfm_cutscene(:HJ_DESCENT) if defined?(pfm_cutscene)\n         \
-        \ hj = (defined?(Prismfall::Finale) ? Prismfall::Finale.hijacker : :VOSS)\n\
-        \          if hj == :AURELIUS\n            pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded\
-        \ King Aurelius: Three hundred years later, and my cradle still opens on cue.\"\
-        ))\n          elsif hj == :QUENT\n            pbMessage(_INTL(\"\\\\pf[QUENT,happy]Dr.\
-        \ Quent: Oh, the readings! Oh, Aurelian never let me drive!\"))\n        \
-        \  else\n            pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Aurelian Voss:\
-        \ You carried my key through eighteen doors. Let me show you what it opens.\"\
-        ))\n            pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Aurelian Voss: Stand\
-        \ up. Stand with me. It doesn't have to hurt.\"))\n          end\n       \
-        \   hand_res = (defined?(pf_finale_hand) ? pf_finale_hand : :refused)\n  \
-        \        if hand_res != :concord && hand_res != :game_over\n            $game_variables[142]\
-        \ = 3\n            pbMessage(_INTL(\"Across Velmora, your allies answer —\
-        \ Professor Larch raises her board of eleven lamps!\"))\n            pf_finale_montage(cut:\
-        \ 0.6) if defined?(pf_finale_montage)\n            $game_variables[142] =\
-        \ 4\n            pbMessage(_INTL(\"Directorate officers close in around the\
-        \ cracking Ring! Your partner vaults the barrier beside you — speak again\
-        \ to press the assault!\"))\n          end\n        end\n      end\n    elsif\
-        \ sid == :HIJACK\n      if $game_variables[142].to_i < 5\n        pbMessage(_INTL(\"\
-        The Meridian commanders close around the golden cradle! Time to break through\
-        \ together!\"))\n        if pbConfirmMessage(_INTL(\"Launch the Tag Battle\
-        \ and confront the Engine's operator?\"))\n          won_tag = (defined?(pf_finale_tag_battle)\
-        \ ? pf_finale_tag_battle : true)\n          if won_tag\n            $game_variables[142]\
-        \ = 5\n          else\n            pbMessage(_INTL(\"Regroup and strike again\
-        \ — your allies are still holding the perimeter!\"))\n          end\n    \
-        \    end\n      end\n      if $game_variables[142].to_i >= 5\n        pbMessage(_INTL(\"\
-        The path to the golden cradle is open! Confront the Hijacker (Level Cap 100,\
-        \ :PRISM_ARENA)!\"))\n        if pbConfirmMessage(_INTL(\"Challenge the Hijacker\
-        \ inside the Arbiter Engine?\"))\n          if Prismfall::Festival.next_match\n\
-        \            $game_variables[142] = 6\n            pbMessage(_INTL(\"The harness\
-        \ sparks — and the operator drives its spike straight into the cradle's palm!\
-        \ The sky over Crownhaven splits open like a blinding eye!\"))\n         \
-        \   pfm_cutscene(:CH21_BLEED_SKY) if defined?(pfm_cutscene)\n            pbMessage(_INTL(\"\
-        Arceus is dragged down through the sky, gold chains snapping from all eighteen\
-        \ pylons onto its wheel. Judgment gathers straight above the cradle!\"))\n\
-        \            sv = pbMessage(_INTL(\"Judgment falls toward the harness!\"),\
-        \ [_INTL(\"Shield him with the shard.\"), _INTL(\"Let it judge.\")], 1)\n\
-        \            pf_choose(:ch21_spare_voss, sv == 0 ? :shield : :let_judge) if\
-        \ defined?(pf_choose)\n            $game_variables[142] = 7\n            pbMessage(_INTL(\"\
-        Sovereign Valen steps back into the Concordance Ring, puts the cracked Crown\
-        \ on his head, and grips two pylons — flesh hand and glass hand — holding\
-        \ the Bleed back from forty thousand people.\"))\n            if $game_switches[227]\n\
-        \              pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: (Her hands steady\
-        \ on her father's shoulders.) I've got you. Little owl's got you.\"))\n  \
-        \          end\n            pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign\
-        \ Valen: Go. Free it. I'll hold the door. I've had thirty years of practice.\"\
-        ))\n            $game_variables[142] = 8\n          end\n        end\n   \
-        \   end\n    elsif sid == :ARCEUS\n      pbMessage(_INTL(\"TRUE FINALE — ARCEUS!\
-        \ Eighteen golden locks bind the Creator above the Concordance Ring. Every\
-        \ bar tests the Wardens' consent.\"))\n      if pbConfirmMessage(_INTL(\"\
-        Face Arceus and break the Gilded Chain?\"))\n        if Prismfall::Festival.next_match\n\
-        \          pf_pylons_sync if defined?(pf_pylons_sync)\n          $game_switches[159]\
-        \ = true\n          $game_variables[142] = 9\n          pbMessage(_INTL(\"\
-        The final lock shatters. The Ring goes quiet.\"))\n          pfm_cutscene(:CH21_VALEN_LIGHT)\
-        \ if defined?(pfm_cutscene)\n          if $game_switches[227]\n          \
-        \  pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen: Little owl.\"))\n\
-        \          end\n          pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen:\
-        \ \\\\PN.\"))\n          pbMessage(_INTL(\"His crystal becomes pure morning\
-        \ light, and he is gone. The empty Crown rolls across the marble floor and\
-        \ comes to rest.\"))\n          $game_variables[142] = 10\n          pbMessage(_INTL(\"\
-        The colourless splinter lifts out of your chest without pain and meets the\
-        \ Crown's shard. The Legend Plate is whole for the first time in three hundred\
-        \ years.\"))\n          pbMessage(_INTL(\"Arceus: Little light. You have carried\
-        \ me far. You may give my heart back, and the rest of me with it — or keep\
-        \ what was borrowed and hold this land quiet.\"))\n          pbMessage(_INTL(\"\
-        Arceus: I will not take what is not given. I learned that here.\"))\n    \
-        \      opts = [_INTL(\"\\\"Go home. Take them with you.\\\"\"), _INTL(\"\\\
-        \"I'll keep them. I'll keep everyone safe.\\\"\")]\n          syms = [:return,\
-        \ :keep]\n          if (pf_cond(\"flag(:BORROWED_OPEN)\") rescue false)\n\
-        \            opts.push(_INTL(\"(You hesitate.)\"))\n            syms.push(:borrowed)\n\
-        \          end\n          if (pf_cond(\"flag(:CONCORD_OPEN)\") rescue false)\n\
-        \            opts.push(_INTL(\"\\\"Stay. Stay and power the world.\\\"\"))\n\
-        \            syms.push(:concord)\n          end\n          if (pf_cond(\"\
-        flag(:UNMAKE_OPEN)\") rescue false)\n            opts.push(_INTL(\"\\\"No.\
-        \ No more gods.\\\"\"))\n            syms.push(:unmake)\n          end\n \
-        \         fch = pbMessage(_INTL(\"Speak your answer to Arceus:\"), opts, 1)\n\
-        \          fsym = syms[fch] || :return\n          pf_choose(:ch21_final, fsym)\
-        \ if defined?(pf_choose)\n          $game_variables[142] = 11\n          $game_screen.start_tone_change(Tone.new(6,\
-        \ 5, 6, 0), 20) if $game_screen\n          if defined?(Prismfall) && Prismfall.respond_to?(:trigger_ending)\n\
-        \            $game_variables[142] = 12\n            Prismfall.trigger_ending\n\
-        \          else\n            $game_switches[160] = true\n            $game_variables[142]\
-        \ = 12\n          end\n        end\n      end\n    else\n      pbMessage(_INTL(\"\
-        The Concordance Ring hums softly beneath the Prism Oculus.\"))\n    end\n\
-        \  end\nend"
+    - {script: "if $game_switches[160]\n  if defined?(Prismfall::Trials) && Prismfall::Trials.active?(:PG_ARCEUS) && !$game_switches[294] && !(Prismfall.ruin_route?\
+        \ rescue false)\n    pbMessage(_INTL(\"The eighteen Wardens kneel around the quiet Concordance Ring, empty-handed, because they want to see.\"))\n    pbMessage(_INTL(\"\
+        Arceus: Little light. You came back. I said I would not take what is not given. Will you give me a test?\"))\n    if pbConfirmMessage(_INTL(\"Begin the 18-Plate\
+        \ Convergence battle with Arceus?\"))\n      pf_ring_light if defined?(pf_ring_light)\n      setBattleRule(\"field\", :PRISM_ARENA) if defined?(FieldEffects)\n\
+        \      setBattleRule(\"canLose\")\n      pk = Pokemon.new(:ARCEUS, 100)\n      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP))\
+        \ rescue nil\n      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1])) ? true : false)\n      if won\n        $game_switches[294] = true\n\
+        \        (Prismfall::Trials.complete(:PG_ARCEUS) if defined?(Prismfall::Trials)) rescue nil\n        pbMessage(_INTL(\"Arceus: Not chained. Not bought. Given.\"\
+        ))\n      end\n    end\n  else\n    pbMessage(_INTL(\"The Concordance Ring lies still beneath clear sunlight pouring through the Prism Oculus.\"))\n    if\
+        \ defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"Inspect the Festival Bracket archive or challenge an Exhibition bout?\"))\n      ch = pbMessage(_INTL(\"\
+        Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"), _INTL(\"Exhibition Match\"), _INTL(\"Step back\")], 3)\n      if ch == 0\n        Prismfall::Festival.show_bracket\
+        \ rescue nil\n      elsif ch == 1\n        res = (Prismfall::Festival.exhibition_menu rescue nil)\n        pbMessage(_INTL(\"No exhibitions are scheduled\
+        \ today.\")) if res.nil?\n      end\n    end\n  end\nelsif !$game_switches[156]\n  # ---- CH20 DAY 1: THE OPENING CEREMONY & WHITE VISION ----\n  pbMessage(_INTL(\"\
+        Dusk inside the Meridian Prism Arena. Forty thousand spectators fill the marble galleries while the Choir chants from the loft.\"))\n  if pbConfirmMessage(_INTL(\"\
+        Begin the Opening Ceremony of the Festival of Champions?\"))\n    (Prismfall::Festival.start(force: true) if defined?(Prismfall::Festival) && !Prismfall::Festival.started?)\
+        \ rescue nil\n    (Prismfall::Festival.set_day(1) if defined?(Prismfall::Festival)) rescue nil\n    pbMessage(_INTL(\"One by one, in gym order from Ferrow's\
+        \ Landing to Wyrmrest, eighteen Wardens descend the Sovereign's Stair and seat their Plates inside the Concordance Ring.\"))\n    pf_ring_light if defined?(pf_ring_light)\n\
+        \    pbMessage(_INTL(\"At the Ring's centre stands Sovereign Valen in white, the cracked Crown on his brow. Slowly, he pulls off his grey glove.\"))\n   \
+        \ pbMessage(_INTL(\"His arm is clear crystal all the way to the shoulder, catching eighteen colours at once. A hush ripples through forty thousand people.\"\
+        ))\n    pbMessage(_INTL(\"The Choir sings the half-Hymn. The Ring flares in eighteen colours, and the shard inside your chest answers.\"))\n    pf_ceremony_vision(hold:\
+        \ 0.6) if defined?(pf_ceremony_vision)\n    pbMessage(_INTL(\"In the blinding white: a vast wheel of light with eighteen empty places — and one eye opening.\"\
+        ))\n    pbMessage(_INTL(\"???: ...Little light. You have carried me far.\"))\n    if defined?(pf_ceremony_vision_end)\n      pf_ceremony_vision_end(12)\n\
+        \      $game_screen.start_tone_change(Tone.new(6, 5, 6, 0), 16) if $game_screen\n      pbWait(0.8) if defined?(pbWait)\n    end\n    pbMessage(_INTL(\"You\
+        \ catch your breath as the white fades. Down on the Ring, Sovereign Valen is looking straight at you. Across the floor, Ilsa pulls off her earmuffs and flinches.\"\
+        ))\n    if (Prismfall::Choices.get(:ch16_rook) == :hold rescue false)\n      pbMessage(_INTL(\"Suddenly every screen in the arena flickers — Rook's Rotom\
+        \ hijacks the broadcast with Spire footage of Sabine Kroll! Voss barely blinks: \\\"Rogue contractor. The inquiry continues.\\\"\"))\n    end\n    $game_switches[156]\
+        \ = true\n    $game_variables[141] = 2 if $game_variables[141].to_i < 2\n    pbMessage(_INTL(\"OPENING CEREMONY COMPLETE — Round of 16 opens on the Altar\
+        \ Stage! (Look for the Arena Usher in Lower Crownhaven, and check the Eighteen Gates banners!)\"))\n  end\nelse\n  # ---- LIVE FESTIVAL BRACKET & CH21 SOVEREIGN\
+        \ FINALE ----\n  if defined?(Prismfall::Festival)\n    Prismfall::Festival.start(force: true) if !Prismfall::Festival.active? && !Prismfall::Festival.finished?\n\
+        \    st = Prismfall::Festival.current_stage\n    sid = (st ? st[:id] : nil)\n    if sid == :R16\n      opp = Prismfall::Festival.current_opponent_name\n \
+        \     pbMessage(_INTL(\"Altar Stage Herald: DAY 2 — ROUND OF 16! Scheduled opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
+        Step onto the Concordance Ring for your Round of 16 match?\"))\n        Prismfall::Festival.set_day(2)\n        if Prismfall::Festival.next_match\n      \
+        \    $game_variables[141] = 3 if $game_variables[141].to_i < 3\n          pbMessage(_INTL(\"Altar Stage Herald: Victory in the Round of 16! Visit the Festival\
+        \ Grounds and Memorial Garden on Day 3 before the Quarterfinals!\"))\n        end\n      end\n    elsif sid == :QF\n      opp = Prismfall::Festival.current_opponent_name\n\
+        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 4 — QUARTERFINAL! Scheduled opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
+        Step onto the Concordance Ring for your Quarterfinal match?\"))\n        Prismfall::Festival.set_day(4)\n        if Prismfall::Festival.next_match\n     \
+        \     $game_variables[141] = 6 if $game_variables[141].to_i < 6\n          pbMessage(_INTL(\"Altar Stage Herald: Semifinalist! Before Day 6, visit Accord\
+        \ Palace and Basilica Square for the Night of Masques and Valen's Audience.\"))\n        end\n      end\n    elsif sid == :SF\n      opp = Prismfall::Festival.current_opponent_name\n\
+        \      pbMessage(_INTL(\"Altar Stage Herald: DAY 6 — SEMIFINAL! Scheduled opponent: {1} (Level Cap 95, no Bag items).\", opp))\n      if pbConfirmMessage(_INTL(\"\
+        Step onto the Concordance Ring for the Semifinal against {1}?\", opp))\n        Prismfall::Festival.set_day(6)\n        if Prismfall::Festival.next_match\n\
+        \          $game_variables[114] = 5\n          $game_variables[141] = 13 if $game_variables[141].to_i < 13\n          pbMessage(_INTL(\"Quiet settles across\
+        \ forty thousand seats. Ysolde walks out onto the arena floor holding a sealed envelope: Morwen's letter.\"))\n          if (pf_cond(\"flag(:KESTREL_FALLEN)\"\
+        ) rescue false)\n            pbMessage(_INTL(\"Kestrel has already been carried off by Meridian medics, his hand wrapped in white. Ysolde stands on the floor\
+        \ with the unread letter, then tucks it inside her coat.\"))\n          else\n            pbMessage(_INTL(\"Kestrel breaks the wax seal right there on the\
+        \ Ring. The arena screens cut away tactfully to the sky.\"))\n            pbMessage(_INTL(\"\\\"Kestrel — I didn't fail. I chose. Be the kind of Vane that's\
+        \ nearest when it matters. I love you more than my seat, more than my name, more than my Plate. — Mum.\\\"\"))\n            pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
+        \ ...Then you take him. Take him for both of us.\"))\n          end\n          $game_variables[141] = 15\n          $game_variables[102] = 21 if $game_variables[102].to_i\
+        \ < 21\n          pbMessage(_INTL(\"CHAPTER 21 — \\\"SOVEREIGN\\\" BEGINS. Dawn of Day 7 awaits on the Altar Stage. Heal in the Hall of Eighteen Doors before\
+        \ facing Sovereign Valen!\"))\n        end\n      end\n    elsif sid == :FINAL\n      opp = Prismfall::Festival.current_opponent_name\n      pbMessage(_INTL(\"\
+        Altar Stage Herald: DAY 7 — THE CHAMPIONSHIP FINAL! {1} awaits inside the Concordance Ring (Player Cap 95 vs. Champion Lv 100, Prism Arena).\", opp))\n  \
+        \    if pbConfirmMessage(_INTL(\"Begin the Festival Final against {1}?\", opp))\n        $game_variables[102] = 21\n        Prismfall::Festival.set_day(7)\n\
+        \        if (pf_cond(\"flag(:VALEN_COLLAPSED)\") rescue false)\n          pbMessage(_INTL(\"Valen lies on a stretcher at the Ring's edge. In the centre stands\
+        \ his sworn champion: \\\"He asked me to. Last thing he asked.\\\"\"))\n        else\n          pbMessage(_INTL(\"Sovereign Valen stands at the heart of the\
+        \ Ring, no glove at all now, clear crystal climbing to his collarbone.\"))\n          pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: Come on, then.\
+        \ Show me there's another door.\"))\n        end\n        if Prismfall::Festival.next_match\n          $game_variables[142] = 1\n          pbMessage(_INTL(\"\
+        \\\\pf[VALEN,happy]Sovereign Valen: (On one knee, smiling through a ragged breath.) Velmora has a new champion.\"))\n          # ---- CORONATION (:ch21_crown)\
+        \ ----\n          pbMessage(_INTL(\"Valen lifts the cracked Crown from his brow and approaches the Ring's centre while forty thousand rise to their feet.\"\
+        ))\n          pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: (Very quietly.) I'm sorry. Hold still.\"))\n          cc = pbMessage(_INTL(\"Valen raises\
+        \ the Crown above your head.\"), [_INTL(\"Kneel.\"), _INTL(\"Stand.\"), _INTL(\"Step back.\")], 1)\n          csym = [:kneel, :stand, :step_back][cc] || :stand\n\
+        \          pf_choose(:ch21_crown, csym) if defined?(pf_choose)\n          $game_variables[142] = 2\n          # ---- THE HIJACK ----\n          pbMessage(_INTL(\"\
+        THE EIGHTEEN PLATES IN THE RING SCREAM!\"))\n          pfm_cutscene(:HJ_RINGS) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_CRADLE) if defined?(pfm_cutscene)\n\
+        \          pfm_cutscene(:HJ_LOCKS) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_CROWN) if defined?(pfm_cutscene)\n          pfm_cutscene(:HJ_DESCENT)\
+        \ if defined?(pfm_cutscene)\n          hj = (defined?(Prismfall::Finale) ? Prismfall::Finale.hijacker : :VOSS)\n          if hj == :AURELIUS\n           \
+        \ pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded King Aurelius: Three hundred years later, and my cradle still opens on cue.\"))\n          elsif hj == :QUENT\n\
+        \            pbMessage(_INTL(\"\\\\pf[QUENT,happy]Dr. Quent: Oh, the readings! Oh, Aurelian never let me drive!\"))\n          else\n            pbMessage(_INTL(\"\
+        \\\\pf[VOSS,neutral]Aurelian Voss: You carried my key through eighteen doors. Let me show you what it opens.\"))\n            pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Aurelian\
+        \ Voss: Stand up. Stand with me. It doesn't have to hurt.\"))\n          end\n          hand_res = (defined?(pf_finale_hand) ? pf_finale_hand : :refused)\n\
+        \          if hand_res != :concord && hand_res != :game_over\n            $game_variables[142] = 3\n            pbMessage(_INTL(\"Across Velmora, your allies\
+        \ answer — Professor Larch raises her board of eleven lamps!\"))\n            pf_finale_montage(cut: 0.6) if defined?(pf_finale_montage)\n            $game_variables[142]\
+        \ = 4\n            pbMessage(_INTL(\"Directorate officers close in around the cracking Ring! Your partner vaults the barrier beside you — speak again to press\
+        \ the assault!\"))\n          end\n        end\n      end\n    elsif sid == :HIJACK\n      if $game_variables[142].to_i < 5\n        pbMessage(_INTL(\"The\
+        \ Meridian commanders close around the golden cradle! Time to break through together!\"))\n        if pbConfirmMessage(_INTL(\"Launch the Tag Battle and confront\
+        \ the Engine's operator?\"))\n          won_tag = (defined?(pf_finale_tag_battle) ? pf_finale_tag_battle : true)\n          if won_tag\n            $game_variables[142]\
+        \ = 5\n          else\n            pbMessage(_INTL(\"Regroup and strike again — your allies are still holding the perimeter!\"))\n          end\n        end\n\
+        \      end\n      if $game_variables[142].to_i >= 5\n        pbMessage(_INTL(\"The path to the golden cradle is open! Confront the Hijacker (Level Cap 100,\
+        \ Prism Arena)!\"))\n        if pbConfirmMessage(_INTL(\"Challenge the Hijacker inside the Arbiter Engine?\"))\n          if Prismfall::Festival.next_match\n\
+        \            $game_variables[142] = 6\n            pbMessage(_INTL(\"The harness sparks — and the operator drives its spike straight into the cradle's palm!\
+        \ The sky over Crownhaven splits open like a blinding eye!\"))\n            pfm_cutscene(:CH21_BLEED_SKY) if defined?(pfm_cutscene)\n            pbMessage(_INTL(\"\
+        Arceus is dragged down through the sky, gold chains snapping from all eighteen pylons onto its wheel. Judgment gathers straight above the cradle!\"))\n  \
+        \          sv = pbMessage(_INTL(\"Judgment falls toward the harness!\"), [_INTL(\"Shield him with the shard.\"), _INTL(\"Let it judge.\")], 1)\n         \
+        \   pf_choose(:ch21_spare_voss, sv == 0 ? :shield : :let_judge) if defined?(pf_choose)\n            $game_variables[142] = 7\n            pbMessage(_INTL(\"\
+        Sovereign Valen steps back into the Concordance Ring, puts the cracked Crown on his head, and grips two pylons — flesh hand and glass hand — holding the Bleed\
+        \ back from forty thousand people.\"))\n            if $game_switches[227]\n              pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: (Her hands steady on\
+        \ her father's shoulders.) I've got you. Little owl's got you.\"))\n            end\n            pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: Go.\
+        \ Free it. I'll hold the door. I've had thirty years of practice.\"))\n            $game_variables[142] = 8\n          end\n        end\n      end\n    elsif\
+        \ sid == :ARCEUS\n      pbMessage(_INTL(\"TRUE FINALE — ARCEUS! Eighteen golden locks bind the Creator above the Concordance Ring. Every bar tests the Wardens'\
+        \ consent.\"))\n      if pbConfirmMessage(_INTL(\"Face Arceus and break the Gilded Chain?\"))\n        if Prismfall::Festival.next_match\n          pf_pylons_sync\
+        \ if defined?(pf_pylons_sync)\n          $game_switches[159] = true\n          $game_variables[142] = 9\n          pbMessage(_INTL(\"The final lock shatters.\
+        \ The Ring goes quiet.\"))\n          pfm_cutscene(:CH21_VALEN_LIGHT) if defined?(pfm_cutscene)\n          if $game_switches[227]\n            pbMessage(_INTL(\"\
+        \\\\pf[VALEN,happy]Sovereign Valen: Little owl.\"))\n          end\n          pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen: \\\\PN.\"))\n        \
+        \  pbMessage(_INTL(\"His crystal becomes pure morning light, and he is gone. The empty Crown rolls across the marble floor and comes to rest.\"))\n      \
+        \    $game_variables[142] = 10\n          pbMessage(_INTL(\"The colourless splinter lifts out of your chest without pain and meets the Crown's shard. The\
+        \ Legend Plate is whole for the first time in three hundred years.\"))\n          pbMessage(_INTL(\"Arceus: Little light. You have carried me far. You may\
+        \ give my heart back, and the rest of me with it — or keep what was borrowed and hold this land quiet.\"))\n          pbMessage(_INTL(\"Arceus: I will not\
+        \ take what is not given. I learned that here.\"))\n          opts = [_INTL(\"\\\"Go home. Take them with you.\\\"\"), _INTL(\"\\\"I'll keep them. I'll keep\
+        \ everyone safe.\\\"\")]\n          syms = [:return, :keep]\n          if (pf_cond(\"flag(:BORROWED_OPEN)\") rescue false)\n            opts.push(_INTL(\"\
+        (You hesitate.)\"))\n            syms.push(:borrowed)\n          end\n          if (pf_cond(\"flag(:CONCORD_OPEN)\") rescue false)\n            opts.push(_INTL(\"\
+        \\\"Stay. Stay and power the world.\\\"\"))\n            syms.push(:concord)\n          end\n          if (pf_cond(\"flag(:UNMAKE_OPEN)\") rescue false)\n\
+        \            opts.push(_INTL(\"\\\"No. No more gods.\\\"\"))\n            syms.push(:unmake)\n          end\n          fch = pbMessage(_INTL(\"Speak your\
+        \ answer to Arceus:\"), opts, 1)\n          fsym = syms[fch] || :return\n          pf_choose(:ch21_final, fsym) if defined?(pf_choose)\n          $game_variables[142]\
+        \ = 11\n          $game_screen.start_tone_change(Tone.new(6, 5, 6, 0), 20) if $game_screen\n          if defined?(Prismfall) && Prismfall.respond_to?(:trigger_ending)\n\
+        \            $game_variables[142] = 12\n            Prismfall.trigger_ending\n          else\n            $game_switches[160] = true\n            $game_variables[142]\
+        \ = 12\n          end\n        end\n      end\n    else\n      pbMessage(_INTL(\"The Concordance Ring hums softly beneath the Prism Oculus.\"))\n    end\n\
+        \  end\nend"}
 - type: event
   name: Cradle
   at:

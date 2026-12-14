@@ -74,8 +74,8 @@ events:
     trigger: action
     commands:
     - {script: "pbMessage(_INTL(\"SAHAR'S BRASS DIVE-BELL WINCH — Thick steel hawser rises into the sunlit green water toward Underveil's Sump Docks.\"))\nif pbConfirmMessage(_INTL(\"\
-        Signal Edda to winch you back up to Underveil - Sump Docks (424)?\"))\n  pbSEPlay(\"Door exit\", 80, 100)\n  pbFadeOutIn do\n    $PokemonGlobal.diving = false\
-        \ if $PokemonGlobal\n    $PokemonGlobal.surfing = false if $PokemonGlobal\n    pbUpdateVehicle if defined?(pbUpdateVehicle)\n    $game_temp.player_new_map_id\
+        Signal Edda to winch you back up to Underveil - Sump Docks?\"))\n  pbSEPlay(\"Door exit\", 80, 100)\n  pbFadeOutIn do\n    $PokemonGlobal.diving = false if\
+        \ $PokemonGlobal\n    $PokemonGlobal.surfing = false if $PokemonGlobal\n    pbUpdateVehicle if defined?(pbUpdateVehicle)\n    $game_temp.player_new_map_id\
         \ = 424\n    $game_temp.player_new_x = 23\n    $game_temp.player_new_y = 27\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
         end"}
 - type: event
@@ -123,10 +123,10 @@ events:
     commands:
     - {script: "n = ($game_switches[572] ? 1 : 0) + ($game_switches[573] ? 1 : 0) + ($game_switches[574] ? 1 : 0)\nif n > 0\n  $game_variables[571] = 30\n  pbMessage(_INTL(\"\
         Drained water from the Air Halls above has formed #{n}/3 pressurized air pockets down here! Breath refilled.\"))\n  if pbConfirmMessage(_INTL(\"Swim straight\
-        \ up the open floodgate shaft into Aurelia - Air Halls (825)?\"))\n    pbSEPlay(\"Door enter\", 80, 100)\n    pbFadeOutIn do\n      $game_temp.player_new_map_id\
+        \ up the open floodgate shaft into Aurelia - Air Halls?\"))\n    pbSEPlay(\"Door enter\", 80, 100)\n    pbFadeOutIn do\n      $game_temp.player_new_map_id\
         \ = 825\n      $game_temp.player_new_x = 24\n      $game_temp.player_new_y = 34\n      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n\
-        \    end\n  end\nelse\n  pbMessage(_INTL(\"A sealed bronze drainage shaft drops down from the Air Halls (825) overhead. Opening floodgates above will release\
-        \ air pockets here.\"))\nend"}
+        \    end\n  end\nelse\n  pbMessage(_INTL(\"A sealed bronze drainage shaft drops down from the Air Halls overhead. Opening floodgates above will release air\
+        \ pockets here.\"))\nend"}
 - type: event
   name: 'Mega Stone: GYARADOSITE'
   at: [14, 24]
@@ -190,7 +190,7 @@ events:
         \ the Glass.\"))\nelsif !$player || $player.badge_count < 16\n  pbMessage(_INTL(\"A faint, clear song echoes across the flooded lower gallery beside a gentle\
         \ Lapras. (Edda's divers say this sanctuary awakens after Gym 16.)\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania.\
         \ This city isn't dead. It's *waiting*.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Don't romanticise a drowned tyrant's vault, Amy. ...Wait.\
-        \ Another challenger? Let's see if you deserve to walk deeper.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on :WATER_SURFACE?\"\
+        \ Another challenger? Let's see if you deserve to walk deeper.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"\
         ))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
         \ \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: The water says\
         \ you won. Take Deliverer's calf with you — and this Assault Vest. Keep listening for what waits behind the Glass.\"))\n      pbReceiveItem(:ASSAULTVEST)\n\
@@ -211,7 +211,7 @@ events:
         \ the Glass.\"))\nelsif !$player || $player.badge_count < 16\n  pbMessage(_INTL(\"A faint, clear song echoes across the flooded lower gallery beside a gentle\
         \ Lapras. (Edda's divers say this sanctuary awakens after Gym 16.)\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania.\
         \ This city isn't dead. It's *waiting*.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Don't romanticise a drowned tyrant's vault, Amy. ...Wait.\
-        \ Another challenger? Let's see if you deserve to walk deeper.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on :WATER_SURFACE?\"\
+        \ Another challenger? Let's see if you deserve to walk deeper.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"\
         ))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
         \ \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: The water says\
         \ you won. Take Deliverer's calf with you — and this Assault Vest. Keep listening for what waits behind the Glass.\"))\n      pbReceiveItem(:ASSAULTVEST)\n\
@@ -232,7 +232,7 @@ events:
         \ the Glass.\"))\nelsif !$player || $player.badge_count < 16\n  pbMessage(_INTL(\"A faint, clear song echoes across the flooded lower gallery beside a gentle\
         \ Lapras. (Edda's divers say this sanctuary awakens after Gym 16.)\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania.\
         \ This city isn't dead. It's *waiting*.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Don't romanticise a drowned tyrant's vault, Amy. ...Wait.\
-        \ Another challenger? Let's see if you deserve to walk deeper.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on :WATER_SURFACE?\"\
+        \ Another challenger? Let's see if you deserve to walk deeper.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"\
         ))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
         \ \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: The water says\
         \ you won. Take Deliverer's calf with you — and this Assault Vest. Keep listening for what waits behind the Glass.\"))\n      pbReceiveItem(:ASSAULTVEST)\n\

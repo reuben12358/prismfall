@@ -135,9 +135,9 @@ events:
     trigger: action
     commands:
     - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:WEAVER)\n    pbMessage(_INTL(\"Weaver Maud: Clean pattern, not a single dropped stitch! Elowen's pavilion\
-        \ salutes you.\"))\n  elsif pbConfirmMessage(_INTL(\"Weaver Maud (Grounds Ladder #1 — Elowen, :SILKWOOD): Fresh off Briarwick's looms! Ready to test your\
-        \ threads?\"))\n    pf_ladder(:WEAVER)\n  else\n    pbMessage(_INTL(\"The Elowen Pavilion's challenge flag remains raised whenever you wish to climb the Grounds\
-        \ Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Weaver Maud: Clean pattern, not a single dropped stitch! Elowen's pavilion salutes you.\"))\nend"}
+        \ salutes you.\"))\n  elsif pbConfirmMessage(_INTL(\"Weaver Maud (Grounds Ladder #1 — Elowen, Silkwood): Fresh off Briarwick's looms! Ready to test your threads?\"\
+        ))\n    pf_ladder(:WEAVER)\n  else\n    pbMessage(_INTL(\"The Elowen Pavilion's challenge flag remains raised whenever you wish to climb the Grounds Ladder.\"\
+        ))\n  end\nelse\n  pbMessage(_INTL(\"Weaver Maud: Clean pattern, not a single dropped stitch! Elowen's pavilion salutes you.\"))\nend"}
 - type: event
   name: Harpooner Sten
   at: [14, 29]
@@ -146,7 +146,7 @@ events:
     trigger: action
     commands:
     - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:HARPOONER)\n    pbMessage(_INTL('Harpooner Sten: Steady footing even on black ice — well fought!'))\n\
-        \  elsif pbConfirmMessage(_INTL(\"Harpooner Sten (Grounds Ladder #2 — Isenmar, :FROZEN_LAKE): Rimeholt steel against Crownhaven's brightest! Step onto the\
+        \  elsif pbConfirmMessage(_INTL(\"Harpooner Sten (Grounds Ladder #2 — Isenmar, Frozen Lake): Rimeholt steel against Crownhaven's brightest! Step onto the\
         \ ice?\"))\n    pf_ladder(:HARPOONER)\n  else\n    pbMessage(_INTL(\"The Isenmar Pavilion's challenge flag remains raised whenever you wish to climb the Grounds\
         \ Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Harpooner Sten: Steady footing even on black ice — well fought!'))\nend"}
 - type: event
@@ -157,9 +157,9 @@ events:
     trigger: action
     commands:
     - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:STREAMER)\n    pbMessage(_INTL('Streamer Kiri: Clip that! Ten thousand viewers just cheered your finish!'))\n\
-        \  elsif pbConfirmMessage(_INTL(\"Streamer Kiri (Grounds Ladder #3 — Zenith, :NEON_GRID): Chat's watching live from Lumen City! Give 'em a show?\"))\n   \
-        \ pf_ladder(:STREAMER)\n  else\n    pbMessage(_INTL(\"The Zenith Pavilion's challenge flag remains raised whenever you wish to climb the Grounds Ladder.\"\
-        ))\n  end\nelse\n  pbMessage(_INTL('Streamer Kiri: Clip that! Ten thousand viewers just cheered your finish!'))\nend"}
+        \  elsif pbConfirmMessage(_INTL(\"Streamer Kiri (Grounds Ladder #3 — Zenith, Neon Grid): Chat's watching live from Lumen City! Give 'em a show?\"))\n    pf_ladder(:STREAMER)\n\
+        \  else\n    pbMessage(_INTL(\"The Zenith Pavilion's challenge flag remains raised whenever you wish to climb the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Streamer\
+        \ Kiri: Clip that! Ten thousand viewers just cheered your finish!'))\nend"}
 - type: event
   name: Foreman Dunmore
   at: [52, 22]
@@ -168,9 +168,9 @@ events:
     trigger: action
     commands:
     - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:FOREMAN)\n    pbMessage(_INTL('Foreman Dunmore: Solid tolerances — Magnus himself would nod at that\
-        \ match.'))\n  elsif pbConfirmMessage(_INTL(\"Foreman Dunmore (Grounds Ladder #4 — Zenith, :FACTORY): Cogsworth iron doesn't bend easy. Care to test your\
-        \ torque?\"))\n    pf_ladder(:FOREMAN)\n  else\n    pbMessage(_INTL(\"The Zenith Pavilion's challenge flag remains raised whenever you wish to climb the Grounds\
-        \ Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Foreman Dunmore: Solid tolerances — Magnus himself would nod at that match.'))\nend"}
+        \ match.'))\n  elsif pbConfirmMessage(_INTL(\"Foreman Dunmore (Grounds Ladder #4 — Zenith, Factory): Cogsworth iron doesn't bend easy. Care to test your torque?\"\
+        ))\n    pf_ladder(:FOREMAN)\n  else\n    pbMessage(_INTL(\"The Zenith Pavilion's challenge flag remains raised whenever you wish to climb the Grounds Ladder.\"\
+        ))\n  end\nelse\n  pbMessage(_INTL('Foreman Dunmore: Solid tolerances — Magnus himself would nod at that match.'))\nend"}
 - type: event
   name: Moon Broker Silas
   at: [30, 40]
@@ -191,7 +191,7 @@ events:
     trigger: action
     commands:
     - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:RIDER)\n    pbMessage(_INTL(\"Wyrm Rider Tova: Fierce as white fire! Ashkaar's pavilion lowers its\
-        \ challenge flag.\"))\n  elsif pbConfirmMessage(_INTL(\"Wyrm Rider Tova (Grounds Ladder #6 — Ashkaar, :DRAGONS_DEN): Wyrmrest wings don't fold for anyone.\
+        \ challenge flag.\"))\n  elsif pbConfirmMessage(_INTL(\"Wyrm Rider Tova (Grounds Ladder #6 — Ashkaar, Dragon's Den): Wyrmrest wings don't fold for anyone.\
         \ Shall we spar?\"))\n    pf_ladder(:RIDER)\n  else\n    pbMessage(_INTL(\"The Ashkaar Pavilion's challenge flag remains raised whenever you wish to climb\
         \ the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Wyrm Rider Tova: Fierce as white fire! Ashkaar's pavilion lowers its challenge flag.\"))\nend"}
 - type: event
@@ -202,7 +202,7 @@ events:
     trigger: action
     commands:
     - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:LAMPRUNNER)\n    pbMessage(_INTL(\"Lamp-Runner Tansy: Okay, fine — Pip wasn't exaggerating! Great\
-        \ match!\"))\n  elsif pbConfirmMessage(_INTL(\"Lamp-Runner Tansy (Grounds Ladder #7 — Ossaria, :CRYSTAL_CAVERN): Pip's told half Cragholm about you! Let's\
+        \ match!\"))\n  elsif pbConfirmMessage(_INTL(\"Lamp-Runner Tansy (Grounds Ladder #7 — Ossaria, Crystal Cavern): Pip's told half Cragholm about you! Let's\
         \ see if you can outrun my lamp!\"))\n    pf_ladder(:LAMPRUNNER)\n  else\n    pbMessage(_INTL(\"The Ossaria Pavilion's challenge flag remains raised whenever\
         \ you wish to climb the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Lamp-Runner Tansy: Okay, fine — Pip wasn't exaggerating! Great match!\"))\n\
         end"}
@@ -214,7 +214,7 @@ events:
     trigger: action
     commands:
     - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:WELLKEEPER)\n    pbMessage(_INTL('Well-Keeper Nasim: Deep roots and cool heads prevail. Ossaria honours\
-        \ you.'))\n  elsif pbConfirmMessage(_INTL(\"Well-Keeper Nasim (Grounds Ladder #8 — Ossaria, :DESERT): Duneholt's deep wells reward patience. Ready for the\
+        \ you.'))\n  elsif pbConfirmMessage(_INTL(\"Well-Keeper Nasim (Grounds Ladder #8 — Ossaria, Desert): Duneholt's deep wells reward patience. Ready for the\
         \ desert heat?\"))\n    pf_ladder(:WELLKEEPER)\n  else\n    pbMessage(_INTL(\"The Ossaria Pavilion's challenge flag remains raised whenever you wish to climb\
         \ the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Well-Keeper Nasim: Deep roots and cool heads prevail. Ossaria honours you.'))\nend"}
 - type: event
@@ -225,7 +225,7 @@ events:
     trigger: action
     commands:
     - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:PRIEST)\n    pbMessage(_INTL('Lantern Acolyte Osric: Your lantern burns steady and clear. Walk in\
-        \ peace.'))\n  elsif pbConfirmMessage(_INTL(\"Lantern Acolyte Osric (Grounds Ladder #9 — Antumbra, :HOLLOW_CATHEDRAL): By Gravenmoor's quiet flames, shall\
+        \ peace.'))\n  elsif pbConfirmMessage(_INTL(\"Lantern Acolyte Osric (Grounds Ladder #9 — Antumbra, Hollow Cathedral): By Gravenmoor's quiet flames, shall\
         \ we test your spirit?\"))\n    pf_ladder(:PRIEST)\n  else\n    pbMessage(_INTL(\"The Antumbra Pavilion's challenge flag remains raised whenever you wish\
         \ to climb the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Lantern Acolyte Osric: Your lantern burns steady and clear. Walk in peace.'))\nend"}
 - type: event
@@ -236,7 +236,7 @@ events:
     trigger: action
     commands:
     - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:EMBALMER)\n    pbMessage(_INTL('Embalmer Thessaly: You broke our rhythm cleanly. Antumbra salutes\
-        \ a worthy champion.'))\n  elsif pbConfirmMessage(_INTL(\"Embalmer Thessaly (Grounds Ladder #10 — Antumbra, :HOLLOW_CATHEDRAL): Vigil remembers every challenger's\
+        \ a worthy champion.'))\n  elsif pbConfirmMessage(_INTL(\"Embalmer Thessaly (Grounds Ladder #10 — Antumbra, Hollow Cathedral): Vigil remembers every challenger's\
         \ tempo. Step inside my Trick Room?\"))\n    pf_ladder(:EMBALMER)\n  else\n    pbMessage(_INTL(\"The Antumbra Pavilion's challenge flag remains raised whenever\
         \ you wish to climb the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Embalmer Thessaly: You broke our rhythm cleanly. Antumbra salutes a worthy champion.'))\n\
         end"}

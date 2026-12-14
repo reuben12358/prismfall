@@ -6,6 +6,7 @@
 #    and draws/losses outside events change nothing.
 # 2. Interludes lend a team: its held items can't be taken into the PC's Bag, the PC's items can't be given to it,
 #    and anything that got across some other way is squared when the scene ends (028_Interludes.rb).
+# 3. A sound a map plays that isn't in Audio/ falls back to the nearest stock sound (050_SoundFallbacks.rb).
 #===============================================================================
 load File.join(__dir__, "boot.rb")
 RESULTS = []
@@ -148,6 +149,33 @@ check("  and the PC has their own team back, Light Ball and all",
 check("  the PC's own Pokemon was never a loaned one", !Prismfall::Interlude.loadout?(own))
 sc2 = FakeItemScene.new
 check("  and after the scene the PC can take items again", pbTakeItemFromPokemon(own, sc2) && $bag.quantity(:LIGHTBALL) == 1)
+
+# --- 3. Sound fallbacks (050_SoundFallbacks.rb) -----------------------------------
+STOCK = ["Audio/ME/Pkmn healing", "Audio/SE/Anim/Teleport", "Audio/SE/Cries/CORSOLA", "Audio/SE/Door enter",
+         "Audio/SE/Exclaim", "Audio/BGS/Wind - Isenmar"]
+class << FileTest
+  alias __pf_test_audio_exist? audio_exist? if method_defined?(:audio_exist?)
+  def audio_exist?(f); STOCK.include?(f); end
+end
+$game_system ||= Game_System.new
+played = []
+$game_system.define_singleton_method(:pf_fallback_se_play) { |se| played << [:se, se.name] }
+$game_system.define_singleton_method(:me_play) { |me| played << [:me, me.name] }
+$game_system.define_singleton_method(:pf_fallback_bgs_play) { |bgs| played << [:bgs, bgs.name] }
+$game_system.se_play(RPG::AudioFile.new("Heal party", 80, 100))
+$game_system.se_play(RPG::AudioFile.new("Teleport", 80, 100))
+$game_system.se_play("Cries/CORSOLA_1")
+$game_system.se_play(RPG::AudioFile.new("Door open", 80, 100))
+$game_system.se_play(RPG::AudioFile.new("Exclaim", 80, 100))
+$game_system.se_play(RPG::AudioFile.new("Nothing like it", 80, 100))
+$game_system.bgs_play(RPG::AudioFile.new("Anim/Wind1", 80, 100))
+check("a missing \"Heal party\" SE plays the stock healing ME", played[0] == [:me, "Pkmn healing"], played.inspect)
+check("  an Anim/ sound asked for without its folder plays from Anim/", played[1] == [:se, "Anim/Teleport"])
+check("  a form's cry falls back to the base cry", played[2] == [:se, "Cries/CORSOLA"])
+check("  \"Door open\" plays \"Door enter\"", played[3] == [:se, "Door enter"])
+check("  a sound that exists plays as asked", played[4] == [:se, "Exclaim"])
+check("  an unknown missing sound is passed on as asked (Essentials skips it)", played[5] == [:se, "Nothing like it"])
+check("  the BGS \"Anim/Wind1\" plays the wind loop", played[6] == [:bgs, "Wind - Isenmar"])
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"

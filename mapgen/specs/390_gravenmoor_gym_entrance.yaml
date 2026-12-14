@@ -110,7 +110,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Gym Guide: Yo, champ in the making! Welcome to Gravenmoor''s Hollow Cathedral — Warden Ysolde Ashgrave''s Ghost-type sanctum!', 'Gym Guide: Watch
-        the :HOLLOW_CATHEDRAL field here! Ghost moves hit 1.5x harder, Will-O-Wisp never misses, and Magical Seeds grant +1 Sp. Def plus Ghost typing.', 'Gym Guide:
+        the Hollow Cathedral field here! Ghost moves hit 1.5x harder, Will-O-Wisp never misses, and Magical Seeds grant +1 Sp. Def plus Ghost typing.', 'Gym Guide:
         Better still — Ysolde fights a DOUBLE BATTLE! Bring a partner who can cover Shadow Ball and Ghost priority, and use the candlelit Rest Pew in the west cloister
         whenever you need a heal!']
 - type: event

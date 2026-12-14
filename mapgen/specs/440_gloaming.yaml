@@ -1084,11 +1084,9 @@ events:
   text: GLOAMING — 'Houses grown, not built. Speak only what is true; ask what every bargain costs.'
 - type: sign
   name: Storybook Cloister Sign
-  at:
-  - 54
-  - 14
+  at: [54, 14]
   post: false
-  text: GLOAMING GYM 17 — THE STORYBOOK CLOISTER. Warden Celestine Aubade (Fairy / :FAIRY_TALE Double Battle).
+  text: GLOAMING GYM 17 — THE STORYBOOK CLOISTER. Warden Celestine Aubade (Fairy / Fairy Tale Double Battle).
 - type: sign
   name: Great Tree Sign
   at:

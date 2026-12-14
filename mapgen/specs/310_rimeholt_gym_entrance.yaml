@@ -131,7 +131,7 @@ events:
     move: fixed
     commands: ['Gym Guide: Yo, Champ in the making! Welcome to Rimeholt Lake Hall — Warden Anja Sorrel''s Frozen Lake Gym!', 'Gym Guide: Step onto the cyan lake ice
         and you''ll slide straight until a rock, wall, or dry plank stops you. Watch for frost cracks: they hold ONCE, and drop you on the second pass!', 'Gym Guide:
-        Anja battles with Ice-type powerhouses on the :FROZEN_LAKE field — Fire, Fighting, Rock, and Steel moves crack her defenses wide open!']
+        Anja battles with Ice-type powerhouses on the Frozen Lake field — Fire, Fighting, Rock, and Steel moves crack her defenses wide open!']
 - type: event
   name: Anjas Net-Mender
   at: [12, 13]
