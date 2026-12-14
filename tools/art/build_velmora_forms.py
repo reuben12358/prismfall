@@ -29,6 +29,13 @@ DEX = {
     "LEDIAN": "166",
     "BRONZOR": "436",
     "BRONZONG": "437",
+    # Wave 2 Velmoran Regional Forms (6 species = 3 lines)
+    "BALTOY": "343",
+    "CLAYDOL": "344",
+    "MURKROW": "198",
+    "HONCHKROW": "430",
+    "KRICKETOT": "401",
+    "KRICKETUNE": "402",
 }
 
 def hx(s):
@@ -480,6 +487,234 @@ PALETTES = {
             "#ff4a4a": "#ff7a96",
             "#9c6b7b": "#9e243e",
             "#101010": "#1c150e",
+        }),
+    },
+    # === WAVE 2 VELMORAN REGIONAL FORMS ===
+    "BALTOY": {
+        "normal": make_map({
+            # Sun-baked terracotta clay body with ochre & bone funeral bands
+            "#e6e6ad": "#ede3cc",  # bone-white crown / rim highlight
+            "#c5c563": "#d9a441",  # funeral ochre highlight
+            "#9c944a": "#b5653a",  # sun-baked terracotta base
+            "#848463": "#8a4527",  # deep terracotta shadow
+            "#635252": "#542818",  # kiln-baked crevice shadow
+            # Eyes & chest glyph -> cold spectral green glow
+            "#f7847b": "#dcffe8",  # glowing spectral core
+            "#de4263": "#8fe3b0",  # cold spectral green
+            "#a52142": "#35855c",  # deep eerie green shadow
+            "#101010": "#1e1a1a",  # black funeral paint outline
+        }),
+        "shiny": make_map({
+            # Black basalt with gleaming gold funeral paint
+            "#e6e6ad": "#fff0a6",  # gleaming gold highlight
+            "#c5c563": "#5a5666",  # basalt lit plane
+            "#9c944a": "#3d3a46",  # black basalt mid
+            "#848463": "#2a2832",  # deep basalt shadow
+            "#635252": "#1a1820",  # obsidian crevice
+            # Eyes & chest glyph -> burnished gold paint glow
+            "#f7847b": "#fff7c8",  # bright gold glint
+            "#de4263": "#f0c243",  # gold funeral paint
+            "#a52142": "#a67618",  # deep antique gold
+            "#101010": "#121016",
+        }),
+    },
+    "CLAYDOL": {
+        "normal": make_map({
+            # Sun-baked terracotta body (where vanilla is dark slate-brown clay)
+            "#736b6b": "#cf7e50",  # sunlit terracotta highlight
+            "#5a5252": "#b5653a",  # terracotta upper mid
+            "#4a423a": "#8a4527",  # terracotta core body
+            "#292921": "#542818",  # deep kiln shadow
+            # White/silver rings -> bone-white funeral bands & linen
+            "#ffffff": "#f7f1e3",  # bright bone highlight
+            "#c5c5d6": "#ede3cc",  # bone-white band
+            "#9c94ad": "#bfa989",  # aged linen shadow
+            # Gold/tan rings -> funeral ochre
+            "#ffd694": "#f2c65e",  # bright ochre
+            "#a5946b": "#c48b2c",  # ochre shadow
+            # Red/pink eyes & markings -> cold spectral green glow
+            "#ffadce": "#e0ffec",  # luminous spectral highlight
+            "#ff849c": "#8fe3b0",  # cold green eye glow
+            "#ef5a84": "#4ec283",  # spectral jade mid
+            "#7b214a": "#216644",  # deep tomb-jade shadow
+            "#101010": "#1e1a1a",  # black funeral paint outline
+        }),
+        "shiny": make_map({
+            # Black basalt with gleaming gold funeral paint
+            "#736b6b": "#5d5a69",  # basalt edge highlight
+            "#5a5252": "#43404e",  # basalt upper mid
+            "#4a423a": "#2c2a36",  # black basalt core
+            "#292921": "#191721",  # deep obsidian shadow
+            # Rings -> burnished gold funeral paint
+            "#ffffff": "#fff6c2",  # bright gold highlight
+            "#c5c5d6": "#ecc24b",  # gleaming gold band
+            "#9c94ad": "#a87c1c",  # antique gold shadow
+            "#ffd694": "#ffe88a",  # sunlit gold
+            "#a5946b": "#8f6414",  # deep bronze-gold
+            # Eyes -> luminous gold-jade spirit glow
+            "#ffadce": "#fffde0",
+            "#ff849c": "#ffe066",
+            "#ef5a84": "#d9a226",
+            "#7b214a": "#754c0d",
+            "#101010": "#121016",
+        }),
+    },
+    "MURKROW": {
+        "normal": make_map({
+            # Gunmetal-black steel-plated feathers
+            "#42639c": "#768094",  # metallic gunmetal sheen
+            "#314263": "#464b57",  # gunmetal steel mid
+            "#292942": "#2b2e36",  # dark iron-black shadow
+            # Beak, feet & gilt accents -> gilt gold leaf
+            "#efd684": "#fff0a8",  # bright gold-leaf highlight
+            "#d6bd52": "#f2d675",  # gilt gold mid
+            "#b59c21": "#d4af37",  # rich crown gilt
+            "#5a4a21": "#785c16",  # antique gilt shadow
+            # Eyes & tail tip -> pale gold eye glow & gilt tip
+            "#ffad8c": "#fff7cc",  # pale gold glint
+            "#d64252": "#ffe9a3",  # pale gold eye / gilt tail tip
+            "#73293a": "#a88324",  # warm brass-gold shadow
+            "#ffffff": "#efe9dc",  # warm ivory sclera
+            "#101010": "#14161c",
+        }),
+        "shiny": make_map({
+            # White-silver feathers with rose-gold tips
+            "#42639c": "#f4f7fc",  # bright polished silver
+            "#314263": "#cbd4e3",  # white-silver feather mid
+            "#292942": "#8d99b0",  # steel-silver shadow
+            # Beak & feet -> rose-gold
+            "#efd684": "#ffe3e8",  # bright rose-gold glint
+            "#d6bd52": "#f2a7b8",  # rose-gold highlight
+            "#b59c21": "#d4778c",  # rich rose-gold
+            "#5a4a21": "#7d3a4b",  # deep rose-bronze shadow
+            # Eyes & tail tip -> luminous rose-gold
+            "#ffad8c": "#fff0f4",
+            "#d64252": "#f59eb2",
+            "#73293a": "#a64860",
+            "#ffffff": "#ffffff",
+            "#101010": "#222633",
+        }),
+    },
+    "HONCHKROW": {
+        "normal": make_map({
+            # Gunmetal-black steel-plated feathers
+            "#3a5a9c": "#768094",  # metallic steel specular highlight
+            "#3a3a5a": "#464b57",  # gunmetal steel plumage
+            "#525252": "#5c6475",  # steel wing edge
+            "#31313a": "#363a45",  # deep steel mid-shadow
+            "#29213a": "#252830",  # dark iron-black shadow
+            # Hat trim & tail lining -> gleaming gilt gold leaf
+            "#de525a": "#f5dc82",  # bright gilt trim highlight
+            "#8c313a": "#d4af37",  # crown gilt gold leaf
+            "#4a2121": "#785a14",  # deep gilt shadow
+            # Chest ruff -> crisp pleated cream court collar
+            "#ffffff": "#fcf9f2",  # bright cream highlight
+            "#efeff7": "#efe9dc",  # pleated court collar
+            "#a5a5b5": "#bfb6a4",  # collar pleat shadow
+            # Beak, feet & eyes -> pale gold eyes & gilt iron beak
+            "#f7de3a": "#ffe9a3",  # pale gold eye / bright beak
+            "#ad943a": "#c9a338",  # gilt beak mid
+            "#5a5a3a": "#6e561c",  # beak shadow
+            "#101010": "#14161c",
+        }),
+        "shiny": make_map({
+            # White-silver plated feathers with rose-gold tips & dark velvet collar
+            "#3a5a9c": "#f7f9fc",  # bright mirror-silver highlight
+            "#3a3a5a": "#d2dae8",  # white-silver steel plumage
+            "#525252": "#e2e7f0",  # silver wing edge
+            "#31313a": "#adb8cc",  # cool silver mid-shadow
+            "#29213a": "#8491ab",  # steel-silver deep shadow
+            # Hat trim & tail lining -> rose-gold leaf
+            "#de525a": "#ffd1dc",  # rose-gold highlight
+            "#8c313a": "#e08499",  # rose-gold leaf trim
+            "#4a2121": "#8f3f53",  # deep rose-bronze shadow
+            # Pleated court collar -> sleek obsidian-slate velvet (pops crisply off white-silver!)
+            "#ffffff": "#768096",
+            "#efeff7": "#464d5e",
+            "#a5a5b5": "#292e3b",
+            # Beak, feet & eyes -> champagne rose-gold
+            "#f7de3a": "#ffe6b3",
+            "#ad943a": "#d99182",
+            "#5a5a3a": "#7d453f",
+            "#101010": "#202430",
+        }),
+    },
+    "KRICKETOT": {
+        "normal": make_map({
+            # Shell cloak -> gleaming brass-yellow & bell-bronze armor
+            "#e66b63": "#f2d468",  # bright brass highlight
+            "#b54a3a": "#c9a227",  # bell-brass plate
+            "#5a2100": "#755712",  # deep brass shadow
+            # Cream bib -> crisp ivory choir collar
+            "#ffefad": "#faf8f2",  # ivory choir collar highlight
+            "#e6c56b": "#eae4d6",  # choir collar ivory
+            "#8c6b08": "#a69b86",  # collar shadow
+            # Head, antennae & legs -> deep choir-red & bronze-crimson
+            "#9c9c94": "#d46666",  # choir-red highlight
+            "#7b7363": "#9e2f2f",  # soft choir red
+            "#524a42": "#6b1b1b",  # deep choir crimson shadow
+            # Inner trim & eyes -> bell-bronze
+            "#945219": "#b07d3f",  # bell-bronze
+            "#6b4221": "#754e20",  # deep bronze shadow
+            "#101010": "#1c1512",
+        }),
+        "shiny": make_map({
+            # Silver bells with deep choir-blue body
+            "#e66b63": "#f2f6fc",  # bright silver bell highlight
+            "#b54a3a": "#c4d0e0",  # burnished silver bell plate
+            "#5a2100": "#69778c",  # steel-silver shadow
+            # Crisp ivory choir collar
+            "#ffefad": "#ffffff",
+            "#e6c56b": "#e4ebf5",
+            "#8c6b08": "#96a6bd",
+            # Deep royal choir-blue head/antennae/legs
+            "#9c9c94": "#5c88db",
+            "#7b7363": "#2a4e96",
+            "#524a42": "#162d5e",
+            # Steel trim
+            "#945219": "#8fa6c7",
+            "#6b4221": "#4c6282",
+            "#101010": "#121826",
+        }),
+    },
+    "KRICKETUNE": {
+        "normal": make_map({
+            # Wing plates & body carapace -> gleaming brass-yellow & bell-bronze
+            "#de5a52": "#f2d468",  # bright brass wing sheen
+            "#9c4231": "#c9a227",  # bell-brass wing plate
+            "#633100": "#805e14",  # deep brass shadow
+            # Mustache clapper, crest & limbs -> choir-red & deep crimson
+            "#9c9c94": "#d66565",  # choir-red glint
+            "#7b7363": "#9e2f2f",  # soft choir red
+            "#524a42": "#6e1c1c",  # deep choir crimson
+            "#31293a": "#421016",  # darkest velvet-crimson
+            # Neck collar & belly tuning rings -> crisp ivory choir collar + bell-bronze trim
+            "#ffd684": "#faf8f2",  # bright ivory choir collar
+            "#bd9c63": "#e8e2d3",  # ivory choir collar mid
+            "#8c6b08": "#b07d3f",  # bell-bronze tuning ring
+            "#945219": "#8f5f28",  # warm bronze shadow
+            "#5a3a21": "#593814",  # dark bronze crease
+            "#ffffff": "#fffdf5",  # bright eye gleam
+            "#101010": "#1c1512",
+        }),
+        "shiny": make_map({
+            # Burnished silver bell-wings with deep royal blue body
+            "#de5a52": "#f2f6fc",  # bright silver wing highlight
+            "#9c4231": "#c4d0e0",  # silver bell-wing plate
+            "#633100": "#6c7a91",  # deep steel-silver shadow
+            # Deep royal choir-blue mustache, crest & limbs
+            "#9c9c94": "#618ee0",
+            "#7b7363": "#2c519c",
+            "#524a42": "#193166",
+            "#31293a": "#0e1c40",
+            # Crisp ivory choir collar + cool silver-steel trim
+            "#ffd684": "#ffffff",
+            "#bd9c63": "#e4ebf5",
+            "#8c6b08": "#92a7c7",
+            "#945219": "#617799",
+            "#5a3a21": "#364663",
+            "#ffffff": "#ffffff",
+            "#101010": "#121826",
         }),
     },
 }
