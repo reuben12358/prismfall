@@ -373,8 +373,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -393,10 +393,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -460,8 +460,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -480,10 +480,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -547,8 +547,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -567,10 +567,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -634,8 +634,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -654,10 +654,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -721,8 +721,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -741,10 +741,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -808,8 +808,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -828,10 +828,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -895,8 +895,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -915,10 +915,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -982,8 +982,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -1002,10 +1002,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -1069,8 +1069,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -1089,10 +1089,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -1156,8 +1156,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -1176,10 +1176,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -1243,8 +1243,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -1263,10 +1263,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -1330,8 +1330,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -1350,10 +1350,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:
@@ -1417,8 +1417,8 @@ events:
         - turn_up
         wait: true
     - script: pbSEPlay("Anim/Fire2", 50, 70)
-    - Hand on the bronze. Say true or say nothing.
-    - Are you here to do harm in the Dominion?
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
     - choices:
       - (Hand on the bronze.) No.
       - (Say nothing.)
@@ -1437,10 +1437,10 @@ events:
         - script: pfm_set(:ashkaar_watched)
       cancel: 2
     - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
-    - And you, Elowen woman. Are you here to do harm?
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
     - wait: 20
-    - '...True. Walk on.'
+    - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
         route:

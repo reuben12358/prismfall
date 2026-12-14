@@ -261,7 +261,7 @@ events:
   name: Testimony
   pages:
   - commands:
-    - You were inside. What did you see?
+    - 'Directorate Officer: You were inside. What did you see?'
     - choices: ['"The Mourner broke the Plate."', '"Someone else was there."', '"I don''t know."']
       branches:
       - - {script: 'pf_choose(:ch5_lowlight_testimony, :mourner) rescue nil'}
@@ -280,7 +280,7 @@ events:
     graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [CH5_STEP, 10]
-  - commands: [Thank you for your statement.]
+  - commands: ['Directorate Officer: Thank you for your statement.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: down}

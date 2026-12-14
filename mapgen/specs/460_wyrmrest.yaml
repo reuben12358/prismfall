@@ -1170,17 +1170,17 @@ events:
     - script: 'Pokemon.play_cry(:FLYGON) rescue nil
 
         pbSEPlay("Player bump", 75, 95) rescue nil'
-    - Lady Sigrun! Western dunes — the Truce Line just broke!
+    - 'Ashkaar Rider: Lady Sigrun! Western dunes — the Truce Line just broke!'
     - if: (pf_choice(:war_legend) != :neither)
       then:
-      - Kyogre tore clean out of Lake Rime's Ice Vault before sundown!
-      - It's dragging a whole grey shelf of the Northern Sea straight across the Rimed Sands!
-      - And Dominar Hrothgar marched out of Siege Camp carrying Brann's Light Stone on his saddle!
-      - 'He shouted to the wings: "If truth''s white fire won''t ride to me, I''ll carry it into the tide myself!"'
+      - 'Ashkaar Rider: Kyogre tore clean out of Lake Rime''s Ice Vault before sundown!'
+      - 'Ashkaar Rider: It''s dragging a whole grey shelf of the Northern Sea straight across the Rimed Sands!'
+      - 'Ashkaar Rider: And Dominar Hrothgar marched out of Siege Camp carrying Brann''s Light Stone on his saddle!'
+      - 'Ashkaar Rider: He shouted to the wings: "If truth''s white fire won''t ride to me, I''ll carry it into the tide myself!"'
       else:
-      - Both hosts broke camp at dusk onto the open Rimed Sands!
-      - Isenmar's Mamoswine glacier-sledges and Ashkaar's dragon-wings collide at first light — with two thousand refugees
-        still pinned along the Dry Tide!
+      - 'Ashkaar Rider: Both hosts broke camp at dusk onto the open Rimed Sands!'
+      - 'Ashkaar Rider: Isenmar''s Mamoswine glacier-sledges and Ashkaar''s dragon-wings collide at first light — with two
+        thousand refugees still pinned along the Dry Tide!'
     - script: Pokemon.play_cry(:SALAMENCE) rescue nil
     - '\pf[SIGRUN,angry]Sigrun: Get that Flygon to the warm spring and pull every healer off roost duty!'
     - '\pf[SIGRUN,neutral]Sigrun: Climb on, eighteen-sealer!'
@@ -1188,7 +1188,7 @@ events:
     - script: '$game_variables[140] = 5 if $game_variables[140].to_i < 5
 
         $game_map.need_refresh = true'
-    - Lady Sigrun is already banking west toward the Bone-Carters' Camp on the Dry Tide!
+    - 'Ashkaar Rider: Lady Sigrun is already banking west toward the Bone-Carters'' Camp on the Dry Tide!'
     trigger: action
     move: fixed
     graphic:
@@ -1199,7 +1199,8 @@ events:
       - CH19_STEP
       - 4
   - commands:
-    - Lady Sigrun is holding the ridge at the Bone-Carters' Camp on the Dry Tide. Fly west before the vanguard charges!
+    - 'Ashkaar Rider: Lady Sigrun is holding the ridge at the Bone-Carters'' Camp on the Dry Tide. Fly west before the vanguard
+      charges!'
     trigger: action
     move: fixed
     graphic:

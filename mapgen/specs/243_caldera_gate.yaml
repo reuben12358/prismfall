@@ -34,294 +34,202 @@ tileset: 61
 events:
 - type: warp
   name: North to Slag Ward
-  at:
-  - 19
-  - 3
-  to:
-    map: 249
-    x: 21
-    y: 31
-    dir: up
+  at: [19, 3]
+  to: {map: 249, x: 21, y: 31, dir: up}
   se: Door exit
 - type: warp
   name: North to Slag Ward
-  at:
-  - 20
-  - 3
-  to:
-    map: 249
-    x: 21
-    y: 31
-    dir: up
+  at: [20, 3]
+  to: {map: 249, x: 21, y: 31, dir: up}
   se: Door exit
 - type: warp
   name: North to Slag Ward
-  at:
-  - 21
-  - 3
-  to:
-    map: 249
-    x: 21
-    y: 31
-    dir: up
+  at: [21, 3]
+  to: {map: 249, x: 21, y: 31, dir: up}
   se: Door exit
 - type: warp
   name: Up to Forge Terraces
-  at:
-  - 33
-  - 5
-  to:
-    map: 240
-    x: 29
-    y: 37
-    dir: up
+  at: [33, 5]
+  to: {map: 240, x: 29, y: 37, dir: up}
   se: Door exit
 - type: warp
   name: Up to Forge Terraces
-  at:
-  - 34
-  - 5
-  to:
-    map: 240
-    x: 29
-    y: 37
-    dir: up
+  at: [34, 5]
+  to: {map: 240, x: 29, y: 37, dir: up}
   se: Door exit
 - type: warp
   name: Up to Forge Terraces
-  at:
-  - 35
-  - 5
-  to:
-    map: 240
-    x: 29
-    y: 37
-    dir: up
+  at: [35, 5]
+  to: {map: 240, x: 29, y: 37, dir: up}
   se: Door exit
 - type: event
   name: To The Pyre Road
-  at:
-  - 18
-  - 22
+  at: [18, 22]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map652.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 652\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y\
-          \ = 6\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 652\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 6\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - script: 'pbSEPlay("Door slide", 90, 45)
+      - {script: 'pbSEPlay("Door slide", 90, 45)
 
-          pfm_shake(2, 8, 10)'
-      - script: pbSEPlay("Player bump", 80, 70)
+          pfm_shake(2, 8, 10)'}
+      - {script: 'pbSEPlay("Player bump", 80, 70)'}
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       - Pyre Road's shut. Ash clearance. That portcullis weighs more than my mother's opinions.
 - type: event
   name: To The Pyre Road
-  at:
-  - 19
-  - 22
+  at: [19, 22]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map652.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 652\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y\
-          \ = 6\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 652\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 6\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - script: 'pbSEPlay("Door slide", 90, 45)
+      - {script: 'pbSEPlay("Door slide", 90, 45)
 
-          pfm_shake(2, 8, 10)'
-      - script: pbSEPlay("Player bump", 80, 70)
+          pfm_shake(2, 8, 10)'}
+      - {script: 'pbSEPlay("Player bump", 80, 70)'}
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       - Pyre Road's shut. Ash clearance. That portcullis weighs more than my mother's opinions.
 - type: event
   name: To The Pyre Road
-  at:
-  - 20
-  - 22
+  at: [20, 22]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map652.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 652\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y\
-          \ = 6\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 652\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 6\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - script: 'pbSEPlay("Door slide", 90, 45)
+      - {script: 'pbSEPlay("Door slide", 90, 45)
 
-          pfm_shake(2, 8, 10)'
-      - script: pbSEPlay("Player bump", 80, 70)
+          pfm_shake(2, 8, 10)'}
+      - {script: 'pbSEPlay("Player bump", 80, 70)'}
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       - Pyre Road's shut. Ash clearance. That portcullis weighs more than my mother's opinions.
 - type: event
   name: To The Pyre Road
-  at:
-  - 21
-  - 22
+  at: [21, 22]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map652.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 652\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y\
-          \ = 6\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 652\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 6\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - script: 'pbSEPlay("Door slide", 90, 45)
+      - {script: 'pbSEPlay("Door slide", 90, 45)
 
-          pfm_shake(2, 8, 10)'
-      - script: pbSEPlay("Player bump", 80, 70)
+          pfm_shake(2, 8, 10)'}
+      - {script: 'pbSEPlay("Player bump", 80, 70)'}
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       - Pyre Road's shut. Ash clearance. That portcullis weighs more than my mother's opinions.
 - type: event
   name: To The Ashmarch
-  at:
-  - 1
-  - 13
+  at: [1, 13]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map660.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y\
-          \ = 36\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
+          \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - script: pbSEPlay("Player bump", 80, 80)
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       - 'West Pass is barred while the bells ring. Say true: I don''t like it either.'
 - type: event
   name: To The Ashmarch
-  at:
-  - 1
-  - 14
+  at: [1, 14]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map660.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y\
-          \ = 36\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
+          \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - script: pbSEPlay("Player bump", 80, 80)
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       - 'West Pass is barred while the bells ring. Say true: I don''t like it either.'
 - type: event
   name: To The Ashmarch
-  at:
-  - 1
-  - 15
+  at: [1, 15]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map660.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y\
-          \ = 36\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
+          \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - script: pbSEPlay("Player bump", 80, 80)
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       - 'West Pass is barred while the bells ring. Say true: I don''t like it either.'
 - type: event
   name: Gate Smith
-  at:
-  - 15
-  - 12
+  at: [15, 12]
   pages:
-  - graphic:
-      sprite: trainer_HIKER
-      dir: right
+  - graphic: {sprite: trainer_HIKER, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - Three bells! Off the forges! It's not even noon!
-    - Look out from the north rim balcony—you can see the steam rising straight off Meridian's tap down in the Slag Ward.
+    commands: [Three bells! Off the forges! It's not even noon!, Look out from the north rim balcony—you can see the steam rising straight off Meridian's tap down
+        in the Slag Ward.]
 - type: event
   name: Oath-Guard
-  at:
-  - 24
-  - 14
+  at: [24, 14]
   pages:
-  - graphic:
-      sprite: trainer_BLACKBELT
-      dir: left
+  - graphic: {sprite: trainer_BLACKBELT, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Cindervault's Caldera Gate. Say true, or say nothing.
-    - South portcullis leads down the Pyre Road; north stairs drop to Slag Ward; the east terrace climbs to the Forge Terraces.
+    commands: ['Cindervault''s Caldera Gate. Say true, or say nothing.', South portcullis leads down the Pyre Road; north stairs drop to Slag Ward; the east terrace
+        climbs to the Forge Terraces.]
 - type: event
   name: Caravan Drover
-  at:
-  - 9
-  - 14
+  at: [9, 14]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: right
+  - graphic: {sprite: NPC 25, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Caravan Drover: Hauling quenched iron bars out toward the Ashmarch before the Dominar shuts the eastern passes.'
-    - 'Caravan Drover: Lying''s a crime in Ashkaar, so I''ll tell you plain: my wheels are smoking and the mountain''s in
-      a foul mood.'
+    commands: ['Caravan Drover: Hauling quenched iron bars out toward the Ashmarch before the Dominar shuts the eastern passes.', 'Caravan Drover: Lying''s a crime
+        in Ashkaar, so I''ll tell you plain: my wheels are smoking and the mountain''s in a foul mood.']
 - type: sign
   name: Caldera Overlook Plaque
-  at:
-  - 17
-  - 7
+  at: [17, 7]
   post: false
   text: 'CALDERA RIM OVERLOOK — Below: Slag Ward & Meridian Standard Tap No. 7. Above: Forge Terraces & Hearthguild Bell-Tower.'
 - type: sign
   name: Caldera Gate Oath Stone
-  at:
-  - 16
-  - 14
+  at: [16, 14]
   post: false
-  text: CINDERVAULT — CALDERA GATE. "Say true, or keep your breath for the bellows." ↑ Slag Ward · ↗ Forge Terraces · ← The
-    Ashmarch · ↓ The Pyre Road.
+  text: CINDERVAULT — CALDERA GATE. "Say true, or keep your breath for the bellows." ↑ Slag Ward · ↗ Forge Terraces · ← The Ashmarch · ↓ The Pyre Road.
 - type: event
   name: The Hug
   pages:
@@ -329,45 +237,36 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_fade_out(8)
+    - {script: pfm_fade_out(8)}
     - move:
         who: player
         route:
-        - script: moveto(20, 18)
+        - {script: 'moveto(20, 18)'}
         - turn_up
         wait: true
     - move:
         who: Larch (gate)
         route:
-        - graphic:
-          - LARCH
-          - 0
-          - 8
-          - 0
-        - opacity: 255
-        - script: moveto(21, 18)
+        - graphic: [LARCH, 0, 8, 0]
+        - {opacity: 255}
+        - {script: 'moveto(21, 18)'}
         - turn_up
         wait: true
-    - script: pfm_fade_in(16)
-    - script: 3.times { pbSEPlay("Anim/HealBell", 90, 70); pbWait(0.9) }
-    - wait: 6
+    - {script: pfm_fade_in(16)}
+    - {script: '3.times { pbSEPlay("Anim/HealBell", 90, 70); pbWait(0.9) }'}
+    - {wait: 6}
     - move:
         who: Gate Smith
-        route:
-        - turn_right
+        route: [turn_right]
         wait: true
-    - Three bells! Off the forges! It's not even noon!
+    - 'Gate Smith: Three bells! Off the forges! It''s not even noon!'
     - move:
         who: Brann (gate)
         route:
-        - graphic:
-          - BRANN
-          - 0
-          - 8
-          - 0
-        - opacity: 255
+        - graphic: [BRANN, 0, 8, 0]
+        - {opacity: 255}
         - through_on
-        - speed: 5
+        - {speed: 5}
         - down
         - down
         - down
@@ -383,80 +282,56 @@ events:
     - '\pf[BRANN,happy,exclaim,Brann (gate)]Brann: IMELDA!'
     - move:
         who: Brann (gate)
-        route:
-        - right
-        - turn_down
+        route: [right, turn_down]
         wait: true
     - move:
         who: Larch (gate)
         route:
-        - jump:
-          - 0
-          - 0
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
+        - jump: [0, 0]
         wait: true
     - '\pf[LARCH,panic,,Larch (gate)]Larch: Ribs. Brann. Those are my ribs.'
     - move:
         who: Brann (gate)
-        route:
-        - left
-        - turn_down
+        route: [left, turn_down]
         wait: true
     - 'Brann: And THIS is the ferry child! Come here!'
-    - choices:
-      - (Dodge.)
-      - (Accept your fate.)
+    - choices: [(Dodge.), (Accept your fate.)]
       branches:
       - - move:
             who: player
             route:
-            - speed: 5
+            - {speed: 5}
             - left
             - turn_right
-            - speed: 3
+            - {speed: 3}
             wait: true
         - '\pf[BRANN,shocked,,Brann (gate)]Brann: Quick! Good! A smith respects reflexes!'
         - move:
             who: Brann (gate)
-            route:
-            - left
-            - down
-            - turn_left
+            route: [left, down, turn_left]
             wait: true
         - move:
             who: player
             route:
-            - jump:
-              - 0
-              - 0
+            - jump: [0, 0]
             wait: true
         - move:
             who: Brann (gate)
-            route:
-            - up
-            - right
-            - turn_down
+            route: [up, right, turn_down]
             wait: true
       - - move:
             who: Brann (gate)
-            route:
-            - down
-            - turn_down
+            route: [down, turn_down]
             wait: true
         - move:
             who: player
             route:
-            - jump:
-              - 0
-              - 0
+            - jump: [0, 0]
             wait: true
         - move:
             who: Brann (gate)
-            route:
-            - up
-            - turn_down
+            route: [up, turn_down]
             wait: true
         - '\pf[BRANN,crying,,Brann (gate)]Brann: So small! Imelda, they''re so SMALL!'
         - 'Brann: Are you feeding them?'
@@ -466,53 +341,33 @@ events:
     - 'Brann: I quenched a blade in that once.'
     - '\pf[LARCH,angry,,Larch (gate)]Larch: You did WHAT.'
     - '\pf[BRANN,smug,,Brann (gate)]Brann: Best edge I ever got.'
-    - script: pfm_face("Brann (gate)", :player)
-    - '\pf[BRANN,neutral,,Brann (gate)]Brann: You picked a bad week. The mountain''s running a fever, and two lots of people
-      want to be the doctor, and neither of them''s a doctor.'
+    - {script: 'pfm_face("Brann (gate)", :player)'}
+    - '\pf[BRANN,neutral,,Brann (gate)]Brann: You picked a bad week. The mountain''s running a fever, and two lots of people want to be the doctor, and neither of
+      them''s a doctor.'
     - 'Brann: Come up to the Hall.'
     - 'Brann: There''s an Ashkaar envoy in my best chair and I''d like witnesses.'
     - move:
         who: Brann (gate)
-        route:
-        - through_on
-        - up
-        - up
-        - up
+        route: [through_on, up, up, up]
         wait: false
     - move:
         who: Larch (gate)
-        route:
-        - through_on
-        - up
-        - up
-        - up
+        route: [through_on, up, up, up]
         wait: true
-    - var:
-      - CH8_STEP
-      - 4
-    - script: pfm_fade_out(20)
-    - transfer:
-        map: 244
-        x: 10
-        y: 15
-        dir: up
-    - script: pfm_fade_in(20)
+    - var: [CH8_STEP, 4]
+    - {script: pfm_fade_out(20)}
+    - transfer: {map: 244, x: 10, y: 15, dir: up}
+    - {script: pfm_fade_in(20)}
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 4
-  at:
-  - 0
-  - 0
+      var: [CH8_STEP, 4]
+  at: [0, 0]
   story: ch8
 - type: event
   name: Brann (gate)
@@ -521,9 +376,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 20
-  - 8
+  at: [20, 8]
   story: ch8
 - type: event
   name: Larch (gate)
@@ -532,9 +385,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 21
-  - 18
+  at: [21, 18]
   story: ch8
 - type: event
   name: Leaving Cindervault
@@ -543,80 +394,54 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_face("Gate Smith", :player)
-    - West gate's open. East's shut.
-    - First time in my life the mountain's been on the right side of a door.
+    - {script: 'pfm_face("Gate Smith", :player)'}
+    - 'Gate Smith: West gate''s open. East''s shut.'
+    - 'Gate Smith: First time in my life the mountain''s been on the right side of a door.'
     - if: pf_choice(:ch8_lightstone) == :wyrmrest
       then:
       - move:
           who: Gate rider
           route:
-          - graphic:
-            - trainer_ASHKAAR_EMBER_RIDER
-            - 0
-            - 2
-            - 0
-          - opacity: 255
+          - graphic: [trainer_ASHKAAR_EMBER_RIDER, 0, 2, 0]
+          - {opacity: 255}
           wait: true
-      - 'Roost Rider: The Wardeness flew the Light Stone to Wyrmrest at dawn. She held it like an egg. I''ve never seen her
-        hold anything like that.'
+      - 'Roost Rider: The Wardeness flew the Light Stone to Wyrmrest at dawn. She held it like an egg. I''ve never seen her hold anything like that.'
     - if: pf_choice(:ch8_lightstone) == :dominar
       then:
       - move:
           who: Gate rider
           route:
-          - graphic:
-            - NPC 25
-            - 0
-            - 2
-            - 0
-          - opacity: 255
+          - graphic: [NPC 25, 0, 2, 0]
+          - {opacity: 255}
           wait: true
-      - script: 3.times { pbSEPlay("Mining hammer", 60, 70); pbWait(0.5) }
-      - 'Hearthguild Smith: The Stone''s gone east with the envoy. The Warden''s been at the anvil since dawn. Not making
-        anything. Just hitting it.'
+      - {script: '3.times { pbSEPlay("Mining hammer", 60, 70); pbWait(0.5) }'}
+      - 'Hearthguild Smith: The Stone''s gone east with the envoy. The Warden''s been at the anvil since dawn. Not making anything. Just hitting it.'
     - if: pf_choice(:ch8_lightstone) == :hearthguild
       then:
       - move:
           who: Gate rider
           route:
-          - graphic:
-            - NPC 25
-            - 0
-            - 2
-            - 0
-          - opacity: 255
+          - graphic: [NPC 25, 0, 2, 0]
+          - {opacity: 255}
           wait: true
-      - 'Hearthguild Smith: The Warden''s put a second grille on the Stone. And a third. He''s making a fourth. We''ve told
-        him that''s enough grilles.'
-    - script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen\
-        \ Roads\", \"Attend the Iron Conclave in Ironreach and reunite with Warden Kaito. West out of Ashkaar, along the Ashmarch\
-        \ and down the Long Drop.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"Attend the Iron Conclave in Ironreach\
-        \ and reunite with Warden Kaito. West out of Ashkaar, along the Ashmarch and down the Long Drop.\"\n  pbMessage(\"\
-        \\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Attend the Iron Conclave in Ironreach and\
-        \ reunite with Warden Kaito. West out of Ashkaar, along the Ashmarch and down the Long Drop.\"))\nend"
-    - var:
-      - CH8_STEP
-      - 10
-    - var:
-      - STORY_CHAPTER
-      - 9
+      - 'Hearthguild Smith: The Warden''s put a second grille on the Stone. And a third. He''s making a fourth. We''ve told him that''s enough grilles.'
+    - {script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Attend the Iron Conclave in\
+        \ Ironreach and reunite with Warden Kaito. West out of Ashkaar, along the Ashmarch and down the Long Drop.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
+        \ = \"Attend the Iron Conclave in Ironreach and reunite with Warden Kaito. West out of Ashkaar, along the Ashmarch and down the Long Drop.\"\n  pbMessage(\"\
+        \\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Attend the Iron Conclave in Ironreach and reunite with Warden Kaito. West out of Ashkaar,\
+        \ along the Ashmarch and down the Long Drop.\"))\nend"}
+    - var: [CH8_STEP, 10]
+    - var: [STORY_CHAPTER, 9]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 9
+      var: [CH8_STEP, 9]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 10
-  at:
-  - 1
-  - 0
+      var: [CH8_STEP, 10]
+  at: [1, 0]
   story: ch8
 - type: event
   name: Gate rider
@@ -625,7 +450,5 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 33
-  - 11
+  at: [33, 11]
   story: ch8

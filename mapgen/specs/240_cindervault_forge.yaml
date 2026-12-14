@@ -898,28 +898,30 @@ events:
         - turn_left
         wait: true
     - wait: 20
-    - By the Dominar of Ashkaar, the Dragonfire, Keeper of the Flame and the Oath.
-    - Say true, and hear true.
-    - Last night the Sovereign of Zenith put a pipe into the Flame of Ashkaar and near-burned a city of the Dominion to the
-      rock.
+    - 'Dominar''s Herald: By the Dominar of Ashkaar, the Dragonfire, Keeper of the Flame and the Oath.'
+    - 'Dominar''s Herald: Say true, and hear true.'
+    - 'Dominar''s Herald: Last night the Sovereign of Zenith put a pipe into the Flame of Ashkaar and near-burned a city of
+      the Dominion to the rock.'
     - if: pf_choice(:ch8_caldera) == :shutdown
       then:
-      - It was shut by a child from Elowen with their own two hands, while Zenith's soldiers stood in front of the lever.
-        The Dominar has marked it.
+      - 'Dominar''s Herald: It was shut by a child from Elowen with their own two hands, while Zenith''s soldiers stood in
+        front of the lever. The Dominar has marked it.'
     - if: pf_choice(:ch8_caldera) == :dampers
       then:
-      - Zenith's engineers have since bound the Flame with brass and call it mended. The Dominar does not.
+      - 'Dominar''s Herald: Zenith''s engineers have since bound the Flame with brass and call it mended. The Dominar does
+        not.'
     - if: pf_choice(:ch8_caldera) == :vent
       then:
-      - The Flame was quenched by the Hollow's faithful to save the city, and Cindervault's forges are cold. The Dominar holds
-        Zenith accountable for every one.
-    - Therefore. The Dominar holds Zenith responsible for this assault upon the Flame.
-    - From this hour the eastern passes of Ashkaar are closed to Meridian, to its rails, its taps and its soldiers.
-    - And the Flame of Ashkaar will no longer warm the beds of Isenmar.
-    - Let the Thane find his heat in his own cold lake.
-    - 'Say true: this is not war.'
+      - 'Dominar''s Herald: The Flame was quenched by the Hollow''s faithful to save the city, and Cindervault''s forges are
+        cold. The Dominar holds Zenith accountable for every one.'
+    - 'Dominar''s Herald: Therefore. The Dominar holds Zenith responsible for this assault upon the Flame.'
+    - 'Dominar''s Herald: From this hour the eastern passes of Ashkaar are closed to Meridian, to its rails, its taps and
+      its soldiers.'
+    - 'Dominar''s Herald: And the Flame of Ashkaar will no longer warm the beds of Isenmar.'
+    - 'Dominar''s Herald: Let the Thane find his heat in his own cold lake.'
+    - 'Dominar''s Herald: Say true: this is not war.'
     - wait: 30
-    - It is the door to it.
+    - 'Dominar''s Herald: It is the door to it.'
     - script: '6.times { |i| pbSEPlay("Anim/Earth4", 90, (i.even? ? 60 : 50)); pfm_shake(1, 20, 3); pbWait(0.42) }'
     - move:
         who: Herald

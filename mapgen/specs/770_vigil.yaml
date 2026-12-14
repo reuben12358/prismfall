@@ -370,8 +370,8 @@ events:
     - script: pfm_pan_home(20)
     - script: pfm_face("Grave Glass Embalmer", :player)
     - script: pfm_face(:player, "Grave Glass Embalmer")
-    - North? Through there? Living folk go through now and then.
-    - Mind you come out the far side the same shape.
+    - 'Embalmer: North? Through there? Living folk go through now and then.'
+    - 'Embalmer: Mind you come out the far side the same shape.'
     - move:
         who: Grave Glass Embalmer
         route:
@@ -380,7 +380,7 @@ events:
         wait: true
     - script: pfm_face("Grave Glass Embalmer", :player)
     - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
-    - Not wrong. Just thin. Like you've been through before.
+    - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
     - move:
         who: player
         route:
@@ -397,7 +397,7 @@ events:
       dir: down
     story: ch14
   - commands:
-    - Mind you come out the far side the same shape.
+    - 'Embalmer: Mind you come out the far side the same shape.'
     trigger: action
     move: fixed
     graphic:
@@ -591,8 +591,8 @@ events:
     - script: pfm_pan_home(20)
     - script: pfm_face("Grave Glass Embalmer", :player)
     - script: pfm_face(:player, "Grave Glass Embalmer")
-    - North? Through there? Living folk go through now and then.
-    - Mind you come out the far side the same shape.
+    - 'Embalmer: North? Through there? Living folk go through now and then.'
+    - 'Embalmer: Mind you come out the far side the same shape.'
     - move:
         who: Grave Glass Embalmer
         route:
@@ -601,7 +601,7 @@ events:
         wait: true
     - script: pfm_face("Grave Glass Embalmer", :player)
     - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
-    - Not wrong. Just thin. Like you've been through before.
+    - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
     - move:
         who: player
         route:
@@ -648,8 +648,8 @@ events:
     - script: pfm_pan_home(20)
     - script: pfm_face("Grave Glass Embalmer", :player)
     - script: pfm_face(:player, "Grave Glass Embalmer")
-    - North? Through there? Living folk go through now and then.
-    - Mind you come out the far side the same shape.
+    - 'Embalmer: North? Through there? Living folk go through now and then.'
+    - 'Embalmer: Mind you come out the far side the same shape.'
     - move:
         who: Grave Glass Embalmer
         route:
@@ -658,7 +658,7 @@ events:
         wait: true
     - script: pfm_face("Grave Glass Embalmer", :player)
     - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
-    - Not wrong. Just thin. Like you've been through before.
+    - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
     - move:
         who: player
         route:
@@ -705,8 +705,8 @@ events:
     - script: pfm_pan_home(20)
     - script: pfm_face("Grave Glass Embalmer", :player)
     - script: pfm_face(:player, "Grave Glass Embalmer")
-    - North? Through there? Living folk go through now and then.
-    - Mind you come out the far side the same shape.
+    - 'Embalmer: North? Through there? Living folk go through now and then.'
+    - 'Embalmer: Mind you come out the far side the same shape.'
     - move:
         who: Grave Glass Embalmer
         route:
@@ -715,7 +715,7 @@ events:
         wait: true
     - script: pfm_face("Grave Glass Embalmer", :player)
     - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
-    - Not wrong. Just thin. Like you've been through before.
+    - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
     - move:
         who: player
         route:
@@ -762,8 +762,8 @@ events:
     - script: pfm_pan_home(20)
     - script: pfm_face("Grave Glass Embalmer", :player)
     - script: pfm_face(:player, "Grave Glass Embalmer")
-    - North? Through there? Living folk go through now and then.
-    - Mind you come out the far side the same shape.
+    - 'Embalmer: North? Through there? Living folk go through now and then.'
+    - 'Embalmer: Mind you come out the far side the same shape.'
     - move:
         who: Grave Glass Embalmer
         route:
@@ -772,7 +772,7 @@ events:
         wait: true
     - script: pfm_face("Grave Glass Embalmer", :player)
     - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
-    - Not wrong. Just thin. Like you've been through before.
+    - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
     - move:
         who: player
         route:

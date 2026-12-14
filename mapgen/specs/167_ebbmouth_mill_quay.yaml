@@ -156,7 +156,7 @@ events:
       - 'Marisol: The river stopped forty seconds this morning, and the Lattice man says that''s "within tolerance".'
       - 'Marisol: I''ve a motion to strike. I''ve a motion not to.'
       - 'Marisol: I''ll hear both and then we''ll vote like people, not gulls.'
-      - Ask her who pays the Warden's lamp oil!
+      - 'Young Man on the Wheel: Ask her who pays the Warden''s lamp oil!'
       - script: pbSEPlay("Crowd cheer", 50, 80)
       - wait: 20
       - 'Marisol: Meridian pays for every lamp on this quay, Teo, yours included, and you know it.'

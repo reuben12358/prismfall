@@ -745,8 +745,8 @@ events:
     - {script: 'pfm_c16_together(["Rally crowd 1", "Rally crowd 2", "Rally crowd 3", "Rally crowd 4", "Rally crowd 5", "Rally crowd 6", "Rally crowd 7", "Rally worker"])'}
     - 'The crowd: Order. Light. Unity.'
     - {wait: 20}
-    - Don't know what we're building.
-    - Big, whatever it is. Round. Eighteen of something.
+    - 'Worker: Don''t know what we''re building.'
+    - 'Worker: Big, whatever it is. Round. Eighteen of something.'
     - {script: 'pfm_tone(0, 0, 0, 0, 20)'}
     - var: [CH16_STEP, 1]
     - move:
@@ -924,7 +924,7 @@ events:
     - {wait: 50}
     - {script: 'pbSEPlay("GUI storage put down", 40, 120) rescue nil'}
     - {wait: 40}
-    - My mum lives down there.
+    - 'Worker: My mum lives down there.'
     - switch: [CH16_PURGE_BEGUN, true]
     - var: [CH16_STEP, 8]
     - {wait: 40}

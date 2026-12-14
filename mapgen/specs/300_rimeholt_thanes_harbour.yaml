@@ -507,8 +507,8 @@ events:
   - 27
   pages:
   - commands:
-    - Thirty years I've cut holes. They close by morning. This one's been open since midsummer.
-    - Fish come up to look at me. Fish shouldn't be curious.
+    - 'Fisher: Thirty years I''ve cut holes. They close by morning. This one''s been open since midsummer.'
+    - 'Fisher: Fish come up to look at me. Fish shouldn''t be curious.'
     trigger: action
     move: fixed
     graphic:
@@ -1465,14 +1465,14 @@ events:
         - left
         - turn_left
         wait: true
-    - Platform's closed. Lattice asset recovery.
-    - Go back to the shelters.
+    - 'Directorate Officer: Platform''s closed. Lattice asset recovery.'
+    - 'Directorate Officer: Go back to the shelters.'
     - if: '!pf_flag(:JUNO_ESTRANGED)'
       then:
       - '\pf[JUNO,angry,,Companion (night)]Juno: There are people in the WATER.'
-    - And there are forty million crowns of Prism equipment on this platform, Warden, and our orders are very clear about
-      which one we're here for.
-    - Step back, or be stepped back.
+    - 'Directorate Officer: And there are forty million crowns of Prism equipment on this platform, Warden, and our orders
+      are very clear about which one we''re here for.'
+    - 'Directorate Officer: Step back, or be stepped back.'
     - if: pf_flag(:JUNO_ESTRANGED)
       then:
       - script: pbRegisterPartner(:LEADER_ANJA, "Anja", 1)
@@ -1515,8 +1515,8 @@ events:
           - turn_down
           - wait 20
           wait: true
-      - It's not my equipment.
-      - I don't even know what's in them.
+      - 'Directorate Officer: It''s not my equipment.'
+      - 'Directorate Officer: I don''t even know what''s in them.'
       - var:
         - CH11_STEP
         - 5

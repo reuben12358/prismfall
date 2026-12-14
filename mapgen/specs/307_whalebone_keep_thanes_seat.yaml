@@ -24,36 +24,18 @@ raw: data/raw/307.npy
 events:
 - type: warp
   name: South to Mead Hall L
-  at:
-  - 11
-  - 21
-  to:
-    map: 306
-    x: 15
-    y: 6
-    dir: down
+  at: [11, 21]
+  to: {map: 306, x: 15, y: 6, dir: down}
   se: Door exit
 - type: warp
   name: South to Mead Hall C
-  at:
-  - 12
-  - 21
-  to:
-    map: 306
-    x: 15
-    y: 6
-    dir: down
+  at: [12, 21]
+  to: {map: 306, x: 15, y: 6, dir: down}
   se: Door exit
 - type: warp
   name: South to Mead Hall R
-  at:
-  - 13
-  - 21
-  to:
-    map: 306
-    x: 15
-    y: 6
-    dir: down
+  at: [13, 21]
+  to: {map: 306, x: 15, y: 6, dir: down}
   se: Door exit
 - type: event
   name: Thane Eirik Sorrel
@@ -61,125 +43,78 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - 'Eirik: Every family south of the second tower goes south.'
-    - 'Eirik: We''ve a city to move.'
+  - commands: ['Eirik: Every family south of the second tower goes south.', 'Eirik: We''ve a city to move.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: EIRIK
-      dir: down
+    graphic: {sprite: EIRIK, dir: down}
     cond:
-      var:
-      - CH11_STEP
-      - 6
-  - commands:
-    - 'Eirik: Ashkaar starved Rimeholt, and the lake ate what was left. Ashkaar will answer for it.'
+      var: [CH11_STEP, 6]
+  - commands: ['Eirik: Ashkaar starved Rimeholt, and the lake ate what was left. Ashkaar will answer for it.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: EIRIK
-      dir: down
+    graphic: {sprite: EIRIK, dir: down}
     cond:
-      var:
-      - CH11_STEP
-      - 8
-  at:
-  - 12
-  - 8
+      var: [CH11_STEP, 8]
+  at: [12, 8]
   story: ch11
 - type: event
   name: Housecarl Commander
-  at:
-  - 9
-  - 12
+  at: [9, 12]
   pages:
-  - graphic:
-      sprite: trainer_ISENMAR_OFFICER
-      dir: right
+  - graphic: {sprite: trainer_ISENMAR_OFFICER, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Housecarl Commander: Stand respectfully before the Whale-Skull Throne. Thane Eirik has been signing heat manifests
-      since midnight.'
+    commands: ['Housecarl Commander: Stand respectfully before the Whale-Skull Throne. Thane Eirik has been signing heat manifests since midnight.']
 - type: event
   name: Royal Hirdman
-  at:
-  - 15
-  - 12
+  at: [15, 12]
   pages:
-  - graphic:
-      sprite: trainer_ISENMAR_HIRDMAN
-      dir: left
+  - graphic: {sprite: trainer_ISENMAR_HIRDMAN, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Royal Hirdman: Lady Anja is the Thane''s own sister, yet even she refuses to step onto the dais with wet boots.'
+    commands: ['Royal Hirdman: Lady Anja is the Thane''s own sister, yet even she refuses to step onto the dais with wet boots.']
 - type: event
   name: Court Lawspeaker
-  at:
-  - 7
-  - 16
+  at: [7, 16]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: right
+  - graphic: {sprite: NPC 25, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Lawspeaker: From this stone aisle Isenmar names its champions for the Prism Festival of AF 300.'
-    - 'Lawspeaker: Pray the sea stays frozen long enough for our delegation to sail south.'
+    commands: ['Lawspeaker: From this stone aisle Isenmar names its champions for the Prism Festival of AF 300.', 'Lawspeaker: Pray the sea stays frozen long enough
+        for our delegation to sail south.']
 - type: event
   name: Meridian Envoy
-  at:
-  - 17
-  - 16
+  at: [17, 16]
   pages:
-  - graphic:
-      sprite: trainer_MERIDIAN_DIRECTORATE
-      dir: left
+  - graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Meridian Envoy: Meridian Heat Services operates strictly within the tolerances co-signed by Isenmar''s Warden.'
-    - 'Meridian Envoy: Any rumour of excess lake-draw is pure dockside superstition.'
+    commands: ['Meridian Envoy: Meridian Heat Services operates strictly within the tolerances co-signed by Isenmar''s Warden.', 'Meridian Envoy: Any rumour of excess
+        lake-draw is pure dockside superstition.']
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
+      var: [CH11_STEP, 7]
     story: ch11
 - type: sign
   name: The Whale-Skull Throne
-  at:
-  - 12
-  - 6
+  at: [12, 6]
   post: false
-  text: THE WHALE-SKULL THRONE OF ISENMAR — Carved from a single ancient leviathan skull hauled from Lake Rime three centuries
-    ago.
+  text: THE WHALE-SKULL THRONE OF ISENMAR — Carved from a single ancient leviathan skull hauled from Lake Rime three centuries ago.
 - type: sign
   name: Tapestry of the First Thane
-  at:
-  - 6
-  - 14
+  at: [6, 14]
   post: false
-  text: CHRONICLE OF THE FIRST THANE — 'Here we bound the harbour to the rock, and swore the Icicle Plate would keep the north
-    alive.'
+  text: CHRONICLE OF THE FIRST THANE — 'Here we bound the harbour to the rock, and swore the Icicle Plate would keep the north alive.'
 - type: sign
   name: Festival Delegation Charter
-  at:
-  - 18
-  - 14
+  at: [18, 14]
   post: false
-  text: ROYAL COURT OF ISENMAR — 'From the Thane's Seat the northern champions depart beneath the Whale and Axe for the Prism
-    Festival.'
+  text: ROYAL COURT OF ISENMAR — 'From the Thane's Seat the northern champions depart beneath the Whale and Axe for the Prism Festival.'
 - type: item
   name: Item (Full Restore)
-  at:
-  - 5
-  - 14
+  at: [5, 14]
   item: FULLRESTORE
   hidden: false
 - type: event
@@ -191,68 +126,54 @@ events:
   - commands:
     - move:
         who: player
-        route:
-        - up
-        - up
-        - up
-        - up
+        route: [up, up, up, up]
         wait: true
-    - wait: 20
+    - {wait: 20}
     - '\pf[EIRIK,angry,,Thane Eirik Sorrel]Eirik: Two hundred and six.'
     - 'Eirik: That is how many of my people are not in their beds this morning.'
     - 'Eirik: Some of them are in other people''s beds. Some of them are under the lake.'
     - move:
         who: Meridian Envoy
-        route:
-        - left
-        - turn_up
+        route: [left, turn_up]
         wait: true
-    - Your Majesty, Meridian Heat Services extends its deepest sympathy.
-    - The towers operated within the tolerances agreed with your Warden.
-    - Responsibility for the—
+    - 'Meridian Delegate: Your Majesty, Meridian Heat Services extends its deepest sympathy.'
+    - 'Meridian Delegate: The towers operated within the tolerances agreed with your Warden.'
+    - 'Meridian Delegate: Responsibility for the—'
     - 'Eirik: Did you know?'
-    - wait: 50
-    - script: pfm_face("Thane Eirik Sorrel", :player)
+    - {wait: 50}
+    - {script: 'pfm_face("Thane Eirik Sorrel", :player)'}
     - '\pf[EIRIK,neutral,,Thane Eirik Sorrel]Eirik: You were on the platform. With the technician.'
     - 'Eirik: My sister says you saw his console before the ice went.'
     - 'Eirik: Tell me what you saw.'
     - move:
         who: Anja (court)
-        route:
-        - turn_down
-        - wait 30
+        route: [turn_down, wait 30]
         wait: true
     - move:
         who: Tage (court)
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - choices:
-      - Tell the court what the console showed. Every number.
-      - Say nothing. Let her answer.
+    - choices: [Tell the court what the console showed. Every number., Say nothing. Let her answer.]
       branches:
-      - - script: pf_choose(:ch11_anja, :expose)
-        - wait: 30
+      - - {script: 'pf_choose(:ch11_anja, :expose)'}
+        - {wait: 30}
         - move:
             who: Tage (court)
-            route:
-            - up
-            - turn_up
+            route: [up, turn_up]
             wait: true
         - 'Tage: Yes. That''s right. I''ll swear to it.'
-        - wait: 40
+        - {wait: 40}
         - '\pf[EIRIK,sad,dots,Thane Eirik Sorrel]Eirik: ...Anja.'
         - move:
             who: Anja (court)
-            route:
-            - turn_up
+            route: [turn_up]
             wait: true
         - '\pf[ANJA,neutral,,Anja (court)]Anja: It''s true. All of it. I read them.'
         - '\pf[EIRIK,angry,,Thane Eirik Sorrel]Eirik: Then hear me.'
         - 'Eirik: My sister is stripped of her honours, her seat at this table, and her name on the harbour wall.'
         - 'Eirik: Wardens can''t be unmade by kings.'
         - 'Eirik: But I can make sure no Isenmar hall ever opens its door to her again.'
-        - script: pfm_face("Thane Eirik Sorrel", "Meridian Envoy")
+        - {script: 'pfm_face("Thane Eirik Sorrel", "Meridian Envoy")'}
         - 'Eirik: And Meridian.'
         - 'Eirik: Meridian, who wrote "within tolerance" on two hundred and six graves.'
         - 'Eirik: You''ll hear from my lawyers. You''ll hear from every hall on this coast.'
@@ -268,21 +189,11 @@ events:
             - left
             - down
             - down
-            - opacity: 0
+            - {opacity: 0}
             wait: true
         - move:
             who: Anja (court)
-            route:
-            - through_on
-            - right
-            - down
-            - down
-            - down
-            - down
-            - left
-            - down
-            - down
-            - turn_down
+            route: [through_on, right, down, down, down, down, left, down, down, turn_down]
             wait: true
         - '\pf[ANJA,neutral,,Anja (court)]Anja: You did right. I''d have done the same.'
         - 'Anja: I''ll never forgive you for it. Both of those.'
@@ -290,33 +201,30 @@ events:
             who: Anja (court)
             route:
             - down
-            - opacity: 0
+            - {opacity: 0}
             wait: true
-      - - script: pf_choose(:ch11_anja, :let_confess)
-        - script: pfm_face(:player, "Anja (court)")
-        - wait: 40
+      - - {script: 'pf_choose(:ch11_anja, :let_confess)'}
+        - {script: 'pfm_face(:player, "Anja (court)")'}
+        - {wait: 40}
         - move:
             who: Anja (court)
-            route:
-            - turn_up
+            route: [turn_up]
             wait: true
         - '\pf[ANJA,neutral,,Anja (court)]Anja: I knew.'
         - 'Anja: Every month. The ice load and the draw.'
-        - 'Anja: I read them, brother, and I signed them, and I told you the lake could take it. I told you because the babies
-          were warm and I wanted them to stay warm.'
+        - 'Anja: I read them, brother, and I signed them, and I told you the lake could take it. I told you because the babies were warm and I wanted them to stay
+          warm.'
         - 'Anja: I''d tell you again if it was last winter.'
         - '\pf[ANJA,angry,,Anja (court)]Anja: But it isn''t last winter.'
-        - script: pfm_face("Anja (court)", "Meridian Envoy")
+        - {script: 'pfm_face("Anja (court)", "Meridian Envoy")'}
         - 'Anja: Meridian Heat Services wrote "within tolerance" on that letter every month.'
         - 'Anja: Your tolerance. Your towers. Your lake, you thought.'
         - 'Anja: It''s mine. Get out of my hall.'
         - move:
             who: Meridian Envoy
-            route:
-            - turn_up
-            - wait 30
+            route: [turn_up, wait 30]
             wait: true
-        - wait: 30
+        - {wait: 30}
         - move:
             who: Meridian Envoy
             route:
@@ -329,60 +237,39 @@ events:
             - left
             - down
             - down
-            - opacity: 0
+            - {opacity: 0}
             wait: true
-        - wait: 40
+        - {wait: 40}
         - '\pf[EIRIK,sad,,Thane Eirik Sorrel]Eirik: ...Sit down, Anja. Sit by me.'
         - 'Eirik: We''ve a city to move.'
         - move:
             who: Anja (court)
-            route:
-            - through_on
-            - down
-            - down
-            - left
-            - turn_right
-            - wait 20
+            route: [through_on, down, down, left, turn_right, wait 20]
             wait: true
-        - script: 'pbSEPlay("Player bump", 60, 70)
+        - {script: 'pbSEPlay("Player bump", 60, 70)
 
-            pfm_shake(1, 20, 4)'
+            pfm_shake(1, 20, 4)'}
         - move:
             who: Anja (court)
-            route:
-            - up
-            - up
-            - up
-            - up
-            - up
-            - up
-            - turn_down
-            - through_off
+            route: [up, up, up, up, up, up, turn_down, through_off]
             wait: true
       cancel: 0
-    - script: pfm_face("Thane Eirik Sorrel", :player)
+    - {script: 'pfm_face("Thane Eirik Sorrel", :player)'}
     - move:
         who: Thane Eirik Sorrel
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - '\pf[EIRIK,neutral,,Thane Eirik Sorrel]Eirik: Martial law, from this hour.'
     - 'Eirik: The lower town is gone. The upper town won''t hold another freeze on this much water.'
     - 'Eirik: Every family south of the second tower goes south.'
-    - 'Eirik: Over Frostfang, down the Icecutters'' Haul, into Elowen, to my cousins in the Hoarwood and wherever the Queen
-      will have them.'
+    - 'Eirik: Over Frostfang, down the Icecutters'' Haul, into Elowen, to my cousins in the Hoarwood and wherever the Queen will have them.'
     - 'Eirik: Warden Hale. You''ll walk with them.'
-    - 'Eirik: The Thornguard will want to count them at the border, and they''ll count them slower if there''s no Warden of
-      Elowen standing there.'
+    - 'Eirik: The Thornguard will want to count them at the border, and they''ll count them slower if there''s no Warden of Elowen standing there.'
     - move:
         who: Juno (court)
         route:
-        - graphic:
-          - JUNO
-          - 0
-          - 8
-          - 0
-        - opacity: 255
+        - graphic: [JUNO, 0, 8, 0]
+        - {opacity: 255}
         - through_on
         - up
         - up
@@ -390,56 +277,42 @@ events:
         wait: true
     - '\pf[JUNO,neutral,,Juno (court)]Juno: I''ll go. Of course I''ll go.'
     - if: pf_choice(:war_warning) == :warn_isenmar
-      then:
-      - '\pf[EIRIK,neutral,,Thane Eirik Sorrel]Eirik: And you. Your letter from Frostfang came to my hand last night, two
-        hours before the horn. Fifty fires on Ossarian sand.'
-      - 'Eirik: My generals said nonsense. They are not saying nonsense this morning.'
+      then: ['\pf[EIRIK,neutral,,Thane Eirik Sorrel]Eirik: And you. Your letter from Frostfang came to my hand last night, two hours before the horn. Fifty fires
+          on Ossarian sand.', 'Eirik: My generals said nonsense. They are not saying nonsense this morning.']
     - if: pf_choice(:war_warning) == :warn_both
-      then:
-      - '\pf[EIRIK,neutral,,Thane Eirik Sorrel]Eirik: The Sovereign''s letter reached me with your Warden''s name on it.'
-      - 'Eirik: Every hall has it. Ashkaar has it.'
-      - 'Eirik: So the Dominar can''t say he wasn''t seen. Good. Let him be seen.'
+      then: ['\pf[EIRIK,neutral,,Thane Eirik Sorrel]Eirik: The Sovereign''s letter reached me with your Warden''s name on it.', 'Eirik: Every hall has it. Ashkaar
+          has it.', 'Eirik: So the Dominar can''t say he wasn''t seen. Good. Let him be seen.']
     - if: pf_choice(:war_warning) == :warn_ashkaar
-      then:
-      - '\pf[EIRIK,neutral,,Thane Eirik Sorrel]Eirik: And there''s a rumour from the pass that someone told an Ashkaar rider
-        his camps had been spotted.'
-      - 'Eirik: If I find out who, I''ll thank them for nothing.'
-    - script: pfm_fade_out(24)
+      then: ['\pf[EIRIK,neutral,,Thane Eirik Sorrel]Eirik: And there''s a rumour from the pass that someone told an Ashkaar rider his camps had been spotted.', 'Eirik:
+          If I find out who, I''ll thank them for nothing.']
+    - {script: pfm_fade_out(24)}
     - move:
         who: Anja (court)
         route:
-        - opacity: 0
+        - {opacity: 0}
         wait: false
     - move:
         who: Tage (court)
         route:
-        - opacity: 0
+        - {opacity: 0}
         wait: false
     - move:
         who: Juno (court)
         route:
-        - opacity: 0
+        - {opacity: 0}
         wait: false
-    - var:
-      - CH11_STEP
-      - 7
-    - script: pfm_fade_in(24)
+    - var: [CH11_STEP, 7]
+    - {script: pfm_fade_in(24)}
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 0
-  - 0
+      var: [CH11_STEP, 7]
+  at: [0, 0]
   story: ch11
 - type: event
   name: Anja (court)
@@ -450,23 +323,15 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: ANJA
-      dir: up
+    graphic: {sprite: ANJA, dir: up}
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 12
-  - 13
+      var: [CH11_STEP, 7]
+  at: [12, 13]
   story: ch11
 - type: event
   name: Tage (court)
@@ -477,23 +342,15 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 18
-      dir: up
+    graphic: {sprite: NPC 18, dir: up}
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 11
-  - 19
+      var: [CH11_STEP, 7]
+  at: [11, 19]
   story: ch11
 - type: event
   name: Juno (court)
@@ -502,9 +359,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 13
-  - 19
+  at: [13, 19]
   story: ch11
 - type: event
   name: Court officer 1
@@ -515,23 +370,15 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_MERIDIAN_DIRECTORATE
-      dir: up
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: up}
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 7
-  - 19
+      var: [CH11_STEP, 7]
+  at: [7, 19]
   story: ch11
 - type: event
   name: Court officer 2
@@ -542,23 +389,15 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_MERIDIAN_DIRECTORATE
-      dir: up
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: up}
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 17
-  - 19
+      var: [CH11_STEP, 7]
+  at: [17, 19]
   story: ch11
 - type: event
   name: Court officer 3
@@ -569,23 +408,15 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_MERIDIAN_DIRECTORATE
-      dir: right
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: right}
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 4
-  - 15
+      var: [CH11_STEP, 7]
+  at: [4, 15]
   story: ch11
 - type: event
   name: Court officer 4
@@ -596,23 +427,15 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_MERIDIAN_DIRECTORATE
-      dir: left
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 20
-  - 15
+      var: [CH11_STEP, 7]
+  at: [20, 15]
   story: ch11
 - type: event
   name: Court fisher 1
@@ -623,23 +446,15 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: right
+    graphic: {sprite: NPC 20, dir: right}
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 5
-  - 13
+      var: [CH11_STEP, 7]
+  at: [5, 13]
   story: ch11
 - type: event
   name: Court fisher 2
@@ -650,23 +465,15 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 21
-      dir: left
+    graphic: {sprite: NPC 21, dir: left}
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 19
-  - 13
+      var: [CH11_STEP, 7]
+  at: [19, 13]
   story: ch11
 - type: event
   name: Court skald 1
@@ -677,23 +484,15 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 22
-      dir: up
+    graphic: {sprite: NPC 22, dir: up}
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 6
-  - 17
+      var: [CH11_STEP, 7]
+  at: [6, 17]
   story: ch11
 - type: event
   name: Court skald 2
@@ -704,21 +503,13 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 17
-      dir: up
+    graphic: {sprite: NPC 17, dir: up}
     cond:
-      var:
-      - CH11_STEP
-      - 6
+      var: [CH11_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 7
-  at:
-  - 18
-  - 17
+      var: [CH11_STEP, 7]
+  at: [18, 17]
   story: ch11

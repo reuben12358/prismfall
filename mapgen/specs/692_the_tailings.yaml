@@ -215,9 +215,9 @@ events:
     commands:
     - 'Sledging Boy: They put a barrier at the bottom! It''s the best jump in Nadir now!'
     - script: pfm_face("Directorate Barrier Officer", :player) rescue nil
-    - It is NOT a jump.
+    - 'Directorate Officer: It is NOT a jump.'
     - wait: 30
-    - '...It''s quite a good jump.'
+    - 'Directorate Officer: ...It''s quite a good jump.'
     story: ch10
 - type: event
   name: Directorate Barrier Officer

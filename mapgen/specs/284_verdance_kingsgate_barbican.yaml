@@ -291,10 +291,10 @@ events:
         - turn_down
         wait: true
     - script: pbSEPlay("GUI storage pick up", 60, 110)
-    - Pollen. Wear it. It's not poison. It just won't stop.
-    - Since the Warden went, the Meadow Plate's had nobody to hold it in.
-    - It's... spilling. Three days, the whole city.
-    - The bakers can't keep the bread from sprouting.
+    - 'Gate Clerk: Pollen. Wear it. It''s not poison. It just won''t stop.'
+    - 'Gate Clerk: Since the Warden went, the Meadow Plate''s had nobody to hold it in.'
+    - 'Gate Clerk: It''s... spilling. Three days, the whole city.'
+    - 'Gate Clerk: The bakers can''t keep the bread from sprouting.'
     - move:
         who: Gate Clerk
         route:
@@ -371,9 +371,10 @@ events:
       - script: pfm_set(:ch11_kingsgate)
       - script: pfm_face("Thornguard Sergeant", :player)
       - script: pfm_face(:player, "Thornguard Sergeant")
-      - Isenmar? Hm. Her Majesty's compliments, Warden, and the border's open. For now.
-      - The Thane's been asking about grazing rights on our side of the Hart's Run, if he has to "move people".
-      - Move what people, I said. He didn't say.
+      - 'Thornguard Sergeant: Isenmar? Hm. Her Majesty''s compliments, Warden, and the border''s open. For now.'
+      - 'Thornguard Sergeant: The Thane''s been asking about grazing rights on our side of the Hart''s Run, if he has to "move
+        people".'
+      - 'Thornguard Sergeant: Move what people, I said. He didn''t say.'
       - if: '!(pf_flag(:JUNO_ESTRANGED))'
         then:
         - wait: 20
@@ -411,9 +412,10 @@ events:
       - script: pfm_set(:ch11_kingsgate)
       - script: pfm_face("Thornguard Sergeant", :player)
       - script: pfm_face(:player, "Thornguard Sergeant")
-      - Isenmar? Hm. Her Majesty's compliments, Warden, and the border's open. For now.
-      - The Thane's been asking about grazing rights on our side of the Hart's Run, if he has to "move people".
-      - Move what people, I said. He didn't say.
+      - 'Thornguard Sergeant: Isenmar? Hm. Her Majesty''s compliments, Warden, and the border''s open. For now.'
+      - 'Thornguard Sergeant: The Thane''s been asking about grazing rights on our side of the Hart''s Run, if he has to "move
+        people".'
+      - 'Thornguard Sergeant: Move what people, I said. He didn''t say.'
       - if: '!(pf_flag(:JUNO_ESTRANGED))'
         then:
         - wait: 20
@@ -451,9 +453,10 @@ events:
       - script: pfm_set(:ch11_kingsgate)
       - script: pfm_face("Thornguard Sergeant", :player)
       - script: pfm_face(:player, "Thornguard Sergeant")
-      - Isenmar? Hm. Her Majesty's compliments, Warden, and the border's open. For now.
-      - The Thane's been asking about grazing rights on our side of the Hart's Run, if he has to "move people".
-      - Move what people, I said. He didn't say.
+      - 'Thornguard Sergeant: Isenmar? Hm. Her Majesty''s compliments, Warden, and the border''s open. For now.'
+      - 'Thornguard Sergeant: The Thane''s been asking about grazing rights on our side of the Hart''s Run, if he has to "move
+        people".'
+      - 'Thornguard Sergeant: Move what people, I said. He didn''t say.'
       - if: '!(pf_flag(:JUNO_ESTRANGED))'
         then:
         - wait: 20
@@ -491,9 +494,10 @@ events:
       - script: pfm_set(:ch11_kingsgate)
       - script: pfm_face("Thornguard Sergeant", :player)
       - script: pfm_face(:player, "Thornguard Sergeant")
-      - Isenmar? Hm. Her Majesty's compliments, Warden, and the border's open. For now.
-      - The Thane's been asking about grazing rights on our side of the Hart's Run, if he has to "move people".
-      - Move what people, I said. He didn't say.
+      - 'Thornguard Sergeant: Isenmar? Hm. Her Majesty''s compliments, Warden, and the border''s open. For now.'
+      - 'Thornguard Sergeant: The Thane''s been asking about grazing rights on our side of the Hart''s Run, if he has to "move
+        people".'
+      - 'Thornguard Sergeant: Move what people, I said. He didn''t say.'
       - if: '!(pf_flag(:JUNO_ESTRANGED))'
         then:
         - wait: 20

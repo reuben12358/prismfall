@@ -482,7 +482,7 @@ events:
           who: Officer (raid) 2
           route: [turn_right]
           wait: true
-      - Director, nothing flies into the Stormfront. Only the Post.
+      - 'Directorate Officer: Director, nothing flies into the Stormfront. Only the Post.'
       - switch: [CH12_GALE_RAID, true]
       - var: [CH12_STEP, 7]
       - {script: pfm_fade_out(16)}
