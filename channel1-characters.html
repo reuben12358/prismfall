@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio (v8.3 · Channel 1: Character Art, Battle Anims, VS & Portraits)</title>
+<title>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio (v8.4 · Channel 1: Character Art, Battle Anims, VS & Portraits)</title>
 <style>
   :root {
     --bg:#0b0e17; --card:#131826; --card2:#181f32; --border:#26304a;
@@ -146,16 +146,21 @@
 
 
 
+
 /* V81_CSS_START */
   .v81-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
   .v81-pills { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .v81-stat { font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(34,197,94,.16); color:#86efac; border:1px solid rgba(34,197,94,.45); }
   .v81-stat.cyan { background:rgba(56,189,248,.16); color:#7dd3fc; border-color:rgba(56,189,248,.45); }
   .v81-stat.warn { background:rgba(251,191,36,.15); color:#fde68a; border-color:rgba(251,191,36,.45); }
+  .v81-stat.red { background:rgba(244,63,94,.16); color:#fda4af; border-color:rgba(244,63,94,.45); }
   .v81-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(720px,1fr)); gap:14px; margin-top:12px; }
   @media (max-width:780px) { .v81-grid { grid-template-columns:1fr; } }
-  .v81-row { background:#0d1220; border:1px solid #263148; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:10px; }
+  .v81-row { background:#0d1220; border:1.5px solid #263148; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s; }
   .v81-row.all-built { border-color:#2c4a3e; }
+  .v81-row.verdict-good { border-color:#22c55e; box-shadow:0 0 0 1px rgba(34,197,94,.3); }
+  .v81-row.verdict-tweak { border-color:#f59e0b; box-shadow:0 0 0 1px rgba(245,158,11,.3); }
+  .v81-row.verdict-rethink { border-color:#f43f5e; box-shadow:0 0 0 1px rgba(244,63,94,.35); background:#170d16; }
   .v81-body { display:grid; grid-template-columns:132px 1fr; gap:10px; align-items:stretch; }
   @media (max-width:760px) { .v81-body { grid-template-columns:1fr; } }
   .v81-f0 { background:#141b2c; border-radius:10px; border:1px solid #243047; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px; gap:4px; }
@@ -178,6 +183,19 @@
   .v81-badge.queued { background:rgba(245,158,11,.18); color:#fde68a; border:1px solid rgba(245,158,11,.45); }
   .v81-badge.refmode { background:rgba(96,165,250,.18); color:#93c5fd; border:1px solid rgba(96,165,250,.45); }
   .v81-filter-bar { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .v84-verdict-bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:8px; border-top:1px solid #1e293b; }
+  .v84-vbtn { border:1.5px solid #334155; background:#141c2f; color:#cbd5e1; padding:5px 11px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; transition:.12s; white-space:nowrap; }
+  .v84-vbtn:hover { border-color:#64748b; color:#fff; }
+  .v84-vbtn.good.active { background:#22c55e; border-color:#22c55e; color:#04130a; }
+  .v84-vbtn.tweak.active { background:#f59e0b; border-color:#f59e0b; color:#1c1002; }
+  .v84-vbtn.rethink.active { background:#f43f5e; border-color:#f43f5e; color:#fff; }
+  .v84-note { flex:1; min-width:210px; background:#090d18; color:#e6edf7; border:1px solid #2b3854; border-radius:8px; padding:6px 10px; font-size:12.5px; font-family:inherit; }
+  .v84-note:focus { outline:none; border-color:#38bdf8; box-shadow:0 0 0 1px rgba(56,189,248,.4); }
+  .v84-note::placeholder { color:#64748b; }
+  .v84-vpill { font-size:10px; font-weight:900; padding:2px 8px; border-radius:999px; letter-spacing:.03em; }
+  .v84-vpill.good { background:rgba(34,197,94,.22); color:#86efac; border:1px solid rgba(34,197,94,.5); }
+  .v84-vpill.tweak { background:rgba(245,158,11,.22); color:#fde68a; border:1px solid rgba(245,158,11,.5); }
+  .v84-vpill.rethink { background:rgba(244,63,94,.24); color:#fda4af; border:1px solid rgba(244,63,94,.55); }
 /* V81_CSS_END */
 </style>
 </head>
@@ -185,8 +203,8 @@
 <div class="top">
   <div class="head-row">
     <div>
-      <h1>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio <span class="live-pill">🟢 READY FOR REVIEW (v8.3 · 98/108 W1 FLIPBOOKS + 41 W2 CAST PRE-ARMED) + Wave 5 + Candidates)</span></h1>
-      <p class="sub"><strong>All 91/91 Battle-Front Strips B2/W2 Pixel-Locked (v8.3 · 0.0% Lower-Body Boil, 10 Unique Keyframes, ≤16 Colors)</strong> (Wave 5A 9 Leaders · Wave 5B 7 Story Bosses · Wave 5C 16 Faction &amp; Wave 2 Classes — zero Python stick-arms, genuine Gen 5 full-body poses!) · <strong>36 Approved Characters Permanently Locked.</strong></p>
+      <h1>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio <span class="live-pill">🟢 READY FOR REVIEW (v8.4 · 98/108 W1 FLIPBOOKS + 41 W2 CAST + GOOD/RETHINK VERDICTS) + Wave 5 + Candidates)</span></h1>
+      <p class="sub"><strong>All 91/91 Battle-Front Strips B2/W2 Pixel-Locked (v8.4 · 0.0% Lower-Body Boil, 10 Unique Keyframes, ≤16 Colors)</strong> (Wave 5A 9 Leaders · Wave 5B 7 Story Bosses · Wave 5C 16 Faction &amp; Wave 2 Classes — zero Python stick-arms, genuine Gen 5 full-body poses!) · <strong>36 Approved Characters Permanently Locked.</strong></p>
     </div>
     <div class="export-bar">
       <span class="stat-pill g" id="stApprove">✓ 0 Approved</span>
@@ -230,23 +248,24 @@
   <div class="v80-box">
     <div class="v81-toolbar">
       <div>
-        <div style="font-size:16px;font-weight:900;color:#fde047;">★ TRUE 16-PAGE B2W2 FLIPBOOK BATTLE ANIMATIONS — v8.3 LIVE PICKER (W1: 98/108 BUILT · W2: 41 PRE-ARMED!)</div>
-        <div style="font-size:12px;color:#cbd5e1;margin-top:3px;"><strong>Wave 1 (36 Cast):</strong> 98/108 silky 16-page sequential hand-drawn flipbooks live at exact DS B2W2 millisecond cadence (0.00px foot jitter) + Side-by-Side Ref Compare. <strong>Wave 2 (Other 41 Cast):</strong> Every remaining Prismfall Warden, Boss &amp; Trainer Class pre-armed with F0 refs + 4×4 B2W2 templates — lock your preferred poses now so we build your exact winners first when NB3 refreshes!</div>
+        <div style="font-size:16px;font-weight:900;color:#fde047;">★ TRUE 16-PAGE B2W2 FLIPBOOK BATTLE ANIMATIONS — v8.4 REVIEW &amp; LOCK PICKER</div>
+        <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">Click your favorite animation card on each character, then mark <strong>✅ Good / Lock</strong>, <strong>🔧 Needs Tweak</strong>, or <strong>🔄 Rethink</strong> + drop an optional note! Everything auto-saves and exports cleanly in 1 click.</div>
       </div>
       <div class="v81-pills">
-        <span class="v81-stat">✓ 98 / 108 W1 Flipbooks Live</span>
+        <span class="v81-stat">✓ 98/108 W1 Flipbooks Live</span>
         <span class="v81-stat cyan">★ 36/36 Primaries · 30/36 Full 3-of-3</span>
-        <span class="v81-stat warn">⏳ 10 W1 Alts + 41 W2 Cast Pre-Armed (NB3 Cooldown)</span>
+        <span class="v81-stat warn">⏳ 10 W1 Alts + 41 W2 Cast Pre-Armed</span>
       </div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 0;border-top:1px solid #243047;border-bottom:1px solid #243047;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 0;border-top:1px solid #243047;border-bottom:1px solid #243047;">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn active" id="v83Wave1Btn" onclick="v83SetWave('w1')" style="border-color:#22c55e;">★ Wave 1 Built Flipbooks (36 Cast · 98/108 Live)</button>
         <button class="btn" id="v83Wave2Btn" onclick="v83SetWave('w2')" style="border-color:#a855f7;">✨ Wave 2 Other Cast (41 Cast · Pick B2W2 Poses)</button>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn active" id="v80CopyBtn" onclick="v80CopyReport()">📋 Copy 36 Wave 1 Flipbook Locks</button>
-        <button class="btn" id="v83CopyW2Btn" onclick="v83CopyW2Report()">📋 Copy 41 Wave 2 Pose Locks</button>
+        <button class="btn active" id="v80CopyBtn" onclick="v80CopyReport()">📋 Copy Wave 1 Locks &amp; Feedback</button>
+        <button class="btn" id="v83CopyW2Btn" onclick="v83CopyW2Report()">📋 Copy Wave 2 Locks &amp; Feedback</button>
+        <button class="btn" id="v84CopyAllBtn" onclick="v84CopyAllReport()" style="border-color:#38bdf8;">📋 Copy ALL (W1 + W2)</button>
         <button class="btn" id="v80ToggleBrowser" onclick="v80ToggleFullBrowser()">Toggle 159-Sprite Browser</button>
       </div>
     </div>
@@ -257,15 +276,23 @@
         <button class="btn" id="v81ModeRef" onclick="v81SetMode('ref')">Official B2W2 Refs Only</button>
         <button class="btn" id="v82ReplayBtn" onclick="v82ReplayAll()">↻ Replay All Flipbooks</button>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn active" id="v81FiltAll" onclick="v81SetFilter('all')">All 36 (36/36 Primary Ready)</button>
-        <button class="btn" id="v81FiltBuilt" onclick="v81SetFilter('built')">✓ Full 3-of-3 (30)</button>
-        <button class="btn" id="v81FiltPending" onclick="v81SetFilter('pending')">⏳ Has Queued Alts (6)</button>
-      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="v84VerdictStats"></div>
     </div>
-    <div id="v83W2Banner" style="display:none;padding-top:8px;font-size:12px;color:#e2e8f0;">
-      <span class="v81-badge" style="background:rgba(168,85,247,.22);color:#e9d5ff;border:1px solid rgba(168,85,247,.55);margin-right:6px;">WAVE 2 PRE-ARMED</span>
-      All <strong>41 other Prismfall trainers</strong> (Champion Valen, Kaito, Marisol, Odessa, Rowan, Celestine, Dorian, Ysolde, Archseer Dask, Aurelius, Voss, Kroll, Teo, Mourner &amp; all regional classes) have their F0 refs &amp; 4×4 B2W2 flipbook templates pre-built! Click your preferred official B2W2 animation for each character, then click <strong>Copy 41 Wave 2 Pose Locks</strong>.
+    <div id="v83W2Banner" style="display:none;padding-top:8px;font-size:12px;color:#e2e8f0;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div>
+        <span class="v81-badge" style="background:rgba(168,85,247,.22);color:#e9d5ff;border:1px solid rgba(168,85,247,.55);margin-right:6px;">WAVE 2 PRE-ARMED</span>
+        Pick your preferred B2W2 pose &amp; mark <strong>✅ Good</strong> / <strong>🔄 Rethink</strong> for all <strong>41 other Prismfall trainers</strong>!
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="v84VerdictStatsW2"></div>
+    </div>
+    <div class="v81-filter-bar" id="v84FilterBar">
+      <button class="btn active" id="v81FiltAll" onclick="v81SetFilter('all')">All</button>
+      <button class="btn" id="v84FiltUnrev" onclick="v81SetFilter('unreviewed')">⬜ Unreviewed</button>
+      <button class="btn" id="v84FiltGood" onclick="v81SetFilter('good')" style="border-color:rgba(34,197,94,.5);">✅ Good / Lock</button>
+      <button class="btn" id="v84FiltTweak" onclick="v81SetFilter('tweak')" style="border-color:rgba(245,158,11,.5);">🔧 Needs Tweak</button>
+      <button class="btn" id="v84FiltRethink" onclick="v81SetFilter('rethink')" style="border-color:rgba(244,63,94,.55);">🔄 Rethink</button>
+      <button class="btn" id="v81FiltBuilt" onclick="v81SetFilter('built')">✓ Full 3-of-3 (30)</button>
+      <button class="btn" id="v81FiltPending" onclick="v81SetFilter('pending')">⏳ Has Queued Alts (6)</button>
     </div>
   </div>
   <div id="v80PlanGrid" class="v81-grid"></div>
@@ -1273,8 +1300,11 @@ const V83_PLAN_W2 = [{"id":"CHAMPION_VALEN","label":"Champion Valen","default":"
 const V82_BUILT_SET = new Set(["ASHKAAR_EMBER_RIDER__B2W2_Biker","ASHKAAR_EMBER_RIDER__B2W2_Blaine","ASHKAAR_EMBER_RIDER__B2W2_Brycen-Man","ASHKAAR_OFFICER__B2W2_Giovanni","ASHKAAR_OFFICER__B2W2_Lance","ASHKAAR_OFFICER__B2W2_Zinzolin","ASHKAAR_SOLDIER_F__B2W2_Roxanne","ASHKAAR_SOLDIER__B2W2_Chuck","ASHKAAR_SOLDIER__B2W2_Lt_Surge","ASHKAAR_SOLDIER__B2W2_Marshal","HOLLOW_GRUNT_F__B2W2_Roxanne","HOLLOW_GRUNT_M__B2W2_Plasma_Grunt_M","HOLLOW_GRUNT_M__B2W2_Roughneck","HOLLOW_GRUNT_M__B2W2_Shadow_Triad","HROTHGAR__B2W2_Alder","HROTHGAR__B2W2_Drayden","HROTHGAR__B2W2_Lt_Surge","ISENMAR_OFFICER__B2W2_Byron","ISENMAR_OFFICER__B2W2_Clay","ISENMAR_OFFICER__B2W2_Pryce","ISENMAR_SOLDIER_F__B2W2_Roxanne","ISENMAR_SOLDIER_F__B2W2_Winona","ISENMAR_SOLDIER_M__B2W2_Winona","ISENMAR_TRENCHER__B2W2_Byron","LARCH__B2W2_Jasmine","LARCH__B2W2_Lenora","LARCH__B2W2_Veteran_F","LEADER_ANJA__B2W2_Candice","LEADER_ANJA__B2W2_Pryce","LEADER_ANJA__B2W2_Winona","LEADER_BASTIAN__B2W2_Byron","LEADER_BASTIAN__B2W2_Roark","LEADER_BASTIAN__B2W2_Wattson","LEADER_BRANN__B2W2_Alder","LEADER_BRANN__B2W2_Chuck","LEADER_BRANN__B2W2_Drayden","LEADER_CORVIN__B2W2_Brycen","LEADER_CORVIN__B2W2_Janine","LEADER_CORVIN__B2W2_Shadow_Triad","LEADER_ILSA__B2W2_Caitlin","LEADER_ILSA__B2W2_Liza","LEADER_ILSA__B2W2_Sabrina","LEADER_MAGNUS__B2W2_Cheren","LEADER_MAGNUS__B2W2_Grimsley","LEADER_MAGNUS__B2W2_Steven","LEADER_NYX__B2W2_Grimsley","LEADER_NYX__B2W2_Janine","LEADER_NYX__B2W2_Shadow_Triad","LEADER_ROOK__B2W2_Benga","LEADER_ROOK__B2W2_Brawly","LEADER_ROOK__B2W2_Marlon","LEADER_SAHAR__B2W2_Clair","LEADER_SAHAR__B2W2_Jasmine","LEADER_SAHAR__B2W2_Winona","LEADER_SIGRUN__B2W2_Clair","LEADER_SIGRUN__B2W2_Cynthia","LEADER_SIGRUN__B2W2_Flannery","LEADER_TAMSIN__B2W2_Burgh","LEADER_TAMSIN__B2W2_Elesa","LEADER_TAMSIN__B2W2_Erika","MERIDIAN_ADMIN__B2W2_Colress","MERIDIAN_ADMIN__B2W2_Emmet","MERIDIAN_ADMIN__B2W2_Morty","MERIDIAN_AGENT_F__B2W2_Ace_Trainer_F","MERIDIAN_AGENT_F__B2W2_Roxanne","MERIDIAN_AGENT_F__B2W2_Scientist_F","MERIDIAN_AGENT_M__B2W2_Depot_Agent","MERIDIAN_AGENT_M__B2W2_Ingo","MERIDIAN_AGENT_M__B2W2_Policeman","MERIDIAN_ASHE__B2W2_Colress","MERIDIAN_ASHE__B2W2_Sabrina","MERIDIAN_ASHE__B2W2_Scientist_F","MERIDIAN_DIRECTORATE__B2W2_Drayden","MERIDIAN_DIRECTORATE__B2W2_Ghetsis","MERIDIAN_DIRECTORATE__B2W2_Giovanni","MERIDIAN_MARCHETTI__B2W2_Clair","MERIDIAN_MARCHETTI__B2W2_Cynthia","MERIDIAN_QUENT__B2W2_Colress","MERIDIAN_QUENT__B2W2_Scientist_M","MERIDIAN_QUENT__BW_Cheren","OCTAVE_SINGER__B2W2_Bianca","OCTAVE_SINGER__B2W2_Lass","OCTAVE_SINGER__B2W2_Skyla","OCTAVE_VESPER__B2W2_Caitlin","OCTAVE_VESPER__B2W2_N","OCTAVE_VESPER__B2W2_Shauntal","RIVAL_KESTREL_YOUNG__B2W2_Benga","RIVAL_KESTREL_YOUNG__B2W2_Hilbert","RIVAL_KESTREL_YOUNG__B2W2_Hugh","RIVAL_KESTREL__B2W2_Blue","RIVAL_KESTREL__B2W2_Hugh","RIVAL_KESTREL__B2W2_Volkner","WEAVER__B2W2_Erika","WEAVER__B2W2_Gardenia","WEAVER__B2W2_Maid","WENLOW__B2W2_Blaine","WENLOW__B2W2_Gentleman","WENLOW__B2W2_Wattson"]);
 const V80_STORE_KEY = "pf_v82_flipbook_picks_v1";
 const V83_STORE_KEY_W2 = "pf_v83_wave2_flipbook_picks_v1";
+const V84_VERDICT_KEY = "pf_v84_flipbook_verdicts_v1";
+
 let v80State = {};
 let v83StateW2 = {};
+let v84Verdicts = {}; // { [cid]: { v: 'good'|'tweak'|'rethink'|'', note: '' } }
 try {
   v80State = JSON.parse(
     localStorage.getItem(V80_STORE_KEY) ||
@@ -1283,23 +1313,103 @@ try {
     "{}"
   );
 } catch(e) {}
-try {
-  v83StateW2 = JSON.parse(localStorage.getItem(V83_STORE_KEY_W2) || "{}");
-} catch(e) {}
+try { v83StateW2 = JSON.parse(localStorage.getItem(V83_STORE_KEY_W2) || "{}"); } catch(e) {}
+try { v84Verdicts = JSON.parse(localStorage.getItem(V84_VERDICT_KEY) || "{}"); } catch(e) {}
 for (const row of V80_PLAN) { if (!v80State[row.id]) v80State[row.id] = row.default; }
 for (const row of V83_PLAN_W2) { if (!v83StateW2[row.id]) v83StateW2[row.id] = row.default; }
 
 let v83Wave = "w1";        // 'w1' | 'w2'
 let v81ViewMode = "built"; // 'built' | 'sbs' | 'ref'
-let v81Filter = "all";     // 'all' | 'built' | 'pending'
+let v81Filter = "all";     // 'all' | 'unreviewed' | 'good' | 'tweak' | 'rethink' | 'built' | 'pending'
 let v82ReplayGen = 1;
 let v80BrowserVisible = false;
 
 function v80Save() { try { localStorage.setItem(V80_STORE_KEY, JSON.stringify(v80State)); } catch(e) {} }
 function v83SaveW2() { try { localStorage.setItem(V83_STORE_KEY_W2, JSON.stringify(v83StateW2)); } catch(e) {} }
+function v84SaveVerdicts() { try { localStorage.setItem(V84_VERDICT_KEY, JSON.stringify(v84Verdicts)); } catch(e) {} }
+
+function v84Esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function v84UpdateStats() {
+  const srcList = v83Wave === "w2" ? V83_PLAN_W2 : V80_PLAN;
+  let good = 0, tweak = 0, rethink = 0, unrev = 0, notes = 0;
+  for (const r of srcList) {
+    const rec = v84Verdicts[r.id] || {};
+    if (rec.v === "good") good++;
+    else if (rec.v === "tweak") tweak++;
+    else if (rec.v === "rethink") rethink++;
+    else unrev++;
+    if (rec.note && rec.note.trim()) notes++;
+  }
+  const html =
+    `<span class="v81-stat">✅ ${good} Good</span>` +
+    `<span class="v81-stat warn">🔧 ${tweak} Tweak</span>` +
+    `<span class="v81-stat red">🔄 ${rethink} Rethink</span>` +
+    `<span class="v81-stat cyan">⬜ ${unrev} Left · ✎ ${notes} Notes</span>`;
+  const el1 = document.getElementById("v84VerdictStats");
+  const el2 = document.getElementById("v84VerdictStatsW2");
+  if (el1) el1.innerHTML = html;
+  if (el2) el2.innerHTML = html;
+
+  const fu = document.getElementById("v84FiltUnrev");
+  const fg = document.getElementById("v84FiltGood");
+  const ft = document.getElementById("v84FiltTweak");
+  const fr = document.getElementById("v84FiltRethink");
+  const fa = document.getElementById("v81FiltAll");
+  if (fa) fa.textContent = `All (${srcList.length})`;
+  if (fu) fu.textContent = `⬜ Unreviewed (${unrev})`;
+  if (fg) fg.textContent = `✅ Good / Lock (${good})`;
+  if (ft) ft.textContent = `🔧 Needs Tweak (${tweak})`;
+  if (fr) fr.textContent = `🔄 Rethink (${rethink})`;
+
+  const fb = document.getElementById("v81FiltBuilt");
+  const fp = document.getElementById("v81FiltPending");
+  if (fb) fb.style.display = v83Wave === "w1" ? "" : "none";
+  if (fp) fp.style.display = v83Wave === "w1" ? "" : "none";
+}
+
+function v84SetVerdict(cid, verdict) {
+  const cur = v84Verdicts[cid] || { v: "", note: "" };
+  cur.v = (cur.v === verdict) ? "" : verdict;
+  v84Verdicts[cid] = cur;
+  v84SaveVerdicts();
+  // Update row DOM in-place (no APNG flicker, preserves scroll & focus!)
+  const rowEl = document.querySelector(`.v81-row[data-cid="${cid}"]`);
+  if (rowEl) {
+    rowEl.classList.remove("verdict-good", "verdict-tweak", "verdict-rethink");
+    if (cur.v) rowEl.classList.add("verdict-" + cur.v);
+    rowEl.querySelectorAll(".v84-vbtn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.v === cur.v);
+    });
+    const pill = rowEl.querySelector(".v84-vpill-slot");
+    if (pill) pill.innerHTML = v84VerdictPillHtml(cur.v);
+  }
+  v84UpdateStats();
+  if (["unreviewed", "good", "tweak", "rethink"].includes(v81Filter)) {
+    v80RenderPlan();
+  }
+}
+
+function v84SetNote(cid, val) {
+  const cur = v84Verdicts[cid] || { v: "", note: "" };
+  cur.note = val;
+  v84Verdicts[cid] = cur;
+  v84SaveVerdicts();
+  v84UpdateStats();
+}
+
+function v84VerdictPillHtml(v) {
+  if (v === "good") return `<span class="v84-vpill good">✅ GOOD / LOCKED</span>`;
+  if (v === "tweak") return `<span class="v84-vpill tweak">🔧 NEEDS TWEAK</span>`;
+  if (v === "rethink") return `<span class="v84-vpill rethink">🔄 RETHINK</span>`;
+  return "";
+}
 
 function v83SetWave(w) {
   v83Wave = w;
+  if (w === "w2" && (v81Filter === "built" || v81Filter === "pending")) v81Filter = "all";
   const b1 = document.getElementById("v83Wave1Btn");
   const b2 = document.getElementById("v83Wave2Btn");
   const c1 = document.getElementById("v83W1Controls");
@@ -1307,8 +1417,8 @@ function v83SetWave(w) {
   if (b1) b1.classList.toggle("active", w === "w1");
   if (b2) b2.classList.toggle("active", w === "w2");
   if (c1) c1.style.display = w === "w1" ? "flex" : "none";
-  if (c2) c2.style.display = w === "w2" ? "block" : "none";
-  v80RenderPlan();
+  if (c2) c2.style.display = w === "w2" ? "flex" : "none";
+  v81SetFilter(v81Filter);
 }
 
 function v80Pick(cid, bwid) {
@@ -1323,7 +1433,18 @@ function v80Pick(cid, bwid) {
     if (!bwPicks[cid]) bwPicks[cid] = { animId: bwid, note: "" };
     else bwPicks[cid].animId = bwid;
   }
-  v80RenderPlan();
+  // Update selection highlight in-place so APNGs don't flash-reload!
+  const rowEl = document.querySelector(`.v81-row[data-cid="${cid}"]`);
+  if (rowEl) {
+    rowEl.querySelectorAll(".v81-opt").forEach(opt => {
+      const isSel = opt.dataset.bwid === bwid;
+      opt.classList.toggle("sel", isSel);
+      const nm = opt.querySelector(".oname");
+      if (nm) nm.textContent = (isSel ? "✓ " : "") + opt.dataset.name;
+    });
+  } else {
+    v80RenderPlan();
+  }
 }
 
 function v81SetMode(m) {
@@ -1337,7 +1458,15 @@ function v81SetMode(m) {
 
 function v81SetFilter(f) {
   v81Filter = f;
-  for (const [id, val] of [["v81FiltAll","all"],["v81FiltBuilt","built"],["v81FiltPending","pending"]]) {
+  for (const [id, val] of [
+    ["v81FiltAll","all"],
+    ["v84FiltUnrev","unreviewed"],
+    ["v84FiltGood","good"],
+    ["v84FiltTweak","tweak"],
+    ["v84FiltRethink","rethink"],
+    ["v81FiltBuilt","built"],
+    ["v81FiltPending","pending"],
+  ]) {
     const el = document.getElementById(id);
     if (el) el.classList.toggle("active", f === val);
   }
@@ -1384,15 +1513,31 @@ function v80RenderPlan() {
   const srcList = isW2 ? V83_PLAN_W2 : V80_PLAN;
   const stMap = isW2 ? v83StateW2 : v80State;
 
-  const rows = isW2 ? srcList : srcList.filter(row => {
-    const allBuilt = row.picks.every(([bwid]) => V82_BUILT_SET.has(row.id + "__" + bwid));
-    if (v81Filter === "built") return allBuilt;
-    if (v81Filter === "pending") return !allBuilt;
+  const rows = srcList.filter(row => {
+    const rec = v84Verdicts[row.id] || {};
+    const v = rec.v || "";
+    if (v81Filter === "unreviewed") return v === "";
+    if (v81Filter === "good") return v === "good";
+    if (v81Filter === "tweak") return v === "tweak";
+    if (v81Filter === "rethink") return v === "rethink";
+    if (!isW2) {
+      const allBuilt = row.picks.every(([bwid]) => V82_BUILT_SET.has(row.id + "__" + bwid));
+      if (v81Filter === "built") return allBuilt;
+      if (v81Filter === "pending") return !allBuilt;
+    }
     return true;
   });
 
+  if (rows.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:#94a3b8;background:#0d1220;border:1px dashed #2b3854;border-radius:12px;">No characters match this filter yet! Click <strong>All</strong> above to view the full list.</div>`;
+    v84UpdateStats();
+    return;
+  }
+
   grid.innerHTML = rows.map(row => {
     const sel = stMap[row.id] || row.default;
+    const rec = v84Verdicts[row.id] || { v: "", note: "" };
+    const v = rec.v || "";
     const thumb = (typeof getCharIdleThumb === "function") ? getCharIdleThumb(row.id) : "";
     const isReq = row.tag.includes("★");
     const builtHere = row.picks.filter(([bwid]) => V82_BUILT_SET.has(row.id + "__" + bwid)).length;
@@ -1410,93 +1555,119 @@ function v80RenderPlan() {
       let badgeHtml = "";
 
       if (!isW2 && v81ViewMode === "built" && hasBuilt) {
-        stageInner = `<img class="v82-apng" data-src="${apngUrl}" src="${apngUrl}" width="160" height="160" loading="lazy" alt="${row.label} x ${a.name} 16-page flipbook" />`;
+        stageInner = `<img class="v82-apng" data-src="${apngUrl}" src="${apngUrl}" width="160" height="160" loading="lazy" alt="${v84Esc(row.label)} x ${v84Esc(a.name)} 16-page flipbook" />`;
         badgeHtml = `<span class="v81-badge built">★ 16-PAGE FLIPBOOK</span>`;
       } else if (!isW2 && v81ViewMode === "sbs" && hasBuilt) {
         stageClass = "v81-stage sbs";
         stageInner = `<div class="v82-sbs-col"><img class="v82-apng" data-src="${apngUrl}" src="${apngUrl}" loading="lazy" alt="Prismfall Flipbook" /><span class="v82-sbs-lbl" style="color:#86efac;">Prismfall 16p</span></div>` +
-                     `<div class="v82-sbs-col"><img class="bwref" src="${a.file}" alt="${a.name}" /><span class="v82-sbs-lbl" style="color:#93c5fd;">DS B2W2 Ref</span></div>`;
+                     `<div class="v82-sbs-col"><img class="bwref" src="${a.file}" alt="${v84Esc(a.name)}" /><span class="v82-sbs-lbl" style="color:#93c5fd;">DS B2W2 Ref</span></div>`;
         badgeHtml = `<span class="v81-badge built">⇄ 1:1 COMPARE</span>`;
       } else if (!isW2 && v81ViewMode === "ref") {
-        stageInner = `<img class="bwref" src="${a.file}" alt="${a.name}" />`;
+        stageInner = `<img class="bwref" src="${a.file}" alt="${v84Esc(a.name)}" />`;
         badgeHtml = `<span class="v81-badge refmode">DS B2W2 Ref</span>`;
       } else if (isW2) {
-        stageInner = `<img class="bwref" src="${a.file}" alt="${a.name}" />`;
+        stageInner = `<img class="bwref" src="${a.file}" alt="${v84Esc(a.name)}" />`;
         badgeHtml = `<span class="v81-badge refmode">W2 Pre-Armed Ref</span>`;
       } else {
-        stageInner = `<img class="bwref" src="${a.file}" alt="${a.name}" style="opacity:.82;" />`;
+        stageInner = `<img class="bwref" src="${a.file}" alt="${v84Esc(a.name)}" style="opacity:.82;" />`;
         badgeHtml = `<span class="v81-badge queued">⏳ Queued (NB3 Cooldown)</span>`;
       }
 
-      return `<div class="v81-opt ${isSel ? "sel" : ""}" onclick="v80Pick('${row.id}','${bwid}')">
+      return `<div class="v81-opt ${isSel ? "sel" : ""}" data-bwid="${bwid}" data-name="${v84Esc(a.name)}" onclick="v80Pick('${row.id}','${bwid}')">
         <div class="${stageClass}">${stageInner}</div>
         <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;">
-          <span class="oname" style="font-size:12px;font-weight:800;color:#f1f5f9;">${isSel ? "✓ " : ""}${a.name}</span>
+          <span class="oname" style="font-size:12px;font-weight:800;color:#f1f5f9;">${isSel ? "✓ " : ""}${v84Esc(a.name)}</span>
           ${badgeHtml}
         </div>
-        <div class="owhy" style="font-size:10px;color:#94a3b8;line-height:1.25;">${why}</div>
+        <div class="owhy" style="font-size:10px;color:#94a3b8;line-height:1.25;">${v84Esc(why)}</div>
       </div>`;
     }).join("");
 
     const headBadge = isW2
       ? `<span class="v81-badge refmode">Pre-Armed 4×4 Ready</span>`
       : `<span class="v81-badge ${allBuilt ? "built" : "queued"}">${builtHere}/${row.picks.length} Flipbooks</span>`;
+    const vCls = v ? " verdict-" + v : "";
 
-    return `<div class="v81-row ${allBuilt ? "all-built" : ""}">
+    return `<div class="v81-row ${allBuilt ? "all-built" : ""}${vCls}" data-cid="${row.id}">
       <div class="v80-row-head">
-        <div>
-          <strong style="color:#f8fafc;font-size:13.5px;">${row.label}</strong>
-          <span style="font-size:11px;color:#64748b;font-family:monospace;margin-left:6px;">${row.id}</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong style="color:#f8fafc;font-size:13.5px;">${v84Esc(row.label)}</strong>
+          <span style="font-size:11px;color:#64748b;font-family:monospace;">${row.id}</span>
+          <span class="v84-vpill-slot">${v84VerdictPillHtml(v)}</span>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           ${headBadge}
-          <span class="v80-tag ${isReq ? "req" : ""}">${row.tag}</span>
+          <span class="v80-tag ${isReq ? "req" : ""}">${v84Esc(row.tag)}</span>
         </div>
       </div>
       <div class="v81-body">
         <div class="v81-f0">
-          ${thumb ? `<img src="${thumb}" alt="${row.label}" />` : `<span style="font-size:10px;color:#64748b;">${row.id}</span>`}
+          ${thumb ? `<img src="${thumb}" alt="${v84Esc(row.label)}" />` : `<span style="font-size:10px;color:#64748b;">${row.id}</span>`}
           <span style="font-size:10px;color:#94a3b8;">Character Ref</span>
         </div>
         <div class="v81-opts">${optsHtml}</div>
       </div>
+      <div class="v84-verdict-bar">
+        <button class="v84-vbtn good ${v === "good" ? "active" : ""}" data-v="good" onclick="v84SetVerdict('${row.id}','good')">✅ Good / Lock</button>
+        <button class="v84-vbtn tweak ${v === "tweak" ? "active" : ""}" data-v="tweak" onclick="v84SetVerdict('${row.id}','tweak')">🔧 Needs Tweak</button>
+        <button class="v84-vbtn rethink ${v === "rethink" ? "active" : ""}" data-v="rethink" onclick="v84SetVerdict('${row.id}','rethink')">🔄 Rethink</button>
+        <input class="v84-note" type="text" value="${v84Esc(rec.note || "")}" placeholder="Optional note on ${v84Esc(row.label)} (e.g. 'love this', 'rethink pose', 'tweak face/hand')..." oninput="v84SetNote('${row.id}', this.value)" />
+      </div>
     </div>`;
   }).join("");
+
+  v84UpdateStats();
+}
+
+function v84FormatWaveReport(title, planList, stMap, isW1) {
+  const bwMap = v83GetBwMap();
+  const buckets = { good: [], tweak: [], rethink: [], unrev: [] };
+  for (const row of planList) {
+    const pid = stMap[row.id] || row.default;
+    const nm = bwMap[pid] ? bwMap[pid].name : pid;
+    const rec = v84Verdicts[row.id] || { v: "", note: "" };
+    const v = rec.v || "unrev";
+    const noteStr = (rec.note && rec.note.trim()) ? ` — _"${rec.note.trim()}"_` : "";
+    const status = isW1
+      ? (V82_BUILT_SET.has(row.id + "__" + pid) ? " [16p BUILT]" : " [QUEUED]")
+      : " [W2 PRE-ARMED]";
+    buckets[v].push(`- **${row.label}** (\`${row.id}\`): **${nm}** (\`${pid}\`)${status}${noteStr}`);
+  }
+  const lines = [`# ${title}`, ""];
+  if (buckets.good.length) { lines.push(`## ✅ GOOD / LOCKED (${buckets.good.length})`, ...buckets.good, ""); }
+  if (buckets.tweak.length) { lines.push(`## 🔧 NEEDS TWEAK (${buckets.tweak.length})`, ...buckets.tweak, ""); }
+  if (buckets.rethink.length) { lines.push(`## 🔄 RETHINK (${buckets.rethink.length})`, ...buckets.rethink, ""); }
+  if (buckets.unrev.length) { lines.push(`## ⬜ UNREVIEWED (${buckets.unrev.length})`, ...buckets.unrev, ""); }
+  return lines.join("\n");
+}
+
+function v84CopyText(txt, btnId, okLabel) {
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.getElementById(btnId);
+    if (btn) { const old = btn.textContent; btn.textContent = okLabel; setTimeout(() => btn.textContent = old, 2200); }
+  });
 }
 
 function v80CopyReport() {
-  const bwMap = v83GetBwMap();
-  const lines = [
-    "# Prismfall Wave 1 Final 16-Page B2W2 Flipbook Locks (36 Characters)",
-    ""
-  ];
-  for (const row of V80_PLAN) {
-    const pid = v80State[row.id] || row.default;
-    const nm = bwMap[pid] ? bwMap[pid].name : pid;
-    const status = V82_BUILT_SET.has(row.id + "__" + pid) ? "16-PAGE FLIPBOOK READY" : "QUEUED";
-    lines.push("- **" + row.label + "** (`" + row.id + "`): **" + nm + "** (`" + pid + "`) [" + status + "]");
-  }
-  navigator.clipboard.writeText(lines.join("\n")).then(() => {
-    const btn = document.getElementById("v80CopyBtn");
-    if (btn) { const old = btn.textContent; btn.textContent = "✓ Copied 36 W1 Locks!"; setTimeout(() => btn.textContent = old, 2200); }
-  });
+  v84CopyText(
+    v84FormatWaveReport("Prismfall Wave 1 16-Page Flipbook Locks & Feedback (36 Cast)", V80_PLAN, v80State, true),
+    "v80CopyBtn",
+    "✓ Copied W1 Locks & Feedback!"
+  );
 }
 
 function v83CopyW2Report() {
-  const bwMap = v83GetBwMap();
-  const lines = [
-    "# Prismfall Wave 2 Pre-Locked B2W2 Flipbook Poses (41 Other Characters)",
-    ""
-  ];
-  for (const row of V83_PLAN_W2) {
-    const pid = v83StateW2[row.id] || row.default;
-    const nm = bwMap[pid] ? bwMap[pid].name : pid;
-    lines.push("- **" + row.label + "** (`" + row.id + "`): **" + nm + "** (`" + pid + "`)");
-  }
-  navigator.clipboard.writeText(lines.join("\n")).then(() => {
-    const btn = document.getElementById("v83CopyW2Btn");
-    if (btn) { const old = btn.textContent; btn.textContent = "✓ Copied 41 W2 Pose Locks!"; setTimeout(() => btn.textContent = old, 2200); }
-  });
+  v84CopyText(
+    v84FormatWaveReport("Prismfall Wave 2 Pre-Locked B2W2 Poses & Feedback (41 Cast)", V83_PLAN_W2, v83StateW2, false),
+    "v83CopyW2Btn",
+    "✓ Copied W2 Locks & Feedback!"
+  );
+}
+
+function v84CopyAllReport() {
+  const w1 = v84FormatWaveReport("Prismfall Wave 1 16-Page Flipbook Locks & Feedback (36 Cast)", V80_PLAN, v80State, true);
+  const w2 = v84FormatWaveReport("Prismfall Wave 2 Pre-Locked B2W2 Poses & Feedback (41 Cast)", V83_PLAN_W2, v83StateW2, false);
+  v84CopyText(w1 + "\n---\n\n" + w2, "v84CopyAllBtn", "✓ Copied ALL (W1 + W2)!");
 }
 
 const _origRenderBwPicker = (typeof renderBwPicker === "function") ? renderBwPicker : null;
