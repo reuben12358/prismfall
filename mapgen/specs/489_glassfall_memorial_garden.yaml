@@ -180,8 +180,8 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[623]\n  pbMessage(_INTL(\"Fresh white blossoms rest neatly across the small memorial shrine.\"))\nelse\n  pbMessage(_INTL(\"Resting\
-        \ among the white petals at the base of the eastern cenotaph: a luminous Glassfall Sliver!\"))\n  pbReceiveItem(:STARPIECE) if !$bag.has?(:STARPIECE)\n  $game_switches[623]\
-        \ = true\n  pbMessage(_INTL(\"You gently claim the Memorial Garden Glassfall Sliver.\"))\nend"}
+        \ among the white petals at the base of the eastern cenotaph: a luminous Glassfall Sliver!\"))\n  pbReceiveItem(:STARPIECE)\n  $game_switches[623] = true\n\
+        \  pbMessage(_INTL(\"You gently claim the Memorial Garden Glassfall Sliver.\"))\nend"}
 - type: event
   name: Garden Keeper
   at: [36, 25]

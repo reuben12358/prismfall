@@ -75,6 +75,7 @@ record ruby_syntax "$([ $bad = 0 ] && echo PASS || echo FAIL)" "$n Ruby files, $
 NONZERO='(^|[^0-9])[1-9][0-9]* (error|errors|error\(s\)|failed|missing)'
 check base_sync_current      120 "not current" "$PY" -I tools/gen_base_sync.py --check
 check pokemon_by_badge       300 "out of date" "$PY" -I tools/availability/by_badge.py --check
+check break_hunt             300 "(^|[^0-9])[1-9][0-9]* finding" "$PY" -I tools/audit/break_hunt.py
 check validate_trainers      120 "$NONZERO" "$PY" -I tools/validate_trainers.py
 check validate_fields        120 "$NONZERO" ruby tools/validate_fields.rb
 check validate_encounters    120 "$NONZERO" "$PY" -I tools/validate_encounters.py
@@ -91,7 +92,7 @@ record script_lines_in_game INFO "$(timeout 240 "$PY" -I tools/script_sync.py 2>
 
 if [ $STATIC = 0 ]; then
   echo "== headless suites ($RUN_DIR)"
-  SUITES="base_sync all mega kestrel_k5 ruin_route finale_bosses boss_ko boss_moments warden_sigils familiar_faces bob cap_lock sakuga velmora_forms relics prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_combos field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest trainers"
+  SUITES="base_sync all break_guards mega kestrel_k5 ruin_route finale_bosses boss_ko boss_moments warden_sigils familiar_faces bob cap_lock sakuga velmora_forms relics prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_combos field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest trainers"
   if [ ! -d "$RUN_DIR/Data/Scripts" ] && [ ! -f "$RUN_DIR/Data/Scripts.rxdata" ]; then
     for s in $SUITES; do record "run_$s" SKIP "no engine test folder at $RUN_DIR (set PRISM_RUN_DIR)"; done
   else

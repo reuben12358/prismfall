@@ -236,6 +236,7 @@ module Prismfall
           :party      => $player.party.dup,
           :name       => $player.name,
           :ids        => party.map { |p| p.personalID },
+          :held       => party.map { |p| [p.personalID, p.item_id] }.to_h,
           :charset    => resolve_charset(cfg),
           :encounters => ($game_system) ? $game_system.encounter_disabled : false,
           :menu       => ($game_system) ? $game_system.menu_disabled : false
@@ -271,6 +272,7 @@ module Prismfall
         st = stash
         return false if !st.is_a?(Hash)
         cfg = settings
+        reconcile_items(st)
         purge(st[:ids])
         # Anything caught as the Interlude character (only if :can_catch) stays with the PC, in the boxes.
         extras = ($player.party || []).reject { |p| !p || st[:ids].include?(p.personalID) }
@@ -320,6 +322,44 @@ module Prismfall
         return nil if !tt || !GameData::TrainerType.exists?(tt)
         return nil if !pbResolveBitmap("Graphics/Trainers/#{tt}_back") && !pbResolveBitmap("Graphics/Trainers/#{tt}")
         return tt
+      end
+
+      # Is this one of the loadout's Pokemon (someone else's team, lent for the scene)?
+      def loadout?(pkmn)
+        st = stash
+        return false if !pkmn || !st.is_a?(Hash) || !st[:ids]
+        return st[:ids].include?(pkmn.personalID)
+      end
+
+      # Held items never cross between the loadout and the PC's Bag (break hunt 2026-12-14: taking K5's Life Orb and
+      # Choice Scarf into the shared Bag kept them after the scene; an item given to a lent Pokemon was lost with it).
+      # The menus refuse it (below); this squares anything that got through some other way before the team goes back.
+      # Battles put held items back at their end, so the only differences left here are the Bag's doing.
+      def reconcile_items(st)
+        held = st[:held]
+        return if !held.is_a?(Hash) || !$bag
+        mons = ($player.party || []).compact
+        if $PokemonStorage
+          (0...$PokemonStorage.maxBoxes).each do |box|
+            (0...$PokemonStorage.maxPokemon(box)).each { |i| mons << $PokemonStorage[box, i] if $PokemonStorage[box, i] }
+          end
+        end
+        mons.each do |p|
+          next if !held.key?(p.personalID)
+          was = held[p.personalID]
+          now = p.item_id
+          next if was == now
+          $bag.add(now) if now                                  # the PC's own item, handed over: back to the Bag
+          $bag.remove(was) if was && $bag.has?(was)             # the loadout's item, taken: not the PC's to keep
+          p.item = was
+          log("reconcile: #{p.name} #{now.inspect} -> #{was.inspect}")
+        end
+      rescue StandardError => e
+        log("reconcile_items: #{e.class}: #{e.message}")
+      end
+
+      def item_refusal(pkmn)
+        return _INTL("{1} is on loan for now. Better leave what it's holding alone.", pkmn.name)
       end
 
       # After loading a save: a stash without V119 means a scene was left by a debug warp; put the PC back.
@@ -388,6 +428,45 @@ class Battle
         return
       end
       return pf_interlude_pbThrowPokeBall(*args)
+    end
+  end
+end
+
+# A lent Pokemon's held item stays put, and the PC's items stay in the Bag (see reconcile_items).
+if defined?(pbGiveItemToPokemon) && !defined?(pf_interlude_pbGiveItemToPokemon)
+  alias pf_interlude_pbGiveItemToPokemon pbGiveItemToPokemon
+  def pbGiveItemToPokemon(item, pkmn, scene, pkmnid = 0)
+    if Prismfall::Interlude.loadout?(pkmn)
+      msg = Prismfall::Interlude.item_refusal(pkmn)
+      (scene && scene.respond_to?(:pbDisplay)) ? scene.pbDisplay(msg) : pbMessage(msg)
+      return false
+    end
+    return pf_interlude_pbGiveItemToPokemon(item, pkmn, scene, pkmnid)
+  end
+end
+
+if defined?(pbTakeItemFromPokemon) && !defined?(pf_interlude_pbTakeItemFromPokemon)
+  alias pf_interlude_pbTakeItemFromPokemon pbTakeItemFromPokemon
+  def pbTakeItemFromPokemon(pkmn, scene)
+    if Prismfall::Interlude.loadout?(pkmn) && pkmn.hasItem?
+      msg = Prismfall::Interlude.item_refusal(pkmn)
+      (scene && scene.respond_to?(:pbDisplay)) ? scene.pbDisplay(msg) : pbMessage(msg)
+      return false
+    end
+    return pf_interlude_pbTakeItemFromPokemon(pkmn, scene)
+  end
+end
+
+class PokemonStorageScreen
+  if method_defined?(:pbItem) && !method_defined?(:pf_interlude_pbItem)
+    alias pf_interlude_pbItem pbItem
+    def pbItem(selected, heldpoke)
+      pokemon = heldpoke || @storage[selected[0], selected[1]]
+      if Prismfall::Interlude.loadout?(pokemon)
+        pbDisplay(Prismfall::Interlude.item_refusal(pokemon))
+        return
+      end
+      return pf_interlude_pbItem(selected, heldpoke)
     end
   end
 end

@@ -1600,3 +1600,44 @@ reads at a glance. Also new since your drop: 15 local trainers now field these f
    the same change in `batch6e_cinderhorn_volcano.py` when you next touch it. Its messages are parenthesised narration
    boxes ("(The molten core of the Cinderhorn surges ...)"), which the house rule doesn't allow either: worth a pass.
 4. **Product Recall now gives the Rotom Catalog** (Reuben: Rotom should have its forms); it's the only one in the game.
+
+## Break hunt, 2026-12-14 (Claude): what changed under your maps
+
+Reuben asked for a pass looking for ways to break the game. Three new tools do it on the built maps:
+`tools/audit/break_hunt.py` (now in `run_checks.sh`: lose-to-skip, autorun loops, dead gates, repeat gifts; 0 findings
+after the fixes below), `tools/audit/field_reach.py` (walks the world with only the field moves each badge count allows;
+no gym or HM is out of reach, no soft-lock in a story segment) and `tools/harness/run_break_guards.rb` (18/18).
+
+1. **A blackout now ends the event that ran the battle.** In plain Essentials the event carries on after a blackout,
+   so a story fight with no canLose and no result check moved the story on even when the player lost (Glass Matriarch,
+   The Shatter, both Reshiram fights, the White Stag, the Elder Glass Tree). `plugins/Prismfall Core/049_BlackoutEndsEvent.rb`
+   stops the event (and the common event that called it) before its next command. For your events: if a scene should
+   go on after a loss, give the battle canLose or read its result; anything after a plain story battle now only runs
+   on a win.
+2. **Rewards in the same script as the battle** can't be caught that way, so `mapgen/layouts/story_zzz_break_fixes.py`
+   puts them behind the battle's result. Please carry the same change into your layouts when you next touch them, so
+   the layer has nothing left to do:
+   - `wyrmrest_frontier.py` (865, both Reshiram events) and `story_ch19.py` (864): Draco Plate, S154 and V140 only on a win.
+   - `batch6h_meridian_hart_hoarwood.py` (701, White Stag): Ice Stone and S842 only if `WildBattle.start` returns true.
+   - `ruin_route.py` (961, Elder Glass Tree): Reaper Cloth and S661 only if the trial is won.
+   - `crownhaven_capital.py` / `crownhaven_palace.py` (483, 487, 489): the Glassfall Slivers gave their Star Piece
+     only to a player holding none (`if !$bag.has?(:STARPIECE)`), while the text said you found one. The switch
+     already makes each once-only, so the layer drops the Bag check.
+3. **Interludes:** the lent team's held items (K5's Life Orb, Choice Scarf...) could be taken into the shared Bag and
+   kept, and the player's own items given to them were lost at the end. The menus now refuse both, and the end of the
+   scene squares anything that got across (`028_Interludes.rb`).
+4. **Open doors into later chapters** (no condition, no blocker; segments from `design/maps.json`). None of these
+   start a scene early (I checked their autoruns), and the strong items there are badge-gated, but the wild Pokémon are
+   catchable at their late levels, and Casual has no obedience check:
+   - **The Rootdeep (680, segment 8) "North Trail to Mothwell"** opens Ch18's Mothwell (850), Blindwater (840, wild
+     Lv 83-85) and Gloamwood Verge (841, Lv 81-86) at cap 56. This is the one to gate (a rockfall, a lift, a ward)
+     until Ch18.
+   - Glasswake (670) to the Ashkaar Siege Camp (924) and the Wyrmtongue (673) to the Cinder Cape Warfort (927):
+     segment 7 into the Ch10 war maps.
+   - The Glass Dunes (926) to the Caravan Well (931, segment 19) and Giratina's Reverse Depths (806) to the
+     Distortion Core (910, segment 19).
+   - Wormwood Lea (634) to the Ironway (661): segment 5 into 7, probably fine.
+   If any of these are open on purpose, set the right `segment` in `maps.json` instead and I'll drop the note.
+5. **Shelly's cameo (525)** gives the Silver Powder and Bright Powder and counts the cameo even when you lose her
+   practice battle (cameos can't be lost, so the event always reaches the reward). That's a design call; if the reward
+   should need a win, wrap it in `if Prismfall.cameo_battle(...)`.

@@ -866,3 +866,9 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] **Bob of Lantern Isle** (design/BOB.md): `019_Trials_Bob.rb`, `[SAILOR,Bob]` v0/100/200, `story_bob.py` (658 rebuilt), `run_bob.rb` 10/10.
 - [ ] (Gemini, optional) shack sign and a fry-cook sprite for Bob.
 
+## Break hunt follow-ups (Claude, 2026-12-14; `gemini_recommends/REVIEW.md` "Break hunt")
+
+- [ ] **(Gemini)** Carry the `story_zzz_break_fixes.py` changes into `wyrmrest_frontier.py`, `story_ch19.py`, `batch6h_meridian_hart_hoarwood.py`, `ruin_route.py`, `crownhaven_capital.py` and `crownhaven_palace.py`.
+- [ ] **(Gemini)** Gate the Rootdeep's north trail to Mothwell (680 -> 850) until Ch18, or say it's open on purpose.
+- [ ] **(Gemini)** Decide on the other open doors into later chapters (670 -> 924, 673 -> 927, 926 -> 931, 806 -> 910, 634 -> 661): gate them or fix their `segment` in `design/maps.json`.
+- [ ] **(Reuben)** Should Shelly's cameo (525) still pay out when you lose her practice battle?

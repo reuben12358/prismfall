@@ -214,12 +214,12 @@ events:
         \ you with calm, ancient eyes!\"))\n  pbMessage(_INTL(\"Elowen law claims it for Queen Maelis's lodge; the Isenmar trappers' children in Snowbriar only wanted\
         \ to see it once.\"))\n  cmd = pbMessage(_INTL(\"How will you answer the White Stag?\"), [_INTL(\"Challenge & try to catch it\"), _INTL(\"Report its sighting\
         \ to Snowbriar Lodge\"), _INTL(\"Let the trappers' children glimpse it & let it go\")], 3)\n  if cmd == 0\n    setBattleRule(\"field\", :SNOWY_MOUNTAIN) if\
-        \ defined?(setBattleRule)\n    WildBattle.start(:SAWSBUCK, 48)\n    pbMessage(_INTL(\"Whether caught or released, the Hoarwood grows quiet in respect. You\
-        \ found a gleaming Ice Stone in the snow where it stood!\"))\n    pbReceiveItem(:ICESTONE)\n  elsif cmd == 1\n    pbMessage(_INTL(\"You mark the sighting\
-        \ cleanly for the Snowbriar Lodge-Keeper. A royal huntsman's pouch ($4000 worth of silver) awaits your name!\"))\n    $player.money += 4000 if $player\n \
-        \   pbReceiveItem(:BIGPEARL)\n  else\n    pbMessage(_INTL(\"You lower your Poké Ball and step quietly aside. Two muffled children peek from the spruce-line,\
-        \ gasp in wonder, and the White Stag bows its pale antlers before vanishing into the mist!\"))\n    $player.money += 4000 if $player\n    pbReceiveItem(:SOOTHEBELL)\n\
-        \  end\n  $game_switches[842] = true\n  $game_map.need_refresh = true\nend"}
+        \ defined?(setBattleRule)\n    stag_lost = !WildBattle.start(:SAWSBUCK, 48)\n    if !stag_lost\n    pbMessage(_INTL(\"Whether caught or released, the Hoarwood\
+        \ grows quiet in respect. You found a gleaming Ice Stone in the snow where it stood!\"))\n    pbReceiveItem(:ICESTONE)\n    end\n  elsif cmd == 1\n    pbMessage(_INTL(\"\
+        You mark the sighting cleanly for the Snowbriar Lodge-Keeper. A royal huntsman's pouch ($4000 worth of silver) awaits your name!\"))\n    $player.money +=\
+        \ 4000 if $player\n    pbReceiveItem(:BIGPEARL)\n  else\n    pbMessage(_INTL(\"You lower your Poké Ball and step quietly aside. Two muffled children peek\
+        \ from the spruce-line, gasp in wonder, and the White Stag bows its pale antlers before vanishing into the mist!\"))\n    $player.money += 4000 if $player\n\
+        \    pbReceiveItem(:SOOTHEBELL)\n  end\n  $game_switches[842] = true if !stag_lost\n  $game_map.need_refresh = true\nend"}
   - cond: {switch: 842}
     trigger: action
     through: true

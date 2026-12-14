@@ -149,8 +149,8 @@ events:
 
           pfm_flash(255, 250, 235, 18, 200)'}
       - '\pf[SIGRUN,angry,,Sigrun at Rift Overlook]Sigrun: Stand firm, eighteen-sealer! The Dragon of Truth wants to weigh you itself!'
-      - {script: "if defined?(Prismfall::Bosses) && Prismfall::Bosses.exists?(:RESHIRAM_WYRMREST)\n  Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)\nelse\n  setBattleRule(\"\
-          field\", :DRAGONS_DEN)\n  setBattleRule(\"cannotRun\")\n  WildBattle.start(:RESHIRAM, 92)\nend\n$game_switches[154] = true"}
+      - {script: "pf_won = if defined?(Prismfall::Bosses) && Prismfall::Bosses.exists?(:RESHIRAM_WYRMREST)\n  Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)\n\
+          else\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  setBattleRule(\"cannotRun\")\n  WildBattle.start(:RESHIRAM, 92)\nend\n$game_switches[154] = true if pf_won"}
       - {script: 'Pokemon.play_cry(:RESHIRAM) rescue nil'}
       - '\pf[SIGRUN,sad,,Sigrun at Rift Overlook]Sigrun: ...It answered the truth you spoke over the brazier.'
       - '\pf[SIGRUN,happy,,Sigrun at Rift Overlook]Sigrun: Guess I owe you a flight to Crownhaven, eighteen-sealer. Don''t make me regret voting for you.'
