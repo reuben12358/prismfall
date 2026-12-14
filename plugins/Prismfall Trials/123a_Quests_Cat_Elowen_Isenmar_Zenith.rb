@@ -18,7 +18,9 @@ tr::SPEAKERS.merge!({
   :ARCADE_MGR     => "Lumen Arcade Manager",
   :ANCHOR_PILOT   => "Anchor-Smithy Pilot",
   :EMBARGO_INSP   => "Meridian Inspector",
-  :ODALYS_VENN    => "Registrar Odalys Venn"
+  :ODALYS_VENN    => "Registrar Odalys Venn",
+  :ARCADE_CLERK   => "Arcade Clerk",
+  :ARCADE_SHOPPER => "Shopper"
 })
 
 #===============================================================================
@@ -399,25 +401,27 @@ tr.quest(:ZE_LOWLIGHT_LAMPS, {
   :touches => "Dex shrine (S164); Homecoming foreshadowing",
   :scenes => {
     :offer => [
-      [:LAMP_TENDER, :sad, "Every twilight since the Shatter, somebody leaves tiny amber spark-lamps at the feet of every glassed neighbour on the stairs."],
-      [:LAMP_TENDER, :neutral, "Nobody in the Lowlight claims them — and they always start right at young Dex's little memorial shrine. Would you keep watch there at dusk?"],
+      [:LAMP_TENDER, :sad, "Ten years I've kept oil in these stairwell lanterns. Nobody ever left me spare wicks."],
+      [:LAMP_TENDER, :sad, "Yet every dusk since the Shatter, little glass bulbs are glowing at the feet of the glassed folk on the stairs."],
+      [:LAMP_TENDER, :neutral, "They always start at young Dex's shrine on the east landing. Whoever lights them runs at the first echo of a boot."],
+      [:LAMP_TENDER, :neutral, "Don't chase it. Whatever it's carrying, it's already afraid of losing one more thing. Sit with it at dusk instead?"],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
-      { :choice => [:LAMP_TENDER, :neutral, "Dusk is settling over the quiet stairwells. Sit silently beside Dex's shrine?"], :cancel => 1, :options => [
+      { :choice => [:LAMP_TENDER, :neutral, "Dusk is settling over the quiet stairwells. Sit still beside Dex's shrine?"], :cancel => 1, :options => [
         ["Sit quietly beside Dex's shrine and wait.", [
           { :step => :shrine },
           { :wait => 0.5 },
-          "Soft pattering footsteps echo down the cracked concrete. A tiny Pichu carrying a miniature glass bulb between its paws sets it gently before Dex's scarf.",
+          { :map => "A soot-streaked Pichu creeps out from behind a brick, dragging a wire bulb bigger than its ear, and sets it beside Dex's boot." },
           { :script => proc { |_ctx| Pokemon.play_cry(:PICHU, 0) rescue nil } },
-          "A faint golden spark jumps from its cheeks into the filament — warm amber light blooms across the whole landing.",
-          "It looks up, sees you sitting quietly without reaching for a Poké Ball, and trots straight into your lap, pressing its warm ear against your coat.",
-          [:LAMP_TENDER, :happy, "That's Dex's little Spark! It's been keeping the dark off him every single night... and it just chose you to carry its light forward."],
+          { :map => "It touches both cheeks to the brass base and lights the bulb gold, then sees your empty, still hands and hops into your palm." },
+          [:LAMP_TENDER, :sad, "...So that's our lamplighter. Not anyone's partner. Just a little thing keeping the dark off Dex."],
+          [:LAMP_TENDER, :happy, "Guess it decided nobody should walk the dark alone. Looks like it picked you to walk with."],
           { :complete => true }
         ]],
         ["I'll return at dusk.", [
-          [:LAMP_TENDER, :neutral, "Sit real still when you come back — whoever lights those lamps is shy."]]
+          [:LAMP_TENDER, :neutral, "Sit real still when you come back. Whoever lights those lamps is shy."]]
         ]
       ] }
     ],
@@ -441,34 +445,41 @@ tr.quest(:ZE_ROTOM_RECALL, {
   :touches => "Teaches Rotom forms before the Sluiceworks Rotom",
   :scenes => {
     :offer => [
-      [:ARCADE_MGR, :panic, "Five floor-model appliances just got up and RAN across Home Goods! Appliances are NOT on our warranty list for legs!"],
-      [:ARCADE_MGR, :sad, "A fan, a lawnmower, a frost-fridge, a spin-washer, and a convection oven — all buzzing with orange sparks. Help me corner them before Corporate visits!"],
+      [:ARCADE_MGR, :panic, "Don't step near the toaster aisle. The toaster just bit an auditor."],
+      [:ARCADE_MGR, :sad, "Five display appliances walked off the showroom before opening bell. A fan, a mower, a frost-fridge, a washer and an oven."],
+      [:ARCADE_CLERK, :shocked, "Sir, the mower just shaved a smiley face into the Home Goods carpet. Please tell me that's abstract art."],
+      [:ARCADE_SHOPPER, :panic, "Hey! My soda just winked at me!"],
+      [:ARCADE_MGR, :panic, "Meridian's warranty doesn't cover possessed kitchenware. Help me corner them before Corporate visits!"],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
-      { :choice => [:ARCADE_MGR, :panic, "Four of them bolted toward the upper display aisles! How do we herd a Fan, Mower, Fridge, and Washer at once?"], :cancel => 2, :options => [
-        ["Cut the aisle display power strip so they drop their sparks and slide into the return carts!", [
+      { :choice => [:ARCADE_MGR, :panic, "Four of them bolted for the upper aisles! How do we herd a fan, a mower, a fridge and a washer at once?"], :cancel => 2, :options => [
+        ["Cut the aisle display power strip so they drop their sparks!", [
           { :se => "Anim/Thunder9" },
-          "BZZT! Four mischievous orange sparks pop straight out of the Fan, Mower, Fridge, and Washer, giggling as they zoom back up the ceiling vents!",
-          [:ARCADE_MGR, :happy, "Four accounted for! Wait — where's the Heat Oven?!"],
+          { :map => "Four orange sparks pop out of the fan, mower, fridge and washer and zip up the ceiling vents; the appliances slump onto the return carts." },
+          { :script => proc { |_ctx| Pokemon.play_cry(:ROTOM, 0) rescue nil } },
+          [:ARCADE_CLERK, :happy, "They dropped like bricks! The washer's still blowing one very dramatic soap bubble."],
+          [:ARCADE_MGR, :happy, "Four accounted for! Wait. Where's the oven? It toasted three of my invoices!"],
           { :step => :last },
-          { :choice => "In the staff kitchen sit three things on the counter: a broom, a very nervous humming tea-kettle with orange eyes, and a toaster.", :cancel => 1, :options => [
-            ["Tap the 'tea-kettle' and offer it a complimentary appliance voucher.", [
+          { :choice => [:ARCADE_MGR, :neutral, "Staff kitchen. A broom, a toaster... and a tea-kettle humming with orange eyes. Which one?"], :cancel => 1, :options => [
+            ["Tap the 'tea-kettle' and offer it a Berry.", [
               { :script => proc { |_ctx| Pokemon.play_cry(:ROTOM, 0) rescue nil } },
-              "The 'kettle' whistles sheepishly, pops back into a pristine red convection oven, and salutes before zipping out the duct!",
-              [:ARCADE_MGR, :happy, "A Rotom prank squad?! Incredible! Take these Exp. Candies — and our floor-model catalog pass whenever you raise a Rotom of your own!"],
+              { :map => "The 'kettle' pops back into a red convection oven, hops onto the manager's clipboard and warms his cold coffee with one polite zap." },
+              [:ARCADE_MGR, :happy, "Every appliance back, and my coffee's actually hot. You're a miracle worker."],
+              [:ARCADE_MGR, :happy, "Take these Exp. Candies. And if you ever partner with a Rotom, bring it by to see the demo floor."],
               { :complete => true }
             ]],
             ["Grab the toaster.", [
-              "Just cold sourdough toast. Meanwhile the 'kettle' behind you snickers in electric static — you nab it right before it hops off the counter!",
-              [:ARCADE_MGR, :happy, "All five safe and un-scratched! Take these Exp. Candies with the Arcade's eternal gratitude."],
+              { :map => "Cold sourdough. Behind you the 'kettle' snickers in static; you nab it before it hops off the counter." },
+              [:ARCADE_MGR, :shocked, "That's a toaster! ...And you grabbed the kettle on the way back. Fine. Impressive, even."],
+              [:ARCADE_MGR, :happy, "All five safe and unscratched. Take these Exp. Candies with the Arcade's thanks."],
               { :complete => true }
             ]]
           ] }
         ]],
         ["Chase them one by one on foot.", [
-          [:ARCADE_MGR, :panic, "The lawnmower just outran two security guards! Try cutting the display strip so they can't recharge!"]
+          [:ARCADE_MGR, :panic, "The lawnmower just outran two security guards! Cut the display strip so they can't recharge!"]
         ]],
         ["Give me a second to catch my breath.", [
           [:ARCADE_MGR, :panic, "Quick! The fridge is chasing a customer down escalator two!"]]
@@ -495,35 +506,36 @@ tr.quest(:ZE_COURIER, {
   :touches => "Meridian standing vs the smugglers",
   :scenes => {
     :offer => [
-      [:ANCHOR_PILOT, :neutral, "Listen close. The airship Wren's Folly needs this wrapped brass key-ring up at Mast Glacier mooring before Meridian's embargo cutters lock her keel."],
-      [:ANCHOR_PILOT, :sad, "Don't ask why the parcel jingles when you aren't walking. Just get it up the gangway — fast."],
+      [:ANCHOR_PILOT, :neutral, "Embargo inspectors hit the north mooring in ten minutes. Wren's Folly needs this key-ring up at Mast Glacier before they lock her keel."],
+      [:ANCHOR_PILOT, :sad, "Fair warning: the ring jingles when nobody's holding it. Don't ask. And don't drop it over the cliff edge."],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
       { :step => :inspect },
-      "Halfway up the frosted mooring ramp, the linen bundle wriggles — two tiny silver eyes blink through the cloth. The 'key-ring' is a Klefki clutching Wren's Folly's ignition keys!",
-      [:EMBARGO_INSP, :angry, "Halt! Meridian Embargo Authority! Empty your courier pouch — we have a warrant for Wren's Folly's ignition ring!"],
-      { :choice => "The inspectors are boarding the gangway. What do you do?", :cancel => 2, :options => [
-        ["Hide the Klefki in your coat while the pilot slips the mooring lines! (+Klefki, Hollow+1)", [
+      { :map => "Halfway up the frosted mooring ramp, the brass key-ring floats off your palm and blinks two silver eyes: a Klefki clutching the ignition keys." },
+      { :script => proc { |_ctx| Pokemon.play_cry(:KLEFKI, 0) rescue nil } },
+      [:EMBARGO_INSP, :angry, "Hold it, traveller! Hand over that vessel's ignition keys under Meridian Harbour Code."],
+      { :choice => [:EMBARGO_INSP, :angry, "The keys. Now. The jingling ones you're pretending not to hear."], :cancel => 2, :options => [
+        ["Pocket the Klefki: \"Never saw any keys, Officer.\" (+Klefki, Hollow+1)", [
           { :se => "GUI naming confirm" },
-          "You slip the jingling ring inside your jacket. Wren's Folly's props roar to life, cutting loose into the alpine clouds right over the inspector's hat!",
+          [:ANCHOR_PILOT, :happy, "Spare key's in my boot! Keep the little lockpick, kid. It likes you better anyway!"],
+          { :map => "Up on the gangway the pilot cuts the mooring lines, and Wren's Folly lifts into the gale right over the inspector's hat." },
           { :script => proc { |_ctx| Pokemon.play_cry(:KLEFKI, 0) rescue nil } },
-          "Left behind on the glacier with nobody's ignition keys to guard, the little Klefki happily hooks itself onto your belt!",
+          [:EMBARGO_INSP, :shocked, "...Which vessel was that?"],
           { :gift => :ZE_KLEFKI },
           { :effects => "HOLLOW+1" },
-          [:ANCHOR_PILOT, :happy, "Clean getaway! Looks like your new partner picked a safer captain to carry keys for."],
           { :complete => true }
         ]],
-        ["Hand the wrapped key-ring over to the Meridian inspectors. (Meridian+1, $5000)", [
-          [:EMBARGO_INSP, :happy, "Commendable civic cooperation! Meridian compensates lawful couriers — take $5,000 for your service."],
+        ["Hand the key-ring to the inspector. (Meridian+1, $5000)", [
+          [:EMBARGO_INSP, :happy, "Sensible citizen. Meridian appreciates orderly airspace. Take $5,000 for your trouble."],
           { :money => 5000 },
           { :effects => "MERIDIAN+1" },
-          [:ANCHOR_PILOT, :sad, "Well... Wren's Folly stays iced in for the winter. Fair's fair — you never promised to break embargo."],
+          [:ANCHOR_PILOT, :sad, "Well... Wren's Folly stays iced in for the winter. Fair's fair. You never promised to break an embargo."],
           { :complete => true }
         ]],
-        ["Wait — let me think for a second.", [
-          [:ANCHOR_PILOT, :panic, "Don't stall long — the inspector's footsteps are right on the ramp!"]]
+        ["Wait, let me think for a second.", [
+          [:ANCHOR_PILOT, :panic, "Don't stall long. His boots are already on the ramp!"]]
         ]
       ] }
     ],

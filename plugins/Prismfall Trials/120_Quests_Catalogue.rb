@@ -152,8 +152,8 @@ stub.call(:NA_NOODLE_SCORE, {
 stub.call(:NA_PIT_RINGER, {
   :trial => :NADIR, :title => "Pit Ringer", :giver => "the Iron Pit announcer", :map => 263, :where => "the Iron Pit, Ironreach",
   :rank => 2, :points => 4, :rec_level => 41, :chapter => 9, :unlock => "badges >= 7", :tags => [:arena, :gauntlet, :event_mon],
-  :summary => "An unlicensed pit in the old mine shafts: six fights, no breaks, and the house brings a brass formation for the last one.",
-  :steps => { :ask => "Win six bouts in a row in the Iron Pit.", :formation => "The final bout: the Brass Formation." },
+  :summary => "An unlicensed pit in the old mine shafts: six bouts, the first five back to back, and the house brings a brass formation for the last one.",
+  :steps => { :ask => "Win five bouts in a row in the Iron Pit.", :formation => "The final bout: the Brass Formation." },
   :reward => { :pokemon => :NA_FALINKS }, :touches => "Kaito / Ironreach Open foreshadowing; the announcer narrates everything (15_COMEDY)",
   :design => "Gauntlet on :COLOSSEUM with crowd-mood effects; the last bout is a boss Falinks whose break summons the rest of the troop. Win and the troop's runt follows you out."
 })

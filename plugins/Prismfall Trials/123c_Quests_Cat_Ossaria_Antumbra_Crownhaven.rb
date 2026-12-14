@@ -307,34 +307,37 @@ tr.quest(:OS_UNOWN_MURALS, {
   :touches => "Lore (Prismfall, Legend Plate seed)",
   :scenes => {
     :offer => [
-      [:NASRIN_VAEL, :neutral, "The Mural Gallery's oldest frieze reads: 'EIGHTEE_ SHARDS HELD THE SKY — _I_ETEE_ FELL.' One Unown glyph has flaked out of every gap!"],
-      [:NASRIN_VAEL, :neutral, "Help me deduce the single missing Unown glyph that completes the grammar cleanly."],
+      [:NASRIN_VAEL, :neutral, "Every schoolchild in Ossaria recites the same stone line. Except the grammar on our oldest frieze doesn't scan."],
+      [:NASRIN_VAEL, :neutral, "It reads 'EIGHTEE_ SHARDS HELD THE SKY - _I_ETEE_ FELL.' One Unown glyph has flaked out of every gap. The same one."],
+      [:NASRIN_VAEL, :happy, "Find the glyph that fits the stone, and let's hear what the desert actually wrote."],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
-      { :choice => [:NASRIN_VAEL, :neutral, "Which single Unown letter completes 'EIGHTEE_ SHARDS HELD THE SKY — _I_ETEE_ FELL'?"], :cancel => 3, :options => [
-        ["Unown N — 'EIGHTEEN SHARDS HELD THE SKY — NINETEEN FELL.'", [
+      { :choice => [:NASRIN_VAEL, :neutral, "Which single Unown letter completes 'EIGHTEE_ SHARDS HELD THE SKY - _I_ETEE_ FELL'?"], :cancel => 3, :options => [
+        ["Unown N: 'EIGHTEEN SHARDS HELD THE SKY - NINETEEN FELL.'", [
           { :step => :read },
           { :se => "Anim/HealBell" },
-          "You slot the sandstone Unown-N rubbing into the frieze. Blue light ripples across the entire wall — revealing a line Warden Sahar never teaches in school!",
-          [:NASRIN_VAEL, :shocked, "...'Nineteen fell.' Not eighteen! Eighteen Plates held the kingdoms... which means one fell uncounted."],
-          [:NASRIN_VAEL, :happy, "Keep that quiet — and take TM28 for unlocking a thousand-year-old secret."],
+          { :map => "The Unown-N rubbing slots into the frieze. Blue light and loose golden sand ripple along the whole wall, uncovering a second line." },
+          [:NASRIN_VAEL, :shocked, "...Wait. Read the last clause again. Not eighteen."],
+          [:NASRIN_VAEL, :shocked, "'Nineteen fell. Eighteen were counted; the nineteenth walked.'"],
+          [:NASRIN_VAEL, :sad, "Warden Sahar's tablets stop at eighteen. Whoever chiselled this over wanted the nineteenth forgotten."],
+          [:NASRIN_VAEL, :neutral, "Keep this TM. And keep your eyes open if you ever meet something the Plates won't name."],
           { :complete => true }
         ]],
         ["Unown S.", [
-          [:NASRIN_VAEL, :neutral, "'EIGHTEES' doesn't scan in Old Ossarian — look closely at the number after seventeen!"]
+          [:NASRIN_VAEL, :neutral, "'EIGHTEES' doesn't scan in Old Ossarian. Look closely at the number after seventeen!"]
         ]],
         ["Unown R.", [
-          [:NASRIN_VAEL, :neutral, "Almost — sound out 'EIGHTEE_' and '_I_ETEE_' aloud!"]
+          [:NASRIN_VAEL, :neutral, "Almost. Sound out 'EIGHTEE_' and '_I_ETEE_' aloud!"]
         ]],
         ["Let me study the frieze a moment.", [
-          [:NASRIN_VAEL, :neutral, "Take your time — it's waited a millennium."]]
+          [:NASRIN_VAEL, :neutral, "Take your time. It's waited a millennium."]]
         ]
       ] }
     ],
     :after => [
-      [:NASRIN_VAEL, :neutral, "'Nineteen fell.' I still catch myself staring at that restored N when the gallery closes."]
+      [:NASRIN_VAEL, :neutral, "'The nineteenth walked.' I still catch myself staring at that restored N when the gallery closes."]
     ]
   }
 })
@@ -553,54 +556,75 @@ tr.quest(:AN_ECHO_HALL, {
   :touches => "Mindscape lore; Ilsa foreshadowing",
   :scenes => {
     :offer => [
-      [:SAFFI_IVARNE, :neutral, "In the north dome of the Speculum, an acoustic Mindscape echo delivers answers three seconds BEFORE anyone asks a question."],
-      [:SAFFI_IVARNE, :neutral, "If we ask the exact questions it is already answering, the resonance settles. Listen carefully and match all three backward replies!"],
+      [:SAFFI_IVARNE, :neutral, "Glass in the Speculum is supposed to repeat what you say two seconds late."],
+      [:SAFFI_IVARNE, :neutral, "Since Tuesday, the north mirror has been answering before anyone opens their mouth."],
+      [:SAFFI_IVARNE, :neutral, "Step up to the pane, listen to the answer first, and work out which question it's replying to."],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
       { :step => :ask_it },
-      [:SPECULUM_ECHO, :neutral, "'...Only when the water stops pretending to be glass.'"],
-      { :choice => "Which question matches that answer?", :cancel => 2, :options => [
-        ["\"When can a reflection tell the truth?\"", [
-          { :se => "Anim/HealBell" },
-          "The dome's chime harmonizes cleanly — first answer matched!"
-        ]],
-        ["\"What time does the ferry leave?\"", [
-          [:SAFFI_IVARNE, :sad, "Off-key — listen to the metaphor about glass and truth! Try again from the first line."],
+      [:SPECULUM_ECHO, :neutral, "'...Because she kept her father's earmuffs, even after she stopped speaking his name.'"],
+      { :choice => [:SAFFI_IVARNE, :neutral, "Which question is it answering?"], :cancel => 3, :options => [
+        ["\"Why does Ilsa hate loud rooms?\"", [
+          [:SAFFI_IVARNE, :neutral, "Close. Ask about what she kept, not what she hates. From the first answer, please."],
           { :end => true }
         ]],
-        ["Step out of the dome for now.", [
-          [:SAFFI_IVARNE, :neutral, "The echo will keep answering ahead of us whenever you return."],
-          { :end => true }
-        ]]
-      ] },
-      [:SPECULUM_ECHO, :neutral, "'...Eighteen to lock the door, and one held behind the wrist.'"],
-      { :choice => "Which question matches the second answer?", :cancel => 1, :options => [
-        ["\"How many Plates fell at the Prismfall?\"", [
+        ["\"Why won't Ilsa throw away her brass-rimmed earmuffs?\"", [
           { :se => "Anim/HealBell" },
-          "A second crystal chord rings bright across the Speculum ceiling!"
+          [:SAFFI_IVARNE, :happy, "It chimed! That's one."]
         ]],
-        ["\"How many steps to the roof?\"", [
-          [:SAFFI_IVARNE, :sad, "Discord! Remember the locks and the hidden nineteenth shard — try once more."],
+        ["\"Why does Valen wear one grey glove?\"", [
+          [:SAFFI_IVARNE, :sad, "The glass frosted over. Wrong question. From the first answer, please."],
+          { :end => true }
+        ]],
+        ["Step away from the pane for now.", [
+          [:SAFFI_IVARNE, :neutral, "It'll keep answering ahead of us whenever you come back."],
           { :end => true }
         ]]
       ] },
-      [:SPECULUM_ECHO, :neutral, "'...Because a mind remembers kindness longer than fear.'"],
-      { :choice => "Which question matches the final answer?", :cancel => 1, :options => [
-        ["\"Why do the sleepers still hear the people who love them?\"", [
+      [:SPECULUM_ECHO, :neutral, "'...Not because he was cruel. Because the Crown cracks faster whenever two people love the wearer.'"],
+      { :choice => [:SAFFI_IVARNE, :neutral, "And that one?"], :cancel => 3, :options => [
+        ["\"Why did Valen push his own daughter away?\"", [
           { :se => "Anim/HealBell" },
-          "All three chords collapse into pure, warm silence. The Speculum stops answering before you speak.",
-          [:SAFFI_IVARNE, :happy, "Extraordinary! You balanced the Mindscape acoustic field without a single instrument. Take TM48 with the Lectors' thanks."],
+          [:SAFFI_IVARNE, :happy, "Two. The glass is warming."]
+        ]],
+        ["\"Why does Voss want the Lattice?\"", [
+          [:SAFFI_IVARNE, :neutral, "Wrong man. Look closer to the throne. From the first answer, please."],
+          { :end => true }
+        ]],
+        ["\"Why does Sigrun fight with her father?\"", [
+          [:SAFFI_IVARNE, :sad, "Dim. Wrong family. From the first answer, please."],
+          { :end => true }
+        ]],
+        ["Step away from the pane for now.", [
+          [:SAFFI_IVARNE, :neutral, "It'll keep answering ahead of us whenever you come back."],
+          { :end => true }
+        ]]
+      ] },
+      [:SPECULUM_ECHO, :neutral, "'...Because a mirror only remembers the weight of the hand that held it, never the face that looked in.'"],
+      { :choice => [:SAFFI_IVARNE, :neutral, "Last one."], :cancel => 2, :options => [
+        ["\"Why doesn't the Speculum show my reflection?\"", [
+          { :se => "Anim/HealBell" },
+          { :map => "The mirror flashes warm silver, and for one heartbeat shows a quiet silhouette holding eighteen stars." },
+          [:SAFFI_IVARNE, :shocked, "Did you see that? Someone holding eighteen stars. Not you. Not me."],
+          [:SAFFI_IVARNE, :neutral, "...And it's stopped answering early. Just plain glass again."],
+          [:SAFFI_IVARNE, :sad, "Whatever was leaning on the other side of the pane, I think it only wanted to know someone was listening."],
+          [:SAFFI_IVARNE, :happy, "Take this TM. And if you see Provost Ilsa on the Athenaeum steps, maybe don't tell her the mirrors talk."],
           { :complete => true }
         ]],
-        ["\"Why is the library cold?\"", [
-          [:SAFFI_IVARNE, :sad, "Not quite — listen to the tenderness in that echo and try once more!"]
+        ["\"Why is the glass cracked?\"", [
+          [:SAFFI_IVARNE, :sad, "Dim again. From the first answer, please."],
+          { :end => true }
+        ]],
+        ["Step away from the pane for now.", [
+          [:SAFFI_IVARNE, :neutral, "It'll keep answering ahead of us whenever you come back."],
+          { :end => true }
         ]]
       ] }
     ],
     :after => [
-      [:SAFFI_IVARNE, :happy, "The Speculum dome only echoes AFTER we speak now — much easier on the students' nerves."]
+      [:SAFFI_IVARNE, :happy, "The Speculum only echoes AFTER we speak now. Much easier on the students' nerves."]
     ]
   }
 })

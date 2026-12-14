@@ -21,6 +21,8 @@ module Prismfall
   module Trials
     def self.warn(msg); $stderr.puts("warn: #{msg}"); end
     module BadgeTiers; RUMOURS = {}; end
+    # boss-moment procs (017) are referenced by event mons; the docs only need the names
+    module BossMoments; WEB = ROCKS = SAP = WHETSTONE = nil; end
   end
 end
 

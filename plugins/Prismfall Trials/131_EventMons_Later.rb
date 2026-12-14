@@ -24,7 +24,7 @@ later.call(:NA_GRIMER, { :species => :GRIMER, :form => 1, :level => 30, :ability
   :why => "Alolan Grimer (Poison/Dark): an Imprinted variant found only near Mirefen" })
 later.call(:NA_FALINKS, { :species => :FALINKS, :level => 38, :ability => :DEFIANT, :kind => :boss, :chapter => 9,
   :boss => { :bars => 3, :stat_mults => { :HP => 1.2 } }, :joins => { :level => 36 },
-  :map => 263, :where => "the Iron Pit, Ironreach", :quest => :NA_PIT_RINGER, :trigger => "Win six bouts, then beat the Brass Formation",
+  :map => 263, :where => "the Iron Pit, Ironreach", :quest => :NA_PIT_RINGER, :trigger => "Win five bouts back to back, then beat the Brass Formation",
   :why => "No Guard / Defiant Fighting type with No Retreat before Kaito's Colosseum" })
 later.call(:NA_POLTCHAGEIST, { :species => :POLTCHAGEIST, :level => 72, :ability => :HOSPITALITY, :kind => :gift, :chapter => 18,
   :map => 423, :where => "the Moon Market, Underveil", :quest => :NA_SWEETROT, :trigger => "Brew Larch's kelp tea for the Sweetrot vendors",

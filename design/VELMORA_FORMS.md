@@ -221,9 +221,14 @@ and the EBDX battler folders if EBDX looks forms up there. 12 species: TROPIUS, 
 TRAPINCH, VIBRAVA, FLYGON, LEDYBA, LEDIAN, BRONZOR, BRONZONG.
 
 ## Follow-ups
-- **Trainers:** give Velmoran forms to local trainers where it fits: Elowen trainers' Tropius, Isenmar fishers' Seaking,
-  Ashkaar legion Flygon, Nadir pit fighters' Ledian, Antumbra Bronzong. Each needs `Form = 1`, a legal moveset and a
-  win-rate check; bosses only with Reuben's OK.
+- **Trainers (done 2026-12-14, first pass):** 15 local generic trainers field the forms on every difficulty, each with a
+  legal moveset that uses the signature move where the Pokemon has it: Noelani's Tropius (Lantern Isle); fishers Hale's
+  Goldeen (Thistledown Lea) and Pike's Seaking (Lake Sallow); Corbin's Drifloon (Meridian Mainline) and Zia's Drifblim
+  (Conductors' Causeway); Kadir's and Cyrus's Trapinch (Rib Road, Marrow Road), Gideon's Vibrava (Cinderglass Barrens),
+  Brask's and Dunstan's Flygon (Jawbone Ridge, Duneholt Undersands); Morwenna's Ledyba (Dyers' Ford) and Linden's Ledian
+  (Gossamer Deepwood); Anwar's Bronzor (Ossuary of Dunes), Ilia's and Seren's Bronzong (Yesterday's Road, Downflame Road).
+  Gym trainers, Wardens, rivals and story bosses keep the regular forms (gym balance; bosses only with Reuben's OK).
+  `run_velmora_forms.rb` checks them. Still to do: a win-rate pass once `run_winrates.rb` is on the post-reboot caps.
 - **Encounters:** Ledyba and Bronzor already spawn outside their home kingdoms (fine, the form is region-wide). A Nadir
   mine slot for Ledyba and an Antumbra slot for Bronzor would put each where its lore is.
 - **Codex / walkthrough:** list the forms on the species pages.

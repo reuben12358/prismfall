@@ -768,6 +768,21 @@ def validate(args):
         for iid, sec in parse_sections(_f).items():
             flags = [f for v in sec.get("Flags", []) for f in v.split(",")]
             ref.items.setdefault(iid, {"flags": set(flags), "name": sec.get("Name", [iid])[0]})
+    # ...and so are its own moves, abilities and forms (pbs/moves_*.txt, abilities_*.txt, pokemon_forms_*.txt, e.g. the
+    # Velmoran forms): Essentials merges <base>_<suffix>.txt into the base file at compile time.
+    for _f in sorted(_glob.glob(os.path.join(args.pbs, "moves_*.txt"))):
+        for mid, sec in parse_sections(_f).items():
+            ref.moves.add(mid)
+            ref.move_info.setdefault(mid, {"type": sec.get("Type", ["?"])[0], "cat": sec.get("Category", ["?"])[0],
+                                           "power": sec.get("Power", ["0"])[0]})
+    for _f in sorted(_glob.glob(os.path.join(args.pbs, "abilities_*.txt"))):
+        for aid in parse_sections(_f):
+            ref.abilities.add(aid)
+    for _f in sorted(_glob.glob(os.path.join(args.pbs, "pokemon_forms_*.txt"))):
+        for key, sec in parse_sections(_f).items():
+            sp, form = csv(key)
+            if sp in ref.species:
+                ref.species["%s_%d" % (sp, int(form))] = ref._species_entry(sp, int(form), sec, ref.species[sp])
     allow = load_allowlist(args.balance)
     seen = {}
     megaring = {i for i, d in ref.items.items() if "MegaRing" in d["flags"]}

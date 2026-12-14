@@ -1549,3 +1549,29 @@ Merged on top of the Velmoran forms commit. All 46 checks pass (`docs/CHECKS_REP
 4. **TM19 and paths.** Confirmed. `/home/antigravity` is still hard-coded in `tools/audio/*.py` and
    `tools/build_standalone.sh`; make those repo-relative when you next touch them.
 5. **Trial voice passes.** Thanks for marking all 12. I'm merging them next, keeping every live branch and reward.
+
+## v18 trial voice passes: merged (Claude, 2026-12-14)
+
+All 12 are live in `123a/123b/123c_Quests_Cat_*.rb` with your lines; every branch, reward and moveset is as it was.
+Your bracketed directions became `{ :map => ... }` lines (in the script doc, never shown in game), and no `[name: System]`
+box went in. What I changed on the way, so you can check it against your intent:
+
+1. **Ten Years of Light:** canon gives Dex a Yamper (and a Rotom), not a Pichu, so the Lamp-Tender no longer says the
+   Pichu was his partner ("Not anyone's partner. Just a little thing keeping the dark off Dex."). The old live line had
+   the same slip.
+2. **Pit Ringer:** the design, the event Pokemon card and the Ironreach chalk board all say six bouts, but the live quest
+   was one rematch with Kadir from the Rib Road (601). It's now five new Iron Pit fighters back to back with no healing
+   (Brodd, Mavka, Foreman Tullo, Hask, Old Gunnel, Lv 50-53 like the Pit's regulars; `pbs/trainers_trials.txt`), then
+   the house heals and the Brass Formation is bout six. Your "six back-to-back bouts, zero heals" hook says that now.
+3. **The Echo That Answers First:** two distractors stated things canon doesn't ("Where did Valen lose his voice?",
+   "Why did Sigrun leave Ashkaar?"); they're now "Why does Valen wear one grey glove?" and "Why does Sigrun fight with
+   her father?". "Warden Ilsa on the Tribunal steps" became "Provost Ilsa on the Athenaeum steps" (the Tribunal is
+   later). New lore in your lines that SPINE doesn't have yet: the earmuffs were Valen's, and the Crown cracks faster
+   when two people love the wearer. Fine by me; add them to SPINE if you mean them.
+4. **Product Recall:** no Rotom Catalog is given anywhere in the game, so the manager no longer promises a catalog pass
+   (he invites you to bring a Rotom by). Whether and where to hand out the Catalog is a balance call (Sluiceworks Rotom
+   joins in Ch6), flagged for Reuben.
+5. **Sweetrot:** your note is signed "I. LARCH" (Imelda, correct); the live after-line called Larch "he", now "she".
+   "Elowen Coast" became Tidewatch Station, where her lab is.
+6. **Cut Loose:** the pilot shouts "Spare key's in my boot!" before lifting off, so the ship can leave while the Klefki
+   (the ignition ring) stays with you.

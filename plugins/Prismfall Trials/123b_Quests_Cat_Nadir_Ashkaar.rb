@@ -21,7 +21,10 @@ tr::SPEAKERS.merge!({
   :LEGION_QM      => "Legion Quartermaster",
   :SCALD_MOTHER   => "Scaldwater Mother",
   :ROOST_MISTRESS => "Cindervault Roost-Mistress",
-  :LEGATE_KOSK    => "Legate Varra Kosk"
+  :LEGATE_KOSK    => "Legate Varra Kosk",
+  :HOLLOW_RUNNER  => "Hollow Runner",
+  :DIRECTORATE_CLERK => "Directorate Clerk",
+  :CANYON_DESERTER => "Deserter"
 })
 
 #===============================================================================
@@ -38,33 +41,36 @@ tr.quest(:NA_CLEAN_WATER, {
   :touches => "Hollow vs Meridian standing",
   :scenes => {
     :offer => [
-      [:CHAR_BURNER, :sad, "Every bone-char cart leaving Charwell arrives down in Mirefen two sacks light. Without clean filters, the sump water turns toxic fast."],
-      [:CHAR_BURNER, :neutral, "Trace the missing sacks along the lower canal — then tell me who's skimming them."],
+      [:CHAR_BURNER, :neutral, "Ossarian bone-char cleans three sump canals a week, when the carts actually reach the sluice."],
+      [:CHAR_BURNER, :sad, "Someone's been skimming sacks off the night wagon since last Thursday. Every cart reaches Mirefen two sacks light."],
+      [:CHAR_BURNER, :neutral, "Follow the lower canal and find who's taking them, before the Directorate sends inspectors down with batons."],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
       { :step => :choose },
-      "Behind Canal Lock 3, you find the 'thief': an elderly sump-folk grandmother ladling bone-char into clay jugs for families living outside the official cart line.",
-      [:SUMP_GRAN, :sad, "Caught me, then? The Directorate carts stop at the toll bridge. My grandkids live three alleys past it. Somebody had to keep their water clear."],
-      { :choice => "You know who is skimming the filter carts. What do you do?", :cancel => 3, :options => [
-        ["Re-set the three canal sluice locks so the official carts reach the outer alleys too! (Harmony+2)", [
+      { :map => "Behind the rusted lock-wheel at Lock Four, an elderly sump woman packs bone-char into cracked clay water-jugs." },
+      [:SUMP_GRAN, :angry, "Go on, shout for the brass coats. See if they care that Lock Four hasn't seen a clean cart since winter."],
+      [:SUMP_GRAN, :sad, "Meridian routed our water quota uphill to the Spire gardens. My grandkids drink what comes off the brick."],
+      { :choice => [:SUMP_GRAN, :neutral, "So. Who are you going to tell?"], :cancel => 3, :options => [
+        ["Reset the sluice locks so the carts reach Lock Four legally. (Harmony+2)", [
           { :se => "GUI naming confirm" },
-          "You crank the rusted bypass valve and re-chalk the cart schedule across all three locks so every alley gets a clean sack legally.",
-          [:SUMP_GRAN, :happy, "Bless your clever hands — now nobody has to steal just to boil clean broth!"],
+          { :map => "You crank the rusted sluice-wheel two notches east and re-chalk the cart schedule; clean runoff splits into Lock Four's basin." },
+          [:SUMP_GRAN, :happy, "...Look at that. Clear right down to the gravel."],
           { :effects => "RES+2" },
-          [:CHAR_BURNER, :happy, "Zero missing sacks AND clean water past the bridge? Best fix we've had all year. Here's your $3,000."],
+          [:CHAR_BURNER, :happy, "Didn't tell a soul, and the ledger still balances. Smartest fix this sump's seen all year. Here's your $3,000."],
           { :complete => true }
         ]],
         ["Report the skimming to Meridian's bridge auditors. (Meridian+1)", [
           { :effects => "MERIDIAN+1" },
-          [:CHAR_BURNER, :neutral, "Auditors sealed the carts and fined the alley. Clean manifests, anyway... take your pay."],
+          [:DIRECTORATE_CLERK, :neutral, "Skimming logged and reclaimed. Standard compliance stipend issued."],
+          [:CHAR_BURNER, :neutral, "Auditors sealed the carts and fined the alley. Clean manifests, anyway. Take your pay."],
           { :complete => true }
         ]],
-        ["Pass the route timings to Lantern Hollow so they can supply the alleys quietly. (Hollow+1)", [
+        ["Pass the cart timings to Lantern Hollow. (Hollow+1)", [
           { :effects => "HOLLOW+1" },
-          [:SUMP_GRAN, :happy, "Hollow couriers know every back lane in Nadir. We'll stay fed and clean."],
-          [:CHAR_BURNER, :neutral, "Funny — the skimming stopped overnight, and the outer alleys aren't sick anymore. Take your fee, no questions asked."],
+          [:HOLLOW_RUNNER, :neutral, "We'll guard Lock Four's barrels by night. Meridian doesn't get to meter clean water."],
+          [:CHAR_BURNER, :neutral, "Funny. The skimming stopped overnight, and the outer alleys aren't sick anymore. Take your fee, no questions asked."],
           { :complete => true }
         ]],
         ["Let me think about it.", [
@@ -73,7 +79,7 @@ tr.quest(:NA_CLEAN_WATER, {
       ] }
     ],
     :after => [
-      [:CHAR_BURNER, :happy, "The bone-char carts run steady now — and the water down by the bridge tastes almost sweet."]
+      [:CHAR_BURNER, :happy, "The bone-char carts run steady now, and the water down at Lock Four tastes almost sweet."]
     ]
   }
 })
@@ -92,29 +98,35 @@ tr.quest(:NA_NOODLE_SCORE, {
   :touches => "15_COMEDY Nadir bit; Corvin (Ch7)",
   :scenes => {
     :offer => [
-      [:NOODLE_COOK, :neutral, "Rule of the cart: every customer gets a chalkboard score out of ten. Warden Corvin sits at a two and eats here every day."],
-      [:NOODLE_COOK, :neutral, "Nobody in Mirefen has ever broken a four. Pull up a stool — let's see what you score."],
+      [:NOODLE_COOK, :neutral, "Three out of ten. Slouched posture, chewed too loud. Next!"],
+      [:CORVIN, :deadpan, "I got a two yesterday, and I didn't even speak."],
+      [:NOODLE_COOK, :neutral, "You sighed over the broth, Doctor. That's a full-point deduction."],
+      [:CORVIN, :neutral, "Best kelp-bone broth in Nadir, and he runs it like an ethics tribunal. Nobody's ever broken a four."],
+      [:NOODLE_COOK, :neutral, "Sit. Eat. Don't ask for extra chili unless you can handle honest criticism."],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
       { :step => :score },
-      "Steam rises from the broth cauldron. Behind the counter's grease-trap, a glossy Alolan Grimer quietly polishes every single ladle spotless.",
-      { :choice => [:NOODLE_COOK, :neutral, "Here's your bowl of swamp-pepper noodles. What do you do?"], :cancel => 3, :options => [
-        ["Compliment the broth with impeccable manners.", [
-          [:NOODLE_COOK, :neutral, "Polite. Predictable. Three out of ten. Look closer next bowl."],
-          [:CORVIN, :neutral, "Hmph. Still better than my two."]
+      { :map => "Behind the counter, a glossy Alolan Grimer scrubs a greasy iron ladle until it shines like silver." },
+      { :choice => [:NOODLE_COOK, :neutral, "Swamp-pepper noodles. Eat. Then impress me."], :cancel => 3, :options => [
+        ["Compliment the broth: \"Best soup in Nadir!\"", [
+          [:NOODLE_COOK, :neutral, "Flattery. Three out of ten. Try again when you've got eyes."],
+          [:CORVIN, :deadpan, "Still beats my two."]
         ]],
-        ["Leave a massive double tip on the counter.", [
-          [:NOODLE_COOK, :angry, "Trying to buy a five?! Four out of ten — and only because you finished the greens."]
+        ["Tip double: \"Keep the change.\"", [
+          [:NOODLE_COOK, :angry, "Bribery. Two out of ten. Same tier as the Doctor."],
+          [:CORVIN, :angry, "Excuse me?"]
         ]],
-        ["Lean over the counter and thank the Alolan Grimer scrubbing the pots.", [
+        ["Thank the Alolan Grimer for keeping the pots spotless.", [
           { :se => "Anim/HealBell" },
-          { :script => proc { |_ctx| Pokemon.play_cry(:GRIMER, 0) rescue nil } },
-          "The Alolan Grimer beams, shining a brass soup spoon until it sparkles like a jewel.",
-          [:NOODLE_COOK, :shocked, "...You noticed my kitchen partner! Nobody EVER thanks the dish-washer!"],
-          [:NOODLE_COOK, :happy, "FIVE OUT OF TEN! Historic! Please — take one of its little hatchlings for your travels!"],
-          [:CORVIN, :angry, "Wait a minute — I demand a recount! I ALWAYS stack my bowls neatly!"],
+          { :script => proc { |_ctx| Pokemon.play_cry(:GRIMER, 1) rescue nil } },
+          { :map => "The Alolan Grimer freezes, blinks wide delighted eyes and lets out a proud bubbly trill. The cook drops his ladle." },
+          [:NOODLE_COOK, :sad, "...Twelve years on this corner. Not one customer ever thanked Scrubs."],
+          [:NOODLE_COOK, :happy, "Five. Out. Of. Ten. Highest mark I've ever awarded."],
+          [:CORVIN, :shocked, "FIVE?! I took out his nephew's appendix last winter and I'm still stuck at a TWO?!"],
+          [:NOODLE_COOK, :neutral, "Your bedside manner is a two, Doctor. Kid, take Scrubs's little cousin. Trained on spotless copper."],
+          [:CORVIN, :angry, "I am demanding a formal recount!"],
           { :complete => true }
         ]],
         ["Step back from the cart for now.", [
@@ -123,7 +135,7 @@ tr.quest(:NA_NOODLE_SCORE, {
       ] }
     ],
     :after => [
-      [:NOODLE_COOK, :happy, "The chalkboard still says '5/10 — NOTICED THE GRIMER'. Corvin's been sulking over his noodles all week!"]
+      [:NOODLE_COOK, :happy, "The chalkboard still says '5/10 - THANKED SCRUBS'. The Doctor's been sulking over his noodles all week!"]
     ]
   }
 })
@@ -135,32 +147,35 @@ tr.quest(:NA_PIT_RINGER, {
   :trial => :NADIR, :title => "Pit Ringer", :giver => "the Iron Pit announcer", :map => 263,
   :where => "the Iron Pit, Ironreach", :rank => 2, :points => 4, :rec_level => 41, :chapter => 9,
   :unlock => "badges >= 7", :board => true, :tags => [:arena, :gauntlet, :event_mon],
-  :summary => "An unlicensed pit in the old mine shafts: six fights, no breaks, and the house brings a brass formation for the last one.",
+  :summary => "An unlicensed pit in the old mine shafts: six bouts, the first five back to back, and the house brings a brass formation for the last one.",
   :steps => { :ask => "Win the Iron Pit gauntlet on the Colosseum floor.",
               :formation => "The final bout: the Brass Formation." },
   :reward => { :pokemon => :NA_FALINKS },
   :touches => "Kaito / Ironreach Open foreshadowing",
   :scenes => {
     :offer => [
-      [:PIT_ANNOUNCER, :happy, "LADIES, GENTS, AND MINERS OFF SHIFT! Welcome to the Iron Pit — unlicensed, loud, and strictly standing-room-only!"],
-      [:PIT_ANNOUNCER, :neutral, "Beat our pit champion and survive the house closer — the undefeated Brass Formation — and the Pit's honour is yours! Step into the ring?"],
+      [:PIT_ANNOUNCER, :happy, "LADIES, GENTLEMEN, AND PEOPLE HIDING FROM MERIDIAN TAX COLLECTORS! Welcome to the Iron Pit!"],
+      [:PIT_ANNOUNCER, :happy, "Six bouts! Five back to back with zero heals! One brass formation waiting at the bottom of the bracket!"],
+      [:PIT_ANNOUNCER, :neutral, "Step into the chalk circle and let me narrate your questionable life choices!"],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
       { :choice => [:PIT_ANNOUNCER, :happy, "Ready to step onto the Colosseum dirt for the Iron Pit main event?"], :cancel => 1, :options => [
         ["Enter the Iron Pit ring!", [
-          [:PIT_ANNOUNCER, :happy, "FIRST UP — Ironreach's own bare-knuckle veteran, Kadir!"],
-          { :trainer => [:BLACKBELT, "Kadir", 0], :field => :COLOSSEUM,
+          [:PIT_ANNOUNCER, :happy, "FIRST UP: Brodd, banned from three taverns! Then Mavka, Foreman Tullo, Hask, and the Pit's own Old Gunnel!"],
+          { :gauntlet => [[:CUEBALL, "Brodd", 50], [:CRUSHGIRL, "Mavka", 50], [:FOREMAN, "Tullo", 50], [:BLACKBELT, "Hask", 50],
+                          [:BLACKBELT, "Gunnel", 50]], :heal_between => false, :field => :COLOSSEUM,
             :won => [
               { :heal => true },
               { :step => :formation },
-              [:PIT_ANNOUNCER, :shocked, "UNBELIEVABLE! Now drop the iron portcullis — IT'S THE BRASS FORMATION!"],
+              [:PIT_ANNOUNCER, :shocked, "FIVE DOWN! The house patches you up for the closer. Now drop the iron portcullis. IT'S THE BRASS FORMATION!"],
               { :event_battle => :NA_FALINKS,
                 :won => [
-                  [:PIT_ANNOUNCER, :shocked, "THE SHIELD WALL BROKE! The crowd is losing its collective hard-hat!"],
-                  "As the bruised troop marches back into the tunnel, the smallest brass trooper breaks ranks, salutes sharply, and trots straight to your heels!",
-                  [:PIT_ANNOUNCER, :happy, "Hah! Looks like the formation's runt just enlisted with the new Pit Ringer!"],
+                  [:PIT_ANNOUNCER, :shocked, "OH! THE BRASS LINE BREAKS, AND THE TINY REAR TROOPER JUST REFUSED TO STEP BACK!"],
+                  { :map => "The smallest brass trooper marches out of formation and snaps a crisp salute at your boot." },
+                  { :script => proc { |_ctx| Pokemon.play_cry(:FALINKS, 0) rescue nil } },
+                  [:PIT_ANNOUNCER, :happy, "Unbelievable! The runt's defecting to the challenger! Somebody put that on a playbill!"],
                   { :complete => true }
                 ],
                 :caught => [
@@ -175,16 +190,16 @@ tr.quest(:NA_PIT_RINGER, {
                 ] }
             ],
             :lost => [
-              [:PIT_ANNOUNCER, :neutral, "Kadir keeps his belt tonight! Heal up and ring the bell again anytime!"]
+              [:PIT_ANNOUNCER, :neutral, "Down in the bracket! Heal up and ring the bell again anytime. The Pit loves a comeback!"]
             ] }
         ]],
-        ["Not yet — let me prep my team.", [
-          [:PIT_ANNOUNCER, :happy, "The crowd's patient — mostly! Ring the bell when you're ready!"]]
+        ["Not yet. Let me prep my team.", [
+          [:PIT_ANNOUNCER, :happy, "The crowd's patient! Mostly! Ring the bell when you're ready!"]]
         ]
       ] }
     ],
     :after => [
-      [:PIT_ANNOUNCER, :happy, "The Pit still chants your name on Friday nights — even Warden Kaito dropped by to watch the replay!"]
+      [:PIT_ANNOUNCER, :happy, "The Pit still chants your name on Friday nights. Even Warden Kaito dropped by to watch the replay!"]
     ]
   }
 })
@@ -203,38 +218,40 @@ tr.quest(:NA_LIFT_STRIKE, {
   :touches => "Meridian vs Hollow standing; Mandate state",
   :scenes => {
     :offer => [
-      [:UNION_STEWARD, :angry, "Every cable cage between Zenith and Nadir stays braked until Meridian replaces the frayed hoist pins! Three crews nearly dropped last month!"],
-      [:LIFT_OFFICER, :angry, "And I have Directorate orders to clear this shaft by dawn — with or without union signatures!"],
-      [:UNION_STEWARD, :neutral, "You've walked both decks, traveller. Talk to both of us and help settle this shaft before blood gets spilled."],
+      [:UNION_STEWARD, :angry, "Three lifts snapped cables last month, and Voss docked our hazard pay for 'maintenance delays'."],
+      [:UNION_STEWARD, :angry, "Every cage between Zenith and Nadir stays braked until they bolt steel safety brakes on the shafts!"],
+      [:LIFT_OFFICER, :angry, "Step off the counterweight, kid. Meridian freight moves by sunrise, union or no union."],
+      [:UNION_STEWARD, :neutral, "Directorate's marching down Cage Four right now. Pick which side of the shaft you're standing on."],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
       { :step => :choose },
-      { :choice => "The Midstair lift cages hang silent over the abyss. How do you settle the strike?", :cancel => 3, :options => [
-        ["Stand with the union and drive off the Directorate strikebreaker! (Battle, Hollow+1)", [
+      { :choice => [:LIFT_OFFICER, :angry, "Well? The cages hang silent over the drop. Whose orders are you carrying?"], :cancel => 3, :options => [
+        ["Stand with the union and drive off the Directorate strikebreakers! (Battle, Hollow+1)", [
           { :trainer => [:MERIDIAN_DIRECTORATE, "Grane", 0], :field => :FACTORY,
             :won => [
-              [:LIFT_OFFICER, :shocked, "Tch... stand down, squad! Tell Meridian Logistics to ship the replacement hoist pins by noon!"],
+              [:LIFT_OFFICER, :shocked, "Tch... stand down, squad. Tell Meridian Logistics to ship the brake assemblies by noon."],
               { :effects => "HOLLOW+1" },
-              [:UNION_STEWARD, :happy, "Safe pins AND double shift pay! Every lift-hand chipped in for your purse — $6,000, earned clean."],
+              [:UNION_STEWARD, :happy, "Heard that clang all the way from the Sump! Safety brakes go on first, THEN the lifts roll. The crews pooled $6,000 for you."],
               { :complete => true }
             ],
             :lost => [
-              [:UNION_STEWARD, :sad, "Tough Directorate team — catch your breath on Cage 2 and try again when you're ready."]
+              [:UNION_STEWARD, :sad, "Tough Directorate team. Catch your breath on Cage Two and try again when you're ready."]
             ] }
         ]],
-        ["Broker a written safety-audit truce both sides sign on the hoist-pin ledger. (Harmony+2)", [
+        ["Broker a written safety-audit truce both sides sign. (Harmony+2)", [
           { :se => "GUI naming confirm" },
-          "You line up the union's cracked hoist pins right beside the Directorate's liability clause — neither side can argue with sheared iron.",
-          [:LIFT_OFFICER, :neutral, "...Fine. One inspection pause per shift, new pins from Zenith stock. Put the cages back on line."],
-          [:UNION_STEWARD, :happy, "No bruises and new iron in the winch. Take our pooled $6,000, mediator."],
+          { :map => "You lay the union's snapped cable beside the Directorate's liability clause. Neither side can argue with sheared steel." },
+          [:LIFT_OFFICER, :neutral, "...Fine. One inspection per shift, brakes from Zenith stock. Put the cages back on line."],
+          [:UNION_STEWARD, :happy, "No bruises and new steel on the shafts. Take our pooled $6,000, mediator."],
           { :effects => "RES+2" },
           { :complete => true }
         ]],
         ["Deliver the Directorate's emergency-reopen order down the shaft. (Meridian+1)", [
           { :effects => "MERIDIAN+1" },
-          [:UNION_STEWARD, :sad, "Figures... lifts are rolling again by dawn. Take your courier fee and go."],
+          [:LIFT_OFFICER, :neutral, "Orderly. The lifts roll at dawn."],
+          [:UNION_STEWARD, :sad, "Figures. Take your courier fee and go."],
           { :complete => true }
         ]],
         ["I need a moment before stepping in.", [
@@ -243,7 +260,7 @@ tr.quest(:NA_LIFT_STRIKE, {
       ] }
     ],
     :after => [
-      [:UNION_STEWARD, :happy, "Cables hum smooth between Zenith and Nadir now — and every pin gets checked at shift change."]
+      [:UNION_STEWARD, :happy, "Cables hum smooth between Zenith and Nadir now, and every brake gets checked at shift change."]
     ]
   }
 })
@@ -332,8 +349,9 @@ tr.quest(:NA_SWEETROT, {
   :touches => "Running gag 1 (Larch's kelp tea)",
   :scenes => {
     :offer => [
-      [:SWEETROT_VEND, :sad, "Ever since Pecharunt's pink haze broke, every sweet in the Moon Market tastes sickly! We're desperate for the bitterest, most punishing tea in Velmora!"],
-      [:SWEETROT_VEND, :neutral, "Do you know anyone who brews a cup strong enough to strip barnacles off a hull?"],
+      [:SWEETROT_VEND, :sad, "Ever since Pecharunt's sugar-fog broke, I can't stand the taste of honey. Makes my teeth ache."],
+      [:SWEETROT_VEND, :neutral, "I need the foulest, bitterest, most punishing cup of tea in Velmora to reset my tongue."],
+      [:SWEETROT_VEND, :neutral, "Something strong enough to strip barnacles off a hull. Know anyone who brews that?"],
       { :accept => true },
       { :run => :resolve }
     ],
@@ -342,23 +360,25 @@ tr.quest(:NA_SWEETROT, {
         ["Wire Tidewatch Station for Professor Larch's infamous Kelp Tea!", [
           { :step => :cup },
           { :se => "GUI naming confirm" },
-          "An express Galepost parcel lands within the hour, accompanied by an ink-splattered note from Professor Larch: 'IT IS MEDICINAL, NOT TERRIBLE! STOP SLANDERING MY KELP!'",
-          "You steep one dark, brackish ladleful. Steam curling off the mug smells faintly of low tide and academic stubbornness.",
+          { :map => "A Galepost parcel lands within the hour: a dented thermos with a note in sharp red ink." },
+          [:SWEETROT_VEND, :neutral, "There's a note. 'IT IS MEDICINAL KELP INFUSION, NOT FLOOR STRIPPER. RETURN MY THERMOS. - I. LARCH'"],
+          { :map => "The vendor takes one brave sip and shudders down to his boots." },
+          [:SWEETROT_VEND, :happy, "...Sweet mercy, that tastes like a shipwreck! I can taste salt again!"],
           { :script => proc { |_ctx| Pokemon.play_cry(:POLTCHAGEIST, 0) rescue nil } },
-          "Before the vendor can take a second sip, a delighted wild Poltchageist dives straight into the kelp mug, twirls happily, and refuses to climb out!",
-          [:SWEETROT_VEND, :happy, "Whoa — one sip cleared my head completely! And that little Poltchageist clearly thinks you're the finest tea master in Nadir. Take it with you!"],
+          { :map => "A tiny, delighted Poltchageist rises out of the emerald dregs, whisking the bitter foam." },
+          [:SWEETROT_VEND, :happy, "Keep the little brewer. Apparently it thinks Professor Larch's tea is haute cuisine!"],
           { :complete => true }
         ]],
         ["Offer sweet Elowen berry chamomile.", [
-          [:SWEETROT_VEND, :panic, "Ugh, no, MORE sweetness?! Think salty, mossy, borderline-undrinkable — like something a tired coastal professor drinks!"]
+          [:SWEETROT_VEND, :panic, "Ugh, no, MORE sweetness?! Think salty, mossy, borderline-undrinkable. Something a tired coastal professor drinks!"]
         ]],
         ["I'll think on it.", [
-          [:SWEETROT_VEND, :sad, "Please hurry — if I smell one more sugar-plum I'll faint."]]
+          [:SWEETROT_VEND, :sad, "Please hurry. If I smell one more sugar-plum I'll faint."]]
         ]
       ] }
     ],
     :after => [
-      [:SWEETROT_VEND, :happy, "We've got a standing order for three tins of 'Larch's Kelp Special' every month now. He's furious AND flattered!"]
+      [:SWEETROT_VEND, :happy, "We've got a standing order for three tins of 'Larch's Kelp Special' every month now. She's furious AND flattered!"]
     ]
   }
 })
@@ -422,45 +442,49 @@ tr.quest(:AS_DRUDDIGON, {
   :touches => "Honesty law: report how the fight really went (lying costs a fine)",
   :scenes => {
     :offer => [
-      [:HEARTH_SMITH, :sad, "A furious Rough Skin Druddigon has claimed the Cinderhorn lava tubes. Three guild teams came back singed."],
-      [:HEARTH_SMITH, :neutral, "Legion law says beat it cleanly in its den — don't harm it — and report the fight plainly to the Crucible Herald afterward."],
+      [:HEARTH_SMITH, :sad, "A wild Druddigon claimed the east lava tube three mornings ago. Scorched two bellows-tenders and cracked my best tongs in half."],
+      [:HEARTH_SMITH, :neutral, "Legion law: beat it cleanly, don't break its spirit, and tell the Crucible Herald the truth when you come back down."],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
-      { :choice => [:HEARTH_SMITH, :neutral, "Deep claw grooves lead straight into the glowing magma tunnel. Enter the Druddigon's den?"], :cancel => 1, :options => [
+      { :choice => [:HEARTH_SMITH, :neutral, "The claw grooves lead straight into the glowing tube. Going in?"], :cancel => 1, :options => [
         ["Follow the scorched claw marks and face the Lava-Tube Terror!", [
           { :step => :den },
+          { :map => "In the orange glow of the basalt tube, a scarred Druddigon flares its crimson crest and slams both claws onto the rock." },
+          { :script => proc { |_ctx| Pokemon.play_cry(:DRUDDIGON, 0) rescue nil } },
           { :event_battle => :AS_DRUDDIGON,
             :won => [
-              "Defeated, the Druddigon snorts out a small puff of sparks, bumps its stony snout respectfully against your shoulder, and joins your side!",
-              [:ASH_HERALD, :neutral, "Back from the lava tubes already? Under Ashkaar Honesty Law, tell the Crucible exactly how the bout went."],
-              { :choice => "How do you report the fight to the Ashkaar Herald?", :cancel => 0, :options => [
-                ["Tell it plain: it was a tough, honest fight over a blocked basking vent.", [
-                  [:ASH_HERALD, :happy, "Plain words, no puffery. True Ashkaar speech! Your name and your new Druddigon are entered in the Crucible rolls."],
+              { :map => "The Druddigon shakes soot off its snout, studies your team with grudging respect and nudges your empty Poké Ball forward." },
+              { :script => proc { |_ctx| Pokemon.play_cry(:DRUDDIGON, 0) rescue nil } },
+              [:ASH_HERALD, :neutral, "Well, outlander? Did the Cinderhorn wyrm fold in one blow, or did it make you bleed for the tunnel?"],
+              { :choice => [:ASH_HERALD, :neutral, "Under Ashkaar Honesty Law, tell the Crucible exactly how it went."], :cancel => 0, :options => [
+                ["\"It fought hard. Bruised us good before it yielded.\"", [
+                  [:ASH_HERALD, :happy, "Ha! Good answer. Ashkaar hates braggarts worse than cowards. Your name and your dragon go in the Crucible rolls."],
                   { :effects => "RES+1" },
                   { :complete => true }
                 ]],
-                ["Boast Isenmar-style: 'It was forty feet tall and breathed blue lightning!'", [
+                ["\"Barely broke a sweat. One hit and it ran crying.\"", [
                   { :pay => 500 },
-                  [:ASH_HERALD, :angry, "Forty feet?! Under Ashkaar Honesty Law that's a $500 tall-tale fine! Keep your Druddigon — and save the poetry for Rimeholt!"],
+                  [:ASH_HERALD, :angry, "Your boots are smoking and your knees are ash-grey, kid. That's a $500 vanity fine!"],
+                  [:ASH_HERALD, :neutral, "The dragon still respects you. Don't waste that telling Isenmar tall tales."],
                   { :complete => true }
                 ]]
               ] }
             ],
             :caught => [
-              [:ASH_HERALD, :happy, "Caught cleanly in its own volcanic den! Plain strength needs no boasting — well done."],
+              [:ASH_HERALD, :happy, "Caught cleanly in its own volcanic den! Plain strength needs no boasting. Well done."],
               { :complete => true }
             ],
             :lost => [
               [:HEARTH_SMITH, :sad, "Rough Skin and volcanic heat are brutal together! Cool off and try the den again anytime."]
             ],
             :fled => [
-              [:HEARTH_SMITH, :neutral, "Lived to fight another round — head back down whenever you're braced."]
+              [:HEARTH_SMITH, :neutral, "Lived to fight another round. Head back down whenever you're braced."]
             ] }
         ]],
-        ["Not yet — let me prep for Volcanic heat.", [
-          [:HEARTH_SMITH, :neutral, "Smart — watch out for Rough Skin in close quarters."]]
+        ["Not yet. Let me prep for the Volcanic heat.", [
+          [:HEARTH_SMITH, :neutral, "Smart. Watch out for Rough Skin in close quarters."]]
         ]
       ] }
     ],
@@ -484,33 +508,40 @@ tr.quest(:AS_ASHES, {
   :touches => "War arc: Ashkaar recruiting Nadir youths; Harmony",
   :scenes => {
     :offer => [
-      [:LEGION_QM, :sad, "Corporal Daro — Nadir-born kid who signed Ashkaar's levy — fell holding a caldera landslide. His Houndour hasn't stepped three feet from his silver urn."],
-      [:LEGION_QM, :neutral, "My supply train is locked to the fort. Will you walk the urn and his Houndour home to his mother's door in Scaldwater?"],
+      [:LEGION_QM, :sad, "Corporal Daro. Nadir boy, signed Ashkaar's levy at seventeen. Held the caldera ridge through two sulfur squalls."],
+      [:LEGION_QM, :sad, "His urn's packed for his mother in Scaldwater, except his Houndour won't let a single soldier touch the strap."],
+      [:LEGION_QM, :neutral, "You're not wearing Legion brass. See if it'll let you walk them both home."],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
-      { :choice => [:LEGION_QM, :neutral, "Two roads lead along Sulfur Reach: the quiet upper ridge, or the short canyon where deserters sometimes prowl."], :cancel => 2, :options => [
+      { :map => "A scarred Houndour sits on the wrapped urn, ears flat. When you kneel without reaching for a Poké Ball, it nudges the strap into your hand." },
+      { :choice => [:LEGION_QM, :neutral, "Two roads along Sulfur Reach: the quiet upper ridge, or the short canyon where deserters prowl."], :cancel => 2, :options => [
         ["Take the quiet upper ridge road so the urn and Houndour travel in peace.", [
           { :step => :home },
-          "The Houndour trots silently at your heel all the way down the warm sulfur switchbacks, nose brushed softly against the linen-wrapped urn.",
-          [:SCALD_MOTHER, :sad, "...Thank you for carrying him yourself instead of sending a courier slip."],
-          "She takes the urn with steady hands, then kneels and rests her palm between the Houndour's ears.",
-          [:SCALD_MOTHER, :sad, "Don't sit by a quiet hearth, little coal. Go keep marching — with someone who's coming back."],
+          { :map => "The Houndour keeps pace at your heel all the way down the warm switchbacks, nose against the urn." },
+          [:SCALD_MOTHER, :sad, "...He always did send the quiet ones to carry his pack."],
+          { :map => "She takes the urn in both steady hands, then kneels to scratch behind the Houndour's scarred ear." },
+          [:SCALD_MOTHER, :sad, "Good watch, cinder-pup. You brought him all the way to the porch."],
+          [:SCALD_MOTHER, :neutral, "Now go on. Keep marching with someone who's coming back."],
           { :script => proc { |_ctx| Pokemon.play_cry(:HOUNDOUR, 0) rescue nil } },
-          "The Houndour lets out one low, faithful bark and steps beside your boots.",
           { :complete => true }
         ]],
         ["Take the short canyon road directly into Scaldwater. (Deserter ambush!)", [
+          [:CANYON_DESERTER, :angry, "Silver-trimmed Legion urn fetches three weeks' rations. Set it down and keep walking."],
+          { :script => proc { |_ctx| Pokemon.play_cry(:HOUNDOUR, 0) rescue nil } },
           { :trainer => [:MERIDIAN_DIRECTORATE, "Sergeant", 6], :field => :VOLCANIC,
             :won => [
               { :step => :home },
-              "You drive the silver-hungry highwaymen straight back up the scree without letting a scratch touch the urn.",
-              [:SCALD_MOTHER, :sad, "You guarded him all the way to my door. Go with this traveller, little Houndour — keep marching with someone who'll come home."],
+              [:CANYON_DESERTER, :panic, "Crazy dog... keep the tin!"],
+              [:SCALD_MOTHER, :sad, "...He always did send the quiet ones to carry his pack."],
+              [:SCALD_MOTHER, :sad, "You guarded him all the way to my door. Good watch, cinder-pup."],
+              [:SCALD_MOTHER, :neutral, "Now go on. Keep marching with someone who's coming back."],
+              { :script => proc { |_ctx| Pokemon.play_cry(:HOUNDOUR, 0) rescue nil } },
               { :complete => true }
             ],
             :lost => [
-              [:LEGION_QM, :sad, "They came out of the steam vents fast — heal up and try the upper ridge road instead."]
+              [:LEGION_QM, :sad, "They came out of the steam vents fast. Heal up, or take the upper ridge road instead."]
             ] }
         ]],
         ["Wait a moment first.", [

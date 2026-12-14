@@ -1441,6 +1441,34 @@ check("pf_quest_complete after her fight: done, Nadir points, and the card pays 
       tr.done?(:NA_GUTTER_DEBTS) && tr.points(:NADIR) == pts0 + 4 && $player.money == money0, "#{tr.state(:NA_GUTTER_DEBTS)} +#{tr.points(:NADIR) - pts0} $#{$player.money - money0}")
 
 #-------------------------------------------------------------------------------
+section("13. Pit Ringer (Chapter 9, Iron Pit 263): five bouts back to back, then the Brass Formation")
+#-------------------------------------------------------------------------------
+badges9.call(7)
+$player.party = [mk(:GARDEVOIR, 58, [:PSYCHIC, :MOONBLAST, :MYSTICALFIRE, :SHADOWBALL]),
+                 mk(:TALONFLAME, 58, [:BRAVEBIRD, :FLAREBLITZ, :ACROBATICS, :UTURN]),
+                 mk(:METAGROSS, 58, [:ZENHEADBUTT, :METEORMASH, :EARTHQUAKE, :BULLETPUNCH]),
+                 mk(:SLOWBRO, 58, [:PSYCHIC, :SURF, :ICEBEAM, :FLAMETHROWER])]
+check("Pit Ringer on offer with 7 badges", tr.state(:NA_PIT_RINGER) == :available, tr.state(:NA_PIT_RINGER))
+pit_bracket = [["Brodd", :CUEBALL], ["Mavka", :CRUSHGIRL], ["Tullo", :FOREMAN], ["Hask", :BLACKBELT], ["Gunnel", :BLACKBELT]]
+check("the five bracket fighters exist (trainers_trials.txt) and none is a map trainer fought elsewhere",
+      pit_bracket.all? { |n, t| GameData::Trainer.exists?(t, n, 50) && !GameData::Trainer.exists?(t, n, 0) })
+t0 = TRANSCRIPT.length
+srand(6060)
+scene(:NA_PIT_RINGER, :offer, ["Enter the Iron Pit ring!"])
+3.times do |i|
+  break if tr.done?(:NA_PIT_RINGER)
+  $player.heal_party
+  srand(6100 + i)
+  scene(:NA_PIT_RINGER, :resolve, ["Enter the Iron Pit ring!"])
+end
+pit_lines = TRANSCRIPT[t0..-1].join("\n")
+check("all five bouts ran in order (Bout 1..5 of 5)",
+      (1..5).all? { |n| pit_lines.include?("Bout #{n} of 5!") }, pit_lines.scan(/Bout \d of \d!/).uniq.inspect)
+check("then the Brass Formation, and the quest is done", tr.done?(:NA_PIT_RINGER) && pit_lines.include?("BRASS FORMATION"),
+      tr.state(:NA_PIT_RINGER).to_s)
+check("the Falinks troop is yours (joined or caught)", [:joined, :caught].include?(em.status(:NA_FALINKS)), em.status(:NA_FALINKS).inspect)
+
+#-------------------------------------------------------------------------------
 fails = RESULTS.reject { |r| r[1] }
 File.write(File.join(OUT, "transcript.txt"), "LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).\n" + TRANSCRIPT.join("\n") + "\n")
 report = ["# Prismfall Trials - headless test report", "",

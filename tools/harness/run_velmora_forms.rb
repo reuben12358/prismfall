@@ -162,6 +162,39 @@ check("Cinder Song is a sound move that hits both foes; Knell is a sound move",
       GameData::Move.get(:CINDERSONG).flags.include?("Sound") && GameData::Move.get(:CINDERSONG).target == :AllNearFoes &&
       GameData::Move.get(:KNELL).flags.include?("Sound"))
 
+# Local trainers that opted in (pbs/trainers.txt "Form = 1"): they load Velmoran, with the form's abilities and with
+# moves the form (or its pre-evolution) learns by that level, by tutor or as an egg move.
+velmora = %i[TROPIUS GOLDEEN SEAKING DRIFLOON DRIFBLIM TRAPINCH VIBRAVA FLYGON LEDYBA LEDIAN BRONZOR BRONZONG]
+opted = GameData::Trainer.keys.select do |k|
+  GameData::Trainer.get(*k).pokemon.any? { |p| velmora.include?(p[:species]) && p[:form] == 1 }
+end
+bad = []
+opted.each do |k|
+  t = pbLoadTrainer(*k)
+  t.party.each do |pk|
+    next if !velmora.include?(pk.species)
+    sd = GameData::Species.get_species_form(pk.species, pk.form)
+    learn = sd.tutor_moves + sd.get_egg_moves
+    fam = sd
+    while fam
+      learn += fam.moves.select { |lv, _m| lv <= pk.level }.map { |_lv, m| m }
+      pre = fam.get_previous_species
+      fam = (pre && pre != fam.species) ? GameData::Species.get_species_form(pre, pk.form) : nil
+    end
+    abil = sd.abilities + sd.hidden_abilities
+    ok = pk.form == 1 && pk.types == sd.types && abil.include?(pk.ability_id) && pk.moves.all? { |m| learn.include?(m.id) }
+    bad << "#{k.inspect} #{pk.species} f#{pk.form} #{pk.ability_id} #{pk.moves.map(&:id).inspect}" if !ok
+  end
+end
+check("#{opted.length} trainer entries (#{opted.map { |k| k[1] }.uniq.length} local trainers, all difficulties) field Velmoran forms " \
+      "with the form's abilities and legal moves", opted.length >= 30 && bad.empty?, bad.first(3).inspect)
+sig = { :SEAKING => :HARPOONLANCE, :DRIFBLIM => :SKYLANTERN, :VIBRAVA => :CINDERSONG, :FLYGON => :CINDERSONG, :LEDIAN => :FLURRYJAB, :BRONZONG => :KNELL, :TROPIUS => :LANTERNFRUIT }
+missing = []
+opted.each { |k| pbLoadTrainer(*k).party.each { |pk| missing << "#{k[1]} #{pk.species}" if pk.form == 1 && sig[pk.species] && !pk.hasMove?(sig[pk.species]) } }
+check("  the evolved ones and Tropius use their signature move", missing.empty?, missing.uniq.inspect)
+bosses = opted.select { |k| k[0].to_s =~ /LEADER|CHAMPION|RIVAL|MERIDIAN|HOLLOW|ASHKAAR|ARCHSEER/ }
+check("  no Warden, champion, rival or story boss is among them (those need Reuben's OK)", bosses.empty?, bosses.inspect)
+
 fails = RESULTS.count { |x| !x[1] }
 puts
 puts "#{RESULTS.length - fails}/#{RESULTS.length} checks passed"
