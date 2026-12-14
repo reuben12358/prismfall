@@ -351,19 +351,19 @@ function startAnimations() {
     });
     iconItems.forEach(it => {
       if (!it.img.complete || !it.img.naturalWidth) return;
-      const f = Math.floor(tick / 2) % 2;
+      const f = Math.floor(tick / 4) % 2;
       it.ctx.imageSmoothingEnabled = false;
       it.ctx.clearRect(0, 0, 64, 64);
       it.ctx.drawImage(it.img, f * 64, 0, 64, 64, 0, 0, 64, 64);
     });
     follItems.forEach(it => {
       if (!it.img.complete || !it.img.naturalWidth) return;
-      const f = Math.floor(tick / 2) % 4;
+      const f = Math.floor(tick / 4) % 4;
       it.ctx.imageSmoothingEnabled = false;
       it.ctx.clearRect(0, 0, 64, 64);
       it.ctx.drawImage(it.img, f * 64, 0, 64, 64, 0, 0, 64, 64);
     });
-  }, 150);
+  }, 65);
 }
 
 document.getElementById('toggleBg').onclick = () => { lightBg = !lightBg; render(); };
