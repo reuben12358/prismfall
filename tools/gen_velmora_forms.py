@@ -57,6 +57,20 @@ NEW_MOVES = [
          TotalPP=10, Target='NearOther', FunctionCode='DoublePowerIfAllyFaintedLastTurn',
          Flags='CanProtect,CanMirrorMove,Sound',
          Description="The user tolls a mournful chime. If an ally fainted in the previous turn, this move's power is doubled."),
+    # wave 2 (Reuben, 2026-12-13: "we should look into more velmoran forms, dont go overboard but definitely show love")
+    dict(id='TOMBSTONE', Name='Tombstone', Type='ROCK', Category='Physical', Power=90, Accuracy=95,
+         TotalPP=10, Target='NearOther', FunctionCode='EffectivenessIncludesGhostType', Flags='CanProtect,CanMirrorMove',
+         Description="The user drops a carved grave slab on the target. It counts as Ghost type as well as Rock type, "
+                     "so Normal types are unaffected."),
+    dict(id='IRONVERDICT', Name='Iron Verdict', Type='STEEL', Category='Physical', Power=60, Accuracy=100,
+         TotalPP=10, Target='NearOther', FunctionCode='DoublePowerIfTargetActed',
+         Flags='Contact,CanProtect,CanMirrorMove',
+         Description="The user hands down the Crown's sentence with an iron beak. If the target has already moved this "
+                     "turn, the move's power is doubled."),
+    dict(id='VESPERTOLL', Name='Vesper Toll', Type='STEEL', Category='Special', Power=70, Accuracy=100,
+         TotalPP=10, Target='AllNearFoes', FunctionCode='None', Flags='CanProtect,CanMirrorMove,Sound',
+         Description="The user rings its bell-tuned wings like the evening bells of the Basilica. The toll strikes "
+                     "every opposing Pokemon."),
 ]
 NEW_ABILITIES = [
     dict(id='GLOAMHARVEST', Name='Gloam Harvest',
@@ -192,6 +206,59 @@ FORMS = [
          height='1.3', weight='120.0', category='Mourning Bell',
          dex="Antumbra's chapels rang it once for every soul the glass took. Now it rings by itself, and the "
              "mourners know what it means before the news comes."),
+    # ---- wave 2 -------------------------------------------------------------------------------------------
+    dict(sp='BALTOY', types='ROCK,GHOST', stats=(40, 60, 60, 25, 60, 55),
+         abil='LEVITATE', hidden='MUMMY',
+         moves='1,HARDEN,1,ASTONISH,3,ROCKTHROW,6,RAPIDSPIN,9,MUDSLAP,12,ROCKTOMB,15,SHADOWSNEAK,18,ANCIENTPOWER,'
+               '21,HEX,24,SANDTOMB,27,STEALTHROCK,30,SHADOWCLAW,33,ROCKSLIDE,39,CURSE,45,SANDSTORM',
+         tutor_add='SHADOWCLAW,SHADOWSNEAK,PHANTOMFORCE,POLTERGEIST,ROCKSLIDE,STONEEDGE,ROCKBLAST,STEALTHROCK,'
+                   'CURSE,SPITE,WILLOWISP,PAINSPLIT,HEX',
+         height='0.5', weight='21.5', color='Brown', category='Tomb Idol',
+         dex="Ossaria buried a clay Baltoy with every Elector to guard the tomb. When the Bleed came they woke, "
+             "and they still spin through the ossuaries at night, counting the dead."),
+    dict(sp='CLAYDOL', types='ROCK,GHOST', stats=(60, 100, 100, 45, 110, 85),
+         abil='LEVITATE', hidden='MUMMY',
+         moves='0,TOMBSTONE,1,HARDEN,1,ASTONISH,1,ROCKTHROW,1,RAPIDSPIN,9,MUDSLAP,12,ROCKTOMB,15,SHADOWSNEAK,'
+               '18,ANCIENTPOWER,21,HEX,24,SANDTOMB,27,STEALTHROCK,30,SHADOWCLAW,33,ROCKSLIDE,40,CURSE,46,STONEEDGE,'
+               '52,EARTHQUAKE,58,POLTERGEIST',
+         tutor_add='SHADOWCLAW,SHADOWSNEAK,PHANTOMFORCE,POLTERGEIST,ROCKSLIDE,STONEEDGE,ROCKBLAST,STEALTHROCK,'
+                   'CURSE,SPITE,WILLOWISP,PAINSPLIT,HEX,HEAVYSLAM,BODYPRESS',
+         height='1.5', weight='108.0', color='Brown', category='Tomb Warden',
+         dex="Its eyes are painted on, and they open only for grave robbers. The Mural Gallery's curators leave a "
+             "Claydol standing at the frieze every night and find the floor swept clean by morning."),
+    dict(sp='MURKROW', types='STEEL,DARK', stats=(60, 90, 60, 50, 55, 90),
+         abil='INSOMNIA,SUPERLUCK', hidden='PRANKSTER',
+         moves='1,PECK,1,ASTONISH,5,METALCLAW,11,HAZE,15,NIGHTSHADE,21,ASSURANCE,25,TAUNT,31,IRONDEFENSE,'
+               '35,SUCKERPUNCH,41,NIGHTSLASH,45,TORMENT,50,IRONHEAD,55,FOULPLAY',
+         tutor_add='IRONHEAD,METALCLAW,IRONDEFENSE,STEELWING,FLASHCANNON,KNOCKOFF,THROATCHOP,PARTINGSHOT',
+         height='0.5', weight='8.5', color='Gray', category='Gilt Crow',
+         dex="Three centuries of gilt dust from the Basilica's crown-spire have plated its feathers. Crownhaven "
+             "says the Crown stands as long as the crows roost on it."),
+    dict(sp='HONCHKROW', types='STEEL,DARK', stats=(100, 125, 80, 60, 70, 70),
+         abil='INSOMNIA,SUPERLUCK', hidden='MOXIE',
+         moves='0,IRONVERDICT,1,PECK,1,ASTONISH,1,METALCLAW,1,HAZE,1,NIGHTSHADE,1,ASSURANCE,1,TAUNT,1,SUCKERPUNCH,'
+               '1,NIGHTSLASH,1,TORMENT,45,IRONDEFENSE,55,SWORDSDANCE,65,IRONHEAD,75,FOULPLAY',
+         tutor_add='IRONHEAD,METALCLAW,IRONDEFENSE,STEELWING,FLASHCANNON,KNOCKOFF,THROATCHOP,PARTINGSHOT,'
+                   'SWORDSDANCE,HEAVYSLAM',
+         height='0.9', weight='51.0', color='Gray', category='Ravenmaster',
+         dex="The Crown's ravenmaster. It never strikes first: it waits for the accused to speak, then answers "
+             "with an iron beak. The palace guard salute it in the halls."),
+    dict(sp='KRICKETOT', types='BUG,STEEL', stats=(37, 25, 51, 25, 41, 15),
+         abil='SHEDSKIN', hidden='PUNKROCK',
+         moves='1,GROWL,1,BIDE,6,STRUGGLEBUG,16,BUGBITE',
+         tutor_add='METALSOUND,SNORE,ECHOEDVOICE',
+         height='0.3', weight='4.0', color='Yellow', category='Chime',
+         dex="Its antennae ring when they touch like tiny brass bells. Elowen children carry one in a jar to "
+             "practice their singing, and it rings back the right note."),
+    dict(sp='KRICKETUNE', types='BUG,STEEL', stats=(77, 50, 71, 85, 61, 40),
+         abil='PUNKROCK,SWARM', hidden='TECHNICIAN',
+         moves='1,GROWL,1,BIDE,1,STRUGGLEBUG,1,METALSOUND,14,SING,18,MIRRORSHOT,22,ECHOEDVOICE,26,VESPERTOLL,'
+               '30,SCREECH,34,BUGBUZZ,38,QUIVERDANCE,44,PERISHSONG',
+         tutor_add='METALSOUND,FLASHCANNON,BUGBUZZ,ECHOEDVOICE,HYPERVOICE,SNARL,SIGNALBEAM,STEELBEAM,'
+                   'DAZZLINGGLEAM,SING,PERISHSONG',
+         height='1.0', weight='26.0', color='Yellow', category='Bellwing',
+         dex="Crownhaven's choirmasters took them from the Elowen meadows to the Basilica belfries, and in "
+             "three hundred years their wings tuned themselves to the bells. They sing Vespers with the choir."),
 ]
 
 

@@ -74,6 +74,7 @@ done
 record ruby_syntax "$([ $bad = 0 ] && echo PASS || echo FAIL)" "$n Ruby files, $bad with a syntax error"
 NONZERO='(^|[^0-9])[1-9][0-9]* (error|errors|error\(s\)|failed|missing)'
 check base_sync_current      120 "not current" "$PY" -I tools/gen_base_sync.py --check
+check pokemon_by_badge       300 "out of date" "$PY" -I tools/availability/by_badge.py --check
 check validate_trainers      120 "$NONZERO" "$PY" -I tools/validate_trainers.py
 check validate_fields        120 "$NONZERO" ruby tools/validate_fields.rb
 check validate_encounters    120 "$NONZERO" "$PY" -I tools/validate_encounters.py

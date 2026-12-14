@@ -1469,6 +1469,24 @@ check("then the Brass Formation, and the quest is done", tr.done?(:NA_PIT_RINGER
 check("the Falinks troop is yours (joined or caught)", [:joined, :caught].include?(em.status(:NA_FALINKS)), em.status(:NA_FALINKS).inspect)
 
 #-------------------------------------------------------------------------------
+section("14. Product Recall (Chapter 5, Lumen Arcade 183): the Rotom Catalog, and it really changes a Rotom")
+#-------------------------------------------------------------------------------
+badges9.call(3)
+had_catalog = $bag.has?(:ROTOMCATALOG)
+check("no Rotom Catalog before the quest", !had_catalog)
+scene(:ZE_ROTOM_RECALL, :offer, ["Cut the aisle display power strip so they drop their sparks!", "Tap the 'tea-kettle' and offer it a Berry."])
+check("Product Recall done; the Exp. Candies and the Rotom Catalog are in the bag",
+      tr.done?(:ZE_ROTOM_RECALL) && $bag.has?(:ROTOMCATALOG) && $bag.has?(:EXPCANDYM), tr.state(:ZE_ROTOM_RECALL).to_s)
+catalog_scene = Object.new
+def catalog_scene.pbShowCommands(_msg, _cmds, _cur); return 2; end   # "Washing machine"
+def catalog_scene.pbDisplay(msg); TRANSCRIPT << "  #{msg}"; end
+def catalog_scene.pbRefresh; end
+rotom = mk(:ROTOM, 30, [:THUNDERSHOCK, :ASTONISH])   # room for the appliance move it learns
+used = ItemHandlers.triggerUseOnPokemon(:ROTOMCATALOG, 1, rotom, catalog_scene)
+check("the Catalog turns a Rotom into Wash Rotom (Electric/Water) and it learns Hydro Pump", used && rotom.form == 2 && rotom.types == [:ELECTRIC, :WATER] && rotom.hasMove?(:HYDROPUMP),
+      "#{used.inspect} form #{rotom.form} #{rotom.types.inspect}")
+
+#-------------------------------------------------------------------------------
 fails = RESULTS.reject { |r| r[1] }
 File.write(File.join(OUT, "transcript.txt"), "LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).\n" + TRANSCRIPT.join("\n") + "\n")
 report = ["# Prismfall Trials - headless test report", "",

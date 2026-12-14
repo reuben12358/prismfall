@@ -76,3 +76,39 @@ FunctionCode = DoublePowerIfAllyFaintedLastTurn
 Flags = CanProtect,CanMirrorMove,Sound
 Description = The user tolls a mournful chime. If an ally fainted in the previous turn, this move's power is doubled.
 #-------------------------------
+[TOMBSTONE]
+Name = Tombstone
+Type = ROCK
+Category = Physical
+Power = 90
+Accuracy = 95
+TotalPP = 10
+Target = NearOther
+FunctionCode = EffectivenessIncludesGhostType
+Flags = CanProtect,CanMirrorMove
+Description = The user drops a carved grave slab on the target. It counts as Ghost type as well as Rock type, so Normal types are unaffected.
+#-------------------------------
+[IRONVERDICT]
+Name = Iron Verdict
+Type = STEEL
+Category = Physical
+Power = 60
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = DoublePowerIfTargetActed
+Flags = Contact,CanProtect,CanMirrorMove
+Description = The user hands down the Crown's sentence with an iron beak. If the target has already moved this turn, the move's power is doubled.
+#-------------------------------
+[VESPERTOLL]
+Name = Vesper Toll
+Type = STEEL
+Category = Special
+Power = 70
+Accuracy = 100
+TotalPP = 10
+Target = AllNearFoes
+FunctionCode = None
+Flags = CanProtect,CanMirrorMove,Sound
+Description = The user rings its bell-tuned wings like the evening bells of the Basilica. The toll strikes every opposing Pokemon.
+#-------------------------------

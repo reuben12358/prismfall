@@ -16,10 +16,15 @@ end
 TYPES = { :TROPIUS => [:GRASS, :FAIRY], :GOLDEEN => [:WATER, :ICE], :SEAKING => [:WATER, :ICE],
           :DRIFLOON => [:ELECTRIC, :FLYING], :DRIFBLIM => [:ELECTRIC, :FLYING], :TRAPINCH => [:FIRE],
           :VIBRAVA => [:FIRE, :DRAGON], :FLYGON => [:FIRE, :DRAGON], :LEDYBA => [:BUG, :FIGHTING],
-          :LEDIAN => [:BUG, :FIGHTING], :BRONZOR => [:GHOST, :PSYCHIC], :BRONZONG => [:GHOST, :PSYCHIC] }
+          :LEDIAN => [:BUG, :FIGHTING], :BRONZOR => [:GHOST, :PSYCHIC], :BRONZONG => [:GHOST, :PSYCHIC],
+          # wave 2
+          :BALTOY => [:ROCK, :GHOST], :CLAYDOL => [:ROCK, :GHOST], :MURKROW => [:STEEL, :DARK],
+          :HONCHKROW => [:STEEL, :DARK], :KRICKETOT => [:BUG, :STEEL], :KRICKETUNE => [:BUG, :STEEL] }
 SIGNATURE = { :LANTERNFRUIT => [:FAIRY, "LowerTargetAttack1"], :HARPOONLANCE => [:ICE, "TrapTargetInBattle"],
               :SKYLANTERN => [:FLYING, "RaiseUserSpAtk1"], :CINDERSONG => [:FIRE, "BurnTarget"],
-              :FLURRYJAB => [:FIGHTING, "HitTwoToFiveTimes"], :KNELL => [:GHOST, "DoublePowerIfAllyFaintedLastTurn"] }
+              :FLURRYJAB => [:FIGHTING, "HitTwoToFiveTimes"], :KNELL => [:GHOST, "DoublePowerIfAllyFaintedLastTurn"],
+              :TOMBSTONE => [:ROCK, "EffectivenessIncludesGhostType"], :IRONVERDICT => [:STEEL, "DoublePowerIfTargetActed"],
+              :VESPERTOLL => [:STEEL, "None"] }
 
 Harness.new_game_state
 $prismfall = Prismfall::SaveState.new if defined?(Prismfall::SaveState)
@@ -32,13 +37,14 @@ bad = TYPES.reject do |sp, types|
   b = GameData::Species.get(sp)
   f.form == 1 && f.types == types && f.base_stats.values.sum == b.base_stats.values.sum && f.form_name == "Velmoran"
 end
-check("12 Velmoran forms compile with their types and their species' base stat total", bad.empty?, bad.keys.inspect)
+check("#{TYPES.length} Velmoran forms compile with their types and their species' base stat total", bad.empty?, bad.keys.inspect)
 bad = SIGNATURE.reject { |m, (t, code)| GameData::Move.exists?(m) && GameData::Move.get(m).type == t && GameData::Move.get(m).function_code == code }
-check("6 signature moves compile (#{SIGNATURE.keys.join(', ')})", bad.empty?, bad.keys.inspect)
+check("#{SIGNATURE.length} signature moves compile (#{SIGNATURE.keys.join(', ')})", bad.empty?, bad.keys.inspect)
 check("Gloam Harvest compiles and is Velmoran Tropius's hidden ability",
       GameData::Ability.exists?(:GLOAMHARVEST) && GameData::Species.get_species_form(:TROPIUS, 1).hidden_abilities == [:GLOAMHARVEST])
 sig_learners = { :LANTERNFRUIT => :TROPIUS, :HARPOONLANCE => :SEAKING, :SKYLANTERN => :DRIFBLIM, :CINDERSONG => :FLYGON,
-                 :FLURRYJAB => :LEDIAN, :KNELL => :BRONZONG }
+                 :FLURRYJAB => :LEDIAN, :KNELL => :BRONZONG, :TOMBSTONE => :CLAYDOL, :IRONVERDICT => :HONCHKROW,
+                 :VESPERTOLL => :KRICKETUNE }
 bad = sig_learners.reject { |m, sp| GameData::Species.get_species_form(sp, 1).moves.any? { |lv, mv| mv == m } }
 check("each signature move is on its form's level-up list", bad.empty?, bad.inspect)
 bad = sig_learners.select { |m, sp| GameData::Species.get(sp).moves.any? { |lv, mv| mv == m } }
@@ -162,6 +168,24 @@ check("Cinder Song is a sound move that hits both foes; Knell is a sound move",
       GameData::Move.get(:CINDERSONG).flags.include?("Sound") && GameData::Move.get(:CINDERSONG).target == :AllNearFoes &&
       GameData::Move.get(:KNELL).flags.include?("Sound"))
 
+# --- wave 2 moves in battle ---------------------------------------------------------------------------------------
+clay = tank(:CLAYDOL, 50, 1, :LEVITATE, [:TOMBSTONE])
+$player.party = [clay]
+log = Harness.run_battle("tombstone", :seed => 11, :setup => control([0, 0], 1)) { WildBattle.start(tank(:GENGAR, 50, 0, nil, [:SPLASH])) }
+eff = log.text =~ /super effective/i
+log2 = Harness.run_battle("tombstone_normal", :seed => 12, :setup => control([0, 0], 1)) { WildBattle.start(tank(:SNORLAX, 50, 0, nil, [:SPLASH])) }
+check("Tombstone hits Gengar super effectively (Rock and Ghost) and passes through a Normal type",
+      log.errors.empty? && log2.errors.empty? && eff && log2.text =~ /doesn't affect|no effect/i, [log.text[-200..], log2.text[-200..]].inspect)
+check("  its move class is defined (048_VelmoraForms.rb)",
+      Battle::Move.const_defined?(:EffectivenessIncludesGhostType) && Battle::Move::EffectivenessIncludesGhostType < Battle::Move)
+kt = tank(:KRICKETUNE, 50, 1, :PUNKROCK, [:VESPERTOLL])
+check("Velmoran Kricketune: Bug/Steel, Punk Rock, and Vesper Toll is a sound move that hits every foe",
+      kt.types == [:BUG, :STEEL] && GameData::Move.get(:VESPERTOLL).flags.include?("Sound") &&
+      GameData::Move.get(:VESPERTOLL).target == :AllNearFoes)
+mk = Pokemon.new(:MURKROW, 40); mk.species = :HONCHKROW
+check("Murkrow -> Honchkrow keeps the form (#{mk.types.inspect}) and Iron Verdict is a Payback-style move",
+      mk.form == 1 && mk.types == [:STEEL, :DARK] && GameData::Move.get(:IRONVERDICT).function_code == "DoublePowerIfTargetActed")
+
 # Local trainers that opted in (pbs/trainers.txt "Form = 1"): they load Velmoran, with the form's abilities and with
 # moves the form (or its pre-evolution) learns by that level, by tutor or as an egg move.
 velmora = %i[TROPIUS GOLDEEN SEAKING DRIFLOON DRIFBLIM TRAPINCH VIBRAVA FLYGON LEDYBA LEDIAN BRONZOR BRONZONG]
@@ -193,7 +217,10 @@ missing = []
 opted.each { |k| pbLoadTrainer(*k).party.each { |pk| missing << "#{k[1]} #{pk.species}" if pk.form == 1 && sig[pk.species] && !pk.hasMove?(sig[pk.species]) } }
 check("  the evolved ones and Tropius use their signature move", missing.empty?, missing.uniq.inspect)
 bosses = opted.select { |k| k[0].to_s =~ /LEADER|CHAMPION|RIVAL|MERIDIAN|HOLLOW|ASHKAAR|ARCHSEER/ }
-check("  no Warden, champion, rival or story boss is among them (those need Reuben's OK)", bosses.empty?, bosses.inspect)
+approved = %i[LEADER_ILSA CHAMPION_VALEN LEADER_SIGRUN]   # Reuben, 2026-12-13: their Bronzong and Flygon go Velmoran
+check("  the only bosses among them are Ilsa, Valen and Sigrun (Reuben's OK), on every version they bring the Pokemon",
+      bosses.all? { |k| approved.include?(k[0]) } && approved.all? { |t| bosses.count { |k| k[0] == t } >= 6 },
+      bosses.map { |k| k[0] }.tally.inspect)
 
 fails = RESULTS.count { |x| !x[1] }
 puts

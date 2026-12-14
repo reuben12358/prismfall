@@ -441,8 +441,8 @@ tr.quest(:ZE_ROTOM_RECALL, {
   :summary => "Five display appliances have walked off the shop floor. They were not supposed to be able to walk.",
   :steps => { :ask => "Round up the five possessed appliances on both floors.",
               :last => "The last one is hiding in the staff kitchen, pretending to be a kettle." },
-  :reward => { :items => [[:EXPCANDYM, 2]] },
-  :touches => "Teaches Rotom forms before the Sluiceworks Rotom",
+  :reward => { :items => [[:EXPCANDYM, 2], [:ROTOMCATALOG, 1]] },
+  :touches => "Teaches Rotom forms before the Sluiceworks Rotom; the only Rotom Catalog in the game (Reuben, 2026-12-13)",
   :scenes => {
     :offer => [
       [:ARCADE_MGR, :panic, "Don't step near the toaster aisle. The toaster just bit an auditor."],
@@ -467,13 +467,13 @@ tr.quest(:ZE_ROTOM_RECALL, {
               { :script => proc { |_ctx| Pokemon.play_cry(:ROTOM, 0) rescue nil } },
               { :map => "The 'kettle' pops back into a red convection oven, hops onto the manager's clipboard and warms his cold coffee with one polite zap." },
               [:ARCADE_MGR, :happy, "Every appliance back, and my coffee's actually hot. You're a miracle worker."],
-              [:ARCADE_MGR, :happy, "Take these Exp. Candies. And if you ever partner with a Rotom, bring it by to see the demo floor."],
+              [:ARCADE_MGR, :happy, "Take these Exp. Candies, and the showroom's Rotom Catalog. If you ever partner with a Rotom, it can hop into any model in there."],
               { :complete => true }
             ]],
             ["Grab the toaster.", [
               { :map => "Cold sourdough. Behind you the 'kettle' snickers in static; you nab it before it hops off the counter." },
               [:ARCADE_MGR, :shocked, "That's a toaster! ...And you grabbed the kettle on the way back. Fine. Impressive, even."],
-              [:ARCADE_MGR, :happy, "All five safe and unscratched. Take these Exp. Candies with the Arcade's thanks."],
+              [:ARCADE_MGR, :happy, "All five safe and unscratched. Take these Exp. Candies and our Rotom Catalog, with the Arcade's thanks."],
               { :complete => true }
             ]]
           ] }

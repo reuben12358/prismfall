@@ -25,8 +25,18 @@ its species' base stat total). Code: `plugins/Prismfall Core/048_VelmoraForms.rb
 | Trapinch → Vibrava → Flygon | Ashkaar | Fire, then Fire/Dragon (Ground, Ground/Dragon) | **Cinder Song** | the Brass Dunes, Rib Road, Marrow Road (36-44); Vibrava in the Cinderglass Barrens |
 | Ledyba → Ledian | Nadir | Bug/Fighting (Bug/Flying) | **Flurry Jab** | Gossamer Deepwood (29-31); Ledian at Mirror Mere |
 | Bronzor → Bronzong | Antumbra | Ghost/Psychic (Steel/Psychic) | **Knell** | Bronzor (39-46) and Bronzong (64-70) where they already spawn |
+| Baltoy → Claydol | Ossaria | Rock/Ghost (Ground/Psychic) | **Tombstone** | Baltoy on the Rib Road and in the Ossuary of Dunes (38-43); Claydol in Crownhaven and on the Antumbra border |
+| Murkrow → Honchkrow | Crownhaven | Steel/Dark (Dark/Flying) | **Iron Verdict** | Murkrow on the Ferrymen's Mile at night after Badge 2 (rare), then Zenith; Honchkrow wild with 10 badges and up (or a Dusk Stone) |
+| Kricketot → Kricketune | Crownhaven (the Basilica choir) | Bug/Steel (Bug) | **Vesper Toll** | Kricketot in Elowen's meadows from the start (Marram Down, Gossamer Wood, Thistledown Lea, Dyers' Ford) |
 
 (Chimecho was the first pick for the Antumbra bell, but the Gen 9 pack uses its form 1 for Mega Chimecho.)
+
+**Wave 2 (2026-12-14).** Reuben: "we should look into more velmoran forms, dont go overboard but definitely show love."
+Three lines: one for each kingdom that had none (Ossaria, Crownhaven) and one for a Pokémon that never gets picked
+(Kricketune). Rejuvenation's Aevian forms are the model: each gets a new typing, a new spread on the same total and a
+signature move, and none repeats an Aevian species. Every one of the three makes the early game a little harder, not
+easier: Velmoran Baltoy loses the Ground type that answered Rook, Velmoran Murkrow loses the Flying type that answered
+Tamsin, and Velmoran Kricketune's Steel is weak to Kaito's Fighting (`design/POKEMON_BY_BADGE.md` counts the answers).
 
 ---
 
@@ -214,11 +224,102 @@ what it means before the news comes.*
 
 ---
 
+### Velmoran Baltoy / Claydol: Rock/Ghost, the Tomb Idol and Tomb Warden Pokémon
+
+**Baltoy:** *Ossaria buried a clay Baltoy with every Elector to guard the tomb. When the Bleed came they woke, and they
+still spin through the ossuaries at night, counting the dead.*
+**Claydol:** *Its eyes are painted on, and they open only for grave robbers. The Mural Gallery's curators leave a Claydol
+standing at the frieze every night and find the floor swept clean by morning.*
+
+| | HP | Atk | Def | SpA | SpD | Spe | Total |
+|---|---|---|---|---|---|---|---|
+| Claydol | 60 | 70 | 105 | 70 | 120 | 75 | 500 |
+| **Velmoran** | 60 | **100** | 100 | 45 | 110 | **85** | 500 |
+| Baltoy | 40 | 40 | 55 | 40 | 70 | 55 | 300 |
+| **Velmoran** | 40 | **60** | 60 | 25 | 60 | 55 | 300 |
+
+- **Abilities:** Levitate. Hidden: **Mummy** (Ossaria's bandaged dead: whatever touches it loses its ability).
+- **Tombstone** (new): Rock, physical, 90 power, 95%, 10 PP. It counts as Ghost type as well as Rock type for
+  effectiveness, the way Flying Press counts as Flying, so it hits Ghost and Psychic types hard and **passes through
+  Normal types**. Claydol learns it on evolving. Rapid Spin, Stealth Rock, Shadow Claw, Curse, Rock Slide, Stone Edge,
+  Earthquake and Poltergeist come by level; Will-O-Wisp, Pain Split and Body Press are learnable.
+- **Why it's fun:** the only Rock/Ghost in the game: immune to Normal and Fighting, and Levitate takes away its Ground
+  weakness. A hazard setter that spins hazards away and blocks the foe's spin, with a dual-type nuke. The catch: weak to
+  Water, Grass, Steel, Ghost and Dark, and Tombstone is useless against a Normal type.
+- **Design sketch:**
+  - *Body:* sun-baked terracotta with funeral paint: ochre and bone-white bands, the eyes painted shut in black.
+    Where the original's eyes are red, Claydol's open eyes are a cold green glow.
+  - *Claydol:* bandage strips trail from its arms; the head carries a cracked mural glyph (an Unown-N shape).
+  - *Baltoy:* a single bandage wound round the base it spins on.
+  - *Palette:* terracotta #B5653A / #8A4527, ochre #D9A441, bone #EDE3CC, paint #1E1A1A, glow #8FE3B0.
+  - *Shiny:* black basalt with gold paint.
+
+### Velmoran Murkrow / Honchkrow: Steel/Dark, the Gilt Crow and Ravenmaster Pokémon
+
+**Murkrow:** *Three centuries of gilt dust from the Basilica's crown-spire have plated its feathers. Crownhaven says the
+Crown stands as long as the crows roost on it.*
+**Honchkrow:** *The Crown's ravenmaster. It never strikes first: it waits for the accused to speak, then answers with an
+iron beak. The palace guard salute it in the halls.*
+
+| | HP | Atk | Def | SpA | SpD | Spe | Total |
+|---|---|---|---|---|---|---|---|
+| Honchkrow | 100 | 125 | 52 | 105 | 52 | 71 | 505 |
+| **Velmoran** | 100 | 125 | **80** | 60 | **70** | 70 | 505 |
+| Murkrow | 60 | 85 | 42 | 85 | 42 | 91 | 405 |
+| **Velmoran** | 60 | 90 | **60** | 50 | **55** | 90 | 405 |
+
+- **Abilities:** Insomnia, Super Luck. Hidden: Prankster (Murkrow), Moxie (Honchkrow).
+- **Iron Verdict** (new): Steel, physical, contact, 60 power, 100%, 10 PP. Double power if the target has already moved
+  this turn (Payback's effect). Honchkrow learns it on evolving (Dusk Stone). Metal Claw, Assurance, Taunt, Sucker Punch,
+  Night Slash, Iron Defense, Swords Dance, Iron Head and Foul Play come by level; Knock Off, Throat Chop and Parting
+  Shot are learnable.
+- **Why it's fun:** slow on purpose. Moving last, Honchkrow's Iron Verdict hits at 120; it keeps Sucker Punch for
+  anything faster and snowballs with Moxie. Steel/Dark resists nine types and is immune to Psychic and Poison; its
+  weaknesses are Fire, Ground and a double one to Fighting.
+- **Design sketch:**
+  - *Body:* gunmetal-black feathers whose tips are gilt, as if dipped in gold leaf; the eyes a pale gold.
+  - *Honchkrow:* the "hat" becomes a small iron crown-crest; its white chest ruff is a pleated court collar.
+  - *Murkrow:* a single gilt feather sticks up like a quill.
+  - *Palette:* gunmetal #2B2E36 / #464B57, gilt #D4AF37 / #F2D675, collar #EFE9DC, eye #FFE9A3.
+  - *Shiny:* white-silver feathers with rose-gold tips.
+
+### Velmoran Kricketot / Kricketune: Bug/Steel, the Chime and Bellwing Pokémon
+
+**Kricketot:** *Its antennae ring when they touch like tiny brass bells. Elowen children carry one in a jar to practice
+their singing, and it rings back the right note.*
+**Kricketune:** *Crownhaven's choirmasters took them from the Elowen meadows to the Basilica belfries, and in three
+hundred years their wings tuned themselves to the bells. They sing Vespers with the choir.*
+
+| | HP | Atk | Def | SpA | SpD | Spe | Total |
+|---|---|---|---|---|---|---|---|
+| Kricketune | 77 | 85 | 51 | 55 | 51 | 65 | 384 |
+| **Velmoran** | 77 | 50 | **71** | **85** | **61** | 40 | 384 |
+| Kricketot | 37 | 25 | 41 | 25 | 41 | 25 | 194 |
+| **Velmoran** | 37 | 25 | **51** | 25 | 41 | 15 | 194 |
+
+- **Abilities:** Kricketot: Shed Skin; hidden Punk Rock. Kricketune: **Punk Rock**, Swarm; hidden Technician.
+- **Vesper Toll** (new): Steel, special, sound, 70 power, 100%, 10 PP, hits every foe. Kricketune learns it at 26, after
+  Sing, Mirror Shot and Echoed Voice; then Screech, Bug Buzz, **Quiver Dance** and Perish Song. Hyper Voice, Flash
+  Cannon and Dazzling Gleam are learnable.
+- **Why it's fun:** the bug nobody keeps becomes a singer: Punk Rock powers up Vesper Toll, Bug Buzz and Hyper Voice
+  by 30% and halves sound damage it takes, and Quiver Dance makes it a late-game sweeper. Early it is a slow Steel type
+  that Kaito's Fighting Pokémon punish, so it is not a shortcut through Gym 1.
+- **Design sketch:**
+  - *Body:* brass-yellow and soft red, where the original is red and black; the wings are thin bell-bronze plates
+    with fine lines like a bell's tuning rings.
+  - *Kricketune:* the "mustache" becomes a curled bell-clapper; a small choir collar (white) at the neck.
+  - *Kricketot:* the antennae end in tiny bell shapes.
+  - *Palette:* brass #C9A227 / #8C6F16, bell-bronze #B07D3F, choir red #9E2F2F, collar #F4F1EA.
+  - *Shiny:* silver bells with a deep blue body.
+
+---
+
 ## Sprites Gemini needs (per form)
 Same file names as the species' own with `_1`, in every folder the species has: `Graphics/Pokemon/Front`, `Back`,
 `Front shiny`, `Back shiny`, `Icons`, `Icons shiny`, `Characters/Followers` (+ shiny followers if the game uses them),
 and the EBDX battler folders if EBDX looks forms up there. 12 species: TROPIUS, GOLDEEN, SEAKING, DRIFLOON, DRIFBLIM,
-TRAPINCH, VIBRAVA, FLYGON, LEDYBA, LEDIAN, BRONZOR, BRONZONG.
+TRAPINCH, VIBRAVA, FLYGON, LEDYBA, LEDIAN, BRONZOR, BRONZONG (done in v19). **Wave 2, 6 more:** BALTOY, CLAYDOL,
+MURKROW, HONCHKROW, KRICKETOT, KRICKETUNE.
 
 ## Follow-ups
 - **Trainers (done 2026-12-14, first pass):** 15 local generic trainers field the forms on every difficulty, each with a
@@ -232,4 +333,7 @@ TRAPINCH, VIBRAVA, FLYGON, LEDYBA, LEDIAN, BRONZOR, BRONZONG.
 - **Encounters:** Ledyba and Bronzor already spawn outside their home kingdoms (fine, the form is region-wide). A Nadir
   mine slot for Ledyba and an Antumbra slot for Bronzor would put each where its lore is.
 - **Codex / walkthrough:** list the forms on the species pages.
-- More forms: Ossaria (Ground/Rock) has none yet.
+- **Bosses (2026-12-14, Reuben's OK):** Ilsa's and Valen's Bronzong (Knell in place of Gyro Ball) and Sigrun's Flygon
+  (a special set: Cinder Song, Dragon Pulse or Draco Meteor, Earth Power, U-turn) are Velmoran on every version.
+- **Wave 2 trainers:** none opted in yet; the local candidates are Ossaria's ruin maniacs (Baltoy/Claydol), Crownhaven's
+  guards (Honchkrow) and Elowen's bug catchers (Kricketune).

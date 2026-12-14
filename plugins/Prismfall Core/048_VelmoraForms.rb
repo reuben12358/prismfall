@@ -14,7 +14,9 @@ module Prismfall
   module VelmoraForms
     FORM = 1
     SPECIES = [:TROPIUS, :GOLDEEN, :SEAKING, :DRIFLOON, :DRIFBLIM, :TRAPINCH, :VIBRAVA, :FLYGON,
-               :LEDYBA, :LEDIAN, :BRONZOR, :BRONZONG].freeze
+               :LEDYBA, :LEDIAN, :BRONZOR, :BRONZONG,
+               # wave 2 (2026-12-14): Ossaria, Crownhaven, and Kricketune
+               :BALTOY, :CLAYDOL, :MURKROW, :HONCHKROW, :KRICKETOT, :KRICKETUNE].freeze
 
     # true when the species' Velmoran form is in the compiled data (a missing PBS file must not break creation)
     def self.available?(species)
@@ -57,3 +59,16 @@ Battle::AbilityEffects::EndOfRoundGainItem.add(:GLOAMHARVEST,
     battler.pbHeldItemTriggerCheck
   }
 )
+
+#-------------------------------------------------------------------------------
+# Tombstone (Velmoran Claydol): a Rock move that also counts as Ghost type for
+# effectiveness, the way Flying Press counts as Flying (so Normal types are
+# unaffected by it).
+#-------------------------------------------------------------------------------
+class Battle::Move::EffectivenessIncludesGhostType < Battle::Move
+  def pbCalcTypeModSingle(moveType, defType, user, target)
+    ret = super
+    ret *= Effectiveness.calculate(:GHOST, defType) if GameData::Type.exists?(:GHOST)
+    return ret
+  end
+end
