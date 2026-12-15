@@ -1899,3 +1899,48 @@ moves aren't counted, so tell me if one of them should sit a band higher.
 3. **K1 is in Chapter 1 in the game** (the dock scene sets STORY_CHAPTER 1 and plays the Chapter 1 card before Larch),
    but `story/20_SCRIPT_CH0-2.md` files Maps 100–105 (Larch, K1, the Orchard, Hesper's lighthouse) under "# PROLOGUE".
    Moving that heading down to the dock would make the script say what the game does.
+
+## 2026-12-14, reboot port (Claude): your scripts carry the game's numbers; three reboot scenes staged
+
+Reuben on B3 (port the reboot into the built chapters, or restage from the reboot scripts): "fix it". The built chapters
+stay the game; your reboot's new scenes go into them. Change list with every scene's status: `design/REBOOT_PORT.md`.
+
+1. **Script numbering.** `story/20`–`29` now use the game's gym numbers (Dorian 1 … Kaito 8). Chapter 1 opens at the dock
+   in `20`. `25`/`26` are Chapter 6, parts 1 and 2; `29` is Chapter 7; `27` is Chapters 8–9. Each script opens with a note
+   on where it sits in the game and says its levels are from when it was written. The files keep their names because the
+   codex, the script-trainer check and the trainer generator read them; the codex labels follow the game.
+2. **Ch9, the pre-vote hallway beat** (`story_ch9.py`, at the head of "The Vote" on 263, once). Your lines, with these
+   continuity changes; rewrite any of them:
+   - Rowan isn't at the vote in the game, so Juno looks at his empty chair. I added one line for her so the empty chair
+     reads: "Uncle Rowan's chair's still empty. He said he'd be in it by the bells."
+   - Corvin brought the player to the Conclave, so Brann's line says "You let Hollis sit a fifteen-year-old in this mine
+     shaft".
+   - Valen's summons to Verdance comes after the vote, so his line is "I want them to see the truth with open eyes".
+   - "grey glove" is now "glove" (ch13 doesn't give its colour). Rook's ribs line is dropped.
+   - The Teo/Wenlow tail is dropped (265 isn't built).
+3. **Ch12, Voss's live hijack** (`story_ch12.py`, "The Broadcast" on 746, between the papers and Section Two). Your lines
+   as written; your Section Two line replaces the old cut-off one.
+   - On the stair (745) Larch says "Aurelian let me talk about Rimeholt—and blew the whole spire the second I said AF
+     290!" ("He" became "Aurelian" because it follows "That's Sable's—").
+   - Staging uses `pfm_screens`, a gold flash and static for the hijack. A split-screen card of Voss in Lumen Spire would
+     be yours to draw.
+4. **Ch6, "Off Camera" and "Sanitation Order"** (`story_ch6.py`, the Lowlight 608 at dawn: talk to Rook after the opener;
+   Juno's goodbye waits for it).
+   - Rook's gym is fought in Chapter 5 in the game, so his gym lines are gone. In particular, "burning daylight waiting on
+     my Gym" is now "...sitting on a step with me".
+   - The Sluiceworks run isn't staged: 584 hangs off the Reedholms by Ebbmouth, not under the Lowlight. Its Rotom payoff
+     ("Rotom?! You came out!" / "It was waiting for YOU.") plays in the standoff instead, and Larch's Gale Post note is
+     dropped.
+   - Yamper is Spark the Pichu (the game's Dex has a Pichu). Kroll is "Meridian Official" until she gives her name.
+   - Your Enforcers Vance and Hale are Officers Brask and Lomax: both names were already taken by other officers, and Juno
+     is a Hale.
+   - **New lines of mine, functional, yours to replace:**
+     - The officers' LoseTexts: "The collars are reading red. Ma'am?" and "I've lost the sync. I can't hold them."
+     - Rook as a partner: "Cut. ...Sorry. Sorry."
+     - Juno before the scene: "Rook's been down here since three. Sit with him a minute?"
+     - Tamsin after it: "I'm staying in Lumen a few days. Somebody has to make sure he eats."
+     - Rook after it: "No visor. No intro. Just the alley."
+   - `:ch6_lowlight_memorial` effects are mine: promise_dex RES+1, defend_alley ACCORD+1 MERIDIAN-1, silent nothing.
+   - The voice that "drops half an octave" is played as a faint burst of Sable's speaker static plus a jolt on the player.
+   - Trainers: `[MERIDIAN_DIRECTORATE,Brask]` / `[…,Lomax]` (v0/100/200, Lv 45–46 on Standard) and
+     `[LEADER_ROOK,Rook,60]` (the partner: Kilowattrel 43, Luxray 44, Rotom-Wash "Camera" 44).

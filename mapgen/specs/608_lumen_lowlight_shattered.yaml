@@ -424,7 +424,261 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[ROOK,sad,,Rook (dawn)]Rook: I don''t know what chat would say. I haven''t asked.']
+  - commands:
+    - if: pfm?(:ch6_sanitation)
+      then: ['\pf[ROOK,neutral,,Rook (dawn)]Rook: No visor. No intro. Just the alley.']
+      else:
+      - if: pfm?(:ch6_off_camera)
+        then: []
+        else:
+        - {script: pfm_fade_out(12)}
+        - move:
+            who: Rook (dawn)
+            route:
+            - {script: 'moveto(7, 3)'}
+            - turn_down
+            wait: true
+        - move:
+            who: Tamsin (Lowlight)
+            route:
+            - graphic: [TAMSIN, 0, 6, 0]
+            - {opacity: 255}
+            - {script: 'moveto(6, 4)'}
+            - turn_right
+            wait: true
+        - move:
+            who: Juno (goodbye)
+            route:
+            - {script: 'moveto(6, 5)'}
+            - turn_up
+            wait: true
+        - move:
+            who: player
+            route:
+            - {script: 'moveto(7, 5)'}
+            - turn_up
+            wait: true
+        - {script: pfm_fade_in(12)}
+        - {script: 'pbSEPlay("GUI storage put down", 60, 100)'}
+        - {wait: 16}
+        - '\pf[ROOK,sad,,Rook (dawn)]Rook: Okay, hold on—I''m off-camera. Like, completely off-camera. I haven''t eaten a meal without a blinking tally-light since
+          I was fourteen.'
+        - '\pf[ROOK,panic,sweat,Rook (dawn)]Rook: What''s the angle?! Do I just... chew? No "first bite reaction"? No "hit the chime if you like sourdough"?'
+        - choices: [Just eat the toast., Rate it out of ten., '...']
+          branches:
+          - - {wait: 30}
+            - '\pf[ROOK,happy,,Rook (dawn)]Rook: Okay, nine out of ten, golden crust, subtle butter, crunch holds up—wait, stop, I''m doing the cadence again!'
+          - - '\pf[ROOK,deadpan,,Rook (dawn)]Rook: Do NOT enable me, \PN. I''m in active recovery from ten million subscribers.'
+            - {wait: 30}
+            - '\pf[ROOK,neutral,,Rook (dawn)]Rook: ...Eight-point-five. Needs bramble jam. Don''t clip that.'
+          - ['\pf[ROOK,panic,,Rook (dawn)]Rook: Why is your silence somehow louder than forty thousand angry chat comments?!']
+          cancel: 3
+        - '\pf[TAMSIN,deadpan,,Tamsin (Lowlight)]Tamsin: It IS good toast, though. Eat it before it goes cold—and stop tapping your foot like a metronome.'
+        - {wait: 40}
+        - '\pf[ROOK,sad,,Rook (dawn)]Rook: Look. You guys shouldn''t be burning daylight sitting on a step with me.'
+        - 'Rook: I never even held the Zap Plate.'
+        - '\pf[JUNO,shocked,exclaim,Juno (goodbye)]Juno: Wait—for real?! You''re the Electric Warden of Zenith!'
+        - '\pf[ROOK,sad,,Rook (dawn)]Rook: On paper. Five years back my parents'' appliance repair shop on fourth tier went under the month Lattice rates doubled.'
+        - 'Rook: Voss''s legal office cleared every debt in one afternoon—didn''t even raise their voices.'
+        - 'Rook: All I had to do was strap on the visor, yell "Stay charged!" for the feed, and let Spire "store" the Zap Plate under lock.'
+        - '\pf[TAMSIN,angry,,Tamsin (Lowlight)]Tamsin: They bought your grin and chained your city''s power behind glass.'
+        - '\pf[ROOK,sad,,Rook (dawn)]Rook: Yeah. A cardboard Warden for a neon city.'
+        - {script: 'pbSEPlay("GUI sel cursor", 50, 70)'}
+        - {wait: 20}
+        - 'Rook: And Rotom... Rotom''s plasma body took that Zap-Plate arc straight through the lens trying to shield my face.'
+        - 'Rook: Won''t come out of its ball since that night. Won''t even buzz near a toaster.'
+        - 'Rook: What kind of Electric Warden breaks his own partner for a livestream?'
+        - '\pf[TAMSIN,neutral,,Tamsin (Lowlight)]Tamsin: Stand up, Calder. Leave the holo-visor right here on the step.'
+        - 'Tamsin: Nobody''s filming, nobody''s rating your posture.'
+        - {script: 'pbSEPlay("GUI storage put down", 50, 80)'}
+        - {wait: 20}
+        - '\pf[ROOK,neutral,,Rook (dawn)]Rook: ...Yeah. Okay. No visor. No intro.'
+        - {script: 'pfm_set(:ch6_off_camera)'}
+      - {script: '6.times { |i| pbSEPlay("Player bump", 55 + i * 5, 70); pbWait(0.25) }'}
+      - {script: pfm_fade_out(10)}
+      - move:
+          who: Rook (dawn)
+          route:
+          - {script: 'moveto(7, 3)'}
+          - turn_down
+          wait: true
+      - move:
+          who: Tamsin (Lowlight)
+          route:
+          - {script: 'moveto(6, 4)'}
+          - turn_down
+          wait: true
+      - move:
+          who: Juno (goodbye)
+          route:
+          - {script: 'moveto(6, 5)'}
+          - turn_left
+          wait: true
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(7, 6)'}
+          - turn_left
+          wait: true
+      - move:
+          who: Kroll (Lowlight)
+          route:
+          - graphic: [trainer_MERIDIAN_KROLL, 0, 6, 0]
+          - {opacity: 255}
+          - {script: 'moveto(2, 8)'}
+          - turn_right
+          wait: true
+      - move:
+          who: Officer Brask
+          route:
+          - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 4, 0]
+          - {opacity: 255}
+          - {script: 'moveto(6, 8)'}
+          - turn_left
+          wait: true
+      - move:
+          who: Officer Lomax
+          route:
+          - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 8, 0]
+          - {opacity: 255}
+          - {script: 'moveto(3, 9)'}
+          - turn_up
+          wait: true
+      - move:
+          who: Directorate Officer (barrier) 1
+          route: [turn_down]
+          wait: true
+      - move:
+          who: Directorate Officer (barrier) 2
+          route: [turn_up]
+          wait: true
+      - {script: pfm_fade_in(10)}
+      - move:
+          who: Officer Brask
+          route: [turn_left, wait 10, turn_left]
+          wait: true
+      - {script: 'pbSEPlay("Cries/PICHU", 70, 70)'}
+      - {script: 'pf_act("Spark the Pichu", :shudder) rescue nil'}
+      - {wait: 20}
+      - '\pf[KROLL,neutral,,Kroll (Lowlight)]Meridian Official: Do be careful with the Pichu, Sergeant.'
+      - '\pf[KROLL,neutral,,Kroll (Lowlight)]Meridian Official: Public relations is delicate enough without an injured pet on the feeds.'
+      - '\pf[ROOK,angry,,Rook (dawn)]Rook: Hey! Back off! Who are you?!'
+      - '\pf[KROLL,happy,,Kroll (Lowlight)]Sabine Kroll: Sabine Kroll, Meridian Special Accounts. Lovely to meet you off-air, Warden Calder.'
+      - 'Sabine Kroll: Under Article Four of the Sovereign Mandate, this alley is now a sealed site.'
+      - 'Sabine Kroll: Unlicensed shrines and stray Pokémon interfere with public sanitation.'
+      - 'Sabine Kroll: We''ll relocate the glass figures to Spire Storage by dusk.'
+      - '\pf[JUNO,angry,,Juno (goodbye)]Juno: "Glass figures"?! His name is DEX! He''s twelve years old!'
+      - '\pf[KROLL,neutral,,Kroll (Lowlight)]Sabine Kroll: A tragic casualty of the Mourner''s vandalism, miss.'
+      - 'Sabine Kroll: Which is precisely why Meridian must secure the site properly.'
+      - move:
+          who: player
+          route: [down, turn_left, left, turn_down]
+          wait: true
+      - {wait: 20}
+      - '\pf[KROLL,happy,,Kroll (Lowlight)]Sabine Kroll: Ah. The Unimprinted guest from the Gala.'
+      - 'Sabine Kroll: Chairman Voss asked that you not be harmed.'
+      - 'Sabine Kroll: Fortunately, my officers only need to clear the alley.'
+      - move:
+          who: Rook (dawn)
+          route: [through_on, down, down, down, through_off, turn_left]
+          wait: true
+      - '\pf[ROOK,angry,,Rook (dawn)]Rook: Not while I''m standing here.'
+      - 'Rook: \PN — you with me? Two against two, no cameras, no holding back!'
+      - {script: 'pbSEPlay("Battle ball shake", 80, 100) rescue pbSEPlay("GUI sel cursor", 80, 60)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Battle recall", 80, 120) rescue nil
+
+          pfm_flash(120, 220, 255, 8, 160)'}
+      - move:
+          who: Rook's Rotom
+          route:
+          - graphic: [Followers/ROTOM_2, 0, 2, 0]
+          - {opacity: 255}
+          - {script: 'moveto(7, 5)'}
+          - turn_down
+          wait: true
+      - {script: 'pbSEPlay("Cries/ROTOM", 80, 110)'}
+      - '\pf[ROOK,shocked,exclaim,Rook (dawn)]Rook: Rotom?! You came out!'
+      - {script: '3.times { |i| pbSEPlay("Cries/ROTOM", 60, 120 + i * 14); pbWait(0.3) }'}
+      - '\pf[TAMSIN,happy,,Tamsin (Lowlight)]Tamsin: Look at that. It wasn''t waiting for a camera.'
+      - 'Tamsin: It was waiting for YOU.'
+      - if: pfm_lumen_tag([:LEADER_ROOK, "Rook", 60], [:MERIDIAN_DIRECTORATE, "Brask", 0], [:MERIDIAN_DIRECTORATE, "Lomax", 0])
+        then:
+        - '\pf[KROLL,neutral,,Kroll (Lowlight)]Sabine Kroll: ...Hmm. Unfortunate telemetry.'
+        - 'Sabine Kroll: Very well, Warden Calder. The alley stays open — for today.'
+        - 'Sabine Kroll: Do remember who holds the note on your Gym''s power line, though.'
+        - 'Sabine Kroll: Good afternoon, children.'
+        - {script: 'pbSEPlay("Glitch Tear Static", 25, 55)'}
+        - {script: 'pf_emote(:player, :jolt) rescue nil'}
+        - {wait: 30}
+        - move:
+            who: Officer Brask
+            route:
+            - through_on
+            - right
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Officer Lomax
+            route:
+            - through_on
+            - down
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Kroll (Lowlight)
+            route:
+            - through_on
+            - down
+            - down
+            - {opacity: 0}
+            wait: true
+        - {script: 'pbSEPlay("Cries/PICHU", 60, 110)'}
+        - {script: 'pf_act("Spark the Pichu", :hop) rescue nil'}
+        - {wait: 30}
+        - '\pf[ROOK,sad,,Rook (dawn)]Rook: They called him a "figure." Like he''s furniture.'
+        - if: '$game_self_switches[[608, %EV[Glass Dex]%, "A"]] ? true : false'
+          then: ['Rook: \PN... when you touched the glass earlier. You looked like you felt something.']
+        - choices: [I'm coming back for him., We won't let Meridian erase this alley., '...']
+          branches:
+          - - {script: 'pf_choose(:ch6_lowlight_memorial, :promise_dex)'}
+            - '\pf[ROOK,neutral,,Rook (dawn)]Rook: ...Yeah. Okay.'
+            - 'Rook: If you''re coming back for him, then I''m going to find out how.'
+          - - {script: 'pf_choose(:ch6_lowlight_memorial, :defend_alley)'}
+            - '\pf[TAMSIN,neutral,,Tamsin (Lowlight)]Tamsin: The Lowlight carpenters are already bringing timber for an awning.'
+            - '\pf[ROOK,neutral,,Rook (dawn)]Rook: Good. And I''m done hiding behind a visor.'
+          - - {script: 'pf_choose(:ch6_lowlight_memorial, :silent)'}
+            - '\pf[ROOK,sad,,Rook (dawn)]Rook: You don''t talk much, huh. Still did more than I did in five years.'
+          cancel: 3
+        - {script: 'pfm_set(:ch6_sanitation)'}
+        - {script: pfm_fade_out(12)}
+        - move:
+            who: Rook's Rotom
+            route:
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: Rook (dawn)
+            route:
+            - {script: 'moveto(7, 3)'}
+            - turn_down
+            wait: true
+        - move:
+            who: Juno (goodbye)
+            route:
+            - {script: 'moveto(1, 7)'}
+            - turn_right
+            wait: true
+        - move:
+            who: player
+            route:
+            - {script: 'moveto(4, 8)'}
+            - turn_up
+            wait: true
+        - {script: 'pbSetSelfSwitch(%EV[Tamsin (Lowlight)]%, "A", true)'}
+        - {script: pfm_fade_in(12)}
+        else:
+        - {exit: true}
     trigger: action
     move: fixed
     graphic: {sprite: ROOK, dir: down}
@@ -521,46 +775,49 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pfm_face("Juno (goodbye)", :player)'}
-    - {wait: 20}
-    - '\pf[JUNO,sad,,Juno (goodbye)]Juno: I''m not going home.'
-    - 'Juno: There''s a doctor in Mirefen, down in Nadir. Dr Mott.'
-    - 'Juno: He''s got a whole ward of people turning to glass, slowly, and Uncle Rowan sends him seed stock every month for the medicine.'
-    - 'Juno: I was going to send it by post this time.'
-    - 'Juno: I''m not sending it by post. I''m taking it.'
-    - 'Juno: I couldn''t do anything for Dex. I can''t even walk in there.'
-    - 'Juno: But I can carry a sack.'
-    - choices: [I'll come with you., Be careful., '...']
-      branches:
-      - ['\pf[JUNO,happy,,Juno (goodbye)]Juno: You can''t, silly. You''ve got a badge to get.', 'Juno: Duneholt''s north, and Mirefen''s down, and they''re not letting
-          anyone down the lifts any more.', 'Juno: I''ll find a way down. Verdancers always find the way down.', 'Juno: It''s up we''re bad at.']
-      - ['\pf[JUNO,neutral,,Juno (goodbye)]Juno: I''m always careful. I''m careful about everything.', 'Juno: It''s very tiring.']
-      - ['\pf[JUNO,neutral,,Juno (goodbye)]Juno: I know. Me too.']
-      cancel: 3
-    - '\pf[JUNO,happy,,Juno (goodbye)]Juno: Write to me! Gale Post.'
-    - 'Juno: "Juno, Mirefen, the one wearing a tree."'
-    - move:
-        who: Juno (goodbye)
-        route:
-        - jump: [0, 0]
-        wait: false
-    - move:
-        who: player
-        route:
-        - jump: [0, 0]
-        wait: true
-    - {wait: 10}
-    - move:
-        who: Juno (goodbye)
-        route:
-        - through_on
-        - turn_left
-        - left
-        - {opacity: 0}
-        wait: true
-    - var: [CH6_STEP, 1]
-    - {script: '$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil'}
-    - {script: 'pfm_quest(:ch6_eighteen_roads, "Eighteen Roads", "Earn the fifth badge in Duneholt, up the Brass Road north (the Meridian Mainline out of the Concourse).")'}
+    - if: pfm?(:ch6_sanitation)
+      then:
+      - {script: 'pfm_face("Juno (goodbye)", :player)'}
+      - {wait: 20}
+      - '\pf[JUNO,sad,,Juno (goodbye)]Juno: I''m not going home.'
+      - 'Juno: There''s a doctor in Mirefen, down in Nadir. Dr Mott.'
+      - 'Juno: He''s got a whole ward of people turning to glass, slowly, and Uncle Rowan sends him seed stock every month for the medicine.'
+      - 'Juno: I was going to send it by post this time.'
+      - 'Juno: I''m not sending it by post. I''m taking it.'
+      - 'Juno: I couldn''t do anything for Dex. I can''t even walk in there.'
+      - 'Juno: But I can carry a sack.'
+      - choices: [I'll come with you., Be careful., '...']
+        branches:
+        - ['\pf[JUNO,happy,,Juno (goodbye)]Juno: You can''t, silly. You''ve got a badge to get.', 'Juno: Duneholt''s north, and Mirefen''s down, and they''re not
+            letting anyone down the lifts any more.', 'Juno: I''ll find a way down. Verdancers always find the way down.', 'Juno: It''s up we''re bad at.']
+        - ['\pf[JUNO,neutral,,Juno (goodbye)]Juno: I''m always careful. I''m careful about everything.', 'Juno: It''s very tiring.']
+        - ['\pf[JUNO,neutral,,Juno (goodbye)]Juno: I know. Me too.']
+        cancel: 3
+      - '\pf[JUNO,happy,,Juno (goodbye)]Juno: Write to me! Gale Post.'
+      - 'Juno: "Juno, Mirefen, the one wearing a tree."'
+      - move:
+          who: Juno (goodbye)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: player
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: Juno (goodbye)
+          route:
+          - through_on
+          - turn_left
+          - left
+          - {opacity: 0}
+          wait: true
+      - var: [CH6_STEP, 1]
+      - {script: '$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil'}
+      - {script: 'pfm_quest(:ch6_eighteen_roads, "Eighteen Roads", "Earn the fifth badge in Duneholt, up the Brass Road north (the Meridian Mainline out of the Concourse).")'}
+      else: ['\pf[JUNO,sad,,Juno (goodbye)]Juno: Rook''s been down here since three. Sit with him a minute?']
     trigger: action
     move: fixed
     graphic: {sprite: JUNO, dir: right}
@@ -591,3 +848,61 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_SQ_DEX_AWNING)'}
+- type: event
+  name: Tamsin (Lowlight)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: ['\pf[TAMSIN,neutral,,Tamsin (Lowlight)]Tamsin: I''m staying in Lumen a few days. Somebody has to make sure he eats.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: TAMSIN, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH6_STEP, 1]
+    through: true
+  at: [6, 4]
+  story: ch6
+- type: event
+  name: Kroll (Lowlight)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [3, 0]
+  story: ch6
+- type: event
+  name: Officer Brask
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [4, 0]
+  story: ch6
+- type: event
+  name: Officer Lomax
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [5, 0]
+  story: ch6
+- type: event
+  name: Rook's Rotom
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [6, 0]
+  story: ch6

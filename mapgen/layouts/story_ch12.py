@@ -24,7 +24,8 @@ V133 CH12_STEP (design/FLAGS.md) on the built maps:
   321 the rest benches       V133 5: "Midnight" (night, the knock at the window, Odessa upside down from the gutter,
                              Prismfall.checkpoint, the roofs) -> 744 when it is built; otherwise back at the bench, still 5
   324 the Spire lift         shut before V133 5 (Gemini's Relay Engineer line), then up to 744 (Gemini's batch 6C)
-  746 "The Broadcast"        5 -> 6: the Larch Papers at the relay crown (S131), the bomb, SIGNAL LOST -> 745
+  746 "The Broadcast"        5 -> 6: the Larch Papers at the relay crown (S131), Voss on every screen (the
+                             reboot's live hijack), the bomb, SIGNAL LOST -> 745
   745 "The Descent"          V133 6: the stair in the smoke, the SPLITTER CASING (pfm_item; S743), Larch's and Odessa's
                              lines; 745's core housing moves once (staged, no boxes); then down and out to 325
   325 "The Raid"             6 -> 7: in from the balcony, the Directorate in the hall, Marchetti and her Manectric,
@@ -678,7 +679,29 @@ BROADCAST = [   # 746 the Roof: autorun at the relay crown, V133 5 -> 6 (key eve
     N('Larch', "I'm telling you now because nobody else will."),
     {'switch': ['CH12_LARCH_PAPERS', True]}, {'var': [STEP, 6]},
     S('pfm_screens(3)'), S(NIGHT % 6), {'wait': 30},                                 # the realm hears it: the quick cuts
-    P('LARCH', 'neutral', "Section two. The Unimprinted. In AF 290, at Crownhaven, during the—", '', BOOTH),
+    # The 12-07 reboot's "Voss patches live into Larch's signal" (story/31; design/REBOOT_PORT.md): the switchboard goes
+    # gold, and on every screen in Velmora, beside Larch, Voss in his shirtsleeves in Lumen Spire with his tin mug.
+    S('pbSEPlay("Glitch Tear Static", 80, 70)\npfm_flash(255, 200, 60, 10, 160)'), {'wait': 10},
+    S('pbSEPlay("PC open", 80, 60)'), S('pfm_screens(2)'), S(NIGHT % 6),
+    MV(SWITCHBOARD, ['turn_right', {'jump': [0, 0]}]),
+    P('ODESSA', 'shocked', "What the—? He rode our own carrier wave straight back up the Spire! I can't cut his feed!", 'exclaim', SWITCHBOARD),
+    P('VOSS', 'happy', "Good evening, Velmora. Good evening, Imelda—still wearing that old salt-stiff oilskin in a gale, I see."),
+    MV(BOOTH, ['turn_right']),
+    P('LARCH', 'angry', "Stay off my signal, Aurelian! Tell every family watching why Tower Three read a hundred and fifty-five percent at midnight!", '', BOOTH),
+    N('Larch', "Tell them why Lumen raised the tolerance line on paper instead of throttling the draw down!"),
+    P('VOSS', 'neutral', "Because throttling Tower Three at midnight meant choosing which four hundred roofs in Rimeholt froze before dawn, Imelda."),
+    N('Voss', "You wrote your safety margin in a warm coastal lighthouse with kelp tea at your elbow."),
+    N('Voss', "I had to keep seven kingdoms breathing with the copper we actually had—not the miracle we wished existed."),
+    P('LARCH', 'angry', "You didn't keep them breathing—you bolted a meter onto their lungs and called the invoice mercy!", '', BOOTH),
+    N('Larch', "Look at Lake Rime! Look at Lowlight! Every \"acceptable margin\" you signed ended in glass and funerals!"),
+    P('VOSS', 'sad', "And every year before the Lattice ended in frostbite and hunger, Imelda. Tell the mothers in Isenmar how many winters your clean conscience heated."),
+    MV(BOOTH, ['turn_down']), {'wait': 30},                                          # to the lens; the last folio, held up
+    S('pbSEPlay("GUI storage pick up", 70, 90)'),
+    P('LARCH', 'neutral', "You want to talk about mercy, Aurelian?", '', BOOTH),
+    N('Larch', "Fine. Then let's open Section Two live, for the whole continent."),
+    P('LARCH', 'angry', "Tell every screen watching what young Meridian engineers were measuring behind the Choir curtain in Crownhaven Basilica in AF 290—the night Valen's Crown cracked and the Unimprinted—", '', BOOTH),
+    # (on the screens, for a fraction of a second, Voss stops smiling; his fingers find a brass key beside his desk)
+    S('pfm_screens(1)'), S(NIGHT % 4), S('pbSEPlay("Anim/Switch", 50, 60)'), {'wait': 12},
     # (A sound under the floor. Not loud. A cough of the building. Then the relay mast below the booth bends like a
     #  reed, and the dishes on the north side go up in white light.)
     S('pbSEPlay("Anim/Earth4", 60, 60)'), {'wait': 24},
@@ -705,6 +728,7 @@ DESCENT = [   # 745: the stair down in the smoke; the SPLITTER CASING (V133 6, o
     {'switch': ['B6C_SPLITTER_CASING', True]},
     P('LARCH', 'shocked', "That's— that's what cracked Lumen's Plate.", '', 'Larch (stair)'),
     N('Larch', "That's the Hammer's. That's Sable's—"),
+    N('Larch', "Aurelian let me talk about Rimeholt—and blew the whole spire the second I said AF 290!"),   # the reboot's line
     P('ODESSA', 'neutral', "Then it's the same hand that did Lumen. Pocket it. Run.", '', 'Odessa (stair)'),
     MV('Odessa (stair)', ['through_on', {'speed': 5}, 'down', 'down', 'down'] + hide(), wait=False),
     MV('Larch (stair)', ['through_on', {'speed': 5}, 'left', 'down', 'down', 'down'] + hide())]

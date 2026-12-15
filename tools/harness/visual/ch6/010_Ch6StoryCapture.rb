@@ -4,14 +4,14 @@
 #   exists, else that end state built on 182 (END OF ACT I) and logged as a re-test. No step or flag set by hand, no
 #   teleport: c6_go walks map to map through the live exits (exit events walked onto, connected edges walked off).
 #   182 -> 180 -> the east edge (181, which is 608 from the Shatter on): the Act II opener (autorun) -> Dex's glass ->
-#   Marlo -> Juno's goodbye (-> 1) -> 180's west avenue -> 612: The Checkpoint (-> 2) -> 602 Candle Down -> 603 the
+#   Marlo -> Rook: "Off Camera" + "Sanitation Order" (the tag battle, :ch6_lowlight_memorial) -> Juno's goodbye (-> 1) -> 180's west avenue -> 612: The Checkpoint (-> 2) -> 602 Candle Down -> 603 the
 #   Highwold -> 600 -> 610 -> 613 -> 203: the Sandgate (-> 3) -> 200: the Dig's door is shut at 3 -> 209: Sahar ->
 #   204: The Deep-works, :ch6_drillsite (-> 4) -> 200: the Dig's door -> Gym 5 WALKED (puzzles/dig.py) -> 213 Sahar
 #   (badge, TM83, -> 5) -> 210 the excavators (HM04) -> 200 -> 208 -> 620: The Door in the Skull (-> 6) -> 624: the
 #   murals, the rubbing (-> 7) -> 620: Lecture, Archaeological + K3 (-> 8) -> Juno's letter (-> 9, STORY_CHAPTER 7)
 #   -> saves /home/claude/prismfall_chain/ch6_end.rxdata for ch7/010.
-# Battles are auto-won; choices from CH6_CHOICES (0-based, in order: Juno, the drill site, Sahar's joke, Kestrel),
-# default 0,2,1,0 (:sanctuary, :encourage). Gym prompts take the per-step picks. No frames unless CH6_SHOTS=1 (every
+# Battles are auto-won; choices from CH6_CHOICES (0-based, in order: Rook's toast, the Lowlight memorial, Juno, the
+# drill site, Sahar's joke, Kestrel), default 0,0,0,2,1,0 (:promise_dex, :sanctuary, :encourage). Gym prompts take the per-step picks. No frames unless CH6_SHOTS=1 (every
 # 30th, ~1.8 GB to the rubbing; CH6_SHOTS_FROM=k3 starts at the Ossuary's door; delete frames/ch6_* and captures_keep/ch6_* after). RESULT lines in demo.log; a failed stage stops (FAIL).
 #   cp maps_out/Data/Map{180,181,182,200,201,203,204,208,209,210,211,212,213,600,602,603,608,610,612,613,620,624}.rxdata maps_out/Data/system_prismfall.txt \
 #      maps_out/Data/mapinfos_prismfall.txt /home/claude/run_intro/game/Data/
@@ -19,7 +19,7 @@
 #===============================================================================
 if ENV["DEMO_PLAN"].to_s.start_with?("ch6story")
   module Ch6Cap
-    @choices = (ENV["CH6_CHOICES"] || "0,2,1,0").split(",").map(&:to_i)
+    @choices = (ENV["CH6_CHOICES"] || "0,0,0,2,1,0").split(",").map(&:to_i)
     @battles = []
     @gym = false          # in the Dig: every prompt takes the next of @g5 (set per action), else its last option
     @g5 = []
@@ -295,6 +295,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch6story")
       c6_step("Dex's glass", 608, 4, 7, :use)
       log("RESULT dex: warm_played=#{c6_selfsw('Glass Dex').inspect}")
       c6_step("Marlo", 608, 1, 9, :use)
+      # --- 608: Rook: "Off Camera" + "Sanitation Order" (the tag battle, :ch6_lowlight_memorial); Juno waits for it
+      c6_step("Off Camera / Sanitation Order", 608, 7, 3, :use)
+      log("RESULT sanitation: done=#{(pfm?(:ch6_sanitation) rescue nil).inspect} memorial=#{(pf_choice(:ch6_lowlight_memorial) rescue nil).inspect} " \
+          "tamsin_stays=#{c6_selfsw('Tamsin (Lowlight)').inspect}")
+      c6_fail("Sanitation Order did not finish") if !(pfm?(:ch6_sanitation) rescue false)
       # --- 608: Juno's goodbye
       c6_step("Juno's goodbye", 608, 1, 7, :use)
       c6_wait_step(1, "goodbye")

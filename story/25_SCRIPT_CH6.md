@@ -1,6 +1,6 @@
 # Script: Chapter 6, part 1 — "Static in the Dark" (Darkened Lumen City, Voltaic Sluiceworks, Gym 4 Rook Calder)
 
-> **In the game:** Chapter 6 opens here, in the Darkened Lumen, and goes on to Duneholt (`26_SCRIPT_CH7.md` is its part 2). Rook's gym is fought in Chapter 5 in the game, so the gym section below is not staged. "Off Camera", the Sluiceworks run and "Sanitation Order" are being staged before the Mainline (`design/REBOOT_PORT.md`); "Off the Air" is the bond quest `CB_ROOK_TAMSIN_2`.
+> **In the game:** Chapter 6 opens here, in the Darkened Lumen, and goes on to Duneholt (`26_SCRIPT_CH7.md` is its part 2). Rook's gym is fought in Chapter 5 in the game, so the gym section below is not staged. "Off Camera" and "Sanitation Order" are staged on the Lowlight (608) at dawn, before Juno's goodbye; the Sluiceworks run is not (584 is off the Reedholms in the game), and its Rotom beat is in "Sanitation Order" (`design/REBOOT_PORT.md`). "Off the Air" is the bond quest `CB_ROOK_TAMSIN_2`.
 > **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Final playable script** for Chapter 6, opening **Act II — Imprints** (2026-12-07 Story Reboot).

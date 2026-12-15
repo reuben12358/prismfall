@@ -189,7 +189,49 @@ events:
     - {script: pfm_screens(3)}
     - {script: 'pfm_tone(-58, -62, -6, 50, 6)'}
     - {wait: 30}
-    - '\pf[LARCH,neutral,,Professor Larch Broadcast Booth]Larch: Section two. The Unimprinted. In AF 290, at Crownhaven, during the—'
+    - {script: 'pbSEPlay("Glitch Tear Static", 80, 70)
+
+        pfm_flash(255, 200, 60, 10, 160)'}
+    - {wait: 10}
+    - {script: 'pbSEPlay("PC open", 80, 60)'}
+    - {script: pfm_screens(2)}
+    - {script: 'pfm_tone(-58, -62, -6, 50, 6)'}
+    - move:
+        who: Warden Odessa Switchboard
+        route:
+        - turn_right
+        - jump: [0, 0]
+        wait: true
+    - '\pf[ODESSA,shocked,exclaim,Warden Odessa Switchboard]Odessa: What the—? He rode our own carrier wave straight back up the Spire! I can''t cut his feed!'
+    - '\pf[VOSS,happy]Voss: Good evening, Velmora. Good evening, Imelda—still wearing that old salt-stiff oilskin in a gale, I see.'
+    - move:
+        who: Professor Larch Broadcast Booth
+        route: [turn_right]
+        wait: true
+    - '\pf[LARCH,angry,,Professor Larch Broadcast Booth]Larch: Stay off my signal, Aurelian! Tell every family watching why Tower Three read a hundred and fifty-five
+      percent at midnight!'
+    - 'Larch: Tell them why Lumen raised the tolerance line on paper instead of throttling the draw down!'
+    - '\pf[VOSS,neutral]Voss: Because throttling Tower Three at midnight meant choosing which four hundred roofs in Rimeholt froze before dawn, Imelda.'
+    - 'Voss: You wrote your safety margin in a warm coastal lighthouse with kelp tea at your elbow.'
+    - 'Voss: I had to keep seven kingdoms breathing with the copper we actually had—not the miracle we wished existed.'
+    - '\pf[LARCH,angry,,Professor Larch Broadcast Booth]Larch: You didn''t keep them breathing—you bolted a meter onto their lungs and called the invoice mercy!'
+    - 'Larch: Look at Lake Rime! Look at Lowlight! Every "acceptable margin" you signed ended in glass and funerals!'
+    - '\pf[VOSS,sad]Voss: And every year before the Lattice ended in frostbite and hunger, Imelda. Tell the mothers in Isenmar how many winters your clean conscience
+      heated.'
+    - move:
+        who: Professor Larch Broadcast Booth
+        route: [turn_down]
+        wait: true
+    - {wait: 30}
+    - {script: 'pbSEPlay("GUI storage pick up", 70, 90)'}
+    - '\pf[LARCH,neutral,,Professor Larch Broadcast Booth]Larch: You want to talk about mercy, Aurelian?'
+    - 'Larch: Fine. Then let''s open Section Two live, for the whole continent.'
+    - '\pf[LARCH,angry,,Professor Larch Broadcast Booth]Larch: Tell every screen watching what young Meridian engineers were measuring behind the Choir curtain in
+      Crownhaven Basilica in AF 290—the night Valen''s Crown cracked and the Unimprinted—'
+    - {script: pfm_screens(1)}
+    - {script: 'pfm_tone(-58, -62, -6, 50, 4)'}
+    - {script: 'pbSEPlay("Anim/Switch", 50, 60)'}
+    - {wait: 12}
     - {script: 'pbSEPlay("Anim/Earth4", 60, 60)'}
     - {wait: 24}
     - {script: 'pbSEPlay("Anim/Explosion", 100, 80)

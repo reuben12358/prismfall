@@ -9,8 +9,9 @@ leaves every tile, header and other event alone.
   263 The Iron Pit       "The Conclave Opens" (2 -> 3: the roll-call, eighteen Wardens, Odessa's skiff), the free-roam
                          Warden lines (3-5), "The Bracket" (Nell; Kestrel and his Scizor, -> 4), the Open (Dunmore,
                          Ysa, Gristle: Gemini's three trainers, now rounds called from Nell's crate) and K4 (-> 5, S122),
-                         "The Vote" (6 -> 7: the hands, lights out, Sable on the speakers, the tag battle, the
-                         rockfall, Corvin), "Mandate Jurisdiction" (9 -> 10: Rowan on the stretcher, Kestrel, Juno,
+                         "Before the Vote" (the reboot's hallway beat: Kestrel and Juno, Brann, Kaito and Valen) and
+                         "The Vote" (6 -> 7: the hands, lights out, Sable on the speakers, the tag battle, the rockfall,
+                         Corvin), "Mandate Jurisdiction" (9 -> 10: Rowan on the stretcher, Kestrel, Juno,
                          :ch9_rowan_words, S123, V113 1, V111 1) and "A Seat to Fill" (10 -> 11)
   270 / 274 Gym 8        Kaito's words from the script on Gemini's fight (single, Prismfall.gym_battle), the badge,
                          TM31, CH9_STEP 6; Odessa's Fly; the gym guide's lines
@@ -500,8 +501,59 @@ def fighter_pages(n):
     return [page([], through=True), page(talk, sprite, d, cond=V(3)), page([], cond=V(6), through=True)]
 
 
+# ---------------------------------------------------------------------------------- "Before the Vote" (6, then the Vote)
+# The 12-07 reboot's "Pre-Vote Hallway Beat" (story/27, Map 263; design/REBOOT_PORT.md), staged at the head of "The
+# Vote": the upper gallery, one oil lamp. Kestrel and Juno by the wall, then Brann, Kaito and Valen behind the pillars.
+# Continuity with the built chapter (REVIEW.md "2026-12-14, reboot port"): Rowan is not at the vote, so Juno looks at
+# his empty chair (and says so); Corvin brought the player, not Valen, and Valen's summons to Verdance comes after the
+# vote, so Brann's and Valen's lines say "let" and "I want them to see"; the closing Teo beat is left out (265, the Old
+# Aurel Shafts, isn't built).
+HALLWAY = [
+    S('pfm_fade_out(12)'),
+    MV('player', to(9, 3, 'turn_left')),
+    MV('Kestrel (bench)', show('KESTREL', 2) + to(6, 2, 'turn_down')),                 # his back to the rock, chalk on his hands
+    MV('Juno (vote)', show('JUNO', 4) + to(8, 2, 'turn_left')),                        # two steps off, two cups of cider
+    MV('Brann', to(14, 2, 'turn_right')), MV('Valen', to(16, 2, 'turn_left')), MV('Kaito', to(15, 3, 'turn_up')),
+    S('pfm_tone(-50, -55, -75, 30, 20)'),                                             # one oil lamp
+    S('pbSEPlay("Anim/HealBell", 60, 45)'), {'wait': 50},                             # the evening bell, once: fifteen minutes
+    P('KESTREL', 'sad', "...Don't hand me another tart, Hale. Just stand there a minute.", '', 'Kestrel (bench)'),
+    MV('Juno (vote)', ['left', 'turn_left']),
+    P('JUNO', 'neutral', "...Okay. Here—hold the warm cup anyway. Your hands are freezing.", '', 'Juno (vote)'),
+    {'wait': 40},                                                                     # he looks into the steam
+    P('KESTREL', 'sad', "You heard the pit rumors. The Mourner's supposed to be in Nadir tonight.", '', 'Kestrel (bench)'),
+    N('Kestrel', "I've spent six years chasing a coat and a whisper across three kingdoms..."),
+    N('Kestrel', "What if I pull that bark mask off tonight, Juno—and it IS my mother, and she looks straight through me like I'm a stranger?"),
+    P('KESTREL', 'sad', "...Or what if it isn't her at all, and I wasted six years yelling at nobody?", '', 'Kestrel (bench)'),
+    MV('Juno (vote)', ['turn_down']),
+    cam('right', 10, 4), cam('down', 3, 4), {'wait': 40}, HOME,                       # the Wardens' table; Rowan's chair, empty
+    P('JUNO', 'sad', "Uncle Rowan's chair's still empty. He said he'd be in it by the bells.", '', 'Juno (vote)'),
+    N('Juno', "...I don't know which one hurts worse, Kestrel. Not finding who you loved—or finding out they were standing right beside you wearing a lie."),
+    MV('Kestrel (bench)', ['turn_right']), {'wait': 16},                               # a sideways look at her wreath
+    P('KESTREL', 'neutral', "Hey. Whatever happens in that vote tonight... keep your head behind the stone rail, all right?", '', 'Kestrel (bench)'),
+    P('JUNO', 'sad', "...Deal. Don't do anything reckless without us, okay?", '', 'Juno (vote)'),
+    {'wait': 20},
+    MV('player', ['turn_right', 'right', 'right', 'turn_right']),                     # further down the corridor, three voices
+    P('BRANN', 'angry', "Don't give me Concordance paragraphs, Valen! You let Hollis sit a fifteen-year-old in this mine shaft so he can wave their scar in front of seven crowns!", '', 'Brann'),
+    N('Brann', "You haven't even told that child what that glove on your left hand hides."),
+    S('pfm_face("Valen", "Brann")'),
+    P('VALEN', 'sad', "Lower your voice, Brann. I want them to see the truth with open eyes—not through Voss's pamphlets.", '', 'Valen'),
+    MV('Kaito', ['turn_right']),
+    P('KAITO', 'angry', "And the Mandate vote tonight? Handing Meridian security authority over every lower ward in Velmora?", '', 'Kaito'),
+    N('Kaito', "Fifteen years ago in AF 285 you told me one iron order would hold the Accord together, Valen."),
+    N('Kaito', "My Riolu still wakes shaking at midnight whenever a latch slams! Don't hand Aurelian Voss the keys to every door we swore to guard!"),
+    S('pfm_face("Valen", "Kaito")'), {'wait': 40},                                    # he stops; his shoulders go
+    P('VALEN', 'sad', "You think I like sitting ten feet from Aurelian Voss while my two oldest friends look at me like a jailer, Kaito?", '', 'Valen'),
+    N('Valen', "The northern ice is thinning, Ashkaar's riders are sharpening lances on Ossaria's dunes, and the Crown is cracked down its heart!"),
+    P('VALEN', 'neutral', "Give me a door that stays shut without a Mandate, Kaito—and I'll tear Hollis's motion up on the floor myself!", '', 'Valen'),
+    {'wait': 30}, MV('Brann', ['turn_left']), {'wait': 30},                           # Kaito's fists; Brann looks away
+    P('BRANN', 'sad', "...Stars help us both, old friend. You're starting to sound like Voss.", '', 'Brann'),
+    {'wait': 20},
+    S('pfm_set(:ch9_hallway)'),
+    S('pfm_fade_out(24)')]
+
 # ---------------------------------------------------------------------------------- "The Vote" (6 -> 7)
 VOTE = [
+    IF('!pfm?(:ch9_hallway)', HALLWAY),                                             # once, even if the tag battle is lost
     S('pfm_fade_out(0)'),
     MV('player', to(20, 11, 'turn_up')),
     *seat_all([n for n in SEATS if n != 'Rowan']),                                    # Rowan's chair is empty

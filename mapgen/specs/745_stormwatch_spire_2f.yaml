@@ -248,6 +248,7 @@ events:
     - switch: [B6C_SPLITTER_CASING, true]
     - '\pf[LARCH,shocked,,Larch (stair)]Larch: That''s— that''s what cracked Lumen''s Plate.'
     - 'Larch: That''s the Hammer''s. That''s Sable''s—'
+    - 'Larch: Aurelian let me talk about Rimeholt—and blew the whole spire the second I said AF 290!'
     - '\pf[ODESSA,neutral,,Odessa (stair)]Odessa: Then it''s the same hand that did Lumen. Pocket it. Run.'
     - move:
         who: Odessa (stair)

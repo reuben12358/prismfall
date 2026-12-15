@@ -1006,6 +1006,116 @@ events:
     trigger: action
     move: fixed
   - commands:
+    - if: '!pfm?(:ch9_hallway)'
+      then:
+      - {script: pfm_fade_out(12)}
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(9, 3)'}
+          - turn_left
+          wait: true
+      - move:
+          who: Kestrel (bench)
+          route:
+          - graphic: [KESTREL, 0, 2, 0]
+          - {opacity: 255}
+          - {script: 'moveto(6, 2)'}
+          - turn_down
+          wait: true
+      - move:
+          who: Juno (vote)
+          route:
+          - graphic: [JUNO, 0, 4, 0]
+          - {opacity: 255}
+          - {script: 'moveto(8, 2)'}
+          - turn_left
+          wait: true
+      - move:
+          who: Brann
+          route:
+          - {script: 'moveto(14, 2)'}
+          - turn_right
+          wait: true
+      - move:
+          who: Valen
+          route:
+          - {script: 'moveto(16, 2)'}
+          - turn_left
+          wait: true
+      - move:
+          who: Kaito
+          route:
+          - {script: 'moveto(15, 3)'}
+          - turn_up
+          wait: true
+      - {script: 'pfm_tone(-50, -55, -75, 30, 20)'}
+      - {script: 'pbSEPlay("Anim/HealBell", 60, 45)'}
+      - {wait: 50}
+      - '\pf[KESTREL,sad,,Kestrel (bench)]Kestrel: ...Don''t hand me another tart, Hale. Just stand there a minute.'
+      - move:
+          who: Juno (vote)
+          route: [left, turn_left]
+          wait: true
+      - '\pf[JUNO,neutral,,Juno (vote)]Juno: ...Okay. Here—hold the warm cup anyway. Your hands are freezing.'
+      - {wait: 40}
+      - '\pf[KESTREL,sad,,Kestrel (bench)]Kestrel: You heard the pit rumors. The Mourner''s supposed to be in Nadir tonight.'
+      - 'Kestrel: I''ve spent six years chasing a coat and a whisper across three kingdoms...'
+      - 'Kestrel: What if I pull that bark mask off tonight, Juno—and it IS my mother, and she looks straight through me like I''m a stranger?'
+      - '\pf[KESTREL,sad,,Kestrel (bench)]Kestrel: ...Or what if it isn''t her at all, and I wasted six years yelling at nobody?'
+      - move:
+          who: Juno (vote)
+          route: [turn_down]
+          wait: true
+      - {script: '$game_map.start_scroll(6, 10, 4)
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {script: '$game_map.start_scroll(2, 3, 4)
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {wait: 40}
+      - {script: pfm_pan_home(16)}
+      - '\pf[JUNO,sad,,Juno (vote)]Juno: Uncle Rowan''s chair''s still empty. He said he''d be in it by the bells.'
+      - 'Juno: ...I don''t know which one hurts worse, Kestrel. Not finding who you loved—or finding out they were standing right beside you wearing a lie.'
+      - move:
+          who: Kestrel (bench)
+          route: [turn_right]
+          wait: true
+      - {wait: 16}
+      - '\pf[KESTREL,neutral,,Kestrel (bench)]Kestrel: Hey. Whatever happens in that vote tonight... keep your head behind the stone rail, all right?'
+      - '\pf[JUNO,sad,,Juno (vote)]Juno: ...Deal. Don''t do anything reckless without us, okay?'
+      - {wait: 20}
+      - move:
+          who: player
+          route: [turn_right, right, right, turn_right]
+          wait: true
+      - '\pf[BRANN,angry,,Brann]Brann: Don''t give me Concordance paragraphs, Valen! You let Hollis sit a fifteen-year-old in this mine shaft so he can wave their
+        scar in front of seven crowns!'
+      - 'Brann: You haven''t even told that child what that glove on your left hand hides.'
+      - {script: 'pfm_face("Valen", "Brann")'}
+      - '\pf[VALEN,sad,,Valen]Valen: Lower your voice, Brann. I want them to see the truth with open eyes—not through Voss''s pamphlets.'
+      - move:
+          who: Kaito
+          route: [turn_right]
+          wait: true
+      - '\pf[KAITO,angry,,Kaito]Kaito: And the Mandate vote tonight? Handing Meridian security authority over every lower ward in Velmora?'
+      - 'Kaito: Fifteen years ago in AF 285 you told me one iron order would hold the Accord together, Valen.'
+      - 'Kaito: My Riolu still wakes shaking at midnight whenever a latch slams! Don''t hand Aurelian Voss the keys to every door we swore to guard!'
+      - {script: 'pfm_face("Valen", "Kaito")'}
+      - {wait: 40}
+      - '\pf[VALEN,sad,,Valen]Valen: You think I like sitting ten feet from Aurelian Voss while my two oldest friends look at me like a jailer, Kaito?'
+      - 'Valen: The northern ice is thinning, Ashkaar''s riders are sharpening lances on Ossaria''s dunes, and the Crown is cracked down its heart!'
+      - '\pf[VALEN,neutral,,Valen]Valen: Give me a door that stays shut without a Mandate, Kaito—and I''ll tear Hollis''s motion up on the floor myself!'
+      - {wait: 30}
+      - move:
+          who: Brann
+          route: [turn_left]
+          wait: true
+      - {wait: 30}
+      - '\pf[BRANN,sad,,Brann]Brann: ...Stars help us both, old friend. You''re starting to sound like Voss.'
+      - {wait: 20}
+      - {script: 'pfm_set(:ch9_hallway)'}
+      - {script: pfm_fade_out(24)}
     - {script: pfm_fade_out(0)}
     - move:
         who: player

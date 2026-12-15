@@ -1,5 +1,6 @@
 # Script: Chapter 12 — "Nothing Above the Clouds" (Tetherline, Cloudstair, Skyreach & Gale Post, Gym 11 Odessa Gale, The Larch Papers, Marchetti's Raid, K5 & Interlude III)
 
+> **In the game:** Voss's live hijack is staged in "The Broadcast" on 746, between the Larch Papers and Section Two (`design/REBOOT_PORT.md`).
 > **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Final playable script** for Chapter 12 (**Act III — Fault Lines**, 2026-12-07 Story Reboot).

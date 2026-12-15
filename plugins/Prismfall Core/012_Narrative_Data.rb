@@ -55,7 +55,7 @@ module Prismfall
     # ruin -10..-6 | ruin_leaning -5..-2 | balanced -1..1 | harmony_leaning 2..5 | harmony 6..10
 
     #---------------------------------------------------------------------------
-    # 4. Choices (48, all :once). Gates (4.1) are checked by events.
+    # 4. Choices (49, all :once). Gates (4.1) are checked by events.
     #---------------------------------------------------------------------------
     CHOICES = {
       # ---- Prologue / Act I
@@ -68,6 +68,7 @@ module Prismfall
       :ch4_teo                => { :values => [:report, :keep_secret, :confront], :once => true, :description => "Ch4: Marisol tipping off Teo's cell" },
       :ch5_lowlight_testimony => { :values => [:mourner, :someone_else, :unknown], :once => true, :description => "Ch5: what the PC tells the Directorate" },
       # ---- Act II
+      :ch6_lowlight_memorial  => { :values => [:promise_dex, :defend_alley, :silent], :once => true, :description => "Ch6: by Dex's shrine after \"Sanitation Order\" (the 12-07 reboot's choice, staged 2026-12-14)" },
       :ch6_drillsite          => { :values => [:hollow, :directorate, :sanctuary], :once => true, :description => "Ch6: the drill-site children" },
       :ch6_kestrel_rumor      => { :values => [:encourage, :warn, :silent], :once => true, :description => "Ch6: K3, the Mourner rumor" },
       :ch7_ledger             => { :values => [:name_him, :reassure, :ask_corvin], :once => true, :description => "Ch7: J2, Rowan's name in Corvin's ledger" },
@@ -125,6 +126,7 @@ module Prismfall
       :ch4_kestrel_mourner    => { :kind => "KESTREL+1", :blunt => "KESTREL-2", :silent => "" },
       :ch4_teo                => { :report => "MERIDIAN+2 HOLLOW-2 MARISOL-4", :keep_secret => "MARISOL+2 HOLLOW+1", :confront => "MARISOL+3" },
       :ch5_lowlight_testimony => { :mourner => "MERIDIAN+1 HOLLOW-1 VOSS+1", :someone_else => "HOLLOW+1 MERIDIAN-1", :unknown => "" },
+      :ch6_lowlight_memorial  => { :promise_dex => "RES+1", :defend_alley => "ACCORD+1 MERIDIAN-1", :silent => "" },
       :ch6_drillsite          => { :hollow => "HOLLOW+2 MERIDIAN-2", :directorate => "MERIDIAN+2 VOSS+1", :sanctuary => "ACCORD+2" },
       :ch6_kestrel_rumor      => { :encourage => "KESTREL+2", :warn => "KESTREL-1", :silent => "" },     # -> Ch9 unmasking: encourage KESTREL-3, warn KESTREL+2
       :ch7_ledger             => { :name_him => "JUNO-3", :reassure => "JUNO+2", :ask_corvin => "" },     # -> Ch9 unmasking: name_him JUNO+2, reassure JUNO-2

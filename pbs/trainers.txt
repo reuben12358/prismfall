@@ -46941,6 +46941,174 @@ Pokemon = PAWNIARD,39
     Nature = ADAMANT
     IV = 8
     EV = 0
+# Ch6 the Lowlight (608) - "Sanitation Order": Kroll's two Mandate officers, PC + Rook (partner [LEADER_ROOK,Rook,60])
+# in the tag battle (the 12-07 reboot's story/25; design/REBOOT_PORT.md). Std 45-46 at cap 44: the script's past-cap
+# story clash. Hard +1, Casual -2.
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Brask]
+Items = HYPERPOTION
+LoseText = The collars are reading red. Ma'am?
+Pokemon = LUXRAY,45
+    Moves = WILDCHARGE,CRUNCH,ICEFANG,VOLTSWITCH
+    Ability = INTIMIDATE
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 18
+Pokemon = MAGNEZONE,46
+    Moves = FLASHCANNON,DISCHARGE,TRIATTACK,METALSOUND
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 18
+Pokemon = ELECTIVIRE,46
+    Moves = THUNDERPUNCH,LOWKICK,ICEPUNCH,SCREECH
+    Ability = MOTORDRIVE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 18
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Brask,100]
+Items = HYPERPOTION,HYPERPOTION
+LoseText = The collars are reading red. Ma'am?
+Pokemon = LUXRAY,46
+    Moves = WILDCHARGE,CRUNCH,ICEFANG,VOLTSWITCH
+    Ability = INTIMIDATE
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 26
+Pokemon = MAGNEZONE,47
+    Moves = FLASHCANNON,DISCHARGE,TRIATTACK,METALSOUND
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 26
+Pokemon = ELECTIVIRE,47
+    Moves = THUNDERPUNCH,LOWKICK,ICEPUNCH,SCREECH
+    Ability = MOTORDRIVE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 26
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Brask,200]
+Items = SUPERPOTION
+LoseText = The collars are reading red. Ma'am?
+Pokemon = LUXRAY,43
+    Moves = WILDCHARGE,CRUNCH,ICEFANG,VOLTSWITCH
+    Ability = INTIMIDATE
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 8
+    EV = 0
+Pokemon = MAGNEZONE,44
+    Moves = FLASHCANNON,DISCHARGE,TRIATTACK,METALSOUND
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 8
+    EV = 0
+Pokemon = ELECTIVIRE,44
+    Moves = THUNDERPUNCH,LOWKICK,ICEPUNCH,SCREECH
+    Ability = MOTORDRIVE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 8
+    EV = 0
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Lomax]
+Items = HYPERPOTION
+LoseText = I've lost the sync. I can't hold them.
+Pokemon = KILOWATTREL,45
+    Moves = ELECTROWEB,AIRSLASH,TAILWIND,VOLTSWITCH
+    Ability = VOLTABSORB
+    Item = ORANBERRY
+    Nature = TIMID
+    IV = 18
+Pokemon = PAWMOT,45
+    Moves = THUNDERPUNCH,CLOSECOMBAT,ICEPUNCH,FAKEOUT
+    Ability = VOLTABSORB
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 18
+Pokemon = HELIOLISK,46
+    Moves = THUNDERBOLT,HYPERVOICE,GRASSKNOT,EERIEIMPULSE
+    Ability = DRYSKIN
+    Item = SITRUSBERRY
+    Nature = TIMID
+    IV = 18
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Lomax,100]
+Items = HYPERPOTION,HYPERPOTION
+LoseText = I've lost the sync. I can't hold them.
+Pokemon = KILOWATTREL,46
+    Moves = ELECTROWEB,AIRSLASH,TAILWIND,VOLTSWITCH
+    Ability = VOLTABSORB
+    Item = ORANBERRY
+    Nature = TIMID
+    IV = 26
+Pokemon = PAWMOT,46
+    Moves = THUNDERPUNCH,CLOSECOMBAT,ICEPUNCH,FAKEOUT
+    Ability = VOLTABSORB
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 26
+Pokemon = HELIOLISK,47
+    Moves = THUNDERBOLT,HYPERVOICE,GRASSKNOT,EERIEIMPULSE
+    Ability = DRYSKIN
+    Item = SITRUSBERRY
+    Nature = TIMID
+    IV = 26
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Lomax,200]
+Items = SUPERPOTION
+LoseText = I've lost the sync. I can't hold them.
+Pokemon = KILOWATTREL,43
+    Moves = ELECTROWEB,AIRSLASH,TAILWIND,VOLTSWITCH
+    Ability = VOLTABSORB
+    Item = ORANBERRY
+    Nature = TIMID
+    IV = 8
+    EV = 0
+Pokemon = PAWMOT,43
+    Moves = THUNDERPUNCH,CLOSECOMBAT,ICEPUNCH,FAKEOUT
+    Ability = VOLTABSORB
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 8
+    EV = 0
+Pokemon = HELIOLISK,44
+    Moves = THUNDERBOLT,HYPERVOICE,GRASSKNOT,EERIEIMPULSE
+    Ability = DRYSKIN
+    Item = SITRUSBERRY
+    Nature = TIMID
+    IV = 8
+    EV = 0
+# Rook as the PC's partner in "Sanitation Order" (one version for every difficulty: no 160 / 260)
+#-------------------------------
+[LEADER_ROOK,Rook,60]
+LoseText = Cut. ...Sorry. Sorry.
+Pokemon = KILOWATTREL,43
+    Moves = ELECTROWEB,AIRSLASH,TAILWIND,VOLTSWITCH
+    Ability = VOLTABSORB
+    Item = FOCUSSASH
+    Nature = TIMID
+    IV = 28
+    EV = 4,0,0,128,128,0
+Pokemon = LUXRAY,44
+    Moves = WILDCHARGE,CRUNCH,ICEFANG,VOLTSWITCH
+    Ability = INTIMIDATE
+    Item = SHUCABERRY
+    Nature = ADAMANT
+    IV = 28
+    EV = 128,128,0,0,0,4
+Pokemon = ROTOM,44
+    Form = 2
+    Name = Camera
+    Moves = THUNDERBOLT,HYDROPUMP,HEX,WILLOWISP
+    Ability = LEVITATE
+    Item = RINDOBERRY
+    Nature = MODEST
+    IV = 28
+    EV = 128,0,4,0,128,0
 # Ch7 the Leach Canyons (621) - Directorate Officers, the Escort double (gen.py; map 621 not built yet)
 #-------------------------------
 [MERIDIAN_DIRECTORATE,Officer,7]

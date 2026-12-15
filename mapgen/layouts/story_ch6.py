@@ -8,7 +8,9 @@ pages with set_pages (they keep their place), and nothing else in those specs ch
 CH6_STEP (V126, design/FLAGS.md), map by map:
   608 the Lowlight      the Act II opener (STORY_CHAPTER >= 6, once): dawn, the barrier, Rook on the vault stair;
                         Dex's glass warms under your hand (an inspect page on Ch5's "Glass Dex"); Marlo at the shrine;
-                        Juno's goodbye (talk to her)                                              0 -> 1
+                        Rook: "Off Camera" (Tamsin, the toast, the Zap Plate) and "Sanitation Order" (Sabine Kroll, PC +
+                        Rook vs her two officers, Rook's Rotom, :ch6_lowlight_memorial), the 12-07 reboot's scenes;
+                        then Juno's goodbye (talk to her)                                         0 -> 1
   180 the Concourse     after the Shatter (S115): the office worker, the old man, the pin-seller, the lift-grille's
                         seal. The Meridian Mainline leaves from the Concourse's west avenue (warps x 0, y 32-37 <-> 612's
                         south edge; Gemini's 612 had no way in from Lumen). At step 0 a porter points you to the
@@ -33,7 +35,7 @@ Run after the layouts that write these specs:
     python3 -I layouts/story_ch6.py && python3 -I build.py 180 200 203 204 206 209 210 213 600 601 608 612 620 624 --no-preview"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from story_early import P, N, S, IF, CH, MV, ITEM, page, ev
+from story_early import P, N, S, IF, CH, MV, ITEM, SELF, page, ev
 import story_early as SE
 import storylayer as SL
 
@@ -141,17 +143,157 @@ MARLO = [N('Marlo', "You're the one who walks in. I saw you, that night."),
          N('Marlo', "...Tell him anyway.")]
 
 
+# --------------------------------------------------------------- "Off Camera" and "Sanitation Order" (608, CH6_STEP 0)
+# The 12-07 reboot's two Darkened Lumen scenes (story/25; design/REBOOT_PORT.md), staged on the Lowlight at dawn: talk
+# to Rook after the opener. Tamsin brings toast; Rook comes clean about the Zap Plate; then Sabine Kroll's officers come
+# to clear Dex's shrine, Rook's Rotom comes out of its ball, and PC + Rook fight them (tag battle, past-cap 45-46);
+# :ch6_lowlight_memorial. Juno's goodbye (-> 1) waits for it. Continuity with the built chapters (REVIEW.md "2026-12-14,
+# reboot port"): Rook's gym was fought in Chapter 5, so his gym lines are gone; the Sluiceworks run (584/585) is not
+# staged (584 is off the Reedholms by Ebbmouth, not under the Lowlight), so the Rotom beat moves into the standoff and
+# Larch's note goes; Dex's Yamper is Spark the Pichu here; the script's Enforcers Vance and Hale are Officers Brask
+# and Lomax (both names were taken, and Juno is a Hale).
+TAMSIN_EV, KROLL_EV, BRASK_EV, LOMAX_EV, ROTOM_EV = ('Tamsin (Lowlight)', 'Kroll (Lowlight)', 'Officer Brask',
+                                                     'Officer Lomax', "Rook's Rotom")
+PICHU_EV = 'Spark the Pichu'
+
+
+def kroll(expr, text, name='Sabine Kroll'):
+    return '\\pf[KROLL,%s,,%s]%s: %s' % (expr, KROLL_EV, name, text)
+
+
+def act(who, kind): return S('pf_act("%s", :%s) rescue nil' % (who, kind))
+
+
+def to(x, y, face):
+    return [{'script': 'moveto(%d, %d)' % (x, y)}, 'turn_' + face]
+
+
+OFF_CAMERA = [
+    S('pfm_fade_out(12)'),
+    MV(ROOK_EV, to(7, 3, 'down')),
+    MV(TAMSIN_EV, show('TAMSIN', 6) + to(6, 4, 'right')),                         # on the step below him, a paper bag
+    MV(JUNO_EV, to(6, 5, 'up')),
+    MV('player', to(7, 5, 'up')),
+    S('pfm_fade_in(12)'),
+    S('pbSEPlay("GUI storage put down", 60, 100)'), {'wait': 16},                  # buttered toast; a flask of tea
+    say('ROOK', "Okay, hold on—I'm off-camera. Like, completely off-camera. I haven't eaten a meal without a blinking tally-light since I was fourteen.", ROOK_EV, 'sad'),
+    say('ROOK', "What's the angle?! Do I just... chew? No \"first bite reaction\"? No \"hit the chime if you like sourdough\"?", ROOK_EV, 'panic', 'sweat'),
+    CH(["Just eat the toast.", "Rate it out of ten.", "..."], [
+        [{'wait': 30},                                                             # one careful bite
+         say('ROOK', "Okay, nine out of ten, golden crust, subtle butter, crunch holds up—wait, stop, I'm doing the cadence again!", ROOK_EV, 'happy')],
+        [say('ROOK', "Do NOT enable me, \\PN. I'm in active recovery from ten million subscribers.", ROOK_EV, 'deadpan'),
+         {'wait': 30},
+         say('ROOK', "...Eight-point-five. Needs bramble jam. Don't clip that.", ROOK_EV)],
+        [say('ROOK', "Why is your silence somehow louder than forty thousand angry chat comments?!", ROOK_EV, 'panic')]], cancel=3),
+    say('TAMSIN', "It IS good toast, though. Eat it before it goes cold—and stop tapping your foot like a metronome.", TAMSIN_EV, 'deadpan'),
+    {'wait': 40},                                                                  # the crust goes down; so do his shoulders
+    say('ROOK', "Look. You guys shouldn't be burning daylight sitting on a step with me.", ROOK_EV, 'sad'),
+    N('Rook', "I never even held the Zap Plate."),
+    say('JUNO', "Wait—for real?! You're the Electric Warden of Zenith!", JUNO_EV, 'shocked', 'exclaim'),
+    say('ROOK', "On paper. Five years back my parents' appliance repair shop on fourth tier went under the month Lattice rates doubled.", ROOK_EV, 'sad'),
+    N('Rook', "Voss's legal office cleared every debt in one afternoon—didn't even raise their voices."),
+    N('Rook', "All I had to do was strap on the visor, yell \"Stay charged!\" for the feed, and let Spire \"store\" the Zap Plate under lock."),
+    say('TAMSIN', "They bought your grin and chained your city's power behind glass.", TAMSIN_EV, 'angry'),
+    say('ROOK', "Yeah. A cardboard Warden for a neon city.", ROOK_EV, 'sad'),
+    S('pbSEPlay("GUI sel cursor", 50, 70)'), {'wait': 20},                         # he taps the scuffed Poke Ball on the step
+    N('Rook', "And Rotom... Rotom's plasma body took that Zap-Plate arc straight through the lens trying to shield my face."),
+    N('Rook', "Won't come out of its ball since that night. Won't even buzz near a toaster."),
+    N('Rook', "What kind of Electric Warden breaks his own partner for a livestream?"),
+    say('TAMSIN', "Stand up, Calder. Leave the holo-visor right here on the step.", TAMSIN_EV),
+    N('Tamsin', "Nobody's filming, nobody's rating your posture."),
+    S('pbSEPlay("GUI storage put down", 50, 80)'), {'wait': 20},                   # the visor, face down on the stone
+    say('ROOK', "...Yeah. Okay. No visor. No intro.", ROOK_EV),
+    S('pfm_set(:ch6_off_camera)')]
+
+SANITATION = [
+    S('6.times { |i| pbSEPlay("Player bump", 55 + i * 5, 70); pbWait(0.25) }'),     # boots on the Concourse stair
+    S('pfm_fade_out(10)'),
+    MV(ROOK_EV, to(7, 3, 'down')), MV(TAMSIN_EV, to(6, 4, 'down')), MV(JUNO_EV, to(6, 5, 'left')),
+    MV('player', to(7, 6, 'left')),
+    MV(KROLL_EV, show('trainer_MERIDIAN_KROLL', 6) + to(2, 8, 'right')),            # slate-grey coat, a clipboard
+    MV(BRASK_EV, show(OFFICER, 4) + to(6, 8, 'left')),
+    MV(LOMAX_EV, show(OFFICER, 8) + to(3, 9, 'up')),
+    MV(OFF1, ['turn_down']), MV(OFF2, ['turn_up']),                                  # the barrier pair watch
+    S('pfm_fade_in(10)'),
+    MV(BRASK_EV, ['turn_left', 'wait 10', 'turn_left']),                            # he shoos the Pichu off Dex's shoes
+    S('pbSEPlay("Cries/PICHU", 70, 70)'), act(PICHU_EV, 'shudder'), {'wait': 20},  # it won't budge; sparks on its cheeks
+    kroll('neutral', "Do be careful with the Pichu, Sergeant.", 'Meridian Official'),
+    kroll('neutral', "Public relations is delicate enough without an injured pet on the feeds.", 'Meridian Official'),
+    say('ROOK', "Hey! Back off! Who are you?!", ROOK_EV, 'angry'),
+    kroll('happy', "Sabine Kroll, Meridian Special Accounts. Lovely to meet you off-air, Warden Calder."),
+    N('Sabine Kroll', "Under Article Four of the Sovereign Mandate, this alley is now a sealed site."),
+    N('Sabine Kroll', "Unlicensed shrines and stray Pokémon interfere with public sanitation."),
+    N('Sabine Kroll', "We'll relocate the glass figures to Spire Storage by dusk."),
+    say('JUNO', "\"Glass figures\"?! His name is DEX! He's twelve years old!", JUNO_EV, 'angry'),
+    kroll('neutral', "A tragic casualty of the Mourner's vandalism, miss."),
+    N('Sabine Kroll', "Which is precisely why Meridian must secure the site properly."),
+    MV('player', ['down', 'turn_left', 'left', 'turn_down']),                         # between the officer and the Pichu
+    {'wait': 20},
+    kroll('happy', "Ah. The Unimprinted guest from the Gala."),
+    N('Sabine Kroll', "Chairman Voss asked that you not be harmed."),
+    N('Sabine Kroll', "Fortunately, my officers only need to clear the alley."),
+    MV(ROOK_EV, ['through_on', 'down', 'down', 'down', 'through_off', 'turn_left']),   # down off the step, beside you
+    say('ROOK', "Not while I'm standing here.", ROOK_EV, 'angry'),
+    N('Rook', "\\PN — you with me? Two against two, no cameras, no holding back!"),
+    S('pbSEPlay("Battle ball shake", 80, 100) rescue pbSEPlay("GUI sel cursor", 80, 60)'), {'wait': 12},   # his ball rattles
+    S('pbSEPlay("Battle recall", 80, 120) rescue nil\npfm_flash(120, 220, 255, 8, 160)'),                    # and opens itself
+    MV(ROTOM_EV, show('Followers/ROTOM_2', 2) + to(7, 5, 'down')),
+    S('pbSEPlay("Cries/ROTOM", 80, 110)'),
+    say('ROOK', "Rotom?! You came out!", ROOK_EV, 'shocked', 'exclaim'),
+    S('3.times { |i| pbSEPlay("Cries/ROTOM", 60, 120 + i * 14); pbWait(0.3) }'),   # a three-note chirp, sparks in his hair
+    say('TAMSIN', "Look at that. It wasn't waiting for a camera.", TAMSIN_EV, 'happy'),
+    N('Tamsin', "It was waiting for YOU."),
+    IF('pfm_lumen_tag([:LEADER_ROOK, "Rook", 60], [:MERIDIAN_DIRECTORATE, "Brask", 0], [:MERIDIAN_DIRECTORATE, "Lomax", 0])', [
+        # the officers drop back, collars flickering red; Lowlight residents on the stairs behind Tamsin and Juno
+        kroll('neutral', "...Hmm. Unfortunate telemetry."),
+        N('Sabine Kroll', "Very well, Warden Calder. The alley stays open — for today."),
+        N('Sabine Kroll', "Do remember who holds the note on your Gym's power line, though."),
+        N('Sabine Kroll', "Good afternoon, children."),
+        S('pbSEPlay("Glitch Tear Static", 25, 55)'), S('pf_emote(:player, :jolt) rescue nil'), {'wait': 30},  # that voice, once, an octave down
+        MV(BRASK_EV, ['through_on', 'right', {'opacity': 0}], wait=False),
+        MV(LOMAX_EV, ['through_on', 'down', {'opacity': 0}], wait=False),
+        MV(KROLL_EV, ['through_on', 'down', 'down', {'opacity': 0}]),
+        S('pbSEPlay("Cries/PICHU", 60, 110)'), act(PICHU_EV, 'hop'), {'wait': 30},   # it licks your knuckles; back to his shoes
+        say('ROOK', "They called him a \"figure.\" Like he's furniture.", ROOK_EV, 'sad'),
+        IF('$game_self_switches[[608, %EV[Glass Dex]%, "A"]] ? true : false',
+           [N('Rook', "\\PN... when you touched the glass earlier. You looked like you felt something.")]),
+        CH(["I'm coming back for him.", "We won't let Meridian erase this alley.", "..."], [
+            [S('pf_choose(:ch6_lowlight_memorial, :promise_dex)'),
+             say('ROOK', "...Yeah. Okay.", ROOK_EV),
+             N('Rook', "If you're coming back for him, then I'm going to find out how.")],
+            [S('pf_choose(:ch6_lowlight_memorial, :defend_alley)'),
+             say('TAMSIN', "The Lowlight carpenters are already bringing timber for an awning.", TAMSIN_EV),
+             say('ROOK', "Good. And I'm done hiding behind a visor.", ROOK_EV)],
+            [S('pf_choose(:ch6_lowlight_memorial, :silent)'),
+             say('ROOK', "You don't talk much, huh. Still did more than I did in five years.", ROOK_EV, 'sad')]], cancel=3),
+        S('pfm_set(:ch6_sanitation)'),
+        S('pfm_fade_out(12)'),
+        MV(ROTOM_EV, [{'opacity': 0}]),
+        MV(ROOK_EV, to(7, 3, 'down')), MV(JUNO_EV, to(1, 7, 'right')),
+        MV('player', to(4, 8, 'up')),
+        SELF(TAMSIN_EV),
+        S('pfm_fade_in(12)')],
+       [{'exit': True}])]                                                         # lost: whiteout; Rook again
+
+ROOK_TALK = [IF('pfm?(:ch6_sanitation)', [say('ROOK', "No visor. No intro. Just the alley.", ROOK_EV)], [
+    IF('pfm?(:ch6_off_camera)', [], OFF_CAMERA), *SANITATION])]
+JUNO_WAIT = [say('JUNO', "Rook's been down here since three. Sit with him a minute?", JUNO_EV, 'sad')]
+TAMSIN_AFTER = [say('TAMSIN', "I'm staying in Lumen a few days. Somebody has to make sure he eats.", TAMSIN_EV)]
+
 def events_608():
     return [
         at(ev('Act II Opener', page([]), page(OPENER, cond=CHAP(6), trigger='autorun'),
               page([], cond=CHAP(6, self='A')), page([], cond=V(1))), 2, 0),
-        actor(ROOK_EV, 7, 3, 'ROOK', 'down', [say('ROOK', "I don't know what chat would say. I haven't asked.", ROOK_EV, 'sad')],
-              CHAP(6), CHAP(7)),
+        actor(ROOK_EV, 7, 3, 'ROOK', 'down', ROOK_TALK, CHAP(6), CHAP(7)),
         actor(OFF1, 1, 5, OFFICER, 'right', [], CHAP(6), CHAP(7)),
         actor(OFF2, 1, 10, OFFICER, 'right', [], CHAP(6), CHAP(7)),
         at(ev('Directorate barrier', page([]), page(["MERIDIAN SECURITY DIRECTORATE — BY MANDATE OF THE ACCORD — NO ENTRY."], cond=CHAP(6))), 2, 3),
         actor(MARLO_EV, 1, 9, 'NPC 22', 'left', MARLO, CHAP(6), CHAP(7)),
-        at(ev(JUNO_EV, page([]), page(GOODBYE, 'JUNO', 'right', cond=CHAP(6)), page([], cond=V(1))), 1, 7)]
+        at(ev(JUNO_EV, page([]), page([IF('pfm?(:ch6_sanitation)', GOODBYE, JUNO_WAIT)], 'JUNO', 'right', cond=CHAP(6)),
+              page([], cond=V(1))), 1, 7),
+        at(ev(TAMSIN_EV, page([], through=True), page(TAMSIN_AFTER, 'TAMSIN', 'down', cond=CHAP(6, self='A')),
+              page([], cond=V(1), through=True)), 6, 4)] + [
+        at(ev(n, page([], through=True)), 3 + i, 0) for i, n in enumerate((KROLL_EV, BRASK_EV, LOMAX_EV, ROTOM_EV))]
 
 
 def pages_608():
