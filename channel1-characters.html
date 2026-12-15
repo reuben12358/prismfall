@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio (v8.5 · Channel 1: Character Art, Battle Anims, VS & Portraits)</title>
+<title>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio (v8.6 · Channel 1: Character Art, Battle Anims, VS & Portraits)</title>
 <style>
   :root {
     --bg:#0b0e17; --card:#131826; --card2:#181f32; --border:#26304a;
@@ -149,6 +149,7 @@
 
 
 
+
 /* V81_CSS_START */
   .v81-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
   .v81-pills { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
@@ -176,6 +177,7 @@
   .v81-opt:hover { border-color:#60a5fa; transform:translateY(-1px); }
   .v81-opt.sel { border-color:#22c55e; background:#0d2218; box-shadow:0 0 0 1px rgba(34,197,94,.45); }
   .v81-opt.orig-card { background:linear-gradient(160deg,#1a1230 0%,#12192d 100%); border-color:#5b3ba6; align-items:stretch; text-align:left; justify-content:space-between; padding:9px 10px; }
+  .v81-opt.orig-card.orig-live { align-items:center; text-align:center; justify-content:flex-start; padding:8px 6px; border-color:#a855f7; box-shadow:0 0 0 1px rgba(192,132,252,.35); }
   .v81-opt.orig-card:hover { border-color:#c084fc; }
   .v81-opt.orig-card.sel { border-color:#22c55e; background:linear-gradient(160deg,#142922 0%,#122030 100%); box-shadow:0 0 0 1.5px rgba(34,197,94,.55); }
   .v85-orig-head { display:flex; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap; }
@@ -198,6 +200,7 @@
   .v81-badge.installed { background:rgba(22,163,74,.28); color:#bbf7d0; border:1px solid rgba(34,197,94,.65); }
   .v81-badge.polished { background:rgba(14,165,233,.24); color:#bae6fd; border:1px solid rgba(56,189,248,.65); }
   .v81-badge.orig { background:rgba(192,132,252,.24); color:#f5d0fe; border:1px solid rgba(192,132,252,.6); }
+  .v81-badge.orig-live { background:linear-gradient(90deg,rgba(168,85,247,.38),rgba(236,72,153,.32)); color:#fdf4ff; border:1px solid #d946ef; }
   .v81-badge.rethink-hint { background:rgba(244,63,94,.22); color:#fecdd3; border:1px solid rgba(244,63,94,.55); }
   .v85-fix-banner { font-size:11px; color:#bae6fd; background:rgba(14,165,233,.12); border:1px solid rgba(56,189,248,.35); border-radius:8px; padding:5px 9px; }
   .v81-filter-bar { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
@@ -221,8 +224,8 @@
 <div class="top">
   <div class="head-row">
     <div>
-      <h1>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio <span class="live-pill">🟢 READY FOR REVIEW (v8.5 · 9 INSTALLED + 10 POLISHED v2 + 76 ORIGINAL LORE CONCEPTS) + Wave 5 + Candidates)</span></h1>
-      <p class="sub"><strong>All 91/91 Battle-Front Strips B2/W2 Pixel-Locked (v8.5 · 0.0% Lower-Body Boil, 10 Unique Keyframes, ≤16 Colors)</strong> (Wave 5A 9 Leaders · Wave 5B 7 Story Bosses · Wave 5C 16 Faction &amp; Wave 2 Classes — zero Python stick-arms, genuine Gen 5 full-body poses!) · <strong>36 Approved Characters Permanently Locked.</strong></p>
+      <h1>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio <span class="live-pill">🟢 READY FOR REVIEW (v8.6 · LIVE ORIGINAL 16p FLIPBOOKS + 10 POLISHED v2 + 9 INSTALLED) + Wave 5 + Candidates)</span></h1>
+      <p class="sub"><strong>All 91/91 Battle-Front Strips B2/W2 Pixel-Locked (v8.6 · 0.0% Lower-Body Boil, 10 Unique Keyframes, ≤16 Colors)</strong> (Wave 5A 9 Leaders · Wave 5B 7 Story Bosses · Wave 5C 16 Faction &amp; Wave 2 Classes — zero Python stick-arms, genuine Gen 5 full-body poses!) · <strong>36 Approved Characters Permanently Locked.</strong></p>
     </div>
     <div class="export-bar">
       <span class="stat-pill g" id="stApprove">✓ 0 Approved</span>
@@ -233,7 +236,7 @@
   </div>
   <div class="controls">
 <!-- BW_PICKER_BTN_START -->
-    <button class="btn" id="tabBwPicker" data-flt="bwpicker" onclick="setFilter('bwpicker', this)" style="border-color:#38bdf8;color:#e0f2fe;background:rgba(56,189,248,.14);">★ 16-Page Flipbooks (76 Cast · v8.5)</button>
+    <button class="btn" id="tabBwPicker" data-flt="bwpicker" onclick="setFilter('bwpicker', this)" style="border-color:#38bdf8;color:#e0f2fe;background:rgba(56,189,248,.14);">★ 16-Page Flipbooks (76 Cast · v8.6)</button>
 <!-- BW_PICKER_BTN_END -->
     <button class="btn active" data-flt="fixed48" onclick="setFilter('fixed48', this)" style="border-color:#22c55e;color:#dcfce7;">★ Wave 5 True B2W2 (32)</button>
     <button class="btn" data-flt="candidates" onclick="setFilter('candidates', this)" style="border-color:#f5c451;color:#fef3c7;">★ VS &amp; Portrait Candidates (2)</button>
@@ -266,20 +269,20 @@
   <div class="v80-box">
     <div class="v81-toolbar">
       <div>
-        <div style="font-size:16px;font-weight:900;color:#fde047;">★ 16-PAGE FLIPBOOK STUDIO v8.5 — 10 POLISHED FIXES + 76 ORIGINAL LORE CONCEPTS</div>
-        <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">Every trainer (all <strong>76</strong> across Wave 1 + Wave 2) now has a clickable <strong>4th ✨ Original Lore Flipbook</strong> card right next to the 3 B2W2 poses! Re-check the <strong>10 Polished v2</strong> fixes, pick <strong>Original vs B2W2</strong> for your 13 Rethinks &amp; Wave 2 cast, and export in 1 click.</div>
+        <div style="font-size:16px;font-weight:900;color:#fde047;">★ 16-PAGE FLIPBOOK STUDIO v8.6 — LIVE ORIGINAL 16p FLIPBOOKS + B2W2 ALTERNATIVES</div>
+        <div style="font-size:12px;color:#cbd5e1;margin-top:3px;"><strong>Leader Corvin's</strong> brand-new LIVE animated 16-page Original Flipbook (<em>Plague-Mask Venom Swirl</em>) is playing right now beside his B2W2 alternatives! All remaining 75 Original 4×4 templates are pre-armed and begin batch-generating at <strong>~18:38 PST</strong> when NB3 quota resets.</div>
       </div>
       <div class="v81-pills">
         <span class="v81-stat">🔒 9 Installed in Game</span>
         <span class="v81-stat cyan">✨ 10 Polished v2 Ready</span>
-        <span class="v81-stat purple">✨ 76/76 Original Lore Pitches</span>
-        <span class="v81-stat warn">✓ 95/105 W1 Live</span>
+        <span class="v81-stat purple">★ 1/76 Original 16p Live (76 Pre-Armed)</span>
+        <span class="v81-stat warn">✓ 95/105 W1 B2W2 Live</span>
       </div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 0;border-top:1px solid #243047;border-bottom:1px solid #243047;">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn active" id="v83Wave1Btn" onclick="v83SetWave('w1')" style="border-color:#22c55e;">★ Wave 1 Cast (35 · 9 Installed · 10 Polished v2)</button>
-        <button class="btn" id="v83Wave2Btn" onclick="v83SetWave('w2')" style="border-color:#a855f7;">✨ Wave 2 Cast (41 · B2W2 + Original Concepts)</button>
+        <button class="btn" id="v83Wave2Btn" onclick="v83SetWave('w2')" style="border-color:#a855f7;">✨ Wave 2 Cast (41 · B2W2 + Original 16p Queue)</button>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn active" id="v80CopyBtn" onclick="v80CopyReport()">📋 Copy Wave 1 Locks &amp; Feedback</button>
@@ -300,12 +303,13 @@
     <div id="v83W2Banner" style="display:none;padding-top:8px;font-size:12px;color:#e2e8f0;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <div>
         <span class="v81-badge orig" style="margin-right:6px;">WAVE 2 · 41 CAST</span>
-        Pick a <strong>B2W2 Pose</strong> OR click the purple <strong>✨ Original Lore Flipbook</strong> card on any of the <strong>41 Wave 2 trainers</strong>!
+        Pick a <strong>B2W2 Pose</strong> OR click the purple <strong>✨ Original 16p Flipbook</strong> card on any of the <strong>41 Wave 2 trainers</strong>!
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;" id="v84VerdictStatsW2"></div>
     </div>
     <div class="v81-filter-bar" id="v84FilterBar">
       <button class="btn active" id="v81FiltAll" onclick="v81SetFilter('all')">All</button>
+      <button class="btn" id="v85FiltOrigLive" onclick="v81SetFilter('orig_live')" style="border-color:#d946ef;color:#fdf4ff;">★ Live Original 16p (1)</button>
       <button class="btn" id="v85FiltPolished" onclick="v81SetFilter('polished')" style="border-color:rgba(56,189,248,.65);color:#bae6fd;">✨ Polished v2 (10)</button>
       <button class="btn" id="v85FiltRethinkQ" onclick="v81SetFilter('rethink_q')" style="border-color:rgba(244,63,94,.6);color:#fecdd3;">🔄 Your 13 Rethinks</button>
       <button class="btn" id="v85FiltInstalled" onclick="v81SetFilter('installed')" style="border-color:rgba(34,197,94,.6);color:#bbf7d0;">🔒 Installed (9)</button>
@@ -1323,8 +1327,8 @@ const V85_INSTALLED = {"RIVAL_KESTREL":"B2W2_Hugh","LEADER_TAMSIN":"B2W2_Erika",
 const V85_POLISHED = {"LARCH":"Warm golden-tan portrait skin + emerald eyes","LEADER_NYX":"Plum-violet hair + sly amber/silver portrait eyes","LEADER_ANJA":"Unified 1-tail scarf across F1-F16","WEAVER":"Removed stray Pok\u00e9 Ball -> warm open hands","HOLLOW_GRUNT_F":"Painted crisp DS Pok\u00e9 Ball in outstretched palm","LEADER_MAGNUS":"Locked Pok\u00e9 Ball strictly in right hand (no swap!)","OCTAVE_SINGER":"Added crouch anticipation + smooth ease-in cadence","MERIDIAN_MARCHETTI":"Removed hallucinated Pok\u00e9 Ball -> sleek black glove","HROTHGAR":"Fixed end arm-drop -> triumphant wide-open hold","LEADER_ILSA":"Removed teleporting Pok\u00e9 Ball -> clean open palms"};
 const V85_RETHINK_Q = new Set(["ASHKAAR_EMBER_RIDER","ASHKAAR_OFFICER","ASHKAAR_SOLDIER","ASHKAAR_SOLDIER_F","ISENMAR_SOLDIER_F","LEADER_CORVIN","LEADER_SAHAR","LEADER_SIGRUN","MERIDIAN_AGENT_F","MERIDIAN_AGENT_M","MERIDIAN_ASHE","MERIDIAN_DIRECTORATE","WENLOW"]);
 const V85_REROLL = {"ISENMAR_OFFICER":"Slim down silhouette to lean fleet officer","ISENMAR_TRENCHER":"Redo shovel swing cleanly without awkward right tilt"};
-const V82_BUILT_SET = new Set(["ASHKAAR_EMBER_RIDER__B2W2_Biker","ASHKAAR_EMBER_RIDER__B2W2_Blaine","ASHKAAR_EMBER_RIDER__B2W2_Brycen-Man","ASHKAAR_OFFICER__B2W2_Giovanni","ASHKAAR_OFFICER__B2W2_Lance","ASHKAAR_OFFICER__B2W2_Zinzolin","ASHKAAR_SOLDIER_F__B2W2_Roxanne","ASHKAAR_SOLDIER__B2W2_Chuck","ASHKAAR_SOLDIER__B2W2_Lt_Surge","ASHKAAR_SOLDIER__B2W2_Marshal","HOLLOW_GRUNT_F__B2W2_Roxanne","HOLLOW_GRUNT_M__B2W2_Plasma_Grunt_M","HOLLOW_GRUNT_M__B2W2_Roughneck","HOLLOW_GRUNT_M__B2W2_Shadow_Triad","HROTHGAR__B2W2_Alder","HROTHGAR__B2W2_Drayden","HROTHGAR__B2W2_Lt_Surge","ISENMAR_OFFICER__B2W2_Byron","ISENMAR_OFFICER__B2W2_Clay","ISENMAR_OFFICER__B2W2_Pryce","ISENMAR_SOLDIER_F__B2W2_Roxanne","ISENMAR_SOLDIER_F__B2W2_Winona","ISENMAR_SOLDIER_M__B2W2_Winona","ISENMAR_TRENCHER__B2W2_Byron","LARCH__B2W2_Jasmine","LARCH__B2W2_Lenora","LARCH__B2W2_Veteran_F","LEADER_ANJA__B2W2_Candice","LEADER_ANJA__B2W2_Pryce","LEADER_ANJA__B2W2_Winona","LEADER_BASTIAN__B2W2_Byron","LEADER_BASTIAN__B2W2_Roark","LEADER_BASTIAN__B2W2_Wattson","LEADER_BRANN__B2W2_Alder","LEADER_BRANN__B2W2_Chuck","LEADER_BRANN__B2W2_Drayden","LEADER_CORVIN__B2W2_Brycen","LEADER_CORVIN__B2W2_Janine","LEADER_CORVIN__B2W2_Shadow_Triad","LEADER_ILSA__B2W2_Caitlin","LEADER_ILSA__B2W2_Liza","LEADER_ILSA__B2W2_Sabrina","LEADER_MAGNUS__B2W2_Cheren","LEADER_MAGNUS__B2W2_Grimsley","LEADER_MAGNUS__B2W2_Steven","LEADER_NYX__B2W2_Grimsley","LEADER_NYX__B2W2_Janine","LEADER_NYX__B2W2_Shadow_Triad","LEADER_ROOK__B2W2_Benga","LEADER_ROOK__B2W2_Brawly","LEADER_ROOK__B2W2_Marlon","LEADER_SAHAR__B2W2_Clair","LEADER_SAHAR__B2W2_Jasmine","LEADER_SAHAR__B2W2_Winona","LEADER_SIGRUN__B2W2_Clair","LEADER_SIGRUN__B2W2_Cynthia","LEADER_SIGRUN__B2W2_Flannery","LEADER_TAMSIN__B2W2_Burgh","LEADER_TAMSIN__B2W2_Elesa","LEADER_TAMSIN__B2W2_Erika","MERIDIAN_ADMIN__B2W2_Colress","MERIDIAN_ADMIN__B2W2_Emmet","MERIDIAN_ADMIN__B2W2_Morty","MERIDIAN_AGENT_F__B2W2_Ace_Trainer_F","MERIDIAN_AGENT_F__B2W2_Roxanne","MERIDIAN_AGENT_F__B2W2_Scientist_F","MERIDIAN_AGENT_M__B2W2_Depot_Agent","MERIDIAN_AGENT_M__B2W2_Ingo","MERIDIAN_AGENT_M__B2W2_Policeman","MERIDIAN_ASHE__B2W2_Colress","MERIDIAN_ASHE__B2W2_Sabrina","MERIDIAN_ASHE__B2W2_Scientist_F","MERIDIAN_DIRECTORATE__B2W2_Drayden","MERIDIAN_DIRECTORATE__B2W2_Ghetsis","MERIDIAN_DIRECTORATE__B2W2_Giovanni","MERIDIAN_MARCHETTI__B2W2_Clair","MERIDIAN_MARCHETTI__B2W2_Cynthia","MERIDIAN_QUENT__B2W2_Colress","MERIDIAN_QUENT__B2W2_Scientist_M","MERIDIAN_QUENT__BW_Cheren","OCTAVE_SINGER__B2W2_Bianca","OCTAVE_SINGER__B2W2_Lass","OCTAVE_SINGER__B2W2_Skyla","OCTAVE_VESPER__B2W2_Caitlin","OCTAVE_VESPER__B2W2_N","OCTAVE_VESPER__B2W2_Shauntal","RIVAL_KESTREL__B2W2_Blue","RIVAL_KESTREL__B2W2_Hugh","RIVAL_KESTREL__B2W2_Volkner","WEAVER__B2W2_Erika","WEAVER__B2W2_Gardenia","WEAVER__B2W2_Maid","WENLOW__B2W2_Blaine","WENLOW__B2W2_Gentleman","WENLOW__B2W2_Wattson"]);
-const V85_APNG_VER = "2";
+const V82_BUILT_SET = new Set(["ASHKAAR_EMBER_RIDER__B2W2_Biker","ASHKAAR_EMBER_RIDER__B2W2_Blaine","ASHKAAR_EMBER_RIDER__B2W2_Brycen-Man","ASHKAAR_OFFICER__B2W2_Giovanni","ASHKAAR_OFFICER__B2W2_Lance","ASHKAAR_OFFICER__B2W2_Zinzolin","ASHKAAR_SOLDIER_F__B2W2_Roxanne","ASHKAAR_SOLDIER__B2W2_Chuck","ASHKAAR_SOLDIER__B2W2_Lt_Surge","ASHKAAR_SOLDIER__B2W2_Marshal","HOLLOW_GRUNT_F__B2W2_Roxanne","HOLLOW_GRUNT_M__B2W2_Plasma_Grunt_M","HOLLOW_GRUNT_M__B2W2_Roughneck","HOLLOW_GRUNT_M__B2W2_Shadow_Triad","HROTHGAR__B2W2_Alder","HROTHGAR__B2W2_Drayden","HROTHGAR__B2W2_Lt_Surge","ISENMAR_OFFICER__B2W2_Byron","ISENMAR_OFFICER__B2W2_Clay","ISENMAR_OFFICER__B2W2_Pryce","ISENMAR_SOLDIER_F__B2W2_Roxanne","ISENMAR_SOLDIER_F__B2W2_Winona","ISENMAR_SOLDIER_M__B2W2_Winona","ISENMAR_TRENCHER__B2W2_Byron","LARCH__B2W2_Jasmine","LARCH__B2W2_Lenora","LARCH__B2W2_Veteran_F","LEADER_ANJA__B2W2_Candice","LEADER_ANJA__B2W2_Pryce","LEADER_ANJA__B2W2_Winona","LEADER_BASTIAN__B2W2_Byron","LEADER_BASTIAN__B2W2_Roark","LEADER_BASTIAN__B2W2_Wattson","LEADER_BRANN__B2W2_Alder","LEADER_BRANN__B2W2_Chuck","LEADER_BRANN__B2W2_Drayden","LEADER_CORVIN__B2W2_Brycen","LEADER_CORVIN__B2W2_Janine","LEADER_CORVIN__B2W2_Shadow_Triad","LEADER_CORVIN__ORIGINAL_LORE","LEADER_ILSA__B2W2_Caitlin","LEADER_ILSA__B2W2_Liza","LEADER_ILSA__B2W2_Sabrina","LEADER_MAGNUS__B2W2_Cheren","LEADER_MAGNUS__B2W2_Grimsley","LEADER_MAGNUS__B2W2_Steven","LEADER_NYX__B2W2_Grimsley","LEADER_NYX__B2W2_Janine","LEADER_NYX__B2W2_Shadow_Triad","LEADER_ROOK__B2W2_Benga","LEADER_ROOK__B2W2_Brawly","LEADER_ROOK__B2W2_Marlon","LEADER_SAHAR__B2W2_Clair","LEADER_SAHAR__B2W2_Jasmine","LEADER_SAHAR__B2W2_Winona","LEADER_SIGRUN__B2W2_Clair","LEADER_SIGRUN__B2W2_Cynthia","LEADER_SIGRUN__B2W2_Flannery","LEADER_TAMSIN__B2W2_Burgh","LEADER_TAMSIN__B2W2_Elesa","LEADER_TAMSIN__B2W2_Erika","MERIDIAN_ADMIN__B2W2_Colress","MERIDIAN_ADMIN__B2W2_Emmet","MERIDIAN_ADMIN__B2W2_Morty","MERIDIAN_AGENT_F__B2W2_Ace_Trainer_F","MERIDIAN_AGENT_F__B2W2_Roxanne","MERIDIAN_AGENT_F__B2W2_Scientist_F","MERIDIAN_AGENT_M__B2W2_Depot_Agent","MERIDIAN_AGENT_M__B2W2_Ingo","MERIDIAN_AGENT_M__B2W2_Policeman","MERIDIAN_ASHE__B2W2_Colress","MERIDIAN_ASHE__B2W2_Sabrina","MERIDIAN_ASHE__B2W2_Scientist_F","MERIDIAN_DIRECTORATE__B2W2_Drayden","MERIDIAN_DIRECTORATE__B2W2_Ghetsis","MERIDIAN_DIRECTORATE__B2W2_Giovanni","MERIDIAN_MARCHETTI__B2W2_Clair","MERIDIAN_MARCHETTI__B2W2_Cynthia","MERIDIAN_QUENT__B2W2_Colress","MERIDIAN_QUENT__B2W2_Scientist_M","MERIDIAN_QUENT__BW_Cheren","OCTAVE_SINGER__B2W2_Bianca","OCTAVE_SINGER__B2W2_Lass","OCTAVE_SINGER__B2W2_Skyla","OCTAVE_VESPER__B2W2_Caitlin","OCTAVE_VESPER__B2W2_N","OCTAVE_VESPER__B2W2_Shauntal","RIVAL_KESTREL__B2W2_Blue","RIVAL_KESTREL__B2W2_Hugh","RIVAL_KESTREL__B2W2_Volkner","WEAVER__B2W2_Erika","WEAVER__B2W2_Gardenia","WEAVER__B2W2_Maid","WENLOW__B2W2_Blaine","WENLOW__B2W2_Gentleman","WENLOW__B2W2_Wattson"]);
+const V85_APNG_VER = "3";
 const V80_STORE_KEY = "pf_v82_flipbook_picks_v1";
 const V83_STORE_KEY_W2 = "pf_v83_wave2_flipbook_picks_v1";
 const V84_VERDICT_KEY = "pf_v84_flipbook_verdicts_v1";
@@ -1363,7 +1367,7 @@ function v84UpdateStats() {
   const isW2 = v83Wave === "w2";
   const srcList = isW2 ? V83_PLAN_W2 : V80_PLAN;
   const stMap = isW2 ? v83StateW2 : v80State;
-  let good = 0, tweak = 0, rethink = 0, unrev = 0, notes = 0, origCount = 0;
+  let good = 0, tweak = 0, rethink = 0, unrev = 0, notes = 0, origCount = 0, origLive = 0;
   for (const r of srcList) {
     const rec = v84Verdicts[r.id] || {};
     if (rec.v === "good") good++;
@@ -1372,6 +1376,7 @@ function v84UpdateStats() {
     else unrev++;
     if (rec.note && rec.note.trim()) notes++;
     if ((stMap[r.id] || r.default) === "ORIGINAL_LORE") origCount++;
+    if (V82_BUILT_SET.has(r.id + "__ORIGINAL_LORE")) origLive++;
   }
   const html =
     `<span class="v81-stat">✅ ${good} Good</span>` +
@@ -1386,6 +1391,7 @@ function v84UpdateStats() {
 
   const setT = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
   setT("v81FiltAll", `All (${srcList.length})`);
+  setT("v85FiltOrigLive", `★ Live Original 16p (${origLive})`);
   setT("v85FiltOrig", `✨ Picked Original (${origCount})`);
   setT("v84FiltUnrev", `⬜ Unreviewed (${unrev})`);
   setT("v84FiltGood", `✅ Good / Lock (${good})`);
@@ -1488,6 +1494,7 @@ function v81SetFilter(f) {
   v81Filter = f;
   for (const [id, val] of [
     ["v81FiltAll","all"],
+    ["v85FiltOrigLive","orig_live"],
     ["v85FiltPolished","polished"],
     ["v85FiltRethinkQ","rethink_q"],
     ["v85FiltInstalled","installed"],
@@ -1550,6 +1557,7 @@ function v80RenderPlan() {
     const rec = v84Verdicts[row.id] || {};
     const v = rec.v || "";
     const sel = stMap[row.id] || row.default;
+    if (v81Filter === "orig_live") return V82_BUILT_SET.has(row.id + "__ORIGINAL_LORE");
     if (v81Filter === "polished") return !!V85_POLISHED[row.id];
     if (v81Filter === "rethink_q") return V85_RETHINK_Q.has(row.id) || !!V85_REROLL[row.id];
     if (v81Filter === "installed") return !!V85_INSTALLED[row.id];
@@ -1626,33 +1634,49 @@ function v80RenderPlan() {
       </div>`;
     }).join("");
 
-    // 4th Option Card: Canon-Grounded Original 16-Page Flipbook Concept!
+    // 4th Option Card: LIVE ANIMATED 16-Page Original Lore Flipbook when built (or queued pitch until NB3 resets!)
     const orig = V85_ORIGINAL[row.id];
     const origSel = sel === "ORIGINAL_LORE";
+    const origKey = row.id + "__ORIGINAL_LORE";
+    const hasOrigLive = V82_BUILT_SET.has(origKey);
     const origName = orig ? ("Original: " + orig.title) : "Original Lore Flipbook";
-    const origCardHtml = orig ? `<div class="v81-opt orig-card ${origSel ? "sel" : ""}" data-bwid="ORIGINAL_LORE" data-name="${v84Esc(origName)}" onclick="v80Pick('${row.id}','ORIGINAL_LORE')">
-      <div>
-        <div class="v85-orig-head">
-          <span class="v81-badge orig">✨ ORIGINAL 16p CONCEPT</span>
-          <span style="font-size:9.5px;color:#a78bfa;font-weight:800;">Click to Pick</span>
+    let origCardHtml = "";
+    if (orig && hasOrigLive) {
+      const origApng = "media/battle_anim_v22_apng/" + origKey + ".png?v=" + V85_APNG_VER;
+      origCardHtml = `<div class="v81-opt orig-card orig-live ${origSel ? "sel" : ""}" data-bwid="ORIGINAL_LORE" data-name="${v84Esc(origName)}" onclick="v80Pick('${row.id}','ORIGINAL_LORE')">
+        <div class="v81-stage" style="border-color:rgba(217,70,239,.55);"><img class="v82-apng" data-src="${origApng}" src="${origApng}" width="160" height="160" loading="lazy" alt="${v84Esc(row.label)} Original 16-page flipbook" /></div>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;">
+          <span class="oname" style="font-size:12px;font-weight:900;color:#fdf4ff;">${origSel ? "✓ " : ""}${v84Esc(orig.title)}</span>
+          <span class="v81-badge orig-live">★ ORIGINAL 16p LIVE!</span>
         </div>
-        <div class="v85-orig-title oname">${origSel ? "✓ " : ""}${v84Esc(orig.title)}</div>
-        <div class="v85-orig-beat">${v84Esc(orig.beat)}</div>
-      </div>
-      <div class="v85-orig-lore">📖 ${v84Esc(orig.lore)}</div>
-    </div>` : "";
+        <div class="owhy" style="font-size:10px;color:#e9d5ff;line-height:1.28;">${v84Esc(orig.lore)}</div>
+      </div>`;
+    } else if (orig) {
+      origCardHtml = `<div class="v81-opt orig-card ${origSel ? "sel" : ""}" data-bwid="ORIGINAL_LORE" data-name="${v84Esc(origName)}" onclick="v80Pick('${row.id}','ORIGINAL_LORE')">
+        <div>
+          <div class="v85-orig-head">
+            <span class="v81-badge orig">⏳ ORIGINAL 16p QUEUED</span>
+            <span style="font-size:9.5px;color:#a78bfa;font-weight:800;">~18:38 PST</span>
+          </div>
+          <div class="v85-orig-title oname">${origSel ? "✓ " : ""}${v84Esc(orig.title)}</div>
+          <div class="v85-orig-beat">${v84Esc(orig.beat)}</div>
+        </div>
+        <div class="v85-orig-lore">📖 ${v84Esc(orig.lore)}</div>
+      </div>`;
+    }
 
     let statusBadge = "";
-    if (isInstalled) statusBadge = `<span class="v81-badge installed">🔒 INSTALLED IN GAME</span>`;
+    if (hasOrigLive) statusBadge = `<span class="v81-badge orig-live">★ ORIGINAL 16p FLIPBOOK LIVE!</span>`;
+    else if (isInstalled) statusBadge = `<span class="v81-badge installed">🔒 INSTALLED IN GAME</span>`;
     else if (polishMsg) statusBadge = `<span class="v81-badge polished">✨ POLISHED v2 — RE-CHECK</span>`;
     else if (rerollMsg) statusBadge = `<span class="v81-badge queued">⏳ NB3 RE-ROLL QUEUED</span>`;
-    else if (isRethinkQ) statusBadge = `<span class="v81-badge rethink-hint">🔄 RETHINK — ORIGINAL PITCH READY</span>`;
+    else if (isRethinkQ) statusBadge = `<span class="v81-badge rethink-hint">🔄 RETHINK — ORIGINAL 16p QUEUED</span>`;
     else if (isW2) statusBadge = `<span class="v81-badge refmode">W2 · 4×4 Ready</span>`;
     else statusBadge = `<span class="v81-badge ${allBuilt ? "built" : "queued"}">${builtHere}/${row.picks.length} Flipbooks</span>`;
 
     const fixBanner = polishMsg
       ? `<div class="v85-fix-banner"><strong>✨ Polished v2 Fix:</strong> ${v84Esc(polishMsg)} — inspect the updated APNG above and mark <strong>✅ Good / Lock</strong> when ready to install into game!</div>`
-      : (rerollMsg ? `<div class="v85-fix-banner" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.35);color:#fde68a;"><strong>⏳ NB3 Re-Roll Queued (~18:38 PST):</strong> ${v84Esc(rerollMsg)} (or pick the ✨ Original Lore pitch on the right!)</div>` : "");
+      : (rerollMsg ? `<div class="v85-fix-banner" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.35);color:#fde68a;"><strong>⏳ NB3 Re-Roll Queued (~18:38 PST):</strong> ${v84Esc(rerollMsg)} — plus an Original 16p animation is queued right alongside it!</div>` : "");
 
     const rowCls = [
       "v81-row",
@@ -1686,7 +1710,7 @@ function v80RenderPlan() {
         <button class="v84-vbtn good ${v === "good" ? "active" : ""}" data-v="good" onclick="v84SetVerdict('${row.id}','good')">✅ Good / Lock</button>
         <button class="v84-vbtn tweak ${v === "tweak" ? "active" : ""}" data-v="tweak" onclick="v84SetVerdict('${row.id}','tweak')">🔧 Needs Tweak</button>
         <button class="v84-vbtn rethink ${v === "rethink" ? "active" : ""}" data-v="rethink" onclick="v84SetVerdict('${row.id}','rethink')">🔄 Rethink</button>
-        <input class="v84-note" type="text" value="${v84Esc(rec.note || "")}" placeholder="Optional note on ${v84Esc(row.label)} (e.g. 'build Original concept!', 'polished v2 looks great!', 'tweak...')..." oninput="v84SetNote('${row.id}', this.value)" />
+        <input class="v84-note" type="text" value="${v84Esc(rec.note || "")}" placeholder="Optional note on ${v84Esc(row.label)} (e.g. 'love the Original 16p!', 'polished v2 looks great!', 'tweak...')..." oninput="v84SetNote('${row.id}', this.value)" />
       </div>
     </div>`;
   }).join("");
@@ -1704,7 +1728,7 @@ function v84FormatWaveReport(title, planList, stMap, isW1) {
     if (pid === "ORIGINAL_LORE") {
       const orig = V85_ORIGINAL[row.id];
       nm = "✨ ORIGINAL: " + (orig ? orig.title : "Custom Lore Animation");
-      status = " [CUSTOM ORIGINAL 16p]";
+      status = V82_BUILT_SET.has(row.id + "__ORIGINAL_LORE") ? " [ORIGINAL 16p LIVE]" : " [ORIGINAL 16p QUEUED]";
     } else {
       nm = bwMap[pid] ? bwMap[pid].name : pid;
       if (isW1) {
@@ -1775,7 +1799,7 @@ function v85Init() {
       const el = document.getElementById(id);
       if (el) el.style.display = v80BrowserVisible ? "" : "none";
     }
-  } catch(e) { console.error("V85 init error:", e); }
+  } catch(e) { console.error("V86 init error:", e); }
 }
 v85Init();
 setTimeout(v85Init, 120);
