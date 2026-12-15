@@ -13,6 +13,7 @@
 The review of `bcd5f75a..e3741299` found the game still playing the old story after the first hour, seven red checks,
 and layers, specs and built maps out of step. Section letters are the review's.
 
+- [x] **(Reuben 2026-12-14 18:14/18:50)** Level caps redone; every act opens on a multiple of 5 (25, 45, 60, 75, 85). `design/LEVEL_CURVE.md`; SPINE Revision 28. Gemini: REVIEW.md "2026-12-14, night".
 - [ ] **(Reuben)** A4: Brann's locked fight lost its Mega in `758ee4d0`. Restore it, or lift the lock.
 - [ ] **(Reuben)** B3: port the reboot into the staged Chapters 3 to 16 as a change list, or restage from the thinner reboot scripts.
 - [ ] **(Reuben)** D: should one loss to Kestrel in twenty chapters lock the golden ending? B7: pillars 1 and 8 against the Hard and Ruin work.

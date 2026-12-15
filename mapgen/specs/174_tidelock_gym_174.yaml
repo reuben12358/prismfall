@@ -41,8 +41,7 @@ events:
     - if: pfm?(:ch4_gym3_tried)
       then:
       - '\pf[MARISOL,happy,,Marisol]Marisol: Back in the water! That''s the spirit. That''s the ONLY spirit.'
-      - &id001
-        if: 'Prismfall.gym_battle(pfm_gym(:LEADER_MARISOL), double: false)'
+      - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_MARISOL), double: false)'
         then:
         - '\pf[MARISOL,happy,,Marisol]Marisol: ...'
         - 'Marisol: HA! Tides take it, you rode it both ways!'
@@ -61,7 +60,7 @@ events:
         - 'Marisol: Never went to chapel in his life.'
         - {script: 'pbReceiveItem(:TM03)'}
         - '\pf[MARISOL,happy,,Marisol]Marisol: Water Pulse. Hits like a wave, leaves ''em seasick.'
-        - 'Marisol: And that badge is the Guild''s word, and the Accord''s, that Pokémon up to level forty-four will heed you.'
+        - 'Marisol: And that badge is the Guild''s word, and the Accord''s, that Pokémon up to level forty will heed you.'
         - 'Marisol: Come up on the quay. I''m buying you an eel.'
         - 'Marisol: I''m buying the whole quay an eel.'
         - var: [CH4_STEP, 6]
@@ -88,7 +87,32 @@ events:
       - '\pf[MARISOL,smug,,Marisol]Marisol: The Ebb runs both ways. Always has. Lately it can''t decide.'
       - 'Marisol: My river, my rules.'
       - 'Marisol: Water lifts what floats and drowns what doesn''t. So float, kid!'
-      - *id001
+      - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_MARISOL), double: false)'
+        then:
+        - '\pf[MARISOL,happy,,Marisol]Marisol: ...'
+        - 'Marisol: HA! Tides take it, you rode it both ways!'
+        - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_MARISOL))'}
+        - You received the TIDETURN BADGE.
+        - {script: 'pbSEPlay("Anim/HealBell", 70, 80); pbWait(0.5)
+
+            pbSEPlay("Anim/HealBell", 70, 95); pbWait(0.5)
+
+            pbSEPlay("Anim/HealBell", 80, 55); pbWait(0.8)
+
+            pfm_flash(255, 240, 200, 10, 50)'}
+        - {wait: 24}
+        - '\pf[MARISOL,shocked,,Marisol]Marisol: ...Your box is singing.'
+        - 'Marisol: My da had a harmonium. Played three notes like that and called it a hymn.'
+        - 'Marisol: Never went to chapel in his life.'
+        - {script: 'pbReceiveItem(:TM03)'}
+        - '\pf[MARISOL,happy,,Marisol]Marisol: Water Pulse. Hits like a wave, leaves ''em seasick.'
+        - 'Marisol: And that badge is the Guild''s word, and the Accord''s, that Pokémon up to level forty will heed you.'
+        - 'Marisol: Come up on the quay. I''m buying you an eel.'
+        - 'Marisol: I''m buying the whole quay an eel.'
+        - var: [CH4_STEP, 6]
+        - selfswitch: [A, true]
+        - {se: Door exit}
+        - transfer: {map: 160, x: 46, y: 14, dir: down}
     trigger: action
     move: fixed
     graphic: {sprite: MARISOL, dir: down}

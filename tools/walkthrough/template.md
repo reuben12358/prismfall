@@ -36,18 +36,18 @@ Each chapter follows the same structure, in the order you meet it:
 | **Game Overs** | **25 / 25 live** | 23 canonical Main-Route Game Overs + 2 Ruin-exclusive Game Overs (`GO_R_WELCOME_BEHIND`, `GO_R_KNEEL`), tracked cross-save in `Prismfall_Ledger.txt`. |
 | **Trainers & Bosses** | **2,203 compiled** | 2,199 in `pbs/trainers.txt` + 4 in `pbs/trainers_trials.txt`, plus 17 multi-bar boss modules (`101..117_Boss_*.rb`), including Act V Kestrel Secret Dual-Timeline Gauntlet (`117`) and 7 Ruin Gauntlets (`038_RuinGauntlets.rb`). |
 
-## Level caps (`plugins/Prismfall Core/001_Config.rb`; the order since 2026-12-14, SPINE Revision 27)
+## Level caps (`plugins/Prismfall Core/001_Config.rb`; the order and the curve since 2026-12-14, SPINE Revisions 27–28)
 
-Prismfall Core enforces a hard level cap on every difficulty: at or above the cap your Pokémon gain no Exp, Rare Candies and EXP Candies stop working, Day Care stops levelling, and on Standard and Hard a Pokémon above the cap may disobey. Each Warden's ace sits exactly at that gym's cap.
+Prismfall Core enforces a hard level cap on every difficulty: at or above the cap your Pokémon gain no Exp, Rare Candies and EXP Candies stop working, Day Care stops levelling, and on Standard and Hard a Pokémon above the cap may disobey. Every act opens on a cap that is a multiple of 5 (Act I 25, II 45, III 60, IV 75, V 85). Dorian's to Rook's aces sit exactly at their gym's cap; from Sahar on the ace sits 1–4 over it (Reborn and Rejuvenation do the same). `design/LEVEL_CURVE.md` has the curve and what moved with it.
 
 | Badges held | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 (Festival) | Champion (Post-Game) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Cap** | **25** | **35** | **40** | **44** | **48** | **52** | **56** | **58** | **60** | **64** | **68** | **72** | **76** | **80** | **83** | **86** | **88** | **90** | **95** | **100** |
+| **Cap** | **25** | **30** | **35** | **40** | **45** | **49** | **53** | **57** | **60** | **64** | **68** | **72** | **75** | **78** | **81** | **83** | **85** | **90** | **95** | **100** |
 | Next Warden | Dorian | Tamsin | Marisol | Rook | Sahar | Corvin | Brann | Kaito | Juno | Anja | Odessa | Ilsa | Bastian | Ysolde | Magnus | Nyx | Celestine | Sigrun | Festival | Post-Game |
-| Chapter | Ch1–2 | Ch3 | Ch4 | Ch5–6 | Ch6 | Ch7 | Ch8 | Ch9 | Ch10 | Ch11 | Ch12 | Ch13 | Ch14 | Ch15 | Ch16 | Ch17 | Ch18 | Ch19 | Ch20–21 | Ch22+ |
+| Chapter | Ch1–2 | Ch3 | Ch4 | Ch5 | Ch6 | Ch7 | Ch8 | Ch9 | Ch10 | Ch11 | Ch12 | Ch13 | Ch14 | Ch15 | Ch16 | Ch17 | Ch18 | Ch19 | Ch20–21 | Ch22+ |
 
-- **Chapter 5 has no gym:** Earning Badge 3 (Marisol) in Ch4 raises your cap to **44**, which carries through the Ch5 Lumen Shatter climax and into Ch6 (Darkened Lumen, Gym 4 Rook Calder); Sahar (Gym 5) closes Ch6. Chapter 9 has two: Brann at the Cindervault opens it, Kaito at Ironreach (cap 58) closes it.
-- **Optional fights keep pace with your cap (from Act II on):** side-quest fights, cameo fights and Bob of Lantern Isle each have a home cap, the cap of the chapter they first open up in (Bob: Chapter 9, Cap 58). Take one on with a higher cap, first try or a comeback, and the whole team has gained the difference (to Lv 100 at most; `plugins/Prismfall Core/042_CapLock.rb`). Gyms, rivals, story fights and route trainers are never touched, and nor are Act I side quests.
+- **One Warden per chapter from Chapter 2 on:** Dorian closes Ch2, then Chapter *c* leads to Gym *c* − 1. Rook (Gym 4, cap **40**) is fought in the middle of Ch5, before the Luminescence Gala, so the Gala, the Shatter and Valen are played at Sahar's cap **45**; Ch6 is Duneholt (Sahar), Ch8 the Cindervault (Brann), Ch9 Ironreach (Kaito, cap **57**).
+- **Optional fights keep pace with your cap (from Act II on):** side-quest fights, cameo fights and Bob of Lantern Isle each have a home cap, the cap of the chapter they first open up in (Bob: Chapter 9, Cap 57). Take one on with a higher cap, first try or a comeback, and the whole team has gained the difference (to Lv 100 at most; `plugins/Prismfall Core/042_CapLock.rb`). Gyms, rivals, story fights and route trainers are never touched, and nor are Act I side quests.
 - **Festival of Champions (Ch20–21):** Player Cap stays **95** across the entire tournament (`R16`, `QF`, `SF`, **Grand Final Valen Lv 100**, **Hijack Voss Lv 100**, and **18-Plate Arceus Lv 100**). Becoming Champion (`S160 POSTGAME`) unlocks **Cap 100** for the Post-Game!
 
 ## Difficulty modes

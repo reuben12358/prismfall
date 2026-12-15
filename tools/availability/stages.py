@@ -8,7 +8,7 @@ again. Acts follow design/CHAPTER_BEATS.md and maps.json's `act`: I = segments 0
 II = 4-7 (Duneholt to Ironreach), III = 8-11 (Verdance to Lucent), IV = 12-15 (Cragholm to Underveil),
 V = 16-18 (Gloaming, Wyrmrest, the Festival), 19 = post-game.
 """
-GYM_CAPS = [25, 35, 40, 44, 48, 52, 56, 58, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90]
+GYM_CAPS = [25, 30, 35, 40, 45, 49, 53, 57, 60, 64, 68, 72, 75, 78, 81, 83, 85, 90]
 FESTIVAL_CAP, POSTGAME_CAP, POSTGAME = 95, 100, 19
 ACTS = {1: 'Act I', 2: 'Act II', 3: 'Act III', 4: 'Act IV', 5: 'Act V', 6: 'post-game'}
 

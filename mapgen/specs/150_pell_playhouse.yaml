@@ -3271,7 +3271,7 @@ events:
       - script: pbReceiveItem(:TM10)
       - '\pf[DORIAN,neutral]Dorian: Work Up. Every great performance begins before the curtain rises. Warm up well — the second
         act only gets louder.'
-      - '\pf[DORIAN,neutral]Dorian: That badge is the Accord''s word that Pokémon up to level thirty-five will heed you. Briarwick''s
+      - '\pf[DORIAN,neutral]Dorian: That badge is the Accord''s word that Pokémon up to level thirty will heed you. Briarwick''s
         will let you cut the dead wood, when you''ve earned it. They have a man for that.'
       - (The troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.)
       - '\pf[DORIAN,happy]Dorian: And one more gift, from the whole company. Forty auditions. Never cast. A tragedy in a ruff.'

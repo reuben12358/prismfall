@@ -10,8 +10,8 @@ The game enforces the floors (2026-12-14): a whole evolution line arrives in the
 
 | Act | Stages | S | A | B | C | D | of them Velmoran |
 |---|---|---|---|---|---|---|---|
-| Act I | 0-3 | 0 | 4 | 2 | 0 | 238 | 13 |
-| Act II | 4-7 | 0 | 1 | 0 | 37 | 102 | 15 |
+| Act I | 0-3 | 0 | 4 | 2 | 0 | 236 | 13 |
+| Act II | 4-7 | 0 | 1 | 0 | 37 | 104 | 15 |
 | Act III | 8-11 | 0 | 0 | 59 | 6 | 76 | 0 |
 | Act IV | 12-15 | 1 | 82 | 13 | 8 | 113 | 0 |
 | Act V | 16-18 | 15 | 6 | 3 | 1 | 20 | 0 |
@@ -105,9 +105,9 @@ Each fully evolved Velmoran form against the regular fully evolved Pokémon (no 
 | Kricketune (Velmoran) | 384 | 2.67 | D | Dunsparce D, Spinda D, Chimecho D, Castform D, Azumarill A, Lunatone D | 0 |
 | Ledian (Velmoran) | 390 | 2.57 | D | Togedemaru B, Raticate D, Squawkabilly D, Lokix B, Beedrill D, Primeape B | 2 |
 | Noctowl (Velmoran) | 452 | 3.36 | D | Lunatone D, Noctowl D, Clefable A, Chimecho D, Jellicent A, Vaporeon A | 0 |
-| Seaking (Velmoran) | 450 | 3.02 | D | Garbodor D, Solrock D, Seaking D, Drednaw C, Mightyena D, Sawsbuck D | 1 |
+| Seaking (Velmoran) | 450 | 3.02 | D | Garbodor D, Solrock D, Seaking D, Drednaw C, Mightyena D, Sawsbuck D | 2 |
 | Sunflora (Velmoran) | 425 | 2.87 | D | Sunflora D, Beheeyem D, Rabsca D, Drampa D, Aromatisse B, Shiinotic D | 4 |
-| Swanna (Velmoran) | 473 | 3.36 | D | Masquerain D, Lilligant C, Sigilyph C, Venomoth B, Thievul D, Cherrim D | 1 |
+| Swanna (Velmoran) | 473 | 3.36 | D | Masquerain D, Lilligant C, Sigilyph C, Venomoth B, Thievul D, Cherrim D | 2 |
 | Swoobat (Velmoran) | 425 | 2.73 | D | Cherrim D, Venomoth B, Vivillon D, Oricorio D, Masquerain D, Dedenne D | 1 |
 | Tropius (Velmoran) | 460 | 3.41 | D | Stunfisk D, Aromatisse B, Musharna D, Bellibolt D, Tropius D, Jellicent A | 4 |
 

@@ -44,7 +44,7 @@ module Prismfall
       say("Bob: In you get, the diving bell's round the back! I'm ready! Are you ready?")
       setBattleRule("field", :UNDERWATER)
       setBattleRule("canLose")
-      # Optional fight: come back stronger and so is his crew (Prismfall Core 042_CapLock.rb; SQ_BOB is Chapter 9, Lv 56).
+      # Optional fight: come back stronger and so is his crew (Prismfall Core 042_CapLock.rb; SQ_BOB is Chapter 9, Lv 57).
       if Prismfall::CapLock.optional_quest(QUEST) { TrainerBattle.start(:SAILOR, "Bob") }
         say("Bob: Barnacles! You beat the whole crew!")
         say("Bob: Mr. Krabs says that makes you a paying customer. He only says nice things about paying customers.")

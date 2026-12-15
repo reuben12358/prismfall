@@ -551,7 +551,7 @@ G6_WIN = [
     N('Corvin', "Not by me. I'm busy."),
     S('pbReceiveItem(:TM06)'),
     N('Corvin', "Poison Jab. Close in, quick, and they go home feeling worse."),
-    N('Corvin', "It's the bedside manner I was never taught. And that badge says Pokémon up to level fifty-six will heed you."),
+    N('Corvin', "It's the bedside manner I was never taught. And that badge says Pokémon up to level fifty-three will heed you."),
     N('Corvin', "The ferrymen will teach yours Surf. Lake Sallow's that way."),
     N('Corvin', "Cindervault's past it. Don't drink the lake either."),
     IF('$game_switches[333]', [N('Corvin', "...And Wenlow told me you measured for the Quiet Alcove too. Four and nine isn't easy. Thank you. Don't tell him I said that.")]),

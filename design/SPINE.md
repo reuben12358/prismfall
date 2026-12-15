@@ -1,5 +1,9 @@
 # PROJECT SPINE — "Pokémon Prismfall" (working title)
 
+## >>> REVISION 28 (user, 2026-12-14 18:14 and 18:50): the level caps redone; every act opens on a multiple of 5 <<<
+- **Caps:** "redo the level caps" / "starting acts with a level cap that is divisible by 5". Dorian 25, Tamsin 30, Marisol 35, Rook 40 | Sahar 45, Corvin 49, Brann 53, Kaito 57 | Juno 60, Anja 64, Odessa 68, Ilsa 72 | Bastian 75, Ysolde 78, Magnus 81, Nyx 83 | Celestine 85, Sigrun 90; the Festival 95, after the Champion 100. +5 a gym through Act I (Reborn, Rejuvenation), about +4 through Acts II–III, +2–3 through Act IV. Supersedes Revision 27's caps (25, 35, 40, 44, 48, 52, 56, 58, ...). Wild tables and route trainers already sat on this curve; Wardens, rivals and story bosses tuned to the old caps moved with them (`design/LEVEL_CURVE.md`).
+- **Chapters and gyms:** Chapter *c* leads to Gym *c* − 1 from Chapter 3 on (Dorian closes Ch2). Rook is fought in the middle of Ch5, before the Gala, so Ch6 (Duneholt) opens at Sahar's cap; Cap Lock's chapter caps follow.
+
 ## >>> REVISION 27 (user, 2026-12-14 16:00): Dorian is Gym 1 again, whole lines by act, Velmoran forms rated <<<
 - **Gym order:** "move kaito back to wherever he was and put dorian as the first gym leader with the cap being 25". Dorian 1 (Saltmere, cap 25) ... Brann 7 (56), Kaito 8 (Ironreach, Colosseum, 58), Juno 9 (60) on unchanged. Supersedes the 2026-12-07 reboot's Gym 1 Kaito (Ferrow's Landing, cap 20): his Accord Proving Ring is a dojo with an optional spar against his rookies. A map's `segment` is the badges held there again.
 - **No evolution gate:** "i hate this idea of gatekeeping evolutions" / "balance strictly from late game form strength". A whole evolution line comes in the act its strongest member's band opens in (C 4, B 8, A 12, S 16 Warden Seals; `design/line_floors.json`); the early tables it leaves are refilled with Pokémon whose whole line belongs there (`tools/availability/wild_floors.py`). Replaces Revision 26's evolution floors.
@@ -338,27 +342,27 @@ objection to `/home/claude/fangame/design/SPINE_FEEDBACK.md` (append, don't over
 | IV | The Drowned Crown | 13–16 |
 | V | Sovereign | 17–18 + Festival of Champions |
 
-## The 18 Gyms (LOCKED: order, type, city, leader, field ID, level cap)
+## The 18 Gyms (LOCKED: order, type, city, leader, field ID; level caps as of Revision 28)
 | # | Type | City | Warden | Signature field ID | Level cap |
 |---|---|---|---|---|---|
-| 1 | Normal | Saltmere | Dorian Pell | `:GRAND_STAGE` | 15 |
-| 2 | Bug | Briarwick | Tamsin Loom | `:SILKWOOD` | 19 |
-| 3 | Water | Ebbmouth | Marisol Reyes | `:WATER_SURFACE` | 23 |
-| 4 | Electric | Lumen City | Rook Calder | `:NEON_GRID` | 27 |
-| 5 | Ground | Duneholt | Sahar Ostrand | `:DESERT` | 31 |
-| 6 | Poison | Mirefen | Corvin Mott | `:CORROSIVE_MIRE` | 35 |
-| 7 | Fire | Cindervault | Brann Holloway | `:VOLCANIC` | 39 |
-| 8 | Fighting | Ironreach | Kaito Ren | `:COLOSSEUM` | 43 |
-| 9 | Grass | Verdance | Juno Hale (succeeds Rowan Ashby) | `:FLOWER_GARDEN` | 47 |
-| 10 | Ice | Rimeholt | Anja Sorrel | `:FROZEN_LAKE` | 51 |
-| 11 | Flying | Skyreach | Odessa Gale | `:STORMFRONT` | 55 |
-| 12 | Psychic | Lucent | Ilsa Marr | `:MINDSCAPE` | 59 |
-| 13 | Rock | Cragholm | Bastian Ore | `:CRYSTAL_CAVERN` | 63 |
-| 14 | Ghost | Gravenmoor | Ysolde Ashgrave | `:HOLLOW_CATHEDRAL` | 67 |
-| 15 | Steel | Cogsworth | Magnus Strade | `:FACTORY` | 71 |
-| 16 | Dark | Underveil | Nyx Calloway | `:NEW_MOON` | 75 |
-| 17 | Fairy | Gloaming | Celestine Aubade | `:FAIRY_TALE` | 80 |
-| 18 | Dragon | Wyrmrest | Sigrun Ashfall | `:DRAGONS_DEN` | 85 |
+| 1 | Normal | Saltmere | Dorian Pell | `:GRAND_STAGE` | 25 |
+| 2 | Bug | Briarwick | Tamsin Loom | `:SILKWOOD` | 30 |
+| 3 | Water | Ebbmouth | Marisol Reyes | `:WATER_SURFACE` | 35 |
+| 4 | Electric | Lumen City | Rook Calder | `:NEON_GRID` | 40 |
+| 5 | Ground | Duneholt | Sahar Ostrand | `:DESERT` | 45 |
+| 6 | Poison | Mirefen | Corvin Mott | `:CORROSIVE_MIRE` | 49 |
+| 7 | Fire | Cindervault | Brann Holloway | `:VOLCANIC` | 53 |
+| 8 | Fighting | Ironreach | Kaito Ren | `:COLOSSEUM` | 57 |
+| 9 | Grass | Verdance | Juno Hale (succeeds Rowan Ashby) | `:FLOWER_GARDEN` | 60 |
+| 10 | Ice | Rimeholt | Anja Sorrel | `:FROZEN_LAKE` | 64 |
+| 11 | Flying | Skyreach | Odessa Gale | `:STORMFRONT` | 68 |
+| 12 | Psychic | Lucent | Ilsa Marr | `:MINDSCAPE` | 72 |
+| 13 | Rock | Cragholm | Bastian Ore | `:CRYSTAL_CAVERN` | 75 |
+| 14 | Ghost | Gravenmoor | Ysolde Ashgrave | `:HOLLOW_CATHEDRAL` | 78 |
+| 15 | Steel | Cogsworth | Magnus Strade | `:FACTORY` | 81 |
+| 16 | Dark | Underveil | Nyx Calloway | `:NEW_MOON` | 83 |
+| 17 | Fairy | Gloaming | Celestine Aubade | `:FAIRY_TALE` | 85 |
+| 18 | Dragon | Wyrmrest | Sigrun Ashfall | `:DRAGONS_DEN` | 90 |
 
 Festival of Champions caps rise per round to match that round's ace: R16 90, QF 92, SF 94, Final 96, Hijack + Arceus 100.
 

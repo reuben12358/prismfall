@@ -29,22 +29,22 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   But nothing happened!
   Camerupt used Earth Power!
   Magma erupted from below!
-    HP Chansey (foe): 388 -> 228 / 388
+    HP Chansey (foe): 388 -> 225 / 388
   (end of round)
   The volcano erupted!
-    HP Chansey (foe): 228 -> 179 / 388
+    HP Chansey (foe): 225 -> 176 / 388
   Lava rained down around the wild Chansey!
   Camerupt rode the eruption!
     (anim: StatUp)
   Camerupt's Special Attack rose!
 
 --- Turn 2 ---
-  [Camerupt 172/172 | Chansey 179/388]
+  [Camerupt 172/172 | Chansey 176/388]
   The wild Chansey used Splash!
   But nothing happened!
   Camerupt used Flamethrower!
   Camerupt drew fire up from the magma!
-    HP Chansey (foe): 179 -> 0 / 388
+    HP Chansey (foe): 176 -> 0 / 388
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Camerupt got 4741 Exp. Points!
@@ -318,7 +318,7 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
   field: VOLCANIC | weather: None | terrain: None
   You are challenged by Forgemaster Brann!
   Forgemaster Brann sent out Camerupt!
-    >> sent out (foe): Camerupt Lv.54 @CAMERUPTITE [MAGMAARMOR]
+    >> sent out (foe): Camerupt Lv.51 @CAMERUPTITE [MAGMAARMOR]
   Go! Blissey!
     >> sent out (player): Blissey Lv.39 @LEFTOVERS [NATURALCURE]
 ## FIELD CHANGE: NONE -> VOLCANIC
@@ -328,14 +328,14 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
   The opposing Camerupt's Defense rose!
 
 --- Turn 1 ---
-  [Blissey 259/259 | Camerupt 190/190]
+  [Blissey 259/259 | Camerupt 180/180]
   The opposing Camerupt's Cameruptite is reacting to Forgemaster Brann's Mega Ring!
     (anim: MegaEvolution)
     (anim: MegaEvolution2)
   The opposing Camerupt has Mega Evolved into Mega Camerupt!
   The opposing Camerupt's Mega Evolution stirred the magma... the volcano is about to erupt!
   Blissey used Seismic Toss!
-    HP Camerupt (foe): 190 -> 151 / 190
+    HP Camerupt (foe): 180 -> 141 / 180
   The opposing Camerupt used Lava Plume!
   The opposing Camerupt drew fire up from the magma!
   The lava surged up with the opposing Camerupt!

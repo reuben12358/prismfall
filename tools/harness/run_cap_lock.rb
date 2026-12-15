@@ -37,19 +37,19 @@ $prismfall = Prismfall::SaveState.new
 Prismfall.set_difficulty(:STANDARD)
 CL = Prismfall::CapLock
 
-check("chapter caps follow the walkthrough table (Ch4 40, Ch5 44, Ch6 44, Ch9 58, Ch16 83, Ch19 90, Ch20 95, Ch22 100)",
-      [4, 5, 6, 9, 16, 19, 20, 22].map { |c| CL.chapter_cap(c) } == [40, 44, 44, 58, 83, 90, 95, 100],
+check("chapter caps follow the walkthrough table (Ch4 35, Ch5 40, Ch6 45, Ch9 57, Ch16 81, Ch19 90, Ch20 95, Ch22 100)",
+      [4, 5, 6, 9, 16, 19, 20, 22].map { |c| CL.chapter_cap(c) } == [35, 40, 45, 57, 81, 90, 95, 100],
       [4, 5, 6, 9, 16, 19, 20, 22].map { |c| CL.chapter_cap(c) }.inspect)
 
 # Bob
 bob = pbs_levels(:SAILOR, "Bob", 0)
-check("Bob's home is Chapter 9's cap, Lv 58", CL.quest_home(:SQ_BOB) == [58, 9], CL.quest_home(:SQ_BOB).inspect)
+check("Bob's home is Chapter 9's cap, Lv 57", CL.quest_home(:SQ_BOB) == [57, 9], CL.quest_home(:SQ_BOB).inspect)
 badges!(6)
-check("at cap 56 (Lantern Isle opens) he's as built: #{bob.inspect}", bob_now == bob)
+check("at cap 53 (Lantern Isle opens) he's as built: #{bob.inspect}", bob_now == bob)
 badges!(7)
-check("at cap 58 he's as built", bob_now == bob)
+check("at cap 57 he's as built", bob_now == bob)
 badges!(11)
-check("at cap 72, 14 levels up (first visit or a comeback alike): #{bob_now.inspect}", bob_now == bob.map { |l| l + 14 })
+check("at cap 72, 15 levels up (first visit or a comeback alike): #{bob_now.inspect}", bob_now == bob.map { |l| l + 15 })
 tr = CL.optional_quest(:SQ_BOB) { pbLoadTrainer(:SAILOR, "Bob", 0) }
 check("  same crew, names, moves and items",
       tr.party.map { |p| [p.species, p.name, p.moves.map(&:id), p.item_id] } ==
@@ -60,13 +60,13 @@ check("  stats are the new level's, at full HP",
 check("  Jellyfish is still female", tr.party.find { |p| p.species == :JELLICENT }&.female?)
 Prismfall.set_difficulty(:HARD)
 hard = pbs_levels(:SAILOR, "Bob", 100)
-check("Hard: his Hard team, 14 up", bob_now == hard.map { |l| l + 14 })
+check("Hard: his Hard team, 15 up", bob_now == hard.map { |l| l + 15 })
 Prismfall.set_difficulty(:CASUAL)
-check("Casual: his Casual team, 14 up", bob_now == pbs_levels(:SAILOR, "Bob", 200).map { |l| l + 14 })
+check("Casual: his Casual team, 15 up", bob_now == pbs_levels(:SAILOR, "Bob", 200).map { |l| l + 15 })
 Prismfall.set_difficulty(:HARD)
 badges!(18)
 Prismfall::LevelCap.unlock_finale!
-check("after the Champion (cap 100) the Hard team tops out at Lv 100", bob_now == hard.map { |l| [l + 42, 100].min },
+check("after the Champion (cap 100) the Hard team tops out at Lv 100", bob_now == hard.map { |l| [l + 43, 100].min },
       bob_now.inspect)
 Prismfall::LevelCap.lock_finale!
 Prismfall.set_difficulty(:STANDARD)
@@ -86,7 +86,7 @@ check("every trainer fought outside an optional fight is as built at cap 90 (gym
 
 # Side quests
 check("Ashkaar Ashes (Chapter 8, badges >= 8 since its Houndour moved to Act III): home 60", CL.quest_home(:AS_ASHES) == [60, 8], CL.quest_home(:AS_ASHES).inspect)
-check("Shiv (Chapter 18 = 88, but badges >= 17 = 90): home 90", CL.quest_home(:AN_SHIV) == [90, 18], CL.quest_home(:AN_SHIV).inspect)
+check("Shiv (Chapter 18 = 85, but badges >= 17 = 90): home 90", CL.quest_home(:AN_SHIV) == [90, 18], CL.quest_home(:AN_SHIV).inspect)
 ser = pbs_levels(:MERIDIAN_DIRECTORATE, "Sergeant", 6)
 badges!(8)
 check("the Ashes Sergeant at cap 60: as built #{ser.inspect}",
@@ -115,13 +115,13 @@ check("a side quest's scene runs under its home (Chapter 12 = 68, badges >= 11 =
 check("  and nothing is left running after it", CL.context.nil?)
 
 # Cameo fights
-check("Garret's cameo takes his side quest's home (Chapter 9, Lv 58)", CL.cameo_home(:FESTIVAL_GARRET, "Garret", 1) == [58, 9],
+check("Garret's cameo takes his side quest's home (Chapter 9, Lv 57)", CL.cameo_home(:FESTIVAL_GARRET, "Garret", 1) == [57, 9],
       CL.cameo_home(:FESTIVAL_GARRET, "Garret", 1).inspect)
 check("Nova's cameo (no quest) goes by her top level: Lv 90", CL.cameo_home(:FESTIVAL_NOVA, "Nova", 1) == [90, nil],
       CL.cameo_home(:FESTIVAL_NOVA, "Nova", 1).inspect)
 garret = pbs_levels(:FESTIVAL_GARRET, "Garret", 1)
 badges!(12)
-check("Garret at cap 76: 18 levels up", levels(CL.optional_cameo(:FESTIVAL_GARRET, "Garret", 1) {
+check("Garret at cap 75: 18 levels up", levels(CL.optional_cameo(:FESTIVAL_GARRET, "Garret", 1) {
   pbLoadTrainer(:FESTIVAL_GARRET, "Garret", 1) }) == garret.map { |l| l + 18 })
 inner = CL.optional_quest(:AS_ASHES) { CL.optional_cameo(:FESTIVAL_NOVA, "Nova", 1) { CL.context } }
 check("a cameo fought inside a quest scene keeps the quest's home", inner == [60, 8], inner.inspect)

@@ -77,7 +77,7 @@ events:
       - {script: 'pbReceiveItem(:TM57)'}
       - {script: 'pbReceiveItem(:TM70)'}
       - '\pf[ROOK,neutral]Rook: Charge Beam: builds spark while you stay on the offensive. Flash, so you can see in the places I can''t. And that badge means Pokémon
-        up to level forty-eight''ll heed you.'
+        up to level forty-five''ll heed you.'
       - '\pf[ROOK,happy]Rook: You''re coming to the gala, right? I have to stand next to the Chair and smile for ninety minutes. Come and stand next to me so I''ve
         got somebody to smile AT.'
       - var: [CH5_STEP, 6]

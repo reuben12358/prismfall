@@ -29,11 +29,13 @@ def check(name, ok, detail = nil)
   ok
 end
 def section(t); puts "--- #{t}"; end
+# Natures pinned (2026-12-14): an unset nature came from whatever the RNG was left at by the battles before, so a level
+# change in one fight reshuffled the next one's team (the Hijack's Plates check went from two Plate turns to one).
 def strong_team(n = 6)
   $player.party = [[:GARCHOMP, [:EARTHQUAKE, :DRAGONCLAW, :STONEEDGE, :IRONHEAD]], [:TYRANITAR, [:CRUNCH, :STONEEDGE, :EARTHQUAKE, :ICEPUNCH]],
                    [:SCIZOR, [:BULLETPUNCH, :XSCISSOR, :UTURN, :SUPERPOWER]], [:HYDREIGON, [:DARKPULSE, :DRAGONPULSE, :FLAMETHROWER, :EARTHPOWER]],
                    [:VOLCARONA, [:BUGBUZZ, :FIERYDANCE, :GIGADRAIN, :HURRICANE]], [:AEGISLASH, [:SHADOWBALL, :FLASHCANNON, :SHADOWSNEAK, :SACREDSWORD]]].first(n).map do |sp, mv|
-    p = Pokemon.new(sp, 100); GameData::Stat.each_main { |s| p.iv[s.id] = 31 }; p.ev[:HP] = 252; p.ev[:SPEED] = 252; p.item = :LEFTOVERS; p.forget_all_moves; mv.each { |m| p.learn_move(m) }; p.calc_stats; p
+    p = Pokemon.new(sp, 100); p.nature = :HARDY; GameData::Stat.each_main { |s| p.iv[s.id] = 31 }; p.ev[:HP] = 252; p.ev[:SPEED] = 252; p.item = :LEFTOVERS; p.forget_all_moves; mv.each { |m| p.learn_move(m) }; p.calc_stats; p
   end
 end
 # Engine error popups that start inside third-party AI scoring (the Gen 9 Pack's "AI New Move Rankings" raises on

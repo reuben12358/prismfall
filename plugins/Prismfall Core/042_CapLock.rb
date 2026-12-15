@@ -10,7 +10,7 @@
 # An optional fight has a home cap: the cap you hold when it first opens up. Take it on with a higher cap and every
 # Pokémon on the team gains the difference in levels (Lv 100 at most); never fewer than built. Whether you lost and
 # came back or walked past it the first time makes no difference. Mandatory fights (gyms, rivals, story, route
-# trainers) are never touched, and nor is an optional fight that opens in Act I (Chapters 1-5, home below Rook's 44).
+# trainers) are never touched, and nor is an optional fight that opens in Act I (Chapters 1-5, home below Rook's 40).
 # Caps are the badge caps (Prismfall::LevelCap.base_cap), so difficulty bonuses, story overrides and the no-caps
 # password don't move anything.
 #
@@ -18,7 +18,7 @@
 #   - Side quests (Prismfall Trials): every trainer fought while one of the quest's scenes runs (its :trainer and
 #     :gauntlet steps, the Octave's chained battles, anything else a scene starts). Home = the cap in the quest's
 #     :chapter ("story chapter it first becomes reachable in"), or the cap its :unlock "badges >= N" gives if that is
-#     later. Bob of Lantern Isle is SQ_BOB, Chapter 9: Lv 58.
+#     later. Bob of Lantern Isle is SQ_BOB, Chapter 9: Lv 57.
 #   - Cameo fights (Prismfall.cameo_battle): the home of the side quest that fights that cameo, or, for a cameo no
 #     quest fights, the first cap at or above the cameo's top level.
 #
@@ -58,16 +58,18 @@ module Prismfall
       return GYMS[[n, 0].max][:cap]
     end
 
-    # The cap you hold in a chapter (design/WALKTHROUGH.md, "Level caps"), by where its gym is fought (2026-12-14
-    # order): Chapters 1-2 lead to Dorian (Gym 1, in Saltmere at the end of Ch2), 3 to Tamsin, 4 to Marisol, 5 and 6
-    # open on Rook (the Lumen Shatter, then the Darkened Lumen; Sahar is fought later in Ch6), 7 Corvin, 8 Brann,
-    # 9 Kaito (Ironreach), 10-19 Juno to Sigrun; 20-21 are the Festival, 22 on is after the Champion.
+    # The cap you hold as a chapter opens (design/WALKTHROUGH.md, "Level caps"), by where its gym is fought on the
+    # built maps (2026-12-14 order): Chapters 1-2 lead to Dorian (Gym 1, in Saltmere at the end of Ch2), then each
+    # chapter c to Gym c - 1: 3 Tamsin, 4 Marisol, 5 Rook (circuit_gym, mid-Chapter 5, before the gala and the
+    # Shatter), 6 Sahar (Duneholt), 7 Corvin, 8 Brann, 9 Kaito (Ironreach), 10-19 Juno to Sigrun; 20-21 are the
+    # Festival, 22 on is after the Champion. (Until 2026-12-14 evening Chapter 6 was Rook's too, after the reboot's
+    # script, where Rook waits for the Darkened Lumen; the built Chapter 5 fights him before the gala.)
     def self.chapter_cap(chapter)
       c = chapter.to_i
       return nil if c <= 0
       return FESTIVAL_FINALE_CAP if c >= 22
       return FESTIVAL_CAP if c >= 20
-      gym = (c <= 2) ? 1 : (c <= 4) ? c - 1 : (c <= 6) ? ACT_TWO_GYM : c - 1
+      gym = (c <= 2) ? 1 : c - 1
       return Prismfall.gym(gym)[:cap]
     end
 

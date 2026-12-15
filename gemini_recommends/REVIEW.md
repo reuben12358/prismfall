@@ -1864,3 +1864,23 @@ moves aren't counted, so tell me if one of them should sit a band higher.
    now cancels whatever the weakness is, so Grass is neutral on both forms, as `IMPRINT_RELICS.md` says. If you want the
    Velmoran Whiscash's whisker to read differently (it no longer has a Ground type to quake with, though it can
    still learn Earthquake by TM), that's your text to change.
+
+## 2026-12-14, night (Claude): the caps redone; chapter order checked against the built maps
+
+1. **New curve** (Reuben: "redo the level caps", "starting acts with a level cap that is divisible by 5"): Dorian 25,
+   Tamsin 30, Marisol 35, Rook 40 | Sahar 45, Corvin 49, Brann 53, Kaito 57 | Juno 60 ... Ilsa 72 | Bastian 75, Ysolde 78,
+   Magnus 81, Nyx 83 | Celestine 85, Sigrun 90. `design/LEVEL_CURVE.md` lists every trainer whose levels moved. Several are
+   on your maps (the Ironreach gym and Pit trainers −1; Hindmoor, Gravenmoor and Cogsworth route trainers −2; the Octave at
+   the Great Tree −3): levels only, nothing else in the teams. Your wild tables were already on this curve.
+2. **Badge lines:** every Warden says "Pokémon up to level N will heed you". `layouts/story_zzz_cap_lines.py` now sets N
+   from the cap table, including on your Rook (circuit_gym.py, 193) and Kaito (ironreach_gym.py, 274) events; Kaito's
+   said forty-seven, Rook's forty-eight. If you rewrite those lines, keep the phrase "up to level <words> will heed" (or
+   "'ll heed") and the layer will keep the number right.
+3. **The chapter scripts and the built story disagree on numbering after Chapter 5.** `story/25_SCRIPT_CH6.md` is the
+   reboot's "Static in the Dark" (Rook in the Darkened Lumen, "Gym 5, Cap 44"), 26 is Duneholt as "Chapter 7", 29 Mirefen as
+   "Chapter 8", 27 Cindervault and Ironreach as "Chapter 9". The built layers run: Ch5 Lumen with Rook before the Gala
+   (circuit_gym.py), Ch6 Duneholt, Ch7 Mirefen, Ch8 Cindervault, Ch9 Ironreach. The scripts' caps ("Cap 35/40/44/48/52/56",
+   "past-cap Lv 45–46 vs Cap 44") are from older curves. Worth a pass so the scripts say what the game does.
+4. **Two level oddities I left for you:** the Pell Playhouse gym trainers are Lv 13–15 (the first curve's Gym 1 cap was
+   15), below Marram Down's route trainers and ten under Dorian's 25; and Juno's tag-partner team at the Shatter
+   (RIVAL_JUNO v13–15) is Lv 27 while the player is at Sahar's cap 45.
