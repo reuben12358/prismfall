@@ -5,14 +5,14 @@
 > Map IDs are current `maps.json` IDs (names change; IDs don't). Chapters and order follow SPINE Revision 14.
 > **Status:** *wired* = scenes written and testable (map events in `design/TRIAL_EVENTS.yaml`); *designed* = `:stub`, off the boards until wired.
 
-**159 quests** (158 wired, 1 designed) across 9 Trials.
+**160 quests** (159 wired, 1 designed) across 9 Trials.
 
 | Trial | Quests | Wired |
 |---|---|---|
 | The Quiet Way (Elowen) | 39 | 39 |
 | The Tally (Isenmar) | 15 | 15 |
 | The Prize Exchange (Zenith) | 19 | 18 |
-| The Gutter Book (Nadir) | 14 | 14 |
+| The Gutter Book (Nadir) | 15 | 15 |
 | The Trial by Flames (Ashkaar) | 16 | 16 |
 | The Rolls of Unearthing (Ossaria) | 15 | 15 |
 | The Rite of Reflection (Antumbra) | 11 | 11 |
@@ -113,6 +113,7 @@
 
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
+| **Open Mats** `SQ_OPEN_MATS` | 6 | `badges >= 4` | Mentor Tove · any Kaito Proving Dojo (its Envoy waits in each city's Pokémon Center) (111) | ★ · 44 | Kaito's dojo mentors will train a team up to the level its last act ended at, free, for anyone who has held the open mats in three cities. **Twist:** Unlocked once Act I is over (four Warden Seals). The spar wins are counted per city (the dojo's origin map), so the same city twice counts once. The service never goes past the current cap. | +2 pts |  | wired |
 | **Lamps Out** `NA_OCTAVE_LAMPS_OUT` | 7 | `badges >= 5` | Six-Fingers Ottoline (chalk job) / the marsh ferryman · the ferry steps on the runoff marsh, Mirefen (at night) (220) | ★ · 34 | Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The ferrymen pay a cut to whoever stops it. | $1000, DUSKBALL x5; truth: $1000; covered: HOLLOW+1; +3 pts | The Octave: Noct (5 of 8 in gym order); the Gutter Book takes its cut either way | wired |
 | **Clean Water** `NA_CLEAN_WATER` | 7 | `badges >= 5` | a char-burner · Charwell (630) | ★ · 32 | Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. | $3000; +3 pts | Hollow vs Meridian standing | wired |
 | **A Five Out of Ten** `NA_NOODLE_SCORE` | 7 | `badges >= 8` | the noodle-cart cook · Mirefen (220) | ★ · 32 | Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. | Alolan Grimer Lv 30 (POISONTOUCH); +2 pts | 15_COMEDY Nadir bit; Corvin (Ch7) | wired |
@@ -4622,6 +4623,16 @@ Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal 
 **Scene `after`** (event: `pf_quest_run(:PD_SABLEYE_WARD, :after)`)
 
 - **Ward Nurse** _(happy)_: Our faithful little Sableye's eating properly every evening now — and still guarding its trainer's hand without a scratch on the crystal.
+
+#### Open Mats (`SQ_OPEN_MATS`)
+
+*Chapter 6 · Mentor Tove, any Kaito Proving Dojo (its Envoy waits in each city's Pokémon Center) (map 111) · rank 1 · 2 points · unlock `badges >= 4`*
+
+Kaito's dojo mentors will train a team up to the level its last act ended at, free, for anyone who has held the open mats in three cities.
+
+**Quest log steps:** `spar`: Win the Sparring Master's Tactical Martial Spar or Full Six-Stance Bout in three different cities' Kaito Proving Dojos. · `report`: Three cities' mats held. Tell Mentor Tove, in any dojo.
+
+**Reward:** +2 pts. **Touches:** .
 
 ### The Trial by Flames
 

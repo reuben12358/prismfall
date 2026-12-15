@@ -23,13 +23,13 @@ sides unless noted. Logic only: the EBDX animation is checked in the real engine
 | PASS | rank-reward stones are reachable before the Ring (so the R4 check holds for them) |  |
 | PASS | design/TRIAL_EVENTS.yaml places all 25 world stones (pf_mega_stone, badge-gated) and every Mega talk key |  |
 | PASS | Prismfall Z-Power is one Z per side too (owner key = side) |  |
-| PASS | the player's Camerupt Mega Evolved on turn 1 (ring in the Bag, Cameruptite held) | {:side=>0, :idx=>0, :species=>:CAMERUPT, :form=>1, :ability=>:SHEERFORCE, :old_ability=>:SOLIDROCK, :turn=>1, :field=>:V |
+| PASS | the player's Camerupt Mega Evolved on turn 1 (ring in the Bag, Cameruptite held) | {:side=>0, :idx=>0, :species=>:CAMERUPT, :form=>1, :ability=>:SHEERFORCE, :old_ability=>:MAGMAARMOR, :turn=>1, :field=>: |
 | PASS | the Mega messages and both EBDX-named animations ran |  |
 | PASS | the Mega's ability is Sheer Force (form data), and the field saw the change |  |
 | PASS | Volcanic showpiece: a Fire-type Mega primes the volcano, which erupts at the end of the round |  |
-| PASS | the Mega happens before any move that turn | 14 < 18 |
+| PASS | the Mega happens before any move that turn | 17 < 21 |
 | PASS | only one Mega in the whole battle (1 turns) |  |
-| PASS | Anja's Glalie Mega Evolved on Standard (AI, MEGARING in her items) | {:side=>1, :idx=>1, :species=>:GLALIE, :form=>1, :ability=>:REFRIGERATE, :old_ability=>:INNERFOCUS, :turn=>10, :field=>:WATER_SURFACE, :stage=>1, :primed=>nil, :kos=>nil, :hue=>nil, :crack=>nil, :stag |
+| PASS | Anja's Glalie Mega Evolved on Standard (AI, MEGARING in her items) | {:side=>1, :idx=>1, :species=>:GLALIE, :form=>1, :ability=>:REFRIGERATE, :old_ability=>:INNERFOCUS, :turn=>11, :field=>:WATER_SURFACE, :stage=>1, :primed=>nil, :kos=>nil, :hue=>nil, :crack=>nil, :stag |
 | PASS | the AI Mega Evolves the first turn its Glalie can act | 1 turn headers in between |
 | PASS | Brann's Camerupt Mega Evolves on Standard at Gym 7 (a designed weak Mega below Lv 50) | {:side=>1, :idx=>1, :species=>:CAMERUPT, :form=>1, :ability=>:SHEERFORCE, :old_ability=>:MAGMAARMOR, |
 | PASS | ...on Volcanic, and its Mega primes the eruption as designed (Brann's fight is kept as is, per the user) |  |

@@ -14,8 +14,8 @@
     "families": 62,
     "runs": 12,
     "wins": 2,
-    "avg_turns": 28.6,
-    "foe_left_on_loss": 2.3,
+    "avg_turns": 27.8,
+    "foe_left_on_loss": 2.4,
     "mine_left_on_win": 1.5,
     "crashed": 0,
     "megas": 0,
@@ -213,7 +213,7 @@
     "type": "GROUND",
     "field": "DESERT",
     "double": false,
-    "cap": 45,
+    "cap": 44,
     "stage": 4,
     "act": 2,
     "style": "TYPICAL",
@@ -222,15 +222,15 @@
     "families": 290,
     "runs": 12,
     "wins": 0,
-    "avg_turns": 21.7,
-    "foe_left_on_loss": 4.25,
+    "avg_turns": 21.5,
+    "foe_left_on_loss": 4.83,
     "mine_left_on_win": 0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "EMPOLEON 45, HERACROSS 45, WAILORD 45, GLACEON 44, FLOETTE 44, AMPHAROS 43",
-      "BOUFFALANT 45, BELLIBOLT 44, DRAPION 44, RAPIDASH 43, MEGANIUM 45, JELLICENT 45",
-      "PROBOPASS 45, BRONZONG_1 45, NIDOKING 44, ROTOM 44, GALVANTULA 43, BLAZIKEN 45"
+      "EMPOLEON 44, HERACROSS 44, WAILORD 44, GLACEON 43, FLOETTE 43, AMPHAROS 42",
+      "BOUFFALANT 44, BELLIBOLT 43, DRAPION 43, RAPIDASH 42, MEGANIUM 44, JELLICENT 44",
+      "PROBOPASS 44, BRONZONG_1 44, NIDOKING 43, ROTOM 43, GALVANTULA 42, BLAZIKEN 44"
     ]
   },
   {
@@ -239,7 +239,7 @@
     "type": "GROUND",
     "field": "DESERT",
     "double": false,
-    "cap": 45,
+    "cap": 44,
     "stage": 4,
     "act": 2,
     "style": "PREPARED",
@@ -247,16 +247,16 @@
     "pool": 549,
     "families": 290,
     "runs": 12,
-    "wins": 5,
-    "avg_turns": 22.1,
-    "foe_left_on_loss": 4.29,
-    "mine_left_on_win": 2.4,
+    "wins": 3,
+    "avg_turns": 20.7,
+    "foe_left_on_loss": 4.67,
+    "mine_left_on_win": 3.67,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "GYARADOS 45, BOMBIRDIER 45, FERALIGATR 45, TOEDSCRUEL 45, TANGROWTH 45, MAMOSWINE 45",
-      "TANGROWTH 45, BOMBIRDIER 45, FERALIGATR 45, GYARADOS 45, CENTISKORCH 45, MAMOSWINE 45",
-      "INTELEON 45, TOEDSCRUEL 45, MAMOSWINE 45, TANGROWTH 45, CENTISKORCH 45, GYARADOS 45"
+      "GYARADOS 44, BOMBIRDIER 44, FERALIGATR 44, TOEDSCRUEL 44, TANGROWTH 44, MAMOSWINE 44",
+      "TANGROWTH 44, BOMBIRDIER 44, FERALIGATR 44, GYARADOS 44, CENTISKORCH 44, MAMOSWINE 44",
+      "INTELEON 44, TOEDSCRUEL 44, MAMOSWINE 44, TANGROWTH 44, CENTISKORCH 44, GYARADOS 44"
     ]
   },
   {
@@ -265,7 +265,7 @@
     "type": "POISON",
     "field": "CORROSIVE_MIRE",
     "double": true,
-    "cap": 49,
+    "cap": 48,
     "stage": 5,
     "act": 2,
     "style": "TYPICAL",
@@ -274,15 +274,15 @@
     "families": 308,
     "runs": 12,
     "wins": 2,
-    "avg_turns": 10.5,
+    "avg_turns": 11.8,
     "foe_left_on_loss": 4.2,
-    "mine_left_on_win": 1.5,
+    "mine_left_on_win": 2.0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "AEGISLASH 47, SWAMPERT 49, MAGNEZONE 49, DRAPION 49, INDEEDEE 48, RIBOMBEE 48",
-      "CHARIZARD 49, VAPOREON 49, AMPHAROS 49, FROSMOTH 48, BEARTIC 48, KROOKODILE 47",
-      "PYROAR 47, MEOWSCARADA 49, SLOWBRO 49, FEAROW 49, ARBOK 48, MUK 48"
+      "AEGISLASH 46, SWAMPERT 48, MAGNEZONE 48, DRAPION 48, INDEEDEE 47, RIBOMBEE 47",
+      "CHARIZARD 48, VAPOREON 48, AMPHAROS 48, FROSMOTH 47, BEARTIC 47, KROOKODILE 46",
+      "PYROAR 46, MEOWSCARADA 48, SLOWBRO 48, FEAROW 48, ARBOK 47, MUK 48"
     ]
   },
   {
@@ -291,7 +291,7 @@
     "type": "POISON",
     "field": "CORROSIVE_MIRE",
     "double": true,
-    "cap": 49,
+    "cap": 48,
     "stage": 5,
     "act": 2,
     "style": "PREPARED",
@@ -300,15 +300,15 @@
     "families": 308,
     "runs": 12,
     "wins": 2,
-    "avg_turns": 10.1,
-    "foe_left_on_loss": 2.9,
+    "avg_turns": 10.7,
+    "foe_left_on_loss": 2.8,
     "mine_left_on_win": 3.0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "ESPEON 49, GLIMMORA 49, SWAMPERT 49, MAGNEZONE 49, STARMIE 49, REVAVROOM 49",
-      "MAGNEZONE 49, REVAVROOM 49, STARMIE 49, KROOKODILE 49, MAMOSWINE 49, DELPHOX 49",
-      "ESPEON 49, MAGNEZONE 49, GLIMMORA 49, TORTERRA 49, REVAVROOM 49, STARMIE 49"
+      "ESPEON 48, GLIMMORA 48, SWAMPERT 48, MAGNEZONE 48, STARMIE 48, REVAVROOM 48",
+      "MAGNEZONE 48, REVAVROOM 48, STARMIE 48, KROOKODILE 48, MAMOSWINE 48, DELPHOX 48",
+      "ESPEON 48, MAGNEZONE 48, GLIMMORA 48, TORTERRA 48, REVAVROOM 48, STARMIE 48"
     ]
   },
   {
@@ -317,7 +317,7 @@
     "type": "FIRE",
     "field": "VOLCANIC",
     "double": false,
-    "cap": 53,
+    "cap": 52,
     "stage": 6,
     "act": 2,
     "style": "TYPICAL",
@@ -326,15 +326,15 @@
     "families": 334,
     "runs": 12,
     "wins": 0,
-    "avg_turns": 9.4,
-    "foe_left_on_loss": 4.58,
+    "avg_turns": 9.3,
+    "foe_left_on_loss": 4.67,
     "mine_left_on_win": 0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "EXPLOUD 53, KROOKODILE 53, SYLVEON 52, KINGLER 52, MARACTUS 51, RILLABOOM 53",
-      "ABSOL 51, SAMUROTT 53, SIMISEAR 53, JELLICENT 53, TANGROWTH 52, STANTLER 52",
-      "HOUNDSTONE 53, ABOMASNOW 52, SWOOBAT_1 52, QWILFISH 51, TYPHLOSION 53, TINKATON 53"
+      "EXPLOUD 52, KROOKODILE 52, SYLVEON 51, KINGLER 51, MARACTUS 50, RILLABOOM 52",
+      "ABSOL 50, SAMUROTT 52, SIMISEAR 52, JELLICENT 52, TANGROWTH 51, STANTLER 51",
+      "HOUNDSTONE 52, ABOMASNOW 51, SWOOBAT_1 51, QWILFISH 50, TYPHLOSION 52, TINKATON 52"
     ]
   },
   {
@@ -343,7 +343,7 @@
     "type": "FIRE",
     "field": "VOLCANIC",
     "double": false,
-    "cap": 53,
+    "cap": 52,
     "stage": 6,
     "act": 2,
     "style": "PREPARED",
@@ -351,16 +351,16 @@
     "pool": 623,
     "families": 334,
     "runs": 12,
-    "wins": 1,
-    "avg_turns": 15.2,
-    "foe_left_on_loss": 2.09,
-    "mine_left_on_win": 5.0,
+    "wins": 2,
+    "avg_turns": 16.6,
+    "foe_left_on_loss": 1.9,
+    "mine_left_on_win": 1.5,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "CAMERUPT 53, CARBINK 53, MILOTIC 53, NOIVERN 53, AERODACTYL 53, QUAQUAVAL 53",
-      "MILOTIC 53, DECIDUEYE 53, HIPPOWDON 53, CAMERUPT 53, CARBINK 53, AERODACTYL 53",
-      "PRIMARINA 53, AERODACTYL 53, CAMERUPT 53, HIPPOWDON 53, GARGANACL 53, NOIVERN 53"
+      "CAMERUPT 52, CARBINK 52, MILOTIC 52, NOIVERN 52, AERODACTYL 52, QUAQUAVAL 52",
+      "MILOTIC 52, DECIDUEYE 52, HIPPOWDON 52, CAMERUPT 52, CARBINK 52, AERODACTYL 52",
+      "PRIMARINA 52, AERODACTYL 52, CAMERUPT 52, HIPPOWDON 52, GARGANACL 52, NOIVERN 52"
     ]
   },
   {
@@ -369,50 +369,50 @@
     "type": "FIGHTING",
     "field": "COLOSSEUM",
     "double": false,
-    "cap": 57,
+    "cap": 55,
     "stage": 7,
     "act": 2,
     "style": "TYPICAL",
-    "floors": false,
-    "pool": 659,
-    "families": 357,
-    "runs": 12,
-    "wins": 0,
-    "avg_turns": 12.5,
-    "foe_left_on_loss": 4.42,
-    "mine_left_on_win": 0,
-    "crashed": 0,
-    "megas": 0,
-    "teams": [
-      "HOUNDOOM 56, SALAMENCE 55, PRIMARINA 57, DUGTRIO_1 57, VANILLUXE 57, STARMIE 56",
-      "ORANGURU 56, TYRANITAR 55, CHARIZARD 57, GALVANTULA 57, AMBIPOM 57, DRUDDIGON 56",
-      "COMFEY 55, SAMUROTT 57, WEEZING_1 57, VOLCARONA 57, KOMALA 56, ABOMASNOW 56"
-    ]
-  },
-  {
-    "gym": 8,
-    "warden": "Kaito",
-    "type": "FIGHTING",
-    "field": "COLOSSEUM",
-    "double": false,
-    "cap": 57,
-    "stage": 7,
-    "act": 2,
-    "style": "PREPARED",
     "floors": false,
     "pool": 659,
     "families": 357,
     "runs": 12,
     "wins": 0,
     "avg_turns": 12.3,
-    "foe_left_on_loss": 3.42,
+    "foe_left_on_loss": 4.58,
     "mine_left_on_win": 0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "SALAMENCE 57, SWAMPERT 57, GARDEVOIR 57, CROBAT 57, SYLVEON 57, BRONZONG_1 57",
-      "COMFEY 57, SYLVEON 57, BRONZONG_1 57, DECIDUEYE 57, STARMIE 57, CROBAT 57",
-      "SALAMENCE 57, STARMIE 57, SYLVEON 57, SCEPTILE 57, CHANDELURE 57, BRONZONG_1 57"
+      "HOUNDOOM 54, SALAMENCE 53, PRIMARINA 55, DUGTRIO_1 55, VANILLUXE 55, STARMIE 54",
+      "ORANGURU 54, TYRANITAR 53, CHARIZARD 55, GALVANTULA 55, AMBIPOM 55, DRUDDIGON 54",
+      "COMFEY 53, SAMUROTT 55, WEEZING_1 55, VOLCARONA 55, KOMALA 54, ABOMASNOW 54"
+    ]
+  },
+  {
+    "gym": 8,
+    "warden": "Kaito",
+    "type": "FIGHTING",
+    "field": "COLOSSEUM",
+    "double": false,
+    "cap": 55,
+    "stage": 7,
+    "act": 2,
+    "style": "PREPARED",
+    "floors": false,
+    "pool": 659,
+    "families": 357,
+    "runs": 12,
+    "wins": 0,
+    "avg_turns": 13.0,
+    "foe_left_on_loss": 2.92,
+    "mine_left_on_win": 0,
+    "crashed": 0,
+    "megas": 0,
+    "teams": [
+      "SALAMENCE 55, SWAMPERT 55, GARDEVOIR 55, CROBAT 55, SYLVEON 55, BRONZONG_1 55",
+      "COMFEY 55, SYLVEON 55, BRONZONG_1 55, DECIDUEYE 55, STARMIE 55, CROBAT 55",
+      "SALAMENCE 55, STARMIE 55, SYLVEON 55, SCEPTILE 55, CHANDELURE 55, BRONZONG_1 55"
     ]
   },
   {
@@ -421,7 +421,7 @@
     "type": "GRASS",
     "field": "FLOWER_GARDEN",
     "double": false,
-    "cap": 60,
+    "cap": 59,
     "stage": 8,
     "act": 3,
     "style": "TYPICAL",
@@ -430,15 +430,15 @@
     "families": 373,
     "runs": 12,
     "wins": 2,
-    "avg_turns": 19.1,
-    "foe_left_on_loss": 2.7,
-    "mine_left_on_win": 2.5,
+    "avg_turns": 18.7,
+    "foe_left_on_loss": 2.6,
+    "mine_left_on_win": 4.0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "CLAYDOL_1 59, SWELLOW 59, ELDEGOSS 58, SAMUROTT 60, STANTLER 60, CROBAT 60",
-      "EMPOLEON 60, VOLCARONA 60, SKUNTANK 60, SCYTHER 59, HAWLUCHA 59, TYRANITAR 58",
-      "VOLBEAT 59, AMBIPOM 59, PROBOPASS 58, SCEPTILE 60, CETITAN 60, LOKIX 60"
+      "CLAYDOL_1 58, SWELLOW 58, ELDEGOSS 57, SAMUROTT 59, STANTLER 59, CROBAT 59",
+      "EMPOLEON 59, VOLCARONA 59, SKUNTANK 59, SCYTHER 58, HAWLUCHA 58, TYRANITAR 57",
+      "VOLBEAT 58, AMBIPOM 58, PROBOPASS 57, SCEPTILE 59, CETITAN 59, LOKIX 59"
     ]
   },
   {
@@ -447,7 +447,7 @@
     "type": "GRASS",
     "field": "FLOWER_GARDEN",
     "double": false,
-    "cap": 60,
+    "cap": 59,
     "stage": 8,
     "act": 3,
     "style": "PREPARED",
@@ -456,15 +456,15 @@
     "families": 373,
     "runs": 12,
     "wins": 12,
-    "avg_turns": 13.8,
+    "avg_turns": 15.2,
     "foe_left_on_loss": 0,
-    "mine_left_on_win": 4.25,
+    "mine_left_on_win": 4.0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "MEGANIUM 60, SALAMENCE 60, REVAVROOM 60, VOLCARONA 60, CORVIKNIGHT 60, SALAZZLE 60",
-      "VANILLUXE 60, SALAZZLE 60, VOLCARONA 60, CORVIKNIGHT 60, SAMUROTT 60, SALAMENCE 60",
-      "VANILLUXE 60, RILLABOOM 60, REVAVROOM 60, CORVIKNIGHT 60, SALAMENCE 60, SALAZZLE 60"
+      "MEGANIUM 59, SALAMENCE 59, REVAVROOM 59, VOLCARONA 59, CORVIKNIGHT 59, SALAZZLE 59",
+      "VANILLUXE 59, SALAZZLE 59, VOLCARONA 59, CORVIKNIGHT 59, SAMUROTT 59, SALAMENCE 59",
+      "VANILLUXE 59, RILLABOOM 59, REVAVROOM 59, CORVIKNIGHT 59, SALAMENCE 59, SALAZZLE 59"
     ]
   },
   {
@@ -473,7 +473,7 @@
     "type": "ICE",
     "field": "FROZEN_LAKE",
     "double": false,
-    "cap": 64,
+    "cap": 63,
     "stage": 9,
     "act": 3,
     "style": "TYPICAL",
@@ -483,14 +483,14 @@
     "runs": 12,
     "wins": 0,
     "avg_turns": 15.3,
-    "foe_left_on_loss": 5.08,
+    "foe_left_on_loss": 5.17,
     "mine_left_on_win": 0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "FURFROU 64, AEGISLASH 64, DEWGONG 63, HITMONTOP 63, MUK 62, TORTERRA 64",
-      "HITMONCHAN 64, SCOVILLAIN 64, MARACTUS 63, STUNFISK_1 63, GRANBULL 62, EMPOLEON 64",
-      "GRIMMSNARL 63, NIDOKING 63, FLYGON_1 62, DECIDUEYE 64, SCOLIPEDE 64, GLACEON 64"
+      "FURFROU 63, AEGISLASH 63, DEWGONG 62, HITMONTOP 62, MUK 61, TORTERRA 63",
+      "HITMONCHAN 63, SCOVILLAIN 63, MARACTUS 62, STUNFISK_1 62, GRANBULL 61, EMPOLEON 63",
+      "GRIMMSNARL 62, NIDOKING 62, FLYGON_1 61, DECIDUEYE 63, SCOLIPEDE 63, GLACEON 63"
     ]
   },
   {
@@ -499,7 +499,7 @@
     "type": "ICE",
     "field": "FROZEN_LAKE",
     "double": false,
-    "cap": 64,
+    "cap": 63,
     "stage": 9,
     "act": 3,
     "style": "PREPARED",
@@ -507,16 +507,16 @@
     "pool": 704,
     "families": 385,
     "runs": 12,
-    "wins": 7,
-    "avg_turns": 19.9,
-    "foe_left_on_loss": 1.6,
-    "mine_left_on_win": 2.0,
+    "wins": 8,
+    "avg_turns": 18.8,
+    "foe_left_on_loss": 2.25,
+    "mine_left_on_win": 1.88,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "KABUTOPS 64, VOLCARONA 64, METAGROSS 64, BARBARACLE 64, DECIDUEYE 64, LUCARIO 64",
-      "BARBARACLE 64, BLASTOISE 64, ARCANINE 64, METAGROSS 64, TYRANITAR 64, LUCARIO 64",
-      "METAGROSS 64, VOLCARONA 64, DECIDUEYE 64, KABUTOPS 64, ARCANINE 64, LUCARIO 64"
+      "KABUTOPS 63, VOLCARONA 63, METAGROSS 63, BARBARACLE 63, DECIDUEYE 63, LUCARIO 63",
+      "BARBARACLE 63, BLASTOISE 63, ARCANINE 63, METAGROSS 63, TYRANITAR 63, LUCARIO 63",
+      "METAGROSS 63, VOLCARONA 63, DECIDUEYE 63, KABUTOPS 63, ARCANINE 63, LUCARIO 63"
     ]
   },
   {
@@ -525,7 +525,7 @@
     "type": "FLYING",
     "field": "STORMFRONT",
     "double": true,
-    "cap": 68,
+    "cap": 67,
     "stage": 10,
     "act": 3,
     "style": "TYPICAL",
@@ -535,14 +535,14 @@
     "runs": 12,
     "wins": 0,
     "avg_turns": 5.6,
-    "foe_left_on_loss": 3.83,
+    "foe_left_on_loss": 3.92,
     "mine_left_on_win": 0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "RIBOMBEE 66, MEGANIUM 68, JELLICENT 68, MANDIBUZZ 68, HELIOLISK 67, PALOSSAND 67",
-      "BASCULIN 68, HIPPOWDON 68, BRELOOM 67, BRONZONG_1 67, CLEFABLE 66, INCINEROAR 68",
-      "CHARIZARD 68, GARDEVOIR 68, NOCTOWL_1 68, LUXRAY 67, KLINKLANG 67, KINGLER 66"
+      "RIBOMBEE 65, MEGANIUM 67, JELLICENT 67, MANDIBUZZ 67, HELIOLISK 66, PALOSSAND 66",
+      "BASCULIN 67, HIPPOWDON 67, BRELOOM 66, BRONZONG_1 66, CLEFABLE 65, INCINEROAR 67",
+      "CHARIZARD 67, GARDEVOIR 67, NOCTOWL_1 67, LUXRAY 66, KLINKLANG 66, KINGLER 65"
     ]
   },
   {
@@ -551,7 +551,7 @@
     "type": "FLYING",
     "field": "STORMFRONT",
     "double": true,
-    "cap": 68,
+    "cap": 67,
     "stage": 10,
     "act": 3,
     "style": "PREPARED",
@@ -559,16 +559,16 @@
     "pool": 709,
     "families": 390,
     "runs": 12,
-    "wins": 9,
-    "avg_turns": 7.4,
-    "foe_left_on_loss": 1.67,
-    "mine_left_on_win": 2.33,
+    "wins": 8,
+    "avg_turns": 7.3,
+    "foe_left_on_loss": 2.75,
+    "mine_left_on_win": 1.88,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "METAGROSS 68, BAXCALIBUR 68, ARCTOZOLT 68, MAGNEZONE 68, CINDERACE 68, GLIMMORA 68",
-      "BAXCALIBUR 68, RILLABOOM 68, ARCTOZOLT 68, MAGNEZONE 68, TYRANITAR 68, METAGROSS 68",
-      "TYRANITAR 68, DECIDUEYE 68, ARCTOZOLT 68, METAGROSS 68, BAXCALIBUR 68, GLIMMORA 68"
+      "METAGROSS 67, BAXCALIBUR 67, ARCTOZOLT 67, MAGNEZONE 67, CINDERACE 67, GLIMMORA 67",
+      "BAXCALIBUR 67, RILLABOOM 67, ARCTOZOLT 67, MAGNEZONE 67, TYRANITAR 67, METAGROSS 67",
+      "TYRANITAR 67, DECIDUEYE 67, ARCTOZOLT 67, METAGROSS 67, BAXCALIBUR 67, GLIMMORA 67"
     ]
   },
   {
@@ -577,7 +577,7 @@
     "type": "PSYCHIC",
     "field": "MINDSCAPE",
     "double": false,
-    "cap": 72,
+    "cap": 70,
     "stage": 11,
     "act": 3,
     "style": "TYPICAL",
@@ -586,15 +586,15 @@
     "families": 407,
     "runs": 12,
     "wins": 0,
-    "avg_turns": 16.9,
-    "foe_left_on_loss": 3.5,
+    "avg_turns": 18.5,
+    "foe_left_on_loss": 2.58,
     "mine_left_on_win": 0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "HITMONCHAN 70, INCINEROAR 72, HATTERENE 72, EXEGGUTOR_1 72, KINGLER 71, MAGNEZONE 71",
-      "NOCTOWL_1 71, STOUTLAND 70, BLAZIKEN 72, MAGNEZONE 72, GOLURK 72, GLALIE 71",
-      "PRIMEAPE 72, GARBODOR 71, SPIRITOMB 71, WAILORD 70, SWAMPERT 72, TOGEKISS 72"
+      "HITMONCHAN 68, INCINEROAR 70, HATTERENE 70, EXEGGUTOR_1 70, KINGLER 69, MAGNEZONE 69",
+      "NOCTOWL_1 69, STOUTLAND 68, BLAZIKEN 70, MAGNEZONE 70, GOLURK 70, GLALIE 69",
+      "PRIMEAPE 70, GARBODOR 69, SPIRITOMB 69, WAILORD 68, SWAMPERT 70, TOGEKISS 70"
     ]
   },
   {
@@ -603,7 +603,7 @@
     "type": "PSYCHIC",
     "field": "MINDSCAPE",
     "double": false,
-    "cap": 72,
+    "cap": 70,
     "stage": 11,
     "act": 3,
     "style": "PREPARED",
@@ -612,15 +612,15 @@
     "families": 407,
     "runs": 12,
     "wins": 3,
-    "avg_turns": 17.5,
-    "foe_left_on_loss": 1.78,
-    "mine_left_on_win": 1.33,
+    "avg_turns": 17.3,
+    "foe_left_on_loss": 1.67,
+    "mine_left_on_win": 2.0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "BRONZONG_1 72, HONCHKROW_1 72, DHELMISE 72, BLAZIKEN 72, BISHARP 72, ORBEETLE 72",
-      "DHELMISE 72, QUAQUAVAL 72, HONCHKROW_1 72, BISHARP 72, ORBEETLE 72, RABSCA 72",
-      "GOLISOPOD 72, BISHARP 72, HONCHKROW_1 72, ORBEETLE 72, BRONZONG_1 72, BLAZIKEN 72"
+      "BRONZONG_1 70, HONCHKROW_1 70, DHELMISE 70, BLAZIKEN 70, BISHARP 70, ORBEETLE 70",
+      "DHELMISE 70, QUAQUAVAL 70, HONCHKROW_1 70, BISHARP 70, ORBEETLE 70, RABSCA 70",
+      "GOLISOPOD 70, BISHARP 70, HONCHKROW_1 70, ORBEETLE 70, BRONZONG_1 70, BLAZIKEN 70"
     ]
   },
   {
@@ -629,7 +629,7 @@
     "type": "ROCK",
     "field": "CRYSTAL_CAVERN",
     "double": false,
-    "cap": 75,
+    "cap": 74,
     "stage": 12,
     "act": 4,
     "style": "TYPICAL",
@@ -638,15 +638,15 @@
     "families": 415,
     "runs": 12,
     "wins": 1,
-    "avg_turns": 18.6,
-    "foe_left_on_loss": 4.18,
+    "avg_turns": 19.6,
+    "foe_left_on_loss": 3.91,
     "mine_left_on_win": 2.0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "HAUNTER 74, BEHEEYEM 73, SCEPTILE 75, ARCTOZOLT 75, ORICORIO 75, SWALOT 74",
-      "MARACTUS 75, KRICKETUNE_1 75, DRUDDIGON 74, LUXRAY 74, ARAQUANID 73, TYPHLOSION 75",
-      "BELLOSSOM 73, CHARIZARD 75, CETITAN 75, SPIRITOMB 75, NIDOKING 74, RHYDON 74"
+      "HAUNTER 73, BEHEEYEM 72, SCEPTILE 74, ARCTOZOLT 74, ORICORIO 74, SWALOT 73",
+      "MARACTUS 74, KRICKETUNE_1 74, DRUDDIGON 73, LUXRAY 73, ARAQUANID 72, TYPHLOSION 74",
+      "BELLOSSOM 72, CHARIZARD 74, CETITAN 74, SPIRITOMB 74, NIDOKING 73, RHYDON 73"
     ]
   },
   {
@@ -655,7 +655,7 @@
     "type": "ROCK",
     "field": "CRYSTAL_CAVERN",
     "double": false,
-    "cap": 75,
+    "cap": 74,
     "stage": 12,
     "act": 4,
     "style": "PREPARED",
@@ -663,16 +663,16 @@
     "pool": 740,
     "families": 415,
     "runs": 12,
-    "wins": 11,
-    "avg_turns": 19.3,
-    "foe_left_on_loss": 1.0,
-    "mine_left_on_win": 2.27,
+    "wins": 9,
+    "avg_turns": 19.6,
+    "foe_left_on_loss": 1.67,
+    "mine_left_on_win": 2.0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "GHOLDENGO 75, METAGROSS 75, QUAQUAVAL 75, POLIWRATH 75, MAMOSWINE 75, GARCHOMP 75",
-      "METAGROSS 75, GARCHOMP 75, CHARIZARD 75, MAMOSWINE 75, TYRANITAR 75, POLIWRATH 75",
-      "MAMOSWINE 75, POLIWRATH 75, CHARIZARD 75, GARCHOMP 75, METAGROSS 75, GHOLDENGO 75"
+      "GHOLDENGO 74, METAGROSS 74, QUAQUAVAL 74, POLIWRATH 74, MAMOSWINE 74, GARCHOMP 74",
+      "METAGROSS 74, GARCHOMP 74, CHARIZARD 74, MAMOSWINE 74, TYRANITAR 74, POLIWRATH 74",
+      "MAMOSWINE 74, POLIWRATH 74, CHARIZARD 74, GARCHOMP 74, METAGROSS 74, GHOLDENGO 74"
     ]
   },
   {
@@ -733,7 +733,7 @@
     "type": "STEEL",
     "field": "FACTORY",
     "double": false,
-    "cap": 81,
+    "cap": 82,
     "stage": 14,
     "act": 4,
     "style": "TYPICAL",
@@ -742,15 +742,15 @@
     "families": 433,
     "runs": 12,
     "wins": 0,
-    "avg_turns": 11.8,
+    "avg_turns": 11.9,
     "foe_left_on_loss": 4.67,
     "mine_left_on_win": 0,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "KLAWF 81, JOLTEON 81, VANILLUXE 80, CRABOMINABLE 80, SLOWKING 79, MEGANIUM 81",
-      "SCRAFTY 80, FLORGES_4 79, TORTERRA 81, EXEGGUTOR 81, RAPIDASH 81, LICKILICKY 80",
-      "FLYGON_1 81, CINCCINO 81, GRIMMSNARL 80, DHELMISE 80, VANILLUXE 79, SWAMPERT 81"
+      "KLAWF 82, JOLTEON 82, VANILLUXE 81, CRABOMINABLE 81, SLOWKING 80, MEGANIUM 82",
+      "SCRAFTY 81, FLORGES_4 80, TORTERRA 82, EXEGGUTOR 82, RAPIDASH 82, LICKILICKY 81",
+      "FLYGON_1 82, CINCCINO 82, GRIMMSNARL 81, DHELMISE 81, VANILLUXE 80, SWAMPERT 82"
     ]
   },
   {
@@ -759,7 +759,7 @@
     "type": "STEEL",
     "field": "FACTORY",
     "double": false,
-    "cap": 81,
+    "cap": 82,
     "stage": 14,
     "act": 4,
     "style": "PREPARED",
@@ -768,15 +768,15 @@
     "families": 433,
     "runs": 12,
     "wins": 3,
-    "avg_turns": 13.3,
+    "avg_turns": 13.0,
     "foe_left_on_loss": 2.44,
     "mine_left_on_win": 1.67,
     "crashed": 0,
     "megas": 0,
     "teams": [
-      "VOLCARONA 81, CINDERACE 81, GARCHOMP 81, ANNIHILAPE 81, LUCARIO 81, GYARADOS 81",
-      "HIPPOWDON 81, GHOLDENGO 81, VOLCARONA 81, GYARADOS 81, LUCARIO 81, BLAZIKEN 81",
-      "ANNIHILAPE 81, GYARADOS 81, VOLCARONA 81, LUCARIO 81, CENTISKORCH 81, VENUSAUR 81"
+      "VOLCARONA 82, CINDERACE 82, GARCHOMP 82, ANNIHILAPE 82, LUCARIO 82, GYARADOS 82",
+      "HIPPOWDON 82, GHOLDENGO 82, VOLCARONA 82, GYARADOS 82, LUCARIO 82, BLAZIKEN 82",
+      "ANNIHILAPE 82, GYARADOS 82, VOLCARONA 82, LUCARIO 82, CENTISKORCH 82, VENUSAUR 82"
     ]
   },
   {
@@ -785,7 +785,7 @@
     "type": "DARK",
     "field": "NEW_MOON",
     "double": true,
-    "cap": 83,
+    "cap": 85,
     "stage": 15,
     "act": 4,
     "style": "TYPICAL",
@@ -794,15 +794,15 @@
     "families": 440,
     "runs": 12,
     "wins": 0,
-    "avg_turns": 9.6,
-    "foe_left_on_loss": 4.33,
+    "avg_turns": 7.2,
+    "foe_left_on_loss": 4.83,
     "mine_left_on_win": 0,
     "crashed": 0,
     "megas": 5,
     "teams": [
-      "MOTHIM 82, ROSERADE 82, ZEBSTRIKA 81, TYPHLOSION 83, CLAYDOL_1 83, KLINKLANG 83",
-      "LEAFEON 83, SAWSBUCK_3 83, MACHOKE 82, INDEEDEE_1 82, LAPRAS 81, TYPHLOSION 83",
-      "SCEPTILE 83, GARCHOMP 83, HAWLUCHA 83, FERROTHORN 82, SQUAWKABILLY_3 82, LAPRAS 81"
+      "MOTHIM 84, ROSERADE 84, ZEBSTRIKA 83, TYPHLOSION 85, CLAYDOL_1 85, KLINKLANG 85",
+      "LEAFEON 85, SAWSBUCK_3 85, MACHOKE 84, INDEEDEE 84, LAPRAS 83, TYPHLOSION 85",
+      "SCEPTILE 85, GARCHOMP 85, HAWLUCHA 85, FERROTHORN 84, SQUAWKABILLY_3 84, LAPRAS 83"
     ]
   },
   {
@@ -811,7 +811,7 @@
     "type": "DARK",
     "field": "NEW_MOON",
     "double": true,
-    "cap": 83,
+    "cap": 85,
     "stage": 15,
     "act": 4,
     "style": "PREPARED",
@@ -820,15 +820,15 @@
     "families": 440,
     "runs": 12,
     "wins": 12,
-    "avg_turns": 9.3,
+    "avg_turns": 9.5,
     "foe_left_on_loss": 0,
-    "mine_left_on_win": 3.17,
+    "mine_left_on_win": 3.25,
     "crashed": 0,
     "megas": 12,
     "teams": [
-      "FLORGES 83, BLASTOISE 83, TINKATON 83, PAWMOT 83, TYRANITAR 83, LUCARIO 83",
-      "HOUNDOOM 83, TYRANITAR 83, FLORGES 83, RILLABOOM 83, PAWMOT 83, TINKATON 83",
-      "VOLCARONA 83, TYRANITAR 83, LUCARIO 83, HOUNDOOM 83, FLORGES 83, PRIMARINA 83"
+      "FLORGES 85, BLASTOISE 85, TINKATON 85, PAWMOT 85, TYRANITAR 85, LUCARIO 85",
+      "HOUNDOOM 85, TYRANITAR 85, FLORGES 85, RILLABOOM 85, PAWMOT 85, TINKATON 85",
+      "VOLCARONA 85, TYRANITAR 85, LUCARIO 85, HOUNDOOM 85, FLORGES 85, PRIMARINA 85"
     ]
   },
   {
@@ -837,7 +837,7 @@
     "type": "FAIRY",
     "field": "FAIRY_TALE",
     "double": true,
-    "cap": 85,
+    "cap": 88,
     "stage": 16,
     "act": 5,
     "style": "TYPICAL",
@@ -845,16 +845,16 @@
     "pool": 775,
     "families": 445,
     "runs": 12,
-    "wins": 1,
-    "avg_turns": 7.5,
-    "foe_left_on_loss": 4.91,
-    "mine_left_on_win": 1.0,
+    "wins": 0,
+    "avg_turns": 6.7,
+    "foe_left_on_loss": 4.83,
+    "mine_left_on_win": 0,
     "crashed": 0,
     "megas": 4,
     "teams": [
-      "SCEPTILE 85, DEDENNE 85, SINISTEA_1 85, GRAPPLOCT 84, MILOTIC 84, CURSOLA_1 83",
-      "ESPEON 84, COPPERAJAH 84, SAMUROTT 85, DODRIO 85, LEAFEON 85, CRYOGONAL 84",
-      "MEOWSCARADA 85, WALREIN 85, PINSIR 85, KLEFKI 84, COALOSSAL 84, CLOYSTER 83"
+      "SCEPTILE 88, DEDENNE 88, SINISTEA_1 88, GRAPPLOCT 87, MILOTIC 87, CURSOLA_1 86",
+      "ESPEON 87, COPPERAJAH 86, SAMUROTT 88, DODRIO 88, LEAFEON 88, CRYOGONAL 87",
+      "MEOWSCARADA 88, WALREIN 88, PINSIR 88, KLEFKI 87, COALOSSAL 87, CLOYSTER 86"
     ]
   },
   {
@@ -863,7 +863,7 @@
     "type": "FAIRY",
     "field": "FAIRY_TALE",
     "double": true,
-    "cap": 85,
+    "cap": 88,
     "stage": 16,
     "act": 5,
     "style": "PREPARED",
@@ -871,16 +871,16 @@
     "pool": 775,
     "families": 445,
     "runs": 12,
-    "wins": 8,
+    "wins": 6,
     "avg_turns": 9.3,
-    "foe_left_on_loss": 1.5,
-    "mine_left_on_win": 3.13,
+    "foe_left_on_loss": 2.33,
+    "mine_left_on_win": 2.83,
     "crashed": 0,
     "megas": 10,
     "teams": [
-      "GRENINJA 85, ARCANINE 85, METAGROSS 85, REVAVROOM 85, SALAZZLE 85, MAMOSWINE 85",
-      "CHESNAUGHT 85, MAMOSWINE 85, METAGROSS 85, ARCANINE 85, SALAZZLE 85, REVAVROOM 85",
-      "REVAVROOM 85, ARCANINE 85, NIDOKING 85, AMPHAROS 85, SKELEDIRGE 85, METAGROSS 85"
+      "GRENINJA 88, ARCANINE 88, METAGROSS 88, REVAVROOM 88, SALAZZLE 88, MAMOSWINE 88",
+      "CHESNAUGHT 88, MAMOSWINE 88, METAGROSS 88, ARCANINE 88, SALAZZLE 88, REVAVROOM 88",
+      "REVAVROOM 88, ARCANINE 88, NIDOKING 88, AMPHAROS 88, SKELEDIRGE 88, METAGROSS 88"
     ]
   },
   {

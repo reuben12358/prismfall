@@ -18,7 +18,7 @@
 #   - Side quests (Prismfall Trials): every trainer fought while one of the quest's scenes runs (its :trainer and
 #     :gauntlet steps, the Octave's chained battles, anything else a scene starts). Home = the cap in the quest's
 #     :chapter ("story chapter it first becomes reachable in"), or the cap its :unlock "badges >= N" gives if that is
-#     later. Bob of Lantern Isle is SQ_BOB, Chapter 9: Lv 57.
+#     later. Bob of Lantern Isle is SQ_BOB, Chapter 9: Lv 55.
 #   - Cameo fights (Prismfall.cameo_battle): the home of the side quest that fights that cameo, or, for a cameo no
 #     quest fights, the first cap at or above the cameo's top level.
 #

@@ -643,6 +643,7 @@ module Prismfall
         setBattleRule("canLose")
         setBattleRule("field", :COLOSSEUM) if defined?(FieldEffects)
         won = (TrainerBattle.start_core(trainer) == 1)
+        Prismfall::DojoMentor.record_spar_win if won && defined?(Prismfall::DojoMentor)   # Open Mats (044b)
         $player.heal_party if $player
         if won
           pbMessage(_INTL("Outstanding bout! Your team held the ring cleanly. Full heal on the house."))

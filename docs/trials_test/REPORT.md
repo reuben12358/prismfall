@@ -10,8 +10,8 @@ Logic test only: no screens. Dialogue and battle logs: `transcript.txt`.
 | PASS | event Pokemon: species/forms/abilities/moves/items valid (138) |  |
 | PASS | design/TRIAL_EVENTS.yaml: 323 events, keys and Condition strings valid |  |
 | PASS | every wired scene is reachable from a TALK row or another scene | [] |
-| PASS | quest scenes, conditions, steps, rewards, trainers valid (161 quests) |  |
-| PASS | every Trial has at least 8 quests | {:ELOWEN=>40, :ISENMAR=>15, :ZENITH=>19, :NADIR=>14, :ASHKAAR=>17, :OSSARIA=>15, :ANTUMBRA=>11, :CROWNHAVEN=>11, :POSTGAME=>19} |
+| PASS | quest scenes, conditions, steps, rewards, trainers valid (162 quests) |  |
+| PASS | every Trial has at least 8 quests | {:ELOWEN=>40, :ISENMAR=>15, :ZENITH=>19, :NADIR=>15, :ASHKAAR=>17, :OSSARIA=>15, :ANTUMBRA=>11, :CROWNHAVEN=>11, :POSTGAME=>19} |
 | PASS | Revision 16: event Pokemon declare :badges and it matches the quest data (35 declared) |  |
 | PASS | Revision 16: no event Pokemon is a type answer to the next 2 Wardens when it can be obtained |  |
 | PASS | at least 8 event Pokemon in Chapters 0-2 | 11 |
@@ -141,8 +141,8 @@ Logic test only: no screens. Dialogue and battle logs: `transcript.txt`.
 | PASS | each bout on its Eeveelution's home field (host: Grand Stage) | FLOWER_GARDEN, NEON_GRID, WATER_SURFACE, VOLCANIC, MINDSCAPE, FROZEN_LAKE, NEW_MOON, FAIRY_TALE, GRAND_STAGE |
 | PASS | Flower Garden bout starts at stage 3 |  |
 | PASS | in the gauntlet each singer who chose Z-Power chose its own crystal's Z-move (7/9 did; the AI holds it back against an immune target) | Lyra:BLOOMDOOM@t1, Cadence:-, Aria:HYDROVORTEX@t1, Forte:INFERNOOVERDRIVE@t1, Sona:-, Lento:SUBZEROSLAMMER@t1, Noct:BLACKHOLEECLIPSE@t1, Carol:TWINKLETACKLE@t1, |
-| PASS | Z-moves unleashed by the singers who got to act (6/9), each once | Lyra:BLOOMDOOM, Aria:HYDROVORTEX, Forte:INFERNOOVERDRIVE, Lento:SUBZEROSLAMMER, Noct:BLACKHOLEECLIPSE, Carol:TWINKLETACKLE |
-| PASS | no healing between bouts: each bout starts with the HP the last one ended with | start HP [2334, 1810, 1731, 897, 862, 834, 611, 493, 281] / end [1810, 1731, 897, 862, 834, 611, 493, 281, 281] |
+| PASS | Z-moves unleashed by the singers who got to act (5/9), each once | Lyra:BLOOMDOOM, Aria:HYDROVORTEX, Lento:SUBZEROSLAMMER, Noct:BLACKHOLEECLIPSE, Carol:TWINKLETACKLE |
+| PASS | no healing between bouts: each bout starts with the HP the last one ended with | start HP [2334, 1810, 1675, 865, 865, 839, 628, 461, 231] / end [1810, 1675, 865, 865, 839, 628, 461, 231, 231] |
 | PASS | gauntlet won: 'The Eevee Octave' done, S177 EEVEE_OCTAVE_DONE on | done |
 | PASS | reward: an Eevee (Lv 70, Last Resort) + the Eevium Z, and no separate ring (SPINE Rev 23: the Warden's ring wakes it) | Eevee Lv70 |
 | PASS | Crownhaven points from Carol (4) + the Octave (5) | 9 |

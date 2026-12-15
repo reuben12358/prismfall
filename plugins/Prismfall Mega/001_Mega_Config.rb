@@ -28,7 +28,7 @@ module PrismfallMega
   # (AS_BLACKSMITHS_PRIDE): Brann cuts a new band, his hands won't hold steady on the singing chip, and Wenlow sets it
   # at the Mirefen Infirmary (Brann does it alone if Wenlow is gone). Brann won't hand his best work over until the PC
   # has beaten Magnus's press-steel: "The Forge Remembers" (AS_FORGE_REMEMBERS) gives the Ring at 15 badges, before
-  # Gym 16 (stage 15, Underveil; cap 83).
+  # Gym 16 (stage 15, Underveil; cap 85).
   RING_BADGES = 15
   SPLIT_RING = :SPLITRING   # Brann's old ring with its band split, from the Ring-Day to the forge (does nothing)
   # Rule R4 for stones and crystals with the Ring this late: when one becomes usable (at max(its badges, RING_BADGES))

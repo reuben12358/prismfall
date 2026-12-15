@@ -1884,3 +1884,18 @@ moves aren't counted, so tell me if one of them should sit a band higher.
 4. **Two level oddities I left for you:** the Pell Playhouse gym trainers are Lv 13–15 (the first curve's Gym 1 cap was
    15), below Marram Down's route trainers and ten under Dorian's 25; and Juno's tag-partner team at the Shatter
    (RIVAL_JUNO v13–15) is Lv 27 while the player is at Sahar's cap 45.
+
+## 2026-12-14, late (Claude): acts end on a multiple of 5; the dojo mentor; K1's chapter
+
+1. **The curve again** (Reuben 19:42: "make the acts end at the divide by 5 level cap instead"): Rook 40, Kaito 55,
+   Ilsa 70, Nyx 85, Sigrun 90 close the acts; every act climbs 15. `design/LEVEL_CURVE.md` lists what moved: mostly ±1–2,
+   Act II–III trainers down, Underveil and Gloaming up 2–3 (the Octave at the Great Tree, Captain Rowe, Brome, Kestrel K7,
+   Celestine). Levels only.
+2. **Mentor Tove** (new; Reuben: "a trainer inside each of the dojo's who will bring each pokemon up to the previous
+   level cap for you for free if you complete a sidequest post act 1"): she stands on the Kaito Proving Dojo floor at
+   (16, 13) of map 111, so every city's dojo has her (`plugins/Prismfall Core/044b_DojoMentor.rb`), and gives **Open
+   Mats** (`SQ_OPEN_MATS`, Nadir's board, `plugins/Prismfall Trials/139_Quests_DojoMentor.rb`). Her lines are functional
+   and the sprite is the stock `trainer_COOLTRAINER_M`: both are yours to replace (a mentor of Kaito's hall).
+3. **K1 is in Chapter 1 in the game** (the dock scene sets STORY_CHAPTER 1 and plays the Chapter 1 card before Larch),
+   but `story/20_SCRIPT_CH0-2.md` files Maps 100–105 (Larch, K1, the Orchard, Hesper's lighthouse) under "# PROLOGUE".
+   Moving that heading down to the dock would make the script say what the game does.

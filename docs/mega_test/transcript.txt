@@ -11,9 +11,12 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   field: VOLCANIC | weather: None | terrain: None
   Oh! A wild Chansey appeared!
   Go! Camerupt!
-    >> sent out (player): Camerupt Lv.60 @CAMERUPTITE [SOLIDROCK]
+    >> sent out (player): Camerupt Lv.60 @CAMERUPTITE [MAGMAARMOR]
 ## FIELD CHANGE: NONE -> VOLCANIC
   Magma churns across the battlefield!
+  Camerupt's armor hardened in the magma!
+    (anim: StatUp)
+  Camerupt's Defense rose!
 
 --- Turn 1 ---
   [Camerupt 172/172 | Chansey 388/388]
@@ -59,7 +62,7 @@ AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)
   field: FROZEN_LAKE | weather: None | terrain: None
   You are challenged by Matriarch Anja!
   Matriarch Anja sent out Ninetales!
-    >> sent out (foe): Ninetales Lv.62 @LIGHTCLAY [SNOWWARNING]
+    >> sent out (foe): Ninetales Lv.61 @LIGHTCLAY [SNOWWARNING]
   Go! Metagross!
     >> sent out (player): Metagross Lv.80 @LEFTOVERS [CLEARBODY]
 ## FIELD CHANGE: NONE -> FROZEN_LAKE
@@ -69,62 +72,62 @@ AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)
   It started to snow!
 
 --- Turn 1 ---
-  [Metagross 60000/60000 | Ninetales 182/182]
+  [Metagross 60000/60000 | Ninetales 179/179]
   The opposing Ninetales used Aurora Veil!
   Aurora Veil made the opposing team stronger against physical and special moves!
   Metagross used Meteor Mash!
-    HP Ninetales (foe): 182 -> 0 / 182
+    HP Ninetales (foe): 179 -> 0 / 179
   A critical hit!
   It's extremely effective!
   The opposing Ninetales fainted!
     xx fainted: Ninetales (foe)
-  Metagross got 1601 Exp. Points!
+  Metagross got 1543 Exp. Points!
   (end of round)
     (anim: Hail)
   Matriarch Anja is about to send out Cetitan. Will you switch your Pokémon?  [auto: No]
   Matriarch Anja sent out Cetitan!
-    >> sent out (foe): Cetitan Lv.64 @CHOPLEBERRY [SLUSHRUSH]
+    >> sent out (foe): Cetitan Lv.63 @CHOPLEBERRY [SLUSHRUSH]
 
 --- Turn 2 ---
-  [Metagross 242/242 | Cetitan 312/312]
+  [Metagross 242/242 | Cetitan 307/307]
   The opposing Cetitan used High Horsepower!
-    HP Metagross (player): 242 -> 152 / 242
+    HP Metagross (player): 242 -> 154 / 242
   It's super effective!
   The lake ice groaned and cracked! (2 more)
   Anja: Hear that? That's the lake learning you.
   Metagross used Meteor Mash!
-    HP Cetitan (foe): 312 -> 200 / 312
+    HP Cetitan (foe): 307 -> 193 / 307
   It's super effective!
     (anim: StatUp)
   Metagross's Attack rose!
   (end of round)
     (anim: Hail)
     (anim: UseItem)
-    HP Metagross (player): 152 -> 167 / 242
+    HP Metagross (player): 154 -> 169 / 242
   Metagross restored a little HP using its Leftovers!
 
 --- Turn 3 ---
-  [Metagross 167/242 | Cetitan 200/312]
+  [Metagross 169/242 | Cetitan 193/307]
   Metagross used Bullet Punch!
-    HP Cetitan (foe): 200 -> 125 / 312
+    HP Cetitan (foe): 193 -> 116 / 307
   It's super effective!
   Metagross slid across the ice!
     (anim: StatUp)
   Metagross's Speed rose!
   The opposing Cetitan used High Horsepower!
-    HP Metagross (player): 167 -> 78 / 242
+    HP Metagross (player): 169 -> 82 / 242
   It's super effective!
   The lake ice groaned and cracked! (1 more)
   (end of round)
     (anim: Hail)
     (anim: UseItem)
-    HP Metagross (player): 78 -> 93 / 242
+    HP Metagross (player): 82 -> 97 / 242
   Metagross restored a little HP using its Leftovers!
 
 --- Turn 4 ---
-  [Metagross 93/242 | Cetitan 125/312]
+  [Metagross 97/242 | Cetitan 116/307]
   The opposing Cetitan used High Horsepower!
-    HP Metagross (player): 93 -> 0 / 242
+    HP Metagross (player): 97 -> 0 / 242
   It's super effective!
 ## FIELD CHANGE: FROZEN_LAKE -> WATER_SURFACE
   The ice gave way! The battle plunged into the freezing lake!
@@ -136,176 +139,248 @@ AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)
     >> sent out (player): Togekiss Lv.80 @LEFTOVERS [HUSTLE]
 
 --- Turn 5 ---
-  [Togekiss 250/250 | Cetitan 125/312]
+  [Togekiss 250/250 | Cetitan 116/307]
   The opposing Cetitan used Liquidation!
   The opposing Cetitan rode the waves into the attack!
-    HP Togekiss (player): 250 -> 173 / 250
+    HP Togekiss (player): 250 -> 174 / 250
   Togekiss used Flamethrower!
   The flames hissed into steam on the waves...
-    HP Cetitan (foe): 125 -> 51 / 312
+    HP Cetitan (foe): 116 -> 41 / 307
   It's super effective!
   (end of round)
     (anim: Hail)
     (anim: UseItem)
-    HP Togekiss (player): 173 -> 188 / 250
+    HP Togekiss (player): 174 -> 189 / 250
   Togekiss restored a little HP using its Leftovers!
 
 --- Turn 6 ---
-  [Togekiss 188/250 | Cetitan 51/312]
+  [Togekiss 189/250 | Cetitan 41/307]
   Matriarch Anja used a Full Restore.
-    HP Cetitan (foe): 51 -> 312 / 312
+    HP Cetitan (foe): 41 -> 307 / 307
   The opposing Cetitan's HP was restored.
   Togekiss used Flamethrower!
   The flames hissed into steam on the waves...
-    HP Cetitan (foe): 312 -> 235 / 312
+    HP Cetitan (foe): 307 -> 229 / 307
   It's super effective!
   (end of round)
     (anim: Hail)
     (anim: UseItem)
-    HP Togekiss (player): 188 -> 203 / 250
+    HP Togekiss (player): 189 -> 204 / 250
   Togekiss restored a little HP using its Leftovers!
 
 --- Turn 7 ---
-  [Togekiss 203/250 | Cetitan 235/312]
+  [Togekiss 204/250 | Cetitan 229/307]
   The opposing Cetitan used Liquidation!
   The opposing Cetitan rode the waves into the attack!
-    HP Togekiss (player): 203 -> 122 / 250
+    HP Togekiss (player): 204 -> 124 / 250
     (anim: StatDown)
   Togekiss's Defense fell!
   Togekiss used Flamethrower!
   The flames hissed into steam on the waves...
-    HP Cetitan (foe): 235 -> 160 / 312
+    HP Cetitan (foe): 229 -> 153 / 307
   It's super effective!
   (end of round)
     (anim: Hail)
     (anim: UseItem)
-    HP Togekiss (player): 122 -> 137 / 250
+    HP Togekiss (player): 124 -> 139 / 250
   Togekiss restored a little HP using its Leftovers!
 
 --- Turn 8 ---
-  [Togekiss 137/250 | Cetitan 160/312]
+  [Togekiss 139/250 | Cetitan 153/307]
+  Matriarch Anja used a Full Restore.
+    HP Cetitan (foe): 153 -> 307 / 307
+  The opposing Cetitan's HP was restored.
+  Togekiss used Flamethrower!
+  The flames hissed into steam on the waves...
+    HP Cetitan (foe): 307 -> 230 / 307
+  It's super effective!
+  (end of round)
+  The snow stopped.
+    (anim: UseItem)
+    HP Togekiss (player): 139 -> 154 / 250
+  Togekiss restored a little HP using its Leftovers!
+  The opposing team's Aurora Veil wore off!
+
+--- Turn 9 ---
+  [Togekiss 154/250 | Cetitan 230/307]
+  Togekiss used Air Slash!
+    HP Cetitan (foe): 230 -> 46 / 307
   The opposing Cetitan used Ice Spinner!
-    HP Togekiss (player): 137 -> 0 / 250
+    HP Togekiss (player): 154 -> 0 / 250
   It's super effective!
   Togekiss fainted!
     xx fainted: Togekiss (player)
   (end of round)
-  The snow stopped.
-  The opposing team's Aurora Veil wore off!
-  Go for it, Slowbro!
+  Your opponent's weak! Get 'em, Slowbro!
     >> sent out (player): Slowbro Lv.80 @LEFTOVERS [OBLIVIOUS]
 
---- Turn 9 ---
-  [Slowbro 266/266 | Cetitan 160/312]
+--- Turn 10 ---
+  [Slowbro 266/266 | Cetitan 46/307]
   The opposing Cetitan used Liquidation!
   The opposing Cetitan rode the waves into the attack!
-    HP Slowbro (player): 266 -> 235 / 266
+    HP Slowbro (player): 266 -> 231 / 266
   It's not very effective...
-    (anim: StatDown)
-  Slowbro's Defense fell!
   Slowbro used Scald!
   Slowbro rode the waves into the attack!
-    HP Cetitan (foe): 160 -> 0 / 312
+    HP Cetitan (foe): 46 -> 0 / 307
   The opposing Cetitan fainted!
     xx fainted: Cetitan (foe)
-  Slowbro got 1771 Exp. Points!
+  Slowbro got 1709 Exp. Points!
   (end of round)
     (anim: UseItem)
-    HP Slowbro (player): 235 -> 251 / 266
+    HP Slowbro (player): 231 -> 247 / 266
   Slowbro restored a little HP using its Leftovers!
   Matriarch Anja is about to send out Glalie. Will you switch your Pokémon?  [auto: No]
   Matriarch Anja sent out Glalie!
-    >> sent out (foe): Glalie Lv.63 @GLALITITE [INNERFOCUS]
+    >> sent out (foe): Glalie Lv.62 @GLALITITE [INNERFOCUS]
 
---- Turn 10 ---
-  [Slowbro 251/266 | Glalie 193/193]
+--- Turn 11 ---
+  [Slowbro 247/266 | Glalie 191/191]
   The opposing Glalie's Glalitite is reacting to Matriarch Anja's Mega Ring!
     (anim: MegaEvolution)
     (anim: MegaEvolution2)
   The opposing Glalie has Mega Evolved into Mega Glalie!
   Anja: The old ones knew how to close a crack. So does he.
   The opposing Glalie used Crunch!
-    HP Slowbro (player): 251 -> 128 / 266
+    HP Slowbro (player): 247 -> 174 / 266
   It's super effective!
   Slowbro used Scald!
   Slowbro rode the waves into the attack!
-    HP Glalie (foe): 193 -> 34 / 193
+    HP Glalie (foe): 191 -> 25 / 191
   (end of round)
     (anim: UseItem)
-    HP Slowbro (player): 128 -> 144 / 266
+    HP Slowbro (player): 174 -> 190 / 266
   Slowbro restored a little HP using its Leftovers!
-
---- Turn 11 ---
-  [Slowbro 144/266 | Glalie 34/193]
-  Matriarch Anja used a Full Restore.
-    HP Glalie (foe): 34 -> 193 / 193
-  The opposing Glalie's HP was restored.
-  Slowbro used Scald!
-  Slowbro rode the waves into the attack!
-    HP Glalie (foe): 193 -> 26 / 193
-    (anim: Burn)
-  The opposing Glalie was burned!
-  (end of round)
-    (anim: UseItem)
-    HP Slowbro (player): 144 -> 160 / 266
-  Slowbro restored a little HP using its Leftovers!
-    (anim: Burn)
-    HP Glalie (foe): 26 -> 14 / 193
-  The opposing Glalie was hurt by its burn!
-  The cool water soothed the opposing Glalie's burn!
-  The opposing Glalie's burn was healed.
 
 --- Turn 12 ---
-  [Slowbro 160/266 | Glalie 14/193]
+  [Slowbro 190/266 | Glalie 25/191]
   The opposing Glalie used Crunch!
-    HP Slowbro (player): 160 -> 52 / 266
+    HP Slowbro (player): 190 -> 118 / 266
   It's super effective!
   Slowbro used Scald!
   Slowbro rode the waves into the attack!
-    HP Glalie (foe): 14 -> 0 / 193
+    HP Glalie (foe): 25 -> 0 / 191
   The opposing Glalie fainted!
     xx fainted: Glalie (foe)
-  Slowbro got 1905 Exp. Points!
+  Slowbro got 1837 Exp. Points!
   (end of round)
     (anim: UseItem)
-    HP Slowbro (player): 53 -> 69 / 267
+    HP Slowbro (player): 119 -> 135 / 267
   Slowbro restored a little HP using its Leftovers!
   Matriarch Anja is about to send out Cloyster. Will you switch your Pokémon?  [auto: No]
   Matriarch Anja sent out Cloyster!
-    >> sent out (foe): Cloyster Lv.62 @WHITEHERB [SKILLLINK]
+    >> sent out (foe): Cloyster Lv.61 @WHITEHERB [SKILLLINK]
 
 --- Turn 13 ---
-  [Slowbro 69/267 | Cloyster 153/153]
-  The opposing Cloyster used Rock Blast!
-    HP Slowbro (player): 69 -> 53 / 267
-    HP Slowbro (player): 53 -> 34 / 267
-    HP Slowbro (player): 34 -> 17 / 267
-    HP Slowbro (player): 17 -> 1 / 267
-    HP Slowbro (player): 1 -> 0 / 267
-  Slowbro fainted!
-    xx fainted: Slowbro (player)
-  Hit 5 times!
+  [Slowbro 135/267 | Cloyster 151/151]
+  The opposing Cloyster used Shell Smash!
+    (anim: StatDown)
+  The opposing Cloyster's Defense fell!
+  The opposing Cloyster's Special Defense fell!
+    (anim: StatUp)
+  The opposing Cloyster's Attack rose sharply!
+  The opposing Cloyster's Special Attack rose sharply!
+  The opposing Cloyster's Speed rose sharply!
+    (anim: UseItem)
+  The opposing Cloyster returned its status to normal using its White Herb!
+  Slowbro used Scald!
+  Slowbro rode the waves into the attack!
+    HP Cloyster (foe): 151 -> 20 / 151
+  It's not very effective...
+    (anim: Burn)
+  The opposing Cloyster was burned!
   (end of round)
-  You're in charge, Garchomp!
-    >> sent out (player): Garchomp Lv.80 @LIFEORB [SANDVEIL]
+    (anim: UseItem)
+    HP Slowbro (player): 135 -> 151 / 267
+  Slowbro restored a little HP using its Leftovers!
+    (anim: Burn)
+    HP Cloyster (foe): 20 -> 11 / 151
+  The opposing Cloyster was hurt by its burn!
+  The cool water soothed the opposing Cloyster's burn!
+  The opposing Cloyster's burn was healed.
 
 --- Turn 14 ---
-  [Garchomp 287/287 | Cloyster 153/153]
+  [Slowbro 151/267 | Cloyster 11/151]
   The opposing Cloyster used Icicle Spear!
-    HP Garchomp (player): 287 -> 194 / 287
-    HP Garchomp (player): 194 -> 110 / 287
-    HP Garchomp (player): 110 -> 18 / 287
-    HP Garchomp (player): 18 -> 0 / 287
+    HP Slowbro (player): 151 -> 134 / 267
+    HP Slowbro (player): 134 -> 116 / 267
+    HP Slowbro (player): 116 -> 99 / 267
+    HP Slowbro (player): 99 -> 83 / 267
+    HP Slowbro (player): 83 -> 66 / 267
+  It's not very effective...
+  Hit 5 times!
+  Slowbro used Scald!
+  Slowbro rode the waves into the attack!
+    HP Cloyster (foe): 11 -> 0 / 151
+  It's not very effective...
+  The opposing Cloyster fainted!
+    xx fainted: Cloyster (foe)
+  Slowbro got 1604 Exp. Points!
+  (end of round)
+    (anim: UseItem)
+    HP Slowbro (player): 66 -> 82 / 267
+  Slowbro restored a little HP using its Leftovers!
+  Matriarch Anja is about to send out Avalugg. Will you switch your Pokémon?  [auto: No]
+  Matriarch Anja sent out Avalugg!
+    >> sent out (foe): Avalugg Lv.63 @REDCARD [STURDY]
+
+--- Turn 15 ---
+  [Slowbro 82/267 | Avalugg 251/251]
+  Slowbro used Scald!
+  Slowbro rode the waves into the attack!
+    HP Avalugg (foe): 251 -> 1 / 251
+    [ability: Avalugg (foe)'s Sturdy]
+  The opposing Avalugg endured the hit!
+    (anim: UseItem)
+  The opposing Avalugg held up its Red Card against Slowbro!
+    << recalled: Slowbro (player)
+    >> sent out (player): Garchomp Lv.80 @LIFEORB [SANDVEIL]
+  Garchomp was dragged out!
+  The opposing Avalugg used Avalanche!
+    HP Garchomp (player): 287 -> 0 / 287
+  It's extremely effective!
   Garchomp fainted!
     xx fainted: Garchomp (player)
-  It's extremely effective!
-  Hit 4 times!
+  (end of round)
+  Your opponent's weak! Get 'em, Slowbro!
+    >> sent out (player): Slowbro Lv.80 @LEFTOVERS [OBLIVIOUS]
+
+--- Turn 16 ---
+  [Slowbro 82/267 | Avalugg 1/251]
+  Slowbro used Scald!
+  Slowbro rode the waves into the attack!
+    HP Avalugg (foe): 1 -> 0 / 251
+  The opposing Avalugg fainted!
+    xx fainted: Avalugg (foe)
+  Slowbro got 1690 Exp. Points!
+  (end of round)
+    (anim: UseItem)
+    HP Slowbro (player): 82 -> 98 / 267
+  Slowbro restored a little HP using its Leftovers!
+  Matriarch Anja sent out Matriarch!
+    >> sent out (foe): Matriarch Lv.65 @ELEMENTALSEED [THICKFAT]
+    (anim: UseItem)
+  The opposing Matriarch's Elemental Seed wrapped it in a veil of seawater!
+    (anim: StatUp)
+  The opposing Matriarch's Speed rose!
+  Anja: Matriarch. Show them what's under the ice.
+    (anim: Hail)
+  It started to snow!
+
+--- Turn 17 ---
+  [Slowbro 98/267 | Matriarch 238/238]
+  The opposing Matriarch used Knock Off!
+    HP Slowbro (player): 98 -> 0 / 267
+  It's super effective!
+  Slowbro fainted!
+    xx fainted: Slowbro (player)
+  Slowbro dropped its Leftovers!
   You have no more Pokémon that can fight!
   You lost against Matriarch Anja!
   You gave $640 to the winner...
   battle result code: 2
   
-RESULT: player lost after 13 turn(s)
+RESULT: player lost after 16 turn(s)
 
 
 AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
@@ -315,9 +390,9 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
   field: VOLCANIC | weather: None | terrain: None
   You are challenged by Forgemaster Brann!
   Forgemaster Brann sent out Camerupt!
-    >> sent out (foe): Camerupt Lv.51 @CAMERUPTITE [MAGMAARMOR]
+    >> sent out (foe): Camerupt Lv.50 @CAMERUPTITE [MAGMAARMOR]
   Go! Blissey!
-    >> sent out (player): Blissey Lv.39 @LEFTOVERS [NATURALCURE]
+    >> sent out (player): Blissey Lv.39 @LEFTOVERS [SERENEGRACE]
 ## FIELD CHANGE: NONE -> VOLCANIC
   Magma churns across the battlefield!
   The opposing Camerupt's armor hardened in the magma!
@@ -325,14 +400,14 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
   The opposing Camerupt's Defense rose!
 
 --- Turn 1 ---
-  [Blissey 259/259 | Camerupt 180/180]
+  [Blissey 259/259 | Camerupt 177/177]
   The opposing Camerupt's Cameruptite is reacting to Forgemaster Brann's Mega Ring!
     (anim: MegaEvolution)
     (anim: MegaEvolution2)
   The opposing Camerupt has Mega Evolved into Mega Camerupt!
   The opposing Camerupt's Mega Evolution stirred the magma... the volcano is about to erupt!
   Blissey used Seismic Toss!
-    HP Camerupt (foe): 180 -> 141 / 180
+    HP Camerupt (foe): 177 -> 138 / 177
   The opposing Camerupt used Lava Plume!
   The opposing Camerupt drew fire up from the magma!
   The lava surged up with the opposing Camerupt!

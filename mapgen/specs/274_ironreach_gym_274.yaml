@@ -74,9 +74,9 @@ events:
         Anim/HealBell\", 95, 100)\n  pbMessage(_INTL(\"Eight deep notes ring out from your badge case. Light runs along its seams and pools in the corners, like water\
         \ finding the low places.\"))\n  pbMessage(_INTL(\"Kaito: It sings. Memory heard it too. Look — Lucario feel what's alive in a room. Sometimes what's alive\
         \ in a room is more than the people in it.\"))\n  pbReceiveItem(:TM31)\n  pbMessage(_INTL(\"Kaito: Brick Break. It goes through walls. And that badge says\
-        \ Pokémon up to level sixty will heed you.\"))\n  if $game_switches[343]\n    pbMessage(_INTL(\"Kaito: ...And Hiro told me you opened the Marrowgate door\
-        \ back in the Gauntlet. It was empty, wasn't it.\"))\n    pbMessage(_INTL(\"Kaito: ...I always hoped it would be.\"))\n  end\n  pbMessage(_INTL(\"Kaito: A\
-        \ fist is a promise. Don't make one you won't keep.\"))\n  $game_variables[130] = 6 if $game_variables[130].to_i < 6\n  $game_self_switches[[274, @event_id,\
+        \ Pokémon up to level fifty-nine will heed you.\"))\n  if $game_switches[343]\n    pbMessage(_INTL(\"Kaito: ...And Hiro told me you opened the Marrowgate\
+        \ door back in the Gauntlet. It was empty, wasn't it.\"))\n    pbMessage(_INTL(\"Kaito: ...I always hoped it would be.\"))\n  end\n  pbMessage(_INTL(\"Kaito:\
+        \ A fist is a promise. Don't make one you won't keep.\"))\n  $game_variables[130] = 6 if $game_variables[130].to_i < 6\n  $game_self_switches[[274, @event_id,\
         \ \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
   - cond: {self: A}
     graphic: {sprite: KAITO, dir: down}

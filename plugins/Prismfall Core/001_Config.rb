@@ -31,27 +31,28 @@ module Prismfall
     # 2026-12-14 (Reuben): "move kaito back to wherever he was and put dorian as the first gym leader with the cap being
     # 25". Gym 1 is Dorian again (Saltmere, cap 25) and Kaito is Gym 8 at the Ironreach gym (270-274), as before the
     # 2026-12-07 reboot. (The reboot had Gym 1 Kaito, Cap 20, in Ferrow's Landing's Proving Ring, map 111.)
-    # Caps redone the same evening (Reuben: "redo the level caps", "starting acts with a level cap that is divisible
-    # by 5"): every act opens on a multiple of 5 (I 25, II 45, III 60, IV 75, V 85), +5 a gym through Act I as in
-    # Reborn (Julia 25, Florinia 35, then +5) and Rejuvenation (+5 a badge), about +4 through Acts II-III, +2-3 through
-    # Act IV, then 85, 90 and the Festival's 95 and 100. design/LEVEL_CURVE.md has the curve and what moved with it.
+    # Caps redone the same evening (Reuben: "redo the level caps"; then "make the acts end at the divide by 5 level
+    # cap instead", for the dojo mentors who train a team up to the last finished act's cap): every act ENDS on a
+    # multiple of 5 (I 40, II 55, III 70, IV 85, V 90) and climbs 15 (+5 a gym through Act I as in Reborn and
+    # Rejuvenation, then +4 +4 +4 +3), then the Festival's 95 and 100. design/LEVEL_CURVE.md has the curve and what
+    # moved with it.
     { index: 1,  type: :NORMAL,   city: "Saltmere",         warden: "Dorian Pell",      trainer_name: "Dorian",    trainer_type: :LEADER_DORIAN,    field: :GRAND_STAGE,      cap: 25, version: 0, double: false },
     { index: 2,  type: :BUG,      city: "Briarwick",        warden: "Tamsin Loom",      trainer_name: "Tamsin",    trainer_type: :LEADER_TAMSIN,    field: :SILKWOOD,         cap: 30, version: 0, double: true },
     { index: 3,  type: :WATER,    city: "Ebbmouth",         warden: "Marisol Reyes",    trainer_name: "Marisol",   trainer_type: :LEADER_MARISOL,   field: :WATER_SURFACE,    cap: 35, version: 0 },
     { index: 4,  type: :ELECTRIC, city: "Lumen City",       warden: "Rook Calder",      trainer_name: "Rook",      trainer_type: :LEADER_ROOK,      field: :NEON_GRID,        cap: 40, version: 0 },
-    { index: 5,  type: :GROUND,   city: "Duneholt",         warden: "Sahar Ostrand",    trainer_name: "Sahar",     trainer_type: :LEADER_SAHAR,     field: :DESERT,           cap: 45, version: 0 },
-    { index: 6,  type: :POISON,   city: "Mirefen",          warden: "Corvin Mott",      trainer_name: "Corvin",    trainer_type: :LEADER_CORVIN,    field: :CORROSIVE_MIRE,   cap: 49, version: 0, double: true },
-    { index: 7,  type: :FIRE,     city: "Cindervault",      warden: "Brann Holloway",   trainer_name: "Brann",     trainer_type: :LEADER_BRANN,     field: :VOLCANIC,         cap: 53, version: 0 },
-    { index: 8,  type: :FIGHTING, city: "Ironreach",        warden: "Kaito Ren",        trainer_name: "Kaito",     trainer_type: :LEADER_KAITO,     field: :COLOSSEUM,        cap: 57, version: 0, double: false },
-    { index: 9,  type: :GRASS,    city: "Verdance",         warden: "Juno Hale",        trainer_name: "Juno",      trainer_type: :LEADER_JUNO,      field: :FLOWER_GARDEN,    cap: 60, version: 0, rival_battle: 3 },
-    { index: 10, type: :ICE,      city: "Rimeholt",         warden: "Anja Sorrel",      trainer_name: "Anja",      trainer_type: :LEADER_ANJA,      field: :FROZEN_LAKE,      cap: 64, version: 0 },
-    { index: 11, type: :FLYING,   city: "Skyreach",         warden: "Odessa Gale",      trainer_name: "Odessa",    trainer_type: :LEADER_ODESSA,    field: :STORMFRONT,       cap: 68, version: 0, double: true },
-    { index: 12, type: :PSYCHIC,  city: "Lucent",           warden: "Ilsa Marr",        trainer_name: "Ilsa",      trainer_type: :LEADER_ILSA,      field: :MINDSCAPE,        cap: 72, version: 0 },
-    { index: 13, type: :ROCK,     city: "Cragholm",         warden: "Bastian Ore",      trainer_name: "Bastian",   trainer_type: :LEADER_BASTIAN,   field: :CRYSTAL_CAVERN,   cap: 75, version: 0 },
+    { index: 5,  type: :GROUND,   city: "Duneholt",         warden: "Sahar Ostrand",    trainer_name: "Sahar",     trainer_type: :LEADER_SAHAR,     field: :DESERT,           cap: 44, version: 0 },
+    { index: 6,  type: :POISON,   city: "Mirefen",          warden: "Corvin Mott",      trainer_name: "Corvin",    trainer_type: :LEADER_CORVIN,    field: :CORROSIVE_MIRE,   cap: 48, version: 0, double: true },
+    { index: 7,  type: :FIRE,     city: "Cindervault",      warden: "Brann Holloway",   trainer_name: "Brann",     trainer_type: :LEADER_BRANN,     field: :VOLCANIC,         cap: 52, version: 0 },
+    { index: 8,  type: :FIGHTING, city: "Ironreach",        warden: "Kaito Ren",        trainer_name: "Kaito",     trainer_type: :LEADER_KAITO,     field: :COLOSSEUM,        cap: 55, version: 0, double: false },
+    { index: 9,  type: :GRASS,    city: "Verdance",         warden: "Juno Hale",        trainer_name: "Juno",      trainer_type: :LEADER_JUNO,      field: :FLOWER_GARDEN,    cap: 59, version: 0, rival_battle: 3 },
+    { index: 10, type: :ICE,      city: "Rimeholt",         warden: "Anja Sorrel",      trainer_name: "Anja",      trainer_type: :LEADER_ANJA,      field: :FROZEN_LAKE,      cap: 63, version: 0 },
+    { index: 11, type: :FLYING,   city: "Skyreach",         warden: "Odessa Gale",      trainer_name: "Odessa",    trainer_type: :LEADER_ODESSA,    field: :STORMFRONT,       cap: 67, version: 0, double: true },
+    { index: 12, type: :PSYCHIC,  city: "Lucent",           warden: "Ilsa Marr",        trainer_name: "Ilsa",      trainer_type: :LEADER_ILSA,      field: :MINDSCAPE,        cap: 70, version: 0 },
+    { index: 13, type: :ROCK,     city: "Cragholm",         warden: "Bastian Ore",      trainer_name: "Bastian",   trainer_type: :LEADER_BASTIAN,   field: :CRYSTAL_CAVERN,   cap: 74, version: 0 },
     { index: 14, type: :GHOST,    city: "Gravenmoor",       warden: "Ysolde Ashgrave",  trainer_name: "Ysolde",    trainer_type: :LEADER_YSOLDE,    field: :HOLLOW_CATHEDRAL, cap: 78, version: 0 },
-    { index: 15, type: :STEEL,    city: "Cogsworth",        warden: "Magnus Strade",    trainer_name: "Magnus",    trainer_type: :LEADER_MAGNUS,    field: :FACTORY,          cap: 81, version: 0 },
-    { index: 16, type: :DARK,     city: "Underveil",        warden: "Nyx Calloway",     trainer_name: "Nyx",       trainer_type: :LEADER_NYX,       field: :NEW_MOON,         cap: 83, version: 0, double: true },
-    { index: 17, type: :FAIRY,    city: "Gloaming",         warden: "Celestine Aubade", trainer_name: "Celestine", trainer_type: :LEADER_CELESTINE, field: :FAIRY_TALE,       cap: 85, version: 0, double: true },
+    { index: 15, type: :STEEL,    city: "Cogsworth",        warden: "Magnus Strade",    trainer_name: "Magnus",    trainer_type: :LEADER_MAGNUS,    field: :FACTORY,          cap: 82, version: 0 },
+    { index: 16, type: :DARK,     city: "Underveil",        warden: "Nyx Calloway",     trainer_name: "Nyx",       trainer_type: :LEADER_NYX,       field: :NEW_MOON,         cap: 85, version: 0, double: true },
+    { index: 17, type: :FAIRY,    city: "Gloaming",         warden: "Celestine Aubade", trainer_name: "Celestine", trainer_type: :LEADER_CELESTINE, field: :FAIRY_TALE,       cap: 88, version: 0, double: true },
     { index: 18, type: :DRAGON,   city: "Wyrmrest",         warden: "Sigrun Ashfall",   trainer_name: "Sigrun",    trainer_type: :LEADER_SIGRUN,    field: :DRAGONS_DEN,      cap: 90, version: 0 }
   ].each { |g| g.freeze }.freeze
 

@@ -12,25 +12,25 @@ Reuben, 2026-12-14: "using ONLY the pokemon available to you in the availability
 | 2 | Tamsin (Bug, double) | I | 140 / 298 | 0% (0/12) | 0% (0/12) | 67% (8/12) | 42% (5/12) | makes it |
 | 3 | Marisol (Water) | I | 198 / 422 | 0% (0/12) | 0% (0/12) | 42% (5/12) | 67% (8/12) | makes it with work (the floors cost 25 points) |
 | 4 | Rook (Electric) | I | 236 / 506 | 0% (0/12) | 0% (0/12) | 25% (3/12) | 83% (10/12) | **the floors wall it** (83% before) |
-| 5 | Sahar (Ground) | II | 318 / 549 | 0% (0/12) | 0% (0/12) | 33% (4/12) | 42% (5/12) | makes it with work |
-| 6 | Corvin (Poison, double) | II | 341 / 583 | 8% (1/12) | 17% (2/12) | 42% (5/12) | 17% (2/12) | makes it with work |
-| 7 | Brann (Fire) | II | 367 / 623 | 8% (1/12) | 0% (0/12) | 25% (3/12) | 8% (1/12) | hard with or without the floors |
-| 8 | Kaito (Fighting) | II | 377 / 659 | 0% (0/12) | 0% (0/12) | 0% (0/12) | 0% (0/12) | hard with or without the floors |
+| 5 | Sahar (Ground) | II | 317 / 549 | 0% (0/12) | 0% (0/12) | 50% (6/12) | 25% (3/12) | makes it with work |
+| 6 | Corvin (Poison, double) | II | 340 / 583 | 0% (0/12) | 17% (2/12) | 25% (3/12) | 17% (2/12) | hard with or without the floors |
+| 7 | Brann (Fire) | II | 367 / 623 | 8% (1/12) | 0% (0/12) | 8% (1/12) | 17% (2/12) | hard with or without the floors |
+| 8 | Kaito (Fighting) | II | 377 / 659 | 0% (0/12) | 0% (0/12) | 8% (1/12) | 0% (0/12) | hard with or without the floors |
 | 9 | Juno (Grass) | III | 498 / 686 | 0% (0/12) | 17% (2/12) | 100% (12/12) | 100% (12/12) | makes it |
-| 10 | Anja (Ice) | III | 508 / 704 | 0% (0/12) | 0% (0/12) | 33% (4/12) | 58% (7/12) | makes it with work (the floors cost 25 points) |
-| 11 | Odessa (Flying, double) | III | 510 / 709 | 0% (0/12) | 0% (0/12) | 67% (8/12) | 75% (9/12) | makes it |
-| 12 | Ilsa (Psychic) | III | 520 / 731 | 0% (0/12) | 0% (0/12) | 67% (8/12) | 25% (3/12) | makes it |
-| 13 | Bastian (Rock) | IV | 712 / 740 | 8% (1/12) | 8% (1/12) | 92% (11/12) | 92% (11/12) | makes it |
+| 10 | Anja (Ice) | III | 508 / 704 | 0% (0/12) | 0% (0/12) | 33% (4/12) | 67% (8/12) | makes it with work (the floors cost 33 points) |
+| 11 | Odessa (Flying, double) | III | 510 / 709 | 0% (0/12) | 0% (0/12) | 67% (8/12) | 67% (8/12) | makes it |
+| 12 | Ilsa (Psychic) | III | 520 / 731 | 0% (0/12) | 0% (0/12) | 75% (9/12) | 25% (3/12) | makes it |
+| 13 | Bastian (Rock) | IV | 712 / 740 | 0% (0/12) | 8% (1/12) | 67% (8/12) | 75% (9/12) | makes it |
 | 14 | Ysolde (Ghost) | IV | 728 / 754 | 8% (1/12) | 8% (1/12) | 58% (7/12) | 50% (6/12) | makes it with work |
-| 15 | Magnus (Steel) | IV | 734 / 762 | 0% (0/12) | 0% (0/12) | 8% (1/12) | 25% (3/12) | hard with or without the floors |
+| 15 | Magnus (Steel) | IV | 734 / 762 | 0% (0/12) | 0% (0/12) | 17% (2/12) | 25% (3/12) | hard with or without the floors |
 | 16 | Nyx (Dark, double) | IV | 741 / 770 | 0% (0/12) | 0% (0/12) | 100% (12/12) | 100% (12/12) | makes it |
-| 17 | Celestine (Fairy, double) | V | 775 / 775 | 0% (0/12) | 8% (1/12) | 67% (8/12) | 67% (8/12) | makes it |
+| 17 | Celestine (Fairy, double) | V | 775 / 775 | 0% (0/12) | 0% (0/12) | 50% (6/12) | 50% (6/12) | makes it with work |
 | 18 | Sigrun (Dragon) | V | 777 / 777 | 0% (0/12) | 0% (0/12) | 8% (1/12) | 8% (1/12) | hard with or without the floors |
 
-- Typical, now: 5 of 216 won (2%).
-- Prepared, now: 110 of 216 won (51%).
-- Typical, before: 9 of 216 won (4%).
-- Prepared, before: 113 of 216 won (52%).
+- Typical, now: 3 of 216 won (1%).
+- Prepared, now: 106 of 216 won (49%).
+- Typical, before: 8 of 216 won (4%).
+- Prepared, before: 108 of 216 won (50%).
 
 ## Where the floors cost a careful player most
 
@@ -38,8 +38,7 @@ Prepared win rate before -> now, and the answers to that Warden's type the playe
 
 - **Gym 3 Marisol** (Water, 67% -> 42%): 10 answers held back, e.g. Tangrowth (A), Leafeon (B), Tsareena (A), Vikavolt (B), Abomasnow (A), Galvantula (B), Amoonguss (A), Breloom (A).
 - **Gym 4 Rook** (Electric, 83% -> 25%): 9 answers held back, e.g. Mamoswine (A), Seismitoad (C), Excadrill (A), Nidoking (B), Nidoqueen (B), Gastrodon (A), Quagsire (A), Dugtrio (A).
-- **Gym 10 Anja** (Ice, 58% -> 33%): 28 answers held back, e.g. Metagross (A), Tyranitar (A), Arcanine (A), Volcarona (S), Magnezone (A), Annihilape (S), Glimmora (A), Lucario (A).
-- **Gym 15 Magnus** (Steel, 25% -> 8%): 3 answers held back, e.g. Garchomp (S), Volcarona (S), Annihilape (S).
+- **Gym 10 Anja** (Ice, 67% -> 33%): 28 answers held back, e.g. Metagross (A), Tyranitar (A), Arcanine (A), Volcarona (S), Magnezone (A), Annihilape (S), Glimmora (A), Lucario (A).
 
 Crashed fights: 0.
 

@@ -1,5 +1,10 @@
 # PROJECT SPINE — "Pokémon Prismfall" (working title)
 
+## >>> REVISION 29 (user, 2026-12-14 19:42): acts END on a multiple of 5; the dojo mentors' catch-up training <<<
+- **Caps:** "make the acts end at the divide by 5 level cap instead". Dorian 25, Tamsin 30, Marisol 35, Rook **40** | Sahar 44, Corvin 48, Brann 52, Kaito **55** | Juno 59, Anja 63, Odessa 67, Ilsa **70** | Bastian 74, Ysolde 78, Magnus 82, Nyx **85** | Celestine 88, Sigrun **90**; the Festival 95, after the Champion 100. Every act climbs 15. Supersedes Revision 28's caps (`design/LEVEL_CURVE.md`).
+- **Catch-up training:** "a trainer inside each of the dojo's who will bring each pokemon up to the previous level cap for you for free if you complete a sidequest post act 1". Mentor Tove on the Kaito Proving Dojo floor (every city's dojo); side quest Open Mats (`SQ_OPEN_MATS`, from four badges); then she raises the party to the last finished act's cap (40, 55, 70, 85, 90; 95 after the Champion), free.
+- **K1** is a Chapter 1 fight (the Chapter 1 card plays on the dock, before Larch and the starter); the script's "Prologue" heading over Maps 100–105 is the script's, not the game's.
+
 ## >>> REVISION 28 (user, 2026-12-14 18:14 and 18:50): the level caps redone; every act opens on a multiple of 5 <<<
 - **Caps:** "redo the level caps" / "starting acts with a level cap that is divisible by 5". Dorian 25, Tamsin 30, Marisol 35, Rook 40 | Sahar 45, Corvin 49, Brann 53, Kaito 57 | Juno 60, Anja 64, Odessa 68, Ilsa 72 | Bastian 75, Ysolde 78, Magnus 81, Nyx 83 | Celestine 85, Sigrun 90; the Festival 95, after the Champion 100. +5 a gym through Act I (Reborn, Rejuvenation), about +4 through Acts II–III, +2–3 through Act IV. Supersedes Revision 27's caps (25, 35, 40, 44, 48, 52, 56, 58, ...). Wild tables and route trainers already sat on this curve; Wardens, rivals and story bosses tuned to the old caps moved with them (`design/LEVEL_CURVE.md`).
 - **Chapters and gyms:** Chapter *c* leads to Gym *c* − 1 from Chapter 3 on (Dorian closes Ch2). Rook is fought in the middle of Ch5, before the Gala, so Ch6 (Duneholt) opens at Sahar's cap; Cap Lock's chapter caps follow.
@@ -342,26 +347,26 @@ objection to `/home/claude/fangame/design/SPINE_FEEDBACK.md` (append, don't over
 | IV | The Drowned Crown | 13–16 |
 | V | Sovereign | 17–18 + Festival of Champions |
 
-## The 18 Gyms (LOCKED: order, type, city, leader, field ID; level caps as of Revision 28)
+## The 18 Gyms (LOCKED: order, type, city, leader, field ID; level caps as of Revision 29)
 | # | Type | City | Warden | Signature field ID | Level cap |
 |---|---|---|---|---|---|
 | 1 | Normal | Saltmere | Dorian Pell | `:GRAND_STAGE` | 25 |
 | 2 | Bug | Briarwick | Tamsin Loom | `:SILKWOOD` | 30 |
 | 3 | Water | Ebbmouth | Marisol Reyes | `:WATER_SURFACE` | 35 |
 | 4 | Electric | Lumen City | Rook Calder | `:NEON_GRID` | 40 |
-| 5 | Ground | Duneholt | Sahar Ostrand | `:DESERT` | 45 |
-| 6 | Poison | Mirefen | Corvin Mott | `:CORROSIVE_MIRE` | 49 |
-| 7 | Fire | Cindervault | Brann Holloway | `:VOLCANIC` | 53 |
-| 8 | Fighting | Ironreach | Kaito Ren | `:COLOSSEUM` | 57 |
-| 9 | Grass | Verdance | Juno Hale (succeeds Rowan Ashby) | `:FLOWER_GARDEN` | 60 |
-| 10 | Ice | Rimeholt | Anja Sorrel | `:FROZEN_LAKE` | 64 |
-| 11 | Flying | Skyreach | Odessa Gale | `:STORMFRONT` | 68 |
-| 12 | Psychic | Lucent | Ilsa Marr | `:MINDSCAPE` | 72 |
-| 13 | Rock | Cragholm | Bastian Ore | `:CRYSTAL_CAVERN` | 75 |
+| 5 | Ground | Duneholt | Sahar Ostrand | `:DESERT` | 44 |
+| 6 | Poison | Mirefen | Corvin Mott | `:CORROSIVE_MIRE` | 48 |
+| 7 | Fire | Cindervault | Brann Holloway | `:VOLCANIC` | 52 |
+| 8 | Fighting | Ironreach | Kaito Ren | `:COLOSSEUM` | 55 |
+| 9 | Grass | Verdance | Juno Hale (succeeds Rowan Ashby) | `:FLOWER_GARDEN` | 59 |
+| 10 | Ice | Rimeholt | Anja Sorrel | `:FROZEN_LAKE` | 63 |
+| 11 | Flying | Skyreach | Odessa Gale | `:STORMFRONT` | 67 |
+| 12 | Psychic | Lucent | Ilsa Marr | `:MINDSCAPE` | 70 |
+| 13 | Rock | Cragholm | Bastian Ore | `:CRYSTAL_CAVERN` | 74 |
 | 14 | Ghost | Gravenmoor | Ysolde Ashgrave | `:HOLLOW_CATHEDRAL` | 78 |
-| 15 | Steel | Cogsworth | Magnus Strade | `:FACTORY` | 81 |
-| 16 | Dark | Underveil | Nyx Calloway | `:NEW_MOON` | 83 |
-| 17 | Fairy | Gloaming | Celestine Aubade | `:FAIRY_TALE` | 85 |
+| 15 | Steel | Cogsworth | Magnus Strade | `:FACTORY` | 82 |
+| 16 | Dark | Underveil | Nyx Calloway | `:NEW_MOON` | 85 |
+| 17 | Fairy | Gloaming | Celestine Aubade | `:FAIRY_TALE` | 88 |
 | 18 | Dragon | Wyrmrest | Sigrun Ashfall | `:DRAGONS_DEN` | 90 |
 
 Festival of Champions caps rise per round to match that round's ace: R16 90, QF 92, SF 94, Final 96, Hijack + Arceus 100.

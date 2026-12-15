@@ -99,7 +99,7 @@ Each fully evolved Velmoran form against the regular fully evolved Pokémon (no 
 | Bronzong (Velmoran) | 500 | 4.02 | C | Rabsca D, Arboliva D, Gothitelle A, Alcremie D, Drampa D, Dragalge B | 4 |
 | Claydol (Velmoran) | 500 | 4.49 | C | Hitmontop A, Houndstone B, Mimikyu B, Hitmonchan C, Tsareena A, Scrafty A | 4 |
 | Drifblim (Velmoran) | 498 | 4.09 | C | Lanturn B, Vaporeon A, Espathra S, Drifblim D, Noctowl D, Lunatone D | 4 |
-| Flygon (Velmoran) | 520 | 4.09 | C | Charizard A, Typhlosion C, Infernape A, Simisage D, Simisear D, Simipour D | 4 |
+| Flygon (Velmoran) | 520 | 4.09 | C | Charizard A, Typhlosion C, Infernape A, Simisage D, Simisear D, Simipour D | 5 |
 | Honchkrow (Velmoran) | 505 | 4.24 | C | Braviary C, Pangoro B, Rillaboom A, Mamoswine A, Drednaw C, Golurk D | 5 |
 | Whiscash (Velmoran) | 468 | 3.87 | C | Clefable A, Lunatone D, Bellibolt D, Whiscash D, Lanturn B, Aurorus D | 4 |
 | Kricketune (Velmoran) | 384 | 2.67 | D | Dunsparce D, Spinda D, Chimecho D, Castform D, Azumarill A, Lunatone D | 0 |

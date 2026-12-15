@@ -68,40 +68,40 @@ MANUAL_PREVO = {"KINGAMBIT": "BISHARP", "ANNIHILAPE": "PRIMEAPE", "FARIGIRAF": "
 
 # --- SPINE data (LOCKED) ------------------------------------------------------
 # gym number -> (trainer type, trainer name, level cap) — 2026-12-14 order and curve (Dorian Gym 1 at cap 25, Kaito back
-# to Ironreach as Gym 8; every act opens on a multiple of 5: 25, 45, 60, 75, 85; plugins/Prismfall Core/001_Config.rb GYMS)
+# to Ironreach as Gym 8; every act ends on a multiple of 5: 40, 55, 70, 85, 90; plugins/Prismfall Core/001_Config.rb GYMS)
 WARDENS = OrderedDict([
     (1, ("LEADER_DORIAN", "Dorian", 25)),
     (2, ("LEADER_TAMSIN", "Tamsin", 30)),
     (3, ("LEADER_MARISOL", "Marisol", 35)),
     (4, ("LEADER_ROOK", "Rook", 40)),
-    (5, ("LEADER_SAHAR", "Sahar", 45)),
-    (6, ("LEADER_CORVIN", "Corvin", 49)),
-    (7, ("LEADER_BRANN", "Brann", 53)),
-    (8, ("LEADER_KAITO", "Kaito", 57)),
-    (9, ("LEADER_JUNO", "Juno", 60)),       # J3: rival-versioned (30/31/32)
-    (10, ("LEADER_ANJA", "Anja", 64)),
-    (11, ("LEADER_ODESSA", "Odessa", 68)),
-    (12, ("LEADER_ILSA", "Ilsa", 72)),
-    (13, ("LEADER_BASTIAN", "Bastian", 75)),
+    (5, ("LEADER_SAHAR", "Sahar", 44)),
+    (6, ("LEADER_CORVIN", "Corvin", 48)),
+    (7, ("LEADER_BRANN", "Brann", 52)),
+    (8, ("LEADER_KAITO", "Kaito", 55)),
+    (9, ("LEADER_JUNO", "Juno", 59)),       # J3: rival-versioned (30/31/32)
+    (10, ("LEADER_ANJA", "Anja", 63)),
+    (11, ("LEADER_ODESSA", "Odessa", 67)),
+    (12, ("LEADER_ILSA", "Ilsa", 70)),
+    (13, ("LEADER_BASTIAN", "Bastian", 74)),
     (14, ("LEADER_YSOLDE", "Ysolde", 78)),
-    (15, ("LEADER_MAGNUS", "Magnus", 81)),
-    (16, ("LEADER_NYX", "Nyx", 83)),
-    (17, ("LEADER_CELESTINE", "Celestine", 85)),
+    (15, ("LEADER_MAGNUS", "Magnus", 82)),
+    (16, ("LEADER_NYX", "Nyx", 85)),
+    (17, ("LEADER_CELESTINE", "Celestine", 88)),
     (18, ("LEADER_SIGRUN", "Sigrun", 90)),
 ])
 # Rival battle -> (trainer type, name, max allowed level on Standard/Hard)
 RIVAL_BATTLES = OrderedDict([
     (("RIVAL_KESTREL", 1), ("Kestrel", 20)),
     (("RIVAL_KESTREL", 2), ("Kestrel", 35)),     # Gullcry Cliffs, cap 35 (12-14 curve)
-    (("RIVAL_KESTREL", 3), ("Kestrel", 49)),     # the Marrow Road, cap 49
-    (("RIVAL_KESTREL", 4), ("Kestrel", 59)),     # the Iron Pit, cap 57
-    (("RIVAL_KESTREL", 5), ("Kestrel", 72)),
+    (("RIVAL_KESTREL", 3), ("Kestrel", 48)),     # the Marrow Road, cap 48
+    (("RIVAL_KESTREL", 4), ("Kestrel", 57)),     # the Iron Pit, cap 55
+    (("RIVAL_KESTREL", 5), ("Kestrel", 71)),     # Skyreach, cap 67
     (("RIVAL_KESTREL", 6), ("Kestrel", 82)),     # Gravenmoor, cap 78
-    (("RIVAL_KESTREL", 7), ("Kestrel", 89)),     # Gloaming, cap 85
+    (("RIVAL_KESTREL", 7), ("Kestrel", 92)),     # Gloaming, cap 88
     (("RIVAL_KESTREL", 8), ("Kestrel", 98)),
     (("RIVAL_KESTREL", 9), ("Kestrel", 98)),    # Festival SF variant "Kestrel (Fallen)"
     (("RIVAL_JUNO", 1), ("Juno", 25)),          # Saltmere, Dorian's cap 25
-    (("RIVAL_JUNO", 2), ("Juno", 51)),          # Corvin's infirmary, cap 49
+    (("RIVAL_JUNO", 2), ("Juno", 50)),          # Corvin's infirmary, cap 48
     (("LEADER_JUNO", 3), ("Juno", 63)),     # J3 is the Gym 9 Warden battle (+2 Std / +3 Hard over Cap 60)
     (("RIVAL_JUNO", 4), ("Juno", 96)),
     (("RIVAL_JUNO", 5), ("Juno", 64)),          # Ch11 tag-battle partner (the Thaw)

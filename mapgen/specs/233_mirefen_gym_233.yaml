@@ -66,7 +66,7 @@ events:
       - 'Corvin: Not by me. I''m busy.'
       - {script: 'pbReceiveItem(:TM06)'}
       - 'Corvin: Poison Jab. Close in, quick, and they go home feeling worse.'
-      - 'Corvin: It''s the bedside manner I was never taught. And that badge says Pokémon up to level fifty-three will heed you.'
+      - 'Corvin: It''s the bedside manner I was never taught. And that badge says Pokémon up to level fifty-two will heed you.'
       - 'Corvin: The ferrymen will teach yours Surf. Lake Sallow''s that way.'
       - 'Corvin: Cindervault''s past it. Don''t drink the lake either.'
       - if: $game_switches[333]

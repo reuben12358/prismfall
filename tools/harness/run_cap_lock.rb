@@ -37,19 +37,19 @@ $prismfall = Prismfall::SaveState.new
 Prismfall.set_difficulty(:STANDARD)
 CL = Prismfall::CapLock
 
-check("chapter caps follow the walkthrough table (Ch4 35, Ch5 40, Ch6 45, Ch9 57, Ch16 81, Ch19 90, Ch20 95, Ch22 100)",
-      [4, 5, 6, 9, 16, 19, 20, 22].map { |c| CL.chapter_cap(c) } == [35, 40, 45, 57, 81, 90, 95, 100],
+check("chapter caps follow the walkthrough table (Ch4 35, Ch5 40, Ch6 44, Ch9 55, Ch16 82, Ch19 90, Ch20 95, Ch22 100)",
+      [4, 5, 6, 9, 16, 19, 20, 22].map { |c| CL.chapter_cap(c) } == [35, 40, 44, 55, 82, 90, 95, 100],
       [4, 5, 6, 9, 16, 19, 20, 22].map { |c| CL.chapter_cap(c) }.inspect)
 
 # Bob
 bob = pbs_levels(:SAILOR, "Bob", 0)
-check("Bob's home is Chapter 9's cap, Lv 57", CL.quest_home(:SQ_BOB) == [57, 9], CL.quest_home(:SQ_BOB).inspect)
+check("Bob's home is Chapter 9's cap, Lv 55", CL.quest_home(:SQ_BOB) == [55, 9], CL.quest_home(:SQ_BOB).inspect)
 badges!(6)
-check("at cap 53 (Lantern Isle opens) he's as built: #{bob.inspect}", bob_now == bob)
+check("at cap 52 (Lantern Isle opens) he's as built: #{bob.inspect}", bob_now == bob)
 badges!(7)
-check("at cap 57 he's as built", bob_now == bob)
+check("at cap 55 he's as built", bob_now == bob)
 badges!(11)
-check("at cap 72, 15 levels up (first visit or a comeback alike): #{bob_now.inspect}", bob_now == bob.map { |l| l + 15 })
+check("at cap 70, 15 levels up (first visit or a comeback alike): #{bob_now.inspect}", bob_now == bob.map { |l| l + 15 })
 tr = CL.optional_quest(:SQ_BOB) { pbLoadTrainer(:SAILOR, "Bob", 0) }
 check("  same crew, names, moves and items",
       tr.party.map { |p| [p.species, p.name, p.moves.map(&:id), p.item_id] } ==
@@ -66,14 +66,14 @@ check("Casual: his Casual team, 15 up", bob_now == pbs_levels(:SAILOR, "Bob", 20
 Prismfall.set_difficulty(:HARD)
 badges!(18)
 Prismfall::LevelCap.unlock_finale!
-check("after the Champion (cap 100) the Hard team tops out at Lv 100", bob_now == hard.map { |l| [l + 43, 100].min },
+check("after the Champion (cap 100) the Hard team tops out at Lv 100", bob_now == hard.map { |l| [l + 45, 100].min },
       bob_now.inspect)
 Prismfall::LevelCap.lock_finale!
 Prismfall.set_difficulty(:STANDARD)
 
 # Mandatory fights never move
 badges!(11)
-check("Bob outside his optional fight (a plain load) is as built at cap 72", levels(pbLoadTrainer(:SAILOR, "Bob", 0)) == bob)
+check("Bob outside his optional fight (a plain load) is as built at cap 70", levels(pbLoadTrainer(:SAILOR, "Bob", 0)) == bob)
 badges!(17)
 moved = []
 GameData::Trainer.each do |t|
@@ -85,15 +85,15 @@ check("every trainer fought outside an optional fight is as built at cap 90 (gym
       moved.empty?, moved.first(5).join(", "))
 
 # Side quests
-check("Ashkaar Ashes (Chapter 8, badges >= 8 since its Houndour moved to Act III): home 60", CL.quest_home(:AS_ASHES) == [60, 8], CL.quest_home(:AS_ASHES).inspect)
-check("Shiv (Chapter 18 = 85, but badges >= 17 = 90): home 90", CL.quest_home(:AN_SHIV) == [90, 18], CL.quest_home(:AN_SHIV).inspect)
+check("Ashkaar Ashes (Chapter 8, badges >= 8 since its Houndour moved to Act III): home 59", CL.quest_home(:AS_ASHES) == [59, 8], CL.quest_home(:AS_ASHES).inspect)
+check("Shiv (Chapter 18 = 88, but badges >= 17 = 90): home 90", CL.quest_home(:AN_SHIV) == [90, 18], CL.quest_home(:AN_SHIV).inspect)
 ser = pbs_levels(:MERIDIAN_DIRECTORATE, "Sergeant", 6)
 badges!(8)
-check("the Ashes Sergeant at cap 60: as built #{ser.inspect}",
+check("the Ashes Sergeant at cap 59: as built #{ser.inspect}",
       levels(CL.optional_quest(:AS_ASHES) { pbLoadTrainer(:MERIDIAN_DIRECTORATE, "Sergeant", 6) }) == ser)
 badges!(10)
 t2 = CL.optional_quest(:AS_ASHES) { pbLoadTrainer(:MERIDIAN_DIRECTORATE, "Sergeant", 6) }
-check("  at cap 68: 8 levels up #{levels(t2).inspect}", levels(t2) == ser.map { |l| l + 8 })
+check("  at cap 67: 8 levels up #{levels(t2).inspect}", levels(t2) == ser.map { |l| l + 8 })
 sd = GameData::Trainer.get(:MERIDIAN_DIRECTORATE, "Sergeant", 6)
 i = sd.pokemon.index { |p| !p[:moves] || p[:moves].empty? }
 if i
@@ -111,20 +111,20 @@ seen = nil
 Prismfall::Trials.quest(:TEST_CAPLOCK, { :trial => :ELOWEN, :title => "test", :chapter => 12, :unlock => "badges >= 11",
                                          :scenes => { :main => [{ :script => proc { |ctx| seen = CL.context } }] } })
 Prismfall::Trials::Script.run_scene(:TEST_CAPLOCK, :main)
-check("a side quest's scene runs under its home (Chapter 12 = 68, badges >= 11 = 72)", seen == [72, 12], seen.inspect)
+check("a side quest's scene runs under its home (Chapter 12 = 67, badges >= 11 = 70)", seen == [70, 12], seen.inspect)
 check("  and nothing is left running after it", CL.context.nil?)
 
 # Cameo fights
-check("Garret's cameo takes his side quest's home (Chapter 9, Lv 57)", CL.cameo_home(:FESTIVAL_GARRET, "Garret", 1) == [57, 9],
+check("Garret's cameo takes his side quest's home (Chapter 9, Lv 55)", CL.cameo_home(:FESTIVAL_GARRET, "Garret", 1) == [55, 9],
       CL.cameo_home(:FESTIVAL_GARRET, "Garret", 1).inspect)
 check("Nova's cameo (no quest) goes by her top level: Lv 90", CL.cameo_home(:FESTIVAL_NOVA, "Nova", 1) == [90, nil],
       CL.cameo_home(:FESTIVAL_NOVA, "Nova", 1).inspect)
 garret = pbs_levels(:FESTIVAL_GARRET, "Garret", 1)
 badges!(12)
-check("Garret at cap 75: 18 levels up", levels(CL.optional_cameo(:FESTIVAL_GARRET, "Garret", 1) {
-  pbLoadTrainer(:FESTIVAL_GARRET, "Garret", 1) }) == garret.map { |l| l + 18 })
+check("Garret at cap 74: 19 levels up", levels(CL.optional_cameo(:FESTIVAL_GARRET, "Garret", 1) {
+  pbLoadTrainer(:FESTIVAL_GARRET, "Garret", 1) }) == garret.map { |l| l + 19 })
 inner = CL.optional_quest(:AS_ASHES) { CL.optional_cameo(:FESTIVAL_NOVA, "Nova", 1) { CL.context } }
-check("a cameo fought inside a quest scene keeps the quest's home", inner == [60, 8], inner.inspect)
+check("a cameo fought inside a quest scene keeps the quest's home", inner == [59, 8], inner.inspect)
 
 # Through the real engine: Bob at cap 72 on the Underwater field
 badges!(11)
@@ -156,7 +156,7 @@ log = Harness.run_battle("CapLock Bob", :seed => 7, :setup => setup) do
   won = CL.optional_quest(:SQ_BOB) { TrainerBattle.start(:SAILOR, "Bob") }
 end
 check("in battle his Pokemon are the levelled ones: #{seen.map { |s| "#{s[0]} #{s[1]}" }.join(', ')}",
-      !seen.empty? && seen.all? { |s| s[1] >= 67 }, seen.inspect)
+      !seen.empty? && seen.all? { |s| s[1] >= 65 }, seen.inspect)
 check("the fight runs to the end with no engine error", log.errors.empty? && won == true,
       (log.errors.map { |e| e[:message] } + [won.inspect]).join("; "))
 

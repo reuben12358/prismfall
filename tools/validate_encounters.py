@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 # ---- design config (mirror of 001_Config.rb: the 2026-12-07 reboot's caps, the 2026-12-14 order) ------
-GYM_CAPS = [25, 30, 35, 40, 45, 49, 53, 57, 60, 64, 68, 72, 75, 78, 81, 83, 85, 90]
+GYM_CAPS = [25, 30, 35, 40, 44, 48, 52, 55, 59, 63, 67, 70, 74, 78, 82, 85, 88, 90]
 FESTIVAL_CAP, POSTGAME_CAP, POSTGAME_SEG = 95, 100, 19
 UNLOCK = {"OldRod": 0, "GoodRod": 3, "SuperRod": 10, "RockSmash": 2, "Water": 6}  # badges (FIELD_MOVE_BADGES)
 VERSION_MIN_BADGES = {1: 12, 3: POSTGAME_SEG}   # 1 = Bleed-spread (Act IV+), 2 = Ruin Route, 3 = postgame

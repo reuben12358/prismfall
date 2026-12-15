@@ -765,7 +765,7 @@ MARROWGATE = [IF('$game_switches[343]', [P('KAITO', 'sad', "You opened it. It wa
                                          N('Kaito', "...I always hoped it would be.")])]
 # 2026-12-14: Kaito is Gym 8 again (Reuben: "move kaito back to wherever he was"), so this is his gym fight, as this
 # layer staged it before the 12-07 reboot made it a cap-56 "veteran spar" (TrainerBattle v50, no badge). His teams are
-# [LEADER_KAITO,Kaito] / 100 / 200 at cap 57. Before K4 (CH9_STEP < 5) he is upstairs for the Open: the gym door on 260
+# [LEADER_KAITO,Kaito] / 100 / 200 at cap 55. Before K4 (CH9_STEP < 5) he is upstairs for the Open: the gym door on 260
 # is never shut, and Gemini's own page would hand out the badge and jump the story to the Vote.
 KAITO_EARLY = [P('KAITO', 'neutral', "Not yet. The Open comes first. The whole Pit's waiting on the bracket.", '', KAITO_EV),
                N('Kaito', "Win your way through it. Then come down here.")]
