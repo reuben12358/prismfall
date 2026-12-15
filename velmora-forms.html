@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Pokémon Prismfall — Velmoran Regional Forms Studio (All 18 Species · Wave 1 + Wave 2)</title>
+<title>Pokémon Prismfall — Velmoran Regional Forms Studio (All 28 Species · Wave 3 NEW!)</title>
 <style>
   :root { --bg:#0b0f19; --card:#131a2a; --card2:#182136; --border:#263352; --text:#e6edf7; --muted:#94a3b8; --gold:#f5c451; --green:#22c55e; --cyan:#38bdf8; --red:#f43f5e; --purple:#a855f7; }
   * { box-sizing:border-box; }
@@ -23,7 +23,8 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(580px,1fr)); gap:16px; }
   @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
   .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px; }
-  .card.w2 { border-color:#4c2b73; }
+  .card.w3 { border-color:#7c3aed; box-shadow:0 0 0 1px rgba(168,85,247,.25); }
+  .card.w2 { border-color:#15803d; }
   .card.v-keep { border-color:var(--green); }
   .card.v-tweak { border-color:var(--gold); }
   .card.v-redo { border-color:var(--red); }
@@ -32,6 +33,7 @@
   .meta { font-size:12px; color:var(--muted); }
   .tag { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:#1e293b; border:1px solid #334155; color:#cbd5e1; }
   .tag.type { background:rgba(56,189,248,.16); border-color:rgba(56,189,248,.45); color:#7dd3fc; }
+  .tag.w3tag { background:rgba(168,85,247,.26); border-color:#c084fc; color:#f5d0fe; }
   .tag.w2tag { background:rgba(34,197,94,.18); border-color:rgba(34,197,94,.55); color:#86efac; }
   .dex { font-size:13px; color:#cbd5e1; font-style:italic; background:var(--card2); padding:8px 11px; border-radius:8px; border-left:3px solid var(--purple); }
   .sprites { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; background:#1d2436; border:1px solid #2e3a57; border-radius:10px; padding:10px; align-items:end; text-align:center; }
@@ -52,25 +54,26 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <h1>✨ Velmoran Regional Forms Studio <span class="pill">ALL 18 SPECIES · 216 ASSETS LIVE</span><span class="pill new">✅ ALL 18 APPROVED &amp; LOCKED IN GAME</span></h1>
+    <h1>✨ Velmoran Regional Forms Studio <span class="pill">ALL 28 SPECIES · 336 ASSETS LIVE</span><span class="pill new">🔥 WAVE 3 NEW (10) · W1+W2 LOCKED (18)</span></h1>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn green" href="channel1-characters.html#bw-picker">★ 16-Page Flipbooks</a>
       <a class="btn cyan" href="act1-maps.html">🗺️ Act I Maps Studio</a>
       <a class="btn sec" href="index.html">← Master Hub</a>
     </div>
   </div>
-  <p class="sub">All 18 Velmoran Forms from <code>design/VELMORA_FORMS.md</code> — <strong>Wave 2 NEW (Baltoy/Claydol, Murkrow/Honchkrow, Kricketot/Kricketune)</strong> + Wave 1 (12 species). Every form preserves its exact authentic Gen 5 animated EBDX idle loop (16–75 frames), Front &amp; Back, Shiny Front &amp; Back, Party Icon &amp; HGSS Follower!</p>
+  <p class="sub">Showing <strong>Wave 3 NEW (10 species: Barboach/Whiscash, Hoothoot/Noctowl, Sunkern/Sunflora, Ducklett/Swanna, Woobat/Swoobat)</strong> by default — all 18 approved Wave 1 &amp; Wave 2 forms are tucked under <strong>🔒 Approved W1+W2 (18)</strong>. Clicking <strong>✅ Keep</strong> hides a form from the Wave 3 queue immediately. Every form preserves its exact authentic Gen 5 animated EBDX idle loop!</p>
 
   <div class="toolbar">
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <button class="btn sec active" id="fltAll">All 18 Forms</button>
-      <button class="btn sec" id="fltW2">✨ Wave 2 NEW (6)</button>
-      <button class="btn sec" id="fltW1">Wave 1 (12)</button>
+      <button class="btn sec active" id="fltW3">✨ Wave 3 NEW (10)</button>
+      <button class="btn sec" id="fltKept">✅ Kept (0)</button>
+      <button class="btn sec" id="fltApproved">🔒 Approved W1+W2 (18)</button>
+      <button class="btn sec" id="fltAll">All 28 Forms</button>
       <button class="btn sec" id="toggleBg">🌗 Light/Dark BG</button>
       <span id="summary" style="font-size:13px;color:var(--muted);font-weight:700;"></span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn green" id="copyMd">📋 Copy Markdown Feedback Report</button>
+      <button class="btn green" id="copyMd">📋 Copy Wave 3 Feedback Report</button>
       <button class="btn sec" id="clearAll">Reset Feedback</button>
     </div>
   </div>
@@ -81,6 +84,156 @@
 
 <script>
 const FORMS = [
+  {
+    "id": "BARBOACH",
+    "wave": 3,
+    "name": "Velmoran Barboach",
+    "title": "The Spark Whisker Pok\u00e9mon",
+    "kingdom": "Zenith (Sluiceworks)",
+    "types": "Water / Electric",
+    "was": "Water / Ground",
+    "abilities": "Hydration / Static \u00b7 HA: Motor Drive",
+    "sig": "Crackling Lightning Whiskers + Storm-Slate Scales",
+    "dex": "It lives in the Sluiceworks' spillways, where the water carries a charge. Its whiskers crackle in the silt, and the stall-keepers of Lumen keep one in a bowl to tell them when a storm is coming.",
+    "shiny_note": "Rust-orange body with white-blue electric whiskers.",
+    "ebdx_f_h": 48,
+    "ebdx_b_h": 48
+  },
+  {
+    "id": "WHISCASH",
+    "wave": 3,
+    "name": "Velmoran Whiscash",
+    "title": "The Stormwhisker Pok\u00e9mon",
+    "kingdom": "Zenith (Sluiceworks)",
+    "types": "Water / Electric",
+    "was": "Water / Ground",
+    "abilities": "Hydration / Static \u00b7 HA: Motor Drive",
+    "sig": "Silt Shock (Electric \u00b7 75 BP \u00b7 30% \u22121 Accuracy)",
+    "dex": "It sleeps in the turbine pools of the Sluiceworks and wakes when the current changes. Zenith's engineers swear it felt the Shatter coming an hour before the lamps did.",
+    "shiny_note": "Rust-orange catfish body with blazing ice-blue whiskers & forehead bolt.",
+    "ebdx_f_h": 75,
+    "ebdx_b_h": 70
+  },
+  {
+    "id": "HOOTHOOT",
+    "wave": 3,
+    "name": "Velmoran Hoothoot",
+    "title": "The Night Watch Pok\u00e9mon",
+    "kingdom": "Antumbra",
+    "types": "Dark / Psychic",
+    "was": "Normal / Flying",
+    "abilities": "Insomnia / Forewarn \u00b7 HA: Tinted Lens",
+    "sig": "Lantern-Gold Clock Eyes + Silver Midnight Horns",
+    "dex": "It stands on one leg on Antumbra's lamp posts and counts the hours of the long night aloud. It has never once missed one, and it has never once been asked to.",
+    "shiny_note": "Spectral white plumage with glowing ember-red eyes.",
+    "ebdx_f_h": 61,
+    "ebdx_b_h": 59
+  },
+  {
+    "id": "NOCTOWL",
+    "wave": 3,
+    "name": "Velmoran Noctowl",
+    "title": "The Vigil Pok\u00e9mon",
+    "kingdom": "Antumbra",
+    "types": "Dark / Psychic",
+    "was": "Normal / Flying",
+    "abilities": "Insomnia / Forewarn \u00b7 HA: Tinted Lens",
+    "sig": "Owl's Vigil (Dark \u00b7 80 BP \u00b7 20% \u22121 Sp. Def)",
+    "dex": "The Fixed of Antumbra stand in glass in the squares, and a Noctowl keeps vigil over each of them. Their families say it is watching for the moment they move again.",
+    "shiny_note": "Spectral white plumage with glowing ember-red eyes.",
+    "ebdx_f_h": 66,
+    "ebdx_b_h": 68
+  },
+  {
+    "id": "SUNKERN",
+    "wave": 3,
+    "name": "Velmoran Sunkern",
+    "title": "The Ember Seed Pok\u00e9mon",
+    "kingdom": "Ashkaar",
+    "types": "Grass",
+    "was": "Grass",
+    "abilities": "Flash Fire / Solar Power \u00b7 HA: Early Bird",
+    "sig": "Charcoal Seed with Molten Glowing Seam",
+    "dex": "It falls from the caldera rim with the ash and lies warm in the cinders until something steps on it. Ashkaar children carry one in a pocket through the winter.",
+    "shiny_note": "Ash-ivory gold seed with blazing blue-flame cracks.",
+    "ebdx_f_h": 40,
+    "ebdx_b_h": 40
+  },
+  {
+    "id": "SUNFLORA",
+    "wave": 3,
+    "name": "Velmoran Sunflora",
+    "title": "The Cinderbloom Pok\u00e9mon",
+    "kingdom": "Ashkaar",
+    "types": "Grass / Fire",
+    "was": "Grass",
+    "abilities": "Flash Fire / Solar Power \u00b7 HA: Early Bird",
+    "sig": "Cinder Bloom (Fire \u00b7 80 BP \u00b7 20% Burn \u00b7 Solar Power)",
+    "dex": "It grows only where the Cinderhorn's ash has fallen, and turns its face to the caldera, not the sun. The legions plant a row of them along the war roads to light the way home.",
+    "shiny_note": "White-gold incandescent petals with a blazing blue-flame face.",
+    "ebdx_f_h": 51,
+    "ebdx_b_h": 56
+  },
+  {
+    "id": "DUCKLETT",
+    "wave": 3,
+    "name": "Velmoran Ducklett",
+    "title": "The Snow Duck Pok\u00e9mon",
+    "kingdom": "Isenmar (Rimeholt)",
+    "types": "Ice / Fairy",
+    "was": "Water / Flying",
+    "abilities": "Ice Body / Big Pecks \u00b7 HA: Pastel Veil",
+    "sig": "Frost-White Snow Down + Knitted Winter-Blue Collar",
+    "dex": "Ducklings skate on the frozen lake by Rimeholt in long wobbling lines. The Holdfast's guards are forbidden to laugh at them on duty, and fail every winter.",
+    "shiny_note": "Soft fairy-lilac feathers with a gilded gold bill & feet.",
+    "ebdx_f_h": 40,
+    "ebdx_b_h": 42
+  },
+  {
+    "id": "SWANNA",
+    "wave": 3,
+    "name": "Velmoran Swanna",
+    "title": "The Frost Swan Pok\u00e9mon",
+    "kingdom": "Isenmar (Rimeholt)",
+    "types": "Ice / Fairy",
+    "was": "Water / Flying",
+    "abilities": "Ice Body / Big Pecks \u00b7 HA: Pastel Veil",
+    "sig": "Frost Waltz (Ice \u00b7 75 BP \u00b7 Dance \u00b7 100% \u22121 Speed)",
+    "dex": "At the first freeze they dance on Rimeholt's lake until the ice is thick enough to hold the town. The Thane does not open the winter roads until the swans have danced.",
+    "shiny_note": "Ethereal fairy-lilac plumage with a gilded gold skater plume.",
+    "ebdx_f_h": 138,
+    "ebdx_b_h": 93
+  },
+  {
+    "id": "WOOBAT",
+    "wave": 3,
+    "name": "Velmoran Woobat",
+    "title": "The Miasma Bat Pok\u00e9mon",
+    "kingdom": "Nadir (Deep Shafts)",
+    "types": "Poison / Psychic",
+    "was": "Psychic / Flying",
+    "abilities": "Unaware / Stench \u00b7 HA: Simple",
+    "sig": "Dusty Purple Soot-Moss Fur + Venomous Heart-Nose",
+    "dex": "It roosts where the mine air is worst and breathes it in. The Nadir miners say that while the Woobat are still hanging from the beams, the air below is safe enough.",
+    "shiny_note": "Pale seafoam-teal fur with a vivid rose-pink heart-nose.",
+    "ebdx_f_h": 92,
+    "ebdx_b_h": 92
+  },
+  {
+    "id": "SWOOBAT",
+    "wave": 3,
+    "name": "Velmoran Swoobat",
+    "title": "The Miasma Bat Pok\u00e9mon",
+    "kingdom": "Nadir (Deep Shafts)",
+    "types": "Poison / Psychic",
+    "was": "Psychic / Flying",
+    "abilities": "Unaware / Stench \u00b7 HA: Simple",
+    "sig": "Miasma Note (Poison \u00b7 75 BP \u00b7 Sound \u00b7 30% Poison \u00b7 Simple Calm Mind!)",
+    "dex": "It hums one low note into the deep shafts, and the bad air settles to the floor. A Nadir crew that has a Swoobat with it is a crew that comes home.",
+    "shiny_note": "Pale seafoam-teal fur with a vivid rose-pink heart-nose.",
+    "ebdx_f_h": 105,
+    "ebdx_b_h": 110
+  },
   {
     "id": "BALTOY",
     "wave": 2,
@@ -352,34 +505,50 @@ const FORMS = [
     "ebdx_b_h": 95
   }
 ];
-const STORE_KEY = "pf_velmora_forms_feedback_v1";
+const STORE_KEY = "pf_velmora_forms_feedback_w3";
 let state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
 let lightBg = false;
-let waveFilter = "all";
+let waveFilter = "3";
 
 function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); updateSummary(); }
 function updateSummary() {
+  const w3 = FORMS.filter(f => f.wave === 3);
   let k=0, t=0, r=0, n=0;
-  FORMS.forEach(f => {
+  w3.forEach(f => {
     const s = state[f.id] || {};
     if (s.v === 'keep') k++;
     if (s.v === 'tweak') t++;
     if (s.v === 'redo') r++;
     if (s.note && s.note.trim()) n++;
   });
-  document.getElementById('summary').textContent = `Reviewed: ${k+t+r}/${FORMS.length}  (Keep ${k} · Tweak ${t} · Redo ${r} · Notes ${n})`;
+  document.getElementById('fltW3').textContent = `✨ Wave 3 NEW (${w3.length - k})`;
+  document.getElementById('fltKept').textContent = `✅ Kept (${k})`;
+  document.getElementById('summary').textContent = `Wave 3: ${k} Kept · ${t} Tweak · ${r} Redo · ${w3.length - k - t - r} Left · Notes ${n}`;
 }
 
 function render() {
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
-  const visible = FORMS.filter(f => waveFilter === 'all' || String(f.wave) === waveFilter);
+  const visible = FORMS.filter(f => {
+    const s = state[f.id] || {};
+    if (waveFilter === '3') return f.wave === 3 && s.v !== 'keep';
+    if (waveFilter === 'kept') return f.wave === 3 && s.v === 'keep';
+    if (waveFilter === 'approved') return f.wave < 3;
+    return true;
+  });
+  if (visible.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;color:#94a3b8;background:#131a2a;border:1px dashed #263352;border-radius:14px;">All clear in this tab! Click <strong>✅ Kept</strong> or <strong>All 28 Forms</strong> above.</div>';
+    updateSummary();
+    return;
+  }
   visible.forEach(f => {
     const s = state[f.id] || {};
     const card = document.createElement('div');
-    card.className = 'card' + (f.wave === 2 ? ' w2' : '') + (s.v ? ' v-' + s.v : '');
+    card.className = 'card' + (f.wave === 3 ? ' w3' : ' w2') + (s.v ? ' v-' + s.v : '');
     const bgCol = lightBg ? '#dbe4f0' : '#1d2436';
-    const wBadge = f.wave === 2 ? '<span class="tag w2tag">✨ NEW WAVE 2</span>' : '';
+    const wBadge = f.wave === 3
+      ? '<span class="tag w3tag">✨ NEW WAVE 3</span>'
+      : '<span class="tag w2tag">🔒 APPROVED W' + f.wave + '</span>';
     card.innerHTML = `
       <div class="head">
         <div>
@@ -406,7 +575,7 @@ function render() {
         </div>
       </div>
       <div class="controls">
-        <button class="vbtn keep ${s.v==='keep'?'active':''}" data-id="${f.id}" data-v="keep">✅ Keep</button>
+        <button class="vbtn keep ${s.v==='keep'?'active':''}" data-id="${f.id}" data-v="keep">✅ Keep &amp; Hide</button>
         <button class="vbtn tweak ${s.v==='tweak'?'active':''}" data-id="${f.id}" data-v="tweak">🔧 Needs Tweak</button>
         <button class="vbtn redo ${s.v==='redo'?'active':''}" data-id="${f.id}" data-v="redo">🔄 Redo</button>
       </div>
@@ -459,9 +628,9 @@ function startAnimations() {
       const f = tick % n;
       it.ctx.imageSmoothingEnabled = false;
       it.ctx.clearRect(0, 0, 96, 96);
-      const dx = Math.floor((96 - it.h) / 2);
-      const dy = Math.floor((96 - it.h) / 2);
-      it.ctx.drawImage(it.img, f * it.h, 0, it.h, it.h, dx, dy, it.h, it.h);
+      const dw = it.h > 96 ? 96 : it.h;
+      const dx = Math.floor((96 - dw) / 2);
+      it.ctx.drawImage(it.img, f * it.h, 0, it.h, it.h, dx, dx, dw, dw);
     });
     iconItems.forEach(it => {
       if (!it.img.complete || !it.img.naturalWidth) return;
@@ -482,26 +651,28 @@ function startAnimations() {
 
 function setWaveFilter(w) {
   waveFilter = w;
+  document.getElementById('fltW3').classList.toggle('active', w === '3');
+  document.getElementById('fltKept').classList.toggle('active', w === 'kept');
+  document.getElementById('fltApproved').classList.toggle('active', w === 'approved');
   document.getElementById('fltAll').classList.toggle('active', w === 'all');
-  document.getElementById('fltW2').classList.toggle('active', w === '2');
-  document.getElementById('fltW1').classList.toggle('active', w === '1');
   render();
 }
+document.getElementById('fltW3').onclick = () => setWaveFilter('3');
+document.getElementById('fltKept').onclick = () => setWaveFilter('kept');
+document.getElementById('fltApproved').onclick = () => setWaveFilter('approved');
 document.getElementById('fltAll').onclick = () => setWaveFilter('all');
-document.getElementById('fltW2').onclick = () => setWaveFilter('2');
-document.getElementById('fltW1').onclick = () => setWaveFilter('1');
 document.getElementById('toggleBg').onclick = () => { lightBg = !lightBg; render(); };
-document.getElementById('clearAll').onclick = () => { if (confirm('Clear all Velmoran Forms feedback?')) { state = {}; save(); render(); } };
+document.getElementById('clearAll').onclick = () => { if (confirm('Clear Wave 3 Velmoran Forms feedback?')) { state = {}; save(); render(); } };
 document.getElementById('copyMd').onclick = () => {
-  const lines = ['# Velmoran Regional Forms Feedback (All 18 Species)', ''];
-  FORMS.forEach(f => {
+  const lines = ['# Velmoran Regional Forms Wave 3 Feedback (10 Species)', ''];
+  FORMS.filter(f => f.wave === 3).forEach(f => {
     const s = state[f.id] || {};
     if (s.v || (s.note && s.note.trim())) {
       const tag = s.v ? `[${s.v.toUpperCase()}]` : '[NOTE]';
       lines.push(`- **${f.name}** ${tag}: ${(s.note || '(no extra note)').trim()}`);
     }
   });
-  if (lines.length === 2) lines.push('- All 18 Velmoran Forms look good!');
+  if (lines.length === 2) lines.push('- All 10 Wave 3 Velmoran Forms look good!');
   navigator.clipboard.writeText(lines.join('\n')).then(() => {
     const t = document.getElementById('toast');
     t.classList.add('show');
