@@ -41,7 +41,7 @@ tr::SPEAKERS.merge!({
 tr.quest(:AN_UMBRELLA, {
   :trial => :ANTUMBRA, :title => "It Keeps the Rain In", :giver => "a man with an umbrella", :map => 743,
   :where => "the Antumbra Threshold", :rank => 1, :points => 2, :rec_level => 55, :chapter => 13,
-  :unlock => "badges >= 11", :board => true, :tags => [:comedy, :puzzle, :event_mon],
+  :unlock => "badges >= 12", :board => true, :tags => [:comedy, :puzzle, :event_mon],
   :summary => "His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up.",
   :steps => { :fix => "Work out how to fix an umbrella on the Antumbra Threshold." },
   :reward => { :pokemon => :AN_HATENNA }, :touches => "15_COMEDY Antumbra bit",

@@ -1774,3 +1774,93 @@ comes before its act any more (179 did this morning).
 3. **Carry into your layouts** so the layer has nothing left to do: 181, 209, 585, 625, 685.
 4. `pbs/encounters.txt`'s header says the World lead generates it: the base tables changed (the moved slots and the
    reweighting); regenerate from the new tables, not the old ones.
+
+## 2026-12-14, evening (Claude): Dorian is Gym 1 again; whole lines move to their acts; Velmoran forms rated
+
+Reuben (16:00 to 16:04): "move kaito back to wherever he was and put dorian as the first gym leader with the cap being
+25"; "i hate this idea of gatekeeping evolutions", "balance strictly from late game form strength"; "make the velmora
+form strength relative to the strength of alternative pokemon of that strength at that point in the game".
+
+**Gym order (`plugins/Prismfall Core/001_Config.rb`):** Dorian 1 (Saltmere, cap 25), Tamsin 2 (35), Marisol 3 (40),
+Rook 4 (44), Sahar 5 (48), Corvin 6 (52), Brann 7 (56), Kaito 8 (Ironreach, Colosseum, 58), Juno 9 on as before. A
+map's `segment` is the badges held there again (`tools/availability/stages.py`). Field moves are back at the counts
+your maps' own lines give: Rock Smash 2 (the Brinecut miner: "once a second Warden's signed off on you"), Cut 2,
+Flash 4, Strength 5, Surf 6, Fly 8 (Odessa: "Fly's allowed at eight").
+- **Teams:** Dorian's three teams are five levels down (Lv 22-25). Kaito's Gym 8 teams are the Ch9 "veteran spar"
+  teams you wrote (v50/150/250, Mienshao to Memory the Lucario), now v0/100/200 at Lv 56-59 / 57-60 / 53-55. His Lv
+  15-20 rookie teams are v20/120/220.
+- **Map 111 (Kaito's Accord Proving Ring) is a dojo, not a gym:** `mapgen/layouts/story_kaito_spar.py` lays one page
+  over "Warden Kaito Ren": no seal from him here (Dorian's is first; his is in Ironreach), and an optional spar with
+  his rookies (your veteran swap, "canLose", TM08 once). The Ch1 sakuga, Stance of the Belt and the dojo envoys are
+  untouched.
+- **Map 274:** `story_ch9.py` stages Kaito's fight as Gym 8 again (`Prismfall.gym_battle(pfm_gym(:LEADER_KAITO))`, the
+  badge, TM31, CH9_STEP 6). Before K4 (CH9_STEP < 5) he says the Open comes first: the gym door on 260 is never shut,
+  and your first page would have handed the badge out and jumped the story to the Vote.
+- **Map 520:** the coast road no longer asks for Kaito's seal (`story_gym1_gate.py` now only removes its own pages).
+- **Map 100:** Larch's Chapter 2 send-off is the script's again ("Saltmere's first"), not "Start right here in the
+  Landing" (swapped in place by `story_kaito_spar.py`; story_early.py has the script's lines).
+- **Festival QF (499, `story_ch20.py`):** Kaito fought v100, the Hard copy of his Lv 15-20 rookies, at cap 95. Now v92,
+  his Festival team.
+- **Everything else that counted gyms:** Cap Lock (Rook is the first Act II Warden, gym 4; chapter caps by where each
+  gym is fought), the boss rule that keeps Act I fights unshielded (gyms 1-3), the Dorian Matinee note, the trainer
+  and encounter validators, and the tests (Cap Lock, Warden sigils, Kestrel, trials). Quests written during the
+  reboot with Kaito counted as badge 1 (`124_Quests_Reboot_And_Bonds.rb`, their `PD_` Pokémon, the Timburr and
+  tide-pool quests) count one fewer, so they open at the same point of the story.
+
+**Whole lines, no evolution gate:** `051/052_EvolutionFloors` are gone. A line comes in the act of its strongest
+member's band (`design/line_floors.json`: C 4, B 8, A 12, S 16 seals), so Magikarp waits with Gyarados and nothing is
+held back at evolution.
+- **Wild:** 715 slots on 98 maps moved to overlays on the same maps (from the tables as they were this morning). Each
+  base table that lost slots got the weight back as Pokémon already wild in the same act and kind of encounter, not
+  later than that map, whose whole line may be there: the kingdom's types first, one newcomer per Pokémon that left (up
+  to five), none breaking a Warden gate (`tools/availability/wild_floors.py`). Encounter validator: 0 errors, and no
+  warning that wasn't there before.
+- **Gifts:** their quests open at the line's floor: Timburr "Plank" (Last Plank) 12, Charcadet (Form 7-B; Hesper's
+  "two badges" lines say twelve) 12, Porygon 12, Dex's Pichu 12, the Ralts of the Sound of Saltmere 12, the Axew egg
+  12, Hatenna 12, the Deino rank egg 12, Mankey (Orchard Hand) 8, Joltik (Matriarch's Hum) 8, Greavard (Drover's Bell)
+  8, Alolan Grimer 8, Houndour (Ashes) 8, Noibat 8.
+- **One-offs** (`story_zzz_strength_floors.py`): the manor ghosts that come out for a fluffed line (Gastly, Misdreavus,
+  Duskull), the attic Greavard and the Echo Coliseum's Bleed-Touched Timburr are fights, not catches, before their
+  floors; Sahar's lab revives each fossil at its line's floor (Old Amber 12; Helix, Dome, Root, Jaw 8; Plume 4); the
+  Turbine Hall Rotom and the Hallowed Stone's Spiritomb come at 8 now (was 9).
+
+**Velmoran forms** (`smogon_strength.velmoran_ratings`): each final form is scored by the regular fully evolved
+Pokémon nearest it in base stats (all six stats, base stat total, and attack/Speed/bulk; their mean Smogon peak), which
+lands within one band of the real one for 3 in 4 regular Pokémon. Bronzong, Claydol, Drifblim, Flygon and Honchkrow
+(Velmoran) are C (Act II); Tropius, Seaking, Ledian and Kricketune are D. Stats only: Gloam Harvest and your signature
+moves aren't counted, so tell me if one of them should sit a band higher.
+
+**Yours:**
+1. **Four story gifts are still early** (the only Pokémon in `design/POKEMON_STRENGTH.md` before their act):
+   - Eevee "Understudy" from the troupe after Dorian's badge (150): Umbreon, Espeon and Sylveon are A (Act IV).
+   - Sinistea from Dame Rosamund's trunk (547): Polteageist is A.
+   - Frigibax "Sledge" (Ch15, the Rimed Sands): Baxcalibur is S (Act V).
+   - The two stowaway Tandemaus (prologue, `EL_STOWAWAYS`): Maushold is B (Act III).
+   Each needs a scene decision (later, another Pokémon, or keep it with Reuben's say-so).
+2. **Scenes now later than their text expects:** the Sound of Saltmere (Ralts) is a Chapter 2 scene that opens at 12
+   seals; the Last Plank's Timburr and the Form 7-B Charcadet likewise. The lines are unchanged apart from Hesper's
+   "twelve".
+3. **Lines to voice:** Kaito on 111 and his early line on 274; the Fossil Tech's fossil line (209); 190 strength-floor
+   rumours in `140_BadgeTier_Rumours.rb` (98 new, 90 moved to their new tier) and 31 of yours rewritten where the
+   Pokémon they named moved on (17 tiers emptied and went). `044_KaitoDojos.rb` still calls him "the First Warden".
+4. **Wild levels:** the encounter validator measured caps one gym behind under the reboot's order, so it never showed
+   that Act I and II tables sit under the cap band; it does now (413 warnings, all "under the segment floor": e.g.
+   Ebbmouth's roads at Lv 28-31 when the band starts at 32). Yours to raise, or tell me to.
+5. **Carry into your layouts:** 100, 111, 209, 274, 520, 546, 547, 585, 625, 688; and regenerate `pbs/encounters.txt`
+   from the new tables, not the old ones.
+6. **The walkthrough's chapter pages** (`tools/walkthrough/template.md`) still walk the reboot's order: Chapter 1 ends
+   at "Gym 1 Kaito Ren, Cap 20" in the Proving Ring, and Chapter 9 says Ironreach has no gym. I fixed the cap table and
+   its notes; the chapter text is yours (Ch1: the ring is a dojo and a spar; Ch2 ends at Dorian, Gym 1; Ch9: Brann is 7,
+   Kaito 8 at the bottom of the Pit after the Open).
+7. **Velmoran forms, wave 3** (Reuben 16:04, "generate more altforms, focus on the pokemon upto band B";
+   `design/VELMORA_FORMS.md`): Barboach/Whiscash (Water/Electric, Zenith), Hoothoot/Noctowl (Dark/Psychic, Antumbra),
+   Sunkern/Sunflora (Grass, then Grass/Fire, Ashkaar), Ducklett/Swanna (Ice/Fairy, Isenmar), Woobat/Swoobat
+   (Poison/Psychic, Nadir), each with a signature move and a design sketch. Ten sprite sets to draw (same names with
+   `_1`), and dex lines to voice. None is an Aevian species; Velmoran Whiscash rates C, so Barboach's rod slots moved to
+   Badge 4.
+8. **Relics on Velmoran forms.** A player's Noctowl and Whiscash are now born Velmoran, and both have Imprint Relics.
+   The relics work on either form ("any form"), and `run_relics.rb` now checks both. One fix: the Quake Whisker's mud
+   coat was a flat x0.25 on Grass, which made the Velmoran Whiscash (Water/Electric, only x2 weak) *resist* Grass. It
+   now cancels whatever the weakness is, so Grass is neutral on both forms, as `IMPRINT_RELICS.md` says. If you want the
+   Velmoran Whiscash's whisker to read differently (it no longer has a Ground type to quake with, though it can
+   still learn Earthquake by TM), that's your text to change.

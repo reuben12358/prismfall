@@ -1,5 +1,10 @@
 # PROJECT SPINE — "Pokémon Prismfall" (working title)
 
+## >>> REVISION 27 (user, 2026-12-14 16:00): Dorian is Gym 1 again, whole lines by act, Velmoran forms rated <<<
+- **Gym order:** "move kaito back to wherever he was and put dorian as the first gym leader with the cap being 25". Dorian 1 (Saltmere, cap 25) ... Brann 7 (56), Kaito 8 (Ironreach, Colosseum, 58), Juno 9 (60) on unchanged. Supersedes the 2026-12-07 reboot's Gym 1 Kaito (Ferrow's Landing, cap 20): his Accord Proving Ring is a dojo with an optional spar against his rookies. A map's `segment` is the badges held there again.
+- **No evolution gate:** "i hate this idea of gatekeeping evolutions" / "balance strictly from late game form strength". A whole evolution line comes in the act its strongest member's band opens in (C 4, B 8, A 12, S 16 Warden Seals; `design/line_floors.json`); the early tables it leaves are refilled with Pokémon whose whole line belongs there (`tools/availability/wild_floors.py`). Replaces Revision 26's evolution floors.
+- **Velmoran forms are rated** against "alternative pokemon of that strength": the regular final forms nearest in base stats (`tools/availability/smogon_strength.py`), then the same act floors.
+
 ## >>> REVISION 26 (user, 2026-12-14 13:32): strength by act, peak tiers, the Ring at the end of Act IV <<<
 - **Strength floors by act:** "S band only appears in act 5, a in act 4, b in act 3, c in act 2 and d in act 1". Bands are Smogon's: S Uber/AG/DUber, A OU/UUBL/DOU, B UU/RUBL/DUU, C RU/NUBL, D the rest (`tools/availability/smogon_strength.py`, `design/POKEMON_STRENGTH.md`). Starters (1 of 27) are exempt.
 - **A Pokemon's band is its peak since Gen 4:** "take the pokemon's strongest state since generation 4 and use that as its band strength" (Garchomp and Weavile count by their best days; story singles and doubles play isn't today's ladder).

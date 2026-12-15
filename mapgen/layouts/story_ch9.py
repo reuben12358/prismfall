@@ -763,15 +763,20 @@ ODESSA = [IF('pfm?(:ch9_fly)', [P('ODESSA', 'smug', "Courier's privilege. I deli
 KAITO_EV, MEMORY_EV = 'Warden Kaito Ren', "Kaito's Lucario (Memory)"
 MARROWGATE = [IF('$game_switches[343]', [P('KAITO', 'sad', "You opened it. It was empty, wasn't it.", '', KAITO_EV),
                                          N('Kaito', "...I always hoped it would be.")])]
+# 2026-12-14: Kaito is Gym 8 again (Reuben: "move kaito back to wherever he was"), so this is his gym fight, as this
+# layer staged it before the 12-07 reboot made it a cap-56 "veteran spar" (TrainerBattle v50, no badge). His teams are
+# [LEADER_KAITO,Kaito] / 100 / 200 at cap 58. Before K4 (CH9_STEP < 5) he is upstairs for the Open: the gym door on 260
+# is never shut, and Gemini's own page would hand out the badge and jump the story to the Vote.
+KAITO_EARLY = [P('KAITO', 'neutral', "Not yet. The Open comes first. The whole Pit's waiting on the bracket.", '', KAITO_EV),
+               N('Kaito', "Win your way through it. Then come down here.")]
 KAITO = [
     IF('pfm?(:ch9_kaito_lost)', [P('KAITO', 'neutral', "Stand up. Again.", '', KAITO_EV)], [
         P('KAITO', 'neutral', "You won the Open.", '', KAITO_EV),
-        N('Kaito', "You took my Promise Badge back in Ferrow's Landing against my rookies."),
         N('Kaito', "There's nobody watching this one. No rookies, either."),
         N('Kaito', "Ironreach's pit is where I brought my real squad nine years ago."),
-        N('Kaito', "Stand up. Again. Show me what eight badges made of you. Ready?")]),
-    IF('setBattleRule("field", :COLOSSEUM); TrainerBattle.start(:LEADER_KAITO, "Kaito", 50)', [
-        # (Cap 56 Veteran Spar featuring evolved Lucario "Memory"!)
+        N('Kaito', "Stand up. Again. Show me what seven badges made of you. Ready?")]),
+    IF('Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)', [
+        S('Prismfall.award_badge(pfm_gym(:LEADER_KAITO))'),
         S('8.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 8); pbWait(0.22) }\npfm_glow(60, 44, 10, 20, 20)'),
         N('Kaito', "It sings."),
         N('Kaito', "Memory heard it too. Look."),
@@ -1429,7 +1434,8 @@ def main():
         'Gym Guide': [guide],
         'Odessa (HM02 Fly)': [page(ODESSA, 'ODESSA', 'left', cond=V(6))]}, TAG))
     print('map 274: %d events' % SL.patch(f274, 274, [], {
-        KAITO_EV: [page(KAITO, 'KAITO', 'down', cond=V(5)), page(KAITO_AFTER, 'KAITO', 'down', cond=V(5, self='A'))]}, TAG))
+        KAITO_EV: [page(KAITO_EARLY, 'KAITO', 'down'), page(KAITO, 'KAITO', 'down', cond=V(5)),
+                   page(KAITO_AFTER, 'KAITO', 'down', cond=V(5, self='A'))]}, TAG))
     print('map 261: %d events' % SL.patch(f261, 261, events_261(), None, TAG))
     g294 = spec_events(f294, 294)
     print('map 294: %d events' % SL.patch(f294, 294, events_294(), {

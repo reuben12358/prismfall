@@ -72,6 +72,30 @@ NEW_MOVES = [
          Description="The user rings its bell-tuned wings like the evening bells of the Basilica. The toll strikes "
                      "every opposing Pokemon."),
 ]
+# wave 3 (Reuben, 2026-12-14: "generate more altforms, focus on the pokemon upto band B")
+NEW_MOVES += [
+    dict(id='SILTSHOCK', Name='Silt Shock', Type='ELECTRIC', Category='Special', Power=75, Accuracy=100,
+         TotalPP=10, Target='NearOther', FunctionCode='LowerTargetAccuracy1', Flags='CanProtect,CanMirrorMove',
+         EffectChance=30,
+         Description="The user stirs up the riverbed and charges the silt. The cloud may also lower the target's accuracy."),
+    dict(id='OWLSVIGIL', Name="Owl's Vigil", Type='DARK', Category='Special', Power=80, Accuracy=100,
+         TotalPP=10, Target='NearOther', FunctionCode='LowerTargetSpDef1', Flags='CanProtect,CanMirrorMove',
+         EffectChance=20,
+         Description="The user stares, unblinking, out of the dark. The gaze may also lower the target's Sp. Def."),
+    dict(id='CINDERBLOOM', Name='Cinder Bloom', Type='FIRE', Category='Special', Power=80, Accuracy=100,
+         TotalPP=10, Target='NearOther', FunctionCode='BurnTarget', Flags='CanProtect,CanMirrorMove',
+         EffectChance=20,
+         Description="The user opens in a burst of glowing seeds that smoulder where they land. This may also leave the "
+                     "target with a burn."),
+    dict(id='FROSTWALTZ', Name='Frost Waltz', Type='ICE', Category='Special', Power=75, Accuracy=100,
+         TotalPP=10, Target='NearOther', FunctionCode='LowerTargetSpeed1', Flags='CanProtect,CanMirrorMove,Dance',
+         EffectChance=100,
+         Description="The user glides around the target in a slow, freezing waltz. This also lowers the target's Speed."),
+    dict(id='MIASMANOTE', Name='Miasma Note', Type='POISON', Category='Special', Power=75, Accuracy=100,
+         TotalPP=10, Target='NearOther', FunctionCode='PoisonTarget', Flags='CanProtect,CanMirrorMove,Sound',
+         EffectChance=30,
+         Description="The user sings one low note through the bad air of the deep mines. This may also poison the target."),
+]
 NEW_ABILITIES = [
     dict(id='GLOAMHARVEST', Name='Gloam Harvest',
          Description="Restores a used Berry at the end of every turn. Its fruit ripens without sunlight."),
@@ -259,6 +283,103 @@ FORMS = [
          height='1.0', weight='26.0', color='Yellow', category='Bellwing',
          dex="Crownhaven's choirmasters took them from the Elowen meadows to the Basilica belfries, and in "
              "three hundred years their wings tuned themselves to the bells. They sing Vespers with the choir."),
+    # ---- wave 3 (2026-12-14): lines whose strongest form is band D, one per kingdom it suits ---------------------
+    dict(sp='BARBOACH', types='WATER,ELECTRIC', stats=(50, 38, 43, 58, 41, 58),
+         abil='HYDRATION,STATIC', hidden='MOTORDRIVE',
+         moves='1,WATERGUN,1,THUNDERSHOCK,6,MUDSLAP,9,AMNESIA,12,WATERPULSE,15,CHARGE,18,REST,18,SNORE,'
+               '21,SHOCKWAVE,24,MUDDYWATER,27,DISCHARGE,31,SILTSHOCK,36,AQUARING,41,THUNDERBOLT,46,HYDROPUMP',
+         tutor_add='THUNDERBOLT,THUNDER,THUNDERWAVE,VOLTSWITCH,CHARGEBEAM,DISCHARGE,ELECTRICTERRAIN,RISINGVOLTAGE,'
+                   'EERIEIMPULSE,SCALD',
+         egg='AQUATAIL,FLAIL,HYDROPUMP,MUDSHOT,SPARK,THRASH,WHIRLPOOL,MAGNETRISE',
+         height='0.4', weight='2.2', color='Yellow', category='Spark Whisker',
+         dex="It lives in the Sluiceworks' spillways, where the water carries a charge. Its whiskers crackle in "
+             "the silt, and the stall-keepers of Lumen keep one in a bowl to tell them when a storm is coming."),
+    dict(sp='WHISCASH', types='WATER,ELECTRIC', stats=(110, 58, 73, 96, 71, 60),
+         abil='HYDRATION,STATIC', hidden='MOTORDRIVE',
+         moves='0,SILTSHOCK,1,WATERGUN,1,THUNDERSHOCK,1,MUDSLAP,1,AMNESIA,1,WATERPULSE,15,CHARGE,18,REST,18,SNORE,'
+               '21,SHOCKWAVE,24,MUDDYWATER,28,DISCHARGE,34,AQUARING,40,THUNDERBOLT,46,HYDROPUMP,52,ZAPCANNON',
+         tutor_add='THUNDERBOLT,THUNDER,THUNDERWAVE,VOLTSWITCH,CHARGEBEAM,DISCHARGE,ELECTRICTERRAIN,RISINGVOLTAGE,'
+                   'EERIEIMPULSE,SCALD',
+         height='0.9', weight='23.6', color='Yellow', category='Stormwhisker',
+         dex="It sleeps in the turbine pools of the Sluiceworks and wakes when the current changes. Zenith's "
+             "engineers swear it felt the Shatter coming an hour before the lamps did."),
+    dict(sp='HOOTHOOT', types='DARK,PSYCHIC', stats=(60, 30, 30, 50, 52, 40),
+         abil='INSOMNIA,FOREWARN', hidden='TINTEDLENS',
+         moves='1,TACKLE,1,GROWL,3,HYPNOSIS,6,CONFUSION,9,ECHOEDVOICE,12,SNARL,15,REFLECT,18,NIGHTSHADE,'
+               '21,PSYBEAM,24,ASSURANCE,27,EXTRASENSORY,30,CALMMIND,33,DREAMEATER,36,NIGHTDAZE',
+         tutor_drop=FLYING_ONLY,
+         tutor_add='DARKPULSE,SNARL,NASTYPLOT,FOULPLAY,KNOCKOFF,PSYCHIC,PSYSHOCK,CALMMIND,TRICKROOM,THIEF',
+         egg='FEATHERDANCE,HAZE,MIRRORMOVE,NIGHTSHADE,SUPERSONIC,WHIRLWIND,PURSUIT,FORESIGHT',
+         height='0.7', weight='21.0', color='Black', category='Night Watch',
+         dex="It stands on one leg on Antumbra's lamp posts and counts the hours of the long night aloud. It has "
+             "never once missed one, and it has never once been asked to."),
+    dict(sp='NOCTOWL', types='DARK,PSYCHIC', stats=(100, 40, 60, 106, 86, 60),
+         abil='INSOMNIA,FOREWARN', hidden='TINTEDLENS',
+         moves='0,OWLSVIGIL,1,TACKLE,1,GROWL,1,HYPNOSIS,1,CONFUSION,1,ECHOEDVOICE,12,SNARL,15,REFLECT,18,NIGHTSHADE,'
+               '23,PSYBEAM,28,ASSURANCE,33,EXTRASENSORY,38,CALMMIND,43,DREAMEATER,48,NIGHTDAZE,53,NASTYPLOT',
+         tutor_drop=FLYING_ONLY,
+         tutor_add='DARKPULSE,SNARL,NASTYPLOT,FOULPLAY,KNOCKOFF,PSYCHIC,PSYSHOCK,CALMMIND,TRICKROOM,THIEF',
+         height='1.6', weight='40.8', color='Black', category='Vigil',
+         dex="The Fixed of Antumbra stand in glass in the squares, and a Noctowl keeps vigil over each of them. "
+             "Their families say it is watching for the moment they move again."),
+    # Sunkern stays pure Grass: it's wild on Thistledown Lea before Tamsin, and a Fire type there would answer her
+    # Bugs (Revision 16). The Sun Stone makes it Grass/Fire, and that comes after Rook.
+    dict(sp='SUNKERN', types='GRASS', stats=(30, 30, 30, 40, 30, 20),
+         abil='FLASHFIRE,SOLARPOWER', hidden='EARLYBIRD',
+         moves='1,ABSORB,1,GROWTH,4,EMBER,7,MEGADRAIN,10,INGRAIN,13,INCINERATE,16,LEECHSEED,19,GIGADRAIN,'
+               '22,SUNNYDAY,25,ENDEAVOR,28,SEEDBOMB,31,CINDERBLOOM,34,SOLARBEAM,37,FLAMETHROWER',
+         tutor_add='FLAMETHROWER,FIREBLAST,WILLOWISP,HEATWAVE,OVERHEAT,FLAMECHARGE,MYSTICALFIRE,SCORCHINGSANDS,'
+                   'WEATHERBALL',
+         egg='BIDE,CURSE,GRASSWHISTLE,HELPINGHAND,NATUREPOWER,MORNINGSUN,FLAMEBURST,HEATWAVE',
+         height='0.3', weight='1.8', color='Red', category='Ember Seed',
+         dex="It falls from the caldera rim with the ash and lies warm in the cinders until something steps on "
+             "it. Ashkaar children carry one in a pocket through the winter."),
+    dict(sp='SUNFLORA', types='GRASS,FIRE', stats=(75, 55, 65, 115, 85, 30),
+         abil='FLASHFIRE,SOLARPOWER', hidden='EARLYBIRD',
+         moves='0,CINDERBLOOM,1,ABSORB,1,GROWTH,1,EMBER,1,POUND,1,FLOWERSHIELD,4,RAZORLEAF,7,MEGADRAIN,10,INGRAIN,'
+               '13,INCINERATE,16,LEECHSEED,19,GIGADRAIN,22,SUNNYDAY,25,PETALDANCE,28,LAVAPLUME,31,PETALBLIZZARD,'
+               '34,SOLARBEAM,38,FLAMETHROWER,43,LEAFSTORM,48,FIREBLAST',
+         tutor_add='FLAMETHROWER,FIREBLAST,WILLOWISP,HEATWAVE,OVERHEAT,FLAMECHARGE,MYSTICALFIRE,SCORCHINGSANDS,'
+                   'WEATHERBALL',
+         height='0.9', weight='9.0', color='Red', category='Cinderbloom',
+         dex="It grows only where the Cinderhorn's ash has fallen, and turns its face to the caldera, not the sun. "
+             "The legions plant a row of them along the war roads to light the way home."),
+    dict(sp='DUCKLETT', types='ICE,FAIRY', stats=(62, 40, 50, 50, 55, 48),
+         abil='ICEBODY,BIGPECKS', hidden='PASTELVEIL',
+         moves='1,POWDERSNOW,3,FAIRYWIND,6,DEFOG,9,ICESHARD,13,DISARMINGVOICE,15,AURORABEAM,19,FEATHERDANCE,'
+               '21,DRAININGKISS,24,MIST,30,ICEBEAM,34,FROSTWALTZ',
+         tutor_add='ICEBEAM,BLIZZARD,ICYWIND,FREEZEDRY,SNOWSCAPE,HAZE,DAZZLINGGLEAM,MOONBLAST,PLAYROUGH,'
+                   'MISTYTERRAIN,DRAININGKISS',
+         egg='AQUAJET,AQUARING,BRINE,GUST,LUCKYCHANT,MIRRORMOVE,STEELWING,HAZE',
+         height='0.5', weight='5.5', color='White', category='Snow Duck',
+         dex="Ducklings skate on the frozen lake by Rimeholt in long wobbling lines. The Holdfast's guards are "
+             "forbidden to laugh at them on duty, and fail every winter."),
+    dict(sp='SWANNA', types='ICE,FAIRY', stats=(75, 57, 63, 105, 85, 88),
+         abil='ICEBODY,BIGPECKS', hidden='PASTELVEIL',
+         moves='0,FROSTWALTZ,1,POWDERSNOW,1,FAIRYWIND,1,DEFOG,1,ICESHARD,13,DISARMINGVOICE,15,AURORABEAM,'
+               '19,FEATHERDANCE,21,DRAININGKISS,24,MIST,30,ICEBEAM,37,MOONBLAST,42,CALMMIND,47,BLIZZARD',
+         tutor_add='ICEBEAM,BLIZZARD,ICYWIND,FREEZEDRY,SNOWSCAPE,HAZE,DAZZLINGGLEAM,MOONBLAST,PLAYROUGH,'
+                   'MISTYTERRAIN,DRAININGKISS',
+         height='1.3', weight='24.2', color='White', category='Frost Swan',
+         dex="At the first freeze they dance on Rimeholt's lake until the ice is thick enough to hold the town. "
+             "The Thane does not open the winter roads until the swans have danced."),
+    dict(sp='WOOBAT', types='POISON,PSYCHIC', stats=(65, 40, 48, 60, 43, 67),
+         abil='UNAWARE,STENCH', hidden='SIMPLE',
+         moves='1,CONFUSION,1,ATTRACT,5,POISONGAS,10,AMNESIA,15,ACIDSPRAY,20,HEARTSTAMP,25,VENOSHOCK,30,CALMMIND,'
+               '35,PSYCHIC,41,SLUDGEBOMB,47,FUTURESIGHT',
+         tutor_add='SLUDGEBOMB,SLUDGEWAVE,VENOSHOCK,TOXIC,ACIDSPRAY,CLEARSMOG,TOXICSPIKES,CALMMIND',
+         egg='CHARM,DEFOG,FLATTER,KNOCKOFF,PLUCK,SUPERSONIC,SYNCHRONOISE,CLEARSMOG',
+         height='0.4', weight='2.1', color='Purple', category='Miasma Bat',
+         dex="It roosts where the mine air is worst and breathes it in. The Nadir miners say that while the Woobat "
+             "are still hanging from the beams, the air below is safe enough."),
+    dict(sp='SWOOBAT', types='POISON,PSYCHIC', stats=(75, 57, 63, 87, 63, 80),
+         abil='UNAWARE,STENCH', hidden='SIMPLE',
+         moves='0,MIASMANOTE,1,CONFUSION,1,ATTRACT,1,POISONGAS,1,AMNESIA,15,ACIDSPRAY,20,HEARTSTAMP,25,VENOSHOCK,'
+               '30,CALMMIND,35,PSYCHIC,41,SLUDGEBOMB,47,FUTURESIGHT,53,TOXIC',
+         tutor_add='SLUDGEBOMB,SLUDGEWAVE,VENOSHOCK,TOXIC,ACIDSPRAY,CLEARSMOG,TOXICSPIKES,CALMMIND',
+         height='0.9', weight='10.5', color='Purple', category='Miasma Bat',
+         dex="It hums one low note into the deep shafts, and the bad air settles to the floor. A Nadir crew that "
+             "has a Swoobat with it is a crew that comes home."),
 ]
 
 

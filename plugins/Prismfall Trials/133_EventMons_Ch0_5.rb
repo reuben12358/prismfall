@@ -43,8 +43,8 @@ em.register(:EL_SANDYGAST, {
 em.register(:EL_JOLTIK, {
   :species => :JOLTIK, :level => 22, :ability => :COMPOUNDEYES, :nature => :TIMID, :ivs => 25,
   :moves => [:ELECTROWEB, :BUGBITE, :THUNDERWAVE, :ELECTROBALL], :obtain_text => "the Matriarch's last cocoon",
-  :kind => :gift, :badges => 3, :on_ko => :retry,
-  :map => 548, :where => "Cocoonfall Hollow, the Matriarch's glass cocoons (after Badge 3)", :chapter => 3,
+  :kind => :gift, :badges => 8, :on_ko => :retry,
+  :map => 548, :where => "Cocoonfall Hollow, the Matriarch's glass cocoons (after Badge 8)", :chapter => 3,
   :quest => :EL_MATRIARCH_HUM, :trigger => "Hear the cocoon in Ch3; it hatches to your badge case's third note. Soothed Matriarch: it comes to you. Silenced: it fights (catch it)",
   :why => "The Glass Matriarch's heir: Compound Eyes Electroweb Joltik (Galvantula at 36). Electric answers Marisol, so it waits for her badge (Revision 16)"
 })
@@ -53,7 +53,7 @@ em.register(:EL_JOLTIK, {
 em.register(:EL_GREAVARD, {
   :species => :GREAVARD, :level => 20, :ability => :FLUFFY, :nature => :ADAMANT, :ivs => 20, :nickname => "Bracken",
   :moves => [:LICK, :BITE, :HEADBUTT, :HOWL], :item => :ORANBERRY,
-  :kind => :battle, :on_ko => :retry, :badges => 2,
+  :kind => :battle, :on_ko => :retry, :badges => 8,
   :map => 579, :where => "the old den on the Wolfsrime", :chapter => 4,
   :quest => :EL_DROVERS_BELL, :trigger => "Ring the drover's bell, follow what answers to the den, and play (battle, then catch)",
   :why => "The drovers' dog, fifty years late: Fluffy Greavard with Howl (egg move); no Dig before Rook. Ghost answers neither Marisol nor Rook. Houndstone at 30, at night"
@@ -72,7 +72,7 @@ em.register(:IS_CORSOLA, {
 em.register(:ZE_PORYGON, {
   :species => :PORYGON, :level => 24, :ability => :DOWNLOAD, :nature => :MODEST, :ivs => 20,
   :moves => [:TACKLE, :CONVERSION, :THUNDERSHOCK, :PSYBEAM], :obtain_text => "Form 0, Meridian Spire",
-  :kind => :gift, :badges => 3,
+  :kind => :gift, :badges => 12,
   :map => 185, :where => "the helpdesk in the Meridian Spire lobby", :chapter => 5,
   :quest => :ZE_CUSTOMER_SUPPORT, :trigger => "Cancel the form that cancels the form",
   :why => "Download Porygon (the Upgrade and Dubious Disc lines) in Zenith, Act I. Normal answers neither Rook nor Sahar"

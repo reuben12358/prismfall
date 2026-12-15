@@ -90,7 +90,7 @@ tr.quest(:NA_CLEAN_WATER, {
 tr.quest(:NA_NOODLE_SCORE, {
   :trial => :NADIR, :title => "A Five Out of Ten", :giver => "the noodle-cart cook", :map => 220,
   :where => "Mirefen", :rank => 1, :points => 2, :rec_level => 32, :chapter => 7,
-  :unlock => "badges >= 5", :board => true, :tags => [:comedy, :event_mon],
+  :unlock => "badges >= 8", :board => true, :tags => [:comedy, :event_mon],
   :summary => "Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily.",
   :steps => { :ask => "Find out how the noodle cart scores people.",
               :score => "Earn a five." },
@@ -500,7 +500,7 @@ tr.quest(:AS_DRUDDIGON, {
 tr.quest(:AS_ASHES, {
   :trial => :ASHKAAR, :title => "Ashes Home", :giver => "the Legion quartermaster", :map => 650,
   :where => "Scaldwater", :rank => 2, :points => 4, :rec_level => 37, :chapter => 8,
-  :unlock => "badges >= 6", :board => true, :tags => [:escort, :kindness, :event_mon, :war],
+  :unlock => "badges >= 8", :board => true, :tags => [:escort, :kindness, :event_mon, :war],
   :summary => "A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater.",
   :steps => { :ask => "Carry the urn (and the Houndour) along the Sulfur Reach to Scaldwater.",
               :home => "Find his mother's house in Scaldwater." },
@@ -561,7 +561,7 @@ tr.quest(:AS_ASHES, {
 tr.quest(:AS_EGG_RUN, {
   :trial => :ASHKAAR, :title => "The Egg Run", :giver => "the Roost-mistress", :map => 248,
   :where => "the Dragon Roosts, Cindervault", :rank => 3, :points => 4, :rec_level => 42, :chapter => 9,
-  :unlock => "badges >= 7", :board => true, :tags => [:escort, :stealth, :event_mon],
+  :unlock => "badges >= 12", :board => true, :tags => [:escort, :stealth, :event_mon],
   :summary => "Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold.",
   :steps => { :ask => "Cross the Cinderhorn with the egg; stay near lava vents to keep it warm.",
               :roost => "Hand the egg over at the far roost." },

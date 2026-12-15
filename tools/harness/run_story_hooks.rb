@@ -169,13 +169,13 @@ section "4. The ceremony, the banners, the Grounds Ladder"
 C = Prismfall::Ceremony
 rows = C.procession
 check("eighteen bearers in gym order, types as GYMS", rows.length == 18 && rows.each_with_index.all? { |r, i| Prismfall::GYMS[i][:trainer_name] == r[:name] && Prismfall::GYMS[i][:type] == r[:type] })
-check("Corvin's Plate is carried by a Choir porter unless he was freed", rows[6][:bearer] == "Choir porter")
+check("Corvin's Plate is carried by a Choir porter unless he was freed", rows[5][:bearer] == "Choir porter")
 check("Bastian leans on Pip", rows[12][:with] == ["Pip"])
 check("before Day 1 the banners hang in kingdom colours", C.banner(1)[:color] == :kingdom)
 Prismfall::Festival.start(force: true) rescue nil
 Prismfall::Festival.set_day(1) rescue nil
 check("from Day 1: white = consent, grey = not, with its reason",
-      C.day >= 1 && C.banner(1)[:color] == (C.consent?(1) ? :white : :grey) && C.banner(7)[:color] == :grey && C.banner(7)[:line].include?("porter"), [C.day, C.banner(7)])
+      C.day >= 1 && C.banner(1)[:color] == (C.consent?(1) ? :white : :grey) && C.banner(6)[:color] == :grey && C.banner(6)[:line].include?("porter"), [C.day, C.banner(6)])
 L = Prismfall::GroundsLadder
 missing = L::ROSTER.reject { |r| L.resolve(r) }.map { |r| r[:trainer][1] }
 puts "      (Ladder PBS blocks not in trainers.txt yet: #{missing.join(', ')})" if !missing.empty?
@@ -218,14 +218,14 @@ go = nil
 F.answers = [0]
 check("his hand, taken without VOSS_ACCEPTED: GO_HIS_HAND", F.his_hand == :game_over && go == :GO_HIS_HAND, go)
 if Prismfall::Bosses.respond_to?(:arceus_consent_override=)
-  Prismfall::Bosses.arceus_consent_override = proc { |g| g != 2 }
+  Prismfall::Bosses.arceus_consent_override = proc { |g| g != 1 }
   strong_team(2)
   log = Harness.run_battle("arceus", seed: 1) { Prismfall::Bosses.wild_battle(:ARCEUS_FINALE) }
   t = log.text
-  check("the Arceus battle: bar 1's Wardens kneel; Kaito releases, Dorian refuses, Tamsin releases",
-        t.include?("Kaito kneels at the Fist pylon.") && t.include?("Dorian kneels at the Blank pylon.") && t.include?("Tamsin kneels at the Insect pylon."), t.lines.grep(/kneels/).first(3))
-  check("the record: 1 and 3 released, 2 refused; V118 counts releases", F.lock_state(1) == :released && [:refused, :forced].include?(F.lock_state(2)) && $game_variables[118] == F.released_count)
-  check("a refuser's Last Shatter slide / empty pedestal line", F.shatter_slides.map(&:first).include?("Saltmere") && F.pedestal_line(2) && F.pedestal_line(1).nil?)
+  check("the Arceus battle: bar 1's Wardens kneel; Dorian refuses, Tamsin and Marisol release",
+        t.include?("Dorian kneels at the Blank pylon.") && t.include?("Tamsin kneels at the Insect pylon.") && t.include?("Marisol kneels at the Splash pylon."), t.lines.grep(/kneels/).first(3))
+  check("the record: 2 and 3 released, 1 refused; V118 counts releases", F.lock_state(2) == :released && [:refused, :forced].include?(F.lock_state(1)) && $game_variables[118] == F.released_count)
+  check("a refuser's Last Shatter slide / empty pedestal line", F.shatter_slides.map(&:first).include?("Saltmere") && F.pedestal_line(1) && F.pedestal_line(2).nil?)
   Prismfall::Bosses.arceus_consent_override = nil
 end
 check("ending vignettes are keyed by ending ID", F.vignette?(:bride_tree, :END_HOMECOMING) && !F.vignette?(:bride_tree, :END_GILDED_CHAIN) && F.vignettes(:END_UNFINISHED).any? { |v| v[:key] == :last_shatter })

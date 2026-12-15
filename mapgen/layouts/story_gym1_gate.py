@@ -1,21 +1,12 @@
-"""Gym 1 cannot be walked past (2026-12-09).
+"""RETIRED 2026-12-14: the coast road no longer asks for a seal.
 
-The 2026-12-07 reboot made Kaito's Accord Proving Ring (map 111, Ferrow's Landing) the first gym. Nothing checked
-for his seal: the Accord guards on the Ferrymen's Mile (520) open the coast road to Saltmere as soon as Chapter 2
-starts, so a player could leave with no badge and be one behind on every level cap and HM gate.
+This layer (2026-12-09) kept a player from walking the Ferrymen's Mile (520) to Saltmere without Kaito's seal, while
+Kaito's Accord Proving Ring in Ferrow's Landing was Gym 1. Reuben (2026-12-14): "move kaito back to wherever he was
+and put dorian as the first gym leader with the cap being 25". Kaito is Gym 8 again, at the Ironreach gym (270-274);
+Dorian, in Saltmere, is Gym 1, so the first seal is won past this road and nothing here can ask for it.
 
-This layer lays one page over each of Gemini's five events on 520, by name, tagged, without touching the layout:
-
-  "Accord barrier 1".."4" (2,72..75, the gap in the west hedge)   from Chapter 2 the barrier is gone, as before, but
-      stepping into the gap without the Promise Seal turns the guard round, two spoken lines, and one step back.
-  "Accord guard" (6,71)   talked to without the seal he says the same; with it, his own send-off lines (read from the
-      spec at run time, so a rewrite of them is picked up).
-
-The check is `Prismfall.has_badge?(1)`: Kaito is gym 1 in Prismfall::GYMS, and tools/check_script_trainers.py reads
-the same table. The lines are functional; Gemini is welcome to rewrite them (edit STOP below, not the spec).
-
-Re-runnable (tools/rerun_story_layers.sh). Check in the engine:
-    GO_KEYS=check_gym1_gate ... --capture tools/harness/visual/gameovers/010_GameOverClips.rb
+It now only takes its own pages back off the five events (tagged gym1_gate): the barriers open from Chapter 2 and the
+guard says his own lines, as before 2026-12-09. Re-runnable; a second run changes nothing.
 """
 import glob, os, sys
 
@@ -36,27 +27,9 @@ BARRIERS = ['Accord barrier %d' % n for n in (1, 2, 3, 4)]
 GUARD = 'Accord guard'
 
 
-def guard_page():
-    """The guard's own Chapter 2 page, with the no-seal lines in front of it."""
-    doc = next(d for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', SPEC), encoding='utf-8'))
-               if d and d.get('id') == MID)
-    ev = next(e for e in doc['events'] if e.get('name') == GUARD)
-    own = [p for p in ev['pages'] if p.get('story') != TAG and p.get('cond') == OPEN_FROM]
-    if not own:
-        raise SystemExit('story_gym1_gate: %r has no page for %r any more; read the event and update this layer' % (GUARD, OPEN_FROM))
-    src = own[-1]
-    page = {k: v for k, v in src.items() if k not in ('commands', 'story')}
-    page['commands'] = [{'if': NO_SEAL, 'then': list(STOP), 'else': list(src.get('commands') or [])}]
-    return page
-
-
 def main():
-    gate = {'cond': OPEN_FROM, 'trigger': 'touch', 'through': True, 'move': 'fixed',
-            'commands': [{'if': NO_SEAL, 'then': [{'script': 'pfm_face("%s", :player)' % GUARD}] + STOP + [BACK]}]}
-    pages = {name: [gate] for name in BARRIERS}
-    pages[GUARD] = [guard_page()]
-    n = SL.patch(SPEC, MID, [], pages, TAG)
-    print('map %d: the coast road asks for the Promise Seal (%d events on the map, 5 with a %s page)' % (MID, n, TAG))
+    n = SL.patch(SPEC, MID, [], {name: [] for name in BARRIERS + [GUARD]}, TAG)
+    print('map %d: the coast road is open from Chapter 2 again (%d events on the map; %s pages removed)' % (MID, n, TAG))
 
 
 if __name__ == '__main__':

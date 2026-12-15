@@ -88,14 +88,14 @@ tr.quest(:ZE_FORM_7B, {
       [:HESPER, :deadpan, "...Put it nearer, then. Not touching the lens. Nobody touches the lens."],
       [:HESPER, :neutral, "Fire-types used to winter up here when I was a girl. The lamp was better company than most people."],
       "The flames climb, steadier, brighter. Something in the crate sits up and looks at you.",
-      { :if => "badges >= 2", :then => [
+      { :if => "badges >= 12", :then => [
           [:HESPER, :neutral, "It's walking about on its own now. Been sitting by my lens every night, watching the road you went down."],
           [:HESPER, :angry, "Now take it and go. And shut the door. You're letting the warm out."],
           { :gift => :ZE_CHARCADET }, { :complete => :adopted }
         ], :else => [
           [:HESPER, :deadpan, "It'll not last a day on the coast road in this fog. It stays by the lamp till it can walk on its own."],
-          [:HESPER, :angry, "Come back when you've two of those badges rattling in your pocket. Not before. And shut the door."],
-          "(Hesper will keep the Charcadet by the lamp until you hold two badges.)"
+          [:HESPER, :angry, "Come back when you've twelve of those badges rattling in your pocket. Not before. And shut the door."],
+          "(Hesper will keep the Charcadet by the lamp until you hold twelve badges.)"
         ] }
     ]
   }

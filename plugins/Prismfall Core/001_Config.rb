@@ -28,15 +28,18 @@ module Prismfall
   BADGE_COUNT = 18
 
   GYMS = [
-    # 2026-12-07 Story Reboot (LOCKED): Gym 1 Kaito (Fighting, Cap 20, neutral into starters, Veteran-Swap), Gym 2 Dorian (Normal, Cap 30, 6-mon Meloetta) -> Gym 18 Sigrun (Cap 90) -> Festival Cap 95 vs Lv 100 -> Champion Cap 100!
-    { index: 1,  type: :FIGHTING, city: "Ferrow's Landing", warden: "Kaito Ren",        trainer_name: "Kaito",     trainer_type: :LEADER_KAITO,     field: :COLOSSEUM,        cap: 20, version: 0, double: false },
-    { index: 2,  type: :NORMAL,   city: "Saltmere",         warden: "Dorian Pell",      trainer_name: "Dorian",    trainer_type: :LEADER_DORIAN,    field: :GRAND_STAGE,      cap: 30, version: 0, double: false },
-    { index: 3,  type: :BUG,      city: "Briarwick",        warden: "Tamsin Loom",      trainer_name: "Tamsin",    trainer_type: :LEADER_TAMSIN,    field: :SILKWOOD,         cap: 35, version: 0, double: true },
-    { index: 4,  type: :WATER,    city: "Ebbmouth",         warden: "Marisol Reyes",    trainer_name: "Marisol",   trainer_type: :LEADER_MARISOL,   field: :WATER_SURFACE,    cap: 40, version: 0 },
-    { index: 5,  type: :ELECTRIC, city: "Lumen City",       warden: "Rook Calder",      trainer_name: "Rook",      trainer_type: :LEADER_ROOK,      field: :NEON_GRID,        cap: 44, version: 0 },
-    { index: 6,  type: :GROUND,   city: "Duneholt",         warden: "Sahar Ostrand",    trainer_name: "Sahar",     trainer_type: :LEADER_SAHAR,     field: :DESERT,           cap: 48, version: 0 },
-    { index: 7,  type: :POISON,   city: "Mirefen",          warden: "Corvin Mott",      trainer_name: "Corvin",    trainer_type: :LEADER_CORVIN,    field: :CORROSIVE_MIRE,   cap: 52, version: 0, double: true },
-    { index: 8,  type: :FIRE,     city: "Cindervault",      warden: "Brann Holloway",   trainer_name: "Brann",     trainer_type: :LEADER_BRANN,     field: :VOLCANIC,         cap: 56, version: 0 },
+    # 2026-12-14 (Reuben): "move kaito back to wherever he was and put dorian as the first gym leader with the cap being
+    # 25". Gym 1 is Dorian again (Saltmere, cap 25) and Kaito is Gym 8 at the Ironreach gym (270-274), as before the
+    # 2026-12-07 reboot; every other Warden keeps the reboot's cap, so Kaito's 58 sits between Brann's 56 and Juno's 60.
+    # From Gym 9 on nothing moved. (The reboot had Gym 1 Kaito, Cap 20, in Ferrow's Landing's Proving Ring, map 111.)
+    { index: 1,  type: :NORMAL,   city: "Saltmere",         warden: "Dorian Pell",      trainer_name: "Dorian",    trainer_type: :LEADER_DORIAN,    field: :GRAND_STAGE,      cap: 25, version: 0, double: false },
+    { index: 2,  type: :BUG,      city: "Briarwick",        warden: "Tamsin Loom",      trainer_name: "Tamsin",    trainer_type: :LEADER_TAMSIN,    field: :SILKWOOD,         cap: 35, version: 0, double: true },
+    { index: 3,  type: :WATER,    city: "Ebbmouth",         warden: "Marisol Reyes",    trainer_name: "Marisol",   trainer_type: :LEADER_MARISOL,   field: :WATER_SURFACE,    cap: 40, version: 0 },
+    { index: 4,  type: :ELECTRIC, city: "Lumen City",       warden: "Rook Calder",      trainer_name: "Rook",      trainer_type: :LEADER_ROOK,      field: :NEON_GRID,        cap: 44, version: 0 },
+    { index: 5,  type: :GROUND,   city: "Duneholt",         warden: "Sahar Ostrand",    trainer_name: "Sahar",     trainer_type: :LEADER_SAHAR,     field: :DESERT,           cap: 48, version: 0 },
+    { index: 6,  type: :POISON,   city: "Mirefen",          warden: "Corvin Mott",      trainer_name: "Corvin",    trainer_type: :LEADER_CORVIN,    field: :CORROSIVE_MIRE,   cap: 52, version: 0, double: true },
+    { index: 7,  type: :FIRE,     city: "Cindervault",      warden: "Brann Holloway",   trainer_name: "Brann",     trainer_type: :LEADER_BRANN,     field: :VOLCANIC,         cap: 56, version: 0 },
+    { index: 8,  type: :FIGHTING, city: "Ironreach",        warden: "Kaito Ren",        trainer_name: "Kaito",     trainer_type: :LEADER_KAITO,     field: :COLOSSEUM,        cap: 58, version: 0, double: false },
     { index: 9,  type: :GRASS,    city: "Verdance",         warden: "Juno Hale",        trainer_name: "Juno",      trainer_type: :LEADER_JUNO,      field: :FLOWER_GARDEN,    cap: 60, version: 0, rival_battle: 3 },
     { index: 10, type: :ICE,      city: "Rimeholt",         warden: "Anja Sorrel",      trainer_name: "Anja",      trainer_type: :LEADER_ANJA,      field: :FROZEN_LAKE,      cap: 64, version: 0 },
     { index: 11, type: :FLYING,   city: "Skyreach",         warden: "Odessa Gale",      trainer_name: "Odessa",    trainer_type: :LEADER_ODESSA,    field: :STORMFRONT,       cap: 68, version: 0, double: true },
@@ -56,14 +59,15 @@ module Prismfall
   # false = the number is "gym N's badge specifically" (1-18, NOT 0-based here;
   #         converted to Essentials' 0-based badge index automatically).
   FIELD_MOVES_COUNT_BADGES = true
-  # Values follow 2026-12-07 Story Reboot badge counts.
+  # Values follow the gym order (2026-12-14: Dorian 1 ... Brann 7, Kaito 8 at Ironreach), the counts the maps' own lines
+  # give: the Brinecut miner's "once a second Warden's signed off on you", Odessa's "Fly's allowed at eight".
   FIELD_MOVE_BADGES = {
-    :ROCKSMASH => 2,    # TM98, Brinecut miner (usable from Badge 2 Dorian)
-    :CUT       => 3,    # HM01, Briarwick Cutter's House, after Badge 3 Tamsin
-    :FLASH     => 5,    # TM70, Rook Calder (Badge 5 Darkened Lumen)
-    :STRENGTH  => 6,    # HM04, Duneholt excavators (Badge 6 Sahar)
-    :SURF      => 7,    # HM03, Mirefen ferrymen (Badge 7 Corvin)
-    :FLY       => 8,    # HM02, Ironreach Conclave courier (Badge 8 Brann)
+    :CUT       => 2,    # HM01, Briarwick Cutter's House, after Badge 2 Tamsin
+    :ROCKSMASH => 2,    # TM98, Brinecut miner after Dorian's badge; breaks rock "once a second Warden's signed off" (Rock answers Bug)
+    :FLASH     => 4,    # TM70, Rook Calder (Badge 4 Darkened Lumen)
+    :STRENGTH  => 5,    # HM04, Duneholt excavators (Badge 5 Sahar)
+    :SURF      => 6,    # HM03, Mirefen ferrymen (Badge 6 Corvin)
+    :FLY       => 8,    # HM02, Ironreach Conclave courier: Odessa hands it over after Badge 8 Kaito ("Fly's allowed at eight")
     :ROCKCLIMB => 10,   # TM100, Rimeholt ice-climbers (Badge 10 Anja)
     :WATERFALL => 11,   # HM05, Skyreach sky-river guides (Badge 11 Odessa)
     :DIVE      => 15    # HM06, Cogsworth bathysphere works (Badge 15 Magnus)

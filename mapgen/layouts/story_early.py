@@ -318,10 +318,10 @@ ERRAND = [
     P('JUNO', 'happy', "Up the lane, past the stile! I'll be right behind you. Probably in front of you.", '', 'Juno (lab yard)'),
     S('pfm_set(:juno_errand)'), S('pfm_juno_join(:errand, "Juno (lab yard)")')]   # (Juno becomes a follower.)
 
-SENDOFF = [   # 2026-12-07 Reboot Order: Gym 1 Kaito Ren (Ferrow's Landing, Cap 20) -> Gym 2 Dorian Pell (Saltmere, Cap 30)
-    P('LARCH', 'neutral', "Eighteen gyms. Start right here in the Landing — Kaito Ren's Accord Proving Ring is down on the east lane.", '', 'Larch (sendoff)'),
-    P('LARCH', 'neutral', "Fighting-type, fair into every starter, level cap twenty. Earn Kaito's seal first, then take the coastal road to Saltmere.", '', 'Larch (sendoff)'),
-    P('LARCH', 'neutral', 'Dorian Pell\'s Playhouse is Gym Two — six Pokémon, Meloetta and all. He\'ll call you "darling" and mean it about a third of the time.', '', 'Larch (sendoff)'),
+SENDOFF = [   # story/20_SCRIPT_CH0-2.md, Chapter 2 "Chapter start": Saltmere is first (Revision 14; again since 2026-12-14,
+              # when Kaito went back to Ironreach as Gym 8 and Dorian is Gym 1)
+    P('LARCH', 'neutral', "Eighteen gyms. Saltmere's first. The forest road to Briarwick's corded off -- the Glasswood's walked across it -- so you go round by the coast.", '', 'Larch (sendoff)'),
+    P('LARCH', 'neutral', 'Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden\'s Dorian Pell. He\'ll call you "darling" and mean it about a third of the time.', '', 'Larch (sendoff)'),
     P('LARCH', 'neutral', "Write to me. I mean it. Gale Post, every town. If I don't hear from you in a week I start Lecture Two by post.", '', 'Larch (sendoff)'),
     P('JUNO', 'happy', "I'm coming as far as Saltmere! Mum's promised forty tarts to the Pageant crowd and I'm the cart!", '', 'Juno (sendoff)'),
     P('JUNO', 'happy', "And I've wanted to see the Pageant since I was six. There's a bit where the Plates fall and they use REAL glitter.", '', 'Juno (sendoff)'),

@@ -5,18 +5,18 @@
 > Map IDs are current `maps.json` IDs (names change; IDs don't). Chapters and order follow SPINE Revision 14.
 > **Status:** *wired* = scenes written and testable (map events in `design/TRIAL_EVENTS.yaml`); *designed* = `:stub`, off the boards until wired.
 
-**159 quests** (115 wired, 44 designed) across 9 Trials.
+**159 quests** (158 wired, 1 designed) across 9 Trials.
 
 | Trial | Quests | Wired |
 |---|---|---|
-| The Quiet Way (Elowen) | 39 | 36 |
-| The Tally (Isenmar) | 15 | 12 |
-| The Prize Exchange (Zenith) | 19 | 14 |
-| The Gutter Book (Nadir) | 14 | 7 |
-| The Trial by Flames (Ashkaar) | 16 | 12 |
-| The Rolls of Unearthing (Ossaria) | 15 | 7 |
-| The Rite of Reflection (Antumbra) | 11 | 5 |
-| The Hall of Petitions (Crownhaven) | 11 | 3 |
+| The Quiet Way (Elowen) | 39 | 39 |
+| The Tally (Isenmar) | 15 | 15 |
+| The Prize Exchange (Zenith) | 19 | 18 |
+| The Gutter Book (Nadir) | 14 | 14 |
+| The Trial by Flames (Ashkaar) | 16 | 16 |
+| The Rolls of Unearthing (Ossaria) | 15 | 15 |
+| The Rite of Reflection (Antumbra) | 11 | 11 |
+| The Hall of Petitions (Crownhaven) | 11 | 11 |
 | The Registry (Velmora) | 19 | 19 |
 
 ## Part 1. Catalogue
@@ -33,30 +33,30 @@
 | **The Scarecrow Walks** `EL_SCARECROW` | 1 | `switch(103)` | Coll Hale · the Hale farmhouse (523) | ★ · 9 | Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow. | spooked: $300; spared: MIRACLESEED, RES+1; +2 pts | Resonance (Harmony +1 if you leave it be); the Sudowoodo can be caught after Badge 2 | wired |
 | **Master of Nothing** `EL_MASTER_OF_NOTHING` | 1 | `switch(101) && switch(103)` | the Dockmaster · the Dockmaster's House (107) | ★ · 6 | The Dockmaster wants to close the Dovetail's ledger properly. Something is still aboard. | POTION x2; +2 pts | none (a quiet one); the Wattrel joins you in Ebbmouth after Badge 3 | wired |
 | **Stance of the Belt** `CB_KAITO_1` | 1 | `badges >= 0` | Warden Kaito · Accord Proving Ring (111) | ★ · 16 | Train with Warden Kaito and his veteran Sawk before sunset to learn why Sawk ties its belt tight before every spar. | EXPCANDYS x3, BLACKBELT; +2 pts |  | wired |
-| **Orchard Troop** `PD_MANKEY_ORCHARD` | 1 | `badges >= 2` | Orchard Hand · Windfall Row (521) | ★ · 14 | Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble. | PECHABERRY x5, Mankey Lv 14 (DEFIANT); +2 pts |  | wired |
-| **The Last Plank** `EL_LAST_PLANK` | 2 | `badges >= 2` | the lantern rope (Brother Teasel's hand) · the empty ferry berth (100) | ★ · 26 | Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." | POTION x2; +2 pts | none; a Fighting type only after Dorian's badge (Badge 2 post-Reboot: no Fighting answer before Dorian) | wired |
-| **The Tide-Pool Feud** `EL_TIDE_POOL_FEUD` | 2 | `badges >= 2` | Dobbs the shell-gatherer · the shell-gatherers' steps on Lacecliff Walk (527) | ★ · 26 | A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. | SUPERPOTION x2; +2 pts | none; the side you help punches open a sea-cave under the cliff (flag :sea_cave, items inside) | wired |
+| **Orchard Troop** `PD_MANKEY_ORCHARD` | 1 | `badges >= 8` | Orchard Hand · Windfall Row (521) | ★ · 14 | Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble. | PECHABERRY x5, Mankey Lv 14 (DEFIANT); +2 pts |  | wired |
+| **The Last Plank** `EL_LAST_PLANK` | 2 | `badges >= 12` | the lantern rope (Brother Teasel's hand) · the empty ferry berth (100) | ★ · 26 | Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." | POTION x2; +2 pts | none; a Fighting type only after Dorian's badge (Badge 2 post-Reboot: no Fighting answer before Dorian) | wired |
+| **The Tide-Pool Feud** `EL_TIDE_POOL_FEUD` | 2 | `badges >= 1` | Dobbs the shell-gatherer · the shell-gatherers' steps on Lacecliff Walk (527) | ★ · 26 | A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. | SUPERPOTION x2; +2 pts | none; the side you help punches open a sea-cave under the cliff (flag :sea_cave, items inside) | wired |
 | **The Borrowed Lanterns** `EL_LANTERNS` | 2 | `switch(103)` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 12 | The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. | SILKSCARF; left_one: $400, RES+1; +3 pts | Resonance (Harmony +1 if you leave the stagehand her lantern) | wired |
 | **A Hole in the Sky** `EL_PAINT_LOFT` | 2 | `badges >= 1 && switch(108)` | Marguerite Fane · the Lantern Theatre paint loft (145) | ★ · 13 | The Mourner walked straight through the Pageant's painted sky. The scene-painter needs a new backdrop, and a second opinion. | +1 pts | the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage); Brush joins you in EL_BRUSH_COMES_HOME (12 badges: Smeargle is A-band, Act IV) | wired |
-| **The Sound of Saltmere** `EL_SOUND_OF_SALTMERE` | 2 | `badges >= 1; after EL_LANTERNS` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 14 | A koan: find the sound Saltmere makes when nobody is performing. | +3 pts | Resonance (Harmony +1) | wired |
+| **The Sound of Saltmere** `EL_SOUND_OF_SALTMERE` | 2 | `badges >= 12; after EL_LANTERNS` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 14 | A koan: find the sound Saltmere makes when nobody is performing. | +3 pts | Resonance (Harmony +1) | wired |
 | **The Orchard Sings** `EL_GLASS_FOAL` | 2 | `badges >= 1 && switch(105)` | Brother Teasel · the Ferrow's Landing wayshrine (100) | ★ · 15 | Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass. | MOONSTONE; +3 pts | Resonance (Harmony +1 if you approach slowly) | wired |
 | **The Crown in the Sand** `EL_SAND_CROWN` | 2 | `badges >= 1 && switch(108)` | the sand-sculptor · the sand Crown on Marram Down (528) | ★ · 18 | Since the Pageant went grey, someone walks out from Saltmere and kicks down the sand Crown on Marram Down every night. Every morning it's back, taller. The sculptor didn't rebuild it. | TM54; centrepiece: STARDUST x2, RES+1; +3 pts | the Pageant hijack (Ch2 key event): Saltmere's anger at the Sovereign; Resonance (Harmony +1 if you leave the Sandygast to be the Crown) | wired |
-| **Two Seats on the Breakwater** `CB_JUNO_KESTREL_1` | 2 | `badges >= 1` | Juno · Saltmere Harbour (140) | ★ · 26 | Mediate Juno and Kestrel's first twilight clash over Saltmere's harbor lanterns. | EXPCANDYM x2, JUNO+1; +2 pts |  | wired |
-| **The Velvet Rag** `PD_MIMIKYU_CURTAIN` | 2 | `badges >= 1` | Playhouse Seamstress · Saltmere Playhouse Lane (140) | ★ · 28 | Help a lonely Thistledown Mimikyu mend a velvet theatre-cloak out of Dorian's scrap curtain. | SPELLTAG; +2 pts |  | wired |
+| **Two Seats on the Breakwater** `CB_JUNO_KESTREL_1` | 2 | `badges >= 0` | Juno · Saltmere Harbour (140) | ★ · 26 | Mediate Juno and Kestrel's first twilight clash over Saltmere's harbor lanterns. | EXPCANDYM x2, JUNO+1; +2 pts |  | wired |
+| **The Velvet Rag** `PD_MIMIKYU_CURTAIN` | 2 | `badges >= 0` | Playhouse Seamstress · Saltmere Playhouse Lane (140) | ★ · 28 | Help a lonely Thistledown Mimikyu mend a velvet theatre-cloak out of Dorian's scrap curtain. | SPELLTAG; +2 pts |  | wired |
 | **Three Loyal, Three Knots** `EL_THREE_KNOTS` | 3 | `badges >= 1` | Mother Aldreth · the Briarwick Lantern House (120) | ★ · 16 | A pilgrimage: re-tie the silk knots at the three wayshrines of the Loyal Three, and answer what each shrine asks. | MAGICALSEED x2; +3 pts | Lore seed for the Loyal Three / Ogerpon arc (story/04_ACT_I, Elowen legendary arc) | wired |
 | **The Horn and the Pincer** `EL_HORN_AND_PINCER` | 3 | `badges >= 2` | the lantern rope (no one signed it) · the sap tree on the old trail, Gossamer Wood (524) | ★ · 19 | Two great Bug Pokémon are fighting over the sap tree on the old trail. The trail has been blocked for a week. | HONEY x2; +2 pts | none; the one you help clears a shortcut (Heracross tears a silk wall, Pinsir crushes a log) | wired |
 | **The Silkthief** `EL_SILKTHIEF` | 3 | `badges >= 2` | Hett · the Weavers' Guildhall (123) | ★★ · 20 | Somebody is stealing finished silk straight off the drying racks at night. Hett has a theory, and it has eight legs. | $800; guardian: SILVERPOWDER, RES+1; +3 pts | Resonance (Harmony +1 if you leave the Spidops guarding the moths); Briarwick's moth tally board | wired |
 | **The Moss Hymn** `EL_OCTAVE_MOSS` | 3 | `badges >= 1` | Lyra of the Octave · under the Lantern House tree, Briarwick; the moss-stone in Gossamer Wood (524) (120) | ★ · 18 | A singer of the Octave has been singing to her Eevee for three days. It will not come down from the moss-stone in Gossamer Wood. | $800, BIGROOT; +3 pts | The Octave: Lyra (1 of 8 in gym order) | wired |
-| **The Note Under the Glass** `EL_MATRIARCH_HUM` | 3 | `switch(107)` | Mother Aldreth · the Briarwick Lantern House (126) | ★ · 23 | Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow. | EXPCANDYM x2; +3 pts | the Glass Matriarch (Ch3 key event) and :ch2_matriarch: a soothed Matriarch's last cocoon hatches to you; a silenced one's is afraid of you | wired |
+| **The Note Under the Glass** `EL_MATRIARCH_HUM` | 3 | `switch(107) && badges >= 8` | Mother Aldreth · the Briarwick Lantern House (126) | ★ · 23 | Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow. | EXPCANDYM x2; +3 pts | the Glass Matriarch (Ch3 key event) and :ch2_matriarch: a soothed Matriarch's last cocoon hatches to you; a silenced one's is afraid of you | wired |
 | **Someone Apologising to Bugs** `EL_SHELLY` | 3 | `badges >= 2` | Mother Aldreth · the Briarwick Lantern House (120) | ★★ · 21 | A stranger with pink hair is lost in the Gossamer Deepwood, apologising to the Bug Pokemon. The spirits of the wood are uneasy. **Twist:** Board pointer to CAMEOS.md 'Lost in the Gossamer'. The cameo event on 525 calls Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true); the Trials plugin completes this quest when that fight is won (no map change needed). | +3 pts | Ledger cameo record (FESTIVAL_SHELLY); CAMEOS.md #1. Her Deepwood event gives Silver Powder and her TM; the quest completes when she is beaten (CAMEO_QUESTS, the :prismfall_cameo_beaten handler) | wired |
-| **The Moth's Weight** `CB_TAMSIN_1` | 3 | `badges >= 2` | Warden Tamsin · Briarwick (120) | ★ · 32 | Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing the silk. | SILKSCARF; +2 pts |  | wired |
-| **Frost-Dew Cluster** `PD_SNOM_FROSTLOOM` | 3 | `badges >= 2` | Woodland Forager · Gossamer Wood (524) | ★ · 30 | Rescue a shivering Snom cluster feeding on crystalline frost-dew at the edge of the Glasswood. | NEVERMELTICE, Snom Lv 26 (ICESCALES); +2 pts |  | wired |
+| **The Moth's Weight** `CB_TAMSIN_1` | 3 | `badges >= 1` | Warden Tamsin · Briarwick (120) | ★ · 32 | Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing the silk. | SILKSCARF; +2 pts |  | wired |
+| **Frost-Dew Cluster** `PD_SNOM_FROSTLOOM` | 3 | `badges >= 1` | Woodland Forager · Gossamer Wood (524) | ★ · 30 | Rescue a shivering Snom cluster feeding on crystalline frost-dew at the edge of the Glasswood. | NEVERMELTICE, Snom Lv 26 (ICESCALES); +2 pts |  | wired |
 | **The Rehearsal** `EL_REHEARSAL` | 4 | `badges >= 2 && var(102) >= 4` | Sister Maelon · the Half-Tally, Frostwick (573) | ★★ · 20 | Off the Frostflat Causeway, a stretch of road replays five seconds of a wagon crash, over and over. Something out there is practising a tragedy. | SPELLTAG; +3 pts | Resonance (Harmony +1) | wired |
-| **Bracken Comes In** `EL_DROVERS_BELL` | 4 | `badges >= 2 && var(102) >= 4` | the old drover · the Wolfsrime, by the cold kiln (579) | ★ · 21 | Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell. | TM65; +2 pts (+1 The Tally) | borderland (Elowen + Isenmar points); the Wolfsrime's den and bell (map builder 14's lines) | wired |
+| **Bracken Comes In** `EL_DROVERS_BELL` | 4 | `badges >= 8 && var(102) >= 4` | the old drover · the Wolfsrime, by the cold kiln (579) | ★ · 21 | Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell. | TM65; +2 pts (+1 The Tally) | borderland (Elowen + Isenmar points); the Wolfsrime's den and bell (map builder 14's lines) | wired |
 | **The Humming Lamp** `EL_LAMP_LENS` | 5 | `badges >= 3` | Hesper Vane · the Ferrow Lighthouse lamp room (106) | ★ · 23 | A paper lantern from the lighthouse: 'THE LAMP HUMS. MAKE IT STOP. - H.V.' | AMPHAROSITE; +1 pts | Kestrel's family: Morwen set the stone; it hums for the PC. | wired |
-| **Gerald** `EL_GERALD` | 10 | `badges >= 8 && switch(126)` | the Queen's Keeper of Small Creatures · the Royal Chase (682) | ★★★ · 44 | Queen Maelis's named Scatterbugs have escaped into the Royal Chase. Each one has a personality file. Gerald's is four pages long. **Twist:** Six hide-and-seek finds, each solved by reading its file (Doris likes warm stones, Percival hates the colour blue...). Gerald hides inside the Queen's own crown on its stand in the hunting lodge. Reward: Gerald, a Fancy-pattern Scatterbug. | SHINYSTONE, Scatterbug "Gerald" Lv 40 (COMPOUNDEYES); +3 pts | Elowen Crown favour (flavour); Queen Maelis comedy (15_COMEDY 'The Royal We') | designed |
-| **The Rootward Wake** `EL_ROOTWARD_WAKE` | 10 | `badges >= 8` | a Rootward laundress · the Rootward slums, Verdance (296) | ★★★ · 44 | In Verdance nothing rots, so nothing is ever properly buried. The Rootward wants one funeral done right. **Twist:** Fetch a candle that's allowed to burn out, a flower picked from outside Verdance (it wilts on the way: that's the point) and a song nobody's sung since the Bleed. A Phantump comes to the wake and sits with the mourners. If Rowan's arc has turned (S124), one mourner is a Hollow sympathiser and says so. | CLEANSETAG, TM20; +3 pts | Resonance; Rowan's theme ('everything that grows must be allowed to die') | designed |
-| **What the Bride Tree Hears** `EL_EVER_BLOOM` | 10 | `badges >= 8 && switch(125)` | Juno · the Heartgarden, Verdance (294) | ★★★ · 46 | Juno wants to know whether her Aunt Elin can still hear her. The Quiet Way says the Root carries voices. Juno says she'd like proof. **Twist:** A Mindscape-light puzzle under the Heartgarden: the roots repeat whatever you place against them, late, like an echo. Juno places a seed packet. Nothing. She places her bouquet. The roots hum the counting rhyme. Juno laughs and cries at once. Reward: a white Floette grown from the Bride Tree's blossoms (Juno names it Ever-Bloom). | Floette "Ever-Bloom" Lv 44 (FLOWERVEIL), JUNO+2; +4 pts | Juno bond (+2); Elin / Homecoming foreshadowing | designed |
+| **Gerald** `EL_GERALD` | 10 | `badges >= 8 && switch(126)` | the Queen's Keeper of Small Creatures · the Royal Chase (682) | ★★★ · 44 | Queen Maelis's named Scatterbugs have escaped into the Royal Chase. Each one has a personality file. Gerald's is four pages long. | SHINYSTONE, Scatterbug "Gerald" Lv 40 (COMPOUNDEYES); +3 pts | Elowen Crown favour (flavour); Queen Maelis comedy | wired |
+| **The Rootward Wake** `EL_ROOTWARD_WAKE` | 10 | `badges >= 8` | a Rootward laundress · the Rootward slums, Verdance (296) | ★★★ · 44 | In Verdance nothing rots, so nothing is ever properly buried. The Rootward wants one funeral done right. | CLEANSETAG, TM20, RES+1; +3 pts | Resonance; Rowan's theme ('everything that grows must be allowed to die') | wired |
+| **What the Bride Tree Hears** `EL_EVER_BLOOM` | 10 | `badges >= 8 && switch(125)` | Juno · the Heartgarden, Verdance (294) | ★★★ · 46 | Juno wants to know whether her Aunt Elin can still hear her. The Quiet Way says the Root carries voices. Juno says she'd like proof. | Floette "Ever-Bloom" Lv 44 (FLOWERVEIL), JUNO+2; +4 pts | Juno bond (+2); Elin / Homecoming foreshadowing | wired |
 | **The Bride Tree's Heart** `EL_BRIDE_TREE_HEART` | 11 | `badges >= 9` | Juno Hale · the Heartgarden, Verdance, under the Bride Tree (after J3) (294) | ★ ·  | Juno is waiting under the Bride Tree. | VENUSAURITE; +0 pts | Sets up J4: the Grass Warden's ring won't answer Juno yet (it does by the Festival: her Mega Gardevoir). | wired |
 | **Something Bigger to Paint** `EL_BRUSH_COMES_HOME` | 14 | `badges >= 12 && quest_done(:EL_PAINT_LOFT); after EL_PAINT_LOFT` | Marguerite Fane · the Lantern Theatre paint loft (after A Hole in the Sky, 12 badges) (145) | ★ ·  | Marguerite says Brush has finished the Pageant's sets. | +0 pts | Gives Brush the Smeargle with the palette chosen in A Hole in the Sky | wired |
 | **The Doll Who Waited** `EL_DOLL_WHO_WAITED` | 16 | `badges >= 14` | A doll in the attic · Thistledown Manor attic (547) | ★ · 68 | A lantern with a child's scrawl: 'SOMETHING KNOCKS IN THE THISTLEDOWN ATTIC. IT WANTS ITS BUTTONS.' | BANETTITE, GHOSTIUMZ; +2 pts |  | wired |
@@ -74,15 +74,15 @@
 | **A Deed for the Skald** `IS_SKALDS_SAGA` | 4 | `badges >= 2 && var(102) >= 4` | Bersi Gullsong · the Ebbmouth Net Loft (160) | ★ · 19 | The Ebb Guild feast is tonight and Bersi has no new saga. He needs a deed. Any deed. He'll handle the exaggerating. | MYSTICWATER; bully: MARISOL+1; tall_tale: POTION; +2 pts | Marisol bond (+1 for flattening Gorm, who she can't touch because he's Guild) | wired |
 | **The Egg Thief of Gullcry** `IS_EGG_THIEF` | 4 | `badges >= 3 && var(102) >= 4` | Old Asta · the egg-gatherers' hut on the Gullcry Cliffs (561) | ★★ · 24 | Something is taking eggs off the Gullcry ledges. Old Asta wants it stopped. Then she wants it stopped harder. | $1000; let_go: EXPCANDYM x2, RES+1; +3 pts | Resonance (Harmony +1 if you let the Bombirdier keep its route) | wired |
 | **The Drowned Note** `IS_OCTAVE_DROWNED_NOTE` | 4 | `badges >= 2 && var(102) >= 4` | Aria of the Octave · the river steps, Ebbmouth; the Mill Quay wheel (167) (160) | ★ · 22 | A singer's Vaporeon melted into the Ebb when the river stuttered and hasn't come out. She can still hear it, sometimes. | $1200, SHELLBELL; +3 pts | The Octave: Aria (2 of 8 in gym order); a verse on the Tally Mast | wired |
-| **The Bandage Tin** `CB_WENLOW_DOCKS` | 4 | `badges >= 3` | Wenlow · Ebbmouth Harbour (160) | ★★ · 36 | Help 17-year-old dock-medic Wenlow treat injured Pelipper after the Ebb river stalls. | HYPERPOTION x3, FULLHEAL x2; +2 pts |  | wired |
-| **The Stalled Pod** `PD_WAILMER_TIDE` | 4 | `badges >= 3` | Harbour Pilot · Ebbmouth Sluice (160) | ★★ · 36 | Guide a stranded playful Wailmer pod back past the stalled Ebbmouth sluice. | LUREBALL x3, Wailmer Lv 32 (WATERVEIL); +2 pts |  | wired |
+| **The Bandage Tin** `CB_WENLOW_DOCKS` | 4 | `badges >= 2` | Wenlow · Ebbmouth Harbour (160) | ★★ · 36 | Help 17-year-old dock-medic Wenlow treat injured Pelipper after the Ebb river stalls. | HYPERPOTION x3, FULLHEAL x2; +2 pts |  | wired |
+| **The Stalled Pod** `PD_WAILMER_TIDE` | 4 | `badges >= 2` | Harbour Pilot · Ebbmouth Sluice (160) | ★★ · 36 | Guide a stranded playful Wailmer pod back past the stalled Ebbmouth sluice. | LUREBALL x3, Wailmer Lv 32 (WATERVEIL); +2 pts |  | wired |
 | **The Names in Holmsby** `IS_EBB_HOLLOW` | 5 | `badges >= 3` | the fisher at the Veil · the Bleed Veil on the Reedholms' south bank (580) | ★ · 25 | In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself down. Everyone walked out under it. Their names are still cut on the village's boundary stones, under the Bleed, and the Tally has never counted them. | EXPCANDYM x2, BIGPEARL; +3 pts | the Bleed's reach (Ch5's key event is the Lowlight's wound; this is an old scar of the same kind); the Tally Mast at Ebbmouth | wired |
-| **The White Stag** `IS_WHITE_STAG` | 11 | `badges >= 9` | the lodge-keeper · Snowbriar (710) | ★★ · 48 | A white stag has been seen in the royal hunting woods. Elowen law says it's the Crown's. The trappers say it's nobody's. **Twist:** Four-sighting chase in deep snow; it only appears at dawn. At the end: battle and catch (EVENT IS_WHITE_STAG), report it to the Crown's lodge (Elowen points), or let the trappers' children see it once and let it go (Harmony). | $4000; +3 pts | Elowen vs Isenmar clan rights (WORLD.md 'The White Stag'); Thane's standing flavour | designed |
+| **The White Stag** `IS_WHITE_STAG` | 11 | `badges >= 9` | the lodge-keeper · Snowbriar (710) | ★★ · 48 | A white stag has been seen in the royal hunting woods. Elowen law says it's the Crown's. The trappers say it's nobody's. | $4000; +3 pts | Elowen vs Isenmar clan rights | wired |
 | **The Harpoon Rite** `IS_HARPOON_RITE` | 11 | `badges >= 9 && var(132) >= 7` | Old Halla Brinesdottir · the Great Tally, Rimeholt (306) | ★★★ · 50 | Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull is a Cetitan. It has never once been harpooned. **Twist:** Boss Cetitan (3 bars) on :FROZEN_LAKE; the field cracks to :WATER_SURFACE at bar 2. Nobody harpoons it: the rite is to stand your ground. Win and it slaps the ice twice and swims under you (no catch). The calf that follows it out joins you (EVENT IS_CETODDLE). | NEVERMELTICE; +4 pts | Opens after the court (story/30_SCRIPT_CH11.md, the Tally board); the calf joins you (EVENT IS_CETODDLE) | wired |
 | **Eleven Years at One Hole** `IS_ELEVEN_YEARS` | 11 | `badges >= 9 && var(132) >= 7` | Old Torstein · the ice-fishing flats, Rimeholt (300) | ★ · 47 | Old Torstein has fished one ice-hole for eleven years waiting for a single bite. He has not noticed he is sitting on an Avalugg. **Twist:** You fish his hole; a Tatsugiri has been nibbling the bait for eleven years without ever taking the hook. When Torstein stands up to cheer, his 'seat' stands up too. Reward: the Tatsugiri. | Tatsugiri Lv 48 (COMMANDER); +2 pts | 15_COMEDY Isenmar bit; opens after the court (story/30_SCRIPT_CH11.md) | wired |
-| **The Sinking Quarter** `IS_SINKING_QUARTER` | 11 | `switch(128)` | a net-mender of Net Row · the Sinking Quarter, Rimeholt (309) | ★★★ · 52 | After the Thaw, the lower town is going under. Three families won't leave without their boat, their grandmother and their Lapras, in that order. **Twist:** Timed escort over breaking ice (floes sink after N steps); at the gate the checkpoint officer is an ISENMAR_OFFICER battle or a bribe or Anja's word if her bond is good. | EXPCANDYL x2; +4 pts | Refugee arc (S168 ISENMAR_MARTIAL_LAW); Thane / Anja politics | designed |
+| **The Sinking Quarter** `IS_SINKING_QUARTER` | 11 | `switch(128)` | a net-mender of Net Row · the Sinking Quarter, Rimeholt (309) | ★★★ · 52 | After the Thaw, the lower town is going under. Three families won't leave without their boat, their grandmother and their Lapras, in that order. | EXPCANDYL x2; +4 pts | Refugee arc (S168 ISENMAR_MARTIAL_LAW); Thane / Anja politics | wired |
 | **The Hearth in the Whiteout** `IS_YUKI_HEARTH` | 11 | `badges >= 9` | Rimeholt Guide · Rimeholt Snowfield (300) | ★★★ · 62 | Investigate the Froslass Yuki-onna myth on Lake Rime — discovering a grieving spirit freezing footprints only to steer travellers away from thin crevasses. | DAWNSTONE, ICYROCK; +3 pts |  | wired |
-| **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | 15 | `badges >= 13` | Bersi Gullsong · Skaldfast (921) | ★★★★★ · 70 | Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass. **Twist:** Bersi sings the war straight, no exaggeration, and it's the first time the hall goes silent for him: Skaldfast on the sand, the flood, the glass, the bone-carters. His verses use the war choice keys, so the saga is different on every war outcome. | Lapras "Saga" Lv 45 (WATERABSORB); +5 pts | War choices (war_climax / war_terms): the saga's words follow what you chose | designed |
+| **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | 15 | `badges >= 13` | Bersi Gullsong · Skaldfast (921) | ★★★★★ · 70 | Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass. | Lapras "Saga" Lv 45 (WATERABSORB); +5 pts | War choices (war_climax / war_terms): the saga's words follow what you chose | wired |
 | **The Causeway Matriarch** `IS_CAUSEWAY_MATRIARCH` | 18 | `badges >= 16` | the Matriarch · the Frostflat Causeway at low tide (560) | ★ · 78 | A Kangaskhan the size of a hut has taken the Frostflat Causeway. | KANGASKHANITE; +3 pts |  | wired |
 
 ### The Prize Exchange — Zenith
@@ -94,19 +94,19 @@
 | **The Lattice Hums Wrong** `ZE_LATTICE_HUM` | 4 | `badges >= 2 && var(102) >= 4` | Grant Kiosk P-3NNY/2 · the tidal Lattice station, Ebbmouth (160) | ★ · 20 | CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED. | $300; meridian: $1500, MERIDIAN+1; guild: MARISOL+1; larch: EXPCANDYS x2; +3 pts | Meridian standing or Marisol bond, depending on who gets the recordings (foreshadows Larch's tide data in Ch4) | wired |
 | **Off the Beat** `ZE_OCTAVE_OFF_BEAT` | 5 | `badges >= 3` | Grant Kiosk P-3NNY / Cadence of the Octave · the Lowlight steps, Lumen City (181) | ★ · 26 | CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800. | $800, CELLBATTERY x2; unknown: RES+1; fault: $800, MERIDIAN+1; +3 pts | The Octave: Cadence (3 of 8 in gym order); Meridian standing if you file it as a Lattice fault | wired |
 | **The Machine Wants Compliments** `ZE_FIZZBOLT` | 5 | `badges >= 3` | a Fizzbolt vending machine · Lumen City Concourse (180) | ★ · 24 | A Lumen vending machine has gained sentience from the free current and only sells Fizzbolt to people who compliment it. | SODAPOP x6, CELLBATTERY; +2 pts | none (15_COMEDY: the vending quest); the free current's Rotom, one more of Lumen's | wired |
-| **Customer Support** `ZE_CUSTOMER_SUPPORT` | 5 | `badges >= 3` | Helpdesk Rotom · Meridian Spire lobby, Lumen City (185) | ★ · 24 | Walk a form through the Spire's three lobby desks. The form is to cancel the form. | Porygon Lv 24 (DOWNLOAD); +3 pts | 15_COMEDY Zenith bit 'Customer Support' | wired |
-| **Product Recall** `ZE_ROTOM_RECALL` | 5 | `badges >= 3` | the Lumen Arcade floor manager · Lumen Arcade Dept. Store (183) | ★★ · 26 | Five display appliances have walked off the shop floor. They were not supposed to be able to walk. **Twist:** A hide-and-seek in the department store; each appliance (fan, mower, fridge, washer, oven) dashes between counters when you look away. Reward: a voucher the Sluiceworks Rotom can use to change form at the Arcade. | EXPCANDYM x2; +3 pts | Teaches Rotom forms before the Sluiceworks Rotom | designed |
-| **Tape & Lens** `CB_ROOK_TAMSIN_1` | 5 | `badges >= 4` | Warden Rook · Lumen City Plaza (180) | ★★ · 38 | Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roasts his camera persona. | MAGNET; +2 pts |  | wired |
-| **Static Fetch** `PD_DEX_YAMPER_SPARK` | 5 | `badges >= 4` | Dex · Lumen Lowlight Steps (180) | ★★ · 38 | Play fetch along Lowlight's alley steps with Dex and his energetic Yamper. | CELLBATTERY x2, ORANBERRY x5; +2 pts |  | wired |
+| **Customer Support** `ZE_CUSTOMER_SUPPORT` | 5 | `badges >= 12` | Helpdesk Rotom · Meridian Spire lobby, Lumen City (185) | ★ · 24 | Walk a form through the Spire's three lobby desks. The form is to cancel the form. | Porygon Lv 24 (DOWNLOAD); +3 pts | 15_COMEDY Zenith bit 'Customer Support' | wired |
+| **Product Recall** `ZE_ROTOM_RECALL` | 5 | `badges >= 3` | the Lumen Arcade floor manager · Lumen Arcade Dept. Store (183) | ★★ · 26 | Five display appliances have walked off the shop floor. They were not supposed to be able to walk. | EXPCANDYM x2, ROTOMCATALOG; +3 pts | Teaches Rotom forms before the Sluiceworks Rotom; the only Rotom Catalog in the game (Reuben, 2026-12-13) | wired |
+| **Tape & Lens** `CB_ROOK_TAMSIN_1` | 5 | `badges >= 3` | Warden Rook · Lumen City Plaza (180) | ★★ · 38 | Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roasts his camera persona. | MAGNET; +2 pts |  | wired |
+| **Static Fetch** `PD_DEX_YAMPER_SPARK` | 5 | `badges >= 3` | Dex · Lumen Lowlight Steps (180) | ★★ · 38 | Play fetch along Lowlight's alley steps with Dex and his energetic Yamper. | CELLBATTERY x2, ORANBERRY x5; +2 pts |  | wired |
 | **The Beauty Contest** `ZE_BEAUTY_CONTEST` | 5 | `badges >= 3` | the Assessor · the back room of the Prize Exchange floor (Lumen City, Council Ward) (194) | ★ · 26 | The Exchange's regulars play a number game in the back room: guess 0.8 of everyone's average. The Assessor keeps a prize for whoever outlasts them. **Twist:** The King of Diamonds' Beauty Contest (Alice in Borderland), the player against three Exchange regulars: everyone picks 0-100, 0.8 of the average is the target, closest wins, everyone else loses a point, out at -10; a new rule with each player knocked out (duplicates invalid; an exact hit doubles the loss; with two left, 100 beats 0). Losing costs nothing; the player can sit again at once. Dalia thinks two steps ahead and steps around crowded numbers; Vex one step; Moll picks a nice number near 50 and keeps the average up, which is the whole lesson: watch the room, not the maths (simulated: following the last target wins about 65%, the 'rational' 0 never). Casual: the player is out at -13. | Feebas Lv 24 (ADAPTABILITY); +3 pts | Zenith Trial points; repeat games pay $5000 (count :wins) | designed |
-| **Ten Years of Light** `ZE_LOWLIGHT_LAMPS` | 6 | `switch(114)` | a Lowlight lamp-tender · the Lowlight (Shattered) (608) | ★★ · 28 | After the Shatter, someone has been lighting small lamps at the feet of the glassed people. Nobody admits to it. **Twist:** It's Dex's Pichu, who escaped the Shatter and has been carrying spark-lamps to every glassed figure, starting with his. If you sit by the shrine it comes to you. No battle; it chooses you. It knows Volt Tackle. | Pichu "Spark" Lv 25 (LIGHTNINGROD); +3 pts | Dex shrine (S164); Homecoming foreshadowing | designed |
-| **Off the Air** `CB_ROOK_TAMSIN_2` | 6 | `badges >= 4` | Warden Rook · Darkened Lumen Rooftop (180) | ★★ · 42 | Sit with Rook and Tamsin as Rook powers down his billboards and hands Tamsin his backup Rotom relay. | WISEGLASSES; +2 pts |  | wired |
-| **Living Lighthouses** `SQ_GRID_AMPHAROS` | 6 | `badges >= 4` | Lowlight Warden · Lumen Tenements (180) | ★★ · 42 | Restore emergency warmth to Lowlight's darkened tenement blocks using voluntary Ampharos lighthouses. | LIGHTCLAY; +2 pts |  | wired |
-| **Tangled Polarity** `PD_MAGNEMITE_OUTAGE` | 6 | `badges >= 4` | Tram Conductor · Lumen Tramway (180) | ★★ · 42 | Untangle a panicked Magnemite swarm magnetized to a stalled Lumen tram. | METALCOAT; +2 pts |  | wired |
-| **The Rainproof Awning** `SQ_DEX_AWNING` | 6 | `badges >= 5` | Lowlight Carpenter · Lowlight Memorial Step (608) | ★★ · 43 | Build a rainproof awning over Dex's memorial step beside his faithful Yamper. | SHELLBELL; +2 pts |  | wired |
-| **Cut Loose** `ZE_COURIER` | 12 | `badges >= 10` | a pilot at the anchor-smithy · Anchorhold (730) | ★★★ · 52 | Deliver a sealed key-ring to an airship before the embargo inspectors board. The key-ring jingles by itself. **Twist:** The key-ring is a Klefki carrying the airship's ignition keys. Give it up and Meridian thanks you; hide it in your bag and the ship cuts loose, and the Klefki, having nobody left to hold keys for, holds yours. | Klefki Lv 50 (PRANKSTER); +4 pts | Meridian standing (handing it to the inspectors) vs the smugglers (WORLD 'Cut Loose') | designed |
+| **Ten Years of Light** `ZE_LOWLIGHT_LAMPS` | 6 | `switch(114) && badges >= 12` | a Lowlight lamp-tender · the Lowlight (Shattered) (608) | ★★ · 28 | After the Shatter, someone has been lighting small lamps at the feet of the glassed people. Nobody admits to it. | Pichu "Spark" Lv 25 (LIGHTNINGROD), RES+1; +3 pts | Dex shrine (S164); Homecoming foreshadowing | wired |
+| **Off the Air** `CB_ROOK_TAMSIN_2` | 6 | `badges >= 3` | Warden Rook · Darkened Lumen Rooftop (180) | ★★ · 42 | Sit with Rook and Tamsin as Rook powers down his billboards and hands Tamsin his backup Rotom relay. | WISEGLASSES; +2 pts |  | wired |
+| **Living Lighthouses** `SQ_GRID_AMPHAROS` | 6 | `badges >= 3` | Lowlight Warden · Lumen Tenements (180) | ★★ · 42 | Restore emergency warmth to Lowlight's darkened tenement blocks using voluntary Ampharos lighthouses. | LIGHTCLAY; +2 pts |  | wired |
+| **Tangled Polarity** `PD_MAGNEMITE_OUTAGE` | 6 | `badges >= 3` | Tram Conductor · Lumen Tramway (180) | ★★ · 42 | Untangle a panicked Magnemite swarm magnetized to a stalled Lumen tram. | METALCOAT; +2 pts |  | wired |
+| **The Rainproof Awning** `SQ_DEX_AWNING` | 6 | `badges >= 4` | Lowlight Carpenter · Lowlight Memorial Step (608) | ★★ · 43 | Build a rainproof awning over Dex's memorial step beside his faithful Yamper. | SHELLBELL; +2 pts |  | wired |
+| **Cut Loose** `ZE_COURIER` | 12 | `badges >= 10` | a pilot at the anchor-smithy · Anchorhold (730) | ★★★ · 52 | Deliver a sealed key-ring to an airship before the embargo inspectors board. The key-ring jingles by itself. | +4 pts | Meridian standing vs the smugglers | wired |
 | **Return to Sender** `ZE_RETURN_TO_SENDER` | 16 | `badges >= 14` | Postmaster Halloran · Gale Post Hall, Skyreach (325) | ★ · 68 | CALL FOR PROPOSALS #0412: DEAD LETTERS, THREE (3). DELIVER BY HAND. PRIZE: ONE (1) DRAWER, CLEARED. | PIDGEOTITE, ELECTRIUMZ; +2 pts |  | wired |
-| **The Laureate's Prize** `ZE_LAUREATE` | 16 | `badges >= 14` | Registrar Odalys Venn · the Prize Exchange, Lumen City (194) | ★★★★★ · 72 | The Exchange's highest prize: enter a machine of your own design in the Cogsworth Invention Bout. Your machine is your team. **Twist:** Rounds: Steel-only, no items, and Factory-to-Scrapyard mid-battle. The Registrar admits the prize was always rigged for Meridian entrants and that you won anyway. | ABILITYPATCH; +5 pts | Magnus / Meridian politics (MAGNUS_KEPT_FAITH flavour) | designed |
+| **The Laureate's Prize** `ZE_LAUREATE` | 16 | `badges >= 14` | Registrar Odalys Venn · the Prize Exchange, Lumen City (194) | ★★★★★ · 72 | The Exchange's highest prize: enter a machine of your own design in the Cogsworth Invention Bout. Your machine is your team. | ABILITYPATCH; +5 pts | Magnus / Meridian politics (MAGNUS_KEPT_FAITH flavour) | wired |
 | **Ruin Contract: Cross-Wire the Lattice** `RUIN_CT_GRID_LEAK` | 16 | `ruin_act4` | Sump Courier · Cogsworth Back-Alley Conduit (Altered Act IV) (400) | ★ · 83 | Smuggle Meridian's substation ciphers straight into the Sump Barons' hands. | $20000, CHOICESPECS; +4 pts |  | wired |
 
 ### The Gutter Book — Nadir
@@ -114,17 +114,17 @@
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
 | **Lamps Out** `NA_OCTAVE_LAMPS_OUT` | 7 | `badges >= 5` | Six-Fingers Ottoline (chalk job) / the marsh ferryman · the ferry steps on the runoff marsh, Mirefen (at night) (220) | ★ · 34 | Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The ferrymen pay a cut to whoever stops it. | $1000, DUSKBALL x5; truth: $1000; covered: HOLLOW+1; +3 pts | The Octave: Noct (5 of 8 in gym order); the Gutter Book takes its cut either way | wired |
-| **Clean Water** `NA_CLEAN_WATER` | 7 | `badges >= 5` | a char-burner · Charwell (630) | ★ · 32 | Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. **Twist:** The skimmer is a sump-folk grandmother selling filters to families the cart route skips. Tell Meridian (MERIDIAN+1), tell the Hollow (HOLLOW+1), or reroute the carts yourself (a puzzle on the canal locks; Harmony). | $3000; +3 pts | Hollow vs Meridian standing (WORLD 'Clean Water') | designed |
-| **A Five Out of Ten** `NA_NOODLE_SCORE` | 7 | `badges >= 5` | the noodle-cart cook · Mirefen (220) | ★ · 32 | Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. **Twist:** The score isn't about manners: it's about whether you notice the cook's Alolan Grimer cleaning the pots. Thank the Grimer and you get a five (the first ever). The cook, overcome, gives you one of its babies. Corvin demands a recount. | Alolan Grimer Lv 30 (POISONTOUCH); +2 pts | 15_COMEDY Nadir bit; Corvin (Ch7) | designed |
-| **Hot Soup on the Desk** `CB_CORVIN_WENLOW_1` | 8 | `badges >= 6` | Wenlow · Mirefen Quiet Ward (223) | ★★ · 50 | Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses from a double shift. | LEFTOVERS; +2 pts |  | wired |
-| **The Gem It Won't Eat** `PD_SABLEYE_WARD` | 8 | `badges >= 6` | Ward Nurse · Mirefen Quiet Ward (223) | ★★ · 50 | Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal off its sleeping trainer's hand. | EVIOLITE; +2 pts |  | wired |
-| **Pit Ringer** `NA_PIT_RINGER` | 9 | `badges >= 7` | the Iron Pit announcer · the Iron Pit, Ironreach (263) | ★★ · 41 | An unlicensed pit in the old mine shafts: six bouts, the first five back to back, and the house brings a brass formation for the last one. **Twist:** Gauntlet on :COLOSSEUM with crowd-mood effects; the last bout is a boss Falinks whose break summons the rest of the troop. Win and the troop's runt follows you out. | Falinks Lv 38 (DEFIANT); +4 pts | Kaito / Ironreach Open foreshadowing; the announcer narrates everything (15_COMEDY) | designed |
-| **Lamplighter Kids** `NA_LAMPLIGHTER_KIDS` | 9 | `badges >= 7` | Pip's friend from the lamp-runners · Ironreach (260) | ★★ · 40 | Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out. **Twist:** Darkness puzzle: each found child carries a lamp that lights a radius; you choose the route by which shafts their lamps can reach. The 'treasure' is a Sableye's gem hoard, which the Sableye would like back. | EXPCANDYM x3; +3 pts | none | designed |
-| **Two Lucarios** `NA_GARRET` | 9 | `switch(123)` | Six-Fingers Ottoline · Ironreach's lower shafts (263) | ★★★ · 46 | A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario. **Twist:** Board pointer for the Garret cameo; his event completes the quest. | BLACKBELT; +3 pts | CAMEOS.md #3 'Two Lucarios' (FESTIVAL_GARRET) | designed |
-| **The Lift Strike** `NA_LIFT_STRIKE` | 16 | `badges >= 14` | the lift-workers' union · Midstair (830) | ★★★ · 70 | The cable-lift workers have stopped every lift between Zenith and Nadir. The Directorate wants them moving by morning. **Twist:** A vertical map of stalled lift cages; you climb between them. The Directorate officer is a MERIDIAN_DIRECTORATE battle if you side with the union. | $6000; +4 pts | Meridian vs Hollow standing; Mandate (S115) state | designed |
+| **Clean Water** `NA_CLEAN_WATER` | 7 | `badges >= 5` | a char-burner · Charwell (630) | ★ · 32 | Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. | $3000; +3 pts | Hollow vs Meridian standing | wired |
+| **A Five Out of Ten** `NA_NOODLE_SCORE` | 7 | `badges >= 8` | the noodle-cart cook · Mirefen (220) | ★ · 32 | Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. | Alolan Grimer Lv 30 (POISONTOUCH); +2 pts | 15_COMEDY Nadir bit; Corvin (Ch7) | wired |
+| **Hot Soup on the Desk** `CB_CORVIN_WENLOW_1` | 8 | `badges >= 5` | Wenlow · Mirefen Quiet Ward (223) | ★★ · 50 | Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses from a double shift. | LEFTOVERS; +2 pts |  | wired |
+| **The Gem It Won't Eat** `PD_SABLEYE_WARD` | 8 | `badges >= 5` | Ward Nurse · Mirefen Quiet Ward (223) | ★★ · 50 | Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal off its sleeping trainer's hand. | EVIOLITE; +2 pts |  | wired |
+| **Pit Ringer** `NA_PIT_RINGER` | 9 | `badges >= 7` | the Iron Pit announcer · the Iron Pit, Ironreach (263) | ★★ · 41 | An unlicensed pit in the old mine shafts: six bouts, the first five back to back, and the house brings a brass formation for the last one. | Falinks Lv 38 (DEFIANT); +4 pts | Kaito / Ironreach Open foreshadowing | wired |
+| **Lamplighter Kids** `NA_LAMPLIGHTER_KIDS` | 9 | `badges >= 7` | Pip's friend from the lamp-runners · Ironreach (260) | ★★ · 40 | Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out. | EXPCANDYM x3; +3 pts |  | wired |
+| **Two Lucarios** `NA_GARRET` | 9 | `switch(123)` | Six-Fingers Ottoline · Ironreach's lower shafts (263) | ★★★ · 46 | A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario. | BLACKBELT; +3 pts | CAMEOS.md #3 'Two Lucarios' (FESTIVAL_GARRET) | wired |
+| **The Lift Strike** `NA_LIFT_STRIKE` | 16 | `badges >= 14` | the lift-workers' union · Midstair (830) | ★★★ · 70 | The cable-lift workers have stopped every lift between Zenith and Nadir. The Directorate wants them moving by morning. | $6000; +4 pts | Meridian vs Hollow standing; Mandate state | wired |
 | **Dogs of the Moon Market** `NA_MOON_MARKET_DOGS` | 17 | `badges >= 15` | Six-Fingers Ottoline · the Moon Market, Underveil (423) | ★ · 74 | CHALK: BARONS' KENNEL. THREE CAGES. NOBODY SAW NOTHING. | HOUNDOOMINITE, DARKINIUMZ; +3 pts |  | wired |
 | **Mother Gutter's Ledger** `NA_GUTTER_DEBTS` | 17 | `badges >= 15` | Mother Gutter · the Moon Market, Underveil (423) | ★ · 72 | Three debtors in the Moon Market owe the oldest sump-baron in Nadir. Collect, pay it yourself, or forgive it. She'll know either way. **Twist:** Each debtor has a reason (a sick Pokemon, a Mandate fine, a lie). You can pay one debt yourself, forgive one, fight one. Mother Gutter rewards whatever you did, as long as you did it on purpose. Then she fights you (Corrosive Mire). | +4 pts | Nadir independence arc (S149); Nyx bond flavour. Mother Gutter pays in person: $8000 and Black Sludge. | wired |
-| **Sweetrot** `NA_SWEETROT` | 18 | `switch(150)` | a Sweetrot vendor · the Moon Market, Underveil (423) | ★★★★ · 76 | The Sweetrot vendors woke from Pecharunt's spell craving tea. Terrible tea. One cup in particular. **Twist:** The only tea bitter enough is Larch's kelp tea. Bring a cup (mailed from Tidewatch at your request, with a furious note). A Poltchageist climbs into the cup and refuses to leave. | Poltchageist Lv 72 (HOSPITALITY); +4 pts | Running gag 1 (Larch's kelp tea) | designed |
+| **Sweetrot** `NA_SWEETROT` | 18 | `switch(150)` | a Sweetrot vendor · the Moon Market, Underveil (423) | ★★★★ · 76 | The Sweetrot vendors woke from Pecharunt's spell craving tea. Terrible tea. One cup in particular. | Poltchageist Lv 72 (HOSPITALITY); +4 pts | Running gag 1 (Larch's kelp tea) | wired |
 | **The Memory Kata** `NA_MEMORY_KATA` | 19 | `badges >= 17` | Six-Fingers Ottoline · the Last Rung, Ironreach (260) | ★★ · 82 | CHALK: PAWN SHELF, TOP ROW. A WARDGUARD STONE. THE OWNER WANTS IT GONE TO SOMEONE WHO'LL USE IT. | LUCARIONITE, FIGHTINIUMZ; +4 pts |  | wired |
 | **Bedside Manner** `NA_BEDSIDE_MANNER` | 21 | `badges >= 18` | Corvin · Corvin Mott's Infirmary, Mirefen (223) | ★ · 86 | CHALK, IN A ROUND HAND THAT NOBODY HAS RUBBED OUT: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W. | AUDINITE; +2 pts |  | wired |
 
@@ -135,18 +135,18 @@
 | **The Little Crucible** `AS_LITTLE_CRUCIBLE` | 4 | `badges >= 2` | Sergeant Brakka Emberhide · the Legion recruiting barge, Saltmere harbour (146) | ★ · 21 | WRIT OF FLAME: three bouts, back to back, no healing. Then the barge's mascot. Win and the Legion respects you. Lose and the Legion respects you less. | $1200, QUICKCLAW; +3 pts | Ashkaar flavour: honesty is law; signing up (flag :recruited) changes how later Legion NPCs greet you | wired |
 | **Too Loud for the Choir** `AS_OCTAVE_TOO_LOUD` | 8 | `badges >= 6` | Forte of the Octave · the Crucible on the caldera rim, Cindervault (240) | ★ · 38 | Writ of Flame: a Choir singer wants a Writ. The Crucible will hear her if she brings a second. | $2000, HEATROCK; +3 pts | The Octave: Forte (6 of 8 in gym order); Ashkaar honesty (she must say who she is) | wired |
 | **Seven Bouts** `AS_SEVEN_BOUTS` | 8 | `badges >= 6` | Legate Varra Kosk · the Crucible, Cindervault (240) | ★ · 38 | The Crucible's entry rite: seven legion fighters, back to back, on the caldera floor. No items. No healing. No complaining. **Twist:** Volcanic field; bout 4 is a double; bout 7 is the Legate's adjutant on a Dragon's Den preview. The Herald introduces you with whatever the Saltmere barge called you. | CHARCOAL, FIRESTONE; +4 pts | Ashkaar recruitment flag from the Saltmere barge is honoured here (skip bout 1) | wired |
-| **The Lava-Tube Terror** `AS_DRUDDIGON` | 8 | `badges >= 6` | a Hearthguild smith · The Cinderhorn (664) | ★★ · 40 | A Druddigon has made the Cinderhorn lava tubes its own. Three smiths' Pokemon came back scorched. The Legion wants it beaten, not killed. **Twist:** Boss Druddigon (Rough Skin, 2 bars) on :VOLCANIC; it joins after. Back at the Crucible the Herald asks how it went. Exaggerate (Isenmar-style) and you're fined for lying. | Druddigon Lv 37 (ROUGHSKIN); +4 pts | Honesty law: report how the fight really went (lying costs the reward) | designed |
+| **The Lava-Tube Terror** `AS_DRUDDIGON` | 8 | `badges >= 6` | a Hearthguild smith · The Cinderhorn (664) | ★★ · 40 | A Druddigon has made the Cinderhorn lava tubes its own. Three smiths' Pokemon came back scorched. The Legion wants it beaten, not killed. | Druddigon Lv 37 (ROUGHSKIN); +4 pts | Honesty law: report how the fight really went (lying costs a fine) | wired |
 | **Adequate Swords** `AS_ADEQUATE_SWORDS` | 8 | `badges >= 6` | the owner of ADEQUATE SWORDS · Cindervault market, the Forge Terraces (240) | ★ · 38 | A rival shop has opened across the lane: EXCELLENT SWORDS. The owner of ADEQUATE SWORDS suspects a lie. Lying is a crime. **Twist:** You test the swords (a battle against Kessa's Honedge line on the caldera floor). The swords are excellent. ADEQUATE SWORDS loses the case, renames itself ADEQUATE SWORDS (STILL), and is happier. | METALCOAT; +2 pts | 15_COMEDY Ashkaar honest-signs bit; the Oath-Scribe's 'Excellent' cases (247) | wired |
-| **Afraid of Heights** `AS_AFRAID_OF_HEIGHTS` | 8 | `badges >= 6` | Recruit Tamm · the Dragon Roosts, Pyre Keep (248) | ★★ · 40 | A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years. **Twist:** Three spars with Tamm's Trapinch (Lv 34, 35, then a Vibrava at 36). When it becomes a Vibrava it takes Tamm three feet off the ground and he screams with joy. He gives you the Noibat he was also assigned, because 'it looks at me like it knows'. | Noibat Lv 36 (INFILTRATOR); +3 pts | 15_COMEDY Ashkaar bit; story/29 line 98 ('I'm afraid of heights. They don't know.') | wired |
-| **Ashes Home** `AS_ASHES` | 8 | `badges >= 6` | the Legion quartermaster · Scaldwater (650) | ★★ · 37 | A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater. **Twist:** No battles unless you take the short road (Legion deserters who want the urn's silver). At the door the mother takes the urn and tells the Houndour to go and keep marching, with someone who will come back. | Houndour Lv 34 (FLASHFIRE); +4 pts | War arc: Ashkaar recruiting Nadir youths (WORLD border E); Harmony | designed |
+| **Afraid of Heights** `AS_AFRAID_OF_HEIGHTS` | 8 | `badges >= 8` | Recruit Tamm · the Dragon Roosts, Pyre Keep (248) | ★★ · 40 | A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years. **Twist:** Three spars with Tamm's Trapinch (Lv 34, 35, then a Vibrava at 36). When it becomes a Vibrava it takes Tamm three feet off the ground and he screams with joy. He gives you the Noibat he was also assigned, because 'it looks at me like it knows'. | Noibat Lv 36 (INFILTRATOR); +3 pts | 15_COMEDY Ashkaar bit; story/29 line 98 ('I'm afraid of heights. They don't know.') | wired |
+| **Ashes Home** `AS_ASHES` | 8 | `badges >= 8` | the Legion quartermaster · Scaldwater (650) | ★★ · 37 | A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater. | Houndour Lv 34 (FLASHFIRE), RES+1; +4 pts | War arc: Ashkaar recruiting Nadir youths; Harmony | wired |
 | **The Trial of Truth** `AS_TRIAL_OF_TRUTH` | 8 | `badges >= 6 && switch(120) && var(129) >= 7` | Herald Pyke · the Hall of Oaths, Pyre Keep (247) | ★★★ · 41 | Ashkaar judges a lie by combat. A Legion officer swears that on the night of the caldera crisis the Dominion's hands were clean. You were there. **Twist:** Whatever you say is a choice with consequences; contradicting the officer starts an ASHKAAR_OFFICER duel on :VOLCANIC under 'oath rules'. Win and the Legion admits the Dominar's order publicly, which nobody in the hall has seen before. | FLAMEORB; silent: ; +4 pts | Caldera result (V110) and the Light Stone (:ch8_lightstone); Ashkaar war politics (S121) | wired |
-| **The Egg Run** `AS_EGG_RUN` | 9 | `badges >= 7` | the Roost-mistress · the Dragon Roosts, Cindervault (248) | ★★★ · 42 | Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold. **Twist:** A warmth meter (steps since the last vent) instead of a timer; egg-hunter ambushes (trainer battles) at the vents. At the far roost the egg hatches early in your hands. It decides you're its roost. | Axew Lv 1; +4 pts | none; earliest Axew (wild only from Badge 17) | designed |
-| **The Heavy Latch** `CB_KAITO_2` | 9 | `badges >= 7` | Warden Kaito · Ironreach Conclave (260) | ★★★ · 55 | Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory. | EXPERTBELT; +3 pts |  | wired |
+| **The Egg Run** `AS_EGG_RUN` | 9 | `badges >= 12` | the Roost-mistress · the Dragon Roosts, Cindervault (248) | ★★★ · 42 | Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold. | Axew Lv 1; +4 pts | Earliest Axew (wild only from Badge 17) | wired |
+| **The Heavy Latch** `CB_KAITO_2` | 9 | `badges >= 6` | Warden Kaito · Ironreach Conclave (260) | ★★★ · 55 | Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory. | EXPERTBELT; +3 pts |  | wired |
 | **Blacksmith's Pride** `AS_BLACKSMITHS_PRIDE` | 15 | `badges >= 13 && quest_done(:OS_RING_DAY) && !mega_ring; after OS_RING_DAY` | Brann Holloway · the Hearthguild Hall, Cindervault, and Corvin Mott's Infirmary, Mirefen (after the Ring-Day) (244) | ★ ·  | Bastian says the split ring is Brann's business. | +0 pts | The Mega Ring's forging (AS_FORGE_REMEMBERS hands it over at 15 badges). Brann's hands shake near the chip: the Ch17 confession pays it off. | wired |
 | **The Forge Remembers** `AS_FORGE_REMEMBERS` | 17 | `badges >= 15 && quest_done(:AS_BLACKSMITHS_PRIDE); after AS_BLACKSMITHS_PRIDE` | Brann Holloway · the Hearthguild Hall, Cindervault (after Blacksmith's Pride and Gym 15) (244) | ★ ·  | Brann's ring is out of the ash. | MEGARING, CAMERUPTITE; +0 pts | Gives the Mega Ring (Mega Evolution and Z-moves open, PrismfallMega::RING_BADGES) and the Cameruptite; takes the Split Ring. | wired |
 | **Old Cinder** `AS_OLD_CINDER` | 17 | `badges >= 15` | Roost-keeper Tarn · Pyre Keep, the Dragon Roosts (248) | ★ · 72 | WRIT: The war-Charizard Old Cinder will not leave the high roost. Its rider fell at the front. Bring it down, honourably. | CHARIZARDITEX, DRAGONIUMZ; +3 pts |  | wired |
 | **The Brazier Writ** `AS_BRAZIER_WRIT` | 18 | `badges >= 16` | Legate Varra Kosk · the Crucible, Cindervault (240) | ★★ · 86 | WRIT OF THE BRAZIER: the Crucible keeps one heartstone for one who earns it without being born to a dragon. | SALAMENCITE, FIRIUMZ; +4 pts |  | wired |
-| **Dragonsworn** `AS_DRAGONSWORN` | 19 | `badges >= 17` | Legate Varra Kosk · the Wyrmrest proving ground (460) | ★★★★★ · 83 | The highest brand in Ashkaar. Stand in the Dragon's Den and fight the Legate's own dragon while the legions watch. **Twist:** ASHKAAR_OFFICER Legate team ending in a boss Haxorus. Afterwards you're offered the Dragonsworn oath (to the Dominar). Refusing is also honoured: 'Strength that won't kneel. Good.' | MUSCLEBAND; +5 pts | DOMINAR_SWAYED flavour; Sigrun bond (she watches) | designed |
+| **Dragonsworn** `AS_DRAGONSWORN` | 19 | `badges >= 17` | Legate Varra Kosk · the Wyrmrest proving ground (460) | ★★★★★ · 83 | The highest brand in Ashkaar. Stand in the Dragon's Den and fight the Legate's own dragon while the legions watch. | MUSCLEBAND; +5 pts | DOMINAR_SWAYED flavour; Sigrun bond | wired |
 | **Ruin Contract: The Forged Sea-Chart** `RUIN_CT_FORGED_DISPATCH` | 19 | `ruin_route` | Smuggler Captain · Wyrmrest Wall Cistern (Act V Ruin) (460) | ★ · 90 | Plant falsified Isenmar fleet counts in Ashkaar's war tent to guarantee total Dry Tide collision. | $25000, CHOICEBAND, DRAGONGEM; +5 pts |  | wired |
 
 ### The Rolls of Unearthing — Ossaria
@@ -154,18 +154,18 @@
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
 | **The Noon Bell** `OS_OCTAVE_NOON_BELL` | 6 | `badges >= 4` | Sona of the Octave · the Temple of the Noon Sun, outside Duneholt (new map 606, off Sunbleach Flats 613; 215 is the Gym 5 Mastery) (606) | ★ · 30 | Clay tablet: the old sun temple's light-shaft has filled with sand. Its keeper needs diggers. Its keeper says she knew you'd read this. | $1500, SUNSTONE; +3 pts | The Octave: Sona (4 of 8 in gym order) | wired |
-| **Kevin** `OS_KEVIN` | 6 | `badges >= 4` | the Dig Lab interns · the Dig Lab, Duneholt (209) | ★ · 29 | The interns revived a fossil they can't identify. They call it Kevin. Kevin is a rock. Kevin is in the staff photo. **Twist:** Three tests (light, sound, being talked to kindly) over three visits. On the third Kevin turns out to be a Carbink that was asleep, and it has been listening to the interns' gossip for a month. It knows everything. | Carbink "Kevin" Lv 28 (STURDY); +2 pts | 15_COMEDY Ossaria bit | designed |
-| **The Riddle Trader** `OS_RIDDLE_CARAVAN` | 6 | `badges >= 4` | a caravan trader · Copperdune caravanserai (610) | ★ · 27 | A caravan trader only barters in riddles. She doesn't know the answers either. She wants you to find them. **Twist:** The riddles have real answers hidden in Copperdune (a buried locomotive, a mural, a Sandile who only comes out at noon). When you give her the third answer she says 'Oh! I always thought it was a goat,' and pays you in a Trapinch. | Trapinch Lv 27 (SHEERFORCE); +2 pts | 15_COMEDY Ossaria bit | designed |
-| **Tomb Freight** `OS_TOMB_FREIGHT` | 6 | `badges >= 4` | the freight-depot foreman · Copperdune (610) | ★★ · 30 | A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods. **Twist:** Stealth into the depot at night; the car holds an Elector's sarcophagus with an Unown inscription that names the Prismfall. | $3500; +3 pts | Meridian vs Ossarian Electors (WORLD 'Tomb Freight'); Prince-Elector Kassan | designed |
-| **The Mural Gallery's Missing Letter** `OS_UNOWN_MURALS` | 6 | `switch(116)` | Curator-Elect Nasrin Vael · the Mural Gallery, Duneholt (207) | ★★ · 30 | One Unown is missing from the gallery's great inscription, and the sentence is wrong without it. **Twist:** Catch the Unown form the sentence needs (the inscription tells you which by grammar). The corrected sentence reads differently from the one Sahar teaches: 'nineteen fell'. | TM28; +3 pts | Lore (Prismfall, Legend Plate seed) | designed |
-| **Something in the Sinkholes** `OS_SINKFIELD` | 7 | `badges >= 5` | a Sinkwells water-carrier · Sinkfield (628) | ★★ · 31 | Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes. **Twist:** Boss Galarian Stunfisk (trap-jaw) on :DESERT/:BLEED that hides in random sinkholes between turns of a little overworld puzzle; beaten, it gives back the carriers' Pokemon and joins. | Galarian Stunfisk Lv 31 (MIMICRY); +4 pts | Bleed zone; Imprinted variant | designed |
-| **Two Ghosts in the Sand** `CB_JUNO_KESTREL_2` | 7 | `badges >= 5` | Juno · Duneholt Terrace (200) | ★★ · 46 | Share a campfire outside Duneholt's Ossuary as Juno and Kestrel talk about Aunt Elin and Morwen. | EXPCANDYL, JUNO+2; +2 pts |  | wired |
-| **The Painted Slab** `PD_RUNERIGUS_SLAB` | 7 | `badges >= 5` | Ossarian Archivist · Duneholt Ruins (200) | ★★ · 46 | Piece together a painted clay tablet in Duneholt's ruins without waking its ancient wrath. | SOFTSAND, Galarian Yamask Lv 44 (WANDERINGSPIRIT); +2 pts |  | wired |
+| **Kevin** `OS_KEVIN` | 6 | `badges >= 4` | the Dig Lab interns · the Dig Lab, Duneholt (209) | ★ · 29 | The interns revived a fossil they can't identify. They call it Kevin. Kevin is a rock. Kevin is in the staff photo. | Carbink "Kevin" Lv 28 (STURDY); +2 pts | 15_COMEDY Ossaria bit | wired |
+| **The Riddle Trader** `OS_RIDDLE_CARAVAN` | 6 | `badges >= 4` | a caravan trader · Copperdune caravanserai (610) | ★ · 27 | A caravan trader only barters in riddles. She doesn't know the answers either. She wants you to find them. | Trapinch Lv 27 (SHEERFORCE); +2 pts | 15_COMEDY Ossaria bit | wired |
+| **Tomb Freight** `OS_TOMB_FREIGHT` | 6 | `badges >= 4` | the freight-depot foreman · Copperdune (610) | ★★ · 30 | A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods. | $3500; +3 pts | Meridian vs Ossarian Electors | wired |
+| **The Mural Gallery's Missing Letter** `OS_UNOWN_MURALS` | 6 | `switch(116)` | Curator-Elect Nasrin Vael · the Mural Gallery, Duneholt (207) | ★★ · 30 | One Unown is missing from the gallery's great inscription, and the sentence is wrong without it. | TM28; +3 pts | Lore (Prismfall, Legend Plate seed) | wired |
+| **Something in the Sinkholes** `OS_SINKFIELD` | 7 | `badges >= 5` | a Sinkwells water-carrier · Sinkfield (628) | ★★ · 31 | Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes. | Galarian Stunfisk Lv 31 (MIMICRY); +4 pts | Bleed zone; Imprinted variant | wired |
+| **Two Ghosts in the Sand** `CB_JUNO_KESTREL_2` | 7 | `badges >= 4` | Juno · Duneholt Terrace (200) | ★★ · 46 | Share a campfire outside Duneholt's Ossuary as Juno and Kestrel talk about Aunt Elin and Morwen. | EXPCANDYL, JUNO+2; +2 pts |  | wired |
+| **The Painted Slab** `PD_RUNERIGUS_SLAB` | 7 | `badges >= 4` | Ossarian Archivist · Duneholt Ruins (200) | ★★ · 46 | Piece together a painted clay tablet in Duneholt's ruins without waking its ancient wrath. | SOFTSAND, Galarian Yamask Lv 44 (WANDERINGSPIRIT); +2 pts |  | wired |
 | **The Ring-Day** `OS_RING_DAY` | 14 | `badges >= 13 && !mega_ring` | Bastian Ore · Bastian's lamp-room, the lowest of the Cragholm Lift Galleries (after Gym 13) (363) | ★ ·  | Bastian wants you in his lamp-room. | SPLITRING, AGGRONITE; +0 pts | Gives the Split Ring (Brann's old ring; the Mega Ring itself comes from AS_FORGE_REMEMBERS at 15 badges) and the Aggronite. Foreshadows the PC's splinter: the ring sings, and sings its own band apart. | wired |
 | **Amber, Again** `OS_AMBER_AGAIN` | 14 | `badges >= 12` | Sahar Ostrand · Sahar's Dig Lab, Duneholt (209) | ★ · 60 | TABLET: The Old Amber held two things. The Warden kept one. Bring her the other, alive. | AERODACTYLITE; +2 pts |  | wired |
-| **The Unquiet Elector** `OS_UNQUIET_ELECTOR` | 14 | `badges >= 12` | an embalmer of Vigil · Vigil (770) | ★★★ · 62 | A dead Elector keeps walking out of his tomb-mirror to vote. The Veiled Synod says the dead are theirs. Vigil says the dead are Vigil's. **Twist:** A mirror-mystery across the Obsidian Barrows; the Elector never got to cast the vote that would have stopped the Prince-Elector's grandfather. You stage it. He votes, and rests. His Galarian Yamask stays with you. | Galarian Yamask Lv 60 (WANDERINGSPIRIT); +4 pts | Tomb-law vs the Synod (WORLD 'The Unquiet Elector'); Antumbra joint points | designed |
-| **Where the Well Went** `OS_UNDERSANDS` | 14 | `badges >= 12 && switch(137)` | Sahar's foreman · the Duneholt Undersands (783) | ★★★★ · 62 | Duneholt's well is dry. The diggers think the water went down. They want someone to follow it. **Twist:** Strength-boulder escort through collapsing galleries; the crew can fall behind. At the bottom: warm stone breathing like something asleep. | TELLURICSEED x2, EXPCANDYL x2; +4 pts | Groudon arc prelude (S140); V109 DUNEHOLT_WELL | designed |
-| **The Bonewright's Rite** `OS_BONEWRIGHT` | 14 | `badges >= 13` | Curator-Elect Nasrin Vael · Cragholm (360) | ★★★★★ · 64 | Reassemble a whole fossil skeleton from the pieces the Rolls have collected across Ossaria, in the right order, in front of the Curators. **Twist:** A drag-and-place puzzle; wrong orders produce a creature that the Curators politely call 'Kevin II'. | ABILITYCAPSULE; +5 pts | Cragholm fossil revival (POKEMON_AVAILABILITY §2) | designed |
+| **The Unquiet Elector** `OS_UNQUIET_ELECTOR` | 14 | `badges >= 12` | an embalmer of Vigil · Vigil (770) | ★★★ · 62 | A dead Elector keeps walking out of his tomb-mirror to vote. The Veiled Synod says the dead are theirs. Vigil says the dead are Vigil's. | Galarian Yamask Lv 60 (WANDERINGSPIRIT); +4 pts (+2 The Rite of Reflection) | Tomb-law vs the Synod; Antumbra joint points | wired |
+| **Where the Well Went** `OS_UNDERSANDS` | 14 | `badges >= 12 && switch(137)` | Sahar's foreman · the Duneholt Undersands (783) | ★★★★ · 62 | Duneholt's well is dry. The diggers think the water went down. They want someone to follow it. | TELLURICSEED x2, EXPCANDYL x2; +4 pts | Groudon arc prelude; V109 DUNEHOLT_WELL | wired |
+| **The Bonewright's Rite** `OS_BONEWRIGHT` | 14 | `badges >= 13` | Curator-Elect Nasrin Vael · Cragholm (360) | ★★★★★ · 64 | Reassemble a whole fossil skeleton from the pieces the Rolls have collected across Ossaria, in the right order, in front of the Curators. | ABILITYCAPSULE; +5 pts | Cragholm fossil revival | wired |
 | **Ruin Contract: Resonant Wedges** `RUIN_CT_SEAM_CHARGES` | 14 | `ruin_act4` | Black-Market Broker · Cragholm Deep Seams (Altered Act IV) (360) | ★ · 77 | Kassan's fixer pays well to loosen the lift-shaft anchors before Bastian's miners notice. | $15000, ASSAULTVEST; +4 pts |  | wired |
 | **The Tyrant's Heart** `OS_TYRANT_HEART` | 17 | `badges >= 15` | Curator-Elect Nasrin Vael · the Cragholm lift-house rack; the dig is on the Vertebrae (360) | ★★ · 75 | TABLET: A tyrant's heart lies in the third vertebra. Dig it out whole. | TYRANITARITE, GROUNDIUMZ; +4 pts |  | wired |
 
@@ -174,15 +174,15 @@
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
 | **The Still Water** `AN_OCTAVE_STILL_WATER` | 13 | `badges >= 11` | Lento of the Octave (the Rite, read at Glassmere) · the frozen Mirror Mere, past Glassmere (753) (742) | ★ · 58 | Mirror-writing in the reading-pool: the Mirror Mere froze in summer. Its singer won't leave the ice. Her reflection is under it. | $4000, MIRRORHERB; +4 pts | The Octave: Lento (7 of 8 in gym order); the Rite of Reflection | wired |
-| **Your Other Half** `AN_OTHER_HALF` | 13 | `badges >= 11` | a Glassmere fisherwoman · Glassmere (753) | ★ · 56 | Her husband came back from the Mere reversed: left-handed, kinder, and worse at fishing. She'd like the old one back. Probably. **Twist:** Swap through the Mere twice; the reflection doesn't want to go back. The fisherwoman chooses (you can influence it). The couple's Indeedee also came back reversed, and stays with you. | Indeedee Lv 70 (PSYCHICSURGE); +3 pts | WORLD 'Your Other Half'; mirror gag (running gag 8) | designed |
-| **Better Marks** `AN_STUDENT` | 13 | `badges >= 11` | a Lucent student · the Athenaeum, Lucent (344) | ★★ · 58 | Her reflection has been attending lectures for her. It gets better marks. She is furious and wants to sit the final herself. **Twist:** Battle the REFLECTION trainer type (her team, mirrored). She passes with a lower mark than her reflection got, and is prouder of it. | TWISTEDSPOON; +3 pts | 15_COMEDY Antumbra bit | designed |
-| **The Echo That Answers First** `AN_ECHO_HALL` | 13 | `badges >= 12` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★★ · 60 | An echo in the Speculum answers questions before they're asked. The Lectors would like to ask it one. **Twist:** A reverse-dialogue puzzle: answers come first and you assemble the question from them. | TM48; +4 pts | Mindscape lore; Ilsa (Ch13) foreshadowing | designed |
-| **Shadows Fall Upward** `AN_SHADOWS_UP` | 13 | `badges >= 12` | a Vigil medium · the Obsidian Barrows (760) | ★★★ · 60 | In the Barrows, shadows fall upward. Somebody's shadow has fallen all the way up and got stuck on the inverted desert in the sky. **Twist:** Light-source puzzle on the Inverse field: move lamps so the stuck shadow is cast back down onto the sand. | ELEMENTALSEED x2; +4 pts | Antumbra / Ossaria borderland I | designed |
-| **It Keeps the Rain In** `AN_UMBRELLA` | 13 | `badges >= 11` | a man with an umbrella · the Antumbra Threshold (743) | ★ · 55 | His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up. **Twist:** The answer is to open it indoors (which is outdoors here). The tiny storm inside it was a Hatenna that hates noise and was hiding from the Threshold's echoes; it comes with you. | Hatenna Lv 54 (MAGICBOUNCE); +2 pts | 15_COMEDY Antumbra bit | wired |
+| **Better Marks** `AN_STUDENT` | 13 | `badges >= 11` | a Lucent student · the Athenaeum, Lucent (344) | ★★ · 58 | Her reflection has been attending lectures for her. It gets better marks. She is furious and wants to sit the final herself. | TWISTEDSPOON; +3 pts | 15_COMEDY Antumbra bit | wired |
+| **The Echo That Answers First** `AN_ECHO_HALL` | 13 | `badges >= 12` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★★ · 60 | An echo in the Speculum answers questions before they're asked. The Lectors would like to ask it one. | TM48; +4 pts | Mindscape lore; Ilsa foreshadowing | wired |
+| **Shadows Fall Upward** `AN_SHADOWS_UP` | 13 | `badges >= 12` | a Vigil medium · the Obsidian Barrows (760) | ★★★ · 60 | In the Barrows, shadows fall upward. Somebody's shadow has fallen all the way up and got stuck on the inverted desert in the sky. | ELEMENTALSEED x2; +4 pts | Antumbra / Ossaria borderland I | wired |
+| **It Keeps the Rain In** `AN_UMBRELLA` | 13 | `badges >= 12` | a man with an umbrella · the Antumbra Threshold (743) | ★ · 55 | His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up. **Twist:** The answer is to open it indoors (which is outdoors here). The tiny storm inside it was a Hatenna that hates noise and was hiding from the Threshold's echoes; it comes with you. | Hatenna Lv 54 (MAGICBOUNCE); +2 pts | 15_COMEDY Antumbra bit | wired |
+| **Your Other Half** `AN_OTHER_HALF` | 14 | `badges >= 12` | a Glassmere fisherwoman · Glassmere (753) | ★ · 70 | Her husband came back from the Mere reversed: left-handed, kinder, and worse at fishing. She'd like the old one back. Probably. | Indeedee Lv 70 (PSYCHICSURGE); +3 pts | Mirror gag payoff | wired |
 | **Nine Hundred and Ninety-Nine** `AN_GIMMIGHOUL_COINS` | 15 | `badges >= 13` | a lantern-priest · Gravenmoor (380) | ★★ · 64 | Gimmighoul coins keep turning up in the Gravenmoor collection plates. The priests want to know where they're coming from. **Twist:** Wraps the existing Gimmighoul coins hunt in a Trial quest; the chest is a Gimmighoul who has been tithing. | RELICGOLD, GIMMIGHOULCOIN x9; +3 pts | POKEMON_AVAILABILITY §3 Gimmighoul hunt | wired |
-| **Behind the Glass** `AN_BEHIND_THE_GLASS` | 15 | `badges >= 14 && switch(143)` | Archseer Dask's reflection · the Palace of Glass, Lucent (347) | ★★★★★ · 70 | Antumbra's last rite: spend one night as your own reflection. **Twist:** A short playable stretch as the PC's reflection, which sees everything the PC did and has opinions. No joke after this one is safe in a mirror. | ABILITYPATCH; +5 pts | Mirror gag payoff (running gag 8); Ruin Route seed | designed |
+| **Behind the Glass** `AN_BEHIND_THE_GLASS` | 15 | `badges >= 14 && switch(143)` | Archseer Dask's reflection · the Palace of Glass, Lucent (347) | ★★★★★ · 70 | Antumbra's last rite: spend one night as your own reflection. | ABILITYPATCH; +5 pts | Mirror gag payoff; Ruin Route seed | wired |
 | **Ruin Contract: Silence the Outer Chapels** `RUIN_CT_DEAD_BELLS` | 15 | `ruin_act4` | Hollow Whisperer · Gravenmoor Nave Steps (Altered Act IV) (380) | ★ · 80 | Silence the outer Synod bell-wardens so Gravenmoor's Dead Phase spills across the valley. | $16000, WEAKNESSPOLICY, DUSKSTONE; +4 pts |  | wired |
-| **Dreamwalker** `AN_SHIV` | 18 | `badges >= 17` | Lector Saffi Ivarne · the dusk-chapels of Gloaming (440) | ★★★★ · 82 | A stranger has been walking through other people's dreams in Gloaming and leaving them better rested. The Lectors want a word. **Twist:** Board pointer for the Shiv cameo; her event completes the quest. | MAGICALSEED; +3 pts | CAMEOS.md #7 'Dreamwalker' (FESTIVAL_SHIV) | designed |
+| **Dreamwalker** `AN_SHIV` | 18 | `badges >= 17` | Lector Saffi Ivarne · the dusk-chapels of Gloaming (440) | ★★★★ · 82 | A stranger has been walking through other people's dreams in Gloaming and leaving them better rested. The Lectors want a word. | MAGICALSEED; +3 pts | CAMEOS.md #7 'Dreamwalker' (FESTIVAL_SHIV) | wired |
 | **The Smile Behind the Glass** `AN_SMILE_BEHIND_GLASS` | 21 | `badges >= 18` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★ · 92 | MIRROR-WRITING: Somebody's reflection in the Speculum is smiling with too many teeth. | MAWILITE; +3 pts |  | wired |
 
 ### The Hall of Petitions — Crownhaven
@@ -191,14 +191,14 @@
 |---|---|---|---|---|---|---|---|---|
 | **The Eevee Octave** `CR_OCTAVE` | 2 | `` | Vesper Lindqvist · backstage at the Lantern Theatre, Saltmere (asked); the Glassfall Memorial Garden, Crownhaven (489) (145) | ★ · 90 | Vesper asked you to look in on the eight singers of the Octave as your road takes you through the kingdoms. | EEVIUMZ, Eevee Lv 70 (ADAPTABILITY); +5 pts | The gauntlet runs in the order you helped the singers (each Eeveelution uses its Z-move); S177 EEVEE_OCTAVE_DONE | wired |
 | **The Ninth Verse** `CR_OCTAVE_NINTH_VERSE` | 20 | `switch(155) && octave_helped >= 7` | Carol of the Octave · the Glassfall Memorial Garden, Crownhaven (489) | ★ · 88 | Petition, sealed in eight waxes: a singer is writing the Octave's Festival song and needs someone who has met them all. | $6000, PPUP x3; +4 pts | The Octave: Carol (always 8 of 8); she sends for Vesper | wired |
-| **Eighteen Shrines** `CR_EIGHTEEN_SHRINES` | 20 | `badges >= 18` | the Pilgrim's Rest keeper · Pilgrim's Rest (890) | ★ · 85 | Eighteen roadside shrines on the Pilgrim Pass, one per Plate. Ashkaar charges a toll at six of them. **Twist:** Each shrine asks one line of the counting rhyme; the eighteenth asks for the line nobody sings ('...and one that no one counted'). The keeper gives you the five Imprint stones the shrines kept (the Octave's Eevee, SPINE Rev 19, replaced the old 'Prism' Eevee here). | FIRESTONE, WATERSTONE, THUNDERSTONE, LEAFSTONE, ICESTONE; +4 pts | Ashkaar tolls (pay, fight or talk); WORLD 'Eighteen Shrines' | designed |
-| **Lost Property** `CR_LOST_PROPERTY` | 20 | `switch(155)` | the lost-property clerk · the Court of Eight Pavilions (499) | ★ · 88 | The Festival lost-property tent has one item. Every day. It's an eel receipt. **Twist:** It's Kestrel's, from Ebbmouth, from Chapter 4. He has been carrying it for sixteen chapters. He denies it until you show him the date. Then he takes it back very carefully. | RARECANDY x2; +2 pts | Kestrel bond (+1); 15_COMEDY Crownhaven bit; Ebbmouth's 'THE BOY (4 EELS, DAILY)' | designed |
-| **The Pavilion Line** `CR_DELEGATION_DISPUTE` | 20 | `switch(155)` | Clerk-Superior Amadeus Fenwright · the Court of Eight Pavilions (499) | ★★ · 88 | Ashkaar's pavilion is four inches over the line into Isenmar's. Neither delegation will speak to the other. Both will speak to you. **Twist:** Every message gets ruder in translation. The fix is to move the line, not the pavilion; Fenwright is appalled and then promoted. | PPMAX; +3 pts | War outcome flavour (war_terms); Dominar / Thane | designed |
-| **Invitations to the Masque** `CR_MASQUE_INVITES` | 20 | `switch(156)` | the Basilica steward · the Basilica Close (483) | ★★ · 88 | Deliver eight invitations to the Night of Masques. One recipient doesn't exist. One is dead. One is you. **Twist:** A social route through the capital meeting every delegation; the dead recipient is Morwen Vane, and Kestrel sees you holding it. | RARECANDY x2; +3 pts | Night of Masques (S157) staging | designed |
-| **The Chancellor's Other Ledger** `CR_HOLLIS_LEDGER` | 20 | `switch(155)` | an anonymous petition · the Accord Palace (486) | ★★★ · 90 | An unsigned petition, sealed with all eighteen kingdom seals: Chancellor Hollis keeps a second ledger. **Twist:** Palace stealth during a reception; the petition was written by Clerk Fenwright, who has been waiting thirty years for someone to answer it. | $12000; +4 pts | Hollis's arrest in the epilogue; ACCORD / MERIDIAN standing | designed |
-| **An Old Man's Errand** `CR_VALENS_ERRAND` | 20 | `switch(158)` | Valen Corrigan · the Memorial Garden (489) | ★★★ · 90 | Valen asks you, not as Sovereign, to fetch something from the Memorial Garden that he can't bend down to pick up any more. **Twist:** The stone is the AF 290 marker; the name on it is the PC's mother's. He doesn't explain. He says thank you twice. | PPMAX, VALEN+2; +4 pts | Valen bond (+2) before the Final | designed |
-| **Hand of the Accord** `CR_ACCORD_CHAMPIONS` | 21 | `switch(160)` | Clerk-Superior Amadeus Fenwright · the Hall of Petitions (496) | ★★★★★ · 95 | Answer one petition from every kingdom in a single day. Each is a battle. Each Warden who still speaks to you sends one. **Twist:** Requires rank 4+ in at least five Trials. The gauntlet's order is the eight Trials' halls; between bouts, each Trial's keeper says one line about what you did in their kingdom. | MASTERBALL; +5 pts | Postgame Warden's Gauntlet (S160); every Trial's rank 5 counts | designed |
-| **The Meteor Champion** `CR_LIN` | 22 | `switch(160)` | a petition in a hand nobody recognises · Ferrow Lighthouse (105) | ★★★★ · 100 | A petition arrives from nowhere: 'Come back to where you landed.' **Twist:** Board pointer for the Lin postgame cameo; her event completes the quest. | ABILITYPATCH; +5 pts | CAMEOS.md #8 (FESTIVAL_LIN superboss) | designed |
+| **Eighteen Shrines** `CR_EIGHTEEN_SHRINES` | 20 | `badges >= 18` | the Pilgrim's Rest keeper · Pilgrim's Rest (890) | ★ · 85 | Eighteen roadside shrines on the Pilgrim Pass, one per Plate. Ashkaar charges a toll at six of them. | FIRESTONE, WATERSTONE, THUNDERSTONE, LEAFSTONE, ICESTONE; +4 pts | Ashkaar tolls (pay, fight or talk) | wired |
+| **Lost Property** `CR_LOST_PROPERTY` | 20 | `switch(155)` | the lost-property clerk · the Court of Eight Pavilions (499) | ★ · 88 | The Festival lost-property tent has one item. Every day. It's an eel receipt. | RARECANDY x2, KESTREL+1; +2 pts | Kestrel bond (+1); Ebbmouth's 'THE BOY (4 EELS, DAILY)' | wired |
+| **The Pavilion Line** `CR_DELEGATION_DISPUTE` | 20 | `switch(155)` | Clerk-Superior Amadeus Fenwright · the Court of Eight Pavilions (499) | ★★ · 88 | Ashkaar's pavilion is four inches over the line into Isenmar's. Neither delegation will speak to the other. Both will speak to you. | PPMAX; +3 pts | War outcome flavour | wired |
+| **Invitations to the Masque** `CR_MASQUE_INVITES` | 20 | `switch(156)` | the Basilica steward · the Basilica Close (483) | ★★ · 88 | Deliver eight invitations to the Night of Masques. One recipient doesn't exist. One is dead. One is you. | RARECANDY x2; +3 pts | Night of Masques staging | wired |
+| **The Chancellor's Other Ledger** `CR_HOLLIS_LEDGER` | 20 | `switch(155)` | an anonymous petition · the Accord Palace (486) | ★★★ · 90 | An unsigned petition, sealed with all eighteen kingdom seals: Chancellor Hollis keeps a second ledger. | $12000; +4 pts | Hollis's arrest in the epilogue; ACCORD / MERIDIAN standing | wired |
+| **An Old Man's Errand** `CR_VALENS_ERRAND` | 20 | `switch(158)` | Valen Corrigan · the Memorial Garden (489) | ★★★ · 90 | Valen asks you, not as Sovereign, to fetch something from the Memorial Garden that he can't bend down to pick up any more. | PPMAX, VALEN+2; +4 pts | Valen bond (+2) before the Final | wired |
+| **Hand of the Accord** `CR_ACCORD_CHAMPIONS` | 21 | `switch(160)` | Clerk-Superior Amadeus Fenwright · the Hall of Petitions (496) | ★★★★★ · 95 | Answer one petition from every kingdom in a single day. Each is a battle. Each Warden who still speaks to you sends one. | MASTERBALL; +5 pts | Postgame Warden's Gauntlet (S160) | wired |
+| **The Meteor Champion** `CR_LIN` | 22 | `switch(160)` | a petition in a hand nobody recognises · Ferrow Lighthouse (105) | ★★★★ · 100 | A petition arrives from nowhere: 'Come back to where you landed.' | ABILITYPATCH; +5 pts | CAMEOS.md #8 (FESTIVAL_LIN superboss) | wired |
 | **Ruin Post-Game: The Unimprinted Remnant** `RUIN_CT_VEIL_REMNANT` | 22 | `switch(160) && switch(265)` | Your Reflection · Upper Crownhaven Cracked Mirror (Ruin Post-Game) (483) | ★ · 100 | With Arceus's Ring shattered, something colorless still waits inside Crownhaven's cracked mirror. | $50000, MASTERBALL, ABILITYPATCH x2; +6 pts |  | wired |
 
 ### The Registry — Velmora
@@ -546,7 +546,7 @@ The Dockmaster wants to close the Dovetail's ledger properly. Something is still
 
 #### The Last Plank (`EL_LAST_PLANK`)
 
-*Chapter 2 · the lantern rope (Brother Teasel's hand), the empty ferry berth (map 100) · rank 1 · 2 points · unlock `badges >= 2`*
+*Chapter 2 · the lantern rope (Brother Teasel's hand), the empty ferry berth (map 100) · rank 1 · 2 points · unlock `badges >= 12`*
 
 Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish."
 
@@ -584,7 +584,7 @@ Every morning a Timburr carries a plank down to the empty berth and nails it in.
 
 #### The Tide-Pool Feud (`EL_TIDE_POOL_FEUD`)
 
-*Chapter 2 · Dobbs the shell-gatherer, the shell-gatherers' steps on Lacecliff Walk (map 527) · rank 1 · 2 points · unlock `badges >= 2`*
+*Chapter 2 · Dobbs the shell-gatherer, the shell-gatherers' steps on Lacecliff Walk (map 527) · rank 1 · 2 points · unlock `badges >= 1`*
 
 A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools.
 
@@ -828,7 +828,7 @@ Marguerite says Brush has finished the Pageant's sets.
 
 #### The Sound of Saltmere (`EL_SOUND_OF_SALTMERE`)
 
-*Chapter 2 · Sister Hollin, the Saltmere Lantern House (map 140) · rank 1 · 3 points · unlock `badges >= 1`*
+*Chapter 2 · Sister Hollin, the Saltmere Lantern House (map 140) · rank 1 · 3 points · unlock `badges >= 12`*
 
 A koan: find the sound Saltmere makes when nobody is performing.
 
@@ -1540,7 +1540,7 @@ Since the Pageant went grey, someone walks out from Saltmere and kicks down the 
 
 #### The Note Under the Glass (`EL_MATRIARCH_HUM`)
 
-*Chapter 3 · Mother Aldreth, the Briarwick Lantern House (map 126) · rank 1 · 3 points · unlock `switch(107)`*
+*Chapter 3 · Mother Aldreth, the Briarwick Lantern House (map 126) · rank 1 · 3 points · unlock `switch(107) && badges >= 8`*
 
 Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow.
 
@@ -1616,7 +1616,7 @@ A stranger with pink hair is lost in the Gossamer Deepwood, apologising to the B
 
 #### Bracken Comes In (`EL_DROVERS_BELL`)
 
-*Chapter 4 · the old drover, the Wolfsrime, by the cold kiln (map 579) · rank 1 · 2 points · unlock `badges >= 2 && var(102) >= 4`*
+*Chapter 4 · the old drover, the Wolfsrime, by the cold kiln (map 579) · rank 1 · 2 points · unlock `badges >= 8 && var(102) >= 4`*
 
 Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell.
 
@@ -1658,6 +1658,152 @@ Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog 
 - **Old drover** _(sad)_: He came in. Took him fifty years, but he came in.
 - **Old drover** _(neutral)_: Take him down the Pass. He always liked the Pass. And take this. It was Da's. He kept it for the wolves. Never once hit one.
 - [quest complete]
+
+#### Gerald (`EL_GERALD`)
+
+*Chapter 10 · the Queen's Keeper of Small Creatures, the Royal Chase (map 682) · rank 3 · 3 points · unlock `badges >= 8 && switch(126)`*
+
+Queen Maelis's named Scatterbugs have escaped into the Royal Chase. Each one has a personality file. Gerald's is four pages long.
+
+**Quest log steps:** `ask`: Find the six escaped royal Scatterbugs using their personality files. · `gerald`: Only Gerald is left. Gerald does not want to be found.
+
+**Reward:** SHINYSTONE, Scatterbug "Gerald" Lv 40 (COMPOUNDEYES); +3 pts. **Touches:** Elowen Crown favour (flavour); Queen Maelis comedy.
+
+**Scene `offer`** (event: `pf_quest_run(:EL_GERALD, :offer)`)
+
+- **Keeper of Small Creatures** _(panic)_: Disaster! Her Majesty's six named Scatterbugs slipped the royal velvet carry-case during the Chase!
+- **Keeper of Small Creatures** _(sad)_: Each has a formal personality dossier. Doris, Percival, Barnaby, Winifred, Pip — and Gerald. Gerald's dossier is four pages long.
+- **Keeper of Small Creatures** _(neutral)_: Please — help me deduce where the little aristocrats are hiding before Queen Maelis asks why her teacup is moving!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:EL_GERALD, :resolve)`)
+
+- **CHOICE:** **Keeper of Small Creatures**: Dossier 1 — Doris: 'Refuses damp moss; insists on sun-warmed flagstone.' Where do we check?
+  - > The sunlit hearth-stones outside the lodge.
+    - [se]
+    - *Doris is sprawled on the warmest limestone slab like a tiny furry duke. One down!*
+  - > The shady creek bed.
+    - **Keeper of Small Creatures** _(sad)_: Nothing but wet frogs! Check somewhere warm and dry — let's try the lodge stones instead.
+    - *Sure enough, Doris is sunbathing by the warm hearth-stones. One down!*
+  - > I'll read the files later.
+    - **Keeper of Small Creatures** _(panic)_: Hurry back — Gerald's file says he bears grudges!
+    - [end scene]
+- **CHOICE:** **Keeper of Small Creatures**: Dossier 2 — Percival: 'Despises the colour blue; will hide under anything crimson or gold.'
+  - > Under the crimson velvet hunting banner.
+    - [se]
+    - *Percival peeks out from the crimson hem — along with Barnaby, Winifred, and Pip, who followed him for snacks! Five found!*
+  - > Inside the blue rainwater barrel.
+    - **Keeper of Small Creatures** _(sad)_: Percival wouldn't go near blue if you offered him a berry tart! Look under the crimson banner instead.
+    - *There they are — Percival, Barnaby, Winifred, and Pip bundled in velvet! Five found!*
+- [quest step: gerald]
+- **Keeper of Small Creatures** _(sad)_: Only Gerald remains. Page four of his dossier reads: 'Believes himself the rightful heir to every shiny hat in Elowen.'
+- **CHOICE:** Where is Gerald hiding?
+  - > Inside Queen Maelis's spare crown on the hunting-lodge stand.
+    - [se]
+    - *You lift the gilded circlet an inch. A Fancy-pattern Scatterbug stares up from the velvet cushion with regal indignation.*
+    - **Keeper of Small Creatures** _(shocked)_: IN HER MAJESTY'S CROWN! Oh, my nerves—!
+    - **Keeper of Small Creatures** _(happy)_: Look at him climbing onto your sleeve! Take Gerald and this Shiny Stone — the palace isn't ready for his ambitions.
+    - [quest complete]
+  - > Under the butler's boots.
+    - **Keeper of Small Creatures** _(neutral)_: Beneath Gerald's station! Think shinier — check the royal stand inside the lodge!
+    - *Sure enough, Gerald is seated squarely inside the spare crown on its stand, staring down his antennae at you.*
+    - **Keeper of Small Creatures** _(happy)_: He likes your nerve! Please take Gerald — and this Shiny Stone — before he tries to tax the kitchen staff.
+    - [quest complete]
+  - > Give me a minute to brace for Gerald.
+    - **Keeper of Small Creatures** _(sad)_: I'll guard the velvet cage while you prepare.
+
+**Scene `after`** (event: `pf_quest_run(:EL_GERALD, :after)`)
+
+- **Keeper of Small Creatures** _(happy)_: Doris and the rest are back on velvet cushions, and Her Majesty never noticed the missing half-hour. How is Gerald treating you?
+
+#### The Rootward Wake (`EL_ROOTWARD_WAKE`)
+
+*Chapter 10 · a Rootward laundress, the Rootward slums, Verdance (map 296) · rank 3 · 3 points · unlock `badges >= 8`*
+
+In Verdance nothing rots, so nothing is ever properly buried. The Rootward wants one funeral done right.
+
+**Quest log steps:** `ask`: Gather the three things an old Elowen wake needs. · `wake`: Hold the wake at the Rootward's dead well.
+
+**Reward:** CLEANSETAG, TM20, RES+1; +3 pts. **Touches:** Resonance; Rowan's theme ('everything that grows must be allowed to die').
+
+**Scene `offer`** (event: `pf_quest_run(:EL_ROOTWARD_WAKE, :offer)`)
+
+- **Rootward Laundress** _(sad)_: Under the Bride Tree's bloom, nothing rots — not a leaf, not a flower, not a grief. Folks here forget how to say goodbye.
+- **Rootward Laundress** _(neutral)_: Old Elowen wakes asked for three plain things: a tallow candle allowed to burn down, a wildflower picked outside Verdance so it can wilt, and a pre-Bleed song.
+- **Rootward Laundress** _(sad)_: Will you help us gather them and hold one honest funeral at the Rootward's dead well?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:EL_ROOTWARD_WAKE, :resolve)`)
+
+- **CHOICE:** **Rootward Laundress**: Are you ready to bring the candle, the wilted outside bloom, and the quiet song to the dead well?
+  - > Hold the wake at the dead well.
+    - [quest step: wake]
+    - [se]
+    - *You set the plain tallow wick on the well-coping and lay a wilted roadside daisy beside it. For the first time in years, petals curl brown inside Verdance.*
+    - [script]
+    - *A wild Phantump drifts down from the eaves, folds its leafy cloak neatly, and sits in silence beside the mourners while the old hymn rises.*
+    - [if `switch(124)`]
+      - **Hollow Mourner** _(sad)_: Rowan used to say everything that grows has to be allowed to end. Didn't think I'd hear someone prove it right under the Queen's own roots.
+    - *The candle gutters down to warm wax and goes out cleanly. Nobody rushes to relight it.*
+    - **Rootward Laundress** _(happy)_: There. One honest goodbye. Take this Cleanse Tag and TM20 — the Rootward won't forget you stood with us.
+    - [quest complete]
+  - > Give me a moment first.
+    - **Rootward Laundress** _(neutral)_: The well isn't going anywhere. Come back when your hands are quiet.
+
+**Scene `after`** (event: `pf_quest_run(:EL_ROOTWARD_WAKE, :after)`)
+
+- **Rootward Laundress** _(happy)_: The Phantump still visits the dead well at dusk. Folks leave wilted meadow flowers for it now.
+
+#### What the Bride Tree Hears (`EL_EVER_BLOOM`)
+
+*Chapter 10 · Juno, the Heartgarden, Verdance (map 294) · rank 3 · 4 points · unlock `badges >= 8 && switch(125)`*
+
+Juno wants to know whether her Aunt Elin can still hear her. The Quiet Way says the Root carries voices. Juno says she'd like proof.
+
+**Quest log steps:** `ask`: Help Juno carry a message to the Bride Tree the old way: by root, not by word. · `roots`: Follow the Heartgarden roots down to the place where they listen.
+
+**Reward:** Floette "Ever-Bloom" Lv 44 (FLOWERVEIL), JUNO+2; +4 pts. **Touches:** Juno bond (+2); Elin / Homecoming foreshadowing.
+
+**Scene `offer`** (event: `pf_quest_run(:EL_EVER_BLOOM, :offer)`)
+
+- **Juno** _(sad)_: Everyone in Elowen says the Bride Tree's roots carry voices all the way to the sleepers. That Aunt Elin can still hear us.
+- **Juno** _(neutral)_: I'm tired of people saying it like a proverb. Come down to the listening roots with me — I want to know for sure.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:EL_EVER_BLOOM, :resolve)`)
+
+- [quest step: roots]
+- *Beneath the Heartgarden arch, pale luminescent roots braid through the soil like harp strings.*
+- **Juno** _(neutral)_: First try — I'll press a fresh flower-seed packet against the bark.
+- *Nothing. Only the damp hush of garden earth.*
+- **CHOICE:** **Juno**: Seeds aren't personal enough. What should we lay against the listening root?
+  - > Tell Juno to place her own dried bouquet against the root.
+    - [se]
+    - *Juno unties the ribbon from her wrist and presses her travel-worn bouquet to the pale wood.*
+    - [pause]
+    - *Three slow heartbeats pass — then the roots hum back, soft and clear, the exact cadence of Aunt Elin's childhood counting rhyme.*
+    - **Juno** _(shocked)_: ...That's her! That's the rhyme she used to count petals with when I couldn't sleep!
+    - **Juno** _(happy)_: She hears us. She's really still in there!
+    - [script]
+    - *A single white blossom detaches from the canopy overhead and drifts down — a White Flower Floette nestled right inside its petals.*
+    - **Juno** _(happy)_: Look — the Bride Tree answered back! Let's name it Ever-Bloom. Take care of it for both of us, okay?
+    - [quest complete]
+  - > Try tapping a rhythm on the bark yourself.
+    - *The root echoes your tap flatly — wood answering wood, not memory.*
+    - **Juno** _(neutral)_: Wait... it answers what belongs to HER. My bouquet — Aunt Elin tied this ribbon.
+    - [se]
+    - *When Juno presses her bouquet to the root, the entire grove hums back the counting rhyme.*
+    - **Juno** _(happy)_: She heard me! Look — a white Floette floated down from the blossoms! Take Ever-Bloom with you — thank you for coming down here with me.
+    - [quest complete]
+  - > Let's sit here a minute before trying.
+    - **Juno** _(sad)_: Okay... take a breath with me, then we'll listen again.
+
+**Scene `after`** (event: `pf_quest_run(:EL_EVER_BLOOM, :after)`)
+
+- **Juno** _(happy)_: Whenever I get scared about Crownhaven, I remember how the roots hummed back. Ever-Bloom's proof we're bringing her home.
 
 #### The Twilight Cloister (`EL_TWILIGHT_CLOISTER`)
 
@@ -1908,7 +2054,7 @@ Train with Warden Kaito and his veteran Sawk before sunset to learn why Sawk tie
 
 #### Orchard Troop (`PD_MANKEY_ORCHARD`)
 
-*Chapter 1 · Orchard Hand, Windfall Row (map 521) · rank 1 · 2 points · unlock `badges >= 2`*
+*Chapter 1 · Orchard Hand, Windfall Row (map 521) · rank 1 · 2 points · unlock `badges >= 8`*
 
 Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble.
 
@@ -1950,7 +2096,7 @@ Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's
 
 #### Two Seats on the Breakwater (`CB_JUNO_KESTREL_1`)
 
-*Chapter 2 · Juno, Saltmere Harbour (map 140) · rank 1 · 2 points · unlock `badges >= 1`*
+*Chapter 2 · Juno, Saltmere Harbour (map 140) · rank 1 · 2 points · unlock `badges >= 0`*
 
 Mediate Juno and Kestrel's first twilight clash over Saltmere's harbor lanterns.
 
@@ -1991,7 +2137,7 @@ Mediate Juno and Kestrel's first twilight clash over Saltmere's harbor lanterns.
 
 #### The Velvet Rag (`PD_MIMIKYU_CURTAIN`)
 
-*Chapter 2 · Playhouse Seamstress, Saltmere Playhouse Lane (map 140) · rank 1 · 2 points · unlock `badges >= 1`*
+*Chapter 2 · Playhouse Seamstress, Saltmere Playhouse Lane (map 140) · rank 1 · 2 points · unlock `badges >= 0`*
 
 Help a lonely Thistledown Mimikyu mend a velvet theatre-cloak out of Dorian's scrap curtain.
 
@@ -2034,7 +2180,7 @@ Help a lonely Thistledown Mimikyu mend a velvet theatre-cloak out of Dorian's sc
 
 #### The Moth's Weight (`CB_TAMSIN_1`)
 
-*Chapter 3 · Warden Tamsin, Briarwick (map 120) · rank 1 · 2 points · unlock `badges >= 2`*
+*Chapter 3 · Warden Tamsin, Briarwick (map 120) · rank 1 · 2 points · unlock `badges >= 1`*
 
 Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing the silk.
 
@@ -2074,7 +2220,7 @@ Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing
 
 #### Frost-Dew Cluster (`PD_SNOM_FROSTLOOM`)
 
-*Chapter 3 · Woodland Forager, Gossamer Wood (map 524) · rank 1 · 2 points · unlock `badges >= 2`*
+*Chapter 3 · Woodland Forager, Gossamer Wood (map 524) · rank 1 · 2 points · unlock `badges >= 1`*
 
 Rescue a shivering Snom cluster feeding on crystalline frost-dew at the edge of the Glasswood.
 
@@ -2557,6 +2703,62 @@ In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself do
 - **Fisher at the Veil** _(happy)_: He'll make it rhyme. He'll make the river forty feet high and give it teeth. Let him. As long as the names are right.
 - [quest complete]
 
+#### The White Stag (`IS_WHITE_STAG`)
+
+*Chapter 11 · the lodge-keeper, Snowbriar (map 710) · rank 2 · 3 points · unlock `badges >= 9`*
+
+A white stag has been seen in the royal hunting woods. Elowen law says it's the Crown's. The trappers say it's nobody's.
+
+**Quest log steps:** `ask`: Track the white stag through the Northern Rimewood. · `choose`: You've cornered it. Whose law do you follow?
+
+**Reward:** $4000; +3 pts. **Touches:** Elowen vs Isenmar clan rights.
+
+**Scene `offer`** (event: `pf_quest_run(:IS_WHITE_STAG, :offer)`)
+
+- **Snowbriar Lodge-Keeper** _(neutral)_: A winter-coated white stag has crossed the pine boundary into the Northern Rimewood at dawn.
+- **Snowbriar Lodge-Keeper** _(neutral)_: Elowen's charter says any white hart belongs to the Crown. Isenmar's trappers say the snow belongs to nobody. Track it down and decide which law holds.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:IS_WHITE_STAG, :resolve)`)
+
+- **CHOICE:** **Snowbriar Lodge-Keeper**: Fresh hoofprints lead into the frost-silver birches at first light. Follow the tracks?
+  - > Track all four dawn sightings into the birch hollow.
+    - [quest step: choose]
+    - [se]
+    - *First sighting: breath steaming above a frozen brook. Second: pale antlers vanishing past a trapper's snare. Third: a clear jump over a fallen fir.*
+    - *Fourth sighting: in a quiet clearing of untouched snow stands the winter Sawsbuck — calm, silver-flanked, watching you without fear.*
+    - **CHOICE:** You have cornered the White Stag. Whose law do you follow?
+      - > Challenge the White Stag under hunter's rite (battle & catch).
+        - [battle] Sawsbuck Lv 48 (SAPSIPPER)
+          - on caught:
+            - **Snowbriar Lodge-Keeper** _(happy)_: Caught cleanly by your own hand! Even the Crown rangers can't argue with a fair bond. Here's your tracker's purse.
+            - [quest complete]
+          - on won:
+            - *The stag bows its antlered head once, kicks up a veil of sparkling powder, and bounds safely back into the deep Rimewood.*
+            - **Snowbriar Lodge-Keeper** _(happy)_: Tested and let run — honest Isenmar fashion. Take your tracker's fee.
+            - [quest complete]
+          - on lost:
+            - **Snowbriar Lodge-Keeper** _(sad)_: Frostbite and sharp hooves! Warm up by the hearth and track it again when you're ready.
+          - on fled:
+            - *You lower your Poké Ball and step back into the pines.*
+      - > Report its trail to Elowen's Crown Lodge (+3 Elowen Trial points).
+        - [3 The Quiet Way points]
+        - **Snowbriar Lodge-Keeper** _(neutral)_: The Crown's gamekeepers will mark the hollow a protected sanctuary under royal seal. Elowen owes you a favour.
+        - [quest complete]
+      - > Quietly bring the trappers' children to see it once, then let it go (+2 Harmony).
+        - [se]
+        - *Three bundled children peer over the snowbank, wide-eyed, while the white stag pauses ten paces away before melting back into the trees.*
+        - [effects: RES+2]
+        - **Snowbriar Lodge-Keeper** _(happy)_: Neither Crown's nor trappers' — just a sight those kids will tell their own grandchildren about. Take your purse, friend.
+        - [quest complete]
+  - > Not right now.
+    - **Snowbriar Lodge-Keeper** _(neutral)_: Its tracks show clearest right at dawn.
+
+**Scene `after`** (event: `pf_quest_run(:IS_WHITE_STAG, :after)`)
+
+- **Snowbriar Lodge-Keeper** _(happy)_: The border between Elowen and Isenmar feels a touch quieter since the morning of the White Stag.
+
 #### The Harpoon Rite (`IS_HARPOON_RITE`)
 
 *Chapter 11 · Old Halla Brinesdottir, the Great Tally, Rimeholt (map 306) · rank 3 · 4 points · unlock `badges >= 9 && var(132) >= 7`*
@@ -2657,9 +2859,108 @@ Old Torstein has fished one ice-hole for eleven years waiting for a single bite.
 
 - **Old Torstein** _(happy)_: Eleven years. And now I sit on a Pokémon. I'm a Harpooner's tale now, they tell me.
 
+#### The Sinking Quarter (`IS_SINKING_QUARTER`)
+
+*Chapter 11 · a net-mender of Net Row, the Sinking Quarter, Rimeholt (map 309) · rank 3 · 4 points · unlock `switch(128)`*
+
+After the Thaw, the lower town is going under. Three families won't leave without their boat, their grandmother and their Lapras, in that order.
+
+**Quest log steps:** `ask`: Escort the three families up to the Icewall Gate before the tide. · `gate`: Get them past the Thane's martial-law checkpoint.
+
+**Reward:** EXPCANDYL x2; +4 pts. **Touches:** Refugee arc (S168 ISENMAR_MARTIAL_LAW); Thane / Anja politics.
+
+**Scene `offer`** (event: `pf_quest_run(:IS_SINKING_QUARTER, :offer)`)
+
+- **Net Row Mender** _(panic)_: The Thaw tide is swallowing Net Row! Three families down by the pilings refuse to move without their dory, their gran, and their Lapras!
+- **Net Row Mender** _(sad)_: Even if we get them across the cracking floes, the Thane's martial-law checkpoint at Icewall Gate is turning lower-town folk back. Please — help me get them out!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:IS_SINKING_QUARTER, :resolve)`)
+
+- **CHOICE:** **Net Row Mender**: The ice floes are groaning! Which order do we ferry them across the thin channel?
+  - > Put Grandmother in the dory first, have Lapras steady the hull, and haul the families behind!
+    - [se]
+    - *Lapras glides smoothly beside the dory's beam, taking the weight off the cracking floes while every family crosses dry-shod!*
+    - [quest step: gate]
+    - **Icewall Checkpoint Guard** _(angry)_: Halt! Thane's martial-law decree: no lower-quarter carts past Icewall Gate without requisition papers!
+    - **CHOICE:** How do you get the three families through the checkpoint?
+      - > Invoke Warden Anja's personal guarantee for the refugees. _(only if badges >= 10)_
+        - **Icewall Checkpoint Guard** _(shocked)_: ...Warden Anja's seal? Tch — if she wants to answer to the Thane for these three families, that's on her head. Open the bar!
+        - [effects: RES+1]
+        - **Net Row Mender** _(happy)_: All three families are safe inside the warm wall! Take these Exp. Candies — every one of us owes you our lives.
+        - [quest complete]
+      - > Slip the checkpoint officer $1,500 'harbour transit toll'.
+        - [pay $1500]
+        - **Icewall Checkpoint Guard** _(neutral)_: Hmph. Transit tariff logged. Move along before the next patrol arrives.
+        - **Net Row Mender** _(happy)_: Cost you coin, not blood — and every soul made it through! Take these Exp. Candies with our thanks.
+        - [quest complete]
+      - > Challenge the checkpoint lieutenant to clear the gate!
+        - [trainer battle] MERIDIAN_DIRECTORATE Lieutenant (v8) on `:FROZEN_LAKE`
+          - on won:
+            - **Icewall Checkpoint Guard** _(shocked)_: Gah—! Fine, fine! Get your dory and your Lapras inside the gate before the whole pier sinks!
+            - **Net Row Mender** _(happy)_: You stood right in front of the pikes for Net Row! Take these Exp. Candies — we won't forget it.
+            - [quest complete]
+          - on lost:
+            - **Net Row Mender** _(sad)_: Patch your team up quick — Lapras is holding the dory steady until we try the gate again!
+  - > Rush the heavy dory straight across alone first.
+    - **Net Row Mender** _(panic)_: Too heavy without Lapras steadying it — the floe cracked! Back onto the pier and try with Lapras alongside!
+  - > Give me a minute to check my team.
+    - **Net Row Mender** _(sad)_: Don't wait too long — the tide's rising fast!
+
+**Scene `after`** (event: `pf_quest_run(:IS_SINKING_QUARTER, :after)`)
+
+- **Net Row Mender** _(happy)_: Gran's got a warm stove up in Upper Rimeholt now, and the dory's dry-docked beside the hall.
+
+#### The Saga of the Glass Dunes (`IS_SAGA_OF_THE_ICE`)
+
+*Chapter 15 · Bersi Gullsong, Skaldfast (map 921) · rank 5 · 5 points · unlock `badges >= 13`*
+
+Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass.
+
+**Quest log steps:** `ask`: Tell Bersi what really happened on the Glass Dunes. · `sing`: Hear the saga in the great hall of Skaldfast.
+
+**Reward:** Lapras "Saga" Lv 45 (WATERABSORB); +5 pts. **Touches:** War choices (war_climax / war_terms): the saga's words follow what you chose.
+
+**Scene `offer`** (event: `pf_quest_run(:IS_SAGA_OF_THE_ICE, :offer)`)
+
+- **Bersi Gullsong** _(sad)_: Twenty years I've sung boast-verses about giants and sea-serpents. Nobody ever quieted their mugs for them.
+- **Bersi Gullsong** _(neutral)_: Now I want to sing the Glass Dunes straight — no dragons taller than cliffs, no lies. Just what happened out there. You stood on the glass. Tell me true.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:IS_SAGA_OF_THE_ICE, :resolve)`)
+
+- **CHOICE:** **Bersi Gullsong**: What is the first truth the hall of Skaldfast must hear about the Glass Dunes?
+  - > Sing of the ordinary people caught between fire and tide — the bone-carters and the snow-folk.
+    - [quest step: sing]
+    - [se]
+    - *Bersi lowers his voice instead of raising it. For the first time in thirty winters, every drinking horn in Skaldfast sets down softly.*
+    - **Bersi Gullsong** _(neutral)_: 'Skaldfast marched onto sand that remembered salt. The flood met the cinder, and the dunes turned to clear green glass beneath boots that only wanted home.'
+    - [if `flag(:WAR_STOPPED)`]
+      - **Bersi Gullsong** _(happy)_: 'And between two drawn banners stood one traveller who refused to feed the fire — and both hosts laid their steel down on the glass.'
+    - [else]
+      - **Bersi Gullsong** _(sad)_: 'Steel met steel upon the molten plain, and the smoke wrote names neither Dominar nor Thane could unsay before dusk.'
+    - *Silence holds the whole timber hall for five long heartbeats — deeper than any cheer.*
+    - **Bersi Gullsong** _(happy)_: They heard every word. Take this great Lapras of Skaldfast's own line — a witness's mount, earned in truth.
+    - [quest complete]
+  - > Sing of the pride that marched both legions into the desert in the first place.
+    - [quest step: sing]
+    - [se]
+    - *Bersi strikes one bare chord on his harp and sings without flinching of proud banners, empty ration-sleds, and the bone-carters who buried both sides alike.*
+    - **Bersi Gullsong** _(neutral)_: Not a single jarl shouted me down. That's what a true saga sounds like.
+    - **Bersi Gullsong** _(happy)_: Take this Lapras of Skaldfast's royal fjord — the Tally honours a witness who won't flatter kings.
+    - [quest complete]
+  - > Let me gather my thoughts first.
+    - **Bersi Gullsong** _(neutral)_: Take your time. Truth shouldn't be hurried.
+
+**Scene `after`** (event: `pf_quest_run(:IS_SAGA_OF_THE_ICE, :after)`)
+
+- **Bersi Gullsong** _(happy)_: Folks still ask for the Glass Dunes verse at dusk — and nobody talks over the harp anymore.
+
 #### The Bandage Tin (`CB_WENLOW_DOCKS`)
 
-*Chapter 4 · Wenlow, Ebbmouth Harbour (map 160) · rank 2 · 2 points · unlock `badges >= 3`*
+*Chapter 4 · Wenlow, Ebbmouth Harbour (map 160) · rank 2 · 2 points · unlock `badges >= 2`*
 
 Help 17-year-old dock-medic Wenlow treat injured Pelipper after the Ebb river stalls.
 
@@ -2703,7 +3004,7 @@ Help 17-year-old dock-medic Wenlow treat injured Pelipper after the Ebb river st
 
 #### The Stalled Pod (`PD_WAILMER_TIDE`)
 
-*Chapter 4 · Harbour Pilot, Ebbmouth Sluice (map 160) · rank 2 · 2 points · unlock `badges >= 3`*
+*Chapter 4 · Harbour Pilot, Ebbmouth Sluice (map 160) · rank 2 · 2 points · unlock `badges >= 2`*
 
 Guide a stranded playful Wailmer pod back past the stalled Ebbmouth sluice.
 
@@ -2869,15 +3170,15 @@ CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $5
 - **Hesper** _(deadpan)_: ...Put it nearer, then. Not touching the lens. Nobody touches the lens.
 - **Hesper** _(neutral)_: Fire-types used to winter up here when I was a girl. The lamp was better company than most people.
 - *The flames climb, steadier, brighter. Something in the crate sits up and looks at you.*
-- [if `badges >= 2`]
+- [if `badges >= 12`]
   - **Hesper** _(neutral)_: It's walking about on its own now. Been sitting by my lens every night, watching the road you went down.
   - **Hesper** _(angry)_: Now take it and go. And shut the door. You're letting the warm out.
   - [receive Charcadet Lv 18 (FLAMEBODY)]
   - [quest complete: adopted]
 - [else]
   - **Hesper** _(deadpan)_: It'll not last a day on the coast road in this fog. It stays by the lamp till it can walk on its own.
-  - **Hesper** _(angry)_: Come back when you've two of those badges rattling in your pocket. Not before. And shut the door.
-  - *(Hesper will keep the Charcadet by the lamp until you hold two badges.)*
+  - **Hesper** _(angry)_: Come back when you've twelve of those badges rattling in your pocket. Not before. And shut the door.
+  - *(Hesper will keep the Charcadet by the lamp until you hold twelve badges.)*
 
 #### Field Survey: Coastal (`ZE_FIELD_SURVEY`)
 
@@ -3156,7 +3457,7 @@ A Lumen vending machine has gained sentience from the free current and only sell
 
 #### Customer Support (`ZE_CUSTOMER_SUPPORT`)
 
-*Chapter 5 · Helpdesk Rotom, Meridian Spire lobby, Lumen City (map 185) · rank 1 · 3 points · unlock `badges >= 3`*
+*Chapter 5 · Helpdesk Rotom, Meridian Spire lobby, Lumen City (map 185) · rank 1 · 3 points · unlock `badges >= 12`*
 
 Walk a form through the Spire's three lobby desks. The form is to cancel the form.
 
@@ -3230,9 +3531,195 @@ Walk a form through the Spire's three lobby desks. The form is to cancel the for
 - **Helpdesk Rotom** _(neutral)_: IT IS NOT MERIDIAN PROPERTY. IT IS NOT ANY FORM. PLEASE TAKE IT. PLEASE RATE YOUR EXPERIENCE. NOW. NOW IS THE TIME.
 - [quest complete]
 
+#### Ten Years of Light (`ZE_LOWLIGHT_LAMPS`)
+
+*Chapter 6 · a Lowlight lamp-tender, the Lowlight (Shattered) (map 608) · rank 2 · 3 points · unlock `switch(114) && badges >= 12`*
+
+After the Shatter, someone has been lighting small lamps at the feet of the glassed people. Nobody admits to it.
+
+**Quest log steps:** `ask`: Find who lights the Lowlight lamps. · `shrine`: Visit Dex's shrine at dusk.
+
+**Reward:** Pichu "Spark" Lv 25 (LIGHTNINGROD), RES+1; +3 pts. **Touches:** Dex shrine (S164); Homecoming foreshadowing.
+
+**Scene `offer`** (event: `pf_quest_run(:ZE_LOWLIGHT_LAMPS, :offer)`)
+
+- **Lowlight Lamp-Tender** _(sad)_: Ten years I've kept oil in these stairwell lanterns. Nobody ever left me spare wicks.
+- **Lowlight Lamp-Tender** _(sad)_: Yet every dusk since the Shatter, little glass bulbs are glowing at the feet of the glassed folk on the stairs.
+- **Lowlight Lamp-Tender** _(neutral)_: They always start at young Dex's shrine on the east landing. Whoever lights them runs at the first echo of a boot.
+- **Lowlight Lamp-Tender** _(neutral)_: Don't chase it. Whatever it's carrying, it's already afraid of losing one more thing. Sit with it at dusk instead?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:ZE_LOWLIGHT_LAMPS, :resolve)`)
+
+- **CHOICE:** **Lowlight Lamp-Tender**: Dusk is settling over the quiet stairwells. Sit still beside Dex's shrine?
+  - > Sit quietly beside Dex's shrine and wait.
+    - [quest step: shrine]
+    - [pause]
+    - [stage] A soot-streaked Pichu creeps out from behind a brick, dragging a wire bulb bigger than its ear, and sets it beside Dex's boot.
+    - [script]
+    - [stage] It touches both cheeks to the brass base and lights the bulb gold, then sees your empty, still hands and hops into your palm.
+    - **Lowlight Lamp-Tender** _(sad)_: ...So that's our lamplighter. Not anyone's partner. Just a little thing keeping the dark off Dex.
+    - **Lowlight Lamp-Tender** _(happy)_: Guess it decided nobody should walk the dark alone. Looks like it picked you to walk with.
+    - [quest complete]
+  - > I'll return at dusk.
+    - **Lowlight Lamp-Tender** _(neutral)_: Sit real still when you come back. Whoever lights those lamps is shy.
+
+**Scene `after`** (event: `pf_quest_run(:ZE_LOWLIGHT_LAMPS, :after)`)
+
+- **Lowlight Lamp-Tender** _(happy)_: The neighbours took over lighting the stair lamps every evening now, so Spark doesn't have to carry it alone.
+
+#### Product Recall (`ZE_ROTOM_RECALL`)
+
+*Chapter 5 · the Lumen Arcade floor manager, Lumen Arcade Dept. Store (map 183) · rank 2 · 3 points · unlock `badges >= 3`*
+
+Five display appliances have walked off the shop floor. They were not supposed to be able to walk.
+
+**Quest log steps:** `ask`: Round up the five possessed appliances on both floors. · `last`: The last one is hiding in the staff kitchen, pretending to be a kettle.
+
+**Reward:** EXPCANDYM x2, ROTOMCATALOG; +3 pts. **Touches:** Teaches Rotom forms before the Sluiceworks Rotom; the only Rotom Catalog in the game (Reuben, 2026-12-13).
+
+**Scene `offer`** (event: `pf_quest_run(:ZE_ROTOM_RECALL, :offer)`)
+
+- **Lumen Arcade Manager** _(panic)_: Don't step near the toaster aisle. The toaster just bit an auditor.
+- **Lumen Arcade Manager** _(sad)_: Five display appliances walked off the showroom before opening bell. A fan, a mower, a frost-fridge, a washer and an oven.
+- **Arcade Clerk** _(shocked)_: Sir, the mower just shaved a smiley face into the Home Goods carpet. Please tell me that's abstract art.
+- **Shopper** _(panic)_: Hey! My soda just winked at me!
+- **Lumen Arcade Manager** _(panic)_: Meridian's warranty doesn't cover possessed kitchenware. Help me corner them before Corporate visits!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:ZE_ROTOM_RECALL, :resolve)`)
+
+- **CHOICE:** **Lumen Arcade Manager**: Four of them bolted for the upper aisles! How do we herd a fan, a mower, a fridge and a washer at once?
+  - > Cut the aisle display power strip so they drop their sparks!
+    - [se]
+    - [stage] Four orange sparks pop out of the fan, mower, fridge and washer and zip up the ceiling vents; the appliances slump onto the return carts.
+    - [script]
+    - **Arcade Clerk** _(happy)_: They dropped like bricks! The washer's still blowing one very dramatic soap bubble.
+    - **Lumen Arcade Manager** _(happy)_: Four accounted for! Wait. Where's the oven? It toasted three of my invoices!
+    - [quest step: last]
+    - **CHOICE:** **Lumen Arcade Manager**: Staff kitchen. A broom, a toaster... and a tea-kettle humming with orange eyes. Which one?
+      - > Tap the 'tea-kettle' and offer it a Berry.
+        - [script]
+        - [stage] The 'kettle' pops back into a red convection oven, hops onto the manager's clipboard and warms his cold coffee with one polite zap.
+        - **Lumen Arcade Manager** _(happy)_: Every appliance back, and my coffee's actually hot. You're a miracle worker.
+        - **Lumen Arcade Manager** _(happy)_: Take these Exp. Candies, and the showroom's Rotom Catalog. If you ever partner with a Rotom, it can hop into any model in there.
+        - [quest complete]
+      - > Grab the toaster.
+        - [stage] Cold sourdough. Behind you the 'kettle' snickers in static; you nab it before it hops off the counter.
+        - **Lumen Arcade Manager** _(shocked)_: That's a toaster! ...And you grabbed the kettle on the way back. Fine. Impressive, even.
+        - **Lumen Arcade Manager** _(happy)_: All five safe and unscratched. Take these Exp. Candies and our Rotom Catalog, with the Arcade's thanks.
+        - [quest complete]
+  - > Chase them one by one on foot.
+    - **Lumen Arcade Manager** _(panic)_: The lawnmower just outran two security guards! Cut the display strip so they can't recharge!
+  - > Give me a second to catch my breath.
+    - **Lumen Arcade Manager** _(panic)_: Quick! The fridge is chasing a customer down escalator two!
+
+**Scene `after`** (event: `pf_quest_run(:ZE_ROTOM_RECALL, :after)`)
+
+- **Lumen Arcade Manager** _(happy)_: We bolted every floor model down and put out a bowl of berries for the Rotom. Sales are up twelve percent!
+
+#### Cut Loose (`ZE_COURIER`)
+
+*Chapter 12 · a pilot at the anchor-smithy, Anchorhold (map 730) · rank 3 · 4 points · unlock `badges >= 10`*
+
+Deliver a sealed key-ring to an airship before the embargo inspectors board. The key-ring jingles by itself.
+
+**Quest log steps:** `ask`: Carry the key-ring up the Mast Glacier to the airship Wren's Folly. · `inspect`: The inspectors are boarding. Decide what to show them.
+
+**Reward:** +4 pts. **Touches:** Meridian standing vs the smugglers.
+
+**Scene `offer`** (event: `pf_quest_run(:ZE_COURIER, :offer)`)
+
+- **Anchor-Smithy Pilot** _(neutral)_: Embargo inspectors hit the north mooring in ten minutes. Wren's Folly needs this key-ring up at Mast Glacier before they lock her keel.
+- **Anchor-Smithy Pilot** _(sad)_: Fair warning: the ring jingles when nobody's holding it. Don't ask. And don't drop it over the cliff edge.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:ZE_COURIER, :resolve)`)
+
+- [quest step: inspect]
+- [stage] Halfway up the frosted mooring ramp, the brass key-ring floats off your palm and blinks two silver eyes: a Klefki clutching the ignition keys.
+- [script]
+- **Meridian Inspector** _(angry)_: Hold it, traveller! Hand over that vessel's ignition keys under Meridian Harbour Code.
+- **CHOICE:** **Meridian Inspector**: The keys. Now. The jingling ones you're pretending not to hear.
+  - > Pocket the Klefki: "Never saw any keys, Officer." (+Klefki, Hollow+1)
+    - [se]
+    - **Anchor-Smithy Pilot** _(happy)_: Spare key's in my boot! Keep the little lockpick, kid. It likes you better anyway!
+    - [stage] Up on the gangway the pilot cuts the mooring lines, and Wren's Folly lifts into the gale right over the inspector's hat.
+    - [script]
+    - **Meridian Inspector** _(shocked)_: ...Which vessel was that?
+    - [receive Klefki Lv 50 (PRANKSTER)]
+    - [effects: HOLLOW+1]
+    - [quest complete]
+  - > Hand the key-ring to the inspector. (Meridian+1, $5000)
+    - **Meridian Inspector** _(happy)_: Sensible citizen. Meridian appreciates orderly airspace. Take $5,000 for your trouble.
+    - [receive $5000]
+    - [effects: MERIDIAN+1]
+    - **Anchor-Smithy Pilot** _(sad)_: Well... Wren's Folly stays iced in for the winter. Fair's fair. You never promised to break an embargo.
+    - [quest complete]
+  - > Wait, let me think for a second.
+    - **Anchor-Smithy Pilot** _(panic)_: Don't stall long. His boots are already on the ramp!
+
+**Scene `after`** (event: `pf_quest_run(:ZE_COURIER, :after)`)
+
+- **Anchor-Smithy Pilot** _(neutral)_: Sky traffic over Mast Glacier still runs on nerve and brass keys.
+
+#### The Laureate's Prize (`ZE_LAUREATE`)
+
+*Chapter 16 · Registrar Odalys Venn, the Prize Exchange, Lumen City (map 194) · rank 5 · 5 points · unlock `badges >= 14`*
+
+The Exchange's highest prize: enter a machine of your own design in the Cogsworth Invention Bout. Your machine is your team.
+
+**Quest log steps:** `ask`: Register for the Invention Bout at the Strade Works. · `bout`: Three rounds on the Factory field, each round a different handicap.
+
+**Reward:** ABILITYPATCH; +5 pts. **Touches:** Magnus / Meridian politics (MAGNUS_KEPT_FAITH flavour).
+
+**Scene `offer`** (event: `pf_quest_run(:ZE_LAUREATE, :offer)`)
+
+- **Registrar Odalys Venn** _(neutral)_: The Zenith Exchange's Laureate Prize is our highest honour: three consecutive engineering bouts on the Factory floor.
+- **Registrar Odalys Venn** _(neutral)_: No corporate sponsors, no rigged specs — only whether your team holds together when the shop floor breaks down. Ready to enter?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:ZE_LAUREATE, :resolve)`)
+
+- **CHOICE:** **Registrar Odalys Venn**: Step onto the Factory floor for all three Invention Bout rounds? (Your party is healed between rounds.)
+  - > Begin the three-round Cogsworth Invention Bout!
+    - [quest step: bout]
+    - **Registrar Odalys Venn** _(neutral)_: Round One — Precision Calibration on the Factory Floor!
+    - [trainer battle] SCIENTIST Thora (v0) on `:FACTORY`
+      - on won:
+        - [heal]
+        - **Registrar Odalys Venn** _(neutral)_: Round Two — Stress Test under live load!
+        - [trainer battle] SCIENTIST Emeric (v0) on `:FACTORY`
+          - on won:
+            - [heal]
+            - **Registrar Odalys Venn** _(shocked)_: Final Round — Meridian's champion entrant! Watch out — the surge is blowing the floor to Scrapyard!
+            - [trainer battle] MERIDIAN_DIRECTORATE Grane (v0) on `:FACTORY`
+              - on won:
+                - **Registrar Odalys Venn** _(sad)_: ...I owe you an honest admission. Every year for twelve years, that bracket was quietly weighted for Meridian's corporate teams.
+                - **Registrar Odalys Venn** _(happy)_: And you tore straight through it anyway. Take the Ability Patch — you're Zenith's true Laureate.
+                - [if `flag(:MAGNUS_KEPT_FAITH)`]
+                  - **Registrar Odalys Venn** _(happy)_: Even Chief Engineer Magnus sent a note down from the balcony: 'Good. Build it honest next time.'
+                - [quest complete]
+              - on lost:
+                - **Registrar Odalys Venn** _(sad)_: Meridian's final floor entrant took that round! Re-tune your squad and challenge the Bout again.
+          - on lost:
+            - **Registrar Odalys Venn** _(sad)_: Round Two stalled out! Tune up and step back on the floor whenever you're ready.
+      - on lost:
+        - **Registrar Odalys Venn** _(sad)_: Calibration tripped in Round One! Adjust your lineup and re-enter anytime.
+  - > Let me tune my party first.
+    - **Registrar Odalys Venn** _(neutral)_: The Factory floor stays lit whenever you're ready to enter.
+
+**Scene `after`** (event: `pf_quest_run(:ZE_LAUREATE, :after)`)
+
+- **Registrar Odalys Venn** _(happy)_: Your name is engraved right on the brass Laureate plaque — and Meridian hasn't touched the bracket rules since.
+
 #### Tape & Lens (`CB_ROOK_TAMSIN_1`)
 
-*Chapter 5 · Warden Rook, Lumen City Plaza (map 180) · rank 2 · 2 points · unlock `badges >= 4`*
+*Chapter 5 · Warden Rook, Lumen City Plaza (map 180) · rank 2 · 2 points · unlock `badges >= 3`*
 
 Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roasts his camera persona.
 
@@ -3275,7 +3762,7 @@ Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roa
 
 #### Static Fetch (`PD_DEX_YAMPER_SPARK`)
 
-*Chapter 5 · Dex, Lumen Lowlight Steps (map 180) · rank 2 · 2 points · unlock `badges >= 4`*
+*Chapter 5 · Dex, Lumen Lowlight Steps (map 180) · rank 2 · 2 points · unlock `badges >= 3`*
 
 Play fetch along Lowlight's alley steps with Dex and his energetic Yamper.
 
@@ -3319,7 +3806,7 @@ Play fetch along Lowlight's alley steps with Dex and his energetic Yamper.
 
 #### Off the Air (`CB_ROOK_TAMSIN_2`)
 
-*Chapter 6 · Warden Rook, Darkened Lumen Rooftop (map 180) · rank 2 · 2 points · unlock `badges >= 4`*
+*Chapter 6 · Warden Rook, Darkened Lumen Rooftop (map 180) · rank 2 · 2 points · unlock `badges >= 3`*
 
 Sit with Rook and Tamsin as Rook powers down his billboards and hands Tamsin his backup Rotom relay.
 
@@ -3358,7 +3845,7 @@ Sit with Rook and Tamsin as Rook powers down his billboards and hands Tamsin his
 
 #### Living Lighthouses (`SQ_GRID_AMPHAROS`)
 
-*Chapter 6 · Lowlight Warden, Lumen Tenements (map 180) · rank 2 · 2 points · unlock `badges >= 4`*
+*Chapter 6 · Lowlight Warden, Lumen Tenements (map 180) · rank 2 · 2 points · unlock `badges >= 3`*
 
 Restore emergency warmth to Lowlight's darkened tenement blocks using voluntary Ampharos lighthouses.
 
@@ -3403,7 +3890,7 @@ Restore emergency warmth to Lowlight's darkened tenement blocks using voluntary 
 
 #### Tangled Polarity (`PD_MAGNEMITE_OUTAGE`)
 
-*Chapter 6 · Tram Conductor, Lumen Tramway (map 180) · rank 2 · 2 points · unlock `badges >= 4`*
+*Chapter 6 · Tram Conductor, Lumen Tramway (map 180) · rank 2 · 2 points · unlock `badges >= 3`*
 
 Untangle a panicked Magnemite swarm magnetized to a stalled Lumen tram.
 
@@ -3446,7 +3933,7 @@ Untangle a panicked Magnemite swarm magnetized to a stalled Lumen tram.
 
 #### The Rainproof Awning (`SQ_DEX_AWNING`)
 
-*Chapter 6 · Lowlight Carpenter, Lowlight Memorial Step (map 608) · rank 2 · 2 points · unlock `badges >= 5`*
+*Chapter 6 · Lowlight Carpenter, Lowlight Memorial Step (map 608) · rank 2 · 2 points · unlock `badges >= 4`*
 
 Build a rainproof awning over Dex's memorial step beside his faithful Yamper.
 
@@ -3708,6 +4195,340 @@ CHALK: PAWN SHELF, TOP ROW. A WARDGUARD STONE. THE OWNER WANTS IT GONE TO SOMEON
 - [quest complete]
 - **Kaito** _(neutral)_: Stand up. Again. That's the whole kata.
 
+#### Clean Water (`NA_CLEAN_WATER`)
+
+*Chapter 7 · a char-burner, Charwell (map 630) · rank 1 · 3 points · unlock `badges >= 5`*
+
+Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell.
+
+**Quest log steps:** `ask`: Follow the filter carts from the char-pits to the sump-folk. · `choose`: You know who's skimming. Who gets to know?
+
+**Reward:** $3000; +3 pts. **Touches:** Hollow vs Meridian standing.
+
+**Scene `offer`** (event: `pf_quest_run(:NA_CLEAN_WATER, :offer)`)
+
+- **Charwell Char-Burner** _(neutral)_: Ossarian bone-char cleans three sump canals a week, when the carts actually reach the sluice.
+- **Charwell Char-Burner** _(sad)_: Someone's been skimming sacks off the night wagon since last Thursday. Every cart reaches Mirefen two sacks light.
+- **Charwell Char-Burner** _(neutral)_: Follow the lower canal and find who's taking them, before the Directorate sends inspectors down with batons.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:NA_CLEAN_WATER, :resolve)`)
+
+- [quest step: choose]
+- [stage] Behind the rusted lock-wheel at Lock Four, an elderly sump woman packs bone-char into cracked clay water-jugs.
+- **Sump-Folk Grandmother** _(angry)_: Go on, shout for the brass coats. See if they care that Lock Four hasn't seen a clean cart since winter.
+- **Sump-Folk Grandmother** _(sad)_: Meridian routed our water quota uphill to the Spire gardens. My grandkids drink what comes off the brick.
+- **CHOICE:** **Sump-Folk Grandmother**: So. Who are you going to tell?
+  - > Reset the sluice locks so the carts reach Lock Four legally. (Harmony+2)
+    - [se]
+    - [stage] You crank the rusted sluice-wheel two notches east and re-chalk the cart schedule; clean runoff splits into Lock Four's basin.
+    - **Sump-Folk Grandmother** _(happy)_: ...Look at that. Clear right down to the gravel.
+    - [effects: RES+2]
+    - **Charwell Char-Burner** _(happy)_: Didn't tell a soul, and the ledger still balances. Smartest fix this sump's seen all year. Here's your $3,000.
+    - [quest complete]
+  - > Report the skimming to Meridian's bridge auditors. (Meridian+1)
+    - [effects: MERIDIAN+1]
+    - **Directorate Clerk** _(neutral)_: Skimming logged and reclaimed. Standard compliance stipend issued.
+    - **Charwell Char-Burner** _(neutral)_: Auditors sealed the carts and fined the alley. Clean manifests, anyway. Take your pay.
+    - [quest complete]
+  - > Pass the cart timings to Lantern Hollow. (Hollow+1)
+    - [effects: HOLLOW+1]
+    - **Hollow Runner** _(neutral)_: We'll guard Lock Four's barrels by night. Meridian doesn't get to meter clean water.
+    - **Charwell Char-Burner** _(neutral)_: Funny. The skimming stopped overnight, and the outer alleys aren't sick anymore. Take your fee, no questions asked.
+    - [quest complete]
+  - > Let me think about it.
+    - **Sump-Folk Grandmother** _(sad)_: I'll wait by the lock until you've made up your mind.
+
+**Scene `after`** (event: `pf_quest_run(:NA_CLEAN_WATER, :after)`)
+
+- **Charwell Char-Burner** _(happy)_: The bone-char carts run steady now, and the water down at Lock Four tastes almost sweet.
+
+#### A Five Out of Ten (`NA_NOODLE_SCORE`)
+
+*Chapter 7 · the noodle-cart cook, Mirefen (map 220) · rank 1 · 2 points · unlock `badges >= 8`*
+
+Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily.
+
+**Quest log steps:** `ask`: Find out how the noodle cart scores people. · `score`: Earn a five.
+
+**Reward:** Alolan Grimer Lv 30 (POISONTOUCH); +2 pts. **Touches:** 15_COMEDY Nadir bit; Corvin (Ch7).
+
+**Scene `offer`** (event: `pf_quest_run(:NA_NOODLE_SCORE, :offer)`)
+
+- **Mirefen Noodle Cook** _(neutral)_: Three out of ten. Slouched posture, chewed too loud. Next!
+- **Corvin** _(deadpan)_: I got a two yesterday, and I didn't even speak.
+- **Mirefen Noodle Cook** _(neutral)_: You sighed over the broth, Doctor. That's a full-point deduction.
+- **Corvin** _(neutral)_: Best kelp-bone broth in Nadir, and he runs it like an ethics tribunal. Nobody's ever broken a four.
+- **Mirefen Noodle Cook** _(neutral)_: Sit. Eat. Don't ask for extra chili unless you can handle honest criticism.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:NA_NOODLE_SCORE, :resolve)`)
+
+- [quest step: score]
+- [stage] Behind the counter, a glossy Alolan Grimer scrubs a greasy iron ladle until it shines like silver.
+- **CHOICE:** **Mirefen Noodle Cook**: Swamp-pepper noodles. Eat. Then impress me.
+  - > Compliment the broth: "Best soup in Nadir!"
+    - **Mirefen Noodle Cook** _(neutral)_: Flattery. Three out of ten. Try again when you've got eyes.
+    - **Corvin** _(deadpan)_: Still beats my two.
+  - > Tip double: "Keep the change."
+    - **Mirefen Noodle Cook** _(angry)_: Bribery. Two out of ten. Same tier as the Doctor.
+    - **Corvin** _(angry)_: Excuse me?
+  - > Thank the Alolan Grimer for keeping the pots spotless.
+    - [se]
+    - [script]
+    - [stage] The Alolan Grimer freezes, blinks wide delighted eyes and lets out a proud bubbly trill. The cook drops his ladle.
+    - **Mirefen Noodle Cook** _(sad)_: ...Twelve years on this corner. Not one customer ever thanked Scrubs.
+    - **Mirefen Noodle Cook** _(happy)_: Five. Out. Of. Ten. Highest mark I've ever awarded.
+    - **Corvin** _(shocked)_: FIVE?! I took out his nephew's appendix last winter and I'm still stuck at a TWO?!
+    - **Mirefen Noodle Cook** _(neutral)_: Your bedside manner is a two, Doctor. Kid, take Scrubs's little cousin. Trained on spotless copper.
+    - **Corvin** _(angry)_: I am demanding a formal recount!
+    - [quest complete]
+  - > Step back from the cart for now.
+    - **Mirefen Noodle Cook** _(neutral)_: Broth stays hot whenever you want another shot at a five.
+
+**Scene `after`** (event: `pf_quest_run(:NA_NOODLE_SCORE, :after)`)
+
+- **Mirefen Noodle Cook** _(happy)_: The chalkboard still says '5/10 - THANKED SCRUBS'. The Doctor's been sulking over his noodles all week!
+
+#### Pit Ringer (`NA_PIT_RINGER`)
+
+*Chapter 9 · the Iron Pit announcer, the Iron Pit, Ironreach (map 263) · rank 2 · 4 points · unlock `badges >= 7`*
+
+An unlicensed pit in the old mine shafts: six bouts, the first five back to back, and the house brings a brass formation for the last one.
+
+**Quest log steps:** `ask`: Win the Iron Pit gauntlet on the Colosseum floor. · `formation`: The final bout: the Brass Formation.
+
+**Reward:** Falinks Lv 38 (DEFIANT); +4 pts. **Touches:** Kaito / Ironreach Open foreshadowing.
+
+**Scene `offer`** (event: `pf_quest_run(:NA_PIT_RINGER, :offer)`)
+
+- **Iron Pit Announcer** _(happy)_: LADIES, GENTLEMEN, AND PEOPLE HIDING FROM MERIDIAN TAX COLLECTORS! Welcome to the Iron Pit!
+- **Iron Pit Announcer** _(happy)_: Six bouts! Five back to back with zero heals! One brass formation waiting at the bottom of the bracket!
+- **Iron Pit Announcer** _(neutral)_: Step into the chalk circle and let me narrate your questionable life choices!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:NA_PIT_RINGER, :resolve)`)
+
+- **CHOICE:** **Iron Pit Announcer**: Ready to step onto the Colosseum dirt for the Iron Pit main event?
+  - > Enter the Iron Pit ring!
+    - **Iron Pit Announcer** _(happy)_: FIRST UP: Brodd, banned from three taverns! Then Mavka, Foreman Tullo, Hask, and the Pit's own Old Gunnel!
+    - [gauntlet, no healing] CUEBALL Brodd (v50) -> CRUSHGIRL Mavka (v50) -> FOREMAN Tullo (v50) -> BLACKBELT Hask (v50) -> BLACKBELT Gunnel (v50) on `:COLOSSEUM`
+      - on won:
+        - [heal]
+        - [quest step: formation]
+        - **Iron Pit Announcer** _(shocked)_: FIVE DOWN! The house patches you up for the closer. Now drop the iron portcullis. IT'S THE BRASS FORMATION!
+        - [battle] Falinks Lv 38 (DEFIANT)
+          - on caught:
+            - **Iron Pit Announcer** _(happy)_: CAUGHT RIGHT IN FRONT OF THE BLEACHERS! The Brass Formation belongs to our new Pit Ringer!
+            - [quest complete]
+          - on won:
+            - **Iron Pit Announcer** _(shocked)_: OH! THE BRASS LINE BREAKS, AND THE TINY REAR TROOPER JUST REFUSED TO STEP BACK!
+            - [stage] The smallest brass trooper marches out of formation and snaps a crisp salute at your boot.
+            - [script]
+            - **Iron Pit Announcer** _(happy)_: Unbelievable! The runt's defecting to the challenger! Somebody put that on a playbill!
+            - [quest complete]
+          - on lost:
+            - **Iron Pit Announcer** _(neutral)_: The Brass Formation holds the line! Dust off and step back into the Pit anytime!
+          - on fled:
+            - **Iron Pit Announcer** _(neutral)_: Tactical retreat! The Pit stays open whenever you want a rematch!
+      - on lost:
+        - **Iron Pit Announcer** _(neutral)_: Down in the bracket! Heal up and ring the bell again anytime. The Pit loves a comeback!
+  - > Not yet. Let me prep my team.
+    - **Iron Pit Announcer** _(happy)_: The crowd's patient! Mostly! Ring the bell when you're ready!
+
+**Scene `after`** (event: `pf_quest_run(:NA_PIT_RINGER, :after)`)
+
+- **Iron Pit Announcer** _(happy)_: The Pit still chants your name on Friday nights. Even Warden Kaito dropped by to watch the replay!
+
+#### The Lift Strike (`NA_LIFT_STRIKE`)
+
+*Chapter 16 · the lift-workers' union, Midstair (map 830) · rank 3 · 4 points · unlock `badges >= 14`*
+
+The cable-lift workers have stopped every lift between Zenith and Nadir. The Directorate wants them moving by morning.
+
+**Quest log steps:** `ask`: Talk to both sides of the Midstair lift strike. · `choose`: Carry the union's demands up, or the Directorate's orders down.
+
+**Reward:** $6000; +4 pts. **Touches:** Meridian vs Hollow standing; Mandate state.
+
+**Scene `offer`** (event: `pf_quest_run(:NA_LIFT_STRIKE, :offer)`)
+
+- **Lift-Workers Steward** _(angry)_: Three lifts snapped cables last month, and Voss docked our hazard pay for 'maintenance delays'.
+- **Lift-Workers Steward** _(angry)_: Every cage between Zenith and Nadir stays braked until they bolt steel safety brakes on the shafts!
+- **Directorate Officer** _(angry)_: Step off the counterweight, kid. Meridian freight moves by sunrise, union or no union.
+- **Lift-Workers Steward** _(neutral)_: Directorate's marching down Cage Four right now. Pick which side of the shaft you're standing on.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:NA_LIFT_STRIKE, :resolve)`)
+
+- [quest step: choose]
+- **CHOICE:** **Directorate Officer**: Well? The cages hang silent over the drop. Whose orders are you carrying?
+  - > Stand with the union and drive off the Directorate strikebreakers! (Battle, Hollow+1)
+    - [trainer battle] MERIDIAN_DIRECTORATE Grane (v0) on `:FACTORY`
+      - on won:
+        - **Directorate Officer** _(shocked)_: Tch... stand down, squad. Tell Meridian Logistics to ship the brake assemblies by noon.
+        - [effects: HOLLOW+1]
+        - **Lift-Workers Steward** _(happy)_: Heard that clang all the way from the Sump! Safety brakes go on first, THEN the lifts roll. The crews pooled $6,000 for you.
+        - [quest complete]
+      - on lost:
+        - **Lift-Workers Steward** _(sad)_: Tough Directorate team. Catch your breath on Cage Two and try again when you're ready.
+  - > Broker a written safety-audit truce both sides sign. (Harmony+2)
+    - [se]
+    - [stage] You lay the union's snapped cable beside the Directorate's liability clause. Neither side can argue with sheared steel.
+    - **Directorate Officer** _(neutral)_: ...Fine. One inspection per shift, brakes from Zenith stock. Put the cages back on line.
+    - **Lift-Workers Steward** _(happy)_: No bruises and new steel on the shafts. Take our pooled $6,000, mediator.
+    - [effects: RES+2]
+    - [quest complete]
+  - > Deliver the Directorate's emergency-reopen order down the shaft. (Meridian+1)
+    - [effects: MERIDIAN+1]
+    - **Directorate Officer** _(neutral)_: Orderly. The lifts roll at dawn.
+    - **Lift-Workers Steward** _(sad)_: Figures. Take your courier fee and go.
+    - [quest complete]
+  - > I need a moment before stepping in.
+    - **Lift-Workers Steward** _(neutral)_: Cages aren't moving till we settle this.
+
+**Scene `after`** (event: `pf_quest_run(:NA_LIFT_STRIKE, :after)`)
+
+- **Lift-Workers Steward** _(happy)_: Cables hum smooth between Zenith and Nadir now, and every brake gets checked at shift change.
+
+#### Lamplighter Kids (`NA_LAMPLIGHTER_KIDS`)
+
+*Chapter 9 · Pip's friend from the lamp-runners, Ironreach (map 260) · rank 2 · 3 points · unlock `badges >= 7`*
+
+Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out.
+
+**Quest log steps:** `ask`: Find the three lamp-runners in the flooded shafts. · `out`: Lead them out before the last lamp dies.
+
+**Reward:** EXPCANDYM x3; +3 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:NA_LAMPLIGHTER_KIDS, :offer)`)
+
+- **Lamp-Runner Kid** _(panic)_: Three of our junior lamp-runners snuck down into the flooded sumps looking for 'sump jewels'! Their oil wicks only last twenty minutes!
+- **Lamp-Runner Kid** _(sad)_: Please — follow their flickers down Shaft B and bring them back before the dark swallows them!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:NA_LAMPLIGHTER_KIDS, :resolve)`)
+
+- **CHOICE:** **Lamp-Runner Kid**: Down in the dark sump, two lamps are guttering low. How do you route the rescue?
+  - > Link all three kids' half-lit lanterns together in a chain to light the dry upper catwalk!
+    - [quest step: out]
+    - [se]
+    - *Side by side, the three little oil lamps throw a wide golden circle across the dark timber catwalk — revealing a shiny purple gem clutched in the youngest runner's pocket!*
+    - [script]
+    - *A furious wild Sableye drops from the ceiling rafters, chattering angrily at its missing gem!*
+    - **CHOICE:** The 'treasure' was a wild Sableye's hoard!
+      - > Have the kid bow and return the gem peacefully. (Harmony+1)
+        - *The lamp-runner sets the glittering stone gently on a crate. Sableye inspects it, gives an approving chirp, and even escorts the kids' lanterns back to the stairs!*
+        - [effects: RES+1]
+        - **Lamp-Runner Kid** _(happy)_: All three back dry and smiling — and nobody got bit! Take these Exp. Candies!
+        - [quest complete]
+      - > Hold the line and battle the Sableye while the kids sprint up!
+        - [battle] Sableye Lv 40 (PRANKSTER)
+          - on caught:
+            - *You catch the territorial Sableye cleanly, and the kids cheer all the way up the sump ladder!*
+            - **Lamp-Runner Kid** _(happy)_: Saved the kids AND made a shiny-eyed new friend! Take these Exp. Candies!
+            - [quest complete]
+          - on won:
+            - *The Sableye retreats into the crystal cleft, grumbling, while all three kids scramble safely back to Ironreach!*
+            - **Lamp-Runner Kid** _(happy)_: You kept every single runner safe! Take these Exp. Candies!
+            - [quest complete]
+          - on lost:
+            - **Lamp-Runner Kid** _(sad)_: That Sableye hits hard in the dark! Heal up and head back down quick!
+          - on fled:
+            - *You grab the kids' sleeves and sprint out while Sableye reclaims its stone — everyone makes it out safely!*
+            - **Lamp-Runner Kid** _(happy)_: Close call, but all three are safe! Here's your Exp. Candies!
+            - [quest complete]
+  - > Split up down separate flooded tunnels.
+    - **Lamp-Runner Kid** _(panic)_: No — one lamp alone can't see the drop-offs! Keep the lanterns overlapping in one chain!
+  - > Let me check my gear first.
+    - **Lamp-Runner Kid** _(sad)_: Hurry back — their wicks won't hold forever!
+
+**Scene `after`** (event: `pf_quest_run(:NA_LAMPLIGHTER_KIDS, :after)`)
+
+- **Lamp-Runner Kid** _(happy)_: The juniors stick to main street now — no more sump treasure hunts!
+
+#### Sweetrot (`NA_SWEETROT`)
+
+*Chapter 18 · a Sweetrot vendor, the Moon Market, Underveil (map 423) · rank 4 · 4 points · unlock `switch(150)`*
+
+The Sweetrot vendors woke from Pecharunt's spell craving tea. Terrible tea. One cup in particular.
+
+**Quest log steps:** `ask`: Find the tea the vendors keep asking for. · `cup`: Brew it.
+
+**Reward:** Poltchageist Lv 72 (HOSPITALITY); +4 pts. **Touches:** Running gag 1 (Larch's kelp tea).
+
+**Scene `offer`** (event: `pf_quest_run(:NA_SWEETROT, :offer)`)
+
+- **Sweetrot Vendor** _(sad)_: Ever since Pecharunt's sugar-fog broke, I can't stand the taste of honey. Makes my teeth ache.
+- **Sweetrot Vendor** _(neutral)_: I need the foulest, bitterest, most punishing cup of tea in Velmora to reset my tongue.
+- **Sweetrot Vendor** _(neutral)_: Something strong enough to strip barnacles off a hull. Know anyone who brews that?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:NA_SWEETROT, :resolve)`)
+
+- **CHOICE:** **Sweetrot Vendor**: Which tea could possibly cure a Pecharunt sugar-hangover?
+  - > Wire Tidewatch Station for Professor Larch's infamous Kelp Tea!
+    - [quest step: cup]
+    - [se]
+    - [stage] A Galepost parcel lands within the hour: a dented thermos with a note in sharp red ink.
+    - **Sweetrot Vendor** _(neutral)_: There's a note. 'IT IS MEDICINAL KELP INFUSION, NOT FLOOR STRIPPER. RETURN MY THERMOS. - I. LARCH'
+    - [stage] The vendor takes one brave sip and shudders down to his boots.
+    - **Sweetrot Vendor** _(happy)_: ...Sweet mercy, that tastes like a shipwreck! I can taste salt again!
+    - [script]
+    - [stage] A tiny, delighted Poltchageist rises out of the emerald dregs, whisking the bitter foam.
+    - **Sweetrot Vendor** _(happy)_: Keep the little brewer. Apparently it thinks Professor Larch's tea is haute cuisine!
+    - [quest complete]
+  - > Offer sweet Elowen berry chamomile.
+    - **Sweetrot Vendor** _(panic)_: Ugh, no, MORE sweetness?! Think salty, mossy, borderline-undrinkable. Something a tired coastal professor drinks!
+  - > I'll think on it.
+    - **Sweetrot Vendor** _(sad)_: Please hurry. If I smell one more sugar-plum I'll faint.
+
+**Scene `after`** (event: `pf_quest_run(:NA_SWEETROT, :after)`)
+
+- **Sweetrot Vendor** _(happy)_: We've got a standing order for three tins of 'Larch's Kelp Special' every month now. She's furious AND flattered!
+
+#### Two Lucarios (`NA_GARRET`)
+
+*Chapter 9 · Six-Fingers Ottoline, Ironreach's lower shafts (map 263) · rank 3 · 3 points · unlock `switch(123)`*
+
+A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario.
+
+**Quest log steps:** `ask`: Find the foreigner in the lower shafts. · `fight`: Answer his question in battle.
+
+**Reward:** BLACKBELT; +3 pts. **Touches:** CAMEOS.md #3 'Two Lucarios' (FESTIVAL_GARRET).
+
+**Scene `offer`** (event: `pf_quest_run(:NA_GARRET, :offer)`)
+
+- **Six-Fingers Ottoline** _(neutral)_: Stranger from overseas has been down in the lower shafts asking every brawler the same odd question: whether a Lucario fights for its trainer's pride or its own heart.
+- **Six-Fingers Ottoline** _(neutral)_: Name's Garret. Got aura sparks cracking off his knuckles. Want to go down and answer him in a proper match?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:NA_GARRET, :resolve)`)
+
+- **CHOICE:** **Six-Fingers Ottoline**: Garret's waiting down by the lower ring. Step in and answer his challenge?
+  - > Answer Garret's challenge in battle!
+    - [quest step: fight]
+    - **Garret** _(neutral)_: Good eyes. Words don't tell me anything — show me how your team answers under pressure.
+    - [trainer battle] FESTIVAL_GARRET Garret (v1) on `:COLOSSEUM`
+      - on won:
+        - **Garret** _(happy)_: Heh... steady feet, clean call. That's the answer I came all this way to hear.
+        - **Six-Fingers Ottoline** _(happy)_: First time I've seen him smile all week! Here's a Black Belt from the pit house — well fought.
+        - [quest complete]
+      - on lost:
+        - **Garret** _(neutral)_: Not bad — tighten your guard and come back when you're ready for round two.
+  - > Let me heal up first.
+    - **Six-Fingers Ottoline** _(neutral)_: He's not going anywhere until someone gives him an honest bout.
+
+**Scene `after`** (event: `pf_quest_run(:NA_GARRET, :after)`)
+
+- **Six-Fingers Ottoline** _(happy)_: Garret left a note saying Ironreach fights cleaner than half the arenas back home.
+
 #### Mother Gutter's Ledger (`NA_GUTTER_DEBTS`)
 
 *Chapter 17 · Mother Gutter, the Moon Market, Underveil (map 423) · rank 1 · 4 points · unlock `badges >= 15`*
@@ -3720,7 +4541,7 @@ Three debtors in the Moon Market owe the oldest sump-baron in Nadir. Collect, pa
 
 #### Hot Soup on the Desk (`CB_CORVIN_WENLOW_1`)
 
-*Chapter 8 · Wenlow, Mirefen Quiet Ward (map 223) · rank 2 · 2 points · unlock `badges >= 6`*
+*Chapter 8 · Wenlow, Mirefen Quiet Ward (map 223) · rank 2 · 2 points · unlock `badges >= 5`*
 
 Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses from a double shift.
 
@@ -3763,7 +4584,7 @@ Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses
 
 #### The Gem It Won't Eat (`PD_SABLEYE_WARD`)
 
-*Chapter 8 · Ward Nurse, Mirefen Quiet Ward (map 223) · rank 2 · 2 points · unlock `badges >= 6`*
+*Chapter 8 · Ward Nurse, Mirefen Quiet Ward (map 223) · rank 2 · 2 points · unlock `badges >= 5`*
 
 Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal off its sleeping trainer's hand.
 
@@ -4220,6 +5041,59 @@ The Crucible's entry rite: seven legion fighters, back to back, on the caldera f
 
 - **Legate Varra Kosk** _(neutral)_: Branded on my sand. If you ever want the higher writs, they're on the Herald's board in the Hall of Oaths.
 
+#### The Lava-Tube Terror (`AS_DRUDDIGON`)
+
+*Chapter 8 · a Hearthguild smith, The Cinderhorn (map 664) · rank 2 · 4 points · unlock `badges >= 6`*
+
+A Druddigon has made the Cinderhorn lava tubes its own. Three smiths' Pokemon came back scorched. The Legion wants it beaten, not killed.
+
+**Quest log steps:** `ask`: Track the Druddigon through the lava tubes (follow the scorched claw marks). · `den`: Fight it in its den.
+
+**Reward:** Druddigon Lv 37 (ROUGHSKIN); +4 pts. **Touches:** Honesty law: report how the fight really went (lying costs a fine).
+
+**Scene `offer`** (event: `pf_quest_run(:AS_DRUDDIGON, :offer)`)
+
+- **Hearthguild Smith** _(sad)_: A wild Druddigon claimed the east lava tube three mornings ago. Scorched two bellows-tenders and cracked my best tongs in half.
+- **Hearthguild Smith** _(neutral)_: Legion law: beat it cleanly, don't break its spirit, and tell the Crucible Herald the truth when you come back down.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:AS_DRUDDIGON, :resolve)`)
+
+- **CHOICE:** **Hearthguild Smith**: The claw grooves lead straight into the glowing tube. Going in?
+  - > Follow the scorched claw marks and face the Lava-Tube Terror!
+    - [quest step: den]
+    - [stage] In the orange glow of the basalt tube, a scarred Druddigon flares its crimson crest and slams both claws onto the rock.
+    - [script]
+    - [battle] Druddigon Lv 37 (ROUGHSKIN)
+      - on caught:
+        - **Crucible Herald** _(happy)_: Caught cleanly in its own volcanic den! Plain strength needs no boasting. Well done.
+        - [quest complete]
+      - on won:
+        - [stage] The Druddigon shakes soot off its snout, studies your team with grudging respect and nudges your empty Poké Ball forward.
+        - [script]
+        - **Crucible Herald** _(neutral)_: Well, outlander? Did the Cinderhorn wyrm fold in one blow, or did it make you bleed for the tunnel?
+        - **CHOICE:** **Crucible Herald**: Under Ashkaar Honesty Law, tell the Crucible exactly how it went.
+          - > "It fought hard. Bruised us good before it yielded."
+            - **Crucible Herald** _(happy)_: Ha! Good answer. Ashkaar hates braggarts worse than cowards. Your name and your dragon go in the Crucible rolls.
+            - [effects: RES+1]
+            - [quest complete]
+          - > "Barely broke a sweat. One hit and it ran crying."
+            - [pay $500]
+            - **Crucible Herald** _(angry)_: Your boots are smoking and your knees are ash-grey, kid. That's a $500 vanity fine!
+            - **Crucible Herald** _(neutral)_: The dragon still respects you. Don't waste that telling Isenmar tall tales.
+            - [quest complete]
+      - on lost:
+        - **Hearthguild Smith** _(sad)_: Rough Skin and volcanic heat are brutal together! Cool off and try the den again anytime.
+      - on fled:
+        - **Hearthguild Smith** _(neutral)_: Lived to fight another round. Head back down whenever you're braced.
+  - > Not yet. Let me prep for the Volcanic heat.
+    - **Hearthguild Smith** _(neutral)_: Smart. Watch out for Rough Skin in close quarters.
+
+**Scene `after`** (event: `pf_quest_run(:AS_DRUDDIGON, :after)`)
+
+- **Hearthguild Smith** _(happy)_: The lava tubes are clear for forge-hauling again, and we even unblocked the basking vent for the wild dragons.
+
 #### Adequate Swords (`AS_ADEQUATE_SWORDS`)
 
 *Chapter 8 · the owner of ADEQUATE SWORDS, Cindervault market, the Forge Terraces (map 240) · rank 1 · 2 points · unlock `badges >= 6`*
@@ -4299,7 +5173,7 @@ A rival shop has opened across the lane: EXCELLENT SWORDS. The owner of ADEQUATE
 
 #### Afraid of Heights (`AS_AFRAID_OF_HEIGHTS`)
 
-*Chapter 8 · Recruit Tamm, the Dragon Roosts, Pyre Keep (map 248) · rank 2 · 3 points · unlock `badges >= 6`*
+*Chapter 8 · Recruit Tamm, the Dragon Roosts, Pyre Keep (map 248) · rank 2 · 3 points · unlock `badges >= 8`*
 
 A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years.
 
@@ -4358,6 +5232,98 @@ A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'un
 **Scene `after`** (event: `pf_quest_run(:AS_AFRAID_OF_HEIGHTS, :after)`)
 
 - **Recruit Tamm** _(happy)_: Grit and I go up every morning now. Three feet. Then four. The Roost-mistress says by spring I'll be a rider. I said that's a lie. She said it's a forecast.
+
+#### Ashes Home (`AS_ASHES`)
+
+*Chapter 8 · the Legion quartermaster, Scaldwater (map 650) · rank 2 · 4 points · unlock `badges >= 8`*
+
+A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater.
+
+**Quest log steps:** `ask`: Carry the urn (and the Houndour) along the Sulfur Reach to Scaldwater. · `home`: Find his mother's house in Scaldwater.
+
+**Reward:** Houndour Lv 34 (FLASHFIRE), RES+1; +4 pts. **Touches:** War arc: Ashkaar recruiting Nadir youths; Harmony.
+
+**Scene `offer`** (event: `pf_quest_run(:AS_ASHES, :offer)`)
+
+- **Legion Quartermaster** _(sad)_: Corporal Daro. Nadir boy, signed Ashkaar's levy at seventeen. Held the caldera ridge through two sulfur squalls.
+- **Legion Quartermaster** _(sad)_: His urn's packed for his mother in Scaldwater, except his Houndour won't let a single soldier touch the strap.
+- **Legion Quartermaster** _(neutral)_: You're not wearing Legion brass. See if it'll let you walk them both home.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:AS_ASHES, :resolve)`)
+
+- [stage] A scarred Houndour sits on the wrapped urn, ears flat. When you kneel without reaching for a Poké Ball, it nudges the strap into your hand.
+- **CHOICE:** **Legion Quartermaster**: Two roads along Sulfur Reach: the quiet upper ridge, or the short canyon where deserters prowl.
+  - > Take the quiet upper ridge road so the urn and Houndour travel in peace.
+    - [quest step: home]
+    - [stage] The Houndour keeps pace at your heel all the way down the warm switchbacks, nose against the urn.
+    - **Scaldwater Mother** _(sad)_: ...He always did send the quiet ones to carry his pack.
+    - [stage] She takes the urn in both steady hands, then kneels to scratch behind the Houndour's scarred ear.
+    - **Scaldwater Mother** _(sad)_: Good watch, cinder-pup. You brought him all the way to the porch.
+    - **Scaldwater Mother** _(neutral)_: Now go on. Keep marching with someone who's coming back.
+    - [script]
+    - [quest complete]
+  - > Take the short canyon road directly into Scaldwater. (Deserter ambush!)
+    - **Deserter** _(angry)_: Silver-trimmed Legion urn fetches three weeks' rations. Set it down and keep walking.
+    - [script]
+    - [trainer battle] MERIDIAN_DIRECTORATE Sergeant (v6) on `:VOLCANIC`
+      - on won:
+        - [quest step: home]
+        - **Deserter** _(panic)_: Crazy dog... keep the tin!
+        - **Scaldwater Mother** _(sad)_: ...He always did send the quiet ones to carry his pack.
+        - **Scaldwater Mother** _(sad)_: You guarded him all the way to my door. Good watch, cinder-pup.
+        - **Scaldwater Mother** _(neutral)_: Now go on. Keep marching with someone who's coming back.
+        - [script]
+        - [quest complete]
+      - on lost:
+        - **Legion Quartermaster** _(sad)_: They came out of the steam vents fast. Heal up, or take the upper ridge road instead.
+  - > Wait a moment first.
+    - **Legion Quartermaster** _(sad)_: The Houndour's right beside the pack whenever you're ready.
+
+**Scene `after`** (event: `pf_quest_run(:AS_ASHES, :after)`)
+
+- **Legion Quartermaster** _(neutral)_: You did right by Daro and his ma. More than half the generals would've managed.
+
+#### The Egg Run (`AS_EGG_RUN`)
+
+*Chapter 9 · the Roost-mistress, the Dragon Roosts, Cindervault (map 248) · rank 3 · 4 points · unlock `badges >= 12`*
+
+Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold.
+
+**Quest log steps:** `ask`: Cross the Cinderhorn with the egg; stay near lava vents to keep it warm. · `roost`: Hand the egg over at the far roost.
+
+**Reward:** Axew Lv 1; +4 pts. **Touches:** Earliest Axew (wild only from Badge 17).
+
+**Scene `offer`** (event: `pf_quest_run(:AS_EGG_RUN, :offer)`)
+
+- **Cindervault Roost-Mistress** _(neutral)_: An Axew clutch egg needs carrying across the Cinderhorn ledges to the far roost before dusk. Let it chill and it won't hatch.
+- **Cindervault Roost-Mistress** _(sad)_: Stay near the thermal lava vents to keep its shell warm — and watch for poachers watching the vents. Take the sling?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:AS_EGG_RUN, :resolve)`)
+
+- **CHOICE:** **Cindervault Roost-Mistress**: The wind across the upper basalt ledge is turning cold! How do you pace the egg run?
+  - > Hop from thermal vent to thermal vent, ready to fight off any egg-hunter ambush!
+    - [se]
+    - *The egg pulses warm against your ribs beside Vent Two — right as an ambush steps out from behind the basalt stack!*
+    - [trainer battle] MERIDIAN_DIRECTORATE Sergeant (v6) on `:VOLCANIC`
+      - on won:
+        - [quest step: roost]
+        - *At the far roost's warm stone nest, the egg wobbles hard in your palms — hairline cracks glowing softly in the dusk light!*
+        - **Cindervault Roost-Mistress** _(happy)_: Well! It's already imprinted on your heartbeat from the climb! Keep the Axew egg close — you're its roost now!
+        - [quest complete]
+      - on lost:
+        - **Cindervault Roost-Mistress** _(sad)_: Got the egg back safe to the hatchery before it chilled — heal up and try the vent run again!
+  - > Sprint straight across the cold outer ridge without stopping at vents.
+    - **Cindervault Roost-Mistress** _(panic)_: Too cold out on the windward rim! Duck back by the hearth and hop between the warm thermal vents next run!
+  - > Let me prepare first.
+    - **Cindervault Roost-Mistress** _(neutral)_: The incubator keeps it cosy until you're ready to run.
+
+**Scene `after`** (event: `pf_quest_run(:AS_EGG_RUN, :after)`)
+
+- **Cindervault Roost-Mistress** _(happy)_: Nothing grows fiercer — or gentler to its trainer — than a dragon raised from a Cinderhorn vent run.
 
 #### The Trial of Truth (`AS_TRIAL_OF_TRUTH`)
 
@@ -4433,9 +5399,58 @@ Ashkaar judges a lie by combat. A Legion officer swears that on the night of the
 
 - **Herald Pyke** _(neutral)_: Halden's withdrawn oath is on the fourth plinth now. People come up from the terraces to read it.
 
+#### Dragonsworn (`AS_DRAGONSWORN`)
+
+*Chapter 19 · Legate Varra Kosk, the Wyrmrest proving ground (map 460) · rank 5 · 5 points · unlock `badges >= 17`*
+
+The highest brand in Ashkaar. Stand in the Dragon's Den and fight the Legate's own dragon while the legions watch.
+
+**Quest log steps:** `ask`: Face the Legate on the Dragon's Den. · `sworn`: Take the oath, or refuse it.
+
+**Reward:** MUSCLEBAND; +5 pts. **Touches:** DOMINAR_SWAYED flavour; Sigrun bond.
+
+**Scene `offer`** (event: `pf_quest_run(:AS_DRAGONSWORN, :offer)`)
+
+- **Legate Varra Kosk** _(neutral)_: You've earned every lower brand on Ashkaar's iron tally. Only the Dragonsworn proving circle remains.
+- **Legate Varra Kosk** _(neutral)_: Beat my guard captain and stand against my own veteran Haxorus on the Dragon's Den while the legions watch. Step into the ash circle?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:AS_DRAGONSWORN, :resolve)`)
+
+- **CHOICE:** **Legate Varra Kosk**: Warden Sigrun is watching from the basalt parapet. Enter the Dragonsworn proving circle?
+  - > Step into the Dragon's Den!
+    - [trainer battle] ASHKAAR_OFFICER Cage-Warden Hesk (v0) on `:DRAGONS_DEN`
+      - on won:
+        - [heal]
+        - **Legate Varra Kosk** _(happy)_: Good steel! Now face my own war-dragon — Haxorus, take the circle!
+        - [battle] Haxorus Lv 83 (MOLDBREAKER)
+          - on won:
+            - [quest step: sworn]
+            - *A roar of spear-butts hammering basalt shakes the proving ground. From the parapet, Sigrun lifts two fingers in quiet salute.*
+            - **Legate Varra Kosk** _(neutral)_: You've earned the right to swear the Dragonsworn Oath to the Dominar's banner. Will you take the oath?
+            - **CHOICE:** Swear the Dragonsworn Oath to the Dominar?
+              - > Swear the oath of honour — blade for blade, truth for truth.
+                - **Legate Varra Kosk** _(happy)_: Witnessed by flame and steel! Wear this Muscle Band as Dragonsworn of Ashkaar!
+                - [quest complete]
+              - > Refuse to kneel to any banner — stand on your own strength.
+                - **Legate Varra Kosk** _(happy)_: ...Strength that won't kneel. Good. The Dominar himself respects a spine that doesn't bend. Take the Muscle Band — Dragonsworn in deed!
+                - [effects: RES+1]
+                - [quest complete]
+          - on lost:
+            - **Legate Varra Kosk** _(neutral)_: My Haxorus has forty campaigns under its scales! Sharpen your line and step back into the circle anytime.
+      - on lost:
+        - **Legate Varra Kosk** _(neutral)_: Hold your stance better against the vanguard! Heal up and return to the ash circle.
+  - > Give me a moment to prepare.
+    - **Legate Varra Kosk** _(neutral)_: The ash circle cools for nobody — return when you're ready.
+
+**Scene `after`** (event: `pf_quest_run(:AS_DRAGONSWORN, :after)`)
+
+- **Legate Varra Kosk** _(happy)_: The legions still argue over how you broke my Haxorus's stance. Even Sigrun smiled.
+
 #### The Heavy Latch (`CB_KAITO_2`)
 
-*Chapter 9 · Warden Kaito, Ironreach Conclave (map 260) · rank 3 · 3 points · unlock `badges >= 7`*
+*Chapter 9 · Warden Kaito, Ironreach Conclave (map 260) · rank 3 · 3 points · unlock `badges >= 6`*
 
 Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory.
 
@@ -4658,9 +5673,349 @@ TABLET: A tyrant's heart lies in the third vertebra. Dig it out whole.
 - *On the vertebra's crown above your dig, where some Choir pilgrim must have left it to soak: a sliver of Glassfall glass, humming with the earth. The Rolls say finders keepers.*
 - [quest complete]
 
+#### Kevin (`OS_KEVIN`)
+
+*Chapter 6 · the Dig Lab interns, the Dig Lab, Duneholt (map 209) · rank 1 · 2 points · unlock `badges >= 4`*
+
+The interns revived a fossil they can't identify. They call it Kevin. Kevin is a rock. Kevin is in the staff photo.
+
+**Quest log steps:** `ask`: Find out what Kevin is. · `wake`: Kevin needs something to wake it.
+
+**Reward:** Carbink "Kevin" Lv 28 (STURDY); +2 pts. **Touches:** 15_COMEDY Ossaria bit.
+
+**Scene `offer`** (event: `pf_quest_run(:OS_KEVIN, :offer)`)
+
+- **Dig Lab Intern** _(neutral)_: We ran an uncatalogued desert nodule through the fossil reviver last month. Nothing hatched — it's just a sparkly grey rock. We named it Kevin.
+- **Dig Lab Intern** _(sad)_: Kevin is in the staff photo, gets a birthday cupcake, and we're ninety percent sure it's eavesdropping on lab gossip. Can you test what Kevin actually is?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:OS_KEVIN, :resolve)`)
+
+- [quest step: wake]
+- *Test 1 — Lantern light: Kevin sparkles politely and stays asleep. Test 2 — Tuning fork: Kevin vibrates a smug C-sharp and stays asleep.*
+- **CHOICE:** **Dig Lab Intern**: Light and sound didn't wake Kevin! What's Test 3?
+  - > Lean close and whisper kindly, 'Hey Kevin — we brought fresh lab gossip.'
+    - [se]
+    - [script]
+    - *TWO BRIGHT BLUE EYES SNAP WIDE OPEN! 'Kevin' levitates six inches off the velvet cushion, spinning indignantly like a jewelled top!*
+    - **Dig Lab Intern** _(shocked)_: KEVIN IS A CARBINK?! IT'S BEEN AWAKE LISTENING TO WHO BROKE THE COFFEE POT FOR FOUR WEEKS?!
+    - **Dig Lab Intern** _(happy)_: Oh no — take Kevin with you before it tells Curator Nasrin about the missing stapler!
+    - [quest complete]
+  - > Tap Kevin with a geologist's hammer.
+    - **Dig Lab Intern** _(panic)_: DON'T HIT KEVIN! It's in the staff photo! Try talking to it kindly — it loves gossip!
+    - [script]
+    - *The second you apologise softly, Kevin's blue Carbink eyes pop open and it hovers straight into your arms!*
+    - **Dig Lab Intern** _(happy)_: Kevin's a Carbink! Take good care of our favourite intern!
+    - [quest complete]
+  - > Let Kevin nap a little longer.
+    - **Dig Lab Intern** _(neutral)_: Kevin will be right beside the coffee pot whenever you're ready.
+
+**Scene `after`** (event: `pf_quest_run(:OS_KEVIN, :after)`)
+
+- **Dig Lab Intern** _(happy)_: We hung a tiny framed photo of Kevin over the reviver. Productivity dropped, morale doubled.
+
+#### The Riddle Trader (`OS_RIDDLE_CARAVAN`)
+
+*Chapter 6 · a caravan trader, Copperdune caravanserai (map 610) · rank 1 · 2 points · unlock `badges >= 4`*
+
+A caravan trader only barters in riddles. She doesn't know the answers either. She wants you to find them.
+
+**Quest log steps:** `ask`: Solve the trader's three riddles by finding their answers around Copperdune. · `trade`: Trade the answers.
+
+**Reward:** Trapinch Lv 27 (SHEERFORCE); +2 pts. **Touches:** 15_COMEDY Ossaria bit.
+
+**Scene `offer`** (event: `pf_quest_run(:OS_RIDDLE_CARAVAN, :offer)`)
+
+- **Copperdune Riddle Trader** _(happy)_: I only trade in traditional Ossarian riddles! Tiny snag: my grandmother forgot to write down the answers before retiring.
+- **Copperdune Riddle Trader** _(neutral)_: Three riddles, three real landmarks right here in Copperdune. Solve all three and I'll pay you in my feistiest Sheer Force Trapinch!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:OS_RIDDLE_CARAVAN, :resolve)`)
+
+- **CHOICE:** **Copperdune Riddle Trader**: Riddle 1: 'Iron lungs full of sand, steel wheels that never turn again.' What is it?
+  - > The buried old railway locomotive half-sunk outside town.
+    - [se]
+    - **Copperdune Riddle Trader** _(happy)_: Ooh, of COURSE! One down!
+  - > A rusty canteen.
+    - **Copperdune Riddle Trader** _(neutral)_: Close, no wheels — think bigger! The buried railway locomotive! Let's try Riddle 2!
+  - > I'll look around Copperdune first.
+    - **Copperdune Riddle Trader** _(happy)_: Come right back once you've spotted them!
+    - [end scene]
+- **CHOICE:** **Copperdune Riddle Trader**: Riddle 2: 'Ten thousand letters painted dry, still talking after the painters died.'
+  - > The ancient desert mural wall.
+    - [se]
+    - **Copperdune Riddle Trader** _(happy)_: YES! Now the hardest one!
+  - > A sandstorm.
+    - **Copperdune Riddle Trader** _(neutral)_: No letters in a storm — it's the painted mural wall! Now for the final riddle!
+- [quest step: trade]
+- **CHOICE:** **Copperdune Riddle Trader**: Riddle 3: 'Only shows its black-rimmed spectacles when the desert sun hits straight overhead.'
+  - > The wild Sandile that only suns itself at high noon!
+    - [se]
+    - **Copperdune Riddle Trader** _(shocked)_: ...OH! A SANDILE! I always thought it was a goat!
+    - **Copperdune Riddle Trader** _(happy)_: Fair trade! Take this Sheer Force Trapinch — it bites crates, not fingers, mostly!
+    - [quest complete]
+  - > A mountain goat.
+    - **Copperdune Riddle Trader** _(sad)_: Wait — that's what I guessed last week and the locals laughed! Think desert sunglasses — a noon Sandile!
+    - **Copperdune Riddle Trader** _(happy)_: Hah! A Sandile! Take this Sheer Force Trapinch for putting my ledger straight!
+    - [quest complete]
+
+**Scene `after`** (event: `pf_quest_run(:OS_RIDDLE_CARAVAN, :after)`)
+
+- **Copperdune Riddle Trader** _(happy)_: I finally wrote all three answers on the back of the ledger. No more guessing goats!
+
+#### Tomb Freight (`OS_TOMB_FREIGHT`)
+
+*Chapter 6 · the freight-depot foreman, Copperdune (map 610) · rank 2 · 3 points · unlock `badges >= 4`*
+
+A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods.
+
+**Quest log steps:** `ask`: Find out what's really in car nine. · `choose`: Return it to the tombs, let it go to Lumen, or sell the information.
+
+**Reward:** $3500; +3 pts. **Touches:** Meridian vs Ossarian Electors.
+
+**Scene `offer`** (event: `pf_quest_run(:OS_TOMB_FREIGHT, :offer)`)
+
+- **Copperdune Freight Foreman** _(sad)_: Car Nine on the Lumen night-freight sits three tons heavier than its 'machine parts' manifest. The Ossarian tomb-guild swears Meridian's smuggling grave goods.
+- **Copperdune Freight Foreman** _(neutral)_: Slip past the yard lanterns after dusk, check the crate inside Car Nine, and tell me how we clear this siding.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:OS_TOMB_FREIGHT, :resolve)`)
+
+- [quest step: choose]
+- *Inside Car Nine rests a carved sandstone sarcophagus of an ancient Ossarian Elector — its lid etched with Unown script that spells one unmistakable word: PRISMFALL.*
+- **CHOICE:** You found an Elector's sarcophagus disguised as machine freight. What do you do?
+  - > Uncouple Car Nine and return the sarcophagus to the Ossarian tomb-guild. (+2 Ossaria pts, Harmony+1)
+    - [2 The Rolls of Unearthing points]
+    - [effects: RES+1]
+    - **Copperdune Freight Foreman** _(happy)_: Tomb-guild escorted it back before dawn with full ceremony. Quiet work, fair pay — here's $3,500.
+    - [quest complete]
+  - > Seal the bolt back and let the night-freight roll straight into Lumen. (Meridian+1)
+    - [effects: MERIDIAN+1]
+    - **Copperdune Freight Foreman** _(neutral)_: Manifest stays clean, Meridian pays our yard bonus. Here's your cut, $3,500.
+    - [quest complete]
+  - > Copy the Unown inscription and leak the smuggling manifest to the Hollow press. (Hollow+1)
+    - [effects: HOLLOW+1]
+    - **Copperdune Freight Foreman** _(shocked)_: By morning half of Duneholt was reading that manifest! Yard's loud, but Meridian backed off — here's your $3,500.
+    - [quest complete]
+  - > Step out of the siding for now.
+    - **Copperdune Freight Foreman** _(neutral)_: Night-freight holds on Track Nine till you decide.
+
+**Scene `after`** (event: `pf_quest_run(:OS_TOMB_FREIGHT, :after)`)
+
+- **Copperdune Freight Foreman** _(neutral)_: Every crate bound for Lumen gets weighed twice on my scale now.
+
+#### Something in the Sinkholes (`OS_SINKFIELD`)
+
+*Chapter 7 · a Sinkwells water-carrier, Sinkfield (map 628) · rank 2 · 4 points · unlock `badges >= 5`*
+
+Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes.
+
+**Quest log steps:** `ask`: Go into Sinkfield (only you can) and find what's in the sinkholes. · `boss`: It's waiting where the sand moves.
+
+**Reward:** Galarian Stunfisk Lv 31 (MIMICRY); +4 pts. **Touches:** Bleed zone; Imprinted variant.
+
+**Scene `offer`** (event: `pf_quest_run(:OS_SINKFIELD, :offer)`)
+
+- **Sinkwells Water-Carrier** _(panic)_: Something flat, iron-toothed, and grinning is hiding in the Sinkfield sand funnels — dragging our water-carriers' Pokémon right underground!
+- **Sinkwells Water-Carrier** _(sad)_: The Bleed distortion keeps normal teams out, so only you can walk straight onto the shifting sand. Please flush it out!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:OS_SINKFIELD, :resolve)`)
+
+- **CHOICE:** **Sinkwells Water-Carrier**: Three sand funnels dimple the basin ahead. A fake Poké Ball lure glints dead center in the middle funnel!
+  - > Toss a pebble at the gleaming 'Poké Ball' lure to spring the trap safely!
+    - [quest step: boss]
+    - [se]
+    - *SNAP! Steel jaws explode out of the sand around the pebble — a huge Galarian Stunfisk leaps free, Mimicry shimmering with desert dust!*
+    - [battle] Galarian Stunfisk Lv 31 (MIMICRY)
+      - on caught:
+        - **Sinkwells Water-Carrier** _(happy)_: You caught the sinkhole trapper AND rescued all our partners! Sinkfield's safe for water runs again!
+        - [quest complete]
+      - on won:
+        - *Outwitted and beaten, the flat iron prankster spits out every water-carrier's missing Poké Ball neatly in a row — then flops proudly onto your boot to join you!*
+        - **Sinkwells Water-Carrier** _(happy)_: Every partner's safe and dry! And it looks like the sinkhole menace decided you're the only one tough enough to catch its trap!
+        - [quest complete]
+      - on lost:
+        - **Sinkwells Water-Carrier** _(sad)_: Snap-trap hit hard! Patch up by the well and spring its lure again anytime.
+      - on fled:
+        - **Sinkwells Water-Carrier** _(neutral)_: It burrowed right back under the sand — flush it out when you're ready.
+  - > Walk straight up and pick up the shiny Poké Ball.
+    - **Sinkwells Water-Carrier** _(panic)_: CAREFUL — that's its jaw lure! Jump back and toss a pebble at it instead!
+  - > Let me prep for Desert ground first.
+    - **Sinkwells Water-Carrier** _(neutral)_: Watch where the sand ripples when you come back.
+
+**Scene `after`** (event: `pf_quest_run(:OS_SINKFIELD, :after)`)
+
+- **Sinkwells Water-Carrier** _(happy)_: Water carts cross Sinkfield smoothly again — no more grinning teeth in the dunes!
+
+#### The Unquiet Elector (`OS_UNQUIET_ELECTOR`)
+
+*Chapter 14 · an embalmer of Vigil, Vigil (map 770) · rank 3 · 4 points · unlock `badges >= 12`*
+
+A dead Elector keeps walking out of his tomb-mirror to vote. The Veiled Synod says the dead are theirs. Vigil says the dead are Vigil's.
+
+**Quest log steps:** `ask`: Find out what the Elector wants. · `vote`: Hold one last election, for him.
+
+**Reward:** Galarian Yamask Lv 60 (WANDERINGSPIRIT); +4 pts (+2 The Rite of Reflection). **Touches:** Tomb-law vs the Synod; Antumbra joint points.
+
+**Scene `offer`** (event: `pf_quest_run(:OS_UNQUIET_ELECTOR, :offer)`)
+
+- **Vigil Embalmer** _(sad)_: Three nights running, a former Ossarian Elector has walked calmly out of his tomb-mirror holding an uncast clay ballot.
+- **Vigil Embalmer** _(neutral)_: The Veiled Synod wants to seal his glass; Vigil law says an Elector's unfinished motion must be heard. Please step across the Barrows glass and hear his vote.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:OS_UNQUIET_ELECTOR, :resolve)`)
+
+- [quest step: vote]
+- *By lanternlight beside the obsidian mirror stands the translucent shade of an old senator, clutching a cracked terracotta shard.*
+- **The Unquiet Elector** _(neutral)_: Sixty years ago they locked the council chamber doors before my name was called. I only ask one quorum — two living witnesses and one honest ballot box.
+- **CHOICE:** Hold one final election for the Unquiet Elector?
+  - > Call the roll aloud and hold out the clay ballot urn as witness.
+    - [se]
+    - *The Elector drops his clay shard cleanly into the urn. A soft chime rings through the mirror-pane — the tally is finally recorded.*
+    - **The Unquiet Elector** _(happy)_: 'Nay — against selling the wells to crown-debt.' Recorded. At last... I can sleep.
+    - *As his shade fades gently into the silver glass, the faithful Galarian Yamask bearing his runic slab floats forward and bows to you.*
+    - **Vigil Embalmer** _(happy)_: Both Vigil and the Veiled Synod salute your tact. Take his Galarian Yamask — it has waited sixty years for a fair witness.
+    - [quest complete]
+  - > Give me a moment first.
+    - **The Unquiet Elector** _(neutral)_: I have waited sixty winters. I can wait another minute.
+
+**Scene `after`** (event: `pf_quest_run(:OS_UNQUIET_ELECTOR, :after)`)
+
+- **Vigil Embalmer** _(happy)_: His tomb-mirror shows only quiet starlight now — and his vote sits inked in the Ossarian Rolls.
+
+#### The Mural Gallery's Missing Letter (`OS_UNOWN_MURALS`)
+
+*Chapter 6 · Curator-Elect Nasrin Vael, the Mural Gallery, Duneholt (map 207) · rank 2 · 3 points · unlock `switch(116)`*
+
+One Unown is missing from the gallery's great inscription, and the sentence is wrong without it.
+
+**Quest log steps:** `ask`: Find the missing Unown letter in the Ossuary of Dunes. · `read`: Read the corrected inscription.
+
+**Reward:** TM28; +3 pts. **Touches:** Lore (Prismfall, Legend Plate seed).
+
+**Scene `offer`** (event: `pf_quest_run(:OS_UNOWN_MURALS, :offer)`)
+
+- **Curator-Elect Nasrin Vael** _(neutral)_: Every schoolchild in Ossaria recites the same stone line. Except the grammar on our oldest frieze doesn't scan.
+- **Curator-Elect Nasrin Vael** _(neutral)_: It reads 'EIGHTEE_ SHARDS HELD THE SKY - _I_ETEE_ FELL.' One Unown glyph has flaked out of every gap. The same one.
+- **Curator-Elect Nasrin Vael** _(happy)_: Find the glyph that fits the stone, and let's hear what the desert actually wrote.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:OS_UNOWN_MURALS, :resolve)`)
+
+- **CHOICE:** **Curator-Elect Nasrin Vael**: Which single Unown letter completes 'EIGHTEE_ SHARDS HELD THE SKY - _I_ETEE_ FELL'?
+  - > Unown N: 'EIGHTEEN SHARDS HELD THE SKY - NINETEEN FELL.'
+    - [quest step: read]
+    - [se]
+    - [stage] The Unown-N rubbing slots into the frieze. Blue light and loose golden sand ripple along the whole wall, uncovering a second line.
+    - **Curator-Elect Nasrin Vael** _(shocked)_: ...Wait. Read the last clause again. Not eighteen.
+    - **Curator-Elect Nasrin Vael** _(shocked)_: 'Nineteen fell. Eighteen were counted; the nineteenth walked.'
+    - **Curator-Elect Nasrin Vael** _(sad)_: Warden Sahar's tablets stop at eighteen. Whoever chiselled this over wanted the nineteenth forgotten.
+    - **Curator-Elect Nasrin Vael** _(neutral)_: Keep this TM. And keep your eyes open if you ever meet something the Plates won't name.
+    - [quest complete]
+  - > Unown S.
+    - **Curator-Elect Nasrin Vael** _(neutral)_: 'EIGHTEES' doesn't scan in Old Ossarian. Look closely at the number after seventeen!
+  - > Unown R.
+    - **Curator-Elect Nasrin Vael** _(neutral)_: Almost. Sound out 'EIGHTEE_' and '_I_ETEE_' aloud!
+  - > Let me study the frieze a moment.
+    - **Curator-Elect Nasrin Vael** _(neutral)_: Take your time. It's waited a millennium.
+
+**Scene `after`** (event: `pf_quest_run(:OS_UNOWN_MURALS, :after)`)
+
+- **Curator-Elect Nasrin Vael** _(neutral)_: 'The nineteenth walked.' I still catch myself staring at that restored N when the gallery closes.
+
+#### Where the Well Went (`OS_UNDERSANDS`)
+
+*Chapter 14 · Sahar's foreman, the Duneholt Undersands (map 783) · rank 4 · 4 points · unlock `badges >= 12 && switch(137)`*
+
+Duneholt's well is dry. The diggers think the water went down. They want someone to follow it.
+
+**Quest log steps:** `ask`: Escort the dig crew into the Undersands. · `spring`: Find where the water went.
+
+**Reward:** TELLURICSEED x2, EXPCANDYL x2; +4 pts. **Touches:** Groudon arc prelude; V109 DUNEHOLT_WELL.
+
+**Scene `offer`** (event: `pf_quest_run(:OS_UNDERSANDS, :offer)`)
+
+- **Sahar's Dig Foreman** _(sad)_: Duneholt's deep well went bone-dry overnight. Our sounding line says the aquifer dropped straight down into the collapsed Undersands galleries.
+- **Sahar's Dig Foreman** _(neutral)_: The tunnels are shifting under tremor shocks. Escort my dig crew down to the lower spring so we see what drank our water!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:OS_UNDERSANDS, :resolve)`)
+
+- **CHOICE:** **Sahar's Dig Foreman**: Gallery Two's ceiling is shedding shale! How do we get the crew safely down to the aquifer floor?
+  - > Brace the keystone arch with heavy limestone boulders first, then move the crew in one tight rope-line!
+    - [quest step: spring]
+    - [se]
+    - *Locked tight against the timber shoring, the boulders hold the ceiling steady while every digger reaches the dry cistern bottom unharmed.*
+    - *Down on the dark red bedrock, there is no leak — only immense warmth rising through the stone, slow and rhythmic, as though something colossal is breathing in its sleep.*
+    - **Sahar's Dig Foreman** _(shocked)_: ...The water didn't drain out. It boiled off from below. Warden Sahar needs to hear this immediately.
+    - [script]
+    - **Sahar's Dig Foreman** _(happy)_: Thank you for bringing every hand back alive. Take these Telluric Seeds and Exp. Candies.
+    - [quest complete]
+  - > Sprint down ahead and yell back if it's clear.
+    - **Sahar's Dig Foreman** _(panic)_: Half the crew will get cut off if the arch drops behind you! Shore the arch with boulders first!
+  - > Let me check my gear first.
+    - **Sahar's Dig Foreman** _(neutral)_: Crew's geared up by the rope-winch whenever you're ready.
+
+**Scene `after`** (event: `pf_quest_run(:OS_UNDERSANDS, :after)`)
+
+- **Sahar's Dig Foreman** _(sad)_: Even at noon you can feel that slow red heat pulsing under the dry well-shaft.
+
+#### The Bonewright's Rite (`OS_BONEWRIGHT`)
+
+*Chapter 14 · Curator-Elect Nasrin Vael, Cragholm (map 360) · rank 5 · 5 points · unlock `badges >= 13`*
+
+Reassemble a whole fossil skeleton from the pieces the Rolls have collected across Ossaria, in the right order, in front of the Curators.
+
+**Quest log steps:** `ask`: Bring the five fossil pieces (one from each Ossarian dig) to Cragholm. · `assemble`: Assemble the skeleton.
+
+**Reward:** ABILITYCAPSULE; +5 pts. **Touches:** Cragholm fossil revival.
+
+**Scene `offer`** (event: `pf_quest_run(:OS_BONEWRIGHT, :offer)`)
+
+- **Curator-Elect Nasrin Vael** _(neutral)_: Ossaria's final Trial rite: the Bonewright's Assembly. Five excavated fossil segments sit on the slate table before the Curators.
+- **Curator-Elect Nasrin Vael** _(neutral)_: Mount the skeleton from structural foundation to crest without turning it into another 'Kevin II'. Ready to step up to the plinth?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:OS_BONEWRIGHT, :resolve)`)
+
+- [quest step: assemble]
+- **CHOICE:** **Curator-Elect Nasrin Vael**: Step 1 — What anchors the whole fossil frame onto the display plinth?
+  - > The pelvis & hind femur struts first, then the dorsal spine arch.
+    - [se]
+    - **Curator-Elect Nasrin Vael** _(happy)_: Exact load-bearing geometry! Now the torso and crest...
+  - > Glue the skull straight onto the tail tip.
+    - **Curator-Elect Nasrin Vael** _(sad)_: ...The Curators politely whisper 'Kevin II' and hand you the wrench to start over. Anchor the legs and spine first!
+  - > Let me step back for a second.
+    - **Curator-Elect Nasrin Vael** _(neutral)_: The five bone crates will stay laid out for you.
+    - [end scene]
+- **CHOICE:** **Curator-Elect Nasrin Vael**: Step 2 — The curved ribcage, broad fore-claws, and crested tyrant skull remain. Which order locks the balance?
+  - > Lock the ribcage onto the spine, balance the counter-weight tail, then seat the crested skull last.
+    - [se]
+    - *The final vertebra clicks home with resonant precision — a towering ancient Tyrantrum silhouette standing in flawless equilibrium!*
+    - **Curator-Elect Nasrin Vael** _(happy)_: Magnificent! Not a single pin out of true — zero 'Kevin II' jokes from the back row! Take this Ability Capsule, Master Bonewright of Ossaria!
+    - [quest complete]
+  - > Put the heavy skull on before counter-balancing the tail.
+    - **Curator-Elect Nasrin Vael** _(sad)_: Whoa — catch it! Counter-balance with the tail before seating the skull! Try again cleanly!
+    - *With the tail bolted first, the skull settles smoothly into perfect balance!*
+    - **Curator-Elect Nasrin Vael** _(happy)_: Saved cleanly! The Curators applaud — take this Ability Capsule as Bonewright of Ossaria!
+    - [quest complete]
+
+**Scene `after`** (event: `pf_quest_run(:OS_BONEWRIGHT, :after)`)
+
+- **Curator-Elect Nasrin Vael** _(happy)_: Every visiting student sketches your Cragholm mount. Best assembly in thirty years!
+
 #### Two Ghosts in the Sand (`CB_JUNO_KESTREL_2`)
 
-*Chapter 7 · Juno, Duneholt Terrace (map 200) · rank 2 · 2 points · unlock `badges >= 5`*
+*Chapter 7 · Juno, Duneholt Terrace (map 200) · rank 2 · 2 points · unlock `badges >= 4`*
 
 Share a campfire outside Duneholt's Ossuary as Juno and Kestrel talk about Aunt Elin and Morwen.
 
@@ -4703,7 +6058,7 @@ Share a campfire outside Duneholt's Ossuary as Juno and Kestrel talk about Aunt 
 
 #### The Painted Slab (`PD_RUNERIGUS_SLAB`)
 
-*Chapter 7 · Ossarian Archivist, Duneholt Ruins (map 200) · rank 2 · 2 points · unlock `badges >= 5`*
+*Chapter 7 · Ossarian Archivist, Duneholt Ruins (map 200) · rank 2 · 2 points · unlock `badges >= 4`*
 
 Piece together a painted clay tablet in Duneholt's ruins without waking its ancient wrath.
 
@@ -4861,6 +6216,90 @@ MIRROR-WRITING: Somebody's reflection in the Speculum is smiling with too many t
 - **Lector Saffi Ivarne** _(happy)_: A Mawile's heart. It was hiding in the glass, eating everyone's smiles. Now it has nothing to hide behind.
 - [quest complete]
 
+#### Your Other Half (`AN_OTHER_HALF`)
+
+*Chapter 14 · a Glassmere fisherwoman, Glassmere (map 753) · rank 1 · 3 points · unlock `badges >= 12`*
+
+Her husband came back from the Mere reversed: left-handed, kinder, and worse at fishing. She'd like the old one back. Probably.
+
+**Quest log steps:** `ask`: Find the original husband on the other side of the Mere. · `choose`: Two husbands. One house.
+
+**Reward:** Indeedee Lv 70 (PSYCHICSURGE); +3 pts. **Touches:** Mirror gag payoff.
+
+**Scene `offer`** (event: `pf_quest_run(:AN_OTHER_HALF, :offer)`)
+
+- **Glassmere Fisherwoman** _(sad)_: My husband went fishing on Glassmere and walked back reversed: left-handed, folds the laundry, burns the chowder, and can't hook a Magikarp.
+- **Glassmere Fisherwoman** _(neutral)_: Please cross the glassy shore and fetch the original one back so I can compare them side by side!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:AN_OTHER_HALF, :resolve)`)
+
+- [quest step: choose]
+- *You cross the still surface of Glassmere and lead the soaked, grumpy right-handed original straight back to the cottage porch — face to face with his polite left-handed double.*
+- **Original Husband** _(angry)_: Get out of my boots, you left-handed impostor!
+- **Reversed Husband** _(sad)_: I washed the dishes and remembered your anniversary! I don't want to go back into the cold glass!
+- **CHOICE:** **Glassmere Fisherwoman**: Two husbands, one cottage. Give me your honest advice — what should I do?
+  - > Keep the original — and tell him to start helping with the laundry too.
+    - **Original Husband** _(sad)_: ...Fine! I'll fold the linens!
+    - *The reflection sighs politely, tips his cap, and steps back into the silver water.*
+    - **Glassmere Fisherwoman** _(happy)_: Good compromise! Here — our Indeedee came back reversed too and likes travel better than nets. Take it with you!
+    - [quest complete]
+  - > Let the kind left-handed reflection stay, and teach him how to cast a line.
+    - **Reversed Husband** _(happy)_: I'll practice every dawn, I swear!
+    - *The grumpy original huffs, stomps back onto the mirror-lake where the fish bite twice as big, and waves once without looking back.*
+    - **Glassmere Fisherwoman** _(happy)_: Everybody's happier! Take our reversed Indeedee for your travels!
+    - [quest complete]
+  - > Make them split shifts: original fishes dawn-to-noon, reflection cooks dinner! (Harmony+1)
+    - **Original Husband** _(neutral)_: ...Wait. I never have to cook chowder again?
+    - **Reversed Husband** _(happy)_: And I never have to untangle wet nets?! Deal!
+    - [effects: RES+1]
+    - **Glassmere Fisherwoman** _(happy)_: Genius! And our reversed Indeedee wants to travel with someone that clever!
+    - [quest complete]
+  - > I'll stay out of cottage politics for now.
+    - **Glassmere Fisherwoman** _(sad)_: Don't leave me with two of them arguing over one kettle!
+
+**Scene `after`** (event: `pf_quest_run(:AN_OTHER_HALF, :after)`)
+
+- **Glassmere Fisherwoman** _(happy)_: Best household arrangement on all of Glassmere — and the chowder's never burned since!
+
+#### Better Marks (`AN_STUDENT`)
+
+*Chapter 13 · a Lucent student, the Athenaeum, Lucent (map 344) · rank 2 · 3 points · unlock `badges >= 11`*
+
+Her reflection has been attending lectures for her. It gets better marks. She is furious and wants to sit the final herself.
+
+**Quest log steps:** `ask`: Distract the reflection on exam morning. · `exam`: Help her pass without it.
+
+**Reward:** TWISTEDSPOON; +3 pts. **Touches:** 15_COMEDY Antumbra bit.
+
+**Scene `offer`** (event: `pf_quest_run(:AN_STUDENT, :offer)`)
+
+- **Lucent Student** _(angry)_: My own reflection walked out of the Athenaeum hall mirror three weeks ago and started sitting my seminars! Worse — it scored a ninety-eight on the midterm!
+- **Lucent Student** _(angry)_: The final exam starts in ten minutes and it's trying to take my desk! Keep it busy in a mirror-duel so I can sit MY OWN exam!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:AN_STUDENT, :resolve)`)
+
+- **CHOICE:** **Lucent Student**: There it is in the courtyard polishing its quill! Challenge the smug reflection?
+  - > Challenge the Reflection in battle!
+    - [quest step: exam]
+    - [trainer battle] REFLECTION ??? (v0) on `:MINDSCAPE`
+      - on won:
+        - *Outmanoeuvred, the reflection snaps its notebook shut in a huff and slips straight back into the library windowpane!*
+        - **Lucent Student** _(happy)_: I DID IT! Passed with a seventy-six — twenty-two points lower than my reflection got, and I've NEVER been prouder of a grade in my life!
+        - **Lucent Student** _(happy)_: Take this Twisted Spoon — you saved my degree AND my dignity!
+        - [quest complete]
+      - on lost:
+        - **Lucent Student** _(panic)_: That mirror cheats — it copies your exact team! Switch up your lead and keep it busy!
+  - > Give me a moment to adjust my lineup.
+    - **Lucent Student** _(angry)_: Hurry — it's already outlining essay question three!
+
+**Scene `after`** (event: `pf_quest_run(:AN_STUDENT, :after)`)
+
+- **Lucent Student** _(happy)_: A seventy-six earned with my own ink! I even hung a curtain over my study mirror.
+
 #### Nine Hundred and Ninety-Nine (`AN_GIMMIGHOUL_COINS`)
 
 *Chapter 15 · a lantern-priest, Gravenmoor (map 380) · rank 2 · 3 points · unlock `badges >= 13`*
@@ -4917,9 +6356,195 @@ Gimmighoul coins keep turning up in the Gravenmoor collection plates. The priest
 
 - **Synod Lantern-Priest** _(happy)_: Nine coins every evening, logged neatly under 'Brother Chest'. Best parishioner Gravenmoor's had in forty years.
 
+#### The Echo That Answers First (`AN_ECHO_HALL`)
+
+*Chapter 13 · Lector Saffi Ivarne, the Speculum, Lucent (map 346) · rank 3 · 4 points · unlock `badges >= 12`*
+
+An echo in the Speculum answers questions before they're asked. The Lectors would like to ask it one.
+
+**Quest log steps:** `ask`: Work out which question the echo is already answering. · `ask_it`: Ask it.
+
+**Reward:** TM48; +4 pts. **Touches:** Mindscape lore; Ilsa foreshadowing.
+
+**Scene `offer`** (event: `pf_quest_run(:AN_ECHO_HALL, :offer)`)
+
+- **Lector Saffi Ivarne** _(neutral)_: Glass in the Speculum is supposed to repeat what you say two seconds late.
+- **Lector Saffi Ivarne** _(neutral)_: Since Tuesday, the north mirror has been answering before anyone opens their mouth.
+- **Lector Saffi Ivarne** _(neutral)_: Step up to the pane, listen to the answer first, and work out which question it's replying to.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:AN_ECHO_HALL, :resolve)`)
+
+- [quest step: ask_it]
+- **The Answering Echo** _(neutral)_: '...Because she kept her father's earmuffs, even after she stopped speaking his name.'
+- **CHOICE:** **Lector Saffi Ivarne**: Which question is it answering?
+  - > "Why does Ilsa hate loud rooms?"
+    - **Lector Saffi Ivarne** _(neutral)_: Close. Ask about what she kept, not what she hates. From the first answer, please.
+    - [end scene]
+  - > "Why won't Ilsa throw away her brass-rimmed earmuffs?"
+    - [se]
+    - **Lector Saffi Ivarne** _(happy)_: It chimed! That's one.
+  - > "Why does Valen wear one grey glove?"
+    - **Lector Saffi Ivarne** _(sad)_: The glass frosted over. Wrong question. From the first answer, please.
+    - [end scene]
+  - > Step away from the pane for now.
+    - **Lector Saffi Ivarne** _(neutral)_: It'll keep answering ahead of us whenever you come back.
+    - [end scene]
+- **The Answering Echo** _(neutral)_: '...Not because he was cruel. Because the Crown cracks faster whenever two people love the wearer.'
+- **CHOICE:** **Lector Saffi Ivarne**: And that one?
+  - > "Why did Valen push his own daughter away?"
+    - [se]
+    - **Lector Saffi Ivarne** _(happy)_: Two. The glass is warming.
+  - > "Why does Voss want the Lattice?"
+    - **Lector Saffi Ivarne** _(neutral)_: Wrong man. Look closer to the throne. From the first answer, please.
+    - [end scene]
+  - > "Why does Sigrun fight with her father?"
+    - **Lector Saffi Ivarne** _(sad)_: Dim. Wrong family. From the first answer, please.
+    - [end scene]
+  - > Step away from the pane for now.
+    - **Lector Saffi Ivarne** _(neutral)_: It'll keep answering ahead of us whenever you come back.
+    - [end scene]
+- **The Answering Echo** _(neutral)_: '...Because a mirror only remembers the weight of the hand that held it, never the face that looked in.'
+- **CHOICE:** **Lector Saffi Ivarne**: Last one.
+  - > "Why doesn't the Speculum show my reflection?"
+    - [se]
+    - [stage] The mirror flashes warm silver, and for one heartbeat shows a quiet silhouette holding eighteen stars.
+    - **Lector Saffi Ivarne** _(shocked)_: Did you see that? Someone holding eighteen stars. Not you. Not me.
+    - **Lector Saffi Ivarne** _(neutral)_: ...And it's stopped answering early. Just plain glass again.
+    - **Lector Saffi Ivarne** _(sad)_: Whatever was leaning on the other side of the pane, I think it only wanted to know someone was listening.
+    - **Lector Saffi Ivarne** _(happy)_: Take this TM. And if you see Provost Ilsa on the Athenaeum steps, maybe don't tell her the mirrors talk.
+    - [quest complete]
+  - > "Why is the glass cracked?"
+    - **Lector Saffi Ivarne** _(sad)_: Dim again. From the first answer, please.
+    - [end scene]
+  - > Step away from the pane for now.
+    - **Lector Saffi Ivarne** _(neutral)_: It'll keep answering ahead of us whenever you come back.
+    - [end scene]
+
+**Scene `after`** (event: `pf_quest_run(:AN_ECHO_HALL, :after)`)
+
+- **Lector Saffi Ivarne** _(happy)_: The Speculum only echoes AFTER we speak now. Much easier on the students' nerves.
+
+#### Shadows Fall Upward (`AN_SHADOWS_UP`)
+
+*Chapter 13 · a Vigil medium, the Obsidian Barrows (map 760) · rank 3 · 4 points · unlock `badges >= 12`*
+
+In the Barrows, shadows fall upward. Somebody's shadow has fallen all the way up and got stuck on the inverted desert in the sky.
+
+**Quest log steps:** `ask`: Get the shadow down. · `return`: Reunite it with its owner.
+
+**Reward:** ELEMENTALSEED x2; +4 pts. **Touches:** Antumbra / Ossaria borderland I.
+
+**Scene `offer`** (event: `pf_quest_run(:AN_SHADOWS_UP, :offer)`)
+
+- **Vigil Medium** _(sad)_: Out in the Obsidian Barrows, Inverse physics make shadows fall UPWARD. Yesterday a pilgrim tripped, and his shadow fell straight onto the inverted sky-desert overhead!
+- **Vigil Medium** _(neutral)_: He's shivering shadowless by the lantern cairn. Help me angle the three brass ground-lamps to cast his shadow back down onto solid sand!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:AN_SHADOWS_UP, :resolve)`)
+
+- **CHOICE:** **Vigil Medium**: On an Inverse field, a lamp shining UP pulls shadows DOWN, and an overhead prism bends the beam. How do we angle the three brass lamps?
+  - > Set Lamp 1 under the sky-mirage pointing straight up, bounce off the West Mirror, and ground Lamp 3 at the pilgrim's boots!
+    - [quest step: return]
+    - [se]
+    - *A crisp ribbon of silver light threads from ground to sky-dune and back down — the stray shadow detaches from the clouds, tumbles gracefully downward, and clicks right onto the pilgrim's heels!*
+    - **Vigil Medium** _(happy)_: Warmth is already back in his cheeks! Thank you — take these two Elemental Seeds for mastering Inverse light.
+    - [quest complete]
+  - > Point all three lamps downward at the sand.
+    - **Vigil Medium** _(sad)_: That pushed his shadow even HIGHER up the sky-dune! Think Inverse — aim UP to pull the shadow DOWN!
+  - > Let me study the mirrors first.
+    - **Vigil Medium** _(neutral)_: The pilgrim's drinking hot broth by the cairn till we're ready.
+
+**Scene `after`** (event: `pf_quest_run(:AN_SHADOWS_UP, :after)`)
+
+- **Vigil Medium** _(happy)_: We pegged every pilgrim's shadow-cord down with brass clips after that.
+
+#### Behind the Glass (`AN_BEHIND_THE_GLASS`)
+
+*Chapter 15 · Archseer Dask's reflection, the Palace of Glass, Lucent (map 347) · rank 5 · 5 points · unlock `badges >= 14 && switch(143)`*
+
+Antumbra's last rite: spend one night as your own reflection.
+
+**Quest log steps:** `ask`: Step through the Archseer's mirror. · `night`: Live one night on the wrong side of the glass.
+
+**Reward:** ABILITYPATCH; +5 pts. **Touches:** Mirror gag payoff; Ruin Route seed.
+
+**Scene `offer`** (event: `pf_quest_run(:AN_BEHIND_THE_GLASS, :offer)`)
+
+- **Archseer Dask's Reflection** _(neutral)_: Antumbra's final Trial asks no battle and no toll. Step through the Archseer's mirror and spend one quiet night standing on the wrong side of the glass.
+- **Archseer Dask's Reflection** _(neutral)_: Look back at the person who walked across Velmora in your boots — and hear what your own reflection has been dying to tell you.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:AN_BEHIND_THE_GLASS, :resolve)`)
+
+- **CHOICE:** **Archseer Dask's Reflection**: The tall silver pane ripples like cold mercury. Step behind the glass?
+  - > Step through the Archseer's mirror.
+    - [quest step: night]
+    - [se]
+    - *Everything turns left-handed. Cool silver light hums around you as your own double leans casually against the other side of the glass, watching you.*
+    - **Your Reflection** _(neutral)_: Finally my turn to talk. Eighteen Locks, a broken ferry, half a continent yelling at you — and you still check every trash can for spare berries.
+    - **Your Reflection** _(sad)_: Tell me honestly, while nobody else can hear through the glass: when we reach Crownhaven, are we doing this for Velmora... or because we're scared of what happens if we stop?
+    - **CHOICE:** Answer your own reflection.
+      - > "Both. Being scared doesn't mean we let them break the world."
+        - **Your Reflection** _(happy)_: ...Heh. Fair answer. Good to know the person on the sunny side isn't lying to themselves.
+        - [effects: RES+1]
+      - > "Because somebody has to hold the lamp steady when everyone else drops it."
+        - **Your Reflection** _(neutral)_: Heavy job for one pair of shoulders. Good thing your team carries half of it.
+      - > "Because I want to see what's on the other side of the last door."
+        - **Your Reflection** _(happy)_: Ha! Spoken like someone who's never left a single closed door unchecked.
+    - *Dawn turns the silver pane warm gold. Your reflection presses its right palm to your left, and you step cleanly back into the Palace of Glass.*
+    - **Archseer Dask's Reflection** _(happy)_: Most travellers flinch from their own eyes before midnight. You stayed until morning. Take this Ability Patch — Sovereign Witness of Antumbra.
+    - [quest complete]
+  - > Not tonight.
+    - **Archseer Dask's Reflection** _(neutral)_: The glass stays open whenever you are ready to meet yourself.
+
+**Scene `after`** (event: `pf_quest_run(:AN_BEHIND_THE_GLASS, :after)`)
+
+- **Archseer Dask's Reflection** _(happy)_: Watch your mirrors carefully from now on — your reflection occasionally winks first.
+
+#### Dreamwalker (`AN_SHIV`)
+
+*Chapter 18 · Lector Saffi Ivarne, the dusk-chapels of Gloaming (map 440) · rank 4 · 3 points · unlock `badges >= 17`*
+
+A stranger has been walking through other people's dreams in Gloaming and leaving them better rested. The Lectors want a word.
+
+**Quest log steps:** `ask`: Find the dreamwalker in the dusk-chapels. · `fight`: Fight her inside the dream.
+
+**Reward:** MAGICALSEED; +3 pts. **Touches:** CAMEOS.md #7 'Dreamwalker' (FESTIVAL_SHIV).
+
+**Scene `offer`** (event: `pf_quest_run(:AN_SHIV, :offer)`)
+
+- **Lector Saffi Ivarne** _(neutral)_: An unscheduled stranger named Shiv has been stepping cleanly through Gloaming's nightmares — and leaving every sleeper calmer than she found them.
+- **Lector Saffi Ivarne** _(neutral)_: She's resting inside the western dusk-chapel right now, inviting anyone bold enough to meet her inside a shared dream-bout. Step in?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:AN_SHIV, :resolve)`)
+
+- **CHOICE:** **Lector Saffi Ivarne**: Enter the lavender dream-mist and face Shiv on the Mindscape?
+  - > Step into Shiv's dream-bout!
+    - [quest step: fight]
+    - **Shiv** _(neutral)_: Heh — another insomnia case wandering into my quiet corner? Come on then. Show me what keeps you awake.
+    - [trainer battle] FESTIVAL_SHIV Shiv (v1) on `:MINDSCAPE`
+      - on won:
+        - **Shiv** _(happy)_: Whoa — sharp read! Whatever nightmare Crownhaven's cooking up, you're gonna sleep right through its worst tricks.
+        - **Lector Saffi Ivarne** _(happy)_: She vanished on the next chime, leaving this Magical Seed on the pew for you. Well fought!
+        - [quest complete]
+      - on lost:
+        - **Shiv** _(neutral)_: Dream-logic trips everybody first time. Shake the fog off and jump back in anytime.
+  - > Not right now.
+    - **Lector Saffi Ivarne** _(neutral)_: The dusk-chapel mist will wait for you.
+
+**Scene `after`** (event: `pf_quest_run(:AN_SHIV, :after)`)
+
+- **Lector Saffi Ivarne** _(happy)_: Gloaming's nightmares have been quieter ever since your bout in the mist.
+
 #### It Keeps the Rain In (`AN_UMBRELLA`)
 
-*Chapter 13 · a man with an umbrella, the Antumbra Threshold (map 743) · rank 1 · 2 points · unlock `badges >= 11`*
+*Chapter 13 · a man with an umbrella, the Antumbra Threshold (map 743) · rank 1 · 2 points · unlock `badges >= 12`*
 
 His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up.
 
@@ -5167,6 +6792,361 @@ Petition, sealed in eight waxes: a singer is writing the Octave's Festival song 
 **Scene `after`** (event: `pf_quest_run(:CR_OCTAVE_NINTH_VERSE, :after)`)
 
 - **Carol** _(happy)_: We sing it at dusk. You're in every verse, you know. You're the one who stayed.
+
+#### Eighteen Shrines (`CR_EIGHTEEN_SHRINES`)
+
+*Chapter 20 · the Pilgrim's Rest keeper, Pilgrim's Rest (map 890) · rank 1 · 4 points · unlock `badges >= 18`*
+
+Eighteen roadside shrines on the Pilgrim Pass, one per Plate. Ashkaar charges a toll at six of them.
+
+**Quest log steps:** `ask`: Visit all eighteen shrines on the Pilgrim Pass. · `crown`: Report to the shrine-keeper at the Crown gate.
+
+**Reward:** FIRESTONE, WATERSTONE, THUNDERSTONE, LEAFSTONE, ICESTONE; +4 pts. **Touches:** Ashkaar tolls (pay, fight or talk).
+
+**Scene `offer`** (event: `pf_quest_run(:CR_EIGHTEEN_SHRINES, :offer)`)
+
+- **Pilgrim's Rest Keeper** _(neutral)_: Eighteen stone shrines line the Pilgrim Pass — one for every Plate, one line of the counting rhyme apiece. Ashkaar pickets have set tolls at the middle six.
+- **Pilgrim's Rest Keeper** _(neutral)_: Walk all eighteen shrines, settle the toll your own way, and finish the rhyme at the eighteenth stone. Will you walk the Pass?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:CR_EIGHTEEN_SHRINES, :resolve)`)
+
+- **CHOICE:** At Shrine Seven, an Ashkaar picket drops his halberd across the steps: 'Six hundred silver for passage through the Dragon's six stones!'
+  - > Pay the $600 road toll quietly and continue the pilgrimage.
+    - [pay $600]
+    - *The picket logs your silver and steps aside cleanly. Shrines Seven through Seventeen pass in crisp mountain air.*
+  - > Invoke all eighteen Warden Seals — a Champion walks the Pass toll-free!
+    - *The picket inspects your full eighteen-badge case, snaps to attention, and lifts his halberd with a crisp salute.*
+  - > Challenge the Ashkaar toll-guard to win free passage for all pilgrims!
+    - [trainer battle] ASHKAAR_SOLDIER Garrok (v0) on `:MOUNTAIN`
+      - on won:
+        - *Defeated fairly, Garrok laughs, packs up the toll-box, and waves the entire line of pilgrims straight up the pass!*
+        - [effects: RES+1]
+      - on lost:
+        - **Pilgrim's Rest Keeper** _(sad)_: Tough mountain guard — patch up at Pilgrim's Rest and try the Pass again!
+        - [end scene]
+  - > Turn back to Pilgrim's Rest for now.
+    - **Pilgrim's Rest Keeper** _(neutral)_: The mountain shrines wait whenever you're ready.
+    - [end scene]
+- [quest step: crown]
+- **CHOICE:** At the Eighteenth Shrine, the weathered stone asks the forbidden final line of the old counting rhyme.
+  - > "...And one that no one counted."
+    - [se]
+    - *All eighteen roadside lanterns flare pale gold along the mountain switchback behind you.*
+    - **Pilgrim's Rest Keeper** _(happy)_: You remembered the last line! Take all five elemental Imprint stones the shrines kept for a true pilgrim.
+    - [quest complete]
+  - > "...And eighteen locked forever."
+    - **Pilgrim's Rest Keeper** _(neutral)_: That's the Crownhaven version — whisper the older line about the one nobody counted!
+    - [se]
+    - *When you speak '...and one that no one counted', the eighteenth lantern catches bright gold.*
+    - **Pilgrim's Rest Keeper** _(happy)_: There it is! Take the five Imprint stones with Pilgrim's Rest's blessing.
+    - [quest complete]
+
+**Scene `after`** (event: `pf_quest_run(:CR_EIGHTEEN_SHRINES, :after)`)
+
+- **Pilgrim's Rest Keeper** _(happy)_: Every pilgrim walking up to the Crown Gate still talks about the evening all eighteen lanterns lit at once.
+
+#### Lost Property (`CR_LOST_PROPERTY`)
+
+*Chapter 20 · the lost-property clerk, the Court of Eight Pavilions (map 499) · rank 1 · 2 points · unlock `switch(155)`*
+
+The Festival lost-property tent has one item. Every day. It's an eel receipt.
+
+**Quest log steps:** `ask`: Find out whose eel receipt keeps turning up. · `return`: Return it.
+
+**Reward:** RARECANDY x2, KESTREL+1; +2 pts. **Touches:** Kestrel bond (+1); Ebbmouth's 'THE BOY (4 EELS, DAILY)'.
+
+**Scene `offer`** (event: `pf_quest_run(:CR_LOST_PROPERTY, :offer)`)
+
+- **Lost-Property Clerk** _(sad)_: Every single morning of the Festival, somebody sweeps up the exact same folded paper slip outside the arena gate: 'EBBMOUTH PIER — THE BOY (4 EELS, DAILY)'.
+- **Lost-Property Clerk** _(neutral)_: It's faded from sixteen weeks in someone's coat pocket. Any idea who keeps dropping it?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:CR_LOST_PROPERTY, :resolve)`)
+
+- [quest step: return]
+- **Kestrel** _(angry)_: What? No, that's NOT mine! Why on earth would I carry a greasy Ebbmouth eel stub all the way to Crownhaven?!
+- **CHOICE:** Kestrel is furiously pretending he's never seen the receipt.
+  - > Point quietly to the Ebbmouth date stamped on the corner — the day you shared lunch on the pier.
+    - **Kestrel** _(shocked)_: ...Oh. Shut up.
+    - *His glare softens half an inch. He reaches out, takes the battered paper slip very carefully between two fingers, and tucks it back into his inside breast pocket.*
+    - **Kestrel** _(sad)_: ...They were good eels, okay? Don't tell Juno.
+    - **Lost-Property Clerk** _(happy)_: Mystery solved at last! Take these two Rare Candies from the unclaimed bin!
+    - [quest complete]
+  - > Tease him: 'Four eels a day is impressive.'
+    - **Kestrel** _(angry)_: Give me that!
+    - *He snatches the receipt — then folds it with suspiciously gentle care before tucking it safely inside his coat.*
+    - **Kestrel** _(neutral)_: ...Thanks for bringing it back.
+    - **Lost-Property Clerk** _(happy)_: Glad it found its owner! Take these two Rare Candies!
+    - [quest complete]
+
+**Scene `after`** (event: `pf_quest_run(:CR_LOST_PROPERTY, :after)`)
+
+- **Lost-Property Clerk** _(happy)_: First morning all Festival with zero eel receipts in the lost-property box!
+
+#### The Pavilion Line (`CR_DELEGATION_DISPUTE`)
+
+*Chapter 20 · Clerk-Superior Amadeus Fenwright, the Court of Eight Pavilions (map 499) · rank 2 · 3 points · unlock `switch(155)`*
+
+Ashkaar's pavilion is four inches over the line into Isenmar's. Neither delegation will speak to the other. Both will speak to you.
+
+**Quest log steps:** `ask`: Carry messages between the Ashkaar and Isenmar pavilions. · `settle`: Settle the four inches.
+
+**Reward:** PPMAX; +3 pts. **Touches:** War outcome flavour.
+
+**Scene `offer`** (event: `pf_quest_run(:CR_DELEGATION_DISPUTE, :offer)`)
+
+- **Clerk-Superior Fenwright** _(panic)_: A diplomatic catastrophe! Ashkaar's tent peg sits four inches across the chalk line into Isenmar's pavilion plot!
+- **Clerk-Superior Fenwright** _(sad)_: Neither herald will speak to the other — and every polite note I send somehow gets translated into an insult! Please mediate before they uproot the tea-tables!
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:CR_DELEGATION_DISPUTE, :resolve)`)
+
+- [quest step: settle]
+- *Ashkaar says Isenmar 'measures like frostbitten snow-gnomes'. Isenmar replies Ashkaar 'pitches tents like drunk Salamence'. Both sides refuse to move a single peg.*
+- **CHOICE:** **Clerk-Superior Fenwright**: Neither tent will budge an inch! What do we do?!
+  - > Grab a wet sponge and chalk, wipe the line, and redraw it four inches to the left.
+    - [se]
+    - *You scrub off the old chalk line and draw a fresh, razor-straight boundary four inches over. Neither tent moves; both pavilions are now 100% legal.*
+    - **Clerk-Superior Fenwright** _(shocked)_: ...You moved THE LINE instead of the tents?! That violates seventeen sub-clauses of Protocol Nine!
+    - **Clerk-Superior Fenwright** _(happy)_: Wait — BOTH delegations just signed off and invited each other for smoked fish! The Palace just promoted me! Take this PP Max, you magnificent menace!
+    - [quest complete]
+  - > Order Ashkaar to re-pitch their entire silk pavilion.
+    - **Clerk-Superior Fenwright** _(panic)_: They threatened to roast my clipboard! Think simpler — what if we move the CHALK LINE instead of the tents?
+  - > Let them shout a minute longer.
+    - **Clerk-Superior Fenwright** _(sad)_: My nerves can't take much more shouting!
+
+**Scene `after`** (event: `pf_quest_run(:CR_DELEGATION_DISPUTE, :after)`)
+
+- **Clerk-Superior Fenwright** _(happy)_: I keep a spare piece of chalk in my waistcoat now — solves eighty percent of Crownhaven politics.
+
+#### Invitations to the Masque (`CR_MASQUE_INVITES`)
+
+*Chapter 20 · the Basilica steward, the Basilica Close (map 483) · rank 2 · 3 points · unlock `switch(156)`*
+
+Deliver eight invitations to the Night of Masques. One recipient doesn't exist. One is dead. One is you.
+
+**Quest log steps:** `ask`: Deliver the eight Masque invitations around Crownhaven. · `last`: The last invitation has your name on it.
+
+**Reward:** RARECANDY x2; +3 pts. **Touches:** Night of Masques staging.
+
+**Scene `offer`** (event: `pf_quest_run(:CR_MASQUE_INVITES, :offer)`)
+
+- **Basilica Steward** _(neutral)_: Eight gilded envelopes remain for tonight's Night of Masques. Every courier is busy polishing chandeliers — would you carry them round the Close?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:CR_MASQUE_INVITES, :resolve)`)
+
+- **CHOICE:** **Basilica Steward**: Ready to deliver the eight Masque invitations across the delegations?
+  - > Deliver the envelopes round the Basilica Close.
+    - [quest step: last]
+    - *Five envelopes land cleanly in the hands of smiling Wardens and envoys. Envelope Six is addressed to 'The Envoy of the Nineteenth Kingdom' — an empty marble plinth.*
+    - *Envelope Seven bears a faded silver name: 'MORWEN VANE'. Kestrel stops dead beside the colonnade as he sees it in your hand.*
+    - **Kestrel** _(sad)_: ...They still print one for her every year, out of habit. Leave it by the Basilica candles. She'd laugh at the gold ink.
+    - *Only Envelope Eight remains — heavy wax seal, your own name penned in Valen Corrigan's steady hand.*
+    - **Basilica Steward** _(happy)_: All eight accounted for — and we'll see you beneath the lanterns tonight. Take these two Rare Candies with the Basilica's thanks.
+    - [quest complete]
+  - > I'll deliver them shortly.
+    - **Basilica Steward** _(neutral)_: Before sunset if you please — the orchestra tunes at dusk.
+
+**Scene `after`** (event: `pf_quest_run(:CR_MASQUE_INVITES, :after)`)
+
+- **Basilica Steward** _(happy)_: The candle beside Morwen's unopened card burned clear till morning.
+
+#### The Chancellor's Other Ledger (`CR_HOLLIS_LEDGER`)
+
+*Chapter 20 · an anonymous petition, the Accord Palace (map 486) · rank 3 · 4 points · unlock `switch(155)`*
+
+An unsigned petition, sealed with all eighteen kingdom seals: Chancellor Hollis keeps a second ledger.
+
+**Quest log steps:** `ask`: Find the Chancellor's second ledger in the Accord Palace. · `choose`: Who gets the ledger?
+
+**Reward:** $12000; +4 pts. **Touches:** Hollis's arrest in the epilogue; ACCORD / MERIDIAN standing.
+
+**Scene `offer`** (event: `pf_quest_run(:CR_HOLLIS_LEDGER, :offer)`)
+
+- *An unsigned parchment rests on the petition desk, stamped carefully with all eighteen kingdom wax seals: 'Chancellor Hollis keeps a second, private ledger behind the blue tapestry in his reception study.'*
+- **Clerk-Superior Fenwright** _(sad)_: ...Ah. You found my unsigned petition. I've left one on that desk every Festival for thirty years waiting for someone brave enough to pick it up.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:CR_HOLLIS_LEDGER, :resolve)`)
+
+- [quest step: choose]
+- *While the palace string quartet plays loud in the ballroom, you slip behind the blue velvet tapestry and pull a bound black account book from Hollis's hidden wall-safe — listing decades of kickbacks, rigged grain levies, and silent Meridian payoffs.*
+- **CHOICE:** You hold Chancellor Hollis's secret second ledger. Who gets it?
+  - > Hand it straight to the Accord Council and Clerk-Superior Fenwright! (Accord+2, Harmony+1)
+    - [effects: ACCORD+2 RES+1]
+    - **Clerk-Superior Fenwright** _(happy)_: Thirty years of waiting — and tonight the handcuffs click! The Crown Treasury awards a $12,000 whistleblower bounty, every copper earned!
+    - [quest complete]
+  - > Publish copies straight to Lantern Hollow's street printers! (Hollow+2)
+    - [effects: HOLLOW+2]
+    - **Clerk-Superior Fenwright** _(shocked)_: Every baker and docker in Crownhaven is reading Hollis's figures over breakfast! Bold — very bold! Here is your $12,000 stipend.
+    - [quest complete]
+  - > Turn it quietly over to Meridian's compliance desk as leverage. (Meridian+2)
+    - [effects: MERIDIAN+2]
+    - **Clerk-Superior Fenwright** _(sad)_: Meridian will bury the pages that name them — though Hollis is still finished. Here's your $12,000 fee.
+    - [quest complete]
+  - > Hide the ledger in your bag for a moment.
+    - **Clerk-Superior Fenwright** _(sad)_: Don't sit on it long — Hollis checks that wall-safe every midnight.
+
+**Scene `after`** (event: `pf_quest_run(:CR_HOLLIS_LEDGER, :after)`)
+
+- **Clerk-Superior Fenwright** _(happy)_: Chancellor Hollis's desk is already being cleared out. Thirty years worth the wait!
+
+#### An Old Man's Errand (`CR_VALENS_ERRAND`)
+
+*Chapter 20 · Valen Corrigan, the Memorial Garden (map 489) · rank 3 · 4 points · unlock `switch(158)`*
+
+Valen asks you, not as Sovereign, to fetch something from the Memorial Garden that he can't bend down to pick up any more.
+
+**Quest log steps:** `ask`: Find the stone Valen means in the Memorial Garden. · `give`: Bring it to him.
+
+**Reward:** PPMAX, VALEN+2; +4 pts. **Touches:** Valen bond (+2) before the Final.
+
+**Scene `offer`** (event: `pf_quest_run(:CR_VALENS_ERRAND, :offer)`)
+
+- **Valen Corrigan** _(sad)_: Not as Sovereign, child — just as an old man whose knees stopped cooperating three winters ago.
+- **Valen Corrigan** _(neutral)_: Down beside the third willow in the Memorial Garden sits a small flat river-stone from AF 290. Would you pick it up and bring it to my bench?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:CR_VALENS_ERRAND, :resolve)`)
+
+- **CHOICE:** **Valen Corrigan**: Step down to the third willow beside the quiet pool?
+  - > Pick up the weathered AF 290 river-stone and bring it to Valen.
+    - [quest step: give]
+    - [se]
+    - *You brush dry willow leaves off the smooth slate marker. Carved shallowly along its rim in silver-filled script is the date 'AF 290' — and your own mother's name.*
+    - *You walk back without asking a single question and lay the warm stone gently into Valen Corrigan's palms.*
+    - **Valen Corrigan** _(sad)_: ...Thank you. Truly... thank you.
+    - *He doesn't explain. He closes his weathered fingers around the stone, watches the garden pool a long quiet moment, and presses a PP Max into your sleeve.*
+    - [quest complete]
+  - > Give me a minute.
+    - **Valen Corrigan** _(neutral)_: I'll stay right here on this bench.
+
+**Scene `after`** (event: `pf_quest_run(:CR_VALENS_ERRAND, :after)`)
+
+- **Valen Corrigan** _(happy)_: Thank you again for my errand, child. Whatever happens on the Arena tomorrow, remember who walked beside you.
+
+#### Hand of the Accord (`CR_ACCORD_CHAMPIONS`)
+
+*Chapter 21 · Clerk-Superior Amadeus Fenwright, the Hall of Petitions (map 496) · rank 5 · 5 points · unlock `switch(160)`*
+
+Answer one petition from every kingdom in a single day. Each is a battle. Each Warden who still speaks to you sends one.
+
+**Quest log steps:** `ask`: Answer the eight kingdom petitions (postgame Warden rematch gauntlet). · `hand`: Receive the Hand of the Accord.
+
+**Reward:** MASTERBALL; +5 pts. **Touches:** Postgame Warden's Gauntlet (S160).
+
+**Scene `offer`** (event: `pf_quest_run(:CR_ACCORD_CHAMPIONS, :offer)`)
+
+- **Clerk-Superior Fenwright** _(happy)_: Champion! The highest post-Festival rite of the Hall of Petitions is open: Hand of the Accord!
+- **Clerk-Superior Fenwright** _(neutral)_: Eight consecutive exhibition bouts — one champion Warden representing each of Velmora's eight Trial Halls, healed cleanly between petitions. Ready to answer all eight?
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:CR_ACCORD_CHAMPIONS, :resolve)`)
+
+- **CHOICE:** **Clerk-Superior Fenwright**: Step onto the Hall of Petitions floor for the 8-Kingdom Warden Gauntlet? (Full heal between bouts.)
+  - > Answer all eight Kingdom Petitions!
+    - **Clerk-Superior Fenwright** _(happy)_: Petition 1 — Elowen's Quiet Way: Warden Celestine!
+    - [trainer battle] LEADER_CELESTINE Celestine (v98) on `:FLOWER_GARDEN`
+      - on won:
+        - [heal]
+        - **Clerk-Superior Fenwright** _(happy)_: Petition 2 — Isenmar's Great Tally: Warden Anja!
+        - [trainer battle] LEADER_ANJA Anja (v98) on `:FROZEN_LAKE`
+          - on won:
+            - [heal]
+            - **Clerk-Superior Fenwright** _(happy)_: Petition 3 — Zenith's Prize Exchange: Warden Rook!
+            - [trainer battle] LEADER_ROOK Rook (v98) on `:NEON_GRID`
+              - on won:
+                - [heal]
+                - **Clerk-Superior Fenwright** _(happy)_: Petition 4 — Nadir's Deep Ledger: Warden Corvin!
+                - [trainer battle] LEADER_CORVIN Corvin (v98) on `:CORROSIVE_MIRE`
+                  - on won:
+                    - [heal]
+                    - **Clerk-Superior Fenwright** _(happy)_: Petition 5 — Ashkaar's Crucible: Warden Sigrun!
+                    - [trainer battle] LEADER_SIGRUN Sigrun (v98) on `:DRAGONS_DEN`
+                      - on won:
+                        - [heal]
+                        - **Clerk-Superior Fenwright** _(happy)_: Petition 6 — Ossaria's Rolls: Warden Sahar!
+                        - [trainer battle] LEADER_SAHAR Sahar (v98) on `:DESERT`
+                          - on won:
+                            - [heal]
+                            - **Clerk-Superior Fenwright** _(happy)_: Petition 7 — Antumbra's Speculum: Warden Ysolde!
+                            - [trainer battle] LEADER_YSOLDE Ysolde (v98) on `:HOLLOW_CATHEDRAL`
+                              - on won:
+                                - [heal]
+                                - **Clerk-Superior Fenwright** _(happy)_: Final Petition — Crownhaven's Accord: Warden Kaito!
+                                - [trainer battle] LEADER_KAITO Kaito (v98) on `:PRISM_ARENA`
+                                  - on won:
+                                    - [quest step: hand]
+                                    - [se]
+                                    - **Clerk-Superior Fenwright** _(happy)_: EIGHT FOR EIGHT! Every kingdom hall stands on its feet! Take the Accord's Master Ball — you are officially Hand of the Accord!
+                                    - [quest complete]
+                                  - on lost:
+                                    - **Clerk-Superior Fenwright** _(sad)_: Kaito held the final gate! Catch your breath and try the gauntlet again anytime.
+                              - on lost:
+                                - **Clerk-Superior Fenwright** _(sad)_: Ysolde's bells rang out! Heal up and re-enter anytime.
+                          - on lost:
+                            - **Clerk-Superior Fenwright** _(sad)_: Sahar's dunes held firm! Regroup and challenge again.
+                      - on lost:
+                        - **Clerk-Superior Fenwright** _(sad)_: Sigrun's dragons proved fierce! Return whenever you're ready.
+                  - on lost:
+                    - **Clerk-Superior Fenwright** _(sad)_: Corvin's mire bogged you down! Re-enter anytime.
+              - on lost:
+                - **Clerk-Superior Fenwright** _(sad)_: Rook shorted out that round! Try again anytime.
+          - on lost:
+            - **Clerk-Superior Fenwright** _(sad)_: Anja's frost held the floor! Warm up and challenge again.
+      - on lost:
+        - **Clerk-Superior Fenwright** _(sad)_: Celestine's opening petition took the win! Re-enter whenever you're ready.
+  - > Let me prepare my Champion team first.
+    - **Clerk-Superior Fenwright** _(neutral)_: All eight halls await your word, Champion.
+
+**Scene `after`** (event: `pf_quest_run(:CR_ACCORD_CHAMPIONS, :after)`)
+
+- **Clerk-Superior Fenwright** _(happy)_: Hand of the Accord — all eight kingdoms still trade stories of your single-day sweep!
+
+#### The Meteor Champion (`CR_LIN`)
+
+*Chapter 22 · a petition in a hand nobody recognises, Ferrow Lighthouse (map 105) · rank 4 · 5 points · unlock `switch(160)`*
+
+A petition arrives from nowhere: 'Come back to where you landed.'
+
+**Quest log steps:** `ask`: Go back to Ferrow's Landing lighthouse. · `fight`: She is waiting at the lamp.
+
+**Reward:** ABILITYPATCH; +5 pts. **Touches:** CAMEOS.md #8 (FESTIVAL_LIN superboss).
+
+**Scene `offer`** (event: `pf_quest_run(:CR_LIN, :offer)`)
+
+- *An unsealed sheet of stiff black card sits beneath the Ferrow Lighthouse lamp: 'Come back to where you landed. Bring your real six. — L.'*
+- **Lin** _(neutral)_: Took you long enough. Nice little region you pulled back from the brink — let's see if you actually earned the crown, or just got lucky.
+- [quest accepted]
+- [continue: resolve]
+
+**Scene `resolve`** (event: `pf_quest_run(:CR_LIN, :resolve)`)
+
+- **CHOICE:** **Lin**: Ready to face the Meteor Champion at Level 100 beneath the lighthouse lamp?
+  - > Face Lin in battle!
+    - [quest step: fight]
+    - [trainer battle] FESTIVAL_LIN Lin (v1) on `:PRISM_ARENA`
+      - on won:
+        - **Lin** _(happy)_: ...Heh. Alright. Not lucky at all. Keep that edge — worlds like yours don't stay quiet for long.
+        - *She flicks a gleaming Ability Patch cleanly into your palm and steps back into the lighthouse sea-mist.*
+        - [quest complete]
+      - on lost:
+        - **Lin** _(neutral)_: That's it? Come back up the stairs when your team can actually take a hit.
+  - > Give me a minute to check my team.
+    - **Lin** _(neutral)_: Sure. The fog's nice up here anyway.
+
+**Scene `after`** (event: `pf_quest_run(:CR_LIN, :after)`)
+
+- **Lin** _(happy)_: Not many champions take a set off me on the first stairhead. See you in the next world.
 
 #### Ruin Post-Game: The Unimprinted Remnant (`RUIN_CT_VEIL_REMNANT`)
 

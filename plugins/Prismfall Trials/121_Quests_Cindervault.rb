@@ -283,7 +283,7 @@ tr.quest(:AS_TRIAL_OF_TRUTH, {
 # the Ashkaar way, by sparring it three times on the roost floor (it grows each time; the third spar it is a Vibrava).
 tr.quest(:AS_AFRAID_OF_HEIGHTS, {
   :trial => :ASHKAAR, :title => "Afraid of Heights", :giver => "Recruit Tamm", :map => 248, :where => "the Dragon Roosts, Pyre Keep",
-  :rank => 2, :points => 3, :rec_level => 40, :chapter => 8, :unlock => "badges >= 6", :board => true,
+  :rank => 2, :points => 3, :rec_level => 40, :chapter => 8, :unlock => "badges >= 8", :board => true,
   :tags => [:comedy, :training, :event_mon],
   :summary => "A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years.",
   :steps => { :train => "Spar with Tamm's Trapinch on the roost floor until it's ready (three spars).",

@@ -25,10 +25,10 @@ from collections import defaultdict, OrderedDict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-# ---- design config (mirror of 2026-12-07 Story Reboot & 001_Config.rb) ------
-GYM_CAPS = [20, 30, 35, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90]
+# ---- design config (mirror of 001_Config.rb: the 2026-12-07 reboot's caps, the 2026-12-14 order) ------
+GYM_CAPS = [25, 35, 40, 44, 48, 52, 56, 58, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90]
 FESTIVAL_CAP, POSTGAME_CAP, POSTGAME_SEG = 95, 100, 19
-UNLOCK = {"OldRod": 0, "GoodRod": 3, "SuperRod": 10, "RockSmash": 2, "Water": 6}  # badges
+UNLOCK = {"OldRod": 0, "GoodRod": 3, "SuperRod": 10, "RockSmash": 2, "Water": 6}  # badges (FIELD_MOVE_BADGES)
 VERSION_MIN_BADGES = {1: 12, 3: POSTGAME_SEG}   # 1 = Bleed-spread (Act IV+), 2 = Ruin Route, 3 = postgame
 KINGDOM_TYPES = {"Elowen": {"FAIRY", "GRASS", "BUG", "NORMAL"}, "Antumbra": {"GHOST", "PSYCHIC", "DARK"},
                  "Isenmar": {"WATER", "ICE"}, "Ashkaar": {"FIRE", "DRAGON"}, "Ossaria": {"GROUND", "ROCK"},

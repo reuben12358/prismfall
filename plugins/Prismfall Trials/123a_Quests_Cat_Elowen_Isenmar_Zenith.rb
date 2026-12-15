@@ -393,7 +393,7 @@ tr.quest(:IS_SAGA_OF_THE_ICE, {
 tr.quest(:ZE_LOWLIGHT_LAMPS, {
   :trial => :ZENITH, :title => "Ten Years of Light", :giver => "a Lowlight lamp-tender", :map => 608,
   :where => "the Lowlight (Shattered)", :rank => 2, :points => 3, :rec_level => 28, :chapter => 6,
-  :unlock => "switch(114)", :board => true, :tags => [:kindness, :bleed, :event_mon],
+  :unlock => "switch(114) && badges >= 12", :board => true, :tags => [:kindness, :bleed, :event_mon],
   :summary => "After the Shatter, someone has been lighting small lamps at the feet of the glassed people. Nobody admits to it.",
   :steps => { :ask => "Find who lights the Lowlight lamps.",
               :shrine => "Visit Dex's shrine at dusk." },

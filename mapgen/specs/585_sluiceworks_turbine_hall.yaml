@@ -30,12 +30,12 @@ events:
     trigger: action
     step_anime: true
     commands:
-    - {comment: 'Condition: badges >= 9'}
+    - {comment: 'Condition: badges >= 8'}
     - {se: Cries/ROTOM}
     - The old Meridian control desk crackles violet — a grinning Rotom bursts straight out of the dead voltmeter!
     - {script: 'setBattleRule("field", :SCRAPYARD)
 
-        WildBattle.start(:ROTOM, 58) if $player.badge_count >= 9'}
+        WildBattle.start(:ROTOM, 58) if $player.badge_count >= 8'}
     - selfswitch: [A, true]
   - cond: {self: A}
     commands: []

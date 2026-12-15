@@ -202,9 +202,13 @@ events:
         - {script: 'pfm_set(:manor_scene_1)'}
         - selfswitch: [A, true]
       - - '"WRONG PLAY!" The ghost''s Pokémon lunges out of the dark!'
-        - {script: 'WildBattle.start(:GASTLY, 13)'}
+        - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 12   # line floor
+
+            WildBattle.start(:GASTLY, 13)'}
       - - '"LINE?! Off with them!"'
-        - {script: 'WildBattle.start(:GASTLY, 13)'}
+        - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 12   # line floor
+
+            WildBattle.start(:GASTLY, 13)'}
   - cond: {self: A}
     commands: [Only a cold spot where the actor stood.]
 - type: event
@@ -221,9 +225,13 @@ events:
         - {script: 'pfm_set(:manor_scene_2)'}
         - selfswitch: [A, true]
       - - '"HOW DARE YOU."'
-        - {script: 'WildBattle.start(:MISDREAVUS, 13)'}
+        - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 8   # line floor
+
+            WildBattle.start(:MISDREAVUS, 13)'}
       - - '"A mime? In MY production?"'
-        - {script: 'WildBattle.start(:MISDREAVUS, 13)'}
+        - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 8   # line floor
+
+            WildBattle.start(:MISDREAVUS, 13)'}
   - cond: {self: A}
     commands: [A faint scent of greasepaint lingers.]
 - type: event
@@ -240,9 +248,13 @@ events:
         - {script: 'pfm_set(:manor_scene_3)'}
         - selfswitch: [A, true]
       - - '"EMPTY?!"'
-        - {script: 'WildBattle.start(:DUSKULL, 13)'}
+        - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 12   # line floor
+
+            WildBattle.start(:DUSKULL, 13)'}
       - - '"Props are NOT for keeping!"'
-        - {script: 'WildBattle.start(:DUSKULL, 13)'}
+        - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 12   # line floor
+
+            WildBattle.start(:DUSKULL, 13)'}
   - cond: {self: A}
     commands: [Freshly turned earth on the conservatory tiles.]
 - type: event

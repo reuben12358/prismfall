@@ -283,8 +283,11 @@ Battle::ItemEffects::DamageCalcFromTarget.add(:NEONFIN,
   })
 Battle::ItemEffects::DamageCalcFromTarget.add(:QUAKEWHISKER,
   proc { |item, user, target, move, mults, power, type|
-    # its mud coat: Grass hits it for neutral damage, not four times over
-    mults[:final_damage_multiplier] *= 0.25 if Prismfall::Relics.holds?(target, item) && type == :GRASS
+    # its mud coat: Grass hits it for neutral damage, whatever the weakness was (4x on the Water/Ground Whiscash,
+    # 2x on the Velmoran Water/Electric one); a fixed x0.25 would make the Velmoran form resist Grass
+    next if !Prismfall::Relics.holds?(target, item) || type != :GRASS
+    eff = (move.pbCalcTypeMod(type, user, target) rescue Effectiveness.calculate(type, *target.pbTypes(true)))
+    mults[:final_damage_multiplier] /= eff if eff > Effectiveness::NORMAL_EFFECTIVE_MULTIPLIER
   })
 Battle::ItemEffects::DamageCalcFromTarget.add(:OLDWORLDSCALE,
   proc { |item, user, target, move, mults, power, type|

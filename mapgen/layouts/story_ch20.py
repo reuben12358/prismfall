@@ -351,7 +351,8 @@ KAITO_QF_CMDS = [
     '\\pf[KAITO,neutral,,Warden Kaito (Festival Veteran)]Kaito: After Marrowgate — after you stood beside me in Lucent instead of letting me hide behind my jaw-scar — you\'re the only trainer in Velmora I owe an honest fight.',
     '\\pf[KAITO,angry,,Warden Kaito (Festival Veteran)]Kaito: Everything I\'ve got! Stand up one more time, kid!',
     S('setBattleRule("field", :COLOSSEUM) if defined?(FieldEffects)'),
-    IF('(TrainerBattle.start(:LEADER_KAITO, "Kaito", 100) ? true : false)', [
+    # [Claude 2026-12-14] was v100: the Hard copy of his Lv 15-20 Ferrow's Landing rookies; v92 is his Festival team
+    IF('(TrainerBattle.start(:LEADER_KAITO, "Kaito", 92) ? true : false)', [
         S('Pokemon.play_cry(:LUCARIO) rescue nil'),
         '\\pf[KAITO,happy,,Warden Kaito (Festival Veteran)]Kaito: Ha! Knocked my whole veteran line flat — and Sawk\'s still trying to figure out how you cracked his belt!',
         '\\pf[KAITO,neutral,,Warden Kaito (Festival Veteran)]Kaito: A fist is a promise, \\PN. And an open hand is the harder half. Go finish what we started on Elowen Coast.',

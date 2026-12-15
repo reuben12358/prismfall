@@ -1,13 +1,14 @@
-"""stages.py - what a map's `segment` (design/maps.json) means since the 2026-12-07 reboot.
+"""stages.py - what a map's `segment` (design/maps.json) means.
 
-Segments number the stretches of the story by the gym order before the reboot (Saltmere 0, Briarwick 1 ... Ironreach 7,
-Verdance 8) and still set each map's wild levels. The reboot put Kaito's Gym 1 in Ferrow's Landing (segment 0) ahead
-of the rest, so a stretch from 1 to 7 now leads to the gym two numbers on (Briarwick, segment 1, to Tamsin's Gym 3)
-and is walked holding one more badge; from Verdance (8) on nothing moved. Acts follow design/CHAPTER_BEATS.md and
-maps.json's `act`: I = segments 0-3 (Ferrow's Landing to Lumen), II = 4-7 (Duneholt to Ironreach), III = 8-11
-(Verdance to Lucent), IV = 12-15 (Cragholm to Underveil), V = 16-18 (Gloaming, Wyrmrest, the Festival), 19 = post-game.
+Segments number the stretches of the story by the gym order: a stretch is walked holding `segment` badges and leads to
+gym segment + 1 (Saltmere 0 -> Dorian's Gym 1, Briarwick 1 -> Tamsin's Gym 2 ... Ironreach 7 -> Kaito's Gym 8,
+Verdance 8 -> Juno's Gym 9). The 2026-12-07 reboot had put Kaito's Gym 1 in Ferrow's Landing ahead of the rest; on
+2026-12-14 Reuben moved him back to Ironreach as Gym 8 and made Dorian Gym 1 (cap 25), so segments mean badges held
+again. Acts follow design/CHAPTER_BEATS.md and maps.json's `act`: I = segments 0-3 (Ferrow's Landing to Lumen),
+II = 4-7 (Duneholt to Ironreach), III = 8-11 (Verdance to Lucent), IV = 12-15 (Cragholm to Underveil),
+V = 16-18 (Gloaming, Wyrmrest, the Festival), 19 = post-game.
 """
-GYM_CAPS = [20, 30, 35, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90]
+GYM_CAPS = [25, 35, 40, 44, 48, 52, 56, 58, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90]
 FESTIVAL_CAP, POSTGAME_CAP, POSTGAME = 95, 100, 19
 ACTS = {1: 'Act I', 2: 'Act II', 3: 'Act III', 4: 'Act IV', 5: 'Act V', 6: 'post-game'}
 
@@ -16,15 +17,13 @@ def next_gym(seg):
     """the gym (1-18) the stretch leads to; 19 = the Festival, 20 = post-game"""
     if seg is None or seg >= POSTGAME: return 20
     if seg >= 18: return 19
-    if seg == 0: return 1
-    return seg + 2 if seg <= 7 else seg + 1
+    return seg + 1
 
 
 def badges_held(seg):
-    """the badges a player normally holds in that stretch (Saltmere, though walked after Kaito, opens with none)"""
+    """the badges a player normally holds in that stretch"""
     if seg is None or seg >= POSTGAME: return 18
-    if seg == 0: return 0
-    return seg + 1 if seg <= 7 else seg
+    return seg
 
 
 def stage_for_badges(k):

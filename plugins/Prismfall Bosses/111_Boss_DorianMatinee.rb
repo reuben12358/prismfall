@@ -8,8 +8,8 @@
 # Grand Stage pairing: Relic Song gets the Normal boost only (102_Field_GrandStage.rb
 # :not_moves), so a Standing Ovation Relic Song can't double-stack.
 #
-# 2026-12-11: a two-bar "Act Two" (Pirouette Forme at the break) was tried and taken out the same day: Gym 2 is in
-# Act I, and Reuben: "no fights before ending of act 1 needs shields unless its a singular boss pokemon, we need to
+# 2026-12-11: a two-bar "Act Two" (Pirouette Forme at the break) was tried and taken out the same day: his gym is in
+# Act I (Gym 1 again since 2026-12-14), and Reuben: "no fights before ending of act 1 needs shields unless its a singular boss pokemon, we need to
 # ease people into the game". One bar on every difficulty, as Gemini designed it.
 #===============================================================================
 Prismfall::Bosses.register(:DORIAN_MELOETTA_MATINEE, {
@@ -24,7 +24,7 @@ Prismfall::Bosses.register(:DORIAN_MELOETTA_MATINEE, {
   },
   :intro       => ["Dorian: \"Easy now, my dear - save the Grand Finale for Crownhaven!\"",
                    "Meloetta tempers her cadence for the Saltmere Matinee!"],
-  :description => "Gym 2 Dorian's ace Meloetta tuned for Cap 30 (x0.92 / Hard x0.95 / Casual x0.82); never Festival or Pageant"
+  :description => "Gym 1 Dorian's ace Meloetta tuned for Cap 25 (x0.92 / Hard x0.95 / Casual x0.82); never Festival or Pageant"
 })
 
 Prismfall::Bosses.register_trainer_boss(:DORIAN_GYM1_MELOETTA, {

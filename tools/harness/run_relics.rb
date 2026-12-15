@@ -29,9 +29,9 @@ def section(title)
   puts "", "== #{title}"
 end
 
-def mk(species, level, moves, item = nil, ability: nil, form: 0)
+def mk(species, level, moves, item = nil, ability: nil, form: nil)
   p = Pokemon.new(species, level)
-  p.form = form if form != 0
+  p.form = form if form
   GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
   p.forget_all_moves
   moves.each { |m| p.learn_move(m) }
@@ -137,9 +137,9 @@ def wall(species = :WAILORD, moves = [:SPLASH], item = nil, ability: :CLEARBODY)
 end
 
 # Damage one move does in round 1, with and without the relic: returns [with, without].
-def compare(sp, move, relic, target: nil, field: :MEADOW, level: 50, at_start: nil, mine_mod: nil)
+def compare(sp, move, relic, target: nil, field: :MEADOW, level: 50, at_start: nil, mine_mod: nil, form: nil)
   out = [relic, nil].map do |it|
-    me = mk(sp, level, [move], it)
+    me = mk(sp, level, [move], it, form: form)
     mine_mod&.call(me)
     god(me, :speed => 999)
     rows, = duel("#{sp} #{move} #{it || 'no relic'}", me, target ? target.call : wall, [move], [:SPLASH],
@@ -150,9 +150,9 @@ def compare(sp, move, relic, target: nil, field: :MEADOW, level: 50, at_start: n
 end
 
 # Damage taken in round 1 from the foe's move, with and without the relic.
-def compare_taken(sp, relic, foe_sp, foe_move, field: :MEADOW, ability: nil)
+def compare_taken(sp, relic, foe_sp, foe_move, field: :MEADOW, ability: nil, form: nil)
   [relic, nil].map do |it|
-    me = god(mk(sp, 50, [:SPLASH], it, ability: ability), :speed => 1)
+    me = god(mk(sp, 50, [:SPLASH], it, ability: ability, form: form), :speed => 1)
     foe = god(mk(foe_sp, 50, [foe_move], nil, ability: :CLEARBODY), :speed => 999)
     rows, = duel("#{sp} takes #{foe_move} #{it || 'no relic'}", me, foe, [:SPLASH], [foe_move], :field => field)
     rows[0] ? rows[0][0] : 0
@@ -177,9 +177,13 @@ check("relics can't be bought or sold", REL::SPECIES.keys.all? { |i| GameData::I
 #===============================================================================
 section("2. Rules")
 #===============================================================================
-w, wo = compare(:NOCTOWL, :HYPERVOICE, :NIGHTWATCHFEATHER)
+# Forms pinned: a player's Noctowl is born Velmoran (form 1) once there is a player, and the first Pokémon here is
+# made before the harness has one, so an unpinned pair compares a Normal-type Noctowl with a Dark/Psychic one.
+w, wo = compare(:NOCTOWL, :HYPERVOICE, :NIGHTWATCHFEATHER, form: 0)
 check("Noctowl with its feather: Sp. Atk x1.5 (Hyper Voice #{w} vs #{wo})", near(w.to_f / wo, 1.5), [w, wo].inspect)
-w, wo = compare(:HOOTHOOT, :HYPERVOICE, :NIGHTWATCHFEATHER)
+w, wo = compare(:NOCTOWL, :HYPERVOICE, :NIGHTWATCHFEATHER, form: 1)
+check("Velmoran Noctowl with the feather: Sp. Atk x1.5 too (Hyper Voice #{w} vs #{wo})", near(w.to_f / wo, 1.5), [w, wo].inspect)
+w, wo = compare(:HOOTHOOT, :HYPERVOICE, :NIGHTWATCHFEATHER, form: 0)
 check("Hoothoot holding Noctowl's feather gets nothing (#{w} vs #{wo})", w == wo, [w, wo].inspect)
 
 seen = {}
@@ -312,8 +316,11 @@ t, to = compare_taken(:LUMINEON, :NEONFIN, :ALAKAZAM, :PSYCHIC)
 check("Lumineon's Sp. Def x1.3 (takes #{t} vs #{to})", near(to.to_f / t, 1.3, 0.05), [t, to].inspect)
 
 # Whiscash
-t, to = compare_taken(:WHISCASH, :QUAKEWHISKER, :SCEPTILE, :ENERGYBALL, ability: :OBLIVIOUS)
+t, to = compare_taken(:WHISCASH, :QUAKEWHISKER, :SCEPTILE, :ENERGYBALL, ability: :OBLIVIOUS, form: 0)
 check("Whiscash takes Grass for normal damage, a quarter of x4 (#{t} vs #{to})", near(to.to_f / t, 4.0, 0.05), [t, to].inspect)
+# the Velmoran form (Water/Electric) is only x2 weak to Grass: the whisker makes that neutral too, not a resistance
+t, to = compare_taken(:WHISCASH, :QUAKEWHISKER, :SCEPTILE, :ENERGYBALL, ability: :OBLIVIOUS, form: 1)
+check("Velmoran Whiscash takes Grass for normal damage, a half of x2 (#{t} vs #{to})", near(to.to_f / t, 2.0, 0.05), [t, to].inspect)
 w, wo = compare(:WHISCASH, :EARTHQUAKE, :QUAKEWHISKER)
 check("Whiscash's Earthquake x1.5 x1.2 = x1.8 (#{w} vs #{wo})", near(w.to_f / wo, 1.8, 0.05), [w, wo].inspect)
 w, wo = compare(:WHISCASH, :WATERFALL, :QUAKEWHISKER)

@@ -159,12 +159,12 @@ module Prismfall
       return list.last
     end
 
-    # Act I (Prologue - Ch5, Gyms 1-4) eases players in: no trainer fight there has shields. A rule whose boss would
+    # Act I (Prologue - Ch5, Gyms 1-3: Dorian, Tamsin, Marisol; Rook opens Act II) eases players in: no trainer fight there has shields. A rule whose boss would
     # have more than one bar is skipped; a one-bar rule (Dorian's Matinee, which holds Meloetta back) still applies.
     # Lone wild bosses (the Glass Matriarch, the event bosses) keep their bars. Reuben, 2026-12-11: "no fights before
     # ending of act 1 needs shields unless its a singular boss pokemon, we need to ease people into the game".
     ACT_ONE_LAST_CHAPTER = 5
-    ACT_ONE_GYMS = 4
+    ACT_ONE_GYMS = 3   # 2026-12-14: Dorian is Gym 1 again and Kaito Gym 8 (was 4 with Kaito as Gym 1)
 
     def self.act_one?
       ch = (defined?(Prismfall::MainQuest) ? Prismfall::MainQuest.chapter : 0) rescue 0

@@ -109,17 +109,19 @@ check("...and no second bar on Standard", rows.none? { |x| x[0] }, rows.last(2).
 r, log, rows = gym(:LEADER_SAHAR, "Sahar", difficulty: :STANDARD) { |bt, _f, _m| bt.pbWeather }
 check("Sahar on Hard gets the sigil, on Standard the last stand (no second bar)", rows.none? { |x| x[0] } && log.text.include?("buried worse than you"), "")
 
-section("3b. Act I: no shields in trainer fights (Prologue-Ch5, Gyms 1-4)")
-r, log, rows = gym(:LEADER_MARISOL, "Marisol", :THUNDERBOLT, badges: 3) { |bt, _f, _m| bt.pbWeather }
-check("Marisol (Gym 4) on Hard with three badges: her ace has no shield", rows.none? { |x| x[0] } && !log.text.include?("tide turns"), rows.last(2).inspect)
-r, log, rows = gym(:LEADER_KAITO, "Kaito", badges: 0) { |_bt, _f, _m| nil }
-check("Kaito (Gym 1) on Hard: no shield", rows.none? { |x| x[0] }, rows.last(2).inspect)
+section("3b. Act I: no shields in trainer fights (Prologue-Ch5, Gyms 1-3)")
+r, log, rows = gym(:LEADER_MARISOL, "Marisol", :THUNDERBOLT, badges: 2) { |bt, _f, _m| bt.pbWeather }
+check("Marisol (Gym 3) on Hard with two badges: her ace has no shield", rows.none? { |x| x[0] } && !log.text.include?("tide turns"), rows.last(2).inspect)
+r, log, rows = gym(:LEADER_TAMSIN, "Tamsin", :FLAMETHROWER, badges: 1) { |_bt, _f, _m| nil }
+check("Tamsin (Gym 2) on Hard with one badge: no shield", rows.none? { |x| x[0] }, rows.last(2).inspect)
+r, log, rows = gym(:LEADER_KAITO, "Kaito", badges: 7) { |_bt, _f, _m| nil }
+check("Kaito (Gym 8, Act II) on Hard with seven badges: the Colosseum sigil", r && log.text.include?("The Colosseum chants"), rows.last(2).inspect)
 r, log, rows = gym(:LEADER_BRANN, "Brann", difficulty: :STANDARD) { |bt, _f, _m| bt.pbWeather }
 check("Brann (locked): no last stand on Standard", log.errors.empty? && !log.text.include?(Prismfall::Bosses::Sigils::LAST_STANDS.values.first), "")
 
-section("4. Dorian's Matinee (Gym 2, Act I): one bar on every difficulty")
+section("4. Dorian's Matinee (Gym 1, Act I): one bar on every difficulty")
 [:STANDARD, :HARD].each do |d|
-  r, log, rows = gym(:LEADER_DORIAN, "Dorian", difficulty: d, badges: 1) { |_bt, foe, _m| foe.form }
+  r, log, rows = gym(:LEADER_DORIAN, "Dorian", difficulty: d, badges: 0) { |_bt, foe, _m| foe.form }
   st = rows.map { |x| x[0] }.compact
   check("#{d}: the Matinee still holds Meloetta back, with no second bar", st.all? { |b| b == 1 } && !log.text.include?("Act Two"), rows.last(2).inspect)
 end

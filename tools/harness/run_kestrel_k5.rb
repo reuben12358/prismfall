@@ -39,11 +39,11 @@ def assert_eq(label, actual, expected)
   puts "[PASS] #{label}"
 end
 
-# 2. Verify locked 2026-12-07 Gym 1-18 order & exact level caps
-expected_caps = [20, 30, 35, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90]
+# 2. Verify the Gym 1-18 order (2026-12-14: Dorian 1, Kaito back to 8) & exact level caps
+expected_caps = [25, 35, 40, 44, 48, 52, 56, 58, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90]
 assert_eq("Gym 1-18 exact caps", Prismfall::GYMS.map { |g| g[:cap] }, expected_caps)
-assert_eq("Gym 1 is Kaito (Fighting, Cap 20)", [Prismfall::GYMS[0][:trainer_type], Prismfall::GYMS[0][:cap]], [:LEADER_KAITO, 20])
-assert_eq("Gym 2 is Dorian (Normal, Cap 30)", [Prismfall::GYMS[1][:trainer_type], Prismfall::GYMS[1][:cap]], [:LEADER_DORIAN, 30])
+assert_eq("Gym 1 is Dorian (Normal, Cap 25)", [Prismfall::GYMS[0][:trainer_type], Prismfall::GYMS[0][:cap]], [:LEADER_DORIAN, 25])
+assert_eq("Gym 8 is Kaito (Fighting, Ironreach, Cap 58)", [Prismfall::GYMS[7][:trainer_type], Prismfall::GYMS[7][:city], Prismfall::GYMS[7][:cap]], [:LEADER_KAITO, "Ironreach", 58])
 assert_eq("Gym 18 is Sigrun (Dragon, Cap 90)", [Prismfall::GYMS[17][:trainer_type], Prismfall::GYMS[17][:cap]], [:LEADER_SIGRUN, 90])
 assert_eq("Festival Cap is 95", Prismfall::FESTIVAL_CAP, 95)
 assert_eq("Champion Finale Cap is 100", Prismfall::FESTIVAL_FINALE_CAP, 100)

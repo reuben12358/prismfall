@@ -67,16 +67,17 @@ MANUAL_PREVO = {"KINGAMBIT": "BISHARP", "ANNIHILAPE": "PRIMEAPE", "FARIGIRAF": "
                 "BASCULEGION": "BASCULIN"}
 
 # --- SPINE data (LOCKED) ------------------------------------------------------
-# gym number -> (trainer type, trainer name, level cap) — 2026-12-07 Story Reboot LOCKED
+# gym number -> (trainer type, trainer name, level cap) — 2026-12-07 Story Reboot caps; 2026-12-14 order (Dorian Gym 1 at
+# cap 25, Kaito back to Ironreach as Gym 8 at cap 58; plugins/Prismfall Core/001_Config.rb GYMS)
 WARDENS = OrderedDict([
-    (1, ("LEADER_KAITO", "Kaito", 20)),
-    (2, ("LEADER_DORIAN", "Dorian", 30)),
-    (3, ("LEADER_TAMSIN", "Tamsin", 35)),
-    (4, ("LEADER_MARISOL", "Marisol", 40)),
-    (5, ("LEADER_ROOK", "Rook", 44)),
-    (6, ("LEADER_SAHAR", "Sahar", 48)),
-    (7, ("LEADER_CORVIN", "Corvin", 52)),
-    (8, ("LEADER_BRANN", "Brann", 56)),
+    (1, ("LEADER_DORIAN", "Dorian", 25)),
+    (2, ("LEADER_TAMSIN", "Tamsin", 35)),
+    (3, ("LEADER_MARISOL", "Marisol", 40)),
+    (4, ("LEADER_ROOK", "Rook", 44)),
+    (5, ("LEADER_SAHAR", "Sahar", 48)),
+    (6, ("LEADER_CORVIN", "Corvin", 52)),
+    (7, ("LEADER_BRANN", "Brann", 56)),
+    (8, ("LEADER_KAITO", "Kaito", 58)),
     (9, ("LEADER_JUNO", "Juno", 60)),       # J3: rival-versioned (30/31/32)
     (10, ("LEADER_ANJA", "Anja", 64)),
     (11, ("LEADER_ODESSA", "Odessa", 68)),
@@ -640,8 +641,9 @@ def validate_scheme(trainers, types, rep):
             return None
         return by_key[key]
 
-    # Wardens (Reborn/Rejuv over-cap curve from Gym 6 onward: +1 G6-8, +2 G9-13, +3 G14-17, +4 G18 Std; +1 further Hard)
-    overcap_std = {6: 1, 7: 1, 8: 1, 9: 2, 10: 2, 11: 2, 12: 2, 13: 2, 14: 3, 15: 3, 16: 3, 17: 3, 18: 4}
+    # Wardens (Reborn/Rejuv over-cap curve from Sahar onward: +1 G5-8, +2 G9-13, +3 G14-17, +4 G18 Std; +1 further Hard;
+    # 2026-12-14: Sahar, Corvin and Brann keep the +1 they had as Gyms 6-8 under the reboot's order, Kaito joins at 8)
+    overcap_std = {5: 1, 6: 1, 7: 1, 8: 1, 9: 2, 10: 2, 11: 2, 12: 2, 13: 2, 14: 3, 15: 3, 16: 3, 17: 3, 18: 4}
     for gym, (tt, nm, cap) in WARDENS.items():
         if tt not in types:
             rep.err("scheme", "trainer type %s missing from trainer_types.txt" % tt)

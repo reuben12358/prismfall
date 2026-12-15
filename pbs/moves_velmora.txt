@@ -112,3 +112,68 @@ FunctionCode = None
 Flags = CanProtect,CanMirrorMove,Sound
 Description = The user rings its bell-tuned wings like the evening bells of the Basilica. The toll strikes every opposing Pokemon.
 #-------------------------------
+[SILTSHOCK]
+Name = Silt Shock
+Type = ELECTRIC
+Category = Special
+Power = 75
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = LowerTargetAccuracy1
+Flags = CanProtect,CanMirrorMove
+EffectChance = 30
+Description = The user stirs up the riverbed and charges the silt. The cloud may also lower the target's accuracy.
+#-------------------------------
+[OWLSVIGIL]
+Name = Owl's Vigil
+Type = DARK
+Category = Special
+Power = 80
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = LowerTargetSpDef1
+Flags = CanProtect,CanMirrorMove
+EffectChance = 20
+Description = The user stares, unblinking, out of the dark. The gaze may also lower the target's Sp. Def.
+#-------------------------------
+[CINDERBLOOM]
+Name = Cinder Bloom
+Type = FIRE
+Category = Special
+Power = 80
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = BurnTarget
+Flags = CanProtect,CanMirrorMove
+EffectChance = 20
+Description = The user opens in a burst of glowing seeds that smoulder where they land. This may also leave the target with a burn.
+#-------------------------------
+[FROSTWALTZ]
+Name = Frost Waltz
+Type = ICE
+Category = Special
+Power = 75
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = LowerTargetSpeed1
+Flags = CanProtect,CanMirrorMove,Dance
+EffectChance = 100
+Description = The user glides around the target in a slow, freezing waltz. This also lowers the target's Speed.
+#-------------------------------
+[MIASMANOTE]
+Name = Miasma Note
+Type = POISON
+Category = Special
+Power = 75
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = PoisonTarget
+Flags = CanProtect,CanMirrorMove,Sound
+EffectChance = 30
+Description = The user sings one low note through the bad air of the deep mines. This may also poison the target.
+#-------------------------------

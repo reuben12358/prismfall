@@ -18,7 +18,7 @@
 #   - Side quests (Prismfall Trials): every trainer fought while one of the quest's scenes runs (its :trainer and
 #     :gauntlet steps, the Octave's chained battles, anything else a scene starts). Home = the cap in the quest's
 #     :chapter ("story chapter it first becomes reachable in"), or the cap its :unlock "badges >= N" gives if that is
-#     later. Bob of Lantern Isle is SQ_BOB, Chapter 9: Lv 56.
+#     later. Bob of Lantern Isle is SQ_BOB, Chapter 9: Lv 58.
 #   - Cameo fights (Prismfall.cameo_battle): the home of the side quest that fights that cameo, or, for a cameo no
 #     quest fights, the first cap at or above the cameo's top level.
 #
@@ -33,7 +33,7 @@
 module Prismfall
   module CapLock
     ENABLED              = true
-    ACT_TWO_GYM          = 5   # Rook, the first Act II Warden
+    ACT_TWO_GYM          = 4   # Rook (Gym 4 since 2026-12-14), the first Act II Warden
     ACT_ONE_LAST_CHAPTER = 5   # same as Prismfall::Bosses::ACT_ONE_LAST_CHAPTER
 
     @stack = []    # [home cap, chapter] of the optional fights running, innermost last
@@ -58,14 +58,17 @@ module Prismfall
       return GYMS[[n, 0].max][:cap]
     end
 
-    # The cap you hold in a chapter (design/WALKTHROUGH.md, "Level caps"): Chapters 1-4 end at Gyms 1-4, Chapter 5
-    # has no gym (Rook is next), Chapters 6-19 end at Gyms 5-18, 20-21 are the Festival, 22 on is after the Champion.
+    # The cap you hold in a chapter (design/WALKTHROUGH.md, "Level caps"), by where its gym is fought (2026-12-14
+    # order): Chapters 1-2 lead to Dorian (Gym 1, in Saltmere at the end of Ch2), 3 to Tamsin, 4 to Marisol, 5 and 6
+    # open on Rook (the Lumen Shatter, then the Darkened Lumen; Sahar is fought later in Ch6), 7 Corvin, 8 Brann,
+    # 9 Kaito (Ironreach), 10-19 Juno to Sigrun; 20-21 are the Festival, 22 on is after the Champion.
     def self.chapter_cap(chapter)
       c = chapter.to_i
       return nil if c <= 0
       return FESTIVAL_FINALE_CAP if c >= 22
       return FESTIVAL_CAP if c >= 20
-      return Prismfall.gym((c <= 4) ? c : [c - 1, ACT_TWO_GYM].max)[:cap]
+      gym = (c <= 2) ? 1 : (c <= 4) ? c - 1 : (c <= 6) ? ACT_TWO_GYM : c - 1
+      return Prismfall.gym(gym)[:cap]
     end
 
     # The first cap at or above a level.

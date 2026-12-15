@@ -421,10 +421,10 @@ def TEAMLINE(spec):
 
 # ---------------------------------------------------------------- quests
 # Reboot Chapter routing for quests whose pre-reboot :chapter tag predated the Ch5-Ch9 shift:
-#   Ch6 = Darkened Lumen (Gym 5 Rook)
-#   Ch7 = Duneholt (Gym 6 Sahar)
-#   Ch8 = Mirefen (Gym 7 Corvin)
-#   Ch9 = Cindervault (Gym 8 Brann) + Ironreach Conclave
+#   Ch6 = Darkened Lumen (Gym 4 Rook)
+#   Ch7 = Duneholt (Gym 5 Sahar)
+#   Ch8 = Mirefen (Gym 6 Corvin)
+#   Ch9 = Cindervault (Gym 7 Brann) + Ironreach Conclave (Gym 8 Kaito)
 QUEST_CH_REBOOT = {
     'OS_OCTAVE_NOON_BELL': 7, 'OS_KEVIN': 7, 'OS_RIDDLE_CARAVAN': 7,
     'OS_TOMB_FREIGHT': 7, 'OS_UNOWN_MURALS': 7,

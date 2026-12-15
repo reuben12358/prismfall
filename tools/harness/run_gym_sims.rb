@@ -20,6 +20,7 @@
 # Six Pokemon from Gym 1 on, as BALANCE.md section 9 (PRISM_SMALL_EARLY=1: 3 at Gym 1, 4 at Gym 2, 5 at Gyms 3-4).
 # Standard; WR4's healing items in the Bag.
 #   PRISM_GYMS=1,2,3   PRISM_SEEDS=12   PRISM_STYLES=TYPICAL,PREPARED   PRISM_FLOORS=0 (no band floors: the baseline)
+#   PRISM_DESIGN_DIR=dir (pokemon_by_badge.csv and pokemon_strength.csv from there, e.g. git show 99a10d0:design/...)
 #   PRISM_SHOW_TEAMS=2 (print the first N teams per gym)
 # Writes docs/GYM_SIMS.md (or PRISM_OUT/GYM_SIMS.md) and gym_sims.json.
 #===============================================================================
@@ -63,11 +64,10 @@ end
 
 module GymSims
   # tools/availability/stages.py, in Ruby
-  def self.next_gym(seg)
+  def self.next_gym(seg)   # a segment is the badges held there (2026-12-14: Dorian is Gym 1 again, Kaito Gym 8)
     return 20 if seg >= 19
     return 19 if seg >= 18
-    return 1 if seg == 0
-    (seg <= 7) ? seg + 2 : seg + 1
+    seg + 1
   end
   def self.act_of(seg)
     return 6 if seg >= 19
@@ -79,8 +79,10 @@ module GymSims
   end
   FLOOR_STAGE = { "S" => 16, "A" => 12, "B" => 8, "C" => 4, "D" => 0, "V" => 0 }
 
-  ROWS = CSV.read(File.join(ROOT, "design", "pokemon_by_badge.csv"), headers: true).map(&:to_h)
-  STRENGTH = CSV.read(File.join(ROOT, "design", "pokemon_strength.csv"), headers: true).map { |r| [r["id"], r] }.to_h
+  # PRISM_DESIGN_DIR: read the two tables from another folder (the baseline runs on the distribution before the move)
+  DESIGN = ENV["PRISM_DESIGN_DIR"] || File.join(ROOT, "design")
+  ROWS = CSV.read(File.join(DESIGN, "pokemon_by_badge.csv"), headers: true).map(&:to_h)
+  STRENGTH = CSV.read(File.join(DESIGN, "pokemon_strength.csv"), headers: true).map { |r| [r["id"], r] }.to_h
   BAND = STRENGTH.transform_values { |r| r["band"] }
   BY_NAME = ROWS.map { |r| [r["pokemon"], r] }.to_h
   PARENT = ROWS.select { |r| r["how"] == "evolution" }.map { |r| [r["pokemon"], r["where"].sub(/\Afrom /, "").strip] }.to_h

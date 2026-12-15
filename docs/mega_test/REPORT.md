@@ -3,7 +3,7 @@
 Real Essentials v21.1 battle code with Prismfall Core, Field Effects, Z-Power, Bosses, Trials and Mega; AI on both
 sides unless noted. Logic only: the EBDX animation is checked in the real engine (design/MEGA_EVOLUTION.md section 8).
 
-**81/81 checks passed.**
+**93/93 checks passed.**
 
 | | Check | Detail |
 |---|---|---|
@@ -13,9 +13,10 @@ sides unless noted. Logic only: the EBDX animation is checked in the real engine
 | PASS | every one of the 47 stones is placed (44) or listed as unplaced (3) | unknown [] |
 | PASS | the base's other Mega Stones (45 on option A (Generation 9 Pack 3.3.8): Legends Z-A) are in nobody's hands: no trainer holds one, no quest gives one | [] |
 | PASS | every STONES row has a badge gate, a known map and a known method | [] |
-| PASS | the Ring comes after Badge 13, like Reborn (13 at the earliest) and Rejuvenation (about 14): Cragholm, Bastian |  |
-| PASS | R4 with the Ring: no stone powers up an answer to the next 2 Wardens when it becomes usable |  |
-| PASS | stones before the Ring 'hum and wait' (12): Manectite, Glalitite, Ampharosite, Sceptilite, Blastoisinite, Venusaurite, Beedrillite, Altarianite, Slowbronite, Alakazite, Aerodactylite, Pinsirite |  |
+| PASS | the Ring comes at the end of Act IV (Reuben, 2026-12-14): Bastian's Ring-Day (13) gives the split ring, Brann's Blacksmith's Pride forges a new band and The Forge Remembers hands the Ring over at 15 |  |
+| PASS | R4 with the Ring: no stone powers up an answer to the next 1 Warden(s) when it becomes usable |  |
+| PASS | the S-rated Megas (10, peak Smogon tier since Gen 4) wait for Act V (16 badges) | [] |
+| PASS | stones before the Ring 'hum and wait' (12): Manectite, Glalitite, Ampharosite, Sceptilite, Venusaurite, Slowbronite, Aerodactylite, Aggronite, Abomasite, Absolite, Banettite, Pidgeotite |  |
 | PASS | the strongest stones come late (Reborn 12-17, Rejuvenation 11-15): none before 10 badges | [] |
 | PASS | legendary stones are post-game |  |
 | PASS | quests, story scenes, bosses and rank rewards hand out their stones at or after the gate |  |
@@ -40,10 +41,10 @@ sides unless noted. Logic only: the EBDX animation is checked in the real engine
 | PASS | the one ring: with only the Mega Ring the player's side used one Mega and one Z-move in one battle | megas [:LUCARIO], z [:HYDROVORTEX] |
 | PASS | save compatibility: an old save's Z-Power Ring alone still wakes crystals (not stones) |  |
 | PASS | no ring at all: no Z-Power |  |
-| PASS | Z-crystals: all 18 type crystals + 2 species crystals placed once, R4 with the Ring, sources and gates (5 ring and wait before 13) |  |
+| PASS | Z-crystals: all 18 type crystals + 2 species crystals placed once, R4 with the Ring, sources and gates (9 ring and wait before 15) |  |
 | PASS | a species crystal: Snorlax's Giga Impact becomes Pulverizing Pancake (its own power) | {:side=>0, :idx=>0, :z=>:PULVERIZINGPANCAKE, :turn=>1, :owner=>0} |
 | PASS | the shipped rule is one Mega per trainer (PrismfallMega::LIMIT == :trainer) |  |
-| PASS | LIMIT :trainer - both foe trainers of a pair Mega Evolve, once each | ["LUCARIO@owner0", "METAGROSS@owner1"] |
+| PASS | LIMIT :trainer - both foe trainers of a pair Mega Evolve, once each | ["METAGROSS@owner1", "LUCARIO@owner0"] |
 | PASS | control: with LIMIT :side only one of the two foe trainers Mega Evolves in the whole battle | ["LUCARIO@owner0"] |
 | PASS | tag battle: all four trainers Mega Evolve, once each (the player, the partner, both foes) | [[0, 0, :LUCARIO], [0, 1, :SCIZOR], [1, 0, :SHARPEDO], [1, 1, :METAGROSS]] |
 | PASS | tag battle: a partner without a ring doesn't Mega; the other three do | [[0, 0, :LUCARIO], [1, 0, :SHARPEDO], [1, 1, :METAGROSS]] |
@@ -73,18 +74,29 @@ sides unless noted. Logic only: the EBDX animation is checked in the real engine
 | PASS | a world Z-crystal (pf_z_crystal) before the Ring: received once, with its own teaser |  |
 | PASS | the Ring-Day is locked before Gym 13 |  |
 | PASS | after Gym 13 the Ring-Day is available in Bastian's lamp-room |  |
-| PASS | Bastian gives the Mega Ring and the Aggronite; the quest finishes quietly |  |
-| PASS | the ring sings, Pip hears it, and the earlier stones stop waiting |  |
+| PASS | Brann has nothing for you before the Ring-Day |  |
+| PASS | Bastian gives the split ring and the Aggronite, not the Mega Ring; the quest finishes quietly |  |
+| PASS | the ring sings, Pip hears it, and it sings its band in half |  |
 | PASS | no early reveal: Bastian never says 'reset' or names the Legend Plate |  |
-| PASS | Brann's spare (Cameruptite) waits for 15 badges |  |
-| PASS | at 15 badges Brann knows his ring, gives the Cameruptite, and is hurt about the Light Stone (it went to the Dominar) |  |
+| PASS | the Ring-Day's scene still splits into the four parts story_ch14.py plays |  |
+| PASS | Brann's Blacksmith's Pride opens after the Ring-Day; the Ring (The Forge Remembers) waits for 15 badges |  |
+| PASS | Brann: his band split, he cuts a new one, his tongs shake on the chip, and he sends you to Wenlow |  |
+| PASS | while Wenlow is on his rounds, Brann only points you to Mirefen |  |
+| PASS | Wenlow (Mirefen Infirmary) has the Blacksmith's Pride row before the Sump Purge |  |
+| PASS | Wenlow sets the chip ('It didn't even wobble'), still no ring |  |
+| PASS | back at the anvil Brann admires the setting and sends you to beat Magnus first (pride); still no ring at 13 |  |
+| PASS | ...nor at 14 |  |
+| PASS | at 15 badges Brann hands over the Ring and the Cameruptite, takes the split ring, is hurt about the Light Stone, and the stones in the Bag wake |  |
+| PASS | after the Sump Purge Wenlow's row is gone |  |
+| PASS | ...and Brann sets the chip himself, for the lad |  |
 | PASS | the Old Pincer (a 2-bar wild boss on Silkwood) guards the Pinsirite; beating it pays out | status :won |
 | PASS | the player's Charizard Mega Evolved in the boss fight |  |
+| PASS | the Brazier Writ (Salamencite) waits for Act V |  |
 | PASS | The Brazier Writ: a lie at the brazier burns the writ (no stone, quest still open) |  |
 | PASS | ...the truth earns the Salamencite |  |
 | PASS | Celestine's Mimikyu unleashed Let's Snuggle Forever | [{:side=>1, :idx=>1, :z=>:LETSSNUGGLEFOREVER, :turn=>1, :owner=>0}] |
-| PASS | the Z-Power surge plays between the two lines (common animation "ZPower" on the user), once | surrounded at 783, surge at 823, unleashed at 861 |
-| PASS | ...and Celestine said her Z-move line once, right after the unleash (before the move hits) | speech [["Celestine", :zmove]], unleash at 861, line at 907 |
+| PASS | the Z-Power surge plays between the two lines (common animation "ZPower" on the user), once | surrounded at 912, surge at 952, unleashed at 990 |
+| PASS | ...and Celestine said her Z-move line once, right after the unleash (before the move hits) | speech [["Celestine", :zmove]], unleash at 990, line at 1036 |
 | PASS | ...in the battle transcript as "Celestine: This is the part where it hugs you. Hold still. It's worse if you don't." |  |
 | PASS | a trainer with no lines says nothing on her Mega or her Z-move | speech [] |
 | PASS | Celestine has no Mega line (her one power play is the Z-move, SPINE Rev 23) |  |

@@ -496,7 +496,7 @@ events:
       — you''re the only trainer in Velmora I owe an honest fight.'
     - '\pf[KAITO,angry,,Warden Kaito (Festival Veteran)]Kaito: Everything I''ve got! Stand up one more time, kid!'
     - {script: 'setBattleRule("field", :COLOSSEUM) if defined?(FieldEffects)'}
-    - if: '(TrainerBattle.start(:LEADER_KAITO, "Kaito", 100) ? true : false)'
+    - if: '(TrainerBattle.start(:LEADER_KAITO, "Kaito", 92) ? true : false)'
       then:
       - {script: 'Pokemon.play_cry(:LUCARIO) rescue nil'}
       - '\pf[KAITO,happy,,Warden Kaito (Festival Veteran)]Kaito: Ha! Knocked my whole veteran line flat — and Sawk''s still trying to figure out how you cracked his

@@ -76,8 +76,8 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[554]\n  pbMessage(_INTL(\"The ancient sandstone well-plinth stands silent now, its hundred-and-eight carved fissures cool to the\
-        \ touch.\"))\nelsif ($bag.has?(:ODDKEYSTONE) rescue false) && $player.badge_count < 9\n  pbMessage(_INTL(\"The Odd Keystone stays cold against the socket.\
-        \ Whatever sleeps in the Hallowed Stone isn't ready to wake for you yet.\"))\nelsif ($bag.has?(:ODDKEYSTONE) rescue false) && $player.badge_count >= 9\n \
+        \ touch.\"))\nelsif ($bag.has?(:ODDKEYSTONE) rescue false) && $player.badge_count < 8\n  pbMessage(_INTL(\"The Odd Keystone stays cold against the socket.\
+        \ Whatever sleeps in the Hallowed Stone isn't ready to wake for you yet.\"))\nelsif ($bag.has?(:ODDKEYSTONE) rescue false) && $player.badge_count >= 8\n \
         \ if pbConfirmMessage(_INTL(\"A weathered hollow stone tower hums with eerie cold! Fit your Odd Keystone into its carved socket?\"))\n    pbSEPlay(\"Anim/HealBell\"\
         , 85, 70)\n    pfm_shake(3, 10, 14)\n    pbMessage(_INTL(\"A swirl of violet mist erupts from the cracked keystone — SPIRITOMB materializes from the vault's\
         \ shadow!\"))\n    setBattleRule(\"field\", :CAVE)\n    setBattleRule(\"outcomeVar\", 1)\n    $game_variables[1] = 0\n    if WildBattle.start(:SPIRITOMB,\

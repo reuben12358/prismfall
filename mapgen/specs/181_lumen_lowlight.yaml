@@ -555,255 +555,155 @@ events:
 - type: event
   name: Junction box 1
   pages:
-  - commands:
-    - A junction box on the corner. It hums normally.
+  - commands: [A junction box on the corner. It hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
   - commands:
     - The box glows from inside. Something in it is giggling.
-    - script: 'setBattleRule("field", :NEON_GRID)
+    - {script: 'setBattleRule("field", :NEON_GRID)
 
-        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (9 seals)'
+        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (8 seals)'}
     - if: (WildBattle.start(:ROTOM, 24) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
-      - script: pfm_lumen_box(1)
-      - selfswitch:
-        - A
-        - true
+      - {script: pfm_lumen_box(1)}
+      - selfswitch: [A, true]
       else: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26039
+    graphic: {sprite: '', dir: down, tile: 26039}
     cond:
-      var:
-      - CH5_STEP
-      - 4
+      var: [CH5_STEP, 4]
       switch: 424
-  - commands:
-    - The box hums normally.
+  - commands: [The box hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
     cond:
-      var:
-      - CH5_STEP
-      - 4
+      var: [CH5_STEP, 4]
       self: A
-  - commands:
-    - A junction box on the corner. It hums normally.
+  - commands: [A junction box on the corner. It hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
     cond:
-      var:
-      - CH5_STEP
-      - 5
-  at:
-  - 17
-  - 13
+      var: [CH5_STEP, 5]
+  at: [17, 13]
 - type: event
   name: Junction box 2
   pages:
-  - commands:
-    - A junction box on the corner. It hums normally.
+  - commands: [A junction box on the corner. It hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
   - commands:
     - The box glows from inside. Something in it is giggling.
-    - script: 'setBattleRule("field", :NEON_GRID)
+    - {script: 'setBattleRule("field", :NEON_GRID)
 
-        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (9 seals)'
+        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (8 seals)'}
     - if: (WildBattle.start(:ROTOM, 24) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
-      - script: pfm_lumen_box(2)
-      - selfswitch:
-        - A
-        - true
+      - {script: pfm_lumen_box(2)}
+      - selfswitch: [A, true]
       else: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26039
+    graphic: {sprite: '', dir: down, tile: 26039}
     cond:
-      var:
-      - CH5_STEP
-      - 4
+      var: [CH5_STEP, 4]
       switch: 424
-  - commands:
-    - The box hums normally.
+  - commands: [The box hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
     cond:
-      var:
-      - CH5_STEP
-      - 4
+      var: [CH5_STEP, 4]
       self: A
-  - commands:
-    - A junction box on the corner. It hums normally.
+  - commands: [A junction box on the corner. It hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
     cond:
-      var:
-      - CH5_STEP
-      - 5
-  at:
-  - 43
-  - 12
+      var: [CH5_STEP, 5]
+  at: [43, 12]
 - type: event
   name: Junction box 3
   pages:
-  - commands:
-    - A junction box on the corner. It hums normally.
+  - commands: [A junction box on the corner. It hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
   - commands:
     - The box glows from inside. Something in it is giggling.
-    - script: 'setBattleRule("field", :NEON_GRID)
+    - {script: 'setBattleRule("field", :NEON_GRID)
 
-        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (9 seals)'
+        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (8 seals)'}
     - if: (WildBattle.start(:ROTOM, 24) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
-      - script: pfm_lumen_box(3)
-      - selfswitch:
-        - A
-        - true
+      - {script: pfm_lumen_box(3)}
+      - selfswitch: [A, true]
       else: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26039
+    graphic: {sprite: '', dir: down, tile: 26039}
     cond:
-      var:
-      - CH5_STEP
-      - 4
+      var: [CH5_STEP, 4]
       switch: 424
-  - commands:
-    - The box hums normally.
+  - commands: [The box hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
     cond:
-      var:
-      - CH5_STEP
-      - 4
+      var: [CH5_STEP, 4]
       self: A
-  - commands:
-    - A junction box on the corner. It hums normally.
+  - commands: [A junction box on the corner. It hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
     cond:
-      var:
-      - CH5_STEP
-      - 5
-  at:
-  - 12
-  - 38
+      var: [CH5_STEP, 5]
+  at: [12, 38]
 - type: event
   name: Junction box 4
   pages:
-  - commands:
-    - A junction box on the corner. It hums normally.
+  - commands: [A junction box on the corner. It hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
   - commands:
     - The box glows from inside. Something in it is giggling.
-    - script: 'setBattleRule("field", :NEON_GRID)
+    - {script: 'setBattleRule("field", :NEON_GRID)
 
-        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (9 seals)'
+        setBattleRule("disablePokeBalls")   # a story fight: the Rotom to keep is in the Turbine Hall (8 seals)'}
     - if: (WildBattle.start(:ROTOM, 26) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
-      - script: pfm_lumen_box(4)
-      - selfswitch:
-        - A
-        - true
+      - {script: pfm_lumen_box(4)}
+      - selfswitch: [A, true]
       else: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26039
+    graphic: {sprite: '', dir: down, tile: 26039}
     cond:
-      var:
-      - CH5_STEP
-      - 4
+      var: [CH5_STEP, 4]
       switch: 424
-  - commands:
-    - The box hums normally.
+  - commands: [The box hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
     cond:
-      var:
-      - CH5_STEP
-      - 4
+      var: [CH5_STEP, 4]
       self: A
-  - commands:
-    - A junction box on the corner. It hums normally.
+  - commands: [A junction box on the corner. It hums normally.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 26038
+    graphic: {sprite: '', dir: down, tile: 26038}
     cond:
-      var:
-      - CH5_STEP
-      - 5
-  at:
-  - 50
-  - 5
+      var: [CH5_STEP, 5]
+  at: [50, 5]
 - type: event
   name: Blackout ends
   pages:

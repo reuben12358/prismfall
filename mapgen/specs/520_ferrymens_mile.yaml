@@ -530,27 +530,6 @@ events:
       - 2
     through: true
     commands: []
-  - cond:
-      var:
-      - STORY_CHAPTER
-      - 2
-    trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - if: '!Prismfall.has_badge?(1)'
-      then:
-      - script: pfm_face("Accord guard", :player)
-      - 'Accord Guard: Hold. That Badge Case is empty.'
-      - 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down the east lane.'
-      - move:
-          who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
-          wait: true
-    story: gym1_gate
 - type: event
   name: Accord barrier 2
   at:
@@ -568,27 +547,6 @@ events:
       - 2
     through: true
     commands: []
-  - cond:
-      var:
-      - STORY_CHAPTER
-      - 2
-    trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - if: '!Prismfall.has_badge?(1)'
-      then:
-      - script: pfm_face("Accord guard", :player)
-      - 'Accord Guard: Hold. That Badge Case is empty.'
-      - 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down the east lane.'
-      - move:
-          who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
-          wait: true
-    story: gym1_gate
 - type: event
   name: Accord barrier 3
   at:
@@ -606,27 +564,6 @@ events:
       - 2
     through: true
     commands: []
-  - cond:
-      var:
-      - STORY_CHAPTER
-      - 2
-    trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - if: '!Prismfall.has_badge?(1)'
-      then:
-      - script: pfm_face("Accord guard", :player)
-      - 'Accord Guard: Hold. That Badge Case is empty.'
-      - 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down the east lane.'
-      - move:
-          who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
-          wait: true
-    story: gym1_gate
 - type: event
   name: Accord barrier 4
   at:
@@ -644,27 +581,6 @@ events:
       - 2
     through: true
     commands: []
-  - cond:
-      var:
-      - STORY_CHAPTER
-      - 2
-    trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - if: '!Prismfall.has_badge?(1)'
-      then:
-      - script: pfm_face("Accord guard", :player)
-      - 'Accord Guard: Hold. That Badge Case is empty.'
-      - 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down the east lane.'
-      - move:
-          who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
-          wait: true
-    story: gym1_gate
 - type: cut_tree
   at:
   - 13
@@ -752,24 +668,6 @@ events:
     - 'Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.'
     - 'Accord Guard: ...You''ve got a Badge Case. A challenger. Right. Challengers pass, that''s older law than the quarantine.'
     - 'Accord Guard: "Eighteen in Concord, One in Keeping." On you go. Saltmere''s two days west. Mind the cliff path in wind.'
-  - cond:
-      var:
-      - STORY_CHAPTER
-      - 2
-    graphic:
-      sprite: NPC 07
-      dir: right
-    commands:
-    - if: '!Prismfall.has_badge?(1)'
-      then:
-      - 'Accord Guard: Hold. That Badge Case is empty.'
-      - 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down the east lane.'
-      else:
-      - 'Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.'
-      - 'Accord Guard: ...You''ve got a Badge Case. A challenger. Right. Challengers pass, that''s older law than the quarantine.'
-      - 'Accord Guard: "Eighteen in Concord, One in Keeping." On you go. Saltmere''s two days west. Mind the cliff path in
-        wind.'
-    story: gym1_gate
 - type: event
   name: Accord guard (aside)
   at:

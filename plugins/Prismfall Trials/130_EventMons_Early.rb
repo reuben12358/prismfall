@@ -46,14 +46,14 @@ em.register(:EL_KECLEON, {
           "where the Rehearsal's tall grass has it. Protean (every move gets STAB), the Lantern Theatre's quick-change co-star"
 })
 
-#--- Chapter 2 after Badge 2 Dorian ("Post-Dorian Fighting Quests"): back along the Strand Road
+#--- Chapter 2 after Badge 1 Dorian ("Post-Dorian Fighting Quests"): back along the Strand Road
 em.register(:EL_TIMBURR, {
   :species => :TIMBURR, :level => 24, :ability => :GUTS, :nature => :ADAMANT, :ivs => 20, :nickname => "Plank",
   :moves => [:LOWKICK, :ROCKTHROW, :LEER, :MACHPUNCH], :obtain_text => "the empty berth, Ferrow's Landing",
-  :kind => :gift, :badges => 2,
-  :map => 100, :where => "The empty ferry berth, Ferrow's Landing (after Badge 2 Dorian)", :chapter => 2,
+  :kind => :gift, :badges => 12,
+  :map => 100, :where => "The empty ferry berth, Ferrow's Landing (after Badge 12)", :chapter => 2,
   :quest => :EL_LAST_PLANK, :trigger => "Help the ferry carpenters' Timburr finish the berth it keeps mending",
-  :why => "Moved after Gym 2 Dorian (post-Reboot): Reborn's first Ground types come right after Julia the same way. Mach Punch (egg move) and Guts; Fighting is resisted by Tamsin's Bugs"
+  :why => "Conkeldurr's line is A band (its Smogon peak), so the gift waits for Act IV's twelfth seal (2026-12-14). Mach Punch (egg move) and Guts"
 })
 
 em.register(:EL_TIDE_CRABRAWLER, {
@@ -61,17 +61,17 @@ em.register(:EL_TIDE_CRABRAWLER, {
   # Power-Up Punch left Crabrawler's learnset in Gen 9 (it was a level-up move before): an event move here.
   # Bubble Beam is its own Lv 13 move; nothing learns Bubble on the Gen 9 learnsets.
   :moves => [:ROCKSMASH, :BUBBLEBEAM, :LEER, :POWERUPPUNCH], :special_moves => [:POWERUPPUNCH],
-  :kind => :battle, :on_ko => :retry, :field => :BEACH, :badges => 2,
-  :map => 527, :where => "The big tide-pool below Lacecliff Walk (after Badge 2 Dorian)", :chapter => 2,
+  :kind => :battle, :on_ko => :retry, :field => :BEACH, :badges => 1,
+  :map => 527, :where => "The big tide-pool below Lacecliff Walk (after Dorian's badge)", :chapter => 2,
   :quest => :EL_TIDE_POOL_FEUD, :trigger => "Side with Clobbopus in the tide-pool feud",
-  :why => "A rival duel after Gym 2 Dorian's badge: Iron Fist Power-Up Punch, no use against Tamsin's Bugs"
+  :why => "A rival duel after Gym 1 Dorian's badge: Iron Fist Power-Up Punch, no use against Tamsin's Bugs"
 })
 
 em.register(:EL_TIDE_CLOBBOPUS, {
   :species => :CLOBBOPUS, :level => 25, :ability => :TECHNICIAN, :nature => :ADAMANT, :ivs => 20,
   :moves => [:ROCKSMASH, :FEINT, :BIND, :POWERUPPUNCH],
-  :kind => :battle, :on_ko => :retry, :field => :BEACH, :badges => 2,
-  :map => 527, :where => "The big tide-pool below Lacecliff Walk (after Badge 2 Dorian)", :chapter => 2,
+  :kind => :battle, :on_ko => :retry, :field => :BEACH, :badges => 1,
+  :map => 527, :where => "The big tide-pool below Lacecliff Walk (after Dorian's badge)", :chapter => 2,
   :quest => :EL_TIDE_POOL_FEUD, :trigger => "Side with Crabrawler in the tide-pool feud",
   :why => "Technician (Rock Smash and Power-Up Punch at 60 power); no wild Clobbopus until the Gullcry Caves"
 })
@@ -94,7 +94,7 @@ em.register(:EL_SMEARGLE, {
 em.register(:EL_RALTS, {
   :species => :RALTS, :level => 13, :ability => :TRACE, :nature => :MODEST, :ivs => 25,
   :moves => [:CONFUSION, :DISARMINGVOICE, :DOUBLETEAM, :HYPNOSIS],
-  :obtain_text => "the end of the Saltmere breakwater", :kind => :gift, :badges => 1,
+  :obtain_text => "the end of the Saltmere breakwater", :kind => :gift, :badges => 12,
   :map => 146, :where => "End of the Saltmere breakwater, at night", :chapter => 2,
   :quest => :EL_SOUND_OF_SALTMERE, :trigger => "Bring three true silences to the breakwater's end",
   :why => "A strong evolver earned by a puzzle (Gardevoir or Gallade); Psychic/Fairy is no answer to Bug or Water"
@@ -166,8 +166,8 @@ em.register(:AS_LITLEO, {
 em.register(:ZE_CHARCADET, {
   :species => :CHARCADET, :level => 18, :ability => :FLAMEBODY, :nature => :ADAMANT, :ivs => 20,
   :moves => [:EMBER, :CLEARSMOG, :FIRESPIN, :WILLOWISP], :obtain_text => "Crate 7-B, Ferrow's Landing",
-  :kind => :gift, :badges => 2,
-  :map => 106, :where => "Ferrow Lighthouse lamp room (Hesper keeps it by the lamp until you hold two badges)", :chapter => 4,
+  :kind => :gift, :badges => 12,
+  :map => 106, :where => "Ferrow Lighthouse lamp room (Hesper keeps it by the lamp until you hold twelve badges)", :chapter => 4,
   :quest => :ZE_FORM_7B, :trigger => "File adoption Form 7-C in Chapter 1; collect it from Hesper after Badge 2",
   :why => "Fire before Gym 2 would hand over Tamsin's answer, so the crate stays by the lamp until her badge; an Armarouge/Ceruledge future"
 })
@@ -242,6 +242,6 @@ em.register(:IS_RANK_LAPRAS, {
 
 em.register(:AS_RANK_DEINO, {
   :species => :DEINO, :level => 1, :kind => :egg, :obtain_text => "the Crucible's dragon roosts",
-  :where => "The Crucible, Cindervault", :chapter => 8, :trigger => "Reach Pyre in the Trial by Flames",
-  :why => "The earliest Deino (wild only from Badge 13); Act III's one earned pseudo-legend (rule R7)"
+  :where => "The Crucible, Cindervault", :chapter => 8, :badges => 12, :trigger => "Reach Pyre in the Trial by Flames",
+  :why => "Hydreigon's line is A band: the egg waits at the keeper for the twelfth seal (the rank reward's :badges, 2026-12-14)"
 })

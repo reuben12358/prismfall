@@ -103,6 +103,30 @@ events:
         \\\\pf[KAITO,neutral]Kaito: TM08 — Bulk Up. Breathe in, root your feet, and hold your stance. With the Accord's first seal, Pokémon up to level thirty will\
         \ heed you.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: Good stance, challenger. Keep standing up — you're going to need it on the road\
         \ north.\"))\nend"}
+  - commands:
+    - if: pfm?(:kaito_rookie_spar)
+      then: ['\pf[KAITO,neutral]Kaito: Good stance, challenger. Keep standing up — you''re going to need it on the road north.', 'Kaito: My seal''s in Ironreach.
+          Come find it when you''ve got seven.']
+      else:
+      - '\pf[KAITO,neutral]Kaito: No seal from me here. The Accord''s first is Warden Dorian''s, in Saltmere.'
+      - 'Kaito: Mine waits in Ironreach, at the bottom of the Pit.'
+      - 'Kaito: But a ring''s a ring. Want a spar with my rookies?'
+      - if: pbConfirmMessage(_INTL("Spar with Kaito's rookies?"))
+        then:
+        - '\pf[KAITO,neutral]Kaito: Five veterans step back. Five young trainees step in — except Sawk. He wants to see if you stand back up.'
+        - {script: 'PrismfallCutscenes.kaito_veteran_swap(@event_id) if defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:kaito_veteran_swap)'}
+        - if: setBattleRule("canLose"); setBattleRule("field", :COLOSSEUM); TrainerBattle.start(:LEADER_KAITO, "Kaito", 20)
+          then:
+          - '\pf[KAITO,happy]Kaito: Well fought, challenger! Even Riolu couldn''t take its eyes off your Aura.'
+          - {script: 'pbReceiveItem(:TM08)'}
+          - '\pf[KAITO,neutral]Kaito: TM08 — Bulk Up. Breathe in, root your feet, and hold your stance.'
+          - {script: 'pfm_set(:kaito_rookie_spar)'}
+          else: ['\pf[KAITO,happy]Kaito: Good stance! You stood right back up — that''s what counts.']
+        else: ['Kaito: Any time. The ring''s open.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_LEADER_KAITO, dir: down}
+    story: kaito_spar
 - type: event
   name: 'Quest: Stance of the Belt'
   at: [10, 8]

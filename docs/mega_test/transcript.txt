@@ -29,22 +29,22 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   But nothing happened!
   Camerupt used Earth Power!
   Magma erupted from below!
-    HP Chansey (foe): 388 -> 242 / 388
+    HP Chansey (foe): 388 -> 228 / 388
   (end of round)
   The volcano erupted!
-    HP Chansey (foe): 242 -> 193 / 388
+    HP Chansey (foe): 228 -> 179 / 388
   Lava rained down around the wild Chansey!
   Camerupt rode the eruption!
     (anim: StatUp)
   Camerupt's Special Attack rose!
 
 --- Turn 2 ---
-  [Camerupt 172/172 | Chansey 193/388]
+  [Camerupt 172/172 | Chansey 179/388]
   The wild Chansey used Splash!
   But nothing happened!
   Camerupt used Flamethrower!
   Camerupt drew fire up from the magma!
-    HP Chansey (foe): 193 -> 0 / 388
+    HP Chansey (foe): 179 -> 0 / 388
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Camerupt got 4741 Exp. Points!
@@ -572,22 +572,28 @@ Per side (LIMIT :trainer, the shipped rule): two foe trainers, each with a Mega 
     >> sent out (player): Blissey Lv.100 @LEFTOVERS [NATURALCURE]
     >> sent out (player): Snorlax Lv.100 @LEFTOVERS [IMMUNITY]
   Kaito: Memory. It remembers for me.
+  Kaito: Last one standing. Good. That's where I'm at my best.
+    (anim: StatUp)
+  The opposing Lucario's Attack rose!
+  Magnus: Every line at Strade Works runs to the last shift.
+    (anim: StatUp)
+  The opposing Metagross's Speed rose!
 
 --- Turn 1 ---
   [Blissey 651/651 | Lucario 199/199 | Snorlax 461/461 | Metagross 213/213]
-  The opposing Lucario's Lucarionite is reacting to Pit Champion Kaito's Mega Ring!
-    (anim: MegaEvolution)
-    (anim: MegaEvolution2)
-  The opposing Lucario has Mega Evolved into Mega Lucario!
   The opposing Metagross's Metagrossite is reacting to Artificer Magnus's Mega Ring!
     (anim: MegaEvolution)
     (anim: MegaEvolution2)
   The opposing Metagross has Mega Evolved into Mega Metagross!
+  The opposing Lucario's Lucarionite is reacting to Pit Champion Kaito's Mega Ring!
+    (anim: MegaEvolution)
+    (anim: MegaEvolution2)
+  The opposing Lucario has Mega Evolved into Mega Lucario!
+  The opposing Metagross used Zen Headbutt!
+    HP Blissey (player): 651 -> 330 / 651
   The opposing Lucario used Nasty Plot!
     (anim: StatUp)
   The opposing Lucario's Special Attack rose sharply!
-  The opposing Metagross used Zen Headbutt!
-    HP Snorlax (player): 461 -> 353 / 461
   Blissey used Seismic Toss!
     HP Lucario (foe): 199 -> 99 / 199
   Snorlax used Body Slam!
@@ -595,63 +601,37 @@ Per side (LIMIT :trainer, the shipped rule): two foe trainers, each with a Mega 
   It's not very effective...
   (end of round)
     (anim: UseItem)
-    HP Snorlax (player): 353 -> 381 / 461
-  Snorlax restored a little HP using its Leftovers!
+    HP Blissey (player): 330 -> 370 / 651
+  Blissey restored a little HP using its Leftovers!
 
 --- Turn 2 ---
-  [Blissey 651/651 | Lucario 99/199 | Snorlax 381/461 | Metagross 168/213]
-  The opposing Lucario used Flash Cannon!
-    HP Snorlax (player): 381 -> 244 / 461
+  [Blissey 370/651 | Lucario 99/199 | Snorlax 461/461 | Metagross 168/213]
   The opposing Metagross used Meteor Mash!
-    HP Blissey (player): 651 -> 280 / 651
-    (anim: StatUp)
-  The opposing Metagross's Attack rose!
-  Blissey used Seismic Toss!
-    HP Lucario (foe): 99 -> 0 / 199
-  The opposing Lucario fainted!
-    xx fainted: Lucario (foe)
-  Blissey is at the level cap (Lv. 100) and can't gain Exp. Points.
-  Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
+    HP Blissey (player): 370 -> 0 / 651
+  Blissey fainted!
+    xx fainted: Blissey (player)
+  The opposing Lucario used Aura Sphere!
+    HP Snorlax (player): 461 -> 166 / 461
+  It's super effective!
   Snorlax used Body Slam!
-    HP Metagross (foe): 168 -> 119 / 213
+    HP Lucario (foe): 99 -> 1 / 199
+  A critical hit!
   It's not very effective...
+    (anim: Paralysis)
+  The opposing Lucario is paralyzed! It may be unable to move!
   (end of round)
     (anim: UseItem)
-    HP Blissey (player): 280 -> 320 / 651
-  Blissey restored a little HP using its Leftovers!
-    (anim: UseItem)
-    HP Snorlax (player): 244 -> 272 / 461
+    HP Snorlax (player): 166 -> 194 / 461
   Snorlax restored a little HP using its Leftovers!
 
 --- Turn 3 ---
-  [Blissey 320/651 | Snorlax 272/461 | Metagross 119/213]
+  [Lucario 1/199 PARALYSIS | Snorlax 194/461 | Metagross 168/213]
   The opposing Metagross used Zen Headbutt!
-    HP Blissey (player): 320 -> 0 / 651
-  Blissey fainted!
-    xx fainted: Blissey (player)
-  Snorlax used Body Slam!
-    HP Metagross (foe): 119 -> 70 / 213
-  It's not very effective...
-  (end of round)
-    (anim: UseItem)
-    HP Snorlax (player): 272 -> 300 / 461
-  Snorlax restored a little HP using its Leftovers!
-
---- Turn 4 ---
-  [Snorlax 300/461 | Metagross 70/213]
-  The opposing Metagross used Zen Headbutt!
-    HP Snorlax (player): 300 -> 25 / 461
-  A critical hit!
+    HP Snorlax (player): 194 -> 88 / 461
   Snorlax flinched and couldn't move!
-  (end of round)
-    (anim: UseItem)
-    HP Snorlax (player): 25 -> 53 / 461
-  Snorlax restored a little HP using its Leftovers!
-
---- Turn 5 ---
-  [Snorlax 53/461 | Metagross 70/213]
-  The opposing Metagross used Zen Headbutt!
-    HP Snorlax (player): 53 -> 0 / 461
+  The opposing Lucario used Aura Sphere!
+    HP Snorlax (player): 88 -> 0 / 461
+  It's super effective!
   Snorlax fainted!
     xx fainted: Snorlax (player)
   You have no more Pokémon that can fight!
@@ -659,7 +639,7 @@ Per side (LIMIT :trainer, the shipped rule): two foe trainers, each with a Mega 
   You gave $800 to the winner...
   battle result code: 2
   
-RESULT: player lost after 4 turn(s)
+RESULT: player lost after 2 turn(s)
 
 
 Per side (LIMIT :side, the old SPINE Rev 20 rule): two foe trainers, each with a Mega Stone and a Mega Ring
@@ -672,9 +652,15 @@ Per side (LIMIT :side, the old SPINE Rev 20 rule): two foe trainers, each with a
     >> sent out (foe): Lucario Lv.70 @LUCARIONITE [STEADFAST]
     >> sent out (foe): Metagross Lv.70 @METAGROSSITE [CLEARBODY]
   Go! Blissey and Snorlax!
-    >> sent out (player): Blissey Lv.100 @LEFTOVERS [SERENEGRACE]
-    >> sent out (player): Snorlax Lv.100 @LEFTOVERS [IMMUNITY]
+    >> sent out (player): Blissey Lv.100 @LEFTOVERS [NATURALCURE]
+    >> sent out (player): Snorlax Lv.100 @LEFTOVERS [THICKFAT]
   Kaito: Memory. It remembers for me.
+  Kaito: Last one standing. Good. That's where I'm at my best.
+    (anim: StatUp)
+  The opposing Lucario's Attack rose!
+  Magnus: Every line at Strade Works runs to the last shift.
+    (anim: StatUp)
+  The opposing Metagross's Speed rose!
 
 --- Turn 1 ---
   [Blissey 651/651 | Lucario 199/199 | Snorlax 461/461 | Metagross 213/213]
@@ -685,77 +671,82 @@ Per side (LIMIT :side, the old SPINE Rev 20 rule): two foe trainers, each with a
   The opposing Lucario used Nasty Plot!
     (anim: StatUp)
   The opposing Lucario's Special Attack rose sharply!
+  The opposing Metagross used Zen Headbutt!
+    HP Blissey (player): 651 -> 425 / 651
   Blissey used Seismic Toss!
     HP Lucario (foe): 199 -> 99 / 199
-  The opposing Metagross used Meteor Mash!
-    HP Blissey (player): 651 -> 353 / 651
   Snorlax used Body Slam!
     HP Metagross (foe): 213 -> 156 / 213
   It's not very effective...
   (end of round)
     (anim: UseItem)
-    HP Blissey (player): 353 -> 393 / 651
+    HP Blissey (player): 425 -> 465 / 651
   Blissey restored a little HP using its Leftovers!
 
 --- Turn 2 ---
-  [Blissey 393/651 | Lucario 99/199 | Snorlax 461/461 | Metagross 156/213]
+  [Blissey 465/651 | Lucario 99/199 | Snorlax 461/461 | Metagross 156/213]
   The opposing Lucario used Flash Cannon!
-    HP Blissey (player): 393 -> 278 / 651
+    HP Snorlax (player): 461 -> 324 / 461
+  The opposing Metagross used Meteor Mash!
+    HP Blissey (player): 465 -> 203 / 651
+    (anim: StatUp)
+  The opposing Metagross's Attack rose!
   Blissey used Seismic Toss!
     HP Lucario (foe): 99 -> 0 / 199
   The opposing Lucario fainted!
     xx fainted: Lucario (foe)
   Blissey is at the level cap (Lv. 100) and can't gain Exp. Points.
   Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
-  The opposing Metagross used Meteor Mash!
-    HP Blissey (player): 278 -> 0 / 651
-  A critical hit!
-  Blissey fainted!
-    xx fainted: Blissey (player)
-    (anim: StatUp)
-  The opposing Metagross's Attack rose!
   Snorlax used Body Slam!
-    HP Metagross (foe): 156 -> 99 / 213
-  It's not very effective...
-  (end of round)
-
---- Turn 3 ---
-  [Snorlax 461/461 | Metagross 99/213]
-  The opposing Metagross used Zen Headbutt!
-    HP Snorlax (player): 461 -> 333 / 461
-  Snorlax used Body Slam!
-    HP Metagross (foe): 99 -> 37 / 213
+    HP Metagross (foe): 156 -> 94 / 213
   It's not very effective...
   (end of round)
     (anim: UseItem)
-    HP Snorlax (player): 333 -> 361 / 461
+    HP Blissey (player): 203 -> 243 / 651
+  Blissey restored a little HP using its Leftovers!
+    (anim: UseItem)
+    HP Snorlax (player): 324 -> 352 / 461
+  Snorlax restored a little HP using its Leftovers!
+
+--- Turn 3 ---
+  [Blissey 243/651 | Snorlax 352/461 | Metagross 94/213]
+  The opposing Metagross used Zen Headbutt!
+    HP Blissey (player): 243 -> 0 / 651
+  Blissey fainted!
+    xx fainted: Blissey (player)
+  Snorlax used Body Slam!
+    HP Metagross (foe): 94 -> 32 / 213
+  It's not very effective...
+  (end of round)
+    (anim: UseItem)
+    HP Snorlax (player): 352 -> 380 / 461
   Snorlax restored a little HP using its Leftovers!
 
 --- Turn 4 ---
-  [Snorlax 361/461 | Metagross 37/213]
+  [Snorlax 380/461 | Metagross 32/213]
   The opposing Metagross used Zen Headbutt!
-    HP Snorlax (player): 361 -> 147 / 461
+    HP Snorlax (player): 380 -> 166 / 461
   A critical hit!
   Snorlax flinched and couldn't move!
   (end of round)
     (anim: UseItem)
-    HP Snorlax (player): 147 -> 175 / 461
+    HP Snorlax (player): 166 -> 194 / 461
   Snorlax restored a little HP using its Leftovers!
 
 --- Turn 5 ---
-  [Snorlax 175/461 | Metagross 37/213]
+  [Snorlax 194/461 | Metagross 32/213]
   The opposing Metagross used Zen Headbutt!
-    HP Snorlax (player): 175 -> 37 / 461
+    HP Snorlax (player): 194 -> 56 / 461
   Snorlax flinched and couldn't move!
   (end of round)
     (anim: UseItem)
-    HP Snorlax (player): 37 -> 65 / 461
+    HP Snorlax (player): 56 -> 84 / 461
   Snorlax restored a little HP using its Leftovers!
 
 --- Turn 6 ---
-  [Snorlax 65/461 | Metagross 37/213]
+  [Snorlax 84/461 | Metagross 32/213]
   The opposing Metagross used Zen Headbutt!
-    HP Snorlax (player): 65 -> 0 / 461
+    HP Snorlax (player): 84 -> 0 / 461
   Snorlax fainted!
     xx fainted: Snorlax (player)
   You have no more Pokémon that can fight!
@@ -1050,6 +1041,9 @@ Per side: one foe trainer's Mega and the other's Z-move are both allowed
     >> sent out (player): Blissey Lv.100 @LEFTOVERS [NATURALCURE]
     >> sent out (player): Snorlax Lv.100 @LEFTOVERS [IMMUNITY]
   Kaito: Memory. It remembers for me.
+  Kaito: Last one standing. Good. That's where I'm at my best.
+    (anim: StatUp)
+  The opposing Lucario's Attack rose!
 
 --- Turn 1 ---
   [Blissey 651/651 | Lucario 199/199 | Snorlax 461/461 | Vaporeon 283/283]
@@ -1076,8 +1070,8 @@ Per side: one foe trainer's Mega and the other's Z-move are both allowed
 
 --- Turn 2 ---
   [Blissey 538/651 | Lucario 7/199 | Snorlax 461/461 | Vaporeon 283/283]
-  The opposing Lucario used Extreme Speed!
-    HP Blissey (player): 538 -> 366 / 651
+  The opposing Lucario used Flash Cannon!
+    HP Snorlax (player): 461 -> 393 / 461
   Blissey used Seismic Toss!
     HP Lucario (foe): 7 -> 0 / 199
   The opposing Lucario fainted!
@@ -1085,18 +1079,21 @@ Per side: one foe trainer's Mega and the other's Z-move are both allowed
   Blissey is at the level cap (Lv. 100) and can't gain Exp. Points.
   Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
   The opposing Vaporeon used Scald!
-    HP Blissey (player): 366 -> 320 / 651
+    HP Blissey (player): 538 -> 493 / 651
   Snorlax used Body Slam!
-    HP Vaporeon (foe): 283 -> 68 / 283
+    HP Vaporeon (foe): 283 -> 84 / 283
   (end of round)
     (anim: UseItem)
-    HP Blissey (player): 320 -> 360 / 651
+    HP Blissey (player): 493 -> 533 / 651
   Blissey restored a little HP using its Leftovers!
+    (anim: UseItem)
+    HP Snorlax (player): 393 -> 421 / 461
+  Snorlax restored a little HP using its Leftovers!
 
 --- Turn 3 ---
-  [Blissey 360/651 | Snorlax 461/461 | Vaporeon 68/283]
+  [Blissey 533/651 | Snorlax 421/461 | Vaporeon 84/283]
   Blissey used Seismic Toss!
-    HP Vaporeon (foe): 68 -> 0 / 283
+    HP Vaporeon (foe): 84 -> 0 / 283
   The opposing Vaporeon fainted!
     xx fainted: Vaporeon (foe)
   You defeated Pit Champion Kaito and Chorister Aria!
@@ -1122,16 +1119,16 @@ No Mega Ring: the player's Lucario with its stone
 --- Turn 1 ---
   [Lucario 199/199 | Chansey 388/388]
   Lucario used Aura Sphere!
-    HP Chansey (foe): 388 -> 224 / 388
+    HP Chansey (foe): 388 -> 208 / 388
   It's super effective!
   The wild Chansey used Splash!
   But nothing happened!
   (end of round)
 
 --- Turn 2 ---
-  [Lucario 199/199 | Chansey 224/388]
+  [Lucario 199/199 | Chansey 208/388]
   Lucario used Extreme Speed!
-    HP Chansey (foe): 224 -> 0 / 388
+    HP Chansey (foe): 208 -> 0 / 388
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Lucario got 3939 Exp. Points!
@@ -1715,23 +1712,59 @@ RESULT: player won after 0 turn(s)
   Pip: Grandad. Grandad, it's SINGING.
   Bastian: Is it? Can't hear a thing. Half-deaf, me.
   Bastian: ...I can feel it in the table, though. Holloway swore they don't sing. Thirty years at his anvil, and not one of them ever sang.
-  Bastian: Well. It isn't sulking, anyway. Here: an iron heart to start you off. The Aron down the east seam wear these like warts.
-  You obtained a Mega Ring!
-  You put the Mega Ring in your Bag's Key Items pocket.
+  Pip: Grandad, it BROKE. The ring. It sang itself in half.
+  Bastian: ...Split like a dropped bell. Never seen one of his split, either.
+  Bastian: Well. It isn't sulking, anyway. That band's Holloway's work, so it's Holloway's business. Take it back to him, chip and all. He'll want to see it with his own eyes before he believes it.
+  Bastian: Here: an iron heart, for when he's mended it. The Aron down the east seam wear these like warts.
+  You obtained a Split Ring!
+  You put the Split Ring in your Bag's Key Items pocket.
   You obtained an Aggronite!
   You put the Aggronite in your Bag's Items pocket.
-  The other stones in your Bag are warm now, and quiet, as if they had stopped waiting.
-  Bastian: Wear it. If the Directorate comes down my lifts tonight, I'd like them to meet a ferry child with a Warden's ring.
+  Bastian: Keep it in your pocket. If the Directorate comes down my lifts tonight, I'd like them to meet a ferry child with a Warden's chip on them.
+  Brann: ...That's my ring. The odd one. What did Ore do to it, sit on it?
+  Brann: Split. My band. Forty-one rings I've cut for Warden seats and not one has so much as tarnished.
+  Brann: It sang, he says. It sang and it split. ...No. Don't tell me any more about the singing. I'll cut you a new band, today, and it'll hold.
+  NEW QUEST: "Blacksmith's Pride" Take the split ring to Brann at the Hearthguild Hall in Cindervault.
+  Brann: ...Huh. Thirty years, and these hands have never once shaken over a setting.
+  Brann: It's the heat. It's the coffee. It's not the chip.
+  Brann: I'm not setting a singing stone with shaking hands. I need steady ones. Mott's apprentice. The lad who pulled a slag splinter out of my eye in the summer and didn't blink once. Wenlow.
+  Brann: Take him the band and the chip. Mirefen, the Infirmary. Tell him the Fire Warden's asking. That ought to frighten him into it.
+  QUEST LOG: "Blacksmith's Pride" Brann can't hold the chip steady. Ask Wenlow, at Corvin Mott's Infirmary in Mirefen, to set it.
+  Brann: Mirefen. Mott's Infirmary. The lad with the bandage tin. Go on, my hands won't steady by staring at them.
+  Wenlow: Oh! It's you! Hi! Sorry, I'm on rounds, mind the tray—
+  Wenlow: Wait. The FIRE WARDEN wants ME to set a WARDEN'S RING? Brann Holloway? The one with the eyebrows?
+  Wenlow: ...Okay. Okay. It's just a splinter going the other way. Sit there. Hold the band, like this, don't move.
+  Wenlow: It didn't even wobble! Tell him it didn't even wobble.
+  Wenlow: Hey, it's humming at you. Not at me. ...That's a bit sad. Go on, take it back to him before he melts something out of nerves.
+  QUEST LOG: "Blacksmith's Pride" Wenlow has set the chip. Take the ring back to Brann.
+  Brann: ...Clean. Not a hair out of true. The lad's got a surgeon's hands, whatever Mott tells him.
+  Brann: It's not done. A Holloway ring cools in the caldera ash until the gold forgets it was ever two pieces. And I've got my pride.
+  Brann: Strade's lot in Cogsworth say a press can do what a smith does. Go and beat Magnus Strade. Then come back and tell me his presses ever made a ring that sings.
+  The Herald strikes the gong. Your brand goes up on the Wall of the Proven.
+  QUEST COMPLETE: "Blacksmith's Pride"
   Sigrun will remember that.
+  You obtained a Garchompite!
+  You put the Garchompite in your Bag's Items pocket.
   Brann: There you are! War on the doorstep and you still come by. Sit. No, not there, that's hot.
-  Brann: ...That's my ring. The odd one. So old Ore finally gave it away. Ten years it sulked in his lamp-room.
+  Brann: So. Strade. Did his presses ever make anything that sings? ...No. I didn't think so.
+  Brann: Out of the ash this morning. One piece. The gold's forgotten it was ever two.
+  Brann: Tell Mott's boy his setting held. Tell him the Fire Warden said so.
   Brann: I haven't forgotten the Light Stone, mind. 'It's his people's,' you said. ...No. I'm not going to talk about it. The ring doesn't hold it against you, so I won't. Not today.
-  Brann: Kiln, my Camerupt. If you've met her, you remember her. She likes to erupt on people.
+  Brann: And here. Kiln, my Camerupt. If you've met her, you remember her. She likes to erupt on people.
   Brann: Every heartstone's got a twin somewhere. Hers turned up in the slag this spring, still warm. The caldera makes them like other mountains make gravel.
-  Brann: I'd give it to a Warden. You'll do better than most Wardens.
+  You obtained a Mega Ring!
+  You put the Mega Ring in your Bag's Key Items pocket.
   You obtained a Cameruptite!
   You put the Cameruptite in your Bag's Items pocket.
+  Brann: Feel that? Every heartstone in your bag just woke up. They've been waiting on you a while, I'd guess.
   Brann: Your ring still singing? ...No. Don't tell me. I sleep badly enough.
+  Brann: ...You heard about Mirefen. So did I.
+  Brann: I was going to ask the lad. Steadiest hands I ever saw on a boy.
+  Brann: There. It's only crooked if you look at it.
+  Brann: It's not done. A Holloway ring cools in the caldera ash until the gold forgets it was ever two pieces. And I've got my pride.
+  Brann: Strade's lot in Cogsworth say a press can do what a smith does. Go and beat Magnus Strade. Then come back and tell me his presses ever made a ring that sings.
+  The Herald strikes the gong. Your brand goes up on the Wall of the Proven.
+  QUEST COMPLETE: "Blacksmith's Pride"
 -- EL_OLD_PINCER / offer
   The Woodward: There's a Pinsir in the Heartwood older than my hut. Old Pincer, we call it. This spring it took the great sap tree and nothing gets near it.
   The Woodward: The silk-moths need that sap. So does the Loomhouse. I'd ask Tamsin, but she's got half of Isenmar's refugees sleeping in the Loomhouse.
@@ -1756,13 +1789,13 @@ RESULT: player won after 0 turn(s)
     |   field: SILKWOOD | weather: None | terrain: None
     |   Oh! A wild Old Pincer appeared!
     |   Go! Charizard!
-    |     >> sent out (player): Charizard Lv.75 @CHARIZARDITEY [BLAZE]
+    |     >> sent out (player): Charizard Lv.86 @CHARIZARDITEY [BLAZE]
     | ## FIELD CHANGE: NONE -> SILKWOOD
     |   Giant webs glisten between the ancient trees...
     |   The Old Pincer unwinds from the sap tree, horns clacking like shears!
     | 
     | --- Turn 1 ---
-    |   [Charizard 225/225 | Old Pincer 211/211]
+    |   [Charizard 256/256 | Old Pincer 264/264]
     |   Charizard's Charizardite Y is reacting to Tester's Mega Ring!
     |     (anim: MegaEvolution)
     |     (anim: MegaEvolution2)
@@ -1772,33 +1805,43 @@ RESULT: player won after 0 turn(s)
     |   The sunlight turned harsh!
     |   Charizard used Flamethrower!
     |   The flames raced along the silk!
-    |     HP Old Pincer (foe): 211 -> 1 / 211
-    |   A critical hit!
+    |     HP Old Pincer (foe): 264 -> 1 / 264
     |   It's super effective!
     |   The sun-dried silk is smouldering... (1 more)
     |   The wild Old Pincer's shield shattered!
-    |     HP Old Pincer (foe): 1 -> 211 / 211
+    |     HP Old Pincer (foe): 1 -> 264 / 264
     |   The wild Old Pincer digs its claws into the bark and holds on!
     |     (anim: StatUp)
     |   The wild Old Pincer's Defense rose!
-    |   The wild Old Pincer used Swords Dance!
+    |   The wild Old Pincer wrenches the sap tree! Sticky sap rains down on your team!
+    |     (anim: StatDown)
+    |   Charizard's Speed fell!
+    |   The wild Old Pincer used Stone Edge!
+    |     HP Charizard (player): 256 -> 0 / 256
+    |   It's extremely effective!
+    |   Charizard fainted!
+    |     xx fainted: Charizard (player)
+    |     [ability: Old Pincer (foe)'s Moxie]
     |     (anim: StatUp)
-    |   The wild Old Pincer's Attack rose sharply!
+    |   The wild Old Pincer's Attack rose!
     |   (end of round)
     |     (anim: Sun)
     |   The sunlight is strong.
+    |   Use next Pokémon?  [auto: Yes]
+    |   You're in charge, Togekiss!
+    |     >> sent out (player): Togekiss Lv.86 @LEFTOVERS [HUSTLE]
     | 
     | --- Turn 2 ---
-    |   [Charizard 225/225 | Old Pincer 211/211]
-    |   Charizard used Flamethrower!
+    |   [Togekiss 268/268 | Old Pincer 264/264]
+    |   Togekiss used Flamethrower!
     |   The flames raced along the silk!
-    |     HP Old Pincer (foe): 211 -> 0 / 211
+    |     HP Old Pincer (foe): 264 -> 0 / 264
     |   It's super effective!
     | ## FIELD CHANGE: SILKWOOD -> WILDFIRE
     |   The sun-dried silk went up in a flash - the Silkwood is ablaze!
     |   The wild Old Pincer fainted!
     |     xx fainted: Old Pincer (foe)
-    |   Charizard got 1722 Exp. Points!
+    |   Togekiss got 2427 Exp. Points!
     |   battle result code: 1
     |   (overworld message) The Old Pincer lets go of the trunk and sits down heavily in the moss. Something drops from between its horns: a stone the brown of old bark.
     |   (overworld message) It watches you pick it up, then wanders off into the Heartwood to sleep.
@@ -1842,6 +1885,9 @@ Celestine's Mimikyu @ Mimikium Z (Let's Snuggle Forever) on Fairy Tale
     >> sent out (player): Snorlax Lv.80 @LEFTOVERS [THICKFAT]
 ## FIELD CHANGE: NONE -> FAIRY_TALE
   Once upon a time, in a castle deep in the forest... the story begins!
+  Celestine: And just when the hero thought the story was over...
+    (anim: MistyTerrain)
+  Mist swirled about the battlefield!
 
 --- Turn 1 ---
   [Snorlax 370/370 | Mimikyu 197/197]
@@ -1859,6 +1905,8 @@ Celestine's Mimikyu @ Mimikium Z (Let's Snuggle Forever) on Fairy Tale
   Chansey fainted!
     xx fainted: Chansey (player)
   (end of round)
+    (anim: MistyTerrain)
+  Mist is swirling about the battlefield.
   You're in charge, Snorlax!
     >> sent out (player): Snorlax Lv.80 @LEFTOVERS [THICKFAT]
 
@@ -1869,6 +1917,8 @@ Celestine's Mimikyu @ Mimikium Z (Let's Snuggle Forever) on Fairy Tale
   Snorlax used Body Slam!
   It doesn't affect the opposing Mimikyu...
   (end of round)
+    (anim: MistyTerrain)
+  Mist is swirling about the battlefield.
 
 --- Turn 3 ---
   [Snorlax 370/370 | Mimikyu 197/197]
@@ -1877,6 +1927,8 @@ Celestine's Mimikyu @ Mimikium Z (Let's Snuggle Forever) on Fairy Tale
   Snorlax used Body Slam!
   It doesn't affect the opposing Mimikyu...
   (end of round)
+    (anim: MistyTerrain)
+  Mist is swirling about the battlefield.
 
 --- Turn 4 ---
   [Snorlax 370/370 | Mimikyu 197/197]
@@ -1889,51 +1941,41 @@ Celestine's Mimikyu @ Mimikium Z (Let's Snuggle Forever) on Fairy Tale
     (anim: UseItem)
     HP Snorlax (player): 201 -> 224 / 370
   Snorlax restored a little HP using its Leftovers!
+    (anim: MistyTerrain)
+  Mist is swirling about the battlefield.
 
 --- Turn 5 ---
   [Snorlax 224/370 | Mimikyu 197/197]
   The opposing Mimikyu used Play Rough!
   The opposing Mimikyu's attack missed!
   Snorlax used Rest!
-    (anim: Sleep)
-  Snorlax slept and became healthy!
-    HP Snorlax (player): 224 -> 370 / 370
-  Snorlax's HP was restored.
+  Snorlax surrounds itself with misty terrain!
   (end of round)
+    (anim: UseItem)
+    HP Snorlax (player): 224 -> 247 / 370
+  Snorlax restored a little HP using its Leftovers!
+    (anim: MistyTerrain)
+  Mist is swirling about the battlefield.
 
 --- Turn 6 ---
-  [Snorlax 370/370 SLEEP | Mimikyu 197/197]
+  [Snorlax 247/370 | Mimikyu 197/197]
   The opposing Mimikyu used Play Rough!
   The storybook's magic sparkled through Play Rough!
-    HP Snorlax (player): 370 -> 191 / 370
-    (anim: Sleep)
-  Snorlax is fast asleep.
+    HP Snorlax (player): 247 -> 68 / 370
+  Snorlax used Rest!
+  Snorlax surrounds itself with misty terrain!
   (end of round)
     (anim: UseItem)
-    HP Snorlax (player): 191 -> 214 / 370
+    HP Snorlax (player): 68 -> 91 / 370
   Snorlax restored a little HP using its Leftovers!
-  Snorlax dreams of happily ever after.
-    HP Snorlax (player): 214 -> 237 / 370
+    (anim: MistyTerrain)
+  Mist is swirling about the battlefield.
 
 --- Turn 7 ---
-  [Snorlax 237/370 SLEEP | Mimikyu 197/197]
+  [Snorlax 91/370 | Mimikyu 197/197]
   The opposing Mimikyu used Play Rough!
   The storybook's magic sparkled through Play Rough!
-    HP Snorlax (player): 237 -> 66 / 370
-    (anim: Sleep)
-  Snorlax is fast asleep.
-  (end of round)
-    (anim: UseItem)
-    HP Snorlax (player): 66 -> 89 / 370
-  Snorlax restored a little HP using its Leftovers!
-  Snorlax dreams of happily ever after.
-    HP Snorlax (player): 89 -> 112 / 370
-
---- Turn 8 ---
-  [Snorlax 112/370 SLEEP | Mimikyu 197/197]
-  The opposing Mimikyu used Play Rough!
-  The storybook's magic sparkled through Play Rough!
-    HP Snorlax (player): 112 -> 0 / 370
+    HP Snorlax (player): 91 -> 0 / 370
   Snorlax fainted!
     xx fainted: Snorlax (player)
   You have no more Pokémon that can fight!
@@ -1941,7 +1983,7 @@ Celestine's Mimikyu @ Mimikium Z (Let's Snuggle Forever) on Fairy Tale
   You gave $9,600 to the winner...
   battle result code: 2
   
-RESULT: player lost after 7 turn(s)
+RESULT: player lost after 6 turn(s)
 
 
 No line for a trainer without one: Marisol's Mega Lucario + Hydro Vortex

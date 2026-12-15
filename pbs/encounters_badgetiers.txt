@@ -13,47 +13,28 @@
 #===============================================================================
 # FERROW'S LANDING and the Gym 1 leg (segment 0: Ferrow's -> the Ferrymen's Mile -> Windfall Row -> Lacecliff Walk -> Marram Down -> Saltmere)
 #===============================================================================
-[100,101] # Ferrow's Landing - after Badge 1
-OldRod
-    5,CHINCHOU,13,16
 [100,102] # Ferrow's Landing - after Badge 2
 OldRod
-    4,HORSEA,17,20
     3,LUVDISC,17,20
-[100,103] # Ferrow's Landing - after Badge 3
-GoodRod
-    4,CLAUNCHER,21,24
-    3,SKRELP,21,24
 [100,104] # Ferrow's Landing - after Badge 4
 GoodRod
-    3,STARYU,25,28
-    2,SHELLDER,25,28
-[520,101] # The Ferrymen's Mile - after Badge 1
-Land
-    4,TEDDIURSA,13,16
-    3,MUNCHLAX,13,16
-LandNight
-    4,ZORUA,13,16
+    5,CHEWTLE,42,45
+    4,CLAUNCHER,42,45
 [520,102] # The Ferrymen's Mile - after Badge 2
 Land
     4,FARFETCHD,17,20
     3,AUDINO,17,20
-LandNight
-    3,MURKROW,17,20
-[520,103] # The Ferrymen's Mile - after Badge 3
-Land
-    4,SWABLU,21,24
 [520,104] # The Ferrymen's Mile - after Badge 4
 Land
     3,STUFFUL,25,28
-    2,TOGEPI,25,28
+LandNight
+    3,MURKROW,42,45
 [521,101] # Windfall Row - after Badge 1
 Land
     4,APPLIN,13,16
     3,SKIDDO,13,16
 [521,102] # Windfall Row - after Badge 2
 Land
-    4,EEVEE,17,20
     3,HOPPIP,17,20
 [521,103] # Windfall Row - after Badge 3
 Land
@@ -62,22 +43,23 @@ Land
 [521,104] # Windfall Row - after Badge 4
 Land
     3,FOMANTIS,25,28
+LandNight
+    5,ODDISH,42,45
 [527,101] # Lacecliff Walk - after Badge 1
 Land
-    3,BINACLE,13,16
     3,SPEAROW,13,16
 [527,102] # Lacecliff Walk - after Badge 2
 Land
     3,PYUKUMUKU,17,20
-[527,103] # Lacecliff Walk - after Badge 3
-Land
-    3,WIMPOD,21,24
 [527,104] # Lacecliff Walk - after Badge 4
 Land
     3,CRAMORANT,25,28
+    5,CUTIEFLY,42,45
+    5,MINCCINO,42,45
+    3,BINACLE,42,45
+    3,WIMPOD,42,45
 [528,101] # Marram Down - after Badge 1
 Land
-    3,HELIOPTILE,13,16
     3,BUNEARY,13,16
 [528,102] # Marram Down - after Badge 2
 Land
@@ -89,19 +71,16 @@ Land
 [528,104] # Marram Down - after Badge 4
 Land
     2,TROPIUS,25,28
+    4,DWEBBLE,42,45
+LandNight
+    2,DWEBBLE,42,45
 [140,101] # Saltmere - after Badge 1
 OldRod
     3,CLAMPERL,13,16
-[140,102] # Saltmere - after Badge 2
-OldRod
-    3,FINIZEN,17,20
-[140,103] # Saltmere - after Badge 3
-GoodRod
-    3,MANTYKE,21,24
 [140,104] # Saltmere - after Badge 4
 GoodRod
-    3,FRILLISH,25,28
     2,DHELMISE,25,28
+    3,MANTYKE,42,45
 #===============================================================================
 # THE WEAVERS' ROAD, the Gym 2 leg (segment 1: Saltmere North Gate -> the Grey Saltings -> the Dyers' Ford -> Thistledown Lea -> Gossamer Wood -> Briarwick)
 #===============================================================================
@@ -115,80 +94,81 @@ Land
     3,PYUKUMUKU,21,24
 [541,104] # The Grey Saltings - after Badge 4
 Land
-    3,MAREANIE,25,28
     2,WIMPOD,25,28
+    5,MINCCINO,42,45
+    4,DWEBBLE,42,45
+LandNight
+    5,MINCCINO,42,45
+    4,DWEBBLE,42,45
+RockSmash
+    5,DWEBBLE,42,45
+    5,BINACLE,42,45
 [544,102] # Brinecut Mine 1F - after Badge 2
 Cave
-    4,DRILBUR,17,20
     2,CARBINK,17,20
-[544,103] # Brinecut Mine 1F - after Badge 3
-Cave
-    3,BRONZOR,21,24
-    3,GLIMMET,21,24
 [544,104] # Brinecut Mine 1F - after Badge 4
 Cave
     2,STONJOURNER,25,28
+    5,WHISMUR,42,45
+    5,MEDITITE,42,45
+    3,BRONZOR,42,45
 [545,102] # Brinecut Mine B1F - after Badge 2
 Cave
-    3,ONIX,17,20
-    3,TINKATINK,17,20
     3,NOSEPASS,17,20
 [545,103] # Brinecut Mine B1F - after Badge 3
 Cave
     3,CARKOL,21,24
 [545,104] # Brinecut Mine B1F - after Badge 4
 Cave
-    2,NACLSTACK,25,28
-[552,102] # The Dyers' Ford - after Badge 2
-Land
-    3,WOOPER,17,20
-[552,103] # The Dyers' Ford - after Badge 3
-Land
-    3,LOTAD,21,24
-    3,SPRITZEE,21,24
+    5,WHISMUR,42,45
+    5,MEDITITE,42,45
 [552,104] # The Dyers' Ford - after Badge 4
 Land
     3,FLAAFFY,25,28
-    2,DEWPIDER,25,28
+LandNight
+    5,ODDISH,42,45
+GoodRod
+    5,CHEWTLE,42,45
+    5,BARBOACH,42,45
 [540,102] # Thistledown Lea - after Badge 2
 Land
     4,DEERLING,17,20
     3,HOPPIP,17,20
-LandNight
-    3,MISDREAVUS,17,20
 [540,103] # Thistledown Lea - after Badge 3
 Land
     3,TAUROS,21,24
     3,GIRAFARIG,21,24
 [540,104] # Thistledown Lea - after Badge 4
 Land
-    1,RIOLU,25,28
-[546,102] # Thistledown Manor - after Badge 2
-Cave
-    3,LITWICK,17,20
-[546,103] # Thistledown Manor - after Badge 3
-Cave
-    3,HONEDGE,21,24
+    3,BOUFFALANT,25,28
+LandNight
+    5,ODDISH,42,45
+    5,SNUBBULL,42,45
+OldRod
+    5,TYMPOLE,42,45
+GoodRod
+    5,CHEWTLE,42,45
+    5,BARBOACH,42,45
 [546,104] # Thistledown Manor - after Badge 4
 Cave
     2,DRIFLOON,25,28
-[524,102] # Gossamer Wood - after Badge 2
-Land
-    4,JOLTIK,17,20
-    3,VENIPEDE,17,20
 [524,103] # Gossamer Wood - after Badge 3
 Land
     3,SURSKIT,21,24
 [524,104] # Gossamer Wood - after Badge 4
 Land
     3,BRAMBLIN,25,28
-    2,LARVESTA,25,28
+    5,CUTIEFLY,42,45
+    5,PETILIL,42,45
 #===============================================================================
 # CUT-GATED (Cut needs 2 badges since Rev 14): the Deepwood and Cocoonfall Hollow, reached after Tamsin's badge
 #===============================================================================
+LandNight
+    5,ODDISH,42,45
+HeadbuttLow
+    5,SHELMET,42,45
 [525,103] # Gossamer Deepwood - after Badge 3
 Land
-    3,TANGELA,21,24
     3,FOMANTIS,21,24
 [525,104] # Gossamer Deepwood - after Badge 4
 Land
@@ -200,7 +180,7 @@ Land
     2,CARBINK,21,24
 [548,104] # Cocoonfall Hollow (Bleed) - after Badge 4
 Land
-    2,CHARJABUG,25,28
+    3,CRYOGONAL,25,28
 #===============================================================================
 # NORTH TO EBBMOUTH, the Gym 3 leg (segment 2: Spinners' Rise -> Frostwick Pass -> Frostwick -> Rimewood Path -> the Rimewood -> Gullcry Cliffs -> Ebbmouth; side road: Frostflat Causeway, The Rehearsal)
 #===============================================================================
@@ -213,20 +193,25 @@ Land
     3,DUBWOOL,25,28
 [577,104] # Frostwick Pass - after Badge 4
 Land
+    3,BOUFFALANT,25,28
     2,CETODDLE,25,28
-[570,103] # Frostwick - after Badge 3
-GoodRod
-    3,FEEBAS,21,24
+    5,VANILLITE,42,45
+LandNight
+    5,SMOOCHUM,42,45
+    5,VANILLITE,42,45
 [570,104] # Frostwick - after Badge 4
 GoodRod
     2,VELUZA,25,28
+    5,BARBOACH,42,45
 [578,103] # Rimewood Path - after Badge 3
 Land
-    3,SMOOCHUM,21,24
     3,DELIBIRD,21,24
 [578,104] # Rimewood Path - after Badge 4
 Land
+    2,CRYOGONAL,25,28
     2,STANTLER,25,28
+    5,VANILLITE,42,45
+    3,SMOOCHUM,42,45
 [579,103] # The Wolfsrime - after Badge 3
 Land
     3,DELIBIRD,21,24
@@ -234,24 +219,41 @@ Land
 Land
     2,STANTLER,25,28
     2,BERGMITE,25,28
+    5,VANILLITE,42,45
 [562,103] # The Rimewood - after Badge 3
 Land
     3,EISCUE,21,24
 [562,104] # The Rimewood - after Badge 4
 Land
+    3,CRYOGONAL,25,28
     2,MILCERY,25,28
+    5,VANILLITE,42,45
+    5,SMOOCHUM,42,45
 [563,103] # Rimewood Glade - after Badge 3
 Land
     3,MILCERY,21,24
 [563,104] # Rimewood Glade - after Badge 4
 Land
-    2,HATENNA,25,28
+    5,SMOOCHUM,42,45
+    5,VANILLITE,42,45
+    3,CRYOGONAL,42,45
+LandNight
+    5,VANILLITE,42,45
+    5,SMOOCHUM,42,45
+    5,CRYOGONAL,42,45
 [560,103] # Frostflat Causeway - after Badge 3
 Land
     3,EISCUE,21,24
-[568,103] # The Rehearsal (Bleed) - after Badge 3
+[560,104] # Frostflat Causeway - after Badge 4
 Land
-    3,IMPIDIMP,21,24
+    3,BOUFFALANT,25,28
+    5,CETODDLE,42,45
+LandNight
+    5,SMOOCHUM,42,45
+    5,CETODDLE,42,45
+[568,104] # The Rehearsal (Bleed) - after Badge 4
+Land
+    5,MINCCINO,42,45
 [561,103] # Gullcry Cliffs - after Badge 3
 Land
     3,FLAMIGO,21,24
@@ -259,23 +261,26 @@ Land
 [561,104] # Gullcry Cliffs - after Badge 4
 Land
     2,DRAMPA,25,28
+GoodRod
+    5,CLAUNCHER,42,45
 [564,103] # Gullcry Caves 1F - after Badge 3
 Cave
-    3,CLAUNCHER,21,24
     3,EISCUE,21,24
 [564,104] # Gullcry Caves 1F - after Badge 4
 Cave
     2,RELICANTH,25,28
-[565,103] # Gullcry Caves B1F - after Badge 3
-Cave
-    3,FRILLISH,21,24
+    5,WIMPOD,42,45
+    5,BINACLE,42,45
+    3,CLAUNCHER,42,45
 [565,104] # Gullcry Caves B1F - after Badge 4
 Cave
-    2,SLOWPOKE,25,28
+    5,WIMPOD,42,45
+    4,TYNAMO,42,45
+    5,CETODDLE,42,45
 [160,104] # Ebbmouth - after Badge 4
 GoodRod
     3,CORSOLA,25,28
-    2,FEEBAS,25,28
+    5,BARBOACH,42,45
 #===============================================================================
 # RELOCATED EARLY PSEUDO-LEGENDS (coordinator, 2026-11-19): at most four on Chapter 0-4 maps, each where it fits and at
 # weight 1 (Dratini: Ferrow's Landing Good Rod; Goomy: the wet Deepwood; Riolu: Thistledown Lea; Beldum: the iron seam of
@@ -284,328 +289,961 @@ GoodRod
 #===============================================================================
 [601,108] # The Rib Road (Ossaria) - after Badge 8: pseudo-legends wait for Act III (DISTRIBUTION_STUDY R7)
 Land
-    2,GABITE,41,44
+    5,SANDILE,54,57
 [605,108] # Static Tunnels Depths - after Badge 8 (R7)
 Cave
-    2,PUPITAR,41,44
-    1,METANG,41,44
+    5,NOIBAT,54,57
+    5,DURANT,54,57
+    5,ARON,54,57
 [648,108] # The Weeping Fen - after Badge 8 (R7)
 Land
     3,SLIGGOO,41,44
+    5,KOFFING,54,57
+    5,SKRELP,54,57
 [666,108] # The Cinderhorn Caldera (Ashkaar) - after Badge 8: the Bagon line
 Land
-    1,SHELGON,41,44
+    5,HOUNDOOM,54,57
+    5,LAIRON,54,57
 
 #===============================================================================
 # STRENGTH FLOORS (2026-12-14): Pokemon moved here from earlier tables by tools/availability/wild_floors.py,
 # so none comes before its strength band's act (S 16, A 12, B 9, C 5 Warden Seals; design/POKEMON_STRENGTH.md).
 #===============================================================================
+[100,108] # Ferrow's Landing - after Badge 8 (strength floor)
+OldRod
+    5,CHINCHOU,54,57
+GoodRod
+    3,SKRELP,54,57
 [100,112] # Ferrow's Landing - after Badge 12 (strength floor)
 Water
+    5,TENTACOOL,70,73
+    5,WINGULL,70,73
     5,PELIPPER,70,73
     5,TENTACRUEL,70,73
+OldRod
+    5,TENTACOOL,70,73
+    4,HORSEA,70,73
+GoodRod
+    5,ARROKUDA,70,73
+    5,STARYU,70,73
 SuperRod
     5,BARRASKEWDA,70,73
+    5,STARYU,70,73
     5,GYARADOS,70,73
-[140,109] # Saltmere - Promenade & Market - after Badge 9 (strength floor)
+[100,116] # Ferrow's Landing - after Badge 16 (strength floor)
+Water
+    5,FINIZEN,82,85
 GoodRod
-    3,BRUXISH,58,61
+    2,SHELLDER,82,85
+[140,108] # Saltmere - Promenade & Market - after Badge 8 (strength floor)
+GoodRod
+    5,CARVANHA,54,57
+    5,CHINCHOU,54,57
+    3,BRUXISH,54,57
 [140,112] # Saltmere - Promenade & Market - after Badge 12 (strength floor)
 Water
+    5,TENTACOOL,70,73
+    5,WINGULL,70,73
     5,PELIPPER,70,73
-[160,112] # Ebbmouth - after Badge 12 (strength floor)
+OldRod
+    5,TENTACOOL,70,73
+    5,HORSEA,70,73
+GoodRod
+    5,HORSEA,70,73
+    3,FRILLISH,70,73
 SuperRod
+    5,SEADRA,70,73
+[140,116] # Saltmere - Promenade & Market - after Badge 16 (strength floor)
+GoodRod
+    5,SHELLDER,82,85
+SuperRod
+    5,SHELLDER,82,85
+OldRod
+    3,FINIZEN,82,85
+[160,108] # Ebbmouth - after Badge 8 (strength floor)
+GoodRod
+    5,CORPHISH,54,57
+[160,112] # Ebbmouth - after Badge 12 (strength floor)
+Water
+    5,TENTACOOL,70,73
+    5,WOOPER,70,73
+OldRod
+    5,MAGIKARP,70,73
+GoodRod
+    5,ARROKUDA,70,73
+    2,FEEBAS,70,73
+SuperRod
+    5,FEEBAS,70,73
     5,BARRASKEWDA,70,73
     5,GYARADOS,70,73
 [200,112] # Duneholt - Terrace Bazaar - after Badge 12 (strength floor)
 Water
+    5,WOOPER,70,73
     5,QUAGSIRE,70,73
+    5,LOTAD,70,73
+OldRod
+    5,MAGIKARP,70,73
 SuperRod
     5,GYARADOS,70,73
-[220,109] # Mirefen - after Badge 9 (strength floor)
+[220,108] # Mirefen - after Badge 8 (strength floor)
+Water
+    5,SKRELP,54,57
 OldRod
-    5,QWILFISH,58,61
+    5,QWILFISH,54,57
 GoodRod
-    5,QWILFISH,58,61
+    5,QWILFISH,54,57
+    5,SKRELP,54,57
 [220,112] # Mirefen - after Badge 12 (strength floor)
 Water
+    5,WOOPER,70,73
+    5,LOMBRE,70,73
+    5,MAREANIE,70,73
     5,QUAGSIRE,70,73
+OldRod
+    5,MAGIKARP,70,73
 SuperRod
     5,TOXAPEX,70,73
 [300,112] # Rimeholt - Thane's Harbour - after Badge 12 (strength floor)
+OldRod
+    5,MAGIKARP,70,73
 SuperRod
     5,BARRASKEWDA,70,73
+[300,116] # Rimeholt - Thane's Harbour - after Badge 16 (strength floor)
+GoodRod
+    5,SHELLDER,82,85
+SuperRod
+    5,SHELLDER,82,85
+[520,108] # The Ferrymen's Mile - after Badge 8 (strength floor)
+Land
+    4,TEDDIURSA,54,57
+    4,SWABLU,54,57
+LandNight
+    4,ZORUA,54,57
 [520,112] # The Ferrymen's Mile - after Badge 12 (strength floor)
 Land
+    5,ROOKIDEE,70,73
+    4,FLETCHLING,70,73
     2,HAWLUCHA,70,73
-[521,109] # Windfall Row - after Badge 9 (strength floor)
+    2,TOGEPI,70,73
+[520,116] # The Ferrymen's Mile - after Badge 16 (strength floor)
+Land
+    3,MUNCHLAX,82,85
+[521,108] # Windfall Row - after Badge 8 (strength floor)
+Land
+    5,NIDORANfE,54,57
+    5,NIDORANmA,54,57
+    5,ZIGZAGOON,54,57
+LandNight
+    5,NIDORANfE,54,57
+    5,NIDORANmA,54,57
+    5,NYMBLE,54,57
+HeadbuttLow
+    5,AIPOM,54,57
 HeadbuttHigh
-    3,SHUCKLE,58,61
+    5,AIPOM,54,57
+    3,SHUCKLE,54,57
+[521,112] # Windfall Row - after Badge 12 (strength floor)
 Land
-    2,SCYTHER,58,61
-[524,109] # Gossamer Wood - after Badge 9 (strength floor)
+    5,BOUNSWEET,70,73
+    4,EEVEE,70,73
+    2,SCYTHER,70,73
+HeadbuttLow
+    5,PINECO,70,73
+HeadbuttHigh
+    5,PINECO,70,73
+[524,108] # Gossamer Wood - after Badge 8 (strength floor)
 Land
-    3,SCYTHER,58,61
+    4,GRUBBIN,54,57
+    4,JOLTIK,54,57
+LandNight
+    5,VENONAT,54,57
+HeadbuttLow
+    5,KARRABLAST,54,57
 [524,112] # Gossamer Wood - after Badge 12 (strength floor)
-HeadbuttHigh
-    3,HERACROSS,70,73
-[525,109] # Gossamer Deepwood - after Badge 9 (strength floor)
 Land
-    5,SCYTHER,58,61
+    5,SHROOMISH,70,73
+    4,BUDEW,70,73
+    3,VENIPEDE,70,73
+    3,SCYTHER,70,73
+LandNight
+    5,FOONGUS,70,73
+HeadbuttLow
+    5,PINECO,70,73
+HeadbuttHigh
+    5,PINECO,70,73
+    3,HERACROSS,70,73
+[524,116] # Gossamer Wood - after Badge 16 (strength floor)
+Land
+    2,LARVESTA,82,85
+[525,112] # Gossamer Deepwood - after Badge 12 (strength floor)
+Land
+    5,YANMA,70,73
+    5,SCYTHER,70,73
+    5,EEVEE,70,73
+    4,NINCADA,70,73
+    3,TANGELA,70,73
+Water
+    5,LOTAD,70,73
+    5,LOMBRE,70,73
+OldRod
+    5,POLIWAG,70,73
+GoodRod
+    5,POLIWAG,70,73
+    5,LOTAD,70,73
+SuperRod
+    5,POLIWHIRL,70,73
+    5,LOMBRE,70,73
+[527,108] # Lacecliff Walk - after Badge 8 (strength floor)
+LandNight
+    5,NOIBAT,54,57
+OldRod
+    5,CORPHISH,54,57
+GoodRod
+    5,CORPHISH,54,57
 [527,112] # Lacecliff Walk - after Badge 12 (strength floor)
 Land
+    5,WINGULL,70,73
+    5,SHELLOS,70,73
     2,SKARMORY,70,73
-[540,105] # Thistledown Lea - after Badge 5 (strength floor)
+LandNight
+    5,WINGULL,70,73
+GoodRod
+    5,STARYU,70,73
+[527,116] # Lacecliff Walk - after Badge 16 (strength floor)
+GoodRod
+    5,SHELLDER,82,85
+[528,108] # Marram Down - after Badge 8 (strength floor)
 Land
-    3,BOUFFALANT,42,45
+    5,TANDEMAUS,54,57
+    5,NYMBLE,54,57
+    3,HELIOPTILE,54,57
+LandNight
+    5,NYMBLE,54,57
+    5,TANDEMAUS,54,57
+[528,112] # Marram Down - after Badge 12 (strength floor)
+Land
+    5,WINGULL,70,73
+    4,NACLI,70,73
+    3,BUNNELBY,70,73
+LandNight
+    3,NACLI,70,73
+[540,108] # Thistledown Lea - after Badge 8 (strength floor)
+Land
+    5,FLABEBE,54,57
+    5,MANKEY,54,57
+    5,PANCHAM,54,57
+LandNight
+    5,MANKEY,54,57
+    5,VENONAT,54,57
+    3,MISDREAVUS,54,57
 [540,112] # Thistledown Lea - after Badge 12 (strength floor)
+Land
+    5,COTTONEE,70,73
+    1,RIOLU,70,73
+Water
+    5,MARILL,70,73
+OldRod
+    5,POLIWAG,70,73
+GoodRod
+    5,POLIWAG,70,73
 SuperRod
     5,GYARADOS,70,73
+[541,108] # The Grey Saltings - after Badge 8 (strength floor)
+Land
+    5,TANDEMAUS,54,57
+    5,NYMBLE,54,57
+LandNight
+    5,TANDEMAUS,54,57
+GoodRod
+    5,CORPHISH,54,57
+    5,SKRELP,54,57
 [541,112] # The Grey Saltings - after Badge 12 (strength floor)
+Land
+    4,NACLI,70,73
+    4,BUNNELBY,70,73
+    3,MAREANIE,70,73
+LandNight
+    4,NACLI,70,73
 Water
+    5,TENTACOOL,70,73
+    5,WINGULL,70,73
+    5,SHELLOS,70,73
     5,GASTRODON,70,73
-[544,109] # Brinecut Mine 1F - after Badge 9 (strength floor)
 RockSmash
-    5,SHUCKLE,58,61
+    5,NACLI,70,73
+[544,108] # Brinecut Mine 1F - after Badge 8 (strength floor)
+Cave
+    5,VAROOM,54,57
+    4,ROGGENROLA,54,57
+RockSmash
+    5,ROGGENROLA,54,57
+    5,SHUCKLE,54,57
+[544,112] # Brinecut Mine 1F - after Badge 12 (strength floor)
+Cave
+    5,ZUBAT,70,73
+    5,TIMBURR,70,73
+    4,NACLI,70,73
+    4,DIGLETT,70,73
+    4,DRILBUR,70,73
+    3,GLIMMET,70,73
+RockSmash
+    5,NACLI,70,73
+[544,116] # Brinecut Mine 1F - after Badge 16 (strength floor)
+Cave
+    5,MACHOP,82,85
+[545,108] # Brinecut Mine B1F - after Badge 8 (strength floor)
+Cave
+    4,ARON,54,57
+    3,ONIX,54,57
+    3,TINKATINK,54,57
 [545,112] # Brinecut Mine B1F - after Badge 12 (strength floor)
 Cave
+    5,ZUBAT,70,73
+    5,TIMBURR,70,73
     5,SABLEYE,70,73
+    4,NACLI,70,73
+    2,NACLSTACK,70,73
 Water
+    5,WOOPER,70,73
     5,QUAGSIRE,70,73
-[548,105] # Cocoonfall Hollow - after Badge 5 (strength floor)
+[545,116] # Brinecut Mine B1F - after Badge 16 (strength floor)
+Cave
+    5,MACHOP,82,85
+[546,108] # Thistledown Manor - after Badge 8 (strength floor)
+Cave
+    5,GREAVARD,54,57
+    5,MISDREAVUS,54,57
+[546,112] # Thistledown Manor - after Badge 12 (strength floor)
+Cave
+    5,DUSKULL,70,73
+    5,SINISTEA,70,73
+    5,GASTLY,70,73
+    3,LITWICK,70,73
+[546,116] # Thistledown Manor - after Badge 16 (strength floor)
+Cave
+    3,HONEDGE,82,85
+[548,108] # Cocoonfall Hollow - after Badge 8 (strength floor)
 Land
-    3,CRYOGONAL,42,45
-[548,109] # Cocoonfall Hollow - after Badge 9 (strength floor)
+    5,DEWPIDER,54,57
+    5,DURANT,54,57
+    5,SHUCKLE,54,57
+    5,SKORUPI,54,57
+    5,NYMBLE,54,57
+    5,JOLTIK,54,57
+    2,CHARJABUG,54,57
+[548,112] # Cocoonfall Hollow - after Badge 12 (strength floor)
 Land
-    5,DURANT,58,61
-    5,SHUCKLE,58,61
+    4,NINCADA,70,73
+[548,116] # Cocoonfall Hollow - after Badge 16 (strength floor)
+Land
+    2,LARVESTA,82,85
+[552,108] # The Dyers' Ford - after Badge 8 (strength floor)
+Land
+    5,FLABEBE,54,57
+    3,SPRITZEE,54,57
+    2,DEWPIDER,54,57
 [552,112] # The Dyers' Ford - after Badge 12 (strength floor)
-Water
-    5,AZUMARILL,70,73
 Land
+    5,COTTONEE,70,73
+    5,AZURILL,70,73
+    3,WOOPER,70,73
     3,SMEARGLE,70,73
-[560,105] # Frostflat Causeway - after Badge 5 (strength floor)
+    3,LOTAD,70,73
+Water
+    5,MARILL,70,73
+    5,AZUMARILL,70,73
+OldRod
+    5,POLIWAG,70,73
+GoodRod
+    5,POLIWAG,70,73
+SuperRod
+    5,POLIWHIRL,70,73
+[560,108] # Frostflat Causeway - after Badge 8 (strength floor)
 Land
-    3,SNEASEL,42,45
-    3,BOUFFALANT,42,45
-[560,109] # Frostflat Causeway - after Badge 9 (strength floor)
+    5,MILTANK,54,57
+    2,KANGASKHAN,54,57
+    2,ABSOL,54,57
+[560,112] # Frostflat Causeway - after Badge 12 (strength floor)
 Land
-    5,MILTANK,58,61
-    2,KANGASKHAN,58,61
-    2,ABSOL,58,61
+    5,SNORUNT,70,73
+    4,SWINUB,70,73
+    3,SNEASEL,70,73
+LandNight
+    5,SNORUNT,70,73
+[561,108] # Gullcry Cliffs - after Badge 8 (strength floor)
+Land
+    5,TAILLOW,54,57
+GoodRod
+    5,CARVANHA,54,57
 [561,112] # Gullcry Cliffs - after Badge 12 (strength floor)
 Land
+    5,WINGULL,70,73
+    5,AZURILL,70,73
+    4,WOOPER,70,73
+    5,SNORUNT,70,73
     3,PELIPPER,70,73
-[562,105] # The Rimewood - after Badge 5 (strength floor)
-Land
-    5,SNOVER,42,45
-    3,CRYOGONAL,42,45
-LandNight
-    5,SNOVER,42,45
-    5,SNEASEL,42,45
-[562,109] # The Rimewood - after Badge 9 (strength floor)
-Land
-    2,ABSOL,58,61
-[563,105] # Rimewood Glade - after Badge 5 (strength floor)
-Land
-    5,SNOVER,42,45
-    3,CRYOGONAL,42,45
-LandNight
-    5,SNOVER,42,45
-    5,CRYOGONAL,42,45
-[564,109] # Gullcry Caves 1F - after Badge 9 (strength floor)
-GoodRod
-    5,QWILFISH,58,61
-[565,109] # Gullcry Caves B1F - after Badge 9 (strength floor)
 Water
-    5,LANTURN,58,61
-[566,109] # Spinners' Rise - after Badge 9 (strength floor)
+    5,TENTACOOL,70,73
+    5,WINGULL,70,73
+OldRod
+    5,MAGIKARP,70,73
+GoodRod
+    5,STARYU,70,73
+SuperRod
+    5,STARYU,70,73
+[561,116] # Gullcry Cliffs - after Badge 16 (strength floor)
+GoodRod
+    5,SHELLDER,82,85
+[562,108] # The Rimewood - after Badge 8 (strength floor)
 Land
-    2,MILTANK,58,61
-[568,109] # The Rehearsal - after Badge 9 (strength floor)
+    5,TEDDIURSA,54,57
+    2,ABSOL,54,57
+LandNight
+    5,TEDDIURSA,54,57
+[562,112] # The Rimewood - after Badge 12 (strength floor)
 Land
-    5,KECLEON,58,61
-    5,INDEEDEE,58,61
-    2,MIMIKYU,58,61
+    5,SNOVER,70,73
+    4,SWINUB,70,73
+LandNight
+    5,SNORUNT,70,73
+    5,SNOVER,70,73
+    5,SNEASEL,70,73
+[563,108] # Rimewood Glade - after Badge 8 (strength floor)
+Land
+    5,JOLTIK,54,57
+    5,SPRITZEE,54,57
+    5,FLABEBE,54,57
+LandNight
+    5,SPRITZEE,54,57
+    3,JOLTIK,54,57
+[563,112] # Rimewood Glade - after Badge 12 (strength floor)
+Land
+    5,SNOVER,70,73
+    2,HATENNA,70,73
+LandNight
+    5,SNOVER,70,73
+[564,108] # Gullcry Caves 1F - after Badge 8 (strength floor)
+Cave
+    5,DEWPIDER,54,57
+GoodRod
+    5,QWILFISH,54,57
+[564,112] # Gullcry Caves 1F - after Badge 12 (strength floor)
+Cave
+    5,ZUBAT,70,73
+    5,SLOWPOKE,70,73
+Water
+    5,TENTACOOL,70,73
+OldRod
+    5,MAGIKARP,70,73
+    5,TENTACOOL,70,73
+[564,116] # Gullcry Caves 1F - after Badge 16 (strength floor)
+GoodRod
+    5,SHELLDER,82,85
+[565,108] # Gullcry Caves B1F - after Badge 8 (strength floor)
+Cave
+    5,DEWPIDER,54,57
+Water
+    5,CHINCHOU,54,57
+    5,LANTURN,54,57
+[565,112] # Gullcry Caves B1F - after Badge 12 (strength floor)
+Cave
+    5,ZUBAT,70,73
+    5,MAREANIE,70,73
+    3,FRILLISH,70,73
+    2,SLOWPOKE,70,73
+Water
+    5,TENTACOOL,70,73
+[566,108] # Spinners' Rise - after Badge 8 (strength floor)
+Land
+    5,SWABLU,54,57
+    5,FLABEBE,54,57
+    2,MILTANK,54,57
+[566,112] # Spinners' Rise - after Badge 12 (strength floor)
+Land
+    4,NINCADA,70,73
+    4,SWINUB,70,73
+LandNight
+    4,NINCADA,70,73
+    4,SWINUB,70,73
+[568,108] # The Rehearsal - after Badge 8 (strength floor)
+Land
+    5,KECLEON,54,57
+    5,ZORUA,54,57
+    5,INDEEDEE,54,57
+    5,TANDEMAUS,54,57
+    2,MIMIKYU,54,57
 [568,112] # The Rehearsal - after Badge 12 (strength floor)
 Land
     5,SMEARGLE,70,73
+    5,PORYGON,70,73
+    3,IMPIDIMP,70,73
 [570,112] # Frostwick - after Badge 12 (strength floor)
+OldRod
+    5,MAGIKARP,70,73
+GoodRod
+    5,ARROKUDA,70,73
+    3,FEEBAS,70,73
 SuperRod
     5,BARRASKEWDA,70,73
-[577,105] # Frostwick Pass - after Badge 5 (strength floor)
+[577,108] # Frostwick Pass - after Badge 8 (strength floor)
 Land
-    3,SNEASEL,42,45
-    3,BOUFFALANT,42,45
-[577,109] # Frostwick Pass - after Badge 9 (strength floor)
+    4,TEDDIURSA,54,57
+    2,ABSOL,54,57
+[577,112] # Frostwick Pass - after Badge 12 (strength floor)
 Land
-    2,ABSOL,58,61
-[578,105] # Rimewood Path - after Badge 5 (strength floor)
-Land
-    5,SNOVER,42,45
-    2,CRYOGONAL,42,45
+    5,SNORUNT,70,73
+    4,SWINUB,70,73
+    3,SNEASEL,70,73
 LandNight
-    5,SNOVER,42,45
-    3,SNEASEL,42,45
-[579,105] # The Wolfsrime - after Badge 5 (strength floor)
+    5,SNORUNT,70,73
+    4,SWINUB,70,73
+[578,108] # Rimewood Path - after Badge 8 (strength floor)
 Land
-    5,SNOVER,42,45
-    3,SNEASEL,42,45
+    5,TEDDIURSA,54,57
+LandNight
+    5,TEDDIURSA,54,57
+[578,112] # Rimewood Path - after Badge 12 (strength floor)
+Land
+    5,SNOVER,70,73
+    4,SWINUB,70,73
+LandNight
+    5,SNORUNT,70,73
+    5,SNOVER,70,73
+    4,SWINUB,70,73
+    3,SNEASEL,70,73
+[579,108] # The Wolfsrime - after Badge 8 (strength floor)
+Land
+    4,TEDDIURSA,54,57
+LandNight
+    5,TEDDIURSA,54,57
+[579,112] # The Wolfsrime - after Badge 12 (strength floor)
+Land
+    5,SNOVER,70,73
+    4,SWINUB,70,73
+    3,SNEASEL,70,73
+LandNight
+    5,SNORUNT,70,73
+[580,104] # The Reedholms - after Badge 4 (strength floor)
+Land
+    4,TYMPOLE,42,45
+OldRod
+    4,TYMPOLE,42,45
+    4,BARBOACH,42,45
+GoodRod
+    5,CHEWTLE,42,45
+    3,BARBOACH,42,45
 [580,112] # The Reedholms - after Badge 12 (strength floor)
-SuperRod
-    5,GYARADOS,70,73
-[581,105] # The Icefall Locks - after Badge 5 (strength floor)
 Land
-    5,SNOVER,42,45
-[581,109] # The Icefall Locks - after Badge 9 (strength floor)
-Land
-    5,TOGEDEMARU,58,61
-[584,105] # Voltaic Sluiceworks - after Badge 5 (strength floor)
-Cave
-    5,FERROSEED,42,45
-[584,109] # Voltaic Sluiceworks - after Badge 9 (strength floor)
+    4,WOOPER,70,73
+    5,LOTAD,70,73
+    5,AZURILL,70,73
+    5,CROAGUNK,70,73
+    5,SHELLOS,70,73
 Water
-    5,LANTURN,58,61
-[584,112] # Voltaic Sluiceworks - after Badge 12 (strength floor)
+    5,LOTAD,70,73
+    5,WOOPER,70,73
+OldRod
+    5,MAGIKARP,70,73
 SuperRod
     5,GYARADOS,70,73
-[585,105] # Sluiceworks Turbine Hall - after Badge 5 (strength floor)
-Cave
-    5,FERROSEED,42,45
-[585,109] # Sluiceworks Turbine Hall - after Badge 9 (strength floor)
-Cave
-    5,TOGEDEMARU,58,61
-[588,109] # Ebb Hollow - after Badge 9 (strength floor)
+[581,108] # The Icefall Locks - after Badge 8 (strength floor)
 Land
-    5,BRUXISH,58,61
+    5,TOGEDEMARU,54,57
+[581,112] # The Icefall Locks - after Badge 12 (strength floor)
+Land
+    5,MAGNEMITE,70,73
+    4,DIGLETT,70,73
+    5,SNOVER,70,73
+[584,104] # Voltaic Sluiceworks - after Badge 4 (strength floor)
+Cave
+    5,KLINK,42,45
+    5,TOXEL,42,45
+OldRod
+    5,TYNAMO,42,45
+GoodRod
+    5,TYNAMO,42,45
+[584,108] # Voltaic Sluiceworks - after Badge 8 (strength floor)
+Cave
+    5,JOLTIK,54,57
+    5,KOFFING,54,57
+Water
+    5,CHINCHOU,54,57
+    5,LANTURN,54,57
+GoodRod
+    5,CHINCHOU,54,57
+[584,112] # Voltaic Sluiceworks - after Badge 12 (strength floor)
+Cave
+    5,MAGNEMITE,70,73
+    5,FERROSEED,70,73
+OldRod
+    5,MAGIKARP,70,73
+SuperRod
+    5,GYARADOS,70,73
+[585,104] # Sluiceworks Turbine Hall - after Badge 4 (strength floor)
+Cave
+    5,KLINK,42,45
+    5,TOXEL,42,45
+[585,108] # Sluiceworks Turbine Hall - after Badge 8 (strength floor)
+Cave
+    5,TOGEDEMARU,54,57
+    5,VAROOM,54,57
+[585,112] # Sluiceworks Turbine Hall - after Badge 12 (strength floor)
+Cave
+    5,MAGNEMITE,70,73
+    5,FERROSEED,70,73
+    5,PORYGON,70,73
+    5,ELEKID,70,73
+[588,108] # Ebb Hollow - after Badge 8 (strength floor)
+Land
+    5,BRUXISH,54,57
+    5,CHINCHOU,54,57
 [588,112] # Ebb Hollow - after Badge 12 (strength floor)
 Land
+    5,FRILLISH,70,73
+    5,FEEBAS,70,73
+    5,MAGIKARP,70,73
     5,ALOMOMOLA,70,73
-[604,109] # Static Tunnels - after Badge 9 (strength floor)
-Cave
-    5,DURANT,58,61
-[605,109] # Static Tunnels Depths - after Badge 9 (strength floor)
-Cave
-    5,MAGNETON,58,61
-    5,DURANT,58,61
-[608,109] # The Lowlight (Shattered) - after Badge 9 (strength floor)
+    5,HORSEA,70,73
+[588,116] # Ebb Hollow - after Badge 16 (strength floor)
 Land
-    5,MAGNETON,58,61
+    5,FINIZEN,82,85
+[593,104] # The Arc-Lamp Mile - after Badge 4 (strength floor)
+Land
+    5,KLINK,42,45
+LandNight
+    5,KLINK,42,45
+[593,108] # The Arc-Lamp Mile - after Badge 8 (strength floor)
+LandNight
+    5,JOLTIK,54,57
+[593,112] # The Arc-Lamp Mile - after Badge 12 (strength floor)
+Land
+    5,ROOKIDEE,70,73
+    5,MAGNEMITE,70,73
+    5,BOUNSWEET,70,73
+LandNight
+    5,MAGNEMITE,70,73
+[600,108] # The Brass Dunes - after Badge 8 (strength floor)
+Land
+    5,VULLABY,54,57
+[600,112] # The Brass Dunes - after Badge 12 (strength floor)
+Land
+    5,HIPPOPOTAS,70,73
+    5,PHANPY,70,73
+[601,112] # The Rib Road - after Badge 12 (strength floor)
+Land
+    5,HIPPOPOTAS,70,73
+    5,NACLI,70,73
+[601,116] # The Rib Road - after Badge 16 (strength floor)
+Land
+    2,GABITE,82,85
+[604,108] # Static Tunnels - after Badge 8 (strength floor)
+Cave
+    5,NOIBAT,54,57
+    5,DURANT,54,57
+    5,JOLTIK,54,57
+[604,112] # Static Tunnels - after Badge 12 (strength floor)
+Cave
+    5,ZUBAT,70,73
+    5,MAGNEMITE,70,73
+[605,112] # Static Tunnels Depths - after Badge 12 (strength floor)
+Cave
+    5,GOLBAT,70,73
+    5,GASTLY,70,73
+    5,MAGNETON,70,73
+    2,PUPITAR,70,73
+    1,METANG,70,73
+[608,108] # The Lowlight (Shattered) - after Badge 8 (strength floor)
+Land
+    5,CHARJABUG,54,57
+[608,112] # The Lowlight (Shattered) - after Badge 12 (strength floor)
+Land
+    5,ELEKID,70,73
+    5,PIKACHU,70,73
+    5,LITWICK,70,73
+    5,PORYGON,70,73
+    5,MAGNETON,70,73
+[620,108] # The Marrow Road - after Badge 8 (strength floor)
+Land
+    5,KROKOROK,54,57
+    5,HELIOPTILE,54,57
+[620,112] # The Marrow Road - after Badge 12 (strength floor)
+Land
+    5,HIPPOPOTAS,70,73
+    5,NACLSTACK,70,73
+[621,108] # The Leach Canyons - after Badge 8 (strength floor)
+Land
+    5,SKORUPI,54,57
+    5,KROKOROK,54,57
+    5,MAKUHITA,54,57
+[621,112] # The Leach Canyons - after Badge 12 (strength floor)
+Land
+    5,CROAGUNK,70,73
+    5,DRILBUR,70,73
+    5,GLIMMET,70,73
+[624,108] # Ossuary of Dunes - after Badge 8 (strength floor)
+Cave
+    5,YAMASK,54,57
+    5,ONIX,54,57
+    5,GREAVARD,54,57
+[624,112] # Ossuary of Dunes - after Badge 12 (strength floor)
+Cave
+    5,DIGLETT,70,73
+[625,108] # Ossuary of Dunes - Script Vault - after Badge 8 (strength floor)
+Cave
+    5,ONIX,54,57
+[625,116] # Ossuary of Dunes - Script Vault - after Badge 16 (strength floor)
+Cave
+    5,HONEDGE,82,85
 [628,112] # Sinkfield - after Badge 12 (strength floor)
 Land
     5,GASTRODON,70,73
     5,QUAGSIRE,70,73
-[640,109] # Leechman's Walk - after Badge 9 (strength floor)
-OldRod
-    5,QWILFISH,58,61
-GoodRod
-    5,QWILFISH,58,61
-[640,112] # Leechman's Walk - after Badge 12 (strength floor)
+    5,NINCADA,70,73
+[640,108] # Leechman's Walk - after Badge 8 (strength floor)
 Water
+    5,SKRELP,54,57
+OldRod
+    5,QWILFISH,54,57
+GoodRod
+    5,QWILFISH,54,57
+    5,SKRELP,54,57
+    5,CORPHISH,54,57
+[640,112] # Leechman's Walk - after Badge 12 (strength floor)
+Land
+    5,FOONGUS,70,73
+    5,CROAGUNK,70,73
+    5,LOMBRE,70,73
+Water
+    5,WOOPER,70,73
+    5,LOMBRE,70,73
+    5,MAREANIE,70,73
     5,QUAGSIRE,70,73
+OldRod
+    5,MAGIKARP,70,73
 SuperRod
     5,TOXAPEX,70,73
+[641,108] # Lake Sallow - after Badge 8 (strength floor)
+Land
+    5,HOUNDOUR,54,57
 [641,112] # Lake Sallow - after Badge 12 (strength floor)
+Land
+    5,CHARCADET,70,73
+    5,CROAGUNK,70,73
+    5,SCRAGGY,70,73
+    5,MARILL,70,73
+Water
+    5,MARILL,70,73
+OldRod
+    5,MAGIKARP,70,73
+GoodRod
+    5,POLIWHIRL,70,73
+    5,FEEBAS,70,73
 SuperRod
+    5,FEEBAS,70,73
+    5,POLIWHIRL,70,73
     5,GYARADOS,70,73
-[645,109] # Miasma Caverns B1F - after Badge 9 (strength floor)
+[644,108] # Miasma Caverns - after Badge 8 (strength floor)
 Cave
-    5,WEEZING,58,61
+    5,KOFFING,54,57
+    5,SKRELP,54,57
+    5,NIDORINA,54,57
+    5,NIDORINO,54,57
+Water
+    5,SKRELP,54,57
+[644,112] # Miasma Caverns - after Badge 12 (strength floor)
+Cave
+    5,GOLBAT,70,73
+    5,WHIRLIPEDE,70,73
+    5,CROAGUNK,70,73
+    5,HAUNTER,70,73
+    5,FOONGUS,70,73
+    3,GLIMMET,70,73
+Water
+    5,MAREANIE,70,73
+[645,108] # Miasma Caverns B1F - after Badge 8 (strength floor)
+Cave
+    5,WEEZING,54,57
+    5,SKORUPI,54,57
+    5,GRIMER_1,54,57
 [645,112] # Miasma Caverns B1F - after Badge 12 (strength floor)
 Cave
+    5,GOLBAT,70,73
     5,SCOLIPEDE,70,73
-[658,109] # Lantern Isle - after Badge 9 (strength floor)
+    5,GLIMMET,70,73
+[648,112] # The Weeping Fen - after Badge 12 (strength floor)
 Land
-    5,ORANGURU,58,61
-    5,COMFEY,58,61
+    5,MAREANIE,70,73
+[658,108] # Lantern Isle - after Badge 8 (strength floor)
+Land
+    5,ORANGURU,54,57
+    5,COMFEY,54,57
 GoodRod
-    5,BRUXISH,58,61
+    5,BRUXISH,54,57
 [658,112] # Lantern Isle - after Badge 12 (strength floor)
+Land
+    5,STEENEE,70,73
+Water
+    5,TENTACOOL,70,73
+    5,WINGULL,70,73
+    5,MAREANIE,70,73
+OldRod
+    5,MAGIKARP,70,73
 GoodRod
     5,ALOMOMOLA,70,73
 SuperRod
     5,ALOMOMOLA,70,73
+[660,108] # The Ashmarch - after Badge 8 (strength floor)
+Land
+    5,HOUNDOUR,54,57
 [660,112] # The Ashmarch - after Badge 12 (strength floor)
 Land
     5,TORKOAL,70,73
+    5,GROWLITHE,70,73
     5,SKARMORY,70,73
-[661,109] # The Ironway - after Badge 9 (strength floor)
+    5,FLETCHINDER,70,73
+    5,CHARCADET,70,73
+[661,108] # The Ironway - after Badge 8 (strength floor)
 Land
-    5,PRIMEAPE,58,61
-    5,GLIGAR,58,61
+    5,TEDDIURSA,54,57
+    5,PRIMEAPE,54,57
+    5,PANCHAM,54,57
+    5,NOIBAT,54,57
 [661,112] # The Ironway - after Badge 12 (strength floor)
 Land
+    5,MIENFOO,70,73
+    5,GLIGAR,70,73
+    5,SCRAGGY,70,73
     5,TORKOAL,70,73
+[662,108] # The Cinderglass Barrens - after Badge 8 (strength floor)
+Land
+    5,KROKOROK,54,57
 [662,112] # The Cinderglass Barrens - after Badge 12 (strength floor)
 Land
     5,TORKOAL,70,73
-[663,109] # The Petrified Ashwood - after Badge 9 (strength floor)
+    5,HIPPOPOTAS,70,73
+    5,NACLSTACK,70,73
+[662,116] # The Cinderglass Barrens - after Badge 16 (strength floor)
 Land
-    5,DURANT,58,61
+    3,LARVESTA,82,85
+[663,108] # The Petrified Ashwood - after Badge 8 (strength floor)
+Land
+    5,ONIX,54,57
+    5,RHYHORN,54,57
+    5,DURANT,54,57
 [663,112] # The Petrified Ashwood - after Badge 12 (strength floor)
 Land
     5,TORKOAL,70,73
-[664,109] # The Cinderhorn 1F - after Badge 9 (strength floor)
+    5,CHARCADET,70,73
+    5,FLETCHINDER,70,73
+    5,GROWLITHE,70,73
+[664,108] # The Cinderhorn 1F - after Badge 8 (strength floor)
 Cave
-    5,DURANT,58,61
+    5,LAIRON,54,57
+    5,DURANT,54,57
 [664,112] # The Cinderhorn 1F - after Badge 12 (strength floor)
 Cave
     5,TORKOAL,70,73
-[665,109] # The Cinderhorn 2F - after Badge 9 (strength floor)
+    5,GOLBAT,70,73
+    5,CHARCADET,70,73
+[664,116] # The Cinderhorn 1F - after Badge 16 (strength floor)
 Cave
-    5,DURANT,58,61
-[666,109] # The Cinderhorn Caldera - after Badge 9 (strength floor)
-Land
-    5,HOUNDOOM,58,61
+    4,LARVESTA,82,85
+[665,108] # The Cinderhorn 2F - after Badge 8 (strength floor)
+Cave
+    5,LAIRON,54,57
+    5,DURANT,54,57
+[665,112] # The Cinderhorn 2F - after Badge 12 (strength floor)
+Cave
+    5,CHARCADET,70,73
+[665,116] # The Cinderhorn 2F - after Badge 16 (strength floor)
+Cave
+    5,LARVESTA,82,85
 [666,112] # The Cinderhorn Caldera - after Badge 12 (strength floor)
 Land
     5,TORKOAL,70,73
-[668,109] # Emberfall - after Badge 9 (strength floor)
+[666,116] # The Cinderhorn Caldera - after Badge 16 (strength floor)
 Land
-    5,MAROWAK_1,58,61
-    5,HOUNDOOM,58,61
+    5,LARVESTA,82,85
+    1,SHELGON,82,85
+[668,108] # Emberfall - after Badge 8 (strength floor)
+Land
+    5,MAROWAK_1,54,57
+    5,HOUNDOOM,54,57
 [668,112] # Emberfall - after Badge 12 (strength floor)
 Land
+    5,LAMPENT,70,73
+    5,VULPIX_1,70,73
     5,TORKOAL,70,73
-[680,109] # The Rootdeep - after Badge 9 (strength floor)
-Cave
-    4,DRAPION,58,61
+[668,116] # Emberfall - after Badge 16 (strength floor)
+Land
+    5,DARUMAKA_2,82,85
+    5,LARVESTA,82,85
 [680,112] # The Rootdeep - after Badge 12 (strength floor)
 Cave
+    5,GURDURR,70,73
+    5,SCRAGGY,70,73
+    5,FOONGUS,70,73
     5,AMOONGUSS,70,73
     5,BRELOOM,70,73
     5,TOXICROAK,70,73
-[681,109] # Prism Falls - after Badge 9 (strength floor)
-Land
-    5,KLEFKI,58,61
-    5,ALTARIA,58,61
+    5,GOLBAT,70,73
+[680,116] # The Rootdeep - after Badge 16 (strength floor)
+Cave
+    5,MACHOKE,82,85
 [681,112] # Prism Falls - after Badge 12 (strength floor)
-Water
-    5,AZUMARILL,70,73
-SuperRod
-    5,GYARADOS,70,73
-[682,109] # The Royal Chase - after Badge 9 (strength floor)
 Land
-    4,SCYTHER,58,61
-    5,LOKIX,58,61
+    5,SWIRLIX,70,73
+    5,CLEFAIRY,70,73
+    5,IMPIDIMP,70,73
+    5,TOGEPI,70,73
+Water
+    5,POLIWHIRL,70,73
+    5,AZUMARILL,70,73
+OldRod
+    5,MAGIKARP,70,73
+GoodRod
+    5,POLIWHIRL,70,73
+    5,HORSEA,70,73
+SuperRod
+    5,SEADRA,70,73
+    5,POLIWHIRL,70,73
+    5,GYARADOS,70,73
+    5,FEEBAS,70,73
+[681,116] # Prism Falls - after Badge 16 (strength floor)
+Land
+    3,MUNCHLAX,82,85
 [682,112] # The Royal Chase - after Badge 12 (strength floor)
 Land
+    5,TANGELA,70,73
     4,HERACROSS,70,73
+    4,SCYTHER,70,73
     3,CHANSEY,70,73
-[684,109] # Grudgestone Quarry - after Badge 9 (strength floor)
+[684,112] # Grudgestone Quarry - after Badge 12 (strength floor)
 Cave
-    5,HARIYAMA,58,61
+    5,GURDURR,70,73
+    5,SCRAGGY,70,73
+    5,MIENFOO,70,73
+    5,PAWNIARD,70,73
+    5,CROAGUNK,70,73
+    5,GLIMMET,70,73
+[684,116] # Grudgestone Quarry - after Badge 16 (strength floor)
+Cave
+    5,MACHOKE,82,85
 [685,112] # Grudgestone Quarry B1F - after Badge 12 (strength floor)
 Cave
+    5,PAWNIARD,70,73
     5,SCRAFTY,70,73
+    5,GURDURR,70,73
+    5,MIENFOO,70,73
     5,TOXICROAK,70,73
     4,GLIMMORA,70,73
-[688,109] # Echo Coliseum - after Badge 9 (strength floor)
-Land
-    5,HITMONLEE,58,61
-    5,PANGORO,58,61
+[685,116] # Grudgestone Quarry B1F - after Badge 16 (strength floor)
+Cave
+    5,MACHOKE,82,85
 [688,112] # Echo Coliseum - after Badge 12 (strength floor)
 Land
+    5,HITMONLEE,70,73
+    5,HITMONCHAN,70,73
     5,HITMONTOP,70,73
     4,LUCARIO,70,73
     5,MIENSHAO,70,73
@@ -616,6 +1254,13 @@ Land
 Land
     4,TSAREENA,70,73
     5,BRELOOM,70,73
+[701,112] # The Hoarwood - after Badge 12 (strength floor)
+Land
+    5,SNOVER,70,73
+    5,SWINUB,70,73
+    5,SNORUNT,70,73
+    5,SNEASEL,70,73
+    5,VULPIX_1,70,73
 [703,112] # Gossamer Heartwood - after Badge 12 (strength floor)
 Land
     5,SCOLIPEDE,70,73
@@ -624,7 +1269,25 @@ Land
     5,NINJASK,70,73
 [704,112] # Frostfang Pass - after Badge 12 (strength floor)
 Cave
+    5,SNORUNT,70,73
+    5,PILOSWINE,70,73
+    5,SNEASEL,70,73
+    5,GOLBAT,70,73
+    2,BELDUM,70,73
     5,ABOMASNOW,70,73
+[704,116] # Frostfang Pass - after Badge 16 (strength floor)
+Cave
+    5,DARUMAKA_2,82,85
+    4,FRIGIBAX,82,85
+[705,112] # Frostfang Pass 2F - after Badge 12 (strength floor)
+Cave
+    5,PILOSWINE,70,73
+    5,SNEASEL,70,73
+    5,GLALIE,70,73
+[705,116] # Frostfang Pass 2F - after Badge 16 (strength floor)
+Cave
+    4,BAGON,82,85
+    4,ARCTIBAX,82,85
 [708,112] # The Bride Grove - after Badge 12 (strength floor)
 Land
     5,AMOONGUSS,70,73
@@ -633,59 +1296,113 @@ Land
 [720,112] # The Thane's Sled-Road - after Badge 12 (strength floor)
 Land
     5,ABOMASNOW,70,73
+    5,PILOSWINE,70,73
+    5,SNORUNT,70,73
+    5,SNEASEL,70,73
+[720,116] # The Thane's Sled-Road - after Badge 16 (strength floor)
+Land
+    4,ARCTIBAX,82,85
+    4,FRIGIBAX,82,85
 [721,112] # The Mast Glacier - after Badge 12 (strength floor)
 Land
+    5,PILOSWINE,70,73
+    5,GLALIE,70,73
     5,SKARMORY,70,73
+    5,CORVISQUIRE,70,73
+    5,MAGNETON,70,73
+    5,STARAVIA,70,73
 [723,112] # Ebbmouth Sea Grotto - after Badge 12 (strength floor)
 Cave
     5,SLOWBRO,70,73
     5,QUAGSIRE,70,73
+    5,GOLBAT,70,73
 Water
     5,TENTACRUEL,70,73
+[723,116] # Ebbmouth Sea Grotto - after Badge 16 (strength floor)
+Cave
+    5,FINIZEN,82,85
+Water
+    5,FINIZEN,82,85
 [724,112] # Cloudstair - Lower - after Badge 12 (strength floor)
 Land
+    5,CORVISQUIRE,70,73
     5,SKARMORY,70,73
     3,AERODACTYL,70,73
+    5,GLIGAR,70,73
     5,HAWLUCHA,70,73
+    5,STARAVIA,70,73
+[724,116] # Cloudstair - Lower - after Badge 16 (strength floor)
+Land
+    5,BAGON,82,85
 [725,112] # Cloudstair - Inner - after Badge 12 (strength floor)
 Cave
     5,SKARMORY,70,73
+    5,MAGNETON,70,73
+[725,116] # Cloudstair - Inner - after Badge 16 (strength floor)
+Cave
+    4,SHELGON,82,85
+    5,BAGON,82,85
 [726,112] # Cloudstair - Summit - after Badge 12 (strength floor)
 Land
     5,STARAPTOR,70,73
     4,AERODACTYL,70,73
+    5,CORVISQUIRE,70,73
     4,TALONFLAME,70,73
+[726,116] # Cloudstair - Summit - after Badge 16 (strength floor)
+Land
+    4,SHELGON,82,85
 [728,112] # Stillwater - after Badge 12 (strength floor)
 Land
     5,FROSLASS,70,73
+    5,GLALIE,70,73
     3,ARCTOZOLT,70,73
+    5,SNEASEL,70,73
+[728,116] # Stillwater - after Badge 16 (strength floor)
+Land
+    5,DARUMAKA_2,82,85
 [740,112] # Conductors' Causeway - after Badge 12 (strength floor)
 Land
     5,PELIPPER,70,73
     5,SKARMORY,70,73
+    5,CORVISQUIRE,70,73
 [741,112] # The Wired Wood - after Badge 12 (strength floor)
 Land
+    5,CLEFAIRY,70,73
     5,STARAPTOR,70,73
 [742,112] # Mirror Mere - after Badge 12 (strength floor)
 Land
+    5,KIRLIA,70,73
     5,BRELOOM,70,73
     5,AZUMARILL,70,73
 Water
     5,AZUMARILL,70,73
+    5,LOMBRE,70,73
 [742,116] # Mirror Mere - after Badge 16 (strength floor)
 Land
+    5,FLITTLE,82,85
     4,ESPATHRA,82,85
+[743,112] # Antumbra Threshold - after Badge 12 (strength floor)
+Land
+    4,GIMMIGHOUL,70,73
+    5,DUSKULL,70,73
+    5,HATTREM,70,73
+    5,GOTHORITA,70,73
+    5,DUOSION,70,73
 [743,116] # Antumbra Threshold - after Badge 16 (strength floor)
 Land
     4,WYNAUT,82,85
+    5,FLITTLE,82,85
     4,ESPATHRA,82,85
 [744,112] # Stormwatch Spire 1F - after Badge 12 (strength floor)
 Cave
+    5,MAGNETON,70,73
     4,PORYGON2,70,73
 [745,112] # Stormwatch Spire 2F - after Badge 12 (strength floor)
 Cave
+    5,MAGNETON,70,73
     2,MAGNEZONE,70,73
     5,SKARMORY,70,73
+    5,CORVISQUIRE,70,73
 [746,112] # Stormwatch Spire Roof - after Badge 12 (strength floor)
 Land
     5,SKARMORY,70,73
@@ -696,7 +1413,29 @@ Land
 [748,112] # The Shattered Sky - after Badge 12 (strength floor)
 Land
     5,STARAPTOR,70,73
+    4,METANG,70,73
+    5,CLEFAIRY,70,73
     4,REUNICLUS,70,73
+[748,116] # The Shattered Sky - after Badge 16 (strength floor)
+Land
+    4,SHELGON,82,85
+[783,116] # Duneholt Undersands - after Badge 16 (strength floor)
+Cave
+    5,GABITE,82,85
+[784,116] # Darkglass Mine - after Badge 16 (strength floor)
+Cave
+    5,DOUBLADE,82,85
+[800,116] # The Noonless Road - after Badge 16 (strength floor)
+Land
+    4,DRAKLOAK,82,85
+[804,116] # Barrow of the Wardens - after Badge 16 (strength floor)
+Cave
+    5,DOUBLADE,82,85
+    4,DRAKLOAK,82,85
+[805,116] # Barrow Sanctum - after Badge 16 (strength floor)
+Cave
+    5,DOUBLADE,82,85
+    5,DRAKLOAK,82,85
 [806,116] # Giratina's Reverse Depths - after Badge 16 (strength floor)
 Land
     5,ESPATHRA,82,85
@@ -704,11 +1443,13 @@ Land
 Land
     4,AEGISLASH,82,85
     2,DRAGAPULT,82,85
+    4,DRAKLOAK,82,85
 [824,116] # Aurelia - Drowned Spires - after Badge 16 (strength floor)
 Land
     3,DRACOVISH,82,85
 [826,116] # Aurelia - Gilded Throne Vault - after Badge 16 (strength floor)
 Cave
+    5,DOUBLADE,82,85
     4,AEGISLASH,82,85
 [828,116] # Ironbloom - after Badge 16 (strength floor)
 Land

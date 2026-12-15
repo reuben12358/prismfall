@@ -19,12 +19,18 @@ TYPES = { :TROPIUS => [:GRASS, :FAIRY], :GOLDEEN => [:WATER, :ICE], :SEAKING => 
           :LEDIAN => [:BUG, :FIGHTING], :BRONZOR => [:GHOST, :PSYCHIC], :BRONZONG => [:GHOST, :PSYCHIC],
           # wave 2
           :BALTOY => [:ROCK, :GHOST], :CLAYDOL => [:ROCK, :GHOST], :MURKROW => [:STEEL, :DARK],
-          :HONCHKROW => [:STEEL, :DARK], :KRICKETOT => [:BUG, :STEEL], :KRICKETUNE => [:BUG, :STEEL] }
+          :HONCHKROW => [:STEEL, :DARK], :KRICKETOT => [:BUG, :STEEL], :KRICKETUNE => [:BUG, :STEEL],
+          # wave 3
+          :BARBOACH => [:WATER, :ELECTRIC], :WHISCASH => [:WATER, :ELECTRIC], :HOOTHOOT => [:DARK, :PSYCHIC],
+          :NOCTOWL => [:DARK, :PSYCHIC], :SUNKERN => [:GRASS], :SUNFLORA => [:GRASS, :FIRE], :DUCKLETT => [:ICE, :FAIRY],
+          :SWANNA => [:ICE, :FAIRY], :WOOBAT => [:POISON, :PSYCHIC], :SWOOBAT => [:POISON, :PSYCHIC] }
 SIGNATURE = { :LANTERNFRUIT => [:FAIRY, "LowerTargetAttack1"], :HARPOONLANCE => [:ICE, "TrapTargetInBattle"],
               :SKYLANTERN => [:FLYING, "RaiseUserSpAtk1"], :CINDERSONG => [:FIRE, "BurnTarget"],
               :FLURRYJAB => [:FIGHTING, "HitTwoToFiveTimes"], :KNELL => [:GHOST, "DoublePowerIfAllyFaintedLastTurn"],
               :TOMBSTONE => [:ROCK, "EffectivenessIncludesGhostType"], :IRONVERDICT => [:STEEL, "DoublePowerIfTargetActed"],
-              :VESPERTOLL => [:STEEL, "None"] }
+              :VESPERTOLL => [:STEEL, "None"],
+              :SILTSHOCK => [:ELECTRIC, "LowerTargetAccuracy1"], :OWLSVIGIL => [:DARK, "LowerTargetSpDef1"],
+              :CINDERBLOOM => [:FIRE, "BurnTarget"], :FROSTWALTZ => [:ICE, "LowerTargetSpeed1"], :MIASMANOTE => [:POISON, "PoisonTarget"] }
 
 Harness.new_game_state
 $prismfall = Prismfall::SaveState.new if defined?(Prismfall::SaveState)
@@ -44,7 +50,8 @@ check("Gloam Harvest compiles and is Velmoran Tropius's hidden ability",
       GameData::Ability.exists?(:GLOAMHARVEST) && GameData::Species.get_species_form(:TROPIUS, 1).hidden_abilities == [:GLOAMHARVEST])
 sig_learners = { :LANTERNFRUIT => :TROPIUS, :HARPOONLANCE => :SEAKING, :SKYLANTERN => :DRIFBLIM, :CINDERSONG => :FLYGON,
                  :FLURRYJAB => :LEDIAN, :KNELL => :BRONZONG, :TOMBSTONE => :CLAYDOL, :IRONVERDICT => :HONCHKROW,
-                 :VESPERTOLL => :KRICKETUNE }
+                 :VESPERTOLL => :KRICKETUNE, :SILTSHOCK => :WHISCASH, :OWLSVIGIL => :NOCTOWL, :CINDERBLOOM => :SUNFLORA,
+                 :FROSTWALTZ => :SWANNA, :MIASMANOTE => :SWOOBAT }
 bad = sig_learners.reject { |m, sp| GameData::Species.get_species_form(sp, 1).moves.any? { |lv, mv| mv == m } }
 check("each signature move is on its form's level-up list", bad.empty?, bad.inspect)
 bad = sig_learners.select { |m, sp| GameData::Species.get(sp).moves.any? { |lv, mv| mv == m } }

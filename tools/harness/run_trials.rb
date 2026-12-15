@@ -446,19 +446,21 @@ check("Elowen points 5 (2 + 1 + 2), rank Sapling", tr.points(:ELOWEN) == 5 && tr
 # The Last Plank, driven only through the map-event router (pf_trial_talk)
 talk = lambda { |key, answers = []| Prismfall::Trials.answers = answers.dup; TRANSCRIPT << "-- talk #{key}"; pf_trial_talk(key) }
 saved_badges = $player.badges.dup
-$player.badges = Array.new(18) { |i| i < 1 }
-check("Last Plank locked before Badge 2 (post-Reboot: no Fighting type before Gym 2 Dorian)", tr.state(:EL_LAST_PLANK) != :available, tr.state(:EL_LAST_PLANK))
-check("Tide-Pool Feud locked before Badge 2", tr.state(:EL_TIDE_POOL_FEUD) != :available, tr.state(:EL_TIDE_POOL_FEUD))
-$player.badges = Array.new(18) { |i| i < 2 }
+$player.badges = Array.new(18) { |i| i < 0 }
+check("Tide-Pool Feud locked before Badge 1 (no Fighting type before Gym 1 Dorian)", tr.state(:EL_TIDE_POOL_FEUD) != :available, tr.state(:EL_TIDE_POOL_FEUD))
+$player.badges = Array.new(18) { |i| i < 11 }
+check("Last Plank locked before Badge 12 (Conkeldurr's line is A: Act IV)", tr.state(:EL_LAST_PLANK) != :available, tr.state(:EL_LAST_PLANK))
+$player.badges = Array.new(18) { |i| i < 12 }
 talk.call(:BERTH_TIMBURR, ["Fetch the planks."])
 3.times { talk.call(:BOATYARD_PLANK) }
 check("Last Plank: three planks -> :finish", tr.at?(:EL_LAST_PLANK, :finish), tr.step(:EL_LAST_PLANK))
 talk.call(:BERTH_TIMBURR)
 plank = ($player.party + $PokemonStorage.boxes.flat_map { |b| b.pokemon.compact }).find { |p| p.isSpecies?(:TIMBURR) }
-check("Last Plank done via pf_trial_talk after Badge 2; Timburr 'Plank' Lv 24 has Mach Punch",
+check("Last Plank done via pf_trial_talk after Badge 12; Timburr 'Plank' Lv 24 has Mach Punch",
       tr.done?(:EL_LAST_PLANK) && plank && plank.hasMove?(:MACHPUNCH) && plank.level == 24, plank ? "#{plank.name} Lv#{plank.level}" : "none")
 talk.call(:BERTH_TIMBURR)
 check("after completion the berth event falls back to its idle line", TRANSCRIPT.last.include?("hammers a plank"), TRANSCRIPT.last)
+$player.badges = Array.new(18) { |i| i < 2 }   # back to the Chapter 2-4 leg (the plank needed 12)
 # A board-accepted quest: Master of Nothing taken from the Ferrow's lantern rope, then the giver's briefing
 $game_switches[101] = true
 lbl = tr.board_label(:EL_MASTER_OF_NOTHING)
@@ -508,35 +510,40 @@ pe.setup(520)
 land0 = species_in.call(:Land)
 night0 = species_in.call(:LandNight)
 bt.on_enter(520)   # first visit at 0 badges
-check("0 badges: no tier species on 520", !land0.include?(:TEDDIURSA) && !night0.include?(:ZORUA), land0.inspect)
+# 520's tiers since the 2026-12-14 strength floors: after Badge 2 Farfetch'd + Audino (Land only), after 4 Stufful with
+# its own LandNight (Murkrow), after 8 Teddiursa + Swablu (LandNight: Zorua), 12 and 16 later
+check("0 badges: no tier species on 520", !land0.include?(:FARFETCHD) && !land0.include?(:STUFFUL) && !night0.include?(:MURKROW), land0.inspect)
 Prismfall.award_badge(1, false)
+check("Badge 1: no tier on 520 yet (its first opens after Badge 2)", species_in.call(:Land) == land0, (species_in.call(:Land) - land0).inspect)
+Prismfall.award_badge(2, false)
 land1 = species_in.call(:Land)
 night1 = species_in.call(:LandNight)
-check("Badge 1: Teddiursa + Munchlax join Land", land1.include?(:TEDDIURSA) && land1.include?(:MUNCHLAX), (land1 - land0).inspect)
-check("Badge 1: the tier's own LandNight (Zorua) is used at night", night1.include?(:ZORUA) && !night1.include?(:TEDDIURSA), (night1 - night0).inspect)
-check("Badge 1: base slots kept", (land0 - land1).empty?)
-check("rumour for [520,1] queued", bt.fresh_rumours.include?([520, 1]))
-TRANSCRIPT << "  rumour: " + bt.rumour_text(520, 1)
+check("Badge 2: Farfetch'd + Audino join Land", land1.include?(:FARFETCHD) && land1.include?(:AUDINO), (land1 - land0).inspect)
+check("Badge 2: a Land-only tier also feeds LandNight", night1.include?(:FARFETCHD) && night1.include?(:AUDINO), (night1 - night0).inspect)
+check("Badge 2: base slots kept", (land0 - land1).empty?)
+check("rumour for [520,2] queued", bt.fresh_rumours.include?([520, 2]))
+TRANSCRIPT << "  rumour: " + bt.rumour_text(520, 2)
 counts = Hash.new(0)
 srand(99)
 4000.times { s, _l = pe.choose_wild_pokemon(:Land); counts[s] += 1 }
-rare = counts[:TEDDIURSA] + counts[:MUNCHLAX]
+rare = counts[:FARFETCHD] + counts[:AUDINO]
 w_total = tables.call[:Land].sum { |s| s[0] }
 expect = 4000.0 * 7 / w_total
 check("sampling: tier species ~#{(100.0 * 7 / w_total).round(1)}% of Land encounters", rare > expect * 0.6 && rare < expect * 1.4,
       "#{rare}/4000 (expected ~#{expect.round})")
 lv = []
-200.times { s, l = pe.choose_wild_pokemon(:Land); lv << l if [:TEDDIURSA, :MUNCHLAX].include?(s) }
-check("tier levels 13-16", lv.all? { |l| l.between?(13, 16) } && !lv.empty?, lv.minmax.inspect)
+200.times { s, l = pe.choose_wild_pokemon(:Land); lv << l if [:FARFETCHD, :AUDINO].include?(s) }
+check("tier levels 17-20", lv.all? { |l| l.between?(17, 20) } && !lv.empty?, lv.minmax.inspect)
 bt.on_enter(520)
 check("entering 520 again after the badge queues the 'rustling' notice", tr.store[:notice] == 520)
 tr.store[:notice] = nil
-Prismfall.award_badge(2, false)
-land2 = species_in.call(:Land)
-check("Badge 2: Farfetch'd + Audino added, Badge 1 tier kept", land2.include?(:FARFETCHD) && land2.include?(:AUDINO) && land2.include?(:TEDDIURSA))
 check("unlocked tier on 520 is 2", bt.unlocked_tier(520) == 2, bt.unlocked_tier(520))
 Prismfall.award_badge(3, false)
-check("Badge 3: a Land-only tier (Swablu) also feeds LandNight", species_in.call(:LandNight).include?(:SWABLU) && species_in.call(:Land).include?(:SWABLU))
+Prismfall.award_badge(4, false)
+land4 = species_in.call(:Land)
+night4 = species_in.call(:LandNight)
+check("Badge 4: Stufful added, the Badge 2 tier kept", land4.include?(:STUFFUL) && land4.include?(:FARFETCHD))
+check("Badge 4: the tier's own LandNight (Murkrow) is used at night", night4.include?(:MURKROW) && !night4.include?(:STUFFUL), (night4 - night1).inspect)
 orig_ov = bt.method(:overlay)
 bt.define_singleton_method(:overlay) { |m, b, v = nil| orig_ov.call(m == 522 ? 520 : m, b, v) }
 pe.setup(522)
@@ -544,11 +551,11 @@ check("a map with no base table (522, given 520's overlays by a stub) gets no ov
 bt.define_singleton_method(:overlay, orig_ov)
 $PokemonGlobal.encounter_version = 1
 pe.setup(520)
-check("encounter_version 1 (Bleed-spread) table untouched (no 2xx overlays)", !species_in.call(:Land).include?(:TEDDIURSA), species_in.call(:Land).first(4).inspect)
+check("encounter_version 1 (Bleed-spread) table untouched (no 2xx overlays)", !species_in.call(:Land).include?(:FARFETCHD), species_in.call(:Land).first(4).inspect)
 $PokemonGlobal.encounter_version = 0
 pe.setup(520)
-TRANSCRIPT << "  520 Land after Badge 2: " + tables.call[:Land].map { |s| "#{s[1]}(#{s[0]}) #{s[2]}-#{s[3]}" }.join(", ")
-check("Rumours tab lists tier rumours", tr.log_rows(2).any? { |r| r[2] == "Badge 1" })
+TRANSCRIPT << "  520 Land after Badge 4: " + tables.call[:Land].map { |s| "#{s[1]}(#{s[0]}) #{s[2]}-#{s[3]}" }.join(", ")
+check("Rumours tab lists tier rumours", tr.log_rows(2).any? { |r| r[2] == "Badge 2" })
 
 #-------------------------------------------------------------------------------
 section("6. Page conditions and save round trip")
@@ -1084,11 +1091,11 @@ EventHandlers.trigger(:prismfall_cameo_beaten, :FESTIVAL_SHELLY, false)
 check("a second cameo win doesn't complete it twice", tr.record(:EL_SHELLY)[:times] == 1)
 
 # --- Ch4: Bracken Comes In (the Wolfsrime, 579) -------------------------------------------------
-badges9.call(1)
-check("Bracken locked with 1 badge", tr.state(:EL_DROVERS_BELL) == :locked)
-badges9.call(2)
-$game_variables[102] = 3   # Chapter 3: two or three badges, the Hoar Road still shut
-check("Bracken still locked at 2 badges before Chapter 4 (the Wolfsrime is behind the v16 gates)",
+badges9.call(7)
+check("Bracken locked with 7 badges (Houndstone's line is B: Act III, 2026-12-14)", tr.state(:EL_DROVERS_BELL) == :locked)
+badges9.call(8)
+$game_variables[102] = 3   # Chapter 3: the Hoar Road still shut
+check("Bracken still locked at 8 badges before Chapter 4 (the Wolfsrime is behind the v16 gates)",
       tr.state(:EL_DROVERS_BELL) == :locked)
 $game_variables[102] = 4
 otalk(:DROVER, ["I'll ring it."])
@@ -1143,6 +1150,7 @@ check("five different compliments: done, Soda Pop x6 and a Cell Battery", tr.don
 
 # --- Ch5: Customer Support (the Spire lobby) ------------------------------------------------------
 $game_variables[125] = 4
+badges9.call(12)   # the Porygon line is A: Act IV (2026-12-14)
 otalk(:HELPDESK_ROTOM, ["I'll walk it round."])
 otalk(:DESK_RECORDS); otalk(:DESK_APPROVALS); otalk(:DESK_COMPLIANCE, ["Window one: Compliance."])
 check("the three desks each want another's stamp first (none given)", [:records, :approvals, :compliance].none? { |f| tr.flag(:ZE_CUSTOMER_SUPPORT, f) })
@@ -1151,8 +1159,9 @@ otalk(:DESK_APPROVALS); otalk(:DESK_RECORDS)
 check("the second window breaks the loop: all three stamps -> :return", tr.at?(:ZE_CUSTOMER_SUPPORT, :return), tr.step(:ZE_CUSTOMER_SUPPORT))
 otalk(:HELPDESK_ROTOM)
 pory = all_mons9.call.find { |p| p.isSpecies?(:PORYGON) }
-check("Customer Support done: Porygon Lv 24 with Download (3 badges)", tr.done?(:ZE_CUSTOMER_SUPPORT) && pory && pory.level == 24 && pory.ability_id == :DOWNLOAD,
+check("Customer Support done: Porygon Lv 24 with Download (12 badges)", tr.done?(:ZE_CUSTOMER_SUPPORT) && pory && pory.level == 24 && pory.ability_id == :DOWNLOAD,
       pory ? "Lv#{pory.level} #{pory.ability_id}" : "none")
+badges9.call(3)
 
 # --- Ch5: Off the Beat after the Shatter (Cadence on the Concourse) --------------------------------------
 saved_ob = tr.record(:ZE_OCTAVE_OFF_BEAT) ? Marshal.load(Marshal.dump(tr.record(:ZE_OCTAVE_OFF_BEAT))) : nil
@@ -1302,7 +1311,8 @@ otalk(:HERALD_PYKE)
 check("Pyke's after line plays once, then his own lines (the Ashkaar board) again", !tr.talk_ready?(:HERALD_PYKE))
 # --- Afraid of Heights (248, Recruit Tamm) --------------------------------------------------------
 fought10.clear
-check("Afraid of Heights offered by Recruit Tamm with 6 badges", tr.talk_ready?(:TAMM) && tr.state(:AS_AFRAID_OF_HEIGHTS) == :available)
+badges9.call(8)   # Noivern's line is B: Act III (2026-12-14)
+check("Afraid of Heights offered by Recruit Tamm with 8 badges", tr.talk_ready?(:TAMM) && tr.state(:AS_AFRAID_OF_HEIGHTS) == :available)
 otalk(:TAMM, ["Let's train Grit."])
 2.times { |i| $player.heal_party; srand(6100 + i); ftalk(:TAMM) if tr.at?(:AS_AFRAID_OF_HEIGHTS, :train) }
 4.times { |i| break if !tr.at?(:AS_AFRAID_OF_HEIGHTS, :train); $player.heal_party; srand(6200 + i); ftalk(:TAMM) }
@@ -1424,10 +1434,10 @@ check("both cards are wired (no stubs); the Hatenna is registered; the priest's 
       [:AN_UMBRELLA, :NA_GUTTER_DEBTS].all? { |q| tr.get(q) && !tr.get(q)[:stub] } && em.exists?(:AN_HATENNA) &&
       [:AN_GIMMIGHOUL_COINS, :ABBESS].all? { |k| Prismfall::Trials::Talk.exists?(k) && !tr.talk_ready?(k) },
       [tr.get(:AN_GIMMIGHOUL_COINS) && tr.get(:AN_GIMMIGHOUL_COINS)[:stub], tr.get(:EL_TWILIGHT_CLOISTER) && tr.get(:EL_TWILIGHT_CLOISTER)[:stub]].inspect)
-badges9.call(10)
-check("the umbrella waits for 11 badges: his idle line, no scene", tr.state(:AN_UMBRELLA) == :locked && !tr.talk_ready?(:AN_UMBRELLA))
-otalk(:AN_UMBRELLA)
 badges9.call(11)
+check("the umbrella waits for 12 badges (Hatterene's line is A): his idle line, no scene", tr.state(:AN_UMBRELLA) == :locked && !tr.talk_ready?(:AN_UMBRELLA))
+otalk(:AN_UMBRELLA)
+badges9.call(12)
 $game_switches[773] = false
 otalk(:AN_UMBRELLA, ["Turn it inside out."])
 check("a wrong answer leaves it open (taken, still on :fix, no Hatenna)", tr.at?(:AN_UMBRELLA, :fix) && em.status(:AN_HATENNA) != :gifted, tr.state(:AN_UMBRELLA).to_s)

@@ -28,7 +28,8 @@ end
 
 ["001_Trials_Config.rb", "003_Trials_Registry.rb"].each { |f| load File.join(PLUGIN, f) }
 module Prismfall; module Trials; SPEAKERS = {} unless const_defined?(:SPEAKERS); end; end
-Dir.children(PLUGIN).sort.select { |f| f =~ /\A1\d\d_.*\.rb\z/ }.each { |f| load File.join(PLUGIN, f) }
+# 1xx and 1xxa-c (123a-c replace the 120 catalogue stubs with the hand-built quests, as the game loads them)
+Dir.children(PLUGIN).sort.select { |f| f =~ /\A1\d\d[a-z]?_.*\.rb\z/ }.each { |f| load File.join(PLUGIN, f) }
 
 TR = Prismfall::Trials
 EM = Prismfall::EventMons

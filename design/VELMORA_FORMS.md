@@ -28,6 +28,11 @@ its species' base stat total). Code: `plugins/Prismfall Core/048_VelmoraForms.rb
 | Baltoy → Claydol | Ossaria | Rock/Ghost (Ground/Psychic) | **Tombstone** | Baltoy on the Rib Road and in the Ossuary of Dunes (38-43); Claydol in Crownhaven and on the Antumbra border |
 | Murkrow → Honchkrow | Crownhaven | Steel/Dark (Dark/Flying) | **Iron Verdict** | Murkrow on the Ferrymen's Mile at night after Badge 2 (rare), then Zenith; Honchkrow wild with 10 badges and up (or a Dusk Stone) |
 | Kricketot → Kricketune | Crownhaven (the Basilica choir) | Bug/Steel (Bug) | **Vesper Toll** | Kricketot in Elowen's meadows from the start (Marram Down, Gossamer Wood, Thistledown Lea, Dyers' Ford) |
+| Barboach → Whiscash | Zenith (the Sluiceworks) | Water/Electric (Water/Ground) | **Silt Shock** | rods on the Dyers' Ford, Thistledown Lea, Frostwick, Ebbmouth and the Reedholms, from Badge 4 (Whiscash rates C) |
+| Hoothoot → Noctowl | Antumbra | Dark/Psychic (Normal/Flying) | **Owl's Vigil** | Hoothoot at night from the start (the Ferrymen's Mile, Windfall Row) |
+| Sunkern → Sunflora | Ashkaar (the caldera) | Grass, then Grass/Fire (Grass) | **Cinder Bloom** | Sunkern in Thistledown Lea's grass; Sunflora with a Sun Stone |
+| Ducklett → Swanna | Isenmar (Rimeholt's lake) | Ice/Fairy (Water/Flying) | **Frost Waltz** | Ducklett at the Dyers' Ford |
+| Woobat → Swoobat | Nadir (the deep mines) | Poison/Psychic (Psychic/Flying) | **Miasma Note** | Woobat in the Brinecut Mine; Swoobat by friendship |
 
 (Chimecho was the first pick for the Antumbra bell, but the Gen 9 pack uses its form 1 for Mega Chimecho.)
 
@@ -37,6 +42,14 @@ Three lines: one for each kingdom that had none (Ossaria, Crownhaven) and one fo
 signature move, and none repeats an Aevian species. Every one of the three makes the early game a little harder, not
 easier: Velmoran Baltoy loses the Ground type that answered Rook, Velmoran Murkrow loses the Flying type that answered
 Tamsin, and Velmoran Kricketune's Steel is weak to Kaito's Fighting (`design/POKEMON_BY_BADGE.md` counts the answers).
+
+**Wave 3 (2026-12-14).** Reuben: "generate more altforms, focus on the pokemon upto band B". Five lines whose strongest
+form is band D, one for each kingdom that had a single line (Zenith, Antumbra, Ashkaar, Isenmar, Nadir), all common
+early and all usually boxed. None is an Aevian species, and none answers an early Warden it didn't before: Velmoran
+Sunkern stays pure Grass (it's wild before Tamsin; the Sun Stone after Rook makes Sunflora Grass/Fire), and Velmoran
+Hoothoot's Dark/Psychic is four times weak to Tamsin's Bugs. The ratings (`design/POKEMON_STRENGTH.md`, by the regular
+Pokémon nearest in base stats): Whiscash C, Noctowl, Sunflora, Swanna and Swoobat D. Velmoran Whiscash's C moves
+Barboach's rod slots to Badge 4.
 
 ---
 
@@ -312,6 +325,148 @@ hundred years their wings tuned themselves to the bells. They sing Vespers with 
   - *Palette:* brass #C9A227 / #8C6F16, bell-bronze #B07D3F, choir red #9E2F2F, collar #F4F1EA.
   - *Shiny:* silver bells with a deep blue body.
 
+
+### Velmoran Barboach / Whiscash: Water/Electric, the Spark Whisker and Stormwhisker Pokémon
+
+**Barboach:** *It lives in the Sluiceworks' spillways, where the water carries a charge. Its whiskers crackle in the
+silt, and the stall-keepers of Lumen keep one in a bowl to tell them when a storm is coming.*
+**Whiscash:** *It sleeps in the turbine pools of the Sluiceworks and wakes when the current changes. Zenith's engineers
+swear it felt the Shatter coming an hour before the lamps did.*
+
+| | HP | Atk | Def | SpA | SpD | Spe | Total |
+|---|---|---|---|---|---|---|---|
+| Whiscash | 110 | 78 | 73 | 76 | 71 | 60 | 468 |
+| **Velmoran** | 110 | 58 | 73 | **96** | 71 | 60 | 468 |
+| Barboach | 50 | 48 | 43 | 46 | 41 | 60 | 288 |
+| **Velmoran** | 50 | 38 | 43 | **58** | 41 | 58 | 288 |
+
+- **Abilities:** Hydration, Static. Hidden: Motor Drive.
+- **Silt Shock** (new): Electric, special, 75 power, 100%, 10 PP. 30% chance to lower the target's accuracy. Whiscash
+  learns it on evolving, Barboach at 31. Charge, Shock Wave, Muddy Water, Discharge, Aqua Ring, Thunderbolt, Hydro Pump
+  and Zap Cannon come by level; Volt Switch, Scald, Rising Voltage and Electric Terrain are learnable.
+- **Why it's fun:** a bulky special catfish that trades the Ground type for Electric: Motor Drive turns Electric
+  attacks into Speed, and Rest with Hydration in the rain wakes it clean. Its only weaknesses are Grass and Ground.
+- **Design sketch:**
+  - *Body:* the same flat-headed catfish, slate-blue going to murky green underneath, with silt-brown speckles.
+  - *Whiskers:* longer and kinked like a lightning bolt, pale yellow, with a faint glow at the tips (two highlight
+    pixels each). Whiscash's "mustache" bolts cross under its chin.
+  - *Palette:* slate #3D5A73 / #5F7F99, silt #8A7A5C, whisker #F2E27A, glow #FFF7C2.
+  - *Shiny:* rust-orange body with white-blue whiskers.
+
+### Velmoran Hoothoot / Noctowl: Dark/Psychic, the Night Watch and Vigil Pokémon
+
+**Hoothoot:** *It stands on one leg on Antumbra's lamp posts and counts the hours of the long night aloud. It has never
+once missed one, and it has never once been asked to.*
+**Noctowl:** *The Fixed of Antumbra stand in glass in the squares, and a Noctowl keeps vigil over each of them. Their
+families say it is watching for the moment they move again.*
+
+| | HP | Atk | Def | SpA | SpD | Spe | Total |
+|---|---|---|---|---|---|---|---|
+| Noctowl | 100 | 50 | 50 | 86 | 96 | 70 | 452 |
+| **Velmoran** | 100 | 40 | **60** | **106** | 86 | 60 | 452 |
+| Hoothoot | 60 | 30 | 30 | 36 | 56 | 50 | 262 |
+| **Velmoran** | 60 | 30 | 30 | **50** | 52 | 40 | 262 |
+
+- **Abilities:** Insomnia, Forewarn. Hidden: Tinted Lens.
+- **Owl's Vigil** (new): Dark, special, 80 power, 100%, 10 PP. 20% chance to lower the target's Sp. Def. Noctowl learns
+  it on evolving. Snarl, Night Shade, Psybeam, Assurance, Extrasensory, Calm Mind, Dream Eater, Night Daze and Nasty
+  Plot come by level; Dark Pulse, Foul Play, Psyshock and Trick Room are learnable. Its flying moves are gone.
+- **Why it's fun:** Hypnosis and Dream Eater on a Pokémon that doesn't sleep, then Nasty Plot and Tinted Lens behind
+  two Dark and Psychic STABs. Dark/Psychic is immune to Psychic, but Bug hits it four times over.
+- **Design sketch:**
+  - *Body:* soot-black plumage with a deep violet sheen; the face disc pale grey like moonlit stone.
+  - *Eyes:* the "clock" eyes become two lantern-gold rings, the only bright thing on it. Noctowl's ear tufts hang like
+    a hooded mourner's veil.
+  - *Hoothoot:* the clock-hand "horns" are thin and silver, set to midnight.
+  - *Palette:* soot #23202B / #3B3547, violet sheen #5B4B7A, face #B8B4C2, eye #F2C14E.
+  - *Shiny:* white plumage with ember-red eyes.
+
+### Velmoran Sunkern / Sunflora: Grass, then Grass/Fire, the Ember Seed and Cinderbloom Pokémon
+
+**Sunkern:** *It falls from the caldera rim with the ash and lies warm in the cinders until something steps on it.
+Ashkaar children carry one in a pocket through the winter.*
+**Sunflora:** *It grows only where the Cinderhorn's ash has fallen, and turns its face to the caldera, not the sun. The
+legions plant a row of them along the war roads to light the way home.*
+
+| | HP | Atk | Def | SpA | SpD | Spe | Total |
+|---|---|---|---|---|---|---|---|
+| Sunflora | 75 | 75 | 55 | 105 | 85 | 30 | 425 |
+| **Velmoran** | 75 | 55 | **65** | **115** | 85 | 30 | 425 |
+| Sunkern | 30 | 30 | 30 | 30 | 30 | 30 | 180 |
+| **Velmoran** | 30 | 30 | 30 | **40** | 30 | 20 | 180 |
+
+- **Types:** Sunkern stays pure Grass (it's wild before Tamsin, and a Fire type would answer her Bugs); the Sun Stone
+  makes Sunflora Grass/Fire.
+- **Abilities:** Flash Fire, Solar Power. Hidden: Early Bird.
+- **Cinder Bloom** (new): Fire, special, 80 power, 100%, 10 PP. 20% chance to burn. Sunflora learns it on evolving,
+  Sunkern at 31. Incinerate, Leech Seed, Giga Drain, Sunny Day, Petal Dance, Lava Plume, Petal Blizzard, Solar Beam,
+  Flamethrower, Leaf Storm and Fire Blast come by level; Will-O-Wisp, Mystical Fire, Scorching Sands and Weather Ball
+  are learnable.
+- **Why it's fun:** a sun sweeper that sets its own sun and fears nothing that burns: Flash Fire eats the Fire moves
+  aimed at its Grass, and in sun Solar Power, Solar Beam and Cinder Bloom hit very hard. Grass/Fire is weak only to
+  Flying, Poison and Rock.
+- **Design sketch:**
+  - *Sunflora:* the petals are ember-orange going to charcoal at the tips, as if burnt; the face is a warm coal-red
+    with a glowing rim. The leaf "arms" are dark olive with ash-grey veins.
+  - *Sunkern:* the seed is charcoal-brown with a thin glowing seam down its middle, like a coal about to split.
+  - *Palette:* ember #E8622C / #F2A03D, char #3A2E2A, face #B8382A, glow #FFD27A, leaf #556B2F.
+  - *Shiny:* white-gold petals with a blue flame face.
+
+### Velmoran Ducklett / Swanna: Ice/Fairy, the Snow Duck and Frost Swan Pokémon
+
+**Ducklett:** *Ducklings skate on the frozen lake by Rimeholt in long wobbling lines. The Holdfast's guards are forbidden
+to laugh at them on duty, and fail every winter.*
+**Swanna:** *At the first freeze they dance on Rimeholt's lake until the ice is thick enough to hold the town. The Thane
+does not open the winter roads until the swans have danced.*
+
+| | HP | Atk | Def | SpA | SpD | Spe | Total |
+|---|---|---|---|---|---|---|---|
+| Swanna | 75 | 87 | 63 | 87 | 63 | 98 | 473 |
+| **Velmoran** | 75 | 57 | 63 | **105** | **85** | 88 | 473 |
+| Ducklett | 62 | 44 | 50 | 44 | 50 | 55 | 305 |
+| **Velmoran** | 62 | 40 | 50 | **50** | **55** | 48 | 305 |
+
+- **Abilities:** Ice Body, Big Pecks. Hidden: Pastel Veil.
+- **Frost Waltz** (new): Ice, special, dance, 75 power, 100%, 10 PP. Always lowers the target's Speed. Swanna learns it
+  on evolving, Ducklett at 34. Fairy Wind, Ice Shard, Disarming Voice, Aurora Beam, Draining Kiss, Mist, Ice Beam,
+  Moonblast, Calm Mind and Blizzard come by level; Freeze-Dry, Icy Wind, Snowscape and Misty Terrain are learnable.
+  Its flying moves stay learnable, without the type.
+- **Why it's fun:** a special dancer that slows everything it touches, and a Dancer on the other side copies Frost
+  Waltz too. Ice/Fairy is immune to Dragon; Steel (four times), Poison and Rock hit it hard.
+- **Design sketch:**
+  - *Swanna:* frost-white feathers edged in pale ice-blue; the head plume curls like a skater's ribbon; legs and bill
+    a soft rose. Its wings show faint snowflake patterns when spread.
+  - *Ducklett:* fluffier, with a little knitted-looking scarf of darker blue down at the neck.
+  - *Palette:* white #F4F8FC, ice #BFE3F2 / #7FB8D6, rose #E8A6B8, scarf #3E6C99.
+  - *Shiny:* lilac feathers with gold plume.
+
+### Velmoran Woobat / Swoobat: Poison/Psychic, the Miasma Bat Pokémon
+
+**Woobat:** *It roosts where the mine air is worst and breathes it in. The Nadir miners say that while the Woobat are
+still hanging from the beams, the air below is safe enough.*
+**Swoobat:** *It hums one low note into the deep shafts, and the bad air settles to the floor. A Nadir crew that has a
+Swoobat with it is a crew that comes home.*
+
+| | HP | Atk | Def | SpA | SpD | Spe | Total |
+|---|---|---|---|---|---|---|---|
+| Swoobat | 67 | 57 | 55 | 77 | 55 | 114 | 425 |
+| **Velmoran** | **75** | 57 | **63** | **87** | **63** | 80 | 425 |
+| Woobat | 65 | 45 | 43 | 55 | 43 | 72 | 323 |
+| **Velmoran** | 65 | 40 | **48** | **60** | 43 | 67 | 323 |
+
+- **Abilities:** Unaware, Stench. Hidden: Simple.
+- **Miasma Note** (new): Poison, special, sound, 75 power, 100%, 10 PP. 30% chance to poison. Swoobat learns it on
+  evolving (friendship). Acid Spray, Heart Stamp, Venoshock, Calm Mind, Psychic, Sludge Bomb, Future Sight and Toxic
+  come by level; Sludge Wave, Clear Smog and Toxic Spikes are learnable.
+- **Why it's fun:** Simple Calm Mind is +2 a time, and Venoshock doubles on what Miasma Note poisoned. Or Unaware, and
+  a setup sweeper's boosts mean nothing to it. Poison/Psychic is weak only to Ghost, Dark and Ground.
+- **Design sketch:**
+  - *Body:* dusty purple fur gone grey-green at the edges, like soot and moss; the heart-shaped nose is a muted
+    yellow-green, and Swoobat's ears hang in tattered folds.
+  - *Woobat:* a little puff of fur round the nose like a miner's breathing rag.
+  - *Palette:* fur #6B4F7A / #8C7399, moss edge #7A8C5E, nose #C2D36B, wing #3A2F45.
+  - *Shiny:* pale teal fur with a rose nose.
+
 ---
 
 ## Sprites Gemini needs (per form)
@@ -319,7 +474,8 @@ Same file names as the species' own with `_1`, in every folder the species has: 
 `Front shiny`, `Back shiny`, `Icons`, `Icons shiny`, `Characters/Followers` (+ shiny followers if the game uses them),
 and the EBDX battler folders if EBDX looks forms up there. 12 species: TROPIUS, GOLDEEN, SEAKING, DRIFLOON, DRIFBLIM,
 TRAPINCH, VIBRAVA, FLYGON, LEDYBA, LEDIAN, BRONZOR, BRONZONG (done in v19). **Wave 2, 6 more:** BALTOY, CLAYDOL,
-MURKROW, HONCHKROW, KRICKETOT, KRICKETUNE.
+MURKROW, HONCHKROW, KRICKETOT, KRICKETUNE. **Wave 3, 10 more:** BARBOACH, WHISCASH, HOOTHOOT, NOCTOWL, SUNKERN,
+SUNFLORA, DUCKLETT, SWANNA, WOOBAT, SWOOBAT.
 
 ## Follow-ups
 - **Trainers (done 2026-12-14, first pass):** 15 local generic trainers field the forms on every difficulty, each with a
@@ -337,3 +493,5 @@ MURKROW, HONCHKROW, KRICKETOT, KRICKETUNE.
   (a special set: Cinder Song, Dragon Pulse or Draco Meteor, Earth Power, U-turn) are Velmoran on every version.
 - **Wave 2 trainers:** none opted in yet; the local candidates are Ossaria's ruin maniacs (Baltoy/Claydol), Crownhaven's
   guards (Honchkrow) and Elowen's bug catchers (Kricketune).
+- **Wave 3 trainers:** none opted in yet; the local candidates are Lumen's Sluiceworks engineers (Whiscash), Antumbra's
+  mourners (Noctowl), Ashkaar's legionnaires (Sunflora), Rimeholt's skaters (Swanna) and Nadir's miners (Swoobat).

@@ -87,14 +87,20 @@ events:
         \ pbMessage(_INTL(\"Kaito: Stand up. Again. Take the east cage lift back to the entrance — Odessa's waiting on the doorstep with something for your eighth\
         \ badge.\"))\nelse\n  pbMessage(_INTL(\"Kaito: The Promise Badge is yours. A fist is a promise — don't make one you won't keep.\"))\n  pbMessage(_INTL(\"\
         Kaito: Take the east cage lift back to the entrance. Odessa's waiting on the doorstep with HM02 Fly for your eighth badge.\"))\nend"}
+  - commands: ['\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: Not yet. The Open comes first. The whole Pit''s waiting on the bracket.', 'Kaito: Win your way through
+        it. Then come down here.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: KAITO, dir: down}
+    story: ch9
   - commands:
     - if: pfm?(:ch9_kaito_lost)
       then: ['\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: Stand up. Again.']
-      else: ['\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: You won the Open.', 'Kaito: You took my Promise Badge back in Ferrow''s Landing against my rookies.', 'Kaito:
-          There''s nobody watching this one. No rookies, either.', 'Kaito: Ironreach''s pit is where I brought my real squad nine years ago.', 'Kaito: Stand up. Again.
-          Show me what eight badges made of you. Ready?']
-    - if: setBattleRule("field", :COLOSSEUM); TrainerBattle.start(:LEADER_KAITO, "Kaito", 50)
+      else: ['\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: You won the Open.', 'Kaito: There''s nobody watching this one. No rookies, either.', 'Kaito: Ironreach''s
+          pit is where I brought my real squad nine years ago.', 'Kaito: Stand up. Again. Show me what seven badges made of you. Ready?']
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)'
       then:
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_KAITO))'}
       - {script: '8.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 8); pbWait(0.22) }
 
           pfm_glow(60, 44, 10, 20, 20)'}

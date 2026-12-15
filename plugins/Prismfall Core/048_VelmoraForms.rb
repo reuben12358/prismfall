@@ -16,7 +16,10 @@ module Prismfall
     SPECIES = [:TROPIUS, :GOLDEEN, :SEAKING, :DRIFLOON, :DRIFBLIM, :TRAPINCH, :VIBRAVA, :FLYGON,
                :LEDYBA, :LEDIAN, :BRONZOR, :BRONZONG,
                # wave 2 (2026-12-14): Ossaria, Crownhaven, and Kricketune
-               :BALTOY, :CLAYDOL, :MURKROW, :HONCHKROW, :KRICKETOT, :KRICKETUNE].freeze
+               :BALTOY, :CLAYDOL, :MURKROW, :HONCHKROW, :KRICKETOT, :KRICKETUNE,
+               # wave 3 (2026-12-14, "focus on the pokemon upto band B"): Zenith, Antumbra, Ashkaar, Isenmar, Nadir
+               :BARBOACH, :WHISCASH, :HOOTHOOT, :NOCTOWL, :SUNKERN, :SUNFLORA, :DUCKLETT, :SWANNA,
+               :WOOBAT, :SWOOBAT].freeze
 
     # true when the species' Velmoran form is in the compiled data (a missing PBS file must not break creation)
     def self.available?(species)

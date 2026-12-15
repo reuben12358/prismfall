@@ -159,7 +159,7 @@ tr.quest(:EL_SAND_CROWN, {
 tr.quest(:EL_MATRIARCH_HUM, {
   :trial => :ELOWEN, :title => "The Note Under the Glass", :giver => "Mother Aldreth", :map => 126,
   :where => "the Briarwick Lantern House", :rank => 1, :points => 3, :rec_level => 23, :chapter => 3,
-  :unlock => "switch(107)", :board => true, :tags => [:spiritual, :event_mon, :revisit],
+  :unlock => "switch(107) && badges >= 8", :board => true, :tags => [:spiritual, :event_mon, :revisit],
   :summary => "Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow.",
   :steps => { :ask => "Find what is humming in Cocoonfall Hollow.",
               :wait => "A small glass cocoon by the Matriarch's nest hums one note under your badge case's chord. It is waiting for a third note (Badge 3)." },
@@ -230,7 +230,7 @@ tr.quest(:EL_SHELLY, {
 tr.quest(:EL_DROVERS_BELL, {
   :trial => :ELOWEN, :title => "Bracken Comes In", :giver => "the old drover", :map => 579,
   :where => "the Wolfsrime, by the cold kiln", :rank => 1, :points => 2, :joint => { :ISENMAR => 1 }, :rec_level => 21,
-  :chapter => 4, :unlock => "badges >= 2 && var(102) >= 4", :board => false, :tags => [:spiritual, :event_mon],
+  :chapter => 4, :unlock => "badges >= 8 && var(102) >= 4", :board => false, :tags => [:spiritual, :event_mon],
   :summary => "Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell.",
   :steps => { :ask => "Ring the drover's bell up the Wolfsrime and follow whatever answers it.",
               :return => "Bring Bracken down to the old drover by the cold kiln." },
@@ -379,7 +379,7 @@ tr.quest(:ZE_FIZZBOLT, {
 tr.quest(:ZE_CUSTOMER_SUPPORT, {
   :trial => :ZENITH, :title => "Customer Support", :giver => "Helpdesk Rotom", :map => 185,
   :where => "Meridian Spire lobby, Lumen City", :rank => 1, :points => 3, :rec_level => 24, :chapter => 5,
-  :unlock => "badges >= 3", :board => true, :tags => [:comedy, :bureaucracy, :event_mon],
+  :unlock => "badges >= 12", :board => true, :tags => [:comedy, :bureaucracy, :event_mon],
   :summary => "Walk a form through the Spire's three lobby desks. The form is to cancel the form.",
   :steps => { :ask => "Get Form 0 (Cancellation of Form 0) stamped at Records, Approvals and Compliance.",
               :return => "Every desk has stamped it. Take Form 0 back to the helpdesk." },

@@ -239,16 +239,16 @@ module Prismfall
     }
 
     # Wardens' Consent, gym order (index = gym - 1). A Warden who doesn't consent refuses to release their Plate in the Arceus fight.
-    # SPINE Revision 14: rows 1-2 follow GYMS (001_Config.rb): Dorian is Gym 1, Tamsin Gym 2.
+    # SPINE Revision 14 (again since Revision 27, 2026-12-14): rows follow GYMS (001_Config.rb): Dorian 1 ... Brann 7, Kaito 8.
     WARDEN_CONSENT = [
-      "flag(:KAITO_TESTIFIED)",                                       #  1 Kaito   - a man who never confessed can't let go
-      "choice(:ch5_lowlight_testimony) != :mourner",                  #  2 Dorian  - you told the official story on record; he keeps the lie he knows
-      "choice(:ch2_tamsin) != :keep_secret",                          #  3 Tamsin  - the pylon still drains Briarwick; she can't afford to let go
-      "(flag(:TEO_SAVED) || bond(:MARISOL) >= 3) && !flag(:ISENMAR_EMBITTERED)",                    #  4 Marisol
-      "flag(:ROOK_CUTS_GRID) || flag(:MARCHETTI_TURNED)",             #  5 Rook    - the Zap Plate is in Meridian's vault; he can only release what he can reach
-      "choice(:ch6_drillsite) != :directorate",                       #  6 Sahar
-      "flag(:CORVIN_FREED)",                                          #  7 Corvin  - otherwise a Choir porter carries his Plate and can't release it
-      "choice(:ch8_lightstone) != :dominar && !flag(:ASHKAAR_EMBITTERED)",                      #  8 Brann
+      "choice(:ch5_lowlight_testimony) != :mourner",                  #  1 Dorian  - you told the official story on record; he keeps the lie he knows
+      "choice(:ch2_tamsin) != :keep_secret",                          #  2 Tamsin  - the pylon still drains Briarwick; she can't afford to let go
+      "(flag(:TEO_SAVED) || bond(:MARISOL) >= 3) && !flag(:ISENMAR_EMBITTERED)",                    #  3 Marisol
+      "flag(:ROOK_CUTS_GRID) || flag(:MARCHETTI_TURNED)",             #  4 Rook    - the Zap Plate is in Meridian's vault; he can only release what he can reach
+      "choice(:ch6_drillsite) != :directorate",                       #  5 Sahar
+      "flag(:CORVIN_FREED)",                                          #  6 Corvin  - otherwise a Choir porter carries his Plate and can't release it
+      "choice(:ch8_lightstone) != :dominar && !flag(:ASHKAAR_EMBITTERED)",                      #  7 Brann
+      "flag(:KAITO_TESTIFIED)",                                       #  8 Kaito   - a man who never confessed can't let go
       "bond(:JUNO) >= 0",                                             #  9 Juno
       "choice(:ch11_anja) == :let_confess && !flag(:ISENMAR_EMBITTERED)",                      # 10 Anja    - "Rimeholt drowns without it."
       "choice(:ch12_letter) != :burn",                                # 11 Odessa  - you burned a dead letter

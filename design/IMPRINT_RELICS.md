@@ -39,7 +39,7 @@ Noctowl can be!"
 | Fiddle Bow | Kricketune | Sound moves x1.5. Speed x1.2 | 540 Thistledown Lea (4,34) |
 | Star Glove | Ledian | Punching moves strike three times (only the first can add an effect). Under the stars (night, Starlight, New Moon) its Speed doubles | 525 Gossamer Deepwood (3,5) |
 | Neon Fin | Lumineon | Water moves x1.3, Sp. Def x1.3. Entering in the dark or Underwater, it lowers each foe's accuracy one stage | 901 Hallow Strait Seabed (24,38), hidden |
-| Quake Whisker | Whiscash | Grass moves hit it for normal damage (a quarter of 4x). Attack and Sp. Atk x1.2; Earthquake, Magnitude, Bulldoze, Fissure, Stomping Tantrum, High Horsepower x1.5 | 628 Sinkfield (28,9) |
+| Quake Whisker | Whiscash | Grass moves hit it for normal damage (a quarter of 4x; a half of 2x on the Velmoran form). Attack and Sp. Atk x1.2; Earthquake, Magnitude, Bulldoze, Fissure, Stomping Tantrum, High Horsepower x1.5 | 628 Sinkfield (28,9) |
 | Old-World Scale | Relicanth | Attack x1.3, Sp. Def x1.5. Ancient Power always raises its stats | 824 Aurelia, the Drowned Spires (44,46), hidden |
 | Falls Horn | Seaking | Horn and drill moves (Megahorn, Horn Attack, Horn Drill, Smart Strike, Drill Run, Horn Leech, Fury Attack) and Waterfall x1.5; Waterfall flinches half the time | 681 Prism Falls (114,63) |
 | Glowcap | Shiinotic | Draining moves restore 3/4 of the damage. Sp. Atk x1.3, Sp. Def x1.2 | 860 The Gloamwood (16,48) |
@@ -58,7 +58,7 @@ moves, so a layout change can't drop a relic silently.
 
 ## Measured (run_relics.rb, real engine, fixed rolls)
 
-Every multiplier above is checked against the same Pokémon without its relic (Noctowl's Hyper Voice 137 vs 92;
+Every multiplier above is checked against the same Pokémon without its relic (Noctowl's Hyper Voice 137 vs 92, the Velmoran form's 109 vs 73;
 Whiscash's Earthquake x1.8; Ledian's Mach Punch three hits; Hariyama's first hit taken half; Shiinotic's Giga Drain
 heals 0.75 of the damage), plus: a pre-evolution holding the relic gets nothing, Knock Off and Trick can't take it,
 Sawsbuck changes type when the field changes, Ariados's web doesn't appear on Eclipse Finalis.
