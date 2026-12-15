@@ -236,7 +236,9 @@ def pages_from(e, ctx, mid):
                 c = p.ivars['condition'].ivars
                 if c['switch1_valid']: c['switch2_valid'], c['switch2_id'] = True, sw
                 else: c['switch1_valid'], c['switch1_id'] = True, sw
-            pg = [G.page(gfx=G.graphic(char, d, pat), cmds=G.compile_cmds(lk.get('commands') or [lk['text']]))] + pg
+            # trigger: 'touch' for a door with no sprite (it does not block, so stepping on it must answer)
+            pg = [G.page(gfx=G.graphic(char, d, pat), cmds=G.compile_cmds(lk.get('commands') or [lk['text']]),
+                         trigger=G.TRIGGERS[lk.get('trigger', 'action')], through=bool(lk.get('trigger')))] + pg
         return pg
     if t in ('exit', 'warp'):
         tgt = resolve_target(e, ctx, mid, door=False)

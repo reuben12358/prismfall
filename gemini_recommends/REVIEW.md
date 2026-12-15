@@ -1917,7 +1917,7 @@ stay the game; your reboot's new scenes go into them. Change list with every sce
      shaft".
    - Valen's summons to Verdance comes after the vote, so his line is "I want them to see the truth with open eyes".
    - "grey glove" is now "glove" (ch13 doesn't give its colour). Rook's ribs line is dropped.
-   - The Teo/Wenlow tail is dropped (265 isn't built).
+   - The Teo/Wenlow tail is left out: Teo's shafts scene (265, "Somewhere Useful") already plays before the vote in the game. (12-15: I first wrote here that 265 wasn't built; it is.)
 3. **Ch12, Voss's live hijack** (`story_ch12.py`, "The Broadcast" on 746, between the papers and Section Two). Your lines
    as written; your Section Two line replaces the old cut-off one.
    - On the stair (745) Larch says "Aurelian let me talk about Rimeholt—and blew the whole spire the second I said AF

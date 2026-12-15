@@ -566,23 +566,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_wait("ch1 close") { $game_variables[102] >= 2 }
     end
 
-    #--- Ch1, the 2026-12-07 reboot: Gym 1 is Kaito's Accord Proving Ring (111) in Ferrow's Landing. Since 2026-12-09
-    # the Accord guards on 520 let nobody west without his seal (mapgen/layouts/story_gym1_gate.py), so the walk
-    # earns it before the coast road, as a player has to.
+    #--- Ch1's end. The 12-07 reboot made Kaito's Accord Proving Ring (111) Gym 1 and (12-09) put a seal gate on 520;
+    # Revision 27 (2026-12-14) undid both: Dorian is Gym 1 in Saltmere, the ring is an optional spar
+    # (story_kaito_spar.py) and story_gym1_gate.py is retired. So the road west is open and the walk takes it.
     def w_ch1c
       w_save("ch1c")
-      w_go(521, 520, 100, 111)
-      w_rec("seal", "ch01")
-      w_settle
-      w_do("Warden Kaito Ren", :use)
-      w_want("the Promise Seal (badge 1)") { Prismfall.has_badge?(1) }
-      w_rec_off
     end
 
     #--- Ch2: Saltmere ------------------------------------------------------------
     def w_ch2
       w_save("ch2")
-      w_go(100, 520, 527, 528, 140)
+      w_go(521, 520, 527, 528, 140)               # from the Hales' farm (523), the Ferrymen's Mile west
       w_rec("j1", "ch02")
       w_settle
       w_do("Juno J1", :use)

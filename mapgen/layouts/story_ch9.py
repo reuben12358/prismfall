@@ -4,7 +4,7 @@
 294). A STORY LAYER (storylayer.py): it upserts its events by name, adds tagged pages to a few of Gemini's events and
 leaves every tile, header and other event alone.
 
-  260 Ironreach          arrival at the cage-foot (CH9_STEP 2: the announcer, the miner); the Pit's door is shut
+  260 Ironreach          arrival at the cage-foot (CH9_STEP 2: the announcer, the miner); Kaito's gym door is shut
                          until K4 (5); the Gutter Book board and Ottoline close while CH9_STEP is 6-9
   263 The Iron Pit       "The Conclave Opens" (2 -> 3: the roll-call, eighteen Wardens, Odessa's skiff), the free-roam
                          Warden lines (3-5), "The Bracket" (Nell; Kestrel and his Scizor, -> 4), the Open (Dunmore,
@@ -93,13 +93,39 @@ ARRIVAL = [   # CH9_STEP 2 (story/27 "Map 260 - Ironreach: arrival", autorun at 
     MV('Old Miner', ['turn_right']),
     {'selfswitch': ['A', True]}]
 
-# the Iron Pit Arch is four tiles wide, (32..35, 11), and is reached only from the row below it: shut until K4
-# (CH9_STEP 5), "Kaito sits at a table" up in the Pit. (Until 2026-12-06 one blocker sat at (21, 36), where the door
-# was before Gemini rebuilt Ironreach: the Pit could be walked into early.) The box is the chalk note's own words.
+# Kaito's gym door (21, 35) carries the chalk note until K4 (S122 CH9_K4_DONE): "Kaito sits at a table" up in the Pit,
+# and his gym opens after the Open. It is Gemini's door event with a lock page (build.py `locked`, as the Ch1
+# lighthouse door). History: until 2026-12-06 a step-on blocker stood at (21, 36), in front of this door; that day it
+# moved to the row under the Iron Pit Arch (32..35, 12) on the reading that the arch was "the Pit" - but the arch leads
+# to 263, where the Conclave meets from CH9_STEP 2, so a player arriving at 2 was turned back from the roll-call
+# (a softlock), while the gym stood open. Found by the chain walk from New Game, 2026-12-15. The arch's own guard is
+# now only CH9_STEP 6's (the shafts first).
 BACK = MV('player', ['dir_fix_on', 'backward', 'dir_fix_off'])
-PIT_DOOR = [S('pbSEPlay("Door slide", 70, 50)'), BACK,
-            "GONE TO THE CONCLAVE. OPEN AFTER THE OPEN. — K."]
+GYM_NOTE = "GONE TO THE CONCLAVE. OPEN AFTER THE OPEN. — K."
 PIT_ARCH_X = (32, 33, 34, 35)
+
+
+def lock_gym_door(fname='260_ironreach.yaml', mid=260, name='Ironreach Gym Door'):
+    """Gemini's door keeps its pages; a lock page with the chalk note stands in front of them until K4. Re-runnable."""
+    import copy as _copy
+    path = os.path.join(SL.HERE, 'specs', fname)
+    chunks = open(path, encoding='utf-8').read().split('\n---\n')
+    for i, chunk in enumerate(chunks):
+        doc = yaml.safe_load(chunk)
+        if not doc or doc.get('id') != mid: continue
+        evs = doc.get('events') or []
+        e = next((e for e in evs if e.get('name') == name and e.get('type') == 'door'), None)
+        if e is None: raise SystemExit('story_ch9: no door %r on %d' % (name, mid))
+        want = {'until': 'CH9_K4_DONE', 'trigger': 'touch',       # the door has no sprite: stepping on it answers
+                'commands': [S('pbSEPlay("Door slide", 70, 50)'), BACK, GYM_NOTE]}
+        if e.get('locked') == want: return 0
+        e['locked'] = _copy.deepcopy(want)
+        lines = chunk.split('\n')
+        k = max(j for j, l in enumerate(lines) if l.startswith('events:'))
+        chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)
+        open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
+        return 1
+    raise SystemExit('story_ch9: no map %d in %s' % (mid, fname))
 
 
 PIT_SHAFTS_GUARD = [IF('!pfm_get(:ch9_teo_shafts)', [
@@ -110,8 +136,7 @@ PIT_SHAFTS_GUARD = [IF('!pfm_get(:ch9_teo_shafts)', [
 def events_260():
     return [at(ev('Ironreach Arrival', page([]), page(ARRIVAL, cond=V(2), trigger='autorun'),
                   page([], cond={'self': 'A'}), page([], cond=V(3))), 0, 0),
-            ] + [at(ev('Pit door (shut) %d' % x, page(PIT_DOOR, trigger='touch', through=True),
-                       page([], cond=V(5), through=True),
+            ] + [at(ev('Pit arch guard %d' % x, page([], through=True),
                        page(PIT_SHAFTS_GUARD, cond=V(6), trigger='touch', through=True),
                        page([], cond=V(7), through=True)), x, 12) for x in PIT_ARCH_X]
 
@@ -506,8 +531,8 @@ def fighter_pages(n):
 # Vote": the upper gallery, one oil lamp. Kestrel and Juno by the wall, then Brann, Kaito and Valen behind the pillars.
 # Continuity with the built chapter (REVIEW.md "2026-12-14, reboot port"): Rowan is not at the vote, so Juno looks at
 # his empty chair (and says so); Corvin brought the player, not Valen, and Valen's summons to Verdance comes after the
-# vote, so Brann's and Valen's lines say "let" and "I want them to see"; the closing Teo beat is left out (265, the Old
-# Aurel Shafts, isn't built).
+# vote, so Brann's and Valen's lines say "let" and "I want them to see"; the closing Teo beat is left out (Teo's shafts
+# scene, 265 "Somewhere Useful", already plays before the vote).
 HALLWAY = [
     S('pfm_fade_out(12)'),
     MV('player', to(9, 3, 'turn_left')),
@@ -1474,6 +1499,7 @@ def main():
     f260, f261, f263 = '260_ironreach.yaml', '261_ironreach_pc.yaml', '263_the_iron_pit.yaml'
     f270, f274, f294 = '270_ironreach_gym_270.yaml', '274_ironreach_gym_274.yaml', '294_the_heartgarden.yaml'
     print('map 260: %d events' % SL.patch(f260, 260, events_260(), pages_260(spec_events(f260, 260)), TAG))
+    print('map 260: gym door lock %d' % lock_gym_door())
     # Gemini's three Open trainers become rounds called from Nell's crate (renamed so the scenes can move them)
     for n, (name, home, d, *_rest) in FIGHTERS.items():
         SL.set_pages_at(f263, 263, list(home), fighter_pages(n), TAG, name=name)

@@ -38,7 +38,7 @@ each now opens with a note saying where it sits in the game and that its levels 
 | "Off the Air" (182) | 25 | Ch6 | In the game as the bond quest `CB_ROOK_TAMSIN_2` |
 | Voss's Duneholt Oasis Tea | 26 | Ch6 | In the game |
 | The four-friend noodle supper & Rotom's Polaroid | 29 | Ch7 | In the game |
-| The pre-vote hallway beat (263) | 27 | Ch9 | **Staged 12-14** at the head of "The Vote" (once, `:ch9_hallway`); Rowan's chair is empty, the Teo tail dropped (265 not built) |
+| The pre-vote hallway beat (263) | 27 | Ch9 | **Staged 12-14** at the head of "The Vote" (once, `:ch9_hallway`); Rowan's chair is empty, the Teo tail left out (Teo's shafts scene (265, "Somewhere Useful") already plays before the vote in the game) |
 | Valen's Verdance dusk walk | 28 | Ch10 | In the game |
 | Voss patches into Larch's broadcast (746) | 31 | Ch12 | **Staged 12-14** between the papers and Section Two; Larch's "Aurelian let me talk" on the stair (745) |
 | Ilsa vs. Sigrun in the Athenaeum corridor | 32 | Ch13 | In the game |
