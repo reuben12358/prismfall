@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pokémon Prismfall — Gen-5 Overworld Redo Studio (Batch 1 · Preview Only)</title>
+<style>
+  :root {
+    --bg:#0b0f19; --card:#131a2a; --card2:#192238; --border:#273454;
+    --text:#e6edf7; --muted:#94a3b8; --gold:#f5c451; --green:#22c55e;
+    --cyan:#38bdf8; --red:#f43f5e; --purple:#a855f7;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+  .wrap { max-width:1420px; margin:0 auto; padding:22px 18px 96px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:10px; }
+  h1 { margin:0; font-size:24px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .pill { font-size:12px; font-weight:800; padding:3px 10px; border-radius:999px; background:rgba(56,189,248,.16); border:1px solid rgba(56,189,248,.5); color:#7dd3fc; }
+  .pill.safe { background:rgba(34,197,94,.16); border-color:rgba(34,197,94,.55); color:#86efac; }
+  .sub { color:var(--muted); margin:0 0 16px; font-size:14px; }
+  .safe-banner { background:linear-gradient(90deg,rgba(34,197,94,.14),rgba(56,189,248,.12)); border:1px solid rgba(34,197,94,.45); border-radius:12px; padding:11px 16px; margin-bottom:16px; font-size:13.5px; color:#d1fae5; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; }
+  .gold-bar { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; }
+  .gold-pair { display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
+  .gold-box { display:flex; align-items:center; gap:10px; background:var(--card2); border:1px solid #334155; border-radius:10px; padding:6px 12px; }
+  .toolbar { position:sticky; top:0; z-index:30; background:rgba(11,15,25,.95); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+  .btn { display:inline-flex; align-items:center; gap:6px; border:none; cursor:pointer; text-decoration:none; padding:7px 13px; border-radius:8px; font-weight:700; font-size:13px; background:var(--gold); color:#111622; }
+  .btn.cyan { background:var(--cyan); color:#0b1322; }
+  .btn.green { background:var(--green); color:#05140c; }
+  .btn.sec { background:var(--card2); color:#e2e8f0; border:1px solid var(--border); }
+  .btn.sec.active { background:var(--purple); color:#fff; border-color:var(--purple); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(620px,1fr)); gap:16px; }
+  @media (max-width:680px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px; transition:border-color .15s; }
+  .card.v-approve { border-color:var(--green); }
+  .card.v-tweak { border-color:var(--gold); }
+  .card.v-redo { border-color:var(--red); }
+  .card.hidden-approved { display:none; }
+  .head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+  .title { font-size:18px; font-weight:800; color:#fff; }
+  .role { font-size:12.5px; color:#93c5fd; font-weight:600; }
+  .notes { font-size:12.5px; color:#cbd5e1; background:var(--card2); border-left:3px solid var(--cyan); padding:7px 11px; border-radius:8px; }
+  .stage { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:560px) { .stage { grid-template-columns:1fr; } }
+  .box { background:#182034; border:1px solid #2b3959; border-radius:10px; padding:10px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .box.new-box { border-color:rgba(34,197,94,.55); background:#132325; }
+  .box-lbl { font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); }
+  .box-lbl.old { color:#fca5a5; }
+  .box-lbl.new { color:#86efac; }
+  .dir-labels { display:grid; grid-template-columns:repeat(4,1fr); width:256px; text-align:center; font-size:10px; color:var(--muted); font-weight:700; }
+  .ref-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:center; }
+  @media (max-width:560px) { .ref-row { grid-template-columns:1fr; } }
+  .px { image-rendering:pixelated; }
+  .sheet-drawer { display:none; background:#141b2c; border:1px dashed #3b4c72; border-radius:10px; padding:12px; text-align:center; }
+  .sheet-drawer.open { display:block; }
+  .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .vbtn { border:1px solid var(--border); background:var(--card2); color:#cbd5e1; padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .vbtn:hover { filter:brightness(1.15); }
+  .vbtn.approve.on { background:var(--green); color:#05140c; border-color:var(--green); }
+  .vbtn.tweak.on { background:var(--gold); color:#111622; border-color:var(--gold); }
+  .vbtn.redo.on { background:var(--red); color:#fff; border-color:var(--red); }
+  textarea.fb { width:100%; min-height:42px; resize:vertical; background:#0d1322; color:var(--text); border:1px solid #2b3959; border-radius:8px; padding:7px 10px; font-family:inherit; font-size:13px; }
+  .roadmap { margin-top:26px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; }
+  .roadmap h2 { margin:0 0 8px; font-size:16px; color:var(--gold); }
+  .roadmap p { margin:4px 0; font-size:13px; color:#cbd5e1; }
+  .toast { position:fixed; bottom:20px; right:20px; z-index:60; background:#111827; border:1px solid var(--green); color:#ecfdf5; padding:10px 16px; border-radius:10px; font-size:13px; font-weight:700; display:none; gap:10px; align-items:center; box-shadow:0 12px 30px rgba(0,0,0,.55); }
+  .toast.show { display:flex; }
+  .stat-pill { font-size:12.5px; font-weight:700; color:#cbd5e1; background:var(--card2); padding:5px 10px; border-radius:8px; border:1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>
+      🚶 Gen-5 Overworld Redo Preview Studio
+      <span class="pill">Batch 1 · 12 Core Leaders &amp; Meridian</span>
+      <span class="pill safe">PREVIEW ONLY</span>
+    </h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn sec" href="index.html">🏠 Master Hub</a>
+      <a class="btn sec" href="channel1-characters.html">🎬 Battle Flipbooks</a>
+      <a class="btn sec" href="velmora-forms.html">✨ Velmoran Forms</a>
+    </div>
+  </div>
+  <p class="sub">
+    Authentic Pokémon Black/White / B2W2 (Gen-5) <code>128×192</code> exact2x (<code>16×24</code> native, <code>y_bot = 45</code>) walk-sheets rebuilt from each character's portrait &amp; battle sprite, height-matched 1:1 to Valen &amp; Marisol.
+  </p>
+
+  <div class="safe-banner">
+    <div><strong>🛡️ ZERO FILES MODIFIED ON <code>main</code>:</strong> Every sprite below is a <strong>preview-only</strong> build. Nothing gets written into <code>graphics/Characters/</code> until you explicitly approve it!</div>
+    <div style="font-size:12px;opacity:.9;">Specs: 4×4 RMXP · exact2x · crisp Gen-5 outlines · zero-boil idle</div>
+  </div>
+
+  <div class="gold-bar">
+    <div>
+      <strong style="color:var(--gold);font-size:14px;">⭐ Gold-Standard Scale &amp; Style Benchmark</strong>
+      <div style="font-size:12.5px;color:var(--muted);">Every redo below is calibrated to match the exact height, proportion, and crisp Gen-5 pixel outline weight of your approved Valen &amp; Marisol overworlds.</div>
+    </div>
+    <div class="gold-pair">
+      <div class="gold-box">
+        <img class="px" src="media/ow_redo_v1/GOLD_VALEN_WALK.png?v=1" width="256" height="96" alt="Valen Gold Standard Walk" />
+        <span style="font-size:11px;font-weight:800;color:#7dd3fc;">VALEN<br/>14×21</span>
+      </div>
+      <div class="gold-box">
+        <img class="px" src="media/ow_redo_v1/GOLD_MARISOL_WALK.png?v=1" width="256" height="96" alt="Marisol Gold Standard Walk" />
+        <span style="font-size:11px;font-weight:800;color:#d8b4fe;">MARISOL<br/>12×20</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <span class="stat-pill" id="statCounts">0 Approved · 0 Tweak · 0 Redo · 12 Left</span>
+      <button class="btn sec" id="toggleApprovedBtn" onclick="toggleShowApproved()">👁️ Show Approved (0)</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn green" onclick="copyFeedback()">📋 Copy Overworld Feedback</button>
+      <button class="btn sec" onclick="resetAll()">↺ Reset</button>
+    </div>
+  </div>
+
+  <div class="grid" id="cardsGrid"></div>
+
+  <div class="roadmap">
+    <h2>📋 Remaining Non-Exempt Overworld Redo Queue (34 Characters — Ready on Your Go-Ahead!)</h2>
+    <p><strong>Batch 2 (10 Core / Story / Bosses):</strong> Octave Vesper, Octave Singer, Meridian Kroll, Hollow Sable, Hollow Thistle, Echo Morwen, Punk Zara, Reflection, Side Carter, Wardguard</p>
+    <p><strong>Batch 3 (13 Faction Officers / Soldiers / Grunts):</strong> Ashkaar Officer, Ashkaar Soldier M/F, Ashkaar Ember-Rider, Isenmar Officer, Isenmar Soldier M/F, Isenmar Trencher, Isenmar Hirdman, Hollow Grunt M/F, Meridian Agent M/F</p>
+    <p><strong>Batch 4 (11 Regional Classes):</strong> Cantor, Embalmer, Foreman, Gilder Automaton, Harpooner, Lamp Runner, Lantern Acolyte, Moon Broker, Sump Baron, Well Keeper, Wyrm Rider</p>
+    <p style="color:#86efac;margin-top:8px;"><strong>Kept Untouched (Your 29 Exempt Gold Standards + 6 Players + Named Town NPCs):</strong> Tamsin, Ilsa, Sahar, Sigrun, Kestrel, Wenlow, Marchetti, Hrothgar, Ysolde, Mourner, Thornwatch, Celestine, Kaito, Teo, Dask, Valen, Hollow Admin, Aurelius, Wick, Dorian, Juno, Rival Juno, Marisol, Odessa, Rowan, Voss, Thornguard, Streamer, Weaver.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span id="toastMsg">Approved!</span>
+  <button class="btn sec" style="padding:3px 9px;font-size:12px;" id="undoBtn" onclick="undoLast()">Undo</button>
+</div>
+
+<script>
+const VER = "1";
+const STORAGE_KEY = "pf_ow_redo_v1_batch1";
+const ITEMS = [
+  {
+    "id": "LEADER_NYX",
+    "name": "Leader Nyx",
+    "role": "Shadow Ops Information Broker \u00b7 Dark Warden",
+    "notes": "Complete ground-up redo from portrait & battle sprite: tall sleek Gen-5 female silhouette (21px native), dark-plum asymmetrical wavy hair, silver crescent earring, amber-gold eyes, burgundy capelet over flared black coat & heeled boots.",
+    "has_old": true
+  },
+  {
+    "id": "LEADER_ROOK",
+    "name": "Leader Rook",
+    "role": "Stormfront Warden \u00b7 Electric Gym",
+    "notes": "Fixed bulky/fat side profile completely \u2014 lean athletic B2W2 proportions, bleached undercut, electric teal/yellow collar trim, crisp blue eyes & clean walking stride in all 4 directions.",
+    "has_old": true
+  },
+  {
+    "id": "LEADER_MAGNUS",
+    "name": "Leader Magnus",
+    "role": "Ironworks Warden \u00b7 Steel Gym",
+    "notes": "Refined Gen-5 authority: swept silver-grey hair, spectacles, tailored steel-grey waistcoat, and dark metallic prosthetic left arm kept 100% consistent across all 16 walk frames.",
+    "has_old": true
+  },
+  {
+    "id": "LARCH",
+    "name": "Professor Larch",
+    "role": "Velmora Regional Pok\u00e9mon Professor",
+    "notes": "Matched portrait accurately: warm tan-brown skin, red-amber field goggles resting on white hair, swinging thick white braid from behind, and ochre expedition coat.",
+    "has_old": true
+  },
+  {
+    "id": "LEADER_CORVIN",
+    "name": "Leader Corvin",
+    "role": "Plague Alchemist \u00b7 Poison Warden",
+    "notes": "True chunky Gen-5 16x24 pixel art so his pale cream plague-beak mask, sharp green eyes, messy jet-black hair, and olive trench coat read clearly from Front, Left, and Right!",
+    "has_old": true
+  },
+  {
+    "id": "MERIDIAN_ASHE",
+    "name": "Commander Ashe",
+    "role": "Meridian Intelligence Commander",
+    "notes": "Portrait-faithful asymmetrical burgundy bob with front silver streak, glasses, crisp tailored charcoal-burgundy Meridian suit & clean Gen-5 walk silhouette.",
+    "has_old": true
+  },
+  {
+    "id": "LEADER_BASTIAN",
+    "name": "Leader Bastian",
+    "role": "Mine Warden \u00b7 Rock/Ground Gym",
+    "notes": "Chunky Gen-5 miner build with brass mining helmet, glowing warm headlamp, trim grey-brown beard, and heavy work coat.",
+    "has_old": true
+  },
+  {
+    "id": "LEADER_BRANN",
+    "name": "Leader Brann",
+    "role": "Forge Warden \u00b7 Fire/Steel Craftsman",
+    "notes": "Broad-shouldered Gen-5 master smith (22px tall) with full auburn beard, headband, bare muscular arms, and dark leather forge apron.",
+    "has_old": true
+  },
+  {
+    "id": "LEADER_ANJA",
+    "name": "Leader Anja",
+    "role": "Ice Warden \u00b7 Frost-Peaks Gym",
+    "notes": "Portrait-faithful silver-slate hair swept into a back bun, warm tan skin, bright ice-blue scarf (fluttering on step frames), and fur-trimmed brown winter parka.",
+    "has_old": true
+  },
+  {
+    "id": "MERIDIAN_DIRECTORATE",
+    "name": "Meridian Directorate",
+    "role": "Meridian High Command Officer",
+    "notes": "Full Gen-5 overhaul: crisp peaked military cap, glowing cyan tactical visor, crimson left armband, and long charcoal command coat with sharp black outlines.",
+    "has_old": true
+  },
+  {
+    "id": "MERIDIAN_ADMIN",
+    "name": "Meridian Admin",
+    "role": "Meridian Executive Admin",
+    "notes": "Portrait-faithful silver-streaked hair, glowing cyan tech monocle over left eye, dark high-collar coat with gold shoulder epaulets.",
+    "has_old": true
+  },
+  {
+    "id": "MERIDIAN_QUENT",
+    "name": "Meridian Quent",
+    "role": "Meridian Lead Researcher",
+    "notes": "Tousled copper hair, rectangular glasses, crisp white/cyan lab coat over dark tactical shirt \u2014 clean Gen-5 readability in all 4 views.",
+    "has_old": true
+  }
+];
+
+let state = {};
+let showApproved = false;
+let lastAction = null;
+let toastTimer = null;
+
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) state = JSON.parse(saved);
+} catch(e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function showToast(msg, canUndo) {
+  const t = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  document.getElementById("undoBtn").style.display = canUndo ? "inline-flex" : "none";
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 4200);
+}
+
+function setVerdict(id, v) {
+  const prev = state[id] ? { ...state[id] } : null;
+  if (!state[id]) state[id] = { verdict: "", note: "" };
+  state[id].verdict = (state[id].verdict === v) ? "" : v;
+  lastAction = { id, prev };
+  saveState();
+  render();
+  if (state[id].verdict === "approve") {
+    const item = ITEMS.find(x => x.id === id);
+    showToast(`✅ Approved & hidden: ${item.name}`, true);
+  }
+}
+
+function undoLast() {
+  if (!lastAction) return;
+  if (lastAction.prev) state[lastAction.id] = lastAction.prev;
+  else delete state[lastAction.id];
+  lastAction = null;
+  saveState();
+  render();
+  document.getElementById("toast").classList.remove("show");
+}
+
+function setNote(id, txt) {
+  if (!state[id]) state[id] = { verdict: "", note: "" };
+  state[id].note = txt;
+  saveState();
+}
+
+function toggleSheet(id) {
+  const el = document.getElementById("sheet_" + id);
+  if (el) el.classList.toggle("open");
+}
+
+function toggleShowApproved() {
+  showApproved = !showApproved;
+  render();
+}
+
+function resetAll() {
+  if (!confirm("Clear all Batch 1 overworld feedback?")) return;
+  state = {};
+  saveState();
+  render();
+}
+
+function render() {
+  const grid = document.getElementById("cardsGrid");
+  let cApp = 0, cTweak = 0, cRedo = 0;
+  ITEMS.forEach(it => {
+    const v = (state[it.id] || {}).verdict || "";
+    if (v === "approve") cApp++;
+    else if (v === "tweak") cTweak++;
+    else if (v === "redo") cRedo++;
+  });
+  const left = ITEMS.length - (cApp + cTweak + cRedo);
+  document.getElementById("statCounts").textContent = `${cApp} Approved · ${cTweak} Tweak · ${cRedo} Redo · ${left} Left`;
+  const btn = document.getElementById("toggleApprovedBtn");
+  btn.textContent = showApproved ? `🙈 Hide Approved (${cApp})` : `👁️ Show Approved (${cApp})`;
+  btn.classList.toggle("active", showApproved);
+
+  grid.innerHTML = ITEMS.map(it => {
+    const st = state[it.id] || { verdict: "", note: "" };
+    const v = st.verdict || "";
+    const hideCls = (v === "approve" && !showApproved) ? " hidden-approved" : "";
+    const vCls = v ? " v-" + v : "";
+    const oldHtml = it.has_old
+      ? `<img class="px" src="media/ow_redo_v1/${it.id}__OLD.png?v=${VER}" width="256" height="96" alt="${it.name} Old Overworld" />`
+      : `<div style="height:96px;display:flex;align-items:center;color:#94a3b8;font-size:12px;">No prior OW</div>`;
+    return `
+      <div class="card${vCls}${hideCls}" id="card_${it.id}">
+        <div class="head">
+          <div>
+            <div class="title">${it.name} <span style="font-size:12px;color:#64748b;font-weight:600;">(${it.id})</span></div>
+            <div class="role">${it.role}</div>
+          </div>
+          <button class="btn sec" style="padding:5px 10px;font-size:12px;" onclick="toggleSheet('${it.id}')">🗂️ 4×4 Walk Sheet</button>
+        </div>
+        <div class="notes">${it.notes}</div>
+
+        <div class="stage">
+          <div class="box">
+            <span class="box-lbl old">BEFORE · Current Live OW</span>
+            ${oldHtml}
+            <div class="dir-labels"><span>DOWN</span><span>LEFT</span><span>RIGHT</span><span>UP</span></div>
+          </div>
+          <div class="box new-box">
+            <span class="box-lbl new">AFTER · NEW Gen-5 Redo (Preview)</span>
+            <img class="px" src="media/ow_redo_v1/${it.id}__NEW.png?v=${VER}" width="256" height="96" alt="${it.name} New Gen-5 Overworld" />
+            <div class="dir-labels"><span>DOWN</span><span>LEFT</span><span>RIGHT</span><span>UP</span></div>
+          </div>
+        </div>
+
+        <div class="ref-row">
+          <div class="box">
+            <span class="box-lbl">Portrait &amp; Battle Reference</span>
+            <img class="px" src="media/ow_redo_v1/${it.id}__REF.png?v=${VER}" style="max-height:114px;width:auto;border-radius:6px;" alt="${it.name} Portrait and Battle Ref" />
+          </div>
+          <div class="box">
+            <span class="box-lbl">1:1 Height &amp; Outline Scale Check</span>
+            <img class="px" src="media/ow_redo_v1/${it.id}__SCALE.png?v=${VER}" width="272" height="114" alt="${it.name} Scale Check" />
+          </div>
+        </div>
+
+        <div class="sheet-drawer" id="sheet_${it.id}">
+          <div style="font-size:11.5px;color:#93c5fd;font-weight:700;margin-bottom:8px;">FULL 4×4 RMXP WALK SHEET (128×192 exact2x shown at 2× zoom)</div>
+          <img class="px" src="media/ow_redo_v1/${it.id}__SHEET.png?v=${VER}" width="256" height="384" style="background:#0b1020;border:1px solid #334155;border-radius:8px;" alt="${it.name} Full 4x4 Sheet" />
+        </div>
+
+        <div class="controls">
+          <button class="vbtn approve ${v==='approve'?'on':''}" onclick="setVerdict('${it.id}','approve')">✅ Approve &amp; Hide</button>
+          <button class="vbtn tweak ${v==='tweak'?'on':''}" onclick="setVerdict('${it.id}','tweak')">🔧 Needs Tweak</button>
+          <button class="vbtn redo ${v==='redo'?'on':''}" onclick="setVerdict('${it.id}','redo')">🔄 Redo</button>
+        </div>
+        <textarea class="fb" placeholder="Optional feedback for ${it.name} (e.g. hair color, side profile, cloak, face)..." oninput="setNote('${it.id}', this.value)">${(st.note || '').replace(/</g,'&lt;')}</textarea>
+      </div>
+    `;
+  }).join("");
+}
+
+function copyFeedback() {
+  const groups = { approve: [], tweak: [], redo: [], unreviewed: [] };
+  ITEMS.forEach(it => {
+    const st = state[it.id] || { verdict: "", note: "" };
+    const v = st.verdict || "unreviewed";
+    const line = `- **${it.name}** (\`${it.id}\`)${st.note ? ' — _"' + st.note.trim() + '"_' : ''}`;
+    groups[v].push(line);
+  });
+  const md = [
+    "# Prismfall Gen-5 Overworld Redos — Batch 1 Feedback (12 Cast)",
+    "",
+    `## ✅ APPROVED FOR MAIN (${groups.approve.length})`,
+    ...(groups.approve.length ? groups.approve : ["_(none yet)_"]),
+    "",
+    `## 🔧 NEEDS TWEAK (${groups.tweak.length})`,
+    ...(groups.tweak.length ? groups.tweak : ["_(none)_"]),
+    "",
+    `## 🔄 REDO (${groups.redo.length})`,
+    ...(groups.redo.length ? groups.redo : ["_(none)_"]),
+    "",
+    `## ⬜ UNREVIEWED (${groups.unreviewed.length})`,
+    ...(groups.unreviewed.length ? groups.unreviewed : ["_(none)_"]),
+  ].join("\n");
+  navigator.clipboard.writeText(md).then(() => showToast("📋 Copied Batch 1 Overworld Feedback!", false));
+}
+
+render();
+</script>
+</body>
+</html>
