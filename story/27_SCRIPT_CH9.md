@@ -1,9 +1,12 @@
-# Script: Chapter 9 — "The Forge & The Broken Mask" (Cindervault Gym 8 Brann Holloway → Ironreach Warden Conclave & Interlude II)
+# Script: Chapter 9 — "The Forge & The Broken Mask" (Cindervault Gym 7 Brann Holloway → Ironreach Warden Conclave & Interlude II)
+
+> **In the game:** Part A (Cindervault) is **Chapter 8** (`story_ch8.py`; Brann is **Gym 7**, Cap 52) and Part B (Ironreach) is **Chapter 9** (`story_ch9.py`; Kaito is **Gym 8**, Cap 55, fought at the bottom of the Pit after K4). The file keeps its old name so the tools that read it still find it.
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Final playable script** for Chapter 9, closing **Act II — Imprints** (2026-12-07 Story Reboot).
-> **Scope — Part A (Ashkaar, Gym 8):** **The Sulfur Road** (`640` Leechman's Walk, `641` Lake Sallow [Surf], `650/651` Scaldwater, `658` Lantern Isle, `652` Pyre Road Oath-Gate), **Cindervault** (`240–249, 254` Forge Terraces, Hearthguild Hall, Slag Ward, `255` Tap Chamber), and **Cindervault Foundry** (`250–253`, **Gym 8 — Brann Holloway**, `:VOLCANIC`).
-> **Scope — Part B (Nadir, NO New Gym — Act II Climax!):** **The Iron Road** (`660` Ashmarch, `661` Ironway, `602` Candle Down, `672` Long Drop), **Ironreach** (`260–265`, **Ironreach Warden Conclave** hosted by Gym 1 mentor **Kaito Ren**!, Ironreach Open `K4`, Sable's Plate Splitter attack, **Rowan Ashby unmasked as the Mourner** in `IRON-1`!), and **Interlude II — "The Bride Tree"** (`294`, playable flashback as Rowan).
-> **Player Level Cap:** **`56`** (beating Gym 8 Brann Holloway unlocks **Act III Cap `60`**!).
+> **Scope — Part A (Ashkaar, Gym 7):** **The Sulfur Road** (`640` Leechman's Walk, `641` Lake Sallow [Surf], `650/651` Scaldwater, `658` Lantern Isle, `652` Pyre Road Oath-Gate), **Cindervault** (`240–249, 254` Forge Terraces, Hearthguild Hall, Slag Ward, `255` Tap Chamber), and **Cindervault Foundry** (`250–253`, **Gym 7 — Brann Holloway**, `:VOLCANIC`).
+> **Scope — Part B (Nadir, Gym 8 Kaito Ren — Act II Climax!):** **The Iron Road** (`660` Ashmarch, `661` Ironway, `602` Candle Down, `672` Long Drop), **Ironreach** (`260–265`, **Ironreach Warden Conclave** hosted by **Kaito Ren**, Ironreach's Warden (Gym 8)!, Ironreach Open `K4`, Sable's Plate Splitter attack, **Rowan Ashby unmasked as the Mourner** in `IRON-1`!), and **Interlude II — "The Bride Tree"** (`294`, playable flashback as Rowan).
+> **Player Level Cap:** **`56`** (beating Gym 7 Brann Holloway unlocks **Act III Cap `60`**!).
 > **Past-Cap Law (Act II+):** **Dr. Quent (`Lv 57–58`)**, **Caldera Multi-Bar Boss (`Lv 58–59`)**, **Kestrel `K4` (`Lv 57–59`)**, **PC + Kestrel vs. Sable + Teo Tag (`Lv 58–60`)**, and **The Mourner Multi-Bar Boss (`Lv 59–60`)** vs. Player Cap `56`!
 > **Traveling Crew:** **PC + Juno + Rook + Wenlow** (joined by **Professor Larch** through Cindervault until her Ashmarch farewell!).
 > **Sources:** `00_OVERVIEW.md`, `03_CAST.md`, `05_ACT_II.md`, `09_MYSTERIES_FORESHADOWING.md`, `10_CHOICES_ENDINGS.md` (`:ch9_caldera`, `:ch9_lightstone`, `:ch9_teo_sable`, `:ch9_rowan_words`, `GO_LET_THEM_LISTEN`, `GO_PULL_THE_NAIL`), `13_CUTSCENES.md` (`IRON-1`), `15_COMEDY.md` (`"The Hug"` & `"The Bracket"` + Strict No-Jokes Zone for Caldera crisis & Conclave attack), `16_SIDEQUESTS_AND_BONDS.md` (`AS_OCTAVE_TOO_LOUD`, `AS_SEVEN_BOUTS`, `AS_DRUDDIGON`, `AS_ADEQUATE_SWORDS`, `AS_AFRAID_OF_HEIGHTS`, `AS_ASHES`, `AS_TRIAL_OF_TRUTH`, `AS_EGG_RUN`, `NA_PIT_RINGER`, `NA_LAMPLIGHTER_KIDS`, `NA_GARRET`, `CB_KAITO_2`).
@@ -11,8 +14,8 @@
 ## Conventions
 - **Portrait Cast:** Juno, Rook, Wenlow, Larch, Brann, Hrothgar (`DOMINAR_HROTHGAR`, 1-portrait), Sigrun, Quent, Wick, Kaito, Kestrel, Rowan, Mourner, Sable, Teo, Marisol, Valen, Hollis, Marchetti, Voss, Calla, Dorian, Tamsin, Sahar, Corvin, Anja, Odessa, Ilsa, Bastian, Ysolde, Magnus, Nyx, Celestine.
 - **Plain `[name: X]`:** Oath-Guards, Dominar's Herald, Hammer Zealot, Nell the chalk-girl, Pit Announcer, Pit-Fighters, Envoys, Garret (cameo), all town/route NPCs.
-- **Gym Call (Part A only):** `Prismfall.gym_battle(pfm_gym(:LEADER_BRANN), double: false)`. *(Part B Ironreach has NO new Gym — Kaito Ren was Gym 1!)*
-- **Counter:** `V130` (`CH9_STEP`): `0` Sulfur Road & Larch · `1` Pyre Road Oath-Gate · `2` Cindervault `"The Hug"` & Hrothgar/Sigrun · `3` Caldera Crisis (`Lv 58–59`, `:ch9_caldera`, `:ch9_lightstone`) · `4` Gym 8 Brann won (`Anvil Seal`, Cap `60`) & Chestnut Slip · `5` War Drums Herald & Ashmarch farewell · `6` Ironreach Conclave Roll-Call & Odessa (`HM Fly`) · `7` `"The Bracket"` & `K4` (`Lv 57–59`) · `8` Vote Attack & Tag Battle (`Lv 58–60`, `:ebb_teo` payoff) · `9` Mourner Boss (`Lv 59–60`) & `IRON-1` Unmasking · `10` `:ch9_teo_sable` & `:ch9_rowan_words` · `11` Valen's Summons · `12` Interlude II done (`V101 = 3`, `V102 = 10`).
+- **Gym Call (Part A only):** `Prismfall.gym_battle(pfm_gym(:LEADER_BRANN), double: false)`. *(In the game Ironreach has Kaito's gym, Gym 8, at the bottom of the Pit after K4: `mapgen/layouts/story_ch9.py`.)*
+- **Counter:** `V130` (`CH9_STEP`): `0` Sulfur Road & Larch · `1` Pyre Road Oath-Gate · `2` Cindervault `"The Hug"` & Hrothgar/Sigrun · `3` Caldera Crisis (`Lv 58–59`, `:ch9_caldera`, `:ch9_lightstone`) · `4` Gym 7 Brann won (`Anvil Seal`, Cap `60`) & Chestnut Slip · `5` War Drums Herald & Ashmarch farewell · `6` Ironreach Conclave Roll-Call & Odessa (`HM Fly`) · `7` `"The Bracket"` & `K4` (`Lv 57–59`) · `8` Vote Attack & Tag Battle (`Lv 58–60`, `:ebb_teo` payoff) · `9` Mourner Boss (`Lv 59–60`) & `IRON-1` Unmasking · `10` `:ch9_teo_sable` & `:ch9_rowan_words` · `11` Valen's Summons · `12` Interlude II done (`V101 = 3`, `V102 = 10`).
 
 ---
 
@@ -23,7 +26,7 @@
 
 ---
 
-## PART A — Cindervault & The Light Stone (`Ashkaar`, Gym 8 · Cap `56`)
+## PART A — Cindervault & The Light Stone (`Ashkaar`, Gym 7 · Cap `56`)
 
 ### Maps 640, 641, 650/651, 658 — The Sulfur Road & Lake Sallow (`Surf`)
 ```
@@ -163,7 +166,7 @@ Field: :VOLCANIC.
 Switch S120 CH9_CALDERA_DONE = ON. V130 = 3.
 ```
 
-### Maps 250–253 — Cindervault Foundry (**Gym 8 — Warden Brann Holloway**, Cap `56`, `:VOLCANIC`) (`V130 == 3 → 4`)
+### Maps 250–253 — Cindervault Foundry (**Gym 7 — Warden Brann Holloway**, Cap `56`, `:VOLCANIC`) (`V130 == 3 → 4`)
 ```
 (Giant anvil platforms suspended over magma rivers cooled by Torkoal steam-valves.)
 [portrait: BRANN, happy] You held this mountain together today, \PN!
@@ -223,11 +226,11 @@ V130 = 5.
 
 ---
 
-## PART B — ACT II CLIMAX: The Ironreach Warden Conclave (`Nadir`, NO New Gym!)
+## PART B — ACT II CLIMAX: The Ironreach Warden Conclave (`Nadir`, Gym 8 Kaito Ren)
 
-### Maps 260 & 263 — Ironreach & The Iron Pit: **Hosted by Gym 1 Mentor Kaito Ren!** (`V130 == 5 → 6`)
+### Maps 260 & 263 — Ironreach & The Iron Pit: **Hosted by Kaito Ren, Ironreach's Warden (Gym 8)!** (`V130 == 5 → 6`)
 ```
-(Aurel-era mine shafts carved into roaring amphitheater galleries lit by iron lanterns! Down on the chalk center floor stands your Gym 1 mentor — KAITO REN, transferred back to Nadir to keep Ironreach's peace! Beside him trots his RIOLU — taller now, battle-scarred, eyes bright!)
+(Aurel-era mine shafts carved into roaring amphitheater galleries lit by iron lanterns! Down on the chalk center floor stands Ironreach's Warden — KAITO REN, transferred back to Nadir to keep Ironreach's peace! Beside him trots his RIOLU — taller now, battle-scarred, eyes bright!)
 SE: `Pokemon.play_cry(:RIOLU)`! Riolu bounds straight over and presses its paw eagerly against your knee, tail wagging hard!
 [portrait: KAITO, happy] Eight seals already. Good stance, \PN. You kept standing back up.
 [name: Kaito] Welcome to Ironreach Pit. No Gym test here — you earned my Promise Seal on the coast.
@@ -540,7 +543,7 @@ TEXT (white on black): Five days earlier. Verdance Heartgarden.
 ## Trainers & Data Required (Chapter 9)
 - **Past-Cap Dr. Quent (`Lv 57–58` vs. Cap `56`):** `MERIDIAN_QUENT` (`Magnezone 57, Klinklang 57, Electrode 57, Rotom-Heat 57, Reuniclus 58, Porygon-Z 58`).
 - **Past-Cap Caldera Multi-Bar Boss (`Lv 58–59` vs. Cap `56`):** Rampaging `Magmortar (58)` & `Coalossal (59)` [2-bar surge].
-- **Gym 8 `LEADER_BRANN` (`Cap 56`, `:VOLCANIC`):** `Torkoal (53), Arcanine (54), Camerupt (54), Ceruledge (55), Magmortar (55), Coalossal (56)` → **Anvil Seal (unlocks Cap `60`!)**.
+- **Gym 7 `LEADER_BRANN` (`Cap 56`, `:VOLCANIC`):** `Torkoal (53), Arcanine (54), Camerupt (54), Ceruledge (55), Magmortar (55), Coalossal (56)` → **Anvil Seal (unlocks Cap `60`!)**.
 - **Past-Cap Rival `K4` `RIVAL_KESTREL` (`Lv 57–59` vs. Cap `56`):** `Staraptor (57), Weavile (57), Scizor (58), Counter-Starter (58), Zweilous (58), Doublade (59)`.
 - **Past-Cap Conclave Tag (`Lv 58–60` vs. Cap `56`):** PC + Kestrel vs. `HOLLOW_SABLE` (`Weavile 58, Toxicroak 59, Drapion 60`) + `HOLLOW_TEO` (`Sharpedo 58, Crawdaunt 58, Golisopod 59`; turns against Sable if `:ebb_teo == :cover || :talk_down`!).
 - **Past-Cap Mourner Boss (`Lv 59–60` vs. Cap `56`):** `HOLLOW_MOURNER` (`Shiftry 58, Cacturne 58, Gourgeist 59, Abomasnow 59, Breloom 59, Multi-Bar Trevenant 60`).

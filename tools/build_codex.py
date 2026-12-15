@@ -46,14 +46,14 @@ GROUPS = [
         ("story/11_FINALE_LINES.md", "finale", "Finale lines", True),
     ]),
     ("Playable scripts", [
-        ("story/20_SCRIPT_CH0-2.md", "script-ch0-2", "Ch 0-2", False),
+        ("story/20_SCRIPT_CH0-2.md", "script-ch0-2", "Prologue, Ch 1-2", False),
         ("story/21_SCRIPT_CH3.md", "script-ch3", "Ch 3", False),
         ("story/23_SCRIPT_CH4.md", "script-ch4", "Ch 4", False),
         ("story/24_SCRIPT_CH5.md", "script-ch5", "Ch 5", False),
-        ("story/25_SCRIPT_CH6.md", "script-ch6", "Ch 6", False),
-        ("story/26_SCRIPT_CH7.md", "script-ch7", "Ch 7", False),
-        ("story/29_SCRIPT_CH8.md", "script-ch8", "Ch 8", False),      # the real Ch8 when written (22_ is the withdrawn Ring-Day stub)
-        ("story/27_SCRIPT_CH9.md", "script-ch9", "Ch 9", True),
+        ("story/25_SCRIPT_CH6.md", "script-ch6", "Ch 6, part 1", False),
+        ("story/26_SCRIPT_CH7.md", "script-ch7", "Ch 6, part 2", False),
+        ("story/29_SCRIPT_CH8.md", "script-ch8", "Ch 7", False),      # Mirefen: Ch 8 when written, Ch 7 in the game (design/REBOOT_PORT.md)
+        ("story/27_SCRIPT_CH9.md", "script-ch9", "Ch 8-9", True),
         ("story/28_SCRIPT_CH10.md", "script-ch10", "Ch 10", True),
         ("story/30_SCRIPT_CH11.md", "script-ch11", "Ch 11", True),
         ("story/31_SCRIPT_CH12.md", "script-ch12", "Ch 12", True),

@@ -1,5 +1,7 @@
 # Script: Chapter 15 — "What the Flames Remember" (Frost-Shard War Convoy, Gravenmoor, Vane Hall, Gym 14 Ysolde Ashgrave, Hollow Cathedral Echo, K6, Anja's Capture & Giratina)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 15 (**Act IV — The Drowned Crown**, 2026-12-07 Story Reboot).
 > **Scope:** **Duneholt Bazaar** (`201–203`) & **War Convoy** (`930` Bone-Carters' Camp, `926` Glass Dunes, `925` The Steamline, `920` Rimed Sands; later `924/928` Ashkaar Siege Camp & Command Pavilion), **Jawbone Ridge** (`780`), **Vigil** (`770/771`), **Hindmoor** (`781`), **Downflame Road** (`790`), **Gravenmoor** (`380–384` Town, **Vane Hall** `383`, **Lantern Hospice** `384`), **Gym 14 — Ysolde Ashgrave** (`390–395` Hollow Cathedral, `:HOLLOW_CATHEDRAL`), **Noonless Road** (`800`), **Barrow of the Wardens** (`804/805`), **Giratina's Reverse Depths** (`806`, `:INVERSE`), and **The Hush** (`808`, `:BLEED`).
 > **Player Level Cap:** **`80`** (beating Gym 14 Ysolde Ashgrave awards the **Candle Seal** and unlocks **Cap `83`**!).

@@ -1,5 +1,7 @@
 # Script: Chapter 11 — "The Sleeping Whale" (Hart Road, Frostfang Pass, Rimeholt, The Thaw & Kyogre, Gym 10 Anja Sorrel, Ebbmouth Strike & Mast Road)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 11 (**Act III — Fault Lines**, 2026-12-07 Story Reboot).
 > **Scope:** **The Hart Road** (`700` Hart's Run, `701` Hoarwood, `710/711` Snowbriar, optional `703` Gossamer Heartwood, `704/705` Frostfang Pass, `712` Whalebone Road), **Rimeholt & Lake Rime** (`300–314`, `:FROZEN_LAKE → :WATER_SURFACE`), **The Thaw & Kyogre Awakening** (`THAW-1`), **Lake Hall Surviving Glacier Shelf** (`310–313, 315–316` — **Gym 10 Anja Sorrel**, `:FROZEN_LAKE`), **Thane's Seat Court** (`307`), **Ebbmouth Strike Detour** (`160, 167`, optional `723`), and **The Mast Road** (`720` Thane's Sled-Road, `721` Mast Glacier, `730/731` Anchorhold, optional `728` Stillwater).
 > **Player Level Cap:** **`64`** (unlocks **`68`** upon earning **Badge 10 — Rime Seal**). **Standard Story Mode ONLY.** Every major trainer fields **6 Pokémon**.

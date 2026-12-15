@@ -1,5 +1,7 @@
 # Script: Chapter 19 — "Glass & Fire" (Wyrmrest Citadel, Gym 18 Sigrun Ashfall, Awakening Reshiram, Battle of the Glass Dunes & The 18-Tone Chord)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 19 (**Act V — Sovereign**, 2026-12-10 Story Buff-Up).
 > **Maps:** The Truce Road (`860` Gloamwood, `861` Thornwar Marches, `870` Thornwatch, `872` Wyrmspine), **Wyrmrest Citadel** (`460–462`, Gym 18 `470–475`, Wyrmscar Rift `864/865`), **The War Theatre** (`920` Rimed Sands, `924` Siege Camp, `925` Steamline, `926` The Glass Dunes, `928` Command Pavilion, `929` Observers' Mesa, `930` Bone-Carters' Camp), then `868` Rainbow Scar, `892` Dominar's Toll, `880/890/893` Pilgrim Road, `884–886` Sovereign's Ascent OR `888` Glassfall Scar → Crownhaven's Gate.
 > **Player Level Cap:** **`90`** for Gym 18 Sigrun Ashfall → earning **Badge 18 (Drake Seal — ALL 18 BADGES!) UNLOCKS FESTIVAL CAP `95`!**

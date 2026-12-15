@@ -1,7 +1,10 @@
-# Script: Chapter 8 — "Dose Makes the Cure" (The Leach Road, Mirefen & Quiet Ward, Gym 7 Corvin Mott, J2)
+# Script: Chapter 7 — "Dose Makes the Cure" (The Leach Road, Mirefen & Quiet Ward, Gym 6 Corvin Mott, J2)
+
+> **In the game:** this is **Chapter 7** (`mapgen/layouts/story_ch7.py`, counter `CH7_STEP`); Corvin is **Gym 6** (Cap 48). The file keeps its old name so the tools that read it still find it.
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Final playable script** for Chapter 8 (**Act II — Imprints**, 2026-12-07 Story Reboot).
-> **Scope:** **The Leach Road** (`632` Kneeling Stones, `621` Leach Canyons, `630` Charwell, `634` Wormwood Lea, `633` The Gutterfall), **Mirefen** (`220–223` Infirmary, Quiet Ward, Sweet Market), **Weeping Fen** (`648`, `:BLEED` upward rain, Brother Wick), and **Mirefen Infirmary Arena** (`230–233`, **Gym 7 — Dr. Corvin Mott**, `:CORROSIVE_MIRE` Double Battle).
+> **Scope:** **The Leach Road** (`632` Kneeling Stones, `621` Leach Canyons, `630` Charwell, `634` Wormwood Lea, `633` The Gutterfall), **Mirefen** (`220–223` Infirmary, Quiet Ward, Sweet Market), **Weeping Fen** (`648`, `:BLEED` upward rain, Brother Wick), and **Mirefen Infirmary Arena** (`230–233`, **Gym 6 — Dr. Corvin Mott**, `:CORROSIVE_MIRE` Double Battle).
 > **Player Level Cap:** **`52`** (unlocks **`56`** upon earning Badge 7, the **Vial Seal**).
 > **Past-Cap Law (Act II+):** Optional Leach Ambush (`Lv 53–54`), Brother Wick (`Lv 53–54`, talkable down), and **Tearful Rival Clash `J2` Juno Hale (`Lv 51–53` vs. Cap `52`!)**.
 > **Traveling Crew:** **PC + Juno + Rook**, joyfully reuniting with **Wenlow** (from Ch4 Ebbmouth!) — who **joins your traveling crew** at chapter close to deliver medicine crates to Cindervault and Ironreach!
@@ -11,11 +14,11 @@
 - **Portrait Cast (Multi-Expression `CAST`):** Juno, Rook, Corvin, Wenlow, Wick, Sable (on screen), Mother Gutter (`GUTTER`, 1-portrait).
 - **Plain `[name: X]`:** Sweet Vendors, Ama, Ward patients, Noodle-cart Cook, Ferryman, Noct (Eevee Octave), Six-Fingers Ottoline, Directorate Officers, route/town NPCs.
 - **Gym Call:** `Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)`.
-- **Counters:** `V128` (`SWEETROT_TAKEN`, `0–3`; `3` triggers `GO_SWEET_TOOTH`) · `V129` (`CH8_STEP`): `0` Leach Road · `1` Down the Gutterfall into Nadir · `2` Wenlow Reunion & Quiet Ward · `3` Weeping Fen & Brother Wick (`S119`) · `4` `"Invoice"` & Ledger Discovery → `J2` (`S118`, `:mirefen_ledger`) · `5` Gym 7 won (`Vial Seal`, Cap `56`, `Surf`) · `6` The Ward Night (Sable broadcast & dreaming Ama) · `7` Wenlow joins crew (`V102 = 9`).
+- **Counters:** `V128` (`SWEETROT_TAKEN`, `0–3`; `3` triggers `GO_SWEET_TOOTH`) · `V129` (`CH8_STEP`): `0` Leach Road · `1` Down the Gutterfall into Nadir · `2` Wenlow Reunion & Quiet Ward · `3` Weeping Fen & Brother Wick (`S119`) · `4` `"Invoice"` & Ledger Discovery → `J2` (`S118`, `:mirefen_ledger`) · `5` Gym 6 won (`Vial Seal`, Cap `56`, `Surf`) · `6` The Ward Night (Sable broadcast & dreaming Ama) · `7` Wenlow joins crew (`V102 = 9`).
 
 ---
 
-# CHAPTER 8 — "Dose Makes the Cure"
+# CHAPTER 7 — "Dose Makes the Cure"
 
 **Chapter start:** `V102 = 8`, `V129 = 0`.
 `CHAPTER CARD: Chapter 8, "Dose Makes the Cure".`
@@ -255,7 +258,7 @@ LoseText: "...Why did it smell like lilies, \PN?"
 Switch S118 CH8_J2_DONE = ON. V129 = 4.
 ```
 
-## Maps 230–233 — Mirefen Infirmary Arena (**Gym 7 — Warden Dr. Corvin Mott**, Cap `52`, `:CORROSIVE_MIRE` Doubles!)
+## Maps 230–233 — Mirefen Infirmary Arena (**Gym 6 — Warden Dr. Corvin Mott**, Cap `52`, `:CORROSIVE_MIRE` Doubles!)
 ```
 (A glass-roofed apothecary greenhouse suspended above the glowing blue marsh. Alchemical stills bubble along catwalks; neutralizing vents open paths across corrosive runoff pools.)
 [name: Gym Guide] Double Battle rules, challenger! Corvin treats poison like medicine — dose makes the cure!
@@ -335,7 +338,7 @@ V129 = 6.
 [portrait: CORVIN, sad] *(quietly, to PC)* Watch out for him on that mountain, \PN. He's worth ten of me.
 [portrait: ROOK, happy] Four-person road trip! Next stop: Cindervault — across Lake Sallow!
 PARTY JOIN: WENLOW accompanies PC + JUNO + ROOK east across Lake Sallow to Cindervault & Ironreach!
-QUEST LOG: "Eighteen Roads" — Surf east across Lake Sallow into Ashkaar to reach Cindervault (Gym 8 — Brann Holloway, Cap 56).
+QUEST LOG: "Eighteen Roads" — Surf east across Lake Sallow into Ashkaar to reach Cindervault (Gym 7 — Brann Holloway, Cap 56).
 V129 = 7. V102 STORY_CHAPTER = 9.
 ```
 
@@ -354,5 +357,5 @@ V129 = 7. V102 STORY_CHAPTER = 9.
 - **Past-Cap Canyon Ambush (`Lv 53–54` vs. Cap `52`):** `MERIDIAN_DIRECTORATE` "Officers" (if `:ch7_drillsite == :hollow`).
 - **Past-Cap Brother Wick (`Lv 53–54` vs. Cap `52`):** `HOLLOW_WICK` (`Noctowl 53, Xatu 53, Chimecho 53, Spiritomb 54, Claydol 54, Dusknoir 54`, talkable down!).
 - **Past-Cap Rival `J2` `RIVAL_JUNO` (`Lv 51–53` vs. Cap `52`):** `Whimsicott (51), Floette "Everbloom" (51), Lilligant (52), Shiinotic (52), Roserade (52), Tsareena "Sweetpea" (53)` *(evolved from Steenee right before J2!)*.
-- **Gym 7 `LEADER_CORVIN` (`Cap 52`, `:CORROSIVE_MIRE` Doubles):** `Amoonguss (49) + Crobat (49), Glimmora (50) + Drapion (50), Galarian Slowking (51) + Toxapex (52)`.
+- **Gym 6 `LEADER_CORVIN` (`Cap 52`, `:CORROSIVE_MIRE` Doubles):** `Amoonguss (49) + Crobat (49), Glimmora (50) + Drapion (50), Galarian Slowking (51) + Toxapex (52)`.
 - **Rewards:** **Vial Seal** (Badge 7, unlocks Cap `56`), `HM SURF`, `TM84 Poison Jab`.

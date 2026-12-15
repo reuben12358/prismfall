@@ -1,5 +1,7 @@
 # Script: Chapter 18 — "The Hymn of Return" (The Lightless Deep & Pecharunt, Gloaming Duskwood, Gym 17 Celestine Aubade, The Hymn & Kestrel K7)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 18 (**Act V — Sovereign**, 2026-12-10 Story Buff-Up).
 > **Maps:** The Blind Road out of Underveil (`852` The Throat, `840` The Blindwater, `844/845` The Lightless Deep, `848` Inverted Ward [optional], `850` Mothwell, `841` Gloamwood Verge), then **Gloaming Duskwood** (`440–455`: town `440`, lantern-moth market, Maelis's dusk-garden, dusk-chapels, Great Tree Roots `443`, Gym 17 `450–455`).
 > **Player Level Cap:** **`88`** (beating Gym 17 Celestine Aubade awards the **Oath Seal** and unlocks **Cap `90`**!).

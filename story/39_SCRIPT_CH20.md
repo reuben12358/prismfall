@@ -1,5 +1,7 @@
 # Script: Chapter 20 — "The Festival of Champions" (Crownhaven · Days 0–7 · Player Cap 95 · Entrants Lv 95 · Grand Final Sovereign Valen Lv 100)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 20 (**Act V — Sovereign**, 2026-12-10 Story Buff-Up).
 > **Maps:** **Crownhaven** (`480–519`: Basilica Steps, Basilica Crypts `485`, Meridian Prism Arena [floor, stands, Wardens' box, tunnel], Court of Eight Pavilions, Glassfall Memorial Garden `489`, Garden Court, Basilica Square, Sovereign's Sanctum, Crownhaven Terrace, Concordance Spire scaffold, Festival Grounds, Pilgrim's Rest room, Glassfall Scar `888`).
 > **Level Cap & Underdog Law (LOCKED):** **Player Cap is `95`** throughout the entire Festival! **ALL tournament entrants (`R16 Juno J4`, `QF Kaito Ren`, `SF Kestrel K8`) field full 6-Pokémon teams at `Lv 95`!** **The Grand Final Sovereign Valen Corrigan battles at `Lv 100` against your `Cap 95` party** — earning the Champion title as a true underdog legend before Chapter 21 unlocks Cap `100`!

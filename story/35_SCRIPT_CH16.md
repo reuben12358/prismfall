@@ -1,5 +1,7 @@
 # Script: Chapter 16 — "The Machine & The Sump Raid" (Slag Mesa, Cogsworth, Gym 15 Magnus Strade, Strade Works, Freeing Zekrom, Interlude IV: Wenlow's Protect Stand & Corvin's Dawn Polaroid)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 16 (**Act IV — The Drowned Crown**, 2026-12-07 Story Reboot + 2026-12-10 Story Buff-Up Blueprint).
 > **Scope:** **Slag Mesa** (`801`), **Smokestack Parade** (`811`), **Cogsworth** (`400–402`, Canteen, **Clock-Tower** `408`, Sallow's Airship Dock), **Gym 15 — Magnus Strade** (`410–414`, `:FACTORY`), **Strade Works Infiltration** (`403` Foundry Floor, `404` Casting Floor, `405` Drafting Vault, `406` Engine Core Chamber — freeing `Zekrom`), **Interlude IV: The Sump Raid** (`220` Mirefen Stilt-Walks & `223` Corvin's Infirmary / Quiet Ward), **Corvin's Dawn Silent Scene (Rotom's Ch8 Polaroid)**, and **Cogsworth Supply-Lift** (Authored PC Grief Speech).
 > **Player Level Cap:** **`83`** (beating Gym 15 Magnus Strade awards the **Gear Seal** and unlocks **Cap `86`**!).

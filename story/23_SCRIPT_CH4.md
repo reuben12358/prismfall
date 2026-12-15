@@ -1,7 +1,10 @@
-# Script: Chapter 4 — "The Two-Way Tide" (Hoar Road → Ebbmouth Causeway & Mill Quay · Gym 4 Marisol Reyes)
+# Script: Chapter 4 — "The Two-Way Tide" (Hoar Road → Ebbmouth Causeway & Mill Quay · Gym 3 Marisol Reyes)
+
+> **In the game:** Marisol is **Gym 3** (Cap 35).
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Canonical Lock:** 2026-12-07 Story Reboot Master Bible (`00_MASTER_SPINE.md`, `01_ACT_I_THE_LAST_FERRY.md`, `story/04_ACT_I.md`, `story/03_CAST.md`, `story/10_CHOICES_ENDINGS.md`, `story/16_SIDEQUESTS_AND_BONDS.md`).
-> **Scope:** Chapter 4 (*The Two-Way Tide* — Hoar Road `566, 577, 570, 578, 562`, Gullcry Cliffs `561` **K2 Full 6-Mon**, Ebbmouth & Mill Quay `160, 167` **Wenlow's Early Act I Debut**, **Gym 4: Marisol Reyes**, Water, `:WATER_SURFACE`, Cap `40` → `44`!).
+> **Scope:** Chapter 4 (*The Two-Way Tide* — Hoar Road `566, 577, 570, 578, 562`, Gullcry Cliffs `561` **K2 Full 6-Mon**, Ebbmouth & Mill Quay `160, 167` **Wenlow's Early Act I Debut**, **Gym 3: Marisol Reyes**, Water, `:WATER_SURFACE`, Cap `40` → `44`!).
 > **Traveling Crew:** **PC + Juno + Tamsin**.
 > **World Soul Law:** 100% Pokémon-native threats, Moves, Fields, Plates, Synchro-Collars, and canonical Pokédex biology/folklore.
 > **No-Jokes Zone:** Zero jokes from the instant the River Ebb stops dead until Commander Marchetti leaves the quay, or during Professor Larch's tide-table confession.
@@ -269,9 +272,9 @@ SE: cry_gyarados
 
 ---
 
-## Maps 170–174 — Ebbmouth Tidelock Gym (Gym 4 — Marisol Reyes · `:WATER_SURFACE` · Cap `40`)
+## Maps 170–174 — Ebbmouth Tidelock Gym (Gym 3 — Marisol Reyes · `:WATER_SURFACE` · Cap `40`)
 
-### EV "GYM 4 — Marisol Reyes: The Turning Tide" (`:WATER_SURFACE` · Cap `40`)
+### EV "GYM 3 — Marisol Reyes: The Turning Tide" (`:WATER_SURFACE` · Cap `40`)
 ```
 (Gym Puzzle: Massive timber sluice gates flood and reverse the arena channels between bouts, forcing challengers to read which way the current turns next.)
 (At the center dock platform stands Marisol Reyes, sea spray misting her shoulders, union pin gleaming on her lapel.)
@@ -279,7 +282,7 @@ SE: cry_gyarados
 [name: Marisol] Any fool can swim with the current. Let's see how you hold when the tide turns right in your teeth!
 [portrait: MARISOL, happy] All six hands on deck! Pelipper, call the squall!
 
-BATTLE: LEADER_MARISOL (Gym 4 — Water) | Field: :WATER_SURFACE | Singles | Cap 40
+BATTLE: LEADER_MARISOL (Gym 3 — Water) | Field: :WATER_SURFACE | Singles | Cap 40
   1. Pelipper (Lv 37, Drizzle) — Surf, Hurricane, U-turn, Roost
   2. Lanturn (Lv 37, Volt Absorb) — Discharge, Scald, Ice Beam, Confuse Ray
   3. Gastrodon (Lv 38, Storm Drain) — Muddy Water, Earth Power, Recover, Clear Smog

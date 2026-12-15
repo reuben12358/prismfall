@@ -1,8 +1,11 @@
 # Script: Chapter 5 — "The Night the Light Broke" (Lock Road, Brassfall Union Hall → Lumen City Gala & Zap Plate Shatter Climax)
 
+> **In the game:** Rook's gym (**Gym 4**, Cap 40; `mapgen/layouts/circuit_gym.py`) is fought in this chapter, after the blackout and before the Gala, so the Gala, the Shatter and Valen are played at Sahar's cap 44. This script's "Gym closed" beat is not staged.
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Canonical Lock:** 2026-12-07 Story Reboot Master Bible + 2026-12-10 Story Buff-Up Blueprint (`00_MASTER_SPINE.md`, `01_ACT_I_THE_LAST_FERRY.md`, `story/04_ACT_I.md`, `story/03_CAST.md`, `story/10_CHOICES_ENDINGS.md`, `story/16_SIDEQUESTS_AND_BONDS.md`).
 > **Scope:** Chapter 5 (*The Night the Light Broke* — Lock Road `580–595` incl. **Brassfall Union Hall** & **Ebb Hollow**, Lumen City `180/181`, Meridian Spire `185/186`, Spire Vault `187` [Sweetpea evolves `Bounsweet → Steenee`!], Shattered Lowlight `608` [Foreign Starter Beat 2!], **Interlude I: Lamplight** `105/106`).
-> **Structural Twist:** **NO GYM 5 YET!** You arrive in dazzling Lumen City expecting Gym 5 — instead, the Zap Plate Shatters first, Rook closes his doors in shock, and **Gym 5 opens in Act II (Chapter 6)** at Cap `44`!
+> **Structural Twist:** **NO GYM 4 YET!** You arrive in dazzling Lumen City expecting Gym 4 — instead, the Zap Plate Shatters first, Rook closes his doors in shock, and **Gym 4 opens in Act II (Chapter 6)** at Cap `44`!
 > **Traveling Crew:** **PC + Juno + Tamsin**.
 > **World Soul Law:** 100% Pokémon-native threats, Moves, Fields, Plates, Plate Splitters, and canonical Pokédex biology/folklore.
 > **Strict No-Jokes Zone:** ZERO jokes, ZERO comic emotes, ZERO speech-bubble pops from the exact instant the Gala lights shudder grey until Interlude I closes.
@@ -14,7 +17,7 @@ Same as `20_SCRIPT_CH0-2.md`: `[portrait: NAME, expr]` on first line and express
 
 # CHAPTER 5 — "The Night the Light Broke"
 
-**Chapter Start:** `V101 = 1`, `V102 = 5`, `Player Cap = 40` (raised to `44` after Gym 4, carrying into Act II!) · `CHAPTER CARD: Chapter 5, "The Night the Light Broke"`
+**Chapter Start:** `V101 = 1`, `V102 = 5`, `Player Cap = 40` (raised to `44` after Gym 3, carrying into Act II!) · `CHAPTER CARD: Chapter 5, "The Night the Light Broke"`
 
 ## Maps 580–595 — The Lock Road (`Reedholms → Brassfall Union Hall → Ebb Hollow → Coppice Ride → Arc-Lamp Mile`)
 
@@ -399,7 +402,7 @@ WAIT 60
   [The officer closes his slate without comment.]
 ```
 
-### EV "Gym 5 Closed & 3 A.M. in the Ruined Vault" (Autorun)
+### EV "Gym 4 Closed & 3 A.M. in the Ruined Vault" (Autorun)
 ```
 [Outside Lumen's darkened Circuit Gym, Rook pulls the heavy steel shutters down himself and turns the deadbolt. His shoulders shake once—Tamsin steps quietly up beside him in the dark and rests her steady hand on his sleeve without a word.]
 [portrait: ROOK, sad] Sorry, \PN... I can't battle. Not tonight. Not while that kid's still standing in the alley holding a soda crate.
@@ -408,7 +411,7 @@ WAIT 60
 [portrait: TAMSIN, sad] Take your time, Rook. Take the jacket off if it hurts to wear. We're not leaving you alone tonight.
 [portrait: JUNO, sad] I brought a spare blanket from our pack for his Yamper... if the Directorate guards look away for five minutes, we'll leave it by the curb.
 [portrait: ROOK, neutral] ...Yeah. Thanks, guys. Come back when the lights stop shaking, \PN. I'll owe you a real match—no cameras, I promise.
-[Gym 5 — Rook Calder — remains locked until Act II, Chapter 6!]
+[Gym 4 — Rook Calder — remains locked until Act II, Chapter 6!]
 [Cut to 3:00 a.m. in the smoking ruins of Meridian's Plate Vault. Alone by flashlight, Professor Imelda Larch kneels over a shard of cracked lattice glass, her scanner whispering thin static. In the doorway behind her, Calla Wren waits silently with a folded umbrella.]
 [portrait: LARCH, sad] ...No. Look at the stress fractures along the edge.
 [name: Larch] The Zap Plate was already fracturing months before tonight. Sable's Splitter only finished what the conduits started.

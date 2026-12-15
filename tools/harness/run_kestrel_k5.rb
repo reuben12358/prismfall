@@ -81,6 +81,19 @@ $game_variables[141] = 1  # Day 0 Pre-Festival registration complete, BEFORE Day
 assert_eq("Pre-Festival festival_started? is false", k5.festival_started?, false)
 assert_eq("Act 5 Normal eligible BEFORE Festival starts", k5.eligible_for_secret_fight?(route: :normal), true)
 assert_eq("Act 5 Ruin eligible after K1 6v6 win", k5.eligible_for_secret_fight?(route: :ruin), true)
+# One loss to Kestrel from K1 to K7 locks the secret fight for good (Reuben, 2026-12-14: "yes it should"); K8 is the
+# Festival Semifinal (v80+) and does not count, and neither does a win.
+k5.note_kestrel_loaded!(40); k5.note_battle_ended!(1)
+assert_eq("A K4 win keeps the secret fight open", k5.eligible_for_secret_fight?(route: :normal), true)
+k5.note_kestrel_loaded!(80); k5.note_battle_ended!(2)
+assert_eq("A K8 (Festival, v80) loss does not count", k5.eligible_for_secret_fight?(route: :normal), true)
+k5.note_kestrel_loaded!(140); k5.note_battle_ended!(2)
+assert_eq("A K4 loss on Hard (v140) locks the Normal route", k5.eligible_for_secret_fight?(route: :normal), false)
+assert_eq("...and the Ruin route", k5.eligible_for_secret_fight?(route: :ruin), false)
+$PokemonGlobal.pf_kestrel_lost_bout = false
+k5.note_kestrel_loaded!(10); k5.note_battle_ended!(3)
+assert_eq("Running from K1 (a forfeit) counts as a loss", k5.eligible_for_secret_fight?(route: :normal), false)
+$PokemonGlobal.pf_kestrel_lost_bout = false
 
 # Festival-start hard lockout checks (Normal Route locks once Festival Day 1 starts!)
 $game_switches[156] = true

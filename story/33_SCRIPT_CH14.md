@@ -1,5 +1,7 @@
 # Script: Chapter 14 — "Under the Mountain" (Grave Road, Vigil, Cragholm, Gym 13 Bastian Ore, Ring-Day, Badge Case, Darkglass Raid, Duneholt & Groudon)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 14, opening **Act IV — The Drowned Crown** (2026-12-07 Story Reboot).
 > **Scope:** **The Grave Road** (`772` Yesterday's Road, `770/771` Vigil & Grave Glass, `760` Obsidian Barrows, `761` Spinefall Gorge, `773` The Vertebrae), **Cragholm** (`360–363` Lift Galleries & Deep Seams), **Gym 13 — Bastian Ore** (`370–374`, `:CRYSTAL_CAVERN`), optional **Geode Hollow** (`764/765`) & **Dreaming Quarter** (`768`), **Darkglass Mine** (`784/785`, Commander Marchetti's raid), and transit south via **The Dry Tide** (`810`), **Bone-Carters' Camp** (`930`), **Duneholt** (`200–209, 214`), **Duneholt Undersands** (`783`, Primordial `Groudon`), **Stonesleep** (`788`), and **Hindmoor** (`781`).
 > **Player Level Cap:** **`76`** (beating Gym 13 Bastian Ore awards the **Seam Seal** and unlocks **Cap `80`**!).

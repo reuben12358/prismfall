@@ -1,5 +1,7 @@
 # Script: Chapter 10 — "The Bloom That Won't Die" (Root Road, Verdance, Bride Grove, Gym 9 Juno Hale; J3)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 10 (**Act III — Fault Lines**, 2026-12-07 Story Reboot).
 > **Scope:** Act III Opener, **The Root Road** (`692` The Tailings, `680` The Rootdeep & Lift Road, `690` Lanternroot, `681` Prism Falls, `693` The Briarway; optional `684/685` Grudgestone Quarry, `688` Echo Coliseum), Standing Branch (`698` Hollow Sanctuary or `699` Meridian Black Site), **Verdance** (`280–289, 294–296`), **The Bride Grove** (`708` — Juno's trial, **Ogerpon** & **The Loyal Three**), **Heartgarden Gym** (`290–293, 297` — **Gym 9 Juno Hale**, `:FLOWER_GARDEN`, `J3`), and **The Royal Chase** (`682`).
 > **Player Level Cap:** **`60`** (unlocks **`64`** upon earning **Badge 9 — Bloom Seal**). **Standard Story Mode ONLY.** Every major trainer fields **6 Pokémon**.

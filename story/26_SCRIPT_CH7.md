@@ -1,7 +1,10 @@
-# Script: Chapter 7 — "What the Sand Kept" (The Brass Road, Duneholt, Gym 6 Sahar, Ossuary of Dunes & K3)
+# Script: Chapter 6, part 2 — "What the Sand Kept" (The Brass Road, Duneholt, Gym 5 Sahar, Ossuary of Dunes & K3)
+
+> **In the game:** this is **Chapter 6** (`mapgen/layouts/story_ch6.py`, counter `CH6_STEP`), after the Darkened Lumen. Sahar is **Gym 5** (Cap 44); K3 follows her, at Corvin's cap 48.
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Final playable script** for Chapter 7 (**Act II — Imprints**, 2026-12-07 Story Reboot).
-> **Scope:** **The Brass Road** (`612` Meridian Mainline, `602` Candle Down, `603` The Highwold, `600` The Brass Dunes, `610` Copperdune, `604/605` Static Tunnels [Flash], `601` The Rib Road, `613` Sunbleach Flats), **Duneholt** (`200–209, 214`, Sahar's Fossil Dig Lab & Aquifer Quarter), **Duneholt Sandstone Arena** (`210–213`, **Gym 6 — Sahar Ostrand**, `:DESERT`), **The Marrow Road** (`620`), **Ossuary of Dunes** (`624/625`, living Unown murals, Strength, `K3`), and **Sinkfield** (`628`, `:BLEED`, `GO_SINKFIELD`).
+> **Scope:** **The Brass Road** (`612` Meridian Mainline, `602` Candle Down, `603` The Highwold, `600` The Brass Dunes, `610` Copperdune, `604/605` Static Tunnels [Flash], `601` The Rib Road, `613` Sunbleach Flats), **Duneholt** (`200–209, 214`, Sahar's Fossil Dig Lab & Aquifer Quarter), **Duneholt Sandstone Arena** (`210–213`, **Gym 5 — Sahar Ostrand**, `:DESERT`), **The Marrow Road** (`620`), **Ossuary of Dunes** (`624/625`, living Unown murals, Strength, `K3`), and **Sinkfield** (`628`, `:BLEED`, `GO_SINKFIELD`).
 > **Player Level Cap:** **`48`** (unlocks **`52`** upon earning Badge 6, the **Dune Seal**).
 > **Past-Cap Law (Act II+):** Drill-Site Clash (`Lv 49–50`), Optional Unown Glyph Swarm (`Lv 50`), and **Rival Clash `K3` Kestrel Vane (`Lv 47–50` vs. Cap `48`, evolved Doublade!)**.
 > **Traveling Crew:** **PC + Juno + Rook** (off-camera in a plain hooded jacket!). **Juno ↔ Kestrel Truce** blossoms at the Ossuary!
@@ -11,11 +14,11 @@
 - **Portrait Cast (Multi-Expression `CAST`):** Juno, Rook, Sahar, Kestrel, Voss, Larch (Gale Post).
 - **Plain `[name: X]`:** Caravan-mothers, Dig Lab interns, Sona (Eevee Octave), Nadim, Directorate Sergeant & Officers, Hollow Liberators, Gale Post Courier, all route/town NPCs.
 - **Gym Call:** `Prismfall.gym_battle(pfm_gym(:LEADER_SAHAR), double: false)`.
-- **Counter:** `V127` (`CH7_STEP`): `0` leaving Lumen · `1` Meridian Mainline Mandate Checkpoint · `2` arrived in Duneholt & Dig Lab · `3` Drill-Site Crisis (`:ch7_drillsite`) · `4` Gym 6 won (`Dune Seal`, Cap `52`, `Strength`) · `5` Ossuary opened & living Unown murals (`S116`, Duneholt Rubbing, Groudon tremor) · `6` `"Lecture, Archaeological"` & `K3` (`S117`, `:ch7_kestrel_rumor`, Juno↔Kestrel truce) · `7` Rowan's letter & Mirefen call (`V102 = 8`).
+- **Counter:** `V127` (`CH7_STEP`): `0` leaving Lumen · `1` Meridian Mainline Mandate Checkpoint · `2` arrived in Duneholt & Dig Lab · `3` Drill-Site Crisis (`:ch7_drillsite`) · `4` Gym 5 won (`Dune Seal`, Cap `52`, `Strength`) · `5` Ossuary opened & living Unown murals (`S116`, Duneholt Rubbing, Groudon tremor) · `6` `"Lecture, Archaeological"` & `K3` (`S117`, `:ch7_kestrel_rumor`, Juno↔Kestrel truce) · `7` Rowan's letter & Mirefen call (`V102 = 8`).
 
 ---
 
-# CHAPTER 7 — "What the Sand Kept"
+# CHAPTER 6 (part 2) — "What the Sand Kept"
 
 **Chapter start:** `V102 = 7`, `V127 = 0`.
 `CHAPTER CARD: Chapter 7, "What the Sand Kept".`
@@ -69,7 +72,7 @@ BIG CAIRN (at the wall gap): Far through the notch in the white wall, something 
 [portrait: JUNO, happy] Look! Wild Cacturne! Did you know they stand completely still by day to conserve moisture—
 [portrait: ROOK, deadpan] Juno, if you say "photosynthesis" while I'm sweating through a hoodie, I'm fainting.
 ```
-*(Map `610` Copperdune hooks **`OS_RIDDLE_CARAVAN`** [Riddle Trader] and **`OS_TOMB_FREIGHT`** [caravan freight dispute]. Maps `604/605` Static Tunnels require **Flash** from Gym 5. Map `613` Sunbleach Flats branches to the Temple of the Noon Sun for **`OS_OCTAVE_NOON_BELL`**, Eevee Octave 4 of 8 — Sona and her Espeon!)*
+*(Map `610` Copperdune hooks **`OS_RIDDLE_CARAVAN`** [Riddle Trader] and **`OS_TOMB_FREIGHT`** [caravan freight dispute]. Maps `604/605` Static Tunnels require **Flash** from Gym 4. Map `613` Sunbleach Flats branches to the Temple of the Noon Sun for **`OS_OCTAVE_NOON_BELL`**, Eevee Octave 4 of 8 — Sona and her Espeon!)*
 ```
 (Map 601 — The Rib Road. Caravan wagons wait beside dry stone cisterns.)
 [name: Caravan-Mother] Three western wells changed hands twice this month.
@@ -205,7 +208,7 @@ MOVE: Aurelian Voss strolls calmly down the sandstone steps toward the railhead�
 [name: Rook] What if he's half-right?!
 ```
 
-## Maps 210–213 — Duneholt Sandstone Arena (**Gym 6 — Warden Sahar Ostrand**, Cap `48`, `:DESERT`)
+## Maps 210–213 — Duneholt Sandstone Arena (**Gym 5 — Warden Sahar Ostrand**, Cap `48`, `:DESERT`)
 ```
 (A sunken terraced excavation ringed with sandstone reliefs. Shifting sand-sluices expose buried ancient stepping-stones across three stratified gallery tiers.)
 [name: Gym Guide] Sandstorm country, challenger! Sahar fights like an archaeologist — patient, heavy, and ancient!
@@ -407,7 +410,7 @@ GLINT (two tiles off the fossil ribs): Something glints brightly out on the open
 [portrait: JUNO, happy] Yep! South down the Leach Road and down the Gutterfall lift!
 [name: Juno] Plus — remember Wenlow from Ebbmouth's docks? He wrote that Dr. Mott took him on as an apprentice!
 [portrait: ROOK, happy] Lead the way, team. Anything with less sand in my socks sounds like paradise!
-QUEST LOG: "Eighteen Roads" — Travel south down the Leach Road with Juno and Rook into Nadir's Mirefen (Gym 7 — Dr. Corvin Mott, Cap 52).
+QUEST LOG: "Eighteen Roads" — Travel south down the Leach Road with Juno and Rook into Nadir's Mirefen (Gym 6 — Dr. Corvin Mott, Cap 52).
 V127 = 7. V102 STORY_CHAPTER = 8.
 ```
 
@@ -424,6 +427,6 @@ V127 = 7. V102 STORY_CHAPTER = 8.
 
 ## Trainers & Data Required (Chapter 7)
 - **Past-Cap Drill-Site Clash (`Lv 49–50` vs. Cap `48`):** `MERIDIAN_DIRECTORATE` "Sergeant" (`Magnezone 49, Bisharp 49, Electivire 50`) OR `HOLLOW_GRUNT_M` "Liberator" (`Krookodile 49, Excadrill 49, Zoroark 50`).
-- **Gym 6 `LEADER_SAHAR` (`Cap 48`, `:DESERT`):** `Hippowdon (45), Runerigus (46), Sandaconda (46), Krookodile (47), Flygon (47), Claydol (48)`.
+- **Gym 5 `LEADER_SAHAR` (`Cap 48`, `:DESERT`):** `Hippowdon (45), Runerigus (46), Sandaconda (46), Krookodile (47), Flygon (47), Claydol (48)`.
 - **Past-Cap Rival `K3` `RIVAL_KESTREL` (`Lv 47–50` vs. Cap `48`):** `Staraptor (47), Scyther (48), Sneasel (48), Counter-Starter (49), Zweilous (49), Doublade (50)`.
 - **Rewards:** **Dune Seal** (Badge 6, unlocks Cap `52`), `HM STRENGTH`, `TM83 Bulldoze`, Key Item `DUNEHOLT RUBBING`.

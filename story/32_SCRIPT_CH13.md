@@ -1,5 +1,7 @@
 # Script: Chapter 13 — "The Mirror, The Trial & The Fault" (Glass Road, Antumbra, Lucent Athenaeum, Mindscape, Gym 12 Ilsa Marr, Ilsa vs. Sigrun, Rowan's Tribunal, Kaito's Marrowgate Revelation & The Fault)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 13 (**Act III Climax — Fault Lines**, 2026-12-07 Story Reboot + 2026-12-10 Story Buff-Up Blueprint).
 > **Scope:** **The Glass Road** (`740` Conductors' Causeway, `741` Wired Wood, `750/751` Verdigris, `602/603/756` Crown Road & Kingsmead Scar, `752` Looking-Glass Wood, `753/754` Glassmere, `742` Mirror Mere), **Antumbra** (`743` Antumbra Threshold `:INVERSE`, `755` Widdershins Walk, **Lucent** `340–345` & Athenaeum), **The Mindscape** (`MIND-1`, AF 290 Memory Recovery, Authored PC Speech #1 & **Foreign Starter Beat 4**), **Lucent Gym** (`350–354, 356` — **Gym 12 Ilsa Marr**, `:MINDSCAPE`), **Ilsa vs. Sigrun Hallway Clash**, Cloister Garden (**Juno catches Ralts `"Veil"`**), **Glass Court Tribunal** (Rowan's Trial, **Sabine Kroll Exposed as Sable**, **Expanded Kaito Ren Marrowgate Detonation**, **The Fault** draining the Sump to expose **Drowned Aurelia**!), and optional **Shattered Sky** (`748`, first Zygarde Core).
 > **Player Level Cap:** **`72`** (unlocks **`76`** upon earning **Badge 12 — Lucid Seal**). **Standard Story Mode ONLY.** Every major trainer fields **6 Pokémon**.

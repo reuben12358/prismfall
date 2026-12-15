@@ -1,7 +1,10 @@
-# Script: Chapter 3 — "Tangled Threads" (Weavers' Road → Briarwick & Glasswood · Gym 3 Tamsin Loom)
+# Script: Chapter 3 — "Tangled Threads" (Weavers' Road → Briarwick & Glasswood · Gym 2 Tamsin Loom)
+
+> **In the game:** Tamsin is **Gym 2** (Cap 30).
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Canonical Lock:** 2026-12-07 Story Reboot Master Bible (`00_MASTER_SPINE.md`, `01_ACT_I_THE_LAST_FERRY.md`, `story/04_ACT_I.md`, `story/03_CAST.md`, `story/10_CHOICES_ENDINGS.md`, `story/16_SIDEQUESTS_AND_BONDS.md`).
-> **Scope:** Chapter 3 (*Tangled Threads* — Weavers' Road `541, 544/545, 552, 524`, Briarwick `120–125`, Briarwick Loomhouse `130–131` **Gym 3: Tamsin Loom**, Bug, `:SILKWOOD` Double Battle, Cap `35` → `40`, Cocoonfall Hollow `525/548` Multi-Bar Boss).
+> **Scope:** Chapter 3 (*Tangled Threads* — Weavers' Road `541, 544/545, 552, 524`, Briarwick `120–125`, Briarwick Loomhouse `130–131` **Gym 2: Tamsin Loom**, Bug, `:SILKWOOD` Double Battle, Cap `35` → `40`, Cocoonfall Hollow `525/548` Multi-Bar Boss).
 > **Traveling Crew:** **PC + Juno** → becomes **PC + Juno + Tamsin** at chapter close!
 > **World Soul Law:** 100% Pokémon-native threats, Moves, Fields, Plates, and canonical Pokédex biology/folklore.
 
@@ -98,7 +101,7 @@ MOVE: Thistle slips cleanly into the twilight mist beside Ariados.
 
 ---
 
-## Maps 130 / 131 — Briarwick Loomhouse (Gym 3 — Tamsin Loom · `:SILKWOOD` Double Battle · Cap `35`)
+## Maps 130 / 131 — Briarwick Loomhouse (Gym 2 — Tamsin Loom · `:SILKWOOD` Double Battle · Cap `35`)
 
 ### EV "The Apology Spiral & The Secret Contract" (Loomhouse Lobby)
 ```
@@ -123,7 +126,7 @@ MOVE: Thistle slips cleanly into the twilight mist beside Ariados.
 [name: Tamsin] Climb the canopy. I won't send anyone into Cocoonfall Hollow until my partners see your footing hold.
 ```
 
-### EV "GYM 3 — Tamsin Loom: Woven Pairs" (Map 131, Web Canopy · `:SILKWOOD` Double Battle · Cap `35`)
+### EV "GYM 2 — Tamsin Loom: Woven Pairs" (Map 131, Web Canopy · `:SILKWOOD` Double Battle · Cap `35`)
 ```
 [Gym Puzzle: Web-canopy trampolines stretched between elder mulberry limbs; two cheerful helper Joltik bounce across tension lines to tighten silk bridges up to the top loom.]
 [At the summit platform, Tamsin stands beneath dappled green light, her grandmother's moth-wing shawl fluttering around her shoulders. All apology is gone from her posture.]
@@ -131,7 +134,7 @@ MOVE: Thistle slips cleanly into the twilight mist beside Ariados.
 [name: Tamsin] A cloth holds because every strand takes the strain beside another. That's how Briarwick fights—two at a time!
 [portrait: TAMSIN, happy] Ribombee! Masquerain! Take the warp and weft!
 
-BATTLE: LEADER_TAMSIN (Gym 3 — Bug) | Field: :SILKWOOD | Double Battle | Cap 35
+BATTLE: LEADER_TAMSIN (Gym 2 — Bug) | Field: :SILKWOOD | Double Battle | Cap 35
   Pair 1: Ribombee (Lv 32, Shield Dust) — Pollen Puff, Dazzling Gleam, Sticky Web, Stun Spore
         + Masquerain (Lv 32, Intimidate) — Air Slash, Bug Buzz, Scald, Quiver Dance
   Pair 2: Araquanid (Lv 33, Water Bubble) — Liquidation, Leech Life, Mirror Coat, Wide Guard

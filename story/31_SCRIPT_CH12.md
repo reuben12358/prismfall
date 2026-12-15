@@ -1,5 +1,7 @@
 # Script: Chapter 12 — "Nothing Above the Clouds" (Tetherline, Cloudstair, Skyreach & Gale Post, Gym 11 Odessa Gale, The Larch Papers, Marchetti's Raid, K5 & Interlude III)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 12 (**Act III — Fault Lines**, 2026-12-07 Story Reboot).
 > **Scope:** Gale Post Mail-Ship arrival & **The Tetherline** (`732`), **The Cloudstair** (`724–726`, HM Rock Climb), **Skyreach** (`320–326` Mast Ward, PC/Mart, Lower Gantries, Skybridge Ward, Gale Post Hall, Smugglers' Gantry), **Gale Post Gym** (`330–334` — **Gym 11 Odessa Gale**, `:STORMFRONT` Double Battle), **Stormwatch Spire** (`744–746` — The Larch Papers broadcast & Plate Splitter false flag), **Dead-Letter Archive** (`334` — **Kestrel `K5`**), **Interlude III** (Playable as Kestrel in Voss's Meridian Spire Office), and **Conductors' Causeway** (`740` — late reflection).
 > **Player Level Cap:** **`68`** (unlocks **`72`** upon earning **Badge 11 — Gale Seal**). **Standard Story Mode ONLY.** Every major trainer fields **6 Pokémon**.

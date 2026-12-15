@@ -1,7 +1,10 @@
-# Script: Chapter 6 — "Static in the Dark" (Darkened Lumen City, Voltaic Sluiceworks, Gym 5 Rook Calder)
+# Script: Chapter 6, part 1 — "Static in the Dark" (Darkened Lumen City, Voltaic Sluiceworks, Gym 4 Rook Calder)
+
+> **In the game:** Chapter 6 opens here, in the Darkened Lumen, and goes on to Duneholt (`26_SCRIPT_CH7.md` is its part 2). Rook's gym is fought in Chapter 5 in the game, so the gym section below is not staged. "Off Camera", the Sluiceworks run and "Sanitation Order" are being staged before the Mainline (`design/REBOOT_PORT.md`); "Off the Air" is the bond quest `CB_ROOK_TAMSIN_2`.
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Final playable script** for Chapter 6, opening **Act II — Imprints** (2026-12-07 Story Reboot).
-> **Scope:** Darkened Lumen City (`180` Concourse, `608` Shattered Lowlight, `181` Tenement Steps, `182` Rooftop Lookout), **Voltaic Sluiceworks** (`584/585`, `:SCRAPYARD`), and **Lumen Circuit Gym** (`190–193`, **Gym 5 — Rook Calder**, `:NEON_GRID` emergency half-light).
+> **Scope:** Darkened Lumen City (`180` Concourse, `608` Shattered Lowlight, `181` Tenement Steps, `182` Rooftop Lookout), **Voltaic Sluiceworks** (`584/585`, `:SCRAPYARD`), and **Lumen Circuit Gym** (`190–193`, **Gym 4 — Rook Calder**, `:NEON_GRID` emergency half-light).
 > **Player Level Cap:** **`44`** (unlocks **`48`** upon earning Badge 5, the **Volt Seal**).
 > **Past-Cap Law (Act II+):** First past-cap story clash — **Sabine Kroll's Directorate Enforcers (`Lv 45–46` vs. Cap `44`)**!
 > **Traveling Crew:** **PC + Juno + Tamsin**, rallying around shaken **Rook Calder**. At chapter close, **Tamsin** returns to Briarwick braver (carrying Rook's holo-visor & Rotom-relay), and **Rook joins PC + Juno** on the road north to Ossaria!
@@ -12,11 +15,11 @@
 - **Plain `[name: X]`:** Marlo, Lowlight residents, Mandate officers, Directorate Enforcers, Grid Engineers, Gym Guide, all route/city NPCs.
 - **Expressive Dialogue:** Portraits `0px` static; `<= 3` `[emote:]` tags per conversation; **ZERO** emotes or `[bubble:]` tags inside Lowlight shrine scenes or Kroll's confrontation.
 - **Gym Call:** `Prismfall.gym_battle(pfm_gym(:LEADER_ROOK), double: false)`.
-- **Counter:** `V126` (`CH6_STEP`): `0` waking in darkened Lumen · `1` Lowlight Shrine & Dex's Yamper · `2` "Off Camera" & Rook's Confession · `3` Voltaic Sluiceworks cleared (Rotom healed) · `4` Kroll's Directorate Tag Battle (`Lv 45–46`) & `:ch6_lowlight_memorial` · `5` Gym 5 won (`Volt Seal`, Cap `48`, `Flash`) · `6` Rooftop farewell (`CB_ROOK_TAMSIN_2`, Rook joins crew; `V102 = 7`).
+- **Counter:** `V126` (`CH6_STEP`): `0` waking in darkened Lumen · `1` Lowlight Shrine & Dex's Yamper · `2` "Off Camera" & Rook's Confession · `3` Voltaic Sluiceworks cleared (Rotom healed) · `4` Kroll's Directorate Tag Battle (`Lv 45–46`) & `:ch6_lowlight_memorial` · `5` Gym 4 won (`Volt Seal`, Cap `48`, `Flash`) · `6` Rooftop farewell (`CB_ROOK_TAMSIN_2`, Rook joins crew; `V102 = 7`).
 
 ---
 
-# CHAPTER 6 — "Static in the Dark"
+# CHAPTER 6 (part 1) — "Static in the Dark"
 
 **Chapter start:** `V101 = 2`, `V102 = 6`, `V126 = 0`.
 `CHAPTER CARD: Chapter 6, "Static in the Dark" (ACT II · IMPRINTS).`
@@ -214,13 +217,13 @@ V126 = 4.
 QUEST LOG: "Static in the Dark" — Challenge Warden Rook Calder at Lumen's Circuit Gym (190–193) for the Volt Seal.
 ```
 
-## Maps 190–193 — Lumen Circuit Gym (**Gym 5 — Warden Rook Calder**, Cap `44`, `:NEON_GRID` Half-Light)
+## Maps 190–193 — Lumen Circuit Gym (**Gym 4 — Warden Rook Calder**, Cap `44`, `:NEON_GRID` Half-Light)
 ```
 (The gleaming neon arena from Act I now runs on dim emergency strips. No audience stands, no floating spotlights, no camera drones. Only the gentle hum of manual breaker switches and the scent of ozone.)
 [name: Gym Guide] No livestream today, challenger! Just half-power switches and real voltage!
 [name: Gym Guide] Rook rewired the floor puzzles himself. Electric attacks still surge on the Grid!
 ```
-*(Gym 5 Puzzle: Route emergency half-power cleanly across three manual relay junctions without overloading the Lowlight feed — mirroring Rook learning restraint!)*
+*(Gym 4 Puzzle: Route emergency half-power cleanly across three manual relay junctions without overloading the Lowlight feed — mirroring Rook learning restraint!)*
 
 ### Map 193 — Gym Floor: **Warden Rook Calder** (`V126 == 4 → 5`)
 ```
@@ -284,7 +287,7 @@ PARTY JOIN: ROOK CALDER (plain hooded jacket, incognito) joins PC + JUNO!
 [portrait: JUNO, happy] North up the Meridian Mainline to Duneholt!
 [portrait: ROOK, neutral] Wait — Duneholt's in a desert, right? Are my sneakers gonna survive sand?
 [portrait: JUNO, smug] Absolutely not! Come on!
-QUEST LOG: "Eighteen Roads" — Travel north with Juno and Rook along the Brass Road to Duneholt (Gym 6 — Sahar Ostrand, Cap 48).
+QUEST LOG: "Eighteen Roads" — Travel north with Juno and Rook along the Brass Road to Duneholt (Gym 5 — Sahar Ostrand, Cap 48).
 V126 = 6. V102 STORY_CHAPTER = 7.
 ```
 
@@ -299,5 +302,5 @@ V126 = 6. V102 STORY_CHAPTER = 7.
 
 ## Trainers & Data Required (Chapter 6)
 - **Past-Cap Directorate Enforcers (`Lv 45–46` vs. Cap `44`):** `MERIDIAN_DIRECTORATE` "Enforcer Vance" (`Luxray 45, Magnezone 46, Electivire 46`) & "Enforcer Hale" (`Kilowattrel 45, Pawmot 45, Heliolisk 46`), tag battle with partner `ROOK_ALLY` (`Kilowattrel 43, Luxray 44, Rotom-Wash 44`).
-- **Gym 5 `LEADER_ROOK` (`Cap 44`, `:NEON_GRID`):** `Kilowattrel (41), Pawmot (42), Heliolisk (42), Luxray (43), Toxtricity-Amped (43), Rotom-Wash (44)`.
+- **Gym 4 `LEADER_ROOK` (`Cap 44`, `:NEON_GRID`):** `Kilowattrel (41), Pawmot (42), Heliolisk (42), Luxray (43), Toxtricity-Amped (43), Rotom-Wash (44)`.
 - **Rewards:** **Volt Seal** (Badge 5, unlocks Cap `48`), `HM FLASH`, `TM72 Volt Switch`.

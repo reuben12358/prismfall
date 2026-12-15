@@ -1,7 +1,10 @@
 # Script: Prologue, Chapter 1 & Chapter 2 (The Last Ferry → Kaito Ren → Dorian Pell)
 
+> **In the game (2026-12-14):** the Prologue is the ferry deck (Map 109); Chapter 1 begins on the dock, so Larch, the starter, **K1**, the Orchard and Hesper's lighthouse are Chapter 1. **Dorian is Gym 1** (Cap 25), closing Chapter 2. Kaito's Accord Proving Ring is a dojo with an optional spar against his rookies (`mapgen/layouts/story_kaito_spar.py`); his seal is **Gym 8**, in Ironreach (Chapter 9). The "Gym 1 — Kaito" scenes below are that spar now.
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Canonical Lock:** 2026-12-07 Story Reboot Master Bible (`00_MASTER_SPINE.md`, `01_ACT_I_THE_LAST_FERRY.md`, `story/04_ACT_I.md`, `story/03_CAST.md`, `story/10_CHOICES_ENDINGS.md`, `story/16_SIDEQUESTS_AND_BONDS.md`).
-> **Scope:** Prologue (*The Last Ferry*, Lv 1–8), Chapter 1 (*The Weight of a Seal* — **Gym 1: Kaito Ren**, Fighting, Cap `20` → `30`), and Chapter 2 (*Curtain Up, Masks On* — **Gym 2: Dorian Pell**, Normal, Cap `30` → `35`).
+> **Scope:** Prologue (*The Last Ferry*, Lv 1–8), Chapter 1 (*The Weight of a Seal* — **Gym 1: Kaito Ren**, Fighting, Cap `20` → `30`), and Chapter 2 (*Curtain Up, Masks On* — **Gym 1: Dorian Pell**, Normal, Cap `30` → `35`).
 > **World Soul Law:** 100% Pokémon-native threats, Moves, Fields, Plates, Synchro-Collars, and canonical Pokédex biology/folklore.
 
 ## Conventions
@@ -125,6 +128,8 @@ SE: ship_bell
 ```
 
 ---
+
+# CHAPTER 1 — "The Weight of a Seal" (in the game it begins here: the Dock Scanner sets STORY_CHAPTER 1 and plays the Chapter 1 card)
 
 ## Map 100 — Ferrow's Landing, Dock & Town (Evening · BGM: Harbor Strings)
 
@@ -317,7 +322,7 @@ SE: calm_chime
 ---
 ---
 
-# CHAPTER 1 — "The Weight of a Seal"
+## Chapter 1, continued — the road north
 
 **Chapter Start:** `V101 = 1`, `V102 = 1`, `Player Cap = 20` · `CHAPTER CARD: Chapter 1, "The Weight of a Seal"`
 **Traveling Crew:** **PC + Juno** (Kestrel racing ahead on the coastal cliff path).
@@ -726,9 +731,9 @@ SE: tuning_fork_chime
 
 ---
 
-## Maps 150 / 154 — Pell Playhouse (Gym 2 — Dorian Pell · `:GRAND_STAGE` · Cap `30`)
+## Maps 150 / 154 — Pell Playhouse (Gym 1 — Dorian Pell · `:GRAND_STAGE` · Cap `30`)
 
-### EV "GYM 2 — Dorian Pell: The Greatest Showman" (`DOR-1`)
+### EV "GYM 1 — Dorian Pell: The Greatest Showman" (`DOR-1`)
 ```
 CUTSCENE: DOR-1 ("Curtain Up!")
   1. Heavy crimson velvet curtains sweep open on cue. Gold footlights snap up across the polished boards (:GRAND_STAGE).
@@ -741,7 +746,7 @@ CUTSCENE: DOR-1 ("Curtain Up!")
 [name: Dorian] Six artists! Every mask, every mirror, every song—and my dearest muse!
 [portrait: DORIAN, smug] Show the spotlight who you are, \PN!
 
-BATTLE: LEADER_DORIAN (Gym 2 — Normal) | Field: :GRAND_STAGE | Singles | Cap 30
+BATTLE: LEADER_DORIAN (Gym 1 — Normal) | Field: :GRAND_STAGE | Singles | Cap 30
   1. Smeargle (Lv 27, Technician) — Spore, Sticky Web, Sketch / Quick Attack, Encore
   2. Chatot (Lv 28, Tangled Feet) — Chatter, Hyper Voice, Sing, Roost
   3. Hisuian Zorua (Lv 28, Illusion) — Bitter Malice, Shadow Sneak, Swift, Nasty Plot *(echoes the Mourner!)*

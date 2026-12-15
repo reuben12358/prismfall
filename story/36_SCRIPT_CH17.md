@@ -1,5 +1,7 @@
 # Script: Chapter 17 — "The Drowned Crown" (Underveil After the Raid, Gym 16 Nyx Calloway, Drowned Aurelia Sun Court, Legend Plate Named, Voss & Project NULL Silvally · END OF ACT IV)
 
+> **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
+
 > **Final playable script** for Chapter 17, closing **Act IV — The Drowned Crown** (2026-12-10 Story Buff-Up).
 > **Scope:** **Midstair** (`830`), **The Brink** (`832`, `:STORMFRONT`), **The Hanging Stair** (`820`, `:SCRAPYARD`), **The Drownings** (`821`, `:WATER_SURFACE`) & **Under the Drownings** (`822`, Dive), **Underveil** (`420–425` Lantern Tiers, Moon Market, Sump Docks, Barons' Stair), **Gym 16 — Nyx Calloway** (`430–434` Hall of Whispers, `:NEW_MOON` Double Battle), **Accord Archive Branch** (`838`), **Drowned Aurelia** (`824` Drowned Spires, `825` Air Halls, `826` Sun Court), and optional **Ironbloom** (`828`, `:BLEED`).
 > **Player Level Cap:** **`86`** (beating Gym 16 Nyx Calloway awards the **Umbra Seal** and unlocks **Act V Cap `88`**!).
