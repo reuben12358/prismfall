@@ -1331,10 +1331,14 @@ end
 # Hook pf_chapter_card to show the matching Story CG plate seamlessly once per chapter
 if defined?(pf_chapter_card)
   alias pf_orig_chapter_card_for_cg pf_chapter_card unless defined?(pf_orig_chapter_card_for_cg)
-  def pf_chapter_card(ch, *args)
-    res = pf_orig_chapter_card_for_cg(ch, *args)
-    if Prismfall::StoryCG::CHAPTER_CGS.key?(ch.to_i)
-      Prismfall::StoryCG.play_for_chapter(ch.to_i, hold_frames: 85) rescue nil
+  # (2026-12-15, Claude) keywords pass through as keywords: the card's own signature is (id = nil, force: false,
+  # **opts), and in Ruby 3 a `force: true` collected into *args arrived as a second positional Hash
+  # (ArgumentError). A Symbol card (:RUIN, :PROLOGUE) has no chapter plate: it used to raise on ch.to_i.
+  def pf_chapter_card(ch = nil, *args, **kw)
+    res = pf_orig_chapter_card_for_cg(ch, *args, **kw)
+    n = (ch.nil? || ch.is_a?(Integer)) ? ch.to_i : nil
+    if n && Prismfall::StoryCG::CHAPTER_CGS.key?(n)
+      Prismfall::StoryCG.play_for_chapter(n, hold_frames: 85) rescue nil
     end
     return res
   end

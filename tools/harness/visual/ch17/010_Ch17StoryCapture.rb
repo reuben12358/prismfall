@@ -477,6 +477,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch17story")
       end
       $PokemonSystem.textspeed = 2
       $PokemonSystem.battlescene = 1
+      # Gemini's AdvancedAnimations `say` (Nyx's fight on 433, 2026-12-13) waits for USE in real play and keeps its
+      # timed hold for capture runs only with this on (as the Act I walker does); without it the walk stood at Nyx's
+      # first line (2026-12-15, the chain walk from New Game)
+      Prismfall::AdvancedAnimations.auto_advance = true if defined?(Prismfall::AdvancedAnimations)
       self.auto = true
       c17_shots_on
       c17_run(40, 40) { true }

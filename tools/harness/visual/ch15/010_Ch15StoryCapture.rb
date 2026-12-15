@@ -552,7 +552,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch15story")
         c15_use_from("391 the north pew, north onto the crypt mark", 391, [16, 13], [16, 12])
         log("RESULT 391 pews: #{%w[Pew1L Pew2L Pew3L].map { |n| c15_ev(n) }.inspect}")
         c15_use_from("391 Bell 3, rung from the north", 391, [18, 13], [18, 14], want: 392)
+        # the swap leaves you on 392's (18, 13) facing its twin Bell 3, which rings you back to 391: the settle must not
+        # press (2026-12-15, the chain walk from New Game: a press landed inside it and the walk looked for 392's door on 391)
+        Ch15Cap.mute = true
         c15_run(60, 60) { true }
+        Ch15Cap.mute = false
+        log("RESULT after Bell 3: map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
         c15_onto("392 over the pew to the crypt door", 392, [c15_ev("Door to Requiem Crypt (393)")], want: 393)
         c15_use_from("393 the hand-bell (recording)", 393, [18, 15], [18, 16])
         c15_onto("393 onto Plate C: the echo walks", 393, [[23, 12]])

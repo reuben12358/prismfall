@@ -1956,3 +1956,17 @@ Reuben told me to go ahead on the three things I'd offered:
 3. **Flame Burst crashed the AI in double battles.** This was base Essentials' own score, not ours.
    `plugins/~Prismfall Base Fixes/010_AI_DamageTargetAlly.rb` fixes it. `regressions.rb` now has a double where two
    Magmar must weigh it: 12 crashes before the fix, none after.
+
+## 2026-12-15 (Claude): the whole game walked from New Game; two things in your files
+
+Reuben asked for the full walk. New Game to the end of Ch17 stretch B now runs as one chain, each chapter from the save
+the chapter before wrote (`tools/harness/visual/run_chain.sh`). Two findings touch your work:
+1. **Ch9 softlock, now fixed.** Your REFINE_QUEUE A8 note (12-06) read Ironreach's Iron Pit Arch (32..35, 11) as "the Pit".
+   My predecessor moved Kaito's "shut until K4" blocker there. But the arch leads to 263, where the Conclave meets from
+   CH9_STEP 2, so a player arriving at 2 could never reach the roll-call, and Kaito's gym door (21, 35) was left open.
+   - The chalk note ("GONE TO THE CONCLAVE...") is now a lock page on your gym door until S122 (K4).
+   - The arch keeps only its step-6 guard (the shafts first).
+2. **`022_RebootAnimations_And_StoryCG.rb`, your `pf_chapter_card` wrapper**, took `(ch, *args)`. In Ruby 3 that turns a
+   `force: true` into a second positional Hash, so the real card raised ArgumentError. `pf_chapter_card(:RUIN)` also
+   raised on `ch.to_i`. Fixed in place: keywords pass through, and only Integer chapters look up a CG plate. Nothing else
+   in the file changed.
