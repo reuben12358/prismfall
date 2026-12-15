@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio (v8.4 · Channel 1: Character Art, Battle Anims, VS & Portraits)</title>
+<title>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio (v8.5 · Channel 1: Character Art, Battle Anims, VS & Portraits)</title>
 <style>
   :root {
     --bg:#0b0e17; --card:#131826; --card2:#181f32; --border:#26304a;
@@ -147,6 +147,8 @@
 
 
 
+
+
 /* V81_CSS_START */
   .v81-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
   .v81-pills { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
@@ -154,34 +156,50 @@
   .v81-stat.cyan { background:rgba(56,189,248,.16); color:#7dd3fc; border-color:rgba(56,189,248,.45); }
   .v81-stat.warn { background:rgba(251,191,36,.15); color:#fde68a; border-color:rgba(251,191,36,.45); }
   .v81-stat.red { background:rgba(244,63,94,.16); color:#fda4af; border-color:rgba(244,63,94,.45); }
-  .v81-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(720px,1fr)); gap:14px; margin-top:12px; }
-  @media (max-width:780px) { .v81-grid { grid-template-columns:1fr; } }
+  .v81-stat.purple { background:rgba(168,85,247,.18); color:#e9d5ff; border-color:rgba(168,85,247,.5); }
+  .v81-grid { display:grid; grid-template-columns:1fr; gap:14px; margin-top:12px; }
   .v81-row { background:#0d1220; border:1.5px solid #263148; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s; }
   .v81-row.all-built { border-color:#2c4a3e; }
+  .v81-row.status-installed { border-color:#15803d; }
+  .v81-row.status-polished { border-color:#0284c7; box-shadow:0 0 0 1px rgba(56,189,248,.28); }
   .v81-row.verdict-good { border-color:#22c55e; box-shadow:0 0 0 1px rgba(34,197,94,.3); }
   .v81-row.verdict-tweak { border-color:#f59e0b; box-shadow:0 0 0 1px rgba(245,158,11,.3); }
   .v81-row.verdict-rethink { border-color:#f43f5e; box-shadow:0 0 0 1px rgba(244,63,94,.35); background:#170d16; }
   .v81-body { display:grid; grid-template-columns:132px 1fr; gap:10px; align-items:stretch; }
-  @media (max-width:760px) { .v81-body { grid-template-columns:1fr; } }
+  @media (max-width:900px) { .v81-body { grid-template-columns:1fr; } }
   .v81-f0 { background:#141b2c; border-radius:10px; border:1px solid #243047; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px; gap:4px; }
   .v81-f0 img { width:112px; height:112px; object-fit:contain; image-rendering:pixelated; }
-  .v81-opts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .v81-opts { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  @media (max-width:1100px) { .v81-opts { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px) { .v81-opts { grid-template-columns:1fr; } }
   .v81-opt { background:#131a2a; border:1.5px solid #27324b; border-radius:10px; padding:8px 6px; cursor:pointer; display:flex; flex-direction:column; align-items:center; text-align:center; gap:5px; transition:.12s; position:relative; }
   .v81-opt:hover { border-color:#60a5fa; transform:translateY(-1px); }
   .v81-opt.sel { border-color:#22c55e; background:#0d2218; box-shadow:0 0 0 1px rgba(34,197,94,.45); }
+  .v81-opt.orig-card { background:linear-gradient(160deg,#1a1230 0%,#12192d 100%); border-color:#5b3ba6; align-items:stretch; text-align:left; justify-content:space-between; padding:9px 10px; }
+  .v81-opt.orig-card:hover { border-color:#c084fc; }
+  .v81-opt.orig-card.sel { border-color:#22c55e; background:linear-gradient(160deg,#142922 0%,#122030 100%); box-shadow:0 0 0 1.5px rgba(34,197,94,.55); }
+  .v85-orig-head { display:flex; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap; }
+  .v85-orig-title { font-size:12.5px; font-weight:900; color:#f5d0fe; line-height:1.25; margin-top:2px; }
+  .v85-orig-beat { font-size:10.5px; color:#e2e8f0; line-height:1.38; background:rgba(9,13,24,.55); border:1px solid rgba(168,85,247,.28); border-radius:7px; padding:6px 7px; margin:5px 0; }
+  .v85-orig-lore { font-size:10px; color:#c4b5fd; line-height:1.3; font-style:italic; }
   .v81-stage { width:160px; height:160px; background:#0b101d; border-radius:8px; border:1px solid #1e293b; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-  .v81-stage.sbs { width:100%; min-width:176px; height:128px; gap:4px; padding:4px; }
+  .v81-stage.sbs { width:100%; min-width:170px; height:128px; gap:4px; padding:4px; }
   .v81-stage img { image-rendering:-webkit-optimize-contrast; image-rendering:crisp-edges; image-rendering:pixelated; }
   .v81-stage img.v82-apng { width:160px; height:160px; object-fit:contain; }
-  .v81-stage.sbs img.v82-apng { width:84px; height:84px; }
+  .v81-stage.sbs img.v82-apng { width:82px; height:82px; }
   .v81-stage img.bwref { width:128px; height:128px; object-fit:contain; }
-  .v81-stage.sbs img.bwref { width:84px; height:84px; }
+  .v81-stage.sbs img.bwref { width:82px; height:82px; }
   .v82-sbs-col { display:flex; flex-direction:column; align-items:center; gap:2px; }
   .v82-sbs-lbl { font-size:8.5px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.04em; }
   .v81-badge { font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:999px; letter-spacing:.02em; }
   .v81-badge.built { background:rgba(34,197,94,.18); color:#86efac; border:1px solid rgba(34,197,94,.45); }
   .v81-badge.queued { background:rgba(245,158,11,.18); color:#fde68a; border:1px solid rgba(245,158,11,.45); }
   .v81-badge.refmode { background:rgba(96,165,250,.18); color:#93c5fd; border:1px solid rgba(96,165,250,.45); }
+  .v81-badge.installed { background:rgba(22,163,74,.28); color:#bbf7d0; border:1px solid rgba(34,197,94,.65); }
+  .v81-badge.polished { background:rgba(14,165,233,.24); color:#bae6fd; border:1px solid rgba(56,189,248,.65); }
+  .v81-badge.orig { background:rgba(192,132,252,.24); color:#f5d0fe; border:1px solid rgba(192,132,252,.6); }
+  .v81-badge.rethink-hint { background:rgba(244,63,94,.22); color:#fecdd3; border:1px solid rgba(244,63,94,.55); }
+  .v85-fix-banner { font-size:11px; color:#bae6fd; background:rgba(14,165,233,.12); border:1px solid rgba(56,189,248,.35); border-radius:8px; padding:5px 9px; }
   .v81-filter-bar { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
   .v84-verdict-bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:8px; border-top:1px solid #1e293b; }
   .v84-vbtn { border:1.5px solid #334155; background:#141c2f; color:#cbd5e1; padding:5px 11px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; transition:.12s; white-space:nowrap; }
@@ -203,8 +221,8 @@
 <div class="top">
   <div class="head-row">
     <div>
-      <h1>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio <span class="live-pill">🟢 READY FOR REVIEW (v8.4 · 98/108 W1 FLIPBOOKS + 41 W2 CAST + GOOD/RETHINK VERDICTS) + Wave 5 + Candidates)</span></h1>
-      <p class="sub"><strong>All 91/91 Battle-Front Strips B2/W2 Pixel-Locked (v8.4 · 0.0% Lower-Body Boil, 10 Unique Keyframes, ≤16 Colors)</strong> (Wave 5A 9 Leaders · Wave 5B 7 Story Bosses · Wave 5C 16 Faction &amp; Wave 2 Classes — zero Python stick-arms, genuine Gen 5 full-body poses!) · <strong>36 Approved Characters Permanently Locked.</strong></p>
+      <h1>Pokémon Prismfall — Character Full-Art &amp; Live 2D Battle Animation Review Studio <span class="live-pill">🟢 READY FOR REVIEW (v8.5 · 9 INSTALLED + 10 POLISHED v2 + 76 ORIGINAL LORE CONCEPTS) + Wave 5 + Candidates)</span></h1>
+      <p class="sub"><strong>All 91/91 Battle-Front Strips B2/W2 Pixel-Locked (v8.5 · 0.0% Lower-Body Boil, 10 Unique Keyframes, ≤16 Colors)</strong> (Wave 5A 9 Leaders · Wave 5B 7 Story Bosses · Wave 5C 16 Faction &amp; Wave 2 Classes — zero Python stick-arms, genuine Gen 5 full-body poses!) · <strong>36 Approved Characters Permanently Locked.</strong></p>
     </div>
     <div class="export-bar">
       <span class="stat-pill g" id="stApprove">✓ 0 Approved</span>
@@ -215,7 +233,7 @@
   </div>
   <div class="controls">
 <!-- BW_PICKER_BTN_START -->
-    <button class="btn" id="tabBwPicker" data-flt="bwpicker" onclick="setFilter('bwpicker', this)" style="border-color:#38bdf8;color:#e0f2fe;background:rgba(56,189,248,.14);">★ 16-Page B2W2 Flipbooks (98/108 Live!)</button>
+    <button class="btn" id="tabBwPicker" data-flt="bwpicker" onclick="setFilter('bwpicker', this)" style="border-color:#38bdf8;color:#e0f2fe;background:rgba(56,189,248,.14);">★ 16-Page Flipbooks (76 Cast · v8.5)</button>
 <!-- BW_PICKER_BTN_END -->
     <button class="btn active" data-flt="fixed48" onclick="setFilter('fixed48', this)" style="border-color:#22c55e;color:#dcfce7;">★ Wave 5 True B2W2 (32)</button>
     <button class="btn" data-flt="candidates" onclick="setFilter('candidates', this)" style="border-color:#f5c451;color:#fef3c7;">★ VS &amp; Portrait Candidates (2)</button>
@@ -248,24 +266,25 @@
   <div class="v80-box">
     <div class="v81-toolbar">
       <div>
-        <div style="font-size:16px;font-weight:900;color:#fde047;">★ TRUE 16-PAGE B2W2 FLIPBOOK BATTLE ANIMATIONS — v8.4 REVIEW &amp; LOCK PICKER</div>
-        <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">Click your favorite animation card on each character, then mark <strong>✅ Good / Lock</strong>, <strong>🔧 Needs Tweak</strong>, or <strong>🔄 Rethink</strong> + drop an optional note! Everything auto-saves and exports cleanly in 1 click.</div>
+        <div style="font-size:16px;font-weight:900;color:#fde047;">★ 16-PAGE FLIPBOOK STUDIO v8.5 — 10 POLISHED FIXES + 76 ORIGINAL LORE CONCEPTS</div>
+        <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">Every trainer (all <strong>76</strong> across Wave 1 + Wave 2) now has a clickable <strong>4th ✨ Original Lore Flipbook</strong> card right next to the 3 B2W2 poses! Re-check the <strong>10 Polished v2</strong> fixes, pick <strong>Original vs B2W2</strong> for your 13 Rethinks &amp; Wave 2 cast, and export in 1 click.</div>
       </div>
       <div class="v81-pills">
-        <span class="v81-stat">✓ 98/108 W1 Flipbooks Live</span>
-        <span class="v81-stat cyan">★ 36/36 Primaries · 30/36 Full 3-of-3</span>
-        <span class="v81-stat warn">⏳ 10 W1 Alts + 41 W2 Cast Pre-Armed</span>
+        <span class="v81-stat">🔒 9 Installed in Game</span>
+        <span class="v81-stat cyan">✨ 10 Polished v2 Ready</span>
+        <span class="v81-stat purple">✨ 76/76 Original Lore Pitches</span>
+        <span class="v81-stat warn">✓ 95/105 W1 Live</span>
       </div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 0;border-top:1px solid #243047;border-bottom:1px solid #243047;">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn active" id="v83Wave1Btn" onclick="v83SetWave('w1')" style="border-color:#22c55e;">★ Wave 1 Built Flipbooks (36 Cast · 98/108 Live)</button>
-        <button class="btn" id="v83Wave2Btn" onclick="v83SetWave('w2')" style="border-color:#a855f7;">✨ Wave 2 Other Cast (41 Cast · Pick B2W2 Poses)</button>
+        <button class="btn active" id="v83Wave1Btn" onclick="v83SetWave('w1')" style="border-color:#22c55e;">★ Wave 1 Cast (35 · 9 Installed · 10 Polished v2)</button>
+        <button class="btn" id="v83Wave2Btn" onclick="v83SetWave('w2')" style="border-color:#a855f7;">✨ Wave 2 Cast (41 · B2W2 + Original Concepts)</button>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn active" id="v80CopyBtn" onclick="v80CopyReport()">📋 Copy Wave 1 Locks &amp; Feedback</button>
         <button class="btn" id="v83CopyW2Btn" onclick="v83CopyW2Report()">📋 Copy Wave 2 Locks &amp; Feedback</button>
-        <button class="btn" id="v84CopyAllBtn" onclick="v84CopyAllReport()" style="border-color:#38bdf8;">📋 Copy ALL (W1 + W2)</button>
+        <button class="btn" id="v84CopyAllBtn" onclick="v84CopyAllReport()" style="border-color:#38bdf8;">📋 Copy ALL (76 Cast)</button>
         <button class="btn" id="v80ToggleBrowser" onclick="v80ToggleFullBrowser()">Toggle 159-Sprite Browser</button>
       </div>
     </div>
@@ -280,19 +299,21 @@
     </div>
     <div id="v83W2Banner" style="display:none;padding-top:8px;font-size:12px;color:#e2e8f0;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <div>
-        <span class="v81-badge" style="background:rgba(168,85,247,.22);color:#e9d5ff;border:1px solid rgba(168,85,247,.55);margin-right:6px;">WAVE 2 PRE-ARMED</span>
-        Pick your preferred B2W2 pose &amp; mark <strong>✅ Good</strong> / <strong>🔄 Rethink</strong> for all <strong>41 other Prismfall trainers</strong>!
+        <span class="v81-badge orig" style="margin-right:6px;">WAVE 2 · 41 CAST</span>
+        Pick a <strong>B2W2 Pose</strong> OR click the purple <strong>✨ Original Lore Flipbook</strong> card on any of the <strong>41 Wave 2 trainers</strong>!
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;" id="v84VerdictStatsW2"></div>
     </div>
     <div class="v81-filter-bar" id="v84FilterBar">
       <button class="btn active" id="v81FiltAll" onclick="v81SetFilter('all')">All</button>
+      <button class="btn" id="v85FiltPolished" onclick="v81SetFilter('polished')" style="border-color:rgba(56,189,248,.65);color:#bae6fd;">✨ Polished v2 (10)</button>
+      <button class="btn" id="v85FiltRethinkQ" onclick="v81SetFilter('rethink_q')" style="border-color:rgba(244,63,94,.6);color:#fecdd3;">🔄 Your 13 Rethinks</button>
+      <button class="btn" id="v85FiltInstalled" onclick="v81SetFilter('installed')" style="border-color:rgba(34,197,94,.6);color:#bbf7d0;">🔒 Installed (9)</button>
+      <button class="btn" id="v85FiltOrig" onclick="v81SetFilter('original')" style="border-color:rgba(192,132,252,.65);color:#f5d0fe;">✨ Picked Original (0)</button>
       <button class="btn" id="v84FiltUnrev" onclick="v81SetFilter('unreviewed')">⬜ Unreviewed</button>
       <button class="btn" id="v84FiltGood" onclick="v81SetFilter('good')" style="border-color:rgba(34,197,94,.5);">✅ Good / Lock</button>
       <button class="btn" id="v84FiltTweak" onclick="v81SetFilter('tweak')" style="border-color:rgba(245,158,11,.5);">🔧 Needs Tweak</button>
-      <button class="btn" id="v84FiltRethink" onclick="v81SetFilter('rethink')" style="border-color:rgba(244,63,94,.55);">🔄 Rethink</button>
-      <button class="btn" id="v81FiltBuilt" onclick="v81SetFilter('built')">✓ Full 3-of-3 (30)</button>
-      <button class="btn" id="v81FiltPending" onclick="v81SetFilter('pending')">⏳ Has Queued Alts (6)</button>
+      <button class="btn" id="v84FiltRethink" onclick="v81SetFilter('rethink')" style="border-color:rgba(244,63,94,.55);">🔄 Marked Rethink</button>
     </div>
   </div>
   <div id="v80PlanGrid" class="v81-grid"></div>
@@ -1295,16 +1316,22 @@ requestAnimationFrame(tick);
 })();
 
 // V80_JS_START
-const V80_PLAN = [{"id":"RIVAL_KESTREL","label":"Rival Kestrel","default":"B2W2_Hugh","tag":"Reuben Pick: Hugh","picks":[["B2W2_Hugh","Reuben Pick \u2014 fierce rival glare & sleeve-tug / fist clench"],["B2W2_Volkner","Alt \u2014 brooding jacket-collar cool rival composure"],["B2W2_Blue","Alt \u2014 sharp confident rival wave"]]},{"id":"RIVAL_KESTREL_YOUNG","label":"Young Kestrel (Past)","default":"B2W2_Hugh","tag":"Reuben Pick: Hugh","picks":[["B2W2_Hugh","Reuben Pick \u2014 younger raw intensity matching Kestrel"],["B2W2_Hilbert","Alt \u2014 crisp young prodigy cap/ball stance"],["B2W2_Benga","Alt \u2014 fiery young prodigy energy"]]},{"id":"LEADER_MAGNUS","label":"Leader Magnus","default":"B2W2_Cheren","tag":"Reuben Pick: Leader Cheren","picks":[["B2W2_Cheren","Reuben Pick \u2014 crisp tie/lapel straighten & calm tactical poise"],["B2W2_Grimsley","Alt \u2014 refined waistcoat elegance & subtle flick"],["B2W2_Steven","Alt \u2014 tailored Steel-master composure"]]},{"id":"LEADER_TAMSIN","label":"Leader Tamsin","default":"B2W2_Elesa","tag":"Reuben Pick: Elesa OR Erika (Both 16-Page Flipbooks Built!)","picks":[["B2W2_Elesa","Option A (16-Page Flipbook) \u2014 dramatic moth-wing silk shawl gather -> wide runway sweep"],["B2W2_Erika","Option B (16-Page Flipbook) \u2014 serene closed-eyes clasp -> graceful welcoming open sleeve"],["B2W2_Burgh","Alt \u2014 artistic Bug-master weaver flourish"]]},{"id":"LARCH","label":"Professor Larch","default":"B2W2_Veteran_F","tag":"Reuben Pick: Boss Trainer Janna (Veteran F)","picks":[["B2W2_Veteran_F","Reuben Pick (Boss Trainer Janna) \u2014 seasoned field-coat veteran & crisp Poke Ball toss"],["B2W2_Lenora","Alt \u2014 sharp scholarly researcher authority"],["B2W2_Jasmine","Alt \u2014 warm dignified field-mentor calm"]]},{"id":"ISENMAR_OFFICER","label":"Isenmar Officer","default":"B2W2_Clay","tag":"Reuben Pick: Leader Clay Variation","picks":[["B2W2_Clay","Reuben Pick \u2014 gruff coat-and-cap commander stance & hat/coat snap"],["B2W2_Pryce","Alt \u2014 hardened veteran Ice-general stoicism"],["B2W2_Byron","Alt \u2014 heavy armored fleet captain fist-set"]]},{"id":"LEADER_ROOK","label":"Leader Rook","default":"B2W2_Marlon","tag":"Reuben Pick: Marlon Variation","picks":[["B2W2_Marlon","Reuben Pick \u2014 athletic laid-back stretch & high-energy grin"],["B2W2_Brawly","Alt \u2014 energetic street-athlete bounce"],["B2W2_Benga","Alt \u2014 electric reckless prodigy energy"]]},{"id":"MERIDIAN_ASHE","label":"Meridian Commander Ashe","default":"B2W2_Colress","tag":"Reuben Pick: Colress","picks":[["B2W2_Colress","Reuben Pick \u2014 clinical glasses/tech calculation with icy precision"],["B2W2_Scientist_F","Alt \u2014 sharp analytical glasses adjustment"],["B2W2_Sabrina","Alt \u2014 cold commanding intellectual glare"]]},{"id":"ASHKAAR_OFFICER","label":"Ashkaar Officer","default":"B2W2_Zinzolin","tag":"Reuben Pick: Zinzolin","picks":[["B2W2_Zinzolin","Reuben Pick \u2014 sweeping military cape command & ruthless captain glare"],["B2W2_Lance","Alt \u2014 regal war-captain cape fling"],["B2W2_Giovanni","Alt \u2014 cold disciplined empire commander"]]},{"id":"MERIDIAN_ADMIN","label":"Meridian Admin","default":"B2W2_Morty","tag":"Reuben Pick: Morty","picks":[["B2W2_Morty","Reuben Pick \u2014 cool composed poised-palm command"],["B2W2_Colress","Alt \u2014 tactical visor/monocle scan"],["B2W2_Emmet","Alt \u2014 crisp uniformed officer point"]]},{"id":"LEADER_NYX","label":"Leader Nyx","default":"B2W2_Shadow_Triad","tag":"Reuben Pick: Plasma Shadow Triad","picks":[["B2W2_Shadow_Triad","Reuben Pick \u2014 silent shadow-ops cloak flourish & lethal poise"],["B2W2_Janine","Alt (Requested Pose) \u2014 swift shinobi shadow-broker stance"],["B2W2_Grimsley","Alt \u2014 sleek dark-type aristocratic cool"]]},{"id":"OCTAVE_VESPER","label":"Octave Vesper","default":"B2W2_N","tag":"Reuben Pick: Pokemon Trainer N","picks":[["B2W2_N","Reuben Pick \u2014 ethereal calm hand-raise & gentle wind-swept hair/scarf"],["B2W2_Caitlin","Alt \u2014 floating ribbon/hair harmonic serenity"],["B2W2_Shauntal","Alt \u2014 poetic contemplative grace"]]},{"id":"OCTAVE_SINGER","label":"Octave Singer","default":"B2W2_Bianca","tag":"Reuben Pick: Bianca","picks":[["B2W2_Bianca","Reuben Pick \u2014 bright expressive upbeat choir energy"],["B2W2_Skyla","Alt \u2014 cheerful musical flourish"],["B2W2_Lass","Alt \u2014 light youthful singer bounce"]]},{"id":"MERIDIAN_MARCHETTI","label":"Meridian Marchetti","default":"B2W2_Cynthia","tag":"Reuben Pick: Cynthia","picks":[["B2W2_Cynthia","Reuben Pick \u2014 supreme composed authority & commanding coat/hair flow"],["B2W2_Clair","Alt \u2014 razor-sharp aristocratic pride"],["B2W2_Sabrina","Alt \u2014 cold unshakable executive control"]]},{"id":"HROTHGAR","label":"Hrothgar","default":"B2W2_Lt_Surge","tag":"Reuben Pick: Lt. Surge","picks":[["B2W2_Lt_Surge","Reuben Pick \u2014 towering war-veteran fist-pump & thunderous presence"],["B2W2_Drayden","Alt (Requested Pose) \u2014 iron-willed bearded warlord arms-fold"],["B2W2_Alder","Alt \u2014 giant wild-maned northern warrior energy"]]},{"id":"ISENMAR_SOLDIER_M","label":"Isenmar Soldier M","default":"B2W2_Winona","tag":"Reuben Pick: Winona Variation","picks":[["B2W2_Winona","Reuben Pick \u2014 wind-swept scarf & poised northern-front command"],["B2W2_Falkner","Alt \u2014 crisp winter-coat guard turn"],["B2W2_Plasma_Grunt_M","Alt \u2014 sharp trooper brace"]]},{"id":"ISENMAR_TRENCHER","label":"Isenmar Trencher","default":"B2W2_Byron","tag":"Reuben Pick: Byron","picks":[["B2W2_Byron","Reuben Pick \u2014 heavy armored trench-sapper stance & steel grit"],["B2W2_WorkerIce","Alt \u2014 winter field-sapper heft"],["B2W2_Roark","Alt (Requested Pose) \u2014 helmet-adjust trench discipline"]]},{"id":"HOLLOW_GRUNT_F","label":"Hollow Grunt F (Female Grunt)","default":"B2W2_Roxanne","tag":"Reuben Pick: Roxanne (All Female Grunts)","picks":[["B2W2_Roxanne","Reuben Pick \u2014 crisp disciplined ready stance & Poke Ball presentation"],["B2W2_Plasma_Grunt_F","Alt \u2014 snappy faction trooper challenge"],["B2W2_Ace_Trainer_F","Alt \u2014 agile scout Poke Ball spin"]]},{"id":"ISENMAR_SOLDIER_F","label":"Isenmar Soldier F (Female Soldier)","default":"B2W2_Roxanne","tag":"Reuben Pick: Roxanne + Winona Alt","picks":[["B2W2_Roxanne","Reuben Pick (Female Soldier) \u2014 crisp disciplined trooper stance"],["B2W2_Winona","Reuben Alt (Isenmar Soldier) \u2014 wind-swept scarf poise"],["B2W2_Plasma_Grunt_F","Alt \u2014 sharp uniformed trooper salute"]]},{"id":"ASHKAAR_SOLDIER_F","label":"Ashkaar Soldier F (Female Soldier)","default":"B2W2_Roxanne","tag":"Reuben Pick: Roxanne (All Female Soldiers)","picks":[["B2W2_Roxanne","Reuben Pick \u2014 disciplined legionnaire ready stance"],["B2W2_Battle_Girl","Alt \u2014 fierce martial warrior guard"],["B2W2_Ace_Trainer_F","Alt \u2014 sharp vanguard flourish"]]},{"id":"MERIDIAN_AGENT_F","label":"Meridian Agent F (Female Agent)","default":"B2W2_Roxanne","tag":"Reuben Pick: Roxanne (All Female Grunts)","picks":[["B2W2_Roxanne","Reuben Pick \u2014 crisp composed operative stance"],["B2W2_Ace_Trainer_F","Alt \u2014 sleek elite agent Poke Ball spin"],["B2W2_Scientist_F","Alt \u2014 tactical visor check"]]},{"id":"MERIDIAN_DIRECTORATE","label":"Meridian Directorate","default":"B2W2_Drayden","tag":"\u2605 DRAYDEN POSE ASSIGNED","picks":[["B2W2_Drayden","\u2605 Requested Pose \u2014 imposing unshakable supreme commander arms-fold to sweep"],["B2W2_Giovanni","Alt \u2014 ruthless syndicate boss authority"],["B2W2_Ghetsis","Alt \u2014 ominous sovereign command"]]},{"id":"LEADER_CORVIN","label":"Leader Corvin (Poison Warden)","default":"B2W2_Janine","tag":"\u2605 JANINE POSE ASSIGNED","picks":[["B2W2_Janine","\u2605 Requested Pose \u2014 swift shinobi/plague-warden poison stance (Koga/Janine mantle!)"],["B2W2_Brycen","Alt \u2014 brooding masked lone-wolf guard"],["B2W2_Shadow_Triad","Alt \u2014 stealth coat cloak-drop"]]},{"id":"WENLOW","label":"Wenlow","default":"B2W2_Wattson","tag":"\u2605 WATTSON POSE ASSIGNED","picks":[["B2W2_Wattson","\u2605 Requested Pose \u2014 warm hearty grandfatherly laugh & welcoming elder energy"],["B2W2_Blaine","Alt \u2014 eccentric wise veteran flair"],["B2W2_Gentleman","Alt \u2014 dignified elder calm"]]},{"id":"LEADER_BASTIAN","label":"Leader Bastian (Mine Warden)","default":"B2W2_Roark","tag":"\u2605 ROARK POSE ASSIGNED","picks":[["B2W2_Roark","\u2605 Requested Pose \u2014 literal miner-helmet & headlamp adjust!"],["B2W2_Wattson","Alt \u2014 hearty veteran miner laugh"],["B2W2_Byron","Alt \u2014 heavy mine-warden grit"]]},{"id":"LEADER_BRANN","label":"Leader Brann (Forge Warden)","default":"B2W2_Drayden","tag":"\u2605 DRAYDEN ALT / FORGE MASTER","picks":[["B2W2_Drayden","\u2605 Requested Pose Alt \u2014 iron-willed bearded forge-master presence"],["B2W2_Chuck","Alt \u2014 powerful blacksmith broad-shouldered stance"],["B2W2_Alder","Alt \u2014 roaring fiery-bearded mentor energy"]]},{"id":"LEADER_ANJA","label":"Leader Anja (Ice Warden)","default":"B2W2_Candice","tag":"Suggested 3 Picks","picks":[["B2W2_Candice","Pick 1 \u2014 lively frost-scarf stance & warm northern spirit"],["B2W2_Pryce","Alt \u2014 calm seasoned Ice-master dignity"],["B2W2_Winona","Alt \u2014 wind-swept winter scarf poise"]]},{"id":"LEADER_ILSA","label":"Leader Ilsa (Psychic Warden)","default":"B2W2_Sabrina","tag":"Suggested 3 Picks","picks":[["B2W2_Sabrina","Pick 1 \u2014 calm telekinetic focus & sharp psychic poise"],["B2W2_Caitlin","Alt \u2014 floating serene psychic aura"],["B2W2_Liza","Alt \u2014 composed focused levitation cue"]]},{"id":"LEADER_SAHAR","label":"Leader Sahar (Desert Warden)","default":"B2W2_Clair","tag":"Suggested 3 Picks","picks":[["B2W2_Clair","Pick 1 \u2014 regal desert-guardian cape authority"],["B2W2_Winona","Alt \u2014 wind-blown desert headscarf flow"],["B2W2_Jasmine","Alt \u2014 serene unwavering oasis guardian"]]},{"id":"LEADER_SIGRUN","label":"Leader Sigrun (Fire Warden)","default":"B2W2_Flannery","tag":"Suggested 3 Picks","picks":[["B2W2_Flannery","Pick 1 \u2014 fiery passionate flame-hair flare & proud stance"],["B2W2_Clair","Alt \u2014 fierce warrior-queen cape snap"],["B2W2_Cynthia","Alt \u2014 poised lethal intensity"]]},{"id":"MERIDIAN_QUENT","label":"Meridian Quent","default":"BW_Cheren","tag":"Suggested 3 Picks","picks":[["BW_Cheren","Pick 1 \u2014 iconic sharp glasses-push & analytical poise"],["B2W2_Colress","Alt \u2014 clinical scientist tablet/device gesture"],["B2W2_Scientist_M","Alt \u2014 crisp lab-coat adjustment"]]},{"id":"HOLLOW_GRUNT_M","label":"Hollow Grunt M","default":"B2W2_Plasma_Grunt_M","tag":"Suggested 3 Picks","picks":[["B2W2_Plasma_Grunt_M","Pick 1 \u2014 sharp hooded rogue challenge"],["B2W2_Roughneck","Alt \u2014 gritty street-rebel intimidation"],["B2W2_Shadow_Triad","Alt \u2014 hooded stealth shift"]]},{"id":"ASHKAAR_EMBER_RIDER","label":"Ashkaar Ember-Rider","default":"B2W2_Brycen-Man","tag":"Suggested 3 Picks","picks":[["B2W2_Brycen-Man","Pick 1 \u2014 dramatic masked flame-cape sweep"],["B2W2_Biker","Alt \u2014 reckless caldera rider swagger"],["B2W2_Blaine","Alt \u2014 scorching desert-fire flair"]]},{"id":"ASHKAAR_SOLDIER","label":"Ashkaar Vanguard Soldier","default":"B2W2_Marshal","tag":"Suggested 3 Picks","picks":[["B2W2_Marshal","Pick 1 \u2014 disciplined martial legion stance"],["B2W2_Chuck","Alt \u2014 battle-hardened warrior brace"],["B2W2_Lt_Surge","Alt \u2014 commanding vanguard posture"]]},{"id":"MERIDIAN_AGENT_M","label":"Meridian Agent M","default":"B2W2_Depot_Agent","tag":"Suggested 3 Picks","picks":[["B2W2_Depot_Agent","Pick 1 \u2014 crisp uniformed agent salute & stance"],["B2W2_Ingo","Alt \u2014 sharp gloved command point"],["B2W2_Policeman","Alt \u2014 disciplined tactical guard"]]},{"id":"WEAVER","label":"Briarwick Silk Weaver","default":"B2W2_Gardenia","tag":"Suggested 3 Picks","picks":[["B2W2_Gardenia","Pick 1 \u2014 warm vibrant nature-artisan cheer"],["B2W2_Maid","Alt \u2014 tidy delicate craftsperson bow"],["B2W2_Erika","Alt \u2014 serene silk-sleeve grace"]]}];
+const V80_PLAN = [{"id":"RIVAL_KESTREL","label":"Rival Kestrel","default":"B2W2_Hugh","tag":"Reuben Pick: Hugh","picks":[["B2W2_Hugh","Reuben Pick \u2014 fierce rival glare & sleeve-tug / fist clench"],["B2W2_Volkner","Alt \u2014 brooding jacket-collar cool rival composure"],["B2W2_Blue","Alt \u2014 sharp confident rival wave"]]},{"id":"LEADER_MAGNUS","label":"Leader Magnus","default":"B2W2_Cheren","tag":"Reuben Pick: Leader Cheren","picks":[["B2W2_Cheren","Reuben Pick \u2014 crisp tie/lapel straighten & calm tactical poise"],["B2W2_Grimsley","Alt \u2014 refined waistcoat elegance & subtle flick"],["B2W2_Steven","Alt \u2014 tailored Steel-master composure"]]},{"id":"LEADER_TAMSIN","label":"Leader Tamsin","default":"B2W2_Elesa","tag":"Reuben Pick: Elesa OR Erika (Both 16p Built)","picks":[["B2W2_Elesa","Option A (16-Page Flipbook) \u2014 dramatic moth-wing silk shawl gather -> wide runway sweep"],["B2W2_Erika","Option B (16-Page Flipbook) \u2014 serene closed-eyes clasp -> graceful welcoming open sleeve"],["B2W2_Burgh","Alt \u2014 artistic Bug-master weaver flourish"]]},{"id":"LARCH","label":"Professor Larch","default":"B2W2_Veteran_F","tag":"Reuben Pick: Boss Trainer Janna (Veteran F)","picks":[["B2W2_Veteran_F","Reuben Pick (Boss Trainer Janna) \u2014 seasoned field-coat veteran & crisp Poke Ball toss"],["B2W2_Lenora","Alt \u2014 sharp scholarly researcher authority"],["B2W2_Jasmine","Alt \u2014 warm dignified field-mentor calm"]]},{"id":"ISENMAR_OFFICER","label":"Isenmar Officer","default":"B2W2_Clay","tag":"Reuben Pick: Leader Clay Variation","picks":[["B2W2_Clay","Reuben Pick \u2014 gruff coat-and-cap commander stance & hat/coat snap"],["B2W2_Pryce","Alt \u2014 hardened veteran Ice-general stoicism"],["B2W2_Byron","Alt \u2014 heavy armored fleet captain fist-set"]]},{"id":"LEADER_ROOK","label":"Leader Rook","default":"B2W2_Marlon","tag":"Reuben Pick: Marlon Variation","picks":[["B2W2_Marlon","Reuben Pick \u2014 athletic laid-back stretch & high-energy grin"],["B2W2_Brawly","Alt \u2014 energetic street-athlete bounce"],["B2W2_Benga","Alt \u2014 electric reckless prodigy energy"]]},{"id":"MERIDIAN_ASHE","label":"Meridian Commander Ashe","default":"B2W2_Colress","tag":"Reuben Pick: Colress","picks":[["B2W2_Colress","Reuben Pick \u2014 clinical glasses/tech calculation with icy precision"],["B2W2_Scientist_F","Alt \u2014 sharp analytical glasses adjustment"],["B2W2_Sabrina","Alt \u2014 cold commanding intellectual glare"]]},{"id":"ASHKAAR_OFFICER","label":"Ashkaar Officer","default":"B2W2_Zinzolin","tag":"Reuben Pick: Zinzolin","picks":[["B2W2_Zinzolin","Reuben Pick \u2014 sweeping military cape command & ruthless captain glare"],["B2W2_Lance","Alt \u2014 regal war-captain cape fling"],["B2W2_Giovanni","Alt \u2014 cold disciplined empire commander"]]},{"id":"MERIDIAN_ADMIN","label":"Meridian Admin","default":"B2W2_Morty","tag":"Reuben Pick: Morty","picks":[["B2W2_Morty","Reuben Pick \u2014 cool composed poised-palm command"],["B2W2_Colress","Alt \u2014 tactical visor/monocle scan"],["B2W2_Emmet","Alt \u2014 crisp uniformed officer point"]]},{"id":"LEADER_NYX","label":"Leader Nyx","default":"B2W2_Shadow_Triad","tag":"Reuben Pick: Plasma Shadow Triad","picks":[["B2W2_Shadow_Triad","Reuben Pick \u2014 silent shadow-ops cloak flourish & lethal poise"],["B2W2_Janine","Alt (Requested Pose) \u2014 swift shinobi shadow-broker stance"],["B2W2_Grimsley","Alt \u2014 sleek dark-type aristocratic cool"]]},{"id":"OCTAVE_VESPER","label":"Octave Vesper","default":"B2W2_N","tag":"Reuben Pick: Pokemon Trainer N","picks":[["B2W2_N","Reuben Pick \u2014 ethereal calm hand-raise & gentle wind-swept hair/scarf"],["B2W2_Caitlin","Alt \u2014 floating ribbon/hair harmonic serenity"],["B2W2_Shauntal","Alt \u2014 poetic contemplative grace"]]},{"id":"OCTAVE_SINGER","label":"Octave Singer","default":"B2W2_Bianca","tag":"Reuben Pick: Bianca","picks":[["B2W2_Bianca","Reuben Pick \u2014 bright expressive upbeat choir energy"],["B2W2_Skyla","Alt \u2014 cheerful musical flourish"],["B2W2_Lass","Alt \u2014 light youthful singer bounce"]]},{"id":"MERIDIAN_MARCHETTI","label":"Meridian Marchetti","default":"B2W2_Cynthia","tag":"Reuben Pick: Cynthia","picks":[["B2W2_Cynthia","Reuben Pick \u2014 supreme composed authority & commanding coat/hair flow"],["B2W2_Clair","Alt \u2014 razor-sharp aristocratic pride"],["B2W2_Sabrina","Alt \u2014 cold unshakable executive control"]]},{"id":"HROTHGAR","label":"Hrothgar","default":"B2W2_Lt_Surge","tag":"Reuben Pick: Lt. Surge","picks":[["B2W2_Lt_Surge","Reuben Pick \u2014 towering war-veteran fist-pump & thunderous presence"],["B2W2_Drayden","Alt (Requested Pose) \u2014 iron-willed bearded warlord arms-fold"],["B2W2_Alder","Alt \u2014 giant wild-maned northern warrior energy"]]},{"id":"ISENMAR_SOLDIER_M","label":"Isenmar Soldier M","default":"B2W2_Winona","tag":"Reuben Pick: Winona Variation","picks":[["B2W2_Winona","Reuben Pick \u2014 wind-swept scarf & poised northern-front command"],["B2W2_Falkner","Alt \u2014 crisp winter-coat guard turn"],["B2W2_Plasma_Grunt_M","Alt \u2014 sharp trooper brace"]]},{"id":"ISENMAR_TRENCHER","label":"Isenmar Trencher","default":"B2W2_Byron","tag":"Reuben Pick: Byron","picks":[["B2W2_Byron","Reuben Pick \u2014 heavy armored trench-sapper stance & steel grit"],["B2W2_WorkerIce","Alt \u2014 winter field-sapper heft"],["B2W2_Roark","Alt (Requested Pose) \u2014 helmet-adjust trench discipline"]]},{"id":"HOLLOW_GRUNT_F","label":"Hollow Grunt F (Female Grunt)","default":"B2W2_Roxanne","tag":"Reuben Pick: Roxanne (All Female Grunts)","picks":[["B2W2_Roxanne","Reuben Pick \u2014 crisp disciplined ready stance & Poke Ball presentation"],["B2W2_Plasma_Grunt_F","Alt \u2014 snappy faction trooper challenge"],["B2W2_Ace_Trainer_F","Alt \u2014 agile scout Poke Ball spin"]]},{"id":"ISENMAR_SOLDIER_F","label":"Isenmar Soldier F (Female Soldier)","default":"B2W2_Roxanne","tag":"Reuben Pick: Roxanne + Winona Alt","picks":[["B2W2_Roxanne","Reuben Pick (Female Soldier) \u2014 crisp disciplined trooper stance"],["B2W2_Winona","Reuben Alt (Isenmar Soldier) \u2014 wind-swept scarf poise"],["B2W2_Plasma_Grunt_F","Alt \u2014 sharp uniformed trooper salute"]]},{"id":"ASHKAAR_SOLDIER_F","label":"Ashkaar Soldier F (Female Soldier)","default":"B2W2_Roxanne","tag":"Reuben Pick: Roxanne (All Female Soldiers)","picks":[["B2W2_Roxanne","Reuben Pick \u2014 disciplined legionnaire ready stance"],["B2W2_Battle_Girl","Alt \u2014 fierce martial warrior guard"],["B2W2_Ace_Trainer_F","Alt \u2014 sharp vanguard flourish"]]},{"id":"MERIDIAN_AGENT_F","label":"Meridian Agent F (Female Agent)","default":"B2W2_Roxanne","tag":"Reuben Pick: Roxanne (All Female Grunts)","picks":[["B2W2_Roxanne","Reuben Pick \u2014 crisp composed operative stance"],["B2W2_Ace_Trainer_F","Alt \u2014 sleek elite agent Poke Ball spin"],["B2W2_Scientist_F","Alt \u2014 tactical visor check"]]},{"id":"MERIDIAN_DIRECTORATE","label":"Meridian Directorate","default":"B2W2_Drayden","tag":"\u2605 DRAYDEN POSE ASSIGNED","picks":[["B2W2_Drayden","\u2605 Requested Pose \u2014 imposing unshakable supreme commander arms-fold to sweep"],["B2W2_Giovanni","Alt \u2014 ruthless syndicate boss authority"],["B2W2_Ghetsis","Alt \u2014 ominous sovereign command"]]},{"id":"LEADER_CORVIN","label":"Leader Corvin (Poison Warden)","default":"B2W2_Janine","tag":"\u2605 JANINE POSE ASSIGNED","picks":[["B2W2_Janine","\u2605 Requested Pose \u2014 swift shinobi/plague-warden poison stance (Koga/Janine mantle!)"],["B2W2_Brycen","Alt \u2014 brooding masked lone-wolf guard"],["B2W2_Shadow_Triad","Alt \u2014 stealth coat cloak-drop"]]},{"id":"WENLOW","label":"Wenlow","default":"B2W2_Wattson","tag":"\u2605 WATTSON POSE ASSIGNED","picks":[["B2W2_Wattson","\u2605 Requested Pose \u2014 warm hearty grandfatherly laugh & welcoming elder energy"],["B2W2_Blaine","Alt \u2014 eccentric wise veteran flair"],["B2W2_Gentleman","Alt \u2014 dignified elder calm"]]},{"id":"LEADER_BASTIAN","label":"Leader Bastian (Mine Warden)","default":"B2W2_Roark","tag":"\u2605 ROARK POSE ASSIGNED","picks":[["B2W2_Roark","\u2605 Requested Pose \u2014 literal miner-helmet & headlamp adjust!"],["B2W2_Wattson","Alt \u2014 hearty veteran miner laugh"],["B2W2_Byron","Alt \u2014 heavy mine-warden grit"]]},{"id":"LEADER_BRANN","label":"Leader Brann (Forge Warden)","default":"B2W2_Drayden","tag":"\u2605 DRAYDEN ALT / FORGE MASTER","picks":[["B2W2_Drayden","\u2605 Requested Pose Alt \u2014 iron-willed bearded forge-master presence"],["B2W2_Chuck","Alt \u2014 powerful blacksmith broad-shouldered stance"],["B2W2_Alder","Alt \u2014 roaring fiery-bearded mentor energy"]]},{"id":"LEADER_ANJA","label":"Leader Anja (Ice Warden)","default":"B2W2_Candice","tag":"Suggested 3 Picks","picks":[["B2W2_Candice","Pick 1 \u2014 lively frost-scarf stance & warm northern spirit"],["B2W2_Pryce","Alt \u2014 calm seasoned Ice-master dignity"],["B2W2_Winona","Alt \u2014 wind-swept winter scarf poise"]]},{"id":"LEADER_ILSA","label":"Leader Ilsa (Psychic Warden)","default":"B2W2_Sabrina","tag":"Suggested 3 Picks","picks":[["B2W2_Sabrina","Pick 1 \u2014 calm telekinetic focus & sharp psychic poise"],["B2W2_Caitlin","Alt \u2014 floating serene psychic aura"],["B2W2_Liza","Alt \u2014 composed focused levitation cue"]]},{"id":"LEADER_SAHAR","label":"Leader Sahar (Desert Warden)","default":"B2W2_Clair","tag":"Suggested 3 Picks","picks":[["B2W2_Clair","Pick 1 \u2014 regal desert-guardian cape authority"],["B2W2_Winona","Alt \u2014 wind-blown desert headscarf flow"],["B2W2_Jasmine","Alt \u2014 serene unwavering oasis guardian"]]},{"id":"LEADER_SIGRUN","label":"Leader Sigrun (Fire Warden)","default":"B2W2_Flannery","tag":"Suggested 3 Picks","picks":[["B2W2_Flannery","Pick 1 \u2014 fiery passionate flame-hair flare & proud stance"],["B2W2_Clair","Alt \u2014 fierce warrior-queen cape snap"],["B2W2_Cynthia","Alt \u2014 poised lethal intensity"]]},{"id":"MERIDIAN_QUENT","label":"Meridian Quent","default":"BW_Cheren","tag":"Suggested 3 Picks","picks":[["BW_Cheren","Pick 1 \u2014 iconic sharp glasses-push & analytical poise"],["B2W2_Colress","Alt \u2014 clinical scientist tablet/device gesture"],["B2W2_Scientist_M","Alt \u2014 crisp lab-coat adjustment"]]},{"id":"HOLLOW_GRUNT_M","label":"Hollow Grunt M","default":"B2W2_Plasma_Grunt_M","tag":"Suggested 3 Picks","picks":[["B2W2_Plasma_Grunt_M","Pick 1 \u2014 sharp hooded rogue challenge"],["B2W2_Roughneck","Alt \u2014 gritty street-rebel intimidation"],["B2W2_Shadow_Triad","Alt \u2014 hooded stealth shift"]]},{"id":"ASHKAAR_EMBER_RIDER","label":"Ashkaar Ember-Rider","default":"B2W2_Brycen-Man","tag":"Suggested 3 Picks","picks":[["B2W2_Brycen-Man","Pick 1 \u2014 dramatic masked flame-cape sweep"],["B2W2_Biker","Alt \u2014 reckless caldera rider swagger"],["B2W2_Blaine","Alt \u2014 scorching desert-fire flair"]]},{"id":"ASHKAAR_SOLDIER","label":"Ashkaar Vanguard Soldier","default":"B2W2_Marshal","tag":"Suggested 3 Picks","picks":[["B2W2_Marshal","Pick 1 \u2014 disciplined martial legion stance"],["B2W2_Chuck","Alt \u2014 battle-hardened warrior brace"],["B2W2_Lt_Surge","Alt \u2014 commanding vanguard posture"]]},{"id":"MERIDIAN_AGENT_M","label":"Meridian Agent M","default":"B2W2_Depot_Agent","tag":"Suggested 3 Picks","picks":[["B2W2_Depot_Agent","Pick 1 \u2014 crisp uniformed agent salute & stance"],["B2W2_Ingo","Alt \u2014 sharp gloved command point"],["B2W2_Policeman","Alt \u2014 disciplined tactical guard"]]},{"id":"WEAVER","label":"Briarwick Silk Weaver","default":"B2W2_Gardenia","tag":"Suggested 3 Picks","picks":[["B2W2_Gardenia","Pick 1 \u2014 warm vibrant nature-artisan cheer"],["B2W2_Maid","Alt \u2014 tidy delicate craftsperson bow"],["B2W2_Erika","Alt \u2014 serene silk-sleeve grace"]]}];
 const V83_PLAN_W2 = [{"id":"CHAMPION_VALEN","label":"Champion Valen","default":"B2W2_Lance","tag":"Wave 2 \u00b7 Champion","picks":[["B2W2_Lance","Pick 1 \u2014 regal Champion cape/coat sweep & sovereign authority"],["B2W2_Steven","Alt \u2014 refined composed Champion Pok\u00e9 Ball stance"],["B2W2_Cynthia","Alt \u2014 unshakable supreme Champion command"]]},{"id":"LEADER_KAITO","label":"Leader Kaito (Fighting Warden)","default":"B2W2_Marshal","tag":"Wave 2 \u00b7 Warden","picks":[["B2W2_Marshal","Pick 1 \u2014 iconic martial-arts dojo kata & fist-clash"],["B2W2_Chuck","Alt \u2014 heavy martial-arts power stance"],["B2W2_Black_Belt","Alt \u2014 crisp dojo focus & combat guard"]]},{"id":"LEADER_MARISOL","label":"Leader Marisol (Water Warden)","default":"B2W2_Misty","tag":"Wave 2 \u00b7 Warden","picks":[["B2W2_Misty","Pick 1 \u2014 spirited coastal Water-warden poise"],["B2W2_Skyla","Alt \u2014 energetic harbor-breeze flourish"],["B2W2_Maylene","Alt \u2014 athletic dockside stance"]]},{"id":"LEADER_ODESSA","label":"Leader Odessa (Flying Warden)","default":"B2W2_Skyla","tag":"Wave 2 \u00b7 Warden","picks":[["B2W2_Skyla","Pick 1 \u2014 lively goggles-aviator flight flourish"],["B2W2_Winona","Alt \u2014 wind-swept sky-warden elegance"],["B2W2_Hilda","Alt \u2014 bold confident adventurer stance"]]},{"id":"LEADER_ROWAN","label":"Leader Rowan (Ground Warden)","default":"B2W2_Clay","tag":"Wave 2 \u00b7 Warden","picks":[["B2W2_Clay","Pick 1 \u2014 hat-tipping seasoned field-warden grit"],["B2W2_Gentleman","Alt \u2014 dignified walking-cane tap & poise"],["B2W2_Veteran_M","Alt \u2014 weathered master composure"]]},{"id":"LEADER_CELESTINE","label":"Leader Celestine (Fairy Warden)","default":"B2W2_Caitlin","tag":"Wave 2 \u00b7 Warden","picks":[["B2W2_Caitlin","Pick 1 \u2014 ethereal floating-hair serenity"],["B2W2_Fantina","Alt \u2014 graceful flowing-gown flourish"],["B2W2_Erika","Alt \u2014 gentle composed elegance"]]},{"id":"LEADER_DORIAN","label":"Leader Dorian (Normal Warden)","default":"B2W2_Wallace","tag":"Wave 2 \u00b7 Warden","picks":[["B2W2_Wallace","Pick 1 \u2014 flamboyant top-hat showman flourish"],["B2W2_Fantina","Alt \u2014 theatrical stage-master bow"],["B2W2_Grimsley","Alt \u2014 suave dandy coin/ball flick"]]},{"id":"LEADER_YSOLDE","label":"Leader Ysolde (Ghost Warden)","default":"B2W2_Shauntal","tag":"Wave 2 \u00b7 Warden","picks":[["B2W2_Shauntal","Pick 1 \u2014 solemn veiled gothic stillness"],["B2W2_Caitlin","Alt \u2014 eerie floating mourning-veil aura"],["B2W2_Sabrina","Alt \u2014 cold haunted focus"]]},{"id":"LEADER_JUNO","label":"Leader Juno (Optional Upgrade)","default":"B2W2_Iris","tag":"Wave 2 \u00b7 Core (Opt-In)","picks":[["B2W2_Iris","Pick 1 \u2014 radiant flowing-hair hero spin"],["B2W2_Cynthia","Alt \u2014 graceful commanding elegance"],["B2W2_Erika","Alt \u2014 serene poised floral grace"]]},{"id":"RIVAL_JUNO","label":"Rival Juno (Optional Upgrade)","default":"B2W2_Rosa","tag":"Wave 2 \u00b7 Rival (Opt-In)","picks":[["B2W2_Rosa","Pick 1 \u2014 bright spirited rival poise"],["B2W2_Bianca","Alt \u2014 warm upbeat rival wave"],["B2W2_Whitney","Alt \u2014 lively cheerful bounce"]]},{"id":"ARCHSEER_DASK","label":"Archseer Dask","default":"B2W2_Ghetsis","tag":"Wave 2 \u00b7 Boss","picks":[["B2W2_Ghetsis","Pick 1 \u2014 ominous robed prophet command"],["B2W2_Sabrina","Alt \u2014 levitating spirit-flame palm"],["B2W2_Morty","Alt \u2014 serene mystic seer poise"]]},{"id":"GILDED_AURELIUS","label":"Gilded King Aurelius","default":"B2W2_Ghetsis","tag":"Wave 2 \u00b7 Boss","picks":[["B2W2_Ghetsis","Pick 1 \u2014 sovereign ancient monarch command"],["B2W2_Lance","Alt \u2014 regal tattered royal cape sweep"],["B2W2_Drayden","Alt \u2014 unyielding crowned king stance"]]},{"id":"MERIDIAN_VOSS","label":"Director Voss","default":"B2W2_Giovanni","tag":"Wave 2 \u00b7 Boss","picks":[["B2W2_Giovanni","Pick 1 \u2014 cold ruthless syndicate director"],["B2W2_Steven","Alt \u2014 tailored suit executive poise"],["B2W2_Grimsley","Alt \u2014 sharp aristocratic flick"]]},{"id":"MERIDIAN_KROLL","label":"Meridian Kroll","default":"B2W2_Volkner","tag":"Wave 2 \u00b7 Boss","picks":[["B2W2_Volkner","Pick 1 \u2014 brooding crimson-lined officer edge"],["B2W2_Cheren","Alt \u2014 crisp disciplined officer command"],["B2W2_Blue","Alt \u2014 sharp confident executive snap"]]},{"id":"HOLLOW_TEO","label":"Hollow Teo","default":"B2W2_N","tag":"Wave 2 \u00b7 Boss","picks":[["B2W2_N","Pick 1 \u2014 wind-swept haunted rebel poise"],["B2W2_Hugh","Alt \u2014 fierce defiant rival glare"],["B2W2_Volkner","Alt \u2014 brooding cloaked composure"]]},{"id":"HOLLOW_ADMIN","label":"Hollow Admin","default":"B2W2_Drayden","tag":"Wave 2 \u00b7 Boss","picks":[["B2W2_Drayden","Pick 1 \u2014 towering tattooed arms-folded powerhouse"],["B2W2_Lt_Surge","Alt \u2014 hulking commander fist-pump"],["B2W2_Roughneck","Alt \u2014 gritty street-bruiser intimidation"]]},{"id":"HOLLOW_MOURNER","label":"Hollow Mourner","default":"B2W2_Shadow_Triad","tag":"Wave 2 \u00b7 Boss","picks":[["B2W2_Shadow_Triad","Pick 1 \u2014 eerie phantom vanish & ambush"],["B2W2_Morty","Alt \u2014 haunting solemn stillness"],["B2W2_Brycen","Alt \u2014 brooding masked sentinel"]]},{"id":"HOLLOW_SABLE","label":"Hollow Sable","default":"B2W2_Janine","tag":"Wave 2 \u00b7 Boss","picks":[["B2W2_Janine","Pick 1 \u2014 swift hooded scout dash-in"],["B2W2_Shadow_Triad","Alt \u2014 stealth cloak drop"],["B2W2_Ace_Trainer_F","Alt \u2014 agile vanguard spin"]]},{"id":"HOLLOW_THISTLE","label":"Hollow Thistle","default":"B2W2_Flannery","tag":"Wave 2 \u00b7 Boss","picks":[["B2W2_Flannery","Pick 1 \u2014 fiery spirited rebel flare"],["B2W2_Clair","Alt \u2014 sharp cloak-whip command"],["B2W2_Battle_Girl","Alt \u2014 scrappy martial stance"]]},{"id":"HOLLOW_WICK","label":"Hollow Wick","default":"B2W2_Brycen","tag":"Wave 2 \u00b7 Boss","picks":[["B2W2_Brycen","Pick 1 \u2014 stoic bandaged-mask hermit"],["B2W2_Pryce","Alt \u2014 weathered silent elder"],["B2W2_Rood","Alt \u2014 robed hermit composure"]]},{"id":"ECHO_MORWEN","label":"Echo of Morwen","default":"B2W2_Shauntal","tag":"Wave 2 \u00b7 Story Boss","picks":[["B2W2_Shauntal","Pick 1 \u2014 melancholic spectral elegance"],["B2W2_Caitlin","Alt \u2014 drifting echo aura"],["B2W2_Sabrina","Alt \u2014 pale eerie stillness"]]},{"id":"PUNK_ZARA","label":"Punk Zara","default":"B2W2_Roxie","tag":"Wave 2 \u00b7 Story","picks":[["B2W2_Roxie","Pick 1 \u2014 bold punk-rock swagger"],["B2W2_Battle_Girl","Alt \u2014 fierce street-brawler guard"],["B2W2_Hilda","Alt \u2014 defiant rebel stance"]]},{"id":"REFLECTION","label":"The Reflection","default":"B2W2_N","tag":"Wave 2 \u00b7 Story Boss","picks":[["B2W2_N","Pick 1 \u2014 uncanny serene mirror-self"],["B2W2_Hilbert","Alt \u2014 protagonist mirror stance"],["B2W2_Shadow_Triad","Alt \u2014 phantom mirror flicker"]]},{"id":"SIDE_CARTER","label":"Traveler Carter","default":"B2W2_Veteran_M","tag":"Wave 2 \u00b7 Story","picks":[["B2W2_Veteran_M","Pick 1 \u2014 seasoned banner-staff wanderer"],["B2W2_Hiker","Alt \u2014 hearty rugged trail energy"],["B2W2_Pok\u00e9mon_Ranger_M","Alt \u2014 keen field-scout stance"]]},{"id":"ASHKAAR_SOLDIER_M","label":"Ashkaar Soldier M","default":"B2W2_Marshal","tag":"Wave 2 \u00b7 Faction","picks":[["B2W2_Marshal","Pick 1 \u2014 disciplined bronze-armored infantry"],["B2W2_Chuck","Alt \u2014 battle-hardened legion flex"],["B2W2_Lt_Surge","Alt \u2014 stern vanguard command"]]},{"id":"ISENMAR_HIRDMAN","label":"Isenmar Hirdman","default":"B2W2_Byron","tag":"Wave 2 \u00b7 Faction","picks":[["B2W2_Byron","Pick 1 \u2014 heavy battle-axe & shield hoist"],["B2W2_Drayden","Alt \u2014 iron-willed nordic guard"],["B2W2_Crasher_Wake","Alt \u2014 roaring northern raider"]]},{"id":"THORNGUARD","label":"Thornguard Sentinel","default":"B2W2_Byron","tag":"Wave 2 \u00b7 Faction","picks":[["B2W2_Byron","Pick 1 \u2014 heavy halberd sentinel hoist"],["B2W2_Veteran_M","Alt \u2014 stalwart forest guard"],["B2W2_Lance","Alt \u2014 proud emerald-cloak sweep"]]},{"id":"THORNWATCH","label":"Thornwatch Scout","default":"B2W2_Pok\u00e9mon_Ranger_M","tag":"Wave 2 \u00b7 Faction","picks":[["B2W2_Pok\u00e9mon_Ranger_M","Pick 1 \u2014 keen hooded woods scout"],["B2W2_Rood","Alt \u2014 quiet cloaked watcher"],["B2W2_Brycen","Alt \u2014 vigilant ranger stance"]]},{"id":"WARDGUARD","label":"Wardguard Paladin","default":"B2W2_Byron","tag":"Wave 2 \u00b7 Faction","picks":[["B2W2_Byron","Pick 1 \u2014 armored halberd salute"],["B2W2_Steven","Alt \u2014 noble white-knight composure"],["B2W2_Lance","Alt \u2014 regal paladin cape sweep"]]},{"id":"CANTOR","label":"Basilica Cantor","default":"B2W2_Rood","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Rood","Pick 1 \u2014 solemn choir-priest poise"],["B2W2_Shauntal","Alt \u2014 open hymnbook recital"],["B2W2_Gentleman","Alt \u2014 dignified clerical calm"]]},{"id":"EMBALMER","label":"Ossaria Embalmer","default":"B2W2_Maid","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Maid","Pick 1 \u2014 crisp apron curtsy & censer sway"],["B2W2_Nurse","Alt \u2014 calm ceremonial poise"],["B2W2_Jasmine","Alt \u2014 gentle solemn grace"]]},{"id":"FOREMAN","label":"Mine Foreman","default":"B2W2_Worker","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Worker","Pick 1 \u2014 authentic mine foreman grit"],["B2W2_Roark","Alt \u2014 hard-hat adjust & point"],["B2W2_Byron","Alt \u2014 heavy pickaxe hoist"]]},{"id":"GILDER_AUTOMATON","label":"Gilder Automaton","default":"B2W2_Mecha_Cop","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Mecha_Cop","Pick 1 \u2014 mechanical clockwork salute"],["B2W2_Crasher_Wake","Alt \u2014 heavy metallic power stomp"],["B2W2_Chuck","Alt \u2014 sturdy construct guard"]]},{"id":"HARPOONER","label":"Isenmar Harpooner","default":"B2W2_Fisherman","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Fisherman","Pick 1 \u2014 authentic maritime harpoon poise"],["B2W2_WorkerIce","Alt \u2014 frosty sea-hunter grit"],["B2W2_Byron","Alt \u2014 heavy harpoon hoist"]]},{"id":"LAMP_RUNNER","label":"Lumen Lamp-Runner","default":"B2W2_Benga","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Benga","Pick 1 \u2014 high-energy lantern sprint pose"],["B2W2_Pok\u00e9mon_Ranger_F","Alt \u2014 agile trail courier"],["B2W2_Skyla","Alt \u2014 lively cheerful wave"]]},{"id":"LANTERN_ACOLYTE","label":"Lantern Acolyte","default":"B2W2_Morty","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Morty","Pick 1 \u2014 calm mystic lantern poise"],["B2W2_Psychic_M","Alt \u2014 focused acolyte gesture"],["B2W2_Cheren","Alt \u2014 crisp scholarly composure"]]},{"id":"MOON_BROKER","label":"Moon Broker","default":"B2W2_Grimsley","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Grimsley","Pick 1 \u2014 iconic aristocrat gold-coin flip!"],["B2W2_Wallace","Alt \u2014 suave high-society flourish"],["B2W2_Giovanni","Alt \u2014 cool syndicate broker"]]},{"id":"STREAMER","label":"Holocast Streamer","default":"B2W2_Elesa","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Elesa","Pick 1 \u2014 flashy star-idol runway pose"],["B2W2_Lass","Alt \u2014 bubbly energetic stream wave"],["B2W2_Whitney","Alt \u2014 upbeat idol bounce"]]},{"id":"SUMP_BARON","label":"Sump Baron","default":"B2W2_Ghetsis","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Ghetsis","Pick 1 \u2014 sinister underbelly boss"],["B2W2_Roughneck","Alt \u2014 gritty sump-gang swagger"],["B2W2_Zinzolin","Alt \u2014 menacing trenchcoat hunch"]]},{"id":"WELL_KEEPER","label":"Oasis Well-Keeper","default":"B2W2_Rood","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Rood","Pick 1 \u2014 wise desert-staff sage poise"],["B2W2_Blaine","Alt \u2014 seasoned desert elder flair"],["B2W2_Pryce","Alt \u2014 calm ancient guardian"]]},{"id":"WYRM_RIDER","label":"Ashkaar Wyrm-Rider","default":"B2W2_Lance","tag":"Wave 2 \u00b7 Class","picks":[["B2W2_Lance","Pick 1 \u2014 proud dragon-rider command"],["B2W2_Benga","Alt \u2014 fiery dragon-tamer energy"],["B2W2_Ace_Trainer_M","Alt \u2014 sharp ace-rider Pok\u00e9 Ball toss"]]}];
-const V82_BUILT_SET = new Set(["ASHKAAR_EMBER_RIDER__B2W2_Biker","ASHKAAR_EMBER_RIDER__B2W2_Blaine","ASHKAAR_EMBER_RIDER__B2W2_Brycen-Man","ASHKAAR_OFFICER__B2W2_Giovanni","ASHKAAR_OFFICER__B2W2_Lance","ASHKAAR_OFFICER__B2W2_Zinzolin","ASHKAAR_SOLDIER_F__B2W2_Roxanne","ASHKAAR_SOLDIER__B2W2_Chuck","ASHKAAR_SOLDIER__B2W2_Lt_Surge","ASHKAAR_SOLDIER__B2W2_Marshal","HOLLOW_GRUNT_F__B2W2_Roxanne","HOLLOW_GRUNT_M__B2W2_Plasma_Grunt_M","HOLLOW_GRUNT_M__B2W2_Roughneck","HOLLOW_GRUNT_M__B2W2_Shadow_Triad","HROTHGAR__B2W2_Alder","HROTHGAR__B2W2_Drayden","HROTHGAR__B2W2_Lt_Surge","ISENMAR_OFFICER__B2W2_Byron","ISENMAR_OFFICER__B2W2_Clay","ISENMAR_OFFICER__B2W2_Pryce","ISENMAR_SOLDIER_F__B2W2_Roxanne","ISENMAR_SOLDIER_F__B2W2_Winona","ISENMAR_SOLDIER_M__B2W2_Winona","ISENMAR_TRENCHER__B2W2_Byron","LARCH__B2W2_Jasmine","LARCH__B2W2_Lenora","LARCH__B2W2_Veteran_F","LEADER_ANJA__B2W2_Candice","LEADER_ANJA__B2W2_Pryce","LEADER_ANJA__B2W2_Winona","LEADER_BASTIAN__B2W2_Byron","LEADER_BASTIAN__B2W2_Roark","LEADER_BASTIAN__B2W2_Wattson","LEADER_BRANN__B2W2_Alder","LEADER_BRANN__B2W2_Chuck","LEADER_BRANN__B2W2_Drayden","LEADER_CORVIN__B2W2_Brycen","LEADER_CORVIN__B2W2_Janine","LEADER_CORVIN__B2W2_Shadow_Triad","LEADER_ILSA__B2W2_Caitlin","LEADER_ILSA__B2W2_Liza","LEADER_ILSA__B2W2_Sabrina","LEADER_MAGNUS__B2W2_Cheren","LEADER_MAGNUS__B2W2_Grimsley","LEADER_MAGNUS__B2W2_Steven","LEADER_NYX__B2W2_Grimsley","LEADER_NYX__B2W2_Janine","LEADER_NYX__B2W2_Shadow_Triad","LEADER_ROOK__B2W2_Benga","LEADER_ROOK__B2W2_Brawly","LEADER_ROOK__B2W2_Marlon","LEADER_SAHAR__B2W2_Clair","LEADER_SAHAR__B2W2_Jasmine","LEADER_SAHAR__B2W2_Winona","LEADER_SIGRUN__B2W2_Clair","LEADER_SIGRUN__B2W2_Cynthia","LEADER_SIGRUN__B2W2_Flannery","LEADER_TAMSIN__B2W2_Burgh","LEADER_TAMSIN__B2W2_Elesa","LEADER_TAMSIN__B2W2_Erika","MERIDIAN_ADMIN__B2W2_Colress","MERIDIAN_ADMIN__B2W2_Emmet","MERIDIAN_ADMIN__B2W2_Morty","MERIDIAN_AGENT_F__B2W2_Ace_Trainer_F","MERIDIAN_AGENT_F__B2W2_Roxanne","MERIDIAN_AGENT_F__B2W2_Scientist_F","MERIDIAN_AGENT_M__B2W2_Depot_Agent","MERIDIAN_AGENT_M__B2W2_Ingo","MERIDIAN_AGENT_M__B2W2_Policeman","MERIDIAN_ASHE__B2W2_Colress","MERIDIAN_ASHE__B2W2_Sabrina","MERIDIAN_ASHE__B2W2_Scientist_F","MERIDIAN_DIRECTORATE__B2W2_Drayden","MERIDIAN_DIRECTORATE__B2W2_Ghetsis","MERIDIAN_DIRECTORATE__B2W2_Giovanni","MERIDIAN_MARCHETTI__B2W2_Clair","MERIDIAN_MARCHETTI__B2W2_Cynthia","MERIDIAN_QUENT__B2W2_Colress","MERIDIAN_QUENT__B2W2_Scientist_M","MERIDIAN_QUENT__BW_Cheren","OCTAVE_SINGER__B2W2_Bianca","OCTAVE_SINGER__B2W2_Lass","OCTAVE_SINGER__B2W2_Skyla","OCTAVE_VESPER__B2W2_Caitlin","OCTAVE_VESPER__B2W2_N","OCTAVE_VESPER__B2W2_Shauntal","RIVAL_KESTREL_YOUNG__B2W2_Benga","RIVAL_KESTREL_YOUNG__B2W2_Hilbert","RIVAL_KESTREL_YOUNG__B2W2_Hugh","RIVAL_KESTREL__B2W2_Blue","RIVAL_KESTREL__B2W2_Hugh","RIVAL_KESTREL__B2W2_Volkner","WEAVER__B2W2_Erika","WEAVER__B2W2_Gardenia","WEAVER__B2W2_Maid","WENLOW__B2W2_Blaine","WENLOW__B2W2_Gentleman","WENLOW__B2W2_Wattson"]);
+const V85_ORIGINAL = {"RIVAL_KESTREL":{"title":"Raptor-Coat Collar & Keystone Glint","beat":"P1-5: Tightens mother's oversized coat collar & clutches Keystone ring at his chest -> P6-11: Snaps arm out as split raptor coat-tails whip wide -> P12-16: Sharp glare, crimson feather pin glinting.","lore":"Morwen's black split-tail coat + Keystone Ring \u2014 haunted drive masked as fierce rival pride."},"LEADER_MAGNUS":{"title":"Pocket Watch Snap & Steel Fingers","beat":"P1-5: Checks open brass pocket watch in steel prosthetic left hand -> P6-10: Snaps lid shut with metallic click -> P11-16: Raises Pok\u00e9 Ball cleanly in right hand, iron-calm gaze.","lore":"Tidewatch Harbor master \u2014 prosthetic steel left hand & obsessive punctuality."},"LEADER_TAMSIN":{"title":"Moth-Wing Shawl Unfurl","beat":"P1-5: Gently gathers her grandmother's eyespot shawl across her chest -> P6-11: Sweeps arms outward so the silk moth-wings billow wide -> P12-16: Settles into calm weaver poise, ink-stained fingers poised.","lore":"Briarwick Loomhouse \u2014 heirloom eyespot moth shawl & measured artisan grace."},"LARCH":{"title":"Kelp-Tea Steam & Glasses Drop","beat":"P1-5: Holds steaming tin mug of green kelp tea, peering over chained glasses -> P6-11: Lowers mug to hip & nudges glasses down nose with a sly field-researcher grin -> P12-16: Long grey braid settles as she flicks a Pok\u00e9 Ball.","lore":"Sharp-eyed Velmora professor \u2014 green kelp tea, chained spectacles & zero patience for nonsense."},"ISENMAR_OFFICER":{"title":"Spyglass Collapse & Naval Salute","beat":"P1-5: Lowers brass spyglass from eye -> P6-10: Collapses spyglass into palm with crisp snap -> P11-16: Tightens fur-trimmed fleet coat into a razor-straight northern naval salute.","lore":"Lean, frost-hardened Isenmar fleet commander \u2014 crisp discipline, zero bulky bloat."},"LEADER_ROOK":{"title":"Rotom-Flash Spark & Hood Flip","beat":"P1-5: Taps glowing holo-jacket wrist while bouncing a Pok\u00e9 Ball off his knuckles -> P6-11: Electric spark pops as he pops his plain hood back & points two fingers -> P12-16: Cocky half-smirk, leaning cool.","lore":"Lumen Spire \u2014 rebellious tech prodigy with bleached undercut & Rotom drone flair."},"MERIDIAN_ASHE":{"title":"Cyan Visor Lock-On","beat":"P1-5: Reads cold glowing data-slate at chest height, eyes calm and unreadable -> P6-10: Taps temple visor; a crisp cyan scan-glint sweeps across the lens -> P11-16: Snaps slate behind back and levels an icy commanding gaze.","lore":"Razor-sharp Meridian field commander \u2014 clinical poise, zero goofy scientist expressions."},"ASHKAAR_OFFICER":{"title":"Caldera Helm Tuck & Iron Salute","beat":"P1-5: Rests scarred bronze helm tightly under left arm -> P6-10: Slams armored right gauntlet over heart in Ashkaar legion salute -> P11-16: Crimson caldera cape billows as he draws a Pok\u00e9 Ball.","lore":"Volcanic legion commander \u2014 battle-scarred discipline and Roman-caldera pride."},"MERIDIAN_ADMIN":{"title":"Hologram Readout Dismiss","beat":"P1-5: Two gloved fingers hover beside glowing cyan eyepiece -> P6-10: Smooth sideways swipe dismisses floating data glint -> P11-16: Gold-epaulet coat settles into aloof corporate superiority.","lore":"High-ranking Meridian executive \u2014 detached, immaculate, algorithm-cold."},"LEADER_NYX":{"title":"Moon-Smoke Veil Part","beat":"P1-5: Half-turned in a curl of violet undercity smoke, crescent earring gleaming -> P6-11: Sweeps shadowed coat hem aside in a silent glide, spinning a moon-silver Pok\u00e9 Ball -> P12-16: Sly amber-and-silver eyes lock onto you.","lore":"Undercity information queen \u2014 effortless shadow-ops aura without flashy anime gimmicks."},"OCTAVE_VESPER":{"title":"Prism-Chord Downbeat","beat":"P1-5: Eyes closed, fingers poised as if hearing a distant choir -> P6-11: Lifts both hands in a graceful conductor's crescendo as rainbow scarf ribbons float upward -> P12-16: Holds radiant calm, scarf drifting slowly.","lore":"Glassfall Prism Choir conductor \u2014 harmony made visible through gesture and ribbon flow."},"OCTAVE_SINGER":{"title":"Crescendo Curtsy & Ribbon Lift","beat":"P1-5: Gentle intake breath with slight ease-in dip -> P6-11: Rises into a radiant high-note pose, choir ribbon arcing gracefully overhead -> P12-16: Warm joyful smile, hand over heart.","lore":"Devoted Prism Choir vocalist \u2014 musical phrasing with smooth flipbook ease-in/out."},"MERIDIAN_MARCHETTI":{"title":"Black-Glove Cuff Straighten","beat":"P1-5: Stands rigid in dark ex-Wardguard coat, straightening left leather cuff -> P6-10: Smoothly tugs glove taut with zero wasted motion -> P11-16: Raises one open gloved hand in an icy 'halt' command.","lore":"Ex-Wardguard Security Directorate chief \u2014 austere military restraint, terrifyingly composed."},"HROTHGAR":{"title":"Dragon-Lord War-Cape Throw","beat":"P1-5: Grips fur-trimmed crimson war-cape at shoulder, scarred jaw set -> P6-11: Flings cape back in a heavy arc and slams armored fist into open palm -> P12-16: Towers wide-chested in unyielding Dominar fury.","lore":"Dominar of Ashkaar \u2014 towering, scarred warlord energy that owns the whole screen."},"ISENMAR_SOLDIER_M":{"title":"Frost-Scarf Snap & Brace","beat":"P1-5: Brushes sleet from wool shoulder guard -> P6-10: Snaps heavy northern coat collar upright -> P11-16: Plants winter boots wide in disciplined garrison guard.","lore":"Isenmar winter infantry \u2014 stoic frontier resilience against perpetual snow."},"ISENMAR_TRENCHER":{"title":"Trench-Shovel Ground Plant","beat":"P1-5: Grips heavy iron trench shovel diagonally across chest -> P6-10: Drives flat shovel blade straight down into snow with a solid weight-shift thud -> P11-16: Leans calmly on handle, armored visor steady.","lore":"Heavy sapper unit \u2014 grounded, industrial weight (clean vertical plant, no awkward sideways tilt!)."},"HOLLOW_GRUNT_F":{"title":"Cloak-Hood Flash & Ball Draw","beat":"P1-5: Hunched low in tattered Hollow cloak, shadow masking eyes -> P6-10: Flips hood edge back with a sharp smirk -> P11-16: Extends scratched Pok\u00e9 Ball boldly in front of her.","lore":"Scrappy Hollow insurgent \u2014 streetwise defiance beneath rags."},"ISENMAR_SOLDIER_F":{"title":"Northern Garrison Spear-Salute","beat":"P1-5: Stands briskly at attention in blue-trimmed fur cloak -> P6-10: Crisp cross-chest gauntlet salute as wind catches her scarf -> P11-16: Drops hand to hip Pok\u00e9 Ball, sharp watchful eyes.","lore":"Distinct from Roxanne \u2014 disciplined winter soldier bearing, crisp military rhythm."},"ASHKAAR_SOLDIER_F":{"title":"Bronze Bracer Clash","beat":"P1-5: Raises bronze-plated forearms into tight guard -> P6-10: Clashes bracers twice in a fierce caldera war-beat -> P11-16: Steps forward into aggressive spear-vanguard stance, crimson sash flaring.","lore":"Fierce Ashkaar legionnaire \u2014 martial fire & proud combat cadence instead of schoolgirl pose."},"MERIDIAN_AGENT_F":{"title":"Earpiece Sync & Clip Draw","beat":"P1-5: Presses two fingers to glowing cyan comms earpiece -> P6-10: Crisp tactical nod as visor catches light -> P11-16: Unclips sleek Pok\u00e9 Ball from belt in one fluid covert sweep.","lore":"Elite Meridian field operative \u2014 sleek espionage precision."},"MERIDIAN_DIRECTORATE":{"title":"High-Command Armband Decree","beat":"P1-5: Hands clasped sternly behind back in immaculate long coat -> P6-11: Steps forward into full silhouette, raising crimson-armband arm in an uncompromising decree -> P12-16: Cyan visor glows ice-cold.","lore":"Top-tier Meridian authority \u2014 authoritarian stillness that hits harder than shouting."},"LEADER_CORVIN":{"title":"Plague-Mask Venom Swirl","beat":"P1-5: Tilts herb-stuffed plague-beak mask curiously while holding a violet apothecary vial -> P6-11: Unstoppers and swirls glowing purple tincture so vapor curls past his mask -> P12-16: Thumbs cork shut with eerie bedside calm.","lore":"Mirefen gaunt apothecary \u2014 unsettling medical precision, way more iconic than ninja jumps."},"WENLOW":{"title":"Clumsy Bandage-Tin Catch!","beat":"P1-5: Reaches for belt Pok\u00e9 Ball and accidentally knocks his brass bandage tin airborne -> P6-11: Scrambles with flailing arms, barely snatching it back with a sheepish grin -> P12-16: Straightens apron and bravely thrusts Pok\u00e9 Ball forward!","lore":"17yo clumsy warm-hearted apprentice \u2014 instant fan-favorite charm that screams Wenlow's story arc."},"LEADER_BASTIAN":{"title":"Deep-Seam Headlamp Tap","beat":"P1-5: Knocks clay pipe gently against boot heel -> P6-10: Taps brass miner's helmet; headlamp flares warm amber -> P11-16: Squares massive weathered hands with a hearty Cragholm chuckle.","lore":"74yo Cragholm deep-seam veteran \u2014 warm granite strength & mining pride."},"LEADER_BRANN":{"title":"Sovereign's Hand Sleeve-Roll","beat":"P1-5: Adjusts heavy leather forge apron, braided beard resting over chest -> P6-11: Rolls sleeves back over soot-stained forearms and clenches anvil-heavy fists -> P12-16: Plants stance like hammered steel.","lore":"63yo Cindervault forge-master ('The Sovereign's Hand') \u2014 raw smithing dignity."},"LEADER_ANJA":{"title":"Rimeholt Gale Catch","beat":"P1-5: Stands serene in thick Mamoswine-hide coat -> P6-11: A northern gust whips her single ice-blue scarf cleanly sideways as she steadies it with one hand -> P12-16: Plants fur boots firm with matriarchal warmth.","lore":"Rimeholt elder matriarch \u2014 quiet endurance against blizzards."},"LEADER_ILSA":{"title":"Earmuff Lift & Floating Stylus","beat":"P1-5: Eyes half-closed behind noise-cancelling earmuffs, silver-blonde bun spotless -> P6-11: Gently tilts one earmuff back an inch to listen as her pencil levitates faintly beside her palm -> P12-16: Soft psychic shimmer, serene focus.","lore":"Lucent Athenaeum Provost \u2014 sensory-sensitive genius with effortless telekinetic calm."},"LEADER_SAHAR":{"title":"Sand-Scroll Brush & Spectacle Glint","beat":"P1-5: Brushes golden desert dust off a rolled ancient stone rubbing -> P6-10: Tucks scroll into satchel as desert wind lifts her sand keffiyeh -> P11-16: Pushes wire spectacles up nose with scholarly warmth.","lore":"58yo Duneholt archaeologist \u2014 dignified desert scholar, far truer to canon than Clair's whip-strut."},"LEADER_SIGRUN":{"title":"Wyrm-Gauntlet Heat Shimmer","beat":"P1-5: Grips lacquered dragonhide forearm, burn scars visible beneath rolled cuff -> P6-11: Whips crimson-lined cloak & red braid over shoulder as faint ember-shimmer rises off her gauntlet -> P12-16: Fierce, proud Wyrmrest glare.","lore":"29yo burn-scarred Dragon Warden \u2014 controlled volcanic intensity, not bouncy Flannery panic."},"MERIDIAN_QUENT":{"title":"Memory-Disc Finger Spin","beat":"P1-5: Pushes round glasses up with a manic giggle -> P6-11: Spins a glowing Meridian Memory Disc across his knuckles like a twisted stage trick -> P12-16: Snatches it upright with wide unhinged eyes.","lore":"Amoral Meridian Head of R&D \u2014 creepy playful genius."},"HOLLOW_GRUNT_M":{"title":"Scarf-Mask Tug & Street Guard","beat":"P1-5: Pulls frayed collar mask up over chin -> P6-10: Rolls neck & shifts weight forward -> P11-16: Raises battered Pok\u00e9 Ball in a gritty street-fighter guard.","lore":"Underground Hollow foot-soldier \u2014 desperate, scrappy rebellion."},"ASHKAAR_EMBER_RIDER":{"title":"Caldera Crouch & Ember-Cloak Snap","beat":"P1-5: Drops into a low wind-braced scout crouch, mask visor gleaming -> P6-11: Springs upright as ember-hemmed cloak snaps outward like leaping sparks -> P12-16: Ready-to-strike forward lean.","lore":"Masked volcanic outrider \u2014 agile desert-lava scout energy, zero old-man Blaine vibes."},"ASHKAAR_SOLDIER":{"title":"Legion Shield-Thump Cadence","beat":"P1-5: Locks heavy bronze shoulder-plate forward -> P6-10: Drives armored fist twice against chestplate in war-drum cadence -> P11-16: Lowers chin into immovable vanguard readiness.","lore":"Ashkaar frontline infantry \u2014 intimidating disciplined legionnaire."},"MERIDIAN_AGENT_M":{"title":"Tac-Visor Drop & Clip Draw","beat":"P1-5: Stands ramrod-straight in pressed Meridian tactical coat -> P6-10: Flicks wrist to activate cyan visor readout -> P11-16: Smooth clinical Pok\u00e9 Ball presentation at chest height.","lore":"Modern Meridian security operative \u2014 sleek black-ops polish instead of train conductor."},"WEAVER":{"title":"Silk-Shuttle Tuck & Warm Welcome","beat":"P1-5: Finishes winding a glimmering silk thread onto her wooden shuttle -> P6-10: Tucks shuttle neatly into apron belt -> P11-16: Opens hands warmly with a proud Briarwick craftsman smile.","lore":"Briarwick Silk Weaver \u2014 cozy artisan charm with authentic loom props."},"CHAMPION_VALEN":{"title":"Crystallized Arm Conceal & Sovereign Rise","beat":"P1-5: Briefly presses right hand over his stiff grey-gloved left arm beneath his cloak -> P6-11: Draws himself to full Sovereign height as his mantle sweeps effortlessly back -> P12-16: Quiet, weathered majesty.","lore":"Velmora's enduring Champion hiding creeping crystallization \u2014 heartbreaking noble weight."},"LEADER_KAITO":{"title":"Five-Ball Clip & Cedar Dojo Breath","beat":"P1-5: Steadily exhales in calm upright stillness, gi sash gently shifting -> P6-11: Sinks sharply into a grounded cedar-dojo fighting stance, open palm forward, fist chambered -> P12-16: Unblinking 'Stand up. Again.' intensity.","lore":"Kaito's dojo master discipline \u2014 pure martial focus, zero over-the-top flexing."},"LEADER_MARISOL":{"title":"Ebbmouth Sleeve-Roll & Deck Brace","beat":"P1-5: Laughs heartily while yanking her dock-Warden cuffs up past her elbows -> P6-11: Plants boots wide like bracing against a crashing harbor wave -> P12-16: Fist on hip, salty sea-wind tousling hair.","lore":"Boisterous Ebbmouth Water Warden \u2014 warm foghorn charisma & dockworker toughness."},"LEADER_ODESSA":{"title":"Storm-Goggles Drop & Courier Grin","beat":"P1-5: Gale whips her courier scarf high as she reaches for her forehead goggles -> P6-10: Snaps aviator goggles down briefly (or rests them over her forehead scar) with a fearless grin -> P11-16: Throws Pok\u00e9 Ball skyward & catches it.","lore":"Reckless high-altitude Sky Warden \u2014 pure adrenaline & wind motion."},"LEADER_ROWAN":{"title":"Lily-Hat Tip & Gardener's Staff","beat":"P1-5: Stands gently leaning on his wooden staff in soil-stained gloves -> P6-10: Tips his wide-brim hat (white lily trembling softly) -> P11-16: Steps calmly forward, concealing deeper steel beneath warm grandfatherly poise.","lore":"Gentle Ground Warden hiding a heavy secret \u2014 understated dignity with iconic lily hat."},"LEADER_CELESTINE":{"title":"Moth-Silk Petal Drift","beat":"P1-5: Barefoot twilight sway, eyes luminous and still -> P6-11: Raises flowing moth-silk sleeves as tiny luminescent petals drift softly past her hands -> P12-16: Serene Fairy-oath poise.","lore":"Ethereal Gloaming Fairy Warden \u2014 dreamlike, slightly uncanny beauty."},"LEADER_DORIAN":{"title":"Playhouse Cane-Spin & Spotlight Bow","beat":"P1-5: Twirls silver-topped playhouse cane deftly between gloved fingers -> P6-11: Sweeps velvet top hat off into a grand theatrical bow -> P12-16: Snaps upright, hat back on, pointing straight at the camera!","lore":"Showstopping Normal Warden \u2014 pure velvet-curtain theater magnetism."},"LEADER_YSOLDE":{"title":"Chapel Lantern Raise","beat":"P1-5: Bowed softly beneath black mourning lace -> P6-11: Slowly lifts her ever-lit chapel lantern as ghostly pale flame illuminates her veil -> P12-16: Silent solemn gaze through the lace.","lore":"Ossaria Ghost Warden \u2014 tender grief & quiet gothic grace."},"LEADER_JUNO":{"title":"Ever-Bloom Wreath & Seed-Sachet Flutter","beat":"P1-5: Straightens her slightly tilted Ever-Bloom flower wreath -> P6-11: Bright twirl sends two colorful seed-packet ribbons fluttering from her satchel -> P12-16: Radiant, determined Warden fist-pump!","lore":"Juno at full bloom \u2014 warm, bright, and earned confidence."},"RIVAL_JUNO":{"title":"Gardening-Glove Cheer & Satchel Hop","beat":"P1-5: Tugs on green gardening glove with a cheerful bounce -> P6-10: Gives an encouraging two-finger wave as her flower wreath bobs -> P11-16: Holds Pok\u00e9 Ball up brightly, ready to grow alongside you.","lore":"Early-journey Juno \u2014 upbeat warmth & approachable rival charm."},"ARCHSEER_DASK":{"title":"Mirror-Flame Manifest","beat":"P1-5: Stands eerily motionless in Veiled Synod robes -> P6-11: Parts layered sleeve slowly as a cold azure mirror-flame rises from his open upturned palm -> P12-16: Still prophetic gaze, flame pulsing softly.","lore":"Mirror-speaking Synod prophet \u2014 uncanny stillness paired with surreal blue light."},"GILDED_AURELIUS":{"title":"Gilded Scepter Decree","beat":"P1-5: Ancient crowned silhouette draped in tattered gold cloth -> P6-11: Slowly raises heavy gold-chained hand/scepter as faint gilded dust sheds from his cloak -> P12-16: Tragic, immovable monarch authority.","lore":"The Gilded King \u2014 slow, monumental weight of centuries."},"MERIDIAN_VOSS":{"title":"Linesman's Mug Sip & Sunburst Flash","beat":"P1-5: Takes a calm, unhurried sip from his chipped linesman's ceramic mug in an immaculate bespoke suit -> P6-11: Lowers mug smoothly to his side, catching light off his gold sunburst lapel pin -> P12-16: Polite, chilling smile.","lore":"Director Voss \u2014 the contrast of a chipped working-man's mug and ruthless billionaire poise is pure gold."},"MERIDIAN_KROLL":{"title":"Splitter Keycard Flip","beat":"P1-5: Tilts head with an easy, disarming smirk -> P6-11: Flips a crimson-striped Meridian Splitter keycard effortlessly into the air and catches it between two fingers -> P12-16: Ice-cold eyes betraying her cheerful mask.","lore":"Meridian's smooth saboteur \u2014 charming surface, razor edge underneath."},"HOLLOW_TEO":{"title":"Dock-Kid Cloak Pull & Scarred Fist","beat":"P1-5: Tugs frayed rebel cloak collar tight against wind -> P6-10: Clenches bruised dock-kid fist at chest height -> P11-16: Fierce, haunted glare as he whips out his Pok\u00e9 Ball.","lore":"Fiery Ebbmouth dock rebel \u2014 raw heart & hard-won grit."},"HOLLOW_ADMIN":{"title":"Knuckle-Crack & Shoulder Roll","beat":"P1-5: Towers broad-shouldered, flexing tattooed forearms -> P6-10: Cracks knuckles deliberately across chest -> P11-16: Rolls shoulders forward into intimidating brawler loom.","lore":"Heavy Hollow enforcer \u2014 pure physical menace."},"HOLLOW_MOURNER":{"title":"Ash-Bark Mask Tilt","beat":"P1-5: Completely still behind carved ash-bark Ogerpon-style mask -> P6-11: Slowly tilts masked head 15 degrees as frayed mourning strips drift & a burn-scarred palm rises -> P12-16: Chilling silent stillness.","lore":"The Mourner \u2014 eerie, quiet horror that doesn't need big jumps to give chills."},"HOLLOW_SABLE":{"title":"Shadow-Step Finger Snap","beat":"P1-5: Hooded silhouette emerges from a half-turn shadow step -> P6-10: Snaps gloved fingers crisply once -> P11-16: Smooth covert readiness, cloak settling whisper-quiet.","lore":"Hollow covert infiltrator \u2014 sleek, quiet, lethal."},"HOLLOW_THISTLE":{"title":"Iron Weaver's Shears Clack!","beat":"P1-5: Hunched Briarwick ex-weaver raising oversized iron fabric shears -> P6-10: Snaps shear blades open and shut once with a vicious metallic CLACK -> P11-16: Fierce bitter glare over the blades.","lore":"Hollow Pallbearer Thistle \u2014 her oversized weaver's shears are her most unforgettable visual hook."},"HOLLOW_WICK":{"title":"Defrocked Choir Prayer Bow","beat":"P1-5: Gently bows bandaged one-eyed head, palms pressed in a quiet Choir hymn gesture -> P6-11: Slowly parts hands, lifting a weathered Pok\u00e9 Ball with solemn compassion -> P12-16: Calm sorrowful resolve.","lore":"Gentle defrocked Choir elder \u2014 tragic grace that contrasts the violent Pallbearers."},"ECHO_MORWEN":{"title":"Sealed Letter Fade-In","beat":"P1-5: Faint spectral silhouette clutching a wax-sealed letter to her heart -> P6-11: Gently resolves into crisp focus as pale wind ripples her hair & coat -> P12-16: Tender, heartbreaking stillness.","lore":"Kestrel's lost mother \u2014 quiet emotional devastation."},"PUNK_ZARA":{"title":"Boot-Kick & Studded Collar Flick","beat":"P1-5: Shifts weight with a swaggering boot scuff -> P6-10: Flicks studded jacket collar up and flashes a wild challenge grin -> P11-16: Throws up a reckless rock-on gesture.","lore":"Rebellious street punk \u2014 loud, messy, unstoppable energy."},"REFLECTION":{"title":"Uncanny Mirror Tilt","beat":"P1-5: Stands in razor-sharp monochrome symmetry -> P6-11: Tilts head in eerie clockwork mirror-motion while lifting an inverted pale Pok\u00e9 Ball -> P12-16: Holds uncanny twin gaze.","lore":"Your mirrored self \u2014 minimalist symmetry makes it deeply unsettling."},"SIDE_CARTER":{"title":"Banner-Staff Earth Plant","beat":"P1-5: Shifts tall wind-torn banner staff from shoulder -> P6-10: Plants iron butt-spike solidly into the ground as banner cloth ripples -> P11-16: Warm weathered traveler's nod.","lore":"Wandering chronicler Carter \u2014 mythic road-worn presence."},"ASHKAAR_SOLDIER_M":{"title":"Caldera Fist-Over-Heart","beat":"P1-5: Squares bronze breastplate -> P6-10: Strikes armored gauntlet crisply against heart -> P11-16: Shifts into battle-ready infantry guard.","lore":"Ashkaar rank-and-file soldier \u2014 sharp disciplined unity."},"ISENMAR_HIRDMAN":{"title":"Battle-Axe & Round-Shield Hoist","beat":"P1-5: Grips northern beard-axe low against wooden round shield -> P6-10: Hoists axe head briefly to shoulder with a crisp shield tap -> P11-16: Stands like a northern shield-wall.","lore":"Elite Isenmar household guard \u2014 heavy Viking-frontier presence."},"THORNGUARD":{"title":"Emerald Halberd Ground-Tap","beat":"P1-5: Upright forest sentinel gripping tall halberd -> P6-10: Lifts & taps halberd shaft firmly once as emerald cloak ripples -> P11-16: Unwavering guardian stance.","lore":"Briarwick / Silkwood protector \u2014 noble woodland knight."},"THORNWATCH":{"title":"Hooded Scout Crouched Scan","beat":"P1-5: Scans horizon beneath forest-green cowl -> P6-10: Drops lightly into coiled ranger footing -> P11-16: Readies Pok\u00e9 Ball cleanly from belt quiver.","lore":"Woodland recon tracker \u2014 alert, nimble, zero wasted frames."},"WARDGUARD":{"title":"White-Knight Halberd Salute","beat":"P1-5: Presents gleaming halberd vertically across white-and-gold tabard -> P6-10: Crisp knightly shoulder salute -> P11-16: Noble, incorruptible paladin guard.","lore":"Velmora's sworn Wardguard \u2014 shining classical chivalry."},"CANTOR":{"title":"Hymnbook Open & Choir Lift","beat":"P1-5: Holds gilded basilica hymnbook closed at chest -> P6-10: Opens pages smoothly as a quiet golden gleam rises -> P11-16: Raises one hand in solemn liturgical cadence.","lore":"Basilica choir priest \u2014 serene acoustic reverence."},"EMBALMER":{"title":"Incense Censer Pendulum Sway","beat":"P1-5: Holds chained brass censer calmly over ceremonial apron -> P6-11: Swings censer in one slow, solemn pendulum arc as pale incense curls upward -> P12-16: Gentle respectful bow.","lore":"Ossaria funerary tender \u2014 quiet ritual grace."},"FOREMAN":{"title":"Hard-Hat Tap & Pickaxe Shoulder","beat":"P1-5: Adjusts dusty hard-hat visor with thumb -> P6-10: Hefts iron pickaxe smoothly onto broad shoulder -> P11-16: Gritty Cragholm grin.","lore":"Cragholm shift boss \u2014 honest working-class grit."},"GILDER_AUTOMATON":{"title":"Clockwork Gear-Snap Salute","beat":"P1-5: Stands rigid in brass-gilded plates -> P6-10: Stepped mechanical tick-tick rotation of forearm into crisp 90-degree salute with tiny steam puff -> P11-16: Optics flare warm gold.","lore":"Ancient clockwork sentinel \u2014 stepped mechanical timing makes it feel genuinely robotic!"},"HARPOONER":{"title":"Harpoon Line-Coil & Brace","beat":"P1-5: Tugs salt-soaked rope loop tight around gloved forearm -> P6-10: Hoists iron whaling harpoon diagonally into sea-hunter stance -> P11-16: Squints into freezing sea spray.","lore":"Isenmar maritime hunter \u2014 rugged cold-ocean grit."},"LAMP_RUNNER":{"title":"Beacon-Lantern Sprint-Stop","beat":"P1-5: Skids lightly into frame mid-stride -> P6-10: Swings glowing street-lantern high overhead in a bright arc -> P11-16: Energetic grin, bouncing on toes!","lore":"Lumen courier youth \u2014 kinetic light-trails & unstoppable energy."},"LANTERN_ACOLYTE":{"title":"Wick-Flame Cup & Focus","beat":"P1-5: Cups both hands gently around a warm temple lantern -> P6-10: Raises flame to eye-level with tranquil scholarly focus -> P11-16: Calm serene nod.","lore":"Devoted beacon-keeper \u2014 contemplative warmth."},"MOON_BROKER":{"title":"Silver Moon-Coin Roll & Flick","beat":"P1-5: Rolls a gleaming crescent coin smoothly across gloved knuckles -> P6-10: Flicks it skyward with thumb and catches it effortlessly -> P11-16: Knowing aristocratic smirk.","lore":"Velmora shadow-financier \u2014 slick underworld sophistication."},"STREAMER":{"title":"Holocast Peace-Sign & Heart Pop","beat":"P1-5: Checks floating mini-drone lens with a playful wink -> P6-10: Spins into bright peace-sign runway pose as tiny holo-hearts pop -> P11-16: Sparkling idol smile!","lore":"Lumen Holocast influencer \u2014 lively modern pop-star charisma."},"SUMP_BARON":{"title":"Sump-Coat Collar Snarl","beat":"P1-5: Slouches darkly in heavy oil-slicked trenchcoat -> P6-10: Flings coat lapel wide with a ruthless sneer -> P11-16: Taps heavy ring against Pok\u00e9 Ball.","lore":"Mirefen underbelly boss \u2014 sleazy, dangerous swamp-crime aura."},"WELL_KEEPER":{"title":"Oasis Staff Tap & Sand Ripple","beat":"P1-5: Stands serene in sun-bleached robes gripping carved water-staff -> P6-10: Taps staff gently; cloth sash ripples in warm desert breeze -> P11-16: Wise welcoming gesture.","lore":"Duneholt oasis guardian \u2014 timeless desert wisdom."},"WYRM_RIDER":{"title":"Dragon-Flare Ignition & Rein Grip","beat":"P1-5: Adjusts scorched flight-scarf & wyrm-tamer gauntlet -> P6-10: Snaps wrist flare bright orange as wind whips leather mantle -> P11-16: Fierce airborne ace grin.","lore":"Wyrmrest dragon-tamer \u2014 daring high-heat aerial swagger."}};
+const V85_INSTALLED = {"RIVAL_KESTREL":"B2W2_Hugh","LEADER_TAMSIN":"B2W2_Erika","LEADER_ROOK":"B2W2_Marlon","MERIDIAN_ADMIN":"B2W2_Colress","OCTAVE_VESPER":"B2W2_N","LEADER_BASTIAN":"B2W2_Wattson","LEADER_BRANN":"B2W2_Drayden","MERIDIAN_QUENT":"B2W2_Scientist_M","HOLLOW_GRUNT_M":"B2W2_Plasma_Grunt_M"};
+const V85_POLISHED = {"LARCH":"Warm golden-tan portrait skin + emerald eyes","LEADER_NYX":"Plum-violet hair + sly amber/silver portrait eyes","LEADER_ANJA":"Unified 1-tail scarf across F1-F16","WEAVER":"Removed stray Pok\u00e9 Ball -> warm open hands","HOLLOW_GRUNT_F":"Painted crisp DS Pok\u00e9 Ball in outstretched palm","LEADER_MAGNUS":"Locked Pok\u00e9 Ball strictly in right hand (no swap!)","OCTAVE_SINGER":"Added crouch anticipation + smooth ease-in cadence","MERIDIAN_MARCHETTI":"Removed hallucinated Pok\u00e9 Ball -> sleek black glove","HROTHGAR":"Fixed end arm-drop -> triumphant wide-open hold","LEADER_ILSA":"Removed teleporting Pok\u00e9 Ball -> clean open palms"};
+const V85_RETHINK_Q = new Set(["ASHKAAR_EMBER_RIDER","ASHKAAR_OFFICER","ASHKAAR_SOLDIER","ASHKAAR_SOLDIER_F","ISENMAR_SOLDIER_F","LEADER_CORVIN","LEADER_SAHAR","LEADER_SIGRUN","MERIDIAN_AGENT_F","MERIDIAN_AGENT_M","MERIDIAN_ASHE","MERIDIAN_DIRECTORATE","WENLOW"]);
+const V85_REROLL = {"ISENMAR_OFFICER":"Slim down silhouette to lean fleet officer","ISENMAR_TRENCHER":"Redo shovel swing cleanly without awkward right tilt"};
+const V82_BUILT_SET = new Set(["ASHKAAR_EMBER_RIDER__B2W2_Biker","ASHKAAR_EMBER_RIDER__B2W2_Blaine","ASHKAAR_EMBER_RIDER__B2W2_Brycen-Man","ASHKAAR_OFFICER__B2W2_Giovanni","ASHKAAR_OFFICER__B2W2_Lance","ASHKAAR_OFFICER__B2W2_Zinzolin","ASHKAAR_SOLDIER_F__B2W2_Roxanne","ASHKAAR_SOLDIER__B2W2_Chuck","ASHKAAR_SOLDIER__B2W2_Lt_Surge","ASHKAAR_SOLDIER__B2W2_Marshal","HOLLOW_GRUNT_F__B2W2_Roxanne","HOLLOW_GRUNT_M__B2W2_Plasma_Grunt_M","HOLLOW_GRUNT_M__B2W2_Roughneck","HOLLOW_GRUNT_M__B2W2_Shadow_Triad","HROTHGAR__B2W2_Alder","HROTHGAR__B2W2_Drayden","HROTHGAR__B2W2_Lt_Surge","ISENMAR_OFFICER__B2W2_Byron","ISENMAR_OFFICER__B2W2_Clay","ISENMAR_OFFICER__B2W2_Pryce","ISENMAR_SOLDIER_F__B2W2_Roxanne","ISENMAR_SOLDIER_F__B2W2_Winona","ISENMAR_SOLDIER_M__B2W2_Winona","ISENMAR_TRENCHER__B2W2_Byron","LARCH__B2W2_Jasmine","LARCH__B2W2_Lenora","LARCH__B2W2_Veteran_F","LEADER_ANJA__B2W2_Candice","LEADER_ANJA__B2W2_Pryce","LEADER_ANJA__B2W2_Winona","LEADER_BASTIAN__B2W2_Byron","LEADER_BASTIAN__B2W2_Roark","LEADER_BASTIAN__B2W2_Wattson","LEADER_BRANN__B2W2_Alder","LEADER_BRANN__B2W2_Chuck","LEADER_BRANN__B2W2_Drayden","LEADER_CORVIN__B2W2_Brycen","LEADER_CORVIN__B2W2_Janine","LEADER_CORVIN__B2W2_Shadow_Triad","LEADER_ILSA__B2W2_Caitlin","LEADER_ILSA__B2W2_Liza","LEADER_ILSA__B2W2_Sabrina","LEADER_MAGNUS__B2W2_Cheren","LEADER_MAGNUS__B2W2_Grimsley","LEADER_MAGNUS__B2W2_Steven","LEADER_NYX__B2W2_Grimsley","LEADER_NYX__B2W2_Janine","LEADER_NYX__B2W2_Shadow_Triad","LEADER_ROOK__B2W2_Benga","LEADER_ROOK__B2W2_Brawly","LEADER_ROOK__B2W2_Marlon","LEADER_SAHAR__B2W2_Clair","LEADER_SAHAR__B2W2_Jasmine","LEADER_SAHAR__B2W2_Winona","LEADER_SIGRUN__B2W2_Clair","LEADER_SIGRUN__B2W2_Cynthia","LEADER_SIGRUN__B2W2_Flannery","LEADER_TAMSIN__B2W2_Burgh","LEADER_TAMSIN__B2W2_Elesa","LEADER_TAMSIN__B2W2_Erika","MERIDIAN_ADMIN__B2W2_Colress","MERIDIAN_ADMIN__B2W2_Emmet","MERIDIAN_ADMIN__B2W2_Morty","MERIDIAN_AGENT_F__B2W2_Ace_Trainer_F","MERIDIAN_AGENT_F__B2W2_Roxanne","MERIDIAN_AGENT_F__B2W2_Scientist_F","MERIDIAN_AGENT_M__B2W2_Depot_Agent","MERIDIAN_AGENT_M__B2W2_Ingo","MERIDIAN_AGENT_M__B2W2_Policeman","MERIDIAN_ASHE__B2W2_Colress","MERIDIAN_ASHE__B2W2_Sabrina","MERIDIAN_ASHE__B2W2_Scientist_F","MERIDIAN_DIRECTORATE__B2W2_Drayden","MERIDIAN_DIRECTORATE__B2W2_Ghetsis","MERIDIAN_DIRECTORATE__B2W2_Giovanni","MERIDIAN_MARCHETTI__B2W2_Clair","MERIDIAN_MARCHETTI__B2W2_Cynthia","MERIDIAN_QUENT__B2W2_Colress","MERIDIAN_QUENT__B2W2_Scientist_M","MERIDIAN_QUENT__BW_Cheren","OCTAVE_SINGER__B2W2_Bianca","OCTAVE_SINGER__B2W2_Lass","OCTAVE_SINGER__B2W2_Skyla","OCTAVE_VESPER__B2W2_Caitlin","OCTAVE_VESPER__B2W2_N","OCTAVE_VESPER__B2W2_Shauntal","RIVAL_KESTREL__B2W2_Blue","RIVAL_KESTREL__B2W2_Hugh","RIVAL_KESTREL__B2W2_Volkner","WEAVER__B2W2_Erika","WEAVER__B2W2_Gardenia","WEAVER__B2W2_Maid","WENLOW__B2W2_Blaine","WENLOW__B2W2_Gentleman","WENLOW__B2W2_Wattson"]);
+const V85_APNG_VER = "2";
 const V80_STORE_KEY = "pf_v82_flipbook_picks_v1";
 const V83_STORE_KEY_W2 = "pf_v83_wave2_flipbook_picks_v1";
 const V84_VERDICT_KEY = "pf_v84_flipbook_verdicts_v1";
 
 let v80State = {};
 let v83StateW2 = {};
-let v84Verdicts = {}; // { [cid]: { v: 'good'|'tweak'|'rethink'|'', note: '' } }
+let v84Verdicts = {};
 try {
   v80State = JSON.parse(
     localStorage.getItem(V80_STORE_KEY) ||
@@ -1318,9 +1345,9 @@ try { v84Verdicts = JSON.parse(localStorage.getItem(V84_VERDICT_KEY) || "{}"); }
 for (const row of V80_PLAN) { if (!v80State[row.id]) v80State[row.id] = row.default; }
 for (const row of V83_PLAN_W2) { if (!v83StateW2[row.id]) v83StateW2[row.id] = row.default; }
 
-let v83Wave = "w1";        // 'w1' | 'w2'
-let v81ViewMode = "built"; // 'built' | 'sbs' | 'ref'
-let v81Filter = "all";     // 'all' | 'unreviewed' | 'good' | 'tweak' | 'rethink' | 'built' | 'pending'
+let v83Wave = "w1";
+let v81ViewMode = "built";
+let v81Filter = "all";
 let v82ReplayGen = 1;
 let v80BrowserVisible = false;
 
@@ -1333,8 +1360,10 @@ function v84Esc(s) {
 }
 
 function v84UpdateStats() {
-  const srcList = v83Wave === "w2" ? V83_PLAN_W2 : V80_PLAN;
-  let good = 0, tweak = 0, rethink = 0, unrev = 0, notes = 0;
+  const isW2 = v83Wave === "w2";
+  const srcList = isW2 ? V83_PLAN_W2 : V80_PLAN;
+  const stMap = isW2 ? v83StateW2 : v80State;
+  let good = 0, tweak = 0, rethink = 0, unrev = 0, notes = 0, origCount = 0;
   for (const r of srcList) {
     const rec = v84Verdicts[r.id] || {};
     if (rec.v === "good") good++;
@@ -1342,32 +1371,31 @@ function v84UpdateStats() {
     else if (rec.v === "rethink") rethink++;
     else unrev++;
     if (rec.note && rec.note.trim()) notes++;
+    if ((stMap[r.id] || r.default) === "ORIGINAL_LORE") origCount++;
   }
   const html =
     `<span class="v81-stat">✅ ${good} Good</span>` +
     `<span class="v81-stat warn">🔧 ${tweak} Tweak</span>` +
     `<span class="v81-stat red">🔄 ${rethink} Rethink</span>` +
-    `<span class="v81-stat cyan">⬜ ${unrev} Left · ✎ ${notes} Notes</span>`;
+    `<span class="v81-stat purple">✨ ${origCount} Original</span>` +
+    `<span class="v81-stat cyan">⬜ ${unrev} Left · ✎ ${notes}</span>`;
   const el1 = document.getElementById("v84VerdictStats");
   const el2 = document.getElementById("v84VerdictStatsW2");
   if (el1) el1.innerHTML = html;
   if (el2) el2.innerHTML = html;
 
-  const fu = document.getElementById("v84FiltUnrev");
-  const fg = document.getElementById("v84FiltGood");
-  const ft = document.getElementById("v84FiltTweak");
-  const fr = document.getElementById("v84FiltRethink");
-  const fa = document.getElementById("v81FiltAll");
-  if (fa) fa.textContent = `All (${srcList.length})`;
-  if (fu) fu.textContent = `⬜ Unreviewed (${unrev})`;
-  if (fg) fg.textContent = `✅ Good / Lock (${good})`;
-  if (ft) ft.textContent = `🔧 Needs Tweak (${tweak})`;
-  if (fr) fr.textContent = `🔄 Rethink (${rethink})`;
+  const setT = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+  setT("v81FiltAll", `All (${srcList.length})`);
+  setT("v85FiltOrig", `✨ Picked Original (${origCount})`);
+  setT("v84FiltUnrev", `⬜ Unreviewed (${unrev})`);
+  setT("v84FiltGood", `✅ Good / Lock (${good})`);
+  setT("v84FiltTweak", `🔧 Needs Tweak (${tweak})`);
+  setT("v84FiltRethink", `🔄 Marked Rethink (${rethink})`);
 
-  const fb = document.getElementById("v81FiltBuilt");
-  const fp = document.getElementById("v81FiltPending");
-  if (fb) fb.style.display = v83Wave === "w1" ? "" : "none";
-  if (fp) fp.style.display = v83Wave === "w1" ? "" : "none";
+  for (const id of ["v85FiltPolished", "v85FiltRethinkQ", "v85FiltInstalled"]) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = isW2 ? "none" : "";
+  }
 }
 
 function v84SetVerdict(cid, verdict) {
@@ -1375,7 +1403,6 @@ function v84SetVerdict(cid, verdict) {
   cur.v = (cur.v === verdict) ? "" : verdict;
   v84Verdicts[cid] = cur;
   v84SaveVerdicts();
-  // Update row DOM in-place (no APNG flicker, preserves scroll & focus!)
   const rowEl = document.querySelector(`.v81-row[data-cid="${cid}"]`);
   if (rowEl) {
     rowEl.classList.remove("verdict-good", "verdict-tweak", "verdict-rethink");
@@ -1409,7 +1436,7 @@ function v84VerdictPillHtml(v) {
 
 function v83SetWave(w) {
   v83Wave = w;
-  if (w === "w2" && (v81Filter === "built" || v81Filter === "pending")) v81Filter = "all";
+  if (w === "w2" && ["polished", "rethink_q", "installed"].includes(v81Filter)) v81Filter = "all";
   const b1 = document.getElementById("v83Wave1Btn");
   const b2 = document.getElementById("v83Wave2Btn");
   const c1 = document.getElementById("v83W1Controls");
@@ -1433,7 +1460,6 @@ function v80Pick(cid, bwid) {
     if (!bwPicks[cid]) bwPicks[cid] = { animId: bwid, note: "" };
     else bwPicks[cid].animId = bwid;
   }
-  // Update selection highlight in-place so APNGs don't flash-reload!
   const rowEl = document.querySelector(`.v81-row[data-cid="${cid}"]`);
   if (rowEl) {
     rowEl.querySelectorAll(".v81-opt").forEach(opt => {
@@ -1442,6 +1468,8 @@ function v80Pick(cid, bwid) {
       const nm = opt.querySelector(".oname");
       if (nm) nm.textContent = (isSel ? "✓ " : "") + opt.dataset.name;
     });
+    v84UpdateStats();
+    if (v81Filter === "original") v80RenderPlan();
   } else {
     v80RenderPlan();
   }
@@ -1460,12 +1488,14 @@ function v81SetFilter(f) {
   v81Filter = f;
   for (const [id, val] of [
     ["v81FiltAll","all"],
+    ["v85FiltPolished","polished"],
+    ["v85FiltRethinkQ","rethink_q"],
+    ["v85FiltInstalled","installed"],
+    ["v85FiltOrig","original"],
     ["v84FiltUnrev","unreviewed"],
     ["v84FiltGood","good"],
     ["v84FiltTweak","tweak"],
     ["v84FiltRethink","rethink"],
-    ["v81FiltBuilt","built"],
-    ["v81FiltPending","pending"],
   ]) {
     const el = document.getElementById(id);
     if (el) el.classList.toggle("active", f === val);
@@ -1478,7 +1508,10 @@ function v82ReplayAll() {
   const imgs = document.querySelectorAll("img.v82-apng");
   for (const img of imgs) {
     const base = img.dataset.src;
-    if (base) img.src = base + "?r=" + v82ReplayGen;
+    if (base) {
+      const sep = base.includes("?") ? "&" : "?";
+      img.src = base + sep + "r=" + v82ReplayGen;
+    }
   }
   const btn = document.getElementById("v82ReplayBtn");
   if (btn) {
@@ -1516,20 +1549,20 @@ function v80RenderPlan() {
   const rows = srcList.filter(row => {
     const rec = v84Verdicts[row.id] || {};
     const v = rec.v || "";
+    const sel = stMap[row.id] || row.default;
+    if (v81Filter === "polished") return !!V85_POLISHED[row.id];
+    if (v81Filter === "rethink_q") return V85_RETHINK_Q.has(row.id) || !!V85_REROLL[row.id];
+    if (v81Filter === "installed") return !!V85_INSTALLED[row.id];
+    if (v81Filter === "original") return sel === "ORIGINAL_LORE";
     if (v81Filter === "unreviewed") return v === "";
     if (v81Filter === "good") return v === "good";
     if (v81Filter === "tweak") return v === "tweak";
     if (v81Filter === "rethink") return v === "rethink";
-    if (!isW2) {
-      const allBuilt = row.picks.every(([bwid]) => V82_BUILT_SET.has(row.id + "__" + bwid));
-      if (v81Filter === "built") return allBuilt;
-      if (v81Filter === "pending") return !allBuilt;
-    }
     return true;
   });
 
   if (rows.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:#94a3b8;background:#0d1220;border:1px dashed #2b3854;border-radius:12px;">No characters match this filter yet! Click <strong>All</strong> above to view the full list.</div>`;
+    grid.innerHTML = `<div style="text-align:center;padding:36px;color:#94a3b8;background:#0d1220;border:1px dashed #2b3854;border-radius:12px;">No characters match this filter yet! Click <strong>All</strong> above to view the full cast.</div>`;
     v84UpdateStats();
     return;
   }
@@ -1542,21 +1575,31 @@ function v80RenderPlan() {
     const isReq = row.tag.includes("★");
     const builtHere = row.picks.filter(([bwid]) => V82_BUILT_SET.has(row.id + "__" + bwid)).length;
     const allBuilt = builtHere === row.picks.length;
+    const isInstalled = !isW2 && !!V85_INSTALLED[row.id];
+    const polishMsg = !isW2 ? (V85_POLISHED[row.id] || "") : "";
+    const rerollMsg = !isW2 ? (V85_REROLL[row.id] || "") : "";
+    const isRethinkQ = !isW2 && V85_RETHINK_Q.has(row.id);
 
-    const optsHtml = row.picks.map(([bwid, why]) => {
+    const b2w2Html = row.picks.map(([bwid, why]) => {
       const a = bwMap[bwid];
       if (!a) return "";
       const key = row.id + "__" + bwid;
       const hasBuilt = V82_BUILT_SET.has(key);
       const isSel = sel === bwid;
-      const apngUrl = "media/battle_anim_v22_apng/" + key + ".png";
+      const apngUrl = "media/battle_anim_v22_apng/" + key + ".png?v=" + V85_APNG_VER;
       let stageClass = "v81-stage";
       let stageInner = "";
       let badgeHtml = "";
 
       if (!isW2 && v81ViewMode === "built" && hasBuilt) {
         stageInner = `<img class="v82-apng" data-src="${apngUrl}" src="${apngUrl}" width="160" height="160" loading="lazy" alt="${v84Esc(row.label)} x ${v84Esc(a.name)} 16-page flipbook" />`;
-        badgeHtml = `<span class="v81-badge built">★ 16-PAGE FLIPBOOK</span>`;
+        if (V85_INSTALLED[row.id] === bwid) {
+          badgeHtml = `<span class="v81-badge installed">🔒 IN GAME</span>`;
+        } else if (polishMsg && bwid === row.default) {
+          badgeHtml = `<span class="v81-badge polished">✨ POLISHED v2</span>`;
+        } else {
+          badgeHtml = `<span class="v81-badge built">★ 16p FLIPBOOK</span>`;
+        }
       } else if (!isW2 && v81ViewMode === "sbs" && hasBuilt) {
         stageClass = "v81-stage sbs";
         stageInner = `<div class="v82-sbs-col"><img class="v82-apng" data-src="${apngUrl}" src="${apngUrl}" loading="lazy" alt="Prismfall Flipbook" /><span class="v82-sbs-lbl" style="color:#86efac;">Prismfall 16p</span></div>` +
@@ -1567,10 +1610,10 @@ function v80RenderPlan() {
         badgeHtml = `<span class="v81-badge refmode">DS B2W2 Ref</span>`;
       } else if (isW2) {
         stageInner = `<img class="bwref" src="${a.file}" alt="${v84Esc(a.name)}" />`;
-        badgeHtml = `<span class="v81-badge refmode">W2 Pre-Armed Ref</span>`;
+        badgeHtml = `<span class="v81-badge refmode">B2W2 Ref</span>`;
       } else {
         stageInner = `<img class="bwref" src="${a.file}" alt="${v84Esc(a.name)}" style="opacity:.82;" />`;
-        badgeHtml = `<span class="v81-badge queued">⏳ Queued (NB3 Cooldown)</span>`;
+        badgeHtml = `<span class="v81-badge queued">⏳ Queued</span>`;
       }
 
       return `<div class="v81-opt ${isSel ? "sel" : ""}" data-bwid="${bwid}" data-name="${v84Esc(a.name)}" onclick="v80Pick('${row.id}','${bwid}')">
@@ -1583,12 +1626,43 @@ function v80RenderPlan() {
       </div>`;
     }).join("");
 
-    const headBadge = isW2
-      ? `<span class="v81-badge refmode">Pre-Armed 4×4 Ready</span>`
-      : `<span class="v81-badge ${allBuilt ? "built" : "queued"}">${builtHere}/${row.picks.length} Flipbooks</span>`;
-    const vCls = v ? " verdict-" + v : "";
+    // 4th Option Card: Canon-Grounded Original 16-Page Flipbook Concept!
+    const orig = V85_ORIGINAL[row.id];
+    const origSel = sel === "ORIGINAL_LORE";
+    const origName = orig ? ("Original: " + orig.title) : "Original Lore Flipbook";
+    const origCardHtml = orig ? `<div class="v81-opt orig-card ${origSel ? "sel" : ""}" data-bwid="ORIGINAL_LORE" data-name="${v84Esc(origName)}" onclick="v80Pick('${row.id}','ORIGINAL_LORE')">
+      <div>
+        <div class="v85-orig-head">
+          <span class="v81-badge orig">✨ ORIGINAL 16p CONCEPT</span>
+          <span style="font-size:9.5px;color:#a78bfa;font-weight:800;">Click to Pick</span>
+        </div>
+        <div class="v85-orig-title oname">${origSel ? "✓ " : ""}${v84Esc(orig.title)}</div>
+        <div class="v85-orig-beat">${v84Esc(orig.beat)}</div>
+      </div>
+      <div class="v85-orig-lore">📖 ${v84Esc(orig.lore)}</div>
+    </div>` : "";
 
-    return `<div class="v81-row ${allBuilt ? "all-built" : ""}${vCls}" data-cid="${row.id}">
+    let statusBadge = "";
+    if (isInstalled) statusBadge = `<span class="v81-badge installed">🔒 INSTALLED IN GAME</span>`;
+    else if (polishMsg) statusBadge = `<span class="v81-badge polished">✨ POLISHED v2 — RE-CHECK</span>`;
+    else if (rerollMsg) statusBadge = `<span class="v81-badge queued">⏳ NB3 RE-ROLL QUEUED</span>`;
+    else if (isRethinkQ) statusBadge = `<span class="v81-badge rethink-hint">🔄 RETHINK — ORIGINAL PITCH READY</span>`;
+    else if (isW2) statusBadge = `<span class="v81-badge refmode">W2 · 4×4 Ready</span>`;
+    else statusBadge = `<span class="v81-badge ${allBuilt ? "built" : "queued"}">${builtHere}/${row.picks.length} Flipbooks</span>`;
+
+    const fixBanner = polishMsg
+      ? `<div class="v85-fix-banner"><strong>✨ Polished v2 Fix:</strong> ${v84Esc(polishMsg)} — inspect the updated APNG above and mark <strong>✅ Good / Lock</strong> when ready to install into game!</div>`
+      : (rerollMsg ? `<div class="v85-fix-banner" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.35);color:#fde68a;"><strong>⏳ NB3 Re-Roll Queued (~18:38 PST):</strong> ${v84Esc(rerollMsg)} (or pick the ✨ Original Lore pitch on the right!)</div>` : "");
+
+    const rowCls = [
+      "v81-row",
+      allBuilt ? "all-built" : "",
+      isInstalled ? "status-installed" : "",
+      polishMsg ? "status-polished" : "",
+      v ? "verdict-" + v : "",
+    ].filter(Boolean).join(" ");
+
+    return `<div class="${rowCls}" data-cid="${row.id}">
       <div class="v80-row-head">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <strong style="color:#f8fafc;font-size:13.5px;">${v84Esc(row.label)}</strong>
@@ -1596,22 +1670,23 @@ function v80RenderPlan() {
           <span class="v84-vpill-slot">${v84VerdictPillHtml(v)}</span>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          ${headBadge}
+          ${statusBadge}
           <span class="v80-tag ${isReq ? "req" : ""}">${v84Esc(row.tag)}</span>
         </div>
       </div>
+      ${fixBanner}
       <div class="v81-body">
         <div class="v81-f0">
           ${thumb ? `<img src="${thumb}" alt="${v84Esc(row.label)}" />` : `<span style="font-size:10px;color:#64748b;">${row.id}</span>`}
           <span style="font-size:10px;color:#94a3b8;">Character Ref</span>
         </div>
-        <div class="v81-opts">${optsHtml}</div>
+        <div class="v81-opts">${b2w2Html}${origCardHtml}</div>
       </div>
       <div class="v84-verdict-bar">
         <button class="v84-vbtn good ${v === "good" ? "active" : ""}" data-v="good" onclick="v84SetVerdict('${row.id}','good')">✅ Good / Lock</button>
         <button class="v84-vbtn tweak ${v === "tweak" ? "active" : ""}" data-v="tweak" onclick="v84SetVerdict('${row.id}','tweak')">🔧 Needs Tweak</button>
         <button class="v84-vbtn rethink ${v === "rethink" ? "active" : ""}" data-v="rethink" onclick="v84SetVerdict('${row.id}','rethink')">🔄 Rethink</button>
-        <input class="v84-note" type="text" value="${v84Esc(rec.note || "")}" placeholder="Optional note on ${v84Esc(row.label)} (e.g. 'love this', 'rethink pose', 'tweak face/hand')..." oninput="v84SetNote('${row.id}', this.value)" />
+        <input class="v84-note" type="text" value="${v84Esc(rec.note || "")}" placeholder="Optional note on ${v84Esc(row.label)} (e.g. 'build Original concept!', 'polished v2 looks great!', 'tweak...')..." oninput="v84SetNote('${row.id}', this.value)" />
       </div>
     </div>`;
   }).join("");
@@ -1624,13 +1699,25 @@ function v84FormatWaveReport(title, planList, stMap, isW1) {
   const buckets = { good: [], tweak: [], rethink: [], unrev: [] };
   for (const row of planList) {
     const pid = stMap[row.id] || row.default;
-    const nm = bwMap[pid] ? bwMap[pid].name : pid;
+    let nm = pid;
+    let status = "";
+    if (pid === "ORIGINAL_LORE") {
+      const orig = V85_ORIGINAL[row.id];
+      nm = "✨ ORIGINAL: " + (orig ? orig.title : "Custom Lore Animation");
+      status = " [CUSTOM ORIGINAL 16p]";
+    } else {
+      nm = bwMap[pid] ? bwMap[pid].name : pid;
+      if (isW1) {
+        if (V85_INSTALLED[row.id] === pid) status = " [INSTALLED]";
+        else if (V82_BUILT_SET.has(row.id + "__" + pid)) status = " [16p BUILT]";
+        else status = " [QUEUED]";
+      } else {
+        status = " [W2 PRE-ARMED]";
+      }
+    }
     const rec = v84Verdicts[row.id] || { v: "", note: "" };
     const v = rec.v || "unrev";
     const noteStr = (rec.note && rec.note.trim()) ? ` — _"${rec.note.trim()}"_` : "";
-    const status = isW1
-      ? (V82_BUILT_SET.has(row.id + "__" + pid) ? " [16p BUILT]" : " [QUEUED]")
-      : " [W2 PRE-ARMED]";
     buckets[v].push(`- **${row.label}** (\`${row.id}\`): **${nm}** (\`${pid}\`)${status}${noteStr}`);
   }
   const lines = [`# ${title}`, ""];
@@ -1650,7 +1737,7 @@ function v84CopyText(txt, btnId, okLabel) {
 
 function v80CopyReport() {
   v84CopyText(
-    v84FormatWaveReport("Prismfall Wave 1 16-Page Flipbook Locks & Feedback (36 Cast)", V80_PLAN, v80State, true),
+    v84FormatWaveReport("Prismfall Wave 1 16-Page Flipbook Locks & Feedback (35 Cast)", V80_PLAN, v80State, true),
     "v80CopyBtn",
     "✓ Copied W1 Locks & Feedback!"
   );
@@ -1658,16 +1745,16 @@ function v80CopyReport() {
 
 function v83CopyW2Report() {
   v84CopyText(
-    v84FormatWaveReport("Prismfall Wave 2 Pre-Locked B2W2 Poses & Feedback (41 Cast)", V83_PLAN_W2, v83StateW2, false),
+    v84FormatWaveReport("Prismfall Wave 2 Flipbook Locks & Original Picks (41 Cast)", V83_PLAN_W2, v83StateW2, false),
     "v83CopyW2Btn",
     "✓ Copied W2 Locks & Feedback!"
   );
 }
 
 function v84CopyAllReport() {
-  const w1 = v84FormatWaveReport("Prismfall Wave 1 16-Page Flipbook Locks & Feedback (36 Cast)", V80_PLAN, v80State, true);
-  const w2 = v84FormatWaveReport("Prismfall Wave 2 Pre-Locked B2W2 Poses & Feedback (41 Cast)", V83_PLAN_W2, v83StateW2, false);
-  v84CopyText(w1 + "\n---\n\n" + w2, "v84CopyAllBtn", "✓ Copied ALL (W1 + W2)!");
+  const w1 = v84FormatWaveReport("Prismfall Wave 1 16-Page Flipbook Locks & Feedback (35 Cast)", V80_PLAN, v80State, true);
+  const w2 = v84FormatWaveReport("Prismfall Wave 2 Flipbook Locks & Original Picks (41 Cast)", V83_PLAN_W2, v83StateW2, false);
+  v84CopyText(w1 + "\n---\n\n" + w2, "v84CopyAllBtn", "✓ Copied ALL (76 Cast)!");
 }
 
 const _origRenderBwPicker = (typeof renderBwPicker === "function") ? renderBwPicker : null;
@@ -1681,15 +1768,17 @@ if (_origRenderBwPicker) {
     }
   };
 }
-setTimeout(() => {
+function v85Init() {
   try {
     v80RenderPlan();
     for (const id of ["bwpTargets","bwpBanner","bwpCats","bwpGrid"]) {
       const el = document.getElementById(id);
       if (el) el.style.display = v80BrowserVisible ? "" : "none";
     }
-  } catch(e) {}
-}, 100);
+  } catch(e) { console.error("V85 init error:", e); }
+}
+v85Init();
+setTimeout(v85Init, 120);
 // V80_JS_END
 
 </script>
