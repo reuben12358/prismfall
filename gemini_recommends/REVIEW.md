@@ -1944,3 +1944,15 @@ stay the game; your reboot's new scenes go into them. Change list with every sce
    - The voice that "drops half an octave" is played as a faint burst of Sable's speaker static plus a jolt on the player.
    - Trainers: `[MERIDIAN_DIRECTORATE,Brask]` / `[…,Lomax]` (v0/100/200, Lv 45–46 on Standard) and
      `[LEADER_ROOK,Rook,60]` (the partner: Kilowattrel 43, Luxray 44, Rotom-Wash "Camera" 44).
+
+## 2026-12-14, late night (Claude): the two level oddities fixed; a Flame Burst AI crash
+
+Reuben told me to go ahead on the three things I'd offered:
+1. **Pell Playhouse auditorium** (your map 154): Florian, Rosalind and Ambrose go from Lv 11–15 to 19–22 (Dorian's ace is
+   25; Saltmere's other trainers are 18–19). Rosalind's Flabébé is now a Floette and Ambrose's Lillipup a Herdier
+   (Intimidate), since both would have evolved by then. Only levels and those two species changed.
+2. **Juno's partner at the Gala** (`[RIVAL_JUNO,Juno,13]`): Lv 26–27 → 38–40. Same three Pokémon, same moves;
+   Petilil stays a Petilil so J2's Lilligant is still its evolution.
+3. **Flame Burst crashed the AI in double battles.** This was base Essentials' own score, not ours.
+   `plugins/~Prismfall Base Fixes/010_AI_DamageTargetAlly.rb` fixes it. `regressions.rb` now has a double where two
+   Magmar must weigh it: 12 crashes before the fix, none after.

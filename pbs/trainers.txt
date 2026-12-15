@@ -8425,41 +8425,43 @@ Pokemon = MINCCINO,18
     Nature = JOLLY
     IV = 0
     EV = 0
-# Map 154 Pell Playhouse - Auditorium
+# Map 154 Pell Playhouse - Auditorium. 2026-12-14: Dorian is Gym 1 at cap 25 (Revision 27); the three auditorium
+# trainers were still at the first curve's Gym 1 (cap 15), under Saltmere's own trainers (18-19): raised to 19-22
+# (Flabebe -> Floette, Lillipup -> Herdier, past their evolution levels). Casual -2.
 #-------------------------------
 [JUGGLER,Florian]
 LoseText = I'll be in the bar. There is no bar. I'll be in the lobby.
-Pokemon = MINCCINO,11
+Pokemon = MINCCINO,19
     Moves = ECHOEDVOICE,POUND,HELPINGHAND,BABYDOLLEYES
     Ability = TECHNICIAN
     Nature = JOLLY
     IV = 8
-Pokemon = SPINDA,13
+Pokemon = SPINDA,21
     Ability = OWNTEMPO
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [JUGGLER,Florian,100]
 LoseText = I'll be in the bar. There is no bar. I'll be in the lobby.
-Pokemon = MINCCINO,11
+Pokemon = MINCCINO,19
     Moves = ECHOEDVOICE,POUND,HELPINGHAND,BABYDOLLEYES
     Ability = TECHNICIAN
     Nature = JOLLY
     IV = 20
-Pokemon = SPINDA,13
+Pokemon = SPINDA,21
     Ability = OWNTEMPO
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [JUGGLER,Florian,200]
 LoseText = I'll be in the bar. There is no bar. I'll be in the lobby.
-Pokemon = MINCCINO,10
+Pokemon = MINCCINO,17
     Moves = ECHOEDVOICE,POUND,HELPINGHAND,BABYDOLLEYES
     Ability = TECHNICIAN
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = SPINDA,11
+Pokemon = SPINDA,19
     Ability = OWNTEMPO
     Nature = ADAMANT
     IV = 0
@@ -8468,37 +8470,37 @@ Pokemon = SPINDA,11
 #-------------------------------
 [BEAUTY,Rosalind]
 LoseText = ...Upstaged. In my own aisle.
-Pokemon = SKITTY,13
+Pokemon = SKITTY,20
     Moves = FAKEOUT,ROUND,SING,TAILWHIP
     Ability = CUTECHARM
     Nature = TIMID
     IV = 8
-Pokemon = FLABEBE,13
+Pokemon = FLOETTE,21
     Ability = FLOWERVEIL
     Nature = MODEST
     IV = 8
 #-------------------------------
 [BEAUTY,Rosalind,100]
 LoseText = ...Upstaged. In my own aisle.
-Pokemon = SKITTY,13
+Pokemon = SKITTY,20
     Moves = FAKEOUT,ROUND,SING,TAILWHIP
     Ability = CUTECHARM
     Nature = TIMID
     IV = 20
-Pokemon = FLABEBE,13
+Pokemon = FLOETTE,21
     Ability = FLOWERVEIL
     Nature = MODEST
     IV = 20
 #-------------------------------
 [BEAUTY,Rosalind,200]
 LoseText = ...Upstaged. In my own aisle.
-Pokemon = SKITTY,11
+Pokemon = SKITTY,18
     Moves = FAKEOUT,ROUND,SING,TAILWHIP
     Ability = CUTECHARM
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = FLABEBE,11
+Pokemon = FLOETTE,19
     Ability = FLOWERVEIL
     Nature = MODEST
     IV = 0
@@ -8507,35 +8509,35 @@ Pokemon = FLABEBE,11
 #-------------------------------
 [JUGGLER,Ambrose]
 LoseText = Encore? No? No.
-Pokemon = AIPOM,13
+Pokemon = AIPOM,20
     Ability = SKILLLINK
     Nature = JOLLY
     IV = 8
-Pokemon = LILLIPUP,15
-    Ability = VITALSPIRIT
+Pokemon = HERDIER,22
+    Ability = INTIMIDATE
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [JUGGLER,Ambrose,100]
 LoseText = Encore? No? No.
-Pokemon = AIPOM,13
+Pokemon = AIPOM,20
     Ability = SKILLLINK
     Nature = JOLLY
     IV = 20
-Pokemon = LILLIPUP,15
-    Ability = VITALSPIRIT
+Pokemon = HERDIER,22
+    Ability = INTIMIDATE
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [JUGGLER,Ambrose,200]
 LoseText = Encore? No? No.
-Pokemon = AIPOM,11
+Pokemon = AIPOM,18
     Ability = SKILLLINK
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = LILLIPUP,13
-    Ability = VITALSPIRIT
+Pokemon = HERDIER,20
+    Ability = INTIMIDATE
     Nature = ADAMANT
     IV = 0
     EV = 0
@@ -46233,23 +46235,25 @@ Pokemon = GIRATINA,95
     EV = 252,252,0,0,4,0
 #-------------------------------
 # Ch5 Wave 0 rescue (gen.py): the Gala raid and the service-lift stair
+# 2026-12-14: her team was Lv 26-27 against the Hollow's 38-40 at the Gala (the player at Sahar's cap 44 after
+# Rook): now 38-40, between J1 (18-20) and J2 (45-48); Petilil stays one so it can be J2's Lilligant.
 [RIVAL_JUNO,Juno,13]
 Items = SUPERPOTION,SUPERPOTION
 LoseText = Is it over? Tell me it's over.
-Pokemon = WHIMSICOTT,27
+Pokemon = WHIMSICOTT,39
     Moves = LEECHSEED,ENERGYBALL,FAIRYWIND,COTTONGUARD
     Ability = PRANKSTER
     Item = SITRUSBERRY
     Nature = TIMID
     IV = 18
-Pokemon = STEENEE,27
+Pokemon = STEENEE,40
     Name = Sweetpea
     Moves = RAZORLEAF,MAGICALLEAF,RAPIDSPIN,PLAYNICE
     Ability = LEAFGUARD
     Item = EVIOLITE
     Nature = ADAMANT
     IV = 18
-Pokemon = PETILIL,26
+Pokemon = PETILIL,38
     Moves = GIGADRAIN,MAGICALLEAF,SLEEPPOWDER,LEECHSEED
     Ability = OWNTEMPO
     Item = ORANBERRY
@@ -46259,14 +46263,14 @@ Pokemon = PETILIL,26
 [RIVAL_JUNO,Juno,113]
 Items = HYPERPOTION,HYPERPOTION
 LoseText = Is it over? Tell me it's over.
-Pokemon = WHIMSICOTT,28
+Pokemon = WHIMSICOTT,40
     Moves = LEECHSEED,ENERGYBALL,FAIRYWIND,COTTONGUARD
     Ability = PRANKSTER
     Item = SITRUSBERRY
     Nature = TIMID
     IV = 26
     EV = 4,0,0,168,168,0
-Pokemon = STEENEE,28
+Pokemon = STEENEE,41
     Name = Sweetpea
     Moves = RAZORLEAF,MAGICALLEAF,RAPIDSPIN,PLAYNICE
     Ability = LEAFGUARD
@@ -46274,7 +46278,7 @@ Pokemon = STEENEE,28
     Nature = ADAMANT
     IV = 26
     EV = 168,168,4,0,0,0
-Pokemon = PETILIL,27
+Pokemon = PETILIL,39
     Moves = GIGADRAIN,MAGICALLEAF,SLEEPPOWDER,LEECHSEED
     Ability = OWNTEMPO
     Item = ORANBERRY
@@ -46285,14 +46289,14 @@ Pokemon = PETILIL,27
 [RIVAL_JUNO,Juno,213]
 Items = SUPERPOTION
 LoseText = Is it over? Tell me it's over.
-Pokemon = WHIMSICOTT,25
+Pokemon = WHIMSICOTT,37
     Moves = LEECHSEED,ENERGYBALL,FAIRYWIND,COTTONGUARD
     Ability = PRANKSTER
     Item = SITRUSBERRY
     Nature = TIMID
     IV = 8
     EV = 0
-Pokemon = STEENEE,25
+Pokemon = STEENEE,38
     Name = Sweetpea
     Moves = RAZORLEAF,MAGICALLEAF,RAPIDSPIN,PLAYNICE
     Ability = LEAFGUARD
@@ -46300,7 +46304,7 @@ Pokemon = STEENEE,25
     Nature = ADAMANT
     IV = 8
     EV = 0
-Pokemon = PETILIL,24
+Pokemon = PETILIL,36
     Moves = GIGADRAIN,MAGICALLEAF,SLEEPPOWDER,LEECHSEED
     Ability = OWNTEMPO
     Item = ORANBERRY

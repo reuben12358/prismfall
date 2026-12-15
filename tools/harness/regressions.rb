@@ -91,9 +91,39 @@ module Harness
       out
     end
 
+    # Flame Burst's AI score (base v21.1 "DamageTargetAlly" asked a Battle::Battler for #battler: NoMethodError in any
+    # double where the foe weighs it; fixed by plugins/~Prismfall Base Fixes/010_AI_DamageTargetAlly.rb). A trainer
+    # double: two Magmar that know only Flame Burst, at full AI skill, against two Pokemon that only Splash.
+    def self.flame_burst_ai
+      $player.party = [Probes.mk(:SNORLAX, 60, :moves => [:SPLASH]), Probes.mk(:BLISSEY, 60, :moves => [:SPLASH])]
+      foe = NPCTrainer.new("Pyro", GameData::TrainerType.exists?(:FIREBREATHER) ? :FIREBREATHER : :YOUNGSTER)
+      foe.party = [Probes.mk(:MAGMAR, 50, :moves => [:FLAMEBURST]), Probes.mk(:MAGMAR, 50, :moves => [:FLAMEBURST])]
+      turns = 0
+      setup = lambda do |battle|
+        battle.instance_variable_get(:@battleAI).define_singleton_method(:pbDefaultChooseEnemyCommand) do |idx|
+          if @battle.pbOwnedByPlayer?(idx)
+            turns += 1 if idx == 0
+            next (@battle.decision = 3) if turns > 3
+            @battle.pbRegisterMove(idx, 0, false)
+          else
+            super(idx)                                  # the real AI scores the foes' moves
+          end
+        end
+      end
+      log = Harness.run_battle("REGRESSION Flame Burst AI score in a double", :seed => 4242, :setup => setup) do
+        setBattleRule("double")
+        setBattleRule("canLose")
+        TrainerBattle.start(foe)
+      end
+      used = log.include?(/used Flame Burst/)
+      ok = log.errors.empty? && used
+      detail = "#{used ? 'the foes used Flame Burst' : 'Flame Burst never used'}, #{log.errors.size} exception(s)"
+      { :name => "Flame Burst AI score (double)", :ok => ok, :detail => detail, :log => log }
+    end
+
     def self.run
       Harness.set_badges(18)
-      [psycho_shift(:BURN), psycho_shift(:PARALYSIS), psycho_shift(nil)] + dive_checks + FieldChecks.run
+      [psycho_shift(:BURN), psycho_shift(:PARALYSIS), psycho_shift(nil)] + dive_checks + [flame_burst_ai] + FieldChecks.run
     end
   end
 end

@@ -93,6 +93,15 @@ Each Warden from Dorian to Juno says, as the badge changes hands, that "Pokémon
 Sahar's, Corvin's, Kaito's, Juno's); Dorian's and Tamsin's live in `mapgen/gen_playhouse.py` and `gen_loomhouse.py`,
 which the build regenerates. They now say 30, 35, 40, 44, 48, 52, (Brann has none), 59, 63.
 
+## Two stragglers (2026-12-14, late night)
+
+The shift rule only moves trainers that sat near the cap they are fought at, so two groups that were far under it stayed:
+- **Pell Playhouse auditorium (Gym 1):** Florian, Rosalind and Ambrose were still at the first curve's Gym 1 (cap 15), Lv
+  11–15, under Saltmere's own trainers (18–19). Now 19–22 on Standard and Hard, Casual −2; Flabébé is a Floette and
+  Lillipup a Herdier at those levels.
+- **Juno's partner team at the Gala** (`[RIVAL_JUNO,Juno,13]`, the Shatter tag battle): Lv 26–27 against the Hollow's
+  38–40, with the player at Sahar's cap 44. Now 38–40 (Hard +1, Casual −2), between J1 (18–20) and J2 (45–48).
+
 ## Changing the curve again
 
 Edit `GYMS`, the four copies above and the tests that pin it (`run_cap_lock.rb`, `run_kestrel_k5.rb`,
