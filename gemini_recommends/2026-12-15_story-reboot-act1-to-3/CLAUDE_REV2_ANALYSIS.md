@@ -40,7 +40,8 @@ floor and level was checked against `pbs/`, `design/line_floors.json`, `design/m
    - one gap to close (the Ore-Bridge, above);
    - one new map (the airship deck);
    - one scripted ride: the Hoarwood has no road to Frostwick, so Ch10's "save Frostwick" is a sled run.
-   The Dry Tide (810) branches off **Duneholt**, so its Ch13 visit means flying back to Act II's desert.
+   The Dry Tide (810) runs from Duneholt to **Hindmoor (781)** on the Moor Road, so the Ch13 side trip starts a few
+   maps out of Cragholm, on the way to Gravenmoor.
 3. **The POV loadouts.** No engine snags. The swap now carries its own Bag and leaves the Pokédex alone. Section 6
    gives each loadout's level, kit and trigger, plus two content fixes:
    - Mila's Talonflame;
@@ -239,8 +240,9 @@ wild Pokémon and trainers are tuned for the next cap.
   - Put Ilana's raid after Gym 13: Bastian's scene first, then the raid on your way out. Groudon is then fought at Ch14's
     cap (3 bars at 79), and the mine's trainers and wilds already match.
   - Bastian holding the Lift Galleries (363) works before the badge.
-- **The Dry Tide (810)** branches off **Duneholt (200)**, not Cragholm, so the White Banner side trip means flying
-  back. Its trainers are banded to cap 78 now. The Bone-Carters' Camp (930) ✓.
+- **The Dry Tide (810)** joins Duneholt (200) to **Hindmoor (781)**, Ch14's road. The White Banner side trip is a
+  branch off Hindmoor: say whether it belongs at the end of Ch13 or the start of Ch14. Its trainers are banded to cap
+  78 now. The Bone-Carters' Camp (930) ✓.
 - **Fights:** Ilana, 6 at 76–79; Bastian's live team.
 
 ### Chapter 14: the Moor Road and Gravenmoor (cap 78)

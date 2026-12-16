@@ -150,18 +150,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The opposing Salandit used Sweet Scent!
     |     (anim: StatDown)
     |   Machoke's evasiveness harshly fell!
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
-    |     HP Salandit (foe): 54 -> 24 / 54
-    |   It's not very effective...
-    |     (anim: StatDown)
-    |   The opposing Salandit's Speed fell!
-    |   (end of round)
-    | 
-    | --- Turn 2 ---
-    |   [Machoke 68/76 | Salandit 24/54]
-    |   Machoke used Knock Off!
-    |     HP Salandit (foe): 24 -> 0 / 54
+    |   Machoke used Rock Tomb!
+    |     HP Salandit (foe): 54 -> 0 / 54
+    |   It's super effective!
     |   The opposing Salandit fainted!
     |     xx fainted: Salandit (foe)
     |   The crowd went wild for Machoke!
@@ -173,12 +164,11 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Numel!
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
-    | --- Turn 3 ---
+    | --- Turn 2 ---
     |   [Machoke 68/76 | Numel 59/59]
-    |   Machoke used Low Sweep!
+    |   Machoke used Karate Chop!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Numel (foe): 59 -> 0 / 59
-    |   A critical hit!
     |   The opposing Numel fainted!
     |     xx fainted: Numel (foe)
     |   The crowd went wild for Machoke!
@@ -200,14 +190,28 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
-    | --- Turn 4 ---
+    | --- Turn 3 ---
     |   [Machoke 71/79 | Fletchinder 62/62]
     |   The opposing Fletchinder used Growl!
     |     (anim: StatDown)
     |   Machoke's Attack fell!
-    |   Machoke used Rock Tomb!
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
+    |     HP Fletchinder (foe): 62 -> 5 / 62
+    |   It's not very effective...
+    |     (anim: StatDown)
+    |   The opposing Fletchinder's Speed fell!
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Machoke 71/79 | Fletchinder 5/62]
+    |   Ashkaar Officer Brakka used a Super Potion.
+    |     HP Fletchinder (foe): 5 -> 62 / 62
+    |   The opposing Fletchinder's HP was restored.
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
     |     HP Fletchinder (foe): 62 -> 0 / 62
-    |   It's extremely effective!
+    |   It's not very effective...
     |   The opposing Fletchinder fainted!
     |     xx fainted: Fletchinder (foe)
     |   The crowd went wild for Machoke!
@@ -233,22 +237,16 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 1 ---
     |   [Machoke 71/79 | Cinderpaw 68/68]
-    |   The wild Cinderpaw used Headbutt!
-    |     HP Machoke (player): 71 -> 55 / 79
-    |   Machoke flinched and couldn't move!
-    |   (end of round)
-    | 
-    | --- Turn 2 ---
-    |   [Machoke 55/79 | Cinderpaw 68/68]
     |   The wild Cinderpaw used Work Up!
     |     (anim: StatUp)
     |   The wild Cinderpaw's Attack rose!
     |   The wild Cinderpaw's Special Attack rose!
-    |   Machoke used Vital Throw!
+    |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
-    |   Machoke slammed its foe into the cage!
     |     HP Cinderpaw (foe): 68 -> 1 / 68
     |   It's super effective!
+    |     (anim: StatDown)
+    |   The wild Cinderpaw's Speed fell!
     |   The wild Cinderpaw's shield shattered!
     |     HP Cinderpaw (foe): 1 -> 68 / 68
     |   The wild Cinderpaw roars, and the crowd roars back!
@@ -259,14 +257,27 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The wild Cinderpaw's Special Attack rose!
     |   (end of round)
     | 
+    | --- Turn 2 ---
+    |   [Machoke 71/79 | Cinderpaw 68/68]
+    |   Machoke used Knock Off!
+    |     HP Cinderpaw (foe): 68 -> 20 / 68
+    |   The wild Cinderpaw dropped its Charcoal!
+    |   The wild Cinderpaw used Flame Charge!
+    |   The crowd rallied behind the wild Cinderpaw!
+    |     HP Machoke (player): 71 -> 52 / 79
+    |     (anim: StatUp)
+    |   The wild Cinderpaw's Speed rose!
+    |   (end of round)
+    | 
     | --- Turn 3 ---
-    |   [Machoke 55/79 | Cinderpaw 68/68]
+    |   [Machoke 52/79 | Cinderpaw 20/68]
     |   The wild Cinderpaw used Ember!
-    |     HP Machoke (player): 55 -> 25 / 79
+    |   The crowd rallied behind the wild Cinderpaw!
+    |     HP Machoke (player): 52 -> 25 / 79
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |   The crowd rallied behind Machoke!
-    |     HP Cinderpaw (foe): 68 -> 0 / 68
+    |     HP Cinderpaw (foe): 20 -> 0 / 68
     |   It's super effective!
     |   The wild Cinderpaw fainted!
     |     xx fainted: Cinderpaw (foe)
