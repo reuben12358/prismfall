@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pokémon Prismfall — Story Reboot Rev 2.1 Art &amp; B2W2 Animation Studio</title>
+<style>
+  :root {
+    --bg:#0a0e17; --panel:#111827; --panel2:#182235; --border:#273552;
+    --text:#eef2ff; --muted:#94a3b8; --gold:#f5c451; --green:#22c55e;
+    --amber:#f59e0b; --red:#ef4444; --cyan:#38bdf8; --purple:#a855f7;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+  header { position:sticky; top:0; z-index:40; background:rgba(10,14,23,.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 18px; }
+  .top { max-width:1360px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .brand h1 { margin:0; font-size:19px; }
+  .back { text-decoration:none; color:var(--cyan); font-weight:700; font-size:13px; padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--panel); }
+  .back:hover { border-color:var(--cyan); }
+  .pill { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(34,197,94,.16); border:1px solid rgba(34,197,94,.45); color:#86efac; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .btn { cursor:pointer; border:none; border-radius:8px; padding:8px 13px; font-weight:700; font-size:12.5px; background:var(--gold); color:#0f172a; transition:filter .12s; }
+  .btn:hover { filter:brightness(1.08); }
+  .btn.sec { background:var(--panel2); color:var(--text); border:1px solid var(--border); }
+  .btn.sec:hover { border-color:var(--cyan); }
+  .tabs-bar { max-width:1360px; margin:10px auto 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .tab { cursor:pointer; border:1px solid var(--border); background:var(--panel); color:#cbd5e1; padding:7px 12px; border-radius:9px; font-size:13px; font-weight:700; }
+  .tab.active { background:var(--cyan); color:#081221; border-color:var(--cyan); }
+  .filters { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .flt { cursor:pointer; border:1px solid var(--border); background:var(--panel); color:var(--muted); padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .flt.active { border-color:var(--gold); color:var(--gold); background:rgba(245,196,81,.1); }
+  main { max-width:1360px; margin:0 auto; padding:18px 18px 80px; }
+  .banner { background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(168,85,247,.12)); border:1px solid rgba(56,189,248,.35); border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:13.5px; color:#dbeafe; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(390px,1fr)); gap:16px; }
+  .grid.wide { grid-template-columns:repeat(auto-fill,minmax(490px,1fr)); }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .card.st-approve { border-color:rgba(34,197,94,.7); box-shadow:0 0 0 1px rgba(34,197,94,.25) inset; }
+  .card.st-tweak { border-color:rgba(245,158,11,.75); box-shadow:0 0 0 1px rgba(245,158,11,.25) inset; }
+  .card.st-redo { border-color:rgba(239,68,68,.8); box-shadow:0 0 0 1px rgba(239,68,68,.25) inset; }
+  .card.highlight { border-color:var(--purple); box-shadow:0 0 18px rgba(168,85,247,.2); }
+  .chead { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .chead h2 { margin:0; font-size:17px; color:#fff; }
+  .role { font-size:11.5px; font-weight:700; color:var(--gold); }
+  .subdesc { margin:0; font-size:12.5px; color:#cbd5e1; }
+  .stage-row { display:flex; gap:10px; align-items:stretch; flex-wrap:wrap; }
+  .sprite-box {
+    background-image:
+      linear-gradient(45deg, #1b2436 25%, transparent 25%),
+      linear-gradient(-45deg, #1b2436 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #1b2436 75%),
+      linear-gradient(-45deg, transparent 75%, #1b2436 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    background-color: #131a29;
+    border:1px solid var(--border); border-radius:10px; padding:8px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    cursor:zoom-in;
+  }
+  .sprite-box img { image-rendering:pixelated; display:block; }
+  .sprite-box .lbl { font-size:10.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; }
+  .anim-main img { width:160px; height:160px; }
+  .mini-col { display:flex; flex-direction:column; gap:8px; flex:1; min-width:150px; }
+  .mini-pair { display:flex; gap:8px; }
+  .mini-pair .sprite-box { flex:1; }
+  .vs-box img { width:100%; max-width:220px; height:auto; border-radius:4px; }
+  .expr-strip { display:flex; gap:5px; flex-wrap:wrap; background:#0d1320; border:1px solid var(--border); border-radius:9px; padding:6px; }
+  .expr-item { display:flex; flex-direction:column; align-items:center; gap:2px; cursor:zoom-in; }
+  .expr-item img { width:48px; height:48px; image-rendering:pixelated; border-radius:4px; background:#1a2235; }
+  .expr-item span { font-size:9.5px; color:var(--muted); }
+  .stage-img { width:100%; height:auto; image-rendering:pixelated; border-radius:9px; border:1px solid var(--border); cursor:zoom-in; display:block; }
+  .vote-row { display:flex; gap:6px; flex-wrap:wrap; }
+  .vbtn { flex:1; min-width:85px; cursor:pointer; border:1px solid var(--border); background:var(--panel2); color:#cbd5e1; padding:6px 8px; border-radius:8px; font-size:12px; font-weight:700; }
+  .vbtn.a.on { background:rgba(34,197,94,.2); border-color:var(--green); color:#86efac; }
+  .vbtn.t.on { background:rgba(245,158,11,.2); border-color:var(--amber); color:#fde68a; }
+  .vbtn.r.on { background:rgba(239,68,68,.22); border-color:var(--red); color:#fecaca; }
+  .tags { display:flex; gap:5px; flex-wrap:wrap; }
+  .tag { cursor:pointer; font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid var(--border); background:#0f1626; color:var(--muted); }
+  .tag.on { border-color:var(--cyan); color:#bae6fd; background:rgba(56,189,248,.16); }
+  textarea { width:100%; min-height:46px; resize:vertical; background:#0b101c; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:7px 9px; font-family:inherit; font-size:12.5px; }
+  textarea:focus { outline:none; border-color:var(--cyan); }
+  #modal { display:none; position:fixed; inset:0; z-index:100; background:rgba(4,7,14,.9); align-items:center; justify-content:center; flex-direction:column; gap:12px; padding:20px; }
+  #modal.open { display:flex; }
+  #modal img { max-width:92vw; max-height:78vh; image-rendering:pixelated; border:2px solid var(--border); border-radius:10px; background:#131a29; }
+  #modal .cap { color:#e2e8f0; font-weight:700; font-size:15px; }
+  .toast { position:fixed; bottom:18px; right:18px; background:var(--green); color:#052e16; font-weight:800; padding:10px 16px; border-radius:10px; display:none; z-index:120; box-shadow:0 8px 28px rgba(0,0,0,.45); }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">
+      <a class="back" href="index.html">← Hub</a>
+      <h1>Story Reboot Rev 2.1 — Master Art &amp; B2W2 Studio</h1>
+      <span class="pill" id="statsPill">Loading…</span>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="copyReport()">📋 Copy Markdown Feedback Report</button>
+      <button class="btn sec" onclick="clearAll()">Reset Votes</button>
+    </div>
+  </div>
+  <div class="tabs-bar">
+    <div class="tabs" id="tabs"></div>
+    <div class="filters" id="filters">
+      <button class="flt active" data-f="all" onclick="setFilter('all')">All</button>
+      <button class="flt" data-f="unreviewed" onclick="setFilter('unreviewed')">Unreviewed</button>
+      <button class="flt" data-f="approve" onclick="setFilter('approve')">✅ Approved</button>
+      <button class="flt" data-f="tweak" onclick="setFilter('tweak')">🟡 Needs Tweak</button>
+      <button class="flt" data-f="redo" onclick="setFilter('redo')">🔴 Redo</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="tabBanner"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div id="modal" onclick="this.classList.remove('open')">
+  <img id="modalImg" src="" alt="" />
+  <div class="cap" id="modalCap"></div>
+</div>
+<div class="toast" id="toast">Copied Markdown feedback report to clipboard!</div>
+
+<script>
+const STORE_KEY = "pf_reboot_studio_v1_reviews";
+let DATA = null;
+let ACTIVE_TAB = "reboot";
+let FILTER = "all";
+let REVIEWS = {};
+try { REVIEWS = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e) { REVIEWS = {}; }
+
+const TABS = [
+  { id:"reboot", label:"⚔️ Reboot Cast (13)", banner:"<strong>All 13 Story Reboot Rev 2.1 Cast</strong> — bespoke 16-frame Pokémon B2W2 battle animations (personality + props + pixel FX), default portraits + <strong>42 Desolation dialogue expressions</strong>, walking overworlds, and EBDX VS cut-ins. Click any sprite to zoom!" },
+  { id:"gyms", label:"🏆 All 19 Gym Leaders (incl. Nyx Plasma Shadow!)", banner:"<strong>All 19 Gym Leaders (Active on main)</strong> — <strong>Leader Nyx's original B2W2 Team Plasma Shadow Triad animation</strong> is restored and active (shown side-by-side with her Original Lore alt for verification), alongside Magnus (Cheren), Corvin (Janine), Rook (Marlon), Tamsin (Erika), Bastian (Wattson), Brann (Drayden), and all 12 restored Original Lore leaders." },
+  { id:"stages", label:"🎬 10 Animated Stages (@haopanyo)", banner:"<strong>10 Living Animated Cutscene Stages</strong> — full-screen 512×384 pixel-art tableaus inspired by @haopanyo across Acts I–V (Ch 1 Tide Stone through Ch 20 Prism Finale)." },
+  { id:"cards", label:"🃏 Act I Chapter Cards (4)", banner:"<strong>4 Story Reboot Rev 2.1 Act I Chapter Cards</strong> — 512×384 exact2x pixel art for Chapters 1–4." },
+  { id:"picks", label:"🛡️ Restored Reuben Picks (16)", banner:"<strong>16 Restored Reuben-Pick Classes &amp; Factions</strong> — Larch (Veteran F), Vesper (N), Octave Singer (Bianca), Marchetti (Cynthia), Hrothgar (Lt. Surge), Isenmar/Hollow/Meridian picks, and your 3 liked Original Lore animations." },
+];
+
+const QUICK_TAGS = {
+  reboot: ["Love Animation", "Tweak Motion", "Silhouette/Pose", "Face/Portrait", "Expressions", "Overworld", "Colors/Palette"],
+  gyms: ["Keep Active", "Use Original Alt", "Tweak Motion", "Colors/Palette"],
+  stages: ["Love Vibe", "More Motion", "Too Busy", "Lighting/Colors", "Composition"],
+  cards: ["Love It", "Composition", "Colors/Lighting", "Readability"],
+  picks: ["Keep Active", "Needs Polish", "Swap Pose"],
+};
+
+function save() { localStorage.setItem(STORE_KEY, JSON.stringify(REVIEWS)); updateStats(); }
+function getRev(id) { return REVIEWS[id] || { status:"", tags:[], note:"" }; }
+function setStatus(id, st) {
+  const r = getRev(id);
+  r.status = (r.status === st) ? "" : st;
+  REVIEWS[id] = r;
+  save(); render();
+}
+function toggleTag(id, t) {
+  const r = getRev(id);
+  r.tags = r.tags || [];
+  const i = r.tags.indexOf(t);
+  if (i >= 0) r.tags.splice(i, 1); else r.tags.push(t);
+  REVIEWS[id] = r;
+  save(); render();
+}
+function setNote(id, val) {
+  const r = getRev(id);
+  r.note = val;
+  REVIEWS[id] = r;
+  save();
+}
+function zoom(src, cap) {
+  document.getElementById("modalImg").src = src;
+  document.getElementById("modalCap").textContent = cap;
+  document.getElementById("modal").classList.add("open");
+}
+function setTab(id) { ACTIVE_TAB = id; renderTabs(); render(); }
+function setFilter(f) {
+  FILTER = f;
+  document.querySelectorAll(".flt").forEach(b => b.classList.toggle("active", b.dataset.f === f));
+  render();
+}
+function clearAll() {
+  if (!confirm("Clear all saved votes and notes in this studio?")) return;
+  REVIEWS = {}; save(); render();
+}
+
+function allItemIds() {
+  if (!DATA) return [];
+  return [...DATA.reboot, ...DATA.gyms, ...DATA.stages, ...DATA.cards, ...DATA.picks].map(x => x.id);
+}
+function updateStats() {
+  const ids = allItemIds();
+  let a=0, t=0, r=0;
+  ids.forEach(id => {
+    const s = (REVIEWS[id] || {}).status;
+    if (s === "approve") a++; else if (s === "tweak") t++; else if (s === "redo") r++;
+  });
+  document.getElementById("statsPill").textContent = `main @ ${DATA.commit} · ✅ ${a} · 🟡 ${t} · 🔴 ${r} / ${ids.length}`;
+}
+
+function renderTabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = TABS.map(t => `<button class="tab ${t.id===ACTIVE_TAB?'active':''}" onclick="setTab('${t.id}')">${t.label}</button>`).join("");
+  const cur = TABS.find(t => t.id === ACTIVE_TAB);
+  document.getElementById("tabBanner").innerHTML = cur.banner;
+}
+
+function voteControls(id, tab) {
+  const r = getRev(id);
+  const tags = QUICK_TAGS[tab] || [];
+  return `
+    <div class="vote-row">
+      <button class="vbtn a ${r.status==='approve'?'on':''}" onclick="setStatus('${id}','approve')">✅ Approve</button>
+      <button class="vbtn t ${r.status==='tweak'?'on':''}" onclick="setStatus('${id}','tweak')">🟡 Needs Tweak</button>
+      <button class="vbtn r ${r.status==='redo'?'on':''}" onclick="setStatus('${id}','redo')">🔴 Redo</button>
+    </div>
+    <div class="tags">
+      ${tags.map(t => `<span class="tag ${(r.tags||[]).includes(t)?'on':''}" onclick="toggleTag('${id}','${t}')">${t}</span>`).join("")}
+    </div>
+    <textarea placeholder="Notes for ${id}…" oninput="setNote('${id}', this.value)">${(r.note||'').replace(/</g,'&lt;')}</textarea>
+  `;
+}
+
+function passFilter(id) {
+  const s = getRev(id).status || "";
+  if (FILTER === "all") return true;
+  if (FILTER === "unreviewed") return !s;
+  return s === FILTER;
+}
+
+function render() {
+  if (!DATA) return;
+  const grid = document.getElementById("grid");
+  grid.className = (ACTIVE_TAB === "stages" || ACTIVE_TAB === "cards") ? "grid wide" : "grid";
+  const items = (DATA[ACTIVE_TAB] || []).filter(x => passFilter(x.id));
+  if (!items.length) {
+    grid.innerHTML = `<div class="card"><p class="subdesc">No items match the current filter.</p></div>`;
+    return;
+  }
+  grid.innerHTML = items.map(item => {
+    const r = getRev(item.id);
+    const stCls = r.status ? `st-${r.status}` : "";
+    if (ACTIVE_TAB === "reboot") {
+      const exprHtml = item.exprs.length ? `
+        <div class="expr-strip">
+          ${item.exprs.map(e => {
+            const en = e.split('/').pop().replace('.png','').split('_').slice(1).join('_');
+            return `<div class="expr-item" onclick="zoom('${e}','${item.name} — ${en}')"><img src="${e}" alt="${en}" loading="lazy"/><span>${en}</span></div>`;
+          }).join("")}
+        </div>` : "";
+      return `
+        <div class="card ${stCls}">
+          <div class="chead">
+            <div><h2>${item.name}</h2><div class="role">${item.role} · <code>${item.id}</code></div></div>
+          </div>
+          <p class="subdesc">${item.desc}</p>
+          <div class="stage-row">
+            <div class="sprite-box anim-main" onclick="zoom('${item.anim}','${item.name} — 16f B2W2 Battle Animation')">
+              <img src="${item.anim}" alt="${item.name}" />
+              <span class="lbl">16f B2W2 Battle</span>
+            </div>
+            <div class="mini-col">
+              <div class="mini-pair">
+                ${item.portrait ? `<div class="sprite-box" onclick="zoom('${item.portrait}','${item.name} — Portrait')"><img src="${item.portrait}" width="72" height="72" /><span class="lbl">Portrait</span></div>` : ""}
+                ${item.ow ? `<div class="sprite-box" onclick="zoom('${item.ow}','${item.name} — Overworld')"><img src="${item.ow}" width="64" height="64" /><span class="lbl">Overworld</span></div>` : ""}
+              </div>
+              ${item.vs ? `<div class="sprite-box vs-box" onclick="zoom('${item.vs}','${item.name} — EBDX VS Bust')"><img src="${item.vs}" /><span class="lbl">EBDX VS Bust</span></div>` : ""}
+            </div>
+          </div>
+          ${exprHtml}
+          ${voteControls(item.id, "reboot")}
+        </div>`;
+    }
+    if (ACTIVE_TAB === "gyms") {
+      const isNyx = item.id === "LEADER_NYX";
+      return `
+        <div class="card ${stCls} ${isNyx?'highlight':''}">
+          <div class="chead">
+            <div><h2>${item.name}</h2><div class="role">${item.badge}</div></div>
+          </div>
+          <p class="subdesc">${item.note}</p>
+          <div class="stage-row">
+            <div class="sprite-box anim-main" style="flex:1" onclick="zoom('${item.anim}','${item.name} — Active on main')">
+              <img src="${item.anim}" alt="${item.name}" />
+              <span class="lbl">${isNyx ? '★ Active: Plasma Shadow Triad' : 'Active 16f Battle'}</span>
+            </div>
+            ${item.alt ? `
+              <div class="sprite-box anim-main" style="flex:1" onclick="zoom('${item.alt}','${item.name} — Original Lore Alt')">
+                <img src="${item.alt}" alt="${item.name} Alt" />
+                <span class="lbl">Original Lore Alt (Ref)</span>
+              </div>` : ""}
+          </div>
+          ${voteControls(item.id, "gyms")}
+        </div>`;
+    }
+    if (ACTIVE_TAB === "stages" || ACTIVE_TAB === "cards") {
+      return `
+        <div class="card ${stCls}">
+          <div class="chead"><h2>${item.title}</h2></div>
+          <p class="subdesc">${item.desc}</p>
+          <img class="stage-img" src="${item.img}" alt="${item.title}" onclick="zoom('${item.img}','${item.title}')" loading="lazy" />
+          ${voteControls(item.id, ACTIVE_TAB)}
+        </div>`;
+    }
+    return `
+      <div class="card ${stCls}">
+        <div class="chead"><div><h2>${item.name}</h2><div class="role">${item.badge}</div></div></div>
+        <div class="stage-row">
+          <div class="sprite-box anim-main" style="flex:1" onclick="zoom('${item.anim}','${item.name}')">
+            <img src="${item.anim}" alt="${item.name}" />
+            <span class="lbl">Active 16f Battle</span>
+          </div>
+        </div>
+        ${voteControls(item.id, "picks")}
+      </div>`;
+  }).join("");
+}
+
+function copyReport() {
+  const lines = [`# Pokémon Prismfall — Story Reboot Rev 2.1 Art Feedback (main @ ${DATA.commit})`, ""];
+  const groups = [
+    ["Story Reboot Cast (13)", DATA.reboot],
+    ["Gym Leaders (19)", DATA.gyms],
+    ["Animated Cutscene Stages (10)", DATA.stages],
+    ["Act I Chapter Cards (4)", DATA.cards],
+    ["Restored Reuben Picks (16)", DATA.picks],
+  ];
+  let count = 0;
+  groups.forEach(([title, arr]) => {
+    const entries = [];
+    arr.forEach(item => {
+      const r = REVIEWS[item.id];
+      if (!r || (!r.status && !(r.tags&&r.tags.length) && !(r.note&&r.note.trim()))) return;
+      count++;
+      const st = r.status ? r.status.toUpperCase() : "NOTE";
+      const tg = (r.tags && r.tags.length) ? ` [${r.tags.join(", ")}]` : "";
+      const nt = (r.note && r.note.trim()) ? ` — ${r.note.trim()}` : "";
+      entries.push(`- **${item.id}** (${st})${tg}${nt}`);
+    });
+    if (entries.length) { lines.push(`## ${title}`, ...entries, ""); }
+  });
+  if (!count) lines.push("_(No votes or notes recorded yet.)_");
+  navigator.clipboard.writeText(lines.join("\n")).then(() => {
+    const t = document.getElementById("toast");
+    t.style.display = "block";
+    setTimeout(() => t.style.display = "none", 2400);
+  });
+}
+
+fetch("media/reboot_v1/data.json?v=" + Date.now())
+  .then(r => r.json())
+  .then(d => { DATA = d; renderTabs(); updateStats(); render(); });
+</script>
+</body>
+</html>

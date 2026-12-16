@@ -1,0 +1,563 @@
+{
+  "commit": "37334f48",
+  "reboot": [
+    {
+      "id": "RIVAL_REID",
+      "short": "REID",
+      "name": "Reid",
+      "role": "Childhood Rival",
+      "desc": "High-arc Pok\u00e9 Ball toss-and-catch with starburst glint & wind-whipped orange jacket coattails.",
+      "anim": "media/reboot_v1/anim/RIVAL_REID.png",
+      "portrait": "media/reboot_v1/portraits/REID.png",
+      "exprs": [
+        "media/reboot_v1/portraits/REID_angry.png",
+        "media/reboot_v1/portraits/REID_blush.png",
+        "media/reboot_v1/portraits/REID_happy.png",
+        "media/reboot_v1/portraits/REID_panic.png",
+        "media/reboot_v1/portraits/REID_sad.png",
+        "media/reboot_v1/portraits/REID_serious.png",
+        "media/reboot_v1/portraits/REID_shocked.png",
+        "media/reboot_v1/portraits/REID_sweat.png"
+      ],
+      "ow": "media/reboot_v1/ow/REID.png",
+      "vs": "media/reboot_v1/vs/REID.png"
+    },
+    {
+      "id": "RIVAL_TESSA",
+      "short": "TESSA",
+      "name": "Tessa",
+      "role": "Field-Research Rival",
+      "desc": "Snaps leather field notebook shut with dust puff, tucks at hip, sweeping crimson scarf & diagonal challenge point.",
+      "anim": "media/reboot_v1/anim/RIVAL_TESSA.png",
+      "portrait": "media/reboot_v1/portraits/TESSA.png",
+      "exprs": [
+        "media/reboot_v1/portraits/TESSA_angry.png",
+        "media/reboot_v1/portraits/TESSA_deadpan.png",
+        "media/reboot_v1/portraits/TESSA_happy.png",
+        "media/reboot_v1/portraits/TESSA_sad.png",
+        "media/reboot_v1/portraits/TESSA_serious.png",
+        "media/reboot_v1/portraits/TESSA_shocked.png"
+      ],
+      "ow": "media/reboot_v1/ow/TESSA.png",
+      "vs": "media/reboot_v1/vs/TESSA.png"
+    },
+    {
+      "id": "RIVAL_MILA",
+      "short": "MILA",
+      "name": "Mila",
+      "role": "Frostwick Trail-Runner",
+      "desc": "Brow-shield alpine callout, gust-whipped copper braid & hood scarf, bold Pok\u00e9 Ball thrust with frost-mist breath & ice sparkles.",
+      "anim": "media/reboot_v1/anim/RIVAL_MILA.png",
+      "portrait": "media/reboot_v1/portraits/MILA.png",
+      "exprs": [
+        "media/reboot_v1/portraits/MILA_angry.png",
+        "media/reboot_v1/portraits/MILA_happy.png",
+        "media/reboot_v1/portraits/MILA_panic.png",
+        "media/reboot_v1/portraits/MILA_sad.png",
+        "media/reboot_v1/portraits/MILA_serious.png",
+        "media/reboot_v1/portraits/MILA_shocked.png"
+      ],
+      "ow": "media/reboot_v1/ow/MILA.png",
+      "vs": "media/reboot_v1/vs/MILA.png"
+    },
+    {
+      "id": "RIVAL_ROMAN",
+      "short": "ROMAN",
+      "name": "Roman",
+      "role": "Cool Tactical Rival",
+      "desc": "Uncrosses arms into a slick knuckle Pok\u00e9 Ball spin, catches with silver ring flash, icy glare & snapping charcoal trench tail.",
+      "anim": "media/reboot_v1/anim/RIVAL_ROMAN.png",
+      "portrait": "media/reboot_v1/portraits/ROMAN.png",
+      "exprs": [
+        "media/reboot_v1/portraits/ROMAN_angry.png",
+        "media/reboot_v1/portraits/ROMAN_deadpan.png",
+        "media/reboot_v1/portraits/ROMAN_happy.png",
+        "media/reboot_v1/portraits/ROMAN_serious.png",
+        "media/reboot_v1/portraits/ROMAN_shocked.png",
+        "media/reboot_v1/portraits/ROMAN_smug.png"
+      ],
+      "ow": "media/reboot_v1/ow/ROMAN.png",
+      "vs": "media/reboot_v1/vs/ROMAN.png"
+    },
+    {
+      "id": "DIRECTOR_ORIN",
+      "short": "ORIN",
+      "name": "Director Orin",
+      "role": "Directorate Chief",
+      "desc": "Refined aristocratic lapel-pin check into commanding conductor's presentation of a luxury gold Pok\u00e9 Ball with billowing navy coat & prism glints.",
+      "anim": "media/reboot_v1/anim/DIRECTOR_ORIN.png",
+      "portrait": "media/reboot_v1/portraits/ORIN.png",
+      "exprs": [
+        "media/reboot_v1/portraits/ORIN_angry.png",
+        "media/reboot_v1/portraits/ORIN_happy.png",
+        "media/reboot_v1/portraits/ORIN_serious.png",
+        "media/reboot_v1/portraits/ORIN_shocked.png"
+      ],
+      "ow": "media/reboot_v1/ow/ORIN.png",
+      "vs": "media/reboot_v1/vs/ORIN.png"
+    },
+    {
+      "id": "FIXER_ILANA",
+      "short": "ILANA",
+      "name": "Fixer Ilana",
+      "role": "Directorate Strategist",
+      "desc": "Graceful hair-brush behind ear into sleek coat-swirl pivot & effortless two-finger violet Pok\u00e9 Ball presentation with prism glint.",
+      "anim": "media/reboot_v1/anim/FIXER_ILANA.png",
+      "portrait": "media/reboot_v1/portraits/ILANA.png",
+      "exprs": [
+        "media/reboot_v1/portraits/ILANA_angry.png",
+        "media/reboot_v1/portraits/ILANA_happy.png",
+        "media/reboot_v1/portraits/ILANA_serious.png",
+        "media/reboot_v1/portraits/ILANA_shocked.png"
+      ],
+      "ow": "media/reboot_v1/ow/ILANA.png",
+      "vs": "media/reboot_v1/vs/ILANA.png"
+    },
+    {
+      "id": "FIXER_VEX",
+      "short": "VEX",
+      "name": "Fixer Vex",
+      "role": "Directorate Showman",
+      "desc": "26px high spinning Pok\u00e9 Ball juggle into crisp waist-snatch catch spark & cheeky finger-gun wink.",
+      "anim": "media/reboot_v1/anim/FIXER_VEX.png",
+      "portrait": "media/reboot_v1/portraits/VEX.png",
+      "exprs": [
+        "media/reboot_v1/portraits/VEX_angry.png",
+        "media/reboot_v1/portraits/VEX_panic.png",
+        "media/reboot_v1/portraits/VEX_shocked.png",
+        "media/reboot_v1/portraits/VEX_smug.png"
+      ],
+      "ow": "media/reboot_v1/ow/VEX.png",
+      "vs": "media/reboot_v1/vs/VEX.png"
+    },
+    {
+      "id": "DOCTOR_SOLIS",
+      "short": "SOLIS",
+      "name": "Dr. Solis",
+      "role": "Lead Prism Researcher",
+      "desc": "Signature anime two-finger glasses-push with blinding cyan-white lens flash, 4-point star glint & calm Pok\u00e9 Ball reveal.",
+      "anim": "media/reboot_v1/anim/DOCTOR_SOLIS.png",
+      "portrait": "media/reboot_v1/portraits/SOLIS.png",
+      "exprs": [
+        "media/reboot_v1/portraits/SOLIS_angry.png",
+        "media/reboot_v1/portraits/SOLIS_happy.png",
+        "media/reboot_v1/portraits/SOLIS_serious.png",
+        "media/reboot_v1/portraits/SOLIS_shocked.png"
+      ],
+      "ow": "media/reboot_v1/ow/SOLIS.png",
+      "vs": "media/reboot_v1/vs/SOLIS.png"
+    },
+    {
+      "id": "COMMANDER_HOLLIS",
+      "short": "HOLLIS",
+      "name": "Commander Hollis",
+      "role": "Security Commander",
+      "desc": "Crisp heels-together military boot-click with dust puff, razor-sharp brow salute, insignia glint & belt Pok\u00e9 Ball draw.",
+      "anim": "media/reboot_v1/anim/COMMANDER_HOLLIS.png",
+      "portrait": "media/reboot_v1/portraits/HOLLIS.png",
+      "exprs": [
+        "media/reboot_v1/portraits/HOLLIS_angry.png",
+        "media/reboot_v1/portraits/HOLLIS_blush.png",
+        "media/reboot_v1/portraits/HOLLIS_crying.png",
+        "media/reboot_v1/portraits/HOLLIS_deadpan.png",
+        "media/reboot_v1/portraits/HOLLIS_happy.png",
+        "media/reboot_v1/portraits/HOLLIS_neutral.png",
+        "media/reboot_v1/portraits/HOLLIS_panic.png",
+        "media/reboot_v1/portraits/HOLLIS_sad.png",
+        "media/reboot_v1/portraits/HOLLIS_shocked.png",
+        "media/reboot_v1/portraits/HOLLIS_smug.png",
+        "media/reboot_v1/portraits/HOLLIS_surprised.png"
+      ],
+      "ow": "media/reboot_v1/ow/HOLLIS.png",
+      "vs": "media/reboot_v1/vs/HOLLIS.png"
+    },
+    {
+      "id": "CHAMPION_HARLAN",
+      "short": "HARLAN",
+      "name": "Champion Harlan",
+      "role": "Veteran Champion",
+      "desc": "Plants wide heroic stance, sweeps heavy weathered Champion mantle wide as emerald Zygarde-hex glints rise around his boots.",
+      "anim": "media/reboot_v1/anim/CHAMPION_HARLAN.png",
+      "portrait": "media/reboot_v1/portraits/HARLAN.png",
+      "exprs": [],
+      "ow": "media/reboot_v1/ow/HARLAN.png",
+      "vs": "media/reboot_v1/vs/HARLAN.png"
+    },
+    {
+      "id": "CAPTAIN_ASTRID",
+      "short": "ASTRID",
+      "name": "Captain Astrid",
+      "role": "Northern Guard Captain",
+      "desc": "Fierce northern boot-stomp kicking up frost puffs, gauntlet-to-breastplate battle salute with steel glint & billowing fur cape.",
+      "anim": "media/reboot_v1/anim/CAPTAIN_ASTRID.png",
+      "portrait": "media/reboot_v1/portraits/ASTRID.png",
+      "exprs": [],
+      "ow": "media/reboot_v1/ow/ASTRID.png",
+      "vs": "media/reboot_v1/vs/ASTRID.png"
+    },
+    {
+      "id": "BROKER_MAREN",
+      "short": "MAREN",
+      "name": "Broker Maren",
+      "role": "Nadir Dock Broker",
+      "desc": "Flicks gleaming gold Nadir dock-token high overhead, snatches it midair with a back-of-hand slap catch & sideways smirk.",
+      "anim": "media/reboot_v1/anim/BROKER_MAREN.png",
+      "portrait": "media/reboot_v1/portraits/MAREN.png",
+      "exprs": [],
+      "ow": "media/reboot_v1/ow/MAREN.png",
+      "vs": "media/reboot_v1/vs/MAREN.png"
+    },
+    {
+      "id": "RADICAL_DARO",
+      "short": "DARO",
+      "name": "Radical Daro",
+      "role": "Forge-District Firebrand",
+      "desc": "Coiled hook-punch windup slamming heavy fist squarely into open palm, erupting with white-hot impact & rising orange forge-embers.",
+      "anim": "media/reboot_v1/anim/RADICAL_DARO.png",
+      "portrait": "media/reboot_v1/portraits/DARO.png",
+      "exprs": [],
+      "ow": "media/reboot_v1/ow/DARO.png",
+      "vs": "media/reboot_v1/vs/DARO.png"
+    }
+  ],
+  "gyms": [
+    {
+      "id": "LEADER_NYX",
+      "name": "Leader Nyx",
+      "badge": "\u2605 ACTIVE: Plasma Shadow Triad (Reuben Pick)",
+      "note": "Restored your original B2W2 Team Plasma Shadow Triad 16-frame cloak flourish animation!",
+      "anim": "media/reboot_v1/anim/LEADER_NYX.png",
+      "alt": "media/battle_anim_v22_apng/LEADER_NYX__ORIGINAL_LORE.png"
+    },
+    {
+      "id": "LEADER_TAMSIN",
+      "name": "Leader Tamsin",
+      "badge": "Active: B2W2 Erika (Installed)",
+      "note": "Graceful grass-warden pose & floral poise.",
+      "anim": "media/reboot_v1/anim/LEADER_TAMSIN.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_DORIAN",
+      "name": "Leader Dorian",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_DORIAN.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_MARISOL",
+      "name": "Leader Marisol",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_MARISOL.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_BASTIAN",
+      "name": "Leader Bastian",
+      "badge": "Active: B2W2 Wattson (Installed)",
+      "note": "Hearty electric/industrial laugh & stance.",
+      "anim": "media/reboot_v1/anim/LEADER_BASTIAN.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_SAHAR",
+      "name": "Leader Sahar",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_SAHAR.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_ROOK",
+      "name": "Leader Rook",
+      "badge": "Active: B2W2 Marlon (Reuben Pick)",
+      "note": "Wave-splash athletic pose.",
+      "anim": "media/reboot_v1/anim/LEADER_ROOK.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_CORVIN",
+      "name": "Leader Corvin",
+      "badge": "Active: B2W2 Janine (Reuben Pick)",
+      "note": "Swift shinobi shadow-broker poise.",
+      "anim": "media/reboot_v1/anim/LEADER_CORVIN.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_KAITO",
+      "name": "Leader Kaito",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_KAITO.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_JUNO",
+      "name": "Leader Juno",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_JUNO.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_ANJA",
+      "name": "Leader Anja",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_ANJA.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_ODESSA",
+      "name": "Leader Odessa",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_ODESSA.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_ILSA",
+      "name": "Leader Ilsa",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_ILSA.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_YSOLDE",
+      "name": "Leader Ysolde",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_YSOLDE.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_BRANN",
+      "name": "Leader Brann",
+      "badge": "Active: B2W2 Drayden (Installed)",
+      "note": "Commanding forge-master arm fold.",
+      "anim": "media/reboot_v1/anim/LEADER_BRANN.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_MAGNUS",
+      "name": "Leader Magnus",
+      "badge": "Active: B2W2 Cheren (Reuben Pick)",
+      "note": "Crisp Cheren glasses-adjust & tactical point.",
+      "anim": "media/reboot_v1/anim/LEADER_MAGNUS.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_CELESTINE",
+      "name": "Leader Celestine",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_CELESTINE.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_SIGRUN",
+      "name": "Leader Sigrun",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_SIGRUN.png",
+      "alt": ""
+    },
+    {
+      "id": "LEADER_ROWAN",
+      "name": "Leader Rowan",
+      "badge": "Active: Original Lore 16f",
+      "note": "Restored 16-frame original battle animation.",
+      "anim": "media/reboot_v1/anim/LEADER_ROWAN.png",
+      "alt": ""
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage_ch01_tide_stone_loop",
+      "title": "Ch 1 \u2014 Tide Stone Awakening",
+      "desc": "Act I \u00b7 Dawn tidepool, shimmering Prism Tide Stone & wind-swept coastal grass.",
+      "img": "media/reboot_v1/stages/stage_ch01_tide_stone_loop.gif"
+    },
+    {
+      "id": "stage_ch04_zap_vault_loop",
+      "title": "Ch 4 \u2014 Lumen Zap Vault Blackout",
+      "desc": "Act I Finale \u00b7 Crackling cyan-gold arc lightning surging through the dark Lumen substation.",
+      "img": "media/reboot_v1/stages/stage_ch04_zap_vault_loop.gif"
+    },
+    {
+      "id": "stage_ch08_ore_bridge_loop",
+      "title": "Ch 8 \u2014 Ironway Ore-Bridge Standoff",
+      "desc": "Act II Finale \u00b7 Industrial iron trestle bridge over rising ember mist & glowing rail lanterns.",
+      "img": "media/reboot_v1/stages/stage_ch08_ore_bridge_loop.gif"
+    },
+    {
+      "id": "stage_ch10_kyogre_loop",
+      "title": "Ch 10 \u2014 Primal Kyogre Trench Surge",
+      "desc": "Act III \u00b7 Abyssal tidal storm & luminous cyan bioluminescent markings parting the sea.",
+      "img": "media/reboot_v1/stages/stage_ch10_kyogre_loop.gif"
+    },
+    {
+      "id": "stage_ch12_glass_palace_loop",
+      "title": "Ch 12 \u2014 Glass Palace Mirror Rift",
+      "desc": "Act III \u00b7 Refracted crystal halls & shifting prism-light shards across shattered glass.",
+      "img": "media/reboot_v1/stages/stage_ch12_glass_palace_loop.gif"
+    },
+    {
+      "id": "stage_ch13_groudon_loop",
+      "title": "Ch 13 \u2014 Primal Groudon Caldera",
+      "desc": "Act III \u00b7 Molten magma fissures pulsing beneath obsidian cliffs & drifting volcanic embers.",
+      "img": "media/reboot_v1/stages/stage_ch13_groudon_loop.gif"
+    },
+    {
+      "id": "stage_ch14_giratina_loop",
+      "title": "Ch 14 \u2014 Distortion Ruin Rift",
+      "desc": "Act IV \u00b7 Floating inverted monoliths & pulsing crimson-violet dimensional tears.",
+      "img": "media/reboot_v1/stages/stage_ch14_giratina_loop.gif"
+    },
+    {
+      "id": "stage_ch15_zekrom_loop",
+      "title": "Ch 15 \u2014 Zekrom Storm Spire",
+      "desc": "Act IV \u00b7 Roaring cobalt thunderhead & blue-white plasma arcs igniting Zekrom's turbine tail.",
+      "img": "media/reboot_v1/stages/stage_ch15_zekrom_loop.gif"
+    },
+    {
+      "id": "stage_ch18_reshiram_loop",
+      "title": "Ch 18 \u2014 Reshiram Sun-Flare",
+      "desc": "Act V \u00b7 Blazing white-gold flare plumes spiraling upward over the sunlit cloudsea.",
+      "img": "media/reboot_v1/stages/stage_ch18_reshiram_loop.gif"
+    },
+    {
+      "id": "stage_ch20_prism_finale_loop",
+      "title": "Ch 20 \u2014 The Prism Arena Finale",
+      "desc": "Act V Climax \u00b7 Full-spectrum crystalline aurora converging over Velmora's summit.",
+      "img": "media/reboot_v1/stages/stage_ch20_prism_finale_loop.gif"
+    }
+  ],
+  "cards": [
+    {
+      "id": "rb_ch01_low_tide_open_road",
+      "title": "Ch 1 \u2014 Low Tide, Open Road",
+      "desc": "Opening coastal road & low-tide dawn over Tidebreak / Route 101.",
+      "img": "media/reboot_v1/cards/rb_ch01_low_tide_open_road.png"
+    },
+    {
+      "id": "rb_ch02_threads_under_tension",
+      "title": "Ch 2 \u2014 Threads Under Tension",
+      "desc": "Weavewood looms, golden bridge cables & rising regional friction.",
+      "img": "media/reboot_v1/cards/rb_ch02_threads_under_tension.png"
+    },
+    {
+      "id": "rb_ch03_whiteout_saltwater",
+      "title": "Ch 3 \u2014 Whiteout & Saltwater",
+      "desc": "Frostwick coastal squall, harbor lighthouse & churning freezing surf.",
+      "img": "media/reboot_v1/cards/rb_ch03_whiteout_saltwater.png"
+    },
+    {
+      "id": "rb_ch04_lights_out_in_lumen",
+      "title": "Ch 4 \u2014 Lights Out in Lumen",
+      "desc": "Lumen City skyline plunging into sudden blackout with emerald-cyan surge sparks.",
+      "img": "media/reboot_v1/cards/rb_ch04_lights_out_in_lumen.png"
+    }
+  ],
+  "picks": [
+    {
+      "id": "LARCH",
+      "name": "Prof. Larch",
+      "badge": "Reuben Pick: Veteran F (Boss Janna)",
+      "anim": "media/reboot_v1/anim/LARCH.png"
+    },
+    {
+      "id": "OCTAVE_VESPER",
+      "name": "Octave Vesper",
+      "badge": "Reuben Pick: Trainer N",
+      "anim": "media/reboot_v1/anim/OCTAVE_VESPER.png"
+    },
+    {
+      "id": "OCTAVE_SINGER",
+      "name": "Octave Singer",
+      "badge": "Reuben Pick: Bianca",
+      "anim": "media/reboot_v1/anim/OCTAVE_SINGER.png"
+    },
+    {
+      "id": "MERIDIAN_MARCHETTI",
+      "name": "Marchetti",
+      "badge": "Reuben Pick: Cynthia",
+      "anim": "media/reboot_v1/anim/MERIDIAN_MARCHETTI.png"
+    },
+    {
+      "id": "HROTHGAR",
+      "name": "Hrothgar",
+      "badge": "Reuben Pick: Lt. Surge",
+      "anim": "media/reboot_v1/anim/HROTHGAR.png"
+    },
+    {
+      "id": "ISENMAR_OFFICER",
+      "name": "Isenmar Officer",
+      "badge": "Reuben Pick: Clay",
+      "anim": "media/reboot_v1/anim/ISENMAR_OFFICER.png"
+    },
+    {
+      "id": "ISENMAR_TRENCHER",
+      "name": "Isenmar Trencher",
+      "badge": "Reuben Pick: Byron",
+      "anim": "media/reboot_v1/anim/ISENMAR_TRENCHER.png"
+    },
+    {
+      "id": "ISENMAR_SOLDIER_M",
+      "name": "Isenmar Soldier M",
+      "badge": "Reuben Pick: Winona",
+      "anim": "media/reboot_v1/anim/ISENMAR_SOLDIER_M.png"
+    },
+    {
+      "id": "HOLLOW_GRUNT_F",
+      "name": "Hollow Grunt F",
+      "badge": "Reuben Pick: Roxanne",
+      "anim": "media/reboot_v1/anim/HOLLOW_GRUNT_F.png"
+    },
+    {
+      "id": "ISENMAR_SOLDIER_F",
+      "name": "Isenmar Soldier F",
+      "badge": "Reuben Pick: Roxanne",
+      "anim": "media/reboot_v1/anim/ISENMAR_SOLDIER_F.png"
+    },
+    {
+      "id": "MERIDIAN_AGENT_F",
+      "name": "Meridian Agent F",
+      "badge": "Reuben Pick: Roxanne",
+      "anim": "media/reboot_v1/anim/MERIDIAN_AGENT_F.png"
+    },
+    {
+      "id": "MERIDIAN_DIRECTORATE",
+      "name": "Meridian Directorate",
+      "badge": "Reuben Pick: Drayden",
+      "anim": "media/reboot_v1/anim/MERIDIAN_DIRECTORATE.png"
+    },
+    {
+      "id": "WENLOW",
+      "name": "Wenlow",
+      "badge": "Reuben Pick: Wattson",
+      "anim": "media/reboot_v1/anim/WENLOW.png"
+    },
+    {
+      "id": "MERIDIAN_ASHE",
+      "name": "Meridian Ashe",
+      "badge": "Liked Original Lore 16f",
+      "anim": "media/reboot_v1/anim/MERIDIAN_ASHE.png"
+    },
+    {
+      "id": "ASHKAAR_OFFICER",
+      "name": "Ashkaar Officer",
+      "badge": "Liked Original Lore 16f",
+      "anim": "media/reboot_v1/anim/ASHKAAR_OFFICER.png"
+    },
+    {
+      "id": "ASHKAAR_SOLDIER_F",
+      "name": "Ashkaar Soldier F",
+      "badge": "Liked Original Lore 16f",
+      "anim": "media/reboot_v1/anim/ASHKAAR_SOLDIER_F.png"
+    }
+  ]
+}
