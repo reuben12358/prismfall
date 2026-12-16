@@ -78,10 +78,11 @@ MOVE: Mila grins, waves both mittens high, and jogs south back toward Frostwick.
 
 ### EV "Separated Sled-Pack — Sidequest #14" (Action at Sled-Pack Bench 569 [8, 8] · After V152 >= 1)
 ```
+(Verified reachable via reach.py: bench at Map 569 [8, 8]; 3 shivering wild Snom on Map 570 Frostwick at [19, 35], [34, 25], and [46, 29] — all 4 open neighbors, unoccupied.)
 (Mila's grandmother folds a spare harness beside the sled-pack bench.)
 [name: Mila's Grandmother] Three of our little Snom wandered off chasing warm pine-ash during last night's blow.
 [name: Mila's Grandmother] They'll be curled under the eaves out in Frostwick—check the woodpiles if you've got a minute.
-(On Map 570 Frostwick, player finds 3 shivering wild Snom tucked under town eaves; optional early Snom encounter on the third, then returns to 569 [8, 8]:)
+(On Map 570 Frostwick, player finds 3 shivering wild Snom at [19, 35], [34, 25], and [46, 29]; optional early Snom encounter on the third, then returns to 569 [8, 8]:)
 [name: Mila's Grandmother] Every last icy lump back by the stove! Bless you, \PN.
 [name: Mila's Grandmother] Take this Never-Melt Ice—and tell our sled-riders down the line you're a friend of Frostwick.
 [name: Mila's Grandmother] Folks up here don't forget who digs them out of a drift.
@@ -90,10 +91,11 @@ MOVE: Mila grins, waves both mittens high, and jogs south back toward Frostwick.
 
 ---
 
-## Map 561 / 564–565 — Gullcry Cliffs & Gullcry Caves (Sidequests #15 & #17 · Scene 3.4)
+## Map 561 / 564 — Gullcry Cliffs & Gullcry Caves 1F (Sidequests #15 & #17 · Scene 3.4)
 
-### EV "Gullcry Cliffside Nest — Sidequest #15" (Action on Map 561 cliff ledge)
+### EV "Gullcry Cliffside Nest — Sidequest #15" (Action · Map 561 [38, 48] Cliff Ledge)
 ```
+(Verified reachable via reach.py: Map 561 [38, 48], 4 open neighbors, unoccupied.)
 (A fierce Kilowattrel dives repeatedly over a sheltered sea-cliff ledge, pinning down a small flock of young Wattrel.)
 [name: Cliff Watcher] That rogue Kilowattrel's been bullying our cliff nests all morning!
 [name: Cliff Watcher] Knock some sense into it before those young chicks tumble off the ledge!
@@ -109,8 +111,9 @@ SE: Cries/WATTREL
 (Give HEAVYDUTYBOOTS; optional gift/encounter WATTREL Lv 26; set pfm_flag(:sq15_cliff_nest_done).)
 ```
 
-### EV "Maren's Undercity Scout — Sidequest #17" (Action in Map 564 / 565 Gullcry Caves)
+### EV "Maren's Undercity Scout — Sidequest #17" (Action · Map 564 [21, 15] Gullcry Caves 1F)
 ```
+(Verified reachable via reach.py: Map 564 [21, 15], 4 open neighbors, unoccupied. Note: Map 565 has no arrivals; keep #17 on Map 564.)
 (A lean scout in a hooded dark poncho leans beside a tide-marked chalk arrow deep in Gullcry Caves.)
 [name: Hooded Scout] Wrong tunnel for sightseers, badge-clip. This line runs under Nadir's books, not Crownhaven's.
 [name: Hooded Scout] Maren likes knowing who's poking around our salt routes. Show me if you can handle yourself!
@@ -129,8 +132,9 @@ SE: Cries/WATTREL
 
 ## Map 160 / 167 — Ebbmouth & Mill Quay (Afternoon · BGM: Ebbmouth Port)
 
-### EV "Marisol's Pier Dispute & Astrid's Manifests" (Touch on Ebbmouth Pier when V152 == 2 · Scene 3.5 · Replaces story_ch4/ch11 Ebbmouth events)
+### EV "Marisol's Pier Dispute & Astrid's Manifests" (Touch · Map 160 [30, 40] Ebbmouth Pier when V152 == 2 · Scene 3.5 · Replaces story_ch4/ch11 Ebbmouth events)
 ```
+(Verified reachable via reach.py: Map 160 [30, 40] quay pier anchor; open approach tiles at [36, 34] / [25, 45].)
 (Thick sea-fog clings to Ebbmouth's timber pilings. Two cargo skippers argue fiercely over a wooden crate stamped with Isenmar's frost-crest while Warden Marisol stands calmly between them, coat wet with spray.)
 [name: Ebbmouth Skipper] Three weeks of drifting sea-ice clogging our Lapras lanes, and now Isenmar wants harbour tolls raised?!
 [name: Northern Factor] Those manifests came straight off Captain Astrid's desk in Rimeholt!
@@ -150,8 +154,9 @@ SE: Cries/WATTREL
 (Set V152 RB_CH3_STEP = 3. Tidelock Gym 3 opens.)
 ```
 
-### EV "Screeching Harbor Cable — Sidequest #16" (Action at Ebbmouth South Quay · Scene 3.6a)
+### EV "Screeching Harbor Cable — Sidequest #16" (Action · Map 160 [41, 46] Ebbmouth South Quay · Scene 3.6a)
 ```
+(Verified reachable via reach.py: Map 160 [41, 46], 3+ open neighbors, unoccupied.)
 (Thick braided power cables hiss and arc blue sparks over the wet wharf stone; a tangled wild Lanturn and Electrode thrash beside the winch!)
 [name: Wharf Mechanic] Power line snapped into the slipway! Don't throw Balls—the surge'll fry any lock right off 'em!
 [name: Wharf Mechanic] Just knock the static out of 'em so I can throw the breaker!
@@ -167,8 +172,9 @@ BATTLE:
 (Give TM_VOLTSWITCH; set pfm_flag(:sq16_harbor_cable_done). Unlocks Ebbmouth Specialty Ball & Water Stone Clerk.)
 ```
 
-### EV "Dockside Poaching Ring Part 1 — Sidequest #4" (Action at Map 167 Mill Quay · Scene 3.6b)
+### EV "Dockside Poaching Ring Part 1 — Sidequest #4" (Action · Map 167 [25, 25] Mill Quay · Scene 3.6b)
 ```
+(Verified reachable via reach.py: Map 167 [25, 25], 3+ open neighbors, unoccupied.)
 (Behind stacked fish-barrels on Mill Quay, two toughs load a covered tank onto a dark skiff. A tiny Velmoran Goldeen thrashes inside.)
 [name: Dock Tough 1] Boss Vex wants three coastal variants on the Lumen barge before moonrise—shut that lid!
 [name: Dock Tough 2] Hey! Who's nosing behind the barrels?! Shut 'em up!
@@ -184,9 +190,10 @@ SE: Cries/GOLDEEN
 (Adopt rescued VELMORAN GOLDEEN Lv 25; set pfm_flag(:sq04_poaching_pt1_done). Seeds Vex's Nadir supply chain for Act II!)
 ```
 
-### EV "Regional Open-Mat Dojo Circuit — Sidequest #1" (Action at Ebbmouth Open-Mat Hall · Scene 3.6c)
+### EV "Regional Open-Mat Dojo Circuit — Sidequest #1" (Action · Map 160 [32, 17] Ebbmouth Open-Mat Courtyard · Scene 3.6c)
 ```
-(A breezy timber training hall smelling of cedar mats and ocean salt. A calm dojo coach greets challengers at the door.)
+(Verified reachable via reach.py: Map 160 [32, 17], 4 open neighbors, unoccupied — open courtyard near the Guild & Tidelock Gym.)
+(A breezy timber training yard smelling of cedar mats and ocean salt. A calm dojo coach greets challengers at the rail.)
 [name: Open-Mat Coach] Welcome to Velmora's Open-Mat Dojo Circuit!
 [name: Open-Mat Coach] Every room inside lets you drill clean EVs for free—no fees, no appointments.
 [name: Open-Mat Coach] Our Catch-Up Mentor also keeps fresh recruits battle-ready up to each Act's cap!

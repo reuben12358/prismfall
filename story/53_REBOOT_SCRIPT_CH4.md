@@ -10,8 +10,9 @@
 
 ## Map 186 — Meridian Spire - Gala Hall (Afternoon · BGM: Lumen Promenade)
 
-### EV "Harlan & Zygarde 10% Backstage" (Touch backstage · Scene 4.1 · Replaces old Gala & Shatter)
+### EV "Harlan & Zygarde 10% Backstage" (Touch · Map 186 [20, 8] Backstage · Scene 4.1 · Replaces old Gala & Shatter)
 ```
+(Verified reachable via reach.py: Harlan at Map 186 [20, 8], Zygarde 10% at [21, 8] — clear of retired Voss [21, 6].)
 (Backstage behind the quiet Exhibition dais, warm bronze light falls through tall glass. A weathered man in a plain dark travel coat — CHAMPION HARLAN — stands near the arched window, gazing out across Lumen's sky-rails.)
 (Beside his boot sits a sharp-eyed, black-and-emerald canine Pokémon — ZYGARDE 10% — completely motionless, watching the floor beneath the dais.)
 (As you step past the curtain, Zygarde's green hexagons pulse once—quiet, steady—then go still. It makes no sound.)
@@ -40,14 +41,15 @@ MOVE: Harlan glances over his shoulder, calm and unhurried.
 
 ---
 
-## Map 183 / 184 — Lumen Arcade Dept. Store (Sidequest #18 · Scene 4.3)
+## Map 183 — Lumen Arcade Dept. Store 1F (Sidequest #18 · Scene 4.3)
 
-### EV "Runaway Arcade Rotom — Sidequest #18" (Action · Arcade floor & 2F)
+### EV "Runaway Arcade Rotom — Sidequest #18" (Action · Map 183 [4, 7] Manager + 3 Rotom at [6, 4], [10, 4], [14, 6])
 ```
+(Verified reachable via reach.py: Map 183 Manager at [4, 7], 3 Rotom at [6, 4], [10, 4], [14, 6] — all 3+ open neighbors, unoccupied. Note: Map 184 has no arrivals; keep all 3 Rotom on Map 183.)
 (Three mischievous Rotom zip between the flickering prize cabinets and display terminals, shorting out the Arcade's auxiliary bus!)
 [name: Arcade Floor Manager] Those little plasma gremlins bolted out of the basement relays the minute the grid flickered!
 [name: Arcade Floor Manager] Coax all three out of the cabinets and I can keep the PC terminals and Mart registers alive all night!
-(Player coaxes 3 giggling Rotom across 183 & 184; SE: Cries/ROTOM on each. The third Rotom hovers curiously beside your belt before zipping back to the main console.)
+(Player coaxes 3 giggling Rotom on Map 183 at [6, 4], [10, 4], [14, 6]; SE: Cries/ROTOM on each. The third Rotom hovers curiously beside your belt before zipping back to the main console.)
 [name: Arcade Floor Manager] Power's steady! Take this Light Clay—our PCs and Mart counters stay open right through the night!
 [name: Arcade Floor Manager] Funny—that third Rotom kept staring at your Pokédex.
 [name: Arcade Floor Manager] Leave your number; if it won't settle by Act Three, I'll call with a Rotom Catalog!

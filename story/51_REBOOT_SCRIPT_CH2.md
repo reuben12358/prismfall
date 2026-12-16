@@ -9,8 +9,9 @@
 
 ## Map 541 — The Grey Saltings (Day · BGM: Salt Marsh)
 
-### EV "Clogged Salt-Pans — Sidequest #9" (Action · Pan sluice-gate · Scene 2.1)
+### EV "Clogged Salt-Pans — Sidequest #9" (Action · Map 541 [28, 60] Pan Sluice-Gate · Scene 2.1)
 ```
+(Verified reachable via reach.py: Map 541 [28, 60], 4 open neighbors, unoccupied.)
 (Brine-pools bubble thick and violet along the wooden sluice-way. A salt-pan warden waves you over from the dike.)
 [name: Salt-Pan Warden] Hey—trainer! Sluice gates are jammed solid since yesterday's squall!
 [name: Salt-Pan Warden] A wild Velmoran Drifloon and a foul-tempered Grimer moved right into the brine-chutes!
@@ -43,8 +44,9 @@ BATTLE:
 
 ## Map 552 — The Dyers' Ford (Day · BGM: Meadow Road)
 
-### EV "The Snagged Wagon — Sidequest #13" (Action · Ford bridge · Scene 2.3)
+### EV "The Snagged Wagon — Sidequest #13" (Action · Map 552 [41, 30] Ford Bridge Approach · Scene 2.3)
 ```
+(Verified reachable via reach.py: Map 552 [41, 30], 4 open neighbors, unoccupied.)
 (A dye-merchant's cloth wagon sits pinned halfway across the timber ford under glistening silver silk cables.)
 [name: Dye Merchant] Whole axle's wrapped tight in fresh silk! Something big dropped straight out of the willows!
 (A gleaming Ariados lowers from the canopy overhead, mandibles clicking sharp!)
@@ -63,8 +65,9 @@ BATTLE:
 
 ## Map 524 — Gossamer Wood (Afternoon · BGM: Silkwood Canopy)
 
-### EV "Tamsin's Fleeing Nests & Juno Cameo — Sidequest #12" (Touch · Scene 2.4 · Replaces old Briarwick beats & Thistle pylon)
+### EV "Tamsin's Fleeing Nests & Juno Cameo — Sidequest #12" (Touch · Map 524 [30, 33] Clearing · Scene 2.4 · Replaces old Briarwick beats & Thistle pylon)
 ```
+(Verified reachable via reach.py: Tamsin & Juno clearing at Map 524 [30, 33], 4 open neighbors, unoccupied; 3 stray silk-moth brood clusters at [16, 77], [23, 85], [36, 43], all 4 open neighbors.)
 (Pale golden silk drifts thick between the trunks. Dozens of startled Velmoran Ledyba and Sewaddle flutter north along the moss path.)
 (At the clearing's center, Warden Tamsin gently guides two trembling Sewaddle onto a woven branch-tray while Juno Hale crouches beside a mossy root, tapping a wooden tuning-peg.)
 [portrait: TAMSIN, sad] Easy now, little ones... north through the high boughs. Nobody's cutting your canopy.
@@ -76,7 +79,7 @@ MOVE: Tamsin looks up as you step into the clearing.
 [name: Juno] Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.
 [portrait: TAMSIN, serious] Wild Bug-types don't abandon healthy cocoon-trees for no reason.
 [name: Tamsin] Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.
-(Player helps calm/guide 3 stray Velmoran Ledyba / Sewaddle clusters along the clearing — quick in-engine move-route beats.)
+(Player helps calm/guide 3 stray Velmoran Ledyba / Sewaddle clusters at [16, 77], [23, 85], [36, 43] — quick in-engine move-route beats.)
 SE: Cries/SEWADDLE
 (The glowing silk-moths settle peacefully high into the northern canopy.)
 [portrait: TAMSIN, happy] There. Hear the branches go quiet again? Thank you—both of you.
@@ -94,8 +97,9 @@ MOVE: Tamsin bows lightly and walks east toward Briarwick; Juno waves and heads 
 
 ## Map 120 — Briarwick (South Gate · Afternoon · BGM: Briarwick)
 
-### EV "Reid at Briarwick's Gate" (Touch when V151 == 1 · Scene 2.5)
+### EV "Reid at Briarwick's Gate" (Touch · Map 120 [30, 34] Town Approach when V151 == 1 · Scene 2.5)
 ```
+(Verified reachable via reach.py: Map 120 [30, 34], 4 open neighbors, unoccupied; Loomhouse Gym door is north at [36, 12].)
 (Right inside Briarwick's timber gate, Reid stands surrounded by two impressed town kids, grinning ear to ear as Floatzel shakes river spray off its shoulders.)
 [name: Briarwick Kid] Four straight matches without even calling a switch?! Where'd you learn to battle like that?
 [portrait: REID, happy] Ha—just keeping pace with my partners! Here, grab a Berry for your Caterpie, buddy.

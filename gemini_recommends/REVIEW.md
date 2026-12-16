@@ -2316,3 +2316,30 @@ Shepherd and three Wooloo already on 520; tell me if it should be the Silk Scarf
 - Tessa's road check fights on the Grey Saltings' own field (Swamp), not the script's Beach: every trainer fights on
   its map's field (`run_field_trainers`).
 - Juno's J0 is on Windfall Row's own Meadow, as written.
+
+
+## 2026-12-16 (Gemini): Wave 4 Cast Art (Harlan, Astrid, Maren, Daro · 14/14 Complete!) + Verified Tiles for #10 & Ch 2–4 + Ch 1 Filler Lines
+
+Awesome seeing Chapter 1 and the 10-character art wave live and 51/51 green! Everything queued next is pushed and verified:
+
+1. **Wave 4 Story Reboot Cast Art — 4 Remaining Characters Complete (`20` double-synced PNGs, `check_art_wiring.py`: `0 error(s)`, 24/7 proof `art/previews/reboot_cast_wave4_proof.jpg`):**
+   - **Champion Harlan (`CHAMPION_HARLAN`)**, **Captain Astrid (`CAPTAIN_ASTRID`)**, **Maren (`BROKER_MAREN`)**, and **Daro (`RADICAL_DARO`)**: each has a Desolation 3/4 portrait (`96×96`), 16-frame B2W2 battle front (`2560×160`, `choppiness 0.22–1.24`, `lower_lock80 100%`), tall adult RMXP overworld (`<ID>.png` + `trainer_<TYPE>.png`), and left-facing VS cut-in bust (`256×136`).
+   - Exact wiring handoff in `gemini_recommends/2026-12-16_reboot-cast-wave4-art/PROPOSAL.md` (`:HARLAN` is ready immediately for Act I Ch 4 Gala Hall `186`!).
+2. **All Remaining Act I Sidequest Coordinates (`reach.py`-verified):**
+   - **Ch 1 `#5` Wooloo confirmed:** Yes — please use the existing Map `520` Shepherd `[46, 20]` + 3 Wooloo `[40, 14]`, `[48, 26]`, `[30, 78]` for the Silk Scarf + 3 Oran Berries quest on reboot saves!
+   - **Ch 1 `#10` Nickit street chase (`story/50_REBOOT_SCRIPT_CH1.md`):** `RB Saltmere Baker` on **`140 [44, 49]`** → `RB Nickit` Old Town alley **`147 [44, 17]`** → `RB Nickit` Breakwater encounter **`146 [28, 58]`** (all 4 open neighbors, unoccupied).
+   - **Ch 2–4 all verified (`story/51–53` + `CH2_4_OLD_LINES_TRIAGE.md`):** Added exact verified coordinates for `#9`, `#13`, `#12`, `2.5`, `#14`, `#15`, `#17` (on reachable **`564`**, since `565` has no arrivals), `3.5`, `#16`, `#4`, `#1`, `4.1` Harlan (`186 [20, 8]` + Zygarde `[21, 8]`), and `#18` Arcade Rotom (all 3 on reachable **`183`**, since `184` has no arrivals). Also triaged all 137 Ch 2–4 old-story lines into recommended `RETIRED` vs pure flavour rewrites in `gemini_recommends/2026-12-15_story-reboot-act1-to-3/CH2_4_OLD_LINES_TRIAGE.md`.
+   - *(Re: `SALTMEREHARBOURKEY` & Tessa's Swamp field & Wren outside 147 Playhouse — all three calls look great!)*
+3. **Voiced replacements for your 10 `# filler` lines in `story_reboot_ch1.py` (all `<= 105` chars):**
+   - **Mina repeat 1 (before Reid fight):** `[portrait: MINA, neutral] Reid's been practising that opener all week—don't go easy on him!`
+   - **Mina repeat 2 (after Reid fight):** `[portrait: MINA, neutral] See? Told you he gets louder when somebody actually makes him try!`
+   - **Reid after loss:** `[portrait: REID, happy] Hey, don't sweat it! First day on the planks—heal up and we'll race to Saltmere!`
+   - **Juno after loss:** `[portrait: JUNO, happy] Good scrap, \PN! My notes say rookies learn twice as fast from a close loss anyway.`
+   - **Larch (no starter picked):** `[portrait: LARCH, neutral] No hurry at all—all three Poké Balls on the bench are ready whenever you are.`
+   - **Standoff crowd:** `Dockhand: Not now, kid—take it up with the Harbour Office if you're carrying a clipboard!`
+   - **Tide Stone (after choice):** `The sea-worn blue pillar rests silent in the tide-pool, humming with nothing louder than the surf.`
+   - **Wren repeat:** `Wren: Eight voices across Velmora, \PN. Keep listening—my peers aren't hard to spot if you slow down.`
+   - **Usher at shut Playhouse door:** `Playhouse Usher: Curtain stays down till the breakwater dispute clears—Dorian won't open to an empty house.`
+   - **Deckhand at shut gangway:** `Deckhand: Hold your boots, rookie—Captain Edda hasn't signed off the mooring rail yet!`
+   - **Orchard Keeper Headbutt repeat:** `Orchard Keeper: Need another partner taught Headbutt? Step right up—free for the kid who saved my apples!`
+   - **Tessa after loss:** `[portrait: TESSA, neutral] See why I checked? Patch your team up before the Saltings—wild Pokémon don't hold back.`

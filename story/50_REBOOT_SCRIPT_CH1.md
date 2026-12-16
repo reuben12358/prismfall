@@ -452,14 +452,16 @@ BATTLE:
 
 ## Map 140 → 147 → 146 — Saltmere Streets & Harbour (Sidequest #10 · Scene 1.13)
 
-### EV "Saltmere Street-Level Pickpocket — Sidequest #10" (Touch chain · No roof map needed)
+### EV "Saltmere Street-Level Pickpocket — Sidequest #10" (Action/Touch chain · 140 [44, 49] → 147 [44, 17] → 146 [28, 58])
 ```
-(140 Market: A baker yells as a grinning Nickit drops off a wooden awning with a warm meat pie and bolts south into Old Town!)
+(Verified reachable via reach.py — all 4 open neighbors, unoccupied:)
+(  RB Saltmere Baker: Map 140 [44, 49] · RB Nickit Stop 1 (Old Town): Map 147 [44, 17] · RB Nickit Final (Breakwater): Map 146 [28, 58])
+(140 Market [44, 49]: A baker yells as a grinning Nickit drops off a wooden awning with a warm meat pie and bolts south into Old Town!)
 [name: Saltmere Baker] Hey! Stop that fox! That's the third pie off my sill today!
-(147 Old Town: Cornering Nickit in the alley makes it hop a rain-barrel and dash onto 146 Breakwater.)
-(146 Breakwater: Nickit drops the pie wrapper by a coiled rope and turns to face you, tail bristling!)
+(147 Old Town [44, 17]: Cornering Nickit in the alley makes it hop a rain-barrel and dash onto 146 Breakwater.)
+(146 Breakwater [28, 58]: Nickit drops the pie wrapper by a coiled rope and turns to face you, tail bristling!)
 SE: Cries/NICKIT
-(Wild encounter: catchable NICKIT Lv 18. After catching or defeating it, return to the Saltmere Baker on 140:)
+(Wild encounter: catchable NICKIT Lv 18. After catching or defeating it, return to the Saltmere Baker at 140 [44, 49]:)
 [name: Saltmere Baker] Caught the little rascal red-pawed? Bless you—take this Amulet Coin! Half the market owes you lunch!
 (Give AMULETCOIN; set pfm_flag(:sq10_nickit_chase_done).)
 ```
