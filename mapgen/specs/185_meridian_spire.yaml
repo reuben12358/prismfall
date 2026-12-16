@@ -44,7 +44,7 @@ events:
 - type: event
   name: Receptionist
   pages:
-  - commands: ['Receptionist: Welcome to Meridian Spire. The gala is tomorrow night, by invitation.']
+  - commands: ['Receptionist: Welcome to Lumen Spire. The Festival Council Exhibition Preview is upstairs via the left lift.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 16, dir: down}
@@ -59,24 +59,22 @@ events:
 - type: sign
   name: Founding plaque
   post: false
-  text: MERIDIAN SPIRE. Raised AF 271 by Meridian Concord on the foundations of the old Aurelian sun tower, the first stone of Zenith.
+  text: LUMEN SPIRE. Raised on the foundations of the old Aurelian sun tower; headquarters of the Ecological Directorate and Lumen Festival Council.
   at: [9, 5]
 - type: event
   name: Arena model
   pages:
   - commands:
     - {script: pfm_arena_model}
-    - '"THE MERIDIAN PRISM ARENA. Crownhaven''s ancient Temple-Arena of the Blessing, rebuilt for the Festival of AF 300 by Meridian Concord. Eighteen Plates. One
-      stage."'
-    - '\pf[JUNO,neutral]Juno: Eighteen pylons. Like Lattices. ...Why does an arena need pylons?'
+    - '"THE PRISM ARENA. Crownhaven''s ancient Temple-Arena, restored for the Festival of Light by the Ecological Directorate. Seventeen buried Plates. One stage."'
+    - 'Seventeen miniature crystal pillars ring the scale model—and an eighteenth blank pedestal sits empty at the center.'
     trigger: action
     move: fixed
   at: [5, 11]
 - type: event
   name: Imprint exhibit
   pages:
-  - commands: ['IMPRINT ENERGY: "Every Pokémon leaves a trace in its land. Meridian''s Lattices gather that trace and turn it into light." A diagram shows a Lattice
-        drinking from a river.']
+  - commands: ['DIRECTORATE EXHIBIT: "Ancient Type Plates anchor Velmora''s climate. Our Spire regulators stabilize their resonance for the Festival Grid." A diagram shows lines draining from buried stones.']
     trigger: action
     move: fixed
   at: [19, 11]

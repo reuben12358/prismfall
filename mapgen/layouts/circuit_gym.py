@@ -580,16 +580,16 @@ def build_193():
     m.keep_clear |= {(x, 13) for x in range(1, 20)}
     SPL = CI.S_SPLICE
     juno = 'JUNO'
-    cradle_lines = ["PLATE CRADLE: A cradle of brass and crystal on a plinth, where a Warden's Plate should sit. It's cold. There's dust in it. A thick Meridian cable runs past it into the floor, warm to the touch.",
+    cradle_lines = ["PLATE CRADLE: A cradle of brass and crystal on a plinth, where the Zap Plate should sit. It's cold and dusty—a thick Directorate cable runs past it straight down toward the Vault.",
                     P(juno, 'neutral', "...Where's the Plate? Uncle Rowan's sits in the Heartgarden where anyone can see it. It's warm. It hums at you."),
                     P(juno, 'sad', "This is just a chair nobody sits in.")]
     m.put('lm_cradle_cold', 5, 14)
     cradle = ev('Plate cradle', page(cradle_lines)); cradle['at'] = [5, 15]
-    splice = ev('Splice node', page(["You turn the last node onto the Meridian main. The arena door opens. In the corner of the ceiling, the drone's red light has been on the whole time.",
+    splice = ev('Splice node', page(["You turn the last node onto the Spire main. The arena door opens. In the corner of the ceiling, the drone's red light has been on the whole time.",
                                      {'switch': [SPL, True]}, {'se': 'Battle ball shake'},
                                      "PA (Rook's voice; not his stream voice): Rotom. Cut the feed. ...That bit's not for chat, buddy. Cut it."],
                                     tile=P1('lm_splice')),
-                page(["The node hums on the Meridian main."], tile=P1('lm_splice_on'), cond={'switch': SPL}))
+                page(["The node hums on the Spire main."], tile=P1('lm_splice_on'), cond={'switch': SPL}))
     splice['at'] = [15, 15]
     # Continuous Meridian main power cable running from west alcove past Cold Cradle (5,15) to Splice node (15,15) & east wall
     for x in (3, 4, 6, 7, 13, 14, 16, 17):

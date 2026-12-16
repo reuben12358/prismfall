@@ -936,7 +936,7 @@ def build_580():
             "Eel-weir Keeper: When it stops, the eels just sit in them and look at you."
         ], d='down', again=[
             "Eel-weir Keeper: Since they blew the intake it's run like a clock.",
-            "Eel-weir Keeper: Meridian's still fixing it. I hope they take their time."
+            "Eel-weir Keeper: Directorate engineers are still tinkering with the sluice. I hope they take their time."
         ]),
         # Fisher at the Veil (100% clear of streetlamp!) — WIRED WITH TRIALS QUEST IS_EBB_HOLLOW!
         {'type': 'event', 'name': 'Fisher at the Veil', 'at': [12, 71], 'pages': [
@@ -980,7 +980,7 @@ def build_580():
         {'type': 'event', 'name': 'Smoke Hut Board', 'at': [44, 42], 'pages': [
             {'trigger': 'action', 'commands': [
                 {'if': 'defined?(pf_choice) && pf_choice(:ch4_teo) == :report', 'then': [
-                    'WANTED POSTER: "TEO REYES — WANTED — SABOTAGE OF THE MERIDIAN TIDAL LATTICE." Someone has drawn him a moustache. Under it, smaller: "HE PULLED PELLA OUT."'
+                    'DIRECTORATE NOTICE: "CHANNEL SURVEY IN PROGRESS — KEEP PUNTS CLEAR OF REGULATOR INTAKES." Someone has chalked under it: "GIVE US BACK THE TIDE."'
                 ], 'else': [
                     'A smoke-blackened tally board nailed to the reed hut: "SPRING BOARDWALK REPAIRS — DEFERRED UNTIL THE EBB SETTLES."'
                 ]}
@@ -991,7 +991,7 @@ def build_580():
                 {'if': 'defined?(pf_choice) && pf_choice(:ch4_teo) == :report', 'then': [
                     "Reed-cutter: Those went up on every hut from here to the Haul. They came down again on every hut, too. Wasn't me. Mostly."
                 ], 'else': [
-                    "Reed-cutter: The Ebb flips twice a day out here when the Lattice isn't choking it. Leave a punt untied at dusk and it drifts clean down to the Sunk Holm."
+                    "Reed-cutter: The Ebb flips twice a day out here when the turbines aren't choking it. Leave a punt untied at dusk and it drifts clean down to the Sunk Holm."
                 ]}
             ]}
         ]},
@@ -1255,7 +1255,7 @@ def build_592():
             "Striker: That's solidarity. Look it up."
         ], d='down'),
         _npc((43, 33), 'Union Striker 2', 'NPC 04', [
-            "Striker: Meridian offered us bonus scrip to haul ahead of the Gala. Nobody touched a single sled."
+            "Striker: The Directorate offered bonus vouchers to haul double loads for the Festival. Nobody touched a single sled."
         ], d='left'),
         # Mudsdale Haul-Team & Driver (story/24_SCRIPT_CH5.md:83)
         _npc((53, 49), 'Mudsdale Driver', 'NPC 20', [
@@ -1267,7 +1267,7 @@ def build_592():
         ], d='right'),
         _npc((56, 47), 'Haul Mudbray', 'Followers/MUDBRAY', [
             {'se': 'Cries/MUDBRAY'},
-            'Mudbray chews a tuft of hay, thoroughly unbothered by Meridian schedules.'
+            'Mudbray chews a tuft of hay, thoroughly unbothered by Directorate schedules.'
         ], d='left'),
         # Sawyer's Cross Closed Gates & Chalked Crossroads Sign (ALL signposts at (x, y+1)!)
         _sign((68, 17), 'Sawyers Cross North Gate',
@@ -1280,13 +1280,13 @@ def build_592():
         _sign((83, 32), 'Contract Seven Poster',
               "MERIDIAN CONCORD — CONTRACT SEVEN: HEAT FOR LIFE! Guaranteed winter warmth for every Isenmar hearth. Sign today — ask your local representative!"),
         _npc((84, 32), 'Meridian Recruiter', 'NPC 14', [
-            "Meridian Recruiter: Contract Seven! Heat for life! Ask me about Contract Seven!",
-            "Meridian Recruiter: ...Wait, are you with the union? Please don't throw snow at my clipboard again."
+            "Directorate Clerk: Festival Grid Pass! Winter heat for the whole lock crew! Ask me about the terms!",
+            "Directorate Clerk: ...Wait, are you with the union? Please don't throw snow at my clipboard again."
         ], d='down'),
         # Dropped Ice Block -> ICE-BOUND SATCHEL (story/24_SCRIPT_CH5.md:88-89; thaw in Brassfall!)
         {'type': 'event', 'name': 'Dropped Ice Block', 'at': [21, 16], 'pages': [
             {'graphic': {'tile': P1('cv_xblue')}, 'trigger': 'action', 'commands': [
-                'A block of cut ice that slid off a haul-sled. Something is frozen dead-center inside it: a leather satchel stamped with a Meridian sunburst.',
+                'A block of cut ice that slid off a haul-sled. Something is frozen dead-center inside it: a leather satchel stamped with the Directorate crest.',
                 {'script': 'pfm_item(:ICEBOUNDSATCHEL, 1, "ICE-BOUND SATCHEL")'},
                 'ICE-BOUND SATCHEL: "Frozen solid. You\'d need a boiler to thaw it open."',
                 {'selfswitch': ['A', True]},
@@ -1505,7 +1505,7 @@ def build_590():
             "Lockmaster Garrow: Zenith engineers cut every lock on these falls to the millimeter. If the river stutters, take it up with the Spire — not me."
         ], d='left'),
         _npc((17, 17), 'Union Steward Gunnhild', 'NPC 21', [
-            "Union Steward Gunnhild: Scrip's only good at Meridian's store, and the company store doesn't sell boots that last an Isenmar winter.",
+            "Union Steward Gunnhild: Directorate vouchers are only good at their commissary, and it doesn't sell boots that last an Isenmar winter.",
             "Union Steward Gunnhild: If you haul anything strange off the sled road, bring it up to our Union Boiler on the upper terrace."
         ], d='right'),
         # Company Store Sign (at (28, 28) matching signpost base!) & Clerk
@@ -1517,7 +1517,7 @@ def build_590():
         ], d='down'),
         # Ice-cutter flavour NPC (story/24_SCRIPT_CH5.md:111-112)
         _npc((14, 24), 'Brassfall Ice-cutter', 'NPC 04', [
-            "Ice-cutter: Lumen's getting a gala and we're getting frostbite.",
+            "Ice-cutter: Lumen's getting a Festival of Light and we're getting frostbite.",
             "Ice-cutter: That's the Lock Road for you. Everything goes uphill."
         ], d='down'),
         # Brassfall Union Hall Notice Board (at (16, 10) matching signpost base!) & Steam Boiler
@@ -1576,9 +1576,9 @@ def build_590():
             {'graphic': {'sprite': 'NPC 09', 'dir': 'left'}, 'trigger': 'action', 'commands': [
                 {'if': 'pfm?(:brassfall_elevator)', 'then': [
                     "Lift-boy: It goes all the way to the top of the Locks!",
-                    "Lift-boy: Don't tell the union I fixed a Meridian lift. Don't tell Meridian the union let me."
+                    "Lift-boy: Don't tell the union I fixed a Directorate lift. Don't tell the Directorate the union let me."
                 ], 'else': [
-                    "Lift-boy: It runs off a Cell, and Meridian took the Cells back when the union walked out.",
+                    "Lift-boy: It runs off a Cell, and the Directorate pulled the spare Cells back for the Exhibition.",
                     "Lift-boy: Give the motor a jolt and it'll go. Anything with a spark in it — or a Cell Battery from the old Sluiceworks."
                 ]}
             ]}
@@ -1809,17 +1809,17 @@ def build_581():
               "THE ICEFALL LOCKS — The Lock Road. ↓ Brassfall · ↑ Coppice Ride & the Crownland. Isenmar ends at the top. So does the ice."),
         # Extraction Lattice No. 4 (plate at (54, 46) on fence gap; Tolly at (52, 48) facing UP toward the Lattice!)
         _sign((54, 46), 'Lattice No. 4 Plate',
-              "MERIDIAN CONCORD — EXTRACTION LATTICE No. 4 (ICEFALL). COMMISSIONED AF 289. DESIGN: I. LARCH, CHIEF ENGINEER. LIGHT FOR EVERYONE."),
+              "ECOLOGICAL DIRECTORATE — HYDRO RELAY No. 4 (ICEFALL). COMMISSIONED FOR THE FESTIVAL GRID. STEADY POWER FOR LUMEN."),
         _npc((52, 48), 'Linesman Tolly', 'NPC 25', [
             "Linesman Tolly: Number Four. Eleven like her in the realm, and she was the second one built.",
-            "Linesman Tolly: The Professor's own drawing. Larch. Before she went soft.",
-            "Linesman Tolly: Know her? ...Course you do. Everybody who comes up this road with that look on them knows her."
+            "Linesman Tolly: Director Orin Vey's pride and joy—commissioned right after the Festival Council took the locks.",
+            "Linesman Tolly: Seen the Spire yet? Once you climb out of the mist, you can't look anywhere else."
         ], d='up', again=[
-            "Linesman Tolly: They say she cried at the switch-on.",
-            "Linesman Tolly: Happy tears, I always thought. I'm less sure now."
+            "Linesman Tolly: They say the ice sang when they threw the main breaker.",
+            "Linesman Tolly: Sounded like progress at the time. I'm less sure now."
         ]),
         _sign((45, 46), 'The Thaw Ring',
-              "Everywhere else on the Locks the falls are frozen solid. Here, in a ring round the Lattice, the ice is clear as glass, and behind it the water is running. It's melting from the inside."),
+              "Everywhere else on the Locks the falls are frozen solid. Here, in a ring round the relay tower, the ice is clear as glass, and behind it the water is running. It's melting from the inside."),
         # Secret Recessed Third-Lock Ice Cave Maintenance Ledger (signpost base at (24, 33)!)
         _sign((24, 33), 'Maintenance Ledger',
               "A maintenance ledger hanging on an iron nail by the ice-cave mouth:\n\"Lumen grid. Zap feed diverted to Spire vault for 'anniversary load test'. Draw x3 nominal, sustained. Cradle temperature: HIGH. Recommend inspection. — Inspection deferred. P.Q., R&D.\"\nNext line, a different pen: \"Deferred again. P.Q.\"\nNext: \"Deferred. P.Q. (Don't ask.)\""),
@@ -1844,15 +1844,15 @@ def build_581():
             "Elowen Forester: Crown Road country from here. Elowen soil, the Accord's road."
         ], d='down'),
         _npc((64, 19), 'Meridian Guard', 'trainer_SCIENTIST', [
-            "Meridian Guard: And Meridian's pylons. Welcome to all three."
+            "Meridian Guard: And the Directorate's relay towers. Welcome to all three."
         ], d='up'),
         # ALL 4 Canonical PBS Trainers (# Map 581 The Icefall Locks: Brede, Hartley, Alwin, COOLTRAINER_F Ylva!)
         _trainer((20, 100), 'SAILOR', 'Brede',
                  "Brede: Four lock stairs and icy spray the whole way up — prove you've got your sea legs!",
                  "Brede: Every lock on this stair and you still got past me.", d='down', sight=4, field='SNOWY_MOUNTAIN'),
         _trainer((22, 51), 'ENGINEER', 'Hartley',
-                 "Hartley: Hear Lattice Number Four humming through your soles? Electric moves love this terrace!",
-                 "Hartley: Lattice hums. I hum. You didn't even slow down.", d='up', sight=4, field='SNOWY_MOUNTAIN'),
+                 "Hartley: Hear Relay Number Four humming through your soles? Electric moves love this terrace!",
+                 "Hartley: The relay hums. I hum. You didn't even slow down.", d='up', sight=4, field='SNOWY_MOUNTAIN'),
         _trainer((50, 19), 'COOLTRAINER_F', 'Ylva',
                  "Ylva: Four frozen tiers and a howling wind — show me if your team can still fight at the top of Isenmar!",
                  "Ylva: Isenmar ends at the top. So did my streak.", d='up', sight=3, field='SNOWY_MOUNTAIN'),

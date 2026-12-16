@@ -585,7 +585,7 @@ def build_593():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     594, 148, 40, 'left',
-                    "(The Crown Road north-west to Wallshadow Row is gated for Meridian Anniversary traffic. Not built yet.)"
+                    "The side-lane north-west to Wallshadow Row is cordoned off for Festival freight."
                 ),
             }],
         })
@@ -638,12 +638,12 @@ def build_593():
             "Man at the Tram Stop: I'm not leaving now. I've too much invested.",
         ]),
         _npc((25, 19), 'Orchard Worker', 'NPC 14', [
-            "Orchard Worker: Meridian leased us clockwork pickers for the apple rows. Little brass hands, ticking all day.",
+            "Orchard Worker: The Directorate leased us clockwork pickers for the apple rows. Little brass hands, ticking all day.",
             "Orchard Worker: Clever things—except they pick the green ones right alongside the ripe ones. Nobody at the Spire eats apples, I reckon.",
         ], d='right'),
         _npc((104, 38), 'Meridian Gate Greeter', 'trainer_GENTLEMAN', [
-            "Meridian Greeter: Welcome to Lamp One Hundred—and Lumen City's West Gate!",
-            "Meridian Greeter: Ten Years of Light! Have your hand ready for the tint plate inside the checkpoint.",
+            "Festival Greeter: Welcome to Lamp One Hundred—and Lumen City's West Gate!",
+            "Festival Greeter: Welcome to the Festival of Light! Have your League pass ready at the Concourse checkpoint.",
         ], d='left'),
     ]
 

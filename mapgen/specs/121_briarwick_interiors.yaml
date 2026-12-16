@@ -2816,8 +2816,7 @@ events:
 - type: sign
   name: Moth tally board
   post: false
-  text: A board of chalk tallies, one column per morning. The last column has fourteen strokes, and then the chalk was pressed
-    so hard it snapped.
+  text: A board of chalk tallies — silk-moth broods fled from the east canopy. Fourteen strokes today, and then the chalk snapped.
   at:
   - 4
   - 5
@@ -2846,14 +2845,12 @@ events:
   - commands:
     - if: pfm?(:ledger_read)
       then:
-      - 'The last page: "Received of the Meridian Concord, for stewardship rights, Lattice 15: ₽400,000. Signed, T. Loom,
-        Warden." The line for "Guild witnesses" is blank.'
+      - 'The last page: "Ecological Directorate — Canopy Survey Permit, Sector 15: ₽400,000 grant. Signed, T. Loom, Warden." The line for "Guild witnesses" is blank.'
       else:
       - if: pfm_has?(:LEDGERKEY)
         then:
         - The brass key turns.
-        - 'LEDGER, last page: "Received of the Meridian Concord, for stewardship rights, Lattice 15: ₽400,000. Signed, T.
-          Loom, Warden."'
+        - 'LEDGER, last page: "Ecological Directorate — Canopy Survey Permit, Sector 15: ₽400,000 grant. Signed, T. Loom, Warden."'
         - One signature. The line for "Guild witnesses" is blank.
         - script: pfm_set(:ledger_read)
         else:

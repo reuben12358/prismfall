@@ -165,7 +165,7 @@ events:
     move: fixed
     commands:
     - Since they blew the intake it's run like a clock.
-    - Meridian's still fixing it. I hope they take their time.
+    - Directorate engineers are still tinkering with the sluice. I hope they take their time.
 - type: event
   name: Fisher at the Veil
   at:
@@ -282,8 +282,7 @@ events:
     commands:
     - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :report
       then:
-      - 'WANTED POSTER: "TEO REYES — WANTED — SABOTAGE OF THE MERIDIAN TIDAL LATTICE." Someone has drawn him a moustache.
-        Under it, smaller: "HE PULLED PELLA OUT."'
+      - 'DIRECTORATE NOTICE: "CHANNEL SURVEY IN PROGRESS — KEEP PUNTS CLEAR OF REGULATOR INTAKES." Someone has chalked under it: "GIVE US BACK THE TIDE."'
       else:
       - 'A smoke-blackened tally board nailed to the reed hut: "SPRING BOARDWALK REPAIRS — DEFERRED UNTIL THE EBB SETTLES."'
 - type: event
@@ -301,8 +300,7 @@ events:
       then:
       - Those went up on every hut from here to the Haul. They came down again on every hut, too. Wasn't me. Mostly.
       else:
-      - The Ebb flips twice a day out here when the Lattice isn't choking it. Leave a punt untied at dusk and it drifts clean
-        down to the Sunk Holm.
+      - The Ebb flips twice a day out here when the turbines aren't choking it. Leave a punt untied at dusk and it drifts clean down to the Sunk Holm.
 - type: event
   name: Heron Islet Wingull
   at:

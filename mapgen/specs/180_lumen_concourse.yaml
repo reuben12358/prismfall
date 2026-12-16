@@ -615,7 +615,7 @@ events:
   name: Old Man
   pages:
   - commands:
-    - I remember Lumen before the Lattice. Gas lamps and smog. It was worse. I just liked it more.
+    - I remember Lumen before the Festival Grid. Gas lamps and smog. It was worse. I just liked it more.
     trigger: action
     move: fixed
     graphic:
@@ -639,8 +639,7 @@ events:
   name: Airship Spotter
   pages:
   - commands:
-    - That's the Sallow Line's Dauntless. Then the Meridian Courier. Then — no, that's a cloud. They're getting hard to tell
-      apart.
+    - That's the Sallow Line's Dauntless. Then Director Orin's flagship courier. Then — no, that's a cloud. Hard to tell apart up here.
     trigger: action
     move: fixed
     graphic:
@@ -680,8 +679,7 @@ events:
   name: Meridian Lineman
   pages:
   - commands:
-    - 'Meridian Lineman: The Spire''s lit gold for the gala. You can see it from the Crownwall, they say. And the Sovereign''s
-      coming. Valen Corrigan. HERE.'
+    - 'Festival Lineman: The Spire''s lit gold for the Exhibition Preview! Champion Harlan''s already backstage—even Director Orin Vey''s flying in!'
     trigger: action
     move: fixed
     graphic:
@@ -718,8 +716,7 @@ events:
   name: Council guard
   pages:
   - commands:
-    - 'Meridian Security: Council Ward''s closed to the public for the anniversary. Councillors only. Try again in Act Two.
-      ...I mean, next week.'
+    - 'Directorate Security: Council Ward''s closed for the Festival Council session. Delegates only—try again next week.'
     trigger: action
     move: fixed
     graphic:
@@ -732,7 +729,7 @@ events:
   name: Skyport guard
   pages:
   - commands:
-    - 'Meridian Security: Skyport Terrace is ticketed passengers only today. The Dauntless is coming in for the gala.'
+    - 'Directorate Security: Skyport Terrace is ticketed passengers only today. Director Orin''s airship is docking for the Exhibition.'
     trigger: action
     move: fixed
     graphic:
@@ -745,7 +742,7 @@ events:
   name: Spire guard
   pages:
   - commands:
-    - 'Meridian Security: Meridian Spire. The gala is by invitation, tomorrow night. Lobby''s open to visitors.'
+    - 'Directorate Security: Lumen Spire. The Exhibition Preview is upstairs—League challengers and visitors welcome in the lobby.'
     trigger: action
     move: fixed
     graphic:

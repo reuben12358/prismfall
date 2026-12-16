@@ -15,7 +15,7 @@ events:
 - type: event
   name: Fossil scientist
   pages:
-  - commands: ['Fossil scientist: Fossils from the Bone Sands, revived with Lattice current. We open to the public after the anniversary. Come back then.']
+  - commands: ['Fossil scientist: Fossils from the Bone Sands, revived with clean Spire current. We open to the public right after the Festival Exhibition!']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: down}

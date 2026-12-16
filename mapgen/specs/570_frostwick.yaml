@@ -234,9 +234,9 @@ events:
       dir: down
     story: ch4
   - commands:
-    - Boy in a black coat bought one smoked eel and asked had anyone seen a woman in a mask.
-    - I said, in Frostwick? It's Thawfeast in a fortnight, love.
-    - Everyone's in a mask. He didn't laugh. Then he bought a second eel.
+    - A sharp-eyed girl with a field notebook bought two smoked eels and asked about frost-shrine tremors.
+    - I told her, in Frostwick? The ice groans every Thawfeast, love.
+    - She wrote three pages about it without blinking, then bought a third eel for the road.
     trigger: action
     move: fixed
     graphic:
@@ -369,12 +369,12 @@ events:
       self: B
     story: ch4
   - commands:
-    - Three women in grey slept by my brazier two nights back.
-    - One had shears on her belt.
-    - I woke and my old shawl was mended. Twelve years I've had that hole.
-    - She didn't take a thing. Didn't leave a name.
-    - Hollow, the huscarl says.
-    - I said, then the Hollow darn better than the huscarls.
+    - A pair of snow-runners warmed their boots by my brazier two nights back.
+    - One carried an old brass compass that spun like crazy near the north ridge.
+    - Before they left, they stacked my whole firewood pile waist-high.
+    - Didn't ask a coin for it. Just said the winter's turning early.
+    - Mila's scouts, the harbour folk reckon.
+    - Whoever they are, they keep warmer fires than the tax-men.
     trigger: action
     move: fixed
     graphic:

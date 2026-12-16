@@ -323,8 +323,7 @@ events:
   - 17
   pages:
   - commands:
-    - 'Union Steward Gunnhild: Scrip''s only good at Meridian''s store, and the company store doesn''t sell boots that last
-      an Isenmar winter.'
+    - 'Union Steward Gunnhild: Directorate vouchers are only good at their commissary, and it doesn''t sell boots that last an Isenmar winter.'
     - 'Union Steward Gunnhild: If you haul anything strange off the sled road, bring it in to the boiler in our Union Hall.'
     trigger: action
     move: fixed
@@ -366,7 +365,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - Lumen's getting a gala and we're getting frostbite.
+    - Lumen's getting a Festival of Light and we're getting frostbite.
     - That's the Lock Road for you. Everything goes uphill.
 - type: sign
   name: Union Notice Board
@@ -464,9 +463,9 @@ events:
     - if: pfm?(:brassfall_elevator)
       then:
       - It goes all the way to the top of the Locks!
-      - Don't tell the union I fixed a Meridian lift. Don't tell Meridian the union let me.
+      - Don't tell the union I fixed a Directorate lift. Don't tell the Directorate the union let me.
       else:
-      - It runs off a Cell, and Meridian took the Cells back when the union walked out.
+      - It runs off a Cell, and the Directorate pulled the spare Cells back for the Exhibition.
       - Give the motor a jolt and it'll go. Anything with a spark in it — or a Cell Battery from the old Sluiceworks.
 - type: trainer
   at:

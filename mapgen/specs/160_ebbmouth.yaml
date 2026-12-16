@@ -102,9 +102,9 @@ events:
 - type: sign
   name: Lattice sign
   at: [27, 40]
-  text: 'MERIDIAN TIDAL LATTICE - UNIT 2
+  text: 'DIRECTORATE TIDAL TURBINE - UNIT 2
 
-    Powering Isenmar''s future. Keep off the intake.'
+    Regulating the Ebbmouth channel. Keep clear of the intake.'
   post: false
 - type: sign
   name: Towpath sign
@@ -127,7 +127,7 @@ events:
   at: [29, 37]
   pages:
   - trigger: action
-    commands: [The Guild Mill. Its race runs past Meridian's brass intake. When the river stutters the wheel freezes mid-turn and the whole quay holds its breath.]
+    commands: [The Guild Mill. Its race runs past the Directorate's brass turbine. When the tide stalls, the wheel freezes mid-turn and the whole quay holds its breath.]
 - type: event
   name: Harbour mast
   at: [52, 37]
@@ -149,7 +149,7 @@ events:
   - graphic: {sprite: NPC 03, dir: down}
     trigger: action
     move: random
-    commands: ['Ebb Guild: Thane Eirik taxes our catch, Meridian lays us off. And the river stops dead for minutes now!']
+    commands: ['Ebb Guild: Harbour tolls go up every moon, the Directorate trims our water-share, and the channel stills out of nowhere!']
 - type: event
   name: Dockworker
   at: [49, 36]
@@ -163,7 +163,7 @@ events:
   at: [22, 30]
   pages:
   - commands:
-    - 'Guild organiser: Strike vote''s at the bell. Marisol says she''s ''neutral''. Marisol has never been neutral about anything in her life.'
+    - 'Guild organiser: Pier-toll council''s at the bell. Marisol swears she''s neutral—Marisol has never been neutral in her life.'
     - selfswitch: [A, true]
     trigger: action
     move: fixed
@@ -334,7 +334,7 @@ events:
   name: Lock-keeper
   at: [43, 20]
   pages:
-  - commands: ['Lock-keeper: Tidelock''s shut today.', 'Lock-keeper: The Warden''s at the Guild vote on the Mill Quay, up the towpath. North.', 'Lock-keeper: She''s
+  - commands: ['Lock-keeper: Tidelock''s latched while the quay settles its toll row.', 'Lock-keeper: Warden Marisol''s down on the Mill Quay, up the towpath north.', 'Lock-keeper: She''s
         the Guild''s Warden, see. Elected.', 'Lock-keeper: When the Guild calls, she goes, and the gym waits.', 'Lock-keeper: You can go and watch. Everybody watches.']
     trigger: action
     move: fixed
@@ -346,7 +346,7 @@ events:
     cond:
       var: [CH4_STEP, 3]
     story: ch4
-  - commands: ['Lock-keeper: Tidelock''s shut today.', 'Lock-keeper: The Warden''s at the Guild vote on the Mill Quay, up the towpath. North.', 'Lock-keeper: She''s
+  - commands: ['Lock-keeper: Tidelock''s latched while the quay settles its toll row.', 'Lock-keeper: Warden Marisol''s down on the Mill Quay, up the towpath north.', 'Lock-keeper: She''s
         the Guild''s Warden, see. Elected.', 'Lock-keeper: When the Guild calls, she goes, and the gym waits.', 'Lock-keeper: You can go and watch. Everybody watches.']
     trigger: action
     move: fixed
@@ -369,21 +369,20 @@ events:
   - graphic: {sprite: NPC 12, dir: left}
     trigger: action
     move: fixed
-    commands: ['Meridian surveyor: The stutters are within tolerance. Everything is within tolerance. Please stop asking.']
+    commands: ['Directorate surveyor: The tidal fluctuations are within tolerance. Everything is within tolerance. Please stop asking.']
 - type: event
   name: Child with a toy boat
   at: [17, 41]
   pages:
   - commands:
-    - 'Pella: I race my boat down the race!'
-    - 'Pella: When the river stops, it stops too. Then it''s a draw.'
+    - 'Harbour Kid: I race my wooden boat down the mill-race!'
+    - 'Harbour Kid: When the tide slows down, my boat stops too. Then everybody ties!'
     - selfswitch: [A, true]
     trigger: action
     move: random
     graphic: {sprite: NPC 07, dir: down}
     story: ch4
-  - commands: ['Pella: My da says never go on the water when it''s stopped.', 'Pella: It''s stopped all the time now.', 'Pella: What''s the point of a rule that''s
-        on all the time?']
+  - commands: ['Harbour Kid: My da says never wade out when the channel goes glass-flat.', 'Harbour Kid: It goes glass-flat twice a week now!', 'Harbour Kid: What''s the point of a rule if the water never moves?']
     trigger: action
     move: random
     graphic: {sprite: NPC 07, dir: down}
@@ -1032,7 +1031,7 @@ events:
 - type: event
   name: Meridian recruiter
   pages:
-  - commands: ['Meridian Recruiter: Heat contracts! Meridian Contract Seven!', 'Meridian Recruiter: Warm for life, and your grandchildren''s lives!']
+  - commands: ['Directorate Clerk: Festival-grid heating vouchers! Sign up for Lumen''s winter quota!', 'Directorate Clerk: Steady warmth all winter, straight from the Spire turbines!']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 12, dir: down}
@@ -1041,7 +1040,7 @@ events:
     move: fixed
     cond:
       var: [CH4_STEP, 3]
-  - commands: ['Meridian Recruiter: Heat contracts! Meridian Contract Seven!']
+  - commands: ['Directorate Clerk: Festival-grid heating vouchers! Sign up for Lumen''s winter quota!']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 12, dir: down}
@@ -1052,7 +1051,7 @@ events:
 - type: event
   name: Heat poster
   pages:
-  - commands: ['POSTER: "HEAT FOR ISENMAR — Meridian Concord." The picture is of great forges glowing in a crater. They''re in Ashkaar.', 'Somebody has written under
+  - commands: ['POSTER: "WINTER WARMTH FOR ISENMAR — Ecological Directorate." The print shows gleaming Festival turbines lighting a frozen harbour.', 'Somebody has written under
         it: "THEIRS."']
     trigger: action
     move: fixed
@@ -1061,7 +1060,7 @@ events:
 - type: event
   name: Fishwife
   pages:
-  - commands: ['The Professor? Larch? The one with the tea?', She gets letters from the Meridian Spire. Sunburst seal and everything., I've seen the postman's face.]
+  - commands: ['Director Orin Vey? The man running the Festival Council up in Lumen?', His clerks send wax-sealed permits down from Lumen Spire every week., I've seen the postman's face.]
     trigger: action
     move: fixed
     graphic: {sprite: NPC 11, dir: down}
@@ -1070,7 +1069,7 @@ events:
     move: fixed
     cond:
       var: [CH4_STEP, 3]
-  - commands: [She gets letters from the Meridian Spire. Sunburst seal and everything.]
+  - commands: [His clerks send wax-sealed permits down from Lumen Spire every week.]
     trigger: action
     move: fixed
     graphic: {sprite: NPC 11, dir: down}
@@ -1082,7 +1081,7 @@ events:
   name: Tidelock (shut)
   pages:
   - commands:
-    - 'Lock-keeper: Tidelock''s shut today.'
+    - 'Lock-keeper: Tidelock''s latched while the quay settles its toll row.'
     - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
@@ -2325,7 +2324,7 @@ events:
     move: fixed
     commands:
     - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - Locked while the guild strike is underway. A hand-painted placard rests in the window.
+    - Locked while the quay council is in session. A chalk notice rests in the window.
     - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]

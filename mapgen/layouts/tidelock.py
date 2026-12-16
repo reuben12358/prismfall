@@ -516,7 +516,7 @@ def build_174():
             {'cond': {'self': 'A'}, 'graphic': {'sprite': 'trainer_SWIMMER_F', 'dir': 'down'},
              'commands': ["Marisol Reyes: Go on. The river's still running. For now."]}]},
         {'type': 'sign', 'name': 'Intake', 'at': [3, 5], 'post': False, 'text':
-         "A brass Meridian intake, bolted into the old lock wall. It hums. The water round it is too still."},
+         "A brass Directorate regulator bolted into the old lock wall. It hums faintly, holding the channel water eerily still."},
     ]
     m.keep_clear |= ({(10, y) for y in range(9, 19)}
                      | {(9, 9), (11, 9), (9, 10), (11, 10), (9, 11), (11, 11), (9, 12), (11, 12),

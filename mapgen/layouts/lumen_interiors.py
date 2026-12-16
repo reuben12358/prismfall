@@ -228,10 +228,10 @@ def build_185():
           at(ev('Receptionist', page([N('Receptionist', "Welcome to Meridian Spire. The gala is tomorrow night, by invitation.")], 'NPC 16', 'down'),
                 page([N('Receptionist', "Invitation? ...Guest of the Chair. Of course. The lift's on the left; the Gala's at the top. Please don't touch the exhibits. Please don't touch anything.")],
                      'NPC 16', 'down', cond=V(6))), 15, 8),
-          at(sign('Founding plaque', "MERIDIAN SPIRE. Raised AF 271 by Meridian Concord on the foundations of the old Aurelian sun tower, the first stone of Zenith.", post=False), 9, 5),
-          at(ev('Arena model', page([S('pfm_arena_model'), "\"THE MERIDIAN PRISM ARENA. Crownhaven's ancient Temple-Arena of the Blessing, rebuilt for the Festival of AF 300 by Meridian Concord. Eighteen Plates. One stage.\"",
+          at(sign('Founding plaque', "LUMEN SPIRE. Raised on the foundations of the old Aurelian sun tower; headquarters of the Ecological Directorate and Lumen Festival Council.", post=False), 9, 5),
+          at(ev('Arena model', page([S('pfm_arena_model'), "\"THE PRISM ARENA. Crownhaven's ancient Temple-Arena, restored for the Festival of Light by the Ecological Directorate. Seventeen buried Plates. One stage.\"",
                                      J('neutral', "Eighteen pylons. Like Lattices. ...Why does an arena need pylons?")])), 5, 11),
-          at(ev('Imprint exhibit', page(["IMPRINT ENERGY: \"Every Pokémon leaves a trace in its land. Meridian's Lattices gather that trace and turn it into light.\" A diagram shows a Lattice drinking from a river."])), 19, 11),
+          at(ev('Imprint exhibit', page(["DIRECTORATE EXHIBIT: \"Ancient Type Plates anchor Velmora's climate. Our Spire regulators stabilize their resonance for the Festival Grid.\" A diagram shows lines draining from buried stones."])), 19, 11),
           at(ev('Triage', page([], cond=None), page([N('Directorate Officer', "Nobody goes up. Nobody goes down. Medics only.")], SPR['GUARD'], 'down', cond=V(9)),
                 page([], cond=V(13))), 16, 12),
           at(ev('Medic', page([], cond=None), page([N('Medic', "The ones from the Lowlight... we can't get to them. Nobody can get to them.")], 'NPC 08', 'left', cond=V(9)),
@@ -996,7 +996,7 @@ def build_952():
                       "Larch looks up at the Lattice conduits.", P('LARCH', 'sad', "Something I built."), {'var': [STEP, 12]}],
                      tile=P1('lm_cradle_cracked'), cond=V(11)),
                 page(["The cracked Plate, in its split cradle. Directorate seals on every conduit."], tile=P1('lm_cradle_cracked'), cond=V(12))), 12, 7),
-          at(ev('Service door', page(["The vault's service door. MERIDIAN CONCORD — AUTHORIZED PERSONNEL. Locked."], tile=P1('lm_pdoor')),
+          at(ev('Service door', page(["The vault's service door. ECOLOGICAL DIRECTORATE — AUTHORIZED PERSONNEL. Locked."], tile=P1('lm_pdoor')),
                 page([{'se': 'Door exit'}, {'switch': ['CH5_SHATTER', True]}, {'transfer': {'map': 608, 'x': 48, 'y': 5, 'dir': 'down'}}],
                      tile=P1('lm_pdoor_open'), cond=V(9), trigger='touch')), 18, 17)]
     m.keep_clear |= {(x, y) for x in (11, 12, 13) for y in range(6, 19)} | {(10, 7), (14, 7), (10, 8), (14, 8), (12, 6), (18, 16), (17, 17), (19, 17), (18, 15), (17, 16), (16, 16), (15, 16), (14, 16)}
@@ -1143,10 +1143,10 @@ def small(mid, name, link, lines, props, fn, extra=()):
 
 def build_small():
     small(187, 'Glide Cycles', 'LC_BIKE',
-          [('Shopkeeper', 'NPC 12', 'down', [N('Shopkeeper', "Glide Cycles! Brass frames, glass spokes, Meridian promo for gala guests."),
+          [('Shopkeeper', 'NPC 12', 'down', [N('Shopkeeper', "Glide Cycles! Brass frames, glass spokes—special Festival Council promo for Exhibition guests."),
                                              # the invitation is a story item (pfm_item keeps it out of the Bag): pfm_has?
                                              IF('pfm_has?(:GALAINVITATION) && !$bag.has?(:BICYCLE)',
-                                                [N('Shopkeeper', "A gala invitation! The Chair's guests ride free. Here."), ITEM('BICYCLE', 1, 'BICYCLE')],
+                                                [N('Shopkeeper', "An Exhibition pass! Director Orin's guests ride free. Here you go!"), ITEM('BICYCLE', 1, 'BICYCLE')],
                                                 [N('Shopkeeper', "Come back with an invitation and we'll talk.")])], 4, 5)],
           [('lm_gearbox', 1, 5), ('lm_gearbox', 11, 5), ('lm_plant', 1, 7), ('lm_bench', 9, 7)], '187_glide_cycles.yaml')
     small(188, 'Lumen Fossil Lab', 'LC_FOSSIL',
@@ -1188,7 +1188,7 @@ events:
   name: News screen
   at: [11, 6]
   pages:
-  - commands: ["The news screen: TEN YEARS OF LIGHT. Highlights of the anniversary parade, on a loop."]
+  - commands: ["The news screen: FESTIVAL OF LIGHT — EXHIBITION PREVIEW. Highlights of Champion Harlan's arrival play on a loop."]
   - cond: {switch: CH5_MANDATE}
     commands: ["The news screen: the Sovereign, gravely: \\"Meridian is granted the Mandate wherever a Lattice stands. Velmora endures.\\""]
 ---

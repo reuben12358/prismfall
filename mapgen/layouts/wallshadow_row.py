@@ -817,7 +817,7 @@ def build_594():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     672, 32, 4, 'down',
-                    "Lift Notice: Iron lift-cage to Nadir chained fast for Gala week."
+                    "Lift Notice: Iron lift-cage to Nadir chained fast for Festival Exhibition week."
                 ),
             }],
         })
@@ -848,7 +848,7 @@ def build_594():
         ], d='down'),
         _npc((120, 70), 'Lift Guard', 'trainer_ENGINEER', [
             "Lift Guard: The Long Drop. Down to Nadir.",
-            "Lift Guard: Nobody's going down this week. Gala week.",
+            "Lift Guard: Nobody's going down this week. Festival Exhibition week.",
             "Lift Guard: ...You don't want Nadir anyway. Nadir comes up to you.",
         ], d='up'),
         _npc((143, 23), 'Road-mender', 'NPC 14', [

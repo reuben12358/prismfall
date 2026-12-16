@@ -2613,8 +2613,7 @@ events:
   - 5
   sprite: NPC 19
   dir: left
-  greeting: 'Supply Clerk: Meridian''s company store outside only takes scrip, so the League Center keeps real coin supplies
-    right here in the pantry. What do you need?'
+  greeting: 'Supply Clerk: The Directorate commissary outside only takes vouchers, so the League Center keeps real coin supplies right here in the pantry. What do you need?'
   items:
   - POKEBALL
   - GREATBALL
@@ -2738,8 +2737,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Lockmaster''s Mate: Meridian pays the lock crews in scrip, so half the town relies on this lodge''s real-coin provision
-      pantry when winter hits.'
+    - 'Lockmaster''s Mate: The Directorate pays the lock crews in vouchers, so half the town relies on this lodge''s real-coin provision pantry when winter hits.'
 take_events:
 - template: pokecenter
   name: Nurse

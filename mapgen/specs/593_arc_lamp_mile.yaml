@@ -70,7 +70,7 @@ events:
       - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 148\n  $game_temp.player_new_y\
           \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
       else:
-      - (The Crown Road north-west to Wallshadow Row is gated for Meridian Anniversary traffic. Not built yet.)
+      - The side-lane north-west to Wallshadow Row is cordoned off for Festival freight.
 - type: event
   name: To Wallshadow Row
   at:
@@ -84,7 +84,7 @@ events:
       - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 148\n  $game_temp.player_new_y\
           \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
       else:
-      - (The Crown Road north-west to Wallshadow Row is gated for Meridian Anniversary traffic. Not built yet.)
+      - The side-lane north-west to Wallshadow Row is cordoned off for Festival freight.
 - type: event
   name: To Wallshadow Row
   at:
@@ -98,7 +98,7 @@ events:
       - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 148\n  $game_temp.player_new_y\
           \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
       else:
-      - (The Crown Road north-west to Wallshadow Row is gated for Meridian Anniversary traffic. Not built yet.)
+      - The side-lane north-west to Wallshadow Row is cordoned off for Festival freight.
 - type: event
   name: To Wallshadow Row
   at:
@@ -112,7 +112,7 @@ events:
       - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 148\n  $game_temp.player_new_y\
           \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
       else:
-      - (The Crown Road north-west to Wallshadow Row is gated for Meridian Anniversary traffic. Not built yet.)
+      - The side-lane north-west to Wallshadow Row is cordoned off for Festival freight.
 - type: event
   name: To Wallshadow Row
   at:
@@ -126,7 +126,7 @@ events:
       - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 148\n  $game_temp.player_new_y\
           \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
       else:
-      - (The Crown Road north-west to Wallshadow Row is gated for Meridian Anniversary traffic. Not built yet.)
+      - The side-lane north-west to Wallshadow Row is cordoned off for Festival freight.
 - type: event
   name: Lamp 47
   at:
@@ -207,7 +207,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - Meridian leased us clockwork pickers for the apple rows. Little brass hands, ticking all day.
+    - The Directorate leased us clockwork pickers for the apple rows. Little brass hands, ticking all day.
     - Clever things—except they pick the green ones right alongside the ripe ones. Nobody at the Spire eats apples, I reckon.
 - type: event
   name: Meridian Gate Greeter
@@ -221,8 +221,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Meridian Greeter: Welcome to Lamp One Hundred—and Lumen City''s West Gate!'
-    - 'Meridian Greeter: Ten Years of Light! Have your hand ready for the tint plate inside the checkpoint.'
+    - 'Festival Greeter: Welcome to Lamp One Hundred—and Lumen City''s West Gate!'
+    - 'Festival Greeter: Welcome to the Festival of Light! Have your League pass ready at the Concourse checkpoint.'
 - type: trainer
   at:
   - 52

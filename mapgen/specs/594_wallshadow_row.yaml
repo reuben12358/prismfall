@@ -201,7 +201,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 672\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: ['Lift Notice: Iron lift-cage to Nadir chained fast for Gala week.']
+      else: ['Lift Notice: Iron lift-cage to Nadir chained fast for Festival Exhibition week.']
 - type: event
   name: To The Long Drop
   at: [122, 71]
@@ -212,7 +212,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 672\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: ['Lift Notice: Iron lift-cage to Nadir chained fast for Gala week.']
+      else: ['Lift Notice: Iron lift-cage to Nadir chained fast for Festival Exhibition week.']
 - type: event
   name: To The Long Drop
   at: [123, 71]
@@ -223,7 +223,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 672\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: ['Lift Notice: Iron lift-cage to Nadir chained fast for Gala week.']
+      else: ['Lift Notice: Iron lift-cage to Nadir chained fast for Festival Exhibition week.']
 - type: event
   name: To Candle Down
   at: [149, 21]
@@ -291,7 +291,7 @@ events:
   - graphic: {sprite: trainer_ENGINEER, dir: up}
     trigger: action
     move: fixed
-    commands: ['Lift Guard: The Long Drop. Down to Nadir.', 'Lift Guard: Nobody''s going down this week. Gala week.', 'Lift Guard: ...You don''t want Nadir anyway.
+    commands: ['Lift Guard: The Long Drop. Down to Nadir.', 'Lift Guard: Nobody''s going down this week. Festival Exhibition week.', 'Lift Guard: ...You don''t want Nadir anyway.
         Nadir comes up to you.']
 - type: event
   name: Road-mender

@@ -213,8 +213,7 @@ events:
   - graphic: {sprite: NPC 09, dir: down}
     trigger: action
     move: fixed
-    commands: ['Squawkabilly. Four colours, one flock, and every one of them thinks it''s the real one.', '\pf[JUNO,happy]Juno: Squawkabilly! Four colors! In the
-        wild they argue about which one''s the real one!']
+    commands: ['Squawkabilly. Four colours, one flock, and every one of them thinks it''s the real one.', 'Locals bet copper coins on which plumage leads the dawn chorus over the salt flats.']
 - type: event
   name: Salt-barge wreck
   at: [14, 20]

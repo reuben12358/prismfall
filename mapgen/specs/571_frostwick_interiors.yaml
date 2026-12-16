@@ -4678,17 +4678,17 @@ events:
         wait: true
     - 'Elowen Clerk: Name and town, please.'
     - 'Isenmar Clerk: Name and hall.'
-    - 'Meridian Clerk: Name and tint. Hand on the plate, please.'
+    - 'Directorate Clerk: Name and trainer ID. Press your League pass to the stamp, please.'
     - script: pbSEPlay("Ring Glass Harmonic", 70, 140)
     - wait: 40
-    - 'Meridian Clerk: \pfe[dots]...'
-    - 'Meridian Clerk: I''ll put "pending".'
+    - 'Directorate Clerk: \pfe[dots]...'
+    - 'Directorate Clerk: I''ll mark it "Festival transit".'
     - move:
         who: Elowen clerk
         route:
         - turn_right
         wait: true
-    - 'Elowen Clerk: There''s no box for "pending".'
+    - 'Elowen Clerk: There''s no box for "Festival transit".'
     - move:
         who: Isenmar clerk
         route:
@@ -4734,7 +4734,7 @@ events:
           - 0
         wait: true
     - wait: 10
-    - Your travel paper now has three seals on it. The sunburst covers half of each of the others.
+    - Your travel paper now has three seals on it. The Directorate's brass crest covers half of each of the others.
     - selfswitch:
       - A
       - true
@@ -4745,7 +4745,7 @@ events:
       dir: down
     story: ch4
   - commands:
-    - '*THUMP* Sunburst. Over both of theirs. Standard procedure now.'
+    - '*THUMP* Directorate crest. Over both of theirs. Standard Festival procedure now.'
     - Whose procedure? The procedure's. Next.
     trigger: action
     move: fixed

@@ -734,7 +734,7 @@ def fix_northern_act1():
         ("Ebb Guild Hall Door", 28, 25, "The double doors of the Ebb Guild Hall are padlocked — everyone has gathered down at the Mill Quay."),
         ("Ebbmouth Smokery Door", 7, 43, "Locked. Rich curls of alder-wood smoke and smoked-eel spice seep from beneath the eaves."),
         ("Upper Mill House Door", 42, 6, "The millhouse door is bolted. You can hear the creak of frozen waterwheel timbers below."),
-        ("Guild Mill House Door", 27, 36, "Locked while the guild strike is underway. A hand-painted placard rests in the window."),
+        ("Guild Mill House Door", 27, 36, "Locked while the quay council is in session. A chalk notice rests in the window."),
     ]
     n160 = add_interactive_doors(160, d160, arr160, ebb_doors)
     save_raw(160, arr160)

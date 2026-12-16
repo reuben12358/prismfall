@@ -1,30 +1,37 @@
-# Rev 2.1 Animated Stage Tableaus (`@haopanyo` Standard) — First 2 Prototypes & Player Spec (2026-12-16)
+# Rev 2.1 Animated Stage Tableaus (`@haopanyo` Standard) — Complete 9-Stage Pack & Player Spec (2026-12-16)
 
-Reuben locked `@haopanyo`’s looping animated pixel-art Legendary boss tableaus as our target visual benchmark for major **Story Reboot Rev 2.1** stages (`gemini_brain/SKILL.md` Law 29). This package delivers our first **2 complete Rev 2.1 animated stage prototypes** + a lightweight, zero-video `mkxp-z` Ruby player hook for `022_RebootAnimations_And_StoryCG.rb`.
+Reuben locked `@haopanyo`’s looping animated pixel-art Legendary boss tableaus as our target visual benchmark for major **Story Reboot Rev 2.1** stages (`gemini_brain/SKILL.md` Law 29). This package delivers **ALL 9/9 flagship Rev 2.1 animated stage tableaus** across Acts I, III, IV, and V + a lightweight, zero-video `mkxp-z` Ruby player hook for `022_RebootAnimations_And_StoryCG.rb`.
 
 ---
 
-## 1. Delivered Assets (Double-Synced in `graphics/Pictures/` & `art/out/Graphics/Pictures/`)
+## 1. Complete Delivered Manifest (9 Stages · 18 Double-Synced PNGs + 9 Looping GIFs)
 
-| Rev 2.1 Stage | Base Key Plate (`512×384`) | 8-Frame Seamless Loop (`4096×384`) | 24/7 GitHub Preview GIF |
-|---|---|---|---|
-| **Act III Ch 10 — Whalebone Keep Ice Vault (`Map 308`), Kyogre Awakening** | `Pictures/pf_stage_ch10_kyogre.png` | `Pictures/pf_stage_ch10_kyogre_anim.png` | [`art/previews/stage_ch10_kyogre_loop.gif`](../../art/previews/stage_ch10_kyogre_loop.gif) |
-| **Act IV Ch 13 — Darkglass Mine (`Map 784/785`), Groudon Awakening** | `Pictures/pf_stage_ch13_groudon.png` | `Pictures/pf_stage_ch13_groudon_anim.png` | [`art/previews/stage_ch13_groudon_loop.gif`](../../art/previews/stage_ch13_groudon_loop.gif) |
+Every PNG is double-synced in `graphics/Pictures/` and `art/out/Graphics/Pictures/` (`nlink == 1`, SHA-256 identical, `\x89PNG`), crafted natively at `256×192` and doubled `2×` nearest-neighbor to `512×384` / `4096×384` (`exact2x=True`, `semi=0`, `0.00%` foreground/character/architecture static boil, seamless modulo-8 frame 7 → frame 0 loops).
 
-All 4 PNGs are `exact2x` (`256×192` native pixel art doubled `2×` nearest-neighbor), `semi=0`, `nlink == 1`, SHA-256 identical across `graphics/` and `art/out/Graphics/`, with 0% static background boil and seamless frame 7 → frame 0 periodic environmental loops.
+| Act / Chapter | Rev 2.1 Milestone Stage | Base Key Plate (`512×384`) | 8-Frame Seamless Loop (`4096×384`) | 24/7 GitHub Preview GIF |
+|---|---|---|---|---|
+| **Act I · Ch 1** | **Saltmere Tidal Sea-Cave (`Map 149/155`)** — The Quieted Tide Stone | `Pictures/pf_stage_ch01_tide_stone.png` | `Pictures/pf_stage_ch01_tide_stone_anim.png` | [`art/previews/stage_ch01_tide_stone_loop.gif`](../../art/previews/stage_ch01_tide_stone_loop.gif) |
+| **Act I · Ch 4** | **Lumen City Plate Vault (`Map 952`)** — Zap Plate Extraction Blackout | `Pictures/pf_stage_ch04_zap_vault.png` | `Pictures/pf_stage_ch04_zap_vault_anim.png` | [`art/previews/stage_ch04_zap_vault_loop.gif`](../../art/previews/stage_ch04_zap_vault_loop.gif) |
+| **Act III · Ch 10** | **Whalebone Keep Ice Vault (`Map 308`)** — Kyogre Awakening | `Pictures/pf_stage_ch10_kyogre.png` | `Pictures/pf_stage_ch10_kyogre_anim.png` | [`art/previews/stage_ch10_kyogre_loop.gif`](../../art/previews/stage_ch10_kyogre_loop.gif) |
+| **Act III · Ch 12** | **Palace of Glass (`Map 347–349`)** — Champion Harlan & Zygarde vs. Orin Vey | `Pictures/pf_stage_ch12_glass_palace.png` | `Pictures/pf_stage_ch12_glass_palace_anim.png` | [`art/previews/stage_ch12_glass_palace_loop.gif`](../../art/previews/stage_ch12_glass_palace_loop.gif) |
+| **Act IV · Ch 13** | **Darkglass Mine (`Map 784/785`)** — Groudon Awakening | `Pictures/pf_stage_ch13_groudon.png` | `Pictures/pf_stage_ch13_groudon_anim.png` | [`art/previews/stage_ch13_groudon_loop.gif`](../../art/previews/stage_ch13_groudon_loop.gif) |
+| **Act IV · Ch 14** | **Gravenmoor Reverse Depths (`Map 804–806`)** — Giratina & Fractured Spooky Plate | `Pictures/pf_stage_ch14_giratina.png` | `Pictures/pf_stage_ch14_giratina_anim.png` | [`art/previews/stage_ch14_giratina_loop.gif`](../../art/previews/stage_ch14_giratina_loop.gif) |
+| **Act IV · Ch 15** | **Strade Works Crucible (`Map 403–405`)** — Zekrom & Iron Plate Foundry | `Pictures/pf_stage_ch15_zekrom.png` | `Pictures/pf_stage_ch15_zekrom_anim.png` | [`art/previews/stage_ch15_zekrom_loop.gif`](../../art/previews/stage_ch15_zekrom_loop.gif) |
+| **Act V · Ch 18** | **Wyrmscar Depths (`Map 865`) / Glass Dunes** — Reshiram & Draco Plate | `Pictures/pf_stage_ch18_reshiram.png` | `Pictures/pf_stage_ch18_reshiram_anim.png` | [`art/previews/stage_ch18_reshiram_loop.gif`](../../art/previews/stage_ch18_reshiram_loop.gif) |
+| **Act V · Ch 20** | **Crownhaven Prism Arena** — Bound Jewel Crucible & Arceus Awakening | `Pictures/pf_stage_ch20_prism_finale.png` | `Pictures/pf_stage_ch20_prism_finale_anim.png` | [`art/previews/stage_ch20_prism_finale_loop.gif`](../../art/previews/stage_ch20_prism_finale_loop.gif) |
 
 ---
 
 ## 2. Lightweight `mkxp-z` Animated Stage Tableau Player (Drop-In for `022_RebootAnimations_And_StoryCG.rb`)
 
-Plays any `Pictures/pf_stage_<id>_anim.png` (`4096×384`, 8 frames of `512×384`) smoothly at ~`7.5 FPS` (`135ms`/frame) behind dialogue boxes (`z = 99950`, cleanly beneath `Window_AdvancedTextPokemon` message boxes) with automatic fade-in/out and graceful fallback to static `pf_stage_<id>.png`:
+Plays any `Pictures/pf_stage_<id>_anim.png` (`4096×384`, 8 frames of `512×384`) smoothly at ~`7.5 FPS` (`130ms`/frame) behind dialogue boxes (`z = 99950`, cleanly beneath `Window_AdvancedTextPokemon` message boxes) with automatic fade-in/out and graceful fallback to static `pf_stage_<id>.png`:
 
 ```ruby
 module Prismfall
   module StageTableau
     FRAME_W   = 512
     FRAME_H   = 384
-    FRAME_MS  = 135.0
+    FRAME_MS  = 130.0
     @viewport = nil
     @sprite   = nil
     @frames   = 1
@@ -87,17 +94,13 @@ end
 ```
 
 ### Usage in Rev 2.1 Story Layers
-- **Ch 10 Whalebone Keep Ice Vault (`Map 308`):** `Prismfall::StageTableau.show("pf_stage_ch10_kyogre")` → `hold(2.4)` → Dr. Solis & Kyogre awakening dialogue → `hide` → wild/boss battle!
-- **Ch 13 Darkglass Mine (`Map 784/785`):** `Prismfall::StageTableau.show("pf_stage_ch13_groudon")` → `hold(2.4)` → Ilana & Groudon awakening dialogue → `hide` → boss battle!
+- **Act I Ch 1 (`149`/`155`):** `Prismfall::StageTableau.show("pf_stage_ch01_tide_stone")` → `hold(2.0)` → Tide Stone quieted-resonance beat → `hide`.
+- **Act I Ch 4 (`952`):** `Prismfall::StageTableau.show("pf_stage_ch04_zap_vault")` → `hold(2.2)` → Ilana & Vex Zap Plate blackout confrontation → `hide` → Rook tag battle.
+- **Act III Ch 10 (`308`):** `Prismfall::StageTableau.show("pf_stage_ch10_kyogre")` → `hold(2.4)` → Dr. Solis & Kyogre awakening → `hide` → boss battle.
+- **Act III Ch 12 (`347–349`):** `Prismfall::StageTableau.show("pf_stage_ch12_glass_palace")` → `hold(2.4)` → Harlan & Zygarde vs. Orin Vey showdown → `hide`.
+- **Act IV Ch 13 (`784/785`):** `Prismfall::StageTableau.show("pf_stage_ch13_groudon")` → `hold(2.4)` → Ilana & Groudon awakening → `hide` → boss battle.
+- **Act IV Ch 14 (`804–806`):** `Prismfall::StageTableau.show("pf_stage_ch14_giratina")` → `hold(2.4)` → Giratina & Spooky Plate Rift → `hide` → boss battle.
+- **Act IV Ch 15 (`403–405`):** `Prismfall::StageTableau.show("pf_stage_ch15_zekrom")` → `hold(2.4)` → Zekrom & Iron Plate Crucible → `hide` → boss battle.
+- **Act V Ch 18 (`865`):** `Prismfall::StageTableau.show("pf_stage_ch18_reshiram")` → `hold(2.4)` → Reshiram & Draco Plate awakening → `hide` → boss battle.
+- **Act V Ch 20 (Crownhaven Prism Arena):** `Prismfall::StageTableau.show("pf_stage_ch20_prism_finale")` → `hold(2.6)` → Bound Jewel Crucible & Arceus climax → `hide`.
 - Hooking `Prismfall::StageTableau.update` inside `Scene_Map#update` (or `pbUpdateSceneMap`) keeps the stage smoothly looping even while dialogue boxes advance on top of it!
-
----
-
-## 3. Planned Rev 2.1 Stage Tableau Roadmap (Future Waves)
-1. **Act I Ch 1 — Saltmere Tidal Sea-Cave (`149`/`155`):** Quieted Tide Stone coastal god-rays & tide pool.
-2. **Act I Ch 4 — Lumen Plate Vault (`952`):** Zap Plate extraction blackout & **Gala Hall (`186`)** Harlan + Zygarde 10%.
-3. **Act III Ch 12 — Palace of Glass (`347–349`):** Director Orin Vey vs. Champion Harlan amid shattering mirrors.
-4. **Act IV Ch 14 — Gravenmoor Reverse Depths (`804–806`):** Giratina guarding the fractured Spooky Plate.
-5. **Act IV Ch 15 — Strade Works Crucible (`403–405`):** Zekrom waking over the Iron Plate Crucible.
-6. **Act V Ch 18 — Wyrmscar Depths (`865`) / Glass Dunes:** Reshiram waking alongside Sigrun.
-7. **Act V Ch 20 — Crownhaven Prism Arena:** Director Orin Vey, the Bound Jewel Crucible, Zygarde Complete & Arceus.

@@ -3435,18 +3435,17 @@ events:
   at: [20, 2]
   pages:
   - trigger: action
-    commands: ['The news screen: TEN YEARS OF LIGHT. Highlights of the anniversary parade, on a loop.']
+    commands: ['The news screen: FESTIVAL OF LIGHT — EXHIBITION PREVIEW. Highlights of Champion Harlan''s arrival play on a loop.']
   - cond: {switch: CH5_MANDATE}
     trigger: action
-    commands: ['The news screen: the Sovereign, gravely: "Meridian is granted the Mandate wherever a Lattice stands. Velmora endures."']
+    commands: ['The news screen: Director Orin Vey speaks gravely: "Where the Ecological Directorate builds the Grid, Velmora endures."']
 - type: event
   name: Wardens Circular Board
   at: [16, 14]
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Lumen Concourse: TEN YEARS OF LIGHT gala banners line the Spire District. Circuit Gym remains open for Accord
-        challengers."))'}
+    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Lumen Concourse: Festival of Light banners line the Spire District. Circuit Gym welcomes League challengers after the Exhibition."))'}
 - type: event
   name: Guest Rest Bench
   at: [3, 11]
@@ -3487,7 +3486,7 @@ events:
   - graphic: {sprite: NPC 20, dir: left}
     trigger: action
     move: fixed
-    commands: ['Commuter: Even the healing pods here tap Meridian''s clean Concourse mains — quietest glass-and-steel atrium in the whole capital.', 'Commuter: Heading
+    commands: ['Commuter: Even the healing pods here tap the Festival Grid''s clean Concourse mains — quietest glass-and-steel atrium in Lumen.', 'Commuter: Heading
         to Circuit Gym? Watch the Electric Terrain switches in the Switchroom!']
 - type: event
   name: Skyport Courier

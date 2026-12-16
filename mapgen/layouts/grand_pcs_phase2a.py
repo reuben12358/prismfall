@@ -234,14 +234,14 @@ def build_all_14():
             {
                 'trigger': 'action',
                 'commands': [
-                    'The news screen: TEN YEARS OF LIGHT. Highlights of the anniversary parade, on a loop.',
+                    'The news screen: FESTIVAL OF LIGHT — EXHIBITION PREVIEW. Highlights of Champion Harlan\'s arrival play on a loop.',
                 ],
             },
             {
                 'cond': {'switch': 'CH5_MANDATE'},
                 'trigger': 'action',
                 'commands': [
-                    'The news screen: the Sovereign, gravely: "Meridian is granted the Mandate wherever a Lattice stands. Velmora endures."',
+                    'The news screen: Director Orin Vey speaks gravely: "Where the Ecological Directorate builds the Grid, Velmora endures."',
                 ],
             },
         ],
@@ -326,7 +326,7 @@ def build_all_14():
         extra_events=[
             lumen_gale_post,
             _npc('Concourse Commuter', s1, 'NPC 20', 'left', [
-                "Commuter: Even the healing pods here tap Meridian's clean Concourse mains — quietest glass-and-steel atrium in the whole capital.",
+                "Commuter: Even the healing pods here tap the Festival Grid's clean Concourse mains — quietest glass-and-steel atrium in Lumen.",
                 "Commuter: Heading to Circuit Gym? Watch the Electric Terrain switches in the Switchroom!",
             ]),
             _npc('Skyport Courier', s2, 'NPC 17', 'up', [
@@ -899,7 +899,7 @@ def build_all_14():
         has_mart=True,
         mart_name='Center Supply Clerk',
         mart_sprite='NPC 19',
-        mart_greeting="Supply Clerk: Meridian's company store outside only takes scrip, so the League Center keeps real coin supplies right here in the pantry. What do you need?",
+        mart_greeting="Supply Clerk: The Directorate commissary outside only takes vouchers, so the League Center keeps real coin supplies right here in the pantry. What do you need?",
         mart_items=BRASSFALL_ITEMS,
         npc_specs=[],
         screen_ruby=(
@@ -953,7 +953,7 @@ def build_all_14():
                 ],
             },
             _npc("Lockmaster's Mate", t2, 'NPC 17', 'up', [
-                "Lockmaster's Mate: Meridian pays the lock crews in scrip, so half the town relies on this lodge's real-coin provision pantry when winter hits.",
+                "Lockmaster's Mate: The Directorate pays the lock crews in vouchers, so half the town relies on this lodge's real-coin provision pantry when winter hits.",
             ]),
         ],
         tone=[8, 3, -8, 0],

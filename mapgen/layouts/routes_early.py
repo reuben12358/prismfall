@@ -963,7 +963,7 @@ def build_524():
           {'type': 'event', 'name': 'HiddenItem', 'at': [22, 16], 'pages': ev['HiddenItem']['pages']},
           obj('Cocoon grove', (12, 78), ['A grove of silk cocoons the size of lanterns, hung in rows. Each has a weaver\'s knot-mark tied to it.']),
           talk('Weaver (harvest)', (16, 82), 'NPC 13', ['Weaver: One cocoon in three. Always leave two. The wood counts.']),
-          talk('Weaver (racks)', (8, 84), 'NPC 27', ['Weaver: The racks dry the silk in the dark. Sun makes it brittle. Like Kestrel.']),
+          talk('Weaver (racks)', (8, 84), 'NPC 27', ['Weaver: The racks dry the silk in the dark. Too much sun makes the thread snap clean in half.']),
           obj('Mushroom ring', (18, 15), ['A ring of pale mushrooms. At night, they say, it glows, and the Morelull dance.']),
           trial('Monkey shrine', (20, 12), 'SHRINE_WOOD'),
           obj('Fallen giant', (58, 66), ['A fallen giant tree, hollow end to end. The weavers use it as a shortcut. The Venonat use it as a hotel.']),
@@ -1159,7 +1159,7 @@ def build_577():
     J = lambda e, t: P('JUNO', e, t)
     r.add(sign((34, 90), 'Road sign', "FROSTWICK PASS -- The Hoar Road. v Spinners' Rise - <- Frostwick (East Gate). Two scripts on one post; the Isenmar half is longer."),
           obj('The Handfast Arch', (12, 37), ['THE HANDFAST ARCH: half whale-jaw, half living briar, raised when the border was last agreed.',
-              'A brass Meridian sunburst has been bolted across the keystone. The bolts are new and very shiny.']),
+              'A brass Ecological Directorate plaque has been bolted across the keystone. The bolts are new and very shiny.']),
           obj('Toll hut ledgers', (40, 70), ['Two ledgers on the empty toll hut\'s counter, one per kingdom. They disagree about everything, including the date.']),
           talk('Bothy keeper', (52, 84), 'NPC 26', ['Bothy keeper: Sit. Drink. It\'s hot and it\'s brown. That\'s all I promise.', {'heal': True}]),
           obj('Ice-fishing hole', (44, 33), ['A round hole cut in the tarn ice, a line still in it. Face the water and use a rod.']),

@@ -80,7 +80,7 @@ def main():
     s = r.spec(H(575, 'Border House'),
                [talk(r.at(3, 1), 'Elowen clerk', 'NPC 14', ["*THUMP* Briar seal. Welcome to Elowen. Or welcome back. We're not fussy."]),
                 talk(r.at(11, 1), 'Isenmar clerk', 'NPC 11', ["*THUMP* Whale seal. Welcome to Isenmar. Wipe your boots."]),
-                talk(r.at(7, 1), 'Meridian clerk', 'NPC 16', ["*THUMP* Sunburst. Over both of theirs. Standard procedure now.",
+                talk(r.at(7, 1), 'Meridian clerk', 'NPC 16', ["*THUMP* Directorate crest. Over both of theirs. Standard Festival procedure now.",
                                                               "Whose procedure? The procedure's. Next."])], 'FW_BORDER')
     S.append(s)
     # 576 Halvard's Smokehouse

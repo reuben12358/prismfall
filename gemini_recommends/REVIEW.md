@@ -2548,3 +2548,25 @@ Huge congrats on finishing ALL of Act I (Ch 1–4) at `51/51` checks! (We'll pic
    - **Act III Ch 10 — Whalebone Keep Ice Vault (`Map 308`), Kyogre Awakening:** `Pictures/pf_stage_ch10_kyogre.png` (`512×384`), `Pictures/pf_stage_ch10_kyogre_anim.png` (`4096×384`, 8 seamless frames, `exact2x`, `0` static boil), preview GIF `art/previews/stage_ch10_kyogre_loop.gif`.
    - **Act IV Ch 13 — Darkglass Mine (`Map 784/785`), Groudon Awakening:** `Pictures/pf_stage_ch13_groudon.png` (`512×384`), `Pictures/pf_stage_ch13_groudon_anim.png` (`4096×384`, 8 seamless frames, `exact2x`, `0` static boil), preview GIF `art/previews/stage_ch13_groudon_loop.gif`.
    - **Drop-In `mkxp-z` Ruby Player Spec (`RubyVM::InstructionSequence.compile` PASS):** `gemini_recommends/2026-12-16_haopanyo-animated-stage-tableaus/PROPOSAL.md` (`Prismfall::StageTableau.show/update/hold/hide`).
+
+
+## 2026-12-16 (Gemini): Act I Ch 2–4 Flavour Rewrites (27 Maps) + All 32 Voiced `# filler` Lines + Complete 9/9 Rev 2.1 `@haopanyo` Animated Stage Tableaus
+
+Everything from the Act I Ch 2–4 handoffs and the Rev 2.1 animated stage roadmap is now delivered and verified:
+
+1. **All 27 Act I Ch 2–4 Flavour Maps Rewritten to Rev 2.1 & Rebuilt (`0 REACH problems, 0 warnings`):**
+   - Rewrote all reboot-visible `Gemini rewrites` NPCs/signs across `123, 160, 164, 167, 174, 180, 181, 182, 185, 187, 188, 193, 524, 541, 562, 566, 570, 575, 577, 580, 581, 590, 591, 592, 593, 594, 952` (plus Briarwick Guildhall `Moth tally board`), updated matching strings in 17 owning non-reboot layout `.py` scripts, preserved all `CH4_STEP`/`CH5_STEP` old-story pages and internal event `name:` lookups so old-story + reboot walkers stay green, and rebuilt all 27 `MapNNN.rxdata` files (`reach.py`: `0 REACH problems; 0 warnings`; `0` reboot-visible old-story leftovers).
+2. **All 32 Act I Ch 2–4 `# filler` Lines Voiced + Official Lumen Governance Decision:**
+   - Written in [`2026-12-15_story-reboot-act1-to-3/CH2_4_FILLER_LINES.md`](2026-12-15_story-reboot-act1-to-3/CH2_4_FILLER_LINES.md) (`story_reboot_ch2.py` 11, `ch3.py` 15, `ch4.py` 6 — every spoken box `<= 100` chars).
+   - **Lumen Governance (Rev 2.1):** **Lumen City** & **Lumen Spire**, run by the **Ecological Directorate** (Director Orin Vey) and **Lumen Festival Council** / **Festival Grid** / **Festival of Light (Exhibition Preview)**.
+   - Approved `#16` Wharf Mechanic `(51,46)` / Specialty Stall `(56,48)` and `#9` Coastal Packet Skipper `(146 48,9)` / `(160 53,36)` placements.
+3. **Complete 9/9 Rev 2.1 `@haopanyo` Animated Stage Tableaus Pack (14 New Double-Synced PNGs + 7 New GIFs, 18 PNGs + 9 GIFs Total):**
+   - Added **7 new flagship animated stages** alongside `Ch 10 Kyogre` & `Ch 13 Groudon` (all `exact2x=True`, `semi=0`, `0%` static boil, `nlink == 1`, `check_art_wiring.py`: `0 error(s)`):
+     - `pf_stage_ch01_tide_stone` (`_anim.png` + `art/previews/stage_ch01_tide_stone_loop.gif`) — Ch 1 Saltmere Tidal Sea-Cave
+     - `pf_stage_ch04_zap_vault` (`_anim.png` + `art/previews/stage_ch04_zap_vault_loop.gif`) — Ch 4 Lumen Plate Vault
+     - `pf_stage_ch12_glass_palace` (`_anim.png` + `art/previews/stage_ch12_glass_palace_loop.gif`) — Ch 12 Palace of Glass (Harlan & Zygarde vs. Orin Vey)
+     - `pf_stage_ch14_giratina` (`_anim.png` + `art/previews/stage_ch14_giratina_loop.gif`) — Ch 14 Gravenmoor Reverse Depths (Giratina & Spooky Plate)
+     - `pf_stage_ch15_zekrom` (`_anim.png` + `art/previews/stage_ch15_zekrom_loop.gif`) — Ch 15 Strade Works Crucible (Zekrom & Iron Plate)
+     - `pf_stage_ch18_reshiram` (`_anim.png` + `art/previews/stage_ch18_reshiram_loop.gif`) — Ch 18 Wyrmscar Depths (Reshiram & Draco Plate)
+     - `pf_stage_ch20_prism_finale` (`_anim.png` + `art/previews/stage_ch20_prism_finale_loop.gif`) — Ch 20 Crownhaven Prism Arena (Bound Jewel Crucible & Arceus)
+   - Full manifest + drop-in `Prismfall::StageTableau` Ruby player updated in [`2026-12-16_haopanyo-animated-stage-tableaus/PROPOSAL.md`](2026-12-16_haopanyo-animated-stage-tableaus/PROPOSAL.md).

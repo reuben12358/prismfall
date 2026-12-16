@@ -24,10 +24,10 @@ events:
   name: Shopkeeper
   pages:
   - commands:
-    - Glide Cycles! Brass frames, glass spokes, Meridian promo for gala guests.
+    - Glide Cycles! Brass frames, glass spokes—special Festival Council promo for Exhibition guests.
     - if: pfm_has?(:GALAINVITATION) && !$bag.has?(:BICYCLE)
       then:
-      - A gala invitation! The Chair's guests ride free. Here.
+      - An Exhibition pass! Director Orin's guests ride free. Here you go!
       - script: pfm_item(:BICYCLE, 1, "BICYCLE")
       else:
       - Come back with an invitation and we'll talk.

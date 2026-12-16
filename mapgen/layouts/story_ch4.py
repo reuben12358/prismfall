@@ -92,16 +92,16 @@ def step_back(line):
 
 # ===================================================================================================== 566 Spinners' Rise
 SHEPHERD_BUILT = ["Shepherd: The hamlet sleeps anyone the fell catches out. Third cottage, door's never locked. Mind the dog. The dog is a Lillipup and it is in charge."]
-SHEPHERD_CH4 = [N('Shepherd', "Boy in a black coat came up the drove road yesterday at a run."),
-                N('Shepherd', "Didn't stop at the Cross."),
+SHEPHERD_CH4 = [N('Shepherd', "A tall trainer in a red scarf came tearing up the drove road yesterday, muttering about badge counts."),
+                N('Shepherd', "Didn't even pause for the Cross—just waved at the Wooloo and kept sprinting."),
                 N('Shepherd', "Everybody stops at the Cross. Even the Wooloo stop at the Cross.")]
 FLEECE_BUILT = ["THE FLEECE CROSS. A market cross from the old wool fairs, hung with yarn tied by every spinner who ever sold here.",
                 "The newest ribbon is dyed with all three of the Ford's colours. It is still wet."]
 RIBBON_BUILT = ["Ribbon-tier: Tie one for the road. The cross remembers who passed. The tax-man does too, but the cross is kinder."]
-RIBBON_CH4 = [N('Ribbon-tier', "Three women in grey tied a ribbon here two nights back."),
-              N('Ribbon-tier', "Grey ribbon. Nobody ties grey."),
-              N('Ribbon-tier', "One of them cut it off the spool with shears so sharp the end didn't fray."),
-              N('Ribbon-tier', "You don't see that outside Briarwick.")]
+RIBBON_CH4 = [N('Ribbon-tier', "Two Directorate couriers rode through at dusk, lanterns hooded."),
+              N('Ribbon-tier', "They didn't stop to tie a ribbon at the cross."),
+              N('Ribbon-tier', "Only left boot-tracks stamped deep with steel-shod heels."),
+              N('Ribbon-tier', "Folks in that much hurry are carrying something they don't want named.")]
 
 
 def setpages_566():
@@ -127,7 +127,7 @@ ARCH = [
     MV('player', ['turn_down', 'wait 8']), S('pbSEPlay("Heartbeat Sub-Pulse", 55, 100)\npfm_flash(255, 255, 255, 6, 40)'),
     {'wait': 30}, tone(0, 0, 0, 0, 30)]
 LEDGER_BUILT = ["Two ledgers on the empty toll hut's counter, one per kingdom. They disagree about everything, including the date."]
-LEDGER_CH4 = ["The Elowen ledger has a new entry, two days old: \"Three on foot. Grey cloaks. Paid in silk.\"",
+LEDGER_CH4 = ["The Elowen ledger has a new entry, two days old: \"Two Directorate couriers. Sealed crate. Priority transit.\"",
               "The Isenmar ledger, same day: \"Nobody.\""]
 
 
@@ -153,17 +153,17 @@ GATE_TEXT = [
     N('Forester at the gate', "We just say it in two languages and neither of them is \"welcome\".")]
 FISH_BUILT = ["Lagoon char, smoked eel, a Spheal-fat candle if your nights are long.",
               "The Elowen lot haggle in poetry. I haggle in fish. We both go home happy."]
-FISH_CH4 = [N('Fishmonger', "Boy in a black coat bought one smoked eel and asked had anyone seen a woman in a mask."),
-            N('Fishmonger', "I said, in Frostwick? It's Thawfeast in a fortnight, love."),
-            N('Fishmonger', "Everyone's in a mask. He didn't laugh. Then he bought a second eel.")]
+FISH_CH4 = [N('Fishmonger', "A sharp-eyed girl with a field notebook bought two smoked eels and asked about frost-shrine tremors."),
+            N('Fishmonger', "I told her, in Frostwick? The ice groans every Thawfeast, love."),
+            N('Fishmonger', "She wrote three pages about it without blinking, then bought a third eel for the road.")]
 OLD_1 = ["Lights in the Glade after dark. Flying squirrels, my gran said. Shocking little things."]
 OLD_2 = ["The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That's why it's still got squirrels."]
-OLD_CH4 = [N('Old Woman', "Three women in grey slept by my brazier two nights back."),
-           N('Old Woman', "One had shears on her belt."),
-           N('Old Woman', "I woke and my old shawl was mended. Twelve years I've had that hole."),
-           N('Old Woman', "She didn't take a thing. Didn't leave a name."),
-           N('Old Woman', "Hollow, the huscarl says."),
-           N('Old Woman', "I said, then the Hollow darn better than the huscarls.")]
+OLD_CH4 = [N('Old Woman', "A pair of snow-runners warmed their boots by my brazier two nights back."),
+           N('Old Woman', "One carried an old brass compass that spun like crazy near the north ridge."),
+           N('Old Woman', "Before they left, they stacked my whole firewood pile waist-high."),
+           N('Old Woman', "Didn't ask a coin for it. Just said the winter's turning early."),
+           N('Old Woman', "Mila's scouts, the harbour folk reckon."),
+           N('Old Woman', "Whoever they are, they keep warmer fires than the tax-men.")]
 
 
 def events_570():
@@ -228,8 +228,8 @@ CLERKS = [
     S('pbSEPlay("Anim/Blow1", 80, 90)'), MV('Elowen clerk', [{'jump': [0, 0]}]), {'wait': 8},     # stamp
     S('pbSEPlay("Anim/Blow1", 80, 80)'), MV('Isenmar clerk', [{'jump': [0, 0]}]), {'wait': 14},   # stamp
     S('pbSEPlay("Anim/Blow4", 90, 70)\npfm_shake(2, 14, 6)'), MV('self', [{'jump': [0, 0]}]), {'wait': 10},  # the sunburst
-    "Your travel paper now has three seals on it. The sunburst covers half of each of the others."]
-CLERK_BUILT = ["*THUMP* Sunburst. Over both of theirs. Standard procedure now.", "Whose procedure? The procedure's. Next."]
+    "Your travel paper now has three seals on it. The Directorate's brass crest covers half of each of the others."]
+CLERK_BUILT = ["*THUMP* Directorate crest. Over both of theirs. Standard Festival procedure now.", "Whose procedure? The procedure's. Next."]
 
 
 def events_571():
@@ -262,7 +262,7 @@ BIRCH_BUILT = ["THE LANTERN BIRCH. Trappers hang a light here for whoever is lat
 BIRCH_NOTE = ["Trapper's note: \"For whoever's late. — the trappers.\"",
               "Somebody has added under it in a sharp hand: \"Not late. Ahead.\"",
               "Then, in a third hand, very neat: \"Mind the boy in the coat. He walks like he's angry at the snow.\""]
-COLD_CAMP = ["A camp, two nights cold. Three sleeping hollows in the snow, close together. Strips of orange cloth in the dead fire: Meridian survey flags, used as kindling.",
+COLD_CAMP = ["A camp, two nights cold. Three sleeping hollows in the snow, close together. Strips of waxed Directorate survey tape curl in the dead fire.",
              "Beside the ash, half a carved bark mask with the same sad face as the masks in Briarwick. Someone stopped carving it halfway.",
              "Over the three sets of footprints going north, a fourth set, newer, bigger strides. Boots. In a hurry."]
 
@@ -420,7 +420,7 @@ LOCK_SHUT = [N('Lock-keeper', "Tidelock's shut today."),
 LOCK_OPEN = [N('Lock-keeper', "Tidelock's open. Vote went seven halls to six: no strike, for now."),
              N('Lock-keeper', "The Warden didn't vote. She says a Warden doesn't."),
              N('Lock-keeper', "She went to the gym at five and she hasn't come out.")]
-ORGANISER_BUILT = ["Guild organiser: Strike vote's at the bell. Marisol says she's 'neutral'. Marisol has never been neutral about anything in her life."]
+ORGANISER_BUILT = ["Guild organiser: Pier-toll council's at the bell. Marisol swears she's neutral—Marisol has never been neutral in her life."]
 ORGANISER_2 = [N('Guild Organiser', "And the Thane's raising a war-levy on the catch. \"Just in case.\""),
                N('Guild Organiser', "In case of what? He won't say. Everyone knows.")]
 
@@ -461,12 +461,12 @@ def events_160_day():
         at(ev('Meridian recruiter', page([N('Meridian Recruiter', "Heat contracts! Meridian Contract Seven!"),
                                           N('Meridian Recruiter', "Warm for life, and your grandchildren's lives!")], 'NPC 12', 'down'),
               page([], cond=V(3)), page([N('Meridian Recruiter', "Heat contracts! Meridian Contract Seven!")], 'NPC 12', 'down', cond=V(4))), 25, 41),
-        at(ev('Heat poster', page(["POSTER: \"HEAT FOR ISENMAR — Meridian Concord.\" The picture is of great forges glowing in a crater. They're in Ashkaar.",
+        at(ev('Heat poster', page(["POSTER: \"WINTER WARMTH FOR ISENMAR — Ecological Directorate.\" The print shows gleaming Festival turbines lighting a frozen harbour.",
                                    "Somebody has written under it: \"THEIRS.\""])), 26, 38),
-        at(ev('Fishwife', page([N('Fishwife', "The Professor? Larch? The one with the tea?"),
-                                N('Fishwife', "She gets letters from the Meridian Spire. Sunburst seal and everything."),
+        at(ev('Fishwife', page([N('Fishwife', "Director Orin Vey? The man running the Festival Council up in Lumen?"),
+                                N('Fishwife', "His clerks send wax-sealed permits down from Lumen Spire every week."),
                                 N('Fishwife', "I've seen the postman's face.")], 'NPC 11', 'down'),
-              page([], cond=V(3)), page([N('Fishwife', "She gets letters from the Meridian Spire. Sunburst seal and everything.")], 'NPC 11', 'down', cond=V(4))), 14, 29),
+              page([], cond=V(3)), page([N('Fishwife', "His clerks send wax-sealed permits down from Lumen Spire every week.")], 'NPC 11', 'down', cond=V(4))), 14, 29),
         # the Lock Hall door opens at step 5 (its only approach is this tile)
         at(ev('Tidelock (shut)', page(step_back(N('Lock-keeper', "Tidelock's shut today.")), trigger='touch', through=True),
               page([], cond=V(5), through=True)), 46, 14),
@@ -1015,7 +1015,7 @@ KITCHEN_KEEP = [
     P('MARISOL', 'neutral', "Not tonight, kid. Tonight I'm sitting here till he comes home or doesn't. Cellar key's in the teapot if you're curious. I'm not.", '', 'Marisol (kitchen)'),
     S('pfm_item(:CELLARKEY, 1, "Cellar Key")')]
 KITCHEN = [IF(chose('ch4_teo', 'confront'), KITCHEN_CONFRONT, KITCHEN_KEEP), {'selfswitch': ['A', True]}]
-MRS_REYES_BUILT = ["Mrs Reyes: Marisol's at the locks, Teo's... out. Always out. Mind the cellar stairs, they're rotten."]
+MRS_REYES_BUILT = ["Mrs Reyes: Marisol's down by the locks settling pier tolls again. Mind the floorboards—salt damp gets into everything."]
 CELLAR_DOOR = [IF('pfm_has?(:CELLARKEY) || (%s && $game_variables[@@CH4_STEP] >= 5)' % chose('ch4_teo', 'report'),
                   [S('pbSEPlay("Door slide", 80, 80)'), {'transfer': {'map': 166, 'x': 13, 'y': 4, 'dir': 'down'}}],
                   ["The cellar door is barred from below."])]

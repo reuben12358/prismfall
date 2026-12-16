@@ -89,7 +89,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - Meridian offered us bonus scrip to haul ahead of the Gala. Nobody touched a single sled.
+    - The Directorate offered bonus vouchers to haul double loads for the Festival. Nobody touched a single sled.
 - type: event
   name: Mudsdale Driver
   at:
@@ -130,7 +130,7 @@ events:
     move: fixed
     commands:
     - se: Cries/MUDBRAY
-    - Mudbray chews a tuft of hay, thoroughly unbothered by Meridian schedules.
+    - Mudbray chews a tuft of hay, thoroughly unbothered by Directorate schedules.
 - type: sign
   name: Sawyers Cross North Gate
   at:
@@ -174,8 +174,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Meridian Recruiter: Contract Seven! Heat for life! Ask me about Contract Seven!'
-    - 'Meridian Recruiter: ...Wait, are you with the union? Please don''t throw snow at my clipboard again.'
+    - 'Directorate Clerk: Festival Grid Pass! Winter heat for the whole lock crew! Ask me about the terms!'
+    - 'Directorate Clerk: ...Wait, are you with the union? Please don''t throw snow at my clipboard again.'
 - type: event
   name: Dropped Ice Block
   at:
@@ -186,8 +186,7 @@ events:
       tile: 23880
     trigger: action
     commands:
-    - 'A block of cut ice that slid off a haul-sled. Something is frozen dead-center inside it: a leather satchel stamped
-      with a Meridian sunburst.'
+    - 'A block of cut ice that slid off a haul-sled. Something is frozen dead-center inside it: a leather satchel stamped with the Directorate crest.'
     - script: pfm_item(:ICEBOUNDSATCHEL, 1, "ICE-BOUND SATCHEL")
     - 'ICE-BOUND SATCHEL: "Frozen solid. You''d need a boiler to thaw it open."'
     - selfswitch:

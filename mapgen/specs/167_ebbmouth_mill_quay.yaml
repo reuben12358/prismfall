@@ -59,7 +59,7 @@ events:
   at:
   - 30
   - 26
-  text: THE MILL QUAY - Ebb Guild tidal mills. No Meridian vehicles past this sign. (By order of the Guild. And Bjorn.)
+  text: THE MILL QUAY - Ebb Guild tidal mills. No Directorate cargo carts past this sign. (By order of the Guild. And Bjorn.)
   post: false
 - type: event
   name: Striker
@@ -73,7 +73,7 @@ events:
     trigger: action
     move: random
     commands:
-    - No grain moves till the Thane drops the tax. No wheel turns till Meridian stops stopping it. Simple.
+    - No grain moves till the pier tolls drop. No wheel turns till the Directorate stops choking the race. Simple.
 - type: event
   name: Striker 2
   at:
@@ -86,7 +86,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - My dad milled here. His dad milled here. Meridian says 'efficiency'. I say 'my dad'.
+    - My dad milled here. His dad milled here. Directorate clerks say 'efficiency'. I say 'my dad'.
 - type: event
   name: Union steward
   at:

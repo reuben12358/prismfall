@@ -54,8 +54,7 @@ events:
   - 54
   - 46
   post: false
-  text: 'MERIDIAN CONCORD — EXTRACTION LATTICE No. 4 (ICEFALL). COMMISSIONED AF 289. DESIGN: I. LARCH, CHIEF ENGINEER. LIGHT
-    FOR EVERYONE.'
+  text: 'ECOLOGICAL DIRECTORATE — HYDRO RELAY No. 4 (ICEFALL). COMMISSIONED FOR THE FESTIVAL GRID. STEADY POWER FOR LUMEN.'
 - type: event
   name: Linesman Tolly
   at:
@@ -69,8 +68,8 @@ events:
     move: fixed
     commands:
     - 'Linesman Tolly: Number Four. Eleven like her in the realm, and she was the second one built.'
-    - 'Linesman Tolly: The Professor''s own drawing. Larch. Before she went soft.'
-    - 'Linesman Tolly: Know her? ...Course you do. Everybody who comes up this road with that look on them knows her.'
+    - 'Linesman Tolly: Director Orin Vey''s pride and joy—commissioned right after the Festival Council took the locks.'
+    - 'Linesman Tolly: Seen the Spire yet? Once you climb out of the mist, you can''t look anywhere else.'
     - selfswitch:
       - A
       - true
@@ -82,16 +81,15 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Linesman Tolly: They say she cried at the switch-on.'
-    - 'Linesman Tolly: Happy tears, I always thought. I''m less sure now.'
+    - 'Linesman Tolly: They say the ice sang when they threw the main breaker.'
+    - 'Linesman Tolly: Sounded like progress at the time. I''m less sure now.'
 - type: sign
   name: The Thaw Ring
   at:
   - 45
   - 46
   post: false
-  text: Everywhere else on the Locks the falls are frozen solid. Here, in a ring round the Lattice, the ice is clear as glass,
-    and behind it the water is running. It's melting from the inside.
+  text: Everywhere else on the Locks the falls are frozen solid. Here, in a ring round the relay tower, the ice is clear as glass, and behind it the water is running. It's melting from the inside.
 - type: sign
   name: Maintenance Ledger
   at:
@@ -164,7 +162,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - And Meridian's pylons. Welcome to all three.
+    - And the Directorate's relay towers. Welcome to all three.
 - type: trainer
   at:
   - 20
@@ -189,8 +187,8 @@ events:
   trainer:
   - ENGINEER
   - Hartley
-  intro: 'Hartley: Hear Lattice Number Four humming through your soles? Electric moves love this terrace!'
-  after: 'Hartley: Lattice hums. I hum. You didn''t even slow down.'
+  intro: 'Hartley: Hear Relay Number Four humming through your soles? Electric moves love this terrace!'
+  after: 'Hartley: The relay hums. I hum. You didn''t even slow down.'
   rules:
   - setBattleRule("field", :SNOWY_MOUNTAIN)
 - type: trainer

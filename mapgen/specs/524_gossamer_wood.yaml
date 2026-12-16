@@ -257,7 +257,7 @@ events:
   pages:
   - trigger: action
     commands: ['A small mossy shrine stone. A carving of three beasts chasing a masked figure. Someone has left a honey bun in front of the masked one, not the three.',
-      '\pf[JUNO,neutral]Juno: That''s the Pageant. That''s the play we saw. ...Somebody likes the Ogre better.']
+      'Someone left fresh wax around the base, still warm from a pilgrim lantern.']
 - type: event
   name: Kestrel
   at: [44, 6]
@@ -351,7 +351,7 @@ events:
   - graphic: {sprite: NPC 27, dir: down}
     trigger: action
     move: fixed
-    commands: [The racks dry the silk in the dark. Sun makes it brittle. Like Kestrel.]
+    commands: [The racks dry the silk in the dark. Too much sun makes the thread snap clean in half.]
 - type: event
   name: Weaver (spool)
   at: [66, 56]

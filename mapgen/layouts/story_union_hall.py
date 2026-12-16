@@ -56,7 +56,7 @@ def main():
     print('map 590: terrace boiler (%d)' % SL.set_pages(F590, 590, 'Union Steam Boiler', [
         page(["A massive cast-iron union boiler heating the whole upper terrace. Snow melts three feet back from its firebox."])], TAG))
     print('map 590: Gunnhild (%d)' % SL.set_pages(F590, 590, G, [page([
-        "Union Steward Gunnhild: Scrip's only good at Meridian's store, and the company store doesn't sell boots that last an Isenmar winter.",
+        "Union Steward Gunnhild: Directorate vouchers are only good at their commissary, and it doesn't sell boots that last an Isenmar winter.",
         "Union Steward Gunnhild: If you haul anything strange off the sled road, bring it in to the boiler in our Union Hall."],
         'NPC 21', 'right')], TAG))
 

@@ -70,10 +70,10 @@ events:
   - commands:
     - if: pfm?(:ch4_fleece_cross)
       then:
-      - Three women in grey tied a ribbon here two nights back.
-      - Grey ribbon. Nobody ties grey.
-      - One of them cut it off the spool with shears so sharp the end didn't fray.
-      - You don't see that outside Briarwick.
+      - Two Directorate couriers rode through at dusk, lanterns hooded.
+      - They didn't stop to tie a ribbon at the cross.
+      - Only left boot-tracks stamped deep with steel-shod heels.
+      - Folks in that much hurry are carrying something they don't want named.
       else:
       - Tie one for the road. The cross remembers who passed. The tax-man does too, but the cross is kinder.
     trigger: action
@@ -117,8 +117,8 @@ events:
       dir: down
     story: ch4
   - commands:
-    - Boy in a black coat came up the drove road yesterday at a run.
-    - Didn't stop at the Cross.
+    - A tall trainer in a red scarf came tearing up the drove road yesterday, muttering about badge counts.
+    - Didn't even pause for the Cross—just waved at the Wooloo and kept sprinting.
     - Everybody stops at the Cross. Even the Wooloo stop at the Cross.
     trigger: action
     move: fixed

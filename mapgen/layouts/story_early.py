@@ -878,9 +878,9 @@ CONFESS = [
     QUEST('ringing_wood', 'The Ringing Wood', 'Cut through the Deepwood to Cocoonfall Hollow.'),
     {'selfswitch': ['B', True]}]
 
-LEDGER = [IF('pfm?(:ledger_read)', ['The last page: "Received of the Meridian Concord, for stewardship rights, Lattice 15: ₽400,000. Signed, T. Loom, Warden." The line for "Guild witnesses" is blank.'], [
+LEDGER = [IF('pfm?(:ledger_read)', ['The last page: "Ecological Directorate — Canopy Survey Permit, Sector 15: ₽400,000 grant. Signed, T. Loom, Warden." The line for "Guild witnesses" is blank.'], [
     IF('pfm_has?(:LEDGERKEY)', ['The brass key turns.',
-                                'LEDGER, last page: "Received of the Meridian Concord, for stewardship rights, Lattice 15: ₽400,000. Signed, T. Loom, Warden."',
+                                'LEDGER, last page: "Ecological Directorate — Canopy Survey Permit, Sector 15: ₽400,000 grant. Signed, T. Loom, Warden."',
                                 'One signature. The line for "Guild witnesses" is blank.', S('pfm_set(:ledger_read)')],
        ['The guild ledger. It\'s locked. It never used to be.'])])]
 
@@ -891,7 +891,7 @@ add(123, ev('Hett', page(HETT, 'NPC 14', 'down')),
     ev('Tamsin (loft)', page([]), page(CONFESS, SPR['TAMSIN'], 'down', cond={'self': 'A'}),
        page([P('TAMSIN', 'neutral', "Cocoonfall Hollow. Through the Deepwood. The Cutter will open the way. ...Come back, will you?")], SPR['TAMSIN'], 'down', cond={'self': 'B'})),
     ev('Juno (loft)', page([], through=True)),
-    sign('Moth tally board', 'A board of chalk tallies, one column per morning. The last column has fourteen strokes, and then the chalk was pressed so hard it snapped.', post=False),
+    sign('Moth tally board', 'A board of chalk tallies: silk-moth broods fled from the east canopy. Fourteen strokes today, and then the chalk snapped.', post=False),
     sign('Silk bolts', 'Bolts of Briarwick silk, every shade of green. None of them has ever tangled. Somebody has labelled one "THE QUEEN\'S (UNPAID)".', post=False))
 
 add(124, talk('Retired Weaver', 'NPC 10', 'down', [N('Retired Weaver', 'I wove Old Mother Loom\'s shroud. She\'d picked the pattern at thirty. "Plan ahead," she said. Tamsin plans ahead too. She plans for everything to go wrong.')]),

@@ -3705,9 +3705,9 @@ events:
   at: [7, 4]
   sprite: NPC 28
   dir: down
-  text: 'Mrs Reyes: Marisol''s at the locks, Teo''s... out. Always out. Mind the cellar stairs, they''re rotten.'
+  text: 'Mrs Reyes: Marisol''s down by the locks settling pier tolls again. Mind the floorboards—salt damp gets into everything.'
   pages:
-  - commands: ['Mrs Reyes: Marisol''s at the locks, Teo''s... out. Always out. Mind the cellar stairs, they''re rotten.']
+  - commands: ['Mrs Reyes: Marisol''s down by the locks settling pier tolls again. Mind the floorboards—salt damp gets into everything.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 28, dir: down}

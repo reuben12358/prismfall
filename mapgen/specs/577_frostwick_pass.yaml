@@ -847,8 +847,7 @@ events:
   at: [8, 36]
   pages:
   - trigger: action
-    commands: ['THE HANDFAST ARCH: half whale-jaw, half living briar, raised when the border was last agreed.', A brass Meridian sunburst has been bolted across the
-        keystone. The bolts are new and very shiny.]
+    commands: ['THE HANDFAST ARCH: half whale-jaw, half living briar, raised when the border was last agreed.', A brass Ecological Directorate plaque has been bolted across the keystone. The bolts are new and very shiny.]
 - type: event
   name: Toll hut ledgers
   at: [36, 78]
@@ -859,7 +858,7 @@ events:
     trigger: action
     move: fixed
     story: ch4
-  - commands: ['The Elowen ledger has a new entry, two days old: "Three on foot. Grey cloaks. Paid in silk."', 'The Isenmar ledger, same day: "Nobody."']
+  - commands: ['The Elowen ledger has a new entry, two days old: "Two Directorate couriers. Sealed crate. Priority transit."', 'The Isenmar ledger, same day: "Nobody."']
     trigger: action
     move: fixed
     cond:

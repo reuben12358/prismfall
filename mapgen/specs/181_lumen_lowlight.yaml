@@ -275,8 +275,7 @@ events:
   name: Hob Carrow
   pages:
   - commands:
-    - 'Hob Carrow: These are the old gas lamps. The Lattice ones don''t reach the Lowlight; the shadow eats them. So I light
-      ours by hand, every dusk. Ten years of light! Not down here.'
+    - 'Hob Carrow: These are the old gas lamps. The Festival Grid arcs don''t reach the Lowlight; the shadow eats them. So I light ours by hand, every dusk.'
     trigger: action
     move: fixed
     graphic:
@@ -289,8 +288,7 @@ events:
   name: Linesman Aldo Fisk
   pages:
   - commands:
-    - 'Linesman Aldo Fisk: Twelve-hour shift on the Spire feeds. They''ve had the Plate vault running hot all month for the
-      gala. My hands still hum. Listen. (He holds out his hand. It does, faintly.)'
+    - 'Linesman Aldo Fisk: Twelve-hour shift on the Spire feeds. They''ve had the Plate Vault running hot all month for the Exhibition. My hands still hum. Listen.'
     trigger: action
     move: fixed
     graphic:
