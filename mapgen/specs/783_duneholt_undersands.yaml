@@ -639,7 +639,7 @@ events:
   name: 'Quest: Where the Well Went'
   at: [30, 23]
   pages:
-  - graphic: {sprite: SAHAR, dir: down}
+  - graphic: {sprite: trainer_FOREMAN, dir: down}
     trigger: action
     move: fixed
     commands:

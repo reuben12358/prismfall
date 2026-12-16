@@ -186,7 +186,7 @@ MOVE: Reid waves once and jogs north toward the Strand Road exit. Mina watches h
 [name: Harbor Master] First one's snagged down by Ferryman's Rest on the Strand Road if you've got sharp eyes.
 (Set pfm_flag(:sq03_storm_logs_started).)
 (While 1..3 logs collected:)
-[name: Harbor Master] Still missing a few pages—check Lacecliff's tide-rock, Marram's dunes, and Saltmere's pier.
+[name: Harbor Master] Still missing pages—check Lacecliff's tide-rock after dark, Marram's dunes, and Saltmere's pier.
 (Once all 4 logs collected:)
 [name: Harbor Master] All four oilskins, dry enough to read! Old Bram's Lapras still sing off that south cove.
 [name: Harbor Master] Take this Mystic Water—and keep an ear out whenever the sea-fog rolls past the headland.

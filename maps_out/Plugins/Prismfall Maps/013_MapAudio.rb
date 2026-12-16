@@ -36,13 +36,13 @@ module PrismfallMaps
     146 => { :bgm => "Town - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 80, :rain => true },   # Saltmere - Harbour & Breakwater
     147 => { :bgm => "Town - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 55, :rain => true },   # Saltmere - Old Town
     148 => { :bgm => "Town - Elowen", :bgs => "" },   # Saltmere Lantern House
-    149 => { :bgm => "Cave - Coastal", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Saltmere Tidal Sea-Cave 1F
+    149 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Saltmere Tidal Sea-Cave 1F
     150 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Pell Playhouse - Lobby
     151 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Pell Playhouse Backstage - The Old Revolve
     152 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Pell Playhouse Backstage - Fly Loft
     153 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Pell Playhouse Backstage - The Trap Room
     154 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Pell Playhouse - Auditorium
-    155 => { :bgm => "Cave - Coastal", :bgs => "Drip - Nadir", :bgs_volume => 60, :rain => true },   # Saltmere Sea-Cave - Deep Pool
+    155 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 60, :rain => true },   # Saltmere Sea-Cave - Deep Pool
     160 => { :bgm => "Town - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 60, :rain => true },   # Ebbmouth
     161 => { :bgs => "" },   # Ebbmouth Pokémon Center
     162 => { :bgs => "" },   # Ebbmouth Mart
@@ -282,7 +282,7 @@ module PrismfallMaps
     526 => { :bgm => "Route - Elowen Forest", :bgs => "" },   # Woodward's Hut
     527 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 50, :rain => true },   # Lacecliff Walk
     528 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 45, :rain => true },   # Marram Down
-    529 => { :bgm => "Route - Elowen", :bgs => "Deepwood", :bgs_volume => 55, :rain => true },   # Tessa's Woodland Shrine
+    529 => { :bgm => "Route - Elowen", :bgs => "Gossamer Deepwood", :bgs_volume => 55, :rain => true },   # Tessa's Woodland Shrine
     540 => { :bgm => "Route - Elowen", :bgs => "" },   # Thistledown Lea
     541 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 55, :rain => true },   # The Grey Saltings
     542 => { :bgm => "Town - Elowen", :bgs => "" },   # The Brinewife's Rest

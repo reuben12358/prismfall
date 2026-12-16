@@ -273,11 +273,6 @@ def build_149():
          'to': {'map': 146, 'x': 53, 'y': 61, 'dir': 'down'}, 'se': 'Door exit'},
         {'type': 'warp', 'name': 'Exit to Saltmere Harbour E', 'at': [18, 30],
          'to': {'map': 146, 'x': 54, 'y': 61, 'dir': 'down'}, 'se': 'Door exit'},
-        # Placeholder entrance tide-state events (Claude wires low/high tide switch paging)
-        {'type': 'event', 'name': 'Tide Entrance Gate W', 'at': [17, 28],
-         'pages': [{'trigger': 'action', 'through': True, 'commands': []}]},
-        {'type': 'event', 'name': 'Tide Entrance Gate E', 'at': [18, 28],
-         'pages': [{'trigger': 'action', 'through': True, 'commands': []}]},
         {'type': 'warp', 'name': 'Stairs down to Deep Pool B1F', 'at': [6, 13],
          'to': {'map': 155, 'x': 14, 'y': 4, 'dir': 'down'}, 'se': 'Door exit'},
         _marker((18, 5), 'The Quieted Tide Stone',
@@ -312,7 +307,7 @@ def build_149():
         'name': 'Saltmere Tidal Sea-Cave 1F',
         'parent': 146,
         'bgm': 'Cave',
-        'map_audio': {'bgm': 'Cave - Coastal', 'bgs': 'Drip - Nadir', 'bgs_volume': 55},
+        'map_audio': {'bgm': 'Dungeon - Cave', 'bgs': 'Drip - Nadir', 'bgs_volume': 55},
         'field': 'CAVE',
         'tone': [-18, -8, 12, 10],
         'metadata': {
@@ -412,7 +407,7 @@ def build_155():
         'name': 'Saltmere Sea-Cave - Deep Pool',
         'parent': 149,
         'bgm': 'Cave',
-        'map_audio': {'bgm': 'Cave - Coastal', 'bgs': 'Drip - Nadir', 'bgs_volume': 60},
+        'map_audio': {'bgm': 'Dungeon - Cave', 'bgs': 'Drip - Nadir', 'bgs_volume': 60},
         'field': 'WATER_SURFACE',
         'tone': [-24, -12, 18, 14],
         'metadata': {
@@ -552,7 +547,7 @@ def build_529():
         'name': "Tessa's Woodland Shrine",
         'parent': 524,
         'bgm': 'Route 3',
-        'map_audio': {'bgm': 'Route - Elowen', 'bgs': 'Deepwood', 'bgs_volume': 55},
+        'map_audio': {'bgm': 'Route - Elowen', 'bgs': 'Gossamer Deepwood', 'bgs_volume': 55},
         'field': 'SILKWOOD',
         'tone': [-26, -8, -24, 20],
         'fog': {'name': 'prismfall_spores', 'opacity': 38, 'blend': 1, 'zoom': 100, 'sx': 1, 'sy': -1},

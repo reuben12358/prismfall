@@ -3,7 +3,7 @@ id: 149
 name: Saltmere Tidal Sea-Cave 1F
 parent: 146
 bgm: Cave
-map_audio: {bgm: Cave - Coastal, bgs: Drip - Nadir, bgs_volume: 55}
+map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir, bgs_volume: 55}
 field: CAVE
 tone: [-18, -8, 12, 10]
 metadata:
@@ -27,20 +27,6 @@ events:
   at: [18, 30]
   to: {map: 146, x: 54, y: 61, dir: down}
   se: Door exit
-- type: event
-  name: Tide Entrance Gate W
-  at: [17, 28]
-  pages:
-  - trigger: action
-    through: true
-    commands: []
-- type: event
-  name: Tide Entrance Gate E
-  at: [18, 28]
-  pages:
-  - trigger: action
-    through: true
-    commands: []
 - type: warp
   name: Stairs down to Deep Pool B1F
   at: [6, 13]

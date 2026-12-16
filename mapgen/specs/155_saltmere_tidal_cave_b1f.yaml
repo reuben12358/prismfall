@@ -3,7 +3,7 @@ id: 155
 name: Saltmere Sea-Cave - Deep Pool
 parent: 149
 bgm: Cave
-map_audio: {bgm: Cave - Coastal, bgs: Drip - Nadir, bgs_volume: 60}
+map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir, bgs_volume: 60}
 field: WATER_SURFACE
 tone: [-24, -12, 18, 14]
 metadata:

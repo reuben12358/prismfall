@@ -218,6 +218,7 @@ SPRITE_OVERRIDE = {
     (260, 'TRIAL_CB_KAITO_2'): 'trainer_BLACKBELT',       # Ironreach dojo herald (Kaito already at [39, 30])
     (493, 'TRIAL_PG_BOX_LEGENDS'): 'NPC 17',              # Spire Registry Archivist (Larch already at [18, 8])
     (493, 'TRIAL_PG_ROAMERS'): 'NPC 14',                  # Spire Field Sightings Clerk (Larch already at [18, 8])
+    (783, 'TRIAL_OS_UNDERSANDS'): 'trainer_FOREMAN',      # Sahar's dig foreman (Sahar already in Glyph Chamber)
     (905, 'TRIAL_PG_TAPUS'): 'NPC 17',                    # Shardfall Monolith Chronicler (Edda already at [9, 44])
     (905, 'TRIAL_PG_PARADOX'): 'NPC 14',                  # Shardfall Crater Researcher (Larch already at [24, 23])
 }

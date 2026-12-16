@@ -104,10 +104,9 @@ events:
     - {script: "acc = (defined?(pf_standing) ? pf_standing(:ACCORD).to_i : 0)\nif acc >= 4\n  if pbRgssExists?(\"Data/Map838.rxdata\")\n    pbMessage(_INTL(\"The\
         \ Accord seal recognizes your standing! The bronze Coastwatch bulkhead swings inward with a hiss of dry three-hundred-year-old air.\"))\n    pbSEPlay(\"Door\
         \ enter\", 80, 100)\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 838\n      $game_temp.player_new_x = 17\n      $game_temp.player_new_y = 27\n\
-        \      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  else\n    pbMessage(_INTL(\"ACCORD ARCHIVE — Your Accord standing unlocks\
-        \ the Coastwatch vault seal! Inside, Brann Holloway guards Maren's original Concordance Articles (Map 838 branch pending).\"))\n  end\nelse\n  pbMessage(_INTL(\"\
-        A heavy bronze Coastwatch vault door, exposed by the drained sea for the first time in three hundred years. Its Accord crest refuses to turn (requires high\
-        \ Accord Standing >= 4).\"))\nend"}
+        \      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  else\n    pbMessage(_INTL(\"The bronze Coastwatch bulkhead groans, its inner vault seal jammed fast against the sea-salt.\"))\n\
+        \  end\nelse\n  pbMessage(_INTL(\"A heavy bronze Coastwatch vault door, exposed by the drained sea for the first time in three hundred years. Its Accord\
+        \ crest refuses to turn.\"))\nend"}
 - type: event
   name: Mudlark Collector
   at: [41, 48]

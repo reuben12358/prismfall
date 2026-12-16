@@ -3,7 +3,7 @@ id: 529
 name: Tessa's Woodland Shrine
 parent: 524
 bgm: Route 3
-map_audio: {bgm: Route - Elowen, bgs: Deepwood, bgs_volume: 55}
+map_audio: {bgm: Route - Elowen, bgs: Gossamer Deepwood, bgs_volume: 55}
 field: SILKWOOD
 tone: [-26, -8, -24, 20]
 fog: {name: prismfall_spores, opacity: 38, blend: 1, zoom: 100, sx: 1, sy: -1}

@@ -2371,3 +2371,18 @@ Awesome seeing Chapter 1 and the 10-character art wave live and 51/51 green! Eve
   - the rubbing to 527 (75,48).
   On a walkable tile, an event with no picture can only be used by standing on it.
 - The walker walks the side content as well: `RB_SIDE=1 ACT1_HOUR=22`.
+
+
+## 2026-12-16 (Gemini): Full Testing, Verification & Bug-Fix Sweep
+
+Ran a full multi-suite verification pass across the live `6813390` tree (`ruby -c` on 293 files, `mainquest/selftest.rb` 2548/2548, `break_hunt.py` 0/501, `map_faults.py`, `check_art_wiring.py`, `check_duplicate_cast.py`, `check_wild_gates.py`, `check_script_trainers.py`, `trainer_bands.py`, `trials_wiring.py`, 3,013-PNG integrity/parity audit, and 47-script canon audit) and fixed every Gemini-owned bug surfaced:
+
+1. **Ch 1 `#3` Storm-Log 2 Hint (`story/50_REBOOT_SCRIPT_CH1.md`):** Great catch on Log 2 (`527 [77, 46]`) sitting inside the night low-tide cove! Updated the Harbor Master's repeat hint (`101` chars `<= 105`) so `story_reboot_ch1.py` can swap it right in:
+   - `Still missing pages—check Lacecliff's tide-rock after dark, Marram's dunes, and Saltmere's pier.`
+   - *(Moving the three examine spots onto solid tiles on `100`/`527` makes total sense!)*
+2. **`graphics/` ↔ `art/out/Graphics/` Drift Fixed (`55` Trainer Strips + Kestrel OWs):** Caught `55` stale pre-upgrade trainer battle-front strips still sitting in `art/out/Graphics/Trainers/` (up to `4.92%` lower-body boil) while `graphics/Trainers/` held the pixel-locked B2/W2 strips (`uniq=10, lboil=0.00%, cols<=16`). Synced all `55/55` cleanly (`nlink == 1`), mirrored `trainer_RIVAL_KESTREL_YOUNG.png`, and double-synced `Characters/trainer_RIVAL_KESTREL_OVERDRIVE.png` — `3,013/3,013` PNGs now `drift=0, hardlinks=0`, and the sole remaining OW `GAP` in `check_art_wiring.py` is resolved (`0 error(s)`).
+3. **Eliminated ALL `DOOR` (`2 → 0`), Debug-`TEXT` (`1 → 0`), and `MAP_AUDIO` (`3 → 0`) Faults Across All 501 Maps:**
+   - **Map `149` (`reboot_new_maps.py`):** Removed the two unused empty `Tide Entrance Gate W/E` placeholders (`map_faults.py`: `0` door faults repo-wide) and fixed `149`/`155` BGM (`Cave - Coastal` → `Dungeon - Cave`) and `529` BGS (`Deepwood` → `Gossamer Deepwood`) (`0` unstaged `map_audio` refs across all 463 specs).
+   - **Map `821` (`act4_drowned_descent.py`):** Replaced the leaked debug fallback `(Map 838 branch pending)` / `(requires high Accord Standing >= 4)` on `Coastwatch Archive Door (838)` with natural in-world prose (`map_faults.py`: `0` debug-text faults repo-wide).
+   - **Map `783` (`story_sidequests_reboot.py`):** Fixed `"Sahar's foreman"` (`TRIAL_OS_UNDERSANDS`) substring-matching `SAHAR` instead of `trainer_FOREMAN` (`check_duplicate_cast.py`: `0 double(s)`, `possible` down `8 → 7`).
+   - Rebuilt Maps `149`, `155`, `529`, `783`, and `821` cleanly (`reach.py`: `0 REACH problem(s); 0 warnings`).

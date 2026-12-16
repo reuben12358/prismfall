@@ -2048,10 +2048,10 @@ def build_821():
         '    pbMessage(_INTL("The Accord seal recognizes your standing! The bronze Coastwatch bulkhead swings inward with a hiss of dry three-hundred-year-old air."))\n'
         + '    ' + _transfer_rb(838, 17, 27, 'up', se='Door enter').replace('\n', '\n    ') + '\n'
         '  else\n'
-        '    pbMessage(_INTL("ACCORD ARCHIVE (838) — Your Accord standing unlocks the Coastwatch vault seal! Inside, Brann Holloway guards Maren\'s original Concordance Articles (Map 838 branch pending)."))\n'
+        '    pbMessage(_INTL("The bronze Coastwatch bulkhead groans, its inner vault seal jammed fast against the sea-salt."))\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("A heavy bronze Coastwatch vault door, exposed by the drained sea for the first time in three hundred years. Its Accord crest refuses to turn (requires high Accord Standing >= 4)."))\n'
+        '  pbMessage(_INTL("A heavy bronze Coastwatch vault door, exposed by the drained sea for the first time in three hundred years. Its Accord crest refuses to turn."))\n'
         'end'
     )
     E.append({
