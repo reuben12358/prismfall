@@ -166,7 +166,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | --- Turn 1 ---
     |   [Machoke 68/76 | Salandit 54/54]
     |   The opposing Salandit used Smog!
-    |     HP Machoke (player): 68 -> 60 / 76
+    |     HP Machoke (player): 68 -> 59 / 76
     |     (anim: Poison)
     |   Machoke was poisoned!
     |   Machoke used Rock Tomb!
@@ -180,14 +180,14 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke got 222 Exp. Points!
     |   (end of round)
     |     (anim: Poison)
-    |     HP Machoke (player): 60 -> 51 / 76
+    |     HP Machoke (player): 59 -> 50 / 76
     |   Machoke was hurt by poison!
     |   Ashkaar Officer Brakka is about to send out Numel. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Brakka sent out Numel!
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
     | --- Turn 2 ---
-    |   [Machoke 51/76 POISON | Numel 59/59]
+    |   [Machoke 50/76 POISON | Numel 59/59]
     |   Machoke used Karate Chop!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Numel (foe): 59 -> 0 / 59
@@ -207,7 +207,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke learned Vital Throw!
     |   (end of round)
     |     (anim: Poison)
-    |     HP Machoke (player): 54 -> 45 / 79
+    |     HP Machoke (player): 53 -> 44 / 79
     |   Machoke was hurt by poison!
     | ## FIELD STAGE: COLOSSEUM is now stage 2
     |   Two down! The crowd is in a frenzy!
@@ -216,7 +216,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
     | --- Turn 3 ---
-    |   [Machoke 45/79 POISON | Fletchinder 62/62]
+    |   [Machoke 44/79 POISON | Fletchinder 62/62]
     |   The opposing Fletchinder used Growl!
     |     (anim: StatDown)
     |   Machoke's Attack fell!
@@ -252,13 +252,12 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 45/79 POISON | Cinderpaw 85/85]
-    |   The wild Cinderpaw used Work Up!
-    |     (anim: StatUp)
-    |   The wild Cinderpaw's Attack rose!
-    |   The wild Cinderpaw's Special Attack rose!
+    |   [Machoke 44/79 POISON | Cinderpaw 85/85]
+    |   The wild Cinderpaw used Headbutt!
+    |     HP Machoke (player): 44 -> 23 / 79
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
+    |   The crowd rallied behind Machoke!
     |     HP Cinderpaw (foe): 85 -> 1 / 85
     |   It's super effective!
     |     (anim: StatDown)
@@ -273,13 +272,13 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The wild Cinderpaw's Special Attack rose!
     |   (end of round)
     |     (anim: Poison)
-    |     HP Machoke (player): 45 -> 36 / 79
+    |     HP Machoke (player): 23 -> 14 / 79
     |   Machoke was hurt by poison!
     | 
     | --- Turn 2 ---
-    |   [Machoke 36/79 POISON | Cinderpaw 85/85]
+    |   [Machoke 14/79 POISON | Cinderpaw 85/85]
     |   The wild Cinderpaw used Ember!
-    |     HP Machoke (player): 36 -> 0 / 79
+    |     HP Machoke (player): 14 -> 0 / 79
     |   Machoke fainted!
     |     xx fainted: Machoke (player)
     |   The crowd went wild for the wild Cinderpaw!
@@ -296,34 +295,34 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | --- Turn 3 ---
     |   [Wartortle 67/67 | Cinderpaw 85/85]
     |   Wartortle used Water Pulse!
-    |     HP Cinderpaw (foe): 85 -> 46 / 85
+    |     HP Cinderpaw (foe): 85 -> 43 / 85
     |   It's super effective!
+    |     (anim: Confusion)
+    |   The wild Cinderpaw became confused!
+    |     (anim: Confusion)
+    |   The wild Cinderpaw is confused!
     |   The wild Cinderpaw used Ember!
-    |     HP Wartortle (player): 67 -> 44 / 67
+    |     HP Wartortle (player): 67 -> 49 / 67
     |   It's not very effective...
     |   (end of round)
     | 
     | --- Turn 4 ---
-    |   [Wartortle 44/67 | Cinderpaw 46/85]
+    |   [Wartortle 49/67 | Cinderpaw 43/85]
     |   Wartortle used Water Pulse!
-    |     HP Cinderpaw (foe): 46 -> 9 / 85
+    |     HP Cinderpaw (foe): 43 -> 3 / 85
     |   It's super effective!
+    |     (anim: Confusion)
+    |   The wild Cinderpaw is confused!
     |   The wild Cinderpaw used Ember!
     |   The crowd rallied behind the wild Cinderpaw!
-    |     HP Wartortle (player): 44 -> 20 / 67
+    |     HP Wartortle (player): 49 -> 27 / 67
     |   It's not very effective...
-    |     (anim: Burn)
-    |   Wartortle was burned!
     |   (end of round)
-    |     (anim: Burn)
-    |     HP Wartortle (player): 20 -> 16 / 67
-    |   Wartortle was hurt by its burn!
     | 
     | --- Turn 5 ---
-    |   [Wartortle 16/67 BURN | Cinderpaw 9/85]
+    |   [Wartortle 27/67 | Cinderpaw 3/85]
     |   Wartortle used Bite!
-    |   The crowd rallied behind Wartortle!
-    |     HP Cinderpaw (foe): 9 -> 0 / 85
+    |     HP Cinderpaw (foe): 3 -> 0 / 85
     |   The wild Cinderpaw fainted!
     |     xx fainted: Cinderpaw (foe)
     |   The crowd went wild for Wartortle!
@@ -408,15 +407,15 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | --- Turn 2 ---
     |   [Quilava 43/47 | Nickit 49/64]
     |   The wild Nickit used Thief!
-    |     HP Quilava (player): 43 -> 25 / 47
+    |     HP Quilava (player): 43 -> 24 / 47
     |   Quilava used Ember!
     |     HP Nickit (foe): 49 -> 39 / 64
     |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Quilava 25/47 | Nickit 39/64]
+    |   [Quilava 24/47 | Nickit 39/64]
     |   The wild Nickit used Thief!
-    |     HP Quilava (player): 25 -> 7 / 47
+    |     HP Quilava (player): 24 -> 4 / 47
     |   Quilava used Ember!
     |     HP Nickit (foe): 39 -> 24 / 64
     |     (anim: EatBerry)
@@ -430,20 +429,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The wild Nickit was hurt by its burn!
     | 
     | --- Turn 4 ---
-    |   [Quilava 7/47 | Nickit 30/64 BURN]
+    |   [Quilava 4/47 | Nickit 30/64 BURN]
     |   The wild Nickit used Quick Attack!
-    |     HP Quilava (player): 7 -> 3 / 47
-    |   Quilava used Ember!
-    |     HP Nickit (foe): 30 -> 16 / 64
-    |   (end of round)
-    |     (anim: Burn)
-    |     HP Nickit (foe): 16 -> 12 / 64
-    |   The wild Nickit was hurt by its burn!
-    | 
-    | --- Turn 5 ---
-    |   [Quilava 3/47 | Nickit 12/64 BURN]
-    |   The wild Nickit used Thief!
-    |     HP Quilava (player): 3 -> 0 / 47
+    |     HP Quilava (player): 4 -> 0 / 47
     |   Quilava fainted!
     |     xx fainted: Quilava (player)
     |   You have no more Pokémon that can fight!
