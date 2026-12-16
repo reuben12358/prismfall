@@ -233,7 +233,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[451, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Lady Rosamund: Very well — the northeast climb leads to the Knight and Dragon\
         \ pedestal. Mind the false red stones above!\"))\nelse\n  pbMessage(_INTL(\"Lady Rosamund: One does not wander off the Red Path without paying court to its\
-        \ keepers!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:LADY, \"Rosamund\")\n    $game_self_switches[[451, @event_id, \"A\"]] =\
+        \ keepers!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:LADY, \"Rosamund\", 82)\n    $game_self_switches[[451, @event_id, \"A\"]] =\
         \ true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Lady Rosamund: Very well — the northeast climb leads to the Knight and Dragon pedestal. Mind\
         \ the false red stones above!\"))\n  end\nend"}
 - type: event
@@ -246,6 +246,6 @@ events:
     commands:
     - {script: "if $game_self_switches[[451, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Hans & Gretl: Heehee! The eastern stone is real moss-stone — the other two are\
         \ just red paint!\"))\nelse\n  pbMessage(_INTL(\"Hans & Gretl: We dropped breadcrumbs on the red stones! Want to guess which stone isn't painted?\"))\n  setBattleRule(\"\
-        field\", :FAIRY_TALE)\n  if TrainerBattle.start(:TWINS, \"Hans & Gretl\")\n    $game_self_switches[[451, @event_id, \"A\"]] = true\n    $game_map.need_refresh\
+        field\", :FAIRY_TALE)\n  if TrainerBattle.start(:TWINS, \"Hans & Gretl\", 81)\n    $game_self_switches[[451, @event_id, \"A\"]] = true\n    $game_map.need_refresh\
         \ = true\n    pbMessage(_INTL(\"Hans & Gretl: Heehee! The eastern stone is real moss-stone — the other two are just red paint!\"))\n  end\nend"}
 raw: data/raw/451.npy

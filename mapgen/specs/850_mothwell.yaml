@@ -494,6 +494,7 @@ events:
   trainer:
   - BUGCATCHER
   - Jasper
+  - 81
   intro: 'Bug Catcher Jasper: I trekked all the way down the Rootdeep to sketch Mothwell''s giant lantern moths! Care for
     a quick spar by the canal?'
   after: 'Bug Catcher Jasper: What a luminous team! Check out the old hay barn south of here — folks say a Snorlax napped
@@ -509,6 +510,7 @@ events:
   trainer:
   - PICNICKER
   - Hattie
+  - 81
   intro: 'Picnicker Hattie: Warm amber lamps, cool canal breeze, and giant glowing moths — perfect weather for a friendly
     battle before Gloaming!'
   after: 'Picnicker Hattie: Splendid battle! Don''t miss the glowing Lantern-Pool spring just south-east of here!'

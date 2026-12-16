@@ -129,3 +129,46 @@ Each family moved by the same amount in Standard, Hard and Casual:
 | Bug Catcher Nell, Lass Orla (131) | +4 | 26 |
 
 The road now climbs from 23 at the Saltmere gate to 27 at Tamsin's door.
+
+## 2026-12-15, later: trainer bands across the whole game
+
+Reuben: "everything related to the games balance is upto u to fix". A scan of every route and gym-floor trainer in the
+built maps against its map's cap (`segment` in `design/maps.json`) and its map's wild Pokémon found two problems.
+
+**1. Act III families reused on Act IV–V maps,** 10–30 levels under. Examples:
+- the Underveil and Gloaming gym floors had 50–69 in front of Wardens at 84–91;
+- the Drowned Road had 66–69 at a cap of 85.
+
+**2. Act V families reused on earlier maps,** over the cap:
+- the Blind Road and the Gloamwood Verge had 89–95 at a cap of 88, above Celestine's ace;
+- the Dry Tide had 93–94 at a cap of 78. Rev 2 sends you there in Ch13.
+
+The bands:
+
+| Who | Band (Standard ace) |
+|---|---|
+| Route and town trainers | cap −5 to cap −2 |
+| Gym floors | cap −4 to cap −2 |
+| Before Gym 1 (no earlier cap) | at least the map's wild median |
+| Anything over the cap | brought down to cap −2 |
+
+How each case was handled:
+- **A family fought on one map only** moved in place, in Standard, Hard and Casual alike. That covers 19 families:
+  - Lacecliff Walk +4/+5 and Marram Down +3 (before Dorian);
+  - Brinecut Mine +3/+6, Frostflat Causeway +5, Brassfall +3;
+  - Gullcry Cliffs, Frostwick Pass and Rimewood Path +2;
+  - Underveil's Sump Docks and the Drownings' Ondine +11;
+  - the Blindwater's Sten −7, the Dry Tide's Ashkaar scout −12.
+- **A family fought on several maps** keeps its team where it fits. The off-band map gets its own version: 81, or 82
+  for a family's second off-band map. Hard is +100 and Casual +200, as everywhere. There are 41 of these on 20 maps.
+  `mapgen/layouts/story_zzz_trainer_bands.py` points those maps' battle calls at their versions.
+- **Raised by 8 or more:** a Pokémon past its level-up evolution evolves. The exceptions are Pokémon with a set form or
+  ability, which keep their species.
+
+Left as they are:
+- the Octave chain and the sister-game Festival cameos: optional, and they have Cap Lock;
+- the war-front maps 920–927: labelled segment 10, but their teams (89–90) are built for the Ch18 war;
+- the first two routes, where trainers match their Lv 4–8 wilds.
+
+The scan is `python3 -I tools/audit/trainer_bands.py` (`--all` lists every trainer). It reads the built maps, so
+re-run it after a rebuild or a cap change. After this pass it flags none of 469 trainers.

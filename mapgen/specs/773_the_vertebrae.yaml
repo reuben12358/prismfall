@@ -128,7 +128,7 @@ events:
   sprite: trainer_ENGINEER
   dir: right
   sight: 3
-  trainer: [ENGINEER, Brace]
+  trainer: [ENGINEER, Brace, 82]
   intro: Meridian Deep Works survey crew! Nobody passes Drill Nine without checking their footing against my steel team!
   after: Kassan leased the mountain, not the road. Fair enough — climb on up to Cragholm.
   field: MOUNTAIN
@@ -138,7 +138,7 @@ events:
   sprite: trainer_HIKER
   dir: left
   sight: 3
-  trainer: [HIKER, Anselm]
+  trainer: [HIKER, Anselm, 81]
   intro: Every stone drum on this stair was once a bone! Let us see if your team has the wind for Cragholm's lift towers!
   after: Rope, piton, prayer — and you made it up the Vertebrae without breaking a sweat!
   field: MOUNTAIN

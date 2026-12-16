@@ -166,7 +166,7 @@ events:
   sprite: trainer_MOON_BROKER
   dir: left
   sight: 3
-  trainer: [MOON_BROKER, Silas]
+  trainer: [MOON_BROKER, Silas, 81]
   intro: Topsider in the Throat? Boats go in here, pal — they don't come back out without paying toll!
   after: Alright, alright — keep your coins. Whatever's making the river smell like peaches is all yours.
   field: NEW_MOON
@@ -176,7 +176,7 @@ events:
   sprite: trainer_LANTERN_ACOLYTE
   dir: up
   sight: 3
-  trainer: [LANTERN_ACOLYTE, Osric]
+  trainer: [LANTERN_ACOLYTE, Osric, 81]
   intro: The dark listens down here, walker. Every shadow answers one beat late — face my lantern!
   after: Your team walks through the New Moon unshaken. The Blindwater waits at the stair's foot.
   field: NEW_MOON

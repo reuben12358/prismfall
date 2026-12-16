@@ -395,7 +395,7 @@ events:
   sight: 2
   dir: right
   sprite: trainer_ENGINEER
-  trainer: [ENGINEER, Brace]
+  trainer: [ENGINEER, Brace, 81]
   intro: 'Engineer Brace: Clip on before you cross the gear-bridges! Let''s see if your team holds under Foundry pressure!'
   after: 'Engineer Brace: Clean alloy! Flip Valve A and cross east to the central hub.'
   rules: ['setBattleRule("field", :FACTORY)']
@@ -405,7 +405,7 @@ events:
   sight: 2
   dir: left
   sprite: trainer_SUPERNERD
-  trainer: [SUPERNERD, Garrod]
+  trainer: [SUPERNERD, Garrod, 81]
   intro: 'Mechanic Garrod: You routed A and B together to reach Valve C? Impress me on the steel floor plates first!'
   after: 'Mechanic Garrod: Precise! Flip Valve C and loop back via the southeast catwalk.'
   rules: ['setBattleRule("field", :FACTORY)']

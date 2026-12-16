@@ -563,6 +563,7 @@ events:
   trainer:
   - THORNWATCH
   - Brome
+  - 81
   intro: Thornwatch patrol on the Gloamwood Verge! Before you challenge Captain Rowe, prove you can weather Elowen's briars!
   after: Strong roots and sharper tactics! Captain Rowe won't hold you back for long.
   field: FAIRY_TALE

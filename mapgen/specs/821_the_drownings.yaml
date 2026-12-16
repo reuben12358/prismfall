@@ -148,7 +148,7 @@ events:
   sprite: trainer_FISHERMAN
   dir: right
   sight: 3
-  trainer: [FISHERMAN, Aegir]
+  trainer: [FISHERMAN, Aegir, 81]
   intro: Thirty years I cast off these pilings, and now I can walk to my best fishing hole! Let's see what you caught!
   after: Ha! Strong line you've got. Try Diving in those indigo trenches if you want to see real sunken Aurelia!
   field: WATER_SURFACE
@@ -168,7 +168,7 @@ events:
   sprite: trainer_SAILOR
   dir: left
   sight: 3
-  trainer: [SAILOR, Rolf]
+  trainer: [SAILOR, Rolf, 81]
   intro: Finders keepers on the drained coast! If you want past my salvage claim toward the Coastwatch cliff, battle me for it!
   after: Fair salvage! That old bronze door up the cliff stairs has the Accord's crest stamped right on it.
   field: WATER_SURFACE

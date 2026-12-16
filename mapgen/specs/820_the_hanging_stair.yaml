@@ -154,7 +154,7 @@ events:
   sprite: trainer_BLACKBELT
   dir: up
   sight: 3
-  trainer: [BLACKBELT, Baz]
+  trainer: [BLACKBELT, Baz, 81]
   intro: Hold it! Half these bolts are rattling loose from the Fault — let's test your balance before you go lower!
   after: Solid stance. Keep left at the mid-landing if you need Midstair's Pokémon Center!
   field: SCRAPYARD
@@ -164,7 +164,7 @@ events:
   sprite: trainer_CRUSHGIRL
   dir: right
   sight: 4
-  trainer: [CRUSHGIRL, Zia]
+  trainer: [CRUSHGIRL, Zia, 81]
   intro: Everyone else is scrambling up to Zenith, and you're marching DOWN? Show me what you've got!
   after: Alright, you've got guts. Nyx's people down in the Lantern Tiers could use someone like you.
   field: SCRAPYARD
@@ -174,7 +174,7 @@ events:
   sprite: trainer_POKEMONRANGER_F
   dir: up
   sight: 3
-  trainer: [POKEMONRANGER_F, Ivy]
+  trainer: [POKEMONRANGER_F, Ivy, 81]
   intro: Out of the way — I'm running bandages down to Underveil! Prove you're not Directorate first!
   after: Good — you're with the ferry kid, aren't you? Hurry down through the Drownings. Mother Gutter's holding the stair.
   field: SCRAPYARD

@@ -554,7 +554,7 @@ events:
   sprite: trainer_SUPERNERD
   dir: down
   sight: 3
-  trainer: [SUPERNERD, Lorimer]
+  trainer: [SUPERNERD, Lorimer, 81]
   intro: Shh! Listen to the Unown humming off the red rock! Stay back until I finish my rubbings — or prove your team can hold the sand!
   after: Go on — the glyph walls ahead tell the whole Year of Two Weathers.
   field: DESERT
@@ -564,7 +564,7 @@ events:
   sprite: trainer_ENGINEER
   dir: left
   sight: 3
-  trainer: [ENGINEER, Halden]
+  trainer: [ENGINEER, Halden, 81]
   intro: Meridian told us it was just warm rock under Duneholt! Warm rock doesn't have a pulse! Let me test your clearance!
   after: Forget Kassan's lease — whatever woke up north of here is beyond any drill rig!
   field: DESERT

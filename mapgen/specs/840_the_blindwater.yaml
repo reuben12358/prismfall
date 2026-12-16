@@ -168,7 +168,7 @@ events:
   sprite: trainer_LAMP_RUNNER
   dir: down
   sight: 3
-  trainer: [LAMP_RUNNER, Tansy]
+  trainer: [LAMP_RUNNER, Tansy, 81]
   intro: I mapped the roots from Mothwell all the way under Lumen's pilings! Let's see if you've got subterranean grit!
   after: Brilliant fight! Watch out for that sweet-smelling cavern north — nobody who goes in comes out smiling right.
   field: CAVE
@@ -178,7 +178,7 @@ events:
   sprite: trainer_WARDGUARD
   dir: right
   sight: 3
-  trainer: [WARDGUARD, Aldous]
+  trainer: [WARDGUARD, Aldous, 81]
   intro: I came down to train without sight. I've learnt one thing. I miss sight. Come — spar with me in the dark!
   after: Well struck! ...Still miss sight, though. Keep heading south if you dare enter that upside-down hospital.
   field: CAVE

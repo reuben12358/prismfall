@@ -187,7 +187,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[452, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Lady Arabella: Splendid footwork! Slip up the western aisle behind the marble\
         \ column — you'll beat the chime easily.\"))\nelse\n  pbMessage(_INTL(\"Lady Arabella: One comes to Celestine's midnight ball to shine — let us test your\
-        \ Fairy Tale poise!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:LADY, \"Arabella\")\n    $game_self_switches[[452, @event_id,\
+        \ Fairy Tale poise!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:LADY, \"Arabella\", 81)\n    $game_self_switches[[452, @event_id,\
         \ \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Lady Arabella: Splendid footwork! Slip up the western aisle behind the marble column\
         \ — you'll beat the chime easily.\"))\n  end\nend"}
 - type: event
@@ -200,6 +200,6 @@ events:
     commands:
     - {script: "if $game_self_switches[[452, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Beauty Celandine: A true hint for the victor: all that glitters on the east wall\
         \ is just paint!\"))\nelse\n  pbMessage(_INTL(\"Beauty Celandine: Dazzled by the eastern gold staircase? First, dance a round with my fairies!\"))\n  setBattleRule(\"\
-        field\", :FAIRY_TALE)\n  if TrainerBattle.start(:BEAUTY, \"Celandine\")\n    $game_self_switches[[452, @event_id, \"A\"]] = true\n    $game_map.need_refresh\
+        field\", :FAIRY_TALE)\n  if TrainerBattle.start(:BEAUTY, \"Celandine\", 81)\n    $game_self_switches[[452, @event_id, \"A\"]] = true\n    $game_map.need_refresh\
         \ = true\n    pbMessage(_INTL(\"Beauty Celandine: A true hint for the victor: all that glitters on the east wall is just paint!\"))\n  end\nend"}
 raw: data/raw/452.npy

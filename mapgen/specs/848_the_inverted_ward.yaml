@@ -148,7 +148,7 @@ events:
   sprite: trainer_CANTOR
   dir: right
   sight: 3
-  trainer: [CANTOR, Anselm]
+  trainer: [CANTOR, Anselm, 81]
   intro: Silence in Ward Nine! Here, what was strong turns fragile and what was gentle strikes true — sing against my choir!
   after: Your harmony holds even upside-down... go on up to Bed Nine in peace.
   field: INVERSE

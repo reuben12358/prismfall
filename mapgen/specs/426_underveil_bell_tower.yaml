@@ -61,7 +61,7 @@ events:
   sight: 3
   dir: right
   sprite: trainer_PSYCHIC_M
-  trainer: [PSYCHIC_M, Thaddeus]
+  trainer: [PSYCHIC_M, Thaddeus, 81]
   intro: 'Psychic Thaddeus: The acoustics inside this drowned Aurelian belfry echo three hundred years back! Listen closely!'
   after: 'Psychic Thaddeus: Clear as bronze. Ring the Great Bell above if you wish to hear Nadir answer.'
   rules: ['setBattleRule("field", :CAVE)']
@@ -71,7 +71,7 @@ events:
   sight: 3
   dir: left
   sprite: trainer_BURGLAR
-  trainer: [BURGLAR, Soot]
+  trainer: [BURGLAR, Soot, 81]
   intro: 'Burglar Soot: Shortcut between the Lantern Tiers and the top of Barons'' Stair! Pay the climber''s toll!'
   after: 'Burglar Soot: Alright, alright — free passage up to the belfry!'
   rules: ['setBattleRule("field", :CAVE)']

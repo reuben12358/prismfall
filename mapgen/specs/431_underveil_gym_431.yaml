@@ -235,7 +235,7 @@ events:
   sight: 3
   dir: right
   sprite: trainer_BURGLAR
-  trainer: [BURGLAR, Tully]
+  trainer: [BURGLAR, Tully, 81]
   intro: 'Burglar Tully: Caught slipping through the West Cloister! Let''s see how you fight under a New Moon!'
   after: 'Burglar Tully: Slippery as smoke! Don''t forget to close Lantern 1 once you light Lantern 2.'
   rules: ['setBattleRule("field", :NEW_MOON)']
@@ -245,7 +245,7 @@ events:
   sight: 3
   dir: right
   sprite: trainer_BURGLAR
-  trainer: [BURGLAR, Latch]
+  trainer: [BURGLAR, Latch, 81]
   intro: 'Burglar Latch: Nobody touches the Central Lantern without paying Nyx''s toll first!'
   after: 'Burglar Latch: Fair price paid. Light Lantern 3 and check the high north overpass!'
   rules: ['setBattleRule("field", :NEW_MOON)']
@@ -255,7 +255,7 @@ events:
   sight: 3
   dir: left
   sprite: trainer_GAMBLER
-  trainer: [GAMBLER, Jeb]
+  trainer: [GAMBLER, Jeb, 81]
   intro: 'Gambler Jeb: Five to one you forget to douse Lantern 2 before reaching the Vault! Care to bet?'
   after: 'Gambler Jeb: Lost my shirt AND my lantern oil! Go on — close L2 in the West and loop back through G4!'
   rules: ['setBattleRule("field", :NEW_MOON)']

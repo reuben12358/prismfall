@@ -161,7 +161,7 @@ events:
   sprite: trainer_BIRDKEEPER
   dir: down
   sight: 4
-  trainer: [BIRDKEEPER, Skye]
+  trainer: [BIRDKEEPER, Skye, 81]
   intro: Stand steady against the crosswind! Out here on the Brink, only Flying-types keep their footing!
   after: You held the line in a Stormfront gale. Watch your step going down the Hanging Stair!
   field: STORMFRONT
@@ -171,7 +171,7 @@ events:
   sprite: trainer_PSYCHIC_F
   dir: up
   sight: 4
-  trainer: [PSYCHIC_F, Astra]
+  trainer: [PSYCHIC_F, Astra, 81]
   intro: The Fault dropped the sea three hundred feet in a single night. Let's see if your team handles pressure!
   after: Sharp focus. If you're heading east past the cordon, beware — the rust in Ironbloom is alive.
   field: STORMFRONT

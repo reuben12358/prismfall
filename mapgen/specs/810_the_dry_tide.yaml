@@ -142,7 +142,7 @@ events:
   sprite: trainer_WELL_KEEPER
   dir: left
   sight: 3
-  trainer: [WELL_KEEPER, Nasim]
+  trainer: [WELL_KEEPER, Nasim, 81]
   intro: Every caravan out of Duneholt pays respect to the dry wells. Let us see if your team endures Ossaria's sand!
   after: Steady footing! You read the seabed better than half the guild carters.
   field: DESERT
@@ -152,7 +152,7 @@ events:
   sprite: trainer_EMBALMER
   dir: up
   sight: 3
-  trainer: [EMBALMER, Thessaly]
+  trainer: [EMBALMER, Thessaly, 81]
   intro: Salt preserves shell, rib, and memory alike. Walk through the stranded keel and show me your resolve!
   after: Salt, resin, and a steady hand — you carry yourself like a true walker.
   field: DESERT

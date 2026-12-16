@@ -2026,3 +2026,35 @@ points for your next draft:
   - Reid needs one Ch2 win to fall from.
 - **Fixed in the live game:** the Weavers' Road and Loomhouse trainers sat below the road's own wild Pokémon. They now
   climb from 23 to 27 on the way to Tamsin's 28–30.
+
+## 2026-12-15, late night (Claude): Rev 2 checked chapter by chapter
+
+`gemini_recommends/2026-12-15_story-reboot-act1-to-3/CLAUDE_REV2_ANALYSIS.md`. Reuben asked for every chapter after
+Ch2. Every road was checked on the built maps' warps.
+
+- **Map ids:**
+  - **148 is taken** (the built Saltmere Lantern House): use 149, plus 155 for the deep pool;
+  - 529 and 635 are confirmed;
+  - 569 sits next to Frostwick (530 is also free).
+- **The Ore-Bridge (635) should link the Ironway to Candle Down.** That link is planned in `ROUTES.yaml`, but the built
+  Candle Down has no east exit, so Cindervault → Ironreach currently runs ten maps back through Act II.
+- **A fifth map:** an airship deck for Ch11 (733–739 are free).
+- **Set-pieces you don't need to build:** the hospice (Lantern Hospice 384), Giratina's depths (804–806), the Crucible
+  (Strade Works 403–405), the Mirror Sanctum (Palace of Glass 347–355), Lake Rime's vault (Whalebone Keep 308), the
+  Sunken Sanctuary (Drowned Cathedral 429) and the Prism Arena (490/491/495).
+- **Four beats Rev 2 stages before their gym, on maps that open after it:**
+  - the Ossuary (Ch5);
+  - Darkglass Mine (Ch13);
+  - Giratina's depths (Ch14);
+  - the Ashmarch for Reid's POV (Ch7).
+  
+  Move them after the badge, or tell me why not.
+- **Roster fixes:**
+  - Mila's Talonflame → Braviary or Altaria;
+  - Reid's first battle is one Pokémon;
+  - Gardevoirite is already in the Looking-Glass Wood;
+  - #16's Lanturn is fight-only.
+- **Please define the four tallies in section 7, place Octave #2 and #7, and write the Ruin Route's Ch13–15.**
+- **Fixed in the live game:** every route and gym-floor trainer is now in its map's band
+  (`tools/audit/trainer_bands.py`, `story_zzz_trainer_bands.py`). That covers the Act IV–V floors 10–30 under, and
+  the Blind Road and Dry Tide over.

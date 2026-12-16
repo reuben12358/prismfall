@@ -8293,34 +8293,34 @@ Pokemon = NACLI,22
 #-------------------------------
 [HIKER,Dunstan]
 LoseText = Today's a sun day. Lucky you.
-Pokemon = ROLYCOLY,10
+Pokemon = ROLYCOLY,14
     Ability = STEAMENGINE
     Nature = ADAMANT
     IV = 8
-Pokemon = NACLI,11
+Pokemon = NACLI,15
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 8
 #-------------------------------
 [HIKER,Dunstan,100]
 LoseText = Today's a sun day. Lucky you.
-Pokemon = ROLYCOLY,10
+Pokemon = ROLYCOLY,14
     Ability = STEAMENGINE
     Nature = ADAMANT
     IV = 20
-Pokemon = NACLI,11
+Pokemon = NACLI,15
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 20
 #-------------------------------
 [HIKER,Dunstan,200]
 LoseText = Today's a sun day. Lucky you.
-Pokemon = ROLYCOLY,8
+Pokemon = ROLYCOLY,12
     Ability = STEAMENGINE
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = NACLI,10
+Pokemon = NACLI,14
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 0
@@ -8725,34 +8725,34 @@ Pokemon = MORELULL,14
 #-------------------------------
 [BLACKBELT,Taro]
 LoseText = Hah! My fists need more salt-mine training.
-Pokemon = MACHOP,19
+Pokemon = MACHOP,22
     Ability = GUTS
     Nature = ADAMANT
     IV = 8
-Pokemon = TIMBURR,22
+Pokemon = TIMBURR,25
     Ability = GUTS
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [BLACKBELT,Taro,100]
 LoseText = Hah! My fists need more salt-mine training.
-Pokemon = MACHOP,19
+Pokemon = MACHOP,22
     Ability = GUTS
     Nature = ADAMANT
     IV = 20
-Pokemon = TIMBURR,22
+Pokemon = TIMBURR,25
     Ability = GUTS
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [BLACKBELT,Taro,200]
 LoseText = Hah! My fists need more salt-mine training.
-Pokemon = MACHOP,18
+Pokemon = MACHOP,21
     Ability = GUTS
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = TIMBURR,19
+Pokemon = TIMBURR,22
     Ability = GUTS
     Nature = ADAMANT
     IV = 0
@@ -8761,47 +8761,47 @@ Pokemon = TIMBURR,19
 #-------------------------------
 [HIKER,Bram]
 LoseText = Tunnels go on forever. So does losing, apparently.
-Pokemon = GEODUDE,18
+Pokemon = GEODUDE,24
     Ability = ROCKHEAD
     Nature = ADAMANT
     IV = 8
-Pokemon = ROGGENROLA,19
+Pokemon = ROGGENROLA,25
     Ability = STURDY
     Nature = ADAMANT
     IV = 8
-Pokemon = NACLI,19
+Pokemon = NACLI,25
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 8
 #-------------------------------
 [HIKER,Bram,100]
 LoseText = Tunnels go on forever. So does losing, apparently.
-Pokemon = GEODUDE,18
+Pokemon = GEODUDE,24
     Ability = ROCKHEAD
     Nature = ADAMANT
     IV = 20
-Pokemon = ROGGENROLA,19
+Pokemon = ROGGENROLA,25
     Ability = STURDY
     Nature = ADAMANT
     IV = 20
-Pokemon = NACLI,19
+Pokemon = NACLI,25
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 20
 #-------------------------------
 [HIKER,Bram,200]
 LoseText = Tunnels go on forever. So does losing, apparently.
-Pokemon = GEODUDE,17
+Pokemon = GEODUDE,23
     Ability = ROCKHEAD
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = ROGGENROLA,18
+Pokemon = ROGGENROLA,24
     Ability = STURDY
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = NACLI,18
+Pokemon = NACLI,24
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 0
@@ -8934,34 +8934,34 @@ Pokemon = TAUROS,25
 #-------------------------------
 [PICNICKER,Sela]
 LoseText = Okay, you win the last sandwich.
-Pokemon = SKITTY,22
+Pokemon = SKITTY,27
     Ability = CUTECHARM
     Nature = TIMID
     IV = 8
-Pokemon = PHANPY,25
+Pokemon = PHANPY,30
     Ability = PICKUP
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [PICNICKER,Sela,100]
 LoseText = Okay, you win the last sandwich.
-Pokemon = SKITTY,22
+Pokemon = SKITTY,27
     Ability = CUTECHARM
     Nature = TIMID
     IV = 20
-Pokemon = PHANPY,25
+Pokemon = PHANPY,30
     Ability = PICKUP
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [PICNICKER,Sela,200]
 LoseText = Okay, you win the last sandwich.
-Pokemon = SKITTY,19
+Pokemon = SKITTY,24
     Ability = CUTECHARM
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = PHANPY,22
+Pokemon = PHANPY,27
     Ability = PICKUP
     Nature = ADAMANT
     IV = 0
@@ -9042,47 +9042,47 @@ Pokemon = DUNSPARCE,25
 #-------------------------------
 [BIRDKEEPER,Wren]
 LoseText = My flock scattered! Well flown.
-Pokemon = TAILLOW,25
+Pokemon = TAILLOW,27
     Ability = GUTS
     Nature = JOLLY
     IV = 8
-Pokemon = DUCKLETT,28
+Pokemon = DUCKLETT,30
     Ability = KEENEYE
     Nature = MODEST
     IV = 8
-Pokemon = CHATOT,28
+Pokemon = CHATOT,30
     Ability = KEENEYE
     Nature = MODEST
     IV = 8
 #-------------------------------
 [BIRDKEEPER,Wren,100]
 LoseText = My flock scattered! Well flown.
-Pokemon = TAILLOW,25
+Pokemon = TAILLOW,27
     Ability = GUTS
     Nature = JOLLY
     IV = 20
-Pokemon = DUCKLETT,28
+Pokemon = DUCKLETT,30
     Ability = KEENEYE
     Nature = MODEST
     IV = 20
-Pokemon = CHATOT,28
+Pokemon = CHATOT,30
     Ability = KEENEYE
     Nature = MODEST
     IV = 20
 #-------------------------------
 [BIRDKEEPER,Wren,200]
 LoseText = My flock scattered! Well flown.
-Pokemon = TAILLOW,22
+Pokemon = TAILLOW,24
     Ability = GUTS
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = DUCKLETT,25
+Pokemon = DUCKLETT,27
     Ability = KEENEYE
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = CHATOT,25
+Pokemon = CHATOT,27
     Ability = KEENEYE
     Nature = MODEST
     IV = 0
@@ -9140,47 +9140,47 @@ Pokemon = SNORUNT,28
 #-------------------------------
 [FISHERMAN,Kjell]
 LoseText = The sea gives, the sea takes.
-Pokemon = MAGIKARP,25
+Pokemon = MAGIKARP,27
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 8
-Pokemon = FINNEON,28
+Pokemon = FINNEON,30
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 8
-Pokemon = WOOPER,28
+Pokemon = WOOPER,30
     Ability = DAMP
     Nature = IMPISH
     IV = 8
 #-------------------------------
 [FISHERMAN,Kjell,100]
 LoseText = The sea gives, the sea takes.
-Pokemon = MAGIKARP,25
+Pokemon = MAGIKARP,27
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 20
-Pokemon = FINNEON,28
+Pokemon = FINNEON,30
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 20
-Pokemon = WOOPER,28
+Pokemon = WOOPER,30
     Ability = DAMP
     Nature = IMPISH
     IV = 20
 #-------------------------------
 [FISHERMAN,Kjell,200]
 LoseText = The sea gives, the sea takes.
-Pokemon = MAGIKARP,22
+Pokemon = MAGIKARP,24
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 0
     EV = 0
-Pokemon = FINNEON,25
+Pokemon = FINNEON,27
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = WOOPER,25
+Pokemon = WOOPER,27
     Ability = DAMP
     Nature = IMPISH
     IV = 0
@@ -9810,34 +9810,34 @@ Pokemon = YANMA,30
 #-------------------------------
 [LASS,Tilde]
 LoseText = My Swinub slid farther than me.
-Pokemon = SWINUB,22
+Pokemon = SWINUB,27
     Ability = OBLIVIOUS
     Nature = ADAMANT
     IV = 8
-Pokemon = SNOM,25
+Pokemon = SNOM,30
     Ability = SHIELDDUST
     Nature = MODEST
     IV = 8
 #-------------------------------
 [LASS,Tilde,100]
 LoseText = My Swinub slid farther than me.
-Pokemon = SWINUB,22
+Pokemon = SWINUB,27
     Ability = OBLIVIOUS
     Nature = ADAMANT
     IV = 20
-Pokemon = SNOM,25
+Pokemon = SNOM,30
     Ability = SHIELDDUST
     Nature = MODEST
     IV = 20
 #-------------------------------
 [LASS,Tilde,200]
 LoseText = My Swinub slid farther than me.
-Pokemon = SWINUB,19
+Pokemon = SWINUB,24
     Ability = OBLIVIOUS
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = SNOM,22
+Pokemon = SNOM,27
     Ability = SHIELDDUST
     Nature = MODEST
     IV = 0
@@ -10111,34 +10111,34 @@ Pokemon = SNORUNT,28
 #-------------------------------
 [TWINS,Kari & Kaia]
 LoseText = Kari: We crashed! Kaia: We ALWAYS crash.
-Pokemon = SWINUB,25
+Pokemon = SWINUB,27
     Ability = OBLIVIOUS
     Nature = ADAMANT
     IV = 8
-Pokemon = SNOM,28
+Pokemon = SNOM,30
     Ability = ICESCALES
     Nature = MODEST
     IV = 8
 #-------------------------------
 [TWINS,Kari & Kaia,100]
 LoseText = Kari: We crashed! Kaia: We ALWAYS crash.
-Pokemon = SWINUB,25
+Pokemon = SWINUB,27
     Ability = OBLIVIOUS
     Nature = ADAMANT
     IV = 20
-Pokemon = SNOM,28
+Pokemon = SNOM,30
     Ability = ICESCALES
     Nature = MODEST
     IV = 20
 #-------------------------------
 [TWINS,Kari & Kaia,200]
 LoseText = Kari: We crashed! Kaia: We ALWAYS crash.
-Pokemon = SWINUB,22
+Pokemon = SWINUB,24
     Ability = OBLIVIOUS
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = SNOM,25
+Pokemon = SNOM,27
     Ability = ICESCALES
     Nature = MODEST
     IV = 0
@@ -10147,34 +10147,34 @@ Pokemon = SNOM,25
 #-------------------------------
 [POKEMONRANGER_F,Liv]
 LoseText = The fences hold the snow. You hold your own, too.
-Pokemon = DEERLING,28
+Pokemon = DEERLING,30
     Ability = SAPSIPPER
     Nature = JOLLY
     IV = 8
-Pokemon = CUBCHOO,28
+Pokemon = CUBCHOO,30
     Ability = SLUSHRUSH
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [POKEMONRANGER_F,Liv,100]
 LoseText = The fences hold the snow. You hold your own, too.
-Pokemon = DEERLING,28
+Pokemon = DEERLING,30
     Ability = SAPSIPPER
     Nature = JOLLY
     IV = 20
-Pokemon = CUBCHOO,28
+Pokemon = CUBCHOO,30
     Ability = SLUSHRUSH
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [POKEMONRANGER_F,Liv,200]
 LoseText = The fences hold the snow. You hold your own, too.
-Pokemon = DEERLING,25
+Pokemon = DEERLING,27
     Ability = SAPSIPPER
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = CUBCHOO,25
+Pokemon = CUBCHOO,27
     Ability = SLUSHRUSH
     Nature = ADAMANT
     IV = 0
@@ -10268,34 +10268,34 @@ Pokemon = STANTLER,30
 #-------------------------------
 [HIKER,Ottar]
 LoseText = Logs don't fight back. You do. Noted.
-Pokemon = TEDDIURSA,28
+Pokemon = TEDDIURSA,30
     Ability = PICKUP
     Nature = ADAMANT
     IV = 8
-Pokemon = SWINUB,28
+Pokemon = SWINUB,30
     Ability = OBLIVIOUS
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [HIKER,Ottar,100]
 LoseText = Logs don't fight back. You do. Noted.
-Pokemon = TEDDIURSA,28
+Pokemon = TEDDIURSA,30
     Ability = PICKUP
     Nature = ADAMANT
     IV = 20
-Pokemon = SWINUB,28
+Pokemon = SWINUB,30
     Ability = OBLIVIOUS
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [HIKER,Ottar,200]
 LoseText = Logs don't fight back. You do. Noted.
-Pokemon = TEDDIURSA,25
+Pokemon = TEDDIURSA,27
     Ability = PICKUP
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = SWINUB,25
+Pokemon = SWINUB,27
     Ability = OBLIVIOUS
     Nature = ADAMANT
     IV = 0
@@ -10526,47 +10526,47 @@ Pokemon = CRYOGONAL,30
 #-------------------------------
 [FISHERMAN,Bryn]
 LoseText = The fish win again.
-Pokemon = MAGIKARP,8
+Pokemon = MAGIKARP,13
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 8
-Pokemon = FINNEON,10
+Pokemon = FINNEON,15
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 8
-Pokemon = WINGULL,10
+Pokemon = WINGULL,15
     Ability = KEENEYE
     Nature = MODEST
     IV = 8
 #-------------------------------
 [FISHERMAN,Bryn,100]
 LoseText = The fish win again.
-Pokemon = MAGIKARP,8
+Pokemon = MAGIKARP,13
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 20
-Pokemon = FINNEON,10
+Pokemon = FINNEON,15
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 20
-Pokemon = WINGULL,10
+Pokemon = WINGULL,15
     Ability = KEENEYE
     Nature = MODEST
     IV = 20
 #-------------------------------
 [FISHERMAN,Bryn,200]
 LoseText = The fish win again.
-Pokemon = MAGIKARP,7
+Pokemon = MAGIKARP,12
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 0
     EV = 0
-Pokemon = FINNEON,8
+Pokemon = FINNEON,13
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = WINGULL,8
+Pokemon = WINGULL,13
     Ability = KEENEYE
     Nature = MODEST
     IV = 0
@@ -10575,34 +10575,34 @@ Pokemon = WINGULL,8
 #-------------------------------
 [PICNICKER,Moll]
 LoseText = She writes every week. She's never once walked over.
-Pokemon = BUNNELBY,10
+Pokemon = BUNNELBY,14
     Ability = PICKUP
     Nature = ADAMANT
     IV = 8
-Pokemon = SANDYGAST,11
+Pokemon = SANDYGAST,15
     Ability = WATERCOMPACTION
     Nature = MODEST
     IV = 8
 #-------------------------------
 [PICNICKER,Moll,100]
 LoseText = She writes every week. She's never once walked over.
-Pokemon = BUNNELBY,10
+Pokemon = BUNNELBY,14
     Ability = PICKUP
     Nature = ADAMANT
     IV = 20
-Pokemon = SANDYGAST,11
+Pokemon = SANDYGAST,15
     Ability = WATERCOMPACTION
     Nature = MODEST
     IV = 20
 #-------------------------------
 [PICNICKER,Moll,200]
 LoseText = She writes every week. She's never once walked over.
-Pokemon = BUNNELBY,8
+Pokemon = BUNNELBY,12
     Ability = PICKUP
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = SANDYGAST,10
+Pokemon = SANDYGAST,14
     Ability = WATERCOMPACTION
     Nature = MODEST
     IV = 0
@@ -10611,34 +10611,34 @@ Pokemon = SANDYGAST,10
 #-------------------------------
 [BIRDKEEPER,Lark]
 LoseText = My kite won. You beat the kite-flier, which is different.
-Pokemon = PIKIPEK,11
+Pokemon = PIKIPEK,14
     Ability = KEENEYE
     Nature = JOLLY
     IV = 8
-Pokemon = ROOKIDEE,13
+Pokemon = ROOKIDEE,16
     Ability = KEENEYE
     Nature = JOLLY
     IV = 8
 #-------------------------------
 [BIRDKEEPER,Lark,100]
 LoseText = My kite won. You beat the kite-flier, which is different.
-Pokemon = PIKIPEK,11
+Pokemon = PIKIPEK,14
     Ability = KEENEYE
     Nature = JOLLY
     IV = 20
-Pokemon = ROOKIDEE,13
+Pokemon = ROOKIDEE,16
     Ability = KEENEYE
     Nature = JOLLY
     IV = 20
 #-------------------------------
 [BIRDKEEPER,Lark,200]
 LoseText = My kite won. You beat the kite-flier, which is different.
-Pokemon = PIKIPEK,10
+Pokemon = PIKIPEK,13
     Ability = KEENEYE
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = ROOKIDEE,11
+Pokemon = ROOKIDEE,14
     Ability = KEENEYE
     Nature = JOLLY
     IV = 0
@@ -10696,34 +10696,34 @@ Pokemon = WOOLOO,13
 #-------------------------------
 [JUGGLER,Hounds]
 LoseText = Notes: we were bitten. Again.
-Pokemon = LILLIPUP,13
+Pokemon = LILLIPUP,16
     Ability = VITALSPIRIT
     Nature = JOLLY
     IV = 8
-Pokemon = YAMPER,13
+Pokemon = YAMPER,16
     Ability = BALLFETCH
     Nature = JOLLY
     IV = 8
 #-------------------------------
 [JUGGLER,Hounds,100]
 LoseText = Notes: we were bitten. Again.
-Pokemon = LILLIPUP,13
+Pokemon = LILLIPUP,16
     Ability = VITALSPIRIT
     Nature = JOLLY
     IV = 20
-Pokemon = YAMPER,13
+Pokemon = YAMPER,16
     Ability = BALLFETCH
     Nature = JOLLY
     IV = 20
 #-------------------------------
 [JUGGLER,Hounds,200]
 LoseText = Notes: we were bitten. Again.
-Pokemon = LILLIPUP,11
+Pokemon = LILLIPUP,14
     Ability = VITALSPIRIT
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = YAMPER,11
+Pokemon = YAMPER,14
     Ability = BALLFETCH
     Nature = JOLLY
     IV = 0
@@ -11403,73 +11403,73 @@ Pokemon = GUMSHOOS,35
 #-------------------------------
 [POKEMONBREEDER,Ingvild]
 LoseText = Mind the eggs! ...Oh, you did. Thank you.
-Pokemon = TEPIG,30
+Pokemon = TEPIG,33
     Ability = BLAZE
     Nature = ADAMANT
     IV = 8
-Pokemon = CHIMCHAR,30
+Pokemon = CHIMCHAR,33
     Ability = BLAZE
     Nature = ADAMANT
     IV = 8
-Pokemon = CYNDAQUIL,30
+Pokemon = CYNDAQUIL,33
     Ability = BLAZE
     Nature = MODEST
     IV = 8
-Pokemon = CHARMANDER,31
+Pokemon = CHARMANDER,34
     Ability = BLAZE
     Nature = MODEST
     IV = 8
-Pokemon = TORCHIC,32
+Pokemon = TORCHIC,35
     Ability = BLAZE
     Nature = MODEST
     IV = 8
 #-------------------------------
 [POKEMONBREEDER,Ingvild,100]
 LoseText = Mind the eggs! ...Oh, you did. Thank you.
-Pokemon = TEPIG,31
+Pokemon = TEPIG,34
     Ability = BLAZE
     Nature = ADAMANT
     IV = 20
-Pokemon = CHIMCHAR,31
+Pokemon = CHIMCHAR,34
     Ability = BLAZE
     Nature = ADAMANT
     IV = 20
-Pokemon = CYNDAQUIL,31
+Pokemon = CYNDAQUIL,34
     Ability = BLAZE
     Nature = MODEST
     IV = 20
-Pokemon = CHARMANDER,32
+Pokemon = CHARMANDER,35
     Ability = BLAZE
     Nature = MODEST
     IV = 20
-Pokemon = TORCHIC,34
+Pokemon = TORCHIC,37
     Ability = BLAZE
     Nature = MODEST
     IV = 20
 #-------------------------------
 [POKEMONBREEDER,Ingvild,200]
 LoseText = Mind the eggs! ...Oh, you did. Thank you.
-Pokemon = TEPIG,28
+Pokemon = TEPIG,31
     Ability = BLAZE
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = CHIMCHAR,28
+Pokemon = CHIMCHAR,31
     Ability = BLAZE
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = CYNDAQUIL,28
+Pokemon = CYNDAQUIL,31
     Ability = BLAZE
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = CHARMANDER,30
+Pokemon = CHARMANDER,33
     Ability = BLAZE
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = TORCHIC,31
+Pokemon = TORCHIC,34
     Ability = BLAZE
     Nature = MODEST
     IV = 0
@@ -25183,60 +25183,60 @@ Pokemon = SNORLAX,66
 #-------------------------------
 [FISHERMAN,Lowell]
 LoseText = I cast at the reflection. It bites better.
-Pokemon = LUDICOLO,66
+Pokemon = LUDICOLO,77
     Ability = SWIFTSWIM
     Nature = MODEST
     IV = 8
-Pokemon = ESPATHRA,67
+Pokemon = ESPATHRA,78
     Ability = OPPORTUNIST
     Nature = TIMID
     IV = 8
-Pokemon = GALLADE,68
+Pokemon = GALLADE,79
     Ability = STEADFAST
     Nature = ADAMANT
     IV = 8
-Pokemon = GRENINJA,69
+Pokemon = GRENINJA,80
     Ability = TORRENT
     Nature = TIMID
     IV = 8
 #-------------------------------
 [FISHERMAN,Lowell,100]
 LoseText = I cast at the reflection. It bites better.
-Pokemon = LUDICOLO,67
+Pokemon = LUDICOLO,78
     Ability = SWIFTSWIM
     Nature = MODEST
     IV = 20
-Pokemon = ESPATHRA,68
+Pokemon = ESPATHRA,79
     Ability = OPPORTUNIST
     Nature = TIMID
     IV = 20
-Pokemon = GALLADE,69
+Pokemon = GALLADE,80
     Ability = STEADFAST
     Nature = ADAMANT
     IV = 20
-Pokemon = GRENINJA,70
+Pokemon = GRENINJA,81
     Ability = TORRENT
     Nature = TIMID
     IV = 20
 #-------------------------------
 [FISHERMAN,Lowell,200]
 LoseText = I cast at the reflection. It bites better.
-Pokemon = LUDICOLO,65
+Pokemon = LUDICOLO,76
     Ability = SWIFTSWIM
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = ESPATHRA,66
+Pokemon = ESPATHRA,77
     Ability = OPPORTUNIST
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = GALLADE,67
+Pokemon = GALLADE,78
     Ability = STEADFAST
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = GRENINJA,68
+Pokemon = GRENINJA,79
     Ability = TORRENT
     Nature = TIMID
     IV = 0
@@ -25318,60 +25318,60 @@ Pokemon = GRENINJA,66
 #-------------------------------
 [SWIMMER_F,Ondine]
 LoseText = Dive deep enough and you come up somewhere else.
-Pokemon = COMFEY,66
+Pokemon = COMFEY,77
     Ability = FLOWERVEIL
     Nature = TIMID
     IV = 8
-Pokemon = GARDEVOIR,67
+Pokemon = GARDEVOIR,78
     Ability = TRACE
     Nature = MODEST
     IV = 8
-Pokemon = PRIMARINA,68
+Pokemon = PRIMARINA,79
     Ability = TORRENT
     Nature = MODEST
     IV = 8
-Pokemon = FLORGES,69
+Pokemon = FLORGES,80
     Ability = FLOWERVEIL
     Nature = MODEST
     IV = 8
 #-------------------------------
 [SWIMMER_F,Ondine,100]
 LoseText = Dive deep enough and you come up somewhere else.
-Pokemon = COMFEY,67
+Pokemon = COMFEY,78
     Ability = FLOWERVEIL
     Nature = TIMID
     IV = 20
-Pokemon = GARDEVOIR,68
+Pokemon = GARDEVOIR,79
     Ability = TRACE
     Nature = MODEST
     IV = 20
-Pokemon = PRIMARINA,69
+Pokemon = PRIMARINA,80
     Ability = TORRENT
     Nature = MODEST
     IV = 20
-Pokemon = FLORGES,70
+Pokemon = FLORGES,81
     Ability = FLOWERVEIL
     Nature = MODEST
     IV = 20
 #-------------------------------
 [SWIMMER_F,Ondine,200]
 LoseText = Dive deep enough and you come up somewhere else.
-Pokemon = COMFEY,65
+Pokemon = COMFEY,76
     Ability = FLOWERVEIL
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = GARDEVOIR,66
+Pokemon = GARDEVOIR,77
     Ability = TRACE
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = PRIMARINA,67
+Pokemon = PRIMARINA,78
     Ability = TORRENT
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = FLORGES,68
+Pokemon = FLORGES,79
     Ability = FLOWERVEIL
     Nature = MODEST
     IV = 0
@@ -34687,13 +34687,13 @@ Pokemon = MAGCARGO,86
 #-------------------------------
 [ASHKAAR_SOLDIER_F,Soldier]
 LoseText = Hold the line - hold - oh, forget it.
-Pokemon = NINETALES,88
+Pokemon = NINETALES,76
     Moves = FLAMETHROWER,SOLARBEAM,WILLOWISP,NASTYPLOT
     Ability = DROUGHT
     Item = HEATROCK
     Nature = TIMID
     IV = 31
-Pokemon = FLYGON,88
+Pokemon = FLYGON,76
     Moves = DRAGONCLAW,STONEEDGE,EARTHQUAKE,UTURN
     Ability = LEVITATE
     Item = SITRUSBERRY
@@ -34702,14 +34702,14 @@ Pokemon = FLYGON,88
 #-------------------------------
 [ASHKAAR_SOLDIER_F,Soldier,100]
 LoseText = Hold the line - hold - oh, forget it.
-Pokemon = NINETALES,88
+Pokemon = NINETALES,76
     Moves = FLAMETHROWER,SOLARBEAM,WILLOWISP,NASTYPLOT
     Ability = DROUGHT
     Item = HEATROCK
     Nature = TIMID
     IV = 31
     EV = 4,0,0,252,252,0
-Pokemon = FLYGON,88
+Pokemon = FLYGON,76
     Moves = DRAGONCLAW,STONEEDGE,EARTHQUAKE,UTURN
     Ability = LEVITATE
     Item = SITRUSBERRY
@@ -34719,7 +34719,7 @@ Pokemon = FLYGON,88
 #-------------------------------
 [ASHKAAR_SOLDIER_F,Soldier,200]
 LoseText = Hold the line - hold - oh, forget it.
-Pokemon = NINETALES,86
+Pokemon = NINETALES,74
     Moves = FLAMETHROWER,SOLARBEAM,WILLOWISP,NASTYPLOT
     Ability = DROUGHT
     Item = HEATROCK
@@ -37049,13 +37049,13 @@ Pokemon = LEAVANNY,90
 #-------------------------------
 [HARPOONER,Sten]
 LoseText = Clean miss. First one since the thaw.
-Pokemon = DHELMISE,92
+Pokemon = DHELMISE,85
     Moves = ANCHORSHOT,POWERWHIP,PHANTOMFORCE,RAPIDSPIN
     Ability = STEELWORKER
     Item = SITRUSBERRY
     Nature = ADAMANT
     IV = 31
-Pokemon = OVERQWIL,93
+Pokemon = OVERQWIL,86
     Moves = BARBBARRAGE,CRUNCH,LIQUIDATION,AQUAJET
     Ability = INTIMIDATE
     Item = SITRUSBERRY
@@ -37064,21 +37064,21 @@ Pokemon = OVERQWIL,93
 #-------------------------------
 [HARPOONER,Sten,100]
 LoseText = Clean miss. First one since the thaw.
-Pokemon = DHELMISE,93
+Pokemon = DHELMISE,86
     Moves = ANCHORSHOT,POWERWHIP,POLTERGEIST,RAPIDSPIN
     Ability = STEELWORKER
     Item = ASSAULTVEST
     Nature = ADAMANT
     IV = 31
     EV = 252,252,0,0,0,4
-Pokemon = CLAWITZER,92
+Pokemon = CLAWITZER,85
     Moves = WATERPULSE,AURASPHERE,DARKPULSE,ICEBEAM
     Ability = MEGALAUNCHER
     Item = SITRUSBERRY
     Nature = MODEST
     IV = 31
     EV = 252,0,0,4,252,0
-Pokemon = OVERQWIL,94
+Pokemon = OVERQWIL,87
     Moves = BARBBARRAGE,CRUNCH,LIQUIDATION,SWORDSDANCE
     Ability = INTIMIDATE
     Item = LIFEORB
@@ -37088,14 +37088,14 @@ Pokemon = OVERQWIL,94
 #-------------------------------
 [HARPOONER,Sten,200]
 LoseText = Clean miss. First one since the thaw.
-Pokemon = DHELMISE,89
+Pokemon = DHELMISE,82
     Moves = ANCHORSHOT,SHADOWCLAW,RAPIDSPIN,WHIRLPOOL
     Ability = STEELWORKER
     Item = SITRUSBERRY
     Nature = ADAMANT
     IV = 20
     EV = 0
-Pokemon = OVERQWIL,90
+Pokemon = OVERQWIL,83
     Moves = BARBBARRAGE,CRUNCH,LIQUIDATION,AQUAJET
     Ability = INTIMIDATE
     Item = SITRUSBERRY
@@ -51083,3 +51083,2572 @@ Pokemon = KINGLER,48
     Nature = ADAMANT
     IV = 10
     Moves = CRABHAMMER,THIEF,SWORDSDANCE,XSCISSOR
+#-------------------------------
+# 2026-12-15: map-specific versions for route and gym-floor trainers fought on a map whose cap their own
+# family does not fit (design/LEVEL_CURVE.md "Trainer bands"); mapgen/layouts/story_zzz_trainer_bands.py points
+# each map's event at its version. Hard = v+100, Casual = v+200, as everywhere.
+#-------------------------------
+[SUPERNERD,Lorimer,81]
+LoseText = Shh. ...No, go on, I've already lost.
+Pokemon = DRAKLOAK,70
+    Ability = CLEARBODY
+    Nature = JOLLY
+    IV = 8
+Pokemon = INDEEDEE,71
+    Ability = INNERFOCUS
+    Nature = TIMID
+    IV = 8
+Pokemon = AEGISLASH,72
+    Ability = STANCECHANGE
+    Nature = BOLD
+    IV = 8
+Pokemon = CLAYDOL,73
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[SUPERNERD,Lorimer,181]
+LoseText = Shh. ...No, go on, I've already lost.
+Pokemon = DRAKLOAK,71
+    Ability = CLEARBODY
+    Nature = JOLLY
+    IV = 20
+Pokemon = INDEEDEE,72
+    Ability = INNERFOCUS
+    Nature = TIMID
+    IV = 20
+Pokemon = AEGISLASH,73
+    Ability = STANCECHANGE
+    Nature = BOLD
+    IV = 20
+Pokemon = CLAYDOL,74
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[SUPERNERD,Lorimer,281]
+LoseText = Shh. ...No, go on, I've already lost.
+Pokemon = DRAKLOAK,69
+    Ability = CLEARBODY
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = INDEEDEE,70
+    Ability = INNERFOCUS
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = AEGISLASH,71
+    Ability = STANCECHANGE
+    Nature = BOLD
+    IV = 0
+    EV = 0
+Pokemon = CLAYDOL,72
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 355 Palace of Glass - Undercroft of Echoes
+#-------------------------------
+[ENGINEER,Brace,81]
+LoseText = Clip on before you look down. Then don't look down.
+Pokemon = COPPERAJAH,75
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = SCIZOR,76
+    Ability = SWARM
+    Nature = ADAMANT
+    IV = 8
+Pokemon = KLINKLANG,77
+    Ability = MINUS
+    Nature = JOLLY
+    IV = 8
+Pokemon = AGGRON,78
+    Ability = STURDY
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[ENGINEER,Brace,181]
+LoseText = Clip on before you look down. Then don't look down.
+Pokemon = COPPERAJAH,76
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = SCIZOR,77
+    Ability = SWARM
+    Nature = ADAMANT
+    IV = 20
+Pokemon = KLINKLANG,78
+    Ability = MINUS
+    Nature = JOLLY
+    IV = 20
+Pokemon = AGGRON,79
+    Ability = STURDY
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[ENGINEER,Brace,281]
+LoseText = Clip on before you look down. Then don't look down.
+Pokemon = COPPERAJAH,74
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = SCIZOR,75
+    Ability = SWARM
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = KLINKLANG,76
+    Ability = MINUS
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = AGGRON,77
+    Ability = STURDY
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 732 The Tetherline
+#-------------------------------
+[ENGINEER,Brace,82]
+LoseText = Clip on before you look down. Then don't look down.
+Pokemon = COPPERAJAH,66
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = SCIZOR,67
+    Ability = SWARM
+    Nature = ADAMANT
+    IV = 8
+Pokemon = KLINKLANG,68
+    Ability = MINUS
+    Nature = JOLLY
+    IV = 8
+Pokemon = AGGRON,69
+    Ability = STURDY
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[ENGINEER,Brace,182]
+LoseText = Clip on before you look down. Then don't look down.
+Pokemon = COPPERAJAH,67
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = SCIZOR,68
+    Ability = SWARM
+    Nature = ADAMANT
+    IV = 20
+Pokemon = KLINKLANG,69
+    Ability = MINUS
+    Nature = JOLLY
+    IV = 20
+Pokemon = AGGRON,70
+    Ability = STURDY
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[ENGINEER,Brace,282]
+LoseText = Clip on before you look down. Then don't look down.
+Pokemon = COPPERAJAH,65
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = SCIZOR,66
+    Ability = SWARM
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = KLINKLANG,67
+    Ability = MINUS
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = AGGRON,68
+    Ability = STURDY
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 732 The Tetherline
+#-------------------------------
+[SUPERNERD,Garrod,81]
+LoseText = I sift the waste for what the Quarry missed. It missed nothing.
+Pokemon = METANG,75
+    Ability = CLEARBODY
+    Nature = ADAMANT
+    IV = 8
+Pokemon = DOUBLADE,76
+    Ability = NOGUARD
+    Nature = ADAMANT
+    IV = 8
+Pokemon = KLEFKI,77
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 8
+Pokemon = REVAVROOM,78
+    Ability = OVERCOAT
+    Nature = JOLLY
+    IV = 8
+#-------------------------------
+[SUPERNERD,Garrod,181]
+LoseText = I sift the waste for what the Quarry missed. It missed nothing.
+Pokemon = METANG,76
+    Ability = CLEARBODY
+    Nature = ADAMANT
+    IV = 20
+Pokemon = DOUBLADE,77
+    Ability = NOGUARD
+    Nature = ADAMANT
+    IV = 20
+Pokemon = KLEFKI,78
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 20
+Pokemon = REVAVROOM,79
+    Ability = OVERCOAT
+    Nature = JOLLY
+    IV = 20
+#-------------------------------
+[SUPERNERD,Garrod,281]
+LoseText = I sift the waste for what the Quarry missed. It missed nothing.
+Pokemon = METANG,74
+    Ability = CLEARBODY
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = DOUBLADE,75
+    Ability = NOGUARD
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = KLEFKI,76
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = REVAVROOM,77
+    Ability = OVERCOAT
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+# Map 692 The Tailings
+#-------------------------------
+[SCIENTIST,Thora,81]
+LoseText = The thaw's a tenth of a degree a week. You're faster.
+Pokemon = STUNFISK,75
+    Ability = STATIC
+    Nature = MODEST
+    IV = 8
+Pokemon = TOXTRICITY,76
+    Ability = PUNKROCK
+    Nature = MODEST
+    IV = 8
+Pokemon = ARCTOZOLT,77
+    Ability = STATIC
+    Nature = ADAMANT
+    IV = 8
+Pokemon = CETITAN,78
+    Ability = SLUSHRUSH
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[SCIENTIST,Thora,181]
+LoseText = The thaw's a tenth of a degree a week. You're faster.
+Pokemon = STUNFISK,76
+    Ability = STATIC
+    Nature = MODEST
+    IV = 20
+Pokemon = TOXTRICITY,77
+    Ability = PUNKROCK
+    Nature = MODEST
+    IV = 20
+Pokemon = ARCTOZOLT,78
+    Ability = STATIC
+    Nature = ADAMANT
+    IV = 20
+Pokemon = CETITAN,79
+    Ability = SLUSHRUSH
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[SCIENTIST,Thora,281]
+LoseText = The thaw's a tenth of a degree a week. You're faster.
+Pokemon = STUNFISK,74
+    Ability = STATIC
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = TOXTRICITY,75
+    Ability = PUNKROCK
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = ARCTOZOLT,76
+    Ability = STATIC
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = CETITAN,77
+    Ability = SLUSHRUSH
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 728 Stillwater
+#-------------------------------
+[SUPERNERD,Nim,81]
+LoseText = I chase storms. That one caught me.
+Pokemon = HELIOLISK,75
+    Ability = SANDVEIL
+    Nature = TIMID
+    IV = 8
+Pokemon = BELLIBOLT,76
+    Ability = STATIC
+    Nature = MODEST
+    IV = 8
+Pokemon = EELEKTROSS,77
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = LUXRAY,78
+    Ability = RIVALRY
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[SUPERNERD,Nim,181]
+LoseText = I chase storms. That one caught me.
+Pokemon = HELIOLISK,76
+    Ability = SANDVEIL
+    Nature = TIMID
+    IV = 20
+Pokemon = BELLIBOLT,77
+    Ability = STATIC
+    Nature = MODEST
+    IV = 20
+Pokemon = EELEKTROSS,78
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = LUXRAY,79
+    Ability = RIVALRY
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[SUPERNERD,Nim,281]
+LoseText = I chase storms. That one caught me.
+Pokemon = HELIOLISK,74
+    Ability = SANDVEIL
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = BELLIBOLT,75
+    Ability = STATIC
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = EELEKTROSS,76
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = LUXRAY,77
+    Ability = RIVALRY
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 699 Meridian Black Site (the Glitch field; tools/trainer_field_sets.py)
+#-------------------------------
+[COOLTRAINER_M,Galen,81]
+LoseText = The roof's the worst of it. I was the easy part.
+Pokemon = EELEKTRIK,76
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = GALVANTULA,77
+    Ability = COMPOUNDEYES
+    Nature = TIMID
+    IV = 8
+Pokemon = DRACOZOLT,77
+    Ability = HUSTLE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = MAGNEZONE,78
+    Ability = STURDY
+    Nature = MODEST
+    IV = 8
+#-------------------------------
+[COOLTRAINER_M,Galen,181]
+LoseText = The roof's the worst of it. I was the easy part.
+Pokemon = EELEKTRIK,77
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = GALVANTULA,78
+    Ability = COMPOUNDEYES
+    Nature = TIMID
+    IV = 20
+Pokemon = DRACOZOLT,78
+    Ability = HUSTLE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = MAGNEZONE,79
+    Ability = STURDY
+    Nature = MODEST
+    IV = 20
+#-------------------------------
+[COOLTRAINER_M,Galen,281]
+LoseText = The roof's the worst of it. I was the easy part.
+Pokemon = EELEKTRIK,75
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = GALVANTULA,76
+    Ability = COMPOUNDEYES
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = DRACOZOLT,76
+    Ability = HUSTLE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = MAGNEZONE,77
+    Ability = STURDY
+    Nature = MODEST
+    IV = 0
+    EV = 0
+# Map 748 The Shattered Sky
+#-------------------------------
+[PSYCHIC_M,Thaddeus,81]
+LoseText = The roots are overhead. You get used to it. I haven't.
+Pokemon = MEOWSTIC,77
+    Ability = KEENEYE
+    Nature = TIMID
+    IV = 8
+Pokemon = GOTHITELLE,78
+    Ability = FRISK
+    Nature = MODEST
+    IV = 8
+Pokemon = REUNICLUS,79
+    Ability = MAGICGUARD
+    Nature = MODEST
+    IV = 8
+Pokemon = HATTERENE,80
+    Ability = ANTICIPATION
+    Nature = MODEST
+    IV = 8
+#-------------------------------
+[PSYCHIC_M,Thaddeus,181]
+LoseText = The roots are overhead. You get used to it. I haven't.
+Pokemon = MEOWSTIC,78
+    Ability = KEENEYE
+    Nature = TIMID
+    IV = 20
+Pokemon = GOTHITELLE,79
+    Ability = FRISK
+    Nature = MODEST
+    IV = 20
+Pokemon = REUNICLUS,80
+    Ability = MAGICGUARD
+    Nature = MODEST
+    IV = 20
+Pokemon = HATTERENE,81
+    Ability = ANTICIPATION
+    Nature = MODEST
+    IV = 20
+#-------------------------------
+[PSYCHIC_M,Thaddeus,281]
+LoseText = The roots are overhead. You get used to it. I haven't.
+Pokemon = MEOWSTIC,76
+    Ability = KEENEYE
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = GOTHITELLE,77
+    Ability = FRISK
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = REUNICLUS,78
+    Ability = MAGICGUARD
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = HATTERENE,79
+    Ability = ANTICIPATION
+    Nature = MODEST
+    IV = 0
+    EV = 0
+# Map 743 Antumbra Threshold
+#-------------------------------
+[BURGLAR,Soot,81]
+LoseText = Whatever Lumen pours down, somebody down here sells.
+Pokemon = MORPEKO,78
+    Ability = HUNGERSWITCH
+    Nature = JOLLY
+    IV = 8
+Pokemon = CACTURNE,79
+    Ability = SANDVEIL
+    Nature = ADAMANT
+    IV = 8
+Pokemon = MALAMAR,80
+    Ability = SUCTIONCUPS
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[BURGLAR,Soot,181]
+LoseText = Whatever Lumen pours down, somebody down here sells.
+Pokemon = MORPEKO,79
+    Ability = HUNGERSWITCH
+    Nature = JOLLY
+    IV = 20
+Pokemon = CACTURNE,80
+    Ability = SANDVEIL
+    Nature = ADAMANT
+    IV = 20
+Pokemon = MALAMAR,81
+    Ability = SUCTIONCUPS
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[BURGLAR,Soot,281]
+LoseText = Whatever Lumen pours down, somebody down here sells.
+Pokemon = MORPEKO,77
+    Ability = HUNGERSWITCH
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = CACTURNE,78
+    Ability = SANDVEIL
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = MALAMAR,79
+    Ability = SUCTIONCUPS
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 645 Miasma Caverns B1F
+#-------------------------------
+[BURGLAR,Tully,81]
+LoseText = Grey cones as far as you can see, and all of it somebody's leavings.
+Pokemon = PAWNIARD,78
+    Ability = DEFIANT
+    Nature = ADAMANT
+    IV = 8
+Pokemon = WEEZING,79
+    Ability = NEUTRALIZINGGAS
+    Nature = ADAMANT
+    IV = 8
+Pokemon = GENGAR,80
+    Ability = CURSEDBODY
+    Nature = TIMID
+    IV = 8
+Pokemon = OVERQWIL,81
+    Ability = POISONPOINT
+    Nature = JOLLY
+    IV = 8
+#-------------------------------
+[BURGLAR,Tully,181]
+LoseText = Grey cones as far as you can see, and all of it somebody's leavings.
+Pokemon = PAWNIARD,79
+    Ability = DEFIANT
+    Nature = ADAMANT
+    IV = 20
+Pokemon = WEEZING,80
+    Ability = NEUTRALIZINGGAS
+    Nature = ADAMANT
+    IV = 20
+Pokemon = GENGAR,81
+    Ability = CURSEDBODY
+    Nature = TIMID
+    IV = 20
+Pokemon = OVERQWIL,82
+    Ability = POISONPOINT
+    Nature = JOLLY
+    IV = 20
+#-------------------------------
+[BURGLAR,Tully,281]
+LoseText = Grey cones as far as you can see, and all of it somebody's leavings.
+Pokemon = PAWNIARD,77
+    Ability = DEFIANT
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = WEEZING,78
+    Ability = NEUTRALIZINGGAS
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = GENGAR,79
+    Ability = CURSEDBODY
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = OVERQWIL,80
+    Ability = POISONPOINT
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+# Map 692 The Tailings
+#-------------------------------
+[BURGLAR,Latch,81]
+LoseText = The cage only goes down. Like my luck.
+Pokemon = VAROOM,79
+    Moves = SMOG,POISONJAB,IRONHEAD,SCREECH
+    Ability = OVERCOAT
+    Nature = ADAMANT
+    IV = 8
+Pokemon = TINKATUFF,80
+    Moves = METALCLAW,THIEF,BRUTALSWING,ROCKTOMB
+    Ability = PICKPOCKET
+    Nature = CAREFUL
+    IV = 8
+Pokemon = DRAPION,81
+    Moves = NIGHTSLASH,CROSSPOISON,XSCISSOR,KNOCKOFF
+    Ability = SNIPER
+    Nature = JOLLY
+    IV = 8
+#-------------------------------
+[BURGLAR,Latch,181]
+LoseText = The cage only goes down. Like my luck.
+Pokemon = VAROOM,80
+    Moves = SMOG,POISONJAB,IRONHEAD,SCREECH
+    Ability = OVERCOAT
+    Nature = ADAMANT
+    IV = 20
+Pokemon = TINKATUFF,81
+    Moves = METALCLAW,THIEF,BRUTALSWING,ROCKTOMB
+    Ability = PICKPOCKET
+    Nature = CAREFUL
+    IV = 20
+Pokemon = DRAPION,82
+    Moves = NIGHTSLASH,CROSSPOISON,XSCISSOR,KNOCKOFF
+    Ability = SNIPER
+    Nature = JOLLY
+    IV = 20
+#-------------------------------
+[BURGLAR,Latch,281]
+LoseText = The cage only goes down. Like my luck.
+Pokemon = VAROOM,78
+    Moves = SMOG,POISONJAB,IRONHEAD,SCREECH
+    Ability = OVERCOAT
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = TINKATUFF,79
+    Moves = METALCLAW,THIEF,BRUTALSWING,ROCKTOMB
+    Ability = PICKPOCKET
+    Nature = CAREFUL
+    IV = 0
+    EV = 0
+Pokemon = DRAPION,80
+    Moves = NIGHTSLASH,CROSSPOISON,XSCISSOR,KNOCKOFF
+    Ability = SNIPER
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+# Map 672 The Long Drop
+#-------------------------------
+[GAMBLER,Jeb,81]
+LoseText = Three to one on me. You'd have cleaned up.
+Pokemon = PORYGON2,78
+    Ability = TRACE
+    Nature = MODEST
+    IV = 8
+Pokemon = OBSTAGOON,79
+    Ability = GUTS
+    Nature = JOLLY
+    IV = 8
+Pokemon = WYRDEER,80
+    Ability = FRISK
+    Nature = ADAMANT
+    IV = 8
+Pokemon = SNORLAX,81
+    Ability = THICKFAT
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[GAMBLER,Jeb,181]
+LoseText = Three to one on me. You'd have cleaned up.
+Pokemon = PORYGON2,79
+    Ability = TRACE
+    Nature = MODEST
+    IV = 20
+Pokemon = OBSTAGOON,80
+    Ability = GUTS
+    Nature = JOLLY
+    IV = 20
+Pokemon = WYRDEER,81
+    Ability = FRISK
+    Nature = ADAMANT
+    IV = 20
+Pokemon = SNORLAX,82
+    Ability = THICKFAT
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[GAMBLER,Jeb,281]
+LoseText = Three to one on me. You'd have cleaned up.
+Pokemon = PORYGON2,77
+    Ability = TRACE
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = OBSTAGOON,78
+    Ability = GUTS
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = WYRDEER,79
+    Ability = FRISK
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = SNORLAX,80
+    Ability = THICKFAT
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 756 Kingsmead
+#-------------------------------
+[ROCKER,Bragi,81]
+LoseText = That'll be a verse. Not a kind one.
+Pokemon = EISCUE,78
+    Ability = ICEFACE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = KOMALA,79
+    Ability = COMATOSE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = DRAMPA,80
+    Ability = BERSERK
+    Nature = MODEST
+    IV = 8
+Pokemon = CLOYSTER,81
+    Ability = SHELLARMOR
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[ROCKER,Bragi,181]
+LoseText = That'll be a verse. Not a kind one.
+Pokemon = EISCUE,79
+    Ability = ICEFACE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = KOMALA,80
+    Ability = COMATOSE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = DRAMPA,81
+    Ability = BERSERK
+    Nature = MODEST
+    IV = 20
+Pokemon = CLOYSTER,82
+    Ability = SHELLARMOR
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[ROCKER,Bragi,281]
+LoseText = That'll be a verse. Not a kind one.
+Pokemon = EISCUE,77
+    Ability = ICEFACE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = KOMALA,78
+    Ability = COMATOSE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = DRAMPA,79
+    Ability = BERSERK
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = CLOYSTER,80
+    Ability = SHELLARMOR
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 712 The Whalebone Road
+#-------------------------------
+[LADY,Rosamund,81]
+LoseText = One does not lose on the royal road. One is merely delayed.
+Pokemon = RIBOMBEE,78
+    Ability = HONEYGATHER
+    Nature = TIMID
+    IV = 8
+Pokemon = PONYTA,78
+    Form = 1
+    Ability = PASTELVEIL
+    Nature = JOLLY
+    IV = 8
+Pokemon = KLEFKI,79
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 8
+Pokemon = WHIMSICOTT,80
+    Ability = PRANKSTER
+    Nature = TIMID
+    IV = 8
+Pokemon = TINKATON,81
+    Ability = MOLDBREAKER
+    Nature = JOLLY
+    IV = 8
+#-------------------------------
+[LADY,Rosamund,181]
+LoseText = One does not lose on the royal road. One is merely delayed.
+Pokemon = RIBOMBEE,79
+    Ability = HONEYGATHER
+    Nature = TIMID
+    IV = 20
+Pokemon = PONYTA,79
+    Form = 1
+    Ability = PASTELVEIL
+    Nature = JOLLY
+    IV = 20
+Pokemon = KLEFKI,80
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 20
+Pokemon = WHIMSICOTT,81
+    Ability = PRANKSTER
+    Nature = TIMID
+    IV = 20
+Pokemon = TINKATON,82
+    Ability = MOLDBREAKER
+    Nature = JOLLY
+    IV = 20
+#-------------------------------
+[LADY,Rosamund,281]
+LoseText = One does not lose on the royal road. One is merely delayed.
+Pokemon = RIBOMBEE,77
+    Ability = HONEYGATHER
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = PONYTA,77
+    Form = 1
+    Ability = PASTELVEIL
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = KLEFKI,78
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = WHIMSICOTT,79
+    Ability = PRANKSTER
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = TINKATON,80
+    Ability = MOLDBREAKER
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+# Map 693 The Briarway
+#-------------------------------
+[LADY,Rosamund,82]
+LoseText = One does not lose on the royal road. One is merely delayed.
+Pokemon = RIBOMBEE,81
+    Ability = HONEYGATHER
+    Nature = TIMID
+    IV = 8
+Pokemon = PONYTA,81
+    Form = 1
+    Ability = PASTELVEIL
+    Nature = JOLLY
+    IV = 8
+Pokemon = KLEFKI,82
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 8
+Pokemon = WHIMSICOTT,83
+    Ability = PRANKSTER
+    Nature = TIMID
+    IV = 8
+Pokemon = TINKATON,84
+    Ability = MOLDBREAKER
+    Nature = JOLLY
+    IV = 8
+#-------------------------------
+[LADY,Rosamund,182]
+LoseText = One does not lose on the royal road. One is merely delayed.
+Pokemon = RIBOMBEE,82
+    Ability = HONEYGATHER
+    Nature = TIMID
+    IV = 20
+Pokemon = PONYTA,82
+    Form = 1
+    Ability = PASTELVEIL
+    Nature = JOLLY
+    IV = 20
+Pokemon = KLEFKI,83
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 20
+Pokemon = WHIMSICOTT,84
+    Ability = PRANKSTER
+    Nature = TIMID
+    IV = 20
+Pokemon = TINKATON,85
+    Ability = MOLDBREAKER
+    Nature = JOLLY
+    IV = 20
+#-------------------------------
+[LADY,Rosamund,282]
+LoseText = One does not lose on the royal road. One is merely delayed.
+Pokemon = RIBOMBEE,80
+    Ability = HONEYGATHER
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = PONYTA,80
+    Form = 1
+    Ability = PASTELVEIL
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = KLEFKI,81
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = WHIMSICOTT,82
+    Ability = PRANKSTER
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = TINKATON,83
+    Ability = MOLDBREAKER
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+# Map 693 The Briarway
+#-------------------------------
+[COOLTRAINER_F,Lucasta,81]
+LoseText = Lucent's lamps are ahead. Don't look at your reflection twice.
+Pokemon = ZWEILOUS,78
+    Ability = HUSTLE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = ZOROARK,79
+    Ability = ILLUSION
+    Nature = TIMID
+    IV = 8
+Pokemon = INCINEROAR,80
+    Ability = BLAZE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = TYRANITAR,81
+    Ability = SANDSTREAM
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[COOLTRAINER_F,Lucasta,181]
+LoseText = Lucent's lamps are ahead. Don't look at your reflection twice.
+Pokemon = ZWEILOUS,79
+    Ability = HUSTLE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = ZOROARK,80
+    Ability = ILLUSION
+    Nature = TIMID
+    IV = 20
+Pokemon = INCINEROAR,81
+    Ability = BLAZE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = TYRANITAR,82
+    Ability = SANDSTREAM
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[COOLTRAINER_F,Lucasta,281]
+LoseText = Lucent's lamps are ahead. Don't look at your reflection twice.
+Pokemon = ZWEILOUS,77
+    Ability = HUSTLE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = ZOROARK,78
+    Ability = ILLUSION
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = INCINEROAR,79
+    Ability = BLAZE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = TYRANITAR,80
+    Ability = SANDSTREAM
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 345 Lucent Athenaeum - Sealed Stacks
+#-------------------------------
+[TWINS,Hans & Gretl,81]
+LoseText = Hans: The crumbs! Gretl: You ATE the crumbs.
+Pokemon = WHIMSICOTT,82
+    Ability = PRANKSTER
+    Nature = TIMID
+    IV = 8
+Pokemon = COMFEY,83
+    Ability = FLOWERVEIL
+    Nature = TIMID
+    IV = 8
+Pokemon = GRIMMSNARL,84
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[TWINS,Hans & Gretl,181]
+LoseText = Hans: The crumbs! Gretl: You ATE the crumbs.
+Pokemon = WHIMSICOTT,83
+    Ability = PRANKSTER
+    Nature = TIMID
+    IV = 20
+Pokemon = COMFEY,84
+    Ability = FLOWERVEIL
+    Nature = TIMID
+    IV = 20
+Pokemon = GRIMMSNARL,85
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[TWINS,Hans & Gretl,281]
+LoseText = Hans: The crumbs! Gretl: You ATE the crumbs.
+Pokemon = WHIMSICOTT,81
+    Ability = PRANKSTER
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = COMFEY,82
+    Ability = FLOWERVEIL
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = GRIMMSNARL,83
+    Ability = PRANKSTER
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 693 The Briarway
+#-------------------------------
+[LADY,Arabella,81]
+LoseText = One comes to the fair to be seen. Not like this.
+Pokemon = LARVESTA,81
+    Ability = FLAMEBODY
+    Nature = ADAMANT
+    IV = 8
+Pokemon = CARBINK,82
+    Ability = CLEARBODY
+    Nature = BOLD
+    IV = 8
+Pokemon = SYLVEON,83
+    Ability = CUTECHARM
+    Nature = MODEST
+    IV = 8
+Pokemon = TOGEKISS,84
+    Ability = HUSTLE
+    Nature = MODEST
+    IV = 8
+#-------------------------------
+[LADY,Arabella,181]
+LoseText = One comes to the fair to be seen. Not like this.
+Pokemon = LARVESTA,82
+    Ability = FLAMEBODY
+    Nature = ADAMANT
+    IV = 20
+Pokemon = CARBINK,83
+    Ability = CLEARBODY
+    Nature = BOLD
+    IV = 20
+Pokemon = SYLVEON,84
+    Ability = CUTECHARM
+    Nature = MODEST
+    IV = 20
+Pokemon = TOGEKISS,85
+    Ability = HUSTLE
+    Nature = MODEST
+    IV = 20
+#-------------------------------
+[LADY,Arabella,281]
+LoseText = One comes to the fair to be seen. Not like this.
+Pokemon = LARVESTA,80
+    Ability = FLAMEBODY
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = CARBINK,81
+    Ability = CLEARBODY
+    Nature = BOLD
+    IV = 0
+    EV = 0
+Pokemon = SYLVEON,82
+    Ability = CUTECHARM
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = TOGEKISS,83
+    Ability = HUSTLE
+    Nature = MODEST
+    IV = 0
+    EV = 0
+# Map 756 Kingsmead
+#-------------------------------
+[BEAUTY,Celandine,81]
+LoseText = The spray does wonders for the skin. Less for the record.
+Pokemon = CLEFAIRY,81
+    Ability = CUTECHARM
+    Nature = MODEST
+    IV = 8
+Pokemon = SPRITZEE,82
+    Ability = HEALER
+    Nature = MODEST
+    IV = 8
+Pokemon = SLURPUFF,83
+    Ability = SWEETVEIL
+    Nature = MODEST
+    IV = 8
+Pokemon = ALCREMIE,84
+    Ability = SWEETVEIL
+    Nature = MODEST
+    IV = 8
+#-------------------------------
+[BEAUTY,Celandine,181]
+LoseText = The spray does wonders for the skin. Less for the record.
+Pokemon = CLEFAIRY,82
+    Ability = CUTECHARM
+    Nature = MODEST
+    IV = 20
+Pokemon = SPRITZEE,83
+    Ability = HEALER
+    Nature = MODEST
+    IV = 20
+Pokemon = SLURPUFF,84
+    Ability = SWEETVEIL
+    Nature = MODEST
+    IV = 20
+Pokemon = ALCREMIE,85
+    Ability = SWEETVEIL
+    Nature = MODEST
+    IV = 20
+#-------------------------------
+[BEAUTY,Celandine,281]
+LoseText = The spray does wonders for the skin. Less for the record.
+Pokemon = CLEFAIRY,80
+    Ability = CUTECHARM
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = SPRITZEE,81
+    Ability = HEALER
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = SLURPUFF,82
+    Ability = SWEETVEIL
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = ALCREMIE,83
+    Ability = SWEETVEIL
+    Nature = MODEST
+    IV = 0
+    EV = 0
+# Map 681 Prism Falls
+#-------------------------------
+[SWIMMER_M,Havard,81]
+LoseText = Tide's turning. So was the battle, a while back.
+Pokemon = BARBARACLE,77
+    Ability = TOUGHCLAWS
+    Nature = ADAMANT
+    IV = 8
+Pokemon = CLAWITZER,78
+    Ability = MEGALAUNCHER
+    Nature = MODEST
+    IV = 8
+Pokemon = GOLISOPOD,79
+    Ability = EMERGENCYEXIT
+    Nature = ADAMANT
+    IV = 8
+Pokemon = SWAMPERT,80
+    Ability = TORRENT
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[SWIMMER_M,Havard,181]
+LoseText = Tide's turning. So was the battle, a while back.
+Pokemon = BARBARACLE,78
+    Ability = TOUGHCLAWS
+    Nature = ADAMANT
+    IV = 20
+Pokemon = CLAWITZER,79
+    Ability = MEGALAUNCHER
+    Nature = MODEST
+    IV = 20
+Pokemon = GOLISOPOD,80
+    Ability = EMERGENCYEXIT
+    Nature = ADAMANT
+    IV = 20
+Pokemon = SWAMPERT,81
+    Ability = TORRENT
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[SWIMMER_M,Havard,281]
+LoseText = Tide's turning. So was the battle, a while back.
+Pokemon = BARBARACLE,76
+    Ability = TOUGHCLAWS
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = CLAWITZER,77
+    Ability = MEGALAUNCHER
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = GOLISOPOD,78
+    Ability = EMERGENCYEXIT
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = SWAMPERT,79
+    Ability = TORRENT
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 723 Ebbmouth Sea Grotto
+#-------------------------------
+[SWIMMER_F,Marit,81]
+LoseText = Marisol taught me to swim. She didn't teach me that.
+Pokemon = VELUZA,77
+    Ability = MOLDBREAKER
+    Nature = ADAMANT
+    IV = 8
+Pokemon = SLOWBRO,78
+    Ability = OWNTEMPO
+    Nature = MODEST
+    IV = 8
+Pokemon = BARBARACLE,79
+    Ability = TOUGHCLAWS
+    Nature = ADAMANT
+    IV = 8
+Pokemon = GOLISOPOD,80
+    Ability = EMERGENCYEXIT
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[SWIMMER_F,Marit,181]
+LoseText = Marisol taught me to swim. She didn't teach me that.
+Pokemon = VELUZA,78
+    Ability = MOLDBREAKER
+    Nature = ADAMANT
+    IV = 20
+Pokemon = SLOWBRO,79
+    Ability = OWNTEMPO
+    Nature = MODEST
+    IV = 20
+Pokemon = BARBARACLE,80
+    Ability = TOUGHCLAWS
+    Nature = ADAMANT
+    IV = 20
+Pokemon = GOLISOPOD,81
+    Ability = EMERGENCYEXIT
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[SWIMMER_F,Marit,281]
+LoseText = Marisol taught me to swim. She didn't teach me that.
+Pokemon = VELUZA,76
+    Ability = MOLDBREAKER
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = SLOWBRO,77
+    Ability = OWNTEMPO
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = BARBARACLE,78
+    Ability = TOUGHCLAWS
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = GOLISOPOD,79
+    Ability = EMERGENCYEXIT
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 723 Ebbmouth Sea Grotto
+#-------------------------------
+[FISHERMAN,Aegir,81]
+LoseText = Deep-water tackle, deep-water catch, shallow result.
+Pokemon = VELUZA,77
+    Ability = MOLDBREAKER
+    Nature = ADAMANT
+    IV = 8
+Pokemon = SLOWKING,78
+    Ability = OBLIVIOUS
+    Nature = MODEST
+    IV = 8
+Pokemon = VAPOREON,79
+    Ability = WATERABSORB
+    Nature = MODEST
+    IV = 8
+Pokemon = DONDOZO,80
+    Ability = OBLIVIOUS
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[FISHERMAN,Aegir,181]
+LoseText = Deep-water tackle, deep-water catch, shallow result.
+Pokemon = VELUZA,78
+    Ability = MOLDBREAKER
+    Nature = ADAMANT
+    IV = 20
+Pokemon = SLOWKING,79
+    Ability = OBLIVIOUS
+    Nature = MODEST
+    IV = 20
+Pokemon = VAPOREON,80
+    Ability = WATERABSORB
+    Nature = MODEST
+    IV = 20
+Pokemon = DONDOZO,81
+    Ability = OBLIVIOUS
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[FISHERMAN,Aegir,281]
+LoseText = Deep-water tackle, deep-water catch, shallow result.
+Pokemon = VELUZA,76
+    Ability = MOLDBREAKER
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = SLOWKING,77
+    Ability = OBLIVIOUS
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = VAPOREON,78
+    Ability = WATERABSORB
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = DONDOZO,79
+    Ability = OBLIVIOUS
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 723 Ebbmouth Sea Grotto
+#-------------------------------
+[SAILOR,Rolf,81]
+LoseText = Thirty years on the Ebb and a kid sinks me in a cave.
+Pokemon = TATSUGIRI,77
+    Ability = COMMANDER
+    Nature = MODEST
+    IV = 8
+Pokemon = TENTACRUEL,78
+    Ability = CLEARBODY
+    Nature = TIMID
+    IV = 8
+Pokemon = FERALIGATR,79
+    Ability = TORRENT
+    Nature = ADAMANT
+    IV = 8
+Pokemon = INTELEON,80
+    Ability = TORRENT
+    Nature = TIMID
+    IV = 8
+#-------------------------------
+[SAILOR,Rolf,181]
+LoseText = Thirty years on the Ebb and a kid sinks me in a cave.
+Pokemon = TATSUGIRI,78
+    Ability = COMMANDER
+    Nature = MODEST
+    IV = 20
+Pokemon = TENTACRUEL,79
+    Ability = CLEARBODY
+    Nature = TIMID
+    IV = 20
+Pokemon = FERALIGATR,80
+    Ability = TORRENT
+    Nature = ADAMANT
+    IV = 20
+Pokemon = INTELEON,81
+    Ability = TORRENT
+    Nature = TIMID
+    IV = 20
+#-------------------------------
+[SAILOR,Rolf,281]
+LoseText = Thirty years on the Ebb and a kid sinks me in a cave.
+Pokemon = TATSUGIRI,76
+    Ability = COMMANDER
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = TENTACRUEL,77
+    Ability = CLEARBODY
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = FERALIGATR,78
+    Ability = TORRENT
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = INTELEON,79
+    Ability = TORRENT
+    Nature = TIMID
+    IV = 0
+    EV = 0
+# Map 723 Ebbmouth Sea Grotto
+#-------------------------------
+[HIKER,Anselm,81]
+LoseText = Rope, piton, prayer. You skipped two of them.
+Pokemon = LYCANROC,67
+    Ability = KEENEYE
+    Nature = JOLLY
+    IV = 8
+Pokemon = HAWLUCHA,68
+    Ability = LIMBER
+    Nature = JOLLY
+    IV = 8
+Pokemon = AERODACTYL,68
+    Ability = ROCKHEAD
+    Nature = JOLLY
+    IV = 8
+Pokemon = ARCHEOPS,69
+    Ability = DEFEATIST
+    Nature = JOLLY
+    IV = 8
+#-------------------------------
+[HIKER,Anselm,181]
+LoseText = Rope, piton, prayer. You skipped two of them.
+Pokemon = LYCANROC,68
+    Ability = KEENEYE
+    Nature = JOLLY
+    IV = 20
+Pokemon = HAWLUCHA,69
+    Ability = LIMBER
+    Nature = JOLLY
+    IV = 20
+Pokemon = AERODACTYL,69
+    Ability = ROCKHEAD
+    Nature = JOLLY
+    IV = 20
+Pokemon = ARCHEOPS,70
+    Ability = DEFEATIST
+    Nature = JOLLY
+    IV = 20
+#-------------------------------
+[HIKER,Anselm,281]
+LoseText = Rope, piton, prayer. You skipped two of them.
+Pokemon = LYCANROC,66
+    Ability = KEENEYE
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = HAWLUCHA,67
+    Ability = LIMBER
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = AERODACTYL,67
+    Ability = ROCKHEAD
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = ARCHEOPS,68
+    Ability = DEFEATIST
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+# Map 724 Cloudstair - Lower
+#-------------------------------
+[BLACKBELT,Baz,81]
+LoseText = I carry sixty pounds up this stair daily. Now a loss as well.
+Pokemon = RUFFLET,78
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = STARAPTOR,79
+    Ability = INTIMIDATE
+    Nature = JOLLY
+    IV = 8
+Pokemon = FLAMIGO,79
+    Ability = TANGLEDFEET
+    Nature = JOLLY
+    IV = 8
+Pokemon = HAWLUCHA,80
+    Ability = LIMBER
+    Nature = JOLLY
+    IV = 8
+#-------------------------------
+[BLACKBELT,Baz,181]
+LoseText = I carry sixty pounds up this stair daily. Now a loss as well.
+Pokemon = RUFFLET,79
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = STARAPTOR,80
+    Ability = INTIMIDATE
+    Nature = JOLLY
+    IV = 20
+Pokemon = FLAMIGO,80
+    Ability = TANGLEDFEET
+    Nature = JOLLY
+    IV = 20
+Pokemon = HAWLUCHA,81
+    Ability = LIMBER
+    Nature = JOLLY
+    IV = 20
+#-------------------------------
+[BLACKBELT,Baz,281]
+LoseText = I carry sixty pounds up this stair daily. Now a loss as well.
+Pokemon = RUFFLET,77
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = STARAPTOR,78
+    Ability = INTIMIDATE
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = FLAMIGO,78
+    Ability = TANGLEDFEET
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = HAWLUCHA,79
+    Ability = LIMBER
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+# Map 725 Cloudstair - Inner
+#-------------------------------
+[ENGINEER,Halden,81]
+LoseText = Cable's rated for nine tons. I'm rated for less.
+Pokemon = KLANG,70
+    Ability = MINUS
+    Nature = ADAMANT
+    IV = 8
+Pokemon = BOLTUND,71
+    Ability = STRONGJAW
+    Nature = JOLLY
+    IV = 8
+Pokemon = JOLTEON,72
+    Ability = VOLTABSORB
+    Nature = TIMID
+    IV = 8
+Pokemon = MAGNEZONE,73
+    Ability = STURDY
+    Nature = MODEST
+    IV = 8
+#-------------------------------
+[ENGINEER,Halden,181]
+LoseText = Cable's rated for nine tons. I'm rated for less.
+Pokemon = KLANG,71
+    Ability = MINUS
+    Nature = ADAMANT
+    IV = 20
+Pokemon = BOLTUND,72
+    Ability = STRONGJAW
+    Nature = JOLLY
+    IV = 20
+Pokemon = JOLTEON,73
+    Ability = VOLTABSORB
+    Nature = TIMID
+    IV = 20
+Pokemon = MAGNEZONE,74
+    Ability = STURDY
+    Nature = MODEST
+    IV = 20
+#-------------------------------
+[ENGINEER,Halden,281]
+LoseText = Cable's rated for nine tons. I'm rated for less.
+Pokemon = KLANG,69
+    Ability = MINUS
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = BOLTUND,70
+    Ability = STRONGJAW
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = JOLTEON,71
+    Ability = VOLTABSORB
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = MAGNEZONE,72
+    Ability = STURDY
+    Nature = MODEST
+    IV = 0
+    EV = 0
+# Map 732 The Tetherline
+#-------------------------------
+[CRUSHGIRL,Zia,81]
+LoseText = I climb pylons in a storm. That was worse.
+Pokemon = EMOLGA,77
+    Ability = STATIC
+    Nature = JOLLY
+    IV = 8
+Pokemon = ZEBSTRIKA,78
+    Ability = MOTORDRIVE
+    Nature = JOLLY
+    IV = 8
+Pokemon = DRIFBLIM,79
+    Form = 1
+    Moves = SKYLANTERN,THUNDERBOLT,STRENGTHSAP,TAILWIND
+    Ability = AFTERMATH
+    Nature = MODEST
+    IV = 8
+Pokemon = LUCARIO,80
+    Ability = INNERFOCUS
+    Nature = TIMID
+    IV = 8
+#-------------------------------
+[CRUSHGIRL,Zia,181]
+LoseText = I climb pylons in a storm. That was worse.
+Pokemon = EMOLGA,78
+    Ability = STATIC
+    Nature = JOLLY
+    IV = 20
+Pokemon = ZEBSTRIKA,79
+    Ability = MOTORDRIVE
+    Nature = JOLLY
+    IV = 20
+Pokemon = DRIFBLIM,80
+    Form = 1
+    Moves = SKYLANTERN,THUNDERBOLT,STRENGTHSAP,TAILWIND
+    Ability = AFTERMATH
+    Nature = MODEST
+    IV = 20
+Pokemon = LUCARIO,81
+    Ability = INNERFOCUS
+    Nature = TIMID
+    IV = 20
+#-------------------------------
+[CRUSHGIRL,Zia,281]
+LoseText = I climb pylons in a storm. That was worse.
+Pokemon = EMOLGA,76
+    Ability = STATIC
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = ZEBSTRIKA,77
+    Ability = MOTORDRIVE
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = DRIFBLIM,78
+    Form = 1
+    Moves = SKYLANTERN,THUNDERBOLT,STRENGTHSAP,TAILWIND
+    Ability = AFTERMATH
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = LUCARIO,79
+    Ability = INNERFOCUS
+    Nature = TIMID
+    IV = 0
+    EV = 0
+# Map 740 Conductors' Causeway
+#-------------------------------
+[POKEMONRANGER_F,Ivy,81]
+LoseText = The cables came through and the wood grew round them. It adapts. I'm trying.
+Pokemon = LUXRAY,77
+    Ability = RIVALRY
+    Nature = ADAMANT
+    IV = 8
+Pokemon = MEGANIUM,78
+    Ability = OVERGROW
+    Nature = MODEST
+    IV = 8
+Pokemon = RILLABOOM,79
+    Ability = OVERGROW
+    Nature = JOLLY
+    IV = 8
+Pokemon = HYDRAPPLE,80
+    Ability = REGENERATOR
+    Nature = MODEST
+    IV = 8
+#-------------------------------
+[POKEMONRANGER_F,Ivy,181]
+LoseText = The cables came through and the wood grew round them. It adapts. I'm trying.
+Pokemon = LUXRAY,78
+    Ability = RIVALRY
+    Nature = ADAMANT
+    IV = 20
+Pokemon = MEGANIUM,79
+    Ability = OVERGROW
+    Nature = MODEST
+    IV = 20
+Pokemon = RILLABOOM,80
+    Ability = OVERGROW
+    Nature = JOLLY
+    IV = 20
+Pokemon = HYDRAPPLE,81
+    Ability = REGENERATOR
+    Nature = MODEST
+    IV = 20
+#-------------------------------
+[POKEMONRANGER_F,Ivy,281]
+LoseText = The cables came through and the wood grew round them. It adapts. I'm trying.
+Pokemon = LUXRAY,76
+    Ability = RIVALRY
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = MEGANIUM,77
+    Ability = OVERGROW
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = RILLABOOM,78
+    Ability = OVERGROW
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = HYDRAPPLE,79
+    Ability = REGENERATOR
+    Nature = MODEST
+    IV = 0
+    EV = 0
+# Map 741 The Wired Wood
+#-------------------------------
+[BUGCATCHER,Jasper,81]
+LoseText = They nest in the junction boxes. They're cross about it.
+Pokemon = BOLTUND,80
+    Ability = STRONGJAW
+    Nature = JOLLY
+    IV = 8
+Pokemon = HERACROSS,81
+    Ability = GUTS
+    Nature = JOLLY
+    IV = 8
+Pokemon = PINSIR,82
+    Ability = HYPERCUTTER
+    Nature = JOLLY
+    IV = 8
+Pokemon = LUXRAY,83
+    Ability = RIVALRY
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[BUGCATCHER,Jasper,181]
+LoseText = They nest in the junction boxes. They're cross about it.
+Pokemon = BOLTUND,81
+    Ability = STRONGJAW
+    Nature = JOLLY
+    IV = 20
+Pokemon = HERACROSS,82
+    Ability = GUTS
+    Nature = JOLLY
+    IV = 20
+Pokemon = PINSIR,83
+    Ability = HYPERCUTTER
+    Nature = JOLLY
+    IV = 20
+Pokemon = LUXRAY,84
+    Ability = RIVALRY
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[BUGCATCHER,Jasper,281]
+LoseText = They nest in the junction boxes. They're cross about it.
+Pokemon = BOLTUND,79
+    Ability = STRONGJAW
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = HERACROSS,80
+    Ability = GUTS
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = PINSIR,81
+    Ability = HYPERCUTTER
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = LUXRAY,82
+    Ability = RIVALRY
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 741 The Wired Wood
+#-------------------------------
+[PICNICKER,Hattie,81]
+LoseText = Don't sit on that stump. It hums. So do I, now.
+Pokemon = MAUSHOLD,80
+    Ability = FRIENDGUARD
+    Nature = JOLLY
+    IV = 8
+Pokemon = HELIOLISK,81
+    Ability = SANDVEIL
+    Nature = TIMID
+    IV = 8
+Pokemon = OINKOLOGNE,82
+    Ability = LINGERINGAROMA
+    Nature = ADAMANT
+    IV = 8
+Pokemon = STOUTLAND,83
+    Ability = SANDRUSH
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[PICNICKER,Hattie,181]
+LoseText = Don't sit on that stump. It hums. So do I, now.
+Pokemon = MAUSHOLD,81
+    Ability = FRIENDGUARD
+    Nature = JOLLY
+    IV = 20
+Pokemon = HELIOLISK,82
+    Ability = SANDVEIL
+    Nature = TIMID
+    IV = 20
+Pokemon = OINKOLOGNE,83
+    Ability = LINGERINGAROMA
+    Nature = ADAMANT
+    IV = 20
+Pokemon = STOUTLAND,84
+    Ability = SANDRUSH
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[PICNICKER,Hattie,281]
+LoseText = Don't sit on that stump. It hums. So do I, now.
+Pokemon = MAUSHOLD,79
+    Ability = FRIENDGUARD
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = HELIOLISK,80
+    Ability = SANDVEIL
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = OINKOLOGNE,81
+    Ability = LINGERINGAROMA
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = STOUTLAND,82
+    Ability = SANDRUSH
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 756 Kingsmead
+#-------------------------------
+[PAINTER,Odilon,81]
+LoseText = I paint the mere. It never looks back the same.
+Pokemon = ESPATHRA,77
+    Moves = LUMINACRASH,DAZZLINGGLEAM,SHADOWBALL,REFLECT
+    Ability = OPPORTUNIST
+    Nature = TIMID
+    IV = 8
+Pokemon = GOLDUCK,78
+    Moves = ICEBEAM,PSYBEAM,SCALD,FLASH
+    Ability = CLOUDNINE
+    Nature = TIMID
+    IV = 8
+Pokemon = GARDEVOIR,79
+    Moves = SIGNALBEAM,DAZZLINGGLEAM,PSYCHIC,CALMMIND
+    Ability = TRACE
+    Nature = MODEST
+    IV = 8
+Pokemon = FLORGES,80
+    Moves = MOONBLAST,DAZZLINGGLEAM,ENERGYBALL,LIGHTSCREEN
+    Ability = FLOWERVEIL
+    Nature = MODEST
+    IV = 8
+#-------------------------------
+[PAINTER,Odilon,181]
+LoseText = I paint the mere. It never looks back the same.
+Pokemon = ESPATHRA,78
+    Moves = LUMINACRASH,DAZZLINGGLEAM,SHADOWBALL,REFLECT
+    Ability = OPPORTUNIST
+    Nature = TIMID
+    IV = 20
+Pokemon = GOLDUCK,79
+    Moves = ICEBEAM,PSYBEAM,SCALD,FLASH
+    Ability = CLOUDNINE
+    Nature = TIMID
+    IV = 20
+Pokemon = GARDEVOIR,80
+    Moves = SIGNALBEAM,DAZZLINGGLEAM,PSYCHIC,CALMMIND
+    Ability = TRACE
+    Nature = MODEST
+    IV = 20
+Pokemon = FLORGES,81
+    Moves = MOONBLAST,DAZZLINGGLEAM,ENERGYBALL,LIGHTSCREEN
+    Ability = FLOWERVEIL
+    Nature = MODEST
+    IV = 20
+#-------------------------------
+[PAINTER,Odilon,281]
+LoseText = I paint the mere. It never looks back the same.
+Pokemon = ESPATHRA,76
+    Moves = LUMINACRASH,DAZZLINGGLEAM,SHADOWBALL,REFLECT
+    Ability = OPPORTUNIST
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = GOLDUCK,77
+    Moves = ICEBEAM,PSYBEAM,SCALD,FLASH
+    Ability = CLOUDNINE
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = GARDEVOIR,78
+    Moves = SIGNALBEAM,DAZZLINGGLEAM,PSYCHIC,CALMMIND
+    Ability = TRACE
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = FLORGES,79
+    Moves = MOONBLAST,DAZZLINGGLEAM,ENERGYBALL,LIGHTSCREEN
+    Ability = FLOWERVEIL
+    Nature = MODEST
+    IV = 0
+    EV = 0
+# Map 743 Antumbra Threshold
+#-------------------------------
+[BIRDKEEPER,Skye,81]
+LoseText = Up here the birds fly below you. It goes to your head.
+Pokemon = ELECTRODE,77
+    Ability = STATIC
+    Nature = TIMID
+    IV = 8
+Pokemon = KILOWATTREL,78
+    Ability = VOLTABSORB
+    Nature = TIMID
+    IV = 8
+Pokemon = EELEKTROSS,79
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = MAGNEZONE,80
+    Ability = STURDY
+    Nature = MODEST
+    IV = 8
+#-------------------------------
+[BIRDKEEPER,Skye,181]
+LoseText = Up here the birds fly below you. It goes to your head.
+Pokemon = ELECTRODE,78
+    Ability = STATIC
+    Nature = TIMID
+    IV = 20
+Pokemon = KILOWATTREL,79
+    Ability = VOLTABSORB
+    Nature = TIMID
+    IV = 20
+Pokemon = EELEKTROSS,80
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = MAGNEZONE,81
+    Ability = STURDY
+    Nature = MODEST
+    IV = 20
+#-------------------------------
+[BIRDKEEPER,Skye,281]
+LoseText = Up here the birds fly below you. It goes to your head.
+Pokemon = ELECTRODE,76
+    Ability = STATIC
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = KILOWATTREL,77
+    Ability = VOLTABSORB
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = EELEKTROSS,78
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = MAGNEZONE,79
+    Ability = STURDY
+    Nature = MODEST
+    IV = 0
+    EV = 0
+# Map 745 Stormwatch Spire 2F
+#-------------------------------
+[PSYCHIC_F,Astra,81]
+LoseText = The islands drift a yard a day. I've drifted further.
+Pokemon = BEHEEYEM,77
+    Ability = TELEPATHY
+    Nature = MODEST
+    IV = 8
+Pokemon = SIGILYPH,78
+    Ability = WONDERSKIN
+    Nature = TIMID
+    IV = 8
+Pokemon = BRONZONG,79
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = METAGROSS,80
+    Ability = CLEARBODY
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[PSYCHIC_F,Astra,181]
+LoseText = The islands drift a yard a day. I've drifted further.
+Pokemon = BEHEEYEM,78
+    Ability = TELEPATHY
+    Nature = MODEST
+    IV = 20
+Pokemon = SIGILYPH,79
+    Ability = WONDERSKIN
+    Nature = TIMID
+    IV = 20
+Pokemon = BRONZONG,80
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = METAGROSS,81
+    Ability = CLEARBODY
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[PSYCHIC_F,Astra,281]
+LoseText = The islands drift a yard a day. I've drifted further.
+Pokemon = BEHEEYEM,76
+    Ability = TELEPATHY
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = SIGILYPH,77
+    Ability = WONDERSKIN
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = BRONZONG,78
+    Ability = LEVITATE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = METAGROSS,79
+    Ability = CLEARBODY
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 741 The Wired Wood
+#-------------------------------
+[WELL_KEEPER,Nasim,81]
+LoseText = The well's still full. That's the only score I keep.
+Pokemon = CLODSIRE,75
+    Moves = EARTHQUAKE,POISONJAB,TOXIC,STEALTHROCK
+    Ability = WATERABSORB
+    Item = SITRUSBERRY
+    Nature = CAREFUL
+    IV = 31
+Pokemon = PALOSSAND,76
+    Moves = SCORCHINGSANDS,SHADOWBALL,SHOREUP,GIGADRAIN
+    Ability = WATERCOMPACTION
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+#-------------------------------
+[WELL_KEEPER,Nasim,181]
+LoseText = The well's still full. That's the only score I keep.
+Pokemon = CLODSIRE,76
+    Moves = EARTHQUAKE,GUNKSHOT,CURSE,REST
+    Ability = UNAWARE
+    Item = LEFTOVERS
+    Nature = CAREFUL
+    IV = 31
+    EV = 252,0,0,4,0,252
+Pokemon = CACTURNE,75
+    Moves = SEEDBOMB,SUCKERPUNCH,DRAINPUNCH,SWORDSDANCE
+    Ability = WATERABSORB
+    Item = FOCUSSASH
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = PALOSSAND,77
+    Moves = SCORCHINGSANDS,SHADOWBALL,SHOREUP,GIGADRAIN
+    Ability = WATERCOMPACTION
+    Item = LEFTOVERS
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+#-------------------------------
+[WELL_KEEPER,Nasim,281]
+LoseText = The well's still full. That's the only score I keep.
+Pokemon = CLODSIRE,72
+    Moves = BULLDOZE,POISONJAB,MUDSHOT,AMNESIA
+    Ability = WATERABSORB
+    Item = SITRUSBERRY
+    Nature = CAREFUL
+    IV = 20
+    EV = 0
+Pokemon = PALOSSAND,72
+    Moves = SCORCHINGSANDS,SHADOWBALL,SANDTOMB,GIGADRAIN
+    Ability = WATERCOMPACTION
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 20
+    EV = 0
+# Ch20 Grounds Ladder, rung 9 - a Gravenmoor lantern-priest (Antumbra). Ghost x1.5 in the nave; Will-O-Wisp never misses (pavilion field :HOLLOW_CATHEDRAL)
+#-------------------------------
+[EMBALMER,Thessaly,81]
+LoseText = I've laid out better than me. Gently, now.
+Pokemon = AROMATISSE,75
+    Moves = TRICKROOM,MOONBLAST,PSYCHIC,WISH
+    Ability = AROMAVEIL
+    Item = SITRUSBERRY
+    Nature = QUIET
+    IV = 31
+Pokemon = RUNERIGUS,76
+    Moves = POLTERGEIST,EARTHQUAKE,BODYPRESS,WILLOWISP
+    Ability = WANDERINGSPIRIT
+    Item = SITRUSBERRY
+    Nature = BRAVE
+    IV = 31
+#-------------------------------
+[EMBALMER,Thessaly,181]
+LoseText = I've laid out better than me. Gently, now.
+Pokemon = AROMATISSE,76
+    Moves = TRICKROOM,MOONBLAST,THUNDERBOLT,WISH
+    Ability = AROMAVEIL
+    Item = MENTALHERB
+    Nature = QUIET
+    IV = 31,31,31,0,31,31
+    EV = 252,0,0,4,252,0
+Pokemon = GOURGEIST,75
+    Form = 3
+    Moves = POLTERGEIST,POWERWHIP,WILLOWISP,LEECHSEED
+    Ability = FRISK
+    Item = SITRUSBERRY
+    Nature = BRAVE
+    IV = 31,31,31,0,31,31
+    EV = 252,252,0,0,0,4
+Pokemon = RUNERIGUS,77
+    Moves = POLTERGEIST,EARTHQUAKE,BODYPRESS,WILLOWISP
+    Ability = WANDERINGSPIRIT
+    Item = LEFTOVERS
+    Nature = BRAVE
+    IV = 31,31,31,0,31,31
+    EV = 252,252,0,0,0,4
+#-------------------------------
+[EMBALMER,Thessaly,281]
+LoseText = I've laid out better than me. Gently, now.
+Pokemon = AROMATISSE,72
+    Moves = MOONBLAST,PSYCHIC,AROMATHERAPY,CHARM
+    Ability = AROMAVEIL
+    Item = SITRUSBERRY
+    Nature = QUIET
+    IV = 20
+    EV = 0
+Pokemon = RUNERIGUS,72
+    Moves = SHADOWCLAW,BULLDOZE,BRUTALSWING,IRONDEFENSE
+    Ability = WANDERINGSPIRIT
+    Item = SITRUSBERRY
+    Nature = BRAVE
+    IV = 20
+    EV = 0
+# Ch20 Grounds Ladder, rung 11 - a Wardguard (Crownhaven). The Court of Wardens' floor is a board (field :CHESS_BOARD since 2026-12-09): his lead is the Pawn and his last the Queen; on Hard his third piece, Escavalier, is the King (King's Rock)
+#-------------------------------
+[LAMP_RUNNER,Tansy,81]
+LoseText = Tell Pip I got to rung seven. Tell him LOUDLY.
+Pokemon = AMPHAROS,85
+    Moves = THUNDERBOLT,POWERGEM,SIGNALBEAM,THUNDERWAVE
+    Ability = STATIC
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+Pokemon = GLIMMORA,86
+    Moves = POWERGEM,SLUDGEWAVE,EARTHPOWER,DAZZLINGGLEAM
+    Ability = TOXICDEBRIS
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+#-------------------------------
+[LAMP_RUNNER,Tansy,181]
+LoseText = Tell Pip I got to rung seven. Tell him LOUDLY.
+Pokemon = AMPHAROS,86
+    Moves = THUNDERBOLT,POWERGEM,FOCUSBLAST,VOLTSWITCH
+    Ability = STATIC
+    Item = LIFEORB
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+Pokemon = GARGANACL,85
+    Moves = SALTCURE,BODYPRESS,RECOVER,IRONDEFENSE
+    Ability = PURIFYINGSALT
+    Item = LEFTOVERS
+    Nature = CAREFUL
+    IV = 31
+    EV = 252,0,0,4,0,252
+Pokemon = GLIMMORA,87
+    Moves = POWERGEM,SLUDGEWAVE,EARTHPOWER,SPIKYSHIELD
+    Ability = TOXICDEBRIS
+    Item = FOCUSSASH
+    Nature = MODEST
+    IV = 31
+    EV = 4,0,0,252,252,0
+#-------------------------------
+[LAMP_RUNNER,Tansy,281]
+LoseText = Tell Pip I got to rung seven. Tell him LOUDLY.
+Pokemon = AMPHAROS,82
+    Moves = DISCHARGE,POWERGEM,SIGNALBEAM,CONFUSERAY
+    Ability = STATIC
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 20
+    EV = 0
+Pokemon = GLIMMORA,82
+    Moves = POWERGEM,SLUDGEBOMB,MUDSHOT,DAZZLINGGLEAM
+    Ability = TOXICDEBRIS
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 20
+    EV = 0
+# Ch20 Grounds Ladder, rung 8 - a Duneholt well-keeper (Ossaria). Water Absorb at the well; Scorching Sands x1.5; Shore Up also gives +1 Defense (pavilion field :DESERT)
+#-------------------------------
+[WARDGUARD,Aldous,81]
+LoseText = Mind the forty-third step on your way up. Tradition.
+Pokemon = FALINKS,85
+    Moves = CLOSECOMBAT,FIRSTIMPRESSION,ROCKSLIDE,THROATCHOP
+    Ability = DEFIANT
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 31
+Pokemon = GALLADE,86
+    Moves = CLOSECOMBAT,PSYCHOCUT,SHADOWSNEAK,LEAFBLADE
+    Ability = STEADFAST
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 31
+#-------------------------------
+[WARDGUARD,Aldous,181]
+LoseText = Mind the forty-third step on your way up. Tradition.
+Pokemon = FALINKS,86
+    Moves = CLOSECOMBAT,FIRSTIMPRESSION,ROCKSLIDE,NORETREAT
+    Ability = DEFIANT
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = ESCAVALIER,85
+    Moves = MEGAHORN,IRONHEAD,KNOCKOFF,SMARTSTRIKE
+    Ability = OVERCOAT
+    Item = KINGSROCK
+    Nature = ADAMANT
+    IV = 31
+    EV = 252,252,0,0,0,4
+Pokemon = GALLADE,86
+    Moves = CLOSECOMBAT,PSYCHOCUT,SHADOWSNEAK,SWORDSDANCE
+    Ability = JUSTIFIED
+    Item = LUMBERRY
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+#-------------------------------
+[WARDGUARD,Aldous,281]
+LoseText = Mind the forty-third step on your way up. Tradition.
+Pokemon = FALINKS,81
+    Moves = BRICKBREAK,MEGAHORN,ROCKTOMB,THROATCHOP
+    Ability = BATTLEARMOR
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+Pokemon = GALLADE,82
+    Moves = BRICKBREAK,PSYCHOCUT,SHADOWSNEAK,LEAFBLADE
+    Ability = STEADFAST
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+# Ch20 Grounds Ladder, rung 12 - a Choir cantor (Crownhaven), the top rung, in the consecrated nave (stage 2: hymns x1.3). Sound: Hyper Voice and Boomburst (pavilion field :HOLLOW_CATHEDRAL)
+#-------------------------------
+[THORNWATCH,Brome,81]
+LoseText = Three hundred years of ringing that bell, and you're the first thing worth ringing it for.
+Pokemon = BRONZONG,85
+    Moves = GYROBALL,ZENHEADBUTT,CONFUSERAY,STEALTHROCK
+    Ability = LEVITATE
+    Item = SITRUSBERRY
+    Nature = RELAXED
+    IV = 31
+Pokemon = BRAMBLEGHAST,85
+    Moves = POWERWHIP,SHADOWSNEAK,RAPIDSPIN,SPIKES
+    Ability = WINDRIDER
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 31
+Pokemon = FERROTHORN,85
+    Moves = POWERWHIP,GYROBALL,LEECHSEED,THUNDERWAVE
+    Ability = IRONBARBS
+    Item = ROCKYHELMET
+    Nature = RELAXED
+    IV = 31
+Pokemon = HYDRAPPLE,86
+    Name = Windfall
+    Moves = FICKLEBEAM,GIGADRAIN,EARTHPOWER,RECOVER
+    Ability = REGENERATOR
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+#-------------------------------
+[THORNWATCH,Brome,181]
+LoseText = Three hundred years of ringing that bell, and you're the first thing worth ringing it for.
+Pokemon = BRONZONG,85
+    Moves = GYROBALL,BODYPRESS,TRICKROOM,STEALTHROCK
+    Ability = LEVITATE
+    Item = LEFTOVERS
+    Nature = RELAXED
+    IV = 31,31,31,0,31,31
+    EV = 252,0,252,0,0,4
+Pokemon = BRAMBLEGHAST,85
+    Moves = POWERWHIP,POLTERGEIST,RAPIDSPIN,SPIKES
+    Ability = WINDRIDER
+    Item = FOCUSSASH
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = SHIFTRY,85
+    Moves = LEAFBLADE,KNOCKOFF,SUCKERPUNCH,TAILWIND
+    Ability = CHLOROPHYLL
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = FERROTHORN,86
+    Moves = POWERWHIP,GYROBALL,LEECHSEED,THUNDERWAVE
+    Ability = IRONBARBS
+    Item = ROCKYHELMET
+    Nature = RELAXED
+    IV = 31
+    EV = 252,4,252,0,0,0
+Pokemon = HYDRAPPLE,86
+    Name = Windfall
+    Moves = FICKLEBEAM,GIGADRAIN,EARTHPOWER,NASTYPLOT
+    Ability = REGENERATOR
+    Item = LEFTOVERS
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+#-------------------------------
+[THORNWATCH,Brome,281]
+LoseText = Three hundred years of ringing that bell, and you're the first thing worth ringing it for.
+Pokemon = BRONZONG,83
+    Moves = GYROBALL,ZENHEADBUTT,CONFUSERAY,STEALTHROCK
+    Ability = LEVITATE
+    Item = SITRUSBERRY
+    Nature = RELAXED
+    IV = 20
+    EV = 0
+Pokemon = FERROTHORN,84
+    Moves = POWERWHIP,GYROBALL,INGRAIN,THUNDERWAVE
+    Ability = IRONBARBS
+    Item = SITRUSBERRY
+    Nature = RELAXED
+    IV = 20
+    EV = 0
+Pokemon = HYDRAPPLE,84
+    Name = Windfall
+    Moves = DRAGONPULSE,GIGADRAIN,EARTHPOWER,SYRUPBOMB
+    Ability = SUPERSWEETSYRUP
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 20
+    EV = 0
+# Ch20 Grounds Ladder, rung 1 - a Briarwick weaver (Elowen). Swarm is always on in the silk and Bug is x1.5; String Shot never misses (pavilion field :SILKWOOD)
+#-------------------------------
+[CANTOR,Anselm,81]
+LoseText = ...And rest. Four bars. You've earned them.
+Pokemon = WIGGLYTUFF,85
+    Moves = HYPERVOICE,DAZZLINGGLEAM,FLAMETHROWER,THUNDERWAVE
+    Ability = COMPETITIVE
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+Pokemon = NOIVERN,86
+    Moves = BOOMBURST,HURRICANE,DRAGONPULSE,FLAMETHROWER
+    Ability = INFILTRATOR
+    Item = SITRUSBERRY
+    Nature = TIMID
+    IV = 31
+#-------------------------------
+[CANTOR,Anselm,181]
+LoseText = ...And rest. Four bars. You've earned them.
+Pokemon = WIGGLYTUFF,86
+    Moves = HYPERVOICE,DAZZLINGGLEAM,FLAMETHROWER,SING
+    Ability = COMPETITIVE
+    Item = THROATSPRAY
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,0,4,252,0
+Pokemon = ALTARIA,85
+    Moves = HYPERVOICE,DRAGONPULSE,FLAMETHROWER,ROOST
+    Ability = CLOUDNINE
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+Pokemon = NOIVERN,86
+    Moves = BOOMBURST,HURRICANE,DRACOMETEOR,FLAMETHROWER
+    Ability = INFILTRATOR
+    Item = THROATSPRAY
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+#-------------------------------
+[CANTOR,Anselm,281]
+LoseText = ...And rest. Four bars. You've earned them.
+Pokemon = WIGGLYTUFF,81
+    Moves = ECHOEDVOICE,DISARMINGVOICE,FLAMETHROWER,CHARM
+    Ability = CUTECHARM
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 20
+    EV = 0
+Pokemon = NOIVERN,82
+    Moves = HYPERVOICE,AIRSLASH,DRAGONPULSE,SCREECH
+    Ability = FRISK
+    Item = SITRUSBERRY
+    Nature = TIMID
+    IV = 20
+    EV = 0
+# Ch21 partner - Redeemed Kestrel beside the PC (field :PRISM_ARENA), player starter slot 0. pbRegisterPartner(:RIVAL_KESTREL, "Kestrel", Prismfall::Rival.partner_version(9)).
+#-------------------------------
+[MOON_BROKER,Silas,81]
+LoseText = Well. That's my margin gone.
+Pokemon = PERSIAN,85
+    Form = 1
+    Moves = DARKPULSE,POWERGEM,THUNDERBOLT,PARTINGSHOT
+    Ability = FURCOAT
+    Item = SITRUSBERRY
+    Nature = TIMID
+    IV = 31
+Pokemon = GHOLDENGO,86
+    Name = Margin
+    Moves = MAKEITRAIN,SHADOWBALL,THUNDERBOLT,RECOVER
+    Ability = GOODASGOLD
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+#-------------------------------
+[MOON_BROKER,Silas,181]
+LoseText = Well. That's my margin gone.
+Pokemon = PERSIAN,86
+    Form = 1
+    Moves = DARKPULSE,POWERGEM,NASTYPLOT,PARTINGSHOT
+    Ability = FURCOAT
+    Item = LEFTOVERS
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = MALAMAR,85
+    Moves = SUPERPOWER,KNOCKOFF,PSYCHOCUT,LIQUIDATION
+    Ability = CONTRARY
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+    EV = 252,252,4,0,0,0
+Pokemon = GHOLDENGO,87
+    Name = Margin
+    Moves = MAKEITRAIN,SHADOWBALL,FOCUSBLAST,NASTYPLOT
+    Ability = GOODASGOLD
+    Item = LEFTOVERS
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+#-------------------------------
+[MOON_BROKER,Silas,281]
+LoseText = Well. That's my margin gone.
+Pokemon = PERSIAN,82
+    Form = 1
+    Moves = DARKPULSE,POWERGEM,PAYDAY,SNARL
+    Ability = TECHNICIAN
+    Item = SITRUSBERRY
+    Nature = TIMID
+    IV = 20
+    EV = 0
+Pokemon = GHOLDENGO,82
+    Name = Margin
+    Moves = FLASHCANNON,SHADOWBALL,THUNDERBOLT,RECOVER
+    Ability = GOODASGOLD
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 20
+    EV = 0
+# Ch20 Grounds Ladder, rung 6 - a Wyrmrest rider (Ashkaar). Dragon is at home in the Den (pavilion field :DRAGONS_DEN)
+#-------------------------------
+[LANTERN_ACOLYTE,Osric,81]
+LoseText = The lantern's still lit. I checked while you were winning.
+Pokemon = DRIFBLIM,85
+    Moves = SHADOWBALL,THUNDERBOLT,WILLOWISP,STRENGTHSAP
+    Ability = AFTERMATH
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+Pokemon = HOUNDSTONE,86
+    Moves = LASTRESPECTS,PLAYROUGH,CRUNCH,BODYPRESS
+    Ability = SANDRUSH
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+#-------------------------------
+[LANTERN_ACOLYTE,Osric,181]
+LoseText = The lantern's still lit. I checked while you were winning.
+Pokemon = DRIFBLIM,86
+    Moves = SHADOWBALL,THUNDERBOLT,CALMMIND,STRENGTHSAP
+    Ability = UNBURDEN
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,0,4,252,0
+Pokemon = POLTEAGEIST,85
+    Moves = SHELLSMASH,SHADOWBALL,STOREDPOWER,GIGADRAIN
+    Ability = CURSEDBODY
+    Item = WHITEHERB
+    Nature = MODEST
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = HOUNDSTONE,87
+    Moves = LASTRESPECTS,PLAYROUGH,CRUNCH,BODYPRESS
+    Ability = FLUFFY
+    Item = LEFTOVERS
+    Nature = ADAMANT
+    IV = 31
+    EV = 252,252,0,0,0,4
+#-------------------------------
+[LANTERN_ACOLYTE,Osric,281]
+LoseText = The lantern's still lit. I checked while you were winning.
+Pokemon = DRIFBLIM,82
+    Moves = HEX,AIRCUTTER,WILLOWISP,TAILWIND
+    Ability = AFTERMATH
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 20
+    EV = 0
+Pokemon = HOUNDSTONE,82
+    Moves = PHANTOMFORCE,PLAYROUGH,CRUNCH,ROAR
+    Ability = SANDRUSH
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 20
+    EV = 0
+# Ch20 Grounds Ladder, rung 10 - a Vigil embalmer (Antumbra). A Trick Room pair: the perfumer sets it, the mummy walks in it (pavilion field :HOLLOW_CATHEDRAL)
