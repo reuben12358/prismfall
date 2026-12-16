@@ -1330,7 +1330,7 @@ events:
   sprite: trainer_BUGCATCHER
   trainer:
   - BUGCATCHER
-  - Hollis
+  - Hamish
   rules:
   - setBattleRule("field", :SILKWOOD)
   intro: Ride the spools wrong and you go in circles. I've been going in circles since lunch.

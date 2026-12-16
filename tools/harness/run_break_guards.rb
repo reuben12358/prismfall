@@ -220,6 +220,63 @@ check("  a sound that exists plays as asked", played[4] == [:se, "Exclaim"])
 check("  an unknown missing sound is passed on as asked (Essentials skips it)", played[5] == [:se, "Nothing like it"])
 check("  the BGS \"Anim/Wind1\" plays the wind loop", played[6] == [:bgs, "Wind - Isenmar"])
 
+# --- 4. The tide (051_Tide.rb): Saltmere's sea cave, story reboot Ch1 -------------------------------------------
+# The cave stays shut until the dock scene; then the tide is out (and always at night), and the bench turns it.
+unless defined?(PrismfallMaps) && PrismfallMaps.respond_to?(:flags)
+  module PrismfallMaps; end
+end
+tide_flags = {}
+PrismfallMaps.singleton_class.send(:define_method, :flags) { tide_flags }
+$PokemonGlobal ||= PokemonGlobalMetadata.new
+night = false
+Prismfall::Tide.singleton_class.send(:define_method, :night?) { night }
+check("the tide is in before the dock scene, by day", !pf_tide_low?)
+night = true
+check("  and at night too: the cave can't be entered ahead of its story", !pf_tide_low?)
+night = false
+pf_tide_open!
+check("the dock scene opens it and the tide goes out", Prismfall::Tide.open? && pf_tide_low?)
+check("  the bench turns it back in", Prismfall::Tide.turn! == false && !pf_tide_low?)
+night = true
+check("  at night it is out whatever the bench last did", pf_tide_low?)
+night = false
+check("  and the bench turns it out again by day", Prismfall::Tide.turn! == true && pf_tide_low?)
+check("  the state is the map flags, so it saves with the game", tide_flags[:tide_open] == true && tide_flags[:tide_low] == true)
+
+# --- 5. The reboot tallies (052_RebootTallies.rb, PROPOSAL.md section 12) ------------------------------------------
+# Choice keys only. A stand-in ledger replaces Prismfall::Choices.get for these checks and is put back after.
+ledger = {}
+T = Prismfall::Tallies
+T.singleton_class.send(:alias_method, :__pf_test_choice, :choice)
+T.singleton_class.send(:define_method, :choice) { |k| ledger[k] }
+check("no choices made: 6 Plates lost (the 5 always lost + Toxic), no Game Over, no warning",
+      T.plates_lost.length == 6 && !T.ignition? && !T.warn_plate?, T.plates_lost.inspect)
+ledger[:ch6_mirefen_strike] = :third_road
+check("  the third road at Mirefen keeps the Toxic Plate", T.plates_lost.length == 5 && !T.plate_lost?(:TOXIC))
+ledger[:ch6_mirefen_strike] = :convoy
+ledger[:ch1_tide_stone] = :turned_in
+check("  turned in at the Tide Stone: Splash lost too (7), and the next Plate choice warns", T.plates_lost.length == 7 && T.warn_plate? && !T.ignition?)
+ledger[:ch8_reids_bridge] = :let_cross
+check("  let Reid cross: 8 lost, the Premature Crucible Ignition", T.ignition?)
+ledger[:ch12_ruin_ponr] = :ruin
+check("  on the Ruin Route the ledger doesn't apply", !T.ignition? && !T.warn_plate?)
+ledger.delete(:ch12_ruin_ponr)
+ledger[:ch9_siege] = :gates; ledger[:ch10_mila_split] = :save_frostwick
+check("  every Plate choice the wrong way: 10 lost, the most there can be", T.plates_lost.length == 10)
+check("Roman's Clean Deal is off after letting Reid cross, and after a lie", !T.roman_clean? &&
+      (ledger[:ch8_reids_bridge] = :cover; !T.roman_clean?) && (ledger[:ch8_reids_bridge] = :turn_in; T.roman_clean?))
+check("Tessa splits after the lie on the bridge, or after backing Crownhaven twice",
+      (ledger[:ch8_reids_bridge] = :cover; T.tessa_splits?) &&
+      (ledger[:ch8_reids_bridge] = :turn_in; T.tessa_splits?) &&
+      (ledger[:ch1_tide_stone] = :deal; !T.tessa_splits?))
+ledger[:ch6_mirefen_strike] = :strike; ledger[:ch10_standoff] = :astrid
+check("outer autonomy counts the deal, the strike, Astrid and Frostwick: the Seven Hearths open at 3",
+      T.outer_autonomy == 4 && T.seven_hearths?)
+check("Astrid's respect needs the standoff and the White Banner", T.astrid_respect?(true) && !T.astrid_respect?(false) &&
+      (ledger[:ch10_standoff] = :hollis; !T.astrid_respect?(true)))
+T.singleton_class.send(:alias_method, :choice, :__pf_test_choice)
+check("  with the real ledger and no reboot choices made, nothing is lost but the 6", T.plates_lost.length == 6)
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

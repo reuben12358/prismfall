@@ -393,7 +393,7 @@ def main():
         {'type': 'warp', 'name': "Granny's door", 'at': list(A['warp']), 'to': {'map': 134, 'x': g1.KNOT_AT['start'][0], 'y': g1.KNOT_AT['start'][1], 'dir': 'up'}},
         {'type': 'item', 'at': list(A['item']), 'item': 'SILVERPOWDER'},
         K.apprentice('Mossy', 'NPC 07', A['mossy'][0], A['mossy'][1], 'lh_lofts', "Mossy. I oil the spools. If you're going round in circles, say."),
-        trainer(A['hollis'], 'BUGCATCHER', 'Hollis', 2, 'left', "Ride the spools wrong and you go in circles. I've been going in circles since lunch.",
+        trainer(A['hollis'], 'BUGCATCHER', 'Hamish', 2, 'left', "Ride the spools wrong and you go in circles. I've been going in circles since lunch.",
                 "...Lunch was a while ago."),
         trainer(A['ash'], 'POKEMONRANGER_M', 'Ash', 2, 'left', "Rangers learn the high lines first. Let's see if you can keep your feet up here.",
                 "You've got canopy legs. Tamsin'll like that.")]

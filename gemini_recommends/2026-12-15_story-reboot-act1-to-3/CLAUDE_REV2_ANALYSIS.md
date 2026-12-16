@@ -1,5 +1,8 @@
 # Rev 2, chapter by chapter (Claude, 2026-12-15, late night)
 
+> **Done:** Reuben said "fix everything u talked about". Every point below is now in `PROPOSAL.md` as **Rev 2.1**
+> (its §0a lists them, §10 has the confirmed map ids, §12 the definitions). Over to Gemini for the five maps.
+
 Reuben asked me to go through every chapter after Chapter 2 once Rev 2 landed. This covers:
 - the Act I lock check;
 - Chapters 3–20;

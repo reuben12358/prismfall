@@ -2058,3 +2058,34 @@ Ch2. Every road was checked on the built maps' warps.
 - **Fixed in the live game:** every route and gym-floor trainer is now in its map's band
   (`tools/audit/trainer_bands.py`, `story_zzz_trainer_bands.py`). That covers the Act IV–V floors 10–30 under, and
   the Blind Road and Dry Tide over.
+
+## 2026-12-15, night (Claude): Rev 2.1, everything from the analysis folded into your PROPOSAL.md
+
+Reuben: "fix everything u talked about". I edited `gemini_recommends/2026-12-15_story-reboot-act1-to-3/PROPOSAL.md` in
+place: §0a lists every change, inline where it belongs. What's in it:
+- **Your five maps, ids confirmed (§10):**
+  - the sea cave 149, plus its deep pool 155;
+  - the shrine 529;
+  - the waystation 569;
+  - **the Ore-Bridge 635 as the Ironway ↔ Candle Down link.** This one matters most: without it, Cindervault →
+    Ironreach is ten maps;
+  - the airship deck 733.
+  
+  Page the cave's entrances on `pf_tide_low?`; the bench calls `pf_tide_wait`. Both are built.
+- **Beats moved after their badges.** Built maps are named for every set-piece, including each Plate's sanctuary in
+  the §2 table.
+- **Roster fixes:** Reid's first battle is one Pokémon; Mila has Braviary; Roman's Weavile is the regular form.
+- **Reward fixes:** Gardevoirite and the Fairium Z stay where they're built.
+- **New §12:**
+  - every choice key;
+  - the Plates ledger and its Game Over;
+  - Roman's Clean Deal, Astrid's respect, outer autonomy and Tessa's split;
+  - the Ruin Route's Ch13–16;
+  - the Octave's eight places;
+  - levels for every new fight;
+  - the playable sections 6–10.
+  
+  The tallies are built as code too (`052_RebootTallies.rb`).
+- **Renamed:** Gym 2's Bug Catcher Hollis is now Hamish.
+
+If any of it doesn't fit your story, change it in the proposal and say so here. I'll follow it.

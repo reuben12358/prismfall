@@ -7895,7 +7895,7 @@ Pokemon = SEWADDLE,19
     EV = 0
 # Map 132 Loomhouse - Upper Lofts (after Badge 2)
 #-------------------------------
-[BUGCATCHER,Hollis]
+[BUGCATCHER,Hamish]
 LoseText = My spiders never lose in the lofts... usually.
 Pokemon = SPIDOPS,31
     Ability = INSOMNIA
@@ -7906,7 +7906,7 @@ Pokemon = SPINARAK,31
     Nature = ADAMANT
     IV = 8
 #-------------------------------
-[BUGCATCHER,Hollis,100]
+[BUGCATCHER,Hamish,100]
 LoseText = My spiders never lose in the lofts... usually.
 Pokemon = SPIDOPS,31
     Ability = INSOMNIA
@@ -7917,7 +7917,7 @@ Pokemon = SPINARAK,31
     Nature = ADAMANT
     IV = 20
 #-------------------------------
-[BUGCATCHER,Hollis,200]
+[BUGCATCHER,Hamish,200]
 LoseText = My spiders never lose in the lofts... usually.
 Pokemon = SPIDOPS,30
     Ability = INSOMNIA
