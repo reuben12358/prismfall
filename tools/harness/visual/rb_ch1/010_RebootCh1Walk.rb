@@ -35,6 +35,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     CHAIN_END = "/home/claude/prismfall_chain/rb_ch1_end.rxdata"   # the chapter chain: Ch2's walk starts here
     CHAIN2_END = "/home/claude/prismfall_chain/rb_ch2_end.rxdata"  # Ch3's walk starts here
     CHAIN3_END = "/home/claude/prismfall_chain/rb_ch3_end.rxdata"  # Ch4's walk starts here
+    CHAIN4_END = "/home/claude/prismfall_chain/rb_act1_end.rxdata" # the end of Act I: Act II's walk starts here
     STEP_VARS = [101, 102, 150, 313]          # + KESTREL_STAGE
     FLAGS = (101..115).to_a
     # choice rules: the first rule whose pattern matches one of the commands picks that command
@@ -64,6 +65,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         pick = i
       elsif (i = commands.index { |c| c.to_s =~ Act1::PICKS[0] })
         pick = i
+      elsif ENV["RB_SPLIT"] == "rush" && (i = commands.index { |c| c.to_s =~ /\ARush Plate Vault/ })
+        pick = i                                   # Ch4's split, the other half
       end
       Act1.choices << [commands[pick], $game_map&.map_id]
       DemoRun.log("choice #{pick}: #{commands[pick].inspect} of #{commands.map(&:to_s).inspect} (map #{$game_map&.map_id})")
@@ -109,7 +112,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
 
     def w_state
       return "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} ACT=#{$game_variables[101]} " \
-             "CH=#{$game_variables[102]} RB1=#{$game_variables[150]} RB2=#{$game_variables[151]} RB3=#{$game_variables[152]} AUD=#{$game_variables[313]} S195=#{$game_switches[195] ? 1 : 0} " \
+             "CH=#{$game_variables[102]} RB1=#{$game_variables[150]} RB2=#{$game_variables[151]} RB3=#{$game_variables[152]} RB4=#{$game_variables[153]} AUD=#{$game_variables[313]} S195=#{$game_switches[195] ? 1 : 0} " \
              "S101-115=#{Act1::FLAGS.map { |s| $game_switches[s] ? 1 : 0 }.join} badges=#{$player.badge_count rescue '?'}"
     end
 
@@ -459,8 +462,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       log("reboot ch1 walk boot ok; from=#{from.empty? ? 'NEW GAME' : from}")
       Graphics.transition(0)
       w_names                         # the installer's switch / variable names (System.rxdata in a shipped game)
-      if from == "ch2" || from == "ch3"   # a chapter's end save, loaded as a player would
-        Game.load(SaveData.read_from_file(from == "ch2" ? Act1::CHAIN_END : Act1::CHAIN2_END))
+      if %w[ch2 ch3 ch4].include?(from)   # a chapter's end save, loaded as a player would
+        Game.load(SaveData.read_from_file({ "ch2" => Act1::CHAIN_END, "ch3" => Act1::CHAIN2_END, "ch4" => Act1::CHAIN3_END }[from]))
         $game_system.map_interpreter.setup(nil, 0) if $game_system.map_interpreter.running?
         $map_factory.setup($game_map.map_id)
         $game_player.center($game_player.x, $game_player.y)
@@ -496,8 +499,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         it.setup(nil, 0)
       end
       w_run(30) { false }
-      order = %w[rb0 rb1 rb2 rb3 rb4 rb5 rb6 rb7 rb8 rb9 rb10 rb11]
-      start = from.empty? ? 0 : ({ "ch2" => order.index("rb5"), "ch3" => order.index("rb9") }[from] || order.index(from))
+      order = %w[rb0 rb1 rb2 rb3 rb4 rb5 rb6 rb7 rb8 rb9 rb10 rb11 rb12 rb13 rb14 rb15]
+      start = from.empty? ? 0 : ({ "ch2" => order.index("rb5"), "ch3" => order.index("rb9"), "ch4" => order.index("rb12") }[from] ||
+                                 order.index(from))
       upto = ENV["ACT1_UNTIL"].to_s          # ACT1_UNTIL=rb4: stop after that stretch (Chapter 1 only)
       last = upto.empty? ? order.length - 1 : order.index(upto)
       order[start..last].each do |c|
@@ -506,6 +510,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
           log("RESULT REBOOT CH2 DONE: #{w_state} battles=#{Act1.battles.length} secs=#{(System.uptime - @t0).round}")
           ok = Game.save(Act1::CHAIN2_END)
           log("RESULT chain save: #{Act1::CHAIN2_END} saved=#{ok} #{w_state}")
+        end
+        if c == "rb11" && !side? && (from.empty? || from =~ /\Ach[23]\z/ || from =~ /\Arb([5-9]|1[01])\z/) && ENV["RB_TESSA"].to_s.empty?
+          ok = Game.save(Act1::CHAIN3_END)
+          log("RESULT chain save: #{Act1::CHAIN3_END} saved=#{ok} #{w_state}")
         end
         next if c != "rb4" || !from.empty? || side?
         log("RESULT REBOOT CH1 DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
@@ -522,13 +530,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         log("done")
         return
       end
-      log("RESULT REBOOT CH3 DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
+      log("RESULT REBOOT ACT I DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
           "maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
       # a chapter's checkpoints come from a walk that started at the chapter before's end save, so a walk resumed from
       # one of them is still one player's game
-      if !side? && ENV["RB_TESSA"].to_s.empty? && (from.empty? || from =~ /\Ach[23]\z/ || from =~ /\Arb([5-9]|1[01])\z/)
-        ok = Game.save(Act1::CHAIN3_END)
-        log("RESULT chain save: #{Act1::CHAIN3_END} saved=#{ok} #{w_state}")
+      if !side? && ENV["RB_TESSA"].to_s.empty? && ENV["RB_SPLIT"].to_s.empty? && (from.empty? || from =~ /\Ach[234]\z/ || from =~ /\Arb\d+\z/)
+        ok = Game.save(Act1::CHAIN4_END)
+        log("RESULT chain save: #{Act1::CHAIN4_END} saved=#{ok} #{w_state}")
       end
       w_run(60, 60) { true }
       self.auto = false
@@ -812,6 +820,71 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         w_do("RB Packet Skipper", :use)          # Board. -> Saltmere harbour
         w_want("the Coastal Packet to Saltmere") { $game_map.map_id == 146 }
       end
+    end
+
+    #--- Chapter 4: the Lock Road, Lumen, Harlan backstage ------------------------------------------------------
+    def w_rb12
+      w_save("rb12")
+      w_go(160) if $game_map.map_id != 160
+      w_go(580, 592, 590, 581, 595, 594, 593, 582, 180)
+    end
+
+    def w_rb13
+      w_save("rb13")
+      if side?
+        w_go(183)
+        w_do("RB Arcade Floor Manager", :use)
+        3.times { |i| w_do("RB Arcade Rotom #{i + 1}", :use) }
+        w_do("RB Arcade Floor Manager", :use)
+        w_want("#18 the Arcade's Rotom (Light Clay)") { pfm?(:sq18_arcade_rotom_done) && $bag.has?(:LIGHTCLAY) }
+        w_go(180)
+      end
+      w_do("RB Gym gate", :touch)                # shut: Rook's up the Spire (the strip turns you back)
+      w_want("the Circuit Gym shut before Harlan") { $game_map.map_id == 180 && $game_variables[153] == 0 }
+      w_go(185, 186)
+      w_do("RB Harlan", :use)
+      w_want("Harlan and Zygarde 10% (V153 1)") { $game_variables[153] >= 1 }
+    end
+
+    #--- Gym 4 (puzzles/circuit.py: 190 node 5,9 > node 13,9; 191 node 6,15 > node 21,10 > node 11,10;
+    #    192 dock > recall > turn c x2 > dock > recall; 193 splice) ------------------------------------------------
+    def w_rb14
+      w_save("rb14")
+      w_go(185, 180, 190)
+      w_do("Node 5,9"); w_do("Node 13,9")
+      w_go(191)
+      w_do("Node 6,15"); w_do("Node 21,10"); w_do("Node 11,10")
+      w_go(192)
+      sock = [[7, 16], [8, 17]]
+      w_do("Socket", from: sock); w_do("Socket", from: sock)
+      w_do("Node 17,16"); w_do("Node 17,16")
+      w_do("Socket", from: sock); w_do("Socket", from: sock)
+      w_go(193)
+      w_do("Splice node")
+      w_do("RB Rook")
+      w_want("Gym 4 (badge 4, V153 2)") { $player.badge_count >= 4 && $game_variables[153] >= 2 }
+      w_go(192, 191, 190, 180)
+      w_wait("the blackout and the split (V153 3)") { $game_variables[153] >= 3 }
+      w_settle
+      w_want(":ch4_lumen_split (#{ENV['RB_SPLIT'] || 'hold_square'})") do
+        Prismfall::Choices.get(:ch4_lumen_split) == (ENV["RB_SPLIT"] == "rush" ? :rush_vault : :hold_square)
+      end
+    end
+
+    #--- the vault, the night, the morning, the end of Act I -------------------------------------------------------
+    def w_rb15
+      w_save("rb15")
+      w_do("RB League Field Medic", :use) if side?
+      w_drive("the Spire's service lift", 30000, want_map: [952]) { { [85, 13] => [:here, nil] } }
+      w_wait("the vault, the tag battle beside Rook, the night over") { pfm?(:rb_ch4_night_over) && $game_map.map_id == 182 }
+      w_settle
+      w_wait("Reid in the Center") { pfm?(:rb_ch4_reid_bench) }
+      w_go(180)
+      w_wait("the morning: Roman, Orin's airship, Tessa; END OF ACT I (V101 2, V102 5)", 30000) do
+        $game_variables[153] >= 4 && $game_variables[101] >= 2 && $game_variables[102] >= 5
+      end
+      w_settle
+      w_want("the Brass Road west open") { w_exits(612).length > 0 }
     end
 
     # RB_SIDE=1: the side content too (#3, #5, #7, #8, J0, Octave #1); such a walk writes no chain save

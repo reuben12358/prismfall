@@ -1155,3 +1155,923 @@ events:
     - You're quiet, though. Like a room with the door shut. ...Sorry. That's a strange thing to say.
     - script: Prismfall::FamiliarFaces.meet(:ilsa)
   story: familiar_faces_ilsa
+- type: event
+  name: RB Gym gate
+  at:
+  - 14
+  - 23
+  pages:
+  - commands:
+    - Rook's up at the Meridian Spire this afternoon—Exhibition preview. Gym's shut till he's back!
+    - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 1
+    through: true
+  story: reboot_ch4
+- type: event
+  name: RB Blackout
+  at:
+  - 1
+  - 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - tone:
+      - -255
+      - -255
+      - -255
+      - 0
+      - 12
+    - wait: 12
+    - transfer:
+        map: 180
+        x: 46
+        y: 30
+        dir: up
+    - wait: 6
+    - tone:
+      - -30
+      - -30
+      - -10
+      - 10
+      - 16
+    - wait: 20
+    - se: PC close
+    - tone:
+      - -50
+      - -50
+      - -38
+      - 20
+      - 8
+    - wait: 16
+    - se: PC close
+    - tone:
+      - -82
+      - -82
+      - -60
+      - 28
+      - 12
+    - wait: 12
+    - se: Cries/MAGNEMITE
+    - 'Mina: Reid! The lights—something''s shaking under the street!'
+    - '\pf[ROOK,angry]Rook: Everybody off the tram tracks! Someone just tripped the deep-vault breakers under the Spire!'
+    - '\pf[TESSA,shocked]Tessa: ...The Lumen Exhibition pull.'
+    - '\pf[MILA,angry]Mila: Wait—you knew?! Never mind, half the square''s boxed in by panicked Electric-types!'
+    - '\pf[ROOK,serious]Rook: Listen tight! That breach isn''t a grid fault—somebody''s cutting straight into Plate Vault
+      952!'
+    - 'Rook: Mila, Tessa—can you hold the east alley so civilians get clear of the sparking wilds?'
+    - '\pf[MILA,serious]Mila: Count on it! Come on, Mudsdale—nobody gets left behind in this dark!'
+    - '\pf[TESSA,serious]Tessa: Right behind you. Watch the west fountain, Reid!'
+    - move:
+        who: RB Mila (night)
+        route:
+        - through_on
+        - right
+        - right
+        - right
+        - opacity: 0
+        wait: false
+    - move:
+        who: RB Tessa (night)
+        route:
+        - through_on
+        - right
+        - right
+        - right
+        - opacity: 0
+        wait: true
+    - '\pf[ROOK,serious]Rook: I need ONE trainer down in Plate Vault 952 with me right now—and ONE holding Mina''s side of
+      the square!'
+    - '\pf[REID,serious]Reid: You call it, \PN! Whichever post you don''t take, I''ve got covered!'
+    - choices:
+      - Hold Mina's square with the civilians.
+      - Rush Plate Vault 952 with Rook.
+      branches:
+      - - script: pf_choose(:ch4_lumen_split, :hold_square)
+        - '\pf[REID,serious]Reid: Got it! Stay with \PN, Mina—I''ll beat those thieves straight to the vault door!'
+        - 'Mina: Reid, wait for Warden Rook! Don''t run ahead by yourself!'
+        - '\pf[REID,happy]Reid: Hey—when have I ever lost a sprint? Right behind you, Rook!'
+        - move:
+            who: RB Reid (night)
+            route:
+            - through_on
+            - up
+            - up
+            - up
+            - up
+            - opacity: 0
+            wait: true
+      - - script: pf_choose(:ch4_lumen_split, :rush_vault)
+        - '\pf[REID,serious]Reid: Good! Go shut ''em down with Rook—I''m not letting a single thing touch Mina or this square!'
+        - 'Mina: Be careful, \PN! Bring the lights back on!'
+        - '\pf[ROOK,serious]Rook: On my heel, \PN! Service lift''s still running on backup cells—MOVE!'
+      cancel: 1
+    - move:
+        who: RB Rook (night)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - var:
+      - RB_CH4_STEP
+      - 3
+    trigger: autorun
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 2
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 3
+  story: reboot_ch4
+- type: event
+  name: RB Night tone
+  at:
+  - 2
+  - 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'
+    - tone:
+      - -82
+      - -82
+      - -60
+      - 28
+      - 12
+    - wait: 200
+    trigger: parallel
+    move: fixed
+  story: reboot_ch4
+- type: event
+  name: RB Reid (night)
+  at:
+  - 46
+  - 27
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: REID
+      dir: down
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 2
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 3
+  story: reboot_ch4
+- type: event
+  name: RB Mina (night)
+  at:
+  - 45
+  - 27
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: MINA
+      dir: down
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 2
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 3
+  story: reboot_ch4
+- type: event
+  name: RB Tessa (night)
+  at:
+  - 48
+  - 27
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: TESSA
+      dir: left
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 2
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 3
+  story: reboot_ch4
+- type: event
+  name: RB Mila (night)
+  at:
+  - 49
+  - 26
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: MILA
+      dir: left
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 2
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 3
+  story: reboot_ch4
+- type: event
+  name: RB Rook (night)
+  at:
+  - 47
+  - 24
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: ROOK
+      dir: down
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 2
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 3
+  story: reboot_ch4
+- type: event
+  name: RB League Field Medic
+  at:
+  - 48
+  - 26
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'
+    - 'League Field Medic: Grid''s down across the whole Concourse—don''t try walking into trouble with tired partners!'
+    - 'League Field Medic: Hold still two seconds. Let me get your whole team back to full strength.'
+    - se: Heal
+    - heal: true
+    - 'League Field Medic: All patched up. Stay sharp out there!'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: NPC 26
+      dir: down
+  story: reboot_ch4
+- type: event
+  name: RB Spire lift
+  at:
+  - 85
+  - 13
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:rb_ch4_vault)'
+      then:
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then:
+        - se: Anim/Thunderbolt
+        - '\pf[ROOK,angry]Rook: \PN! Reid went through the vault hatch alone! Get down here NOW!'
+      - se: Door enter
+      - tone:
+        - -255
+        - -255
+        - -255
+        - 0
+        - 20
+      - wait: 24
+      - transfer:
+          map: 952
+          x: 12
+          y: 17
+          dir: up
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 3
+    through: true
+  story: reboot_ch4
+- type: event
+  name: RB Dark doors 1
+  at:
+  - 25
+  - 46
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'
+    - if: '!pfm?(:sq18_arcade_rotom_done)'
+      then:
+      - The doors are dark. Only emergency lamps glow behind the glass.
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_ch4
+- type: event
+  name: RB Dark doors 2
+  at:
+  - 40
+  - 46
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'
+    - if: '!pfm?(:sq18_arcade_rotom_done)'
+      then:
+      - The doors are dark. Only emergency lamps glow behind the glass.
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_ch4
+- type: event
+  name: RB Reid swept (square)
+  at:
+  - 3
+  - 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square) && choice(:ch4_lumen_split) == :rush_vault'
+    - if: '!pfm?(:rb_ch4_square)'
+      then:
+      - tone:
+        - -82
+        - -82
+        - -60
+        - 28
+        - 0
+      - wait: 10
+      - se: Anim/Thunderbolt
+      - '\pf[REID,angry]Reid: Stop right there! You''re not walking through this square with Lumen''s power!'
+      - 'Mina: Reid—wait for \PN and Warden Rook!'
+      - '\pf[REID,serious]Reid: Stay behind me, Mina! I promised I''d hold this post!'
+      - '\pf[ILANA,neutral]Ilana: Move aside, child. You are out of your depth.'
+      - se: Battle recall
+      - wait: 18
+      - se: Battle recall
+      - wait: 18
+      - se: Battle recall
+      - 'Mina: Reid—stop, please! Litleo can''t stand up—!'
+      - '\pf[REID,panic]Reid: ...No. No, I''m—I had four badges'' worth of training—how did I not even take ONE—?!'
+      - '\pf[ILANA,neutral]Ilana: You stood in the doorway. That''s all it took.'
+      - se: Cries/MILOTIC
+      - move:
+          who: RB Ilana (square)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - opacity: 0
+          wait: true
+      - script: pfm_set(:rb_ch4_square)
+      - script: $game_map.need_refresh = true
+      - tone:
+        - -255
+        - -255
+        - -255
+        - 0
+        - 20
+      - wait: 24
+      - script: pfm_set(:rb_ch4_night_over)
+      - transfer:
+          map: 182
+          x: 12
+          y: 15
+          dir: up
+    trigger: autorun
+    move: fixed
+  story: reboot_ch4
+- type: event
+  name: RB Reid (square)
+  at:
+  - 46
+  - 27
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square)'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: REID
+      dir: up
+  story: reboot_ch4
+- type: event
+  name: RB Mina (square)
+  at:
+  - 45
+  - 27
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square)'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: MINA
+      dir: up
+  story: reboot_ch4
+- type: event
+  name: RB Ilana (square)
+  at:
+  - 46
+  - 25
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square)'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: ILANA
+      dir: down
+  story: reboot_ch4
+- type: event
+  name: RB Morning after
+  at:
+  - 4
+  - 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:rb_ch4_reid_bench)'
+    - if: $game_variables[153] < 4
+      then:
+      - wait: 10
+      - '\pf[ROMAN,deadpan]Roman: Four rookies and a Gym Leader, and two thieves still walked out with what they came for.'
+      - 'Roman: Don''t look at me like that. I''m not blaming you for being weak—you''re four badges in.'
+      - '\pf[ROMAN,neutral]Roman: I''m blaming whoever told your friend inside that enthusiasm beats preparation.'
+      - 'Roman: Roman. Heading west onto the Brass Road toward Duneholt.'
+      - '\pf[ROMAN,smug]Roman: If you''re still walking this circuit next week, \PN, don''t bring speeches. Bring six real
+        Pokémon.'
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          - left
+          - opacity: 0
+          wait: true
+      - se: Fly
+      - wait: 20
+      - move:
+          who: RB Orin (airship)
+          route:
+          - opacity: 255
+          wait: true
+      - '\pf[ORIN,neutral]Orin: Warden Rook. Citizens of Lumen. Our generators are wired to every clinic and housing block.'
+      - 'Orin: Last night proves one hard truth: Velmora''s old sanctuaries can no longer sit unguarded.'
+      - 'Orin: Tomorrow I am asking Crownhaven''s Council to charter an Emergency Safety Mandate.'
+      - 'Orin: No city in Velmora should ever wake up in the dark again.'
+      - '\pf[MILA,neutral]Mila: ...Well. At least somebody in Crownhaven actually showed up with real lamps instead of letters.'
+      - if: pf_chose?(:tessa_ch2, :ledger)
+        then:
+        - '\pf[TESSA,shocked]Tessa: ...\PN. Look at the crate beside his boot.'
+        - 'Tessa: Same Directorate wax crest. Same ink stamp as the resonance cages in Gossamer Wood.'
+        - '\pf[TESSA,serious]Tessa: The man handing out emergency lamps is the exact man who paid to steal the Zap Plate.'
+        else:
+        - se: Cries/MILOTIC
+        - '\pf[TESSA,shocked]Tessa: ...\PN. Don''t move. Look at the ramp.'
+        - 'Tessa: That Milotic—that''s the exact Pokémon that threw up the mist in Gossamer Wood when Vex ambushed me.'
+        - '\pf[TESSA,serious]Tessa: The woman who tore Reid apart last night just stepped off Director Orin Vey''s relief
+          ship.'
+      - '\pf[TESSA,serious]Tessa: Say nothing out loud—half this square is cheering for him right now.'
+      - 'Tessa: Nobody''s going to believe four rookies without proof that holds up in Crownhaven.'
+      - '\pf[TESSA,neutral]Tessa: Next road west leads to Duneholt—where those strange Unown rubbings point.'
+      - 'Tessa: We keep climbing, find out why Orin''s pulling these Plates, and refuse to let him write the ending.'
+      - var:
+        - RB_CH4_STEP
+        - 4
+      - tone:
+        - -255
+        - -255
+        - -255
+        - 0
+        - 20
+      - wait: 24
+      - script: pfm_card(:PF_RB_ACT1_END, "END OF ACT I", "Before the Ice Breaks")
+      - var:
+        - STORY_ACT
+        - 2
+      - var:
+        - STORY_CHAPTER
+        - 5
+      - tone:
+        - 0
+        - 0
+        - 0
+        - 0
+        - 30
+    trigger: autorun
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 4
+  story: reboot_ch4
+- type: event
+  name: RB Roman
+  at:
+  - 28
+  - 46
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:rb_ch4_reid_bench)'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: ROMAN
+      dir: left
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 4
+  story: reboot_ch4
+- type: event
+  name: RB Orin (airship)
+  at:
+  - 24
+  - 48
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:rb_ch4_reid_bench)'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: ORIN
+      dir: up
+      opacity: 0
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 4
+  story: reboot_ch4
+- type: event
+  name: RB Tessa (morning)
+  at:
+  - 23
+  - 46
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:rb_ch4_reid_bench)'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: TESSA
+      dir: right
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 4
+  story: reboot_ch4
+- type: event
+  name: RB Mila (morning)
+  at:
+  - 27
+  - 47
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:rb_ch4_reid_bench)'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: MILA
+      dir: left
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH4_STEP
+      - 4
+  story: reboot_ch4
+- type: event
+  name: RB To the Meridian Mainline 32
+  at:
+  - 0
+  - 32
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - se: Door exit
+    - tone:
+      - -255
+      - -255
+      - -255
+      - 0
+      - 10
+    - wait: 10
+    - transfer:
+        map: 612
+        x: 57
+        y: 61
+        dir: up
+    - tone:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 10
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - STORY_CHAPTER
+      - 5
+  story: reboot_ch4
+- type: event
+  name: RB To the Meridian Mainline 33
+  at:
+  - 0
+  - 33
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - se: Door exit
+    - tone:
+      - -255
+      - -255
+      - -255
+      - 0
+      - 10
+    - wait: 10
+    - transfer:
+        map: 612
+        x: 57
+        y: 61
+        dir: up
+    - tone:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 10
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - STORY_CHAPTER
+      - 5
+  story: reboot_ch4
+- type: event
+  name: RB To the Meridian Mainline 34
+  at:
+  - 0
+  - 34
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - se: Door exit
+    - tone:
+      - -255
+      - -255
+      - -255
+      - 0
+      - 10
+    - wait: 10
+    - transfer:
+        map: 612
+        x: 57
+        y: 61
+        dir: up
+    - tone:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 10
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - STORY_CHAPTER
+      - 5
+  story: reboot_ch4
+- type: event
+  name: RB To the Meridian Mainline 35
+  at:
+  - 0
+  - 35
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - se: Door exit
+    - tone:
+      - -255
+      - -255
+      - -255
+      - 0
+      - 10
+    - wait: 10
+    - transfer:
+        map: 612
+        x: 57
+        y: 61
+        dir: up
+    - tone:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 10
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - STORY_CHAPTER
+      - 5
+  story: reboot_ch4
+- type: event
+  name: RB To the Meridian Mainline 36
+  at:
+  - 0
+  - 36
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - se: Door exit
+    - tone:
+      - -255
+      - -255
+      - -255
+      - 0
+      - 10
+    - wait: 10
+    - transfer:
+        map: 612
+        x: 57
+        y: 61
+        dir: up
+    - tone:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 10
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - STORY_CHAPTER
+      - 5
+  story: reboot_ch4
+- type: event
+  name: RB To the Meridian Mainline 37
+  at:
+  - 0
+  - 37
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - se: Door exit
+    - tone:
+      - -255
+      - -255
+      - -255
+      - 0
+      - 10
+    - wait: 10
+    - transfer:
+        map: 612
+        x: 57
+        y: 61
+        dir: up
+    - tone:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 10
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - STORY_CHAPTER
+      - 5
+  story: reboot_ch4

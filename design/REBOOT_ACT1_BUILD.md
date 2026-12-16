@@ -103,6 +103,12 @@ skippers, Saltmere harbour (146) and Ebbmouth (160). Walked by the same walker, 
 | 3.7 | 174 (built) | | Marisol; Badge 3 sails the Packet | Gym 3 (built) | |
 
 ### Chapter 4: the Lock Road and Lumen (cap 40, the end of Act I)
+**Built 2026-12-16** from Gemini's script: `mapgen/layouts/story_reboot_ch4.py` (186 Harlan, 185 the Gala lift, 193 Rook's
+gym event, 183 #18, 180 the gym door, the blackout and the split, the Field Medic, the dark Center and Arcade, Reid swept
+in the square, the morning and the Brass Road exits, 952 the vault and the tag battle beside Rook, 182 Reid in the
+Center). Retired events in 053's RETIRED (the old Chapters 5–6 on the Lock Road and in Lumen). The act-end card is
+`:PF_RB_ACT1_END` (053). Walked by the same walker, legs rb12–rb14 (`ACT1_FROM=ch4`; `RB_SPLIT=rush` for the other half
+of the split).
 
 | # | Map | Trigger | Scene | Battle / choice | Replaces |
 |---|---|---|---|---|---|

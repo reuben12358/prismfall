@@ -82,7 +82,26 @@ module Prismfall
               "Lock-keeper (morning)"],
       161 => ["Professor Larch", "Larch's Tide Tables", "Center (the night)", "Gale Post desk"],
       164 => ["Reyes kitchen (night)", "Marisol (kitchen)", "Cellar door"],
-      167 => ["The Strike Vote", "Wenlow (tide-flat)", "Happiny (tide-flat)", "Stranded Wailmer Calf"]
+      167 => ["The Strike Vote", "Wenlow (tide-flat)", "Happiny (tide-flat)", "Stranded Wailmer Calf"],
+      # Chapter 4 (story/53_REBOOT_SCRIPT_CH4.md, mapgen/layouts/story_reboot_ch4.py). The old Chapters 5-6 (CH5_STEP,
+      # V125) on the Lock Road and in Lumen: Teo on the channel, the arrival narrations, Juno's letter and the Four
+      # Ways, the NULL scanner at the West Gate, Rook's stream in the Lowlight, the Tenth Year Gala, the Shatter and
+      # Larch at 3 a.m. The Circuit Gym's door, the Gala lift, Rook's gym event and the Brass Road exits come back as RB
+      # events on the reboot's steps.
+      580 => ["Teo on the Channel 1", "Teo on the Channel 2", "Teo on the Channel 3"],
+      590 => (1..10).map { |i| "Brassfall Arrival #{i}" },
+      591 => ["Gale Post Clerk"],
+      594 => ["Juno (Four Ways)"],
+      595 => ["First View of the Crownwall 1", "First View of the Crownwall 2", "First View of the Crownwall 3"],
+      582 => ["Scanner", "Meridian Security"],
+      180 => ["Arrival", "Gym sign", "Gym attendant"] + (32..37).map { |y| "To the Meridian Mainline #{y}" },
+      181 => ["Rook", "Director", "Boom operator"],
+      182 => ["Gale Post desk"],
+      185 => ["Gala door"],
+      186 => ["Replica", "Larch (gala)", "Voss", "Valen", "Lucent Scholar", "Calla", "Rook (gala)", "Juno (gala)", "Hollis",
+              "Quent", "Thistle (raid)", "Cowl 1", "Councillor Sallow", "Cowl 2", "Service lift", "The Tenth Year Gala"],
+      193 => ["Rook"],
+      952 => ["Larch (3 a.m.)", "Cradle", "Mourner", "The Shatter"]
     }
 
     # The reboot's choice keys (PROPOSAL Rev 2.1 s12.1); the tallies (052) read them.
@@ -153,6 +172,11 @@ module Prismfall
         text "MEANWHILE \u2014 GOSSAMER WOOD"
         title "TESSA"
       end
+      Prismfall::Cutscene.define(:PF_RB_ACT1_END) do        # Ch4 4.8: the end of the reboot's Act I
+        background :color, color: [0, 0, 0]
+        title "END OF ACT I"
+        text "Before the Ice Breaks"
+      end
     end
 
     def self.act1?
@@ -193,11 +217,13 @@ end
 # Gym 1 (Dorian) ends Chapter 1's main line: RB_CH1_STEP 8 -> 9 (the Tide Stone choice made, the badge won).
 # Gym 2 (Tamsin) moves Chapter 2 on: RB_CH2_STEP 4 -> 5 (Tessa's section played, the badge won).
 # Gym 3 (Marisol) ends Chapter 3: RB_CH3_STEP 3 -> 4 and V102 STORY_CHAPTER 4 (the script's 3.7).
+# Gym 4 (Rook): RB_CH4_STEP 1 -> 2; the Concourse goes dark for the blackout (story_reboot_ch4.py).
 EventHandlers.add(:prismfall_badge_awarded, :prismfall_story_reboot,
   proc { |n|
     next if !Prismfall::Reboot.act1? || !$game_variables
     $game_variables[150] = 9 if n == 1 && $game_variables[150] >= 8
     $game_variables[151] = 5 if n == 2 && $game_variables[151] >= 4      # Gym 2 (Tamsin): Ch2 step 4 -> 5
+    $game_variables[153] = 2 if n == 4 && $game_variables[153] >= 1      # Gym 4 (Rook): Ch4 step 1 -> 2, the blackout
     if n == 3 && $game_variables[152] >= 3                               # Gym 3 (Marisol): Ch3 step 3 -> 4, Chapter 4
       $game_variables[152] = 4
       $game_variables[102] = 4 if $game_variables[102] < 4                # (its card waits until the player is free)

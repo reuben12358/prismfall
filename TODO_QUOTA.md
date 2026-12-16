@@ -32,6 +32,9 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   side: #9, the wreckers' cache (at night), #13, #12). Chain save `rb_ch2_end.rxdata`.
   **Chapter 3 done 2026-12-16** (`story_reboot_ch3.py`, walked from Chapter 2's end save through Gym 3 to Chapter 4,
   `ACT1_FROM=ch3`; side: #14, #15, #17, #16, #1, #4 and the Coastal Packet). Chain save `rb_ch3_end.rxdata`.
+  **Chapter 4 done 2026-12-16: the reboot's Act I plays to its end** (`story_reboot_ch4.py`, walked from Chapter 3's end
+  save through Harlan, Gym 4, the blackout, the vault and the morning to END OF ACT I, V101 2 / V102 5, `ACT1_FROM=ch4`;
+  both halves of the split walked; side: #18, the Field Medic). Chain save `rb_act1_end.rxdata`.
 - [ ] The cut-over: retire the old Act I events (the build sheet's table) and re-key Cap Lock's quests to the new chapters.
 - [ ] Interlude loadouts 7–10 (wait for the characters' art and classes).
 - [ ] Acts II–V build sheets, after Act I is walked.

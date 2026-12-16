@@ -148,3 +148,35 @@ events:
   at: [10, 19]
   to: {map: 192, x: 21, y: 6, dir: down}
   se: Door exit
+- type: event
+  name: RB Rook
+  pages:
+  - commands:
+    - '\pf[ROOK,happy]Rook: Welcome to the stream! Chat, say hi to the challenger!'
+    - 'Rook: Chat says hi. Chat says you look tired. Chat says drink water.'
+    - '\pf[ROOK,smug]Rook: Chat also says I''m gonna sweep you six-nil.'
+    - '\pf[ROOK,neutral]Rook: Chat says you''re cute. Chat also says you''re gonna lose. Chat''s wrong a lot. Let''s see which bit.'
+    - '\pf[ROOK,happy]Rook: Neon Grid''s live! Every circuit in this room is on my side. Stay charged, Lumen!'
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_ROOK), double: false)'
+      then:
+      - '\pf[ROOK,deadpan]Rook: ...Chat is now saying they "always believed in the challenger".'
+      - '\pf[ROOK,angry]Rook: You LIARS! I have the LOGS!'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_ROOK))'}
+      - '\pf[ROOK,shocked]Rook: Whoa. WHOA. Rotom, get that. GET THAT.'
+      - '\pf[ROOK,happy]Rook: Is that a special edition? Chat wants one. Chat wants six.'
+      - {script: 'pbReceiveItem(:TM57)'}
+      - {script: 'pbReceiveItem(:TM70)'}
+      - '\pf[ROOK,neutral]Rook: Charge Beam: builds spark while you stay on the offensive. Flash, so you can see in the places I can''t. And that badge means Pokémon
+        up to level forty-four''ll heed you.'
+      - selfswitch: [A, true]
+      else: ['Rook: The comeback arc! Chat LOVES a comeback arc!']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ROCKER, dir: down}
+  - commands: ['\pf[ROOK,happy]Rook: Badge looks good on you. Rest up tonight, yeah?']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ROCKER, dir: down}
+    cond: {self: A}
+  at: [10, 7]
+  story: reboot_ch4

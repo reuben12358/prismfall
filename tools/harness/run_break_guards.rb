@@ -464,6 +464,30 @@ basins = rb_ev.call(174, "Back to the Basins")
 check("the Warden's Pool lets you out to the quay after Badge 3 on either story",
       basins && basins["pages"].any? { |pg| (pg["commands"] || []).first == { "comment" => "Condition: badges >= 3" } })
 
+# --- 13. Chapter 4 of the reboot (story_reboot_ch4.py): the end of Act I -----------------------------------------------
+RB.act1 = true
+$player.badges = Array.new(18, false)
+$game_variables[153] = 1
+Prismfall.award_badge(4, false)
+check("Gym 4 on the reboot moves RB_CH4_STEP 1 -> 2 (the blackout)", $game_variables[153] == 2)
+$game_variables[153] = 0
+$player.badges = Array.new(18, false)
+Prismfall.award_badge(4, false)
+check("  and not before Harlan (step 0 stays 0)", $game_variables[153] == 0)
+RB.act1 = false
+$game_variables[153] = 0
+$player.badges = Array.new(18, false)
+check("the reboot's Ch4 choice is registered (:ch4_lumen_split: :hold_square / :rush_vault)",
+      Prismfall::Narrative::CHOICES[:ch4_lumen_split] &&
+        Prismfall::Narrative::CHOICES[:ch4_lumen_split][:values] == [:hold_square, :rush_vault])
+rook = rb_ev.call(193, "RB Rook")
+check("Rook's reboot gym event keeps the badge and drops the old Act I (Larch, Juno, the gala, CH5_STEP)",
+      rook && rook.to_s.include?("award_badge(pfm_gym(:LEADER_ROOK))") &&
+        !rook.to_s.include?("LARCH") && !rook.to_s.include?("JUNO") && !rook.to_s.include?("CH5_STEP") && rook.to_s !~ /gala/i)
+west = rb_ev.call(180, "RB To the Meridian Mainline 34")
+check("the Brass Road west opens with Act II (STORY_CHAPTER 5)",
+      west && west["pages"].any? { |pg| pg["cond"] == { "var" => ["STORY_CHAPTER", 5] } && pg["commands"].to_s.include?("612") })
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

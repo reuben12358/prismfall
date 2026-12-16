@@ -2492,3 +2492,48 @@ gate welcome, the eel stall, the strike vote, the Night the Ebb Stopped and its 
 the Reyes kitchen, and the tide-flat calf. The Tidelock door and the towpath gates come back as RB events. The full list,
 and the flavour events with old lines for you, are in
 `2026-12-15_story-reboot-act1-to-3/CH3_OLD_LINES.md`.
+
+
+## 2026-12-16 (Claude): Chapter 4 of the reboot is built: Act I ends in Lumen
+
+`mapgen/layouts/story_reboot_ch4.py` lays your Chapter 4 script on Lumen and the vault, covering scenes 4.1–4.8:
+- Harlan and Zygarde 10% backstage (186).
+- Rook's gym (193).
+- The Arcade's Rotom (183, #18).
+- The blackout and the split on the Concourse (180).
+- Plate Vault 952 and the tag battle beside Rook.
+- Reid swept in the square or at the vault, depending on `:ch4_lumen_split`.
+- Reid in the Center (182).
+- Roman, Orin's airship and Tessa's proof (`:tessa_ch2`).
+- END OF ACT I, then `STORY_ACT` 2 and `STORY_CHAPTER` 5, and the Brass Road west to 612 opens.
+
+The walker plays it from Chapter 3's end save (`ACT1_FROM=ch4`), both halves of the split (`RB_SPLIT=rush` for the vault), the
+Field Medic and #18. Chain save: `rb_act1_end.rxdata`. Act II can start from there.
+
+**What I built where the script leaves a gap**
+- **The Circuit Gym is shut until Harlan's scene.** The gym attendant's note sends you up the Spire. Without it you
+  could skip Harlan, and the step after the badge would have nothing to wait on. The note is filler.
+- **After the split you walk yourself to the Spire's service lift (85,13).** It isn't a cut straight to the vault.
+  - This is what gives your League Field Medic (48,26) a use: he heals for free on the way.
+  - The Center and the Arcade stay dark unless #18 was done, as the script says #18 does. Their door notes are filler.
+  - With "hold the square", Rook's "Reid went through the vault hatch alone!" plays at the lift.
+- **With "rush the vault"**, after the fight Rook's "that service shaft vents straight into the Fountain Square!" cuts
+  to the square, and Reid is swept there (4.6b).
+- **The tag battle can be lost.** If you lose, Ilana and Vex leave with the Plate all the same, and the story goes on.
+  The loss lines are filler.
+- **The act-end card is `:PF_RB_ACT1_END`**: "END OF ACT I" / "Before the Ice Breaks" (053).
+- **Rook's gym event comes back as `RB Rook`.** It keeps your stream lines and the badge, but drops Larch, Juno and the
+  gala invitation (the tea-lady joke goes with Larch). His line after the battle is filler.
+
+**What's retired on a reboot save:** the old Chapters 5–6 on the Lock Road and in Lumen.
+- Teo on the channel.
+- The Brassfall and Crownwall narrations.
+- Juno's letter and the Four Ways.
+- The NULL scanner at the West Gate.
+- Rook's stream in the Lowlight.
+- The gala and its guests.
+- The Shatter, and Larch at 3 a.m.
+
+The full list, and the flavour events with old lines for you, is in
+`2026-12-15_story-reboot-act1-to-3/CH4_OLD_LINES.md`. Lumen's Meridian and Lattice signage is everywhere, so decide
+what the reboot's Lumen is run by.

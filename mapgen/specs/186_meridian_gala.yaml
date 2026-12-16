@@ -19,14 +19,8 @@ tileset: 60
 events:
 - type: warp
   name: Down to the lobby
-  at:
-  - 13
-  - 19
-  to:
-    map: 185
-    x: 12
-    y: 6
-    dir: down
+  at: [13, 19]
+  to: {map: 185, x: 12, y: 6, dir: down}
   se: Door exit
 - type: event
   name: The Tenth Year Gala
@@ -37,55 +31,37 @@ events:
   - commands:
     - raw:
       - 203
-      - - 8
-        - 3
-        - 3
-    - wait: 16
+      - [8, 3, 3]
+    - {wait: 16}
     - raw:
       - 203
-      - - 6
-        - 8
-        - 3
-    - wait: 30
-    - script: pfm_glow(-40, -40, -20, 10, 6)
+      - [6, 8, 3]
+    - {wait: 30}
+    - {script: 'pfm_glow(-40, -40, -20, 10, 6)'}
     - raw:
       - 203
-      - - 4
-        - 14
-        - 3
-    - wait: 30
-    - script: pfm_pan_home(30)
+      - [4, 14, 3]
+    - {wait: 30}
+    - {script: pfm_pan_home(30)}
     - '\pf[LARCH,deadpan]Larch: I was told "formal". This is my formal oilskin.'
-    - var:
-      - CH5_STEP
-      - 7
+    - var: [CH5_STEP, 7]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 7
-  at:
-  - 0
-  - 19
+      var: [CH5_STEP, 7]
+  at: [0, 19]
 - type: event
   name: Replica
   pages:
-  - commands:
-    - A golden Plate behind glass, turning. "THE ZAP PLATE (REPLICA)."
+  - commands: ['A golden Plate behind glass, turning. "THE ZAP PLATE (REPLICA)."']
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 25945
+    graphic: {sprite: '', dir: down, tile: 25945}
   - commands:
     - 'REPLICA: A golden Plate behind glass, turning. "THE ZAP PLATE (REPLICA). The original is kept safe by Meridian Concord."'
     - '\pf[LARCH,neutral]Larch: That''s a copy.'
@@ -93,158 +69,84 @@ events:
     - 'Larch: It''s been there seven years. Every lamp in this city drinks straight off it.'
     - move:
         who: Rook (gala)
-        route:
-        - through_on
-        - right
-        - right
-        - up
-        - up
-        - up
-        - turn_up
-        - through_off
+        route: [through_on, right, right, up, up, up, turn_up, through_off]
         wait: true
-    - wait: 70
-    - se: GUI storage put down
-    - wait: 16
+    - {wait: 70}
+    - {se: GUI storage put down}
+    - {wait: 16}
     - move:
         who: Rook (gala)
-        route:
-        - through_on
-        - down
-        - down
-        - down
-        - right
-        - right
-        - right
-        - right
-        - right
-        - right
-        - right
-        - right
-        - right
-        - right
-        - up
-        - up
-        - up
-        - up
-        - turn_down
-        - through_off
+        route: [through_on, down, down, down, right, right, right, right, right, right, right, right, right, right, up, up, up, up, turn_down, through_off]
         wait: false
     - '\pf[JUNO,sad]Juno: ...Did he know?'
     - '\pf[LARCH,sad]Larch: He knew. Since he was fourteen. That''s why he never stops talking.'
-    - script: 'pbSEPlay("Anim/HealBell", 80, 110)
+    - {script: 'pbSEPlay("Anim/HealBell", 80, 110)
 
-        pbBGMFade(1.0)'
-    - wait: 20
+        pbBGMFade(1.0)'}
+    - {wait: 20}
     - raw:
       - 203
-      - - 6
-        - 4
-        - 3
-    - wait: 10
+      - [6, 4, 3]
+    - {wait: 10}
     - move:
         who: Voss
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Valen
-        route:
-        - turn_right
+        route: [turn_right]
         wait: true
-    - wait: 20
-    - '\pf[VOSS,neutral]Voss: Ten years ago this spring we switched on the first Lattice in Lumen, and the Lowlight saw electric
-      light for the first time in its history.'
+    - {wait: 20}
+    - '\pf[VOSS,neutral]Voss: Ten years ago this spring we switched on the first Lattice in Lumen, and the Lowlight saw electric light for the first time in its history.'
     - 'Voss: I was a linesman once. I climbed those pylons in the rain. I know exactly what one lamp costs.'
-    - '\pf[VOSS,happy]Voss: They''ll tell you light is a gift. Light is work. Every lamp in this city was lit by someone who
-      was told to be grateful for the dark.'
-    - 'Voss: So I won''t ask you to be grateful tonight. I''ll ask you to look down, just once, at the city you built, and
-      be proud of it.'
-    - script: pbSEPlay("Anim/Applause", 80, 100)
+    - '\pf[VOSS,happy]Voss: They''ll tell you light is a gift. Light is work. Every lamp in this city was lit by someone who was told to be grateful for the dark.'
+    - 'Voss: So I won''t ask you to be grateful tonight. I''ll ask you to look down, just once, at the city you built, and be proud of it.'
+    - {script: 'pbSEPlay("Anim/Applause", 80, 100)'}
     - move:
         who: Juno (gala)
         route:
-        - jump:
-          - 0
-          - 0
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
+        - jump: [0, 0]
         wait: false
-    - wait: 40
+    - {wait: 40}
     - move:
         who: Larch (gala)
         route:
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
         wait: true
-    - script: pfm_pan_home(20)
+    - {script: pfm_pan_home(20)}
     - '\pf[VOSS,neutral]Voss: To ten years of light. And to the next hundred.'
-    - tone:
-      - -50
-      - -50
-      - -50
-      - 60
-      - 2
-    - wait: 4
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 2
-    - wait: 10
-    - tone:
-      - -50
-      - -50
-      - -50
-      - 60
-      - 2
-    - wait: 4
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 2
-    - script: pbBGMStop(0.2)
-    - wait: 20
+    - tone: [-50, -50, -50, 60, 2]
+    - {wait: 4}
+    - tone: [0, 0, 0, 0, 2]
+    - {wait: 10}
+    - tone: [-50, -50, -50, 60, 2]
+    - {wait: 4}
+    - tone: [0, 0, 0, 0, 2]
+    - {script: pbBGMStop(0.2)}
+    - {wait: 20}
     - Is that part of it?
-    - tone:
-      - -40
-      - -40
-      - -40
-      - 120
-      - 20
-    - script: pbSEPlay("Anim/Psych Up", 60, 40)
-    - wait: 24
+    - tone: [-40, -40, -40, 120, 20]
+    - {script: 'pbSEPlay("Anim/Psych Up", 60, 40)'}
+    - {wait: 24}
     - '\pf[JUNO,shocked]Juno: \PN. That''s the same — that''s the same—'
     - raw:
       - 203
-      - - 6
-        - 6
-        - 4
+      - [6, 6, 4]
     - raw:
       - 203
-      - - 2
-        - 3
-        - 4
-    - wait: 12
-    - se: Anim/Explosion1
-    - script: 'pfm_shake(6, 9, 16)
+      - [2, 3, 4]
+    - {wait: 12}
+    - {se: Anim/Explosion1}
+    - {script: 'pfm_shake(6, 9, 16)
 
-        pfm_flash(255, 240, 220, 6, 150)'
-    - script: pfm_event("Service lift").instance_variable_set(:@tile_id, 25936) rescue nil
+        pfm_flash(255, 240, 220, 6, 150)'}
+    - {script: 'pfm_event("Service lift").instance_variable_set(:@tile_id, 25936) rescue nil'}
     - move:
         who: Thistle (raid)
         route:
-        - graphic:
-          - trainer_HOLLOW_THISTLE
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [trainer_HOLLOW_THISTLE, 0, 4, 0]
+        - {opacity: 255}
         - through_on
         - left
         - left
@@ -259,12 +161,8 @@ events:
         who: Cowl 1
         route:
         - wait 8
-        - graphic:
-          - trainer_HOLLOW_GRUNT_M
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [trainer_HOLLOW_GRUNT_M, 0, 4, 0]
+        - {opacity: 255}
         - through_on
         - left
         - left
@@ -276,12 +174,8 @@ events:
         who: Cowl 2
         route:
         - wait 14
-        - graphic:
-          - trainer_HOLLOW_GRUNT_F
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [trainer_HOLLOW_GRUNT_F, 0, 4, 0]
+        - {opacity: 255}
         - through_on
         - left
         - left
@@ -289,14 +183,14 @@ events:
         - left
         - turn_left
         wait: true
-    - script: pfm_pan_home(24)
+    - {script: pfm_pan_home(24)}
     - '\pf[THISTLE,neutral]Thistle: Nobody move. Nobody is going to be hurt. We''re not here for you.'
     - 'Thistle: We''re here for what''s under your feet.'
     - move:
         who: Hollis
         route:
         - through_on
-        - speed: 5
+        - {speed: 5}
         - down
         - down
         - right
@@ -309,13 +203,13 @@ events:
         - down
         - down
         - down
-        - opacity: 0
+        - {opacity: 0}
         wait: false
     - move:
         who: Councillor Sallow
         route:
         - through_on
-        - speed: 5
+        - {speed: 5}
         - right
         - right
         - right
@@ -330,13 +224,13 @@ events:
         - down
         - down
         - down
-        - opacity: 0
+        - {opacity: 0}
         wait: false
     - move:
         who: Lucent Scholar
         route:
         - through_on
-        - speed: 5
+        - {speed: 5}
         - down
         - down
         - down
@@ -350,13 +244,13 @@ events:
         - down
         - down
         - down
-        - opacity: 0
+        - {opacity: 0}
         wait: false
     - move:
         who: Quent
         route:
         - through_on
-        - speed: 5
+        - {speed: 5}
         - down
         - down
         - left
@@ -374,29 +268,26 @@ events:
         - down
         - down
         - down
-        - opacity: 0
+        - {opacity: 0}
         wait: false
     - move:
         who: Voss
-        route:
-        - down
-        - turn_right
+        route: [down, turn_right]
         wait: false
-    - wait: 50
+    - {wait: 50}
     - '\pf[THISTLE,angry]Thistle: You. Briarwick. The one he looked at—'
     - '\pf[JUNO,angry]Juno: We''re not letting you.'
     - '\pf[THISTLE,sad]Thistle: Girl. You don''t know what you''re standing in front of.'
-    - script: setBattleRule("field", :NEON_GRID)
+    - {script: 'setBattleRule("field", :NEON_GRID)'}
     - if: pfm_lumen_tag([:RIVAL_JUNO, "Juno", 13], [:HOLLOW_THISTLE, "Thistle", 1], [:HOLLOW_GRUNT_M, "Pallbearer", 5])
       then:
       - '\pf[THISTLE,shocked]Thistle: ...Twice. Twice, now.'
-      - '\pf[THISTLE,neutral]Thistle: It doesn''t matter. We were never the ones who mattered tonight. He''s already down
-        there.'
+      - '\pf[THISTLE,neutral]Thistle: It doesn''t matter. We were never the ones who mattered tonight. He''s already down there.'
       - move:
           who: Thistle (raid)
           route:
           - through_on
-          - speed: 2
+          - {speed: 2}
           - left
           - left
           - left
@@ -405,14 +296,14 @@ events:
       - move:
           who: Cowl 1
           route:
-          - opacity: 0
+          - {opacity: 0}
           wait: false
       - move:
           who: Cowl 2
           route:
-          - opacity: 0
+          - {opacity: 0}
           wait: false
-      - wait: 30
+      - {wait: 30}
       - '\pf[THISTLE,sad,,Thistle (raid)]Thistle: Ask what''s in the vault. Ask why it''s warm.'
       - move:
           who: Thistle (raid)
@@ -425,51 +316,32 @@ events:
           - down
           - down
           - down
-          - opacity: 0
+          - {opacity: 0}
           wait: false
       - '\pf[JUNO,panic]Juno: "He"? Who''s "he"? \PN—'
       - raw:
         - 203
-        - - 6
-          - 6
-          - 3
+        - [6, 6, 3]
       - raw:
         - 203
-        - - 2
-          - 3
-          - 3
-      - script: pbSEPlay("Anim/Wind1", 50, 50)
-      - wait: 40
-      - script: pfm_pan_home(24)
+        - [2, 3, 3]
+      - {script: 'pbSEPlay("Anim/Wind1", 50, 50)'}
+      - {wait: 40}
+      - {script: pfm_pan_home(24)}
       - '\pf[JUNO,neutral]Juno: Go. GO. I''ll hold the lift. I''ll hold — I''ll hold everyone. I''m very good at holding people.'
-      - var:
-        - CH5_STEP
-        - 8
+      - var: [CH5_STEP, 8]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 25945
+    graphic: {sprite: '', dir: down, tile: 25945}
     cond:
-      var:
-      - CH5_STEP
-      - 7
-  - commands:
-    - The replica turns in its case. Nobody is looking at it any more.
+      var: [CH5_STEP, 7]
+  - commands: [The replica turns in its case. Nobody is looking at it any more.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 25945
+    graphic: {sprite: '', dir: down, tile: 25945}
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 13
-  - 5
+      var: [CH5_STEP, 8]
+  at: [13, 5]
 - type: event
   name: Voss
   pages:
@@ -477,47 +349,32 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[VOSS,happy]Voss: \PN. You came. I hoped you would. How are you finding the place? Honestly. Everyone tells me "wonderful"
-      and I can never tell if they mean it.'
-    - choices:
-      - It's wonderful.
-      - It's very bright.
-      - '...'
+    - '\pf[VOSS,happy]Voss: \PN. You came. I hoped you would. How are you finding the place? Honestly. Everyone tells me "wonderful" and I can never tell if they
+      mean it.'
+    - choices: [It's wonderful., It's very bright., '...']
       branches:
-      - - '\pf[VOSS,happy]Voss: You mean it. Good. I can tell, with you. I don''t know why.'
-      - - '\pf[VOSS,neutral]Voss: It is. Too bright, my mother used to say. She grew up downstairs. She said up here we''ve
-          forgotten what the dark is for.'
-      - - '\pf[VOSS,neutral]Voss: The quiet ones always see the most. Keep doing that.'
+      - ['\pf[VOSS,happy]Voss: You mean it. Good. I can tell, with you. I don''t know why.']
+      - ['\pf[VOSS,neutral]Voss: It is. Too bright, my mother used to say. She grew up downstairs. She said up here we''ve forgotten what the dark is for.']
+      - ['\pf[VOSS,neutral]Voss: The quiet ones always see the most. Keep doing that.']
       cancel: 3
     - '\pf[VOSS,neutral]Voss: How''s the badge case holding up? We had complaints about the hinges on that batch.'
-    - choices:
-      - It's fine.
-      - It sings.
+    - choices: [It's fine., It sings.]
       branches:
-      - - '\pf[VOSS,happy]Voss: Good. Good. Tell me if it ever does anything odd.'
-      - - '\pf[VOSS,neutral]Voss: ...Does it.'
-        - 'Voss: The brass does that, in the cold. Isenmar, wasn''t it? Lovely country. Terrible for brass.'
+      - ['\pf[VOSS,happy]Voss: Good. Good. Tell me if it ever does anything odd.']
+      - ['\pf[VOSS,neutral]Voss: ...Does it.', 'Voss: The brass does that, in the cold. Isenmar, wasn''t it? Lovely country. Terrible for brass.']
       cancel: 1
     - '\pf[VOSS,neutral]Voss: I have to go and make a speech. I hate making speeches. I''m very good at it, which is worse.'
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_GENTLEMAN
-      dir: down
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 21
-  - 6
+      var: [CH5_STEP, 8]
+  at: [21, 6]
 - type: event
   name: Valen
   pages:
@@ -527,294 +384,197 @@ events:
   - commands:
     - '\pf[VALEN,neutral]Valen: ...You''re the challenger. Four badges, as of this afternoon. The Accord keeps a list.'
     - 'Valen: Valen Corrigan. You''ll have seen my face on the posters. It''s older than that now.'
-    - choices:
-      - Sovereign.
-      - Why are you here?
-      - '...'
+    - choices: [Sovereign., 'Why are you here?', '...']
       branches:
-      - - '\pf[VALEN,neutral]Valen: "Valen" will do, in a room this loud.'
-      - - '\pf[VALEN,neutral]Valen: Because Lumen asked, and the Accord doesn''t refuse Lumen anything this year. Draw your
-          own conclusions. Quietly.'
-      - - '\pf[VALEN,neutral]Valen: Hm. Good. Most people talk at me as if I''m a statue that might answer.'
+      - ['\pf[VALEN,neutral]Valen: "Valen" will do, in a room this loud.']
+      - ['\pf[VALEN,neutral]Valen: Because Lumen asked, and the Accord doesn''t refuse Lumen anything this year. Draw your own conclusions. Quietly.']
+      - ['\pf[VALEN,neutral]Valen: Hm. Good. Most people talk at me as if I''m a statue that might answer.']
       cancel: 3
-    - script: pfm_face("Valen", :player)
-    - wait: 44
+    - {script: 'pfm_face("Valen", :player)'}
+    - {wait: 44}
     - move:
         who: Valen
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - wait: 10
+    - {wait: 10}
     - 'Valen: Enjoy the gala. These things end. They always end.'
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_GENTLEMAN
-      dir: up
+    graphic: {sprite: trainer_GENTLEMAN, dir: up}
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 4
-  - 7
+      var: [CH5_STEP, 8]
+  at: [4, 7]
 - type: event
   name: Calla
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - '\pf[CALLA,neutral]Calla: Oh — it''s you. From the dock. The... faulty unit.'
-    - '\pf[CALLA,panic]Calla: I mean the UNIT was faulty! Not you! You''re not faulty. You''re a guest.'
-    - '\pf[CALLA,neutral]Calla: Mr Voss asked me to make sure you had everything. Do you have everything? Please have everything.
-      It''s on my list.'
+  - commands: ['\pf[CALLA,neutral]Calla: Oh — it''s you. From the dock. The... faulty unit.', '\pf[CALLA,panic]Calla: I mean the UNIT was faulty! Not you! You''re
+        not faulty. You''re a guest.', '\pf[CALLA,neutral]Calla: Mr Voss asked me to make sure you had everything. Do you have everything? Please have everything.
+        It''s on my list.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_SCIENTIST
-      dir: down
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 19
-  - 9
+      var: [CH5_STEP, 8]
+  at: [19, 9]
 - type: event
   name: Quent
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - '\pf[QUENT,happy]Quent: Imelda! Imelda Larch! You CAME. They said you''d never come. I had a bet on.'
-    - '\pf[LARCH,deadpan]Larch: Percival.'
-    - '\pf[QUENT,smug]Quent: And you must be — oh! Oh, you''re the null reading. From the dock. I''ve seen the file. I''d
-      love a look at you sometime. Just a little look. No probes.'
-    - '\pf[LARCH,angry]Larch: Percival. Go away.'
-    - '\pf[LARCH,sad]Larch: The best student I ever had. I taught him that numbers don''t lie. I forgot to teach him that
-      people do.'
+  - commands: ['\pf[QUENT,happy]Quent: Imelda! Imelda Larch! You CAME. They said you''d never come. I had a bet on.', '\pf[LARCH,deadpan]Larch: Percival.', '\pf[QUENT,smug]Quent:
+        And you must be — oh! Oh, you''re the null reading. From the dock. I''ve seen the file. I''d love a look at you sometime. Just a little look. No probes.',
+      '\pf[LARCH,angry]Larch: Percival. Go away.', '\pf[LARCH,sad]Larch: The best student I ever had. I taught him that numbers don''t lie. I forgot to teach him
+        that people do.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_SCIENTIST
-      dir: left
+    graphic: {sprite: trainer_SCIENTIST, dir: left}
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 24
-  - 12
+      var: [CH5_STEP, 8]
+  at: [24, 12]
 - type: event
   name: Hollis
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - '\pf[HOLLIS,smug]Hollis: Chancellor Ambrose Hollis, the Accord''s humble administrator. You''re the challenger the Sovereign
-      keeps not looking at. How interesting.'
-    - 'Hollis: Do enjoy the champagne. It''s Meridian''s. Everything''s Meridian''s tonight. I find that very restful.'
+  - commands: ['\pf[HOLLIS,smug]Hollis: Chancellor Ambrose Hollis, the Accord''s humble administrator. You''re the challenger the Sovereign keeps not looking at.
+        How interesting.', 'Hollis: Do enjoy the champagne. It''s Meridian''s. Everything''s Meridian''s tonight. I find that very restful.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_GENTLEMAN
-      dir: down
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 7
-  - 12
+      var: [CH5_STEP, 8]
+  at: [7, 12]
 - type: event
   name: Councillor Sallow
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - '\pf[RENATA,neutral]Renata: Renata Sallow. The Sallow Line; you''ll have seen the Dauntless. The Chair and I sit on
-      the same Council and agree on nothing but the wine.'
-    - 'Renata: He''ll say something moving about light in a minute. Everyone will clap, and tomorrow he''ll own another city.
-      Clap anyway. I do.'
+  - commands: ['\pf[RENATA,neutral]Renata: Renata Sallow. The Sallow Line; you''ll have seen the Dauntless. The Chair and I sit on the same Council and agree on nothing
+        but the wine.', 'Renata: He''ll say something moving about light in a minute. Everyone will clap, and tomorrow he''ll own another city. Clap anyway. I do.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_LADY
-      dir: right
+    graphic: {sprite: trainer_LADY, dir: right}
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 3
-  - 14
+      var: [CH5_STEP, 8]
+  at: [3, 14]
 - type: event
   name: Lucent Scholar
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - 'Lucent Scholar: The Provost sent us in her place. She said she''d rather be "anywhere that isn''t a room with Him in
-      it". She didn''t say who Him was.'
+  - commands: ['Lucent Scholar: The Provost sent us in her place. She said she''d rather be "anywhere that isn''t a room with Him in it". She didn''t say who Him
+        was.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
+    graphic: {sprite: NPC 20, dir: down}
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 9
-  - 9
+      var: [CH5_STEP, 8]
+  at: [9, 9]
 - type: event
   name: Juno (gala)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - '\pf[JUNO,happy]Juno: I''ve had seven cakes. Uncle Rowan said all of them. I''m doing my best.'
-    - '\pf[JUNO,neutral]Juno: He''d hate this. He''d stand in the corner with a glass of water and tell the potted palm it
-      was being kept prisoner.'
+  - commands: ['\pf[JUNO,happy]Juno: I''ve had seven cakes. Uncle Rowan said all of them. I''m doing my best.', '\pf[JUNO,neutral]Juno: He''d hate this. He''d stand
+        in the corner with a glass of water and tell the potted palm it was being kept prisoner.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_RIVAL2
-      dir: down
+    graphic: {sprite: trainer_RIVAL2, dir: down}
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 16
-  - 10
+      var: [CH5_STEP, 8]
+  at: [16, 10]
 - type: event
   name: Rook (gala)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - '\pf[ROOK,happy]Rook: You came! Stand here. Smile at me. ...Not like that. Like you mean it. Chat''s watching. Chat''s
-      always watching.'
+  - commands: ['\pf[ROOK,happy]Rook: You came! Stand here. Smile at me. ...Not like that. Like you mean it. Chat''s watching. Chat''s always watching.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_ROCKER
-      dir: down
+    graphic: {sprite: trainer_ROCKER, dir: down}
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 10
-  - 10
+      var: [CH5_STEP, 8]
+  at: [10, 10]
 - type: event
   name: Larch (gala)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - '\pf[LARCH,deadpan]Larch: Come and look at the replica with me. Bring your eyes.'
+  - commands: ['\pf[LARCH,deadpan]Larch: Come and look at the replica with me. Bring your eyes.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_PROFESSOR
-      dir: down
+    graphic: {sprite: trainer_PROFESSOR, dir: down}
     cond:
-      var:
-      - CH5_STEP
-      - 6
+      var: [CH5_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  at:
-  - 14
-  - 6
+      var: [CH5_STEP, 8]
+  at: [14, 6]
 - type: event
   name: Atrium window
   pages:
   - commands:
-    - You look down the Spire's shaft. A long way below, something black sits in a brass cradle and glows, not with light
-      but with a deeper dark the light bends round.
+    - You look down the Spire's shaft. A long way below, something black sits in a brass cradle and glows, not with light but with a deeper dark the light bends round.
     - 'Guest at the window: They say it breathes. Watch. ...There. Did you see?'
-    - wait: 20
-    - script: 'pbSEPlay("Anim/Psych Up", 40, 30)
+    - {wait: 20}
+    - {script: 'pbSEPlay("Anim/Psych Up", 40, 30)
 
-        pfm_glow(-50, -50, -40, 14, 4)'
+        pfm_glow(-50, -50, -40, 14, 4)'}
     trigger: action
     move: fixed
-  at:
-  - 26
-  - 8
+  at: [26, 8]
 - type: event
   name: Thistle (raid)
   pages:
@@ -822,9 +582,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 26
-  - 13
+  at: [26, 13]
 - type: event
   name: Cowl 1
   pages:
@@ -832,9 +590,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 27
-  - 13
+  at: [27, 13]
 - type: event
   name: Cowl 2
   pages:
@@ -842,49 +598,180 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 26
-  - 14
+  at: [26, 14]
 - type: event
   name: Service lift
   pages:
-  - commands:
-    - A service lift in the east wall. Brass doors, a STAFF ONLY plate.
+  - commands: ['A service lift in the east wall. Brass doors, a STAFF ONLY plate.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 25935
+    graphic: {sprite: '', dir: down, tile: 25935}
   - commands:
-    - se: Door exit
-    - transfer:
-        map: 951
-        x: 10
-        y: 7
-        dir: down
+    - {se: Door exit}
+    - transfer: {map: 951, x: 10, y: 7, dir: down}
     trigger: touch
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 25936
+    graphic: {sprite: '', dir: down, tile: 25936}
     cond:
-      var:
-      - CH5_STEP
-      - 8
-  - commands:
-    - The service lift is sealed with Directorate tape.
+      var: [CH5_STEP, 8]
+  - commands: [The service lift is sealed with Directorate tape.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 25935
+    graphic: {sprite: '', dir: down, tile: 25935}
     cond:
-      var:
-      - CH5_STEP
-      - 9
-  at:
-  - 27
-  - 14
+      var: [CH5_STEP, 9]
+  at: [27, 14]
+- type: event
+  name: RB Harlan
+  at: [20, 8]
+  pages:
+  - commands:
+    - if: $game_variables[153] == 0
+      then:
+      - {script: 'pfm_face("RB Harlan", :player) rescue nil'}
+      - '\pf[HARLAN,neutral]Harlan: Lost the main corridor? Exhibition floor''s one flight down.'
+      - 'Harlan: ...Four badges on the clip, or working on the fourth?'
+      - choices: [Working on Lumen's Gym., 'What kind of Pokémon is that?']
+        branches:
+        - ['\pf[HARLAN,happy]Harlan: Rook''s good. Doesn''t waste motion. Listen to his tempo when the lights shift.']
+        - ['\pf[HARLAN,neutral]Harlan: An old friend with a long memory. Likes quiet rooms better than crowds.']
+        cancel: 0
+      - '\pf[HARLAN,neutral]Harlan: Ground under this city''s humming louder than it did ten years ago.'
+      - 'Harlan: Win your badge cleanly, \PN. And keep your team rested tonight.'
+      - move:
+          who: RB Harlan
+          route: [turn_right]
+          wait: true
+      - var: [RB_CH4_STEP, 1]
+    trigger: action
+    move: fixed
+    graphic: {sprite: HARLAN, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Zygarde 10%
+  at: [21, 8]
+  pages:
+  - commands:
+    - {se: Cries/ZYGARDE}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ZYGARDE_1, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Backstage 1
+  at: [19, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[153] == 0
+      then:
+      - {script: 'pfm_face("RB Harlan", :player) rescue nil'}
+      - '\pf[HARLAN,neutral]Harlan: Lost the main corridor? Exhibition floor''s one flight down.'
+      - 'Harlan: ...Four badges on the clip, or working on the fourth?'
+      - choices: [Working on Lumen's Gym., 'What kind of Pokémon is that?']
+        branches:
+        - ['\pf[HARLAN,happy]Harlan: Rook''s good. Doesn''t waste motion. Listen to his tempo when the lights shift.']
+        - ['\pf[HARLAN,neutral]Harlan: An old friend with a long memory. Likes quiet rooms better than crowds.']
+        cancel: 0
+      - '\pf[HARLAN,neutral]Harlan: Ground under this city''s humming louder than it did ten years ago.'
+      - 'Harlan: Win your badge cleanly, \PN. And keep your team rested tonight.'
+      - move:
+          who: RB Harlan
+          route: [turn_right]
+          wait: true
+      - var: [RB_CH4_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 1]
+    through: true
+  story: reboot_ch4
+- type: event
+  name: RB Backstage 2
+  at: [20, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[153] == 0
+      then:
+      - {script: 'pfm_face("RB Harlan", :player) rescue nil'}
+      - '\pf[HARLAN,neutral]Harlan: Lost the main corridor? Exhibition floor''s one flight down.'
+      - 'Harlan: ...Four badges on the clip, or working on the fourth?'
+      - choices: [Working on Lumen's Gym., 'What kind of Pokémon is that?']
+        branches:
+        - ['\pf[HARLAN,happy]Harlan: Rook''s good. Doesn''t waste motion. Listen to his tempo when the lights shift.']
+        - ['\pf[HARLAN,neutral]Harlan: An old friend with a long memory. Likes quiet rooms better than crowds.']
+        cancel: 0
+      - '\pf[HARLAN,neutral]Harlan: Ground under this city''s humming louder than it did ten years ago.'
+      - 'Harlan: Win your badge cleanly, \PN. And keep your team rested tonight.'
+      - move:
+          who: RB Harlan
+          route: [turn_right]
+          wait: true
+      - var: [RB_CH4_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 1]
+    through: true
+  story: reboot_ch4
+- type: event
+  name: RB Backstage 3
+  at: [21, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[153] == 0
+      then:
+      - {script: 'pfm_face("RB Harlan", :player) rescue nil'}
+      - '\pf[HARLAN,neutral]Harlan: Lost the main corridor? Exhibition floor''s one flight down.'
+      - 'Harlan: ...Four badges on the clip, or working on the fourth?'
+      - choices: [Working on Lumen's Gym., 'What kind of Pokémon is that?']
+        branches:
+        - ['\pf[HARLAN,happy]Harlan: Rook''s good. Doesn''t waste motion. Listen to his tempo when the lights shift.']
+        - ['\pf[HARLAN,neutral]Harlan: An old friend with a long memory. Likes quiet rooms better than crowds.']
+        cancel: 0
+      - '\pf[HARLAN,neutral]Harlan: Ground under this city''s humming louder than it did ten years ago.'
+      - 'Harlan: Win your badge cleanly, \PN. And keep your team rested tonight.'
+      - move:
+          who: RB Harlan
+          route: [turn_right]
+          wait: true
+      - var: [RB_CH4_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 1]
+    through: true
+  story: reboot_ch4

@@ -223,3 +223,146 @@ events:
       var: [CH5_STEP, 12]
   at: [11, 7]
   story: interlude1
+- type: event
+  name: RB Plate Vault
+  at: [2, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: var(153) >= 3 && !map_flag(:rb_ch4_vault)'}
+    - if: '!pfm?(:rb_ch4_vault)'
+      then:
+      - tone: [0, 0, 0, 0, 16]
+      - {wait: 16}
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then: ['\pf[REID,panic]Reid: ...No. Come on, Litleo—get up—one more hit—', '\pf[ILANA,neutral]Ilana: Six. Clean sweep. Put your partner away before it actually
+            gets hurt, boy.', '\pf[REID,angry]Reid: Don''t—you don''t just walk out with—', '\pf[ROOK,angry]Rook: Reid! Get back behind the pillar!', '\pf[VEX,smug]Vex:
+            Look who finally found the stairs. Gym Leader and the rookie!', '\pf[ILANA,neutral]Ilana: Keep them off the lift for ninety seconds, Vex. I have our Plate.',
+          '\pf[ROOK,serious]Rook: Not on my watch, lady! \PN—two-on-two! Cut off their exit!']
+        else: ['\pf[ROOK,angry]Rook: Drop that Plate! You just knocked half a million people into the dark!', '\pf[ILANA,neutral]Ilana: Backup lamps hold till sunrise,
+            Warden. Stay out of the lift shaft and nobody gets bruised.', '\pf[VEX,smug]Vex: Two-on-two in the dark? Don''t mind if I do!', '\pf[ROOK,serious]Rook:
+            Stay sharp, \PN—she''s the real threat! Watch her Gardevoir!']
+      - if: pbRegisterPartner(:LEADER_ROOK, "Rook", 61); setBattleRule("canLose"); setBattleRule("field", :NEON_GRID); r = TrainerBattle.start(:FIXER_ILANA, "Ilana",
+          1, :FIXER_VEX, "Vex", 2); pbDeregisterPartner; r
+        then: ['\pf[VEX,angry]Vex: Tch. Take the win. We already took what we came for!', '\pf[ILANA,neutral]Ilana: Well played, Warden. It doesn''t change the outcome.']
+        else:
+        - '\pf[VEX,smug]Vex: Ha! Lights out for you too, rookie!'
+        - '\pf[ILANA,neutral]Ilana: Enough. We''re done here.'
+        - {heal: true}
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then:
+        - move:
+            who: RB Reid (vault)
+            route: [turn_down]
+            wait: true
+        - {se: Anim/Teleport}
+        - {wait: 12}
+        - move:
+            who: RB Ilana (vault)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Vex (vault)
+            route:
+            - {opacity: 0}
+            wait: true
+        - '\pf[ROOK,angry]Rook: ...Gone. Straight up the service shaft!'
+        - {script: 'pfm_set(:rb_ch4_vault)'}
+        - {script: $game_map.need_refresh = true}
+        - tone: [-255, -255, -255, 0, 20]
+        - {wait: 24}
+        - {script: 'pfm_set(:rb_ch4_square)'}
+        - {script: 'pfm_set(:rb_ch4_night_over)'}
+        - transfer: {map: 182, x: 12, y: 15, dir: up}
+        else:
+        - {se: Anim/Teleport}
+        - {wait: 12}
+        - move:
+            who: RB Ilana (vault)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Vex (vault)
+            route:
+            - {opacity: 0}
+            wait: true
+        - '\pf[ROOK,angry]Rook: ...Gone. Straight up the service shaft!'
+        - {script: 'pfm_set(:rb_ch4_vault)'}
+        - {script: $game_map.need_refresh = true}
+        - '\pf[ROOK,panic]Rook: Wait—that service shaft vents straight into the Fountain Square! Reid and Mina are right above us!'
+        - tone: [-255, -255, -255, 0, 20]
+        - {wait: 24}
+        - transfer: {map: 180, x: 46, y: 30, dir: up}
+    trigger: autorun
+    move: fixed
+  story: reboot_ch4
+- type: event
+  name: RB Ilana (vault)
+  at: [12, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: var(153) >= 3 && !map_flag(:rb_ch4_vault)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILANA, dir: down}
+  story: reboot_ch4
+- type: event
+  name: RB Vex (vault)
+  at: [13, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: var(153) >= 3 && !map_flag(:rb_ch4_vault)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: VEX, dir: down}
+  story: reboot_ch4
+- type: event
+  name: RB Gardevoir (vault)
+  at: [11, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: var(153) >= 3 && !map_flag(:rb_ch4_vault)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/GARDEVOIR, dir: down}
+    step_anime: true
+  story: reboot_ch4
+- type: event
+  name: RB Reid (vault)
+  at: [12, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: var(153) >= 3 && !map_flag(:rb_ch4_vault) && choice(:ch4_lumen_split) == :hold_square'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: REID, dir: up}
+  story: reboot_ch4
+- type: event
+  name: RB Rook (vault)
+  at: [11, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: var(153) >= 3 && !map_flag(:rb_ch4_vault)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROOK, dir: up}
+  story: reboot_ch4

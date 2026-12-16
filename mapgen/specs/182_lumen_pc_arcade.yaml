@@ -3530,6 +3530,60 @@ events:
       var: [CH5_STEP, 13]
   at: [0, 0]
   story: interlude1
+- type: event
+  name: RB Morning in the Center
+  at: [1, 1]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_night_over) && !map_flag(:rb_ch4_reid_bench)'}
+    - if: '!pfm?(:rb_ch4_reid_bench)'
+      then:
+      - tone: [0, 0, 0, 0, 30]
+      - {wait: 30}
+      - '\pf[REID,sad]Reid: ...Hey, \PN.'
+      - 'Reid: Nurse Joy said they''re fine. Not even bruised. Just... didn''t stand a chance.'
+      - '\pf[REID,sad]Reid: Six to zero. Didn''t even scratch her first Pokémon.'
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then: ['Reid: You held the square. Kept Mina safe. And I ran down those stairs like a hero and fell flat on my face.']
+        else: ['Reid: You drove her out of the vault with Rook.', 'Reid: Then she walked right into my lap, and Mina watched me fold in thirty seconds.']
+      - '\pf[REID,neutral]Reid: Don''t give me the pep talk, \PN. Seriously—don''t.'
+      - 'Reid: I''ll put Mina back on the Ferrow ferry later. Then... catch up on the Brass Road, I guess.'
+      - '\pf[REID,sad]Reid: Go ahead outside. Someone''s been waiting by the steps.'
+      - {heal: true}
+      - {script: 'pfm_set(:rb_ch4_reid_bench)'}
+      - {script: $game_map.need_refresh = true}
+    trigger: autorun
+    move: fixed
+  story: reboot_ch4
+- type: event
+  name: RB Reid (bench)
+  at: [3, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_night_over) && var(153) < 4'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: REID, dir: up}
+  story: reboot_ch4
+- type: event
+  name: RB Mina (asleep)
+  at: [1, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_night_over) && var(153) < 4'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: MINA, dir: right}
+  story: reboot_ch4
 take_events:
 - template: pokecenter
   name: Nurse
@@ -4789,3 +4843,100 @@ events:
   at: [17, 6]
   to: {map: 184, x: 18, y: 2, dir: left}
   se: Door enter
+- type: event
+  name: RB Arcade Floor Manager
+  at: [3, 7]
+  pages:
+  - commands:
+    - if: pfm?(:sq18_arcade_rotom_done)
+      then: ['Arcade Floor Manager: Registers humming, PCs humming. That third Rotom still sulks when you leave.']
+      else:
+      - if: pfm_count(:sq18_rotom) >= 3
+        then:
+        - 'Arcade Floor Manager: Power''s steady! Take this Light Clay—our PCs and Mart counters stay open right through the night!'
+        - {script: 'pbReceiveItem(:LIGHTCLAY)'}
+        - 'Arcade Floor Manager: Funny—that third Rotom kept staring at your Pokédex.'
+        - 'Arcade Floor Manager: Leave your number; if it won''t settle by Act Three, I''ll call with a Rotom Catalog!'
+        - {script: 'pfm_set(:sq18_arcade_rotom_done)'}
+        - {script: $game_map.need_refresh = true}
+        else: ['Arcade Floor Manager: Those little plasma gremlins bolted out of the basement relays the minute the grid flickered!', 'Arcade Floor Manager: Coax
+            all three out of the cabinets and I can keep the PC terminals and Mart registers alive all night!']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: right}
+  story: reboot_ch4
+- type: event
+  name: RB Arcade Rotom 1
+  at: [6, 4]
+  pages:
+  - commands:
+    - {se: Cries/ROTOM}
+    - move:
+        who: self
+        route:
+        - through_on
+        - jump: [0, 0]
+        - down
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_add(:sq18_rotom)'}
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ROTOM, dir: down}
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: reboot_ch4
+- type: event
+  name: RB Arcade Rotom 2
+  at: [10, 4]
+  pages:
+  - commands:
+    - {se: Cries/ROTOM}
+    - move:
+        who: self
+        route:
+        - through_on
+        - jump: [0, 0]
+        - down
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_add(:sq18_rotom)'}
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ROTOM, dir: down}
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: reboot_ch4
+- type: event
+  name: RB Arcade Rotom 3
+  at: [14, 6]
+  pages:
+  - commands:
+    - {se: Cries/ROTOM}
+    - move:
+        who: self
+        route:
+        - through_on
+        - jump: [0, 0]
+        - down
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_add(:sq18_rotom)'}
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ROTOM, dir: down}
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: reboot_ch4
