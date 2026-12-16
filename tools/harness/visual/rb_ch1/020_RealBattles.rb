@@ -1,0 +1,433 @@
+#===============================================================================
+# DEV-ONLY: the reboot's Act I walked with every battle FOUGHT (Claude, 2026-12-16).
+#   RB_REAL=1 bash tools/harness/visual/intro/run_intro.sh --capture .../010_RebootCh1Walk.rb --plan rbch1walk
+# 010's walker auto-wins battles (it checks the story's flow). With RB_REAL=1 it loads this file and nothing is
+# skipped: every battle runs through the real battle code with the engine's AI on the player's side
+# (battle.controlPlayer, skill RB_SKILL, default 100) on the engine's own no-visuals scene (tools/harness/log_scene.rb),
+# so EXP, level-ups, level-up moves, evolutions, the level cap, money and losses are the game's own.
+#
+# The player this models (a first-time player on Standard, neither rushing nor grinding):
+#   * fights every sight trainer on each map of the walked road (events named "Trainer(n)"), once;
+#   * meets RB_WILDS (4) wild Pokémon on each map with grass or a cave table, from the map's own table;
+#   * catches: while the party is under six, throws Poké Balls at the first wild of a new species on each map
+#     (after one turn of fighting); buys Poké Balls and potions in each town with the money it has;
+#   * heals at every town with a Pokémon Center, and before each Gym Leader (walks back to the Center);
+#   * uses potions between battles (under half HP) and up to three in a battle;
+#   * a new move replaces the weakest one when it is stronger; nothing is taught by TM.
+# When it loses a fight the story does not let it lose: it is healed (the blackout), pays the blackout's money,
+# trains on the last grass it saw (RB_GRIND real wild battles) and tries again; after RB_TRIES losses the fight is
+# marked a WALL and passed, so the rest of the act can still be measured.
+# Every attempt is a line in Captures/real_battles.jsonl; the full logs of the losses, the rivals and the Leaders are in
+# Captures/real_logs/. tools/audit/act1_difficulty.py turns the file into the report.
+#===============================================================================
+require "json"
+load "/home/claude/prismfall/tools/harness/log_scene.rb"
+
+module RealRun
+  OUT       = File.expand_path("Captures")          # the test game's own folder (two copies can run side by side)
+  LOG       = File.join(OUT, "real_battles.jsonl")
+  LOGDIR    = File.join(OUT, "real_logs")
+  WILDS     = (ENV["RB_WILDS"] || 4).to_i
+  TRIES     = (ENV["RB_TRIES"] || 4).to_i
+  GRIND     = (ENV["RB_GRIND"] || 6).to_i
+  SKILL     = (ENV["RB_SKILL"] || 100).to_i
+  TRAINERS  = ENV["RB_TRAINERS"] != "0"       # RB_TRAINERS=0: only the trainers the road itself walks into
+  CATCH     = ENV["RB_CATCH"] != "0"
+  # RB_STYLE=team (default): the weakest able Pokémon leads and, when the foe out-levels it, switches to the strongest
+  # on the first turn (switch-training, how a team is raised without an Exp. All). RB_STYLE=carry: the strongest leads.
+  STYLE     = (ENV["RB_STYLE"] || "team")
+  EXPALL    = ENV["RB_EXPALL"] == "1"         # the same walk with the Exp. All's effect on (the game never gives one)
+  TOWNS     = [100, 140, 120, 570, 160, 590, 180]        # a Pokémon Center and a Mart
+  HEALS     = [:POTION, :SUPERPOTION, :HYPERPOTION]
+  @seen = {}; @n = 0; @last_grass = nil; @own_wild = false; @catching = false; @battle = nil; @events = []
+
+  class << self
+    attr_accessor :battle, :catching, :own_wild, :last_grass, :foes0, :swap_to, :big
+
+    def on?; return ENV["RB_REAL"] == "1"; end
+
+    # a battle that stops producing lines for 40 s is stuck: its backtrace goes to Captures/real_hang_<n>.txt and
+    # the battle is abandoned (recorded as a hang), so one bad interaction doesn't cost the run
+    def beat; @beat = Time.now; end
+    def watchdog
+      return if @dog
+      main = Thread.current
+      @dog = Thread.new do
+        loop do
+          sleep 5
+          next if !@in_fight || !@beat || Time.now - @beat < 40
+          File.write(File.join(OUT, "real_hang_#{@n}.txt"), (main.backtrace || []).first(80).join("\n")) rescue nil
+          @beat = Time.now
+          main.raise(RuntimeError, "RealRun: battle hung")
+        end
+      end
+    end
+
+    def note(kind, h = {})
+      Dir.mkdir(OUT) rescue nil
+      row = { :n => (@n += 1), :kind => kind, :map => ($game_map.map_id rescue 0),
+              :map_name => (pbGetMapNameFromId($game_map.map_id) rescue "?"),
+              :badges => ($player.badge_count rescue 0), :cap => (Prismfall::LevelCap.current rescue nil),
+              :money => ($player.money rescue 0), :chapter => $game_variables[102] }.merge(h)
+      File.open(LOG, "a") { |f| f.puts(JSON.generate(row)) }
+      return row
+    end
+
+    def party_rows(party = $player.party)
+      return party.map { |pk| [pk.species.to_s, pk.level, pk.hp, pk.totalhp, pk.moves.map { |m| m.id.to_s }] }
+    end
+
+    def party_text
+      return $player.party.map { |pk| "#{pk.speciesName} #{pk.level}" }.join(", ")
+    end
+
+    def interlude?; return (pf_interlude? rescue false); end
+
+    #--- the town: the Center and the Mart ---------------------------------------------------------------------------
+    def best_potion
+      return :HYPERPOTION if $player.badge_count >= 5
+      return :SUPERPOTION if $player.badge_count >= 1
+      return :POTION
+    end
+
+    def town
+      $player.heal_party
+      bought = {}
+      buy = proc do |item, want|
+        price = GameData::Item.get(item).price
+        n = [want - $bag.quantity(item), $player.money / [price, 1].max].min
+        next if n <= 0
+        $bag.add(item, n); $player.money -= n * price; bought[item] = n
+      end
+      buy.call(:POKEBALL, 8) if CATCH && $player.party.length < 6
+      pot = best_potion
+      budget = ($player.money * 0.7).to_i
+      n = [[budget / GameData::Item.get(pot).price, 8 - $bag.quantity(pot)].min, 0].max
+      if n > 0
+        $bag.add(pot, n); $player.money -= n * GameData::Item.get(pot).price; bought[pot] = n
+      end
+      note("town", :bought => bought, :party => party_rows)
+      DemoRun.log("REAL town #{$game_map.map_id}: healed; bought #{bought.inspect}; $#{$player.money}; party #{party_text}")
+    end
+
+    # between battles: a potion on anything under half HP
+    def patch_up
+      return if interlude?
+      $player.party.each do |pk|
+        next if pk.fainted? || pk.hp * 2 >= pk.totalhp
+        item = HEALS.reverse.find { |i| $bag.has?(i) }
+        break if !item
+        $bag.remove(item)
+        pk.hp = [pk.hp + { :POTION => 20, :SUPERPOTION => 60, :HYPERPOTION => 120 }[item], pk.totalhp].min
+      end
+    end
+
+    # too hurt to go on: back to the last Center (a walk, not a blackout)
+    def retreat_if_hurt
+      return if interlude? || $player.party.empty?
+      able = $player.able_pokemon_count
+      hp = $player.party.sum(&:hp).to_f / [$player.party.sum(&:totalhp), 1].max
+      return if able * 2 > $player.party.length && hp >= 0.4 && !($player.party.length == 1 && hp < 0.5)
+      $player.heal_party
+      @retreats = @retreats.to_i + 1
+      note("retreat", :party => party_rows)
+    end
+
+    # team style: who leads this battle
+    def line_up(big = false)
+      return if interlude? || $player.party.length < 2
+      able = $player.party.reject { |pk| pk.fainted? || pk.egg? }
+      return if able.length < 2
+      @big = big
+      weak = (big || STYLE != "team") ? able.max_by(&:level) : able.min_by(&:level)   # a Leader or a boss: the best leads
+      i = $player.party.index(weak)
+      $player.party[0], $player.party[i] = $player.party[i], $player.party[0] if i && i > 0
+    end
+
+    #--- the first visit to a map: its wild Pokémon and its trainers ------------------------------------------------
+    def enc_type(map_id = $game_map.map_id)
+      data = GameData::Encounter.get(map_id, $PokemonGlobal.encounter_version) rescue nil
+      return nil if !data
+      [:Land, :Cave].each do |base|
+        t = $PokemonEncounters.find_valid_encounter_type_for_time(base, pbGetTimeNow) rescue nil
+        t = base if !t || !data.types[t]
+        return t if data.types[t] && !data.types[t].empty?
+      end
+      return nil
+    end
+
+    def wild(map_id, try_catch)
+      t = enc_type(map_id)
+      return false if !t
+      enc = ($PokemonEncounters.choose_wild_pokemon_for_map(map_id, t) rescue nil)
+      return false if !enc
+      retreat_if_hurt
+      @own_wild = true
+      @catching = try_catch && CATCH && $player.party.length < 6 && $bag.has?(:POKEBALL) && !$player.owned?(enc[0])
+      WildBattle.start(enc[0], enc[1])
+      return true
+    ensure
+      @own_wild = false; @catching = false
+    end
+
+    # what the run remembers goes in the save (a walk resumed from a checkpoint is still one player's game)
+    def memo; return ($PokemonGlobal.instance_variable_get(:@rb_real) || $PokemonGlobal.instance_variable_set(:@rb_real, { :seen => {}, :grass => nil })); end
+    GRASS_BY_BADGE = { 0 => 528, 1 => 541, 2 => 578, 3 => 580, 4 => 593 }
+
+    def visit(map_id)
+      return if !on? || memo[:seen][map_id] || interlude? || $player.party.empty?
+      return if DemoRun.w_busy?
+      memo[:seen][map_id] = true
+      town if TOWNS.include?(map_id)
+      if enc_type(map_id)
+        memo[:grass] = map_id
+        WILDS.times { |i| wild(map_id, true); DemoRun.w_settle; patch_up }
+      end
+      return if !TRAINERS
+      $game_map.events.values.sort_by(&:id).each do |e|
+        next if e.name !~ /\ATrainer\(/ || $game_self_switches[[map_id, e.id, "A"]]
+        next if !e.list || e.list.none? { |c| c.code == 355 && c.parameters[0].to_s.include?("Battle.start") } &&
+                           e.list.none? { |c| c.code == 111 && c.parameters[1].to_s.include?("Battle.start") }
+        break if $player.able_pokemon_count == 0
+        retreat_if_hurt
+        e.start
+        DemoRun.w_settle(40000)
+        patch_up
+        break if $game_map.map_id != map_id
+      end
+    end
+
+    #--- one battle, as many times as it takes ---------------------------------------------------------------------
+    def title(mod, args)
+      flat = args.flatten
+      return "wild " + flat.select { |a| a.is_a?(Symbol) || a.is_a?(Integer) }.each_slice(2).map { |s, l| "#{s} #{l}" }.join(" + ") if mod == WildBattle
+      return flat.select { |a| a.is_a?(Symbol) || a.is_a?(String) || a.is_a?(Integer) }.join("/")
+    end
+
+    def blackout_money
+      top = $player.party.map(&:level).max || 1
+      mult = [8, 16, 24, 36, 48, 64, 80, 100, 120]
+      lost = [top * mult[[$player.badge_count, mult.length - 1].min], $player.money].min
+      $player.money -= lost
+      return lost
+    end
+
+    def grind
+      @last_grass = memo[:grass] || GRASS_BY_BADGE[[$player.badge_count, 4].min]
+      return 0 if !@last_grass
+      cap = (Prismfall::LevelCap.current rescue 100)
+      n = 0
+      GRIND.times do
+        break if $player.party.all? { |pk| pk.level >= cap }
+        $player.heal_party if $player.able_pokemon_count == 0 || $player.party.first.fainted?
+        break if !wild(@last_grass, true)
+        n += 1
+      end
+      $player.heal_party
+      return n
+    end
+
+    def fight(mod, args)
+      rules0 = $game_temp.battle_rules.dup
+      can_lose0 = !!rules0["canLose"]
+      outvar = rules0["outcomeVar"] || 1
+      name = title(mod, args)
+      own = @own_wild
+      if !own && mod == WildBattle && ($game_temp.encounter_type rescue nil)      # a random encounter on the walk itself
+        own = true
+        @catching = CATCH && $player.party.length < 6 && $bag.has?(:POKEBALL) && !interlude?
+      end
+      leader = name =~ /LEADER_/
+      $player.heal_party if leader && !interlude?          # back to the Center before the Leader
+      retreat_if_hurt if !own && !can_lose0 && !$PokemonGlobal.partner
+      tries = 0
+      outcome = 0
+      loop do
+        tries += 1
+        $game_temp.battle_rules.clear
+        rules0.each { |k, v| $game_temp.battle_rules[k] = v }
+        setBattleRule("canLose")
+        log = Harness::BattleLog.new("#{name} (map #{$game_map.map_id}, try #{tries})")
+        Harness.current_log = log
+        before = party_rows
+        @battle = nil; @foes0 = []; @swap_to = nil
+        gym = (pbGetMapNameFromId($game_map.map_id).to_s =~ /Gym|Playhouse/) ? true : false   # in a gym the best leads
+        line_up(!!(leader || gym || name =~ /FIXER_/ || (mod == WildBattle && !own)))
+        hung = false
+        begin
+          watchdog; beat; @in_fight = true
+          outcome = mod.real_start_core(*args)
+        rescue RuntimeError => e
+          raise if e.message !~ /battle hung/
+          hung = true
+          log.add("!! HUNG: no line for 40 s; backtrace in real_hang_#{@n}.txt", "")
+          $game_temp.clear_battle_rules; $game_temp.in_battle = false
+          $player.heal_party
+          outcome = 1; $game_variables[outvar] = 1
+        ensure
+          @in_fight = false
+        end
+        Harness.current_log = nil
+        b = @battle
+        foes = @foes0
+        name = "wild " + foes.map { |sp, l| "#{sp} #{l}" }.join(" + ") if mod == WildBattle
+        pf = log.lines.count { |l| l.include?("xx fainted:") && l.include?("(player)") }
+        ff = log.lines.count { |l| l.include?("xx fainted:") && l.include?("(foe)") }
+        row = note(own ? "wild" : (mod == WildBattle ? "boss" : "trainer"),
+                   :title => name, :try => tries, :outcome => outcome, :turns => (b ? b.turnCount : 0),
+                   :before => before, :after => party_rows, :foes => foes, :player_faints => pf, :foe_faints => ff,
+                   :can_lose => can_lose0, :partner => !!$PokemonGlobal.partner, :interlude => interlude?,
+                   :double => (b ? !b.singleBattle? : false), :field => ((b.field_effect rescue nil)),
+                   :errors => log.errors.length, :catch => @catching, :hung => hung)
+        keep = hung || !own && (outcome != 1 || leader || name =~ /RIVAL_|FIXER_/ || mod == WildBattle) || !log.errors.empty?
+        if keep
+          Dir.mkdir(LOGDIR) rescue nil
+          File.write(File.join(LOGDIR, format("%03d_%s_try%d.txt", row[:n], name.gsub(/[^A-Za-z0-9]+/, "_")[0, 50], tries)), log.text)
+        end
+        DemoRun.log("REAL HUNG #{name}: abandoned and passed") if hung
+        res = { 1 => "WON", 2 => "LOST", 3 => "fled", 4 => "CAUGHT", 5 => "draw" }[outcome] || outcome.to_s
+        DemoRun.log("REAL #{res} #{name} try #{tries} turns #{row[:turns]} faints #{pf}/#{before.length} | party #{party_text} | foes #{foes.map { |s, l| "#{s} #{l}" }.join(', ')}")
+        break if [1, 3, 4].include?(outcome)
+        break if can_lose0 || own                          # the story goes on after this loss / a wild Pokémon: the Center
+        lost = blackout_money
+        if tries >= TRIES
+          note("wall", :title => name, :tries => tries)
+          DemoRun.log("REAL WALL #{name}: lost #{tries} times; passed so the rest can be measured")
+          $player.heal_party
+          outcome = 1
+          $game_variables[outvar] = 1
+          break
+        end
+        g = grind
+        note("retry", :title => name, :lost_money => lost, :grind_battles => g, :party => party_rows)
+        DemoRun.log("REAL retry #{name}: blackout -$#{lost}, #{g} grind battles; party #{party_text}")
+      end
+      if own && [2, 5].include?(outcome)
+        blackout_money
+        $player.heal_party
+      end
+      @catching = false if !@own_wild
+      patch_up if own && !@own_wild
+      return outcome
+    end
+
+    # which move goes when a fifth is offered (index, or -1 to pass)
+    def move_score(id, pkmn)
+      m = GameData::Move.get(id)
+      return 35 if m.category == 2
+      pw = (m.power <= 1) ? 60 : m.power
+      pw *= 1.5 if pkmn.types.include?(m.type)
+      pw *= [(m.accuracy == 0 ? 100 : m.accuracy), 100].min / 100.0
+      return pw
+    end
+
+    def forget_index(pkmn, new_move)
+      scores = pkmn.moves.map { |m| move_score(m.id, pkmn) }
+      i = scores.index(scores.min)
+      return (move_score(new_move, pkmn) > scores[i]) ? i : -1
+    end
+  end
+end
+
+if RealRun.on?
+  File.delete(RealRun::LOG) if File.exist?(RealRun::LOG) && ENV["ACT1_FROM"].to_s.empty?
+
+  EventHandlers.add(:on_start_battle, :real_run_exp_all, proc { $player.has_exp_all = true if RealRun::EXPALL })
+
+  class Player < Trainer
+    def skill_level; return RealRun::SKILL; end
+  end
+
+  # no transition to draw: the battle has no visuals
+  def pbBattleAnimation(*_args)
+    yield if block_given?
+  end
+
+  [TrainerBattle, WildBattle].each do |mod|
+    class << mod
+      alias real_start_core start_core unless method_defined?(:real_start_core)
+      def start_core(*args); return RealRun.fight(self, args); end
+    end
+  end
+
+  module BattleCreationHelperMethods
+    class << self
+      alias real_prepare_battle prepare_battle unless method_defined?(:real_prepare_battle)
+      def prepare_battle(battle)
+        real_prepare_battle(battle)
+        battle.controlPlayer = true
+        RealRun.battle = battle
+        RealRun.foes0 = battle.pbParty(1).compact.map { |pk| [pk.species.to_s, pk.level] }
+        if battle.ally_items && !RealRun.interlude?
+          mine = []
+          RealRun::HEALS.reverse_each { |i| [$bag.quantity(i), 3 - mine.length].min.times { mine << i } }
+          battle.ally_items[0] = mine
+        end
+      end
+    end
+  end
+
+  class Battle
+    alias real_pbConsumeItemInBag pbConsumeItemInBag unless method_defined?(:real_pbConsumeItemInBag)
+    def pbConsumeItemInBag(item, idxBattler)
+      if pbOwnedByPlayer?(idxBattler) && @ally_items && @ally_items[0] && (i = @ally_items[0].index(item))
+        @ally_items[0].delete_at(i)
+      end
+      real_pbConsumeItemInBag(item, idxBattler)
+    end
+  end
+
+  class Battle::AI
+    alias real_pbDefaultChooseEnemyCommand pbDefaultChooseEnemyCommand unless method_defined?(:real_pbDefaultChooseEnemyCommand)
+    def pbDefaultChooseEnemyCommand(idxBattler)
+      if RealRun.catching && @battle.wildBattle? && !@battle.opposes?(idxBattler) && $bag.has?(:POKEBALL) && @battle.turnCount >= 1
+        foe = @battle.allOtherSideBattlers(idxBattler).first
+        if foe && !foe.fainted?
+          @battle.pbRegisterItem(idxBattler, :POKEBALL, foe.index)
+          return
+        end
+      end
+      # team style, turn one: the out-levelled lead goes back for the strongest (both were in the fight: both earn)
+      if RealRun::STYLE == "team" && !RealRun.big && @battle.turnCount == 0 && !@battle.opposes?(idxBattler) && @battle.pbOwnedByPlayer?(idxBattler) &&
+         !RealRun.interlude? && @battle.singleBattle?
+        me = @battle.battlers[idxBattler]
+        foe = @battle.allOtherSideBattlers(idxBattler).first
+        party = @battle.pbParty(0)
+        best = party.each_index.select { |i| party[i] && party[i].able? && i != me.pokemonIndex && @battle.pbCanSwitchIn?(idxBattler, i) }
+                    .max_by { |i| party[i].level }
+        if foe && best && party[best].level > me.level && foe.level > me.level + 1 && @battle.pbCanSwitchOut?(idxBattler)
+          return if @battle.pbRegisterSwitch(idxBattler, best)
+        end
+      end
+      real_pbDefaultChooseEnemyCommand(idxBattler)
+    end
+  end
+
+  class Harness::LogScene
+    alias real_pbDisplayMessage pbDisplayMessage unless method_defined?(:real_pbDisplayMessage)
+    def pbDisplayMessage(msg, brief = false); RealRun.beat; real_pbDisplayMessage(msg, brief); end
+    alias pbDisplay pbDisplayMessage
+    alias real_pbBeginCommandPhase pbBeginCommandPhase unless method_defined?(:real_pbBeginCommandPhase)
+    def pbBeginCommandPhase; RealRun.beat; real_pbBeginCommandPhase; end
+    def pbForgetMove(pkmn, new_move); return RealRun.forget_index(pkmn, new_move); end
+    # the engine's timed waits (an ability splash's one second) run on the walker's virtual clock: a frame a call
+    def pbUpdate(_cw = nil)
+      DemoRun.instance_variable_set(:@frame, DemoRun.instance_variable_get(:@frame).to_i + 1) if DemoRun.virtual_clock
+    end
+    def pbNameEntry(*_a); return ""; end
+  end
+
+  # level-up moves outside battle (an evolution's)
+  alias real_pbForgetMove pbForgetMove unless defined?(real_pbForgetMove)
+  def pbForgetMove(pkmn, new_move); return RealRun.forget_index(pkmn, new_move); end
+
+  class << DemoRun
+    alias real_w_go w_go unless method_defined?(:real_w_go)
+    def w_go(*chain)
+      chain.each do |to|
+        real_w_go(to)
+        RealRun.visit($game_map.map_id)
+      end
+    end
+  end
+end

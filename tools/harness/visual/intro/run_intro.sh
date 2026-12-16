@@ -33,6 +33,9 @@ cp "$KIT/pbs/trainer_types.txt" "$G/PBS/trainer_types_prismfall.txt"   # current
 rm -f "$G/Data/trainer_types.dat"                                         # a missing .dat makes Essentials recompile PBS
 cp "$KIT/pbs/trainers.txt" "$G/PBS/trainers_prismfall.txt"             # current trainers (Ch8 Hammer/Lieutenant)
 rm -f "$G/Data/trainers.dat"
+cp "$KIT/pbs/encounters.txt" "$G/PBS/encounters_prismfall.txt"         # current wild tables (the assembled copy's go stale)
+cp "$KIT/pbs/encounters_badgetiers.txt" "$G/PBS/encounters_badgetiers.txt"
+rm -f "$G/Data/encounters.dat"
 cp "$VIS/001_DemoAutorun.rb" "$G/Plugins/ZZ Demo Autorun/"; rm -f "$G/Plugins/ZZ Demo Autorun/"00[6-9]_*.rb; cp "$CAPTURE" "$G/Plugins/ZZ Demo Autorun/"
 rm -rf "$G"/Captures/intro_* "$G"/Captures/tap_* "$G"/Captures/ch[0-9]*_*
 IC_FOE="${IC_FOE:-}" IC_PLAYER="$PLAYER" DEMO_PLAN="$PLAN" ISOLATE=1 DISPLAY_NUM="${DISPLAY_NUM:-178}" RUN_TIMEOUT="${RUN_TIMEOUT:-900}" \

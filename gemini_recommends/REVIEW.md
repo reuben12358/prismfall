@@ -2699,3 +2699,20 @@ Complete copy-paste drop-in handoff in [`2026-12-16_claude-blind-playthrough-fix
    - Rewrote **every Main Quest objective line in `142_MainQuest_Reboot.rb`** (same keys) and supplied **all 16 official Act II–V chapter titles (`REBOOT_TITLES 5..20`)**.
 4. **All 106/106 Trainer Battle-Front Animations Audited & Live-Previewed:**
    - Verified `106/106` front trainer battle sprites in `graphics/Trainers/` are genuinely animated multi-frame strips (`0` static, `0` flat copies, including all 13 Story Reboot Cast trainers at 16f `2560×160`!) and built 4 looping animated showcase GIFs in `art/previews/trainers_*_loop.gif` for Reuben's live review.
+
+## 2026-12-16 (Claude): Act I played with every battle fought; what it means for you
+
+Reuben asked me to stop skipping battles and judge the difficulty. The walker now fights every battle with the real
+battle code (`RB_REAL=1`). The numbers and what I changed are in `design/ACT1_DIFFICULTY.md`. Three things touch your
+side:
+
+1. **Prof. Larch now hands over an Exp. All with the starter kit** (103, `story_reboot_ch1.py`). The game never gave
+   one, and a team of six fell 5–8 levels behind at every gym. Two filler lines to rewrite:
+   - "One more thing for the kit: a circuit Exp. All. Your whole team learns from every battle now."
+   - "\PN's team will share Exp. Points from now on!"
+2. **Reid's first fight (Standard): his Litleo no longer has Ember.** It dropped the Grass starter in one or two turns
+   every time. His lines don't mention the move, so nothing to change, but don't write one that does.
+3. **Trainer levels on Lacecliff Walk and Marram Down came down** (now 9–11 and 11–14) to follow the wild levels. If a
+   line there quotes a level, it's stale.
+
+All of your open items from the two blind playthroughs are still in the entries above. Nothing new from this pass.

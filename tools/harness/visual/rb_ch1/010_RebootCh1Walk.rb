@@ -42,11 +42,15 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       Graphics.screenshot(name) rescue nil
       DemoRun.log("SNAP #{File.basename(name)}")
     end
-    SAVES = "/home/claude/prismfall_chain/rb_ch1_saves"   # re-test points (not /tmp: it is wiped on restart)
-    CHAIN_END = "/home/claude/prismfall_chain/rb_ch1_end.rxdata"   # the chapter chain: Ch2's walk starts here
-    CHAIN2_END = "/home/claude/prismfall_chain/rb_ch2_end.rxdata"  # Ch3's walk starts here
-    CHAIN3_END = "/home/claude/prismfall_chain/rb_ch3_end.rxdata"  # Ch4's walk starts here
-    CHAIN4_END = "/home/claude/prismfall_chain/rb_act1_end.rxdata" # the end of Act I: Act II's walk starts here
+    # RB_REAL=1 (020_RealBattles.rb: every battle fought) keeps its own saves: its party is a played one, and the
+    # story chain's saves stay the auto-won walk's
+    CHAIN_DIR = (ENV["RB_REAL"] == "1") ? "/home/claude/prismfall_chain/real#{ENV['RB_RUN']}" : "/home/claude/prismfall_chain"
+    (Dir.mkdir(CHAIN_DIR) rescue nil)
+    SAVES = "#{CHAIN_DIR}/rb_ch1_saves"   # re-test points (not /tmp: it is wiped on restart)
+    CHAIN_END = "#{CHAIN_DIR}/rb_ch1_end.rxdata"   # the chapter chain: Ch2's walk starts here
+    CHAIN2_END = "#{CHAIN_DIR}/rb_ch2_end.rxdata"  # Ch3's walk starts here
+    CHAIN3_END = "#{CHAIN_DIR}/rb_ch3_end.rxdata"  # Ch4's walk starts here
+    CHAIN4_END = "#{CHAIN_DIR}/rb_act1_end.rxdata" # the end of Act I: Act II's walk starts here
     STEP_VARS = [101, 102, 150, 313]          # + KESTREL_STAGE
     FLAGS = (101..115).to_a
     # choice rules: the first rule whose pattern matches one of the commands picks that command
@@ -508,6 +512,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       $scene.createSpritesets
       $PokemonSystem.textspeed = 3
       $PokemonSystem.battlescene = 1
+      $PokemonSystem.givenicknames = 1 if ENV["RB_REAL"] == "1" && $PokemonSystem.respond_to?(:givenicknames=)
       Prismfall::AdvancedAnimations.auto_advance = true if defined?(Prismfall::AdvancedAnimations)
       self.every = (ENV["ACT1_EVERY"] || "30").to_i
       if ENV["ACT1_FAST"].to_i > 60        # game time = frames / 60 (DemoRun's virtual clock), frames as fast as allowed
@@ -1012,7 +1017,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
   class Battle
     alias act1_pbCommandPhase pbCommandPhase unless method_defined?(:act1_pbCommandPhase)
     def pbCommandPhase
-      if DemoRun.auto
+      if DemoRun.auto && ENV["RB_REAL"] != "1"      # RB_REAL=1: the battle is fought (020_RealBattles.rb)
         names = (@opponent || []).map { |t| "#{t.trainer_type}/#{t.name}/#{t.version rescue '?'}" }
         names = ["wild #{(@battlers[1].pokemon.species rescue '?')}"] if names.empty?
         DemoRun.log("RESULT battle (auto-won) vs #{names.join(' + ')} on map #{$game_map&.map_id}")
@@ -1032,3 +1037,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     end
   end
 end
+
+# RB_REAL=1: every battle is fought, not auto-won (the Act I difficulty walk)
+load "/home/claude/prismfall/tools/harness/visual/rb_ch1/020_RealBattles.rb" if ENV["RB_REAL"] == "1"

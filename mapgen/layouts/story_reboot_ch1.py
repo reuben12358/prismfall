@@ -297,6 +297,11 @@ def station():
              N('Prof. Larch', 'Take these before you bolt out the door: five Poké Balls and a fresh Pokédex.'),
              S('$player.has_pokedex = true'), '\\me[Key item get]\\PN received the Pokédex!',
              S('pbReceiveItem(:POKEBALL, 5)'),
+             # The Exp. All's effect (Player#has_exp_all; the "noexpall" password turns it off). The game never gave one:
+             # without it a team of six reaches Gym 1 five to eight levels under its cap of 25 (the real-battle walk
+             # of 2026-12-16, design/ACT1_DIFFICULTY.md).
+             N('Prof. Larch', "One more thing for the kit: a circuit Exp. All. Your whole team learns from every battle now."),  # filler (Gemini)
+             S('$player.has_exp_all = true'), '\\me[Key item get]\\PN\'s team will share Exp. Points from now on!',
              P('LARCH', 'neutral', "Saltmere's Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell."),
              N('Prof. Larch', "Careful down on the pier before you leave; Reid's been pacing the planks since dawn."),
              P('LARCH', 'happy', "Try not to let him talk your ear off. Good luck out there, \\PN!"),

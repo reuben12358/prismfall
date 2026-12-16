@@ -2042,6 +2042,9 @@ events:
       - {script: $player.has_pokedex = true}
       - \me[Key item get]\PN received the Pokédex!
       - {script: 'pbReceiveItem(:POKEBALL, 5)'}
+      - 'Prof. Larch: One more thing for the kit: a circuit Exp. All. Your whole team learns from every battle now.'
+      - {script: $player.has_exp_all = true}
+      - \me[Key item get]\PN's team will share Exp. Points from now on!
       - '\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.'
       - 'Prof. Larch: Careful down on the pier before you leave; Reid''s been pacing the planks since dawn.'
       - '\pf[LARCH,happy]Prof. Larch: Try not to let him talk your ear off. Good luck out there, \PN!'

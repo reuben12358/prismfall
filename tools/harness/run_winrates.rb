@@ -458,6 +458,7 @@ end
 
 load File.join(HARNESS_DIR, "winrates_r4.rb")
 WR4.fights.each { |k, v| WR::FIGHTS[k] = v }
+load File.join(HARNESS_DIR, "winrates_reboot.rb")   # the story reboot's Act I: RG1-RG4 (+C, +U), RR2, RT1
 
 Harness.new_game_state
 if ENV["PRISM_FOE_NOZ"] == "1"

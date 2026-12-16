@@ -220,25 +220,25 @@ Pokemon = LEAVANNY,30
 [LEADER_TAMSIN,Tamsin,200]
 Items = SUPERPOTION
 LoseText = Oh! You've unpicked every stitch. Well sewn, challenger.
-Pokemon = MASQUERAIN,25
-    Moves = GUST,STRUGGLEBUG,WATERPULSE,SCARYFACE
+Pokemon = MASQUERAIN,24
+    Moves = GUST,QUICKATTACK,WATERPULSE,SCARYFACE
     Ability = INTIMIDATE
     Nature = HARDY
     IV = 6
     EV = 0
-Pokemon = CRUSTLE,26
+Pokemon = CRUSTLE,25
     Moves = ROCKTOMB,BUGBITE,SLASH,PROTECT
     Ability = STURDY
     Nature = IMPISH
     IV = 6
     EV = 0
-Pokemon = RIBOMBEE,26
-    Moves = DRAININGKISS,STRUGGLEBUG,STUNSPORE,FAIRYWIND
+Pokemon = RIBOMBEE,25
+    Moves = DRAININGKISS,ABSORB,STUNSPORE,FAIRYWIND
     Ability = SHIELDDUST
     Nature = TIMID
     IV = 8
     EV = 0
-Pokemon = LEAVANNY,27
+Pokemon = LEAVANNY,26
     Name = Bobbin
     Moves = RAZORLEAF,BUGBITE,STRUGGLEBUG,PROTECT
     Ability = OVERCOAT
@@ -338,25 +338,25 @@ Pokemon = GYARADOS,35
 [LEADER_MARISOL,Marisol,200]
 Items = SUPERPOTION
 LoseText = Ha! Tide's turned. Take the badge before I change my mind.
-Pokemon = PELIPPER,30
+Pokemon = PELIPPER,29
     Moves = WATERPULSE,WINGATTACK,SUPERSONIC,PROTECT
     Ability = KEENEYE
     Nature = HARDY
     IV = 6
     EV = 0
-Pokemon = LANTURN,30
+Pokemon = LANTURN,29
     Moves = WATERPULSE,SPARK,CONFUSERAY,SUPERSONIC
     Ability = VOLTABSORB
     Nature = MODEST
     IV = 6
     EV = 0
-Pokemon = FLOATZEL,31
+Pokemon = FLOATZEL,30
     Moves = WATERPULSE,AQUAJET,BITE,SWIFT
     Ability = SWIFTSWIM
     Nature = JOLLY
     IV = 8
     EV = 0
-Pokemon = GYARADOS,32
+Pokemon = GYARADOS,31
     Name = Lucky
     Moves = WATERFALL,BITE,TWISTER,LEER
     Ability = INTIMIDATE
@@ -8293,34 +8293,34 @@ Pokemon = NACLI,22
 #-------------------------------
 [HIKER,Dunstan]
 LoseText = Today's a sun day. Lucky you.
-Pokemon = ROLYCOLY,14
+Pokemon = ROLYCOLY,10
     Ability = STEAMENGINE
     Nature = ADAMANT
     IV = 8
-Pokemon = NACLI,15
+Pokemon = NACLI,11
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 8
 #-------------------------------
 [HIKER,Dunstan,100]
 LoseText = Today's a sun day. Lucky you.
-Pokemon = ROLYCOLY,14
+Pokemon = ROLYCOLY,10
     Ability = STEAMENGINE
     Nature = ADAMANT
     IV = 20
-Pokemon = NACLI,15
+Pokemon = NACLI,11
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 20
 #-------------------------------
 [HIKER,Dunstan,200]
 LoseText = Today's a sun day. Lucky you.
-Pokemon = ROLYCOLY,12
+Pokemon = ROLYCOLY,8
     Ability = STEAMENGINE
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = NACLI,14
+Pokemon = NACLI,10
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 0
@@ -10526,47 +10526,47 @@ Pokemon = CRYOGONAL,30
 #-------------------------------
 [FISHERMAN,Bryn]
 LoseText = The fish win again.
-Pokemon = MAGIKARP,13
+Pokemon = MAGIKARP,9
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 8
-Pokemon = FINNEON,15
+Pokemon = FINNEON,11
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 8
-Pokemon = WINGULL,15
+Pokemon = WINGULL,11
     Ability = KEENEYE
     Nature = MODEST
     IV = 8
 #-------------------------------
 [FISHERMAN,Bryn,100]
 LoseText = The fish win again.
-Pokemon = MAGIKARP,13
+Pokemon = MAGIKARP,9
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 20
-Pokemon = FINNEON,15
+Pokemon = FINNEON,11
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 20
-Pokemon = WINGULL,15
+Pokemon = WINGULL,11
     Ability = KEENEYE
     Nature = MODEST
     IV = 20
 #-------------------------------
 [FISHERMAN,Bryn,200]
 LoseText = The fish win again.
-Pokemon = MAGIKARP,12
+Pokemon = MAGIKARP,8
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 0
     EV = 0
-Pokemon = FINNEON,13
+Pokemon = FINNEON,9
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = WINGULL,13
+Pokemon = WINGULL,9
     Ability = KEENEYE
     Nature = MODEST
     IV = 0
@@ -10575,34 +10575,34 @@ Pokemon = WINGULL,13
 #-------------------------------
 [PICNICKER,Moll]
 LoseText = She writes every week. She's never once walked over.
-Pokemon = BUNNELBY,14
+Pokemon = BUNNELBY,10
     Ability = PICKUP
     Nature = ADAMANT
     IV = 8
-Pokemon = SANDYGAST,15
+Pokemon = SANDYGAST,11
     Ability = WATERCOMPACTION
     Nature = MODEST
     IV = 8
 #-------------------------------
 [PICNICKER,Moll,100]
 LoseText = She writes every week. She's never once walked over.
-Pokemon = BUNNELBY,14
+Pokemon = BUNNELBY,10
     Ability = PICKUP
     Nature = ADAMANT
     IV = 20
-Pokemon = SANDYGAST,15
+Pokemon = SANDYGAST,11
     Ability = WATERCOMPACTION
     Nature = MODEST
     IV = 20
 #-------------------------------
 [PICNICKER,Moll,200]
 LoseText = She writes every week. She's never once walked over.
-Pokemon = BUNNELBY,12
+Pokemon = BUNNELBY,8
     Ability = PICKUP
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = SANDYGAST,14
+Pokemon = SANDYGAST,10
     Ability = WATERCOMPACTION
     Nature = MODEST
     IV = 0
@@ -10611,34 +10611,34 @@ Pokemon = SANDYGAST,14
 #-------------------------------
 [BIRDKEEPER,Lark]
 LoseText = My kite won. You beat the kite-flier, which is different.
-Pokemon = PIKIPEK,14
+Pokemon = PIKIPEK,12
     Ability = KEENEYE
     Nature = JOLLY
     IV = 8
-Pokemon = ROOKIDEE,16
+Pokemon = ROOKIDEE,14
     Ability = KEENEYE
     Nature = JOLLY
     IV = 8
 #-------------------------------
 [BIRDKEEPER,Lark,100]
 LoseText = My kite won. You beat the kite-flier, which is different.
-Pokemon = PIKIPEK,14
+Pokemon = PIKIPEK,12
     Ability = KEENEYE
     Nature = JOLLY
     IV = 20
-Pokemon = ROOKIDEE,16
+Pokemon = ROOKIDEE,14
     Ability = KEENEYE
     Nature = JOLLY
     IV = 20
 #-------------------------------
 [BIRDKEEPER,Lark,200]
 LoseText = My kite won. You beat the kite-flier, which is different.
-Pokemon = PIKIPEK,13
+Pokemon = PIKIPEK,11
     Ability = KEENEYE
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = ROOKIDEE,14
+Pokemon = ROOKIDEE,12
     Ability = KEENEYE
     Nature = JOLLY
     IV = 0
@@ -10647,47 +10647,47 @@ Pokemon = ROOKIDEE,14
 #-------------------------------
 [POKEMONRANGER_F,Sedge]
 LoseText = I'm going to sit down now. That's allowed in a free port.
-Pokemon = DWEBBLE,13
+Pokemon = DWEBBLE,11
     Ability = STURDY
     Nature = ADAMANT
     IV = 8
-Pokemon = NACLI,13
+Pokemon = NACLI,11
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 8
-Pokemon = WOOLOO,15
+Pokemon = WOOLOO,13
     Ability = FLUFFY
     Nature = IMPISH
     IV = 8
 #-------------------------------
 [POKEMONRANGER_F,Sedge,100]
 LoseText = I'm going to sit down now. That's allowed in a free port.
-Pokemon = DWEBBLE,13
+Pokemon = DWEBBLE,11
     Ability = STURDY
     Nature = ADAMANT
     IV = 20
-Pokemon = NACLI,13
+Pokemon = NACLI,11
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 20
-Pokemon = WOOLOO,15
+Pokemon = WOOLOO,13
     Ability = FLUFFY
     Nature = IMPISH
     IV = 20
 #-------------------------------
 [POKEMONRANGER_F,Sedge,200]
 LoseText = I'm going to sit down now. That's allowed in a free port.
-Pokemon = DWEBBLE,11
+Pokemon = DWEBBLE,9
     Ability = STURDY
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = NACLI,11
+Pokemon = NACLI,9
     Ability = PURIFYINGSALT
     Nature = IMPISH
     IV = 0
     EV = 0
-Pokemon = WOOLOO,13
+Pokemon = WOOLOO,11
     Ability = FLUFFY
     Nature = IMPISH
     IV = 0
@@ -10696,34 +10696,34 @@ Pokemon = WOOLOO,13
 #-------------------------------
 [JUGGLER,Hounds]
 LoseText = Notes: we were bitten. Again.
-Pokemon = LILLIPUP,16
+Pokemon = LILLIPUP,14
     Ability = VITALSPIRIT
     Nature = JOLLY
     IV = 8
-Pokemon = YAMPER,16
+Pokemon = YAMPER,14
     Ability = BALLFETCH
     Nature = JOLLY
     IV = 8
 #-------------------------------
 [JUGGLER,Hounds,100]
 LoseText = Notes: we were bitten. Again.
-Pokemon = LILLIPUP,16
+Pokemon = LILLIPUP,14
     Ability = VITALSPIRIT
     Nature = JOLLY
     IV = 20
-Pokemon = YAMPER,16
+Pokemon = YAMPER,14
     Ability = BALLFETCH
     Nature = JOLLY
     IV = 20
 #-------------------------------
 [JUGGLER,Hounds,200]
 LoseText = Notes: we were bitten. Again.
-Pokemon = LILLIPUP,14
+Pokemon = LILLIPUP,12
     Ability = VITALSPIRIT
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = YAMPER,14
+Pokemon = YAMPER,12
     Ability = BALLFETCH
     Nature = JOLLY
     IV = 0
@@ -53660,7 +53660,7 @@ Pokemon = HOUNDSTONE,82
 [RIVAL_REID,Reid,1]
 LoseText = Ha! Okay, okay. Not bad for a first battle!
 Pokemon = LITLEO,5
-    Moves = EMBER,LEER,TACKLE
+    Moves = LEER,TACKLE
     Nature = MODEST
 #-------------------------------
 [RIVAL_REID,Reid,101]

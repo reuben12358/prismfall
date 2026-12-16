@@ -43,8 +43,14 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   32 voiced filler lines went in, with the Ch1 wild-level ramp (Lacecliff 9–13, Marram Down 12–16).
 - [ ] The cut-over: New Game turns S195 on; retire the old Act I events (the build sheet's table) and re-key Cap Lock's
   quests to the new chapters. Waiting on Reuben's go-ahead.
-- [ ] Act I difficulty can't be judged from the walker: its auto-won battles give no EXP, so the starter stays at Lv 5.
-  Judge Gyms 1–4 and the Ch3/Ch4 tag fights with the gym sims at the reboot's caps (25/30/35/40) instead.
+- [x] Act I difficulty, every battle fought (Reuben, 2026-12-16): `RB_REAL=1` on the walker
+  (`rb_ch1/020_RealBattles.rb`) and `RG1`–`RG4` in the win-rate test (`winrates_reboot.rb`). Results and changes:
+  `design/ACT1_DIFFICULTY.md`. Done: the Exp. All from Larch, Reid's Lv 5 Ember off on Standard, the Saltmere road's
+  trainer and wild ramp, Casual Tamsin and Marisol.
+- [ ] **Waiting on Reuben:** Standard Gyms 1–4 measure 0–3% (typical, at the cap and prepared; the targets are 35–60%
+  and 70–95%). His ruling is that bosses aren't nerfed except on Casual, so the Standard teams are untouched.
+- [ ] Casual Tamsin with the Grass starter is 40% (Casual's band is 82–100%).
+- [ ] The retired pools and caps in `run_winrates.rb` (G1–G3, K1, J1: cap 15/19/23) describe the game before 12-14.
 - [ ] Interlude loadouts 7–10 (wait for the characters' art and classes).
 - [ ] Acts II–V build sheets, after Act I is walked.
 
