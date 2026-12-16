@@ -452,10 +452,10 @@ BATTLE:
 
 ## Map 140 → 147 → 146 — Saltmere Streets & Harbour (Sidequest #10 · Scene 1.13)
 
-### EV "Saltmere Street-Level Pickpocket — Sidequest #10" (Action/Touch chain · 140 [44, 49] → 147 [44, 17] → 146 [28, 58])
+### EV "Saltmere Street-Level Pickpocket — Sidequest #10" (Action/Touch chain · 140 [44, 49] → 147 [44, 17] → 146 [28, 62])
 ```
 (Verified reachable via reach.py — all 4 open neighbors, unoccupied:)
-(  RB Saltmere Baker: Map 140 [44, 49] · RB Nickit Stop 1 (Old Town): Map 147 [44, 17] · RB Nickit Final (Breakwater): Map 146 [28, 58])
+(  RB Saltmere Baker: Map 140 [44, 49] · RB Nickit Stop 1 (Old Town): Map 147 [44, 17] · RB Nickit Final (Breakwater): Map 146 [28, 62])
 (140 Market [44, 49]: A baker yells as a grinning Nickit drops off a wooden awning with a warm meat pie and bolts south into Old Town!)
 [name: Saltmere Baker] Hey! Stop that fox! That's the third pie off my sill today!
 (147 Old Town [44, 17]: Cornering Nickit in the alley makes it hop a rain-barrel and dash onto 146 Breakwater.)

@@ -267,6 +267,7 @@ def build_286():
         {'type': 'npc', 'name': 'Courtier', 'at': [9, 12], 'sprite': 'NPC 08', 'dir': 'right',
          'text': 'Courtier: Living-wood rafters. They say the hall grows a hand taller every reign.'},
         {'type': 'warp', 'at': [16, 6], 'to': {'map': 287, 'x': 13, 'y': 23, 'dir': 'up'}},
+        {'type': 'warp', 'name': 'East to Royal Gallery', 'at': [27, 13], 'to': {'map': 288, 'x': 3, 'y': 8, 'dir': 'right'}},
         {'type': 'warp', 'at': [15, 23], 'to': {'map': 285, 'x': 48, 'y': 23, 'dir': 'down'}},
         {'type': 'warp', 'at': [16, 23], 'to': {'map': 285, 'x': 48, 'y': 23, 'dir': 'down'}},
         {'type': 'warp', 'at': [17, 23], 'to': {'map': 285, 'x': 48, 'y': 23, 'dir': 'down'}},

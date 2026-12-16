@@ -288,6 +288,8 @@ def build_285():
     # Apply stamps queued on c (greenhouses, noble houses, stairs)
     for s in c.stamps:
         _put_stamp_33(L, s['stamp'], s['at'][0], s['at'][1], clear_top=True)
+    # Clear one-way south-lip tiles (1413..1415, pas=0x8) at the foot of the grand stair (46..51, 33)
+    L[2, 33, 46:52] = 0
     # Apply gate arch tiles queued on c
     for t in c.tiles:
         L[t.get('layer', 1), t['at'][1], t['at'][0]] = t['tile']

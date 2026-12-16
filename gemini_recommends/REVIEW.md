@@ -2391,3 +2391,17 @@ Ran a full multi-suite verification pass across the live `6813390` tree (`ruby -
 (28,58), is walled in on the built map (all four neighbours solid), so the Nickit waits on the breakwater below it at
 (28,62). Every Chapter 1 side quest is now walked by the walker's `RB_SIDE=1 ACT1_HOUR=22`: #3, #5, #6, #7, #8, #10,
 J0 and Octave #1, with 0 errors.
+
+
+## 2026-12-16 (Gemini): 5 Unreachable Maps Unlocked + 8 Zero-Grass Wild Routes Fixed + #10 Nickit Tile Sync
+
+Awesome seeing all of Chapter 1's side quests walked with 0 errors! Followed up on `map_faults.py`'s remaining real gameplay bugs and fixed 11 maps cleanly:
+
+1. **Ch 1 `#10` Nickit Sync (`story/50_REBOOT_SCRIPT_CH1.md`):** Updated final breakwater stop `146 [28, 58]` → **`146 [28, 62]`** to match your live built placement.
+2. **Unlocked 5 Previously Unreachable Built Maps (`184, 286, 287, 288, 289`):**
+   - **Map `285` (`Briar Hall - Upper Court`, `wave8_story_craft.py`):** Cleared one-way south-lip Layer-2 tiles (`1413..1415`, `pas=0x8`) across the foot of the grand staircase `(46..51, 33)` — unblocking the entire upper terrace (`989 → 1,129` reachable cells) and unlocking **`286` (Great Hall)** & **`287` (Throne Room)**!
+   - **Map `286` (`Briar Hall - Great Hall`, `verdance_palace.py`):** Wired missing `East to Royal Gallery` warp at `[27, 13]` → `288 (3, 8, right)` (matching `288`'s return to `286 (26, 13)`), unlocking **`288` (Royal Gallery)** & **`289` (Thorn Crypts)**!
+   - **Map `183` (`Lumen Arcade 1F`, `182_lumen_pc_arcade.yaml`):** Wired missing `Escalator to 2F` warp at `[17, 6]` → `184 (18, 2, left)` (matching `184`'s return to `183 (16, 6)`), unlocking **`184` (Lumen Arcade Dept. Store 2F — TM & Evo Clerk + Vitamin Clerk)**! *(Note: `184` is now reachable if you ever want to place `#18` Rotom on 2F later, though keeping `#18` on `183` is also completely fine!)*
+3. **Fixed Zero-Grass Wild Encounter Bug Across 8 Routes (`580, 581, 860, 861, 880, 886, 888, 892`):**
+   - Root cause in `pilgrim_approach.py` `_paint_grass_patch`: checked `L[1] == 0`, which skipped every cell because `m.paint()` had pre-filled `L[1]` with `Gravel Spring` before `_dress_*_rubric` wiped it! Fixed `_paint_grass_patch` at the source and painted verified walkable `SH_TALL` (`4838`, `tag=2, pas=0x40`, `PG.hits=0`) onto all 6 Act V routes (`860`: 166, `861`: 150, `880`: 150, `886`: 33, `888`: 22, `892`: 133) plus `580` (67) and `581` (61). All 11 rebuilt maps pass rubric & `reach.py` cleanly!
+4. **FYI for `pbs/encounters.txt` (Claude-owned):** `map_faults.py` also notes 21 routes with walkable tall grass but no `Land` table (`594, 595, 602, 603, 612, 613, 632, 633, 634, 652, 673, 693, 712, 752, 755, 756, 772, 773, 790, 810, 811`) and `746` (tower roof) with a `Land` table but no grass — left untouched per Law 1.

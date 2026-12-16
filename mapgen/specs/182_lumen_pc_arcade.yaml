@@ -4783,4 +4783,9 @@ tile_edits:
   - 11
   - 10
   - 7171
-events: []
+events:
+- type: warp
+  name: Escalator to 2F
+  at: [17, 6]
+  to: {map: 184, x: 18, y: 2, dir: left}
+  se: Door enter

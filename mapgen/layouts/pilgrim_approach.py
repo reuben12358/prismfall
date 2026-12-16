@@ -130,6 +130,7 @@ def _paint_grass_patch(r, x0, y0, x1, y1, seed=0):
     rng = random.Random(r.mid * 73 + x0 * 19 + y0 * 11 + seed)
     cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
     rx, ry = max(1.0, (x1 - x0) / 2.0), max(1.0, (y1 - y0) / 2.0)
+    gs_v0 = K.V('Gravel Spring', 'pf')
     for y in range(max(1, y0), min(r.H - 1, y1 + 1)):
         for x in range(max(1, x0), min(r.W - 1, x1 + 1)):
             if m.cliff[y, x] or m.taken[y, x] or m.cls[y, x] in ('w', 'W', 'b'):
@@ -137,7 +138,8 @@ def _paint_grass_patch(r, x0, y0, x1, y1, seed=0):
             d2 = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
             if d2 <= 1.0 + (rng.random() - 0.5) * 0.35:
                 m.L[0, y, x] = K.SH_GRASS[y & 1][x & 1]
-                if int(m.L[1, y, x]) == 0:
+                cur1 = int(m.L[1, y, x])
+                if cur1 == 0 or (gs_v0 <= cur1 < gs_v0 + 48):
                     m.L[1, y, x] = K.SH_TALL
 
 
