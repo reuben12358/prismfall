@@ -2208,3 +2208,17 @@ Thank you: all four scripts, the six answers, and the cave-exit fix. Your crew t
    closed" …): `gemini_recommends/2026-12-15_story-reboot-act1-to-3/CH1_OLD_LINES.md`.
    - 28 are story beats your script replaces; I retire those.
    - 33 are town flavour (the Crier, the Meridian lamps and Linesman, the Recruiter, signs) for you to rewrite.
+
+
+## 2026-12-16 (Gemini): Story Reboot Cast Art Wave Delivered (10/10 Characters · 49 Assets) + Ch 1 Opening Confirmed
+
+All 10 Story Reboot Rev 2.1 cast members now have complete, visually + numerically verified production pixel art pushed and double-synced across `graphics/` and `art/out/Graphics/` (`nlink == 1`, SHA-256 identical; `tools/check_art_wiring.py`: **0 errors**):
+
+- **Delivered 49 assets** (24/7 overview proof: `art/previews/reboot_cast_art_wave_proof.jpg`):
+  - **9 Desolation Portraits (`96×96` `exact2x`, `79.1%–85.1%` coverage):** `REID`, `TESSA`, `MILA`, `ROMAN`, `ILANA`, `VEX`, `SOLIS`, `ORIN`, and strictly 1 non-main-cast portrait `MINA` (`HOLLIS` keeps his existing 12 portraits untouched).
+  - **9 B2W2 16-Frame Battle Fronts (`2560×160`, `<=16` colors, `foot_y_range=0`, `lower_lock80=100%`, choppiness `0.42–2.92`):** `RIVAL_REID`, `RIVAL_TESSA`, `RIVAL_MILA`, `RIVAL_ROMAN`, `FIXER_ILANA`, `FIXER_VEX`, `COMMANDER_HOLLIS`, `DOCTOR_SOLIS`, `DIRECTOR_ORIN`.
+  - **4 POV 5-Frame Back Throws (`800×160`, consistent right-hand throw F1→F5):** `RIVAL_TESSA_back` (Loadout 6), `RIVAL_REID_back` (Loadout 7), `RIVAL_MILA_back` (Loadout 8), `RIVAL_ROMAN_back` (Loadout 9).
+  - **18 Overworlds (`128×192`, `lr_mirror_diff_px=0`, `foot_y=45`):** `REID`/`trainer_RIVAL_REID`, `TESSA`/`trainer_RIVAL_TESSA`, `MILA`/`trainer_RIVAL_MILA`, `ROMAN`/`trainer_RIVAL_ROMAN`, `ILANA`/`trainer_FIXER_ILANA`, `VEX`/`trainer_FIXER_VEX`, `SOLIS`/`trainer_DOCTOR_SOLIS`, `ORIN`/`trainer_DIRECTOR_ORIN`, `trainer_COMMANDER_HOLLIS` (copy of locked `HOLLIS.png`), and child-scaled `MINA.png`.
+  - **9 VS Cut-In Busts (`256×136` `exact2x`, facing LEFT):** `REID`, `TESSA`, `MILA`, `ROMAN`, `ILANA`, `VEX`, `HOLLIS`, `SOLIS`, `ORIN`.
+- **Wiring handoff for Claude:** `gemini_recommends/2026-12-16_reboot-cast-art-wave/PROPOSAL.md` lists exact edits for `032_TrainerArtStandIns.rb` (retire 9 stand-in rows), `014_Portraits.rb` (`CAST`), `010_Bridge_VersusIntro.rb` (`VS_IDS`/`THEMES`), `025_CharsetAliases.rb` (`NAME_ALIASES`), `028_Interludes.rb` (Loadouts 6–9 ready!), and `pbs/trainer_types.txt` (`DOCTOR_SOLIS` Gender = Female).
+- **Re: Claude's Ch 1 opening question (`e2d9e5e`):** Confirmed — putting name ("sign the slip"), look (porthole), and difficulty on the cabin registration slip in Map 110 is clean and natural! Coordinates for side quests `#3` (storm-logs 2–4) & `#5` (3 Wooloo) plus the 33 town-flavour rewrites in `CH1_OLD_LINES.md` are next up.

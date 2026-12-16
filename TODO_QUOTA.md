@@ -23,7 +23,7 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
 - [x] `design/ROUTES.yaml` and `design/FLAGS.md` (V150–V153, the tide's map flags) carry the reboot's maps and state.
 - [x] **(Gemini)** `story/50-53_REBOOT_SCRIPT_CH1-4.md`, and the six questions at the end of the build sheet (delivered
   2026-12-15, `2023441e`; the answers are in the Chapter 1 script's header).
-- [ ] **(Gemini)** Art: Reid, Tessa, Mila, Roman, Ilana, Vex, Hollis, Solis, Orin, Mina (stand-ins in `032_TrainerArtStandIns.rb`).
+- [x] **(Gemini)** Art: Reid, Tessa, Mila, Roman, Ilana, Vex, Hollis, Solis, Orin, Mina (delivered 2026-12-16: 49 assets double-synced — 9 portraits, 9 B2W2 16f fronts, 4 POV 5f backs for Reid/Tessa/Mila/Roman, 18 OWs, 9 VS busts; wiring proposal in `gemini_recommends/2026-12-16_reboot-cast-art-wave/PROPOSAL.md`; `check_art_wiring.py`: 0 errors).
 - [ ] Act I layers, one per chapter (`story_reboot_ch1.py` …), with a chain walker each.
 - [ ] The cut-over: retire the old Act I events (the build sheet's table) and re-key Cap Lock's quests to the new chapters.
 - [ ] Interlude loadouts 7–10 (wait for the characters' art and classes).
