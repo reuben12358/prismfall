@@ -36,7 +36,7 @@ module Prismfall
               "Stile send-off 2", "Stile send-off 3", "Hale Bell send-off N 1", "Hale Bell send-off N 2",
               "Hale Bell send-off N 3", "Hale Bell send-off S 1", "Hale Bell send-off S 2", "Hale Bell send-off S 3",
               "Hale Bell send-off S 4", "Accord barrier 1", "Accord barrier 2", "Accord barrier 3", "Accord barrier 4",
-              "Accord guard", "Accord guard (aside)", "Professor Larch"],
+              "Accord guard", "Accord guard (aside)", "Professor Larch", "Shepherd", "Wooloo"],
       140 => ["Juno J1", "Kestrel", "Gate Warden", "North Gate bar 1", "North Gate bar 2", "North Gate bar 3",
               "North Gate bar 4", "North Gate bar 5", "North Gate bar 6", "Arrival (East Gate)", "Royal notice"],
       146 => ["Dorian at the breakwater", "Salt-caramel (Juno)"],
@@ -100,6 +100,13 @@ module Prismfall
 end
 
 Prismfall::Narrative::CHOICES.merge!(Prismfall::Reboot::CHOICES) if defined?(Prismfall::Narrative::CHOICES)
+
+# Page conditions on the map-story flags (pfm_set / pfm_add), for events that appear once a side quest starts:
+#   Condition: map_flag(:sq03_storm_logs_started)      Condition: map_count(:sq05_wooloo_count) >= 3
+if defined?(Prismfall::Conditions::FUNCTIONS) && !Prismfall::Conditions::FUNCTIONS.frozen?
+  Prismfall::Conditions::FUNCTIONS["map_flag"]  = [1, proc { |k| ($PokemonGlobal && PrismfallMaps.flags[k.to_sym]) ? true : false }]
+  Prismfall::Conditions::FUNCTIONS["map_count"] = [1, proc { |k| ($PokemonGlobal && PrismfallMaps.flags[k.to_sym]).to_i }]
+end
 
 # Gym 1 (Dorian) ends Chapter 1's main line: RB_CH1_STEP 8 -> 9 (the Tide Stone choice made, the badge won).
 EventHandlers.add(:prismfall_badge_awarded, :prismfall_story_reboot,

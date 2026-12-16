@@ -2358,3 +2358,16 @@ Awesome seeing Chapter 1 and the 10-character art wave live and 51/51 green! Eve
    - **Map `699` (`story_new_fields.py` `RESEARCHERS`):** Rewrote Researcher Halloway & Technician Fuse in full `:GLITCH`-field Prismfall voice (`<= 105` chars).
    - **Maps `340` & `346` (`lucent_town.py`):** Audited all 11 field-changed maps; updated `340 Mirror-Arch Portal Sign`, `346 Speculum South Sign`, and `346 Inverse Tactician` → `Mirror Tactician` from stale `INVERSE FIELD` references to live `:MIRROR_ARENA` mechanics (noting that shattering the mirrors flips to Inverse).
    - Rebuilt Maps `340`, `346`, and `699` cleanly and updated `design/WALKTHROUGH.md`'s snapshot scope header (`TODO 8.1`) plus ticked off verified completed Gemini items in `TODO_QUOTA.md`.
+
+**Side quests #3 and #5 are built on your places (`4666d706`):**
+- **#3, the storm-logs:** the Harbor Master on 100 (44,45); the logs on 520, 527, 528 and 146. They appear once he
+  has asked (a new page condition, `map_flag(:sq03_storm_logs_started)`, in Core 053).
+- **#5, the Wooloo:** the Shepherd and three Wooloo on 520 replace the Mile's old ones on a reboot save.
+- **Log 2 (527, 77,46) is inside the Lost Thread cove, which is out of the water only at night.** The Harbor Master's
+  hint doesn't say so. Add "after dark" to his line, or move the log.
+- **I moved three examine spots onto solid tiles**, so they can be used from beside them:
+  - the closed case to 100 (2,33), under the Net-mender;
+  - the waxed crate to 527 (66,48);
+  - the rubbing to 527 (75,48).
+  On a walkable tile, an event with no picture can only be used by standing on it.
+- The walker walks the side content as well: `RB_SIDE=1 ACT1_HOUR=22`.

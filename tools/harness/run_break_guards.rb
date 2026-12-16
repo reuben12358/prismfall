@@ -385,6 +385,13 @@ check("Gym 1 on the reboot moves RB_CH1_STEP 8 -> 9", $game_variables[150] == 9)
 RB.act1 = false
 $game_variables[150] = 0
 $player.badges = Array.new(18, false)
+module PrismfallMaps; @pf_test_flags = {}; def self.flags; @pf_test_flags; end; end if !defined?(PrismfallMaps)   # the harness has no Maps plugin
+PrismfallMaps.flags[:rb_test_flag] = true; PrismfallMaps.flags[:rb_test_count] = 2
+check("page conditions read the map-story flags (map_flag, map_count: the storm-logs and the Wooloo)",
+      Prismfall::Conditions.evaluate("map_flag(:rb_test_flag)") == true &&
+        Prismfall::Conditions.evaluate("map_count(:rb_test_count) >= 2") == true &&
+        Prismfall::Conditions.evaluate("map_flag(:rb_never_set)") == false)
+PrismfallMaps.flags.delete(:rb_test_flag); PrismfallMaps.flags.delete(:rb_test_count)
 check("the Windfall Row Heracross is a one-bar, uncatchable boss at 10",
       Prismfall::Bosses.exists?(:WINDFALL_HERACROSS) && Prismfall::Bosses.get(:WINDFALL_HERACROSS)[:level] == 10 &&
         Prismfall::Bosses.resolve(Prismfall::Bosses.get(:WINDFALL_HERACROSS)[:catch]) == false)

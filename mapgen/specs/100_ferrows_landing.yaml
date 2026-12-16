@@ -3046,7 +3046,7 @@ events:
 - type: event
   name: RB Closed case
   at:
-  - 3
+  - 2
   - 33
   pages:
   - commands:
@@ -3064,4 +3064,36 @@ events:
     - script: pfm_set(:sq07_tessa_porch_found)
     trigger: action
     move: fixed
+  story: reboot_ch1
+- type: event
+  name: RB Harbor Master
+  at:
+  - 44
+  - 45
+  pages:
+  - commands:
+    - if: pfm?(:sq03_storm_logs_done)
+      then:
+      - 'Harbor Master: Old Bram''s Lapras still sing off that south cove.'
+      else:
+      - if: '!pfm?(:sq03_storm_logs_started)'
+        then:
+        - 'Harbor Master: Four storm-logs washed out of Old Bram''s skiff last autumn—all up the west coast.'
+        - 'Harbor Master: Bring me all four and I''ll mark the hidden cove where his Lapras still shelter.'
+        - 'Harbor Master: First one''s snagged down by Ferryman''s Rest on the Strand Road if you''ve got sharp eyes.'
+        - script: pfm_set(:sq03_storm_logs_started)
+        else:
+        - if: pfm_count(:sq03_logs_found) >= 4
+          then:
+          - 'Harbor Master: All four oilskins, dry enough to read! Old Bram''s Lapras still sing off that south cove.'
+          - 'Harbor Master: Take this Mystic Water—and keep an ear out whenever the sea-fog rolls past the headland.'
+          - script: pbReceiveItem(:MYSTICWATER)
+          - script: pfm_set(:sq03_storm_logs_done)
+          else:
+          - 'Harbor Master: Still missing a few pages—check Lacecliff''s tide-rock, Marram''s dunes, and Saltmere''s pier.'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: NPC 06
+      dir: up
   story: reboot_ch1

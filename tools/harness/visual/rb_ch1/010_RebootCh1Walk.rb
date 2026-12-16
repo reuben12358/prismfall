@@ -10,6 +10,8 @@
 # (Debug > "Story reboot: Act I" until the cut-over, when New Game sets it); everything after is walked, pressed and
 # chosen as a player would. Choices: option 0 unless a rule picks (difficulty Standard, no nicknames).
 # Ends by saving /home/claude/prismfall_chain/rb_ch1_end.rxdata (Chapter 2's walk starts there).
+# RB_SIDE=1 walks the side content as well (#3, #5, #6, #7, #8, J0, Octave #1) and saves no chain end; with
+# ACT1_HOUR=22, since the Lost Thread cove on Lacecliff Walk is out of the water only at night.
 #   python3 -I mapgen/export_tilesets_rxdata.py
 #   cp maps_out/Data/Map*.rxdata maps_out/Data/system_prismfall.txt maps_out/Data/mapinfos_prismfall.txt "$RUN/game/Data/"
 #   RUN_TIMEOUT=3600 bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/rb_ch1/010_RebootCh1Walk.rb --plan rbch1walk
@@ -498,7 +500,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       end
       log("RESULT REBOOT CH1 DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
           "maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
-      if from.empty?                  # only a walk from New Game writes the chain's end save (as a player saves)
+      if from.empty? && !side?        # only a walk from New Game writes the chain's end save (as a player saves)
         ok = Game.save(Act1::CHAIN_END)
         log("RESULT chain save: #{Act1::CHAIN_END} saved=#{ok} #{w_state}")
       end
@@ -525,6 +527,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       w_do("RB Professor Larch", :use)
       w_want("the starter (V150 3, S103)") { $game_variables[150] >= 3 && $game_switches[103] && $player.party.length >= 1 }
       w_go(100)
+      if side?
+        w_do("RB Harbor Master", :use)
+        w_want("#3 the storm-logs started") { pfm?(:sq03_storm_logs_started) }
+        w_do("RB Closed case", :use)
+        w_want("#7 the closed case") { pfm?(:sq07_tessa_porch_found) }
+      end
       w_do("RB Pier steps 2", :here)
       w_wait("Reid on the pier (V150 4)") { $game_variables[150] >= 4 }
     end
@@ -535,6 +543,27 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       w_go(520)
       w_do("RB Road check 3", :here)
       w_wait("Tessa on the road (V150 5)") { $game_variables[150] >= 5 }
+      if side?
+        w_do("RB Storm-Log 1", :use)
+        3.times { |i| w_do("RB Wooloo #{i + 1}", :use) }
+        w_do("RB Shepherd", :use)
+        w_want("#5 the Wooloo home, the Silk Scarf") { pfm?(:sq05_wooloo_done) && $bag.has?(:SILKSCARF) }
+        w_go(521)
+        w_do("RB Juno", :use)
+        w_want("J0 Juno") { pfm?(:ch1_juno_j0_done) }
+        w_do("RB Orchard Heracross", :use)
+        w_want("#8 the Heracross driven off") { pfm?(:sq08_heracross_driven) }
+        w_go(520, 527)
+        # the Lost Thread cove (the log by the Tide-rock, the crate, the rubbing) is out of the water only at night:
+        # a side walk runs with ACT1_HOUR=22
+        w_do("Tide-rock", :use)                  # at night: "you can squeeze past it"
+        w_do("RB Storm-Log 2", :use)
+        w_do("RB Waxed crate", :use)
+        w_do("RB Charcoal rubbing", :use)
+        w_want("#6 the Lost Thread (Black Glasses, the rubbing)") { $bag.has?(:BLACKGLASSES) && pfm?(:sq06_lost_thread_rubbing) }
+        w_go(528)
+        w_do("RB Storm-Log 3", :use)
+      end
       w_go(527, 528, 140)
     end
 
@@ -562,14 +591,32 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     #--- Gym 1 and the road north --------------------------------------------------------------
     def w_rb4
       w_save("rb4")
-      w_go(146, 140, 147, 150, 154)
+      w_go(146)
+      if side?
+        w_do("RB Storm-Log 4", :use)
+        w_want("all four storm-logs") { pfm_count(:sq03_logs_found) >= 4 }
+      end
+      w_go(140, 147)
+      if side?
+        w_do("RB Octave Wren", :use)
+        w_want("Octave #1 (a Leaf Stone banked)") { pfm?(:octave_1_done) && Prismfall::Reboot.octave_banked[1] == :LEAFSTONE }
+      end
+      w_go(150, 154)
       w_do("Curtain rope", :use)
       w_do("Dorian", :use)
       w_want("Gym 1 (badge 1, V150 9)") { $player.badge_count >= 1 && $game_variables[150] >= 9 }
       w_go(150, 147, 140, 541)
       w_do("RB Saltings check 3", :here)
       w_wait("Tessa's road check, Chapter 2 (V102 2)") { $game_variables[102] >= 2 }
+      if side?                                    # back down the coast to hand the logs in
+        w_go(140, 528, 527, 520, 100)
+        w_do("RB Harbor Master", :use)
+        w_want("#3 the storm-logs handed in, the Mystic Water") { pfm?(:sq03_storm_logs_done) && $bag.has?(:MYSTICWATER) }
+      end
     end
+
+    # RB_SIDE=1: the side content too (#3, #5, #7, #8, J0, Octave #1); such a walk writes no chain save
+    def side?; return ENV["RB_SIDE"] == "1"; end
 
   end
 

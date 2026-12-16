@@ -17,7 +17,8 @@ Steps (V150 RB_CH1_STEP, the script's numbers):
   9 Tessa's road check (541); V102 STORY_CHAPTER = 2 at its end
 Side content: #6 the Lost Thread cove (527, night), #7 the closed case (100), #8 the orchard Heracross (521),
 J0 Juno (521, optional), the Travelling Octave #1 (147, by the Playhouse door).
-Not built yet (no places in the script): #3 the storm-logs, #10 the Nickit chase; #5's Wooloo are Gemini's map's.
+Side quests #3 (the storm-logs: the Harbor Master on 100, logs on 520 / 527 / 528 / 146) and #5 (the Wooloo, 520) are
+on Gemini's places (4666d706). Not built yet: #10 the Nickit chase (no places in the script).
 
 Lines are the script's. A handful of short lines the script doesn't have (an NPC's repeat line, the Playhouse door
 before the harbour settles) are marked `# filler` for Gemini to rewrite.
@@ -182,7 +183,58 @@ def ferrow():
                   page([N('Mina', "Bring me back a Playhouse ticket stub too!")], 'MINA', 'up', cond=AT(4)))]       # filler
             + strips('RB Pier steps', [(33, 47), (34, 47), (35, 47)], AT(3), [IF('%s == 3' % V, pier)])
             + [ev('RB Net-mender', (2, 32), page(porch, 'NPC 10', 'left')),
-               ev('RB Closed case', (3, 33), page(case))])
+               ev('RB Closed case', (2, 33), page(case))]   # on the porch rail: a solid tile, used from beside it
+            + harbor_master())
+
+
+# ---- side quest #3: the storm-logs (Gemini's places, 4666d706) ------------------------------------------------------
+LOGS = {1: (520, (11, 96), '"Oct 4 — Swell rose past the Rest stones. Two Lapras guided the skiff clear of the reef."'),
+        2: (527, (77, 46), '"Oct 11 — Chalk arches hummed before the tide turned. Not wind—something deeper."'),
+        3: (528, (43, 63), '"Oct 19 — Wild Wingull refuse the eastern shoal. Saltmere\'s old stone is quiet as glass."'),
+        4: (146, (74, 60), '"Oct 26 — Leaving the last chart by Saltmere\'s east wall. The cove stays safe without lamps."')}
+
+
+def storm_log(n):
+    _mid, at, text = LOGS[n]
+    return ev('RB Storm-Log %d' % n, at, page([]),
+              page([{'comment': 'Condition: map_flag(:sq03_storm_logs_started)'}, N('Storm-Log #%d' % n, text),
+                    S('pfm_add(:sq03_logs_found)'), {'selfswitch': ['A', True]}], 'Object ball'),
+              page(HIDE, cond={'self': 'A'}))
+
+
+def logs_on(mid): return [storm_log(n) for n, (m, _at, _t) in LOGS.items() if m == mid]
+
+
+def harbor_master():
+    talk = [IF('pfm?(:sq03_storm_logs_done)',
+               [N('Harbor Master', "Old Bram's Lapras still sing off that south cove.")],                    # filler
+               [IF('!pfm?(:sq03_storm_logs_started)',
+                   [N('Harbor Master', "Four storm-logs washed out of Old Bram's skiff last autumn—all up the west coast."),
+                    N('Harbor Master', "Bring me all four and I'll mark the hidden cove where his Lapras still shelter."),
+                    N('Harbor Master', "First one's snagged down by Ferryman's Rest on the Strand Road if you've got sharp eyes."),
+                    S('pfm_set(:sq03_storm_logs_started)')],
+                   [IF('pfm_count(:sq03_logs_found) >= 4',
+                       [N('Harbor Master', "All four oilskins, dry enough to read! Old Bram's Lapras still sing off that south cove."),
+                        N('Harbor Master', 'Take this Mystic Water—and keep an ear out whenever the sea-fog rolls past the headland.'),
+                        S('pbReceiveItem(:MYSTICWATER)'), S('pfm_set(:sq03_storm_logs_done)')],
+                       [N('Harbor Master', "Still missing a few pages—check Lacecliff's tide-rock, Marram's dunes, and Saltmere's pier.")])])])]
+    return [ev('RB Harbor Master', (44, 45), page(talk, 'NPC 06', 'up'))]
+
+
+# ---- side quest #5: the stray Wooloo (Gemini's places; replaces the Mile's own Shepherd and Wooloo) -----------------------
+def wooloo():
+    shep = [IF('pfm?(:sq05_wooloo_done)',
+               [N('Coastal Shepherd', "Not a burr on 'em. Bless your boots.")],                                  # filler
+               [IF('pfm_count(:sq05_wooloo_count) >= 3',
+                   [N('Coastal Shepherd', "Bless your boots! Not a burr on 'em. Take this Silk Scarf and a pocket of Oran Berries!"),
+                    S('pbReceiveItem(:SILKSCARF)'), S('pbReceiveItem(:ORANBERRY, 3)'), S('pfm_set(:sq05_wooloo_done)')],
+                   [N('Coastal Shepherd', "Three of my Wooloo rolled straight under the stile and won't come back for whistles!"),
+                    N('Coastal Shepherd', 'Check the upper ridge, the mid-pasture, and down by the south bend—nudge \'em back!')])])]
+    sheep = [SE('Cries/WOOLOO'), N('Wooloo', 'Baa-baa!'), MV('self', [{'jump': [0, 0]}, {'opacity': 0}]),
+             S('pfm_add(:sq05_wooloo_count)'), {'selfswitch': ['A', True]}]
+    return ([ev('RB Shepherd', (46, 20), page(shep, 'NPC 20', 'down'))]
+            + [ev('RB Wooloo %d' % (i + 1), at, page(sheep, 'Followers/WOOLOO', 'down', step=True), page(HIDE, cond={'self': 'A'}))
+               for i, at in enumerate([(40, 14), (48, 26), (30, 78)])])
 
 
 # ---- 103: Larch Research Station -----------------------------------------------------------------------------------
@@ -282,7 +334,8 @@ def mile():
                 page(HIDE, cond=AT(5))),
              ev('RB Reid (road)', (14, 73), page([]), page([], 'REID', 'left', cond=AT(4), through=True, opacity=0),
                 page(HIDE, cond=AT(5)))]
-            + strips('RB Road check', [(8, y) for y in range(71, 77)], AT(4), [IF('%s == 4' % V, scene)]))
+            + strips('RB Road check', [(8, y) for y in range(71, 77)], AT(4), [IF('%s == 4' % V, scene)])
+            + logs_on(520) + wooloo())
 
 
 # ---- 527: the Lost Thread cove (#6, night) ---------------------------------------------------------------------------
@@ -295,8 +348,8 @@ def lacecliff():
                    'Scrawled along the margin in fresh ink: "Compare against Duneholt Ossuary wall."',
                    S('pfm_set(:sq06_lost_thread_rubbing)')],
                   ['A sheet of charcoal paper, soaked through. It will dry by dark.'])]
-    return [ev('RB Waxed crate', (69, 48), page(crate), page(['An old waxed crate, empty now.'], cond={'self': 'A'})),
-            ev('RB Charcoal rubbing', (70, 48), page(rubbing))]
+    return [ev('RB Waxed crate', (66, 48), page(crate), page(['An old waxed crate, empty now.'], cond={'self': 'A'})),
+            ev('RB Charcoal rubbing', (75, 48), page(rubbing))] + logs_on(527)
 
 
 # ---- 146: Saltmere harbour -------------------------------------------------------------------------------------------
@@ -347,7 +400,8 @@ def harbour():
                                          "Not now, kid.")], spr, d, cond=AT(5)), page(HIDE, cond=AT(7)))      # filler
                for n, at, spr, d in crowd]
             + strips('RB Standoff W', [(49, 60), (49, 61), (49, 62)], AT(6), [IF('%s == 6' % V, standoff)])
-            + strips('RB Standoff E', [(57, 60), (57, 61), (57, 62)], AT(6), [IF('%s == 6' % V, standoff)]))
+            + strips('RB Standoff E', [(57, 60), (57, 61), (57, 62)], AT(6), [IF('%s == 6' % V, standoff)])
+            + logs_on(146))
 
 
 # ---- 149: the sea cave -----------------------------------------------------------------------------------------------
@@ -463,11 +517,12 @@ def main():
     SL.patch('520_ferrymens_mile.yaml', 520, mile(), tag=TAG)
     SL.patch('527_lacecliff_walk.yaml', 527, lacecliff(), tag=TAG)
     SL.patch('146_saltmere_harbour.yaml', 146, harbour(), tag=TAG)
+    SL.patch('528_marram_down.yaml', 528, logs_on(528), tag=TAG)
     SL.patch('149_saltmere_tidal_cave_1f.yaml', 149, cave(), tag=TAG)
     SL.patch('147_saltmere_oldtown.yaml', 147, oldtown(), tag=TAG)
     SL.patch('140_saltmere.yaml', 140, saltmere(), tag=TAG)
     SL.patch('541_grey_saltings.yaml', 541, saltings(), tag=TAG)
-    print('story_reboot_ch1: Chapter 1 laid on 12 maps')
+    print('story_reboot_ch1: Chapter 1 laid on 13 maps')
 
 
 if __name__ == '__main__':

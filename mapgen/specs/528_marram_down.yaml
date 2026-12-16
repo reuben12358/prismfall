@@ -343,3 +343,30 @@ events:
   item: STARDUST
   hidden: true
   name: HiddenItem (dune crest)
+- type: event
+  name: RB Storm-Log 3
+  at:
+  - 43
+  - 63
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:sq03_storm_logs_started)'
+    - 'Storm-Log #3: "Oct 19 — Wild Wingull refuse the eastern shoal. Saltmere''s old stone is quiet as glass."'
+    - script: pfm_add(:sq03_logs_found)
+    - selfswitch:
+      - A
+      - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Object ball
+      dir: down
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch1

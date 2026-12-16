@@ -1535,3 +1535,30 @@ events:
       - 6
     through: true
   story: reboot_ch1
+- type: event
+  name: RB Storm-Log 4
+  at:
+  - 74
+  - 60
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:sq03_storm_logs_started)'
+    - 'Storm-Log #4: "Oct 26 — Leaving the last chart by Saltmere''s east wall. The cove stays safe without lamps."'
+    - script: pfm_add(:sq03_logs_found)
+    - selfswitch:
+      - A
+      - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Object ball
+      dir: down
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch1

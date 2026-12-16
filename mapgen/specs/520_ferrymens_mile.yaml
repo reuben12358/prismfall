@@ -1696,3 +1696,155 @@ events:
       - 4
     through: true
   story: reboot_ch1
+- type: event
+  name: RB Storm-Log 1
+  at:
+  - 11
+  - 96
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:sq03_storm_logs_started)'
+    - 'Storm-Log #1: "Oct 4 — Swell rose past the Rest stones. Two Lapras guided the skiff clear of the reef."'
+    - script: pfm_add(:sq03_logs_found)
+    - selfswitch:
+      - A
+      - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Object ball
+      dir: down
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch1
+- type: event
+  name: RB Shepherd
+  at:
+  - 46
+  - 20
+  pages:
+  - commands:
+    - if: pfm?(:sq05_wooloo_done)
+      then:
+      - 'Coastal Shepherd: Not a burr on ''em. Bless your boots.'
+      else:
+      - if: pfm_count(:sq05_wooloo_count) >= 3
+        then:
+        - 'Coastal Shepherd: Bless your boots! Not a burr on ''em. Take this Silk Scarf and a pocket of Oran Berries!'
+        - script: pbReceiveItem(:SILKSCARF)
+        - script: pbReceiveItem(:ORANBERRY, 3)
+        - script: pfm_set(:sq05_wooloo_done)
+        else:
+        - 'Coastal Shepherd: Three of my Wooloo rolled straight under the stile and won''t come back for whistles!'
+        - 'Coastal Shepherd: Check the upper ridge, the mid-pasture, and down by the south bend—nudge ''em back!'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: NPC 20
+      dir: down
+  story: reboot_ch1
+- type: event
+  name: RB Wooloo 1
+  at:
+  - 40
+  - 14
+  pages:
+  - commands:
+    - se: Cries/WOOLOO
+    - 'Wooloo: Baa-baa!'
+    - move:
+        who: self
+        route:
+        - jump:
+          - 0
+          - 0
+        - opacity: 0
+        wait: true
+    - script: pfm_add(:sq05_wooloo_count)
+    - selfswitch:
+      - A
+      - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/WOOLOO
+      dir: down
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch1
+- type: event
+  name: RB Wooloo 2
+  at:
+  - 48
+  - 26
+  pages:
+  - commands:
+    - se: Cries/WOOLOO
+    - 'Wooloo: Baa-baa!'
+    - move:
+        who: self
+        route:
+        - jump:
+          - 0
+          - 0
+        - opacity: 0
+        wait: true
+    - script: pfm_add(:sq05_wooloo_count)
+    - selfswitch:
+      - A
+      - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/WOOLOO
+      dir: down
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch1
+- type: event
+  name: RB Wooloo 3
+  at:
+  - 30
+  - 78
+  pages:
+  - commands:
+    - se: Cries/WOOLOO
+    - 'Wooloo: Baa-baa!'
+    - move:
+        who: self
+        route:
+        - jump:
+          - 0
+          - 0
+        - opacity: 0
+        wait: true
+    - script: pfm_add(:sq05_wooloo_count)
+    - selfswitch:
+      - A
+      - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/WOOLOO
+      dir: down
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch1
