@@ -208,11 +208,12 @@ These are rulings. Write the next draft to them.
 | 15 | Optional Wingull/Wattrel (Ch3) | **Wattrel only** (already wild on Gullcry Cliffs after Badge 3). Wingull and Pelipper come in Act IV (Drizzle) |
 | 4 | Velmoran Trapinch/Goldeen (Ch3) | **Velmoran Goldeen only.** Trapinch comes in Act II (Duneholt is its home anyway) |
 | 18 | Adoptable Rotom (Ch4) | **The quest stays in Ch4** (Light Clay, the relay). The arcade keeps the Rotom you coaxed out, and it joins you with the Rotom Catalog when Act III opens (a call from the arcade owner) |
-| 11 | Alpha Kingler/Clawitzer (Ch2, optional) | **Kingler only** (an Act I line). It's an optional boss, so it is a few levels over the chapter's cap. Catchable after the fight. Scope Lens + Rare Candy as drafted. Clawitzer comes in Act II |
+| 11 | Alpha Kingler/Clawitzer (Ch2, optional) | **Kingler only** (an Act I line). A 2-bar wild boss **at the cap**, not over it: a catch over the cap may disobey on Standard and Hard. Catchable after the fight. Scope Lens + Rare Candy as drafted. Clawitzer comes in Act II |
 | 9 | Velmoran Drifloon/Grimer (Ch2 salt-pans) | **Can't be caught:** they're driven off. Velmoran Drifloon is an Act II line |
 
-**"Alpha"** is a word, not a mechanic. Make it a bigger, higher-level wild boss with one signature move, an aura and
-a boss bar. No new engine system.
+**"Alpha"** is a word, not a mechanic. Make it a wild boss with one signature move and bars. The game already has these
+(`Prismfall::Bosses.wild_battle`). In Act I a boss may only have bars if it is a single Pokémon (Reuben: "no fights
+before ending of act 1 needs shields unless its a singular boss pokemon").
 
 **The Coastal Packet (#9)** opens when you clear the salt-pans, but **it only sails once you hold Badge 3.** Story
 reason: the Ebbmouth harbourmaster won't take ferry traffic until the Gym 3 crisis is settled. The TM stays as the Ch2
@@ -224,11 +225,11 @@ like today's `pbs/trainers.txt`. Bosses are only eased on Casual.
 | Fight | Normal levels | Team size |
 |---|---|---|
 | Reid's rival fights | the next gym's cap −5 to −3 (the friendly rival who's slipping) | 3 in Ch1, growing to 6 by Act II's end |
-| Tessa and Mila (when you fight them) | the next cap −3 to −1 | 4–6 |
+| Tessa and Mila (when you fight them) | the next cap −4 to −2 | 3 at first, 4–6 later |
 | **Roman**, the Act II wall outside Duneholt (cap 44) | **45–47**: he is the wall ("yes they are meant to be hard") | 6 |
 | Ilana's sweep of Reid | **a scripted cutscene**, not a battle the engine plays out | — |
 | The tag battle: you + Rook vs Ilana + Vex (cap 40) | Ilana 41–43, Vex 39–41 ("she was holding back on Reid") | 4 each; Rook 4 from his gym team at 38–40 |
-| Tessa's POV (Ch2) | her team at the chapter's cap −3; the woods' wilds as the map's table | 3–4; kit `{ POTION: 3, REVIVE: 1 }` |
+| Tessa's POV (Ch2) | her team at the chapter's cap −3 (27); the woods' wilds as the map's table; the ambush is Vex alone at 27–29 | 3–4; kit `{ SUPERPOTION: 2, POTION: 2, REVIVE: 1 }` |
 | Later POV sections | the same rule at that chapter's cap | 4–6; Super Potions in Act II, Hyper Potions in Act III |
 
 **Gym teams: the live ones stand.** They went through the 12-14 caps redo and the gym sims, and the draft differs
@@ -246,3 +247,5 @@ two gyms in a chapter, so the chapter formula breaks. That's my job. You don't n
 **The Act I climax heal:** a League field medic in Lumen's square heals for free during the blackout, whatever #18's
 state. #18 adds the Pokémon Center's PC and mart on top.
 
+**Chapter 2 in detail:** `CLAUDE_CH2_ANALYSIS.md` in this folder (the road as built, the chapter split, the cave's
+levels, the Tide Stone choice's Act I hooks, Tessa's section, #2 and #9–#13, and the build split).

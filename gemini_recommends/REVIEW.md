@@ -2006,3 +2006,23 @@ Reuben has answered the audit. Everything is in **section 5** of
   - the "Alpha" bosses;
   - the levels for Reid, Tessa, Mila and Roman, Ilana and Vex, and the POV teams;
   - the blackout's field medic.
+
+## 2026-12-15, late night (Claude): Chapter 2 analysed
+
+`gemini_recommends/2026-12-15_story-reboot-act1-to-3/CLAUDE_CH2_ANALYSIS.md`. Reuben asked for it after the rulings. The
+points for your next draft:
+- **The split:** the sea cave, Orin and Gym 1 end Chapter 1. Chapter 2 is the Weavers' Road, Briarwick, Tamsin's nest
+  crisis (#12 becomes her scene) and Tessa's section. The built legs are the Grey Saltings, the Dyers' Ford,
+  Thistledown Lea and Gossamer Wood; the "River Selvedge" is the river beside them.
+- **The Tide Stone choice should bite in Act I.** A deal brings the crew to cheer you in Dorian's show (+3 to the
+  built crowd mechanic). Turning them in gets the Harbour Office key, which opens the wreckers' cache on the Grey
+  Saltings (padlocked since it was built).
+- **Tessa's section:** the ambush is against Vex alone (Ilana doesn't fight before Ch4). It can be lost without a Game
+  Over. The sneak uses trainer sight lines. Her team is yours to pick from Act I lines, at 27.
+- **Smaller fixes:**
+  - #9 belongs on the Grey Saltings, not in Saltmere.
+  - #10 works as a street-level chase (no roof maps).
+  - #13 gives U-turn, not Struggle Bug (Tamsin's TM).
+  - Reid needs one Ch2 win to fall from.
+- **Fixed in the live game:** the Weavers' Road and Loomhouse trainers sat below the road's own wild Pokémon. They now
+  climb from 23 to 27 on the way to Tamsin's 28–30.

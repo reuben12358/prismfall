@@ -8065,50 +8065,50 @@ Pokemon = SKIDDO,30
 #-------------------------------
 [FISHERMAN,Hale]
 LoseText = Reeled in a loss. Happens.
-Pokemon = MAGIKARP,19
+Pokemon = MAGIKARP,22
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 8
-Pokemon = GOLDEEN,22
+Pokemon = GOLDEEN,25
     Form = 1
     Ability = SWIFTSWIM
     Nature = ADAMANT
     IV = 8
-Pokemon = TYMPOLE,22
+Pokemon = TYMPOLE,25
     Ability = SWIFTSWIM
     Nature = MODEST
     IV = 8
 #-------------------------------
 [FISHERMAN,Hale,100]
 LoseText = Reeled in a loss. Happens.
-Pokemon = MAGIKARP,19
+Pokemon = MAGIKARP,22
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 20
-Pokemon = GOLDEEN,22
+Pokemon = GOLDEEN,25
     Form = 1
     Ability = SWIFTSWIM
     Nature = ADAMANT
     IV = 20
-Pokemon = TYMPOLE,22
+Pokemon = TYMPOLE,25
     Ability = SWIFTSWIM
     Nature = MODEST
     IV = 20
 #-------------------------------
 [FISHERMAN,Hale,200]
 LoseText = Reeled in a loss. Happens.
-Pokemon = MAGIKARP,18
+Pokemon = MAGIKARP,21
     Ability = SWIFTSWIM
     Nature = HARDY
     IV = 0
     EV = 0
-Pokemon = GOLDEEN,19
+Pokemon = GOLDEEN,22
     Form = 1
     Ability = SWIFTSWIM
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = TYMPOLE,19
+Pokemon = TYMPOLE,22
     Ability = SWIFTSWIM
     Nature = MODEST
     IV = 0
@@ -8117,47 +8117,47 @@ Pokemon = TYMPOLE,19
 #-------------------------------
 [PICNICKER,Bryony]
 LoseText = My flowers wilted! Oh well, picnic time.
-Pokemon = FLABEBE,19
+Pokemon = FLABEBE,22
     Ability = FLOWERVEIL
     Nature = MODEST
     IV = 8
-Pokemon = COTTONEE,22
+Pokemon = COTTONEE,25
     Ability = PRANKSTER
     Nature = BOLD
     IV = 8
-Pokemon = SUNKERN,22
+Pokemon = SUNKERN,25
     Ability = CHLOROPHYLL
     Nature = MODEST
     IV = 8
 #-------------------------------
 [PICNICKER,Bryony,100]
 LoseText = My flowers wilted! Oh well, picnic time.
-Pokemon = FLABEBE,19
+Pokemon = FLABEBE,22
     Ability = FLOWERVEIL
     Nature = MODEST
     IV = 20
-Pokemon = COTTONEE,22
+Pokemon = COTTONEE,25
     Ability = PRANKSTER
     Nature = BOLD
     IV = 20
-Pokemon = SUNKERN,22
+Pokemon = SUNKERN,25
     Ability = CHLOROPHYLL
     Nature = MODEST
     IV = 20
 #-------------------------------
 [PICNICKER,Bryony,200]
 LoseText = My flowers wilted! Oh well, picnic time.
-Pokemon = FLABEBE,18
+Pokemon = FLABEBE,21
     Ability = FLOWERVEIL
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = COTTONEE,19
+Pokemon = COTTONEE,22
     Ability = PRANKSTER
     Nature = BOLD
     IV = 0
     EV = 0
-Pokemon = SUNKERN,19
+Pokemon = SUNKERN,22
     Ability = CHLOROPHYLL
     Nature = MODEST
     IV = 0
@@ -8166,34 +8166,34 @@ Pokemon = SUNKERN,19
 #-------------------------------
 [TWINS,Bel & Bea]
 LoseText = Bel: We lost! Bea: Together, though!
-Pokemon = MANKEY,22
+Pokemon = MANKEY,24
     Ability = VITALSPIRIT
     Nature = JOLLY
     IV = 8
-Pokemon = PANCHAM,22
+Pokemon = PANCHAM,24
     Ability = IRONFIST
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [TWINS,Bel & Bea,100]
 LoseText = Bel: We lost! Bea: Together, though!
-Pokemon = MANKEY,22
+Pokemon = MANKEY,24
     Ability = VITALSPIRIT
     Nature = JOLLY
     IV = 20
-Pokemon = PANCHAM,22
+Pokemon = PANCHAM,24
     Ability = IRONFIST
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [TWINS,Bel & Bea,200]
 LoseText = Bel: We lost! Bea: Together, though!
-Pokemon = MANKEY,19
+Pokemon = MANKEY,21
     Ability = VITALSPIRIT
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = PANCHAM,19
+Pokemon = PANCHAM,21
     Ability = IRONFIST
     Nature = ADAMANT
     IV = 0
@@ -8251,12 +8251,12 @@ Pokemon = DODUO,22
 #-------------------------------
 [CAMPER,Ned]
 LoseText = Sand in my tent AND I lost. Great day.
-Pokemon = BUNNELBY,18
+Pokemon = BUNNELBY,22
     Moves = MUDSHOT,MUDSLAP,DOUBLEKICK,QUICKATTACK
     Ability = CHEEKPOUCH
     Nature = ADAMANT
     IV = 8
-Pokemon = NACLI,19
+Pokemon = NACLI,23
     Moves = SMACKDOWN,MUDSHOT,HEADBUTT,HARDEN
     Ability = PURIFYINGSALT
     Nature = IMPISH
@@ -8264,12 +8264,12 @@ Pokemon = NACLI,19
 #-------------------------------
 [CAMPER,Ned,100]
 LoseText = Sand in my tent AND I lost. Great day.
-Pokemon = BUNNELBY,18
+Pokemon = BUNNELBY,22
     Moves = MUDSHOT,MUDSLAP,DOUBLEKICK,QUICKATTACK
     Ability = CHEEKPOUCH
     Nature = ADAMANT
     IV = 20
-Pokemon = NACLI,19
+Pokemon = NACLI,23
     Moves = SMACKDOWN,MUDSHOT,HEADBUTT,HARDEN
     Ability = PURIFYINGSALT
     Nature = IMPISH
@@ -8277,13 +8277,13 @@ Pokemon = NACLI,19
 #-------------------------------
 [CAMPER,Ned,200]
 LoseText = Sand in my tent AND I lost. Great day.
-Pokemon = BUNNELBY,17
+Pokemon = BUNNELBY,21
     Moves = MUDSHOT,MUDSLAP,TACKLE,QUICKATTACK
     Ability = CHEEKPOUCH
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = NACLI,18
+Pokemon = NACLI,22
     Moves = SMACKDOWN,MUDSHOT,HEADBUTT,HARDEN
     Ability = PURIFYINGSALT
     Nature = IMPISH
@@ -8329,17 +8329,17 @@ Pokemon = NACLI,10
 #-------------------------------
 [SAILOR,Morrow]
 LoseText = Blow me down! The Dovetail crew'll hear of this.
-Pokemon = FINNEON,19
+Pokemon = FINNEON,23
     Moves = WATERGUN,BRINE,GUST,RAINDANCE
     Ability = SWIFTSWIM
     Nature = JOLLY
     IV = 8
-Pokemon = REMORAID,19
+Pokemon = REMORAID,23
     Moves = WATERGUN,MUDSHOT,PSYBEAM,FOCUSENERGY
     Ability = HUSTLE
     Nature = MODEST
     IV = 8
-Pokemon = CRABRAWLER,19
+Pokemon = CRABRAWLER,23
     Moves = BUBBLEBEAM,ROCKSMASH,MUDSLAP,LEER
     Ability = IRONFIST
     Nature = ADAMANT
@@ -8347,17 +8347,17 @@ Pokemon = CRABRAWLER,19
 #-------------------------------
 [SAILOR,Morrow,100]
 LoseText = Blow me down! The Dovetail crew'll hear of this.
-Pokemon = FINNEON,19
+Pokemon = FINNEON,23
     Moves = WATERGUN,BRINE,GUST,RAINDANCE
     Ability = SWIFTSWIM
     Nature = JOLLY
     IV = 20
-Pokemon = REMORAID,19
+Pokemon = REMORAID,23
     Moves = WATERGUN,MUDSHOT,PSYBEAM,FOCUSENERGY
     Ability = HUSTLE
     Nature = MODEST
     IV = 20
-Pokemon = CRABRAWLER,19
+Pokemon = CRABRAWLER,23
     Moves = BUBBLEBEAM,ROCKSMASH,MUDSLAP,LEER
     Ability = IRONFIST
     Nature = ADAMANT
@@ -8365,19 +8365,19 @@ Pokemon = CRABRAWLER,19
 #-------------------------------
 [SAILOR,Morrow,200]
 LoseText = Blow me down! The Dovetail crew'll hear of this.
-Pokemon = FINNEON,18
+Pokemon = FINNEON,22
     Moves = WATERGUN,BRINE,GUST,RAINDANCE
     Ability = SWIFTSWIM
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = REMORAID,18
+Pokemon = REMORAID,22
     Moves = WATERGUN,MUDSHOT,PSYBEAM,FOCUSENERGY
     Ability = HUSTLE
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = CRABRAWLER,18
+Pokemon = CRABRAWLER,22
     Moves = BUBBLEBEAM,ROCKSMASH,MUDSLAP,LEER
     Ability = IRONFIST
     Nature = ADAMANT
@@ -8387,12 +8387,12 @@ Pokemon = CRABRAWLER,18
 #-------------------------------
 [TUBER_F,Pip]
 LoseText = Waaah! My floaty popped!
-Pokemon = SURSKIT,18
+Pokemon = SURSKIT,22
     Moves = BUBBLEBEAM,MUDSHOT,QUICKATTACK,SWEETSCENT
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 8
-Pokemon = MINCCINO,19
+Pokemon = MINCCINO,23
     Moves = SING,ECHOEDVOICE,MUDSLAP,CHARM
     Ability = CUTECHARM
     Nature = JOLLY
@@ -8400,12 +8400,12 @@ Pokemon = MINCCINO,19
 #-------------------------------
 [TUBER_F,Pip,100]
 LoseText = Waaah! My floaty popped!
-Pokemon = SURSKIT,18
+Pokemon = SURSKIT,22
     Moves = BUBBLEBEAM,MUDSHOT,QUICKATTACK,SWEETSCENT
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 20
-Pokemon = MINCCINO,19
+Pokemon = MINCCINO,23
     Moves = SING,ECHOEDVOICE,MUDSLAP,CHARM
     Ability = CUTECHARM
     Nature = JOLLY
@@ -8413,13 +8413,13 @@ Pokemon = MINCCINO,19
 #-------------------------------
 [TUBER_F,Pip,200]
 LoseText = Waaah! My floaty popped!
-Pokemon = SURSKIT,17
+Pokemon = SURSKIT,21
     Moves = BUBBLEBEAM,MUDSHOT,QUICKATTACK,SWEETSCENT
     Ability = SWIFTSWIM
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = MINCCINO,18
+Pokemon = MINCCINO,22
     Moves = SING,ECHOEDVOICE,MUDSLAP,CHARM
     Ability = CUTECHARM
     Nature = JOLLY
@@ -9623,44 +9623,44 @@ Pokemon = SHELMET,22
 #-------------------------------
 [BUGCATCHER,Nell]
 LoseText = Two of us would've had you.
-Pokemon = SILCOON,19
+Pokemon = SILCOON,23
     Moves = TACKLE,POISONSTING,STRINGSHOT,HARDEN
     Ability = SHEDSKIN
     Nature = IMPISH
     IV = 8
-Pokemon = SEWADDLE,19
+Pokemon = SEWADDLE,23
     Ability = SWARM
     Nature = ADAMANT
     IV = 8
-Pokemon = SPINARAK,22
+Pokemon = SPINARAK,26
     Ability = SWARM
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [BUGCATCHER,Nell,100]
 LoseText = Two of us would've had you.
-Pokemon = SILCOON,19
+Pokemon = SILCOON,23
     Moves = TACKLE,POISONSTING,STRINGSHOT,HARDEN
     Ability = SHEDSKIN
     Nature = IMPISH
     IV = 20
-Pokemon = SEWADDLE,19
+Pokemon = SEWADDLE,23
     Ability = SWARM
     Nature = ADAMANT
     IV = 20
-Pokemon = SPINARAK,22
+Pokemon = SPINARAK,26
     Ability = SWARM
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [BUGCATCHER,Nell,200]
 LoseText = Two of us would've had you.
-Pokemon = SEWADDLE,18
+Pokemon = SEWADDLE,22
     Ability = SWARM
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = SPINARAK,19
+Pokemon = SPINARAK,23
     Ability = SWARM
     Nature = ADAMANT
     IV = 0
@@ -9669,44 +9669,44 @@ Pokemon = SPINARAK,19
 #-------------------------------
 [LASS,Orla]
 LoseText = ...I'm going back to the net.
-Pokemon = CASCOON,19
+Pokemon = CASCOON,23
     Moves = TACKLE,POISONSTING,STRINGSHOT,HARDEN
     Ability = SHEDSKIN
     Nature = IMPISH
     IV = 8
-Pokemon = LEDYBA,19
+Pokemon = LEDYBA,23
     Ability = SWARM
     Nature = JOLLY
     IV = 8
-Pokemon = VIVILLON,22
+Pokemon = VIVILLON,26
     Ability = SHIELDDUST
     Nature = BOLD
     IV = 8
 #-------------------------------
 [LASS,Orla,100]
 LoseText = ...I'm going back to the net.
-Pokemon = CASCOON,19
+Pokemon = CASCOON,23
     Moves = TACKLE,POISONSTING,STRINGSHOT,HARDEN
     Ability = SHEDSKIN
     Nature = IMPISH
     IV = 20
-Pokemon = LEDYBA,19
+Pokemon = LEDYBA,23
     Ability = SWARM
     Nature = JOLLY
     IV = 20
-Pokemon = VIVILLON,22
+Pokemon = VIVILLON,26
     Ability = SHIELDDUST
     Nature = BOLD
     IV = 20
 #-------------------------------
 [LASS,Orla,200]
 LoseText = ...I'm going back to the net.
-Pokemon = LEDYBA,18
+Pokemon = LEDYBA,22
     Ability = SWARM
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = VIVILLON,19
+Pokemon = VIVILLON,23
     Ability = SHIELDDUST
     Nature = BOLD
     IV = 0
@@ -9715,44 +9715,44 @@ Pokemon = VIVILLON,19
 #-------------------------------
 [GENTLEMAN,Bram]
 LoseText = I don't need to say it, then.
-Pokemon = KAKUNA,19
+Pokemon = KAKUNA,21
     Moves = POISONSTING,STRINGSHOT,HARDEN
     Ability = SHEDSKIN
     Nature = IMPISH
     IV = 8
-Pokemon = VENONAT,22
+Pokemon = VENONAT,24
     Ability = COMPOUNDEYES
     Nature = MODEST
     IV = 8
-Pokemon = SEWADDLE,25
+Pokemon = SEWADDLE,27
     Ability = SWARM
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [GENTLEMAN,Bram,100]
 LoseText = I don't need to say it, then.
-Pokemon = KAKUNA,19
+Pokemon = KAKUNA,21
     Moves = POISONSTING,STRINGSHOT,HARDEN
     Ability = SHEDSKIN
     Nature = IMPISH
     IV = 20
-Pokemon = VENONAT,22
+Pokemon = VENONAT,24
     Ability = COMPOUNDEYES
     Nature = MODEST
     IV = 20
-Pokemon = SEWADDLE,25
+Pokemon = SEWADDLE,27
     Ability = SWARM
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [GENTLEMAN,Bram,200]
 LoseText = I don't need to say it, then.
-Pokemon = VENONAT,19
+Pokemon = VENONAT,21
     Ability = COMPOUNDEYES
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = SEWADDLE,22
+Pokemon = SEWADDLE,24
     Ability = SWARM
     Nature = ADAMANT
     IV = 0
@@ -10817,40 +10817,40 @@ Pokemon = CRABRAWLER,22
 #-------------------------------
 [PAINTER,Morwenna]
 LoseText = Look at my hands. They'll be red till Fallmorn.
-Pokemon = LEDYBA,19
+Pokemon = LEDYBA,21
     Form = 1
     Moves = MACHPUNCH,BUGBITE,ROCKSMASH,DETECT
     Ability = IRONFIST
     Nature = JOLLY
     IV = 8
-Pokemon = LITLEO,22
+Pokemon = LITLEO,24
     Ability = RIVALRY
     Nature = MODEST
     IV = 8
 #-------------------------------
 [PAINTER,Morwenna,100]
 LoseText = Look at my hands. They'll be red till Fallmorn.
-Pokemon = LEDYBA,19
+Pokemon = LEDYBA,21
     Form = 1
     Moves = MACHPUNCH,BUGBITE,ROCKSMASH,DETECT
     Ability = IRONFIST
     Nature = JOLLY
     IV = 20
-Pokemon = LITLEO,22
+Pokemon = LITLEO,24
     Ability = RIVALRY
     Nature = MODEST
     IV = 20
 #-------------------------------
 [PAINTER,Morwenna,200]
 LoseText = Look at my hands. They'll be red till Fallmorn.
-Pokemon = LEDYBA,18
+Pokemon = LEDYBA,20
     Form = 1
     Moves = MACHPUNCH,BUGBITE,ROCKSMASH,REFLECT
     Ability = IRONFIST
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = LITLEO,19
+Pokemon = LITLEO,21
     Ability = RIVALRY
     Nature = MODEST
     IV = 0
@@ -10859,34 +10859,34 @@ Pokemon = LITLEO,19
 #-------------------------------
 [PAINTER,Ash]
 LoseText = Bill her. Somebody bill her.
-Pokemon = ODDISH,19
+Pokemon = ODDISH,21
     Ability = CHLOROPHYLL
     Nature = MODEST
     IV = 8
-Pokemon = MARILL,22
+Pokemon = MARILL,24
     Ability = HUGEPOWER
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [PAINTER,Ash,100]
 LoseText = Bill her. Somebody bill her.
-Pokemon = ODDISH,19
+Pokemon = ODDISH,21
     Ability = CHLOROPHYLL
     Nature = MODEST
     IV = 20
-Pokemon = MARILL,22
+Pokemon = MARILL,24
     Ability = HUGEPOWER
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [PAINTER,Ash,200]
 LoseText = Bill her. Somebody bill her.
-Pokemon = ODDISH,18
+Pokemon = ODDISH,20
     Ability = CHLOROPHYLL
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = MARILL,19
+Pokemon = MARILL,21
     Ability = HUGEPOWER
     Nature = ADAMANT
     IV = 0

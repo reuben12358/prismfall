@@ -234,12 +234,12 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | --- Turn 1 ---
     |   [Machoke 71/79 | Cinderpaw 68/68]
     |   The wild Cinderpaw used Headbutt!
-    |     HP Machoke (player): 71 -> 57 / 79
+    |     HP Machoke (player): 71 -> 55 / 79
     |   Machoke flinched and couldn't move!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Machoke 57/79 | Cinderpaw 68/68]
+    |   [Machoke 55/79 | Cinderpaw 68/68]
     |   The wild Cinderpaw used Work Up!
     |     (anim: StatUp)
     |   The wild Cinderpaw's Attack rose!
@@ -260,9 +260,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Machoke 57/79 | Cinderpaw 68/68]
+    |   [Machoke 55/79 | Cinderpaw 68/68]
     |   The wild Cinderpaw used Ember!
-    |     HP Machoke (player): 57 -> 26 / 79
+    |     HP Machoke (player): 55 -> 25 / 79
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |   The crowd rallied behind Machoke!

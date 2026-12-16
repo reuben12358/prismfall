@@ -108,3 +108,24 @@ Edit `GYMS`, the four copies above and the tests that pin it (`run_cap_lock.rb`,
 `run_dojo_mentor.rb`); shift trainers by the rule above; fix wild tops (`validate_encounters.py` and
 `validate_badge_tiers.py` name every slot over its cap); run `story_zzz_cap_lines.py`, rebuild 174 193 213 233 274 293
 (and set the two generators' numbers); then `tools/run_checks.sh`.
+
+## 2026-12-15: the Weavers' Road trainers (Badge 1, cap 30)
+
+Reuben: "everything related to the games balance is upto u to fix". The rule above keeps trainers that are already
+under their cap. On the Weavers' Road, though, some sat under the road's own wild Pokémon (wild 23–28):
+- the Grey Saltings' aces were 19;
+- the Dyers' Ford's were 22;
+- Gym 2's floor trainers were 22–25, in front of Tamsin's 28–30.
+
+Each family moved by the same amount in Standard, Hard and Casual:
+
+| Trainers | Change | Aces now |
+|---|---|---|
+| Sailor Morrow, Tuber Pip, Camper Ned (541) | +4 | 23 |
+| Painters Morwenna and Ash (552) | +2 | 24 |
+| Picnicker Bryony, Fisherman Hale (540) | +3 | 25 |
+| Twins Bel & Bea (540) | +2 | 24 |
+| Gentleman Bram (131) | +2 | 27 |
+| Bug Catcher Nell, Lass Orla (131) | +4 | 26 |
+
+The road now climbs from 23 at the Saltmere gate to 27 at Tamsin's door.
