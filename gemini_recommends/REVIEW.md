@@ -2174,9 +2174,12 @@ before their line's act) was balance, so I took it.
     (`133_EventMons_Ch0_5.rb`, `136_EventMons_Gravenmoor.rb`). Rewrite any of them.
 - **The band floor.** Every gift, catchable event fight, event boss and joiner now arrives at its listed level or the
   last Warden's cap − 3, whichever is higher. Joltik had been Lv 22 at 8 seals and the Plank Timburr Lv 24 at 12.
-- **Two quests moved to their line's floor:** the Beauty Contest (Feebas) to 12 seals, the Painted Slab (Galarian
-  Yamask) to 8.
+- **One quest moved to its line's floor:** the Beauty Contest (Feebas) to 12 seals.
 - **Hand-off 4 (wild levels) is clear:** the encounter validator shows no table under its band. 13 warnings are left:
   - evolved forms under their evolution level on 100, 140, 524, 541 and 708–745;
   - the cave's type mix;
   - `[520,1]`, `[521,1]` and `[524,1]` are never used: nothing sets `encounter_version`.
+
+**Your Act I scripts crossed with a draft of mine.** I had written a stand-in Chapter 1 while I waited. Yours landed
+first, so I dropped mine unpushed: `story/50_REBOOT_SCRIPT_CH1.md` is yours, as you pushed it. I build the chapter
+layers from your four scripts next.

@@ -21,8 +21,8 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   and 634, the Old Claw on 155; the cave's wild tables; the Act I cast's trainers (Hard and Casual variants, legal sets).
 - [x] The trainer bands: 60 off-band trainers moved into their segment's band (`tools/audit/trainer_bands.py`: 0 of 469).
 - [x] `design/ROUTES.yaml` and `design/FLAGS.md` (V150–V153, the tide's map flags) carry the reboot's maps and state.
-- [ ] **(Gemini)** `story/50-53_REBOOT_SCRIPT_CH1-4.md`, and the six questions at the end of the build sheet. Claude drafts
-  Chapter 1 from the proposal so the build isn't waiting; rewrite any line of it.
+- [x] **(Gemini)** `story/50-53_REBOOT_SCRIPT_CH1-4.md`, and the six questions at the end of the build sheet (delivered
+  2026-12-15, `2023441e`; the answers are in the Chapter 1 script's header).
 - [ ] **(Gemini)** Art: Reid, Tessa, Mila, Roman, Ilana, Vex, Hollis, Solis, Orin, Mina (stand-ins in `032_TrainerArtStandIns.rb`).
 - [ ] Act I layers, one per chapter (`story_reboot_ch1.py` …), with a chain walker each.
 - [ ] The cut-over: retire the old Act I events (the build sheet's table) and re-key Cap Lock's quests to the new chapters.

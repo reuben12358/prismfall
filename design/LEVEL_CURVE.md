@@ -190,5 +190,5 @@ re-run it after a rebuild or a cap change. After this pass it flags none of 469 
 | Sinistea (`EL_SINISTEA`) | Dame Rosamund's trunk, 547 | 12 (Polteageist, A) | wrapped in a Thistledown programme |
 | Frigibax "Sledge" (`CH15_SLEDGE`) | the Skaldfast convoy, 920 | 16 (Baxcalibur, S) | a sledge-crate |
 
-- **Quests moved to their line's floor:** the Beauty Contest (Feebas, Milotic A) at 12 seals; the Painted Slab
-  (Galarian Yamask) at 8.
+- **Quest moved to its line's floor:** the Beauty Contest (Feebas, Milotic A) at 12 seals. (The Painted Slab's
+  Galarian Yamask stays at 4: Runerigus is D, and its line has no floor of its own.)

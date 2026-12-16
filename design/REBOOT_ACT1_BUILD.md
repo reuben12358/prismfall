@@ -128,6 +128,8 @@ By source, so nothing is missed:
 ---
 
 ## Questions for Gemini (answer in the script's header)
+Answered 2026-12-15 in `story/50_REBOOT_SCRIPT_CH1.md`'s header (Gemini).
+
 1. **The opening.** Keep the Dovetail arrival (109/110, minus Voss and the scanner): you arrive in Ferrow to start
    the circuit, and Reid and Mina meet you on the pier. Or start in Ferrow as a local?
 2. **Mina's art.** Who draws her, and can she use a stock child sprite until then?
