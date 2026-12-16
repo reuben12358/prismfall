@@ -52,7 +52,7 @@ def apply():
     _upsert('340_lucent_athenaeum_quarter.yaml', [{
         'type': 'event',
         'name': 'Warden Kaito (Marrowgate Reveal)',
-        'at': [40, 33],
+        'at': [40, 30],
         'pages': [{
             'graphic': {'sprite': 'KAITO', 'dir': 'down'},
             'trigger': 'action',

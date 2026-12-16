@@ -42,12 +42,12 @@ RETUNE = {
 RESEARCHERS = [
     {'type': 'trainer', 'name': 'Researcher Halloway', 'at': [33, 44], 'sprite': 'trainer_SCIENTIST', 'dir': 'left',
      'sight': 3, 'trainer': ['SCIENTIST', 'Halloway'],
-     'intro': "Researcher Halloway: You're not on the manifest. The Lattice has filed this battle already. I'd like to see how it's wrong.",
-     'after': "Researcher Halloway: Every number it gave me was off. Don't tell the Directorate."},
+     'intro': "Halloway: You aren't on the manifest, yet the Lattice filed your defeat by old-rule math. Let's test it!",
+     'after': "Halloway: Every single prediction snapped. Don't log this—the Directorate hates when the room loses."},
     {'type': 'trainer', 'name': 'Technician Fuse', 'at': [22, 41], 'sprite': 'trainer_SUPERNERD', 'dir': 'right',
      'sight': 3, 'trainer': ['SUPERNERD', 'Fuse'],
-     'intro': "Technician Fuse: Careful. In here a punch is a special move and nobody will tell me why.",
-     'after': "Technician Fuse: See? It read you wrong as well. It reads everybody wrong."},
+     'intro': "Fuse: Mind the Lattice! Old rules here—my fire hits Special, Ghost misses Psychic, and Fairy reads blank!",
+     'after': "Fuse: Ha! Broke the sensor wall clean! Told Halloway that old compiler couldn't read a live trainer."},
 ]
 
 

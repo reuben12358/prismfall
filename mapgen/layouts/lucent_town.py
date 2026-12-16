@@ -922,7 +922,7 @@ def build_340():
     E.append(_sign('Lucent Gym Sign', (33, 18),
                    "ATHENAEUM MIND HALL — LUCENT GYM. Warden: ILSA MARR (Psychic · Mindscape Field). 'Your reflection keeps you honest.'"))
     E.append(_sign('Mirror-Arch Portal Sign', (9, 11),
-                   "↑ THE SPECULUM — MIRROR CITY (INVERSE FIELD). Step beneath the Arch to ascend to Lucent's reflection in the sky."))
+                   "↑ THE SPECULUM — MIRROR CITY (MIRROR ARENA). Step beneath the Arch to ascend to Lucent's reflection in the sky."))
     E.append(_sign('Tribunal Ward Sign', (41, 23),
                    "→ TRIBUNAL WARD — The Glass Court Rotunda, Accord Chancery & Wardens' Coach Concourse."))
     E.append(_sign('Widdershins Walk Sign', (4, 23),
@@ -1000,9 +1000,9 @@ def build_340():
     E.append({
         'type': 'event',
         'name': 'Observatory Apprentice',
-        'at': [28, 39],
+        'at': [26, 36],
         'pages': [{
-            'graphic': {'sprite': 'NPC 14', 'dir': 'left'},
+            'graphic': {'sprite': 'NPC 14', 'dir': 'right'},
             'trigger': 'action',
             'move': 'fixed',
             'commands': [{'script': shatter_ruby}],
@@ -2643,7 +2643,7 @@ def build_346():
 
     # Solid Signs & Reflected Building Plaques
     E.append(_sign('Speculum South Sign', (24, 37),
-                   "THE SPECULUM — MIRROR CITY (INVERSE FIELD). ↓ Mirror-Arch Descent to Lucent · ↑ Palace of Glass - Gate of Veils."))
+                   "THE SPECULUM — MIRROR CITY (MIRROR ARENA). ↓ Mirror-Arch Descent to Lucent · ↑ Palace of Glass - Gate of Veils."))
     E.append(_sign('Palace Gate Sign', (25, 8),
                    "↑ PALACE OF GLASS — GATE OF VEILS. Seat of Archseer Imre Dask & the Veiled Synod."))
     E.append(_sign('Reflected Observatory Plaque', (12, 24),
@@ -2664,9 +2664,9 @@ def build_346():
         "Lagging Double: You greeted me four paces ago, didn't you? Forgive me — reflections run half a beat slow whenever the Glass gets thin.",
         "Lagging Double: Wait until you reach the Palace of Glass north of here. Inside the Hall of Mirrors, some reflections lag a whole minute behind.",
     ]))
-    E.append(_make_npc('Inverse Tactician', (13, 27), 'trainer_PSYCHIC_M', 'right', [
-        "Inverse Tactician: Up here in The Speculum, the Mind Plate twists the air into an Inverse Field!",
-        "Inverse Tactician: Every immunity breaks, every resistance turns super effective, and super-effective hits fizzle out. Rethink everything you learned below!",
+    E.append(_make_npc('Mirror Tactician', (13, 27), 'trainer_PSYCHIC_M', 'right', [
+        "Mirror Tactician: Up here in The Speculum, Antumbra's glass turns every bout into a Mirror Arena!",
+        "Mirror Tactician: Beams bend off the glass, sharp eyes crit—and shatter the mirrors to flip it Inverse!",
     ]))
     E.append(_make_npc('Wing-Watcher', (33, 18), 'NPC 24', 'down', [
         "Wing-Watcher: Look at the edge of the mirror-pool, never the center.",

@@ -223,7 +223,7 @@ events:
   name: Mirror-Arch Portal Sign
   at: [9, 11]
   post: false
-  text: ↑ THE SPECULUM — MIRROR CITY (INVERSE FIELD). Step beneath the Arch to ascend to Lucent's reflection in the sky.
+  text: ↑ THE SPECULUM — MIRROR CITY (MIRROR ARENA). Step beneath the Arch to ascend to Lucent's reflection in the sky.
 - type: sign
   name: Tribunal Ward Sign
   at: [41, 23]
@@ -314,9 +314,9 @@ events:
         sunwise three times on that road — my uncle swears the colonnade vanished under his boots!']
 - type: event
   name: Observatory Apprentice
-  at: [28, 39]
+  at: [26, 36]
   pages:
-  - graphic: {sprite: NPC 14, dir: left}
+  - graphic: {sprite: NPC 14, dir: right}
     trigger: action
     move: fixed
     commands:
@@ -438,7 +438,7 @@ events:
   story: ch14
 - type: event
   name: Warden Kaito (Marrowgate Reveal)
-  at: [40, 33]
+  at: [40, 30]
   pages:
   - graphic: {sprite: KAITO, dir: down}
     trigger: action

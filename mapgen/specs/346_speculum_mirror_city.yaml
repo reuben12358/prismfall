@@ -170,7 +170,7 @@ events:
   - 24
   - 37
   post: false
-  text: THE SPECULUM — MIRROR CITY (INVERSE FIELD). ↓ Mirror-Arch Descent to Lucent
+  text: THE SPECULUM — MIRROR CITY (MIRROR ARENA). ↓ Mirror-Arch Descent to Lucent
     · ↑ Palace of Glass - Gate of Veils.
 - type: sign
   name: Palace Gate Sign
@@ -242,7 +242,7 @@ events:
     - 'Lagging Double: Wait until you reach the Palace of Glass north of here. Inside
       the Hall of Mirrors, some reflections lag a whole minute behind.'
 - type: event
-  name: Inverse Tactician
+  name: Mirror Tactician
   at:
   - 13
   - 27
@@ -253,10 +253,10 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Inverse Tactician: Up here in The Speculum, the Mind Plate twists the air into
-      an Inverse Field!'
-    - 'Inverse Tactician: Every immunity breaks, every resistance turns super effective,
-      and super-effective hits fizzle out. Rethink everything you learned below!'
+    - 'Mirror Tactician: Up here in The Speculum, Antumbra''s glass turns every bout
+      into a Mirror Arena!'
+    - 'Mirror Tactician: Beams bend off the glass, sharp eyes crit—and shatter the
+      mirrors to flip it Inverse!'
 - type: event
   name: Wing-Watcher
   at:

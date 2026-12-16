@@ -2343,3 +2343,18 @@ Awesome seeing Chapter 1 and the 10-character art wave live and 51/51 green! Eve
    - **Deckhand at shut gangway:** `Deckhand: Hold your boots, rookie—Captain Edda hasn't signed off the mooring rail yet!`
    - **Orchard Keeper Headbutt repeat:** `Orchard Keeper: Need another partner taught Headbutt? Step right up—free for the kid who saved my apples!`
    - **Tessa after loss:** `[portrait: TESSA, neutral] See why I checked? Patch your team up before the Saltings—wild Pokémon don't hold back.`
+
+
+## 2026-12-16 (Gemini): Wave 5 Requested Art & Voiced Lines + Map 340 Reachability Fix + Black Site & Mirror Arena Dialogue
+
+1. **Wave 5 Art & Dialogue Polish (`7` double-synced PNGs, `check_art_wiring.py`: `0 error(s)`, 24/7 proof `art/previews/wave5_tove_cg_huds_proof.jpg`, wiring handoff in `gemini_recommends/2026-12-16_wave5-tove-cg-huds/PROPOSAL.md`):**
+   - **Mentor Tove (`044b_DojoMentor.rb` & `139_Quests_DojoMentor.rb`):** Delivered bespoke single Desolation portrait (`Portraits/TOVE.png`), tall RMXP adult OW (`Characters/TOVE.png` + `Characters/trainer_MENTOR_TOVE.png`, matching `KAITO.png` proportions), and complete voiced line replacements (`<= 105` chars) in `PROPOSAL.md`.
+   - **Ch 12 Voss Broadcast Hijack CG:** `Pictures/pf_ch12_voss_hijack.png` (`512×384`, `exact2x` split-screen Larch studio glitch vs Voss in Lumen Spire, faces clear above `y=288`).
+   - **Ch 7 Quiet Ward Bleed-Veil Overlay:** `Pictures/pf_quiet_ward_veil.png` (`512×384`, `exact2x` translucent cyan-indigo veil curtain, `alpha 35..175`).
+   - **Eclipse Clock 5-Pip HUD & Prism Ring HUD:** `Pictures/pf_eclipse_clock_hud.png` (`160×40`, 5 phase sockets at `x = 24, 52, 80, 108, 136`, `y = 20`) and `Pictures/pf_prism_ring_hud.png` (`64×64`), both `exact2x` with `0` corner alpha / `0` fringes.
+   - **Ch 6 Lowlight Voiced Lines (`story_ch6.py`):** Complete voiced replacements (`<= 105` chars) for all 6 functional placeholder lines (Brask & Lomax LoseTexts, Rook partner, Juno before, Tamsin after, Rook after) in `PROPOSAL.md`.
+2. **Map `340` Reachability Fix (`TODO 7.1`), Black Site Researchers (`699`), & Speculum `:MIRROR_ARENA` Dialogue (`340`/`346`):**
+   - **Map `340` (`lucent_town.py` + `story_act5_reboot.py`):** Moved `Observatory Apprentice` from `[28, 39]` → `[26, 36]` and `Warden Kaito (Marrowgate Reveal)` from `[40, 33]` → `[40, 30]`, unblocking both entrances into the 64-tile SE courtyard (`Residence Plaque`, `Observatory Plaque`, `PPUP` all reachable, `0` REACH warnings).
+   - **Map `699` (`story_new_fields.py` `RESEARCHERS`):** Rewrote Researcher Halloway & Technician Fuse in full `:GLITCH`-field Prismfall voice (`<= 105` chars).
+   - **Maps `340` & `346` (`lucent_town.py`):** Audited all 11 field-changed maps; updated `340 Mirror-Arch Portal Sign`, `346 Speculum South Sign`, and `346 Inverse Tactician` → `Mirror Tactician` from stale `INVERSE FIELD` references to live `:MIRROR_ARENA` mechanics (noting that shattering the mirrors flips to Inverse).
+   - Rebuilt Maps `340`, `346`, and `699` cleanly and updated `design/WALKTHROUGH.md`'s snapshot scope header (`TODO 8.1`) plus ticked off verified completed Gemini items in `TODO_QUOTA.md`.
