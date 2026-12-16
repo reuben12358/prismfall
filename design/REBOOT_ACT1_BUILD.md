@@ -85,6 +85,12 @@ rb5-rb8 (`ACT1_FROM=ch2` starts from Chapter 1's end save). The table below is t
 | 2.10 | 120 north | | Badge 2 opens the Hoar Road | | Whatever gates Briarwick's North Gate today (checked when the layer is built). The Glass Matriarch (V105) and the Windfall forest-road cordon it lifts are retired with the old Ch3 |
 
 ### Chapter 3: the Hoar Road, Frostwick, Ebbmouth (cap 35)
+**Built 2026-12-16** from Gemini's script: `mapgen/layouts/story_reboot_ch3.py` (570, 569, 578, 561, 564, 160, 167, 146),
+retired events in 053's RETIRED (the old Chapter 4: K2, the eel stall, the strike vote, the Night the Ebb Stopped, Larch
+in the Center, the Reyes kitchen, the tide-flat calf), the Kilowattrel in `Prismfall Bosses/121`, the Wattrel and the
+Goldeen in `Prismfall Trials/141`, the scout and the poachers in `pbs/trainers.txt`, the Smuggler's Pass in
+`pbs/items_fields.txt`. Gym 3 (`story_ch4.py`) works on both stories. The Coastal Packet (#9's payoff) is two RB
+skippers, Saltmere harbour (146) and Ebbmouth (160). Walked by the same walker, legs rb9-rb11 (`ACT1_FROM=ch3`).
 
 | # | Map | Trigger | Scene | Battle / choice | Replaces |
 |---|---|---|---|---|---|

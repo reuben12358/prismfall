@@ -30,6 +30,8 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   **Chapter 2 done 2026-12-16** (`story_reboot_ch2.py` + `gen_loomhouse.py`'s lobby cut, walked from Chapter 1's end save
   to the north gate, `ACT1_FROM=ch2`; the shrine's three ways out walked: the ledger, the ambush, a patrol's sight line;
   side: #9, the wreckers' cache (at night), #13, #12). Chain save `rb_ch2_end.rxdata`.
+  **Chapter 3 done 2026-12-16** (`story_reboot_ch3.py`, walked from Chapter 2's end save through Gym 3 to Chapter 4,
+  `ACT1_FROM=ch3`; side: #14, #15, #17, #16, #1, #4 and the Coastal Packet). Chain save `rb_ch3_end.rxdata`.
 - [ ] The cut-over: retire the old Act I events (the build sheet's table) and re-key Cap Lock's quests to the new chapters.
 - [ ] Interlude loadouts 7–10 (wait for the characters' art and classes).
 - [ ] Acts II–V build sheets, after Act I is walked.

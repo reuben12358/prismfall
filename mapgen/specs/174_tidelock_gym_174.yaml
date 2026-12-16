@@ -26,12 +26,11 @@ events:
     move: fixed
     story: ch4
   - commands:
+    - {comment: 'Condition: badges >= 3'}
     - {se: Door exit}
     - transfer: {map: 160, x: 46, y: 14, dir: down}
     trigger: touch
     move: fixed
-    cond:
-      var: [CH4_STEP, 6]
     story: ch4
 - type: event
   name: Marisol
@@ -63,7 +62,9 @@ events:
         - 'Marisol: And that badge is the Guild''s word, and the Accord''s, that Pokémon up to level forty will heed you.'
         - 'Marisol: Come up on the quay. I''m buying you an eel.'
         - 'Marisol: I''m buying the whole quay an eel.'
-        - var: [CH4_STEP, 6]
+        - if: '!(Prismfall::Reboot.act1? rescue false)'
+          then:
+          - var: [CH4_STEP, 6]
         - selfswitch: [A, true]
         - {se: Door exit}
         - transfer: {map: 160, x: 46, y: 14, dir: down}
@@ -109,7 +110,9 @@ events:
         - 'Marisol: And that badge is the Guild''s word, and the Accord''s, that Pokémon up to level forty will heed you.'
         - 'Marisol: Come up on the quay. I''m buying you an eel.'
         - 'Marisol: I''m buying the whole quay an eel.'
-        - var: [CH4_STEP, 6]
+        - if: '!(Prismfall::Reboot.act1? rescue false)'
+          then:
+          - var: [CH4_STEP, 6]
         - selfswitch: [A, true]
         - {se: Door exit}
         - transfer: {map: 160, x: 46, y: 14, dir: down}

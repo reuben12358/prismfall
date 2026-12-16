@@ -54065,3 +54065,124 @@ Pokemon = DEERLING,31
 Pokemon = MUDSDALE,32
     Moves = EARTHQUAKE,HIGHHORSEPOWER,STONEEDGE,PROTECT
     Nature = ADAMANT
+
+# Story reboot Chapter 3 (story/52_REBOOT_SCRIPT_CH3.md; Claude, 2026-12-16): #17 the hooded scout (564, cave),
+# #4 the dockside poachers, a double (167). Levels from the script (31-33); casual -3, as the field trainers.
+#-------------------------------
+[BURGLAR,Corvo]
+LoseText = Hah! Sharp eyes, sharper leads.
+Pokemon = LIEPARD,31
+    Ability = PRANKSTER
+    Nature = JOLLY
+    IV = 8
+Pokemon = THIEVUL,32
+    Ability = STAKEOUT
+    Nature = JOLLY
+    IV = 8
+Pokemon = SKUNTANK,33
+    Ability = AFTERMATH
+    Nature = ADAMANT
+    IV = 8
+#-------------------------------
+[BURGLAR,Corvo,100]
+LoseText = Hah! Sharp eyes, sharper leads.
+Pokemon = LIEPARD,31
+    Ability = PRANKSTER
+    Nature = JOLLY
+    IV = 20
+Pokemon = THIEVUL,32
+    Ability = STAKEOUT
+    Nature = JOLLY
+    IV = 20
+Pokemon = SKUNTANK,33
+    Ability = AFTERMATH
+    Nature = ADAMANT
+    IV = 20
+#-------------------------------
+[BURGLAR,Corvo,200]
+LoseText = Hah! Sharp eyes, sharper leads.
+Pokemon = LIEPARD,28
+    Ability = PRANKSTER
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = THIEVUL,29
+    Ability = STAKEOUT
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = SKUNTANK,30
+    Ability = AFTERMATH
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+#-------------------------------
+[SAILOR,Corran]
+LoseText = Tch—Vex is gonna skin us!
+Pokemon = KINGLER,32
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = PELIPPER,31
+    Ability = DRIZZLE
+    Nature = MODEST
+    IV = 8
+#-------------------------------
+[SAILOR,Corran,100]
+LoseText = Tch—Vex is gonna skin us!
+Pokemon = KINGLER,32
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = PELIPPER,31
+    Ability = DRIZZLE
+    Nature = MODEST
+    IV = 20
+#-------------------------------
+[SAILOR,Corran,200]
+LoseText = Tch—Vex is gonna skin us!
+Pokemon = KINGLER,29
+    Ability = SHEERFORCE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = PELIPPER,28
+    Ability = DRIZZLE
+    Nature = MODEST
+    IV = 0
+    EV = 0
+#-------------------------------
+[BIKER,Dace]
+LoseText = Drop the tank and row!
+Pokemon = CRAWDAUNT,33
+    Ability = ADAPTABILITY
+    Nature = ADAMANT
+    IV = 8
+Pokemon = THIEVUL,31
+    Ability = UNBURDEN
+    Nature = JOLLY
+    IV = 8
+#-------------------------------
+[BIKER,Dace,100]
+LoseText = Drop the tank and row!
+Pokemon = CRAWDAUNT,33
+    Ability = ADAPTABILITY
+    Nature = ADAMANT
+    IV = 20
+Pokemon = THIEVUL,31
+    Ability = UNBURDEN
+    Nature = JOLLY
+    IV = 20
+#-------------------------------
+[BIKER,Dace,200]
+LoseText = Drop the tank and row!
+Pokemon = CRAWDAUNT,30
+    Ability = ADAPTABILITY
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = THIEVUL,28
+    Ability = UNBURDEN
+    Nature = JOLLY
+    IV = 0
+    EV = 0

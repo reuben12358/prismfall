@@ -1176,3 +1176,161 @@ events:
     - Someone sealed a lot of old words away once. A few of them washed up here.
     - script: Prismfall::FamiliarFaces.meet(:sahar)
   story: familiar_faces_sahar
+- type: event
+  name: RB Poachers' tank
+  at:
+  - 25
+  - 25
+  pages:
+  - commands:
+    - if: pfm?(:sq04_poaching_pt1_done)
+      then:
+      - 'Harbour Watch: That Goldeen''s taken to you like a buoy to a rope. Keep it out of nets.'
+      else:
+      - 'Dock Tough 1: Boss Vex wants three coastal variants on the Lumen barge before moonrise—shut that lid!'
+      - 'Dock Tough 2: Hey! Who''s nosing behind the barrels?! Shut ''em up!'
+      - if: 'setBattleRule("canLose"); setBattleRule($player.able_pokemon_count >= 2 ? "2v2" : "1v2"); TrainerBattle.start(:SAILOR,
+          "Corran", :BIKER, "Dace")'
+        then:
+        - 'Dock Tough 1: Tch—Vex is gonna skin us! Drop the tank and row!'
+        - move:
+            who: RB Dock Tough 1
+            route:
+            - through_on
+            - right
+            - right
+            - right
+            - opacity: 0
+            wait: false
+        - move:
+            who: RB Dock Tough 2
+            route:
+            - through_on
+            - right
+            - right
+            - right
+            - opacity: 0
+            wait: true
+        - se: Cries/GOLDEEN
+        - 'Harbour Watch: Busted a smuggling run single-handed? Give that rescued Velmoran Goldeen a real home!'
+        - script: pf_event_gift(:RB_POACHED_GOLDEEN)
+        - script: pfm_set(:sq04_poaching_pt1_done)
+        - script: $game_map.need_refresh = true
+        else:
+        - 'Dock Tough 2: Ha! Go cry to the Watch, kid.'
+        - heal: true
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - comment: 'Condition: map_flag(:sq04_poaching_pt1_done)'
+    trigger: action
+    move: fixed
+    through: true
+  story: reboot_ch3
+- type: event
+  name: RB Dock Tough 1
+  at:
+  - 24
+  - 24
+  pages:
+  - commands:
+    - if: pfm?(:sq04_poaching_pt1_done)
+      then:
+      - 'Harbour Watch: That Goldeen''s taken to you like a buoy to a rope. Keep it out of nets.'
+      else:
+      - 'Dock Tough 1: Boss Vex wants three coastal variants on the Lumen barge before moonrise—shut that lid!'
+      - 'Dock Tough 2: Hey! Who''s nosing behind the barrels?! Shut ''em up!'
+      - if: 'setBattleRule("canLose"); setBattleRule($player.able_pokemon_count >= 2 ? "2v2" : "1v2"); TrainerBattle.start(:SAILOR,
+          "Corran", :BIKER, "Dace")'
+        then:
+        - 'Dock Tough 1: Tch—Vex is gonna skin us! Drop the tank and row!'
+        - move:
+            who: RB Dock Tough 1
+            route:
+            - through_on
+            - right
+            - right
+            - right
+            - opacity: 0
+            wait: false
+        - move:
+            who: RB Dock Tough 2
+            route:
+            - through_on
+            - right
+            - right
+            - right
+            - opacity: 0
+            wait: true
+        - se: Cries/GOLDEEN
+        - 'Harbour Watch: Busted a smuggling run single-handed? Give that rescued Velmoran Goldeen a real home!'
+        - script: pf_event_gift(:RB_POACHED_GOLDEEN)
+        - script: pfm_set(:sq04_poaching_pt1_done)
+        - script: $game_map.need_refresh = true
+        else:
+        - 'Dock Tough 2: Ha! Go cry to the Watch, kid.'
+        - heal: true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: trainer_SAILOR
+      dir: right
+  - commands:
+    - comment: 'Condition: map_flag(:sq04_poaching_pt1_done)'
+    trigger: action
+    move: fixed
+  story: reboot_ch3
+- type: event
+  name: RB Dock Tough 2
+  at:
+  - 26
+  - 24
+  pages:
+  - commands:
+    - if: pfm?(:sq04_poaching_pt1_done)
+      then:
+      - 'Harbour Watch: That Goldeen''s taken to you like a buoy to a rope. Keep it out of nets.'
+      else:
+      - 'Dock Tough 1: Boss Vex wants three coastal variants on the Lumen barge before moonrise—shut that lid!'
+      - 'Dock Tough 2: Hey! Who''s nosing behind the barrels?! Shut ''em up!'
+      - if: 'setBattleRule("canLose"); setBattleRule($player.able_pokemon_count >= 2 ? "2v2" : "1v2"); TrainerBattle.start(:SAILOR,
+          "Corran", :BIKER, "Dace")'
+        then:
+        - 'Dock Tough 1: Tch—Vex is gonna skin us! Drop the tank and row!'
+        - move:
+            who: RB Dock Tough 1
+            route:
+            - through_on
+            - right
+            - right
+            - right
+            - opacity: 0
+            wait: false
+        - move:
+            who: RB Dock Tough 2
+            route:
+            - through_on
+            - right
+            - right
+            - right
+            - opacity: 0
+            wait: true
+        - se: Cries/GOLDEEN
+        - 'Harbour Watch: Busted a smuggling run single-handed? Give that rescued Velmoran Goldeen a real home!'
+        - script: pf_event_gift(:RB_POACHED_GOLDEEN)
+        - script: pfm_set(:sq04_poaching_pt1_done)
+        - script: $game_map.need_refresh = true
+        else:
+        - 'Dock Tough 2: Ha! Go cry to the Watch, kid.'
+        - heal: true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: trainer_BIKER
+      dir: left
+  - commands:
+    - comment: 'Condition: map_flag(:sq04_poaching_pt1_done)'
+    trigger: action
+    move: fixed
+  story: reboot_ch3

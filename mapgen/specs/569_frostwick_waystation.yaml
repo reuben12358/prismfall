@@ -31,8 +31,8 @@ events:
   pages:
   - trigger: action
     move: fixed
-    commands: ['Mila''s Grandmother: Pull up to the hearth, dear. Storm''s blowing hard off the Hoar Road — there''s hot broth on the kettle and warm blankets
-        for your Pokémon.']
+    commands: ['Mila''s Grandmother: Pull up to the hearth, dear. Storm''s blowing hard off the Hoar Road — there''s hot broth on the kettle and warm blankets for
+        your Pokémon.']
     graphic: {sprite: NPC 23, dir: down}
 - type: event
   name: Sled-Pack Bench (#14)
@@ -52,3 +52,89 @@ events:
   name: Waystation Warm Tea
   at: [18, 9]
   item: MOOMOOMILK
+- type: event
+  name: RB Waystation night
+  at: [2, 0]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - tone: [0, 0, 0, 0, 16]
+    - {wait: 16}
+    - '\pf[MILA,happy]Mila: Ha! Caught another live one, Gran! Circuit badge clip and everything—still walking upright!'
+    - 'Mila''s Grandmother: Sit down by the stove before you melt onto my floor, child. Here—drink while it''s hot.'
+    - '\pf[MILA,neutral]Mila: I''m Mila. Gran and I keep the Hoar Road waystation open whenever the sky loses its mind.'
+    - 'Mila: Which shouldn''t happen in spring! Ice like this belongs on Whalebone Road, not Spinners'' Rise.'
+    - 'Mila''s Grandmother: Third freak squall since the thaw started. And Crownhaven cut our salt-cart budget last autumn anyway.'
+    - '\pf[MILA,angry]Mila: "Low traffic volume," their letter said! Easy to say from a heated glass tower!'
+    - '\pf[MILA,neutral]Mila: Sorry—didn''t mean to shout your boots dry. What''s your name, traveller?'
+    - '\pf[MILA,happy]Mila: \PN! Good name. Look, Rimewood Path''s socked in solid till sunrise—bunk''s free tonight.'
+    - 'Mila: Rest your team by the fire. Soon as the wind drops at dawn, I''ve gotta check the ridge trail above town.'
+    - 'Mila: Heard a wild herd calling on the ledges before the hail—can''t leave ''em boxed in by snowdrifts.'
+    - choices: [I'll come with you at dawn., 'Are you heading for Ebbmouth too?']
+      branches:
+      - ['\pf[MILA,happy]Mila: Yeah?! Now you''re talking! Two trainers clear a ridge drift twice as fast as one!']
+      - ['\pf[MILA,neutral]Mila: Maybe further than Ebbmouth, honestly. Been thinking about it all winter.']
+      cancel: 0
+    - tone: [-255, -255, -255, 0, 30]
+    - {wait: 40}
+    - {se: Heal}
+    - {heal: true}
+    - var: [RB_CH3_STEP, 1]
+    - selfswitch: [A, true]
+    - tone: [0, 0, 0, 0, 30]
+    - {wait: 20}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: reboot_ch3
+- type: event
+  name: RB Mila (waystation)
+  at: [10, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: MILA, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 1]
+  story: reboot_ch3
+- type: event
+  name: RB Sled-Pack Bench
+  at: [8, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm?(:sq14_sled_pack_done)
+      then: ['Mila''s Grandmother: The sled-pack''s all present and snoring. Bless you again, \PN.']
+      else:
+      - if: pfm_count(:sq14_snom_home) >= 3
+        then:
+        - 'Mila''s Grandmother: Every last icy lump back by the stove! Bless you, \PN.'
+        - 'Mila''s Grandmother: Take this Never-Melt Ice—and tell our sled-riders down the line you''re a friend of Frostwick.'
+        - {script: 'pbReceiveItem(:NEVERMELTICE)'}
+        - 'Mila''s Grandmother: Folks up here don''t forget who digs them out of a drift.'
+        - {script: 'pfm_set(:sq14_sled_pack_done)'}
+        else:
+        - 'Mila''s Grandmother: Three of our little Snom wandered off chasing warm pine-ash during last night''s blow.'
+        - 'Mila''s Grandmother: They''ll be curled under the eaves out in Frostwick—check the woodpiles if you''ve got a minute.'
+        - {script: 'pfm_set(:sq14_started)'}
+        - {script: $game_map.need_refresh = true}
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 1]
+  story: reboot_ch3

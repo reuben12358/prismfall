@@ -753,3 +753,65 @@ events:
     through: true
   at: [13, 1]
   story: ch4
+- type: event
+  name: RB Cliff Watcher
+  at: [38, 48]
+  pages:
+  - commands:
+    - if: pfm?(:sq15_cliff_nest_done)
+      then: ['Cliff Watcher: The chicks are fledging fine now. Mind the loose shale on your way.']
+      else:
+      - 'Cliff Watcher: That rogue Kilowattrel''s been bullying our cliff nests all morning!'
+      - 'Cliff Watcher: Knock some sense into it before those young chicks tumble off the ledge!'
+      - move:
+          who: RB Nest Kilowattrel
+          route:
+          - {opacity: 255}
+          - jump: [0, 0]
+          wait: true
+      - {se: Cries/KILOWATTREL}
+      - {script: 'Prismfall::Bosses.wild_battle(:GULLCRY_KILOWATTREL)'}
+      - if: $game_variables[1] == 1
+        then:
+        - move:
+            who: RB Nest Kilowattrel
+            route:
+            - through_on
+            - jump: [0, -2]
+            - up
+            - up
+            - {opacity: 0}
+            wait: true
+        - {se: Cries/WATTREL}
+        - 'Cliff Watcher: Well look at that—one of the young ones took a shine to you!'
+        - 'Cliff Watcher: Take these Heavy-Duty Boots for climbing loose shale—and welcome that Wattrel aboard if you''ve got room!'
+        - {script: 'pbReceiveItem(:HEAVYDUTYBOOTS)'}
+        - choices: [Welcome it aboard., Leave it with its flock.]
+          branches:
+          - - {script: 'pf_event_gift(:RB_GULLCRY_WATTREL)'}
+          - []
+          cancel: 1
+        - {script: 'pfm_set(:sq15_cliff_nest_done)'}
+        else:
+        - move:
+            who: RB Nest Kilowattrel
+            route:
+            - {opacity: 0}
+            wait: true
+        - 'Cliff Watcher: It''s circling back! Patch up and have another go!'
+        - {heal: true}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 12, dir: up}
+  story: reboot_ch3
+- type: event
+  name: RB Nest Kilowattrel
+  at: [38, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/KILOWATTREL, dir: down, opacity: 0}
+    through: true
+    step_anime: true
+  story: reboot_ch3

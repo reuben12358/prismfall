@@ -286,3 +286,31 @@ events:
   - {}
   - cond: {switch: 526}
     graphic: {tile: 23947}
+- type: event
+  name: RB Hooded Scout
+  at: [21, 15]
+  pages:
+  - commands:
+    - if: pfm?(:sq17_maren_scout_done)
+      then: ['Hooded Scout: Chalk marks aren''t for tourists. Go on, badge-clip.']
+      else:
+      - 'Hooded Scout: Wrong tunnel for sightseers, badge-clip. This line runs under Nadir''s books, not Crownhaven''s.'
+      - 'Hooded Scout: Maren likes knowing who''s poking around our salt routes. Show me if you can handle yourself!'
+      - choices: [Let's spar., I'll leave you to it.]
+        branches:
+        - - if: setBattleRule("canLose"); TrainerBattle.start(:BURGLAR, "Corvo")
+            then:
+            - 'Hooded Scout: Hah! Sharp eyes, sharper leads. Maren''s gonna want to meet you when you hit Mirefen.'
+            - 'Hooded Scout: Take this Black Sludge—and flash this Smuggler''s Pass at Nadir''s backroom door in Act Two.'
+            - {script: 'pbReceiveItem(:BLACKSLUDGE)'}
+            - {script: 'pbReceiveItem(:SMUGGLERSPASS)'}
+            - {script: 'pfm_set(:sq17_maren_scout_done)'}
+            else:
+            - 'Hooded Scout: Not sharp enough yet. Come back when you are.'
+            - {heal: true}
+        - ['Hooded Scout: Smart. Chalk marks aren''t for tourists.']
+        cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_BURGLAR, dir: down}
+  story: reboot_ch3

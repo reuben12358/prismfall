@@ -34,6 +34,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     SAVES = "/home/claude/prismfall_chain/rb_ch1_saves"   # re-test points (not /tmp: it is wiped on restart)
     CHAIN_END = "/home/claude/prismfall_chain/rb_ch1_end.rxdata"   # the chapter chain: Ch2's walk starts here
     CHAIN2_END = "/home/claude/prismfall_chain/rb_ch2_end.rxdata"  # Ch3's walk starts here
+    CHAIN3_END = "/home/claude/prismfall_chain/rb_ch3_end.rxdata"  # Ch4's walk starts here
     STEP_VARS = [101, 102, 150, 313]          # + KESTREL_STAGE
     FLAGS = (101..115).to_a
     # choice rules: the first rule whose pattern matches one of the commands picks that command
@@ -108,7 +109,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
 
     def w_state
       return "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} ACT=#{$game_variables[101]} " \
-             "CH=#{$game_variables[102]} RB1=#{$game_variables[150]} RB2=#{$game_variables[151]} AUD=#{$game_variables[313]} S195=#{$game_switches[195] ? 1 : 0} " \
+             "CH=#{$game_variables[102]} RB1=#{$game_variables[150]} RB2=#{$game_variables[151]} RB3=#{$game_variables[152]} AUD=#{$game_variables[313]} S195=#{$game_switches[195] ? 1 : 0} " \
              "S101-115=#{Act1::FLAGS.map { |s| $game_switches[s] ? 1 : 0 }.join} badges=#{$player.badge_count rescue '?'}"
     end
 
@@ -458,8 +459,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       log("reboot ch1 walk boot ok; from=#{from.empty? ? 'NEW GAME' : from}")
       Graphics.transition(0)
       w_names                         # the installer's switch / variable names (System.rxdata in a shipped game)
-      if from == "ch2"                # Chapter 1's end save, loaded as a player would
-        Game.load(SaveData.read_from_file(Act1::CHAIN_END))
+      if from == "ch2" || from == "ch3"   # a chapter's end save, loaded as a player would
+        Game.load(SaveData.read_from_file(from == "ch2" ? Act1::CHAIN_END : Act1::CHAIN2_END))
         $game_system.map_interpreter.setup(nil, 0) if $game_system.map_interpreter.running?
         $map_factory.setup($game_map.map_id)
         $game_player.center($game_player.x, $game_player.y)
@@ -495,19 +496,24 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         it.setup(nil, 0)
       end
       w_run(30) { false }
-      order = %w[rb0 rb1 rb2 rb3 rb4 rb5 rb6 rb7 rb8]
-      start = from.empty? ? 0 : (from == "ch2" ? order.index("rb5") : order.index(from))
+      order = %w[rb0 rb1 rb2 rb3 rb4 rb5 rb6 rb7 rb8 rb9 rb10 rb11]
+      start = from.empty? ? 0 : ({ "ch2" => order.index("rb5"), "ch3" => order.index("rb9") }[from] || order.index(from))
       upto = ENV["ACT1_UNTIL"].to_s          # ACT1_UNTIL=rb4: stop after that stretch (Chapter 1 only)
       last = upto.empty? ? order.length - 1 : order.index(upto)
       order[start..last].each do |c|
         send("w_#{c}")
+        if c == "rb8" && (from.empty? || from == "ch2" || from =~ /\Arb[5-8]\z/) && !side? && ENV["RB_TESSA"].to_s.empty?
+          log("RESULT REBOOT CH2 DONE: #{w_state} battles=#{Act1.battles.length} secs=#{(System.uptime - @t0).round}")
+          ok = Game.save(Act1::CHAIN2_END)
+          log("RESULT chain save: #{Act1::CHAIN2_END} saved=#{ok} #{w_state}")
+        end
         next if c != "rb4" || !from.empty? || side?
         log("RESULT REBOOT CH1 DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
             "maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
         ok = Game.save(Act1::CHAIN_END)   # only a walk from New Game writes the chain's end save (as a player saves)
         log("RESULT chain save: #{Act1::CHAIN_END} saved=#{ok} #{w_state}")
       end
-      if !upto.empty? && upto != "rb8"
+      if !upto.empty? && upto != order.last
         log("RESULT ACT I walked to the end of #{upto}: #{w_state} badges=#{Prismfall.badge_count} battles=#{Act1.battles.length} " \
             "choices=#{Act1.choices.length} maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
         w_run(60, 60) { true }
@@ -516,13 +522,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         log("done")
         return
       end
-      log("RESULT REBOOT CH2 DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
+      log("RESULT REBOOT CH3 DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
           "maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
-      # Chapter 2's checkpoints (rb5-rb8) come from a walk that started at Chapter 1's end save, so a walk resumed from
+      # a chapter's checkpoints come from a walk that started at the chapter before's end save, so a walk resumed from
       # one of them is still one player's game
-      if (from.empty? || from == "ch2" || from =~ /\Arb[5-8]\z/) && !side? && ENV["RB_TESSA"].to_s.empty?
-        ok = Game.save(Act1::CHAIN2_END)
-        log("RESULT chain save: #{Act1::CHAIN2_END} saved=#{ok} #{w_state}")
+      if !side? && ENV["RB_TESSA"].to_s.empty? && (from.empty? || from =~ /\Ach[23]\z/ || from =~ /\Arb([5-9]|1[01])\z/)
+        ok = Game.save(Act1::CHAIN3_END)
+        log("RESULT chain save: #{Act1::CHAIN3_END} saved=#{ok} #{w_state}")
       end
       w_run(60, 60) { true }
       self.auto = false
@@ -675,7 +681,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       3.times { |i| w_do("RB Brood #{i + 1}", :use) }
       w_do("RB Tamsin", :use)
       w_want("#12 the broods home, the Loomhouse open (V151 1)") do
-        $game_variables[151] >= 1 && $bag.has?(:SILVERPOWDER) && $bag.has?(:SUNSTONE)
+        $game_variables[151] >= 1 && $bag.has?(:SILVERPOWDER) && $bag.has?(:MOONSTONE)
       end
     end
 
@@ -727,6 +733,85 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       w_go(130, 120)
       w_do("RB Hoar Road gate 3", :here)
       w_wait("the Hoar Road, Chapter 3 (V102 3)") { $game_variables[102] >= 3 }
+    end
+
+    #--- Chapter 3: the Hoar Road, the hailstorm, the dawn ridge ----------------------------------------
+    def w_rb9
+      w_save("rb9")
+      w_go(566, 577, 570)
+      w_wait("the hailstorm and the waystation night (V152 1)") { $game_variables[152] >= 1 && $game_map.map_id == 569 }
+      w_settle
+      if side?
+        w_do("RB Sled-Pack Bench", :use)
+        w_go(570)
+        3.times { |i| w_do("RB Stray Snom #{i + 1}", :use) }
+        w_go(569)
+        w_do("RB Sled-Pack Bench", :use)
+        w_want("#14 the sled-pack home (Never-Melt Ice)") { pfm?(:sq14_sled_pack_done) && $bag.has?(:NEVERMELTICE) }
+      end
+      w_go(570, 578)
+      w_wait("the dawn ridge beside Mila (V152 2)") { $game_variables[152] >= 2 }
+      w_settle
+    end
+
+    #--- down Rimewood and the Gullcry Cliffs into Ebbmouth: Marisol on the pier -------------------------
+    def w_rb10
+      w_save("rb10")
+      w_go(562, 561, 564)                         # the cliffs' south half -> the caves -> the north half
+      if side?
+        w_do("RB Hooded Scout", :use)
+        w_want("#17 Maren's scout (Black Sludge, the Smuggler's Pass)") { pfm?(:sq17_maren_scout_done) && $bag.has?(:SMUGGLERSPASS) }
+      end
+      w_go({ 561 => "North mouth" })
+      if side?
+        w_do("RB Cliff Watcher", :use)
+        w_want("#15 the cliff nest (Heavy-Duty Boots, the Wattrel promised)") do
+          pfm?(:sq15_cliff_nest_done) && $bag.has?(:HEAVYDUTYBOOTS) && pf_event_mon(:RB_GULLCRY_WATTREL) == :promised
+        end
+      end
+      w_go(160)
+      w_do("RB Marisol (pier)", :use)
+      w_want("the pier dispute, the Tidelock open (V152 3)") { $game_variables[152] >= 3 }
+      if side?
+        w_do("RB Wharf Mechanic", :use)
+        w_want("#16 the harbour cable (TM43 Volt Switch)") { pfm?(:sq16_harbor_cable_done) && $bag.has?(:TM43) }
+        w_do("RB Open-Mat Coach", :use)
+        w_want("#1 the dojo circuit") { pfm?(:sq01_dojo_circuit_open) }
+        w_go(167)
+        w_do("RB Dock Tough 1", :use)
+        w_want("#4 the poachers (the rescued Velmoran Goldeen)") do
+          pfm?(:sq04_poaching_pt1_done) && pf_event_mon(:RB_POACHED_GOLDEEN) == :gifted
+        end
+        w_go(160)
+      end
+    end
+
+    #--- Gym 3 (puzzles/tidelock.py: practice gate > wheel; basins E > gate > E > W > C > the Race) -------------
+    def w_rb11
+      w_save("rb11")
+      w_go(170)
+      w_do("Practice gate lever")
+      w_do("Practice wheel")
+      w_go(171)
+      w_do("Wheel E")                            # Low -> Mid (172)
+      w_do("Gate lever")
+      w_do("Wheel E")                            # Mid -> High (173): the raft parks at the island
+      w_do("Wheel W")                            # High -> Mid
+      w_do("Wheel C")                            # Mid -> High, from the island
+      w_do("The Race", :touch)
+      w_go(174)
+      w_do("Marisol")
+      w_wait("Gym 3: badge 3, V152 4, Chapter 4") { $player.badge_count >= 3 && $game_variables[152] >= 4 && $game_variables[102] >= 4 }
+      w_settle
+      w_want("the old Chapter 4 left alone (CH4_STEP 0)") { $game_variables[124] == 0 }
+      if side?
+        w_want("the Wattrel arrives with the third seal") { pf_event_mon(:RB_GULLCRY_WATTREL) == :gifted }
+      end
+      w_go(160) if $game_map.map_id != 160
+      if side? && pfm?(:sq09_salt_pans_done)
+        w_do("RB Packet Skipper", :use)          # Board. -> Saltmere harbour
+        w_want("the Coastal Packet to Saltmere") { $game_map.map_id == 146 }
+      end
     end
 
     # RB_SIDE=1: the side content too (#3, #5, #7, #8, J0, Octave #1); such a walk writes no chain save

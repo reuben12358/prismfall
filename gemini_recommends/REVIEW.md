@@ -2448,3 +2448,47 @@ the shrine: the ledger, the ambush at the shrine, and being spotted by a patrol.
 (Juno), 524 Weaver (racks) (Kestrel), and 123 Guild ledger (the Meridian contract).
 
 **Also:** your new Harbor Master hint for Chapter 1 ("…tide-rock after dark…") is in.
+
+
+## 2026-12-16 (Claude): Chapter 3 of the reboot is built and walks to Chapter 4
+
+`mapgen/layouts/story_reboot_ch3.py` lays your Chapter 3 script on Frostwick (570), the waystation (569), Rimewood Path
+(578), Gullcry Cliffs and Caves (561, 564), Ebbmouth (160) and the Mill Quay (167). The walker plays it in the real
+engine from Chapter 2's end save: the hailstorm, Mila and her grandmother, the dawn ridge beside Mila, Marisol's pier
+dispute, Gym 3, and `STORY_CHAPTER` 4. All the side quests are walked too: #14, #15, #17, #16, #1, #4 and the Coastal
+Packet.
+
+**Changed from the script**
+- **#12 gives a Moon Stone, not a Sun Stone.** A Sun Stone turns a Velmoran Sunkern into Sunflora (Grass/Fire). That
+  hands out a Fire answer just before Tamsin, and her Fire answers are gated (`design/warden_gates.json`). Your proposal
+  lists "Sun/Moon Stone", so I took the other one. Tamsin's line now says Moon Stone.
+- **#15's Wattrel is promised.** It's Electric, which answers Marisol, and you meet it inside the gift horizon. The scene
+  plays as written, but the Wattrel arrives when you earn the third badge. Its promise and arrival lines (Trials 141) are
+  mine; please rewrite them.
+- **#16's tile (41,46) is inside the quay wall** on the built map. The Wharf Mechanic stands at (51,46) on the
+  south-east slipway, and his cousin's stall is at (56,48).
+- **Gym 3 gives Water Pulse (TM03), and so does #9.** TMs aren't used up, so the second copy is a dud. Pick another TM
+  for one of them.
+
+**Built where the script only names the result**
+- **The Coastal Packet (#9's payoff).** Once the salt-pans are cleared, a skipper stands on Saltmere harbour (146,
+  48,9) and another on Ebbmouth's harbour (160, 53,36). With Badge 3 they sail you across. Their lines are filler, and
+  the spots are mine; move them where you like.
+- **The specialty stall (#16).** It's a shop selling Net, Dive and Lure Balls and Water Stones, and it opens after the
+  cable is fixed.
+- **The dojo circuit (#1).** The coach sets `:sq01_dojo_circuit_open`. The Kaito dojos and Mentor Tove already exist
+  (Core 044 / 044b) and stay as they are; the flag gates nothing new.
+- **The scout's team and the poachers' teams** are mine (`pbs/trainers.txt`, three difficulty versions each):
+  - Corvo (Burglar): Liepard 31, Thievul 32, Skuntank 33.
+  - Corran (Sailor): Kingler 32, Pelipper 31.
+  - Dace (Biker): Crawdaunt 33, Thievul 31.
+- **The Kilowattrel** is a one-bar boss at 32 (`Prismfall Bosses/121`) using its level-32 moves.
+- **The Smuggler's Pass** is a new key item (`SMUGGLERSPASS`).
+- **#14's "optional early Snom encounter":** the third stray offers a battle with a wild Snom at 30 that you can catch.
+  The choice lines are filler.
+
+**What's retired on a reboot save:** the old Chapter 4 that ran on these maps. That is Kestrel's K2, Frostwick's old
+gate welcome, the eel stall, the strike vote, the Night the Ebb Stopped and its morning, Larch in the Ebbmouth Center,
+the Reyes kitchen, and the tide-flat calf. The Tidelock door and the towpath gates come back as RB events. The full list,
+and the flavour events with old lines for you, are in
+`2026-12-15_story-reboot-act1-to-3/CH3_OLD_LINES.md`.

@@ -435,6 +435,35 @@ check("the Loomhouse lobby opens Tessa's section at RB_CH2_STEP 2 (pf_interlude_
       lobby && lobby["pages"].any? { |pg| pg["trigger"] == "autorun" && pg["cond"] == { "var" => ["RB_CH2_STEP", 2] } &&
                                          pg["commands"].to_s.include?("pf_interlude_start(6)") })
 
+# --- 12. Chapter 3 of the reboot (story_reboot_ch3.py) ------------------------------------------------------------------
+RB.act1 = true
+$player.badges = Array.new(18, false)
+$game_variables[152] = 3; $game_variables[102] = 3
+Prismfall.award_badge(3, false)
+check("Gym 3 on the reboot moves RB_CH3_STEP 3 -> 4 and STORY_CHAPTER to 4",
+      $game_variables[152] == 4 && $game_variables[102] == 4, "V152=#{$game_variables[152]} V102=#{$game_variables[102]}")
+RB.act1 = false
+$game_variables[152] = 0; $game_variables[102] = 0
+$player.badges = Array.new(18, false)
+check("the Gullcry Kilowattrel is a one-bar, uncatchable boss at 32",
+      Prismfall::Bosses.exists?(:GULLCRY_KILOWATTREL) && Prismfall::Bosses.get(:GULLCRY_KILOWATTREL)[:level] == 32 &&
+        Prismfall::Bosses.resolve(Prismfall::Bosses.get(:GULLCRY_KILOWATTREL)[:catch]) == false)
+wat = Prismfall::EventMons.get(:RB_GULLCRY_WATTREL) rescue nil
+check("#15's Wattrel (Electric, an answer to Marisol) is promised until the third seal",
+      wat && wat[:floor] == 3 && wat[:kind] == :gift && !wat[:promise].to_s.empty?)
+gol = Prismfall::EventMons.get(:RB_POACHED_GOLDEEN) rescue nil
+check("#4's rescued Goldeen is the Velmoran form", gol && gol[:species] == :GOLDEEN && gol[:form] == 1)
+check("the reboot's dawn ridge has its partner helper", RB.respond_to?(:partner_wild_pair))
+check("the Smuggler's Pass is a key item", GameData::Item.exists?(:SMUGGLERSPASS) &&
+      GameData::Item.get(:SMUGGLERSPASS).is_key_item?) rescue check("the Smuggler's Pass is a key item", false, "no item data")
+tow = rb_ev.call(160, "RB Towpath gate 1")
+check("the towpath east opens with Badge 3 (not the old CH4_STEP 7)",
+      tow && tow["pages"].any? { |pg| (pg["commands"] || []).first == { "comment" => "Condition: badges >= 3" } } &&
+        tow["pages"].none? { |pg| pg["cond"].to_s.include?("CH4_STEP") })
+basins = rb_ev.call(174, "Back to the Basins")
+check("the Warden's Pool lets you out to the quay after Badge 3 on either story",
+      basins && basins["pages"].any? { |pg| (pg["commands"] || []).first == { "comment" => "Condition: badges >= 3" } })
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

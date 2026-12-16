@@ -135,8 +135,10 @@ def wood():
              S('pfm_set(:sq12_tamsin_met)'), S('$game_map.need_refresh = true')]
     done = [SE('Cries/SEWADDLE'),
             P('TAMSIN', 'happy', 'There. Hear the branches go quiet again? Thank you—both of you.'),
-            N('Tamsin', 'Take this Silver Powder and a Sun Stone—freshly shed from the upper boughs.'),
-            S('pbReceiveItem(:SILVERPOWDER)'), S('pbReceiveItem(:SUNSTONE)'), S('pfm_set(:sq12_moth_nests_done)'),
+            # the script's Sun Stone would evolve a Velmoran Sunkern into Sunflora (Grass / Fire): a Fire answer handed over
+            # just before Tamsin, whose Fire is gated (design/warden_gates.json). The proposal's #12 reads "Sun/Moon Stone"
+            N('Tamsin', 'Take this Silver Powder and a Moon Stone—freshly shed from the upper boughs.'),
+            S('pbReceiveItem(:SILVERPOWDER)'), S('pbReceiveItem(:MOONSTONE)'), S('pfm_set(:sq12_moth_nests_done)'),
             P('JUNO', 'neutral', 'Still bothers me, though. Moss doesn\'t hum on its own—something deeper under Briarwick is '
                                  'vibrating.'),
             N('Juno', "I'm taking root-cuttings south toward Wormwood Lea next. If you find out what shook these woods, tell me!"),

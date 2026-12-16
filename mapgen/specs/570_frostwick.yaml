@@ -162,8 +162,7 @@ events:
     move: fixed
     commands:
     - Brannagh, Elowen side of the Two Hearths. Applewood fire, honey cakes, no shouting.
-    - Halvard's lot burn whale oil on the other hearth. Smells like a shipwreck. We
-      get on fine.
+    - Halvard's lot burn whale oil on the other hearth. Smells like a shipwreck. We get on fine.
     - selfswitch:
       - A
       - true
@@ -175,8 +174,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - Find me an applewood log in the Rimewood and I'll show that whale-oil man what
-      a fire is.
+    - Find me an applewood log in the Rimewood and I'll show that whale-oil man what a fire is.
 - type: event
   name: Halvard
   at:
@@ -215,8 +213,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - Rimewood honey! The bees sleep all winter, so every jar is a summer someone
-      saved.
+    - Rimewood honey! The bees sleep all winter, so every jar is a summer someone saved.
     - Isenmar folk pay in eel. I've learned to like eel. Mostly.
 - type: event
   name: Fishmonger
@@ -237,8 +234,7 @@ events:
       dir: down
     story: ch4
   - commands:
-    - Boy in a black coat bought one smoked eel and asked had anyone seen a woman
-      in a mask.
+    - Boy in a black coat bought one smoked eel and asked had anyone seen a woman in a mask.
     - I said, in Frostwick? It's Thawfeast in a fortnight, love.
     - Everyone's in a mask. He didn't laugh. Then he bought a second eel.
     trigger: action
@@ -339,8 +335,7 @@ events:
   - 33
   pages:
   - commands:
-    - Lights in the Glade after dark. Flying squirrels, my gran said. Shocking little
-      things.
+    - Lights in the Glade after dark. Flying squirrels, my gran said. Shocking little things.
     - selfswitch:
       - A
       - true
@@ -351,8 +346,7 @@ events:
       dir: down
     story: ch4
   - commands:
-    - The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can.
-      That's why it's still got squirrels.
+    - The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That's why it's still got squirrels.
     - selfswitch:
       - B
       - true
@@ -365,8 +359,7 @@ events:
       self: A
     story: ch4
   - commands:
-    - The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can.
-      That's why it's still got squirrels.
+    - The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That's why it's still got squirrels.
     trigger: action
     move: fixed
     graphic:
@@ -394,8 +387,7 @@ events:
       self: B
     story: ch4
   - commands:
-    - The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can.
-      That's why it's still got squirrels.
+    - The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That's why it's still got squirrels.
     trigger: action
     move: fixed
     graphic:
@@ -433,8 +425,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - Up here we weave the silk that froze in the Rimewood. It never thaws, so it
-      never frays.
+    - Up here we weave the silk that froze in the Rimewood. It never thaws, so it never frays.
     - The walkways? Elowen children learn to cross them before they learn to read.
 - type: item
   at:
@@ -453,8 +444,7 @@ events:
   at:
   - 8
   - 44
-  text: SOUTH GATE - The Frostflat Causeway to Saltmere. Unhook the customs chain
-    at the Border Stones on your way.
+  text: SOUTH GATE - The Frostflat Causeway to Saltmere. Unhook the customs chain at the Border Stones on your way.
   post: false
 - type: event
   name: Frostwick East Gate 1
@@ -483,8 +473,7 @@ events:
             - 4
         - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
         - 'Forester at the gate: He means welcome. We both mean welcome.'
-        - 'Forester at the gate: We just say it in two languages and neither of them
-          is "welcome".'
+        - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
     trigger: touch
     move: fixed
     cond:
@@ -523,8 +512,7 @@ events:
             - 4
         - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
         - 'Forester at the gate: He means welcome. We both mean welcome.'
-        - 'Forester at the gate: We just say it in two languages and neither of them
-          is "welcome".'
+        - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
     trigger: touch
     move: fixed
     cond:
@@ -563,8 +551,7 @@ events:
             - 4
         - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
         - 'Forester at the gate: He means welcome. We both mean welcome.'
-        - 'Forester at the gate: We just say it in two languages and neither of them
-          is "welcome".'
+        - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
     trigger: touch
     move: fixed
     cond:
@@ -603,8 +590,7 @@ events:
             - 4
         - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
         - 'Forester at the gate: He means welcome. We both mean welcome.'
-        - 'Forester at the gate: We just say it in two languages and neither of them
-          is "welcome".'
+        - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
     trigger: touch
     move: fixed
     cond:
@@ -643,8 +629,7 @@ events:
             - 4
         - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
         - 'Forester at the gate: He means welcome. We both mean welcome.'
-        - 'Forester at the gate: We just say it in two languages and neither of them
-          is "welcome".'
+        - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
     trigger: touch
     move: fixed
     cond:
@@ -667,8 +652,7 @@ events:
     move: fixed
     commands:
     - script: pbSEPlay("Door exit", 55) rescue nil
-    - The heavy oak door is barred against the frost wind. Smoke curls warmly from
-      the chimney.
+    - The heavy oak door is barred against the frost wind. Smoke curls warmly from the chimney.
     - move:
         who: player
         route:
@@ -708,3 +692,200 @@ events:
     y: 13
     dir: up
   se: Door enter
+- type: event
+  name: RB Hail on the pass
+  at:
+  - 2
+  - 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[152] == 0
+      then:
+      - se: Weather/Hail
+      - '\pf[MILA,angry,exclaim,RB Mila (lantern)]Mila: Hey! Idiot on the pass! Get inside before your ears snap off!'
+      - move:
+          who: RB Mila (lantern)
+          route:
+          - right
+          - right
+          wait: true
+      - tone:
+        - -255
+        - -255
+        - -255
+        - 0
+        - 16
+      - wait: 16
+      - se: Door enter
+      - transfer:
+          map: 569
+          x: 10
+          y: 13
+          dir: up
+    trigger: autorun
+    move: fixed
+    cond:
+      var:
+      - STORY_CHAPTER
+      - 3
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH3_STEP
+      - 1
+  story: reboot_ch3
+- type: event
+  name: RB Mila (lantern)
+  at:
+  - 41
+  - 35
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: MILA
+      dir: up
+    cond:
+      var:
+      - STORY_CHAPTER
+      - 3
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH3_STEP
+      - 1
+  story: reboot_ch3
+- type: event
+  name: RB Stray Snom 1
+  at:
+  - 19
+  - 35
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:sq14_started)'
+    - se: Cries/SNOM
+    - move:
+        who: self
+        route:
+        - through_on
+        - jump:
+          - 0
+          - 0
+        - left
+        - left
+        - opacity: 0
+        wait: true
+    - script: pfm_add(:sq14_snom_home)
+    - selfswitch:
+      - A
+      - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/SNOM
+      dir: down
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch3
+- type: event
+  name: RB Stray Snom 2
+  at:
+  - 34
+  - 25
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:sq14_started)'
+    - se: Cries/SNOM
+    - move:
+        who: self
+        route:
+        - through_on
+        - jump:
+          - 0
+          - 0
+        - left
+        - left
+        - opacity: 0
+        wait: true
+    - script: pfm_add(:sq14_snom_home)
+    - selfswitch:
+      - A
+      - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/SNOM
+      dir: down
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch3
+- type: event
+  name: RB Stray Snom 3
+  at:
+  - 46
+  - 29
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:sq14_started)'
+    - se: Cries/SNOM
+    - choices:
+      - Battle the stray.
+      - Let it be.
+      branches:
+      - - 'Snom: Snom!'
+        - script: WildBattle.start(:SNOM, 30)
+      - []
+      cancel: 1
+    - move:
+        who: self
+        route:
+        - through_on
+        - jump:
+          - 0
+          - 0
+        - left
+        - left
+        - opacity: 0
+        wait: true
+    - script: pfm_add(:sq14_snom_home)
+    - selfswitch:
+      - A
+      - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/SNOM
+      dir: down
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch3

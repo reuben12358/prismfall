@@ -482,9 +482,9 @@ events:
         then:
         - {se: Cries/SEWADDLE}
         - '\pf[TAMSIN,happy]Tamsin: There. Hear the branches go quiet again? Thank you—both of you.'
-        - 'Tamsin: Take this Silver Powder and a Sun Stone—freshly shed from the upper boughs.'
+        - 'Tamsin: Take this Silver Powder and a Moon Stone—freshly shed from the upper boughs.'
         - {script: 'pbReceiveItem(:SILVERPOWDER)'}
-        - {script: 'pbReceiveItem(:SUNSTONE)'}
+        - {script: 'pbReceiveItem(:MOONSTONE)'}
         - {script: 'pfm_set(:sq12_moth_nests_done)'}
         - '\pf[JUNO,neutral]Juno: Still bothers me, though. Moss doesn''t hum on its own—something deeper under Briarwick is vibrating.'
         - 'Juno: I''m taking root-cuttings south toward Wormwood Lea next. If you find out what shook these woods, tell me!'

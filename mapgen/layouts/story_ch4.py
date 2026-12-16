@@ -1112,7 +1112,8 @@ MARISOL_GYM = [
         N('Marisol', "And that badge is the Guild's word, and the Accord's, that Pokémon up to level forty will heed you."),
         N('Marisol', "Come up on the quay. I'm buying you an eel."),
         N('Marisol', "I'm buying the whole quay an eel."),
-        {'var': [STEP, 6]}, {'selfswitch': ['A', True]},
+        # the story reboot (S195) has no CH4_STEP: its Ebbmouth (story_reboot_ch3.py) moves on with the badge itself
+        IF('!(Prismfall::Reboot.act1? rescue false)', [{'var': [STEP, 6]}]), {'selfswitch': ['A', True]},
         # up on the quay (Act I walk, 2026-12-04): the Race only runs north, so the Warden's Pool had no way back out
         {'se': 'Door exit'}, {'transfer': {'map': 160, 'x': 46, 'y': 14, 'dir': 'down'}}])]
 MARISOL_RETRY = [P('MARISOL', 'happy', "Back in the water! That's the spirit. That's the ONLY spirit.", '', 'Marisol')]
@@ -1127,8 +1128,8 @@ def setpages_174():
     # the pool's stair: down to the basins' north landing before the badge; after it, up the lock steps to the quay
     # (the Race only runs north: from the landing there is no way back across the basins)
     out = [page([{'se': 'Door exit'}, {'transfer': {'map': 173, 'x': 14, 'y': 4, 'dir': 'down'}}], trigger='touch'),
-           page([{'se': 'Door exit'}, {'transfer': {'map': 160, 'x': 46, 'y': 14, 'dir': 'down'}}], trigger='touch',
-                cond={'var': [STEP, 6]})]
+           page([{'comment': 'Condition: badges >= 3'}, {'se': 'Door exit'},          # Marisol's badge (CH4_STEP 6 came with it)
+                 {'transfer': {'map': 160, 'x': 46, 'y': 14, 'dir': 'down'}}], trigger='touch')]
     return {'Marisol': [page(gym, 'MARISOL', 'down'),
                         page(["Marisol Reyes: Go on. The river's still running. For now."], 'MARISOL', 'down', cond={'self': 'A'})],
             'Back to the Basins': out}

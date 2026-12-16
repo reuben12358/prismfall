@@ -1593,3 +1593,50 @@ events:
     cond:
       self: A
   story: reboot_ch1
+- type: event
+  name: RB Packet Skipper
+  at:
+  - 48
+  - 9
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_flag(:sq09_salt_pans_done)'
+    - if: $player.badge_count >= 3
+      then:
+      - 'Packet Skipper: Coastal Packet, Saltmere–Ebbmouth! Bound for Ebbmouth. All aboard?'
+      - choices:
+        - Board.
+        - Not now.
+        branches:
+        - - se: Door exit
+          - tone:
+            - -255
+            - -255
+            - -255
+            - 0
+            - 16
+          - wait: 16
+          - transfer:
+              map: 160
+              x: 53
+              y: 37
+              dir: up
+          - tone:
+            - 0
+            - 0
+            - 0
+            - 0
+            - 16
+        - []
+        cancel: 1
+      else:
+      - 'Packet Skipper: Salt-pans are clear, so the Packet can run—but I only sail for Ebbmouth''s Badge Three.'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: trainer_SAILOR
+      dir: down
+  story: reboot_ch3

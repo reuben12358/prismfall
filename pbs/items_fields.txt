@@ -58,3 +58,11 @@ Pocket = 8
 Price = 0
 Flags = KeyItem
 Description = The Saltmere Harbour Office's spare dockmaster key, signed over for the Tide Stone survey. It fits an old padlock somewhere on the Grey Saltings.
+#-------------------------------
+[SMUGGLERSPASS]
+Name = Smuggler's Pass
+NamePlural = Smuggler's Passes
+Pocket = 8
+Price = 0
+Flags = KeyItem
+Description = A tide-marked chalk token from Maren's scout in the Gullcry Caves. Nadir's backroom doors open for whoever carries it.

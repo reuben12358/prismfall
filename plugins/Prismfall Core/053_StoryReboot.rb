@@ -62,7 +62,27 @@ module Prismfall
       131 => ["Juno"],
       529 => ["Moss-Stone Woodland Shrine", "Resonance Cage West", "Resonance Cage East",
               "Dropped Foundation Ledger Crate", "Patrol Route 1 Marker (West)", "Patrol Route 2 Marker (East)",
-              "Back to Gossamer Wood W", "Back to Gossamer Wood E"]
+              "Back to Gossamer Wood W", "Back to Gossamer Wood E"],
+      # Chapter 3 (story/52_REBOOT_SCRIPT_CH3.md, mapgen/layouts/story_reboot_ch3.py). The old Chapter 4 (CH4_STEP,
+      # V124): Kestrel's K2 on the Gullcry gap, Frostwick's old welcome at the east gate, Ebbmouth's eel stall, the
+      # strike vote, the Night the Ebb Stopped and its morning, Larch in the Ebbmouth Center, the Reyes kitchen, the
+      # tide-flat calf. The Tidelock door and the towpath gates come back as RB events that open with the reboot's steps.
+      570 => ["Frostwick East Gate 1", "Frostwick East Gate 2", "Frostwick East Gate 3", "Frostwick East Gate 4",
+              "Frostwick East Gate 5"],
+      571 => ["Gale Post desk"],
+      569 => ["Sled-Pack Bench (#14)"],
+      561 => ["Kestrel K2", "Kestrel (built K2, retired)", "Gullcry gap 1", "Gullcry gap 2", "Gullcry gap 3",
+              "Gullcry gap 4"],
+      160 => ["Ebbmouth arrival", "The Night the Ebb Stopped", "The morning after", "Pick One", "Kestrel (eel stall)",
+              "Marisol (eel stall)", "Eel stall 1", "Eel stall 2", "Eel stall 3", "Tidelock (shut)", "Towpath gate 1",
+              "Towpath gate 2", "Towpath Gatekeeper", "Marisol (quay)", "Cowl with shears", "Pella (held)",
+              "Bereaved (night) 1", "Bereaved (night) 2", "Meridian Guard (night)", "Kestrel (night)",
+              "Pella's Father (night)", "Pella (punt)", "Townsfolk (night) 1", "Townsfolk (night) 2",
+              "Guild Striker (morning)", "Pella's Father (morning)", "Pella (morning)", "Mrs Reyes (step)",
+              "Lock-keeper (morning)"],
+      161 => ["Professor Larch", "Larch's Tide Tables", "Center (the night)", "Gale Post desk"],
+      164 => ["Reyes kitchen (night)", "Marisol (kitchen)", "Cellar door"],
+      167 => ["The Strike Vote", "Wenlow (tide-flat)", "Happiny (tide-flat)", "Stranded Wailmer Calf"]
     }
 
     # The reboot's choice keys (PROPOSAL Rev 2.1 s12.1); the tallies (052) read them.
@@ -115,6 +135,14 @@ module Prismfall
       return [1, 4].include?($game_variables[1])
     end
 
+    # The same with a partner beside you (Ch3, the dawn ridge: Mila). partner: [trainer type, name, version].
+    def self.partner_wild_pair(partner, pair, field = nil)
+      pbRegisterPartner(*partner)
+      return wild_pair(pair, field)
+    ensure
+      pbDeregisterPartner rescue nil
+    end
+
     # Ch2's black-screen card for Tessa's section (the script: "MEANWHILE - GOSSAMER WOOD" / "TESSA"). Defined late:
     # the Cutscenes plugin may load after Core. Without it the lines show as messages (pfm_card).
     def self.define_cards
@@ -164,11 +192,16 @@ end
 
 # Gym 1 (Dorian) ends Chapter 1's main line: RB_CH1_STEP 8 -> 9 (the Tide Stone choice made, the badge won).
 # Gym 2 (Tamsin) moves Chapter 2 on: RB_CH2_STEP 4 -> 5 (Tessa's section played, the badge won).
+# Gym 3 (Marisol) ends Chapter 3: RB_CH3_STEP 3 -> 4 and V102 STORY_CHAPTER 4 (the script's 3.7).
 EventHandlers.add(:prismfall_badge_awarded, :prismfall_story_reboot,
   proc { |n|
     next if !Prismfall::Reboot.act1? || !$game_variables
     $game_variables[150] = 9 if n == 1 && $game_variables[150] >= 8
     $game_variables[151] = 5 if n == 2 && $game_variables[151] >= 4      # Gym 2 (Tamsin): Ch2 step 4 -> 5
+    if n == 3 && $game_variables[152] >= 3                               # Gym 3 (Marisol): Ch3 step 3 -> 4, Chapter 4
+      $game_variables[152] = 4
+      $game_variables[102] = 4 if $game_variables[102] < 4                # (its card waits until the player is free)
+    end
   }
 )
 
