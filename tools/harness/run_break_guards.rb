@@ -277,6 +277,27 @@ check("Astrid's respect needs the standoff and the White Banner", T.astrid_respe
 T.singleton_class.send(:alias_method, :choice, :__pf_test_choice)
 check("  with the real ledger and no reboot choices made, nothing is lost but the 6", T.plates_lost.length == 6)
 
+# --- 6. The Old Claw (Prismfall Bosses 118): side quest #11's boss, at the cap so a catch obeys ----------------------
+claw = Prismfall::Bosses.exists?(:SALTMERE_KINGLER) ? Prismfall::Bosses.create_pokemon(:SALTMERE_KINGLER, nil) : nil
+check("the Old Claw is registered: a Kingler at 25 (Dorian's cap) with Crabhammer, and it can be caught",
+      claw && claw.species == :KINGLER && claw.level == 25 && claw.moves.map(&:id).include?(:CRABHAMMER) &&
+        Prismfall::Bosses.resolve(Prismfall::Bosses.get(:SALTMERE_KINGLER)[:catch]) == true,
+      claw ? [claw.species, claw.level, claw.moves.map(&:id)].inspect : "not registered")
+check("  bars: 1 on Casual, 2 on Standard", Prismfall::Bosses.get(:SALTMERE_KINGLER)[:bars][:CASUAL] == 1 &&
+      Prismfall::Bosses.get(:SALTMERE_KINGLER)[:bars][:STANDARD] == 2)
+
+# --- 7. Loadout 6: Tessa's playable section (story reboot Ch2) -------------------------------------------------------
+$player.party = [own]
+ok6 = Prismfall::Interlude.start(6)
+team6 = $player.party.map { |p| [p.species, p.level, p.form] }
+check("loadout 6 starts: Tessa's four at 27, her Goldeen Velmoran, her own Bag (2 Super Potions)",
+      ok6 && team6 == [[:FLAAFFY, 27, 0], [:SWADLOON, 27, 0], [:GOLDEEN, 27, 1], [:HERDIER, 27, 0]] &&
+        $bag.quantity(:SUPERPOTION) == 2 && $bag.quantity(:REVIVE) == 1 && $player.name == "Tessa",
+      team6.inspect)
+check("  every move she carries is one her Pokemon has", $player.party.all? { |p| p.moves.length == 4 })
+Prismfall::Interlude.finish
+check("  and it ends with the PC's own team and Bag back", $player.party[0].equal?(own) && $bag.equal?(pc_bag))
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

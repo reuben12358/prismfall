@@ -35,187 +35,113 @@ raw: data/raw/146.npy
 tileset: 55
 events:
 - type: door
-  at:
-  - 55
-  - 21
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [55, 21]
+  gfx: ['', 0, 2]
   name: Harbour Office door
   link: SM_HARBOUR
 - type: warp
-  at:
-  - 42
-  - 0
-  to:
-    map: 140
-    x: 56
-    y: 70
-    dir: retain
+  at: [42, 0]
+  to: {map: 140, x: 56, y: 70, dir: retain}
 - type: warp
-  at:
-  - 43
-  - 0
-  to:
-    map: 140
-    x: 57
-    y: 70
-    dir: retain
+  at: [43, 0]
+  to: {map: 140, x: 57, y: 70, dir: retain}
 - type: warp
-  at:
-  - 44
-  - 0
-  to:
-    map: 140
-    x: 58
-    y: 70
-    dir: retain
+  at: [44, 0]
+  to: {map: 140, x: 58, y: 70, dir: retain}
 - type: warp
-  at:
-  - 45
-  - 0
-  to:
-    map: 140
-    x: 59
-    y: 70
-    dir: retain
+  at: [45, 0]
+  to: {map: 140, x: 59, y: 70, dir: retain}
 - type: warp
-  at:
-  - 46
-  - 0
-  to:
-    map: 140
-    x: 60
-    y: 70
-    dir: retain
+  at: [46, 0]
+  to: {map: 140, x: 60, y: 70, dir: retain}
 - type: warp
-  at:
-  - 47
-  - 0
-  to:
-    map: 140
-    x: 61
-    y: 70
-    dir: retain
+  at: [47, 0]
+  to: {map: 140, x: 61, y: 70, dir: retain}
 - type: sign
   name: Harbour Office sign
   text: 'SALTMERE HARBOUR OFFICE
 
-    All ferries suspended by order of the Accord. Dues payable within. Biscuits are
-    not a bribe.'
-  at:
-  - 57
-  - 22
+    All ferries suspended by order of the Accord. Dues payable within. Biscuits are not a bribe.'
+  at: [57, 22]
   post: false
 - type: sign
   name: Breakwater sign
-  text: THE BREAKWATER. By tradition, the Queen's barge is booed from here. Please
-    boo responsibly.
-  at:
-  - 30
-  - 61
+  text: THE BREAKWATER. By tradition, the Queen's barge is booed from here. Please boo responsibly.
+  at: [30, 61]
   post: false
 - type: sign
   name: Quay sign
-  text: 'QUAY STREET - The West Mole, the fish market and the boat steps. East: the
-    Legion berth and the breakwater.'
-  at:
-  - 44
-  - 32
+  text: 'QUAY STREET - The West Mole, the fish market and the boat steps. East: the Legion berth and the breakwater.'
+  at: [44, 32]
   post: false
 - type: npc
   name: Stevedore
-  at:
-  - 26
-  - 34
+  at: [26, 34]
   sprite: NPC 07
   dir: down
   move: random
   commands:
-  - script: pfm_audience(:stevedore)
+  - {script: 'pfm_audience(:stevedore)'}
   - 'Tax-barges tie up outside the breakwater and no further.
 
     Free port means free.'
 - type: npc
   name: Old angler
-  at:
-  - 8
-  - 57
+  at: [8, 57]
   sprite: NPC 05
   dir: down
   commands:
-  - script: pfm_audience(:old_angler)
+  - {script: 'pfm_audience(:old_angler)'}
   - Something big has been circling the breakwater since the Shatter talk began.
 - type: npc
   name: Salt raker
-  at:
-  - 36
-  - 8
+  at: [36, 8]
   sprite: NPC 11
   dir: right
   commands:
-  - script: pfm_audience(:salt_raker)
+  - {script: 'pfm_audience(:salt_raker)'}
   - The pans glitter best at low sun. Mind the brine.
 - type: event
   name: Fisherman
   pages:
   - commands:
-    - script: pfm_audience(:fisherman)
+    - {script: 'pfm_audience(:fisherman)'}
     - Ordinary fish. Ordinary sea.
     - Fifty years and never seen a thing out of the way. I find that very restful.
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_FISHERMAN
-      dir: down
-  at:
-  - 4
-  - 45
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
+  at: [4, 45]
 - type: event
   name: Old Sailor
   pages:
   - commands:
-    - script: pfm_audience(:old_sailor)
+    - {script: 'pfm_audience(:old_sailor)'}
     - Saltmere won't wilt you, they say. Born here, live anywhere.
     - It's the one Plate that doesn't hold on. Kindest Plate there is.
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_SAILOR
-      dir: down
-  at:
-  - 84
-  - 40
+    graphic: {sprite: trainer_SAILOR, dir: down}
+  at: [84, 40]
 - type: event
   name: Stagehand on a smoke break
   pages:
   - commands:
-    - script: pfm_audience(:smoke_stagehand)
+    - {script: 'pfm_audience(:smoke_stagehand)'}
     - Opening night's tonight.
-    - The Accord sends an inspector to make sure we say every line of the official
-      text.
-    - selfswitch:
-      - A
-      - true
+    - The Accord sends an inspector to make sure we say every line of the official text.
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
+    graphic: {sprite: NPC 20, dir: down}
   - commands:
-    - script: pfm_audience(:smoke_stagehand)
+    - {script: 'pfm_audience(:smoke_stagehand)'}
     - He sleeps through the second act. We've timed it. Eleven minutes in, every year.
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
-    cond:
-      self: A
-  at:
-  - 38
-  - 27
+    graphic: {sprite: NPC 20, dir: down}
+    cond: {self: A}
+  at: [38, 27]
 - type: event
   name: HiddenItem stardust
   pages:
@@ -223,751 +149,543 @@ events:
     - if: pbItemBall(:STARDUST)
       then:
       - It blew in on the salt.
-      - selfswitch:
-        - A
-        - true
+      - selfswitch: [A, true]
     trigger: action
     move: fixed
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
-  at:
-  - 23
-  - 61
+    cond: {self: A}
+  at: [23, 61]
 - type: event
   name: Dorian at the breakwater
   pages:
-  - graphic:
-      sprite: trainer_GENTLEMAN
-      dir: down
+  - graphic: {sprite: trainer_GENTLEMAN, dir: down}
     trigger: action
     commands:
     - if: pfm?(:met_dorian)
-      then:
-      - '\pf[DORIAN,happy]Dorian: The Playhouse, darling. The Old Town. The curtain
-        waits for no one, except me.'
+      then: ['\pf[DORIAN,happy]Dorian: The Playhouse, darling. The Old Town. The curtain waits for no one, except me.']
       else:
-      - At the end of the breakwater, a man in a velvet coat lowers a silver-topped
-        cane he very clearly does not need.
-      - '\pf[DORIAN,happy]Dorian: *Enter, stage left, a stranger!* No -- a challenger.
-        That''s a Badge Case. On booing day! The gods of theater are kind.'
-      - '\pf[DORIAN,smug]Dorian: Dorian Pell. Warden of Saltmere, Pageant-Master to
-        the Accord, and for thirty-one consecutive years, Saltmere''s Most Eligible
-        Something.'
-      - '\pf[DORIAN,neutral]Dorian: You saw the barge? The Queen sends it every week.
-        Our charter says we answer to no crown. Every week we remind her, in the only
+      - At the end of the breakwater, a man in a velvet coat lowers a silver-topped cane he very clearly does not need.
+      - '\pf[DORIAN,happy]Dorian: *Enter, stage left, a stranger!* No -- a challenger. That''s a Badge Case. On booing day! The gods of theater are kind.'
+      - '\pf[DORIAN,smug]Dorian: Dorian Pell. Warden of Saltmere, Pageant-Master to the Accord, and for thirty-one consecutive years, Saltmere''s Most Eligible Something.'
+      - '\pf[DORIAN,neutral]Dorian: You saw the barge? The Queen sends it every week. Our charter says we answer to no crown. Every week we remind her, in the only
         language a crown understands.'
-      - choices:
-        - Booing?
-        - Isn't that rude?
-        - '...'
+      - choices: ['Booing?', 'Isn''t that rude?', '...']
         cancel: 2
         branches:
-        - - '\pf[DORIAN,happy]Dorian: Volume, darling. Volume.'
-        - - '\pf[DORIAN,smug]Dorian: Profoundly. That''s what makes it diplomacy.'
-        - - '\pf[DORIAN,neutral]Dorian: Ah. A critic. We get a few. We feed them to
-            the Ogre.'
-      - '\pf[DORIAN,neutral]Dorian: Saltmere is the only city in Velmora where nothing
-        is a miracle, darling. So we built our own. Every night, at eight.'
-      - '\pf[DORIAN,neutral]Dorian: The Playhouse is in the Old Town. Come when you''re
-        ready, not before. A first gym should be an occasion.'
-      - '\pf[DORIAN,happy]Dorian: And the Pageant opens tonight at the Lantern Theatre.
-        I wrote none of it and I''m in all of it.'
-      - script: pfm_set(:met_dorian)
-  - cond:
-      switch: CH3_PAGEANT_DONE
-    graphic:
-      sprite: trainer_GENTLEMAN
-      dir: down
+        - ['\pf[DORIAN,happy]Dorian: Volume, darling. Volume.']
+        - ['\pf[DORIAN,smug]Dorian: Profoundly. That''s what makes it diplomacy.']
+        - ['\pf[DORIAN,neutral]Dorian: Ah. A critic. We get a few. We feed them to the Ogre.']
+      - '\pf[DORIAN,neutral]Dorian: Saltmere is the only city in Velmora where nothing is a miracle, darling. So we built our own. Every night, at eight.'
+      - '\pf[DORIAN,neutral]Dorian: The Playhouse is in the Old Town. Come when you''re ready, not before. A first gym should be an occasion.'
+      - '\pf[DORIAN,happy]Dorian: And the Pageant opens tonight at the Lantern Theatre. I wrote none of it and I''m in all of it.'
+      - {script: 'pfm_set(:met_dorian)'}
+  - cond: {switch: CH3_PAGEANT_DONE}
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
     trigger: action
-    commands:
-    - '\pf[DORIAN,sad]Dorian: I''ve stood on this breakwater for thirty years telling
-      a queen she can''t have us. Last night someone walked onto my stage and took
-      us anyway.'
-  at:
-  - 26
-  - 61
+    commands: ['\pf[DORIAN,sad]Dorian: I''ve stood on this breakwater for thirty years telling a queen she can''t have us. Last night someone walked onto my stage
+        and took us anyway.']
+  at: [26, 61]
 - type: event
   name: Salt-caramel (Juno)
   pages:
   - commands: []
-  - cond:
-      switch: CH3_UNDERSTUDY_GOT
-    graphic:
-      sprite: trainer_RIVAL2
-      dir: down
+  - cond: {switch: CH3_UNDERSTUDY_GOT}
+    graphic: {sprite: trainer_RIVAL2, dir: down}
     trigger: action
     commands:
     - if: pf_choice(:ch3_juno_talk).nil?
       then:
-      - At sunset, you and Juno sit along the end of the breakwater with your feet
-        over the lagoon, sharing a paper cone of salt-caramel.
-      - '\pf[JUNO,happy]Juno: It''s mostly salt. Is that the point? I think that''s
-        the point.'
-      - '\pf[JUNO,neutral]Juno: Your first badge. And it HUMMED. I''m writing that
-        down. I''m writing everything down.'
+      - At sunset, you and Juno sit along the end of the breakwater with your feet over the lagoon, sharing a paper cone of salt-caramel.
+      - '\pf[JUNO,happy]Juno: It''s mostly salt. Is that the point? I think that''s the point.'
+      - '\pf[JUNO,neutral]Juno: Your first badge. And it HUMMED. I''m writing that down. I''m writing everything down.'
       - '\pf[JUNO,neutral]Juno: ...Can I tell you something boring?'
-      - choices:
-        - Go on.
-        - Is it about larches?
-        - '...'
+      - choices: [Go on., 'Is it about larches?', '...']
         cancel: 2
         branches:
         - []
-        - - '\pf[JUNO,deadpan]Juno: It''s not about larches. ...It''s a bit about
-            larches.'
+        - ['\pf[JUNO,deadpan]Juno: It''s not about larches. ...It''s a bit about larches.']
         - []
-      - '\pf[JUNO,neutral]Juno: Everyone asks about the flowers. "Which play, dear?"
-        "Are you a bride, dear?" I''m fifteen.'
-      - '\pf[JUNO,neutral]Juno: They''re from Aunt Elin. She''s the Bride Tree, in
-        Uncle Rowan''s garden. When I was three she went to glass, except she didn''t,
+      - '\pf[JUNO,neutral]Juno: Everyone asks about the flowers. "Which play, dear?" "Are you a bride, dear?" I''m fifteen.'
+      - '\pf[JUNO,neutral]Juno: They''re from Aunt Elin. She''s the Bride Tree, in Uncle Rowan''s garden. When I was three she went to glass, except she didn''t,
         she went to blossom, and she never stopped.'
-      - '\pf[JUNO,happy]Juno: I''d worn some to her wedding party. She''d only been
-        married a year. So I just... kept wearing them. They don''t wilt.'
-      - '\pf[JUNO,neutral]Juno: Uncle Rowan says that''s the problem. I don''t know
-        what he means. I think it''s the best thing in the world.'
+      - '\pf[JUNO,happy]Juno: I''d worn some to her wedding party. She''d only been married a year. So I just... kept wearing them. They don''t wilt.'
+      - '\pf[JUNO,neutral]Juno: Uncle Rowan says that''s the problem. I don''t know what he means. I think it''s the best thing in the world.'
       - '\pf[JUNO,sad]Juno: ...Mostly I think that.'
-      - '\pf[JUNO,neutral]Juno: Your turn. That gate at the dock. It didn''t give
-        you a color. Mum heard from the fishwife. Everyone''s heard.'
-      - choices:
-        - 'Tell her what it said: NULL.'
-        - It's nothing. A broken gate.
-        - '...'
+      - '\pf[JUNO,neutral]Juno: Your turn. That gate at the dock. It didn''t give you a color. Mum heard from the fishwife. Everyone''s heard.'
+      - choices: ['Tell her what it said: NULL.', It's nothing. A broken gate., '...']
         cancel: 2
         branches:
-        - - script: pf_choose(:ch3_juno_talk, :told)
+        - - {script: 'pf_choose(:ch3_juno_talk, :told)'}
           - '\pf[JUNO,surprised,shock]Juno: Null. Like... nothing?'
-          - '\pf[JUNO,happy]Juno: Well. I''m a walking bouquet and you''re a blank
-            page. We should start a club.'
-          - '\pf[JUNO,neutral]Juno: I won''t tell anyone. Not Mum. Not Kestrel. Not
-            even Uncle Rowan. I''m good at secrets. I just don''t look it.'
-        - - script: pf_choose(:ch3_juno_talk, :deflect)
+          - '\pf[JUNO,happy]Juno: Well. I''m a walking bouquet and you''re a blank page. We should start a club.'
+          - '\pf[JUNO,neutral]Juno: I won''t tell anyone. Not Mum. Not Kestrel. Not even Uncle Rowan. I''m good at secrets. I just don''t look it.'
+        - - {script: 'pf_choose(:ch3_juno_talk, :deflect)'}
           - '\pf[JUNO,sad]Juno: ...Okay.'
-          - '\pf[JUNO,neutral]Juno: If it''s ever not nothing, I''m here. I''m very
-            easy to find. I''m the one wearing a tree.'
-        - - script: pf_choose(:ch3_juno_talk, :silent)
+          - '\pf[JUNO,neutral]Juno: If it''s ever not nothing, I''m here. I''m very easy to find. I''m the one wearing a tree.'
+        - - {script: 'pf_choose(:ch3_juno_talk, :silent)'}
           - '\pf[JUNO,neutral]Juno: That''s fine. Sitting''s fine. Sitting is underrated.'
           - She hands you the last caramel.
-      - se: Bell1
-      - '\pf[JUNO,happy]Juno: Opening night! Come ON! If we''re late Dorian will make
-        us sit in the Ogre''s row!'
-      - script: pfm_set(:sm_caramel)
-      else:
-      - '\pf[JUNO,happy]Juno: The Lantern Theatre! Eight o''clock! Go go go!'
-  - cond:
-      switch: CH3_PAGEANT_DONE
+      - {se: Bell1}
+      - '\pf[JUNO,happy]Juno: Opening night! Come ON! If we''re late Dorian will make us sit in the Ogre''s row!'
+      - {script: 'pfm_set(:sm_caramel)'}
+      else: ['\pf[JUNO,happy]Juno: The Lantern Theatre! Eight o''clock! Go go go!']
+  - cond: {switch: CH3_PAGEANT_DONE}
     commands: []
-  at:
-  - 29
-  - 61
+  at: [29, 61]
 - type: npc
   name: Legion recruiter
   sprite: NPC 21
   dir: left
-  text: 'Legion recruiter: The Ashkaar Legion pays in coin and glory! ...Mostly coin.
-    The glory''s on back order.'
-  at:
-  - 80
-  - 47
+  text: 'Legion recruiter: The Ashkaar Legion pays in coin and glory! ...Mostly coin. The glory''s on back order.'
+  at: [80, 47]
 - type: npc
   name: Townsfolk 1
   sprite: NPC 08
   dir: down
   move: fixed
   text: My cousin's in the Hound chorus. He says 'GRR' professionally.
-  at:
-  - 45
-  - 30
+  at: [45, 30]
 - type: npc
   name: Townsfolk 2
   sprite: NPC 06
   dir: right
   move: fixed
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps
-    have tenure.
-  at:
-  - 48
-  - 22
+  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  at: [48, 22]
 - type: npc
   name: Townsfolk 3
   sprite: NPC 14
   dir: left
   move: random
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps
-    have tenure.
-  at:
-  - 30
-  - 30
+  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  at: [30, 30]
 - type: npc
   name: Townsfolk 4
   sprite: NPC 15
   dir: down
   move: random
-  text: My grandmother booed a Queen's barge in AF 92. She still has the voice for
-    it.
-  at:
-  - 52
-  - 32
+  text: My grandmother booed a Queen's barge in AF 92. She still has the voice for it.
+  at: [52, 32]
 - type: npc
   name: Townsfolk 5
   sprite: NPC 15
   dir: right
   move: random
   text: If you get lost, walk downhill. Everything in Saltmere ends at the water.
-  at:
-  - 43
-  - 22
+  at: [43, 22]
 - type: npc
   name: Townsfolk 6
   sprite: NPC 09
   dir: up
   move: random
   text: Lamplighter's late. He's always late. The lamps forgive him.
-  at:
-  - 54
-  - 29
+  at: [54, 29]
 - type: npc
   name: Townsfolk 7
   sprite: NPC 06
   dir: down
   move: random
   text: If you get lost, walk downhill. Everything in Saltmere ends at the water.
-  at:
-  - 58
-  - 31
+  at: [58, 31]
 - type: npc
   name: Townsfolk 8
   sprite: NPC 03
   dir: left
   move: random
   text: Three plays tonight and I've tickets to two. Choices!
-  at:
-  - 32
-  - 32
+  at: [32, 32]
 - type: npc
   name: Townsfolk 1
   sprite: NPC 09
   dir: up
   move: random
   text: My cousin's in the Hound chorus. He says 'GRR' professionally.
-  at:
-  - 56
-  - 35
+  at: [56, 35]
 - type: npc
   name: Townsfolk 2
   sprite: NPC 15
   dir: down
   move: random
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps
-    have tenure.
-  at:
-  - 39
-  - 35
+  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  at: [39, 35]
 - type: npc
   name: Townsfolk 3
   sprite: NPC 21
   dir: left
   move: fixed
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps
-    have tenure.
-  at:
-  - 42
-  - 34
+  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  at: [42, 34]
 - type: npc
   name: Townsfolk 4
   sprite: NPC 11
   dir: up
   move: fixed
-  text: My grandmother booed a Queen's barge in AF 92. She still has the voice for
-    it.
-  at:
-  - 12
-  - 34
+  text: My grandmother booed a Queen's barge in AF 92. She still has the voice for it.
+  at: [12, 34]
 - type: npc
   name: Townsfolk 5
   sprite: NPC 07
   dir: right
   move: fixed
   text: If you get lost, walk downhill. Everything in Saltmere ends at the water.
-  at:
-  - 66
-  - 34
+  at: [66, 34]
 - type: npc
   name: Townsfolk 6
   sprite: NPC 12
   dir: right
   move: random
   text: Lamplighter's late. He's always late. The lamps forgive him.
-  at:
-  - 49
-  - 35
+  at: [49, 35]
 - type: npc
   name: Townsfolk 7
   sprite: NPC 20
   dir: right
   move: random
   text: If you get lost, walk downhill. Everything in Saltmere ends at the water.
-  at:
-  - 74
-  - 35
+  at: [74, 35]
 - type: npc
   name: Townsfolk 8
   sprite: NPC 22
   dir: down
   move: random
   text: Three plays tonight and I've tickets to two. Choices!
-  at:
-  - 80
-  - 35
+  at: [80, 35]
 - type: npc
   name: Townsfolk 1
   sprite: NPC 08
   dir: right
   move: fixed
   text: My cousin's in the Hound chorus. He says 'GRR' professionally.
-  at:
-  - 87
-  - 60
+  at: [87, 60]
 - type: npc
   name: Townsfolk 2
   sprite: NPC 02
   dir: right
   move: fixed
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps
-    have tenure.
-  at:
-  - 80
-  - 59
+  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  at: [80, 59]
 - type: npc
   name: Townsfolk 3
   sprite: NPC 23
   dir: left
   move: fixed
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps
-    have tenure.
-  at:
-  - 83
-  - 57
+  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  at: [83, 57]
 - type: npc
   name: Familiar Face anja
-  at:
-  - 46
-  - 35
+  at: [46, 35]
   sprite: ANJA
   dir: down
   commands:
   - if: Prismfall::FamiliarFaces.met?(:anja)
-    then:
-    - Still here. Still cold.
+    then: [Still here. Still cold.]
     else:
     - Lake ice from the north. Cut in winter, sailed south, sold in summer.
     - Southern ice melts before you've finished talking. Ours waits.
-    - script: Prismfall::FamiliarFaces.meet(:anja)
+    - {script: 'Prismfall::FamiliarFaces.meet(:anja)'}
   story: familiar_faces_anja
 - type: event
   name: Harbour Door (3,20)
-  at:
-  - 3
-  - 20
+  at: [3, 20]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
-    - 'The shutters are drawn — a card in the window reads: ''Gone to the Lantern
-      Pageant! Back after curtain call.'''
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
+    - 'The shutters are drawn — a card in the window reads: ''Gone to the Lantern Pageant! Back after curtain call.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (8,20)
-  at:
-  - 8
-  - 20
+  at: [8, 20]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - Locked tight. The brass knocker is shaped like a tiny Wingull.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (14,20)
-  at:
-  - 14
-  - 20
+  at: [14, 20]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - 'A neatly chalked slate hangs on the latch: ''CLOSED FOR PAGEANT WEEK.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (22,20)
-  at:
-  - 22
-  - 20
+  at: [22, 20]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
-    - The door is bolted. Warm smells of salt-caramel and baked apples drift from
-      an upstairs window.
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
+    - The door is bolted. Warm smells of salt-caramel and baked apples drift from an upstairs window.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (75,20)
-  at:
-  - 75
-  - 20
+  at: [75, 20]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
-    - Locked from within. You hear someone practicing dramatic monologue lines behind
-      the oak door.
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
+    - Locked from within. You hear someone practicing dramatic monologue lines behind the oak door.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (82,20)
-  at:
-  - 82
-  - 20
+  at: [82, 20]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
-    - 'A Harbour Guild seal hangs over the keyhole: ''WEIGHHOUSE ANNEX — STAFF ON
-      QUAY DUTY.'''
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
+    - 'A Harbour Guild seal hangs over the keyhole: ''WEIGHHOUSE ANNEX — STAFF ON QUAY DUTY.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (25,21)
-  at:
-  - 25
-  - 21
+  at: [25, 21]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - The painted door is latched. Painted bunting sways gently over the lintel.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (28,21)
-  at:
-  - 28
-  - 21
+  at: [28, 21]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - 'Locked. A tiny placard reads: ''TAILOR & COSTUMIER — FITTINGS BY APPOINTMENT.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (34,21)
-  at:
-  - 34
-  - 21
+  at: [34, 21]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
-    - 'The shutters are drawn — a card in the window reads: ''Gone to the Lantern
-      Pageant! Back after curtain call.'''
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
+    - 'The shutters are drawn — a card in the window reads: ''Gone to the Lantern Pageant! Back after curtain call.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (38,21)
-  at:
-  - 38
-  - 21
+  at: [38, 21]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - Locked tight. The brass knocker is shaped like a tiny Wingull.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (62,21)
-  at:
-  - 62
-  - 21
+  at: [62, 21]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - 'A neatly chalked slate hangs on the latch: ''CLOSED FOR PAGEANT WEEK.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (66,21)
-  at:
-  - 66
-  - 21
+  at: [66, 21]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
-    - The door is bolted. Warm smells of salt-caramel and baked apples drift from
-      an upstairs window.
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
+    - The door is bolted. Warm smells of salt-caramel and baked apples drift from an upstairs window.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (9,32)
-  at:
-  - 9
-  - 32
+  at: [9, 32]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
-    - Locked from within. You hear someone practicing dramatic monologue lines behind
-      the oak door.
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
+    - Locked from within. You hear someone practicing dramatic monologue lines behind the oak door.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (15,32)
-  at:
-  - 15
-  - 32
+  at: [15, 32]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
-    - 'A Harbour Guild seal hangs over the keyhole: ''WEIGHHOUSE ANNEX — STAFF ON
-      QUAY DUTY.'''
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
+    - 'A Harbour Guild seal hangs over the keyhole: ''WEIGHHOUSE ANNEX — STAFF ON QUAY DUTY.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (23,32)
-  at:
-  - 23
-  - 32
+  at: [23, 32]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - The painted door is latched. Painted bunting sways gently over the lintel.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (74,32)
-  at:
-  - 74
-  - 32
+  at: [74, 32]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - 'Locked. A tiny placard reads: ''TAILOR & COSTUMIER — FITTINGS BY APPOINTMENT.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Harbour Door (80,32)
-  at:
-  - 80
-  - 32
+  at: [80, 32]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
-    - 'The shutters are drawn — a card in the window reads: ''Gone to the Lantern
-      Pageant! Back after curtain call.'''
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
+    - 'The shutters are drawn — a card in the window reads: ''Gone to the Lantern Pageant! Back after curtain call.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Breakwater Tide Bench W
-  at:
-  - 45
-  - 60
+  at: [45, 60]
   pages:
   - trigger: action
     through: false
     commands:
-    - script: pf_tide_wait
+    - {script: pf_tide_wait}
+  story: reboot_links
 - type: event
   name: Breakwater Tide Bench E
-  at:
-  - 72
-  - 60
+  at: [72, 60]
   pages:
   - trigger: action
     through: false
     commands:
-    - script: pf_tide_wait
+    - {script: pf_tide_wait}
+  story: reboot_links
 - type: event
   name: Saltmere Sea-Cave Mouth W
-  at:
-  - 53
-  - 60
+  at: [53, 60]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pf_tide_low?
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  .player_new_map_id\
-          \ = 149\n  .player_new_x = 17\n  .player_new_y = 29\n  .player_new_direction\
-          \ = 8\n  .transfer_player\nend"
+      - {se: Door exit}
+      - transfer: {map: 149, x: 17, y: 29, dir: up}
       else:
-      - The tide is in — cold seawater fills the sea-cave mouth. Maybe waiting on
-        the breakwater bench will let it go out.
-      - script: pbMoveRoute(, [PBMoveRoute::BACKWARD], true)
+      - The tide is in — cold seawater fills the sea-cave mouth. Maybe waiting on the breakwater bench will let it go out.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: reboot_links
 - type: event
   name: Saltmere Sea-Cave Mouth E
-  at:
-  - 54
-  - 60
+  at: [54, 60]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pf_tide_low?
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  .player_new_map_id\
-          \ = 149\n  .player_new_x = 18\n  .player_new_y = 29\n  .player_new_direction\
-          \ = 8\n  .transfer_player\nend"
+      - {se: Door exit}
+      - transfer: {map: 149, x: 18, y: 29, dir: up}
       else:
-      - The tide is in — cold seawater fills the sea-cave mouth. Maybe waiting on
-        the breakwater bench will let it go out.
-      - script: pbMoveRoute(, [PBMoveRoute::BACKWARD], true)
+      - The tide is in — cold seawater fills the sea-cave mouth. Maybe waiting on the breakwater bench will let it go out.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: reboot_links

@@ -66,31 +66,81 @@ events:
   at: [40, 53]
   to: {map: 633, x: 37, y: 2, dir: down}
   se: Door exit
-- type: warp
+- type: event
   name: East to The Ironway 1
   at: [75, 18]
-  to: {map: 661, x: 2, y: 40, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: $player.badge_count >= 7
+      then:
+      - {se: Door exit}
+      - transfer: {map: 661, x: 2, y: 40, dir: right}
+      else:
+      - 'Truce Post Warden: The ford''s Ashkaar''s to open, and they open it to trainers with seven badges. Come back when you''ve earned Cindervault''s.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: reboot_links
+- type: event
   name: East to The Ironway 2
   at: [75, 19]
-  to: {map: 661, x: 2, y: 40, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: $player.badge_count >= 7
+      then:
+      - {se: Door exit}
+      - transfer: {map: 661, x: 2, y: 40, dir: right}
+      else:
+      - 'Truce Post Warden: The ford''s Ashkaar''s to open, and they open it to trainers with seven badges. Come back when you''ve earned Cindervault''s.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: reboot_links
+- type: event
   name: East to The Ironway 3
   at: [75, 20]
-  to: {map: 661, x: 2, y: 40, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: $player.badge_count >= 7
+      then:
+      - {se: Door exit}
+      - transfer: {map: 661, x: 2, y: 40, dir: right}
+      else:
+      - 'Truce Post Warden: The ford''s Ashkaar''s to open, and they open it to trainers with seven badges. Come back when you''ve earned Cindervault''s.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: reboot_links
+- type: event
   name: East to The Ironway 4
   at: [75, 21]
-  to: {map: 661, x: 2, y: 40, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: $player.badge_count >= 7
+      then:
+      - {se: Door exit}
+      - transfer: {map: 661, x: 2, y: 40, dir: right}
+      else:
+      - 'Truce Post Warden: The ford''s Ashkaar''s to open, and they open it to trainers with seven badges. Come back when you''ve earned Cindervault''s.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: reboot_links
+- type: event
   name: East to The Ironway 5
   at: [75, 22]
-  to: {map: 661, x: 2, y: 40, dir: right}
-  se: Door exit
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: $player.badge_count >= 7
+      then:
+      - {se: Door exit}
+      - transfer: {map: 661, x: 2, y: 40, dir: right}
+      else:
+      - 'Truce Post Warden: The ford''s Ashkaar''s to open, and they open it to trainers with seven badges. Come back when you''ve earned Cindervault''s.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: reboot_links
 - type: event
   name: South-West to Pilgrim Pass 1
   at: [0, 40]

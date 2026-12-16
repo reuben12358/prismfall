@@ -53652,3 +53652,416 @@ Pokemon = HOUNDSTONE,82
     IV = 20
     EV = 0
 # Ch20 Grounds Ladder, rung 10 - a Vigil embalmer (Antumbra). A Trick Room pair: the perfumer sets it, the mummy walks in it (pavilion field :HOLLOW_CATHEDRAL)
+#-------------------------------
+# --- Story reboot Act I (Rev 2.1 PROPOSAL.md §12.8): the new cast and the sea cave. Standard v, Hard v+100 (+1,
+# same team), Casual v+200 (-2, one fewer). Partners (Rook 61, Mila 1) have no variants: a partner is not eased.
+# Not fought yet: the reboot's Act I events are being built.
+#-------------------------------
+[RIVAL_REID,Reid,1]
+LoseText = Ha! Okay, okay. Not bad for a first battle!
+Pokemon = LITLEO,5
+    Moves = EMBER,LEER,TACKLE
+    Nature = MODEST
+#-------------------------------
+[RIVAL_REID,Reid,101]
+LoseText = Ha! Okay, okay. Not bad for a first battle!
+Pokemon = LITLEO,6
+    Moves = EMBER,LEER,TACKLE
+    Nature = MODEST
+#-------------------------------
+[RIVAL_REID,Reid,201]
+LoseText = Ha! Okay, okay. Not bad for a first battle!
+Pokemon = LITLEO,4
+    Moves = LEER,TACKLE
+    Nature = MODEST
+#-------------------------------
+[RIVAL_REID,Reid,2]
+LoseText = ...Huh. You've been training. Good. Means I have to work harder.
+Pokemon = LUXIO,25
+    Moves = SPARK,THUNDERFANG,PLAYROUGH,THUNDERWAVE
+    Nature = ADAMANT
+Pokemon = MUDBRAY,25
+    Moves = STOMPINGTANTRUM,BULLDOZE,BODYSLAM,PROTECT
+    Nature = ADAMANT
+Pokemon = FLOATZEL,26
+    Moves = AQUATAIL,LIQUIDATION,BODYSLAM,BULKUP
+    Nature = JOLLY
+Pokemon = LITLEO,27
+    Item = SITRUSBERRY
+    Moves = HYPERVOICE,FLAMETHROWER,SNARL,WILLOWISP
+    Nature = MODEST
+#-------------------------------
+[RIVAL_REID,Reid,102]
+LoseText = ...Huh. You've been training. Good. Means I have to work harder.
+Pokemon = LUXIO,26
+    Moves = SPARK,THUNDERFANG,PLAYROUGH,THUNDERWAVE
+    Nature = ADAMANT
+Pokemon = MUDBRAY,26
+    Moves = STOMPINGTANTRUM,BULLDOZE,BODYSLAM,PROTECT
+    Nature = ADAMANT
+Pokemon = FLOATZEL,27
+    Moves = AQUATAIL,LIQUIDATION,BODYSLAM,BULKUP
+    Nature = JOLLY
+Pokemon = LITLEO,28
+    Item = SITRUSBERRY
+    Moves = HYPERVOICE,FLAMETHROWER,SNARL,WILLOWISP
+    Nature = MODEST
+#-------------------------------
+[RIVAL_REID,Reid,202]
+LoseText = ...Huh. You've been training. Good. Means I have to work harder.
+Pokemon = LUXIO,23
+    Moves = SPARK,BITE,LEER,TACKLE
+    Nature = ADAMANT
+Pokemon = FLOATZEL,24
+    Moves = AQUAJET,CRUNCH,GROWL,ICEFANG
+    Nature = JOLLY
+Pokemon = LITLEO,25
+    Item = SITRUSBERRY
+    Moves = HYPERVOICE,FLAMETHROWER,SNARL,WILLOWISP
+    Nature = MODEST
+#-------------------------------
+[RIVAL_TESSA,Tessa,1]
+LoseText = Fine. You can stay on the road.
+Pokemon = FLAAFFY,26
+    Moves = THUNDERBOLT,VOLTSWITCH,DAZZLINGGLEAM,THUNDERWAVE
+    Nature = MODEST
+Pokemon = SWADLOON,27
+    Moves = LUNGE,SEEDBOMB,FACADE,SYNTHESIS
+    Nature = ADAMANT
+Pokemon = HERDIER,28
+    Item = ORANBERRY
+    Moves = STRENGTH,RETALIATE,PLAYROUGH,THUNDERWAVE
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_TESSA,Tessa,101]
+LoseText = Fine. You can stay on the road.
+Pokemon = FLAAFFY,27
+    Moves = THUNDERBOLT,VOLTSWITCH,DAZZLINGGLEAM,THUNDERWAVE
+    Nature = MODEST
+Pokemon = SWADLOON,28
+    Moves = LUNGE,SEEDBOMB,FACADE,SYNTHESIS
+    Nature = ADAMANT
+Pokemon = HERDIER,29
+    Item = ORANBERRY
+    Moves = STRENGTH,RETALIATE,PLAYROUGH,THUNDERWAVE
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_TESSA,Tessa,201]
+LoseText = Fine. You can stay on the road.
+Pokemon = SWADLOON,25
+    Moves = LUNGE,SEEDBOMB,FACADE,SYNTHESIS
+    Nature = ADAMANT
+Pokemon = HERDIER,26
+    Item = ORANBERRY
+    Moves = STRENGTH,RETALIATE,PLAYROUGH,THUNDERWAVE
+    Nature = ADAMANT
+#-------------------------------
+[FIXER_VEX,Vex,1]
+LoseText = Brave. Stupid, but brave. We'll remember your face.
+Pokemon = LIEPARD,27
+    Moves = THROATCHOP,KNOCKOFF,PLAYROUGH,THUNDERWAVE
+    Nature = JOLLY
+Pokemon = KROKOROK,28
+    Moves = CRUNCH,STOMPINGTANTRUM,AQUATAIL,PROTECT
+    Nature = ADAMANT
+Pokemon = ARIADOS,29
+    Moves = XSCISSOR,POISONJAB,THROATCHOP,SWORDSDANCE
+    Nature = ADAMANT
+#-------------------------------
+[FIXER_VEX,Vex,101]
+LoseText = Brave. Stupid, but brave. We'll remember your face.
+Pokemon = LIEPARD,28
+    Moves = THROATCHOP,SUCKERPUNCH,PLAYROUGH,THUNDERWAVE
+    Nature = JOLLY
+Pokemon = KROKOROK,29
+    Moves = CRUNCH,STOMPINGTANTRUM,AQUATAIL,PROTECT
+    Nature = ADAMANT
+Pokemon = ARIADOS,30
+    Moves = XSCISSOR,POISONJAB,FOULPLAY,SWORDSDANCE
+    Nature = ADAMANT
+#-------------------------------
+[FIXER_VEX,Vex,201]
+LoseText = Brave. Stupid, but brave. We'll remember your face.
+Pokemon = KROKOROK,26
+    Moves = CRUNCH,STOMPINGTANTRUM,AQUATAIL,PROTECT
+    Nature = ADAMANT
+Pokemon = ARIADOS,27
+    Moves = XSCISSOR,POISONJAB,THROATCHOP,SWORDSDANCE
+    Nature = ADAMANT
+#-------------------------------
+[FIXER_VEX,Vex,2]
+LoseText = Tch. Take the win. We already took what we came for.
+Pokemon = LIEPARD,39
+    Moves = FOULPLAY,THROATCHOP,IRONTAIL,THUNDERWAVE
+    Nature = JOLLY
+Pokemon = KROKOROK,39
+    Moves = EARTHQUAKE,FOULPLAY,STONEEDGE,PROTECT
+    Nature = ADAMANT
+Pokemon = ARIADOS,40
+    Moves = XSCISSOR,POISONJAB,FOULPLAY,SWORDSDANCE
+    Nature = ADAMANT
+Pokemon = SKUNTANK,41
+    Item = BLACKSLUDGE
+    Moves = FOULPLAY,POISONJAB,IRONTAIL,TOXIC
+    Nature = ADAMANT
+#-------------------------------
+[FIXER_VEX,Vex,102]
+LoseText = Tch. Take the win. We already took what we came for.
+Pokemon = LIEPARD,40
+    Moves = FOULPLAY,THROATCHOP,IRONTAIL,THUNDERWAVE
+    Nature = JOLLY
+Pokemon = KROKOROK,40
+    Moves = EARTHQUAKE,FOULPLAY,STONEEDGE,PROTECT
+    Nature = ADAMANT
+Pokemon = ARIADOS,41
+    Moves = XSCISSOR,POISONJAB,FOULPLAY,SWORDSDANCE
+    Nature = ADAMANT
+Pokemon = SKUNTANK,42
+    Item = BLACKSLUDGE
+    Moves = FOULPLAY,POISONJAB,IRONTAIL,TOXIC
+    Nature = ADAMANT
+#-------------------------------
+[FIXER_VEX,Vex,202]
+LoseText = Tch. Take the win. We already took what we came for.
+Pokemon = KROKOROK,37
+    Moves = EARTHQUAKE,FOULPLAY,STONEEDGE,PROTECT
+    Nature = ADAMANT
+Pokemon = ARIADOS,38
+    Moves = XSCISSOR,POISONJAB,FOULPLAY,SWORDSDANCE
+    Nature = ADAMANT
+Pokemon = SKUNTANK,39
+    Item = BLACKSLUDGE
+    Moves = FOULPLAY,POISONJAB,IRONTAIL,TOXIC
+    Nature = ADAMANT
+#-------------------------------
+[FIXER_ILANA,Ilana,1]
+LoseText = Well played. It doesn't change the outcome.
+Pokemon = TOGETIC,41
+    Moves = DAZZLINGGLEAM,AIRCUTTER,HEATWAVE,NASTYPLOT
+    Nature = MODEST
+Pokemon = MILOTIC,42
+    Moves = SURF,MUDDYWATER,ICEBEAM,RECOVER
+    Nature = MODEST
+Pokemon = GABITE,42
+    Moves = EARTHQUAKE,DRAGONCLAW,IRONTAIL,SWORDSDANCE
+    Nature = ADAMANT
+Pokemon = GARDEVOIR,43
+    Item = SITRUSBERRY
+    Moves = PSYCHIC,DAZZLINGGLEAM,HYPERVOICE,CALMMIND
+    Nature = MODEST
+#-------------------------------
+[FIXER_ILANA,Ilana,101]
+LoseText = Well played. It doesn't change the outcome.
+Pokemon = TOGETIC,42
+    Moves = DAZZLINGGLEAM,AIRCUTTER,HEATWAVE,NASTYPLOT
+    Nature = MODEST
+Pokemon = MILOTIC,43
+    Moves = SURF,MUDDYWATER,ICEBEAM,RECOVER
+    Nature = MODEST
+Pokemon = GABITE,43
+    Moves = EARTHQUAKE,DRAGONCLAW,IRONTAIL,SWORDSDANCE
+    Nature = ADAMANT
+Pokemon = GARDEVOIR,44
+    Item = SITRUSBERRY
+    Moves = PSYCHIC,DAZZLINGGLEAM,HYPERVOICE,CALMMIND
+    Nature = MODEST
+#-------------------------------
+[FIXER_ILANA,Ilana,201]
+LoseText = Well played. It doesn't change the outcome.
+Pokemon = MILOTIC,40
+    Moves = SURF,MUDDYWATER,ICEBEAM,RECOVER
+    Nature = MODEST
+Pokemon = GABITE,40
+    Moves = EARTHQUAKE,DRAGONCLAW,IRONTAIL,SWORDSDANCE
+    Nature = ADAMANT
+Pokemon = GARDEVOIR,41
+    Item = SITRUSBERRY
+    Moves = PSYCHIC,DAZZLINGGLEAM,HYPERVOICE,CALMMIND
+    Nature = MODEST
+#-------------------------------
+[SAILOR,Hask]
+LoseText = Fine! The cove's still ours!
+Pokemon = KRABBY,19
+    Moves = METALCLAW,PROTECT,WATERGUN,MUDSHOT
+    Nature = ADAMANT
+Pokemon = BUIZEL,21
+    Moves = BITE,GROWL,TACKLE,QUICKATTACK
+    Nature = ADAMANT
+#-------------------------------
+[SAILOR,Hask,100]
+LoseText = Fine! The cove's still ours!
+Pokemon = KRABBY,20
+    Moves = METALCLAW,PROTECT,WATERGUN,MUDSHOT
+    Nature = ADAMANT
+Pokemon = BUIZEL,22
+    Moves = BITE,GROWL,TACKLE,QUICKATTACK
+    Nature = ADAMANT
+#-------------------------------
+[SAILOR,Hask,200]
+LoseText = Fine! The cove's still ours!
+Pokemon = BUIZEL,19
+    Moves = BITE,GROWL,TACKLE,QUICKATTACK
+    Nature = ADAMANT
+#-------------------------------
+[FISHERMAN,Tolly]
+LoseText = Reeled in by an outsider. Embarrassing.
+Pokemon = FINNEON,19
+    Moves = POUND,RAINDANCE,WATERGUN,GUST
+    Nature = ADAMANT
+Pokemon = REMORAID,20
+    Moves = HELPINGHAND,WATERGUN,WATERPULSE,PSYBEAM
+    Nature = ADAMANT
+Pokemon = WIGLETT,21
+    Moves = AQUAJET,SLAM,SANDATTACK,WRAP
+    Nature = JOLLY
+#-------------------------------
+[FISHERMAN,Tolly,100]
+LoseText = Reeled in by an outsider. Embarrassing.
+Pokemon = FINNEON,20
+    Moves = POUND,RAINDANCE,WATERGUN,GUST
+    Nature = ADAMANT
+Pokemon = REMORAID,21
+    Moves = HELPINGHAND,WATERGUN,WATERPULSE,PSYBEAM
+    Nature = ADAMANT
+Pokemon = WIGLETT,22
+    Moves = AQUAJET,SLAM,SANDATTACK,WRAP
+    Nature = JOLLY
+#-------------------------------
+[FISHERMAN,Tolly,200]
+LoseText = Reeled in by an outsider. Embarrassing.
+Pokemon = REMORAID,18
+    Moves = HELPINGHAND,WATERGUN,WATERPULSE,PSYBEAM
+    Nature = ADAMANT
+Pokemon = WIGLETT,19
+    Moves = AQUAJET,WRAP,SANDATTACK,WATERGUN
+    Nature = JOLLY
+#-------------------------------
+[SCIENTIST,Orlo]
+LoseText = Noted. Survey suspended. Temporarily.
+Pokemon = VOLTORB,21
+    Moves = CHARGEBEAM,THUNDERSHOCK,SWIFT,SCREECH
+    Nature = TIMID
+Pokemon = WOOBAT,22
+    Moves = AIRCUTTER,CONFUSION,GUST
+    Nature = MODEST
+#-------------------------------
+[SCIENTIST,Orlo,100]
+LoseText = Noted. Survey suspended. Temporarily.
+Pokemon = VOLTORB,22
+    Moves = CHARGEBEAM,THUNDERSHOCK,SWIFT,SCREECH
+    Nature = TIMID
+Pokemon = WOOBAT,23
+    Moves = AIRCUTTER,CONFUSION,GUST
+    Nature = MODEST
+#-------------------------------
+[SCIENTIST,Orlo,200]
+LoseText = Noted. Survey suspended. Temporarily.
+Pokemon = WOOBAT,20
+    Moves = AIRCUTTER,CONFUSION,GUST
+    Nature = MODEST
+#-------------------------------
+[RIVAL_JUNO,Juno,5]
+LoseText = The orchard's blooming three weeks early. Isn't that strange?
+Pokemon = PETILIL,8
+    Moves = ABSORB,STUNSPORE
+    Nature = MODEST
+Pokemon = BOUNSWEET,9
+    Moves = RAPIDSPIN
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_JUNO,Juno,105]
+LoseText = The orchard's blooming three weeks early. Isn't that strange?
+Pokemon = PETILIL,9
+    Moves = MEGADRAIN,ABSORB,STUNSPORE
+    Nature = MODEST
+Pokemon = BOUNSWEET,10
+    Moves = RAPIDSPIN
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_JUNO,Juno,205]
+LoseText = The orchard's blooming three weeks early. Isn't that strange?
+Pokemon = BOUNSWEET,7
+    Moves = 
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_JUNO,Juno,6]
+LoseText = The moss is coming back. I knew it would.
+Pokemon = ROSELIA,43
+    Moves = ENERGYBALL,SLUDGEBOMB,DAZZLINGGLEAM,TOXIC
+    Nature = MODEST
+Pokemon = STEENEE,43
+    Moves = PETALBLIZZARD,SEEDBOMB,PLAYROUGH,SYNTHESIS
+    Nature = ADAMANT
+Pokemon = SHIINOTIC,44
+    Moves = MOONBLAST,ENERGYBALL,POLLENPUFF,THUNDERWAVE
+    Nature = MODEST
+Pokemon = LILLIGANT,44
+    Moves = ENERGYBALL,GIGADRAIN,POLLENPUFF,QUIVERDANCE
+    Nature = TIMID
+Pokemon = WHIMSICOTT,45
+    Item = SITRUSBERRY
+    Moves = MOONBLAST,ENERGYBALL,PSYCHIC,LEECHSEED
+    Nature = TIMID
+#-------------------------------
+[RIVAL_JUNO,Juno,106]
+LoseText = The moss is coming back. I knew it would.
+Pokemon = ROSELIA,44
+    Moves = ENERGYBALL,SLUDGEBOMB,DAZZLINGGLEAM,TOXIC
+    Nature = MODEST
+Pokemon = STEENEE,44
+    Moves = PETALBLIZZARD,SEEDBOMB,PLAYROUGH,SYNTHESIS
+    Nature = ADAMANT
+Pokemon = SHIINOTIC,45
+    Moves = MOONBLAST,ENERGYBALL,POLLENPUFF,THUNDERWAVE
+    Nature = MODEST
+Pokemon = LILLIGANT,45
+    Moves = ENERGYBALL,GIGADRAIN,POLLENPUFF,QUIVERDANCE
+    Nature = TIMID
+Pokemon = WHIMSICOTT,46
+    Item = SITRUSBERRY
+    Moves = MOONBLAST,ENERGYBALL,PSYCHIC,LEECHSEED
+    Nature = TIMID
+#-------------------------------
+[RIVAL_JUNO,Juno,206]
+LoseText = The moss is coming back. I knew it would.
+Pokemon = STEENEE,41
+    Moves = PETALBLIZZARD,SEEDBOMB,PLAYROUGH,SYNTHESIS
+    Nature = ADAMANT
+Pokemon = SHIINOTIC,42
+    Moves = MOONBLAST,ENERGYBALL,POLLENPUFF,THUNDERWAVE
+    Nature = MODEST
+Pokemon = LILLIGANT,42
+    Moves = ENERGYBALL,GIGADRAIN,POLLENPUFF,QUIVERDANCE
+    Nature = TIMID
+Pokemon = WHIMSICOTT,43
+    Item = SITRUSBERRY
+    Moves = MOONBLAST,ENERGYBALL,PSYCHIC,LEECHSEED
+    Nature = TIMID
+#-------------------------------
+[LEADER_ROOK,Rook,61]
+LoseText = Cut. ...We hold the line.
+Pokemon = KILOWATTREL,38
+    Moves = THUNDERBOLT,AIRSLASH,SWIFT,THUNDERWAVE
+    Nature = TIMID
+Pokemon = LUXRAY,39
+    Moves = SUPERCELLSLAM,SPARK,IRONTAIL,THUNDERWAVE
+    Nature = ADAMANT
+Pokemon = HELIOLISK,39
+    Moves = THUNDERBOLT,HYPERVOICE,SURF,THUNDERWAVE
+    Nature = TIMID
+Pokemon = ROTOM,40
+    Form = 2
+    Moves = THUNDERBOLT,HYDROPUMP,HEX,WILLOWISP
+    Nature = TIMID
+#-------------------------------
+[RIVAL_MILA,Mila,1]
+LoseText = We did it! Every last one off the ridge!
+Pokemon = SNOM,30
+    Moves = BUGBUZZ,ICYWIND,ROUND,PROTECT
+    Nature = MODEST
+Pokemon = DEERLING,31
+    Moves = BODYSLAM,SEEDBOMB,PLAYROUGH,THUNDERWAVE
+    Nature = ADAMANT
+Pokemon = MUDSDALE,32
+    Moves = EARTHQUAKE,HIGHHORSEPOWER,STONEEDGE,PROTECT
+    Nature = ADAMANT

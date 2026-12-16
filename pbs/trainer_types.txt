@@ -766,3 +766,60 @@ BaseMoney = 100
 SkillLevel = 100
 BattleBGM = Battle - Kestrel Unbound
 VictoryBGM = Battle victory leader
+#-------------------------------
+# --- Story reboot (Rev 2.1, gemini_recommends/2026-12-15_story-reboot-act1-to-3/PROPOSAL.md): the new cast. ---
+# Until Gemini's art lands, each borrows a stock figure (plugins/Prismfall Core/032_TrainerArtStandIns.rb).
+#-------------------------------
+[RIVAL_REID]
+Name = Rival
+Gender = Male
+BaseMoney = 60
+SkillLevel = 100
+#-------------------------------
+[RIVAL_TESSA]
+Name = Rival
+Gender = Female
+BaseMoney = 60
+SkillLevel = 100
+#-------------------------------
+[RIVAL_MILA]
+Name = Rival
+Gender = Female
+BaseMoney = 60
+SkillLevel = 100
+#-------------------------------
+[RIVAL_ROMAN]
+Name = Rival
+Gender = Male
+BaseMoney = 80
+SkillLevel = 100
+#-------------------------------
+[FIXER_ILANA]
+Name = Fixer
+Gender = Female
+BaseMoney = 100
+SkillLevel = 100
+#-------------------------------
+[FIXER_VEX]
+Name = Fixer
+Gender = Male
+BaseMoney = 80
+SkillLevel = 100
+#-------------------------------
+[COMMANDER_HOLLIS]
+Name = Commander
+Gender = Male
+BaseMoney = 120
+SkillLevel = 100
+#-------------------------------
+[DOCTOR_SOLIS]
+Name = Dr.
+Gender = Unknown
+BaseMoney = 120
+SkillLevel = 100
+#-------------------------------
+[DIRECTOR_ORIN]
+Name = Director
+Gender = Male
+BaseMoney = 150
+SkillLevel = 100

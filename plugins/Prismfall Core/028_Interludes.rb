@@ -96,7 +96,20 @@ module Prismfall
       5 => { :id => :LAST_NIGHT, :title => "INTERLUDE V — The Last Night", :name => "Valen",
              :charset => ["VALEN_GLOVELESS", "VALEN", "trainer_CHAMPION_VALEN"], :trainer_type => :CHAMPION_VALEN,
              :trainer => [:CHAMPION_VALEN, "Valen", 0], :no_legendaries => true,
-             :menu => false, :walk_only => true, :walk_speed => 2 }
+             :menu => false, :walk_only => true, :walk_speed => 2 },
+      # 6 Tessa (story reboot Rev 2.1, Ch2: Gossamer Wood 524 -> her shrine 529, while you and Reid take Gym 2). Her own
+      # four at 27 (the cap 30 - 3), Act I lines only; her own Bag; the woods' wild Pokemon on, Poke Balls off. Her
+      # fight with Vex can be lost without a Game Over (the scene's battle carries canLose).
+      6 => { :id => :TESSA_SHRINE, :title => "Tessa", :name => "Tessa",
+             :charset => ["TESSA", "trainer_RIVAL_TESSA", "trainer_RIVAL2"], :trainer_type => :RIVAL_TESSA,
+             :party => [
+               [:FLAAFFY, 27, { :nature => :MODEST, :moves => [:THUNDERBOLT, :VOLTSWITCH, :POWERGEM, :THUNDERWAVE] }],
+               [:SWADLOON, 27, { :nature => :ADAMANT, :moves => [:LUNGE, :SEEDBOMB, :FACADE, :SYNTHESIS] }],
+               [:GOLDEEN, 27, { :form => 1, :nature => :ADAMANT, :moves => [:ICESHARD, :HORNATTACK, :WATERPULSE, :AQUARING] }],
+               [:HERDIER, 27, { :item => :ORANBERRY, :nature => :ADAMANT, :moves => [:STRENGTH, :RETALIATE, :PLAYROUGH, :THUNDERWAVE] }]
+             ],
+             :bag => { :SUPERPOTION => 2, :POTION => 2, :REVIVE => 1 },
+             :encounters => true }
     }
 
     class << self

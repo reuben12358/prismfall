@@ -26,9 +26,17 @@ events:
   name: Deep Pool Boss Spot (Kingler)
   at: [14, 14]
   pages:
-  - trigger: action
+  - graphic: {sprite: Followers/KINGLER, dir: down}
     move: fixed
-    commands: [Huge claw-marks score the wet basalt islet. A giant territorial Kingler guards this deep tide pool!]
+    trigger: action
+    commands:
+    - {script: 'Pokemon.play_cry(:KINGLER) rescue nil'}
+    - Huge claw-marks score the wet basalt islet. A giant territorial Kingler guards this deep tide pool!
+    - boss: {id: SALTMERE_KINGLER, species: KINGLER, level: 25, field: CAVE}
+    - selfswitch: [A, true]
+  - cond: {self: A}
+    commands: []
+  story: reboot_links
 - type: item
   name: Grotto Scope Lens
   at: [4, 21]

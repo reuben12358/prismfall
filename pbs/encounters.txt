@@ -460,6 +460,31 @@ SuperRod
     25,FINNEON,19
     25,KRABBY,19
 #-------------------------------
+[149] # Saltmere Tidal Sea-Cave 1F (reboot Ch1: between Marram Down's 14-17 and Dorian's 22-25)
+Cave
+    30,KRABBY,18,21
+    25,WIGLETT,18,21
+    25,WOOBAT,18,21
+    15,SPINARAK,18,21
+    5,SHUPPET,18,21
+Water
+    60,FINNEON,19,21
+    40,REMORAID,19,21
+OldRod
+    60,KRABBY,18,20
+    40,FINNEON,18,20
+#-------------------------------
+[155] # Saltmere Sea-Cave - Deep Pool (the optional Kingler's pool)
+Cave
+    35,KRABBY,19,22
+    30,WIGLETT,19,22
+    30,WOOBAT,19,22
+    5,SHUPPET,19,22
+Water
+    50,REMORAID,20,22
+    30,FINNEON,20,22
+    20,KRABBY,20,22
+#-------------------------------
 [566] # Spinners' Rise
 Land
     18,WOOLOO,27,30

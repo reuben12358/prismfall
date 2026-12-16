@@ -19,6 +19,16 @@ module Prismfall
     :ISENMAR_SOLDIER     => :ISENMAR_SOLDIER_M,
     # The 17 Act III-V and Grounds Ladder rows retired 2026-11-26: Gemini delivered their front strips and overworld
     # sheets (gemini_recommends/2026-11-26_claude-integration-handoff §3). Add a row here for any new artless class.
+    # The story reboot's cast (Rev 2.1), until Gemini's art lands: stock figures of the nearest trade.
+    :RIVAL_REID          => :RIVAL1,
+    :RIVAL_TESSA         => :RIVAL2,
+    :RIVAL_MILA          => :POKEMONRANGER_F,
+    :RIVAL_ROMAN         => :COOLTRAINER_M,
+    :FIXER_ILANA         => :PSYCHIC_F,
+    :FIXER_VEX           => :BURGLAR,
+    :COMMANDER_HOLLIS    => :ROCKETBOSS,
+    :DOCTOR_SOLIS        => :SCIENTIST,
+    :DIRECTOR_ORIN       => :PROFESSOR,
   }
 end
 
