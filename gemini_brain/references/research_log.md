@@ -291,3 +291,15 @@
    - Wired GlitchxCity's Silver GSC Rival v.II Remix as official K1–K4 theme (`Battle - Kestrel.ogg`, `-13.6 LUFS`, `-4.2 dBTP`, `LOOPSTART=0`) and deleted stale `Battle - Kestrel.mid`.
 4. **Act I Web Playtest Size Breakdown:**
    - Root cause of slow 410 MB web boot: `Graphics/EBDX/` alone was `276.7 MB` (68% of the archive — late-game animated battler strips), `Audio/BGM/` `51.4 MB`, `Graphics/Pictures/` `20.4 MB`. Stripping Acts II–VI EBDX battlers (keeping full `Graphics/Pokemon/` fallback intact!), late-game BGMs (re-encoding Act I BGMs to 96k OGG), and late-game Story CGs delivers ~4×–5× faster browser load!
+
+
+---
+
+## 2026-12-16 — `@rachelhueyart` Regional Pokémon Center & Poké Mart Architecture Reference (Law 26 Capture)
+- **Source:** `@rachelhueyart` (`https://x.com/rachelhueyart/status/2133261100779291006`) — side-by-side painterly illustrations of an urban *konbini*-style **Poké Mart** and a golden-hour mountain-roadside **Poké Center**.
+- **Locked Prismfall Map & Tileset Design Takeaways (applies to all future town/PC/Mart upgrades alongside `prismfall-map-v2`):**
+  1. **Zero Isolated Pads — Embed into Living Town Fabric:** Never float a PC or Mart alone on flat grass. Wedge **Poké Marts** tightly into street blocks between neighboring buildings and narrow alleys (with utility poles, overhead wires, traffic signs, guardrails, glowing vending machines, sidewalk bench, parked commuter bicycle, AC unit, climbing roof vines, and commercial Pokémon promo billboard). Sit **Poké Centers** on raised stone/concrete retaining walls or town plazas beside real transit infrastructure (railroad tracks/crossbucks, coastal piers, alpine waystations, neighboring townhouses, red postbox) framed tightly by local/seasonal trees.
+  2. **Role-Distinct Silhouettes (Never Paint-Swapped Boxes):**
+     - **Poké Mart:** Vertical mixed-use *konbini* storefront with recessed glass sliding doors, striped/paneled blue awning, **perpendicular projecting 3D blue Poké Ball blade sign** for sidewalk sightlines, and **transparent windows showing lit stocked retail shelves inside**.
+     - **Poké Center:** Low, wide welcoming horizontal sanctuary pavilion with double-tiered coral-vermilion overhang, central curved Poké Ball roof pediment, **rounded glass vestibule glowing warm golden-amber at dusk**, subtle `P·C` exterior wall stencil, and a **tall Poké Ball pylon beacon** rising above surrounding trees/roofs so players immediately spot healing from afar.
+  3. **Ambient Pokémon Micro-Stories:** Anchor native Pokémon right into architectural transitions (Chansey greeting outside the glowing Center vestibule, Munchlax snacking on the Mart bench, Snorlax peeking from a tight side alley, Bulbasaur under curbside shrubs, Diglett popping from trackside gravel banks, Rowlet perched atop the Center pylon sign).
