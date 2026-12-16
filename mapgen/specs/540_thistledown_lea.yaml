@@ -152,7 +152,7 @@ events:
       dir: down
     trigger: action
     commands:
-    - Woman in grey came through at dawn with two others. Shears in her belt. Nodded to me. Mannerly. Went toward the wood.
+    - Pair of Directorate surveyors came through at dawn with brass cages. Nodded to me. Mannerly. Went toward Gossamer Wood.
     - Kettle's still on if you need a rest.
     - se: Anim/HealBell
     - script: pfm_flash(255, 245, 210, 10, 120)

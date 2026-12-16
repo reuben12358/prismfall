@@ -108,7 +108,7 @@ events:
   at:
   - 54
   - 38
-  text: Accord Proving Ring — Gym 1 · Warden Kaito Ren (Fighting).
+  text: Ferrow''s Proving Ring — Sparring Yard · Warden Kaito''s Open-Mat Circuit (Gym 1 is north in Saltmere!).
   post: false
 - type: event
   name: Customs gate 1
@@ -1813,7 +1813,7 @@ events:
 - type: sign
   name: Lane sign
   post: false
-  text: ↑ Tidewatch Station (Prof. I. Larch) · → Hale's Bramble · ← Lighthouse (KEEP OUT. THIS MEANS YOU, KESTREL.)
+  text: ↑ Tidewatch Station (Prof. I. Larch) · → Strand Road & Saltmere (Gym 1) · ← Lighthouse (KEEP OUT!)
   at:
   - 28
   - 34
@@ -2394,7 +2394,7 @@ events:
     commands:
     - if: '!$game_switches[103] || !$player || $player.party.length == 0'
       then:
-      - Warden Kaito's Accord Proving Ring is for trainers with a Pokémon partner.
+      - Warden Kaito's Proving Ring is for trainers with a Pokémon partner.
       - Visit Professor Larch at Tidewatch Station first — climb the northeast headland stairs behind the Poké Mart!
       - move:
           who: player

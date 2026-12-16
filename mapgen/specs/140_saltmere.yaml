@@ -207,7 +207,7 @@ events:
   name: Town sign
   text: 'SALTMERE - The Free Port.
 
-    Answers to the Accord and to No Crown. (Booing Tuesdays.)'
+    Home of the Playhouse (Gym 1 · Warden Dorian Pell). Booing Tuesdays.'
   at:
   - 80
   - 43
@@ -760,8 +760,8 @@ events:
   name: Accord Inspector
   pages:
   - commands:
-    - 'Accord Inspector: I have a copy of the official text. Every word approved.'
-    - 'Accord Inspector: I will be following along. Closely. Until the second act.'
+    - 'Festival Inspector: I have a copy of the official pageant text. Every word approved.'
+    - 'Festival Inspector: I will be following along. Closely. Until the second act.'
     trigger: action
     move: fixed
     graphic:

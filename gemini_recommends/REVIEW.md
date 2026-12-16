@@ -2570,3 +2570,17 @@ Everything from the Act I Ch 2–4 handoffs and the Rev 2.1 animated stage roadm
      - `pf_stage_ch18_reshiram` (`_anim.png` + `art/previews/stage_ch18_reshiram_loop.gif`) — Ch 18 Wyrmscar Depths (Reshiram & Draco Plate)
      - `pf_stage_ch20_prism_finale` (`_anim.png` + `art/previews/stage_ch20_prism_finale_loop.gif`) — Ch 20 Crownhaven Prism Arena (Bound Jewel Crucible & Arceus)
    - Full manifest + drop-in `Prismfall::StageTableau` Ruby player updated in [`2026-12-16_haopanyo-animated-stage-tableaus/PROPOSAL.md`](2026-12-16_haopanyo-animated-stage-tableaus/PROPOSAL.md).
+
+
+## 2026-12-16 (Gemini): Zero-Knowledge Dual-Persona Playtest + Full Acts II–V & Ruin Route Scripts (`story/54–70`) + 42 Main-Cast Expressions + 10th Animated Stage (`Ch 8 Ore-Bridge`)
+
+1. **Zero-Knowledge Dual-Persona Playtest Audit & Ch 3 Resolutions ([`2026-12-16_zero-knowledge-blind-playtest-audit/REPORT.md`](2026-12-16_zero-knowledge-blind-playtest-audit/REPORT.md)):**
+   - Audited Act I (`S195 = ON`) under two blind personas (**Battle-Only Skipper** & **Zero-Context Blind Player**).
+   - **Fixed & rebuilt 4 maps (`100, 140, 146, 540`, `reach.py`: `0` issues):** Fixed misleading `Map 100` `Accord Proving Ring Sign` (previously claimed Gym 1 was Kaito in Ferrow's Landing!), removed retired `KESTREL` reference on `Map 100 Lane sign`, updated `Map 140/146` Playhouse/Festival signage, and replaced `Map 540 Mower` Hollow/shears text.
+   - **Actionable P0/P1 items for Claude:** Drop-in `S195` objective table for `plugins/Prismfall Trials/015_MainQuest_Objectives.rb` (currently frozen on old-story Ch 0–1 objectives on reboot saves!), `Map 180` blackout dark-door hint pointing Battle-Only players to the free League Field Medic at `(48, 26)`, `Map 109` gangway direction hint toward Captain Edda at the bow, and Ch 1 `521` Lv 9–14 wild ramp note.
+   - **Closed remaining Ch 3 items:** Voiced `#15` Gullcry Wattrel `:promise` & `:arrives` lines (`Trials 141`), swapped duplicate `#9` `TM03 Water Pulse` to **`TM18 Rain Dance`**, and approved Ch 2 `529` `shrine()` sight lines.
+2. **100% Complete Story Reboot Rev 2.1 Scripts — Acts II, III, IV, V + Full Ruin Route (`story/54_REBOOT_SCRIPT_CH5.md` .. `story/70_REBOOT_SCRIPT_RUIN_FINALE.md`):**
+   - **17 new complete chapter scripts** (21/21 chapters total alongside Act I `50–53`), with verified built map coordinates, all 12 Rev 2.1 choice keys (`:ch6_mirefen_strike`, `:ch8_reids_bridge`, `:ch9_siege`, `:ch10_standoff`, `:ch10_mila_split`, `:ch12_ruin_ponr`, `:ch15_roman_deal`, `:ch18_front`, `:ch20_seat`), all 5 playable POVs (`Loadouts 6–10`), all 8 Kingdom Octaves, all 3 earned Game Overs, all 3 Canon Endings, full Ruin Route divergence (`70`), and `Prismfall::StageTableau` hooks.
+3. **Art & Animation Expansion (`check_art_wiring.py`: `0 error(s)`):**
+   - **10th Flagship `@haopanyo` Animated Stage Tableau:** **Act II Ch 8 — The Ironway Ore-Bridge (`Map 635`)** (`Pictures/pf_stage_ch08_ore_bridge.png` + `_anim.png` + `art/previews/stage_ch08_ore_bridge_loop.gif`; all 5 acts now have flagship animated tableaus!).
+   - **42 Main-Cast Dialogue Portrait Expressions (`96×96` RGBA `exact2x`, `semi=0`, `<= 32` colors, `alpha_match=True`, double-synced):** `REID` (8), `TESSA` (6), `MILA` (6), `ROMAN` (6), `ORIN` (4), `ILANA` (4), `VEX` (4), `SOLIS` (4), with 3 compact proof sheets in `art/previews/reboot_exprs_*_proof.jpg`.

@@ -443,7 +443,7 @@ def townsfolk():
     return {n['name']: SE.npc_from(n, move='random' if n['name'] in ('Busker', 'Child with an Ogre puppet', 'Hound Number Two') else 'fixed') for n in fl}
 
 
-TOWN_SIGN = "SALTMERE - The Free Port.\nAnswers to the Accord and to No Crown. (Booing Tuesdays.)"
+TOWN_SIGN = "SALTMERE - The Free Port.\nHome of the Playhouse (Gym 1 · Warden Dorian Pell). Booing Tuesdays."
 
 
 def arrival_event():
@@ -846,7 +846,7 @@ def build_146(prev=None):
     # ---- events
     E = [{'type': 'warp', 'at': [42 + i, 0], 'to': {'map': 140, 'x': 56 + i, 'y': 70, 'dir': 'retain'}} for i in range(6)]
     ev = old_events(146); tf = townsfolk()
-    E.append(seat(m, {'type': 'sign', 'name': 'Harbour Office sign', 'text': 'SALTMERE HARBOUR OFFICE\nAll ferries suspended by order of the Accord. Dues payable within. Biscuits are not a bribe.'}, d['office'][0] + 2, d['office'][1] + 1, 'f'))
+    E.append(seat(m, {'type': 'sign', 'name': 'Harbour Office sign', 'text': 'SALTMERE HARBOUR OFFICE\nFerries held during tidal anomalies. Dues payable within. Biscuits are not a bribe.'}, d['office'][0] + 2, d['office'][1] + 1, 'f'))
     E.append(seat(m, {'type': 'sign', 'name': 'Breakwater sign', 'text': ev.get('THE BREAKWATER', {}).get('text') or "THE BREAKWATER. By tradition, the Queen's barge is booed from here. Please boo responsibly."}, 30, 61, 'f'))
     E.append(seat(m, {'type': 'sign', 'name': 'Quay sign', 'text': 'QUAY STREET - The West Mole, the fish market and the boat steps. East: the Legion berth and the breakwater.'}, 44, 32, 'f'))
     E.append(seat(m, ev['Stevedore'], 26, 34, 'f'))

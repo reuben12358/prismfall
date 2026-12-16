@@ -1,10 +1,10 @@
-# Rev 2.1 Animated Stage Tableaus (`@haopanyo` Standard) — Complete 9-Stage Pack & Player Spec (2026-12-16)
+# Rev 2.1 Animated Stage Tableaus (`@haopanyo` Standard) — Complete 10-Stage Pack & Player Spec (2026-12-16)
 
-Reuben locked `@haopanyo`’s looping animated pixel-art Legendary boss tableaus as our target visual benchmark for major **Story Reboot Rev 2.1** stages (`gemini_brain/SKILL.md` Law 29). This package delivers **ALL 9/9 flagship Rev 2.1 animated stage tableaus** across Acts I, III, IV, and V + a lightweight, zero-video `mkxp-z` Ruby player hook for `022_RebootAnimations_And_StoryCG.rb`.
+Reuben locked `@haopanyo`’s looping animated pixel-art Legendary boss tableaus as our target visual benchmark for major **Story Reboot Rev 2.1** stages (`gemini_brain/SKILL.md` Law 29). This package delivers **ALL 10/10 flagship Rev 2.1 animated stage tableaus** across ALL FIVE ACTS (Acts I–V) + a lightweight, zero-video `mkxp-z` Ruby player hook for `022_RebootAnimations_And_StoryCG.rb`.
 
 ---
 
-## 1. Complete Delivered Manifest (9 Stages · 18 Double-Synced PNGs + 9 Looping GIFs)
+## 1. Complete Delivered Manifest (10 Stages · 20 Double-Synced PNGs + 10 Looping GIFs)
 
 Every PNG is double-synced in `graphics/Pictures/` and `art/out/Graphics/Pictures/` (`nlink == 1`, SHA-256 identical, `\x89PNG`), crafted natively at `256×192` and doubled `2×` nearest-neighbor to `512×384` / `4096×384` (`exact2x=True`, `semi=0`, `0.00%` foreground/character/architecture static boil, seamless modulo-8 frame 7 → frame 0 loops).
 
@@ -12,6 +12,7 @@ Every PNG is double-synced in `graphics/Pictures/` and `art/out/Graphics/Picture
 |---|---|---|---|---|
 | **Act I · Ch 1** | **Saltmere Tidal Sea-Cave (`Map 149/155`)** — The Quieted Tide Stone | `Pictures/pf_stage_ch01_tide_stone.png` | `Pictures/pf_stage_ch01_tide_stone_anim.png` | [`art/previews/stage_ch01_tide_stone_loop.gif`](../../art/previews/stage_ch01_tide_stone_loop.gif) |
 | **Act I · Ch 4** | **Lumen City Plate Vault (`Map 952`)** — Zap Plate Extraction Blackout | `Pictures/pf_stage_ch04_zap_vault.png` | `Pictures/pf_stage_ch04_zap_vault_anim.png` | [`art/previews/stage_ch04_zap_vault_loop.gif`](../../art/previews/stage_ch04_zap_vault_loop.gif) |
+| **Act II · Ch 8** | **The Ironway Ore-Bridge (`Map 635`)** — Reid's Twilight Crossroads | `Pictures/pf_stage_ch08_ore_bridge.png` | `Pictures/pf_stage_ch08_ore_bridge_anim.png` | [`art/previews/stage_ch08_ore_bridge_loop.gif`](../../art/previews/stage_ch08_ore_bridge_loop.gif) |
 | **Act III · Ch 10** | **Whalebone Keep Ice Vault (`Map 308`)** — Kyogre Awakening | `Pictures/pf_stage_ch10_kyogre.png` | `Pictures/pf_stage_ch10_kyogre_anim.png` | [`art/previews/stage_ch10_kyogre_loop.gif`](../../art/previews/stage_ch10_kyogre_loop.gif) |
 | **Act III · Ch 12** | **Palace of Glass (`Map 347–349`)** — Champion Harlan & Zygarde vs. Orin Vey | `Pictures/pf_stage_ch12_glass_palace.png` | `Pictures/pf_stage_ch12_glass_palace_anim.png` | [`art/previews/stage_ch12_glass_palace_loop.gif`](../../art/previews/stage_ch12_glass_palace_loop.gif) |
 | **Act IV · Ch 13** | **Darkglass Mine (`Map 784/785`)** — Groudon Awakening | `Pictures/pf_stage_ch13_groudon.png` | `Pictures/pf_stage_ch13_groudon_anim.png` | [`art/previews/stage_ch13_groudon_loop.gif`](../../art/previews/stage_ch13_groudon_loop.gif) |

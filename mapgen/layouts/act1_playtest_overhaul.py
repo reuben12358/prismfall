@@ -273,7 +273,7 @@ def fix_map_100():
                         {
                             "if": no_starter,
                             "then": [
-                                "Warden Kaito's Accord Proving Ring is for trainers with a Pokémon partner.",
+                                "Warden Kaito's Proving Ring is for trainers with a Pokémon partner.",
                                 "Visit Professor Larch at Tidewatch Station first — climb the northeast headland stairs behind the Poké Mart!",
                                 copy.deepcopy(BACK_ROUTE),
                             ],

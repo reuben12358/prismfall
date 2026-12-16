@@ -1052,7 +1052,7 @@ def build_540():
                   "Mower: Nobody's mown the Lea in sixty years. You can't buy land off a dead family. They won't come to the door.",
                   "Mower: Sit by the fire a bit. Kettle's on.", {'se': 'Anim/HealBell'}, {'script': 'pfm_flash(255, 245, 210, 10, 120)'}, {'heal': True}, 'Your party is rested.']},
               {'cond': {'switch': 'CH2_THISTLE_DONE'}, 'graphic': {'sprite': 'NPC 03', 'dir': 'down'}, 'trigger': 'action', 'commands': [
-                  'Mower: Woman in grey came through at dawn with two others. Shears in her belt. Nodded to me. Mannerly. Went toward the wood.',
+                  'Mower: Pair of Directorate surveyors came through at dawn with brass cages. Nodded to me. Mannerly. Went toward Gossamer Wood.',
                   "Mower: Kettle's still on if you need a rest.", {'se': 'Anim/HealBell'}, {'script': 'pfm_flash(255, 245, 210, 10, 120)'}, {'heal': True}, 'Your party is rested.']}]},
           trainer((52, 38), 'PICNICKER', 'Edie', "Ada beat me on Windfall Row last year. I've been training on the Lea all spring.", "...I'll write to Ada. I'll lie.", d='down'),
           at(ev['Bryony'], 36, 32), trainer((74, 46), 'FISHERMAN', 'Hale', 'You scared the fish! Now you owe me a battle.', 'Reeled in a loss. Happens.', d='down'),

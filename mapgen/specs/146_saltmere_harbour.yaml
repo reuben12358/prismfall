@@ -102,7 +102,7 @@ events:
   name: Harbour Office sign
   text: 'SALTMERE HARBOUR OFFICE
 
-    All ferries suspended by order of the Accord. Dues payable within. Biscuits are not a bribe.'
+    Ferries held during tidal anomalies. Dues payable within. Biscuits are not a bribe.'
   at:
   - 57
   - 22
@@ -190,7 +190,7 @@ events:
   - commands:
     - script: pfm_audience(:smoke_stagehand)
     - Opening night's tonight.
-    - The Accord sends an inspector to make sure we say every line of the official text.
+    - The Festival Council sends an inspector to make sure we say every line of the official text.
     - selfswitch:
       - A
       - true

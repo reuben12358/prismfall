@@ -124,7 +124,7 @@ def build(preview=None):
     for dx, dy in list(d.values()) + hd: m.doorpath((dx, dy), depth=3 if (dx, dy) == (32, 16) else 6)
     dojo_sign_pt = m.snap(54, 38, '.gd', r=2)
     E.append({'type': 'sign', 'name': 'Accord Proving Ring Sign', 'at': list(dojo_sign_pt),
-              'text': "Accord Proving Ring — Gym 1 · Warden Kaito Ren (Fighting)."})
+              'text': "Ferrow's Proving Ring — Sparring Yard · Warden Kaito's Open-Mat Circuit (Gym 1 is north in Saltmere!)."})
     m.taken[dojo_sign_pt[1], dojo_sign_pt[0]] = True
     # ---------------------------------------------------------------- events (seated by name)
     for i, x in enumerate(range(PIER[0], PIER[1] + 1)): P('Customs gate %d' % (i + 1), (x, SHORE - 1))
