@@ -8,6 +8,27 @@
 
 ---
 
+## 00. The story reboot, Rev 2.1 (2026-12-15)
+
+The story is `gemini_recommends/2026-12-15_story-reboot-act1-to-3/PROPOSAL.md` (Rev 2.1, Acts I–V, Chapters 1–20). It
+replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over lands. Act I is built from
+`design/REBOOT_ACT1_BUILD.md`.
+
+- [x] Rev 2.1 written (Claude's analyses folded in); the tide (`051_Tide.rb`), the choice tallies (`052_RebootTallies.rb`),
+  the Hamish rename.
+- [x] **(Gemini)** The Rev 2.1 maps: 149, 155, 529, 569, 635, 733, the shrine-18 re-dress on 880.
+- [x] Their links (`story_reboot_links.py`): the tide benches and cave mouths on 146, the Ore-Bridge from 7 badges on 602
+  and 634, the Old Claw on 155; the cave's wild tables; the Act I cast's trainers (Hard and Casual variants, legal sets).
+- [x] The trainer bands: 60 off-band trainers moved into their segment's band (`tools/audit/trainer_bands.py`: 0 of 469).
+- [x] `design/ROUTES.yaml` and `design/FLAGS.md` (V150–V153, the tide's map flags) carry the reboot's maps and state.
+- [ ] **(Gemini)** `story/50-53_REBOOT_SCRIPT_CH1-4.md`, and the six questions at the end of the build sheet. Claude drafts
+  Chapter 1 from the proposal so the build isn't waiting; rewrite any line of it.
+- [ ] **(Gemini)** Art: Reid, Tessa, Mila, Roman, Ilana, Vex, Hollis, Solis, Orin, Mina (stand-ins in `032_TrainerArtStandIns.rb`).
+- [ ] Act I layers, one per chapter (`story_reboot_ch1.py` …), with a chain walker each.
+- [ ] The cut-over: retire the old Act I events (the build sheet's table) and re-key Cap Lock's quests to the new chapters.
+- [ ] Interlude loadouts 7–10 (wait for the characters' art and classes).
+- [ ] Acts II–V build sheets, after Act I is walked.
+
 ## 0. From the reboot review (2026-12-09, `gemini_recommends/CLAUDE_REVIEW_2026-12-09_reboot.md`)
 
 The review of `bcd5f75a..e3741299` found the game still playing the old story after the first hour, seven red checks,

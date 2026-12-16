@@ -1,5 +1,9 @@
 # POKÉMON PRISMFALL — Story Bible 00: Overview
 
+> **Superseded (2026-12-15):** the story is being rebuilt from
+> `gemini_recommends/2026-12-15_story-reboot-act1-to-3/PROPOSAL.md` (Rev 2.1). Until the cut-over, the game still
+> plays the story below; where the two disagree for new work, Rev 2.1 wins. Build state: `TODO_QUOTA.md` section 00.
+
 > **Canonical Lock:** 2026-12-10 Holistic Story Buff-Up & Reboot Master Bible (`00_MASTER_SPINE.md` – `05_ACT_V_SOVEREIGN_AND_POSTGAME.md`).
 > **Bible Suite:** `00_OVERVIEW` · `01_WORLD_LORE` · `02_FACTIONS` · `03_CAST` · `04–08` Acts I–V · `09_MYSTERIES_FORESHADOWING` · `10_CHOICES_ENDINGS` · `11_FINALE_LINES` · `12_RUIN_ROUTE` *(LIVE & PLAYABLE)*.
 > **Calendar:** **AF** = *After the Fall* (the Prismfall). The main story takes place across **AF 300**, from spring to the autumn equinox.

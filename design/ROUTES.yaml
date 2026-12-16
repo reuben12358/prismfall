@@ -385,6 +385,7 @@ roads:
     side_maps:
     - 525
     - 526
+    - 529
     - 548
 - n: 3
   name: The Hoar Road
@@ -980,8 +981,8 @@ roads:
       - 9
     landmark: The candle-cairns, and the view into the Crownwall's one gap.
     wild: 'Skiddo, Deerling, Swablu, Ponyta, Cottonee, Sentret. Night: Volbeat, Illumise, Litwick.'
-    exits: 'SW: Wallshadow Row (the south junction). SE: the Meridian Mainline and Verdigris. E junction: the Ironway (to
-      Ashkaar) and the Pilgrim Pass. N: the Highwold.'
+    exits: 'SW: Wallshadow Row (the south junction). SE: the Meridian Mainline and Verdigris. E junction: the Ore-Bridge
+      (635) over the Leach Gorge to the Ironway (to Ashkaar; open from 7 badges) and the Pilgrim Pass. N: the Highwold.'
     fill:
     - the Crown Road over open downs
     - candle-cairns (a cairn errand)
@@ -1435,10 +1436,13 @@ roads:
       - 7
     landmark: The ore-cart incline down to the Leach ford, the burnt woods either side, and the Truce Posts.
     wild: Scraggy, Houndour, Cyclizar, Machop, Aron, Charcadet, Bramblin.
-    exits: 'E: the Ashmarch. W: the Leach ford (Wormwood Lea), then Candle Down (the Crown Road''s east junction).'
+    exits: 'E: the Ashmarch. W: the Ore-Bridge (635) over the Leach Gorge to Candle Down (the Crown Road''s east
+      junction); SW: the Leach ford into Wormwood Lea. Both west crossings open from 7 badges (story reboot Rev 2.1;
+      mapgen/layouts/story_reboot_links.py).'
     fill: []
     secret: A runaway ore cart you can ride down a closed spur.
-    side_maps: []
+    side_maps:
+    - 635
   - id: 672
     name: The Long Drop
     old_name: null

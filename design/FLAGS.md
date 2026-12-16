@@ -6,7 +6,7 @@
 > Naming: `S###` switch, `V###` variable. "Set by" is where the story sets it. Reserved gaps are deliberate, so append inside each block.
 > **Revision 14 (Saltmere is now Chapter 2 / Gym 1, Briarwick Chapter 3 / Gym 2):** IDs and names never change, so some names carry their old chapter prefix. `CH2_*` switches (S106, S107) are **Chapter 3, Briarwick**, and `CH3_*` switches (S108–S110) are **Chapter 2, Saltmere**. Only the descriptions below changed. Gym puzzle blocks follow the building, not the gym number: 305–309 = the Loomhouse (Gym 2), 310–314 = the Pell Playhouse (Gym 1) (GYM_PUZZLES §1).
 
-## Variables (V101–V140 used, V141–V300 reserved)
+## Variables (V101–V143 used, V150–V153 the story reboot's Act I steps, the rest of V144–V300 reserved)
 
 | ID | Name | Values / meaning | Set by |
 |---|---|---|---|
@@ -226,6 +226,10 @@ From the V122–V140 block reserved for per-chapter scene counters. Events page 
 | V141 | CH20_STEP | (the Festival day itself is `Prismfall::Festival::Draw.day`) 0 = Day 0 arrival · 1 = the draw (`:ch20_colors`) · 2 = Day 1 the ceremony and the vision (S156) · 3 = Day 2 R16 · 4 = the garden court · 5 = Day 3 exhibitions and Okoro (`:ch20_envoy`) · 6 = Day 4 QF · 7 = Day 5 Corvin · 8 = the Night of Masques (S157) · 9 = Calla (`:ch20_calla`) · 10 = Valen's audience (`:ch20_audience`; S158) · 11 = Little Owl · 12 = Interlude V (V119 5 → 0) · 13 = Day 6 SF (K8; V114 = 5) · 14 = Morwen's letter · 15 = the eve of the Final (chapter closed; V102 = 21) (`story/39_SCRIPT_CH20.md`) |
 | V142 | CH21_STEP | 0 = dawn · 1 = the Final won · 2 = the Coronation (`:ch21_crown`) · 3 = the Hijack (`:ch21_hand`) · 4 = the allies move · 5 = the tag battle · 6 = the hijacker beaten (`:ch21_reach_kestrel` between bars) · 7 = Arceus descends (`:ch21_spare_voss`) · 8 = Valen holds the Ring · 9 = the True Finale won (S159) · 10 = Valen's death · 11 = Arceus speaks (`:ch21_final`) · 12 = the ending runs (`story/40_SCRIPT_CH21.md`) |
 | V143 | PG_STEP | 0 = the morning after · 1 = the Registry opens (S270) · 2 = the lighthouse (Hesper) · 3 = Valen's memorial (Zygarde) · 4 = the Spire and the Gauntlet · 5 = Concord Zero begins (S269) (`story/41_SCRIPT_POSTGAME.md`) |
+| V150 | RB_CH1_STEP | Story reboot (Rev 2.1) Chapter 1 scene step: the build sheet `design/REBOOT_ACT1_BUILD.md`. Reserved until the Act I layers land |
+| V151 | RB_CH2_STEP | Story reboot Chapter 2 scene step (reserved, as V150) |
+| V152 | RB_CH3_STEP | Story reboot Chapter 3 scene step (reserved, as V150) |
+| V153 | RB_CH4_STEP | Story reboot Chapter 4 scene step (reserved, as V150) |
 | V128 | SWEETROT_TAKEN | 0–3: Sweetrot offers accepted in Ch7 (the third acceptance is GO_SWEET_TOOTH; NARRATIVE_KEYS §10). Event state, not a choice |
 
 Existing IDs these scripts set: S111 CH4_K2_DONE, S112 CH4_TEO_MET (the night), V108 EBB_STATE (1 stuttering from Ch4 arrival, 2 during the night, back to 1), V114 KESTREL_STAGE = 1 (K2), S113 CH5_GALA_DONE, S114 CH5_SHATTER, S115 CH5_MANDATE, V104 LOWLIGHT_STATE = 1, V119 INTERLUDE_ACTIVE = 1 then 0, S162 EDDA_SMUGGLER (Interlude I), S164 DEX_SHRINE (from Act II), S116 CH6_OSSUARY_DONE, S117 CH6_K3_DONE, S118 CH7_J2_DONE, S119 CH7_WICK_DONE. No new switches: choices stay in Core (`:ch4_kestrel_mourner`, `:ch4_teo`, `:ch5_lowlight_testimony`), and one-off scenes use self switches.
@@ -250,3 +254,11 @@ Story events never set them. **A switch and a variable with the same number are 
 
 *Not in this list:* S305–S309 are the Loomhouse's switches (S305–S307 are the Upper Lofts cords α/brass/γ, S308
 Granny's Knot), V309 is the Upper Lofts bridge, and 310–314 are the Playhouse backstage. See `mapgen/flags.yaml`.
+
+## Map flags of the story reboot (Rev 2.1)
+`PrismfallMaps.flags`, saved with the game:
+
+| Flag | Meaning | Set by |
+|---|---|---|
+| `:tide_open` | Saltmere's dock scene has opened the sea cave (149) | `pf_tide_open!` (`plugins/Prismfall Core/051_Tide.rb`) |
+| `:tide_low` | the tide is out, until the breakwater bench turns it; always out at night once open | `pf_tide_open!`, `pf_tide_wait` |
