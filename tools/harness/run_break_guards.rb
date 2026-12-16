@@ -338,6 +338,26 @@ check("a gift whose floor is already met is handed over at once (the mice at 12 
 seals.call(0)
 $player.party = [own]
 
+# --- 9. The reboot's Act I beside the old one (Core 053, S195) --------------------------------------------------------
+RB = Prismfall::Reboot
+FakeEv = Struct.new(:name)
+FakeMap = Struct.new(:events)
+mk_map = lambda { FakeMap.new({ 1 => FakeEv.new("Prologue intro"), 2 => FakeEv.new("RB Opening"), 3 => FakeEv.new("Deckhand") }) }
+RB::RETIRED[109] = ["Prologue intro"]
+RB.act1 = false
+m = mk_map.call; RB.prune(109, m)
+check("S195 off: the old Act I plays, the reboot's RB events are left off the map",
+      m.events.values.map(&:name) == ["Prologue intro", "Deckhand"], m.events.values.map(&:name).inspect)
+RB.act1 = true
+m = mk_map.call; RB.prune(109, m)
+check("S195 on: the reboot's events run, the retired old ones are left off, the rest stay",
+      m.events.values.map(&:name) == ["RB Opening", "Deckhand"] && RB.act1?, m.events.values.map(&:name).inspect)
+m = mk_map.call; RB.prune(108, m)
+check("  a map with nothing retired keeps every event", m.events.size == 3)
+RB.act1 = false
+RB::RETIRED.delete(109)
+check("  the switch is S195 REBOOT_ACT1, off on a new save", RB::SWITCH == 195 && !RB.act1?)
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

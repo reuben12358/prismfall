@@ -194,12 +194,13 @@ Story-side proposals still waiting on Narrative Systems: `:ch20_colors` (the PC'
 | S192 | WAR_CUTSCENE_SEEN | WAR-1 has played (enables skip and theater replay) |
 | S193 | RUIN_ROUTE_ACTIVE | Event-page mirror of Core's `ruin_route` (Full Act V Ruin Route, Core-written, read-only) |
 | S194 | RUIN_ACT4_ACTIVE | Event-page mirror of Core's `ruin_act4` (Altered Act IV: The Hollow Mask, Core-written, read-only) |
+| S195 | REBOOT_ACT1 | The story reboot's Act I plays on this save (`053_StoryReboot.rb`): "RB " events run, the old Act I events in `Prismfall::Reboot::RETIRED` are left off their maps. Off: the old Act I. Debug-only until the cut-over |
 | S229 | Mirror: Rowan alive (`ROWAN_ALIVE`) | Rowan vs Teo/Thistle NPC pages in Acts IV–V (Core-written) |
 | S230 | Mirror: war outcome is a victory for Ashkaar | Banner events at Skaldfast and the Festival pavilions (Core-written) |
 | S231 | Mirror: war outcome is a victory for Isenmar | Banner events over the Ashkaar Siege Camp (924) and the Festival pavilions (Core-written) |
 | S232 | Mirror: `WAR_BOTH_BROKEN` | Empty pavilions for both kingdoms |
 
-S181–S194 use part of the block previously reserved for per-Warden side-arc steps; S195–S220 remain reserved for those. V122–V123 use two of the reserved chapter counters.
+S181–S195 use part of the block previously reserved for per-Warden side-arc steps; S196–S220 remain reserved for those. V122–V123 use two of the reserved chapter counters.
 
 ## Chapter step counters (story editor, 2026-11-21; scripts `23_SCRIPT_CH4.md` to `26_SCRIPT_CH7.md`)
 

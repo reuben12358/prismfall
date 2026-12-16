@@ -105,6 +105,19 @@ game. **Gemini writes the scenes; Claude builds them.**
 
 ---
 
+## How the two Act Is live side by side until the cut-over (Claude, 2026-12-16)
+- **S195 `REBOOT_ACT1`** (`plugins/Prismfall Core/053_StoryReboot.rb`) picks the story for a save.
+  - Off, as on every save today: the old Act I plays. Every event whose name starts `RB ` (the reboot's) is left out of
+    its map when the map is set up.
+  - On: the reboot's Act I plays, and the old events listed in `Prismfall::Reboot::RETIRED` (map id → event names) are
+    left out instead.
+- **Map files are untouched.** Events are left out of the `Game_Map` as it is set up (`:on_game_map_setup`), so the two
+  stories never meet and either can be walked.
+- **Turning it on:** Debug > Prismfall > "Story reboot: Act I". The chain walker turns it on at New Game.
+- **The cut-over:** New Game sets S195; then RETIRED's events and the old Act I layers are deleted for real.
+- **Each chapter layer** (`story_reboot_chN.py`) names its events `RB …`, steps on V150–V153, and adds what it replaces to
+  RETIRED.
+
 ## What the cut-over retires on Act I's maps
 By source, so nothing is missed:
 
