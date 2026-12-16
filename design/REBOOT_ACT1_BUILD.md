@@ -42,6 +42,7 @@ game. **Gemini writes the scenes; Claude builds them.**
 *Rows marked "(built)" exist as they stand. "Replaces" names what is retired from that map.*
 
 ### Chapter 1: Ferrow's Landing, the Strand Road, Saltmere (cap 25)
+**Built 2026-12-16** from Gemini's script: `mapgen/layouts/story_reboot_ch1.py`, retired events in 053's RETIRED, walked by `tools/harness/visual/rb_ch1/010_RebootCh1Walk.rb`. The table below is the plan it was built from.
 
 | # | Map | Trigger | Scene | Battle / choice | Replaces |
 |---|---|---|---|---|---|

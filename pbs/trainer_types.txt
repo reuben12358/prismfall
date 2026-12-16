@@ -814,7 +814,7 @@ SkillLevel = 100
 #-------------------------------
 [DOCTOR_SOLIS]
 Name = Dr.
-Gender = Unknown
+Gender = Female
 BaseMoney = 120
 SkillLevel = 100
 #-------------------------------

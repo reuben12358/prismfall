@@ -1892,12 +1892,10 @@ events:
         wait: true
     - '\pf[JUNO,happy,,Juno]Juno: Meet Sweetpea! She''s a Level 5 Bounsweet, and she''s been bouncing in her Poké Ball all morning!'
     - '\pf[JUNO,happy,,Juno]Juno: Come on, \PN — let''s give your new partner its very first battle right here!'
-    - if: 'setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 0)'
-      then:
-      - '\pf[JUNO,happy,,Juno]Juno: Whoa, you two clicked right away! Sweetpea''s already grinning — she loves a tough match!'
-      else:
-      - '\pf[JUNO,happy,,Juno]Juno: Hehe, Sweetpea''s been practicing in the greenhouse all month! Don''t worry, your partner fought great!'
-    - heal: true
+    - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 0)
+      then: ['\pf[JUNO,happy,,Juno]Juno: Whoa, you two clicked right away! Sweetpea''s already grinning — she loves a tough match!']
+      else: ['\pf[JUNO,happy,,Juno]Juno: Hehe, Sweetpea''s been practicing in the greenhouse all month! Don''t worry, your partner fought great!']
+    - {heal: true}
     - {se: Player fall}
     - A crash from the loft. Hay falls.
     - move:
@@ -1932,7 +1930,8 @@ events:
         who: Kestrel (loft)
         route: [through_on, down, down, down, left, left, left, left, left, left, left, down, down, turn_up]
         wait: true
-    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: Ferry kid. I''m going to drill this one up to speed with the rest of my team. Meet me outside when you think you can handle six at Level 20.'
+    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: Ferry kid. I''m going to drill this one up to speed with the rest of my team. Meet me outside when you think you
+      can handle six at Level 20.'
     - move:
         who: Kestrel (loft)
         route:
@@ -2016,7 +2015,49 @@ events:
   post: false
   text: A blackened kettle. Something dark green is stewing in it. It smells like low tide, on purpose.
   at: [14, 5]
-
+- type: event
+  name: RB Professor Larch
+  at: [18, 10]
+  pages:
+  - commands:
+    - if: $game_variables[150] == 2
+      then:
+      - '\pf[LARCH,happy]Prof. Larch: Ah—there''s our ferry arrival! Come in, come in. Mind the wet boots on the kelp samples.'
+      - 'Prof. Larch: Imelda Larch. I run the coastal field station here and handle rookie circuit kits.'
+      - '\pf[LARCH,neutral]Prof. Larch: Velmora''s seven kingdoms haven''t hosted a Festival of Champions in ten years.'
+      - 'Prof. Larch: Eighteen Wardens, eighteen very different ways of raising Pokémon.'
+      - 'Prof. Larch: And right now, the whole coast is waking up early—spring blooms three weeks off schedule.'
+      - '\pf[LARCH,happy]Prof. Larch: Which is a headache for my notebooks, and a wonderful year to walk the road!'
+      - 'Prof. Larch: Step up to the table, \PN. Your first partner''s waiting.'
+      - {script: "gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\"), gens.map { |n| _INTL(\"Generation {1}\", n) }, -1)\nif g >= 0\n  gen = gens[g]\n\
+          \  lines = (0..2).map { |s| Prismfall::Rival.line(gen, s) }\n  names = lines.each_with_index.map { |l, i| [_INTL(\"Grass: \"), _INTL(\"Fire: \"), _INTL(\"\
+          Water: \")][i] + GameData::Species.get(l[0]).name }\n  s = pbMessage(_INTL(\"Pick a partner.\"), names + [_INTL(\"Back\")], 3)\n  if s >= 0 && s < 3 &&\
+          \ pbAddPokemon(lines[s][0], 5)\n    Prismfall.record_starter($player.party[-1], gen: gen, slot: s)\n    pfm_set(:starter_picked)\n  end\nend\n"}
+      - if: '!pfm?(:starter_picked)'
+        then:
+        - 'Prof. Larch: Take your time. They''re not going anywhere.'
+        - {exit: true}
+      - '\pf[LARCH,happy]Prof. Larch: Good eye. Look how steady they are already—that one''s going to keep up with you.'
+      - 'Prof. Larch: Take these before you bolt out the door: five Poké Balls and a fresh Pokédex.'
+      - {script: $player.has_pokedex = true}
+      - \me[Key item get]\PN received the Pokédex!
+      - {script: 'pbReceiveItem(:POKEBALL, 5)'}
+      - '\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.'
+      - 'Prof. Larch: Careful down on the pier before you leave; Reid''s been pacing the planks since dawn.'
+      - '\pf[LARCH,happy]Prof. Larch: Try not to let him talk your ear off. Good luck out there, \PN!'
+      - switch: [CH1_STARTER_GOT, true]
+      - var: [RB_CH1_STEP, 3]
+      else: ['\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_PROFESSOR, dir: down}
+  - commands: ['\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_PROFESSOR, dir: down}
+    cond:
+      var: [RB_CH1_STEP, 3]
+  story: reboot_ch1
 ---
 id: 104
 name: Tidewater Inn

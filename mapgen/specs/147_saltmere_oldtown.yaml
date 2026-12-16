@@ -1337,3 +1337,62 @@ events:
         - dir_fix_off
         wait: true
   story: act1_overhaul
+- type: event
+  name: RB Octave Wren
+  at:
+  - 29
+  - 34
+  pages:
+  - commands:
+    - if: '!pfm?(:octave_1_done)'
+      then:
+      - 'Wren: Shh—hear how calm she is? People think Mimikyu only rattle when nobody''s looking.'
+      - 'Wren: I''m Wren—first voice of the Travelling Octave. Eight specialists, eight kingdoms, one harmony.'
+      - 'Wren: You''ve got a good ear for a rookie. I''ll bank a Leaf Stone on your Octave tally right now.'
+      - 'Wren: Meet my seven peers across Velmora—in Antumbra, our sixth voice will entrust you with an Eevee!'
+      - script: Prismfall::Reboot.octave_bank(1, :LEAFSTONE)
+      - script: pfm_set(:octave_1_done)
+      else:
+      - 'Wren: Listen to her. Not a rattle.'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: NPC 21
+      dir: down
+  story: reboot_ch1
+- type: event
+  name: RB Octave Mimikyu
+  at:
+  - 30
+  - 34
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/MIMIKYU
+      dir: down
+  story: reboot_ch1
+- type: event
+  name: RB Playhouse curtain
+  at:
+  - 27
+  - 34
+  pages:
+  - commands:
+    - if: $game_variables[150] < 8
+      then:
+      - 'Costumed Usher: Curtain''s down till Mr Pell''s back from the harbour. Check the breakwater first.'
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 8
+    through: true
+  story: reboot_ch1

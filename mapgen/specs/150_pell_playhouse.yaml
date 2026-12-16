@@ -3273,14 +3273,17 @@ events:
         act only gets louder.'
       - '\pf[DORIAN,neutral]Dorian: That badge is the Accord''s word that Pokémon up to level thirty will heed you. Briarwick''s
         will let you cut the dead wood, when you''ve earned it. They have a man for that.'
-      - (The troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.)
-      - '\pf[DORIAN,happy]Dorian: And one more gift, from the whole company. Forty auditions. Never cast. A tragedy in a ruff.'
-      - '\pf[DORIAN,neutral]Dorian: You came off that ferry with no color at all, I hear, and this one''s never picked one
-        either. You two are a matched set.'
-      - script: pf_event_gift(:EL_UNDERSTUDY)
-      - switch:
-        - CH3_UNDERSTUDY_GOT
-        - true
+      - if: '!(defined?(Prismfall::Reboot) && Prismfall::Reboot.act1?)'
+        then:
+        - (The troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.)
+        - '\pf[DORIAN,happy]Dorian: And one more gift, from the whole company. Forty auditions. Never cast. A tragedy in a
+          ruff.'
+        - '\pf[DORIAN,neutral]Dorian: You came off that ferry with no color at all, I hear, and this one''s never picked one
+          either. You two are a matched set.'
+        - script: pf_event_gift(:EL_UNDERSTUDY)
+        - switch:
+          - CH3_UNDERSTUDY_GOT
+          - true
       - '\pf[DORIAN,happy]Dorian: Rehearsal at the Lantern Theatre this afternoon, opening night at eight. Come to both. Bring
         Juno. Bring everyone.'
       - selfswitch:

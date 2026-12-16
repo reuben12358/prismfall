@@ -52,8 +52,7 @@ events:
   pages:
   - trigger: action
     move: fixed
-    commands: ['A sea-worn pillar of pale blue stone. Its old resonance faded forty years ago — yet barnacles, kelp, and wild Water-types thrive all around
-        it.']
+    commands: ['A sea-worn pillar of pale blue stone. Its old resonance faded forty years ago — yet barnacles, kelp, and wild Water-types thrive all around it.']
 - type: event
   name: Dockworkers Standoff Marker
   at: [17, 20]
@@ -71,3 +70,114 @@ events:
   at: [13, 6]
   item: FRESHWATER
   hidden: true
+- type: event
+  name: RB Tide Stone
+  at: [18, 5]
+  pages:
+  - commands:
+    - if: $game_variables[150] == 7
+      then:
+      - move:
+          who: RB Hask (stone)
+          route: [up]
+          wait: true
+      - move:
+          who: RB Orlo (stone)
+          route: [up]
+          wait: true
+      - 'Scientist Orlo: ...Flatline. Zero active output. Wait—the log stamps say this conduit went dormant forty years ago!'
+      - 'Foreman Hask: Course it''s quiet! My grandfather watched the glow fade when I was in short trousers.'
+      - 'Scientist Orlo: Impossible! Our Directorate models say coastal biomes collapse once a Plate relay dies—'
+      - 'Foreman Hask: Open your eyes, clipboard! Look at the pools!'
+      - 'Foreman Hask: Kelp''s thick, Krabby are fat, reef''s thriving without a lick of ancient magic!'
+      - 'Scientist Orlo: Still... the dormant frequency etching is intact.'
+      - 'Scientist Orlo: It maps straight up the coast to Ebbmouth''s Splash Plate.'
+      - 'Scientist Orlo: Hand this slate to the Harbour Office and I''ll sign over their dockmaster key.'
+      - 'Foreman Hask: Don''t do it, kid. Hand that reading to Crownhaven''s clerks and they''ll dredge our cove by summer.'
+      - 'Foreman Hask: Bury that survey reading and cut a quiet deal with us instead.'
+      - 'Foreman Hask: You''ll have every dockhand in Saltmere packing the Playhouse to cheer your Gym match!'
+      - choices: [Hand the survey to the Harbour Office., Cut a quiet deal with the dockworkers.]
+        branches:
+        - - {script: 'pf_choose(:ch1_tide_stone, :turned_in)'}
+          - 'Scientist Orlo: Sensible choice. The Directorate appreciates lawful reporting. Here—the Harbour Office spare key.'
+          - {script: 'pbReceiveItem(:SALTMEREHARBOURKEY)'}
+          - 'Foreman Hask: ...Should''ve known better than to trust a shiny badge clip.'
+          - 'Foreman Hask: Don''t expect the docks to clap when you step on Dorian''s stage, kid.'
+        - - {script: 'pf_choose(:ch1_tide_stone, :deal)'}
+          - 'Scientist Orlo: You''re obstructing a Directorate ecological log! ...Fine. I''ll file the site as empty rock.'
+          - 'Foreman Hask: Ha! Now THAT''S a trainer with eyes in their head!'
+          - 'Foreman Hask: Keep that quiet stone between us, kid—and save us front-row seats at the Playhouse!'
+        cancel: 0
+      - var: [RB_CH1_STEP, 8]
+      else: ['A sea-worn pillar of pale blue stone. Quiet, and the pools around it are full.']
+    trigger: action
+    move: fixed
+  story: reboot_ch1
+- type: event
+  name: RB Hask (stone)
+  at: [17, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_SAILOR, dir: up}
+    cond:
+      var: [RB_CH1_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH1_STEP, 8]
+  story: reboot_ch1
+- type: event
+  name: RB Orlo (stone)
+  at: [19, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_SCIENTIST, dir: up}
+    cond:
+      var: [RB_CH1_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH1_STEP, 8]
+  story: reboot_ch1
+- type: trainer
+  name: RB Trainer(3) Sailor Hask
+  at: [20, 25]
+  sight: 3
+  dir: left
+  sprite: trainer_SAILOR
+  trainer: [SAILOR, Hask]
+  intro: Told Dorian fair and square—outsiders don't poke around our nursery unchallenged!
+  after: Alright, alright—you've got steady hands. Just don't let those surveyors strip the stone!
+  story: reboot_ch1
+- type: trainer
+  name: RB Trainer(5) Fisherman Tolly
+  at: [22, 17]
+  sight: 5
+  dir: left
+  sprite: trainer_FISHERMAN
+  trainer: [FISHERMAN, Tolly]
+  intro: Whole grotto's been humming since the swell dropped. Let's see if you can handle reef water!
+  after: Whew! You fight cleaner than the harbour wardens. Go on back to the stone, then.
+  story: reboot_ch1
+- type: trainer
+  name: RB Trainer(2) Scientist Orlo
+  at: [16, 11]
+  sight: 2
+  dir: right
+  sprite: trainer_SCIENTIST
+  trainer: [SCIENTIST, Orlo]
+  intro: Hold it! Directorate survey clearance required past this shelf—step back or prove your rank!
+  after: Noted. Survey suspended. Temporarily.
+  story: reboot_ch1

@@ -123,7 +123,7 @@ events:
   at:
   - 2
   - 9
-  pages: &id001
+  pages:
   - graphic:
       tile: 18119
     trigger: action
@@ -140,13 +140,35 @@ events:
   at:
   - 2
   - 10
-  pages: *id001
+  pages:
+  - graphic:
+      tile: 18119
+    trigger: action
+    commands:
+    - (Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)
+  - cond:
+      var:
+      - BRIARWICK_GLASSWOOD
+      - 1
+    through: true
+    commands: []
 - type: event
   name: Forest-road cordon 3
   at:
   - 2
   - 11
-  pages: *id001
+  pages:
+  - graphic:
+      tile: 18119
+    trigger: action
+    commands:
+    - (Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)
+  - cond:
+      var:
+      - BRIARWICK_GLASSWOOD
+      - 1
+    through: true
+    commands: []
 - type: event
   name: Cordon Warden
   at:
@@ -158,7 +180,8 @@ events:
       dir: right
     trigger: action
     commands:
-    - 'Cordon Warden: Forest road''s shut. Agitated bug swarms across the timber trail—nobody walks it till Warden Tamsin in Briarwick gives the all-clear.'
+    - 'Cordon Warden: Forest road''s shut. Agitated bug swarms across the timber trail—nobody walks it till Warden Tamsin
+      in Briarwick gives the all-clear.'
     - 'Cordon Warden: Go round by the coast like everyone else. Saltmere, then the Weavers'' Road up the river. It''s two
       days. It''s a nice two days.'
     - '\pf[JUNO,sad]Juno: It used to be four hours straight through to Briarwick. Still—the coast road''s prettier.'
@@ -262,17 +285,18 @@ events:
   - 52
   - 50
   pages:
-  - graphic: &id002
+  - graphic:
       sprite: NPC 03
       dir: down
     trigger: action
     commands:
     - 'Coll: Want your partner to learn to headbutt trees? Things fall out. Usually Pokémon. Once, a boot.'
-    - &id003
-      script: pbMoveTutorChoose(:HEADBUTT)
+    - script: pbMoveTutorChoose(:HEADBUTT)
   - cond:
       switch: CH1_ORCHARD_DONE
-    graphic: *id002
+    graphic:
+      sprite: NPC 03
+      dir: down
     trigger: action
     commands:
     - if: $game_variables[102] < 2
@@ -281,20 +305,20 @@ events:
         new names.'
       else: []
     - 'Coll: Want your partner to learn to headbutt trees? Things fall out. Usually Pokémon. Once, a boot.'
-    - *id003
+    - script: pbMoveTutorChoose(:HEADBUTT)
 - type: event
   name: Parsnip
   at:
   - 47
   - 47
   pages:
-  - graphic: &id004
+  - graphic:
       sprite: Followers/SKIDDO
       dir: down
     trigger: action
     move: random
     step_anime: true
-    commands: &id005
+    commands:
     - se: Cries/SKIDDO
     - Parsnip chews your sleeve. Baa-aa!
   - cond:
@@ -306,11 +330,15 @@ events:
       var:
       - STORY_CHAPTER
       - 3
-    graphic: *id004
+    graphic:
+      sprite: Followers/SKIDDO
+      dir: down
     trigger: action
     move: random
     step_anime: true
-    commands: *id005
+    commands:
+    - se: Cries/SKIDDO
+    - Parsnip chews your sleeve. Baa-aa!
 - type: sign
   at:
   - 26
@@ -600,3 +628,115 @@ events:
     through: true
     commands: []
   story: act1_overhaul
+- type: event
+  name: RB Juno
+  at:
+  - 58
+  - 57
+  pages:
+  - commands:
+    - if: pfm?(:ch1_juno_j0_done)
+      then:
+      - '\pf[JUNO,neutral]Juno: I''m heading up toward Gossamer Wood next to check Tamsin''s silk-groves. See you around,
+        \PN!'
+      else:
+      - '\pf[JUNO,neutral]Juno: Three weeks early... and the nectar''s twice as sweet as last spring.'
+      - '\pf[JUNO,happy]Juno: Oh! Hullo! Another new circuit face—and you actually took the side road!'
+      - 'Juno: I''m Juno Hale. Botanical courier out of Elowen—mostly hauling seed-slips and arguing with weather charts.'
+      - '\pf[JUNO,neutral]Juno: The orchards along Windfall Row are blooming way ahead of the frost calendar.'
+      - 'Juno: My Petilil''s been bouncing off the baskets all morning.'
+      - '\pf[JUNO,happy]Juno: Want a quick friendly spar before you head back to the coast? Great way to stretch your legs!'
+      - choices:
+        - Sure, let's battle!
+        - Maybe later.
+        branches:
+        - - '\pf[JUNO,happy]Juno: Lovely! Don''t mind the petals—they get everywhere once we start!'
+          - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 5)
+            then:
+            - '\pf[JUNO,happy]Juno: Ooh, crisp footwork! My aunt would''ve handed you two jars of pear jam for that.'
+            else:
+            - '\pf[JUNO,happy]Juno: Petals everywhere! Good match, though—you nearly had me.'
+            - heal: true
+          - 'Juno: Take a couple of Super Potions for the road—Saltmere''s sea-wind bites harder than you''d think.'
+          - script: pbReceiveItem(:SUPERPOTION, 2)
+          - script: pfm_set(:ch1_juno_j0_done)
+          - '\pf[JUNO,neutral]Juno: I''m heading up toward Gossamer Wood next to check Tamsin''s silk-groves. See you around,
+            \PN!'
+        - - '\pf[JUNO,happy]Juno: No rush! I''ll be right here arguing with these apple blossoms whenever you''re ready.'
+        cancel: 1
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: JUNO
+      dir: down
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - STORY_CHAPTER
+      - 2
+  story: reboot_ch1
+- type: event
+  name: RB Orchard Heracross
+  at:
+  - 41
+  - 24
+  pages:
+  - commands:
+    - se: Cries/HERACROSS
+    - 'Orchard Keeper: That bruiser''s been hogging our sap-row since sunrise!'
+    - 'Orchard Keeper: Careful—it''s way too keyed up for a Poké Ball, just drive it back up into the canopy!'
+    - script: Prismfall::Bosses.wild_battle(:WINDFALL_HERACROSS)
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: RB Orchard Heracross
+          route:
+          - through_on
+          - jump:
+            - 0
+            - -2
+          - up
+          - up
+          - up
+          - opacity: 0
+          wait: true
+      - 'Orchard Keeper: Whew! Look at it go—bet it won''t settle down till much deeper in the season.'
+      - 'Orchard Keeper: You just saved half our spring press, kid!'
+      - 'Orchard Keeper: From now on, I''ll teach any partner of yours Headbutt, free!'
+      - script: pfm_set(:sq08_heracross_driven)
+      - selfswitch:
+        - A
+        - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/HERACROSS
+      dir: left
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch1
+- type: event
+  name: RB Orchard Keeper
+  at:
+  - 44
+  - 25
+  pages:
+  - commands:
+    - if: pfm?(:sq08_heracross_driven)
+      then:
+      - 'Orchard Keeper: Headbutt, then? Free, like I said.'
+      - script: pbMoveTutorChoice(:HEADBUTT)
+      else:
+      - 'Orchard Keeper: That bruiser''s been hogging our sap-row since sunrise!'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: NPC 06
+      dir: left
+  story: reboot_ch1

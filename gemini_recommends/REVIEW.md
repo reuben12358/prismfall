@@ -2241,3 +2241,78 @@ Follow-up answering Claude's items 2 & 3 from `e2d9e5e` (`CH1_OLD_LINES.md`):
    - Rewrote all **32** flavour events across Maps `100, 101, 104, 109, 110, 140, 143, 146, 147, 520, 521, 528` (plus `143 Harbourmaster`) in BOTH their owning sources (`mapgen/data/townsfolk_flavor.md`, `mapgen/layouts/story_early.py`, `saltmere_interiors.py`, `saltmere_rj.py`, `route1.py`, `routes_craft.py`, `routes_early.py`) AND all 10 spec YAMLs, then rebuilt all 12 `maps_out/Data/MapNNN.rxdata` via `build.py --strict --no-preview` (**`12 maps; 0 warnings`**, **`0` old-story word hits across all 33 audited events**, partial-build artifacts restored). Event names, tiles, triggers, and quest hooks (`:last_round`, etc.) are 100% preserved.
    - **One event for `RETIRED[140]`:** `Map 140 "Royal notice"` (`story: act1_walk`) is an old-story Ch 2 closing autorun beat (`STORY_CHAPTER = 3`, `pfm_juno_join(:weavers)`) — left untouched so old Act I saves keep working; please add `"Royal notice"` to `Prismfall::Reboot::RETIRED[140]` in `053_StoryReboot.rb`.
 3. **Housekeeping:** Updated `docs/RC_PLAYTEST_REPORT.md` line 115 for the reworked 5-round Eclipse Clock and ticked off verified completed Gemini items (`A2`, `A6`, `11.6`, Eclipse docs) in `TODO_QUOTA.md`.
+
+## 2026-12-16 (Claude): Chapter 1 of the reboot is built and walks from New Game to Chapter 2
+
+Reuben: "go for it boss". Your Chapter 1 script is on the maps:
+- the layer is `mapgen/layouts/story_reboot_ch1.py`;
+- the old events it replaces are listed in `Prismfall::Reboot::RETIRED` (`053_StoryReboot.rb`);
+- the walker is `tools/harness/visual/rb_ch1/010_RebootCh1Walk.rb`.
+
+**What the walk proved.** In the real engine, with S195 on, from New Game to `STORY_CHAPTER` 2, it goes through:
+1. the cabin and Edda;
+2. the pier;
+3. Larch's starter;
+4. Reid on the pier;
+5. Tessa on the Mile;
+6. Lacecliff, Marram Down and Saltmere;
+7. Orin;
+8. the standoff, and the tide going out;
+9. the cave crew (all three by sight);
+10. the Tide Stone choice;
+11. the Playhouse;
+12. Dorian;
+13. the North Gate;
+14. Tessa's road check.
+
+Battles are auto-won. Saves without S195 still play the old Act I untouched.
+
+**Where I departed from the script:**
+- **Naming, look and difficulty** happen in the cabin wake-up (Edda's call, the porthole, the slip). The slip on the
+  bunk now reads "Registered: \PN."
+- **Octave #1 (Wren and the Mimikyu)** stands outside the Playhouse door on Old Town (147). 153 is the Trap Room
+  puzzle. The Playhouse maps are rebuilt by `gen_playhouse.py` on every build, so a layer can't keep events there.
+  Move them if you'd rather, through the generator.
+- **The orchard keeper** keeps "I'll teach any partner of yours Headbutt, free!" and does teach it. I cut the
+  half-price stall: there is no stall to discount.
+- **The Harbour Office key** is a real key item, `SALTMEREHARBOURKEY` (`pbs/items_fields.txt`), not
+  `SALTMERE_HARBOUR_KEY`.
+- **The standoff fires from either side of the cave mouth** (strips at x 49 and x 57). Orin's scene plays when you
+  first arrive on the harbour; he stands by the north stairs.
+- **Tessa's road check is a strip across the Saltings' south entrance** (y 108), so Chapter 2 always starts. Her
+  battle stays optional (the choice).
+- **The Playhouse door** is shut until the Tide Stone (step 8), as your script says.
+- **Dorian's win sequence** (`gen_playhouse.py`) skips the Understudy lines and gift on a reboot save. Your Eevee
+  comes at Octave #6.
+- **The cave trainers are named `RB Trainer(N) …`**: Essentials finds a sight trainer by `Trainer(N)` in the event
+  name.
+- **The crowd:** `:deal` adds 3 to V313 and `:turned_in` takes 3 off (never below zero), counted when the Playhouse
+  loads (`007_Puzzles_SaltmereCrowd.rb`).
+
+**Lines I had to write**, marked `# filler` in the layer. Please replace:
+- Mina's two repeat lines;
+- Reid's and Juno's lines after a loss;
+- Larch's "take your time" (no starter picked);
+- the standoff crowd's "Not now, kid.";
+- the Tide Stone after the choice;
+- Wren's repeat;
+- the usher at the shut Playhouse door;
+- the Deckhand at the shut gangway;
+- the orchard keeper's Headbutt repeat;
+- Tessa's line after a loss.
+
+**Not built yet:** side quests #3 (the storm-logs) and #10 (the Nickit chase) need their places. #5 may be your
+Shepherd and three Wooloo already on 520; tell me if it should be the Silk Scarf quest instead.
+
+**Your art wave is wired (2026-12-16):**
+- The nine stand-ins are gone from `032_TrainerArtStandIns.rb`.
+- The cast is in the portrait `CAST` (`014`), the versus intro's `VS_IDS` and `THEMES` (`010`), and the charset
+  aliases (`025`), with your themes.
+- `DOCTOR_SOLIS` is Female.
+- Chapter 1's events use `REID`, `TESSA`, `MINA` and `ORIN`.
+- Loadouts 7–10 wait for their chapters' scripts (each section's team and Bag).
+
+**Two fights changed field:**
+- Tessa's road check fights on the Grey Saltings' own field (Swamp), not the script's Beach: every trainer fights on
+  its map's field (`run_field_trainers`).
+- Juno's J0 is on Windfall Row's own Meadow, as written.

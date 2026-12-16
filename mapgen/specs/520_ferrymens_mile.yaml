@@ -642,8 +642,8 @@ events:
       dir: down
     commands:
     - 'Accord Guard: Hold. Coastal storm watch: nobody west of the Bell without a circuit slip.'
-    - 'Accord Guard: ...A registration slip. A challenger. Challengers pass, that''s older law than any storm watch. But they pass
-      at first light, with the cliff patrol. Not a minute before.'
+    - 'Accord Guard: ...A registration slip. A challenger. Challengers pass, that''s older law than any storm watch. But they
+      pass at first light, with the cliff patrol. Not a minute before.'
     - 'Accord Guard: Go and get some sleep. The cliffs''ll still be there in the morning. Mostly. They''re chalk.'
   - cond:
       switch: CH1_ORCHARD_DONE
@@ -652,8 +652,8 @@ events:
       dir: down
     commands:
     - 'Accord Guard: Hold. Coastal storm watch: nobody west of the Bell without a circuit slip.'
-    - 'Accord Guard: ...A registration slip. A challenger. Challengers pass, that''s older law than any storm watch. But they pass
-      at first light, with the cliff patrol. Not a minute before.'
+    - 'Accord Guard: ...A registration slip. A challenger. Challengers pass, that''s older law than any storm watch. But they
+      pass at first light, with the cliff patrol. Not a minute before.'
     - 'Accord Guard: Go and get some sleep. The cliffs''ll still be there in the morning. Mostly. They''re chalk.'
     - 'Accord Guard: You''re the one stopping at the Hales''? Then eat whatever Wenna puts in front of you. That''s an order.
       Hers, not mine.'
@@ -666,7 +666,8 @@ events:
       dir: right
     commands:
     - 'Accord Guard: Hold. Coastal storm watch: nobody leaves the Landing without a circuit slip.'
-    - 'Accord Guard: ...You''ve got a circuit slip. A challenger. Right. Challengers pass, that''s older law than any storm watch.'
+    - 'Accord Guard: ...You''ve got a circuit slip. A challenger. Right. Challengers pass, that''s older law than any storm
+      watch.'
     - 'Accord Guard: "Eighteen in Concord, One in Keeping." On you go. Saltmere''s two days west. Mind the cliff path in wind.'
 - type: event
   name: Accord guard (aside)
@@ -1119,3 +1120,579 @@ events:
     through: true
     commands: []
   story: act1_overhaul
+- type: event
+  name: RB Tessa (road)
+  at:
+  - 4
+  - 73
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: TESSA
+      dir: down
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 4
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 5
+  story: reboot_ch1
+- type: event
+  name: RB Wingull (road)
+  at:
+  - 4
+  - 74
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/WINGULL
+      dir: up
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 4
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 5
+  story: reboot_ch1
+- type: event
+  name: RB Reid (road)
+  at:
+  - 14
+  - 73
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: REID
+      dir: left
+      opacity: 0
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 4
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 5
+  story: reboot_ch1
+- type: event
+  name: RB Road check 1
+  at:
+  - 8
+  - 71
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[150] == 4
+      then:
+      - se: Cries/WINGULL
+      - move:
+          who: RB Reid (road)
+          route:
+          - opacity: 255
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,happy]Reid: Hey, \PN! Beat you to—oh. Hey, Tessa! Didn''t know you were running the circuit this year!'
+      - move:
+          who: RB Wingull (road)
+          route:
+          - jump:
+            - 0
+            - 1
+          wait: true
+      - se: Cries/WINGULL
+      - '\pf[TESSA,deadpan]Tessa: I''m not "running" anything, Reid. I''m walking north.'
+      - 'Tessa: And one of your bright-eyed Ferrow rookies left a bruised Wingull in the ditch ten minutes ago.'
+      - '\pf[REID,shocked]Reid: Hey, that wasn''t me! I heal my wilds if I knock ''em out!'
+      - '\pf[TESSA,angry]Tessa: Didn''t say it was you. Said it''s what happens when everyone treats the road like a scoreboard.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - turn_right
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You''re the ferry kid. \PN, right?'
+      - 'Tessa: If you''re going to fight your way to Saltmere, carry spare potions and watch where you step.'
+      - '\pf[REID,neutral]Reid: Come on, Tessa, loosen up a little! We''re finally on the circuit together—'
+      - '\pf[TESSA,deadpan]Tessa: We''re heading to the same town. That''s not "together."'
+      - 'Tessa: Saltmere''s tide is acting weird past Marram Down anyway. Try not to get washed off the rocks.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,sweat]Reid: ...Okay, yeah. Still prickly.'
+      - '\pf[REID,happy]Reid: She''s alright once you get past the glare, promise. Come on—race you to Saltmere!'
+      - move:
+          who: RB Reid (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - var:
+        - RB_CH1_STEP
+        - 5
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 4
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB Road check 2
+  at:
+  - 8
+  - 72
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[150] == 4
+      then:
+      - se: Cries/WINGULL
+      - move:
+          who: RB Reid (road)
+          route:
+          - opacity: 255
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,happy]Reid: Hey, \PN! Beat you to—oh. Hey, Tessa! Didn''t know you were running the circuit this year!'
+      - move:
+          who: RB Wingull (road)
+          route:
+          - jump:
+            - 0
+            - 1
+          wait: true
+      - se: Cries/WINGULL
+      - '\pf[TESSA,deadpan]Tessa: I''m not "running" anything, Reid. I''m walking north.'
+      - 'Tessa: And one of your bright-eyed Ferrow rookies left a bruised Wingull in the ditch ten minutes ago.'
+      - '\pf[REID,shocked]Reid: Hey, that wasn''t me! I heal my wilds if I knock ''em out!'
+      - '\pf[TESSA,angry]Tessa: Didn''t say it was you. Said it''s what happens when everyone treats the road like a scoreboard.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - turn_right
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You''re the ferry kid. \PN, right?'
+      - 'Tessa: If you''re going to fight your way to Saltmere, carry spare potions and watch where you step.'
+      - '\pf[REID,neutral]Reid: Come on, Tessa, loosen up a little! We''re finally on the circuit together—'
+      - '\pf[TESSA,deadpan]Tessa: We''re heading to the same town. That''s not "together."'
+      - 'Tessa: Saltmere''s tide is acting weird past Marram Down anyway. Try not to get washed off the rocks.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,sweat]Reid: ...Okay, yeah. Still prickly.'
+      - '\pf[REID,happy]Reid: She''s alright once you get past the glare, promise. Come on—race you to Saltmere!'
+      - move:
+          who: RB Reid (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - var:
+        - RB_CH1_STEP
+        - 5
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 4
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB Road check 3
+  at:
+  - 8
+  - 73
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[150] == 4
+      then:
+      - se: Cries/WINGULL
+      - move:
+          who: RB Reid (road)
+          route:
+          - opacity: 255
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,happy]Reid: Hey, \PN! Beat you to—oh. Hey, Tessa! Didn''t know you were running the circuit this year!'
+      - move:
+          who: RB Wingull (road)
+          route:
+          - jump:
+            - 0
+            - 1
+          wait: true
+      - se: Cries/WINGULL
+      - '\pf[TESSA,deadpan]Tessa: I''m not "running" anything, Reid. I''m walking north.'
+      - 'Tessa: And one of your bright-eyed Ferrow rookies left a bruised Wingull in the ditch ten minutes ago.'
+      - '\pf[REID,shocked]Reid: Hey, that wasn''t me! I heal my wilds if I knock ''em out!'
+      - '\pf[TESSA,angry]Tessa: Didn''t say it was you. Said it''s what happens when everyone treats the road like a scoreboard.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - turn_right
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You''re the ferry kid. \PN, right?'
+      - 'Tessa: If you''re going to fight your way to Saltmere, carry spare potions and watch where you step.'
+      - '\pf[REID,neutral]Reid: Come on, Tessa, loosen up a little! We''re finally on the circuit together—'
+      - '\pf[TESSA,deadpan]Tessa: We''re heading to the same town. That''s not "together."'
+      - 'Tessa: Saltmere''s tide is acting weird past Marram Down anyway. Try not to get washed off the rocks.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,sweat]Reid: ...Okay, yeah. Still prickly.'
+      - '\pf[REID,happy]Reid: She''s alright once you get past the glare, promise. Come on—race you to Saltmere!'
+      - move:
+          who: RB Reid (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - var:
+        - RB_CH1_STEP
+        - 5
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 4
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB Road check 4
+  at:
+  - 8
+  - 74
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[150] == 4
+      then:
+      - se: Cries/WINGULL
+      - move:
+          who: RB Reid (road)
+          route:
+          - opacity: 255
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,happy]Reid: Hey, \PN! Beat you to—oh. Hey, Tessa! Didn''t know you were running the circuit this year!'
+      - move:
+          who: RB Wingull (road)
+          route:
+          - jump:
+            - 0
+            - 1
+          wait: true
+      - se: Cries/WINGULL
+      - '\pf[TESSA,deadpan]Tessa: I''m not "running" anything, Reid. I''m walking north.'
+      - 'Tessa: And one of your bright-eyed Ferrow rookies left a bruised Wingull in the ditch ten minutes ago.'
+      - '\pf[REID,shocked]Reid: Hey, that wasn''t me! I heal my wilds if I knock ''em out!'
+      - '\pf[TESSA,angry]Tessa: Didn''t say it was you. Said it''s what happens when everyone treats the road like a scoreboard.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - turn_right
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You''re the ferry kid. \PN, right?'
+      - 'Tessa: If you''re going to fight your way to Saltmere, carry spare potions and watch where you step.'
+      - '\pf[REID,neutral]Reid: Come on, Tessa, loosen up a little! We''re finally on the circuit together—'
+      - '\pf[TESSA,deadpan]Tessa: We''re heading to the same town. That''s not "together."'
+      - 'Tessa: Saltmere''s tide is acting weird past Marram Down anyway. Try not to get washed off the rocks.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,sweat]Reid: ...Okay, yeah. Still prickly.'
+      - '\pf[REID,happy]Reid: She''s alright once you get past the glare, promise. Come on—race you to Saltmere!'
+      - move:
+          who: RB Reid (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - var:
+        - RB_CH1_STEP
+        - 5
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 4
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB Road check 5
+  at:
+  - 8
+  - 75
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[150] == 4
+      then:
+      - se: Cries/WINGULL
+      - move:
+          who: RB Reid (road)
+          route:
+          - opacity: 255
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,happy]Reid: Hey, \PN! Beat you to—oh. Hey, Tessa! Didn''t know you were running the circuit this year!'
+      - move:
+          who: RB Wingull (road)
+          route:
+          - jump:
+            - 0
+            - 1
+          wait: true
+      - se: Cries/WINGULL
+      - '\pf[TESSA,deadpan]Tessa: I''m not "running" anything, Reid. I''m walking north.'
+      - 'Tessa: And one of your bright-eyed Ferrow rookies left a bruised Wingull in the ditch ten minutes ago.'
+      - '\pf[REID,shocked]Reid: Hey, that wasn''t me! I heal my wilds if I knock ''em out!'
+      - '\pf[TESSA,angry]Tessa: Didn''t say it was you. Said it''s what happens when everyone treats the road like a scoreboard.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - turn_right
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You''re the ferry kid. \PN, right?'
+      - 'Tessa: If you''re going to fight your way to Saltmere, carry spare potions and watch where you step.'
+      - '\pf[REID,neutral]Reid: Come on, Tessa, loosen up a little! We''re finally on the circuit together—'
+      - '\pf[TESSA,deadpan]Tessa: We''re heading to the same town. That''s not "together."'
+      - 'Tessa: Saltmere''s tide is acting weird past Marram Down anyway. Try not to get washed off the rocks.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,sweat]Reid: ...Okay, yeah. Still prickly.'
+      - '\pf[REID,happy]Reid: She''s alright once you get past the glare, promise. Come on—race you to Saltmere!'
+      - move:
+          who: RB Reid (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - var:
+        - RB_CH1_STEP
+        - 5
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 4
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB Road check 6
+  at:
+  - 8
+  - 76
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[150] == 4
+      then:
+      - se: Cries/WINGULL
+      - move:
+          who: RB Reid (road)
+          route:
+          - opacity: 255
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,happy]Reid: Hey, \PN! Beat you to—oh. Hey, Tessa! Didn''t know you were running the circuit this year!'
+      - move:
+          who: RB Wingull (road)
+          route:
+          - jump:
+            - 0
+            - 1
+          wait: true
+      - se: Cries/WINGULL
+      - '\pf[TESSA,deadpan]Tessa: I''m not "running" anything, Reid. I''m walking north.'
+      - 'Tessa: And one of your bright-eyed Ferrow rookies left a bruised Wingull in the ditch ten minutes ago.'
+      - '\pf[REID,shocked]Reid: Hey, that wasn''t me! I heal my wilds if I knock ''em out!'
+      - '\pf[TESSA,angry]Tessa: Didn''t say it was you. Said it''s what happens when everyone treats the road like a scoreboard.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - turn_right
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You''re the ferry kid. \PN, right?'
+      - 'Tessa: If you''re going to fight your way to Saltmere, carry spare potions and watch where you step.'
+      - '\pf[REID,neutral]Reid: Come on, Tessa, loosen up a little! We''re finally on the circuit together—'
+      - '\pf[TESSA,deadpan]Tessa: We''re heading to the same town. That''s not "together."'
+      - 'Tessa: Saltmere''s tide is acting weird past Marram Down anyway. Try not to get washed off the rocks.'
+      - move:
+          who: RB Tessa (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - '\pf[REID,sweat]Reid: ...Okay, yeah. Still prickly.'
+      - '\pf[REID,happy]Reid: She''s alright once you get past the glare, promise. Come on—race you to Saltmere!'
+      - move:
+          who: RB Reid (road)
+          route:
+          - through_on
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          - left
+          wait: true
+      - var:
+        - RB_CH1_STEP
+        - 5
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH1_STEP
+      - 4
+    through: true
+  story: reboot_ch1

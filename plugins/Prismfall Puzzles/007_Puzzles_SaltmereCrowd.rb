@@ -64,6 +64,14 @@ module PrismfallPuzzles
       done = defined?(pf_quest_done?) ? (pf_quest_done?(q) rescue false) : false
       self.audience_add("quest_#{q}", n) if done
     end
+    # The story reboot's Tide Stone (Ch1, :ch1_tide_stone): the dockworkers pack the house for a deal (+3) and stay
+    # away if the survey went to the Harbour Office (-3, never below an empty house).
+    tide = (defined?(Prismfall::Choices) ? Prismfall::Choices.get(:ch1_tide_stone) : nil) rescue nil
+    if tide == :deal
+      self.audience_add("rb_tide_deal", 3)
+    elsif tide == :turned_in && self.audience_add("rb_tide_turned_in", 0)
+      $game_variables[AUDIENCE_VAR] = [self.audience - 3, 0].max
+    end
   end
 
   # Map 154's house manager: every person you met takes their own seat (event "Fan <key>", self switch A).

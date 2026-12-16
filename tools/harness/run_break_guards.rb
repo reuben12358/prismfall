@@ -343,6 +343,7 @@ RB = Prismfall::Reboot
 FakeEv = Struct.new(:name)
 FakeMap = Struct.new(:events)
 mk_map = lambda { FakeMap.new({ 1 => FakeEv.new("Prologue intro"), 2 => FakeEv.new("RB Opening"), 3 => FakeEv.new("Deckhand") }) }
+saved109 = RB::RETIRED[109]
 RB::RETIRED[109] = ["Prologue intro"]
 RB.act1 = false
 m = mk_map.call; RB.prune(109, m)
@@ -355,8 +356,40 @@ check("S195 on: the reboot's events run, the retired old ones are left off, the 
 m = mk_map.call; RB.prune(108, m)
 check("  a map with nothing retired keeps every event", m.events.size == 3)
 RB.act1 = false
-RB::RETIRED.delete(109)
+RB::RETIRED[109] = saved109
 check("  the switch is S195 REBOOT_ACT1, off on a new save", RB::SWITCH == 195 && !RB.act1?)
+
+# --- 10. Chapter 1 of the reboot (story_reboot_ch1.py) ------------------------------------------------------------------
+require "yaml"
+spec_names = {}
+Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "*.yaml")].each do |f|
+  YAML.load_stream(File.read(f)).each do |d|
+    next if !d.is_a?(Hash) || !d["id"]
+    spec_names[d["id"]] = (d["events"] || []).map { |e| e["name"] }.compact
+  end
+end
+missing = RB::RETIRED.flat_map { |mid, names| names.reject { |n| (spec_names[mid] || []).include?(n) }.map { |n| "#{mid}:#{n}" } }
+check("every event 053 retires is on its map (#{RB::RETIRED.values.flatten.length} on #{RB::RETIRED.length} maps)",
+      missing.empty?, missing.first(5).inspect)
+dupes = spec_names.flat_map { |mid, names| names.select { |n| n.start_with?("RB ") }.tally.select { |_n, c| c > 1 }.keys.map { |n| "#{mid}:#{n}" } }
+rb_maps = spec_names.count { |_mid, names| names.any? { |n| n.start_with?("RB ") } }
+check("the reboot's events are on #{rb_maps} maps, each name once per map", rb_maps >= 12 && dupes.empty?, dupes.inspect)
+check("the reboot's choice keys are registered (:ch1_tide_stone: :turned_in / :deal)",
+      Prismfall::Narrative::CHOICES[:ch1_tide_stone] && Prismfall::Narrative::CHOICES[:ch1_tide_stone][:values] == [:turned_in, :deal] &&
+        Prismfall::Narrative::CHOICES.key?(:ch20_seat))
+RB.act1 = true
+$player.badges = Array.new(18, false)
+$game_variables[150] = 8
+Prismfall.award_badge(1, false)
+check("Gym 1 on the reboot moves RB_CH1_STEP 8 -> 9", $game_variables[150] == 9)
+RB.act1 = false
+$game_variables[150] = 0
+$player.badges = Array.new(18, false)
+check("the Windfall Row Heracross is a one-bar, uncatchable boss at 10",
+      Prismfall::Bosses.exists?(:WINDFALL_HERACROSS) && Prismfall::Bosses.get(:WINDFALL_HERACROSS)[:level] == 10 &&
+        Prismfall::Bosses.resolve(Prismfall::Bosses.get(:WINDFALL_HERACROSS)[:catch]) == false)
+check("the Harbour Office key is a key item", GameData::Item.exists?(:SALTMEREHARBOURKEY) &&
+      GameData::Item.get(:SALTMEREHARBOURKEY).is_key_item?) rescue check("the Harbour Office key is a key item", false, "no item data")
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"

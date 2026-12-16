@@ -2014,3 +2014,140 @@ events:
         - dir_fix_off
         wait: true
   story: act1_overhaul
+- type: event
+  name: RB North Gate bar 1
+  at:
+  - 43
+  - 6
+  pages:
+  - commands:
+    - 'Gate Warden: Road north onto the Weavers'' Road stays closed till you''ve earned Saltmere''s Badge.'
+    - 'Gate Warden: Dorian''s curtain goes up once the harbour settles—check the breakwater first.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 1'
+    trigger: action
+    move: fixed
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB North Gate bar 2
+  at:
+  - 44
+  - 6
+  pages:
+  - commands:
+    - 'Gate Warden: Road north onto the Weavers'' Road stays closed till you''ve earned Saltmere''s Badge.'
+    - 'Gate Warden: Dorian''s curtain goes up once the harbour settles—check the breakwater first.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 1'
+    trigger: action
+    move: fixed
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB North Gate bar 3
+  at:
+  - 45
+  - 6
+  pages:
+  - commands:
+    - 'Gate Warden: Road north onto the Weavers'' Road stays closed till you''ve earned Saltmere''s Badge.'
+    - 'Gate Warden: Dorian''s curtain goes up once the harbour settles—check the breakwater first.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 1'
+    trigger: action
+    move: fixed
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB North Gate bar 4
+  at:
+  - 46
+  - 6
+  pages:
+  - commands:
+    - 'Gate Warden: Road north onto the Weavers'' Road stays closed till you''ve earned Saltmere''s Badge.'
+    - 'Gate Warden: Dorian''s curtain goes up once the harbour settles—check the breakwater first.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 1'
+    trigger: action
+    move: fixed
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB North Gate bar 5
+  at:
+  - 47
+  - 6
+  pages:
+  - commands:
+    - 'Gate Warden: Road north onto the Weavers'' Road stays closed till you''ve earned Saltmere''s Badge.'
+    - 'Gate Warden: Dorian''s curtain goes up once the harbour settles—check the breakwater first.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 1'
+    trigger: action
+    move: fixed
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB North Gate bar 6
+  at:
+  - 48
+  - 6
+  pages:
+  - commands:
+    - 'Gate Warden: Road north onto the Weavers'' Road stays closed till you''ve earned Saltmere''s Badge.'
+    - 'Gate Warden: Dorian''s curtain goes up once the harbour settles—check the breakwater first.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 1'
+    trigger: action
+    move: fixed
+    through: true
+  story: reboot_ch1
+- type: event
+  name: RB Gate Warden
+  at:
+  - 46
+  - 9
+  pages:
+  - commands:
+    - 'Gate Warden: Road north onto the Weavers'' Road stays closed till you''ve earned Saltmere''s Badge.'
+    - 'Gate Warden: Dorian''s curtain goes up once the harbour settles—check the breakwater first.'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: trainer_GENTLEMAN
+      dir: down
+  - commands:
+    - comment: 'Condition: badges >= 1'
+    - 'Gate Warden: First badge shining bright! Gate''s all yours—watch your footing across the Grey Saltings!'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: trainer_GENTLEMAN
+      dir: left
+  story: reboot_ch1

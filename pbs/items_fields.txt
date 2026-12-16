@@ -48,3 +48,13 @@ Flags = Fling_50
 Move = STRUGGLEBUG
 Description = While resisting, the user attacks the opposing Pokémon. This lowers the Sp. Atk stats of those hit.
 #-------------------------------
+#-------------------------------
+# Story key items (the story reboot). This file is installed as PBS/items_prismfall.txt.
+#-------------------------------
+[SALTMEREHARBOURKEY]
+Name = Harbour Office Key
+NamePlural = Harbour Office Keys
+Pocket = 8
+Price = 0
+Flags = KeyItem
+Description = The Saltmere Harbour Office's spare dockmaster key, signed over for the Tide Stone survey. It fits an old padlock somewhere on the Grey Saltings.

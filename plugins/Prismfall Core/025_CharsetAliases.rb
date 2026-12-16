@@ -24,6 +24,8 @@ module Prismfall
     #  no built map uses either sheet. A Sigrun or Marisol event is reached by name below.)
   }
   NAME_ALIASES = {
+    "Reid" => "REID", "Tessa" => "TESSA", "Mila" => "MILA", "Roman" => "ROMAN", "Ilana" => "ILANA",   # the reboot's cast
+    "Vex" => "VEX", "Solis" => "SOLIS", "Orin" => "ORIN", "Mina" => "MINA",
     "Dorian" => "DORIAN",  "Tamsin" => "TAMSIN",  "Marisol" => "MARISOL", "Voss" => "VOSS",
     "Aurelian" => "VOSS",  "Valen" => "VALEN",    "Rook" => "ROOK",       "Sahar" => "SAHAR",
     "Corvin" => "CORVIN",  "Brann" => "BRANN",    "Kaito" => "KAITO",     "Anja" => "ANJA",
