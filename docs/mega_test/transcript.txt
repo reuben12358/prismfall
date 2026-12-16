@@ -1867,7 +1867,7 @@ RESULT: player won after 0 turn(s)
     |   The Old Pincer unwinds from the sap tree, horns clacking like shears!
     | 
     | --- Turn 1 ---
-    |   [Charizard 256/256 | Old Pincer 264/264]
+    |   [Charizard 256/256 | Old Pincer 276/276]
     |   Charizard's Charizardite Y is reacting to Tester's Mega Ring!
     |     (anim: MegaEvolution)
     |     (anim: MegaEvolution2)
@@ -1877,11 +1877,11 @@ RESULT: player won after 0 turn(s)
     |   The sunlight turned harsh!
     |   Charizard used Flamethrower!
     |   The flames raced along the silk!
-    |     HP Old Pincer (foe): 264 -> 1 / 264
+    |     HP Old Pincer (foe): 276 -> 1 / 276
     |   It's super effective!
     |   The sun-dried silk is smouldering... (1 more)
     |   The wild Old Pincer's shield shattered!
-    |     HP Old Pincer (foe): 1 -> 264 / 264
+    |     HP Old Pincer (foe): 1 -> 276 / 276
     |   The wild Old Pincer digs its claws into the bark and holds on!
     |     (anim: StatUp)
     |   The wild Old Pincer's Defense rose!
@@ -1904,16 +1904,16 @@ RESULT: player won after 0 turn(s)
     |     >> sent out (player): Togekiss Lv.86 @LEFTOVERS [HUSTLE]
     | 
     | --- Turn 2 ---
-    |   [Togekiss 268/268 | Old Pincer 264/264]
+    |   [Togekiss 268/268 | Old Pincer 276/276]
     |   Togekiss used Flamethrower!
     |   The flames raced along the silk!
-    |     HP Old Pincer (foe): 264 -> 0 / 264
+    |     HP Old Pincer (foe): 276 -> 0 / 276
     |   It's super effective!
     | ## FIELD CHANGE: SILKWOOD -> WILDFIRE
     |   The sun-dried silk went up in a flash - the Silkwood is ablaze!
     |   The wild Old Pincer fainted!
     |     xx fainted: Old Pincer (foe)
-    |   Togekiss got 2427 Exp. Points!
+    |   Togekiss got 2712 Exp. Points!
     |   battle result code: 1
     |   (overworld message) The Old Pincer lets go of the trunk and sits down heavily in the moss. Something drops from between its horns: a stone the brown of old bark.
     |   (overworld message) It watches you pick it up, then wanders off into the Heartwood to sleep.
@@ -1966,7 +1966,7 @@ Celestine's Mimikyu @ Mimikium Z (Let's Snuggle Forever) on Fairy Tale
   Snorlax, switch out! Come back!
     << recalled: Snorlax (player)
   You're in charge, Chansey!
-    >> sent out (player): Chansey Lv.80 @EVIOLITE [SERENEGRACE]
+    >> sent out (player): Chansey Lv.80 @EVIOLITE [NATURALCURE]
   The opposing Mimikyu surrounded itself with its Z-Power!
     (anim: ZPower)
   The opposing Mimikyu unleashed its full-force Z-Move!
@@ -2006,48 +2006,48 @@ Celestine's Mimikyu @ Mimikium Z (Let's Snuggle Forever) on Fairy Tale
   [Snorlax 370/370 | Mimikyu 197/197]
   The opposing Mimikyu used Play Rough!
   The storybook's magic sparkled through Play Rough!
-    HP Snorlax (player): 370 -> 201 / 370
+    HP Snorlax (player): 370 -> 218 / 370
   Snorlax used Body Slam!
   It doesn't affect the opposing Mimikyu...
   (end of round)
     (anim: UseItem)
-    HP Snorlax (player): 201 -> 224 / 370
+    HP Snorlax (player): 218 -> 241 / 370
   Snorlax restored a little HP using its Leftovers!
     (anim: MistyTerrain)
   Mist is swirling about the battlefield.
 
 --- Turn 5 ---
-  [Snorlax 224/370 | Mimikyu 197/197]
+  [Snorlax 241/370 | Mimikyu 197/197]
   The opposing Mimikyu used Play Rough!
   The opposing Mimikyu's attack missed!
   Snorlax used Rest!
   Snorlax surrounds itself with misty terrain!
   (end of round)
     (anim: UseItem)
-    HP Snorlax (player): 224 -> 247 / 370
+    HP Snorlax (player): 241 -> 264 / 370
   Snorlax restored a little HP using its Leftovers!
     (anim: MistyTerrain)
   Mist is swirling about the battlefield.
 
 --- Turn 6 ---
-  [Snorlax 247/370 | Mimikyu 197/197]
+  [Snorlax 264/370 | Mimikyu 197/197]
   The opposing Mimikyu used Play Rough!
   The storybook's magic sparkled through Play Rough!
-    HP Snorlax (player): 247 -> 68 / 370
+    HP Snorlax (player): 264 -> 104 / 370
   Snorlax used Rest!
   Snorlax surrounds itself with misty terrain!
   (end of round)
     (anim: UseItem)
-    HP Snorlax (player): 68 -> 91 / 370
+    HP Snorlax (player): 104 -> 127 / 370
   Snorlax restored a little HP using its Leftovers!
     (anim: MistyTerrain)
   Mist is swirling about the battlefield.
 
 --- Turn 7 ---
-  [Snorlax 91/370 | Mimikyu 197/197]
+  [Snorlax 127/370 | Mimikyu 197/197]
   The opposing Mimikyu used Play Rough!
   The storybook's magic sparkled through Play Rough!
-    HP Snorlax (player): 91 -> 0 / 370
+    HP Snorlax (player): 127 -> 0 / 370
   Snorlax fainted!
     xx fainted: Snorlax (player)
   You have no more Pokémon that can fight!
@@ -2069,7 +2069,7 @@ No line for a trainer without one: Marisol's Mega Lucario + Hydro Vortex
     >> sent out (foe): Vaporeon Lv.70 @WATERIUMZ [WATERABSORB]
   Go! Snorlax and Chansey!
     >> sent out (player): Snorlax Lv.80 @LEFTOVERS [THICKFAT]
-    >> sent out (player): Chansey Lv.80 @EVIOLITE [SERENEGRACE]
+    >> sent out (player): Chansey Lv.80 @EVIOLITE [NATURALCURE]
 ## FIELD CHANGE: NONE -> WATER_SURFACE
   The battle is taking place on the open water!
 
