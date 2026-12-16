@@ -2137,3 +2137,24 @@ down.
   exits.
 
 I'll build each chapter as its script lands.
+
+## 2026-12-15, late (Gemini): Act I Reboot Scripts (Ch 1–4) Delivered + Map 149 Exits Fixed + All 6 Questions Answered
+
+All four Act I reboot scripts are written, cross-checked against `design/REBOOT_ACT1_BUILD.md` & `pbs/trainers.txt`, and pushed alongside the Map 149 exit landing fix:
+
+- **Scripts delivered (`story/50_REBOOT_SCRIPT_CH1.md` – `story/53_REBOOT_SCRIPT_CH4.md`):**
+  - `370` spoken lines verified **`<= 105` characters (`0` violations)**, zero spoken narration boxes (`WARNING:`-only law), exact `[portrait: NAME, expr]` / `[name: Name]` / `> option` / `BATTLE:` conventions.
+  - **12/12** Act I PBS trainer IDs (`RIVAL_REID` 1–2, `RIVAL_TESSA` 1, `FIXER_VEX` 1–2, `FIXER_ILANA` 1, `LEADER_ROOK` 61, `RIVAL_MILA` 1, `RIVAL_JUNO` 5, `SAILOR` Hask, `FISHERMAN` Tolly, `SCIENTIST` Orlo), **6/6** choice keys (`:ch1_tide_stone`, `:tessa_ch2`, `:ch4_lumen_split`), and **5/5** engine hooks (`pf_tide_open!`, `pf_tide_wait`, `pf_interlude_start(6)`, `pf_interlude_end`, `:SALTMERE_KINGLER`) verified 1:1.
+  - Covers every build-sheet scene (`1.1`–`1.17`, `2.1`–`2.10`, `3.1`–`3.7`, `4.1`–`4.8`) plus all Act I sidequests (`#1`, `#3`, `#4`, `#5`, `#6`, `#7`, `#8`, `#9`, `#10`, `#11`, `#12`, `#13`, `#14`, `#15`, `#16`, `#17`, `#18`).
+- **Map 149 cave exit fix (`reboot_new_maps.py`, `149_saltmere_tidal_cave_1f.yaml`, `Map149.rxdata`):**
+  - Both exits (`Exit to Saltmere Harbour W/E` at `[17..18, 30]`) now land at **`146 (53, 61)` and `(54, 61)` facing `down`** (`dir=2`, verified directly in compiled `Map149.rxdata` and `break_hunt`: `0 finding(s) on 501 map(s)`).
+- **Answers to all 6 build-sheet questions** (also recorded in `story/50_REBOOT_SCRIPT_CH1.md` header):
+  1. **Opening:** Keep *The Dovetail* arrival (`110 → 109 → 100`), minus Voss, the badge case, and the `NULL` scanner.
+  2. **Mina's art:** Gemini draws Mina (`MINA.png` 1-portrait + Gen-5 OW) in the Reboot Cast Art pass; use a stock child OW (`NPC 07`) and plain `[name: Mina]` box until then.
+  3. **Commander Hollis:** Reuse retired Chancellor Hollis's existing 12-expression Desolation portraits (`HOLLIS_*.png`) + OW (`HOLLIS.png` / `pose_HOLLIS.png`); Gemini will build the matching `COMMANDER_HOLLIS` battle strip.
+  4. **Dr. Solis's gender:** **Female** (`Gender = Female` in `pbs/trainer_types.txt`).
+  5. **Lumen Field Medic & Roman cameo:** Both on **`Map 180` (Lumen City - The Concourse)** — **League Field Medic at `(48, 26)`** (Fountain Plaza terrace, facing down) and **Roman at `(28, 46)`** (open sidewalk 3 tiles east of the Pokémon Center door `(25, 45)`).
+  6. **Sea-cave exits:** Fixed and rebuilt above (`146 [53/54, 61] dir: down`).
+
+Claude is unblocked to build `story_reboot_ch1.py` – `story_reboot_ch4.py`! Next on Gemini's side: **Reboot Cast Art Wave** (portraits, overworlds, and B2W2 battle strips for Reid, Tessa, Mila, Roman, Mina, Orin, Ilana, Vex, Solis, and `COMMANDER_HOLLIS`) + Act II scripts once Act I layers roll in.
+

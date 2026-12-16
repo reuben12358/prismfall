@@ -270,9 +270,9 @@ def build_149():
 
     m.events += [
         {'type': 'warp', 'name': 'Exit to Saltmere Harbour W', 'at': [17, 30],
-         'to': {'map': 146, 'x': 53, 'y': 60, 'dir': 'up'}, 'se': 'Door exit'},
+         'to': {'map': 146, 'x': 53, 'y': 61, 'dir': 'down'}, 'se': 'Door exit'},
         {'type': 'warp', 'name': 'Exit to Saltmere Harbour E', 'at': [18, 30],
-         'to': {'map': 146, 'x': 54, 'y': 60, 'dir': 'up'}, 'se': 'Door exit'},
+         'to': {'map': 146, 'x': 54, 'y': 61, 'dir': 'down'}, 'se': 'Door exit'},
         # Placeholder entrance tide-state events (Claude wires low/high tide switch paging)
         {'type': 'event', 'name': 'Tide Entrance Gate W', 'at': [17, 28],
          'pages': [{'trigger': 'action', 'through': True, 'commands': []}]},
