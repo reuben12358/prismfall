@@ -17,6 +17,10 @@ Warden Seals: C 4, B 8, A 12, S 16). These are the one-off Pokemon on the maps:
   546 / 547 Thistledown Manor   the ghosts that come out for a fluffed line (Gastly, Misdreavus, Duskull) and the attic
                                 Greavard are fights, not catches, before their lines' floors (12, 8, 12, 8)
   688 Echo Coliseum             the Bleed-Touched Timburr (Conkeldurr's line, A) likewise before the 12th seal
+  547 Thistledown Manor         Dame Rosamund's teacup Sinistea (Polteageist, A) is promised, not handed over:
+                                pf_event_gift(:EL_SINISTEA) sends it on with the 12th seal (the registry's :floor, Trials
+                                006). The Understudy Eevee on 154 is the same, in gen_playhouse.py (the build regenerates
+                                that spec, so a layer edit there wouldn't last).
 
 Each edit only adds the gate around the owners' own lines. Runs after every other story layer (the name sorts last),
 finds the text wherever it is on the map, and a second run changes nothing. Floors that moved (the 2026-12-14 gym
@@ -171,6 +175,32 @@ def patch_scripts(mid, name, reps):
     return save(path, chunks, i, doc, changed)
 
 
+TEACUP_OLD = 'A chipped teacup rattles out of a costume trunk and follows you. It wants to see the second act.'
+TEACUP_NEW = 'A chipped teacup rattles out of a costume trunk and trundles after you, as far as the stage.'
+
+
+def patch_texts(mid, name, reps):
+    """plain text commands (strings in any command list) of the named event"""
+    path, chunks, i, doc = load(mid)
+    evs = doc.get('events') or []
+    changed = set()
+
+    def walk(node, ei):
+        if isinstance(node, list):
+            for k, v in enumerate(node):
+                if isinstance(v, str):
+                    for old, new in reps:
+                        if v == old:
+                            node[k] = new; changed.add(ei)
+                else:
+                    walk(v, ei)
+        elif isinstance(node, dict):
+            for v in node.values(): walk(v, ei)
+    for ei, ev in enumerate(evs):
+        if ev.get('name') == name: walk(ev.get('pages') or [], ei)
+    return save(path, chunks, i, doc, changed)
+
+
 MANOR = [(546, 'Scene 1', 'GASTLY', 13, 12), (546, 'Scene 2', 'MISDREAVUS', 13, 8), (546, 'Scene 3', 'DUSKULL', 13, 12),
          (547, 'Greavard', 'GREAVARD', 16, 8), (688, 'Bleed-Touched Timburr (Lv 42)', 'TIMBURR', 42, 12)]
 
@@ -209,6 +239,8 @@ def main():
         n += patch_scripts(mid, name, [(call, 'setBattleRule("disablePokeBalls") if $player.badge_count < %d   # line floor\n%s' % (floor, call))])
     n += patch_scripts(685, GUARDIAN, [('  WildBattle.start(:SABLEYE, 44)\n',
                                         '  setBattleRule("disablePokeBalls") if $player.badge_count < 12\n  WildBattle.start(:SABLEYE, 44)\n')])
+    n += patch_scripts(547, 'Dame Rosamund', [('pbAddPokemon(:SINISTEA, 14)', 'pf_event_gift(:EL_SINISTEA)')])
+    n += patch_texts(547, 'Dame Rosamund', [(TEACUP_OLD, TEACUP_NEW)])
     print('story_zzz_strength_floors: %d event(s) changed' % n)
 
 

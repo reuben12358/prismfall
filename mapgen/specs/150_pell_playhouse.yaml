@@ -3277,11 +3277,7 @@ events:
       - '\pf[DORIAN,happy]Dorian: And one more gift, from the whole company. Forty auditions. Never cast. A tragedy in a ruff.'
       - '\pf[DORIAN,neutral]Dorian: You came off that ferry with no color at all, I hear, and this one''s never picked one
         either. You two are a matched set.'
-      - script: 'pkmn = Pokemon.new(:EEVEE, 10)
-
-          pkmn.name = "Understudy"
-
-          pbAddPokemon(pkmn)'
+      - script: pf_event_gift(:EL_UNDERSTUDY)
       - switch:
         - CH3_UNDERSTUDY_GOT
         - true

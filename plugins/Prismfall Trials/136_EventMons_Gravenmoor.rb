@@ -9,6 +9,10 @@
 em = Prismfall::EventMons
 
 em.register(:CH15_SLEDGE, { :species => :FRIGIBAX, :level => 35, :ability => :THERMALEXCHANGE, :kind => :gift, :chapter => 15,
+  :floor => 16, :badges => 16,   # Baxcalibur is S (Act V): promised on the Rimed Sands, it comes with the 16th seal
+  :promise => "Sled-runner: Not today, mind. It's sulking about the glacier. I'll put it on a sledge to you when it stops.",
+  :arrives => "A sledge-crate from the Skaldfast convoy. The note: \"Stopped sulking. Started pulling at the door. Yours.\" " \
+              "Sledge climbs out and glares at the weather.",
   :nickname => "Sledge", :nature => :ADAMANT, :ivs => 25, :moves => [:ICICLESPEAR, :DRAGONCLAW, :BITE, :FOCUSENERGY],
   :obtain_text => "the Skaldfast convoy",
   :map => 920, :where => "the Rimed Sands trench-head", :trigger => "Walk Marisol's sledges through the Steamline (:war_convoy relief or arms)",

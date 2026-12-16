@@ -172,3 +172,23 @@ Left as they are:
 
 The scan is `python3 -I tools/audit/trainer_bands.py` (`--all` lists every trainer). It reads the built maps, so
 re-run it after a rebuild or a cap change. After this pass it flags none of 469 trainers.
+
+## 2026-12-15, night: gifts meet you in your band; early gifts are promised
+- **The band floor** (`plugins/Prismfall Trials/006_Trials_EventMons.rb`, `EventMons.level_floor`): a gift, a catchable
+  event fight, an event boss and a Pokémon that joins after one arrive at their listed level or the last Warden's cap
+  − 3, whichever is higher (the same floor as the wild tables, `design/WORLD.md` s3). The 12-14 strength floors had moved
+  many gift quests late without moving their levels (Joltik Lv 22 at 8 seals, Timburr Lv 24 at 12). Eggs and entries
+  with `:fixed_level` keep theirs. Seals 1 / 8 / 12 / 18 give floors 22 / 52 / 67 / 87.
+- **Promised gifts** (`:floor`, `:promise`, `:arrives`): a gift the story gives before its line's act plays its scene,
+  is promised, and arrives with the seal that allows it, to the party or the PC
+  (`:prismfall_badge_awarded`). These were the four Revision 27 left over:
+
+| Gift | Scene | Line floor | Arrives |
+|---|---|---|---|
+| Tandemaus "Plus-One" (`EL_TANDEMAUS`) | the crate woman, Ferrow's quay | 8 (Maushold, B) | a parcel from Saltmere |
+| Eevee "Understudy" (`EL_UNDERSTUDY`) | Dorian's badge, 154 | 12 (the Eeveelutions, A) | a hatbox from the Playhouse |
+| Sinistea (`EL_SINISTEA`) | Dame Rosamund's trunk, 547 | 12 (Polteageist, A) | wrapped in a Thistledown programme |
+| Frigibax "Sledge" (`CH15_SLEDGE`) | the Skaldfast convoy, 920 | 16 (Baxcalibur, S) | a sledge-crate |
+
+- **Quests moved to their line's floor:** the Beauty Contest (Feebas, Milotic A) at 12 seals; the Painted Slab
+  (Galarian Yamask) at 8.

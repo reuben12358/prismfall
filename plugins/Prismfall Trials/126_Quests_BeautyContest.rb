@@ -17,7 +17,7 @@ em.register(:ZE_BEAUTY_FEEBAS, {
   :species => :FEEBAS, :level => 24, :ability => :ADAPTABILITY, :nature => :CALM, :ivs => 25,
   :moves => [:TACKLE, :MIRRORCOAT, :DRAGONBREATH, :CONFUSERAY], :item => :PRISMSCALE,
   :obtain_text => "the Exchange's back room, Lumen City",
-  :kind => :gift, :badges => 3, :chapter => 5, :map => 194, :where => "the Prize Exchange floor, Lumen City",
+  :kind => :gift, :badges => 12, :chapter => 5,   # Milotic is A: the contest opens at its line's floor :map => 194, :where => "the Prize Exchange floor, Lumen City",
   :quest => :ZE_BEAUTY_CONTEST, :stub => true,
   :why => "A beauty contest's prize: the Pokemon nobody rates until beauty turns it into Milotic, holding the Prism Scale " \
           "that does it in a trade. The joke is Keynes's: a beauty contest you win by guessing what everyone else will find beautiful."
@@ -26,7 +26,7 @@ em.register(:ZE_BEAUTY_FEEBAS, {
 tr.quest(:ZE_BEAUTY_CONTEST, {
   :trial => :ZENITH, :title => "The Beauty Contest", :giver => "the Assessor", :map => 194,
   :where => "the back room of the Prize Exchange floor (Lumen City, Council Ward)",
-  :rank => 1, :points => 3, :rec_level => 26, :chapter => 5, :unlock => "badges >= 3", :board => false, :stub => true,
+  :rank => 1, :points => 3, :rec_level => 70, :chapter => 5, :unlock => "badges >= 12", :board => false, :stub => true,
   :tags => [:minigame, :event_mon, :numbers],
   :summary => "The Exchange's regulars play a number game in the back room: guess 0.8 of everyone's average. " \
               "The Assessor keeps a prize for whoever outlasts them.",

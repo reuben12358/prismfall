@@ -8,7 +8,18 @@
 #   :field => :MEADOW, :can_run => false, :catchable => true, :on_ko => :retry,
 #   :boss => { :bars => 2, :stat_mults => {...}, :breaks => {...} },   # :kind :boss
 #   :joins => { :level => 12 },  # after a boss win the (stripped) Pokemon joins
-#   :variants => { :sea => { :moves => [...] } } })
+#   :variants => { :sea => { :moves => [...] } },
+#   :floor => 12, :promise => "...", :arrives => "...",   # a gift whose line comes later (below)
+#   :fixed_level => true })      # keep :level even under the segment's band (below)
+#
+# Levels (Claude, 2026-12-15; balance is ours): a listed :level is a floor. A gift, a catch, a boss and a Pokemon that
+# joins meet you in the band of the segment you are in: no lower than the last Warden's cap - 3 (design/WORLD.md s3, the
+# encounter validator's floor). A quest done late, or one whose line opened later (the 12-14 strength floors), no
+# longer hands over a Pokemon forty levels behind the party. Eggs keep theirs.
+#
+# :floor (Warden seals) is the line's floor from design/line_floors.json, for a gift the story gives before its line's
+# act. The scene plays as written, but the Pokemon is promised (:promise, said at the hand-over) and arrives with the
+# seal that allows it (:arrives, said then; to the party, or the PC when it is full).
 # Event usage:
 #   pf_event_battle(:ID)  -> :caught / :won / :lost / :fled   (also stores status)
 #   pf_event_gift(:ID[, :variant])  -> true if added
@@ -28,6 +39,19 @@ module Prismfall
       return value
     end
 
+    # The segment's band starts at the last Warden's cap - 3 (none before the first seal).
+    def self.level_floor
+      return 0 if !$player || !defined?(Prismfall::GYMS)
+      idx = Prismfall.next_gym_index
+      prev = idx.nil? ? Prismfall::GYMS[-1][:cap] : (idx > 0 ? Prismfall::GYMS[idx - 1][:cap] : nil)
+      return prev ? prev - 3 : 0
+    end
+
+    def self.floored_level(d, level)
+      return level if d[:kind] == :egg || d[:fixed_level]
+      return [level.to_i, level_floor].max
+    end
+
     # Value or difficulty Hash ({ :CASUAL => 9, :STANDARD => 10, :HARD => 12, :default => 10 }) or proc.
     def self.resolve(v)
       v = v.call if v.is_a?(Proc)
@@ -43,7 +67,7 @@ module Prismfall
       raise ArgumentError, "Unknown event mon #{id.inspect}" if !d
       d = d.merge((d[:variants] || {})[variant] || {}) if variant
       d = d.merge(overrides) if overrides
-      pkmn = Pokemon.new(d[:species], resolve(d[:level]) || 5)
+      pkmn = Pokemon.new(d[:species], floored_level(d, resolve(d[:level]) || 5))
       pkmn.form = d[:form] if d[:form]
       pkmn.makeMale if d[:gender] == 0
       pkmn.makeFemale if d[:gender] == 1
@@ -80,7 +104,13 @@ module Prismfall
     def self.gift(id, variant = nil)
       d = get(id)
       raise ArgumentError, "Unknown event mon #{id.inspect}" if !d
-      return false if [:gifted, :joined, :caught].include?(status(id))
+      return false if [:gifted, :joined, :caught, :promised].include?(status(id))
+      if d[:floor] && Prismfall.badge_count < d[:floor]
+        pbMessage(_INTL(d[:promise])) if d[:promise]
+        set_status(id, :promised)
+        (Prismfall::Trials.store[:event_mon_variants] ||= {})[id.to_sym] = variant if variant
+        return false
+      end
       pkmn = build(id, variant)
       if d[:kind] == :egg
         egg = pbGenerateEgg(pkmn.species, _INTL(d[:obtain_text] || "A gift"))
@@ -100,6 +130,26 @@ module Prismfall
       end
       set_status(id, :gifted) if ok
       return ok
+    end
+
+    # Promised gifts whose seal has come: each arrives (party, else the PC) with its :arrives line.
+    def self.deliver_promised
+      return 0 if !$player
+      n = 0
+      ids.each do |id|
+        next if status(id) != :promised
+        d = get(id)
+        next if d[:floor] && Prismfall.badge_count < d[:floor]
+        variant = (Prismfall::Trials.store[:event_mon_variants] || {})[id.to_sym]
+        pkmn = build(id, variant)
+        boxed = $player.party_full?
+        next if !pbAddPokemonSilent(pkmn)
+        set_status(id, :gifted)
+        pbMessage(_INTL(d[:arrives])) if d[:arrives]
+        pbMessage(_INTL("{1} was sent to the PC.", pkmn.name)) if boxed
+        n += 1
+      end
+      return n
     end
 
     #---------------------------------------------------------------------------
@@ -130,7 +180,7 @@ module Prismfall
       if defined?(Prismfall::Bosses) && d[:boss]
         bid = "EVENT_#{id}".to_sym
         if !Prismfall::Bosses.exists?(bid)
-          Prismfall::Bosses.register(bid, d[:boss].merge(:species => d[:species], :level => d[:level],
+          Prismfall::Bosses.register(bid, d[:boss].merge(:species => d[:species], :level => floored_level(d, resolve(d[:level])),
                                                          :field => d[:field], :can_lose => true))
         end
         pkmn = Prismfall::Bosses.create_pokemon(bid)
@@ -194,3 +244,7 @@ end
 def pf_event_battle(id);              return Prismfall::EventMons.battle(id);        end
 def pf_event_gift(id, variant = nil); return Prismfall::EventMons.gift(id, variant); end
 def pf_event_mon(id);                 return Prismfall::EventMons.status(id);        end
+
+# A promised gift arrives with the seal that allows it.
+EventHandlers.add(:prismfall_badge_awarded, :promised_event_mons,
+  proc { |_n| Prismfall::EventMons.deliver_promised })

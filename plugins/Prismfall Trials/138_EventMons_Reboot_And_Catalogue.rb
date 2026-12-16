@@ -51,7 +51,7 @@ em.register(:AS_BOSS_HAXORUS, {
 em.register(:PD_MANKEY,       { :species => :MANKEY,     :level => 14, :ability => :DEFIANT,      :kind => :gift, :chapter => 1, :badges => 8, :map => 521, :where => "Hale's Bramble", :trigger => "Complete Orchard Troop", :why => "Calmed down after a fresh Pecha Berry and Kaito's breathing stance." })
 em.register(:PD_SNOM,         { :species => :SNOM,       :level => 26, :ability => :ICESCALES,    :kind => :gift, :chapter => 3, :badges => 1, :map => 524, :where => "Gossamer Wood", :trigger => "Complete Frost-Dew Cluster", :why => "Grew shimmering crystalline spikes from Glasswood frost." })
 em.register(:PD_WAILMER,      { :species => :WAILMER,    :level => 32, :ability => :WATERVEIL,    :kind => :gift, :chapter => 4, :badges => 2, :map => 160, :where => "Ebbmouth Harbour", :trigger => "Complete The Stalled Pod", :why => "Bounced three feet into the air once the Ebb sluice opened." })
-em.register(:PD_GALAR_YAMASK, { :species => :YAMASK,     :level => 44, :form => 1, :ability => :WANDERINGSPIRIT, :kind => :gift, :chapter => 7, :badges => 4, :map => 200, :where => "Duneholt Ruins", :trigger => "Complete The Painted Slab", :why => "Bound to a mended Duneholt fresco." })
+em.register(:PD_GALAR_YAMASK, { :species => :YAMASK,     :level => 44, :form => 1, :ability => :WANDERINGSPIRIT, :kind => :gift, :chapter => 7, :badges => 8, :map => 200, :where => "Duneholt Ruins", :trigger => "Complete The Painted Slab", :why => "Bound to a mended Duneholt fresco." })
 
 # 15 Multi-Bar Post-Game Tier 2 & Tier 3 Legendary Bosses (:catch => :last_bar, unlocked after S160)
 pg_legend = lambda do |id, species, level, field, where, quest, intro, bars = nil, extra = {}|

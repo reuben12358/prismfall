@@ -263,7 +263,7 @@ def main():
            "(The troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.)",
            say('DORIAN', 'happy', "And one more gift, from the whole company. Forty auditions. Never cast. A tragedy in a ruff."),
            say('DORIAN', 'neutral', "You came off that ferry with no color at all, I hear, and this one's never picked one either. You two are a matched set."),
-           {'script': 'pkmn = Pokemon.new(:EEVEE, 10)\npkmn.name = "Understudy"\npbAddPokemon(pkmn)'},
+           {'script': 'pf_event_gift(:EL_UNDERSTUDY)'},   # promised: sent with the 12th seal (Eevee's line floor; Trials 133)
            {'switch': ['CH3_UNDERSTUDY_GOT', True]},
            say('DORIAN', 'happy', "Rehearsal at the Lantern Theatre this afternoon, opening night at eight. Come to both. Bring Juno. Bring everyone."),
            {'selfswitch': ['A', True]}]

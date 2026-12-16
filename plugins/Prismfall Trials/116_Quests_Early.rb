@@ -77,10 +77,11 @@ tr.quest(:EL_STOWAWAYS, {
       "The mice tumble out of your sleeve and run straight up the woman's coat.",
       [:CRATE_WOMAN, :happy, "There you are! Oh, you horrible things. You stink of customs."],
       [:CRATE_WOMAN, :neutral, "...The Saltmere Harbour Office has one of those machines too. Penny, it's called. It counts everything that comes in."],
-      [:CRATE_WOMAN, :sad, "I can't keep them. They're unlisted. They'd go back."],
-      [:CRATE_WOMAN, :neutral, "You're unlisted too, I hear. NULL. So nobody's counting you. Take them. They've already picked you; they were in your sleeve before you asked."],
+      [:CRATE_WOMAN, :sad, "I can't keep them. They're unlisted. If Penny counts them, they go back on a boat that isn't coming."],
+      [:CRATE_WOMAN, :neutral, "You're unlisted too, I hear. NULL. Nobody's counting you. They've picked you; they were in your sleeve before you asked."],
+      [:CRATE_WOMAN, :neutral, "Not yet, though. Look at them. They'd fit in a thimble, and the roads are all Harbour Offices."],
+      [:CRATE_WOMAN, :happy, "I'll keep them in the teapot till they're bigger, and send them on. They'll find you. They found you once."],
       { :gift => :EL_TANDEMAUS },
-      [:CRATE_WOMAN, :happy, "Two of them, one Poke Ball. They say that's how this kind works. Don't ask me. I'm a tea service."],
       { :complete => true }
     ]
   }

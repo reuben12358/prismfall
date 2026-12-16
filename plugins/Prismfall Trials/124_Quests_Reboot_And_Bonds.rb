@@ -673,7 +673,7 @@ pf_reboot_simple_quest(tr, :CB_JUNO_KESTREL_2, {
 # 18. PD_RUNERIGUS_SLAB (Act II, Ch7 — Ossarian Archivist)
 pf_reboot_simple_quest(tr, :PD_RUNERIGUS_SLAB, {
   :trial => :OSSARIA, :title => "The Painted Slab", :giver => "Ossarian Archivist", :map => 200, :where => "Duneholt Ruins",
-  :rank => 2, :points => 2, :rec_level => 46, :chapter => 7, :unlock => "badges >= 4", :tags => [:lore, :event_mon],
+  :rank => 2, :points => 2, :rec_level => 56, :chapter => 7, :unlock => "badges >= 8", :tags => [:lore, :event_mon],
   :summary => "Piece together a painted clay tablet in Duneholt's ruins without waking its ancient wrath.",
   :steps => { :ask => "Fit the three red-ochre clay fragments together gently." },
   :reward => { :pokemon => :PD_GALAR_YAMASK, :items => [[:SOFTSAND, 1]] }

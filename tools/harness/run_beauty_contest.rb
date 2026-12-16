@@ -200,7 +200,7 @@ section("4. The quest, through the scene script")
 Harness.new_game_state
 $prismfall = Prismfall::SaveState.new
 Prismfall.record_starter(:CHARMANDER) if Prismfall.respond_to?(:record_starter)
-$player.badges = Array.new(3, true)
+$player.badges = Array.new(12, true)   # the contest opens at Milotic's line floor (12 seals, 2026-12-15)
 tr = Prismfall::Trials
 def scene(quest, name, answers)
   tr = Prismfall::Trials
@@ -240,7 +240,7 @@ until won || seed > 20
 end
 fb = $player.party.find { |p| p.species == :FEEBAS }
 check("Following the room wins (#{won && won[:rounds]} rounds, #{seed} game(s)): the quest completes and Feebas joins with the Prism Scale",
-      won && tr.done?(:ZE_BEAUTY_CONTEST) && fb && fb.item_id == :PRISMSCALE && fb.ability_id == :ADAPTABILITY && fb.level == 24,
+      won && tr.done?(:ZE_BEAUTY_CONTEST) && fb && fb.item_id == :PRISMSCALE && fb.ability_id == :ADAPTABILITY && fb.level == [24, Prismfall::EventMons.level_floor].max,
       [won, tr.state(:ZE_BEAUTY_CONTEST), fb && [fb.item_id, fb.ability_id, fb.level]].inspect)
 text = TRANSCRIPT.join("\n")
 check("The host says the rules, every round's numbers and target, the knock-outs and every new rule (no narration boxes)",

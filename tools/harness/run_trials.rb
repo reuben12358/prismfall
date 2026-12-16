@@ -335,6 +335,7 @@ em.ids.each do |id|
   end
   next if !d.key?(:badges)
   real = paths.empty? ? d[:badges] : paths.min
+  real = [real, d[:floor]].max if d[:floor]                # a promised gift arrives with its line's floor (Trials 006)
   next if d[:kind] == :battle && d[:catchable] == false   # a spar hands nothing over
   badge_errors << "#{id}: declared :badges #{d[:badges]}, quest data gives #{real} (#{paths.uniq.inspect})" if !paths.empty? && real != d[:badges]
   sp = GameData::Species.get_species_form(d[:species], d[:form] || 0)
@@ -353,6 +354,10 @@ check("Revision 16: no event Pokemon is a type answer to the next #{horizon} War
 early = em.ids.count { |id| !em.get(id)[:stub] && (em.get(id)[:chapter] || 99) <= 2 }
 check("at least 8 event Pokemon in Chapters 0-2", early >= 8, "#{early}")
 check("at least 40 event Pokemon in all", em.ids.length >= 40, "#{em.ids.length}")
+# A gift meets you in the band of the segment you are in: its listed level or the last Warden's cap - 3, the higher
+# (Trials 006, 2026-12-15).
+lv_band = lambda { |listed| [listed, Prismfall::EventMons.level_floor].max }
+
 
 #-------------------------------------------------------------------------------
 section("2. The Little Crucible: offer -> 3-bout gauntlet -> boss -> join -> reward")
@@ -378,7 +383,7 @@ if tr.state(:AS_LITTLE_CRUCIBLE) != :done   # a lost bout: heal and retry like a
 end
 litleo = $player.party.find { |p| p.isSpecies?(:LITLEO) }
 check("quest done", tr.state(:AS_LITTLE_CRUCIBLE) == :done, tr.state(:AS_LITTLE_CRUCIBLE))
-check("Cinderpaw (Litleo) joined at Lv 19 with Moxie", litleo && litleo.level == 19 && litleo.ability_id == :MOXIE,
+check("Cinderpaw (Litleo) joined at Lv 19 with Moxie", litleo && litleo.level == lv_band.call(19) && litleo.ability_id == :MOXIE,
       litleo ? "#{litleo.name} Lv#{litleo.level} #{litleo.ability_id}" : "no Litleo")
 check("event mon status :joined", em.status(:AS_LITLEO) == :joined, em.status(:AS_LITLEO))
 check("reward money +1200 (plus the three trainers' prize money)", $player.money - money0 >= 1200, "+#{$player.money - money0}")
@@ -433,7 +438,7 @@ check("at 12 seals Marguerite has him ready", tr.state(:EL_BRUSH_COMES_HOME) == 
 scene(:EL_BRUSH_COMES_HOME, :home)
 brush = find_brush.call
 check("Smeargle 'Brush' joins with the earth palette (no Fire or Grass palette)",
-      brush && brush.hasMove?(:MUDSLAP) && brush.hasMove?(:SKETCH) && !brush.hasMove?(:EMBER) && brush.level == 70,
+      brush && brush.hasMove?(:MUDSLAP) && brush.hasMove?(:SKETCH) && !brush.hasMove?(:EMBER) && brush.level == lv_band.call(70),
       brush ? "#{brush.level} #{brush.moves.map(&:id).inspect}" : "none")
 $player.badges = saved_b
 scene(:EL_FIRST_LESSON, :offer, ["I'll try."])
@@ -457,7 +462,7 @@ check("Last Plank: three planks -> :finish", tr.at?(:EL_LAST_PLANK, :finish), tr
 talk.call(:BERTH_TIMBURR)
 plank = ($player.party + $PokemonStorage.boxes.flat_map { |b| b.pokemon.compact }).find { |p| p.isSpecies?(:TIMBURR) }
 check("Last Plank done via pf_trial_talk after Badge 12; Timburr 'Plank' Lv 24 has Mach Punch",
-      tr.done?(:EL_LAST_PLANK) && plank && plank.hasMove?(:MACHPUNCH) && plank.level == 24, plank ? "#{plank.name} Lv#{plank.level}" : "none")
+      tr.done?(:EL_LAST_PLANK) && plank && plank.hasMove?(:MACHPUNCH) && plank.level == lv_band.call(24), plank ? "#{plank.name} Lv#{plank.level}" : "none")
 talk.call(:BERTH_TIMBURR)
 check("after completion the berth event falls back to its idle line", TRANSCRIPT.last.include?("hammers a plank"), TRANSCRIPT.last)
 $player.badges = Array.new(18) { |i| i < 2 }   # back to the Chapter 2-4 leg (the plank needed 12)
@@ -477,7 +482,7 @@ check("Ebbmouth mast: nothing before Badge 3", !tr.talk_ready?(:EBB_MAST))
 $player.badges = Array.new(18) { |i| i < 3 }
 talk.call(:EBB_MAST)
 mast = all_mons.call.find { |p| p.isSpecies?(:WATTREL) && p.name == "Mast" }
-check("Ebbmouth mast after Badge 3: Wattrel 'Mast' Lv 20 joins", mast && mast.level == 20, mast ? "Lv#{mast.level}" : "none")
+check("Ebbmouth mast after Badge 3: Wattrel 'Mast' Lv 20 joins", mast && mast.level == lv_band.call(20), mast ? "Lv#{mast.level}" : "none")
 check("the mast event then falls back to its idle line", !tr.talk_ready?(:EBB_MAST))
 # The Scarecrow Walks: a Chapter 1 spar that can't be caught; the catchable rematch opens at Badge 2
 $player.badges = Array.new(18, false)
@@ -898,7 +903,7 @@ check("no healing between bouts: each bout starts with the HP the last one ended
 check("gauntlet won: 'The Eevee Octave' done, S177 EEVEE_OCTAVE_DONE on", tr.done?(:CR_OCTAVE) && $game_switches[177], tr.state(:CR_OCTAVE))
 eevee = $player.party.find { |p| p.isSpecies?(:EEVEE) } || ($PokemonStorage && $PokemonStorage.boxes.flat_map { |b| b.pokemon.compact }.find { |p| p.isSpecies?(:EEVEE) })
 check("reward: an Eevee (Lv 70, Last Resort) + the Eevium Z, and no separate ring (SPINE Rev 23: the Warden's ring wakes it)",
-      eevee && eevee.level == 70 && eevee.hasMove?(:LASTRESORT) && $bag.has?(:EEVIUMZ) && !$bag.has?(:ZPOWERRING),
+      eevee && eevee.level == lv_band.call(70) && eevee.hasMove?(:LASTRESORT) && $bag.has?(:EEVIUMZ) && !$bag.has?(:ZPOWERRING),
       eevee ? "#{eevee.name} Lv#{eevee.level}" : "no Eevee")
 check("Crownhaven points from Carol (4) + the Octave (5)", tr.points(:CROWNHAVEN) >= 9, tr.points(:CROWNHAVEN))
 # The reward in use: the player's new Eevee with the Eevium Z on the Grand Stage.
@@ -1023,8 +1028,18 @@ check("after the starter: the crate came open at the gate -> step :find", tr.at?
 otalk(:STOWAWAY_MICE, ["Scoop them up."])
 otalk(:CRATE_WOMAN)
 mice = all_mons9.call.find { |p| p.isSpecies?(:TANDEMAUS) }
-check("Two Unlisted done: Tandemaus 'Plus-One' Lv 6 with Pickup, 0 badges", tr.done?(:EL_STOWAWAYS) && mice && mice.level == 6 &&
-      mice.ability_id == :PICKUP && mice.name == "Plus-One", mice ? "#{mice.name} Lv#{mice.level} #{mice.ability_id}" : "none")
+check("Two Unlisted done at 0 badges: the mice are promised, not handed over (Maushold's line floor is 8 seals)",
+      tr.done?(:EL_STOWAWAYS) && mice.nil? && Prismfall::EventMons.status(:EL_TANDEMAUS) == :promised,
+      "#{tr.state(:EL_STOWAWAYS)} #{Prismfall::EventMons.status(:EL_TANDEMAUS).inspect} #{mice ? mice.level : 'none'}")
+badges9.call(7)
+check("no parcel before the 8th seal", Prismfall::EventMons.deliver_promised == 0 && Prismfall::EventMons.status(:EL_TANDEMAUS) == :promised)
+badges9.call(8)
+delivered = Prismfall::EventMons.deliver_promised
+mice = all_mons9.call.find { |p| p.isSpecies?(:TANDEMAUS) }
+check("the 8th seal: the parcel from Saltmere, Tandemaus 'Plus-One' with Pickup at the band (Lv #{lv_band.call(6)})",
+      delivered == 1 && mice && mice.level == lv_band.call(6) && mice.ability_id == :PICKUP && mice.name == "Plus-One" &&
+      Prismfall::EventMons.status(:EL_TANDEMAUS) == :gifted, mice ? "#{mice.name} Lv#{mice.level} #{mice.ability_id}" : "none")
+badges9.call(0)
 
 # --- Ch2: The Crown in the Sand (boss Sandygast) ---------------------------------------
 $game_switches[108] = false
@@ -1045,7 +1060,7 @@ $player.party = [mk(:IVYSAUR, 22, [:RAZORLEAF, :TAKEDOWN, :SLEEPPOWDER, :LEECHSE
 retry_fight.call(:EL_SAND_CROWN, :SAND_CROWN, ["Take it with you."])
 crown = all_mons9.call.find { |p| p.isSpecies?(:SANDYGAST) }
 check("boss Sandygast (Lv 20, 2 bars on Standard) beaten at night; 'Crown' joins at Lv 16 with Water Compaction",
-      crown && crown.level == 16 && crown.ability_id == :WATERCOMPACTION && em.status(:EL_SANDYGAST) == :joined,
+      crown && crown.level == lv_band.call(16) && crown.ability_id == :WATERCOMPACTION && em.status(:EL_SANDYGAST) == :joined,
       crown ? "#{crown.name} Lv#{crown.level} #{crown.ability_id} #{em.status(:EL_SANDYGAST)}" : "status #{em.status(:EL_SANDYGAST).inspect}")
 check("the joined Sandygast has no Grass move (no answer to Marisol, R6)", crown && crown.moves.none? { |m| GameData::Move.get(m.id).type == :GRASS })
 otalk(:SCULPTOR)
@@ -1076,7 +1091,7 @@ scene(:EL_MATRIARCH_HUM, :offer, ["I'll listen."])
 otalk(:GLASS_COCOON)
 jolt = all_mons9.call.select { |p| p.isSpecies?(:JOLTIK) }.last
 check("soothed Matriarch: Joltik Lv 22 (Compound Eyes, Electroweb) comes to you with Badge 3 -> :soothed",
-      tr.outcome(:EL_MATRIARCH_HUM) == :soothed && jolt && jolt.level == 22 && jolt.ability_id == :COMPOUNDEYES && jolt.hasMove?(:ELECTROWEB),
+      tr.outcome(:EL_MATRIARCH_HUM) == :soothed && jolt && jolt.level == lv_band.call(22) && jolt.ability_id == :COMPOUNDEYES && jolt.hasMove?(:ELECTROWEB),
       "#{tr.outcome(:EL_MATRIARCH_HUM).inspect} #{jolt ? jolt.level : 'none'}")
 
 # --- Ch3: Someone Apologising to Bugs (Shelly's cameo, completed by her fight) -----------------
@@ -1159,7 +1174,7 @@ otalk(:DESK_APPROVALS); otalk(:DESK_RECORDS)
 check("the second window breaks the loop: all three stamps -> :return", tr.at?(:ZE_CUSTOMER_SUPPORT, :return), tr.step(:ZE_CUSTOMER_SUPPORT))
 otalk(:HELPDESK_ROTOM)
 pory = all_mons9.call.find { |p| p.isSpecies?(:PORYGON) }
-check("Customer Support done: Porygon Lv 24 with Download (12 badges)", tr.done?(:ZE_CUSTOMER_SUPPORT) && pory && pory.level == 24 && pory.ability_id == :DOWNLOAD,
+check("Customer Support done: Porygon Lv 24 with Download (12 badges)", tr.done?(:ZE_CUSTOMER_SUPPORT) && pory && pory.level == lv_band.call(24) && pory.ability_id == :DOWNLOAD,
       pory ? "Lv#{pory.level} #{pory.ability_id}" : "none")
 badges9.call(3)
 

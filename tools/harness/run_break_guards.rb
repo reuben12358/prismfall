@@ -11,6 +11,7 @@
 # 3. A sound a map plays that isn't in Audio/ falls back to the nearest stock sound (050_SoundFallbacks.rb).
 #===============================================================================
 load File.join(__dir__, "boot.rb")
+load File.join(HARNESS_DIR, "log_scene.rb")   # Harness.log for overworld messages (the promised gifts speak)
 RESULTS = []
 def check(name, ok, detail = "")
   RESULTS << [name, ok ? true : false]
@@ -297,6 +298,45 @@ check("loadout 6 starts: Tessa's four at 27, her Goldeen Velmoran, her own Bag (
 check("  every move she carries is one her Pokemon has", $player.party.all? { |p| p.moves.length == 4 })
 Prismfall::Interlude.finish
 check("  and it ends with the PC's own team and Bag back", $player.party[0].equal?(own) && $bag.equal?(pc_bag))
+
+# --- 8. Gifts meet you in your band; gifts before their line's act are promised (Trials 006, 2026-12-15) -----------
+EM = Prismfall::EventMons
+seals = lambda { |n| $player.badges = Array.new(18) { |i| i < n } }
+floors = [0, 1, 8, 12, 18].map { |n| seals.call(n); EM.level_floor }
+check("the band floor is the last Warden's cap - 3: none, 22, 52, 67, 87", floors == [0, 22, 52, 67, 87], floors.inspect)
+$player.party = [own]
+seals.call(1)
+[:EL_UNDERSTUDY, :EL_SINISTEA, :CH15_SLEDGE, :EL_TANDEMAUS].each { |id| EM.set_status(id, nil) }
+given = pf_event_gift(:EL_UNDERSTUDY)
+check("Dorian's Understudy at 1 seal: promised, nothing handed over", !given && EM.status(:EL_UNDERSTUDY) == :promised &&
+      $player.party.size == 1)
+check("  asking twice changes nothing", !pf_event_gift(:EL_UNDERSTUDY) && $player.party.size == 1)
+pf_event_gift(:EL_SINISTEA); pf_event_gift(:CH15_SLEDGE)
+seals.call(11)
+EventHandlers.trigger(:prismfall_badge_awarded, 11)
+check("  still waiting at 11 seals", $player.party.size == 1 && EM.status(:EL_SINISTEA) == :promised)
+seals.call(12)
+EventHandlers.trigger(:prismfall_badge_awarded, 12)
+ee = $player.party.find { |p| p.isSpecies?(:EEVEE) }
+tc = $player.party.find { |p| p.isSpecies?(:SINISTEA) }
+check("the 12th seal sends the Understudy and the teacup, at the band (Lv 67); the Frigibax waits for 16",
+      ee && ee.name == "Understudy" && ee.level == 67 && tc && tc.level == 67 &&
+        EM.status(:EL_UNDERSTUDY) == :gifted && EM.status(:CH15_SLEDGE) == :promised,
+      $player.party.map { |p| [p.species, p.level] }.inspect)
+4.times { $player.party << Pokemon.new(:RATTATA, 5) }
+seals.call(16)
+EventHandlers.trigger(:prismfall_badge_awarded, 16)
+sl = $PokemonStorage.boxes.flat_map { |b| b.pokemon.compact }.find { |p| p.isSpecies?(:FRIGIBAX) }
+check("the 16th seal: Sledge arrives with a full party, so to the PC, at Lv 82 with Thermal Exchange",
+      sl && sl.name == "Sledge" && sl.level == 82 && sl.ability_id == :THERMALEXCHANGE && EM.status(:CH15_SLEDGE) == :gifted,
+      sl ? [sl.name, sl.level, sl.ability_id].inspect : "not in the PC")
+seals.call(12)
+EM.set_status(:EL_TANDEMAUS, nil)
+$player.party = [own]
+check("a gift whose floor is already met is handed over at once (the mice at 12 seals, Lv 67)",
+      pf_event_gift(:EL_TANDEMAUS) && $player.party.any? { |p| p.isSpecies?(:TANDEMAUS) && p.level == 67 })
+seals.call(0)
+$player.party = [own]
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"

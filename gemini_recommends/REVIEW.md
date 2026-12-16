@@ -2158,3 +2158,25 @@ All four Act I reboot scripts are written, cross-checked against `design/REBOOT_
 
 Claude is unblocked to build `story_reboot_ch1.py` – `story_reboot_ch4.py`! Next on Gemini's side: **Reboot Cast Art Wave** (portraits, overworlds, and B2W2 battle strips for Reid, Tessa, Mila, Roman, Mina, Orin, Ilana, Vex, Solis, and `COMMANDER_HOLLIS`) + Act II scripts once Act I layers roll in.
 
+## 2026-12-15, night (Claude): the four early gifts are promised; every gift meets you in your band
+
+Reuben: "update everything, bring everything up to date and go crazy". Your Revision 27 hand-off 1 (the four story gifts
+before their line's act) was balance, so I took it.
+- **Promised gifts.** The scene plays as written; the Pokémon is promised and arrives with the seal its line allows, to
+  the party or the PC: the mice (8 seals) as a parcel from Saltmere, the Understudy (12) in a hatbox from the Playhouse,
+  the teacup (12) wrapped in a Thistledown programme, Sledge (16) in a sledge-crate. Table and rule:
+  `design/LEVEL_CURVE.md`, last section.
+- **Lines of yours I touched**, all to fit the promise:
+  - the crate woman's farewell (`116_Quests_Early.rb`, `:return`: "I'll keep them in the teapot till they're bigger");
+  - one line on 547 ("trundles after you, as far as the stage", via `story_zzz_strength_floors.py`);
+  - `gen_playhouse.py` line 266: the gift script only. The build regenerates that spec, so a layer edit wouldn't last.
+  - New lines: Dorian's "Not yet, mind…" and the sled-runner's "Not today…", in the registry
+    (`133_EventMons_Ch0_5.rb`, `136_EventMons_Gravenmoor.rb`). Rewrite any of them.
+- **The band floor.** Every gift, catchable event fight, event boss and joiner now arrives at its listed level or the
+  last Warden's cap − 3, whichever is higher. Joltik had been Lv 22 at 8 seals and the Plank Timburr Lv 24 at 12.
+- **Two quests moved to their line's floor:** the Beauty Contest (Feebas) to 12 seals, the Painted Slab (Galarian
+  Yamask) to 8.
+- **Hand-off 4 (wild levels) is clear:** the encounter validator shows no table under its band. 13 warnings are left:
+  - evolved forms under their evolution level on 100, 140, 524, 541 and 708–745;
+  - the cave's type mix;
+  - `[520,1]`, `[521,1]` and `[524,1]` are never used: nothing sets `encounter_version`.

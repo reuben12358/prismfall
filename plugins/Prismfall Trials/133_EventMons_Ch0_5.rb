@@ -17,10 +17,33 @@ em = Prismfall::EventMons
 em.register(:EL_TANDEMAUS, {
   :species => :TANDEMAUS, :level => 6, :ability => :PICKUP, :nature => :JOLLY, :ivs => 20, :nickname => "Plus-One",
   :moves => [:POUND, :BABYDOLLEYES, :ECHOEDVOICE, :TICKLE], :obtain_text => "the last ferry",
-  :kind => :gift, :badges => 0,
+  :kind => :gift, :badges => 8, :floor => 8,
+  :arrives => "A parcel from Saltmere, with air holes. A note in big round letters: \"They've stopped fitting in the teapot. " \
+              "Two of them, one Poké Ball. Don't ask me. I'm a tea service.\"",
   :map => 100, :where => "Ferrow's Landing quay (the crate came across on the last ferry; the mice hid by Crate 7-B)", :chapter => 1,
-  :quest => :EL_STOWAWAYS, :trigger => "Keep the squeaking crate quiet on the Dovetail (Ch0), then find the mice in the customs hall after your starter",
-  :why => "A foreign stowaway: no Tandemaus lives in Velmora. Pickup finds items, Super Fang at 11; Normal answers neither Dorian nor Tamsin. Maushold at 25"
+  :quest => :EL_STOWAWAYS, :trigger => "Keep the squeaking crate quiet on the Dovetail (Ch0), find the mice in the customs hall after your starter; they arrive by post with the eighth seal",
+  :why => "A foreign stowaway: no Tandemaus lives in Velmora. Maushold is B (Act III), so the woman keeps them till the eighth seal (line floor)"
+})
+
+#--- Chapter 1, Dorian's badge (150): the troupe's Understudy, sent on with the 12th seal --------
+em.register(:EL_UNDERSTUDY, {
+  :species => :EEVEE, :level => 10, :nickname => "Understudy", :obtain_text => "the Pell Playhouse company",
+  :kind => :gift, :badges => 12, :floor => 12, :map => 150, :chapter => 1,
+  :promise => "\\pf[DORIAN,deadpan]Dorian: Not yet, mind. It's ready for the stage, which is worse than not being ready at all. " \
+              "The company will send it on when it knows its lines.",
+  :arrives => "A hatbox from the Pell Playhouse. Inside, in a ruff, the Understudy. A card in purple ink: \"Finally cast. — D.P.\"",
+  :where => "the Pell Playhouse stage, after Dorian's badge (arrives with the 12th seal)",
+  :why => "Umbreon, Espeon and Sylveon are A (Act IV): promised at Dorian's badge, sent with the 12th seal (line floor)"
+})
+
+#--- Thistledown Manor (547): the teacup from Dame Rosamund's trunk, with the 12th seal -------------
+em.register(:EL_SINISTEA, {
+  :species => :SINISTEA, :level => 14, :obtain_text => "the Thistledown company",
+  :kind => :gift, :badges => 12, :floor => 12, :map => 547, :chapter => 2,
+  :promise => "It stops at the footlights and won't cross them. It's waiting for the second act.",
+  :arrives => "A teacup turns up in your bag, wrapped in a Thistledown programme. Somewhere, the second act has started.",
+  :where => "Thistledown Manor, Dame Rosamund's trunk (arrives with the 12th seal)",
+  :why => "Polteageist is A (Act IV): the teacup waits for its second act, the 12th seal (line floor)"
 })
 
 #--- Chapter 2, after the Pageant (S108) and Badge 1 ---------------------------------
