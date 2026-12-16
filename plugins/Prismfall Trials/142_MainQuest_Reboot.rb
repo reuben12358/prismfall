@@ -94,6 +94,8 @@ module Prismfall
       return "#{act} · Chapter #{rc} · #{REBOOT_TITLES[rc]}"
     end
 
+    # tools/trials_docs.rb loads the 1xx files as data, without 014: hook the Main Quest only when it is there
+    if respond_to?(:current) && respond_to?(:completed) && respond_to?(:earlier)
     class << self
       alias_method :rb_old_current, :current
       alias_method :rb_old_completed, :completed
@@ -125,6 +127,7 @@ module Prismfall
         return rb_old_earlier(ch) if !reboot?(ch)
         return (1...reboot_chapter(ch)).to_a.reverse.map { |c| ["Chapter #{c} · #{REBOOT_TITLES[c]}", "Act I"] }
       end
+    end
     end
   end
 end
