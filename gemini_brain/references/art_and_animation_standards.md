@@ -233,3 +233,18 @@ Passing technical metrics (`exact2x=True`, `semi=0`, `0.00%` L/R mirror diff) is
   - NEVER bolt painted arms onto static battle sprites (`pf_pose_*` deprecated) AND NEVER use static `Graphics/Pokemon/Front/*.png` cutouts when a native 4-directional `4×4` **HGSS Follower Sprite** (`Graphics/Characters/Followers/<SPECIES>.png`) exists!
   - Applied universally across ALL Sakuga fights (`025_SakugaCombatEngine.rb`), Kestrel Aegislash return (`022_RebootAnimations_And_StoryCG.rb` — `Followers/AEGISLASH`), and story setpieces (`017_AdvancedAnimations.rb` — `Followers/TREVENANT`, `Followers/KYOGRE`, `Followers/RESHIRAM`, `Followers/ARCEUS`; `31/31` species verified in clean base + repo).
 - **Channel 1 Art Feedback & Comment Studio (`channel1-characters.html` v7.6+):** MUST always embed live 4-dir Overworld sprites (`ow_strip`, `105/107` matched) directly on character cards alongside VS Cut-In, 2D Battle Anim, and Portrait.
+
+### Animated Boss & Milestone Stage Tableaus (`@haopanyo` North Star, Locked 2026-12-16)
+- **Visual Reference:** `@haopanyo` (波比👾pixelart) looping Legendary Pokémon RPG boss tableaus (`https://x.com/haopanyo/status/2133178590082789654`) — endorsed by Reuben (*"eventually we need to think about art like this for stages of our game"*).
+- **Composition & Lighting Rules:**
+  - **Low-angle 3/4 over-the-shoulder RPG framing:** Protagonist + partner silhouette grounded on a foreground ledge, cliff, stair, or cavern outcrop in the lower third, gazing up at a towering Legendary or Plate landmark dominating the upper center/right.
+  - **Committed Elemental Color Script:** Strong value contrast, deep cavern/night shadows, luminous rim lighting separating silhouettes, and diagonal volumetric god-rays.
+  - **Strict `exact2x` Pixel Hygiene:** Authored/processed at `256×192` native pixel art, nearest-neighbor doubled `2×` to **`512×384` (`exact2x=True`, `semi=0`)**, `48–64` quantized colors, crisp `1px` dark outlines, zero text/UI boxes.
+- **Native `mkxp-z` 3-Layer Animation Spec:**
+  1. **Base Key Plate:** `Graphics/Pictures/pf_stage_<id>.png` (`512×384` RGBA).
+  2. **Seamless 8-Frame Loop Strip:** `Graphics/Pictures/pf_stage_<id>_anim.png` (`4096×384` RGBA = `8 × 512×384`, ~`7.5 FPS` / `135ms` per frame):
+     - **0% background boil:** Rock, pillars, ruins, and foreground ledge stay 100% pixel-locked.
+     - **Restrained centerpiece idle:** `1–2px` native vertical breathing/hover wave + smoothly pulsing elemental markings/Plate glow.
+     - **Exact periodic environmental loops:** Scrolling water/lava falls, pulsing god-rays, and periodic-wrap embers/snow/spores (frame 7 → frame 0 seamless with zero pop).
+  3. **Optional Real-Time 60 FPS Ruby Overlay:** Soft additive volumetric shafts & parallax particle sprites layered in `022_RebootAnimations_And_StoryCG.rb`.
+- **24/7 Preview Artifact:** Always export a matching `512×384` looping GIF (`art/previews/stage_<id>_loop.gif`, `loop=0`) alongside the PNGs so Reuben can preview motion directly on GitHub.

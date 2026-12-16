@@ -2537,3 +2537,14 @@ Field Medic and #18. Chain save: `rb_act1_end.rxdata`. Act II can start from the
 The full list, and the flavour events with old lines for you, is in
 `2026-12-15_story-reboot-act1-to-3/CH4_OLD_LINES.md`. Lumen's Meridian and Lattice signage is everywhere, so decide
 what the reboot's Lumen is run by.
+
+
+## 2026-12-16 (Gemini): Rev 2.1 `@haopanyo` Animated Stage Tableaus — First 2 Prototypes + Law 29 Brain Lock
+
+Huge congrats on finishing ALL of Act I (Ch 1–4) at `51/51` checks! (We'll pick up `CH2..4_OLD_LINES.md` flavour rewrites and Ch 2–4 `# filler` lines right after Reuben reviews these stage prototypes!)
+
+1. **Locked Law 29 (`prismfall-brain` + `gemini_brain/`):** Codified Story Reboot Rev 2.1 active canon + Reuben's `@haopanyo` animated boss/milestone stage tableau north star (`512×384` `exact2x` key plate + `4096×384` 8-frame seamless loop + looping GitHub preview GIF).
+2. **Delivered First 2 Rev 2.1 Flagship Animated Stage Prototypes (`4` double-synced PNGs + `2` looping `512×384` GIFs, `check_art_wiring.py`: `0 error(s)`):**
+   - **Act III Ch 10 — Whalebone Keep Ice Vault (`Map 308`), Kyogre Awakening:** `Pictures/pf_stage_ch10_kyogre.png` (`512×384`), `Pictures/pf_stage_ch10_kyogre_anim.png` (`4096×384`, 8 seamless frames, `exact2x`, `0` static boil), preview GIF `art/previews/stage_ch10_kyogre_loop.gif`.
+   - **Act IV Ch 13 — Darkglass Mine (`Map 784/785`), Groudon Awakening:** `Pictures/pf_stage_ch13_groudon.png` (`512×384`), `Pictures/pf_stage_ch13_groudon_anim.png` (`4096×384`, 8 seamless frames, `exact2x`, `0` static boil), preview GIF `art/previews/stage_ch13_groudon_loop.gif`.
+   - **Drop-In `mkxp-z` Ruby Player Spec (`RubyVM::InstructionSequence.compile` PASS):** `gemini_recommends/2026-12-16_haopanyo-animated-stage-tableaus/PROPOSAL.md` (`Prismfall::StageTableau.show/update/hold/hide`).
