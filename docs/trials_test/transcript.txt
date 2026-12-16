@@ -107,19 +107,20 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 1 ---
     |   [Machoke 76/76 | Capsakid 52/52]
-    |   The opposing Capsakid used Bite!
-    |     HP Machoke (player): 76 -> 71 / 76
-    |   It's not very effective...
     |   Machoke used Rock Tomb!
-    |     HP Capsakid (foe): 52 -> 2 / 52
+    |     HP Capsakid (foe): 52 -> 1 / 52
     |     (anim: StatDown)
     |   The opposing Capsakid's Speed fell!
+    |   The opposing Capsakid used Growth!
+    |     (anim: StatUp)
+    |   The opposing Capsakid's Attack rose!
+    |   The opposing Capsakid's Special Attack rose!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Machoke 71/76 | Capsakid 2/52]
+    |   [Machoke 76/76 | Capsakid 1/52]
     |   Machoke used Knock Off!
-    |     HP Capsakid (foe): 2 -> 0 / 52
+    |     HP Capsakid (foe): 1 -> 0 / 52
     |   The opposing Capsakid fainted!
     |     xx fainted: Capsakid (foe)
     |   The crowd went wild for Machoke!
@@ -132,9 +133,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     >> sent out (foe): Houndour Lv.20 [EARLYBIRD]
     | 
     | --- Turn 3 ---
-    |   [Machoke 71/76 | Houndour 52/52]
+    |   [Machoke 76/76 | Houndour 52/52]
     |   The opposing Houndour used Bite!
-    |     HP Machoke (player): 71 -> 63 / 76
+    |     HP Machoke (player): 76 -> 68 / 76
     |   It's not very effective...
     |   Machoke used Rock Tomb!
     |     HP Houndour (foe): 52 -> 0 / 52
@@ -165,10 +166,11 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 63/76 | Salandit 54/54]
-    |   The opposing Salandit used Sweet Scent!
-    |     (anim: StatDown)
-    |   Machoke's evasiveness harshly fell!
+    |   [Machoke 68/76 | Salandit 54/54]
+    |   The opposing Salandit used Smog!
+    |     HP Machoke (player): 68 -> 59 / 76
+    |     (anim: Poison)
+    |   Machoke was poisoned!
     |   Machoke used Rock Tomb!
     |     HP Salandit (foe): 54 -> 0 / 54
     |   It's super effective!
@@ -179,31 +181,16 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     |   Machoke got 222 Exp. Points!
     |   (end of round)
+    |     (anim: Poison)
+    |     HP Machoke (player): 59 -> 50 / 76
+    |   Machoke was hurt by poison!
     |   Ashkaar Officer Brakka is about to send out Numel. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Brakka sent out Numel!
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
     | --- Turn 2 ---
-    |   [Machoke 63/76 | Numel 59/59]
-    |   Machoke used Rock Tomb!
-    |     HP Numel (foe): 59 -> 4 / 59
-    |     (anim: StatDown)
-    |   The opposing Numel's Speed fell!
-    |   The opposing Numel used Bulldoze!
-    |   The crowd rallied behind the opposing Numel!
-    |     HP Machoke (player): 63 -> 43 / 76
-    |   Dust rains from the old mine shaft... (2 more)
-    |     (anim: StatDown)
-    |   Machoke's Speed fell!
-    |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Machoke 43/76 | Numel 4/59]
-    |   Ashkaar Officer Brakka used a Super Potion.
-    |     HP Numel (foe): 4 -> 59 / 59
-    |   The opposing Numel's HP was restored.
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
+    |   [Machoke 50/76 POISON | Numel 59/59]
+    |   Machoke used Knock Off!
     |     HP Numel (foe): 59 -> 0 / 59
     |   The opposing Numel fainted!
     |     xx fainted: Numel (foe)
@@ -220,14 +207,17 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke forgot how to use Karate Chop. And...
     |   Machoke learned Vital Throw!
     |   (end of round)
+    |     (anim: Poison)
+    |     HP Machoke (player): 53 -> 44 / 79
+    |   Machoke was hurt by poison!
     | ## FIELD STAGE: COLOSSEUM is now stage 2
     |   Two down! The crowd is in a frenzy!
     |   Ashkaar Officer Brakka is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Brakka sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
-    | --- Turn 4 ---
-    |   [Machoke 46/79 | Fletchinder 62/62]
+    | --- Turn 3 ---
+    |   [Machoke 44/79 POISON | Fletchinder 62/62]
     |   The opposing Fletchinder used Growl!
     |     (anim: StatDown)
     |   Machoke's Attack fell!
@@ -235,9 +225,6 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The pit erupted as Machoke pressed the attack!
     |     HP Fletchinder (foe): 62 -> 0 / 62
     |   It's not very effective...
-    |     [ability: Fletchinder (foe)'s Flame Body]
-    |     (anim: Burn)
-    |   Machoke was burned!
     |   The opposing Fletchinder fainted!
     |     xx fainted: Fletchinder (foe)
     |   The crowd went wild for Machoke!
@@ -265,46 +252,16 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 46/79 BURN | Cinderpaw 85/85]
+    |   [Machoke 44/79 POISON | Cinderpaw 85/85]
     |   The wild Cinderpaw used Headbutt!
-    |     HP Machoke (player): 46 -> 25 / 79
-    |   Machoke flinched and couldn't move!
-    |   (end of round)
-    |     (anim: Burn)
-    |     HP Machoke (player): 25 -> 21 / 79
-    |   Machoke was hurt by its burn!
-    | 
-    | --- Turn 2 ---
-    |   [Machoke 21/79 BURN | Cinderpaw 85/85]
-    |   The wild Cinderpaw used Headbutt!
-    |     HP Machoke (player): 21 -> 2 / 79
+    |     HP Machoke (player): 44 -> 25 / 79
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |   The crowd rallied behind Machoke!
-    |     HP Cinderpaw (foe): 85 -> 2 / 85
+    |     HP Cinderpaw (foe): 85 -> 1 / 85
     |   It's super effective!
     |     (anim: StatDown)
     |   The wild Cinderpaw's Speed fell!
-    |   (end of round)
-    |     (anim: Burn)
-    |     HP Machoke (player): 2 -> 0 / 79
-    |   Machoke was hurt by its burn!
-    |   Machoke fainted!
-    |     xx fainted: Machoke (player)
-    |   Use next Pokémon?  [auto: Yes]
-    |   Your opponent's weak! Get 'em, Wartortle!
-    |     >> sent out (player): Wartortle Lv.23 [TORRENT]
-    | 
-    | --- Turn 3 ---
-    |   [Wartortle 67/67 | Cinderpaw 2/85]
-    |   The wild Cinderpaw used Ember!
-    |   The crowd rallied behind the wild Cinderpaw!
-    |     HP Wartortle (player): 67 -> 58 / 67
-    |   It's not very effective...
-    |   Wartortle used Rapid Spin!
-    |     HP Cinderpaw (foe): 2 -> 1 / 85
-    |     (anim: StatUp)
-    |   Wartortle's Speed rose!
     |   The wild Cinderpaw's shield shattered!
     |     HP Cinderpaw (foe): 1 -> 85 / 85
     |   The wild Cinderpaw roars, and the crowd roars back!
@@ -314,27 +271,42 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     (anim: StatUp)
     |   The wild Cinderpaw's Special Attack rose!
     |   (end of round)
+    |     (anim: Poison)
+    |     HP Machoke (player): 25 -> 16 / 79
+    |   Machoke was hurt by poison!
     | 
-    | --- Turn 4 ---
-    |   [Wartortle 58/67 | Cinderpaw 85/85]
-    |   Wartortle used Water Pulse!
-    |     HP Cinderpaw (foe): 85 -> 44 / 85
-    |   It's super effective!
+    | --- Turn 2 ---
+    |   [Machoke 16/79 POISON | Cinderpaw 85/85]
+    |   Good job, Machoke! Come back!
+    |     << recalled: Machoke (player)
+    |   You're in charge, Wartortle!
+    |     >> sent out (player): Wartortle Lv.23 [TORRENT]
     |   The wild Cinderpaw used Ember!
-    |     HP Wartortle (player): 58 -> 46 / 67
+    |     HP Wartortle (player): 67 -> 50 / 67
     |   It's not very effective...
     |   (end of round)
     | 
-    | --- Turn 5 ---
-    |   [Wartortle 46/67 | Cinderpaw 44/85]
+    | --- Turn 3 ---
+    |   [Wartortle 50/67 | Cinderpaw 85/85]
     |   Wartortle used Water Pulse!
-    |     HP Cinderpaw (foe): 44 -> 0 / 85
+    |     HP Cinderpaw (foe): 85 -> 38 / 85
+    |   It's super effective!
+    |   The wild Cinderpaw used Ember!
+    |     HP Wartortle (player): 50 -> 34 / 67
+    |   It's not very effective...
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Wartortle 34/67 | Cinderpaw 38/85]
+    |   Wartortle used Water Pulse!
+    |     HP Cinderpaw (foe): 38 -> 0 / 85
     |   It's super effective!
     |   The wild Cinderpaw fainted!
     |     xx fainted: Cinderpaw (foe)
     |   The crowd went wild for Wartortle!
     |     (anim: StatUp)
     |   Wartortle's Special Attack rose!
+    |   Machoke got 450 Exp. Points!
     |   Wartortle got 469 Exp. Points!
     |   battle result code: 1
     |   (overworld message) Tester obtained Litleo!
@@ -408,37 +380,48 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The wild Nickit used Beat Up!
     |     HP Quilava (player): 47 -> 43 / 47
     |   Quilava used Flame Wheel!
-    |     HP Nickit (foe): 64 -> 50 / 64
+    |     HP Nickit (foe): 64 -> 49 / 64
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Quilava 43/47 | Nickit 50/64]
+    |   [Quilava 43/47 | Nickit 49/64]
     |   The wild Nickit used Thief!
-    |     HP Quilava (player): 43 -> 24 / 47
+    |     HP Quilava (player): 43 -> 25 / 47
     |   Quilava used Ember!
-    |     HP Nickit (foe): 50 -> 39 / 64
+    |     HP Nickit (foe): 49 -> 39 / 64
     |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Quilava 24/47 | Nickit 39/64]
+    |   [Quilava 25/47 | Nickit 39/64]
     |   The wild Nickit used Thief!
-    |     HP Quilava (player): 24 -> 4 / 47
+    |     HP Quilava (player): 25 -> 7 / 47
     |   Quilava used Ember!
-    |     HP Nickit (foe): 39 -> 22 / 64
+    |     HP Nickit (foe): 39 -> 24 / 64
     |     (anim: EatBerry)
-    |     HP Nickit (foe): 22 -> 32 / 64
+    |     HP Nickit (foe): 24 -> 34 / 64
     |   The wild Nickit restored a little HP using its Oran Berry!
     |     (anim: Burn)
     |   The wild Nickit was burned!
     |   (end of round)
     |     (anim: Burn)
-    |     HP Nickit (foe): 32 -> 28 / 64
+    |     HP Nickit (foe): 34 -> 30 / 64
     |   The wild Nickit was hurt by its burn!
     | 
     | --- Turn 4 ---
-    |   [Quilava 4/47 | Nickit 28/64 BURN]
+    |   [Quilava 7/47 | Nickit 30/64 BURN]
     |   The wild Nickit used Quick Attack!
-    |     HP Quilava (player): 4 -> 0 / 47
+    |     HP Quilava (player): 7 -> 3 / 47
+    |   Quilava used Ember!
+    |     HP Nickit (foe): 30 -> 16 / 64
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Nickit (foe): 16 -> 12 / 64
+    |   The wild Nickit was hurt by its burn!
+    | 
+    | --- Turn 5 ---
+    |   [Quilava 3/47 | Nickit 12/64 BURN]
+    |   The wild Nickit used Thief!
+    |     HP Quilava (player): 3 -> 0 / 47
     |   Quilava fainted!
     |     xx fainted: Quilava (player)
     |   You have no more Pokémon that can fight!
@@ -6761,19 +6744,18 @@ RESULT: player lost after 5 turn(s)
     | 
     | --- Turn 1 ---
     |   [Lucario 161/161 | the Old Bull 328/328]
-    |   Lucario used Flash Cannon!
-    |     HP the Old Bull (foe): 328 -> 145 / 328
-    |   It's super effective!
+    |   Lucario used Nasty Plot!
+    |     (anim: StatUp)
+    |   Lucario's Special Attack rose sharply!
     |   The wild the Old Bull used Body Slam!
-    |     HP Lucario (player): 161 -> 126 / 161
+    |     HP Lucario (player): 161 -> 129 / 161
     |   It's not very effective...
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Lucario 126/161 | the Old Bull 145/328]
-    |   Lucario used Aura Sphere!
-    |     HP the Old Bull (foe): 145 -> 1 / 328
-    |   A critical hit!
+    |   [Lucario 129/161 | the Old Bull 328/328]
+    |   Lucario used Flash Cannon!
+    |     HP the Old Bull (foe): 328 -> 1 / 328
     |   It's super effective!
     |   The wild the Old Bull's shield shattered!
     |     HP the Old Bull (foe): 1 -> 328 / 328
@@ -6781,73 +6763,99 @@ RESULT: player lost after 5 turn(s)
     | ## FIELD CHANGE: FROZEN_LAKE -> WATER_SURFACE
     |   The ice round the hole broke into open water!
     |   The wild the Old Bull used Body Slam!
-    |     HP Lucario (player): 126 -> 93 / 161
+    |     HP Lucario (player): 129 -> 97 / 161
     |   It's not very effective...
+    |     (anim: Paralysis)
+    |   Lucario is paralyzed! It may be unable to move!
     |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Lucario 93/161 | the Old Bull 328/328]
-    |   Lucario used Flash Cannon!
-    |     HP the Old Bull (foe): 328 -> 126 / 328
-    |   It's super effective!
+    |   [Lucario 97/161 PARALYSIS | the Old Bull 328/328]
     |   The wild the Old Bull used Liquidation!
     |   The wild the Old Bull rode the waves into the attack!
-    |     HP Lucario (player): 93 -> 0 / 161
+    |     HP Lucario (player): 97 -> 0 / 161
     |   Lucario fainted!
     |     xx fainted: Lucario (player)
     |   (end of round)
     |   Use next Pokémon?  [auto: Yes]
-    |   Just a little more! Hang in there, Tatsugiri!
+    |   You're in charge, Tatsugiri!
     |     >> sent out (player): Tatsugiri Lv.56 [COMMANDER]
     | 
     | --- Turn 4 ---
-    |   [Tatsugiri 156/156 | the Old Bull 126/328]
+    |   [Tatsugiri 156/156 | the Old Bull 328/328]
+    |   Tatsugiri used Nasty Plot!
+    |     (anim: StatUp)
+    |   Tatsugiri's Special Attack rose sharply!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Tatsugiri (player): 156 -> 51 / 156
+    |   A critical hit!
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Tatsugiri 51/156 | the Old Bull 328/328]
     |   Tatsugiri used Muddy Water!
     |   Tatsugiri rode the waves into the attack!
-    |     HP the Old Bull (foe): 126 -> 1 / 328
+    |     HP the Old Bull (foe): 328 -> 1 / 328
+    |     (anim: StatDown)
+    |   The wild the Old Bull's accuracy fell!
     |   The wild the Old Bull's shield shattered!
     |     HP the Old Bull (foe): 1 -> 328 / 328
     |   The wild the Old Bull blows a plume of freezing spray!
     |     (anim: StatUp)
     |   The wild the Old Bull's Attack rose!
     |   The wild the Old Bull used Body Slam!
-    |     HP Tatsugiri (player): 156 -> 43 / 156
-    |   (end of round)
-    | 
-    | --- Turn 5 ---
-    |   [Tatsugiri 43/156 | the Old Bull 328/328]
-    |   Tatsugiri used Muddy Water!
-    |   Tatsugiri rode the waves into the attack!
-    |     HP the Old Bull (foe): 328 -> 111 / 328
-    |   The wild the Old Bull used Body Slam!
-    |     HP Tatsugiri (player): 43 -> 0 / 156
+    |     HP Tatsugiri (player): 51 -> 0 / 156
     |   Tatsugiri fainted!
     |     xx fainted: Tatsugiri (player)
     |   (end of round)
     |   Use next Pokémon?  [auto: Yes]
-    |   Just a little more! Hang in there, Garchomp!
+    |   You're in charge, Garchomp!
     |     >> sent out (player): Garchomp Lv.55 [SANDVEIL]
     | 
     | --- Turn 6 ---
-    |   [Garchomp 200/200 | the Old Bull 111/328]
+    |   [Garchomp 200/200 | the Old Bull 328/328]
     |   Garchomp used Swords Dance!
     |     (anim: StatUp)
     |   Garchomp's Attack rose sharply!
-    |   The wild the Old Bull used Icicle Crash!
-    |     HP Garchomp (player): 200 -> 0 / 200
-    |   It's extremely effective!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Garchomp (player): 200 -> 129 / 200
+    |   (end of round)
+    | 
+    | --- Turn 7 ---
+    |   [Garchomp 129/200 | the Old Bull 328/328]
+    |   Garchomp used Swords Dance!
+    |     (anim: StatUp)
+    |   Garchomp's Attack rose sharply!
+    |   The wild the Old Bull used Liquidation!
+    |   The wild the Old Bull's attack missed!
+    |   (end of round)
+    | 
+    | --- Turn 8 ---
+    |   [Garchomp 129/200 | the Old Bull 328/328]
+    |   Garchomp used Crunch!
+    |     HP the Old Bull (foe): 328 -> 216 / 328
+    |   The wild the Old Bull used Body Slam!
+    |     HP Garchomp (player): 129 -> 59 / 200
+    |   (end of round)
+    | 
+    | --- Turn 9 ---
+    |   [Garchomp 59/200 | the Old Bull 216/328]
+    |   Garchomp used Dragon Claw!
+    |     HP the Old Bull (foe): 216 -> 46 / 328
+    |   The wild the Old Bull used Body Slam!
+    |     HP Garchomp (player): 59 -> 0 / 200
     |   Garchomp fainted!
     |     xx fainted: Garchomp (player)
     |   (end of round)
     |   Use next Pokémon?  [auto: Yes]
-    |   Just a little more! Hang in there, Swampert!
+    |   Your opponent's weak! Get 'em, Swampert!
     |     >> sent out (player): Swampert Lv.55 [TORRENT]
     | 
-    | --- Turn 7 ---
-    |   [Swampert 192/192 | the Old Bull 111/328]
+    | --- Turn 10 ---
+    |   [Swampert 192/192 | the Old Bull 46/328]
     |   Swampert used Surf!
     |   Swampert rode the waves into the attack!
-    |     HP the Old Bull (foe): 111 -> 0 / 328
+    |     HP the Old Bull (foe): 46 -> 0 / 328
     |   The wild the Old Bull fainted!
     |     xx fainted: the Old Bull (foe)
     |   Swampert got 2081 Exp. Points!
@@ -7080,77 +7088,99 @@ RESULT: player lost after 5 turn(s)
     |   [Gardevoir 138/164 | Gurdurr 165/165]
     |   Gardevoir ignored orders!
     |   Gardevoir used Shadow Ball!
-    |     HP Gurdurr (foe): 165 -> 70 / 165
+    |     HP Gurdurr (foe): 165 -> 79 / 165
     |   The opposing Gurdurr used Scary Face!
     |     (anim: StatDown)
     |   Gardevoir's Speed harshly fell!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Gardevoir 138/164 | Gurdurr 70/165]
-    |   The opposing Gurdurr used Dynamic Punch!
-    |   The opposing Gurdurr's attack missed!
-    |   Gardevoir pretended not to notice!
+    |   [Gardevoir 138/164 | Gurdurr 79/165]
+    |   The opposing Gurdurr used Stone Edge!
+    |     HP Gardevoir (player): 138 -> 76 / 164
+    |   Gardevoir won't obey!
     |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Gardevoir 138/164 | Gurdurr 70/165]
+    |   [Gardevoir 76/164 | Gurdurr 79/165]
     |   The opposing Gurdurr used Dynamic Punch!
-    |   The opposing Gurdurr's attack missed!
-    |   Gardevoir ignored orders!
-    |   Gardevoir used Mystical Fire!
-    |     HP Gurdurr (foe): 70 -> 0 / 165
+    |   The pit erupted as the opposing Gurdurr pressed the attack!
+    |     HP Gardevoir (player): 76 -> 46 / 164
+    |   It's mostly ineffective...
+    |     (anim: Confusion)
+    |   Gardevoir became confused!
+    |     (anim: Confusion)
+    |   Gardevoir is confused!
+    |   The crowd rallied behind Gardevoir!
+    |     HP Gardevoir (player): 46 -> 18 / 164
+    |   It hurt itself in its confusion!
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Gardevoir 18/164 | Gurdurr 79/165]
+    |   The opposing Gurdurr used Hammer Arm!
+    |   The pit erupted as the opposing Gurdurr pressed the attack!
+    |     HP Gardevoir (player): 18 -> 0 / 164
+    |   It's mostly ineffective...
+    |     (anim: StatDown)
+    |   The opposing Gurdurr's Speed fell!
+    |   Gardevoir fainted!
+    |     xx fainted: Gardevoir (player)
+    |   The crowd went wild for the opposing Gurdurr!
+    |     (anim: StatUp)
+    |   The opposing Gurdurr's Attack rose!
+    |   (end of round)
+    |   Just a little more! Hang in there, Talonflame!
+    |     >> sent out (player): Talonflame Lv.58 [FLAMEBODY]
+    | 
+    | --- Turn 5 ---
+    |   [Talonflame 176/176 | Gurdurr 79/165]
+    |   Talonflame won't obey!
+    |   The opposing Gurdurr used Stone Edge!
+    |     HP Talonflame (player): 176 -> 0 / 176
+    |   It's extremely effective!
+    |   Talonflame fainted!
+    |     xx fainted: Talonflame (player)
+    |   The crowd went wild for the opposing Gurdurr!
+    |     (anim: StatUp)
+    |   The opposing Gurdurr's Attack rose!
+    |   (end of round)
+    | ## FIELD STAGE: COLOSSEUM is now stage 2
+    |   Two down! The crowd is in a frenzy!
+    |   Just a little more! Hang in there, Metagross!
+    |     >> sent out (player): Metagross Lv.58 [CLEARBODY]
+    | 
+    | --- Turn 6 ---
+    |   [Metagross 178/178 | Gurdurr 79/165]
+    |   Metagross used Meteor Mash!
+    |     HP Gurdurr (foe): 79 -> 0 / 165
     |   The opposing Gurdurr fainted!
     |     xx fainted: Gurdurr (foe)
-    |   The crowd went wild for Gardevoir!
     |     (anim: StatUp)
-    |   Gardevoir's Special Attack rose!
-    |   Gardevoir is at the level cap (Lv. 55) and can't gain Exp. Points.
+    |   Metagross's Attack rose!
+    |   The crowd went wild for Metagross!
+    |     (anim: StatUp)
+    |   Metagross's Attack rose!
+    |   Metagross is at the level cap (Lv. 55) and can't gain Exp. Points.
     |   (end of round)
     |   Foreman Tullo is about to send out Excadrill. Will you switch your Pokémon?  [auto: No]
     |   Foreman Tullo sent out Excadrill!
     |     >> sent out (foe): Excadrill Lv.51 [SANDRUSH]
     | 
-    | --- Turn 4 ---
-    |   [Gardevoir 138/164 | Excadrill 190/190]
+    | --- Turn 7 ---
+    |   [Metagross 178/178 | Excadrill 190/190]
     |   The opposing Excadrill used Swords Dance!
     |     (anim: StatUp)
     |   The opposing Excadrill's Attack rose sharply!
-    |   Gardevoir ignored orders!
-    |   Gardevoir used Moonblast!
-    |     HP Excadrill (foe): 190 -> 101 / 190
-    |   It's not very effective...
-    |   (end of round)
-    | 
-    | --- Turn 5 ---
-    |   [Gardevoir 138/164 | Excadrill 101/190]
-    |   The opposing Excadrill used Drill Run!
-    |     HP Gardevoir (player): 138 -> 0 / 164
-    |   A critical hit!
-    |   Gardevoir fainted!
-    |     xx fainted: Gardevoir (player)
-    |   The crowd went wild for the opposing Excadrill!
-    |     (anim: StatUp)
-    |   The opposing Excadrill's Attack rose!
-    |   (end of round)
-    | ## FIELD STAGE: COLOSSEUM is now stage 2
-    |   Two down! The crowd is in a frenzy!
-    |   Go for it, Talonflame!
-    |     >> sent out (player): Talonflame Lv.58 [FLAMEBODY]
-    | 
-    | --- Turn 6 ---
-    |   [Talonflame 176/176 | Excadrill 101/190]
-    |   Talonflame used Flare Blitz!
-    |     HP Excadrill (foe): 101 -> 0 / 190
+    |   Metagross used Earthquake!
+    |     HP Excadrill (foe): 190 -> 0 / 190
     |   It's super effective!
+    |   Dust rains from the old mine shaft... (2 more)
     |   The opposing Excadrill fainted!
     |     xx fainted: Excadrill (foe)
-    |     HP Talonflame (player): 176 -> 142 / 176
-    |   Talonflame is damaged by recoil!
-    |   The crowd went wild for Talonflame!
+    |   The crowd went wild for Metagross!
     |     (anim: StatUp)
-    |   Talonflame's Attack rose!
-    |   Talonflame is at the level cap (Lv. 55) and can't gain Exp. Points.
+    |   Metagross's Attack rose!
     |   You defeated Foreman Tullo!
     |   Shift's over. Go on. Somebody's got to win down here.
     |   You got $3,060 for winning!
@@ -7162,85 +7192,46 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Black Belt Hask!
     |   Black Belt Hask sent out Pangoro!
     |     >> sent out (foe): Pangoro Lv.52 [IRONFIST]
-    |   Go! Talonflame!
-    |     >> sent out (player): Talonflame Lv.58 [FLAMEBODY]
+    |   Go! Metagross!
+    |     >> sent out (player): Metagross Lv.58 [CLEARBODY]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
     | 
     | --- Turn 1 ---
-    |   [Talonflame 142/176 | Pangoro 178/178]
-    |   Talonflame used Flare Blitz!
-    |     HP Pangoro (foe): 178 -> 98 / 178
-    |     (anim: Burn)
-    |   The opposing Pangoro was burned!
-    |     HP Talonflame (player): 142 -> 115 / 176
-    |   Talonflame is damaged by recoil!
-    |   The opposing Pangoro used Parting Shot!
-    |     (anim: StatDown)
-    |   Talonflame's Attack fell!
-    |   Talonflame's Special Attack fell!
-    |   The opposing Pangoro went back to Black Belt Hask!
-    |     << recalled: Pangoro (foe)
-    |   Black Belt Hask sent out Toxicroak!
-    |     >> sent out (foe): Toxicroak Lv.52 [ANTICIPATION]
+    |   [Metagross 178/178 | Pangoro 178/178]
+    |   Metagross used Meteor Mash!
+    |     HP Pangoro (foe): 178 -> 70 / 178
+    |   The opposing Pangoro used Crunch!
+    |     HP Metagross (player): 178 -> 102 / 178
+    |   It's super effective!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Talonflame 115/176 | Toxicroak 166/166]
-    |   Talonflame used Brave Bird!
-    |     HP Toxicroak (foe): 166 -> 35 / 166
-    |   It's super effective!
-    |     HP Talonflame (player): 115 -> 71 / 176
-    |   Talonflame is damaged by recoil!
-    |   The opposing Toxicroak used Poison Jab!
-    |   The crowd rallied behind the opposing Toxicroak!
-    |     HP Talonflame (player): 71 -> 0 / 176
-    |   Talonflame fainted!
-    |     xx fainted: Talonflame (player)
-    |   The crowd went wild for the opposing Toxicroak!
-    |     (anim: StatUp)
-    |   The opposing Toxicroak's Attack rose!
-    |   (end of round)
-    |   Your opponent's weak! Get 'em, Metagross!
-    |     >> sent out (player): Metagross Lv.58 [CLEARBODY]
-    | 
-    | --- Turn 3 ---
-    |   [Metagross 178/178 | Toxicroak 35/166]
-    |   The opposing Toxicroak used Nasty Plot!
-    |     (anim: StatUp)
-    |   The opposing Toxicroak's Special Attack rose sharply!
+    |   [Metagross 102/178 | Pangoro 70/178]
     |   Metagross used Meteor Mash!
-    |     HP Toxicroak (foe): 35 -> 0 / 166
-    |   The opposing Toxicroak fainted!
-    |     xx fainted: Toxicroak (foe)
+    |     HP Pangoro (foe): 70 -> 0 / 178
+    |   The opposing Pangoro fainted!
+    |     xx fainted: Pangoro (foe)
     |   The crowd went wild for Metagross!
     |     (anim: StatUp)
     |   Metagross's Attack rose!
     |   Metagross is at the level cap (Lv. 55) and can't gain Exp. Points.
     |   (end of round)
-    | ## FIELD STAGE: COLOSSEUM is now stage 2
-    |   Two down! The crowd is in a frenzy!
-    |   Black Belt Hask is about to send out Pangoro. Will you switch your Pokémon?  [auto: No]
-    |   Black Belt Hask sent out Pangoro!
-    |     >> sent out (foe): Pangoro Lv.52 [IRONFIST]
+    |   Black Belt Hask is about to send out Toxicroak. Will you switch your Pokémon?  [auto: No]
+    |   Black Belt Hask sent out Toxicroak!
+    |     >> sent out (foe): Toxicroak Lv.52 [ANTICIPATION]
     | 
-    | --- Turn 4 ---
-    |   [Metagross 178/178 | Pangoro 98/178 BURN]
-    |   Metagross won't obey!
-    |   The opposing Pangoro used Body Slam!
-    |     HP Metagross (player): 178 -> 170 / 178
-    |   It's not very effective...
-    |   (end of round)
-    |     (anim: Burn)
-    |     HP Pangoro (foe): 98 -> 87 / 178
-    |   The opposing Pangoro was hurt by its burn!
-    | 
-    | --- Turn 5 ---
-    |   [Metagross 170/178 | Pangoro 87/178 BURN]
-    |   Metagross used Meteor Mash!
-    |     HP Pangoro (foe): 87 -> 0 / 178
-    |   The opposing Pangoro fainted!
-    |     xx fainted: Pangoro (foe)
+    | --- Turn 3 ---
+    |   [Metagross 102/178 | Toxicroak 166/166]
+    |   The opposing Toxicroak used Nasty Plot!
+    |     (anim: StatUp)
+    |   The opposing Toxicroak's Special Attack rose sharply!
+    |   Metagross used Earthquake!
+    |     HP Toxicroak (foe): 166 -> 0 / 166
+    |   It's super effective!
+    |   Dust rains from the old mine shaft... (2 more)
+    |   The opposing Toxicroak fainted!
+    |     xx fainted: Toxicroak (foe)
     |   The crowd went wild for Metagross!
     |     (anim: StatUp)
     |   Metagross's Attack rose!
@@ -7261,32 +7252,25 @@ RESULT: player lost after 5 turn(s)
     |   The crowd roars as the fighters enter the pit!
     | 
     | --- Turn 1 ---
-    |   [Metagross 170/178 | Bewear 208/208]
-    |   Metagross used Meteor Mash!
-    |     HP Bewear (foe): 208 -> 142 / 208
-    |     (anim: StatUp)
-    |   Metagross's Attack rose!
+    |   [Metagross 102/178 | Bewear 208/208]
+    |   Metagross ignored orders!
+    |   Metagross used Earthquake!
+    |     HP Bewear (foe): 208 -> 139 / 208
+    |   Dust rains from the old mine shaft... (2 more)
     |   The opposing Bewear used Hammer Arm!
     |   The pit erupted as the opposing Bewear pressed the attack!
-    |     HP Metagross (player): 170 -> 99 / 178
+    |     HP Metagross (player): 102 -> 31 / 178
     |     (anim: StatDown)
     |   The opposing Bewear's Speed fell!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Metagross 99/178 | Bewear 142/208]
+    |   [Metagross 31/178 | Bewear 139/208]
     |   Metagross used Zen Headbutt!
-    |     HP Bewear (foe): 142 -> 6 / 208
+    |   The crowd rallied behind Metagross!
+    |     HP Bewear (foe): 139 -> 0 / 208
+    |   A critical hit!
     |   It's super effective!
-    |   The opposing Bewear flinched and couldn't move!
-    |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Metagross 99/178 | Bewear 6/208]
-    |   Metagross ignored orders!
-    |   Metagross used Earthquake!
-    |     HP Bewear (foe): 6 -> 0 / 208
-    |   Dust rains from the old mine shaft... (2 more)
     |   The opposing Bewear fainted!
     |     xx fainted: Bewear (foe)
     |   The crowd went wild for Metagross!
@@ -7298,68 +7282,89 @@ RESULT: player lost after 5 turn(s)
     |   Black Belt Gunnel sent out Annihilape!
     |     >> sent out (foe): Annihilape Lv.53 [VITALSPIRIT]
     | 
-    | --- Turn 4 ---
-    |   [Metagross 99/178 | Annihilape 197/197]
+    | --- Turn 3 ---
+    |   [Metagross 31/178 | Annihilape 197/197]
     |   The opposing Annihilape used Close Combat!
     |   The pit erupted as the opposing Annihilape pressed the attack!
-    |     HP Metagross (player): 99 -> 19 / 178
+    |     HP Metagross (player): 31 -> 0 / 178
     |     (anim: StatDown)
     |   The opposing Annihilape's Defense fell!
     |   The opposing Annihilape's Special Defense fell!
-    |   Metagross used Meteor Mash!
-    |   The crowd rallied behind Metagross!
-    |     HP Annihilape (foe): 197 -> 0 / 197
-    |   The opposing Annihilape fainted!
-    |     xx fainted: Annihilape (foe)
-    |   The crowd went wild for Metagross!
+    |   Metagross fainted!
+    |     xx fainted: Metagross (player)
+    |   The crowd went wild for the opposing Annihilape!
     |     (anim: StatUp)
-    |   Metagross's Attack rose!
+    |   The opposing Annihilape's Attack rose!
     |   (end of round)
     | ## FIELD STAGE: COLOSSEUM is now stage 2
     |   Two down! The crowd is in a frenzy!
-    |   Black Belt Gunnel is about to send out Grapploct. Will you switch your Pokémon?  [auto: No]
+    |   You're in charge, Slowbro!
+    |     >> sent out (player): Slowbro Lv.58 [OWNTEMPO]
+    | 
+    | --- Turn 4 ---
+    |   [Slowbro 196/196 | Annihilape 197/197]
+    |   The opposing Annihilape used Outrage!
+    |     HP Slowbro (player): 196 -> 121 / 196
+    |   Slowbro used Psychic!
+    |   The crowd jeered at Slowbro's mind games!
+    |     HP Annihilape (foe): 197 -> 0 / 197
+    |   A critical hit!
+    |   It's super effective!
+    |   The opposing Annihilape fainted!
+    |     xx fainted: Annihilape (foe)
+    |   The crowd went wild for Slowbro!
+    |     (anim: StatUp)
+    |   Slowbro's Special Attack rose!
+    |   Slowbro is at the level cap (Lv. 55) and can't gain Exp. Points.
+    |   (end of round)
     |   Black Belt Gunnel sent out Grapploct!
     |     >> sent out (foe): Grapploct Lv.52 [LIMBER]
     | 
     | --- Turn 5 ---
-    |   [Metagross 19/178 | Grapploct 162/162]
-    |   Metagross used Bullet Punch!
-    |   The crowd rallied behind Metagross!
-    |     HP Grapploct (foe): 162 -> 4 / 162
+    |   [Slowbro 121/196 | Grapploct 162/162]
     |   The opposing Grapploct used Topsy-Turvy!
-    |   Metagross's stats were reversed!
+    |   Slowbro's stats were reversed!
+    |   Slowbro won't obey!
     |   (end of round)
     | 
     | --- Turn 6 ---
-    |   [Metagross 19/178 | Grapploct 4/162]
-    |   Metagross turned away!
+    |   [Slowbro 121/196 | Grapploct 162/162]
     |   The opposing Grapploct used Reversal!
     |   The pit erupted as the opposing Grapploct pressed the attack!
     |   The crowd loves a comeback!
-    |   The crowd rallied behind the opposing Grapploct!
-    |     HP Metagross (player): 19 -> 0 / 178
-    |   Metagross fainted!
-    |     xx fainted: Metagross (player)
-    |   The crowd went wild for the opposing Grapploct!
-    |     (anim: StatUp)
-    |   The opposing Grapploct's Attack rose!
+    |     HP Slowbro (player): 121 -> 109 / 196
+    |   It's not very effective...
+    |   Slowbro used Flamethrower!
+    |     HP Grapploct (foe): 162 -> 129 / 162
     |   (end of round)
-    |   Your opponent's weak! Get 'em, Slowbro!
-    |     >> sent out (player): Slowbro Lv.58 [OBLIVIOUS]
     | 
     | --- Turn 7 ---
-    |   [Slowbro 196/196 | Grapploct 4/162]
+    |   [Slowbro 109/196 | Grapploct 129/162]
+    |   The opposing Grapploct used Superpower!
+    |   The pit erupted as the opposing Grapploct pressed the attack!
+    |     HP Slowbro (player): 109 -> 52 / 196
+    |   It's not very effective...
+    |     (anim: StatDown)
+    |   The opposing Grapploct's Attack fell!
+    |   The opposing Grapploct's Defense fell!
+    |   Slowbro ignored orders!
+    |   Slowbro used Surf!
+    |   The crowd rallied behind Slowbro!
+    |     HP Grapploct (foe): 129 -> 62 / 162
+    |   (end of round)
+    | 
+    | --- Turn 8 ---
+    |   [Slowbro 52/196 | Grapploct 62/162]
     |   The opposing Grapploct used Reversal!
     |   The pit erupted as the opposing Grapploct pressed the attack!
     |   The crowd loves a comeback!
-    |   The crowd rallied behind the opposing Grapploct!
-    |     HP Slowbro (player): 196 -> 6 / 196
+    |     HP Slowbro (player): 52 -> 37 / 196
     |   It's not very effective...
     |   Slowbro ignored orders!
     |   Slowbro used Psychic!
     |   The crowd rallied behind Slowbro!
     |   The crowd jeered at Slowbro's mind games!
-    |     HP Grapploct (foe): 4 -> 0 / 162
+    |     HP Grapploct (foe): 62 -> 0 / 162
     |   A critical hit!
     |   It's super effective!
     |   The opposing Grapploct fainted!
@@ -7367,7 +7372,6 @@ RESULT: player lost after 5 turn(s)
     |   The crowd went wild for Slowbro!
     |     (anim: StatUp)
     |   Slowbro's Special Attack rose!
-    |   Slowbro is at the level cap (Lv. 55) and can't gain Exp. Points.
     |   You defeated Black Belt Gunnel!
     |   Thirty years on this dirt. Nobody's ever made it look that easy.
     |   You got $1,696 for winning!
@@ -7422,11 +7426,11 @@ RESULT: player lost after 5 turn(s)
     |   It's mostly ineffective...
     |   Gardevoir ignored orders!
     |   Gardevoir used Shadow Ball!
-    |     HP Falinks (foe): 151 -> 81 / 151
+    |     HP Falinks (foe): 151 -> 88 / 151
     |   (end of round)
     | 
     | --- Turn 4 ---
-    |   [Gardevoir 151/164 | Falinks 81/151]
+    |   [Gardevoir 151/164 | Falinks 88/151]
     |   The wild Falinks used Reversal!
     |     HP Gardevoir (player): 151 -> 136 / 164
     |   A critical hit!
@@ -7435,12 +7439,12 @@ RESULT: player lost after 5 turn(s)
     |   (end of round)
     | 
     | --- Turn 5 ---
-    |   [Gardevoir 136/164 | Falinks 81/151]
+    |   [Gardevoir 136/164 | Falinks 88/151]
     |   The wild Falinks used Reversal!
     |     HP Gardevoir (player): 136 -> 126 / 164
     |   It's mostly ineffective...
     |   Gardevoir used Moonblast!
-    |     HP Falinks (foe): 81 -> 0 / 151
+    |     HP Falinks (foe): 88 -> 0 / 151
     |   It's super effective!
     |   The wild Falinks fainted!
     |     xx fainted: Falinks (foe)
