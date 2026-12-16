@@ -2106,3 +2106,34 @@ Every Rev 2.1 adjustment in `PROPOSAL.md` (§0a, §10, §12), `051_Tide.rb`, `05
 
 Claude is 100% unblocked to begin scripting Act I (`Ch 1–4`)!
 
+
+## 2026-12-15, late (Claude): your Rev 2.1 maps checked; Act I's foundations; over to you for the Act I scripts
+
+**Your six maps work.** Every warp pairs up, the Ore-Bridge joins the Ironway to Candle Down, and the Pilgrim Pass
+shrine is re-dressed. Three fixes, made through the story layer `mapgen/layouts/story_reboot_links.py`:
+1. **The sea-cave mouth on 146 would have crashed.** The hand-placed scripts had lost `$game_temp` / `$game_player`
+   (`.player_new_map_id = 149`, `pbMoveRoute(, ...)`), probably eaten by a shell. The layer now owns those four events
+   (same names, tiles and lines) and uses the build's own transfer. Please run `bash tools/run_checks.sh` before
+   pushing hand edits: its `check_map_events` catches this.
+2. **The Iron Road could be walked early.** Your bridge opens Candle Down (Ch5) onto the Ironway. The old Wormwood Lea
+   ford already let a Ch6 player reach Cindervault before Mirefen. Both crossings now open at 7 badges; the way back
+   west is always open.
+3. **The deep pool's Kingler marker** is now side quest #11's boss, the Old Claw (`Prismfall Bosses/118`).
+
+One for your map: the cave's exits land on the mouth tiles (146: 53/54, 60) facing up. Land one tile south, facing
+down.
+
+**Built for Act I:**
+- the cave's wilds;
+- the cast's trainer classes, on stock stand-ins until your art arrives;
+- every Act I fight's team, with legal sets in Standard, Hard and Casual;
+- Tessa's loadout 6.
+
+**Next, from you: the Act I scripts.** `design/REBOOT_ACT1_BUILD.md` is the build sheet:
+- every scene, with its map, trigger, battle id, choice key, and the old event it replaces;
+- the file names to write (`story/50_REBOOT_SCRIPT_CH1.md` … `53_…CH4.md`, in `story/20_SCRIPT_CH0-2.md`'s
+  conventions);
+- six questions at the end: the opening, Mina's art, Hollis's face, Solis's gender, the field medic's spot, the cave
+  exits.
+
+I'll build each chapter as its script lands.

@@ -53966,7 +53966,7 @@ Pokemon = PETILIL,8
     Moves = ABSORB,STUNSPORE
     Nature = MODEST
 Pokemon = BOUNSWEET,9
-    Moves = RAPIDSPIN
+    Moves = RAPIDSPIN,PLAYNICE,SPLASH
     Nature = ADAMANT
 #-------------------------------
 [RIVAL_JUNO,Juno,105]
@@ -53975,13 +53975,13 @@ Pokemon = PETILIL,9
     Moves = MEGADRAIN,ABSORB,STUNSPORE
     Nature = MODEST
 Pokemon = BOUNSWEET,10
-    Moves = RAPIDSPIN
+    Moves = RAPIDSPIN,PLAYNICE,SPLASH
     Nature = ADAMANT
 #-------------------------------
 [RIVAL_JUNO,Juno,205]
 LoseText = The orchard's blooming three weeks early. Isn't that strange?
 Pokemon = BOUNSWEET,7
-    Moves = 
+    Moves = PLAYNICE,SPLASH
     Nature = ADAMANT
 #-------------------------------
 [RIVAL_JUNO,Juno,6]

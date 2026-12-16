@@ -15,8 +15,8 @@
 
 | Stage | Act | Badges held | Next Warden | Cap | New Pokémon | Of them evolutions | Total | Answers in total |
 |---|---|---|---|---|---|---|---|---|
-| 0 | Act I | 0 | Gym 1 Dorian Pell (Normal, Saltmere) | 25 | 128 | 62 | 128 | 4 |
-| 1 | Act I | 1 | Gym 2 Tamsin Loom (Bug, Briarwick) | 30 | 72 | 35 | 200 | 48 |
+| 0 | Act I | 0 | Gym 1 Dorian Pell (Normal, Saltmere) | 25 | 131 | 63 | 131 | 5 |
+| 1 | Act I | 1 | Gym 2 Tamsin Loom (Bug, Briarwick) | 30 | 69 | 34 | 200 | 48 |
 | 2 | Act I | 2 | Gym 3 Marisol Reyes (Water, Ebbmouth) | 35 | 67 | 29 | 267 | 62 |
 | 3 | Act I | 3 | Gym 4 Rook Calder (Electric, Lumen City) | 40 | 56 | 38 | 323 | 11 |
 | 4 | Act II | 4 | Gym 5 Sahar Ostrand (Ground, Duneholt) | 44 | 82 | 38 | 405 | 197 |
@@ -85,6 +85,7 @@
 | Sandygast | Ghost/Ground | 320 | wild | Marram Down (grass, 2%, Lv 15-17) |  | immune |
 | Scorbunny | Fire | 310 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
 | Shinx | Electric | 263 | wild | Windfall Row (grass, 4%, Lv 5-7) |  |  |
+| Shuppet | Ghost | 295 | wild | Saltmere Tidal Sea-Cave 1F (cave, 5%, Lv 18-21) |  | immune |
 | Silicobra | Ground | 315 | wild | Marram Down (grass, 3%, Lv 15-17) |  |  |
 | Skwovet | Normal | 275 | wild | The Ferrymen's Mile (grass, 20%, Lv 3-5) |  |  |
 | Smoliv | Grass/Normal | 260 | wild | Windfall Row (grass, 12%, Lv 5-8) |  |  |
@@ -103,6 +104,7 @@
 | Turtwig | Grass | 318 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
 | Volbeat | Bug | 430 | wild | Lacecliff Walk (grass (night), 10%, Lv 13-16) |  |  |
 | Wiglett | Water | 245 | wild | Ferrow's Landing (Old Rod, 20%, Lv 10-15) |  |  |
+| Woobat (Velmoran) | Poison/Psychic | 323 | wild | Saltmere Tidal Sea-Cave 1F (cave, 25%, Lv 18-21) |  |  |
 | Wooloo | Normal | 270 | wild | The Ferrymen's Mile (grass, 13%, Lv 4-6) |  |  |
 | Wurmple | Bug | 195 | static | The Glassed Orchard (one-off wild battle) |  |  |
 | Yungoos | Normal | 253 | wild | The Ferrymen's Mile (grass, 9%, Lv 3-5) |  |  |
@@ -158,6 +160,7 @@
 | Silcoon | Bug | 205 | evolution | from Wurmple | Lv 7 |  |
 | Skiploom | Grass/Flying | 340 | evolution | from Hoppip | Lv 18 |  |
 | Spidops | Bug | 404 | evolution | from Tarountula | Lv 15 |  |
+| Swoobat (Velmoran) | Poison/Psychic | 425 | evolution | from Woobat (Velmoran) | Happiness |  |
 | Sylveon | Fairy | 525 | evolution | from Eevee | HappinessMoveType FAIRY |  |
 | Thievul | Dark | 455 | evolution | from Nickit | Lv 18 |  |
 | Thwackey | Grass | 420 | evolution | from Grookey | Lv 16 |  |
@@ -199,7 +202,6 @@
 | Seedot | Grass | 220 | wild | Gossamer Wood (grass, 5%, Lv 26-28) |  |  |
 | Sentret | Normal | 215 | wild | The Dyers' Ford (grass, 10%, Lv 23-26) |  |  |
 | Sewaddle | Bug/Grass | 310 | wild | Gossamer Wood (grass, 8%, Lv 26-28) |  |  |
-| Shuppet | Ghost | 295 | wild | Brinecut Mine 1F (cave, 17%, Lv 23-27) |  |  |
 | Sinistea | Ghost | 308 | gift | Thistledown Manor - Attic (story gift) |  |  |
 | Sizzlipede | Fire/Bug | 305 | wild | Gossamer Wood (grass, 3%, Lv 26-28) |  | hits |
 | Skiddo | Grass | 350 | wild | The Dyers' Ford (grass, 8%, Lv 23-26) |  |  |
@@ -209,7 +211,6 @@
 | Sunkern (Velmoran) | Grass | 180 | wild | Thistledown Lea (grass, 12%, Lv 24-27) |  |  |
 | Surskit | Bug/Water | 269 | wild | The Dyers' Ford (grass, 8%, Lv 23-26) |  |  |
 | Weedle | Bug/Poison | 195 | wild | Gossamer Wood (grass, 12%, Lv 25-27) |  |  |
-| Woobat (Velmoran) | Poison/Psychic | 323 | wild | Brinecut Mine 1F (cave, 13%, Lv 23-26) |  |  |
 | Ampharos | Electric | 510 | evolution | from Flaaffy | Lv 30 |  |
 | Beedrill | Bug/Poison | 395 | evolution | from Kakuna | Lv 10 |  |
 | Bibarel | Normal/Water | 410 | evolution | from Bidoof | Lv 15 |  |
@@ -239,7 +240,6 @@
 | Shiinotic | Grass/Fairy | 405 | evolution | from Morelull | Lv 24 |  |
 | Spewpa | Bug | 213 | evolution | from Scatterbug | Lv 9 |  |
 | Swadloon | Bug/Grass | 380 | evolution | from Sewaddle | Lv 20 |  |
-| Swoobat (Velmoran) | Poison/Psychic | 425 | evolution | from Woobat (Velmoran) | Happiness |  |
 | Toucannon | Normal/Flying | 485 | evolution | from Trumbeak | Lv 28 | hits |
 | Vivillon | Bug/Flying | 411 | evolution | from Spewpa | Lv 12 | hits |
 | Watchog | Normal | 420 | evolution | from Patrat | Lv 20 |  |
