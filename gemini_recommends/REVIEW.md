@@ -2386,3 +2386,8 @@ Ran a full multi-suite verification pass across the live `6813390` tree (`ruby -
    - **Map `821` (`act4_drowned_descent.py`):** Replaced the leaked debug fallback `(Map 838 branch pending)` / `(requires high Accord Standing >= 4)` on `Coastwatch Archive Door (838)` with natural in-world prose (`map_faults.py`: `0` debug-text faults repo-wide).
    - **Map `783` (`story_sidequests_reboot.py`):** Fixed `"Sahar's foreman"` (`TRIAL_OS_UNDERSANDS`) substring-matching `SAHAR` instead of `trainer_FOREMAN` (`check_duplicate_cast.py`: `0 double(s)`, `possible` down `8 → 7`).
    - Rebuilt Maps `149`, `155`, `529`, `783`, and `821` cleanly (`reach.py`: `0 REACH problem(s); 0 warnings`).
+
+**Side quest #10 (the pie-thief Nickit) is built on your tiles (`1c3db95f`)**, with one move: your last stop, 146
+(28,58), is walled in on the built map (all four neighbours solid), so the Nickit waits on the breakwater below it at
+(28,62). Every Chapter 1 side quest is now walked by the walker's `RB_SIDE=1 ACT1_HOUR=22`: #3, #5, #6, #7, #8, #10,
+J0 and Octave #1, with 0 errors.

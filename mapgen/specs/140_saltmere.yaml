@@ -2151,3 +2151,63 @@ events:
       sprite: trainer_GENTLEMAN
       dir: left
   story: reboot_ch1
+- type: event
+  name: RB Saltmere Baker
+  at:
+  - 44
+  - 49
+  pages:
+  - commands:
+    - if: pfm?(:sq10_nickit_done)
+      then:
+      - 'Saltmere Baker: Half the market owes you lunch. I''m serious.'
+      else:
+      - if: pfm?(:sq10_nickit_beaten)
+        then:
+        - 'Saltmere Baker: Caught the little rascal red-pawed? Bless you—take this Amulet Coin! Half the market owes you lunch!'
+        - script: pbReceiveItem(:AMULETCOIN)
+        - script: pfm_set(:sq10_nickit_done)
+        else:
+        - if: pfm_count(:sq10_chase) == 0
+          then:
+          - se: Cries/NICKIT
+          - move:
+              who: RB Pie Nickit
+              route:
+              - through_on
+              - jump:
+                - 0
+                - 1
+              - down
+              - down
+              - down
+              - opacity: 0
+              wait: true
+          - 'Saltmere Baker: Hey! Stop that fox! That''s the third pie off my sill today!'
+          - script: pfm_add(:sq10_chase)
+          else:
+          - 'Saltmere Baker: Hey! Stop that fox! That''s the third pie off my sill today!'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: NPC 11
+      dir: down
+  story: reboot_ch1
+- type: event
+  name: RB Pie Nickit
+  at:
+  - 45
+  - 48
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/NICKIT
+      dir: down
+    step_anime: true
+  - commands:
+    - comment: 'Condition: map_count(:sq10_chase) >= 1'
+    trigger: action
+    move: fixed
+  story: reboot_ch1

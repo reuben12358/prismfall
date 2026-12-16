@@ -10,7 +10,7 @@
 # (Debug > "Story reboot: Act I" until the cut-over, when New Game sets it); everything after is walked, pressed and
 # chosen as a player would. Choices: option 0 unless a rule picks (difficulty Standard, no nicknames).
 # Ends by saving /home/claude/prismfall_chain/rb_ch1_end.rxdata (Chapter 2's walk starts there).
-# RB_SIDE=1 walks the side content as well (#3, #5, #6, #7, #8, J0, Octave #1) and saves no chain end; with
+# RB_SIDE=1 walks the side content as well (#3, #5, #6, #7, #8, #10, J0, Octave #1) and saves no chain end; with
 # ACT1_HOUR=22, since the Lost Thread cove on Lacecliff Walk is out of the water only at night.
 #   python3 -I mapgen/export_tilesets_rxdata.py
 #   cp maps_out/Data/Map*.rxdata maps_out/Data/system_prismfall.txt maps_out/Data/mapinfos_prismfall.txt "$RUN/game/Data/"
@@ -570,7 +570,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     #--- Saltmere harbour and the sea cave ---------------------------------------------------
     def w_rb3
       w_save("rb3")
+      if side?                                    # #10: the baker's pie thief, market -> Old Town -> the breakwater
+        w_do("RB Saltmere Baker", :use)
+        w_go(147)
+        w_do("RB Nickit Stop 1", :use)
+        w_go(140)                                 # Old Town has no way straight onto the harbour
+      end
       w_go(146)
+      if side?
+        w_do("RB Nickit Final", :use)
+        w_want("#10 the Nickit caught or beaten") { pfm?(:sq10_nickit_beaten) }
+      end
       w_wait("Orin on the harbour (V150 6)") { $game_variables[150] >= 6 }
       # the standoff's strips stand either side of the cave mouth: walk to the nearer, and stop as the scene ends (the
       # mouth beside them leads into the cave once the tide is out)
@@ -596,7 +606,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         w_do("RB Storm-Log 4", :use)
         w_want("all four storm-logs") { pfm_count(:sq03_logs_found) >= 4 }
       end
-      w_go(140, 147)
+      w_go(140)
+      if side?
+        w_do("RB Saltmere Baker", :use)
+        w_want("#10 the Amulet Coin") { pfm?(:sq10_nickit_done) && $bag.has?(:AMULETCOIN) }
+      end
+      w_go(147)
       if side?
         w_do("RB Octave Wren", :use)
         w_want("Octave #1 (a Leaf Stone banked)") { pfm?(:octave_1_done) && Prismfall::Reboot.octave_banked[1] == :LEAFSTONE }

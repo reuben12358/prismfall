@@ -1396,3 +1396,42 @@ events:
       - 8
     through: true
   story: reboot_ch1
+- type: event
+  name: RB Nickit Stop 1
+  at:
+  - 44
+  - 17
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - comment: 'Condition: map_count(:sq10_chase) == 1'
+    - se: Cries/NICKIT
+    - move:
+        who: self
+        route:
+        - through_on
+        - jump:
+          - 0
+          - 0
+        - down
+        - down
+        - opacity: 0
+        wait: true
+    - script: pfm_add(:sq10_chase)
+    - selfswitch:
+      - A
+      - true
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/NICKIT
+      dir: up
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: reboot_ch1

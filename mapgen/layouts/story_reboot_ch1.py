@@ -18,7 +18,7 @@ Steps (V150 RB_CH1_STEP, the script's numbers):
 Side content: #6 the Lost Thread cove (527, night), #7 the closed case (100), #8 the orchard Heracross (521),
 J0 Juno (521, optional), the Travelling Octave #1 (147, by the Playhouse door).
 Side quests #3 (the storm-logs: the Harbor Master on 100, logs on 520 / 527 / 528 / 146) and #5 (the Wooloo, 520) are
-on Gemini's places (4666d706). Not built yet: #10 the Nickit chase (no places in the script).
+on Gemini's places (4666d706), and #10 (the pie-thief Nickit: 140 -> 147 -> 146) on theirs from 1c3db95f.
 
 Lines are the script's. A handful of short lines the script doesn't have (an NPC's repeat line, the Playhouse door
 before the harbour settles) are marked `# filler` for Gemini to rewrite.
@@ -237,6 +237,42 @@ def wooloo():
                for i, at in enumerate([(40, 14), (48, 26), (30, 78)])])
 
 
+# ---- side quest #10: the pie-thief Nickit (Gemini's places, 1c3db95f; the last stop moved from 146 (28,58), which is walled
+# in on the built map, to the breakwater below it, (28,62)) ---------------------------------------------------------------
+def nickit_market():
+    baker = [IF('pfm?(:sq10_nickit_done)',
+                [N('Saltmere Baker', "Half the market owes you lunch. I'm serious.")],                         # filler
+                [IF('pfm?(:sq10_nickit_beaten)',
+                    [N('Saltmere Baker', 'Caught the little rascal red-pawed? Bless you—take this Amulet Coin! Half the market owes you lunch!'),
+                     S('pbReceiveItem(:AMULETCOIN)'), S('pfm_set(:sq10_nickit_done)')],
+                    [IF('pfm_count(:sq10_chase) == 0',
+                        [SE('Cries/NICKIT'),
+                         MV('RB Pie Nickit', ['through_on', {'jump': [0, 1]}, 'down', 'down', 'down', {'opacity': 0}]),
+                         N('Saltmere Baker', "Hey! Stop that fox! That's the third pie off my sill today!"),
+                         S('pfm_add(:sq10_chase)')],
+                        [N('Saltmere Baker', "Hey! Stop that fox! That's the third pie off my sill today!")])])])]   # (the script's line, again)
+    return [ev('RB Saltmere Baker', (44, 49), page(baker, 'NPC 11', 'down')),
+            ev('RB Pie Nickit', (45, 48), page([], 'Followers/NICKIT', 'down', step=True),
+               page([{'comment': 'Condition: map_count(:sq10_chase) >= 1'}]))]
+
+
+def nickit_oldtown():
+    run = [SE('Cries/NICKIT'), MV('self', ['through_on', {'jump': [0, 0]}, 'down', 'down', {'opacity': 0}]),
+           S('pfm_add(:sq10_chase)'), {'selfswitch': ['A', True]}]
+    return [ev('RB Nickit Stop 1', (44, 17), page([]),
+               page([{'comment': 'Condition: map_count(:sq10_chase) == 1'}] + run, 'Followers/NICKIT', 'up', step=True),
+               page(HIDE, cond={'self': 'A'}))]
+
+
+def nickit_breakwater():
+    fight = [SE('Cries/NICKIT'),
+             S('WildBattle.start(:NICKIT, 18)'),
+             IF('[1, 4].include?($game_variables[1])', [S('pfm_set(:sq10_nickit_beaten)'), {'selfswitch': ['A', True]}])]
+    return [ev('RB Nickit Final', (28, 62), page([]),
+               page([{'comment': 'Condition: map_count(:sq10_chase) >= 2'}] + fight, 'Followers/NICKIT', 'up', step=True),
+               page(HIDE, cond={'self': 'A'}))]
+
+
 # ---- 103: Larch Research Station -----------------------------------------------------------------------------------
 PICKER = ("gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\"), gens.map { |n| _INTL(\"Generation {1}\", n) }, -1)\n"
           "if g >= 0\n  gen = gens[g]\n  lines = (0..2).map { |s| Prismfall::Rival.line(gen, s) }\n"
@@ -401,7 +437,7 @@ def harbour():
                for n, at, spr, d in crowd]
             + strips('RB Standoff W', [(49, 60), (49, 61), (49, 62)], AT(6), [IF('%s == 6' % V, standoff)])
             + strips('RB Standoff E', [(57, 60), (57, 61), (57, 62)], AT(6), [IF('%s == 6' % V, standoff)])
-            + logs_on(146))
+            + logs_on(146) + nickit_breakwater())
 
 
 # ---- 149: the sea cave -----------------------------------------------------------------------------------------------
@@ -465,7 +501,7 @@ def oldtown():
     return [ev('RB Octave Wren', (29, 34), page(wren, 'NPC 21', 'down')),
             ev('RB Octave Mimikyu', (30, 34), page([], 'Followers/MIMIKYU', 'down')),
             ev('RB Playhouse curtain', (27, 34), page(shut, trigger='touch', through=True),
-               page([], cond=AT(8), through=True))]
+               page([], cond=AT(8), through=True))] + nickit_oldtown()
 
 
 # ---- 140: Saltmere's north gate ----------------------------------------------------------------------------------------
@@ -477,7 +513,8 @@ def saltmere():
                 {'commands': shut, 'trigger': 'action', 'move': 'fixed', 'graphic': {'tile': 18119}},
                 page([{'comment': 'Condition: badges >= 1'}], through=True)) for i in range(6)]
             + [ev('RB Gate Warden', (46, 9), page(shut, 'trainer_GENTLEMAN', 'down'),
-                  page([{'comment': 'Condition: badges >= 1'}] + opened, 'trainer_GENTLEMAN', 'left'))])
+                  page([{'comment': 'Condition: badges >= 1'}] + opened, 'trainer_GENTLEMAN', 'left'))]
+            + nickit_market())
 
 
 # ---- 541: the Grey Saltings, Tessa's road check -----------------------------------------------------------------------
