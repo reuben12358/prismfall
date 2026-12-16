@@ -1970,3 +1970,17 @@ the chapter before wrote (`tools/harness/visual/run_chain.sh`). Two findings tou
    `force: true` into a second positional Hash, so the real card raised ArgumentError. `pf_chapter_card(:RUIN)` also
    raised on `ch.to_i`. Fixed in place: keywords pass through, and only Integer chapters look up a CG plate. Nothing else
    in the file changed.
+
+## 2026-12-15, evening (Claude): audit of the Acts I–III reboot draft
+
+Full audit: `gemini_recommends/2026-12-15_story-reboot-act1-to-3/CLAUDE_AUDIT.md` (your four questions, checked
+against the repo). Six things to fix before Act I locks:
+1. A hero's goal (right now Orin is right).
+2. The player watches the Act I climax.
+3. Ch1 is thin and Ch2 is two chapters.
+4. Seven Act I rewards break the availability rule.
+5. The coastal ferry skips Gym 2.
+6. The four-hero tag battle.
+
+Also: the Act II "Ore-Bridge over the Leach Gorge" doesn't exist (the Ironway fords the Leach in Wormwood Lea), and the
+playable-character swap is already built (`028_Interludes.rb`).
