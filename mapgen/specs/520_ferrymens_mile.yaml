@@ -523,7 +523,7 @@ events:
       tile: 18119
     trigger: action
     commands:
-    - 'Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.'
+    - 'Accord Guard: Hold. Coastal storm watch: nobody leaves the Landing without a circuit slip.'
   - cond:
       var:
       - STORY_CHAPTER
@@ -540,7 +540,7 @@ events:
       tile: 18119
     trigger: action
     commands:
-    - 'Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.'
+    - 'Accord Guard: Hold. Coastal storm watch: nobody leaves the Landing without a circuit slip.'
   - cond:
       var:
       - STORY_CHAPTER
@@ -557,7 +557,7 @@ events:
       tile: 18119
     trigger: action
     commands:
-    - 'Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.'
+    - 'Accord Guard: Hold. Coastal storm watch: nobody leaves the Landing without a circuit slip.'
   - cond:
       var:
       - STORY_CHAPTER
@@ -574,7 +574,7 @@ events:
       tile: 18119
     trigger: action
     commands:
-    - 'Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.'
+    - 'Accord Guard: Hold. Coastal storm watch: nobody leaves the Landing without a circuit slip.'
   - cond:
       var:
       - STORY_CHAPTER
@@ -641,8 +641,8 @@ events:
       sprite: NPC 07
       dir: down
     commands:
-    - 'Accord Guard: Hold. Quarantine order: nobody west of the Bell without papers.'
-    - 'Accord Guard: ...A Badge Case. A challenger. Challengers pass, that''s older law than the quarantine. But they pass
+    - 'Accord Guard: Hold. Coastal storm watch: nobody west of the Bell without a circuit slip.'
+    - 'Accord Guard: ...A registration slip. A challenger. Challengers pass, that''s older law than any storm watch. But they pass
       at first light, with the cliff patrol. Not a minute before.'
     - 'Accord Guard: Go and get some sleep. The cliffs''ll still be there in the morning. Mostly. They''re chalk.'
   - cond:
@@ -651,8 +651,8 @@ events:
       sprite: NPC 07
       dir: down
     commands:
-    - 'Accord Guard: Hold. Quarantine order: nobody west of the Bell without papers.'
-    - 'Accord Guard: ...A Badge Case. A challenger. Challengers pass, that''s older law than the quarantine. But they pass
+    - 'Accord Guard: Hold. Coastal storm watch: nobody west of the Bell without a circuit slip.'
+    - 'Accord Guard: ...A registration slip. A challenger. Challengers pass, that''s older law than any storm watch. But they pass
       at first light, with the cliff patrol. Not a minute before.'
     - 'Accord Guard: Go and get some sleep. The cliffs''ll still be there in the morning. Mostly. They''re chalk.'
     - 'Accord Guard: You''re the one stopping at the Hales''? Then eat whatever Wenna puts in front of you. That''s an order.
@@ -665,8 +665,8 @@ events:
       sprite: NPC 07
       dir: right
     commands:
-    - 'Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.'
-    - 'Accord Guard: ...You''ve got a Badge Case. A challenger. Right. Challengers pass, that''s older law than the quarantine.'
+    - 'Accord Guard: Hold. Coastal storm watch: nobody leaves the Landing without a circuit slip.'
+    - 'Accord Guard: ...You''ve got a circuit slip. A challenger. Right. Challengers pass, that''s older law than any storm watch.'
     - 'Accord Guard: "Eighteen in Concord, One in Keeping." On you go. Saltmere''s two days west. Mind the cliff path in wind.'
 - type: event
   name: Accord guard (aside)
@@ -790,7 +790,7 @@ events:
   - 58
   post: false
   name: Scarecrow
-  text: It's wearing a Meridian linesman's cap. Somebody has a sense of humor.
+  text: It's wearing a Directorate surveyor's cap. Somebody has a sense of humor.
 - type: sign
   at:
   - 11

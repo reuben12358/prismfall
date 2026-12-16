@@ -220,7 +220,7 @@ def build_528():
     r.near('gl_shed', 99, 12, on='.', r=4)                                           # the bird hide
     J = lambda e, t: P('JUNO', e, t)
     r.add(sign((105, 29), 'Road sign', 'MARRAM DOWN - Free Port of Saltmere, 1 mile. Pulling up the marram grass is fined. Yes, even that one.'),
-          obj('Free Port charter stone', (4, 37), ['FREE PORT CHARTER STONE: "By grant of Sovereign Maren, AF 41: SALTMERE ANSWERS TO THE ACCORD AND TO NO CROWN."',
+          obj('Free Port charter stone', (4, 37), ['FREE PORT CHARTER STONE: "By Accord Charter of the First Festival: SALTMERE ANSWERS TO ITS OWN HARBOUR AND TO NO CROWN."',
               'Someone has carved underneath, smaller: "AND BOOS THE REST."']),
           once('The Saltmere Beacon', (53, 14), ['From the top of the dune the free port opens out below you: a white town on a salt lake, striped awnings, lantern masts, and a theatre on every second corner.',
                J('happy', "Saltmere! Look at it! Everything's ordinary! Isn't it WONDERFUL?"),
@@ -250,7 +250,7 @@ def build_528():
           trainer((88, 33), 'BIRDKEEPER', 'Lark', "Wind off the lake's the best in Elowen.", 'My kite won. You beat the kite-flier, which is different.', d='left'),
           trainer((14, 37), 'POKEMONRANGER_F', 'Sedge', "Free port starts at the stile. Past that, the Queen's writ doesn't run, and neither do I.",
                   "I'm going to sit down now. That's allowed in a free port.", d='right'),
-          talk('Sand-sculptor', (40, 44), 'NPC 15', ["Sand-sculptor: It's the Sovereign's Crown! In sand!", "Sand-sculptor: ...Don't look at the stone. I ran out of the good sand."]),
+          talk('Sand-sculptor', (40, 44), 'NPC 15', ["Sand-sculptor: It's Crownhaven's Festival Trophy! In sand!", "Sand-sculptor: ...Don't look at the base. I ran out of the good sand."]),
           talk('Birdwatcher', (97, 21), 'NPC 09', ['Birdwatcher: Brackish pool. Half sea, half rain. The Wingull come to wash the salt off. Shh.']),
           hidden((62, 64), 'SOFTSAND', 'HiddenItem (sledge run)'), obj('Sledge run', (58, 24), ['THE SLEDGE RUN. Down the Beacon to the shore in nine seconds. The record is seven, and a broken arm.']),
           item((8, 64), 'POTION'), item((100, 20), 'GREATBALL'), item((24, 26), 'REPEL'))
@@ -525,18 +525,18 @@ def build_521():
           {'type': 'warp', 'name': 'To Gossamer Wood 3', 'at': [0, 11], 'to': {'map': 524, 'x': 42, 'y': 108, 'dir': 'up'}},
           {'type': 'warp', 'name': 'To the Glassed Orchard', 'at': [61, 23], 'link': 'R2_ORCHARD', 'arrive': [60, 23, 'left']},
           {'type': 'warp', 'name': 'To the Glassed Orchard 2', 'at': [61, 22], 'to': {'map': 522, 'x': 2, 'y': 37, 'dir': 'right'}},
-          talk('Cordon Warden', (6, 12), 'NPC 07', ["Cordon Warden: Forest road's shut. The Glasswood's across it. Nobody walks it till the Warden in Briarwick says so.",
+          talk('Cordon Warden', (6, 12), 'NPC 07', ["Cordon Warden: Forest road's shut. Agitated bug swarms across the timber trail—nobody walks it till Warden Tamsin in Briarwick gives the all-clear.",
                "Cordon Warden: Go round by the coast like everyone else. Saltmere, then the Weavers' Road up the river. It's two days. It's a nice two days.",
                J('sad', 'It used to be four hours. Uncle Rowan and I walked it every summer with a donkey called Parsnip.'),
                J('neutral', 'Parsnip hated the forest. Parsnip was right, as it turns out.')], d='right') if False else
           {'type': 'event', 'name': 'Cordon Warden', 'at': [6, 12], 'pages': [
               {'graphic': {'sprite': 'NPC 07', 'dir': 'right'}, 'trigger': 'action', 'commands': [
-                  "Cordon Warden: Forest road's shut. The Glasswood's across it. Nobody walks it till the Warden in Briarwick says so.",
+                  "Cordon Warden: Forest road's shut. Agitated bug swarms across the timber trail—nobody walks it till Warden Tamsin in Briarwick gives the all-clear.",
                   "Cordon Warden: Go round by the coast like everyone else. Saltmere, then the Weavers' Road up the river. It's two days. It's a nice two days.",
                   J('sad', 'It used to be four hours. Uncle Rowan and I walked it every summer with a donkey called Parsnip.'),
                   J('neutral', 'Parsnip hated the forest. Parsnip was right, as it turns out.')]},
               {'cond': {'var': ['BRIARWICK_GLASSWOOD', 1]}, 'graphic': {'sprite': 'NPC 07', 'dir': 'right'}, 'trigger': 'action', 'commands': [
-                  "Cordon Warden: The glass went back a mile overnight. Road's open. Don't ask me how. I just roll up tape."]}]},
+                  "Cordon Warden: The nests settled back down overnight. Road's open. Don't ask me how. I just roll up tape."]}]},
           sign((56, 64), 'Road sign', 'WINDFALL ROW -- <- Gossamer Wood & Briarwick (ROAD CLOSED BY ORDER OF THE ACCORD).\nOrchard law: keep what has fallen, and nothing else.'),
           at(ev['Wim'], 46, 30), at(ev['Ada'], 76, 44), at(ev['Joss'], 22, 18),
           trainer((84, 36), 'BUGCATCHER', 'Dell', 'My Metapod is going to evolve THIS time. Watch!', 'My Metapod was supposed to evolve this time...', d='down'),

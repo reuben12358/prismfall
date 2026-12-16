@@ -252,14 +252,14 @@ events:
   sprite: NPC 06
   dir: right
   move: fixed
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  text: The Directorate wants to put electric floodlights in the lamps. The Warden said the oil lamps have tenure.
   at: [48, 22]
 - type: npc
   name: Townsfolk 3
   sprite: NPC 14
   dir: left
   move: random
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  text: The Directorate wants to put electric floodlights in the lamps. The Warden said the oil lamps have tenure.
   at: [30, 30]
 - type: npc
   name: Townsfolk 4
@@ -308,14 +308,14 @@ events:
   sprite: NPC 15
   dir: down
   move: random
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  text: The Directorate wants to put electric floodlights in the lamps. The Warden said the oil lamps have tenure.
   at: [39, 35]
 - type: npc
   name: Townsfolk 3
   sprite: NPC 21
   dir: left
   move: fixed
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  text: The Directorate wants to put electric floodlights in the lamps. The Warden said the oil lamps have tenure.
   at: [42, 34]
 - type: npc
   name: Townsfolk 4
@@ -364,14 +364,14 @@ events:
   sprite: NPC 02
   dir: right
   move: fixed
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  text: The Directorate wants to put electric floodlights in the lamps. The Warden said the oil lamps have tenure.
   at: [80, 59]
 - type: npc
   name: Townsfolk 3
   sprite: NPC 23
   dir: left
   move: fixed
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  text: The Directorate wants to put electric floodlights in the lamps. The Warden said the oil lamps have tenure.
   at: [83, 57]
 - type: npc
   name: Familiar Face anja

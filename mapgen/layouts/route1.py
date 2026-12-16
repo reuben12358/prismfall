@@ -123,7 +123,7 @@ def build():
                                  {'script': 'pbReceiveItem(:POKEBALL, 5)'}])}]})
     E.append({'type': 'item', 'at': P['stile'], 'item': 'POTION', 'hidden': True, 'name': 'Under the stile'})
     E.append({'type': 'sign', 'at': [10, 56], 'post': False, 'name': 'Stile', 'text': "A stile over the hedge bank. Somebody has carved a tally of Wingull into the top rail."})
-    E.append({'type': 'sign', 'at': [31, 50], 'post': False, 'name': 'Scarecrow', 'text': "It's wearing a Meridian linesman's cap. Somebody has a sense of humor."})
+    E.append({'type': 'sign', 'at': [31, 50], 'post': False, 'name': 'Scarecrow', 'text': "It's wearing a Directorate surveyor's cap. Somebody has a sense of humor."})
     E.append({'type': 'sign', 'at': [31, 25], 'post': False, 'name': 'Lookout board', 'text': "GULLWATCH LOOKOUT\nOn a clear day you can see the Dovetail turn for home."})
     E.append({'type': 'sign', 'at': [12, 11], 'post': False, 'name': 'Waystone', 'text': "A waystone, older than the lane. EIGHTEEN IN CONCORD, it says. The last line has been chiselled off."})
     E.append({'type': 'sign', 'at': [13, 40], 'post': False, 'name': 'Old well', 'text': "A dry well. Something small has made a nest of ferry tickets at the bottom."})

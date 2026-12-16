@@ -158,11 +158,11 @@ events:
       dir: right
     trigger: action
     commands:
-    - 'Cordon Warden: Forest road''s shut. The Glasswood''s across it. Nobody walks it till the Warden in Briarwick says so.'
+    - 'Cordon Warden: Forest road''s shut. Agitated bug swarms across the timber trail—nobody walks it till Warden Tamsin in Briarwick gives the all-clear.'
     - 'Cordon Warden: Go round by the coast like everyone else. Saltmere, then the Weavers'' Road up the river. It''s two
       days. It''s a nice two days.'
-    - '\pf[JUNO,sad]Juno: It used to be four hours. Uncle Rowan and I walked it every summer with a donkey called Parsnip.'
-    - '\pf[JUNO,neutral]Juno: Parsnip hated the forest. Parsnip was right, as it turns out.'
+    - '\pf[JUNO,sad]Juno: It used to be four hours straight through to Briarwick. Still—the coast road''s prettier.'
+    - '\pf[JUNO,neutral]Juno: Good luck with the climb, traveller. Watch the wild silk-moths if the wind shifts.'
   - cond:
       var:
       - BRIARWICK_GLASSWOOD
@@ -172,7 +172,7 @@ events:
       dir: right
     trigger: action
     commands:
-    - 'Cordon Warden: The glass went back a mile overnight. Road''s open. Don''t ask me how. I just roll up tape.'
+    - 'Cordon Warden: The nests settled back down overnight. Road''s open. Don''t ask me how. I just roll up tape.'
 - type: sign
   name: Road sign
   at:

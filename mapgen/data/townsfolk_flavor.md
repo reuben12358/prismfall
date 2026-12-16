@@ -14,8 +14,8 @@
 [name: Old Sailor] That chain across the harbor? My grandfather forged the links.
 [name: Old Sailor] He'd be proud and furious.
 
-[name: Meridian Linesman] Don't mind the gate, it's just for counting.
-[name: Meridian Linesman] We're putting lamps along the quay next month. Free light. You'll like it.
+[name: Meridian Linesman] Don't mind the survey posts, they're just for the new quay grid.
+[name: Meridian Linesman] We're putting bright flood-lamps along the quay next month. Free light. You'll like it.
 [name: Meridian Linesman] (again) The old lamplighter? He's got a pension. ...I think he's got a pension.
 
 [name: Lamplighter] Forty years I've lit this quay. Now a pole does it.
@@ -28,7 +28,7 @@
 [name: Woman hanging washing] Came back grey. Never again. I'll send a card.
 
 [name: Boy with toy boat] When I'm big I'm getting all eighteen badges.
-[name: Boy with toy boat] Then I'll be Sovereign and make it illegal to have baths.
+[name: Boy with toy boat] Then I'll win the Festival and make it illegal to have baths.
 
 [name: Girl with Wingull] She's called Captain Edda.
 [name: Girl with Wingull] The real Captain Edda doesn't know. Don't tell her.
@@ -40,16 +40,16 @@
 [name: Drunk on the steps] I've seen it. It's enormous.
 
 [name: Old Woman on bench] The Festival poster's up already.
-[name: Old Woman on bench] They always paint the Sovereign's Crown a bit wrong these days. Fewer sparkles.
+[name: Old Woman on bench] They always paint the Crownhaven Stadium a bit smaller on the posters. Saves ink.
 
 [name: Net-mender] Two ferry-loads of folk came home this month who swore they'd never.
 [name: Net-mender] You can run from Velmora. You just can't stay run.
 
 [name: Twin 1] We're the same tint!  [name: Twin 2] We're the same EVERYTHING.  [name: Twin 1] I'm taller.  [name: Twin 2] By a HAT.
 
-[name: Meridian Recruiter] Fellowship cards for promising trainers!
-[name: Meridian Recruiter] Oh, you have one. From whom?
-[name: Meridian Recruiter] [emote: exclaim] ...HIM? Personally? *(shock lines)* Excuse me, I need to sit down.
+[name: Meridian Recruiter] Festival starter handbooks for promising rookies!
+[name: Meridian Recruiter] Oh, you already have your official circuit slip?
+[name: Meridian Recruiter] [emote: exclaim] Starting from Ferrow's Landing? Eighteen Gyms ahead—good luck!
 ```
 
 ### Signs and objects

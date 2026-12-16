@@ -661,8 +661,8 @@ events:
   name: Lamplighter
   pages:
   - commands:
-    - No Meridian lamps on the promenade. The Warden says these lamps are part of the set. Meridian can light the rest of
-      Velmora; the set stays oil.
+    - No electric flood-lamps on the promenade. The Warden says these lamps are part of the set. Crownhaven can rewire the
+      rest of Velmora; the set stays oil.
     trigger: action
     move: fixed
     graphic:
@@ -774,8 +774,8 @@ events:
   name: Meridian Clerk
   pages:
   - commands:
-    - 'Meridian Clerk: We''re not trying to light Saltmere.'
-    - 'Meridian Clerk: We''re just asking. Every week. Politely.'
+    - 'Directorate Clerk: We''re not forcing Saltmere onto the new harbour lamps.'
+    - 'Directorate Clerk: We''re just asking. Every week. Politely.'
     trigger: action
     move: fixed
     graphic:

@@ -76,7 +76,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - 'FREE PORT CHARTER STONE: "By grant of Sovereign Maren, AF 41: SALTMERE ANSWERS TO THE ACCORD AND TO NO CROWN."'
+    - 'FREE PORT CHARTER STONE: "By Accord Charter of the First Festival: SALTMERE ANSWERS TO ITS OWN HARBOUR AND TO NO CROWN."'
     - 'Someone has carved underneath, smaller: "AND BOOS THE REST."'
 - type: event
   name: The stile
@@ -292,8 +292,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - It's the Sovereign's Crown! In sand!
-    - '...Don''t look at the stone. I ran out of the good sand.'
+    - It's Crownhaven's Festival Trophy! In sand!
+    - '...Don''t look at the base. I ran out of the good sand.'
 - type: event
   name: Birdwatcher
   at:

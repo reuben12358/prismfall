@@ -330,7 +330,7 @@ def build_528():
     land_y = min(y for y in range(H) if m.cls[y, bx] in 'wW') - 3
     r.chute = (bx, top_y + 1, land_y)
     r.add(sign((105, 29), 'Road sign', 'MARRAM DOWN - Free Port of Saltmere, 1 mile. Pulling up the marram grass is fined. Yes, even that one.'),
-          obj('Free Port charter stone', (4, 36), ['FREE PORT CHARTER STONE: "By grant of Sovereign Maren, AF 41: SALTMERE ANSWERS TO THE ACCORD AND TO NO CROWN."',
+          obj('Free Port charter stone', (4, 36), ['FREE PORT CHARTER STONE: "By Accord Charter of the First Festival: SALTMERE ANSWERS TO ITS OWN HARBOUR AND TO NO CROWN."',
               'Someone has carved underneath, smaller: "AND BOOS THE REST."']),
           obj('The stile', (2, 42), ['A toll-free stile into Saltmere. A painted board: "FREE PORT. NO TOLL. NO KINGS. MIND THE STEP."']),
           once('The Saltmere Beacon', (55, 9), ['From the top of the dune the free port opens out below you: a white town on a salt lake, striped awnings, lantern masts, and a theatre on every second corner.',
@@ -365,7 +365,7 @@ def build_528():
           trainer((92, 26), 'BIRDKEEPER', 'Lark', "Wind off the lake's the best in Elowen.", 'My kite won. You beat the kite-flier, which is different.', d='left'),
           trainer((10, 40), 'POKEMONRANGER_F', 'Sedge', "Free port starts at the stile. Past that, the Queen's writ doesn't run, and neither do I.",
                   "I'm going to sit down now. That's allowed in a free port.", d='right'),
-          talk('Sand-sculptor', (44, 63), 'NPC 15', ["Sand-sculptor: It's the Sovereign's Crown! In sand!", "Sand-sculptor: ...Don't look at the stone. I ran out of the good sand."]),
+          talk('Sand-sculptor', (44, 63), 'NPC 15', ["Sand-sculptor: It's Crownhaven's Festival Trophy! In sand!", "Sand-sculptor: ...Don't look at the base. I ran out of the good sand."]),
           talk('Birdwatcher', (93, 18), 'NPC 09', ['Birdwatcher: Brackish pool. Half sea, half rain. The Wingull come to wash the salt off. Shh.']),
           hidden((bx - 1, land_y), 'SOFTSAND', 'HiddenItem (sledge run)'),
           item((8, 64), 'POTION'), item((101, 18), 'GREATBALL'), item((24, 24), 'REPEL'), item((36, 15), 'ESCAPEROPE'), hidden((70, 4), 'STARDUST', 'HiddenItem (dune crest)'))
@@ -1638,7 +1638,7 @@ def build_520():
             if m.cls[y, x] not in 'wWs': m.cls[y, x] = 'T'; r.road_mask[y, x] = False
     B = barrier_tile()
     bar = lambda i, y: {'type': 'event', 'name': 'Accord barrier %d' % i, 'at': [2, y], 'fixed': True, 'pages': [
-        {'graphic': {'tile': B}, 'trigger': 'action', 'commands': ['Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.']},
+        {'graphic': {'tile': B}, 'trigger': 'action', 'commands': ['Accord Guard: Hold. Coastal storm watch: nobody leaves the Landing without a circuit slip.']},
         {'cond': {'var': ['STORY_CHAPTER', 2]}, 'through': True, 'commands': []}]}
     for i, y in enumerate((72, 73, 74, 75)): r.events.append(bar(i + 1, y)); m.taken[y, 2] = True
     r.add({'type': 'event', 'name': 'Professor Larch', 'at': [19, 70], 'pages': [
@@ -1647,17 +1647,17 @@ def build_520():
               {'cond': {'self': 'A'}, 'commands': []}]},
           {'type': 'event', 'name': 'Accord guard', 'at': [6, 71], 'pages': [                  # story/20_SCRIPT_CH0-2.md (Ch1 close, 2026-11-20)
               {'graphic': {'sprite': 'NPC 07', 'dir': 'down'}, 'commands': [
-                  'Accord Guard: Hold. Quarantine order: nobody west of the Bell without papers.',
-                  "Accord Guard: ...A Badge Case. A challenger. Challengers pass, that's older law than the quarantine. But they pass at first light, with the cliff patrol. Not a minute before.",
+                  'Accord Guard: Hold. Coastal storm watch: nobody west of the Bell without a circuit slip.',
+                  "Accord Guard: ...A registration slip. A challenger. Challengers pass, that's older law than any storm watch. But they pass at first light, with the cliff patrol. Not a minute before.",
                   "Accord Guard: Go and get some sleep. The cliffs'll still be there in the morning. Mostly. They're chalk."]},
               {'cond': {'switch': 'CH1_ORCHARD_DONE'}, 'graphic': {'sprite': 'NPC 07', 'dir': 'down'}, 'commands': [
-                  'Accord Guard: Hold. Quarantine order: nobody west of the Bell without papers.',
-                  "Accord Guard: ...A Badge Case. A challenger. Challengers pass, that's older law than the quarantine. But they pass at first light, with the cliff patrol. Not a minute before.",
+                  'Accord Guard: Hold. Coastal storm watch: nobody west of the Bell without a circuit slip.',
+                  "Accord Guard: ...A registration slip. A challenger. Challengers pass, that's older law than any storm watch. But they pass at first light, with the cliff patrol. Not a minute before.",
                   "Accord Guard: Go and get some sleep. The cliffs'll still be there in the morning. Mostly. They're chalk.",
                   "Accord Guard: You're the one stopping at the Hales'? Then eat whatever Wenna puts in front of you. That's an order. Hers, not mine."]},
               {'cond': {'var': ['STORY_CHAPTER', 2]}, 'graphic': {'sprite': 'NPC 07', 'dir': 'right'}, 'commands': [
-                  'Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.',
-                  "Accord Guard: ...You've got a Badge Case. A challenger. Right. Challengers pass, that's older law than the quarantine.",
+                  'Accord Guard: Hold. Coastal storm watch: nobody leaves the Landing without a circuit slip.',
+                  "Accord Guard: ...You've got a circuit slip. A challenger. Right. Challengers pass, that's older law than any storm watch.",
                   'Accord Guard: "Eighteen in Concord, One in Keeping." On you go. Saltmere\'s two days west. Mind the cliff path in wind.']}]},
           {'type': 'event', 'name': 'Accord guard (aside)', 'at': [7, 76], 'pages': [
               {'graphic': {'sprite': 'NPC 07', 'dir': 'up'}, 'commands': ['Second Guard: Nobody past. Orders came down this morning.']},

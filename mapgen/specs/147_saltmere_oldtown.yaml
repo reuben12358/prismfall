@@ -306,7 +306,7 @@ events:
   sprite: NPC 14
   dir: up
   move: random
-  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
+  text: The Directorate wants to put electric floodlights in the lamps. The Warden said the oil lamps have tenure.
   at:
   - 27
   - 45

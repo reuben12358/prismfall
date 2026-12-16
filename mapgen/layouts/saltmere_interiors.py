@@ -45,9 +45,9 @@ def harbour_office():
                 'tone': [6, 2, -8, 0], 'metadata': M}, [
         {'type': 'npc', 'name': 'Harbourmaster', 'at': r.at(8, 1), 'sprite': 'trainer_SAILOR', 'dir': 'down',
          'commands': [{'script': 'pfm_audience(:harbourmaster)'},
-                      'Harbourmaster: Free port means free. No Crown tariffs, no Meridian tolls. Long may it last.']},
+                      'Harbourmaster: Free port means free. No Crown tariffs, no Directorate tolls. Long may it last.']},
         talk(r.at(12, 2), 'Customs clerk', 'NPC 12', ['Customs clerk: Manifests to the left, complaints to the right, the kiosk to the far right.',
-                                                     'Customs clerk: The kiosk is a Meridian grant. It counts people. We count crates. One of us is happier.']),
+                                                     'Customs clerk: The kiosk is a Directorate grant. It counts trainers. We count crates. One of us is happier.']),
         obj(r.at(7, 4), 'Tide board', ["THE TIDE BOARD. High water 6:12 and 18:40. Under it in chalk: 'Legion barge expected. Do not stare.'"]),
         obj(r.at(1, 3), 'Seized crates', ['Crates stamped SEIZED - ISENMAR CUSTOMS. Someone has added, in pencil, "...in Saltmere? Seized by whom?"']),
         talk(r.at(2, 5), 'Sailor waiting', 'trainer_SAILOR', ['Sailor: Three hours for a stamp. In Isenmar it takes three days. I am, therefore, delighted.'], d='right'),

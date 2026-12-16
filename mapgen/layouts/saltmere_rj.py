@@ -302,7 +302,7 @@ NPC_LINES = ["Mind your purse. Not because of thieves. Because of the caramel.",
              "My cousin's in the Hound chorus. He says 'GRR' professionally.", "You can tell an outlander by the way they look up at the roofs.",
              "If you get lost, walk downhill. Everything in Saltmere ends at the water.", "They paint the playbills fresh every morning. The rain washes them by noon.",
              "Lamplighter's late. He's always late. The lamps forgive him.", "That's real salt on the steps, not frost. Mind your footing.",
-             "Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.", "Fresh mackerel! Ordinary mackerel! Very ordinary!",
+             "The Directorate wants to put electric floodlights in the lamps. The Warden said the oil lamps have tenure.", "Fresh mackerel! Ordinary mackerel! Very ordinary!",
              "I came for a week. That was eleven years ago.", "The gate shuts at the Pageant. Tradition. Nobody remembers why. Probably a play."]
 
 

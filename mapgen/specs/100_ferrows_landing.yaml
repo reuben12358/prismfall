@@ -609,7 +609,7 @@ events:
 
     — The Accord of Velmora, AF 4
 
-    Someone has bolted a Meridian sunburst to the post beside it. The bolts are new.'
+    Someone has bolted a brass Directorate crest to the post beside it. The bolts are new.'
   at: [37, 47]
 - type: event
   name: Odo
@@ -1111,7 +1111,7 @@ events:
       - {script: 'n = pfm_add(:lamps)
 
           pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+      else: [An old oil lamp on an iron post. Cold. The new electric flood-pole beside it hums.]
     trigger: action
     move: fixed
     graphic: {tile: 17911, dir: down}
@@ -1132,7 +1132,7 @@ events:
       - {script: 'n = pfm_add(:lamps)
 
           pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+      else: [An old oil lamp on an iron post. Cold. The new electric flood-pole beside it hums.]
     trigger: action
     move: fixed
     graphic: {tile: 17911, dir: down}
@@ -1153,7 +1153,7 @@ events:
       - {script: 'n = pfm_add(:lamps)
 
           pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+      else: [An old oil lamp on an iron post. Cold. The new electric flood-pole beside it hums.]
     trigger: action
     move: fixed
     graphic: {tile: 17911, dir: down}
@@ -1174,7 +1174,7 @@ events:
       - {script: 'n = pfm_add(:lamps)
 
           pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+      else: [An old oil lamp on an iron post. Cold. The new electric flood-pole beside it hums.]
     trigger: action
     move: fixed
     graphic: {tile: 17911, dir: down}
@@ -1195,7 +1195,7 @@ events:
       - {script: 'n = pfm_add(:lamps)
 
           pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+      else: [An old oil lamp on an iron post. Cold. The new electric flood-pole beside it hums.]
     trigger: action
     move: fixed
     graphic: {tile: 17911, dir: down}
@@ -1216,7 +1216,7 @@ events:
       - {script: 'n = pfm_add(:lamps)
 
           pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+      else: [An old oil lamp on an iron post. Cold. The new electric flood-pole beside it hums.]
     trigger: action
     move: fixed
     graphic: {tile: 17911, dir: down}
@@ -1282,7 +1282,7 @@ events:
       - if: pfm_count(:lamps) >= 6
         then:
         - {script: pfm_dusk(30)}
-        - Dusk. Above the six small yellow flames, the Meridian lamps switch on, white and humming.
+        - Dusk. Above the six small yellow flames, the Directorate flood-lamps switch on, white and humming.
         - There. Look at that. You can hardly see mine under theirs.
         - '...But the gulls came to mine. Did you see? Here. I won''t need it.'
         - {script: 'pfm_item(:CHARCOAL, 1)'}
@@ -1311,8 +1311,8 @@ events:
 - type: event
   name: Harbor Crier
   pages:
-  - commands: ['Crier: Hear ye! The Strait is closed! The Festival of Champions proceeds as planned, in the autumn, by grace of the Sovereign!', 'Crier: ...I don''t
-        know how both of those are true either. I just read the card.']
+  - commands: ['Crier: Hear ye! The autumn Festival of Champions opens registration across all eighteen Gyms of Velmora!', 'Crier: ...And
+        mind the low-tide jetty steps. I just read what''s on the card.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 01, dir: down}
@@ -1399,13 +1399,13 @@ events:
   name: Meridian Linesman
   pages:
   - commands:
-    - 'Meridian Linesman: Don''t mind the gate, it''s just for counting.'
-    - 'Meridian Linesman: We''re putting lamps along the quay next month. Free light. You''ll like it.'
+    - 'Harbor Linesman: Don''t mind the survey posts, they''re just for the new quay grid.'
+    - 'Harbor Linesman: We''re putting bright flood-lamps along the quay next month. Free light. You''ll like it.'
     - selfswitch: [A, true]
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: down}
-  - commands: ['Meridian Linesman: The old lamplighter? He''s got a pension. ...I think he''s got a pension.']
+  - commands: ['Harbor Linesman: The old lamplighter? He''s got a pension. ...I think he''s got a pension.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: down}
@@ -1431,7 +1431,7 @@ events:
 - type: event
   name: Boy with toy boat
   pages:
-  - commands: ['Boy with toy boat: When I''m big I''m getting all eighteen badges.', 'Boy with toy boat: Then I''ll be Sovereign and make it illegal to have baths.']
+  - commands: ['Boy with toy boat: When I''m big I''m getting all eighteen badges.', 'Boy with toy boat: Then I''ll win the Festival and make it illegal to have baths.']
     trigger: action
     move: random
     graphic: {sprite: NPC 22, dir: down}
@@ -1455,8 +1455,7 @@ events:
 - type: event
   name: Old Woman on bench
   pages:
-  - commands: ['Old Woman on bench: The Festival poster''s up already.', 'Old Woman on bench: They always paint the Sovereign''s Crown a bit wrong these days. Fewer
-        sparkles.']
+  - commands: ['Old Woman on bench: The Festival poster''s up already.', 'Old Woman on bench: They always paint the Crownhaven Stadium a bit smaller on the posters. Saves ink.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 17, dir: down}
@@ -1488,8 +1487,8 @@ events:
 - type: event
   name: Meridian Recruiter
   pages:
-  - commands: ['Meridian Recruiter: Fellowship cards for promising trainers!', 'Meridian Recruiter: Oh, you have one. From whom?', 'Meridian Recruiter: [emote: exclaim]
-        ...HIM? Personally? Excuse me, I need to sit down.']
+  - commands: ['Circuit Scout: Festival starter handbooks for promising rookies!', 'Circuit Scout: Oh, you already have your official circuit slip?', 'Circuit Scout: [emote: exclaim]
+        Starting from Ferrow''s Landing? Eighteen Gyms ahead—good luck!']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: down}

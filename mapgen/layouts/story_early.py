@@ -204,7 +204,7 @@ add(109,
                                  N('Boy', '...Can I be green AND red?')], move='random'),
     talk("Boy's Mother", 'NPC 04', 'left', [N("Boy's Mother", "You'll be green like the rest of us, love. We're Briarwick."),
                                             N('Boy', '...Can I be green AND red?')]),
-    talk('Sailor', 'trainer_SAILOR', 'down', [N('Sailor', "Last crossing. After tonight the Concert's cutters turn back anything bigger than a gull."),
+    talk('Sailor', 'trainer_SAILOR', 'down', [N('Sailor', "Rough autumn chop out past the headland—last easy packet crossing before the gale season sets in."),
                                               N('Sailor', "Captain says she'll tie up at the Landing and learn to knit. She won't.")]),
     talk('Seasick Man', 'NPC 05', 'right', [N('Seasick Man', "Don't talk to me. If I open my mouth, more than words come out.")]),
     warp('Cabin hatch', link='DOVE_CABIN', se='Door exit'))
@@ -217,7 +217,7 @@ add(110,
     talk('Cook', 'NPC 09', 'down', [N('Cook', 'Last bowl of chowder on the last ferry. Historic chowder. Eat it slow.'),
                                     ITEM('OLDCHOWDER', 1, 'Old Chowder'), 'Restores 20 HP. Tastes like the end of an era.'],
          again=[N('Cook', 'Last bowl on the last ferry. You had it. Historic.')]),
-    sign('Bookshelf', '"Passenger Notice: Persons of Velmoran birth are advised that prolonged absence from one\'s home Imprint may cause fatigue, pallor and low spirits. The line accepts no liability for wilting."', post=False),
+    sign('Bookshelf', '"Passenger Notice: Trainers bound for Velmora\'s eighteen-Gym Festival Circuit are reminded to secure all Poké Balls during heavy swell. The line accepts no liability for loose Wingull."', post=False),
     sign('Locked trunk', "It's locked. Scratched into the lid, very small: I.A. + child, night crossing, 290. Paid in full.", post=False),
     sign("Mum's letter", 'A letter in your mother\'s handwriting. The ink runs where the sea got at it.\n"Go to Imelda Larch at Ferrow\'s Landing, before they close the strait.\nDon\'t let anyone scan you. Don\'t go to Crownhaven.\nI\'m sorry I never told you why. I wanted one of us to have an ordinary life.\n— Mum."', post=False))
 
@@ -346,7 +346,7 @@ WINGULL_GIRL = [IF('pfm?(:wingull_back)', [N('Girl', "Captain Edda's grounded. S
 
 LAMPLIGHTER = [IF('pfm?(:lamps_done)', [N('Lamplighter', "Forty years. And the gulls came to mine. That'll do.")], [
     IF('pfm_count(:lamps) >= 6', [
-        S('pfm_dusk(30)'), 'Dusk. Above the six small yellow flames, the Meridian lamps switch on, white and humming.',
+        S('pfm_dusk(30)'), 'Dusk. Above the six small yellow flames, the Directorate flood-lamps switch on, white and humming.',
         N('Lamplighter', 'There. Look at that. You can hardly see mine under theirs.'),
         N('Lamplighter', "...But the gulls came to mine. Did you see? Here. I won't need it."),
         ITEM('CHARCOAL'), 'It kept a harbor lit for forty years.', S('pfm_day(30)'),
@@ -393,7 +393,7 @@ def quay_lamp(i):
               page([IF('pfm_has?(:LAMPTAPER) && !pfm?(:lamps_done)',
                        ["You light it. The flame is small and yellow and smells of whale oil.", {'selfswitch': ['A', True]},
                         S('n = pfm_add(:lamps)\npbMessage(_INTL("({1} of 6 lit.)", n))')],
-                       ['An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.'])]),
+                       ['An old oil lamp on an iron post. Cold. The new electric flood-pole beside it hums.'])]),
               lit)
 
 
@@ -423,7 +423,7 @@ add(100,
        page([], cond={'switch': 'PRO_SCANNED_NULL'})),
     ev('Woman with crate (pier)', page([], 'NPC 22', 'up', cond={'switch': 'PRO_FERRY_DONE'}, through=True),
        page([], cond={'switch': 'PRO_SCANNED_NULL'})),
-    sign('Accord plaque', 'A bronze plaque, green with age.\n"EIGHTEEN IN CONCORD, ONE IN KEEPING."\n— The Accord of Velmora, AF 4\nSomeone has bolted a Meridian sunburst to the post beside it. The bolts are new.'),
+    sign('Accord plaque', 'A bronze plaque, green with age.\n"EIGHTEEN IN CONCORD, ONE IN KEEPING."\n— The Accord of Velmora, AF 4\nSomeone has bolted a brass Directorate crest to the post beside it. The bolts are new.'),
     # ---- named residents
     ev('Wenna Hale',
        page([IF('!pfm?(:wenna_tart)', WENNA_FIRST, [
@@ -450,8 +450,8 @@ add(100,
        page([IF('!pfm?(:odo_rod)', [N('Odo', "You fish? No? Everybody fishes. You just haven't yet."), ITEM('OLDROD'), S('pfm_set(:odo_rod)')]),
              N('Odo', "Heard the gate went quiet on you. My rod goes quiet on me all the time. Doesn't mean there's nothing there.")],
             'trainer_FISHERMAN', 'left', cond={'switch': 'PRO_SCANNED_NULL'})),
-    talk('Harbor Crier', 'NPC 01', 'down', [N('Crier', 'Hear ye! The Strait is closed! The Festival of Champions proceeds as planned, in the autumn, by grace of the Sovereign!'),
-                                            N('Crier', "...I don't know how both of those are true either. I just read the card.")]),
+    talk('Harbor Crier', 'NPC 01', 'down', [N('Crier', 'Hear ye! The autumn Festival of Champions opens registration across all eighteen Gyms of Velmora!'),
+                                            N('Crier', "...And mind the low-tide jetty steps. I just read what's on the card.")]),
     # ---- the station yard: K1, Juno, the send-off
     ev('Kestrel K1', page(K1, SPR['KESTREL'], 'up', cond={'switch': 'CH1_STARTER_GOT'}, trigger='autorun'),
        page(K1, SPR['KESTREL'], 'down', cond={'switch': 'CH1_STARTER_GOT', 'self': 'A'}, trigger='action'),
@@ -491,7 +491,14 @@ add(100,
 _fl, _, _ = parsed(r'^### Flavor townsfolk \(each', r'^### Signs and objects')
 for n in _fl:
     if n['name'] in ('Girl with Wingull', 'Lamplighter'): continue
-    add(100, npc_from(n, move='random' if n['name'] in ('Boy with toy boat', 'Twin 1') else 'fixed'))
+    _n = dict(n)
+    if _n['name'] == 'Meridian Linesman':
+        _n['first'] = [s.replace('Meridian Linesman:', 'Harbor Linesman:') for s in _n['first']]
+        _n['again'] = [s.replace('Meridian Linesman:', 'Harbor Linesman:') for s in _n['again']]
+    elif _n['name'] == 'Meridian Recruiter':
+        _n['first'] = [s.replace('Meridian Recruiter:', 'Circuit Scout:') for s in _n['first']]
+        _n['again'] = [s.replace('Meridian Recruiter:', 'Circuit Scout:') for s in _n['again']]
+    add(100, npc_from(_n, move='random' if _n['name'] in ('Boy with toy boat', 'Twin 1') else 'fixed'))
 EVENTS[100]['Twin 2'] = copy.deepcopy(EVENTS[100]['Twin 1']); EVENTS[100]['Twin 2']['name'] = 'Twin 2'
 EVENTS[100]['Rope-skipping Girl 2'] = copy.deepcopy(EVENTS[100]['Rope-skipping Girl 1']); EVENTS[100]['Rope-skipping Girl 2']['name'] = 'Rope-skipping Girl 2'
 for nm in ('Twin 2', 'Rope-skipping Girl 2', 'Twin 1', 'Rope-skipping Girl 1'):
@@ -510,7 +517,7 @@ NURSE_FL = 'Welcome! We heal Pokémon for free. We can\'t do anything about feel
 NURSE_BW = 'We heal for free. The scanner at the door is new. It told me I\'m "Insect, Briarwick". I\'ve lived here forty years, I\'d worked it out.'
 NO_MON = [IF('$player.party_count == 0', ["\\rOh, you don't have one yet! Come back when you do. I'll act surprised.", {'exit': True}])]
 
-add(101, talk('Trainer at PC', 'NPC 17', 'down', [N('Trainer', 'They put a scanner on our door last week too. Mine says "Insect, Briarwick" every time I come in. I KNOW, door.')]))
+add(101, talk('Trainer at PC', 'NPC 17', 'down', [N('Trainer', 'They put a weather chime on our Center door last week too. Mine rings "gale warning" every time I come in. I KNOW, door.')]))
 MART_FL = [IF('pfm?(:fellowship_off) && !pfm?(:fellowship_on)', [
     N('Mart Clerk', "Want me to switch that card on? ...Signed by WHO?"), {'anim': [0, 3]}, S('pfm_money(3000)'), S('pfm_set(:fellowship_on)')]),
     IF('!pfm?(:fl_mart_hi)', [N('Mart Clerk', "Potions, Poké Balls, Synthetic Seeds. The Seeds are new. Meridian grows them in a lab. Don't plant one. A man planted one. We don't talk about his garden."),
@@ -649,7 +656,7 @@ INN_REST = [N('Innkeeper', 'Rooms are full of people who came home on the last b
                 N('Innkeeper', "And Wenna Hale's been in. Said if I find you so much as a cot, she stops selling me tarts. I'm not risking the tarts. Farm's up the lane.")], [])]
 add(104, ev('Innkeeper', page(INN_REST, 'NPC 21', 'down')),
     talk('Inn Guest', 'NPC 26', 'right', [N('Inn Guest', "I left Velmora nine years ago to be a famous painter. I'm back to be a tired one.")]),
-    talk('Inn Guest 2', 'NPC 13', 'left', [N('Inn Guest 2', "The Concert says we carry the Bleed. We don't carry it. It's not a cold. It's the ground.")]))
+    talk('Inn Guest 2', 'NPC 13', 'left', [N('Inn Guest 2', "Folks from the capital say the wild Pokémon are just edgy from autumn storms. It's not the weather—it's the ground.")]))
 
 add(105, sign('Rope coils', 'Coils of rope, older than you. Somebody has spliced every frayed end.', post=False),
     sign('Cot', "A cot with a boy's coat on it. The coat is much too big for the cot.", post=False),

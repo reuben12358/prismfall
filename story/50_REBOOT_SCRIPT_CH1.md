@@ -172,23 +172,53 @@ MOVE: Reid waves once and jogs north toward the Strand Road exit. Mina watches h
 (Set pfm_flag(:sq07_tessa_porch_found). Unlocks extra Act II Tessa scene + Expert Belt later; zero exposition here.)
 ```
 
-### EV "Missing Ferryman's Storm-Logs — Sidequest #3 Intro" (Action · Harbor Quay)
+### EV "Missing Ferryman's Storm-Logs — Sidequest #3 Intro & Turn-In" (Action · Map 100 [44, 45] East Quay Piling)
 ```
+(Verified reachable via reach.py: Map 100 [44, 45], 4 open neighbors, unoccupied. Four Storm-Log pickup events:)
+(  Log 1: Map 520 [11, 96] — The Ferrymen's Mile, coastal rocks beside Ferryman's Rest [9, 95])
+(  Log 2: Map 527 [77, 46] — Lacecliff Walk, wedged beside the coastal Tide-rock [78, 46])
+(  Log 3: Map 528 [43, 63] — Marram Down, coastal dune edge just west of the Sand-sculptor [44, 63])
+(  Log 4: Map 146 [74, 60] — Saltmere Harbour & Breakwater, snagged on east pilings beside Tide Bench E [72, 60])
 (An old harbor master squints at a torn waterproof oilskin folder pinned to a piling.)
+(Before starting:)
 [name: Harbor Master] Four storm-logs washed out of Old Bram's skiff last autumn—all up the west coast.
 [name: Harbor Master] Bring me all four and I'll mark the hidden cove where his Lapras still shelter.
-[name: Harbor Master] First one's snagged down by the Strand Road rocks if you've got sharp eyes.
+[name: Harbor Master] First one's snagged down by Ferryman's Rest on the Strand Road if you've got sharp eyes.
 (Set pfm_flag(:sq03_storm_logs_started).)
+(While 1..3 logs collected:)
+[name: Harbor Master] Still missing a few pages—check Lacecliff's tide-rock, Marram's dunes, and Saltmere's pier.
+(Once all 4 logs collected:)
+[name: Harbor Master] All four oilskins, dry enough to read! Old Bram's Lapras still sing off that south cove.
+[name: Harbor Master] Take this Mystic Water—and keep an ear out whenever the sea-fog rolls past the headland.
+(Give MYSTICWATER; set pfm_flag(:sq03_storm_logs_done).)
+```
+
+### EV "RB Storm-Log 1..4" (Action · Verified Pickups on 520 [11, 96], 527 [77, 46], 528 [43, 63], 146 [74, 60])
+```
+(Each oilskin folio uses a visible sparkling/parcel tile graphic, active once :sq03_storm_logs_started is set; erases via Self Switch A on pickup and increments :sq03_logs_found.)
+(Log 1 — Map 520 [11, 96]:)
+[name: Storm-Log #1] "Oct 4 — Swell rose past the Rest stones. Two Lapras guided the skiff clear of the reef."
+(Log 2 — Map 527 [77, 46]:)
+[name: Storm-Log #2] "Oct 11 — Chalk arches hummed before the tide turned. Not wind—something deeper."
+(Log 3 — Map 528 [43, 63]:)
+[name: Storm-Log #3] "Oct 19 — Wild Wingull refuse the eastern shoal. Saltmere's old stone is quiet as glass."
+(Log 4 — Map 146 [74, 60]:)
+[name: Storm-Log #4] "Oct 26 — Leaving the last chart by Saltmere's east wall. The cove stays safe without lamps."
 ```
 
 ---
 
 ## Map 520 — The Ferrymen's Mile (Day · BGM: Strand Road)
 
-### EV "Stray Wooloo — Sidequest #5" (Action · Shepherd by the coastal fence)
+### EV "Stray Wooloo — Sidequest #5" (Action · Map 520 [46, 20] Shepherd + 3 Wooloo at [40, 14], [48, 26], [30, 78])
 ```
+(Verified reachable via reach.py — reuses/replaces the 4 built Map 520 events, 4 open neighbors each:)
+(  Shepherd: Map 520 [46, 20] · Wooloo 1: [40, 14] · Wooloo 2: [48, 26] · Wooloo 3: [30, 78])
+(Before all 3 Wooloo nudged home:)
 [name: Coastal Shepherd] Three of my Wooloo rolled straight under the stile and won't come back for whistles!
-[name: Coastal Shepherd] Nudge 'em back to the gate for me and I'll part with my best Silk Scarf!
+[name: Coastal Shepherd] Check the upper ridge, the mid-pasture, and down by the south bend—nudge 'em back!
+(Each Wooloo event at [40, 14], [48, 26], [30, 78]: plays Pokemon.play_cry(:WOOLOO), hops toward the pen, sets Self Switch A, increments :sq05_wooloo_count:)
+[name: Wooloo] Baa-baa!
 (After herding all 3 Wooloo events back to the pen:)
 [name: Coastal Shepherd] Bless your boots! Not a burr on 'em. Take this Silk Scarf and a pocket of Oran Berries!
 (Give SILKSCARF + 3 ORANBERRY; set pfm_flag(:sq05_wooloo_done).)

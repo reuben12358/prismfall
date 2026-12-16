@@ -30,7 +30,7 @@ events:
   dir: down
   commands:
   - script: pfm_audience(:harbourmaster)
-  - 'Harbourmaster: Free port means free. No Crown tariffs, no Meridian tolls. Long may it last.'
+  - 'Harbourmaster: Free port means free. No Crown tariffs, no Directorate tolls. Long may it last.'
 - type: event
   name: Customs clerk
   at:
@@ -43,7 +43,7 @@ events:
     trigger: action
     commands:
     - 'Customs clerk: Manifests to the left, complaints to the right, the kiosk to the far right.'
-    - 'Customs clerk: The kiosk is a Meridian grant. It counts people. We count crates. One of us is happier.'
+    - 'Customs clerk: The kiosk is a Directorate grant. It counts trainers. We count crates. One of us is happier.'
 - type: event
   name: Tide board
   at:

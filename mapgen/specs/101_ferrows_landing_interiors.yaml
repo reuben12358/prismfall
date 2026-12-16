@@ -925,7 +925,7 @@ events:
 - type: event
   name: Trainer at PC
   pages:
-  - commands: ['Trainer: They put a scanner on our door last week too. Mine says "Insect, Briarwick" every time I come in. I KNOW, door.']
+  - commands: ['Trainer: They put a weather chime on our Center door last week too. Mine rings "gale warning" every time I come in. I KNOW, door.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 17, dir: down}
@@ -2055,7 +2055,7 @@ events:
 - type: event
   name: Inn Guest 2
   pages:
-  - commands: ['Inn Guest 2: The Concert says we carry the Bleed. We don''t carry it. It''s not a cold. It''s the ground.']
+  - commands: ['Inn Guest 2: Folks from the capital say the wild Pokémon are just edgy from autumn storms. It''s not the weather—it''s the ground.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 13, dir: left}

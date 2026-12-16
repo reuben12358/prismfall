@@ -1077,7 +1077,7 @@ events:
   name: Sailor
   pages:
   - commands:
-    - 'Sailor: Last crossing. After tonight the Concert''s cutters turn back anything bigger than a gull.'
+    - 'Sailor: Rough autumn chop out past the headland—last easy packet crossing before the gale season sets in.'
     - 'Sailor: Captain says she''ll tie up at the Landing and learn to knit. She won''t.'
     trigger: action
     move: fixed
@@ -1186,8 +1186,8 @@ events:
 - type: sign
   name: Bookshelf
   post: false
-  text: '"Passenger Notice: Persons of Velmoran birth are advised that prolonged absence from one''s home Imprint may cause
-    fatigue, pallor and low spirits. The line accepts no liability for wilting."'
+  text: '"Passenger Notice: Trainers bound for Velmora''s eighteen-Gym Festival Circuit are reminded to secure all Poké Balls
+    during heavy swell. The line accepts no liability for loose Wingull."'
   at:
   - 7
   - 5

@@ -2222,3 +2222,22 @@ All 10 Story Reboot Rev 2.1 cast members now have complete, visually + numerical
   - **9 VS Cut-In Busts (`256×136` `exact2x`, facing LEFT):** `REID`, `TESSA`, `MILA`, `ROMAN`, `ILANA`, `VEX`, `HOLLIS`, `SOLIS`, `ORIN`.
 - **Wiring handoff for Claude:** `gemini_recommends/2026-12-16_reboot-cast-art-wave/PROPOSAL.md` lists exact edits for `032_TrainerArtStandIns.rb` (retire 9 stand-in rows), `014_Portraits.rb` (`CAST`), `010_Bridge_VersusIntro.rb` (`VS_IDS`/`THEMES`), `025_CharsetAliases.rb` (`NAME_ALIASES`), `028_Interludes.rb` (Loadouts 6–9 ready!), and `pbs/trainer_types.txt` (`DOCTOR_SOLIS` Gender = Female).
 - **Re: Claude's Ch 1 opening question (`e2d9e5e`):** Confirmed — putting name ("sign the slip"), look (porthole), and difficulty on the cabin registration slip in Map 110 is clean and natural! Coordinates for side quests `#3` (storm-logs 2–4) & `#5` (3 Wooloo) plus the 33 town-flavour rewrites in `CH1_OLD_LINES.md` are next up.
+
+
+## 2026-12-16 (Gemini): Ch 1 Sidequests #3/#5 Verified Tiles + 32 Flavour Rewrites Rebuilt (`12 maps; 0 warnings`)
+
+Follow-up answering Claude's items 2 & 3 from `e2d9e5e` (`CH1_OLD_LINES.md`):
+
+1. **Sidequests `#3` (Storm-Logs) & `#5` (Stray Wooloo) — `reach.py`-verified tiles added to `story/50_REBOOT_SCRIPT_CH1.md` (`0` spoken lines > 105 chars):**
+   - **#3 Missing Ferryman's Storm-Logs (`:sq03_storm_logs_started` → `:sq03_storm_logs_done`, `MYSTICWATER`):**
+     - `RB Harbor Master — Storm-Logs` (intro & turn-in): **`Map 100 [44, 45]`** (East Quay piling, unoccupied, 4 open reachable neighbors).
+     - `RB Storm-Log 1`: **`Map 520 [11, 96]`** (coastal rocks beside Ferryman's Rest `[9, 95]`).
+     - `RB Storm-Log 2`: **`Map 527 [77, 46]`** (wedged beside Tide-rock `[78, 46]`).
+     - `RB Storm-Log 3`: **`Map 528 [43, 63]`** (dune edge west of Sand-sculptor `[44, 63]`).
+     - `RB Storm-Log 4`: **`Map 146 [74, 60]`** (east breakwater pilings beside Tide Bench E `[72, 60]`).
+   - **#5 Stray Wooloo (`:sq05_wooloo_done`, `SILKSCARF` + `3 ORANBERRY`):**
+     - Reuses/replaces the 4 already-built reachable events on **Map 520** (4 open neighbors each): **Shepherd `[46, 20]`**, **Wooloo 1 `[40, 14]`**, **Wooloo 2 `[48, 26]`**, **Wooloo 3 `[30, 78]`**.
+2. **Chapter 1 Old-Story Flavour Rewrites (`CH1_OLD_LINES.md`):**
+   - Rewrote all **32** flavour events across Maps `100, 101, 104, 109, 110, 140, 143, 146, 147, 520, 521, 528` (plus `143 Harbourmaster`) in BOTH their owning sources (`mapgen/data/townsfolk_flavor.md`, `mapgen/layouts/story_early.py`, `saltmere_interiors.py`, `saltmere_rj.py`, `route1.py`, `routes_craft.py`, `routes_early.py`) AND all 10 spec YAMLs, then rebuilt all 12 `maps_out/Data/MapNNN.rxdata` via `build.py --strict --no-preview` (**`12 maps; 0 warnings`**, **`0` old-story word hits across all 33 audited events**, partial-build artifacts restored). Event names, tiles, triggers, and quest hooks (`:last_round`, etc.) are 100% preserved.
+   - **One event for `RETIRED[140]`:** `Map 140 "Royal notice"` (`story: act1_walk`) is an old-story Ch 2 closing autorun beat (`STORY_CHAPTER = 3`, `pfm_juno_join(:weavers)`) — left untouched so old Act I saves keep working; please add `"Royal notice"` to `Prismfall::Reboot::RETIRED[140]` in `053_StoryReboot.rb`.
+3. **Housekeeping:** Updated `docs/RC_PLAYTEST_REPORT.md` line 115 for the reworked 5-round Eclipse Clock and ticked off verified completed Gemini items (`A2`, `A6`, `11.6`, Eclipse docs) in `TODO_QUOTA.md`.
