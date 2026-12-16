@@ -1,0 +1,39 @@
+# 155: Saltmere Sea-Cave - Deep Pool B1F — Optional 2-bar Kingler Boss (#11, Cap 25)
+id: 155
+name: Saltmere Sea-Cave - Deep Pool
+parent: 149
+bgm: Cave
+map_audio: {bgm: Cave - Coastal, bgs: Drip - Nadir, bgs_volume: 60}
+field: WATER_SURFACE
+tone: [-24, -12, 18, 14]
+metadata:
+  Name: Deep Pool Grotto
+  ShowArea: true
+  Outdoor: false
+  MapPosition: [0, 6, 18]
+  BattleBack: water
+  SnapEdges: true
+biome: cave
+raw: data/raw/155.npy
+tileset: 57
+events:
+- type: warp
+  name: Ladder up to Sea-Cave 1F
+  at: [14, 3]
+  to: {map: 149, x: 6, y: 14, dir: down}
+  se: Door exit
+- type: event
+  name: Deep Pool Boss Spot (Kingler)
+  at: [14, 14]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [Huge claw-marks score the wet basalt islet. A giant territorial Kingler guards this deep tide pool!]
+- type: item
+  name: Grotto Scope Lens
+  at: [4, 21]
+  item: SCOPELENS
+- type: item
+  name: Grotto Rare Candy
+  at: [23, 21]
+  item: RARECANDY

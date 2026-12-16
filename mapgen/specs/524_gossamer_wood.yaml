@@ -48,9 +48,10 @@ events:
     - if: $game_self_switches[[524, 0, 'ENTRY']]
       then: []
       else:
-      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick, and it makes the silk never tangle.
-        Ever! You could knot it for a week!'
-      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire here is rude and effective.'
+      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick,
+        and it makes the silk never tangle. Ever! You could knot it for a week!'
+      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire
+        here is rude and effective.'
       - script: $game_self_switches[[524, 0, 'ENTRY']] = true
 - type: event
   name: Wood entry 2
@@ -65,9 +66,10 @@ events:
     - if: $game_self_switches[[524, 0, 'ENTRY']]
       then: []
       else:
-      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick, and it makes the silk never tangle.
-        Ever! You could knot it for a week!'
-      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire here is rude and effective.'
+      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick,
+        and it makes the silk never tangle. Ever! You could knot it for a week!'
+      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire
+        here is rude and effective.'
       - script: $game_self_switches[[524, 0, 'ENTRY']] = true
 - type: event
   name: Wood entry 3
@@ -82,9 +84,10 @@ events:
     - if: $game_self_switches[[524, 0, 'ENTRY']]
       then: []
       else:
-      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick, and it makes the silk never tangle.
-        Ever! You could knot it for a week!'
-      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire here is rude and effective.'
+      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick,
+        and it makes the silk never tangle. Ever! You could knot it for a week!'
+      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire
+        here is rude and effective.'
       - script: $game_self_switches[[524, 0, 'ENTRY']] = true
 - type: event
   name: Wood entry 4
@@ -99,9 +102,10 @@ events:
     - if: $game_self_switches[[524, 0, 'ENTRY']]
       then: []
       else:
-      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick, and it makes the silk never tangle.
-        Ever! You could knot it for a week!'
-      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire here is rude and effective.'
+      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick,
+        and it makes the silk never tangle. Ever! You could knot it for a week!'
+      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire
+        here is rude and effective.'
       - script: $game_self_switches[[524, 0, 'ENTRY']] = true
 - type: event
   name: Accord cordon 1
@@ -113,9 +117,10 @@ events:
       tile: 18119
     trigger: action
     commands:
-    - 'ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped off. A sign faces the farms: CLOSED BY ORDER
-      OF THE ACCORD.'
-    - '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip. Now it''s two days and a pageant.'
+    - 'ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped
+      off. A sign faces the farms: CLOSED BY ORDER OF THE ACCORD.'
+    - '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip.
+      Now it''s two days and a pageant.'
   - cond:
       var:
       - BRIARWICK_GLASSWOOD
@@ -132,9 +137,10 @@ events:
       tile: 18119
     trigger: action
     commands:
-    - 'ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped off. A sign faces the farms: CLOSED BY ORDER
-      OF THE ACCORD.'
-    - '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip. Now it''s two days and a pageant.'
+    - 'ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped
+      off. A sign faces the farms: CLOSED BY ORDER OF THE ACCORD.'
+    - '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip.
+      Now it''s two days and a pageant.'
   - cond:
       var:
       - BRIARWICK_GLASSWOOD
@@ -151,9 +157,10 @@ events:
       tile: 18119
     trigger: action
     commands:
-    - 'ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped off. A sign faces the farms: CLOSED BY ORDER
-      OF THE ACCORD.'
-    - '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip. Now it''s two days and a pageant.'
+    - 'ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped
+      off. A sign faces the farms: CLOSED BY ORDER OF THE ACCORD.'
+    - '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip.
+      Now it''s two days and a pageant.'
   - cond:
       var:
       - BRIARWICK_GLASSWOOD
@@ -252,7 +259,8 @@ events:
         - A
         - true
       else:
-      - A wall of silk, tight as a drum. At night, the weavers say, the seams unpick themselves.
+      - A wall of silk, tight as a drum. At night, the weavers say, the seams unpick
+        themselves.
   - cond:
       self: A
     through: true
@@ -339,7 +347,8 @@ events:
   at:
   - 43
   - 103
-  text: CLOSED BY ORDER OF THE ACCORD. From this side you can see the glass across the lane, a mile on.
+  text: CLOSED BY ORDER OF THE ACCORD. From this side you can see the glass across
+    the lane, a mile on.
   post: false
 - type: npc
   name: Silk-picker
@@ -349,8 +358,8 @@ events:
   sprite: NPC 11
   dir: up
   move: random
-  text: 'Silk-picker: Don''t cut the low strands, they''re this year''s. Cut the high ones. No, higher. No— you know what,
-    I''ll do it.'
+  text: 'Silk-picker: Don''t cut the low strands, they''re this year''s. Cut the high
+    ones. No, higher. No— you know what, I''ll do it.'
 - type: npc
   name: Old Weaver
   at:
@@ -358,7 +367,8 @@ events:
   - 64
   sprite: NPC 13
   dir: down
-  text: 'Old Weaver: Sixty years I''ve walked this wood. This spring it rings. Hear it? East. Like someone tapping a glass.'
+  text: 'Old Weaver: Sixty years I''ve walked this wood. This spring it rings. Hear
+    it? East. Like someone tapping a glass.'
 - type: event
   name: Shrine stone
   at:
@@ -367,9 +377,10 @@ events:
   pages:
   - trigger: action
     commands:
-    - A small mossy shrine stone. A carving of three beasts chasing a masked figure. Someone has left a honey bun in front
-      of the masked one, not the three.
-    - '\pf[JUNO,neutral]Juno: That''s the Pageant. That''s the play we saw. ...Somebody likes the Ogre better.'
+    - A small mossy shrine stone. A carving of three beasts chasing a masked figure.
+      Someone has left a honey bun in front of the masked one, not the three.
+    - '\pf[JUNO,neutral]Juno: That''s the Pageant. That''s the play we saw. ...Somebody
+      likes the Ogre better.'
 - type: event
   name: Kestrel
   at:
@@ -382,7 +393,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Kestrel: Briarwick''s just ahead. Try not to get lost in the webs. ...Not that I''d come looking.'
+    - 'Kestrel: Briarwick''s just ahead. Try not to get lost in the webs. ...Not that
+      I''d come looking.'
 - type: trainer
   at:
   - 35
@@ -489,7 +501,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - A grove of silk cocoons the size of lanterns, hung in rows. Each has a weaver's knot-mark tied to it.
+    - A grove of silk cocoons the size of lanterns, hung in rows. Each has a weaver's
+      knot-mark tied to it.
 - type: event
   name: Weaver (harvest)
   at:
@@ -528,8 +541,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - The Weft Bridge? Spun in my great-grandmother's day. Every guild in Briarwick gave a thread. It's stronger than stone.
-      It's ruder than stone, too. Mind the bounce.
+    - The Weft Bridge? Spun in my great-grandmother's day. Every guild in Briarwick
+      gave a thread. It's stronger than stone. It's ruder than stone, too. Mind the
+      bounce.
 - type: event
   name: Mushroom ring
   at:
@@ -556,8 +570,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - THE WEFT BRIDGE. A rope of spun silk as thick as a road, woven by every guild in Briarwick. It hums when you walk on
-      it.
+    - THE WEFT BRIDGE. A rope of spun silk as thick as a road, woven by every guild
+      in Briarwick. It hums when you walk on it.
 - type: event
   name: Fallen giant
   at:
@@ -566,8 +580,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - A fallen giant tree, hollow end to end, lying across the stream. The weavers use it as a bridge. The Venonat use it
-      as a hotel.
+    - A fallen giant tree, hollow end to end, lying across the stream. The weavers
+      use it as a bridge. The Venonat use it as a hotel.
 - type: event
   name: Sap tree duel
   at:
@@ -660,3 +674,14 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:WOODWARD_PINCER)
+- type: warp
+  name: Path to Woodland Shrine
+  at:
+  - 12
+  - 6
+  to:
+    map: 529
+    x: 17
+    y: 28
+    dir: up
+  se: Door exit

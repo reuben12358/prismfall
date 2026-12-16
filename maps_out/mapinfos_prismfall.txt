@@ -32,11 +32,13 @@
 146	140	Saltmere - Harbour & Breakwater
 147	140	Saltmere - Old Town
 148	140	Saltmere Lantern House
+149	146	Saltmere Tidal Sea-Cave 1F
 150	147	Pell Playhouse - Lobby
 151	150	Pell Playhouse Backstage - The Old Revolve
 152	150	Pell Playhouse Backstage - Fly Loft
 153	150	Pell Playhouse Backstage - The Trap Room
 154	150	Pell Playhouse - Auditorium
+155	149	Saltmere Sea-Cave - Deep Pool
 160	0	Ebbmouth
 161	160	Ebbmouth Pokémon Center
 162	160	Ebbmouth Mart
@@ -276,6 +278,7 @@
 526	524	Woodward's Hut
 527	0	Lacecliff Walk
 528	0	Marram Down
+529	524	Tessa's Woodland Shrine
 540	0	Thistledown Lea
 541	0	The Grey Saltings
 542	541	The Brinewife's Rest
@@ -293,6 +296,7 @@
 565	564	Gullcry Caves B1F
 566	0	Spinners' Rise
 568	560	The Rehearsal
+569	570	Frostwick Storm Waystation
 570	0	Frostwick
 571	570	Frostwick Pokémon Center
 572	570	The Exchange
@@ -338,6 +342,7 @@
 632	620	The Kneeling Stones
 633	220	The Gutterfall
 634	630	Wormwood Lea
+635	661	The Ironway Ore-Bridge
 640	220	Leechman's Walk
 641	650	Lake Sallow
 644	640	Miasma Caverns
@@ -390,6 +395,7 @@
 730	721	Anchorhold
 731	730	Anchorhold Pokémon Center
 732	323	The Tetherline
+733	730	Airship Windcutter - Deck
 740	324	Conductors' Causeway
 741	750	The Wired Wood
 742	753	Mirror Mere

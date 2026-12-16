@@ -36,11 +36,13 @@ module PrismfallMaps
     146 => { :bgm => "Town - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 80, :rain => true },   # Saltmere - Harbour & Breakwater
     147 => { :bgm => "Town - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 55, :rain => true },   # Saltmere - Old Town
     148 => { :bgm => "Town - Elowen", :bgs => "" },   # Saltmere Lantern House
+    149 => { :bgm => "Cave - Coastal", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Saltmere Tidal Sea-Cave 1F
     150 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Pell Playhouse - Lobby
     151 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Pell Playhouse Backstage - The Old Revolve
     152 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Pell Playhouse Backstage - Fly Loft
     153 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Pell Playhouse Backstage - The Trap Room
     154 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Pell Playhouse - Auditorium
+    155 => { :bgm => "Cave - Coastal", :bgs => "Drip - Nadir", :bgs_volume => 60, :rain => true },   # Saltmere Sea-Cave - Deep Pool
     160 => { :bgm => "Town - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 60, :rain => true },   # Ebbmouth
     161 => { :bgs => "" },   # Ebbmouth Pokémon Center
     162 => { :bgs => "" },   # Ebbmouth Mart
@@ -280,6 +282,7 @@ module PrismfallMaps
     526 => { :bgm => "Route - Elowen Forest", :bgs => "" },   # Woodward's Hut
     527 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 50, :rain => true },   # Lacecliff Walk
     528 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 45, :rain => true },   # Marram Down
+    529 => { :bgm => "Route - Elowen", :bgs => "Deepwood", :bgs_volume => 55, :rain => true },   # Tessa's Woodland Shrine
     540 => { :bgm => "Route - Elowen", :bgs => "" },   # Thistledown Lea
     541 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 55, :rain => true },   # The Grey Saltings
     542 => { :bgm => "Town - Elowen", :bgs => "" },   # The Brinewife's Rest
@@ -297,6 +300,7 @@ module PrismfallMaps
     565 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 70 },   # Gullcry Caves B1F
     566 => { :bgm => "Route - Elowen", :bgs => "" },   # Spinners' Rise
     568 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70, :rain => true },   # The Rehearsal
+    569 => { :bgm => "Town - Isenmar", :bgs => "" },   # Frostwick Storm Waystation
     570 => { :bgm => "Town - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 50, :rain => true },   # Frostwick
     571 => { :bgs => "" },   # Frostwick Pokémon Center
     572 => { :bgs => "" },   # The Exchange
@@ -342,6 +346,7 @@ module PrismfallMaps
     632 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 50, :rain => true },   # The Kneeling Stones
     633 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # The Gutterfall
     634 => { :bgm => "Route - Elowen", :bgs => "" },   # Wormwood Lea
+    635 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # The Ironway Ore-Bridge
     640 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 50, :rain => true },   # Leechman's Walk
     641 => { :bgm => "Route - Borderlands", :bgs => "" },   # Lake Sallow
     644 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Miasma Caverns
@@ -394,6 +399,7 @@ module PrismfallMaps
     730 => { :bgm => "Town - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # Anchorhold
     731 => { :bgs => "" },   # Anchorhold Pokémon Center
     732 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 65, :rain => true },   # The Tetherline
+    733 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 75, :rain => true },   # Airship Windcutter - Deck
     740 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # Conductors' Causeway
     741 => { :bgm => "Route - Zenith", :bgs => "Gossamer Deepwood", :bgs_volume => 40, :rain => true },   # The Wired Wood
     742 => { :bgm => "Route - Antumbra", :bgs => "Saltmere Harbor", :bgs_volume => 35, :rain => true },   # Mirror Mere

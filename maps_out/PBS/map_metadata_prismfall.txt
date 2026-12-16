@@ -177,6 +177,14 @@ MapPosition = 0,3,7
 Name = The Brinewife's Rest
 MapPosition = 0,6,17
 #-------------------------------
+[149]   # Saltmere Tidal Sea-Cave 1F
+Name = Saltmere Sea-Cave
+ShowArea = true
+Outdoor = false
+MapPosition = 0,6,18
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [150]   # Pell Playhouse - Lobby
 Name = Pell Playhouse - Lobby
 MapPosition = 0,6,18
@@ -198,6 +206,14 @@ MapPosition = 0,6,18
 [153]   # Pell Playhouse Backstage - The Trap Room
 Name = Pell Playhouse Backstage - The Trap Room
 MapPosition = 0,6,18
+#-------------------------------
+[155]   # Saltmere Sea-Cave - Deep Pool
+Name = Deep Pool Grotto
+ShowArea = true
+Outdoor = false
+MapPosition = 0,6,18
+BattleBack = water
+SnapEdges = true
 #-------------------------------
 [160]   # Ebbmouth
 Name = Ebbmouth
@@ -1630,6 +1646,14 @@ ShowArea = true
 BattleBack = field
 MapPosition = 0,8,18
 #-------------------------------
+[529]   # Tessa's Woodland Shrine
+Name = Woodland Shrine
+Outdoor = true
+ShowArea = true
+MapPosition = 0,10,14
+BattleBack = forest
+SnapEdges = true
+#-------------------------------
 [540]   # Thistledown Lea
 Name = Thistledown Lea
 Outdoor = true
@@ -1729,6 +1753,13 @@ Outdoor = true
 ShowArea = true
 BattleBack = field
 MapPosition = 0,4,15
+#-------------------------------
+[569]   # Frostwick Storm Waystation
+Name = Storm Waystation
+ShowArea = true
+Outdoor = false
+MapPosition = 0,6,12
+BattleBack = indoor
 #-------------------------------
 [570]   # Frostwick
 Name = Frostwick
@@ -2048,6 +2079,15 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,20,8
 BattleBack = field
+#-------------------------------
+[635]   # The Ironway Ore-Bridge
+Name = Ironway Ore-Bridge
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,19,8
+BattleBack = mountain
+SnapEdges = true
 #-------------------------------
 [640]   # Leechman's Walk
 Name = Leechman's Walk
@@ -2456,6 +2496,14 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,18,15
 BattleBack = city
+#-------------------------------
+[733]   # Airship Windcutter - Deck
+Name = Airship Windcutter
+Outdoor = true
+ShowArea = true
+MapPosition = 0,12,7
+BattleBack = sky
+SnapEdges = true
 #-------------------------------
 [740]   # Conductors' Causeway
 Name = Conductors' Causeway

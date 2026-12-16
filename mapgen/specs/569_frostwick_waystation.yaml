@@ -1,0 +1,54 @@
+# 569: Frostwick Storm Waystation — Mila & Grandmother's Hearth (Ch3 + Sled-Pack #14)
+id: 569
+name: Frostwick Storm Waystation
+parent: 570
+bgm: Lerucean Town
+map_audio: {bgm: Town - Isenmar, bgs: '', bgs_volume: 0}
+tone: [16, 6, -12, 0]
+metadata:
+  Name: Storm Waystation
+  ShowArea: true
+  Outdoor: false
+  MapPosition: [0, 6, 12]
+  BattleBack: indoor
+biome: interior
+raw: data/raw/569.npy
+tileset: 34
+events:
+- type: warp
+  name: Exit to Frostwick W
+  at: [10, 14]
+  to: {map: 570, x: 40, y: 35, dir: down}
+  se: Door exit
+- type: warp
+  name: Exit to Frostwick E
+  at: [11, 14]
+  to: {map: 570, x: 40, y: 35, dir: down}
+  se: Door exit
+- type: event
+  name: Mila's Grandmother
+  at: [11, 7]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: ['Mila''s Grandmother: Pull up to the hearth, dear. Storm''s blowing hard off the Hoar Road — there''s hot broth on the kettle and warm blankets
+        for your Pokémon.']
+    graphic: {sprite: NPC 23, dir: down}
+- type: event
+  name: Sled-Pack Bench (#14)
+  at: [8, 8]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [A worn cedar bench stacked with frost-coats and Snom harnesses for the Frostwick sled-pack (#14).]
+- type: event
+  name: Hoar Road Trail Chart
+  at: [13, 4]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: ['A hand-pinned map of Spinners'' Rise, Frostwick Pass, and Rimewood Path. Several winter shelter cairns are circled in red ink.']
+- type: item
+  name: Waystation Warm Tea
+  at: [18, 9]
+  item: MOOMOOMILK

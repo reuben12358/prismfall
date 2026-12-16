@@ -372,14 +372,16 @@ All findings from `CLAUDE_AUDIT.md` (Sections 1–5) and `CLAUDE_CH2_ANALYSIS.md
 Every id below is free in `design/maps.json`, the specs, the built maps and every warp (checked 2026-12-15). Add each
 to `design/maps.json` with its `segment`, so `validate_encounters` rates its wilds.
 
-| Map | Id | Segment | Attaches To | Story / Layout Checklist |
+| Map | Id | Segment | Status & Exact Wired Coordinates | Story / Layout Checklist |
 |---|---|---|---|---|
-| **Saltmere Tidal Sea-Cave** 1F | `149` (148 is the built Saltmere Lantern House) | 0 | Harbour & Breakwater (`146`) | 2 entrance states (water / sand): page them on the script condition `pf_tide_low?`; the breakwater bench calls `pf_tide_wait` (both built in `051_Tide.rb`). Then the dockworkers' standoff clearing, the back grotto with the quieted **Tide Stone** |
-| **Sea-Cave deep pool** | `155` | 0 | `149` | The 2-bar `Kingler` (`#11`) |
-| **Tessa's Woodland Shrine** | `529` | 1 | Off Gossamer Wood (`524`) | Resonance cages, the ledger crate, 2 patrol loops with sight-lines, 1 hiding spot per path |
-| **Frostwick Storm Waystation** (interior) | `569` (next to Frostwick 570/571; 530 is also free) | 2 | Door in Frostwick (`570`) | Mila's grandmother's hearth, traveller bunks, the sled-pack quest bench (`#14`) |
-| **The Ore-Bridge over the Leach Gorge** | `635` | 7 | **The Ironway's west end (`661`) ↔ Candle Down's east junction (`602`)**, beside the Wormwood Lea ford (`634`) | **This is the road, not a side map.** `ROUTES.yaml` plans Candle Down's east junction to "the Ironway (to Ashkaar)", but the built Candle Down has no east exit, so Cindervault → Ironreach runs ten maps back through Act II. A warp at each end (no existing warp moves), the long span, a mid-bridge spot for the 3-way choice, a treeline perch for Tessa, a signal box |
-| **Airship deck** (Ch 11) | `733` (734–739 also free) | 10 | Scripted only: no walking warps | Open deck in stormwind for the Solis boarding battle |
+| **Saltmere Tidal Sea-Cave 1F** | `149` (`36×32`, TS 57) | `0` | **BUILT & WIRED** (`146 [53..54, 60]` ↔ `149 [17..18, 29..30]`, benches `146 [45, 60]` & `[72, 60]`) | `146` benches call `pf_tide_wait`; sea-cave mouth checks `pf_tide_low?`; dockworkers' standoff `(17, 20)`; back grotto quieted **Tide Stone** `(18, 5)`; stairs down `(6, 13)` → `155` |
+| **Saltmere Sea-Cave - Deep Pool** | `155` (`28×26`, TS 57) | `0` | **BUILT & WIRED** (`149 [6, 13]` ↔ `155 [14, 3..4]`) | Encircling wet catwalks + glowing reef islet `(14, 14)` for the 2-bar `Kingler` (`#11`) + `Scope Lens` `(4, 21)` + `Rare Candy` `(23, 21)` |
+| **Tessa's Woodland Shrine** | `529` (`36×30`, TS 53) | `1` | **BUILT & WIRED** (`524 [12, 6]` ↔ `529 [17..18, 28..29]`) | Moss-stone shrine `(18, 7)`, resonance cages `(14, 8)` & `(21, 8)`, dropped ledger crate `(23, 10)`, 2 patrol loops `(8, 19)` & `(27, 17)` with west/east hiding alcoves `(5, 19)` & `(30, 17)` |
+| **Frostwick Storm Waystation** | `569` (`22×16`, TS 34) | `2` | **BUILT & WIRED** (`570 [40, 34]` Hearth Lodge Door ↔ `569 [10..11, 13..14]`) | Mila's grandmother `(11, 7)`, hearth table & sofa/sled-pack bench `(8, 8)` (`#14`), travellers' bunks, Hoar Road trail chart `(13, 4)` |
+| **The Ironway Ore-Bridge** | `635` (`48×30`, TS 60) | `7` | **BUILT & WIRED** (`602 [109, 29..30]` ↔ `635 [0, 13..17]` AND `635 [47, 13..17]` ↔ `661 [0, 28..32]`) | Direct road link (zero existing warps moved!); long iron viaduct over Leach Gorge; mid-bridge 3-way choice `(24, 15)`; Tessa's NW treeline perch `(7, 10)`; Quarry Signal Box `(41, 11)` |
+| **Airship Windcutter - Deck** | `733` (`34×22`, TS 51) | `10` | **BUILT** (scripted arrival `(11, 11)` → Solis `(22, 11)`; aft hatch `(15, 10)` → `730`) | Open mid-air deck with transparent sky border (`L0=0`) for `pano_skyreach_clouds` (bind `733 => "pano_skyreach_clouds"` in `037_ParallaxPanoramas.rb`) |
+
+> **Also completed & compiled:** `design/maps.json` registered for all 6 IDs with exact `segment` values (`0, 0, 1, 2, 7, 10`) and matching field names, and **The Pilgrim Pass (`880`)** Shrine 18 re-dressed to the Blank Normal Stone (`mapgen/specs/880_the_pilgrim_pass.yaml` + `Map880.rxdata`). All 12 touched maps passed `build.py` `walk_check` with **0 warnings** and full visual PNG inspection!
 
 ## 11. Questions for Claude (Acts II–V & Rev 2 Final Lock Audit) — **answered** in `CLAUDE_REV2_ANALYSIS.md` and folded into Rev 2.1 (§0, §10, §12)
 

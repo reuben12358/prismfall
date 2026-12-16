@@ -1,0 +1,106 @@
+# 635: The Ironway Ore-Bridge — Direct link 661 Ironway <-> 602 Candle Down + Ch8 Climax (Reid's Bridge)
+id: 635
+name: The Ironway Ore-Bridge
+parent: 661
+bgm: Route 2
+map_audio: {bgm: Route - Zenith, bgs: Wind - Isenmar, bgs_volume: 55}
+field: MOUNTAIN
+tone: [-14, -10, 10, 12]
+fog: {name: prismfall_seamist, opacity: 34, blend: 0, zoom: 140, sx: 2, sy: 0}
+metadata:
+  Name: Ironway Ore-Bridge
+  Outdoor: true
+  ShowArea: true
+  Bicycle: true
+  MapPosition: [0, 19, 8]
+  BattleBack: mountain
+  SnapEdges: true
+biome: city
+raw: data/raw/635.npy
+tileset: 60
+events:
+- type: warp
+  name: West to Candle Down 1
+  at: [0, 13]
+  to: {map: 602, x: 108, y: 29, dir: left}
+  se: Door exit
+- type: warp
+  name: West to Candle Down 2
+  at: [0, 14]
+  to: {map: 602, x: 108, y: 29, dir: left}
+  se: Door exit
+- type: warp
+  name: West to Candle Down 3
+  at: [0, 15]
+  to: {map: 602, x: 108, y: 29, dir: left}
+  se: Door exit
+- type: warp
+  name: West to Candle Down 4
+  at: [0, 16]
+  to: {map: 602, x: 108, y: 30, dir: left}
+  se: Door exit
+- type: warp
+  name: West to Candle Down 5
+  at: [0, 17]
+  to: {map: 602, x: 108, y: 30, dir: left}
+  se: Door exit
+- type: warp
+  name: East to The Ironway 1
+  at: [47, 13]
+  to: {map: 661, x: 1, y: 28, dir: right}
+  se: Door exit
+- type: warp
+  name: East to The Ironway 2
+  at: [47, 14]
+  to: {map: 661, x: 1, y: 29, dir: right}
+  se: Door exit
+- type: warp
+  name: East to The Ironway 3
+  at: [47, 15]
+  to: {map: 661, x: 1, y: 30, dir: right}
+  se: Door exit
+- type: warp
+  name: East to The Ironway 4
+  at: [47, 16]
+  to: {map: 661, x: 1, y: 31, dir: right}
+  se: Door exit
+- type: warp
+  name: East to The Ironway 5
+  at: [47, 17]
+  to: {map: 661, x: 1, y: 32, dir: right}
+  se: Door exit
+- type: event
+  name: Mid-Bridge Climax Spot (Reid's Bridge)
+  at: [24, 15]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [Mist rises off the Leach Gorge far below. Heavy iron rail-ties groan beneath the wind — the exact spot where Reid meets Ilana at night.]
+    through: true
+- type: event
+  name: Ironway Quarry Signal Box
+  at: [41, 11]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [A locked brass switch-box beside the signal hut housing Ironreach's deep quarry-rail access codes. Fresh chalk marks note tonight's shift
+        change.]
+- type: event
+  name: Tessa's Treeline Perch
+  at: [7, 10]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [A shadowed vantage between the pines with an unobstructed sightline straight down the center of the Ore-Bridge.]
+    through: true
+- type: sign
+  name: Ore-Bridge West Sign
+  at: [4, 12]
+  post: false
+  text: 'THE IRONWAY ORE-BRIDGE — Crossing the Leach Gorge.
+
+    West: Candle Down (Crown Road)  |  East: The Ironway & Ashkaar.'
+- type: item
+  name: Bridgehead Iron Ball
+  at: [45, 11]
+  item: IRONBALL

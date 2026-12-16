@@ -1,0 +1,46 @@
+# 733: Airship Windcutter - Mid-Air Deck — Ch11 Solis Boarding Battle (bind 733 => pano_skyreach_clouds in 037)
+id: 733
+name: Airship Windcutter - Deck
+parent: 730
+bgm: Battle! Rival
+map_audio: {bgm: Route - Zenith, bgs: Wind - Isenmar, bgs_volume: 75}
+field: STORMFRONT
+tone: [-10, -4, 14, 8]
+fog: {name: prismfall_seamist, opacity: 28, blend: 0, zoom: 180, sx: 5, sy: 0}
+metadata:
+  Name: Airship Windcutter
+  Outdoor: true
+  ShowArea: true
+  MapPosition: [0, 12, 7]
+  BattleBack: sky
+  SnapEdges: true
+biome: harbour
+raw: data/raw/733.npy
+tileset: 51
+events:
+- type: warp
+  name: Aft Cabin Hatch (Return to Anchorhold)
+  at: [15, 10]
+  to: {map: 730, x: 20, y: 20, dir: down}
+  se: Door exit
+- type: event
+  name: Dr. Solis Boarding Spot
+  at: [22, 11]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [Stormwind whips across the open airship deck as Dr. Solis steps off the boarding skiff with a humming Plate siphon.]
+    through: true
+- type: event
+  name: Mid-Air Arrival Spot
+  at: [11, 11]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [High above the Crownwall cloud-sea aboard the Skyreach packet Windcutter.]
+    through: true
+- type: sign
+  name: Helm Compass Plate
+  at: [27, 9]
+  post: false
+  text: SKYREACH PACKET "WINDCUTTER" — Anchorhold <-> Skyreach Express Line.

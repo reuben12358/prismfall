@@ -38,6 +38,8 @@ module PrismfallMaps
     126 => [8, 7, -10, 0],   # Briarwick Lantern House
     168 => [8, 4, -8, 4],   # The Net Loft
     542 => [14, 6, -12, 0],   # The Brinewife's Rest
+    149 => [-18, -8, 12, 10],   # Saltmere Tidal Sea-Cave 1F
+    155 => [-24, -12, 18, 14],   # Saltmere Sea-Cave - Deep Pool
     160 => [-6, -4, 6, 18],   # Ebbmouth
     161 => [4, 2, -2, 0],   # Ebbmouth Pokémon Center
     162 => [-6, 0, 8, 4],   # Ebbmouth Mart
@@ -275,6 +277,7 @@ module PrismfallMaps
     525 => [-40, -24, -30, 40],   # Gossamer Deepwood
     527 => [6, 4, -6, 0],   # Lacecliff Walk
     528 => [8, 4, -8, 0],   # Marram Down
+    529 => [-26, -8, -24, 20],   # Tessa's Woodland Shrine
     540 => [6, 4, -2, 0],   # Thistledown Lea
     541 => [0, 0, 4, 18],   # The Grey Saltings
     544 => [-6, -8, 2, 10],   # Brinecut Mine 1F
@@ -290,6 +293,7 @@ module PrismfallMaps
     565 => [-14, -6, 12, 18],   # Gullcry Caves B1F
     566 => [0, 0, 4, 6],   # Spinners' Rise
     568 => [-10, -22, 20, 60],   # The Rehearsal
+    569 => [16, 6, -12, 0],   # Frostwick Storm Waystation
     570 => [-8, -4, 12, 12],   # Frostwick
     571 => [10, 4, -8, 0],   # Frostwick Pokémon Center
     572 => [10, 4, -8, 0],   # The Exchange
@@ -335,6 +339,7 @@ module PrismfallMaps
     632 => [20, 6, -14, 4],   # The Kneeling Stones
     633 => [-12, -4, 10, 12],   # The Gutterfall
     634 => [4, 8, -4, 0],   # Wormwood Lea
+    635 => [-14, -10, 10, 12],   # The Ironway Ore-Bridge
     640 => [-10, -2, 8, 10],   # Leechman's Walk
     641 => [16, 10, -14, 4],   # Lake Sallow
     644 => [-14, 4, 8, 12],   # Miasma Caverns
@@ -387,6 +392,7 @@ module PrismfallMaps
     730 => [-4, 0, 10, 4],   # Anchorhold
     731 => [4, 2, -2, 0],   # Anchorhold Pokémon Center
     732 => [-10, -6, 16, 10],   # The Tetherline
+    733 => [-10, -4, 14, 8],   # Airship Windcutter - Deck
     740 => [-6, -2, 14, 8],   # Conductors' Causeway
     741 => [-4, 4, 2, 0],   # The Wired Wood
     742 => [-12, -6, 18, 14],   # Mirror Mere
@@ -533,6 +539,7 @@ module PrismfallMaps
     520 => ["prismfall_seamist", 0, 30, 0, 200, 1, 0],   # The Ferrymen's Mile
     524 => ["prismfall_spores", 0, 40, 1, 100, 1, -1],   # Gossamer Wood
     525 => ["prismfall_spores", 0, 70, 1, 100, 1, -1],   # Gossamer Deepwood
+    529 => ["prismfall_spores", 0, 38, 1, 100, 1, -1],   # Tessa's Woodland Shrine
     541 => ["prismfall_seamist", 0, 40, 0, 200, 1, 0],   # The Grey Saltings
     544 => ["prismfall_cave", 0, 36, 1, 100, 1, 0],   # Brinecut Mine 1F
     545 => ["prismfall_cave", 0, 40, 1, 100, 1, 0],   # Brinecut Mine B1F
@@ -553,6 +560,7 @@ module PrismfallMaps
     625 => ["prismfall_cave", 0, 20, 1, 100, 1, 0],   # Ossuary of Dunes - Script Vault
     628 => ["prismfall_glass", 0, 38, 1, 180, 1, 0],   # Sinkfield
     633 => ["prismfall_gutterfall_pipes", 0, 34, 0, 100, 0, 0],   # The Gutterfall
+    635 => ["prismfall_seamist", 0, 34, 0, 140, 2, 0],   # The Ironway Ore-Bridge
     640 => ["prismfall_cave", 0, 18, 0, 160, 1, 0],   # Leechman's Walk
     641 => ["prismfall_cave", 0, 16, 1, 160, 1, 0],   # Lake Sallow
     644 => ["prismfall_cave", 0, 24, 0, 140, 1, 0],   # Miasma Caverns
@@ -590,6 +598,7 @@ module PrismfallMaps
     728 => ["prismfall_glass", 0, 34, 1, 185, 0, 0],   # Stillwater
     730 => ["prismfall_seamist", 0, 20, 1, 200, -1, 0],   # Anchorhold
     732 => ["prismfall_seamist", 0, 30, 0, 200, 3, 0],   # The Tetherline
+    733 => ["prismfall_seamist", 0, 28, 0, 180, 5, 0],   # Airship Windcutter - Deck
     740 => ["prismfall_seamist", 0, 26, 0, 200, 3, 0],   # Conductors' Causeway
     741 => ["prismfall_spores", 0, 20, 0, 200, 1, 0],   # The Wired Wood
     742 => ["prismfall_glass", 0, 28, 0, 200, 1, 0],   # Mirror Mere

@@ -200,11 +200,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map750.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 750\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
+          \ = 750\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 28\n\
+          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
-      - 'Crown Road Steward: The east lane down to Verdigris and the Wired Wood is closed while Meridian envoys clear the
-        timber cutting.'
+      - 'Crown Road Steward: The east lane down to Verdigris and the Wired Wood is
+        closed while Meridian envoys clear the timber cutting.'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: East Junction to Verdigris 2
@@ -217,11 +218,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map750.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 750\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
+          \ = 750\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 28\n\
+          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
-      - 'Crown Road Steward: The east lane down to Verdigris and the Wired Wood is closed while Meridian envoys clear the
-        timber cutting.'
+      - 'Crown Road Steward: The east lane down to Verdigris and the Wired Wood is
+        closed while Meridian envoys clear the timber cutting.'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: East Junction to Verdigris 3
@@ -234,11 +236,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map750.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 750\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
+          \ = 750\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 28\n\
+          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
-      - 'Crown Road Steward: The east lane down to Verdigris and the Wired Wood is closed while Meridian envoys clear the
-        timber cutting.'
+      - 'Crown Road Steward: The east lane down to Verdigris and the Wired Wood is
+        closed while Meridian envoys clear the timber cutting.'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: East Junction to Verdigris 4
@@ -251,11 +254,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map750.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 750\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
+          \ = 750\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 28\n\
+          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
-      - 'Crown Road Steward: The east lane down to Verdigris and the Wired Wood is closed while Meridian envoys clear the
-        timber cutting.'
+      - 'Crown Road Steward: The east lane down to Verdigris and the Wired Wood is
+        closed while Meridian envoys clear the timber cutting.'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: East Junction to Verdigris 5
@@ -268,11 +272,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map750.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 750\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
+          \ = 750\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 28\n\
+          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
       else:
-      - 'Crown Road Steward: The east lane down to Verdigris and the Wired Wood is closed while Meridian envoys clear the
-        timber cutting.'
+      - 'Crown Road Steward: The east lane down to Verdigris and the Wired Wood is
+        closed while Meridian envoys clear the timber cutting.'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: Crown Road Pilgrim
@@ -323,11 +328,14 @@ events:
       dir: down
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Coaching-inn Keeper: Tea, bed, a horse if you've money. The road north's clear.\"))\npbMessage(_INTL(\"\
-        Coaching-inn Keeper: The road east's full of Ashkaar envoys going to see the Sovereign about the Shatter. They've\
-        \ been very polite. It's frightening.\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"\
-        Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Coaching-Inn\
-        \ Keeper: All fresh for the downs! Mind the candle-cairns along the ridge.\"))\nend"
+    - script: "pbMessage(_INTL(\"Coaching-inn Keeper: Tea, bed, a horse if you've\
+        \ money. The road north's clear.\"))\npbMessage(_INTL(\"Coaching-inn Keeper:\
+        \ The road east's full of Ashkaar envoys going to see the Sovereign about\
+        \ the Shatter. They've been very polite. It's frightening.\"))\nif pbConfirmMessage(_INTL(\"\
+        Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n\
+        \  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
+        Coaching-Inn Keeper: All fresh for the downs! Mind the candle-cairns along\
+        \ the ridge.\"))\nend"
 - type: event
   name: Polite Ashkaar Envoy
   at:
@@ -340,8 +348,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Ashkaar Envoy: Good day, traveller of the Crown Road. We are proceeding peacefully to address the Sovereign concerning
-      Lumen''s Shatter. Please enjoy your afternoon.'
+    - 'Ashkaar Envoy: Good day, traveller of the Crown Road. We are proceeding peacefully
+      to address the Sovereign concerning Lumen''s Shatter. Please enjoy your afternoon.'
 - type: event
   name: Inn Skiddo
   at:
@@ -364,12 +372,15 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[791]\n  pbMessage(_INTL(\"The solitary candle in the eternal cairn burns windless and still\
-        \ above the sealed Crownwall stair.\"))\nelse\n  pbSEPlay(\"Anim/Fire1\", 60, 120) rescue nil\n  pfm_flash(255, 220,\
-        \ 140, 10, 120)\n  pbMessage(_INTL(\"Unlike the other cairns with twelve candles, this stone niche holds a single\
-        \ tallow flame that never flickers in the gale.\"))\n  pbMessage(_INTL(\"Beneath its weathered lintel, a narrow stone\
-        \ stair descends into the white foot of the Crownwall — barred by an old Accord grate.\"))\n  pbMessage(_INTL(\"Tucked\
-        \ beside the warm wax rest a Spell Tag and a Cleanse Tag left by forgotten pilgrims!\"))\n  pbReceiveItem(:SPELLTAG)\n\
+    - script: "if $game_switches[791]\n  pbMessage(_INTL(\"The solitary candle in\
+        \ the eternal cairn burns windless and still above the sealed Crownwall stair.\"\
+        ))\nelse\n  pbSEPlay(\"Anim/Fire1\", 60, 120) rescue nil\n  pfm_flash(255,\
+        \ 220, 140, 10, 120)\n  pbMessage(_INTL(\"Unlike the other cairns with twelve\
+        \ candles, this stone niche holds a single tallow flame that never flickers\
+        \ in the gale.\"))\n  pbMessage(_INTL(\"Beneath its weathered lintel, a narrow\
+        \ stone stair descends into the white foot of the Crownwall — barred by an\
+        \ old Accord grate.\"))\n  pbMessage(_INTL(\"Tucked beside the warm wax rest\
+        \ a Spell Tag and a Cleanse Tag left by forgotten pilgrims!\"))\n  pbReceiveItem(:SPELLTAG)\n\
         \  pbReceiveItem(:CLEANSETAG)\n  $game_switches[791] = true\nend"
 - type: trainer
   name: Gentleman Aldous
@@ -382,7 +393,8 @@ events:
   trainer:
   - GENTLEMAN
   - Aldous
-  intro: 'Gentleman Aldous: The Meridian stagecoach is forty minutes overdue — care for a brisk battle to pass the wait?'
+  intro: 'Gentleman Aldous: The Meridian stagecoach is forty minutes overdue — care
+    for a brisk battle to pass the wait?'
   after: 'Gentleman Aldous: The coach is late and so, it seems, am I.'
   field: MEADOW
 - type: trainer
@@ -396,7 +408,8 @@ events:
   trainer:
   - LASS
   - Wynne
-  intro: 'Lass Wynne: I lit a candle on the ridge cairn for good luck before battling! Let''s see if it worked!'
+  intro: 'Lass Wynne: I lit a candle on the ridge cairn for good luck before battling!
+    Let''s see if it worked!'
   after: 'Lass Wynne: I lit a cairn for luck. Wrong cairn.'
   field: MEADOW
 - type: trainer
@@ -410,8 +423,8 @@ events:
   trainer:
   - CAMPER
   - Garth
-  intro: 'Camper Garth: From up on the chalk ridge you can peek straight into the Crownwall''s notch! Hold on — trainer battle
-    first!'
+  intro: 'Camper Garth: From up on the chalk ridge you can peek straight into the
+    Crownwall''s notch! Hold on — trainer battle first!'
   after: 'Camper Garth: You can see into the Wall from here. I was looking at that.'
   field: MEADOW
 - type: sign
@@ -420,30 +433,32 @@ events:
   - 9
   - 52
   post: false
-  text: CANDLE DOWN — The Crown Road. ← Wallshadow Row · → Meridian Mainline · ↑ The Highwold. "Light one for whoever you've
-    lost."
+  text: CANDLE DOWN — The Crown Road. ← Wallshadow Row · → Meridian Mainline · ↑ The
+    Highwold. "Light one for whoever you've lost."
 - type: sign
   name: Candle Down East Sign
   at:
   - 100
   - 52
   post: false
-  text: CANDLE DOWN — The Crown Road. ↙ Wallshadow Row · ↘ the Meridian Mainline · ↑ the Highwold. Light one for whoever you've
-    lost.
+  text: CANDLE DOWN — The Crown Road. ↙ Wallshadow Row · ↘ the Meridian Mainline ·
+    ↑ the Highwold. Light one for whoever you've lost.
 - type: sign
   name: Highwold Ascent Sign
   at:
   - 57
   - 14
   post: false
-  text: NORTH TO THE HIGHWOLD — Sheepfolds, the Wold Stones & the road to Ossaria's Brass Dunes.
+  text: NORTH TO THE HIGHWOLD — Sheepfolds, the Wold Stones & the road to Ossaria's
+    Brass Dunes.
 - type: sign
   name: Coaching Inn Sign
   at:
   - 80
   - 22
   post: false
-  text: EAST JUNCTION COACHING INN — Hot tea, fresh feed & free Pokémon rest. → Verdigris Fork.
+  text: EAST JUNCTION COACHING INN — Hot tea, fresh feed & free Pokémon rest. → Verdigris
+    Fork.
 - name: Crownwall Gap Cairn
   at:
   - 14
@@ -451,8 +466,9 @@ events:
   type: event
   pages:
   - commands:
-    - From here the Crownwall has one gap in it, a notch in the white, and through it, very far off, something glitters on
-      the inside of the wall like frost on a window.
+    - From here the Crownwall has one gap in it, a notch in the white, and through
+      it, very far off, something glitters on the inside of the wall like frost on
+      a window.
     - raw:
       - 203
       - - 4
@@ -514,4 +530,26 @@ events:
   - 17
   item: RARECANDY
   hidden: true
+- type: warp
+  name: East to Ironway Ore-Bridge 1
+  at:
+  - 109
+  - 29
+  to:
+    map: 635
+    x: 1
+    y: 15
+    dir: right
+  se: Door exit
+- type: warp
+  name: East to Ironway Ore-Bridge 2
+  at:
+  - 109
+  - 30
+  to:
+    map: 635
+    x: 1
+    y: 15
+    dir: right
+  se: Door exit
 raw: data/raw/602.npy

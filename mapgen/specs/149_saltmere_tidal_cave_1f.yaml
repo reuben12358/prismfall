@@ -1,0 +1,73 @@
+# 149: Saltmere Tidal Sea-Cave 1F — Ch1 Tide Stone & Dockworkers Standoff (Reboot)
+id: 149
+name: Saltmere Tidal Sea-Cave 1F
+parent: 146
+bgm: Cave
+map_audio: {bgm: Cave - Coastal, bgs: Drip - Nadir, bgs_volume: 55}
+field: CAVE
+tone: [-18, -8, 12, 10]
+metadata:
+  Name: Saltmere Sea-Cave
+  ShowArea: true
+  Outdoor: false
+  MapPosition: [0, 6, 18]
+  BattleBack: cave
+  SnapEdges: true
+biome: cave
+raw: data/raw/149.npy
+tileset: 57
+events:
+- type: warp
+  name: Exit to Saltmere Harbour W
+  at: [17, 30]
+  to: {map: 146, x: 53, y: 60, dir: up}
+  se: Door exit
+- type: warp
+  name: Exit to Saltmere Harbour E
+  at: [18, 30]
+  to: {map: 146, x: 54, y: 60, dir: up}
+  se: Door exit
+- type: event
+  name: Tide Entrance Gate W
+  at: [17, 28]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+- type: event
+  name: Tide Entrance Gate E
+  at: [18, 28]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+- type: warp
+  name: Stairs down to Deep Pool B1F
+  at: [6, 13]
+  to: {map: 155, x: 14, y: 4, dir: down}
+  se: Door exit
+- type: event
+  name: The Quieted Tide Stone
+  at: [18, 5]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: ['A sea-worn pillar of pale blue stone. Its old resonance faded forty years ago — yet barnacles, kelp, and wild Water-types thrive all around
+        it.']
+- type: event
+  name: Dockworkers Standoff Marker
+  at: [17, 20]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [Saltmere dockworkers and League surveyors face off across the wet cavern floor.]
+    through: true
+- type: item
+  name: Cave Pearl
+  at: [23, 15]
+  item: PEARL
+- type: item
+  name: Hidden Fresh Water
+  at: [13, 6]
+  item: FRESHWATER
+  hidden: true

@@ -423,18 +423,14 @@ events:
     - 'Toll-Collector: Interact with Shrine #17 (Pixie Plate) beside me to settle the Ashkaar shrine toll — coin, words, or
       battle!'
 - type: event
-  name: Wayside Shrine 18 (Crown Plate)
+  name: Wayside Shrine 18 (Blank Normal Shrine)
   at: [6, 20]
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[697]\n  pbMessage(_INTL(\"SHRINE #18 — CROWN PLATE (All). Its pilgrim taper burns steadily.\\n\\\"{1}\\\"\", 'Eighteen for the Ring\
-        \ above the clouds... and one that no one counted.'))\nelse\n  $game_switches[697] = true\npbSEPlay(\"Anim/HealBell\", 80, 110)\ncnt = (0...18).count { |i|\
-        \ $game_switches[680 + i] }\n$game_variables[630] = cnt\npbMessage(_INTL(\"You kindle Shrine #18 (Crown Plate / All).\\n\\\"{1}\\\"\", 'Eighteen for the Ring\
-        \ above the clouds... and one that no one counted.'))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report\
-        \ to the Shrine-Keeper in Pilgrim's Rest!\"))\nelse\n  pbMessage(_INTL(\"Wayside Shrines lit: {1} / 18.\", cnt))\nend\nend"}
+    - {script: "if $game_switches[697]\n  pbMessage(_INTL(\"SHRINE #18 — THE BLANK STONE (Normal · No Plate). Its pilgrim taper burns steadily.\\n\\\"{1}\\\"\", 'Seventeen Plates shaped the seven kingdoms; the eighteenth stands empty for ordinary hearts who needed no miracle.'))\nelse\n  $game_switches[697] = true\npbSEPlay(\"Anim/HealBell\", 80, 110)\ncnt = (0...18).count { |i| $game_switches[680 + i] }\n$game_variables[630] = cnt\npbMessage(_INTL(\"You kindle Shrine #18 (The Blank Stone — Normal, No Plate).\\n\\\"{1}\\\"\", 'Seventeen Plates shaped the seven kingdoms; the eighteenth stands empty for ordinary hearts who needed no miracle.'))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's Rest!\"))\nelse\n  pbMessage(_INTL(\"Wayside Shrines lit: {1} / 18.\", cnt))\nend\nend"}
 - type: event
-  name: Unfinished 19th Shrine
+  name: Eighteen Shrines Rubbing Stone
   at:
   - 24
   - 6
@@ -443,10 +439,9 @@ events:
     commands:
     - script: 'pbSEPlay("Ring Glass Harmonic", 75, 90)
 
-        pbMessage(_INTL("THE NINETEENTH SHRINE (UNFINISHED) — Half-carved from raw white Crownstone, hidden above the clouds."))
+        pbMessage(_INTL("THE RUBBING STONE — A smooth plinth of raw Crownstone hidden above the clouds, bearing seventeen recessed grooves and one blank panel."))
 
-        pbMessage(_INTL("No Plate recess was ever cut into its stone. Only chisel-marks stop mid-word: \"FOR THE ONE WHO COUNTS
-        WITHOUT A CROWN...\""))
+        pbMessage(_INTL("Chiseled along its rim: \"WHEN THE LAND STANDS ON ITS OWN, RETURN WHAT WAS LENT.\""))
 
         '
 - type: sign
@@ -455,7 +450,7 @@ events:
   - 104
   - 52
   post: false
-  text: 'THE PILGRIM PASS — Eighteen Wayside Shrines, One for Every Plate.
+  text: 'THE PILGRIM PASS — Seventeen Plate Shrines and One Blank Stone.
 
     West: South Bridge over the Leach & Pilgrim''s Rest  |  East: Dominar''s Toll.'
 - type: sign

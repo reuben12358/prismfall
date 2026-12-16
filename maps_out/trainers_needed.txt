@@ -1,26 +1,17 @@
 # map_id<TAB>TrainerBattle.start arguments used by generated events (must exist in PBS trainers)
-100	Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 1, can_lose: true)
-120	:HOLLOW_THISTLE, "Thistle"
-140	Prismfall.rival_battle(:RIVAL_JUNO, "Juno", 1, can_lose: true)
-160	:HOLLOW_TEO, "Teo"
-220	:PUNK_ZARA, "Zara"
-360	:LADY, "Arabella"
-363	:MERIDIAN_DIRECTORATE, "Grane", :MERIDIAN_DIRECTORATE, "Tull"
-371	:HIKER, "Anselm"
-371	:RUINMANIAC, "Njal"
-372	:ENGINEER, "Coyle"
-372	:ENGINEER, "Ferro"
-372	:HIKER, "Hallvard"
-373	:LEADER_BASTIAN, "Bastian"
-373	Prismfall.gym_battle(pfm_gym(:LEADER_BASTIAN), double: false)
-590	:ENGINEER, "Corwin"
-590	:POKEMONBREEDER, "Ingvild"
-699	:SCIENTIST, "Halloway"
-699	:SUPERNERD, "Fuse"
-742	:FISHERMAN, "Lowell", 1
-742	:PAINTER, "Odilon"
-742	:SWIMMER_F, "Ondine", 1
-864	:ASHKAAR_SOLDIER_M, "Soldier", 2
-864	:COOLCOUPLE, "Hjal & Ama"
-886	:COOLCOUPLE, "Hjal & Ama", 1
-886	:LAMP_RUNNER, "Tansy"
+524	:AROMALADY, "Petra"
+524	:BUGCATCHER, "Reed"
+524	:BUGCATCHER, "Tobin"
+524	:CAMPER, "Bram"
+524	:TWINS, "Mo & Jo"
+602	:CAMPER, "Garth"
+602	:GENTLEMAN, "Aldous"
+602	:LASS, "Wynne"
+661	:CRUSHGIRL, "Kerra"
+661	:ENGINEER, "Jory"
+661	:HIKER, "Bruna"
+880	:ASHKAAR_EMBER_RIDER, "Kessa"
+880	:ASHKAAR_SOLDIER_F, "Soldier", 1
+880	:ASHKAAR_SOLDIER_M, "Soldier", 1
+880	:LANTERN_ACOLYTE, "Osric"
+880	:WELL_KEEPER, "Nasim"

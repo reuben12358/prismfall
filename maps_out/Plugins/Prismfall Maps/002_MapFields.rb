@@ -32,11 +32,13 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[145] = :GRAND_STAGE   # Pageant Hall
   FieldEffects::MAP_FIELDS[146] = :BEACH   # Saltmere - Harbour & Breakwater
   FieldEffects::MAP_FIELDS[147] = :GRAND_STAGE   # Saltmere - Old Town
+  FieldEffects::MAP_FIELDS[149] = :CAVE   # Saltmere Tidal Sea-Cave 1F
   FieldEffects::MAP_FIELDS[150] = :GRAND_STAGE   # Pell Playhouse - Lobby
   FieldEffects::MAP_FIELDS[151] = :GRAND_STAGE   # Pell Playhouse Backstage - The Old Revolve
   FieldEffects::MAP_FIELDS[152] = :GRAND_STAGE   # Pell Playhouse Backstage - Fly Loft
   FieldEffects::MAP_FIELDS[153] = :GRAND_STAGE   # Pell Playhouse Backstage - The Trap Room
   FieldEffects::MAP_FIELDS[154] = :GRAND_STAGE   # Pell Playhouse - Auditorium
+  FieldEffects::MAP_FIELDS[155] = :WATER_SURFACE   # Saltmere Sea-Cave - Deep Pool
   FieldEffects::MAP_FIELDS[160] = :WATER_SURFACE   # Ebbmouth
   FieldEffects::MAP_FIELDS[161] = :NONE   # Ebbmouth Pokémon Center
   FieldEffects::MAP_FIELDS[162] = :NONE   # Ebbmouth Mart
@@ -274,6 +276,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[526] = :NONE   # Woodward's Hut
   FieldEffects::MAP_FIELDS[527] = :BEACH   # Lacecliff Walk
   FieldEffects::MAP_FIELDS[528] = :BEACH   # Marram Down
+  FieldEffects::MAP_FIELDS[529] = :SILKWOOD   # Tessa's Woodland Shrine
   FieldEffects::MAP_FIELDS[540] = :MEADOW   # Thistledown Lea
   FieldEffects::MAP_FIELDS[541] = :SWAMP   # The Grey Saltings
   FieldEffects::MAP_FIELDS[542] = :NONE   # The Brinewife's Rest
@@ -335,6 +338,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[632] = :DESERT   # The Kneeling Stones
   FieldEffects::MAP_FIELDS[633] = :CORROSIVE_MIRE   # The Gutterfall
   FieldEffects::MAP_FIELDS[634] = :MEADOW   # Wormwood Lea
+  FieldEffects::MAP_FIELDS[635] = :MOUNTAIN   # The Ironway Ore-Bridge
   FieldEffects::MAP_FIELDS[640] = :SWAMP   # Leechman's Walk
   FieldEffects::MAP_FIELDS[641] = :ASHEN_WASTE   # Lake Sallow
   FieldEffects::MAP_FIELDS[644] = :CORROSIVE_MIRE   # Miasma Caverns
@@ -387,6 +391,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[730] = :SNOWY_MOUNTAIN   # Anchorhold
   FieldEffects::MAP_FIELDS[731] = :NONE   # Anchorhold Pokémon Center
   FieldEffects::MAP_FIELDS[732] = :STORMFRONT   # The Tetherline
+  FieldEffects::MAP_FIELDS[733] = :STORMFRONT   # Airship Windcutter - Deck
   FieldEffects::MAP_FIELDS[740] = :STORMFRONT   # Conductors' Causeway
   FieldEffects::MAP_FIELDS[741] = :SILKWOOD   # The Wired Wood
   FieldEffects::MAP_FIELDS[742] = :MIRROR_ARENA   # Mirror Mere

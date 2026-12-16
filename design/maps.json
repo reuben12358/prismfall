@@ -25757,5 +25757,155 @@
    "layout": "Interlude IV's aftermath when Corvin was not freed: a cutaway (the bench, the bars, the guard). First pass: mapgen/layouts/story_places_ch16.py; scenes story_ch16.py.",
    "connections": []
   }
+,
+  {
+   "id": 149,
+   "name": "Saltmere Tidal Sea-Cave 1F",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    36,
+    32
+   ],
+   "tileset": "Caves",
+   "bgm": "Cave",
+   "field": "CAVE",
+   "segment": 0,
+   "detail": "built",
+   "connections_outline": [
+    "S: Saltmere Harbour breakwater (146 [53..54, 60]). N: Saltmere Sea-Cave - Deep Pool (155)."
+   ],
+   "key_features": [
+    "Chapter 1 Reid first-partner tidal cave",
+    "Glowing cave-pearl pool",
+    "Tidal shelf descent to Deep Pool B1F"
+   ],
+   "added_by": "story-reboot-rev3 (gemini)"
+  },
+  {
+   "id": 155,
+   "name": "Saltmere Sea-Cave - Deep Pool",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    28,
+    26
+   ],
+   "tileset": "Caves",
+   "bgm": "Cave",
+   "field": "WATER_SURFACE",
+   "segment": 0,
+   "detail": "built",
+   "connections_outline": [
+    "N: Saltmere Tidal Sea-Cave 1F (149)."
+   ],
+   "key_features": [
+    "Chapter 1 Reid & Totodile first-partner clearing",
+    "Bioluminescent deep tide pool"
+   ],
+   "added_by": "story-reboot-rev3 (gemini)"
+  },
+  {
+   "id": 529,
+   "name": "Tessa's Woodland Shrine",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    36,
+    30
+   ],
+   "tileset": "Outside",
+   "bgm": "Natural Park",
+   "field": "SILKWOOD",
+   "segment": 1,
+   "detail": "built",
+   "connections_outline": [
+    "S: Gossamer Wood (524 [12, 6])."
+   ],
+   "key_features": [
+    "Chapter 2 Tessa woodland sanctuary & healing garden",
+    "Mothim & Comfey tending shrine",
+    "Quiet refuge behind Gossamer Wood"
+   ],
+   "added_by": "story-reboot-rev3 (gemini)"
+  },
+  {
+   "id": 569,
+   "name": "Frostwick Storm Waystation",
+   "act": 1,
+   "kingdom": "Borderland (Elowen/Isenmar)",
+   "kind": "interior",
+   "size": [
+    22,
+    16
+   ],
+   "tileset": "Interior",
+   "bgm": "Lerucean Town",
+   "field": null,
+   "segment": 2,
+   "detail": "built",
+   "connections_outline": [
+    "S: Frostwick Hearth Lodge Door (570 [40, 34])."
+   ],
+   "key_features": [
+    "Chapter 3 storm-shelter lodge during the whiteout",
+    "Hearth bench & bunks for Orin, Reid, Tessa, and Mila",
+    "Kestrel morning departure threshold"
+   ],
+   "added_by": "story-reboot-rev3 (gemini)"
+  },
+  {
+   "id": 635,
+   "name": "The Ironway Ore-Bridge",
+   "act": 2,
+   "kingdom": "Borderland (Elowen/Ashkaar)",
+   "kind": "route",
+   "size": [
+    48,
+    30
+   ],
+   "tileset": "Outside",
+   "bgm": "Route 2",
+   "field": "MOUNTAIN",
+   "segment": 7,
+   "detail": "built",
+   "connections_outline": [
+    "W: Candle Down (602 [109, 29..30]). E: The Ironway (661 [0, 28..32])."
+   ],
+   "key_features": [
+    "Chapter 9 Ironway Ore-Bridge blockade & Ashkaar border crossing",
+    "Mila & Roman standoff span over gorge",
+    "Quarry signal hut & hanging bridge lamps"
+   ],
+   "added_by": "story-reboot-rev3 (gemini)"
+  },
+  {
+   "id": 733,
+   "name": "Airship Windcutter - Deck",
+   "act": 3,
+   "kingdom": "Borderland (Isenmar/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    22
+   ],
+   "tileset": "Outside",
+   "bgm": "Lerucean Town",
+   "field": "STORMFRONT",
+   "segment": 10,
+   "detail": "built",
+   "connections_outline": [
+    "Scripted boarding from Anchorhold (730) during Chapter 11 mid-air Skyreach assault."
+   ],
+   "key_features": [
+    "Chapter 11 mid-air airship deck duel vs Dr. Solis",
+    "Transparent sky margins for pano_skyreach_clouds parallax",
+    "Brass gangway rails & iron cargo hull"
+   ],
+   "added_by": "story-reboot-rev3 (gemini)"
+  }
  ]
 }

@@ -1,0 +1,74 @@
+# 529: Tessa's Woodland Shrine — Ch2 POV #1 (Loadout 6: Stealth Patrols, Cages & Ledger Crate)
+id: 529
+name: Tessa's Woodland Shrine
+parent: 524
+bgm: Route 3
+map_audio: {bgm: Route - Elowen, bgs: Deepwood, bgs_volume: 55}
+field: SILKWOOD
+tone: [-26, -8, -24, 20]
+fog: {name: prismfall_spores, opacity: 38, blend: 1, zoom: 100, sx: 1, sy: -1}
+metadata:
+  Name: Woodland Shrine
+  Outdoor: true
+  ShowArea: true
+  MapPosition: [0, 10, 14]
+  BattleBack: forest
+  SnapEdges: true
+biome: forest
+raw: data/raw/529.npy
+tileset: 53
+events:
+- type: warp
+  name: Back to Gossamer Wood W
+  at: [17, 29]
+  to: {map: 524, x: 12, y: 7, dir: down}
+  se: Door exit
+- type: warp
+  name: Back to Gossamer Wood E
+  at: [18, 29]
+  to: {map: 524, x: 12, y: 7, dir: down}
+  se: Door exit
+- type: event
+  name: Moss-Stone Woodland Shrine
+  at: [18, 7]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [An ancient mossy shrine deep off the Weavers' Road. Fresh boot-prints and metal tripod marks scar the grass around it.]
+- type: event
+  name: Resonance Cage West
+  at: [14, 8]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [A humming brass-and-glass resonance cage calibrated to agitate nearby Bug-types.]
+- type: event
+  name: Resonance Cage East
+  at: [21, 8]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [A second resonance cage wired to a portable battery pack stamped with a clean corporate crest.]
+- type: event
+  name: Dropped Foundation Ledger Crate
+  at: [23, 10]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: [A heavy field crate left beside the shrine. Tucked under the strap is a shipping ledger sealed with Director Orin Vey's foundation crest.]
+- type: event
+  name: Patrol Route 1 Marker (West)
+  at: [8, 19]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: ['Patrol loop 1 lane (west hiding alcove directly left at [5, 19]).']
+    through: true
+- type: event
+  name: Patrol Route 2 Marker (East)
+  at: [27, 17]
+  pages:
+  - trigger: action
+    move: fixed
+    commands: ['Patrol loop 2 lane (east hiding alcove directly right at [30, 17]).']
+    through: true
