@@ -30,6 +30,12 @@ def trainer(at, ttype, name, sight, d, intro, after, cond=None):
     return e
 
 
+# the story reboot (S195, plugins/Prismfall Core/053_StoryReboot.rb): no badge case, no companion Juno, stage directions
+# aren't shown as text
+RB = '(Prismfall::Reboot.act1? rescue false)'
+NRB = '!(Prismfall::Reboot.act1? rescue false)'
+
+
 def say(who, expr, text):
     return '\\pf[%s,%s]%s: %s' % (who.upper(), expr, who.capitalize(), text)
 
@@ -249,13 +255,17 @@ def main():
                    'text': "(Opera glasses glint in the box.)"})
     win = [say('DORIAN', 'shocked', "...They're standing. Look at them. They're on their FEET."),
            say('DORIAN', 'crying', "Bravo! BRAVO! Oh, I'm crying, don't look, it's the footlights."),
+           # the story reboot (S195, story/50_REBOOT_SCRIPT_CH1.md 1.15) has no badge case and no companion Juno: the badge
+           # line only (before the award, which announces the new level cap)
+           {'if': RB, 'then': ["You received the FOOTLIGHT BADGE."]},
            {'script': 'Prismfall.award_badge(pfm_gym(:LEADER_DORIAN))'},
-           "(You open the Badge Case and set the badge in. A faint hum: one clear note. The whole house goes quiet.)",
-           "\\pf[JUNO,happy,question]Juno: Ooh. Is it supposed to do that?",
-           "\\pf[DORIAN,shocked,shock]Dorian: Darling, in Saltmere nothing is supposed to do ANYTHING. That's the whole charter.",
-           say('DORIAN', 'neutral', "..."), say('DORIAN', 'happy', "Do it again."),
-           "(Nothing. The case is quiet.)",
-           say('DORIAN', 'deadpan', "One night only. The best kind."),
+           {'if': NRB, 'then': [
+               "(You open the Badge Case and set the badge in. A faint hum: one clear note. The whole house goes quiet.)",
+               "\\pf[JUNO,happy,question]Juno: Ooh. Is it supposed to do that?",
+               "\\pf[DORIAN,shocked,shock]Dorian: Darling, in Saltmere nothing is supposed to do ANYTHING. That's the whole charter.",
+               say('DORIAN', 'neutral', "..."), say('DORIAN', 'happy', "Do it again."),
+               "(Nothing. The case is quiet.)",
+               say('DORIAN', 'deadpan', "One night only. The best kind.")]},
            {'if': 'pf_audience > 0', 'then': [{'script': 'n = pf_audience * 150\n$player.money += n\npbMessage(_INTL("(The box office sends up your share of the takings: ${1}.)", n.to_s_formatted))'}]},
            {'script': 'pbReceiveItem(:TM10)'},
            say('DORIAN', 'neutral', "Work Up. Every great performance begins before the curtain rises. Warm up well — the second act only gets louder."),
@@ -267,7 +277,10 @@ def main():
                say('DORIAN', 'neutral', "You came off that ferry with no color at all, I hear, and this one's never picked one either. You two are a matched set."),
                {'script': 'pf_event_gift(:EL_UNDERSTUDY)'},   # promised: sent with the 12th seal (Eevee's line floor; Trials 133)
                {'switch': ['CH3_UNDERSTUDY_GOT', True]}]},
-           say('DORIAN', 'happy', "Rehearsal at the Lantern Theatre this afternoon, opening night at eight. Come to both. Bring Juno. Bring everyone."),
+           {'if': RB, 'then': [   # filler (Gemini): the reboot's pointer north (the Pageant night is retired)
+               say('DORIAN', 'happy', "Now off you go, darling. The north gate's open to you, and the Weavers' Road won't walk itself.")],
+            'else': [
+               say('DORIAN', 'happy', "Rehearsal at the Lantern Theatre this afternoon, opening night at eight. Come to both. Bring Juno. Bring everyone.")]},
            {'selfswitch': ['A', True]}]
     dx, dy = T['dorian']
     wx, wy = T['wing']
@@ -289,9 +302,9 @@ def main():
             {'graphic': {'tile': MG(4689)}},
             {'cond': {'var': ['STAGE_CURTAIN', 1]}, 'graphic': {'sprite': 'trainer_GENTLEMAN', 'dir': 'down'}, 'commands': [
                 {'if': "$game_self_switches[[154, 0, 'TRIED']]", 'then': [say('DORIAN', 'happy', "Act Two! I adore an Act Two. Everyone's warmed up.")], 'else': [
-                    "(Dorian stands center stage in a single spotlight, cane raised, as if he has been standing there for an hour. He may have.)",
+                    {'if': NRB, 'then': ["(Dorian stands center stage in a single spotlight, cane raised, as if he has been standing there for an hour. He may have.)"]},
                     say('DORIAN', 'happy', "Enter, stage left, our brave challenger! To thunderous applause!"),
-                    "(The audience applauds, thunderously.)",
+                    {'if': NRB, 'then': ["(The audience applauds, thunderously.)"]},
                     say('DORIAN', 'neutral', "Your first Warden. Your first field. Your first audience. I envy you, darling. You only get one of each."),
                     say('DORIAN', 'smug', "On my stage the house loves a show. Sing, dance, dazzle them, and they'll carry you. Bore them, and they'll let you fall."),
                     say('DORIAN', 'happy', "Shall we give them something to remember?")]},
@@ -306,7 +319,8 @@ def main():
                 {'script': 'pf_house_rules'},
                 {'if': 'Prismfall.gym_battle(pfm_gym(:LEADER_DORIAN), double: false)', 'then': win}]},
             {'cond': {'self': 'A'}, 'graphic': {'sprite': 'trainer_GENTLEMAN', 'dir': 'down'}, 'commands': [
-                say('DORIAN', 'happy', "Rehearsal at the Lantern Theatre, darling! Opening night at eight!"),
+                {'if': RB, 'then': [say('DORIAN', 'happy', "Briarwick's up the Weavers' Road, darling. Take a bow on your way out.")],  # filler (Gemini)
+                 'else': [say('DORIAN', 'happy', "Rehearsal at the Lantern Theatre, darling! Opening night at eight!")]},
                 {'if': 'pfm_gym_won?(:LEADER_TAMSIN)', 'then': [
                     say('DORIAN', 'smug', "And a second badge! Then the old stage-left wing is yours. The revolve back there hasn't turned since "
                         "my debut. Get it through all three acts."),
@@ -321,7 +335,7 @@ def main():
                     {'script': 'pfm_set(:fn_grand_stage)'},
                     "FIELD NOTES: GRAND STAGE - the audience reacts. Sound moves and dances earn applause, and applause lifts the next move. "
                     "Nothing on this stage is real, which is the point.",
-                    "(Larch, in the margin: 'Saltmere. The one place I never worry about you. Don't make me start.')"]},
+                    {'if': NRB, 'then': ["(Larch, in the margin: 'Saltmere. The one place I never worry about you. Don't make me start.')"]}]},
                 {'wait': 6}]}]},
         {'type': 'event', 'name': 'Juno reveal', 'at': [0, 0], 'pages': [   # Juno comes into the stalls once one actor is beaten
             {'trigger': 'parallel', 'commands': [

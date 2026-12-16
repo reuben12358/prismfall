@@ -41,6 +41,8 @@ module Prismfall
               "North Gate bar 4", "North Gate bar 5", "North Gate bar 6", "Arrival (East Gate)", "Royal notice"],
       146 => ["Dorian at the breakwater", "Salt-caramel (Juno)"],
       149 => ["The Quieted Tide Stone", "Dockworkers Standoff Marker"],
+      145 => ["Pageant"],                  # the old Pageant night (Hollow, the Mourner; it set STORY_CHAPTER 3)
+      154 => ["Juno reveal", "Juno"],      # the old companion Juno in the stalls during Gym 1
       # Chapter 2 (story/51_REBOOT_SCRIPT_CH2.md, mapgen/layouts/story_reboot_ch2.py). The old Briarwick arc (the
       # Meridian pylon, Thistle's night watch, the funeral, Tamsin in the square), the Glasswood (V105: the Veil, the
       # Accord cordons it lifted) and the old companion Juno's scenes on the Weavers' Road. The cordons, the cache,

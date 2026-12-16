@@ -3226,10 +3226,14 @@ events:
       then:
       - '\pf[DORIAN,happy]Dorian: Act Two! I adore an Act Two. Everyone''s warmed up.'
       else:
-      - (Dorian stands center stage in a single spotlight, cane raised, as if he has been standing there for an hour. He may
-        have.)
+      - if: '!(Prismfall::Reboot.act1? rescue false)'
+        then:
+        - (Dorian stands center stage in a single spotlight, cane raised, as if he has been standing there for an hour. He
+          may have.)
       - '\pf[DORIAN,happy]Dorian: Enter, stage left, our brave challenger! To thunderous applause!'
-      - (The audience applauds, thunderously.)
+      - if: '!(Prismfall::Reboot.act1? rescue false)'
+        then:
+        - (The audience applauds, thunderously.)
       - '\pf[DORIAN,neutral]Dorian: Your first Warden. Your first field. Your first audience. I envy you, darling. You only
         get one of each.'
       - '\pf[DORIAN,smug]Dorian: On my stage the house loves a show. Sing, dance, dazzle them, and they''ll carry you. Bore
@@ -3253,14 +3257,19 @@ events:
       then:
       - '\pf[DORIAN,shocked]Dorian: ...They''re standing. Look at them. They''re on their FEET.'
       - '\pf[DORIAN,crying]Dorian: Bravo! BRAVO! Oh, I''m crying, don''t look, it''s the footlights.'
+      - if: (Prismfall::Reboot.act1? rescue false)
+        then:
+        - You received the FOOTLIGHT BADGE.
       - script: Prismfall.award_badge(pfm_gym(:LEADER_DORIAN))
-      - '(You open the Badge Case and set the badge in. A faint hum: one clear note. The whole house goes quiet.)'
-      - '\pf[JUNO,happy,question]Juno: Ooh. Is it supposed to do that?'
-      - '\pf[DORIAN,shocked,shock]Dorian: Darling, in Saltmere nothing is supposed to do ANYTHING. That''s the whole charter.'
-      - '\pf[DORIAN,neutral]Dorian: ...'
-      - '\pf[DORIAN,happy]Dorian: Do it again.'
-      - (Nothing. The case is quiet.)
-      - '\pf[DORIAN,deadpan]Dorian: One night only. The best kind.'
+      - if: '!(Prismfall::Reboot.act1? rescue false)'
+        then:
+        - '(You open the Badge Case and set the badge in. A faint hum: one clear note. The whole house goes quiet.)'
+        - '\pf[JUNO,happy,question]Juno: Ooh. Is it supposed to do that?'
+        - '\pf[DORIAN,shocked,shock]Dorian: Darling, in Saltmere nothing is supposed to do ANYTHING. That''s the whole charter.'
+        - '\pf[DORIAN,neutral]Dorian: ...'
+        - '\pf[DORIAN,happy]Dorian: Do it again.'
+        - (Nothing. The case is quiet.)
+        - '\pf[DORIAN,deadpan]Dorian: One night only. The best kind.'
       - if: pf_audience > 0
         then:
         - script: 'n = pf_audience * 150
@@ -3284,8 +3293,13 @@ events:
         - switch:
           - CH3_UNDERSTUDY_GOT
           - true
-      - '\pf[DORIAN,happy]Dorian: Rehearsal at the Lantern Theatre this afternoon, opening night at eight. Come to both. Bring
-        Juno. Bring everyone.'
+      - if: (Prismfall::Reboot.act1? rescue false)
+        then:
+        - '\pf[DORIAN,happy]Dorian: Now off you go, darling. The north gate''s open to you, and the Weavers'' Road won''t
+          walk itself.'
+        else:
+        - '\pf[DORIAN,happy]Dorian: Rehearsal at the Lantern Theatre this afternoon, opening night at eight. Come to both.
+          Bring Juno. Bring everyone.'
       - selfswitch:
         - A
         - true
@@ -3295,7 +3309,11 @@ events:
       sprite: trainer_GENTLEMAN
       dir: down
     commands:
-    - '\pf[DORIAN,happy]Dorian: Rehearsal at the Lantern Theatre, darling! Opening night at eight!'
+    - if: (Prismfall::Reboot.act1? rescue false)
+      then:
+      - '\pf[DORIAN,happy]Dorian: Briarwick''s up the Weavers'' Road, darling. Take a bow on your way out.'
+      else:
+      - '\pf[DORIAN,happy]Dorian: Rehearsal at the Lantern Theatre, darling! Opening night at eight!'
     - if: pfm_gym_won?(:LEADER_TAMSIN)
       then:
       - '\pf[DORIAN,smug]Dorian: And a second badge! Then the old stage-left wing is yours. The revolve back there hasn''t
@@ -3332,7 +3350,9 @@ events:
       - script: pfm_set(:fn_grand_stage)
       - 'FIELD NOTES: GRAND STAGE - the audience reacts. Sound moves and dances earn applause, and applause lifts the next
         move. Nothing on this stage is real, which is the point.'
-      - '(Larch, in the margin: ''Saltmere. The one place I never worry about you. Don''t make me start.'')'
+      - if: '!(Prismfall::Reboot.act1? rescue false)'
+        then:
+        - '(Larch, in the margin: ''Saltmere. The one place I never worry about you. Don''t make me start.'')'
     - wait: 6
 - type: event
   name: Juno reveal

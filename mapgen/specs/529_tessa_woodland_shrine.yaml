@@ -83,11 +83,14 @@ events:
   - commands:
     - tone: [0, 0, 0, 0, 16]
     - {wait: 16}
+    - {script: 'pbScrollMapTo(18, 10, 4)'}
+    - {wait: 8}
     - '\pf[ILANA,neutral]Ilana: Reading holds steady at thirty-eight percent. Clean harmonic across the Insect Plate spur.'
     - '\pf[VEX,angry]Vex: Great. Can we pack the noisy toys before some Gym brat wanders off the trail?'
     - '\pf[ILANA,happy]Ilana: Patience, Vex. We''re only testing the harmonic before the Lumen Exhibition pull.'
     - 'Ilana: Once Lumen''s Zap Plate drops, nobody in Elowen will care about a dozen spooked moths.'
     - '\pf[VEX,smug]Vex: Whatever pays. Tell the patrols to sweep the lower bend—I smell wet boots.'
+    - {script: pbScrollMapToPlayer(4)}
     - '\pf[TESSA,shocked]Tessa: ...Lumen Exhibition? Zap Plate? What are they—'
     - '\pf[TESSA,neutral]Tessa: Two patrols on the bend. And a shipping crate sitting wide open by the east stone.'
     - 'Tessa: I can sneak past the sightlines and lift that ledger—or walk straight up and smash those cages myself.'

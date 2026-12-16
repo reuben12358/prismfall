@@ -488,6 +488,49 @@ west = rb_ev.call(180, "RB To the Meridian Mainline 34")
 check("the Brass Road west opens with Act II (STORY_CHAPTER 5)",
       west && west["pages"].any? { |pg| pg["cond"] == { "var" => ["STORY_CHAPTER", 5] } && pg["commands"].to_s.include?("612") })
 
+# --- 14. The blind playthrough of Act I (2026-12-16): the reboot's Main Quest, cards and gym endings ------------------
+mq = Prismfall::MainQuest
+RB.act1 = true
+$game_variables[102] = 1
+$game_variables[150] = 2
+cur = mq.current
+check("the Main Quest follows the reboot (Ch1 step 2: the starter, under the reboot's title)",
+      cur[:heading] == "Act I · Chapter 1 · Low Tide, Open Road" && cur[:text].include?("Larch Research Station"), cur.inspect)
+gaps = []
+{ 1 => (0..9), 2 => (0..5), 3 => (0..4), 4 => (0..4), 5 => (0..0) }.each do |c, steps|
+  steps.each { |st| t, x = mq.reboot_objective(c, st); gaps << [c, st] if t.to_s.empty? || x.to_s.empty? }
+end
+check("every reboot step has an objective line (Trials 142)", gaps.empty?, gaps.inspect)
+$game_variables[119] = 6
+check("Tessa's section has its own line", mq.current[:heading] == "Interlude · Tessa")
+$game_variables[119] = 0
+if defined?(Prismfall::ChapterCards::REBOOT_CARDS)
+  cc = Prismfall::ChapterCards
+  check("the reboot's chapter cards carry its titles, and the old Chapter 5 card stays off",
+        cc.reboot_card(:CH02)[:title] == "Threads Under Tension" && cc.reboot_card(:CH02)[:act].include?("BEFORE THE ICE BREAKS") &&
+          cc.reboot_card(:CH05).nil?)
+end
+RB.act1 = false
+check("  and the old story's Main Quest is untouched", mq.current[:heading] !~ /Low Tide/)
+$game_variables[102] = 0
+$game_variables[150] = 0
+check("the old Pageant (145) and the Playhouse's companion Juno (154) are retired on reboot saves",
+      RB::RETIRED[145].to_a.include?("Pageant") && (RB::RETIRED[154].to_a & ["Juno", "Juno reveal"]).size == 2)
+ev_in = lambda { |file, mid, name|
+  f = File.join(__dir__, "..", "..", "mapgen", "specs", file)
+  YAML.load_stream(File.read(f)).each { |d| next if !d.is_a?(Hash) || d["id"] != mid; e = (d["events"] || []).find { |x| x["name"] == name }; return e if e }
+  nil
+}
+[["150_pell_playhouse.yaml", 154, "Dorian", "FOOTLIGHT", :LEADER_DORIAN],
+ ["130_loomhouse_gym.yaml", 131, "Tamsin", "WEFT", :LEADER_TAMSIN],
+ ["174_tidelock_gym_174.yaml", 174, "Marisol", "TIDETURN", :LEADER_MARISOL],
+ ["193_circuit_gym_193.yaml", 193, "RB Rook", "ARCLIGHT", :LEADER_ROOK]].each do |file, mid, name, badge, leader|
+  s = ev_in.call(file, mid, name).to_s
+  a = s.index("You received the #{badge} BADGE.")
+  b = s.index("award_badge(pfm_gym(:#{leader}))")
+  check("Gym #{name.sub('RB ', '')} names the #{badge.capitalize} Badge before the award announces the new cap", a && b && a < b)
+end
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

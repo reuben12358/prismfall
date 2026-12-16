@@ -132,9 +132,10 @@ def main():
     win = [
         say('TAMSIN', 'shocked', "...It held, and you still came through it."),
         say('TAMSIN', 'happy', "That's allowed. Gran said a good web always leaves one way through, for the right one. I didn't think I'd ever meet one."),
-        {'script': 'Prismfall.award_badge(pfm_gym(:LEADER_TAMSIN))'},
         # the story reboot (S195, story/51_REBOOT_SCRIPT_CH2.md 2.9): the badge, TM101 and the cap; Juno isn't in the
         # gym and the loft (the Meridian contract, :ch2_tamsin) belongs to the old Briarwick arc
+        {'if': '(Prismfall::Reboot.act1? rescue false)', 'then': ["You received the WEFT BADGE."]},     # before the cap line
+        {'script': 'Prismfall.award_badge(pfm_gym(:LEADER_TAMSIN))'},
         {'if': '!(Prismfall::Reboot.act1? rescue false)', 'then': [
             "(You open the Badge Case and set the badge beside Dorian's. The first note, then a second, higher, in tune with it. The two hang in the air together.)",
             "\\pf[JUNO,shocked,shock]Juno: It's doing a CHORD.",
@@ -177,10 +178,11 @@ def main():
          'else': ["\\me[Key item get]You received MOTHER LOOM'S SHUTTLE!\\nWorn smooth by fifty years of one hand."]},
         {'script': 'pfm_quest(:ringing_wood, "The Ringing Wood", "Get Cut from the Cutter, then cut through the Deepwood to Cocoonfall Hollow.")'},
         {'tone': [0, 0, 0, 0, 20]}, {'selfswitch': ['A', True]}]
-    win = win + [{'if': '(Prismfall::Reboot.act1? rescue false)', 'then': [{'selfswitch': ['A', True]}], 'else': loft}]
+    north = [say('TAMSIN', 'neutral', "Briarwick's north gate will let you through now. Spinners' Rise climbs up onto the Hoar Road.")]  # filler (Gemini)
+    win = win + [{'if': '(Prismfall::Reboot.act1? rescue false)', 'then': north + [{'selfswitch': ['A', True]}], 'else': loft}]
     tamsin_fight = [
         {'if': key(131, 'TRIED'), 'then': [say('TAMSIN', 'neutral', "Again? Good. I mean— sorry. I mean good.")], 'else': [
-            "(Tamsin stands at the top of the hollow, among the webs. She has stopped fidgeting.)",
+            {'if': '!(Prismfall::Reboot.act1? rescue false)', 'then': ["(Tamsin stands at the top of the hollow, among the webs. She has stopped fidgeting.)"]},
             say('TAMSIN', 'neutral', "Gran wove the looms downstairs. She never came up here. She said the Bugs had better hands than hers, and she was right."),
             say('TAMSIN', 'sad', "She held this village together for fifty years with thread and shouting. I've had it since spring. I can't shout."),
             say('TAMSIN', 'neutral', "Dorian goes first because he makes people brave. I go second because by then you think you know what a gym is."),

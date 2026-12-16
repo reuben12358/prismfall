@@ -1160,6 +1160,7 @@ events:
   pages:
   - commands:
     - Rook's up at the Meridian Spire this afternoon—Exhibition preview. Gym's shut till he's back!
+    - script: pfm_set(:rb_ch4_gym_shut)
     - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
     trigger: touch
     move: fixed

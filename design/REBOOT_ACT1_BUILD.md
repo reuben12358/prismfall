@@ -135,6 +135,17 @@ of the split).
 - **The cut-over:** New Game sets S195; then RETIRED's events and the old Act I layers are deleted for real.
 - **Each chapter layer** (`story_reboot_chN.py`) names its events `RB …`, steps on V150–V153, and adds what it replaces to
   RETIRED.
+- **Code outside the maps that follows the story (2026-12-16, after a blind playthrough):**
+  - `plugins/Prismfall Trials/142_MainQuest_Reboot.rb` gives the Main Quest tab, the pinned quest box and the banner the
+    reboot's objectives (one per step on V150–V153, plus Tessa's section on V119 6) and its chapter titles.
+  - The same file gives the chapter cards the reboot's titles, `ACT I · BEFORE THE ICE BREAKS` and the reboot's
+    places. They use the old card art that matches the place, and the old Chapter 5 card stays off.
+  - The gym generators and the old layers check `Prismfall::Reboot.act1?` for these:
+    - the badge lines (Footlight, Weft, Tideturn, Arclight), before the award so the cap line follows;
+    - the next-stop lines after each gym;
+    - the badge-case chord and the stage directions, which are skipped on reboot saves.
+  - RETIRED also holds 145's old Pageant (it set STORY_CHAPTER 3) and 154's companion Juno.
+  - At the cut-over, 142 becomes the Main Quest's only table.
 
 ## What the cut-over retires on Act I's maps
 By source, so nothing is missed:

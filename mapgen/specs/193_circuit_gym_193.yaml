@@ -159,9 +159,8 @@ events:
       then:
       - '\pf[ROOK,deadpan]Rook: ...Chat is now saying they "always believed in the challenger".'
       - '\pf[ROOK,angry]Rook: You LIARS! I have the LOGS!'
+      - You received the ARCLIGHT BADGE.
       - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_ROOK))'}
-      - '\pf[ROOK,shocked]Rook: Whoa. WHOA. Rotom, get that. GET THAT.'
-      - '\pf[ROOK,happy]Rook: Is that a special edition? Chat wants one. Chat wants six.'
       - {script: 'pbReceiveItem(:TM57)'}
       - {script: 'pbReceiveItem(:TM70)'}
       - '\pf[ROOK,neutral]Rook: Charge Beam: builds spark while you stay on the offensive. Flash, so you can see in the places I can''t. And that badge means Pokémon

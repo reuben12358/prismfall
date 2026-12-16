@@ -43,6 +43,7 @@ import yaml
 
 TAG = 'ch4'
 STEP = 'CH4_STEP'
+OLD_STORY = '!(Prismfall::Reboot.act1? rescue false)'     # not the story reboot (S195, Core 053)
 SE.NAMES.update({'MARISOL': 'Marisol', 'TEO': 'Teo', 'KESTREL': 'Kestrel', 'LARCH': 'Larch',
                  'WENLOW': 'Wenlow', 'TAMSIN': 'Tamsin', 'JUNO': 'Juno'})
 FILES = {566: '566_spinners_rise.yaml', 577: '577_frostwick_pass.yaml', 570: '570_frostwick.yaml',
@@ -1099,21 +1100,24 @@ MARISOL_GYM = [
     IF('Prismfall.gym_battle(pfm_gym(:LEADER_MARISOL), double: false)', [
         P('MARISOL', 'happy', "...", '', 'Marisol'),
         N('Marisol', "HA! Tides take it, you rode it both ways!"),
+        "You received the TIDETURN BADGE.",                         # before the award, which announces the new level cap
         S('Prismfall.award_badge(pfm_gym(:LEADER_MARISOL))'),
-        "You received the TIDETURN BADGE.",
         # the Badge Case open, the badge beside the other two: the first note, the second, then a third, low, under both
-        S('pbSEPlay("Anim/HealBell", 70, 80); pbWait(0.5)\npbSEPlay("Anim/HealBell", 70, 95); pbWait(0.5)\n'
-          'pbSEPlay("Anim/HealBell", 80, 55); pbWait(0.8)\npfm_flash(255, 240, 200, 10, 50)'), {'wait': 24},
-        P('MARISOL', 'shocked', "...Your box is singing.", '', 'Marisol'),
-        N('Marisol', "My da had a harmonium. Played three notes like that and called it a hymn."),
-        N('Marisol', "Never went to chapel in his life."),
+        # (the story reboot, S195, has no badge case)
+        IF(OLD_STORY, [
+            S('pbSEPlay("Anim/HealBell", 70, 80); pbWait(0.5)\npbSEPlay("Anim/HealBell", 70, 95); pbWait(0.5)\n'
+              'pbSEPlay("Anim/HealBell", 80, 55); pbWait(0.8)\npfm_flash(255, 240, 200, 10, 50)'), {'wait': 24},
+            P('MARISOL', 'shocked', "...Your box is singing.", '', 'Marisol'),
+            N('Marisol', "My da had a harmonium. Played three notes like that and called it a hymn."),
+            N('Marisol', "Never went to chapel in his life.")]),
         S('pbReceiveItem(:TM03)'),
         P('MARISOL', 'happy', "Water Pulse. Hits like a wave, leaves 'em seasick.", '', 'Marisol'),
         N('Marisol', "And that badge is the Guild's word, and the Accord's, that Pokémon up to level forty will heed you."),
-        N('Marisol', "Come up on the quay. I'm buying you an eel."),
-        N('Marisol', "I'm buying the whole quay an eel."),
+        IF(OLD_STORY, [N('Marisol', "Come up on the quay. I'm buying you an eel."),
+                       N('Marisol', "I'm buying the whole quay an eel.")],
+           [N('Marisol', "Towpath gate's open for you now. The Lock Road runs east, all the way to Lumen.")]),   # filler (Gemini): the reboot's pointer
         # the story reboot (S195) has no CH4_STEP: its Ebbmouth (story_reboot_ch3.py) moves on with the badge itself
-        IF('!(Prismfall::Reboot.act1? rescue false)', [{'var': [STEP, 6]}]), {'selfswitch': ['A', True]},
+        IF(OLD_STORY, [{'var': [STEP, 6]}]), {'selfswitch': ['A', True]},
         # up on the quay (Act I walk, 2026-12-04): the Race only runs north, so the Warden's Pool had no way back out
         {'se': 'Door exit'}, {'transfer': {'map': 160, 'x': 46, 'y': 14, 'dir': 'down'}}])]
 MARISOL_RETRY = [P('MARISOL', 'happy', "Back in the water! That's the spirit. That's the ONLY spirit.", '', 'Marisol')]

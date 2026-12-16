@@ -482,8 +482,6 @@ events:
             - through_on
             - down
             - down
-            - down
-            - down
             - {opacity: 0}
             wait: true
         - var: [RB_CH3_STEP, 2]
@@ -502,7 +500,7 @@ events:
   story: reboot_ch3
 - type: event
   name: RB Mila (ridge)
-  at: [42, 83]
+  at: [42, 86]
   pages:
   - commands: []
     trigger: action
@@ -521,7 +519,7 @@ events:
   story: reboot_ch3
 - type: event
   name: RB Ridge Snover
-  at: [40, 80]
+  at: [39, 83]
   pages:
   - commands: []
     trigger: action
@@ -541,7 +539,7 @@ events:
   story: reboot_ch3
 - type: event
   name: RB Ridge Beartic
-  at: [44, 80]
+  at: [44, 83]
   pages:
   - commands: []
     trigger: action

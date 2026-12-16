@@ -710,7 +710,6 @@ events:
           who: RB Mila (lantern)
           route:
           - right
-          - right
           wait: true
       - tone:
         - -255
@@ -742,15 +741,15 @@ events:
 - type: event
   name: RB Mila (lantern)
   at:
-  - 41
-  - 35
+  - 56
+  - 25
   pages:
   - commands: []
     trigger: action
     move: fixed
     graphic:
       sprite: MILA
-      dir: up
+      dir: right
     cond:
       var:
       - STORY_CHAPTER

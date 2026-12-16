@@ -73,7 +73,8 @@ def spire():
 
 
 # ---- 193: Gym 4, Rook (the built gym; his stream lines, less the old Act I's Larch, Juno and gala) -------------------
-OLD_ROOK = ('LARCH', 'JUNO', 'RIVAL2', 'gala', 'Gala', 'never glowed', 'hummed in Saltmere', 'tea lady')   # and "(...)" narration
+OLD_ROOK = ('LARCH', 'JUNO', 'RIVAL2', 'gala', 'Gala', 'never glowed', 'hummed in Saltmere', 'tea lady',
+            'Rotom, get that', 'special edition')        # the old badge case's chord; and "(...)" narration
 
 
 def rook():
@@ -90,10 +91,10 @@ def rook():
         out = []
         for c in cmds:
             if not keep(c): continue
-            if isinstance(c, str):
-                c = c.replace("level thirty-one'll", "level forty'll")       # Rook's cap is 40 (001_Config GYMS)
             if isinstance(c, dict) and 'if' in c:
                 c = dict(c, then=walk(c.get('then') or []), **({'else': walk(c['else'])} if 'else' in c else {}))
+            if isinstance(c, dict) and 'award_badge' in str(c.get('script', '')):
+                out.append('You received the ARCLIGHT BADGE.')        # before the award, which announces the new level cap
             out.append(c)
         return out
     e['pages'][0]['commands'] = walk(e['pages'][0]['commands'])
@@ -215,6 +216,7 @@ def concourse():
         {'tone': [0, 0, 0, 0, 30]}])]
     night = C('var(153) >= 2 && !map_flag(:rb_ch4_night_over)')
     gym_shut = [N('Gym attendant', "Rook's up at the Meridian Spire this afternoon—Exhibition preview. Gym's shut till he's back!"),  # filler
+                S('pfm_set(:rb_ch4_gym_shut)'),          # the Main Quest's next line (Trials 142): up the Spire
                 BACK]
     west = [SE('Door exit'), {'tone': [-255, -255, -255, 0, 10]}, {'wait': 10},
             {'transfer': {'map': 612, 'x': 57, 'y': 61, 'dir': 'up'}}, {'tone': [0, 0, 0, 0, 10]}]

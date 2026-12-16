@@ -643,6 +643,7 @@ events:
       - '\pf[JUNO,neutral]Juno: Three weeks early... and the nectar''s twice as sweet as last spring.'
       - '\pf[JUNO,happy]Juno: Oh! Hullo! Another new circuit face—and you actually took the side road!'
       - 'Juno: I''m Juno Hale. Botanical courier out of Elowen—mostly hauling seed-slips and arguing with weather charts.'
+      - script: pfm_set(:ch1_juno_met)
       - '\pf[JUNO,neutral]Juno: The orchards along Windfall Row are blooming way ahead of the frost calendar.'
       - 'Juno: My Petilil''s been bouncing off the baskets all morning.'
       - '\pf[JUNO,happy]Juno: Want a quick friendly spar before you head back to the coast? Great way to stretch your legs!'

@@ -50,7 +50,7 @@ def frostwick():
     hail = [IF('$game_variables[152] == 0', [
         SE('Weather/Hail'),
         P('MILA', 'angry', 'Hey! Idiot on the pass! Get inside before your ears snap off!', 'exclaim', 'RB Mila (lantern)'),
-        MV('RB Mila (lantern)', ['right', 'right']),
+        MV('RB Mila (lantern)', ['right']),
         {'tone': [-255, -255, -255, 0, 16]}, {'wait': 16}, SE('Door enter'),
         {'transfer': {'map': 569, 'x': 10, 'y': 13, 'dir': 'up'}}])]
     snom = [SE('Cries/SNOM'), MV('self', ['through_on', {'jump': [0, 0]}, 'left', 'left', {'opacity': 0}]),
@@ -59,7 +59,9 @@ def frostwick():
                [[N('Snom', 'Snom!'), S('WildBattle.start(:SNOM, 30)')], []], cancel=1)]                           # filler
     started = {'comment': 'Condition: map_flag(:sq14_started)'}
     return ([ev('RB Hail on the pass', (2, 2), page([]), page(hail, cond=CH3, trigger='autorun'), page(HIDE, cond=AT(1))),
-             ev('RB Mila (lantern)', (41, 35), page([], 'MILA', 'up', cond=CH3, step=True), page(HIDE, cond=AT(1)))]
+             # under the east gate's arch, just in from the pass (the player comes in at x 59, y 23-26): on screen when she
+             # shouts, clear of the portrait box (bottom left)
+             ev('RB Mila (lantern)', (56, 25), page([], 'MILA', 'right', cond=CH3, step=True), page(HIDE, cond=AT(1)))]
             + [ev('RB Stray Snom %d' % (i + 1), at,
                   page([]), page([started] + (snom[:1] + wild + snom[1:] if i == 2 else snom), 'Followers/SNOM', 'down', step=True),
                   page(HIDE, cond={'self': 'A'}))
@@ -119,14 +121,16 @@ def ridge():
             P('MILA', 'happy', "So I'm coming with you. Not tagging along—registering for the Festival circuit myself!"),
             N('Mila', "Put Frostwick's storm waystation on Crownhaven's stage, and they'll remember outer towns exist!"),
             P('MILA', 'neutral', "Let me pack my sled-bag and kiss Gran goodbye—I'll catch up to you down in Ebbmouth!"),
-            MV('RB Mila (ridge)', ['through_on', 'down', 'down', 'down', 'down', {'opacity': 0}]),
+            MV('RB Mila (ridge)', ['through_on', 'down', 'down', {'opacity': 0}]),
             SETV(2)],
            [P('MILA', 'angry', "Ugh—they're still boxed in! Catch your breath, we go again!"), {'heal': True}])])]   # filler
     return [ev('RB Dawn ridge', (3, 86), page([]), page(herd, cond=AT(1), trigger='autorun'), page(HIDE, cond=AT(2))),
-            ev('RB Mila (ridge)', (42, 83), page(HIDE), page([], 'MILA', 'up', cond=AT(1)), page(HIDE, cond=AT(2))),
-            ev('RB Ridge Snover', (40, 80), page(HIDE), page([], 'Followers/SNOVER', 'down', cond=AT(1), step=True),
+            # the player comes up from Frostwick at x 40-43, y 87: Mila beside them, the herd in view up the path
+            # (the lamp at (42,84) hid her at (42,83); the herd at y 80 was off the top of the screen)
+            ev('RB Mila (ridge)', (42, 86), page(HIDE), page([], 'MILA', 'up', cond=AT(1)), page(HIDE, cond=AT(2))),
+            ev('RB Ridge Snover', (39, 83), page(HIDE), page([], 'Followers/SNOVER', 'down', cond=AT(1), step=True),
                page(HIDE, cond=AT(2))),
-            ev('RB Ridge Beartic', (44, 80), page(HIDE), page([], 'Followers/BEARTIC', 'down', cond=AT(1), step=True),
+            ev('RB Ridge Beartic', (44, 83), page(HIDE), page([], 'Followers/BEARTIC', 'down', cond=AT(1), step=True),
                page(HIDE, cond=AT(2)))]
 
 

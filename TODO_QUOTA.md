@@ -35,7 +35,15 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   **Chapter 4 done 2026-12-16: the reboot's Act I plays to its end** (`story_reboot_ch4.py`, walked from Chapter 3's end
   save through Harlan, Gym 4, the blackout, the vault and the morning to END OF ACT I, V101 2 / V102 5, `ACT1_FROM=ch4`;
   both halves of the split walked; side: #18, the Field Medic). Chain save `rb_act1_end.rxdata`.
-- [ ] The cut-over: retire the old Act I events (the build sheet's table) and re-key Cap Lock's quests to the new chapters.
+- [x] A blind playthrough of Act I (Reuben, 2026-12-16: "play thru it as if u had 0 knowledge"): `RB_BLIND=1` on the
+  walker logs every line and objective and takes the player's screenshots. Fixed: the Main Quest and the chapter cards
+  on reboot saves (Trials 142), the old Pageant (145) and Playhouse Juno retired, the badge-case chord and stage
+  directions skipped, badge names and next-stop lines after Gyms 1–4, three off-screen scenes restaged (570, 578, 529).
+  Gemini's part is in REVIEW.md (2026-12-16, "A blind playthrough").
+- [ ] The cut-over: New Game turns S195 on; retire the old Act I events (the build sheet's table) and re-key Cap Lock's
+  quests to the new chapters. Waiting on Reuben's go-ahead.
+- [ ] Act I difficulty can't be judged from the walker: its auto-won battles give no EXP, so the starter stays at Lv 5.
+  Judge Gyms 1–4 and the Ch3/Ch4 tag fights with the gym sims at the reboot's caps (25/30/35/40) instead.
 - [ ] Interlude loadouts 7–10 (wait for the characters' art and classes).
 - [ ] Acts II–V build sheets, after Act I is walked.
 

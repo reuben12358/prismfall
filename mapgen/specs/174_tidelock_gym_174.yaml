@@ -44,24 +44,27 @@ events:
         then:
         - '\pf[MARISOL,happy,,Marisol]Marisol: ...'
         - 'Marisol: HA! Tides take it, you rode it both ways!'
-        - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_MARISOL))'}
         - You received the TIDETURN BADGE.
-        - {script: 'pbSEPlay("Anim/HealBell", 70, 80); pbWait(0.5)
+        - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_MARISOL))'}
+        - if: '!(Prismfall::Reboot.act1? rescue false)'
+          then:
+          - {script: 'pbSEPlay("Anim/HealBell", 70, 80); pbWait(0.5)
 
-            pbSEPlay("Anim/HealBell", 70, 95); pbWait(0.5)
+              pbSEPlay("Anim/HealBell", 70, 95); pbWait(0.5)
 
-            pbSEPlay("Anim/HealBell", 80, 55); pbWait(0.8)
+              pbSEPlay("Anim/HealBell", 80, 55); pbWait(0.8)
 
-            pfm_flash(255, 240, 200, 10, 50)'}
-        - {wait: 24}
-        - '\pf[MARISOL,shocked,,Marisol]Marisol: ...Your box is singing.'
-        - 'Marisol: My da had a harmonium. Played three notes like that and called it a hymn.'
-        - 'Marisol: Never went to chapel in his life.'
+              pfm_flash(255, 240, 200, 10, 50)'}
+          - {wait: 24}
+          - '\pf[MARISOL,shocked,,Marisol]Marisol: ...Your box is singing.'
+          - 'Marisol: My da had a harmonium. Played three notes like that and called it a hymn.'
+          - 'Marisol: Never went to chapel in his life.'
         - {script: 'pbReceiveItem(:TM03)'}
         - '\pf[MARISOL,happy,,Marisol]Marisol: Water Pulse. Hits like a wave, leaves ''em seasick.'
         - 'Marisol: And that badge is the Guild''s word, and the Accord''s, that Pokémon up to level forty will heed you.'
-        - 'Marisol: Come up on the quay. I''m buying you an eel.'
-        - 'Marisol: I''m buying the whole quay an eel.'
+        - if: '!(Prismfall::Reboot.act1? rescue false)'
+          then: ['Marisol: Come up on the quay. I''m buying you an eel.', 'Marisol: I''m buying the whole quay an eel.']
+          else: ['Marisol: Towpath gate''s open for you now. The Lock Road runs east, all the way to Lumen.']
         - if: '!(Prismfall::Reboot.act1? rescue false)'
           then:
           - var: [CH4_STEP, 6]
@@ -92,24 +95,27 @@ events:
         then:
         - '\pf[MARISOL,happy,,Marisol]Marisol: ...'
         - 'Marisol: HA! Tides take it, you rode it both ways!'
-        - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_MARISOL))'}
         - You received the TIDETURN BADGE.
-        - {script: 'pbSEPlay("Anim/HealBell", 70, 80); pbWait(0.5)
+        - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_MARISOL))'}
+        - if: '!(Prismfall::Reboot.act1? rescue false)'
+          then:
+          - {script: 'pbSEPlay("Anim/HealBell", 70, 80); pbWait(0.5)
 
-            pbSEPlay("Anim/HealBell", 70, 95); pbWait(0.5)
+              pbSEPlay("Anim/HealBell", 70, 95); pbWait(0.5)
 
-            pbSEPlay("Anim/HealBell", 80, 55); pbWait(0.8)
+              pbSEPlay("Anim/HealBell", 80, 55); pbWait(0.8)
 
-            pfm_flash(255, 240, 200, 10, 50)'}
-        - {wait: 24}
-        - '\pf[MARISOL,shocked,,Marisol]Marisol: ...Your box is singing.'
-        - 'Marisol: My da had a harmonium. Played three notes like that and called it a hymn.'
-        - 'Marisol: Never went to chapel in his life.'
+              pfm_flash(255, 240, 200, 10, 50)'}
+          - {wait: 24}
+          - '\pf[MARISOL,shocked,,Marisol]Marisol: ...Your box is singing.'
+          - 'Marisol: My da had a harmonium. Played three notes like that and called it a hymn.'
+          - 'Marisol: Never went to chapel in his life.'
         - {script: 'pbReceiveItem(:TM03)'}
         - '\pf[MARISOL,happy,,Marisol]Marisol: Water Pulse. Hits like a wave, leaves ''em seasick.'
         - 'Marisol: And that badge is the Guild''s word, and the Accord''s, that Pokémon up to level forty will heed you.'
-        - 'Marisol: Come up on the quay. I''m buying you an eel.'
-        - 'Marisol: I''m buying the whole quay an eel.'
+        - if: '!(Prismfall::Reboot.act1? rescue false)'
+          then: ['Marisol: Come up on the quay. I''m buying you an eel.', 'Marisol: I''m buying the whole quay an eel.']
+          else: ['Marisol: Towpath gate''s open for you now. The Lock Road runs east, all the way to Lumen.']
         - if: '!(Prismfall::Reboot.act1? rescue false)'
           then:
           - var: [CH4_STEP, 6]

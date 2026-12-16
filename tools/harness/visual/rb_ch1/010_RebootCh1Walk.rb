@@ -30,7 +30,18 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
   end
   module Act1
     @battles = []; @choices = []; @text = ""; @press = nil; @maps = []
-    class << self; attr_accessor :battles, :choices, :text, :press, :maps; end
+    class << self; attr_accessor :battles, :choices, :text, :press, :maps, :snap_next_say, :snap_at, :snap_label; end
+    # RB_BLIND=1: what the player sees - screenshots on every new map, every scene's first line, every battle
+    BLIND_DIR = "/home/claude/run_intro/game/Captures/blind"
+    @snaps = 0
+    def self.snap(label)
+      return if ENV["RB_BLIND"] != "1"
+      Dir.mkdir(BLIND_DIR) rescue nil
+      @snaps += 1
+      name = format("%s/%04d_m%03d_%s.png", BLIND_DIR, @snaps, ($game_map.map_id rescue 0), label.to_s.gsub(/[^A-Za-z0-9]+/, "_")[0, 40])
+      Graphics.screenshot(name) rescue nil
+      DemoRun.log("SNAP #{File.basename(name)}")
+    end
     SAVES = "/home/claude/prismfall_chain/rb_ch1_saves"   # re-test points (not /tmp: it is wiped on restart)
     CHAIN_END = "/home/claude/prismfall_chain/rb_ch1_end.rxdata"   # the chapter chain: Ch2's walk starts here
     CHAIN2_END = "/home/claude/prismfall_chain/rb_ch2_end.rxdata"  # Ch3's walk starts here
@@ -54,6 +65,21 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
   alias act1_pbMessageDisplay pbMessageDisplay unless defined?(act1_pbMessageDisplay)
   def pbMessageDisplay(msgwindow, message, *args, &block)
     Act1.text = message.to_s
+    if ENV["RB_BLIND"] == "1" && DemoRun.started     # the player's-eye transcript: every line, as shown
+      DemoRun.log("SAY m#{$game_map&.map_id}: #{message.to_s.gsub(/\s+/, ' ')}")
+      if Act1.snap_next_say                          # a scene's first line: the shot once the text is drawn
+        Act1.snap_next_say = false
+        orig = block
+        shot = false
+        block = proc {
+          if !shot && msgwindow && !(msgwindow.busy? rescue false)
+            shot = true
+            Act1.snap("say")
+          end
+          orig&.call
+        }
+      end
+    end
     return act1_pbMessageDisplay(msgwindow, message, *args, &block)
   end
 
@@ -944,8 +970,22 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         if @act1_map && m[0] != @act1_map[0]
           DemoRun.log("RESULT map #{@act1_map[0]} (#{@act1_map[1]},#{@act1_map[2]}) -> #{m[0]} (#{m[1]},#{m[2]})")
           Act1.maps << m[0]
+          if ENV["RB_BLIND"] == "1"
+            q = (Prismfall::MainQuest.current rescue {}) || {}
+            DemoRun.log("BLIND map #{m[0]} \"#{(pbGetMapNameFromId(m[0]) rescue '?')}\" | objective: #{q[:heading]} / #{q[:title]}: #{q[:text]}")
+            Act1.snap_at = @act1_tick + 40; Act1.snap_label = "arrive"
+          end
         end
         @act1_map = m
+        if Act1.snap_at && @act1_tick >= Act1.snap_at
+          Act1.snap(Act1.snap_label); Act1.snap_at = nil
+        end
+        if ENV["RB_BLIND"] == "1" && @act1_tick % 300 == 0
+          q = (Prismfall::MainQuest.current rescue {}) || {}
+          t = "#{q[:title]}: #{q[:text]}"
+          DemoRun.log("BLIND objective now: #{q[:heading]} / #{t}") if t != @blind_obj && @blind_obj
+          @blind_obj = t
+        end
         return if @act1_tick % 1200 != 0
         it = $game_system.map_interpreter
         DemoRun.log("tick #{@act1_tick} map=#{m[0]} pos=#{m[1]},#{m[2]} run=#{it.running?} ev=#{it.instance_variable_get(:@event_id)} " \
@@ -961,6 +1001,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     def setup(list, event_id, map_id = nil)
       if DemoRun.started && list && list.length > 2 && self.equal?($game_system.map_interpreter)
         first = list.find { |c| [101, 355].include?(c.code) }
+        Act1.snap_next_say = true if ENV["RB_BLIND"] == "1"
         DemoRun.log("  run ev=#{event_id} map=#{map_id || $game_map&.map_id} len=#{list.length} " \
                     "(#{($game_map.events[event_id].name rescue '-').inspect}) #{first&.parameters&.first.to_s[0, 50].inspect}")
       end
@@ -975,6 +1016,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         names = (@opponent || []).map { |t| "#{t.trainer_type}/#{t.name}/#{t.version rescue '?'}" }
         names = ["wild #{(@battlers[1].pokemon.species rescue '?')}"] if names.empty?
         DemoRun.log("RESULT battle (auto-won) vs #{names.join(' + ')} on map #{$game_map&.map_id}")
+        if ENV["RB_BLIND"] == "1"
+          mine = ($player.party.map { |pk| "#{pk.speciesName} #{pk.level}" }.join(", ") rescue "?")
+          foes = (@battlers.each_with_index.select { |b, i| b && i.odd? }.map { |b, _i| "#{b.pokemon.speciesName} #{b.level}" }.join(", ") rescue "?")
+          foe_party = ((@opponent || []).each_with_index.map { |_t, i| pbParty(1).compact.map { |pk| "#{pk.speciesName} #{pk.level}" } }.first.join(", ") rescue "?")
+          DemoRun.log("BLIND battle: party [#{mine}] vs on field [#{foes}] foe party [#{foe_party}] cap #{(Prismfall.level_cap rescue '?')}")
+          Act1.snap("battle")
+        end
         Act1.battles << names
         20.times { @scene.pbUpdate rescue Graphics.update }
         @decision = 1

@@ -2584,3 +2584,74 @@ Everything from the Act I Ch 2–4 handoffs and the Rev 2.1 animated stage roadm
 3. **Art & Animation Expansion (`check_art_wiring.py`: `0 error(s)`):**
    - **10th Flagship `@haopanyo` Animated Stage Tableau:** **Act II Ch 8 — The Ironway Ore-Bridge (`Map 635`)** (`Pictures/pf_stage_ch08_ore_bridge.png` + `_anim.png` + `art/previews/stage_ch08_ore_bridge_loop.gif`; all 5 acts now have flagship animated tableaus!).
    - **42 Main-Cast Dialogue Portrait Expressions (`96×96` RGBA `exact2x`, `semi=0`, `<= 32` colors, `alpha_match=True`, double-synced):** `REID` (8), `TESSA` (6), `MILA` (6), `ROMAN` (6), `ORIN` (4), `ILANA` (4), `VEX` (4), `SOLIS` (4), with 3 compact proof sheets in `art/previews/reboot_exprs_*_proof.jpg`.
+
+## 2026-12-16 (Claude): A blind playthrough of the reboot's Act I, and what it found
+
+Reuben asked me to play Act I as a new player would. I walked it from New Game to END OF ACT I in the real engine,
+reading every line in order and taking a screenshot on each new map, each scene and each battle. Most of what came up
+was on my side, and it's fixed. These are the things that are yours.
+
+**What I fixed (for your information)**
+- **The Main Quest tab and the pinned quest box showed the old story all through Act I.** A new player was told to
+  battle Kestrel in Ferrow, then "Juno is on the promenade green" in Briarwick.
+  - New file `plugins/Prismfall Trials/142_MainQuest_Reboot.rb` gives the reboot its own objectives, one per step
+    (V150–V153), plus a line for Tessa's section and the reboot's chapter titles.
+  - The lines are functional. Rewrite them freely; keep the keys.
+- **The chapter cards were the old chapters (Tidewatch, Curtain Call, The Weaver's Debt, Both Ways).**
+  - On a reboot save they now carry the reboot's titles, `ACT I · BEFORE THE ICE BREAKS`, and the right places.
+  - They reuse the old card that matches the place. A new card set would be better (see below).
+  - The old Chapter 5 card no longer plays after END OF ACT I.
+- **The old Pageant still ran after Gym 1**, and it set STORY_CHAPTER to 3. It's now retired on reboot saves. Your
+  script 1.16 says the north gate replaces it.
+- **Old companion-Juno beats no longer play on reboot saves:** Juno in the Playhouse stalls, and Dorian's "Bring Juno".
+- **The badge-case chord no longer plays on reboot saves.** Your Ch1 script drops the badge case. This covers Dorian's
+  "Do it again", Marisol's "Your box is singing", and Rook's "Rotom, get that / special edition".
+- **The gyms now say which badge you got:** Footlight, Weft and Arclight join Tideturn.
+- **Stage directions are skipped on reboot saves.** Dorian's "(stands center stage…)" and "(The audience applauds…)",
+  and Tamsin's "(stands at the top of the hollow…)", no longer show as text.
+- **Three scenes had speakers off-screen:**
+  - Mila now shouts from under the east gate's arch, by the pass (570, at (56,25)), not from the waystation door 18
+    tiles away.
+  - At the dawn ridge (578), the lamp at (42,84) hid Mila, and the herd at y 80 was above the screen. Mila is now
+    beside you at (42,86), and the herd is at (39,83) and (44,83).
+  - At the shrine (529), the camera pans up to Ilana and Vex for their lines, then back to Tessa.
+
+- **Juno's Windfall Row meeting (Ch1, J0) is optional, but Gossamer Wood greeted you as an old friend.** The blind walk
+  skipped Windfall Row, and Juno still said "\PN! Fancy running into you". Meeting her now sets `:ch1_juno_met`. Without
+  it, Gossamer Wood plays a first-meeting version (filler) and Tamsin doesn't use your name.
+- **The gym lines now come in order:** "You received the X BADGE." then "The level cap is now Lv. N." The badge award is
+  what announces the cap.
+
+**Filler lines I added, please rewrite**
+- **Dorian:**
+  - After the win: "Now off you go, darling. The north gate's open to you, and the Weavers' Road won't walk itself."
+  - After the badge: "Briarwick's up the Weavers' Road, darling. Take a bow on your way out."
+- **Tamsin** after the badge: "Briarwick's north gate will let you through now. Spinners' Rise climbs up onto the Hoar
+  Road."
+- **Marisol** after the badge (in place of the eel): "Towpath gate's open for you now. The Lock Road runs east, all the way to
+  Lumen."
+- **The Pageant Hall (145) stage manager:** "No show tonight, I'm afraid. The company's rehearsing for the Festival
+  season. Come back in the autumn."
+- **Juno in Gossamer Wood, if you skipped Windfall Row:** "Oh—hullo! I'm Juno Hale, botanical courier. Fancy meeting a
+  trainer under half a tonne of spider-silk!"
+- **Every Main Quest line in 142.**
+
+**Yours**
+1. **Mila's name (569):** she asks "What's your name, traveller?" and then says "\PN! Good name." with nothing in
+   between. The player never answers, because the game already knows the name. Something like "...\PN? Good name."
+   would read better.
+2. **The hail on 570** is only a sound. There's no hail weather on the map.
+3. **The ledger crate (529, (23,10))** is three tiles from Vex (20,9). Tessa lifts it in plain view.
+4. **The Arcade manager's "if it won't settle by Act Three"** (your Ch4 script, line 55) names an act out loud.
+5. **Map 103's display name is still "Tidewatch Station".** The reboot calls it the Larch Research Station. The Ferrymen's
+   Mile no-partner lines also say "Professor Larch at Tidewatch".
+6. **Reboot chapter cards.** Ch1 shows on the old Tidewatch headland art, Ch2 on the old Briarwick art, Ch3 on the old
+   Ebbmouth art and Ch4 on the old Lumen art. A Frostwick-to-Ebbmouth card for Ch3 would fit best. The key is
+   `REBOOT_CARDS` in 142.
+7. **Act II has no chapter titles yet.** Chapter 5's heading is just "Act II · Chapter 5" until it does.
+8. **Larch sends you "north up the Strand Road" to Saltmere.** On the maps it's north onto the Ferrymen's Mile, then
+   west over Lacecliff Walk and Marram Down. No map is called the Strand Road.
+9. **Orlo is "Surveyor Orlo" on the breakwater (146) and "Scientist Orlo" in the cave (149).**
+10. **The Circuit Gym's PA speaker label reads "PA (Rook's voice; not his stream voice)"** (193). That's a stage
+    direction inside a name box.
+11. **Tessa's last line in Act I:** "where those strange Unown rubbings point". Nothing in Act I shows the rubbings.

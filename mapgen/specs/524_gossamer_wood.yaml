@@ -471,10 +471,14 @@ events:
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
-      - '\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!']
+        else: ['\pf[JUNO,happy]Juno: Oh—hullo! I''m Juno Hale, botanical courier. Fancy meeting a trainer under half a tonne of spider-silk!']
       - 'Juno: Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.'
       - '\pf[TAMSIN,serious]Tamsin: Wild Bug-types don''t abandon healthy cocoon-trees for no reason.'
-      - 'Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.']
+        else: ['Tamsin: Lend me two steady hands? Help guide these three stray broods north along the lanterns.']
       - {script: 'pfm_set(:sq12_tamsin_met)'}
       - {script: $game_map.need_refresh = true}
       else:
@@ -539,10 +543,14 @@ events:
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
-      - '\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!']
+        else: ['\pf[JUNO,happy]Juno: Oh—hullo! I''m Juno Hale, botanical courier. Fancy meeting a trainer under half a tonne of spider-silk!']
       - 'Juno: Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.'
       - '\pf[TAMSIN,serious]Tamsin: Wild Bug-types don''t abandon healthy cocoon-trees for no reason.'
-      - 'Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.']
+        else: ['Tamsin: Lend me two steady hands? Help guide these three stray broods north along the lanterns.']
       - {script: 'pfm_set(:sq12_tamsin_met)'}
       - {script: $game_map.need_refresh = true}
       else: ['Juno: Tamsin knows these broods by name. Ask her.']
@@ -607,10 +615,14 @@ events:
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
-      - '\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!']
+        else: ['\pf[JUNO,happy]Juno: Oh—hullo! I''m Juno Hale, botanical courier. Fancy meeting a trainer under half a tonne of spider-silk!']
       - 'Juno: Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.'
       - '\pf[TAMSIN,serious]Tamsin: Wild Bug-types don''t abandon healthy cocoon-trees for no reason.'
-      - 'Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.']
+        else: ['Tamsin: Lend me two steady hands? Help guide these three stray broods north along the lanterns.']
       - {script: 'pfm_set(:sq12_tamsin_met)'}
       - {script: $game_map.need_refresh = true}
     trigger: touch
@@ -640,10 +652,14 @@ events:
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
-      - '\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!']
+        else: ['\pf[JUNO,happy]Juno: Oh—hullo! I''m Juno Hale, botanical courier. Fancy meeting a trainer under half a tonne of spider-silk!']
       - 'Juno: Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.'
       - '\pf[TAMSIN,serious]Tamsin: Wild Bug-types don''t abandon healthy cocoon-trees for no reason.'
-      - 'Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.']
+        else: ['Tamsin: Lend me two steady hands? Help guide these three stray broods north along the lanterns.']
       - {script: 'pfm_set(:sq12_tamsin_met)'}
       - {script: $game_map.need_refresh = true}
     trigger: touch
@@ -673,10 +689,14 @@ events:
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
-      - '\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!']
+        else: ['\pf[JUNO,happy]Juno: Oh—hullo! I''m Juno Hale, botanical courier. Fancy meeting a trainer under half a tonne of spider-silk!']
       - 'Juno: Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.'
       - '\pf[TAMSIN,serious]Tamsin: Wild Bug-types don''t abandon healthy cocoon-trees for no reason.'
-      - 'Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.']
+        else: ['Tamsin: Lend me two steady hands? Help guide these three stray broods north along the lanterns.']
       - {script: 'pfm_set(:sq12_tamsin_met)'}
       - {script: $game_map.need_refresh = true}
     trigger: touch
@@ -706,10 +726,14 @@ events:
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
-      - '\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!']
+        else: ['\pf[JUNO,happy]Juno: Oh—hullo! I''m Juno Hale, botanical courier. Fancy meeting a trainer under half a tonne of spider-silk!']
       - 'Juno: Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.'
       - '\pf[TAMSIN,serious]Tamsin: Wild Bug-types don''t abandon healthy cocoon-trees for no reason.'
-      - 'Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.']
+        else: ['Tamsin: Lend me two steady hands? Help guide these three stray broods north along the lanterns.']
       - {script: 'pfm_set(:sq12_tamsin_met)'}
       - {script: $game_map.need_refresh = true}
     trigger: touch
@@ -739,10 +763,14 @@ events:
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
-      - '\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!']
+        else: ['\pf[JUNO,happy]Juno: Oh—hullo! I''m Juno Hale, botanical courier. Fancy meeting a trainer under half a tonne of spider-silk!']
       - 'Juno: Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.'
       - '\pf[TAMSIN,serious]Tamsin: Wild Bug-types don''t abandon healthy cocoon-trees for no reason.'
-      - 'Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.']
+        else: ['Tamsin: Lend me two steady hands? Help guide these three stray broods north along the lanterns.']
       - {script: 'pfm_set(:sq12_tamsin_met)'}
       - {script: $game_map.need_refresh = true}
     trigger: touch
@@ -772,10 +800,14 @@ events:
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
-      - '\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['\pf[JUNO,happy]Juno: \PN! Fancy running into you under half a tonne of spider-silk!']
+        else: ['\pf[JUNO,happy]Juno: Oh—hullo! I''m Juno Hale, botanical courier. Fancy meeting a trainer under half a tonne of spider-silk!']
       - 'Juno: Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.'
       - '\pf[TAMSIN,serious]Tamsin: Wild Bug-types don''t abandon healthy cocoon-trees for no reason.'
-      - 'Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.'
+      - if: pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)
+        then: ['Tamsin: Lend me two steady hands, \PN? Help guide these three stray broods north along the lanterns.']
+        else: ['Tamsin: Lend me two steady hands? Help guide these three stray broods north along the lanterns.']
       - {script: 'pfm_set(:sq12_tamsin_met)'}
       - {script: $game_map.need_refresh = true}
     trigger: touch

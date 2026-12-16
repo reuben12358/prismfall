@@ -310,6 +310,7 @@ def windfall():
     spar = [P('JUNO', 'neutral', "Three weeks early... and the nectar's twice as sweet as last spring."),
             P('JUNO', 'happy', 'Oh! Hullo! Another new circuit face—and you actually took the side road!'),
             N('Juno', "I'm Juno Hale. Botanical courier out of Elowen—mostly hauling seed-slips and arguing with weather charts."),
+            S('pfm_set(:ch1_juno_met)'),             # Gossamer Wood (story_reboot_ch2.py) greets you as an old face
             P('JUNO', 'neutral', 'The orchards along Windfall Row are blooming way ahead of the frost calendar.'),
             N('Juno', "My Petilil's been bouncing off the baskets all morning."),
             P('JUNO', 'happy', 'Want a quick friendly spar before you head back to the coast? Great way to stretch your legs!'),
@@ -545,6 +546,13 @@ def saltings():
             + strips('RB Saltings check', [(x, 108) for x in range(30, 36)], AT(9), scene))
 
 
+# ---- 145: the Pageant Hall (the old Pageant night is retired; script 1.16 "Replaces Pageant Gate S108 & Mourner") -----
+def pageant_hall():
+    return [ev('RB Stage manager', (18, 7), page([
+        N('Stage manager', "No show tonight, I'm afraid. The company's rehearsing for the Festival season. Come back in the autumn.")],  # filler
+        'trainer_GENTLEMAN', 'down'))]
+
+
 def main():
     SL.patch('109_dovetail.yaml', 110, cabin(), tag=TAG)
     SL.patch('109_dovetail.yaml', 109, deck(), tag=TAG)
@@ -559,7 +567,8 @@ def main():
     SL.patch('147_saltmere_oldtown.yaml', 147, oldtown(), tag=TAG)
     SL.patch('140_saltmere.yaml', 140, saltmere(), tag=TAG)
     SL.patch('541_grey_saltings.yaml', 541, saltings(), tag=TAG)
-    print('story_reboot_ch1: Chapter 1 laid on 13 maps')
+    SL.patch('143_saltmere_rooms.yaml', 145, pageant_hall(), tag=TAG)
+    print('story_reboot_ch1: Chapter 1 laid on 14 maps')
 
 
 if __name__ == '__main__':

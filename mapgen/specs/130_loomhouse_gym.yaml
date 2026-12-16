@@ -458,7 +458,9 @@ events:
       then:
       - '\pf[TAMSIN,neutral]Tamsin: Again? Good. I mean— sorry. I mean good.'
       else:
-      - (Tamsin stands at the top of the hollow, among the webs. She has stopped fidgeting.)
+      - if: '!(Prismfall::Reboot.act1? rescue false)'
+        then:
+        - (Tamsin stands at the top of the hollow, among the webs. She has stopped fidgeting.)
       - '\pf[TAMSIN,neutral]Tamsin: Gran wove the looms downstairs. She never came up here. She said the Bugs had better hands
         than hers, and she was right.'
       - '\pf[TAMSIN,sad]Tamsin: She held this village together for fifty years with thread and shouting. I''ve had it since
@@ -473,6 +475,9 @@ events:
       - '\pf[TAMSIN,shocked]Tamsin: ...It held, and you still came through it.'
       - '\pf[TAMSIN,happy]Tamsin: That''s allowed. Gran said a good web always leaves one way through, for the right one.
         I didn''t think I''d ever meet one.'
+      - if: (Prismfall::Reboot.act1? rescue false)
+        then:
+        - You received the WEFT BADGE.
       - script: Prismfall.award_badge(pfm_gym(:LEADER_TAMSIN))
       - if: '!(Prismfall::Reboot.act1? rescue false)'
         then:
@@ -488,6 +493,8 @@ events:
         Cutter will give you Cut now. He''ll say no first. Wait for the second answer.'
       - if: (Prismfall::Reboot.act1? rescue false)
         then:
+        - '\pf[TAMSIN,neutral]Tamsin: Briarwick''s north gate will let you through now. Spinners'' Rise climbs up onto the
+          Hoar Road.'
         - selfswitch:
           - A
           - true

@@ -120,6 +120,9 @@ def ford():
 
 
 # ---- 524: Gossamer Wood --------------------------------------------------------------------------------------------
+MET_JUNO = 'pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)'     # Juno's optional spar on Windfall Row (Ch1, J0)
+
+
 def wood():
     intro = [P('TAMSIN', 'sad', "Easy now, little ones... north through the high boughs. Nobody's cutting your canopy."),
              P('JUNO', 'neutral', "Tamsin, listen to this root-bark—it's humming!"),
@@ -128,10 +131,14 @@ def wood():
              P('TAMSIN', 'neutral', 'Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the '
                                     'south grove.'),
              S('pfm_face("RB Juno", :player) rescue nil'),
-             P('JUNO', 'happy', '\\PN! Fancy running into you under half a tonne of spider-silk!'),
+             # J0 (Windfall Row, Ch1) is optional: a player who skipped it hasn't met Juno yet
+             IF(MET_JUNO, [P('JUNO', 'happy', '\\PN! Fancy running into you under half a tonne of spider-silk!')],
+                [P('JUNO', 'happy', "Oh—hullo! I'm Juno Hale, botanical courier. Fancy meeting a trainer under half a tonne of "
+                                    'spider-silk!')]),                                                   # filler (Gemini)
              N('Juno', 'Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.'),
              P('TAMSIN', 'serious', "Wild Bug-types don't abandon healthy cocoon-trees for no reason."),
-             N('Tamsin', 'Lend me two steady hands, \\PN? Help guide these three stray broods north along the lanterns.'),
+             IF(MET_JUNO, [N('Tamsin', 'Lend me two steady hands, \\PN? Help guide these three stray broods north along the lanterns.')],
+                [N('Tamsin', 'Lend me two steady hands? Help guide these three stray broods north along the lanterns.')]),
              S('pfm_set(:sq12_tamsin_met)'), S('$game_map.need_refresh = true')]
     done = [SE('Cries/SEWADDLE'),
             P('TAMSIN', 'happy', 'There. Hear the branches go quiet again? Thank you—both of you.'),
@@ -238,12 +245,14 @@ def shrine():
                      {'transfer': {'map': 130, 'x': 9, 'y': 13, 'dir': 'up'}},
                      SETV(4),
                      {'wait': 10}, {'tone': [0, 0, 0, 0, 20]}]
-    watch = [{'tone': [0, 0, 0, 0, 16]}, {'wait': 16},
+    # Tessa comes in at the south path (17,28); the camera looks up the clearing at Ilana and Vex (17-20, 8-9), then back
+    watch = [{'tone': [0, 0, 0, 0, 16]}, {'wait': 16}, S('pbScrollMapTo(18, 10, 4)'), {'wait': 8},
              P('ILANA', 'neutral', 'Reading holds steady at thirty-eight percent. Clean harmonic across the Insect Plate spur.'),
              P('VEX', 'angry', 'Great. Can we pack the noisy toys before some Gym brat wanders off the trail?'),
              P('ILANA', 'happy', "Patience, Vex. We're only testing the harmonic before the Lumen Exhibition pull."),
              N('Ilana', "Once Lumen's Zap Plate drops, nobody in Elowen will care about a dozen spooked moths."),
              P('VEX', 'smug', 'Whatever pays. Tell the patrols to sweep the lower bend—I smell wet boots.'),
+             S('pbScrollMapToPlayer(4)'),
              P('TESSA', 'shocked', '...Lumen Exhibition? Zap Plate? What are they—'),
              P('TESSA', 'neutral', 'Two patrols on the bend. And a shipping crate sitting wide open by the east stone.'),
              N('Tessa', 'I can sneak past the sightlines and lift that ledger—or walk straight up and smash those cages myself.'),
