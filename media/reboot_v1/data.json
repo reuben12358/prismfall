@@ -1,12 +1,12 @@
 {
-  "commit": "37334f48",
+  "commit": "d5af44e5",
   "reboot": [
     {
       "id": "RIVAL_REID",
       "short": "REID",
       "name": "Reid",
       "role": "Childhood Rival",
-      "desc": "High-arc Pok\u00e9 Ball toss-and-catch with starburst glint & wind-whipped orange jacket coattails.",
+      "desc": "Airborne double-hop (feet launch 5\u20137px off the ground!) pumping both fists skyward with joyful grin & shoe-scuff landing puffs.",
       "anim": "media/reboot_v1/anim/RIVAL_REID.png",
       "portrait": "media/reboot_v1/portraits/REID.png",
       "exprs": [
@@ -27,7 +27,7 @@
       "short": "TESSA",
       "name": "Tessa",
       "role": "Field-Research Rival",
-      "desc": "Snaps leather field notebook shut with dust puff, tucks at hip, sweeping crimson scarf & diagonal challenge point.",
+      "desc": "Deep hunched head-down notebook scribbling with rapid pencil strokes \u2192 comedic 6px startled snap-up with '!' spark & notebook clap.",
       "anim": "media/reboot_v1/anim/RIVAL_TESSA.png",
       "portrait": "media/reboot_v1/portraits/TESSA.png",
       "exprs": [
@@ -46,7 +46,7 @@
       "short": "MILA",
       "name": "Mila",
       "role": "Frostwick Trail-Runner",
-      "desc": "Brow-shield alpine callout, gust-whipped copper braid & hood scarf, bold Pok\u00e9 Ball thrust with frost-mist breath & ice sparkles.",
+      "desc": "Wide-open leaning-back alpine stretch (elbows locked wide behind head), big carefree laugh & rising white-cyan cold-breath clouds.",
       "anim": "media/reboot_v1/anim/RIVAL_MILA.png",
       "portrait": "media/reboot_v1/portraits/MILA.png",
       "exprs": [
@@ -65,7 +65,7 @@
       "short": "ROMAN",
       "name": "Roman",
       "role": "Cool Tactical Rival",
-      "desc": "Uncrosses arms into a slick knuckle Pok\u00e9 Ball spin, catches with silver ring flash, icy glare & snapping charcoal trench tail.",
+      "desc": "Ultra-restrained N/Paul statue stillness \u2014 hands never leave pockets; subtle head turn, icy narrowed glare, drifting bangs & faint cold wisp.",
       "anim": "media/reboot_v1/anim/RIVAL_ROMAN.png",
       "portrait": "media/reboot_v1/portraits/ROMAN.png",
       "exprs": [
@@ -84,7 +84,7 @@
       "short": "ORIN",
       "name": "Director Orin",
       "role": "Directorate Chief",
-      "desc": "Refined aristocratic lapel-pin check into commanding conductor's presentation of a luxury gold Pok\u00e9 Ball with billowing navy coat & prism glints.",
+      "desc": "Unhurried sovereign spine \u2014 raises right arm calmly and presses flat gloved palm downward in a chilling 'yield' dismissal with gold crest sheen.",
       "anim": "media/reboot_v1/anim/DIRECTOR_ORIN.png",
       "portrait": "media/reboot_v1/portraits/ORIN.png",
       "exprs": [
@@ -101,7 +101,7 @@
       "short": "ILANA",
       "name": "Fixer Ilana",
       "role": "Directorate Strategist",
-      "desc": "Graceful hair-brush behind ear into sleek coat-swirl pivot & effortless two-finger violet Pok\u00e9 Ball presentation with prism glint.",
+      "desc": "Chic 3/4 runway half-turn \u2014 pivots into a sleek narrowed profile, sweeping dark hair back and glancing coolly over her shoulder.",
       "anim": "media/reboot_v1/anim/FIXER_ILANA.png",
       "portrait": "media/reboot_v1/portraits/ILANA.png",
       "exprs": [
@@ -118,7 +118,7 @@
       "short": "VEX",
       "name": "Fixer Vex",
       "role": "Directorate Showman",
-      "desc": "26px high spinning Pok\u00e9 Ball juggle into crisp waist-snatch catch spark & cheeky finger-gun wink.",
+      "desc": "Drops 6px shorter into a wide asymmetric swagger crouch leaning on his thigh + cheeky 2-beat 'come at me' finger beckon.",
       "anim": "media/reboot_v1/anim/FIXER_VEX.png",
       "portrait": "media/reboot_v1/portraits/VEX.png",
       "exprs": [
@@ -135,7 +135,7 @@
       "short": "SOLIS",
       "name": "Dr. Solis",
       "role": "Lead Prism Researcher",
-      "desc": "Signature anime two-finger glasses-push with blinding cyan-white lens flash, 4-point star glint & calm Pok\u00e9 Ball reveal.",
+      "desc": "Taps raised wrist-scanner to project a glowing rotating 3D cyan prism wireframe hologram in midair with cyan lens rim-light.",
       "anim": "media/reboot_v1/anim/DOCTOR_SOLIS.png",
       "portrait": "media/reboot_v1/portraits/SOLIS.png",
       "exprs": [
@@ -152,7 +152,7 @@
       "short": "HOLLIS",
       "name": "Commander Hollis",
       "role": "Security Commander",
-      "desc": "Crisp heels-together military boot-click with dust puff, razor-sharp brow salute, insignia glint & belt Pok\u00e9 Ball draw.",
+      "desc": "Stiff narrow ramrod-straight military heel-click with dust puffs + razor-sharp 90\u00b0 brow salute & crisp chest insignia glint.",
       "anim": "media/reboot_v1/anim/COMMANDER_HOLLIS.png",
       "portrait": "media/reboot_v1/portraits/HOLLIS.png",
       "exprs": [
@@ -176,7 +176,7 @@
       "short": "HARLAN",
       "name": "Champion Harlan",
       "role": "Veteran Champion",
-      "desc": "Plants wide heroic stance, sweeps heavy weathered Champion mantle wide as emerald Zygarde-hex glints rise around his boots.",
+      "desc": "Immovable wide-stanced crossed-arms mountain + warm veteran nod while a single luminous emerald Zygarde Cell drifts calmly past his shoulder.",
       "anim": "media/reboot_v1/anim/CHAMPION_HARLAN.png",
       "portrait": "media/reboot_v1/portraits/HARLAN.png",
       "exprs": [],
@@ -188,7 +188,7 @@
       "short": "ASTRID",
       "name": "Captain Astrid",
       "role": "Northern Guard Captain",
-      "desc": "Fierce northern boot-stomp kicking up frost puffs, gauntlet-to-breastplate battle salute with steel glint & billowing fur cape.",
+      "desc": "Drops 4\u20135px low into a fierce wide warrior battle squat, pounding armored fist twice into her steel breastplate with ground frost shockwave plumes.",
       "anim": "media/reboot_v1/anim/CAPTAIN_ASTRID.png",
       "portrait": "media/reboot_v1/portraits/ASTRID.png",
       "exprs": [],
@@ -200,7 +200,7 @@
       "short": "MAREN",
       "name": "Broker Maren",
       "role": "Nadir Dock Broker",
-      "desc": "Flicks gleaming gold Nadir dock-token high overhead, snatches it midair with a back-of-hand slap catch & sideways smirk.",
+      "desc": "Loose -3px off-center hip-lean, flicks gleaming brass dock-token way overhead, then swings arm behind her back to snatch it blind behind her waist.",
       "anim": "media/reboot_v1/anim/BROKER_MAREN.png",
       "portrait": "media/reboot_v1/portraits/MAREN.png",
       "exprs": [],
@@ -212,7 +212,7 @@
       "short": "DARO",
       "name": "Radical Daro",
       "role": "Forge-District Firebrand",
-      "desc": "Coiled hook-punch windup slamming heavy fist squarely into open palm, erupting with white-hot impact & rising orange forge-embers.",
+      "desc": "Feral hunched-forward beast posture violently cracking both heavy knuckles twice, blasting bilateral orange-amber forge sparks & whipping headband ribbons.",
       "anim": "media/reboot_v1/anim/RADICAL_DARO.png",
       "portrait": "media/reboot_v1/portraits/DARO.png",
       "exprs": [],
@@ -224,8 +224,8 @@
     {
       "id": "LEADER_NYX",
       "name": "Leader Nyx",
-      "badge": "\u2605 ACTIVE: Plasma Shadow Triad (Reuben Pick)",
-      "note": "Restored your original B2W2 Team Plasma Shadow Triad 16-frame cloak flourish animation!",
+      "badge": "\u2605 ACTIVE: Plasma Shadow Triad (Locked Reuben Pick)",
+      "note": "Your restored original B2W2 Team Plasma Shadow Triad 16-frame animation.",
       "anim": "media/reboot_v1/anim/LEADER_NYX.png",
       "alt": "media/battle_anim_v22_apng/LEADER_NYX__ORIGINAL_LORE.png"
     },
@@ -240,16 +240,16 @@
     {
       "id": "LEADER_DORIAN",
       "name": "Leader Dorian",
-      "badge": "Active: Original Lore 16f",
-      "note": "Restored 16-frame original battle animation.",
+      "badge": "\u2705 APPROVED ORIGINAL (Restored from 4ef5de17)",
+      "note": "Restored your exact approved Dorian battle animation.",
       "anim": "media/reboot_v1/anim/LEADER_DORIAN.png",
       "alt": ""
     },
     {
       "id": "LEADER_MARISOL",
       "name": "Leader Marisol",
-      "badge": "Active: Original Lore 16f",
-      "note": "Restored 16-frame original battle animation.",
+      "badge": "\u2705 APPROVED ORIGINAL (Restored from 4ef5de17)",
+      "note": "Restored your exact approved Marisol battle animation.",
       "anim": "media/reboot_v1/anim/LEADER_MARISOL.png",
       "alt": ""
     },
@@ -288,32 +288,32 @@
     {
       "id": "LEADER_KAITO",
       "name": "Leader Kaito",
-      "badge": "Active: Original Lore 16f",
-      "note": "Restored 16-frame original battle animation.",
+      "badge": "\u2705 APPROVED ORIGINAL (Restored from 4ef5de17)",
+      "note": "Restored your exact approved Kaito battle animation.",
       "anim": "media/reboot_v1/anim/LEADER_KAITO.png",
       "alt": ""
     },
     {
       "id": "LEADER_JUNO",
       "name": "Leader Juno",
-      "badge": "Active: Original Lore 16f",
-      "note": "Restored 16-frame original battle animation.",
+      "badge": "\u2705 APPROVED ORIGINAL (Restored from 4ef5de17)",
+      "note": "Restored your exact approved Juno battle animation.",
       "anim": "media/reboot_v1/anim/LEADER_JUNO.png",
       "alt": ""
     },
     {
       "id": "LEADER_ANJA",
       "name": "Leader Anja",
-      "badge": "Active: Original Lore 16f",
-      "note": "Restored 16-frame original battle animation.",
+      "badge": "\u2605 ACTIVE: B2W2 Pryce (Locked Reuben Pick)",
+      "note": "Restored B2W2 Pryce 16-frame animation per your request.",
       "anim": "media/reboot_v1/anim/LEADER_ANJA.png",
       "alt": ""
     },
     {
       "id": "LEADER_ODESSA",
       "name": "Leader Odessa",
-      "badge": "Active: Original Lore 16f",
-      "note": "Restored 16-frame original battle animation.",
+      "badge": "\u2705 APPROVED ORIGINAL (Restored from 4ef5de17)",
+      "note": "Restored your exact approved Odessa battle animation.",
       "anim": "media/reboot_v1/anim/LEADER_ODESSA.png",
       "alt": ""
     },
@@ -328,8 +328,8 @@
     {
       "id": "LEADER_YSOLDE",
       "name": "Leader Ysolde",
-      "badge": "Active: Original Lore 16f",
-      "note": "Restored 16-frame original battle animation.",
+      "badge": "\u2705 APPROVED ORIGINAL (Restored from 4ef5de17)",
+      "note": "Restored your exact approved Ysolde battle animation.",
       "anim": "media/reboot_v1/anim/LEADER_YSOLDE.png",
       "alt": ""
     },
@@ -352,8 +352,8 @@
     {
       "id": "LEADER_CELESTINE",
       "name": "Leader Celestine",
-      "badge": "Active: Original Lore 16f",
-      "note": "Restored 16-frame original battle animation.",
+      "badge": "\u2705 APPROVED ORIGINAL (Restored from 4ef5de17)",
+      "note": "Restored your exact approved Celestine battle animation.",
       "anim": "media/reboot_v1/anim/LEADER_CELESTINE.png",
       "alt": ""
     },
@@ -368,8 +368,8 @@
     {
       "id": "LEADER_ROWAN",
       "name": "Leader Rowan",
-      "badge": "Active: Original Lore 16f",
-      "note": "Restored 16-frame original battle animation.",
+      "badge": "\u2705 APPROVED ORIGINAL (Restored from 4ef5de17)",
+      "note": "Restored your exact approved Rowan battle animation.",
       "anim": "media/reboot_v1/anim/LEADER_ROWAN.png",
       "alt": ""
     }
@@ -558,6 +558,74 @@
       "name": "Ashkaar Soldier F",
       "badge": "Liked Original Lore 16f",
       "anim": "media/reboot_v1/anim/ASHKAAR_SOLDIER_F.png"
+    }
+  ],
+  "protags": [
+    {
+      "id": "PLAYER_A",
+      "name": "Player A \u2014 Cobalt Protagonist",
+      "role": "Male \u00b7 Fair-Warm \u00b7 Crossbody Satchel",
+      "desc": "Cobalt & cream jacket, midnight-teal windswept hair & iconic crossbody adventure satchel.",
+      "anim": "media/reboot_v1/anim/PLAYER_A.png",
+      "back": "media/reboot_v1/anim/PLAYER_A_back.png",
+      "portrait": "media/reboot_v1/portraits/PLAYER_A.png",
+      "ow": "media/reboot_v1/ow/PLAYER_A.png",
+      "vs": "media/reboot_v1/vs/PLAYER_A.png"
+    },
+    {
+      "id": "PLAYER_B",
+      "name": "Player B \u2014 Terracotta Protagonist (REBUILT)",
+      "role": "Female \u00b7 Fair-Warm \u00b7 Crossbody Messenger Bag",
+      "desc": "Rebuilt from scratch on official GF girl_* anatomy! Cheerful bounce + Pok\u00e9 Ball pop + cream-and-coral adventure messenger bag.",
+      "anim": "media/reboot_v1/anim/PLAYER_B.png",
+      "back": "media/reboot_v1/anim/PLAYER_B_back.png",
+      "portrait": "media/reboot_v1/portraits/PLAYER_B.png",
+      "ow": "media/reboot_v1/ow/PLAYER_B.png",
+      "vs": "media/reboot_v1/vs/PLAYER_B.png"
+    },
+    {
+      "id": "PLAYER_C",
+      "name": "Player C \u2014 Wren (Bag Upgraded)",
+      "role": "Male \u00b7 Medium-Deep Brown \u00b7 Russet Leather Satchel",
+      "desc": "Deep-teal Velmora courier coat, explorer beret & upgraded russet leather crossbody satchel across all sheets.",
+      "anim": "media/reboot_v1/anim/PLAYER_C.png",
+      "back": "media/reboot_v1/anim/PLAYER_C_back.png",
+      "portrait": "media/reboot_v1/portraits/PLAYER_C.png",
+      "ow": "media/reboot_v1/ow/PLAYER_C.png",
+      "vs": "media/reboot_v1/vs/PLAYER_C.png"
+    },
+    {
+      "id": "PLAYER_D",
+      "name": "Player D \u2014 Iconic Crimson Protagonist (REDESIGNED)",
+      "role": "Female \u00b7 Warm Olive/Tan \u00b7 White-Crimson Cap + Adventure Backpack",
+      "desc": "Ground-up iconic protagonist redesign! Crisp white-and-crimson trainer cap, cropped crimson track jacket, and visible tan adventure backpack everywhere.",
+      "anim": "media/reboot_v1/anim/PLAYER_D.png",
+      "back": "media/reboot_v1/anim/PLAYER_D_back.png",
+      "portrait": "media/reboot_v1/portraits/PLAYER_D.png",
+      "ow": "media/reboot_v1/ow/PLAYER_D.png",
+      "vs": "media/reboot_v1/vs/PLAYER_D.png"
+    },
+    {
+      "id": "PLAYER_E",
+      "name": "Player E \u2014 Vale (Bag Upgraded)",
+      "role": "Non-Binary \u00b7 Golden-Tan \u00b7 Twilight Sling Pack",
+      "desc": "Twilight-indigo capelet, silver-ash hair + visor clip & crisp silver-trimmed indigo adventure sling pack.",
+      "anim": "media/reboot_v1/anim/PLAYER_E.png",
+      "back": "media/reboot_v1/anim/PLAYER_E_back.png",
+      "portrait": "media/reboot_v1/portraits/PLAYER_E.png",
+      "ow": "media/reboot_v1/ow/PLAYER_E.png",
+      "vs": "media/reboot_v1/vs/PLAYER_E.png"
+    },
+    {
+      "id": "PLAYER_F",
+      "name": "Player F \u2014 Talia (Bag Upgraded)",
+      "role": "Female \u00b7 Rich Deep Brown \u00b7 Ochre Field Backpack",
+      "desc": "Emerald field jacket, coily twin puffs with gold cuffs & crisp ochre-tan canvas adventure backpack.",
+      "anim": "media/reboot_v1/anim/PLAYER_F.png",
+      "back": "media/reboot_v1/anim/PLAYER_F_back.png",
+      "portrait": "media/reboot_v1/portraits/PLAYER_F.png",
+      "ow": "media/reboot_v1/ow/PLAYER_F.png",
+      "vs": "media/reboot_v1/vs/PLAYER_F.png"
     }
   ]
 }

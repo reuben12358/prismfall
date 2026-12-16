@@ -133,6 +133,7 @@ try { REVIEWS = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e) 
 
 const TABS = [
   { id:"reboot", label:"⚔️ Reboot Cast (13)", banner:"<strong>All 13 Story Reboot Rev 2.1 Cast</strong> — bespoke 16-frame Pokémon B2W2 battle animations (personality + props + pixel FX), default portraits + <strong>42 Desolation dialogue expressions</strong>, walking overworlds, and EBDX VS cut-ins. Click any sprite to zoom!" },
+  { id:"protags", label:"🧑 Protagonists A–F (Battle + Bags!)", banner:"<strong>All 6 Playable Protagonists (A–F)</strong> — Rebuilt <strong>Player B</strong> from scratch, ground-up iconic <strong>Player D</strong> redesign (warm olive/tan female protagonist with trainer cap &amp; adventure backpack), and visible adventure bags across all 6! See full 4-dir Walk/Run/Bike/Surf sheets in <a style=\"color:#38bdf8\" href=\"channel2-protagonists.html\">Protagonists Movement Studio ↗</a>." },
   { id:"gyms", label:"🏆 All 19 Gym Leaders (incl. Nyx Plasma Shadow!)", banner:"<strong>All 19 Gym Leaders (Active on main)</strong> — <strong>Leader Nyx's original B2W2 Team Plasma Shadow Triad animation</strong> is restored and active (shown side-by-side with her Original Lore alt for verification), alongside Magnus (Cheren), Corvin (Janine), Rook (Marlon), Tamsin (Erika), Bastian (Wattson), Brann (Drayden), and all 12 restored Original Lore leaders." },
   { id:"stages", label:"🎬 10 Animated Stages (@haopanyo)", banner:"<strong>10 Living Animated Cutscene Stages</strong> — full-screen 512×384 pixel-art tableaus inspired by @haopanyo across Acts I–V (Ch 1 Tide Stone through Ch 20 Prism Finale)." },
   { id:"cards", label:"🃏 Act I Chapter Cards (4)", banner:"<strong>4 Story Reboot Rev 2.1 Act I Chapter Cards</strong> — 512×384 exact2x pixel art for Chapters 1–4." },
@@ -144,6 +145,7 @@ const QUICK_TAGS = {
   gyms: ["Keep Active", "Use Original Alt", "Tweak Motion", "Colors/Palette"],
   stages: ["Love Vibe", "More Motion", "Too Busy", "Lighting/Colors", "Composition"],
   cards: ["Love It", "Composition", "Colors/Lighting", "Readability"],
+  protags: ["Love It", "Bag Visibility", "Animation", "Headgear/Face", "Overworld"],
   picks: ["Keep Active", "Needs Polish", "Swap Pose"],
 };
 
@@ -187,7 +189,7 @@ function clearAll() {
 
 function allItemIds() {
   if (!DATA) return [];
-  return [...DATA.reboot, ...DATA.gyms, ...DATA.stages, ...DATA.cards, ...DATA.picks].map(x => x.id);
+  return [...DATA.reboot, ...(DATA.protags||[]), ...DATA.gyms, ...DATA.stages, ...DATA.cards, ...DATA.picks].map(x => x.id);
 }
 function updateStats() {
   const ids = allItemIds();
@@ -272,6 +274,31 @@ function render() {
           ${voteControls(item.id, "reboot")}
         </div>`;
     }
+    if (ACTIVE_TAB === "protags") {
+      return `
+        <div class="card ${stCls}">
+          <div class="chead"><div><h2>${item.name}</h2><div class="role">${item.role}</div></div></div>
+          <p class="subdesc">${item.desc}</p>
+          <div class="stage-row">
+            <div class="sprite-box anim-main" onclick="zoom('${item.anim}','${item.name} — 16f Front Battle')">
+              <img src="${item.anim}" alt="${item.name}" />
+              <span class="lbl">16f Front (w/ Bag)</span>
+            </div>
+            <div class="sprite-box anim-main" onclick="zoom('${item.back}','${item.name} — 5f Back Throw')">
+              <img src="${item.back}" alt="${item.name} Back" />
+              <span class="lbl">5f Back Throw</span>
+            </div>
+            <div class="mini-col">
+              <div class="mini-pair">
+                <div class="sprite-box" onclick="zoom('${item.portrait}','${item.name} — Portrait')"><img src="${item.portrait}" width="72" height="72" /><span class="lbl">Portrait</span></div>
+                <div class="sprite-box" onclick="zoom('${item.ow}','${item.name} — Walk OW')"><img src="${item.ow}" width="64" height="64" /><span class="lbl">Walk OW</span></div>
+              </div>
+              <div class="sprite-box vs-box" onclick="zoom('${item.vs}','${item.name} — EBDX VS')"><img src="${item.vs}" /><span class="lbl">VS Bust</span></div>
+            </div>
+          </div>
+          ${voteControls(item.id, "protags")}
+        </div>`;
+    }
     if (ACTIVE_TAB === "gyms") {
       const isNyx = item.id === "LEADER_NYX";
       return `
@@ -321,6 +348,7 @@ function copyReport() {
   const lines = [`# Pokémon Prismfall — Story Reboot Rev 2.1 Art Feedback (main @ ${DATA.commit})`, ""];
   const groups = [
     ["Story Reboot Cast (13)", DATA.reboot],
+    ["Protagonists A-F (6)", DATA.protags||[]],
     ["Gym Leaders (19)", DATA.gyms],
     ["Animated Cutscene Stages (10)", DATA.stages],
     ["Act I Chapter Cards (4)", DATA.cards],
