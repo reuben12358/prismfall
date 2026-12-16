@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Pokémon Prismfall — Gen-5 Overworld Redo Studio (Batch 1 · Preview Only)</title>
+<title>Pokémon Prismfall — Gen-5 Overworld Redo Studio (Batch 1 + Batch 2 · 22 Cast · Preview Only)</title>
 <style>
   :root {
     --bg:#0b0f19; --card:#131a2a; --card2:#192238; --border:#273454;
@@ -17,6 +17,7 @@
   h1 { margin:0; font-size:24px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
   .pill { font-size:12px; font-weight:800; padding:3px 10px; border-radius:999px; background:rgba(56,189,248,.16); border:1px solid rgba(56,189,248,.5); color:#7dd3fc; }
   .pill.safe { background:rgba(34,197,94,.16); border-color:rgba(34,197,94,.55); color:#86efac; }
+  .pill.newb { background:rgba(245,196,81,.18); border-color:rgba(245,196,81,.55); color:#fde68a; font-size:11px; padding:2px 8px; }
   .sub { color:var(--muted); margin:0 0 16px; font-size:14px; }
   .safe-banner { background:linear-gradient(90deg,rgba(34,197,94,.14),rgba(56,189,248,.12)); border:1px solid rgba(34,197,94,.45); border-radius:12px; padding:11px 16px; margin-bottom:16px; font-size:13.5px; color:#d1fae5; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; }
   .gold-bar { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; }
@@ -36,7 +37,7 @@
   .card.v-redo { border-color:var(--red); }
   .card.hidden-approved { display:none; }
   .head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; }
-  .title { font-size:18px; font-weight:800; color:#fff; }
+  .title { font-size:18px; font-weight:800; color:#fff; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .role { font-size:12.5px; color:#93c5fd; font-weight:600; }
   .notes { font-size:12.5px; color:#cbd5e1; background:var(--card2); border-left:3px solid var(--cyan); padding:7px 11px; border-radius:8px; }
   .stage { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -72,11 +73,12 @@
   <div class="topbar">
     <h1>
       🚶 Gen-5 Overworld Redo Preview Studio
-      <span class="pill">Batch 1 · 12 Core Leaders &amp; Meridian</span>
+      <span class="pill">Batch 1 (12) + Batch 2 (10) · 22 Cast</span>
       <span class="pill safe">PREVIEW ONLY</span>
     </h1>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn sec" href="index.html">🏠 Master Hub</a>
+      <a class="btn sec" href="story-blueprint.html">📖 Story Rev 2</a>
       <a class="btn sec" href="channel1-characters.html">🎬 Battle Flipbooks</a>
       <a class="btn sec" href="velmora-forms.html">✨ Velmoran Forms</a>
     </div>
@@ -97,11 +99,11 @@
     </div>
     <div class="gold-pair">
       <div class="gold-box">
-        <img class="px" src="media/ow_redo_v1/GOLD_VALEN_WALK.png?v=1" width="256" height="96" alt="Valen Gold Standard Walk" />
+        <img class="px" src="media/ow_redo_v1/GOLD_VALEN_WALK.png?v=2" width="256" height="96" alt="Valen Gold Standard Walk" />
         <span style="font-size:11px;font-weight:800;color:#7dd3fc;">VALEN<br/>14×21</span>
       </div>
       <div class="gold-box">
-        <img class="px" src="media/ow_redo_v1/GOLD_MARISOL_WALK.png?v=1" width="256" height="96" alt="Marisol Gold Standard Walk" />
+        <img class="px" src="media/ow_redo_v1/GOLD_MARISOL_WALK.png?v=2" width="256" height="96" alt="Marisol Gold Standard Walk" />
         <span style="font-size:11px;font-weight:800;color:#d8b4fe;">MARISOL<br/>12×20</span>
       </div>
     </div>
@@ -109,7 +111,10 @@
 
   <div class="toolbar">
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-      <span class="stat-pill" id="statCounts">0 Approved · 0 Tweak · 0 Redo · 12 Left</span>
+      <button class="btn sec active" id="tabAll" onclick="setBatch('all')">All (22)</button>
+      <button class="btn sec" id="tabB2" onclick="setBatch('batch2')">✨ Batch 2 · New (10)</button>
+      <button class="btn sec" id="tabB1" onclick="setBatch('batch1')">Batch 1 (12)</button>
+      <span class="stat-pill" id="statCounts">0 Approved · 0 Tweak · 0 Redo · 22 Left</span>
       <button class="btn sec" id="toggleApprovedBtn" onclick="toggleShowApproved()">👁️ Show Approved (0)</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -121,8 +126,8 @@
   <div class="grid" id="cardsGrid"></div>
 
   <div class="roadmap">
-    <h2>📋 Remaining Non-Exempt Overworld Redo Queue (34 Characters — Ready on Your Go-Ahead!)</h2>
-    <p><strong>Batch 2 (10 Core / Story / Bosses):</strong> Octave Vesper, Octave Singer, Meridian Kroll, Hollow Sable, Hollow Thistle, Echo Morwen, Punk Zara, Reflection, Side Carter, Wardguard</p>
+    <h2>📋 Remaining Non-Exempt Overworld Redo Queue (24 Characters Left)</h2>
+    <p style="color:#7dd3fc;"><strong>✅ Batch 1 (12) + Batch 2 (10) LIVE ABOVE FOR REVIEW!</strong></p>
     <p><strong>Batch 3 (13 Faction Officers / Soldiers / Grunts):</strong> Ashkaar Officer, Ashkaar Soldier M/F, Ashkaar Ember-Rider, Isenmar Officer, Isenmar Soldier M/F, Isenmar Trencher, Isenmar Hirdman, Hollow Grunt M/F, Meridian Agent M/F</p>
     <p><strong>Batch 4 (11 Regional Classes):</strong> Cantor, Embalmer, Foreman, Gilder Automaton, Harpooner, Lamp Runner, Lantern Acolyte, Moon Broker, Sump Baron, Well Keeper, Wyrm Rider</p>
     <p style="color:#86efac;margin-top:8px;"><strong>Kept Untouched (Your 29 Exempt Gold Standards + 6 Players + Named Town NPCs):</strong> Tamsin, Ilsa, Sahar, Sigrun, Kestrel, Wenlow, Marchetti, Hrothgar, Ysolde, Mourner, Thornwatch, Celestine, Kaito, Teo, Dask, Valen, Hollow Admin, Aurelius, Wick, Dorian, Juno, Rival Juno, Marisol, Odessa, Rowan, Voss, Thornguard, Streamer, Weaver.</p>
@@ -135,13 +140,94 @@
 </div>
 
 <script>
-const VER = "1";
+const VER = "2";
 const STORAGE_KEY = "pf_ow_redo_v1_batch1";
 const ITEMS = [
+  {
+    "id": "OCTAVE_VESPER",
+    "name": "Octave Vesper",
+    "role": "Travelling Octave Maestro",
+    "batch": "batch2",
+    "notes": "Portrait-faithful golden-brown wavy hair parted at center, cream blouse with vivid purple-crimson neck ribbon fluttering down her back, navy pleated skirt & brown ankle boots.",
+    "has_old": true
+  },
+  {
+    "id": "OCTAVE_SINGER",
+    "name": "Octave Singer",
+    "role": "Travelling Octave Chorister",
+    "batch": "batch2",
+    "notes": "Soft lavender-lilac bob with gold side hairclip, cream-yellow choir blouse with pale sky-blue collar bow, dark navy high-waisted skirt & sleek Gen-5 walk silhouette.",
+    "has_old": true
+  },
+  {
+    "id": "MERIDIAN_KROLL",
+    "name": "Director Kroll",
+    "role": "Meridian Senior Executive",
+    "batch": "batch2",
+    "notes": "Portrait-faithful sleek black chin-length bob with side-swept bangs, tailored long black Meridian coat with crisp crimson lapel trim, white shirt & dark tie, matching Hollow Sable's true identity.",
+    "has_old": true
+  },
+  {
+    "id": "HOLLOW_SABLE",
+    "name": "Hollow Sable",
+    "role": "Undercover Hollow Operative",
+    "batch": "batch2",
+    "notes": "Matches Kroll's exact black bob & face beneath weathered charcoal-slate cowl and tattered dark cloak/poncho with crisp Gen-5 outlines across all 4 directions.",
+    "has_old": true
+  },
+  {
+    "id": "HOLLOW_THISTLE",
+    "name": "Hollow Thistle",
+    "role": "Hollow Field Scout",
+    "batch": "batch2",
+    "notes": "Ash-brown high top-knot bun clearly readable from all 4 views, olive-charcoal hooded scout tunic, flowing dark cape (consistent across all back frames), and amber leather cross-belts.",
+    "has_old": true
+  },
+  {
+    "id": "ECHO_MORWEN",
+    "name": "Echo Morwen",
+    "role": "Antumbra Mirror Echo",
+    "batch": "batch2",
+    "notes": "Regal midnight-blue flowing hair, pale skin, intense blue eyes, tall aristocratic midnight-navy coat with crimson inner collar trim & crisp Gen-5 stride.",
+    "has_old": true
+  },
+  {
+    "id": "PUNK_ZARA",
+    "name": "Riot Punk Zara",
+    "role": "Velmora Street Challenger",
+    "batch": "batch2",
+    "notes": "Spiky windswept black mohawk with bold crimson highlight streak and shaved side, warm tan skin, studded charcoal punk vest, fingerless gloves & chunky combat boots.",
+    "has_old": true
+  },
+  {
+    "id": "REFLECTION",
+    "name": "The Reflection",
+    "role": "Mirror-Realm Doppelganger",
+    "batch": "batch2",
+    "notes": "Eerie pale ice-blue skin, messy dark slate-indigo hair, silver-white zip hoodie worn open over dark indigo shirt & sleek monochrome-blue Gen-5 readability.",
+    "has_old": true
+  },
+  {
+    "id": "SIDE_CARTER",
+    "name": "Bone-Carter Guide",
+    "role": "Ossaria Burial Guild Escort",
+    "batch": "batch2",
+    "notes": "Warm dark-brown skin, long dark dreadlocks, cream-ivory desert shawl wrapped warmly around shoulders, charcoal traveling coat with leather satchel & clean Gen-5 walk stride.",
+    "has_old": true
+  },
+  {
+    "id": "WARDGUARD",
+    "name": "Crownhaven Wardguard",
+    "role": "Armored Palace Sentinel",
+    "batch": "batch2",
+    "notes": "Tall 22px gleaming silver-white full-plate knight with royal-blue crested plume helmet, gold armor trim, and vivid royal-blue cape in a disciplined Gen-5 guard march.",
+    "has_old": true
+  },
   {
     "id": "LEADER_NYX",
     "name": "Leader Nyx",
     "role": "Shadow Ops Information Broker \u00b7 Dark Warden",
+    "batch": "batch1",
     "notes": "Complete ground-up redo from portrait & battle sprite: tall sleek Gen-5 female silhouette (21px native), dark-plum asymmetrical wavy hair, silver crescent earring, amber-gold eyes, burgundy capelet over flared black coat & heeled boots.",
     "has_old": true
   },
@@ -149,6 +235,7 @@ const ITEMS = [
     "id": "LEADER_ROOK",
     "name": "Leader Rook",
     "role": "Stormfront Warden \u00b7 Electric Gym",
+    "batch": "batch1",
     "notes": "Fixed bulky/fat side profile completely \u2014 lean athletic B2W2 proportions, bleached undercut, electric teal/yellow collar trim, crisp blue eyes & clean walking stride in all 4 directions.",
     "has_old": true
   },
@@ -156,6 +243,7 @@ const ITEMS = [
     "id": "LEADER_MAGNUS",
     "name": "Leader Magnus",
     "role": "Ironworks Warden \u00b7 Steel Gym",
+    "batch": "batch1",
     "notes": "Refined Gen-5 authority: swept silver-grey hair, spectacles, tailored steel-grey waistcoat, and dark metallic prosthetic left arm kept 100% consistent across all 16 walk frames.",
     "has_old": true
   },
@@ -163,6 +251,7 @@ const ITEMS = [
     "id": "LARCH",
     "name": "Professor Larch",
     "role": "Velmora Regional Pok\u00e9mon Professor",
+    "batch": "batch1",
     "notes": "Matched portrait accurately: warm tan-brown skin, red-amber field goggles resting on white hair, swinging thick white braid from behind, and ochre expedition coat.",
     "has_old": true
   },
@@ -170,6 +259,7 @@ const ITEMS = [
     "id": "LEADER_CORVIN",
     "name": "Leader Corvin",
     "role": "Plague Alchemist \u00b7 Poison Warden",
+    "batch": "batch1",
     "notes": "True chunky Gen-5 16x24 pixel art so his pale cream plague-beak mask, sharp green eyes, messy jet-black hair, and olive trench coat read clearly from Front, Left, and Right!",
     "has_old": true
   },
@@ -177,6 +267,7 @@ const ITEMS = [
     "id": "MERIDIAN_ASHE",
     "name": "Commander Ashe",
     "role": "Meridian Intelligence Commander",
+    "batch": "batch1",
     "notes": "Portrait-faithful asymmetrical burgundy bob with front silver streak, glasses, crisp tailored charcoal-burgundy Meridian suit & clean Gen-5 walk silhouette.",
     "has_old": true
   },
@@ -184,6 +275,7 @@ const ITEMS = [
     "id": "LEADER_BASTIAN",
     "name": "Leader Bastian",
     "role": "Mine Warden \u00b7 Rock/Ground Gym",
+    "batch": "batch1",
     "notes": "Chunky Gen-5 miner build with brass mining helmet, glowing warm headlamp, trim grey-brown beard, and heavy work coat.",
     "has_old": true
   },
@@ -191,6 +283,7 @@ const ITEMS = [
     "id": "LEADER_BRANN",
     "name": "Leader Brann",
     "role": "Forge Warden \u00b7 Fire/Steel Craftsman",
+    "batch": "batch1",
     "notes": "Broad-shouldered Gen-5 master smith (22px tall) with full auburn beard, headband, bare muscular arms, and dark leather forge apron.",
     "has_old": true
   },
@@ -198,6 +291,7 @@ const ITEMS = [
     "id": "LEADER_ANJA",
     "name": "Leader Anja",
     "role": "Ice Warden \u00b7 Frost-Peaks Gym",
+    "batch": "batch1",
     "notes": "Portrait-faithful silver-slate hair swept into a back bun, warm tan skin, bright ice-blue scarf (fluttering on step frames), and fur-trimmed brown winter parka.",
     "has_old": true
   },
@@ -205,6 +299,7 @@ const ITEMS = [
     "id": "MERIDIAN_DIRECTORATE",
     "name": "Meridian Directorate",
     "role": "Meridian High Command Officer",
+    "batch": "batch1",
     "notes": "Full Gen-5 overhaul: crisp peaked military cap, glowing cyan tactical visor, crimson left armband, and long charcoal command coat with sharp black outlines.",
     "has_old": true
   },
@@ -212,6 +307,7 @@ const ITEMS = [
     "id": "MERIDIAN_ADMIN",
     "name": "Meridian Admin",
     "role": "Meridian Executive Admin",
+    "batch": "batch1",
     "notes": "Portrait-faithful silver-streaked hair, glowing cyan tech monocle over left eye, dark high-collar coat with gold shoulder epaulets.",
     "has_old": true
   },
@@ -219,6 +315,7 @@ const ITEMS = [
     "id": "MERIDIAN_QUENT",
     "name": "Meridian Quent",
     "role": "Meridian Lead Researcher",
+    "batch": "batch1",
     "notes": "Tousled copper hair, rectangular glasses, crisp white/cyan lab coat over dark tactical shirt \u2014 clean Gen-5 readability in all 4 views.",
     "has_old": true
   }
@@ -226,6 +323,7 @@ const ITEMS = [
 
 let state = {};
 let showApproved = false;
+let activeBatch = "all";
 let lastAction = null;
 let toastTimer = null;
 
@@ -286,8 +384,16 @@ function toggleShowApproved() {
   render();
 }
 
+function setBatch(b) {
+  activeBatch = b;
+  document.getElementById("tabAll").classList.toggle("active", b === "all");
+  document.getElementById("tabB2").classList.toggle("active", b === "batch2");
+  document.getElementById("tabB1").classList.toggle("active", b === "batch1");
+  render();
+}
+
 function resetAll() {
-  if (!confirm("Clear all Batch 1 overworld feedback?")) return;
+  if (!confirm("Clear all Batch 1 + Batch 2 overworld feedback?")) return;
   state = {};
   saveState();
   render();
@@ -295,24 +401,28 @@ function resetAll() {
 
 function render() {
   const grid = document.getElementById("cardsGrid");
+  const visibleItems = activeBatch === "all" ? ITEMS : ITEMS.filter(x => x.batch === activeBatch);
   let cApp = 0, cTweak = 0, cRedo = 0;
-  ITEMS.forEach(it => {
+  visibleItems.forEach(it => {
     const v = (state[it.id] || {}).verdict || "";
     if (v === "approve") cApp++;
     else if (v === "tweak") cTweak++;
     else if (v === "redo") cRedo++;
   });
-  const left = ITEMS.length - (cApp + cTweak + cRedo);
+  const left = visibleItems.length - (cApp + cTweak + cRedo);
   document.getElementById("statCounts").textContent = `${cApp} Approved · ${cTweak} Tweak · ${cRedo} Redo · ${left} Left`;
   const btn = document.getElementById("toggleApprovedBtn");
   btn.textContent = showApproved ? `🙈 Hide Approved (${cApp})` : `👁️ Show Approved (${cApp})`;
   btn.classList.toggle("active", showApproved);
 
-  grid.innerHTML = ITEMS.map(it => {
+  grid.innerHTML = visibleItems.map(it => {
     const st = state[it.id] || { verdict: "", note: "" };
     const v = st.verdict || "";
     const hideCls = (v === "approve" && !showApproved) ? " hidden-approved" : "";
     const vCls = v ? " v-" + v : "";
+    const batchPill = it.batch === "batch2"
+      ? `<span class="pill newb">✨ BATCH 2</span>`
+      : `<span class="pill" style="font-size:10.5px;padding:1px 7px;opacity:.75;">BATCH 1</span>`;
     const oldHtml = it.has_old
       ? `<img class="px" src="media/ow_redo_v1/${it.id}__OLD.png?v=${VER}" width="256" height="96" alt="${it.name} Old Overworld" />`
       : `<div style="height:96px;display:flex;align-items:center;color:#94a3b8;font-size:12px;">No prior OW</div>`;
@@ -320,7 +430,7 @@ function render() {
       <div class="card${vCls}${hideCls}" id="card_${it.id}">
         <div class="head">
           <div>
-            <div class="title">${it.name} <span style="font-size:12px;color:#64748b;font-weight:600;">(${it.id})</span></div>
+            <div class="title">${it.name} ${batchPill} <span style="font-size:12px;color:#64748b;font-weight:600;">(${it.id})</span></div>
             <div class="role">${it.role}</div>
           </div>
           <button class="btn sec" style="padding:5px 10px;font-size:12px;" onclick="toggleSheet('${it.id}')">🗂️ 4×4 Walk Sheet</button>
@@ -372,11 +482,11 @@ function copyFeedback() {
   ITEMS.forEach(it => {
     const st = state[it.id] || { verdict: "", note: "" };
     const v = st.verdict || "unreviewed";
-    const line = `- **${it.name}** (\`${it.id}\`)${st.note ? ' — _"' + st.note.trim() + '"_' : ''}`;
+    const line = `- **${it.name}** (\`${it.id}\` · ${it.batch.toUpperCase()})${st.note ? ' — _"' + st.note.trim() + '"_' : ''}`;
     groups[v].push(line);
   });
   const md = [
-    "# Prismfall Gen-5 Overworld Redos — Batch 1 Feedback (12 Cast)",
+    "# Prismfall Gen-5 Overworld Redos — Batch 1 + Batch 2 Feedback (22 Cast)",
     "",
     `## ✅ APPROVED FOR MAIN (${groups.approve.length})`,
     ...(groups.approve.length ? groups.approve : ["_(none yet)_"]),
@@ -390,7 +500,7 @@ function copyFeedback() {
     `## ⬜ UNREVIEWED (${groups.unreviewed.length})`,
     ...(groups.unreviewed.length ? groups.unreviewed : ["_(none)_"]),
   ].join("\n");
-  navigator.clipboard.writeText(md).then(() => showToast("📋 Copied Batch 1 Overworld Feedback!", false));
+  navigator.clipboard.writeText(md).then(() => showToast("📋 Copied Batch 1+2 Overworld Feedback!", false));
 }
 
 render();
