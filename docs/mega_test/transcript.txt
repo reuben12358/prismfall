@@ -11,12 +11,9 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   field: VOLCANIC | weather: None | terrain: None
   Oh! A wild Chansey appeared!
   Go! Camerupt!
-    >> sent out (player): Camerupt Lv.60 @CAMERUPTITE [MAGMAARMOR]
+    >> sent out (player): Camerupt Lv.60 @CAMERUPTITE [SOLIDROCK]
 ## FIELD CHANGE: NONE -> VOLCANIC
   Magma churns across the battlefield!
-  Camerupt's armor hardened in the magma!
-    (anim: StatUp)
-  Camerupt's Defense rose!
 
 --- Turn 1 ---
   [Camerupt 172/172 | Chansey 388/388]
