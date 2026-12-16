@@ -9,7 +9,12 @@
 # One hand-set switch: S195 REBOOT_ACT1 at New Game, before the first map is set up. It is the save's choice of story
 # (Debug > "Story reboot: Act I" until the cut-over, when New Game sets it); everything after is walked, pressed and
 # chosen as a player would. Choices: option 0 unless a rule picks (difficulty Standard, no nicknames).
-# Ends by saving /home/claude/prismfall_chain/rb_ch1_end.rxdata (Chapter 2's walk starts there).
+# Ends Chapter 1 by saving /home/claude/prismfall_chain/rb_ch1_end.rxdata (Chapter 2's walk starts there).
+# CHAPTER 2 (story/51_REBOOT_SCRIPT_CH2.md, mapgen/layouts/story_reboot_ch2.py), legs rb5-rb8: the Weavers' Road
+#   (541 -> 552 -> 540) -> Gossamer Wood (524): Tamsin and the broods -> Briarwick (120): Reid -> the Loomhouse (130):
+#   Tessa's section (524 -> 529: the ledger, or with RB_TESSA=ambush the fight with Vex) -> Gym 2 (131) -> the north
+#   gate: STORY_CHAPTER 3. ACT1_FROM=ch2 starts from Chapter 1's chain end save (as a player loads their save) and
+#   writes /home/claude/prismfall_chain/rb_ch2_end.rxdata; ACT1_UNTIL=rb4 stops after Chapter 1.
 # RB_SIDE=1 walks the side content as well (#3, #5, #6, #7, #8, #10, J0, Octave #1) and saves no chain end; with
 # ACT1_HOUR=22, since the Lost Thread cove on Lacecliff Walk is out of the water only at night.
 #   python3 -I mapgen/export_tilesets_rxdata.py
@@ -27,7 +32,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     @battles = []; @choices = []; @text = ""; @press = nil; @maps = []
     class << self; attr_accessor :battles, :choices, :text, :press, :maps; end
     SAVES = "/home/claude/prismfall_chain/rb_ch1_saves"   # re-test points (not /tmp: it is wiped on restart)
-    CHAIN_END = "/home/claude/prismfall_chain/rb_ch1_end.rxdata"   # the chapter chain: Ch6's walk starts here
+    CHAIN_END = "/home/claude/prismfall_chain/rb_ch1_end.rxdata"   # the chapter chain: Ch2's walk starts here
+    CHAIN2_END = "/home/claude/prismfall_chain/rb_ch2_end.rxdata"  # Ch3's walk starts here
     STEP_VARS = [101, 102, 150, 313]          # + KESTREL_STAGE
     FLAGS = (101..115).to_a
     # choice rules: the first rule whose pattern matches one of the commands picks that command
@@ -102,7 +108,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
 
     def w_state
       return "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} ACT=#{$game_variables[101]} " \
-             "CH=#{$game_variables[102]} RB1=#{$game_variables[150]} AUD=#{$game_variables[313]} S195=#{$game_switches[195] ? 1 : 0} " \
+             "CH=#{$game_variables[102]} RB1=#{$game_variables[150]} RB2=#{$game_variables[151]} AUD=#{$game_variables[313]} S195=#{$game_switches[195] ? 1 : 0} " \
              "S101-115=#{Act1::FLAGS.map { |s| $game_switches[s] ? 1 : 0 }.join} badges=#{$player.badge_count rescue '?'}"
     end
 
@@ -452,7 +458,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       log("reboot ch1 walk boot ok; from=#{from.empty? ? 'NEW GAME' : from}")
       Graphics.transition(0)
       w_names                         # the installer's switch / variable names (System.rxdata in a shipped game)
-      if from.empty?
+      if from == "ch2"                # Chapter 1's end save, loaded as a player would
+        Game.load(SaveData.read_from_file(Act1::CHAIN_END))
+        $game_system.map_interpreter.setup(nil, 0) if $game_system.map_interpreter.running?
+        $map_factory.setup($game_map.map_id)
+        $game_player.center($game_player.x, $game_player.y)
+      elsif from.empty?
         Game.start_new                # PrismfallMaps.apply_start_position: the Dovetail's deck
         $game_switches[195] = true    # S195 REBOOT_ACT1: this save plays the reboot (see the header)
         $map_factory.setup($game_map.map_id)   # set the deck up again, now with the reboot's events
@@ -484,12 +495,19 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         it.setup(nil, 0)
       end
       w_run(30) { false }
-      order = %w[rb0 rb1 rb2 rb3 rb4]
-      start = from.empty? ? 0 : order.index(from)
-      upto = ENV["ACT1_UNTIL"].to_s          # ACT1_UNTIL=ch1c: stop after that stretch (a partial walk; no chain save)
+      order = %w[rb0 rb1 rb2 rb3 rb4 rb5 rb6 rb7 rb8]
+      start = from.empty? ? 0 : (from == "ch2" ? order.index("rb5") : order.index(from))
+      upto = ENV["ACT1_UNTIL"].to_s          # ACT1_UNTIL=rb4: stop after that stretch (Chapter 1 only)
       last = upto.empty? ? order.length - 1 : order.index(upto)
-      order[start..last].each { |c| send("w_#{c}") }
-      if !upto.empty?
+      order[start..last].each do |c|
+        send("w_#{c}")
+        next if c != "rb4" || !from.empty? || side?
+        log("RESULT REBOOT CH1 DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
+            "maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
+        ok = Game.save(Act1::CHAIN_END)   # only a walk from New Game writes the chain's end save (as a player saves)
+        log("RESULT chain save: #{Act1::CHAIN_END} saved=#{ok} #{w_state}")
+      end
+      if !upto.empty? && upto != "rb8"
         log("RESULT ACT I walked to the end of #{upto}: #{w_state} badges=#{Prismfall.badge_count} battles=#{Act1.battles.length} " \
             "choices=#{Act1.choices.length} maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
         w_run(60, 60) { true }
@@ -498,11 +516,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         log("done")
         return
       end
-      log("RESULT REBOOT CH1 DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
+      log("RESULT REBOOT CH2 DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
           "maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
-      if from.empty? && !side?        # only a walk from New Game writes the chain's end save (as a player saves)
-        ok = Game.save(Act1::CHAIN_END)
-        log("RESULT chain save: #{Act1::CHAIN_END} saved=#{ok} #{w_state}")
+      # Chapter 2's checkpoints (rb5-rb8) come from a walk that started at Chapter 1's end save, so a walk resumed from
+      # one of them is still one player's game
+      if (from.empty? || from == "ch2" || from =~ /\Arb[5-8]\z/) && !side? && ENV["RB_TESSA"].to_s.empty?
+        ok = Game.save(Act1::CHAIN2_END)
+        log("RESULT chain save: #{Act1::CHAIN2_END} saved=#{ok} #{w_state}")
       end
       w_run(60, 60) { true }
       self.auto = false
@@ -628,6 +648,85 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         w_do("RB Harbor Master", :use)
         w_want("#3 the storm-logs handed in, the Mystic Water") { pfm?(:sq03_storm_logs_done) && $bag.has?(:MYSTICWATER) }
       end
+    end
+
+    #--- Chapter 2: the Weavers' Road ---------------------------------------------------------------
+    def w_rb5
+      w_save("rb5")
+      w_go(541) if $game_map.map_id != 541
+      if side?
+        w_do("RB Salt-Pan Warden", :use)
+        w_want("#9 the salt-pans (TM03 Water Pulse)") { pfm?(:sq09_salt_pans_done) && $bag.has?(:TM03) }
+        if $bag.has?(:SALTMEREHARBOURKEY)        # :ch1_tide_stone :turned_in
+          w_do("RB Wreckers' cache", :here)
+          w_want("the wreckers' cache") { pfm?(:sq_wreckers_cache_opened) && $bag.has?(:HEARTSCALE) }
+        else
+          log("RESULT the wreckers' cache stays shut (no Harbour Office key: :ch1_tide_stone=#{Prismfall::Choices.get(:ch1_tide_stone).inspect})")
+        end
+      end
+      w_go(552)
+      if side?
+        w_do("RB Dye Merchant", :use)
+        w_want("#13 the snagged wagon (Shed Shell, TM89 U-turn)") { pfm?(:sq13_snagged_wagon_done) && $bag.has?(:SHEDSHELL) && $bag.has?(:TM89) }
+      end
+      w_go(540, 524)
+      w_do("RB Tamsin", :use)                     # the clearing's strips play her scene on the way in
+      w_want("Tamsin and Juno (#12 started)") { pfm?(:sq12_tamsin_met) }
+      3.times { |i| w_do("RB Brood #{i + 1}", :use) }
+      w_do("RB Tamsin", :use)
+      w_want("#12 the broods home, the Loomhouse open (V151 1)") do
+        $game_variables[151] >= 1 && $bag.has?(:SILVERPOWDER) && $bag.has?(:SUNSTONE)
+      end
+    end
+
+    #--- Briarwick: Reid at the gate, then the Loomhouse doors close ---------------------------------
+    def w_rb6
+      w_save("rb6")
+      w_go(120)
+      w_do("RB Briarwick gate 3", :here)
+      w_wait("Reid at the gate (V151 2)") { $game_variables[151] >= 2 }
+      w_go(130)
+      w_wait("Tessa's section: the shrine (V151 3)") { $game_variables[151] >= 3 && $game_map.map_id == 529 }
+      w_settle
+      w_want("playing as Tessa (Interlude 6)") { pf_interlude?(6) && $player.party.length == 4 }
+    end
+
+    #--- Tessa at the shrine: the ledger (unseen), or RB_TESSA=ambush --------------------------------
+    def w_rb7
+      w_save("rb7")
+      # either way the scene ends in the Loomhouse lobby (130): drive until the map changes
+      if ENV["RB_TESSA"] == "ambush"
+        w_drive("walk straight up to the shrine", want_map: [130]) { { [18, 7] => [:here, nil] } }
+      elsif ENV["RB_TESSA"] == "spotted"          # stand in the west patrol's lane until it turns and sees her
+        w_to(8, 22)
+        w_wait("spotted by the west patrol, the ambush, back in the lobby") { $game_map.map_id == 130 }
+      else
+        # Vex watches the shrine's column 20 (rows 10-12) and the patrols their own lanes (x 8, x 27): up the east
+        # side of the clearing, along row 12 east of her, onto the crate
+        w_to(22, 14)
+        w_to(22, 11)
+        w_drive("the ledger crate", want_map: [130]) { { [23, 10] => [:here, nil] } }
+      end
+      w_wait("back in the lobby (V151 4)") { $game_variables[151] >= 4 && $game_map.map_id == 130 && !pf_interlude? }
+      w_settle
+      w_want(":tessa_ch2 (#{ENV['RB_TESSA'] || 'ledger'})") do
+        Prismfall::Choices.get(:tessa_ch2) == (ENV["RB_TESSA"].to_s.empty? ? :ledger : :ambush)
+      end
+      w_want("the player's own name and party back") { $player.name == "Wren" && $player.party.none? { |pk| pk.level == 27 && pk.isSpecies?(:FLAAFFY) } }
+    end
+
+    #--- Gym 2, then Briarwick's north gate ----------------------------------------------------------
+    def w_rb8
+      w_save("rb8")
+      # Gym 2, the Canopy (puzzles/canopy.py: Joltik 1 > Joltik 2; the webs are walked by the router's throw model)
+      w_go(131)
+      w_do("Joltik 1")
+      w_do("Joltik 2")
+      w_do("Tamsin")
+      w_want("Gym 2 (badge 2, V151 5)") { $player.badge_count >= 2 && $game_variables[151] >= 5 }
+      w_go(130, 120)
+      w_do("RB Hoar Road gate 3", :here)
+      w_wait("the Hoar Road, Chapter 3 (V102 3)") { $game_variables[102] >= 3 }
     end
 
     # RB_SIDE=1: the side content too (#3, #5, #7, #8, J0, Octave #1); such a walk writes no chain save

@@ -740,3 +740,158 @@ events:
       sprite: NPC 06
       dir: left
   story: reboot_ch1
+- at:
+  - 1
+  - 9
+  name: RB Forest Cordon Guard 1
+  pages:
+  - commands:
+    - The Accord cordon seals the road into Gossamer Wood until the orchard and Saltmere business are settled.
+    - move:
+        route:
+        - dir_fix_on
+        - right
+        - dir_fix_off
+        wait: true
+        who: player
+    move: fixed
+    through: true
+    trigger: touch
+  - commands: []
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  type: event
+  story: reboot_ch2
+- at:
+  - 1
+  - 10
+  name: RB Forest Cordon Guard 2
+  pages:
+  - commands:
+    - The Accord cordon seals the road into Gossamer Wood until the orchard and Saltmere business are settled.
+    - move:
+        route:
+        - dir_fix_on
+        - right
+        - dir_fix_off
+        wait: true
+        who: player
+    move: fixed
+    through: true
+    trigger: touch
+  - commands: []
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  type: event
+  story: reboot_ch2
+- at:
+  - 1
+  - 11
+  name: RB Forest Cordon Guard 3
+  pages:
+  - commands:
+    - The Accord cordon seals the road into Gossamer Wood until the orchard and Saltmere business are settled.
+    - move:
+        route:
+        - dir_fix_on
+        - right
+        - dir_fix_off
+        wait: true
+        who: player
+    move: fixed
+    through: true
+    trigger: touch
+  - commands: []
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  type: event
+  story: reboot_ch2
+- at:
+  - 2
+  - 9
+  name: RB Forest-road cordon 1
+  pages:
+  - commands:
+    - (Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)
+    graphic:
+      tile: 18119
+    trigger: action
+  - commands: []
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  type: event
+  story: reboot_ch2
+- at:
+  - 2
+  - 10
+  name: RB Forest-road cordon 2
+  pages:
+  - commands:
+    - (Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)
+    graphic:
+      tile: 18119
+    trigger: action
+  - commands: []
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  type: event
+  story: reboot_ch2
+- at:
+  - 2
+  - 11
+  name: RB Forest-road cordon 3
+  pages:
+  - commands:
+    - (Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)
+    graphic:
+      tile: 18119
+    trigger: action
+  - commands: []
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  type: event
+  story: reboot_ch2
+- at:
+  - 6
+  - 11
+  name: RB Cordon Warden
+  pages:
+  - commands:
+    - 'Cordon Warden: Forest road''s shut. Agitated bug swarms across the timber trail—nobody walks it till Warden Tamsin
+      in Briarwick gives the all-clear.'
+    - 'Cordon Warden: Go round by the coast like everyone else. Saltmere, then the Weavers'' Road up the river. It''s two
+      days. It''s a nice two days.'
+    graphic:
+      dir: right
+      sprite: NPC 07
+    trigger: action
+  - commands:
+    - 'Cordon Warden: The nests settled back down overnight. Road''s open. Don''t ask me how. I just roll up tape.'
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    graphic:
+      dir: right
+      sprite: NPC 07
+    trigger: action
+  type: event
+  story: reboot_ch2

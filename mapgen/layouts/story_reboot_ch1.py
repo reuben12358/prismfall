@@ -217,7 +217,7 @@ def harbor_master():
                        [N('Harbor Master', "All four oilskins, dry enough to read! Old Bram's Lapras still sing off that south cove."),
                         N('Harbor Master', 'Take this Mystic Water—and keep an ear out whenever the sea-fog rolls past the headland.'),
                         S('pbReceiveItem(:MYSTICWATER)'), S('pfm_set(:sq03_storm_logs_done)')],
-                       [N('Harbor Master', "Still missing a few pages—check Lacecliff's tide-rock, Marram's dunes, and Saltmere's pier.")])])])]
+                       [N('Harbor Master', "Still missing pages—check Lacecliff's tide-rock after dark, Marram's dunes, and Saltmere's pier.")])])])]
     return [ev('RB Harbor Master', (44, 45), page(talk, 'NPC 06', 'up'))]
 
 

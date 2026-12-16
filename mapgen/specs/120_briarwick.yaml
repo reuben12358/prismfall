@@ -1452,3 +1452,663 @@ events:
     - script: pbSEPlay("Door exit", 55) rescue nil
     - The cottage door is latched. A bundle of dried lavender hangs from the iron handle.
   story: act1_overhaul
+- type: event
+  name: RB Loomhouse latch
+  at:
+  - 36
+  - 13
+  pages:
+  - commands:
+    - 'Loomhouse door: A note on the latch: "Shut till the silk-moth nests settle. I''m out in Gossamer Wood. —Warden Tamsin"'
+    - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Reid
+  at:
+  - 36
+  - 57
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: REID
+      dir: down
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 2
+  story: reboot_ch2
+- type: event
+  name: RB Briarwick Kid 1
+  at:
+  - 35
+  - 57
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: NPC 03
+      dir: right
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 2
+  story: reboot_ch2
+- type: event
+  name: RB Briarwick Kid 2
+  at:
+  - 37
+  - 57
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: NPC 08
+      dir: left
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 2
+  story: reboot_ch2
+- type: event
+  name: RB Briarwick gate 1
+  at:
+  - 33
+  - 60
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - 'Briarwick Kid: Four straight matches without even calling a switch?! Where''d you learn to battle like that?'
+    - '\pf[REID,happy]Reid: Ha—just keeping pace with my partners! Here, grab a Berry for your Caterpie, buddy.'
+    - move:
+        who: RB Briarwick Kid 1
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: false
+    - move:
+        who: RB Briarwick Kid 2
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - script: pfm_face("RB Reid", :player) rescue nil
+    - '\pf[REID,happy,exclaim,RB Reid]Reid: \PN! Perfect timing! Just finished sweeping a road-warm-up gauntlet in the square!'
+    - 'Reid: Got my whole squad rolling now—picked up Shinx, Buizel, and a stubborn Mudbray on the way up.'
+    - '\pf[REID,neutral]Reid: Look, before we both step into Tamsin''s Loomhouse—let''s run it back for real. Four-on-four!'
+    - 'Reid: No holding back this time. Show me what Dorian''s badge taught you!'
+    - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 2)
+      then:
+      - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
+      - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
+      else:
+      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - heal: true
+    - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
+    - move:
+        who: RB Reid
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - var:
+      - RB_CH2_STEP
+      - 2
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Briarwick gate 2
+  at:
+  - 34
+  - 60
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - 'Briarwick Kid: Four straight matches without even calling a switch?! Where''d you learn to battle like that?'
+    - '\pf[REID,happy]Reid: Ha—just keeping pace with my partners! Here, grab a Berry for your Caterpie, buddy.'
+    - move:
+        who: RB Briarwick Kid 1
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: false
+    - move:
+        who: RB Briarwick Kid 2
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - script: pfm_face("RB Reid", :player) rescue nil
+    - '\pf[REID,happy,exclaim,RB Reid]Reid: \PN! Perfect timing! Just finished sweeping a road-warm-up gauntlet in the square!'
+    - 'Reid: Got my whole squad rolling now—picked up Shinx, Buizel, and a stubborn Mudbray on the way up.'
+    - '\pf[REID,neutral]Reid: Look, before we both step into Tamsin''s Loomhouse—let''s run it back for real. Four-on-four!'
+    - 'Reid: No holding back this time. Show me what Dorian''s badge taught you!'
+    - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 2)
+      then:
+      - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
+      - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
+      else:
+      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - heal: true
+    - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
+    - move:
+        who: RB Reid
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - var:
+      - RB_CH2_STEP
+      - 2
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Briarwick gate 3
+  at:
+  - 35
+  - 60
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - 'Briarwick Kid: Four straight matches without even calling a switch?! Where''d you learn to battle like that?'
+    - '\pf[REID,happy]Reid: Ha—just keeping pace with my partners! Here, grab a Berry for your Caterpie, buddy.'
+    - move:
+        who: RB Briarwick Kid 1
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: false
+    - move:
+        who: RB Briarwick Kid 2
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - script: pfm_face("RB Reid", :player) rescue nil
+    - '\pf[REID,happy,exclaim,RB Reid]Reid: \PN! Perfect timing! Just finished sweeping a road-warm-up gauntlet in the square!'
+    - 'Reid: Got my whole squad rolling now—picked up Shinx, Buizel, and a stubborn Mudbray on the way up.'
+    - '\pf[REID,neutral]Reid: Look, before we both step into Tamsin''s Loomhouse—let''s run it back for real. Four-on-four!'
+    - 'Reid: No holding back this time. Show me what Dorian''s badge taught you!'
+    - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 2)
+      then:
+      - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
+      - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
+      else:
+      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - heal: true
+    - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
+    - move:
+        who: RB Reid
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - var:
+      - RB_CH2_STEP
+      - 2
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Briarwick gate 4
+  at:
+  - 36
+  - 60
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - 'Briarwick Kid: Four straight matches without even calling a switch?! Where''d you learn to battle like that?'
+    - '\pf[REID,happy]Reid: Ha—just keeping pace with my partners! Here, grab a Berry for your Caterpie, buddy.'
+    - move:
+        who: RB Briarwick Kid 1
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: false
+    - move:
+        who: RB Briarwick Kid 2
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - script: pfm_face("RB Reid", :player) rescue nil
+    - '\pf[REID,happy,exclaim,RB Reid]Reid: \PN! Perfect timing! Just finished sweeping a road-warm-up gauntlet in the square!'
+    - 'Reid: Got my whole squad rolling now—picked up Shinx, Buizel, and a stubborn Mudbray on the way up.'
+    - '\pf[REID,neutral]Reid: Look, before we both step into Tamsin''s Loomhouse—let''s run it back for real. Four-on-four!'
+    - 'Reid: No holding back this time. Show me what Dorian''s badge taught you!'
+    - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 2)
+      then:
+      - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
+      - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
+      else:
+      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - heal: true
+    - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
+    - move:
+        who: RB Reid
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - var:
+      - RB_CH2_STEP
+      - 2
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Briarwick gate 5
+  at:
+  - 37
+  - 60
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - 'Briarwick Kid: Four straight matches without even calling a switch?! Where''d you learn to battle like that?'
+    - '\pf[REID,happy]Reid: Ha—just keeping pace with my partners! Here, grab a Berry for your Caterpie, buddy.'
+    - move:
+        who: RB Briarwick Kid 1
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: false
+    - move:
+        who: RB Briarwick Kid 2
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - script: pfm_face("RB Reid", :player) rescue nil
+    - '\pf[REID,happy,exclaim,RB Reid]Reid: \PN! Perfect timing! Just finished sweeping a road-warm-up gauntlet in the square!'
+    - 'Reid: Got my whole squad rolling now—picked up Shinx, Buizel, and a stubborn Mudbray on the way up.'
+    - '\pf[REID,neutral]Reid: Look, before we both step into Tamsin''s Loomhouse—let''s run it back for real. Four-on-four!'
+    - 'Reid: No holding back this time. Show me what Dorian''s badge taught you!'
+    - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 2)
+      then:
+      - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
+      - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
+      else:
+      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - heal: true
+    - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
+    - move:
+        who: RB Reid
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - var:
+      - RB_CH2_STEP
+      - 2
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Briarwick gate 6
+  at:
+  - 38
+  - 60
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - 'Briarwick Kid: Four straight matches without even calling a switch?! Where''d you learn to battle like that?'
+    - '\pf[REID,happy]Reid: Ha—just keeping pace with my partners! Here, grab a Berry for your Caterpie, buddy.'
+    - move:
+        who: RB Briarwick Kid 1
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: false
+    - move:
+        who: RB Briarwick Kid 2
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - script: pfm_face("RB Reid", :player) rescue nil
+    - '\pf[REID,happy,exclaim,RB Reid]Reid: \PN! Perfect timing! Just finished sweeping a road-warm-up gauntlet in the square!'
+    - 'Reid: Got my whole squad rolling now—picked up Shinx, Buizel, and a stubborn Mudbray on the way up.'
+    - '\pf[REID,neutral]Reid: Look, before we both step into Tamsin''s Loomhouse—let''s run it back for real. Four-on-four!'
+    - 'Reid: No holding back this time. Show me what Dorian''s badge taught you!'
+    - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 2)
+      then:
+      - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
+      - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
+      else:
+      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - heal: true
+    - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
+    - move:
+        who: RB Reid
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - up
+        - opacity: 0
+        wait: true
+    - var:
+      - RB_CH2_STEP
+      - 2
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 1
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Hoar Road gate 1
+  at:
+  - 51
+  - 1
+  pages:
+  - commands:
+    - 'Road Warden: The climb up Spinners'' Rise onto the Hoar Road stays closed until you hold Briarwick''s Badge.'
+    - 'Road Warden: Weather turns ugly past Frostwick Pass—Tamsin won''t sign off rookies who can''t hold a line.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 2'
+    - if: $game_variables[102] < 3
+      then:
+      - var:
+        - STORY_CHAPTER
+        - 3
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Hoar Road gate 2
+  at:
+  - 52
+  - 1
+  pages:
+  - commands:
+    - 'Road Warden: The climb up Spinners'' Rise onto the Hoar Road stays closed until you hold Briarwick''s Badge.'
+    - 'Road Warden: Weather turns ugly past Frostwick Pass—Tamsin won''t sign off rookies who can''t hold a line.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 2'
+    - if: $game_variables[102] < 3
+      then:
+      - var:
+        - STORY_CHAPTER
+        - 3
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Hoar Road gate 3
+  at:
+  - 53
+  - 1
+  pages:
+  - commands:
+    - 'Road Warden: The climb up Spinners'' Rise onto the Hoar Road stays closed until you hold Briarwick''s Badge.'
+    - 'Road Warden: Weather turns ugly past Frostwick Pass—Tamsin won''t sign off rookies who can''t hold a line.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 2'
+    - if: $game_variables[102] < 3
+      then:
+      - var:
+        - STORY_CHAPTER
+        - 3
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Hoar Road gate 4
+  at:
+  - 54
+  - 1
+  pages:
+  - commands:
+    - 'Road Warden: The climb up Spinners'' Rise onto the Hoar Road stays closed until you hold Briarwick''s Badge.'
+    - 'Road Warden: Weather turns ugly past Frostwick Pass—Tamsin won''t sign off rookies who can''t hold a line.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 2'
+    - if: $game_variables[102] < 3
+      then:
+      - var:
+        - STORY_CHAPTER
+        - 3
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Hoar Road gate 5
+  at:
+  - 55
+  - 1
+  pages:
+  - commands:
+    - 'Road Warden: The climb up Spinners'' Rise onto the Hoar Road stays closed until you hold Briarwick''s Badge.'
+    - 'Road Warden: Weather turns ugly past Frostwick Pass—Tamsin won''t sign off rookies who can''t hold a line.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 2'
+    - if: $game_variables[102] < 3
+      then:
+      - var:
+        - STORY_CHAPTER
+        - 3
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Hoar Road gate 6
+  at:
+  - 56
+  - 1
+  pages:
+  - commands:
+    - 'Road Warden: The climb up Spinners'' Rise onto the Hoar Road stays closed until you hold Briarwick''s Badge.'
+    - 'Road Warden: Weather turns ugly past Frostwick Pass—Tamsin won''t sign off rookies who can''t hold a line.'
+    trigger: action
+    move: fixed
+    graphic:
+      tile: 18119
+  - commands:
+    - comment: 'Condition: badges >= 2'
+    - if: $game_variables[102] < 3
+      then:
+      - var:
+        - STORY_CHAPTER
+        - 3
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Road Warden
+  at:
+  - 57
+  - 2
+  pages:
+  - commands:
+    - 'Road Warden: The climb up Spinners'' Rise onto the Hoar Road stays closed until you hold Briarwick''s Badge.'
+    - 'Road Warden: Weather turns ugly past Frostwick Pass—Tamsin won''t sign off rookies who can''t hold a line.'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: trainer_GENTLEMAN
+      dir: left
+  - commands:
+    - comment: 'Condition: badges >= 2'
+    - 'Road Warden: Badge Two—nice work! Gate to Spinners'' Rise is open.'
+    - 'Road Warden: Pack something warm; travellers say a freak spring hailstorm''s rolling down off Frostwick!'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: trainer_GENTLEMAN
+      dir: left
+  story: reboot_ch2

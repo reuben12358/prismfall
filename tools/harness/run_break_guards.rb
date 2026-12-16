@@ -398,6 +398,43 @@ check("the Windfall Row Heracross is a one-bar, uncatchable boss at 10",
 check("the Harbour Office key is a key item", GameData::Item.exists?(:SALTMEREHARBOURKEY) &&
       GameData::Item.get(:SALTMEREHARBOURKEY).is_key_item?) rescue check("the Harbour Office key is a key item", false, "no item data")
 
+# --- 11. Chapter 2 of the reboot (story_reboot_ch2.py, gen_loomhouse.py's lobby cut) -----------------------------------
+RB.act1 = true
+$player.badges = Array.new(18, false)
+$game_variables[151] = 4
+Prismfall.award_badge(2, false)
+check("Gym 2 on the reboot moves RB_CH2_STEP 4 -> 5 (Tessa's section played)", $game_variables[151] == 5)
+$game_variables[151] = 2
+$player.badges = Array.new(18, false)
+Prismfall.award_badge(2, false)
+check("  and not before Tessa's section (step 2 stays 2)", $game_variables[151] == 2)
+RB.act1 = false
+$game_variables[151] = 0
+$player.badges = Array.new(18, false)
+check("the Dyers' Ford Ariados is a one-bar, uncatchable boss at 27 on the ford's Meadow",
+      Prismfall::Bosses.exists?(:DYERS_ARIADOS) && Prismfall::Bosses.get(:DYERS_ARIADOS)[:level] == 27 &&
+        Prismfall::Bosses.resolve(Prismfall::Bosses.get(:DYERS_ARIADOS)[:catch]) == false &&
+        Prismfall::Bosses.get(:DYERS_ARIADOS)[:field] == :MEADOW)
+check("the salt-pans' wild pair has its helper; Tessa's card is defined once Cutscenes is there",
+      RB.respond_to?(:wild_pair) && RB.respond_to?(:define_cards))
+check("the reboot's Ch2 choice is registered (:tessa_ch2: :ambush / :ledger)",
+      Prismfall::Narrative::CHOICES[:tessa_ch2] && Prismfall::Narrative::CHOICES[:tessa_ch2][:values] == [:ambush, :ledger])
+rb_ev = lambda { |mid, name|
+  f = Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "*.yaml")].find { |x| File.basename(x).start_with?("#{mid}_") }
+  YAML.load_stream(File.read(f)).each { |d| next if !d.is_a?(Hash) || d["id"] != mid; return_ev = (d["events"] || []).find { |e| e["name"] == name }; return return_ev if return_ev }
+  nil
+}
+cordons = [[524, "RB Accord cordon 1"], [521, "RB Cordon Warden"], [521, "RB Forest Cordon Guard 2"]].map { |mid, n| rb_ev.call(mid, n) }
+check("the forest-road cordons (524, 521) open with Tamsin's all-clear (RB_CH2_STEP 1), not the old Glasswood (V105)",
+      cordons.all? { |e| e && e["pages"].any? { |pg| pg["cond"] == { "var" => ["RB_CH2_STEP", 1] } } &&
+                       e["pages"].none? { |pg| pg["cond"].to_s.include?("BRIARWICK_GLASSWOOD") } })
+check("  and the old companion Juno has no lines on them",
+      cordons.all? { |e| e["pages"].none? { |pg| (pg["commands"] || []).any? { |c| c.is_a?(String) && c.start_with?("\\pf[JUNO") } } })
+lobby = rb_ev.call(130, "RB Lobby cut to Tessa")
+check("the Loomhouse lobby opens Tessa's section at RB_CH2_STEP 2 (pf_interlude_start(6))",
+      lobby && lobby["pages"].any? { |pg| pg["trigger"] == "autorun" && pg["cond"] == { "var" => ["RB_CH2_STEP", 2] } &&
+                                         pg["commands"].to_s.include?("pf_interlude_start(6)") })
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

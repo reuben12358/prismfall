@@ -228,7 +228,7 @@ From the V122–V140 block reserved for per-chapter scene counters. Events page 
 | V142 | CH21_STEP | 0 = dawn · 1 = the Final won · 2 = the Coronation (`:ch21_crown`) · 3 = the Hijack (`:ch21_hand`) · 4 = the allies move · 5 = the tag battle · 6 = the hijacker beaten (`:ch21_reach_kestrel` between bars) · 7 = Arceus descends (`:ch21_spare_voss`) · 8 = Valen holds the Ring · 9 = the True Finale won (S159) · 10 = Valen's death · 11 = Arceus speaks (`:ch21_final`) · 12 = the ending runs (`story/40_SCRIPT_CH21.md`) |
 | V143 | PG_STEP | 0 = the morning after · 1 = the Registry opens (S270) · 2 = the lighthouse (Hesper) · 3 = Valen's memorial (Zygarde) · 4 = the Spire and the Gauntlet · 5 = Concord Zero begins (S269) (`story/41_SCRIPT_POSTGAME.md`) |
 | V150 | RB_CH1_STEP | Story reboot (Rev 2.1) Chapter 1 scene step: the build sheet `design/REBOOT_ACT1_BUILD.md`. Reserved until the Act I layers land |
-| V151 | RB_CH2_STEP | Story reboot Chapter 2 scene step (reserved, as V150) |
+| V151 | RB_CH2_STEP | Story reboot Chapter 2 scene step (`mapgen/layouts/story_reboot_ch2.py`): 0 the Weavers' Road, 1 Tamsin's broods home (the Loomhouse and the forest-road cordons open), 2 Reid beaten at the gate, 3 Tessa's section (Interlude 6), 4 back in the lobby, 5 Gym 2 (053's badge hook) |
 | V152 | RB_CH3_STEP | Story reboot Chapter 3 scene step (reserved, as V150) |
 | V153 | RB_CH4_STEP | Story reboot Chapter 4 scene step (reserved, as V150) |
 | V128 | SWEETROT_TAKEN | 0–3: Sweetrot offers accepted in Ch7 (the third acceptance is GO_SWEET_TOOTH; NARRATIVE_KEYS §10). Event state, not a choice |

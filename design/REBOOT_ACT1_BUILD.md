@@ -65,6 +65,11 @@ game. **Gemini writes the scenes; Claude builds them.**
 | 1.17 | 541 by the gate | Touch | Tessa's road check (optional) | `RIVAL_TESSA` 1 | |
 
 ### Chapter 2: the Weavers' Road, Briarwick, Tessa's section (cap 30)
+**Built 2026-12-16** from Gemini's script: `mapgen/layouts/story_reboot_ch2.py` (541, 552, 524, 521, 120, 529) and
+`mapgen/gen_loomhouse.py` (130's lobby cut to Tessa; 131's win skips the old loft on a reboot save), retired events in
+053's RETIRED (the old Briarwick arc, the Glasswood's Veil and cordons, the companion Juno's scenes), the Dyers' Ford
+Ariados in `Prismfall Bosses/120`, the salt-pans' pair in `Prismfall::Reboot.wild_pair`. Walked by the same walker, legs
+rb5-rb8 (`ACT1_FROM=ch2` starts from Chapter 1's end save). The table below is the plan it was built from.
 
 | # | Map | Trigger | Scene | Battle / choice | Replaces |
 |---|---|---|---|---|---|

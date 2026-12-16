@@ -85,6 +85,57 @@ events:
   - 7
   item: POTION
 - type: event
+  name: RB Lobby cut to Tessa
+  at:
+  - 10
+  - 13
+  pages:
+  - commands: []
+    through: true
+  - cond:
+      var:
+      - RB_CH2_STEP
+      - 2
+    trigger: autorun
+    through: true
+    commands:
+    - '\pf[REID,happy]Reid: Whoa, look at the silk rigs in here! I''m grabbing first warm-up mat—see you at the top, \PN!'
+    - tone:
+      - -255
+      - -255
+      - -255
+      - 0
+      - 20
+    - wait: 30
+    - script: pfm_card(:PF_RB_TESSA_CARD, "MEANWHILE — GOSSAMER WOOD", "TESSA")
+    - wait: 40
+    - if: pf_interlude_start(6)
+      then:
+      - var:
+        - RB_CH2_STEP
+        - 3
+      - transfer:
+          map: 524
+          x: 12
+          y: 7
+          dir: up
+      else:
+      - var:
+        - RB_CH2_STEP
+        - 4
+      - tone:
+        - 0
+        - 0
+        - 0
+        - 0
+        - 20
+  - cond:
+      var:
+      - RB_CH2_STEP
+      - 3
+    commands: []
+    through: true
+- type: event
   name: Tamsin (lobby)
   at:
   - 10
@@ -423,90 +474,99 @@ events:
       - '\pf[TAMSIN,happy]Tamsin: That''s allowed. Gran said a good web always leaves one way through, for the right one.
         I didn''t think I''d ever meet one.'
       - script: Prismfall.award_badge(pfm_gym(:LEADER_TAMSIN))
-      - (You open the Badge Case and set the badge beside Dorian's. The first note, then a second, higher, in tune with it.
-        The two hang in the air together.)
-      - '\pf[JUNO,shocked,shock]Juno: It''s doing a CHORD.'
-      - '\pf[TAMSIN,neutral]Tamsin: I don''t think they do that. ...Do they do that?'
-      - '\pf[JUNO,happy]Juno: It did one note in Saltmere! Dorian asked it to do it again and it wouldn''t!'
-      - '\pf[TAMSIN,deadpan]Tamsin: It''s a very sensible box.'
+      - if: '!(Prismfall::Reboot.act1? rescue false)'
+        then:
+        - (You open the Badge Case and set the badge beside Dorian's. The first note, then a second, higher, in tune with
+          it. The two hang in the air together.)
+        - '\pf[JUNO,shocked,shock]Juno: It''s doing a CHORD.'
+        - '\pf[TAMSIN,neutral]Tamsin: I don''t think they do that. ...Do they do that?'
+        - '\pf[JUNO,happy]Juno: It did one note in Saltmere! Dorian asked it to do it again and it wouldn''t!'
+        - '\pf[TAMSIN,deadpan]Tamsin: It''s a very sensible box.'
       - script: pbReceiveItem(:TM101)
       - '\pf[TAMSIN,neutral]Tamsin: Struggle Bug. Small threads still pull the loud ones down.'
       - '\pf[TAMSIN,neutral]Tamsin: That''s the Accord''s word that Pokémon up to level thirty-five will heed you. And the
         Cutter will give you Cut now. He''ll say no first. Wait for the second answer.'
-      - '\pf[TAMSIN,sad]Tamsin: \PN... could you come up to the loft? There''s something I should say to someone, and you''ve
-        an honest sort of silence.'
-      - tone:
-        - -255
-        - -255
-        - -255
-        - 0
-        - 12
-      - wait: 14
-      - tone:
-        - -30
-        - -20
-        - -10
-        - 30
-        - 12
-      - '(The Warden''s loft, high in the elder above the webs: a ledger open on a table, a contract with a gold sunburst
-        seal. Tamsin won''t sit.)'
-      - '\pf[TAMSIN,sad]Tamsin: That woman at the pylon. With the shears. She was right. I signed it.'
-      - 'Tamsin: Briarwick''s bankrupt. It has been for three years. Gran hid it. I found the accounts the week I buried her.'
-      - 'Tamsin: Meridian offered four hundred thousand for "stewardship rights". One pylon. Free light. I signed it by myself,
-        at night, so nobody would have to know how bad it was.'
-      - '\pf[TAMSIN,neutral]Tamsin: And it WORKS. That''s the thing. The looms ran till midnight for a week. Everyone was
-        so happy. Nobody had been happy since the funeral.'
-      - '\pf[TAMSIN,crying]Tamsin: And now the Glasswood''s walking up the survey line like it was invited. Fourteen moths
-        this week. I count them. I count them every morning.'
-      - '\pf[TAMSIN,sad]Tamsin: The man in Saltmere told everyone to ask their Warden. Nobody''s asked me yet. They''re all
-        too kind. The guild meets tonight.'
-      - 'Tamsin: Tell me what to do. Please. I''ve run out of thread.'
-      - if: pf_choice(:ch2_tamsin)
+      - if: (Prismfall::Reboot.act1? rescue false)
         then:
-        - (You've already given her your answer.)
+        - selfswitch:
+          - A
+          - true
         else:
-        - choices:
-          - Tell them the truth. I'll stand next to you.
-          - They deserve to know. If you won't say it, I will.
-          - It's your secret. I won't tell.
-          cancel: 0
-          branches:
-          - - script: pf_choose(:ch2_tamsin, :help_confess)
-            - '\pf[TAMSIN,shocked]Tamsin: Next to me. Not in front?'
-            - '\pf[TAMSIN,neutral]Tamsin: ...A thread holds because it''s twisted with others. I''ve had that on the SIGN.'
-            - '(That night, at the guild meeting, Tamsin speaks. Her voice cracks twice. Hett stands up first: "Then we sign
-              it WITH you, girl, and then we tear it up together." The contract is renegotiated: a smaller pylon, off the
-              grove.)'
-          - - script: pf_choose(:ch2_tamsin, :expose)
-            - '\pf[TAMSIN,panic]Tamsin: No— wait— not like—'
-            - (At the guild meeting you lay the contract on the table. Uproar. The looms stop. Tamsin stands very still, then
-              tears the contract in half herself, in front of them.)
-            - '\pf[TAMSIN,sad]Tamsin: I''m sorry. I''m so sorry. That''s the last time I''ll say it tonight.'
-          - - script: pf_choose(:ch2_tamsin, :keep_secret)
-            - '\pf[TAMSIN,sad]Tamsin: ...Thank you. I think. I''ll fix it quietly. I''ll find the money somewhere.'
-            - (No meeting. Within the week, the pylon is finished.)
-      - '\pf[TAMSIN,neutral]Tamsin: Whatever''s making the wood ring, it''s in Cocoonfall Hollow, at the Glasswood''s heart.
-        I can''t cross the Veil. Nobody can.'
-      - '\pf[JUNO,neutral,dots]Juno: ...They can.'
-      - '\pf[TAMSIN,shocked,shock]Tamsin: What?'
-      - '\pf[TAMSIN,neutral]Tamsin: Then take this. It was Gran''s shuttle. It''s only wood. But she never dropped a thread
-        while she held it.'
-      - if: GameData::Item.exists?(:MOTHERLOOMSSHUTTLE)
-        then:
-        - script: pbReceiveItem(:MOTHERLOOMSSHUTTLE)
-        else:
-        - \me[Key item get]You received MOTHER LOOM'S SHUTTLE!\nWorn smooth by fifty years of one hand.
-      - script: pfm_quest(:ringing_wood, "The Ringing Wood", "Get Cut from the Cutter, then cut through the Deepwood to Cocoonfall
-          Hollow.")
-      - tone:
-        - 0
-        - 0
-        - 0
-        - 0
-        - 20
-      - selfswitch:
-        - A
-        - true
+        - '\pf[TAMSIN,sad]Tamsin: \PN... could you come up to the loft? There''s something I should say to someone, and you''ve
+          an honest sort of silence.'
+        - tone:
+          - -255
+          - -255
+          - -255
+          - 0
+          - 12
+        - wait: 14
+        - tone:
+          - -30
+          - -20
+          - -10
+          - 30
+          - 12
+        - '(The Warden''s loft, high in the elder above the webs: a ledger open on a table, a contract with a gold sunburst
+          seal. Tamsin won''t sit.)'
+        - '\pf[TAMSIN,sad]Tamsin: That woman at the pylon. With the shears. She was right. I signed it.'
+        - 'Tamsin: Briarwick''s bankrupt. It has been for three years. Gran hid it. I found the accounts the week I buried
+          her.'
+        - 'Tamsin: Meridian offered four hundred thousand for "stewardship rights". One pylon. Free light. I signed it by
+          myself, at night, so nobody would have to know how bad it was.'
+        - '\pf[TAMSIN,neutral]Tamsin: And it WORKS. That''s the thing. The looms ran till midnight for a week. Everyone was
+          so happy. Nobody had been happy since the funeral.'
+        - '\pf[TAMSIN,crying]Tamsin: And now the Glasswood''s walking up the survey line like it was invited. Fourteen moths
+          this week. I count them. I count them every morning.'
+        - '\pf[TAMSIN,sad]Tamsin: The man in Saltmere told everyone to ask their Warden. Nobody''s asked me yet. They''re
+          all too kind. The guild meets tonight.'
+        - 'Tamsin: Tell me what to do. Please. I''ve run out of thread.'
+        - if: pf_choice(:ch2_tamsin)
+          then:
+          - (You've already given her your answer.)
+          else:
+          - choices:
+            - Tell them the truth. I'll stand next to you.
+            - They deserve to know. If you won't say it, I will.
+            - It's your secret. I won't tell.
+            cancel: 0
+            branches:
+            - - script: pf_choose(:ch2_tamsin, :help_confess)
+              - '\pf[TAMSIN,shocked]Tamsin: Next to me. Not in front?'
+              - '\pf[TAMSIN,neutral]Tamsin: ...A thread holds because it''s twisted with others. I''ve had that on the SIGN.'
+              - '(That night, at the guild meeting, Tamsin speaks. Her voice cracks twice. Hett stands up first: "Then we
+                sign it WITH you, girl, and then we tear it up together." The contract is renegotiated: a smaller pylon, off
+                the grove.)'
+            - - script: pf_choose(:ch2_tamsin, :expose)
+              - '\pf[TAMSIN,panic]Tamsin: No— wait— not like—'
+              - (At the guild meeting you lay the contract on the table. Uproar. The looms stop. Tamsin stands very still,
+                then tears the contract in half herself, in front of them.)
+              - '\pf[TAMSIN,sad]Tamsin: I''m sorry. I''m so sorry. That''s the last time I''ll say it tonight.'
+            - - script: pf_choose(:ch2_tamsin, :keep_secret)
+              - '\pf[TAMSIN,sad]Tamsin: ...Thank you. I think. I''ll fix it quietly. I''ll find the money somewhere.'
+              - (No meeting. Within the week, the pylon is finished.)
+        - '\pf[TAMSIN,neutral]Tamsin: Whatever''s making the wood ring, it''s in Cocoonfall Hollow, at the Glasswood''s heart.
+          I can''t cross the Veil. Nobody can.'
+        - '\pf[JUNO,neutral,dots]Juno: ...They can.'
+        - '\pf[TAMSIN,shocked,shock]Tamsin: What?'
+        - '\pf[TAMSIN,neutral]Tamsin: Then take this. It was Gran''s shuttle. It''s only wood. But she never dropped a thread
+          while she held it.'
+        - if: GameData::Item.exists?(:MOTHERLOOMSSHUTTLE)
+          then:
+          - script: pbReceiveItem(:MOTHERLOOMSSHUTTLE)
+          else:
+          - \me[Key item get]You received MOTHER LOOM'S SHUTTLE!\nWorn smooth by fifty years of one hand.
+        - script: pfm_quest(:ringing_wood, "The Ringing Wood", "Get Cut from the Cutter, then cut through the Deepwood to
+            Cocoonfall Hollow.")
+        - tone:
+          - 0
+          - 0
+          - 0
+          - 0
+          - 20
+        - selfswitch:
+          - A
+          - true
   - cond:
       self: A
     graphic:

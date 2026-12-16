@@ -654,3 +654,54 @@ events:
       var: [RB_CH1_STEP, 9]
     through: true
   story: reboot_ch1
+- type: event
+  name: RB Salt-Pan Warden
+  at: [28, 60]
+  pages:
+  - commands:
+    - if: pfm?(:sq09_salt_pans_done)
+      then: ['Salt-Pan Warden: Sluice is still running clear. Packet skipper''s already polishing the brass.']
+      else:
+      - 'Salt-Pan Warden: Hey—trainer! Sluice gates are jammed solid since yesterday''s squall!'
+      - 'Salt-Pan Warden: A wild Velmoran Drifloon and a foul-tempered Grimer moved right into the brine-chutes!'
+      - 'Salt-Pan Warden: Too riled up to catch—just drive ''em back out past the flats before the whole harvest sours!'
+      - {se: Cries/DRIFLOON}
+      - {script: 'pfm_set(:rb_salt_pans_won) if Prismfall::Reboot.wild_pair([[:DRIFLOON, 25, 1], [:GRIMER, 27, 0]], :BEACH)'}
+      - if: pfm?(:rb_salt_pans_won)
+        then:
+        - 'Salt-Pan Warden: Ha! Hear that rush? Sluice is clear!'
+        - 'Salt-Pan Warden: Take this Water Pulse TM—and tell the harbour master the Saltmere–Ebbmouth Coastal Packet can run again!'
+        - {script: 'pbReceiveItem(:TM03)'}
+        - 'Salt-Pan Warden: Packet skipper only sails once you''ve got Ebbmouth''s Badge Three, mind, so keep climbing!'
+        - {script: 'pfm_set(:sq09_salt_pans_done)'}
+        else:
+        - 'Salt-Pan Warden: Still in the chutes! Catch your breath and give ''em another go.'
+        - {heal: true}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+  story: reboot_ch2
+- type: event
+  name: RB Wreckers' cache
+  at: [4, 83]
+  pages:
+  - commands:
+    - if: $bag.has?(:SALTMEREHARBOURKEY)
+      then:
+      - {se: Door enter}
+      - The Saltmere Harbour Office Key clicks cleanly in the lock! Inside lie old wreckers' salvage goods.
+      - {se: item_get}
+      - {script: 'pbReceiveItem(:NUGGET)'}
+      - {script: 'pbReceiveItem(:RARECANDY)'}
+      - {script: 'pbReceiveItem(:HEARTSCALE)'}
+      - {script: 'pfm_set(:sq_wreckers_cache_opened)'}
+      - selfswitch: [A, true]
+      else: [A heavy brass padlock stamped "SALTMERE HARBOUR OFFICE." Won't budge without the dockmaster's key.]
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: [The strongbox hangs open. Nothing left but tar and sand.]
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: reboot_ch2

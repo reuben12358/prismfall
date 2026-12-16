@@ -43,391 +43,306 @@ tileset: 53
 events:
 - type: event
   name: Sluice stone red
-  at:
-  - 49
-  - 18
+  at: [49, 18]
   pages:
-  - graphic:
-      tile: 22847
+  - graphic: {tile: 22847}
     trigger: touch
     through: true
     commands:
-    - script: "v = $game_variables[602]\nif v < 4\n  if v == 0\n    $game_variables[602] = v + 1\n    pbSEPlay('Door exit')\
-        \ rescue nil\n    if v + 1 >= 3\n      $game_variables[602] = 4\n      pbMessage(_INTL('Clunk. Somewhere under the\
-        \ vats the sluice gate grinds open, and the white water runs free.'))\n      $game_map.need_refresh = true\n    end\n\
-        \  elsif v > 0\n    $game_variables[602] = 0\n    pbMessage(_INTL('The stones sink back. The sluice shudders and stays\
-        \ shut.'))\n  end\nend"
+    - {script: "v = $game_variables[602]\nif v < 4\n  if v == 0\n    $game_variables[602] = v + 1\n    pbSEPlay('Door exit') rescue nil\n    if v + 1 >= 3\n     \
+        \ $game_variables[602] = 4\n      pbMessage(_INTL('Clunk. Somewhere under the vats the sluice gate grinds open, and the white water runs free.'))\n      $game_map.need_refresh\
+        \ = true\n    end\n  elsif v > 0\n    $game_variables[602] = 0\n    pbMessage(_INTL('The stones sink back. The sluice shudders and stays shut.'))\n  end\n\
+        end"}
 - type: event
   name: Sluice stone blue
-  at:
-  - 51
-  - 18
+  at: [51, 18]
   pages:
-  - graphic:
-      tile: 22848
+  - graphic: {tile: 22848}
     trigger: touch
     through: true
     commands:
-    - script: "v = $game_variables[602]\nif v < 4\n  if v == 1\n    $game_variables[602] = v + 1\n    pbSEPlay('Door exit')\
-        \ rescue nil\n    if v + 1 >= 3\n      $game_variables[602] = 4\n      pbMessage(_INTL('Clunk. Somewhere under the\
-        \ vats the sluice gate grinds open, and the white water runs free.'))\n      $game_map.need_refresh = true\n    end\n\
-        \  elsif v > 0\n    $game_variables[602] = 0\n    pbMessage(_INTL('The stones sink back. The sluice shudders and stays\
-        \ shut.'))\n  end\nend"
+    - {script: "v = $game_variables[602]\nif v < 4\n  if v == 1\n    $game_variables[602] = v + 1\n    pbSEPlay('Door exit') rescue nil\n    if v + 1 >= 3\n     \
+        \ $game_variables[602] = 4\n      pbMessage(_INTL('Clunk. Somewhere under the vats the sluice gate grinds open, and the white water runs free.'))\n      $game_map.need_refresh\
+        \ = true\n    end\n  elsif v > 0\n    $game_variables[602] = 0\n    pbMessage(_INTL('The stones sink back. The sluice shudders and stays shut.'))\n  end\n\
+        end"}
 - type: event
   name: Sluice stone yellow
-  at:
-  - 53
-  - 18
+  at: [53, 18]
   pages:
-  - graphic:
-      tile: 22849
+  - graphic: {tile: 22849}
     trigger: touch
     through: true
     commands:
-    - script: "v = $game_variables[602]\nif v < 4\n  if v == 2\n    $game_variables[602] = v + 1\n    pbSEPlay('Door exit')\
-        \ rescue nil\n    if v + 1 >= 3\n      $game_variables[602] = 4\n      pbMessage(_INTL('Clunk. Somewhere under the\
-        \ vats the sluice gate grinds open, and the white water runs free.'))\n      $game_map.need_refresh = true\n    end\n\
-        \  elsif v > 0\n    $game_variables[602] = 0\n    pbMessage(_INTL('The stones sink back. The sluice shudders and stays\
-        \ shut.'))\n  end\nend"
+    - {script: "v = $game_variables[602]\nif v < 4\n  if v == 2\n    $game_variables[602] = v + 1\n    pbSEPlay('Door exit') rescue nil\n    if v + 1 >= 3\n     \
+        \ $game_variables[602] = 4\n      pbMessage(_INTL('Clunk. Somewhere under the vats the sluice gate grinds open, and the white water runs free.'))\n      $game_map.need_refresh\
+        \ = true\n    end\n  elsif v > 0\n    $game_variables[602] = 0\n    pbMessage(_INTL('The stones sink back. The sluice shudders and stays shut.'))\n  end\n\
+        end"}
 - type: event
   name: Culvert grate
-  at:
-  - 64
-  - 8
+  at: [64, 8]
   pages:
-  - graphic:
-      tile: 22719
+  - graphic: {tile: 22719}
     trigger: action
-    commands:
-    - A grate over the culvert where the white water comes down. It is chained to the sluice gate below.
+    commands: [A grate over the culvert where the white water comes down. It is chained to the sluice gate below.]
   - cond:
-      var:
-      - ROAD_SLUICE
-      - 4
+      var: [ROAD_SLUICE, 4]
     through: true
     commands: []
 - type: sign
   name: Road sign
-  at:
-  - 36
-  - 66
-  text: THE DYERS' FORD -- The Weavers' Road. Briarwick Dye-Works. Do not drink the river. Do not bathe in the river. Do not
-    stand in the red.
+  at: [36, 66]
+  text: THE DYERS' FORD -- The Weavers' Road. Briarwick Dye-Works. Do not drink the river. Do not bathe in the river. Do not stand in the red.
   post: false
 - type: event
   name: The Dyers' Ford
-  at:
-  - 40
-  - 46
+  at: [40, 46]
   pages:
   - trigger: touch
     commands:
-    - 'Below the three vat-sheds the River Selvedge runs in three bands: madder red, woad blue, weld yellow. Cloth dries on
-      lines across the road, so you walk under it as if down corridors.'
-    - '\pf[JUNO,happy]Juno: The Briarwick dyers wash their cloth here, so the river runs in three colors! There''s a fourth
-      band nobody''s allowed to dye. It''s just water. People leave ribbons for it.'
-    - selfswitch:
-      - A
-      - true
-  - cond:
-      self: A
+    - 'Below the three vat-sheds the River Selvedge runs in three bands: madder red, woad blue, weld yellow. Cloth dries on lines across the road, so you walk under
+      it as if down corridors.'
+    - '\pf[JUNO,happy]Juno: The Briarwick dyers wash their cloth here, so the river runs in three colors! There''s a fourth band nobody''s allowed to dye. It''s just
+      water. People leave ribbons for it.'
+    - selfswitch: [A, true]
+  - cond: {self: A}
     commands: []
 - type: event
   name: Meridian Surveyor
-  at:
-  - 43
-  - 27
+  at: [43, 27]
   pages:
-  - graphic:
-      sprite: trainer_SCIENTIST
-      dir: left
+  - graphic: {sprite: trainer_SCIENTIST, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Meridian Surveyor: Mind the orange flags. Survey line for the new Lattice. Straight up the river and through to the
-      wood.'
-    - 'Meridian Surveyor: Trees aren''t in the plan, but trees rarely are.'
+    commands: ['Meridian Surveyor: Mind the orange flags. Survey line for the new Lattice. Straight up the river and through to the wood.', 'Meridian Surveyor: Trees
+        aren''t in the plan, but trees rarely are.']
 - type: event
   name: Survey flag 1
-  at:
-  - 41
-  - 28
+  at: [41, 28]
   pages:
   - trigger: action
-    commands:
-    - An orange survey flag on a stake. MERIDIAN LATTICE - LINE 7.
-    - '\pf[JUNO,neutral]Juno: These go right toward the Glasswood. That''s...'
-    - She stops. Two nights ago a man in a mask asked a theater why nothing in Verdance ever rots.
-    - '\pf[JUNO,sad]Juno: ...That''s probably fine. Isn''t it?'
+    commands: [An orange survey flag on a stake. MERIDIAN LATTICE - LINE 7., '\pf[JUNO,neutral]Juno: These go right toward the Glasswood. That''s...', She stops.
+        Two nights ago a man in a mask asked a theater why nothing in Verdance ever rots., '\pf[JUNO,sad]Juno: ...That''s probably fine. Isn''t it?']
 - type: event
   name: Survey flag 2
-  at:
-  - 41
-  - 10
+  at: [41, 10]
   pages:
   - trigger: action
-    commands:
-    - An orange survey flag on a stake. MERIDIAN LATTICE - LINE 7.
+    commands: [An orange survey flag on a stake. MERIDIAN LATTICE - LINE 7.]
 - type: event
   name: Survey flag 3
-  at:
-  - 42
-  - 4
+  at: [42, 4]
   pages:
   - trigger: action
-    commands:
-    - An orange survey flag on a stake. MERIDIAN LATTICE - LINE 7.
+    commands: [An orange survey flag on a stake. MERIDIAN LATTICE - LINE 7.]
 - type: item
-  at:
-  - 43
-  - 3
+  at: [43, 3]
   item: ANTIDOTE
   hidden: true
   name: HiddenItem (base of the third flag)
 - type: trainer
-  at:
-  - 48
-  - 13
+  at: [48, 13]
   sight: 4
   dir: left
   sprite: trainer_PAINTER
-  trainer:
-  - PAINTER
-  - Morwenna
+  trainer: [PAINTER, Morwenna]
   intro: Red's my color! Red's everyone's color, eventually, if you work the madder vat.
   after: Look at my hands. They'll be red till Fallmorn.
 - type: trainer
-  at:
-  - 60
-  - 12
+  at: [60, 12]
   sight: 4
   dir: down
   sprite: trainer_PAINTER
-  trainer:
-  - PAINTER
-  - Ash
+  trainer: [PAINTER, Ash]
   intro: Woad blue. The Queen's Elowen green is woad and weld together. She's never paid for a yard of it.
   after: Bill her. Somebody bill her.
 - type: event
   name: Dye Foreman
-  at:
-  - 55
-  - 18
+  at: [55, 18]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: left
+  - graphic: {sprite: NPC 20, dir: left}
     trigger: action
     commands:
     - if: $game_variables[602] >= 4
-      then:
-      - 'Dye Foreman: You opened the sluice? In the right order? Which order was it?'
-      - You tell him. He hums it. He hums it wrong.
-      - 'Dye Foreman: Tell the bargee the cloth''s ready. She''ll row you down to Saltmere, she owes me.'
-      else:
-      - 'Dye Foreman: The sluice stones. Step them in the order I hum. Red, blue, yellow. No -- that''s blue, red, yellow.'
-      - 'Dye Foreman: I''ve been humming it wrong for thirty years and nobody''s told me. The river knows. Ask the river.'
+      then: ['Dye Foreman: You opened the sluice? In the right order? Which order was it?', You tell him. He hums it. He hums it wrong., 'Dye Foreman: Tell the bargee
+          the cloth''s ready. She''ll row you down to Saltmere, she owes me.']
+      else: ['Dye Foreman: The sluice stones. Step them in the order I hum. Red, blue, yellow. No -- that''s blue, red, yellow.', 'Dye Foreman: I''ve been humming
+          it wrong for thirty years and nobody''s told me. The river knows. Ask the river.']
 - type: event
   name: Smeargle owner
-  at:
-  - 24
-  - 62
+  at: [24, 62]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: down
+  - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - My Smeargle paints a mark on the boundary stone for every trainer who passes.
-    - Yours is... it's left yours blank. It's never done that.
+    commands: [My Smeargle paints a mark on the boundary stone for every trainer who passes., Yours is... it's left yours blank. It's never done that.]
 - type: event
   name: Smeargle
-  at:
-  - 25
-  - 63
+  at: [25, 63]
   pages:
-  - graphic:
-      sprite: Followers/SMEARGLE
-      dir: down
+  - graphic: {sprite: Followers/SMEARGLE, dir: down}
     trigger: action
     move: random
     commands:
-    - script: Pokemon.play_cry(:SMEARGLE, 0, 75, 100) rescue nil
+    - {script: 'Pokemon.play_cry(:SMEARGLE, 0, 75, 100) rescue nil'}
     - It looks at you, then at its brush, then at you. It puts the brush away.
 - type: event
   name: Boundary stone
-  at:
-  - 22
-  - 61
+  at: [22, 61]
   pages:
   - trigger: action
-    commands:
-    - A boundary stone painted with a hundred small marks in every colour. One square, near the bottom, is left blank.
+    commands: ['A boundary stone painted with a hundred small marks in every colour. One square, near the bottom, is left blank.']
 - type: event
   name: Shearer
-  at:
-  - 64
-  - 54
+  at: [64, 54]
   pages:
-  - graphic:
-      sprite: NPC 03
-      dir: down
+  - graphic: {sprite: NPC 03, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Briarwick's dyers, Saltmere's salt, Ferrow's fish. Every town in Elowen's got a thing the Plate gives it.
-    - We've got colors. Lovely colors. You can't eat them.
+    commands: ['Briarwick''s dyers, Saltmere''s salt, Ferrow''s fish. Every town in Elowen''s got a thing the Plate gives it.', We've got colors. Lovely colors. You
+        can't eat them.]
 - type: event
   name: Mareep
-  at:
-  - 62
-  - 56
+  at: [62, 56]
   pages:
-  - graphic:
-      sprite: Followers/MAREEP
-      dir: down
+  - graphic: {sprite: Followers/MAREEP, dir: down}
     trigger: action
     move: random
-    commands:
-    - Baa-zzt.
+    commands: [Baa-zzt.]
 - type: event
   name: 'Mareep '
-  at:
-  - 62
-  - 61
+  at: [62, 61]
   pages:
-  - graphic:
-      sprite: Followers/MAREEP
-      dir: down
+  - graphic: {sprite: Followers/MAREEP, dir: down}
     trigger: action
     move: random
-    commands:
-    - Baa.
+    commands: [Baa.]
 - type: event
   name: Shrine of the Fourth Colour
-  at:
-  - 64
-  - 27
+  at: [64, 27]
   pages:
   - trigger: action
-    commands:
-    - A plain white ribbon tied to a stake where the undyed white water meets the river. Dozens more are tied beside it.
-    - 'A card in a child''s hand: "for the color nobody gets".'
+    commands: [A plain white ribbon tied to a stake where the undyed white water meets the river. Dozens more are tied beside it., 'A card in a child''s hand: "for
+        the color nobody gets".']
 - type: event
   name: Hound shrine
-  at:
-  - 61
-  - 27
+  at: [61, 27]
   pages:
   - trigger: action
     commands:
-    - script: pf_trial_talk(:SHRINE_FORD)
+    - {script: 'pf_trial_talk(:SHRINE_FORD)'}
 - type: berry
-  at:
-  - 26
-  - 52
+  at: [26, 52]
   berry: PECHABERRY
 - type: event
   name: Fulling mill
-  at:
-  - 20
-  - 47
+  at: [20, 47]
   pages:
   - trigger: action
-    commands:
-    - 'THE FULLING MILL. Hammers the size of Snorlax beat the cloth soft. Not today: the wheel is waiting on the river.'
+    commands: ['THE FULLING MILL. Hammers the size of Snorlax beat the cloth soft. Not today: the wheel is waiting on the river.']
 - type: event
   name: Bargee
-  at:
-  - 72
-  - 26
+  at: [72, 26]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: down
+  - graphic: {sprite: NPC 25, dir: down}
     trigger: action
     commands:
     - if: $game_variables[602] >= 4
       then:
       - The foreman says the cloth's ready and you're the reason. Want a lift down to Saltmere? It's all downstream.
-      - choices:
-        - Ride the barge.
-        - Not yet.
+      - choices: [Ride the barge., Not yet.]
         cancel: 2
         branches:
-        - - se: Anim/Water1
+        - - {se: Anim/Water1}
           - You sit on the bolts of red and blue cloth. The Selvedge carries you down past the Saltings to the salt lake.
-          - tone:
-            - -255
-            - -255
-            - -255
-            - 0
-            - 12
-          - wait: 14
-          - transfer:
-              map: 140
-              x: 40
-              y: 61
-              dir: down
-          - tone:
-            - 0
-            - 0
-            - 0
-            - 0
-            - 12
-        - - I'll be here. The river's not going anywhere. Well. It is. But slowly.
-      else:
-      - Cloth barge to Saltmere. When the foreman's errand's done, I'll row you down. Till then I'm 'on my break'.
+          - tone: [-255, -255, -255, 0, 12]
+          - {wait: 14}
+          - transfer: {map: 140, x: 40, y: 61, dir: down}
+          - tone: [0, 0, 0, 0, 12]
+        - [I'll be here. The river's not going anywhere. Well. It is. But slowly.]
+      else: ['Cloth barge to Saltmere. When the foreman''s errand''s done, I''ll row you down. Till then I''m ''on my break''.']
 - type: event
   name: The Bleachfield
-  at:
-  - 60
-  - 3
+  at: [60, 3]
   pages:
   - trigger: action
-    commands:
-    - 'Through the culvert: a small meadow where the undyed water spreads out. Every flower is white. The air rings, very
-      faintly.'
+    commands: ['Through the culvert: a small meadow where the undyed water spreads out. Every flower is white. The air rings, very faintly.']
 - type: item
-  at:
-  - 57
-  - 3
+  at: [57, 3]
   item: TM44
 - type: item
-  at:
-  - 10
-  - 50
+  at: [10, 50]
   item: POTION
 - type: item
-  at:
-  - 69
-  - 45
+  at: [69, 45]
   item: SUPERPOTION
 - type: event
   name: Madder field
-  at:
-  - 12
-  - 58
+  at: [12, 58]
   pages:
   - trigger: action
-    commands:
-    - MADDER (red). The dyers grow their own colours. Please stay on the path. The path is also madder.
+    commands: [MADDER (red). The dyers grow their own colours. Please stay on the path. The path is also madder.]
 - type: event
   name: Woad field
-  at:
-  - 50
-  - 60
+  at: [50, 60]
   pages:
   - trigger: action
-    commands:
-    - WOAD (blue). Do not eat. Do not roll in. Do not let the Mareep roll in.
+    commands: [WOAD (blue). Do not eat. Do not roll in. Do not let the Mareep roll in.]
 - type: event
   name: Weld field
-  at:
-  - 30
-  - 68
+  at: [30, 68]
   pages:
   - trigger: action
-    commands:
-    - WELD (yellow). It looks like a weed because it is a weed. A very valuable weed.
+    commands: [WELD (yellow). It looks like a weed because it is a weed. A very valuable weed.]
+- type: event
+  name: RB Dye Merchant
+  at: [41, 30]
+  pages:
+  - commands:
+    - if: pfm?(:sq13_snagged_wagon_done)
+      then: ['Dye Merchant: Axle''s free and the indigo''s dry. Mind the willows on your way.']
+      else:
+      - 'Dye Merchant: Whole axle''s wrapped tight in fresh silk! Something big dropped straight out of the willows!'
+      - move:
+          who: RB Ford Ariados
+          route:
+          - {opacity: 255}
+          - jump: [0, 0]
+          wait: true
+      - {se: Cries/ARIADOS}
+      - {script: 'Prismfall::Bosses.wild_battle(:DYERS_ARIADOS)'}
+      - if: $game_variables[1] == 1
+        then:
+        - move:
+            who: RB Ford Ariados
+            route:
+            - jump: [0, -1]
+            - {opacity: 0}
+            wait: true
+        - 'Dye Merchant: Whew! Thought my indigo bolts were going straight into the river!'
+        - 'Dye Merchant: Take this Shed Shell and a U-turn TM—never know when a clean exit saves a whole match!'
+        - {script: 'pbReceiveItem(:SHEDSHELL)'}
+        - {script: 'pbReceiveItem(:TM89)'}
+        - {script: 'pfm_set(:sq13_snagged_wagon_done)'}
+        else:
+        - move:
+            who: RB Ford Ariados
+            route:
+            - {opacity: 0}
+            wait: true
+        - 'Dye Merchant: It''s back up in the boughs! Patch yourself up—it''ll drop again.'
+        - {heal: true}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: up}
+  story: reboot_ch2
+- type: event
+  name: RB Ford Ariados
+  at: [41, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ARIADOS, dir: down, opacity: 0}
+    through: true
+    step_anime: true
+  story: reboot_ch2

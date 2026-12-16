@@ -40,7 +40,29 @@ module Prismfall
       140 => ["Juno J1", "Kestrel", "Gate Warden", "North Gate bar 1", "North Gate bar 2", "North Gate bar 3",
               "North Gate bar 4", "North Gate bar 5", "North Gate bar 6", "Arrival (East Gate)", "Royal notice"],
       146 => ["Dorian at the breakwater", "Salt-caramel (Juno)"],
-      149 => ["The Quieted Tide Stone", "Dockworkers Standoff Marker"]
+      149 => ["The Quieted Tide Stone", "Dockworkers Standoff Marker"],
+      # Chapter 2 (story/51_REBOOT_SCRIPT_CH2.md, mapgen/layouts/story_reboot_ch2.py). The old Briarwick arc (the
+      # Meridian pylon, Thistle's night watch, the funeral, Tamsin in the square), the Glasswood (V105: the Veil, the
+      # Accord cordons it lifted) and the old companion Juno's scenes on the Weavers' Road. The cordons, the cache,
+      # the north gate and the shrine's placeholders come back as RB events.
+      541 => ["Wreckers' cache", "The Saltings"],
+      552 => ["The Dyers' Ford", "Meridian Surveyor", "Survey flag 1", "Survey flag 2", "Survey flag 3"],
+      540 => ["The Lea"],
+      521 => ["Forest Cordon Guard 1", "Forest Cordon Guard 2", "Forest Cordon Guard 3", "Forest-road cordon 1",
+              "Forest-road cordon 2", "Forest-road cordon 3", "Cordon Warden"],
+      524 => ["Kestrel", "Wood entry 1", "Wood entry 2", "Wood entry 3", "Wood entry 4", "Juno at the Veil 1",
+              "Juno at the Veil 2", "Juno at the Veil 3", "Accord cordon 1", "Accord cordon 2", "Accord cordon 3",
+              "Cordon notice"],
+      120 => ["Arrival", "Juno (arrival)", "Stage manager", "Tamsin (square)", "Pylon watch 1", "Pylon watch 2",
+              "Pylon watch 3", "Bereaved 1", "Bereaved 2", "Pallbearer Thistle", "Lattice pylon", "Meridian Linesman",
+              "Finch", "Hoar Road North Gate 1", "Hoar Road North Gate 2", "Hoar Road North Gate 3",
+              "Hoar Road North Gate 4", "Hoar Road North Gate 5", "Hoar Road North Gate 6"],
+      123 => ["Loft manager", "Tamsin (loft)", "Juno (loft)"],     # the Guildhall loft's copy of the old confession
+      130 => ["Tamsin (lobby)"],
+      131 => ["Juno"],
+      529 => ["Moss-Stone Woodland Shrine", "Resonance Cage West", "Resonance Cage East",
+              "Dropped Foundation Ledger Crate", "Patrol Route 1 Marker (West)", "Patrol Route 2 Marker (East)",
+              "Back to Gossamer Wood W", "Back to Gossamer Wood E"]
     }
 
     # The reboot's choice keys (PROPOSAL Rev 2.1 s12.1); the tallies (052) read them.
@@ -71,6 +93,38 @@ module Prismfall
 
     def self.octave_banked
       return ((PrismfallMaps.flags[:octave_bank] rescue nil) || {}).dup
+    end
+
+    # A wild pair that can't be caught (Ch2 #9, the salt-pans: Velmoran Drifloon + Grimer). Two Pokemon, so no bars
+    # before Act I ends; a double when the party can field two. pair: [[species, level, form], ...]. True on a win.
+    def self.wild_pair(pair, field = nil)
+      mons = pair.map do |sp, lv, form|
+        pk = Pokemon.new(sp, lv)
+        if form && form != 0
+          pk.form = form
+          pk.reset_moves
+        end
+        pk.calc_stats
+        pk
+      end
+      setBattleRule("double") if $player && $player.able_pokemon_count >= 2
+      setBattleRule("canLose")
+      setBattleRule("disablePokeBalls")
+      setBattleRule("field", field) if field
+      WildBattle.start(*mons, can_override: false)
+      return [1, 4].include?($game_variables[1])
+    end
+
+    # Ch2's black-screen card for Tessa's section (the script: "MEANWHILE - GOSSAMER WOOD" / "TESSA"). Defined late:
+    # the Cutscenes plugin may load after Core. Without it the lines show as messages (pfm_card).
+    def self.define_cards
+      return if @cards || !defined?(Prismfall::Cutscene) || !Prismfall::Cutscene.respond_to?(:define)
+      @cards = true
+      Prismfall::Cutscene.define(:PF_RB_TESSA_CARD) do
+        background :color, color: [0, 0, 0]
+        text "MEANWHILE \u2014 GOSSAMER WOOD"
+        title "TESSA"
+      end
     end
 
     def self.act1?
@@ -109,15 +163,20 @@ if defined?(Prismfall::Conditions::FUNCTIONS) && !Prismfall::Conditions::FUNCTIO
 end
 
 # Gym 1 (Dorian) ends Chapter 1's main line: RB_CH1_STEP 8 -> 9 (the Tide Stone choice made, the badge won).
+# Gym 2 (Tamsin) moves Chapter 2 on: RB_CH2_STEP 4 -> 5 (Tessa's section played, the badge won).
 EventHandlers.add(:prismfall_badge_awarded, :prismfall_story_reboot,
   proc { |n|
     next if !Prismfall::Reboot.act1? || !$game_variables
     $game_variables[150] = 9 if n == 1 && $game_variables[150] >= 8
+    $game_variables[151] = 5 if n == 2 && $game_variables[151] >= 4      # Gym 2 (Tamsin): Ch2 step 4 -> 5
   }
 )
 
 EventHandlers.add(:on_game_map_setup, :prismfall_story_reboot,
-  proc { |map_id, map, _tileset| Prismfall::Reboot.prune(map_id, map) }
+  proc { |map_id, map, _tileset|
+    Prismfall::Reboot.prune(map_id, map)
+    Prismfall::Reboot.define_cards
+  }
 )
 
 MenuHandlers.add(:debug_menu, :prismfall_story_reboot, {

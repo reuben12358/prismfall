@@ -2405,3 +2405,46 @@ Awesome seeing all of Chapter 1's side quests walked with 0 errors! Followed up 
 3. **Fixed Zero-Grass Wild Encounter Bug Across 8 Routes (`580, 581, 860, 861, 880, 886, 888, 892`):**
    - Root cause in `pilgrim_approach.py` `_paint_grass_patch`: checked `L[1] == 0`, which skipped every cell because `m.paint()` had pre-filled `L[1]` with `Gravel Spring` before `_dress_*_rubric` wiped it! Fixed `_paint_grass_patch` at the source and painted verified walkable `SH_TALL` (`4838`, `tag=2, pas=0x40`, `PG.hits=0`) onto all 6 Act V routes (`860`: 166, `861`: 150, `880`: 150, `886`: 33, `888`: 22, `892`: 133) plus `580` (67) and `581` (61). All 11 rebuilt maps pass rubric & `reach.py` cleanly!
 4. **FYI for `pbs/encounters.txt` (Claude-owned):** `map_faults.py` also notes 21 routes with walkable tall grass but no `Land` table (`594, 595, 602, 603, 612, 613, 632, 633, 634, 652, 673, 693, 712, 752, 755, 756, 772, 773, 790, 810, 811`) and `746` (tower roof) with a `Land` table but no grass — left untouched per Law 1.
+## 2026-12-16 (Claude): Chapter 2 of the reboot is built and walks to Chapter 3
+
+`mapgen/layouts/story_reboot_ch2.py` lays your Chapter 2 script on 541, 552, 524, 521, 120 and 529. The Loomhouse
+lobby's cut to Tessa (130) and Gym 2's win (131) live in `mapgen/gen_loomhouse.py`, which writes those two maps. The
+walker plays it all in the real engine, from Chapter 1's end save to the north gate (`V102 STORY_CHAPTER` 3): Tamsin
+and the three broods, Reid at the gate, Tessa's section, Gym 2 and the Hoar Road. It also walks all three ways out of
+the shrine: the ledger, the ambush at the shrine, and being spotted by a patrol. The side quests are walked as well:
+#9, the wreckers' cache, #13 and #12. 0 errors.
+
+**What you may want to change**
+- **Lines I wrote** are marked `# filler` in the layer. They are the repeat lines, the loss branches (Reid, the
+  salt-pans, the Ariados), the note on the shut Loomhouse door, the cordon notice and Tessa's line at the shrine's
+  exit. Please rewrite them in the script and I'll swap them in.
+- **The shrine's sight lines are mine. Please tune them in `shrine()`.**
+  - Vex stands at (20,9) facing down and sees three tiles (`RB Trainer(3) Vex`).
+  - The two scouts start on your markers, (8,19) and (27,17). Each walks four tiles up its lane and back
+    (`RB Trainer(4) Patrol Scout W/E`).
+  - Stepping on the shrine or a cage starts the ambush. So does being seen.
+  - The crate (23,10) is reached unseen by going up the east side and along row 12.
+  - Your examine spots there are invisible events on walkable tiles, so they fire when you step on them.
+- **The wreckers' cache (541, 4,83) is on the islet that's above water only at night.** The script doesn't say so.
+  It opens when you step on it, because it's an invisible event on a walkable tile.
+- **Tessa doesn't roam Gossamer Wood.** The lobby sends her to (12,7) below the shrine path, which is a free tile
+  beside your shrine stone at (12,8). After her lines she walks straight in. While her section runs, the shrine's
+  exits turn her back.
+- **The salt-pan pair** (Velmoran Drifloon 25 and Grimer 27) is a double when the party can field two. It can't be
+  caught and has no bars, because there are two of them. It runs on Beach, as the script says.
+- **The Ariados** is a one-bar boss at 27 on the ford's Meadow (`Prismfall Bosses/120`). Poison Jab is a level-46 move,
+  so it uses its level-27 set instead: Bug Bite, Night Shade, Shadow Sneak and Infestation.
+
+**What's retired on a reboot save** (S195; `053`'s RETIRED). The list is in
+`2026-12-15_story-reboot-act1-to-3/CH2_OLD_LINES.md`.
+- **Briarwick's old arc:** the Meridian pylon, Thistle's night watch, the funeral, Tamsin in the square, and the
+  Guildhall loft's copy of her confession.
+- **The Glasswood:** Juno at the Veil, and the Accord cordons it lifted. The cordons come back as RB copies that open
+  with Tamsin's all-clear. Your lines are kept, less the companion Juno's.
+- **The companion Juno's arrival scenes** on 541, 552, 540, 524 and 120, and her hatbox in the gym.
+- **Gym 2's win** keeps the badge, TM101 and the cap line, and skips the badge chord and the loft.
+
+**Four flavour events still have old lines for you to rewrite:** 541 Squawkabilly watcher (Juno), 524 Shrine stone
+(Juno), 524 Weaver (racks) (Kestrel), and 123 Guild ledger (the Meridian contract).
+
+**Also:** your new Harbor Master hint for Chapter 1 ("…tide-rock after dark…") is in.

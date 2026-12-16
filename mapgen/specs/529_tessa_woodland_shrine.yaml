@@ -72,3 +72,562 @@ events:
     move: fixed
     commands: ['Patrol loop 2 lane (east hiding alcove directly right at [30, 17]).']
     through: true
+- type: event
+  name: RB Shrine surveillance
+  at: [19, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - tone: [0, 0, 0, 0, 16]
+    - {wait: 16}
+    - '\pf[ILANA,neutral]Ilana: Reading holds steady at thirty-eight percent. Clean harmonic across the Insect Plate spur.'
+    - '\pf[VEX,angry]Vex: Great. Can we pack the noisy toys before some Gym brat wanders off the trail?'
+    - '\pf[ILANA,happy]Ilana: Patience, Vex. We''re only testing the harmonic before the Lumen Exhibition pull.'
+    - 'Ilana: Once Lumen''s Zap Plate drops, nobody in Elowen will care about a dozen spooked moths.'
+    - '\pf[VEX,smug]Vex: Whatever pays. Tell the patrols to sweep the lower bend—I smell wet boots.'
+    - '\pf[TESSA,shocked]Tessa: ...Lumen Exhibition? Zap Plate? What are they—'
+    - '\pf[TESSA,neutral]Tessa: Two patrols on the bend. And a shipping crate sitting wide open by the east stone.'
+    - 'Tessa: I can sneak past the sightlines and lift that ledger—or walk straight up and smash those cages myself.'
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: reboot_ch2
+- type: event
+  name: RB Ilana
+  at: [17, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
+    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
+    - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
+    - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
+    - {se: Cries/MILOTIC}
+    - move:
+        who: RB Ilana
+        route:
+        - through_on
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[VEX,smug]Vex: You heard the lady, red scarf. Nobody asked you to play ranger today.'
+    - 'Vex: Let''s see how loud you talk once my crew''s done with you!'
+    - {script: 'pf_choose(:tessa_ch2, :ambush)'}
+    - if: setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 1)
+      then:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,angry]Vex: Tch—brave. Stupid, but brave. We''ll remember your face, red scarf!'
+      else:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,smug]Vex: Ha! All mouth and no—hey! My rig! The cage blew!'
+      - '\pf[VEX,angry]Vex: Forget the kid, grab the broken coils before the Wardens hear!'
+    - move:
+        who: RB Trainer(3) Vex
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[TESSA,serious]Tessa: ...Tailored coat. Milotic. Lumen Exhibition.'
+    - 'Tessa: Fine. Remember my face all you want. I sure as hell won''t forget yours.'
+    - tone: [-255, -255, -255, 0, 20]
+    - {wait: 24}
+    - {script: pf_interlude_end}
+    - transfer: {map: 130, x: 9, y: 13, dir: up}
+    - var: [RB_CH2_STEP, 4]
+    - {wait: 10}
+    - tone: [0, 0, 0, 0, 20]
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILANA, dir: up}
+    cond:
+      var: [RB_CH2_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 4]
+  story: reboot_ch2
+- type: event
+  name: RB Trainer(3) Vex
+  at: [20, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pbNoticePlayer(get_self)}
+    - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
+    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
+    - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
+    - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
+    - {se: Cries/MILOTIC}
+    - move:
+        who: RB Ilana
+        route:
+        - through_on
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[VEX,smug]Vex: You heard the lady, red scarf. Nobody asked you to play ranger today.'
+    - 'Vex: Let''s see how loud you talk once my crew''s done with you!'
+    - {script: 'pf_choose(:tessa_ch2, :ambush)'}
+    - if: setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 1)
+      then:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,angry]Vex: Tch—brave. Stupid, but brave. We''ll remember your face, red scarf!'
+      else:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,smug]Vex: Ha! All mouth and no—hey! My rig! The cage blew!'
+      - '\pf[VEX,angry]Vex: Forget the kid, grab the broken coils before the Wardens hear!'
+    - move:
+        who: RB Trainer(3) Vex
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[TESSA,serious]Tessa: ...Tailored coat. Milotic. Lumen Exhibition.'
+    - 'Tessa: Fine. Remember my face all you want. I sure as hell won''t forget yours.'
+    - tone: [-255, -255, -255, 0, 20]
+    - {wait: 24}
+    - {script: pf_interlude_end}
+    - transfer: {map: 130, x: 9, y: 13, dir: up}
+    - var: [RB_CH2_STEP, 4]
+    - {wait: 10}
+    - tone: [0, 0, 0, 0, 20]
+    trigger: event_touch
+    move: fixed
+    graphic: {sprite: VEX, dir: down}
+    cond:
+      var: [RB_CH2_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 4]
+  story: reboot_ch2
+- type: event
+  name: RB Trainer(4) Patrol Scout W
+  at: [8, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pbNoticePlayer(get_self)}
+    - 'Patrol Scout: Hey! We''ve got a snoop in the ferns! Boss!'
+    - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
+    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
+    - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
+    - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
+    - {se: Cries/MILOTIC}
+    - move:
+        who: RB Ilana
+        route:
+        - through_on
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[VEX,smug]Vex: You heard the lady, red scarf. Nobody asked you to play ranger today.'
+    - 'Vex: Let''s see how loud you talk once my crew''s done with you!'
+    - {script: 'pf_choose(:tessa_ch2, :ambush)'}
+    - if: setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 1)
+      then:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,angry]Vex: Tch—brave. Stupid, but brave. We''ll remember your face, red scarf!'
+      else:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,smug]Vex: Ha! All mouth and no—hey! My rig! The cage blew!'
+      - '\pf[VEX,angry]Vex: Forget the kid, grab the broken coils before the Wardens hear!'
+    - move:
+        who: RB Trainer(3) Vex
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[TESSA,serious]Tessa: ...Tailored coat. Milotic. Lumen Exhibition.'
+    - 'Tessa: Fine. Remember my face all you want. I sure as hell won''t forget yours.'
+    - tone: [-255, -255, -255, 0, 20]
+    - {wait: 24}
+    - {script: pf_interlude_end}
+    - transfer: {map: 130, x: 9, y: 13, dir: up}
+    - var: [RB_CH2_STEP, 4]
+    - {wait: 10}
+    - tone: [0, 0, 0, 0, 20]
+    trigger: event_touch
+    move: custom
+    graphic: {sprite: trainer_SCIENTIST, dir: up}
+    cond:
+      var: [RB_CH2_STEP, 3]
+    route: [up 4, wait 50, down 4, wait 50]
+    freq: 3
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 4]
+  story: reboot_ch2
+- type: event
+  name: RB Trainer(4) Patrol Scout E
+  at: [27, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pbNoticePlayer(get_self)}
+    - 'Patrol Scout: Hey! We''ve got a snoop in the ferns! Boss!'
+    - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
+    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
+    - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
+    - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
+    - {se: Cries/MILOTIC}
+    - move:
+        who: RB Ilana
+        route:
+        - through_on
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[VEX,smug]Vex: You heard the lady, red scarf. Nobody asked you to play ranger today.'
+    - 'Vex: Let''s see how loud you talk once my crew''s done with you!'
+    - {script: 'pf_choose(:tessa_ch2, :ambush)'}
+    - if: setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 1)
+      then:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,angry]Vex: Tch—brave. Stupid, but brave. We''ll remember your face, red scarf!'
+      else:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,smug]Vex: Ha! All mouth and no—hey! My rig! The cage blew!'
+      - '\pf[VEX,angry]Vex: Forget the kid, grab the broken coils before the Wardens hear!'
+    - move:
+        who: RB Trainer(3) Vex
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[TESSA,serious]Tessa: ...Tailored coat. Milotic. Lumen Exhibition.'
+    - 'Tessa: Fine. Remember my face all you want. I sure as hell won''t forget yours.'
+    - tone: [-255, -255, -255, 0, 20]
+    - {wait: 24}
+    - {script: pf_interlude_end}
+    - transfer: {map: 130, x: 9, y: 13, dir: up}
+    - var: [RB_CH2_STEP, 4]
+    - {wait: 10}
+    - tone: [0, 0, 0, 0, 20]
+    trigger: event_touch
+    move: custom
+    graphic: {sprite: trainer_SCIENTIST, dir: up}
+    cond:
+      var: [RB_CH2_STEP, 3]
+    route: [up 4, wait 50, down 4, wait 50]
+    freq: 3
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 4]
+  story: reboot_ch2
+- type: event
+  name: RB Shrine
+  at: [18, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
+    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
+    - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
+    - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
+    - {se: Cries/MILOTIC}
+    - move:
+        who: RB Ilana
+        route:
+        - through_on
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[VEX,smug]Vex: You heard the lady, red scarf. Nobody asked you to play ranger today.'
+    - 'Vex: Let''s see how loud you talk once my crew''s done with you!'
+    - {script: 'pf_choose(:tessa_ch2, :ambush)'}
+    - if: setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 1)
+      then:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,angry]Vex: Tch—brave. Stupid, but brave. We''ll remember your face, red scarf!'
+      else:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,smug]Vex: Ha! All mouth and no—hey! My rig! The cage blew!'
+      - '\pf[VEX,angry]Vex: Forget the kid, grab the broken coils before the Wardens hear!'
+    - move:
+        who: RB Trainer(3) Vex
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[TESSA,serious]Tessa: ...Tailored coat. Milotic. Lumen Exhibition.'
+    - 'Tessa: Fine. Remember my face all you want. I sure as hell won''t forget yours.'
+    - tone: [-255, -255, -255, 0, 20]
+    - {wait: 24}
+    - {script: pf_interlude_end}
+    - transfer: {map: 130, x: 9, y: 13, dir: up}
+    - var: [RB_CH2_STEP, 4]
+    - {wait: 10}
+    - tone: [0, 0, 0, 0, 20]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 4]
+  story: reboot_ch2
+- type: event
+  name: RB Cage West
+  at: [14, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
+    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
+    - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
+    - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
+    - {se: Cries/MILOTIC}
+    - move:
+        who: RB Ilana
+        route:
+        - through_on
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[VEX,smug]Vex: You heard the lady, red scarf. Nobody asked you to play ranger today.'
+    - 'Vex: Let''s see how loud you talk once my crew''s done with you!'
+    - {script: 'pf_choose(:tessa_ch2, :ambush)'}
+    - if: setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 1)
+      then:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,angry]Vex: Tch—brave. Stupid, but brave. We''ll remember your face, red scarf!'
+      else:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,smug]Vex: Ha! All mouth and no—hey! My rig! The cage blew!'
+      - '\pf[VEX,angry]Vex: Forget the kid, grab the broken coils before the Wardens hear!'
+    - move:
+        who: RB Trainer(3) Vex
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[TESSA,serious]Tessa: ...Tailored coat. Milotic. Lumen Exhibition.'
+    - 'Tessa: Fine. Remember my face all you want. I sure as hell won''t forget yours.'
+    - tone: [-255, -255, -255, 0, 20]
+    - {wait: 24}
+    - {script: pf_interlude_end}
+    - transfer: {map: 130, x: 9, y: 13, dir: up}
+    - var: [RB_CH2_STEP, 4]
+    - {wait: 10}
+    - tone: [0, 0, 0, 0, 20]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 4]
+  story: reboot_ch2
+- type: event
+  name: RB Cage East
+  at: [21, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
+    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
+    - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
+    - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
+    - {se: Cries/MILOTIC}
+    - move:
+        who: RB Ilana
+        route:
+        - through_on
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[VEX,smug]Vex: You heard the lady, red scarf. Nobody asked you to play ranger today.'
+    - 'Vex: Let''s see how loud you talk once my crew''s done with you!'
+    - {script: 'pf_choose(:tessa_ch2, :ambush)'}
+    - if: setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 1)
+      then:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,angry]Vex: Tch—brave. Stupid, but brave. We''ll remember your face, red scarf!'
+      else:
+      - {se: Anim/Thunderbolt}
+      - '\pf[VEX,smug]Vex: Ha! All mouth and no—hey! My rig! The cage blew!'
+      - '\pf[VEX,angry]Vex: Forget the kid, grab the broken coils before the Wardens hear!'
+    - move:
+        who: RB Trainer(3) Vex
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - '\pf[TESSA,serious]Tessa: ...Tailored coat. Milotic. Lumen Exhibition.'
+    - 'Tessa: Fine. Remember my face all you want. I sure as hell won''t forget yours.'
+    - tone: [-255, -255, -255, 0, 20]
+    - {wait: 24}
+    - {script: pf_interlude_end}
+    - transfer: {map: 130, x: 9, y: 13, dir: up}
+    - var: [RB_CH2_STEP, 4]
+    - {wait: 10}
+    - tone: [0, 0, 0, 0, 20]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 4]
+  story: reboot_ch2
+- type: event
+  name: RB Ledger crate
+  at: [23, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[TESSA,shocked]Tessa: ...Wait. I know that crest.'
+    - 'Tessa: That''s the Ecological Directorate seal. Director Orin Vey''s own foundation.'
+    - 'Tessa: Signed for three resonance rigs—shipped straight to Lumen City.'
+    - {script: 'pf_choose(:tessa_ch2, :ledger)'}
+    - '\pf[TESSA,serious]Tessa: Forget shouting at thugs in the dark. Paper doesn''t lie.'
+    - 'Tessa: Let''s get back to Briarwick before they realize this page is gone.'
+    - tone: [-255, -255, -255, 0, 20]
+    - {wait: 24}
+    - {script: pf_interlude_end}
+    - transfer: {map: 130, x: 9, y: 13, dir: up}
+    - var: [RB_CH2_STEP, 4]
+    - {wait: 10}
+    - tone: [0, 0, 0, 0, 20]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 4]
+  story: reboot_ch2
+- type: event
+  name: RB Back to Gossamer Wood W
+  at: [17, 29]
+  pages:
+  - commands:
+    - {se: Door exit}
+    - transfer: {map: 524, x: 12, y: 7, dir: down}
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - '\pf[TESSA,neutral]Tessa: Not yet. Whatever''s humming is up past that shrine.'
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 3]
+    through: true
+  - commands:
+    - {se: Door exit}
+    - transfer: {map: 524, x: 12, y: 7, dir: down}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 4]
+    through: true
+  story: reboot_ch2
+- type: event
+  name: RB Back to Gossamer Wood E
+  at: [18, 29]
+  pages:
+  - commands:
+    - {se: Door exit}
+    - transfer: {map: 524, x: 12, y: 7, dir: down}
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - '\pf[TESSA,neutral]Tessa: Not yet. Whatever''s humming is up past that shrine.'
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 3]
+    through: true
+  - commands:
+    - {se: Door exit}
+    - transfer: {map: 524, x: 12, y: 7, dir: down}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 4]
+    through: true
+  story: reboot_ch2

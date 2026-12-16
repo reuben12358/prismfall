@@ -133,14 +133,18 @@ def main():
         say('TAMSIN', 'shocked', "...It held, and you still came through it."),
         say('TAMSIN', 'happy', "That's allowed. Gran said a good web always leaves one way through, for the right one. I didn't think I'd ever meet one."),
         {'script': 'Prismfall.award_badge(pfm_gym(:LEADER_TAMSIN))'},
-        "(You open the Badge Case and set the badge beside Dorian's. The first note, then a second, higher, in tune with it. The two hang in the air together.)",
-        "\\pf[JUNO,shocked,shock]Juno: It's doing a CHORD.",
-        say('TAMSIN', 'neutral', "I don't think they do that. ...Do they do that?"),
-        say('JUNO', 'happy', "It did one note in Saltmere! Dorian asked it to do it again and it wouldn't!"),
-        say('TAMSIN', 'deadpan', "It's a very sensible box."),
+        # the story reboot (S195, story/51_REBOOT_SCRIPT_CH2.md 2.9): the badge, TM101 and the cap; Juno isn't in the
+        # gym and the loft (the Meridian contract, :ch2_tamsin) belongs to the old Briarwick arc
+        {'if': '!(Prismfall::Reboot.act1? rescue false)', 'then': [
+            "(You open the Badge Case and set the badge beside Dorian's. The first note, then a second, higher, in tune with it. The two hang in the air together.)",
+            "\\pf[JUNO,shocked,shock]Juno: It's doing a CHORD.",
+            say('TAMSIN', 'neutral', "I don't think they do that. ...Do they do that?"),
+            say('JUNO', 'happy', "It did one note in Saltmere! Dorian asked it to do it again and it wouldn't!"),
+            say('TAMSIN', 'deadpan', "It's a very sensible box.")]},
         {'script': 'pbReceiveItem(:TM101)'},
         say('TAMSIN', 'neutral', "Struggle Bug. Small threads still pull the loud ones down."),
-        say('TAMSIN', 'neutral', "That's the Accord's word that Pokémon up to level thirty-five will heed you. And the Cutter will give you Cut now. He'll say no first. Wait for the second answer."),
+        say('TAMSIN', 'neutral', "That's the Accord's word that Pokémon up to level thirty-five will heed you. And the Cutter will give you Cut now. He'll say no first. Wait for the second answer.")]
+    loft = [
         say('TAMSIN', 'sad', "\\PN... could you come up to the loft? There's something I should say to someone, and you've an honest sort of silence."),
         {'tone': [-255, -255, -255, 0, 12]}, {'wait': 14}, {'tone': [-30, -20, -10, 30, 12]},
         "(The Warden's loft, high in the elder above the webs: a ledger open on a table, a contract with a gold sunburst seal. Tamsin won't sit.)",
@@ -173,6 +177,7 @@ def main():
          'else': ["\\me[Key item get]You received MOTHER LOOM'S SHUTTLE!\\nWorn smooth by fifty years of one hand."]},
         {'script': 'pfm_quest(:ringing_wood, "The Ringing Wood", "Get Cut from the Cutter, then cut through the Deepwood to Cocoonfall Hollow.")'},
         {'tone': [0, 0, 0, 0, 20]}, {'selfswitch': ['A', True]}]
+    win = win + [{'if': '(Prismfall::Reboot.act1? rescue false)', 'then': [{'selfswitch': ['A', True]}], 'else': loft}]
     tamsin_fight = [
         {'if': key(131, 'TRIED'), 'then': [say('TAMSIN', 'neutral', "Again? Good. I mean— sorry. I mean good.")], 'else': [
             "(Tamsin stands at the top of the hollow, among the webs. She has stopped fidgeting.)",
@@ -214,6 +219,21 @@ def main():
           sign('Apology card', A['card'], "A card pinned by the stair: \"The gym is UP. If a web throws you somewhere silly, the nets are soft. Sorry! — T.L.\""),
           sign('Portrait', A['portrait'], "A fierce old woman at a loom. Brass plate: \"Mother Loom, Warden AF 247–299. 'Twist it or lose it.'\""),
           {'type': 'item', 'at': list(A['item']), 'item': 'POTION'},
+          # the story reboot, Ch2 2.6 (story/51_REBOOT_SCRIPT_CH2.md): the doors close behind you and Reid; black screen,
+          # the card, and Tessa's section (pf_interlude_start(6)) opens in Gossamer Wood. "RB " events exist only on a
+          # reboot save (Prismfall::Reboot, Core 053); mapgen/layouts/story_reboot_ch2.py plays the rest.
+          {'type': 'event', 'name': 'RB Lobby cut to Tessa', 'at': [10, 13], 'pages': [
+              {'commands': [], 'through': True},
+              {'cond': {'var': ['RB_CH2_STEP', 2]}, 'trigger': 'autorun', 'through': True, 'commands': [
+                  say('REID', 'happy', "Whoa, look at the silk rigs in here! I'm grabbing first warm-up mat—see you at the top, \\PN!"),
+                  {'tone': [-255, -255, -255, 0, 20]}, {'wait': 30},
+                  {'script': 'pfm_card(:PF_RB_TESSA_CARD, "MEANWHILE \u2014 GOSSAMER WOOD", "TESSA")'},
+                  {'wait': 40},
+                  {'if': 'pf_interlude_start(6)', 'then': [
+                      {'var': ['RB_CH2_STEP', 3]},
+                      {'transfer': {'map': 524, 'x': 12, 'y': 7, 'dir': 'up'}}],
+                   'else': [{'var': ['RB_CH2_STEP', 4]}, {'tone': [0, 0, 0, 0, 20]}]}]},
+              {'cond': {'var': ['RB_CH2_STEP', 3]}, 'commands': [], 'through': True}]},
           {'type': 'event', 'name': 'Tamsin (lobby)', 'at': list(A['tamsin']), 'pages': [
               {'graphic': {'sprite': 'trainer_LASS', 'dir': 'down'}, 'commands': spiral},
               {'cond': {'self': 'A'}}]},
