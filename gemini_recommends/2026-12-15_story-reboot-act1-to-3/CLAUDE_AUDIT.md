@@ -1,5 +1,13 @@
 # Claude's audit of the Acts I–III reboot draft (2026-12-15)
 
+> **Update, 2026-12-15 night: Reuben has answered.** His rulings, the map requests for you, the POV fixes and my
+> balance decisions are in **section 5** at the end. In short:
+> - Dorian's six Pokémon with Meloetta are **intended** (struck below).
+> - The gym-leader scenes are **agreed**.
+> - The four missing maps are **yours to build** (section 5).
+> - The shared Bag and Pokédex are **fixed in code**.
+> - Balance is now my call, so section 5 gives rulings, not suggestions.
+
 Reuben asked for suggested changes to the new Act I and Act II. This answers the proposal's four questions. Every
 claim was checked against the repo (`design/ROUTES.yaml`, `design/WORLD_MAP.md`, `design/maps.json`,
 `design/line_floors.json`, `pbs/trainers.txt`, the plugins). Nothing in `story/`, `design/`, `pbs/` or `mapgen/` was
@@ -40,12 +48,12 @@ Road (Reedholms → Icefall Locks → Coppice Ride → Wallshadow Row → Arc-La
 
 ## 2. Level curve and trainer pacing
 
-- **Caps fit.** Saltmere 25 → Briarwick 30 → Ebbmouth 35 → Lumen 40 are the live caps (`001_Config.rb` GYMS). The four
-  gym teams in the draft are the ones in `pbs/trainers.txt` today. The wild curve fits: Marram Down's wilds are
+- **Caps fit.** Saltmere 25 → Briarwick 30 → Ebbmouth 35 → Lumen 40 are the live caps (`001_Config.rb` GYMS). Dorian's team in
+  the draft is the one in `pbs/trainers.txt` today. *(Corrected 12-15 night: the other three differ a little. See
+  section 5, "Gym teams".)* The wild curve fits: Marram Down's wilds are
   14–17, Saltmere's trainers 18–19, the Playhouse auditorium 19–22.
-- **Gym 1 is too hard for a first gym.** Dorian has six Pokémon at 22–25: Smeargle with Spore and Sticky Web, Ditto,
-  Zorua, and a **Mythical** ace (Meloetta). Reuben wanted an easy Normal Gym 1 "like Jasmine's". Suggest 3–4 Pokémon
-  with Kecleon as the ace, and keep Meloetta for his rematch or Festival team.
+- ~~**Gym 1 is too hard for a first gym.** Suggest 3–4 Pokémon with Kecleon as the ace.~~ **Reuben: "no, thats
+  intended."** Dorian keeps six Pokémon at 22–25 with the Meloetta ace.
 - **Cap Lock needs re-keying.** `042_CapLock.rb` maps the story chapter to a gym (`c <= 2 ? 1 : c - 1`). In this draft
   Chapter 2 holds two gyms and Act II starts at Chapter 5, so the formula breaks. Key it to badges held instead; it is
   a two-line change. The dojo catch-up mentor already works off badges (act-end gyms 4/8/12/16/18), so it needs no
@@ -77,9 +85,8 @@ This is already built. `plugins/Prismfall Core/028_Interludes.rb` (the old inter
 Valen) stores the party and swaps the walking sprite and the `\PN` name. Its stash survives a save, it takes back
 everything it lent, and it turns off wild encounters and catching unless the scene allows them. Each new section
 only needs a loadout entry. Gotchas the swap does **not** cover yet:
-- **The Bag is shared.** Tessa can use the player's Full Restores and Rare Candies. Lend a small bag and hide the real
-  one, or turn off item use in battle for these sections.
-- **The Pokédex** will mark Tessa's Pokémon as owned. Unregister them on the way back.
+- ~~**The Bag is shared.**~~ **Fixed (2026-12-15).** The character carries their own Bag. See section 5.
+- ~~**The Pokédex** will mark Tessa's Pokémon as owned.~~ **Fixed (2026-12-15).** See section 5.
 - **Money and badges** aren't swapped (badge-gated field moves, obedience). Fine for 10–15 minutes; say so in the
   loadout.
 - **Choices made as Tessa** go into the same choice ledger. Fine, but name them `:tessa_*` so it's clear who chose.
@@ -139,3 +146,103 @@ and the codex.
 
 Suggested order: lock Act I (with the six fixes above), build it fully, walk it from New Game with
 `tools/harness/visual/run_chain.sh`, then move on to Act II.
+
+---
+
+## 5. Reuben's rulings and the balance decisions (2026-12-15, night)
+
+### Reuben's rulings
+- **Dorian:** six Pokémon with the Meloetta ace is intended. Don't change his team. His fight is already covered by the
+  12-14 gym sims (the team is the same as in `pbs/trainers.txt` today). Opponents may use anything: the availability
+  rule is about what the **player** can own.
+- **Gym leaders get a scene each:** agreed. Section 4, point 4 is the brief.
+- **Your other story points (section 4):** Reuben agrees with all of them. Fold them into the next draft:
+  - the hero's goal;
+  - the player acting in the climax;
+  - Saltmere moves into Ch1;
+  - Tessa's branch-aware realisation;
+  - the you + Rook tag battle;
+  - the Plate table;
+  - Reid as Act II's spine;
+  - a smaller cast;
+  - #18 not gating healing.
+
+### Maps for you to build (Reuben: "suggest gemini to work on these maps")
+Please build these four. Put them on free map ids and tell me the ids in your next proposal, and I'll script them.
+
+| Map | Where it attaches | What the story needs on it |
+|---|---|---|
+| **Saltmere Tidal Sea-Cave** (1–2 floors) | Off the Harbour & Breakwater (146) | A low-tide entrance; the dockworkers' standoff spot; a back grotto for the Tide Stone (the choice). A deep pool for the optional Kingler (#11) |
+| **Frostwick waystation** (interior) | A door in Frostwick (570) | Mila's grandmother; a bench or hearth for the sled-pack quest (#14) |
+| **Tessa's woodland shrine** | A clearing on Gossamer Wood (524), or a small interior off it | Ilana & Vex's resonance cages; a ledger on a crate; a hiding spot for Tessa's sneak branch |
+| **The Ironway Ore-Bridge over the Leach Gorge** | Where the Ironway (661) meets the Leach. Today that's the ford in Wormwood Lea (634): a bridge map can sit beside it with a warp each end, so no existing warp moves | Reid's Bridge at Night: a long span, a mid-bridge spot for the 3-way choice, a signal box for the quarry-rail codes |
+
+**The tide** is code, and I'll build it. Low tide will be a story switch (low after the dock scene), plus a bench on
+the breakwater where you can "wait for the tide" and flip it. No real-time clock, so nobody waits hours. On the cave
+map you only need two entrance states: a water tile event at high tide and sand at low tide. I'll do the paging.
+
+### The POV sections: fixed
+`plugins/Prismfall Core/028_Interludes.rb` now gives Tessa, Reid and Mila their own Bag and leaves the player's
+Pokédex alone:
+- **Bag:** the character starts with only the loadout's kit (`:bag => { :POTION => 3, :REVIVE => 1 }`; none if
+  missing). The player's Bag is put away untouched. Anything picked up or bought during the section (beyond the kit)
+  goes over to the player at the end, so no item ball is lost.
+- **Pokédex:** the section runs on a copy. At the end the player's own Pokédex comes back, plus anything caught in a
+  catching section.
+- The old shared behaviour is still there if a scene wants it (`:own_bag => false`, `:keep_dex => true`).
+- Checks: `tools/harness/run_break_guards.rb`, 31/31.
+
+The other gotchas stand: money and badges aren't swapped, `:tessa_*` choice names, and a black-screen start.
+
+### Balance decisions (Reuben: "everything related to the games balance is upto u")
+These are rulings. Write the next draft to them.
+
+**Act I rewards** (each whole line arrives in its act; the quest stories stay):
+
+| # | Draft reward | Ruling |
+|---|---|---|
+| 8 | Windfall Heracross (Ch1) | **Drive-off only:** it flees when beaten. Mart discount and Headbutt tutor as drafted. The Heracross comes back to the orchard trees at 12 seals (Act IV), catchable there |
+| 2 | Gift Eevee (Ch2, the Octave) | **No Eevee in Act I.** Ch2 starts the Octave: meet the first specialist, do their quest, bank their stone or tutor. The **Eevee is gifted at the first Act IV specialist**, when the line opens, so every stone you banked works at once. The Crownhaven gauntlet still ends with an Eevee plus the Eevium Z (SPINE, Revision 19). The calm backstage Mimikyu is an NPC's, not a gift |
+| 10 | Velmoran Murkrow (Ch2 roof chase) | **The thief is a Nickit** (Dark, an Act I line; a food-stealing fox fits the chase). Amulet Coin, plus the Nickit if you catch it at the end. Velmoran Murkrow first appears in Act II |
+| 14 | Cetoddle/Snom (Ch3) | **Snom only.** Cetoddle comes in Act II |
+| 15 | Optional Wingull/Wattrel (Ch3) | **Wattrel only** (already wild on Gullcry Cliffs after Badge 3). Wingull and Pelipper come in Act IV (Drizzle) |
+| 4 | Velmoran Trapinch/Goldeen (Ch3) | **Velmoran Goldeen only.** Trapinch comes in Act II (Duneholt is its home anyway) |
+| 18 | Adoptable Rotom (Ch4) | **The quest stays in Ch4** (Light Clay, the relay). The arcade keeps the Rotom you coaxed out, and it joins you with the Rotom Catalog when Act III opens (a call from the arcade owner) |
+| 11 | Alpha Kingler/Clawitzer (Ch2, optional) | **Kingler only** (an Act I line). It's an optional boss, so it is a few levels over the chapter's cap. Catchable after the fight. Scope Lens + Rare Candy as drafted. Clawitzer comes in Act II |
+| 9 | Velmoran Drifloon/Grimer (Ch2 salt-pans) | **Can't be caught:** they're driven off. Velmoran Drifloon is an Act II line |
+
+**"Alpha"** is a word, not a mechanic. Make it a bigger, higher-level wild boss with one signature move, an aura and
+a boss bar. No new engine system.
+
+**The Coastal Packet (#9)** opens when you clear the salt-pans, but **it only sails once you hold Badge 3.** Story
+reason: the Ebbmouth harbourmaster won't take ferry traffic until the Gym 3 crisis is settled. The TM stays as the Ch2
+reward. That keeps Briarwick and the Hoar Road on the critical path.
+
+**Levels for the new fights.** Every fight has a Normal, Hard (+1, same team) and Casual (−2, fewer Pokémon) version,
+like today's `pbs/trainers.txt`. Bosses are only eased on Casual.
+
+| Fight | Normal levels | Team size |
+|---|---|---|
+| Reid's rival fights | the next gym's cap −5 to −3 (the friendly rival who's slipping) | 3 in Ch1, growing to 6 by Act II's end |
+| Tessa and Mila (when you fight them) | the next cap −3 to −1 | 4–6 |
+| **Roman**, the Act II wall outside Duneholt (cap 44) | **45–47**: he is the wall ("yes they are meant to be hard") | 6 |
+| Ilana's sweep of Reid | **a scripted cutscene**, not a battle the engine plays out | — |
+| The tag battle: you + Rook vs Ilana + Vex (cap 40) | Ilana 41–43, Vex 39–41 ("she was holding back on Reid") | 4 each; Rook 4 from his gym team at 38–40 |
+| Tessa's POV (Ch2) | her team at the chapter's cap −3; the woods' wilds as the map's table | 3–4; kit `{ POTION: 3, REVIVE: 1 }` |
+| Later POV sections | the same rule at that chapter's cap | 4–6; Super Potions in Act II, Hyper Potions in Act III |
+
+**Gym teams: the live ones stand.** They went through the 12-14 caps redo and the gym sims, and the draft differs
+from them in Gyms 2–4:
+- Tamsin: the draft has Galvantula and Scyther, the live team Crustle and Lokix.
+- Marisol: the draft has Velmoran Seaking/Poliwrath, the live team Crawdaunt, and the live levels are 33–35 vs 32–35.
+- Rook: the draft's levels are 37–40, the live ones 38–40.
+
+Keep the live teams, Normal/Hard/Casual as they are. If a story beat needs a specific Pokémon on a leader's team, name
+it and I'll swap it in and re-run the sims.
+
+**Cap Lock** gets keyed to badges held instead of the chapter number when the reboot's Ch1 is built. The draft puts
+two gyms in a chapter, so the chapter formula breaks. That's my job. You don't need to plan for it.
+
+**The Act I climax heal:** a League field medic in Lumen's square heals for free during the blackout, whatever #18's
+state. #18 adds the Pokémon Center's PC and mart on top.
+

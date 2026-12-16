@@ -34,6 +34,18 @@
 # logged), and if nothing at all could be built the PC keeps a healed copy of
 # their own lead so the scene can still run.
 #
+# The Bag and the Pokedex are the PC's own (2026-12-15, Reuben: "fix them"):
+#   the Bag     the Interlude character carries their own, empty unless the loadout
+#               gives :bag => { :POTION => 3, ... }; the PC's Bag is put away and
+#               comes back untouched. Anything the character picked up or bought
+#               on the way (beyond the kit) is handed over to the PC at the end,
+#               so no item ball is lost from the world. :own_bag => false keeps
+#               the old behaviour (the PC's Bag, shared).
+#   the Pokedex the character's sightings don't count: the scene runs on a copy
+#               and the PC's Pokedex is put back at the end, plus anything caught
+#               (only with :can_catch), which stays with the PC. :keep_dex => true
+#               lets the scene's sightings stand.
+#
 # The stash is Prismfall.state.custom[:interlude], so saving mid-Interlude is
 # safe; on load a stash with V119 == 0 (a debug warp out of a scene) is put back.
 #===============================================================================
@@ -241,6 +253,20 @@ module Prismfall
           :encounters => ($game_system) ? $game_system.encounter_disabled : false,
           :menu       => ($game_system) ? $game_system.menu_disabled : false
         }
+        if cfg[:own_bag] != false && $bag
+          st[:bag] = $bag
+          st[:kit] = {}
+          $bag = PokemonBag.new
+          (cfg[:bag] || {}).each do |item, qty|
+            next if !GameData::Item.exists?(item)
+            $bag.add(item, qty.to_i)
+            st[:kit][GameData::Item.get(item).id] = qty.to_i
+          end
+        end
+        if !cfg[:keep_dex] && $player.pokedex
+          st[:dex] = $player.pokedex
+          $player.instance_variable_set(:@pokedex, Marshal.load(Marshal.dump(st[:dex])))
+        end
         Prismfall.state.custom[:interlude] = st
         $player.party = party
         $player.name = _INTL(cfg[:name]) if cfg[:name] && cfg[:rename] != false
@@ -278,6 +304,8 @@ module Prismfall
         extras = ($player.party || []).reject { |p| !p || st[:ids].include?(p.personalID) }
         $player.party = st[:party] || []
         $player.name = st[:name] if st[:name]
+        restore_bag(st)
+        restore_dex(st, extras)
         extras.each do |p|
           next if $player.party.include?(p)
           if !$player.party_full? then $player.party.push(p)
@@ -294,6 +322,43 @@ module Prismfall
         return true
       end
       alias stop finish
+
+      # The character's Bag goes; what they picked up or bought beyond their kit goes to the PC's Bag.
+      def restore_bag(st)
+        return if !st[:bag]
+        kit = st[:kit] || {}
+        handed = []
+        if $bag && $bag != st[:bag]
+          $bag.pockets.each do |pocket|
+            pocket.each do |entry|
+              item, qty = entry
+              extra = qty.to_i - kit[item].to_i
+              next if extra <= 0 || !GameData::Item.exists?(item)
+              st[:bag].add(item, extra)
+              handed << "#{item} x#{extra}"
+            end
+          end
+        end
+        $bag = st[:bag]
+        log("bag back; handed over: #{handed.join(', ')}") if !handed.empty?
+      rescue StandardError => e
+        $bag = st[:bag] if st[:bag]
+        log("restore_bag: #{e.class}: #{e.message}")
+      end
+
+      # The PC's own Pokedex comes back; only what the character caught (and the PC keeps) is entered in it.
+      def restore_dex(st, caught = [])
+        return if !st[:dex] || !$player
+        dex = st[:dex]
+        caught.each do |p|
+          next if !p || p.egg?
+          dex.register(p)
+          dex.set_owned(p.species)
+        end
+        $player.instance_variable_set(:@pokedex, dex)
+      rescue StandardError => e
+        log("restore_dex: #{e.class}: #{e.message}")
+      end
 
       def heal
         return false if !active?

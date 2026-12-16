@@ -5,7 +5,9 @@
 #    stops the event, and the event or common event that called it, before the next command; wins, canLose battles
 #    and draws/losses outside events change nothing.
 # 2. Interludes lend a team: its held items can't be taken into the PC's Bag, the PC's items can't be given to it,
-#    and anything that got across some other way is squared when the scene ends (028_Interludes.rb).
+#    and anything that got across some other way is squared when the scene ends (028_Interludes.rb). Since
+#    2026-12-15 the character also carries their own Bag (pickups come over to the PC) and the scene runs on a copy
+#    of the Pokedex.
 # 3. A sound a map plays that isn't in Audio/ falls back to the nearest stock sound (050_SoundFallbacks.rb).
 #===============================================================================
 load File.join(__dir__, "boot.rb")
@@ -117,21 +119,34 @@ $player.party = [own]
 $bag.clear if $bag.respond_to?(:clear)
 $bag.add(:LEFTOVERS, 1)
 $bag.add(:POTION, 3)
+pc_bag = $bag
+pc_dex = $player.pokedex
+pc_dex.register(:PIKACHU); pc_dex.set_owned(:PIKACHU)
 bag_before = { :LEFTOVERS => $bag.quantity(:LEFTOVERS), :SITRUSBERRY => $bag.quantity(:SITRUSBERRY), :POTION => $bag.quantity(:POTION) }
 ok = Prismfall::Interlude.start(2)
 lent = $player.party
 tre = lent.find { |p| p.species == :TREVENANT }
 check("Interlude II starts with Rowan's team (Trevenant holds a Sitrus Berry)", ok && tre && tre.item_id == :SITRUSBERRY,
       lent.map { |p| [p.species, p.item_id] }.inspect)
+# 2026-12-15 (Reuben: "fix them"): the character carries their own Bag and the scene's sightings don't reach the PC's Pokedex.
+check("the PC's Bag is put away: Rowan's own Bag is empty (no Leftovers, no Potions)",
+      !$bag.equal?(pc_bag) && $bag.quantity(:LEFTOVERS) == 0 && $bag.quantity(:POTION) == 0,
+      [$bag.equal?(pc_bag), $bag.quantity(:LEFTOVERS), $bag.quantity(:POTION)].inspect)
+check("  and the scene runs on a copy of the Pokedex (Pikachu still in it)",
+      !$player.pokedex.equal?(pc_dex) && $player.pokedex.owned?(:PIKACHU))
 sc = FakeItemScene.new
 took = pbTakeItemFromPokemon(tre, sc)
 check("taking a lent Pokemon's item is refused: it keeps it, the Bag gets nothing",
-      !took && tre.item_id == :SITRUSBERRY && $bag.quantity(:SITRUSBERRY) == bag_before[:SITRUSBERRY] && sc.said.size == 1,
+      !took && tre.item_id == :SITRUSBERRY && $bag.quantity(:SITRUSBERRY) == 0 && sc.said.size == 1,
       [took, tre.item_id, $bag.quantity(:SITRUSBERRY), sc.said].inspect)
 bare = lent.find { |p| !p.hasItem? }
+$bag.add(:LEFTOVERS, 1)                                # Rowan finds Leftovers on the way
 gave = bare ? pbGiveItemToPokemon(:LEFTOVERS, bare, sc, 0) : false
-check("giving the PC's item to a lent Pokemon is refused: the Leftovers stay in the Bag",
+check("giving an item to a lent Pokemon is refused: the Leftovers stay in the Bag",
       bare && !gave && !bare.hasItem? && $bag.quantity(:LEFTOVERS) == 1, [bare&.species, gave, $bag.quantity(:LEFTOVERS)].inspect)
+$bag.add(:RARECANDY, 2)                                # an item ball picked up during the scene
+$player.pokedex.register(:GENGAR)                      # a wild Gengar Rowan saw
+$player.pokedex.register(:TREVENANT); $player.pokedex.set_owned(:TREVENANT)
 # Something got across another way (a mod, an old menu): the end of the scene squares it.
 tre.item = nil
 $bag.add(:SITRUSBERRY)
@@ -140,15 +155,43 @@ if bare
   $bag.remove(:LEFTOVERS)
 end
 Prismfall::Interlude.finish
-check("at the end of the scene the Bag is as it was (taken Sitrus gone, given Leftovers back)",
-      $bag.quantity(:SITRUSBERRY) == bag_before[:SITRUSBERRY] && $bag.quantity(:LEFTOVERS) == bag_before[:LEFTOVERS] &&
-        $bag.quantity(:POTION) == bag_before[:POTION],
-      [$bag.quantity(:SITRUSBERRY), $bag.quantity(:LEFTOVERS), $bag.quantity(:POTION)].inspect)
+check("at the end of the scene the PC's own Bag is back, as it was plus the pickups (Rare Candy x2, Leftovers x1); " \
+      "the taken Sitrus went back to the Trevenant, not to the PC",
+      $bag.equal?(pc_bag) && $bag.quantity(:SITRUSBERRY) == bag_before[:SITRUSBERRY] &&
+        $bag.quantity(:LEFTOVERS) == bag_before[:LEFTOVERS] + 1 && $bag.quantity(:POTION) == bag_before[:POTION] &&
+        $bag.quantity(:RARECANDY) == 2,
+      [$bag.equal?(pc_bag), $bag.quantity(:SITRUSBERRY), $bag.quantity(:LEFTOVERS), $bag.quantity(:POTION), $bag.quantity(:RARECANDY)].inspect)
+check("  and the PC's own Pokedex is back: Pikachu owned, Rowan's Gengar not seen, his Trevenant not owned",
+      $player.pokedex.equal?(pc_dex) && pc_dex.owned?(:PIKACHU) && !pc_dex.seen?(:GENGAR) && !pc_dex.owned?(:TREVENANT),
+      [pc_dex.seen?(:GENGAR), pc_dex.owned?(:TREVENANT)].inspect)
 check("  and the PC has their own team back, Light Ball and all",
       $player.party.size == 1 && $player.party[0].equal?(own) && own.item_id == :LIGHTBALL)
 check("  the PC's own Pokemon was never a loaned one", !Prismfall::Interlude.loadout?(own))
 sc2 = FakeItemScene.new
 check("  and after the scene the PC can take items again", pbTakeItemFromPokemon(own, sc2) && $bag.quantity(:LIGHTBALL) == 1)
+# A kit: what the loadout gives is used up or goes back with the character; only pickups come over.
+Prismfall::Interlude.start(2, bag: { :POTION => 2, :REVIVE => 1 })
+kit_ok = $bag.quantity(:POTION) == 2 && $bag.quantity(:REVIVE) == 1
+$bag.remove(:POTION)
+Prismfall::Interlude.finish
+check("a loadout kit (2 Potions, a Revive) is the character's: none of it reaches the PC's Bag",
+      kit_ok && $bag.equal?(pc_bag) && $bag.quantity(:POTION) == bag_before[:POTION] && $bag.quantity(:REVIVE) == 0,
+      [kit_ok, $bag.quantity(:POTION), $bag.quantity(:REVIVE)].inspect)
+# Catching (only with :can_catch): the catch stays with the PC and is entered in the PC's Pokedex.
+Prismfall::Interlude.start(2, can_catch: true)
+caught = Pokemon.new(:ZUBAT, 12)
+$player.pokedex.register(caught); $player.pokedex.set_owned(:ZUBAT)
+$player.party.push(caught)
+Prismfall::Interlude.finish
+check("a Pokemon caught in a :can_catch scene stays with the PC and is owned in the PC's Pokedex",
+      $player.party.any? { |p| p.equal?(caught) } && pc_dex.owned?(:ZUBAT) && $player.pokedex.equal?(pc_dex),
+      [$player.party.map(&:species), pc_dex.owned?(:ZUBAT)].inspect)
+$player.party = [own]
+# The old shared-Bag behaviour on request.
+Prismfall::Interlude.start(2, own_bag: false, keep_dex: true)
+shared = $bag.equal?(pc_bag) && $player.pokedex.equal?(pc_dex)
+Prismfall::Interlude.finish
+check(":own_bag => false / :keep_dex => true keep the PC's Bag and Pokedex in the scene", shared)
 
 # --- 3. Sound fallbacks (050_SoundFallbacks.rb) -----------------------------------
 STOCK = ["Audio/ME/Pkmn healing", "Audio/SE/Anim/Teleport", "Audio/SE/Cries/CORSOLA", "Audio/SE/Door enter",

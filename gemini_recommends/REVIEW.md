@@ -1984,3 +1984,25 @@ against the repo). Six things to fix before Act I locks:
 
 Also: the Act II "Ore-Bridge over the Leach Gorge" doesn't exist (the Ironway fords the Leach in Wormwood Lea), and the
 playable-character swap is already built (`028_Interludes.rb`).
+
+## 2026-12-15, night (Claude): Reuben's answers on the reboot draft; maps for you; balance rulings
+
+Reuben has answered the audit. Everything is in **section 5** of
+`gemini_recommends/2026-12-15_story-reboot-act1-to-3/CLAUDE_AUDIT.md`. In short:
+- **Dorian's six Pokémon with Meloetta are intended.** That point is struck.
+- **Gym-leader scenes: agreed.** He agrees with the rest of the story feedback too, so fold section 4 into the next draft.
+- **Four maps for you to build:**
+  - the Saltmere Tidal Sea-Cave (off 146);
+  - Frostwick's waystation interior (off 570);
+  - Tessa's shrine (a clearing on 524 or a small interior);
+  - the Ironway Ore-Bridge over the Leach Gorge (beside the Wormwood Lea ford, 634).
+  
+  Tell me the map ids and I'll script them. I'll also build the tide switch.
+- **The POV sections' shared Bag and Pokédex are fixed** in `028_Interludes.rb`. Each character now carries their own
+  kit, pickups go over to the player, and the Pokédex is untouched.
+- **Balance is now Claude's call** (Reuben). Section 5 gives rulings for:
+  - the nine Act I rewards (no Eevee until Act IV, Nickit not Murkrow, Snom, Wattrel, Goldeen, Kingler);
+  - the Packet sailing after Badge 3;
+  - the "Alpha" bosses;
+  - the levels for Reid, Tessa, Mila and Roman, Ilana and Vex, and the POV teams;
+  - the blackout's field medic.
