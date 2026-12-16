@@ -52,7 +52,7 @@ MOVE: Harlan glances over his shoulder, calm and unhurried.
 (Player coaxes 3 giggling Rotom on Map 183 at [6, 4], [10, 4], [14, 6]; SE: Cries/ROTOM on each. The third Rotom hovers curiously beside your belt before zipping back to the main console.)
 [name: Arcade Floor Manager] Power's steady! Take this Light Clay—our PCs and Mart counters stay open right through the night!
 [name: Arcade Floor Manager] Funny—that third Rotom kept staring at your Pokédex.
-[name: Arcade Floor Manager] Leave your number; if it won't settle by Act Three, I'll call with a Rotom Catalog!
+[name: Arcade Floor Manager] Leave your number; if it still won't settle before the autumn Festival, I'll call with a Rotom Catalog!
 (Give LIGHTCLAY; set pfm_flag(:sq18_arcade_rotom_done). Restores PC & Mart during blackout; Rotom joins via phone call at Act III opening!)
 ```
 
@@ -250,7 +250,7 @@ SE: Fly
 (Both branches:)
 [portrait: TESSA, serious] Say nothing out loud—half this square is cheering for him right now.
 [name: Tessa] Nobody's going to believe four rookies without proof that holds up in Crownhaven.
-[portrait: TESSA, neutral] Next road west leads to Duneholt—where those strange Unown rubbings point.
+[portrait: TESSA, neutral] Next road west leads to Duneholt—straight where those Directorate shipping seals point.
 [name: Tessa] We keep climbing, find out why Orin's pulling these Plates, and refuse to let him write the ending.
 (Set V153 RB_CH4_STEP = 4.)
 ```

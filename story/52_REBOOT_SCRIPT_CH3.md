@@ -29,7 +29,7 @@ MOVE: Mila jogs out through the drift, grabs your sleeve, and pulls you straight
 [portrait: MILA, angry] "Low traffic volume," their letter said! Easy to say from a heated glass tower!
 [portrait: MILA, neutral] Sorry—didn't mean to shout your boots dry. What's your name, traveller?
 (Player gives name.)
-[portrait: MILA, happy] \PN! Good name. Look, Rimewood Path's socked in solid till sunrise—bunk's free tonight.
+[portrait: MILA, happy] ...\PN? Good name! Sounds like someone who doesn't freeze up in a blow. Look, Rimewood Path's socked in solid till sunrise—bunk's free tonight.
 [name: Mila] Rest your team by the fire. Soon as the wind drops at dawn, I've gotta check the ridge trail above town.
 [name: Mila] Heard a wild herd calling on the ledges before the hail—can't leave 'em boxed in by snowdrifts.
 > I'll come with you at dawn.

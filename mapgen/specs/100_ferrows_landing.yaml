@@ -1813,7 +1813,7 @@ events:
 - type: sign
   name: Lane sign
   post: false
-  text: ↑ Tidewatch Station (Prof. I. Larch) · → Strand Road & Saltmere (Gym 1) · ← Lighthouse (KEEP OUT!)
+  text: ↑ Larch Research Station · → Ferrymen's Mile & Saltmere (Gym 1) · ← Lighthouse (KEEP OUT!)
   at:
   - 28
   - 34
@@ -2230,7 +2230,7 @@ events:
     move: fixed
     commands:
     - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-    - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Tidewatch Station — climb the northeast
+    - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
       headland stairs right behind the Poké Mart.
   - cond:
       switch: CH1_STARTER_GOT
@@ -2256,7 +2256,7 @@ events:
       then:
       - script: pfm_face("North Exit Lookout", :player) rescue nil
       - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Tidewatch Station — climb the northeast
+      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
         headland stairs right behind the Poké Mart.
       - move:
           who: player
@@ -2284,7 +2284,7 @@ events:
       then:
       - script: pfm_face("North Exit Lookout", :player) rescue nil
       - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Tidewatch Station — climb the northeast
+      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
         headland stairs right behind the Poké Mart.
       - move:
           who: player
@@ -2312,7 +2312,7 @@ events:
       then:
       - script: pfm_face("North Exit Lookout", :player) rescue nil
       - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Tidewatch Station — climb the northeast
+      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
         headland stairs right behind the Poké Mart.
       - move:
           who: player
@@ -2340,7 +2340,7 @@ events:
       then:
       - script: pfm_face("North Exit Lookout", :player) rescue nil
       - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Tidewatch Station — climb the northeast
+      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
         headland stairs right behind the Poké Mart.
       - move:
           who: player
@@ -2368,7 +2368,7 @@ events:
       then:
       - script: pfm_face("North Exit Lookout", :player) rescue nil
       - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Tidewatch Station — climb the northeast
+      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
         headland stairs right behind the Poké Mart.
       - move:
           who: player
@@ -2395,7 +2395,7 @@ events:
     - if: '!$game_switches[103] || !$player || $player.party.length == 0'
       then:
       - Warden Kaito's Proving Ring is for trainers with a Pokémon partner.
-      - Visit Professor Larch at Tidewatch Station first — climb the northeast headland stairs behind the Poké Mart!
+      - Visit Professor Larch at Larch Research Station first — climb the northeast headland stairs behind the Poké Mart!
       - move:
           who: player
           route:
@@ -2418,7 +2418,7 @@ events:
 
     ↑ Town Plaza & Poké Mart
 
-    ↗ Tidewatch Research Station (Prof. Larch)'
+    ↗ Larch Research Station (Prof. Larch)'
   story: act1_overhaul
 - type: sign
   name: Headland Station Sign
@@ -2426,7 +2426,7 @@ events:
   - 43
   - 25
   post: true
-  text: '↗ TIDEWATCH RESEARCH STATION
+  text: '↗ LARCH RESEARCH STATION
 
     Climb the stone stairs ahead to meet Professor Larch.'
   story: act1_overhaul

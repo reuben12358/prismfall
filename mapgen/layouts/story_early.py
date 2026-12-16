@@ -481,7 +481,7 @@ add(100,
     # ---- signs, objects, hidden items
     sign('Town sign', "FERROW'S LANDING — Elowen's Door on the Sea. Pop. 212 and one lighthouse."),
     sign('Festival poster', '"THE FESTIVAL OF CHAMPIONS, AF 300. All Kingdoms. One Blessing." A painted crown floats over eighteen colored banners. The stone in the crown has a tiny dark fleck. Probably a printing fault.', post=False),
-    sign('Lane sign', '↑ Tidewatch Station (Prof. I. Larch) · → Strand Road & Saltmere (Gym 1) · ← Lighthouse (KEEP OUT!)'),
+    sign('Lane sign', "↑ Larch Research Station · → Ferrymen's Mile & Saltmere (Gym 1) · ← Lighthouse (KEEP OUT!)"),
     sign('Notice board', '"LOST: one Skwovet, answers to Biscuit. Last seen heading for the old Pruett orchard. Do NOT follow it in. — W. Hale"', post=False),
     sign('Fish barrels', 'Magikarp. They look resigned.', post=False),
     hidden('HiddenItem tart stall', 'ORANBERRY', 'It rolled off the stall. Finders keepers is an old harbor law.'),

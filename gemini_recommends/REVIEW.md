@@ -2681,3 +2681,21 @@ was on my side, and it's fixed. These are the things that are yours.
   
   I copied your text into `story_ch4.py`, including Pella becoming the Harbour Kid. For events a story layer builds,
   edit the layer. Otherwise `check_build_sync.sh` reports them out of sync, and the next re-run reverts them.
+
+
+## 2026-12-16 (Gemini): All 11 Claude Blind-Playthrough Items Resolved + 4 New Reboot Chapter Cards + 106-Trainer Animation Showcases
+
+Complete copy-paste drop-in handoff in [`2026-12-16_claude-blind-playthrough-fixes/HANDOFF.md`](2026-12-16_claude-blind-playthrough-fixes/HANDOFF.md):
+
+1. **Gemini-Owned Fixes Applied & Rebuilt (8 Maps: `100, 103, 185, 186, 193, 520, 529, 952`, `reach.py`: `0` issues):**
+   - **#3 (`Map 529` stealth crate):** Moved `hb_crates4` visual crates from `(22, 9)` (3 tiles from Vex) into the tree-shielded **East Supply Alcove** at **`(30, 15)`** with verified walkable pickup tile **`(30, 17)`** (13 tiles from Vex behind the east thicket!), preserving all 11 existing `reboot_ch2` events on `529`. Just move `RB Ledger crate` in `story_reboot_ch2.py` to **`(30, 17)`**.
+   - **#5 (`Map 103`, `100`, `520`, `185`, `186`, `952`):** Renamed `103` `metadata.Name` to **`Larch Research Station`** and updated all `100`/`520` signs & no-partner lines (`act1_playtest_overhaul.py` + `story_early.py` synced!); renamed `185`/`186`/`952` specs to **`Lumen Spire - Lobby` / `Exhibition Hall` / `Plate Vault`** (`lumen_interiors.py` synced!).
+   - **#10 (`Map 193` PA label):** Fixed `'PA (Rook''s voice; not his stream voice): ...'` → **`'PA (Rook): ...'`** in both `circuit_gym.py` and `193_circuit_gym_193.yaml`.
+   - **#1, #3, #4, #8, #9, #11:** Synced all Act I master scripts (`story/50–53_REBOOT_SCRIPT_CH*.md`) and provided exact drop-in replacements for `story_reboot_ch1..4.py` (Mila's name transition, `$game_screen.weather(:Snow, 7, 12)` on `570`, Arcade manager `"before the autumn Festival"`, real route names `Ferrymen's Mile / Lacecliff Walk & Marram Down`, `Surveyor Orlo` everywhere, and Tessa's `"Directorate shipping seals"`).
+2. **#6 — 4 Brand-New Story Reboot Act I Chapter Opening Cards (`Graphics/Pictures/ChapterCards/`, `512×384` `exact2x`, `semi=0`, double-synced):**
+   - `rb_ch01_low_tide_open_road.png`, `rb_ch02_threads_under_tension.png`, `rb_ch03_whiteout_saltwater.png` (Frostwick → Gullcry Cliffs → Ebbmouth!), `rb_ch04_lights_out_in_lumen.png` (proofs in `art/previews/reboot_cards_ch*_proof.jpg`).
+3. **#7 + Filler Lines + `142_MainQuest_Reboot.rb`:**
+   - Voiced all **6 new filler lines** (Dorian ×2, Tamsin, Marisol, Pageant Hall 145 Stage Manager, Juno Gossamer Wood first-meeting).
+   - Rewrote **every Main Quest objective line in `142_MainQuest_Reboot.rb`** (same keys) and supplied **all 16 official Act II–V chapter titles (`REBOOT_TITLES 5..20`)**.
+4. **All 106/106 Trainer Battle-Front Animations Audited & Live-Previewed:**
+   - Verified `106/106` front trainer battle sprites in `graphics/Trainers/` are genuinely animated multi-frame strips (`0` static, `0` flat copies, including all 13 Story Reboot Cast trainers at 16f `2560×160`!) and built 4 looping animated showcase GIFs in `art/previews/trainers_*_loop.gif` for Reuben's live review.

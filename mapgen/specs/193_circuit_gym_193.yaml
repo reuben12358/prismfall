@@ -29,7 +29,7 @@ events:
     - You turn the last node onto the Spire main. The arena door opens. In the corner of the ceiling, the drone's red light has been on the whole time.
     - switch: [422, true]
     - {se: Battle ball shake}
-    - 'PA (Rook''s voice; not his stream voice): Rotom. Cut the feed. ...That bit''s not for chat, buddy. Cut it.'
+    - 'PA (Rook): Rotom. Cut the feed. ...That bit''s not for chat, buddy. Cut it.'
     trigger: action
     move: fixed
     graphic: {sprite: '', dir: down, tile: 25941}

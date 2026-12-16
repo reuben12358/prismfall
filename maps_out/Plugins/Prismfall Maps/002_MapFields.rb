@@ -57,8 +57,8 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[182] = :NONE   # Lumen Pokémon Center
   FieldEffects::MAP_FIELDS[183] = :NONE   # Lumen Arcade 1F
   FieldEffects::MAP_FIELDS[184] = :NONE   # Lumen Arcade Dept. Store 2F
-  FieldEffects::MAP_FIELDS[185] = :NEON_GRID   # Meridian Spire - Lobby
-  FieldEffects::MAP_FIELDS[186] = :NEON_GRID   # Meridian Spire - Gala Hall
+  FieldEffects::MAP_FIELDS[185] = :NEON_GRID   # Lumen Spire - Lobby
+  FieldEffects::MAP_FIELDS[186] = :NEON_GRID   # Lumen Spire - Exhibition Hall
   FieldEffects::MAP_FIELDS[187] = :NONE   # Glide Cycles
   FieldEffects::MAP_FIELDS[188] = :NONE   # Lumen Fossil Lab
   FieldEffects::MAP_FIELDS[189] = :NONE   # Lumen Apartment
@@ -484,7 +484,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[930] = :DESERT   # The Bone-Carters' Camp
   FieldEffects::MAP_FIELDS[931] = :DESERT   # The Caravan Well
   FieldEffects::MAP_FIELDS[951] = :NEON_GRID   # Meridian Spire - Service Lifts
-  FieldEffects::MAP_FIELDS[952] = :NEON_GRID   # Meridian Spire - Plate Vault
+  FieldEffects::MAP_FIELDS[952] = :NEON_GRID   # Lumen Spire - Plate Vault
   FieldEffects::MAP_FIELDS[953] = :MINDSCAPE   # Lucent Athenaeum - The Glass Court
   FieldEffects::MAP_FIELDS[954] = :MINDSCAPE   # Lucent Athenaeum - Court Undercroft
   FieldEffects::MAP_FIELDS[955] = :MINDSCAPE   # The Mindscape - Lower Crownhaven

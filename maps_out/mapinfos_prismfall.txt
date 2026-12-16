@@ -58,8 +58,8 @@
 182	180	Lumen Pokémon Center
 183	180	Lumen Arcade 1F
 184	180	Lumen Arcade Dept. Store 2F
-185	180	Meridian Spire - Lobby
-186	185	Meridian Spire - Gala Hall
+185	180	Lumen Spire - Lobby
+186	185	Lumen Spire - Exhibition Hall
 187	180	Glide Cycles
 188	180	Lumen Fossil Lab
 189	180	Lumen Apartment
@@ -488,7 +488,7 @@
 930	0	The Bone-Carters' Camp
 931	926	The Caravan Well
 951	185	Meridian Spire - Service Lifts
-952	185	Meridian Spire - Plate Vault
+952	185	Lumen Spire - Plate Vault
 953	343	Lucent Athenaeum - The Glass Court
 954	953	Lucent Athenaeum - Court Undercroft
 955	344	The Mindscape - Lower Crownhaven

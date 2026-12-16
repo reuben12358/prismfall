@@ -725,7 +725,7 @@ events:
   at:
   - 10
   - 76
-  text: THE HALE BELL. <- LACECLIFF WALK, Marram Down and SALTMERE (the Strand Road). ^ Windfall Row. v Ferrow's Landing.
+  text: THE HALE BELL. <- LACECLIFF WALK, Marram Down and SALTMERE (the coastal road). ^ Windfall Row. v Ferrow's Landing.
   post: false
 - type: sign
   name: Road sign
@@ -1036,8 +1036,7 @@ events:
     commands:
     - if: '!$game_switches[103] || !$player || $player.party.length == 0'
       then:
-      - You don't have a Pokémon partner yet! Better head back south into Ferrow's Landing and see Professor Larch at Tidewatch
-        Station first.
+      - You don't have a Pokémon partner yet! Better head back south into Ferrow's Landing and see Professor Larch at Larch Research Station first.
       - transfer:
           map: 100
           x: 33
@@ -1060,8 +1059,7 @@ events:
     commands:
     - if: '!$game_switches[103] || !$player || $player.party.length == 0'
       then:
-      - You don't have a Pokémon partner yet! Better head back south into Ferrow's Landing and see Professor Larch at Tidewatch
-        Station first.
+      - You don't have a Pokémon partner yet! Better head back south into Ferrow's Landing and see Professor Larch at Larch Research Station first.
       - transfer:
           map: 100
           x: 33
@@ -1084,8 +1082,7 @@ events:
     commands:
     - if: '!$game_switches[103] || !$player || $player.party.length == 0'
       then:
-      - You don't have a Pokémon partner yet! Better head back south into Ferrow's Landing and see Professor Larch at Tidewatch
-        Station first.
+      - You don't have a Pokémon partner yet! Better head back south into Ferrow's Landing and see Professor Larch at Larch Research Station first.
       - transfer:
           map: 100
           x: 33
@@ -1108,8 +1105,7 @@ events:
     commands:
     - if: '!$game_switches[103] || !$player || $player.party.length == 0'
       then:
-      - You don't have a Pokémon partner yet! Better head back south into Ferrow's Landing and see Professor Larch at Tidewatch
-        Station first.
+      - You don't have a Pokémon partner yet! Better head back south into Ferrow's Landing and see Professor Larch at Larch Research Station first.
       - transfer:
           map: 100
           x: 33

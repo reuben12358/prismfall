@@ -475,7 +475,7 @@ def build_529():
     walk[14:25, 7:17] = True
     walk[18:21, 4:7] = True
     walk[13:24, 19:29] = True
-    walk[16:19, 29:32] = True
+    walk[15:20, 29:33] = True
     walk[12:24, 14:22] = True
     walk[4:13, 10:26] = True
     # Central woodland thickets inside both patrol loops
@@ -508,7 +508,7 @@ def build_529():
 
     # Authentic mossy shrine altar, woodland lamps, supply crates, logs & natural shrub dressing!
     _stamp_to_L(L, 'pf_shrine', 17, 4, TID53)
-    _stamp_to_L(L, 'hb_crates4', 22, 9, TID53)   # Dropped Foundation ledger crates!
+    _stamp_to_L(L, 'hb_crates4', 30, 15, TID53)  # Dropped Foundation ledger crates hidden in East Supply Alcove (13 tiles from Vex, behind east thicket!)
     _stamp_to_L(L, 'hb_barrels', 12, 9, TID53)   # Field equipment barrels beside West cage!
     _stamp_to_L(L, 'gl_lamp', 14, 5, TID53)
     _stamp_to_L(L, 'gl_lamp', 21, 5, TID53)
@@ -517,7 +517,7 @@ def build_529():
     _stamp_to_L(L, 'nt_log', 10, 12, TID53)
     _stamp_to_L(L, 'nt_stump', 24, 12, TID53)
     _stamp_to_L(L, 'nt_bush0', 5, 18, TID53)
-    _stamp_to_L(L, 'nt_bush1', 30, 16, TID53)
+    _stamp_to_L(L, 'nt_bush1', 29, 19, TID53)
     _stamp_to_L(L, 'pf_logbench', 12, 5, TID53)
     _stamp_to_L(L, 'nt_rocks_s0', 10, 23, TID53)
     _stamp_to_L(L, 'nt_rocks_s1', 25, 22, TID53)
@@ -533,12 +533,12 @@ def build_529():
                 'A humming brass-and-glass resonance cage calibrated to agitate nearby Bug-types.'),
         _marker((21, 8), 'Resonance Cage East',
                 'A second resonance cage wired to a portable battery pack stamped with a clean corporate crest.'),
-        _marker((23, 10), 'Dropped Foundation Ledger Crate',
-                "A heavy field crate left beside the shrine. Tucked under the strap is a shipping ledger sealed with Director Orin Vey's foundation crest."),
+        _marker((30, 17), 'Dropped Foundation Ledger Crate',
+                "A heavy field crate tucked behind the east thicket. Under the strap sits a shipping ledger sealed with Director Orin Vey's Directorate crest."),
         _marker((8, 19), 'Patrol Route 1 Marker (West)',
                 'Patrol loop 1 lane (west hiding alcove directly left at [5, 19]).', through=True),
         _marker((27, 17), 'Patrol Route 2 Marker (East)',
-                'Patrol loop 2 lane (east hiding alcove directly right at [30, 17]).', through=True),
+                'Patrol loop 2 lane (east supply alcove directly right at [30, 17]).', through=True),
     ]
 
     head = {

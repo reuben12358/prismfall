@@ -1737,7 +1737,7 @@ name: Larch Research Station
 parent: 100
 bgm: Lab
 metadata:
-  Name: Tidewatch Station
+  Name: Larch Research Station
   MapPosition: [0, 14, 26]
 tone: [12, 6, -10, 0]
 biome: interior

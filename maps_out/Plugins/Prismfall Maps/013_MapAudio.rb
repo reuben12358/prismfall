@@ -62,8 +62,8 @@ module PrismfallMaps
     182 => { :bgs => "" },   # Lumen Pokémon Center
     183 => { :bgs => "" },   # Lumen Arcade 1F
     184 => { :bgs => "" },   # Lumen Arcade Dept. Store 2F
-    185 => { :bgm => "Theme - Meridian", :bgs => "Machinery - Zenith", :bgs_volume => 40 },   # Meridian Spire - Lobby
-    186 => { :bgm => "Theme - Meridian", :bgs => "" },   # Meridian Spire - Gala Hall
+    185 => { :bgm => "Theme - Meridian", :bgs => "Machinery - Zenith", :bgs_volume => 40 },   # Lumen Spire - Lobby
+    186 => { :bgm => "Theme - Meridian", :bgs => "" },   # Lumen Spire - Exhibition Hall
     187 => { :bgm => "Town - Zenith", :bgs => "" },   # Glide Cycles
     188 => { :bgm => "Intro - Larch Lab", :bgs => "Machinery - Zenith", :bgs_volume => 35 },   # Lumen Fossil Lab
     189 => { :bgm => "Town - Zenith", :bgs => "" },   # Lumen Apartment
@@ -492,7 +492,7 @@ module PrismfallMaps
     930 => { :bgm => "Route - Ossaria", :bgs => "War - Distant Battle", :bgs_volume => 40, :rain => true },   # The Bone-Carters' Camp
     931 => { :bgm => "Route - Ossaria", :bgs => "" },   # The Caravan Well
     951 => { :bgm => "Route - Nadir", :bgs => "Machinery - Zenith", :bgs_volume => 65 },   # Meridian Spire - Service Lifts
-    952 => { :bgm => "Mood - Tension", :bgs => "Glassfall Bleed", :bgs_volume => 55 },   # Meridian Spire - Plate Vault
+    952 => { :bgm => "Mood - Tension", :bgs => "Glassfall Bleed", :bgs_volume => 55 },   # Lumen Spire - Plate Vault
     953 => { :bgm => "Theme - Accord", :bgs => "" },   # Lucent Athenaeum - The Glass Court
     954 => { :bgm => "Mood - Tension", :bgs => "Glassfall Bleed", :bgs_volume => 50 },   # Lucent Athenaeum - Court Undercroft
     955 => { :bgm => "Town - Crownhaven", :bgm_volume => 45, :bgs => "" },   # The Mindscape - Lower Crownhaven

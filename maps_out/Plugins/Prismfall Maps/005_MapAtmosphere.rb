@@ -58,8 +58,8 @@ module PrismfallMaps
     182 => [2, 4, 8, 0],   # Lumen Pokémon Center
     183 => [-10, -8, 10, 6],   # Lumen Arcade 1F
     184 => [-4, -2, 8, 2],   # Lumen Arcade Dept. Store 2F
-    185 => [4, 0, -4, 8],   # Meridian Spire - Lobby
-    186 => [4, 0, -6, 10],   # Meridian Spire - Gala Hall
+    185 => [4, 0, -4, 8],   # Lumen Spire - Lobby
+    186 => [4, 0, -6, 10],   # Lumen Spire - Exhibition Hall
     187 => [8, 4, -6, 0],   # Glide Cycles
     188 => [-4, -2, 6, 2],   # Lumen Fossil Lab
     189 => [-2, 0, 8, 2],   # Lumen Apartment
@@ -485,7 +485,7 @@ module PrismfallMaps
     930 => [14, 8, 0, 6],   # The Bone-Carters' Camp
     931 => [10, 2, -10, 4],   # The Caravan Well
     951 => [-14, -18, 8, 30],   # Meridian Spire - Service Lifts
-    952 => [-12, -16, 16, 28],   # Meridian Spire - Plate Vault
+    952 => [-12, -16, 16, 28],   # Lumen Spire - Plate Vault
     953 => [-4, -2, 10, 14],   # Lucent Athenaeum - The Glass Court
     954 => [-96, -84, -40, 70],   # Lucent Athenaeum - Court Undercroft
     955 => [44, 40, 30, 0],   # The Mindscape - Lower Crownhaven
@@ -660,7 +660,7 @@ module PrismfallMaps
     925 => ["prismfall_seamist", 0, 60, 0, 150, 2, 0],   # The Steamline
     926 => ["prismfall_seamist", 0, 30, 0, 200, 1, 0],   # The Glass Dunes
     951 => ["prismfall_cave", 0, 32, 1, 100, 1, 0],   # Meridian Spire - Service Lifts
-    952 => ["prismfall_glass", 0, 36, 1, 200, 1, 0],   # Meridian Spire - Plate Vault
+    952 => ["prismfall_glass", 0, 36, 1, 200, 1, 0],   # Lumen Spire - Plate Vault
     955 => ["prismfall_glass", 0, 40, 1, 200, 0, 0],   # The Mindscape - Lower Crownhaven
     956 => ["prismfall_glass", 0, 36, 1, 200, 0, 0],   # The Mindscape - The Chapel
     960 => ["prismfall_glass", 0, 52, 1, 200, 1, 1],   # The Ledger Hall

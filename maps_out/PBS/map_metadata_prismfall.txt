@@ -17,7 +17,7 @@ Name = Ferrow's Landing Mart
 MapPosition = 0,12,18
 #-------------------------------
 [103]   # Larch Research Station
-Name = Tidewatch Station
+Name = Larch Research Station
 MapPosition = 0,12,18
 #-------------------------------
 [104]   # Tidewater Inn
@@ -305,13 +305,13 @@ MapPosition = 0,16,16
 Name = Lumen Arcade Dept. Store 2F
 MapPosition = 0,16,16
 #-------------------------------
-[185]   # Meridian Spire - Lobby
-Name = Meridian Spire - Lobby
+[185]   # Lumen Spire - Lobby
+Name = Lumen Spire - Lobby
 MapPosition = 0,16,16
 SnapEdges = true
 #-------------------------------
-[186]   # Meridian Spire - Gala Hall
-Name = Meridian Spire - Gala Hall
+[186]   # Lumen Spire - Exhibition Hall
+Name = Lumen Spire - Exhibition Hall
 MapPosition = 0,16,16
 SnapEdges = true
 #-------------------------------
@@ -3176,8 +3176,8 @@ Name = Meridian Spire - Service Lifts
 MapPosition = 0,16,16
 SnapEdges = true
 #-------------------------------
-[952]   # Meridian Spire - Plate Vault
-Name = Meridian Spire - Plate Vault
+[952]   # Lumen Spire - Plate Vault
+Name = Lumen Spire - Plate Vault
 MapPosition = 0,16,16
 SnapEdges = true
 #-------------------------------

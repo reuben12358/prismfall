@@ -389,7 +389,7 @@ def build_185():
     floor_carpet(11, 5, 13, 8)
     floor_carpet(15, 8, 16, 10)
 
-    write(m, 185, 'Meridian Spire - Lobby', 180, '185_meridian_spire.yaml', bgm='Cedolan City',
+    write(m, 185, 'Lumen Spire - Lobby', 180, '185_meridian_spire.yaml', bgm='Cedolan City',
           metadata={'MapPosition': [0, 16, 16], 'SnapEdges': True},
           tone=[4, 0, -4, 8])
 
@@ -728,7 +728,7 @@ def build_186():
         if m.cls[14, xx] == '.':
             m.L[0, 14, xx] = P1('lm_grate')
 
-    write(m, 186, 'Meridian Spire - Gala Hall', 185, '186_meridian_gala.yaml', bgm='Cedolan City', field='NEON_GRID',
+    write(m, 186, 'Lumen Spire - Exhibition Hall', 185, '186_meridian_gala.yaml', bgm='Cedolan City', field='NEON_GRID',
           metadata={'MapPosition': [0, 16, 16], 'SnapEdges': True},
           tone=[4, 0, -6, 10])
 
@@ -1121,7 +1121,7 @@ def build_952():
         if m.L[1, 5, x] == 0 and m.L[2, 5, x] == 0:
             m.L[2, 5, x] = P1('Z_shadow')
 
-    write(m, 952, 'Meridian Spire - Plate Vault', 185, '952_meridian_plate_vault.yaml', bgm='Cave', field='NEON_GRID',
+    write(m, 952, 'Lumen Spire - Plate Vault', 185, '952_meridian_plate_vault.yaml', bgm='Cave', field='NEON_GRID',
           metadata={'MapPosition': [0, 16, 16], 'SnapEdges': True},
           tone=[-12, -16, 16, 28],
           fog={'name': 'prismfall_glass', 'opacity': 36, 'blend': 1, 'zoom': 200, 'sx': 1, 'sy': 0})

@@ -1,4 +1,4 @@
-# Reboot Script — Chapter 1: "Low Tide, Open Road" (Ferrow's Landing → Strand Road → Saltmere)
+# Reboot Script — Chapter 1: "Low Tide, Open Road" (Ferrow's Landing → Ferrymen's Mile → Saltmere)
 
 > **Canonical Lock:** Story Reboot Rev 2.1 (`gemini_recommends/2026-12-15_story-reboot-act1-to-3/PROPOSAL.md`, `design/REBOOT_ACT1_BUILD.md`).
 > **Chapter State:** `V101 STORY_ACT = 1`, `V102 STORY_CHAPTER = 1`, `V150 RB_CH1_STEP`, `Cap = 25` (Dorian · Gym 1 · Normal).
@@ -55,7 +55,7 @@ MOVE: Captain Edda Morrow strolls down from the wheelhouse, hands tucked into he
   [name: Edda] You've got that circuit itch in your shoulders. I know the look.
 [portrait: EDDA, neutral] Take one piece of free advice before the bell rings.
 [name: Edda] Stop by Imelda Larch's field station up on the headland first—get your starter registered.
-[name: Edda] Town's half-asleep till noon, and the Strand Road's no place to walk empty-handed.
+[name: Edda] Town's half-asleep till noon, and the Ferrymen's Mile's no place to walk empty-handed.
 SE: ship_bell
 [name: Deckhand] Lines out! Ferrow's Landing, starboard side!
 [portrait: EDDA, happy] Mind the gap, \PN. And don't let the harbor kids talk you out of your lunch.
@@ -79,7 +79,7 @@ SE: Cries/WINGULL
 ### EV "Pre-Starter Gate Guard" (Touch at North Exit while V150 < 3)
 ```
 [name: Lookout] Hold up, rookie—you've got empty belt clips!
-[name: Lookout] Wild Pokémon on the Strand Road don't wait for introductions.
+[name: Lookout] Wild Pokémon on the Ferrymen's Mile don't wait for introductions.
 [name: Lookout] Head up the east hill to Larch Research Station and pick your partner first.
 MOVE: Player steps one tile south.
 ```
@@ -103,7 +103,7 @@ SE: item_get
 [portrait: LARCH, happy] Good eye. Look how steady they are already—that one's going to keep up with you.
 [name: Prof. Larch] Take these before you bolt out the door: five Poké Balls and a fresh Pokédex.
 SE: item_get
-[portrait: LARCH, neutral] Saltmere's Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.
+[portrait: LARCH, neutral] Saltmere's Playhouse is your first stop north up the Ferrymen's Mile—Gym One, Dorian Pell.
 [name: Prof. Larch] Careful down on the pier before you leave; Reid's been pacing the planks since dawn.
 [portrait: LARCH, happy] Try not to let him talk your ear off. Good luck out there, \PN!
 (Set V150 RB_CH1_STEP = 3. Town north exits unlock.)
@@ -144,13 +144,13 @@ BATTLE:
   [portrait: REID, happy] Yes! Nice finish, Litleo!
   [name: Mina] See?! Told you! Ferrow's finest, right here!
   [portrait: REID, neutral] Hey, don't sweat it—you had me sweating half the fight.
-  [name: Reid] Here, let me patch your partner up quick so you're fresh for the Strand Road.
+  [name: Reid] Here, let me patch your partner up quick so you're fresh for the Ferrymen's Mile.
   (Heal player's party.)
 (Both branches:)
-[portrait: REID, happy] I'm heading north through the Strand Road toward Saltmere—gonna catch a couple more partners on the way.
+[portrait: REID, happy] I'm heading north through the Ferrymen's Mile toward Saltmere—gonna catch a couple more partners on the way.
 [name: Mina] Bring me back a Playhouse ticket stub! And don't forget to eat real food!
 [portrait: REID, happy] Yeah, yeah, boss. See you in Saltmere, \PN—don't fall behind!
-MOVE: Reid waves once and jogs north toward the Strand Road exit. Mina watches him go, beaming.
+MOVE: Reid waves once and jogs north toward the Ferrymen's Mile exit. Mina watches him go, beaming.
 (Set V150 RB_CH1_STEP = 4.)
 ```
 
@@ -183,7 +183,7 @@ MOVE: Reid waves once and jogs north toward the Strand Road exit. Mina watches h
 (Before starting:)
 [name: Harbor Master] Four storm-logs washed out of Old Bram's skiff last autumn—all up the west coast.
 [name: Harbor Master] Bring me all four and I'll mark the hidden cove where his Lapras still shelter.
-[name: Harbor Master] First one's snagged down by Ferryman's Rest on the Strand Road if you've got sharp eyes.
+[name: Harbor Master] First one's snagged down by Ferryman's Rest on the Ferrymen's Mile if you've got sharp eyes.
 (Set pfm_flag(:sq03_storm_logs_started).)
 (While 1..3 logs collected:)
 [name: Harbor Master] Still missing pages—check Lacecliff's tide-rock after dark, Marram's dunes, and Saltmere's pier.
@@ -208,7 +208,7 @@ MOVE: Reid waves once and jogs north toward the Strand Road exit. Mina watches h
 
 ---
 
-## Map 520 — The Ferrymen's Mile (Day · BGM: Strand Road)
+## Map 520 — The Ferrymen's Mile (Day · BGM: Ferrymen's Mile)
 
 ### EV "Stray Wooloo — Sidequest #5" (Action · Map 520 [46, 20] Shepherd + 3 Wooloo at [40, 14], [48, 26], [30, 78])
 ```
@@ -272,7 +272,7 @@ BATTLE:
 
 ---
 
-## Map 520 / 527 — Strand Road Junction (Ferrymen's Mile → Lacecliff Walk · Scene 1.6)
+## Map 520 / 527 — Ferrymen's Mile Junction (Ferrymen's Mile → Lacecliff Walk · Scene 1.6)
 
 ### EV "Tessa and the Bruised Wild" (Touch on road bridge · Replaces act1_overhaul road beats)
 ```
@@ -393,30 +393,30 @@ BATTLE:
 [name: Fisherman Tolly] Whew! You fight cleaner than the harbour wardens. Go on back to the stone, then.
 ```
 
-### EV "Surveyor — Scientist Orlo" (Sight · Scene 1.10c)
+### EV "Surveyor — Surveyor Orlo" (Sight · Scene 1.10c)
 ```
-[name: Scientist Orlo] Hold it! Directorate survey clearance required past this shelf—step back or prove your rank!
+[name: Surveyor Orlo] Hold it! Directorate survey clearance required past this shelf—step back or prove your rank!
 
 BATTLE:
   Trainer: SCIENTIST, Orlo (Standard: Voltorb Lv 21, Woobat Lv 22 · Singles · Cap 25)
   Field: CAVE
 
-[name: Scientist Orlo] Noted. Survey suspended. Temporarily.
+[name: Surveyor Orlo] Noted. Survey suspended. Temporarily.
 ```
 
 ### EV "The Quieted Tide Stone — Third Way Seed & Choice #1" (Action at [18, 5] · Scene 1.11)
 ```
 (At the back of the grotto stands a sea-worn pillar of pale blue stone, ringed by tide-pools teeming with healthy barnacles, kelp, and darting Water-types.)
 (Foreman Hask and Surveyor Orlo hurry up behind you, staring at the meter Orlo holds against the pillar.)
-[name: Scientist Orlo] ...Flatline. Zero active output. Wait—the log stamps say this conduit went dormant forty years ago!
+[name: Surveyor Orlo] ...Flatline. Zero active output. Wait—the log stamps say this conduit went dormant forty years ago!
 [name: Foreman Hask] Course it's quiet! My grandfather watched the glow fade when I was in short trousers.
-[name: Scientist Orlo] Impossible! Our Directorate models say coastal biomes collapse once a Plate relay dies—
+[name: Surveyor Orlo] Impossible! Our Directorate models say coastal biomes collapse once a Plate relay dies—
 [name: Foreman Hask] Open your eyes, clipboard! Look at the pools!
 [name: Foreman Hask] Kelp's thick, Krabby are fat, reef's thriving without a lick of ancient magic!
 (Orlo taps the side of the stone; a faint, faded acoustic dial still sits etched into its base.)
-[name: Scientist Orlo] Still... the dormant frequency etching is intact.
-[name: Scientist Orlo] It maps straight up the coast to Ebbmouth's Splash Plate.
-[name: Scientist Orlo] Hand this slate to the Harbour Office and I'll sign over their dockmaster key.
+[name: Surveyor Orlo] Still... the dormant frequency etching is intact.
+[name: Surveyor Orlo] It maps straight up the coast to Ebbmouth's Splash Plate.
+[name: Surveyor Orlo] Hand this slate to the Harbour Office and I'll sign over their dockmaster key.
 [name: Foreman Hask] Don't do it, kid. Hand that reading to Crownhaven's clerks and they'll dredge our cove by summer.
 [name: Foreman Hask] Bury that survey reading and cut a quiet deal with us instead.
 [name: Foreman Hask] You'll have every dockhand in Saltmere packing the Playhouse to cheer your Gym match!
@@ -425,14 +425,14 @@ BATTLE:
   pf_choose(:ch1_tide_stone, :turned_in)
   (Give SALTMERE_HARBOUR_KEY — opens Grey Saltings' padlocked wreckers' cache on Map 541 in Ch 2!)
   (Apply V313 crowd modifier: -3 for Gym 1.)
-  [name: Scientist Orlo] Sensible choice. The Directorate appreciates lawful reporting. Here—the Harbour Office spare key.
+  [name: Surveyor Orlo] Sensible choice. The Directorate appreciates lawful reporting. Here—the Harbour Office spare key.
   [name: Foreman Hask] ...Should've known better than to trust a shiny badge clip.
   [name: Foreman Hask] Don't expect the docks to clap when you step on Dorian's stage, kid.
   (Note: Orin's foundation quietly receives Ebbmouth's Splash Plate frequency early, raising Act III coastal pressure.)
 > Cut a quiet deal with the dockworkers and leave the stone undisturbed.
   pf_choose(:ch1_tide_stone, :deal)
   (Apply V313 crowd modifier: +3 for Gym 1.)
-  [name: Scientist Orlo] You're obstructing a Directorate ecological log! ...Fine. I'll file the site as empty rock.
+  [name: Surveyor Orlo] You're obstructing a Directorate ecological log! ...Fine. I'll file the site as empty rock.
   [name: Foreman Hask] Ha! Now THAT'S a trainer with eyes in their head!
   [name: Foreman Hask] Keep that quiet stone between us, kid—and save us front-row seats at the Playhouse!
 (Set V150 RB_CH1_STEP = 8. Playhouse Gym 1 opens; optional Deep Pool stairs at [6, 13] open for #11.)

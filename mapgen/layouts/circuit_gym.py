@@ -587,7 +587,7 @@ def build_193():
     cradle = ev('Plate cradle', page(cradle_lines)); cradle['at'] = [5, 15]
     splice = ev('Splice node', page(["You turn the last node onto the Spire main. The arena door opens. In the corner of the ceiling, the drone's red light has been on the whole time.",
                                      {'switch': [SPL, True]}, {'se': 'Battle ball shake'},
-                                     "PA (Rook's voice; not his stream voice): Rotom. Cut the feed. ...That bit's not for chat, buddy. Cut it."],
+                                     "PA (Rook): Rotom. Cut the feed. ...That bit's not for chat, buddy. Cut it."],
                                     tile=P1('lm_splice')),
                 page(["The node hums on the Spire main."], tile=P1('lm_splice_on'), cond={'switch': SPL}))
     splice['at'] = [15, 15]

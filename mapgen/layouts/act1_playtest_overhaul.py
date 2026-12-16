@@ -196,7 +196,7 @@ def fix_map_100():
     no_starter = "!$game_switches[103] || !$player || $player.party.length == 0"
     stop_north = [
         "Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.",
-        "You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Tidewatch Station — climb the northeast headland stairs right behind the Poké Mart.",
+        "You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast headland stairs right behind the Poké Mart.",
     ]
     # Friendly Harbor Lookout standing beside the north road (x=36, y=2) pre-starter
     upsert_event(
@@ -274,7 +274,7 @@ def fix_map_100():
                             "if": no_starter,
                             "then": [
                                 "Warden Kaito's Proving Ring is for trainers with a Pokémon partner.",
-                                "Visit Professor Larch at Tidewatch Station first — climb the northeast headland stairs behind the Poké Mart!",
+                                "Visit Professor Larch at Larch Research Station first — climb the northeast headland stairs behind the Poké Mart!",
                                 copy.deepcopy(BACK_ROUTE),
                             ],
                         }
@@ -301,7 +301,7 @@ def fix_map_100():
                 "name": "Harbor Guide Sign",
                 "at": [37, 45],
                 "post": True,
-                "text": "FERROW'S LANDING\n↑ Town Plaza & Poké Mart\n↗ Tidewatch Research Station (Prof. Larch)",
+                "text": "FERROW'S LANDING\n↑ Town Plaza & Poké Mart\n↗ Larch Research Station (Prof. Larch)",
             },
         )
     if (43, 25) not in used:
@@ -312,7 +312,7 @@ def fix_map_100():
                 "name": "Headland Station Sign",
                 "at": [43, 25],
                 "post": True,
-                "text": "↗ TIDEWATCH RESEARCH STATION\nClimb the stone stairs ahead to meet Professor Larch.",
+                "text": "↗ LARCH RESEARCH STATION\nClimb the stone stairs ahead to meet Professor Larch.",
             },
         )
 
@@ -378,7 +378,7 @@ def fix_map_520():
                             {
                                 "if": no_starter,
                                 "then": [
-                                    "You don't have a Pokémon partner yet! Better head back south into Ferrow's Landing and see Professor Larch at Tidewatch Station first.",
+                                    "You don't have a Pokémon partner yet! Better head back south into Ferrow's Landing and see Professor Larch at Larch Research Station first.",
                                     {"transfer": {"map": 100, "x": 33, "y": 2, "dir": "down"}},
                                 ],
                             }

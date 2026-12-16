@@ -159,7 +159,7 @@ SE: Anim/Thunder Wave
 ### EV "Shrine Surveillance — Ilana & Vex" (Autorun on Map 529 entry at [17..18, 28])
 ```
 (Camera pans north up the mossy clearing to [18, 7]: a carved stone shrine ringed by two humming steel resonance cages [14, 8] & [21, 8] trapping agitated wild Bug-types.)
-(Beside the shrine stand two figures: a tall, composed woman in a tailored slate coat — ILANA — checking a brass gauge, and a sharp-jawed street fixer — VEX — kicking a crate marked with an embossed seal at [23, 10].)
+(Beside the shrine stand two figures: a tall, composed woman in a tailored slate coat — ILANA — checking a brass gauge, and a sharp-jawed street fixer — VEX — kicking a crate marked with an embossed seal at [30, 17].)
 [portrait: ILANA, neutral] Reading holds steady at thirty-eight percent. Clean harmonic across the Insect Plate spur.
 [portrait: VEX, angry] Great. Can we pack the noisy toys before some Gym brat wanders off the trail?
 [portrait: ILANA, happy] Patience, Vex. We're only testing the harmonic before the Lumen Exhibition pull.
@@ -170,7 +170,7 @@ SE: Anim/Thunder Wave
 [portrait: TESSA, neutral] Two patrols on the bend. And a shipping crate sitting wide open by the east stone.
 [name: Tessa] I can sneak past the sightlines and lift that ledger—or walk straight up and smash those cages myself.
 (Control returns to Tessa on Map 529!)
-(Path A — Sneak past both patrols using alcoves [5, 19] / [30, 17] and inspect Dropped Ledger Crate at [23, 10] -> :tessa_ch2 = :ledger.)
+(Path A — Sneak past both patrols using alcoves [5, 19] / [30, 17] and inspect Dropped Ledger Crate at [30, 17] -> :tessa_ch2 = :ledger.)
 (Path B — Get caught by either patrol's sightline OR walk directly up to the shrine / cages -> forced into :tessa_ch2 = :ambush.)
 ```
 
@@ -181,7 +181,7 @@ SE: Anim/Thunder Wave
 (Triggers "Shrine Ambush — Vex Alone" below!)
 ```
 
-### EV "Dropped Ledger Crate — Stealth Branch" (Action at [23, 10] while unseen · `:tessa_ch2 = :ledger`)
+### EV "Dropped Ledger Crate — Stealth Branch" (Action at [30, 17] while unseen · `:tessa_ch2 = :ledger`)
 ```
 (Tessa slips silently behind the moss boulder and lifts a waxed shipping manifest out of the open crate.)
 (Her eyes narrow at the gold wax crest stamped across the top corner.)
