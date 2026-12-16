@@ -3445,7 +3445,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Lumen Concourse: Festival of Light banners line the Spire District. Circuit Gym welcomes League challengers after the Exhibition."))'}
+    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Lumen Concourse: Festival of Light banners line the Spire District. Circuit Gym welcomes League challengers
+        after the Exhibition."))'}
 - type: event
   name: Guest Rest Bench
   at: [3, 11]
@@ -4848,7 +4849,7 @@ events:
   pages:
   - commands:
     - if: pfm?(:sq18_arcade_rotom_done)
-      then: ['Arcade Floor Manager: Registers humming, PCs humming. That third Rotom still sulks when you leave.']
+      then: ['Arcade Floor Manager: Tills are singing, PCs are humming, and even that third Rotom''s behaving—mostly.']
       else:
       - if: pfm_count(:sq18_rotom) >= 3
         then:

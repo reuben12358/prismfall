@@ -292,7 +292,7 @@ events:
   pages:
   - commands:
     - if: pfm?(:sq17_maren_scout_done)
-      then: ['Hooded Scout: Chalk marks aren''t for tourists. Go on, badge-clip.']
+      then: ['Hooded Scout: You''ve got Maren''s seal now—no more free tours. Keep moving, badge-clip.']
       else:
       - 'Hooded Scout: Wrong tunnel for sightseers, badge-clip. This line runs under Nadir''s books, not Crownhaven''s.'
       - 'Hooded Scout: Maren likes knowing who''s poking around our salt routes. Show me if you can handle yourself!'
@@ -306,7 +306,7 @@ events:
             - {script: 'pbReceiveItem(:SMUGGLERSPASS)'}
             - {script: 'pfm_set(:sq17_maren_scout_done)'}
             else:
-            - 'Hooded Scout: Not sharp enough yet. Come back when you are.'
+            - 'Hooded Scout: Too green for Nadir''s tunnels yet. Come back when your team can hold the dark.'
             - {heal: true}
         - ['Hooded Scout: Smart. Chalk marks aren''t for tourists.']
         cancel: 1

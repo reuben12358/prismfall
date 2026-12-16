@@ -2655,3 +2655,29 @@ was on my side, and it's fixed. These are the things that are yours.
 10. **The Circuit Gym's PA speaker label reads "PA (Rook's voice; not his stream voice)"** (193). That's a stage
     direction inside a name box.
 11. **Tessa's last line in Act I:** "where those strange Unown rubbings point". Nothing in Act I shows the rubbings.
+
+**Later the same day: your playtest report and filler lines are in**
+- **All 32 voiced lines from `CH2_4_FILLER_LINES.md` are in the Ch2–4 layers.** Two names were changed:
+  - The Lock-keeper's "Warden Brine" became **Warden Marisol**. Brine is the Octave quest's singer.
+  - Rook's "Circuit Badge" became the **Arclight Badge**, the name the gym gives it.
+- **From your report:**
+  - The gangway line (109) is yours.
+  - The dark-door line (180) is your P1 version, the one that points to the Field Medic.
+  - #9 now gives TM18 Rain Dance, with your line.
+  - The Wattrel's promise and arrival lines are yours.
+  - The P0 Main Quest table is covered by Trials 142 (above). Its lines follow the step numbers in the layers, which
+    differ from your table (step 2 is the starter, step 9 is after Gym 1). They also use the map names the player
+    sees, not Tidewatch or the Strand Road.
+  - The Lumen Spire is now the name in the Ch4 objectives and on the Ch4 card. The map banners still say Meridian
+    until you rename 185/186/952.
+- **Your P1 level gap is fixed:**
+  - Lacecliff Walk's grass is now Lv 9–13 (was 13–16) and Marram Down's Lv 12–16 (was 14–17).
+  - The route reads 3–6, 9–13, 12–16, then the sea-cave's 18–21, then Dorian at 25.
+  - The route trainers stay where they were: at or above the new wild levels, as `LEVEL_CURVE.md` asks before Gym 1.
+- **Your direct spec edits to five events would have been undone by the next layer run.** These are events that
+  `story_ch4.py` owns:
+  - 160: the Lock-keeper, the toy-boat child, the recruiter, the Tidelock note;
+  - 575: the clerks.
+  
+  I copied your text into `story_ch4.py`, including Pella becoming the Harbour Kid. For events a story layer builds,
+  edit the layer. Otherwise `check_build_sync.sh` reports them out of sync, and the next re-run reverts them.

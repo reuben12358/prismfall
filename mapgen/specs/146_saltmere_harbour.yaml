@@ -1606,7 +1606,7 @@ events:
     - comment: 'Condition: map_flag(:sq09_salt_pans_done)'
     - if: $player.badge_count >= 3
       then:
-      - 'Packet Skipper: Coastal Packet, Saltmere–Ebbmouth! Bound for Ebbmouth. All aboard?'
+      - 'Packet Skipper: Saltmere–Ebbmouth Coastal Packet! Next sailing''s straight for Ebbmouth—coming aboard?'
       - choices:
         - Board.
         - Not now.
@@ -1633,7 +1633,7 @@ events:
         - []
         cancel: 1
       else:
-      - 'Packet Skipper: Salt-pans are clear, so the Packet can run—but I only sail for Ebbmouth''s Badge Three.'
+      - 'Packet Skipper: Salt-pans are clear and my boilers are hot, kid—but I only ship Badge Three trainers across the bay.'
     trigger: action
     move: fixed
     graphic:

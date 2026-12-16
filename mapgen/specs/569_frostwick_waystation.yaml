@@ -119,7 +119,7 @@ events:
     move: fixed
   - commands:
     - if: pfm?(:sq14_sled_pack_done)
-      then: ['Mila''s Grandmother: The sled-pack''s all present and snoring. Bless you again, \PN.']
+      then: ['Mila''s Grandmother: Every last sled-pup is back by the hearth, snoring like a bellows. Bless you, \PN.']
       else:
       - if: pfm_count(:sq14_snom_home) >= 3
         then:

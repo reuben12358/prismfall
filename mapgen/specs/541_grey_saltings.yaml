@@ -213,7 +213,8 @@ events:
   - graphic: {sprite: NPC 09, dir: down}
     trigger: action
     move: fixed
-    commands: ['Squawkabilly. Four colours, one flock, and every one of them thinks it''s the real one.', 'Locals bet copper coins on which plumage leads the dawn chorus over the salt flats.']
+    commands: ['Squawkabilly. Four colours, one flock, and every one of them thinks it''s the real one.', Locals bet copper coins on which plumage leads the dawn
+        chorus over the salt flats.]
 - type: event
   name: Salt-barge wreck
   at: [14, 20]
@@ -659,7 +660,7 @@ events:
   pages:
   - commands:
     - if: pfm?(:sq09_salt_pans_done)
-      then: ['Salt-Pan Warden: Sluice is still running clear. Packet skipper''s already polishing the brass.']
+      then: ['Salt-Pan Warden: Sluice is running sweet and clear. Packet skipper''s already scraping barnacles off the hull.']
       else:
       - 'Salt-Pan Warden: Hey—trainer! Sluice gates are jammed solid since yesterday''s squall!'
       - 'Salt-Pan Warden: A wild Velmoran Drifloon and a foul-tempered Grimer moved right into the brine-chutes!'
@@ -669,12 +670,12 @@ events:
       - if: pfm?(:rb_salt_pans_won)
         then:
         - 'Salt-Pan Warden: Ha! Hear that rush? Sluice is clear!'
-        - 'Salt-Pan Warden: Take this Water Pulse TM—and tell the harbour master the Saltmere–Ebbmouth Coastal Packet can run again!'
-        - {script: 'pbReceiveItem(:TM03)'}
+        - 'Salt-Pan Warden: Take this Rain Dance TM—if the sky won''t flush the pans, your team can!'
+        - {script: 'pbReceiveItem(:TM18)'}
         - 'Salt-Pan Warden: Packet skipper only sails once you''ve got Ebbmouth''s Badge Three, mind, so keep climbing!'
         - {script: 'pfm_set(:sq09_salt_pans_done)'}
         else:
-        - 'Salt-Pan Warden: Still in the chutes! Catch your breath and give ''em another go.'
+        - 'Salt-Pan Warden: They''re still clogging the chutes! Catch your breath and send ''em packing.'
         - {heal: true}
     trigger: action
     move: fixed
@@ -699,7 +700,7 @@ events:
     trigger: touch
     move: fixed
     through: true
-  - commands: [The strongbox hangs open. Nothing left but tar and sand.]
+  - commands: [The ironbound strongbox hangs open. Nothing inside now but salt crust and tar.]
     trigger: action
     move: fixed
     cond: {self: A}

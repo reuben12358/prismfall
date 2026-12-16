@@ -68,7 +68,7 @@ def gala():
 
 def spire():
     door = [SE('Door enter'), {'transfer': {'map': 186, 'x': 13, 'y': 17, 'dir': 'up'}}]
-    return [ev('RB Gala door', (12, 5), page(['The private lift to the Gala Hall. A brass plate: EXHIBITION PREVIEW.']),  # filler
+    return [ev('RB Gala door', (12, 5), page(['Private lift to the Spire Promenade. A brass plaque reads: FESTIVAL COUNCIL — EXHIBITION PREVIEW.']),  # Gemini, CH2_4_FILLER_LINES.md
                page(door, cond=CH4, trigger='touch'))]      # a walkable tile with no sprite: the lift runs as you step in
 
 
@@ -98,14 +98,14 @@ def rook():
             out.append(c)
         return out
     e['pages'][0]['commands'] = walk(e['pages'][0]['commands'])
-    e['pages'][1]['commands'] = [P('ROOK', 'happy', "Badge looks good on you. Rest up tonight, yeah?")]      # filler
+    e['pages'][1]['commands'] = [P('ROOK', 'happy', "Arclight Badge looks electric on you! Crash early tonight—tomorrow's gonna blow the roof off.")]  # Gemini, CH2_4_FILLER_LINES.md (Arclight for "Circuit")
     return [e]
 
 
 # ---- 183: the Arcade's runaway Rotom (#18) --------------------------------------------------------------------------
 def arcade():
     boss = [IF('pfm?(:sq18_arcade_rotom_done)',
-               [N('Arcade Floor Manager', "Registers humming, PCs humming. That third Rotom still sulks when you leave.")],  # filler
+               [N('Arcade Floor Manager', "Tills are singing, PCs are humming, and even that third Rotom's behaving—mostly.")],  # Gemini, CH2_4_FILLER_LINES.md
                [IF('pfm_count(:sq18_rotom) >= 3',
                    [N('Arcade Floor Manager', "Power's steady! Take this Light Clay—our PCs and Mart counters stay open right "
                                               'through the night!'),
@@ -167,7 +167,7 @@ def concourse():
              SE('Heal'), {'heal': True},
              N('League Field Medic', 'All patched up. Stay sharp out there!')]
     dark_doors = [IF('!pfm?(:sq18_arcade_rotom_done)',
-                     ['The doors are dark. Only emergency lamps glow behind the glass.', BACK])]                # filler
+                     ["Power's out — the doors won't budge! A League Field Medic is healing teams out on the Concourse.", BACK])]  # Gemini, the playtest REPORT.md P1
     swept = [IF('!pfm?(:rb_ch4_square)', [
         {'tone': [-82, -82, -60, 28, 0]}, {'wait': 10},
         SE('Anim/Thunderbolt'),
@@ -215,7 +215,7 @@ def concourse():
         {'var': ['STORY_ACT', 2]}, {'var': ['STORY_CHAPTER', 5]},
         {'tone': [0, 0, 0, 0, 30]}])]
     night = C('var(153) >= 2 && !map_flag(:rb_ch4_night_over)')
-    gym_shut = [N('Gym attendant', "Rook's up at the Meridian Spire this afternoon—Exhibition preview. Gym's shut till he's back!"),  # filler
+    gym_shut = [N('Gym attendant', "Rook's up at the Lumen Spire for the Exhibition preview! Circuit Gym's locked till he's back."),  # Gemini, CH2_4_FILLER_LINES.md
                 S('pfm_set(:rb_ch4_gym_shut)'),          # the Main Quest's next line (Trials 142): up the Spire
                 BACK]
     west = [SE('Door exit'), {'tone': [-255, -255, -255, 0, 10]}, {'wait': 10},
@@ -271,8 +271,8 @@ def vault():
              'r = TrainerBattle.start(:FIXER_ILANA, "Ilana", 1, :FIXER_VEX, "Vex", 2); pbDeregisterPartner; r')
     after = [P('VEX', 'angry', 'Tch. Take the win. We already took what we came for!'),
              P('ILANA', 'neutral', "Well played, Warden. It doesn't change the outcome.")]
-    lost = [P('VEX', 'smug', 'Ha! Lights out for you too, rookie!'),                                              # filler
-            P('ILANA', 'neutral', "Enough. We're done here."), {'heal': True}]
+    lost = [P('VEX', 'smug', "Ha! Lights out for Lumen's shiny new rookie too!"),  # Gemini, CH2_4_FILLER_LINES.md
+            P('ILANA', 'neutral', "Enough, Vex. We have the Plate—move."), {'heal': True}]
     gone = [SE('Anim/Teleport'), {'wait': 12},
             MV('RB Ilana (vault)', [{'opacity': 0}], wait=False), MV('RB Vex (vault)', [{'opacity': 0}]),
             P('ROOK', 'angry', '...Gone. Straight up the service shaft!'),

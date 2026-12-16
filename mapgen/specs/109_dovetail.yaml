@@ -865,7 +865,7 @@ events:
   at: [9, 15]
   pages:
   - commands:
-    - 'Deckhand: Gangway''s not down yet, rookie. Captain''s orders.'
+    - 'Deckhand: Gangway''s not down yet, rookie! Head up to the bow rail — Captain Edda''s calling everyone.'
     - move:
         who: player
         route: [up]

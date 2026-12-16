@@ -217,12 +217,12 @@ CLERKS = [
     MV('Elowen clerk', ['turn_down'], wait=False), MV('Isenmar clerk', ['turn_down']),
     N('Elowen Clerk', "Name and town, please."),
     N('Isenmar Clerk', "Name and hall."),
-    N('Meridian Clerk', "Name and tint. Hand on the plate, please."),
+    N('Directorate Clerk', "Name and trainer ID. Press your League pass to the stamp, please."),
     S('pbSEPlay("Ring Glass Harmonic", 70, 140)'), {'wait': 40},                  # chime. Then nothing. The plate stays dark.
-    N('Meridian Clerk', "\\pfe[dots]..."),
-    N('Meridian Clerk', "I'll put \"pending\"."),
+    N('Directorate Clerk', "\\pfe[dots]..."),
+    N('Directorate Clerk', "I'll mark it \"Festival transit\"."),
     MV('Elowen clerk', ['turn_right']),
-    N('Elowen Clerk', "There's no box for \"pending\"."),
+    N('Elowen Clerk', "There's no box for \"Festival transit\"."),
     MV('Isenmar clerk', ['turn_left']),
     N('Isenmar Clerk', "There's no box for anything. Stamp it and let them through."),
     MV('Elowen clerk', ['turn_down'], wait=False), MV('Isenmar clerk', ['turn_down']),
@@ -408,13 +408,14 @@ EEL_GUARDED = [IF(is_step(1), EEL)]
 EEL_BUILT = ["Smoked eel! Smoked char! Smoked anything you hold still long enough!",
              "The Warden buys two every night after a gym fight. Win or lose. Mostly win."]
 EEL_AFTER = [N('Eel-smoker', "I keep a ledger. \"THE BOY: four eels, daily.\" It's day one and I've had to start a second page.")]
-PELLA_1 = [N('Pella', "I race my boat down the race!"), N('Pella', "When the river stops, it stops too. Then it's a draw.")]
-PELLA_2 = [N('Pella', "My da says never go on the water when it's stopped."), N('Pella', "It's stopped all the time now."),
-           N('Pella', "What's the point of a rule that's on all the time?")]
+PELLA_1 = [N('Harbour Kid', "I race my wooden boat down the mill-race!"),
+           N('Harbour Kid', "When the tide slows down, my boat stops too. Then everybody ties!")]
+PELLA_2 = [N('Harbour Kid', "My da says never wade out when the channel goes glass-flat."), N('Harbour Kid', "It goes glass-flat twice a week now!"),
+           N('Harbour Kid', "What's the point of a rule if the water never moves?")]
 PELLA_AFTER = [N('Pella', "I'm not allowed on the water any more."),
                N('Pella', "Not even when it's stopped. ESPECIALLY not when it's stopped.")]
-LOCK_SHUT = [N('Lock-keeper', "Tidelock's shut today."),
-             N('Lock-keeper', "The Warden's at the Guild vote on the Mill Quay, up the towpath. North."),
+LOCK_SHUT = [N('Lock-keeper', "Tidelock's latched while the quay settles its toll row."),
+             N('Lock-keeper', "Warden Marisol's down on the Mill Quay, up the towpath north."),
              N('Lock-keeper', "She's the Guild's Warden, see. Elected."),
              N('Lock-keeper', "When the Guild calls, she goes, and the gym waits."),
              N('Lock-keeper', "You can go and watch. Everybody watches.")]
@@ -459,9 +460,9 @@ def events_160_day():
                                 N('Teamster', "Isenmar sleds, Isenmar furs, Isenmar men."),
                                 N('Teamster', "Ossaria says it's none of their business. It happened on their sand.")], 'NPC 21', 'left'),
               page([], cond=V(3)), page([N('Teamster', "Ossaria says it's none of their business. It happened on their sand.")], 'NPC 21', 'left', cond=V(4))), 50, 38),
-        at(ev('Meridian recruiter', page([N('Meridian Recruiter', "Heat contracts! Meridian Contract Seven!"),
-                                          N('Meridian Recruiter', "Warm for life, and your grandchildren's lives!")], 'NPC 12', 'down'),
-              page([], cond=V(3)), page([N('Meridian Recruiter', "Heat contracts! Meridian Contract Seven!")], 'NPC 12', 'down', cond=V(4))), 25, 41),
+        at(ev('Meridian recruiter', page([N('Directorate Clerk', "Festival-grid heating vouchers! Sign up for Lumen's winter quota!"),
+                                          N('Directorate Clerk', "Steady warmth all winter, straight from the Spire turbines!")], 'NPC 12', 'down'),
+              page([], cond=V(3)), page([N('Directorate Clerk', "Festival-grid heating vouchers! Sign up for Lumen's winter quota!")], 'NPC 12', 'down', cond=V(4))), 25, 41),
         at(ev('Heat poster', page(["POSTER: \"WINTER WARMTH FOR ISENMAR — Ecological Directorate.\" The print shows gleaming Festival turbines lighting a frozen harbour.",
                                    "Somebody has written under it: \"THEIRS.\""])), 26, 38),
         at(ev('Fishwife', page([N('Fishwife', "Director Orin Vey? The man running the Festival Council up in Lumen?"),
@@ -469,7 +470,7 @@ def events_160_day():
                                 N('Fishwife', "I've seen the postman's face.")], 'NPC 11', 'down'),
               page([], cond=V(3)), page([N('Fishwife', "His clerks send wax-sealed permits down from Lumen Spire every week.")], 'NPC 11', 'down', cond=V(4))), 14, 29),
         # the Lock Hall door opens at step 5 (its only approach is this tile)
-        at(ev('Tidelock (shut)', page(step_back(N('Lock-keeper', "Tidelock's shut today.")), trigger='touch', through=True),
+        at(ev('Tidelock (shut)', page(step_back(N('Lock-keeper', "Tidelock's latched while the quay settles its toll row.")), trigger='touch', through=True),
               page([], cond=V(5), through=True)), 46, 14),
         # the built "Teo" (a one-page summary of the night) is retired: "The Night the Ebb Stopped" replaces it
         at(ev('Teo', page([])), 29, 31),
@@ -495,8 +496,8 @@ NIGHT_STOP = [
     # the river stops; every wheel freezes; you can hear the rain land on the water, and the water doesn't move
     S('pbSEPlay("Void Eat Bass Implosion", 70, 70)'), tone(-110, -105, -40, 110, 30), {'var': ['EBB_STATE', 2]},
     {'wait': 120},
-    N('Dockworker (from a window)', "That's not a stutter."),
-    N('Dockworker (from a window)', "That's... it's not coming back."),
+    N('Dockworker', "That's not a stutter."),
+    N('Dockworker', "That's... it's not coming back."),
     # doors open up and down the quay; people in nightshirts on their steps with lamps
     S('pbSEPlay("Door exit", 60, 90)'), MV('Townsfolk (night) 1', show('NPC 03', 2)), {'wait': 8},
     S('pbSEPlay("Door exit", 50, 80)'), MV('Townsfolk (night) 2', show('NPC 19', 2)), {'wait': 12},

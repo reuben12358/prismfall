@@ -67,14 +67,15 @@ events:
   - commands:
     - {script: pfm_arena_model}
     - '"THE PRISM ARENA. Crownhaven''s ancient Temple-Arena, restored for the Festival of Light by the Ecological Directorate. Seventeen buried Plates. One stage."'
-    - 'Seventeen miniature crystal pillars ring the scale model—and an eighteenth blank pedestal sits empty at the center.'
+    - Seventeen miniature crystal pillars ring the scale model—and an eighteenth blank pedestal sits empty at the center.
     trigger: action
     move: fixed
   at: [5, 11]
 - type: event
   name: Imprint exhibit
   pages:
-  - commands: ['DIRECTORATE EXHIBIT: "Ancient Type Plates anchor Velmora''s climate. Our Spire regulators stabilize their resonance for the Festival Grid." A diagram shows lines draining from buried stones.']
+  - commands: ['DIRECTORATE EXHIBIT: "Ancient Type Plates anchor Velmora''s climate. Our Spire regulators stabilize their resonance for the Festival Grid." A diagram
+        shows lines draining from buried stones.']
     trigger: action
     move: fixed
   at: [19, 11]
@@ -118,7 +119,7 @@ events:
   name: RB Gala door
   at: [12, 5]
   pages:
-  - commands: ['The private lift to the Gala Hall. A brass plate: EXHIBITION PREVIEW.']
+  - commands: ['Private lift to the Spire Promenade. A brass plaque reads: FESTIVAL COUNCIL — EXHIBITION PREVIEW.']
     trigger: action
     move: fixed
   - commands:

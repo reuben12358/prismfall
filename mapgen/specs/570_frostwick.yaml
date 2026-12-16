@@ -857,7 +857,7 @@ events:
       - Battle the stray.
       - Let it be.
       branches:
-      - - 'Snom: Snom!'
+      - - 'Snom: Snom-snom!'
         - script: WildBattle.start(:SNOM, 30)
       - []
       cancel: 1

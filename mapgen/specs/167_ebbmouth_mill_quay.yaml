@@ -1185,7 +1185,7 @@ events:
   - commands:
     - if: pfm?(:sq04_poaching_pt1_done)
       then:
-      - 'Harbour Watch: That Goldeen''s taken to you like a buoy to a rope. Keep it out of nets.'
+      - 'Harbour Watch: That rescued Goldeen''s already stuck to you like barnacles to a pier. Keep it safe out there.'
       else:
       - 'Dock Tough 1: Boss Vex wants three coastal variants on the Lumen barge before moonrise—shut that lid!'
       - 'Dock Tough 2: Hey! Who''s nosing behind the barrels?! Shut ''em up!'
@@ -1217,7 +1217,7 @@ events:
         - script: pfm_set(:sq04_poaching_pt1_done)
         - script: $game_map.need_refresh = true
         else:
-        - 'Dock Tough 2: Ha! Go cry to the Watch, kid.'
+        - 'Dock Tough 2: Ha! Go tattle to the Harbour Watch, kid—we''ll be halfway to Lumen!'
         - heal: true
     trigger: touch
     move: fixed
@@ -1237,7 +1237,7 @@ events:
   - commands:
     - if: pfm?(:sq04_poaching_pt1_done)
       then:
-      - 'Harbour Watch: That Goldeen''s taken to you like a buoy to a rope. Keep it out of nets.'
+      - 'Harbour Watch: That rescued Goldeen''s already stuck to you like barnacles to a pier. Keep it safe out there.'
       else:
       - 'Dock Tough 1: Boss Vex wants three coastal variants on the Lumen barge before moonrise—shut that lid!'
       - 'Dock Tough 2: Hey! Who''s nosing behind the barrels?! Shut ''em up!'
@@ -1269,7 +1269,7 @@ events:
         - script: pfm_set(:sq04_poaching_pt1_done)
         - script: $game_map.need_refresh = true
         else:
-        - 'Dock Tough 2: Ha! Go cry to the Watch, kid.'
+        - 'Dock Tough 2: Ha! Go tattle to the Harbour Watch, kid—we''ll be halfway to Lumen!'
         - heal: true
     trigger: action
     move: fixed
@@ -1290,7 +1290,7 @@ events:
   - commands:
     - if: pfm?(:sq04_poaching_pt1_done)
       then:
-      - 'Harbour Watch: That Goldeen''s taken to you like a buoy to a rope. Keep it out of nets.'
+      - 'Harbour Watch: That rescued Goldeen''s already stuck to you like barnacles to a pier. Keep it safe out there.'
       else:
       - 'Dock Tough 1: Boss Vex wants three coastal variants on the Lumen barge before moonrise—shut that lid!'
       - 'Dock Tough 2: Hey! Who''s nosing behind the barrels?! Shut ''em up!'
@@ -1322,7 +1322,7 @@ events:
         - script: pfm_set(:sq04_poaching_pt1_done)
         - script: $game_map.need_refresh = true
         else:
-        - 'Dock Tough 2: Ha! Go cry to the Watch, kid.'
+        - 'Dock Tough 2: Ha! Go tattle to the Harbour Watch, kid—we''ll be halfway to Lumen!'
         - heal: true
     trigger: action
     move: fixed

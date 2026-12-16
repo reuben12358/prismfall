@@ -49,14 +49,14 @@ module Prismfall
         0 => ["The Lock Road", "Ebbmouth's towpath gate is open. Take the Lock Road east to Lumen City and its Circuit Gym."],
         1 => ["Gym 4: the Circuit Gym", "Rook is back. Earn your fourth badge at the Circuit Gym, on the west side of the Concourse."],
         2 => ["Lights out", "Something's wrong out on the Concourse. Go and see."],
-        3 => ["Plate Vault 952", "Take the Meridian Spire's service lift down to Plate Vault 952, with Rook."],
+        3 => ["Plate Vault 952", "Take the Lumen Spire's service lift down to Plate Vault 952, with Rook."],
         4 => ["The Brass Road", "Act I is over. Take the Brass Road west out of Lumen toward Duneholt."]
       },
       5 => {
         0 => ["The Brass Road", "Take the Brass Road west out of Lumen toward Duneholt."]
       }
     }.freeze
-    REBOOT_SPIRE = ["The Meridian Spire", "Rook's Circuit Gym is shut while he's up the Meridian Spire. Find him in the Gala Hall."].freeze
+    REBOOT_SPIRE = ["The Lumen Spire", "Rook's Circuit Gym is shut while he's at the Exhibition preview. Find him up the Lumen Spire."].freeze
     REBOOT_MORNING = ["The morning after", "Step out of the Lumen Pokémon Center. Someone's been waiting by the steps."].freeze
     # V119 INTERLUDE_ACTIVE 6: Tessa's section (028, interlude 6)
     REBOOT_INTERLUDES = { 6 => ["Tessa", "The hum in the wood",
@@ -133,7 +133,8 @@ end
 # The chapter cards on a reboot save (020 ChapterOpeningCards plays them when V102 changes). The old cards are the old
 # chapters (Tidewatch, Curtain Call, The Weaver's Debt, Both Ways); here the reboot's titles and places go on the card
 # art that matches the place (Ch2 Briarwick on the old Briarwick art, Ch3 Ebbmouth on the Ebbmouth art, Ch4 Lumen on
-# the Lumen art) until Gemini paints reboot cards. The reboot's Chapter 1 starts on the ferry, so the prologue card
+# the Lumen art) until Gemini paints reboot cards. Lumen's tower is the Lumen Spire (Gemini's Rev 2.1 decision,
+# CH2_4_FILLER_LINES.md); the map banners still say Meridian until the cut-over renames them. The reboot's Chapter 1 starts on the ferry, so the prologue card
 # (V102 0) shows Chapter 1 and the Chapter 1 card (V102 1, the pier) is then skipped. The old Chapter 5 card
 # (Ten Years of Light, the gala the reboot retired) does not play at the end of Act I; Act II isn't rebuilt yet.
 #===============================================================================
@@ -147,7 +148,7 @@ if defined?(Prismfall::ChapterCards) && defined?(Prismfall::ChapterCards::CHAPTE
         :CH01 => [:CH01, "Low Tide, Open Road",   "Ferrow's Landing · Saltmere"],
         :CH02 => [:CH03, "Threads Under Tension", "The Weavers' Road · Briarwick"],
         :CH03 => [:CH04, "Whiteout & Saltwater",  "Frostwick · Ebbmouth"],
-        :CH04 => [:CH05, "Lights Out in Lumen",   "Lumen City · Meridian Spire"]
+        :CH04 => [:CH05, "Lights Out in Lumen",   "Lumen City · Lumen Spire"]
       }.freeze
       REBOOT_NUMS = { :CH00 => "CHAPTER 1", :CH01 => "CHAPTER 1", :CH02 => "CHAPTER 2", :CH03 => "CHAPTER 3",
                       :CH04 => "CHAPTER 4" }.freeze

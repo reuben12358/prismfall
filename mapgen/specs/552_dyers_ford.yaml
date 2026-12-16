@@ -299,7 +299,7 @@ events:
   pages:
   - commands:
     - if: pfm?(:sq13_snagged_wagon_done)
-      then: ['Dye Merchant: Axle''s free and the indigo''s dry. Mind the willows on your way.']
+      then: ['Dye Merchant: Axle''s spinning free and the indigo stayed dry. Watch the willow boughs ahead.']
       else:
       - 'Dye Merchant: Whole axle''s wrapped tight in fresh silk! Something big dropped straight out of the willows!'
       - move:
@@ -329,7 +329,7 @@ events:
             route:
             - {opacity: 0}
             wait: true
-        - 'Dye Merchant: It''s back up in the boughs! Patch yourself up—it''ll drop again.'
+        - 'Dye Merchant: It swung straight back into the willows! Patch up—it''ll drop again any second.'
         - {heal: true}
     trigger: action
     move: fixed

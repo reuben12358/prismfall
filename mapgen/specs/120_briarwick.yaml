@@ -1459,7 +1459,7 @@ events:
   - 13
   pages:
   - commands:
-    - 'Loomhouse door: A note on the latch: "Shut till the silk-moth nests settle. I''m out in Gossamer Wood. —Warden Tamsin"'
+    - 'Loomhouse door: Pinned to the latch: ''Loomhouse closed till the silk broods calm. Out in Gossamer Wood. —Tamsin'''
     - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
     trigger: touch
     move: fixed
@@ -1595,7 +1595,7 @@ events:
       - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
       - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
       else:
-      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - '\pf[REID,happy]Reid: Ha! Point to me! Don''t sweat it—Tamsin''s webs won''t cut you any slack either.'
       - heal: true
     - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
     - move:
@@ -1660,7 +1660,7 @@ events:
       - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
       - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
       else:
-      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - '\pf[REID,happy]Reid: Ha! Point to me! Don''t sweat it—Tamsin''s webs won''t cut you any slack either.'
       - heal: true
     - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
     - move:
@@ -1725,7 +1725,7 @@ events:
       - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
       - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
       else:
-      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - '\pf[REID,happy]Reid: Ha! Point to me! Don''t sweat it—Tamsin''s webs won''t cut you any slack either.'
       - heal: true
     - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
     - move:
@@ -1790,7 +1790,7 @@ events:
       - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
       - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
       else:
-      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - '\pf[REID,happy]Reid: Ha! Point to me! Don''t sweat it—Tamsin''s webs won''t cut you any slack either.'
       - heal: true
     - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
     - move:
@@ -1855,7 +1855,7 @@ events:
       - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
       - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
       else:
-      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - '\pf[REID,happy]Reid: Ha! Point to me! Don''t sweat it—Tamsin''s webs won''t cut you any slack either.'
       - heal: true
     - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
     - move:
@@ -1920,7 +1920,7 @@ events:
       - '\pf[REID,shocked]Reid: ...Huh. You''ve been training.'
       - '\pf[REID,happy]Reid: Good! Means I have to work harder—would''ve been boring if I ran away with the whole circuit!'
       else:
-      - '\pf[REID,happy]Reid: Ha! That one''s mine. Tamsin''s webs won''t go that easy on you, though.'
+      - '\pf[REID,happy]Reid: Ha! Point to me! Don''t sweat it—Tamsin''s webs won''t cut you any slack either.'
       - heal: true
     - 'Reid: Still, I''m feeling sharp. Come on—let''s go sign in at the Loomhouse before Tamsin locks up for tea!'
     - move:

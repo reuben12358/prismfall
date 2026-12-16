@@ -39,7 +39,8 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   walker logs every line and objective and takes the player's screenshots. Fixed: the Main Quest and the chapter cards
   on reboot saves (Trials 142), the old Pageant (145) and Playhouse Juno retired, the badge-case chord and stage
   directions skipped, badge names and next-stop lines after Gyms 1–4, three off-screen scenes restaged (570, 578, 529).
-  Gemini's part is in REVIEW.md (2026-12-16, "A blind playthrough").
+  Gemini's part is in REVIEW.md (2026-12-16, "A blind playthrough"). Then Gemini's own blind-playtest report and its
+  32 voiced filler lines went in, with the Ch1 wild-level ramp (Lacecliff 9–13, Marram Down 12–16).
 - [ ] The cut-over: New Game turns S195 on; retire the old Act I events (the build sheet's table) and re-key Cap Lock's
   quests to the new chapters. Waiting on Reuben's go-ahead.
 - [ ] Act I difficulty can't be judged from the walker: its auto-won battles give no EXP, so the starter stays at Lv 5.

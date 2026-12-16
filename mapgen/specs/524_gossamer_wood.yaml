@@ -516,7 +516,7 @@ events:
             - {opacity: 0}
             wait: true
         - var: [RB_CH2_STEP, 1]
-        else: ['Tamsin: Three broods strayed south. Follow the lanterns and nudge them home—gently.']
+        else: ['Tamsin: Three silk broods wandered south. Follow the paper lanterns and guide them home gently.']
     trigger: action
     move: fixed
     graphic: {sprite: TAMSIN, dir: up}
@@ -553,7 +553,7 @@ events:
         else: ['Tamsin: Lend me two steady hands? Help guide these three stray broods north along the lanterns.']
       - {script: 'pfm_set(:sq12_tamsin_met)'}
       - {script: $game_map.need_refresh = true}
-      else: ['Juno: Tamsin knows these broods by name. Ask her.']
+      else: ['Juno: Tamsin raises every brood in these woods by hand. Listen to her and they won''t panic.']
     trigger: action
     move: fixed
     graphic: {sprite: JUNO, dir: left}
@@ -950,5 +950,5 @@ events:
   name: RB Cordon notice
   at: [43, 103]
   post: false
-  text: CLOSED BY ORDER OF THE ACCORD. Agitated bug swarms on the timber trail.
+  text: TRAIL CLOSED — WARDEN ORDER. Silk-moth broods disturbed on the Gossamer road. Stay clear.
   story: reboot_ch2

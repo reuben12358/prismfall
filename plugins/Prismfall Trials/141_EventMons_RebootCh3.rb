@@ -13,8 +13,8 @@ em = Prismfall::EventMons
 em.register(:RB_GULLCRY_WATTREL, {
   :species => :WATTREL, :level => 26, :nature => :TIMID, :ivs => 20,
   :kind => :gift, :badges => 3, :floor => 3, :map => 561, :chapter => 3,
-  :promise => "The little Wattrel hops onto your bag strap, then back to the ledge. It isn't leaving its flock just yet.",
-  :arrives => "A Wattrel lands on your shoulder, salt in its feathers. The Gullcry chick has come to find you.",
+  :promise => "The little Wattrel tugs your bag strap, chirps once, then hops back to watch its nest for now.",   # Gemini
+  :arrives => "A blur of yellow wings drops from the sky—the Gullcry Wattrel lands on your shoulder, ready to fly!",   # Gemini
   :where => "Gullcry Cliffs, the cliffside nest (#15; arrives with the 3rd seal)",
   :why => "Electric: an answer to Marisol inside the gift horizon, so it waits for her badge"
 })

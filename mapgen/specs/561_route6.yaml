@@ -759,7 +759,7 @@ events:
   pages:
   - commands:
     - if: pfm?(:sq15_cliff_nest_done)
-      then: ['Cliff Watcher: The chicks are fledging fine now. Mind the loose shale on your way.']
+      then: ['Cliff Watcher: Nestlings are stretching their wings in peace again. Watch the loose shale down the path.']
       else:
       - 'Cliff Watcher: That rogue Kilowattrel''s been bullying our cliff nests all morning!'
       - 'Cliff Watcher: Knock some sense into it before those young chicks tumble off the ledge!'
@@ -798,7 +798,7 @@ events:
             route:
             - {opacity: 0}
             wait: true
-        - 'Cliff Watcher: It''s circling back! Patch up and have another go!'
+        - 'Cliff Watcher: It''s banking round for another dive! Patch your team up and drive it off!'
         - {heal: true}
     trigger: action
     move: fixed

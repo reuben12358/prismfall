@@ -591,7 +591,7 @@ events:
     move: fixed
     through: true
   - commands:
-    - '\pf[TESSA,neutral]Tessa: Not yet. Whatever''s humming is up past that shrine.'
+    - '\pf[TESSA,neutral]Tessa: Hold on—we''re not leaving yet. Whatever''s humming down here is right past that shrine.'
     - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
     move: fixed
@@ -618,7 +618,7 @@ events:
     move: fixed
     through: true
   - commands:
-    - '\pf[TESSA,neutral]Tessa: Not yet. Whatever''s humming is up past that shrine.'
+    - '\pf[TESSA,neutral]Tessa: Hold on—we''re not leaving yet. Whatever''s humming down here is right past that shrine.'
     - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
     move: fixed

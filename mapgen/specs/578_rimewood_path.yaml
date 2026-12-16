@@ -486,7 +486,7 @@ events:
             wait: true
         - var: [RB_CH3_STEP, 2]
         else:
-        - '\pf[MILA,angry]Mila: Ugh—they''re still boxed in! Catch your breath, we go again!'
+        - '\pf[MILA,angry]Mila: Tch—they''re still cornered! Shake it off, \PN, we''re going right back in!'
         - {heal: true}
     trigger: autorun
     move: fixed

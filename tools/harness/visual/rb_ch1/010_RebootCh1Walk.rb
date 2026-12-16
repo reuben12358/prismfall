@@ -696,7 +696,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       w_go(541) if $game_map.map_id != 541
       if side?
         w_do("RB Salt-Pan Warden", :use)
-        w_want("#9 the salt-pans (TM03 Water Pulse)") { pfm?(:sq09_salt_pans_done) && $bag.has?(:TM03) }
+        w_want("#9 the salt-pans (TM18 Rain Dance)") { pfm?(:sq09_salt_pans_done) && $bag.has?(:TM18) }
         if $bag.has?(:SALTMEREHARBOURKEY)        # :ch1_tide_stone :turned_in
           w_do("RB Wreckers' cache", :here)
           w_want("the wreckers' cache") { pfm?(:sq_wreckers_cache_opened) && $bag.has?(:HEARTSCALE) }

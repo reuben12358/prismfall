@@ -248,8 +248,8 @@ events:
           1, :FIXER_VEX, "Vex", 2); pbDeregisterPartner; r
         then: ['\pf[VEX,angry]Vex: Tch. Take the win. We already took what we came for!', '\pf[ILANA,neutral]Ilana: Well played, Warden. It doesn''t change the outcome.']
         else:
-        - '\pf[VEX,smug]Vex: Ha! Lights out for you too, rookie!'
-        - '\pf[ILANA,neutral]Ilana: Enough. We''re done here.'
+        - '\pf[VEX,smug]Vex: Ha! Lights out for Lumen''s shiny new rookie too!'
+        - '\pf[ILANA,neutral]Ilana: Enough, Vex. We have the Plate—move.'
         - {heal: true}
       - if: pf_chose?(:ch4_lumen_split, :hold_square)
         then:

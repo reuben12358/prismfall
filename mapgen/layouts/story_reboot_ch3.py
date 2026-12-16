@@ -56,7 +56,7 @@ def frostwick():
     snom = [SE('Cries/SNOM'), MV('self', ['through_on', {'jump': [0, 0]}, 'left', 'left', {'opacity': 0}]),
             S('pfm_add(:sq14_snom_home)'), {'selfswitch': ['A', True]}]
     wild = [CH(['Battle the stray.', 'Let it be.'],
-               [[N('Snom', 'Snom!'), S('WildBattle.start(:SNOM, 30)')], []], cancel=1)]                           # filler
+               [[N('Snom', 'Snom-snom!'), S('WildBattle.start(:SNOM, 30)')], []], cancel=1)]  # Gemini, CH2_4_FILLER_LINES.md
     started = {'comment': 'Condition: map_flag(:sq14_started)'}
     return ([ev('RB Hail on the pass', (2, 2), page([]), page(hail, cond=CH3, trigger='autorun'), page(HIDE, cond=AT(1))),
              # under the east gate's arch, just in from the pass (the player comes in at x 59, y 23-26): on screen when she
@@ -88,7 +88,7 @@ def waystation():
              SETV(1), {'selfswitch': ['A', True]},
              {'tone': [0, 0, 0, 0, 30]}, {'wait': 20}]
     bench = [IF('pfm?(:sq14_sled_pack_done)',
-                [N(GRAN, "The sled-pack's all present and snoring. Bless you again, \\PN.")],                        # filler
+                [N(GRAN, "Every last sled-pup is back by the hearth, snoring like a bellows. Bless you, \\PN.")],  # Gemini, CH2_4_FILLER_LINES.md
                 [IF('pfm_count(:sq14_snom_home) >= 3',
                     [N(GRAN, 'Every last icy lump back by the stove! Bless you, \\PN.'),
                      N(GRAN, "Take this Never-Melt Ice—and tell our sled-riders down the line you're a friend of Frostwick."),
@@ -123,7 +123,7 @@ def ridge():
             P('MILA', 'neutral', "Let me pack my sled-bag and kiss Gran goodbye—I'll catch up to you down in Ebbmouth!"),
             MV('RB Mila (ridge)', ['through_on', 'down', 'down', {'opacity': 0}]),
             SETV(2)],
-           [P('MILA', 'angry', "Ugh—they're still boxed in! Catch your breath, we go again!"), {'heal': True}])])]   # filler
+           [P('MILA', 'angry', "Tch—they're still cornered! Shake it off, \\PN, we're going right back in!"), {'heal': True}])])]  # Gemini, CH2_4_FILLER_LINES.md
     return [ev('RB Dawn ridge', (3, 86), page([]), page(herd, cond=AT(1), trigger='autorun'), page(HIDE, cond=AT(2))),
             # the player comes up from Frostwick at x 40-43, y 87: Mila beside them, the herd in view up the path
             # (the lamp at (42,84) hid her at (42,83); the herd at y 80 was off the top of the screen)
@@ -137,7 +137,7 @@ def ridge():
 # ---- 561 / 564: Gullcry Cliffs and the caves -----------------------------------------------------------------------
 def cliffs():
     watcher = [IF('pfm?(:sq15_cliff_nest_done)',
-                  [N('Cliff Watcher', 'The chicks are fledging fine now. Mind the loose shale on your way.')],       # filler
+                  [N('Cliff Watcher', 'Nestlings are stretching their wings in peace again. Watch the loose shale down the path.')],  # Gemini, CH2_4_FILLER_LINES.md
                   [N('Cliff Watcher', "That rogue Kilowattrel's been bullying our cliff nests all morning!"),
                    N('Cliff Watcher', 'Knock some sense into it before those young chicks tumble off the ledge!'),
                    MV('RB Nest Kilowattrel', [{'opacity': 255}, {'jump': [0, 0]}]),
@@ -154,14 +154,14 @@ def cliffs():
                           [[S('pf_event_gift(:RB_GULLCRY_WATTREL)')], []], cancel=1),
                        S('pfm_set(:sq15_cliff_nest_done)')],
                       [MV('RB Nest Kilowattrel', [{'opacity': 0}]),
-                       N('Cliff Watcher', "It's circling back! Patch up and have another go!"), {'heal': True}])])]   # filler
+                       N('Cliff Watcher', "It's banking round for another dive! Patch your team up and drive it off!"), {'heal': True}])])]  # Gemini, CH2_4_FILLER_LINES.md
     return [ev('RB Cliff Watcher', (38, 48), page(watcher, 'NPC 12', 'up')),
             ev('RB Nest Kilowattrel', (38, 47), page([], 'Followers/KILOWATTREL', 'down', through=True, opacity=0, step=True))]
 
 
 def caves():
     scout = [IF('pfm?(:sq17_maren_scout_done)',
-                [N('Hooded Scout', "Chalk marks aren't for tourists. Go on, badge-clip.")],                         # filler
+                [N('Hooded Scout', "You've got Maren's seal now—no more free tours. Keep moving, badge-clip.")],  # Gemini, CH2_4_FILLER_LINES.md
                 [N('Hooded Scout', "Wrong tunnel for sightseers, badge-clip. This line runs under Nadir's books, not Crownhaven's."),
                  N('Hooded Scout', "Maren likes knowing who's poking around our salt routes. Show me if you can handle yourself!"),
                  CH(["Let's spar.", "I'll leave you to it."],
@@ -170,7 +170,7 @@ def caves():
                           N('Hooded Scout', "Take this Black Sludge—and flash this Smuggler's Pass at Nadir's backroom door in Act Two."),
                           S('pbReceiveItem(:BLACKSLUDGE)'), S('pbReceiveItem(:SMUGGLERSPASS)'),
                           S('pfm_set(:sq17_maren_scout_done)')],
-                         [N('Hooded Scout', 'Not sharp enough yet. Come back when you are.'), {'heal': True}])],   # filler
+                         [N('Hooded Scout', "Too green for Nadir's tunnels yet. Come back when your team can hold the dark."), {'heal': True}])],  # Gemini, CH2_4_FILLER_LINES.md
                      [N('Hooded Scout', "Smart. Chalk marks aren't for tourists.")]], cancel=1)])]
     return [ev('RB Hooded Scout', (21, 15), page(scout, 'trainer_BURGLAR', 'down'))]
 
@@ -197,9 +197,9 @@ def ebbmouth():
         MV('RB Marisol (pier)', ['through_on', 'up', 'up', {'opacity': 0}]),
         SETV(3)])]
     near = [(29, 40), (30, 41), (28, 42), (26, 41), (28, 41)]
-    shut = [N('Lock-keeper', "Tidelock's shut while the Warden's down on the quay, refereeing a toll fight."), BACK]   # filler
+    shut = [N('Lock-keeper', "Tidelock's latched while Warden Marisol's down on the quay settling a pier-toll row."), BACK]  # Gemini, CH2_4_FILLER_LINES.md (Marisol for "Brine")
     cable = [IF('pfm?(:sq16_harbor_cable_done)',
-                [N('Wharf Mechanic', "Breaker's holding. My cousin's stall is just along the quay—tell her I sent you.")],  # filler
+                [N('Wharf Mechanic', "Breaker's holding steady! Hit my cousin's stall down the quay—tell her I owe you one.")],  # Gemini, CH2_4_FILLER_LINES.md
                 [N('Wharf Mechanic', "Power line snapped into the slipway! Don't throw Balls—the surge'll fry any lock right off 'em!"),
                  N('Wharf Mechanic', "Just knock the static out of 'em so I can throw the breaker!"),
                  SE('Cries/LANTURN'),
@@ -209,8 +209,8 @@ def ebbmouth():
                      S('pbReceiveItem(:TM43)'),
                      N('Wharf Mechanic', "My cousin's Specialty Ball & Water Stone stall on the quay is officially open for you too!"),
                      S('pfm_set(:sq16_harbor_cable_done)'), S('$game_map.need_refresh = true')],
-                    [N('Wharf Mechanic', "Still sparking! Catch your breath and go again."), {'heal': True}])])]      # filler
-    clerk = [N('Specialty Clerk', "My cousin says you saved the slipway. Specialty Balls and Water Stones, fair prices!"),  # filler
+                    [N('Wharf Mechanic', "Cable's still arcing wild! Catch your breath and jump back in!"), {'heal': True}])])]  # Gemini, CH2_4_FILLER_LINES.md
+    clerk = [N('Specialty Clerk', "My cousin said you saved the whole slipway. Specialty Balls and Water Stones—best stock on the quay!"),  # Gemini, CH2_4_FILLER_LINES.md
              S('pbPokemonMart([:NETBALL, :DIVEBALL, :LUREBALL, :WATERSTONE])')]
     coach = [N('Open-Mat Coach', "Welcome to Velmora's Open-Mat Dojo Circuit!"),
              N('Open-Mat Coach', 'Every room inside lets you drill clean EVs for free—no fees, no appointments.'),
@@ -236,7 +236,7 @@ def ebbmouth():
 
 def mill_quay():
     tank = [IF('pfm?(:sq04_poaching_pt1_done)',
-               [N('Harbour Watch', "That Goldeen's taken to you like a buoy to a rope. Keep it out of nets.")],      # filler
+               [N('Harbour Watch', "That rescued Goldeen's already stuck to you like barnacles to a pier. Keep it safe out there.")],  # Gemini, CH2_4_FILLER_LINES.md
                [N('Dock Tough 1', 'Boss Vex wants three coastal variants on the Lumen barge before moonrise—shut that lid!'),
                 N('Dock Tough 2', "Hey! Who's nosing behind the barrels?! Shut 'em up!"),
                 IF('setBattleRule("canLose"); setBattleRule($player.able_pokemon_count >= 2 ? "2v2" : "1v2"); '
@@ -248,7 +248,7 @@ def mill_quay():
                     N('Harbour Watch', 'Busted a smuggling run single-handed? Give that rescued Velmoran Goldeen a real home!'),
                     S('pf_event_gift(:RB_POACHED_GOLDEEN)'),
                     S('pfm_set(:sq04_poaching_pt1_done)'), S('$game_map.need_refresh = true')],
-                   [N('Dock Tough 2', "Ha! Go cry to the Watch, kid."), {'heal': True}])])]                        # filler
+                   [N('Dock Tough 2', "Ha! Go tattle to the Harbour Watch, kid—we'll be halfway to Lumen!"), {'heal': True}])])]  # Gemini, CH2_4_FILLER_LINES.md
     # the tank (25,25) is a walkable tile: stepping onto it, or talking to either tough, starts the scene
     gone = page([{'comment': 'Condition: map_flag(:sq04_poaching_pt1_done)'}])
     return [ev("RB Poachers' tank", (25, 25), page(tank, trigger='touch', through=True), dict(gone, through=True)),
@@ -263,11 +263,11 @@ PACKET = {146: ((48, 9), (160, 53, 37, 'up'), 'Ebbmouth'), 160: ((53, 36), (146,
 def packet(mid):
     at, (tm, tx, ty, td), where = PACKET[mid]
     sail = [IF('$player.badge_count >= 3',
-               [N('Packet Skipper', 'Coastal Packet, Saltmere–Ebbmouth! Bound for %s. All aboard?' % where),     # filler
+               [N('Packet Skipper', "Saltmere–Ebbmouth Coastal Packet! Next sailing's straight for %s—coming aboard?" % where),  # Gemini, CH2_4_FILLER_LINES.md
                 CH(['Board.', 'Not now.'],
                    [[SE('Door exit'), {'tone': [-255, -255, -255, 0, 16]}, {'wait': 16},
                      {'transfer': {'map': tm, 'x': tx, 'y': ty, 'dir': td}}, {'tone': [0, 0, 0, 0, 16]}], []], cancel=1)],
-               [N('Packet Skipper', "Salt-pans are clear, so the Packet can run—but I only sail for Ebbmouth's Badge Three.")])]  # filler
+               [N('Packet Skipper', "Salt-pans are clear and my boilers are hot, kid—but I only ship Badge Three trainers across the bay.")])]  # Gemini, CH2_4_FILLER_LINES.md
     return [ev('RB Packet Skipper', at, page([]),
                page([{'comment': 'Condition: map_flag(:sq09_salt_pans_done)'}] + sail, 'trainer_SAILOR', 'down'))]
 

@@ -108,7 +108,8 @@ def deck():
              SETV(1), {'selfswitch': ['B', True]}]
     to_cabin = [{'tone': [-255, -255, -255, 0, 0]}, {'selfswitch': ['A', True]},
                 {'transfer': {'map': 110, 'x': 5, 'y': 7, 'dir': 'left'}}]
-    gangway_shut = [N('Deckhand', "Gangway's not down yet, rookie. Captain's orders."), MV('player', ['up'])]  # filler
+    gangway_shut = [N('Deckhand', "Gangway's not down yet, rookie! Head up to the bow rail — Captain Edda's calling everyone."),
+                    MV('player', ['up'])]  # Gemini, the playtest REPORT.md P1
     gangway_open = [SE('Door exit'), {'tone': [-255, -255, -255, 0, 12]}, {'wait': 14},
                     {'transfer': {'map': 100, 'x': 34, 'y': 55, 'dir': 'up'}}, {'tone': [0, 0, 0, 0, 12]}]
     return [ev('RB Opening', (16, 13), page(to_cabin, trigger='autorun'),

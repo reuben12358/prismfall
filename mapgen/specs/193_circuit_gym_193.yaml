@@ -16,7 +16,9 @@ events:
 - type: event
   name: Plate cradle
   pages:
-  - commands: ['PLATE CRADLE: A cradle of brass and crystal on a plinth, where the Zap Plate should sit. It''s cold and dusty—a thick Directorate cable runs past it straight down toward the Vault.', 'A brass inspection tag hangs from the cable: ''REDIRECTED TO SPIRE VAULT — DIRECTORATE ORDER.''', 'The empty cradle feels colder than the rest of the arena.']
+  - commands: ['PLATE CRADLE: A cradle of brass and crystal on a plinth, where the Zap Plate should sit. It''s cold and dusty—a thick Directorate cable runs past
+        it straight down toward the Vault.', 'A brass inspection tag hangs from the cable: ''REDIRECTED TO SPIRE VAULT — DIRECTORATE ORDER.''', The empty cradle feels
+        colder than the rest of the arena.]
     trigger: action
     move: fixed
   at: [5, 15]
@@ -170,7 +172,7 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ROCKER, dir: down}
-  - commands: ['\pf[ROOK,happy]Rook: Badge looks good on you. Rest up tonight, yeah?']
+  - commands: ['\pf[ROOK,happy]Rook: Arclight Badge looks electric on you! Crash early tonight—tomorrow''s gonna blow the roof off.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ROCKER, dir: down}

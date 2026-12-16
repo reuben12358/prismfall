@@ -69,7 +69,7 @@ BV = {'var': ['BRIARWICK_GLASSWOOD', 1]}
 def saltings():
     fight = S('pfm_set(:rb_salt_pans_won) if Prismfall::Reboot.wild_pair([[:DRIFLOON, 25, 1], [:GRIMER, 27, 0]], :BEACH)')
     warden = [IF('pfm?(:sq09_salt_pans_done)',
-                 [N('Salt-Pan Warden', "Sluice is still running clear. Packet skipper's already polishing the brass.")],  # filler
+                 [N('Salt-Pan Warden', "Sluice is running sweet and clear. Packet skipper's already scraping barnacles off the hull.")],  # Gemini, CH2_4_FILLER_LINES.md
                  [N('Salt-Pan Warden', "Hey—trainer! Sluice gates are jammed solid since yesterday's squall!"),
                   N('Salt-Pan Warden', 'A wild Velmoran Drifloon and a foul-tempered Grimer moved right into the brine-chutes!'),
                   N('Salt-Pan Warden', "Too riled up to catch—just drive 'em back out past the flats before the whole harvest sours!"),
@@ -77,12 +77,12 @@ def saltings():
                   fight,
                   IF('pfm?(:rb_salt_pans_won)',
                      [N('Salt-Pan Warden', 'Ha! Hear that rush? Sluice is clear!'),
-                      N('Salt-Pan Warden', 'Take this Water Pulse TM—and tell the harbour master the Saltmere–Ebbmouth Coastal '
-                                           'Packet can run again!'),
-                      S('pbReceiveItem(:TM03)'),
+                      # TM18 Rain Dance, not Water Pulse: Marisol gives TM03 at Gym 3 (Gemini, playtest REPORT.md 3.2)
+                      N('Salt-Pan Warden', "Take this Rain Dance TM—if the sky won't flush the pans, your team can!"),
+                      S('pbReceiveItem(:TM18)'),
                       N('Salt-Pan Warden', "Packet skipper only sails once you've got Ebbmouth's Badge Three, mind, so keep climbing!"),
                       S('pfm_set(:sq09_salt_pans_done)')],
-                     [N('Salt-Pan Warden', "Still in the chutes! Catch your breath and give 'em another go."),  # filler
+                     [N('Salt-Pan Warden', "They're still clogging the chutes! Catch your breath and send 'em packing."),  # Gemini, CH2_4_FILLER_LINES.md
                       {'heal': True}])])]
     shut = ['A heavy brass padlock stamped "SALTMERE HARBOUR OFFICE." Won\'t budge without the dockmaster\'s key.']
     opened = [SE('Door enter'),
@@ -95,13 +95,13 @@ def saltings():
     # so it opens when you step onto it
     return [ev('RB Salt-Pan Warden', (28, 60), page(warden, 'NPC 17', 'down')),
             ev("RB Wreckers' cache", (4, 83), page(cache, trigger='touch', through=True),
-               page(['The strongbox hangs open. Nothing left but tar and sand.'], cond={'self': 'A'}))]   # filler
+               page(['The ironbound strongbox hangs open. Nothing inside now but salt crust and tar.'], cond={'self': 'A'}))]  # Gemini, CH2_4_FILLER_LINES.md
 
 
 # ---- 552: the Dyers' Ford ------------------------------------------------------------------------------------------
 def ford():
     merchant = [IF('pfm?(:sq13_snagged_wagon_done)',
-                   [N('Dye Merchant', "Axle's free and the indigo's dry. Mind the willows on your way.")],       # filler
+                   [N('Dye Merchant', "Axle's spinning free and the indigo stayed dry. Watch the willow boughs ahead.")],  # Gemini, CH2_4_FILLER_LINES.md
                    [N('Dye Merchant', "Whole axle's wrapped tight in fresh silk! Something big dropped straight out of the willows!"),
                     MV('RB Ford Ariados', [{'opacity': 255}, {'jump': [0, 0]}]),
                     SE('Cries/ARIADOS'),
@@ -113,7 +113,7 @@ def ford():
                         S('pbReceiveItem(:SHEDSHELL)'), S('pbReceiveItem(:TM89)'),
                         S('pfm_set(:sq13_snagged_wagon_done)')],
                        [MV('RB Ford Ariados', [{'opacity': 0}]),
-                        N('Dye Merchant', "It's back up in the boughs! Patch yourself up—it'll drop again."),    # filler
+                        N('Dye Merchant', "It swung straight back into the willows! Patch up—it'll drop again any second."),  # Gemini, CH2_4_FILLER_LINES.md
                         {'heal': True}])])]
     return [ev('RB Dye Merchant', (41, 30), page(merchant, 'NPC 05', 'up')),
             ev('RB Ford Ariados', (41, 29), page([], 'Followers/ARIADOS', 'down', through=True, opacity=0, step=True))]
@@ -156,7 +156,7 @@ def wood():
             SETV(1)]
     tamsin = [IF('!pfm?(:sq12_tamsin_met)', intro,
                  [IF('pfm_count(:sq12_broods) >= 3', done,
-                     [N('Tamsin', 'Three broods strayed south. Follow the lanterns and nudge them home—gently.')])])]   # filler
+                     [N('Tamsin', 'Three silk broods wandered south. Follow the paper lanterns and guide them home gently.')])])]  # Gemini, CH2_4_FILLER_LINES.md
     brood = [SE('Cries/SEWADDLE'), MV('self', ['through_on', {'jump': [0, 0]}, 'up', 'up', {'opacity': 0}]),
              S('pfm_add(:sq12_broods)'), {'selfswitch': ['A', True]}]
     met = {'comment': 'Condition: map_flag(:sq12_tamsin_met)'}
@@ -179,10 +179,10 @@ def wood():
     for e in nest: e['pages'].append(page([], cond=AT(1), through=True))
     cordon = [clone('524_gossamer_wood.yaml', 524, 'Accord cordon %d' % i, BV, AT(1)) for i in (1, 2, 3)]
     notice = {'type': 'sign', 'name': 'RB Cordon notice', 'at': [43, 103], 'post': False,
-              'text': 'CLOSED BY ORDER OF THE ACCORD. Agitated bug swarms on the timber trail.'}            # filler
+              'text': 'TRAIL CLOSED — WARDEN ORDER. Silk-moth broods disturbed on the Gossamer road. Stay clear.'}  # Gemini, CH2_4_FILLER_LINES.md
     return ([ev('RB Tamsin', (30, 33), page([], 'TAMSIN', 'down'), page(tamsin, 'TAMSIN', 'up'), page(HIDE, cond=AT(1))),
              ev('RB Juno', (32, 34), page([], 'JUNO', 'left'), page([IF('!pfm?(:sq12_tamsin_met)', intro,
-                                                                       [N('Juno', 'Tamsin knows these broods by name. Ask her.')])],  # filler
+                                                                       [N('Juno', "Tamsin raises every brood in these woods by hand. Listen to her and they won't panic.")])],  # Gemini, CH2_4_FILLER_LINES.md
                                                                     'JUNO', 'left'), page(HIDE, cond=AT(1))),
              ev('RB Tessa tracks the hum', (14, 9), page([], through=True),
                 page(hum, cond=AT(3), trigger='autorun', through=True), page(HIDE, cond={'self': 'A'}))]
@@ -199,8 +199,8 @@ def windfall():
 
 # ---- 120: Briarwick ------------------------------------------------------------------------------------------------
 def briarwick():
-    latch = [N('Loomhouse door', "A note on the latch: \"Shut till the silk-moth nests settle. I'm out in Gossamer Wood. "
-                                 '—Warden Tamsin"'),                                                    # filler
+    latch = [N('Loomhouse door', "Pinned to the latch: 'Loomhouse closed till the silk broods calm. Out in Gossamer Wood. "
+                                 "—Tamsin'"),  # Gemini, CH2_4_FILLER_LINES.md
              BACK]
     gate = [N('Briarwick Kid', "Four straight matches without even calling a switch?! Where'd you learn to battle like that?"),
             P('REID', 'happy', "Ha—just keeping pace with my partners! Here, grab a Berry for your Caterpie, buddy."),
@@ -215,7 +215,7 @@ def briarwick():
             IF('setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 2)',
                [P('REID', 'shocked', '...Huh. You\'ve been training.'),
                 P('REID', 'happy', 'Good! Means I have to work harder—would\'ve been boring if I ran away with the whole circuit!')],
-               [P('REID', 'happy', "Ha! That one's mine. Tamsin's webs won't go that easy on you, though."),      # filler
+               [P('REID', 'happy', "Ha! Point to me! Don't sweat it—Tamsin's webs won't cut you any slack either."),  # Gemini, CH2_4_FILLER_LINES.md
                 {'heal': True}]),
             N('Reid', "Still, I'm feeling sharp. Come on—let's go sign in at the Loomhouse before Tamsin locks up for tea!"),
             MV('RB Reid', ['through_on', 'up', 'up', 'up', 'up', {'opacity': 0}]),
@@ -293,7 +293,7 @@ def shrine():
     def spot(name, at, cmds):
         return ev(name, at, page([]), page(cmds, cond=AT(3), trigger='touch', through=True), page([], cond=AT(4)))
 
-    leave = [P('TESSA', 'neutral', "Not yet. Whatever's humming is up past that shrine."), BACK]   # filler
+    leave = [P('TESSA', 'neutral', "Hold on—we're not leaving yet. Whatever's humming down here is right past that shrine."), BACK]  # Gemini, CH2_4_FILLER_LINES.md
     out = [SE('Door exit'), {'transfer': {'map': 524, 'x': 12, 'y': 7, 'dir': 'down'}}]
     return [ev('RB Shrine surveillance', (19, 27), page([], through=True),
                page(watch, cond=AT(3), trigger='autorun', through=True), page(HIDE, cond={'self': 'A'})),

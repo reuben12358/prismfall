@@ -639,7 +639,8 @@ events:
   name: Airship Spotter
   pages:
   - commands:
-    - That's the Sallow Line's Dauntless. Then Director Orin's flagship courier. Then — no, that's a cloud. Hard to tell apart up here.
+    - That's the Sallow Line's Dauntless. Then Director Orin's flagship courier. Then — no, that's a cloud. Hard to tell apart
+      up here.
     trigger: action
     move: fixed
     graphic:
@@ -679,7 +680,8 @@ events:
   name: Meridian Lineman
   pages:
   - commands:
-    - 'Festival Lineman: The Spire''s lit gold for the Exhibition Preview! Champion Harlan''s already backstage—even Director Orin Vey''s flying in!'
+    - 'Festival Lineman: The Spire''s lit gold for the Exhibition Preview! Champion Harlan''s already backstage—even Director
+      Orin Vey''s flying in!'
     trigger: action
     move: fixed
     graphic:
@@ -729,7 +731,8 @@ events:
   name: Skyport guard
   pages:
   - commands:
-    - 'Directorate Security: Skyport Terrace is ticketed passengers only today. Director Orin''s airship is docking for the Exhibition.'
+    - 'Directorate Security: Skyport Terrace is ticketed passengers only today. Director Orin''s airship is docking for the
+      Exhibition.'
     trigger: action
     move: fixed
     graphic:
@@ -742,7 +745,8 @@ events:
   name: Spire guard
   pages:
   - commands:
-    - 'Directorate Security: Lumen Spire. The Exhibition Preview is upstairs—League challengers and visitors welcome in the lobby.'
+    - 'Directorate Security: Lumen Spire. The Exhibition Preview is upstairs—League challengers and visitors welcome in the
+      lobby.'
     trigger: action
     move: fixed
     graphic:
@@ -1159,7 +1163,7 @@ events:
   - 23
   pages:
   - commands:
-    - Rook's up at the Meridian Spire this afternoon—Exhibition preview. Gym's shut till he's back!
+    - Rook's up at the Lumen Spire for the Exhibition preview! Circuit Gym's locked till he's back.
     - script: pfm_set(:rb_ch4_gym_shut)
     - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
     trigger: touch
@@ -1531,7 +1535,7 @@ events:
     - comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'
     - if: '!pfm?(:sq18_arcade_rotom_done)'
       then:
-      - The doors are dark. Only emergency lamps glow behind the glass.
+      - Power's out — the doors won't budge! A League Field Medic is healing teams out on the Concourse.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
     trigger: touch
     move: fixed
@@ -1551,7 +1555,7 @@ events:
     - comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'
     - if: '!pfm?(:sq18_arcade_rotom_done)'
       then:
-      - The doors are dark. Only emergency lamps glow behind the glass.
+      - Power's out — the doors won't budge! A League Field Medic is healing teams out on the Concourse.
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
     trigger: touch
     move: fixed
