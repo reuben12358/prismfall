@@ -152,25 +152,8 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     (anim: StatDown)
     |   Machoke's evasiveness harshly fell!
     |   Machoke used Rock Tomb!
-    |     HP Salandit (foe): 54 -> 1 / 54
+    |     HP Salandit (foe): 54 -> 0 / 54
     |   It's super effective!
-    |     (anim: StatDown)
-    |   The opposing Salandit's Speed fell!
-    |   (end of round)
-    | 
-    | --- Turn 2 ---
-    |   [Machoke 52/76 | Salandit 1/54]
-    |   Ashkaar Officer Brakka used a Super Potion.
-    |     HP Salandit (foe): 1 -> 54 / 54
-    |   The opposing Salandit's HP was restored.
-    |   Machoke used Knock Off!
-    |     HP Salandit (foe): 54 -> 25 / 54
-    |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Machoke 52/76 | Salandit 25/54]
-    |   Machoke used Knock Off!
-    |     HP Salandit (foe): 25 -> 0 / 54
     |   The opposing Salandit fainted!
     |     xx fainted: Salandit (foe)
     |   The crowd went wild for Machoke!
@@ -182,7 +165,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Numel!
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
-    | --- Turn 4 ---
+    | --- Turn 2 ---
     |   [Machoke 52/76 | Numel 59/59]
     |   Machoke used Karate Chop!
     |   The pit erupted as Machoke pressed the attack!
@@ -208,19 +191,14 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
-    | --- Turn 5 ---
+    | --- Turn 3 ---
     |   [Machoke 55/79 | Fletchinder 62/62]
     |   The opposing Fletchinder used Growl!
     |     (anim: StatDown)
     |   Machoke's Attack fell!
-    |   Machoke used Vital Throw!
-    |   The pit erupted as Machoke pressed the attack!
-    |   Machoke slammed its foe into the cage!
+    |   Machoke used Rock Tomb!
     |     HP Fletchinder (foe): 62 -> 0 / 62
-    |   It's not very effective...
-    |     [ability: Fletchinder (foe)'s Flame Body]
-    |     (anim: Burn)
-    |   Machoke was burned!
+    |   It's extremely effective!
     |   The opposing Fletchinder fainted!
     |     xx fainted: Fletchinder (foe)
     |   The crowd went wild for Machoke!
@@ -245,16 +223,17 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Cinderpaw shakes its ember mane. The barge deck shudders under its paws!
     | 
     | --- Turn 1 ---
-    |   [Machoke 55/79 BURN | Cinderpaw 85/85]
+    |   [Machoke 55/79 | Cinderpaw 85/85]
     |   The wild Cinderpaw used Work Up!
     |     (anim: StatUp)
     |   The wild Cinderpaw's Attack rose!
     |   The wild Cinderpaw's Special Attack rose!
-    |   Machoke used Vital Throw!
+    |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
-    |   Machoke slammed its foe into the cage!
     |     HP Cinderpaw (foe): 85 -> 1 / 85
     |   It's super effective!
+    |     (anim: StatDown)
+    |   The wild Cinderpaw's Speed fell!
     |   The wild Cinderpaw's shield shattered!
     |     HP Cinderpaw (foe): 1 -> 85 / 85
     |   The wild Cinderpaw roars, and the crowd roars back!
@@ -264,16 +243,14 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     (anim: StatUp)
     |   The wild Cinderpaw's Special Attack rose!
     |   (end of round)
-    |     (anim: Burn)
-    |     HP Machoke (player): 55 -> 51 / 79
-    |   Machoke was hurt by its burn!
     | 
     | --- Turn 2 ---
-    |   [Machoke 51/79 BURN | Cinderpaw 85/85]
+    |   [Machoke 55/79 | Cinderpaw 85/85]
     |   The wild Cinderpaw used Ember!
-    |     HP Machoke (player): 51 -> 10 / 79
-    |   Machoke used Low Sweep!
+    |     HP Machoke (player): 55 -> 14 / 79
+    |   Machoke used Vital Throw!
     |   The pit erupted as Machoke pressed the attack!
+    |   Machoke slammed its foe into the cage!
     |   The crowd rallied behind Machoke!
     |     HP Cinderpaw (foe): 85 -> 0 / 85
     |   It's super effective!
@@ -355,37 +332,48 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The wild Nickit used Beat Up!
     |     HP Quilava (player): 47 -> 43 / 47
     |   Quilava used Flame Wheel!
-    |     HP Nickit (foe): 64 -> 50 / 64
+    |     HP Nickit (foe): 64 -> 49 / 64
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Quilava 43/47 | Nickit 50/64]
+    |   [Quilava 43/47 | Nickit 49/64]
     |   The wild Nickit used Thief!
-    |     HP Quilava (player): 43 -> 24 / 47
+    |     HP Quilava (player): 43 -> 25 / 47
     |   Quilava used Ember!
-    |     HP Nickit (foe): 50 -> 40 / 64
+    |     HP Nickit (foe): 49 -> 40 / 64
     |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Quilava 24/47 | Nickit 40/64]
+    |   [Quilava 25/47 | Nickit 40/64]
     |   The wild Nickit used Thief!
-    |     HP Quilava (player): 24 -> 4 / 47
+    |     HP Quilava (player): 25 -> 7 / 47
     |   Quilava used Ember!
-    |     HP Nickit (foe): 40 -> 25 / 64
+    |     HP Nickit (foe): 40 -> 26 / 64
     |     (anim: EatBerry)
-    |     HP Nickit (foe): 25 -> 35 / 64
+    |     HP Nickit (foe): 26 -> 36 / 64
     |   The wild Nickit restored a little HP using its Oran Berry!
     |     (anim: Burn)
     |   The wild Nickit was burned!
     |   (end of round)
     |     (anim: Burn)
-    |     HP Nickit (foe): 35 -> 31 / 64
+    |     HP Nickit (foe): 36 -> 32 / 64
     |   The wild Nickit was hurt by its burn!
     | 
     | --- Turn 4 ---
-    |   [Quilava 4/47 | Nickit 31/64 BURN]
+    |   [Quilava 7/47 | Nickit 32/64 BURN]
     |   The wild Nickit used Quick Attack!
-    |     HP Quilava (player): 4 -> 0 / 47
+    |     HP Quilava (player): 7 -> 3 / 47
+    |   Quilava used Ember!
+    |     HP Nickit (foe): 32 -> 20 / 64
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Nickit (foe): 20 -> 16 / 64
+    |   The wild Nickit was hurt by its burn!
+    | 
+    | --- Turn 5 ---
+    |   [Quilava 3/47 | Nickit 16/64 BURN]
+    |   The wild Nickit used Thief!
+    |     HP Quilava (player): 3 -> 0 / 47
     |   Quilava fainted!
     |     xx fainted: Quilava (player)
     |   You have no more Pokémon that can fight!
