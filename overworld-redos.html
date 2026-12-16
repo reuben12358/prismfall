@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Pokémon Prismfall — Gen-5 Overworld Redo Studio (Batch 1 + Batch 2 · 22 Cast · Preview Only)</title>
+<title>Pokémon Prismfall — Reboot Cast Portraits + Gen-5 Overworld Redo Studio (44 Cast · Preview Only)</title>
 <style>
   :root {
     --bg:#0b0f19; --card:#131a2a; --card2:#192238; --border:#273454;
@@ -14,10 +14,11 @@
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
   .wrap { max-width:1420px; margin:0 auto; padding:22px 18px 96px; }
   .topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:10px; }
-  h1 { margin:0; font-size:24px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  h1 { margin:0; font-size:23px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
   .pill { font-size:12px; font-weight:800; padding:3px 10px; border-radius:999px; background:rgba(56,189,248,.16); border:1px solid rgba(56,189,248,.5); color:#7dd3fc; }
   .pill.safe { background:rgba(34,197,94,.16); border-color:rgba(34,197,94,.55); color:#86efac; }
   .pill.newb { background:rgba(245,196,81,.18); border-color:rgba(245,196,81,.55); color:#fde68a; font-size:11px; padding:2px 8px; }
+  .pill.reb { background:rgba(168,85,247,.22); border-color:rgba(192,132,252,.6); color:#e9d5ff; font-size:11px; padding:2px 8px; }
   .sub { color:var(--muted); margin:0 0 16px; font-size:14px; }
   .safe-banner { background:linear-gradient(90deg,rgba(34,197,94,.14),rgba(56,189,248,.12)); border:1px solid rgba(34,197,94,.45); border-radius:12px; padding:11px 16px; margin-bottom:16px; font-size:13.5px; color:#d1fae5; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; }
   .gold-bar { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; }
@@ -25,7 +26,6 @@
   .gold-box { display:flex; align-items:center; gap:10px; background:var(--card2); border:1px solid #334155; border-radius:10px; padding:6px 12px; }
   .toolbar { position:sticky; top:0; z-index:30; background:rgba(11,15,25,.95); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
   .btn { display:inline-flex; align-items:center; gap:6px; border:none; cursor:pointer; text-decoration:none; padding:7px 13px; border-radius:8px; font-weight:700; font-size:13px; background:var(--gold); color:#111622; }
-  .btn.cyan { background:var(--cyan); color:#0b1322; }
   .btn.green { background:var(--green); color:#05140c; }
   .btn.sec { background:var(--card2); color:#e2e8f0; border:1px solid var(--border); }
   .btn.sec.active { background:var(--purple); color:#fff; border-color:var(--purple); }
@@ -42,11 +42,13 @@
   .notes { font-size:12.5px; color:#cbd5e1; background:var(--card2); border-left:3px solid var(--cyan); padding:7px 11px; border-radius:8px; }
   .stage { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   @media (max-width:560px) { .stage { grid-template-columns:1fr; } }
-  .box { background:#182034; border:1px solid #2b3959; border-radius:10px; padding:10px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .box { background:#182034; border:1px solid #2b3959; border-radius:10px; padding:10px; display:flex; flex-direction:column; align-items:center; gap:6px; justify-content:center; }
   .box.new-box { border-color:rgba(34,197,94,.55); background:#132325; }
+  .box.port-box { border-color:rgba(192,132,252,.55); background:#1b1630; }
   .box-lbl { font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); }
   .box-lbl.old { color:#fca5a5; }
   .box-lbl.new { color:#86efac; }
+  .box-lbl.port { color:#e9d5ff; }
   .dir-labels { display:grid; grid-template-columns:repeat(4,1fr); width:256px; text-align:center; font-size:10px; color:var(--muted); font-weight:700; }
   .ref-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:center; }
   @media (max-width:560px) { .ref-row { grid-template-columns:1fr; } }
@@ -72,38 +74,38 @@
 <div class="wrap">
   <div class="topbar">
     <h1>
-      🚶 Gen-5 Overworld Redo Preview Studio
-      <span class="pill">Batch 1 (12) + Batch 2 (10) · 22 Cast</span>
+      🎨 Reboot Cast Portraits + Gen-5 Overworld Studio
+      <span class="pill">44 Cast · Reboot (9) + Batch 3 (13) + Batch 2 (10) + Batch 1 (12)</span>
       <span class="pill safe">PREVIEW ONLY</span>
     </h1>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn sec" href="index.html">🏠 Master Hub</a>
-      <a class="btn sec" href="story-blueprint.html">📖 Story Rev 2</a>
+      <a class="btn sec" href="story-blueprint.html">📖 Story Rev 2.1</a>
       <a class="btn sec" href="channel1-characters.html">🎬 Battle Flipbooks</a>
       <a class="btn sec" href="velmora-forms.html">✨ Velmoran Forms</a>
     </div>
   </div>
   <p class="sub">
-    Authentic Pokémon Black/White / B2W2 (Gen-5) <code>128×192</code> exact2x (<code>16×24</code> native, <code>y_bot = 45</code>) walk-sheets rebuilt from each character's portrait &amp; battle sprite, height-matched 1:1 to Valen &amp; Marisol.
+    <strong>NEW:</strong> All 9 Reboot Core Cast Desolation <code>96×96</code> portraits + matching Gen-5 <code>128×192</code> overworlds (<code>Orin, Reid, Tessa, Mila, Roman, Ilana, Vex, Hollis, Solis</code>) AND all 13 Batch 3 Faction overworld redos!
   </p>
 
   <div class="safe-banner">
-    <div><strong>🛡️ ZERO FILES MODIFIED ON <code>main</code>:</strong> Every sprite below is a <strong>preview-only</strong> build. Nothing gets written into <code>graphics/Characters/</code> until you explicitly approve it!</div>
-    <div style="font-size:12px;opacity:.9;">Specs: 4×4 RMXP · exact2x · crisp Gen-5 outlines · zero-boil idle</div>
+    <div><strong>🛡️ ZERO FILES MODIFIED ON <code>main</code>:</strong> Every portrait and overworld below is a <strong>preview-only</strong> build. Nothing gets installed into <code>graphics/Portraits/</code> or <code>graphics/Characters/</code> until you approve!</div>
+    <div style="font-size:12px;opacity:.9;">Desolation 48×48 exact2x · B2W2 16×24 exact2x · Left == mirror(Right) 0.0%</div>
   </div>
 
   <div class="gold-bar">
     <div>
-      <strong style="color:var(--gold);font-size:14px;">⭐ Gold-Standard Scale &amp; Style Benchmark</strong>
-      <div style="font-size:12.5px;color:var(--muted);">Every redo below is calibrated to match the exact height, proportion, and crisp Gen-5 pixel outline weight of your approved Valen &amp; Marisol overworlds.</div>
+      <strong style="color:var(--gold);font-size:14px;">⭐ Gold-Standard Scale &amp; Style Benchmarks</strong>
+      <div style="font-size:12.5px;color:var(--muted);">Overworlds match Valen &amp; Marisol 1:1; Reboot Cast portraits match untouched Pokémon Desolation (SHIV/NOVA/GARRET) close-up framing!</div>
     </div>
     <div class="gold-pair">
       <div class="gold-box">
-        <img class="px" src="media/ow_redo_v1/GOLD_VALEN_WALK.png?v=2" width="256" height="96" alt="Valen Gold Standard Walk" />
+        <img class="px" src="media/ow_redo_v1/GOLD_VALEN_WALK.png?v=3" width="256" height="96" alt="Valen Gold Standard Walk" />
         <span style="font-size:11px;font-weight:800;color:#7dd3fc;">VALEN<br/>14×21</span>
       </div>
       <div class="gold-box">
-        <img class="px" src="media/ow_redo_v1/GOLD_MARISOL_WALK.png?v=2" width="256" height="96" alt="Marisol Gold Standard Walk" />
+        <img class="px" src="media/ow_redo_v1/GOLD_MARISOL_WALK.png?v=3" width="256" height="96" alt="Marisol Gold Standard Walk" />
         <span style="font-size:11px;font-weight:800;color:#d8b4fe;">MARISOL<br/>12×20</span>
       </div>
     </div>
@@ -111,26 +113,32 @@
 
   <div class="toolbar">
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-      <button class="btn sec active" id="tabAll" onclick="setBatch('all')">All (22)</button>
-      <button class="btn sec" id="tabB2" onclick="setBatch('batch2')">✨ Batch 2 · New (10)</button>
+      <button class="btn sec active" id="tabReboot" onclick="setBatch('reboot')">✨ Reboot Cast (9)</button>
+      <button class="btn sec" id="tabB3" onclick="setBatch('batch3')">⚔️ Batch 3 · Factions (13)</button>
+      <button class="btn sec" id="tabB2" onclick="setBatch('batch2')">Batch 2 (10)</button>
       <button class="btn sec" id="tabB1" onclick="setBatch('batch1')">Batch 1 (12)</button>
-      <span class="stat-pill" id="statCounts">0 Approved · 0 Tweak · 0 Redo · 22 Left</span>
+      <button class="btn sec" id="tabAll" onclick="setBatch('all')">All (44)</button>
+      <span class="stat-pill" id="statCounts">0 Approved · 0 Tweak · 0 Redo</span>
       <button class="btn sec" id="toggleApprovedBtn" onclick="toggleShowApproved()">👁️ Show Approved (0)</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn green" onclick="copyFeedback()">📋 Copy Overworld Feedback</button>
+      <button class="btn green" onclick="copyFeedback()">📋 Copy Feedback</button>
       <button class="btn sec" onclick="resetAll()">↺ Reset</button>
     </div>
+  </div>
+
+  <div id="rebootProofWrap" style="margin-bottom:18px;background:var(--card);border:1px solid rgba(192,132,252,.45);border-radius:14px;padding:14px;text-align:center;">
+    <div style="font-size:12.5px;font-weight:800;color:#e9d5ff;margin-bottom:8px;">✨ DESOLATION PORTRAIT PARITY CHECK — Untouched SHIV / NOVA / GARRET (Top Left) vs. All 9 New Reboot Cast Portraits</div>
+    <img class="px" src="media/ow_redo_v1/REBOOT_PORTRAITS_PROOF.png?v=3" style="max-width:100%;height:auto;border-radius:8px;border:1px solid #334155;" alt="Desolation Portrait Parity Proof Sheet" />
   </div>
 
   <div class="grid" id="cardsGrid"></div>
 
   <div class="roadmap">
-    <h2>📋 Remaining Non-Exempt Overworld Redo Queue (24 Characters Left)</h2>
-    <p style="color:#7dd3fc;"><strong>✅ Batch 1 (12) + Batch 2 (10) LIVE ABOVE FOR REVIEW!</strong></p>
-    <p><strong>Batch 3 (13 Faction Officers / Soldiers / Grunts):</strong> Ashkaar Officer, Ashkaar Soldier M/F, Ashkaar Ember-Rider, Isenmar Officer, Isenmar Soldier M/F, Isenmar Trencher, Isenmar Hirdman, Hollow Grunt M/F, Meridian Agent M/F</p>
-    <p><strong>Batch 4 (11 Regional Classes):</strong> Cantor, Embalmer, Foreman, Gilder Automaton, Harpooner, Lamp Runner, Lantern Acolyte, Moon Broker, Sump Baron, Well Keeper, Wyrm Rider</p>
-    <p style="color:#86efac;margin-top:8px;"><strong>Kept Untouched (Your 29 Exempt Gold Standards + 6 Players + Named Town NPCs):</strong> Tamsin, Ilsa, Sahar, Sigrun, Kestrel, Wenlow, Marchetti, Hrothgar, Ysolde, Mourner, Thornwatch, Celestine, Kaito, Teo, Dask, Valen, Hollow Admin, Aurelius, Wick, Dorian, Juno, Rival Juno, Marisol, Odessa, Rowan, Voss, Thornguard, Streamer, Weaver.</p>
+    <h2>📋 Remaining Non-Exempt Overworld Queue (Only 11 Regional Classes Left!)</h2>
+    <p style="color:#86efac;"><strong>✅ DONE &amp; LIVE ABOVE FOR REVIEW:</strong> Reboot Cast Portraits + OWs (9), Batch 3 Factions (13), Batch 2 Core/Story (10), Batch 1 Leaders &amp; Meridian (12) — <strong>44 total!</strong></p>
+    <p><strong>Batch 4 (Final 11 Regional Classes):</strong> Cantor, Embalmer, Foreman, Gilder Automaton, Harpooner, Lamp Runner, Lantern Acolyte, Moon Broker, Sump Baron, Well Keeper, Wyrm Rider.</p>
+    <p style="color:#94a3b8;margin-top:6px;">Once you approve the 9 Reboot Cast base looks above, we can generate their full Desolation expression packs (neutral/happy/angry/sad/surprised/smug) + battle sprites &amp; install approved overworlds cleanly onto <code>main</code>.</p>
   </div>
 </div>
 
@@ -140,9 +148,185 @@
 </div>
 
 <script>
-const VER = "2";
-const STORAGE_KEY = "pf_ow_redo_v1_batch1";
+const VER = "3";
+const STORAGE_KEY = "pf_ow_redo_v3";
 const ITEMS = [
+  {
+    "id": "REBOOT_ORIN",
+    "name": "Director Orin Vey",
+    "role": "Reboot Core Villain \u00b7 Chief Ecologist & Festival Patron",
+    "batch": "reboot",
+    "notes": "Warm, trustworthy mid-40s Festival Patron (zero cartoon villain vibes): silver-streaked auburn hair, gentle amber-hazel eyes, dark-slate ecologist coat, cream cravat & antique-gold lapel pin.",
+    "has_old": false
+  },
+  {
+    "id": "REBOOT_REID",
+    "name": "Reid",
+    "role": "Reboot Rival #1 \u00b7 Hometown Golden Boy (Ch 1\u201320)",
+    "batch": "reboot",
+    "notes": "17, warm big-brother figure with sunlit tousled chestnut hair, bright open grin, coastal sea-blue & cream windbreaker with crimson collar trim & white/red sneakers.",
+    "has_old": false
+  },
+  {
+    "id": "REBOOT_TESSA",
+    "name": "Tessa",
+    "role": "Reboot Rival #2 \u00b7 Sharp Practical Cynic (Ch 1\u201320)",
+    "batch": "reboot",
+    "notes": "16, guarded sharp-tongued carer with messy dark-brown chin bob, piercing emerald eyes, worn olive field parka, rust-tan knit scarf & sturdy brown boots.",
+    "has_old": false
+  },
+  {
+    "id": "REBOOT_MILA",
+    "name": "Mila",
+    "role": "Reboot Rival #3 \u00b7 Frostwick Storm-Waystation Ranger (Ch 3\u201320)",
+    "batch": "reboot",
+    "notes": "17, warm fearless northern ranger with copper-auburn side braid, rosy cold-weather cheeks, sky-blue eyes & cream fur-trimmed crimson/teal Nordic winter anorak.",
+    "has_old": false
+  },
+  {
+    "id": "REBOOT_ROMAN",
+    "name": "Roman",
+    "role": "Reboot Rival #4 \u00b7 Crownhaven Realist (Ch 4\u201320)",
+    "batch": "reboot",
+    "notes": "18, disciplined proud realist with sleek angular jet-black hair, cold steel-silver eyes, tailored knee-length charcoal academy coat with crimson piping & silver clasp.",
+    "has_old": false
+  },
+  {
+    "id": "REBOOT_ILANA",
+    "name": "Ilana",
+    "role": "Reboot Lieutenant #1 \u00b7 Smooth Strategist (Reid's Foil)",
+    "batch": "reboot",
+    "notes": "Mid-20s poised diplomat with long pale silver-lavender hair, cool violet-amber eyes, serene slight smile & deep-navy/ivory strategist coat with gold trim.",
+    "has_old": false
+  },
+  {
+    "id": "REBOOT_VEX",
+    "name": "Vex",
+    "role": "Reboot Lieutenant #2 \u00b7 Ruthless Street Fixer (Ch 2\u201316)",
+    "batch": "reboot",
+    "notes": "Mid-20s dangerous street fixer with spiky dark-teal undercut, piercing golden-amber eyes, faint cheek scar, battered charcoal leather jacket & frayed violet scarf.",
+    "has_old": false
+  },
+  {
+    "id": "REBOOT_HOLLIS",
+    "name": "Commander Hollis",
+    "role": "Reboot Lieutenant #3 \u00b7 Cold Mandate Military Officer",
+    "batch": "reboot",
+    "notes": "Late-30s stoic Mandate commander with close-cropped iron-grey hair, sharp flint-blue eyes, heavy dark-steel greatcoat with crimson piping & brass officer rank bars.",
+    "has_old": false
+  },
+  {
+    "id": "REBOOT_SOLIS",
+    "name": "Dr. Solis",
+    "role": "Reboot Lieutenant #4 \u00b7 Plate Researcher (Mila & Juno's Foil)",
+    "batch": "reboot",
+    "notes": "Early-30s unsettling clinical researcher with tousled pale-ash hair, round antique-brass spectacles over pale-cyan eyes, long white trenchcoat, obsidian vest & amber crystal clasp.",
+    "has_old": false
+  },
+  {
+    "id": "ASHKAAR_OFFICER",
+    "name": "Ashkaar Officer",
+    "role": "Ashkaar Legion Field Commander",
+    "batch": "batch3",
+    "notes": "Crisp Gen-5 officer build from battle sprite: swept dark hair, stern gaze, dark iron-and-crimson plate armor with bronze shoulder pauldrons & crimson officer cape.",
+    "has_old": true
+  },
+  {
+    "id": "ASHKAAR_SOLDIER_M",
+    "name": "Ashkaar Soldier (M)",
+    "role": "Ashkaar Vanguard Infantry",
+    "batch": "batch3",
+    "notes": "Bronze-iron crested legion helm, dark iron breastplate with crimson tabard & clean Gen-5 march across all 4 directions.",
+    "has_old": true
+  },
+  {
+    "id": "ASHKAAR_SOLDIER_F",
+    "name": "Ashkaar Soldier (F)",
+    "role": "Ashkaar Vanguard Infantry",
+    "batch": "batch3",
+    "notes": "Plumed dark-iron legion helm with trailing braid, crimson vanguard tunic & sharp Gen-5 4-direction walk cycle.",
+    "has_old": true
+  },
+  {
+    "id": "ASHKAAR_EMBER_RIDER",
+    "name": "Ashkaar Ember-Rider",
+    "role": "Ashkaar Cinder Cavalry Scout",
+    "batch": "batch3",
+    "notes": "Crimson hooded cowl with glowing amber goggles, flame-hemmed rider cloak & dark armored boots.",
+    "has_old": true
+  },
+  {
+    "id": "ISENMAR_OFFICER",
+    "name": "Isenmar Officer",
+    "role": "Isenmar Frost-Guard Commander",
+    "batch": "batch3",
+    "notes": "Peaked naval-winter officer cap, frost-white fur collar, dark slate-navy winter greatcoat with gold sash & polished tall boots.",
+    "has_old": true
+  },
+  {
+    "id": "ISENMAR_SOLDIER_M",
+    "name": "Isenmar Soldier (M)",
+    "role": "Isenmar Winter Infantry",
+    "batch": "batch3",
+    "notes": "Cream fur-trimmed navy ushanka cap, sky-blue wool scarf, fur-hemmed winter greatcoat & snow boots.",
+    "has_old": true
+  },
+  {
+    "id": "ISENMAR_SOLDIER_F",
+    "name": "Isenmar Soldier (F)",
+    "role": "Isenmar Winter Infantry",
+    "batch": "batch3",
+    "notes": "Blonde bob peeking from cream fur-trimmed ushanka, ice-blue scarf, winter uniform coat & crisp Gen-5 walk stride.",
+    "has_old": true
+  },
+  {
+    "id": "ISENMAR_TRENCHER",
+    "name": "Isenmar Trencher",
+    "role": "Isenmar Siege Sapper",
+    "batch": "batch3",
+    "notes": "Steel trench helmet with brass goggles, heavy slate-blue winter trenchcoat with leather cross-straps & sturdy boots.",
+    "has_old": true
+  },
+  {
+    "id": "ISENMAR_HIRDMAN",
+    "name": "Isenmar Hirdman",
+    "role": "Isenmar Jarl Guard",
+    "batch": "batch3",
+    "notes": "Nordic iron nasal helmet, full beard, fur-mantled slate-blue cloak over mail tunic & clean Gen-5 stride.",
+    "has_old": true
+  },
+  {
+    "id": "MERIDIAN_AGENT_M",
+    "name": "Meridian Agent (M)",
+    "role": "Meridian Corporate Field Operative",
+    "batch": "batch3",
+    "notes": "Glowing cyan tactical visor, neat brown hair, sleek dark charcoal corporate suit with crisp cyan badge accent.",
+    "has_old": true
+  },
+  {
+    "id": "MERIDIAN_AGENT_F",
+    "name": "Meridian Agent (F)",
+    "role": "Meridian Corporate Field Operative",
+    "batch": "batch3",
+    "notes": "High dark-teal ponytail, glowing cyan visor, tailored charcoal corporate field suit with cyan trim & boots.",
+    "has_old": true
+  },
+  {
+    "id": "HOLLOW_GRUNT_M",
+    "name": "Hollow Grunt (M)",
+    "role": "Hollow Undercity Operative",
+    "batch": "batch3",
+    "notes": "Shadowed olive-charcoal hood and lower face mask, tattered dark urban field coat & crisp dark Gen-5 outlines.",
+    "has_old": true
+  },
+  {
+    "id": "HOLLOW_GRUNT_F",
+    "name": "Hollow Grunt (F)",
+    "role": "Hollow Undercity Operative",
+    "batch": "batch3",
+    "notes": "High messy dark ponytail, forest-slate face mask & trailing scarf, dark tactical Hollow gear with crimson wrist-wrap.",
+    "has_old": true
+  },
   {
     "id": "OCTAVE_VESPER",
     "name": "Octave Vesper",
@@ -323,7 +507,7 @@ const ITEMS = [
 
 let state = {};
 let showApproved = false;
-let activeBatch = "all";
+let activeBatch = "reboot";
 let lastAction = null;
 let toastTimer = null;
 
@@ -386,14 +570,15 @@ function toggleShowApproved() {
 
 function setBatch(b) {
   activeBatch = b;
-  document.getElementById("tabAll").classList.toggle("active", b === "all");
-  document.getElementById("tabB2").classList.toggle("active", b === "batch2");
-  document.getElementById("tabB1").classList.toggle("active", b === "batch1");
+  ["tabReboot","tabB3","tabB2","tabB1","tabAll"].forEach(id => document.getElementById(id).classList.remove("active"));
+  const map = { reboot:"tabReboot", batch3:"tabB3", batch2:"tabB2", batch1:"tabB1", all:"tabAll" };
+  document.getElementById(map[b]).classList.add("active");
+  document.getElementById("rebootProofWrap").style.display = (b === "reboot" || b === "all") ? "block" : "none";
   render();
 }
 
 function resetAll() {
-  if (!confirm("Clear all Batch 1 + Batch 2 overworld feedback?")) return;
+  if (!confirm("Clear all feedback on this page?")) return;
   state = {};
   saveState();
   render();
@@ -420,46 +605,59 @@ function render() {
     const v = st.verdict || "";
     const hideCls = (v === "approve" && !showApproved) ? " hidden-approved" : "";
     const vCls = v ? " v-" + v : "";
-    const batchPill = it.batch === "batch2"
-      ? `<span class="pill newb">✨ BATCH 2</span>`
-      : `<span class="pill" style="font-size:10.5px;padding:1px 7px;opacity:.75;">BATCH 1</span>`;
-    const oldHtml = it.has_old
-      ? `<img class="px" src="media/ow_redo_v1/${it.id}__OLD.png?v=${VER}" width="256" height="96" alt="${it.name} Old Overworld" />`
-      : `<div style="height:96px;display:flex;align-items:center;color:#94a3b8;font-size:12px;">No prior OW</div>`;
+    let batchPill = `<span class="pill" style="font-size:10.5px;padding:1px 7px;opacity:.75;">BATCH 1</span>`;
+    if (it.batch === "reboot") batchPill = `<span class="pill reb">✨ REBOOT CAST · PORTRAIT + OW</span>`;
+    else if (it.batch === "batch3") batchPill = `<span class="pill newb">⚔️ BATCH 3 · NEW</span>`;
+    else if (it.batch === "batch2") batchPill = `<span class="pill" style="font-size:10.5px;padding:1px 7px;">BATCH 2</span>`;
+
+    const leftStage = (it.batch === "reboot")
+      ? `<div class="box port-box">
+           <span class="box-lbl port">NEW · Desolation Portrait (96×96 @ 2×)</span>
+           <img class="px" src="media/ow_redo_v1/${it.id}__REF.png?v=${VER}" width="160" height="160" style="border-radius:8px;" alt="${it.name} Desolation Portrait" />
+         </div>`
+      : `<div class="box">
+           <span class="box-lbl old">BEFORE · Current Live OW</span>
+           ${it.has_old ? `<img class="px" src="media/ow_redo_v1/${it.id}__OLD.png?v=${VER}" width="256" height="96" alt="${it.name} Old Overworld" />` : `<div style="height:96px;display:flex;align-items:center;color:#94a3b8;font-size:12px;">No prior OW</div>`}
+           <div class="dir-labels"><span>DOWN</span><span>LEFT</span><span>RIGHT</span><span>UP</span></div>
+         </div>`;
+
+    const bottomRefRow = (it.batch === "reboot")
+      ? `<div class="box">
+           <span class="box-lbl">1:1 Height &amp; Outline Scale Check vs. VALEN &amp; MARISOL</span>
+           <img class="px" src="media/ow_redo_v1/${it.id}__SCALE.png?v=${VER}" width="208" height="114" alt="${it.name} Scale Check" />
+         </div>`
+      : `<div class="ref-row">
+           <div class="box">
+             <span class="box-lbl">Battle Sprite / Portrait Reference</span>
+             <img class="px" src="media/ow_redo_v1/${it.id}__REF.png?v=${VER}" style="max-height:114px;width:auto;border-radius:6px;" alt="${it.name} Reference" />
+           </div>
+           <div class="box">
+             <span class="box-lbl">1:1 Height &amp; Outline Scale Check</span>
+             <img class="px" src="media/ow_redo_v1/${it.id}__SCALE.png?v=${VER}" width="272" height="114" alt="${it.name} Scale Check" />
+           </div>
+         </div>`;
+
     return `
       <div class="card${vCls}${hideCls}" id="card_${it.id}">
         <div class="head">
           <div>
-            <div class="title">${it.name} ${batchPill} <span style="font-size:12px;color:#64748b;font-weight:600;">(${it.id})</span></div>
-            <div class="role">${it.role}</div>
+            <div class="title">${it.name} ${batchPill}</div>
+            <div class="role">${it.role} <span style="color:#64748b;">(${it.id})</span></div>
           </div>
           <button class="btn sec" style="padding:5px 10px;font-size:12px;" onclick="toggleSheet('${it.id}')">🗂️ 4×4 Walk Sheet</button>
         </div>
         <div class="notes">${it.notes}</div>
 
         <div class="stage">
-          <div class="box">
-            <span class="box-lbl old">BEFORE · Current Live OW</span>
-            ${oldHtml}
-            <div class="dir-labels"><span>DOWN</span><span>LEFT</span><span>RIGHT</span><span>UP</span></div>
-          </div>
+          ${leftStage}
           <div class="box new-box">
-            <span class="box-lbl new">AFTER · NEW Gen-5 Redo (Preview)</span>
+            <span class="box-lbl new">AFTER · NEW Gen-5 OW (4-Dir Walk)</span>
             <img class="px" src="media/ow_redo_v1/${it.id}__NEW.png?v=${VER}" width="256" height="96" alt="${it.name} New Gen-5 Overworld" />
             <div class="dir-labels"><span>DOWN</span><span>LEFT</span><span>RIGHT</span><span>UP</span></div>
           </div>
         </div>
 
-        <div class="ref-row">
-          <div class="box">
-            <span class="box-lbl">Portrait &amp; Battle Reference</span>
-            <img class="px" src="media/ow_redo_v1/${it.id}__REF.png?v=${VER}" style="max-height:114px;width:auto;border-radius:6px;" alt="${it.name} Portrait and Battle Ref" />
-          </div>
-          <div class="box">
-            <span class="box-lbl">1:1 Height &amp; Outline Scale Check</span>
-            <img class="px" src="media/ow_redo_v1/${it.id}__SCALE.png?v=${VER}" width="272" height="114" alt="${it.name} Scale Check" />
-          </div>
-        </div>
+        ${bottomRefRow}
 
         <div class="sheet-drawer" id="sheet_${it.id}">
           <div style="font-size:11.5px;color:#93c5fd;font-weight:700;margin-bottom:8px;">FULL 4×4 RMXP WALK SHEET (128×192 exact2x shown at 2× zoom)</div>
@@ -471,7 +669,7 @@ function render() {
           <button class="vbtn tweak ${v==='tweak'?'on':''}" onclick="setVerdict('${it.id}','tweak')">🔧 Needs Tweak</button>
           <button class="vbtn redo ${v==='redo'?'on':''}" onclick="setVerdict('${it.id}','redo')">🔄 Redo</button>
         </div>
-        <textarea class="fb" placeholder="Optional feedback for ${it.name} (e.g. hair color, side profile, cloak, face)..." oninput="setNote('${it.id}', this.value)">${(st.note || '').replace(/</g,'&lt;')}</textarea>
+        <textarea class="fb" placeholder="Optional feedback for ${it.name}..." oninput="setNote('${it.id}', this.value)">${(st.note || '').replace(/</g,'&lt;')}</textarea>
       </div>
     `;
   }).join("");
@@ -486,7 +684,7 @@ function copyFeedback() {
     groups[v].push(line);
   });
   const md = [
-    "# Prismfall Gen-5 Overworld Redos — Batch 1 + Batch 2 Feedback (22 Cast)",
+    "# Prismfall Reboot Cast Portraits & Gen-5 Overworld Redos Feedback (44 Cast)",
     "",
     `## ✅ APPROVED FOR MAIN (${groups.approve.length})`,
     ...(groups.approve.length ? groups.approve : ["_(none yet)_"]),
@@ -500,7 +698,7 @@ function copyFeedback() {
     `## ⬜ UNREVIEWED (${groups.unreviewed.length})`,
     ...(groups.unreviewed.length ? groups.unreviewed : ["_(none)_"]),
   ].join("\n");
-  navigator.clipboard.writeText(md).then(() => showToast("📋 Copied Batch 1+2 Overworld Feedback!", false));
+  navigator.clipboard.writeText(md).then(() => showToast("📋 Copied Feedback!", false));
 }
 
 render();
