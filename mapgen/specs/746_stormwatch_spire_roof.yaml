@@ -289,7 +289,7 @@ events:
       then:
       - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
       - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
-      - if: setBattleRule("field", :WINDY); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
+      - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
       - {se: Anim/Blizzard}
@@ -336,7 +336,7 @@ events:
       then:
       - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
       - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
-      - if: setBattleRule("field", :WINDY); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
+      - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
       - {se: Anim/Blizzard}
@@ -384,7 +384,7 @@ events:
       then:
       - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
       - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
-      - if: setBattleRule("field", :WINDY); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
+      - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
       - {se: Anim/Blizzard}
@@ -432,7 +432,7 @@ events:
       then:
       - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
       - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
-      - if: setBattleRule("field", :WINDY); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
+      - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
       - {se: Anim/Blizzard}

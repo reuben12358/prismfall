@@ -1932,5 +1932,28 @@ events:
         cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: OCTAVE_SINGER, dir: down}
+    graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
   story: reboot_ch10
+- type: event
+  name: RB Lake Hall door
+  at: [37, 10]
+  pages:
+  - commands:
+    - {script: 'pbSEPlay("Door slide", 70, 60)'}
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    - 'Lake Hall Attendant: Not yet. The ice in the hall''s still setting.'
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 310\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
+        \ = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+    through: true
+  story: reboot_roads

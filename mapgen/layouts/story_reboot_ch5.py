@@ -134,13 +134,13 @@ def noon_temple():
                [N('Octave Singer (Noon)', "Your Sun Stone is banked with our sixth voice. Seek the rest of the Octave!")],
                [N('Octave Singer (Noon)', "Noon sun sharpens every mind. Test your lead against my Espeon's rhythm?"),
                 CH(['Accept the Noon test.', 'Another time.'],
-                   [[IF('Prismfall::Reboot.wild_pair([[:ESPEON, 43, 0]], :PSYCHIC)',
+                   [[IF('Prismfall::Reboot.wild_pair([[:ESPEON, 43, 0]], :MINDSCAPE)',
                         [N('Octave Singer (Noon)', "Clean focus! I've banked a Sun Stone for the Octave's gift Eevee."),
                          S('Prismfall::Reboot.octave_bank(2, :SUNSTONE)'),
                          S('pfm_set(:rb_octave2_done)')],
                         [N('Octave Singer (Noon)', "The glare threw you off—regroup and come back whenever you're ready.")])],
                     []], cancel=1)])]
-    return [ev('RB Octave #2 (Noon)', (8, 10), page(talk, 'OCTAVE_SINGER', 'down'))]
+    return [ev('RB Octave #2 (Noon)', (8, 10), page(talk, 'trainer_OCTAVE_SINGER', 'down'))]
 
 
 def main():

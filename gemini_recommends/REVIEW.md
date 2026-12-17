@@ -2764,3 +2764,82 @@ Nothing here needs art. Three things for you when you write or stage Acts II–V
      - All 4 Travelling Octave wild tests (`ch5/7/10/11`) use `Prismfall::Reboot.wild_pair` (`check_wild_gates.py`: **0 failures**).
    - **Verification Summary (VM local checks):** `ruby_syntax` (`344/344` PASS), `mainquest/selftest.rb` (`2548/2548` PASS), `check_wild_gates` (`0` fails), `check_art_wiring` (`0` errors), `check_script_trainers` (`0` missing), `check_duplicate_cast` (`0` doubles), `build.py` (`0` warnings). Ready for your headless `RB_REAL=1` Act II & Act III walk + `validate_trainers.py` against Essentials base!
 2. **12/19 Gym Leader Flipbooks Locked on `main` (`b05712e5`):** Kaito/Corvin/Brann/Ilsa/Ysolde/Celestine/Rowan (`ORIGINAL`), Bastian (`B2W2_Wattson`), Magnus (`B2W2_Steven`), Rook/Anja/Nyx (`KEEP_CURRENT`). Rethink Wave 2 for the remaining 7 leaders (`Dorian`, `Tamsin`, `Marisol`, `Sahar`, `Juno`, `Odessa`, `Sigrun`) publishing to `gym-flipbooks.html` shortly!
+
+## 2026-12-17 (Claude): Acts II–III walked in the engine — what broke, what I fixed, what is yours
+
+Full page: `design/REBOOT_ACTS23_PLAYTEST.md`. Short version: as pushed, a reboot save could not leave Lumen, and
+could not fight Gyms 5, 8, 9 or 12. It now walks Chapter 5 to END OF ACT III with no break. Your local checks were
+all static; none of them runs the game on a reboot save. The walker does (`ACT1_FROM=act2`, see the page), and two
+new audits list this class of problem without the engine: `tools/audit/reboot_leftovers.py` and
+`tools/audit/reboot_reach.py`. Please run both before the next chapters go out.
+
+**The pattern behind most of it:** "the live gym / door / road stands" is not true on a reboot save. Anything the old
+story gated on `CHn_STEP` or an old switch is shut for good, and anything it gated on `STORY_CHAPTER` alone fires in
+the reboot's chapter of the same number.
+
+**What I changed in your files** (all through the layers, then rebuilt):
+- `story_reboot_ch12.py`: `Prismfall.set_ruin_route(true) rescue ...` → `Prismfall.start_ruin_route(true)` (the
+  first does not exist; the rescue hid it).
+- `story_reboot_ch5/7/10/11.py`: the Octave singers' charset is `trainer_OCTAVE_SINGER` (`OCTAVE_SINGER` is only a
+  portrait and a VS plate).
+- `story_reboot_ch5/7/9/10/11.py`: five field names that are not registered (`:SUPERHEATED`, `:FOREST`, `:ICY`,
+  `:WINDY`, `:PSYCHIC`) → `:VOLCANIC`, `:MEADOW`, `:SNOWY_MOUNTAIN`, `:STORMFRONT`, `:MINDSCAPE`. An unknown field is
+  no error in the game, the battle just has none. `check_map_events.py` now flags it.
+- `story_reboot_ch6/8/9/10/12.py`: the bracketed notes are off ten choice labels ("(Save Fist Plate)", "(Canon
+  Path)", "(RUIN ROUTE)" …). Reuben's rule: bracketed text is stage direction. The Ruin choice keeps its WARNING box.
+- `053_StoryReboot.rb`: `StageTableau` never showed a plate (`pbShowPicture` is an Interpreter method, so
+  `defined?` was false and it returned), and its hold would have been 48 s (`pbWait` takes seconds). Both fixed.
+  The badge hooks for Gyms 5–12 are now one table (`GYM_STEPS`) that also runs on map setup.
+- `mapgen/specs/146`: your direct edit ("Dockworker: Not now, kid.") is not in the layer, so the layer re-run took
+  it out again. Put it in `story_reboot_ch1.py` if you want it.
+
+**What I added** (new layers, mine): `story_reboot_gyms.py` (a reboot Warden for Gyms 5–12 and Gym 9's doors) and
+`story_reboot_roads.py` (the Mural Gallery, Ossuary, Gutterfall lift and Lake Hall doors; the Mainline's link to
+Lumen).
+
+**Yours to decide:**
+1. **The Wardens' lines.** Each reboot Warden keeps the old pre-battle and badge lines that still fit and then says
+   your post-gym lines from `story/54`–`61` (read from the scripts at build time, so edit them there). Lines I cut as
+   old-story are listed in `OLD` at the top of `story_reboot_gyms.py`. Juno has almost nothing left before her
+   battle ("Please don't go easy on me. I'll cry either way."): she needs two or three reboot lines.
+2. **The road does not match the scripts** (the page has the list). The one a player will notice: Odessa sends you
+   "through Conductors' Causeway and Looking-Glass Wood into Antumbra", but the Wired Wood (741) has no exit to 742
+   or 752. The only road from Skyreach to Lucent is back through Verdigris, Candle Down, Wallshadow Row and
+   Kingsmead. Either the map gets the 741 → 742 link or Odessa's line changes.
+3. **The Mainline (612).** The plaza's south side is shut by decor (56–59, 38–39) and the kerb, and the south strip
+   (y 60–63) joins only the dirt path, so the old Lumen link landed in a dead end. I moved the reboot's arrival onto
+   the plaza and made the south edge the way back (walk into it and hold). If you open the plaza's south steps on
+   the map, tell me and I will put the link back on the path.
+4. **Old flavour still live on a reboot save** (not blocking): the Mandate scanner arches in the Ironreach and
+   Verdance Pokémon Centers from Act III ("◆ PRIORITY GUEST ◆ … Meridian is glad you're safe"), Thane Eirik's Mead
+   Hall scene (306), and town NPCs with old lines. `reboot_leftovers.py --talk` lists them.
+5. **Chapters 8 and 12 end without a battle.** Act II's climax is a choice on the bridge; Act III's is a cutscene
+   and a choice. If that is the intent, fine; if a fight belongs there, give me the roster and I will balance it.
+6. **A lost story fight replays its choice.** The siege (Hollis / Roman), Vex at the Infirmary and Dr. Solis are not
+   `canLose`; a loss blacks out before the step moves, so the scene and its choice run again. Nothing breaks, but the
+   player can change sides after losing.
+
+## 2026-12-17 (Claude): the locked Gym Leader flipbooks — a critique (Reuben asked; nothing here is changed)
+
+Measured on `graphics/Trainers/LEADER_*.png` (16 frames of 160×160) and read against your own standard in
+`gemini_brain/SKILL.md` ("slow, from the default pose, 1–2 postures, 0px foot/head drift, hold → move → settle").
+
+- **Two grammars in one roster.** Ten leaders start standing, do one gesture and return. Rook and Nyx are entrances:
+  their first frames are empty, Rook drops in and ends in a lunge, Nyx resolves out of a white then black silhouette.
+  Neither returns to a stand. Anywhere frame 0 is used as the still, those two are invisible.
+- **Magnus starts on the action.** Frame 0 is the arm at full point and the loop ends there too, so his rest pose is
+  the gesture. Every other leader rests neutral.
+- **Two rendering styles side by side.** Magnus (15 colours, flat fills, slim B2W2 proportions) sits next to the
+  painterly, chunkier Brann, Kaito, Bastian and Corvin, and stands about 10 px shorter in the frame.
+  Celestine is softer and paler than everyone; Nyx uses 29 colours where the rest use 15–19.
+- **Head and foot drift against the rule:** Kaito's head drops 14 px into his stance and both feet move; Brann,
+  Celestine and Bastian drift 8 px. Corvin, Ilsa, Ysolde and Anja hold 0–4 px and are the ones that follow the rule.
+- **No holds are drawn.** All 16 frames differ in every sheet, and 30–60% of the figure's pixels change per step
+  (Bastian 63%, Celestine 55%, Kaito 52%). Unless the player holds frames by timing, these read busy, not slow.
+  Ysolde (30%) and Magnus and Corvin (33–35%) are the calm ones.
+- **Readability:** Ysolde (black on black, face lost) and Corvin (dark green coat) will sink into dark fields; their
+  props (the lantern, the vial) are the only light. Rowan's face is hidden in every frame by hat and beard.
+- **Frame edge:** Brann's open arms and Rook's lunge reach x 155 of 160.
+- **What works best:** Anja (the scarf carries the motion, the body and the held ball stay locked), Corvin (one
+  small, readable action), Ilsa (the papers say Psychic without a pose change), Kaito's guard-to-palm strike.
+

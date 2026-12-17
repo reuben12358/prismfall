@@ -121,7 +121,7 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff (Save Fist Plate), Cover for Reid — tell him to vanish (Save Fist Plate), Let Reid cross to Ilana (Fist Plate Lost)]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
           - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
@@ -222,7 +222,7 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff (Save Fist Plate), Cover for Reid — tell him to vanish (Save Fist Plate), Let Reid cross to Ilana (Fist Plate Lost)]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
           - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
@@ -363,7 +363,7 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff (Save Fist Plate), Cover for Reid — tell him to vanish (Save Fist Plate), Let Reid cross to Ilana (Fist Plate Lost)]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
           - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
@@ -466,7 +466,7 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff (Save Fist Plate), Cover for Reid — tell him to vanish (Save Fist Plate), Let Reid cross to Ilana (Fist Plate Lost)]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
           - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
@@ -569,7 +569,7 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff (Save Fist Plate), Cover for Reid — tell him to vanish (Save Fist Plate), Let Reid cross to Ilana (Fist Plate Lost)]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
           - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
@@ -672,7 +672,7 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff (Save Fist Plate), Cover for Reid — tell him to vanish (Save Fist Plate), Let Reid cross to Ilana (Fist Plate Lost)]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
           - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
@@ -775,7 +775,7 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff (Save Fist Plate), Cover for Reid — tell him to vanish (Save Fist Plate), Let Reid cross to Ilana (Fist Plate Lost)]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
           - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'

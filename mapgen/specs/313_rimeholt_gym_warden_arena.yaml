@@ -94,3 +94,45 @@ events:
     graphic: {sprite: ANJA, dir: down}
     cond: {self: A}
     story: ch11
+- type: event
+  name: RB Anja
+  at: [10, 5]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: ANJA, dir: down}
+    commands:
+    - '\pf[ANJA,neutral,,RB Anja]Anja: Ice remembers. Every crack. Every weight.'
+    - 'Anja: You walk on my lake, it knows your name by spring.'
+    - 'Anja: Southerners think the ice is the enemy. It isn''t.'
+    - 'Anja: The ice is the only reason we''re standing up.'
+    - 'Anja: The water''s the enemy. Always was.'
+    - '\pf[ANJA,smug,,RB Anja]Anja: Show me how heavy you are.'
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_ANJA), double: false)'
+      then:
+      - '\pf[ANJA,neutral,,RB Anja]Anja: Here. The SOUNDING BADGE.'
+      - '\pf[ANJA,happy,,RB Anja]Anja: Steady as glacial bedrock. Badge Ten is yours, \PN.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_ANJA))'}
+      - {script: '10.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 6); pbWait(0.2) }
+
+          pfm_flash(200, 230, 255, 10, 80)'}
+      - 'Anja: My family''s line is a hundred fathoms of rope with a knot in it for every name the lake''s ever learned.'
+      - 'Anja: You''re the newest knot.'
+      - {script: 'pbReceiveItem(:TM72)'}
+      - 'Anja: Avalanche. Wait out the blow, then bring the whole shelf down.'
+      - move:
+          who: RB Anja
+          route: [turn_left, wait 30]
+          wait: true
+      - move:
+          who: RB Anja
+          route: [turn_down]
+          wait: true
+      - '\pf[ANJA,serious,,RB Anja]Anja: Come quickly—my ward-bell just rang from the Whalebone Keep Ice Vault. Someone''s drilling into Lake Rime!'
+      - selfswitch: [A, true]
+  - trigger: action
+    move: fixed
+    graphic: {sprite: ANJA, dir: down}
+    commands: ['\pf[ANJA,serious,,RB Anja]Anja: Come quickly—my ward-bell just rang from the Whalebone Keep Ice Vault. Someone''s drilling into Lake Rime!']
+    cond: {self: A}
+  story: reboot_gyms

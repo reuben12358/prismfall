@@ -1,0 +1,185 @@
+"""Story reboot, Gyms 5-12: the Warden in each arena, for a reboot save (Claude, 2026-12-17).
+
+The old story's Warden events are tied to the old story: Sahar, Kaito and Ilsa only fight once an old step variable
+has moved (CH6_STEP 4, CH9_STEP 5, CH13_STEP 4 - never, on a reboot save), and the others end by setting one, which
+wakes the old chapter's scenes in their town. On a reboot save (S195) 053_StoryReboot.rb takes the old Warden out and
+the "RB ..." one below stands on the same tile:
+
+  * the Warden's own lines before and after the battle, less the old story's (the singing badge case, the Open, the
+    drill site, the old side quests, the old level caps);
+  * the same battle, badge and TM (Prismfall.gym_battle / award_badge: 053's badge hook moves the chapter on);
+  * then the lines Gemini wrote for after each gym (story/54-61_REBOOT_SCRIPT_CH5-12.md, read from the scripts here so
+    they stay in step); the Warden repeats the last of them when spoken to again.
+
+Also the Heartgarden Gym's doors (283): shut until the siege is settled (RB_CH9_STEP 2), as the script has it; the old
+doors never open on a reboot save.
+
+    python3 -I layouts/story_reboot_gyms.py && python3 -I build.py 213 233 253 274 283 293 313 333 354 --no-preview
+"""
+import copy
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storylayer as SL
+from story_act1_walk import spec_events
+from story_reboot_ch1 import P, N, S, page, ev, BACK, NAMES
+
+TAG = 'reboot_gyms'
+NAMES.update({'SAHAR': 'Sahar', 'CORVIN': 'Corvin', 'BRANN': 'Brann', 'KAITO': 'Kaito', 'ANJA': 'Anja',
+              'ODESSA': 'Odessa', 'ILSA': 'Ilsa'})
+STORY = os.path.join(SL.HERE, '..', 'story')
+
+# gym: spec file, map, the old event, the reboot's event, which old page holds the battle, the script and its heading
+GYMS = {
+    5:  ('213_duneholt_gym_213.yaml', 213, 'Warden Sahar', 'RB Sahar', 1, '54_REBOOT_SCRIPT_CH5.md', '## Map 213'),
+    6:  ('233_mirefen_gym_233.yaml', 233, 'Warden Corvin Mott', 'RB Corvin', 0, '55_REBOOT_SCRIPT_CH6.md', '## Map 233'),
+    7:  ('253_cindervault_gym_253.yaml', 253, 'Warden Brann', 'RB Brann', 0, '56_REBOOT_SCRIPT_CH7.md', '## Map 253'),
+    8:  ('274_ironreach_gym_274.yaml', 274, 'Warden Kaito Ren', 'RB Kaito', 3, '57_REBOOT_SCRIPT_CH8.md', '## Map 274'),
+    9:  ('293_verdance_gym_293.yaml', 293, 'Warden Juno Hale', 'RB Juno', 2, '58_REBOOT_SCRIPT_CH9.md', '## Map 293'),
+    10: ('313_rimeholt_gym_warden_arena.yaml', 313, 'Warden Anja Sorrel', 'RB Anja', 0, '59_REBOOT_SCRIPT_CH10.md',
+         '## Map 313'),
+    11: ('333_skyreach_gym_333.yaml', 333, 'Warden Odessa Gale', 'RB Odessa', 0, '60_REBOOT_SCRIPT_CH11.md',
+         '### EV "RB Odessa Post-Gym'),
+    12: ('354_lucent_gym_warden_arena.yaml', 354, 'Warden Ilsa Marr', 'RB Ilsa', 0, '61_REBOOT_SCRIPT_CH12.md',
+         '## Map 354'),
+}
+
+# the old story in the Wardens' lines: a line with any of these goes
+OLD = ('sings', 'singing', 'never sang', 'chord', 'Imelda', 'Sovereign', 'Uncle Rowan', 'Briarwick', 'what he meant',
+       "still don't", 'Not by me', 'You won the Open', 'nobody watching this one', 'Memory heard', 'Lucario feel',
+       'more than the people', "didn't want this seat", 'drowning in flowers', "I'm the Warden of Verdance",
+       'let it grow', 'kind or tactical', 'Midnight', 'The seal', 'Reading Hall', 'and a Bleed', 'hand them to a clerk',
+       'joke in there about Wardens', 'not going to make it', 'checked. Twice', 'sheathed for ten years',
+       'One more thing', 'the lake breathes', 'legs in the bedrock', 'Everything you carry is strange', 'He wrote back')
+OLD_SCRIPT = ('@@CH', 'pf_quests', 'pfm_quest', 'Memory)', 'Cries/LUCARIO')
+FADE = 'pfm_fade_out'                                                                     # with the walk outside
+OLD_IF = ('pf_choice', '$game_switches[', '_STEP', '$game_variables[129]', '$game_variables[345] >= 3')
+LEVEL = re.compile(r"\s*(?:And that badge|It's the bedside manner)[^.]*level[^.]*\.")   # the old curve's caps
+MAPREF = re.compile(r"\s*\((?:Map\s*)?`?\d[\d\s→`]*\)")                                 # "(Map 624)", "(`635`)"
+
+
+def script_lines(fname, heading):
+    """the lines of the script's block under `heading`, as message commands"""
+    src = open(os.path.join(STORY, fname), encoding='utf-8').read()
+    body = src[src.index(heading):]
+    body = body[body.index('```') + 3:]
+    body = body[:body.index('```')]
+    out, mood = [], None
+    for ln in body.splitlines():
+        m = re.match(r'\[portrait:\s*(\w+),\s*(\w+)\]', ln.strip())
+        if m:
+            mood = (m.group(1), m.group(2))
+            continue
+        m = re.match(r'\[name:\s*([^\]]+)\]\s*(.+)', ln.strip())
+        if not m:
+            continue
+        text = MAPREF.sub('', m.group(2)).strip()
+        if mood:
+            out.append((mood[0], mood[1], text))
+            mood = None
+        else:
+            out.append((None, m.group(1), text))
+    if not out:
+        raise SystemExit('story_reboot_gyms: no lines under %r in %s' % (heading, fname))
+    return out
+
+
+def warden(n):
+    spec, mid, old_name, name, idx, sfile, heading = GYMS[n]
+    old = next(e for e in spec_events(spec, mid) if e.get('name') == old_name)
+    src = copy.deepcopy(old['pages'][idx])
+    cmds = src['commands']
+    if n == 12:                          # Ilsa: the battle sits in the else of "CH13_STEP < 4"
+        cmds = cmds[0]['else']
+    lines = script_lines(sfile, heading)
+
+    def say(l):
+        return P(l[0], l[1], l[2], '', name) if l[0] else N(l[1], l[2])
+    first, rest = say(lines[0]), [say(l) for l in lines[1:]]
+
+    def fix(text):
+        return LEVEL.sub('', text).replace(old_name, name)
+
+    def walk(cs, top=False):
+        out, face = [], None
+        for c in cs:
+            if isinstance(c, str):
+                c2 = fix(c)
+                if any(w in c for w in OLD) or re.fullmatch(r'(\\pf\[[^\]]*\])?[\w .\']+:\s*', c2):
+                    m = re.match(r'(\\pf\[[^\]]*\])', c)
+                    face = m.group(1) if m else face      # the portrait goes to the speaker's next line
+                    continue
+                if face and not c2.startswith('\\pf['):
+                    c2 = face.replace(old_name, name) + c2
+                face = None
+                out.append(c2)
+                continue
+            face = None
+            if not isinstance(c, dict):
+                out.append(c)
+                continue
+            if 'if' in c:
+                if 'gym_battle' in c['if']:
+                    then = walk(c.get('then') or [])
+                    i = next(k for k, x in enumerate(then) if isinstance(x, dict) and 'award_badge' in str(x.get('script', '')))
+                    then.insert(i, first)                                 # Gemini's "Badge N is yours" line, then the award
+                    then = [x for x in then if not (isinstance(x, dict) and 'selfswitch' in x)]
+                    j = next((k for k, x in enumerate(then) if isinstance(x, dict) and
+                              ('transfer' in x or FADE in str(x.get('script', '')))), len(then))
+                    then[j:j] = rest + [{'selfswitch': ['A', True]}]      # the road ahead (before Brann's walk outside)
+                    d = dict(c, then=then)
+                    if 'else' in c:
+                        d['else'] = walk(c['else'])
+                    out.append(d)
+                    continue
+                if any(w in c['if'] for w in OLD_IF):
+                    continue
+                d = dict(c, then=walk(c.get('then') or []))
+                if 'else' in c:
+                    d['else'] = walk(c['else'])
+                if d['then'] or d.get('else'):
+                    out.append(d)
+                continue
+            if 'var' in c and str(c['var'][0]).endswith('_STEP'):
+                continue
+            if 'script' in c and (any(w in c['script'] for w in OLD_SCRIPT) or (FADE in c['script'] and n != 7)):
+                continue
+            if ('transfer' in c or c.get('se') == 'Door exit') and n != 7:   # Brann's gym still walks you outside
+                continue
+            if 'move' in c:
+                c = copy.deepcopy(c)
+                if c['move'].get('who') == old_name:
+                    c['move']['who'] = name
+            if 'script' in c:
+                c = dict(c, script=c['script'].replace(old_name, name))
+            out.append(c)
+        return out
+
+    fight = {k: v for k, v in src.items() if k not in ('commands', 'cond', 'story')}
+    fight['commands'] = walk(cmds)
+    after = {k: v for k, v in fight.items() if k != 'commands'}
+    after['commands'] = rest
+    after['cond'] = {'self': 'A'}
+    e = {'type': 'event', 'name': name, 'at': list(old['at']), 'pages': [fight, after]}
+    return spec, mid, e
+
+
+def glasshouse():
+    shut = ["The Heartgarden Gym's glass doors are shut.", BACK]
+    return [ev('RB Gym 9 doors', (24, 9),
+               page(shut, trigger='touch', through=True),
+               page([], cond={'var': ['RB_CH9_STEP', 2]}, through=True))]
+
+
+def main():
+    for n in sorted(GYMS):
+        spec, mid, e = warden(n)
+        SL.patch(spec, mid, [e], tag=TAG)
+    SL.patch('283_verdance_glasshouse_ward.yaml', 283, glasshouse(), tag=TAG)
+    print('story_reboot_gyms: 213, 233, 253, 274, 293, 313, 333, 354 (the Wardens), 283 (the doors) patched')
+
+
+if __name__ == '__main__':
+    main()

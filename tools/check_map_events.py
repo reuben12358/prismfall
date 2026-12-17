@@ -221,6 +221,9 @@ def registries(plugins, maps_plugins):
                 R['talk'].add('TRIAL_' + qid)
     tc = read(os.path.join(trials, '001_Trials_Config.rb'))
     R['trial'] = set(re.findall(r'^\s{6}:([A-Z][A-Z0-9_]*)\s*=>\s*\{', block(tc, 'TRIALS'), re.M))
+    R['field'] = {'NONE'}
+    for f in glob.glob(os.path.join(ROOT, 'plugins', 'Prismfall Field Effects', '*.rb')):
+        R['field'] |= set(re.findall(r'FieldEffects\.register\(\s*:([A-Z][A-Z0-9_]*)', open(f, encoding='utf-8', errors='replace').read()))
     R['boss'] = set()
     for f, t in text.items():
         R['boss'].update(re.findall(r'Bosses\.register(?:_trainer_boss)?\(\s*:([A-Z][A-Z0-9_]*)', t))
@@ -402,7 +405,10 @@ REG_CALLS = [('game_over', re.compile(r'game_over\(\s*:([A-Z][A-Z0-9_]*)')),
              ('quest', re.compile(r'\bpf_quest_\w+\?\(\s*:([A-Z][A-Z0-9_]*)')),
              ('eventmon', re.compile(r'(?:pf_event_\w+|EventMons\.\w+)\(\s*:([A-Z][A-Z0-9_]*)')),
              ('boss', re.compile(r'Bosses\.(?:wild_battle|exists\?|get)\(\s*:([A-Z][A-Z0-9_]*)')),
-             ('scene', re.compile(r'(?:pfm_cutscene|Cutscene\.play_scene)\(\s*:([A-Z][A-Z0-9_]*)'))]
+             ('scene', re.compile(r'(?:pfm_cutscene|Cutscene\.play_scene)\(\s*:([A-Z][A-Z0-9_]*)')),
+             # a battle field by name: an unknown one is no error in the game, the battle just has no field
+             ('field', re.compile(r'setBattleRule\(\s*"field"\s*,\s*:([A-Z][A-Z0-9_]*)')),
+             ('field', re.compile(r'Reboot\.wild_pair\([^\n]*?\]\]\s*,\s*:([A-Z][A-Z0-9_]*)'))]
 P_BARE_CALL = re.compile(r'(?<![.\w:$@?])(?<!\w!)([a-z_][A-Za-z0-9_]*[?!]?)\s*\(')   # `!foo(` is a call; `foo!(` isn't two
 P_BARE_PREFIX = re.compile(r'(?<![.\w:$@])((?:pb[A-Z]|pfm?_)[A-Za-z0-9_]*[?!]?)(?![\w(?!])')
 P_CONST_CALL = re.compile(r'(?<![\w:$@])((?:[A-Z]\w*::)*[A-Z]\w*)\.([a-z_][A-Za-z0-9_]*[?!]?)')

@@ -22,101 +22,164 @@ raw: data/raw/280.npy
 tileset: 55
 events:
 - type: door
-  at: [16, 25]
-  gfx: ['', 0, 2]
+  at:
+  - 16
+  - 25
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Cathedral door
   link: C280_CATH
 - type: door
-  at: [50, 65]
-  gfx: ['', 0, 2]
+  at:
+  - 50
+  - 65
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Poke Center door
   link: C280_PC
 - type: door
-  at: [70, 60]
-  gfx: ['', 0, 2]
+  at:
+  - 70
+  - 60
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Mart door
   link: C280_MART
 - type: sign
-  at: [37, 78]
+  at:
+  - 37
+  - 78
   post: false
   text: 'VERDANCE
 
     Seat of the Evergreen Crown. The Kingsgate closes at dusk.'
 - type: sign
-  at: [19, 27]
+  at:
+  - 19
+  - 27
   post: false
   text: 'CATHEDRAL OF THE EVERGREEN
 
     Eighteen windows, and one left clear.'
 - type: sign
-  at: [68, 11]
+  at:
+  - 68
+  - 11
   post: false
   text: 'BRIAR HALL
 
     By leave of Queen Maelis.'
 - type: npc
   name: Gate serjeant
-  at: [73, 11]
+  at:
+  - 73
+  - 11
   sprite: NPC 07
   dir: down
   text: 'Gate serjeant: The Queen holds court in the Thorn Throne room. Mind the roses.'
 - type: event
   name: Flower seller
-  at: [58, 70]
+  at:
+  - 58
+  - 70
   sprite: NPC 11
   dir: right
   move: random
   text: 'Flower seller: Everything blooms in Verdance. Nobody asks what it costs the soil.'
   pages:
-  - commands: [I'm the only florist in Velmora going out of business because of flowers.]
+  - commands:
+    - I'm the only florist in Velmora going out of business because of flowers.
     trigger: action
     move: random
-    graphic: {sprite: NPC 11, dir: right}
+    graphic:
+      sprite: NPC 11
+      dir: right
     story: ch10
 - type: event
   name: Rootward child
-  at: [15, 66]
+  at:
+  - 15
+  - 66
   sprite: NPC 05
   dir: down
   move: random
   text: 'Rootward child: Dig under any step here and the soil comes up grey.'
   pages:
-  - commands: ['Rootward Boy: Mum says the old Warden was a bad man.', 'Rootward Boy: Gran says he watered our street''s trees every year for nothing.', 'Rootward
-        Boy: Mum says that''s what bad men do, to make you like them.', 'Rootward Boy: Gran says Mum''s never watered anything.']
+  - commands:
+    - 'Rootward Boy: Mum says the old Warden was a bad man.'
+    - 'Rootward Boy: Gran says he watered our street''s trees every year for nothing.'
+    - 'Rootward Boy: Mum says that''s what bad men do, to make you like them.'
+    - 'Rootward Boy: Gran says Mum''s never watered anything.'
     trigger: action
     move: random
-    graphic: {sprite: NPC 05, dir: down}
+    graphic:
+      sprite: NPC 05
+      dir: down
     story: ch10
 - type: npc
   name: Bridge warden
-  at: [45, 48]
+  at:
+  - 45
+  - 48
   sprite: NPC 12
   dir: down
   text: 'Bridge warden: Low town south of the Briarwater, high town north. Know which you belong to.'
 - type: warp
-  at: [71, 9]
-  to: {map: 285, x: 24, y: 60, dir: up}
+  at:
+  - 71
+  - 9
+  to:
+    map: 285
+    x: 24
+    y: 60
+    dir: up
 - type: sign
   name: West Bridleway Sign
-  at: [5, 44]
+  at:
+  - 5
+  - 44
   post: false
   text: 'WEST BRIDLEWAY — ← The Hart''s Run & The Hoarwood.
 
     Royal Hunt Road toward Isenmar.'
 - type: warp
   name: West Bridleway to The Hart's Run 45
-  at: [0, 45]
-  to: {map: 700, x: 138, y: 32, dir: left}
+  at:
+  - 0
+  - 45
+  to:
+    map: 700
+    x: 138
+    y: 32
+    dir: left
   se: Door exit
 - type: warp
   name: West Bridleway to The Hart's Run 46
-  at: [0, 46]
-  to: {map: 700, x: 138, y: 33, dir: left}
+  at:
+  - 0
+  - 46
+  to:
+    map: 700
+    x: 138
+    y: 33
+    dir: left
   se: Door exit
 - type: warp
   name: West Bridleway to The Hart's Run 47
-  at: [0, 47]
-  to: {map: 700, x: 138, y: 34, dir: left}
+  at:
+  - 0
+  - 47
+  to:
+    map: 700
+    x: 138
+    y: 34
+    dir: left
   se: Door exit
 - type: event
   name: Royal Herald (scene)
@@ -128,19 +191,25 @@ events:
     - move:
         who: Royal Herald
         route:
-        - graphic: [trainer_THORNGUARD, 0, 2, 0]
-        - {opacity: 255}
-        - {script: 'moveto($game_player.x, $game_player.y - 2)'}
+        - graphic:
+          - trainer_THORNGUARD
+          - 0
+          - 2
+          - 0
+        - opacity: 255
+        - script: moveto($game_player.x, $game_player.y - 2)
         - turn_down
         wait: true
-    - {script: 'pbSEPlay("Anim/HealBell", 60, 120)'}
-    - {script: 'pfm_face(:player, "Royal Herald")'}
-    - {wait: 16}
-    - 'Royal Herald: Her Majesty Queen Maelis Thorne, in these troubled times, of Her great love for Her people, throws open to them the Royal Chase, Her Majesty''s
-      own hunting reserve, for their recreation and the catching of game.'
+    - script: pbSEPlay("Anim/HealBell", 60, 120)
+    - script: pfm_face(:player, "Royal Herald")
+    - wait: 16
+    - 'Royal Herald: Her Majesty Queen Maelis Thorne, in these troubled times, of Her great love for Her people, throws open
+      to them the Royal Chase, Her Majesty''s own hunting reserve, for their recreation and the catching of game.'
     - 'Royal Herald: God save the Queen.'
     - 'Florist: That''s for the papers. It''s still a lovely park.'
-    - switch: [CH10_ROYAL_CHASE_OPEN, true]
+    - switch:
+      - CH10_ROYAL_CHASE_OPEN
+      - true
     - move:
         who: Royal Herald
         route:
@@ -148,23 +217,32 @@ events:
         - up
         - up
         - up
-        - {opacity: 0}
+        - opacity: 0
         wait: true
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: autorun
     move: fixed
     cond:
-      var: [CH10_STEP, 10]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond: {self: A}
+      var:
+      - CH10_STEP
+      - 10
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [CH10_STEP, 11]
-  at: [0, 0]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - CH10_STEP
+      - 11
+  at:
+  - 0
+  - 0
   story: ch10
 - type: event
   name: Royal Herald
@@ -173,577 +251,811 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [1, 0]
+  at:
+  - 1
+  - 0
   story: ch10
 - type: warp
   name: To Glasshouse Ward 66
-  at: [99, 66]
-  to: {map: 283, x: 2, y: 19, dir: right}
+  at:
+  - 99
+  - 66
+  to:
+    map: 283
+    x: 2
+    y: 19
+    dir: right
   se: Door exit
   story: ch10
 - type: warp
   name: To Glasshouse Ward 67
-  at: [99, 67]
-  to: {map: 283, x: 2, y: 19, dir: right}
+  at:
+  - 99
+  - 67
+  to:
+    map: 283
+    x: 2
+    y: 19
+    dir: right
   se: Door exit
   story: ch10
 - type: warp
   name: To Kingsgate Barbican 33
-  at: [33, 87]
-  to: {map: 284, x: 19, y: 8, dir: down}
+  at:
+  - 33
+  - 87
+  to:
+    map: 284
+    x: 19
+    y: 8
+    dir: down
   se: Door exit
   story: ch10
 - type: warp
   name: To Kingsgate Barbican 34
-  at: [34, 87]
-  to: {map: 284, x: 19, y: 8, dir: down}
+  at:
+  - 34
+  - 87
+  to:
+    map: 284
+    x: 19
+    y: 8
+    dir: down
   se: Door exit
   story: ch10
 - type: warp
   name: To Kingsgate Barbican 35
-  at: [35, 87]
-  to: {map: 284, x: 19, y: 8, dir: down}
+  at:
+  - 35
+  - 87
+  to:
+    map: 284
+    x: 19
+    y: 8
+    dir: down
   se: Door exit
   story: ch10
 - type: warp
   name: To Kingsgate Barbican 36
-  at: [36, 87]
-  to: {map: 284, x: 19, y: 8, dir: down}
+  at:
+  - 36
+  - 87
+  to:
+    map: 284
+    x: 19
+    y: 8
+    dir: down
   se: Door exit
   story: ch10
 - type: warp
   name: To Kingsgate Barbican 37
-  at: [37, 87]
-  to: {map: 284, x: 19, y: 8, dir: down}
+  at:
+  - 37
+  - 87
+  to:
+    map: 284
+    x: 19
+    y: 8
+    dir: down
   se: Door exit
   story: ch10
 - type: warp
   name: To Kingsgate Barbican 38
-  at: [38, 87]
-  to: {map: 284, x: 19, y: 8, dir: down}
+  at:
+  - 38
+  - 87
+  to:
+    map: 284
+    x: 19
+    y: 8
+    dir: down
   se: Door exit
   story: ch10
 - type: warp
   name: To Kingsgate Barbican 39
-  at: [39, 87]
-  to: {map: 284, x: 19, y: 8, dir: down}
+  at:
+  - 39
+  - 87
+  to:
+    map: 284
+    x: 19
+    y: 8
+    dir: down
   se: Door exit
   story: ch10
 - type: warp
   name: To Rootward 74
-  at: [4, 74]
-  to: {map: 296, x: 2, y: 15, dir: right}
+  at:
+  - 4
+  - 74
+  to:
+    map: 296
+    x: 2
+    y: 15
+    dir: right
   se: Door exit
   story: ch10
 - type: warp
   name: To Rootward 75
-  at: [4, 75]
-  to: {map: 296, x: 2, y: 15, dir: right}
+  at:
+  - 4
+  - 75
+  to:
+    map: 296
+    x: 2
+    y: 15
+    dir: right
   se: Door exit
   story: ch10
 - type: event
   name: Verdance Door (52,33)
-  at: [52, 33]
+  at:
+  - 52
+  - 33
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (60,33)
-  at: [60, 33]
+  at:
+  - 60
+  - 33
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (83,33)
-  at: [83, 33]
+  at:
+  - 83
+  - 33
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (91,33)
-  at: [91, 33]
+  at:
+  - 91
+  - 33
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'A neat parchment hangs from the knocker: ''CLOSED FOR ROYAL COURT SESSION.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (7,37)
-  at: [7, 37]
+  at:
+  - 7
+  - 37
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - Bolted from within. Through the frosted panes you see rows of glass seed-jars catching the light.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (13,37)
-  at: [13, 37]
+  at:
+  - 13
+  - 37
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The door is latched. A wicker basket of pressed lavender rests on the stone threshold.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (22,37)
-  at: [22, 37]
+  at:
+  - 22
+  - 37
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (26,37)
-  at: [26, 37]
+  at:
+  - 26
+  - 37
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (8,44)
-  at: [8, 44]
+  at:
+  - 8
+  - 44
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (14,44)
-  at: [14, 44]
+  at:
+  - 14
+  - 44
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'A neat parchment hangs from the knocker: ''CLOSED FOR ROYAL COURT SESSION.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (20,44)
-  at: [20, 44]
+  at:
+  - 20
+  - 44
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - Bolted from within. Through the frosted panes you see rows of glass seed-jars catching the light.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (26,44)
-  at: [26, 44]
+  at:
+  - 26
+  - 44
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The door is latched. A wicker basket of pressed lavender rests on the stone threshold.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (29,44)
-  at: [29, 44]
+  at:
+  - 29
+  - 44
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (34,44)
-  at: [34, 44]
+  at:
+  - 34
+  - 44
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (12,63)
-  at: [12, 63]
+  at:
+  - 12
+  - 63
   pages:
   - trigger: action
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (14,63)
-  at: [14, 63]
+  at:
+  - 14
+  - 63
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'A neat parchment hangs from the knocker: ''CLOSED FOR ROYAL COURT SESSION.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (40,63)
-  at: [40, 63]
+  at:
+  - 40
+  - 63
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - Bolted from within. Through the frosted panes you see rows of glass seed-jars catching the light.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (78,63)
-  at: [78, 63]
+  at:
+  - 78
+  - 63
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The door is latched. A wicker basket of pressed lavender rests on the stone threshold.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (83,63)
-  at: [83, 63]
+  at:
+  - 83
+  - 63
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (90,63)
-  at: [90, 63]
+  at:
+  - 90
+  - 63
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (93,63)
-  at: [93, 63]
+  at:
+  - 93
+  - 63
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (7,64)
-  at: [7, 64]
+  at:
+  - 7
+  - 64
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'A neat parchment hangs from the knocker: ''CLOSED FOR ROYAL COURT SESSION.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (23,64)
-  at: [23, 64]
+  at:
+  - 23
+  - 64
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - Bolted from within. Through the frosted panes you see rows of glass seed-jars catching the light.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (22,72)
-  at: [22, 72]
+  at:
+  - 22
+  - 72
   pages:
   - trigger: action
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The door is latched. A wicker basket of pressed lavender rests on the stone threshold.
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (24,72)
-  at: [24, 72]
+  at:
+  - 24
+  - 72
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (8,73)
-  at: [8, 73]
+  at:
+  - 8
+  - 73
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (13,73)
-  at: [13, 73]
+  at:
+  - 13
+  - 73
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (18,73)
-  at: [18, 73]
+  at:
+  - 18
+  - 73
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'A neat parchment hangs from the knocker: ''CLOSED FOR ROYAL COURT SESSION.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (30,73)
-  at: [30, 73]
+  at:
+  - 30
+  - 73
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - Bolted from within. Through the frosted panes you see rows of glass seed-jars catching the light.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (76,73)
-  at: [76, 73]
+  at:
+  - 76
+  - 73
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The door is latched. A wicker basket of pressed lavender rests on the stone threshold.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (79,73)
-  at: [79, 73]
+  at:
+  - 79
+  - 73
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (84,73)
-  at: [84, 73]
+  at:
+  - 84
+  - 73
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (90,73)
-  at: [90, 73]
+  at:
+  - 90
+  - 73
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (95,73)
-  at: [95, 73]
+  at:
+  - 95
+  - 73
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'A neat parchment hangs from the knocker: ''CLOSED FOR ROYAL COURT SESSION.'''
     - move:
         who: player
-        route: [dir_fix_on, backward, dir_fix_off]
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: RB Juno (Siege)
-  at: [46, 48]
+  at:
+  - 46
+  - 48
   pages:
   - commands: []
     trigger: action
@@ -754,26 +1066,35 @@ events:
       - '\pf[JUNO,angry]Juno: \PN! Hollis split his column—HE''S pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,panic]Juno: And Roman''s leading the Directorate vanguard right against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front, you take the other—which one are you holding?!'
-      - choices: [Hold the Rootdeep Vault against Hollis (Save Meadow Plate), Hold the Market Gates against Roman (Save Verdance Gates)]
+      - choices:
+        - Hold the Rootdeep Vault against Hollis
+        - Hold the Market Gates against Roman
         branches:
-        - - {script: 'pf_choose(:ch9_siege, :vault)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to Crownhaven custody.'
+        - - script: pf_choose(:ch9_siege, :vault)
+          - '\pf[HOLLIS,neutral]Commander Hollis: Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to
+            Crownhaven custody.'
           - '\pf[HOLLIS,serious]Commander Hollis: ...Very well. Show me what eight badges look like.'
-          - if: setBattleRule("field", :FOREST); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
+          - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
-            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Mandate units—withdraw from the vault. We do not waste lives on a stalemate.'
+            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Mandate units—withdraw from the vault. We do not
+              waste lives on a stalemate.'
             - move:
                 who: RB Hollis (Siege)
                 route:
                 - down
                 - down
-                - {opacity: 0}
+                - opacity: 0
                 wait: true
-            - '\pf[JUNO,sad]Juno: The east gate stonework took a beating from Roman''s squad, \PN... but the Meadow Plate is SAFE!'
-            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine cleanly!'
-            - var: [RB_CH9_STEP, 2]
-        - - {script: 'pf_choose(:ch9_siege, :gates)'}
-          - '\pf[ROMAN,smug]Roman: Look who chose the crowd over the stone. Fine by me—let''s see if you learned anything since Duneholt!'
+            - '\pf[JUNO,sad]Juno: The east gate stonework took a beating from Roman''s squad, \PN... but the Meadow Plate
+              is SAFE!'
+            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine
+              cleanly!'
+            - var:
+              - RB_CH9_STEP
+              - 2
+        - - script: pf_choose(:ch9_siege, :gates)
+          - '\pf[ROMAN,smug]Roman: Look who chose the crowd over the stone. Fine by me—let''s see if you learned anything
+            since Duneholt!'
           - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
             then:
             - '\pf[ROMAN,angry]Roman: Tch! Fine—the gate''s yours! Hold your breath and look toward the Rootdeep!'
@@ -782,26 +1103,37 @@ events:
                 route:
                 - right
                 - right
-                - {opacity: 0}
+                - opacity: 0
                 wait: true
             - '\pf[JUNO,sad]Juno: Not a single civilian hurt at the gates, \PN... but Hollis got past me to the Meadow Plate.'
-            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine cleanly!'
-            - var: [RB_CH9_STEP, 2]
+            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine
+              cleanly!'
+            - var:
+              - RB_CH9_STEP
+              - 2
         cancel: 0
     trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: down}
+    graphic:
+      sprite: JUNO
+      dir: down
     cond:
-      var: [RB_CH9_STEP, 1]
+      var:
+      - RB_CH9_STEP
+      - 1
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 2]
+      var:
+      - RB_CH9_STEP
+      - 2
   story: reboot_ch9
 - type: event
   name: RB Hollis (Siege)
-  at: [44, 47]
+  at:
+  - 44
+  - 47
   pages:
   - commands: []
     trigger: action
@@ -809,18 +1141,26 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: HOLLIS, dir: down}
+    graphic:
+      sprite: HOLLIS
+      dir: down
     cond:
-      var: [RB_CH9_STEP, 1]
+      var:
+      - RB_CH9_STEP
+      - 1
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 2]
+      var:
+      - RB_CH9_STEP
+      - 2
   story: reboot_ch9
 - type: event
   name: RB Roman (Siege)
-  at: [47, 47]
+  at:
+  - 47
+  - 47
   pages:
   - commands: []
     trigger: action
@@ -828,18 +1168,26 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: ROMAN, dir: down}
+    graphic:
+      sprite: ROMAN
+      dir: down
     cond:
-      var: [RB_CH9_STEP, 1]
+      var:
+      - RB_CH9_STEP
+      - 1
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 2]
+      var:
+      - RB_CH9_STEP
+      - 2
   story: reboot_ch9
 - type: event
   name: RB Siege trigger 1
-  at: [44, 50]
+  at:
+  - 44
+  - 50
   pages:
   - commands: []
     trigger: action
@@ -851,26 +1199,35 @@ events:
       - '\pf[JUNO,angry]Juno: \PN! Hollis split his column—HE''S pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,panic]Juno: And Roman''s leading the Directorate vanguard right against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front, you take the other—which one are you holding?!'
-      - choices: [Hold the Rootdeep Vault against Hollis (Save Meadow Plate), Hold the Market Gates against Roman (Save Verdance Gates)]
+      - choices:
+        - Hold the Rootdeep Vault against Hollis
+        - Hold the Market Gates against Roman
         branches:
-        - - {script: 'pf_choose(:ch9_siege, :vault)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to Crownhaven custody.'
+        - - script: pf_choose(:ch9_siege, :vault)
+          - '\pf[HOLLIS,neutral]Commander Hollis: Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to
+            Crownhaven custody.'
           - '\pf[HOLLIS,serious]Commander Hollis: ...Very well. Show me what eight badges look like.'
-          - if: setBattleRule("field", :FOREST); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
+          - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
-            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Mandate units—withdraw from the vault. We do not waste lives on a stalemate.'
+            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Mandate units—withdraw from the vault. We do not
+              waste lives on a stalemate.'
             - move:
                 who: RB Hollis (Siege)
                 route:
                 - down
                 - down
-                - {opacity: 0}
+                - opacity: 0
                 wait: true
-            - '\pf[JUNO,sad]Juno: The east gate stonework took a beating from Roman''s squad, \PN... but the Meadow Plate is SAFE!'
-            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine cleanly!'
-            - var: [RB_CH9_STEP, 2]
-        - - {script: 'pf_choose(:ch9_siege, :gates)'}
-          - '\pf[ROMAN,smug]Roman: Look who chose the crowd over the stone. Fine by me—let''s see if you learned anything since Duneholt!'
+            - '\pf[JUNO,sad]Juno: The east gate stonework took a beating from Roman''s squad, \PN... but the Meadow Plate
+              is SAFE!'
+            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine
+              cleanly!'
+            - var:
+              - RB_CH9_STEP
+              - 2
+        - - script: pf_choose(:ch9_siege, :gates)
+          - '\pf[ROMAN,smug]Roman: Look who chose the crowd over the stone. Fine by me—let''s see if you learned anything
+            since Duneholt!'
           - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
             then:
             - '\pf[ROMAN,angry]Roman: Tch! Fine—the gate''s yours! Hold your breath and look toward the Rootdeep!'
@@ -879,27 +1236,36 @@ events:
                 route:
                 - right
                 - right
-                - {opacity: 0}
+                - opacity: 0
                 wait: true
             - '\pf[JUNO,sad]Juno: Not a single civilian hurt at the gates, \PN... but Hollis got past me to the Meadow Plate.'
-            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine cleanly!'
-            - var: [RB_CH9_STEP, 2]
+            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine
+              cleanly!'
+            - var:
+              - RB_CH9_STEP
+              - 2
         cancel: 0
     trigger: touch
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 1]
+      var:
+      - RB_CH9_STEP
+      - 1
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 2]
+      var:
+      - RB_CH9_STEP
+      - 2
     through: true
   story: reboot_ch9
 - type: event
   name: RB Siege trigger 2
-  at: [45, 50]
+  at:
+  - 45
+  - 50
   pages:
   - commands: []
     trigger: action
@@ -911,26 +1277,35 @@ events:
       - '\pf[JUNO,angry]Juno: \PN! Hollis split his column—HE''S pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,panic]Juno: And Roman''s leading the Directorate vanguard right against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front, you take the other—which one are you holding?!'
-      - choices: [Hold the Rootdeep Vault against Hollis (Save Meadow Plate), Hold the Market Gates against Roman (Save Verdance Gates)]
+      - choices:
+        - Hold the Rootdeep Vault against Hollis
+        - Hold the Market Gates against Roman
         branches:
-        - - {script: 'pf_choose(:ch9_siege, :vault)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to Crownhaven custody.'
+        - - script: pf_choose(:ch9_siege, :vault)
+          - '\pf[HOLLIS,neutral]Commander Hollis: Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to
+            Crownhaven custody.'
           - '\pf[HOLLIS,serious]Commander Hollis: ...Very well. Show me what eight badges look like.'
-          - if: setBattleRule("field", :FOREST); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
+          - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
-            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Mandate units—withdraw from the vault. We do not waste lives on a stalemate.'
+            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Mandate units—withdraw from the vault. We do not
+              waste lives on a stalemate.'
             - move:
                 who: RB Hollis (Siege)
                 route:
                 - down
                 - down
-                - {opacity: 0}
+                - opacity: 0
                 wait: true
-            - '\pf[JUNO,sad]Juno: The east gate stonework took a beating from Roman''s squad, \PN... but the Meadow Plate is SAFE!'
-            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine cleanly!'
-            - var: [RB_CH9_STEP, 2]
-        - - {script: 'pf_choose(:ch9_siege, :gates)'}
-          - '\pf[ROMAN,smug]Roman: Look who chose the crowd over the stone. Fine by me—let''s see if you learned anything since Duneholt!'
+            - '\pf[JUNO,sad]Juno: The east gate stonework took a beating from Roman''s squad, \PN... but the Meadow Plate
+              is SAFE!'
+            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine
+              cleanly!'
+            - var:
+              - RB_CH9_STEP
+              - 2
+        - - script: pf_choose(:ch9_siege, :gates)
+          - '\pf[ROMAN,smug]Roman: Look who chose the crowd over the stone. Fine by me—let''s see if you learned anything
+            since Duneholt!'
           - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
             then:
             - '\pf[ROMAN,angry]Roman: Tch! Fine—the gate''s yours! Hold your breath and look toward the Rootdeep!'
@@ -939,27 +1314,36 @@ events:
                 route:
                 - right
                 - right
-                - {opacity: 0}
+                - opacity: 0
                 wait: true
             - '\pf[JUNO,sad]Juno: Not a single civilian hurt at the gates, \PN... but Hollis got past me to the Meadow Plate.'
-            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine cleanly!'
-            - var: [RB_CH9_STEP, 2]
+            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine
+              cleanly!'
+            - var:
+              - RB_CH9_STEP
+              - 2
         cancel: 0
     trigger: touch
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 1]
+      var:
+      - RB_CH9_STEP
+      - 1
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 2]
+      var:
+      - RB_CH9_STEP
+      - 2
     through: true
   story: reboot_ch9
 - type: event
   name: RB Siege trigger 3
-  at: [46, 50]
+  at:
+  - 46
+  - 50
   pages:
   - commands: []
     trigger: action
@@ -971,26 +1355,35 @@ events:
       - '\pf[JUNO,angry]Juno: \PN! Hollis split his column—HE''S pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,panic]Juno: And Roman''s leading the Directorate vanguard right against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front, you take the other—which one are you holding?!'
-      - choices: [Hold the Rootdeep Vault against Hollis (Save Meadow Plate), Hold the Market Gates against Roman (Save Verdance Gates)]
+      - choices:
+        - Hold the Rootdeep Vault against Hollis
+        - Hold the Market Gates against Roman
         branches:
-        - - {script: 'pf_choose(:ch9_siege, :vault)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to Crownhaven custody.'
+        - - script: pf_choose(:ch9_siege, :vault)
+          - '\pf[HOLLIS,neutral]Commander Hollis: Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to
+            Crownhaven custody.'
           - '\pf[HOLLIS,serious]Commander Hollis: ...Very well. Show me what eight badges look like.'
-          - if: setBattleRule("field", :FOREST); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
+          - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
-            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Mandate units—withdraw from the vault. We do not waste lives on a stalemate.'
+            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Mandate units—withdraw from the vault. We do not
+              waste lives on a stalemate.'
             - move:
                 who: RB Hollis (Siege)
                 route:
                 - down
                 - down
-                - {opacity: 0}
+                - opacity: 0
                 wait: true
-            - '\pf[JUNO,sad]Juno: The east gate stonework took a beating from Roman''s squad, \PN... but the Meadow Plate is SAFE!'
-            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine cleanly!'
-            - var: [RB_CH9_STEP, 2]
-        - - {script: 'pf_choose(:ch9_siege, :gates)'}
-          - '\pf[ROMAN,smug]Roman: Look who chose the crowd over the stone. Fine by me—let''s see if you learned anything since Duneholt!'
+            - '\pf[JUNO,sad]Juno: The east gate stonework took a beating from Roman''s squad, \PN... but the Meadow Plate
+              is SAFE!'
+            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine
+              cleanly!'
+            - var:
+              - RB_CH9_STEP
+              - 2
+        - - script: pf_choose(:ch9_siege, :gates)
+          - '\pf[ROMAN,smug]Roman: Look who chose the crowd over the stone. Fine by me—let''s see if you learned anything
+            since Duneholt!'
           - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
             then:
             - '\pf[ROMAN,angry]Roman: Tch! Fine—the gate''s yours! Hold your breath and look toward the Rootdeep!'
@@ -999,27 +1392,36 @@ events:
                 route:
                 - right
                 - right
-                - {opacity: 0}
+                - opacity: 0
                 wait: true
             - '\pf[JUNO,sad]Juno: Not a single civilian hurt at the gates, \PN... but Hollis got past me to the Meadow Plate.'
-            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine cleanly!'
-            - var: [RB_CH9_STEP, 2]
+            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine
+              cleanly!'
+            - var:
+              - RB_CH9_STEP
+              - 2
         cancel: 0
     trigger: touch
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 1]
+      var:
+      - RB_CH9_STEP
+      - 1
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 2]
+      var:
+      - RB_CH9_STEP
+      - 2
     through: true
   story: reboot_ch9
 - type: event
   name: RB Siege trigger 4
-  at: [47, 50]
+  at:
+  - 47
+  - 50
   pages:
   - commands: []
     trigger: action
@@ -1031,26 +1433,35 @@ events:
       - '\pf[JUNO,angry]Juno: \PN! Hollis split his column—HE''S pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,panic]Juno: And Roman''s leading the Directorate vanguard right against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front, you take the other—which one are you holding?!'
-      - choices: [Hold the Rootdeep Vault against Hollis (Save Meadow Plate), Hold the Market Gates against Roman (Save Verdance Gates)]
+      - choices:
+        - Hold the Rootdeep Vault against Hollis
+        - Hold the Market Gates against Roman
         branches:
-        - - {script: 'pf_choose(:ch9_siege, :vault)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to Crownhaven custody.'
+        - - script: pf_choose(:ch9_siege, :vault)
+          - '\pf[HOLLIS,neutral]Commander Hollis: Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to
+            Crownhaven custody.'
           - '\pf[HOLLIS,serious]Commander Hollis: ...Very well. Show me what eight badges look like.'
-          - if: setBattleRule("field", :FOREST); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
+          - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
-            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Mandate units—withdraw from the vault. We do not waste lives on a stalemate.'
+            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Mandate units—withdraw from the vault. We do not
+              waste lives on a stalemate.'
             - move:
                 who: RB Hollis (Siege)
                 route:
                 - down
                 - down
-                - {opacity: 0}
+                - opacity: 0
                 wait: true
-            - '\pf[JUNO,sad]Juno: The east gate stonework took a beating from Roman''s squad, \PN... but the Meadow Plate is SAFE!'
-            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine cleanly!'
-            - var: [RB_CH9_STEP, 2]
-        - - {script: 'pf_choose(:ch9_siege, :gates)'}
-          - '\pf[ROMAN,smug]Roman: Look who chose the crowd over the stone. Fine by me—let''s see if you learned anything since Duneholt!'
+            - '\pf[JUNO,sad]Juno: The east gate stonework took a beating from Roman''s squad, \PN... but the Meadow Plate
+              is SAFE!'
+            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine
+              cleanly!'
+            - var:
+              - RB_CH9_STEP
+              - 2
+        - - script: pf_choose(:ch9_siege, :gates)
+          - '\pf[ROMAN,smug]Roman: Look who chose the crowd over the stone. Fine by me—let''s see if you learned anything
+            since Duneholt!'
           - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
             then:
             - '\pf[ROMAN,angry]Roman: Tch! Fine—the gate''s yours! Hold your breath and look toward the Rootdeep!'
@@ -1059,21 +1470,28 @@ events:
                 route:
                 - right
                 - right
-                - {opacity: 0}
+                - opacity: 0
                 wait: true
             - '\pf[JUNO,sad]Juno: Not a single civilian hurt at the gates, \PN... but Hollis got past me to the Meadow Plate.'
-            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine cleanly!'
-            - var: [RB_CH9_STEP, 2]
+            - '\pf[JUNO,serious]Juno: Either way, I''m Verdance''s Warden now. Meet me inside Verdance Gym—earn Badge Nine
+              cleanly!'
+            - var:
+              - RB_CH9_STEP
+              - 2
         cancel: 0
     trigger: touch
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 1]
+      var:
+      - RB_CH9_STEP
+      - 1
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [RB_CH9_STEP, 2]
+      var:
+      - RB_CH9_STEP
+      - 2
     through: true
   story: reboot_ch9

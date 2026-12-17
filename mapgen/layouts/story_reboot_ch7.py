@@ -40,7 +40,7 @@ def cindervault():
         N('Daro', "Blow the Caldera intake now—let the Flame Plate shatter before Orin's thieves walk down here!"),
         P('BRANN', 'angry', "Use your head, Daro! Blow that vent and molten slag buries three hundred miners in the Slag Ward!"),
         P('DARO', 'angry', "Better buried free than chained to Zenith! Hey—you! Badge-clipper from Lumen! Get out of my way!"),
-        IF('setBattleRule("field", :SUPERHEATED); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)', [
+        IF('setBattleRule("field", :VOLCANIC); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)', [
             P('DARO', 'angry', "Tch... fine! Keep your precious foundry tonight, Brann!"),
             N('Daro', "We're taking the Ashmarch west—we'll see how tough your circuit kids are out in the ash!"),
             MV('RB Daro (Forge)', ['left', 'left', 'left', 'down', {'opacity': 0}]),
@@ -87,7 +87,7 @@ def ashmarch():
     ambush = [IF('pf_interlude?(7) && $game_variables[156] == 1', [
         P('DARO', 'smug', "Look who wandered off the leash! Didn't you lose in Lumen, kid?"),
         P('REID', 'angry', "Shut up and send 'em out!"),
-        IF('setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)', [], []),
+        IF('setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)', [], []),
         P('REID', 'panic', "Wait—there's six more?! Stoutland, hold on—!"),
         SE('Anim/Psychic'), {'wait': 16},
         MV('RB Ilana (Ashmarch)', [{'opacity': 255}, 'down', 'down']),
@@ -128,13 +128,13 @@ def lake_sallow():
                [N('Octave Singer (Sulfur)', "Your Fire Stone is banked with our sixth voice. Keep the melody alive!")],
                [N('Octave Singer (Sulfur)', "Feel the sulfur steam? Match my Flareon's heat on the basin!"),
                 CH(['Accept the Sulfur test.', 'Later.'],
-                   [[IF('Prismfall::Reboot.wild_pair([[:FLAREON, 51, 0]], :SUPERHEATED)',
+                   [[IF('Prismfall::Reboot.wild_pair([[:FLAREON, 51, 0]], :VOLCANIC)',
                         [N('Octave Singer (Sulfur)', "White-hot rhythm! I've banked a Fire Stone for the Octave's gift Eevee."),
                          S('Prismfall::Reboot.octave_bank(3, :FIRESTONE)'),
                          S('pfm_set(:rb_octave3_done)')],
                         [N('Octave Singer (Sulfur)', "Too much heat today—catch your breath and try again.")])],
                     []], cancel=1)])]
-    return [ev('RB Octave #3 (Sulfur)', (18, 27), page(talk, 'OCTAVE_SINGER', 'down'))]
+    return [ev('RB Octave #3 (Sulfur)', (18, 27), page(talk, 'trainer_OCTAVE_SINGER', 'down'))]
 
 
 def main():

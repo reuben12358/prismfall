@@ -105,7 +105,6 @@ module Prismfall
       193 => ["Rook"],
       952 => ["Larch (3 a.m.)", "Cradle", "Mourner", "The Shatter"],
       # Act II — Chapter 5 (story/54_REBOOT_SCRIPT_CH5.md, mapgen/layouts/story_reboot_ch5.py)
-      620 => ["Lecture, Archaeological", "Juno's Letter", "Kestrel (brow)", "Gale Post courier"],
       624 => ["Into the Ossuary", "Sahar (companion)", "Unown in the wall 1", "Unown in the wall 2",
               "Unown in the wall 3", "Unown in the wall 4"],
       # Act II — Chapter 6 (story/55_REBOOT_SCRIPT_CH6.md, mapgen/layouts/story_reboot_ch6.py)
@@ -134,7 +133,8 @@ module Prismfall
               "Directorate Officer (cart)", "Lattice handcart", "Tower Four Platform", "Anja (ladder)",
               "Platform child 1", "Platform child 2", "Juno (column)", "Screen crowd 1", "Screen crowd 2",
               "Screen crowd 3", "Host 1", "Host 2", "Host 3", "Host 4", "Column family 1", "Column family 2",
-              "Column family 3"],
+              "Column family 3",
+              "Rimeholt Lake Hall Door (310)"],
       # Act III — Chapter 11 (story/60_REBOOT_SCRIPT_CH11.md, mapgen/layouts/story_reboot_ch11.py)
       730 => ["Larch Speaks Tonight"],
       733 => ["Dr. Solis Boarding Spot"],
@@ -143,7 +143,37 @@ module Prismfall
       745 => ["The Descent", "Larch (stair)", "Odessa (stair)"],
       746 => ["The Broadcast"],
       # Act III — Chapter 12 (story/61_REBOOT_SCRIPT_CH12.md, mapgen/layouts/story_reboot_ch12.py)
-      340 => ["Ilsa (steps)"]
+      340 => ["Ilsa (steps)"],
+      # Gyms 5-12 (Claude, 2026-12-17; mapgen/layouts/story_reboot_gyms.py). The old Wardens are tied to the old story:
+      # Sahar, Kaito and Ilsa fight only once an old step variable has moved, and the others end by setting one, which
+      # wakes their town's old chapter. Each has an "RB ..." Warden on the same tile. Gym 9's old doors never open.
+      213 => ["Warden Sahar"],
+      233 => ["Warden Corvin Mott"],
+      253 => ["Warden Brann"],
+      274 => ["Warden Kaito Ren"],
+      293 => ["Warden Juno Hale"],
+      313 => ["Warden Anja Sorrel"],
+      333 => ["Warden Odessa Gale"],
+      354 => ["Warden Ilsa Marr"],
+      283 => ["Gym 9 doors (shut)"],
+      # Doors on the reboot's road that open on an old step variable (mapgen/layouts/story_reboot_roads.py has the
+      # "RB ..." door for each): the Mural Gallery, the Ossuary, the Gutterfall lift, Rimeholt's Lake Hall.
+      206 => ["West to Mural Gallery", "West to Mural Gallery "],
+      620 => ["Lecture, Archaeological", "Juno's Letter", "Kestrel (brow)", "Gale Post courier",
+              "To Ossuary of Dunes (624)"],
+      633 => (1..10).map { |i| "Gutterfall Lift Down to Mirefen #{i}" },
+      # Old scenes that start by themselves from V102 STORY_CHAPTER alone, so they would play in the reboot's chapter
+      # of the same number (tools/audit/reboot_leftovers.py lists them): the old Act II opener, Larch on Leechman's
+      # Walk, the Cage, Juno's road to Rimeholt, the mail-ship, the Kingsgate send-off.
+      608 => ["Act II Opener"],
+      640 => ["Larch waits (640)"],
+      672 => ["The Cage"],
+      700 => ["Juno's first speech"],
+      701 => ["The first snow"],
+      705 => ["Those Aren't Caravans"],
+      732 => ["The mail-ship"],
+      281 => ["Walking Papers"],
+      284 => ["Kingsgate (leaving) 18", "Kingsgate (leaving) 19", "Kingsgate (leaving) 20", "Kingsgate (leaving) 21"]
     }
 
     # The reboot's choice keys (PROPOSAL Rev 2.1 s12.1); the tallies (052) read them.
@@ -262,6 +292,45 @@ module Prismfall
       return name.start_with?(PREFIX)
     end
 
+    # Gyms 5-12: [the chapter's step variable, the step the gym waits at, the step after, the chapter after, a flag].
+    GYM_STEPS = {
+      5  => [154, 2, 3],                           # Sahar: the Ossuary opens
+      6  => [155, 3, 4, 7],                        # Corvin: Chapter 7
+      7  => [156, 1, nil, nil, :rb_ch7_gym_won],   # Brann: Reid's side story starts outside the gym
+      8  => [157, 1, 2],                           # Kaito: the Ore-Bridge
+      9  => [158, 2, 3, 10],                       # Juno: Chapter 10
+      10 => [159, 1, 2],                           # Anja: the Ice Vault
+      11 => [160, 2, 3, 12],                       # Odessa: Chapter 12
+      12 => [161, 0, 1]                            # Ilsa: the Palace of Glass
+    }
+
+    # A badge moves its chapter on when the chapter stands at the gym's step. Run when a badge is won and again each
+    # time a map is set up, so a badge won before its scene (a gym reached early) still counts once the scene is done.
+    def self.sync_badges
+      return if !act1? || !$game_variables || !$player || !$player.badges
+      GYM_STEPS.each do |n, (var, at, to, chapter, flag)|
+        next if !$player.badges[n - 1] || $game_variables[102] < n || $game_variables[var] != at
+        pfm_set(flag) if flag && defined?(pfm_set) && !pfm?(flag)
+        $game_variables[var] = to if to
+        $game_variables[102] = chapter if chapter && $game_variables[102] < chapter
+      end
+    end
+
+    # Is the player still pushing that way (2 down, 4 left, 6 right, 8 up) after a moment? For an edge that is left
+    # by walking into it (the Mainline plaza's south side, story_reboot_roads.py): a step onto the edge row is not enough.
+    def self.pushing?(dir = 2, secs = 0.3)
+      key = { 2 => Input::DOWN, 4 => Input::LEFT, 6 => Input::RIGHT, 8 => Input::UP }[dir]
+      return false if !key
+      t0 = System.uptime
+      while System.uptime - t0 < secs
+        return false if !Input.press?(key)
+        Graphics.update
+        Input.update
+        pbUpdateSceneMap
+      end
+      return true
+    end
+
     def self.prune(map_id, map)
       return 0 if !map || !map.events
       before = map.events.size
@@ -274,23 +343,18 @@ module Prismfall
   module StageTableau
     PIC_ID = 47
 
+    # Shows the plate over the map and holds it for hold_sec seconds. (pbShowPicture is an Interpreter method and
+    # pbWait counts seconds: the first version found neither, so no plate was ever shown.)
     def self.show(name, hold_sec = 0.0)
-      return false if !defined?(pbShowPicture)
-      if defined?(pbResolveBitmap) && !pbResolveBitmap("Graphics/Pictures/#{name}")
-        return false
-      end
-      pbShowPicture(PIC_ID, name.to_s, 0, 0, 0, 100, 100, 255, 0) rescue nil
-      if hold_sec && hold_sec.to_f > 0 && defined?(pbWait)
-        pbWait((hold_sec.to_f * 20).to_i) rescue nil
-      end
+      return false if !$game_screen || !pbResolveBitmap("Graphics/Pictures/#{name}")
+      $game_screen.pictures[PIC_ID].show(name.to_s, 0, 0, 0, 100, 100, 255, 0)
+      pbWait(hold_sec.to_f) if hold_sec && hold_sec.to_f > 0
       return true
     end
 
     def self.hide
-      pbErasePicture(PIC_ID) if defined?(pbErasePicture)
+      $game_screen.pictures[PIC_ID].erase if $game_screen
       return true
-    rescue StandardError
-      return false
     end
   end
 end
@@ -316,27 +380,7 @@ EventHandlers.add(:prismfall_badge_awarded, :prismfall_story_reboot,
       $game_variables[102] = 4 if $game_variables[102] < 4
     end
     $game_variables[153] = 2 if n == 4 && $game_variables[153] >= 1      # Gym 4 (Rook): Ch4 step 1 -> 2, the blackout
-    # Act II (Ch 5-8: V154-V157)
-    $game_variables[154] = 3 if n == 5 && $game_variables[154] >= 2      # Gym 5 (Sahar): Ch5 step 2 -> 3, Ossuary unlocks
-    if n == 6 && $game_variables[155] >= 3                               # Gym 6 (Corvin): Ch6 step 3 -> 4, Chapter 7
-      $game_variables[155] = 4
-      $game_variables[102] = 7 if $game_variables[102] < 7
-    end
-    if n == 7 && $game_variables[156] >= 1                               # Gym 7 (Brann): marks gym won -> Reid POV triggers on exit
-      pfm_set(:rb_ch7_gym_won) if defined?(pfm_set)
-    end
-    $game_variables[157] = 2 if n == 8 && $game_variables[157] >= 1      # Gym 8 (Kaito): Ch8 step 1 -> 2, Ore-Bridge climax
-    # Act III (Ch 9-12: V158-V161)
-    if n == 9 && $game_variables[158] >= 2                               # Gym 9 (Juno): Ch9 step 2 -> 3, Chapter 10
-      $game_variables[158] = 3
-      $game_variables[102] = 10 if $game_variables[102] < 10
-    end
-    $game_variables[159] = 2 if n == 10 && $game_variables[159] >= 1     # Gym 10 (Anja): Ch10 step 1 -> 2, Ice Vault Kyogre
-    if n == 11 && $game_variables[160] >= 2                              # Gym 11 (Odessa): Ch11 step 2 -> 3, Chapter 12
-      $game_variables[160] = 3
-      $game_variables[102] = 12 if $game_variables[102] < 12
-    end
-    $game_variables[161] = 1 if n == 12 && $game_variables[161] == 0     # Gym 12 (Ilsa): Ch12 step 0 -> 1, Palace of Glass climax
+    Prismfall::Reboot.sync_badges                                         # Acts II-III (Gyms 5-12): GYM_STEPS
   }
 )
 
@@ -344,6 +388,7 @@ EventHandlers.add(:on_game_map_setup, :prismfall_story_reboot,
   proc { |map_id, map, _tileset|
     Prismfall::Reboot.prune(map_id, map)
     Prismfall::Reboot.define_cards
+    Prismfall::Reboot.sync_badges
   }
 )
 

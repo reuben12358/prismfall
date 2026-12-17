@@ -497,7 +497,8 @@ cur = mq.current
 check("the Main Quest follows the reboot (Ch1 step 2: the starter, under the reboot's title)",
       cur[:heading] == "Act I · Chapter 1 · Low Tide, Open Road" && cur[:text].include?("Larch Research Station"), cur.inspect)
 gaps = []
-{ 1 => (0..9), 2 => (0..5), 3 => (0..4), 4 => (0..4), 5 => (0..0) }.each do |c, steps|
+{ 1 => (0..9), 2 => (0..5), 3 => (0..4), 4 => (0..4), 5 => (0..4), 6 => (0..4), 7 => (0..2), 8 => (0..3), 9 => (0..3),
+  10 => (0..3), 11 => (0..3), 12 => (0..2) }.each do |c, steps|
   steps.each { |st| t, x = mq.reboot_objective(c, st); gaps << [c, st] if t.to_s.empty? || x.to_s.empty? }
 end
 check("every reboot step has an objective line (Trials 142)", gaps.empty?, gaps.inspect)
@@ -506,9 +507,10 @@ check("Tessa's section has its own line", mq.current[:heading] == "Interlude · 
 $game_variables[119] = 0
 if defined?(Prismfall::ChapterCards::REBOOT_CARDS)
   cc = Prismfall::ChapterCards
-  check("the reboot's chapter cards carry its titles, and the old Chapter 5 card stays off",
+  check("the reboot's chapter cards carry its titles through Chapter 12, and there is none for the unbuilt Chapter 13",
         cc.reboot_card(:CH02)[:title] == "Threads Under Tension" && cc.reboot_card(:CH02)[:act].include?("BEFORE THE ICE BREAKS") &&
-          cc.reboot_card(:CH05).nil?)
+          cc.reboot_card(:CH05)[:title] == "Old Ink Under Sand" && cc.reboot_card(:CH12)[:title] == "The Palace of Glass" &&
+          cc.reboot_card(:CH13).nil?)
 end
 RB.act1 = false
 check("  and the old story's Main Quest is untouched", mq.current[:heading] !~ /Low Tide/)
@@ -540,6 +542,97 @@ neutral = lambda do |ver|
 end
 check("Reid's first Pokémon is type-neutral to every starter (a Normal type) on Standard, Hard and Casual",
       neutral.call(1) && neutral.call(101) && neutral.call(201))
+
+# --- 16. The reboot's Acts II-III in the engine (2026-12-17: story_reboot_gyms.py, story_reboot_roads.py, 053) -------
+GYMS23 = [[5, "213_duneholt_gym_213.yaml", 213, "Warden Sahar", "RB Sahar", :LEADER_SAHAR],
+          [6, "233_mirefen_gym_233.yaml", 233, "Warden Corvin Mott", "RB Corvin", :LEADER_CORVIN],
+          [7, "253_cindervault_gym_253.yaml", 253, "Warden Brann", "RB Brann", :LEADER_BRANN],
+          [8, "274_ironreach_gym_274.yaml", 274, "Warden Kaito Ren", "RB Kaito", :LEADER_KAITO],
+          [9, "293_verdance_gym_293.yaml", 293, "Warden Juno Hale", "RB Juno", :LEADER_JUNO],
+          [10, "313_rimeholt_gym_warden_arena.yaml", 313, "Warden Anja Sorrel", "RB Anja", :LEADER_ANJA],
+          [11, "333_skyreach_gym_333.yaml", 333, "Warden Odessa Gale", "RB Odessa", :LEADER_ODESSA],
+          [12, "354_lucent_gym_warden_arena.yaml", 354, "Warden Ilsa Marr", "RB Ilsa", :LEADER_ILSA]]
+bad = GYMS23.reject do |n, file, mid, old, name, leader|
+  e = ev_in.call(file, mid, name)
+  p0 = e && e["pages"][0]
+  s = p0.to_s
+  e && !p0["cond"] && s.include?("gym_battle(pfm_gym(:#{leader})") && s.include?("award_badge(pfm_gym(:#{leader}))") &&
+    s !~ /CH\d+_STEP/ && RB::RETIRED[mid].to_a.include?(old) && ev_in.call(file, mid, old)
+end
+check("Gyms 5-12: a reboot Warden fights without any old step variable, and the old one is retired",
+      bad.empty?, bad.map { |g| g[4] }.join(", "))
+RB.act1 = true
+steps = { 5 => [154, 2, 3, nil], 6 => [155, 3, 4, 7], 8 => [157, 1, 2, nil], 9 => [158, 2, 3, 10], 10 => [159, 1, 2, nil],
+          11 => [160, 2, 3, 12], 12 => [161, 0, 1, nil] }
+bad = steps.reject do |n, (var, at, to, ch)|
+  $player.badges = Array.new(18, false)
+  $game_variables[102] = n
+  $game_variables[var] = at
+  Prismfall.award_badge(n, false)
+  ok = $game_variables[var] == to && (ch.nil? || $game_variables[102] == ch)
+  $game_variables[var] = 0
+  ok
+end
+check("Gyms 5-12: the badge moves its chapter's step on a reboot save", bad.empty?, bad.keys.join(", "))
+$player.badges = Array.new(18, false)
+$game_variables[102] = 10
+$game_variables[159] = 0
+Prismfall.award_badge(10, false)                       # Gym 10 reached before the standoff
+early = $game_variables[159] == 0
+$game_variables[159] = 1                               # ...then the standoff is played
+RB.sync_badges
+check("a badge won before its scene still counts once the scene is played (sync on map setup)",
+      early && $game_variables[159] == 2)
+$player.badges = Array.new(18, false)
+$game_variables[102] = 11
+$game_variables[161] = 0
+Prismfall.award_badge(12, false)
+check("Gym 12's badge does not open the Palace before Chapter 12", $game_variables[161] == 0)
+$game_variables[102] = 7
+$game_variables[156] = 1
+if !defined?(pfm_set)            # the Cutscenes plugin's flags are not loaded here: the same two calls, kept in a hash
+  $pf_test_flags = {}
+  def pfm_set(k); $pf_test_flags[k] = true; end
+  def pfm?(k); $pf_test_flags[k] ? true : false; end
+end
+Prismfall.award_badge(7, false)
+check("Gym 7's badge flags Reid's side story (:rb_ch7_gym_won)", pfm?(:rb_ch7_gym_won))
+[102, 154, 155, 156, 157, 158, 159, 160, 161].each { |v| $game_variables[v] = 0 }
+$player.badges = Array.new(18, false)
+RB.act1 = false
+plates = %w[pf_stage_ch08_ore_bridge pf_stage_ch10_kyogre pf_stage_ch12_glass_palace]
+check("the three stage plates the scenes show are in the art tree",
+      plates.all? { |n| File.exist?(File.join(__dir__, "..", "..", "art", "out", "Graphics", "Pictures", "#{n}.png")) })
+alias pf_test_resolve pbResolveBitmap      # the test copy has no Graphics folder: the plates resolve, all else as before
+def pbResolveBitmap(*a); a[0].to_s.include?("pf_stage_") ? a[0] : pf_test_resolve(*a); end
+shown = Prismfall::StageTableau.show("pf_stage_ch08_ore_bridge", 0)
+pic = $game_screen.pictures[Prismfall::StageTableau::PIC_ID]
+check("the stage tableau is really put on screen (and taken off again)",
+      shown && pic.name == "pf_stage_ch08_ore_bridge" && (Prismfall::StageTableau.hide; pic.name.to_s == ""),
+      "shown=#{shown.inspect} name=#{pic.name.inspect}")
+t0 = System.uptime
+Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 0.2)
+check("  and its hold is in seconds (0.2 s takes under 2 s)", System.uptime - t0 < 2.0, "#{(System.uptime - t0).round(2)} s")
+Prismfall::StageTableau.hide
+throne = ev_in.call("349_palace_veiled_throne.yaml", 349, "RB Throne climax 1").to_s
+check("Chapter 12's Ruin choice calls the real ruin-route start", throne.include?("Prismfall.start_ruin_route(true)") &&
+      !throne.include?("set_ruin_route") && Prismfall.respond_to?(:start_ruin_route))
+doors = [["206_electors_palace_hall.yaml", 206, "RB Mural Gallery door 1", nil],
+         ["620_the_marrow_road.yaml", 620, "RB Ossuary door", "RB_CH5_STEP"],
+         ["633_the_gutterfall.yaml", 633, "RB Gutterfall Lift Down to Mirefen 1", nil],
+         ["300_rimeholt_thanes_harbour.yaml", 300, "RB Lake Hall door", "RB_CH10_STEP"],
+         ["283_verdance_glasshouse_ward.yaml", 283, "RB Gym 9 doors", "RB_CH9_STEP"]]
+bad = doors.reject do |file, mid, name, var|
+  e = ev_in.call(file, mid, name)
+  e && e["pages"].to_s !~ /"CH\d+_STEP|@@CH\d+_STEP/ && (var.nil? || e["pages"].last.to_s.include?(var))
+end
+check("the reboot's road doors (Mural Gallery, Ossuary, Gutterfall lift, Lake Hall, Gym 9) open on the reboot's own steps",
+      bad.empty?, bad.map { |d| d[2] }.join(", "))
+fields = Dir[File.join(__dir__, "..", "..", "mapgen", "layouts", "story_reboot_ch*.py")].flat_map do |f|
+  File.read(f).scan(/"field",\s*:([A-Z_]+)|\]\],\s*:([A-Z_]+)\)/).flatten.compact
+end.uniq
+unknown = fields.reject { |f| FieldEffects.respond_to?(:exists?) ? FieldEffects.exists?(f.to_sym) : true }
+check("every battle field the reboot's scenes name is a registered field", unknown.empty?, unknown.join(", "))
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"

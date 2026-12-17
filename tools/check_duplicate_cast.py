@@ -13,6 +13,9 @@ named character and on which pages:
             that page is active, unless the first one's story makes that impossible. Listed with -v for a person
             to judge; staged scenes legitimately keep one character in two events for two different moments.
 
+An "RB ..." event (the story reboot's, there only on a reboot save) and an old event the reboot retires (Core 053's
+RETIRED) are never on the map together and are not counted.
+
 Exit status 1 when there is any DOUBLE. The usual fix is to fold the copy into the existing event as a page, or
 to give it a page condition and a tile of its own.
 """
@@ -38,6 +41,23 @@ def character(page):
     return s2 if re.match(r'^[A-Z][A-Z_]+$', s2) else None
 
 
+_RETIRED = None
+
+
+def never_together(mid, a, b):
+    """The story reboot's twin: an "RB ..." event is only on the map on a reboot save (S195), and on a reboot save the
+    old events in 053_StoryReboot.rb's RETIRED are not. An "RB" event and a retired old one are never both there."""
+    global _RETIRED
+    if a.startswith('RB ') == b.startswith('RB '):
+        return False
+    if _RETIRED is None:
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'audit'))
+        from reboot_leftovers import retired
+        _RETIRED = retired()
+    old = b if a.startswith('RB ') else a
+    return old in _RETIRED.get(mid, set())
+
+
 def main(argv):
     verbose = '-v' in argv
     only = {int(a) for a in argv if a.isdigit()}
@@ -61,6 +81,8 @@ def main(argv):
                 some = [x for x in evs if not x[2]]
                 for i in range(len(always)):
                     for j in range(i + 1, len(always)):
+                        if never_together(d.get('id'), always[i][0], always[j][0]):
+                            continue
                         doubles.append((d.get('id'), d.get('name', ''), c, always[i], always[j]))
                 for a in always:
                     for s in some:

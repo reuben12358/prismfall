@@ -1,0 +1,87 @@
+"""Story reboot, Acts II-III: the doors on the reboot's road that the old story keeps shut (Claude, 2026-12-17).
+
+Each of these opens on an old step variable, which a reboot save never moves, so the reboot's chapter could not be
+finished. On a reboot save 053_StoryReboot.rb takes the old door out and the "RB ..." one below stands on its tile,
+keyed to the reboot's own step:
+
+  612  the Mainline's station plaza: its south edge is the way back to Lumen (the old way back cannot be reached)
+  206  the Mural Gallery's doors (old: shut until STORY_CHAPTER 7; Chapter 5's second scene is inside)   -> open
+  620  the Ossuary's door on the Marrow Road (old: CH6_STEP 6)            -> RB_CH5_STEP 3 (Sahar's seal)
+  633  the Gutterfall lift down to Mirefen (old: from chapter 7 it plays the old arrival and sets CH7_STEP)   -> open
+  300  Rimeholt's Lake Hall door, the way into Gym 10 (old: CH11_STEP 3)  -> RB_CH10_STEP 1 (the standoff settled)
+
+The transfers and the shut lines are the old doors' own.
+
+    python3 -I layouts/story_reboot_roads.py && python3 -I build.py 612 206 620 633 300 --no-preview
+"""
+import copy
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storylayer as SL
+from story_act1_walk import spec_events
+from story_reboot_ch1 import page, ev
+
+TAG = 'reboot_roads'
+
+
+def old(spec, mid, pred):
+    return [copy.deepcopy(e) for e in spec_events(spec, mid) if pred(e.get('name', ''))]
+
+
+def door(e, name, shut, opens, cond=None):
+    """the old door's tile: `shut` until `cond`, then `opens` (no cond: open from the start)"""
+    pages = [page(opens, trigger='touch', through=True)] if not cond else \
+        [page(shut, trigger='touch', through=True), page(opens, cond=cond, trigger='touch', through=True)]
+    return ev(name, e['at'], *pages)
+
+
+def mural_doors():
+    out = []
+    for i, e in enumerate(old('206_electors_palace_hall.yaml', 206, lambda n: n.strip() == 'West to Mural Gallery')):
+        out.append(door(e, 'RB Mural Gallery door %d' % (i + 1), None, e['pages'][1]['commands']))
+    return out
+
+
+def ossuary_door():
+    e = old('620_the_marrow_road.yaml', 620, lambda n: n == 'To Ossuary of Dunes (624)')[0]
+    return [door(e, 'RB Ossuary door', e['pages'][0]['commands'], e['pages'][1]['commands'], {'var': ['RB_CH5_STEP', 3]})]
+
+
+def gutterfall_lift():
+    out = []
+    for e in old('633_the_gutterfall.yaml', 633, lambda n: n.startswith('Gutterfall Lift Down to Mirefen')):
+        out.append(door(e, 'RB ' + e['name'], None, e['pages'][1]['commands']))
+    return out
+
+
+def lake_hall():
+    e = old('300_rimeholt_thanes_harbour.yaml', 300, lambda n: n == 'Rimeholt Lake Hall Door (310)')[0]
+    c = e['pages'][0]['commands'][0]
+    shut = [x for x in c['else'] if not (isinstance(x, dict) and 'if' in x)] + \
+           ["Lake Hall Attendant: Not yet. The ice in the hall's still setting."]
+    return [door(e, 'RB Lake Hall door', shut, c['then'], {'var': ['RB_CH10_STEP', 1]})]
+
+
+def mainline_back():
+    """612: the station plaza's south edge is the way back to Lumen (the old way back, the warps at y 63, lies on a
+    strip the plaza cannot be reached from, or reach). You leave by walking into the edge and keeping at it for a
+    moment (Reboot.pushing?), as at a map's edge; stepping onto the edge row, or walking along it, does nothing."""
+    back = [{'if': '$game_player.direction == 2 && Prismfall::Reboot.pushing?(2)', 'then': [
+        {'se': 'Door exit'}, {'tone': [-255, -255, -255, 0, 10]}, {'wait': 10},
+        {'transfer': {'map': 180, 'x': 1, 'y': 34, 'dir': 'right'}}, {'tone': [0, 0, 0, 0, 10]}]}]
+    return [ev('RB South to Lumen %d' % x, (x, 37), page(back, trigger='touch', through=True)) for x in (54, 55, 56)]
+
+
+def main():
+    SL.patch('612_meridian_mainline.yaml', 612, mainline_back(), tag=TAG)
+    SL.patch('206_electors_palace_hall.yaml', 206, mural_doors(), tag=TAG)
+    SL.patch('620_the_marrow_road.yaml', 620, ossuary_door(), tag=TAG)
+    SL.patch('633_the_gutterfall.yaml', 633, gutterfall_lift(), tag=TAG)
+    SL.patch('300_rimeholt_thanes_harbour.yaml', 300, lake_hall(), tag=TAG)
+    print('story_reboot_roads: 612, 206, 620, 633, 300 patched')
+
+
+if __name__ == '__main__':
+    main()

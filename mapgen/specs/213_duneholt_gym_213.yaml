@@ -129,3 +129,54 @@ events:
       var: [CH6_STEP, 5]
   at: [11, 4]
   story: ch6
+- type: event
+  name: RB Sahar
+  at: [10, 4]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: SAHAR, dir: down}
+    commands:
+    - if: 'pfm_get(:ch6_sahar_tried) ? true : false'
+      then: ['\pf[SAHAR,neutral,,RB Sahar]Sahar: Again. Good. The second dig always finds more.']
+      else:
+      - {script: 'pfm_glow(70, 56, 20, 24, 30)'}
+      - {wait: 10}
+      - move:
+          who: RB Sahar
+          route: [turn_left, wait 12, turn_down]
+          wait: true
+      - {wait: 10}
+      - '\pf[SAHAR,neutral,,RB Sahar]Sahar: The desert keeps everything.'
+      - 'Sahar: It just doesn''t keep it where you left it.'
+      - '\pf[SAHAR,deadpan,,RB Sahar]Sahar: Patience is a Ground-type''s whole art.'
+      - 'Sahar: I''m fifty-eight and I have a cough. Let''s see who runs out first.'
+    - {script: 'pfm_set(:ch6_sahar_tried)'}
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_SAHAR), double: false)'
+      then:
+      - '\pf[SAHAR,shocked,,RB Sahar]Sahar: ...'
+      - '\pf[SAHAR,neutral,,RB Sahar]Sahar: Well. You found the bottom. Most people stop one layer short.'
+      - '\pf[SAHAR,happy,,RB Sahar]Sahar: Steady footing on shifting sand. You earned Badge Five—and my respect, \PN.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_SAHAR))'}
+      - {script: '5.times { |i| pbSEPlay("Anim/HealBell", 70, 70 + i * 9); pbWait(0.24) }
+
+          3.times { pbSEPlay("Anim/HealBell", 60, 88) }
+
+          pfm_flash(255, 240, 200, 10, 60)'}
+      - {wait: 20}
+      - {script: 'pbReceiveItem(:TM83)'}
+      - 'Sahar: Bulldoze. Shake the ground, slow whatever''s standing on it.'
+      - 'Sahar: My excavators will teach yours Strength.'
+      - 'Sahar: They''ve been waiting for an excuse.'
+      - {script: pfm_fade_in(20)}
+      - '\pf[SAHAR,serious,,RB Sahar]Sahar: Tessa told me about that Directorate archivist in the Mural Gallery.'
+      - 'Sahar: My canyon runners heard bone-sand humming beneath the Ossuary off Marrow Road all morning.'
+      - 'Sahar: Take my seal to the Ossuary of Dunes. Find out what she dug up down there.'
+      - selfswitch: [A, true]
+  - trigger: action
+    move: fixed
+    graphic: {sprite: SAHAR, dir: down}
+    commands: ['\pf[SAHAR,serious,,RB Sahar]Sahar: Tessa told me about that Directorate archivist in the Mural Gallery.', 'Sahar: My canyon runners heard bone-sand
+        humming beneath the Ossuary off Marrow Road all morning.', 'Sahar: Take my seal to the Ossuary of Dunes. Find out what she dug up down there.']
+    cond: {self: A}
+  story: reboot_gyms

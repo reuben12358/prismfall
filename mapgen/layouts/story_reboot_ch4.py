@@ -219,7 +219,7 @@ def concourse():
                 S('pfm_set(:rb_ch4_gym_shut)'),          # the Main Quest's next line (Trials 142): up the Spire
                 BACK]
     west = [SE('Door exit'), {'tone': [-255, -255, -255, 0, 10]}, {'wait': 10},
-            {'transfer': {'map': 612, 'x': 57, 'y': 61, 'dir': 'up'}}, {'tone': [0, 0, 0, 0, 10]}]
+            {'transfer': {'map': 612, 'x': 55, 'y': 36, 'dir': 'up'}}, {'tone': [0, 0, 0, 0, 10]}]
     cast = [('RB Reid (night)', (46, 27), 'REID', 'down'), ('RB Mina (night)', (45, 27), 'MINA', 'down'),
             ('RB Tessa (night)', (48, 27), 'TESSA', 'left'), ('RB Mila (night)', (49, 26), 'MILA', 'left'),
             ('RB Rook (night)', (47, 24), 'ROOK', 'down')]
@@ -249,6 +249,8 @@ def concourse():
                ev('RB Mila (morning)', (27, 47), page([]), page([C('map_flag(:rb_ch4_reid_bench)')], 'MILA', 'left'),
                   page(HIDE, cond=AT(4)))]
             # the Brass Road west (Act II): the old exits opened with the old Chapter 6
+            # (they land on the station plaza, 55,36: the old exits' 57,61 is a strip under the sand ridge that joins
+            #  nothing but the way back - tools/audit/reboot_reach.py 612 57 61; the way back is in story_reboot_roads.py)
             + [ev('RB To the Meridian Mainline %d' % y, (0, y), page([]), page(west, cond={'var': ['STORY_CHAPTER', 5]}, trigger='touch'))
                for y in range(32, 38)])
 

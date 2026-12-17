@@ -43,7 +43,7 @@ def whalebone_road():
         P('TESSA', 'angry', "Wait—why am I even asking you?!"),
         P('TESSA', 'sad', "You covered up Reid's theft to my face—or signed every outer town over to Crownhaven whenever it got messy!"),
         P('TESSA', 'angry', "Captain Astrid—I'm standing with Isenmar's outer resistance. And \\PN, if you step forward, I'm not stepping aside!"),
-        IF('setBattleRule("field", :ICY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)', [], []),
+        IF('setBattleRule("field", :SNOWY_MOUNTAIN); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)', [], []),
         P('TESSA', 'sad', "...Go ahead into Rimeholt. We're not traveling together anymore."),
         S('pfm_set(:rb_tessa_split)'),
         MV('RB Tessa (Standoff)', ['left', 'left', 'up', {'opacity': 0}]),
@@ -91,7 +91,7 @@ def rimeholt():
                          S('pfm_set(:rb_octave4_done)')],
                         [N('Octave Singer (Tide)', "The swell caught you off balance—warm up and try again.")])],
                     []], cancel=1)])]
-    return [ev('RB Octave #4 (Tide)', (29, 27), page(talk, 'OCTAVE_SINGER', 'down'))]
+    return [ev('RB Octave #4 (Tide)', (29, 27), page(talk, 'trainer_OCTAVE_SINGER', 'down'))]
 
 
 # ---- 308: Whalebone Keep Ice Vault — Kyogre Awakens & Mila's Split Road (Scene 10.3) -------------------------------
@@ -106,8 +106,8 @@ def ice_vault():
         MV('RB Reid (IceVault)', ['up', 'up', 'up', {'opacity': 0}]),
     ]
     hard_choice = [
-        CH(["Ride the sled-run to save Frostwick (Solis takes Icicle Plate)",
-            "Stay in the Vault to stop Solis (Save Icicle Plate; Frostwick hit)"],
+        CH(["Ride the sled-run to save Frostwick",
+            "Stay in the Vault to stop Solis"],
            [[S('pf_choose(:ch10_mila_split, :save_frostwick)'),
              P('MILA', 'happy', "Thank you, \\PN—Gran and the waystation come first! Hold on, we're taking Kyogre down first!")],
             [S('pf_choose(:ch10_mila_split, :stop_solis)'),

@@ -833,4 +833,114 @@ events:
     move: fixed
     cond: {self: A}
   story: reboot_ch6
+- type: event
+  name: RB Gutterfall Lift Down to Mirefen 1
+  at: [38, 93]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Gutterfall Lift Down to Mirefen 2
+  at: [39, 93]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Gutterfall Lift Down to Mirefen 3
+  at: [40, 93]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Gutterfall Lift Down to Mirefen 4
+  at: [41, 93]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Gutterfall Lift Down to Mirefen 5
+  at: [42, 93]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Gutterfall Lift Down to Mirefen 6
+  at: [38, 94]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Gutterfall Lift Down to Mirefen 7
+  at: [39, 94]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Gutterfall Lift Down to Mirefen 8
+  at: [40, 94]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Gutterfall Lift Down to Mirefen 9
+  at: [41, 94]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Gutterfall Lift Down to Mirefen 10
+  at: [42, 94]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
 raw: data/raw/633.npy

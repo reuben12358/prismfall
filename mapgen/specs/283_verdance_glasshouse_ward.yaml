@@ -387,3 +387,24 @@ events:
         - dir_fix_off
         wait: true
   story: acts2_5_overhaul
+- type: event
+  name: RB Gym 9 doors
+  at:
+  - 24
+  - 9
+  pages:
+  - commands:
+    - The Heartgarden Gym's glass doors are shut.
+    - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH9_STEP
+      - 2
+    through: true
+  story: reboot_gyms

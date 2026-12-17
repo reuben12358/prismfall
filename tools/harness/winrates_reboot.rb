@@ -119,6 +119,32 @@ if ENV["PRISM_PLAYER_EV"] == "1"
   end
 end
 
+# The reboot's Acts II-III (story_reboot_ch5-12.py): its new trainer fights, each at the cap in force (re-keyed below)
+# on the field the scene sets, and the two side stories with their own five (028_Interludes.rb loadouts 7 and 8).
+[["R5ROM", :RIVAL_ROMAN, "Roman", 1, 4, :DESERT, "Ch5 Roman's wall, Sunbleach Flats (Desert; the story goes on if you lose)"],
+ ["R6JUN", :RIVAL_JUNO, "Juno", 6, 5, :SWAMP, "Ch6 Juno on Wormwood Lea (Swamp; the story goes on if you lose)"],
+ ["R6VEX", :FIXER_VEX, "Vex", 3, 5, :CORROSIVE_MIRE, "Ch6 Vex at the Mirefen Infirmary (Corrosive Mire)"],
+ ["R7DAR", :RADICAL_DARO, "Daro", 1, 6, :VOLCANIC, "Ch7 Daro at the Forge gate (Volcanic)"],
+ ["R9HOL", :COMMANDER_HOLLIS, "Hollis", 1, 8, :MEADOW, "Ch9 the siege: Hollis at the Vault (Meadow)"],
+ ["R9ROM", :RIVAL_ROMAN, "Roman", 2, 8, :CITY, "Ch9 the siege: Roman at the gates (City)"],
+ ["R10TES", :RIVAL_TESSA, "Tessa", 2, 9, :SNOWY_MOUNTAIN, "Ch10 Tessa's split, the Whalebone Road (Snowy Mountain; the story goes on if you lose)"],
+ ["R11SOL", :DOCTOR_SOLIS, "Dr. Solis", 1, 10, :MOUNTAIN, "Ch11 Dr. Solis on the Windcutter (Mountain)"]
+].each do |key, tt, nm, v, b, field, label|
+  WR::FIGHTS[key] = WR4.story(tt, nm, v, b, 0, field, label)
+end
+pov = lambda do |key, n, tt, nm, v, b, field, label|
+  WR::FIGHTS[key] = { :label => label, :cap => 0, :badges => b, :size => 1, :field => field, :foe => proc { [tt, nm, v] }, :r4 => true,
+                      :start => proc {
+                        Prismfall::Interlude.start(n)
+                        setBattleRule("canLose"); setBattleRule("field", field)
+                        r = TrainerBattle.start(tt, nm, v)
+                        Prismfall::Interlude.finish
+                        r
+                      } }
+end
+pov.call("R7REID", 7, :RADICAL_DARO, "Radical Squad", 2, 7, :VOLCANIC, "Ch7 side story: Reid's five (Lv 49) and Daro's squad (Volcanic; scripted to go on either way)")
+pov.call("R11MILA", 8, :FIXER_VEX, "Vex", 4, 10, :STORMFRONT, "Ch11 side story: Mila's five (Lv 64) and Vex on the Spire roof (Stormfront; goes on either way)")
+
 # Acts II-V (winrates_r4.rb): its story, rival and boss fights carry the level caps of 2026-11-26. The caps were
 # redone on 2026-12-14 (design/LEVEL_CURVE.md), so each fight's challenger is re-keyed to the cap in force with that
 # many badges (the next gym's cap). With 18 badges: the Festival's bracket, final and hijack are fought under its

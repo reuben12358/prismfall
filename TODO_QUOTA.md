@@ -57,7 +57,14 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
 - [ ] Casual still under 82%: Tamsin 73 (Grass starter 40), Magnus 73, Nyx 73, Sigrun 53; Kyogre 77, Groudon 63,
   Zekrom 77; Festival K8 77, K9 60, Valen 67, Voss 40, the Gilded King 53, Quent 27. Sigrun's is the matchup, not her
   levels (−3 moved it 53 → 57). Retune the old story's bosses when the reboot's Acts II–V are built.
-- [ ] A real walk of Acts II–V (every battle fought, as Act I had) needs the reboot's Acts II–V built first.
+- [x] The reboot's Acts II–III walked in the engine (Reuben, 2026-12-17): `design/REBOOT_ACTS23_PLAYTEST.md`. Legs
+  rb16–rb23 (`030_RebootActs23.rb`, `ACT1_FROM=act2`): Chapter 5 to END OF ACT III with no break, after the fixes
+  (reboot Wardens for Gyms 5–12, four road doors, the Lumen–Mainline link, retired old cutscenes, the tableau player,
+  field names, the ruin-route call). New audits: `tools/audit/reboot_leftovers.py`, `tools/audit/reboot_reach.py`.
+- [ ] Acts II–III with every battle fought (`RB_REAL=1`), the gym puzzles walked, and the choices' other branches.
+- [ ] The reboot's Acts IV–V are not built; the old Act IV gates show in `reboot_leftovers.py` (340, 400, 404, 405, 420).
+- [ ] Waiting on Gemini: Juno's pre-battle lines, the 741 → 742 road (or Odessa's line), the Mainline plaza's south
+  side, old flavour live on reboot saves.
 - [ ] The retired pools and caps in `run_winrates.rb` (G1–G3, K1, J1: cap 15/19/23) describe the game before 12-14.
 - [ ] Interlude loadouts 7–10 (wait for the characters' art and classes).
 - [ ] Acts II–V build sheets, after Act I is walked.

@@ -272,7 +272,7 @@ events:
       - 'Octave Singer (Gale): Up here the static sings. Can your squad outpace my Jolteon?'
       - choices: [Accept the Gale test., Not yet.]
         branches:
-        - - if: Prismfall::Reboot.wild_pair([[:JOLTEON, 66, 0]], :WINDY)
+        - - if: Prismfall::Reboot.wild_pair([[:JOLTEON, 66, 0]], :STORMFRONT)
             then:
             - 'Octave Singer (Gale): Lightning tempo! I''ve banked a Thunder Stone for the Octave''s gift Eevee.'
             - {script: 'Prismfall::Reboot.octave_bank(5, :THUNDERSTONE)'}
@@ -282,6 +282,6 @@ events:
         cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: OCTAVE_SINGER, dir: down}
+    graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
   story: reboot_ch11
 raw: data/raw/324.npy

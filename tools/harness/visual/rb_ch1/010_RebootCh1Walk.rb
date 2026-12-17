@@ -387,12 +387,19 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         next if only && e.name != only
         hit = e.list.any? do |c|
           (c.code == 201 && c.parameters[0] == 0 && c.parameters[1] == to) ||
-            (c.code == 355 && c.parameters[0].to_s =~ /player_new_map_id\s*=\s*#{to}\b/)
+            ([355, 655].include?(c.code) && c.parameters[0].to_s =~ /player_new_map_id\s*=\s*#{to}\b/)   # 655: a later line of the script
         end
         next if !hit
         if e.trigger == 0
           g.merge!(w_around(e.x, e.y, :use)) { |_k, a, _b| a }
           g[[e.x, e.y]] ||= [:usehere, nil] if e.through || e.character_name.to_s == ""
+        elsif (e.through || (e.character_name.to_s == "" && e.tile_id.to_i == 0)) && ENV["ACT1_FROM"].to_s =~ /\A(act2|rb(1[6-9]|2\d))\z/
+          g[[e.x, e.y]] = [:here, nil]   # a strip with no sprite runs when stood on (Acts II-III: the roads' edge warps)...
+          ed = (e.x == 0) ? 4 : (e.x == $game_map.width - 1) ? 6 : (e.y == 0) ? 8 : (e.y == $game_map.height - 1) ? 2 : nil
+          if ed                          # ...or, on a solid edge tile, when walked into from inside the map
+            dx, dy = W_DIRS[ed]
+            g[[e.x - dx, e.y - dy]] = [:touch, ed]
+          end
         else                           # walk onto it, or bump into it where its tile is solid (check_event_trigger_touch)
           g.merge!(w_around(e.x, e.y, :touch)) { |_k, a, _b| a }
           g[[e.x, e.y]] = [:here, nil] if e.through || e.character_name.to_s == ""
@@ -492,8 +499,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       log("reboot ch1 walk boot ok; from=#{from.empty? ? 'NEW GAME' : from}")
       Graphics.transition(0)
       w_names                         # the installer's switch / variable names (System.rxdata in a shipped game)
-      if %w[ch2 ch3 ch4].include?(from)   # a chapter's end save, loaded as a player would
-        Game.load(SaveData.read_from_file({ "ch2" => Act1::CHAIN_END, "ch3" => Act1::CHAIN2_END, "ch4" => Act1::CHAIN3_END }[from]))
+      if %w[ch2 ch3 ch4 act2].include?(from)   # a chapter's end save, loaded as a player would
+        Game.load(SaveData.read_from_file({ "ch2" => Act1::CHAIN_END, "ch3" => Act1::CHAIN2_END, "ch4" => Act1::CHAIN3_END,
+                                            "act2" => Act1::CHAIN4_END }[from]))
         $game_system.map_interpreter.setup(nil, 0) if $game_system.map_interpreter.running?
         $map_factory.setup($game_map.map_id)
         $game_player.center($game_player.x, $game_player.y)
@@ -531,8 +539,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       end
       w_run(30) { false }
       order = %w[rb0 rb1 rb2 rb3 rb4 rb5 rb6 rb7 rb8 rb9 rb10 rb11 rb12 rb13 rb14 rb15]
-      start = from.empty? ? 0 : ({ "ch2" => order.index("rb5"), "ch3" => order.index("rb9"), "ch4" => order.index("rb12") }[from] ||
-                                 order.index(from))
+      more = (from == "act2" || from =~ /\Arb(1[6-9]|2\d)\z/) ? Act1::MORE_LEGS : []   # Acts II-III (030_RebootActs23.rb)
+      order += more
+      start = from.empty? ? 0 : ({ "ch2" => order.index("rb5"), "ch3" => order.index("rb9"), "ch4" => order.index("rb12"),
+                                   "act2" => order.index("rb16") }[from] || order.index(from))
       upto = ENV["ACT1_UNTIL"].to_s          # ACT1_UNTIL=rb4: stop after that stretch (Chapter 1 only)
       last = upto.empty? ? order.length - 1 : order.index(upto)
       order[start..last].each do |c|
@@ -551,6 +561,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
             "maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
         ok = Game.save(Act1::CHAIN_END)   # only a walk from New Game writes the chain's end save (as a player saves)
         log("RESULT chain save: #{Act1::CHAIN_END} saved=#{ok} #{w_state}")
+      end
+      if !more.empty?                      # Acts II-III: its own summary; Act I's chain saves are left alone
+        w_run(60, 60) { true }
+        self.auto = false
+        stop
+        log("done")
+        return
       end
       if !upto.empty? && upto != order.last
         log("RESULT ACT I walked to the end of #{upto}: #{w_state} badges=#{Prismfall.badge_count} battles=#{Act1.battles.length} " \
@@ -1042,5 +1059,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
   end
 end
 
+# Acts II-III's legs (rb16-rb23; ACT1_FROM=act2)
+load "/home/claude/prismfall/tools/harness/visual/rb_ch1/030_RebootActs23.rb" if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
 # RB_REAL=1: every battle is fought, not auto-won (the Act I difficulty walk)
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/020_RealBattles.rb" if ENV["RB_REAL"] == "1"

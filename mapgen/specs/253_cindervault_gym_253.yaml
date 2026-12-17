@@ -96,3 +96,43 @@ events:
     graphic: {sprite: BRANN, dir: down}
     cond: {self: A}
     story: ch8
+- type: event
+  name: RB Brann
+  at: [10, 6]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: BRANN, dir: down}
+    commands:
+    - '\pf[BRANN,neutral,,RB Brann]Brann: Some things you forge to last.'
+    - 'Brann: Some things you forge to BREAK right.'
+    - 'Brann: That''s the harder craft. Took me thirty years to learn the second one.'
+    - '\pf[BRANN,happy,,RB Brann]Brann: Let''s see which one you are!'
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_BRANN), double: false)'
+      then:
+      - '\pf[BRANN,crying,,RB Brann]Brann: HA! Broke me right! That''s the harder craft!'
+      - '\pf[BRANN,happy,,RB Brann]Brann: Iron only holds an edge after the fire! Take Badge Seven, \PN.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_BRANN))'}
+      - {script: '7.times { |i| pbSEPlay("Anim/HealBell", 70, 70 + i * 9); pbWait(0.22) }
+
+          pfm_flash(255, 250, 230, 10, 80)'}
+      - move:
+          who: RB Brann
+          route: [turn_down]
+          wait: true
+      - {wait: 30}
+      - {wait: 30}
+      - {script: 'pbReceiveItem(:TM61)'}
+      - 'Brann: The Quench Badge. Quench is the moment a blade decides what it''s going to be.'
+      - 'Brann: Too slow, it''s soft. Too fast, it cracks.'
+      - '\pf[BRANN,serious,,RB Brann]Brann: Wait—a miner just ran in from the Ashmarch. A kid in a red scarf walked straight into Daro''s ambush alone!'
+      - selfswitch: [A, true]
+      - {script: pfm_fade_out(20)}
+      - transfer: {map: 240, x: 21, y: 3, dir: down}
+      - {script: pfm_fade_in(10)}
+  - trigger: action
+    move: fixed
+    graphic: {sprite: BRANN, dir: down}
+    commands: ['\pf[BRANN,serious,,RB Brann]Brann: Wait—a miner just ran in from the Ashmarch. A kid in a red scarf walked straight into Daro''s ambush alone!']
+    cond: {self: A}
+  story: reboot_gyms

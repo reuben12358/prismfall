@@ -54,7 +54,7 @@ def verdance():
         S('pf_choose(:ch9_siege, :vault)'),
         P('HOLLIS', 'neutral', "Stand aside, \\PN. Under Emergency Mandate Four, this Plate transfers to Crownhaven custody."),
         P('HOLLIS', 'serious', "...Very well. Show me what eight badges look like."),
-        IF('setBattleRule("field", :FOREST); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)', [
+        IF('setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)', [
             P('HOLLIS', 'deadpan', "Impressive discipline. Mandate units—withdraw from the vault. We do not waste lives on a stalemate."),
             MV('RB Hollis (Siege)', ['down', 'down', {'opacity': 0}]),
             P('JUNO', 'sad', "The east gate stonework took a beating from Roman's squad, \\PN... but the Meadow Plate is SAFE!"),
@@ -77,8 +77,8 @@ def verdance():
         P('JUNO', 'angry', "\\PN! Hollis split his column—HE'S pushing into the Rootdeep vault for our Meadow Plate!"),
         P('JUNO', 'panic', "And Roman's leading the Directorate vanguard right against the east Market Gates!"),
         P('JUNO', 'serious', "I can hold one front, you take the other—which one are you holding?!"),
-        CH(["Hold the Rootdeep Vault against Hollis (Save Meadow Plate)",
-            "Hold the Market Gates against Roman (Save Verdance Gates)"],
+        CH(["Hold the Rootdeep Vault against Hollis",
+            "Hold the Market Gates against Roman"],
            [vault_branch, gates_branch], cancel=0),
     ])]
 

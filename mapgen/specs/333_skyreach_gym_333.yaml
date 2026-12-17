@@ -122,4 +122,62 @@ events:
     graphic: {sprite: ODESSA, dir: down}
     cond: {self: A}
     story: ch12
+- type: event
+  name: RB Odessa
+  at: [10, 5]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: ODESSA, dir: down}
+    commands:
+    - if: pfm_get(:ch12_g11_tried) == true
+      then: ['\pf[ODESSA,happy,,RB Odessa]Odessa: Hold onto something. No, really.']
+      else:
+      - {script: 'pbSEPlay("Anim/Wind1", 70, 70)
+
+          pbSEPlay("Anim/Thunder9", 30, 50)'}
+      - move:
+          who: Odessa's Pidgeot (Post)
+          route: [step_anime_on]
+          wait: false
+      - move:
+          who: Odessa's Corviknight (Taxi)
+          route: [step_anime_on]
+          wait: false
+      - {wait: 20}
+      - '\pf[ODESSA,happy,,RB Odessa]Odessa: Hold onto something. No, really.'
+      - '\pf[ODESSA,neutral,,RB Odessa]Odessa: People write things in letters they''d never say.'
+      - 'Odessa: Love. Sorry. Goodbye.'
+      - '\pf[ODESSA,smug,,RB Odessa]Odessa: Let''s see if you can keep your feet.'
+    - {script: 'pfm_set(:ch12_g11_tried)'}
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_ODESSA), double: true)'
+      then:
+      - '\pf[ODESSA,happy,,RB Odessa]Odessa: You kept your feet! Nobody keeps their feet.'
+      - '\pf[ODESSA,serious,,RB Odessa]Odessa: Well flown, \PN—Badge Eleven is yours!'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_ODESSA))'}
+      - {script: '11.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 5); pbWait(0.2) }
+
+          pfm_flash(255, 250, 230, 10, 80)'}
+      - '\pf[ODESSA,neutral,,RB Odessa]Odessa: The POSTMARK BADGE. Every letter that goes through Skyreach gets one.'
+      - 'Odessa: Means it got here. Means somebody carried it.'
+      - {script: 'pbReceiveItem(:TM51)'}
+      - move:
+          who: RB Odessa
+          route: [turn_up]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Thunder4", 40, 60)'}
+      - {wait: 30}
+      - '\pf[ODESSA,serious,,RB Odessa]Odessa: Bad news: Orin hijacked the same frequency thirty seconds after Mila''s broadcast. He branded your whole crew Mandate
+        fugitives.'
+      - '\pf[ODESSA,happy,,RB Odessa]Odessa: Take my Mirror Mere Gate A key. Slip through Conductors'' Causeway and Looking-Glass Wood into Antumbra—Warden Ilsa in
+        Lucent will hear you out.'
+      - selfswitch: [A, true]
+  - trigger: action
+    move: fixed
+    graphic: {sprite: ODESSA, dir: down}
+    commands: ['\pf[ODESSA,serious,,RB Odessa]Odessa: Bad news: Orin hijacked the same frequency thirty seconds after Mila''s broadcast. He branded your whole crew
+        Mandate fugitives.', '\pf[ODESSA,happy,,RB Odessa]Odessa: Take my Mirror Mere Gate A key. Slip through Conductors'' Causeway and Looking-Glass Wood into Antumbra—Warden
+        Ilsa in Lucent will hear you out.']
+    cond: {self: A}
+  story: reboot_gyms
 raw: data/raw/333.npy

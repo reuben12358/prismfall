@@ -376,7 +376,7 @@ events:
       - 'Octave Singer (Sulfur): Feel the sulfur steam? Match my Flareon''s heat on the basin!'
       - choices: [Accept the Sulfur test., Later.]
         branches:
-        - - if: Prismfall::Reboot.wild_pair([[:FLAREON, 51, 0]], :SUPERHEATED)
+        - - if: Prismfall::Reboot.wild_pair([[:FLAREON, 51, 0]], :VOLCANIC)
             then:
             - 'Octave Singer (Sulfur): White-hot rhythm! I''ve banked a Fire Stone for the Octave''s gift Eevee.'
             - {script: 'Prismfall::Reboot.octave_bank(3, :FIRESTONE)'}
@@ -386,6 +386,6 @@ events:
         cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: OCTAVE_SINGER, dir: down}
+    graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
   story: reboot_ch7
 raw: data/raw/641.npy

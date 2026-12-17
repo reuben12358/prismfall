@@ -501,7 +501,7 @@ events:
       then:
       - '\pf[DARO,smug]Daro: Look who wandered off the leash! Didn''t you lose in Lumen, kid?'
       - '\pf[REID,angry]Reid: Shut up and send ''em out!'
-      - if: setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
+      - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
         then: []
         else: []
       - '\pf[REID,panic]Reid: Wait—there''s six more?! Stoutland, hold on—!'
@@ -588,7 +588,7 @@ events:
       then:
       - '\pf[DARO,smug]Daro: Look who wandered off the leash! Didn''t you lose in Lumen, kid?'
       - '\pf[REID,angry]Reid: Shut up and send ''em out!'
-      - if: setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
+      - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
         then: []
         else: []
       - '\pf[REID,panic]Reid: Wait—there''s six more?! Stoutland, hold on—!'
@@ -657,7 +657,7 @@ events:
       then:
       - '\pf[DARO,smug]Daro: Look who wandered off the leash! Didn''t you lose in Lumen, kid?'
       - '\pf[REID,angry]Reid: Shut up and send ''em out!'
-      - if: setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
+      - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
         then: []
         else: []
       - '\pf[REID,panic]Reid: Wait—there''s six more?! Stoutland, hold on—!'
@@ -726,7 +726,7 @@ events:
       then:
       - '\pf[DARO,smug]Daro: Look who wandered off the leash! Didn''t you lose in Lumen, kid?'
       - '\pf[REID,angry]Reid: Shut up and send ''em out!'
-      - if: setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
+      - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
         then: []
         else: []
       - '\pf[REID,panic]Reid: Wait—there''s six more?! Stoutland, hold on—!'
@@ -795,7 +795,7 @@ events:
       then:
       - '\pf[DARO,smug]Daro: Look who wandered off the leash! Didn''t you lose in Lumen, kid?'
       - '\pf[REID,angry]Reid: Shut up and send ''em out!'
-      - if: setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
+      - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
         then: []
         else: []
       - '\pf[REID,panic]Reid: Wait—there''s six more?! Stoutland, hold on—!'

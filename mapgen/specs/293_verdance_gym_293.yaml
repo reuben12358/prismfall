@@ -119,3 +119,40 @@ events:
       var: [CH10_STEP, 8]
       self: A
     story: ch10
+- type: event
+  name: RB Juno
+  at: [10, 5]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    commands:
+    - if: pfm?(:ch10_j3_lost)
+      then: ['\pf[JUNO,happy,,RB Juno]Juno: Again! Sorry. That came out bossy. I''m practising being in charge.']
+      else: ['\pf[JUNO,happy,,RB Juno]Juno: Please don''t go easy on me. I''ll cry either way.']
+    - {script: 'setBattleRule("fieldStage", 1 + [$game_variables[345], 4].min)'}
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)'
+      then:
+      - '\pf[JUNO,crying,,RB Juno]Juno: I''m crying. I said I would.'
+      - '\pf[JUNO,happy,,RB Juno]Juno: ...Take it. The Meadow badge is yours.'
+      - '\pf[JUNO,happy,,RB Juno]Juno: You fought like the wind through the canopy! Take Badge Nine—you''ve outgrown every lesson I ever gave you!'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_JUNO))'}
+      - You received the MEADOW BADGE!
+      - {script: '9.times { |i| pbSEPlay("Anim/HealBell", 70, 62 + i * 8); pbWait(0.22) }
+
+          pfm_tone(30, 40, 10, 0, 20)'}
+      - {script: pfm_fade_in(30)}
+      - {script: 'pbReceiveItem(:TM53)'}
+      - '\pf[JUNO,neutral,,RB Juno]Juno: Energy Ball. It''s the first move I ever taught anything.'
+      - '\pf[JUNO,serious,,RB Juno]Juno: Word from the north: Hollis''s columns are already massing on Whalebone Road outside Rimeholt.'
+      - 'Juno: Take the Hart Road north—Anja and Mila are going to need you!'
+      - selfswitch: [A, true]
+      else:
+      - {script: 'pfm_set(:ch10_j3_lost)'}
+  - trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    commands: ['\pf[JUNO,serious,,RB Juno]Juno: Word from the north: Hollis''s columns are already massing on Whalebone Road outside Rimeholt.', 'Juno: Take the Hart
+        Road north—Anja and Mila are going to need you!']
+    cond: {self: A}
+  story: reboot_gyms

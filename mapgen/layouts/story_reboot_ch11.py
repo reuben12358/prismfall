@@ -108,7 +108,7 @@ def spire_roof():
     scene = [IF('pf_interlude?(8) && $game_variables[160] == 1', [
         P('VEX', 'smug', "Well well—the frost-kid from the ridge! Thought I'd snag Skyreach's Sky Plate while Odessa's busy!"),
         P('MILA', 'angry', "Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin's really doing!"),
-        IF('setBattleRule("field", :WINDY); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)', [], []),
+        IF('setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)', [], []),
         SE('Anim/Blizzard'), {'wait': 16},
         SE('Phone'),
         N('Broadcast Relay', "Tessa's Ossuary survey proofs surge live across every Velmora receiver!"),
@@ -135,13 +135,13 @@ def skybridge():
                [N('Octave Singer (Gale)', "Your Thunder Stone is banked with our sixth voice. Fly fast!")],
                [N('Octave Singer (Gale)', "Up here the static sings. Can your squad outpace my Jolteon?"),
                 CH(['Accept the Gale test.', 'Not yet.'],
-                   [[IF('Prismfall::Reboot.wild_pair([[:JOLTEON, 66, 0]], :WINDY)',
+                   [[IF('Prismfall::Reboot.wild_pair([[:JOLTEON, 66, 0]], :STORMFRONT)',
                         [N('Octave Singer (Gale)', "Lightning tempo! I've banked a Thunder Stone for the Octave's gift Eevee."),
                          S('Prismfall::Reboot.octave_bank(5, :THUNDERSTONE)'),
                          S('pfm_set(:rb_octave5_done)')],
                         [N('Octave Singer (Gale)', "Too fast in the crosswind—regroup and try again.")])],
                     []], cancel=1)])]
-    return [ev('RB Octave #5 (Gale)', (26, 13), page(talk, 'OCTAVE_SINGER', 'down'))]
+    return [ev('RB Octave #5 (Gale)', (26, 13), page(talk, 'trainer_OCTAVE_SINGER', 'down'))]
 
 
 def main():

@@ -1490,3 +1490,27 @@ events:
     through: true
   at: [64, 44]
   story: ch6
+- type: event
+  name: RB Ossuary door
+  at: [65, 34]
+  pages:
+  - commands:
+    - {script: 'pbSEPlay("Anim/Earth4", 40, 130)'}
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - {se: Door enter}
+    - {script: pfm_fade_out(8)}
+    - transfer: {map: 624, x: 21, y: 37, dir: up}
+    - {script: pfm_fade_in(8)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 3]
+    through: true
+  story: reboot_roads

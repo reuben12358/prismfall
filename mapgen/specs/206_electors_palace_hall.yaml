@@ -250,3 +250,29 @@ events:
       var: [CH14_STEP, 10]
   at: [6, 13]
   story: ch14
+- type: event
+  name: RB Mural Gallery door 1
+  at: [2, 14]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - {script: pfm_fade_out(8)}
+    - transfer: {map: 207, x: 38, y: 8, dir: left}
+    - {script: pfm_fade_in(8)}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Mural Gallery door 2
+  at: [2, 15]
+  pages:
+  - commands:
+    - {se: Door enter}
+    - {script: pfm_fade_out(8)}
+    - transfer: {map: 207, x: 38, y: 8, dir: left}
+    - {script: pfm_fade_in(8)}
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads

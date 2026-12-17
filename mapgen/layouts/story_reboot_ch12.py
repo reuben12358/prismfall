@@ -53,7 +53,7 @@ def veiled_throne():
     ]
     ruin_branch = [
         S('pf_choose(:ch12_ruin_ponr, :ruin)'),
-        S('Prismfall.set_ruin_route(true) rescue ($game_switches[193] = true)'),
+        S('Prismfall.start_ruin_route(true)'),
         P('HARLAN', 'shocked', "\\PN—?! What are you DOING?! That resonance will tear Velmora apart!"),
         P('ORIN', 'shocked', "...No. You're not trying to save them OR rebuild the Jewel. You want the throne for yourself!"),
         P('MILA', 'panic', "\\PN—stop! Drop the Plate—that's NOT you!"),
@@ -70,8 +70,8 @@ def veiled_throne():
         P('ORIN', 'neutral', "Even the Guardian of Order answers to the full Jewel. Step aside, old friend."),
         S('Prismfall::StageTableau.hide'),
         'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director Orin against you across Acts IV–V!',
-        CH(["Pull Champion Harlan clear and retreat (Canon Path)",
-            "Shatter both barriers and SEIZE the Mind Plate (RUIN ROUTE)"],
+        CH(["Pull Champion Harlan clear and retreat",
+            "Shatter both barriers and SEIZE the Mind Plate"],
            [canon_branch, ruin_branch], cancel=0),
         SETV(2),
         {'var': ['STORY_ACT', 4]},

@@ -126,7 +126,7 @@ def mirefen():
     corvin_choice = [
         P('CORVIN', 'serious', "The tide's turning, \\PN. How do we break this deadlock?"),
         IF('pfm?(:sq_mirefen_filters_done)',
-           [CH(["Open the Bone-Char Filter Towers (Third Road — Save Plate!)",
+           [CH(["Open the Bone-Char Filter Towers",
                 "Back Maren's dock strike",
                 "Back Zenith's relief convoy",
                 "Wait—I need a moment."],

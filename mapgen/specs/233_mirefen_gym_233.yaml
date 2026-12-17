@@ -86,3 +86,42 @@ events:
         \ if you weren't busy collecting Badges.\"))\nend\npbMessage(_INTL(\"Corvin: Take the east lift if you want a quick ride down to the lobby — and mind the\
         \ ferrymen for Surf before heading east to Ashkaar.\"))"}
     story: ch7
+- type: event
+  name: RB Corvin
+  at: [10, 5]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: CORVIN, dir: down}
+    commands:
+    - if: pfm_get(:ch7_g6_tried)
+      then: ['Corvin: Back on the table. Good. Second opinions are healthy.']
+      else:
+      - {script: 'pbSEPlay("Battle ball shake", 60, 90)'}
+      - {wait: 12}
+      - '\pf[CORVIN,neutral,,RB Corvin]Corvin: Everything''s poison, dear. Dose makes the cure.'
+      - 'Corvin: Two at once, because nobody in Nadir ever has only one thing wrong with them.'
+      - '\pf[CORVIN,smug,,RB Corvin]Corvin: Don''t worry. I''m a doctor. I know exactly how much this hurts.'
+    - {script: 'pfm_set(:ch7_g6_tried)'}
+    - {script: 'EliteBattle.set(:nextBattleScript, { "lastOpp" => "Ward. The patient one. Hold them." }) if defined?(EliteBattle)'}
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)'
+      then:
+      - '\pf[CORVIN,deadpan,dots,RB Corvin]Corvin: ...Well. That''s the correct dose.'
+      - '\pf[CORVIN,happy,,RB Corvin]Corvin: Clean antidote work—didn''t let the bog wear you down. Badge Six is yours!'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_CORVIN))'}
+      - {script: '6.times { |i| pbSEPlay("Anim/HealBell", 70, 76 + i * 9); pbWait(0.24) }
+
+          pfm_glow(30, 60, 90, 16, 12)'}
+      - {script: 'pbReceiveItem(:TM06)'}
+      - 'Corvin: Poison Jab. Close in, quick, and they go home feeling worse.'
+      - 'Corvin: It''s the bedside manner I was never taught.'
+      - 'Corvin: The ferrymen will teach yours Surf. Lake Sallow''s that way.'
+      - 'Corvin: Cindervault''s past it. Don''t drink the lake either.'
+      - '\pf[CORVIN,serious,,RB Corvin]Corvin: Word from Ashkaar says radicals are massing outside Cindervault. Take the Sulfur Road east.'
+      - selfswitch: [A, true]
+  - trigger: action
+    move: fixed
+    graphic: {sprite: CORVIN, dir: down}
+    commands: ['\pf[CORVIN,serious,,RB Corvin]Corvin: Word from Ashkaar says radicals are massing outside Cindervault. Take the Sulfur Road east.']
+    cond: {self: A}
+  story: reboot_gyms

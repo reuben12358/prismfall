@@ -243,7 +243,7 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - choices: [Ride the sled-run to save Frostwick (Solis takes Icicle Plate), Stay in the Vault to stop Solis (Save Icicle Plate; Frostwick hit)]
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first! Hold on, we''re taking Kyogre down first!'
@@ -314,7 +314,7 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - choices: [Ride the sled-run to save Frostwick (Solis takes Icicle Plate), Stay in the Vault to stop Solis (Save Icicle Plate; Frostwick hit)]
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first! Hold on, we''re taking Kyogre down first!'
@@ -405,7 +405,7 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - choices: [Ride the sled-run to save Frostwick (Solis takes Icicle Plate), Stay in the Vault to stop Solis (Save Icicle Plate; Frostwick hit)]
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first! Hold on, we''re taking Kyogre down first!'
@@ -478,7 +478,7 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - choices: [Ride the sled-run to save Frostwick (Solis takes Icicle Plate), Stay in the Vault to stop Solis (Save Icicle Plate; Frostwick hit)]
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first! Hold on, we''re taking Kyogre down first!'
@@ -551,7 +551,7 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - choices: [Ride the sled-run to save Frostwick (Solis takes Icicle Plate), Stay in the Vault to stop Solis (Save Icicle Plate; Frostwick hit)]
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first! Hold on, we''re taking Kyogre down first!'

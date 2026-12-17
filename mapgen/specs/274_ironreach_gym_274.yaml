@@ -144,3 +144,45 @@ events:
       var: [CH9_STEP, 5]
       self: A
     story: ch9
+- type: event
+  name: RB Kaito
+  at: [10, 5]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: KAITO, dir: down}
+    commands:
+    - if: pfm?(:ch9_kaito_lost)
+      then: ['\pf[KAITO,neutral,,RB Kaito]Kaito: Stand up. Again.']
+      else: ['\pf[KAITO,neutral,,RB Kaito]Kaito: Ironreach''s pit is where I brought my real squad nine years ago.', 'Kaito: Stand up. Again. Show me what seven badges
+          made of you. Ready?']
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)'
+      then:
+      - '\pf[KAITO,happy,,RB Kaito]Kaito: Solid center, clean footwork. Badge Eight is yours—halfway across Velmora!'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_KAITO))'}
+      - {script: '8.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 8); pbWait(0.22) }
+
+          pfm_glow(60, 44, 10, 20, 20)'}
+      - {wait: 40}
+      - {script: 'pbReceiveItem(:TM31)'}
+      - 'Kaito: Brick Break. It goes through walls.'
+      - 'Kaito: You''ve come a long way since Ferrow''s Landing, kid.'
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {wait: 20}
+      - '\pf[KAITO,sad,,RB Kaito]Kaito: A fist is a promise.'
+      - 'Kaito: Don''t make one you won''t keep.'
+      - '\pf[KAITO,serious,,RB Kaito]Kaito: Wait—my quarry foreman just flagged the Ore-Bridge signal box. Someone pulled the deep-rail codes after dark.'
+      - 'Kaito: Run west down the Ironway to the Ore-Bridge! If Hollis''s people get those codes, the Fist Plate is exposed!'
+      - selfswitch: [A, true]
+      else:
+      - {script: 'pfm_set(:ch9_kaito_lost)'}
+  - trigger: action
+    move: fixed
+    graphic: {sprite: KAITO, dir: down}
+    commands: ['\pf[KAITO,serious,,RB Kaito]Kaito: Wait—my quarry foreman just flagged the Ore-Bridge signal box. Someone pulled the deep-rail codes after dark.',
+      'Kaito: Run west down the Ironway to the Ore-Bridge! If Hollis''s people get those codes, the Fist Plate is exposed!']
+    cond: {self: A}
+  story: reboot_gyms

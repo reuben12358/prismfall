@@ -1881,8 +1881,8 @@ events:
     - wait: 10
     - transfer:
         map: 612
-        x: 57
-        y: 61
+        x: 55
+        y: 36
         dir: up
     - tone:
       - 0
@@ -1917,8 +1917,8 @@ events:
     - wait: 10
     - transfer:
         map: 612
-        x: 57
-        y: 61
+        x: 55
+        y: 36
         dir: up
     - tone:
       - 0
@@ -1953,8 +1953,8 @@ events:
     - wait: 10
     - transfer:
         map: 612
-        x: 57
-        y: 61
+        x: 55
+        y: 36
         dir: up
     - tone:
       - 0
@@ -1989,8 +1989,8 @@ events:
     - wait: 10
     - transfer:
         map: 612
-        x: 57
-        y: 61
+        x: 55
+        y: 36
         dir: up
     - tone:
       - 0
@@ -2025,8 +2025,8 @@ events:
     - wait: 10
     - transfer:
         map: 612
-        x: 57
-        y: 61
+        x: 55
+        y: 36
         dir: up
     - tone:
       - 0
@@ -2061,8 +2061,8 @@ events:
     - wait: 10
     - transfer:
         map: 612
-        x: 57
-        y: 61
+        x: 55
+        y: 36
         dir: up
     - tone:
       - 0
