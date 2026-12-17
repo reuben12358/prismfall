@@ -2256,8 +2256,8 @@ events:
       then:
       - script: pfm_face("North Exit Lookout", :player) rescue nil
       - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
-        headland stairs right behind the Poké Mart.
+      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the
+        northeast headland stairs right behind the Poké Mart.
       - move:
           who: player
           route:
@@ -2284,8 +2284,8 @@ events:
       then:
       - script: pfm_face("North Exit Lookout", :player) rescue nil
       - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
-        headland stairs right behind the Poké Mart.
+      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the
+        northeast headland stairs right behind the Poké Mart.
       - move:
           who: player
           route:
@@ -2312,8 +2312,8 @@ events:
       then:
       - script: pfm_face("North Exit Lookout", :player) rescue nil
       - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
-        headland stairs right behind the Poké Mart.
+      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the
+        northeast headland stairs right behind the Poké Mart.
       - move:
           who: player
           route:
@@ -2340,8 +2340,8 @@ events:
       then:
       - script: pfm_face("North Exit Lookout", :player) rescue nil
       - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
-        headland stairs right behind the Poké Mart.
+      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the
+        northeast headland stairs right behind the Poké Mart.
       - move:
           who: player
           route:
@@ -2368,8 +2368,8 @@ events:
       then:
       - script: pfm_face("North Exit Lookout", :player) rescue nil
       - Hold on! Wild Pokémon roam the Ferrymen's Mile just past this gate.
-      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the northeast
-        headland stairs right behind the Poké Mart.
+      - You shouldn't leave town without a Pokémon partner! Go find Professor Larch at Larch Research Station — climb the
+        northeast headland stairs right behind the Poké Mart.
       - move:
           who: player
           route:
@@ -2844,20 +2844,20 @@ events:
       - '\pf[REID,blush]Reid: Mina, come on—let them breathe first!'
       - 'Mina: You practiced your speech in the mirror for twenty minutes.'
       - '\pf[REID,happy]Reid: That was—look, ignore my sister. I just registered this morning too.'
-      - 'Reid: Got my partner Litleo ready to roll, and I''ve been itching for a real first match.'
+      - 'Reid: Got my partner Lillipup ready to roll, and I''ve been itching for a real first match.'
       - '\pf[REID,neutral]Reid: What do you say, \PN? One-on-one, right here on the boards before we hit the road?'
       - 'Mina: Go easy on them, Reid! Their shoes aren''t even scuffed yet!'
       - '\pf[REID,happy]Reid: Hey, nobody gets better if you pull your punches. Ready? Let''s see what you''ve got!'
       - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 1)
         then:
         - '\pf[REID,shocked]Reid: Whoa—okay! Did NOT see that coming!'
-        - '\pf[REID,happy]Reid: Ha! Nice work, \PN! Litleo, shake it off—you did great, buddy.'
+        - '\pf[REID,happy]Reid: Ha! Nice work, \PN! Lillipup, shake it off—you did great, buddy.'
         - 'Mina: Wait, you lost?! You literally just told Mum you were undefeated!'
         - '\pf[REID,blush]Reid: I WAS undefeated! That was ten minutes ago!'
         - '\pf[REID,happy]Reid: Seriously though—that felt awesome. If you''re that sharp on day one, this circuit''s gonna
           be fun.'
         else:
-        - '\pf[REID,happy]Reid: Yes! Nice finish, Litleo!'
+        - '\pf[REID,happy]Reid: Yes! Nice finish, Lillipup!'
         - 'Mina: See?! Told you! Ferrow''s finest, right here!'
         - '\pf[REID,neutral]Reid: Hey, don''t sweat it—you had me sweating half the fight.'
         - 'Reid: Here, let me patch your partner up quick so you''re fresh for the Strand Road.'
@@ -2914,20 +2914,20 @@ events:
       - '\pf[REID,blush]Reid: Mina, come on—let them breathe first!'
       - 'Mina: You practiced your speech in the mirror for twenty minutes.'
       - '\pf[REID,happy]Reid: That was—look, ignore my sister. I just registered this morning too.'
-      - 'Reid: Got my partner Litleo ready to roll, and I''ve been itching for a real first match.'
+      - 'Reid: Got my partner Lillipup ready to roll, and I''ve been itching for a real first match.'
       - '\pf[REID,neutral]Reid: What do you say, \PN? One-on-one, right here on the boards before we hit the road?'
       - 'Mina: Go easy on them, Reid! Their shoes aren''t even scuffed yet!'
       - '\pf[REID,happy]Reid: Hey, nobody gets better if you pull your punches. Ready? Let''s see what you''ve got!'
       - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 1)
         then:
         - '\pf[REID,shocked]Reid: Whoa—okay! Did NOT see that coming!'
-        - '\pf[REID,happy]Reid: Ha! Nice work, \PN! Litleo, shake it off—you did great, buddy.'
+        - '\pf[REID,happy]Reid: Ha! Nice work, \PN! Lillipup, shake it off—you did great, buddy.'
         - 'Mina: Wait, you lost?! You literally just told Mum you were undefeated!'
         - '\pf[REID,blush]Reid: I WAS undefeated! That was ten minutes ago!'
         - '\pf[REID,happy]Reid: Seriously though—that felt awesome. If you''re that sharp on day one, this circuit''s gonna
           be fun.'
         else:
-        - '\pf[REID,happy]Reid: Yes! Nice finish, Litleo!'
+        - '\pf[REID,happy]Reid: Yes! Nice finish, Lillipup!'
         - 'Mina: See?! Told you! Ferrow''s finest, right here!'
         - '\pf[REID,neutral]Reid: Hey, don''t sweat it—you had me sweating half the fight.'
         - 'Reid: Here, let me patch your partner up quick so you''re fresh for the Strand Road.'
@@ -2984,20 +2984,20 @@ events:
       - '\pf[REID,blush]Reid: Mina, come on—let them breathe first!'
       - 'Mina: You practiced your speech in the mirror for twenty minutes.'
       - '\pf[REID,happy]Reid: That was—look, ignore my sister. I just registered this morning too.'
-      - 'Reid: Got my partner Litleo ready to roll, and I''ve been itching for a real first match.'
+      - 'Reid: Got my partner Lillipup ready to roll, and I''ve been itching for a real first match.'
       - '\pf[REID,neutral]Reid: What do you say, \PN? One-on-one, right here on the boards before we hit the road?'
       - 'Mina: Go easy on them, Reid! Their shoes aren''t even scuffed yet!'
       - '\pf[REID,happy]Reid: Hey, nobody gets better if you pull your punches. Ready? Let''s see what you''ve got!'
       - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 1)
         then:
         - '\pf[REID,shocked]Reid: Whoa—okay! Did NOT see that coming!'
-        - '\pf[REID,happy]Reid: Ha! Nice work, \PN! Litleo, shake it off—you did great, buddy.'
+        - '\pf[REID,happy]Reid: Ha! Nice work, \PN! Lillipup, shake it off—you did great, buddy.'
         - 'Mina: Wait, you lost?! You literally just told Mum you were undefeated!'
         - '\pf[REID,blush]Reid: I WAS undefeated! That was ten minutes ago!'
         - '\pf[REID,happy]Reid: Seriously though—that felt awesome. If you''re that sharp on day one, this circuit''s gonna
           be fun.'
         else:
-        - '\pf[REID,happy]Reid: Yes! Nice finish, Litleo!'
+        - '\pf[REID,happy]Reid: Yes! Nice finish, Lillipup!'
         - 'Mina: See?! Told you! Ferrow''s finest, right here!'
         - '\pf[REID,neutral]Reid: Hey, don''t sweat it—you had me sweating half the fight.'
         - 'Reid: Here, let me patch your partner up quick so you''re fresh for the Strand Road.'

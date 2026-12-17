@@ -108,29 +108,29 @@ Land
 #-------------------------------
 [527] # Lacecliff Walk
 Land
-    15,PIKIPEK,9,13
-    12,SKWOVET,9,13
-    12,BUNEARY,9,13
-    9,SQUAWKABILLY,10,13
-    7,KRABBY,9,13
-    5,HOPPIP,9,13
-    10,HOOTHOOT,9,13
-    10,SPINARAK,9,13
-    10,KRICKETOT,9,13
-    10,FIDOUGH,9,13
+    15,PIKIPEK,7,10
+    12,SKWOVET,7,10
+    12,BUNEARY,7,10
+    9,SQUAWKABILLY,8,10
+    7,KRABBY,7,10
+    5,HOPPIP,7,10
+    10,HOOTHOOT,7,10
+    10,SPINARAK,7,10
+    10,KRICKETOT,7,10
+    10,FIDOUGH,7,10
 LandNight
-    20,HOOTHOOT,9,13
-    15,SKWOVET,9,13
-    15,SPINARAK,9,13
-    10,MEOWTH,9,13
-    10,VOLBEAT,9,13
-    10,KRABBY,9,13
-    10,KRICKETOT,9,13
-    10,FIDOUGH,9,13
+    20,HOOTHOOT,7,10
+    15,SKWOVET,7,10
+    15,SPINARAK,7,10
+    10,MEOWTH,7,10
+    10,VOLBEAT,7,10
+    10,KRABBY,7,10
+    10,KRICKETOT,7,10
+    10,FIDOUGH,7,10
 OldRod
-    40,WIGLETT,13,17
-    30,FINNEON,13,17
-    30,KRABBY,13,17
+    40,WIGLETT,9,12
+    30,FINNEON,9,12
+    30,KRABBY,9,12
 GoodRod
     25,WIGLETT,19,19
     20,KRABBY,19,19
@@ -139,29 +139,29 @@ GoodRod
 #-------------------------------
 [528] # Marram Down
 Land
-    15,GOSSIFLEUR,12,16
-    11,SMOLIV,12,16
-    9,KRICKETOT,12,16
-    8,FIDOUGH,12,16
-    3,SILICOBRA,13,16
-    2,SANDYGAST,13,16
-    11,HOOTHOOT,12,16
-    11,SPINARAK,12,16
-    10,SKWOVET,12,16
-    10,LILLIPUP,12,16
-    10,MEOWTH,12,16
+    15,GOSSIFLEUR,9,12
+    11,SMOLIV,9,12
+    9,KRICKETOT,9,12
+    8,FIDOUGH,9,12
+    3,SILICOBRA,10,12
+    2,SANDYGAST,10,12
+    11,HOOTHOOT,9,12
+    11,SPINARAK,9,12
+    10,SKWOVET,9,12
+    10,LILLIPUP,9,12
+    10,MEOWTH,9,12
 LandNight
-    18,SPINARAK,12,16
-    15,VOLBEAT,12,16
-    10,ILLUMISE,12,16
-    12,HOOTHOOT,12,16
-    10,KRICKETOT,12,16
-    3,SANDYGAST,13,16
-    3,SILICOBRA,13,16
-    8,SKWOVET,12,16
-    7,FIDOUGH,12,16
-    7,GOSSIFLEUR,12,16
-    7,LILLIPUP,12,16
+    18,SPINARAK,9,12
+    15,VOLBEAT,9,12
+    10,ILLUMISE,9,12
+    12,HOOTHOOT,9,12
+    10,KRICKETOT,9,12
+    3,SANDYGAST,10,12
+    3,SILICOBRA,10,12
+    8,SKWOVET,9,12
+    7,FIDOUGH,9,12
+    7,GOSSIFLEUR,9,12
+    7,LILLIPUP,9,12
 #-------------------------------
 [524] # Gossamer Wood
 Land
@@ -460,19 +460,19 @@ SuperRod
     25,FINNEON,19
     25,KRABBY,19
 #-------------------------------
-[149] # Saltmere Tidal Sea-Cave 1F (reboot Ch1: between Marram Down's 14-17 and Dorian's 22-25)
+[149] # Saltmere Tidal Sea-Cave 1F (reboot Ch1: between Marram Down's 9-12 and the Playhouse's 17-20)
 Cave
-    30,KRABBY,18,21
-    25,WIGLETT,18,21
-    25,WOOBAT,18,21
-    15,SPINARAK,18,21
-    5,SHUPPET,18,21
+    30,KRABBY,12,16
+    25,WIGLETT,12,16
+    25,WOOBAT,12,16
+    15,SPINARAK,12,16
+    5,SHUPPET,12,16
 Water
-    60,FINNEON,19,21
-    40,REMORAID,19,21
+    60,FINNEON,14,16
+    40,REMORAID,14,16
 OldRod
-    60,KRABBY,18,20
-    40,FINNEON,18,20
+    60,KRABBY,13,15
+    40,FINNEON,13,15
 #-------------------------------
 [155] # Saltmere Sea-Cave - Deep Pool (the optional Kingler's pool)
 Cave

@@ -1591,7 +1591,7 @@ events:
       - se: Battle recall
       - wait: 18
       - se: Battle recall
-      - 'Mina: Reid—stop, please! Litleo can''t stand up—!'
+      - 'Mina: Reid—stop, please! Stoutland can''t stand up—!'
       - '\pf[REID,panic]Reid: ...No. No, I''m—I had four badges'' worth of training—how did I not even take ONE—?!'
       - '\pf[ILANA,neutral]Ilana: You stood in the doorway. That''s all it took.'
       - se: Cries/MILOTIC

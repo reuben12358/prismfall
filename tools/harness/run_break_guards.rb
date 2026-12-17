@@ -534,10 +534,12 @@ end
 # --- 15. Act I with every battle fought (design/ACT1_DIFFICULTY.md, 2026-12-16) --------------------------------------
 larch = ev_in.call("101_ferrows_landing_interiors.yaml", 103, "RB Professor Larch").to_s
 check("Prof. Larch gives the Exp. All's effect with the starter kit", larch.include?("$player.has_exp_all = true"))
-reid1 = (GameData::Trainer.get(:RIVAL_REID, "Reid", 1) rescue nil)
-check("Reid's first Litleo has no type move on Standard (Hard keeps Ember)",
-      reid1 && reid1.pokemon[0][:moves].to_a.none? { |m| m == :EMBER } &&
-        (GameData::Trainer.get(:RIVAL_REID, "Reid", 101).pokemon[0][:moves].include?(:EMBER) rescue false))
+neutral = lambda do |ver|
+  tr = (GameData::Trainer.get(:RIVAL_REID, "Reid", ver) rescue nil)
+  tr && GameData::Species.get(tr.pokemon[0][:species]).types == [:NORMAL]
+end
+check("Reid's first Pokémon is type-neutral to every starter (a Normal type) on Standard, Hard and Casual",
+      neutral.call(1) && neutral.call(101) && neutral.call(201))
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"

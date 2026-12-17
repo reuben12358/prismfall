@@ -608,6 +608,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       w_go(520)
       w_do("RB Road check 3", :here)
       w_wait("Tessa on the road (V150 5)") { $game_variables[150] >= 5 }
+      if ENV["RB_REAL"] == "1" && ENV["RB_TRAINERS"] != "0"   # the thorough player goes north first, as Larch says:
+        w_go(521)                                                # Windfall Row (its trainers and grass), to the cordon and back
+        w_go(520)
+      end
       if side?
         w_do("RB Storm-Log 1", :use)
         3.times { |i| w_do("RB Wooloo #{i + 1}", :use) }

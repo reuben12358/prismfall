@@ -111,7 +111,7 @@ MOVE: Tamsin bows lightly and walks east toward Briarwick; Juno waves and heads 
 [name: Reid] No holding back this time. Show me what Dorian's badge taught you!
 
 BATTLE:
-  Trainer: RIVAL_REID, Reid, 2 (Standard: Luxio Lv 25, Mudbray Lv 25, Floatzel Lv 26, Litleo Lv 27 · Singles · Cap 30)
+  Trainer: RIVAL_REID, Reid, 2 (Standard: Luxio Lv 25, Mudbray Lv 25, Floatzel Lv 26, Herdier Lv 27 · Singles · Cap 30)
   Field: DEFAULT
 
 [portrait: REID, shocked] ...Huh. You've been training.

@@ -41,7 +41,7 @@
 | Pokémon | Types | BST | How | Where / from | Evolves by | Answers |
 |---|---|---|---|---|---|---|
 | Bulbasaur | Grass/Poison | 318 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
-| Buneary | Normal | 350 | wild | Lacecliff Walk (grass, 12%, Lv 9-13) |  |  |
+| Buneary | Normal | 350 | wild | Lacecliff Walk (grass, 12%, Lv 7-10) |  |  |
 | Burmy | Bug | 224 | wild | Windfall Row (Headbutt, 20%, Lv 5-8) |  |  |
 | Carbink | Rock/Fairy | 500 | static | The Glassed Orchard (one-off wild battle) |  |  |
 | Charmander | Fire | 309 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
@@ -59,8 +59,8 @@
 | Gossifleur | Grass | 250 | wild | Windfall Row (grass, 10%, Lv 5-7) |  |  |
 | Grookey | Grass | 310 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
 | Hoothoot (Velmoran) | Dark/Psychic | 262 | wild | The Ferrymen's Mile (grass, 6%, Lv 3-6) |  |  |
-| Hoppip | Grass/Flying | 250 | wild | Lacecliff Walk (grass, 5%, Lv 9-13) |  |  |
-| Illumise | Bug | 430 | wild | Marram Down (grass (night), 10%, Lv 12-16) |  |  |
+| Hoppip | Grass/Flying | 250 | wild | Lacecliff Walk (grass, 5%, Lv 7-10) |  |  |
+| Illumise | Bug | 430 | wild | Marram Down (grass (night), 10%, Lv 9-12) |  |  |
 | Krabby | Water | 325 | wild | Ferrow's Landing (Old Rod, 30%, Lv 11-15) |  |  |
 | Kricketot (Velmoran) | Bug/Steel | 194 | wild | Windfall Row (grass, 10%, Lv 5-7) |  |  |
 | Lechonk | Normal | 254 | wild | The Ferrymen's Mile (grass, 15%, Lv 3-5) |  |  |
@@ -81,11 +81,11 @@
 | Rattata | Normal | 253 | wild | The Ferrymen's Mile (grass (night), 8%, Lv 3-5) |  |  |
 | Rolycoly | Rock | 240 | wild | The Ferrymen's Mile (grass, 3%, Lv 4-6) |  |  |
 | Rowlet | Grass/Flying | 320 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
-| Sandygast | Ghost/Ground | 320 | wild | Marram Down (grass, 2%, Lv 13-16) |  | immune |
+| Sandygast | Ghost/Ground | 320 | wild | Marram Down (grass, 2%, Lv 10-12) |  | immune |
 | Scorbunny | Fire | 310 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
 | Shinx | Electric | 263 | wild | Windfall Row (grass, 4%, Lv 5-7) |  |  |
-| Shuppet | Ghost | 295 | wild | Saltmere Tidal Sea-Cave 1F (cave, 5%, Lv 18-21) |  | immune |
-| Silicobra | Ground | 315 | wild | Marram Down (grass, 3%, Lv 13-16) |  |  |
+| Shuppet | Ghost | 295 | wild | Saltmere Tidal Sea-Cave 1F (cave, 5%, Lv 12-16) |  | immune |
+| Silicobra | Ground | 315 | wild | Marram Down (grass, 3%, Lv 10-12) |  |  |
 | Skwovet | Normal | 275 | wild | The Ferrymen's Mile (grass, 20%, Lv 3-5) |  |  |
 | Smoliv | Grass/Normal | 260 | wild | Windfall Row (grass, 12%, Lv 5-8) |  |  |
 | Snivy | Grass | 308 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
@@ -100,9 +100,9 @@
 | Totodile | Water | 314 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
 | Treecko | Grass | 310 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
 | Turtwig | Grass | 318 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
-| Volbeat | Bug | 430 | wild | Lacecliff Walk (grass (night), 10%, Lv 9-13) |  |  |
+| Volbeat | Bug | 430 | wild | Lacecliff Walk (grass (night), 10%, Lv 7-10) |  |  |
 | Wiglett | Water | 245 | wild | Ferrow's Landing (Old Rod, 20%, Lv 10-15) |  |  |
-| Woobat (Velmoran) | Poison/Psychic | 323 | wild | Saltmere Tidal Sea-Cave 1F (cave, 25%, Lv 18-21) |  |  |
+| Woobat (Velmoran) | Poison/Psychic | 323 | wild | Saltmere Tidal Sea-Cave 1F (cave, 25%, Lv 12-16) |  |  |
 | Wooloo | Normal | 270 | wild | The Ferrymen's Mile (grass, 13%, Lv 4-6) |  |  |
 | Wurmple | Bug | 195 | static | The Glassed Orchard (one-off wild battle) |  |  |
 | Yungoos | Normal | 253 | wild | The Ferrymen's Mile (grass, 9%, Lv 3-5) |  |  |

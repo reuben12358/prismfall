@@ -115,33 +115,33 @@ SE: item_get
 
 ### EV "Reid and Mina on the Pier" (Touch on quay/pier when V150 == 3 · Scene 1.3 · Replaces K1)
 ```
-(Down near the timber pier, a tall local kid in a rolled-sleeve jacket is tossing kelp pebbles for a bright-eyed Litleo.)
+(Down near the timber pier, a tall local kid in a rolled-sleeve jacket is tossing kelp pebbles for a bright-eyed Lillipup.)
 (A younger girl sits swinging her heels off a mooring bollard, watching the road.)
 [name: Mina] Reid! Look! Fresh belt clip—that's the ferry kid!
-MOVE: Reid spins around with an easy grin and jogs over, Litleo trotting at his heels.
+MOVE: Reid spins around with an easy grin and jogs over, Lillipup trotting at his heels.
 [emote: exclaim, Reid]
 [portrait: REID, happy] Hey! You made it off Edda's boat in one piece. I'm Reid—grown up two streets over.
 [name: Mina] And I'm Mina. Tell them you're already going to win the Festival, Reid.
 [portrait: REID, blush] Mina, come on—let them breathe first!
 [name: Mina] You practiced your speech in the mirror for twenty minutes.
 [portrait: REID, happy] That was—look, ignore my sister. I just registered this morning too.
-[name: Reid] Got my partner Litleo ready to roll, and I've been itching for a real first match.
+[name: Reid] Got my partner Lillipup ready to roll, and I've been itching for a real first match.
 [portrait: REID, neutral] What do you say, \PN? One-on-one, right here on the boards before we hit the road?
 [name: Mina] Go easy on them, Reid! Their shoes aren't even scuffed yet!
 [portrait: REID, happy] Hey, nobody gets better if you pull your punches. Ready? Let's see what you've got!
 
 BATTLE:
-  Trainer: RIVAL_REID, Reid, 1 (Standard: Litleo Lv 5 · Singles · Cap 25 · Loss allowed)
+  Trainer: RIVAL_REID, Reid, 1 (Standard: Lillipup Lv 5 · Singles · Cap 25 · Loss allowed)
   Field: DEFAULT
 
 (If player wins:)
   [portrait: REID, shocked] Whoa—okay! Did NOT see that coming!
-  [portrait: REID, happy] Ha! Nice work, \PN! Litleo, shake it off—you did great, buddy.
+  [portrait: REID, happy] Ha! Nice work, \PN! Lillipup, shake it off—you did great, buddy.
   [name: Mina] Wait, you lost?! You literally just told Mum you were undefeated!
   [portrait: REID, blush] I WAS undefeated! That was ten minutes ago!
   [portrait: REID, happy] Seriously though—that felt awesome. If you're that sharp on day one, this circuit's gonna be fun.
 (If player loses:)
-  [portrait: REID, happy] Yes! Nice finish, Litleo!
+  [portrait: REID, happy] Yes! Nice finish, Lillipup!
   [name: Mina] See?! Told you! Ferrow's finest, right here!
   [portrait: REID, neutral] Hey, don't sweat it—you had me sweating half the fight.
   [name: Reid] Here, let me patch your partner up quick so you're fresh for the Ferrymen's Mile.

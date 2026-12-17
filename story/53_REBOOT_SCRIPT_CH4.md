@@ -123,7 +123,7 @@ MOVE: Warden Rook sprints down from Meridian Spire's steps, jacket flaring, Roto
 (At the center of the chamber, Reid is down on one knee. Six darkened Poké Balls lie scattered at his boots.)
 (Across from him stands Ilana—not a single crease in her slate coat—her Gardevoir floating calmly beside a glowing golden slab sealed inside a brass carry-frame: Lumen's ZAP PLATE.)
 SE: Battle recall
-[portrait: REID, panic] ...No. Come on, Litleo—get up—one more hit—
+[portrait: REID, panic] ...No. Come on, Stoutland—get up—one more hit—
 [portrait: ILANA, neutral] Six. Clean sweep. Put your partner away before it actually gets hurt, boy.
 [portrait: REID, angry] Don't—you don't just walk out with—
 (Rook and you burst out of the service lift at [12, 18]!)
@@ -183,8 +183,8 @@ WAIT 18
 SE: Battle recall
 WAIT 18
 SE: Battle recall
-(Reid's last partner, Litleo, slides backward across the cobbles in front of the stunned plaza crowd.)
-[name: Mina] Reid—stop, please! Litleo can't stand up—!
+(Reid's last partner, Stoutland, slides backward across the cobbles in front of the stunned plaza crowd.)
+[name: Mina] Reid—stop, please! Stoutland can't stand up—!
 [portrait: REID, panic] ...No. No, I'm—I had four badges' worth of training—how did I not even take ONE—?!
 (Ilana steps calmly past him without once raising her voice.)
 [portrait: ILANA, neutral] You stood in the doorway. That's all it took.

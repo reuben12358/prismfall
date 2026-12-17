@@ -176,7 +176,7 @@ def concourse():
         P('REID', 'serious', 'Stay behind me, Mina! I promised I\'d hold this post!'),
         P('ILANA', 'neutral', 'Move aside, child. You are out of your depth.'),
         SE('Battle recall'), {'wait': 18}, SE('Battle recall'), {'wait': 18}, SE('Battle recall'),
-        N('Mina', "Reid—stop, please! Litleo can't stand up—!"),
+        N('Mina', "Reid—stop, please! Stoutland can't stand up—!"),
         P('REID', 'panic', "...No. No, I'm—I had four badges' worth of training—how did I not even take ONE—?!"),
         P('ILANA', 'neutral', "You stood in the doorway. That's all it took."),
         SE('Cries/MILOTIC'),
@@ -256,7 +256,7 @@ def concourse():
 # ---- 952: Plate Vault 952 (4.5 / 4.6a) ----------------------------------------------------------------------------------
 def vault():
     reid_swept = [
-        P('REID', 'panic', '...No. Come on, Litleo—get up—one more hit—'),
+        P('REID', 'panic', '...No. Come on, Stoutland—get up—one more hit—'),
         P('ILANA', 'neutral', 'Six. Clean sweep. Put your partner away before it actually gets hurt, boy.'),
         P('REID', 'angry', "Don't—you don't just walk out with—"),
         P('ROOK', 'angry', 'Reid! Get back behind the pillar!'),
