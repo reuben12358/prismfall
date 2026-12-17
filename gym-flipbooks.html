@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Pokémon Prismfall — 19 Gym Leaders Side-by-Side 16-Page Flipbook Studio</title>
+<title>Pokémon Prismfall — 19 Gym Leaders Flipbook Studio (Wave 2 Rethink + 12 Locked)</title>
 <style>
   :root {
     --bg:#0a0e17; --panel:#111827; --panel2:#182236; --border:#273552;
     --text:#eef2ff; --muted:#94a3b8; --gold:#f5c451; --green:#22c55e;
-    --cyan:#38bdf8; --purple:#a855f7; --amber:#f59e0b; --rose:#f43f5e;
+    --cyan:#38bdf8; --purple:#a855f7; --amber:#f59e0b;
   }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
@@ -19,6 +19,7 @@
   .back { text-decoration:none; color:var(--cyan); font-weight:700; font-size:13px; padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--panel); }
   .back:hover { border-color:var(--cyan); }
   .pill { font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:999px; background:rgba(168,85,247,.18); border:1px solid rgba(168,85,247,.5); color:#e9d5ff; }
+  .pill.green { background:rgba(34,197,94,.16); border-color:rgba(34,197,94,.5); color:#86efac; }
   .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   .btn { cursor:pointer; border:none; border-radius:8px; padding:8px 13px; font-weight:800; font-size:12.5px; background:var(--gold); color:#0f172a; }
   .btn:hover { filter:brightness(1.08); }
@@ -26,12 +27,13 @@
   .btn.sec:hover { border-color:var(--cyan); }
   .filters { max-width:1380px; margin:10px auto 0; display:flex; gap:6px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
   .fgrp { display:flex; gap:6px; flex-wrap:wrap; }
-  .flt { cursor:pointer; border:1px solid var(--border); background:var(--panel); color:var(--muted); padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .flt { cursor:pointer; border:1px solid var(--border); background:var(--panel); color:var(--muted); padding:5px 11px; border-radius:999px; font-size:12px; font-weight:700; }
   .flt.active { border-color:var(--cyan); color:var(--cyan); background:rgba(56,189,248,.12); }
   main { max-width:1380px; margin:0 auto; padding:18px 18px 90px; display:flex; flex-direction:column; gap:18px; }
-  .banner { background:linear-gradient(135deg,rgba(168,85,247,.14),rgba(56,189,248,.12)); border:1px solid rgba(168,85,247,.4); border-radius:12px; padding:13px 16px; font-size:13.5px; color:#e2e8f0; }
+  .banner { background:linear-gradient(135deg,rgba(168,85,247,.14),rgba(34,197,94,.10)); border:1px solid rgba(168,85,247,.45); border-radius:12px; padding:13px 16px; font-size:13.5px; color:#e2e8f0; }
   .leader-card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; }
   .leader-card.picked { border-color:rgba(34,197,94,.7); box-shadow:0 0 0 1px rgba(34,197,94,.2) inset; }
+  .leader-card.locked-card { border-color:rgba(34,197,94,.45); background:linear-gradient(135deg,#0f1a24,#111827); }
   .lhead { display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:space-between; }
   .lmeta { display:flex; align-items:center; gap:12px; }
   .lmeta img.port { width:56px; height:56px; image-rendering:pixelated; border-radius:8px; border:1px solid var(--border); background:#172033; }
@@ -41,6 +43,7 @@
   .compare-grid { display:grid; grid-template-columns:repeat(4,minmax(220px,1fr)); gap:12px; }
   @media (max-width:1050px) { .compare-grid { grid-template-columns:repeat(2,1fr); } }
   @media (max-width:600px) { .compare-grid { grid-template-columns:1fr; } }
+  .locked-row { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
   .slot { background:var(--panel2); border:2px solid var(--border); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px; transition:border-color .15s; }
   .slot.cur { border-color:#334155; }
   .slot.b2w2 { border-color:rgba(56,189,248,.45); }
@@ -51,7 +54,7 @@
   .slot.b2w2 .stag { color:var(--cyan); }
   .slot.orig .stag { color:#d8b4fe; }
   .stitle { font-size:14px; font-weight:800; color:#fff; }
-  .sdesc { font-size:12px; color:#cbd5e1; margin:0; min-height:46px; }
+  .sdesc { font-size:12px; color:#cbd5e1; margin:0; min-height:48px; }
   .stage {
     background-image:
       linear-gradient(45deg, #1b2436 25%, transparent 25%),
@@ -82,27 +85,29 @@
   <div class="top">
     <div class="brand">
       <a class="back" href="index.html">← Hub</a>
-      <h1>19 Gym Leaders — Side-by-Side 16-Page Flipbook Studio</h1>
-      <span class="pill" id="statsPill">Loading 57 flipbooks…</span>
+      <h1>19 Gym Leaders — Flipbook Studio (Wave 2 Rethink)</h1>
+      <span class="pill green">🔒 12/19 Locked on main</span>
+      <span class="pill" id="statsPill">Loading Wave 2…</span>
     </div>
     <div class="actions">
       <button class="btn sec" onclick="restartAll()">🔄 Sync-Restart All Loops</button>
-      <button class="btn" onclick="copyReport()">📋 Copy Winner Picks (Markdown)</button>
+      <button class="btn" onclick="copyReport()">📋 Copy Wave 2 Picks (Markdown)</button>
     </div>
   </div>
   <div class="filters">
     <div class="fgrp">
-      <button class="flt active" data-f="all" onclick="setFilter('all')">All 19 Leaders</button>
-      <button class="flt" data-f="unpicked" onclick="setFilter('unpicked')">Needs Pick</button>
-      <button class="flt" data-f="picked" onclick="setFilter('picked')">✅ Picked</button>
+      <button class="flt active" data-f="wave2" onclick="setFilter('wave2')">🔄 7 Rethink Wave 2 (Needs Pick)</button>
+      <button class="flt" data-f="locked" onclick="setFilter('locked')">🔒 12 Approved &amp; Locked</button>
+      <button class="flt" data-f="all" onclick="setFilter('all')">All 19 Leaders</button>
     </div>
-    <span style="font-size:12px;color:#94a3b8;">🛡️ Preview-only showcase — zero locked <code>main</code> Gym Leaders touched until you pick winners! Click any sprite to zoom 2× (320×320).</span>
+    <span style="font-size:12px;color:#94a3b8;">✨ Anti-Jitter Wave 2: planted boots (<code>&lt;=1.2px</code>), unhurried Gen-5 holds, one focal gesture, zero clutter. Click any sprite to zoom 2×.</span>
   </div>
 </header>
 
 <main id="main">
   <div class="banner">
-    <strong>57 Museum-Grade True 16-Page Flipbooks (19 Gym Leaders × 2 Lore-Matched B2W2 Ties + 1 Completely Independent Original Lore Concept)</strong> — Every single strip passed independent Art-Director Visual QA (<code>exact2x=True</code>, <code>semi=0</code>, curated <code>&lt;=18</code> CIE Lab Gen-5 palettes, zero Python stick-arms, zero shortcuts). Compare <strong>Current on main</strong> vs <strong>B2W2 Choice #1</strong> vs <strong>B2W2 Choice #2</strong> vs <strong>100% Independent Original Lore</strong> side-by-side and pick your winners!
+    <strong>Wave 2 Rethink — 7 Remaining Gym Leaders (21 Brand-New Calm, Grounded 16-Page Flipbooks):</strong>
+    All <strong>12/19</strong> leaders you approved are already promoted &amp; locked on <code>main</code>. Below are completely re-imagined, unhurried, rock-steady replacements for <strong>Dorian, Tamsin, Marisol, Sahar, Juno, Odessa &amp; Sigrun</strong> — engineered with lower-body boot lock (<code>0.2–1.0px</code>), smooth progressive holds, and zero frantic jitter!
   </div>
   <div id="list"></div>
 </main>
@@ -111,12 +116,12 @@
   <img id="modalImg" src="" alt="" />
   <div class="cap" id="modalCap"></div>
 </div>
-<div class="toast" id="toast">Copied Gym Leader Winner Picks to clipboard!</div>
+<div class="toast" id="toast">Copied Wave 2 Winner Picks to clipboard!</div>
 
 <script>
-const STORE_KEY = "pf_gym_flipbooks_v1_picks";
+const STORE_KEY = "pf_gym_flipbooks_v2_picks";
 let DATA = null;
-let FILTER = "all";
+let FILTER = "wave2";
 let PICKS = {};
 try { PICKS = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e) { PICKS = {}; }
 
@@ -153,106 +158,104 @@ function restartAll() {
 }
 function updateStats() {
   if (!DATA) return;
-  const total = DATA.leaders.length;
-  const picked = DATA.leaders.filter(l => getPick(l.id).choice).length;
-  document.getElementById("statsPill").textContent = `57 Flipbooks · ✅ ${picked} / ${total} Leaders Picked`;
+  const w2 = DATA.leaders.filter(l => !l.locked);
+  const picked = w2.filter(l => getPick(l.id).choice).length;
+  document.getElementById("statsPill").textContent = `🔄 Wave 2: ${picked} / ${w2.length} Picked`;
 }
+
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function escJs(s) { return String(s || "").replace(/\\/g,"\\\\").replace(/'/g,"\\'"); }
 
 function render() {
   if (!DATA) return;
   const list = document.getElementById("list");
   const rows = DATA.leaders.filter(l => {
-    const has = !!getPick(l.id).choice;
-    if (FILTER === "picked") return has;
-    if (FILTER === "unpicked") return !has;
+    if (FILTER === "wave2") return !l.locked;
+    if (FILTER === "locked") return l.locked;
     return true;
   });
   list.innerHTML = rows.map(l => {
+    if (l.locked) {
+      return `
+        <section class="leader-card locked-card">
+          <div class="lhead">
+            <div class="lmeta">
+              ${l.portrait ? `<img class="port" src="${l.portrait}" alt="${esc(l.name)}" />` : ""}
+              <div>
+                <h2>#${l.num} ${esc(l.name)} <span style="color:#86efac;font-size:13px;">· 🔒 APPROVED &amp; LOCKED ON MAIN</span></h2>
+                <div class="sub">${esc(l.type)} · ${esc(l.locked_label)}</div>
+              </div>
+            </div>
+            <div class="stage" style="padding:6px;" onclick="zoom('${l.current}', '${escJs(l.name + ' — Locked on main')}')">
+              <img src="${l.current}" alt="${esc(l.name)}" style="width:112px;height:112px;" />
+            </div>
+          </div>
+        </section>`;
+    }
     const p = getPick(l.id);
-    const b1 = l.b2w2[0];
-    const b2 = l.b2w2[1];
+    const slots = [
+      { cls:"cur", tag:"Current on main", badge:"Baseline", title:"Active Sprite on main", desc:"Unchanged main-branch animation (click to keep current if preferred).", img:l.current, val:"KEEP_CURRENT" },
+      ...l.b2w2.map((b, idx) => ({
+        cls:"b2w2", tag:`Wave 2 · B2W2 Choice #${idx+1}`, badge:"16-Page Flipbook", title:b.label, desc:b.why, img:b.apng, val:b.key
+      })),
+      { cls:"orig", tag:"Wave 2 · Original Lore v2", badge:"Calm & Grounded", title:l.orig.title, desc:l.orig.desc, img:l.orig.apng, val:"ORIGINAL_V2" }
+    ];
     return `
-      <section class="leader-card ${p.choice?'picked':''}">
+      <section class="leader-card ${p.choice ? 'picked' : ''}">
         <div class="lhead">
           <div class="lmeta">
-            ${l.portrait ? `<img class="port" src="${l.portrait}" alt="${l.name}" />` : ""}
+            ${l.portrait ? `<img class="port" src="${l.portrait}" alt="${esc(l.name)}" />` : ""}
             <div>
-              <h2>#${l.num} ${l.name} <span style="color:#94a3b8;font-weight:600;font-size:14px;">(${l.id})</span></h2>
-              <div class="sub">${l.type} Warden · Age ${l.age}</div>
+              <h2>#${l.num} ${esc(l.name)}</h2>
+              <div class="sub">${esc(l.type)} · ${esc(l.age)} · <code>${esc(l.id)}</code></div>
             </div>
           </div>
-          <div style="font-size:12px;font-weight:800;color:${p.choice?'#86efac':'#94a3b8'};">
-            ${p.choice ? '✅ Selected: ' + p.choice : 'Awaiting Pick'}
-          </div>
+          <span class="pill" style="${p.choice ? 'background:rgba(34,197,94,.2);border-color:#22c55e;color:#86efac;' : ''}">
+            ${p.choice ? '✅ Winner: ' + esc(p.choice) : '⏳ Needs Wave 2 Pick'}
+          </span>
         </div>
-        <p class="lore">${l.lore}</p>
+        <p class="lore">${esc(l.lore)}</p>
         <div class="compare-grid">
-          <div class="slot cur ${p.choice==='KEEP_CURRENT'?'winner':''}">
-            <div class="stag"><span>Current on main</span><span>ACTIVE</span></div>
-            <div class="stitle">Current Approved</div>
-            <p class="sdesc">Currently installed on <code>main</code> (kept untouched until you pick a replacement).</p>
-            <div class="stage" onclick="zoom('${l.current}','${l.name} — Current on main')">
-              <img src="${l.current}" alt="Current" loading="lazy" />
-            </div>
-            <button class="pick-btn" onclick="choose('${l.id}','KEEP_CURRENT')">${p.choice==='KEEP_CURRENT'?'✅ Keeping Current':'Keep Current'}</button>
-          </div>
-
-          <div class="slot b2w2 ${p.choice===b1.key?'winner':''}">
-            <div class="stag"><span>B2W2 Choice #1</span><span>16p FLIPBOOK</span></div>
-            <div class="stitle">${b1.label}</div>
-            <p class="sdesc">${b1.why}</p>
-            <div class="stage" onclick="zoom('${b1.apng}','${l.name} — ${b1.label}')">
-              <img src="${b1.apng}" alt="${b1.label}" loading="lazy" />
-            </div>
-            <button class="pick-btn" onclick="choose('${l.id}','${b1.key}')">${p.choice===b1.key?'✅ Picked '+b1.label:'Pick '+b1.label}</button>
-          </div>
-
-          <div class="slot b2w2 ${p.choice===b2.key?'winner':''}">
-            <div class="stag"><span>B2W2 Tie Choice #2</span><span>16p FLIPBOOK</span></div>
-            <div class="stitle">${b2.label}</div>
-            <p class="sdesc">${b2.why}</p>
-            <div class="stage" onclick="zoom('${b2.apng}','${l.name} — ${b2.label}')">
-              <img src="${b2.apng}" alt="${b2.label}" loading="lazy" />
-            </div>
-            <button class="pick-btn" onclick="choose('${l.id}','${b2.key}')">${p.choice===b2.key?'✅ Picked '+b2.label:'Pick '+b2.label}</button>
-          </div>
-
-          <div class="slot orig ${p.choice==='ORIGINAL'?'winner':''}">
-            <div class="stag"><span>100% Independent Original</span><span>16p FLIPBOOK</span></div>
-            <div class="stitle">★ ${l.orig.title}</div>
-            <p class="sdesc">${l.orig.desc}</p>
-            <div class="stage" onclick="zoom('${l.orig.apng}','${l.name} — Original: ${l.orig.title}')">
-              <img src="${l.orig.apng}" alt="Original" loading="lazy" />
-            </div>
-            <button class="pick-btn" onclick="choose('${l.id}','ORIGINAL')">${p.choice==='ORIGINAL'?'✅ Picked Original Lore':'★ Pick Original Lore'}</button>
-          </div>
+          ${slots.map(s => `
+            <div class="slot ${s.cls} ${p.choice === s.val ? 'winner' : ''}">
+              <div class="stag"><span>${esc(s.tag)}</span><span>${esc(s.badge)}</span></div>
+              <div class="stitle">${esc(s.title)}</div>
+              <div class="stage" onclick="zoom('${s.img}', '${escJs(l.name + ' — ' + s.title)}')">
+                <img src="${s.img}" alt="${esc(s.title)}" />
+              </div>
+              <p class="sdesc">${esc(s.desc)}</p>
+              <button class="pick-btn" onclick="choose('${l.id}', '${s.val}')">
+                ${p.choice === s.val ? '✅ Selected Winner' : 'Select This Animation'}
+              </button>
+            </div>`).join("")}
         </div>
-        <textarea placeholder="Optional tweaks or notes for ${l.name}…" oninput="setNote('${l.id}', this.value)">${(p.note||'').replace(/</g,'&lt;')}</textarea>
+        <textarea placeholder="Optional notes or tweak requests for ${esc(l.name)}…" oninput="setNote('${l.id}', this.value)">${esc(p.note)}</textarea>
       </section>`;
   }).join("");
+  updateStats();
 }
 
 function copyReport() {
-  const lines = ["# Pokémon Prismfall — 19 Gym Leaders Flipbook Picks", ""];
-  let count = 0;
-  DATA.leaders.forEach(l => {
+  if (!DATA) return;
+  const lines = ["# Pokémon Prismfall — Gym Leaders Wave 2 Rethink Picks", ""];
+  DATA.leaders.filter(l => !l.locked).forEach(l => {
     const p = getPick(l.id);
-    if (!p.choice && !(p.note && p.note.trim())) return;
-    count++;
-    const nt = (p.note && p.note.trim()) ? ` — ${p.note.trim()}` : "";
-    lines.push(`- **#${l.num} ${l.name} (\`${l.id}\`)**: **${p.choice || "NOTE"}**${nt}`);
+    if (p.choice || p.note) {
+      const nt = p.note ? ` — ${p.note}` : "";
+      lines.push(`- **#${l.num} ${l.name} (\`${l.id}\`)**: **${p.choice || "NOTE"}**${nt}`);
+    }
   });
-  if (!count) lines.push("_(No picks recorded yet.)_");
+  if (lines.length === 2) lines.push("_No Wave 2 picks selected yet._");
   navigator.clipboard.writeText(lines.join("\n")).then(() => {
     const t = document.getElementById("toast");
     t.style.display = "block";
-    setTimeout(() => t.style.display = "none", 2400);
+    setTimeout(() => t.style.display = "none", 2600);
   });
 }
 
-fetch("media/gym_flipbooks_v1/data.json?v=" + Date.now())
+fetch("media/gym_flipbooks_v2/data.json?v=" + Date.now())
   .then(r => r.json())
-  .then(d => { DATA = d; updateStats(); render(); });
+  .then(d => { DATA = d; render(); });
 </script>
 </body>
 </html>

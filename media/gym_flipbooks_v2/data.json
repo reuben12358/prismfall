@@ -1,0 +1,391 @@
+{
+  "leaders": [
+    {
+      "num": 1,
+      "id": "LEADER_KAITO",
+      "name": "Kaito Ren",
+      "type": "Fighting",
+      "age": 39,
+      "lore": "Ex-Wardguard Captain, jaw burn-scar, training wraps always on, laconic and fiercely honorable ('Stand up. Again.'), Ace Sawk / Mega Lucario.",
+      "locked": true,
+      "locked_label": "ORIGINAL \u2014 Wrap-Tighten & Cedar-Dojo Guard",
+      "portrait": "media/gym_flipbooks_v2/portraits/KAITO.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_KAITO.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 2,
+      "id": "LEADER_DORIAN",
+      "name": "Dorian Pell",
+      "type": "Normal",
+      "age": 56,
+      "lore": "Velvet-coated former matinee idol with a silver-topped cane and booming laugh; runs Saltmere Playhouse, Ace Meloetta.",
+      "locked": false,
+      "locked_label": "",
+      "portrait": "media/gym_flipbooks_v2/portraits/DORIAN.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_DORIAN.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Alder",
+          "label": "B2W2 Alder (Wave 2)",
+          "why": "Warm, booming veteran presence with broad, grounded elder arms-wide poise and zero foppish jitter.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_DORIAN__B2W2_Alder.png"
+        },
+        {
+          "key": "B2W2_Giovanni",
+          "label": "B2W2 Giovanni (Wave 2)",
+          "why": "Commanding theatrical stillness \u2014 crisp aristocratic coat-poise and unhurried presence fitting a stage icon.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_DORIAN__B2W2_Giovanni.png"
+        }
+      ],
+      "orig": {
+        "title": "Measured Cane-Tap & Warm Curtain-Call Nod (v2)",
+        "desc": "Rock-solid planted boots (<=1px drift): calm poised idle (F00-F03), one unhurried silver-cane tap to the stage floor with a warm chin-nod & velvet lapel sheen (F05-F10 held cleanly), smooth settle (F11-F15). Zero cane-spinning or jitter.",
+        "apng": "media/gym_flipbooks_v2/orig/LEADER_DORIAN__ORIGINAL_V2.png"
+      }
+    },
+    {
+      "num": 3,
+      "id": "LEADER_TAMSIN",
+      "name": "Tamsin Loom",
+      "type": "Bug",
+      "age": 19,
+      "lore": "Briarwick Loomhouse weaver; ink-stained fingers, measuring tape around neck, grandmother's moth-wing shawl; anxious perfectionist who turns fierce for her weavers, Ace Leavanny.",
+      "locked": false,
+      "locked_label": "",
+      "portrait": "media/gym_flipbooks_v2/portraits/TAMSIN.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_TAMSIN.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Shauntal",
+          "label": "B2W2 Shauntal (Wave 2)",
+          "why": "Quiet, studious craftsperson poise with ink-stained precision and zero frantic foot movement.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_TAMSIN__B2W2_Shauntal.png"
+        },
+        {
+          "key": "B2W2_Caitlin",
+          "label": "B2W2 Caitlin (Wave 2)",
+          "why": "Serene, unhurried drift of her grandmother's moth-wing shawl \u2014 calm and dignified with zero jerk.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_TAMSIN__B2W2_Caitlin.png"
+        }
+      ],
+      "orig": {
+        "title": "Quiet Silk-Thread Draw & Resolved Glance (v2)",
+        "desc": "Planted feet, calm poised idle (F00-F04), smoothly draws a single shimmering golden silk thread between fingers (F05-F09 held cleanly) as her gaze sharpens with guild-leader resolve, gently lowers hand (F10-F15).",
+        "apng": "media/gym_flipbooks_v2/orig/LEADER_TAMSIN__ORIGINAL_V2.png"
+      }
+    },
+    {
+      "num": 4,
+      "id": "LEADER_MARISOL",
+      "name": "Marisol Reyes",
+      "type": "Water",
+      "age": 34,
+      "lore": "Broad-shouldered Ebbmouth elected dock-Warden with rolled sleeves, union pin, and foghorn laugh; raised Ace Gyarados from a laughed-at Magikarp.",
+      "locked": false,
+      "locked_label": "",
+      "portrait": "media/gym_flipbooks_v2/portraits/MARISOL.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_MARISOL.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Lt_Surge",
+          "label": "B2W2 Lt. Surge (Wave 2)",
+          "why": "Broad-shouldered, planted-boots powerhouse swagger \u2014 zero sliding feet, pure dock-Warden authority.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_MARISOL__B2W2_Lt_Surge.png"
+        },
+        {
+          "key": "B2W2_Byron",
+          "label": "B2W2 Byron (Wave 2)",
+          "why": "Hearty working-class union veteran stance \u2014 grounded chest-out laugh and rock-steady boots.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_MARISOL__B2W2_Byron.png"
+        }
+      ],
+      "orig": {
+        "title": "Sleeve-Roll & Steady Sea-Captain Grin (v2)",
+        "desc": "Boots planted wide on the dock (<=1px span): calm idle (F00-F03), smoothly tugs one rolled-up sleeve tighter over her forearm with a warm sea-captain grin (F05-F10 held cleanly), settles hands on hips (F11-F15). Zero swinging ropes or foot-slide.",
+        "apng": "media/gym_flipbooks_v2/orig/LEADER_MARISOL__ORIGINAL_V2.png"
+      }
+    },
+    {
+      "num": 5,
+      "id": "LEADER_ROOK",
+      "name": "Rook Calder",
+      "type": "Electric",
+      "age": 20,
+      "lore": "Bleached undercut, holo-jacket, prankster Rotom camera-drone; Lumen's livestream celebrity Warden who turns the cameras off after Dex is shattered.",
+      "locked": true,
+      "locked_label": "KEEP_CURRENT (Locked on main)",
+      "portrait": "media/gym_flipbooks_v2/portraits/ROOK.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_ROOK.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 6,
+      "id": "LEADER_SAHAR",
+      "name": "Sahar Ostrand",
+      "type": "Ground",
+      "age": 58,
+      "lore": "Dry-humored Duneholt archaeologist in sand-colored keffiyeh and wire spectacles; runs Fossil Dig Lab and deciphers ancient Unown murals, Ace Claydol.",
+      "locked": false,
+      "locked_label": "",
+      "portrait": "media/gym_flipbooks_v2/portraits/SAHAR.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_SAHAR.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Cheren",
+          "label": "B2W2 Cheren (Wave 2)",
+          "why": "Iconic calm glasses-push adjustment \u2014 tailor-made for a dry-humored bespectacled desert archaeologist.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_SAHAR__B2W2_Cheren.png"
+        },
+        {
+          "key": "B2W2_Colress",
+          "label": "B2W2 Colress (Wave 2)",
+          "why": "Measured analytical scholar gesture \u2014 sharp, crisp, unmistakable motion without any twitchiness.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_SAHAR__B2W2_Colress.png"
+        }
+      ],
+      "orig": {
+        "title": "Spectacle-Bridge Push & Dust-Brush Glance (v2)",
+        "desc": "Clear, readable two-beat scholar motion: planted desert boots, calmly pushes wire spectacles up her nose with a crisp 2-frame glint (F04-F07), gives one dry measured brush of sand off her cuff/tool (F08-F11), settles smoothly (F12-F15).",
+        "apng": "media/gym_flipbooks_v2/orig/LEADER_SAHAR__ORIGINAL_V2.png"
+      }
+    },
+    {
+      "num": 7,
+      "id": "LEADER_CORVIN",
+      "name": "Corvin Mott",
+      "type": "Poison",
+      "age": 41,
+      "lore": "Gaunt Mirefen apothecary-Warden in oilcloth coat and plague-doctor half-mask; sardonic, wickedly funny, exhausted healer of the Quiet Ward, Ace Toxapex.",
+      "locked": true,
+      "locked_label": "ORIGINAL \u2014 Apothecary Vial Swirl & Toxic-Mist Uncork",
+      "portrait": "media/gym_flipbooks_v2/portraits/CORVIN.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_CORVIN.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 8,
+      "id": "LEADER_BRANN",
+      "name": "Brann Holloway",
+      "type": "Fire",
+      "age": 63,
+      "lore": "Giant booming Cindervault forge-master with braided beard and anvil hands; Valen's oldest friend and 'the Sovereign's Hand', Ace Coalossal.",
+      "locked": true,
+      "locked_label": "ORIGINAL \u2014 Anvil-Hands Clap & Forge-Cinder Burst",
+      "portrait": "media/gym_flipbooks_v2/portraits/BRANN.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_BRANN.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 9,
+      "id": "LEADER_JUNO",
+      "name": "Juno Hale",
+      "type": "Grass",
+      "age": 15,
+      "lore": "Warm freckled assistant with Aunt Elin's Ever-Bloom wreath, gardening gloves clipped to sash, seed-packet satchel, gentle heartfelt courage.",
+      "locked": false,
+      "locked_label": "",
+      "portrait": "media/gym_flipbooks_v2/portraits/JUNO.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_JUNO.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Erika",
+          "label": "B2W2 Erika (Wave 2)",
+          "why": "Serene, gentle Grass-Warden botanical poise with strictly foot-locked calm grace.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_JUNO__B2W2_Erika.png"
+        },
+        {
+          "key": "B2W2_Hilda",
+          "label": "B2W2 Hilda (Wave 2)",
+          "why": "Warm, earnest, grounded heartfelt resolve \u2014 lively without any 19px jumping or frantic bounce.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_JUNO__B2W2_Hilda.png"
+        }
+      ],
+      "orig": {
+        "title": "Gentle Wreath-Cradle & Soft Warm Smile (v2)",
+        "desc": "Completely grounded boots (<=1px): calm idle (F00-F04), tenderly lifts one gloved hand to steady Aunt Elin's Ever-Bloom flower wreath at her collarbone as a single tiny leaf drifts calmly past (F05-F10 held smoothly), lowers hand smiling (F11-F15).",
+        "apng": "media/gym_flipbooks_v2/orig/LEADER_JUNO__ORIGINAL_V2.png"
+      }
+    },
+    {
+      "num": 10,
+      "id": "LEADER_ANJA",
+      "name": "Anja Sorrel",
+      "type": "Ice",
+      "age": 46,
+      "lore": "Blunt, dry-witted Rimeholt matriarch in heavy Mamoswine-hide coat; protective northern elder, Ace Mamoswine.",
+      "locked": true,
+      "locked_label": "B2W2_Pryce (Locked on main)",
+      "portrait": "media/gym_flipbooks_v2/portraits/ANJA.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_ANJA.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 11,
+      "id": "LEADER_ODESSA",
+      "name": "Odessa Gale",
+      "type": "Flying",
+      "age": 27,
+      "lore": "Aviator goggles, eyebrow scar, reckless grin; Captain of Skyreach's Corviknight courier guild, smuggles refugees & broadcasts the Larch Papers.",
+      "locked": false,
+      "locked_label": "",
+      "portrait": "media/gym_flipbooks_v2/portraits/ODESSA.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_ODESSA.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Blue",
+          "label": "B2W2 Blue (Wave 2)",
+          "why": "Effortless, cool ace-pilot smirk and casual hand flick \u2014 rock-steady boots, zero frantic snapping.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_ODESSA__B2W2_Blue.png"
+        },
+        {
+          "key": "B2W2_Volkner",
+          "label": "B2W2 Volkner (Wave 2)",
+          "why": "Unhurried veteran jacket-collar cool with relaxed confidence \u2014 smooth, readable, zero jitter.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_ODESSA__B2W2_Volkner.png"
+        }
+      ],
+      "orig": {
+        "title": "Goggle-Strap Thumb-Hook & Easy Tailwind Grin (v2)",
+        "desc": "Planted flight stance (<=1px): scarf tails flutter in a slow steady 16-frame wave while she calmly hooks one gloved thumb onto her forehead goggles and tilts her chin with an easy reckless grin (F05-F10 held cleanly), relaxes smoothly (F11-F15).",
+        "apng": "media/gym_flipbooks_v2/orig/LEADER_ODESSA__ORIGINAL_V2.png"
+      }
+    },
+    {
+      "num": 12,
+      "id": "LEADER_ILSA",
+      "name": "Ilsa Marr",
+      "type": "Psychic",
+      "age": 31,
+      "lore": "Provost of Lucent Athenaeum; silver-blonde hair pinned with pencil, thick noise-cancelling earmuffs (involuntary telepath), Valen's estranged daughter, Ace Hatterene.",
+      "locked": true,
+      "locked_label": "ORIGINAL \u2014 Earmuff Lift-Pulse & Levitating Archive",
+      "portrait": "media/gym_flipbooks_v2/portraits/ILSA.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_ILSA.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 13,
+      "id": "LEADER_BASTIAN",
+      "name": "Bastian Ore",
+      "type": "Rock",
+      "age": 74,
+      "lore": "Oldest Warden alive; stooped, brass miner's lamp, clay pipe, enormous hands, selectively half-deaf sanctuary keeper of Cragholm, Ace Mega Aerodactyl 'Amber'.",
+      "locked": true,
+      "locked_label": "B2W2_Wattson (Promoted & Locked)",
+      "portrait": "media/gym_flipbooks_v2/portraits/BASTIAN.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_BASTIAN.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 14,
+      "id": "LEADER_YSOLDE",
+      "name": "Ysolde Ashgrave",
+      "type": "Ghost",
+      "age": 37,
+      "lore": "Gravenmoor Hollow Cathedral keeper; layered black lace, veil, ever-lit spirit lantern, quiet unbreakable warmth, Ace Chandelure.",
+      "locked": true,
+      "locked_label": "ORIGINAL \u2014 Spirit-Lantern Lift & Violet Veil-Glow",
+      "portrait": "media/gym_flipbooks_v2/portraits/YSOLDE.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_YSOLDE.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 15,
+      "id": "LEADER_MAGNUS",
+      "name": "Magnus Strade",
+      "type": "Steel",
+      "age": 52,
+      "lore": "Cogsworth Foundry engineer; grey waistcoat, pocket watch, self-engineered steel prosthetic left hand, utilitarian precision, Ace Mega Metagross.",
+      "locked": true,
+      "locked_label": "B2W2_Steven (Promoted & Locked)",
+      "portrait": "media/gym_flipbooks_v2/portraits/MAGNUS.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_MAGNUS.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 16,
+      "id": "LEADER_NYX",
+      "name": "Nyx Calloway",
+      "type": "Dark",
+      "age": 33,
+      "lore": "Silky, amused undercity queen of the Moon Market in velvet, smoke, and a crescent-moon earring; sharp ex-partner of Odessa Gale, Ace Zoroark.",
+      "locked": true,
+      "locked_label": "B2W2_Shadow_Triad (Locked on main)",
+      "portrait": "media/gym_flipbooks_v2/portraits/NYX.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_NYX.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 17,
+      "id": "LEADER_CELESTINE",
+      "name": "Celestine Aubade",
+      "type": "Fairy",
+      "age": 61,
+      "lore": "Looks 20, is 61; barefoot in moth-silk twilight robes with dusk-blooming flowers; bound by Gloaming's oath so she cannot lie, Ace Sylveon / Mimikyu.",
+      "locked": true,
+      "locked_label": "ORIGINAL \u2014 Barefoot Twilight Hover & Dusk-Blossom Chime",
+      "portrait": "media/gym_flipbooks_v2/portraits/CELESTINE.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_CELESTINE.png",
+      "b2w2": [],
+      "orig": null
+    },
+    {
+      "num": 18,
+      "id": "LEADER_SIGRUN",
+      "name": "Sigrun Ashfall",
+      "type": "Dragon",
+      "age": 29,
+      "lore": "Burn-scarred left cheek, braided crown of red hair, lacquered dragonhide; Dominar Hrothgar's estranged daughter & Valen's prot\u00e9g\u00e9, Ace Mega Salamence.",
+      "locked": false,
+      "locked_label": "",
+      "portrait": "media/gym_flipbooks_v2/portraits/SIGRUN.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_SIGRUN.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Drayden",
+          "label": "B2W2 Drayden (Wave 2)",
+          "why": "Immovable apex Dragon-Master iron stance \u2014 zero showy cape-whipping, pure monumental gravitas.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_SIGRUN__B2W2_Drayden.png"
+        },
+        {
+          "key": "B2W2_Brycen",
+          "label": "B2W2 Brycen (Wave 2)",
+          "why": "Ice-cold northern warrior focus \u2014 measured breath and razor-disciplined martial stillness.",
+          "apng": "media/gym_flipbooks_v2/b2w2/LEADER_SIGRUN__B2W2_Brycen.png"
+        }
+      ],
+      "orig": {
+        "title": "Iron Gauntlet-Clasp & Slow Dragonhide Mantle (v2)",
+        "desc": "Immovable armored boots (<=0.8px): slow deep steady breath (F00-F04), deliberately raises her lacquered dragonhide gauntlet across her chest in a slow heavy oath-clasp while her red braid shifts 1-2px (F05-F10 held with monumental stillness), lowers smoothly (F11-F15).",
+        "apng": "media/gym_flipbooks_v2/orig/LEADER_SIGRUN__ORIGINAL_V2.png"
+      }
+    },
+    {
+      "num": 19,
+      "id": "LEADER_ROWAN",
+      "name": "Rowan Ashby",
+      "type": "Grass (Former)",
+      "age": 48,
+      "lore": "Juno's uncle & grief-stricken former Verdance Warden carrying white lilies for his Fixed wife Elin (the Bride Tree).",
+      "locked": true,
+      "locked_label": "ORIGINAL \u2014 White-Lily Vigil & Falling Petal",
+      "portrait": "media/gym_flipbooks_v2/portraits/ROWAN.png",
+      "current": "media/gym_flipbooks_v2/cur/LEADER_ROWAN.png",
+      "b2w2": [],
+      "orig": null
+    }
+  ],
+  "wave2_count": 7,
+  "locked_count": 12
+}
