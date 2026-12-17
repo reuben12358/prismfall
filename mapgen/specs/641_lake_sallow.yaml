@@ -365,4 +365,27 @@ events:
       var: [CH8_STEP, 2]
   at: [0, 0]
   story: ch8
+- type: event
+  name: 'RB Octave #3 (Sulfur)'
+  at: [18, 27]
+  pages:
+  - commands:
+    - if: pfm?(:rb_octave3_done)
+      then: ['Octave Singer (Sulfur): Your Fire Stone is banked with our sixth voice. Keep the melody alive!']
+      else:
+      - 'Octave Singer (Sulfur): Feel the sulfur steam? Match my Flareon''s heat on the basin!'
+      - choices: [Accept the Sulfur test., Later.]
+        branches:
+        - - if: Prismfall::Reboot.wild_pair([[:FLAREON, 51, 0]], :SUPERHEATED)
+            then:
+            - 'Octave Singer (Sulfur): White-hot rhythm! I''ve banked a Fire Stone for the Octave''s gift Eevee.'
+            - {script: 'Prismfall::Reboot.octave_bank(3, :FIRESTONE)'}
+            - {script: 'pfm_set(:rb_octave3_done)'}
+            else: ['Octave Singer (Sulfur): Too much heat today—catch your breath and try again.']
+        - []
+        cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: OCTAVE_SINGER, dir: down}
+  story: reboot_ch7
 raw: data/raw/641.npy

@@ -1,17 +1,2 @@
 # map_id<TAB>TrainerBattle.start arguments used by generated events (must exist in PBS trainers)
-524	:AROMALADY, "Petra"
-524	:BUGCATCHER, "Reed"
-524	:BUGCATCHER, "Tobin"
-524	:CAMPER, "Bram"
-524	:TWINS, "Mo & Jo"
-602	:CAMPER, "Garth"
-602	:GENTLEMAN, "Aldous"
-602	:LASS, "Wynne"
-661	:CRUSHGIRL, "Kerra"
-661	:ENGINEER, "Jory"
-661	:HIKER, "Bruna"
-880	:ASHKAAR_EMBER_RIDER, "Kessa"
-880	:ASHKAAR_SOLDIER_F, "Soldier", 1
-880	:ASHKAAR_SOLDIER_M, "Soldier", 1
-880	:LANTERN_ACOLYTE, "Osric"
-880	:WELL_KEEPER, "Nasim"
+103	:RIVAL_JUNO, "Juno", 0

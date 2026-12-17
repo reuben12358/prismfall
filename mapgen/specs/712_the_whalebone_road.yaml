@@ -187,4 +187,628 @@ events:
   at: [48, 90]
   item: STARDUST
   hidden: true
+- type: event
+  name: RB Astrid (Standoff)
+  at: [34, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[159] == 0
+      then:
+      - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers with steel!'
+      - '\pf[HOLLIS,neutral]Commander Hollis: The Mandate covers Lake Rime''s Icicle Plate, Captain. Lower your shields.'
+      - '\pf[TESSA,serious]Tessa: Stop—both of you! \PN, tell them what we found in the Ossuary—tell them where you stand!'
+      - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
+        then:
+        - '\pf[TESSA,angry]Tessa: Wait—why am I even asking you?!'
+        - '\pf[TESSA,sad]Tessa: You covered up Reid''s theft to my face—or signed every outer town over to Crownhaven whenever it got messy!'
+        - '\pf[TESSA,angry]Tessa: Captain Astrid—I''m standing with Isenmar''s outer resistance. And \PN, if you step forward, I''m not stepping aside!'
+        - if: setBattleRule("field", :ICY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)
+          then: []
+          else: []
+        - '\pf[TESSA,sad]Tessa: ...Go ahead into Rimeholt. We''re not traveling together anymore.'
+        - {script: 'pfm_set(:rb_tessa_split)'}
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - left
+            - left
+            - up
+            - {opacity: 0}
+            wait: true
+      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+        branches:
+        - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - '\pf[ASTRID,happy]Captain Astrid: Hah! Good backbone, rookie. Hollis—read the room and fall back!'
+        - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - '\pf[ASTRID,neutral]Captain Astrid: League arbitration... fine. Warden Anja''s word holds on Isenmar ice.'
+        - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Captain Astrid, stand your column down.'
+          - '\pf[ASTRID,angry]Captain Astrid: Remember this day when the thaw hits, \PN.'
+        cancel: 1
+      - '\pf[ANJA,serious]Anja: Enough. Both columns lower your arms—\PN, step into Rimeholt''s Lake Hall and earn Badge Ten.'
+      - move:
+          who: RB Hollis (Standoff)
+          route:
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Astrid (Standoff)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH10_STEP, 1]
+    trigger: action
+    move: fixed
+    graphic: {sprite: ASTRID, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Hollis (Standoff)
+  at: [37, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[159] == 0
+      then:
+      - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers with steel!'
+      - '\pf[HOLLIS,neutral]Commander Hollis: The Mandate covers Lake Rime''s Icicle Plate, Captain. Lower your shields.'
+      - '\pf[TESSA,serious]Tessa: Stop—both of you! \PN, tell them what we found in the Ossuary—tell them where you stand!'
+      - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
+        then:
+        - '\pf[TESSA,angry]Tessa: Wait—why am I even asking you?!'
+        - '\pf[TESSA,sad]Tessa: You covered up Reid''s theft to my face—or signed every outer town over to Crownhaven whenever it got messy!'
+        - '\pf[TESSA,angry]Tessa: Captain Astrid—I''m standing with Isenmar''s outer resistance. And \PN, if you step forward, I''m not stepping aside!'
+        - if: setBattleRule("field", :ICY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)
+          then: []
+          else: []
+        - '\pf[TESSA,sad]Tessa: ...Go ahead into Rimeholt. We''re not traveling together anymore.'
+        - {script: 'pfm_set(:rb_tessa_split)'}
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - left
+            - left
+            - up
+            - {opacity: 0}
+            wait: true
+      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+        branches:
+        - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - '\pf[ASTRID,happy]Captain Astrid: Hah! Good backbone, rookie. Hollis—read the room and fall back!'
+        - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - '\pf[ASTRID,neutral]Captain Astrid: League arbitration... fine. Warden Anja''s word holds on Isenmar ice.'
+        - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Captain Astrid, stand your column down.'
+          - '\pf[ASTRID,angry]Captain Astrid: Remember this day when the thaw hits, \PN.'
+        cancel: 1
+      - '\pf[ANJA,serious]Anja: Enough. Both columns lower your arms—\PN, step into Rimeholt''s Lake Hall and earn Badge Ten.'
+      - move:
+          who: RB Hollis (Standoff)
+          route:
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Astrid (Standoff)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH10_STEP, 1]
+    trigger: action
+    move: fixed
+    graphic: {sprite: HOLLIS, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Tessa (Standoff)
+  at: [35, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[159] == 0
+      then:
+      - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers with steel!'
+      - '\pf[HOLLIS,neutral]Commander Hollis: The Mandate covers Lake Rime''s Icicle Plate, Captain. Lower your shields.'
+      - '\pf[TESSA,serious]Tessa: Stop—both of you! \PN, tell them what we found in the Ossuary—tell them where you stand!'
+      - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
+        then:
+        - '\pf[TESSA,angry]Tessa: Wait—why am I even asking you?!'
+        - '\pf[TESSA,sad]Tessa: You covered up Reid''s theft to my face—or signed every outer town over to Crownhaven whenever it got messy!'
+        - '\pf[TESSA,angry]Tessa: Captain Astrid—I''m standing with Isenmar''s outer resistance. And \PN, if you step forward, I''m not stepping aside!'
+        - if: setBattleRule("field", :ICY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)
+          then: []
+          else: []
+        - '\pf[TESSA,sad]Tessa: ...Go ahead into Rimeholt. We''re not traveling together anymore.'
+        - {script: 'pfm_set(:rb_tessa_split)'}
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - left
+            - left
+            - up
+            - {opacity: 0}
+            wait: true
+      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+        branches:
+        - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - '\pf[ASTRID,happy]Captain Astrid: Hah! Good backbone, rookie. Hollis—read the room and fall back!'
+        - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - '\pf[ASTRID,neutral]Captain Astrid: League arbitration... fine. Warden Anja''s word holds on Isenmar ice.'
+        - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Captain Astrid, stand your column down.'
+          - '\pf[ASTRID,angry]Captain Astrid: Remember this day when the thaw hits, \PN.'
+        cancel: 1
+      - '\pf[ANJA,serious]Anja: Enough. Both columns lower your arms—\PN, step into Rimeholt''s Lake Hall and earn Badge Ten.'
+      - move:
+          who: RB Hollis (Standoff)
+          route:
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Astrid (Standoff)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH10_STEP, 1]
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Standoff trigger 1
+  at: [33, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[159] == 0
+      then:
+      - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers with steel!'
+      - '\pf[HOLLIS,neutral]Commander Hollis: The Mandate covers Lake Rime''s Icicle Plate, Captain. Lower your shields.'
+      - '\pf[TESSA,serious]Tessa: Stop—both of you! \PN, tell them what we found in the Ossuary—tell them where you stand!'
+      - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
+        then:
+        - '\pf[TESSA,angry]Tessa: Wait—why am I even asking you?!'
+        - '\pf[TESSA,sad]Tessa: You covered up Reid''s theft to my face—or signed every outer town over to Crownhaven whenever it got messy!'
+        - '\pf[TESSA,angry]Tessa: Captain Astrid—I''m standing with Isenmar''s outer resistance. And \PN, if you step forward, I''m not stepping aside!'
+        - if: setBattleRule("field", :ICY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)
+          then: []
+          else: []
+        - '\pf[TESSA,sad]Tessa: ...Go ahead into Rimeholt. We''re not traveling together anymore.'
+        - {script: 'pfm_set(:rb_tessa_split)'}
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - left
+            - left
+            - up
+            - {opacity: 0}
+            wait: true
+      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+        branches:
+        - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - '\pf[ASTRID,happy]Captain Astrid: Hah! Good backbone, rookie. Hollis—read the room and fall back!'
+        - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - '\pf[ASTRID,neutral]Captain Astrid: League arbitration... fine. Warden Anja''s word holds on Isenmar ice.'
+        - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Captain Astrid, stand your column down.'
+          - '\pf[ASTRID,angry]Captain Astrid: Remember this day when the thaw hits, \PN.'
+        cancel: 1
+      - '\pf[ANJA,serious]Anja: Enough. Both columns lower your arms—\PN, step into Rimeholt''s Lake Hall and earn Badge Ten.'
+      - move:
+          who: RB Hollis (Standoff)
+          route:
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Astrid (Standoff)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH10_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+    through: true
+  story: reboot_ch10
+- type: event
+  name: RB Standoff trigger 2
+  at: [34, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[159] == 0
+      then:
+      - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers with steel!'
+      - '\pf[HOLLIS,neutral]Commander Hollis: The Mandate covers Lake Rime''s Icicle Plate, Captain. Lower your shields.'
+      - '\pf[TESSA,serious]Tessa: Stop—both of you! \PN, tell them what we found in the Ossuary—tell them where you stand!'
+      - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
+        then:
+        - '\pf[TESSA,angry]Tessa: Wait—why am I even asking you?!'
+        - '\pf[TESSA,sad]Tessa: You covered up Reid''s theft to my face—or signed every outer town over to Crownhaven whenever it got messy!'
+        - '\pf[TESSA,angry]Tessa: Captain Astrid—I''m standing with Isenmar''s outer resistance. And \PN, if you step forward, I''m not stepping aside!'
+        - if: setBattleRule("field", :ICY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)
+          then: []
+          else: []
+        - '\pf[TESSA,sad]Tessa: ...Go ahead into Rimeholt. We''re not traveling together anymore.'
+        - {script: 'pfm_set(:rb_tessa_split)'}
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - left
+            - left
+            - up
+            - {opacity: 0}
+            wait: true
+      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+        branches:
+        - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - '\pf[ASTRID,happy]Captain Astrid: Hah! Good backbone, rookie. Hollis—read the room and fall back!'
+        - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - '\pf[ASTRID,neutral]Captain Astrid: League arbitration... fine. Warden Anja''s word holds on Isenmar ice.'
+        - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Captain Astrid, stand your column down.'
+          - '\pf[ASTRID,angry]Captain Astrid: Remember this day when the thaw hits, \PN.'
+        cancel: 1
+      - '\pf[ANJA,serious]Anja: Enough. Both columns lower your arms—\PN, step into Rimeholt''s Lake Hall and earn Badge Ten.'
+      - move:
+          who: RB Hollis (Standoff)
+          route:
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Astrid (Standoff)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH10_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+    through: true
+  story: reboot_ch10
+- type: event
+  name: RB Standoff trigger 3
+  at: [35, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[159] == 0
+      then:
+      - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers with steel!'
+      - '\pf[HOLLIS,neutral]Commander Hollis: The Mandate covers Lake Rime''s Icicle Plate, Captain. Lower your shields.'
+      - '\pf[TESSA,serious]Tessa: Stop—both of you! \PN, tell them what we found in the Ossuary—tell them where you stand!'
+      - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
+        then:
+        - '\pf[TESSA,angry]Tessa: Wait—why am I even asking you?!'
+        - '\pf[TESSA,sad]Tessa: You covered up Reid''s theft to my face—or signed every outer town over to Crownhaven whenever it got messy!'
+        - '\pf[TESSA,angry]Tessa: Captain Astrid—I''m standing with Isenmar''s outer resistance. And \PN, if you step forward, I''m not stepping aside!'
+        - if: setBattleRule("field", :ICY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)
+          then: []
+          else: []
+        - '\pf[TESSA,sad]Tessa: ...Go ahead into Rimeholt. We''re not traveling together anymore.'
+        - {script: 'pfm_set(:rb_tessa_split)'}
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - left
+            - left
+            - up
+            - {opacity: 0}
+            wait: true
+      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+        branches:
+        - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - '\pf[ASTRID,happy]Captain Astrid: Hah! Good backbone, rookie. Hollis—read the room and fall back!'
+        - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - '\pf[ASTRID,neutral]Captain Astrid: League arbitration... fine. Warden Anja''s word holds on Isenmar ice.'
+        - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Captain Astrid, stand your column down.'
+          - '\pf[ASTRID,angry]Captain Astrid: Remember this day when the thaw hits, \PN.'
+        cancel: 1
+      - '\pf[ANJA,serious]Anja: Enough. Both columns lower your arms—\PN, step into Rimeholt''s Lake Hall and earn Badge Ten.'
+      - move:
+          who: RB Hollis (Standoff)
+          route:
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Astrid (Standoff)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH10_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+    through: true
+  story: reboot_ch10
+- type: event
+  name: RB Standoff trigger 4
+  at: [36, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[159] == 0
+      then:
+      - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers with steel!'
+      - '\pf[HOLLIS,neutral]Commander Hollis: The Mandate covers Lake Rime''s Icicle Plate, Captain. Lower your shields.'
+      - '\pf[TESSA,serious]Tessa: Stop—both of you! \PN, tell them what we found in the Ossuary—tell them where you stand!'
+      - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
+        then:
+        - '\pf[TESSA,angry]Tessa: Wait—why am I even asking you?!'
+        - '\pf[TESSA,sad]Tessa: You covered up Reid''s theft to my face—or signed every outer town over to Crownhaven whenever it got messy!'
+        - '\pf[TESSA,angry]Tessa: Captain Astrid—I''m standing with Isenmar''s outer resistance. And \PN, if you step forward, I''m not stepping aside!'
+        - if: setBattleRule("field", :ICY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)
+          then: []
+          else: []
+        - '\pf[TESSA,sad]Tessa: ...Go ahead into Rimeholt. We''re not traveling together anymore.'
+        - {script: 'pfm_set(:rb_tessa_split)'}
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - left
+            - left
+            - up
+            - {opacity: 0}
+            wait: true
+      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+        branches:
+        - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - '\pf[ASTRID,happy]Captain Astrid: Hah! Good backbone, rookie. Hollis—read the room and fall back!'
+        - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - '\pf[ASTRID,neutral]Captain Astrid: League arbitration... fine. Warden Anja''s word holds on Isenmar ice.'
+        - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Captain Astrid, stand your column down.'
+          - '\pf[ASTRID,angry]Captain Astrid: Remember this day when the thaw hits, \PN.'
+        cancel: 1
+      - '\pf[ANJA,serious]Anja: Enough. Both columns lower your arms—\PN, step into Rimeholt''s Lake Hall and earn Badge Ten.'
+      - move:
+          who: RB Hollis (Standoff)
+          route:
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Astrid (Standoff)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH10_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+    through: true
+  story: reboot_ch10
+- type: event
+  name: RB Standoff trigger 5
+  at: [37, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[159] == 0
+      then:
+      - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers with steel!'
+      - '\pf[HOLLIS,neutral]Commander Hollis: The Mandate covers Lake Rime''s Icicle Plate, Captain. Lower your shields.'
+      - '\pf[TESSA,serious]Tessa: Stop—both of you! \PN, tell them what we found in the Ossuary—tell them where you stand!'
+      - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
+        then:
+        - '\pf[TESSA,angry]Tessa: Wait—why am I even asking you?!'
+        - '\pf[TESSA,sad]Tessa: You covered up Reid''s theft to my face—or signed every outer town over to Crownhaven whenever it got messy!'
+        - '\pf[TESSA,angry]Tessa: Captain Astrid—I''m standing with Isenmar''s outer resistance. And \PN, if you step forward, I''m not stepping aside!'
+        - if: setBattleRule("field", :ICY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)
+          then: []
+          else: []
+        - '\pf[TESSA,sad]Tessa: ...Go ahead into Rimeholt. We''re not traveling together anymore.'
+        - {script: 'pfm_set(:rb_tessa_split)'}
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - left
+            - left
+            - up
+            - {opacity: 0}
+            wait: true
+      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+        branches:
+        - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - '\pf[ASTRID,happy]Captain Astrid: Hah! Good backbone, rookie. Hollis—read the room and fall back!'
+        - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - '\pf[ASTRID,neutral]Captain Astrid: League arbitration... fine. Warden Anja''s word holds on Isenmar ice.'
+        - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Captain Astrid, stand your column down.'
+          - '\pf[ASTRID,angry]Captain Astrid: Remember this day when the thaw hits, \PN.'
+        cancel: 1
+      - '\pf[ANJA,serious]Anja: Enough. Both columns lower your arms—\PN, step into Rimeholt''s Lake Hall and earn Badge Ten.'
+      - move:
+          who: RB Hollis (Standoff)
+          route:
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Astrid (Standoff)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH10_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+    through: true
+  story: reboot_ch10
+- type: event
+  name: RB Standoff trigger 6
+  at: [38, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[159] == 0
+      then:
+      - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers with steel!'
+      - '\pf[HOLLIS,neutral]Commander Hollis: The Mandate covers Lake Rime''s Icicle Plate, Captain. Lower your shields.'
+      - '\pf[TESSA,serious]Tessa: Stop—both of you! \PN, tell them what we found in the Ossuary—tell them where you stand!'
+      - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
+        then:
+        - '\pf[TESSA,angry]Tessa: Wait—why am I even asking you?!'
+        - '\pf[TESSA,sad]Tessa: You covered up Reid''s theft to my face—or signed every outer town over to Crownhaven whenever it got messy!'
+        - '\pf[TESSA,angry]Tessa: Captain Astrid—I''m standing with Isenmar''s outer resistance. And \PN, if you step forward, I''m not stepping aside!'
+        - if: setBattleRule("field", :ICY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)
+          then: []
+          else: []
+        - '\pf[TESSA,sad]Tessa: ...Go ahead into Rimeholt. We''re not traveling together anymore.'
+        - {script: 'pfm_set(:rb_tessa_split)'}
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - left
+            - left
+            - up
+            - {opacity: 0}
+            wait: true
+      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+        branches:
+        - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - '\pf[ASTRID,happy]Captain Astrid: Hah! Good backbone, rookie. Hollis—read the room and fall back!'
+        - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - '\pf[ASTRID,neutral]Captain Astrid: League arbitration... fine. Warden Anja''s word holds on Isenmar ice.'
+        - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Captain Astrid, stand your column down.'
+          - '\pf[ASTRID,angry]Captain Astrid: Remember this day when the thaw hits, \PN.'
+        cancel: 1
+      - '\pf[ANJA,serious]Anja: Enough. Both columns lower your arms—\PN, step into Rimeholt''s Lake Hall and earn Badge Ten.'
+      - move:
+          who: RB Hollis (Standoff)
+          route:
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Astrid (Standoff)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH10_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+    through: true
+  story: reboot_ch10
 raw: data/raw/712.npy

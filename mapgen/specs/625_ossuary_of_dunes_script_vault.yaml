@@ -34,18 +34,18 @@ events:
   - graphic: {tile: 23910}
     trigger: action
     commands:
-    - {script: "s = !$game_switches[552]\n$game_switches[552] = s\npbSEPlay(\"Strength push\", 90, 90)\npfm_shake(2, 8, 10)\n$game_map.need_refresh = true\n\
-        if s\n  pbMessage(_INTL(\"CLANK! The bronze counterweight drops — fine sand drains out of the Ossuary's central nave sluice trough below the spring\
-        \ pool, exposing a buried Elector plinth and relic coffer!\"))\nelse\n  pbMessage(_INTL(\"CLANK! You wind the counterweight back up — dry dune-sand\
-        \ pours back across the Ossuary's central sluice trough.\"))\nend"}
+    - {script: "s = !$game_switches[552]\n$game_switches[552] = s\npbSEPlay(\"Strength push\", 90, 90)\npfm_shake(2, 8, 10)\n$game_map.need_refresh = true\nif s\n\
+        \  pbMessage(_INTL(\"CLANK! The bronze counterweight drops — fine sand drains out of the Ossuary's central nave sluice trough below the spring pool, exposing\
+        \ a buried Elector plinth and relic coffer!\"))\nelse\n  pbMessage(_INTL(\"CLANK! You wind the counterweight back up — dry dune-sand pours back across the\
+        \ Ossuary's central sluice trough.\"))\nend"}
   - cond: {switch: 552}
     graphic: {tile: 23911}
     trigger: action
     commands:
-    - {script: "s = !$game_switches[552]\n$game_switches[552] = s\npbSEPlay(\"Strength push\", 90, 90)\npfm_shake(2, 8, 10)\n$game_map.need_refresh = true\n\
-        if s\n  pbMessage(_INTL(\"CLANK! The bronze counterweight drops — fine sand drains out of the Ossuary's central nave sluice trough below the spring\
-        \ pool, exposing a buried Elector plinth and relic coffer!\"))\nelse\n  pbMessage(_INTL(\"CLANK! You wind the counterweight back up — dry dune-sand\
-        \ pours back across the Ossuary's central sluice trough.\"))\nend"}
+    - {script: "s = !$game_switches[552]\n$game_switches[552] = s\npbSEPlay(\"Strength push\", 90, 90)\npfm_shake(2, 8, 10)\n$game_map.need_refresh = true\nif s\n\
+        \  pbMessage(_INTL(\"CLANK! The bronze counterweight drops — fine sand drains out of the Ossuary's central nave sluice trough below the spring pool, exposing\
+        \ a buried Elector plinth and relic coffer!\"))\nelse\n  pbMessage(_INTL(\"CLANK! You wind the counterweight back up — dry dune-sand pours back across the\
+        \ Ossuary's central sluice trough.\"))\nend"}
 - type: sign
   name: West Tablet — Aurel Cipher I
   at: [5, 18]
@@ -55,20 +55,19 @@ events:
   name: West Tablet — Aurel Cipher II
   at: [9, 18]
   post: false
-  text: 'AUREL-ERA STONE TABLET II: ''... L - O - W.'' Scratched in fresh chalk along the base in Sahar''s neat script: ''Read the six tall letters together.
-    Someone else found this word before us.'''
+  text: 'AUREL-ERA STONE TABLET II: ''... L - O - W.'' Scratched in fresh chalk along the base in Sahar''s neat script: ''Read the six tall letters together. Someone
+    else found this word before us.'''
 - type: sign
   name: East Scroll — Missing Mural Letter
   at: [24, 18]
   post: false
-  text: 'SEALED ARCHIVE TABLET (CURATOR NASRIN''S CLUE): A complete rubbing of the Mural Gallery''s third inscription! The chiseled-out letter at the end
-    of the Elector''s sentence is Unown ''S'' — turning ''SEALED'' into ''STOLEN.'''
+  text: 'SEALED ARCHIVE TABLET (CURATOR NASRIN''S CLUE): A complete rubbing of the Mural Gallery''s third inscription! The chiseled-out letter at the end of the Elector''s
+    sentence is Unown ''S'' — turning ''SEALED'' into ''STOLEN.'''
 - type: sign
   name: Archive Index Plinth
   at: [19, 24]
   post: false
-  text: THE SCRIPT VAULT — 'All things written on bone endure longer than crowns. Do not disturb the Hallowed Stone on the east dais unless you carry an
-    Odd Keystone.'
+  text: THE SCRIPT VAULT — 'All things written on bone endure longer than crowns. Do not disturb the Hallowed Stone on the east dais unless you carry an Odd Keystone.'
 - type: event
   name: Hallowed Stone (Spiritomb)
   at: [28, 17]
@@ -92,15 +91,15 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[555]\n  pbMessage(_INTL(\"The golden sundial altar rests peacefully. Faint Unown glyphs drift up the light-shaft, forming\
-        \ a quiet circle.\"))\nelse\n  pbMessage(_INTL(\"Scores of Unown orbit the sunlit sandstone altar, humming in tight harmonic rings!\"))\n  if pbConfirmMessage(_INTL(\"\
-        Step forward and read the living sentence aloud? (Optional Vault Guardian battle!)\"))\n    pbSEPlay(\"Mining reveal\", 95, 90)\n    pfm_shake(2,\
-        \ 10, 12)\n    pbMessage(_INTL(\"The hovering glyphs lock into a blinding formation — the Vault's ancient Unown guardian descends!\"))\n    setBattleRule(\"\
-        field\", :CAVE)\n    setBattleRule(\"cannotRun\")\n    setBattleRule(\"outcomeVar\", 1)\n    $game_variables[1] = 0\n    if WildBattle.start(:UNOWN,\
-        \ 33) && [1, 4].include?($game_variables[1])\n      $game_switches[555] = true\n      pfm_set(:unown_report, true) rescue nil\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"The swarm parts reverently! You transcribe their complete Unown Report and claim the relics beneath the altar.\"\
-        ))\n      pbReceiveItem(:TELLURICSEED, 2)\n      pbReceiveItem(:SPELLTAG, 1)\n    else\n      pbMessage(_INTL(\"The hovering Unown scatter back\
-        \ into the shaft of light, leaving the altar sealed until a challenger overcomes them.\"))\n    end\n  end\nend"}
+    - {script: "if $game_switches[555]\n  pbMessage(_INTL(\"The golden sundial altar rests peacefully. Faint Unown glyphs drift up the light-shaft, forming a quiet\
+        \ circle.\"))\nelse\n  pbMessage(_INTL(\"Scores of Unown orbit the sunlit sandstone altar, humming in tight harmonic rings!\"))\n  if pbConfirmMessage(_INTL(\"\
+        Step forward and read the living sentence aloud? (Optional Vault Guardian battle!)\"))\n    pbSEPlay(\"Mining reveal\", 95, 90)\n    pfm_shake(2, 10, 12)\n\
+        \    pbMessage(_INTL(\"The hovering glyphs lock into a blinding formation — the Vault's ancient Unown guardian descends!\"))\n    setBattleRule(\"field\"\
+        , :CAVE)\n    setBattleRule(\"cannotRun\")\n    setBattleRule(\"outcomeVar\", 1)\n    $game_variables[1] = 0\n    if WildBattle.start(:UNOWN, 33) && [1, 4].include?($game_variables[1])\n\
+        \      $game_switches[555] = true\n      pfm_set(:unown_report, true) rescue nil\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"The swarm parts\
+        \ reverently! You transcribe their complete Unown Report and claim the relics beneath the altar.\"))\n      pbReceiveItem(:TELLURICSEED, 2)\n      pbReceiveItem(:SPELLTAG,\
+        \ 1)\n    else\n      pbMessage(_INTL(\"The hovering Unown scatter back into the shaft of light, leaving the altar sealed until a challenger overcomes them.\"\
+        ))\n    end\n  end\nend"}
 - type: item
   at: [5, 20]
   item: ODDKEYSTONE
@@ -122,3 +121,233 @@ events:
   at: [21, 18]
   item: STARPIECE
   hidden: true
+- type: event
+  name: RB Dr. Solis (Vault)
+  at: [16, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[154] == 3
+      then:
+      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
+      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
+      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - {se: Anim/Teleport}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route:
+          - {opacity: 0}
+          wait: true
+      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
+      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - var: [RB_CH5_STEP, 4]
+      - var: [STORY_CHAPTER, 6]
+    trigger: action
+    move: fixed
+    graphic: {sprite: SOLIS, dir: down}
+    cond:
+      var: [RB_CH5_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
+  story: reboot_ch5
+- type: event
+  name: RB Tessa (Vault)
+  at: [15, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[154] == 3
+      then:
+      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
+      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
+      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - {se: Anim/Teleport}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route:
+          - {opacity: 0}
+          wait: true
+      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
+      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - var: [RB_CH5_STEP, 4]
+      - var: [STORY_CHAPTER, 6]
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: up}
+    cond:
+      var: [RB_CH5_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
+  story: reboot_ch5
+- type: event
+  name: RB Script Vault trigger 1
+  at: [15, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 3
+      then:
+      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
+      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
+      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - {se: Anim/Teleport}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route:
+          - {opacity: 0}
+          wait: true
+      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
+      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - var: [RB_CH5_STEP, 4]
+      - var: [STORY_CHAPTER, 6]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Script Vault trigger 2
+  at: [16, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 3
+      then:
+      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
+      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
+      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - {se: Anim/Teleport}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route:
+          - {opacity: 0}
+          wait: true
+      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
+      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - var: [RB_CH5_STEP, 4]
+      - var: [STORY_CHAPTER, 6]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Script Vault trigger 3
+  at: [17, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 3
+      then:
+      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
+      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
+      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - {se: Anim/Teleport}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route:
+          - {opacity: 0}
+          wait: true
+      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
+      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - var: [RB_CH5_STEP, 4]
+      - var: [STORY_CHAPTER, 6]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Script Vault trigger 4
+  at: [18, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 3
+      then:
+      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
+      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
+      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - {se: Anim/Teleport}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route:
+          - {opacity: 0}
+          wait: true
+      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
+      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - var: [RB_CH5_STEP, 4]
+      - var: [STORY_CHAPTER, 6]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
+    through: true
+  story: reboot_ch5

@@ -109,7 +109,43 @@ module Prismfall
                [:HERDIER, 27, { :item => :ORANBERRY, :nature => :ADAMANT, :moves => [:STRENGTH, :RETALIATE, :PLAYROUGH, :THUNDERWAVE] }]
              ],
              :bag => { :SUPERPOTION => 2, :POTION => 2, :REVIVE => 1 },
-             :encounters => true }
+             :encounters => true },
+      # 7 Reid (story reboot Rev 2.1, Ch7: The Ashmarch 660, right after Gym 7). His own five at Lv 49 (cap 52 - 3),
+      # anchored by Stoutland (evolved from his Lillipup/Herdier per Reuben's ruling). Wilds on, Poke Balls off.
+      7 => { :id => :REID_ASHMARCH, :title => "Reid", :name => "Reid",
+             :charset => ["REID", "trainer_RIVAL_REID", "trainer_RIVAL1"], :trainer_type => :RIVAL_REID,
+             :party => [
+               [:STOUTLAND, 49, { :ability => :INTIMIDATE, :item => :SITRUSBERRY, :nature => :ADAMANT,
+                                  :moves => [:PLAYROUGH, :RETALIATE, :CRUNCH, :WORKUP] }],
+               [:LUXRAY, 49, { :ability => :INTIMIDATE, :nature => :ADAMANT,
+                               :moves => [:WILDCHARGE, :CRUNCH, :ICEFANG, :VOLTSWITCH] }],
+               [:FLOATZEL, 49, { :ability => :SWIFTSWIM, :nature => :JOLLY,
+                                 :moves => [:LIQUIDATION, :ICEFANG, :CRUNCH, :AQUAJET] }],
+               [:MUDSDALE, 49, { :ability => :STAMINA, :nature => :ADAMANT,
+                                 :moves => [:HIGHHORSEPOWER, :HEAVYSLAM, :BODYPRESS, :ROCKSLIDE] }],
+               [:LYCANROC, 49, { :ability => :SANDRUSH, :nature => :JOLLY,
+                                 :moves => [:ACCELEROCK, :STONEEDGE, :CRUNCH, :SWORDSDANCE] }]
+             ],
+             :bag => { :SUPERPOTION => 3, :HYPERPOTION => 1, :REVIVE => 1 },
+             :encounters => true },
+      # 8 Mila (story reboot Rev 2.1, Ch11: Stormwatch Spire 744 -> 745 -> 746, while the player takes Gym 11).
+      # Her own five at Lv 64 (cap 67 - 3); wilds OFF inside the spire, Poke Balls off.
+      8 => { :id => :MILA_STORMWATCH, :title => "Mila", :name => "Mila",
+             :charset => ["MILA", "trainer_RIVAL_MILA", "trainer_RIVAL2"], :trainer_type => :RIVAL_MILA,
+             :party => [
+               [:FROSMOTH, 64, { :ability => :ICESCALES, :item => :SITRUSBERRY, :nature => :MODEST,
+                                 :moves => [:BLIZZARD, :BUGBUZZ, :QUIVERDANCE, :GIGADRAIN] }],
+               [:SAWSBUCK, 64, { :form => 3, :ability => :SAPSIPPER, :nature => :JOLLY,
+                                 :moves => [:HORNLEECH, :DOUBLEEDGE, :JUMPKICK, :MEGAHORN] }],
+               [:MUDSDALE, 64, { :ability => :STAMINA, :nature => :ADAMANT,
+                                 :moves => [:EARTHQUAKE, :HEAVYSLAM, :BODYPRESS, :PROTECT] }],
+               [:BRAVIARY, 64, { :ability => :DEFIANT, :nature => :ADAMANT,
+                                 :moves => [:BRAVEBIRD, :CLOSECOMBAT, :TAILWIND, :UTURN] }],
+               [:BEARTIC, 64, { :ability => :SLUSHRUSH, :nature => :ADAMANT,
+                                :moves => [:ICICLECRASH, :SUPERPOWER, :AQUAJET, :PLAYROUGH] }]
+             ],
+             :bag => { :HYPERPOTION => 3, :FULLHEAL => 1, :REVIVE => 1 },
+             :encounters => false }
     }
 
     class << self

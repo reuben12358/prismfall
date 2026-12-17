@@ -277,4 +277,194 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_PG_TAO_TRIO)'}
+- type: event
+  name: RB Vex (Spire)
+  at: [17, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pf_interlude?(8) && $game_variables[160] == 1
+      then:
+      - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
+      - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
+      - if: setBattleRule("field", :WINDY); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
+        then: []
+        else: []
+      - {se: Anim/Blizzard}
+      - {wait: 16}
+      - {se: Phone}
+      - 'Broadcast Relay: Tessa''s Ossuary survey proofs surge live across every Velmora receiver!'
+      - '\pf[VEX,angry]Vex: Crazy frost-brat! You just fried my siphon! Wait till Orin spins this—you''re ALL wanted fugitives!'
+      - move:
+          who: RB Vex (Spire)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH11_STEP, 2]
+      - transfer: {map: 320, x: 20, y: 14, dir: up}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+      - '\pf[ODESSA,serious]Odessa: Mila''s broadcast went through—and Orin already branded our whole crew fugitives. Step inside Skyreach Gym for Badge Eleven!'
+    trigger: action
+    move: fixed
+    graphic: {sprite: VEX, dir: down}
+    cond:
+      var: [INTERLUDE_ACTIVE, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+  story: reboot_ch11
+- type: event
+  name: RB Switchboard clash 1
+  at: [16, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: pf_interlude?(8) && $game_variables[160] == 1
+      then:
+      - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
+      - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
+      - if: setBattleRule("field", :WINDY); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
+        then: []
+        else: []
+      - {se: Anim/Blizzard}
+      - {wait: 16}
+      - {se: Phone}
+      - 'Broadcast Relay: Tessa''s Ossuary survey proofs surge live across every Velmora receiver!'
+      - '\pf[VEX,angry]Vex: Crazy frost-brat! You just fried my siphon! Wait till Orin spins this—you''re ALL wanted fugitives!'
+      - move:
+          who: RB Vex (Spire)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH11_STEP, 2]
+      - transfer: {map: 320, x: 20, y: 14, dir: up}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+      - '\pf[ODESSA,serious]Odessa: Mila''s broadcast went through—and Orin already branded our whole crew fugitives. Step inside Skyreach Gym for Badge Eleven!'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+    through: true
+  story: reboot_ch11
+- type: event
+  name: RB Switchboard clash 2
+  at: [17, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: pf_interlude?(8) && $game_variables[160] == 1
+      then:
+      - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
+      - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
+      - if: setBattleRule("field", :WINDY); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
+        then: []
+        else: []
+      - {se: Anim/Blizzard}
+      - {wait: 16}
+      - {se: Phone}
+      - 'Broadcast Relay: Tessa''s Ossuary survey proofs surge live across every Velmora receiver!'
+      - '\pf[VEX,angry]Vex: Crazy frost-brat! You just fried my siphon! Wait till Orin spins this—you''re ALL wanted fugitives!'
+      - move:
+          who: RB Vex (Spire)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH11_STEP, 2]
+      - transfer: {map: 320, x: 20, y: 14, dir: up}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+      - '\pf[ODESSA,serious]Odessa: Mila''s broadcast went through—and Orin already branded our whole crew fugitives. Step inside Skyreach Gym for Badge Eleven!'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+    through: true
+  story: reboot_ch11
+- type: event
+  name: RB Switchboard clash 3
+  at: [18, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: pf_interlude?(8) && $game_variables[160] == 1
+      then:
+      - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
+      - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
+      - if: setBattleRule("field", :WINDY); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
+        then: []
+        else: []
+      - {se: Anim/Blizzard}
+      - {wait: 16}
+      - {se: Phone}
+      - 'Broadcast Relay: Tessa''s Ossuary survey proofs surge live across every Velmora receiver!'
+      - '\pf[VEX,angry]Vex: Crazy frost-brat! You just fried my siphon! Wait till Orin spins this—you''re ALL wanted fugitives!'
+      - move:
+          who: RB Vex (Spire)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH11_STEP, 2]
+      - transfer: {map: 320, x: 20, y: 14, dir: up}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+      - '\pf[ODESSA,serious]Odessa: Mila''s broadcast went through—and Orin already branded our whole crew fugitives. Step inside Skyreach Gym for Badge Eleven!'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+    through: true
+  story: reboot_ch11
 raw: data/raw/746.npy

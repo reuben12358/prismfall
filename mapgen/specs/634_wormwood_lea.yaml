@@ -332,4 +332,219 @@ events:
   at: [31, 47]
   item: TINYMUSHROOM
   hidden: true
+- type: event
+  name: RB Juno (Lea)
+  at: [24, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+  - commands:
+    - if: $game_variables[155] == 0
+      then:
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
+      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
+      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        else:
+        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - {se: Heal}
+        - {heal: true}
+      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+      - var: [RB_CH6_STEP, 1]
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+  story: reboot_ch6
+- type: event
+  name: RB Juno J1 trigger 1
+  at: [22, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[155] == 0
+      then:
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
+      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
+      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        else:
+        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - {se: Heal}
+        - {heal: true}
+      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+      - var: [RB_CH6_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+    through: true
+  story: reboot_ch6
+- type: event
+  name: RB Juno J1 trigger 2
+  at: [23, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[155] == 0
+      then:
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
+      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
+      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        else:
+        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - {se: Heal}
+        - {heal: true}
+      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+      - var: [RB_CH6_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+    through: true
+  story: reboot_ch6
+- type: event
+  name: RB Juno J1 trigger 3
+  at: [24, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[155] == 0
+      then:
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
+      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
+      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        else:
+        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - {se: Heal}
+        - {heal: true}
+      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+      - var: [RB_CH6_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+    through: true
+  story: reboot_ch6
+- type: event
+  name: RB Juno J1 trigger 4
+  at: [25, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[155] == 0
+      then:
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
+      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
+      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        else:
+        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - {se: Heal}
+        - {heal: true}
+      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+      - var: [RB_CH6_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+    through: true
+  story: reboot_ch6
+- type: event
+  name: RB Juno J1 trigger 5
+  at: [26, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[155] == 0
+      then:
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
+      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
+      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        else:
+        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - {se: Heal}
+        - {heal: true}
+      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+      - var: [RB_CH6_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+    through: true
+  story: reboot_ch6
 raw: data/raw/634.npy

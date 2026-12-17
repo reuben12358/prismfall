@@ -103,7 +103,47 @@ module Prismfall
       186 => ["Replica", "Larch (gala)", "Voss", "Valen", "Lucent Scholar", "Calla", "Rook (gala)", "Juno (gala)", "Hollis",
               "Quent", "Thistle (raid)", "Cowl 1", "Councillor Sallow", "Cowl 2", "Service lift", "The Tenth Year Gala"],
       193 => ["Rook"],
-      952 => ["Larch (3 a.m.)", "Cradle", "Mourner", "The Shatter"]
+      952 => ["Larch (3 a.m.)", "Cradle", "Mourner", "The Shatter"],
+      # Act II — Chapter 5 (story/54_REBOOT_SCRIPT_CH5.md, mapgen/layouts/story_reboot_ch5.py)
+      620 => ["Lecture, Archaeological", "Juno's Letter", "Kestrel (brow)", "Gale Post courier"],
+      624 => ["Into the Ossuary", "Sahar (companion)", "Unown in the wall 1", "Unown in the wall 2",
+              "Unown in the wall 3", "Unown in the wall 4"],
+      # Act II — Chapter 6 (story/55_REBOOT_SCRIPT_CH6.md, mapgen/layouts/story_reboot_ch6.py)
+      220 => ["Arrival (Mirefen)", "Offer 2 (walkway)", "Sweet Vendor (walkway)", "Wenlow (walkway)",
+              "Muk (barge)", "Gym door slate", "Ward Night (roof)", "Ward Night (after)", "Corvin (roof)",
+              "Wenlow (roof)", "Juno (roof)", "Chapter 7 close", "Mirefen Woman (morning)", "Ferryman (morning)",
+              "Wenlow (lift)", "The Fen (dusk)", "Corvin (steps)", "Medicine-runner (dusk)",
+              "Four-Friend Noodle Supper", "Chansey (noodle supper)", "Juno (noodle supper)",
+              "Rook (noodle supper)", "Rotom (noodle supper)"],
+      # Act II — Chapter 7 (story/56_REBOOT_SCRIPT_CH7.md, mapgen/layouts/story_reboot_ch7.py)
+      240 => ["Five Bells (square)", "The Herald", "Brann (square)", "Larch (square)", "Sigrun (square)",
+              "Sigrun (balcony)", "Herald", "Standard-bearer", "Column guard 1", "Column guard 2",
+              "Oath-Guard (escort)"],
+      660 => ["Eight Years Late", "Larch (mile-fort)", "Legion Recruiter", "Forge Apprentice",
+              "Recruit (queue) 1", "Recruit (queue) 2"],
+      # Act II — Chapter 8 (story/57_REBOOT_SCRIPT_CH8.md, mapgen/layouts/story_reboot_ch8.py)
+      260 => ["Ironreach Arrival", "Pit arch guard 32", "Pit arch guard 33", "Pit arch guard 34", "Pit arch guard 35"],
+      635 => ["Mid-Bridge Climax Spot (Reid's Bridge)", "Tessa's Treeline Perch", "Ironway Quarry Signal Box"],
+      # Act III — Chapter 9 (story/58_REBOOT_SCRIPT_CH9.md, mapgen/layouts/story_reboot_ch9.py)
+      680 => ["Calla (lift)", "Hollow Runner (lift)", "Refugee Woman", "Refugee family", "Calla at the lift"],
+      280 => ["Royal Herald (scene)", "Royal Herald"],
+      # Act III — Chapter 10 (story/59_REBOOT_SCRIPT_CH10.md, mapgen/layouts/story_reboot_ch10.py)
+      300 => ["Warden Anja Sorrel", "Juno Hale", "When the Lake Breathes", "Drill child 1", "Drill child 2",
+              "Drill child 3", "Drill child 4", "Drill child 5", "Drill child 6", "Tower Two Console",
+              "Companion (night)", "Tage (console)", "Securing the Lattice", "Directorate Officer (stair)",
+              "Directorate Officer (cart)", "Lattice handcart", "Tower Four Platform", "Anja (ladder)",
+              "Platform child 1", "Platform child 2", "Juno (column)", "Screen crowd 1", "Screen crowd 2",
+              "Screen crowd 3", "Host 1", "Host 2", "Host 3", "Host 4", "Column family 1", "Column family 2",
+              "Column family 3"],
+      # Act III — Chapter 11 (story/60_REBOOT_SCRIPT_CH11.md, mapgen/layouts/story_reboot_ch11.py)
+      730 => ["Larch Speaks Tonight"],
+      733 => ["Dr. Solis Boarding Spot"],
+      320 => ["Arrival (Skyreach)", "Officer (bridge) 1", "Officer (bridge) 2", "Curfew night", "Gym door slate"],
+      324 => ["Curfew night"],
+      745 => ["The Descent", "Larch (stair)", "Odessa (stair)"],
+      746 => ["The Broadcast"],
+      # Act III — Chapter 12 (story/61_REBOOT_SCRIPT_CH12.md, mapgen/layouts/story_reboot_ch12.py)
+      340 => ["Ilsa (steps)"]
     }
 
     # The reboot's choice keys (PROPOSAL Rev 2.1 s12.1); the tallies (052) read them.
@@ -164,8 +204,7 @@ module Prismfall
       pbDeregisterPartner rescue nil
     end
 
-    # Ch2's black-screen card for Tessa's section (the script: "MEANWHILE - GOSSAMER WOOD" / "TESSA"). Defined late:
-    # the Cutscenes plugin may load after Core. Without it the lines show as messages (pfm_card).
+    # Ch2/Ch7/Ch11 POV cards and Act I-III end cards. Defined late: the Cutscenes plugin may load after Core.
     def self.define_cards
       return if @cards || !defined?(Prismfall::Cutscene) || !Prismfall::Cutscene.respond_to?(:define)
       @cards = true
@@ -178,6 +217,31 @@ module Prismfall
         background :color, color: [0, 0, 0]
         title "END OF ACT I"
         text "Before the Ice Breaks"
+      end
+      Prismfall::Cutscene.define(:PF_RB_REID_CARD) do       # Ch7 7.2: Reid's Ashmarch POV
+        background :color, color: [0, 0, 0]
+        text "SIDE STORY \u2014 THE ASHMARCH"
+        title "REID"
+      end
+      Prismfall::Cutscene.define(:PF_RB_ACT2_END) do        # Ch8 8.3: the end of the reboot's Act II
+        background :color, color: [0, 0, 0]
+        title "END OF ACT II"
+        text "Fault Lines"
+      end
+      Prismfall::Cutscene.define(:PF_RB_MILA_CARD) do       # Ch11 11.3: Mila's Stormwatch Spire POV
+        background :color, color: [0, 0, 0]
+        text "SIDE STORY \u2014 STORMWATCH SPIRE"
+        title "MILA"
+      end
+      Prismfall::Cutscene.define(:PF_RB_ACT3_END) do        # Ch12 12.2: the end of Act III (Canon)
+        background :color, color: [0, 0, 0]
+        title "END OF ACT III"
+        text "The Mandate & The Thaw"
+      end
+      Prismfall::Cutscene.define(:PF_RB_ACT3_RUIN) do       # Ch12 12.2: the end of Act III (Ruin Route PONR)
+        background :color, color: [0, 0, 0]
+        title "END OF ACT III \u2014 RUIN"
+        text "The Hollow Jewel"
       end
     end
 
@@ -205,6 +269,30 @@ module Prismfall
       return before - map.events.size
     end
   end
+
+  # Lightweight overlay player for @haopanyo-style 512x384 stage tableau plates (Graphics/Pictures/pf_stage_*.png).
+  module StageTableau
+    PIC_ID = 47
+
+    def self.show(name, hold_sec = 0.0)
+      return false if !defined?(pbShowPicture)
+      if defined?(pbResolveBitmap) && !pbResolveBitmap("Graphics/Pictures/#{name}")
+        return false
+      end
+      pbShowPicture(PIC_ID, name.to_s, 0, 0, 0, 100, 100, 255, 0) rescue nil
+      if hold_sec && hold_sec.to_f > 0 && defined?(pbWait)
+        pbWait((hold_sec.to_f * 20).to_i) rescue nil
+      end
+      return true
+    end
+
+    def self.hide
+      pbErasePicture(PIC_ID) if defined?(pbErasePicture)
+      return true
+    rescue StandardError
+      return false
+    end
+  end
 end
 
 Prismfall::Narrative::CHOICES.merge!(Prismfall::Reboot::CHOICES) if defined?(Prismfall::Narrative::CHOICES)
@@ -216,20 +304,39 @@ if defined?(Prismfall::Conditions::FUNCTIONS) && !Prismfall::Conditions::FUNCTIO
   Prismfall::Conditions::FUNCTIONS["map_count"] = [1, proc { |k| ($PokemonGlobal && PrismfallMaps.flags[k.to_sym]).to_i }]
 end
 
-# Gym 1 (Dorian) ends Chapter 1's main line: RB_CH1_STEP 8 -> 9 (the Tide Stone choice made, the badge won).
-# Gym 2 (Tamsin) moves Chapter 2 on: RB_CH2_STEP 4 -> 5 (Tessa's section played, the badge won).
-# Gym 3 (Marisol) ends Chapter 3: RB_CH3_STEP 3 -> 4 and V102 STORY_CHAPTER 4 (the script's 3.7).
-# Gym 4 (Rook): RB_CH4_STEP 1 -> 2; the Concourse goes dark for the blackout (story_reboot_ch4.py).
+# Badge hooks for Story Reboot Rev 2.1 (Acts I-III, Badges 1-12):
 EventHandlers.add(:prismfall_badge_awarded, :prismfall_story_reboot,
   proc { |n|
     next if !Prismfall::Reboot.act1? || !$game_variables
+    # Act I (Ch 1-4: V150-V153)
     $game_variables[150] = 9 if n == 1 && $game_variables[150] >= 8
     $game_variables[151] = 5 if n == 2 && $game_variables[151] >= 4      # Gym 2 (Tamsin): Ch2 step 4 -> 5
-    $game_variables[153] = 2 if n == 4 && $game_variables[153] >= 1      # Gym 4 (Rook): Ch4 step 1 -> 2, the blackout
     if n == 3 && $game_variables[152] >= 3                               # Gym 3 (Marisol): Ch3 step 3 -> 4, Chapter 4
       $game_variables[152] = 4
-      $game_variables[102] = 4 if $game_variables[102] < 4                # (its card waits until the player is free)
+      $game_variables[102] = 4 if $game_variables[102] < 4
     end
+    $game_variables[153] = 2 if n == 4 && $game_variables[153] >= 1      # Gym 4 (Rook): Ch4 step 1 -> 2, the blackout
+    # Act II (Ch 5-8: V154-V157)
+    $game_variables[154] = 3 if n == 5 && $game_variables[154] >= 2      # Gym 5 (Sahar): Ch5 step 2 -> 3, Ossuary unlocks
+    if n == 6 && $game_variables[155] >= 3                               # Gym 6 (Corvin): Ch6 step 3 -> 4, Chapter 7
+      $game_variables[155] = 4
+      $game_variables[102] = 7 if $game_variables[102] < 7
+    end
+    if n == 7 && $game_variables[156] >= 1                               # Gym 7 (Brann): marks gym won -> Reid POV triggers on exit
+      pfm_set(:rb_ch7_gym_won) if defined?(pfm_set)
+    end
+    $game_variables[157] = 2 if n == 8 && $game_variables[157] >= 1      # Gym 8 (Kaito): Ch8 step 1 -> 2, Ore-Bridge climax
+    # Act III (Ch 9-12: V158-V161)
+    if n == 9 && $game_variables[158] >= 2                               # Gym 9 (Juno): Ch9 step 2 -> 3, Chapter 10
+      $game_variables[158] = 3
+      $game_variables[102] = 10 if $game_variables[102] < 10
+    end
+    $game_variables[159] = 2 if n == 10 && $game_variables[159] >= 1     # Gym 10 (Anja): Ch10 step 1 -> 2, Ice Vault Kyogre
+    if n == 11 && $game_variables[160] >= 2                              # Gym 11 (Odessa): Ch11 step 2 -> 3, Chapter 12
+      $game_variables[160] = 3
+      $game_variables[102] = 12 if $game_variables[102] < 12
+    end
+    $game_variables[161] = 1 if n == 12 && $game_variables[161] == 0     # Gym 12 (Ilsa): Ch12 step 0 -> 1, Palace of Glass climax
   }
 )
 
@@ -241,12 +348,12 @@ EventHandlers.add(:on_game_map_setup, :prismfall_story_reboot,
 )
 
 MenuHandlers.add(:debug_menu, :prismfall_story_reboot, {
-  "name"        => _INTL("Story reboot: Act I"),
+  "name"        => _INTL("Story reboot: Acts I-III"),
   "parent"      => :prismfall_core_menu,
-  "description" => _INTL("Play the story reboot's Act I (S195) or the old one. Takes effect on the next map."),
+  "description" => _INTL("Play the story reboot's Acts I-III (S195) or the old story. Takes effect on the next map."),
   "effect"      => proc {
     on = !Prismfall::Reboot.act1?
     Prismfall::Reboot.act1 = on
-    pbMessage(_INTL("Story reboot Act I: {1}. Walk onto another map for it to take effect.", on ? "ON" : "OFF"))
+    pbMessage(_INTL("Story reboot Acts I-III: {1}. Walk onto another map for it to take effect.", on ? "ON" : "OFF"))
   }
 })

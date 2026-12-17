@@ -36,415 +36,278 @@ tileset: 56
 events:
 - type: event
   name: Chalk rubble
-  at:
-  - 43
-  - 14
+  at: [43, 14]
   pages:
-  - graphic:
-      sprite: Object rock
-      dir: down
+  - graphic: {sprite: Object rock, dir: down}
     trigger: action
-    commands:
-    - Chalk rubble from the fallen arch, too heavy to shift by hand.
+    commands: ['Chalk rubble from the fallen arch, too heavy to shift by hand.']
 - type: rock_smash
-  at:
-  - 44
-  - 14
+  at: [44, 14]
   name: Rock
 - type: event
   name: Chalk rubble
-  at:
-  - 45
-  - 14
+  at: [45, 14]
   pages:
-  - graphic:
-      sprite: Object rock
-      dir: down
+  - graphic: {sprite: Object rock, dir: down}
     trigger: action
-    commands:
-    - Chalk rubble from the fallen arch, too heavy to shift by hand.
+    commands: ['Chalk rubble from the fallen arch, too heavy to shift by hand.']
 - type: event
   name: Tide-rock
-  at:
-  - 78
-  - 46
+  at: [78, 46]
   pages:
-  - graphic:
-      sprite: Object rock
-      dir: down
+  - graphic: {sprite: Object rock, dir: down}
     trigger: action
     commands:
     - if: PBDayNight.isNight?
       then:
       - The tide is out. The rock stands in a dry hollow now, and you can squeeze past it.
-      - selfswitch:
-        - A
-        - true
-      else:
-      - The sea fills the gap behind this rock. At low tide, maybe.
-  - cond:
-      self: A
+      - selfswitch: [A, true]
+      else: ['The sea fills the gap behind this rock. At low tide, maybe.']
+  - cond: {self: A}
     commands: []
 - type: sign
   name: Road sign
-  at:
-  - 136
-  - 21
+  at: [136, 21]
   text: 'LACECLIFF WALK - The Strand Road. -> The Ferrymen''s Mile - <- Marram Down & Saltmere.
 
     The arches are older than the Accord. Please do not improve them.'
   post: false
 - type: event
   name: The Lace Arches
-  at:
-  - 104
-  - 29
+  at: [104, 29]
   pages:
   - trigger: touch
     commands:
     - Chalk cliffs worn by the sea into arches as fine as lace. The path goes through three of them. Well -- two and a half.
-    - '\pf[JUNO,happy]Juno: The Briarwick weavers copy these cliffs for their lace. Not the other way round. The sea did it
-      first.'
+    - '\pf[JUNO,happy]Juno: The Briarwick weavers copy these cliffs for their lace. Not the other way round. The sea did it first.'
     - '\pf[JUNO,happy]Juno: The sea does most things first. It''s very annoying of it.'
-    - selfswitch:
-      - A
-      - true
-  - cond:
-      self: A
+    - selfswitch: [A, true]
+  - cond: {self: A}
     commands: []
 - type: trainer
-  at:
-  - 93
-  - 46
+  at: [93, 46]
   sight: 4
   dir: left
   sprite: trainer_FISHERMAN
-  trainer:
-  - FISHERMAN
-  - Bryn
+  trainer: [FISHERMAN, Bryn]
   intro: The strait's closed and the fish haven't been told.
   after: The fish win again.
 - type: trainer
-  at:
-  - 38
-  - 45
+  at: [38, 45]
   sight: 4
   dir: right
   sprite: trainer_PICNICKER
-  trainer:
-  - PICNICKER
-  - Moll
+  trainer: [PICNICKER, Moll]
   intro: I found a bottle with a letter in it! It's from my sister. She lives forty yards that way.
   after: She writes every week. She's never once walked over.
 - type: trainer
-  at:
-  - 30
-  - 9
+  at: [30, 9]
   sight: 4
   dir: down
   sprite: trainer_HIKER
-  trainer:
-  - HIKER
-  - Dunstan
+  trainer: [HIKER, Dunstan]
   intro: Cliff path in a gale's a fine way to die. Cliff path in sun's a fine way to live.
   after: Today's a sun day. Lucky you.
 - type: event
   name: Lass on the heath
-  at:
-  - 112
-  - 28
+  at: [112, 28]
   pages:
-  - graphic:
-      sprite: NPC 16
-      dir: down
+  - graphic: {sprite: NPC 16, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - The Wrecker's Lamp? It's only for the gulls. Everyone says so. Everyone says it a bit fast.
+    commands: ['The Wrecker''s Lamp? It''s only for the gulls. Everyone says so. Everyone says it a bit fast.']
 - type: event
   name: Painter at an easel
-  at:
-  - 59
-  - 40
+  at: [59, 40]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: down
+  - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Hold still. No -- you're in the light. No -- you ARE the light.
-    - Hm. You don't really show up on the canvas, do you? Odd.
+    commands: [Hold still. No -- you're in the light. No -- you ARE the light., 'Hm. You don''t really show up on the canvas, do you? Odd.']
 - type: event
   name: Hermit at the Wrecker's Lamp
-  at:
-  - 120
-  - 45
+  at: [120, 45]
   pages:
-  - graphic:
-      sprite: NPC 26
-      dir: down
+  - graphic: {sprite: NPC 26, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - It's for the gulls. The lamp. Not for ships.
-    - I don't know anything about ships. Who said ships?
+    commands: [It's for the gulls. The lamp. Not for ships., 'I don''t know anything about ships. Who said ships?']
 - type: event
   name: Wrecker's Lamp
-  at:
-  - 118
-  - 48
+  at: [118, 48]
   pages:
   - trigger: action
-    commands:
-    - A lamp on a tall pole at the very tip of the headland, trimmed and full. It faces the sea, where the rocks are.
+    commands: ['A lamp on a tall pole at the very tip of the headland, trimmed and full. It faces the sea, where the rocks are.']
 - type: event
   name: Birder
-  at:
-  - 108
-  - 9
+  at: [108, 9]
   pages:
-  - graphic:
-      sprite: NPC 09
-      dir: down
+  - graphic: {sprite: NPC 09, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Wingull nest on that stack. Two hundred of them. I've named eleven. The rest won't hold still.
+    commands: [Wingull nest on that stack. Two hundred of them. I've named eleven. The rest won't hold still.]
 - type: event
   name: Smugglers' signal pole
-  at:
-  - 104
-  - 8
+  at: [104, 8]
   pages:
   - trigger: action
-    commands:
-    - A tall pole with a lantern hook. From here you can see the Ferrow lighthouse.
-    - Its beam sweeps past, then stops on you for a second longer than it should, then moves on.
+    commands: [A tall pole with a lantern hook. From here you can see the Ferrow lighthouse., 'Its beam sweeps past, then stops on you for a second longer than it
+        should, then moves on.']
 - type: event
   name: Dew pond
-  at:
-  - 110
-  - 9
+  at: [110, 9]
   pages:
   - trigger: action
-    commands:
-    - A dew pond, lined with chalk and clay by shepherds long gone. It never quite dries. The Wingull drink here and argue.
+    commands: ['A dew pond, lined with chalk and clay by shepherds long gone. It never quite dries. The Wingull drink here and argue.']
 - type: event
   name: Road Stone I-b
-  at:
-  - 129
-  - 27
+  at: [129, 27]
   pages:
   - trigger: action
-    commands:
-    - ROAD STONE I-b. THE STRAND ROAD. "Ferrow 2, Saltmere 6." Someone has chalked a seventh mile on, for the arches.
+    commands: ['ROAD STONE I-b. THE STRAND ROAD. "Ferrow 2, Saltmere 6." Someone has chalked a seventh mile on, for the arches.']
 - type: event
   name: Lacemakers' Bench
-  at:
-  - 57
-  - 41
+  at: [57, 41]
   pages:
   - trigger: action
     commands:
-    - '\pf[JUNO,happy]Juno: Sit! You have to sit! It''s the Lacemakers'' Bench. Everyone who walks the Strand sits here or
-      the cliffs fall in.'
-    - choices:
-      - Is that true?
-      - (Sit.)
+    - '\pf[JUNO,happy]Juno: Sit! You have to sit! It''s the Lacemakers'' Bench. Everyone who walks the Strand sits here or the cliffs fall in.'
+    - choices: ['Is that true?', (Sit.)]
       cancel: 2
       branches:
-      - - '\pf[JUNO,deadpan]Juno: No. But they haven''t fallen in, have they.'
-      - - se: Anim/Wind1
-        - script: Pokemon.play_cry(:WINGULL, 0, 70, 105) rescue nil
-        - You sit. Juno sits. A Wingull lands on the end of the bench. Nobody says anything for a while. The sea does most
-          of the talking.
+      - ['\pf[JUNO,deadpan]Juno: No. But they haven''t fallen in, have they.']
+      - - {se: Anim/Wind1}
+        - {script: 'Pokemon.play_cry(:WINGULL, 0, 70, 105) rescue nil'}
+        - You sit. Juno sits. A Wingull lands on the end of the bench. Nobody says anything for a while. The sea does most of the talking.
         - '\pf[JUNO,neutral]Juno: ...This is nice. I don''t get to sit. I''m always going somewhere with a basket.'
         - '\pf[JUNO,happy]Juno: Right! That''s enough nice! Saltmere!'
-        - heal: true
+        - {heal: true}
 - type: event
   name: The fallen arch
-  at:
-  - 44
-  - 15
+  at: [44, 15]
   pages:
   - trigger: action
-    commands:
-    - The third arch. Its span fell in a winter storm before anyone alive was born, and took the old way up onto the down
-      with it.
+    commands: ['The third arch. Its span fell in a winter storm before anyone alive was born, and took the old way up onto the down with it.']
 - type: item
-  at:
-  - 44
-  - 10
+  at: [44, 10]
   item: PEARL
   hidden: true
   name: HiddenItem (third arch)
 - type: event
   name: Sea-pinks
-  at:
-  - 22
-  - 8
+  at: [22, 8]
   pages:
   - trigger: action
-    commands:
-    - 'A hollow on the down, hidden by gorse: a whole field of sea-pinks. On clear mornings, they say, the Flabebe come to
-      dance here.'
+    commands: ['A hollow on the down, hidden by gorse: a whole field of sea-pinks. On clear mornings, they say, the Flabebe come to dance here.']
 - type: item
-  at:
-  - 121
-  - 41
+  at: [121, 41]
   item: POTION
 - type: item
-  at:
-  - 12
-  - 6
+  at: [12, 6]
   item: POKEBALL
 - type: item
-  at:
-  - 97
-  - 48
+  at: [97, 48]
   item: SUPERPOTION
 - type: item
-  at:
-  - 126
-  - 8
+  at: [126, 8]
   item: NUGGET
   hidden: true
   name: HiddenItem (high down)
 - type: item
-  at:
-  - 68
-  - 33
+  at: [68, 33]
   item: ETHER
 - type: event
   name: Dobbs the shell-gatherer
-  at:
-  - 28
-  - 45
+  at: [28, 45]
   pages:
   - trigger: action
     commands:
-    - script: pf_trial_talk(:DOBBS)
-    graphic:
-      sprite: NPC 27
-      dir: down
+    - {script: 'pf_trial_talk(:DOBBS)'}
+    graphic: {sprite: NPC 27, dir: down}
 - type: event
   name: Fisher at the camp
-  at:
-  - 36
-  - 46
+  at: [36, 46]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: down
+  - graphic: {sprite: NPC 25, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - The cove's ours till the tide says otherwise. Sit by the fire. Mind the crab, he's ours as well.
+    commands: ['The cove''s ours till the tide says otherwise. Sit by the fire. Mind the crab, he''s ours as well.']
 - type: event
   name: Drowned sample-book
-  at:
-  - 71
-  - 46
+  at: [71, 46]
   pages:
   - trigger: action
-    commands:
-    - A weaver's sample-book, swollen with seawater. Every page is a lace pattern copied from these cliffs.
-    - 'On the last page, in a different hand: "Found the Thread. Going home by the forest road." It is dated the winter the
-      road closed.'
+    commands: ['A weaver''s sample-book, swollen with seawater. Every page is a lace pattern copied from these cliffs.', 'On the last page, in a different hand: "Found
+        the Thread. Going home by the forest road." It is dated the winter the road closed.']
 - type: item
-  at:
-  - 73
-  - 46
+  at: [73, 46]
   item: SHELLBELL
   hidden: true
   name: HiddenItem (the Lost Thread)
 - type: event
   name: Lacecliff Shed Door B
-  at:
-  - 112
-  - 45
+  at: [112, 45]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - The weathered door is latched with a rusty hook. Sea-charts and dried kelp hang inside.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: RB Waxed crate
-  at:
-  - 66
-  - 48
+  at: [66, 48]
   pages:
   - commands:
     - if: PBDayNight.isNight?
       then:
-      - se: Cries/NICKIT
-      - script: pbReceiveItem(:BLACKGLASSES)
-      - selfswitch:
-        - A
-        - true
-      else:
-      - An old waxed crate, wedged in the rocks. The tide is in over its lid.
+      - {se: Cries/NICKIT}
+      - {script: 'pbReceiveItem(:BLACKGLASSES)'}
+      - selfswitch: [A, true]
+      else: ['An old waxed crate, wedged in the rocks. The tide is in over its lid.']
     trigger: action
     move: fixed
-  - commands:
-    - An old waxed crate, empty now.
+  - commands: ['An old waxed crate, empty now.']
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   story: reboot_ch1
 - type: event
   name: RB Charcoal rubbing
-  at:
-  - 75
-  - 48
+  at: [75, 48]
   pages:
   - commands:
     - if: PBDayNight.isNight?
       then:
       - A faded rubbing of strange, eye-shaped runes arranged in a ring of seventeen points—one space left blank.
       - 'Scrawled along the margin in fresh ink: "Compare against Duneholt Ossuary wall."'
-      - script: pfm_set(:sq06_lost_thread_rubbing)
-      else:
-      - A sheet of charcoal paper, soaked through. It will dry by dark.
+      - {script: 'pfm_set(:sq06_lost_thread_rubbing)'}
+      else: ['A sheet of charcoal paper, soaked through. It will dry by dark.']
     trigger: action
     move: fixed
   story: reboot_ch1
 - type: event
   name: RB Storm-Log 2
-  at:
-  - 77
-  - 46
+  at: [77, 46]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:sq03_storm_logs_started)'
+    - {comment: 'Condition: map_flag(:sq03_storm_logs_started)'}
     - 'Storm-Log #2: "Oct 11 — Chalk arches hummed before the tide turned. Not wind—something deeper."'
-    - script: pfm_add(:sq03_logs_found)
-    - selfswitch:
-      - A
-      - true
+    - {script: 'pfm_add(:sq03_logs_found)'}
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: Object ball
-      dir: down
+    graphic: {sprite: Object ball, dir: down}
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   story: reboot_ch1

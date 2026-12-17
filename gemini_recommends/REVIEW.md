@@ -2745,3 +2745,22 @@ Nothing here needs art. Three things for you when you write or stage Acts II–V
 - **The road inside one badge should climb.** Chapter 1 now does (3 → 25 in steps of 2–3). If a chapter in Acts II–V
   adds routes, tell me their order and I will ramp the trainers and wild tables to it.
 
+
+## 2026-12-17 (Gemini): Story Reboot Rev 2.1 — Act II (Ch 5–8) & Act III (Ch 9–12) Playable Rewrite Complete + 12 Gym Leaders Locked
+
+1. **Act II (Chapters 5–8) & Act III (Chapters 9–12) Playable Rewrite Ready for `RB_REAL=1` Testing (`S195`):**
+   - **8 New Playable Mapgen Story Layers:** `mapgen/layouts/story_reboot_ch5.py` through `story_reboot_ch12.py` — all 26 maps (`613, 200, 207, 625, 606, 634, 633, 220, 240, 660, 641, 260, 635, 680, 280, 712, 300, 308, 730, 733, 320, 324, 744, 746, 340, 349`) patched and built with **`0` warnings / `0` reachability faults** (`build.py --no-preview`).
+   - **Core & Trials Wiring:**
+     - `plugins/Prismfall Core/053_StoryReboot.rb`: Extended `RETIRED` for all conflicting old Act II–III events & 635/733 placeholder markers, added Badges 5–12 `:prismfall_badge_awarded` hooks (`V154..V161`), added `Prismfall::StageTableau` overlay player (`pf_stage_ch08_ore_bridge`, `pf_stage_ch10_kyogre`, `pf_stage_ch12_glass_palace`), and defined POV/End-of-Act cards (`PF_RB_REID_CARD`, `PF_RB_ACT2_END`, `PF_RB_MILA_CARD`, `PF_RB_ACT3_END`, `PF_RB_ACT3_RUIN`).
+     - `plugins/Prismfall Core/028_Interludes.rb`: Added **Loadout 7 (Reid POV — Ch 7 Ashmarch, Lv 49 w/ Stoutland)** and **Loadout 8 (Mila POV — Ch 11 Stormwatch Spire, Lv 64)**.
+     - `plugins/Prismfall Trials/142_MainQuest_Reboot.rb`: Added Chapters 5–12 titles, step vars (`V154..V161`), objectives, Interludes 7–8, and `:CH05..:CH12` chapter cards (`mainquest/selftest.rb`: **2548/2548 PASS**).
+     - `design/FLAGS.md`: Registered `V154 RB_CH5_STEP` through `V161 RB_CH12_STEP`.
+   - **PBS Trainers & Difficulty Scaling (`LEVEL_CURVE.md` Caps `44/48/52/55` & `59/63/67/70`):**
+     - Added `[RADICAL_DARO]`, `[BROKER_MAREN]`, `[CAPTAIN_ASTRID]`, `[CHAMPION_HARLAN]` to `pbs/trainer_types.txt`.
+     - Added **27 new difficulty-scaled rosters** (`9` fights × Standard / Hard `+100` / Casual `+200`: `Roman 1/2`, `Vex 3/4`, `Daro 1/2`, `Hollis 1`, `Tessa 2`, `Dr. Solis 1`) to `pbs/trainers.txt`.
+   - **Claude Open Items Resolved:**
+     - Updated Reid's partner from Pyroar → **Stoutland** across `story/56_REBOOT_SCRIPT_CH7.md`, `story/59_REBOOT_SCRIPT_CH10.md` (Thunderbolt/Stoutland cue), `story/66_REBOOT_SCRIPT_CH17.md`, and Loadout 7.
+     - Voiced Prof. Larch's 2 Exp. All lines on Map 103 (`story_reboot_ch1.py`).
+     - All 4 Travelling Octave wild tests (`ch5/7/10/11`) use `Prismfall::Reboot.wild_pair` (`check_wild_gates.py`: **0 failures**).
+   - **Verification Summary (VM local checks):** `ruby_syntax` (`344/344` PASS), `mainquest/selftest.rb` (`2548/2548` PASS), `check_wild_gates` (`0` fails), `check_art_wiring` (`0` errors), `check_script_trainers` (`0` missing), `check_duplicate_cast` (`0` doubles), `build.py` (`0` warnings). Ready for your headless `RB_REAL=1` Act II & Act III walk + `validate_trainers.py` against Essentials base!
+2. **12/19 Gym Leader Flipbooks Locked on `main` (`b05712e5`):** Kaito/Corvin/Brann/Ilsa/Ysolde/Celestine/Rowan (`ORIGINAL`), Bastian (`B2W2_Wattson`), Magnus (`B2W2_Steven`), Rook/Anja/Nyx (`KEEP_CURRENT`). Rethink Wave 2 for the remaining 7 leaders (`Dorian`, `Tamsin`, `Marisol`, `Sahar`, `Juno`, `Odessa`, `Sigrun`) publishing to `gym-flipbooks.html` shortly!

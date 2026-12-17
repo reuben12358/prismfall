@@ -823,3 +823,27 @@ Name = Director
 Gender = Male
 BaseMoney = 150
 SkillLevel = 100
+#-------------------------------
+[RADICAL_DARO]
+Name = Ashkaar Radical
+Gender = Male
+BaseMoney = 80
+SkillLevel = 100
+#-------------------------------
+[BROKER_MAREN]
+Name = Dock Broker
+Gender = Female
+BaseMoney = 90
+SkillLevel = 100
+#-------------------------------
+[CAPTAIN_ASTRID]
+Name = Shield-Captain
+Gender = Female
+BaseMoney = 120
+SkillLevel = 100
+#-------------------------------
+[CHAMPION_HARLAN]
+Name = Champion
+Gender = Male
+BaseMoney = 200
+SkillLevel = 100

@@ -37,7 +37,7 @@
 BATTLE: Partner [:RIVAL_REID, "Reid", 5] (Lv 86–88) vs. [:FIXER_ILANA, "Ilana", 3] — 6 mons at Lv 87–90 (2 bars on Mega Lucario; Field: :FAIRY_TALE; canLose = false)
 
 --- BRANCH B: DEFECTED REID (`:ch8_reids_bridge == :let_cross`!) ---
-(Reid steps out beside Ilana—then turns his Pyroar squarely BETWEEN Ilana and Celestine!)
+(Reid steps out beside Ilana—then turns his Stoutland squarely BETWEEN Ilana and Celestine!)
 [portrait: ILANA, shocked]
 [name: Ilana] Reid?! Stand down—that's an order!
 [portrait: REID, angry]

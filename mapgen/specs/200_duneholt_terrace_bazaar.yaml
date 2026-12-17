@@ -1058,3 +1058,23 @@ events:
     - {script: 'pf_grave_reader(:act1_3)'}
   type: event
   at: [22, 20]
+- type: event
+  name: RB Gym 5 gate
+  at: [8, 39]
+  pages:
+  - commands:
+    - 'Sahar''s Aide: Warden Sahar''s reviewing Mural Gallery reports inside the Elector''s Palace right now.'
+    - 'Sahar''s Aide: Check in with your friend Tessa at the Mural Gallery first—the Dig opens right after.'
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 2]
+    through: true
+  story: reboot_ch5

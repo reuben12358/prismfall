@@ -121,3 +121,309 @@ events:
   text: 'THE VEILED THRONE — ROYAL COURT OF ANTUMBRA
 
     ''Six seats in mirror balance; one Archseer behind the Glass.'''
+- type: event
+  name: RB Harlan (Throne)
+  at: [12, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[161] == 1
+      then:
+      - {script: 'Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'}
+      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance without stripping a single town bare!'
+      - '\pf[ORIN,neutral]Director Orin: Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care.'
+      - '\pf[ORIN,serious]Director Orin: I didn''t come to argue. I came for the Mind Plate.'
+      - {se: Anim/HyperBeam}
+      - {wait: 20}
+      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, its cells are splitting—!'
+      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, old friend.'
+      - {script: 'Prismfall::StageTableau.hide'}
+      - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
+        Orin against you across Acts IV–V!'
+      - choices: [Pull Champion Harlan clear and retreat (Canon Path), Shatter both barriers and SEIZE the Mind Plate (RUIN ROUTE)]
+        branches:
+        - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+          - '\pf[ORIN,neutral]Director Orin: Still choosing people over arithmetic, \PN? Keep running south to Ossaria. The Crucible finishes either way.'
+          - move:
+              who: RB Orin (Throne)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - '\pf[HARLAN,serious]Champion Harlan: You saved Zygarde''s core, kid...'
+          - 'Champion Harlan: Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!'
+          - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+        - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+          - {script: 'Prismfall.set_ruin_route(true) rescue ($game_switches[193] = true)'}
+          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! That resonance will tear Velmora apart!'
+          - '\pf[ORIN,shocked]Director Orin: ...No. You''re not trying to save them OR rebuild the Jewel. You want the throne for yourself!'
+          - '\pf[MILA,panic]Mila: \PN—stop! Drop the Plate—that''s NOT you!'
+          - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+        cancel: 0
+      - var: [RB_CH12_STEP, 2]
+      - var: [STORY_ACT, 4]
+      - var: [STORY_CHAPTER, 13]
+    trigger: action
+    move: fixed
+    graphic: {sprite: HARLAN, dir: right}
+    cond:
+      var: [RB_CH12_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+  story: reboot_ch12
+- type: event
+  name: RB Zygarde (Throne)
+  at: [11, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ZYGARDE}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ZYGARDE, dir: right}
+    cond:
+      var: [RB_CH12_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+  story: reboot_ch12
+- type: event
+  name: RB Orin (Throne)
+  at: [14, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[161] == 1
+      then:
+      - {script: 'Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'}
+      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance without stripping a single town bare!'
+      - '\pf[ORIN,neutral]Director Orin: Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care.'
+      - '\pf[ORIN,serious]Director Orin: I didn''t come to argue. I came for the Mind Plate.'
+      - {se: Anim/HyperBeam}
+      - {wait: 20}
+      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, its cells are splitting—!'
+      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, old friend.'
+      - {script: 'Prismfall::StageTableau.hide'}
+      - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
+        Orin against you across Acts IV–V!'
+      - choices: [Pull Champion Harlan clear and retreat (Canon Path), Shatter both barriers and SEIZE the Mind Plate (RUIN ROUTE)]
+        branches:
+        - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+          - '\pf[ORIN,neutral]Director Orin: Still choosing people over arithmetic, \PN? Keep running south to Ossaria. The Crucible finishes either way.'
+          - move:
+              who: RB Orin (Throne)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - '\pf[HARLAN,serious]Champion Harlan: You saved Zygarde''s core, kid...'
+          - 'Champion Harlan: Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!'
+          - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+        - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+          - {script: 'Prismfall.set_ruin_route(true) rescue ($game_switches[193] = true)'}
+          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! That resonance will tear Velmora apart!'
+          - '\pf[ORIN,shocked]Director Orin: ...No. You''re not trying to save them OR rebuild the Jewel. You want the throne for yourself!'
+          - '\pf[MILA,panic]Mila: \PN—stop! Drop the Plate—that''s NOT you!'
+          - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+        cancel: 0
+      - var: [RB_CH12_STEP, 2]
+      - var: [STORY_ACT, 4]
+      - var: [STORY_CHAPTER, 13]
+    trigger: action
+    move: fixed
+    graphic: {sprite: ORIN, dir: left}
+    cond:
+      var: [RB_CH12_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+  story: reboot_ch12
+- type: event
+  name: RB Throne climax 1
+  at: [12, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[161] == 1
+      then:
+      - {script: 'Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'}
+      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance without stripping a single town bare!'
+      - '\pf[ORIN,neutral]Director Orin: Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care.'
+      - '\pf[ORIN,serious]Director Orin: I didn''t come to argue. I came for the Mind Plate.'
+      - {se: Anim/HyperBeam}
+      - {wait: 20}
+      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, its cells are splitting—!'
+      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, old friend.'
+      - {script: 'Prismfall::StageTableau.hide'}
+      - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
+        Orin against you across Acts IV–V!'
+      - choices: [Pull Champion Harlan clear and retreat (Canon Path), Shatter both barriers and SEIZE the Mind Plate (RUIN ROUTE)]
+        branches:
+        - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+          - '\pf[ORIN,neutral]Director Orin: Still choosing people over arithmetic, \PN? Keep running south to Ossaria. The Crucible finishes either way.'
+          - move:
+              who: RB Orin (Throne)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - '\pf[HARLAN,serious]Champion Harlan: You saved Zygarde''s core, kid...'
+          - 'Champion Harlan: Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!'
+          - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+        - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+          - {script: 'Prismfall.set_ruin_route(true) rescue ($game_switches[193] = true)'}
+          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! That resonance will tear Velmora apart!'
+          - '\pf[ORIN,shocked]Director Orin: ...No. You''re not trying to save them OR rebuild the Jewel. You want the throne for yourself!'
+          - '\pf[MILA,panic]Mila: \PN—stop! Drop the Plate—that''s NOT you!'
+          - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+        cancel: 0
+      - var: [RB_CH12_STEP, 2]
+      - var: [STORY_ACT, 4]
+      - var: [STORY_CHAPTER, 13]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+    through: true
+  story: reboot_ch12
+- type: event
+  name: RB Throne climax 2
+  at: [13, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[161] == 1
+      then:
+      - {script: 'Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'}
+      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance without stripping a single town bare!'
+      - '\pf[ORIN,neutral]Director Orin: Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care.'
+      - '\pf[ORIN,serious]Director Orin: I didn''t come to argue. I came for the Mind Plate.'
+      - {se: Anim/HyperBeam}
+      - {wait: 20}
+      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, its cells are splitting—!'
+      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, old friend.'
+      - {script: 'Prismfall::StageTableau.hide'}
+      - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
+        Orin against you across Acts IV–V!'
+      - choices: [Pull Champion Harlan clear and retreat (Canon Path), Shatter both barriers and SEIZE the Mind Plate (RUIN ROUTE)]
+        branches:
+        - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+          - '\pf[ORIN,neutral]Director Orin: Still choosing people over arithmetic, \PN? Keep running south to Ossaria. The Crucible finishes either way.'
+          - move:
+              who: RB Orin (Throne)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - '\pf[HARLAN,serious]Champion Harlan: You saved Zygarde''s core, kid...'
+          - 'Champion Harlan: Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!'
+          - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+        - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+          - {script: 'Prismfall.set_ruin_route(true) rescue ($game_switches[193] = true)'}
+          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! That resonance will tear Velmora apart!'
+          - '\pf[ORIN,shocked]Director Orin: ...No. You''re not trying to save them OR rebuild the Jewel. You want the throne for yourself!'
+          - '\pf[MILA,panic]Mila: \PN—stop! Drop the Plate—that''s NOT you!'
+          - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+        cancel: 0
+      - var: [RB_CH12_STEP, 2]
+      - var: [STORY_ACT, 4]
+      - var: [STORY_CHAPTER, 13]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+    through: true
+  story: reboot_ch12
+- type: event
+  name: RB Throne climax 3
+  at: [14, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[161] == 1
+      then:
+      - {script: 'Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'}
+      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance without stripping a single town bare!'
+      - '\pf[ORIN,neutral]Director Orin: Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care.'
+      - '\pf[ORIN,serious]Director Orin: I didn''t come to argue. I came for the Mind Plate.'
+      - {se: Anim/HyperBeam}
+      - {wait: 20}
+      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, its cells are splitting—!'
+      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, old friend.'
+      - {script: 'Prismfall::StageTableau.hide'}
+      - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
+        Orin against you across Acts IV–V!'
+      - choices: [Pull Champion Harlan clear and retreat (Canon Path), Shatter both barriers and SEIZE the Mind Plate (RUIN ROUTE)]
+        branches:
+        - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+          - '\pf[ORIN,neutral]Director Orin: Still choosing people over arithmetic, \PN? Keep running south to Ossaria. The Crucible finishes either way.'
+          - move:
+              who: RB Orin (Throne)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - '\pf[HARLAN,serious]Champion Harlan: You saved Zygarde''s core, kid...'
+          - 'Champion Harlan: Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!'
+          - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+        - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+          - {script: 'Prismfall.set_ruin_route(true) rescue ($game_switches[193] = true)'}
+          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! That resonance will tear Velmora apart!'
+          - '\pf[ORIN,shocked]Director Orin: ...No. You''re not trying to save them OR rebuild the Jewel. You want the throne for yourself!'
+          - '\pf[MILA,panic]Mila: \PN—stop! Drop the Plate—that''s NOT you!'
+          - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+        cancel: 0
+      - var: [RB_CH12_STEP, 2]
+      - var: [STORY_ACT, 4]
+      - var: [STORY_CHAPTER, 13]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+    through: true
+  story: reboot_ch12

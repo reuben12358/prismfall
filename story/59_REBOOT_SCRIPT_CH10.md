@@ -75,7 +75,7 @@ BATTLE: [:RIVAL_TESSA, "Tessa", 2] — Field: :ICY · 6 mons at Lv 59–61 (Amph
 
 --- IF `pf_chose?(:ch8_reids_bridge, :cover)` (REID'S UNANNOUNCED REDEMPTION RETURN!) ---
 (SET `:ch10_mila_split = :reid_returns` automatically!)
-(SE: Anim/Flamethrower — A blazing arc of fire carves straight across the whiteout from the upper stairs!)
+(SE: Anim/Thunderbolt — A crackling arc of gold lightning and Stoutland's deep bark carve straight across the whiteout from the upper stairs!)
 [portrait: REID, serious]
 [name: Reid] Don't look so surprised! Told you I owed you one, \PN!
 [portrait: MILA, shocked]

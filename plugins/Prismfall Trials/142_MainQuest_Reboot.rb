@@ -14,9 +14,25 @@
 #===============================================================================
 module Prismfall
   module MainQuest
-    REBOOT_TITLES = { 1 => "Low Tide, Open Road", 2 => "Threads Under Tension", 3 => "Whiteout & Saltwater",
-                      4 => "Lights Out in Lumen" }.freeze      # Act II's chapters have no reboot titles yet
-    REBOOT_STEP_VARS = { 1 => 150, 2 => 151, 3 => 152, 4 => 153 }.freeze
+    REBOOT_TITLES = {
+      1  => "Low Tide, Open Road",
+      2  => "Threads Under Tension",
+      3  => "Whiteout & Saltwater",
+      4  => "Lights Out in Lumen",
+      5  => "Old Ink Under Sand",
+      6  => "The Bitter Runoff",
+      7  => "Embers on the Ashmarch",
+      8  => "Reid's Bridge",
+      9  => "The Siege of Verdance",
+      10 => "The Thaw & The Split Road",
+      11 => "Stormwatch Spire",
+      12 => "The Palace of Glass"
+    }.freeze
+    REBOOT_STEP_VARS = {
+      1 => 150, 2 => 151, 3 => 152, 4 => 153,
+      5 => 154, 6 => 155, 7 => 156, 8 => 157,
+      9 => 158, 10 => 159, 11 => 160, 12 => 161
+    }.freeze
     # [chapter][step] = [title, text]; step n = the scene that comes next (the layers' docstrings)
     REBOOT_OBJECTIVES = {
       1 => {
@@ -53,19 +69,73 @@ module Prismfall
         4 => ["The Brass Road", "Act I is over. Take the Brass Road west out of Lumen toward Duneholt."]
       },
       5 => {
-        0 => ["The Brass Road", "Take the Brass Road west out of Lumen toward Duneholt."]
+        0 => ["The Brass Road", "Take the Brass Road west out of Lumen across Sunbleach Flats toward Duneholt."],
+        1 => ["Elector's Palace", "Visit the Mural Gallery inside Duneholt's Elector's Palace with Tessa."],
+        2 => ["Gym 5: The Dig", "Earn your fifth badge from Warden Sahar at Duneholt's Gym."],
+        3 => ["The Ossuary of Dunes", "Follow Marrow Road to the Ossuary Script Vault and find what Dr. Solis uncovered."],
+        4 => ["South to Mirefen", "Take the Leach Road south through Wormwood Lea toward Mirefen."]
+      },
+      6 => {
+        0 => ["Wormwood Lea", "Meet Juno sampling the blackout runoff out on Wormwood Lea."],
+        1 => ["Mirefen", "Head down the Gutterfall into Mirefen and check Corvin's Infirmary."],
+        2 => ["The Lift-Strike", "Talk to Corvin outside his Infirmary—or clear the three Bone-Char Filter Towers first."],
+        3 => ["Gym 6: Mirefen Gym", "Corvin's Gym doors are open. Earn your sixth badge."],
+        4 => ["The Sulfur Road", "Head east over Leechman's Walk and Lake Sallow toward Cindervault."]
+      },
+      7 => {
+        0 => ["Cindervault", "Head up to Cindervault's Forge Terraces where Brann is holding off Ashkaar radicals."],
+        1 => ["Gym 7: The Foundry", "Challenge Warden Brann inside Cindervault's Foundry Gym for your seventh badge."],
+        2 => ["The Ashmarch", "Take the Ashmarch and Ironway west toward Ironreach."]
+      },
+      8 => {
+        0 => ["Ironreach", "Head into Ironreach's Pit Forecourt where Warden Kaito is facing Commander Hollis."],
+        1 => ["Gym 8: The Iron Pit", "Challenge Warden Kaito inside Ironreach Gym for your eighth badge."],
+        2 => ["The Ore-Bridge", "Run west down the Ironway to the Ore-Bridge before dark—someone pulled the deep-rail codes!"],
+        3 => ["The Root Road", "Act II is over. Follow the Root Road north from Ironreach toward Verdance."]
+      },
+      9 => {
+        0 => ["The Rootdeep", "Head north through the Tailings into the Rootdeep on your way to Verdance."],
+        1 => ["The Siege of Verdance", "Hurry into Verdance's Market Terraces—Hollis and Roman are moving on the city."],
+        2 => ["Gym 9: Verdance Gym", "Meet Warden Juno inside Verdance Gym to earn your ninth badge."],
+        3 => ["The Hart Road", "Take the Hart Road north through the Hoarwood toward Whalebone Road and Rimeholt."]
+      },
+      10 => {
+        0 => ["Whalebone Road", "Head up Whalebone Road where Captain Astrid's shields face Commander Hollis's Mandate line."],
+        1 => ["Gym 10: Rimeholt Gym", "Challenge Warden Anja inside Rimeholt's Lake Hall Gym for your tenth badge."],
+        2 => ["Whalebone Ice Vault", "Hurry to the Whalebone Keep Ice Vault—someone is drilling straight into Lake Rime!"],
+        3 => ["The Mast Glacier", "Take Thane's Sled-Road north over Mast Glacier to Anchorhold's airship dock."]
+      },
+      11 => {
+        0 => ["Airship Windcutter", "Board the Airship Windcutter at Anchorhold for the crossing to Skyreach."],
+        1 => ["Skyreach", "Meet Warden Odessa outside Skyreach Gym as Mandate warrants hit the Tetherline."],
+        2 => ["Gym 11: Skyreach Gym", "Return to Skyreach Gym and earn your eleventh badge in Odessa's Doubles arena."],
+        3 => ["To Antumbra", "Slip through Conductors' Causeway and Looking-Glass Wood into Lucent."]
+      },
+      12 => {
+        0 => ["Gym 12: Lucent Gym", "Earn your twelfth badge from Warden Ilsa inside Lucent's Mirror Arena."],
+        1 => ["The Palace of Glass", "Hurry into the Palace of Glass Veiled Throne—Champion Harlan and Director Orin are already inside."],
+        2 => ["Act IV: Ossaria", "Act III is over. Take Antumbra Gate B south toward Cragholm."]
+      },
+      13 => {
+        0 => ["Act IV: Ossaria", "Take Antumbra Gate B south toward Cragholm."]
       }
     }.freeze
     REBOOT_SPIRE = ["The Lumen Spire", "Rook's Circuit Gym is shut while he's at the Exhibition preview. Find him up the Lumen Spire."].freeze
     REBOOT_MORNING = ["The morning after", "Step out of the Lumen Pokémon Center. Someone's been waiting by the steps."].freeze
-    # V119 INTERLUDE_ACTIVE 6: Tessa's section (028, interlude 6)
-    REBOOT_INTERLUDES = { 6 => ["Tessa", "The hum in the wood",
-                                "You are Tessa. Something behind the old shrine in Gossamer Wood is scaring the silk-moths."] }.freeze
+    # V119 INTERLUDE_ACTIVE 6/7/8: Tessa (Ch2), Reid (Ch7), Mila (Ch11)
+    REBOOT_INTERLUDES = {
+      6 => ["Tessa", "The hum in the wood",
+            "You are Tessa. Something behind the old shrine in Gossamer Wood is scaring the silk-moths."],
+      7 => ["Reid", "The Ashmarch",
+            "You are Reid. Push west along the Ashmarch to clear Daro's ambush alone."],
+      8 => ["Mila", "Stormwatch Spire",
+            "You are Mila. Climb Stormwatch Spire to the roof switchboard and broadcast Tessa's proof."]
+    }.freeze
 
     def self.reboot?(ch = nil)
       return false if !defined?(Prismfall::Reboot) || !Prismfall::Reboot.act1?
       ch ||= chapter
-      return ch.between?(0, 5)
+      return ch.between?(0, 13)
     end
 
     def self.reboot_chapter(ch); return [ch, 1].max; end      # the ferry (V102 0) is the reboot's Chapter 1
@@ -84,12 +154,19 @@ module Prismfall
       return key ? table[key] : ["", ""]
     end
 
+    def self.reboot_act_label(rc)
+      return "Act I"   if rc <= 4
+      return "Act II"  if rc <= 8
+      return "Act III" if rc <= 12
+      return "Act IV"
+    end
+
     def self.reboot_heading(ch, inter = 0)
-      if inter == 6
-        return "Interlude · #{REBOOT_INTERLUDES[6][0]}"
+      if REBOOT_INTERLUDES[inter]
+        return "Interlude · #{REBOOT_INTERLUDES[inter][0]}"
       end
       rc = reboot_chapter(ch)
-      act = (rc >= 5) ? "Act II" : "Act I"
+      act = reboot_act_label(rc)
       return "#{act} · Chapter #{rc}" if !REBOOT_TITLES[rc]
       return "#{act} · Chapter #{rc} · #{REBOOT_TITLES[rc]}"
     end
@@ -106,8 +183,8 @@ module Prismfall
         return rb_old_current if !reboot?(ch)
         st = reboot_step(ch)
         inter = var(V_INTERLUDE)
-        if inter == 6 && REBOOT_INTERLUDES[6]
-          title, text = REBOOT_INTERLUDES[6][1], REBOOT_INTERLUDES[6][2]
+        if REBOOT_INTERLUDES[inter]
+          title, text = REBOOT_INTERLUDES[inter][1], REBOOT_INTERLUDES[inter][2]
         else
           inter = 0
           title, text = reboot_objective(ch, st)
@@ -125,7 +202,7 @@ module Prismfall
 
       def earlier(ch = chapter)
         return rb_old_earlier(ch) if !reboot?(ch)
-        return (1...reboot_chapter(ch)).to_a.reverse.map { |c| ["Chapter #{c} · #{REBOOT_TITLES[c]}", "Act I"] }
+        return (1...reboot_chapter(ch)).to_a.reverse.map { |c| ["Chapter #{c} · #{REBOOT_TITLES[c]}", reboot_act_label(c)] }
       end
     end
     end
@@ -133,28 +210,36 @@ module Prismfall
 end
 
 #===============================================================================
-# The chapter cards on a reboot save (020 ChapterOpeningCards plays them when V102 changes). The old cards are the old
-# chapters (Tidewatch, Curtain Call, The Weaver's Debt, Both Ways); here the reboot's titles and places go on the card
-# art that matches the place (Ch2 Briarwick on the old Briarwick art, Ch3 Ebbmouth on the Ebbmouth art, Ch4 Lumen on
-# the Lumen art) until Gemini paints reboot cards. Lumen's tower is the Lumen Spire (Gemini's Rev 2.1 decision,
-# CH2_4_FILLER_LINES.md); the map banners still say Meridian until the cut-over renames them. The reboot's Chapter 1 starts on the ferry, so the prologue card
-# (V102 0) shows Chapter 1 and the Chapter 1 card (V102 1, the pier) is then skipped. The old Chapter 5 card
-# (Ten Years of Light, the gala the reboot retired) does not play at the end of Act I; Act II isn't rebuilt yet.
+# The chapter cards on a reboot save (020 ChapterOpeningCards plays them when V102 changes).
 #===============================================================================
 if defined?(Prismfall::ChapterCards) && defined?(Prismfall::ChapterCards::CHAPTERS)
   module Prismfall
     module ChapterCards
       REBOOT_ACT1 = "ACT I · BEFORE THE ICE BREAKS"
-      # the key V102 asks for => [the old card whose art it uses, title, place]
+      REBOOT_ACT2 = "ACT II · FAULT LINES"
+      REBOOT_ACT3 = "ACT III · THE MANDATE & THE THAW"
+      # the key V102 asks for => [the old card whose art it uses, title, place, act_label]
       REBOOT_CARDS = {
-        :CH00 => [:CH01, "Low Tide, Open Road",   "Ferrow's Landing · Saltmere"],
-        :CH01 => [:CH01, "Low Tide, Open Road",   "Ferrow's Landing · Saltmere"],
-        :CH02 => [:CH03, "Threads Under Tension", "The Weavers' Road · Briarwick"],
-        :CH03 => [:CH04, "Whiteout & Saltwater",  "Frostwick · Ebbmouth"],
-        :CH04 => [:CH05, "Lights Out in Lumen",   "Lumen City · Lumen Spire"]
+        :CH00 => [:CH01, "Low Tide, Open Road",       "Ferrow's Landing · Saltmere",         REBOOT_ACT1],
+        :CH01 => [:CH01, "Low Tide, Open Road",       "Ferrow's Landing · Saltmere",         REBOOT_ACT1],
+        :CH02 => [:CH03, "Threads Under Tension",     "The Weavers' Road · Briarwick",       REBOOT_ACT1],
+        :CH03 => [:CH04, "Whiteout & Saltwater",      "Frostwick · Ebbmouth",                REBOOT_ACT1],
+        :CH04 => [:CH05, "Lights Out in Lumen",       "Lumen City · Lumen Spire",            REBOOT_ACT1],
+        :CH05 => [:CH06, "Old Ink Under Sand",        "Duneholt · Ossuary of Dunes",         REBOOT_ACT2],
+        :CH06 => [:CH07, "The Bitter Runoff",         "Wormwood Lea · Mirefen",              REBOOT_ACT2],
+        :CH07 => [:CH08, "Embers on the Ashmarch",    "Cindervault · The Ashmarch",          REBOOT_ACT2],
+        :CH08 => [:CH09, "Reid's Bridge",             "Ironreach · The Ironway Ore-Bridge",  REBOOT_ACT2],
+        :CH09 => [:CH10, "The Siege of Verdance",     "The Rootdeep · Verdance",             REBOOT_ACT3],
+        :CH10 => [:CH11, "The Thaw & The Split Road", "Whalebone Road · Rimeholt",           REBOOT_ACT3],
+        :CH11 => [:CH12, "Stormwatch Spire",          "Airship Windcutter · Skyreach",       REBOOT_ACT3],
+        :CH12 => [:CH13, "The Palace of Glass",       "Lucent · Veiled Throne",              REBOOT_ACT3]
       }.freeze
-      REBOOT_NUMS = { :CH00 => "CHAPTER 1", :CH01 => "CHAPTER 1", :CH02 => "CHAPTER 2", :CH03 => "CHAPTER 3",
-                      :CH04 => "CHAPTER 4" }.freeze
+      REBOOT_NUMS = {
+        :CH00 => "CHAPTER 1",  :CH01 => "CHAPTER 1",  :CH02 => "CHAPTER 2",  :CH03 => "CHAPTER 3",
+        :CH04 => "CHAPTER 4",  :CH05 => "CHAPTER 5",  :CH06 => "CHAPTER 6",  :CH07 => "CHAPTER 7",
+        :CH08 => "CHAPTER 8",  :CH09 => "CHAPTER 9",  :CH10 => "CHAPTER 10", :CH11 => "CHAPTER 11",
+        :CH12 => "CHAPTER 12"
+      }.freeze
 
       def self.reboot_cards?
         return defined?(Prismfall::Reboot) && Prismfall::Reboot.act1?
@@ -162,10 +247,11 @@ if defined?(Prismfall::ChapterCards) && defined?(Prismfall::ChapterCards::CHAPTE
 
       # The card config for a key on a reboot save, or nil (no card).
       def self.reboot_card(key)
-        return CHAPTERS[key] if !REBOOT_CARDS[key] && key != :CH05
-        return nil if key == :CH05
-        art, title, place = REBOOT_CARDS[key]
-        return CHAPTERS[art].merge(num: REBOOT_NUMS[key], title: title, act: REBOOT_ACT1, location: place)
+        return CHAPTERS[key] if !REBOOT_CARDS[key] && key != :CH13
+        return nil if key == :CH13
+        art, title, place, act = REBOOT_CARDS[key]
+        base = CHAPTERS[art] || CHAPTERS[:CH01]
+        return base.merge(num: REBOOT_NUMS[key], title: title, act: act, location: place)
       end
 
       class << self

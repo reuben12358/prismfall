@@ -467,4 +467,388 @@ events:
     graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: left}
   at: [92, 32]
   story: ch9
+- type: event
+  name: RB Reid POV Start
+  at: [95, 35]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - tone: [0, 0, 0, 0, 18]
+    - {wait: 18}
+    - '\pf[REID,serious]Reid: Five badges behind \PN. Swept by Ilana. Swept by Roman.'
+    - '\pf[REID,angry]Reid: If I clear Daro''s ambush off the Ashmarch myself, nobody gets to call me dead weight again.'
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: reboot_ch7
+- type: event
+  name: RB Daro (Ashmarch)
+  at: [56, 35]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pf_interlude?(7) && $game_variables[156] == 1
+      then:
+      - '\pf[DARO,smug]Daro: Look who wandered off the leash! Didn''t you lose in Lumen, kid?'
+      - '\pf[REID,angry]Reid: Shut up and send ''em out!'
+      - if: setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
+        then: []
+        else: []
+      - '\pf[REID,panic]Reid: Wait—there''s six more?! Stoutland, hold on—!'
+      - {se: Anim/Psychic}
+      - {wait: 16}
+      - move:
+          who: RB Ilana (Ashmarch)
+          route:
+          - {opacity: 255}
+          - down
+          - down
+          wait: true
+      - '\pf[ILANA,neutral]Ilana: Leave him. Your fight isn''t with a circuit runner.'
+      - '\pf[DARO,angry]Daro: Directorate fixer! Tch—pull back, boys! We''re not tangling with her!'
+      - move:
+          who: RB Daro (Ashmarch)
+          route:
+          - up
+          - up
+          - left
+          - {opacity: 0}
+          wait: true
+      - '\pf[REID,angry]Reid: ...I didn''t ask for your help! You''re the one who wrecked my team in Lumen!'
+      - '\pf[ILANA,neutral]Ilana: I tested your team in Lumen. And just now you held off three radicals alone without flinching.'
+      - '\pf[ILANA,happy]Ilana: Look around, Reid. Crownhaven already picked \PN as its favorite story.'
+      - 'Ilana: If you''re tired of being someone else''s warm-up act, come work where results actually matter.'
+      - '\pf[REID,sad]Reid: ...I''m not selling out my friends.'
+      - '\pf[ILANA,neutral]Ilana: Nobody asked you to. Just think about who actually showed up on this road tonight.'
+      - move:
+          who: RB Ilana (Ashmarch)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH7_STEP, 2]
+      - var: [STORY_CHAPTER, 8]
+      - transfer: {map: 240, x: 21, y: 5, dir: down}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+    trigger: action
+    move: fixed
+    graphic: {sprite: DARO, dir: right}
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
+- type: event
+  name: RB Ilana (Ashmarch)
+  at: [57, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILANA, dir: down, opacity: 0}
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
+- type: event
+  name: RB Reid ambush 1
+  at: [58, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: pf_interlude?(7) && $game_variables[156] == 1
+      then:
+      - '\pf[DARO,smug]Daro: Look who wandered off the leash! Didn''t you lose in Lumen, kid?'
+      - '\pf[REID,angry]Reid: Shut up and send ''em out!'
+      - if: setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
+        then: []
+        else: []
+      - '\pf[REID,panic]Reid: Wait—there''s six more?! Stoutland, hold on—!'
+      - {se: Anim/Psychic}
+      - {wait: 16}
+      - move:
+          who: RB Ilana (Ashmarch)
+          route:
+          - {opacity: 255}
+          - down
+          - down
+          wait: true
+      - '\pf[ILANA,neutral]Ilana: Leave him. Your fight isn''t with a circuit runner.'
+      - '\pf[DARO,angry]Daro: Directorate fixer! Tch—pull back, boys! We''re not tangling with her!'
+      - move:
+          who: RB Daro (Ashmarch)
+          route:
+          - up
+          - up
+          - left
+          - {opacity: 0}
+          wait: true
+      - '\pf[REID,angry]Reid: ...I didn''t ask for your help! You''re the one who wrecked my team in Lumen!'
+      - '\pf[ILANA,neutral]Ilana: I tested your team in Lumen. And just now you held off three radicals alone without flinching.'
+      - '\pf[ILANA,happy]Ilana: Look around, Reid. Crownhaven already picked \PN as its favorite story.'
+      - 'Ilana: If you''re tired of being someone else''s warm-up act, come work where results actually matter.'
+      - '\pf[REID,sad]Reid: ...I''m not selling out my friends.'
+      - '\pf[ILANA,neutral]Ilana: Nobody asked you to. Just think about who actually showed up on this road tonight.'
+      - move:
+          who: RB Ilana (Ashmarch)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH7_STEP, 2]
+      - var: [STORY_CHAPTER, 8]
+      - transfer: {map: 240, x: 21, y: 5, dir: down}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+    through: true
+  story: reboot_ch7
+- type: event
+  name: RB Reid ambush 2
+  at: [58, 35]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: pf_interlude?(7) && $game_variables[156] == 1
+      then:
+      - '\pf[DARO,smug]Daro: Look who wandered off the leash! Didn''t you lose in Lumen, kid?'
+      - '\pf[REID,angry]Reid: Shut up and send ''em out!'
+      - if: setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
+        then: []
+        else: []
+      - '\pf[REID,panic]Reid: Wait—there''s six more?! Stoutland, hold on—!'
+      - {se: Anim/Psychic}
+      - {wait: 16}
+      - move:
+          who: RB Ilana (Ashmarch)
+          route:
+          - {opacity: 255}
+          - down
+          - down
+          wait: true
+      - '\pf[ILANA,neutral]Ilana: Leave him. Your fight isn''t with a circuit runner.'
+      - '\pf[DARO,angry]Daro: Directorate fixer! Tch—pull back, boys! We''re not tangling with her!'
+      - move:
+          who: RB Daro (Ashmarch)
+          route:
+          - up
+          - up
+          - left
+          - {opacity: 0}
+          wait: true
+      - '\pf[REID,angry]Reid: ...I didn''t ask for your help! You''re the one who wrecked my team in Lumen!'
+      - '\pf[ILANA,neutral]Ilana: I tested your team in Lumen. And just now you held off three radicals alone without flinching.'
+      - '\pf[ILANA,happy]Ilana: Look around, Reid. Crownhaven already picked \PN as its favorite story.'
+      - 'Ilana: If you''re tired of being someone else''s warm-up act, come work where results actually matter.'
+      - '\pf[REID,sad]Reid: ...I''m not selling out my friends.'
+      - '\pf[ILANA,neutral]Ilana: Nobody asked you to. Just think about who actually showed up on this road tonight.'
+      - move:
+          who: RB Ilana (Ashmarch)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH7_STEP, 2]
+      - var: [STORY_CHAPTER, 8]
+      - transfer: {map: 240, x: 21, y: 5, dir: down}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+    through: true
+  story: reboot_ch7
+- type: event
+  name: RB Reid ambush 3
+  at: [58, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: pf_interlude?(7) && $game_variables[156] == 1
+      then:
+      - '\pf[DARO,smug]Daro: Look who wandered off the leash! Didn''t you lose in Lumen, kid?'
+      - '\pf[REID,angry]Reid: Shut up and send ''em out!'
+      - if: setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
+        then: []
+        else: []
+      - '\pf[REID,panic]Reid: Wait—there''s six more?! Stoutland, hold on—!'
+      - {se: Anim/Psychic}
+      - {wait: 16}
+      - move:
+          who: RB Ilana (Ashmarch)
+          route:
+          - {opacity: 255}
+          - down
+          - down
+          wait: true
+      - '\pf[ILANA,neutral]Ilana: Leave him. Your fight isn''t with a circuit runner.'
+      - '\pf[DARO,angry]Daro: Directorate fixer! Tch—pull back, boys! We''re not tangling with her!'
+      - move:
+          who: RB Daro (Ashmarch)
+          route:
+          - up
+          - up
+          - left
+          - {opacity: 0}
+          wait: true
+      - '\pf[REID,angry]Reid: ...I didn''t ask for your help! You''re the one who wrecked my team in Lumen!'
+      - '\pf[ILANA,neutral]Ilana: I tested your team in Lumen. And just now you held off three radicals alone without flinching.'
+      - '\pf[ILANA,happy]Ilana: Look around, Reid. Crownhaven already picked \PN as its favorite story.'
+      - 'Ilana: If you''re tired of being someone else''s warm-up act, come work where results actually matter.'
+      - '\pf[REID,sad]Reid: ...I''m not selling out my friends.'
+      - '\pf[ILANA,neutral]Ilana: Nobody asked you to. Just think about who actually showed up on this road tonight.'
+      - move:
+          who: RB Ilana (Ashmarch)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH7_STEP, 2]
+      - var: [STORY_CHAPTER, 8]
+      - transfer: {map: 240, x: 21, y: 5, dir: down}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+    through: true
+  story: reboot_ch7
+- type: event
+  name: RB Reid ambush 4
+  at: [58, 37]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: pf_interlude?(7) && $game_variables[156] == 1
+      then:
+      - '\pf[DARO,smug]Daro: Look who wandered off the leash! Didn''t you lose in Lumen, kid?'
+      - '\pf[REID,angry]Reid: Shut up and send ''em out!'
+      - if: setBattleRule("field", :SUPERHEATED); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
+        then: []
+        else: []
+      - '\pf[REID,panic]Reid: Wait—there''s six more?! Stoutland, hold on—!'
+      - {se: Anim/Psychic}
+      - {wait: 16}
+      - move:
+          who: RB Ilana (Ashmarch)
+          route:
+          - {opacity: 255}
+          - down
+          - down
+          wait: true
+      - '\pf[ILANA,neutral]Ilana: Leave him. Your fight isn''t with a circuit runner.'
+      - '\pf[DARO,angry]Daro: Directorate fixer! Tch—pull back, boys! We''re not tangling with her!'
+      - move:
+          who: RB Daro (Ashmarch)
+          route:
+          - up
+          - up
+          - left
+          - {opacity: 0}
+          wait: true
+      - '\pf[REID,angry]Reid: ...I didn''t ask for your help! You''re the one who wrecked my team in Lumen!'
+      - '\pf[ILANA,neutral]Ilana: I tested your team in Lumen. And just now you held off three radicals alone without flinching.'
+      - '\pf[ILANA,happy]Ilana: Look around, Reid. Crownhaven already picked \PN as its favorite story.'
+      - 'Ilana: If you''re tired of being someone else''s warm-up act, come work where results actually matter.'
+      - '\pf[REID,sad]Reid: ...I''m not selling out my friends.'
+      - '\pf[ILANA,neutral]Ilana: Nobody asked you to. Just think about who actually showed up on this road tonight.'
+      - move:
+          who: RB Ilana (Ashmarch)
+          route:
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH7_STEP, 2]
+      - var: [STORY_CHAPTER, 8]
+      - transfer: {map: 240, x: 21, y: 5, dir: down}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+    through: true
+  story: reboot_ch7
 raw: data/raw/660.npy

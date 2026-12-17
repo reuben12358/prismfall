@@ -261,4 +261,27 @@ events:
       var: [CH12_STEP, 8]
   at: [0, 0]
   story: ch12
+- type: event
+  name: 'RB Octave #5 (Gale)'
+  at: [26, 13]
+  pages:
+  - commands:
+    - if: pfm?(:rb_octave5_done)
+      then: ['Octave Singer (Gale): Your Thunder Stone is banked with our sixth voice. Fly fast!']
+      else:
+      - 'Octave Singer (Gale): Up here the static sings. Can your squad outpace my Jolteon?'
+      - choices: [Accept the Gale test., Not yet.]
+        branches:
+        - - if: Prismfall::Reboot.wild_pair([[:JOLTEON, 66, 0]], :WINDY)
+            then:
+            - 'Octave Singer (Gale): Lightning tempo! I''ve banked a Thunder Stone for the Octave''s gift Eevee.'
+            - {script: 'Prismfall::Reboot.octave_bank(5, :THUNDERSTONE)'}
+            - {script: 'pfm_set(:rb_octave5_done)'}
+            else: ['Octave Singer (Gale): Too fast in the crosswind—regroup and try again.']
+        - []
+        cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: OCTAVE_SINGER, dir: down}
+  story: reboot_ch11
 raw: data/raw/324.npy

@@ -2,7 +2,7 @@
 
 > **Canonical Lock:** Story Reboot Rev 2.1 (`PROPOSAL.md` §5, §12.1, §12.7–12.9).
 > **Chapter State:** `V101 STORY_ACT = 2`, `V102 STORY_CHAPTER = 7`, `V156 RB_CH7_STEP`, `Cap = 52` (Brann · Gym 7 · Fire).
-> **Playable POV #2:** **REID (`Loadout 7`, Lv 49 · 5 mons: Pyroar, Luxray, Floatzel, Mudsdale, Lycanroc · Bag `{SUPERPOTION: 3, HYPERPOTION: 1, REVIVE: 1}`)** on Map `660` The Ashmarch right after Gym 7!
+> **Playable POV #2:** **REID (`Loadout 7`, Lv 49 · 5 mons: Stoutland, Luxray, Floatzel, Mudsdale, Lycanroc · Bag `{SUPERPOTION: 3, HYPERPOTION: 1, REVIVE: 1}`)** on Map `660` The Ashmarch right after Gym 7!
 > **Exact Built Route:** `640` Leechman's Walk → `641` Lake Sallow → `652` Pyre Road → `240` Cindervault → `253` Cindervault Gym → `660` The Ashmarch (Reid POV).
 
 ---
@@ -70,7 +70,7 @@ BATTLE: [:RADICAL_DARO, "Radical Squad", 2] — Field: :SUPERHEATED · 3 mons at
 
 (WIN OR LOSE: Three MORE radicals step down from the ash ridge, surrounding Reid's exhausted team.)
 [portrait: REID, panic]
-[name: Reid] Wait—there's six more?! Pyroar, hold on—!
+[name: Reid] Wait—there's six more?! Stoutland, hold on—!
 (SE: Anim/Psychic — A brilliant crescent barrier flashes between Reid and the radicals. Ilana steps calmly out of the ash fog beside her Gardevoir.)
 [portrait: ILANA, neutral]
 [name: Ilana] Leave him. Your fight isn't with a circuit runner.

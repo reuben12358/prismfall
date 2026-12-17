@@ -459,4 +459,24 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:VESPER_LUCENT)'}
+- type: event
+  name: RB Ilsa (Palace Cue)
+  at: [34, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: ['\pf[ILSA,serious]Ilsa: Hurry to the Palace of Glass, \PN. Champion Harlan arrived ten minutes ago—and Director Orin walked right behind him without
+        an escort.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILSA, dir: down}
+    cond:
+      var: [RB_CH12_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+  story: reboot_ch12
 raw: data/raw/340.npy

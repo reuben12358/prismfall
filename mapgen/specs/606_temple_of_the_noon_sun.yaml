@@ -29,8 +29,7 @@ events:
           \ = 2\n  $scene.transfer_player\nend"}
       else:
       - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
-      - Beyond the sunken sandstone archway, blinding salt-glare and windblown sand sweep across Sunbleach Flats. Rest beneath the temple roof until the
-        squall subsides.
+      - Beyond the sunken sandstone archway, blinding salt-glare and windblown sand sweep across Sunbleach Flats. Rest beneath the temple roof until the squall subsides.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: 'Exit to Sunbleach Flats '
@@ -45,8 +44,7 @@ events:
           \ = 2\n  $scene.transfer_player\nend"}
       else:
       - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
-      - Beyond the sunken sandstone archway, blinding salt-glare and windblown sand sweep across Sunbleach Flats. Rest beneath the temple roof until the
-        squall subsides.
+      - Beyond the sunken sandstone archway, blinding salt-glare and windblown sand sweep across Sunbleach Flats. Rest beneath the temple roof until the squall subsides.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Sona
@@ -56,9 +54,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if defined?(pf_trial_talk)\n  pf_trial_talk(:OCTAVE_SONA)\nelse\n  pbMessage(_INTL(\"Sona: Yes, I'm the keeper. Yes, the sand filled the\
-        \ roof-shaft. You were going to ask both.\"))\n  pbMessage(_INTL(\"Sona: Clear the three drifts round the midday light-shaft and Noon's jewel will\
-        \ wake again.\"))\nend"}
+    - {script: "if defined?(pf_trial_talk)\n  pf_trial_talk(:OCTAVE_SONA)\nelse\n  pbMessage(_INTL(\"Sona: Yes, I'm the keeper. Yes, the sand filled the roof-shaft.\
+        \ You were going to ask both.\"))\n  pbMessage(_INTL(\"Sona: Clear the three drifts round the midday light-shaft and Noon's jewel will wake again.\"))\nend"}
 - type: event
   name: Noon (Espeon)
   at: [9, 8]
@@ -67,9 +64,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if (pf_quest_done?(:OS_OCTAVE_NOON_BELL) rescue false)\n  pbMessage(_INTL(\"Noon stretches luxuriously inside the warm circle of midday\
-        \ light, its crimson forehead jewel shining bright as an ember.\"))\nelse\n  pbMessage(_INTL(\"An Espeon lies curled upon the sundial's center orb.\
-        \ Its forehead jewel is dim in the gloom — waiting for the blocked light-shaft to clear.\"))\nend"}
+    - {script: "if (pf_quest_done?(:OS_OCTAVE_NOON_BELL) rescue false)\n  pbMessage(_INTL(\"Noon stretches luxuriously inside the warm circle of midday light, its\
+        \ crimson forehead jewel shining bright as an ember.\"))\nelse\n  pbMessage(_INTL(\"An Espeon lies curled upon the sundial's center orb. Its forehead jewel\
+        \ is dim in the gloom — waiting for the blocked light-shaft to clear.\"))\nend"}
 - type: event
   name: Sand drift 1
   at: [6, 8]
@@ -77,9 +74,9 @@ events:
   - graphic: {tile: 23504}
     trigger: action
     commands:
-    - {script: "if (pf_trial_ready?(:SUN_DRIFT) rescue false)\n  pbSEPlay(\"Mining reveal\", 85, 95)\n  pf_trial_talk(:SUN_DRIFT)\n  $game_self_switches[[606,\
-        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"A dense drift of wind-packed desert sand has spilled down\
-        \ through the roof's light-shaft. Talk to Sona before disturbing it.\"))\nend"}
+    - {script: "if (pf_trial_ready?(:SUN_DRIFT) rescue false)\n  pbSEPlay(\"Mining reveal\", 85, 95)\n  pf_trial_talk(:SUN_DRIFT)\n  $game_self_switches[[606, @event_id,\
+        \ \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"A dense drift of wind-packed desert sand has spilled down through the roof's\
+        \ light-shaft. Talk to Sona before disturbing it.\"))\nend"}
   - cond: {self: A}
     commands: []
 - type: event
@@ -89,9 +86,9 @@ events:
   - graphic: {tile: 23504}
     trigger: action
     commands:
-    - {script: "if (pf_trial_ready?(:SUN_DRIFT) rescue false)\n  pbSEPlay(\"Mining reveal\", 85, 95)\n  pf_trial_talk(:SUN_DRIFT)\n  $game_self_switches[[606,\
-        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"A dense drift of wind-packed desert sand has spilled down\
-        \ through the roof's light-shaft. Talk to Sona before disturbing it.\"))\nend"}
+    - {script: "if (pf_trial_ready?(:SUN_DRIFT) rescue false)\n  pbSEPlay(\"Mining reveal\", 85, 95)\n  pf_trial_talk(:SUN_DRIFT)\n  $game_self_switches[[606, @event_id,\
+        \ \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"A dense drift of wind-packed desert sand has spilled down through the roof's\
+        \ light-shaft. Talk to Sona before disturbing it.\"))\nend"}
   - cond: {self: A}
     commands: []
 - type: event
@@ -101,9 +98,9 @@ events:
   - graphic: {tile: 23504}
     trigger: action
     commands:
-    - {script: "if (pf_trial_ready?(:SUN_DRIFT) rescue false)\n  pbSEPlay(\"Mining reveal\", 85, 95)\n  pf_trial_talk(:SUN_DRIFT)\n  $game_self_switches[[606,\
-        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"A dense drift of wind-packed desert sand has spilled down\
-        \ through the roof's light-shaft. Talk to Sona before disturbing it.\"))\nend"}
+    - {script: "if (pf_trial_ready?(:SUN_DRIFT) rescue false)\n  pbSEPlay(\"Mining reveal\", 85, 95)\n  pf_trial_talk(:SUN_DRIFT)\n  $game_self_switches[[606, @event_id,\
+        \ \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"A dense drift of wind-packed desert sand has spilled down through the roof's\
+        \ light-shaft. Talk to Sona before disturbing it.\"))\nend"}
   - cond: {self: A}
     commands: []
 - type: event
@@ -126,9 +123,31 @@ events:
   name: East Solar Stele
   at: [15, 8]
   post: false
-  text: INSCRIPTION OF THE FOURTH NOTE — 'Eight voices once kept the Choir's watch across the realm. Here in Ossaria, the fourth waits where noon stands
-    still.'
+  text: INSCRIPTION OF THE FOURTH NOTE — 'Eight voices once kept the Choir's watch across the realm. Here in Ossaria, the fourth waits where noon stands still.'
 - type: item
   at: [6, 4]
   item: SUNSTONE
   name: Temple Sun Stone
+- type: event
+  name: 'RB Octave #2 (Noon)'
+  at: [8, 10]
+  pages:
+  - commands:
+    - if: pfm?(:rb_octave2_done)
+      then: ['Octave Singer (Noon): Your Sun Stone is banked with our sixth voice. Seek the rest of the Octave!']
+      else:
+      - 'Octave Singer (Noon): Noon sun sharpens every mind. Test your lead against my Espeon''s rhythm?'
+      - choices: [Accept the Noon test., Another time.]
+        branches:
+        - - if: Prismfall::Reboot.wild_pair([[:ESPEON, 43, 0]], :PSYCHIC)
+            then:
+            - 'Octave Singer (Noon): Clean focus! I''ve banked a Sun Stone for the Octave''s gift Eevee.'
+            - {script: 'Prismfall::Reboot.octave_bank(2, :SUNSTONE)'}
+            - {script: 'pfm_set(:rb_octave2_done)'}
+            else: ['Octave Singer (Noon): The glare threw you off—regroup and come back whenever you''re ready.']
+        - []
+        cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: OCTAVE_SINGER, dir: down}
+  story: reboot_ch5

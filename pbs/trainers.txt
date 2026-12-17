@@ -54186,3 +54186,522 @@ Pokemon = THIEVUL,28
     Nature = JOLLY
     IV = 0
     EV = 0
+#-------------------------------
+[RIVAL_ROMAN,Roman,1]
+LoseText = ...Hmph. You actually read the switch-ins instead of panicking.
+Pokemon = WEAVILE,43
+    Moves = NIGHTSLASH,ICEPUNCH,BRICKBREAK,ICESHARD
+    Nature = JOLLY
+Pokemon = ELECTIVIRE,43
+    Moves = THUNDERPUNCH,ICEPUNCH,LOWKICK,VOLTSWITCH
+    Nature = JOLLY
+Pokemon = GLISCOR,44
+    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
+    Nature = IMPISH
+Pokemon = DRAPION,44
+    Moves = CRUNCH,POISONJAB,EARTHQUAKE,TOXICSPIKES
+    Nature = JOLLY
+Pokemon = MAGMORTAR,44
+    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
+    Nature = MODEST
+Pokemon = BISHARP,45
+    Item = SITRUSBERRY
+    Moves = IRONHEAD,SUCKERPUNCH,NIGHTSLASH,SWORDSDANCE
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_ROMAN,Roman,101]
+LoseText = ...Hmph. You actually read the switch-ins instead of panicking.
+Pokemon = WEAVILE,44
+    Moves = NIGHTSLASH,ICEPUNCH,BRICKBREAK,ICESHARD
+    Nature = JOLLY
+Pokemon = ELECTIVIRE,44
+    Moves = THUNDERPUNCH,ICEPUNCH,LOWKICK,VOLTSWITCH
+    Nature = JOLLY
+Pokemon = GLISCOR,45
+    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
+    Nature = IMPISH
+Pokemon = DRAPION,45
+    Moves = CRUNCH,POISONJAB,EARTHQUAKE,TOXICSPIKES
+    Nature = JOLLY
+Pokemon = MAGMORTAR,45
+    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
+    Nature = MODEST
+Pokemon = BISHARP,46
+    Item = SITRUSBERRY
+    Moves = IRONHEAD,SUCKERPUNCH,NIGHTSLASH,SWORDSDANCE
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_ROMAN,Roman,201]
+LoseText = ...Hmph. You actually read the switch-ins instead of panicking.
+Pokemon = ELECTIVIRE,41
+    Moves = THUNDERPUNCH,ICEPUNCH,LOWKICK,VOLTSWITCH
+    Nature = JOLLY
+Pokemon = GLISCOR,42
+    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
+    Nature = IMPISH
+Pokemon = DRAPION,42
+    Moves = CRUNCH,POISONJAB,EARTHQUAKE,TOXICSPIKES
+    Nature = JOLLY
+Pokemon = MAGMORTAR,42
+    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
+    Nature = MODEST
+Pokemon = BISHARP,43
+    Item = SITRUSBERRY
+    Moves = IRONHEAD,SUCKERPUNCH,NIGHTSLASH,SWORDSDANCE
+    Nature = ADAMANT
+#-------------------------------
+[FIXER_VEX,Vex,3]
+LoseText = Tch! Fine—keep your stinking bog for an hour.
+Pokemon = LIEPARD,46
+    Moves = NIGHTSLASH,PLAYROUGH,UTURN,FAKEOUT
+    Nature = JOLLY
+Pokemon = KROOKODILE,46
+    Moves = EARTHQUAKE,CRUNCH,ROCKSLIDE,TAUNT
+    Nature = JOLLY
+Pokemon = ARIADOS,46
+    Moves = MEGAHORN,POISONJAB,STICKYWEB,SUCKERPUNCH
+    Nature = ADAMANT
+Pokemon = SKUNTANK,47
+    Moves = POISONJAB,NIGHTSLASH,FLAMETHROWER,SUCKERPUNCH
+    Nature = ADAMANT
+Pokemon = DRAPION,48
+    Item = SITRUSBERRY
+    Moves = CRUNCH,CROSSPOISON,EARTHQUAKE,AQUATAIL
+    Nature = JOLLY
+#-------------------------------
+[FIXER_VEX,Vex,103]
+LoseText = Tch! Fine—keep your stinking bog for an hour.
+Pokemon = LIEPARD,47
+    Moves = NIGHTSLASH,PLAYROUGH,UTURN,FAKEOUT
+    Nature = JOLLY
+Pokemon = KROOKODILE,47
+    Moves = EARTHQUAKE,CRUNCH,ROCKSLIDE,TAUNT
+    Nature = JOLLY
+Pokemon = ARIADOS,47
+    Moves = MEGAHORN,POISONJAB,STICKYWEB,SUCKERPUNCH
+    Nature = ADAMANT
+Pokemon = SKUNTANK,48
+    Moves = POISONJAB,NIGHTSLASH,FLAMETHROWER,SUCKERPUNCH
+    Nature = ADAMANT
+Pokemon = DRAPION,49
+    Item = SITRUSBERRY
+    Moves = CRUNCH,CROSSPOISON,EARTHQUAKE,AQUATAIL
+    Nature = JOLLY
+#-------------------------------
+[FIXER_VEX,Vex,203]
+LoseText = Tch! Fine—keep your stinking bog for an hour.
+Pokemon = KROOKODILE,44
+    Moves = EARTHQUAKE,CRUNCH,ROCKSLIDE,TAUNT
+    Nature = JOLLY
+Pokemon = ARIADOS,44
+    Moves = MEGAHORN,POISONJAB,STICKYWEB,SUCKERPUNCH
+    Nature = ADAMANT
+Pokemon = SKUNTANK,45
+    Moves = POISONJAB,NIGHTSLASH,FLAMETHROWER,SUCKERPUNCH
+    Nature = ADAMANT
+Pokemon = DRAPION,46
+    Item = SITRUSBERRY
+    Moves = CRUNCH,CROSSPOISON,EARTHQUAKE,AQUATAIL
+    Nature = JOLLY
+#-------------------------------
+[RADICAL_DARO,Daro,1]
+LoseText = Tch... fine! Keep your precious foundry tonight, Brann!
+Pokemon = TORKOAL,49
+    Moves = LAVAPLUME,EARTHPOWER,BODYPRESS,STEALTHROCK
+    Nature = BOLD
+Pokemon = HOUNDOOM,50
+    Moves = DARKPULSE,FLAMETHROWER,SLUDGEBOMB,NASTYPLOT
+    Nature = TIMID
+Pokemon = CAMERUPT,50
+    Moves = EARTHPOWER,FLAMETHROWER,ROCKSLIDE,YAWN
+    Nature = MODEST
+Pokemon = CHANDELURE,51
+    Moves = SHADOWBALL,FLAMETHROWER,ENERGYBALL,WILLOWISP
+    Nature = TIMID
+Pokemon = MAGMORTAR,52
+    Item = SITRUSBERRY
+    Moves = FIREBLAST,THUNDERBOLT,FOCUSBLAST,PSYCHIC
+    Nature = MODEST
+#-------------------------------
+[RADICAL_DARO,Daro,101]
+LoseText = Tch... fine! Keep your precious foundry tonight, Brann!
+Pokemon = TORKOAL,50
+    Moves = LAVAPLUME,EARTHPOWER,BODYPRESS,STEALTHROCK
+    Nature = BOLD
+Pokemon = HOUNDOOM,51
+    Moves = DARKPULSE,FLAMETHROWER,SLUDGEBOMB,NASTYPLOT
+    Nature = TIMID
+Pokemon = CAMERUPT,51
+    Moves = EARTHPOWER,FLAMETHROWER,ROCKSLIDE,YAWN
+    Nature = MODEST
+Pokemon = CHANDELURE,52
+    Moves = SHADOWBALL,FLAMETHROWER,ENERGYBALL,WILLOWISP
+    Nature = TIMID
+Pokemon = MAGMORTAR,53
+    Item = SITRUSBERRY
+    Moves = FIREBLAST,THUNDERBOLT,FOCUSBLAST,PSYCHIC
+    Nature = MODEST
+#-------------------------------
+[RADICAL_DARO,Daro,201]
+LoseText = Tch... fine! Keep your precious foundry tonight, Brann!
+Pokemon = HOUNDOOM,48
+    Moves = DARKPULSE,FLAMETHROWER,SLUDGEBOMB,NASTYPLOT
+    Nature = TIMID
+Pokemon = CAMERUPT,48
+    Moves = EARTHPOWER,FLAMETHROWER,ROCKSLIDE,YAWN
+    Nature = MODEST
+Pokemon = CHANDELURE,49
+    Moves = SHADOWBALL,FLAMETHROWER,ENERGYBALL,WILLOWISP
+    Nature = TIMID
+Pokemon = MAGMORTAR,50
+    Item = SITRUSBERRY
+    Moves = FIREBLAST,THUNDERBOLT,FOCUSBLAST,PSYCHIC
+    Nature = MODEST
+#-------------------------------
+[RADICAL_DARO,Radical Squad,2]
+LoseText = Whoa—back off! This circuit kid isn't going down!
+Pokemon = MAGMAR,47
+    Moves = FLAMETHROWER,CONFUSERAY,PSYCHIC,CLEARSMOG
+    Nature = MODEST
+Pokemon = CAMERUPT,48
+    Moves = EARTHPOWER,LAVAPLUME,ROCKSLIDE,PROTECT
+    Nature = MODEST
+Pokemon = HOUNDOOM,49
+    Item = SITRUSBERRY
+    Moves = DARKPULSE,FLAMETHROWER,CRUNCH,WILLOWISP
+    Nature = TIMID
+#-------------------------------
+[RADICAL_DARO,Radical Squad,102]
+LoseText = Whoa—back off! This circuit kid isn't going down!
+Pokemon = MAGMAR,48
+    Moves = FLAMETHROWER,CONFUSERAY,PSYCHIC,CLEARSMOG
+    Nature = MODEST
+Pokemon = CAMERUPT,49
+    Moves = EARTHPOWER,LAVAPLUME,ROCKSLIDE,PROTECT
+    Nature = MODEST
+Pokemon = HOUNDOOM,50
+    Item = SITRUSBERRY
+    Moves = DARKPULSE,FLAMETHROWER,CRUNCH,WILLOWISP
+    Nature = TIMID
+#-------------------------------
+[RADICAL_DARO,Radical Squad,202]
+LoseText = Whoa—back off! This circuit kid isn't going down!
+Pokemon = MAGMAR,45
+    Moves = FLAMETHROWER,CONFUSERAY,PSYCHIC,CLEARSMOG
+    Nature = MODEST
+Pokemon = CAMERUPT,46
+    Moves = EARTHPOWER,LAVAPLUME,ROCKSLIDE,PROTECT
+    Nature = MODEST
+Pokemon = HOUNDOOM,47
+    Item = SITRUSBERRY
+    Moves = DARKPULSE,FLAMETHROWER,CRUNCH,WILLOWISP
+    Nature = TIMID
+#-------------------------------
+[COMMANDER_HOLLIS,Hollis,1]
+LoseText = Impressive discipline. Mandate units—withdraw from the vault.
+Pokemon = BRAVIARY,56
+    Moves = BRAVEBIRD,CLOSECOMBAT,ROCKSLIDE,TAILWIND
+    Nature = ADAMANT
+Pokemon = ARCANINE,57
+    Moves = FLAREBLITZ,EXTREMESPEED,WILDCHARGE,MORNINGSUN
+    Nature = ADAMANT
+Pokemon = MAGNEZONE,57
+    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,THUNDERWAVE
+    Nature = MODEST
+Pokemon = EMPOLEON,58
+    Moves = SCALD,FLASHCANNON,ICEBEAM,STEALTHROCK
+    Nature = MODEST
+Pokemon = AGGRON,58
+    Moves = HEAVYSLAM,STONEEDGE,EARTHQUAKE,BODYPRESS
+    Nature = IMPISH
+Pokemon = METAGROSS,59
+    Item = SITRUSBERRY
+    Moves = METEORMASH,ZENHEADBUTT,BULLETPUNCH,EARTHQUAKE
+    Nature = ADAMANT
+#-------------------------------
+[COMMANDER_HOLLIS,Hollis,101]
+LoseText = Impressive discipline. Mandate units—withdraw from the vault.
+Pokemon = BRAVIARY,57
+    Moves = BRAVEBIRD,CLOSECOMBAT,ROCKSLIDE,TAILWIND
+    Nature = ADAMANT
+Pokemon = ARCANINE,58
+    Moves = FLAREBLITZ,EXTREMESPEED,WILDCHARGE,MORNINGSUN
+    Nature = ADAMANT
+Pokemon = MAGNEZONE,58
+    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,THUNDERWAVE
+    Nature = MODEST
+Pokemon = EMPOLEON,59
+    Moves = SCALD,FLASHCANNON,ICEBEAM,STEALTHROCK
+    Nature = MODEST
+Pokemon = AGGRON,59
+    Moves = HEAVYSLAM,STONEEDGE,EARTHQUAKE,BODYPRESS
+    Nature = IMPISH
+Pokemon = METAGROSS,60
+    Item = SITRUSBERRY
+    Moves = METEORMASH,ZENHEADBUTT,BULLETPUNCH,EARTHQUAKE
+    Nature = ADAMANT
+#-------------------------------
+[COMMANDER_HOLLIS,Hollis,201]
+LoseText = Impressive discipline. Mandate units—withdraw from the vault.
+Pokemon = ARCANINE,55
+    Moves = FLAREBLITZ,EXTREMESPEED,WILDCHARGE,MORNINGSUN
+    Nature = ADAMANT
+Pokemon = MAGNEZONE,55
+    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,THUNDERWAVE
+    Nature = MODEST
+Pokemon = EMPOLEON,56
+    Moves = SCALD,FLASHCANNON,ICEBEAM,STEALTHROCK
+    Nature = MODEST
+Pokemon = AGGRON,56
+    Moves = HEAVYSLAM,STONEEDGE,EARTHQUAKE,BODYPRESS
+    Nature = IMPISH
+Pokemon = METAGROSS,57
+    Item = SITRUSBERRY
+    Moves = METEORMASH,ZENHEADBUTT,BULLETPUNCH,EARTHQUAKE
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_ROMAN,Roman,2]
+LoseText = Tch! Fine—the gate's yours! Hold your breath and look toward the Rootdeep!
+Pokemon = WEAVILE,57
+    Moves = ICICLECRASH,NIGHTSLASH,LOWKICK,ICESHARD
+    Nature = JOLLY
+Pokemon = ELECTIVIRE,57
+    Moves = WILDCHARGE,ICEPUNCH,CROSSCHOP,EARTHQUAKE
+    Nature = JOLLY
+Pokemon = GLISCOR,58
+    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
+    Nature = IMPISH
+Pokemon = DRAPION,58
+    Moves = CRUNCH,POISONJAB,EARTHQUAKE,SWORDSDANCE
+    Nature = JOLLY
+Pokemon = MAGMORTAR,58
+    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
+    Nature = MODEST
+Pokemon = BISHARP,59
+    Item = SITRUSBERRY
+    Moves = IRONHEAD,SUCKERPUNCH,NIGHTSLASH,SWORDSDANCE
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_ROMAN,Roman,102]
+LoseText = Tch! Fine—the gate's yours! Hold your breath and look toward the Rootdeep!
+Pokemon = WEAVILE,58
+    Moves = ICICLECRASH,NIGHTSLASH,LOWKICK,ICESHARD
+    Nature = JOLLY
+Pokemon = ELECTIVIRE,58
+    Moves = WILDCHARGE,ICEPUNCH,CROSSCHOP,EARTHQUAKE
+    Nature = JOLLY
+Pokemon = GLISCOR,59
+    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
+    Nature = IMPISH
+Pokemon = DRAPION,59
+    Moves = CRUNCH,POISONJAB,EARTHQUAKE,SWORDSDANCE
+    Nature = JOLLY
+Pokemon = MAGMORTAR,59
+    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
+    Nature = MODEST
+Pokemon = BISHARP,60
+    Item = SITRUSBERRY
+    Moves = IRONHEAD,SUCKERPUNCH,NIGHTSLASH,SWORDSDANCE
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_ROMAN,Roman,202]
+LoseText = Tch! Fine—the gate's yours! Hold your breath and look toward the Rootdeep!
+Pokemon = ELECTIVIRE,55
+    Moves = WILDCHARGE,ICEPUNCH,CROSSCHOP,EARTHQUAKE
+    Nature = JOLLY
+Pokemon = GLISCOR,56
+    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
+    Nature = IMPISH
+Pokemon = DRAPION,56
+    Moves = CRUNCH,POISONJAB,EARTHQUAKE,SWORDSDANCE
+    Nature = JOLLY
+Pokemon = MAGMORTAR,56
+    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
+    Nature = MODEST
+Pokemon = BISHARP,57
+    Item = SITRUSBERRY
+    Moves = IRONHEAD,SUCKERPUNCH,NIGHTSLASH,SWORDSDANCE
+    Nature = ADAMANT
+#-------------------------------
+[RIVAL_TESSA,Tessa,2]
+LoseText = ...Go ahead into Rimeholt. We're not traveling together anymore.
+Pokemon = AMPHAROS,59
+    Moves = THUNDERBOLT,POWERGEM,DRAGONPULSE,THUNDERWAVE
+    Nature = MODEST
+Pokemon = LEAVANNY,59
+    Moves = LEAFBLADE,XSCISSOR,STICKYWEB,SWORDSDANCE
+    Nature = JOLLY
+Pokemon = SEAKING,60
+    Form = 1
+    Moves = LIQUIDATION,MEGAHORN,ICICLECRASH,DRILLRUN
+    Nature = ADAMANT
+Pokemon = STOUTLAND,60
+    Moves = PLAYROUGH,CRUNCH,RETALIATE,WILDCHARGE
+    Nature = ADAMANT
+Pokemon = ALCREMIE,60
+    Moves = DAZZLINGGLEAM,MYSTICALFIRE,RECOVER,CALMMIND
+    Nature = MODEST
+Pokemon = CORVIKNIGHT,61
+    Item = SITRUSBERRY
+    Moves = BRAVEBIRD,IRONHEAD,BODYPRESS,ROOST
+    Nature = IMPISH
+#-------------------------------
+[RIVAL_TESSA,Tessa,102]
+LoseText = ...Go ahead into Rimeholt. We're not traveling together anymore.
+Pokemon = AMPHAROS,60
+    Moves = THUNDERBOLT,POWERGEM,DRAGONPULSE,THUNDERWAVE
+    Nature = MODEST
+Pokemon = LEAVANNY,60
+    Moves = LEAFBLADE,XSCISSOR,STICKYWEB,SWORDSDANCE
+    Nature = JOLLY
+Pokemon = SEAKING,61
+    Form = 1
+    Moves = LIQUIDATION,MEGAHORN,ICICLECRASH,DRILLRUN
+    Nature = ADAMANT
+Pokemon = STOUTLAND,61
+    Moves = PLAYROUGH,CRUNCH,RETALIATE,WILDCHARGE
+    Nature = ADAMANT
+Pokemon = ALCREMIE,61
+    Moves = DAZZLINGGLEAM,MYSTICALFIRE,RECOVER,CALMMIND
+    Nature = MODEST
+Pokemon = CORVIKNIGHT,62
+    Item = SITRUSBERRY
+    Moves = BRAVEBIRD,IRONHEAD,BODYPRESS,ROOST
+    Nature = IMPISH
+#-------------------------------
+[RIVAL_TESSA,Tessa,202]
+LoseText = ...Go ahead into Rimeholt. We're not traveling together anymore.
+Pokemon = LEAVANNY,57
+    Moves = LEAFBLADE,XSCISSOR,STICKYWEB,SWORDSDANCE
+    Nature = JOLLY
+Pokemon = SEAKING,58
+    Form = 1
+    Moves = LIQUIDATION,MEGAHORN,ICICLECRASH,DRILLRUN
+    Nature = ADAMANT
+Pokemon = STOUTLAND,58
+    Moves = PLAYROUGH,CRUNCH,RETALIATE,WILDCHARGE
+    Nature = ADAMANT
+Pokemon = ALCREMIE,58
+    Moves = DAZZLINGGLEAM,MYSTICALFIRE,RECOVER,CALMMIND
+    Nature = MODEST
+Pokemon = CORVIKNIGHT,59
+    Item = SITRUSBERRY
+    Moves = BRAVEBIRD,IRONHEAD,BODYPRESS,ROOST
+    Nature = IMPISH
+#-------------------------------
+[DOCTOR_SOLIS,Dr. Solis,1]
+LoseText = ...Remarkable tactical adaptation at altitude. My thrusters are icing over—retreating!
+Pokemon = PORYGONZ,64
+    Moves = TRIATTACK,ICEBEAM,THUNDERBOLT,NASTYPLOT
+    Nature = TIMID
+Pokemon = BEHEEYEM,65
+    Moves = PSYCHIC,THUNDERBOLT,ENERGYBALL,RECOVER
+    Nature = MODEST
+Pokemon = KLINKLANG,65
+    Moves = GEARGRIND,WILDCHARGE,SHIFTGEAR,VOLTSWITCH
+    Nature = ADAMANT
+Pokemon = VIKAVOLT,65
+    Moves = BUGBUZZ,THUNDERBOLT,ENERGYBALL,ROOST
+    Nature = MODEST
+Pokemon = REUNICLUS,66
+    Moves = PSYCHIC,FOCUSBLAST,SHADOWBALL,RECOVER
+    Nature = BOLD
+Pokemon = ARCHALUDON,67
+    Item = SITRUSBERRY
+    Moves = FLASHCANNON,DRAGONPULSE,THUNDERBOLT,BODYPRESS
+    Nature = MODEST
+#-------------------------------
+[DOCTOR_SOLIS,Dr. Solis,101]
+LoseText = ...Remarkable tactical adaptation at altitude. My thrusters are icing over—retreating!
+Pokemon = PORYGONZ,65
+    Moves = TRIATTACK,ICEBEAM,THUNDERBOLT,NASTYPLOT
+    Nature = TIMID
+Pokemon = BEHEEYEM,66
+    Moves = PSYCHIC,THUNDERBOLT,ENERGYBALL,RECOVER
+    Nature = MODEST
+Pokemon = KLINKLANG,66
+    Moves = GEARGRIND,WILDCHARGE,SHIFTGEAR,VOLTSWITCH
+    Nature = ADAMANT
+Pokemon = VIKAVOLT,66
+    Moves = BUGBUZZ,THUNDERBOLT,ENERGYBALL,ROOST
+    Nature = MODEST
+Pokemon = REUNICLUS,67
+    Moves = PSYCHIC,FOCUSBLAST,SHADOWBALL,RECOVER
+    Nature = BOLD
+Pokemon = ARCHALUDON,68
+    Item = SITRUSBERRY
+    Moves = FLASHCANNON,DRAGONPULSE,THUNDERBOLT,BODYPRESS
+    Nature = MODEST
+#-------------------------------
+[DOCTOR_SOLIS,Dr. Solis,201]
+LoseText = ...Remarkable tactical adaptation at altitude. My thrusters are icing over—retreating!
+Pokemon = BEHEEYEM,63
+    Moves = PSYCHIC,THUNDERBOLT,ENERGYBALL,RECOVER
+    Nature = MODEST
+Pokemon = KLINKLANG,63
+    Moves = GEARGRIND,WILDCHARGE,SHIFTGEAR,VOLTSWITCH
+    Nature = ADAMANT
+Pokemon = VIKAVOLT,63
+    Moves = BUGBUZZ,THUNDERBOLT,ENERGYBALL,ROOST
+    Nature = MODEST
+Pokemon = REUNICLUS,64
+    Moves = PSYCHIC,FOCUSBLAST,SHADOWBALL,RECOVER
+    Nature = BOLD
+Pokemon = ARCHALUDON,65
+    Item = SITRUSBERRY
+    Moves = FLASHCANNON,DRAGONPULSE,THUNDERBOLT,BODYPRESS
+    Nature = MODEST
+#-------------------------------
+[FIXER_VEX,Vex,4]
+LoseText = Crazy frost-brat! You just fried my siphon!
+Pokemon = LIEPARD,62
+    Moves = NIGHTSLASH,PLAYROUGH,UTURN,FAKEOUT
+    Nature = JOLLY
+Pokemon = KROOKODILE,63
+    Moves = EARTHQUAKE,CRUNCH,STONEEDGE,TAUNT
+    Nature = JOLLY
+Pokemon = SKUNTANK,63
+    Moves = POISONJAB,NIGHTSLASH,FLAMETHROWER,SUCKERPUNCH
+    Nature = ADAMANT
+Pokemon = HONCHKROW,64
+    Moves = BRAVEBIRD,SUCKERPUNCH,HEATWAVE,NIGHTSLASH
+    Nature = ADAMANT
+Pokemon = DRAPION,65
+    Item = SITRUSBERRY
+    Moves = CRUNCH,CROSSPOISON,EARTHQUAKE,SWORDSDANCE
+    Nature = JOLLY
+#-------------------------------
+[FIXER_VEX,Vex,104]
+LoseText = Crazy frost-brat! You just fried my siphon!
+Pokemon = LIEPARD,63
+    Moves = NIGHTSLASH,PLAYROUGH,UTURN,FAKEOUT
+    Nature = JOLLY
+Pokemon = KROOKODILE,64
+    Moves = EARTHQUAKE,CRUNCH,STONEEDGE,TAUNT
+    Nature = JOLLY
+Pokemon = SKUNTANK,64
+    Moves = POISONJAB,NIGHTSLASH,FLAMETHROWER,SUCKERPUNCH
+    Nature = ADAMANT
+Pokemon = HONCHKROW,65
+    Moves = BRAVEBIRD,SUCKERPUNCH,HEATWAVE,NIGHTSLASH
+    Nature = ADAMANT
+Pokemon = DRAPION,66
+    Item = SITRUSBERRY
+    Moves = CRUNCH,CROSSPOISON,EARTHQUAKE,SWORDSDANCE
+    Nature = JOLLY
+#-------------------------------
+[FIXER_VEX,Vex,204]
+LoseText = Crazy frost-brat! You just fried my siphon!
+Pokemon = KROOKODILE,61
+    Moves = EARTHQUAKE,CRUNCH,STONEEDGE,TAUNT
+    Nature = JOLLY
+Pokemon = SKUNTANK,61
+    Moves = POISONJAB,NIGHTSLASH,FLAMETHROWER,SUCKERPUNCH
+    Nature = ADAMANT
+Pokemon = HONCHKROW,62
+    Moves = BRAVEBIRD,SUCKERPUNCH,HEATWAVE,NIGHTSLASH
+    Nature = ADAMANT
+Pokemon = DRAPION,63
+    Item = SITRUSBERRY
+    Moves = CRUNCH,CROSSPOISON,EARTHQUAKE,SWORDSDANCE
+    Nature = JOLLY
