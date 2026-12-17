@@ -89,10 +89,23 @@ Load this skill before ANY Prismfall task. Keep context lean: read the Top 25 La
     - **Never give trainers generic breathing sways OR the same formulaic "raise Poké Ball + flap coat + sparkle" template!** Every character's 16-frame (`2560×160`, `80×80` native `exact2x`) EBDX battle-front animation MUST be **as visually distinct as possible** (radically different body posture, silhouette, rhythm, prop, and energy — unless there is an explicit lore reason for two characters to match!), just like Pokémon B/W/B2W2 (Marlon splashing a wave, Roxie shredding guitar, Elesa's runway pose, N's calm minimal stillness, Bianca's clumsy hop, Shauntal scribbling in a notebook, Colress's glowing tech).
     - **Required quality bars:** Distinct silhouette/posture per character, locked Frame 0 character face/palette/foot baseline (`exact2x=True`, `semi=0`, `<= 32` opaque colors), zero repeated template clichés.
 
-31. **LOCKED APPROVALS — VELMORAN FORMS (28/28), 42 APPROVED TRAINERS, NYX PLASMA SHADOW, ANJA PRYCE & PROTAGONISTS A/C/F (Reuben, 2026-12-16 — DO NOT ALTER!):**
+31. **LOCKED APPROVALS — VELMORAN FORMS (28/28), 12 APPROVED GYM LEADERS, 42 APPROVED TRAINERS & PROTAGONISTS A/C/F (Reuben, 2026-12-16 — DO NOT ALTER!):**
     - **ALL 28/28 Velmoran Regional Forms (Waves 1, 2, AND 3 — 336 live assets) are 100% APPROVED & LOCKED:** including all 10 Wave 3 species (`BARBOACH_1`, `WHISCASH_1`, `HOOTHOOT_1`, `NOCTOWL_1`, `SUNKERN_1`, `SUNFLORA_1`, `DUCKLETT_1`, `SWANNA_1`, `WOOBAT_1`, `SWOOBAT_1`). Never overwrite or alter any approved Velmoran regional form sprite without explicit re-opening from Reuben.
-    - **NEVER overwrite already-approved non-flagged Gym Leaders / trainers** (`LEADER_DORIAN`, `LEADER_KAITO`, `LEADER_MARISOL`, `LEADER_JUNO`, `LEADER_ODESSA`, `LEADER_YSOLDE`, `LEADER_CELESTINE`, `LEADER_ROWAN`, etc.) with experimental `ORIGINAL_LORE` alts!
-    - **`LEADER_NYX` = `B2W2_Shadow_Triad` (Team Plasma Shadow Triad)** and **`LEADER_ANJA` = `B2W2_Pryce`** are LOCKED.
+    - **12/19 GYM LEADERS 100% APPROVED & LOCKED ON `main` (DO NOT ALTER!):**
+      - `#1 Kaito Ren (LEADER_KAITO)` = `ORIGINAL` (*Wrap-Tighten & Cedar-Dojo Guard*)
+      - `#5 Rook Calder (LEADER_ROOK)` = `KEEP_CURRENT`
+      - `#7 Corvin Mott (LEADER_CORVIN)` = `ORIGINAL` (*Apothecary Vial Swirl & Toxic-Mist Uncork*)
+      - `#8 Brann Holloway (LEADER_BRANN)` = `ORIGINAL` (*Anvil-Hands Clap & Forge-Cinder Burst*)
+      - `#10 Anja Sorrel (LEADER_ANJA)` = `KEEP_CURRENT` (`B2W2_Pryce`)
+      - `#12 Ilsa Marr (LEADER_ILSA)` = `ORIGINAL` (*Earmuff Lift-Pulse & Levitating Archive*)
+      - `#13 Bastian Ore (LEADER_BASTIAN)` = `B2W2_Wattson`
+      - `#14 Ysolde Ashgrave (LEADER_YSOLDE)` = `ORIGINAL` (*Spirit-Lantern Lift & Violet Veil-Glow*)
+      - `#15 Magnus Strade (LEADER_MAGNUS)` = `B2W2_Steven`
+      - `#16 Nyx Calloway (LEADER_NYX)` = `B2W2_Shadow_Triad` *(Team Plasma Shadow Triad)*
+      - `#17 Celestine Aubade (LEADER_CELESTINE)` = `ORIGINAL` (*Barefoot Twilight Hover & Dusk-Blossom Chime*)
+      - `#19 Rowan Ashby (LEADER_ROWAN)` = `ORIGINAL` (*White-Lily Vigil & Falling Petal*)
+      - *(Only the remaining 7 Gym Leaders — `DORIAN`, `TAMSIN`, `MARISOL`, `SAHAR`, `JUNO`, `ODESSA`, `SIGRUN` — are open for Rethink Wave 2!)*
+    - **NEVER overwrite already-approved non-flagged trainers** without explicit re-opening from Reuben.
     - **Protagonists `PLAYER_A`, `PLAYER_C`, and `PLAYER_F` are 100% APPROVED & LOCKED** (all battle sprites, backs, overworlds, portraits, VS busts — NEVER alter!). Only `PLAYER_B`, `PLAYER_D`, and `PLAYER_E` are open for visual/animation rework replicating the exact A/C/F recipe.
 
 32. **GENDER BALANCE, CAST DIVERSITY & PROTAGONIST ADVENTURE BAG STANDARD (Reuben, 2026-12-16):**
