@@ -11,12 +11,9 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   field: VOLCANIC | weather: None | terrain: None
   Oh! A wild Chansey appeared!
   Go! Camerupt!
-    >> sent out (player): Camerupt Lv.60 @CAMERUPTITE [MAGMAARMOR]
+    >> sent out (player): Camerupt Lv.60 @CAMERUPTITE [SOLIDROCK]
 ## FIELD CHANGE: NONE -> VOLCANIC
   Magma churns across the battlefield!
-  Camerupt's armor hardened in the magma!
-    (anim: StatUp)
-  Camerupt's Defense rose!
 
 --- Turn 1 ---
   [Camerupt 172/172 | Chansey 388/388]
@@ -29,22 +26,22 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   But nothing happened!
   Camerupt used Earth Power!
   Magma erupted from below!
-    HP Chansey (foe): 388 -> 225 / 388
+    HP Chansey (foe): 388 -> 257 / 388
   (end of round)
   The volcano erupted!
-    HP Chansey (foe): 225 -> 176 / 388
+    HP Chansey (foe): 257 -> 208 / 388
   Lava rained down around the wild Chansey!
   Camerupt rode the eruption!
     (anim: StatUp)
   Camerupt's Special Attack rose!
 
 --- Turn 2 ---
-  [Camerupt 172/172 | Chansey 176/388]
+  [Camerupt 172/172 | Chansey 208/388]
   The wild Chansey used Splash!
   But nothing happened!
-  Camerupt used Flamethrower!
-  Camerupt drew fire up from the magma!
-    HP Chansey (foe): 176 -> 0 / 388
+  Camerupt used Rock Slide!
+  The rocks came out superheated!
+    HP Chansey (foe): 208 -> 0 / 388
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Camerupt got 4741 Exp. Points!
