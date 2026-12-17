@@ -71,10 +71,28 @@ would do better than 0%. But the same pilot scored 42–98% on this yardstick be
 
 - **Prof. Larch gives the Exp. All's effect with the starter kit** (`story_reboot_ch1.py`). The `noexpall` password
   still turns it off.
-- **Reid's first fight, Standard: Litleo has Tackle and Leer, no Ember.** Hard keeps Ember; Casual never had it.
-- **The road to Saltmere is a ramp.**
-  - Wild: the Mile 3–6, Lacecliff Walk 9–13 (was 13–16), Marram Down 12–16 (was 14–17), the sea-cave 18–21.
-  - Trainers: Lacecliff's three are 4 levels lower (now 9–11), Marram Down's three are 2 lower (now 11–14).
+- **Reid's partner is a Normal type** (Reuben, 2026-12-16: "give him a neutral pokemon as his first pokemon"). Lillipup
+  at Lv 5 on the pier, Herdier at Briarwick, Stoutland by Lumen, in place of the Litleo line. No starter is at a type
+  disadvantage in the first fight. His lines and the Act I scripts use the new names; the Act II+ scripts and the
+  proposal still say Pyroar (Gemini's to change).
+- **Chapter 1's road is a ramp** (Reuben: "please address level jump for smoother transitions"). Before, the foes
+  climbed faster than a team that doesn't grind: Lv 4–5 on the Mile, then 13–15, then 19–22 in the sea-cave.
+  Now each step is 1–3 levels, measured against the level a thorough player really arrives with:
+
+  | Place | Wild | Trainers (aces) | A thorough player arrives at |
+  |---|---|---|---|
+  | The Ferrymen's Mile | 3–6 | 5 | 5 |
+  | Windfall Row (the north spur) | 5–8 | 7 (Juno 9) | 7 |
+  | Lacecliff Walk | 7–10 (was 13–16) | 8, 10, 11 (was 15) | 9–10 |
+  | Marram Down | 9–12 (was 14–17) | 11, 12, 13 (was 15–16) | 11–12 |
+  | Saltmere's sea-cave | 12–16 (was 18–21) | 15, 16, 17 (was 21–22) | 12–14 |
+  | The Playhouse's troupe | | 18, 19, 20 (was 21–22) | 15–16 |
+  | Dorian (unchanged) | | 22–25 | 16–17 without training |
+
+  Two walks without any retries or grinding: no wild Pokémon beat the team, and two or three trainers did (Sedge on
+  Marram Down, Florian and Ambrose in the Playhouse). The one deliberate step left is Dorian himself.
+  The Playhouse's troupe sits under the "gym floor" band of `LEVEL_CURVE.md` (cap −4 to −2) on purpose: there is no
+  earlier cap, so Gym 1's floor follows the road.
 - **Casual Tamsin and Marisol**: one level lower each; Casual Tamsin's team keeps one Struggle Bug where it had three.
   Casual Tamsin is 73% (the Grass starter 40%), Casual Marisol 90%.
 

@@ -2716,3 +2716,32 @@ side:
    line there quotes a level, it's stale.
 
 All of your open items from the two blind playthroughs are still in the entries above. Nothing new from this pass.
+
+## 2026-12-16 (Claude): Reid's partner is now a Normal type (Reuben's ruling), and Chapter 1's levels are a ramp
+
+**Reid.** Reuben: "give him a neutral pokemon as his first pokemon". A Fire partner beat the Grass starter every
+time. His partner is now the Lillipup line: **Lillipup** on the pier (Lv 5), **Herdier** at Briarwick's gate (Lv 27),
+**Stoutland** by Lumen. The species is my pick; if you'd rather another Normal type, say which and I'll swap it.
+- Done: `pbs/trainers.txt` (Reid 1 and 2, all difficulties), his lines in the Ch1 and Ch4 layers, and the names in
+  `story/50`, `51` and `53`.
+- **Yours:** the proposal (lines 148 and 359), `story/56` (his POV loadout and "Pyroar, hold on—!") and `story/66`
+  still say Litleo / Pyroar. His pier scene describes "a bright-eyed Litleo" in a stage direction I renamed; re-voice
+  it if a Lillipup changes the picture.
+
+**Chapter 1's levels.** Wild and trainer levels from Lacecliff Walk to the Playhouse's troupe came down so each step is
+1–3 levels (the table is in `design/ACT1_DIFFICULTY.md`). Dorian is unchanged. If a line quotes a level there, it's stale.
+
+## 2026-12-16 (Claude): difficulty for all five acts, and what it means for the reboot's Acts II–V
+
+The full page is `design/DIFFICULTY_ALL_ACTS.md` (every Warden, rival, villain, wild boss, Festival and finale fight).
+Nothing here needs art. Three things for you when you write or stage Acts II–V (`story/54`–`70`):
+
+- **Levels come from the cap table** (`design/LEVEL_CURVE.md`): 44, 48, 52, 55 | 59, 63, 67, 70 | 74, 78, 82, 85 | 88,
+  90, the Festival 95. A story fight's ace belongs at or 1–2 under the cap of the gym that follows it. Several of the
+  old story's bosses sit over it (the Mourner 60 at cap 55, Kroll 74 at 70, Quent 54 at 52 and 87 at 85); if those
+  characters come back in the reboot, give me the scene and I will set the team.
+- **The Festival is fought at 95 with no bag items** while its foes go to 100. If the reboot's finale keeps the
+  hijack, say so in the script; I will retune it then, not now.
+- **The road inside one badge should climb.** Chapter 1 now does (3 → 25 in steps of 2–3). If a chapter in Acts II–V
+  adds routes, tell me their order and I will ramp the trainers and wild tables to it.
+

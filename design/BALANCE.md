@@ -11,6 +11,10 @@ are defined; Gyms 8–18 fields are designed to their theme, assumptions marked 
 
 ## 1. Difficulty philosophy
 
+> 2026-12-16: the measured win rates of every Warden and boss, at the level caps in force, are in
+> `design/DIFFICULTY_ALL_ACTS.md`; that page replaces §9's tables. Since then Casual Odessa, Ilsa, Bastian, Magnus and
+> Nyx sit 2 levels under the Casual rule below.
+
 | | Casual (`v+200`) | Standard (`v`) | Hard (`v+100`) |
 |---|---|---|---|
 | Feel | Approachable: learn the field, win on the second try at worst | Fair but demanding: you must use the field and type matchups; overlevelling to the cap is expected | Reborn-hard: the field is a weapon pointed at you; expect to build counter-teams and lose a few times |

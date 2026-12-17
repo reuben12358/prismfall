@@ -10,7 +10,8 @@
 #          Act I arrives with: tools/harness/visual/rb_ch1/020_RealBattles.rb)
 #===============================================================================
 module WRB
-  ROAD = { :rb1 => [520, 521, 527, 528, 149],
+  ROAD = { :rb0 => [520, 521],
+           :rb1 => [520, 521, 527, 528, 149],
            :rb2 => [520, 521, 527, 528, 149, 541, 552, 540, 524],
            :rb3 => [527, 528, 149, 541, 552, 540, 524, 566, 577, 578, 562, 561, 564],
            :rb4 => [541, 552, 540, 524, 566, 577, 578, 562, 561, 564, 580, 592, 581, 594, 593] }
@@ -48,6 +49,35 @@ module WRB
                            :start => proc { wr_house(10); Prismfall.gym_battle(1, :can_lose => true) })
     out["RG1F"] = g1.merge(:label => "Gym 1 Dorian: typical team, full house (18 met)",
                            :start => proc { wr_house(18); Prismfall.gym_battle(1, :can_lose => true) })
+    # Act I's other fights (story_reboot_ch1-4.py), each at the level the real-battle walk arrives with
+    boss = lambda do |key, label, cap, lvcap, badges, pool, bag, size, start|
+      out[key] = { :label => label, :cap => cap, :lvcap => lvcap, :badges => badges, :size => size, :pool => pool, :bag => bag,
+                   :stage => (cap >= 16 ? 1 : 0), :start => start }
+    end
+    two = proc { setBattleRule("canLose"); setBattleRule(($player.able_pokemon_count >= 2) ? "2v2" : "1v2") }
+    boss.call("RR1", "Ch1 Reid on the pier (Lillipup 5; the starter alone; the story goes on if you lose)", 5, 25, 0, :rb0, :none, 1,
+              proc { setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 1) })
+    boss.call("RJ0", "Ch1 Juno's spar on Windfall Row (optional; team of three at 8)", 8, 25, 0, :rb0, :ch1, 3,
+              proc { setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 5) })
+    boss.call("RHER", "Ch1 #8 the orchard Heracross (boss, Lv 10; team of three at 9)", 9, 25, 0, :rb0, :ch1, 3,
+              proc { setBattleRule("canLose"); Prismfall::Bosses.wild_battle(:WINDFALL_HERACROSS) })
+    boss.call("RSALT", "Ch2 #9 the salt-pans' wild pair (Drifloon 25 + Grimer 27; team at 25)", 25, 30, 1, :rb1, :rg1, 6,
+              proc { setBattleRule("canLose"); Prismfall::Reboot.wild_pair([[:DRIFLOON, 25, 1], [:GRIMER, 27, 0]], :BEACH) })
+    boss.call("RARI", "Ch2 #13 the Dyers' Ford Ariados (boss, Lv 27; team at 26)", 26, 30, 1, :rb2, :rg2, 6,
+              proc { setBattleRule("canLose"); Prismfall::Bosses.wild_battle(:DYERS_ARIADOS) })
+    boss.call("RMILA", "Ch3 the Rimewood herd beside Mila (Snover 30 + Beartic 32; team at 31)", 31, 35, 2, :rb3, :rg3, 6,
+              proc { setBattleRule("canLose"); Prismfall::Reboot.partner_wild_pair([:RIVAL_MILA, "Mila", 1], [[:SNOVER, 30, 0], [:BEARTIC, 32, 0]], :SILKWOOD) })
+    boss.call("RKIL", "Ch3 #15 the Gullcry Kilowattrel (boss, Lv 32; team at 33)", 33, 35, 2, :rb3, :rg3, 6,
+              proc { setBattleRule("canLose"); Prismfall::Bosses.wild_battle(:GULLCRY_KILOWATTREL) })
+    boss.call("RCORV", "Ch3 #17 Burglar Corvo in the Gullcry Caves (team at 33)", 33, 35, 2, :rb3, :rg3, 6,
+              proc { setBattleRule("canLose"); TrainerBattle.start(:BURGLAR, "Corvo") })
+    boss.call("RPOACH", "Ch3 #4 the poachers, a double (Sailor Corran + Biker Dace; team at 34)", 34, 35, 2, :rb3, :rg3, 6,
+              proc { two.call; TrainerBattle.start(:SAILOR, "Corran", :BIKER, "Dace") })
+    boss.call("RCABLE", "Ch3 #16 the slipway's wild pair (Lanturn 33 + Electrode 33; team at 34)", 34, 35, 2, :rb3, :rg3, 6,
+              proc { setBattleRule("canLose"); Prismfall::Reboot.wild_pair([[:LANTURN, 33, 0], [:ELECTRODE, 33, 0]], :WATER_SURFACE) })
+    boss.call("RVAULT", "Ch4 Plate Vault 952: Ilana + Vex, beside Rook (team at 40; the story goes on if you lose)", 40, 44, 4, :rb4, :rg4, 6,
+              proc { pbRegisterPartner(:LEADER_ROOK, "Rook", 61); setBattleRule("canLose"); setBattleRule("field", :NEON_GRID)
+                     r = TrainerBattle.start(:FIXER_ILANA, "Ilana", 1, :FIXER_VEX, "Vex", 2); pbDeregisterPartner; r })
     rival = lambda do |key, label, cap, badges, pool, bag, type, name, ver|
       out[key] = { :label => label, :cap => cap, :badges => badges, :size => 6, :pool => pool, :bag => bag, :stage => 1,
                    :start => proc { setBattleRule("canLose"); TrainerBattle.start(type, name, ver) } }
@@ -88,3 +118,48 @@ if ENV["PRISM_PLAYER_EV"] == "1"
     end
   end
 end
+
+# Acts II-V (winrates_r4.rb): its story, rival and boss fights carry the level caps of 2026-11-26. The caps were
+# redone on 2026-12-14 (design/LEVEL_CURVE.md), so each fight's challenger is re-keyed to the cap in force with that
+# many badges (the next gym's cap). With 18 badges: the Festival's bracket, final and hijack are fought under its
+# enforced rule of 95 (Festival::RULESETS), whatever the foe's ace; the Toll, straight after Sigrun, stays at 90; the
+# post-game Arceus fights stay at 100.
+# The Wardens (G4-G18) already read their cap from Prismfall.gym.
+module WRB
+  REKEYED = {}
+  def self.rekey
+    WR::FIGHTS.each do |key, f|
+      next if !f[:r4] || key =~ /\AG\d+\z/
+      b = f[:badges].to_i
+      old = f[:cap]
+      ace = begin
+        tt, nm, v = f[:foe].call
+        (tt && tt != :NONE) ? GameData::Trainer.get(tt, nm, v).pokemon.map { |pk| pk[:level] }.max : nil
+      rescue StandardError
+        nil
+      end
+      cap = if b < 18 then Prismfall.gym(b + 1)[:cap]
+            elsif key.to_s =~ /\AARC/ then old
+            elsif key.to_s == "TOLL" then 90
+            else 95
+            end
+      f[:cap] = cap
+      REKEYED[key] = [b, old, cap, ace]
+    end
+  end
+end
+WRB.rekey
+if ENV["PRISM_SHOW_REKEY"] == "1"
+  WR::FIGHTS.each do |key, f|   # the Wardens too, for the tables (tools/audit/boss_table.py): cap unchanged
+    next if WRB::REKEYED[key] || key !~ /\AR?G\d+\z/ || !f[:cap] || !f[:foe]
+    ace = begin
+      tt, nm, v = f[:foe].call
+      GameData::Trainer.get(tt, nm, v).pokemon.map { |pk| pk[:level] }.max
+    rescue StandardError
+      nil
+    end
+    WRB::REKEYED[key] = [f[:badges].to_i, f[:cap], f[:cap], ace]
+  end
+  WRB::REKEYED.each { |k, (b, old, cap, ace)| puts format("REKEY %-6s badges %2d  cap %3d -> %3d  foe ace %s", k, b, old, cap, ace || "-") }
+end
+

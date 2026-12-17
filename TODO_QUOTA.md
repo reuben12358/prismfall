@@ -47,9 +47,17 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   (`rb_ch1/020_RealBattles.rb`) and `RG1`–`RG4` in the win-rate test (`winrates_reboot.rb`). Results and changes:
   `design/ACT1_DIFFICULTY.md`. Done: the Exp. All from Larch, Reid's Lv 5 Ember off on Standard, the Saltmere road's
   trainer and wild ramp, Casual Tamsin and Marisol.
-- [ ] **Waiting on Reuben:** Standard Gyms 1–4 measure 0–3% (typical, at the cap and prepared; the targets are 35–60%
-  and 70–95%). His ruling is that bosses aren't nerfed except on Casual, so the Standard teams are untouched.
-- [ ] Casual Tamsin with the Grass starter is 40% (Casual's band is 82–100%).
+- [x] Standard Gyms 1–4 measure 0–3% (typical, at the cap and prepared). Reuben, 2026-12-16: "they are meant to be
+  hard"; losing boss fights is intended. The Standard teams stay.
+- [x] Difficulty for all five acts, every boss fight (Reuben, 2026-12-16): `design/DIFFICULTY_ALL_ACTS.md`. The level
+  ramp (`tools/audit/level_ramp.py`: no jumps after the Chapter 1 fix), the EXP budget (`tools/audit/exp_budget.py`),
+  79 fights' win rates (`tools/audit/boss_table.py`). Acts II–V's story fights are re-keyed to the caps in force
+  (`WRB.rekey`), the Festival to its rule of 95. Changed: Casual Odessa, Ilsa, Bastian, Magnus, Nyx −2 levels; the
+  Casual orchard Heracross (Attack ×0.55, HP ×0.8); Reid's first partner is a Lillipup; Chapter 1's road is a ramp.
+- [ ] Casual still under 82%: Tamsin 73 (Grass starter 40), Magnus 73, Nyx 73, Sigrun 53; Kyogre 77, Groudon 63,
+  Zekrom 77; Festival K8 77, K9 60, Valen 67, Voss 40, the Gilded King 53, Quent 27. Sigrun's is the matchup, not her
+  levels (−3 moved it 53 → 57). Retune the old story's bosses when the reboot's Acts II–V are built.
+- [ ] A real walk of Acts II–V (every battle fought, as Act I had) needs the reboot's Acts II–V built first.
 - [ ] The retired pools and caps in `run_winrates.rb` (G1–G3, K1, J1: cap 15/19/23) describe the game before 12-14.
 - [ ] Interlude loadouts 7–10 (wait for the characters' art and classes).
 - [ ] Acts II–V build sheets, after Act I is walked.
@@ -100,7 +108,7 @@ Added 2026-12-09 night, the Prism Arena rework (`gemini_recommends/2026-12-09_cl
 - [x] The arena answers the trainers: flare, ascend, chord (`136_Field_PrismArena.rb`; `run_prism_arena.rb` 29 of 29; Valen's Final run in the engine). Arceus and Voss keep the timed order.
 - [ ] **(Gemini)** A ring HUD from `FieldEffects.prism_ring(battle)`, and a flare and an ascension animation. Valen's crystal line now fires at each ascension: too often?
 - [x] Measured 2026-12-10 (`run_winrates.rb`, the new `PRISM_TIMED=1` runs the old timed tour; 30 fights a cell, typical and prepared teams, Standard and Hard): the knockout-driven arena and the timed tour give the same results within noise for K8, K9, J4, Valen and the Gilded King (BALANCE.md section 7 has the table). The rework did not move difficulty, so no team was changed. Valen's party order still reads as a lead order only.
-- [ ] `tools/harness/winrates_r4.rb` still gives the challenger the level caps of 2026-11-26 (K8 94, J4 90, Valen 96); the teams have risen since the Kaizo overhaul and the reboot (aces 98, 96, 100), so its absolute numbers understate the player (Valen: 0 wins in 30 for the prepared team). The comparison above is unaffected. Bring the cells' caps and pools up to the reboot, then re-measure BALANCE.md section 9 as a whole; until then its tables describe the old game.
+- [x] (2026-12-16: re-keyed by `WRB.rekey`, re-measured in `design/DIFFICULTY_ALL_ACTS.md`; the pools are still the old story's.) `tools/harness/winrates_r4.rb` still gives the challenger the level caps of 2026-11-26 (K8 94, J4 90, Valen 96); the teams have risen since the Kaizo overhaul and the reboot (aces 98, 96, 100), so its absolute numbers understate the player (Valen: 0 wins in 30 for the prepared team). The comparison above is unaffected. Bring the cells' caps and pools up to the reboot, then re-measure BALANCE.md section 9 as a whole; until then its tables describe the old game.
 
 Added 2026-12-10, Reuben: "the eclipse arena just seems like a weird hybrid between the colosseum arena and the starlight arena" and "make sure all the move animations are correctly wired" (`gemini_recommends/2026-12-10_claude-eclipse-rework-and-move-anims/NOTES.md`):
 
@@ -232,7 +240,7 @@ Added 2026-12-09 night, more fields (Reuben: take them from Reborn, Rejuvenation
 - [x] **(Claude)** Merged the 12 v18 trial voice passes (story/45, story/46 → `123a/123b/123c_Quests_Cat_*.rb`), live branches and rewards kept, stage directions as `:map` lines (never shown). Pit Ringer now has the six bouts its design promised (five new Iron Pit fighters, then the Brass Formation) instead of a rematch with the Rib Road's Kadir.
 - [ ] **(Gemini)** **Velmoran forms wave 2 art** (Reuben, 2026-12-13): the same asset set as v19 for BALTOY_1, CLAYDOL_1 (Ossaria, Rock/Ghost tomb idols), MURKROW_1, HONCHKROW_1 (Crownhaven, Steel/Dark gilt crows), KRICKETOT_1, KRICKETUNE_1 (Bug/Steel choir bells). Sketches and palettes in `design/VELMORA_FORMS.md`.
 - [ ] **(Claude)** `design/warden_gates.json` still describes the pre-reboot gym order (Gym 1 = Dorian, cap 15), so `validate_encounters.py` and the Revision 16 checks gate against the wrong Wardens. Rebuild it for Kaito → Sigrun from `design/POKEMON_BY_BADGE.md` (answers per stretch) and decide with Reuben what moves (e.g. Espeon/Sylveon from the Pell Playhouse Eevee before Kaito).
-- [ ] **(Claude)** Bring `tools/harness/run_winrates.rb` / `winrates_r4.rb` to the post-reboot gym order and caps (Gemini v15 Finding 3) before the next balance pass.
+- [x] (2026-12-16, caps: `WRB.rekey`; gym order: `RG1`–`RG4` and `G5`–`G18`) **(Claude)** Bring `tools/harness/run_winrates.rb` / `winrates_r4.rb` to the post-reboot gym order and caps (Gemini v15 Finding 3) before the next balance pass.
 - [ ] **(Gemini)** **Velmoran forms art** (Reuben, 2026-12-13): sprites for 12 species' form 1 (Tropius; Goldeen, Seaking; Drifloon, Drifblim; Trapinch, Vibrava, Flygon; Ledyba, Ledian; Bronzor, Bronzong): front/back/shiny/icons/followers, `<SPECIES>_1.png`. A design sketch with a palette for each is in `design/VELMORA_FORMS.md`; Tropius first. The data is in (Claude): until the sprites exist the game shows the regular ones.
 - [ ] **(Claude)** Velmoran forms follow-ups (`design/VELMORA_FORMS.md`): 15 local trainers opted in (done); still: their win rates once run_winrates is current, a Nadir slot for Ledyba and an Antumbra slot for Bronzor, Codex and walkthrough pages, an Ossaria form. **(Reuben)** decides on boss teams (Ilsa's and Valen's Bronzong, Sigrun's Flygon).
 - [ ] Codex: the class line on cards (CODEX_SPEC), post-game rematch tables (STORY_REMATCHES), gauntlets (G1 in the Ch14+ hub).
