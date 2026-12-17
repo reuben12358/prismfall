@@ -1,0 +1,556 @@
+{
+  "leaders": [
+    {
+      "num": 1,
+      "id": "LEADER_KAITO",
+      "name": "Kaito Ren",
+      "type": "Fighting",
+      "age": 39,
+      "lore": "Ex-Wardguard Captain, jaw burn-scar, training wraps always on, laconic and fiercely honorable ('Stand up. Again.'), Ace Sawk / Mega Lucario.",
+      "portrait": "media/gym_flipbooks_v1/portraits/KAITO.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_KAITO.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Marshal",
+          "label": "B2W2 Marshal",
+          "why": "Stoic, disciplined martial arts master whose quiet, heavy stance mirrors Kaito's laconic Wardguard honor.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_KAITO__B2W2_Marshal.png"
+        },
+        {
+          "key": "B2W2_Chuck",
+          "label": "B2W2 Chuck",
+          "why": "Grounded iron-stance heavyweight power reflecting Kaito's dojo grit and Ace Sawk/Machamp physicality.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_KAITO__B2W2_Chuck.png"
+        }
+      ],
+      "orig": {
+        "title": "Wrap-Tighten & Cedar-Dojo Guard",
+        "desc": "Quietly pulls his white wrist-wraps taut with his left hand, drops into a calm, grounded cedar-dojo open-palm martial guard as faint pale-blue Aura ripples cleanly around his bandaged knuckles before settling back into laconic stillness.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_KAITO__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 2,
+      "id": "LEADER_DORIAN",
+      "name": "Dorian Pell",
+      "type": "Normal",
+      "age": 56,
+      "lore": "Velvet-coated former matinee idol with a silver-topped cane and booming laugh; runs Saltmere Playhouse, Ace Meloetta.",
+      "portrait": "media/gym_flipbooks_v1/portraits/DORIAN.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_DORIAN.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Juan",
+          "label": "B2W2 Juan",
+          "why": "Flamboyant aristocratic veteran showman poise with elegant theatrical bow and mature charisma.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_DORIAN__B2W2_Juan.png"
+        },
+        {
+          "key": "B2W2_Wallace",
+          "label": "B2W2 Wallace",
+          "why": "Grand spotlight cape flourish & diva stage presence matching Saltmere Playhouse's Greatest Showman.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_DORIAN__B2W2_Wallace.png"
+        }
+      ],
+      "orig": {
+        "title": "Silver-Cane Flourish & Curtain-Call Bow",
+        "desc": "Twirls his silver-topped cane smoothly in one hand, sweeps his burgundy velvet coat wide into a dramatic theatrical matinee-idol half-bow as two tiny golden musical notes drift upward from his lapel, then rises with a warm booming grin.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_DORIAN__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 3,
+      "id": "LEADER_TAMSIN",
+      "name": "Tamsin Loom",
+      "type": "Bug",
+      "age": 19,
+      "lore": "Briarwick Loomhouse weaver; ink-stained fingers, measuring tape around neck, grandmother's moth-wing shawl; anxious perfectionist who turns fierce for her weavers, Ace Leavanny.",
+      "portrait": "media/gym_flipbooks_v1/portraits/TAMSIN.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_TAMSIN.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Erika",
+          "label": "B2W2 Erika",
+          "why": "Gentle, poised traditional artisan grace with soft flowing sleeves matching her grandmother's shawl.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_TAMSIN__B2W2_Erika.png"
+        },
+        {
+          "key": "B2W2_Burgh",
+          "label": "B2W2 Burgh",
+          "why": "Expressive hands-on Bug-type craftsperson framing gesture matching Tamsin's obsessive weaver's eye.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_TAMSIN__B2W2_Burgh.png"
+        }
+      ],
+      "orig": {
+        "title": "Measuring-Tape Snap & Moth-Shawl Flare",
+        "desc": "Starts nervously clutching her neck measuring tape, snaps the tape taut straight across both palms as her anxious expression hardens into fierce resolve, unfurling her iridescent moth-wing shawl wide with shimmering golden silk threads.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_TAMSIN__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 4,
+      "id": "LEADER_MARISOL",
+      "name": "Marisol Reyes",
+      "type": "Water",
+      "age": 34,
+      "lore": "Broad-shouldered Ebbmouth elected dock-Warden with rolled sleeves, union pin, and foghorn laugh; raised Ace Gyarados from a laughed-at Magikarp.",
+      "portrait": "media/gym_flipbooks_v1/portraits/MARISOL.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_MARISOL.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Marlon",
+          "label": "B2W2 Marlon",
+          "why": "Big-hearted, booming ocean-born physicality and wave-splash energy matching Marisol's harbor command.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_MARISOL__B2W2_Marlon.png"
+        },
+        {
+          "key": "B2W2_Misty",
+          "label": "B2W2 Misty",
+          "why": "Feisty, confident waterfront hand-on-hip swagger and sharp spirited Water-leader attitude.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_MARISOL__B2W2_Misty.png"
+        }
+      ],
+      "orig": {
+        "title": "Harbor Rope-Coil & Foghorn Laugh",
+        "desc": "Braces boots wide like standing on a pitching trawler deck, hauls and coils a heavy wet harbor mooring rope cleanly over her forearm with bright sea-spray droplets flying off her rolled sleeves and a hearty, fearless foghorn laugh.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_MARISOL__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 5,
+      "id": "LEADER_ROOK",
+      "name": "Rook Calder",
+      "type": "Electric",
+      "age": 20,
+      "lore": "Bleached undercut, holo-jacket, prankster Rotom camera-drone; Lumen's livestream celebrity Warden who turns the cameras off after Dex is shattered.",
+      "portrait": "media/gym_flipbooks_v1/portraits/ROOK.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_ROOK.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Elesa",
+          "label": "B2W2 Elesa",
+          "why": "High-voltage celebrity spotlight entrance & flashy Electric-icon showmanship of Lumen's top streamer.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_ROOK__B2W2_Elesa.png"
+        },
+        {
+          "key": "B2W2_Volkner",
+          "label": "B2W2 Volkner",
+          "why": "Cool, grounded, slightly world-weary Electric prodigy vibe reflecting Rook after he shuts off the cameras.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_ROOK__B2W2_Volkner.png"
+        }
+      ],
+      "orig": {
+        "title": "Holo-Visor Flip-Off & Raw-Volt Focus",
+        "desc": "Flashes a bright cocky streamer grin with glowing cyan holo-visor, then snaps the visor UP/OFF with two fingers \u2014 neon glare cuts out, jaw sets serious, and raw crackles of bright electric-blue voltage arc around his clenched fist.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_ROOK__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 6,
+      "id": "LEADER_SAHAR",
+      "name": "Sahar Ostrand",
+      "type": "Ground",
+      "age": 58,
+      "lore": "Dry-humored Duneholt archaeologist in sand-colored keffiyeh and wire spectacles; runs Fossil Dig Lab and deciphers ancient Unown murals, Ace Claydol.",
+      "portrait": "media/gym_flipbooks_v1/portraits/SAHAR.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_SAHAR.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Clay",
+          "label": "B2W2 Clay",
+          "why": "Seasoned, weathered elder Ground-specialist gravitas and unshakable frontier poise.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_SAHAR__B2W2_Clay.png"
+        },
+        {
+          "key": "B2W2_Lenora",
+          "label": "B2W2 Lenora",
+          "why": "Scholarly museum-curator / archaeologist presence with warm, knowing intellectual command.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_SAHAR__B2W2_Lenora.png"
+        }
+      ],
+      "orig": {
+        "title": "Relic Dust-Off & Spectacle Gleam",
+        "desc": "Holds a small carved sandstone relic in one palm, gently sweeps golden desert dust off it with a small field brush, blows a soft sunlit sand-puff sideways, and looks up with a dry amused smirk as her wire spectacles catch the desert light.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_SAHAR__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 7,
+      "id": "LEADER_CORVIN",
+      "name": "Corvin Mott",
+      "type": "Poison",
+      "age": 41,
+      "lore": "Gaunt Mirefen apothecary-Warden in oilcloth coat and plague-doctor half-mask; sardonic, wickedly funny, exhausted healer of the Quiet Ward, Ace Toxapex.",
+      "portrait": "media/gym_flipbooks_v1/portraits/CORVIN.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_CORVIN.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Janine",
+          "label": "B2W2 Janine",
+          "why": "Sharp, agile Poison-specialist silhouette with cloak flair and clinical precision.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_CORVIN__B2W2_Janine.png"
+        },
+        {
+          "key": "B2W2_Brycen",
+          "label": "B2W2 Brycen",
+          "why": "Gaunt, brooding masked-coat dramatic poise fitting Corvin's eerie plague-doctor presence.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_CORVIN__B2W2_Brycen.png"
+        }
+      ],
+      "orig": {
+        "title": "Apothecary Vial Swirl & Toxic-Mist Uncork",
+        "desc": "Tilts his plague-masked head dryly while swirling a glowing violet-emerald glass apothecary vial between long gloved fingers, thumbs the cork open to release a curling ribbon of bioluminescent mist, then snaps it cleanly shut.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_CORVIN__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 8,
+      "id": "LEADER_BRANN",
+      "name": "Brann Holloway",
+      "type": "Fire",
+      "age": 63,
+      "lore": "Giant booming Cindervault forge-master with braided beard and anvil hands; Valen's oldest friend and 'the Sovereign's Hand', Ace Coalossal.",
+      "portrait": "media/gym_flipbooks_v1/portraits/BRANN.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_BRANN.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Drayden",
+          "label": "B2W2 Drayden",
+          "why": "Towering bearded elder warrior presence with immovable granite authority.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_BRANN__B2W2_Drayden.png"
+        },
+        {
+          "key": "B2W2_Byron",
+          "label": "B2W2 Byron",
+          "why": "Hearty, booming industrial smithy/mine-master bravado and heavy-handed warmth.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_BRANN__B2W2_Byron.png"
+        }
+      ],
+      "orig": {
+        "title": "Anvil-Hands Clap & Forge-Cinder Burst",
+        "desc": "Plants massive soot-stained boots wide, throws his shoulders back in a booming laugh, and claps his giant gloved anvil-hands together once \u2014 blasting a sharp ring of bright orange forge embers off his leather apron as his braided beard settles.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_BRANN__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 9,
+      "id": "LEADER_JUNO",
+      "name": "Juno Hale",
+      "type": "Grass",
+      "age": 15,
+      "lore": "Warm freckled assistant with Aunt Elin's Ever-Bloom wreath, gardening gloves clipped to sash, seed-packet satchel, gentle heartfelt courage.",
+      "portrait": "media/gym_flipbooks_v1/portraits/JUNO.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_JUNO.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Gardenia",
+          "label": "B2W2 Gardenia",
+          "why": "Bright, earnest, nature-loving Grass-type enthusiasm and lively athletic charm.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_JUNO__B2W2_Gardenia.png"
+        },
+        {
+          "key": "B2W2_Rosa",
+          "label": "B2W2 Rosa",
+          "why": "Heartfelt young protagonist-rival warmth and sincere, brave determination.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_JUNO__B2W2_Rosa.png"
+        }
+      ],
+      "orig": {
+        "title": "Ever-Bloom Wreath Touch & Petal Breeze",
+        "desc": "Brushes her fingertips lovingly against her tilted Ever-Bloom flower wreath, tugs her gardening glove snug with watery-eyed brave determination, and steps forward as soft sunlit pink-and-gold flower petals drift past her seed satchel.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_JUNO__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 10,
+      "id": "LEADER_ANJA",
+      "name": "Anja Sorrel",
+      "type": "Ice",
+      "age": 46,
+      "lore": "Blunt, dry-witted Rimeholt matriarch in heavy Mamoswine-hide coat; protective northern elder, Ace Mamoswine.",
+      "portrait": "media/gym_flipbooks_v1/portraits/ANJA.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_ANJA.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Pryce",
+          "label": "B2W2 Pryce (Locked Pick)",
+          "why": "Reuben's explicit pick \u2014 seasoned, unsentimental northern Ice veteran with weathered winter resolve.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_ANJA__B2W2_Pryce.png"
+        },
+        {
+          "key": "B2W2_Candice",
+          "label": "B2W2 Candice (Tie Alt)",
+          "why": "Spirited snow-bundled northern vitality and crisp winter coat posture.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_ANJA__B2W2_Candice.png"
+        }
+      ],
+      "orig": {
+        "title": "Mamoswine-Collar Draw & Rime-Ice Stomp",
+        "desc": "Pulls her thick Mamoswine-hide fur collar snug against a stinging arctic gust, exhales a sharp plume of freezing mist, and plants her heavy winter boot down firmly \u2014 cracking a crisp white star of rime-frost across the ice beneath her.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_ANJA__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 11,
+      "id": "LEADER_ODESSA",
+      "name": "Odessa Gale",
+      "type": "Flying",
+      "age": 27,
+      "lore": "Aviator goggles, eyebrow scar, reckless grin; Captain of Skyreach's Corviknight courier guild, smuggles refugees & broadcasts the Larch Papers.",
+      "portrait": "media/gym_flipbooks_v1/portraits/ODESSA.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_ODESSA.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Skyla",
+          "label": "B2W2 Skyla",
+          "why": "Reckless, high-altitude aviator flair and buoyant sky-courier joy.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_ODESSA__B2W2_Skyla.png"
+        },
+        {
+          "key": "B2W2_Winona",
+          "label": "B2W2 Winona",
+          "why": "Commanding gale-swept sky-captain dignity and crisp wind-rider cape silhouette.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_ODESSA__B2W2_Winona.png"
+        }
+      ],
+      "orig": {
+        "title": "Goggles Snap-Down & Stormfront Tailwind",
+        "desc": "Flicks her brass aviator goggles crisply down over her eyes with two gloved fingers, leans smoothly forward into a roaring crosswind that whips her long flight scarf straight behind her, and flashes a fearless scarred grin.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_ODESSA__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 12,
+      "id": "LEADER_ILSA",
+      "name": "Ilsa Marr",
+      "type": "Psychic",
+      "age": 31,
+      "lore": "Provost of Lucent Athenaeum; silver-blonde hair pinned with pencil, thick noise-cancelling earmuffs (involuntary telepath), Valen's estranged daughter, Ace Hatterene.",
+      "portrait": "media/gym_flipbooks_v1/portraits/ILSA.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_ILSA.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Sabrina",
+          "label": "B2W2 Sabrina",
+          "why": "Sharp, guarded telekinetic focus and cool intellectual Psychic intensity.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_ILSA__B2W2_Sabrina.png"
+        },
+        {
+          "key": "B2W2_Caitlin",
+          "label": "B2W2 Caitlin",
+          "why": "Serene, floating psychic-hair stillness and refined aristocratic reserve.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_ILSA__B2W2_Caitlin.png"
+        }
+      ],
+      "orig": {
+        "title": "Earmuff Lift-Pulse & Levitating Archive",
+        "desc": "Touches her thick noise-cancelling earmuff and eases it slightly off one ear \u2014 her eyes flare soft pale-violet as her hair-pencil and two glowing parchment sheets levitate briefly around her shoulders before she calmly presses the earmuff shut.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_ILSA__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 13,
+      "id": "LEADER_BASTIAN",
+      "name": "Bastian Ore",
+      "type": "Rock",
+      "age": 74,
+      "lore": "Oldest Warden alive; stooped, brass miner's lamp, clay pipe, enormous hands, selectively half-deaf sanctuary keeper of Cragholm, Ace Mega Aerodactyl 'Amber'.",
+      "portrait": "media/gym_flipbooks_v1/portraits/BASTIAN.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_BASTIAN.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Wattson",
+          "label": "B2W2 Wattson",
+          "why": "Warm, booming grandfatherly belly-laugh and beloved old-timer charm.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_BASTIAN__B2W2_Wattson.png"
+        },
+        {
+          "key": "B2W2_Roark",
+          "label": "B2W2 Roark",
+          "why": "Authentic mine-helmet tap and grounded Rock-specialist quarry craft.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_BASTIAN__B2W2_Roark.png"
+        }
+      ],
+      "orig": {
+        "title": "Selectively-Deaf Ear-Cup & Miner's Lamp Sweep",
+        "desc": "Cups one massive calloused hand mischievously behind his ear pretending not to hear, chuckles warmly, taps his brass miner's lamp so a golden cone of cavern light flares briefly out, and puffs a cozy curl of clay-pipe smoke.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_BASTIAN__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 14,
+      "id": "LEADER_YSOLDE",
+      "name": "Ysolde Ashgrave",
+      "type": "Ghost",
+      "age": 37,
+      "lore": "Gravenmoor Hollow Cathedral keeper; layered black lace, veil, ever-lit spirit lantern, quiet unbreakable warmth, Ace Chandelure.",
+      "portrait": "media/gym_flipbooks_v1/portraits/YSOLDE.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_YSOLDE.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Fantina",
+          "label": "B2W2 Fantina",
+          "why": "Flowing gothic gown poise and graceful cathedral Ghost-specialist presence.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_YSOLDE__B2W2_Fantina.png"
+        },
+        {
+          "key": "B2W2_Shauntal",
+          "label": "B2W2 Shauntal",
+          "why": "Quiet, tender, hauntingly literary Ghost-keeper stillness.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_YSOLDE__B2W2_Shauntal.png"
+        }
+      ],
+      "orig": {
+        "title": "Spirit-Lantern Lift & Violet Veil-Glow",
+        "desc": "Raises her wrought-iron cathedral lantern gently near her veiled cheek \u2014 the eerie pale-violet Chandelure flame inside blooms bright, illuminating her serene warm eyes through the black lace as tiny spectral embers drift skyward.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_YSOLDE__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 15,
+      "id": "LEADER_MAGNUS",
+      "name": "Magnus Strade",
+      "type": "Steel",
+      "age": 52,
+      "lore": "Cogsworth Foundry engineer; grey waistcoat, pocket watch, self-engineered steel prosthetic left hand, utilitarian precision, Ace Mega Metagross.",
+      "portrait": "media/gym_flipbooks_v1/portraits/MAGNUS.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_MAGNUS.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Cheren",
+          "label": "B2W2 Cheren (Prior Pick)",
+          "why": "Exact analytical precision, crisp spectacles/tactician discipline.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_MAGNUS__B2W2_Cheren.png"
+        },
+        {
+          "key": "B2W2_Steven",
+          "label": "B2W2 Steven",
+          "why": "Refined aristocratic Steel-master composure and cool commanding poise.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_MAGNUS__B2W2_Steven.png"
+        }
+      ],
+      "orig": {
+        "title": "Pocket-Watch Snap & Prosthetic Gear-Lock",
+        "desc": "Flips open his brass pocket watch with his right hand, glances down in cold engineering calculation, snaps it shut, and flexes his articulated steel prosthetic left fingers into a crisp metallic lock with a tiny white steam-puff.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_MAGNUS__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 16,
+      "id": "LEADER_NYX",
+      "name": "Nyx Calloway",
+      "type": "Dark",
+      "age": 33,
+      "lore": "Silky, amused undercity queen of the Moon Market in velvet, smoke, and a crescent-moon earring; sharp ex-partner of Odessa Gale, Ace Zoroark.",
+      "portrait": "media/gym_flipbooks_v1/portraits/NYX.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_NYX.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Shadow_Triad",
+          "label": "B2W2 Shadow Triad (Locked Pick)",
+          "why": "Reuben's beloved locked pick \u2014 silent shadow-ops cloak flourish & lethal undercity poise.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_NYX__B2W2_Shadow_Triad.png"
+        },
+        {
+          "key": "B2W2_Grimsley",
+          "label": "B2W2 Grimsley (Tie Alt)",
+          "why": "Suave, amused Dark-type undercity shark elegance and effortless cool.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_NYX__B2W2_Grimsley.png"
+        }
+      ],
+      "orig": {
+        "title": "Crescent-Earring Flick & Moon-Smoke Veil",
+        "desc": "Tilts her chin with a silky amused smirk, flicks her silver crescent-moon earring with a gloved finger as curling violet-black Moon Market smoke coils smoothly around her velvet shoulders and parts to reveal a razor-sharp amber glint.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_NYX__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 17,
+      "id": "LEADER_CELESTINE",
+      "name": "Celestine Aubade",
+      "type": "Fairy",
+      "age": 61,
+      "lore": "Looks 20, is 61; barefoot in moth-silk twilight robes with dusk-blooming flowers; bound by Gloaming's oath so she cannot lie, Ace Sylveon / Mimikyu.",
+      "portrait": "media/gym_flipbooks_v1/portraits/CELESTINE.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_CELESTINE.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Caitlin",
+          "label": "B2W2 Caitlin",
+          "why": "Weightless, ethereal twilight grace with drifting sleeves and dreamlike serenity.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_CELESTINE__B2W2_Caitlin.png"
+        },
+        {
+          "key": "B2W2_Liza",
+          "label": "B2W2 Liza",
+          "why": "Floating fairy-tale poise and quiet ageless mystic stillness.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_CELESTINE__B2W2_Liza.png"
+        }
+      ],
+      "orig": {
+        "title": "Barefoot Twilight Hover & Dusk-Blossom Chime",
+        "desc": "Lifts gently onto her bare tiptoes as her moth-silk twilight sleeves float softly outward, cupping two luminous moonlight dusk-blossoms that release drifting pastel fairy-pollen chimes into the air.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_CELESTINE__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 18,
+      "id": "LEADER_SIGRUN",
+      "name": "Sigrun Ashfall",
+      "type": "Dragon",
+      "age": 29,
+      "lore": "Burn-scarred left cheek, braided crown of red hair, lacquered dragonhide; Dominar Hrothgar's estranged daughter & Valen's prot\u00e9g\u00e9, Ace Mega Salamence.",
+      "portrait": "media/gym_flipbooks_v1/portraits/SIGRUN.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_SIGRUN.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Clair",
+          "label": "B2W2 Clair",
+          "why": "Fierce, proud, regal Dragon-master cape sweep and razor-sharp warrior authority.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_SIGRUN__B2W2_Clair.png"
+        },
+        {
+          "key": "B2W2_Lance",
+          "label": "B2W2 Lance",
+          "why": "Commanding armored Dragon-Champion stature worthy of Ashkaar's sky-lord heir.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_SIGRUN__B2W2_Lance.png"
+        }
+      ],
+      "orig": {
+        "title": "Dragonhide Wing-Sweep & Scarred Oath-Fist",
+        "desc": "Draws her lacquered dragonhide cloak sharply across one shoulder like an armored dragon wing, plants her boots firmly, and clenches her gauntleted fist upward in a fierce Ashkaar battle-oath as hot wind whips her braided crimson hair.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_SIGRUN__ORIGINAL.png"
+      }
+    },
+    {
+      "num": 19,
+      "id": "LEADER_ROWAN",
+      "name": "Rowan Ashby",
+      "type": "Grass (Former)",
+      "age": 48,
+      "lore": "Juno's uncle & grief-stricken former Verdance Warden carrying white lilies for his Fixed wife Elin (the Bride Tree).",
+      "portrait": "media/gym_flipbooks_v1/portraits/ROWAN.png",
+      "current": "media/gym_flipbooks_v1/cur/LEADER_ROWAN.png",
+      "b2w2": [
+        {
+          "key": "B2W2_Rood",
+          "label": "B2W2 Rood",
+          "why": "Weary, dignified elder carrying heavy historical sorrow and quiet honor.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_ROWAN__B2W2_Rood.png"
+        },
+        {
+          "key": "B2W2_Morty",
+          "label": "B2W2 Morty",
+          "why": "Haunted, quiet solemn vigil posture fitting a man mourning a living statue.",
+          "apng": "media/gym_flipbooks_v1/b2w2/LEADER_ROWAN__B2W2_Morty.png"
+        }
+      ],
+      "orig": {
+        "title": "White-Lily Vigil & Falling Petal",
+        "desc": "Gazes softly down at a single pale white lily cradled in his gloved palm, lets one solitary luminous petal drift silently away on the breeze, then raises his solemn grief-carved eyes quietly to face you.",
+        "apng": "media/gym_flipbooks_v1/orig/LEADER_ROWAN__ORIGINAL.png"
+      }
+    }
+  ],
+  "total_flipbooks": 57
+}
