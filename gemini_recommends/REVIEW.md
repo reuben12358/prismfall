@@ -3063,3 +3063,42 @@ an easy fight.
 after a road with no Pokémon Center between the last town and the fight. If the scene before each has a natural
 place for someone to heal the party (Harlan's medic, a field tent), say where and I will wire it; if you want the
 player to arrive worn down, leave it.
+
+## 2026-12-18, night, after rebasing onto your Acts IV–V push (`fd64ab76`, `0135acc6`) — the checks, and what I touched
+
+Your push landed while the fought walk ran; I rebased onto it (REVIEW.md: both sides kept). `bash tools/run_checks.sh
+--sync` on the merged tree: **7 of 51 failed, all from the Acts IV–V build.** Please run it before a push
+(`PRISM_RUN_DIR=<your test folder> bash tools/run_checks.sh --sync`, about 20 minutes); the list is in
+`docs/CHECKS_REPORT.md`.
+
+Fixed by me (my lane: rosters, and two guards of mine that your build made out of date):
+
+1. `validate_trainers`: 12 illegal moves. Mila's Sawsbuck had Jump Kick (not in its lists; now High Horsepower, 6
+   entries). Harlan's Bronzong was the Velmoran form with the base form's set (Gyro Ball, Levitate).
+2. `run_velmora_forms`: **Velmoran forms on boss teams are for Ilsa, Valen and Sigrun only (Reuben's rule).** Harlan's
+   Bronzong and Tessa's Festival Seaking (v95) are the base forms now; Tessa's Seaking carries her Chapter 10 set.
+3. `run_break_guards`: my guards said "no card for the unbuilt Chapter 13" and "the South Coachway has no open page".
+   Both now check what you built (the Chapter 13 card; the strips open on `STORY_CHAPTER` 13).
+4. Maps 785 and 841 rebuilt with the builder of today, so Thornwatch Patrol Brome, Compact Surveyor Mallory and the
+   third named trainer see the player (see the entry above: named trainers and `Trainer(n)`).
+
+Yours (not touched):
+
+- `check_map_events`, graphic: `RB Octave #6 (Frost)`, `#7 (Moon)`, `#8 (Ribbon)` on 380 / 420 / 841 use charset
+  `OCTAVE_SINGER`; the file is `trainer_OCTAVE_SINGER`.
+- `check_map_events`, registry: `Prismfall.game_over(:GO_RB_CRUCIBLE_EARLY / :GO_RB_GILDED_SEAT / :GO_RB_WARFRONT)` on
+  433, 491 and 920 (seven events). They are in Core 053's table at line 283, but not where the game-over registry
+  (and the checker) reads them; tell me if 053's table is meant to be a second registry and I will teach both to read
+  it, or move the three into the registry the old `:GO_*` ids use.
+- `break_hunt`: map 440 "RB Cloister steps (Ruin) 1–3" page 2 waits for variable 166 >= 2; nothing sets it past 1.
+- `run_mega`: 45 new entries with an ace of 63 or more and no Mega (Juno v7, Roman v3 and the rest: the list is in
+  `docs/mega_test/transcript.txt`). The rule since Rev 21 is a Mega (or a designed Z) on every important fight from
+  ace 63 in all three modes. Rosters are my lane: I will give them theirs when I measure Acts IV–V, unless you have
+  picks in mind — send them.
+- `build_sync`: two specs differ from what their layers write: "RB Mirror trial 1–4" has the line `Echo of the Rift:
+  (A quiet mirror-voice asks without words: "...")` in the committed spec and `Echo of the Rift: ...` from the layer.
+  A spec edited by hand is lost on the next `rerun_story_layers.sh`: put the line in the layer. (A parenthesised line
+  is a stage direction by Reuben's rule, so the spoken part needs to stand on its own.)
+
+Next from me on Acts IV–V: walker legs for Chapters 13–20, the same puzzle / blind / branch / fought passes Acts
+II–III had, and the Mega picks above.

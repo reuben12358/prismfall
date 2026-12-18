@@ -508,10 +508,11 @@ check("Tessa's section has its own line", mq.current[:heading] == "Interlude · 
 $game_variables[119] = 0
 if defined?(Prismfall::ChapterCards::REBOOT_CARDS)
   cc = Prismfall::ChapterCards
-  check("the reboot's chapter cards carry its titles through Chapter 12, and there is none for the unbuilt Chapter 13",
+  # Chapter 13 had no card while it was unbuilt; Gemini's Acts IV-V (2026-12-17) gave Chapters 13-20 theirs
+  check("the reboot's chapter cards carry its titles (Chapter 2, 5, 12, and Act IV's first)",
         cc.reboot_card(:CH02)[:title] == "Threads Under Tension" && cc.reboot_card(:CH02)[:act].include?("BEFORE THE ICE BREAKS") &&
           cc.reboot_card(:CH05)[:title] == "Old Ink Under Sand" && cc.reboot_card(:CH12)[:title] == "The Palace of Glass" &&
-          cc.reboot_card(:CH13).nil?)
+          (cc.reboot_card(:CH13) || {})[:title] == "Deep Seam, Living Stone")
 end
 RB.act1 = false
 check("  and the old story's Main Quest is untouched", mq.current[:heading] !~ /Low Tide/)
@@ -764,8 +765,10 @@ check("the old story's copies of the cast on the reboot's road are retired on a 
 
 # 2026-12-18, after the branch walks: the end of the built story, the Third Road's towers, the Warden gates' caps.
 coach = (1..3).map { |i| ev_in.call("340_lucent_athenaeum_quarter.yaml", 340, "RB South Coachway to the Grave Road #{i}") }
-check("the road south out of Lucent says why it is shut (the old strips bump you back without a word) and the old strips are retired",
-      coach.all? { |e| e && e["pages"].to_s.include?("Coachway Warden:") && !e["pages"].to_s.include?("player_new_map_id") && e["pages"].to_s !~ /"transfer"/ } &&
+# Act IV is built (Gemini, 2026-12-17): the strips open on STORY_CHAPTER 13, which the end of Act III sets
+check("the road south out of Lucent says why it is shut until Act IV (the old strips bump you back without a word), opens at Chapter 13, and the old strips are retired",
+      coach.all? { |e| e && e["pages"].length == 2 && e["pages"][0].to_s.include?("Coachway Warden:") && e["pages"][0].to_s !~ /"transfer"/ &&
+                       e["pages"][1].to_s =~ /"transfer"/ && e["pages"][1]["cond"].to_s.include?("STORY_CHAPTER") && e["pages"][1]["cond"].to_s.include?("13") } &&
       (1..3).all? { |i| Prismfall::Reboot::RETIRED[340].to_a.include?("South Coachway to the Grave Road (Ch14) #{i}") })
 towers = [["633_the_gutterfall.yaml", 633, "RB Filter Tower 1"], ["220_mirefen.yaml", 220, "RB Filter Tower 2"], ["220_mirefen.yaml", 220, "RB Filter Tower 3"]]
 bad = towers.reject do |file, mid, name|
