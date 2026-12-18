@@ -2018,4 +2018,146 @@ events:
     through: true
   at: [11, 33]
   story: gameovers
+- type: event
+  name: RB Bastian (Lifts)
+  at: [24, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[162] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then: ['\pf[BASTIAN,angry]Bastian: You''ve got nerve walking into my lifts with Lucent''s Mind Plate burning in your pack, \PN.', '\pf[BASTIAN,angry]Bastian:
+            League law says a challenger gets a badge match—so I''ll fight you in my arena. Don''t expect hospitality after.']
+        else: ['Narration: War refugees from Ossaria''s dunes crowd the iron lift landings while Warden Bastian steadies a jammed hoist winch by hand.', '\pf[BASTIAN,serious]Bastian:
+            Easy, folks—these cables held three hundred tons of ore before the Mandate existed. They''ll hold your carts.', '\pf[BASTIAN,happy]Bastian: \PN! Heard
+            Orin slapped fugitive posters across Zenith. Good—means you''re still irritating the right people.', '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym
+            when you''re ready for Badge Thirteen. Afterward, we''ve got trouble down in Darkglass Mine.']
+      - var: [RB_CH13_STEP, 1]
+    trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then: ['\pf[BASTIAN,angry]Bastian: Arena''s that way. Get it over with.']
+      else: ['\pf[BASTIAN,serious]Bastian: Cragholm Gym''s open, \PN. Badge Thirteen first—then we talk about Darkglass.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    cond:
+      var: [RB_CH13_STEP, 1]
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then: ['\pf[BASTIAN,angry]Bastian: Seismic bells are ringing under Darkglass Mine. If that''s you, I swear on the seams—', '\pf[BASTIAN,angry]Bastian: ...Go.
+          My miners are already running for the lifts.']
+      else: ['\pf[BASTIAN,serious]Bastian: Hard as bedrock. And brace yourself—seismic bells just tripped beneath Darkglass Mine!', '\pf[BASTIAN,serious]Bastian:
+          Someone''s drilling straight into the Stone Plate vein. Take the seam passage down to B1F—hurry!']
+    trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    cond:
+      var: [RB_CH13_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Lift landing 1
+  at: [23, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then: ['\pf[BASTIAN,angry]Bastian: You''ve got nerve walking into my lifts with Lucent''s Mind Plate burning in your pack, \PN.', '\pf[BASTIAN,angry]Bastian:
+            League law says a challenger gets a badge match—so I''ll fight you in my arena. Don''t expect hospitality after.']
+        else: ['Narration: War refugees from Ossaria''s dunes crowd the iron lift landings while Warden Bastian steadies a jammed hoist winch by hand.', '\pf[BASTIAN,serious]Bastian:
+            Easy, folks—these cables held three hundred tons of ore before the Mandate existed. They''ll hold your carts.', '\pf[BASTIAN,happy]Bastian: \PN! Heard
+            Orin slapped fugitive posters across Zenith. Good—means you''re still irritating the right people.', '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym
+            when you''re ready for Badge Thirteen. Afterward, we''ve got trouble down in Darkglass Mine.']
+      - var: [RB_CH13_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Lift landing 2
+  at: [24, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then: ['\pf[BASTIAN,angry]Bastian: You''ve got nerve walking into my lifts with Lucent''s Mind Plate burning in your pack, \PN.', '\pf[BASTIAN,angry]Bastian:
+            League law says a challenger gets a badge match—so I''ll fight you in my arena. Don''t expect hospitality after.']
+        else: ['Narration: War refugees from Ossaria''s dunes crowd the iron lift landings while Warden Bastian steadies a jammed hoist winch by hand.', '\pf[BASTIAN,serious]Bastian:
+            Easy, folks—these cables held three hundred tons of ore before the Mandate existed. They''ll hold your carts.', '\pf[BASTIAN,happy]Bastian: \PN! Heard
+            Orin slapped fugitive posters across Zenith. Good—means you''re still irritating the right people.', '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym
+            when you''re ready for Badge Thirteen. Afterward, we''ve got trouble down in Darkglass Mine.']
+      - var: [RB_CH13_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Lift landing 3
+  at: [25, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then: ['\pf[BASTIAN,angry]Bastian: You''ve got nerve walking into my lifts with Lucent''s Mind Plate burning in your pack, \PN.', '\pf[BASTIAN,angry]Bastian:
+            League law says a challenger gets a badge match—so I''ll fight you in my arena. Don''t expect hospitality after.']
+        else: ['Narration: War refugees from Ossaria''s dunes crowd the iron lift landings while Warden Bastian steadies a jammed hoist winch by hand.', '\pf[BASTIAN,serious]Bastian:
+            Easy, folks—these cables held three hundred tons of ore before the Mandate existed. They''ll hold your carts.', '\pf[BASTIAN,happy]Bastian: \PN! Heard
+            Orin slapped fugitive posters across Zenith. Good—means you''re still irritating the right people.', '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym
+            when you''re ready for Badge Thirteen. Afterward, we''ve got trouble down in Darkglass Mine.']
+      - var: [RB_CH13_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+    through: true
+  story: reboot_ch13
 raw: data/raw/363.npy

@@ -196,7 +196,52 @@ module Prismfall
       705 => ["Those Aren't Caravans"],
       732 => ["The mail-ship"],
       281 => ["Walking Papers"],
-      284 => ["Kingsgate (leaving) 18", "Kingsgate (leaving) 19", "Kingsgate (leaving) 20", "Kingsgate (leaving) 21"]
+      284 => ["Kingsgate (leaving) 18", "Kingsgate (leaving) 19", "Kingsgate (leaving) 20", "Kingsgate (leaving) 21"],
+      # Act IV — Chapter 13 (story/62_REBOOT_SCRIPT_CH13.md, mapgen/layouts/story_reboot_ch13.py)
+      363 => ["Ch14 Raid Aftermath Controller", "Thistle (Lift-Shaft Raid)", "Raid Directorate Officer 1",
+              "Raid Directorate Officer 2", "Pip (Deep Seams)", "The Long Table", "Day-Two Refuge Cot",
+              "Thistle (Hollow Alcove)", "Bastian Ore (Lamp-Room)", "The long way (Ch14)", "The Raid (Ch14)",
+              "Refuge looks (Ch14)", "Pip (raid)", "Zainab (refuge)", "Rimeholt refugee 1", "Rimeholt refugee 2",
+              "Anja (refuge)", "Bastian (long table)", "Pip (long table)", "Larch (long table)", "Miner (long table)",
+              "Refugee (long table)", "Juno (long table)", "Rowan (long table)", "Thistle (long table)",
+              "Pip (lamp-room)", "Pip (aftermath)", "Thistle (aftermath)", "Bastian (aftermath)",
+              "Bastian (stew pot)", "Pip (doorway)", "Bastian (doorway)"],
+      785 => ["The Darkglass Gallery (Ch14) 1", "The Darkglass Gallery (Ch14) 2", "The Darkglass Gallery (Ch14) 3",
+              "The Darkglass Gallery (Ch14) 4", "The Darkglass Gallery (Ch14) 5",
+              "Directorate Trooper (Darkglass)", "Director Helene Marchetti (Ch14 Raid)"],
+      930 => ["Zainab (carters' fire)", "The convoy passes (Ch15)", "Ch19: Dry Tide War Council"],
+      # Act IV — Chapter 14 (story/63_REBOOT_SCRIPT_CH14.md, mapgen/layouts/story_reboot_ch14.py)
+      380 => ["Dask (gate)", "Ysolde (lantern)", "Kestrel (moor)", "Ysolde (moor)", "Mismagius (ball)"],
+      384 => ["Ysolde at Lantern Hospice"],
+      806 => ["Juno (the pane)", "Giratina Reverse Depths Boss"],
+      # Act IV — Chapter 15 (story/64_REBOOT_SCRIPT_CH15.md, mapgen/layouts/story_reboot_ch15.py)
+      400 => ["Unity Rally Giant Screen", "Unity Rally Trigger 43", "Unity Rally Trigger 44", "Unity Rally Trigger 45",
+              "Councillor Sallow", "Rally crowd 1", "Rally crowd 2", "Rally crowd 3", "Rally crowd 4",
+              "Rally crowd 5", "Rally crowd 6", "Rally crowd 7", "Unity Rally", "Citadel gateman",
+              "Citadel gate (shut)", "Rally worker", "Sallow's dock",
+              "Ruin Act IV: Zenith-Nadir Crossfire (Gauntlet 3)"],
+      403 => ["Two rules"],
+      405 => ["The blueprint", "The ruined vault", "Magnus (vault)", "Engine Core door", "Rook (vault)"],
+      # Act IV — Chapter 16 (story/65_REBOOT_SCRIPT_CH16.md, mapgen/layouts/story_reboot_ch16.py)
+      420 => ["The first barricade", "Gatehouse (first barricade)", "Citadel door (the Warden is out)",
+              "Directorate pair 1", "Directorate pair 2"],
+      433 => ["Nyx (the Ledger door)"],
+      # Act V — Chapter 17 (story/66_REBOOT_SCRIPT_CH17.md, mapgen/layouts/story_reboot_ch17.py)
+      440 => ["Gloaming Arrival Autorun", "Envoy Chapel Step Trigger 43", "Envoy Chapel Step Trigger 44",
+              "Envoy Chapel Step Trigger 45", "Shiv", "Juno at Bakery Booth", "Kestrel at Bakery Booth",
+              "Queen Maelis", "Thornguard Escort W", "Thornguard Escort E", "Celestine at South Gate",
+              "Ch18 Close Trigger 39", "Ch18 Close Trigger 40", "Ch18 Close Trigger 41", "Ch18 Close Trigger 42"],
+      # Act V — Chapter 18 (story/67_REBOOT_SCRIPT_CH18.md, mapgen/layouts/story_reboot_ch18.py)
+      460 => ["Last Gate Trigger 39", "Last Gate Trigger 40", "Last Gate Trigger 41", "Last Gate Trigger 42",
+              "Last Gate Trigger 43", "Last Gate Trigger 44", "Ch19: Front Courier (Night Flight to Dry Tide)"],
+      865 => ["Reshiram of the White Flame", "Warden Sigrun (White-Flame Altar)", "White-Flame Draco Brazier"],
+      920 => ["The trench-head (Ch15)", "The Isenmar lines (Anja)", "Odessa (Rimed Sands)", "Teo (trench-head)",
+              "Sled-runner (trench) 1", "Sled-runner (trench) 2", "Frigibax (Sledge)", "Anja (Isenmar lines)",
+              "Trench sledge 1", "Trench sledge 2", "Trench sledge 3"],
+      # Act V — Chapters 19-20 & Ruin Finale (story/68-70)
+      893 => ["Ch19: Crownhaven Approach Herald"],
+      491 => ["Valen", "Voss", "Quent", "Aurelius", "Queen Maelis", "Thane Eirik", "Elector Kassan", "Envoy Okoro",
+              "Pip", "Ruin Ch21: Throne of Zero Light (Gauntlet 7 & Endings)"]
     }
 
     # The reboot's choice keys (PROPOSAL Rev 2.1 s12.1); the tallies (052) read them.
@@ -215,6 +260,22 @@ module Prismfall
       :ch20_seat          => { :values => [:refuse, :accept], :once => true, :description => "Ch20: Orin's seat" }
     }
 
+    # Reboot Earned Game Overs (PROPOSAL Rev 2.1 s12.2, s12.4, s12.5)
+    GAME_OVERS = {
+      :GO_RB_CRUCIBLE_EARLY => {
+        :title   => "Premature Crucible Ignition",
+        :epitaph => "Eight Type Plates reached Crownhaven before you crossed into Gloaming. The Bound Jewel fired early, sealing Velmora under motionless light."
+      },
+      :GO_RB_WARFRONT => {
+        :title   => "Warfront Collapse",
+        :epitaph => "Without Astrid's White Banner ceasefire, pushing blindly through both armies broke the evacuation line on the Glass Dunes."
+      },
+      :GO_RB_GILDED_SEAT => {
+        :title   => "The Gilded Seat",
+        :epitaph => "You accepted Director Orin's hand. The winters stopped, the tides froze smooth, and no child ever stepped off a ferry to find their own road again."
+      }
+    }
+
     # The Travelling Octave (PROPOSAL s12.7): each specialist banks a stone or tutor; the sixth gives the Eevee and
     # pays every banked stone out at once.
     def self.octave_bank(n, item)
@@ -227,6 +288,25 @@ module Prismfall
 
     def self.octave_banked
       return ((PrismfallMaps.flags[:octave_bank] rescue nil) || {}).dup
+    end
+
+    # Octave #6 (Gravenmoor Plaza): awards Gift Eevee (Lv 75, 5x31 IVs) and pays out every banked stone at once!
+    def self.octave_payoff!
+      flags = PrismfallMaps.flags
+      return false if flags[:octave_eevee_awarded]
+      flags[:octave_eevee_awarded] = true
+      eevee = Pokemon.new(:EEVEE, 75)
+      [:HP, :ATTACK, :DEFENSE, :SPECIAL_ATTACK, :SPEED].each { |s| eevee.iv[s] = 31 }
+      eevee.calc_stats
+      pbAddPokemon(eevee) if defined?(pbAddPokemon)
+      bank = octave_banked
+      bank.values.uniq.each do |it|
+        next if !it.is_a?(Symbol) || !GameData::Item.exists?(it)
+        pbReceiveItem(it) if defined?(pbReceiveItem)
+      end
+      return true
+    rescue StandardError
+      return false
     end
 
     # A wild pair that can't be caught (Ch2 #9, the salt-pans: Velmoran Drifloon + Grimer). Two Pokemon, so no bars
@@ -257,7 +337,26 @@ module Prismfall
       pbDeregisterPartner rescue nil
     end
 
-    # Ch2/Ch7/Ch11 POV cards and Act I-III end cards. Defined late: the Cutscenes plugin may load after Core.
+    # A tag battle with a rival beside you (Ch17 Ilana's ambush, Ch20 Solis + Ilana). partner: [type, name, version];
+    # foes: TrainerBattle.start's own arguments (one or two trainers). True on a win.
+    def self.partner_battle(partner, *foes)
+      pbRegisterPartner(*partner)
+      return TrainerBattle.start(*foes)
+    ensure
+      pbDeregisterPartner rescue nil
+    end
+
+    # Ch20 20.1: the highest-bond loyal rival who vaults onto the dais (story/69). Reid when you covered for him or let
+    # him cross in Ch8; else Roman when his Ch15 deal was clean; else Tessa when she stayed loyal; else Mila. Lv 98 rosters.
+    def self.finale_partner
+      t = Prismfall::Tallies
+      return [:RIVAL_REID, "Reid", 98] if t.chose?(:ch8_reids_bridge, :cover) || t.chose?(:ch8_reids_bridge, :let_cross)
+      return [:RIVAL_ROMAN, "Roman", 98] if t.chose?(:ch15_roman_deal, :clean)
+      return [:RIVAL_TESSA, "Tessa", 98] if !t.tessa_splits?
+      return [:RIVAL_MILA, "Mila", 98]
+    end
+
+    # Ch2/Ch7/Ch11/Ch15/Ch18 POV cards and Act I-V / Ending cards. Defined late: the Cutscenes plugin may load after Core.
     def self.define_cards
       return if @cards || !defined?(Prismfall::Cutscene) || !Prismfall::Cutscene.respond_to?(:define)
       @cards = true
@@ -296,6 +395,41 @@ module Prismfall
         title "END OF ACT III \u2014 RUIN"
         text "The Hollow Jewel"
       end
+      Prismfall::Cutscene.define(:PF_RB_ROMAN_CARD) do      # Ch15 15.2: Roman's Strade Works Foundry POV
+        background :color, color: [0, 0, 0]
+        text "SIDE STORY \u2014 STRADE WORKS FOUNDRY"
+        title "ROMAN"
+      end
+      Prismfall::Cutscene.define(:PF_RB_ACT4_END) do        # Ch16 16.3: the end of Act IV
+        background :color, color: [0, 0, 0]
+        title "END OF ACT IV"
+        text "The Mirror Underground & The Crucible"
+      end
+      Prismfall::Cutscene.define(:PF_RB_TESSA_FRONT_CARD) do # Ch18 18.2: Tessa's Glass Dunes Evacuation POV
+        background :color, color: [0, 0, 0]
+        text "SIDE STORY \u2014 THE GLASS DUNES FRONT"
+        title "TESSA"
+      end
+      Prismfall::Cutscene.define(:PF_RB_ENDING_OPEN_SKY) do
+        background :color, color: [0, 0, 0]
+        title "THE OPEN SKY"
+        text "True Canon Ending \u2014 Postgame Cap 100 Unlocked"
+      end
+      Prismfall::Cutscene.define(:PF_RB_ENDING_QUIET_VIGIL) do
+        background :color, color: [0, 0, 0]
+        title "THE QUIET VIGIL"
+        text "Canon Ending \u2014 Postgame Cap 100 Unlocked"
+      end
+      Prismfall::Cutscene.define(:PF_RB_ENDING_SEVEN_HEARTHS) do
+        background :color, color: [0, 0, 0]
+        title "THE SEVEN HEARTHS"
+        text "Outer Autonomy Ending \u2014 Postgame Cap 100 Unlocked"
+      end
+      Prismfall::Cutscene.define(:PF_RB_ENDING_RUIN) do
+        background :color, color: [0, 0, 0]
+        title "RUIN ENDING \u2014 THE HOLLOW JEWEL"
+        text "Empty Plinth \u2014 Postgame Ruin World Unlocked"
+      end
     end
 
     def self.act1?
@@ -315,7 +449,7 @@ module Prismfall
       return name.start_with?(PREFIX)
     end
 
-    # Gyms 5-12: [the chapter's step variable, the step the gym waits at, the step after, the chapter after, a flag].
+    # Gyms 5-18: [the chapter's step variable, the step the gym waits at, the step after, the chapter after, a flag].
     GYM_STEPS = {
       5  => [154, 2, 3],                           # Sahar: the Ossuary opens
       6  => [155, 3, 4, 7],                        # Corvin: Chapter 7
@@ -324,7 +458,14 @@ module Prismfall
       9  => [158, 2, 3, 10],                       # Juno: Chapter 10
       10 => [159, 1, 2],                           # Anja: the Ice Vault
       11 => [160, 2, 3, 12],                       # Odessa: Chapter 12
-      12 => [161, 0, 1]                            # Ilsa: the Palace of Glass
+      12 => [161, 0, 1],                           # Ilsa: the Palace of Glass
+      # Acts IV-V (Gemini, Rev 2.1; layers story_reboot_ch13..ch18)
+      13 => [162, 1, 2],                           # Bastian: Darkglass Groudon
+      14 => [163, 1, 2],                           # Ysolde: the Reverse Depths
+      15 => [164, 3, 4, 16],                       # Magnus: Chapter 16
+      16 => [165, 2, 3],                           # Nyx: Brann's Mega Ring & the Act IV ledger (433)
+      17 => [166, 1, 2, 18],                       # Celestine: Chapter 18
+      18 => [167, 0, 1]                            # Sigrun: Wyrmscar Reshiram
     }
 
     # A badge moves its chapter on when the chapter stands at the gym's step. Run when a badge is won and again each
@@ -414,6 +555,7 @@ module Prismfall
 end
 
 Prismfall::Narrative::CHOICES.merge!(Prismfall::Reboot::CHOICES) if defined?(Prismfall::Narrative::CHOICES)
+Prismfall::Narrative::GAME_OVERS.merge!(Prismfall::Reboot::GAME_OVERS) if defined?(Prismfall::Narrative::GAME_OVERS)
 
 # Page conditions on the map-story flags (pfm_set / pfm_add), for events that appear once a side quest starts:
 #   Condition: map_flag(:sq03_storm_logs_started)      Condition: map_count(:sq05_wooloo_count) >= 3
@@ -422,7 +564,7 @@ if defined?(Prismfall::Conditions::FUNCTIONS) && !Prismfall::Conditions::FUNCTIO
   Prismfall::Conditions::FUNCTIONS["map_count"] = [1, proc { |k| ($PokemonGlobal && PrismfallMaps.flags[k.to_sym]).to_i }]
 end
 
-# Badge hooks for Story Reboot Rev 2.1 (Acts I-III, Badges 1-12):
+# Badge hooks for Story Reboot Rev 2.1 (Full Acts I-V & Ruin, Badges 1-18):
 EventHandlers.add(:prismfall_badge_awarded, :prismfall_story_reboot,
   proc { |n|
     next if !Prismfall::Reboot.act1? || !$game_variables
@@ -434,7 +576,7 @@ EventHandlers.add(:prismfall_badge_awarded, :prismfall_story_reboot,
       $game_variables[102] = 4 if $game_variables[102] < 4
     end
     $game_variables[153] = 2 if n == 4 && $game_variables[153] >= 1      # Gym 4 (Rook): Ch4 step 1 -> 2, the blackout
-    Prismfall::Reboot.sync_badges                                         # Acts II-III (Gyms 5-12): GYM_STEPS
+    Prismfall::Reboot.sync_badges                                         # Acts II-V (Gyms 5-18): GYM_STEPS
   }
 )
 
@@ -447,12 +589,12 @@ EventHandlers.add(:on_game_map_setup, :prismfall_story_reboot,
 )
 
 MenuHandlers.add(:debug_menu, :prismfall_story_reboot, {
-  "name"        => _INTL("Story reboot: Acts I-III"),
+  "name"        => _INTL("Story reboot: Full (Acts I-V & Ruin)"),
   "parent"      => :prismfall_core_menu,
-  "description" => _INTL("Play the story reboot's Acts I-III (S195) or the old story. Takes effect on the next map."),
+  "description" => _INTL("Play the complete Story Reboot Rev 2.1 (S195, Acts I-V & Ruin) or the old story. Takes effect on the next map."),
   "effect"      => proc {
     on = !Prismfall::Reboot.act1?
     Prismfall::Reboot.act1 = on
-    pbMessage(_INTL("Story reboot Acts I-III: {1}. Walk onto another map for it to take effect.", on ? "ON" : "OFF"))
+    pbMessage(_INTL("Story reboot Full (Acts I-V & Ruin): {1}. Walk onto another map for it to take effect.", on ? "ON" : "OFF"))
   }
 })

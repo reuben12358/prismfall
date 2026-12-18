@@ -89,3 +89,7 @@ Consolidated from direct user feedback across the entire Prismfall build (~356 s
 ### 2026-12-16 Locked Aesthetic Benchmark — `@haopanyo` Animated Boss & Milestone Stage Tableaus
 - **Reference:** `https://x.com/haopanyo/status/2133178590082789654` — Reuben: *"eventually we need to think about art like this for stages of our game"*.
 - **Target Feel:** Low-angle 3/4 over-the-shoulder pixel-art boss tableaus (`512×384` `exact2x`) with bold elemental color scripts, rim lighting, diagonal volumetric god-rays, subtle centerpiece breathing/rune pulse, and continuous looping environmental VFX (lava falls, shimmering water, rising embers/snow) — built strictly around **Story Reboot Rev 2.1** cast & Legendaries (Orin Vey, Harlan & Zygarde, Kyogre, Groudon, Giratina, Zekrom, Reshiram, Arceus — NOT retired pre-reboot Kestrel/Valen!).
+
+## NB3 / AI Studio credits reminder (Reuben, 2026-12-17)
+- Before ANY art-related task, check for `GEMINI_API_KEY`. If missing, remind Reuben to set up the Google AI Pro/Ultra monthly API credits in AI Studio (claim credits → spend cap = credit amount → API key → credential card `GEMINI_API_KEY`, host `generativelanguage.googleapis.com`). See Law 33.
+- Reuben is cost-sensitive: no GitHub Actions workflows without asking; keep all repos public/free; never exceed his AI Studio spend cap.

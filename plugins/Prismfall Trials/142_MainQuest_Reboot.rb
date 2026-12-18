@@ -33,12 +33,22 @@ module Prismfall
       9  => "The Siege of Verdance",
       10 => "The Thaw & The Split Road",
       11 => "Stormwatch Spire",
-      12 => "The Palace of Glass"
+      12 => "The Palace of Glass",
+      13 => "Deep Seam, Living Stone",
+      14 => "The Quiet Vigil",
+      15 => "The Iron Crucible",
+      16 => "Drowned Sanctuary",
+      17 => "Roots Under Moonlight",
+      18 => "Fire Meets Flood",
+      19 => "The Eighteen Gates & The Festival",
+      20 => "The Bound Jewel & The Open Sky"
     }.freeze
     REBOOT_STEP_VARS = {
       1 => 150, 2 => 151, 3 => 152, 4 => 153,
       5 => 154, 6 => 155, 7 => 156, 8 => 157,
-      9 => 158, 10 => 159, 11 => 160, 12 => 161
+      9 => 158, 10 => 159, 11 => 160, 12 => 161,
+      13 => 162, 14 => 163, 15 => 164, 16 => 165,
+      17 => 166, 18 => 167, 19 => 168, 20 => 169
     }.freeze
     # [chapter][step] = [title, text]; step n = the scene that comes next (the layers' docstrings)
     REBOOT_OBJECTIVES = {
@@ -124,28 +134,78 @@ module Prismfall
         2 => ["Act IV: Ossaria", "Act III is over. The South Coachway out of Lucent leads to Cragholm; the Mandate has it shut for now."]
       },
       13 => {
-        0 => ["Act IV: Ossaria", "Act III is over. The South Coachway out of Lucent leads to Cragholm; the Mandate has it shut for now."]
+        0 => ["Cragholm Lift Galleries", "Head south from Lucent into Cragholm's Lift Galleries to meet Warden Bastian."],
+        1 => ["Gym 13: Cragholm Gym", "Challenge Warden Bastian inside Cragholm Gym for your thirteenth badge."],
+        2 => ["Darkglass Mine B1F", "Seismic bells are ringing beneath Darkglass Mine—stop the drill on the Stone Plate vein!"],
+        3 => ["South to Gravenmoor", "Cross Hindmoor and Downflame Road to Gravenmoor (optional: help the Bone-Carters on the Dry Tide)."]
+      },
+      14 => {
+        0 => ["Lantern Hospice", "Visit Warden Ysolde at Gravenmoor's Lantern Hospice (or face her at the Cathedral gate)."],
+        1 => ["Gym 14: Hollow Cathedral", "Challenge Warden Ysolde inside Gravenmoor Gym for your fourteenth badge."],
+        2 => ["Reverse Depths", "Walk Noonless Road into the Barrow of the Wardens and face Giratina over the Spooky Plate."],
+        3 => ["East to Cogsworth", "Follow Slag Mesa and Smokestack Parade into Cogsworth."]
+      },
+      15 => {
+        0 => ["Strade Works Gate", "Confront Roman outside Cogsworth's Strade Works Foundry."],
+        1 => ["Drafting Vault", "See what Dr. Solis hid inside Strade Works's Drafting Vault."],
+        2 => ["Foundry Floor", "Calm Zekrom on Strade Works's Foundry Floor."],
+        3 => ["Gym 15: Cogsworth Gym", "Challenge Warden Magnus inside Cogsworth Gym for your fifteenth badge."],
+        4 => ["Down to Underveil", "Descend the Hanging Stair into Underveil."]
+      },
+      16 => {
+        0 => ["Underveil Lantern Tiers", "Meet Maren and Warden Nyx beneath Underveil's Lantern Tiers."],
+        1 => ["Drowned Cathedral", "Corner Vex inside the Drowned Cathedral of Aurel before he steals the Dread Plate."],
+        2 => ["Gym 16: Underveil Gym", "Earn your sixteenth badge from Warden Nyx inside Underveil Gym."],
+        3 => ["Brann's Forge", "Warden Brann is waiting in Underveil Gym with forged steel for your wrist."],
+        4 => ["Act V: The Blind Road", "Act IV is over. Take The Throat and Blindwater into Gloaming."]
+      },
+      17 => {
+        0 => ["Great Tree Roots", "Meet Warden Celestine beneath Gloaming's Great Tree and hold off Ilana's final ambush."],
+        1 => ["Gym 17: Gloaming Gym", "Challenge Warden Celestine inside Gloaming's Fairy Doubles Cloister for your seventeenth badge."],
+        2 => ["East to Wyrmrest", "Cross Gloamwood and Wyrmspine into Wyrmrest Stronghold."]
+      },
+      18 => {
+        0 => ["Gym 18: Wyrmrest Gym", "Challenge Warden Sigrun inside Wyrmrest Gym for your eighteenth and final badge!"],
+        1 => ["Wyrmscar Depths", "Follow Sigrun to the White-Flame Altar in Wyrmscar Depths to wake Reshiram."],
+        2 => ["The Glass Dunes", "Hold or broker peace across the flooded Glass Dunes evacuation front."],
+        3 => ["The Pilgrim Pass", "Ascend Pilgrim Pass and Coronation Road toward Crownhaven."]
+      },
+      19 => {
+        0 => ["The Eighteen Gates", "Meet Commander Hollis (or the Last Alliance on Ruin) beneath Coronation Road's Eighteen Gates."],
+        1 => ["Festival: Round of 16", "Step into Crownhaven's Temple-Arena Altar Stage for Opening Day (or face Harlan on the steps)."],
+        2 => ["Festival: Quarterfinals", "Return to the Altar Stage for the Quarterfinals."],
+        3 => ["Festival: Semifinals", "Step onto the Altar Stage for your Semifinal clash."],
+        4 => ["Festival: Grand Final", "Challenge Champion Harlan & Zygarde Complete for Velmora's crown!"],
+        5 => ["The Crucible Awakens", "The Altar Stage is fracturing—face the Crucible climax!"]
+      },
+      20 => {
+        0 => ["The Prism Arena Finale", "Confront Director Orin Vey and the 17-Plate Convergence on the Altar Stage."],
+        1 => ["Champion of Velmora", "Your story across Velmora is complete—Postgame Level Cap 100 is unlocked!"]
       }
     }.freeze
     REBOOT_SPIRE = ["The Lumen Spire", "Rook's Circuit Gym is shut while he's at the Exhibition preview. Find him up the Lumen Spire."].freeze
     REBOOT_MORNING = ["The morning after", "Step out of the Lumen Pokémon Center. Someone's been waiting by the steps."].freeze
-    # V119 INTERLUDE_ACTIVE 6/7/8: Tessa (Ch2), Reid (Ch7), Mila (Ch11)
+    # V119 INTERLUDE_ACTIVE 6..10: Tessa (Ch2), Reid (Ch7), Mila (Ch11), Roman (Ch15), Tessa (Ch18)
     REBOOT_INTERLUDES = {
-      6 => ["Tessa", "The hum in the wood",
-            "You are Tessa. Something behind the old shrine in Gossamer Wood is scaring the silk-moths."],
-      7 => ["Reid", "The Ashmarch",
-            "You are Reid. Push west along the Ashmarch to clear Daro's ambush alone."],
-      8 => ["Mila", "Stormwatch Spire",
-            "You are Mila. Climb Stormwatch Spire to the roof switchboard and broadcast Tessa's proof."]
+      6  => ["Tessa", "The hum in the wood",
+             "You are Tessa. Something behind the old shrine in Gossamer Wood is scaring the silk-moths."],
+      7  => ["Reid", "The Ashmarch",
+             "You are Reid. Push west along the Ashmarch to clear Daro's ambush alone."],
+      8  => ["Mila", "Stormwatch Spire",
+             "You are Mila. Climb Stormwatch Spire to the roof switchboard and broadcast Tessa's proof."],
+      9  => ["Roman", "Strade Works Foundry",
+             "You are Roman. Inspect Dr. Solis's Drafting Vault inside Strade Works."],
+      10 => ["Tessa", "The Glass Dunes Front",
+             "You are Tessa. Hold the Bone-Carters' evacuation line on the Rimed Sands."]
     }.freeze
 
     def self.reboot?(ch = nil)
       return false if !defined?(Prismfall::Reboot) || !Prismfall::Reboot.act1?
       ch ||= chapter
-      return ch.between?(0, 13)
+      return ch.between?(0, 21)
     end
 
-    def self.reboot_chapter(ch); return [ch, 1].max; end      # the ferry (V102 0) is the reboot's Chapter 1
+    def self.reboot_chapter(ch); return [[ch, 1].max, 20].min; end      # ferry (0) -> Ch1; post-20 -> Ch20
 
     def self.reboot_step(ch)
       v = REBOOT_STEP_VARS[reboot_chapter(ch)]
@@ -156,6 +216,11 @@ module Prismfall
       rc = reboot_chapter(ch)
       return REBOOT_SPIRE if rc == 4 && st == 0 && (pfm?(:rb_ch4_gym_shut) rescue false)        # the gym's note (story_reboot_ch4.py)
       return REBOOT_MORNING if rc == 4 && st == 3 && (pfm?(:rb_ch4_night_over) rescue false)
+      if defined?(Prismfall::Tallies) && Prismfall::Tallies.ruin?
+        return ["The Last Alliance", "Break through Hollis, Astrid, and Juno at Coronation Road's Eighteen Gates."] if rc == 19 && st == 0
+        return ["Basilica Steps", "Defeat Champion Harlan & Zygarde Complete outside the Temple-Arena Grand Portal."] if rc == 19 && st == 1
+        return ["The Hollow Jewel", "Shatter the Desperate Alliance and silence Arceus on the Altar Stage."] if rc == 20 && st == 0
+      end
       table = REBOOT_OBJECTIVES[rc] || {}
       key = table.keys.select { |k| k <= st }.max || table.keys.min
       return key ? table[key] : ["", ""]
@@ -165,7 +230,8 @@ module Prismfall
       return "Act I"   if rc <= 4
       return "Act II"  if rc <= 8
       return "Act III" if rc <= 12
-      return "Act IV"
+      return "Act IV"  if rc <= 16
+      return "Act V"
     end
 
     def self.reboot_heading(ch, inter = 0)
@@ -225,6 +291,8 @@ if defined?(Prismfall::ChapterCards) && defined?(Prismfall::ChapterCards::CHAPTE
       REBOOT_ACT1 = "ACT I · BEFORE THE ICE BREAKS"
       REBOOT_ACT2 = "ACT II · FAULT LINES"
       REBOOT_ACT3 = "ACT III · THE MANDATE & THE THAW"
+      REBOOT_ACT4 = "ACT IV · THE MIRROR UNDERGROUND & THE CRUCIBLE"
+      REBOOT_ACT5 = "ACT V · THE EIGHTEEN GATES & THE BOUND JEWEL"
       # the key V102 asks for => [the old card whose art it uses, title, place, act_label]
       REBOOT_CARDS = {
         :CH00 => [:CH01, "Low Tide, Open Road",       "Ferrow's Landing · Saltmere",         REBOOT_ACT1],
@@ -239,13 +307,23 @@ if defined?(Prismfall::ChapterCards) && defined?(Prismfall::ChapterCards::CHAPTE
         :CH09 => [:CH10, "The Siege of Verdance",     "The Rootdeep · Verdance",             REBOOT_ACT3],
         :CH10 => [:CH11, "The Thaw & The Split Road", "Whalebone Road · Rimeholt",           REBOOT_ACT3],
         :CH11 => [:CH12, "Stormwatch Spire",          "Airship Windcutter · Skyreach",       REBOOT_ACT3],
-        :CH12 => [:CH13, "The Palace of Glass",       "Lucent · Veiled Throne",              REBOOT_ACT3]
+        :CH12 => [:CH13, "The Palace of Glass",       "Lucent · Veiled Throne",              REBOOT_ACT3],
+        :CH13 => [:CH14, "Deep Seam, Living Stone",   "Cragholm · Darkglass Mine",           REBOOT_ACT4],
+        :CH14 => [:CH15, "The Quiet Vigil",           "Gravenmoor · Reverse Depths",         REBOOT_ACT4],
+        :CH15 => [:CH16, "The Iron Crucible",         "Cogsworth · Strade Works",            REBOOT_ACT4],
+        :CH16 => [:CH17, "Drowned Sanctuary",         "Underveil · Drowned Cathedral",       REBOOT_ACT4],
+        :CH17 => [:CH18, "Roots Under Moonlight",     "The Blindwater · Gloaming",           REBOOT_ACT5],
+        :CH18 => [:CH19, "Fire Meets Flood",          "Wyrmrest · The Glass Dunes",          REBOOT_ACT5],
+        :CH19 => [:CH20, "The Eighteen Gates",        "Pilgrim Pass · Crownhaven",           REBOOT_ACT5],
+        :CH20 => [:CH21, "The Bound Jewel & Open Sky","Temple-Arena · Altar Stage",          REBOOT_ACT5]
       }.freeze
       REBOOT_NUMS = {
         :CH00 => "CHAPTER 1",  :CH01 => "CHAPTER 1",  :CH02 => "CHAPTER 2",  :CH03 => "CHAPTER 3",
         :CH04 => "CHAPTER 4",  :CH05 => "CHAPTER 5",  :CH06 => "CHAPTER 6",  :CH07 => "CHAPTER 7",
         :CH08 => "CHAPTER 8",  :CH09 => "CHAPTER 9",  :CH10 => "CHAPTER 10", :CH11 => "CHAPTER 11",
-        :CH12 => "CHAPTER 12"
+        :CH12 => "CHAPTER 12", :CH13 => "CHAPTER 13", :CH14 => "CHAPTER 14", :CH15 => "CHAPTER 15",
+        :CH16 => "CHAPTER 16", :CH17 => "CHAPTER 17", :CH18 => "CHAPTER 18", :CH19 => "CHAPTER 19",
+        :CH20 => "CHAPTER 20"
       }.freeze
 
       def self.reboot_cards?
@@ -254,8 +332,7 @@ if defined?(Prismfall::ChapterCards) && defined?(Prismfall::ChapterCards::CHAPTE
 
       # The card config for a key on a reboot save, or nil (no card).
       def self.reboot_card(key)
-        return CHAPTERS[key] if !REBOOT_CARDS[key] && key != :CH13
-        return nil if key == :CH13
+        return CHAPTERS[key] if !REBOOT_CARDS[key]
         art, title, place, act = REBOOT_CARDS[key]
         base = CHAPTERS[art] || CHAPTERS[:CH01]
         return base.merge(num: REBOOT_NUMS[key], title: title, act: act, location: place)

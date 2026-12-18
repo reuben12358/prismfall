@@ -1560,4 +1560,422 @@ events:
     through: true
   at: [12, 4]
   story: ch14
+- type: event
+  name: RB Ilana (Darkglass)
+  at: [27, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[162] == 2
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: You fire the mining bore into the Stone Plate cradle yourself! Ilana AND Bastian''s miners rush in together to stop you!'
+        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what''s under there!'
+        - '\pf[BASTIAN,angry]Bastian: Back off that drill, \PN!'
+        - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
+          then:
+          - move:
+              who: RB Ilana (Darkglass)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - {se: Earth4}
+          - {wait: 12}
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.4)'}
+          - {script: 'Prismfall::StageTableau.hide'}
+          - {wait: 10}
+          - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
+            then:
+            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - if: Prismfall::Tallies.ruin?
+              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
+              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+            - var: [RB_CH13_STEP, 3]
+            - var: [STORY_CHAPTER, 14]
+        else:
+        - 'Narration: Ilana stands above a roaring magma fissure as Directorate drills bite into the basalt cradle of the Stone Plate.'
+        - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+          then: ['Narration: Reid stands stiffly by the upper refugee bulkhead, horrified as falling slag nearly strikes two miners!', '\pf[REID,panic]Reid: Ilana—STOP
+              THE DRILL! The refugee lift gallery is right above that seam!', '\pf[ILANA,serious]Ilana: Hold your post, Reid. One more minute and the Stone Plate
+              is clear—']
+        - {se: Earth4}
+        - {wait: 12}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.5)'}
+        - 'Narration: GROUDON rises out of the magma cauldron in blinding volcanic heat!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - '\pf[ILANA,shocked]Ilana: ...That tremor isn''t our drill. Stand back—\PN!'
+        - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
+          then:
+          - '\pf[ILANA,angry]Ilana: ...Fine! Leave the Stone Plate—pull every unit out before the ceiling drops!'
+          - move:
+              who: RB Ilana (Darkglass)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+            then: ['Narration: Reid stares at Ilana''s retreating back, shaking with disgust.', '\pf[REID,angry]Reid: She didn''t even check if those miners made
+                it out... Never again.']
+          - {wait: 10}
+          - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
+            then:
+            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - if: Prismfall::Tallies.ruin?
+              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
+              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+            - var: [RB_CH13_STEP, 3]
+            - var: [STORY_CHAPTER, 14]
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILANA, dir: down}
+    cond:
+      var: [RB_CH13_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Darkglass vault 1
+  at: [25, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] == 2
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: You fire the mining bore into the Stone Plate cradle yourself! Ilana AND Bastian''s miners rush in together to stop you!'
+        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what''s under there!'
+        - '\pf[BASTIAN,angry]Bastian: Back off that drill, \PN!'
+        - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
+          then:
+          - move:
+              who: RB Ilana (Darkglass)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - {se: Earth4}
+          - {wait: 12}
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.4)'}
+          - {script: 'Prismfall::StageTableau.hide'}
+          - {wait: 10}
+          - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
+            then:
+            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - if: Prismfall::Tallies.ruin?
+              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
+              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+            - var: [RB_CH13_STEP, 3]
+            - var: [STORY_CHAPTER, 14]
+        else:
+        - 'Narration: Ilana stands above a roaring magma fissure as Directorate drills bite into the basalt cradle of the Stone Plate.'
+        - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+          then: ['Narration: Reid stands stiffly by the upper refugee bulkhead, horrified as falling slag nearly strikes two miners!', '\pf[REID,panic]Reid: Ilana—STOP
+              THE DRILL! The refugee lift gallery is right above that seam!', '\pf[ILANA,serious]Ilana: Hold your post, Reid. One more minute and the Stone Plate
+              is clear—']
+        - {se: Earth4}
+        - {wait: 12}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.5)'}
+        - 'Narration: GROUDON rises out of the magma cauldron in blinding volcanic heat!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - '\pf[ILANA,shocked]Ilana: ...That tremor isn''t our drill. Stand back—\PN!'
+        - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
+          then:
+          - '\pf[ILANA,angry]Ilana: ...Fine! Leave the Stone Plate—pull every unit out before the ceiling drops!'
+          - move:
+              who: RB Ilana (Darkglass)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+            then: ['Narration: Reid stares at Ilana''s retreating back, shaking with disgust.', '\pf[REID,angry]Reid: She didn''t even check if those miners made
+                it out... Never again.']
+          - {wait: 10}
+          - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
+            then:
+            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - if: Prismfall::Tallies.ruin?
+              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
+              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+            - var: [RB_CH13_STEP, 3]
+            - var: [STORY_CHAPTER, 14]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Darkglass vault 2
+  at: [26, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] == 2
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: You fire the mining bore into the Stone Plate cradle yourself! Ilana AND Bastian''s miners rush in together to stop you!'
+        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what''s under there!'
+        - '\pf[BASTIAN,angry]Bastian: Back off that drill, \PN!'
+        - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
+          then:
+          - move:
+              who: RB Ilana (Darkglass)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - {se: Earth4}
+          - {wait: 12}
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.4)'}
+          - {script: 'Prismfall::StageTableau.hide'}
+          - {wait: 10}
+          - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
+            then:
+            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - if: Prismfall::Tallies.ruin?
+              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
+              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+            - var: [RB_CH13_STEP, 3]
+            - var: [STORY_CHAPTER, 14]
+        else:
+        - 'Narration: Ilana stands above a roaring magma fissure as Directorate drills bite into the basalt cradle of the Stone Plate.'
+        - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+          then: ['Narration: Reid stands stiffly by the upper refugee bulkhead, horrified as falling slag nearly strikes two miners!', '\pf[REID,panic]Reid: Ilana—STOP
+              THE DRILL! The refugee lift gallery is right above that seam!', '\pf[ILANA,serious]Ilana: Hold your post, Reid. One more minute and the Stone Plate
+              is clear—']
+        - {se: Earth4}
+        - {wait: 12}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.5)'}
+        - 'Narration: GROUDON rises out of the magma cauldron in blinding volcanic heat!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - '\pf[ILANA,shocked]Ilana: ...That tremor isn''t our drill. Stand back—\PN!'
+        - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
+          then:
+          - '\pf[ILANA,angry]Ilana: ...Fine! Leave the Stone Plate—pull every unit out before the ceiling drops!'
+          - move:
+              who: RB Ilana (Darkglass)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+            then: ['Narration: Reid stares at Ilana''s retreating back, shaking with disgust.', '\pf[REID,angry]Reid: She didn''t even check if those miners made
+                it out... Never again.']
+          - {wait: 10}
+          - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
+            then:
+            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - if: Prismfall::Tallies.ruin?
+              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
+              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+            - var: [RB_CH13_STEP, 3]
+            - var: [STORY_CHAPTER, 14]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Darkglass vault 3
+  at: [27, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] == 2
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: You fire the mining bore into the Stone Plate cradle yourself! Ilana AND Bastian''s miners rush in together to stop you!'
+        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what''s under there!'
+        - '\pf[BASTIAN,angry]Bastian: Back off that drill, \PN!'
+        - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
+          then:
+          - move:
+              who: RB Ilana (Darkglass)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - {se: Earth4}
+          - {wait: 12}
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.4)'}
+          - {script: 'Prismfall::StageTableau.hide'}
+          - {wait: 10}
+          - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
+            then:
+            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - if: Prismfall::Tallies.ruin?
+              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
+              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+            - var: [RB_CH13_STEP, 3]
+            - var: [STORY_CHAPTER, 14]
+        else:
+        - 'Narration: Ilana stands above a roaring magma fissure as Directorate drills bite into the basalt cradle of the Stone Plate.'
+        - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+          then: ['Narration: Reid stands stiffly by the upper refugee bulkhead, horrified as falling slag nearly strikes two miners!', '\pf[REID,panic]Reid: Ilana—STOP
+              THE DRILL! The refugee lift gallery is right above that seam!', '\pf[ILANA,serious]Ilana: Hold your post, Reid. One more minute and the Stone Plate
+              is clear—']
+        - {se: Earth4}
+        - {wait: 12}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.5)'}
+        - 'Narration: GROUDON rises out of the magma cauldron in blinding volcanic heat!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - '\pf[ILANA,shocked]Ilana: ...That tremor isn''t our drill. Stand back—\PN!'
+        - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
+          then:
+          - '\pf[ILANA,angry]Ilana: ...Fine! Leave the Stone Plate—pull every unit out before the ceiling drops!'
+          - move:
+              who: RB Ilana (Darkglass)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+            then: ['Narration: Reid stares at Ilana''s retreating back, shaking with disgust.', '\pf[REID,angry]Reid: She didn''t even check if those miners made
+                it out... Never again.']
+          - {wait: 10}
+          - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
+            then:
+            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - if: Prismfall::Tallies.ruin?
+              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
+              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+            - var: [RB_CH13_STEP, 3]
+            - var: [STORY_CHAPTER, 14]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Darkglass vault 4
+  at: [28, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] == 2
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: You fire the mining bore into the Stone Plate cradle yourself! Ilana AND Bastian''s miners rush in together to stop you!'
+        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what''s under there!'
+        - '\pf[BASTIAN,angry]Bastian: Back off that drill, \PN!'
+        - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
+          then:
+          - move:
+              who: RB Ilana (Darkglass)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - {se: Earth4}
+          - {wait: 12}
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.4)'}
+          - {script: 'Prismfall::StageTableau.hide'}
+          - {wait: 10}
+          - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
+            then:
+            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - if: Prismfall::Tallies.ruin?
+              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
+              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+            - var: [RB_CH13_STEP, 3]
+            - var: [STORY_CHAPTER, 14]
+        else:
+        - 'Narration: Ilana stands above a roaring magma fissure as Directorate drills bite into the basalt cradle of the Stone Plate.'
+        - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+          then: ['Narration: Reid stands stiffly by the upper refugee bulkhead, horrified as falling slag nearly strikes two miners!', '\pf[REID,panic]Reid: Ilana—STOP
+              THE DRILL! The refugee lift gallery is right above that seam!', '\pf[ILANA,serious]Ilana: Hold your post, Reid. One more minute and the Stone Plate
+              is clear—']
+        - {se: Earth4}
+        - {wait: 12}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.5)'}
+        - 'Narration: GROUDON rises out of the magma cauldron in blinding volcanic heat!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - '\pf[ILANA,shocked]Ilana: ...That tremor isn''t our drill. Stand back—\PN!'
+        - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
+          then:
+          - '\pf[ILANA,angry]Ilana: ...Fine! Leave the Stone Plate—pull every unit out before the ceiling drops!'
+          - move:
+              who: RB Ilana (Darkglass)
+              route:
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+            then: ['Narration: Reid stares at Ilana''s retreating back, shaking with disgust.', '\pf[REID,angry]Reid: She didn''t even check if those miners made
+                it out... Never again.']
+          - {wait: 10}
+          - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
+            then:
+            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - if: Prismfall::Tallies.ruin?
+              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
+              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+            - var: [RB_CH13_STEP, 3]
+            - var: [STORY_CHAPTER, 14]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
 raw: data/raw/785.npy

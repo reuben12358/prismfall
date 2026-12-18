@@ -303,3 +303,38 @@ events:
     through: true
   at: [22, 16]
   story: ch19
+- type: event
+  name: RB Bone-Carters White Banner
+  at: [10, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm?(:sq_bone_carters_banner_done)
+      then: ['Caravan-mother: The White Banner flies over every sled we run now. Isenmar and Ashkaar both know what it means—because of you.']
+      else:
+      - 'Caravan-mother: Medical sleds, three of them, and a no-man''s-land between the shield-lines. Ashkaar sled-raiders hit anything that moves.'
+      - 'Caravan-mother: Ride escort to the far dune and the White Banner is yours. Captain Astrid honours it. So do the carters.'
+      - choices: [Escort the medical sleds., Not yet.]
+        branches:
+        - - {se: Door enter}
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+          - 'Ashkaar Sled-Raider: Turn those sleds around! Everything on this sand belongs to the Ember Host!'
+          - if: setBattleRule("field", :DESERT); TrainerBattle.start(:ASHKAAR_SOLDIER_M, "Sled-Raider")
+            then:
+            - 'Caravan-mother: Sleds through, every patient breathing! Here—take the White Banner. Fly it where the armies meet.'
+            - {script: 'pfm_set(:sq_bone_carters_banner_done)'}
+            - {se: Item get}
+            else: ['Caravan-mother: We turned back in time. Patch your team up—the sleds will wait.']
+        - []
+        cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  story: reboot_ch13

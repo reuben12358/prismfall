@@ -29,406 +29,277 @@ tileset: 60
 rubric: true
 events:
 - type: door
-  at:
-  - 44
-  - 16
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [44, 16]
+  gfx: ['', 0, 2]
   name: Underveil Gym 16 Citadel
   link: C420_GYM
   fixed: true
 - type: door
-  at:
-  - 21
-  - 16
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [21, 16]
+  gfx: ['', 0, 2]
   name: Nyx's Hall of Whispers
   link: C420_HALL
   fixed: true
 - type: door
-  at:
-  - 64
-  - 16
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [64, 16]
+  gfx: ['', 0, 2]
   name: Drowned Cathedral of Aurel
   link: C420_CATH
   fixed: true
 - type: door
-  at:
-  - 17
-  - 33
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [17, 33]
+  gfx: ['', 0, 2]
   name: Underveil Pokémon Center
   link: C420_PC
   fixed: true
 - type: door
-  at:
-  - 14
-  - 43
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [14, 43]
+  gfx: ['', 0, 2]
   name: Underveil Mart
   link: C420_MART
   fixed: true
 - type: event
   name: 'Lantern Shanty Door #1'
-  at:
-  - 9
-  - 34
+  at: [9, 34]
   pages:
   - trigger: action
     commands:
-    - script: "if ($game_variables[960].to_i & 1) == 0\n  pbMessage(_INTL('Door #1 (Boiler-Maker\\'s Widow): \"A letter from\
-        \ the Cogsworth third shift?! Bless your boots, child — we thought the Directorate burned the postbag!\"'))\n  $game_variables[960]\
-        \ = $game_variables[960].to_i | 1\n  cnt = (0..4).count { |i| ($game_variables[960].to_i & (1 << i)) != 0 }\n  pbSEPlay(\"\
-        Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
-        , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through\
-        \ Underveil! The neighbours press two Exp. Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\n\
-        else\n  pbMessage(_INTL(\"Lantern Shanty Door #1: The third-shift letter has already been safely delivered here.\"\
-        ))\nend"
+    - {script: "if ($game_variables[960].to_i & 1) == 0\n  pbMessage(_INTL('Door #1 (Boiler-Maker\\'s Widow): \"A letter from the Cogsworth third shift?! Bless your\
+        \ boots, child — we thought the Directorate burned the postbag!\"'))\n  $game_variables[960] = $game_variables[960].to_i | 1\n  cnt = (0..4).count { |i| ($game_variables[960].to_i\
+        \ & (1 << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
+        , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp.\
+        \ Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"Lantern Shanty Door #1: The third-shift letter has already\
+        \ been safely delivered here.\"))\nend"}
 - type: event
   name: 'Lantern Shanty Door #2'
-  at:
-  - 23
-  - 33
+  at: [23, 33]
   pages:
   - trigger: action
     commands:
-    - script: "if ($game_variables[960].to_i & 2) == 0\n  pbMessage(_INTL('Door #2 (Old Sump-Skiff Rigger): \"From my boy\
-        \ up at Strade Works! Says he\\'s bringing ginger cakes when the strike settles. Thank you!\"'))\n  $game_variables[960]\
-        \ = $game_variables[960].to_i | 2\n  cnt = (0..4).count { |i| ($game_variables[960].to_i & (1 << i)) != 0 }\n  pbSEPlay(\"\
-        Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
-        , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through\
-        \ Underveil! The neighbours press two Exp. Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\n\
-        else\n  pbMessage(_INTL(\"Lantern Shanty Door #2: The third-shift letter has already been safely delivered here.\"\
-        ))\nend"
+    - {script: "if ($game_variables[960].to_i & 2) == 0\n  pbMessage(_INTL('Door #2 (Old Sump-Skiff Rigger): \"From my boy up at Strade Works! Says he\\'s bringing\
+        \ ginger cakes when the strike settles. Thank you!\"'))\n  $game_variables[960] = $game_variables[960].to_i | 2\n  cnt = (0..4).count { |i| ($game_variables[960].to_i\
+        \ & (1 << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
+        , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp.\
+        \ Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"Lantern Shanty Door #2: The third-shift letter has already\
+        \ been safely delivered here.\"))\nend"}
 - type: event
   name: 'Lantern Shanty Door #3'
-  at:
-  - 9
-  - 44
+  at: [9, 44]
   pages:
   - trigger: action
     commands:
-    - script: "if ($game_variables[960].to_i & 4) == 0\n  pbMessage(_INTL('Door #3 (Night-Shift Welder\\'s Sister): \"He\\\
-        's safe on the upper rim? That\\'s all I needed to hear tonight. Keep your lantern low, traveller.\"'))\n  $game_variables[960]\
-        \ = $game_variables[960].to_i | 4\n  cnt = (0..4).count { |i| ($game_variables[960].to_i & (1 << i)) != 0 }\n  pbSEPlay(\"\
-        Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
-        , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through\
-        \ Underveil! The neighbours press two Exp. Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\n\
-        else\n  pbMessage(_INTL(\"Lantern Shanty Door #3: The third-shift letter has already been safely delivered here.\"\
-        ))\nend"
+    - {script: "if ($game_variables[960].to_i & 4) == 0\n  pbMessage(_INTL('Door #3 (Night-Shift Welder\\'s Sister): \"He\\'s safe on the upper rim? That\\'s all\
+        \ I needed to hear tonight. Keep your lantern low, traveller.\"'))\n  $game_variables[960] = $game_variables[960].to_i | 4\n  cnt = (0..4).count { |i| ($game_variables[960].to_i\
+        \ & (1 << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
+        , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp.\
+        \ Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"Lantern Shanty Door #3: The third-shift letter has already\
+        \ been safely delivered here.\"))\nend"}
 - type: event
   name: 'Lantern Shanty Door #4'
-  at:
-  - 23
-  - 44
+  at: [23, 44]
   pages:
   - trigger: action
     commands:
-    - script: "if ($game_variables[960].to_i & 8) == 0\n  pbMessage(_INTL('Door #4 (Lift-Cager\\'s Family): \"Five words in\
-        \ pencil from Midstair — worth more than Aurelian gold. Here, take my thanks!\"'))\n  $game_variables[960] = $game_variables[960].to_i\
-        \ | 8\n  cnt = (0..4).count { |i| ($game_variables[960].to_i & (1 << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100)\
-        \ rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\", cnt))\n  if\
-        \ cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil!\
-        \ The neighbours press two Exp. Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"\
-        Lantern Shanty Door #4: The third-shift letter has already been safely delivered here.\"))\nend"
+    - {script: "if ($game_variables[960].to_i & 8) == 0\n  pbMessage(_INTL('Door #4 (Lift-Cager\\'s Family): \"Five words in pencil from Midstair — worth more than\
+        \ Aurelian gold. Here, take my thanks!\"'))\n  $game_variables[960] = $game_variables[960].to_i | 8\n  cnt = (0..4).count { |i| ($game_variables[960].to_i\
+        \ & (1 << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
+        , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp.\
+        \ Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"Lantern Shanty Door #4: The third-shift letter has already\
+        \ been safely delivered here.\"))\nend"}
 - type: event
   name: The Open Green Door (#5)
-  at:
-  - 31
-  - 43
+  at: [31, 43]
   pages:
   - trigger: action
     commands:
-    - script: "if ($game_variables[960].to_i & 16) == 0\n  pbMessage(_INTL('THE GREEN DOOR — Open and empty inside; a kettle\
-        \ still sits warm on the cold grate. (Speak to the neighbour standing right beside the green door!)'))\n  pbMessage(_INTL(\"\
-        Neighbour (leaning out): \\\"Looking for the green door's mum? She went to the barricade with a frying pan. She's\
-        \ fine. She's at the barricade. With a frying pan.\\\"\"))\n  pbMessage(_INTL(\"You leave the last Cogsworth letter\
-        \ safely in the neighbour's care.\"))\n  $game_variables[960] = $game_variables[960].to_i | 16\n  cnt = (0..4).count\
-        \ { |i| ($game_variables[960].to_i & (1 << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"\
-        ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\", cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"\
-        All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp. Candy\
-        \ L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"The green door stands\
-        \ ajar — her neighbour is keeping the Cogsworth letter dry until she returns from the barricade with her frying pan.\"\
-        ))\nend"
+    - {script: "if ($game_variables[960].to_i & 16) == 0\n  pbMessage(_INTL('THE GREEN DOOR — Open and empty inside; a kettle still sits warm on the cold grate. (Speak\
+        \ to the neighbour standing right beside the green door!)'))\n  pbMessage(_INTL(\"Neighbour (leaning out): \\\"Looking for the green door's mum? She went\
+        \ to the barricade with a frying pan. She's fine. She's at the barricade. With a frying pan.\\\"\"))\n  pbMessage(_INTL(\"You leave the last Cogsworth letter\
+        \ safely in the neighbour's care.\"))\n  $game_variables[960] = $game_variables[960].to_i | 16\n  cnt = (0..4).count { |i| ($game_variables[960].to_i & (1\
+        \ << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\", cnt))\n\
+        \  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp. Candy\
+        \ L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"The green door stands ajar — her neighbour is keeping the Cogsworth\
+        \ letter dry until she returns from the barricade with her frying pan.\"))\nend"}
 - type: event
   name: Green Door Neighbour
-  at:
-  - 32
-  - 44
+  at: [32, 44]
   pages:
-  - graphic:
-      sprite: NPC 15
-      dir: left
+  - graphic: {sprite: NPC 15, dir: left}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Neighbour: Looking for Mum at the green door? She went to the barricade with a frying pan.'
-    - 'Neighbour: She''s fine. She''s at the barricade. With a frying pan. Knock on her green door if you''re carrying a letter
-      from topside!'
+    commands: ['Neighbour: Looking for Mum at the green door? She went to the barricade with a frying pan.', 'Neighbour: She''s fine. She''s at the barricade. With
+        a frying pan. Knock on her green door if you''re carrying a letter from topside!']
 - type: door
-  at:
-  - 42
-  - 35
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [42, 35]
+  gfx: ['', 0, 2]
   name: Moon Market Arcade
   link: C420_MARKET
   fixed: true
 - type: door
-  at:
-  - 52
-  - 35
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [52, 35]
+  gfx: ['', 0, 2]
   name: Bell Tower of Aurel
   link: C420_BELL
   fixed: true
 - type: door
-  at:
-  - 68
-  - 35
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [68, 35]
+  gfx: ['', 0, 2]
   name: Barons' Stair Gatehouse
   link: C420_STAIR
   fixed: true
 - type: door
-  at:
-  - 43
-  - 59
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [43, 59]
+  gfx: ['', 0, 2]
   name: Sump Docks Harbour Gate
   link: C420_DOCKS
   fixed: true
 - type: event
   name: Mother Gutter (First Barricade)
-  at:
-  - 61
-  - 40
+  at: [61, 40]
   pages:
-  - commands:
-    - '\pf[GUTTER,angry,,Mother Gutter (First Barricade)]Mother Gutter: Get up here, topsider!'
+  - commands: ['\pf[GUTTER,angry,,Mother Gutter (First Barricade)]Mother Gutter: Get up here, topsider!']
     trigger: action
     move: fixed
-    graphic:
-      sprite: GUTTER
-      dir: down
+    graphic: {sprite: GUTTER, dir: down}
     story: ch17
-  - commands:
-    - '\pf[GUTTER,neutral,,Mother Gutter (First Barricade)]Mother Gutter: Held. For now.'
-    - 'Mother Gutter: They''ll come back with the line. It''s on the Barons'' Stair. East gatehouse.'
+  - commands: ['\pf[GUTTER,neutral,,Mother Gutter (First Barricade)]Mother Gutter: Held. For now.', 'Mother Gutter: They''ll come back with the line. It''s on the
+        Barons'' Stair. East gatehouse.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: GUTTER
-      dir: down
-    cond:
-      switch: UV_GUTTER_BARRICADE
+    graphic: {sprite: GUTTER, dir: down}
+    cond: {switch: UV_GUTTER_BARRICADE}
     story: ch17
-  - commands:
-    - '\pf[GUTTER,neutral,,Mother Gutter (First Barricade)]Mother Gutter: Held. For now.'
+  - commands: ['\pf[GUTTER,neutral,,Mother Gutter (First Barricade)]Mother Gutter: Held. For now.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: GUTTER
-      dir: down
+    graphic: {sprite: GUTTER, dir: down}
     cond:
-      var:
-      - CH17_STEP
-      - 1
+      var: [CH17_STEP, 1]
     story: ch17
 - type: event
   name: Collateral the Muk
-  at:
-  - 62
-  - 40
+  at: [62, 40]
   pages:
-  - graphic:
-      sprite: Followers/MUK
-      dir: down
+  - graphic: {sprite: Followers/MUK, dir: down}
     trigger: action
     move: fixed
     step_anime: true
-    commands:
-    - 'Collateral (Muk): Grrl-blorp...'
+    commands: ['Collateral (Muk): Grrl-blorp...']
 - type: event
   name: Grieving Tier Resident
-  at:
-  - 39
-  - 41
+  at: [39, 41]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: up
+  - graphic: {sprite: NPC 14, dir: up}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Resident: Forty-one since midnight. Nyx carried half of them down herself before sunrise. Nobody from the Accord came.'
+    commands: ['Resident: Forty-one since midnight. Nyx carried half of them down herself before sunrise. Nobody from the Accord came.']
 - type: event
   name: Barricade Fighter
-  at:
-  - 66
-  - 39
+  at: [66, 39]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: left
+  - graphic: {sprite: NPC 20, dir: left}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Barricade Fighter: The second Directorate line is locked shield-to-shield up Barons'' Stair right through that gatehouse!'
-    - 'Barricade Fighter: And Mum from the green door? Right behind us with an iron skillet. Wouldn''t trade her for ten Barons.'
+    commands: ['Barricade Fighter: The second Directorate line is locked shield-to-shield up Barons'' Stair right through that gatehouse!', 'Barricade Fighter: And
+        Mum from the green door? Right behind us with an iron skillet. Wouldn''t trade her for ten Barons.']
 - type: event
   name: Moon Market Barker
-  at:
-  - 44
-  - 38
+  at: [44, 38]
   pages:
-  - graphic:
-      sprite: NPC 28
-      dir: down
+  - graphic: {sprite: NPC 28, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - Moon Market's right through the lantern arcade — half the stalls are handing out bandages today, and Nyx is at the stall
-      with no goods.
+    commands: ['Moon Market''s right through the lantern arcade — half the stalls are handing out bandages today, and Nyx is at the stall with no goods.']
 - type: event
   name: Sump Dockhand
-  at:
-  - 45
-  - 61
+  at: [45, 61]
   pages:
-  - graphic:
-      sprite: trainer_SAILOR
-      dir: left
+  - graphic: {sprite: trainer_SAILOR, dir: left}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Dockhand: Sump Docks lie straight through this warehouse gate. Edda''s Gale Post barge is moored at the south pier
-      — word is Sahar Ostrand''s suiting up to dive into drowned Aurelia!'
+    commands: ['Dockhand: Sump Docks lie straight through this warehouse gate. Edda''s Gale Post barge is moored at the south pier — word is Sahar Ostrand''s suiting
+        up to dive into drowned Aurelia!']
 - type: event
   name: Cathedral Lantern-Keeper
-  at:
-  - 58
-  - 20
+  at: [58, 20]
   pages:
-  - graphic:
-      sprite: trainer_LANTERN_ACOLYTE
-      dir: down
+  - graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Lantern-Keeper: The Drowned Cathedral of Aurel stands half-submerged even now. Three hundred years ago, the water reached
-      all the way to those golden mosaic arches.'
+    commands: ['Lantern-Keeper: The Drowned Cathedral of Aurel stands half-submerged even now. Three hundred years ago, the water reached all the way to those golden
+        mosaic arches.']
 - type: event
   name: Hall Informant
-  at:
-  - 26
-  - 20
+  at: [26, 20]
   pages:
-  - graphic:
-      sprite: trainer_LADY
-      dir: down
+  - graphic: {sprite: trainer_LADY, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Informant: Nyx''s Hall of Whispers is Nadir''s true court — no crowns, only ledgers and witnesses. When Nadir speaks
-      at the Festival, the delegation departs from those doors.'
+    commands: ['Informant: Nyx''s Hall of Whispers is Nadir''s true court — no crowns, only ledgers and witnesses. When Nadir speaks at the Festival, the delegation
+        departs from those doors.']
 - type: event
   name: Gate to Midstair (830) 10
-  at:
-  - 10
-  - 0
+  at: [10, 0]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map830.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 830\n  $game_temp.player_new_x\
-          \ = 20\n  $game_temp.player_new_y = 34\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 830\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
+          \ = 34\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
       - MIDSTAIR CLIFF-LIFT — The supply lift cages hang stalled halfway up Zenith's cliff face under Directorate curfew.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate to Midstair (830) 11
-  at:
-  - 11
-  - 0
+  at: [11, 0]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map830.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 830\n  $game_temp.player_new_x\
-          \ = 20\n  $game_temp.player_new_y = 34\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 830\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
+          \ = 34\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
       - MIDSTAIR CLIFF-LIFT — The supply lift cages hang stalled halfway up Zenith's cliff face under Directorate curfew.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate to Midstair (830) 12
-  at:
-  - 12
-  - 0
+  at: [12, 0]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map830.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 830\n  $game_temp.player_new_x\
-          \ = 20\n  $game_temp.player_new_y = 34\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 830\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
+          \ = 34\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
       - MIDSTAIR CLIFF-LIFT — The supply lift cages hang stalled halfway up Zenith's cliff face under Directorate curfew.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate to Midstair (830) 13
-  at:
-  - 13
-  - 0
+  at: [13, 0]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map830.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 830\n  $game_temp.player_new_x\
-          \ = 20\n  $game_temp.player_new_y = 34\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 830\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
+          \ = 34\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
       - MIDSTAIR CLIFF-LIFT — The supply lift cages hang stalled halfway up Zenith's cliff face under Directorate curfew.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate to Hanging Stair (820) 73
   at: [73, 0]
@@ -487,78 +358,67 @@ events:
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate to The Throat (852) 10
-  at:
-  - 10
-  - 67
+  at: [10, 67]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map852.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 852\n  $game_temp.player_new_x\
-          \ = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 852\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y\
+          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
       - THE THROAT — The dark subterranean river mouth swallowing the Sump toward Act V's Blind Road.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate to The Throat (852) 11
-  at:
-  - 11
-  - 67
+  at: [11, 67]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map852.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 852\n  $game_temp.player_new_x\
-          \ = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 852\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y\
+          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
       - THE THROAT — The dark subterranean river mouth swallowing the Sump toward Act V's Blind Road.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate to The Throat (852) 12
-  at:
-  - 12
-  - 67
+  at: [12, 67]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map852.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 852\n  $game_temp.player_new_x\
-          \ = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 852\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y\
+          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
       - THE THROAT — The dark subterranean river mouth swallowing the Sump toward Act V's Blind Road.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate to The Throat (852) 13
-  at:
-  - 13
-  - 67
+  at: [13, 67]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map852.rxdata")
       then:
-      - script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 852\n  $game_temp.player_new_x\
-          \ = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 852\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y\
+          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
       - THE THROAT — The dark subterranean river mouth swallowing the Sump toward Act V's Blind Road.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: sign
   name: Underveil City Sign
-  at:
-  - 35
-  - 37
+  at: [35, 37]
   post: false
   text: 'UNDERVEIL — THE LANTERN TIERS (Nadir Undercity).
 
-    North: Gym 16 Citadel, Hall of Whispers & Drowned Cathedral · Center: Moon Market & Bell Tower · East: Barons'' Stair
-    · South: Sump Docks.'
+    North: Gym 16 Citadel, Hall of Whispers & Drowned Cathedral · Center: Moon Market & Bell Tower · East: Barons'' Stair · South: Sump Docks.'
 - type: sign
   name: Gym 16 Sign
   at: [50, 19]
@@ -568,38 +428,27 @@ events:
     Warden Nyx Calloway · Dark Type · New Moon Double Battle.'
 - type: sign
   name: Sump Overlook Sign
-  at:
-  - 64
-  - 59
+  at: [64, 59]
   post: false
-  text: AURELIA CHASM OVERLOOK — Far below the broken retaining piers, gilded drowned spires glint faintly through the black
-    water.
+  text: AURELIA CHASM OVERLOOK — Far below the broken retaining piers, gilded drowned spires glint faintly through the black water.
 - type: item
   name: Item 420 DuskStone
-  at:
-  - 8
-  - 17
+  at: [8, 17]
   item: DUSKSTONE
   hidden: false
 - type: item
   name: Item 420 BlackSludge
-  at:
-  - 74
-  - 42
+  at: [74, 42]
   item: BLACKSLUDGE
   hidden: false
 - type: item
   name: Item 420 DuskBall
-  at:
-  - 55
-  - 59
+  at: [55, 59]
   item: DUSKBALL
   hidden: false
 - type: item
   name: HiddenItem 420 MagicalSeed
-  at:
-  - 22
-  - 60
+  at: [22, 60]
   item: MAGICALSEED
   hidden: true
 - type: event
@@ -609,47 +458,41 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: '(((!$game_switches[960] && $game_variables[@@STORY_CHAPTER] >= 17 && ($game_variables[@@CH17_STEP] == 0) && pfm_in?(56,
-        36, 67, 43))) ? true : false)'
+    - if: '(((!$game_switches[960] && $game_variables[@@STORY_CHAPTER] >= 17 && ($game_variables[@@CH17_STEP] == 0) && pfm_in?(56, 36, 67, 43))) ? true : false)'
       then:
-      - selfswitch:
-        - A
-        - true
+      - selfswitch: [A, true]
       else:
-      - wait: 10
+      - {wait: 10}
     trigger: parallel
     move: fixed
     through: true
     cond:
-      var:
-      - STORY_CHAPTER
-      - 17
+      var: [STORY_CHAPTER, 17]
   - commands:
-    - script: pfm_face("Mother Gutter (First Barricade)", :player)
+    - {script: 'pfm_face("Mother Gutter (First Barricade)", :player)'}
     - '\pf[GUTTER,angry,,Mother Gutter (First Barricade)]Mother Gutter: Topsider! You''re the ferry one. Good. Get up here.'
     - 'Mother Gutter: We''ve got a line coming and I''ve got one Muk.'
-    - script: pfm_fade_out(12)
+    - {script: pfm_fade_out(12)}
     - move:
         who: player
         route:
-        - script: moveto(60, 40)
+        - {script: 'moveto(60, 40)'}
         - turn_down
         wait: true
     - move:
         who: Mother Gutter (First Barricade)
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_fade_in(12)
-    - script: pfm_cast({ "Directorate pair 1" => ["trainer_MERIDIAN_DIRECTORATE", 61, 46, 8], "Directorate pair 2" => ["trainer_MERIDIAN_DIRECTORATE",
-        62, 46, 8] })
-    - script: pbSEPlay("Player bump", 80, 70) rescue nil
-    - wait: 10
-    - script: pbSEPlay("Player bump", 80, 70) rescue nil
+    - {script: pfm_fade_in(12)}
+    - {script: 'pfm_cast({ "Directorate pair 1" => ["trainer_MERIDIAN_DIRECTORATE", 61, 46, 8], "Directorate pair 2" => ["trainer_MERIDIAN_DIRECTORATE", 62, 46, 8]
+        })'}
+    - {script: 'pbSEPlay("Player bump", 80, 70) rescue nil'}
+    - {wait: 10}
+    - {script: 'pbSEPlay("Player bump", 80, 70) rescue nil'}
     - move:
         who: Directorate pair 1
         route:
-        - speed: 3
+        - {speed: 3}
         - up
         - up
         - up
@@ -657,82 +500,69 @@ events:
     - move:
         who: Directorate pair 2
         route:
-        - speed: 3
+        - {speed: 3}
         - up
         - up
         - up
         wait: true
-    - script: pbRegisterPartner(:SUMP_BARON, "Mother Gutter", 17)
-    - script: setBattleRule("field", :CORROSIVE_MIRE)
+    - {script: 'pbRegisterPartner(:SUMP_BARON, "Mother Gutter", 17)'}
+    - {script: 'setBattleRule("field", :CORROSIVE_MIRE)'}
     - if: '(TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Mallory", :MERIDIAN_DIRECTORATE, "Kade") ? true : false)'
       then:
-      - script: pbDeregisterPartner rescue nil
+      - {script: pbDeregisterPartner rescue nil}
       - move:
           who: Directorate pair 1
           route:
           - through_on
           - turn_down
-          - speed: 4
+          - {speed: 4}
           - down
-          - opacity: 120
+          - {opacity: 120}
           - down
-          - opacity: 0
+          - {opacity: 0}
           wait: false
       - move:
           who: Directorate pair 2
           route:
           - through_on
           - turn_down
-          - speed: 4
+          - {speed: 4}
           - down
-          - opacity: 120
+          - {opacity: 120}
           - down
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - script: pfm_cast({ "Directorate pair 1" => ["", 0, 0, 2], "Directorate pair 2" => ["", 0, 0, 2] })
+      - {script: 'pfm_cast({ "Directorate pair 1" => ["", 0, 0, 2], "Directorate pair 2" => ["", 0, 0, 2] })'}
       - move:
           who: Collateral the Muk
           route:
           - step_anime_on
-          - jump:
-            - 0
-            - 0
+          - jump: [0, 0]
           - wait 12
           - step_anime_off
           wait: true
-      - script: pbSEPlay("Anim/Poison", 60, 60) rescue nil
-      - wait: 20
+      - {script: 'pbSEPlay("Anim/Poison", 60, 60) rescue nil'}
+      - {wait: 20}
       - '\pf[GUTTER,neutral,,Mother Gutter (First Barricade)]Mother Gutter: Held. For now.'
       - 'Mother Gutter: They''ll come back with the line.'
-      - switch:
-        - UV_GUTTER_BARRICADE
-        - true
-      - selfswitch:
-        - B
-        - true
+      - switch: [UV_GUTTER_BARRICADE, true]
+      - selfswitch: [B, true]
       else:
-      - script: pbDeregisterPartner rescue nil
-      - script: pfm_cast({ "Directorate pair 1" => ["", 0, 0, 2], "Directorate pair 2" => ["", 0, 0, 2] })
-      - selfswitch:
-        - A
-        - false
+      - {script: pbDeregisterPartner rescue nil}
+      - {script: 'pfm_cast({ "Directorate pair 1" => ["", 0, 0, 2], "Directorate pair 2" => ["", 0, 0, 2] })'}
+      - selfswitch: [A, false]
     trigger: autorun
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: B
+    cond: {self: B}
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      switch: UV_GUTTER_BARRICADE
-  at:
-  - 60
-  - 0
+    cond: {switch: UV_GUTTER_BARRICADE}
+  at: [60, 0]
   story: ch17
 - type: event
   name: Gatehouse (first barricade)
@@ -741,10 +571,7 @@ events:
     - 'Barricade Fighter: Not that way! They''re coming up THIS stair first!'
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
     trigger: touch
     move: fixed
@@ -752,24 +579,18 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      switch: UV_GUTTER_BARRICADE
+    cond: {switch: UV_GUTTER_BARRICADE}
     through: true
-  at:
-  - 68
-  - 36
+  at: [68, 36]
   story: ch17
 - type: event
   name: Citadel door (the Warden is out)
   pages:
   - commands:
-    - script: pbSEPlay("GUI sel buzzer", 60, 80) rescue nil
+    - {script: 'pbSEPlay("GUI sel buzzer", 60, 80) rescue nil'}
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
     - THE HALL OF WHISPERS. SHUT. THE WARDEN IS OUT.
     trigger: touch
@@ -779,13 +600,9 @@ events:
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH17_STEP
-      - 3
+      var: [CH17_STEP, 3]
     through: true
-  at:
-  - 44
-  - 17
+  at: [44, 17]
   story: ch17
 - type: event
   name: Directorate pair 1
@@ -794,9 +611,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 61
-  - 46
+  at: [61, 46]
   story: ch17
 - type: event
   name: Directorate pair 2
@@ -805,32 +620,364 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 62
-  - 46
+  at: [62, 46]
   story: ch17
 - type: event
   name: Underveil Door (76,35)
-  at:
-  - 76
-  - 35
+  at: [76, 35]
   pages:
   - trigger: action
     move: fixed
     commands:
-    - se: GUI sel buzzer
+    - {se: GUI sel buzzer}
     - The iron-studded door is deadbolted. You hear muffled footsteps pause on the other side, then fade away.
   story: acts2_5_overhaul
 - type: event
   name: Underveil Door (14,57)
-  at:
-  - 14
-  - 57
+  at: [14, 57]
   pages:
   - trigger: action
     move: fixed
     commands:
-    - se: GUI sel buzzer
+    - {se: GUI sel buzzer}
     - Locked tight. A chalk mark near the hinge looks suspiciously like a Whisper-Broker courier cipher.
   story: acts2_5_overhaul
+- type: event
+  name: RB Maren (Lantern tiers)
+  at: [20, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[165] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch16_ruin_g1)'
+          then:
+          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
+            cleanly in front of the other three!'
+          - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
+          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
+            then:
+            - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
+            - {script: $player.heal_party}
+        - if: pfm?(:rb_ch16_ruin_g1)
+          then:
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
+            then:
+            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - var: [RB_CH16_STEP, 2]
+        else:
+        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
+          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
+        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
+        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+        - var: [RB_CH16_STEP, 1]
+    trigger: action
+    move: fixed
+    graphic: {sprite: MAREN, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 16]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 1]
+  story: reboot_ch16
+- type: event
+  name: RB Nyx (Lantern tiers)
+  at: [22, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[165] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch16_ruin_g1)'
+          then:
+          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
+            cleanly in front of the other three!'
+          - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
+          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
+            then:
+            - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
+            - {script: $player.heal_party}
+        - if: pfm?(:rb_ch16_ruin_g1)
+          then:
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
+            then:
+            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - var: [RB_CH16_STEP, 2]
+        else:
+        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
+          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
+        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
+        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+        - var: [RB_CH16_STEP, 1]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NYX, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 16]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 1]
+  story: reboot_ch16
+- type: event
+  name: 'RB Octave #7 (Moon)'
+  at: [28, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm?(:rb_octave7_done)
+      then: ['Octave Singer (Moon): Seven voices sung. The last Octave waits where the Gloamwood thins—listen for it.']
+      else:
+      - 'Octave Singer (Moon): Under the city the moon never sets. Can your team keep time with my Umbreon in the dark?'
+      - choices: [Accept the Moon test., Not yet.]
+        branches:
+        - - if: Prismfall::Reboot.wild_pair([[:UMBREON, 84, 0]], :NEW_MOON)
+            then:
+            - 'Octave Singer (Moon): A perfect moonlit tempo! The Octave''s seventh voice owes you its stone.'
+            - {script: 'PrismfallMaps.flags[:octave_eevee_awarded] ? pbReceiveItem(:MOONSTONE) : Prismfall::Reboot.octave_bank(7, :MOONSTONE)'}
+            - if: '!PrismfallMaps.flags[:octave_eevee_awarded]'
+              then: ['Octave Singer (Moon): I''ve banked it with the Frost singer in Gravenmoor. Finish the sixth voice and it''s yours.']
+            - {script: 'pfm_set(:rb_octave7_done)'}
+            else: ['Octave Singer (Moon): The dark outlasted you. Rest your team and try again.']
+        - []
+        cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: OCTAVE_SINGER, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 16]
+  story: reboot_ch16
+- type: event
+  name: RB Lantern-tier arch 1
+  at: [20, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[165] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch16_ruin_g1)'
+          then:
+          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
+            cleanly in front of the other three!'
+          - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
+          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
+            then:
+            - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
+            - {script: $player.heal_party}
+        - if: pfm?(:rb_ch16_ruin_g1)
+          then:
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
+            then:
+            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - var: [RB_CH16_STEP, 2]
+        else:
+        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
+          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
+        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
+        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+        - var: [RB_CH16_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
+  story: reboot_ch16
+- type: event
+  name: RB Lantern-tier arch 2
+  at: [21, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[165] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch16_ruin_g1)'
+          then:
+          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
+            cleanly in front of the other three!'
+          - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
+          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
+            then:
+            - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
+            - {script: $player.heal_party}
+        - if: pfm?(:rb_ch16_ruin_g1)
+          then:
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
+            then:
+            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - var: [RB_CH16_STEP, 2]
+        else:
+        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
+          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
+        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
+        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+        - var: [RB_CH16_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
+  story: reboot_ch16
+- type: event
+  name: RB Lantern-tier arch 3
+  at: [22, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[165] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch16_ruin_g1)'
+          then:
+          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
+            cleanly in front of the other three!'
+          - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
+          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
+            then:
+            - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
+            - {script: $player.heal_party}
+        - if: pfm?(:rb_ch16_ruin_g1)
+          then:
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
+            then:
+            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - var: [RB_CH16_STEP, 2]
+        else:
+        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
+          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
+        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
+        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+        - var: [RB_CH16_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
+  story: reboot_ch16
+- type: event
+  name: RB Lantern-tier arch 4
+  at: [23, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[165] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch16_ruin_g1)'
+          then:
+          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
+            cleanly in front of the other three!'
+          - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
+          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
+            then:
+            - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
+            - {script: $player.heal_party}
+        - if: pfm?(:rb_ch16_ruin_g1)
+          then:
+          - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
+            then:
+            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - var: [RB_CH16_STEP, 2]
+        else:
+        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
+          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
+        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
+        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+        - var: [RB_CH16_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
+  story: reboot_ch16
 raw: data/raw/420.npy

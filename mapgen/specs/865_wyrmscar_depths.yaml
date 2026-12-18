@@ -182,4 +182,366 @@ events:
   at: [19, 25]
   item: ABILITYCAPSULE
   hidden: true
+- type: event
+  name: RB Sigrun (White-Flame altar)
+  at: [16, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[167] == 1
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
+        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
+          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - var: [RB_CH18_STEP, 4]
+          - var: [STORY_CHAPTER, 19]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - var: [RB_CH18_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
+          - {script: pf_interlude_start(10)}
+          - transfer: {map: 920, x: 20, y: 24, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: down}
+    cond:
+      var: [RB_CH18_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+  story: reboot_ch18
+- type: event
+  name: RB White-Flame altar 1
+  at: [15, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[167] == 1
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
+        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
+          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - var: [RB_CH18_STEP, 4]
+          - var: [STORY_CHAPTER, 19]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - var: [RB_CH18_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
+          - {script: pf_interlude_start(10)}
+          - transfer: {map: 920, x: 20, y: 24, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
+  story: reboot_ch18
+- type: event
+  name: RB White-Flame altar 2
+  at: [16, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[167] == 1
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
+        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
+          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - var: [RB_CH18_STEP, 4]
+          - var: [STORY_CHAPTER, 19]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - var: [RB_CH18_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
+          - {script: pf_interlude_start(10)}
+          - transfer: {map: 920, x: 20, y: 24, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
+  story: reboot_ch18
+- type: event
+  name: RB White-Flame altar 3
+  at: [17, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[167] == 1
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
+        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
+          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - var: [RB_CH18_STEP, 4]
+          - var: [STORY_CHAPTER, 19]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - var: [RB_CH18_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
+          - {script: pf_interlude_start(10)}
+          - transfer: {map: 920, x: 20, y: 24, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
+  story: reboot_ch18
+- type: event
+  name: RB White-Flame altar 4
+  at: [18, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[167] == 1
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
+        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
+          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - var: [RB_CH18_STEP, 4]
+          - var: [STORY_CHAPTER, 19]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - var: [RB_CH18_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
+          - {script: pf_interlude_start(10)}
+          - transfer: {map: 920, x: 20, y: 24, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
+  story: reboot_ch18
+- type: event
+  name: RB White-Flame altar 5
+  at: [19, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[167] == 1
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
+        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
+          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - var: [RB_CH18_STEP, 4]
+          - var: [STORY_CHAPTER, 19]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - var: [RB_CH18_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
+          - {script: pf_interlude_start(10)}
+          - transfer: {map: 920, x: 20, y: 24, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
+  story: reboot_ch18
+- type: event
+  name: RB White-Flame altar 6
+  at: [20, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[167] == 1
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
+        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
+          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - var: [RB_CH18_STEP, 4]
+          - var: [STORY_CHAPTER, 19]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
+        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
+          then:
+          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - var: [RB_CH18_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
+          - {script: pf_interlude_start(10)}
+          - transfer: {map: 920, x: 20, y: 24, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
+  story: reboot_ch18
 raw: data/raw/865.npy

@@ -24,84 +24,54 @@ tileset: 59
 events:
 - type: exit
   name: Exit to Gravenmoor 11
-  at:
-  - 11
-  - 15
+  at: [11, 15]
   link: GRAV_HOSPICE
-  arrive:
-  - 12
-  - 14
-  - up
+  arrive: [12, 14, up]
 - type: exit
   name: Exit to Gravenmoor 12
-  at:
-  - 12
-  - 15
+  at: [12, 15]
   link: GRAV_HOSPICE
-  arrive:
-  - 12
-  - 14
-  - up
+  arrive: [12, 14, up]
 - type: exit
   name: Exit to Gravenmoor 13
-  at:
-  - 13
-  - 15
+  at: [13, 15]
   link: GRAV_HOSPICE
-  arrive:
-  - 12
-  - 14
-  - up
+  arrive: [12, 14, up]
 - type: event
   name: Ysolde at Lantern Hospice
-  at:
-  - 15
-  - 11
+  at: [15, 11]
   pages:
-  - graphic:
-      sprite: YSOLDE
-      dir: left
+  - graphic: {sprite: YSOLDE, dir: left}
     trigger: action
     move: fixed
     commands:
-    - script: "step = $game_variables[136].to_i\nif step == 5 || step == 6\n  pbMessage(_INTL(\"(Ysolde's lantern chair stands\
-        \ empty — she hurried back into the Hollow Cathedral's Living Nave.)\"))\nelse\n  v = (defined?(pfm_add) ? pfm_add(:ysolde_hospice_visit,\
-        \ 1) : 1)\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: Quietly, please. I read to them every afternoon. Most\
-        \ can't hear me while the sun's up — late at night they become echoes for an hour, and then they can.\"))\n  case\
-        \ v % 3\n  when 1\n    pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde: Morwen spent her last winter in that corner bed.\
-        \ She refused to let anyone close the shutters. She said she wanted to see the ferry lamp if the fog ever broke.\"\
-        ))\n  when 2\n    pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: Tonight's chapter is an old Ebbmouth harbour chronicle.\
-        \ The patients from the coast always rest easier when a book mentions salt water.\"))\n  else\n    pbMessage(_INTL(\"\
-        \\\\pf[YSOLDE,happy]Ysolde: Sit a moment if you like. Even Wardens need a room where nobody is asking them to hold\
-        \ up a Plate.\"))\n  end\nend"
+    - {script: "step = $game_variables[136].to_i\nif step == 5 || step == 6\n  pbMessage(_INTL(\"(Ysolde's lantern chair stands empty — she hurried back into the\
+        \ Hollow Cathedral's Living Nave.)\"))\nelse\n  v = (defined?(pfm_add) ? pfm_add(:ysolde_hospice_visit, 1) : 1)\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde:\
+        \ Quietly, please. I read to them every afternoon. Most can't hear me while the sun's up — late at night they become echoes for an hour, and then they can.\"\
+        ))\n  case v % 3\n  when 1\n    pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde: Morwen spent her last winter in that corner bed. She refused to let anyone close\
+        \ the shutters. She said she wanted to see the ferry lamp if the fog ever broke.\"))\n  when 2\n    pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: Tonight's\
+        \ chapter is an old Ebbmouth harbour chronicle. The patients from the coast always rest easier when a book mentions salt water.\"))\n  else\n    pbMessage(_INTL(\"\
+        \\\\pf[YSOLDE,happy]Ysolde: Sit a moment if you like. Even Wardens need a room where nobody is asking them to hold up a Plate.\"))\n  end\nend"}
 - type: event
   name: Hospice Archive Desk (AF 211 Plan)
-  at:
-  - 19
-  - 10
+  at: [19, 10]
   pages:
   - trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"HOSPICE PARISH ARCHIVE — 'Gravenmoor Town Plan, AF 211.'\"))\npbMessage(_INTL(\"Marked in\
-        \ careful iron-gall ink along the central lane: 'Aldous's cottage porch — flush against the eastern granite wall,\
-        \ three paces north of the barrow turn.'\"))\nif (defined?(pfm?) && pfm?(:an_aldous_started) && !pfm?(:an_aldous_plan))\n\
-        \  pfm_set(:an_aldous_plan) if defined?(pfm_set)\n  pbSEPlay(\"Mining reveal\", 75, 105) rescue nil\n  pbMessage(_INTL(\"\
-        (You note the exact position of Aldous's old doorway! Now check Vane Hall's music room for the spare AF 211 oak door.)\"\
-        ))\nend"
+    - {script: "pbMessage(_INTL(\"HOSPICE PARISH ARCHIVE — 'Gravenmoor Town Plan, AF 211.'\"))\npbMessage(_INTL(\"Marked in careful iron-gall ink along the central\
+        \ lane: 'Aldous's cottage porch — flush against the eastern granite wall, three paces north of the barrow turn.'\"))\nif (defined?(pfm?) && pfm?(:an_aldous_started)\
+        \ && !pfm?(:an_aldous_plan))\n  pfm_set(:an_aldous_plan) if defined?(pfm_set)\n  pbSEPlay(\"Mining reveal\", 75, 105) rescue nil\n  pbMessage(_INTL(\"(You\
+        \ note the exact position of Aldous's old doorway! Now check Vane Hall's music room for the spare AF 211 oak door.)\"))\nend"}
 - type: event
   name: Hospice Archive Desk East
-  at:
-  - 20
-  - 10
+  at: [20, 10]
   pages:
   - trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"HOSPICE PARISH ARCHIVE — 'Gravenmoor Town Plan, AF 211.'\"))\npbMessage(_INTL(\"Marked in\
-        \ careful iron-gall ink along the central lane: 'Aldous's cottage porch — flush against the eastern granite wall,\
-        \ three paces north of the barrow turn.'\"))\nif (defined?(pfm?) && pfm?(:an_aldous_started) && !pfm?(:an_aldous_plan))\n\
-        \  pfm_set(:an_aldous_plan) if defined?(pfm_set)\n  pbSEPlay(\"Mining reveal\", 75, 105) rescue nil\n  pbMessage(_INTL(\"\
-        (You note the exact position of Aldous's old doorway! Now check Vane Hall's music room for the spare AF 211 oak door.)\"\
-        ))\nend"
+    - {script: "pbMessage(_INTL(\"HOSPICE PARISH ARCHIVE — 'Gravenmoor Town Plan, AF 211.'\"))\npbMessage(_INTL(\"Marked in careful iron-gall ink along the central\
+        \ lane: 'Aldous's cottage porch — flush against the eastern granite wall, three paces north of the barrow turn.'\"))\nif (defined?(pfm?) && pfm?(:an_aldous_started)\
+        \ && !pfm?(:an_aldous_plan))\n  pfm_set(:an_aldous_plan) if defined?(pfm_set)\n  pbSEPlay(\"Mining reveal\", 75, 105) rescue nil\n  pbMessage(_INTL(\"(You\
+        \ note the exact position of Aldous's old doorway! Now check Vane Hall's music room for the spare AF 211 oak door.)\"))\nend"}
 - type: event
   name: 'Z-Crystal: MIMIKIUMZ'
   at: [6, 13]
@@ -120,54 +90,65 @@ events:
     commands: []
 - type: event
   name: Hospice Lantern-Sister
-  at:
-  - 8
-  - 8
+  at: [8, 8]
   pages:
-  - graphic:
-      sprite: trainer_CHANNELER
-      dir: down
-      opacity: 255
+  - graphic: {sprite: trainer_CHANNELER, dir: down, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Lantern-Sister: Antumbra sends its dying here so they can be close to the Glass when the final bell rings.'
-    - 'Lantern-Sister: Just below our south wall lie the Hospice barrows — Warden Morwen''s plain stone rests down there among
-      the kelp-flowers.'
+    commands: ['Lantern-Sister: Antumbra sends its dying here so they can be close to the Glass when the final bell rings.', 'Lantern-Sister: Just below our south
+        wall lie the Hospice barrows — Warden Morwen''s plain stone rests down there among the kelp-flowers.']
 - type: event
   name: Hospice Archivist
-  at:
-  - 21
-  - 11
+  at: [21, 11]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: left
-      opacity: 255
+  - graphic: {sprite: NPC 18, dir: left, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - We keep parish rolls back to AF 102 on this desk, including the AF 211 Gravenmoor town plan.
-    - Whenever an echo forgets where its doorway stood, the old maps remember.
+    commands: ['We keep parish rolls back to AF 102 on this desk, including the AF 211 Gravenmoor town plan.', 'Whenever an echo forgets where its doorway stood,
+        the old maps remember.']
 - type: event
   name: Hospice Litwick
-  at:
-  - 10
-  - 6
+  at: [10, 6]
   pages:
-  - graphic:
-      sprite: Followers/LITWICK
-      dir: down
-      opacity: 255
+  - graphic: {sprite: Followers/LITWICK, dir: down, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - Litwick sits respectfully beside the hospice hearth, keeping its pale violet flame tucked low so the ward stays warm.
+    commands: ['Litwick sits respectfully beside the hospice hearth, keeping its pale violet flame tucked low so the ward stays warm.']
 - type: sign
   name: Hospice Hearth Plaque
-  at:
-  - 9
-  - 5
+  at: [9, 5]
   post: false
   text: LANTERN HOSPICE — 'Keep the lamp trimmed until morning. No one crosses the moor alone.'
+- type: event
+  name: RB Ysolde (Hospice)
+  at: [14, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[163] == 0
+      then:
+      - 'Narration: Warm paper lanterns glow beside quiet cots where wild Ghost and Ice Pokémon rest, bruised from recent Plate tremors.'
+      - '\pf[YSOLDE,neutral]Ysolde: Step softly, \PN. Every tremor from Lake Rime and Darkglass echoes straight through Antumbra''s spirits.'
+      - '\pf[YSOLDE,sad]Ysolde: People speak of the seventeen Plates like weapons or batteries. Here, we sit beside the creatures who feel them crack.'
+      - '\pf[YSOLDE,happy]Ysolde: Meet me inside the Hollow Cathedral. Show me whether you fight with anger—or with care.'
+      - var: [RB_CH14_STEP, 1]
+    trigger: autorun
+    move: fixed
+    graphic: {sprite: YSOLDE, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands: ['\pf[YSOLDE,neutral]Ysolde: The Hollow Cathedral is north of the plaza. I''ll be waiting, \PN.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: YSOLDE, dir: down}
+    cond:
+      var: [RB_CH14_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
+  story: reboot_ch14
 raw: data/raw/384.npy

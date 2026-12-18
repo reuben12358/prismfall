@@ -353,4 +353,154 @@ events:
       var: [CH16_STEP, 4]
   at: [2, 0]
   story: ch16
+- type: event
+  name: RB Foundry floor 1
+  at: [21, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 2
+      then:
+      - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
+        then:
+        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is closed until the Crucible test-fire is complete.'
+        - '\pf[MAGNUS,serious]Magnus: Roman made his choice. My city runs on that Crucible—I won''t let you wreck it.'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
+          then:
+          - {script: 'pfm_set(:rb_ch15_tag_done)'}
+          - '\pf[MAGNUS,angry]Magnus: ...Fine. Then see for yourself what Solis built under my roof.'
+      - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
+        then:
+        - if: Prismfall::Tallies.ruin?
+          then: ['Narration: Roman watches from the catwalk as you rip the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman: ...Look at what
+              you turned into. Fine. Tell Reid and the others I''m meeting them in Underveil.']
+        - {se: Thunder1}
+        - {wait: 12}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
+        - 'Narration: ZEKROM roars across the storm-lit skylight, cobalt tail-turbine igniting the foundry!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: '!Prismfall::Tallies.ruin?'
+          then: ['\pf[SOLIS,shocked]Dr. Solis: The Iron Plate core is resonating with the Dragon of Ideals! Contain the arc—NOW!']
+        - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
+          then:
+          - 'Narration: Zekrom bursts upward through the shattered glass roof into the storm sky.'
+          - if: Prismfall::Tallies.ruin?
+            then: ['Narration: You pocket the Iron Plate.']
+            else: ['Narration: In the smoke, Dr. Solis escapes with the Iron Plate.', 'Narration: Cogsworth Gym 15 is open. Warden Magnus is waiting.']
+          - var: [RB_CH15_STEP, 3]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+    through: true
+  story: reboot_ch15
+- type: event
+  name: RB Foundry floor 2
+  at: [22, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 2
+      then:
+      - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
+        then:
+        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is closed until the Crucible test-fire is complete.'
+        - '\pf[MAGNUS,serious]Magnus: Roman made his choice. My city runs on that Crucible—I won''t let you wreck it.'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
+          then:
+          - {script: 'pfm_set(:rb_ch15_tag_done)'}
+          - '\pf[MAGNUS,angry]Magnus: ...Fine. Then see for yourself what Solis built under my roof.'
+      - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
+        then:
+        - if: Prismfall::Tallies.ruin?
+          then: ['Narration: Roman watches from the catwalk as you rip the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman: ...Look at what
+              you turned into. Fine. Tell Reid and the others I''m meeting them in Underveil.']
+        - {se: Thunder1}
+        - {wait: 12}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
+        - 'Narration: ZEKROM roars across the storm-lit skylight, cobalt tail-turbine igniting the foundry!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: '!Prismfall::Tallies.ruin?'
+          then: ['\pf[SOLIS,shocked]Dr. Solis: The Iron Plate core is resonating with the Dragon of Ideals! Contain the arc—NOW!']
+        - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
+          then:
+          - 'Narration: Zekrom bursts upward through the shattered glass roof into the storm sky.'
+          - if: Prismfall::Tallies.ruin?
+            then: ['Narration: You pocket the Iron Plate.']
+            else: ['Narration: In the smoke, Dr. Solis escapes with the Iron Plate.', 'Narration: Cogsworth Gym 15 is open. Warden Magnus is waiting.']
+          - var: [RB_CH15_STEP, 3]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+    through: true
+  story: reboot_ch15
+- type: event
+  name: RB Foundry floor 3
+  at: [23, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 2
+      then:
+      - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
+        then:
+        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is closed until the Crucible test-fire is complete.'
+        - '\pf[MAGNUS,serious]Magnus: Roman made his choice. My city runs on that Crucible—I won''t let you wreck it.'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
+          then:
+          - {script: 'pfm_set(:rb_ch15_tag_done)'}
+          - '\pf[MAGNUS,angry]Magnus: ...Fine. Then see for yourself what Solis built under my roof.'
+      - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
+        then:
+        - if: Prismfall::Tallies.ruin?
+          then: ['Narration: Roman watches from the catwalk as you rip the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman: ...Look at what
+              you turned into. Fine. Tell Reid and the others I''m meeting them in Underveil.']
+        - {se: Thunder1}
+        - {wait: 12}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
+        - 'Narration: ZEKROM roars across the storm-lit skylight, cobalt tail-turbine igniting the foundry!'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: '!Prismfall::Tallies.ruin?'
+          then: ['\pf[SOLIS,shocked]Dr. Solis: The Iron Plate core is resonating with the Dragon of Ideals! Contain the arc—NOW!']
+        - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
+          then:
+          - 'Narration: Zekrom bursts upward through the shattered glass roof into the storm sky.'
+          - if: Prismfall::Tallies.ruin?
+            then: ['Narration: You pocket the Iron Plate.']
+            else: ['Narration: In the smoke, Dr. Solis escapes with the Iron Plate.', 'Narration: Cogsworth Gym 15 is open. Warden Magnus is waiting.']
+          - var: [RB_CH15_STEP, 3]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+    through: true
+  story: reboot_ch15
 raw: data/raw/403.npy

@@ -241,4 +241,248 @@ events:
     through: true
   at: [1, 0]
   story: ch15
+- type: event
+  name: RB Mirror trial 1
+  at: [25, 24]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[163] == 2
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch14_ruin_giratina)'
+          then:
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch14_giratina", 2.6)'}
+          - 'Narration: You shatter Giratina''s amethyst ward by force.'
+          - {script: 'Prismfall::StageTableau.hide'}
+          - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
+            then:
+            - {script: 'pfm_set(:rb_ch14_ruin_giratina)'}
+        - if: pfm?(:rb_ch14_ruin_giratina)
+          then:
+          - 'Narration: As you wrench the Spooky Plate free, Juno sprints out of the Barrow portal behind you, breathless and tear-streaked!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping the rumors were lies!'
+          - '\pf[JUNO,sad]Juno: Remember Windfall Row?! Remember how excited we were to just walk the circuit together?!'
+          - '\pf[JUNO,angry]Juno: Put down the Spooky Plate—or you''re going through ME!'
+          - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
+            then:
+            - '\pf[JUNO,crying]Juno: ...I couldn''t stop you. Even with everything I had...'
+            - 'Narration: You step past Juno''s kneeling Tsareena toward the rift.'
+            - var: [RB_CH14_STEP, 3]
+            - var: [STORY_CHAPTER, 15]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch14_giratina", 2.6)'}
+        - 'Narration: GIRATINA glides out of the violet-indigo rift—crimson eyes fixed steadily on yours.'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - 'Echo of the Rift: (A quiet mirror-voice asks without words: "Do you carry these Badges to mend Velmora—or only to break Orin?")'
+        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+          branches:
+          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
+          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
+          cancel: 0
+        - 'Narration: Giratina lowers its bone-gold crest in a silent test of resolve.'
+        - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
+          then:
+          - 'Narration: Defeated cleanly, Giratina bows once and seals the Spooky Plate inside the rift—out of Orin''s reach forever.'
+          - var: [RB_CH14_STEP, 3]
+          - var: [STORY_CHAPTER, 15]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Mirror trial 2
+  at: [26, 24]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[163] == 2
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch14_ruin_giratina)'
+          then:
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch14_giratina", 2.6)'}
+          - 'Narration: You shatter Giratina''s amethyst ward by force.'
+          - {script: 'Prismfall::StageTableau.hide'}
+          - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
+            then:
+            - {script: 'pfm_set(:rb_ch14_ruin_giratina)'}
+        - if: pfm?(:rb_ch14_ruin_giratina)
+          then:
+          - 'Narration: As you wrench the Spooky Plate free, Juno sprints out of the Barrow portal behind you, breathless and tear-streaked!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping the rumors were lies!'
+          - '\pf[JUNO,sad]Juno: Remember Windfall Row?! Remember how excited we were to just walk the circuit together?!'
+          - '\pf[JUNO,angry]Juno: Put down the Spooky Plate—or you''re going through ME!'
+          - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
+            then:
+            - '\pf[JUNO,crying]Juno: ...I couldn''t stop you. Even with everything I had...'
+            - 'Narration: You step past Juno''s kneeling Tsareena toward the rift.'
+            - var: [RB_CH14_STEP, 3]
+            - var: [STORY_CHAPTER, 15]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch14_giratina", 2.6)'}
+        - 'Narration: GIRATINA glides out of the violet-indigo rift—crimson eyes fixed steadily on yours.'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - 'Echo of the Rift: (A quiet mirror-voice asks without words: "Do you carry these Badges to mend Velmora—or only to break Orin?")'
+        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+          branches:
+          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
+          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
+          cancel: 0
+        - 'Narration: Giratina lowers its bone-gold crest in a silent test of resolve.'
+        - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
+          then:
+          - 'Narration: Defeated cleanly, Giratina bows once and seals the Spooky Plate inside the rift—out of Orin''s reach forever.'
+          - var: [RB_CH14_STEP, 3]
+          - var: [STORY_CHAPTER, 15]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Mirror trial 3
+  at: [27, 24]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[163] == 2
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch14_ruin_giratina)'
+          then:
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch14_giratina", 2.6)'}
+          - 'Narration: You shatter Giratina''s amethyst ward by force.'
+          - {script: 'Prismfall::StageTableau.hide'}
+          - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
+            then:
+            - {script: 'pfm_set(:rb_ch14_ruin_giratina)'}
+        - if: pfm?(:rb_ch14_ruin_giratina)
+          then:
+          - 'Narration: As you wrench the Spooky Plate free, Juno sprints out of the Barrow portal behind you, breathless and tear-streaked!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping the rumors were lies!'
+          - '\pf[JUNO,sad]Juno: Remember Windfall Row?! Remember how excited we were to just walk the circuit together?!'
+          - '\pf[JUNO,angry]Juno: Put down the Spooky Plate—or you''re going through ME!'
+          - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
+            then:
+            - '\pf[JUNO,crying]Juno: ...I couldn''t stop you. Even with everything I had...'
+            - 'Narration: You step past Juno''s kneeling Tsareena toward the rift.'
+            - var: [RB_CH14_STEP, 3]
+            - var: [STORY_CHAPTER, 15]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch14_giratina", 2.6)'}
+        - 'Narration: GIRATINA glides out of the violet-indigo rift—crimson eyes fixed steadily on yours.'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - 'Echo of the Rift: (A quiet mirror-voice asks without words: "Do you carry these Badges to mend Velmora—or only to break Orin?")'
+        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+          branches:
+          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
+          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
+          cancel: 0
+        - 'Narration: Giratina lowers its bone-gold crest in a silent test of resolve.'
+        - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
+          then:
+          - 'Narration: Defeated cleanly, Giratina bows once and seals the Spooky Plate inside the rift—out of Orin''s reach forever.'
+          - var: [RB_CH14_STEP, 3]
+          - var: [STORY_CHAPTER, 15]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Mirror trial 4
+  at: [28, 24]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[163] == 2
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch14_ruin_giratina)'
+          then:
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch14_giratina", 2.6)'}
+          - 'Narration: You shatter Giratina''s amethyst ward by force.'
+          - {script: 'Prismfall::StageTableau.hide'}
+          - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
+            then:
+            - {script: 'pfm_set(:rb_ch14_ruin_giratina)'}
+        - if: pfm?(:rb_ch14_ruin_giratina)
+          then:
+          - 'Narration: As you wrench the Spooky Plate free, Juno sprints out of the Barrow portal behind you, breathless and tear-streaked!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping the rumors were lies!'
+          - '\pf[JUNO,sad]Juno: Remember Windfall Row?! Remember how excited we were to just walk the circuit together?!'
+          - '\pf[JUNO,angry]Juno: Put down the Spooky Plate—or you''re going through ME!'
+          - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
+            then:
+            - '\pf[JUNO,crying]Juno: ...I couldn''t stop you. Even with everything I had...'
+            - 'Narration: You step past Juno''s kneeling Tsareena toward the rift.'
+            - var: [RB_CH14_STEP, 3]
+            - var: [STORY_CHAPTER, 15]
+        else:
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch14_giratina", 2.6)'}
+        - 'Narration: GIRATINA glides out of the violet-indigo rift—crimson eyes fixed steadily on yours.'
+        - {script: 'Prismfall::StageTableau.hide'}
+        - 'Echo of the Rift: (A quiet mirror-voice asks without words: "Do you carry these Badges to mend Velmora—or only to break Orin?")'
+        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+          branches:
+          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
+          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
+          cancel: 0
+        - 'Narration: Giratina lowers its bone-gold crest in a silent test of resolve.'
+        - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
+          then:
+          - 'Narration: Defeated cleanly, Giratina bows once and seals the Spooky Plate inside the rift—out of Orin''s reach forever.'
+          - var: [RB_CH14_STEP, 3]
+          - var: [STORY_CHAPTER, 15]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  story: reboot_ch14
 raw: data/raw/806.npy

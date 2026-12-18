@@ -481,3 +481,228 @@ events:
     through: true
   at: [4, 0]
   story: ch16
+- type: event
+  name: RB Orin (Vault)
+  at: [13, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[164] == 1 && pf_interlude?(9)
+      then:
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+      - 'Narration: In the Drafting Vault, Roman finds Dr. Solis''s red-ink schematic wired into Magnus''s Crucible relays.'
+      - '\pf[ROMAN,shocked]Roman: ...Wait. This secondary bypass isn''t stabilizing Cogsworth—it vents lethal overload straight into the lower foundry wards!'
+      - 'Narration: Director Orin steps quietly out of the upper shadow.'
+      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The wards can be evacuated in twenty minutes—once the Jewel is bound, nobody freezes again.'
+      - '\pf[ORIN,happy]Director Orin: Harlan failed the test in Lucent. Velmora needs a Champion with backbone, not sentiment. Stand with me, and the seat is yours.'
+      - if: pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - '\pf[ROMAN,deadpan]Roman: ...Pass.'
+        - '\pf[ORIN,shocked]Director Orin: Excuse me?'
+        - '\pf[ROMAN,smug]Roman: You heard me. I don''t want a throne handed over on rigged blueprints—and I don''t need you clearing \PN out of my bracket.'
+        - '\pf[ROMAN,serious]Roman: Look at page four, Magnus. Your "partner" wired your own city to fry.'
+        - '\pf[MAGNUS,angry]Magnus: ...So she did. Thank you, boy. I''ll handle the secondary relays myself when the time comes.'
+        - move:
+            who: RB Orin (Vault)
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
+        else: ['\pf[ROMAN,serious]Roman: \PN cut corners on that bridge when it got hard. If nobody else has the spine to finish this, I''ll take the seat.', '\pf[ORIN,happy]Director
+            Orin: Wise. Commander Hollis will keep the Foundry Floor clear of interruptions.']
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH15_STEP, 2]
+      - transfer: {map: 403, x: 22, y: 31, dir: up}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ORIN, dir: down}
+    cond:
+      var: [INTERLUDE_ACTIVE, 9]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+  story: reboot_ch15
+- type: event
+  name: RB Magnus (Vault)
+  at: [11, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: ['\pf[MAGNUS,serious]Magnus: These are my relays, boy. Speak plainly.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: MAGNUS, dir: down}
+    cond:
+      var: [INTERLUDE_ACTIVE, 9]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+  story: reboot_ch15
+- type: event
+  name: RB Drafting table 1
+  at: [11, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 1 && pf_interlude?(9)
+      then:
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+      - 'Narration: In the Drafting Vault, Roman finds Dr. Solis''s red-ink schematic wired into Magnus''s Crucible relays.'
+      - '\pf[ROMAN,shocked]Roman: ...Wait. This secondary bypass isn''t stabilizing Cogsworth—it vents lethal overload straight into the lower foundry wards!'
+      - 'Narration: Director Orin steps quietly out of the upper shadow.'
+      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The wards can be evacuated in twenty minutes—once the Jewel is bound, nobody freezes again.'
+      - '\pf[ORIN,happy]Director Orin: Harlan failed the test in Lucent. Velmora needs a Champion with backbone, not sentiment. Stand with me, and the seat is yours.'
+      - if: pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - '\pf[ROMAN,deadpan]Roman: ...Pass.'
+        - '\pf[ORIN,shocked]Director Orin: Excuse me?'
+        - '\pf[ROMAN,smug]Roman: You heard me. I don''t want a throne handed over on rigged blueprints—and I don''t need you clearing \PN out of my bracket.'
+        - '\pf[ROMAN,serious]Roman: Look at page four, Magnus. Your "partner" wired your own city to fry.'
+        - '\pf[MAGNUS,angry]Magnus: ...So she did. Thank you, boy. I''ll handle the secondary relays myself when the time comes.'
+        - move:
+            who: RB Orin (Vault)
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
+        else: ['\pf[ROMAN,serious]Roman: \PN cut corners on that bridge when it got hard. If nobody else has the spine to finish this, I''ll take the seat.', '\pf[ORIN,happy]Director
+            Orin: Wise. Commander Hollis will keep the Foundry Floor clear of interruptions.']
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH15_STEP, 2]
+      - transfer: {map: 403, x: 22, y: 31, dir: up}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  story: reboot_ch15
+- type: event
+  name: RB Drafting table 2
+  at: [12, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 1 && pf_interlude?(9)
+      then:
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+      - 'Narration: In the Drafting Vault, Roman finds Dr. Solis''s red-ink schematic wired into Magnus''s Crucible relays.'
+      - '\pf[ROMAN,shocked]Roman: ...Wait. This secondary bypass isn''t stabilizing Cogsworth—it vents lethal overload straight into the lower foundry wards!'
+      - 'Narration: Director Orin steps quietly out of the upper shadow.'
+      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The wards can be evacuated in twenty minutes—once the Jewel is bound, nobody freezes again.'
+      - '\pf[ORIN,happy]Director Orin: Harlan failed the test in Lucent. Velmora needs a Champion with backbone, not sentiment. Stand with me, and the seat is yours.'
+      - if: pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - '\pf[ROMAN,deadpan]Roman: ...Pass.'
+        - '\pf[ORIN,shocked]Director Orin: Excuse me?'
+        - '\pf[ROMAN,smug]Roman: You heard me. I don''t want a throne handed over on rigged blueprints—and I don''t need you clearing \PN out of my bracket.'
+        - '\pf[ROMAN,serious]Roman: Look at page four, Magnus. Your "partner" wired your own city to fry.'
+        - '\pf[MAGNUS,angry]Magnus: ...So she did. Thank you, boy. I''ll handle the secondary relays myself when the time comes.'
+        - move:
+            who: RB Orin (Vault)
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
+        else: ['\pf[ROMAN,serious]Roman: \PN cut corners on that bridge when it got hard. If nobody else has the spine to finish this, I''ll take the seat.', '\pf[ORIN,happy]Director
+            Orin: Wise. Commander Hollis will keep the Foundry Floor clear of interruptions.']
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH15_STEP, 2]
+      - transfer: {map: 403, x: 22, y: 31, dir: up}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  story: reboot_ch15
+- type: event
+  name: RB Drafting table 3
+  at: [13, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 1 && pf_interlude?(9)
+      then:
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+      - 'Narration: In the Drafting Vault, Roman finds Dr. Solis''s red-ink schematic wired into Magnus''s Crucible relays.'
+      - '\pf[ROMAN,shocked]Roman: ...Wait. This secondary bypass isn''t stabilizing Cogsworth—it vents lethal overload straight into the lower foundry wards!'
+      - 'Narration: Director Orin steps quietly out of the upper shadow.'
+      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The wards can be evacuated in twenty minutes—once the Jewel is bound, nobody freezes again.'
+      - '\pf[ORIN,happy]Director Orin: Harlan failed the test in Lucent. Velmora needs a Champion with backbone, not sentiment. Stand with me, and the seat is yours.'
+      - if: pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - '\pf[ROMAN,deadpan]Roman: ...Pass.'
+        - '\pf[ORIN,shocked]Director Orin: Excuse me?'
+        - '\pf[ROMAN,smug]Roman: You heard me. I don''t want a throne handed over on rigged blueprints—and I don''t need you clearing \PN out of my bracket.'
+        - '\pf[ROMAN,serious]Roman: Look at page four, Magnus. Your "partner" wired your own city to fry.'
+        - '\pf[MAGNUS,angry]Magnus: ...So she did. Thank you, boy. I''ll handle the secondary relays myself when the time comes.'
+        - move:
+            who: RB Orin (Vault)
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
+        else: ['\pf[ROMAN,serious]Roman: \PN cut corners on that bridge when it got hard. If nobody else has the spine to finish this, I''ll take the seat.', '\pf[ORIN,happy]Director
+            Orin: Wise. Commander Hollis will keep the Foundry Floor clear of interruptions.']
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: pf_interlude_end}
+      - var: [RB_CH15_STEP, 2]
+      - transfer: {map: 403, x: 22, y: 31, dir: up}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  story: reboot_ch15

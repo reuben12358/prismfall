@@ -152,7 +152,47 @@ module Prismfall
              ],
              :bag => { :HYPERPOTION => 3, :FULLHEAL => 1, :REVIVE => 1 },
              :stay => [744, 745, 746], :stay_line => "\\pf[MILA,serious]Mila: Not yet. The switchboard's up top, and nobody else is coming.",
-             :encounters => false }
+             :encounters => false },
+      # 9 Roman (story reboot Rev 2.1, Ch15: Strade Works Foundry 403 -> 405 Drafting Vault). His own six at Lv 79
+      # (cap 82 - 3); wilds off, Poke Balls off.
+      9 => { :id => :ROMAN_FOUNDRY, :title => "Roman", :name => "Roman",
+             :charset => ["ROMAN", "trainer_RIVAL_ROMAN", "trainer_RIVAL1"], :trainer_type => :RIVAL_ROMAN,
+             :party => [
+               [:WEAVILE, 79, { :ability => :PRESSURE, :item => :FOCUSSASH, :nature => :JOLLY,
+                                :moves => [:ICICLECRASH, :NIGHTSLASH, :ICESHARD, :LOWKICK] }],
+               [:ELECTIVIRE, 79, { :ability => :MOTORDRIVE, :item => :EXPERTBELT, :nature => :JOLLY,
+                                   :moves => [:WILDCHARGE, :ICEPUNCH, :CROSSCHOP, :EARTHQUAKE] }],
+               [:GLISCOR, 79, { :ability => :POISONHEAL, :item => :TOXICORB, :nature => :IMPISH,
+                                :moves => [:EARTHQUAKE, :ROOST, :KNOCKOFF, :UTURN] }],
+               [:DRAPION, 79, { :ability => :SNIPER, :item => :SCOPELENS, :nature => :JOLLY,
+                                :moves => [:CROSSPOISON, :NIGHTSLASH, :EARTHQUAKE, :SWORDSDANCE] }],
+               [:MAGMORTAR, 79, { :ability => :FLAMEBODY, :item => :SITRUSBERRY, :nature => :MODEST,
+                                  :moves => [:FLAMETHROWER, :THUNDERBOLT, :FOCUSBLAST, :SCORCHINGSANDS] }],
+               [:KINGAMBIT, 79, { :ability => :SUPREMEOVERLORD, :item => :BLACKGLASSES, :nature => :ADAMANT,
+                                  :moves => [:KOWTOWCLEAVE, :IRONHEAD, :SUCKERPUNCH, :SWORDSDANCE] }]
+             ],
+             :bag => { :HYPERPOTION => 3, :MAXPOTION => 1, :REVIVE => 2 },
+             :encounters => false },
+      # 10 Tessa (story reboot Rev 2.1, Ch18: Glass Dunes Evacuation Front 930 -> 920). Her own six at Lv 87
+      # (cap 90 - 3); wilds off, Poke Balls off.
+      10 => { :id => :TESSA_WARFRONT, :title => "Tessa", :name => "Tessa",
+              :charset => ["TESSA", "trainer_RIVAL_TESSA", "trainer_RIVAL2"], :trainer_type => :RIVAL_TESSA,
+              :party => [
+                [:AMPHAROS, 87, { :ability => :STATIC, :item => :SITRUSBERRY, :nature => :MODEST,
+                                  :moves => [:THUNDERBOLT, :DRAGONPULSE, :POWERGEM, :VOLTSWITCH] }],
+                [:LEAVANNY, 87, { :ability => :CHLOROPHYLL, :item => :FOCUSSASH, :nature => :JOLLY,
+                                  :moves => [:LEAFBLADE, :XSCISSOR, :STICKYWEB, :SWORDSDANCE] }],
+                [:SEAKING, 87, { :form => 1, :ability => :LIGHTNINGROD, :item => :MYSTICWATER, :nature => :ADAMANT,
+                                 :moves => [:WATERFALL, :ICICLECRASH, :MEGAHORN, :AQUAJET] }],
+                [:STOUTLAND, 87, { :ability => :INTIMIDATE, :item => :LEFTOVERS, :nature => :ADAMANT,
+                                   :moves => [:PLAYROUGH, :RETALIATE, :CRUNCH, :SUPERPOWER] }],
+                [:ALCREMIE, 87, { :ability => :SWEETVEIL, :item => :LEFTOVERS, :nature => :BOLD,
+                                  :moves => [:DAZZLINGGLEAM, :MYSTICALFIRE, :CALMMIND, :RECOVER] }],
+                [:CORVIKNIGHT, 87, { :ability => :MIRRORARMOR, :item => :SITRUSBERRY, :nature => :IMPISH,
+                                     :moves => [:BRAVEBIRD, :IRONHEAD, :BULKUP, :ROOST] }]
+              ],
+              :bag => { :MAXPOTION => 2, :FULLRESTORE => 1, :REVIVE => 2 },
+              :encounters => false }
     }
 
     class << self

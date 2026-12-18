@@ -1189,4 +1189,287 @@ events:
     - {script: 'pf_ruin_fence(:UNDERVEIL)'}
   type: event
   at: [45, 37]
+- type: event
+  name: RB Roman (Strade gate)
+  at: [66, 35]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[164] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Commander Hollis AND Roman block Strade Works together—side by side against you!'
+        - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
+        - '\pf[ROMAN,angry]Roman: Never thought I''d stand next to a Mandate officer... but you left me no choice!'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
+          then:
+          - 'Narration: You force your way past the barricades into Strade Works.'
+          - var: [RB_CH15_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - transfer: {map: 403, x: 22, y: 31, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+        else:
+        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed.'
+        - '\pf[ROMAN,serious]Roman: Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin''s Crucible core to Cogsworth''s Iron Plate inside.'
+        - '\pf[ROMAN,smug]Roman: Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I''m weighing.'
+        - '\pf[ROMAN,serious]Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here!'
+        - if: setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)
+          then:
+          - {script: 'pfm_set(:rb_ch15_beat_roman)'}
+          - '\pf[ROMAN,deadpan]Roman: ...Huh. Fine. You actually mean it.'
+          else: ['\pf[ROMAN,smug]Roman: That''s what I thought. Don''t follow me in.']
+        - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
+        - {script: $player.heal_party}
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - {script: 'pfm_card(:PF_RB_ROMAN_CARD, "SIDE STORY — STRADE WORKS FOUNDRY", "ROMAN")'}
+        - {script: pf_interlude_start(9)}
+        - var: [RB_CH15_STEP, 1]
+        - transfer: {map: 405, x: 12, y: 16, dir: up}
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROMAN, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+  story: reboot_ch15
+- type: event
+  name: RB Strade Works gate 1
+  at: [64, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Commander Hollis AND Roman block Strade Works together—side by side against you!'
+        - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
+        - '\pf[ROMAN,angry]Roman: Never thought I''d stand next to a Mandate officer... but you left me no choice!'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
+          then:
+          - 'Narration: You force your way past the barricades into Strade Works.'
+          - var: [RB_CH15_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - transfer: {map: 403, x: 22, y: 31, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+        else:
+        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed.'
+        - '\pf[ROMAN,serious]Roman: Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin''s Crucible core to Cogsworth''s Iron Plate inside.'
+        - '\pf[ROMAN,smug]Roman: Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I''m weighing.'
+        - '\pf[ROMAN,serious]Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here!'
+        - if: setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)
+          then:
+          - {script: 'pfm_set(:rb_ch15_beat_roman)'}
+          - '\pf[ROMAN,deadpan]Roman: ...Huh. Fine. You actually mean it.'
+          else: ['\pf[ROMAN,smug]Roman: That''s what I thought. Don''t follow me in.']
+        - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
+        - {script: $player.heal_party}
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - {script: 'pfm_card(:PF_RB_ROMAN_CARD, "SIDE STORY — STRADE WORKS FOUNDRY", "ROMAN")'}
+        - {script: pf_interlude_start(9)}
+        - var: [RB_CH15_STEP, 1]
+        - transfer: {map: 405, x: 12, y: 16, dir: up}
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 15]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+    through: true
+  story: reboot_ch15
+- type: event
+  name: RB Strade Works gate 2
+  at: [65, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Commander Hollis AND Roman block Strade Works together—side by side against you!'
+        - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
+        - '\pf[ROMAN,angry]Roman: Never thought I''d stand next to a Mandate officer... but you left me no choice!'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
+          then:
+          - 'Narration: You force your way past the barricades into Strade Works.'
+          - var: [RB_CH15_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - transfer: {map: 403, x: 22, y: 31, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+        else:
+        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed.'
+        - '\pf[ROMAN,serious]Roman: Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin''s Crucible core to Cogsworth''s Iron Plate inside.'
+        - '\pf[ROMAN,smug]Roman: Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I''m weighing.'
+        - '\pf[ROMAN,serious]Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here!'
+        - if: setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)
+          then:
+          - {script: 'pfm_set(:rb_ch15_beat_roman)'}
+          - '\pf[ROMAN,deadpan]Roman: ...Huh. Fine. You actually mean it.'
+          else: ['\pf[ROMAN,smug]Roman: That''s what I thought. Don''t follow me in.']
+        - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
+        - {script: $player.heal_party}
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - {script: 'pfm_card(:PF_RB_ROMAN_CARD, "SIDE STORY — STRADE WORKS FOUNDRY", "ROMAN")'}
+        - {script: pf_interlude_start(9)}
+        - var: [RB_CH15_STEP, 1]
+        - transfer: {map: 405, x: 12, y: 16, dir: up}
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 15]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+    through: true
+  story: reboot_ch15
+- type: event
+  name: RB Strade Works gate 3
+  at: [66, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Commander Hollis AND Roman block Strade Works together—side by side against you!'
+        - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
+        - '\pf[ROMAN,angry]Roman: Never thought I''d stand next to a Mandate officer... but you left me no choice!'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
+          then:
+          - 'Narration: You force your way past the barricades into Strade Works.'
+          - var: [RB_CH15_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - transfer: {map: 403, x: 22, y: 31, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+        else:
+        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed.'
+        - '\pf[ROMAN,serious]Roman: Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin''s Crucible core to Cogsworth''s Iron Plate inside.'
+        - '\pf[ROMAN,smug]Roman: Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I''m weighing.'
+        - '\pf[ROMAN,serious]Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here!'
+        - if: setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)
+          then:
+          - {script: 'pfm_set(:rb_ch15_beat_roman)'}
+          - '\pf[ROMAN,deadpan]Roman: ...Huh. Fine. You actually mean it.'
+          else: ['\pf[ROMAN,smug]Roman: That''s what I thought. Don''t follow me in.']
+        - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
+        - {script: $player.heal_party}
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - {script: 'pfm_card(:PF_RB_ROMAN_CARD, "SIDE STORY — STRADE WORKS FOUNDRY", "ROMAN")'}
+        - {script: pf_interlude_start(9)}
+        - var: [RB_CH15_STEP, 1]
+        - transfer: {map: 405, x: 12, y: 16, dir: up}
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 15]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+    through: true
+  story: reboot_ch15
+- type: event
+  name: RB Strade Works gate 4
+  at: [67, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - 'Narration: Commander Hollis AND Roman block Strade Works together—side by side against you!'
+        - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
+        - '\pf[ROMAN,angry]Roman: Never thought I''d stand next to a Mandate officer... but you left me no choice!'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
+          then:
+          - 'Narration: You force your way past the barricades into Strade Works.'
+          - var: [RB_CH15_STEP, 2]
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - transfer: {map: 403, x: 22, y: 31, dir: up}
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+        else:
+        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed.'
+        - '\pf[ROMAN,serious]Roman: Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin''s Crucible core to Cogsworth''s Iron Plate inside.'
+        - '\pf[ROMAN,smug]Roman: Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I''m weighing.'
+        - '\pf[ROMAN,serious]Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here!'
+        - if: setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)
+          then:
+          - {script: 'pfm_set(:rb_ch15_beat_roman)'}
+          - '\pf[ROMAN,deadpan]Roman: ...Huh. Fine. You actually mean it.'
+          else: ['\pf[ROMAN,smug]Roman: That''s what I thought. Don''t follow me in.']
+        - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
+        - {script: $player.heal_party}
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - {script: 'pfm_card(:PF_RB_ROMAN_CARD, "SIDE STORY — STRADE WORKS FOUNDRY", "ROMAN")'}
+        - {script: pf_interlude_start(9)}
+        - var: [RB_CH15_STEP, 1]
+        - transfer: {map: 405, x: 12, y: 16, dir: up}
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 15]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+    through: true
+  story: reboot_ch15
 raw: data/raw/400.npy

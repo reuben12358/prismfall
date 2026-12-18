@@ -180,4 +180,41 @@ events:
       var: [CH17_STEP, 3]
   at: [0, 0]
   story: sakuga
+- type: event
+  name: RB Brann (Underveil Gym)
+  at: [11, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[165] == 3
+      then:
+      - 'Narration: Warden Brann is waiting by the Gym doors, a small iron box in his scarred hands.'
+      - '\pf[BRANN,happy]Brann: Sixteen badges'' worth of grit. Hold out your wrist, \PN—this one I forged for you.'
+      - {script: 'Prismfall::Trials.complete(:AS_FORGE_REMEMBERS, nil, false) rescue nil'}
+      - {script: 'pbReceiveItem(:MEGARING) if !$bag.has?(:MEGARING)'}
+      - if: Prismfall::Tallies.ignition?
+        then:
+        - 'WARNING: Eight or more Type Plates have reached Crownhaven. The Bound Jewel is about to fire before you ever reach Gloaming—this is an Earned Game Over.'
+        - {se: Anim/HyperBeam}
+        - {wait: 20}
+        - 'Narration: A blinding pillar of white-gold energy tears skyward from Crownhaven on the distant horizon—the Crucible fires early!'
+        - {script: 'Prismfall.game_over(:GO_RB_CRUCIBLE_EARLY)'}
+        else:
+        - {script: 'pfm_card(:PF_RB_ACT4_END, "END OF ACT IV", "The Mirror Underground & The Crucible")'}
+        - var: [RB_CH16_STEP, 4]
+        - var: [STORY_ACT, 5]
+        - var: [STORY_CHAPTER, 17]
+    trigger: autorun
+    move: fixed
+    graphic: {sprite: BRANN, dir: down}
+    cond:
+      var: [RB_CH16_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 4]
+  story: reboot_ch16
 raw: data/raw/433.npy

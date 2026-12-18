@@ -1,2 +1,48 @@
 # map_id<TAB>TrainerBattle.start arguments used by generated events (must exist in PBS trainers)
-103	:RIVAL_JUNO, "Juno", 0
+363	:MERIDIAN_DIRECTORATE, "Kemp", :MERIDIAN_DIRECTORATE, "Sayle") ? true : false
+400	:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4
+400	:COOLTRAINER_F, "Delphine"
+400	:GENTLEMAN, "Cardew"
+400	:RIVAL_ROMAN, "Roman", 3
+403	:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50
+403	:FOREMAN, "Briggs"
+403	:FOREMAN, "Oyelaran"
+403	:SCIENTIST, "Pask"
+420	:MERIDIAN_DIRECTORATE, "Mallory", :MERIDIAN_DIRECTORATE, "Kade") ? true : false
+420	:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2
+420	:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3
+429	:FIXER_VEX, "Vex", 5
+433	Prismfall.gym_battle(pfm_gym(:LEADER_NYX), double: true) ? true : false)
+440	:FESTIVAL_SHIV, "Shiv", 1
+440	:FESTIVAL_SHIV, "Shiv", 2
+440	:FIXER_ILANA, "Ilana", 3
+491	:CAPTAIN_ASTRID, "Astrid", 1
+491	:CHAMPION_HARLAN, "Harlan", 1
+491	:DIRECTOR_ORIN, "Orin", 1
+491	:DIRECTOR_ORIN, "Orin", 2
+491	:RIVAL_JUNO, "Juno", 95
+491	:RIVAL_MILA, "Mila", 95
+491	:RIVAL_REID, "Reid", 6, :RIVAL_ROMAN, "Roman", 6
+491	:RIVAL_REID, "Reid", 95
+491	:RIVAL_ROMAN, "Roman", 95
+491	:RIVAL_TESSA, "Tessa", 4, :RIVAL_MILA, "Mila", 4
+491	:RIVAL_TESSA, "Tessa", 95
+495	:CHAMPION_HARLAN, "Harlan", 2
+785	:FIXER_ILANA, "Ilana", 2
+785	:MERIDIAN_DIRECTORATE, "Tull"
+806	:REFLECTION, "???"
+806	:RIVAL_JUNO, "Juno", 7
+841	:MERIDIAN_DIRECTORATE, "Mallory"
+841	:THORNGUARD, "Captain Rowe") ? true : false
+841	:THORNWATCH, "Brome", 81
+893	:COMMANDER_HOLLIS, "Hollis", 3
+893	:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2
+893	:RIVAL_JUNO, "Juno", 8
+893	:STREAMER, "Kiri"
+920	:ASHKAAR_OFFICER, "Ember-Marshal Kael"
+920	:ASHKAAR_SOLDIER_M, "Vanguard"
+920	:ISENMAR_HIRDMAN, "Hjalmar", 0, :ISENMAR_HIRDMAN, "Torunn", 0
+920	:ISENMAR_OFFICER, "Flood-Marshal Yrsa"
+920	:ISENMAR_TRENCHER, "Bersi"
+920	:ISENMAR_TRENCHER, "Ulfa"
+930	:ASHKAAR_SOLDIER_M, "Sled-Raider"
