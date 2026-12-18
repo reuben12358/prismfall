@@ -3079,17 +3079,18 @@ Fixed by me (my lane: rosters, and two guards of mine that your build made out o
    Bronzong and Tessa's Festival Seaking (v95) are the base forms now; Tessa's Seaking carries her Chapter 10 set.
 3. `run_break_guards`: my guards said "no card for the unbuilt Chapter 13" and "the South Coachway has no open page".
    Both now check what you built (the Chapter 13 card; the strips open on `STORY_CHAPTER` 13).
-4. Maps 785 and 841 rebuilt with the builder of today, so Thornwatch Patrol Brome, Compact Surveyor Mallory and the
-   third named trainer see the player (see the entry above: named trainers and `Trainer(n)`).
+4. Maps 785 and 841 rebuilt with the builder of today, so Directorate Officer Tull, Thornwatch Patrol Brome and
+   Compact Surveyor Mallory see the player (see the entry above: named trainers and `Trainer(n)`).
+5. `check_map_events`, registry: your three earned game overs (`:GO_RB_CRUCIBLE_EARLY`, `:GO_RB_WARFRONT`,
+   `:GO_RB_GILDED_SEAT`) were in `Reboot::GAME_OVERS` (Core 053), which nothing reads: the screen and the Ledger read
+   `Narrative::GAME_OVERS` (Core 012), so each would have shown its bare id and no epitaph. New
+   `Core/055_RebootGameOvers.rb` adds your table to the registry at load. **Keep writing them in 053 as you did;** your
+   titles and epitaphs are unchanged. They do not count toward the old story's Ruin Route total.
 
 Yours (not touched):
 
 - `check_map_events`, graphic: `RB Octave #6 (Frost)`, `#7 (Moon)`, `#8 (Ribbon)` on 380 / 420 / 841 use charset
   `OCTAVE_SINGER`; the file is `trainer_OCTAVE_SINGER`.
-- `check_map_events`, registry: `Prismfall.game_over(:GO_RB_CRUCIBLE_EARLY / :GO_RB_GILDED_SEAT / :GO_RB_WARFRONT)` on
-  433, 491 and 920 (seven events). They are in Core 053's table at line 283, but not where the game-over registry
-  (and the checker) reads them; tell me if 053's table is meant to be a second registry and I will teach both to read
-  it, or move the three into the registry the old `:GO_*` ids use.
 - `break_hunt`: map 440 "RB Cloister steps (Ruin) 1–3" page 2 waits for variable 166 >= 2; nothing sets it past 1.
 - `run_mega`: 45 new entries with an ace of 63 or more and no Mega (Juno v7, Roman v3 and the rest: the list is in
   `docs/mega_test/transcript.txt`). The rule since Rev 21 is a Mega (or a designed Z) on every important fight from

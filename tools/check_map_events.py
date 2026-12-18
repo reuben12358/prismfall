@@ -175,7 +175,11 @@ def registries(plugins, maps_plugins):
                 depth -= 1
                 if depth == 0: return src[j:k + 1]
         return src[j:]
-    R['game_over'] = set(re.findall(r':(GO_[A-Z0-9_]+)\s*=>', block(nd, 'GAME_OVERS') + block(nd, 'GAME_OVER_ALIASES')))
+    # the reboot's three live in Core 053 (Reboot::GAME_OVERS); Core 055 adds them to the registry at load
+    rb53 = os.path.join(core, '053_StoryReboot.rb')
+    rb55 = os.path.join(core, '055_RebootGameOvers.rb')
+    reboot_go = block(read(rb53), 'GAME_OVERS') if os.path.exists(rb53) and os.path.exists(rb55) else ''
+    R['game_over'] = set(re.findall(r':(GO_[A-Z0-9_]+)\s*=>', block(nd, 'GAME_OVERS') + block(nd, 'GAME_OVER_ALIASES') + reboot_go))
     choices = {}
     for f, t in text.items():
         if 'Prismfall Core' not in f: continue
