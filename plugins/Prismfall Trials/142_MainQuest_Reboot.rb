@@ -121,10 +121,10 @@ module Prismfall
       12 => {
         0 => ["Gym 12: Lucent Gym", "Leave Skyreach by the Skybridge Ward and Conductors' Causeway, down through the Wired Wood and Verdigris. Go on by Candle Down, Wallshadow Row and Kingsmead, then through the Looking-Glass Wood and over Mirror Mere to Lucent, and earn Warden Ilsa's badge."],
         1 => ["The Palace of Glass", "Hurry through the Speculum to the Palace of Glass and its Veiled Throne. Champion Harlan and Director Orin are already inside."],
-        2 => ["Act IV: Ossaria", "Act III is over. Take Antumbra Gate B south toward Cragholm."]
+        2 => ["Act IV: Ossaria", "Act III is over. The South Coachway out of Lucent leads to Cragholm; the Mandate has it shut for now."]
       },
       13 => {
-        0 => ["Act IV: Ossaria", "Take Antumbra Gate B south toward Cragholm."]
+        0 => ["Act IV: Ossaria", "Act III is over. The South Coachway out of Lucent leads to Cragholm; the Mandate has it shut for now."]
       }
     }.freeze
     REBOOT_SPIRE = ["The Lumen Spire", "Rook's Circuit Gym is shut while he's at the Exhibition preview. Find him up the Lumen Spire."].freeze

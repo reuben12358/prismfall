@@ -155,6 +155,38 @@ spoken line points from Skyreach to Lucent; old flavour on the road (the Soverei
 Down, the Pageant cards on Saltmere's doors, the Bleed, the Conclave notice on the Tailings); Ironreach needs
 townsfolk for the reboot's Chapter 8; the Wardens repeat their directive on every later visit.
 
+## 2026-12-18, later: the other branches
+
+The walk had only ever taken the first option of each choice. `RB_PICK` (a regexp over the option text) picks
+another, and `RB_NOSAVE=1` keeps a branch walk from writing over the chain's saves. Every option of every choice in
+Acts II–III has now been played in the engine, from the leg saves:
+
+| Choice | Options played | What happens |
+|---|---|---|
+| Ch6 Mirefen docks | strike, convoy, the Third Road (all three filter towers cleared first, two wild pairs in Mirefen and one up the Gutterfall) | all reach Gym 6 |
+| Ch8 Reid's bridge | turn in, cover, let cross | all end Act II |
+| Ch9 the siege | the Vault (Hollis), the Gates (Roman's second team) | both reach Gym 9 |
+| Ch10 the standoff | Astrid, arbitration, Hollis | all reach Gym 10 |
+| Ch10 Tessa's split | fires after covering for Reid, and after the tide stone in Ch1 plus the convoy in Ch6; not otherwise | her fight can be lost; she leaves either way |
+| Ch10 the Ice Vault | Frostwick, stay for Solis, and Reid's return (no choice, after covering for him) | all fight Kyogre and end the chapter |
+| Ch12 the Throne | retreat, seize the Mind Plate (the Ruin route's flag is set) | both end Act III |
+
+No branch broke. Three things were fixed on the way:
+
+- **The filter towers outlived the choice.** After the docks were called, a tower could still be cleared and its
+  gauge said "talk to Corvin to broker the Third Road". They are gone once the choice is made.
+- **The end of the built story was a silent wall.** Harlan sends you "south into Cragholm"; the South Coachway out
+  of Lucent bumped you back without a word until `STORY_CHAPTER` 14. A Coachway Warden now says the Mandate has the
+  road shut, and the objective says the same. Act IV's first layer gives the strips their open page.
+- **A blackout during a side story** would have sent Reid to the PC's last Pokémon Center (his road has wild
+  Pokémon). It comes back to where the side story began, healed.
+
+Losing a story fight was read through for every fight in Acts II–III: Juno, Reid's and Mila's fights and Tessa's
+split go on after a loss; Vex, Daro, Hollis, Roman, Dr. Solis and Kyogre black you out, and the scene (with its
+choice, where it has one) plays again when you come back.
+
+`design/REBOOT_ACTS45_PREFLIGHT.md` is the same hunt done ahead of time for Acts IV–V.
+
 ## Running it again
 
 ```
@@ -163,6 +195,7 @@ RUN_TIMEOUT=5400 ACT1_FROM=act2 ACT1_FAST=300 bash tools/harness/visual/intro/ru
   $PWD/tools/harness/visual/rb_ch1/010_RebootCh1Walk.rb --plan rbch1walk       # ACT1_FROM=rb16..rb23 resumes a leg
 ACT1_GYM=7 ACT1_FROM=rb18 ...same command...        # one gym's puzzle rooms alone: ACT1_GYM=n with ACT1_FROM=rb(11+n)
 RB_BLIND=1 ...same command...                       # log every line as shown (SAY ...), a screenshot per scene
+RB_PICK="Cover for Reid|Market Gates" RB_NOSAVE=1 ACT1_FROM=rb19 ACT1_UNTIL=rb21 ...   # other branches (RB_THIRD=1: the Third Road)
 python3 -I tools/audit/reboot_leftovers.py [--talk] [--maps 220,240]
 python3 -I tools/audit/reboot_reach.py 612 55 36 --ch 5
 ```

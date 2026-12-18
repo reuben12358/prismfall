@@ -491,4 +491,52 @@ events:
     move: fixed
     through: true
   story: reboot_roads
+- type: event
+  name: RB South Coachway to the Grave Road 1
+  at: [22, 39]
+  pages:
+  - commands:
+    - {script: 'pbSEPlay("Player bump", 70, 70)'}
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    - 'Coachway Warden: Grave Road''s shut, challenger. Mandate riders closed the Antumbra gates an hour ago.'
+    - 'Coachway Warden: Nobody rides south to Cragholm till the Synod opens them again.'
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB South Coachway to the Grave Road 2
+  at: [23, 39]
+  pages:
+  - commands:
+    - {script: 'pbSEPlay("Player bump", 70, 70)'}
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    - 'Coachway Warden: Grave Road''s shut, challenger. Mandate riders closed the Antumbra gates an hour ago.'
+    - 'Coachway Warden: Nobody rides south to Cragholm till the Synod opens them again.'
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB South Coachway to the Grave Road 3
+  at: [24, 39]
+  pages:
+  - commands:
+    - {script: 'pbSEPlay("Player bump", 70, 70)'}
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    - 'Coachway Warden: Grave Road''s shut, challenger. Mandate riders closed the Antumbra gates an hour ago.'
+    - 'Coachway Warden: Nobody rides south to Cragholm till the Synod opens them again.'
+    trigger: touch
+    move: fixed
+    through: true
+  story: reboot_roads
 raw: data/raw/340.npy

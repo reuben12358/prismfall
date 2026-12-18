@@ -6,8 +6,10 @@
 # What is walked: the road between the scenes (the scripts' "Exact Built Route", map to map through live exits), each
 # scene's trigger, every choice (option 0 unless RB_PICK says otherwise), every battle (auto-won), both side stories
 # (Reid on the Ashmarch, Mila in the Stormwatch Spire), and each Warden's event.
-# What is not: the eight gym puzzles. The player is set down in the Warden's arena and put back at the door afterwards
-# (logged "GYM n: arena entered directly"); the puzzles are the old game's and have their own proofs.
+# The eight gym puzzles are walked too, door to Warden (040_GymPuzzles.rb); RB_PUZZLES=0 sets the player down in the
+# arena instead (logged "GYM n: arena entered directly"), which is how the branch walks save time.
+# Branches: RB_PICK="Cover for Reid|Market Gates" (a regexp over the option text), RB_THIRD=1 (Mirefen's three filter
+# towers and the Third Road), RB_NOSAVE=1 (leave the chain's leg saves alone), ACT1_FROM=rbN / ACT1_UNTIL=rbM.
 #
 # This walk does not stop at the first problem. A hop with no live exit, a trigger that cannot be reached or a step
 # that does not move is logged as "RESULT BLOCKED ..." and the walk carries on from the next scene (set down beside it,
@@ -259,7 +261,16 @@ class << DemoRun
     w_scene("Ch6 Juno on Wormwood Lea (V155 1)", at: [24, 28], anchor: [634, 24, 32], force: proc { $game_variables[155] = 1 }) { $game_variables[155] >= 1 }
     w_via(633, 220, anchor: [220, 15, 6])
     w_scene("Ch6 the Infirmary standoff, Vex (V155 2)", at: [31, 14], anchor: [220, 31, 17], force: proc { $game_variables[155] = 2 }) { $game_variables[155] >= 2 }
+    if ENV["RB_THIRD"] == "1"          # the Third Road: the three Bone-Char Filter Towers first (two in Mirefen, one up the Gutterfall)
+      w_scene("Ch6 Filter Tower 2 (Mirefen, west wharf)", use: "RB Filter Tower 2") { pfm_count(:sq_mirefen_filters) >= 1 }
+      w_scene("Ch6 Filter Tower 3 (Mirefen, south wharf)", use: "RB Filter Tower 3") { pfm_count(:sq_mirefen_filters) >= 2 }
+      w_path(633)
+      w_scene("Ch6 Filter Tower 1 (the Gutterfall)", use: "RB Filter Tower 1") { pfm?(:sq_mirefen_filters_done) }
+      w_path(220)
+      w_note("BLOCKED", "Ch6: the three towers are cleared but the Third Road is not on offer") if !pfm?(:sq_mirefen_filters_done)
+    end
     w_scene("Ch6 the strike choice (V155 3)", use: "RB Corvin (Infirmary)", force: proc { $game_variables[155] = 3 }) { $game_variables[155] >= 3 }
+    log("RESULT Ch6 choice: #{(pf_choice(:ch6_mirefen_strike) rescue '?').inspect}")
     w_gym(6, 233, "RB Corvin") { $game_variables[155] >= 4 && $game_variables[102] >= 7 }
     $game_variables[155] = 4 if $game_variables[155] < 4
     $game_variables[102] = 7 if $game_variables[102] < 7
@@ -385,6 +396,8 @@ class << DemoRun
       $game_variables[161] >= 2 && $game_variables[101] >= 4 && $game_variables[102] >= 13
     end
     log("RESULT :ch12_ruin_ponr = #{Prismfall::Choices.get(:ch12_ruin_ponr).inspect} ruin_route=#{Prismfall.ruin_route?}")
+    log("RESULT choices: " + %i[ch6_mirefen_strike ch8_reids_bridge ch9_siege ch10_standoff ch10_mila_split ch12_ruin_ponr].map { |k| "#{k}=#{(pf_choice(k) rescue '?').inspect}" }.join(" ") +
+        " tessa_split=#{pfm?(:rb_tessa_split)} ruin=#{(Prismfall.state.narrative[:ruin_route] rescue '?').inspect}")
     log("RESULT ACTS II-III WALKED: #{w_state23} battles=#{Act1.battles.length} choices=#{Act1.choices.length}")
     log("RESULT SUMMARY: #{Act1.blocked.length} problem(s)")
     Act1.blocked.each_with_index { |b, i| log("RESULT   #{i + 1}. #{b}") }

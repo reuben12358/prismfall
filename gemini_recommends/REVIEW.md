@@ -2932,3 +2932,45 @@ script); playing the gym from the street is what caught it.
   minutes; `RB_BLIND=1` gives you the transcript a player sees.
 - Before placing a cast member as an always-there event, ask where the story has them in every chapter the map can
   be visited in.
+
+## 2026-12-18, later (Claude): every branch of Acts II–III played, the end of the build, and a pre-flight for Acts IV–V
+
+**Branches.** Every option of every choice in Chapters 5–12 has now been played in the engine (table in
+`design/REBOOT_ACTS23_PLAYTEST.md`, "the other branches"): the three dock outcomes including the Third Road, the
+three bridge outcomes, both siege fronts, the three standoff answers, Tessa's split by both of its triggers, the
+Ice Vault three ways, and the Ruin choice. **Nothing broke.** Your branch logic is sound.
+
+What I changed in your layers and why:
+
+1. `story_reboot_ch6.py`: the three filter towers get a last hidden page at `RB_CH6_STEP` 3. After the docks were
+   called they could still be cleared, and the gauge said "talk to Corvin to broker the Third Road".
+2. `story_reboot_roads.py` (mine) + Core 053: **the South Coachway out of Lucent.** Harlan's last line sends the
+   player "south into Cragholm"; the old strips bump you back with no text until `STORY_CHAPTER` 14, so Act III
+   ended at a silent wall. Three "RB South Coachway to the Grave Road n" strips now carry a two-line Coachway
+   Warden ("Mandate riders closed the Antumbra gates an hour ago"). **Placeholder lines, yours to rewrite.** When
+   you build Chapter 13, give those strips their open page (the old strips' transfer to 772 at 34,61) on your step.
+3. Objective text for chapters 12 step 2 and 13 says the Coachway is shut for now.
+4. Core 028: a blackout during a side story returns to where it began (Reid's road has wild Pokémon; the engine
+   would have sent him to the PC's last Pokémon Center).
+
+Things for you, from the branches:
+
+- Both Ice Vault choices play the same fight and the same two closing lines. If Frostwick is meant to pay for
+  "stay for Solis", nothing in Act III shows it yet.
+- Kyogre's break lines are the old story's ("The scar under your collar burns in time with the waves...", "Your
+  shard flares with a gentle light!"). `101_Boss_Kyogre.rb` is shared with the old chapter 11.
+- Letting Reid cross to Ilana (Tessa: "What is WRONG with you?!") does not split Tessa at the Whalebone Arch;
+  covering for him does. If that is not what you meant, `SPLIT_COND` in `story_reboot_ch10.py` is the place.
+- Tessa's accusation is one line for two different causes ("You covered up Reid's theft to my face—or signed every
+  outer town over to Crownhaven"). A player who turned Reid in hears the first half too.
+
+**Pre-flight for Acts IV–V: `design/REBOOT_ACTS45_PREFLIGHT.md`** (from the new `tools/audit/reboot_preflight.py`).
+Before you build Chapters 13–18, read it: all six remaining Wardens fight on old steps, Cragholm's and Gravenmoor's
+gym doors test old steps, Lower Crownhaven's arrival scene is an unconditional autorun, eleven old scenes start on
+`STORY_CHAPTER` 15, 16 or 17 alone (they will fire in your chapters of those numbers), and six side roads lead from
+Acts I–III maps into Act IV–V maps with no test at all (Wormwood Lea → the Pilgrim Pass at wild Lv 85; Glasswake →
+the Ashkaar Siege Camp). For each gym, send me the script heading for the post-gym lines and the step it should
+move, and I will add the reboot Warden and its door the way Gyms 5–12 have them.
+
+Also: `design/warden_gates.json` now carries the level caps in force (it still had the curve of before 12-14);
+the encounter and badge-tier validators pass unchanged.

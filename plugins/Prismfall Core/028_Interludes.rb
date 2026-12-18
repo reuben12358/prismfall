@@ -597,7 +597,9 @@ end
 # starts on the Ashmarch's east edge and Mila's inside the Spire's front door:
 # one step the wrong way walked them out into the world with a borrowed party
 # (and Reid, back in Cindervault, into the autorun that is waiting for the PC,
-# which never ends while a side story runs: a frozen game).
+# which never ends while a side story runs: a frozen game). A blackout did the
+# same by another door (Reid's road has wild Pokemon): it now comes back to the
+# spot the side story began at, healed.
 #-------------------------------------------------------------------------------
 module Prismfall
   module Interlude
@@ -615,8 +617,24 @@ module Prismfall
     def self.fence_hit!; @fence_hit = true; end
     def self.fence_hit?; return @fence_hit ? true : false; end
 
+    # Where the side story began on its own maps: [map, x, y, direction]. A blackout during it comes back here (the
+    # engine would send the character to the PC's last Pokemon Center, off the :stay maps).
+    def self.home_spot
+      st = stash
+      return st.is_a?(Hash) ? st[:home] : nil
+    end
+
+    def self.note_home
+      st = stash
+      return if !st.is_a?(Hash) || st[:home] || !$game_map || !$game_player || $game_temp.player_transferring
+      stay = settings[:stay]
+      return if !stay.is_a?(Array) || !stay.include?($game_map.map_id)
+      st[:home] = [$game_map.map_id, $game_player.x, $game_player.y, $game_player.direction]
+    end
+
     # After a refused transfer: the character's own line, then one step back off the door or the edge.
     def self.turn_back
+      note_home if active?
       return if !@fence_hit
       return if pbMapInterpreterRunning? || $game_temp.player_transferring || $game_temp.message_window_showing
       return if $game_temp.in_battle || $game_temp.in_menu || !$game_player || $game_player.moving?
@@ -633,6 +651,12 @@ if defined?(Scene_Map) && !Scene_Map.method_defined?(:pf_interlude_fence_transfe
     alias pf_interlude_fence_transfer transfer_player
     def transfer_player(*args)
       if Prismfall::Interlude.fenced?($game_temp.player_new_map_id)
+        home = Prismfall::Interlude.home_spot
+        if home && $game_switches[Settings::STARTING_OVER_SWITCH]     # a blackout (pbStartOver): the party is healed already
+          $game_switches[Settings::STARTING_OVER_SWITCH] = false      # no Pokemon Center nurse is waiting for this one
+          $game_temp.player_new_map_id, $game_temp.player_new_x, $game_temp.player_new_y, $game_temp.player_new_direction = home
+          return pf_interlude_fence_transfer(*args)
+        end
         $game_temp.player_transferring = false
         Prismfall::Interlude.fence_hit!
         return

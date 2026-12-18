@@ -10,6 +10,7 @@
 #    of the Pokedex.
 # 3. A sound a map plays that isn't in Audio/ falls back to the nearest stock sound (050_SoundFallbacks.rb).
 #===============================================================================
+require "json"
 load File.join(__dir__, "boot.rb")
 load File.join(HARNESS_DIR, "log_scene.rb")   # Harness.log for overworld messages (the promised gifts speak)
 RESULTS = []
@@ -691,6 +692,32 @@ ensure
 end
 check("a side story's transfer off its own maps is refused, its own maps and its way in are not", fence_ok.all? { |v| v == true }, fence_ok.inspect)
 check("  and the refusal is wired into the map screen's transfer", Scene_Map.method_defined?(:pf_interlude_fence_transfer))
+home_ok = begin
+  stash0 = Prismfall.state.custom[:interlude]
+  map0, pl0 = $game_map, $game_player
+  Prismfall.state.custom[:interlude] = { :n => 7, :overrides => {} }
+  $game_variables[il::VARIABLE] = 7
+  $game_map = Struct.new(:map_id).new(240)
+  $game_player = Struct.new(:x, :y, :direction).new(21, 5, 2)
+  il.note_home
+  r = [il.home_spot.nil?]                                            # Cindervault is not his road: nothing noted yet
+  $game_map = Struct.new(:map_id).new(660)
+  $game_player = Struct.new(:x, :y, :direction).new(95, 35, 4)
+  il.note_home
+  r << (il.home_spot == [660, 95, 35, 4])
+  $game_player = Struct.new(:x, :y, :direction).new(60, 35, 4)
+  il.note_home
+  r << (il.home_spot == [660, 95, 35, 4])                            # the first spot is kept
+  r
+rescue StandardError => e
+  [false, "#{e.class}: #{e.message}"]
+ensure
+  $game_map, $game_player = map0, pl0
+  Prismfall.state.custom[:interlude] = stash0
+  $game_variables[il::VARIABLE] = 0
+end
+check("  and a side story notes where it began on its own maps (a blackout comes back there, not to a Pokemon Center)",
+      home_ok.all? { |v| v == true }, home_ok.inspect)
 
 # 2026-12-18, the blind read: cast members built as side-quest givers stood on their marks from the first frame (Rook
 # and Tamsin on the Concourse while Rook is "up the Spire", Rook on the Spire roof through Mila's fight, Dorian in the
@@ -734,6 +761,23 @@ old_cast = { 260 => "Warden Kaito (Conclave)", 340 => "Warden Kaito (Marrowgate 
              223 => "Juno Hale", 325 => "Professor Larch", 541 => "Salt Raker" }
 miss = old_cast.reject { |mid, name| Prismfall::Reboot::RETIRED[mid].to_a.include?(name) }
 check("the old story's copies of the cast on the reboot's road are retired on a reboot save", miss.empty?, miss.inspect)
+
+# 2026-12-18, after the branch walks: the end of the built story, the Third Road's towers, the Warden gates' caps.
+coach = (1..3).map { |i| ev_in.call("340_lucent_athenaeum_quarter.yaml", 340, "RB South Coachway to the Grave Road #{i}") }
+check("the road south out of Lucent says why it is shut (the old strips bump you back without a word) and the old strips are retired",
+      coach.all? { |e| e && e["pages"].to_s.include?("Coachway Warden:") && !e["pages"].to_s.include?("player_new_map_id") && e["pages"].to_s !~ /"transfer"/ } &&
+      (1..3).all? { |i| Prismfall::Reboot::RETIRED[340].to_a.include?("South Coachway to the Grave Road (Ch14) #{i}") })
+towers = [["633_the_gutterfall.yaml", 633, "RB Filter Tower 1"], ["220_mirefen.yaml", 220, "RB Filter Tower 2"], ["220_mirefen.yaml", 220, "RB Filter Tower 3"]]
+bad = towers.reject do |file, mid, name|
+  e = ev_in.call(file, mid, name)
+  last = e && e["pages"].last
+  last && last["cond"].to_s.include?("RB_CH6_STEP") && last["cond"].to_s.include?("3") && last["commands"].to_a.empty?
+end
+check("Mirefen's filter towers are gone once the docks are called (a cleared tower said \"talk to Corvin\" for a road no longer on offer)",
+      bad.empty?, bad.map(&:last).join(", "))
+gates = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "warden_gates.json")))["wardens"].map { |w| w["cap"] }
+check("design/warden_gates.json carries the level caps in force (it kept the curve of before 12-14)",
+      gates == Prismfall::GYMS.first(18).map { |g| g[:cap] }, "#{gates.inspect} vs #{Prismfall::GYMS.first(18).map { |g| g[:cap] }.inspect}")
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"

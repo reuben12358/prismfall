@@ -97,6 +97,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         pick = i
       elsif ENV["RB_SPLIT"] == "rush" && (i = commands.index { |c| c.to_s =~ /\ARush Plate Vault/ })
         pick = i                                   # Ch4's split, the other half
+      elsif !ENV["RB_PICK"].to_s.empty? && (i = commands.index { |c| c.to_s =~ Regexp.new(ENV["RB_PICK"]) })
+        pick = i                                   # the other branches: RB_PICK="Cover for Reid|Market Gates" (a regexp)
       end
       Act1.choices << [commands[pick], $game_map&.map_id]
       DemoRun.log("choice #{pick}: #{commands[pick].inspect} of #{commands.map(&:to_s).inspect} (map #{$game_map&.map_id})")
@@ -470,6 +472,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     end
 
     def w_save(tag)
+      return log("RESULT checkpoint #{tag}: not saved (RB_NOSAVE: a branch walk keeps the chain's saves as they are)") if ENV["RB_NOSAVE"] == "1"
       Dir.mkdir(File.dirname(Act1::SAVES)) rescue nil
       Dir.mkdir(Act1::SAVES) rescue nil
       ok = Game.save("#{Act1::SAVES}/#{tag}.rxdata", safe: true)

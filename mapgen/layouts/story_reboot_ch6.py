@@ -77,7 +77,8 @@ def gutterfall():
         ev('RB Filter Tower 1', (40, 86),
            page([]),
            page(clear, 'Followers/GARBODOR', 'down', cond=AT(2), step=True),
-           page(HIDE, cond={'self': 'A'})),
+           page(HIDE, cond={'self': 'A'}),
+           page(HIDE, cond=AT(3))),      # Claude 12-18: once the docks are called the towers are not a way to a Third Road
     ]
 
 
@@ -158,7 +159,8 @@ def mirefen():
         return ev('RB Filter Tower %d' % idx, at,
                   page([]),
                   page(cmds, 'Followers/MUK', 'down', cond=AT(2), step=True),
-                  page(HIDE, cond={'self': 'A'}))
+                  page(HIDE, cond={'self': 'A'}),
+                  page(HIDE, cond=AT(3)))   # Claude 12-18: after the choice a cleared tower said "talk to Corvin" for a road no longer on offer
 
     t = strips('RB Mirefen standoff', [(x, 14) for x in range(29, 34)], AT(1), standoff)
     for e in t:

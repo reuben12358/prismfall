@@ -8,6 +8,7 @@ keyed to the reboot's own step:
   200  the Dig's door, Gym 5 (old: CH6_STEP 4)                            -> RB_CH5_STEP 2 (the Mural Gallery done)
   240  the Foundry's doors, Gym 7 (old: :gym7_open or CH8_STEP 5)         -> RB_CH7_STEP 1 (Daro seen off)
   260  the Pit's door, Gym 8 (old: locked until S122 CH9_K4_DONE)         -> RB_CH8_STEP 1 (Hollis seen off)
+  340  the South Coachway, the road to Act IV (old: a wordless bump until STORY_CHAPTER 14)  -> says why it is shut
   340  the Mind Hall's door, Gym 12 (old: CH13_STEP 4)                    -> open
   206  the Mural Gallery's doors (old: shut until STORY_CHAPTER 7; Chapter 5's second scene is inside)   -> open
   620  the Ossuary's door on the Marrow Road (old: CH6_STEP 6)            -> RB_CH5_STEP 3 (Sahar's seal)
@@ -111,6 +112,21 @@ def pit_door():
     return [door(e, 'RB The Pit door', shut, enter, {'var': ['RB_CH8_STEP', 1]})]
 
 
+def south_coachway():
+    """340: the way south out of Lucent, where Harlan sends you at the end of Act III ("south into Cragholm"). The old
+    strips open at STORY_CHAPTER 14 and until then bump you back without a word, so the reboot's Act III ended at a
+    silent wall. Until Act IV is built the reboot's strips say why the road is shut. Act IV's first layer gives them
+    their open page (the old strips' transfer to 772) on its own step."""
+    out = []
+    for e in old('340_lucent_athenaeum_quarter.yaml', 340, lambda n: n.startswith('South Coachway to the Grave Road (Ch14)')):
+        c = e['pages'][0]['commands'][0]
+        shut = [x for x in c['else']] + [
+            "Coachway Warden: Grave Road's shut, challenger. Mandate riders closed the Antumbra gates an hour ago.",
+            "Coachway Warden: Nobody rides south to Cragholm till the Synod opens them again."]
+        out.append(ev('RB ' + e['name'].replace(' (Ch14)', ''), e['at'], page(shut, trigger='touch', through=True)))
+    return out
+
+
 def mind_hall_door():
     """340: the Mind Hall's door turns you back until old CH13_STEP 4 ("see the Provost at her reading desk first").
     The reboot has no such scene: its door is open."""
@@ -122,7 +138,7 @@ def mind_hall_door():
 
 
 def main():
-    SL.patch('340_lucent_athenaeum_quarter.yaml', 340, mind_hall_door(), tag=TAG)
+    SL.patch('340_lucent_athenaeum_quarter.yaml', 340, mind_hall_door() + south_coachway(), tag=TAG)
     SL.patch('260_ironreach.yaml', 260, pit_door(), tag=TAG)
     SL.patch('200_duneholt_terrace_bazaar.yaml', 200, dig_door(), tag=TAG)
     SL.patch('240_cindervault_forge.yaml', 240, foundry_doors(), tag=TAG)

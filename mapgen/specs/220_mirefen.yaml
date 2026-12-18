@@ -2184,6 +2184,13 @@ events:
     move: fixed
     cond:
       self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH6_STEP
+      - 3
   story: reboot_ch6
 - type: event
   name: RB Filter Tower 3
@@ -2225,6 +2232,13 @@ events:
     move: fixed
     cond:
       self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH6_STEP
+      - 3
   story: reboot_ch6
 - type: event
   name: RB Gym door slate

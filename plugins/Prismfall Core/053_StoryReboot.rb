@@ -151,7 +151,10 @@ module Prismfall
       745 => ["The Descent", "Larch (stair)", "Odessa (stair)"],
       746 => ["The Broadcast"],
       # Act III — Chapter 12 (story/61_REBOOT_SCRIPT_CH12.md, mapgen/layouts/story_reboot_ch12.py)
-      340 => ["Ilsa (steps)", "Lucent Gym Door (350)", "Warden Kaito (Marrowgate Reveal)"],
+      340 => ["Ilsa (steps)", "Lucent Gym Door (350)", "Warden Kaito (Marrowgate Reveal)",
+              # the road south to Act IV: the old strips bump you back without a word until STORY_CHAPTER 14
+              "South Coachway to the Grave Road (Ch14) 1", "South Coachway to the Grave Road (Ch14) 2",
+              "South Coachway to the Grave Road (Ch14) 3"],
       # the Great Reading Hall still held the old Chapter 13's whole tableau (a second Ilsa who starts that chapter's
       # scene when spoken to, Juno, Kaito, Vesper, Sigrun)
       344 => ["Provost Ilsa Marr", "Warden Juno", "Juno Ralts Veil", "Warden Kaito", "Vesper (Ch13)", "Vesper Espeon",
