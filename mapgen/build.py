@@ -370,6 +370,13 @@ def build_map(spec, ctx):
             if top and y > 0:
                 layers[top['layer'], y - 1, x] = top['tile']
         name = e.get('name') or default_name(e)
+        if e['type'] == 'trainer' and not re.search(r'(trainer|sight)\(\d+\)', name, re.I):
+            # The engine reads a trainer's sight range from the EVENT'S NAME (pbTriggeredTrainerEvents: /trainer\((\d+)\)/i).
+            # A trainer given a name of its own ("Fisherman Gil") lost it: 208 trainers, every named one from Act II
+            # on, never noticed the player and fought only if walked into (found 2026-12-18 by the fought-battle walk:
+            # 24 of the 127 trainers on the Acts II-III road were met). The built name carries the range; the spec's
+            # name, and every 'who:' that uses it, is unchanged.
+            name = '%s Trainer(%d)' % (name, e.get('sight', 4))
         events[nid] = G.event(nid, name, x, y, pages_from(e, ctx, mid))
         occupied[(x, y)] = nid
         nid += 1

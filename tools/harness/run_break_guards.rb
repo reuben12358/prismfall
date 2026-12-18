@@ -801,6 +801,27 @@ ensure
 end
 check("the AI attacks a Wonder Guard Pokemon with a super effective move (it scored them all as failing and switched for ever)",
       wg.first(2).all? { |v| v == true }, wg.inspect)
+# 2026-12-18: the engine reads a trainer's sight range from the event's name ("Trainer(4)"). The builder gave a
+# trainer with a name of its own that name alone, so 208 trainers (every named one from Act II on) never noticed the
+# player. The built event's name must carry the range (the spec's name is unchanged).
+blind = []
+named_trainers = 0
+Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "*.yaml")].sort.each do |f|
+  YAML.load_stream(File.read(f)).each do |d|
+    next if !d.is_a?(Hash) || !d["id"]
+    tr = (d["events"] || []).select { |e| e["type"] == "trainer" && e["name"] && e["name"].to_s !~ /(trainer|sight)\(\d+\)/i }
+    next if tr.empty?
+    built = File.join(__dir__, "..", "..", "maps_out", "Data", format("Map%03d.rxdata", d["id"]))
+    bin = File.exist?(built) ? File.binread(built) : ""
+    tr.each do |e|
+      named_trainers += 1
+      want = "#{e['name']} Trainer(#{e['sight'] || 4})".dup.force_encoding("BINARY")
+      blind << "#{d['id']}:#{e['name']}" if !bin.include?(want)
+    end
+  end
+end
+check("every named trainer can see the player: its built event name carries the sight range (#{named_trainers} trainers)",
+      named_trainers > 150 && blind.empty?, "#{blind.length} without: #{blind.first(6).join(', ')}")
 gates = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "warden_gates.json")))["wardens"].map { |w| w["cap"] }
 check("design/warden_gates.json carries the level caps in force (it kept the curve of before 12-14)",
       gates == Prismfall::GYMS.first(18).map { |g| g[:cap] }, "#{gates.inspect} vs #{Prismfall::GYMS.first(18).map { |g| g[:cap] }.inspect}")

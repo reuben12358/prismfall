@@ -97,7 +97,7 @@ module RealRun
     def town?(map_id)
       return true if TOWNS.include?(map_id)
       return false if map_id < 200 || map_id != $game_map.map_id
-      return $game_map.events.values.any? { |e| e.name =~ /Pok[eé]mon Cent(er|re)/ }
+      return $game_map.events.values.any? { |e| e.name =~ /Pok[eé]\s*(mon)?\s*Cent(er|re)|\bPC\s+door\b/i }   # "Ironreach PC Door", "Poke Center door"
     end
 
     def town
@@ -195,7 +195,7 @@ module RealRun
       end
       return if !TRAINERS
       $game_map.events.values.sort_by(&:id).each do |e|
-        next if e.name !~ /\ATrainer\(/ || $game_self_switches[[map_id, e.id, "A"]]
+        next if e.name !~ /trainer\(\d+\)/i || $game_self_switches[[map_id, e.id, "A"]]      # "Trainer(4)", "Fisherman Gil Trainer(4)"
         next if !e.list || e.list.none? { |c| c.code == 355 && c.parameters[0].to_s.include?("Battle.start") } &&
                            e.list.none? { |c| c.code == 111 && c.parameters[1].to_s.include?("Battle.start") }
         break if $player.able_pokemon_count == 0
