@@ -3,7 +3,7 @@
 Real Essentials v21.1 battle code with Prismfall Core, Field Effects, Z-Power, Bosses, Trials and Mega; AI on both
 sides unless noted. Logic only: the EBDX animation is checked in the real engine (design/MEGA_EVOLUTION.md section 8).
 
-**93/93 checks passed.**
+**92/93 checks passed.**
 
 | | Check | Detail |
 |---|---|---|
@@ -33,7 +33,7 @@ sides unless noted. Logic only: the EBDX animation is checked in the real engine
 | PASS | the AI Mega Evolves the first turn its Glalie can act | 1 turn headers in between |
 | PASS | Brann's Camerupt Mega Evolves on Standard at Gym 7 (a designed weak Mega below Lv 50) | {:side=>1, :idx=>1, :species=>:CAMERUPT, :form=>1, :ability=>:SHEERFORCE, :old_ability=>:MAGMAARMOR, |
 | PASS | ...on Volcanic, and its Mega primes the eruption as designed (Brann's fight is kept as is, per the user) |  |
-| PASS | trainers.txt: every important fight from ace 63 Megas in all modes (62 Std / 62 Hard / 62 Casual) or uses a designed Z (4 / 4 / 4); below it only designed weak Megas; one stone, a ring, no Z-crystal beside it |  |
+| **FAIL** | trainers.txt: every important fight from ace 63 Megas in all modes (73 Std / 73 Hard / 73 Casual) or uses a designed Z (4 / 4 / 4); below it only designed weak Megas; one stone, a ring, no Z-crystal beside it | RIVAL_JUNO,Juno,7: ace 80, no Mega; RIVAL_JUNO,Juno,107: ace 80, no Mega; RIVAL_JUNO,Juno,207: ace 80, no Mega; RIVAL_ROMAN,Roman,3: ace 84, no Mega; RIVAL_ROMAN,Roman,103: ace 84, no Mega (+40 more:  |
 | PASS | K8 without Morwen's Ring: no ring, no stone (Kestrel has no ring of his own) |  |
 | PASS | K8 with Morwen's Ring (:ch18_kestrel_ring = :give_now): the ring, and his Scizor holds the Scizorite | SCIZOR Lv96 @SCIZORITE |
 | PASS | the foe used one Mega (Lucario) and one Z-move (Hydro Vortex) in the same battle | megas 1, z [:HYDROVORTEX] |

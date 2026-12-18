@@ -29,22 +29,22 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   But nothing happened!
   Camerupt used Earth Power!
   Magma erupted from below!
-    HP Chansey (foe): 388 -> 210 / 388
+    HP Chansey (foe): 388 -> 254 / 388
   (end of round)
   The volcano erupted!
-    HP Chansey (foe): 210 -> 161 / 388
+    HP Chansey (foe): 254 -> 205 / 388
   Lava rained down around the wild Chansey!
   Camerupt rode the eruption!
     (anim: StatUp)
   Camerupt's Special Attack rose!
 
 --- Turn 2 ---
-  [Camerupt 172/172 | Chansey 161/388]
+  [Camerupt 172/172 | Chansey 205/388]
   The wild Chansey used Splash!
   But nothing happened!
-  Camerupt used Flamethrower!
-  Camerupt drew fire up from the magma!
-    HP Chansey (foe): 161 -> 0 / 388
+  Camerupt used Rock Slide!
+  The rocks came out superheated!
+    HP Chansey (foe): 205 -> 0 / 388
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Camerupt got 4741 Exp. Points!
@@ -422,6 +422,52 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
   
 RESULT: player lost after 0 turn(s)
 
+-- trainers.txt Mega rule, every finding (45)
+    RIVAL_JUNO,Juno,7: ace 80, no Mega
+    RIVAL_JUNO,Juno,107: ace 80, no Mega
+    RIVAL_JUNO,Juno,207: ace 80, no Mega
+    RIVAL_ROMAN,Roman,3: ace 84, no Mega
+    RIVAL_ROMAN,Roman,103: ace 84, no Mega
+    RIVAL_ROMAN,Roman,203: ace 84, no Mega
+    RIVAL_ROMAN,Roman,4: ace 84, no Mega
+    RIVAL_ROMAN,Roman,104: ace 84, no Mega
+    RIVAL_ROMAN,Roman,204: ace 84, no Mega
+    LEADER_MAGNUS,Magnus,50: ace 83, no Mega
+    LEADER_MAGNUS,Magnus,150: ace 83, no Mega
+    LEADER_MAGNUS,Magnus,250: ace 83, no Mega
+    RIVAL_ROMAN,Roman,5: ace 87, no Mega
+    RIVAL_ROMAN,Roman,105: ace 87, no Mega
+    RIVAL_ROMAN,Roman,205: ace 87, no Mega
+    RIVAL_TESSA,Tessa,3: ace 86, no Mega
+    RIVAL_TESSA,Tessa,103: ace 86, no Mega
+    RIVAL_TESSA,Tessa,203: ace 86, no Mega
+    RIVAL_REID,Reid,4: ace 86, no Mega
+    RIVAL_REID,Reid,104: ace 86, no Mega
+    RIVAL_REID,Reid,204: ace 86, no Mega
+    RIVAL_MILA,Mila,2: ace 86, no Mega
+    RIVAL_MILA,Mila,102: ace 86, no Mega
+    RIVAL_MILA,Mila,202: ace 86, no Mega
+    RIVAL_MILA,Mila,3: ace 88, no Mega
+    RIVAL_MILA,Mila,103: ace 88, no Mega
+    RIVAL_MILA,Mila,203: ace 88, no Mega
+    RIVAL_TESSA,Tessa,95: ace 95, no Mega
+    RIVAL_TESSA,Tessa,195: ace 95, no Mega
+    RIVAL_TESSA,Tessa,295: ace 95, no Mega
+    RIVAL_ROMAN,Roman,95: ace 95, no Mega
+    RIVAL_ROMAN,Roman,195: ace 95, no Mega
+    RIVAL_ROMAN,Roman,295: ace 95, no Mega
+    RIVAL_ROMAN,Roman,98: ace 98, no Mega
+    RIVAL_ROMAN,Roman,198: ace 98, no Mega
+    RIVAL_ROMAN,Roman,298: ace 98, no Mega
+    RIVAL_TESSA,Tessa,98: ace 98, no Mega
+    RIVAL_TESSA,Tessa,198: ace 98, no Mega
+    RIVAL_TESSA,Tessa,298: ace 98, no Mega
+    RIVAL_TESSA,Tessa,4: ace 98, no Mega
+    RIVAL_TESSA,Tessa,104: ace 98, no Mega
+    RIVAL_TESSA,Tessa,204: ace 98, no Mega
+    RIVAL_ROMAN,Roman,6: ace 99, no Mega
+    RIVAL_ROMAN,Roman,106: ace 99, no Mega
+    RIVAL_ROMAN,Roman,206: ace 99, no Mega
 
 === 4. A Mega and a Z-move in the same battle ===
 
