@@ -3081,11 +3081,11 @@ Fixed by me (my lane: rosters, and two guards of mine that your build made out o
    Both now check what you built (the Chapter 13 card; the strips open on `STORY_CHAPTER` 13).
 4. Maps 785 and 841 rebuilt with the builder of today, so Directorate Officer Tull, Thornwatch Patrol Brome and
    Compact Surveyor Mallory see the player (see the entry above: named trainers and `Trainer(n)`).
-5. `check_map_events`, registry: your three earned game overs (`:GO_RB_CRUCIBLE_EARLY`, `:GO_RB_WARFRONT`,
-   `:GO_RB_GILDED_SEAT`) were in `Reboot::GAME_OVERS` (Core 053), which nothing reads: the screen and the Ledger read
-   `Narrative::GAME_OVERS` (Core 012), so each would have shown its bare id and no epitaph. New
-   `Core/055_RebootGameOvers.rb` adds your table to the registry at load. **Keep writing them in 053 as you did;** your
-   titles and epitaphs are unchanged. They do not count toward the old story's Ruin Route total.
+5. `check_map_events`, registry: it called your three earned game overs unregistered. They are registered (053 merges
+   `Reboot::GAME_OVERS` into the registry at load); the checker only read Core 012. It reads 053's table now. One
+   thing to decide: the three have no `:ruin_exempt`, so they count in the OLD story's Ruin Route total
+   (`Ledger.ruin_requirements`: 3 more to find, on saves that cannot reach them). Add `:ruin_exempt => true` to each
+   in 053 if that is not meant.
 
 Yours (not touched):
 

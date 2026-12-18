@@ -852,12 +852,11 @@ rescue StandardError => e
 end
 check("a blackout takes the engine's fee or a share of the wallet, whichever is less (Casual 5%, Standard 10%, Hard the engine's)",
       fees == [[1500, 7560, 0], [3000, 7560, 0], [7560, 7560, 0]], fees.inspect)
-# 2026-12-18, the Acts IV-V build: the reboot's three earned game overs were in a table nothing read (Core 053), so the
-# screen showed the bare id and no epitaph. Core 055 adds them to the registry; the old story's Ruin count is unchanged.
-rb_go = [:GO_RB_CRUCIBLE_EARLY, :GO_RB_WARFRONT, :GO_RB_GILDED_SEAT]
-check("the reboot's earned game overs are in the registry the game-over screen reads, and outside the old Ruin Route's count",
-      rb_go.all? { |id| d = Prismfall::Narrative::GAME_OVERS[id]; d && !d[:title].to_s.empty? && !d[:epitaph].to_s.empty? } &&
-      (Prismfall::Ledger.ruin_requirements & rb_go).empty?,
+# 2026-12-18, the Acts IV-V build: the reboot's earned game overs (Reboot::GAME_OVERS, Core 053) must be in the registry
+# the game-over screen and the Ledger read, or the screen shows a bare id and no epitaph.
+rb_go = (defined?(Prismfall::Reboot::GAME_OVERS) ? Prismfall::Reboot::GAME_OVERS.keys : [])
+check("the reboot's earned game overs are in the registry the game-over screen reads (#{rb_go.length})",
+      rb_go.length >= 3 && rb_go.all? { |id| d = Prismfall::Narrative::GAME_OVERS[id]; d && !d[:title].to_s.empty? && !d[:epitaph].to_s.empty? },
       rb_go.map { |id| (Prismfall::Narrative::GAME_OVERS[id] || {})[:title] }.inspect)
 
 passed = RESULTS.count { |r| r[1] }
