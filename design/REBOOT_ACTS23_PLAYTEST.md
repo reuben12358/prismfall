@@ -125,8 +125,9 @@ All are in `story_reboot_roads.py`, built from the old doors' own commands; the 
 saves. HM02 Fly was in the same state (old `CH9_STEP` 6): the reboot had no Fly. Odessa now hands it over in the
 Pit's foyer after Kaito (`story_reboot_gyms.py`).
 
-Result, each gym alone and then in one walk of Acts II–III: every puzzle solves on its proof's route, 0 problems,
-56 battles, 17 choices, Chapter 5 to END OF ACT III. Act I: new game to the end of Chapter 4, no failure.
+Result on the finished build, each gym alone and then in one walk of Acts II–III: every puzzle solves on its
+proof's route, 0 problems, 50 battles, 17 choices, Chapter 5 to END OF ACT III. Act I: new game to the end of
+Chapter 4 with no failure (36 battles, 22 choices, 74 maps). Break guards 123/123, full checks 51/51.
 
 Not done by the walk: it pushes Gym 8's boulders without teaching Strength (HM04 is the Excavator Foreman's, in the
 Dig's foyer; Sahar points to him after her fight). Surf and Fly are not needed on the road.
