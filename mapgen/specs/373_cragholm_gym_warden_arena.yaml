@@ -96,4 +96,48 @@ events:
     cond:
       var: [CH14_STEP, 7]
     story: ch14
+- type: event
+  name: RB Bastian
+  at: [13, 7]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    commands:
+    - if: 'pfm?(:ch14_g13_tried) ? true : false'
+      then: ['\pf[BASTIAN,deadpan,,RB Bastian]Bastian: Rock''s patient.']
+      else:
+      - {script: 'pfm_glow(24, 10, 46, 20, 24)'}
+      - '\pf[BASTIAN,happy,,RB Bastian]Bastian: There you are. Nine minutes. I lost a bet with myself.'
+      - '\pf[BASTIAN,neutral,,RB Bastian]Bastian: Light through crystal. Pretty.'
+      - 'Bastian: Darken it and the whole field turns, and then it''s not pretty, it''s mine.'
+      - '\pf[BASTIAN,deadpan,,RB Bastian]Bastian: Rock''s patient. Rock''ll wait for you to make a mistake for a thousand years.'
+      - 'Bastian: I''m only seventy-four, so I''ll wait about ten minutes.'
+    - {script: 'pfm_set(:ch14_g13_tried)'}
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_BASTIAN), double: false) ? true : false'
+      then:
+      - '\pf[BASTIAN,happy,,RB Bastian]Bastian: Flawless cut. Don''t tell the cavern I said so. It sulks.'
+      - '\pf[BASTIAN,serious,,RB Bastian]Bastian: Hard as bedrock. Take Badge Thirteen—and brace yourself.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_BASTIAN))'}
+      - {script: '13.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 5); pbWait(0.18) }
+
+          pfm_flash(255, 236, 200, 10, 60)'}
+      - You received the GEODE BADGE!
+      - {script: 'pbReceiveItem(:TM76)'}
+      - '\pf[BASTIAN,neutral,,RB Bastian]Bastian: Come down to my lamp-room after. Not now. After.'
+      - 'Bastian: I want to wash my hands first. Old man''s thing.'
+      - move:
+          who: RB Bastian
+          route:
+          - {opacity: 0}
+          wait: true
+      - {script: pfm_fade_in(16)}
+      - 'Bastian: Seismic bells just tripped beneath Darkglass Mine (`784/785`)! Someone''s drilling straight into the Stone Plate vein!'
+      - selfswitch: [A, true]
+  - trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    commands: ['Bastian: Seismic bells just tripped beneath Darkglass Mine (`784/785`)! Someone''s drilling straight into the Stone Plate vein!']
+    cond: {self: A}
+  story: reboot_gyms45
 raw: data/raw/373.npy

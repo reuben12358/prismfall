@@ -110,4 +110,41 @@ events:
     - {script: 'pbSEPlay("Anim/HealBell", 45, 132) rescue nil
 
         $game_screen.start_flash(Color.new(255, 224, 150, 65), 8) if $game_screen'}
+- type: event
+  name: RB Ysolde
+  at: [12, 7]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: YSOLDE, dir: down}
+    commands:
+    - '\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: Morwen taught me in this room. She''d stand there, where you are.'
+    - 'Ysolde: She said the dead fight beside the living here, so you''d better be worth fighting beside.'
+    - '\pf[YSOLDE,sad,,RB Ysolde]Ysolde: I''m going to fight you, and then he''s going to do something I can''t stop.'
+    - 'Ysolde: I want you to know I tried. Win, please. It''ll be easier for you after.'
+    - if: '(Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE), double: true) ? true : false)'
+      then:
+      - '\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: There. Morwen''s room has a new name in it.'
+      - '\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: Badge Fourteen is yours. Now walk east down the Noonless Road into the Barrow of the Wardens.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_YSOLDE))'}
+      - \PN received the KNELL BADGE.
+      - {script: 'pbReceiveItem(:TM30)'}
+      - {script: '3.times { |i| pbSEPlay("Anim/Sing", 30, 80 + (i * 12)); pbWait(0.5) }'}
+      - {script: 'pfm_flash(255, 230, 170, 4, 50)'}
+      - {wait: 6}
+      - {script: 'pfm_flash(255, 230, 170, 4, 40)'}
+      - move:
+          who: RB Ysolde
+          route: [turn_up, wait 10, turn_down]
+          wait: true
+      - '\pf[YSOLDE,panic,exclaim,RB Ysolde]Ysolde: He''s started. Come on.'
+      - 'Ysolde: No Directorate troops can cross into the Reverse Depths. Only Giratina watches over the Spooky Plate there—and it judges every visitor by heart.'
+      - selfswitch: [A, true]
+  - trigger: action
+    move: fixed
+    graphic: {sprite: YSOLDE, dir: down}
+    commands: ['Ysolde: No Directorate troops can cross into the Reverse Depths. Only Giratina watches over the Spooky Plate there—and it judges every visitor by
+        heart.']
+    cond: {self: A}
+  story: reboot_gyms45
 raw: data/raw/394.npy

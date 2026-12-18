@@ -506,6 +506,14 @@ events:
     trigger: touch
     move: fixed
     through: true
+  - commands:
+    - {se: Door exit}
+    - transfer: {map: 772, x: 34, y: 61, dir: up}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
   story: reboot_roads
 - type: event
   name: RB South Coachway to the Grave Road 2
@@ -522,6 +530,14 @@ events:
     trigger: touch
     move: fixed
     through: true
+  - commands:
+    - {se: Door exit}
+    - transfer: {map: 772, x: 34, y: 61, dir: up}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
   story: reboot_roads
 - type: event
   name: RB South Coachway to the Grave Road 3
@@ -537,6 +553,14 @@ events:
     - 'Coachway Warden: Nobody rides south to Cragholm till the Synod opens them again.'
     trigger: touch
     move: fixed
+    through: true
+  - commands:
+    - {se: Door exit}
+    - transfer: {map: 772, x: 34, y: 61, dir: up}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
     through: true
   story: reboot_roads
 raw: data/raw/340.npy

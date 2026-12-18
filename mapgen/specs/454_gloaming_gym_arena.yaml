@@ -98,4 +98,47 @@ events:
     cond:
       var: [CH18_STEP, 7]
     story: ch18
+- type: event
+  name: RB Celestine
+  at: [12, 7]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: CELESTINE, dir: down}
+    commands:
+    - {script: 'pfm_face("RB Celestine", :player)'}
+    - '\pf[CELESTINE,neutral,,RB Celestine]Celestine: "Once upon a time" — that is the only hour Gloaming''s clock has ever kept.'
+    - '\pf[CELESTINE,happy,,RB Celestine]Celestine: Listen closely, little walker. My chapel singers hummed over a shard of Glassfall for a whole turning of the moon
+      — three hundred dusks without a single sunrise —'
+    - 'Celestine: — until the stone learned my shy little ghost''s heartbeat by name.'
+    - {script: 'Pokemon.play_cry(:MIMIKYU) rescue nil'}
+    - {wait: 16}
+    - '\pf[CELESTINE,smug,,RB Celestine]Celestine: Every good fairy tale holds one true creature hiding inside a borrowed rag so the world won''t flinch when it looks
+      closely.'
+    - '\pf[CELESTINE,sad,,RB Celestine]Celestine: Velmora wears eighteen divine Plates the exact same way, darling. My Mimikyu wears yellow cloth.'
+    - '\pf[CELESTINE,happy,,RB Celestine]Celestine: Come dance, then — let us see whether your heart keeps time when the music turns real!'
+    - if: '(Prismfall.gym_battle(17, double: true) ? true : false)'
+      then:
+      - {script: 'Pokemon.play_cry(:SYLVEON) rescue nil'}
+      - {wait: 16}
+      - '\pf[CELESTINE,happy,,RB Celestine]Celestine: "And they lived." Full stop. That is the whole sentence, darling.'
+      - 'Celestine: Not "happily," not "forever" — just lived. It''s a kinder ending than most kings ever bother to write.'
+      - '\pf[CELESTINE,neutral,,RB Celestine]Celestine: Take the Oath Seal. Seventeen down — one dragon gate left. Come down to the Great Tree''s roots now; the singers
+        have been waiting forty years to finish their song.'
+      - '\pf[CELESTINE,happy,,RB Celestine]Celestine: Seventeen badges—and one untouched Plate left on Wyrmrest''s peak.'
+      - {script: 'Prismfall.award_badge(17) if defined?(Prismfall) && Prismfall.respond_to?(:award_badge)'}
+      - {script: 'pbReceiveItem(:TM21)'}
+      - {script: '$game_variables[139] = 6 if $game_variables[139].to_i < 6
+
+          $game_map.need_refresh = true'}
+      - '\pf[CELESTINE,serious,,RB Celestine]Celestine: Hurry east through the Gloamwood (`860 → 861 → 872 → 460 Wyrmrest`). The Glass Dunes war-front is about to
+        break!'
+      - selfswitch: [A, true]
+  - trigger: action
+    move: fixed
+    graphic: {sprite: CELESTINE, dir: down}
+    commands: ['\pf[CELESTINE,serious,,RB Celestine]Celestine: Hurry east through the Gloamwood (`860 → 861 → 872 → 460 Wyrmrest`). The Glass Dunes war-front is about
+        to break!']
+    cond: {self: A}
+  story: reboot_gyms45
 raw: data/raw/454.npy

@@ -106,4 +106,40 @@ events:
     cond:
       var: [CH19_STEP, 12]
     story: ch19
+- type: event
+  name: RB Sigrun
+  at: [12, 7]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: down}
+    commands:
+    - {script: 'pfm_face("RB Sigrun", :player)'}
+    - '\pf[SIGRUN,neutral,,RB Sigrun]Sigrun: Seventeen Wardens put their seals on your hip — Kaito''s promise, Dorian''s stage, Juno''s garden, Celestine''s song.'
+    - 'Sigrun: Now comes the part where we find out if those eighteen seals hold when the roof rips off the sky!'
+    - '\pf[SIGRUN,angry,,RB Sigrun]Sigrun: I held back for two years waiting to see if Valen was right about you! Not one inch today!'
+    - 'Sigrun: Show me you can stand upright when a dragon stops playing polite!'
+    - if: '(Prismfall.gym_battle(18) ? true : false)'
+      then:
+      - {script: 'Pokemon.play_cry(:SALAMENCE) rescue nil'}
+      - {wait: 16}
+      - '\pf[SIGRUN,happy,,RB Sigrun]Sigrun: Ha! There it is! You didn''t budge a single inch!'
+      - 'Sigrun: Eighteen seals, \PN! Every last road in Velmora walked and earned!'
+      - '\pf[SIGRUN,neutral,,RB Sigrun]Sigrun: Take the Drake Seal. You''ve got your ticket to Crownhaven''s Ring — and for the record, Valen was right about you.'
+      - '\pf[SIGRUN,happy,,RB Sigrun]Sigrun: Eighteen badges—every Warden across Velmora has signed your pass, \PN.'
+      - {script: 'Prismfall.award_badge(18) if defined?(Prismfall) && Prismfall.respond_to?(:award_badge)'}
+      - {script: 'pbReceiveItem(:TM59)'}
+      - {script: '$game_variables[140] = 4 if $game_variables[140].to_i < 4
+
+          $game_map.need_refresh = true'}
+      - '\pf[SIGRUN,serious,,RB Sigrun]Sigrun: My father Hrothgar''s Ashkaar columns just met Isenmar''s flood-line on Ossaria''s dunes.'
+      - 'Sigrun: Follow me into Wyrmscar Depths. If we wake the White Flame cleanly, Reshiram will carry us straight to the front!'
+      - selfswitch: [A, true]
+  - trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: down}
+    commands: ['\pf[SIGRUN,serious,,RB Sigrun]Sigrun: My father Hrothgar''s Ashkaar columns just met Isenmar''s flood-line on Ossaria''s dunes.', 'Sigrun: Follow
+        me into Wyrmscar Depths. If we wake the White Flame cleanly, Reshiram will carry us straight to the front!']
+    cond: {self: A}
+  story: reboot_gyms45
 raw: data/raw/474.npy

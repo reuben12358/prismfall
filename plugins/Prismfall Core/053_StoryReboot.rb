@@ -197,6 +197,23 @@ module Prismfall
       732 => ["The mail-ship"],
       281 => ["Walking Papers"],
       284 => ["Kingsgate (leaving) 18", "Kingsgate (leaving) 19", "Kingsgate (leaving) 20", "Kingsgate (leaving) 21"],
+      # Gyms 13-18 (Gemini, 2026-12-17; mapgen/layouts/story_reboot_gyms45.py): the old Wardens fight on or set old
+      # steps, and two gym doors test old values (design/REBOOT_ACTS45_PREFLIGHT.md). An "RB ..." one stands on each tile.
+      360 => ["Cragholm Gym Door"],
+      373 => ["Warden Bastian Ore"],
+      394 => ["Warden Ysolde Ashgrave"],
+      413 => ["Warden Magnus"],
+      454 => ["Warden Celestine Aubade"],
+      474 => ["Warden Sigrun Ashfall"],
+      805 => ["Barrow-Door Into the Sky 18", "Barrow-Door Into the Sky 19", "Barrow-Door Into the Sky 20"],  # old CH15_STEP 9
+      # old scenes on the reboot's road: Lower Crownhaven's arrival (no condition) sets STORY_CHAPTER 20 mid-Festival,
+      # which would start the Ch20 finale; Rook's Midstair goodbye fires at STORY_CHAPTER 17 on any save
+      480 => ["Crownhaven Gate Arrival"],
+      830 => ["Rook Calder (Midstair Goodbye)"],
+      # the old Chapter 15 convoy war-front on STORY_CHAPTER 15 alone (it fires at 15 and every chapter after): the
+      # reboot's war front is Chapter 18 (story_reboot_ch18.py, 920)
+      925 => ["The Convoy marker (Ch15)", "The Steamline patrol"],
+      926 => ["The line across the dunes (Ch15)"],
       # Act IV — Chapter 13 (story/62_REBOOT_SCRIPT_CH13.md, mapgen/layouts/story_reboot_ch13.py)
       363 => ["Ch14 Raid Aftermath Controller", "Thistle (Lift-Shaft Raid)", "Raid Directorate Officer 1",
               "Raid Directorate Officer 2", "Pip (Deep Seams)", "The Long Table", "Day-Two Refuge Cot",
@@ -211,7 +228,8 @@ module Prismfall
               "Directorate Trooper (Darkglass)", "Director Helene Marchetti (Ch14 Raid)"],
       930 => ["Zainab (carters' fire)", "The convoy passes (Ch15)", "Ch19: Dry Tide War Council"],
       # Act IV — Chapter 14 (story/63_REBOOT_SCRIPT_CH14.md, mapgen/layouts/story_reboot_ch14.py)
-      380 => ["Dask (gate)", "Ysolde (lantern)", "Kestrel (moor)", "Ysolde (moor)", "Mismagius (ball)"],
+      380 => ["Dask (gate)", "Ysolde (lantern)", "Kestrel (moor)", "Ysolde (moor)", "Mismagius (ball)",
+              "Hollow Cathedral Gym 14 Door (390)"],
       384 => ["Ysolde at Lantern Hospice"],
       806 => ["Juno (the pane)", "Giratina Reverse Depths Boss"],
       # Act IV — Chapter 15 (story/64_REBOOT_SCRIPT_CH15.md, mapgen/layouts/story_reboot_ch15.py)
@@ -225,7 +243,7 @@ module Prismfall
       # Act IV — Chapter 16 (story/65_REBOOT_SCRIPT_CH16.md, mapgen/layouts/story_reboot_ch16.py)
       420 => ["The first barricade", "Gatehouse (first barricade)", "Citadel door (the Warden is out)",
               "Directorate pair 1", "Directorate pair 2"],
-      433 => ["Nyx (the Ledger door)"],
+      433 => ["Nyx (the Ledger door)", "Warden Nyx"],
       # Act V — Chapter 17 (story/66_REBOOT_SCRIPT_CH17.md, mapgen/layouts/story_reboot_ch17.py)
       440 => ["Gloaming Arrival Autorun", "Envoy Chapel Step Trigger 43", "Envoy Chapel Step Trigger 44",
               "Envoy Chapel Step Trigger 45", "Shiv", "Juno at Bakery Booth", "Kestrel at Bakery Booth",

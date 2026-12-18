@@ -93,4 +93,42 @@ events:
     move: fixed
     step_anime: true
     commands: ['Engine (Metagross): Mrr-KRRANG! (Four chrome-plated legs lock into the foundry floor plates with zero vibration.)']
+- type: event
+  name: RB Magnus
+  at: [11, 6]
+  pages:
+  - trigger: action
+    move: fixed
+    graphic: {sprite: MAGNUS, dir: down}
+    commands:
+    - move:
+        who: RB Magnus
+        route: [turn_right, wait 6]
+        wait: true
+    - {script: '3.times { pbSEPlay("GUI sel cursor", 50, 160); pbWait(0.3) }'}
+    - {script: 'pfm_face("RB Magnus", :player)'}
+    - '\pf[MAGNUS,neutral,,RB Magnus]Magnus: Four minutes and twelve seconds through the Crane Bay.'
+    - 'Magnus: Two seconds over tolerance. Acceptable.'
+    - 'Magnus: Faith gave us three hundred years of the Bleed.'
+    - 'Magnus: Engineering will give us the next three hundred without it.'
+    - 'Magnus: I''m told that''s a slogan now. I wrote it as a sentence.'
+    - 'Magnus: Begin when ready. I''m always ready. It saves time.'
+    - if: '(Prismfall.gym_battle(pfm_gym(:LEADER_MAGNUS)) ? true : false)'
+      then:
+      - {script: 'pbSEPlay("GUI storage put down", 60, 150) rescue nil'}
+      - '\pf[MAGNUS,neutral,,RB Magnus]Magnus: Within tolerance. Yours, not mine.'
+      - '\pf[MAGNUS,serious,,RB Magnus]Magnus: Badge Fifteen. Steel that held under pressure.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_MAGNUS))'}
+      - \PN received the TOLERANCE BADGE.
+      - {script: 'pbReceiveItem(:TM91)'}
+      - 'Magnus: The bathysphere works will fit you for a diving suit.'
+      - 'Magnus: The canals here go down further than people think. Most things do.'
+      - '\pf[MAGNUS,serious,,RB Magnus]Magnus: The Hanging Stair down to Underveil is open to you, \PN.'
+      - selfswitch: [A, true]
+  - trigger: action
+    move: fixed
+    graphic: {sprite: MAGNUS, dir: down}
+    commands: ['\pf[MAGNUS,serious,,RB Magnus]Magnus: The Hanging Stair down to Underveil is open to you, \PN.']
+    cond: {self: A}
+  story: reboot_gyms45
 raw: data/raw/413.npy

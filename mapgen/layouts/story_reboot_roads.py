@@ -123,7 +123,10 @@ def south_coachway():
         shut = [x for x in c['else']] + [
             "Coachway Warden: Grave Road's shut, challenger. Mandate riders closed the Antumbra gates an hour ago.",
             "Coachway Warden: Nobody rides south to Cragholm till the Synod opens them again."]
-        out.append(ev('RB ' + e['name'].replace(' (Ch14)', ''), e['at'], page(shut, trigger='touch', through=True)))
+        out.append(ev('RB ' + e['name'].replace(' (Ch14)', ''), e['at'], page(shut, trigger='touch', through=True),
+                      # Gemini, 2026-12-17: Act IV is built (story_reboot_ch13.py) - open at STORY_CHAPTER 13, which
+                      # the end of Act III sets (story_reboot_ch12.py, the Throne climax)
+                      page(c['then'], cond={'var': ['STORY_CHAPTER', 13]}, trigger='touch', through=True)))
     return out
 
 
