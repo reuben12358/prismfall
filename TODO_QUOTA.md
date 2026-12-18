@@ -54,7 +54,7 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   79 fights' win rates (`tools/audit/boss_table.py`). Acts II–V's story fights are re-keyed to the caps in force
   (`WRB.rekey`), the Festival to its rule of 95. Changed: Casual Odessa, Ilsa, Bastian, Magnus, Nyx −2 levels; the
   Casual orchard Heracross (Attack ×0.55, HP ×0.8); Reid's first partner is a Lillipup; Chapter 1's road is a ramp.
-- [ ] Casual still under 82%: Tamsin 73 (Grass starter 40), Magnus 73, Nyx 73, Sigrun 53; Kyogre 77, Groudon 63,
+- [ ] Casual still under 82%: ~~Tamsin 73~~ (86% over 180 fights, 2026-12-18: the 73 was a 30-fight sample), Magnus 73, Nyx 73, Sigrun 53; Kyogre 77, Groudon 63,
   Zekrom 77; Festival K8 77, K9 60, Valen 67, Voss 40, the Gilded King 53, Quent 27. Sigrun's is the matchup, not her
   levels (−3 moved it 53 → 57). Retune the old story's bosses when the reboot's Acts II–V are built.
 - [x] The reboot's Acts II–III walked in the engine (Reuben, 2026-12-17): `design/REBOOT_ACTS23_PLAYTEST.md`. Legs

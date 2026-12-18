@@ -225,6 +225,10 @@ Standard and Hard: nothing.
 
 ## Open
 
+- **Tamsin re-measured 2026-12-18 over 180 fights (60 a starter): 86% (Grass 72%, Fire 93%, Water 93%).** The 73%
+  below was 30 fights, and at that size one cell moves about ±15 points; she meets the target and her Casual team
+  is unchanged (a gentler Masquerain measured no better, 74% over 90 fights, and was not kept). Read the other 73s the same way
+  before changing a team.
 - Casual, still under 82%: Tamsin 73, Magnus 73, Nyx 73, Sigrun 53; Kyogre 77, Groudon 63, Zekrom 77; the Festival's
   Kestrel K8 77 and K9 60, Valen 67, Voss 40, the Gilded King 53, Quent 27. The Festival and hijack are fought at 95
   with no bag items. The old story's bosses are best retuned when the reboot's Acts II–V are built.

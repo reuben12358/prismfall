@@ -75,9 +75,6 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 2 ---
     |   [Machoke 76/76 | Carkol 63/63]
-    |   The opposing Carkol used Smack Down!
-    |     HP Machoke (player): 76 -> 71 / 76
-    |   It's not very effective...
     |   Machoke used Rock Tomb!
     |     HP Carkol (foe): 63 -> 0 / 63
     |   It's super effective!
@@ -107,7 +104,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 71/76 | Capsakid 52/52]
+    |   [Machoke 76/76 | Capsakid 52/52]
     |   Machoke used Knock Off!
     |     HP Capsakid (foe): 52 -> 0 / 52
     |   The opposing Capsakid fainted!
@@ -122,9 +119,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     >> sent out (foe): Houndour Lv.20 [EARLYBIRD]
     | 
     | --- Turn 2 ---
-    |   [Machoke 71/76 | Houndour 52/52]
+    |   [Machoke 76/76 | Houndour 52/52]
     |   The opposing Houndour used Bite!
-    |     HP Machoke (player): 71 -> 63 / 76
+    |     HP Machoke (player): 76 -> 68 / 76
     |   It's not very effective...
     |   Machoke used Rock Tomb!
     |     HP Houndour (foe): 52 -> 0 / 52
@@ -155,7 +152,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 63/76 | Salandit 54/54]
+    |   [Machoke 68/76 | Salandit 54/54]
     |   The opposing Salandit used Sweet Scent!
     |     (anim: StatDown)
     |   Machoke's evasiveness harshly fell!
@@ -174,7 +171,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
     | --- Turn 2 ---
-    |   [Machoke 63/76 | Numel 59/59]
+    |   [Machoke 68/76 | Numel 59/59]
     |   Machoke used Rock Tomb!
     |     HP Numel (foe): 59 -> 0 / 59
     |   The opposing Numel fainted!
@@ -199,7 +196,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
     | --- Turn 3 ---
-    |   [Machoke 66/79 | Fletchinder 62/62]
+    |   [Machoke 71/79 | Fletchinder 62/62]
     |   The opposing Fletchinder used Growl!
     |     (anim: StatDown)
     |   Machoke's Attack fell!
@@ -237,7 +234,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 66/79 BURN | Cinderpaw 85/85]
+    |   [Machoke 71/79 BURN | Cinderpaw 85/85]
     |   The wild Cinderpaw used Work Up!
     |     (anim: StatUp)
     |   The wild Cinderpaw's Attack rose!
@@ -250,16 +247,15 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The wild Cinderpaw's Speed fell!
     |   (end of round)
     |     (anim: Burn)
-    |     HP Machoke (player): 66 -> 62 / 79
+    |     HP Machoke (player): 71 -> 67 / 79
     |   Machoke was hurt by its burn!
     | 
     | --- Turn 2 ---
-    |   [Machoke 62/79 BURN | Cinderpaw 12/85]
+    |   [Machoke 67/79 BURN | Cinderpaw 12/85]
     |   The wild Cinderpaw used Headbutt!
     |   The crowd rallied behind the wild Cinderpaw!
-    |     HP Machoke (player): 62 -> 24 / 79
+    |     HP Machoke (player): 67 -> 29 / 79
     |   Machoke used Rock Tomb!
-    |   The crowd rallied behind Machoke!
     |     HP Cinderpaw (foe): 12 -> 1 / 85
     |   It's super effective!
     |     (anim: StatDown)
@@ -274,13 +270,13 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The wild Cinderpaw's Special Attack rose!
     |   (end of round)
     |     (anim: Burn)
-    |     HP Machoke (player): 24 -> 20 / 79
+    |     HP Machoke (player): 29 -> 25 / 79
     |   Machoke was hurt by its burn!
     | 
     | --- Turn 3 ---
-    |   [Machoke 20/79 BURN | Cinderpaw 85/85]
+    |   [Machoke 25/79 BURN | Cinderpaw 85/85]
     |   The wild Cinderpaw used Flame Charge!
-    |     HP Machoke (player): 20 -> 0 / 79
+    |     HP Machoke (player): 25 -> 0 / 79
     |   Machoke fainted!
     |     xx fainted: Machoke (player)
     |     (anim: StatUp)
@@ -298,72 +294,28 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 4 ---
     |   [Wartortle 67/67 | Cinderpaw 85/85]
-    |   Wartortle used Water Pulse!
-    |     HP Cinderpaw (foe): 85 -> 45 / 85
-    |   It's super effective!
     |   The wild Cinderpaw used Ember!
-    |     HP Wartortle (player): 67 -> 52 / 67
+    |     HP Wartortle (player): 67 -> 47 / 67
     |   It's not very effective...
-    |     (anim: Burn)
-    |   Wartortle was burned!
+    |   Wartortle used Water Pulse!
+    |     HP Cinderpaw (foe): 85 -> 40 / 85
+    |   It's super effective!
     |   (end of round)
-    |     (anim: Burn)
-    |     HP Wartortle (player): 52 -> 48 / 67
-    |   Wartortle was hurt by its burn!
     | 
     | --- Turn 5 ---
-    |   [Wartortle 48/67 BURN | Cinderpaw 45/85]
-    |   Wartortle used Water Pulse!
-    |     HP Cinderpaw (foe): 45 -> 5 / 85
-    |   It's super effective!
-    |   The wild Cinderpaw used Flame Charge!
-    |   The crowd rallied behind the wild Cinderpaw!
-    |     HP Wartortle (player): 48 -> 22 / 67
-    |   It's not very effective...
-    |     (anim: StatUp)
-    |   The wild Cinderpaw's Speed rose!
-    |   (end of round)
-    |     (anim: Burn)
-    |     HP Wartortle (player): 22 -> 18 / 67
-    |   Wartortle was hurt by its burn!
-    | 
-    | --- Turn 6 ---
-    |   [Wartortle 18/67 BURN | Cinderpaw 5/85]
+    |   [Wartortle 47/67 | Cinderpaw 40/85]
     |   The wild Cinderpaw used Ember!
-    |   The crowd rallied behind the wild Cinderpaw!
-    |     HP Wartortle (player): 18 -> 0 / 67
+    |     HP Wartortle (player): 47 -> 30 / 67
     |   It's not very effective...
-    |   Wartortle fainted!
-    |     xx fainted: Wartortle (player)
-    |   The crowd went wild for the wild Cinderpaw!
-    |     (anim: StatUp)
-    |   The wild Cinderpaw's Special Attack rose!
-    |     [ability: Cinderpaw (foe)'s Moxie]
-    |     (anim: StatUp)
-    |   The wild Cinderpaw's Attack rose!
-    |   (end of round)
-    | ## FIELD STAGE: COLOSSEUM is now stage 2
-    |   Two down! The crowd is in a frenzy!
-    |   Use next Pokémon?  [auto: Yes]
-    |   Your opponent's weak! Get 'em, Graveler!
-    |     >> sent out (player): Graveler Lv.23 [ROCKHEAD]
-    | 
-    | --- Turn 7 ---
-    |   [Graveler 65/65 | Cinderpaw 5/85]
-    |   The wild Cinderpaw used Ember!
-    |   The crowd rallied behind the wild Cinderpaw!
-    |     HP Graveler (player): 65 -> 21 / 65
-    |   It's not very effective...
-    |   Graveler used Rock Tomb!
-    |   The crowd rallied behind Graveler!
-    |     HP Cinderpaw (foe): 5 -> 0 / 85
+    |   Wartortle used Aqua Tail!
+    |     HP Cinderpaw (foe): 40 -> 0 / 85
     |   It's super effective!
     |   The wild Cinderpaw fainted!
     |     xx fainted: Cinderpaw (foe)
-    |   The crowd went wild for Graveler!
+    |   The crowd went wild for Wartortle!
     |     (anim: StatUp)
-    |   Graveler's Attack rose!
-    |   Graveler got 469 Exp. Points!
+    |   Wartortle's Attack rose!
+    |   Wartortle got 469 Exp. Points!
     |   battle result code: 1
     |   (overworld message) Tester obtained Litleo!
     |   (overworld message) Cinderpaw shakes its smoking mane, looks at the crew, looks at you... and trots over to sit at your feet.
@@ -411,8 +363,8 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
   The Nickit plants itself in front of its hoard and growls at you, every hair on end.
   Kestrel: It thinks you're after the stash. Fight it if you want it. It likes winners.
   Kestrel: Clearly it has awful taste. It picked me.
-  The Nickit scrambles up into the rafters to sulk. It'll come down when it's hungry.
-  Kestrel: You knocked out the pastry thief. Real heroic.
+  Kestrel: You lost to a pastry thief.
+  Kestrel: ...Don't tell anyone. They'd think less of both of us.
     | EL_TART_THIEF/loft
     | ==================
     |   (overworld message) Kestrel: What.
@@ -444,49 +396,36 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   The wild Nickit used Thief!
     |     HP Quilava (player): 43 -> 24 / 47
     |   Quilava used Ember!
-    |     HP Nickit (foe): 47 -> 38 / 64
+    |     HP Nickit (foe): 47 -> 37 / 64
     |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Quilava 24/47 | Nickit 38/64]
-    |   The wild Nickit used Beat Up!
-    |     HP Quilava (player): 24 -> 20 / 47
-    |   Quilava used Flame Wheel!
-    |     HP Nickit (foe): 38 -> 18 / 64
+    |   [Quilava 24/47 | Nickit 37/64]
+    |   The wild Nickit used Thief!
+    |     HP Quilava (player): 24 -> 4 / 47
+    |   Quilava used Ember!
+    |     HP Nickit (foe): 37 -> 22 / 64
     |     (anim: EatBerry)
-    |     HP Nickit (foe): 18 -> 28 / 64
+    |     HP Nickit (foe): 22 -> 32 / 64
     |   The wild Nickit restored a little HP using its Oran Berry!
     |     (anim: Burn)
     |   The wild Nickit was burned!
     |   (end of round)
     |     (anim: Burn)
-    |     HP Nickit (foe): 28 -> 24 / 64
+    |     HP Nickit (foe): 32 -> 28 / 64
     |   The wild Nickit was hurt by its burn!
     | 
     | --- Turn 4 ---
-    |   [Quilava 20/47 | Nickit 24/64 BURN]
-    |   Quilava used Quick Attack!
-    |     HP Nickit (foe): 24 -> 16 / 64
-    |   The wild Nickit used Beat Up!
-    |   But it failed!
-    |   (end of round)
-    |     (anim: Burn)
-    |     HP Nickit (foe): 16 -> 12 / 64
-    |   The wild Nickit was hurt by its burn!
-    | 
-    | --- Turn 5 ---
-    |   [Quilava 20/47 | Nickit 12/64 BURN]
-    |   The wild Nickit used Thief!
-    |     HP Quilava (player): 20 -> 3 / 47
-    |   A critical hit!
-    |   Quilava used Flame Wheel!
-    |     HP Nickit (foe): 12 -> 0 / 64
-    |   The wild Nickit fainted!
-    |     xx fainted: Nickit (foe)
-    |   Quilava got 444 Exp. Points!
-    |   battle result code: 1
-    |   (overworld message) The Nickit scrambles up into the rafters to sulk. It'll come down when it's hungry.
-    |   (overworld message) Kestrel: You knocked out the pastry thief. Real heroic.
+    |   [Quilava 4/47 | Nickit 28/64 BURN]
+    |   The wild Nickit used Quick Attack!
+    |     HP Quilava (player): 4 -> 0 / 47
+    |   Quilava fainted!
+    |     xx fainted: Quilava (player)
+    |   You have no more Pokémon that can fight!
+    |   You panicked and dropped $360...
+    |   battle result code: 2
+    |   (overworld message) Kestrel: You lost to a pastry thief.
+    |   (overworld message) Kestrel: ...Don't tell anyone. They'd think less of both of us.
 -- EL_TART_THIEF / loft
   The Nickit peers down from the rafters. Kestrel pretends to be asleep.
   Kestrel: Huh. It went with you.
@@ -822,7 +761,7 @@ Z: Aria (OCTAVE_SINGER v60) vs a neutral Snorlax
     xx fainted: Snorlax (player)
   You have no more Pokémon that can fight!
   You lost against Chorister Aria!
-  You gave $3,452 to the winner...
+  You gave $3,092 to the winner...
   battle result code: 2
   
 RESULT: player lost after 2 turn(s)

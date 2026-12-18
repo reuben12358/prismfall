@@ -31,7 +31,7 @@ Logic test only: no screens. Dialogue and battle logs: `transcript.txt`.
 | PASS | EL_TART_THIEF/offer used every scripted answer | 0 unused |
 | PASS | four sightings -> loft step | loft chase=4 |
 | PASS | EL_TART_THIEF/loft used every scripted answer | 0 unused |
-| PASS | real wild battle vs Nickit ran | :won |
+| PASS | real wild battle vs Nickit ran | :lost |
 | PASS | Kestrel +1 for splitting the evidence | -1 -> 0 |
 | PASS | a knocked-out Nickit leaves the quest at the loft (retry) | loft |
 | PASS | capture -> step :return | return |
