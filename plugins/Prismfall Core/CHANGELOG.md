@@ -2,6 +2,13 @@
 
 Notes between workstreams. Newest first. Not loaded by the PluginManager (only .rb files are).
 
+## 2026-12-18 - What a blackout costs (`054_BlackoutFee.rb`)
+- The engine's fee (highest level x up to 120) left the fought walk of Acts II-III at $0 from Chapter 6 on
+  (`design/ACTS23_DIFFICULTY.md`). A blackout now takes that fee or a share of the money carried, whichever is less:
+  `DIFFICULTIES[...][:blackout_share]`, Casual 0.05, Standard 0.10, Hard nil (the engine's fee).
+- `Prismfall.blackout_fee(max_level, badges, money)` is the one rule; `Battle#pbLoseMoney` uses it.
+  Test: tools/harness/run_break_guards.rb.
+
 ## 2026-12-12 - Cap Lock (`042_CapLock.rb`): optional fights only
 - Reuben: "do this only for the optional fights, not the mandatory fights". Side-quest fights (anything a Trials
   scene starts), cameo fights (`Prismfall.cameo_battle`) and Bob each have a home cap: the cap of the quest's

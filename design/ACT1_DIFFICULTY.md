@@ -1,5 +1,9 @@
 # Act I difficulty, measured (Claude, 2026-12-16)
 
+> 2026-12-18: measured before two engine fixes (the AI against Wonder Guard; the player-side AI's switching) and not
+> redone since. Two fresh fought runs of Act I on the current build ended with Dorian, Tamsin, Marisol and Rook all
+> walls and the party at the cap (40–41). Acts II–III: `design/ACTS23_DIFFICULTY.md`.
+
 Reuben: "focus on the game balance, start judging the difficulty without skipping battles". Until today the Act I walk
 auto-won every battle. This is the first time the reboot's Act I was played with the battles fought.
 

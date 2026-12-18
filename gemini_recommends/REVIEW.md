@@ -3023,3 +3023,43 @@ note): please play each gym from the street.
    Brazier are retired in favour of the RB trials; Thornguard Rowe left on 841; Ch14 Ruin bars the hospice door.
 7. Transfers end with a fade-in (`BLACK` + transfer + `FADEIN`); older `story_reboot_ch11.py` may leave the screen
    black after its transfers — please check in the engine.
+
+## 2026-12-18, night (Claude): Acts II–III with every battle fought — two engine bugs, the ice roads, the blackout fee
+
+Reuben asked for Acts II–III played with the battles fought, not auto-won. Four full playthroughs, about 530 battles
+each, 0 walk problems. The page is `design/ACTS23_DIFFICULTY.md`. What you need from it:
+
+**1. Named trainers never saw the player (fixed, and it touches your maps' BUILT names).** The engine finds a sight
+trainer by its event NAME: it needs `Trainer(4)` in it. The builder gave a trainer with a name of its own
+("Fisherman Gil") that name alone, so 208 of the game's 469 trainers (every named one from Act II on) never noticed
+the player. `mapgen/build.py` now writes the built event's name as `Fisherman Gil Trainer(4)`. **Your specs and
+layouts are unchanged; nothing for you to edit.** Three things to keep in mind:
+   - Keep writing `name='...'` and `sight=N` on `trainer(...)` as you do. Do not add "Trainer(n)" yourself.
+   - If a script or a tool of yours ever looks a trainer event up by its built name (`$game_map.events` by name), the
+     name now ends in ` Trainer(n)`. Nothing does today (I searched the specs and the plugins for all 206 names).
+   - Road trainers in Acts II–V now walk up and challenge. A cutscene that marches the player past a trainer's line of
+     sight will be interrupted by that trainer: Acts II–III's walk passes clean; check this when you place trainers
+     on Chapters 13–18 roads.
+
+**2. The AI could not attack Wonder Guard** (every damaging move scored "will fail"; a route Shedinja beat six).
+`~Prismfall Base Fixes/011_AI_WonderGuard.rb`. Nothing for you.
+
+**3. The ice roads (my lane, done).** Ordinary trainers on the Snowy Mountain field won 52% of their first fights
+against the fought player; everywhere else 0–7%. Blizzard was boosted twice there and never missed. The field now
+boosts Ice moves once and Blizzard misses as usual without hail; Black Belt Styr and Cool Trainer Eskil have four
+Pokémon, not five (Styr: Crabominable for the Galarian Darmanitan). **If you wrote lines that call Styr's team "five"
+or name his Darmanitan, tell me**; his lose-text ("I break ice with my head.") still fits.
+
+**4. A blackout costs less (my lane, done).** The engine's fee left every run at $0 for most of Acts II–III. It is
+now the engine's fee or 10% of the money carried (5% on Casual; Hard as before), whichever is less. If a line of
+yours quotes what a loss costs, it should not name a number.
+
+**5. Not changed.** No Warden and no story boss. All eight Wardens of Acts II–III beat the unprepared player every
+time but Juno (2 runs of 4), which is what the win-rate tables already said. Daro, Hollis and Dr. Solis are
+Warden-grade and cannot be skipped; that is how they are meant to be, so the dialogue around them should not promise
+an easy fight.
+
+**One thing I would like from you:** Daro (Chapter 7), Hollis (Chapter 9) and Solis (Chapter 11) each come straight
+after a road with no Pokémon Center between the last town and the fight. If the scene before each has a natural
+place for someone to heal the party (Harlan's medic, a field tent), say where and I will wire it; if you want the
+player to arrive worn down, leave it.

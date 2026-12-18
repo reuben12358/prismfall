@@ -124,6 +124,7 @@ module Prismfall
   #   :cap_bonus         added to every gym level cap
   #   :ai_skill_min      minimum AI skill for NPC trainers (nil = unchanged; 48 = "high", 100 = "best")
   #   :ai_skill_max      maximum AI skill for NPC trainers (nil = unchanged)
+  #   :blackout_share    the most of the money carried that a blackout takes (nil = the engine's fee; 054_BlackoutFee.rb)
   DIFFICULTIES = {
     :CASUAL => {
       :name              => "Casual",
@@ -138,7 +139,8 @@ module Prismfall
       :candy_at_cap      => false,
       :cap_bonus         => 0,
       :ai_skill_min      => nil,
-      :ai_skill_max      => nil
+      :ai_skill_max      => nil,
+      :blackout_share    => 0.05
     },
     :STANDARD => {
       :name              => "Standard",
@@ -153,7 +155,8 @@ module Prismfall
       :candy_at_cap      => false,
       :cap_bonus         => 0,
       :ai_skill_min      => nil,
-      :ai_skill_max      => nil
+      :ai_skill_max      => nil,
+      :blackout_share    => 0.10
     },
     :HARD => {
       :name              => "Hard",
@@ -168,7 +171,8 @@ module Prismfall
       :candy_at_cap      => false,
       :cap_bonus         => 0,
       :ai_skill_min      => 64,
-      :ai_skill_max      => nil
+      :ai_skill_max      => nil,
+      :blackout_share    => nil
     }
   }
 

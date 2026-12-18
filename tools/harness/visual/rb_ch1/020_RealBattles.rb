@@ -14,7 +14,10 @@
 #     (after one turn of fighting); buys Poké Balls and potions in each town with the money it has;
 #   * heals at every town with a Pokémon Center, and before each Gym Leader (walks back to the Center);
 #   * uses potions between battles (under half HP) and up to three in a battle;
-#   * a new move replaces the weakest one when it is stronger; nothing is taught by TM.
+#   * a new move replaces the weakest one when it is stronger; nothing is taught by TM;
+#   * with six in the party it still catches a clearly stronger wild species (base stats 40 above its weakest
+#     member's): Ultra Balls from the fifth badge, thrown from the first turn; the weakest goes to the PC
+#     (RB_UPGRADE=0: the six it has are the six it keeps).
 # When it loses a fight the story does not let it lose: it is healed (the blackout), pays the blackout's money,
 # trains on the last grass it saw (RB_GRIND real wild battles) and tries again; after RB_TRIES losses the fight is
 # marked a WALL and passed, so the rest of the act can still be measured.
@@ -34,6 +37,8 @@ module RealRun
   SKILL     = (ENV["RB_SKILL"] || 100).to_i
   TRAINERS  = ENV["RB_TRAINERS"] != "0"       # RB_TRAINERS=0: only the trainers the road itself walks into
   CATCH     = ENV["RB_CATCH"] != "0"
+  UPGRADE   = ENV["RB_UPGRADE"] != "0"        # a full party still catches a clearly stronger species and benches its weakest
+  UP_MARGIN = (ENV["RB_UP_MARGIN"] || 40).to_i
   # RB_STYLE=team (default): the weakest able Pokémon leads and, when the foe out-levels it, switches to the strongest
   # on the first turn (switch-training, how a team is raised without an Exp. All). RB_STYLE=carry: the strongest leads.
   STYLE     = (ENV["RB_STYLE"] || "team")
@@ -45,7 +50,7 @@ module RealRun
   @n = File.foreach(LOG).count if File.exist?(LOG) && !ENV["ACT1_FROM"].to_s.empty?   # a resumed walk goes on numbering
 
   class << self
-    attr_accessor :battle, :catching, :own_wild, :last_grass, :foes0, :swap_to, :big
+    attr_accessor :battle, :catching, :upgrading, :own_wild, :last_grass, :foes0, :swap_to, :big
 
     def on?; return ENV["RB_REAL"] == "1"; end
 
@@ -86,6 +91,36 @@ module RealRun
 
     def interlude?; return (pf_interlude? rescue false); end
 
+    #--- a stronger species met in the grass: caught, and the weakest of the six goes to the PC ----------------------
+    def bst(species); return GameData::Species.get(species).base_stats.values.sum; end
+    def ball; return [:ULTRABALL, :GREATBALL, :POKEBALL].find { |b| $bag.has?(b) }; end
+    def weakest_index; return $player.party.each_index.min_by { |k| bst($player.party[k].species) }; end
+
+    def upgrade?(species)
+      return false if !UPGRADE || !CATCH || interlude? || $player.party.length < 6 || !ball || $player.owned?(species)
+      return bst(species) >= bst($player.party[weakest_index].species) + UP_MARGIN
+    end
+
+    def swap_in_catch(species)
+      found = nil
+      $PokemonStorage.maxBoxes.times do |b|
+        $PokemonStorage.maxPokemon(b).times do |i|
+          pk = $PokemonStorage[b, i]
+          found = [b, i, pk] if pk && pk.species == species
+        end
+      end
+      return if !found
+      b, i, pk = found
+      k = weakest_index
+      old = $player.party[k]
+      return if bst(pk.species) < bst(old.species) + UP_MARGIN
+      $PokemonStorage[b, i] = old
+      pk.heal
+      $player.party[k] = pk
+      note("upgrade", :in => [pk.species, pk.level, bst(pk.species)], :out => [old.species, old.level, bst(old.species)], :party => party_rows)
+      DemoRun.log("REAL upgrade: #{pk.species} #{pk.level} joins, #{old.species} #{old.level} to the PC; party #{party_text}")
+    end
+
     #--- the town: the Center and the Mart ---------------------------------------------------------------------------
     def best_potion
       return :HYPERPOTION if $player.badge_count >= 5
@@ -110,6 +145,7 @@ module RealRun
         $bag.add(item, n); $player.money -= n * price; bought[item] = n
       end
       buy.call(:POKEBALL, 8) if CATCH && $player.party.length < 6
+      buy.call(($player.badge_count >= 5) ? :ULTRABALL : :GREATBALL, 6) if CATCH && UPGRADE && $player.party.length >= 6 && $player.money >= 12000
       pot = best_potion
       budget = ($player.money * 0.7).to_i
       n = [[budget / GameData::Item.get(pot).price, 8 - $bag.quantity(pot)].min, 0].max
@@ -174,10 +210,15 @@ module RealRun
       retreat_if_hurt
       @own_wild = true
       @catching = try_catch && CATCH && $player.party.length < 6 && $bag.has?(:POKEBALL) && !$player.owned?(enc[0])
-      WildBattle.start(enc[0], enc[1])
+      @upgrading = try_catch && upgrade?(enc[0])
+      @catching ||= @upgrading
+      full = $player.party.length >= 6
+      $PokemonSystem.sendtoboxes = 1 if full          # "send it to a Box" without the menu; swap_in_catch does the swap
+      out = WildBattle.start(enc[0], enc[1])
+      swap_in_catch(enc[0]) if full && @upgrading && $player.owned?(enc[0])
       return true
     ensure
-      @own_wild = false; @catching = false
+      @own_wild = false; @catching = false; @upgrading = false
     end
 
     # what the run remembers goes in the save (a walk resumed from a checkpoint is still one player's game)
@@ -216,8 +257,7 @@ module RealRun
 
     def blackout_money
       top = $player.party.map(&:level).max || 1
-      mult = [8, 16, 24, 36, 48, 64, 80, 100, 120]
-      lost = [top * mult[[$player.badge_count, mult.length - 1].min], $player.money].min
+      lost = Prismfall.blackout_fee(top)             # the game's own rule (Core 054)
       $player.money -= lost
       return lost
     end
@@ -403,10 +443,12 @@ if RealRun.on?
 
     alias real_pbDefaultChooseEnemyCommand pbDefaultChooseEnemyCommand unless method_defined?(:real_pbDefaultChooseEnemyCommand)
     def pbDefaultChooseEnemyCommand(idxBattler)
-      if RealRun.catching && @battle.wildBattle? && !@battle.opposes?(idxBattler) && $bag.has?(:POKEBALL) && @battle.turnCount >= 1
+      ball = RealRun.upgrading ? RealRun.ball : :POKEBALL
+      if RealRun.catching && @battle.wildBattle? && !@battle.opposes?(idxBattler) && ball && $bag.has?(ball) &&
+         (@battle.turnCount >= 1 || RealRun.upgrading)             # an upgrade is not hit first: at these levels one hit is the knock-out
         foe = @battle.allOtherSideBattlers(idxBattler).first
         if foe && !foe.fainted?
-          @battle.pbRegisterItem(idxBattler, :POKEBALL, foe.index)
+          @battle.pbRegisterItem(idxBattler, ball, foe.index)
           return
         end
       end

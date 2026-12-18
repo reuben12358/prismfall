@@ -35,6 +35,16 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   **Chapter 4 done 2026-12-16: the reboot's Act I plays to its end** (`story_reboot_ch4.py`, walked from Chapter 3's end
   save through Harlan, Gym 4, the blackout, the vault and the morning to END OF ACT I, V101 2 / V102 5, `ACT1_FROM=ch4`;
   both halves of the split walked; side: #18, the Field Medic). Chain save `rb_act1_end.rxdata`.
+- [x] **Acts II–III with every battle fought** (Reuben, 2026-12-18: "get to it!"): `RB_REAL=1 ACT1_FROM=act2`, four
+  full playthroughs, `design/ACTS23_DIFFICULTY.md`. Found and fixed: the AI could not attack Wonder Guard (Base Fixes
+  011); 208 named trainers never saw the player (`mapgen/build.py`, 79 maps; this was the level jump at each chapter's
+  first boss); the Snowy Mountain roads' ordinary trainers won half their fights (field: Ice moves boosted once,
+  Blizzard misses without hail; Styr and Eskil to four Pokémon); the blackout fee emptied the wallet (Core 054: the
+  engine's fee or 10% of the money carried, 5% on Casual, Hard unchanged). Wardens and story bosses untouched.
+- [ ] One more end-to-end fought walk of Acts I–III on the build with the fee cap and the ice-road fixes together, and
+  Act I's page (`design/ACT1_DIFFICULTY.md`, 12-16) redone on it (its road numbers predate the two engine fixes).
+- [ ] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
+  sit between this floor and the win-rate test's typical team.
 - [x] A blind playthrough of Act I (Reuben, 2026-12-16: "play thru it as if u had 0 knowledge"): `RB_BLIND=1` on the
   walker logs every line and objective and takes the player's screenshots. Fixed: the Main Quest and the chapter cards
   on reboot saves (Trials 142), the old Pageant (145) and Playhouse Juno retired, the badge-case chord and stage

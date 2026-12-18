@@ -145,6 +145,25 @@ end
 pov.call("R7REID", 7, :RADICAL_DARO, "Radical Squad", 2, 7, :VOLCANIC, "Ch7 side story: Reid's five (Lv 49) and Daro's squad (Volcanic; scripted to go on either way)")
 pov.call("R11MILA", 8, :FIXER_VEX, "Vex", 4, 10, :STORMFRONT, "Ch11 side story: Mila's five (Lv 64) and Vex on the Spire roof (Stormfront; goes on either way)")
 
+# Ordinary road trainers (2026-12-18). The fought walk of Acts II-III (020_RealBattles.rb) lost 52% of its first tries
+# against the ordinary trainers of the Snowy Mountain roads and 0-7% on most other fields, with the party above them
+# in level. These cells put the same trainers in front of the test's typical team at the cap in force, on their road's
+# field: RT_<name>. The last four are the yardstick: roads of the same chapters on other fields.
+[["RT_HALVAR", :POKEMONRANGER_M, "Halvar", 9, :SNOWY_MOUNTAIN, "Ch10 the Hoarwood"],
+ ["RT_STYR", :BLACKBELT, "Styr", 9, :SNOWY_MOUNTAIN, "Ch10 Frostfang Pass"],
+ ["RT_DAGNY", :COOLTRAINER_F, "Dagny", 9, :SNOWY_MOUNTAIN, "Ch10 Frostfang Pass"],
+ ["RT_BJARNE", :HIKER, "Bjarne", 9, :SNOWY_MOUNTAIN, "Ch10 Frostfang Pass"],
+ ["RT_ESKIL", :COOLTRAINER_M, "Eskil", 10, :SNOWY_MOUNTAIN, "Ch11 the Thane's Sled-Road"],
+ ["RT_HALLVARD", :HIKER, "Hallvard", 10, :SNOWY_MOUNTAIN, "Ch11 the Thane's Sled-Road"],
+ ["RT_THORA", :SCIENTIST, "Thora", 10, :SNOWY_MOUNTAIN, "Ch11 the Thane's Sled-Road"],
+ ["RT_GARROD", :SUPERNERD, "Garrod", 8, :SCRAPYARD, "Ch9 the Tailings"],
+ ["RT_ROSAMUND", :LADY, "Rosamund", 8, :FAIRY_TALE, "Ch9 the Briarway"],
+ ["RT_FERRO", :ENGINEER, "Ferro", 11, :STORMFRONT, "Ch12 Conductors' Causeway"],
+ ["RT_ODILON", :PAINTER, "Odilon", 11, :MIRROR_ARENA, "Ch12 Mirror Mere"]
+].each do |key, tt, nm, b, field, where|
+  WR::FIGHTS[key] = WR4.story(tt, nm, 0, b, 0, field, "#{where}: road trainer #{nm} (#{field})")
+end
+
 # Acts II-V (winrates_r4.rb): its story, rival and boss fights carry the level caps of 2026-11-26. The caps were
 # redone on 2026-12-14 (design/LEVEL_CURVE.md), so each fight's challenger is re-keyed to the cap in force with that
 # many badges (the next gym's cap). With 18 badges: the Festival's bracket, final and hijack are fought under its

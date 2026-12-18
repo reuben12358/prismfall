@@ -825,6 +825,30 @@ check("every named trainer can see the player: its built event name carries the 
 gates = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "warden_gates.json")))["wardens"].map { |w| w["cap"] }
 check("design/warden_gates.json carries the level caps in force (it kept the curve of before 12-14)",
       gates == Prismfall::GYMS.first(18).map { |g| g[:cap] }, "#{gates.inspect} vs #{Prismfall::GYMS.first(18).map { |g| g[:cap] }.inspect}")
+# 2026-12-18, the fought walk of Acts II-III: the ordinary trainers of the Snowy Mountain roads won half their fights
+# (every other road's, 0-7%). The field gave Blizzard x1.5 as an Ice move and x1.3 again as a wind, and let it never
+# miss with no hail up.
+snow = FieldEffects.data(:SNOWY_MOUNTAIN) rescue (FieldEffects.get(:SNOWY_MOUNTAIN) rescue nil)
+snow_winds = ((snow && snow[:damage_mods]) || []).flat_map { |m| m[:moves] || [] }
+check("Snowy Mountain: Ice moves are boosted once (Blizzard, Icy Wind and Mountain Gale are not gale moves too), and Blizzard can miss without hail",
+      !snow.nil? && (snow_winds & [:BLIZZARD, :ICYWIND, :MOUNTAINGALE]).empty? && snow_winds.include?(:HURRICANE) &&
+      ((snow[:accuracy_mods] || []).none? { |m| (m[:moves] || []).include?(:BLIZZARD) }) && snow[:type_mods][:ICE] == 1.5,
+      "winds #{snow_winds.inspect} accuracy #{snow && snow[:accuracy_mods].inspect}")
+# 2026-12-18: the engine's blackout fee (level x up to 120) left the fought walk at $0 from Chapter 6 on. It is capped
+# at a share of the money carried on Casual and Standard (Core 054); Hard keeps the engine's fee.
+fees = begin
+  d0 = Prismfall.state.difficulty
+  out = [:CASUAL, :STANDARD, :HARD].map do |m|
+    Prismfall.state.difficulty = m
+    [Prismfall.blackout_fee(63, 9, 30_000), Prismfall.blackout_fee(63, 9, 500_000), Prismfall.blackout_fee(63, 9, 0)]
+  end
+  Prismfall.state.difficulty = d0
+  out
+rescue StandardError => e
+  [[e.class.to_s, e.message]]
+end
+check("a blackout takes the engine's fee or a share of the wallet, whichever is less (Casual 5%, Standard 10%, Hard the engine's)",
+      fees == [[1500, 7560, 0], [3000, 7560, 0], [7560, 7560, 0]], fees.inspect)
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
