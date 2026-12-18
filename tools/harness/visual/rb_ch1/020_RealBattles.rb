@@ -1,5 +1,6 @@
 #===============================================================================
-# DEV-ONLY: the reboot's Act I walked with every battle FOUGHT (Claude, 2026-12-16).
+# DEV-ONLY: the reboot walked with every battle FOUGHT (Claude, 2026-12-16: Act I; 2026-12-18: Acts II-III too,
+# ACT1_FROM=act2 from the fought Act I's own end save, legs rb16-rb23 of 030_RebootActs23.rb).
 #   RB_REAL=1 bash tools/harness/visual/intro/run_intro.sh --capture .../010_RebootCh1Walk.rb --plan rbch1walk
 # 010's walker auto-wins battles (it checks the story's flow). With RB_REAL=1 it loads this file and nothing is
 # skipped: every battle runs through the real battle code with the engine's AI on the player's side
@@ -36,10 +37,12 @@ module RealRun
   # RB_STYLE=team (default): the weakest able Pokémon leads and, when the foe out-levels it, switches to the strongest
   # on the first turn (switch-training, how a team is raised without an Exp. All). RB_STYLE=carry: the strongest leads.
   STYLE     = (ENV["RB_STYLE"] || "team")
-  EXPALL    = ENV["RB_EXPALL"] == "1"         # the same walk with the Exp. All's effect on (the game never gives one)
-  TOWNS     = [100, 140, 120, 570, 160, 590, 180]        # a Pokémon Center and a Mart
+  EXPALL    = ENV["RB_EXPALL"] == "1"         # force the Exp. All's effect on (Larch hands one over in the reboot's Chapter 1 now, so it is on anyway)
+  TOWNS     = [100, 140, 120, 570, 160, 590, 180]        # a Pokémon Center and a Mart (Act I; later towns: town?)
+  BIG       = /LEADER_|RIVAL_|FIXER_|RADICAL_|COMMANDER_|DOCTOR_/   # the story's named fights: the best leads, the log is kept
   HEALS     = [:POTION, :SUPERPOTION, :HYPERPOTION]
   @seen = {}; @n = 0; @last_grass = nil; @own_wild = false; @catching = false; @battle = nil; @events = []
+  @n = File.foreach(LOG).count if File.exist?(LOG) && !ENV["ACT1_FROM"].to_s.empty?   # a resumed walk goes on numbering
 
   class << self
     attr_accessor :battle, :catching, :own_wild, :last_grass, :foes0, :swap_to, :big
@@ -88,6 +91,13 @@ module RealRun
       return :HYPERPOTION if $player.badge_count >= 5
       return :SUPERPOTION if $player.badge_count >= 1
       return :POTION
+    end
+
+    # Acts II-III: any map with a Pokémon Center's door on it
+    def town?(map_id)
+      return true if TOWNS.include?(map_id)
+      return false if map_id < 200 || map_id != $game_map.map_id
+      return $game_map.events.values.any? { |e| e.name =~ /Pok[eé]mon Cent(er|re)/ }
     end
 
     def town
@@ -172,13 +182,13 @@ module RealRun
 
     # what the run remembers goes in the save (a walk resumed from a checkpoint is still one player's game)
     def memo; return ($PokemonGlobal.instance_variable_get(:@rb_real) || $PokemonGlobal.instance_variable_set(:@rb_real, { :seen => {}, :grass => nil })); end
-    GRASS_BY_BADGE = { 0 => 528, 1 => 541, 2 => 578, 3 => 580, 4 => 593 }
+    GRASS_BY_BADGE = { 0 => 528, 1 => 541, 2 => 578, 3 => 580, 4 => 593 }    # only until the save has seen grass of its own
 
     def visit(map_id)
       return if !on? || memo[:seen][map_id] || interlude? || $player.party.empty?
       return if DemoRun.w_busy?
       memo[:seen][map_id] = true
-      town if TOWNS.include?(map_id)
+      town if town?(map_id)
       if enc_type(map_id)
         memo[:grass] = map_id
         WILDS.times { |i| wild(map_id, true); DemoRun.w_settle; patch_up }
@@ -252,7 +262,7 @@ module RealRun
         before = party_rows
         @battle = nil; @foes0 = []; @swap_to = nil
         gym = (pbGetMapNameFromId($game_map.map_id).to_s =~ /Gym|Playhouse/) ? true : false   # in a gym the best leads
-        line_up(!!(leader || gym || name =~ /FIXER_/ || (mod == WildBattle && !own)))
+        line_up(!!(leader || gym || name =~ BIG || (mod == WildBattle && !own)))
         hung = false
         begin
           watchdog; beat; @in_fight = true
@@ -279,7 +289,7 @@ module RealRun
                    :can_lose => can_lose0, :partner => !!$PokemonGlobal.partner, :interlude => interlude?,
                    :double => (b ? !b.singleBattle? : false), :field => ((b.field_effect rescue nil)),
                    :errors => log.errors.length, :catch => @catching, :hung => hung)
-        keep = hung || !own && (outcome != 1 || leader || name =~ /RIVAL_|FIXER_/ || mod == WildBattle) || !log.errors.empty?
+        keep = hung || !own && (outcome != 1 || leader || name =~ BIG || mod == WildBattle) || !log.errors.empty?
         if keep
           Dir.mkdir(LOGDIR) rescue nil
           File.write(File.join(LOGDIR, format("%03d_%s_try%d.txt", row[:n], name.gsub(/[^A-Za-z0-9]+/, "_")[0, 50], tries)), log.text)
@@ -377,7 +387,20 @@ if RealRun.on?
     end
   end
 
+  # The engine AI plays the player's side, and its "should I switch out?" is not how a person plays: a confused lead is
+  # swapped out and back turn after turn (Ruin Maniac Lucan's Shedinja beat six Pokemon at full health that way, 43
+  # turns, with Bite and Night Slash unused on the bench). From 2026-12-18 the player's side stays in and attacks; it
+  # still switches when every move it has is useless (the AI's own "terrible moves" switch), and on turn one in the
+  # team style below. RB_SWITCHY=1 gives the old behaviour (Act I's report of 12-16 was measured with it).
   class Battle::AI
+    alias real_pbChooseToSwitchOut pbChooseToSwitchOut unless method_defined?(:real_pbChooseToSwitchOut)
+    def pbChooseToSwitchOut(terrible_moves = false)
+      if !terrible_moves && ENV["RB_SWITCHY"] != "1" && @user && !@battle.opposes?(@user.index) && @battle.pbOwnedByPlayer?(@user.index)
+        return false
+      end
+      return real_pbChooseToSwitchOut(terrible_moves)
+    end
+
     alias real_pbDefaultChooseEnemyCommand pbDefaultChooseEnemyCommand unless method_defined?(:real_pbDefaultChooseEnemyCommand)
     def pbDefaultChooseEnemyCommand(idxBattler)
       if RealRun.catching && @battle.wildBattle? && !@battle.opposes?(idxBattler) && $bag.has?(:POKEBALL) && @battle.turnCount >= 1

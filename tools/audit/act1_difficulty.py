@@ -1,4 +1,5 @@
-"""Act I difficulty from a real-battle walk (tools/harness/visual/rb_ch1/020_RealBattles.rb, RB_REAL=1).
+"""Difficulty from a real-battle walk (tools/harness/visual/rb_ch1/020_RealBattles.rb, RB_REAL=1): Act I, and from
+2026-12-18 Acts II-III (the file keeps its first name).
 
     python3 -I tools/audit/act1_difficulty.py RUN.jsonl [RUN2.jsonl ...] [--md OUT.md]
 
@@ -40,7 +41,7 @@ def report(path):
         sum(r['outcome'] in (2, 5) for r in wild), sum(r.get('grind_battles', 0) for r in retries)))
     out.append('- retreats to a Center mid-route: %d; blackouts to trainers: %d; hangs: %d' % (
         sum(r['kind'] == 'retreat' for r in rows), len(retries) + len(walls), sum(bool(r.get('hung')) for r in battles)))
-    out += ['', '| # | Where | Fight | Cap | Party levels | Foe levels | Result | Tries | Grind |', '|---|---|---|---|---|---|---|---|---|']
+    out += ['', '| # | Ch | Where | Fight | Cap | Party levels | Foe levels | Result | Tries | Grind |', '|---|---|---|---|---|---|---|---|---|---|']
     seen = {}
     for r in battles:
         if r['kind'] == 'wild':
@@ -50,7 +51,7 @@ def report(path):
         seen.setdefault(key, []).append(r)
     for (t, _m), tries in seen.items():
         r0, rl = tries[0], tries[-1]
-        big = any(k in t for k in ('LEADER_', 'RIVAL_', 'FIXER_')) or r0['kind'] == 'boss'
+        big = any(k in t for k in ('LEADER_', 'RIVAL_', 'FIXER_', 'RADICAL_', 'COMMANDER_', 'DOCTOR_')) or r0['kind'] == 'boss'
         lost_any = any(x['outcome'] in (2, 5) for x in tries)
         if not (big or lost_any):
             continue
@@ -60,11 +61,11 @@ def report(path):
         if r0.get('can_lose') and r0['outcome'] in (2, 5):
             res = 'lost (story goes on)'
         if r0.get('interlude'):
-            res += ' [Tessa]'
+            res += ' [side story]'
         if r0.get('partner'):
             res += ' [partner]'
-        out.append('| %d | %s | %s | %s | %s | %s | %s | %d | %d |' % (
-            r0['n'], r0['map_name'], t.replace('|', '/'), r0.get('cap'), lv_text(r0['before']),
+        out.append('| %d | %s | %s | %s | %s | %s | %s | %s | %d | %d |' % (
+            r0['n'], r0.get('chapter', ''), r0['map_name'], t.replace('|', '/'), r0.get('cap'), lv_text(r0['before']),
             '/'.join(str(l) for _s, l in r0['foes']), res, len(tries), g))
     out.append('')
     return '\n'.join(out)

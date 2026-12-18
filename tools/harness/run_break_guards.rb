@@ -775,6 +775,32 @@ bad = towers.reject do |file, mid, name|
 end
 check("Mirefen's filter towers are gone once the docks are called (a cleared tower said \"talk to Corvin\" for a road no longer on offer)",
       bad.empty?, bad.map(&:last).join(", "))
+# 2026-12-18, the fought walk of Acts II-III: the AI scored every damaging move as "will fail" against Wonder Guard
+# (Base Fixes 011), so with the AI on the player's side Ruin Maniac Lucan's Shedinja beat six Pokemon four levels above
+# it, four times running.
+wg = begin
+  party0 = $player.party
+  badges0 = $player.badges.dup
+  $player.badges = Array.new(18, true)          # a traded-level Pokemon obeys
+  pk = Pokemon.new(:THIEVUL, 44)
+  pk.forget_all_moves
+  [:NIGHTSLASH, :BODYSLAM].each { |m| pk.learn_move(m) }      # one move that can hurt it, one that cannot
+  pk.calc_stats
+  $player.party = [pk]
+  log = Harness.run_battle("the AI against Wonder Guard", :seed => 3) do
+    setBattleRule("canLose")
+    TrainerBattle.start(:RUINMANIAC, "Lucan", 0)
+  end
+  turn1 = log.text[/--- Turn 1 ---.*?(--- Turn 2 ---|\z)/m].to_s
+  [turn1.include?("Shedinja fainted"), turn1.include?("switch out") ? false : true, turn1.lines.map(&:strip).reject(&:empty?).first(8).join(" / ")]
+rescue StandardError => e
+  [false, "#{e.class}: #{e.message}"]
+ensure
+  $player.party = party0
+  $player.badges = badges0 if badges0
+end
+check("the AI attacks a Wonder Guard Pokemon with a super effective move (it scored them all as failing and switched for ever)",
+      wg.first(2).all? { |v| v == true }, wg.inspect)
 gates = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "warden_gates.json")))["wardens"].map { |w| w["cap"] }
 check("design/warden_gates.json carries the level caps in force (it kept the curve of before 12-14)",
       gates == Prismfall::GYMS.first(18).map { |g| g[:cap] }, "#{gates.inspect} vs #{Prismfall::GYMS.first(18).map { |g| g[:cap] }.inspect}")
