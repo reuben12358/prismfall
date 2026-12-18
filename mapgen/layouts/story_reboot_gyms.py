@@ -11,12 +11,14 @@ the "RB ..." one below stands on the same tile:
   * then the lines Gemini wrote for after each gym (story/54-61_REBOOT_SCRIPT_CH5-12.md, read from the scripts here so
     they stay in step); the Warden repeats the last of them when spoken to again.
 
-Also the Heartgarden Gym's doors (283): shut until the siege is settled (RB_CH9_STEP 2), as the script has it; the old
+Also HM02 Fly (270: Odessa in the Pit's foyer waits on old CH9_STEP 6; the reboot's waits on Kaito's badge), and the
+Heartgarden Gym's doors (283): shut until the siege is settled (RB_CH9_STEP 2), as the script has it; the old
 doors never open on a reboot save.
 
-    python3 -I layouts/story_reboot_gyms.py && python3 -I build.py 213 233 253 274 283 293 313 333 354 --no-preview
+    python3 -I layouts/story_reboot_gyms.py && python3 -I build.py 213 233 253 270 274 283 293 313 333 354 --no-preview
 """
 import copy
+import json
 import os
 import re
 import sys
@@ -52,7 +54,8 @@ OLD = ('sings', 'singing', 'never sang', 'chord', 'Imelda', 'Sovereign', 'Uncle 
        'more than the people', "didn't want this seat", 'drowning in flowers', "I'm the Warden of Verdance",
        'let it grow', 'kind or tactical', 'Midnight', 'The seal', 'Reading Hall', 'and a Bleed', 'hand them to a clerk',
        'joke in there about Wardens', 'not going to make it', 'checked. Twice', 'sheathed for ten years',
-       'One more thing', 'the lake breathes', 'legs in the bedrock', 'Everything you carry is strange', 'He wrote back')
+       'One more thing', 'the lake breathes', 'legs in the bedrock', 'Everything you carry is strange', 'He wrote back',
+       'The Meadow badge is yours')      # Juno hands the badge over twice otherwise (her old line, then the script's)
 OLD_SCRIPT = ('@@CH', 'pf_quests', 'pfm_quest', 'Memory)', 'Cries/LUCARIO')
 FADE = 'pfm_fade_out'                                                                     # with the walk outside
 OLD_IF = ('pf_choice', '$game_switches[', '_STEP', '$game_variables[129]', '$game_variables[345] >= 3')
@@ -94,12 +97,17 @@ def warden(n):
     if n == 12:                          # Ilsa: the battle sits in the else of "CH13_STEP < 4"
         cmds = cmds[0]['else']
     lines = script_lines(sfile, heading)
+    if n == 7:      # Brann walks you outside, where the cut to Reid's side story (story_reboot_ch7.py) opens with this
+        lines = [l for l in lines if 'a miner just ran in' not in l[2]]   # same line: heard twice in a row otherwise
 
     def say(l):
         return P(l[0], l[1], l[2], '', name) if l[0] else N(l[1], l[2])
     first, rest = say(lines[0]), [say(l) for l in lines[1:]]
 
     def fix(text):
+        # Corvin hands over TM06 Toxic (design/WORLD.md's gym TM table) and then describes Poison Jab
+        text = text.replace('Poison Jab. Close in, quick, and they go home feeling worse.',
+                            'Toxic. A small dose that grows every turn. They go home feeling worse.')
         return LEVEL.sub('', text).replace(old_name, name)
 
     def walk(cs, top=False):
@@ -161,6 +169,9 @@ def warden(n):
     fight['commands'] = walk(cmds)
     after = {k: v for k, v in fight.items() if k != 'commands'}
     after['commands'] = rest
+    if not rest:    # Brann: nothing of the script is left for a second visit, so his old "after" page (no story in it)
+        pg = next(pg for pg in old['pages'] if pg.get('cond') == {'self': 'A'})
+        after['commands'] = json.loads(json.dumps(pg['commands']).replace(old_name, name))
     after['cond'] = {'self': 'A'}
     e = {'type': 'event', 'name': name, 'at': list(old['at']), 'pages': [fight, after]}
     return spec, mid, e
@@ -173,12 +184,32 @@ def glasshouse():
                page([], cond={'var': ['RB_CH9_STEP', 2]}, through=True))]
 
 
+def fly():
+    """270, the Pit's foyer: Odessa hands over HM02 Fly once Kaito is beaten. The old one stands there from old
+    CH9_STEP 6, which a reboot save never reaches - without this the reboot has no Fly at all."""
+    old = next(e for e in spec_events('270_ironreach_gym_270.yaml', 270) if e.get('name') == 'Odessa (HM02 Fly)')
+    src = copy.deepcopy(next(pg for pg in old['pages'] if pg.get('story') == 'ch9'))
+
+    def ren(c):
+        if isinstance(c, str):
+            return c.replace('Odessa (HM02 Fly)', 'RB Odessa (HM02 Fly)')
+        if isinstance(c, dict) and 'if' in c:
+            return dict(c, then=[ren(x) for x in c.get('then') or []], **({'else': [ren(x) for x in c['else']]} if 'else' in c else {}))
+        return c
+    give = {k: v for k, v in src.items() if k not in ('commands', 'cond', 'story')}
+    give['commands'] = [ren(c) for c in src['commands']]
+    give['cond'] = {'var': ['RB_CH8_STEP', 2]}
+    return [{'type': 'event', 'name': 'RB Odessa (HM02 Fly)', 'at': list(old['at']),
+             'pages': [{'trigger': 'action', 'through': True, 'commands': []}, give]}]
+
+
 def main():
+    SL.patch('270_ironreach_gym_270.yaml', 270, fly(), tag=TAG)
     for n in sorted(GYMS):
         spec, mid, e = warden(n)
         SL.patch(spec, mid, [e], tag=TAG)
     SL.patch('283_verdance_glasshouse_ward.yaml', 283, glasshouse(), tag=TAG)
-    print('story_reboot_gyms: 213, 233, 253, 274, 293, 313, 333, 354 (the Wardens), 283 (the doors) patched')
+    print('story_reboot_gyms: 213, 233, 253, 274, 293, 313, 333, 354 (the Wardens), 283 (the doors), 270 (Fly) patched')
 
 
 if __name__ == '__main__':

@@ -134,7 +134,6 @@ events:
     - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)'
       then:
       - '\pf[JUNO,crying,,RB Juno]Juno: I''m crying. I said I would.'
-      - '\pf[JUNO,happy,,RB Juno]Juno: ...Take it. The Meadow badge is yours.'
       - '\pf[JUNO,happy,,RB Juno]Juno: You fought like the wind through the canopy! Take Badge Nine—you''ve outgrown every lesson I ever gave you!'
       - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_JUNO))'}
       - You received the MEADOW BADGE!

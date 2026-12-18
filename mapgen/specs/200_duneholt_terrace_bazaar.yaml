@@ -1078,3 +1078,27 @@ events:
       var: [RB_CH5_STEP, 2]
     through: true
   story: reboot_ch5
+- type: event
+  name: RB The Dig door
+  at: [8, 38]
+  pages:
+  - commands:
+    - {script: 'pbSEPlay("Player bump", 80, 80)'}
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - {se: Door enter}
+    - {script: pfm_fade_out(8)}
+    - transfer: {map: 210, x: 10, y: 15, dir: up}
+    - {script: pfm_fade_in(8)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 2]
+    through: true
+  story: reboot_roads

@@ -13,8 +13,8 @@ fixed, and what is left.
   end save. It walks the road between the scenes map to map through live exits, steps on each scene's trigger, makes
   each choice (the first option), fights each battle (auto-won), plays both side stories and talks to each Warden.
   It does not stop at the first problem: every break is logged as BLOCKED or FORCED and the walk goes on.
-- **Not walked:** the eight gym puzzles (the player is set down in the Warden's arena; the puzzles are the old
-  game's and have their own proofs), and the choices' other branches (option 0 only: the dock strike, turning Reid
+- **Not walked (12-17; the puzzles were played on 12-18, below):** the eight gym puzzles (the player is set down in
+  the Warden's arena; the puzzles are the old game's and have their own proofs), and the choices' other branches (option 0 only: the dock strike, turning Reid
   in, the Vault, Astrid's line, Frostwick, the canon ending).
 
 ## What the first walk found
@@ -100,12 +100,68 @@ The Wardens' kept lines, the road and Odessa's directions, the Mainline plaza's 
 shows (the Mandate scanner arches in two Pokémon Centers, Thane Eirik's Mead Hall scene), and that Chapters 8 and 12
 end without a battle.
 
+## 2026-12-18: the gym puzzles played, and a blind read of Acts I–III
+
+Reuben: "playtest all the necessary puzzles in act 1 and 2 and 3 ... after that a blind playtest of act 1 and 2 and
+3 and fix the bugs".
+
+### The puzzles
+
+The walk of 12-17 set the player down in each Warden's arena. Gyms 5–12 are now played from the town to the Warden
+and out again (`040_GymPuzzles.rb`): through the gym's own door, on the route the proof gives
+(`python3 -I mapgen/puzzle_check.py`), with the real bench, funnel, crucible, bell, spigot, ice, vane and mirror
+menus. Act I's walker already plays Gyms 1–4 and the rooms on Act I's road.
+
+Playing them from the door found what the arena shortcut had hidden. Four of the eight gyms could not be entered:
+
+| Gym | The door | Fix |
+|---|---|---|
+| 5, the Dig (200) | opens on old `CH6_STEP` 4 | "RB The Dig door", open at `RB_CH5_STEP` 2 |
+| 7, the Foundry (240) | opens on old `:gym7_open` or `CH8_STEP` 5 | "RB Foundry door 20/21/22", open at `RB_CH7_STEP` 1 |
+| 8, the Pit (260) | locked until old S122, with Kaito's note "GONE TO THE CONCLAVE" | "RB The Pit door", open at `RB_CH8_STEP` 1 |
+| 12, the Mind Hall (340) | turns you back until old `CH13_STEP` 4 ("see the Provost first") | "RB Mind Hall door", open |
+
+All are in `story_reboot_roads.py`, built from the old doors' own commands; the old doors are retired on reboot
+saves. HM02 Fly was in the same state (old `CH9_STEP` 6): the reboot had no Fly. Odessa now hands it over in the
+Pit's foyer after Kaito (`story_reboot_gyms.py`).
+
+Result, each gym alone and then in one walk of Acts II–III: every puzzle solves on its proof's route, 0 problems,
+56 battles, 17 choices, Chapter 5 to END OF ACT III. Act I: new game to the end of Chapter 4, no failure.
+
+Not done by the walk: it pushes Gym 8's boulders without teaching Strength (HM04 is the Excavator Foreman's, in the
+Dig's foyer; Sahar points to him after her fight). Surf and Fly are not needed on the road.
+
+### The blind read
+
+Both walks were run with `RB_BLIND=1`, which logs every line as the player is shown it, and read as someone who has
+never seen the game. What that found, and what was done:
+
+| What a new player meets | Fix |
+|---|---|
+| **Reid's side story can be walked out of.** He starts on the Ashmarch's east edge; one step east is Cindervault, with Reid's team, and back on the Forge Terraces the "cut to Reid" autorun never ends while a side story runs: a frozen game. Mila starts inside the Spire's front door, same hole. | A side story stays on its own maps (`:stay` in `028_Interludes.rb`): a transfer off them is refused, the character says why and steps back. Tested in the engine. |
+| After a gym the next town is named but not the road. Each chapter's last objective line carried the road, but the scene that ends a chapter sets `STORY_CHAPTER` in the same breath, so that line was never shown. After Gym 11 the player stands in Skyreach with "earn Ilsa's badge" and nothing about the eleven maps to Lucent. | The road is in the first line of the chapter it leads into, by the names on the maps (`142_MainQuest_Reboot.rb`). |
+| Brann says "a miner just ran in from the Ashmarch" in the arena, walks you outside, and says it again. Afterwards he says it for ever. | The arena copy is dropped; his second-visit page is his old one. |
+| Juno hands over the Meadow badge twice (her old line, then the script's). | Old line dropped. |
+| Corvin gives TM06 Toxic and describes Poison Jab. | He describes Toxic. |
+| A second Kaito stands in Ironreach (with Conclave lines) while the reboot's faces Hollis at the Pit Arch; townsfolk announce a Conclave and an Ironreach Open. Juno stands on every map of the road north after staying behind as Verdance's Warden, the reboot's standoff map included. The Great Reading Hall holds the old Chapter 13's tableau, and its Ilsa starts that chapter's scene. Larch hides in Skyreach. A salt raker asks about the Pageant and the Mourner. | Retired on reboot saves (Core 053). |
+| Cast members built as side-quest givers stand on their marks from the first frame: Rook and Tamsin on the Concourse while Rook is "up the Spire" and his gym is shut, Rook on the Spire roof all through Mila's fight, Juno in Saltmere before you have met her, Dorian in the square with a post-game quest. | On a reboot save a named giver waits for the quest: its unlock and its own chapter (`Reboot.giver_waiting?`). Townsfolk givers are untouched. |
+
+The walker gained three habits a player has: it walks round a ladder it does not want, it waits for an ice slide to
+really end, and it steps onto a wind lane one tile at a time.
+
+Left for Gemini (REVIEW.md, 2026-12-18): Odessa gives the "branded fugitives" news before and after her gym; no
+spoken line points from Skyreach to Lucent; old flavour on the road (the Sovereign on Wallshadow Row and Candle
+Down, the Pageant cards on Saltmere's doors, the Bleed, the Conclave notice on the Tailings); Ironreach needs
+townsfolk for the reboot's Chapter 8; the Wardens repeat their directive on every later visit.
+
 ## Running it again
 
 ```
 cp maps_out/Data/Map*.rxdata maps_out/Data/system_prismfall.txt maps_out/Data/mapinfos_prismfall.txt "$RUN/game/Data/"
 RUN_TIMEOUT=5400 ACT1_FROM=act2 ACT1_FAST=300 bash tools/harness/visual/intro/run_intro.sh --capture \
   $PWD/tools/harness/visual/rb_ch1/010_RebootCh1Walk.rb --plan rbch1walk       # ACT1_FROM=rb16..rb23 resumes a leg
+ACT1_GYM=7 ACT1_FROM=rb18 ...same command...        # one gym's puzzle rooms alone: ACT1_GYM=n with ACT1_FROM=rb(11+n)
+RB_BLIND=1 ...same command...                       # log every line as shown (SAY ...), a screenshot per scene
 python3 -I tools/audit/reboot_leftovers.py [--talk] [--maps 220,240]
 python3 -I tools/audit/reboot_reach.py 612 55 36 --ch 5
 ```

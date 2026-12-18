@@ -5,6 +5,10 @@ finished. On a reboot save 053_StoryReboot.rb takes the old door out and the "RB
 keyed to the reboot's own step:
 
   612  the Mainline's station plaza: its south edge is the way back to Lumen (the old way back cannot be reached)
+  200  the Dig's door, Gym 5 (old: CH6_STEP 4)                            -> RB_CH5_STEP 2 (the Mural Gallery done)
+  240  the Foundry's doors, Gym 7 (old: :gym7_open or CH8_STEP 5)         -> RB_CH7_STEP 1 (Daro seen off)
+  260  the Pit's door, Gym 8 (old: locked until S122 CH9_K4_DONE)         -> RB_CH8_STEP 1 (Hollis seen off)
+  340  the Mind Hall's door, Gym 12 (old: CH13_STEP 4)                    -> open
   206  the Mural Gallery's doors (old: shut until STORY_CHAPTER 7; Chapter 5's second scene is inside)   -> open
   620  the Ossuary's door on the Marrow Road (old: CH6_STEP 6)            -> RB_CH5_STEP 3 (Sahar's seal)
   633  the Gutterfall lift down to Mirefen (old: from chapter 7 it plays the old arrival and sets CH7_STEP)   -> open
@@ -12,7 +16,7 @@ keyed to the reboot's own step:
 
 The transfers and the shut lines are the old doors' own.
 
-    python3 -I layouts/story_reboot_roads.py && python3 -I build.py 612 206 620 633 300 --no-preview
+    python3 -I layouts/story_reboot_roads.py && python3 -I build.py 612 200 240 260 340 206 620 633 300 --no-preview
 """
 import copy
 import os
@@ -74,13 +78,60 @@ def mainline_back():
     return [ev('RB South to Lumen %d' % x, (x, 37), page(back, trigger='touch', through=True)) for x in (54, 55, 56)]
 
 
+def dig_door():
+    """200: the Dig's door opens on old CH6_STEP 4. The reboot's opens once the Mural Gallery is done (RB_CH5_STEP 2,
+    when Gemini's gate one tile south lets you past); shut, it is the old door's bump."""
+    e = old('200_duneholt_terrace_bazaar.yaml', 200, lambda n: n == 'The Dig (Duneholt Gym)')[0]
+    c = e['pages'][0]['commands'][0]
+    shut = [x for x in c['else'] if not isinstance(x, str)]
+    return [door(e, 'RB The Dig door', shut, c['then'], {'var': ['RB_CH5_STEP', 2]})]
+
+
+def foundry_doors():
+    """240: the Foundry's doors open on the old story's :gym7_open or CH8_STEP 5. The reboot's open once Daro is seen
+    off (RB_CH7_STEP 1); shut, they are the old doors' own bump and line."""
+    out = []
+    for e in old('240_cindervault_forge.yaml', 240, lambda n: n == 'To The Foundry (Gym 7)'):
+        c = e['pages'][0]['commands'][0]
+        out.append(door(e, 'RB Foundry door %d' % e['at'][0], c['else'], c['then'], {'var': ['RB_CH7_STEP', 1]}))
+    return out
+
+
+def pit_door():
+    """260: the Pit's door is locked until old S122 CH9_K4_DONE (the Ironreach Open's final), with Kaito's note on it
+    ("GONE TO THE CONCLAVE"). The reboot's opens once Hollis is seen off at the Pit Arch (RB_CH8_STEP 1, when Gemini's
+    gate one tile south lets you past); shut, it is the old door's own bump, without the note."""
+    e = old('260_ironreach.yaml', 260, lambda n: n == 'Ironreach Gym Door')[0]
+    shut = [x for x in e['locked']['commands'] if not isinstance(x, str)]
+    to = e['to']
+    enter = [{'script': 'pbSEPlay("Door enter", 80, 100)'},
+             {'script': 'pbFadeOutIn do\n  $game_temp.player_new_map_id = %d\n  $game_temp.player_new_x = %d\n'
+                        '  $game_temp.player_new_y = %d\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend'
+                        % (to['map'], to['x'], to['y'])}]
+    return [door(e, 'RB The Pit door', shut, enter, {'var': ['RB_CH8_STEP', 1]})]
+
+
+def mind_hall_door():
+    """340: the Mind Hall's door turns you back until old CH13_STEP 4 ("see the Provost at her reading desk first").
+    The reboot has no such scene: its door is open."""
+    e = old('340_lucent_athenaeum_quarter.yaml', 340, lambda n: n == 'Lucent Gym Door (350)')[0]
+    enter = [{'script': 'pbSEPlay("Door enter", 80, 100)'},
+             {'script': 'pbFadeOutIn do\n  $game_temp.player_new_map_id = 350\n  $game_temp.player_new_x = 10\n'
+                        '  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend'}]
+    return [door(e, 'RB Mind Hall door', None, enter)]
+
+
 def main():
+    SL.patch('340_lucent_athenaeum_quarter.yaml', 340, mind_hall_door(), tag=TAG)
+    SL.patch('260_ironreach.yaml', 260, pit_door(), tag=TAG)
+    SL.patch('200_duneholt_terrace_bazaar.yaml', 200, dig_door(), tag=TAG)
+    SL.patch('240_cindervault_forge.yaml', 240, foundry_doors(), tag=TAG)
     SL.patch('612_meridian_mainline.yaml', 612, mainline_back(), tag=TAG)
     SL.patch('206_electors_palace_hall.yaml', 206, mural_doors(), tag=TAG)
     SL.patch('620_the_marrow_road.yaml', 620, ossuary_door(), tag=TAG)
     SL.patch('633_the_gutterfall.yaml', 633, gutterfall_lift(), tag=TAG)
     SL.patch('300_rimeholt_thanes_harbour.yaml', 300, lake_hall(), tag=TAG)
-    print('story_reboot_roads: 612, 206, 620, 633, 300 patched')
+    print('story_reboot_roads: 612, 200, 240, 260, 340, 206, 620, 633, 300 patched')
 
 
 if __name__ == '__main__':

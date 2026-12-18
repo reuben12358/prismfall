@@ -125,7 +125,6 @@ events:
       - {script: 'pbReceiveItem(:TM61)'}
       - 'Brann: The Quench Badge. Quench is the moment a blade decides what it''s going to be.'
       - 'Brann: Too slow, it''s soft. Too fast, it cracks.'
-      - '\pf[BRANN,serious,,RB Brann]Brann: Wait—a miner just ran in from the Ashmarch. A kid in a red scarf walked straight into Daro''s ambush alone!'
       - selfswitch: [A, true]
       - {script: pfm_fade_out(20)}
       - transfer: {map: 240, x: 21, y: 3, dir: down}
@@ -133,6 +132,10 @@ events:
   - trigger: action
     move: fixed
     graphic: {sprite: BRANN, dir: down}
-    commands: ['\pf[BRANN,serious,,RB Brann]Brann: Wait—a miner just ran in from the Ashmarch. A kid in a red scarf walked straight into Daro''s ambush alone!']
+    commands:
+    - if: $game_switches[339]
+      then: ['\pf[BRANN,happy,,RB Brann]Brann: Found the cracked one down in the Mould Floor, did you? Some things you break on purpose.']
+    - '\pf[BRANN,happy,,RB Brann]Brann: Go on, then! The bridge you don''t finish is the one that carries you.'
+    - 'Brann: The east lift''ll take you straight down to the lobby, if your legs are done.'
     cond: {self: A}
   story: reboot_gyms

@@ -208,3 +208,28 @@ events:
   at: [4, 6]
   item: HYPERPOTION
   hidden: false
+- type: event
+  name: RB Odessa (HM02 Fly)
+  at: [12, 14]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - trigger: action
+    move: fixed
+    graphic: {sprite: ODESSA, dir: left}
+    commands:
+    - if: pfm?(:ch9_fly)
+      then: ['\pf[ODESSA,smug,,RB Odessa (HM02 Fly)]Odessa: Courier''s privilege. I deliver. In person, when I like the address.']
+      else:
+      - '\pf[ODESSA,happy,,RB Odessa (HM02 Fly)]Odessa: There you are. Eight badges, says the board.'
+      - 'Odessa: Fly''s allowed at eight, and I don''t trust the post to deliver it.'
+      - {script: 'pbReceiveItem(:HM02)'}
+      - '\pf[ODESSA,smug,,RB Odessa (HM02 Fly)]Odessa: Courier''s privilege. I deliver. In person, when I like the address.'
+      - 'Odessa: Come to Skyreach sometime.'
+      - 'Odessa: We''ve got a gym, and a storm, and the best dead-letter office in the realm.'
+      - 'Odessa: Don''t tell anyone I said "best". It''s a sad sort of best.'
+      - {script: 'pfm_set(:ch9_fly)'}
+    cond:
+      var: [RB_CH8_STEP, 2]
+  story: reboot_gyms

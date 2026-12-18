@@ -1516,3 +1516,105 @@ events:
       - 1
     through: true
   story: reboot_ch7
+- type: event
+  name: RB Foundry door 20
+  at:
+  - 20
+  - 2
+  pages:
+  - commands:
+    - script: pbSEPlay("Door enter", 80, 60)
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+    - The Foundry's bronze doors are barred from inside. Somewhere behind them, Brann is resetting the casting channels.
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - se: Door exit
+    - transfer:
+        map: 250
+        x: 12
+        y: 22
+        dir: up
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH7_STEP
+      - 1
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Foundry door 21
+  at:
+  - 21
+  - 2
+  pages:
+  - commands:
+    - script: pbSEPlay("Door enter", 80, 60)
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+    - The Foundry's bronze doors are barred from inside. Somewhere behind them, Brann is resetting the casting channels.
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - se: Door exit
+    - transfer:
+        map: 250
+        x: 12
+        y: 22
+        dir: up
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH7_STEP
+      - 1
+    through: true
+  story: reboot_roads
+- type: event
+  name: RB Foundry door 22
+  at:
+  - 22
+  - 2
+  pages:
+  - commands:
+    - script: pbSEPlay("Door enter", 80, 60)
+    - move:
+        who: player
+        route:
+        - dir_fix_on
+        - backward
+        - dir_fix_off
+        wait: true
+    - The Foundry's bronze doors are barred from inside. Somewhere behind them, Brann is resetting the casting channels.
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - se: Door exit
+    - transfer:
+        map: 250
+        x: 12
+        y: 22
+        dir: up
+    trigger: touch
+    move: fixed
+    cond:
+      var:
+      - RB_CH7_STEP
+      - 1
+    through: true
+  story: reboot_roads

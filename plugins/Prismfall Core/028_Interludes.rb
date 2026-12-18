@@ -20,6 +20,11 @@
 #                             the task: "can't be failed, only replayed")
 #   pf_interlude_title(4)     the title card text ("INTERLUDE IV - Clear Air")
 #
+# A loadout's :stay => [map ids] keeps the scene on its own maps: a door or road
+# that leads anywhere else is refused while it runs (the character says
+# :stay_line and steps back). pf_interlude_end comes before a scene's own way
+# out, so scripted exits are never refused.
+#
 # While an Interlude runs: wild encounters are off unless the loadout says
 # :encounters => true; Poke Balls do nothing (:can_catch => true to allow);
 # the loadout's :menu => false shuts the pause menu and :walk_only => true
@@ -127,6 +132,7 @@ module Prismfall
                                  :moves => [:ACCELEROCK, :STONEEDGE, :CRUNCH, :SWORDSDANCE] }]
              ],
              :bag => { :SUPERPOTION => 3, :HYPERPOTION => 1, :REVIVE => 1 },
+             :stay => [660], :stay_line => "\\pf[REID,angry]Reid: No. I'm not walking away from this one.",
              :encounters => true },
       # 8 Mila (story reboot Rev 2.1, Ch11: Stormwatch Spire 744 -> 745 -> 746, while the player takes Gym 11).
       # Her own five at Lv 64 (cap 67 - 3); wilds OFF inside the spire, Poke Balls off.
@@ -145,6 +151,7 @@ module Prismfall
                                 :moves => [:ICICLECRASH, :SUPERPOWER, :AQUAJET, :PLAYROUGH] }]
              ],
              :bag => { :HYPERPOTION => 3, :FULLHEAL => 1, :REVIVE => 1 },
+             :stay => [744, 745, 746], :stay_line => "\\pf[MILA,serious]Mila: Not yet. The switchboard's up top, and nobody else is coming.",
              :encounters => false }
     }
 
@@ -584,6 +591,58 @@ class PokemonStorageScreen
     end
   end
 end
+
+#-------------------------------------------------------------------------------
+# :stay - a side story does not wander off its own maps (2026-12-18). Reid's
+# starts on the Ashmarch's east edge and Mila's inside the Spire's front door:
+# one step the wrong way walked them out into the world with a borrowed party
+# (and Reid, back in Cindervault, into the autorun that is waiting for the PC,
+# which never ends while a side story runs: a frozen game).
+#-------------------------------------------------------------------------------
+module Prismfall
+  module Interlude
+    @fence_hit = false
+
+    # Would this transfer take the running side story off its :stay maps?
+    def self.fenced?(to_map)
+      return false if !active?
+      stay = settings[:stay]
+      return false if !stay.is_a?(Array) || stay.empty?
+      return false if !$game_map || !stay.include?($game_map.map_id)   # already outside (an old save): never trap them there
+      return !stay.include?(to_map)
+    end
+
+    def self.fence_hit!; @fence_hit = true; end
+    def self.fence_hit?; return @fence_hit ? true : false; end
+
+    # After a refused transfer: the character's own line, then one step back off the door or the edge.
+    def self.turn_back
+      return if !@fence_hit
+      return if pbMapInterpreterRunning? || $game_temp.player_transferring || $game_temp.message_window_showing
+      return if $game_temp.in_battle || $game_temp.in_menu || !$game_player || $game_player.moving?
+      @fence_hit = false
+      line = settings[:stay_line].to_s
+      pbMessage(line) if !line.empty?
+      pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+    end
+  end
+end
+
+if defined?(Scene_Map) && !Scene_Map.method_defined?(:pf_interlude_fence_transfer)
+  class Scene_Map
+    alias pf_interlude_fence_transfer transfer_player
+    def transfer_player(*args)
+      if Prismfall::Interlude.fenced?($game_temp.player_new_map_id)
+        $game_temp.player_transferring = false
+        Prismfall::Interlude.fence_hit!
+        return
+      end
+      return pf_interlude_fence_transfer(*args)
+    end
+  end
+end
+
+EventHandlers.add(:on_frame_update, :prismfall_interlude_fence, proc { Prismfall::Interlude.turn_back })
 
 EventHandlers.add(:on_enter_map, :prismfall_interlude_repair,
   proc { |_old_map_id|

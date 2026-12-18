@@ -196,12 +196,24 @@ class << DemoRun
     return ok
   end
 
-  # a gym: the Warden's event in the arena (the puzzle rooms are not walked), then back to the door
+  # a gym: through its puzzle rooms on the proofs' routes (040_GymPuzzles.rb), the Warden's event, and out again.
+  # RB_PUZZLES=0, or a room that does not open, sets the player down in the arena instead (logged).
   def w_gym(n, arena, warden, at: [10, 9], &done)
     back = [$game_map.map_id, $game_player.x, $game_player.y]
-    log("RESULT GYM #{n}: arena #{arena} entered directly (the puzzle is not walked)")
-    w_jump(arena, *at)
-    ok = w_try("Gym #{n}: #{warden}") do
+    walked = false
+    if ENV["RB_PUZZLES"] != "0" && respond_to?("g_gym#{n}", true)
+      walked = w_try("Gym #{n}: the puzzle rooms, door to arena") do
+        send("g_gym#{n}")
+        w_fail("the rooms did not lead to the arena (on map #{$game_map.map_id}, not #{arena})") if $game_map.map_id != arena
+      end
+      Act1.queue = nil
+      log("RESULT GYM #{n}: puzzle rooms walked, door to arena") if walked
+    end
+    if !walked
+      log("RESULT GYM #{n}: arena #{arena} entered directly (the puzzle is not walked)")
+      w_jump(arena, *at)
+    end
+    w_try("Gym #{n}: #{warden}") do
       w_do(warden, :use, 60000)
       w_wait("Gym #{n} won", 60000) { $player.badges[n - 1] && !w_busy? }
     end
@@ -210,10 +222,13 @@ class << DemoRun
       Prismfall.award_badge(n, false)
     end
     w_settle
-    w_jump(*back) if [arena].include?($game_map.map_id)      # Brann's event walks you out itself
+    if $game_map.map_id != back[0] && !pf_interlude?      # Brann's event walks you out itself (and the side story starts)
+      out = walked && w_try("Gym #{n}: the way out to the town") { w_path(back[0]) }
+      w_jump(*back) if !out
+    end
     w_settle
     w_note("BLOCKED", "Gym #{n}: the chapter did not move on the badge") if !done.call
-    log("RESULT Gym #{n} (#{warden}): #{w_state23}")
+    log("RESULT Gym #{n} (#{warden}): #{w_state23} HM04=#{$bag.quantity(:HM04)} HM03=#{$bag.quantity(:HM03)} HM02=#{$bag.quantity(:HM02)}")
   end
 
   #--- Chapter 5: Lumen -> Sunbleach Flats (Roman) -> Duneholt: the Mural Gallery -> Gym 5 -> the Ossuary ---------------

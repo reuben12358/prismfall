@@ -47,7 +47,8 @@ module Prismfall
       # Meridian pylon, Thistle's night watch, the funeral, Tamsin in the square), the Glasswood (V105: the Veil, the
       # Accord cordons it lifted) and the old companion Juno's scenes on the Weavers' Road. The cordons, the cache,
       # the north gate and the shrine's placeholders come back as RB events.
-      541 => ["Wreckers' cache", "The Saltings"],
+      541 => ["Wreckers' cache", "The Saltings",
+              "Salt Raker"],                     # "You're the ones from the Pageant?" / the Mourner (2026-12-18)
       552 => ["The Dyers' Ford", "Meridian Surveyor", "Survey flag 1", "Survey flag 2", "Survey flag 3"],
       540 => ["The Lea"],
       521 => ["Forest Cordon Guard 1", "Forest Cordon Guard 2", "Forest Cordon Guard 3", "Forest-road cordon 1",
@@ -117,11 +118,18 @@ module Prismfall
       # Act II — Chapter 7 (story/56_REBOOT_SCRIPT_CH7.md, mapgen/layouts/story_reboot_ch7.py)
       240 => ["Five Bells (square)", "The Herald", "Brann (square)", "Larch (square)", "Sigrun (square)",
               "Sigrun (balcony)", "Herald", "Standard-bearer", "Column guard 1", "Column guard 2",
-              "Oath-Guard (escort)"],
+              "Oath-Guard (escort)",
+              "To The Foundry (Gym 7)"],
       660 => ["Eight Years Late", "Larch (mile-fort)", "Legion Recruiter", "Forge Apprentice",
               "Recruit (queue) 1", "Recruit (queue) 2"],
       # Act II — Chapter 8 (story/57_REBOOT_SCRIPT_CH8.md, mapgen/layouts/story_reboot_ch8.py)
-      260 => ["Ironreach Arrival", "Pit arch guard 32", "Pit arch guard 33", "Pit arch guard 34", "Pit arch guard 35"],
+      260 => ["Ironreach Arrival", "Pit arch guard 32", "Pit arch guard 33", "Pit arch guard 34", "Pit arch guard 35",
+              "Ironreach Gym Door",
+              # 2026-12-18, the blind read: a second Kaito (the old one, with his Conclave lines) stood in town while the
+              # reboot's faced Hollis at the Pit Arch, and three townsfolk and a notice announced a Conclave and an
+              # Ironreach Open that the reboot's Chapter 8 does not have
+              "Warden Kaito (Conclave)", "Conclave Envoy", "Nadir Boy", "Pit Announcer", "Conclave Mandate Notice"],
+      270 => ["Odessa (HM02 Fly)"],
       635 => ["Mid-Bridge Climax Spot (Reid's Bridge)", "Tessa's Treeline Perch", "Ironway Quarry Signal Box"],
       # Act III — Chapter 9 (story/58_REBOOT_SCRIPT_CH9.md, mapgen/layouts/story_reboot_ch9.py)
       680 => ["Calla (lift)", "Hollow Runner (lift)", "Refugee Woman", "Refugee family", "Calla at the lift"],
@@ -143,7 +151,11 @@ module Prismfall
       745 => ["The Descent", "Larch (stair)", "Odessa (stair)"],
       746 => ["The Broadcast"],
       # Act III — Chapter 12 (story/61_REBOOT_SCRIPT_CH12.md, mapgen/layouts/story_reboot_ch12.py)
-      340 => ["Ilsa (steps)"],
+      340 => ["Ilsa (steps)", "Lucent Gym Door (350)", "Warden Kaito (Marrowgate Reveal)"],
+      # the Great Reading Hall still held the old Chapter 13's whole tableau (a second Ilsa who starts that chapter's
+      # scene when spoken to, Juno, Kaito, Vesper, Sigrun)
+      344 => ["Provost Ilsa Marr", "Warden Juno", "Juno Ralts Veil", "Warden Kaito", "Vesper (Ch13)", "Vesper Espeon",
+              "Veil (cloister)", "Mindscape (after)", "Sigrun (Hallway Clash)", "Flygon (hallway)", "Ilsa (hallway)"],
       # Gyms 5-12 (Claude, 2026-12-17; mapgen/layouts/story_reboot_gyms.py). The old Wardens are tied to the old story:
       # Sahar, Kaito and Ilsa fight only once an old step variable has moved, and the others end by setting one, which
       # wakes their town's old chapter. Each has an "RB ..." Warden on the same tile. Gym 9's old doors never open.
@@ -159,6 +171,7 @@ module Prismfall
       # Doors on the reboot's road that open on an old step variable (mapgen/layouts/story_reboot_roads.py has the
       # "RB ..." door for each): the Mural Gallery, the Ossuary, the Gutterfall lift, Rimeholt's Lake Hall.
       206 => ["West to Mural Gallery", "West to Mural Gallery "],
+      200 => ["The Dig (Duneholt Gym)"],
       620 => ["Lecture, Archaeological", "Juno's Letter", "Kestrel (brow)", "Gale Post courier",
               "To Ossuary of Dunes (624)"],
       633 => (1..10).map { |i| "Gutterfall Lift Down to Mirefen #{i}" },
@@ -168,8 +181,15 @@ module Prismfall
       608 => ["Act II Opener"],
       640 => ["Larch waits (640)"],
       672 => ["The Cage"],
-      700 => ["Juno's first speech"],
-      701 => ["The first snow"],
+      # the old Chapter 11 has Juno walk north with you: she stood on every map of that road, the reboot's standoff
+      # at the Whalebone Arch included, after staying behind in Verdance as its Warden
+      700 => ["Juno's first speech", "Juno (Thane Speech Rehearsal 1)"],
+      701 => ["The first snow", "Juno (First Snow)"],
+      703 => ["Juno (Heartwood)"],
+      710 => ["Juno (Thane Speech Rehearsal 2)"],
+      712 => ["Juno (Whalebone Arch)"],
+      223 => ["Juno Hale"],                      # the old Chapter 7's Juno, sorting Corvin's files for good
+      325 => ["Professor Larch"],                # the old Chapter 12's Larch, in hiding at the Gale Post
       705 => ["Those Aren't Caravans"],
       732 => ["The mail-ship"],
       281 => ["Walking Papers"],
@@ -331,10 +351,41 @@ module Prismfall
       return true
     end
 
+    # A named character who is only a side-quest's giver (one command: pf_trial_talk) is built standing on the mark
+    # from the first frame, whatever the story is doing with them: Juno on Saltmere's breakwater before you have met
+    # her, Rook and Tamsin on the Concourse while Rook is "up the Spire" and his gym is shut, Rook again on the Spire
+    # roof all through Mila's fight with Vex, Sahar in the bazaar and in her arena at once, Dorian in the square with a
+    # post-game quest. On a reboot save such a giver waits for the quest: it is there once one of its quests is on
+    # offer (unlocked, and STORY_CHAPTER has reached the quest's own :chapter), under way or done. Townsfolk givers
+    # ("NPC 12", trainer sheets) are not touched. Pruning is at map setup, so they turn up the next time you come by.
+    def self.giver_waiting?(ev)
+      return false if !act1? || !ev || !ev.pages || !ev.pages[0]
+      page = ev.pages[0]
+      sheet = page.graphic.character_name.to_s
+      return false if sheet !~ /\A[A-Z][A-Z_]+\z/ || sheet.start_with?("NPC")
+      list = page.list
+      return false if !list || list.length != 2 || list[0].code != 355
+      return false if list[0].parameters[0].to_s !~ /\Apf_trial_talk\(:(\w+)\)\s*\z/
+      key = $1.to_sym
+      return false if !defined?(Prismfall::Trials) || !Prismfall::Trials.const_defined?(:TALK)
+      talk = Prismfall::Trials::TALK[key]
+      return false if !talk || !talk[:rows]
+      ch = $game_variables ? $game_variables[102].to_i : 0
+      live = talk[:rows].any? do |qid, _c, _scene|
+        q = Prismfall::Trials.get(qid)
+        next false if !q || q[:stub]
+        next true if Prismfall::Trials.active?(qid) || Prismfall::Trials.done?(qid)
+        Prismfall::Trials.state(qid) == :available && (q[:chapter].nil? || ch >= q[:chapter].to_i)
+      end
+      return !live
+    rescue StandardError
+      return false
+    end
+
     def self.prune(map_id, map)
       return 0 if !map || !map.events
       before = map.events.size
-      map.events = map.events.reject { |_id, ev| left_out?(map_id, ev.name) }
+      map.events = map.events.reject { |_id, ev| left_out?(map_id, ev.name) || giver_waiting?(ev) }
       return before - map.events.size
     end
   end

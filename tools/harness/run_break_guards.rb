@@ -634,6 +634,107 @@ end.uniq
 unknown = fields.reject { |f| FieldEffects.respond_to?(:exists?) ? FieldEffects.exists?(f.to_sym) : true }
 check("every battle field the reboot's scenes name is a registered field", unknown.empty?, unknown.join(", "))
 
+# 2026-12-18, the gyms' own doors: four of the eight tested an old-story value a reboot save never has (the Dig's old
+# CH6_STEP, the Foundry's :gym7_open, the Pit's lock on S122, the Mind Hall's old CH13_STEP), so Gyms 5, 7, 8 and 12
+# could be fought only by a walker that was set down in the arena. Each has a reboot door on the old door's tile.
+gym_doors = [["200_duneholt_terrace_bazaar.yaml", 200, "RB The Dig door", "RB_CH5_STEP", "The Dig (Duneholt Gym)"],
+             ["240_cindervault_forge.yaml", 240, "RB Foundry door 21", "RB_CH7_STEP", "To The Foundry (Gym 7)"],
+             ["260_ironreach.yaml", 260, "RB The Pit door", "RB_CH8_STEP", "Ironreach Gym Door"],
+             ["340_lucent_athenaeum_quarter.yaml", 340, "RB Mind Hall door", nil, "Lucent Gym Door (350)"]]
+bad = gym_doors.reject do |file, mid, name, var, old_name|
+  e = ev_in.call(file, mid, name)
+  txt = e ? e["pages"].to_s : ""
+  e && txt !~ /"CH\d+_STEP|@@CH\d+_STEP|\$game_variables\[1[0-4]\d\]|gym7_open|CH9_K4_DONE/ && (var.nil? || e["pages"].last.to_s.include?(var)) &&
+    (txt.include?("player_new_map_id") || txt.include?("\"transfer\"")) && Prismfall::Reboot::RETIRED[mid].to_a.include?(old_name)
+end
+check("Gyms 5, 7, 8 and 12 have a reboot door that opens on the reboot's own step, and the old door is retired",
+      bad.empty?, bad.map { |d| d[2] }.join(", "))
+fly = ev_in.call("270_ironreach_gym_270.yaml", 270, "RB Odessa (HM02 Fly)")
+check("HM02 Fly is handed over on the reboot's step (the old gift waits on old CH9_STEP 6) and the old gift is retired",
+      fly && fly["pages"].to_s.include?("RB_CH8_STEP") && fly["pages"].to_s.include?(":HM02") &&
+      Prismfall::Reboot::RETIRED[270].to_a.include?("Odessa (HM02 Fly)"))
+
+# A side story stays on its own maps: Reid's starts on the Ashmarch's east edge, Mila's inside the Spire's front door,
+# and one step the wrong way walked them out into the world (Reid, back in Cindervault, into an autorun that never ends
+# while a side story runs).
+il = Prismfall::Interlude
+check("the reboot's two side stories name the maps they stay on, and a line for the way out",
+      [7, 8].all? { |n| il::LOADOUTS[n][:stay].is_a?(Array) && !il::LOADOUTS[n][:stay].empty? && !il::LOADOUTS[n][:stay_line].to_s.empty? } &&
+      il::LOADOUTS[7][:stay] == [660] && il::LOADOUTS[8][:stay] == [744, 745, 746])
+fence_ok = begin
+  stash0 = Prismfall.state.custom[:interlude]
+  map0 = $game_map
+  fake = Struct.new(:map_id)
+  r = []
+  r << (il.fenced?(240) == false)                                   # no side story running: nothing is refused
+  Prismfall.state.custom[:interlude] = { :n => 7, :overrides => {} }
+  $game_variables[il::VARIABLE] = 7
+  $game_map = fake.new(660)
+  r << (il.fenced?(243) == true) << (il.fenced?(660) == false)      # off the Ashmarch: refused; within it: not
+  $game_map = fake.new(240)
+  r << (il.fenced?(660) == false)                                   # the scene's own way in (from outside) is not refused
+  Prismfall.state.custom[:interlude] = { :n => 8, :overrides => {} }
+  $game_variables[il::VARIABLE] = 8
+  $game_map = fake.new(744)
+  r << (il.fenced?(324) == true) << (il.fenced?(745) == false)
+  Prismfall.state.custom[:interlude] = { :n => 4, :overrides => {} }
+  $game_variables[il::VARIABLE] = 4
+  $game_map = fake.new(220)
+  r << (il.fenced?(223) == false)                                   # an old Interlude with no :stay is left as it was
+  r
+rescue StandardError => e
+  [false, e.message]
+ensure
+  $game_map = map0
+  Prismfall.state.custom[:interlude] = stash0
+  $game_variables[il::VARIABLE] = 0
+end
+check("a side story's transfer off its own maps is refused, its own maps and its way in are not", fence_ok.all? { |v| v == true }, fence_ok.inspect)
+check("  and the refusal is wired into the map screen's transfer", Scene_Map.method_defined?(:pf_interlude_fence_transfer))
+
+# 2026-12-18, the blind read: cast members built as side-quest givers stood on their marks from the first frame (Rook
+# and Tamsin on the Concourse while Rook is "up the Spire", Rook on the Spire roof through Mila's fight, Dorian in the
+# square with a post-game quest), and old-story copies of the cast stood on the reboot's road. On a reboot save a named
+# giver waits for its quest, and the old copies are retired.
+giver = lambda { |sheet, key|
+  g = Struct.new(:character_name).new(sheet)
+  pg = Struct.new(:graphic, :list).new(g, list_of(script("pf_trial_talk(:#{key})")))
+  Struct.new(:name, :pages).new("Quest: test", [pg])
+}
+gw = begin
+  sw0, ch0, b0 = $game_switches[195], $game_variables[102], $player.badges.dup
+  r = []
+  $game_switches[195] = true
+  $player.badges = Array.new(18) { |i| i < 3 }
+  $game_variables[102] = 4
+  r << Prismfall::Reboot.giver_waiting?(giver.call("ROOK", "TRIAL_CB_ROOK_TAMSIN_1"))       # Chapter 4: Rook is up the Spire
+  $game_variables[102] = 2
+  r << Prismfall::Reboot.giver_waiting?(giver.call("TAMSIN", "TRIAL_CB_TAMSIN_1"))          # Chapter 2: Tamsin is out in the wood
+  $game_variables[102] = 3
+  r << !Prismfall::Reboot.giver_waiting?(giver.call("TAMSIN", "TRIAL_CB_TAMSIN_1"))         # its own chapter: on offer (rank 1)
+  $game_variables[102] = 5
+  r << Prismfall::Reboot.giver_waiting?(giver.call("DORIAN", "PG_DORIAN"))                  # a post-game quest
+  r << Prismfall::Reboot.giver_waiting?(giver.call("ROOK", "TRIAL_PG_TAO_TRIO"))            # the Spire roof
+  r << !Prismfall::Reboot.giver_waiting?(giver.call("NPC 12", "TRIAL_CB_ROOK_TAMSIN_1"))    # townsfolk are left alone
+  r << !Prismfall::Reboot.giver_waiting?(giver.call("trainer_SAILOR", "PG_DORIAN"))
+  $game_variables[102] = 4
+  $game_switches[195] = false
+  r << !Prismfall::Reboot.giver_waiting?(giver.call("ROOK", "TRIAL_CB_ROOK_TAMSIN_1"))      # the old story: untouched
+  r
+rescue StandardError => e
+  [false, "#{e.class}: #{e.message}"]
+ensure
+  $game_switches[195], $game_variables[102] = sw0, ch0
+  $player.badges = b0
+end
+check("on a reboot save a cast member who is only a quest giver waits for the quest (its chapter and unlock)",
+      gw.all? { |v| v == true }, gw.inspect)
+old_cast = { 260 => "Warden Kaito (Conclave)", 340 => "Warden Kaito (Marrowgate Reveal)", 344 => "Provost Ilsa Marr",
+             700 => "Juno (Thane Speech Rehearsal 1)", 701 => "Juno (First Snow)", 712 => "Juno (Whalebone Arch)",
+             223 => "Juno Hale", 325 => "Professor Larch", 541 => "Salt Raker" }
+miss = old_cast.reject { |mid, name| Prismfall::Reboot::RETIRED[mid].to_a.include?(name) }
+check("the old story's copies of the cast on the reboot's road are retired on a reboot save", miss.empty?, miss.inspect)
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

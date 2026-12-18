@@ -113,7 +113,7 @@ events:
 
           pfm_glow(30, 60, 90, 16, 12)'}
       - {script: 'pbReceiveItem(:TM06)'}
-      - 'Corvin: Poison Jab. Close in, quick, and they go home feeling worse.'
+      - 'Corvin: Toxic. A small dose that grows every turn. They go home feeling worse.'
       - 'Corvin: It''s the bedside manner I was never taught.'
       - 'Corvin: The ferrymen will teach yours Surf. Lake Sallow''s that way.'
       - 'Corvin: Cindervault''s past it. Don''t drink the lake either.'

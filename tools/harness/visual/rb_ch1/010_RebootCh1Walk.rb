@@ -219,9 +219,25 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       return w_plan1(goals)
     end
 
+    # A touch warp to another map that is not where you are going is walked round, as a player would (the Foundry's
+    # Mould Floor lands you beside the ladder back up); only if there is no other way is it walked over.
     def w_plan1(goals)
       st = [$game_player.x, $game_player.y]
       return [[], st] if goals.key?(st)
+      off = {}
+      $game_map.events.each_value do |e|
+        next if !e.list || ![1, 2].include?(e.trigger) || goals.key?([e.x, e.y])
+        away = e.list.any? do |cm|
+          (cm.code == 201 && cm.parameters[0] == 0 && cm.parameters[1] != $game_map.map_id) ||
+            ([355, 655].include?(cm.code) && cm.parameters[0].to_s =~ /player_new_map_id\s*=\s*(\d+)/ && $1.to_i != $game_map.map_id)
+        end
+        off[[e.x, e.y]] = true if away
+      end
+      r = off.empty? ? nil : w_plan2(goals, st, off)
+      return r || w_plan2(goals, st, {})
+    end
+
+    def w_plan2(goals, st, off)
       solid = w_solid
       @w_webs = (defined?(PrismfallPuzzles) && PrismfallPuzzles.respond_to?(:web_data)) ? PrismfallPuzzles.web_data : nil
       @w_warps = {}                    # same-map stairs / ladders: stepping on one lands on its target
@@ -236,7 +252,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         c = q[i]; i += 1
         W_DIRS.each_key do |d|
           n = w_next(c[0], c[1], d, solid)
-          next if !n || prev.key?(n)
+          next if !n || prev.key?(n) || off[n]
           prev[n] = [c, d]
           if goals.key?(n)
             dirs = []; k = n
@@ -533,6 +549,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       it = $game_system.map_interpreter
       log("RESULT start: #{w_state} interpreter: running=#{it.running?} ev=#{it.instance_variable_get(:@event_id)} " \
           "map=#{it.instance_variable_get(:@map_id)} len=#{it.instance_variable_get(:@list)&.length} idx=#{it.instance_variable_get(:@index)}")
+      return g_only(ENV["ACT1_GYM"].to_i) if ENV["ACT1_GYM"].to_i > 0     # one gym's puzzle rooms alone (040_GymPuzzles.rb)
       if !from.empty? && it.running? && it.instance_variable_get(:@map_id) != $game_map.map_id
         log("RESULT WARN the #{from} save carried another map's running event list (map #{it.instance_variable_get(:@map_id)}): cleared (re-test only)")
         it.setup(nil, 0)
@@ -1059,7 +1076,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
   end
 end
 
-# Acts II-III's legs (rb16-rb23; ACT1_FROM=act2)
+# Acts II-III's legs (rb16-rb23; ACT1_FROM=act2) and Gyms 5-12's puzzle rooms
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/030_RebootActs23.rb" if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
+load "/home/claude/prismfall/tools/harness/visual/rb_ch1/040_GymPuzzles.rb" if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
 # RB_REAL=1: every battle is fought, not auto-won (the Act I difficulty walk)
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/020_RealBattles.rb" if ENV["RB_REAL"] == "1"

@@ -11,6 +11,13 @@
 # Chapter 0 (the ferry) is the reboot's Chapter 1. Chapter 5 is Act II's first line until Act II is rebuilt.
 # Tessa's section (Interlude 6) has its own line. The old tables (015) are untouched and still drive the old story.
 # Lines are functional; Gemini is welcome to rewrite them (same keys).
+#
+# 2026-12-18 (the blind read of Acts II-III): each chapter's last line used to carry the road to the next town
+# ("Take the Ashmarch and Ironway west..."), but the scene that ends a chapter sets STORY_CHAPTER in the same breath,
+# so that line was never on screen: after Gym 11 the player stood in Skyreach with "earn Ilsa's badge" and nothing,
+# spoken or written, about the eleven maps between there and Lucent. The road is now in the first line of the chapter
+# it leads into, by the names on the maps the walk crosses (tools/harness/visual/rb_ch1, the walked road). The pinned
+# HUD box shows two lines and cuts the rest, so the next leg comes first in each line; the Quests screen has it all.
 #===============================================================================
 module Prismfall
   module MainQuest
@@ -69,51 +76,51 @@ module Prismfall
         4 => ["The Brass Road", "Act I is over. Take the Brass Road west out of Lumen toward Duneholt."]
       },
       5 => {
-        0 => ["The Brass Road", "Take the Brass Road west out of Lumen across Sunbleach Flats toward Duneholt."],
+        0 => ["The Brass Road", "Leave Lumen by the west gate. Go by Candle Down, the Highwold and the Brass Dunes to Copperdune, then across Sunbleach Flats to Duneholt."],
         1 => ["Elector's Palace", "Visit the Mural Gallery inside Duneholt's Elector's Palace with Tessa."],
         2 => ["Gym 5: The Dig", "Earn your fifth badge from Warden Sahar at Duneholt's Gym."],
         3 => ["The Ossuary of Dunes", "Follow Marrow Road to the Ossuary Script Vault and find what Dr. Solis uncovered."],
         4 => ["South to Mirefen", "Take the Leach Road south through Wormwood Lea toward Mirefen."]
       },
       6 => {
-        0 => ["Wormwood Lea", "Meet Juno sampling the blackout runoff out on Wormwood Lea."],
+        0 => ["Wormwood Lea", "Go back along the Marrow Road, then south by the Kneeling Stones, the Leach Canyons and Charwell to Wormwood Lea. Juno is sampling the runoff there."],
         1 => ["Mirefen", "Head down the Gutterfall into Mirefen and check Corvin's Infirmary."],
         2 => ["The Lift-Strike", "Talk to Corvin outside his Infirmary—or clear the three Bone-Char Filter Towers first."],
         3 => ["Gym 6: Mirefen Gym", "Corvin's Gym doors are open. Earn your sixth badge."],
         4 => ["The Sulfur Road", "Head east over Leechman's Walk and Lake Sallow toward Cindervault."]
       },
       7 => {
-        0 => ["Cindervault", "Head up to Cindervault's Forge Terraces where Brann is holding off Ashkaar radicals."],
+        0 => ["Cindervault", "Leave Mirefen east over Leechman's Walk and Lake Sallow, then climb by Scaldwater and the Pyre Road to Cindervault's Forge Terraces. Brann is holding off Ashkaar radicals."],
         1 => ["Gym 7: The Foundry", "Challenge Warden Brann inside Cindervault's Foundry Gym for your seventh badge."],
         2 => ["The Ashmarch", "Take the Ashmarch and Ironway west toward Ironreach."]
       },
       8 => {
-        0 => ["Ironreach", "Head into Ironreach's Pit Forecourt where Warden Kaito is facing Commander Hollis."],
+        0 => ["Ironreach", "Take the Ashmarch and the Ironway west from Cindervault and cross the Ore-Bridge. Go on by Candle Down, Wallshadow Row and the Long Drop to Ironreach, where Kaito is facing Commander Hollis."],
         1 => ["Gym 8: The Iron Pit", "Challenge Warden Kaito inside Ironreach Gym for your eighth badge."],
-        2 => ["The Ore-Bridge", "Run west down the Ironway to the Ore-Bridge before dark—someone pulled the deep-rail codes!"],
+        2 => ["The Ore-Bridge", "Go back by the Long Drop, Wallshadow Row and Candle Down to the Ironway Ore-Bridge before dark. Someone pulled the deep-rail codes!"],
         3 => ["The Root Road", "Act II is over. Follow the Root Road north from Ironreach toward Verdance."]
       },
       9 => {
-        0 => ["The Rootdeep", "Head north through the Tailings into the Rootdeep on your way to Verdance."],
-        1 => ["The Siege of Verdance", "Hurry into Verdance's Market Terraces—Hollis and Roman are moving on the city."],
+        0 => ["The Rootdeep", "Go back to Ironreach and north through the Tailings into the Rootdeep, on the way to Verdance."],
+        1 => ["The Siege of Verdance", "Hurry on through Lanternroot, Prism Falls and the Briarway to Verdance's Market Terraces. Hollis and Roman are moving on the city."],
         2 => ["Gym 9: Verdance Gym", "Meet Warden Juno inside Verdance Gym to earn your ninth badge."],
         3 => ["The Hart Road", "Take the Hart Road north through the Hoarwood toward Whalebone Road and Rimeholt."]
       },
       10 => {
-        0 => ["Whalebone Road", "Head up Whalebone Road where Captain Astrid's shields face Commander Hollis's Mandate line."],
+        0 => ["Whalebone Road", "Take the Hart's Run north out of Verdance, through the Hoarwood and over Frostfang Pass to the Whalebone Road. Captain Astrid's shields face Hollis's Mandate line there."],
         1 => ["Gym 10: Rimeholt Gym", "Challenge Warden Anja inside Rimeholt's Lake Hall Gym for your tenth badge."],
-        2 => ["Whalebone Ice Vault", "Hurry to the Whalebone Keep Ice Vault—someone is drilling straight into Lake Rime!"],
+        2 => ["Whalebone Ice Vault", "Hurry through Whalebone Keep's Bailey and Mead Hall to the Ice Vault. Someone is drilling straight into Lake Rime!"],
         3 => ["The Mast Glacier", "Take Thane's Sled-Road north over Mast Glacier to Anchorhold's airship dock."]
       },
       11 => {
-        0 => ["Airship Windcutter", "Board the Airship Windcutter at Anchorhold for the crossing to Skyreach."],
+        0 => ["Airship Windcutter", "From Rimeholt's Sled Market take the Thane's Sled-Road over the Mast Glacier to Anchorhold, and board the Airship Windcutter for Skyreach."],
         1 => ["Skyreach", "Meet Warden Odessa outside Skyreach Gym as Mandate warrants hit the Tetherline."],
         2 => ["Gym 11: Skyreach Gym", "Return to Skyreach Gym and earn your eleventh badge in Odessa's Doubles arena."],
         3 => ["To Antumbra", "Slip through Conductors' Causeway and Looking-Glass Wood into Lucent."]
       },
       12 => {
-        0 => ["Gym 12: Lucent Gym", "Earn your twelfth badge from Warden Ilsa inside Lucent's Mirror Arena."],
-        1 => ["The Palace of Glass", "Hurry into the Palace of Glass Veiled Throne—Champion Harlan and Director Orin are already inside."],
+        0 => ["Gym 12: Lucent Gym", "Leave Skyreach by the Skybridge Ward and Conductors' Causeway, down through the Wired Wood and Verdigris. Go on by Candle Down, Wallshadow Row and Kingsmead, then through the Looking-Glass Wood and over Mirror Mere to Lucent, and earn Warden Ilsa's badge."],
+        1 => ["The Palace of Glass", "Hurry through the Speculum to the Palace of Glass and its Veiled Throne. Champion Harlan and Director Orin are already inside."],
         2 => ["Act IV: Ossaria", "Act III is over. Take Antumbra Gate B south toward Cragholm."]
       },
       13 => {

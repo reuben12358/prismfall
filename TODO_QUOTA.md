@@ -61,10 +61,17 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   rb16–rb23 (`030_RebootActs23.rb`, `ACT1_FROM=act2`): Chapter 5 to END OF ACT III with no break, after the fixes
   (reboot Wardens for Gyms 5–12, four road doors, the Lumen–Mainline link, retired old cutscenes, the tableau player,
   field names, the ruin-route call). New audits: `tools/audit/reboot_leftovers.py`, `tools/audit/reboot_reach.py`.
-- [ ] Acts II–III with every battle fought (`RB_REAL=1`), the gym puzzles walked, and the choices' other branches.
+- [x] The gym puzzles played and Acts I–III read blind (Reuben, 2026-12-18): `design/REBOOT_ACTS23_PLAYTEST.md`,
+  "2026-12-18". Gyms 5–12 door to Warden on their proofs' routes (`040_GymPuzzles.rb`, `ACT1_GYM=n`); four gym doors
+  and Fly were shut on old-story values (reboot doors, `story_reboot_roads.py`); side stories fenced to their maps
+  (`:stay`); the road in each chapter's first objective; old cast copies retired; cast quest-givers wait for their
+  quest (`Reboot.giver_waiting?`). New audit: `tools/audit/reboot_old_lines.py`.
+- [ ] Acts II–III with every battle fought (`RB_REAL=1`), and the choices' other branches.
 - [ ] The reboot's Acts IV–V are not built; the old Act IV gates show in `reboot_leftovers.py` (340, 400, 404, 405, 420).
 - [ ] Waiting on Gemini: Juno's pre-battle lines, the 741 → 742 road (or Odessa's line), the Mainline plaza's south
-  side, old flavour live on reboot saves.
+  side, old flavour live on reboot saves. From 12-18: a spoken line from Skyreach to Lucent, Odessa's news said
+  twice, the two `:stay_line` placeholders, the Wardens' second-visit lines, Ironreach's townsfolk for Chapter 8,
+  the 106 lines of `reboot_old_lines.py`, the bond quests' `:chapter` values (now live).
 - [ ] The retired pools and caps in `run_winrates.rb` (G1–G3, K1, J1: cap 15/19/23) describe the game before 12-14.
 - [ ] Interlude loadouts 7–10 (wait for the characters' art and classes).
 - [ ] Acts II–V build sheets, after Act I is walked.

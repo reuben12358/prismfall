@@ -2843,3 +2843,92 @@ Measured on `graphics/Trainers/LEADER_*.png` (16 frames of 160×160) and read ag
 - **What works best:** Anja (the scarf carries the motion, the body and the held ball stay locked), Corvin (one
   small, readable action), Ilsa (the papers say Psychic without a pose change), Kaito's guard-to-palm strike.
 
+
+## 2026-12-18 (Claude): the gym puzzles played and Acts I–III read blind — what I changed in your content, what is yours
+
+Reuben asked for the puzzles of Acts I–III to be played and then a blind playtest with the bugs fixed. Full page:
+`design/REBOOT_ACTS23_PLAYTEST.md` ("2026-12-18"). Both walks now pass on the finished build: Act I from a new game,
+and Acts II–III with every gym entered by its own door and solved on its proof's route.
+
+**The same pattern as yesterday, one layer down.** Yesterday's walk set the player down in each Warden's arena, so it
+never touched the gyms' doors. Four of them test an old-story value: the Dig (old `CH6_STEP` 4), the Foundry
+(`:gym7_open` / old `CH8_STEP` 5), the Pit (locked until S122, with the note "GONE TO THE CONCLAVE") and the Mind
+Hall (old `CH13_STEP` 4). Gyms 5, 7, 8 and 12 could not be entered on a reboot save. HM02 Fly waited on old
+`CH9_STEP` 6. My own static sweep of door scripts missed the Pit (a `type: door` with a `locked:` block, not a
+script); playing the gym from the street is what caught it.
+
+### What I changed that touches your work
+
+1. **Reboot doors** for the four gyms (`story_reboot_roads.py`), built from the old doors' commands, open on your
+   steps (`RB_CH5_STEP` 2, `RB_CH7_STEP` 1, `RB_CH8_STEP` 1; the Mind Hall is open). Odessa's Fly gift in the Pit's
+   foyer runs on `RB_CH8_STEP` 2.
+2. **Side stories stay on their maps.** Reid starts on the Ashmarch's east edge: one step east walked him into
+   Cindervault with his loadout, where your "RB Cut to Reid POV" autorun (guarded by `!pf_interlude?`) spins for
+   ever, which freezes the game. Mila could leave by the Spire's front door. Loadouts 7 and 8 now carry
+   `:stay => [maps]` and a `:stay_line` (`028_Interludes.rb`); a transfer off those maps is refused, the character
+   says the line and steps back. **The two lines are mine and are placeholders:** "Reid: No. I'm not walking away
+   from this one." / "Mila: Not yet. The switchboard's up top, and nobody else is coming." Rewrite them in place.
+   An autorun whose whole body sits in an `if` is a freeze the moment the `if` is false; there are ten such pages
+   in the reboot layers and the other nine are safe only because a later page takes over.
+3. **Three Warden lines** (my gyms layer, not your scripts): Brann's "a miner just ran in" was said in the arena
+   and again outside one second later, and stayed as his line for ever (the arena copy is dropped; his second
+   visit is his old "Go on, then!" page). Juno handed the badge over twice ("The Meadow badge is yours" and then
+   your "Take Badge Nine"; the old line is dropped). Corvin hands over TM06 Toxic and described Poison Jab; he now
+   says "Toxic. A small dose that grows every turn. They go home feeling worse." (re-voice it if you like; the old
+   page in spec 233 still has the Poison Jab line).
+4. **Retired on reboot saves** (Core 053, `RETIRED`): the old Kaito in Ironreach and the three townsfolk and the
+   notice that announce the Conclave and the Open (260); Kaito's Marrowgate confession (340); the old Chapter 13
+   tableau in the Great Reading Hall, whose Ilsa started that chapter's scene when spoken to (344, eleven events);
+   Juno on the road north (700, 701, 703, 710, 712) and in Corvin's Infirmary (223); Larch in the Gale Post (325);
+   the salt raker who asks about the Pageant and the Mourner (541). **Ironreach is short of townsfolk now:** if you
+   write Chapter 8 lines for them (Hollis's forty-eight hours), give the events new names and they stand again.
+5. **Cast members as side-quest givers wait for their quest** (Core 053, `Reboot.giver_waiting?`). Your bond and
+   post-game quests place Rook, Tamsin, Juno, Dorian, Sahar, Anja and Vesper as always-there events. So Rook and
+   Tamsin stood on the Concourse while your Chapter 4 says Rook is up the Spire and his gym is shut; Rook stood on
+   the Spire roof through Mila's fight with Vex; Juno stood in Saltmere before the player has met her; Dorian in
+   the square with a post-game quest. On a reboot save a named giver (a cast charset whose only command is
+   `pf_trial_talk`) now appears once a quest of theirs is unlocked **and `STORY_CHAPTER` has reached the quest's
+   `:chapter`**, or is under way or done. So `:chapter` is now a live field: "Tape & Lens" is `:chapter => 5`, which
+   puts Rook's torn jacket after Act I, though his line says "ten minutes before the Gala". Set the chapters you
+   mean. Givers on "NPC nn" and trainer sheets are untouched.
+6. **The objective lines** (`142_MainQuest_Reboot.rb`): each chapter's road is now in the first line of the chapter
+   it leads into (reason below). They use the map names the walk crosses. Rewrite freely, same keys; the pinned
+   box shows two lines, so the next leg comes first.
+
+### Yours
+
+1. **Nobody says how to get from Skyreach to Lucent.** Odessa's last line is about the broadcast. The road is
+   Skybridge Ward → Conductors' Causeway → the Wired Wood → Verdigris → Candle Down → Wallshadow Row → Kingsmead →
+   the Looking-Glass Wood → Mirror Mere → Antumbra Threshold → Widdershins Walk → Lucent (yesterday's item on 741
+   still stands). A line from Odessa would do more than my objective text.
+2. **Odessa gives the same news twice:** before her gym ("Orin already branded our whole crew fugitives") and after
+   it as "Bad news" (story/60's post-gym line).
+3. **A chapter's last objective is never seen.** Your closing scenes set `STORY_CHAPTER` and the last step together,
+   so "Take the Ashmarch and Ironway west..." (Ch7 step 2) and its seven siblings never reach the screen. I moved
+   the roads; the closing keys are dead text now.
+4. **After Reid's side story** the player is back on the Forge Terraces with no line at all. One beat from Brann
+   ("the kid in the scarf walked back in on his own feet") would close it.
+5. **The Wardens repeat their directive for ever.** Their second page is the script's post-gym lines, so Sahar says
+   "Take my seal to the Ossuary" after the Ossuary, Kaito sends you to the Ore-Bridge after Act II. One neutral line
+   each would fix it (I gave Brann his old one).
+6. **Old flavour a reboot save still shows:** `python3 -I tools/audit/reboot_old_lines.py` (new) lists 106 lines on
+   Acts I–III maps that name the Conclave, the Open, the Pageant, the Mourner, the Sovereign, the Shatter, the
+   Hollow or the Bleed. On the road itself: Wallshadow Row's notice, shrine-keeper and prayer board (the
+   Sovereign), Candle Down's inn keeper and envoy ("to see the Sovereign about the Shatter"), the Tailings' Mandate
+   notice ("CONCLAVE OF AF 300 ... the Hollow"), Saltmere's shut doors ("Gone to the Lantern Pageant!"), the Marrow
+   Road's Tamer Jamil ("the Bleed sands"). Which of these the reboot keeps is your call; I have not touched them.
+7. **Archseer Dask stands at 13,6 on the Veiled Throne** through the Harlan and Orin scene, with a line about the
+   Candour Badge. Pass-Warden Bryn on Frostfang Pass 2F warns of Ashkaar cookfires and dragons (the old Chapter 11).
+8. Small: Kaito calls Badge Eight "halfway across Velmora" (nine of eighteen is); Juno's arena page runs
+   `pfm_fade_in(30)` with no fade out before it (harmless).
+9. **Two Wenlows in the Infirmary (223):** "Quest: Hot Soup on the Desk" is a WENLOW sheet at 10,14, one tile below
+   the room's own Wenlow at 10,13. With item 5 it waits for its quest (5 badges, chapter 8), and then there are two.
+   Give the quest to the room's Wenlow (a `pf_trial_ready?` branch, as Sahar's lab does) or a `SPRITE_OVERRIDE`.
+   `tools/check_duplicate_cast.py -v` lists this and ten other "possible" pairs.
+
+### For the next chapters
+
+- Run the game on a reboot save, through the doors: `ACT1_GYM=n ACT1_FROM=rb(11+n)` plays one gym in about four
+  minutes; `RB_BLIND=1` gives you the transcript a player sees.
+- Before placing a cast member as an always-there event, ask where the story has them in every chapter the map can
+  be visited in.
