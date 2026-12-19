@@ -1093,5 +1093,6 @@ end
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/030_RebootActs23.rb" if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/040_GymPuzzles.rb" if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/050_RebootActs45.rb" if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
+load "/home/claude/prismfall/tools/harness/visual/rb_ch1/070_GymBlind.rb" if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk") && ENV["RB_BLIND_GYMS"] == "1"
 # RB_REAL=1: every battle is fought, not auto-won (the Act I difficulty walk)
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/020_RealBattles.rb" if ENV["RB_REAL"] == "1"

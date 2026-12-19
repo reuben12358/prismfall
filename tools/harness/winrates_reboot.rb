@@ -222,6 +222,13 @@ end
   WR::FIGHTS[key] = WR4.story(:ARCEUS_CHORUS, nm, 0, 18, 0, nil, "Ch20 the Eighteen: Arceus of #{nm} (no field)")
 end
 
+# The Trio Keepers (Bosses 125, 2026-12-19): an optional gauntlet of three, placed by Gemini in Act IV or V. Measured
+# one Keeper a cell at 16 badges (cap 85), the party healed for each (the gauntlet itself heals only on Casual).
+[["TRIO_KNOW", "Knowledge"], ["TRIO_EMO", "Emotion"], ["TRIO_WILL", "Willpower"]].each do |key, nm|
+  WR::FIGHTS[key] = WR4.story(:TRIO_KEEPER, nm, 0, 16, 0, nil, "Trio Keeper of #{nm}")
+  WR::FIGHTS[key + "_R"] = WR4.story(:TRIO_KEEPER, nm, 1, 16, 0, nil, "Trio Keeper of #{nm} (Ruin Route)")
+end
+
 # Acts II-V (winrates_r4.rb): its story, rival and boss fights carry the level caps of 2026-11-26. The caps were
 # redone on 2026-12-14 (design/LEVEL_CURVE.md), so each fight's challenger is re-keyed to the cap in force with that
 # many badges (the next gym's cap). With 18 badges: the Festival's bracket, final and hijack are fought under its

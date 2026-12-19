@@ -313,6 +313,15 @@ class << DemoRun
     w_scene("Ch8 Kaito and Hollis at the Pit arch (V157 1)", at: [33, 14], anchor: [260, 33, 17], force: proc { $game_variables[157] = 1 }) { $game_variables[157] >= 1 }
     w_gym(8, 274, "RB Kaito") { $game_variables[157] >= 2 }
     $game_variables[157] = 2 if $game_variables[157] < 2
+    # Odessa waits in the Pit's foyer with HM02 once Kaito is beaten (story_reboot_gyms.py); Chapter 18 flies with it
+    if !$bag.has?(:HM02)
+      w_try("Ch8 Odessa's HM02 in the Pit's foyer") do
+        w_go(270)
+        w_do("RB Odessa (HM02 Fly)")
+        w_go(260)
+      end
+      log("RESULT Ch8 HM02 Fly: #{$bag.has?(:HM02) ? 'in the Bag' : 'NOT taken'}")
+    end
     w_path(635, anchor: [635, 31, 15])
     w_scene("Ch8 Reid's bridge: END OF ACT II (V157 3, ACT 3, CH 9)", at: [27, 15], anchor: [635, 31, 15], limit: 60000,
             force: proc { $game_variables[157] = 3; $game_variables[101] = 3; $game_variables[102] = 9 }) do

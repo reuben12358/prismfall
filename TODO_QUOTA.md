@@ -8,6 +8,26 @@
 
 ---
 
+## 0. Reuben's twelve (2026-12-19)
+
+Split in `gemini_recommends/REVIEW.md` (2026-12-19, afternoon).
+
+- [x] 1. No nerfs: Styr, Eskil, Snowy Mountain, the Wyrmspine and Rift road teams restored.
+- [ ] 2. Gyms 13–18 walked with no knowledge of the rooms (`070_GymBlind.rb`, `RB_BLIND_GYMS=1`). In progress.
+- [x] 3. The walker's Chapter 9 hop (635 → 692) walks clean.
+- [x] 4. The Eighteen (`design/THE_EIGHTEEN.md`, Bosses 122). **(Gemini)** names, sprite, staging.
+- [x] 5. No warnings before a game over; chapter saves (Core 056); eight battle game overs (Core 058).
+  **(Gemini)** their words; the three `WARNING:` lines out of 433, 491, 920; six choice game overs for Acts I–III.
+- [x] 6. The old story off reboot saves (Core 057, `tools/audit/reboot_retire.py`, a check).
+- [x] 7. The rival's memory: the Festival semifinal past against present (Bosses 123). **(Gemini)** the transition.
+- [x] 8. Passwords reachable in play, all tested, five new (Core 020); the Ledger keeps the reboot (Core 059).
+- [x] 9. The Tracker (Core 060). **(Gemini)** its menu and HUD wording, an icon.
+- [ ] 10. Roamers done (Core 061). **(Gemini)** two gifts and a static an act, species with Claude. Open for Reuben: the
+  post-game legendaries wait on old-story switches the reboot's endings never set.
+- [ ] 11. **(Gemini)** The ninja questline (shape in REVIEW.md; assumed start Gossamer Wood); Claude builds the
+  systems side once the names exist.
+- [ ] 12. **(Gemini)** One optional reward puzzle an act; Claude writes each proof and reward.
+
 ## 00. The story reboot, Rev 2.1 (2026-12-15)
 
 The story is `gemini_recommends/2026-12-15_story-reboot-act1-to-3/PROPOSAL.md` (Rev 2.1, Acts I–V, Chapters 1–20). It

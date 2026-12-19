@@ -1,0 +1,233 @@
+#===============================================================================
+# Gyms 13-18 played blind: no route, no proof, no knowledge of the rooms (Claude, 2026-12-19).
+# Loaded by 050_RebootActs45.rb. Reuben, 2026-12-19: "walk thru the gym puzzles, preferbly with 0 knowledge of how to
+# do them".
+#
+# The player knows only what a newcomer knows: there are doors, things to talk to and things to push. In every room it
+#   1. takes any way into a room of this gym it has not been in yet;
+#   2. otherwise does something it has not yet done in this state of the room: talks to or uses each thing from each
+#      side it can stand on (which is how pews, boulders and mirrors are moved), walks onto each plate, and answers
+#      each menu with each of its choices in turn (one more each time the same thing is asked in the same state);
+#   3. otherwise goes back through a door it has used, to change the room from the other side.
+# "The state of the room" is what a player could see change: puzzle switches and counters, which things have been
+# used, and where everything stands. Nothing is set by hand.
+#
+# RB_BLIND_STOP=1 ends the walk when the gym is done.
+# On only when asked: RB_BLIND_GYMS=1 (with an Acts IV-V walk, ACT1_FROM=rb24..rb29). Without it the walk sets the
+# player down in each arena as before.
+#
+# Each gym gets ACTIONS tries (RB_BLIND_ACTIONS, 400). If it has not reached the arena by then, the player takes the
+# 'puzzleskip' password's way (the apprentices offer to solve a room) and goes on: the result says which gyms fell to
+# trial and error, which needed the skip, and which neither could open.
+#===============================================================================
+module Act1
+  class << self; attr_accessor :blind_pick, :blind_len, :blind_skip_idx; end
+  BLIND_GYMS = {   # gym => [the rooms' maps, the arena]
+    13 => [[370, 371, 372, 374], 373], 14 => [[390, 391, 392, 393], 394], 15 => [[410, 411, 412], 413],
+    16 => [[430, 431, 432, 434], 433], 17 => [[450, 451, 452, 453], 454], 18 => [[470, 471, 472, 473], 474]
+  }
+end
+
+# a menu asked during the blind walk: the choice the explorer is on for this thing in this state
+alias b_pbShowCommands pbShowCommands unless defined?(b_pbShowCommands)
+def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
+  if DemoRun.auto && commands && commands.length > 1 && Act1.blind_pick && (!Act1.queue || Act1.queue.empty?)
+    Act1.blind_len = [Act1.blind_len.to_i, commands.length].max
+    si = commands.index { |c| c.to_s =~ /skip/i }
+    Act1.blind_skip_idx = si if si
+    pick = Act1.blind_pick % commands.length
+    DemoRun.log("blind choice #{pick}: #{commands[pick].inspect} of #{commands.map(&:to_s).inspect} (map #{$game_map&.map_id})")
+    12.times { Graphics.update }
+    return pick
+  end
+  return b_pbShowCommands(msgwindow, commands, cmdIfCancel, defaultCmd)
+end
+public :pbShowCommands
+
+class << DemoRun
+  ACTIONS = (ENV["RB_BLIND_ACTIONS"] || 400).to_i
+  SKIP_ACTIONS = (ENV["RB_SKIP_ACTIONS"] || 400).to_i       # tries allowed after the skip is taken
+
+  def b_sig
+    sw = $game_switches.instance_variable_get(:@data)
+    va = $game_variables.instance_variable_get(:@data)
+    mid = $game_map.map_id
+    selfs = $game_self_switches.instance_variable_get(:@data).select { |k, v| k[0] == mid && v }.keys.sort
+    # where the things that stay put stand (people who wander, and which way anyone faces, are not the room's state)
+    evs = $game_map.events.values.select { |e| e.instance_variable_get(:@move_type).to_i == 0 }.sort_by(&:id).map { |e| [e.id, e.x, e.y] }
+    return [mid, (sw[300..520] || []).map { |x| x ? 1 : 0 }, (va[300..520] || []).map(&:to_i), selfs, evs].hash
+  end
+
+  # things to do on this map: [label, goals] where goals is what w_drive wants
+  def b_actions
+    out = []
+    $game_map.events.each_value do |e|
+      next if !e.list || e.list.length <= 1
+      next if e.name.to_s =~ /\ATrainer\(/ && $game_self_switches[[$game_map.map_id, e.id, "A"]]
+      next if b_exit?(e)
+      case e.trigger
+      when 0
+        W_DIRS.each do |d, (dx, dy)|
+          sx, sy = e.x - dx, e.y - dy
+          next if !$game_map.valid?(sx, sy)
+          out << ["use #{e.id}:#{e.name} from #{d}", { [sx, sy] => [:use, d] }]
+        end
+      when 1, 2
+        if e.through || e.character_name.to_s == ""
+          out << ["stand on #{e.id}:#{e.name}", { [e.x, e.y] => [:here, nil] }]
+        else
+          W_DIRS.each do |d, (dx, dy)|
+            sx, sy = e.x - dx, e.y - dy
+            next if !$game_map.valid?(sx, sy)
+            out << ["walk into #{e.id}:#{e.name} from #{d}", { [sx, sy] => [:touch, d] }]
+          end
+        end
+      end
+    end
+    return out.select { |_label, goals| w_plan(goals) }     # only what can be walked to from here
+  end
+
+  def b_exit?(e)
+    return false if !e.list
+    return e.list.any? do |c|
+      (c.code == 201 && c.parameters[0] == 0) || ([355, 655].include?(c.code) && c.parameters[0].to_s =~ /player_new_map_id\s*=\s*\d+/)
+    end
+  end
+
+  def b_targets(e)
+    return e.list.map do |c|
+      if c.code == 201 && c.parameters[0] == 0 then c.parameters[1]
+      elsif [355, 655].include?(c.code) && (m = c.parameters[0].to_s.match(/player_new_map_id\s*=\s*(\d+)/)) then m[1].to_i
+      end
+    end.compact
+  end
+
+  # one try: walk there and do it. true if something ran (the room may have changed).
+  def b_try(label, goals, limit = 9000)
+    before = Act1.blocked.length
+    $PokemonMap.strengthUsed = true if $PokemonMap        # HM04 is the Excavator Foreman's, long before Gym 13
+    ok = w_try(label) do
+      w_drive(label, limit) { goals }
+      w_settle
+    end
+    Act1.blocked.slice!(before..-1)                        # a try that does nothing is a try, not a fault
+    it = $game_system.map_interpreter
+    it.setup(nil, 0) if it.running? && !$game_temp.message_window_showing && !$game_temp.in_battle && !ok
+    return ok
+  end
+
+  def b_gym(n)
+    rooms, arena = Act1::BLIND_GYMS[n]
+    all = rooms + [arena]
+    tried = Hash.new(0)
+    menus = Hash.new(1)                                  # how many choices the thing asked (1: it asked none)
+    skippers = {}                                        # [map, thing] => the menu choice that says "Skip"
+    seen_maps = { $game_map.map_id => true }
+    used_exits = Hash.new(0)
+    skip = false
+    acts = 0
+    log("RESULT BLIND GYM #{n}: start on map #{$game_map.map_id} (rooms #{rooms.inspect}, arena #{arena})")
+    loop do
+      return [:blind, acts] if $game_map.map_id == arena && !skip
+      return [:skip, acts] if $game_map.map_id == arena
+      if acts >= ACTIONS && !skip
+        skip = true
+        $game_switches[301] = true                       # 'puzzleskip': what a stuck player can choose at a new game
+        tried.clear
+        log("RESULT BLIND GYM #{n}: #{acts} tries without reaching the arena; taking the Puzzle Skip (S301) from map #{$game_map.map_id}")
+      end
+      return [:stuck, acts] if acts >= ACTIONS + SKIP_ACTIONS
+      acts += 1
+      g_idle
+      mid = $game_map.map_id
+      if !all.include?(mid)                              # out of the gym (a door back to town): go back in
+        b_try("back into the gym from #{mid}", w_exits(rooms.first)) if !w_exits(rooms.first).empty?
+        next
+      end
+      # 1. a way into a room not yet seen
+      fresh = $game_map.events.values.select { |e| b_exit?(e) && [0, 1, 2].include?(e.trigger) && (b_targets(e) & all).any? { |t| !seen_maps[t] } }
+      # (a door that stands on the map from the start is tried whenever it can be walked to: solving the room may
+      # only open the way to it, not change the door)
+      fresh.each do |e|
+        to = (b_targets(e) & all).find { |t| !seen_maps[t] }
+        goals = w_exits(to, e.name)
+        next if goals.empty? || !w_plan(goals)
+        key = [mid, e.id, b_sig]
+        next if used_exits[key] > 1
+        used_exits[key] += 1
+        b_try("blind door #{e.id}:#{e.name} -> #{to}", goals, 6000)
+        break if $game_map.map_id != mid
+      end
+      if $game_map.map_id != mid
+        seen_maps[$game_map.map_id] = true
+        log("RESULT BLIND GYM #{n}: into map #{$game_map.map_id} after #{acts} tries")
+        next
+      end
+      # 2. something not yet done in this state (with the skip taken, the one who offers it first)
+      sig = b_sig
+      acts_here = b_actions
+      if skip
+        sk = acts_here.find { |label, _g| skippers[[mid, label]] && tried[[sig, "skip " + label]] == 0 }
+        if sk
+          tried[[sig, "skip " + sk[0]]] += 1
+          Act1.blind_pick = skippers[[mid, sk[0]]]
+          b_try("blind #{mid} skip via #{sk[0]}", sk[1])
+          Act1.blind_pick = nil
+          if $game_map.map_id != mid
+            seen_maps[$game_map.map_id] = true
+            log("RESULT BLIND GYM #{n}: the Puzzle Skip (#{sk[0]}) carried the player to map #{$game_map.map_id}")
+          end
+          next
+        end
+      end
+      open_acts = acts_here.select { |label, _g| tried[[sig, label]] < menus[label] }
+      pick = open_acts.min_by { |label, _g| tried[[sig, label]] }
+      if pick
+        label, goals = pick
+        Act1.blind_pick = tried[[sig, label]]
+        Act1.blind_len = nil
+        Act1.blind_skip_idx = nil
+        tried[[sig, label]] += 1
+        b_try("blind #{mid} #{label}", goals)
+        menus[label] = [menus[label], Act1.blind_len.to_i].max
+        skippers[[mid, label]] = Act1.blind_skip_idx if Act1.blind_skip_idx
+        Act1.blind_pick = nil
+        if $game_map.map_id != mid
+          seen_maps[$game_map.map_id] = true
+          log("RESULT BLIND GYM #{n}: #{label} carried the player to map #{$game_map.map_id} (#{acts} tries)")
+        end
+        next
+      end
+      # 3. back through a door already used, to work the room from the other side
+      back = $game_map.events.values.select { |e| b_exit?(e) && (b_targets(e) & all).any? }.min_by { |e| used_exits[[mid, e.id]] }
+      if back
+        used_exits[[mid, back.id]] += 1
+        to = (b_targets(back) & all).first
+        b_try("blind back #{back.id}:#{back.name} -> #{to}", w_exits(to, back.name), 6000)
+        seen_maps[$game_map.map_id] = true
+      else
+        log("RESULT BLIND GYM #{n}: nothing left to try on map #{mid}")
+        acts = [acts, ACTIONS].max if !skip
+        acts = ACTIONS + SKIP_ACTIONS if skip
+      end
+    end
+  end
+
+  (13..18).each do |n|
+    define_method("g_gym#{n}") do
+      rooms, _arena = Act1::BLIND_GYMS[n]
+      w_go(rooms.first)                                  # the gym's own door, from the town
+      how, acts = b_gym(n)
+      $game_switches[301] = false
+      log("RESULT BLIND GYM #{n}: #{how.to_s.upcase} after #{acts} tries#{how == :stuck ? " (on map #{$game_map.map_id})" : ''}")
+      if ENV["RB_BLIND_STOP"] == "1"                     # one gym and no more: the rest of the chapter is not the question
+        log("RESULT SUMMARY: blind gym #{n} done")
+        w_run(60, 60) { true }
+        self.auto = false
+        stop
+        log("done")
+        exit                                             # as w_fail ends a run
+      end
+    end
+  end
+end
