@@ -54841,10 +54841,11 @@ Pokemon = COALOSSAL,75
 #-------------------------------
 [RIVAL_JUNO,Juno,7]
 LoseText = ...I couldn't stop you. Even with everything I had...
-Pokemon = ROSERADE,77
-    Moves = GIGADRAIN,SLUDGEBOMB,SLEEPPOWDER,SYNTHESIS
-    Ability = NATURALCURE
-    Item = BLACKSLUDGE
+Items = MEGARING
+Pokemon = GARDEVOIR,80
+    Moves = MOONBLAST,PSYSHOCK,MYSTICALFIRE,CALMMIND
+    Ability = TRACE
+    Item = GARDEVOIRITE
     Nature = TIMID
 Pokemon = SHIINOTIC,77
     Moves = MOONBLAST,GIGADRAIN,SPORE,STRENGTHSAP
@@ -54874,10 +54875,11 @@ Pokemon = TSAREENA,80
 #-------------------------------
 [RIVAL_JUNO,Juno,107]
 LoseText = ...I couldn't stop you. Even with everything I had...
-Pokemon = ROSERADE,78
-    Moves = GIGADRAIN,SLUDGEBOMB,SLEEPPOWDER,SYNTHESIS
-    Ability = NATURALCURE
-    Item = BLACKSLUDGE
+Items = MEGARING
+Pokemon = GARDEVOIR,81
+    Moves = MOONBLAST,PSYSHOCK,MYSTICALFIRE,CALMMIND
+    Ability = TRACE
+    Item = GARDEVOIRITE
     Nature = TIMID
 Pokemon = SHIINOTIC,78
     Moves = MOONBLAST,GIGADRAIN,SPORE,STRENGTHSAP
@@ -54907,11 +54909,12 @@ Pokemon = TSAREENA,81
 #-------------------------------
 [RIVAL_JUNO,Juno,207]
 LoseText = ...I couldn't stop you. Even with everything I had...
-Pokemon = SHIINOTIC,74
-    Moves = MOONBLAST,GIGADRAIN,SPORE,STRENGTHSAP
-    Ability = EFFECTSPORE
-    Item = LEFTOVERS
-    Nature = MODEST
+Items = MEGARING
+Pokemon = GARDEVOIR,77
+    Moves = MOONBLAST,PSYSHOCK,MYSTICALFIRE,CALMMIND
+    Ability = TRACE
+    Item = GARDEVOIRITE
+    Nature = TIMID
 Pokemon = WHIMSICOTT,75
     Moves = MOONBLAST,ENERGYBALL,TAILWIND,ENCORE
     Ability = PRANKSTER
@@ -54936,6 +54939,7 @@ Pokemon = TSAREENA,77
 #-------------------------------
 [RIVAL_ROMAN,Roman,3]
 LoseText = ...Not bad. Go on—I'll see what's behind this door myself.
+Items = MEGARING
 Pokemon = WEAVILE,81
     Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
     Ability = PRESSURE
@@ -54956,11 +54960,11 @@ Pokemon = DRAPION,82
     Ability = SNIPER
     Item = SCOPELENS
     Nature = JOLLY
-Pokemon = MAGMORTAR,83
-    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
-    Ability = FLAMEBODY
-    Item = SITRUSBERRY
-    Nature = MODEST
+Pokemon = TYRANITAR,83
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,84
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -54969,6 +54973,7 @@ Pokemon = KINGAMBIT,84
 #-------------------------------
 [RIVAL_ROMAN,Roman,103]
 LoseText = ...Not bad. Go on—I'll see what's behind this door myself.
+Items = MEGARING
 Pokemon = WEAVILE,82
     Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
     Ability = PRESSURE
@@ -54989,11 +54994,11 @@ Pokemon = DRAPION,83
     Ability = SNIPER
     Item = SCOPELENS
     Nature = JOLLY
-Pokemon = MAGMORTAR,84
-    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
-    Ability = FLAMEBODY
-    Item = SITRUSBERRY
-    Nature = MODEST
+Pokemon = TYRANITAR,84
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,85
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -55002,6 +55007,7 @@ Pokemon = KINGAMBIT,85
 #-------------------------------
 [RIVAL_ROMAN,Roman,203]
 LoseText = ...Not bad. Go on—I'll see what's behind this door myself.
+Items = MEGARING
 Pokemon = ELECTIVIRE,78
     Moves = WILDCHARGE,ICEPUNCH,CROSSCHOP,EARTHQUAKE
     Ability = MOTORDRIVE
@@ -55017,11 +55023,11 @@ Pokemon = DRAPION,79
     Ability = SNIPER
     Item = SCOPELENS
     Nature = JOLLY
-Pokemon = MAGMORTAR,80
-    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
-    Ability = FLAMEBODY
-    Item = SITRUSBERRY
-    Nature = MODEST
+Pokemon = TYRANITAR,80
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,81
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -55086,16 +55092,17 @@ Pokemon = METAGROSS,81
 #-------------------------------
 [RIVAL_ROMAN,Roman,4]
 LoseText = Never thought I'd lose standing next to a Mandate officer...
+Items = MEGARING
 Pokemon = WEAVILE,82
     Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
     Ability = PRESSURE
     Item = FOCUSSASH
     Nature = JOLLY
-Pokemon = GLISCOR,83
-    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
-    Ability = HYPERCUTTER
-    Item = FLYINGGEM
-    Nature = IMPISH
+Pokemon = TYRANITAR,83
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,84
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -55104,16 +55111,17 @@ Pokemon = KINGAMBIT,84
 #-------------------------------
 [RIVAL_ROMAN,Roman,104]
 LoseText = Never thought I'd lose standing next to a Mandate officer...
+Items = MEGARING
 Pokemon = WEAVILE,83
     Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
     Ability = PRESSURE
     Item = FOCUSSASH
     Nature = JOLLY
-Pokemon = GLISCOR,84
-    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
-    Ability = HYPERCUTTER
-    Item = FLYINGGEM
-    Nature = IMPISH
+Pokemon = TYRANITAR,84
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,85
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -55122,16 +55130,17 @@ Pokemon = KINGAMBIT,85
 #-------------------------------
 [RIVAL_ROMAN,Roman,204]
 LoseText = Never thought I'd lose standing next to a Mandate officer...
+Items = MEGARING
 Pokemon = WEAVILE,79
     Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
     Ability = PRESSURE
     Item = FOCUSSASH
     Nature = JOLLY
-Pokemon = GLISCOR,80
-    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
-    Ability = HYPERCUTTER
-    Item = FLYINGGEM
-    Nature = IMPISH
+Pokemon = TYRANITAR,80
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,81
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -55141,6 +55150,7 @@ Pokemon = KINGAMBIT,81
 #-------------------------------
 [LEADER_MAGNUS,Magnus,50]
 LoseText = Hm. The foundry floor is yours. The Citadel is next.
+Items = MEGARING
 Pokemon = EXCADRILL,82
     Moves = EARTHQUAKE,IRONHEAD,ROCKSLIDE,SWORDSDANCE
     Ability = SANDRUSH
@@ -55149,7 +55159,7 @@ Pokemon = EXCADRILL,82
 Pokemon = SCIZOR,83
     Moves = BULLETPUNCH,XSCISSOR,UTURN,SWORDSDANCE
     Ability = TECHNICIAN
-    Item = OCCABERRY
+    Item = SCIZORITE
     Nature = ADAMANT
 Pokemon = KLINKLANG,83
     Moves = GEARGRIND,WILDCHARGE,SHIFTGEAR,REST
@@ -55159,6 +55169,7 @@ Pokemon = KLINKLANG,83
 #-------------------------------
 [LEADER_MAGNUS,Magnus,150]
 LoseText = Hm. The foundry floor is yours. The Citadel is next.
+Items = MEGARING
 Pokemon = EXCADRILL,83
     Moves = EARTHQUAKE,IRONHEAD,ROCKSLIDE,SWORDSDANCE
     Ability = SANDRUSH
@@ -55167,7 +55178,7 @@ Pokemon = EXCADRILL,83
 Pokemon = SCIZOR,84
     Moves = BULLETPUNCH,XSCISSOR,UTURN,SWORDSDANCE
     Ability = TECHNICIAN
-    Item = OCCABERRY
+    Item = SCIZORITE
     Nature = ADAMANT
 Pokemon = KLINKLANG,84
     Moves = GEARGRIND,WILDCHARGE,SHIFTGEAR,REST
@@ -55177,6 +55188,7 @@ Pokemon = KLINKLANG,84
 #-------------------------------
 [LEADER_MAGNUS,Magnus,250]
 LoseText = Hm. The foundry floor is yours. The Citadel is next.
+Items = MEGARING
 Pokemon = EXCADRILL,79
     Moves = EARTHQUAKE,IRONHEAD,ROCKSLIDE,SWORDSDANCE
     Ability = SANDRUSH
@@ -55185,7 +55197,7 @@ Pokemon = EXCADRILL,79
 Pokemon = SCIZOR,80
     Moves = BULLETPUNCH,XSCISSOR,UTURN,SWORDSDANCE
     Ability = TECHNICIAN
-    Item = OCCABERRY
+    Item = SCIZORITE
     Nature = ADAMANT
 Pokemon = KLINKLANG,80
     Moves = GEARGRIND,WILDCHARGE,SHIFTGEAR,REST
@@ -55196,16 +55208,17 @@ Pokemon = KLINKLANG,80
 #-------------------------------
 [RIVAL_ROMAN,Roman,5]
 LoseText = ...Get back to Crownhaven... warn Harlan and Orin...
+Items = MEGARING
 Pokemon = ELECTIVIRE,85
     Moves = WILDCHARGE,ICEPUNCH,CROSSCHOP,EARTHQUAKE
     Ability = MOTORDRIVE
     Item = EXPERTBELT
     Nature = JOLLY
-Pokemon = DRAPION,85
-    Moves = CRUNCH,POISONJAB,EARTHQUAKE,SWORDSDANCE
-    Ability = SNIPER
-    Item = SCOPELENS
-    Nature = JOLLY
+Pokemon = TYRANITAR,85
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,87
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -55214,16 +55227,17 @@ Pokemon = KINGAMBIT,87
 #-------------------------------
 [RIVAL_ROMAN,Roman,105]
 LoseText = ...Get back to Crownhaven... warn Harlan and Orin...
+Items = MEGARING
 Pokemon = ELECTIVIRE,86
     Moves = WILDCHARGE,ICEPUNCH,CROSSCHOP,EARTHQUAKE
     Ability = MOTORDRIVE
     Item = EXPERTBELT
     Nature = JOLLY
-Pokemon = DRAPION,86
-    Moves = CRUNCH,POISONJAB,EARTHQUAKE,SWORDSDANCE
-    Ability = SNIPER
-    Item = SCOPELENS
-    Nature = JOLLY
+Pokemon = TYRANITAR,86
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,88
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -55232,16 +55246,17 @@ Pokemon = KINGAMBIT,88
 #-------------------------------
 [RIVAL_ROMAN,Roman,205]
 LoseText = ...Get back to Crownhaven... warn Harlan and Orin...
+Items = MEGARING
 Pokemon = ELECTIVIRE,82
     Moves = WILDCHARGE,ICEPUNCH,CROSSCHOP,EARTHQUAKE
     Ability = MOTORDRIVE
     Item = EXPERTBELT
     Nature = JOLLY
-Pokemon = DRAPION,82
-    Moves = CRUNCH,POISONJAB,EARTHQUAKE,SWORDSDANCE
-    Ability = SNIPER
-    Item = SCOPELENS
-    Nature = JOLLY
+Pokemon = TYRANITAR,82
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,84
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -55306,6 +55321,7 @@ Pokemon = CORVIKNIGHT,83
 #-------------------------------
 [RIVAL_REID,Reid,4]
 LoseText = One last time... and I still couldn't reach you.
+Items = MEGARING
 Pokemon = STOUTLAND,86
     Moves = PLAYROUGH,RETALIATE,CRUNCH,WILDCHARGE
     Ability = INTIMIDATE
@@ -55316,14 +55332,15 @@ Pokemon = LUXRAY,85
     Ability = INTIMIDATE
     Item = EXPERTBELT
     Nature = ADAMANT
-Pokemon = FLOATZEL,85
-    Moves = LIQUIDATION,ICEFANG,CRUNCH,AQUAJET
-    Ability = SWIFTSWIM
-    Item = MYSTICWATER
+Pokemon = HERACROSS,85
+    Moves = CLOSECOMBAT,MEGAHORN,STONEEDGE,SWORDSDANCE
+    Ability = GUTS
+    Item = HERACRONITE
     Nature = JOLLY
 #-------------------------------
 [RIVAL_REID,Reid,104]
 LoseText = One last time... and I still couldn't reach you.
+Items = MEGARING
 Pokemon = STOUTLAND,87
     Moves = PLAYROUGH,RETALIATE,CRUNCH,WILDCHARGE
     Ability = INTIMIDATE
@@ -55334,14 +55351,15 @@ Pokemon = LUXRAY,86
     Ability = INTIMIDATE
     Item = EXPERTBELT
     Nature = ADAMANT
-Pokemon = FLOATZEL,86
-    Moves = LIQUIDATION,ICEFANG,CRUNCH,AQUAJET
-    Ability = SWIFTSWIM
-    Item = MYSTICWATER
+Pokemon = HERACROSS,86
+    Moves = CLOSECOMBAT,MEGAHORN,STONEEDGE,SWORDSDANCE
+    Ability = GUTS
+    Item = HERACRONITE
     Nature = JOLLY
 #-------------------------------
 [RIVAL_REID,Reid,204]
 LoseText = One last time... and I still couldn't reach you.
+Items = MEGARING
 Pokemon = STOUTLAND,83
     Moves = PLAYROUGH,RETALIATE,CRUNCH,WILDCHARGE
     Ability = INTIMIDATE
@@ -55352,10 +55370,10 @@ Pokemon = LUXRAY,82
     Ability = INTIMIDATE
     Item = EXPERTBELT
     Nature = ADAMANT
-Pokemon = FLOATZEL,82
-    Moves = LIQUIDATION,ICEFANG,CRUNCH,AQUAJET
-    Ability = SWIFTSWIM
-    Item = MYSTICWATER
+Pokemon = HERACROSS,82
+    Moves = CLOSECOMBAT,MEGAHORN,STONEEDGE,SWORDSDANCE
+    Ability = GUTS
+    Item = HERACRONITE
     Nature = JOLLY
 # Ch16 RUIN gauntlet 2: double with Reid 4, Map 420 (story/65)
 #-------------------------------
@@ -56226,10 +56244,11 @@ Pokemon = MAMOSWINE,90
 #-------------------------------
 [RIVAL_TESSA,Tessa,95]
 LoseText = ...So that's who you really are. Fine. Go win it.
+Items = MEGARING
 Pokemon = AMPHAROS,95
     Moves = THUNDERBOLT,DRAGONPULSE,POWERGEM,VOLTSWITCH
     Ability = STATIC
-    Item = SITRUSBERRY
+    Item = AMPHAROSITE
     Nature = MODEST
 Pokemon = LEAVANNY,95
     Moves = LEAFBLADE,XSCISSOR,STICKYWEB,SWORDSDANCE
@@ -56259,10 +56278,11 @@ Pokemon = CORVIKNIGHT,95
 #-------------------------------
 [RIVAL_TESSA,Tessa,195]
 LoseText = ...So that's who you really are. Fine. Go win it.
+Items = MEGARING
 Pokemon = AMPHAROS,96
     Moves = THUNDERBOLT,DRAGONPULSE,POWERGEM,VOLTSWITCH
     Ability = STATIC
-    Item = SITRUSBERRY
+    Item = AMPHAROSITE
     Nature = MODEST
 Pokemon = LEAVANNY,96
     Moves = LEAFBLADE,XSCISSOR,STICKYWEB,SWORDSDANCE
@@ -56292,10 +56312,11 @@ Pokemon = CORVIKNIGHT,96
 #-------------------------------
 [RIVAL_TESSA,Tessa,295]
 LoseText = ...So that's who you really are. Fine. Go win it.
+Items = MEGARING
 Pokemon = AMPHAROS,90
     Moves = THUNDERBOLT,DRAGONPULSE,POWERGEM,VOLTSWITCH
     Ability = STATIC
-    Item = SITRUSBERRY
+    Item = AMPHAROSITE
     Nature = MODEST
 Pokemon = LEAVANNY,90
     Moves = LEAFBLADE,XSCISSOR,STICKYWEB,SWORDSDANCE
@@ -56432,6 +56453,7 @@ Pokemon = ABOMASNOW,90
 #-------------------------------
 [RIVAL_ROMAN,Roman,95]
 LoseText = ...Clean match. Don't embarrass yourself against Harlan.
+Items = MEGARING
 Pokemon = WEAVILE,95
     Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
     Ability = PRESSURE
@@ -56452,11 +56474,11 @@ Pokemon = DRAPION,95
     Ability = SNIPER
     Item = SCOPELENS
     Nature = JOLLY
-Pokemon = MAGMORTAR,95
-    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
-    Ability = FLAMEBODY
-    Item = SITRUSBERRY
-    Nature = MODEST
+Pokemon = TYRANITAR,95
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,95
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -56465,6 +56487,7 @@ Pokemon = KINGAMBIT,95
 #-------------------------------
 [RIVAL_ROMAN,Roman,195]
 LoseText = ...Clean match. Don't embarrass yourself against Harlan.
+Items = MEGARING
 Pokemon = WEAVILE,96
     Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
     Ability = PRESSURE
@@ -56485,11 +56508,11 @@ Pokemon = DRAPION,96
     Ability = SNIPER
     Item = SCOPELENS
     Nature = JOLLY
-Pokemon = MAGMORTAR,96
-    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
-    Ability = FLAMEBODY
-    Item = SITRUSBERRY
-    Nature = MODEST
+Pokemon = TYRANITAR,96
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,96
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD
@@ -56498,6 +56521,7 @@ Pokemon = KINGAMBIT,96
 #-------------------------------
 [RIVAL_ROMAN,Roman,295]
 LoseText = ...Clean match. Don't embarrass yourself against Harlan.
+Items = MEGARING
 Pokemon = WEAVILE,90
     Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
     Ability = PRESSURE
@@ -56518,11 +56542,11 @@ Pokemon = DRAPION,90
     Ability = SNIPER
     Item = SCOPELENS
     Nature = JOLLY
-Pokemon = MAGMORTAR,90
-    Moves = FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC
-    Ability = FLAMEBODY
-    Item = SITRUSBERRY
-    Nature = MODEST
+Pokemon = TYRANITAR,90
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = TYRANITARITE
+    Nature = ADAMANT
 Pokemon = KINGAMBIT,90
     Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
     Ability = SUPREMEOVERLORD

@@ -402,7 +402,14 @@ no_mega_ok = { [:LEADER_SIGRUN, 19] => "war partner (the player's side)", [:LEAD
                # partners added with the Ch11 and Ch16 chapters (pbRegisterPartner: the player's side)
                [:LEADER_ROOK, 16] => "Ch16 tag partner", [:LEADER_ANJA, 1] => "Ch11 partner (the Thaw)",
                [:LEADER_MARISOL, 1] => "Ch11 partner (the strike line)", [:RIVAL_JUNO, 50] => "Ch11 partner (the Thaw)",
-               [:RIVAL_JUNO, 51] => "Ch11 partner", [:RIVAL_JUNO, 52] => "Ch11 partner" }
+               [:RIVAL_JUNO, 51] => "Ch11 partner", [:RIVAL_JUNO, 52] => "Ch11 partner",
+               # the reboot's Acts IV-V (2026-12-19): one Mega to a side in a double; partners fight on the player's side
+               [:RIVAL_TESSA, 3] => "Ch16 Ruin: shares a side with Roman v5 (Mega Tyranitar)",
+               [:RIVAL_MILA, 2] => "Ch16 Ruin: shares a side with Reid v4 (Mega Heracross)",
+               [:RIVAL_MILA, 3] => "Ch17 partner (the Great Tree)",
+               [:RIVAL_TESSA, 98] => "Ch20 finale partner", [:RIVAL_ROMAN, 98] => "Ch20 finale partner",
+               [:RIVAL_TESSA, 4] => "Ch20 Ruin: shares a side with Mila v4 (Mega Abomasnow)",
+               [:RIVAL_ROMAN, 6] => "Ch20 Ruin: shares a side with Reid v6 (Mega Heracross)" }
 # No ring in the story (MEGA_EVOLUTION.md 6.3). Kestrel's K8 gets one at battle start only with Morwen's Ring.
 no_ring = [:RIVAL_KESTREL, :LEADER_ROWAN, :ARCHSEER_DASK, :ECHO_MORWEN, :GILDED_AURELIUS, :ASHKAAR_OFFICER, :ISENMAR_OFFICER]
 weak_ok = { :LEADER_BRANN => [0], :MERIDIAN_MARCHETTI => [0], :MERIDIAN_KROLL => [0] }
