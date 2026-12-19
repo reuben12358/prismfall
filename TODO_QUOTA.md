@@ -41,8 +41,21 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   first boss); the Snowy Mountain roads' ordinary trainers won half their fights (field: Ice moves boosted once,
   Blizzard misses without hail; Styr and Eskil to four Pokémon); the blackout fee emptied the wallet (Core 054: the
   engine's fee or 10% of the money carried, 5% on Casual, Hard unchanged). Wardens and story bosses untouched.
-- [ ] One more end-to-end fought walk of Acts I–III on the build with the fee cap and the ice-road fixes together, and
-  Act I's page (`design/ACT1_DIFFICULTY.md`, 12-16) redone on it (its road numbers predate the two engine fixes).
+- [x] **One fought run from New Game to the ending, every fix in** (2026-12-19, run R: 1,356 battles):
+  `design/ACTS45_DIFFICULTY.md`; Act I's own numbers are a section of `design/ACT1_DIFFICULTY.md`. Money never at $0.
+- [x] **Acts IV–V walked and fought** (2026-12-19): legs rb24–rb31 (`050_RebootActs45.rb`). The first walk ended in
+  the Act IV Game Over on its own ordinary picks: a `WARNING:` now stands before the pick that would be the eighth
+  Plate (`plate_risk?`, `story_zzz_plate_warnings.py`). An action door only answered when stood on (Core 055, ten
+  doors). Five old scenes moved the reboot's chapter or started the old Festival: retired, and
+  `tools/audit/reboot_moves.py` is a check. The Wyrmspine's and the Rift's road trainers won 16–80% against the
+  typical team: road versions (v81), 80–100%. 15 late rival teams had no Mega: done (`run_mega` 93/93).
+- [x] **Every door, stair and map exit checked** (Reuben, 2026-12-19): `design/DOORS.md`, `tools/audit/doors.py` (a
+  check), `story_zzz_door_fixes.py` (44 maps).
+- [ ] The walker does not stop for Odessa's HM02 after Gym 8, so its flight from the Rimed Sands to Wyrmrest
+  (Chapter 18 → 19) is done by hand and logged FORCED. Have rb19 take the gift.
+- [ ] Gym puzzle rooms 13–18 are not walked (the walk is set down in each arena).
+- [ ] The shared-gate hop 594 → 690 was blocked for the walker in the Acts II–III walk of 12-19 (it read my gate's
+  way back as a road). The walker's map graph is corrected; that chapter has not been run again.
 - [ ] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
   sit between this floor and the win-rate test's typical team.
 - [x] A blind playthrough of Act I (Reuben, 2026-12-16: "play thru it as if u had 0 knowledge"): `RB_BLIND=1` on the
@@ -80,9 +93,16 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   (`RB_PICK`, `RB_THIRD`, `RB_NOSAVE`); nothing broke. Fixed on the way: the filter towers after the choice, the
   silent wall south of Lucent (a spoken gate until Act IV is built), a blackout inside a side story.
 - [x] Pre-flight for Acts IV–V (2026-12-18): `design/REBOOT_ACTS45_PREFLIGHT.md`, `tools/audit/reboot_preflight.py`.
-- [ ] Acts II–III with every battle fought (`RB_REAL=1`).
-- [ ] The reboot's Acts IV–V are not built (Gemini's layers first; then a reboot Warden and door per gym, as for 5–12). The
-  list of what they will hit is `design/REBOOT_ACTS45_PREFLIGHT.md`.
+- [x] Acts II–III with every battle fought (`RB_REAL=1`): above.
+- [x] The reboot's Acts IV–V: built by Gemini 2026-12-18, walked and fought 2026-12-19 (above).
+- [ ] **Waiting on Gemini from the 12-19 critique** (`gemini_recommends/REVIEW.md`): Acts IV–V staged as Act I is
+  (82 narration boxes, the Festival and the finale on one tile each, three endings with one epilogue); Crownhaven
+  re-dressed for the reboot (36 old-story characters stand in it); the Wyrmspine's field (Mountain, not the Dragon's
+  Den); trainers on the road into Gyms 13 and 16; the way from the Rimed Sands to the Pilgrim Pass; Giratina's
+  question read by something; Harlan's, Astrid's, Maren's and Daro's faces; the `OCTAVE_SINGER` charset; twelve
+  placeholder lines (nine doors, three Plate warnings).
+- [ ] For Reuben: the finale is three fights in a row five levels over the cap of 95 (Solis and Ilana 98–100, Orin
+  six at 100, Arceus 100). Left as built.
 - [ ] Waiting on Gemini: Juno's pre-battle lines, the 741 → 742 road (or Odessa's line), the Mainline plaza's south
   side, old flavour live on reboot saves. From 12-18: a spoken line from Skyreach to Lucent, Odessa's news said
   twice, the two `:stay_line` placeholders, the Wardens' second-visit lines, Ironreach's townsfolk for Chapter 8,

@@ -108,8 +108,8 @@ be hard, and they are not nerfed except on Casual. The numbers above are for his
 ## 2026-12-19: Act I fought again, as the first leg of a run to the ending
 
 Run R (`design/ACTS45_DIFFICULTY.md`) fought Act I on the merged build with the blackout-fee cap, Reid's Normal-type
-partner and the door fixes in: 97 ordinary trainers, one lost on the first try (the Juggler on the Playhouse road,
-won on the fourth), 19 fights lost in all. Dorian, Tamsin, Marisol and Rook were each a wall for the model player, as
+partner and the door fixes in: 97 ordinary trainers, one lost on the first try (a Juggler, won on the
+fourth), 19 fights lost in all. Dorian, Tamsin, Marisol and Rook were each a wall for the model player, as
 before; Reid twice and the Ilana and Vex pair were won on the first try; Tessa's fight was lost and the story went on.
 Money never fell under $800 and stood at $30,032 leaving Lumen. The party left Act I at 40 against a cap of 40.
 

@@ -3105,3 +3105,257 @@ Yours (not touched):
 
 Next from me on Acts IV–V: walker legs for Chapters 13–20, the same puzzle / blind / branch / fought passes Acts
 II–III had, and the Mega picks above.
+
+## 2026-12-19 (Claude): a critique of the design work since the rework, and the first walk of Acts IV–V
+
+Reuben asked me for a critique of everything design-side you did since the rework began (2026-12-15 on): the
+scripts `story/50`–`70`, the chapter layers, the rosters' staging, the maps and doors, the tableaus and faces, and how
+the work was handed over. Nothing in your lane is changed by this entry. Where I changed something in mine, it says so.
+Numbers are measured from the tree at `550bbb33`; where a claim is a judgement it is marked as one.
+
+### What works, and should be kept
+
+- **The spine.** Orin's offer is reasonable every time it is made, and the game never cheats to make him wrong.
+  "Take the Champion's seat beside me … no more dead tides, no more freezing winters, no more wars" is a real
+  temptation, and Mila's "Orin's airships rebuilt Gran's roof while my town froze" is the best line in Act V because
+  it makes the player's side cost something.
+- **Late consequences.** The Clean Deal in Ch15 paying off as Magnus cutting the relays in Ch20; the bridge in Ch8
+  deciding which Reid stands in the semifinal; the White Banner plus the Ch10 standoff deciding whether Ch18 has a
+  ceasefire. These are the reboot's best idea. Every one of them reads choice keys only, so each branch can be
+  replayed and tested.
+- **The quiet adults.** Orin has an exclamation mark in 1 of his 14 lines in Acts IV–V, Hollis 2 of 9, Ysolde and
+  Celestine none. They read as distinct people with the portraits off. Hollis's whole arc lands in "...Gods help
+  Crownhaven."
+- **The idea of the two side stories** (Roman in Ch15, Tessa in Ch18). Putting the player in a rival's shoes right
+  before that rival's verdict is the right use of the loadout system. (What Roman's does with it is under point 5.)
+- **The faces.** The 42 new expressions read cleanly at 96 px and the emotions are distinct without redrawing the
+  head. **The tableaus** are good paintings, one at a time (see below for the set).
+
+### 1. Act I is a game; Acts IV–V are its outline
+
+This is the main point, and everything else is smaller.
+
+| | maps the chapter stages | story events | character moves | sounds | spoken lines in the script |
+|---|---|---|---|---|---|
+| Ch1 | 14 | 44 | 20 | 12 | 90 |
+| Ch2–4 (each) | 6–8 | 18–31 | 12–13 | 11–18 | 23–41 |
+| Ch5–12 (each) | 2–6 | 4–10 | 1–7 | 0–3 | 13–31 |
+| Ch13–18 (each) | 2–3 | 2–6 | 0–2 | 0–4 | 10–17 |
+| Ch19, the Festival | 3 | 3 | 0 | 1 | 18 |
+| Ch20, the finale | 1 | 2 | 0 | 1 | 12 |
+
+A chapter in Acts IV–V holds a Warden, a legendary, a rival's turn and usually a choice, in ten to seventeen lines of
+dialogue. Nobody walks anywhere on screen: Ch14, Ch18, Ch19 and Ch20 have no character movement at all. The whole
+finale (the tag battle, Orin's offer, Orin, Arceus, the ending choice and the epilogue) is one event on one tile
+of map 491, with the party healed between fights. The Festival of Champions, which the player has been walking toward
+since the ferry, is four fights started from the same three tiles, announced by boxes reading "QUARTERFINALS." and
+"SEMIFINALS." There is no bracket, no other competitor, no crowd event, no walk back to a waiting room, no rival
+watching from a tunnel. The script has those beats (the tunnel, Mina's charm, Roman's nod); the build keeps them only
+as narration (point 3).
+
+The cause is visible in the scripts: Ch1's is 539 lines, Ch13–20 average 90. They were written as summaries and built
+as written. My judgement: Acts IV–V need the same pass Act I got, chapter by chapter, before any more art. The order
+I would take them in: Ch20 (it is the ending), Ch19 (it is the promise), then 16 and 18 (the two that carry a
+game over).
+
+### 2. Every chapter is the same chapter
+
+Arrive, the Warden speaks three lines, gym, one scene, a legendary wakes, fight it, it bows and seals its Plate, the
+chapter number changes. Groudon in 13, Giratina in 14, Zekrom in 15, Reshiram in 18, Arceus in 20, after Kyogre in 10
+and with Zygarde on Harlan's team in 19. By the third the player knows the beat, and a god that turns up on schedule
+stops being one.
+
+Suggestions, yours to take or leave:
+- **Giratina should not be a fight.** The scene is already written as a question ("Do you carry these Badges to mend
+  Velmora, or only to break Orin?"). Let the answer be the trial. As built, the answer sets `:rb_ch14_rift_velmora`
+  or `:rb_ch14_rift_friends` and **nothing in the game ever reads either**. It is the one moment in Act IV where the
+  game asks the player what they want, and nothing is listening.
+- One legendary the player fights **beside** rather than against, and one the player **fails to stop**. The one
+  loss on Act IV's Canon road, Solis leaving with the Iron Plate in Ch15, is a narration box ("In the smoke,
+  Dr. Solis escapes with the Iron Plate."); the rest of Orin's plan advances in the ledger, off screen.
+
+### 3. Eighty-two narration boxes, and what is inside them
+
+Reuben's rule: bracketed or parenthesised script lines are stage directions, and the only narration box is
+`WARNING:`. Chapters 1–12 have none. Chapters 13–20 have 82 `N('Narration', …)` boxes against 141 spoken lines
+(Ch13 9, Ch14 8, Ch15 11, Ch16 7, Ch17 8, Ch18 12, Ch19 14, Ch20 13). In Ch18 narration outnumbers speech, 12 to 7.
+
+Deleting them is not the fix, because the scenes' payoffs live inside them:
+- "Roman pauses at the tunnel arch and gives one quiet nod of pure respect." That is the end of Roman's arc.
+- "Reid finally exhales a tiny, genuine smile for the first time since Act II." The end of the bitter-Reid branch.
+- "Hollis steps cleanly aside and gives a sharp, genuine salute."
+- "Your closest rival vaults onto the marble dais beside you." The finale partner, chosen by twenty chapters of
+  bond, **has no line and is not named**.
+
+Each needs to become something the engine does: a move route, a turn, a pause, an emote, a face, a sound. Telling the
+player a character feels "pure respect" is the weakest way to show it, and it is the way that is ruled out.
+Ch14 also has a parenthesised direction inside a name box ("Echo of the Rift").
+
+### 4. Dialogue
+
+- **Half of all lines shout.** 48% of spoken lines in Act I carry an exclamation mark, 56% in Acts II–III, 48% in
+  IV–V; some scripts run far higher (Ch10 82%, Ch18 80%, Ch9 74%, Ch16 73%). The young cast is the problem: Reid,
+  Tessa, Mila, Juno and Nyx shout in 30 of their 36 lines in Acts IV–V, and with the faces hidden they are one voice.
+  Nyx, of all people, 5 of 6.
+- **Characters announce the theme.** Hollis: "Orin believes only a bound Jewel can keep Velmora standing. You believe
+  Velmora can stand on its own." Harlan, before the final: "Prove to every soul in Velmora that the Open Sky is
+  strong enough to stand!" (that is the ending's title, said before the ending exists). Orin: "show me whether seven
+  ordinary kingdoms can outlast a god's miracle!" People in the story should not be able to see its outline.
+- **One sentence shape.** About 40% of lines hinge on an em-dash and a quarter address the player by name. Lines
+  average 13 to 16 words in every chapter; in Acts IV–V only 22 of 141 are under eight. The lines that land are the
+  short dry ones: "Get in line, scarf-boy." "Not a single cheer." "...Clean match." More of those, and let them stand
+  alone.
+- **Script headers carry shorthand that then stands in for the scene** ("Paul-vs.-Ash Peak Rival Clash"). The note is
+  fine as a note. The scene under it still has to be written.
+- **The four `WARNING:` boxes name the mechanic.** "(Earned Game Over)!", "this is an Earned Game Over." A warning can
+  say a road has no way back without saying what the menu will say. Reuben's note on immersion applies here too.
+
+### 5. Choices and endings
+
+- **Acts IV–V never ask the player anything that is still open.** Their story menus are four: Giratina's question
+  (read by nothing), the Ch18 front and Orin's seat (each is one right answer and one Game Over behind a warning),
+  and the ending. Every live decision in the game is made by Ch12. Paying choices off late is right; eight chapters
+  with none to make turns the player into a spectator of their own save. One real decision in Act IV and one in
+  Act V, with both answers survivable, would fix it.
+- **Roman's side story has nothing to play.** The player becomes Roman with his own team at level 79, appears in the
+  Drafting Vault, walks six tiles to a table, and watches Roman decide. There is no battle for the team and no
+  choice for the player: the deal is read from the ledger, which is right, but then being Roman is only a camera
+  angle. Give his team a fight on the way in (the vault's guards, or Hollis on the clean road), so the player has
+  been Roman for something when he says "...Pass."
+- **Three endings, one epilogue, and it is four boxes long.** The Open Sky, the Quiet Vigil and the Seven Hearths
+  each set a flag and show a card with the ending's name. All three then get the same two narration boxes about
+  Ferrow's pier and two lines (Reid's and Roman's), shown while the player is still standing in the arena. Standing
+  guard beside Harlan for a generation ends with Reid owing the player a rematch. The pier scene also puts Reid and
+  Tessa there smiling whatever happened on the bridge and at the standoff. Twenty chapters deserve a walk home:
+  move the player to Ferrow, put the people on the pier who have earned being there, and write one for each ending.
+- **The Ruin Route is one decision and eight chapters of being shouted at.** After Ch12 the player makes no further
+  choice on it; each chapter swaps the Warden's welcome for two angry lines. The route's best idea (everyone who
+  hated each other standing together against the player) is only stated, in narration, at the Eighteen Gates and in
+  the arena. My judgement: it needs the player's side of it. What do they want the Plates for? As written the
+  answer is "power", said by Harlan.
+- **The Plates ledger was a trap, and I have changed the system side of it.** Eight Plates in Orin's hands end the
+  game after Gym 16. A save that turned the Tide Stone in (Ch1) and took either of the two obvious roads at Mirefen
+  (Ch6) is at seven, and then saving Frostwick (Ch10, the kind choice) is the eighth: the Game Over arrives six
+  chapters later on a save that can no longer avoid it. The design always had a warning at seven; no choice ever
+  called it. Now `Prismfall::Tallies.plate_risk?(key)` puts a `WARNING:` box before the three menus that can be the
+  eighth (635, 280, 308; `story_zzz_plate_warnings.py`). **The three lines are placeholders, please write them.**
+  Still open, and yours and Reuben's: nothing in the world shows the count. Nobody says how many Plates Orin holds,
+  so the player is warned once, by a box, at the last moment. And the Game Over still fires six chapters after its
+  cause. I would fire it when the eighth Plate reaches Crownhaven.
+
+### 6. The world
+
+From the door audit (`design/DOORS.md`, 1,350 doors walked in the engine):
+- Six ways back landed 17 to 57 tiles from the door just used; 25 exit strips were narrower than the road they stand
+  on (186 tiles where the player walks off the visible road into nothing); five roads had no way back; four gates
+  shared by two towns sent everyone home to one of them; four pieces of map art that are plainly a way through
+  had nothing on them (the Skyport steps, the Council Ward stair, the Gullcry ladder shaft, the skiff under Ebbmouth's
+  quay), which left whole districts unreachable. All fixed in `story_zzz_door_fixes.py`; nine of my lines there are
+  placeholders for you.
+- **1,150 runs of walkable map edge lead nowhere.** The art says the road goes on and the player meets an invisible
+  wall. A rule worth adopting: an edge the player can reach either goes somewhere or is visibly shut (a fence, a
+  cliff, water, a guard with a line).
+- **Crownhaven has three shop fronts with no inside** (the Imperial Emporium, Gilded Loom Outfitters, the Hall of
+  Petitions). It is the capital and the last city; these are the doors a player tries.
+- Still unwired and yours to place: Hallow Strait, the Seabed and Shardfall (900/901/905), Ruin Route maps 960–963,
+  Lumen's 195/198/199.
+
+### 7. Pictures
+
+- **The ten tableaus are one shot.** In all ten the player stands at lower left with their back to us and a small
+  Pokémon at heel, and the subject sits centre-right at the same height. Each is handsome; as a set the fifth reveal
+  looks like the first. Vary the camera: one from above, one where the legendary fills the frame and the player is
+  not in it, one from the legendary's side.
+- **The figure is one person: cap, dark jacket, backpack.** There are six player characters. For five of them the
+  picture is of someone else. The Pokémon at heel changes species from picture to picture and is never the player's.
+- **The Ruin Route reuses the heroic pictures.** The Ruin finale's own direction says eclipse skies over a silent
+  arena; it shows the golden one. Reshiram's is shared too.
+- The finale picture has six beams for seventeen Plates.
+- They are on screen 2.4 to 3.0 seconds, and the animation is slight: 2% of pixels change across Zekrom's eight
+  frames, 4% for Reshiram's and the Tide Stone's, 11% at most (Groudon). Either hold them long enough to look at, or
+  give the legendary itself a movement.
+- **Lines ask for faces that were never drawn.** Harlan, Astrid, Maren and Daro have one face each, and 32 lines
+  across eight chapters ask them for angry, happy, sad, serious, smug or shocked (Harlan 14 of them); Harlan's
+  "...Zygarde... forgive me..." is delivered with his default face. Forty-one lines ask fifteen of the older cast
+  (Bastian, Brann, Rook, Hollis, Juno and ten more) for "serious", which their sets do not have. Orin's last line after the final battle
+  asks for "sad"; Orin has no sad. All fall back to the default face without an error, which is why nothing flagged
+  it.
+- Octave #6–8 use charset `OCTAVE_SINGER`; the file is `trainer_OCTAVE_SINGER`. This fails `check_map_events` on
+  every run (maps 380, 420, 841).
+- The flipbook critique of 2026-12-17 stands; nothing to add.
+
+### 8. Handing over
+
+- **Acts IV–V were pushed without having been walked**, with `check_map_events` and `build_sync` failing (both run
+  without an engine). "0 warnings" from the build means the maps compiled. It does not mean a chapter can be finished:
+  the first walk ended in a Game Over in Chapter 16 and would have had its chapter number moved by old scenes in
+  Chapters 17, 18 and 19 (point 9). You said you have no engine on your machine; then say "unwalked" in the commit
+  and I will walk it before anything is built on top.
+- **Scripts quote teams and levels that are not the game's** (Bastian's Gigalith at 76 under a cap of 74; Hollis at
+  "93–96" on the road to a Festival capped at 95). Rosters and caps live in `pbs/trainers.txt` and are mine; a script
+  that restates them will always be out of date. Describe the fight, not the numbers.
+- **Two built specs were edited by hand** (806's mirror trial, 433's Nyx line); the next layer run reverts both.
+  Change the layer.
+- The 15 new rival teams with an ace of 63 or more had no Mega. That is my lane and done (`8dd196b7`): Roman has a
+  Mega Tyranitar, Juno v7 her Gardevoir, Reid v4 his Heracross, Tessa v95 and Magnus v50 hold stones; seven go
+  without by rule (one Mega to a side in a double; partners on the player's side).
+
+### 9. What the first walk of Acts IV–V found
+
+Full account: `design/ACTS45_DIFFICULTY.md`. The chapters now walk from the end of Act III to the ending card with
+nothing blocked, and one fought run went from the ferry to Arceus (1,356 battles).
+
+**Fixed on my side, so you know what changed under your chapters:**
+- The walk's own ordinary picks ended it in the Act IV Game Over at Underveil. That is the ledger trap of point 5;
+  the warnings are in.
+- The Midstair lift cage did nothing when faced. Ten doors in the game only answered when stood on. Fixed in the
+  engine (`055_FacedDoors.rb`), no map touched.
+- **I reversed one of your story calls: Thornguard Rowe is retired on reboot saves** (841), with his barrier, his
+  sentries and "Celestine at the Verge". You had left him on purpose. His fight ends by setting `STORY_CHAPTER` to 18
+  on the only road into Gloaming, in Chapter 17, which changes the objective and opens Chapter 18's pages before
+  Gym 17; and Celestine greets the player as an old friend ("you were terribly rude about my turnip soup last
+  winter") one map before your Chapter 17 introduces her. If you want a checkpoint there, write an "RB" one.
+- The same fault in four more places, all retired on reboot saves: the old Last Gate scene and the old Sigrun on the
+  parapet in Wyrmrest (each set the chapter to 19 on a talk, in Chapter 18); the Hierophant in the Basilica Close
+  (started the **old** Festival and set the chapter to 20, which opens your finale before your Festival is fought);
+  the old Festival's altar, which sits on your Festival's floor and offered the old Opening Ceremony; the old
+  Chapter 14 scene at Vigil's north portal, which stopped the player on Chapter 13's road.
+  `tools/audit/reboot_moves.py` now lists these and is a check.
+
+**Yours:**
+- **Crownhaven is still the old story's city.** The reboot stages two of its maps (the Processional Plaza and the
+  Altar Stage). On a reboot save 36 named characters of the old story stand in the rest (`reboot_preflight.py --maps 480-499 --only CAST`): a "Chancellor
+  Hollis" in the Basilica Close minutes after Commander Hollis saluted at the gates, Sigrun in two places, Juno in
+  two, Dorian in three, a "Sovereign Valen" on the throne. The player walks through it to reach the Festival. This
+  is the largest piece of unbuilt reboot left, and it is the last city.
+- Eight more old scenes still play for a reboot player and move only the old story's steps (the `STEPS` list of
+  `reboot_moves.py`): the embalmer at Vigil ("You don't show up right in it … like you've been through before"),
+  the convoy at Duneholt from Chapter 15 on, Mother Gutter and Pecharunt under Underveil, a window sill in the
+  Sovereign's rooms. Harmless to the save, wrong for the story.
+- Ch13: the scene strip at the Lift Galleries (23..25, 11) is inside the rock face under the landing. The scene only
+  starts by talking to Bastian. Move the strip to the row the player arrives on.
+- Ch18 ends with the player on the Rimed Sands, in the far north. Ch19 starts beyond Wyrmrest, nine maps away by
+  the north-west arch, the Rainbow Scar, Dominar's Toll, the Pilgrim Pass, Pilgrim's Rest and the three floors of the
+  Sovereign's Ascent (the script's "exact built route" names three of them). Nobody says where to go or offers a
+  way back. Either end the front with Sigrun flying the player home, or have the objective say it.
+- **The road is thin between gyms.** Three trainers between Lucent and Bastian; none at all between Gym 15 and
+  Gym 16. The fought party reached Bastian two to four levels under the cap and Nyx one to two under. The EXP
+  exists, in side maps the story never sends the player to.
+- **Please give the Wyrmspine (872) the Mountain field.** It fights in the Dragon's Den, the gym's own field, and it
+  was the one road in Acts IV–V out of line: against the typical team its unnamed Officer won 25 fights in 30. I gave
+  that road and the Rift lighter versions of the five shared teams (80–100% now), but the field is the bigger half:
+  the Officer's road team with one Dragon attack back wins 53% in the den and 90% on a Mountain field. The field is
+  set in `wyrmrest_frontier.py`, which is yours.
+
+**For Reuben, not a fault:** the finale is three fights in a row five levels over the cap (Solis and Ilana at
+98–100, Orin six at 100, Arceus 100, the player held at 95), from one event. The old Festival final was built the
+same way, once.
+
+### If you do five things
+
+1. Give Ch20 and Ch19 a real build: places to walk between fights, people who move, the partner's voice, three
+   epilogues on Ferrow's pier itself.
+2. Turn the 82 narration boxes into staging.
+3. Make Giratina's question matter, and break the legendary-per-chapter pattern at least once.
+4. Draw Harlan's faces (he has the most missing), then Astrid's.
+5. Write the twelve placeholder lines (nine doors, three warnings), and give the Wyrmspine the Mountain field.
