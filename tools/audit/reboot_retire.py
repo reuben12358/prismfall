@@ -44,6 +44,9 @@ OLD_BOSSES = {'PECHARUNT_DEEP'}
 KEEP_SHEETS = {'AMARIA', 'TITANIA', 'PLAYER_A'}                # cameos and curiosities (design/CAMEOS.md)
 OLD_NAMES = re.compile(r'Kestrel|Voss\b|Calla\b|Prism Choir|Choir |Bereaved|Thrall|Null scanner|Imprint')   # the old plot's own people
 KEEP_NAMES = re.compile(r'^Familiar Face ')                    # the Wardens seen on the road early: not plot
+# The post-game (S160) opens on a reboot ending too (Core 059, 2026-12-19). What it opens that speaks of the old plot:
+POSTGAME_OLD = re.compile(r'Kestrel|Dask|Sweetrot|Meridian|Voss\b|Calla\b|Choir|\bLin\b|Zenith|Unimprinted|Imprint|'
+                          r'Thrall|Hesper|Valen Memorial|Ilsa Memorial|memorial|Valen')
 BATTLE = re.compile(r'TrainerBattle\.start\(\s*:(\w+)|Bosses\.wild_battle\(:(\w+)')
 USEFUL = re.compile(r'pbReceiveItem|pbItemBall|pbAddPokemon|pbAddToParty|pf_gift|heal_party|pbPokemonMart|player_new_map_id|'
                     r'pf_trial|Trials\.|pbHiddenMoveAnimation|pbPokeCenterPC|Relics\.')
@@ -126,6 +129,21 @@ def scan():
             elif why.split()[0] in ('CAST', 'NAME') and USEFUL.search(txt): reason = 'does something: ' + USEFUL.search(txt).group(0)
             if reason: kept.append((mid, nm, why, reason))
             else: retire[mid][nm] = why
+        # the post-game: a page behind S160 (or a script that tests it) that speaks of the old plot
+        for ev in m.events.values():
+            nm = ev.name or ''
+            if nm.startswith('RB ') or nm in ret[mid] or nm in retire[mid] or not ev.pages: continue
+            if 'Gym' in mapname.get(mid, ''): continue
+            for pg in ev.pages:
+                c = pg.condition
+                gated = (c.switch1_valid and c.switch1_id == 160) or (c.switch2_valid and c.switch2_id == 160)
+                body = ' '.join(str(cm.parameters[0]) for cm in pg.list if cm.code in (101, 401, 355, 655) and cm.parameters)
+                if not (gated or 'switches[160]' in body): continue
+                hit = POSTGAME_OLD.search(body + ' ' + nm)
+                if not hit: continue
+                if ev.id in moved: kept.append((mid, nm, 'POSTGAME ' + hit.group(0), 'a reboot scene moves it')); break
+                retire[mid][nm] = 'POSTGAME ' + hit.group(0)
+                break
     return retire, kept
 
 
@@ -182,7 +200,7 @@ def main():
     retire, kept = scan()
     n = sum(len(v) for v in retire.values())
     kinds = collections.Counter(w.split()[0] for v in retire.values() for w in v.values())
-    print('== RETIRE (%d on %d maps): %s' % (n, len(retire), ', '.join('%s %d' % kv for kv in sorted(kinds.items()))))
+    print('== RETIRE (%d on %d maps): %s' % (n, len([k for k in retire if retire[k]]), ', '.join('%s %d' % kv for kv in sorted(kinds.items()))))
     if '--quiet' not in sys.argv:
         for mid in sorted(retire):
             for nm, why in sorted(retire[mid].items()): print('   %4d %-44s %s' % (mid, nm[:44], why))

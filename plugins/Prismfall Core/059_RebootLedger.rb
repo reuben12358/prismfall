@@ -9,6 +9,11 @@
 #     that are still out there (Core 057, WORLD_GAME_OVERS); and the reboot's four endings (ENDINGS below).
 #   * old-story saves list what they always did. The reboot's entries are ruin_exempt, so the old Ruin Route's
 #     count does not move.
+#   * the post-game opens on a reboot ending, as it did on an old one (Reuben left the call to Claude, 2026-12-19:
+#     the old post-game's legendaries and its Spire were behind S160, which only the retired old finale turned on).
+#     S160 and the narrative's post-game mark are set and the finale cap lifted; what the post-game would show of the
+#     old plot is retired by Core 057 (tools/audit/reboot_retire.py, POSTGAME). The Hollow Jewel ends the game with no
+#     post-game, as the old bad ending did.
 #   * a reboot ending is written to the Ledger when its card is shown. pfm_card belongs to the Maps plugin, which
 #     loads after Core, so it is wrapped the first time a map is set up (wrap_ending_cards!).
 #===============================================================================
@@ -63,8 +68,17 @@ module Prismfall
       n[:endings] ||= []
       n[:endings].push(id) if !n[:endings].include?(id)
       n[:ending] = id
+      open_postgame(id)
       EventHandlers.trigger(:prismfall_ending, id, first)
       return first
+    end
+
+    def self.open_postgame(id)
+      return if ENDINGS[id] && ENDINGS[id][:kind] == :bad
+      Prismfall.state.narrative[:postgame] = id
+      $game_switches[160] = true if $game_switches
+      Prismfall::LevelCap.unlock_finale!(false) if defined?(Prismfall::LevelCap) && Prismfall::LevelCap.respond_to?(:unlock_finale!)
+      $game_map.need_refresh = true if $game_map
     end
   end
 

@@ -948,6 +948,11 @@ check("  THEN is fought with the party of that day, can be lost, and gives no Ex
         st[0][2] == [[:DECIDUEYE, 95], [:GARCHOMP, 95]] && st[2][2] == st[0][2] && rm[:after] == st[0][2] &&
         st[0][3]["field"] == :PRISM_ARENA && st[2][3]["field"] == :PRISM_ARENA && !st[1][3].key?("field") && st[0][3]["moneyGain"] == false,
       [st[1] && st[1][2], st[1] && st[1][3], st[0] && st[0][3], rm[:after]].inspect)
+spec491 = File.read(Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "491_*.yaml")].first)
+rivals_ok = %i[RIVAL_REID RIVAL_ROMAN RIVAL_JUNO RIVAL_TESSA RIVAL_MILA].all? { |r| Prismfall::RivalMemory::RIVALS.include?(r) } &&
+            spec491.scan(/RivalMemory\.duel\(:RIVAL_(\w+)/).flatten.uniq.sort == %w[JUNO MILA REID ROMAN TESSA] &&
+            spec491 !~ /TrainerBattle\.start\(:RIVAL_\w+, "\w+", 95\)/
+check("  every rival's Festival match is fought this way (Reid, Roman, Juno, Tessa, Mila)", rivals_ok)
 check("  losing the first stage ends it there, and a save with no record gets the plain fight",
       rm[:lost_first] == false && rm[:n] == 4 && rm[:plain] == [:RIVAL_REID, "Reid", 95] && rm[:stage_end].nil?,
       [rm[:lost_first], rm[:n], rm[:plain], rm[:stage_end]].inspect)
@@ -1135,6 +1140,19 @@ check("  an old-story save lists what it always did, and the old Ruin Route's co
         lg[:old_end].none? { |id| id.to_s.start_with?("END_RB_") } && lg[:ruin_total] == lg[:old_ids].count { |id| !Prismfall::Narrative::GAME_OVERS[id][:ruin_exempt] },
       [lg[:old_ids] && lg[:old_ids].length, lg[:ruin_total]].inspect)
 check("  a reboot ending is written down when its card is shown", lg[:card] == :END_RB_SEVEN_HEARTHS && lg[:wrapped], [lg[:card], lg[:wrapped]].inspect)
+pg = begin
+  s160 = $game_switches[160]; n = Prismfall.state.narrative; pg0 = n[:postgame]; s195 = $game_switches[195]
+  $game_switches[195] = true; $game_switches[160] = false; n[:postgame] = nil
+  Prismfall::Reboot.open_postgame(:END_RB_HOLLOW_JEWEL); bad = [$game_switches[160], n[:postgame]]
+  Prismfall::Reboot.open_postgame(:END_RB_OPEN_SKY); good = [$game_switches[160], n[:postgame]]
+  old = Prismfall::Reboot::OLD_STORY.count { |_k, why| why.start_with?("POSTGAME") }
+  $game_switches[160] = s160; n[:postgame] = pg0; $game_switches[195] = s195
+  { :bad => bad, :good => good, :old => old }
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message}" }
+end
+check("  a good reboot ending opens the post-game (S160); the Hollow Jewel does not; its old-plot pages are retired",
+      pg[:bad] == [false, nil] && pg[:good] == [true, :END_RB_OPEN_SKY] && pg[:old].to_i >= 8, pg.inspect)
 
 # 2026-12-19, the Tracker (Core 060): "a dex nav ... hunt the same pokemon in the grass". A fake 20x20 meadow.
 tk = begin

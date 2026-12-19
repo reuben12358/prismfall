@@ -1374,7 +1374,7 @@ events:
         - if: Prismfall::Tallies.outer_autonomy < 3
           then:
           - '\pf[JUNO,happy]Juno: From Windfall Row all the way to Crownhaven''s spotlights! Don''t hold back a single move, \PN!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_JUNO, "Juno", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
             then:
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 2]
@@ -1400,7 +1400,7 @@ events:
         - if: Prismfall::Tallies.tessa_splits?
           then:
           - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your happy ending. Show me who you really are!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
             then:
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 3]
@@ -1413,7 +1413,7 @@ events:
           - if: pf_chose?(:ch10_mila_split, :stop_solis)
             then: ['\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I HAVE to know if your way is stronger!']
             else: ['\pf[MILA,happy]Mila: Frostwick''s whole sled-crew is yelling from the upper stands! Let''s give ''em a storm to remember!']
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
             then:
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 3]
@@ -1511,7 +1511,7 @@ events:
         - if: Prismfall::Tallies.outer_autonomy < 3
           then:
           - '\pf[JUNO,happy]Juno: From Windfall Row all the way to Crownhaven''s spotlights! Don''t hold back a single move, \PN!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_JUNO, "Juno", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
             then:
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 2]
@@ -1537,7 +1537,7 @@ events:
         - if: Prismfall::Tallies.tessa_splits?
           then:
           - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your happy ending. Show me who you really are!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
             then:
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 3]
@@ -1550,7 +1550,7 @@ events:
           - if: pf_chose?(:ch10_mila_split, :stop_solis)
             then: ['\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I HAVE to know if your way is stronger!']
             else: ['\pf[MILA,happy]Mila: Frostwick''s whole sled-crew is yelling from the upper stands! Let''s give ''em a storm to remember!']
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
             then:
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 3]
@@ -1648,7 +1648,7 @@ events:
         - if: Prismfall::Tallies.outer_autonomy < 3
           then:
           - '\pf[JUNO,happy]Juno: From Windfall Row all the way to Crownhaven''s spotlights! Don''t hold back a single move, \PN!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_JUNO, "Juno", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
             then:
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 2]
@@ -1674,7 +1674,7 @@ events:
         - if: Prismfall::Tallies.tessa_splits?
           then:
           - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your happy ending. Show me who you really are!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
             then:
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 3]
@@ -1687,7 +1687,7 @@ events:
           - if: pf_chose?(:ch10_mila_split, :stop_solis)
             then: ['\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I HAVE to know if your way is stronger!']
             else: ['\pf[MILA,happy]Mila: Frostwick''s whole sled-crew is yelling from the upper stands! Let''s give ''em a storm to remember!']
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
             then:
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 3]

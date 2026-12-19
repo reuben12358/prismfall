@@ -5,8 +5,9 @@
 # be repurposed for our new story, find a good avenue/usage for it and please link it in".
 #
 # The old fight (Bosses 117) cut between Kestrel as he is and the first time you fought him, with both sides' real
-# teams from that first fight. Kestrel is not in the reboot. Its rival match is the Festival semifinal (Chapter 19):
-# Reid, the boy from the ferry, or Roman when he kept his deal clean. That is where the idea lives now:
+# teams from that first fight. Kestrel is not in the reboot. Its rivals meet you at the Festival (Chapter 19): Juno,
+# Tessa and Mila in the rounds, Reid (or Roman when he kept his deal clean) in the semifinal. Each of those matches
+# is fought this way:
 #
 #   1. NOW      the rival's first three, in the arena
 #   2. THEN     the fight cuts to the first time you two fought: your party exactly as it was that day against his
@@ -29,7 +30,10 @@ end
 
 module Prismfall
   module RivalMemory
-    RIVALS    = [:RIVAL_REID, :RIVAL_ROMAN].freeze
+    # Reuben, 2026-12-19: "i feel like all rivals need a proper past vs present fight". Every rival's Festival match
+    # is fought this way. Mila is first fought at the Festival, so she has no past yet: hers is the plain match until an
+    # earlier fight with her exists (gemini_recommends/REVIEW.md).
+    RIVALS    = [:RIVAL_REID, :RIVAL_ROMAN, :RIVAL_JUNO, :RIVAL_TESSA, :RIVAL_MILA].freeze
     THEN_TONE = [48, 24, -48, 170]          # the past is the colour of an old photograph
 
     class << self

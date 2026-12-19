@@ -1,4 +1,7 @@
-"""The Festival semifinal is fought past against present (Claude, 2026-12-19).
+"""Every rival's Festival match is fought past against present (Claude, 2026-12-19).
+
+Reuben, later the same day: "i feel like all rivals need a proper past vs present fight". Juno, Tessa and Mila in
+the rounds are swapped too (Mila has no earlier fight yet, so hers stays plain until one exists).
 
 Reuben: "i want the concept of the special past vs present kestrel fight we made for the old story to be repurposed
 for our new story, find a good avenue/usage for it and please link it in". Kestrel is not in the reboot; its rival
@@ -24,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 
 MAP = 491
-OLD = re.compile(r'TrainerBattle\.start\((:RIVAL_(?:REID|ROMAN), "(?:Reid|Roman)", 95)\)')
+OLD = re.compile(r'TrainerBattle\.start\((:RIVAL_(?:REID|ROMAN|JUNO|TESSA|MILA), "(?:Reid|Roman|Juno|Tessa|Mila)", 95)\)')
 NEW = r'Prismfall::RivalMemory.duel(\1)'
 
 
