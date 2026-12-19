@@ -121,6 +121,9 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
+      - if: Prismfall::Tallies.plate_risk?(:ch8_reids_bridge)
+        then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Ilana crosses with the Fist Plate''s codes, that is the eighth.
+            It cannot be undone later.']
       - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
@@ -222,6 +225,9 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
+      - if: Prismfall::Tallies.plate_risk?(:ch8_reids_bridge)
+        then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Ilana crosses with the Fist Plate''s codes, that is the eighth.
+            It cannot be undone later.']
       - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
@@ -363,6 +369,9 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
+      - if: Prismfall::Tallies.plate_risk?(:ch8_reids_bridge)
+        then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Ilana crosses with the Fist Plate''s codes, that is the eighth.
+            It cannot be undone later.']
       - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
@@ -466,6 +475,9 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
+      - if: Prismfall::Tallies.plate_risk?(:ch8_reids_bridge)
+        then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Ilana crosses with the Fist Plate''s codes, that is the eighth.
+            It cannot be undone later.']
       - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
@@ -569,6 +581,9 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
+      - if: Prismfall::Tallies.plate_risk?(:ch8_reids_bridge)
+        then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Ilana crosses with the Fist Plate''s codes, that is the eighth.
+            It cannot be undone later.']
       - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
@@ -672,6 +687,9 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
+      - if: Prismfall::Tallies.plate_risk?(:ch8_reids_bridge)
+        then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Ilana crosses with the Fist Plate''s codes, that is the eighth.
+            It cannot be undone later.']
       - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
@@ -775,6 +793,9 @@ events:
       - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
       - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
       - {script: 'Prismfall::StageTableau.hide'}
+      - if: Prismfall::Tallies.plate_risk?(:ch8_reids_bridge)
+        then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Ilana crosses with the Fist Plate''s codes, that is the eighth.
+            It cannot be undone later.']
       - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}

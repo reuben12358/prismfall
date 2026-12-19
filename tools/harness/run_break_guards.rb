@@ -258,8 +258,17 @@ check("  the third road at Mirefen keeps the Toxic Plate", T.plates_lost.length 
 ledger[:ch6_mirefen_strike] = :convoy
 ledger[:ch1_tide_stone] = :turned_in
 check("  turned in at the Tide Stone: Splash lost too (7), and the next Plate choice warns", T.plates_lost.length == 7 && T.warn_plate? && !T.ignition?)
+check("  at seven, Reid's Bridge, the siege and the Ice Vault each warn; the Tide Stone and Mirefen can't be the eighth",
+      T.plate_risk?(:ch8_reids_bridge) && T.plate_risk?(:ch9_siege) && T.plate_risk?(:ch10_mila_split) &&
+        !T.plate_risk?(:ch1_tide_stone) && !T.plate_risk?(:ch6_mirefen_strike) && !T.plate_risk?(:ch10_standoff))
+ledger[:ch6_mirefen_strike] = :third_road
+check("  at six (the third road was taken) no choice warns", !T.plate_risk?(:ch8_reids_bridge) && !T.plate_risk?(:ch10_mila_split))
+ledger[:ch6_mirefen_strike] = nil
+check("  before Mirefen is decided the Toxic Plate isn't counted against a choice", !T.plate_risk?(:ch8_reids_bridge))
+ledger[:ch6_mirefen_strike] = :convoy
 ledger[:ch8_reids_bridge] = :let_cross
 check("  let Reid cross: 8 lost, the Premature Crucible Ignition", T.ignition?)
+check("  a choice already made the losing way doesn't count twice against itself", T.plate_risk?(:ch8_reids_bridge) && T.plate_risk?(:ch9_siege))
 ledger[:ch12_ruin_ponr] = :ruin
 check("  on the Ruin Route the ledger doesn't apply", !T.ignition? && !T.warn_plate?)
 ledger.delete(:ch12_ruin_ponr)
