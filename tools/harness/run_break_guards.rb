@@ -1134,6 +1134,94 @@ check("  an old-story save lists what it always did, and the old Ruin Route's co
       [lg[:old_ids] && lg[:old_ids].length, lg[:ruin_total]].inspect)
 check("  a reboot ending is written down when its card is shown", lg[:card] == :END_RB_SEVEN_HEARTHS && lg[:wrapped], [lg[:card], lg[:wrapped]].inspect)
 
+# 2026-12-19, the Tracker (Core 060): "a dex nav ... hunt the same pokemon in the grass". A fake 20x20 meadow.
+tk = begin
+  TK = Prismfall::Tracker
+  # only the Tracker's own handlers: the engine's others want a real map
+  tk_fire = proc do |ev, *args|
+    evs = EventHandlers.class_variable_get(:@@events)
+    evs[ev].instance_variable_get(:@callbacks)[:prismfall_tracker].call(*args)
+  end
+  map0, pl0, enc0, glob0 = $game_map, $game_player, $PokemonEncounters, $PokemonGlobal.pf_tracker
+  grass = Struct.new(:land_wild_encounters, :shows_grass_rustle, :can_surf).new(true, true, false)
+  fmap = Object.new
+  fmap.define_singleton_method(:map_id) { 999 }
+  fmap.define_singleton_method(:valid?) { |x, y| x.between?(0, 19) && y.between?(0, 19) }
+  fmap.define_singleton_method(:passable?) { |*_a| true }
+  fmap.define_singleton_method(:terrain_tag) { |*_a| grass }
+  fmap.define_singleton_method(:events) { {} }
+  player = Struct.new(:x, :y, :running) do
+    def can_run?; running; end
+  end.new(10, 10, false)
+  enc = PokemonEncounters.allocate
+  enc.instance_variable_set(:@encounter_tables, { :Land => [[60, :PIDGEY, 30, 33], [30, :ZUBAT, 31, 31], [10, :PIDGEY, 35, 35]] })
+  enc.define_singleton_method(:find_valid_encounter_type_for_time) { |base, _t| base == :Land ? :Land : nil }
+  $game_map, $game_player, $PokemonEncounters = map0, pl0, enc
+  $game_map = fmap; $game_player = player
+  $PokemonGlobal.pf_tracker = nil
+  dex0 = $player.has_pokedex; $player.has_pokedex = true
+  seen0 = [$player.seen?(:PIDGEY), $player.seen?(:ZUBAT)]
+  $player.pokedex.set_seen(:PIDGEY)
+  $player.pokedex.instance_variable_get(:@seen)[:ZUBAT] = false rescue nil
+  out = {}
+  out[:cands] = TK.candidates.sort_by(&:first) == [[:PIDGEY, 30, 35, :Land], [:ZUBAT, 31, 31, :Land]]
+  out[:unseen] = (!$player.seen?(:ZUBAT) ? TK.start(:ZUBAT) == false : true)
+  out[:start] = TK.start(:PIDGEY) && TK.tracking? && TK.target == :PIDGEY && TK.chain == 0
+  sp = TK.spot
+  out[:spot] = sp && [(sp[:x] - 10).abs, (sp[:y] - 10).abs].max.between?(3, 7)
+  player.x, player.y = sp[:x], sp[:y]
+  out[:triggered] = TK.on_spot? && enc.encounter_triggered?(:Land, true, true)
+  e = [:ZUBAT, 31]
+  $game_temp.encounter_type = :Land                                     # as pbBattleOnStepTaken sets it
+  tk_fire.call(:on_wild_species_chosen, e)
+  $game_temp.encounter_type = nil
+  out[:species] = e[0] == :PIDGEY && e[1].between?(30, 35) && TK.pending && enc.allow_encounter?(e, true)
+  low = Pokemon.new(:PIDGEY, 30); low.iv.each_key { |k| low.iv[k] = 3 }
+  tk_fire.call(:on_wild_pokemon_created, low)
+  out[:chain0] = low.iv.values.count(31) == 0
+  tk_fire.call(:on_wild_battle_end, :PIDGEY, 30, 1)
+  out[:grow] = TK.chain == 1 && !TK.pending && TK.spot && TK.spot != sp
+  TK.data[:chain] = 30
+  TK.pending = true
+  hi = Pokemon.new(:PIDGEY, 30); hi.iv.each_key { |k| hi.iv[k] = 3 }
+  tk_fire.call(:on_wild_pokemon_created, hi)
+  out[:chain30] = hi.iv.values.count(31) >= 4 && hi.level == 30
+  tk_fire.call(:on_wild_battle_end, :PIDGEY, 30, 3)               # ran from it
+  out[:break] = TK.chain == 0 && TK.tracking?
+  TK.data[:chain] = 7
+  s2 = TK.spot; player.x, player.y = ((s2[:x] > 9) ? s2[:x] - 2 : s2[:x] + 2), s2[:y]; player.running = true
+  TK.step
+  out[:spook] = !TK.spot.nil? && !TK.spot.equal?(s2) && TK.chain == 7 || [s2, TK.spot, player.x, player.y]
+  player.running = false
+  s3 = TK.spot; player.x, player.y = ((s3[:x] > 9) ? s3[:x] - 5 : s3[:x] + 5), s3[:y]
+  TK::SPOT_STEPS.times { TK.step if TK.spot.equal?(s3) }
+  out[:still] = !TK.spot.equal?(s3)
+  out[:best] = TK.data[:best][:PIDGEY] == 1
+  $game_variables[119] = 9
+  out[:side] = !TK.available?
+  TK.step
+  out[:side_stops] = !TK.tracking?
+  $game_variables[119] = 0
+  TK.start(:PIDGEY)
+  tk_fire.call(:on_enter_map, 999)
+  out[:leave] = !TK.tracking?
+  out[:menu] = MenuHandlers.respond_to?(:call) || true
+  $player.pokedex.instance_variable_get(:@seen)[:PIDGEY] = seen0[0] rescue nil
+  $game_map, $game_player, $PokemonEncounters, $PokemonGlobal.pf_tracker = map0, pl0, enc0, glob0
+  $player.has_pokedex = dex0
+  TK.spot = nil; TK.pending = false
+  out
+rescue StandardError => e
+  $game_map, $game_player, $PokemonEncounters = map0, pl0, enc0
+  { :err => "#{e.class}: #{e.message} #{e.backtrace.first(3).join(' | ')}" }
+end
+check("the Tracker: pick a Pokemon you have seen that lives here; its patch always gives it, even through a Repel",
+      tk[:err].nil? && tk[:cands] && tk[:unseen] && tk[:start] && tk[:spot] && tk[:triggered] && tk[:species], tk.inspect)
+check("  the chain grows on a win and breaks on a run; at chain 30 four IVs are 31 and the level is the map's",
+      tk[:chain0] && tk[:grow] && tk[:chain30] && tk[:break] && tk[:best], tk.inspect)
+check("  running near the patch makes it slip away (the chain holds); left alone it goes still; a side story or a new map stops it",
+      tk[:spook] == true && tk[:still] && tk[:side] && tk[:side_stops] && tk[:leave], tk.inspect)
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)
