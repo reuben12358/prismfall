@@ -90,6 +90,16 @@ the Pilgrim Pass, Lv 85 wilds). They are shut on a reboot save until the chapter
 Mothwell from the Rootdeep (17), the Siege Camp, the Cinder Cape Warfort and Skaldfast (18), the Pilgrim Pass from
 Wormwood Lea (19). Old-story saves are untouched.
 
+**Ten doors only answered when stood on** (added 2026-12-19, found by the Acts IV–V walk). An action-button door
+with no sprite, on a tile the player can walk onto, is one the engine only starts when the player stands on its tile
+and presses the button. Facing it and pressing does nothing, and the first walk above passed them because it stood
+on them. The walk of Chapter 16 pressed the button in front of the Midstair lift cage five times: that cage is the
+main road down to Underveil. The ten: the Dovetail gangplank (100), the Brassfall Union Hall door (590), the
+Hanging Stair's between-floors cage (820), the Coastwatch Archive door (821), the Surface Light Shaft (822), the two
+Floodgate hatches (824, 825), the Midstair cage (830), the Goat-path and the Caravan well (926). Fixed in the engine,
+not on the maps: `plugins/Prismfall Core/055_FacedDoors.rb` lets a door in front of the player answer the button
+when nothing else did. Hidden items, plaques and floor marks (618 other stand-on spots) are unchanged.
+
 ## Lines I had to write (for Gemini to replace)
 
 The Council guard's "open again" line, the Sea Grotto skiff's two lines, and the six "road is shut" lines. All are

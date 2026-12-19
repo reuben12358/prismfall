@@ -249,9 +249,20 @@ module Prismfall
               "Envoy Chapel Step Trigger 45", "Shiv", "Juno at Bakery Booth", "Kestrel at Bakery Booth",
               "Queen Maelis", "Thornguard Escort W", "Thornguard Escort E", "Celestine at South Gate",
               "Ch18 Close Trigger 39", "Ch18 Close Trigger 40", "Ch18 Close Trigger 41", "Ch18 Close Trigger 42"],
+      # 841, the old Chapter 18 checkpoint on the only road into Gloaming (Claude, 2026-12-19, from the Acts IV-V
+      # walk): Captain Rowe's fight ends by setting STORY_CHAPTER to 18 and the old CH18_STEP, which on a reboot save
+      # skips Chapter 17's number (the objective and Chapter 18's pages go live before Gym 17), and Celestine greets
+      # the player as an old friend one map before the reboot introduces her. The road is open on a reboot save.
+      841 => ["Thornguard Captain Rowe (Ch18 Checkpoint)", "Celestine at the Verge", "Thornguard Sentry W1",
+              "Thornguard Sentry E1", "Thornguard Woven-Thorn Barrier 32", "Thornguard Woven-Thorn Barrier 33",
+              "Thornguard Woven-Thorn Barrier 34", "Thornguard Woven-Thorn Barrier 35",
+              "Thornguard Woven-Thorn Barrier 36", "Thornguard Woven-Thorn Barrier 37"],
       # Act V — Chapter 18 (story/67_REBOOT_SCRIPT_CH18.md, mapgen/layouts/story_reboot_ch18.py)
       460 => ["Last Gate Trigger 39", "Last Gate Trigger 40", "Last Gate Trigger 41", "Last Gate Trigger 42",
-              "Last Gate Trigger 43", "Last Gate Trigger 44", "Ch19: Front Courier (Night Flight to Dry Tide)"],
+              "Last Gate Trigger 43", "Last Gate Trigger 44", "Ch19: Front Courier (Night Flight to Dry Tide)",
+              # the old Last Gate scene and the old Sigrun on the parapet: either one set STORY_CHAPTER to 19 on a
+              # talk, in the middle of the reboot's Chapter 18 (Claude, 2026-12-19)
+              "Gate-Guard Captain W", "Sigrun on the Wall (Weighed & Hangout)", "Sigrun Salamence (Dreamwing)"],
       865 => ["Reshiram of the White Flame", "Warden Sigrun (White-Flame Altar)", "White-Flame Draco Brazier"],
       920 => ["The trench-head (Ch15)", "The Isenmar lines (Anja)", "Odessa (Rimed Sands)", "Teo (trench-head)",
               "Sled-runner (trench) 1", "Sled-runner (trench) 2", "Frigibax (Sledge)", "Anja (Isenmar lines)",
@@ -259,7 +270,17 @@ module Prismfall
       # Act V — Chapters 19-20 & Ruin Finale (story/68-70)
       893 => ["Ch19: Crownhaven Approach Herald"],
       491 => ["Valen", "Voss", "Quent", "Aurelius", "Queen Maelis", "Thane Eirik", "Elector Kassan", "Envoy Okoro",
-              "Pip", "Ruin Ch21: Throne of Zero Light (Gauntlet 7 & Endings)"]
+              "Pip", "Ruin Ch21: Throne of Zero Light (Gauntlet 7 & Endings)",
+              # the old Festival's altar, on the reboot's own Festival floor: pressed on a reboot save it offered the
+              # OLD Opening Ceremony and ran the old bracket (Claude, 2026-12-19)
+              "Altar of the Blessing"],
+      # the old colours ceremony in the Basilica Close: it started the old Festival and set STORY_CHAPTER to 20, which
+      # opens the reboot's finale before its Festival is fought (Claude, 2026-12-19)
+      483 => ["Hierophant Ellery"],
+      # the old Chapter 14 scene at Vigil's north portal, on the reboot's Chapter 13 road to Cragholm: it stopped the
+      # player for the embalmer's lines about the old story (Claude, 2026-12-19). The embalmer still stands there.
+      770 => ["The Grave Glass (Ch14) 1", "The Grave Glass (Ch14) 2", "The Grave Glass (Ch14) 3",
+              "The Grave Glass (Ch14) 4"]
     }
 
     # The reboot's choice keys (PROPOSAL Rev 2.1 s12.1); the tallies (052) read them.
