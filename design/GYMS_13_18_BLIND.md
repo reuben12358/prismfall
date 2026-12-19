@@ -35,7 +35,7 @@ runs and vary a lot from run to run.
 | | 412 Crane & Press Bay | no | **the Puzzle Skip does not finish the room**: it jams P2 and P4 and sets the clock to beat 2, which closes P1. Segment 1 still needs the clock punched to an odd beat |
 | 16 Nyx | 431 Gallery of Shadows | yes, 25–95 tries | |
 | | 432 the Vault | yes, about 90 more: **the whole gym in 187 tries** | |
-| 17 Celestine | 451 onward | still running at the time of writing | |
+| 17 Celestine | 451 the Red Path | no result in 80 minutes | each step onto a painted false stone (195 of them in the run) loops the player back to the door with a line of narration, so trial and error is very slow here; stopped by hand. The lectern quiz menus were found |
 | 18 Sigrun | 471 Wyrm's Spine | yes, within 14 tries | |
 | | 472 Statue Court | **bypassed in one try** | the exit warp (14, 6) is reachable with the "Statue Court North Gate" (14, 7) still sealed and no statue turned (the player stood on (14, 6) and went through). The gate's sealed page is a tile graphic with an action trigger; either that tile is passable or the row beside it is open |
 | | 473 Hoard Scales | no (250 tries, then caught) | the magma tide put the player on the central pier (19, 15) with no way off. The tide turns every 10 steps walked (15 on Casual), so pacing on the pier frees you, but the explorer could not pace and nothing in the room says so |

@@ -13,7 +13,10 @@
 Split in `gemini_recommends/REVIEW.md` (2026-12-19, afternoon).
 
 - [x] 1. No nerfs: Styr, Eskil, Snowy Mountain, the Wyrmspine and Rift road teams restored.
-- [ ] 2. Gyms 13–18 walked with no knowledge of the rooms (`070_GymBlind.rb`, `RB_BLIND_GYMS=1`). In progress.
+- [x] 2. Gyms 13–18 played blind (`070_GymBlind.rb`, `design/GYMS_13_18_BLIND.md`). **(Gemini)** Statue Court
+  walk-past (472), Twin Naves bell (391), press-room skip (412), the Sexton's skip label (390), Kestrel on the plaques.
+- [x] Shedinja: `run_shedinja.rb` (a check), 11 teams fixed. The Trio Keepers (Bosses 125). **(Gemini)** placement,
+  people, lines, sprite, prize.
 - [x] 3. The walker's Chapter 9 hop (635 → 692) walks clean.
 - [x] 4. The Eighteen (`design/THE_EIGHTEEN.md`, Bosses 122). **(Gemini)** names, sprite, staging.
 - [x] 5. No warnings before a game over; chapter saves (Core 056); eight battle game overs (Core 058).
