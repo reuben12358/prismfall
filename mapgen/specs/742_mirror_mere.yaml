@@ -66,31 +66,66 @@ events:
   at: [61, 24]
   to: {map: 753, x: 2, y: 28, dir: right}
   se: Door exit
-- type: warp
+- type: event
   name: East-South Trail to Looking-Glass Wood 1
   at: [61, 28]
-  to: {map: 752, x: 2, y: 28, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_lgw_from_antumbra, false)'}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 752\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y =\
+        \ 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East-South Trail to Looking-Glass Wood 2
   at: [61, 29]
-  to: {map: 752, x: 2, y: 28, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_lgw_from_antumbra, false)'}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 752\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y =\
+        \ 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East-South Trail to Looking-Glass Wood 3
   at: [61, 30]
-  to: {map: 752, x: 2, y: 28, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_lgw_from_antumbra, false)'}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 752\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y =\
+        \ 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East-South Trail to Looking-Glass Wood 4
   at: [61, 31]
-  to: {map: 752, x: 2, y: 28, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_lgw_from_antumbra, false)'}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 752\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y =\
+        \ 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East-South Trail to Looking-Glass Wood 5
   at: [61, 32]
-  to: {map: 752, x: 2, y: 28, dir: right}
-  se: Door exit
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_lgw_from_antumbra, false)'}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 752\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y =\
+        \ 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
 - type: event
   name: Archseer Imre Dask
   at: [33, 12]

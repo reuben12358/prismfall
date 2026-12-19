@@ -94,11 +94,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map721.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 69\n  $game_temp.player_new_y\
           \ = 65\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
       - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: West Road to Mast Glacier 2
   at: [0, 34]
@@ -108,11 +109,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map721.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 69\n  $game_temp.player_new_y\
           \ = 65\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
       - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: West Road to Mast Glacier 3
   at: [0, 35]
@@ -122,11 +124,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map721.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 69\n  $game_temp.player_new_y\
           \ = 65\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
       - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: West Road to Mast Glacier 4
   at: [0, 36]
@@ -136,11 +139,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map721.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 69\n  $game_temp.player_new_y\
           \ = 65\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
       - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: West Road to Mast Glacier 5
   at: [0, 37]
@@ -150,11 +154,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map721.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 721\n  $game_temp.player_new_x = 69\n  $game_temp.player_new_y\
           \ = 65\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
       - 'Sled-Runner Watch: Ashkaar riders burned the upper glacier trestles last night — Marisol''s sled-convoys only cross the Mast Glacier after dark!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: Bersi Gullsong (IS_SAGA_OF_THE_ICE)
   at: [34, 31]

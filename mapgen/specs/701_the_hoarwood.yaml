@@ -377,4 +377,40 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:PG_HARVEST_KING)'}
+- type: warp
+  name: North Gorge to Frostfang Pass 1 (wide 32,0)
+  at: [32, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: North Gorge to Frostfang Pass 1 (wide 33,0)
+  at: [33, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: North Gorge to Frostfang Pass 1 (wide 34,0)
+  at: [34, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: North Gorge to Frostfang Pass 1 (wide 35,0)
+  at: [35, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: North Gorge to Frostfang Pass 1 (wide 36,0)
+  at: [36, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: North Gorge to Frostfang Pass 1 (wide 37,0)
+  at: [37, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
+  se: Door enter
+  story: door_fixes
 raw: data/raw/701.npy

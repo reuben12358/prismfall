@@ -29,307 +29,203 @@ raw: data/raw/180.npy
 tileset: 60
 events:
 - type: door
-  at:
-  - 85
-  - 12
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [85, 12]
+  gfx: ['', 0, 2]
   name: Meridian Spire
   link: LC_TOWER
 - type: door
-  at:
-  - 32
-  - 6
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [32, 6]
+  gfx: ['', 0, 2]
   name: Apartment
   link: LC_APT
 - type: door
-  at:
-  - 14
-  - 22
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [14, 22]
+  gfx: ['', 0, 2]
   name: Circuit Gym
   link: LC_GYM
 - type: door
-  at:
-  - 25
-  - 45
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [25, 45]
+  gfx: ['', 0, 2]
   name: Pokémon Center
   link: LC_PC
 - type: door
-  at:
-  - 40
-  - 45
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [40, 45]
+  gfx: ['', 0, 2]
   name: Lumen Arcade
   link: LC_DEPT
 - type: door
-  at:
-  - 53
-  - 45
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [53, 45]
+  gfx: ['', 0, 2]
   name: Glide Cycles
   link: LC_BIKE
 - type: door
-  at:
-  - 5
-  - 56
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [5, 56]
+  gfx: ['', 0, 2]
   name: West Gate
   link: GATE_LUMEN
 - type: door
-  at:
-  - 25
-  - 56
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [25, 56]
+  gfx: ['', 0, 2]
   name: Fossil Lab
   link: LC_FOSSIL
 - type: sign
   name: Door plate 0
-  at:
-  - 5
-  - 6
+  at: [5, 6]
   post: false
   text: 'A brass plate: LATTICE ENGINEERS'' GUILD, LUMEN CHAPTER.'
 - type: sign
   name: Door plate 1
-  at:
-  - 15
-  - 6
+  at: [15, 6]
   post: false
   text: Locked. Somebody inside is practising the trumpet. Badly. With feeling.
 - type: sign
   name: Door plate 2
-  at:
-  - 23
-  - 6
+  at: [23, 6]
   post: false
   text: 'A brass plate: CHANDLER & SONS, LAMP-MAKERS SINCE BEFORE.'
 - type: sign
   name: Door plate 3
-  at:
-  - 28
-  - 6
+  at: [28, 6]
   post: false
   text: Locked. The doorbell plays four notes of the anniversary song.
 - type: sign
   name: Door plate 4
-  at:
-  - 39
-  - 6
+  at: [39, 6]
   post: false
   text: 'A brass plate: PRIVATE RESIDENCE. A smaller plate under it: NO HAWKERS. A smaller one under that: NO, REALLY.'
 - type: sign
   name: Door plate 5
-  at:
-  - 57
-  - 6
+  at: [57, 6]
   post: false
   text: Locked. Through the glass, a hallway lit like noon.
 - type: sign
   name: Door plate 6
-  at:
-  - 67
-  - 6
+  at: [67, 6]
   post: false
   text: 'A brass plate: OFFICES OF THE SALLOW LINE. Closed for the anniversary.'
 - type: sign
   name: Door plate 7
-  at:
-  - 3
-  - 15
+  at: [3, 15]
   post: false
   text: 'Locked. A note in the door: GONE TO THE GALA (STANDING OUTSIDE IT).'
 - type: sign
   name: Door plate 8
-  at:
-  - 11
-  - 15
+  at: [11, 15]
   post: false
   text: 'A brass plate: LATTICE ENGINEERS'' GUILD, LUMEN CHAPTER.'
 - type: sign
   name: Door plate 9
-  at:
-  - 21
-  - 15
+  at: [21, 15]
   post: false
   text: Locked. Somebody inside is practising the trumpet. Badly. With feeling.
 - type: sign
   name: Door plate 10
-  at:
-  - 3
-  - 22
+  at: [3, 22]
   post: false
   text: 'A brass plate: CHANDLER & SONS, LAMP-MAKERS SINCE BEFORE.'
 - type: sign
   name: Door plate 11
-  at:
-  - 21
-  - 22
+  at: [21, 22]
   post: false
   text: Locked. The doorbell plays four notes of the anniversary song.
 - type: sign
   name: Door plate 12
-  at:
-  - 25
-  - 22
+  at: [25, 22]
   post: false
   text: 'A brass plate: PRIVATE RESIDENCE. A smaller plate under it: NO HAWKERS. A smaller one under that: NO, REALLY.'
 - type: sign
   name: Door plate 13
-  at:
-  - 3
-  - 31
+  at: [3, 31]
   post: false
   text: Locked. Through the glass, a hallway lit like noon.
 - type: sign
   name: Door plate 14
-  at:
-  - 23
-  - 31
+  at: [23, 31]
   post: false
   text: 'A brass plate: OFFICES OF THE SALLOW LINE. Closed for the anniversary.'
 - type: sign
   name: Door plate 15
-  at:
-  - 68
-  - 18
+  at: [68, 18]
   post: false
   text: 'Locked. A note in the door: GONE TO THE GALA (STANDING OUTSIDE IT).'
 - type: sign
   name: Door plate 16
-  at:
-  - 69
-  - 31
+  at: [69, 31]
   post: false
   text: 'A brass plate: LATTICE ENGINEERS'' GUILD, LUMEN CHAPTER.'
 - type: sign
   name: Door plate 17
-  at:
-  - 2
-  - 45
+  at: [2, 45]
   post: false
   text: Locked. Somebody inside is practising the trumpet. Badly. With feeling.
 - type: sign
   name: Door plate 18
-  at:
-  - 9
-  - 45
+  at: [9, 45]
   post: false
   text: 'A brass plate: CHANDLER & SONS, LAMP-MAKERS SINCE BEFORE.'
 - type: sign
   name: Door plate 19
-  at:
-  - 32
-  - 45
+  at: [32, 45]
   post: false
   text: Locked. The doorbell plays four notes of the anniversary song.
 - type: sign
   name: Door plate 20
-  at:
-  - 48
-  - 45
+  at: [48, 45]
   post: false
   text: 'A brass plate: PRIVATE RESIDENCE. A smaller plate under it: NO HAWKERS. A smaller one under that: NO, REALLY.'
 - type: sign
   name: Door plate 21
-  at:
-  - 59
-  - 45
+  at: [59, 45]
   post: false
   text: Locked. Through the glass, a hallway lit like noon.
 - type: sign
   name: Door plate 22
-  at:
-  - 70
-  - 45
+  at: [70, 45]
   post: false
   text: 'A brass plate: OFFICES OF THE SALLOW LINE. Closed for the anniversary.'
 - type: sign
   name: Door plate 23
-  at:
-  - 79
-  - 45
+  at: [79, 45]
   post: false
   text: 'Locked. A note in the door: GONE TO THE GALA (STANDING OUTSIDE IT).'
 - type: sign
   name: Door plate 24
-  at:
-  - 12
-  - 56
+  at: [12, 56]
   post: false
   text: 'A brass plate: LATTICE ENGINEERS'' GUILD, LUMEN CHAPTER.'
 - type: sign
   name: Door plate 25
-  at:
-  - 47
-  - 56
+  at: [47, 56]
   post: false
   text: Locked. Somebody inside is practising the trumpet. Badly. With feeling.
 - type: sign
   name: Door plate 26
-  at:
-  - 32
-  - 56
+  at: [32, 56]
   post: false
   text: 'A brass plate: CHANDLER & SONS, LAMP-MAKERS SINCE BEFORE.'
 - type: sign
   name: Door plate 27
-  at:
-  - 40
-  - 56
+  at: [40, 56]
   post: false
   text: Locked. The doorbell plays four notes of the anniversary song.
 - type: sign
   name: Door plate 28
-  at:
-  - 55
-  - 56
+  at: [55, 56]
   post: false
   text: 'A brass plate: PRIVATE RESIDENCE. A smaller plate under it: NO HAWKERS. A smaller one under that: NO, REALLY.'
 - type: sign
   name: Door plate 29
-  at:
-  - 68
-  - 56
+  at: [68, 56]
   post: false
   text: Locked. Through the glass, a hallway lit like noon.
 - type: sign
   name: Door plate 30
-  at:
-  - 75
-  - 56
+  at: [75, 56]
   post: false
   text: 'A brass plate: OFFICES OF THE SALLOW LINE. Closed for the anniversary.'
 - type: sign
   name: Door plate 31
-  at:
-  - 82
-  - 56
+  at: [82, 56]
   post: false
   text: 'Locked. A note in the door: GONE TO THE GALA (STANDING OUTSIDE IT).'
 - type: event
@@ -341,80 +237,55 @@ events:
   - commands:
     - raw:
       - 203
-      - - 8
-        - 5
-        - 3
+      - [8, 5, 3]
     - raw:
       - 203
-      - - 6
-        - 6
-        - 3
-    - wait: 50
-    - script: pfm_shadow_pass(70, 80)
-    - script: pfm_pan_home(30)
+      - [6, 6, 3]
+    - {wait: 50}
+    - {script: 'pfm_shadow_pass(70, 80)'}
+    - {script: pfm_pan_home(30)}
     - '\pf[JUNO,shocked,dots]Juno: ...'
     - '\pf[JUNO,happy]Juno: Everything''s ON. Everything''s on at the same TIME.'
-    - 'Juno: In Verdance you light a lamp when it gets dark and you''re careful with it. Here they''ve just left everything
-      on. Like it''s free.'
+    - 'Juno: In Verdance you light a lamp when it gets dark and you''re careful with it. Here they''ve just left everything on. Like it''s free.'
     - It IS free! Ten years of free! Light for Everyone! Anniversary pins, only ₽200!
     - '\pf[JUNO,deadpan]Juno: The light''s free. The pin''s two hundred.'
-    - selfswitch:
-      - A
-      - true
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 3
+      var: [CH5_STEP, 3]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 3
+      var: [CH5_STEP, 3]
       self: A
-  at:
-  - 6
-  - 58
+  at: [6, 58]
 - type: event
   name: Pin-seller
   pages:
-  - commands:
-    - Anniversary pins! Ten years of light! Only ₽200! Light for Everyone!
+  - commands: [Anniversary pins! Ten years of light! Only ₽200! Light for Everyone!]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 17
-      dir: down
+    graphic: {sprite: NPC 17, dir: down}
   - commands:
     - Anniversary pins, half price. ...Quarter price.
     - move:
         who: Pin-seller
-        route:
-        - turn_down
-        - wait 20
+        route: [turn_down, wait 20]
         wait: true
     - '...Take one. Please. I can''t look at them.'
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 17
-      dir: down
-    cond:
-      switch: CH5_MANDATE
+    graphic: {sprite: NPC 17, dir: down}
+    cond: {switch: CH5_MANDATE}
     story: ch6
-  at:
-  - 42
-  - 19
+  at: [42, 19]
 - type: sign
   name: Plaza banner
   post: false
   text: TEN YEARS OF LIGHT. LIGHT FOR EVERYONE. - MERIDIAN CONCORD
-  at:
-  - 37
-  - 23
+  at: [37, 23]
 - type: event
   name: Gym sign
   pages:
@@ -423,8 +294,7 @@ events:
     - A hologram of Rook winks at you. It's on a loop. It winks every four seconds.
     - move:
         who: -1
-        route:
-        - down
+        route: [down]
         wait: true
     trigger: touch
     move: fixed
@@ -432,84 +302,55 @@ events:
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 5
-  at:
-  - 14
-  - 23
+      var: [CH5_STEP, 5]
+  at: [14, 23]
 - type: event
   name: Gym attendant
   pages:
-  - commands:
-    - Closed for filming! Rook's down in the Lowlight doing a community special. East side, down the steps. You can't miss
-      the floodlights.
+  - commands: ['Closed for filming! Rook''s down in the Lowlight doing a community special. East side, down the steps. You can''t miss the floodlights.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 21
-      dir: down
+    graphic: {sprite: NPC 21, dir: down}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 5
-  at:
-  - 16
-  - 23
+      var: [CH5_STEP, 5]
+  at: [16, 23]
 - type: event
   name: Lift-grille
   pages:
-  - commands:
-    - 'LIFT-GRILLE: A grille in the pavement over a shaft that goes down out of sight. The air coming up is warm and tastes
-      of pennies.'
-    - 'LIFT-GRILLE: Painted on the inside of the bars, where you''d only see it looking down: a grey ring, broken at the top.'
+  - commands: ['LIFT-GRILLE: A grille in the pavement over a shaft that goes down out of sight. The air coming up is warm and tastes of pennies.', 'LIFT-GRILLE: Painted
+        on the inside of the bars, where you''d only see it looking down: a grey ring, broken at the top.']
     trigger: action
     move: fixed
-  - commands:
-    - 'LIFT-GRILLE: A brass barrier over it now, and a Directorate seal. Someone has chalked a grey ring on the seal.'
+  - commands: ['LIFT-GRILLE: A brass barrier over it now, and a Directorate seal. Someone has chalked a grey ring on the seal.']
     trigger: action
     move: fixed
-    cond:
-      switch: CH5_MANDATE
+    cond: {switch: CH5_MANDATE}
     story: ch6
-  at:
-  - 75
-  - 38
+  at: [75, 38]
 - type: event
   name: Nadir Kid
   pages:
   - commands:
     - move:
         who: Nadir Kid
-        route:
-        - face_player
-        - wait 20
-        - turn_down
+        route: [face_player, wait 20, turn_down]
         wait: true
     - '...'
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 09
-      dir: down
+    graphic: {sprite: NPC 09, dir: down}
   - commands:
     - move:
         who: Nadir Kid
-        route:
-        - face_player
+        route: [face_player]
         wait: true
-    - wait: 16
+    - {wait: 16}
     - move:
         who: Zenith Officer
-        route:
-        - through_on
-        - left
-        - left
-        - turn_left
-        - through_off
+        route: [through_on, left, left, turn_left, through_off]
         wait: true
     - 'Zenith Officer: You. Back downstairs.'
     - I'm just sitting.
@@ -519,290 +360,196 @@ events:
         route:
         - turn_down
         - wait 10
-        - se: Player jump
-        - jump:
-          - 0
-          - 0
+        - {se: Player jump}
+        - jump: [0, 0]
         - through_on
-        - opacity: 160
+        - {opacity: 160}
         - wait 2
-        - opacity: 80
+        - {opacity: 80}
         - wait 2
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - wait: 10
+    - {wait: 10}
     - '\pf[JUNO,angry]Juno: He wasn''t doing anything!'
-    - script: pfm_face("Zenith Officer", :player)
+    - {script: 'pfm_face("Zenith Officer", :player)'}
     - 'Zenith Officer: It''s the anniversary, miss. Nadir''s very welcome to watch the fireworks. From Nadir.'
     - move:
         who: Zenith Officer
-        route:
-        - through_on
-        - right
-        - right
-        - turn_left
-        - through_off
+        route: [through_on, right, right, turn_left, through_off]
         wait: true
-    - selfswitch:
-      - A
-      - true
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 09
-      dir: down
+    graphic: {sprite: NPC 09, dir: down}
     cond:
-      var:
-      - CH5_STEP
-      - 3
+      var: [CH5_STEP, 3]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 3
+      var: [CH5_STEP, 3]
       self: A
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH5_STEP
-      - 4
-  at:
-  - 74
-  - 38
+      var: [CH5_STEP, 4]
+  at: [74, 38]
 - type: event
   name: Zenith Officer
   pages:
-  - commands:
-    - 'Zenith Officer: Move along. Anniversary. Big day. Lots of light.'
+  - commands: ['Zenith Officer: Move along. Anniversary. Big day. Lots of light.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_SCIENTIST
-      dir: left
-  at:
-  - 77
-  - 38
+    graphic: {sprite: trainer_SCIENTIST, dir: left}
+  at: [77, 38]
 - type: event
   name: Office Worker
   pages:
-  - commands:
-    - I haven't seen the stars in ten years. I don't miss them. I can see the Spire from my bed.
+  - commands: [I haven't seen the stars in ten years. I don't miss them. I can see the Spire from my bed.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 14
-      dir: down
-  - commands:
-    - They've put Mandate men on every lift down to Nadir.
-    - My cleaner lives down there. She hasn't been up in a week.
-    - The office is filthy and nobody's allowed to say why.
+    graphic: {sprite: NPC 14, dir: down}
+  - commands: [They've put Mandate men on every lift down to Nadir., My cleaner lives down there. She hasn't been up in a week., The office is filthy and nobody's
+        allowed to say why.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 14
-      dir: down
-    cond:
-      switch: CH5_MANDATE
+    graphic: {sprite: NPC 14, dir: down}
+    cond: {switch: CH5_MANDATE}
     story: ch6
-  at:
-  - 33
-  - 24
+  at: [33, 24]
 - type: event
   name: Old Man
   pages:
-  - commands:
-    - I remember Lumen before the Festival Grid. Gas lamps and smog. It was worse. I just liked it more.
+  - commands: [I remember Lumen before the Festival Grid. Gas lamps and smog. It was worse. I just liked it more.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 03
-      dir: left
-  - commands:
-    - Gas lamps and smog. I said it was worse.
-    - I'd take it back now. I'd take it all back.
+    graphic: {sprite: NPC 03, dir: left}
+  - commands: [Gas lamps and smog. I said it was worse., I'd take it back now. I'd take it all back.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 03
-      dir: left
-    cond:
-      switch: CH5_MANDATE
+    graphic: {sprite: NPC 03, dir: left}
+    cond: {switch: CH5_MANDATE}
     story: ch6
-  at:
-  - 40
-  - 28
+  at: [40, 28]
 - type: event
   name: Airship Spotter
   pages:
-  - commands:
-    - That's the Sallow Line's Dauntless. Then Director Orin's flagship courier. Then — no, that's a cloud. Hard to tell apart
-      up here.
+  - commands: ['That''s the Sallow Line''s Dauntless. Then Director Orin''s flagship courier. Then — no, that''s a cloud. Hard to tell apart up here.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 16
-      dir: up
-  at:
-  - 52
-  - 15
+    graphic: {sprite: NPC 16, dir: up}
+  at: [52, 15]
 - type: event
   name: Rotom Drone
   pages:
-  - commands:
-    - 'Rotom Drone: PARCEL FOR: NOT YOU. (bzzt)'
+  - commands: ['Rotom Drone: PARCEL FOR: NOT YOU. (bzzt)']
     trigger: action
     move: random
-    graphic:
-      sprite: ''
-      dir: down
-      tile: 25827
-  at:
-  - 47
-  - 30
+    graphic: {sprite: '', dir: down, tile: 25827}
+  at: [47, 30]
 - type: event
   name: Tourist from Briarwick
   pages:
-  - commands:
-    - 'Tourist from Briarwick: Everything''s so bright I keep thinking it''s morning. I''ve had four breakfasts.'
+  - commands: ['Tourist from Briarwick: Everything''s so bright I keep thinking it''s morning. I''ve had four breakfasts.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 19
-      dir: right
-  at:
-  - 39
-  - 16
+    graphic: {sprite: NPC 19, dir: right}
+  at: [39, 16]
 - type: event
   name: Meridian Lineman
   pages:
-  - commands:
-    - 'Festival Lineman: The Spire''s lit gold for the Exhibition Preview! Champion Harlan''s already backstage—even Director
-      Orin Vey''s flying in!'
+  - commands: ['Festival Lineman: The Spire''s lit gold for the Exhibition Preview! Champion Harlan''s already backstage—even Director Orin Vey''s flying in!']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 25
-      dir: down
-  at:
-  - 80
-  - 24
+    graphic: {sprite: NPC 25, dir: down}
+  at: [80, 24]
 - type: event
   name: Street Performer
   pages:
-  - commands:
-    - 'Street Performer: Neon Grid''s in the pavement, kid. Every cobble''s on the circuit. Electric moves sing here, and
-      anything that conducts sings louder.'
+  - commands: ['Street Performer: Neon Grid''s in the pavement, kid. Every cobble''s on the circuit. Electric moves sing here, and anything that conducts sings louder.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 22
-      dir: down
-  at:
-  - 57
-  - 22
+    graphic: {sprite: NPC 22, dir: down}
+  at: [57, 22]
 - type: event
   name: P-3NNY kiosk
   pages:
-  - commands:
-    - 'P-3NNY: GREETINGS, CITIZEN. LUMEN THANKS YOU FOR YOUR LIGHT. (The kiosk''s screen shows a smiling sunburst.)'
+  - commands: ['P-3NNY: GREETINGS, CITIZEN. LUMEN THANKS YOU FOR YOUR LIGHT. (The kiosk''s screen shows a smiling sunburst.)']
     trigger: action
     move: fixed
-  at:
-  - 60
-  - 28
+  at: [60, 28]
 - type: event
   name: Council guard
   pages:
-  - commands:
-    - 'Directorate Security: Council Ward''s closed for the Festival Council session. Delegates only—try again next week.'
+  - commands: ['Directorate Security: Council Ward''s closed for the Festival Council session. Delegates only—try again next week.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_SCIENTIST
-      dir: down
-  at:
-  - 47
-  - 7
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+  - commands:
+    - 'Directorate Security: The session''s risen. Council Ward''s open to visitors again.'
+    - choices: [Go up., Not now.]
+      branches:
+      - - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 194\n  $game_temp.player_new_x = 24\n  $game_temp.player_new_y\
+            \ = 37\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      - []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+    story: door_fixes
+  at: [47, 7]
+  story: door_fixes
 - type: event
   name: Skyport guard
   pages:
-  - commands:
-    - 'Directorate Security: Skyport Terrace is ticketed passengers only today. Director Orin''s airship is docking for the
-      Exhibition.'
+  - commands: ['Directorate Security: Skyport Terrace is ticketed passengers only today. Director Orin''s airship is docking for the Exhibition.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_SCIENTIST
-      dir: down
-  at:
-  - 74
-  - 5
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+  at: [74, 5]
 - type: event
   name: Spire guard
   pages:
-  - commands:
-    - 'Directorate Security: Lumen Spire. The Exhibition Preview is upstairs—League challengers and visitors welcome in the
-      lobby.'
+  - commands: ['Directorate Security: Lumen Spire. The Exhibition Preview is upstairs—League challengers and visitors welcome in the lobby.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_SCIENTIST
-      dir: down
-  at:
-  - 83
-  - 13
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+  at: [83, 13]
 - type: sign
   name: Lowlight stairs
   post: false
   text: 'THE LOWLIGHT. STEPS DOWN. (Someone has scratched under it: MIND THE SHADOW.)'
-  at:
-  - 87
-  - 46
+  at: [87, 46]
 - type: sign
   name: Founders statue
   post: false
   text: THE FOUNDERS' LAMP. "Light is work." Unveiled in the First Year of Light.
-  at:
-  - 45
-  - 29
+  at: [45, 29]
 - type: sign
   name: Skyport sign
-  at:
-  - 76
-  - 5
+  at: [76, 5]
   post: false
   text: SKYPORT TERRACE. TICKETED PASSENGERS. THE DAUNTLESS ARRIVES 18:00 FOR THE GALA.
 - type: sign
   name: Council sign
-  at:
-  - 49
-  - 7
+  at: [49, 7]
   post: false
   text: COUNCIL WARD. THE FOUNDING HOUSES OF ZENITH. CLOSED TO THE PUBLIC FOR THE TENTH YEAR OF LIGHT.
 - type: sign
   name: Tram stop
-  at:
-  - 32
-  - 32
+  at: [32, 32]
   post: false
   text: 'CONCOURSE STOP. TRAMS EVERY FOUR MINUTES. (A smaller sign: SUSPENDED FOR THE ANNIVERSARY PARADE.)'
 - type: sign
   name: Lip view
-  at:
-  - 9
-  - 61
+  at: [9, 61]
   post: false
-  text: Below the balustrade the cliff drops away into haze. Far down, Nadir's lamps glow orange, like a city at the bottom
-    of a well.
+  text: Below the balustrade the cliff drops away into haze. Far down, Nadir's lamps glow orange, like a city at the bottom of a well.
 - type: item
   name: Item
-  at:
-  - 94
-  - 61
+  at: [94, 61]
   item: XSPEED
 - type: event
   name: To the Meridian Mainline 32
@@ -816,36 +563,21 @@ events:
       - A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       else:
-      - script: pfm_fade_out(10)
+      - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer:
-            map: 612
-            x: 55
-            y: 36
-            dir: right
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer:
-            map: 612
-            x: 57
-            y: 61
-            dir: up
-      - script: pfm_fade_in(10)
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
+      - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
-  at:
-  - 0
-  - 32
+      var: [STORY_CHAPTER, 6]
+  at: [0, 32]
   story: ch6
 - type: event
   name: To the Meridian Mainline 33
@@ -859,36 +591,21 @@ events:
       - A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       else:
-      - script: pfm_fade_out(10)
+      - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer:
-            map: 612
-            x: 55
-            y: 36
-            dir: right
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer:
-            map: 612
-            x: 57
-            y: 61
-            dir: up
-      - script: pfm_fade_in(10)
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
+      - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
-  at:
-  - 0
-  - 33
+      var: [STORY_CHAPTER, 6]
+  at: [0, 33]
   story: ch6
 - type: event
   name: To the Meridian Mainline 34
@@ -902,36 +619,21 @@ events:
       - A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       else:
-      - script: pfm_fade_out(10)
+      - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer:
-            map: 612
-            x: 55
-            y: 36
-            dir: right
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer:
-            map: 612
-            x: 57
-            y: 61
-            dir: up
-      - script: pfm_fade_in(10)
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
+      - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
-  at:
-  - 0
-  - 34
+      var: [STORY_CHAPTER, 6]
+  at: [0, 34]
   story: ch6
 - type: event
   name: To the Meridian Mainline 35
@@ -945,36 +647,21 @@ events:
       - A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       else:
-      - script: pfm_fade_out(10)
+      - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer:
-            map: 612
-            x: 55
-            y: 36
-            dir: right
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer:
-            map: 612
-            x: 57
-            y: 61
-            dir: up
-      - script: pfm_fade_in(10)
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
+      - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
-  at:
-  - 0
-  - 35
+      var: [STORY_CHAPTER, 6]
+  at: [0, 35]
   story: ch6
 - type: event
   name: To the Meridian Mainline 36
@@ -988,36 +675,21 @@ events:
       - A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       else:
-      - script: pfm_fade_out(10)
+      - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer:
-            map: 612
-            x: 55
-            y: 36
-            dir: right
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer:
-            map: 612
-            x: 57
-            y: 61
-            dir: up
-      - script: pfm_fade_in(10)
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
+      - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
-  at:
-  - 0
-  - 36
+      var: [STORY_CHAPTER, 6]
+  at: [0, 36]
   story: ch6
 - type: event
   name: To the Meridian Mainline 37
@@ -1031,141 +703,97 @@ events:
       - A girl with a hatbox was asking after you. Down at the Lowlight, at the stairs.
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       else:
-      - script: pfm_fade_out(10)
+      - {script: pfm_fade_out(10)}
       - if: $game_variables[126] == 1
         then:
-        - transfer:
-            map: 612
-            x: 55
-            y: 36
-            dir: right
+        - transfer: {map: 612, x: 55, y: 36, dir: right}
         else:
-        - transfer:
-            map: 612
-            x: 57
-            y: 61
-            dir: up
-      - script: pfm_fade_in(10)
+        - transfer: {map: 612, x: 57, y: 61, dir: up}
+      - {script: pfm_fade_in(10)}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
-  at:
-  - 0
-  - 37
+      var: [STORY_CHAPTER, 6]
+  at: [0, 37]
   story: ch6
 - type: event
   name: 'Quest: Product Recall'
-  at:
-  - 48
-  - 36
+  at: [48, 36]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_ZE_ROTOM_RECALL)
+    - {script: 'pf_trial_talk(:TRIAL_ZE_ROTOM_RECALL)'}
 - type: event
   name: 'Quest: Tape & Lens'
-  at:
-  - 47
-  - 35
+  at: [47, 35]
   pages:
-  - graphic:
-      sprite: ROOK
-      dir: down
+  - graphic: {sprite: ROOK, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_CB_ROOK_TAMSIN_1)
+    - {script: 'pf_trial_talk(:TRIAL_CB_ROOK_TAMSIN_1)'}
 - type: event
   name: 'Quest: Static Fetch'
-  at:
-  - 49
-  - 35
+  at: [49, 35]
   pages:
-  - graphic:
-      sprite: NPC 05
-      dir: down
+  - graphic: {sprite: NPC 05, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_PD_DEX_YAMPER_SPARK)
+    - {script: 'pf_trial_talk(:TRIAL_PD_DEX_YAMPER_SPARK)'}
 - type: event
   name: 'Quest: Off the Air'
-  at:
-  - 49
-  - 37
+  at: [49, 37]
   pages:
-  - graphic:
-      sprite: TAMSIN
-      dir: down
+  - graphic: {sprite: TAMSIN, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_CB_ROOK_TAMSIN_2)
+    - {script: 'pf_trial_talk(:TRIAL_CB_ROOK_TAMSIN_2)'}
 - type: event
   name: 'Quest: Living Lighthouses'
-  at:
-  - 46
-  - 34
+  at: [46, 34]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_SQ_GRID_AMPHAROS)
+    - {script: 'pf_trial_talk(:TRIAL_SQ_GRID_AMPHAROS)'}
 - type: event
   name: 'Quest: Tangled Polarity'
-  at:
-  - 48
-  - 34
+  at: [48, 34]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_PD_MAGNEMITE_OUTAGE)
+    - {script: 'pf_trial_talk(:TRIAL_PD_MAGNEMITE_OUTAGE)'}
 - type: npc
   name: Familiar Face ilsa
-  at:
-  - 52
-  - 36
+  at: [52, 36]
   sprite: ILSA
   dir: down
   commands:
   - if: Prismfall::FamiliarFaces.met?(:ilsa)
-    then:
-    - Still quiet. Thank you.
+    then: [Still quiet. Thank you.]
     else:
     - It's so loud here. Not the trains. The thinking.
     - You're quiet, though. Like a room with the door shut. ...Sorry. That's a strange thing to say.
-    - script: Prismfall::FamiliarFaces.meet(:ilsa)
+    - {script: 'Prismfall::FamiliarFaces.meet(:ilsa)'}
   story: familiar_faces_ilsa
 - type: event
   name: RB Gym gate
-  at:
-  - 14
-  - 23
+  at: [14, 23]
   pages:
   - commands:
     - Rook's up at the Lumen Spire for the Exhibition preview! Circuit Gym's locked till he's back.
-    - script: pfm_set(:rb_ch4_gym_shut)
-    - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+    - {script: 'pfm_set(:rb_ch4_gym_shut)'}
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
     move: fixed
     through: true
@@ -1173,64 +801,35 @@ events:
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 1
+      var: [RB_CH4_STEP, 1]
     through: true
   story: reboot_ch4
 - type: event
   name: RB Blackout
-  at:
-  - 1
-  - 1
+  at: [1, 1]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 12
-    - wait: 12
-    - transfer:
-        map: 180
-        x: 46
-        y: 30
-        dir: up
-    - wait: 6
-    - tone:
-      - -30
-      - -30
-      - -10
-      - 10
-      - 16
-    - wait: 20
-    - se: PC close
-    - tone:
-      - -50
-      - -50
-      - -38
-      - 20
-      - 8
-    - wait: 16
-    - se: PC close
-    - tone:
-      - -82
-      - -82
-      - -60
-      - 28
-      - 12
-    - wait: 12
-    - se: Cries/MAGNEMITE
+    - tone: [-255, -255, -255, 0, 12]
+    - {wait: 12}
+    - transfer: {map: 180, x: 46, y: 30, dir: up}
+    - {wait: 6}
+    - tone: [-30, -30, -10, 10, 16]
+    - {wait: 20}
+    - {se: PC close}
+    - tone: [-50, -50, -38, 20, 8]
+    - {wait: 16}
+    - {se: PC close}
+    - tone: [-82, -82, -60, 28, 12]
+    - {wait: 12}
+    - {se: Cries/MAGNEMITE}
     - 'Mina: Reid! The lights—something''s shaking under the street!'
     - '\pf[ROOK,angry]Rook: Everybody off the tram tracks! Someone just tripped the deep-vault breakers under the Spire!'
     - '\pf[TESSA,shocked]Tessa: ...The Lumen Exhibition pull.'
     - '\pf[MILA,angry]Mila: Wait—you knew?! Never mind, half the square''s boxed in by panicked Electric-types!'
-    - '\pf[ROOK,serious]Rook: Listen tight! That breach isn''t a grid fault—somebody''s cutting straight into Plate Vault
-      952!'
+    - '\pf[ROOK,serious]Rook: Listen tight! That breach isn''t a grid fault—somebody''s cutting straight into Plate Vault 952!'
     - 'Rook: Mila, Tessa—can you hold the east alley so civilians get clear of the sparking wilds?'
     - '\pf[MILA,serious]Mila: Count on it! Come on, Mudsdale—nobody gets left behind in this dark!'
     - '\pf[TESSA,serious]Tessa: Right behind you. Watch the west fountain, Reid!'
@@ -1241,7 +840,7 @@ events:
         - right
         - right
         - right
-        - opacity: 0
+        - {opacity: 0}
         wait: false
     - move:
         who: RB Tessa (night)
@@ -1250,16 +849,13 @@ events:
         - right
         - right
         - right
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - '\pf[ROOK,serious]Rook: I need ONE trainer down in Plate Vault 952 with me right now—and ONE holding Mina''s side of
-      the square!'
+    - '\pf[ROOK,serious]Rook: I need ONE trainer down in Plate Vault 952 with me right now—and ONE holding Mina''s side of the square!'
     - '\pf[REID,serious]Reid: You call it, \PN! Whichever post you don''t take, I''ve got covered!'
-    - choices:
-      - Hold Mina's square with the civilians.
-      - Rush Plate Vault 952 with Rook.
+    - choices: [Hold Mina's square with the civilians., Rush Plate Vault 952 with Rook.]
       branches:
-      - - script: pf_choose(:ch4_lumen_split, :hold_square)
+      - - {script: 'pf_choose(:ch4_lumen_split, :hold_square)'}
         - '\pf[REID,serious]Reid: Got it! Stay with \PN, Mina—I''ll beat those thieves straight to the vault door!'
         - 'Mina: Reid, wait for Warden Rook! Don''t run ahead by yourself!'
         - '\pf[REID,happy]Reid: Hey—when have I ever lost a sprint? Right behind you, Rook!'
@@ -1271,9 +867,9 @@ events:
             - up
             - up
             - up
-            - opacity: 0
+            - {opacity: 0}
             wait: true
-      - - script: pf_choose(:ch4_lumen_split, :rush_vault)
+      - - {script: 'pf_choose(:ch4_lumen_split, :rush_vault)'}
         - '\pf[REID,serious]Reid: Good! Go shut ''em down with Rook—I''m not letting a single thing touch Mina or this square!'
         - 'Mina: Be careful, \PN! Bring the lights back on!'
         - '\pf[ROOK,serious]Rook: On my heel, \PN! Service lift''s still running on backup cells—MOVE!'
@@ -1286,51 +882,36 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - RB_CH4_STEP
-      - 3
+    - var: [RB_CH4_STEP, 3]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 2
+      var: [RB_CH4_STEP, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 3
+      var: [RB_CH4_STEP, 3]
   story: reboot_ch4
 - type: event
   name: RB Night tone
-  at:
-  - 2
-  - 1
+  at: [2, 1]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'
-    - tone:
-      - -82
-      - -82
-      - -60
-      - 28
-      - 12
-    - wait: 200
+    - {comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'}
+    - tone: [-82, -82, -60, 28, 12]
+    - {wait: 200}
     trigger: parallel
     move: fixed
   story: reboot_ch4
 - type: event
   name: RB Reid (night)
-  at:
-  - 46
-  - 27
+  at: [46, 27]
   pages:
   - commands: []
     trigger: action
@@ -1338,26 +919,18 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: REID
-      dir: down
+    graphic: {sprite: REID, dir: down}
     cond:
-      var:
-      - RB_CH4_STEP
-      - 2
+      var: [RB_CH4_STEP, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 3
+      var: [RB_CH4_STEP, 3]
   story: reboot_ch4
 - type: event
   name: RB Mina (night)
-  at:
-  - 45
-  - 27
+  at: [45, 27]
   pages:
   - commands: []
     trigger: action
@@ -1365,26 +938,18 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: MINA
-      dir: down
+    graphic: {sprite: MINA, dir: down}
     cond:
-      var:
-      - RB_CH4_STEP
-      - 2
+      var: [RB_CH4_STEP, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 3
+      var: [RB_CH4_STEP, 3]
   story: reboot_ch4
 - type: event
   name: RB Tessa (night)
-  at:
-  - 48
-  - 27
+  at: [48, 27]
   pages:
   - commands: []
     trigger: action
@@ -1392,26 +957,18 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: TESSA
-      dir: left
+    graphic: {sprite: TESSA, dir: left}
     cond:
-      var:
-      - RB_CH4_STEP
-      - 2
+      var: [RB_CH4_STEP, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 3
+      var: [RB_CH4_STEP, 3]
   story: reboot_ch4
 - type: event
   name: RB Mila (night)
-  at:
-  - 49
-  - 26
+  at: [49, 26]
   pages:
   - commands: []
     trigger: action
@@ -1419,26 +976,18 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: MILA
-      dir: left
+    graphic: {sprite: MILA, dir: left}
     cond:
-      var:
-      - RB_CH4_STEP
-      - 2
+      var: [RB_CH4_STEP, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 3
+      var: [RB_CH4_STEP, 3]
   story: reboot_ch4
 - type: event
   name: RB Rook (night)
-  at:
-  - 47
-  - 24
+  at: [47, 24]
   pages:
   - commands: []
     trigger: action
@@ -1446,48 +995,36 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: ROOK
-      dir: down
+    graphic: {sprite: ROOK, dir: down}
     cond:
-      var:
-      - RB_CH4_STEP
-      - 2
+      var: [RB_CH4_STEP, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 3
+      var: [RB_CH4_STEP, 3]
   story: reboot_ch4
 - type: event
   name: RB League Field Medic
-  at:
-  - 48
-  - 26
+  at: [48, 26]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'
+    - {comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'}
     - 'League Field Medic: Grid''s down across the whole Concourse—don''t try walking into trouble with tired partners!'
     - 'League Field Medic: Hold still two seconds. Let me get your whole team back to full strength.'
-    - se: Heal
-    - heal: true
+    - {se: Heal}
+    - {heal: true}
     - 'League Field Medic: All patched up. Stay sharp out there!'
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 26
-      dir: down
+    graphic: {sprite: NPC 26, dir: down}
   story: reboot_ch4
 - type: event
   name: RB Spire lift
-  at:
-  - 85
-  - 13
+  at: [85, 13]
   pages:
   - commands: []
     trigger: action
@@ -1498,103 +1035,81 @@ events:
       then:
       - if: pf_chose?(:ch4_lumen_split, :hold_square)
         then:
-        - se: Anim/Thunderbolt
+        - {se: Anim/Thunderbolt}
         - '\pf[ROOK,angry]Rook: \PN! Reid went through the vault hatch alone! Get down here NOW!'
-      - se: Door enter
-      - tone:
-        - -255
-        - -255
-        - -255
-        - 0
-        - 20
-      - wait: 24
-      - transfer:
-          map: 952
-          x: 12
-          y: 17
-          dir: up
+      - {se: Door enter}
+      - tone: [-255, -255, -255, 0, 20]
+      - {wait: 24}
+      - transfer: {map: 952, x: 12, y: 17, dir: up}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 3
+      var: [RB_CH4_STEP, 3]
     through: true
   story: reboot_ch4
 - type: event
   name: RB Dark doors 1
-  at:
-  - 25
-  - 46
+  at: [25, 46]
   pages:
   - commands: []
     trigger: action
     move: fixed
     through: true
   - commands:
-    - comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'
+    - {comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'}
     - if: '!pfm?(:sq18_arcade_rotom_done)'
       then:
       - Power's out — the doors won't budge! A League Field Medic is healing teams out on the Concourse.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
     move: fixed
     through: true
   story: reboot_ch4
 - type: event
   name: RB Dark doors 2
-  at:
-  - 40
-  - 46
+  at: [40, 46]
   pages:
   - commands: []
     trigger: action
     move: fixed
     through: true
   - commands:
-    - comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'
+    - {comment: 'Condition: var(153) >= 2 && !map_flag(:rb_ch4_night_over)'}
     - if: '!pfm?(:sq18_arcade_rotom_done)'
       then:
       - Power's out — the doors won't budge! A League Field Medic is healing teams out on the Concourse.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
     move: fixed
     through: true
   story: reboot_ch4
 - type: event
   name: RB Reid swept (square)
-  at:
-  - 3
-  - 1
+  at: [3, 1]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square) && choice(:ch4_lumen_split) == :rush_vault'
+    - {comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square) && choice(:ch4_lumen_split) == :rush_vault'}
     - if: '!pfm?(:rb_ch4_square)'
       then:
-      - tone:
-        - -82
-        - -82
-        - -60
-        - 28
-        - 0
-      - wait: 10
-      - se: Anim/Thunderbolt
+      - tone: [-82, -82, -60, 28, 0]
+      - {wait: 10}
+      - {se: Anim/Thunderbolt}
       - '\pf[REID,angry]Reid: Stop right there! You''re not walking through this square with Lumen''s power!'
       - 'Mina: Reid—wait for \PN and Warden Rook!'
       - '\pf[REID,serious]Reid: Stay behind me, Mina! I promised I''d hold this post!'
       - '\pf[ILANA,neutral]Ilana: Move aside, child. You are out of your depth.'
-      - se: Battle recall
-      - wait: 18
-      - se: Battle recall
-      - wait: 18
-      - se: Battle recall
+      - {se: Battle recall}
+      - {wait: 18}
+      - {se: Battle recall}
+      - {wait: 18}
+      - {se: Battle recall}
       - 'Mina: Reid—stop, please! Stoutland can''t stand up—!'
       - '\pf[REID,panic]Reid: ...No. No, I''m—I had four badges'' worth of training—how did I not even take ONE—?!'
       - '\pf[ILANA,neutral]Ilana: You stood in the doorway. That''s all it took.'
-      - se: Cries/MILOTIC
+      - {se: Cries/MILOTIC}
       - move:
           who: RB Ilana (square)
           route:
@@ -1602,97 +1117,73 @@ events:
           - left
           - left
           - left
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - script: pfm_set(:rb_ch4_square)
-      - script: $game_map.need_refresh = true
-      - tone:
-        - -255
-        - -255
-        - -255
-        - 0
-        - 20
-      - wait: 24
-      - script: pfm_set(:rb_ch4_night_over)
-      - transfer:
-          map: 182
-          x: 12
-          y: 15
-          dir: up
+      - {script: 'pfm_set(:rb_ch4_square)'}
+      - {script: $game_map.need_refresh = true}
+      - tone: [-255, -255, -255, 0, 20]
+      - {wait: 24}
+      - {script: 'pfm_set(:rb_ch4_night_over)'}
+      - transfer: {map: 182, x: 12, y: 15, dir: up}
     trigger: autorun
     move: fixed
   story: reboot_ch4
 - type: event
   name: RB Reid (square)
-  at:
-  - 46
-  - 27
+  at: [46, 27]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square)'
+    - {comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: REID
-      dir: up
+    graphic: {sprite: REID, dir: up}
   story: reboot_ch4
 - type: event
   name: RB Mina (square)
-  at:
-  - 45
-  - 27
+  at: [45, 27]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square)'
+    - {comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: MINA
-      dir: up
+    graphic: {sprite: MINA, dir: up}
   story: reboot_ch4
 - type: event
   name: RB Ilana (square)
-  at:
-  - 46
-  - 25
+  at: [46, 25]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square)'
+    - {comment: 'Condition: map_flag(:rb_ch4_vault) && !map_flag(:rb_ch4_square)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: ILANA
-      dir: down
+    graphic: {sprite: ILANA, dir: down}
   story: reboot_ch4
 - type: event
   name: RB Morning after
-  at:
-  - 4
-  - 1
+  at: [4, 1]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:rb_ch4_reid_bench)'
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
     - if: $game_variables[153] < 4
       then:
-      - wait: 10
+      - {wait: 10}
       - '\pf[ROMAN,deadpan]Roman: Four rookies and a Gym Leader, and two thieves still walked out with what they came for.'
       - 'Roman: Don''t look at me like that. I''m not blaming you for being weak—you''re four badges in.'
       - '\pf[ROMAN,neutral]Roman: I''m blaming whoever told your friend inside that enthusiasm beats preparation.'
       - 'Roman: Roman. Heading west onto the Brass Road toward Duneholt.'
-      - '\pf[ROMAN,smug]Roman: If you''re still walking this circuit next week, \PN, don''t bring speeches. Bring six real
-        Pokémon.'
+      - '\pf[ROMAN,smug]Roman: If you''re still walking this circuit next week, \PN, don''t bring speeches. Bring six real Pokémon.'
       - move:
           who: RB Roman
           route:
@@ -1702,14 +1193,14 @@ events:
           - left
           - left
           - left
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - se: Fly
-      - wait: 20
+      - {se: Fly}
+      - {wait: 20}
       - move:
           who: RB Orin (airship)
           route:
-          - opacity: 255
+          - {opacity: 255}
           wait: true
       - '\pf[ORIN,neutral]Orin: Warden Rook. Citizens of Lumen. Our generators are wired to every clinic and housing block.'
       - 'Orin: Last night proves one hard truth: Velmora''s old sanctuaries can no longer sit unguarded.'
@@ -1717,363 +1208,273 @@ events:
       - 'Orin: No city in Velmora should ever wake up in the dark again.'
       - '\pf[MILA,neutral]Mila: ...Well. At least somebody in Crownhaven actually showed up with real lamps instead of letters.'
       - if: pf_chose?(:tessa_ch2, :ledger)
-        then:
-        - '\pf[TESSA,shocked]Tessa: ...\PN. Look at the crate beside his boot.'
-        - 'Tessa: Same Directorate wax crest. Same ink stamp as the resonance cages in Gossamer Wood.'
-        - '\pf[TESSA,serious]Tessa: The man handing out emergency lamps is the exact man who paid to steal the Zap Plate.'
+        then: ['\pf[TESSA,shocked]Tessa: ...\PN. Look at the crate beside his boot.', 'Tessa: Same Directorate wax crest. Same ink stamp as the resonance cages in
+            Gossamer Wood.', '\pf[TESSA,serious]Tessa: The man handing out emergency lamps is the exact man who paid to steal the Zap Plate.']
         else:
-        - se: Cries/MILOTIC
+        - {se: Cries/MILOTIC}
         - '\pf[TESSA,shocked]Tessa: ...\PN. Don''t move. Look at the ramp.'
         - 'Tessa: That Milotic—that''s the exact Pokémon that threw up the mist in Gossamer Wood when Vex ambushed me.'
-        - '\pf[TESSA,serious]Tessa: The woman who tore Reid apart last night just stepped off Director Orin Vey''s relief
-          ship.'
+        - '\pf[TESSA,serious]Tessa: The woman who tore Reid apart last night just stepped off Director Orin Vey''s relief ship.'
       - '\pf[TESSA,serious]Tessa: Say nothing out loud—half this square is cheering for him right now.'
       - 'Tessa: Nobody''s going to believe four rookies without proof that holds up in Crownhaven.'
       - '\pf[TESSA,neutral]Tessa: Next road west leads to Duneholt—where those strange Unown rubbings point.'
       - 'Tessa: We keep climbing, find out why Orin''s pulling these Plates, and refuse to let him write the ending.'
-      - var:
-        - RB_CH4_STEP
-        - 4
-      - tone:
-        - -255
-        - -255
-        - -255
-        - 0
-        - 20
-      - wait: 24
-      - script: pfm_card(:PF_RB_ACT1_END, "END OF ACT I", "Before the Ice Breaks")
-      - var:
-        - STORY_ACT
-        - 2
-      - var:
-        - STORY_CHAPTER
-        - 5
-      - tone:
-        - 0
-        - 0
-        - 0
-        - 0
-        - 30
+      - var: [RB_CH4_STEP, 4]
+      - tone: [-255, -255, -255, 0, 20]
+      - {wait: 24}
+      - {script: 'pfm_card(:PF_RB_ACT1_END, "END OF ACT I", "Before the Ice Breaks")'}
+      - var: [STORY_ACT, 2]
+      - var: [STORY_CHAPTER, 5]
+      - tone: [0, 0, 0, 0, 30]
     trigger: autorun
     move: fixed
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 4
+      var: [RB_CH4_STEP, 4]
   story: reboot_ch4
 - type: event
   name: RB Roman
-  at:
-  - 28
-  - 46
+  at: [28, 46]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:rb_ch4_reid_bench)'
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: ROMAN
-      dir: left
+    graphic: {sprite: ROMAN, dir: left}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 4
+      var: [RB_CH4_STEP, 4]
   story: reboot_ch4
 - type: event
   name: RB Orin (airship)
-  at:
-  - 24
-  - 48
+  at: [24, 48]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:rb_ch4_reid_bench)'
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: ORIN
-      dir: up
-      opacity: 0
+    graphic: {sprite: ORIN, dir: up, opacity: 0}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 4
+      var: [RB_CH4_STEP, 4]
   story: reboot_ch4
 - type: event
   name: RB Tessa (morning)
-  at:
-  - 23
-  - 46
+  at: [23, 46]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:rb_ch4_reid_bench)'
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: TESSA
-      dir: right
+    graphic: {sprite: TESSA, dir: right}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 4
+      var: [RB_CH4_STEP, 4]
   story: reboot_ch4
 - type: event
   name: RB Mila (morning)
-  at:
-  - 27
-  - 47
+  at: [27, 47]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:rb_ch4_reid_bench)'
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: MILA
-      dir: left
+    graphic: {sprite: MILA, dir: left}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH4_STEP
-      - 4
+      var: [RB_CH4_STEP, 4]
   story: reboot_ch4
 - type: event
   name: RB To the Meridian Mainline 32
-  at:
-  - 0
-  - 32
+  at: [0, 32]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - se: Door exit
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 10
-    - wait: 10
-    - transfer:
-        map: 612
-        x: 55
-        y: 36
-        dir: up
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 10
+    - {se: Door exit}
+    - tone: [-255, -255, -255, 0, 10]
+    - {wait: 10}
+    - transfer: {map: 612, x: 55, y: 36, dir: up}
+    - tone: [0, 0, 0, 0, 10]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 5
+      var: [STORY_CHAPTER, 5]
   story: reboot_ch4
 - type: event
   name: RB To the Meridian Mainline 33
-  at:
-  - 0
-  - 33
+  at: [0, 33]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - se: Door exit
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 10
-    - wait: 10
-    - transfer:
-        map: 612
-        x: 55
-        y: 36
-        dir: up
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 10
+    - {se: Door exit}
+    - tone: [-255, -255, -255, 0, 10]
+    - {wait: 10}
+    - transfer: {map: 612, x: 55, y: 36, dir: up}
+    - tone: [0, 0, 0, 0, 10]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 5
+      var: [STORY_CHAPTER, 5]
   story: reboot_ch4
 - type: event
   name: RB To the Meridian Mainline 34
-  at:
-  - 0
-  - 34
+  at: [0, 34]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - se: Door exit
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 10
-    - wait: 10
-    - transfer:
-        map: 612
-        x: 55
-        y: 36
-        dir: up
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 10
+    - {se: Door exit}
+    - tone: [-255, -255, -255, 0, 10]
+    - {wait: 10}
+    - transfer: {map: 612, x: 55, y: 36, dir: up}
+    - tone: [0, 0, 0, 0, 10]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 5
+      var: [STORY_CHAPTER, 5]
   story: reboot_ch4
 - type: event
   name: RB To the Meridian Mainline 35
-  at:
-  - 0
-  - 35
+  at: [0, 35]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - se: Door exit
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 10
-    - wait: 10
-    - transfer:
-        map: 612
-        x: 55
-        y: 36
-        dir: up
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 10
+    - {se: Door exit}
+    - tone: [-255, -255, -255, 0, 10]
+    - {wait: 10}
+    - transfer: {map: 612, x: 55, y: 36, dir: up}
+    - tone: [0, 0, 0, 0, 10]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 5
+      var: [STORY_CHAPTER, 5]
   story: reboot_ch4
 - type: event
   name: RB To the Meridian Mainline 36
-  at:
-  - 0
-  - 36
+  at: [0, 36]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - se: Door exit
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 10
-    - wait: 10
-    - transfer:
-        map: 612
-        x: 55
-        y: 36
-        dir: up
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 10
+    - {se: Door exit}
+    - tone: [-255, -255, -255, 0, 10]
+    - {wait: 10}
+    - transfer: {map: 612, x: 55, y: 36, dir: up}
+    - tone: [0, 0, 0, 0, 10]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 5
+      var: [STORY_CHAPTER, 5]
   story: reboot_ch4
 - type: event
   name: RB To the Meridian Mainline 37
-  at:
-  - 0
-  - 37
+  at: [0, 37]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - se: Door exit
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 10
-    - wait: 10
-    - transfer:
-        map: 612
-        x: 55
-        y: 36
-        dir: up
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 10
+    - {se: Door exit}
+    - tone: [-255, -255, -255, 0, 10]
+    - {wait: 10}
+    - transfer: {map: 612, x: 55, y: 36, dir: up}
+    - tone: [0, 0, 0, 0, 10]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 5
+      var: [STORY_CHAPTER, 5]
   story: reboot_ch4
+- type: event
+  name: Skyport steps 73
+  at: [73, 0]
+  pages:
+  - commands:
+    - if: $game_variables[102] >= 6
+      then:
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 196\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
+          \ = 33\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      else:
+      - 'Directorate Security: Skyport Terrace is ticketed passengers only today. Director Orin''s airship is docking for the Exhibition.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Skyport steps 74
+  at: [74, 0]
+  pages:
+  - commands:
+    - if: $game_variables[102] >= 6
+      then:
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 196\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
+          \ = 33\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      else:
+      - 'Directorate Security: Skyport Terrace is ticketed passengers only today. Director Orin''s airship is docking for the Exhibition.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Skyport steps 75
+  at: [75, 0]
+  pages:
+  - commands:
+    - if: $game_variables[102] >= 6
+      then:
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 196\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
+          \ = 33\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      else:
+      - 'Directorate Security: Skyport Terrace is ticketed passengers only today. Director Orin''s airship is docking for the Exhibition.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Skyport steps 76
+  at: [76, 0]
+  pages:
+  - commands:
+    - if: $game_variables[102] >= 6
+      then:
+      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 196\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
+          \ = 33\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      else:
+      - 'Directorate Security: Skyport Terrace is ticketed passengers only today. Director Orin''s airship is docking for the Exhibition.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes

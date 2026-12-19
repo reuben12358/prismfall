@@ -17,31 +17,91 @@ biome: volcanic
 rubric: true
 tileset: 61
 events:
-- type: warp
+- type: event
   name: East to Cindervault Caldera Gate 1
   at: [119, 34]
-  to: {map: 243, x: 2, y: 14, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - if: pfm?(:door_ashmarch_from_forge)
+      then:
+      - {script: 'pfm_set(:door_ashmarch_from_forge, false)'}
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 240\n  $game_temp.player_new_x = 3\n  $game_temp.player_new_y\
+          \ = 24\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+      else:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 243\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 14\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East to Cindervault Caldera Gate 2
   at: [119, 35]
-  to: {map: 243, x: 2, y: 14, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - if: pfm?(:door_ashmarch_from_forge)
+      then:
+      - {script: 'pfm_set(:door_ashmarch_from_forge, false)'}
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 240\n  $game_temp.player_new_x = 3\n  $game_temp.player_new_y\
+          \ = 24\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+      else:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 243\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 14\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East to Cindervault Caldera Gate 3
   at: [119, 36]
-  to: {map: 243, x: 2, y: 14, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - if: pfm?(:door_ashmarch_from_forge)
+      then:
+      - {script: 'pfm_set(:door_ashmarch_from_forge, false)'}
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 240\n  $game_temp.player_new_x = 3\n  $game_temp.player_new_y\
+          \ = 24\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+      else:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 243\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 14\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East to Cindervault Caldera Gate 4
   at: [119, 37]
-  to: {map: 243, x: 2, y: 14, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - if: pfm?(:door_ashmarch_from_forge)
+      then:
+      - {script: 'pfm_set(:door_ashmarch_from_forge, false)'}
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 240\n  $game_temp.player_new_x = 3\n  $game_temp.player_new_y\
+          \ = 24\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+      else:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 243\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 14\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East to Cindervault Caldera Gate 5
   at: [119, 38]
-  to: {map: 243, x: 2, y: 14, dir: right}
-  se: Door exit
+  pages:
+  - commands:
+    - if: pfm?(:door_ashmarch_from_forge)
+      then:
+      - {script: 'pfm_set(:door_ashmarch_from_forge, false)'}
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 240\n  $game_temp.player_new_x = 3\n  $game_temp.player_new_y\
+          \ = 24\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+      else:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 243\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 14\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
 - type: warp
   name: West to The Ironway 1
   at: [0, 34]

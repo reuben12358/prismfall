@@ -333,4 +333,16 @@ events:
     through: true
   at: [48, 31]
   story: ch19
+- type: warp
+  name: To Pilgrim Pass 1 (wide 0,12)
+  at: [0, 12]
+  to: {map: 880, x: 108, y: 49, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: To Pilgrim Pass 1 (wide 0,13)
+  at: [0, 13]
+  to: {map: 880, x: 108, y: 49, dir: left}
+  se: Door exit
+  story: door_fixes
 raw: data/raw/892.npy

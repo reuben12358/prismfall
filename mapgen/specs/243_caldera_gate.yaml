@@ -148,6 +148,7 @@ events:
   pages:
   - trigger: touch
     commands:
+    - {script: 'pfm_set(:door_ashmarch_from_forge, false)'}
     - if: pbRgssExists?("Data/Map660.rxdata")
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
@@ -159,12 +160,14 @@ events:
           route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       - 'West Pass is barred while the bells ring. Say true: I don''t like it either.'
+  story: door_fixes
 - type: event
   name: To The Ashmarch
   at: [1, 14]
   pages:
   - trigger: touch
     commands:
+    - {script: 'pfm_set(:door_ashmarch_from_forge, false)'}
     - if: pbRgssExists?("Data/Map660.rxdata")
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
@@ -176,12 +179,14 @@ events:
           route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       - 'West Pass is barred while the bells ring. Say true: I don''t like it either.'
+  story: door_fixes
 - type: event
   name: To The Ashmarch
   at: [1, 15]
   pages:
   - trigger: touch
     commands:
+    - {script: 'pfm_set(:door_ashmarch_from_forge, false)'}
     - if: pbRgssExists?("Data/Map660.rxdata")
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 660\n  $game_temp.player_new_x = 118\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
@@ -193,6 +198,7 @@ events:
           route: [dir_fix_on, backward, dir_fix_off]
           wait: true
       - 'West Pass is barred while the bells ring. Say true: I don''t like it either.'
+  story: door_fixes
 - type: event
   name: Gate Smith
   at: [15, 12]

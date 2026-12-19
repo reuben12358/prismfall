@@ -366,3 +366,15 @@ events:
     move: fixed
     graphic: {sprite: ROOK, dir: up}
   story: reboot_ch4
+- type: warp
+  name: Up to the lifts (wide 11,18)
+  at: [11, 18]
+  to: {map: 951, x: 10, y: 14, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Up to the lifts (wide 13,18)
+  at: [13, 18]
+  to: {map: 951, x: 10, y: 14, dir: up}
+  se: Door exit
+  story: door_fixes

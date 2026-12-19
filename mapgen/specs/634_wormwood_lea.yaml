@@ -148,13 +148,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - if: pbRgssExists?("Data/Map880.rxdata")
+    - if: $game_switches[195] && $game_variables[102] < 19
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 880\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y\
-          \ = 32\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
-      else:
-      - 'Pilgrim Bridge Warden: The southern bridge toward the Pilgrim Pass is reserved for sovereign delegations until the Festival bell rings.'
+      - The pass road is shut. A chain hangs across it, sealed with the Accord's wax.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      else:
+      - if: pbRgssExists?("Data/Map880.rxdata")
+        then:
+        - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 880\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y\
+            \ = 32\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
+        else:
+        - 'Pilgrim Bridge Warden: The southern bridge toward the Pilgrim Pass is reserved for sovereign delegations until the Festival bell rings.'
+        - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: South-West to Pilgrim Pass 2
   at: [0, 41]
@@ -162,13 +168,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - if: pbRgssExists?("Data/Map880.rxdata")
+    - if: $game_switches[195] && $game_variables[102] < 19
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 880\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y\
-          \ = 32\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
-      else:
-      - 'Pilgrim Bridge Warden: The southern bridge toward the Pilgrim Pass is reserved for sovereign delegations until the Festival bell rings.'
+      - The pass road is shut. A chain hangs across it, sealed with the Accord's wax.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      else:
+      - if: pbRgssExists?("Data/Map880.rxdata")
+        then:
+        - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 880\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y\
+            \ = 32\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
+        else:
+        - 'Pilgrim Bridge Warden: The southern bridge toward the Pilgrim Pass is reserved for sovereign delegations until the Festival bell rings.'
+        - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: South-West to Pilgrim Pass 3
   at: [0, 42]
@@ -176,13 +188,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - if: pbRgssExists?("Data/Map880.rxdata")
+    - if: $game_switches[195] && $game_variables[102] < 19
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 880\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y\
-          \ = 32\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
-      else:
-      - 'Pilgrim Bridge Warden: The southern bridge toward the Pilgrim Pass is reserved for sovereign delegations until the Festival bell rings.'
+      - The pass road is shut. A chain hangs across it, sealed with the Accord's wax.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      else:
+      - if: pbRgssExists?("Data/Map880.rxdata")
+        then:
+        - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 880\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y\
+            \ = 32\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
+        else:
+        - 'Pilgrim Bridge Warden: The southern bridge toward the Pilgrim Pass is reserved for sovereign delegations until the Festival bell rings.'
+        - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: South-West to Pilgrim Pass 4
   at: [0, 43]
@@ -190,13 +208,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - if: pbRgssExists?("Data/Map880.rxdata")
+    - if: $game_switches[195] && $game_variables[102] < 19
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 880\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y\
-          \ = 32\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
-      else:
-      - 'Pilgrim Bridge Warden: The southern bridge toward the Pilgrim Pass is reserved for sovereign delegations until the Festival bell rings.'
+      - The pass road is shut. A chain hangs across it, sealed with the Accord's wax.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      else:
+      - if: pbRgssExists?("Data/Map880.rxdata")
+        then:
+        - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 880\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y\
+            \ = 32\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
+        else:
+        - 'Pilgrim Bridge Warden: The southern bridge toward the Pilgrim Pass is reserved for sovereign delegations until the Festival bell rings.'
+        - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: South-West to Pilgrim Pass 5
   at: [0, 44]
@@ -204,13 +228,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - if: pbRgssExists?("Data/Map880.rxdata")
+    - if: $game_switches[195] && $game_variables[102] < 19
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 880\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y\
-          \ = 32\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
-      else:
-      - 'Pilgrim Bridge Warden: The southern bridge toward the Pilgrim Pass is reserved for sovereign delegations until the Festival bell rings.'
+      - The pass road is shut. A chain hangs across it, sealed with the Accord's wax.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      else:
+      - if: pbRgssExists?("Data/Map880.rxdata")
+        then:
+        - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 880\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y\
+            \ = 32\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
+        else:
+        - 'Pilgrim Bridge Warden: The southern bridge toward the Pilgrim Pass is reserved for sovereign delegations until the Festival bell rings.'
+        - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: Wormwood Still-Keeper
   at: [18, 14]

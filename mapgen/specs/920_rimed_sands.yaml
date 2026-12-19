@@ -829,3 +829,21 @@ events:
       var: [RB_CH18_STEP, 4]
     through: true
   story: reboot_ch18
+- type: warp
+  name: West Road to Skaldfast 1
+  at: [0, 13]
+  to: {map: 921, x: 77, y: 35, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West Road to Skaldfast 2
+  at: [0, 14]
+  to: {map: 921, x: 77, y: 35, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West Road to Skaldfast 3
+  at: [0, 15]
+  to: {map: 921, x: 77, y: 35, dir: left}
+  se: Door exit
+  story: door_fixes

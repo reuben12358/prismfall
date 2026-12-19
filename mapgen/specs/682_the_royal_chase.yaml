@@ -560,4 +560,34 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_EL_GERALD)'}
+- type: warp
+  name: East Back-Fence Gate to Briarway Hedge 4 (wide 83,16)
+  at: [83, 16]
+  to: {map: 693, x: 12, y: 25, dir: right}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: East Back-Fence Gate to Briarway Hedge 4 (wide 83,17)
+  at: [83, 17]
+  to: {map: 693, x: 12, y: 25, dir: right}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: East Back-Fence Gate to Briarway Hedge 4 (wide 83,18)
+  at: [83, 18]
+  to: {map: 693, x: 12, y: 25, dir: right}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: East Back-Fence Gate to Briarway Hedge 4 (wide 83,19)
+  at: [83, 19]
+  to: {map: 693, x: 12, y: 25, dir: right}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: East Back-Fence Gate to Briarway Hedge 4 (wide 83,20)
+  at: [83, 20]
+  to: {map: 693, x: 12, y: 25, dir: right}
+  se: Door exit
+  story: door_fixes
 raw: data/raw/682.npy

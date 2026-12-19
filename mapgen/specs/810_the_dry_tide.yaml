@@ -259,4 +259,142 @@ events:
     through: true
   at: [38, 0]
   story: ch14
+- type: warp
+  name: West Gate to Bone-Carters Camp 1 (wide 0,23)
+  at: [0, 23]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 1 (wide 0,24)
+  at: [0, 24]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 1 (wide 0,25)
+  at: [0, 25]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 1 (wide 0,26)
+  at: [0, 26]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 1 (wide 0,27)
+  at: [0, 27]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,33)
+  at: [0, 33]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,34)
+  at: [0, 34]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,35)
+  at: [0, 35]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,36)
+  at: [0, 36]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,37)
+  at: [0, 37]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,38)
+  at: [0, 38]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,39)
+  at: [0, 39]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,40)
+  at: [0, 40]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,41)
+  at: [0, 41]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,42)
+  at: [0, 42]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,43)
+  at: [0, 43]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,44)
+  at: [0, 44]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,45)
+  at: [0, 45]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,46)
+  at: [0, 46]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,47)
+  at: [0, 47]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,48)
+  at: [0, 48]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,49)
+  at: [0, 49]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: West Gate to Bone-Carters Camp 5 (wide 0,50)
+  at: [0, 50]
+  to: {map: 930, x: 42, y: 17, dir: left}
+  se: Door enter
+  story: door_fixes
 raw: data/raw/810.npy

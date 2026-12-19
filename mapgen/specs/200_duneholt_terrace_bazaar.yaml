@@ -137,14 +137,20 @@ events:
   - trigger: touch
     through: true
     commands:
-    - if: pbRgssExists?("Data/Map810.rxdata")
+    - if: $game_switches[195] && $game_variables[102] < 14
       then:
-      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 810\n  $game_temp.player_new_x = 40\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
-          \ = 4\n  $scene.transfer_player\nend"}
+      - The west gate is barred. Sand has drifted knee-deep against it.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
-      - {script: 'pbSEPlay("Door slide", 80, 60)'}
-      - West Gate's barred while the dust-devils are out on the Dry Tide.
+      - if: pbRgssExists?("Data/Map810.rxdata")
+        then:
+        - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 810\n  $game_temp.player_new_x = 93\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
+            \ = 4\n  $scene.transfer_player\nend"}
+        else:
+        - {script: 'pbSEPlay("Door slide", 80, 60)'}
+        - West Gate's barred while the dust-devils are out on the Dry Tide.
   fixed: true
+  story: door_fixes
 - type: event
   name: West to Dry Tide
   at: [0, 21]
@@ -152,14 +158,20 @@ events:
   - trigger: touch
     through: true
     commands:
-    - if: pbRgssExists?("Data/Map810.rxdata")
+    - if: $game_switches[195] && $game_variables[102] < 14
       then:
-      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 810\n  $game_temp.player_new_x = 40\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
-          \ = 4\n  $scene.transfer_player\nend"}
+      - The west gate is barred. Sand has drifted knee-deep against it.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
-      - {script: 'pbSEPlay("Door slide", 80, 60)'}
-      - West Gate's barred while the dust-devils are out on the Dry Tide.
+      - if: pbRgssExists?("Data/Map810.rxdata")
+        then:
+        - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 810\n  $game_temp.player_new_x = 93\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
+            \ = 4\n  $scene.transfer_player\nend"}
+        else:
+        - {script: 'pbSEPlay("Door slide", 80, 60)'}
+        - West Gate's barred while the dust-devils are out on the Dry Tide.
   fixed: true
+  story: door_fixes
 - type: event
   name: West to Dry Tide
   at: [0, 22]
@@ -167,14 +179,20 @@ events:
   - trigger: touch
     through: true
     commands:
-    - if: pbRgssExists?("Data/Map810.rxdata")
+    - if: $game_switches[195] && $game_variables[102] < 14
       then:
-      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 810\n  $game_temp.player_new_x = 40\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
-          \ = 4\n  $scene.transfer_player\nend"}
+      - The west gate is barred. Sand has drifted knee-deep against it.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
-      - {script: 'pbSEPlay("Door slide", 80, 60)'}
-      - West Gate's barred while the dust-devils are out on the Dry Tide.
+      - if: pbRgssExists?("Data/Map810.rxdata")
+        then:
+        - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 810\n  $game_temp.player_new_x = 93\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
+            \ = 4\n  $scene.transfer_player\nend"}
+        else:
+        - {script: 'pbSEPlay("Door slide", 80, 60)'}
+        - West Gate's barred while the dust-devils are out on the Dry Tide.
   fixed: true
+  story: door_fixes
 - type: event
   name: West to Dry Tide
   at: [0, 23]
@@ -182,14 +200,20 @@ events:
   - trigger: touch
     through: true
     commands:
-    - if: pbRgssExists?("Data/Map810.rxdata")
+    - if: $game_switches[195] && $game_variables[102] < 14
       then:
-      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 810\n  $game_temp.player_new_x = 40\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
-          \ = 4\n  $scene.transfer_player\nend"}
+      - The west gate is barred. Sand has drifted knee-deep against it.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
-      - {script: 'pbSEPlay("Door slide", 80, 60)'}
-      - West Gate's barred while the dust-devils are out on the Dry Tide.
+      - if: pbRgssExists?("Data/Map810.rxdata")
+        then:
+        - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 810\n  $game_temp.player_new_x = 93\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
+            \ = 4\n  $scene.transfer_player\nend"}
+        else:
+        - {script: 'pbSEPlay("Door slide", 80, 60)'}
+        - West Gate's barred while the dust-devils are out on the Dry Tide.
   fixed: true
+  story: door_fixes
 - type: sign
   name: Duneholt Town Sign
   at: [20, 37]

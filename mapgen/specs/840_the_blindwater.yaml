@@ -223,4 +223,34 @@ events:
   at: [38, 34]
   item: BIGPEARL
   hidden: true
+- type: warp
+  name: East Dock Gate to Mothwell 5 (wide 71,27)
+  at: [71, 27]
+  to: {map: 850, x: 2, y: 23, dir: right}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: East Dock Gate to Mothwell 5 (wide 71,28)
+  at: [71, 28]
+  to: {map: 850, x: 2, y: 23, dir: right}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: East Dock Gate to Mothwell 5 (wide 71,29)
+  at: [71, 29]
+  to: {map: 850, x: 2, y: 23, dir: right}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: East Dock Gate to Mothwell 5 (wide 71,30)
+  at: [71, 30]
+  to: {map: 850, x: 2, y: 23, dir: right}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: East Dock Gate to Mothwell 5 (wide 71,31)
+  at: [71, 31]
+  to: {map: 850, x: 2, y: 23, dir: right}
+  se: Door enter
+  story: door_fixes
 raw: data/raw/840.npy

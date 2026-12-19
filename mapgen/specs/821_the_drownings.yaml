@@ -56,31 +56,66 @@ events:
   at: [44, 0]
   to: {map: 820, x: 36, y: 69, dir: up}
   se: Door exit
-- type: warp
+- type: event
   name: Pier to Underveil 1
   at: [0, 44]
-  to: {map: 420, x: 74, y: 2, dir: down}
-  se: Door enter
-- type: warp
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: Pier to Underveil 2
   at: [0, 45]
-  to: {map: 420, x: 74, y: 2, dir: down}
-  se: Door enter
-- type: warp
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: Pier to Underveil 3
   at: [0, 46]
-  to: {map: 420, x: 74, y: 2, dir: down}
-  se: Door enter
-- type: warp
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: Pier to Underveil 4
   at: [0, 47]
-  to: {map: 420, x: 74, y: 2, dir: down}
-  se: Door enter
-- type: warp
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: Pier to Underveil 5
   at: [0, 48]
-  to: {map: 420, x: 74, y: 2, dir: down}
-  se: Door enter
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
 - type: event
   name: Coastwatch Dive Master
   at: [31, 26]
@@ -104,9 +139,9 @@ events:
     - {script: "acc = (defined?(pf_standing) ? pf_standing(:ACCORD).to_i : 0)\nif acc >= 4\n  if pbRgssExists?(\"Data/Map838.rxdata\")\n    pbMessage(_INTL(\"The\
         \ Accord seal recognizes your standing! The bronze Coastwatch bulkhead swings inward with a hiss of dry three-hundred-year-old air.\"))\n    pbSEPlay(\"Door\
         \ enter\", 80, 100)\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 838\n      $game_temp.player_new_x = 17\n      $game_temp.player_new_y = 27\n\
-        \      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  else\n    pbMessage(_INTL(\"The bronze Coastwatch bulkhead groans, its inner vault seal jammed fast against the sea-salt.\"))\n\
-        \  end\nelse\n  pbMessage(_INTL(\"A heavy bronze Coastwatch vault door, exposed by the drained sea for the first time in three hundred years. Its Accord\
-        \ crest refuses to turn.\"))\nend"}
+        \      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  else\n    pbMessage(_INTL(\"The bronze Coastwatch bulkhead groans, its\
+        \ inner vault seal jammed fast against the sea-salt.\"))\n  end\nelse\n  pbMessage(_INTL(\"A heavy bronze Coastwatch vault door, exposed by the drained sea\
+        \ for the first time in three hundred years. Its Accord crest refuses to turn.\"))\nend"}
 - type: event
   name: Mudlark Collector
   at: [41, 48]
@@ -204,6 +239,288 @@ events:
   at: [49, 53]
   item: MYSTICWATER
   hidden: true
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 27,0)
+  at: [27, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 28,0)
+  at: [28, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 29,0)
+  at: [29, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 30,0)
+  at: [30, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 31,0)
+  at: [31, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 32,0)
+  at: [32, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 33,0)
+  at: [33, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 34,0)
+  at: [34, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 35,0)
+  at: [35, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 36,0)
+  at: [36, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 37,0)
+  at: [37, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 38,0)
+  at: [38, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 1 (wide 39,0)
+  at: [39, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 45,0)
+  at: [45, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 46,0)
+  at: [46, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 47,0)
+  at: [47, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 48,0)
+  at: [48, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 49,0)
+  at: [49, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 50,0)
+  at: [50, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 51,0)
+  at: [51, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 52,0)
+  at: [52, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 53,0)
+  at: [53, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 54,0)
+  at: [54, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 55,0)
+  at: [55, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: Gate to Hanging Stair 5 (wide 56,0)
+  at: [56, 0]
+  to: {map: 820, x: 36, y: 69, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 1 (wide 0,38)
+  at: [0, 38]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 1 (wide 0,39)
+  at: [0, 39]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 1 (wide 0,40)
+  at: [0, 40]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 1 (wide 0,41)
+  at: [0, 41]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 1 (wide 0,42)
+  at: [0, 42]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 1 (wide 0,43)
+  at: [0, 43]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 5 (wide 0,49)
+  at: [0, 49]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 5 (wide 0,50)
+  at: [0, 50]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 5 (wide 0,51)
+  at: [0, 51]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 5 (wide 0,52)
+  at: [0, 52]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
+  name: Pier to Underveil 5 (wide 0,53)
+  at: [0, 53]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, true)'}
+    - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y\
+        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
 raw: data/raw/821.npy
 size:
 - 84

@@ -388,4 +388,304 @@ events:
     move: fixed
     graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
   story: reboot_ch7
+- type: event
+  name: South Pier to Lantern Isle 1 (wide 36,55)
+  at: [36, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 1 (wide 37,55)
+  at: [37, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 1 (wide 38,55)
+  at: [38, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 1 (wide 39,55)
+  at: [39, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 1 (wide 40,55)
+  at: [40, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 46,55)
+  at: [46, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 47,55)
+  at: [47, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 48,55)
+  at: [48, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 49,55)
+  at: [49, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 50,55)
+  at: [50, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 51,55)
+  at: [51, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 52,55)
+  at: [52, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 53,55)
+  at: [53, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 54,55)
+  at: [54, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 55,55)
+  at: [55, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: event
+  name: South Pier to Lantern Isle 5 (wide 56,55)
+  at: [56, 55]
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - if: pbRgssExists?("Data/Map658.rxdata")
+      then:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 658\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
+          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      else:
+      - Lantern Isle's lighthouse hasn't been lit since the lake started steaming. Keep an eye on the cove for the Lapras once the boil eases.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
+- type: warp
+  name: West to Leechman's Walk 1 (wide 0,21)
+  at: [0, 21]
+  to: {map: 640, x: 75, y: 28, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West to Leechman's Walk 1 (wide 0,22)
+  at: [0, 22]
+  to: {map: 640, x: 75, y: 28, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West to Leechman's Walk 1 (wide 0,23)
+  at: [0, 23]
+  to: {map: 640, x: 75, y: 28, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West to Leechman's Walk 1 (wide 0,24)
+  at: [0, 24]
+  to: {map: 640, x: 75, y: 28, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West to Leechman's Walk 1 (wide 0,25)
+  at: [0, 25]
+  to: {map: 640, x: 75, y: 28, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West to Leechman's Walk 5 (wide 0,31)
+  at: [0, 31]
+  to: {map: 640, x: 75, y: 28, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West to Leechman's Walk 5 (wide 0,32)
+  at: [0, 32]
+  to: {map: 640, x: 75, y: 28, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West to Leechman's Walk 5 (wide 0,33)
+  at: [0, 33]
+  to: {map: 640, x: 75, y: 28, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West to Leechman's Walk 5 (wide 0,34)
+  at: [0, 34]
+  to: {map: 640, x: 75, y: 28, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West to Leechman's Walk 5 (wide 0,35)
+  at: [0, 35]
+  to: {map: 640, x: 75, y: 28, dir: left}
+  se: Door exit
+  story: door_fixes
 raw: data/raw/641.npy

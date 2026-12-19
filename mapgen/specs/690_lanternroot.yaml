@@ -37,254 +37,177 @@ tileset: 55
 events:
 - type: door
   name: Lanternroot PC Door
-  at:
-  - 22
-  - 15
+  at: [22, 15]
   link: T690_PC
-  arrive:
-  - 22
-  - 16
-  - down
+  arrive: [22, 16, down]
 - type: warp
   name: Descend Freight-Lift to The Rootdeep 1
-  at:
-  - 35
-  - 50
-  to:
-    map: 680
-    x: 36
-    y: 20
-    dir: down
+  at: [35, 50]
+  to: {map: 680, x: 36, y: 20, dir: down}
   se: Door enter
 - type: warp
   name: Descend Freight-Lift to The Rootdeep 2
-  at:
-  - 36
-  - 50
-  to:
-    map: 680
-    x: 36
-    y: 20
-    dir: down
+  at: [36, 50]
+  to: {map: 680, x: 36, y: 20, dir: down}
   se: Door enter
 - type: warp
   name: Descend Freight-Lift to The Rootdeep 3
-  at:
-  - 37
-  - 50
-  to:
-    map: 680
-    x: 36
-    y: 20
-    dir: down
+  at: [37, 50]
+  to: {map: 680, x: 36, y: 20, dir: down}
   se: Door enter
 - type: warp
   name: Descend Freight-Lift to The Rootdeep 4
-  at:
-  - 38
-  - 50
-  to:
-    map: 680
-    x: 36
-    y: 20
-    dir: down
+  at: [38, 50]
+  to: {map: 680, x: 36, y: 20, dir: down}
   se: Door enter
 - type: warp
   name: Descend Freight-Lift to The Rootdeep 5
-  at:
-  - 39
-  - 50
-  to:
-    map: 680
-    x: 36
-    y: 20
-    dir: down
+  at: [39, 50]
+  to: {map: 680, x: 36, y: 20, dir: down}
   se: Door enter
 - type: warp
   name: West Root-Arch to Verdance Rootward 1
-  at:
-  - 0
-  - 15
-  to:
-    map: 296
-    x: 40
-    y: 23
-    dir: left
+  at: [0, 15]
+  to: {map: 296, x: 40, y: 23, dir: left}
   se: Door exit
 - type: warp
   name: West Root-Arch to Verdance Rootward 2
-  at:
-  - 0
-  - 16
-  to:
-    map: 296
-    x: 40
-    y: 23
-    dir: left
+  at: [0, 16]
+  to: {map: 296, x: 40, y: 23, dir: left}
   se: Door exit
 - type: warp
   name: West Root-Arch to Verdance Rootward 3
-  at:
-  - 0
-  - 17
-  to:
-    map: 296
-    x: 40
-    y: 23
-    dir: left
+  at: [0, 17]
+  to: {map: 296, x: 40, y: 23, dir: left}
   se: Door exit
 - type: warp
   name: West Root-Arch to Verdance Rootward 4
-  at:
-  - 0
-  - 18
-  to:
-    map: 296
-    x: 40
-    y: 23
-    dir: left
+  at: [0, 18]
+  to: {map: 296, x: 40, y: 23, dir: left}
   se: Door exit
 - type: event
   name: East Trail to Prism Falls 1
-  at:
-  - 75
-  - 27
+  at: [75, 27]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map681.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Elowen Wayfarer: I always sleep at Lanternroot when rainbow mist rolls off Prism Falls. Lost a whole wool-cart in
-        it once — Verdance isn''t going anywhere.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Elowen Wayfarer: I always sleep at Lanternroot when rainbow mist rolls off Prism Falls. Lost a whole wool-cart in it once — Verdance isn''t going anywhere.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Trail to Prism Falls 2
-  at:
-  - 75
-  - 28
+  at: [75, 28]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map681.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Elowen Wayfarer: I always sleep at Lanternroot when rainbow mist rolls off Prism Falls. Lost a whole wool-cart in
-        it once — Verdance isn''t going anywhere.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Elowen Wayfarer: I always sleep at Lanternroot when rainbow mist rolls off Prism Falls. Lost a whole wool-cart in it once — Verdance isn''t going anywhere.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Trail to Prism Falls 3
-  at:
-  - 75
-  - 29
+  at: [75, 29]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map681.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Elowen Wayfarer: I always sleep at Lanternroot when rainbow mist rolls off Prism Falls. Lost a whole wool-cart in
-        it once — Verdance isn''t going anywhere.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Elowen Wayfarer: I always sleep at Lanternroot when rainbow mist rolls off Prism Falls. Lost a whole wool-cart in it once — Verdance isn''t going anywhere.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Trail to Prism Falls 4
-  at:
-  - 75
-  - 30
+  at: [75, 30]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map681.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x\
-          \ = 2\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Elowen Wayfarer: I always sleep at Lanternroot when rainbow mist rolls off Prism Falls. Lost a whole wool-cart in
-        it once — Verdance isn''t going anywhere.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Elowen Wayfarer: I always sleep at Lanternroot when rainbow mist rolls off Prism Falls. Lost a whole wool-cart in it once — Verdance isn''t going anywhere.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Trail to Crown Road 1
-  at:
-  - 0
-  - 24
+  at: [0, 24]
   pages:
   - trigger: touch
     through: true
     commands:
+    - {script: 'pfm_set(:door_wallshadow_from_lanternroot, true)'}
     - if: pbRgssExists?("Data/Map594.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x\
-          \ = 4\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Road Warden: Briar-root heaved three flagstones clean out of the Crown Road ridge overnight. Give my saws an hour
-        before you break an ankle.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Road Warden: Briar-root heaved three flagstones clean out of the Crown Road ridge overnight. Give my saws an hour before you break an ankle.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: West Trail to Crown Road 2
-  at:
-  - 0
-  - 25
+  at: [0, 25]
   pages:
   - trigger: touch
     through: true
     commands:
+    - {script: 'pfm_set(:door_wallshadow_from_lanternroot, true)'}
     - if: pbRgssExists?("Data/Map594.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x\
-          \ = 4\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Road Warden: Briar-root heaved three flagstones clean out of the Crown Road ridge overnight. Give my saws an hour
-        before you break an ankle.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Road Warden: Briar-root heaved three flagstones clean out of the Crown Road ridge overnight. Give my saws an hour before you break an ankle.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: West Trail to Crown Road 3
-  at:
-  - 0
-  - 26
+  at: [0, 26]
   pages:
   - trigger: touch
     through: true
     commands:
+    - {script: 'pfm_set(:door_wallshadow_from_lanternroot, true)'}
     - if: pbRgssExists?("Data/Map594.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x\
-          \ = 4\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Road Warden: Briar-root heaved three flagstones clean out of the Crown Road ridge overnight. Give my saws an hour
-        before you break an ankle.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Road Warden: Briar-root heaved three flagstones clean out of the Crown Road ridge overnight. Give my saws an hour before you break an ankle.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: West Trail to Crown Road 4
-  at:
-  - 0
-  - 27
+  at: [0, 27]
   pages:
   - trigger: touch
     through: true
     commands:
+    - {script: 'pfm_set(:door_wallshadow_from_lanternroot, true)'}
     - if: pbRgssExists?("Data/Map594.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x\
-          \ = 4\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
+          \ = 40\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Road Warden: Briar-root heaved three flagstones clean out of the Crown Road ridge overnight. Give my saws an hour
-        before you break an ankle.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Road Warden: Briar-root heaved three flagstones clean out of the Crown Road ridge overnight. Give my saws an hour before you break an ankle.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: Kestrel (The Envelope Ch10)
-  at:
-  - 43
-  - 47
+  at: [43, 47]
   pages:
   - commands: []
     trigger: action
@@ -292,36 +215,32 @@ events:
     through: true
     story: ch10
   - commands:
-    - wait: 20
-    - script: pfm_walk_to(:player, 41, 48)
+    - {wait: 20}
+    - {script: 'pfm_walk_to(:player, 41, 48)'}
     - move:
         who: player
-        route:
-        - turn_right
+        route: [turn_right]
         wait: true
     - move:
         who: Kestrel (The Envelope Ch10)
         route:
         - turn_down
-        - wait: 16
+        - {wait: 16}
         - turn_left
-        - wait: 16
+        - {wait: 16}
         - turn_down
-        - wait: 16
+        - {wait: 16}
         wait: true
     - move:
         who: Kestrel (The Envelope Ch10)
-        route:
-        - turn_left
+        route: [turn_left]
         wait: true
-    - anim:
-      - Kestrel (The Envelope Ch10)
-      - 3
-    - wait: 10
-    - script: pbSEPlay("GUI menu close", 50, 80)
+    - anim: [Kestrel (The Envelope Ch10), 3]
+    - {wait: 10}
+    - {script: 'pbSEPlay("GUI menu close", 50, 80)'}
     - '\pf[KESTREL,neutral,,Kestrel (The Envelope Ch10)]Kestrel: Don''t.'
     - 'Kestrel: It''s post. People get post.'
-    - wait: 30
+    - {wait: 30}
     - '\pf[KESTREL,angry,,Kestrel (The Envelope Ch10)]Kestrel: I said don''t.'
     - move:
         who: Kestrel (The Envelope Ch10)
@@ -334,260 +253,182 @@ events:
         - right
         - right
         - right
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH10_STEP
-      - 2
+    - var: [CH10_STEP, 2]
     trigger: autorun
     move: fixed
-    graphic:
-      sprite: KESTREL
-      dir: down
+    graphic: {sprite: KESTREL, dir: down}
     cond:
-      var:
-      - CH10_STEP
-      - 1
+      var: [CH10_STEP, 1]
     story: ch10
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 2
+      var: [CH10_STEP, 2]
     through: true
     story: ch10
 - type: event
   name: Lanternroot Trials Board
-  at:
-  - 28
-  - 17
+  at: [28, 17]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_trial_board)\n  pf_trial_board(:NADIR)\nelse\n  pbMessage(_INTL(\"LANTERNROOT WAYSTATION BOARD\
-        \ — Nadir / Elowen Borderland F Notices & Trials.\"))\nend"
+    - {script: "if defined?(pf_trial_board)\n  pf_trial_board(:NADIR)\nelse\n  pbMessage(_INTL(\"LANTERNROOT WAYSTATION BOARD — Nadir / Elowen Borderland F Notices\
+        \ & Trials.\"))\nend"}
 - type: event
   name: Lanternroot Fungus-Grower
-  at:
-  - 17
-  - 36
+  at: [17, 36]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: right
+  - graphic: {sprite: NPC 14, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Fungus-grower: We grow on the roots. The miners dig past the roots.'
-    - 'Fungus-grower: Every year we argue about it. Every year the roots win, because the roots don''t come to the meeting.'
+    commands: ['Fungus-grower: We grow on the roots. The miners dig past the roots.', 'Fungus-grower: Every year we argue about it. Every year the roots win, because
+        the roots don''t come to the meeting.']
     story: ch10
 - type: event
   name: Miner's Wife (Bleeding Root Quest)
-  at:
-  - 54
-  - 37
+  at: [54, 37]
   pages:
-  - graphic:
-      sprite: NPC 08
-      dir: left
+  - graphic: {sprite: NPC 08, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Miner''s Wife: There''s a root in the low field that bleeds when you cut it.'
-    - 'Miner''s Wife: Red. Real blood, near as anyone can tell.'
-    - 'Miner''s Wife: Nobody''s cut it in thirty years. Somebody cut it last week.'
+    commands: ['Miner''s Wife: There''s a root in the low field that bleeds when you cut it.', 'Miner''s Wife: Red. Real blood, near as anyone can tell.', 'Miner''s
+        Wife: Nobody''s cut it in thirty years. Somebody cut it last week.']
     story: ch10
 - type: event
   name: Ore-Weighing Clerk
-  at:
-  - 58
-  - 39
+  at: [58, 39]
   pages:
-  - graphic:
-      sprite: NPC 21
-      dir: down
+  - graphic: {sprite: NPC 21, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Weighing Clerk: Ore comes up from Nadir, lamp-moss and mushroom ale go down. Honest scales — nobody argues with the
-      Freight-Lift!'
+    commands: ['Weighing Clerk: Ore comes up from Nadir, lamp-moss and mushroom ale go down. Honest scales — nobody argues with the Freight-Lift!']
 - type: event
   name: Mushroom-Ale Brewer
-  at:
-  - 14
-  - 17
+  at: [14, 17]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: down
+  - graphic: {sprite: NPC 20, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Brewer: Drop into our Pokémon Center next door if the Rootdeep damp got into your boots — they brew hot lamp-moss tea
-      on the hearth!'
+    commands: ['Brewer: Drop into our Pokémon Center next door if the Rootdeep damp got into your boots — they brew hot lamp-moss tea on the hearth!']
 - type: event
   name: Farm Shiinotic
-  at:
-  - 16
-  - 45
+  at: [16, 45]
   pages:
-  - graphic:
-      sprite: Followers/SHIINOTIC
-      dir: down
+  - graphic: {sprite: Followers/SHIINOTIC, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/SHIINOTIC
+    - {se: Cries/SHIINOTIC}
     - Shiinotic sheds a warm, sleepy emerald glow over the tiered mushroom beds!
 - type: event
   name: Lantern Morelull
-  at:
-  - 38
-  - 17
+  at: [38, 17]
   pages:
-  - graphic:
-      sprite: Followers/MORELULL
-      dir: down
+  - graphic: {sprite: Followers/MORELULL, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/MORELULL
+    - {se: Cries/MORELULL}
     - A tiny Morelull bobs happily beneath the towering Great Lantern-Root Elder Tree!
 - type: event
   name: Orchard Breloom
-  at:
-  - 61
-  - 46
+  at: [61, 46]
   pages:
-  - graphic:
-      sprite: Followers/BRELOOM
-      dir: left
+  - graphic: {sprite: Followers/BRELOOM, dir: left}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/BRELOOM
+    - {se: Cries/BRELOOM}
     - Breloom hops briskly along the glowing farm terrace, guarding the ripe balm-mushrooms from stray Skwovet.
 - type: item
   name: Item 690 TinyMushroom
-  at:
-  - 11
-  - 42
+  at: [11, 42]
   item: TINYMUSHROOM
 - type: item
   name: Item 690 LuminousMoss
-  at:
-  - 64
-  - 44
+  at: [64, 44]
   item: LUMINOUSMOSS
 - type: item
   name: Hidden 690 BigMushroom
-  at:
-  - 38
-  - 37
+  at: [38, 37]
   item: BIGMUSHROOM
   hidden: true
 - type: sign
   name: Lanternroot Welcome Sign
-  at:
-  - 32
-  - 45
+  at: [32, 45]
   post: false
-  text: LANTERNROOT — Borderland F (Nadir / Elowen). ↓ Great Freight-Lift (to The Rootdeep) · ↑ Lanternroot Pokémon Center
-    & Elder Tree · → Prism Falls.
+  text: LANTERNROOT — Borderland F (Nadir / Elowen). ↓ Great Freight-Lift (to The Rootdeep) · ↑ Lanternroot Pokémon Center & Elder Tree · → Prism Falls.
 - type: sign
   name: West Ridge Sign
-  at:
-  - 7
-  - 23
+  at: [7, 23]
   post: false
   text: ← Crown Road Ridge (Closed for root-pruning) · → Lanternroot Square.
 - type: sign
   name: East Prism Falls Sign
-  at:
-  - 68
-  - 26
+  at: [68, 26]
   post: false
   text: → Prism Falls & Elowen Downs (Verdance) · ← Lanternroot Waystation.
 - type: event
   name: Lanternroot Door (38,14)
-  at:
-  - 38
-  - 14
+  at: [38, 14]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - se: GUI sel buzzer
+    - {se: GUI sel buzzer}
     - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Lanternroot Door (12,15)
-  at:
-  - 12
-  - 15
+  at: [12, 15]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - se: GUI sel buzzer
+    - {se: GUI sel buzzer}
     - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Lanternroot Door (59,16)
-  at:
-  - 59
-  - 16
+  at: [59, 16]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - se: GUI sel buzzer
+    - {se: GUI sel buzzer}
     - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: acts2_5_overhaul
 - type: event
   name: Lanternroot Door (10,35)
-  at:
-  - 10
-  - 35
+  at: [10, 35]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - se: GUI sel buzzer
+    - {se: GUI sel buzzer}
     - 'A neat parchment hangs from the knocker: ''CLOSED FOR ROYAL COURT SESSION.'''
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: acts2_5_overhaul
 raw: data/raw/690.npy

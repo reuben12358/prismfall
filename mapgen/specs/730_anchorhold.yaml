@@ -367,4 +367,40 @@ events:
     cond:
       var: [RB_CH11_STEP, 1]
   story: reboot_ch11
+- type: warp
+  name: South Glacier Gate to The Mast Glacier 5 (wide 35,59)
+  at: [35, 59]
+  to: {map: 721, x: 36, y: 3, dir: down}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: South Glacier Gate to The Mast Glacier 5 (wide 36,59)
+  at: [36, 59]
+  to: {map: 721, x: 36, y: 3, dir: down}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: South Glacier Gate to The Mast Glacier 5 (wide 37,59)
+  at: [37, 59]
+  to: {map: 721, x: 36, y: 3, dir: down}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: South Glacier Gate to The Mast Glacier 5 (wide 38,59)
+  at: [38, 59]
+  to: {map: 721, x: 36, y: 3, dir: down}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: South Glacier Gate to The Mast Glacier 5 (wide 39,59)
+  at: [39, 59]
+  to: {map: 721, x: 36, y: 3, dir: down}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: South Glacier Gate to The Mast Glacier 5 (wide 40,59)
+  at: [40, 59]
+  to: {map: 721, x: 36, y: 3, dir: down}
+  se: Door exit
+  story: door_fixes
 raw: data/raw/730.npy

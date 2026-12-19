@@ -56,11 +56,12 @@ events:
   at: [10, 34]
   post: false
   text: 'Chalked on a plank: TIDE TURNS EVERY 24 STEPS (OR SO). BARS DRY ON THE EBB. WATCH THE GULLS: THEY LIFT ON THE TURN. - A.'
-- type: sign
+- type: warp
   name: Shaft
   at: [29, 5]
-  post: false
-  text: A shaft drops toward the tide pools below. The ladder's rungs are rusted away under the third one. Nobody's been down in years.
+  to: {map: 565, x: 16, y: 2, dir: down}
+  se: Door exit
+  story: door_fixes
 - type: trainer
   at: [36, 15]
   sight: 4
@@ -314,3 +315,10 @@ events:
     move: fixed
     graphic: {sprite: trainer_BURGLAR, dir: down}
   story: reboot_ch3
+- type: warp
+  name: South mouth (wide 6,39)
+  at: [6, 39]
+  link: R6_CAVE_S
+  arrive: [7, 38, up]
+  se: Door exit
+  story: door_fixes

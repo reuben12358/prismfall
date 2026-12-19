@@ -228,4 +228,40 @@ events:
   at: [53, 92]
   item: RARECANDY
   hidden: true
+- type: warp
+  name: West Gate to The Royal Chase 1 (wide 0,50)
+  at: [0, 50]
+  to: {map: 682, x: 81, y: 32, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West Gate to The Royal Chase 1 (wide 0,51)
+  at: [0, 51]
+  to: {map: 682, x: 81, y: 32, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West Gate to The Royal Chase 1 (wide 0,52)
+  at: [0, 52]
+  to: {map: 682, x: 81, y: 32, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West Gate to The Royal Chase 1 (wide 0,53)
+  at: [0, 53]
+  to: {map: 682, x: 81, y: 32, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West Gate to The Royal Chase 1 (wide 0,54)
+  at: [0, 54]
+  to: {map: 682, x: 81, y: 32, dir: left}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: West Gate to The Royal Chase 1 (wide 0,55)
+  at: [0, 55]
+  to: {map: 682, x: 81, y: 32, dir: left}
+  se: Door exit
+  story: door_fixes
 raw: data/raw/693.npy

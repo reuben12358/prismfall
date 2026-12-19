@@ -76,6 +76,8 @@ NONZERO='(^|[^0-9])[1-9][0-9]* (error|errors|error\(s\)|failed|missing)'
 check base_sync_current      120 "not current" "$PY" -I tools/gen_base_sync.py --check
 check pokemon_by_badge       300 "out of date" "$PY" -I tools/availability/by_badge.py --check
 check break_hunt             300 "(^|[^0-9])[1-9][0-9]* finding" "$PY" -I tools/audit/break_hunt.py
+# every door as a pair: a way back, set down by the door you used, and somewhere to stand (design/DOORS.md)
+check doors                  300 ""         "$PY" -I tools/audit/doors.py --kind stuck noback mismatch --strict
 check validate_trainers      120 "$NONZERO" "$PY" -I tools/validate_trainers.py
 check validate_fields        120 "$NONZERO" ruby tools/validate_fields.rb
 check validate_encounters    120 "$NONZERO" "$PY" -I tools/validate_encounters.py

@@ -351,6 +351,11 @@ def plugin_dynamic_ids():
             (sw if k == 'S' else var).add(n)
     for mm in re.finditer(r'\b(SW|VAR|SWITCH|VARIABLE)_?\w*\s*=\s*(\d+)', text):
         (sw if mm.group(1).startswith('S') else var).add(int(mm.group(2)))
+    # Core 053's GYM_STEPS: `13 => [162, 1, 2]` - a badge moves variable 162 from 1 to 2 (Reboot.sync_badges). The
+    # write is `$game_variables[var] = to`, which no literal search sees (2026-12-19: 440's Cloister steps, waiting
+    # for V166 >= 2, were reported dead and are not).
+    for blk in re.finditer(r'GYM_STEPS\s*=\s*\{(.*?)\n\s*\}', text, re.S):
+        for mm in re.finditer(r'=>\s*\[\s*(\d+)\s*,', blk.group(1)): var.add(int(mm.group(1)))
     return sw, var
 
 

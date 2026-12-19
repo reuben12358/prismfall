@@ -66,7 +66,7 @@ events:
     - {script: 'setBattleRule("field", :DESERT)'}
     - if: TrainerBattle.start(:ASHKAAR_EMBER_RIDER, "Vharn", 0, :ASHKAAR_EMBER_RIDER, "Ashild", 0)
       then:
-      - &id001 {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
+      - {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
       - 'Marisol: Ha! The Ebb runs both ways, and today it ran ours.'
       - 'Marisol: The crest''s south of the Steamline. Go on. I''ll hold the sea.'
       - {script: 'pfm_set(:war_partner_done)
@@ -74,7 +74,7 @@ events:
           $game_variables[140] = 6 if $game_variables[140] < 6'}
       - selfswitch: [A, true]
       else:
-      - *id001
+      - {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
   - cond: {switch: WAR_SIDE_ISE, self: A}
     graphic: {sprite: trainer_TAMER, dir: down}
     trigger: action
@@ -190,3 +190,21 @@ events:
 - type: item
   at: [3, 36]
   item: HYPERPOTION
+- type: warp
+  name: East Track to Glasswake 1
+  at: [55, 19]
+  to: {map: 670, x: 2, y: 29, dir: right}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: East Track to Glasswake 2
+  at: [55, 20]
+  to: {map: 670, x: 2, y: 29, dir: right}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: East Track to Glasswake 3
+  at: [55, 21]
+  to: {map: 670, x: 2, y: 29, dir: right}
+  se: Door exit
+  story: door_fixes

@@ -30,415 +30,309 @@ tone:
 raw: data/raw/595.npy
 tileset: 60
 events:
-- type: warp
+- type: event
   name: To Wallshadow Row
-  at:
-  - 109
-  - 34
-  to:
-    map: 594
-    x: 1
-    y: 41
-    dir: right
-  se: Door exit
-- type: warp
+  at: [109, 34]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_wallshadow_from_lanternroot, false)'}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 1\n  $game_temp.player_new_y =\
+        \ 41\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: To Wallshadow Row
-  at:
-  - 109
-  - 35
-  to:
-    map: 594
-    x: 1
-    y: 41
-    dir: right
-  se: Door exit
-- type: warp
+  at: [109, 35]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_wallshadow_from_lanternroot, false)'}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 1\n  $game_temp.player_new_y =\
+        \ 41\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: To Wallshadow Row
-  at:
-  - 109
-  - 36
-  to:
-    map: 594
-    x: 1
-    y: 41
-    dir: right
-  se: Door exit
-- type: warp
+  at: [109, 36]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_wallshadow_from_lanternroot, false)'}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 1\n  $game_temp.player_new_y =\
+        \ 41\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: To Wallshadow Row
-  at:
-  - 109
-  - 37
-  to:
-    map: 594
-    x: 1
-    y: 41
-    dir: right
-  se: Door exit
-- type: warp
+  at: [109, 37]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_wallshadow_from_lanternroot, false)'}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 1\n  $game_temp.player_new_y =\
+        \ 41\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: To Wallshadow Row
-  at:
-  - 109
-  - 38
-  to:
-    map: 594
-    x: 1
-    y: 41
-    dir: right
-  se: Door exit
+  at: [109, 38]
+  pages:
+  - commands:
+    - {script: 'pfm_set(:door_wallshadow_from_lanternroot, false)'}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 594\n  $game_temp.player_new_x = 1\n  $game_temp.player_new_y =\
+        \ 41\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
 - type: sign
   name: Coppice Ride Sign
-  at:
-  - 7
-  - 35
+  at: [7, 35]
   post: false
-  text: COPPICE RIDE — The Crownlands (Elowen). ← the Icefall Locks · → Wallshadow Row & the Crown Road. Cut every seventh
-    year since the Accord.
+  text: COPPICE RIDE — The Crownlands (Elowen). ← the Icefall Locks · → Wallshadow Row & the Crown Road. Cut every seventh year since the Accord.
 - type: sign
   name: Coppice Panel I Post
-  at:
-  - 14
-  - 43
+  at: [14, 43]
   post: false
   text: 'PANEL I (YEAR 1): Fresh hazel stools and cut faggots. Next cut: AF 307.'
 - type: sign
   name: Coppice Panel IV Post
-  at:
-  - 54
-  - 35
+  at: [54, 35]
   post: false
   text: 'PANEL IV (YEAR 4): Shoulder-high hazel. Mind the Combee hives.'
 - type: sign
   name: Coppice Panel VII Post
-  at:
-  - 83
-  - 34
+  at: [83, 34]
   post: false
   text: 'PANEL VII (YEAR 7): Tallest hazel canopy — ready for the woodward''s billhook next winter.'
 - type: sign
   name: Crownwall Offering Shrine
-  at:
-  - 67
-  - 17
+  at: [67, 17]
   post: false
   text: A ride-side stone shrine with an offering bowl holding eighteen coloured pebbles — and one clear pebble in the middle.
 - type: event
   name: First View of the Crownwall 1
-  at:
-  - 66
-  - 21
+  at: [66, 21]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: '!pfm?(:ch5_crownwall_view)'
       then:
-      - se: Anim/Wind1
-      - The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen
-        coloured pebbles and one clear one.
+      - {se: Anim/Wind1}
+      - The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one clear one.
       - raw:
         - 203
-        - - 8
-          - 9
-          - 2
-      - wait: 42
-      - On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on
-        its rim. Inside the ring, very small and very far away, the glint of towers.
+        - [8, 9, 2]
+      - {wait: 42}
+      - On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very small and
+        very far away, the glint of towers.
       - The Crownwall. Crownhaven's inside it.
       - Every road in Velmora goes round it and none of them go in. Not without eighteen badges, or a Sovereign's seal.
-      - se: Anim/HealBell
-      - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it
-        now.
-      - wait: 40
-      - choices:
-        - (Read Mum's letter.)
-        - (Look at the wall.)
+      - {se: Anim/HealBell}
+      - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.
+      - {wait: 40}
+      - choices: [(Read Mum's letter.), (Look at the wall.)]
         cancel: 2
         branches:
-        - - '"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
+        - ['"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
 
-            You read the line twice. You fold the letter away.'
-        - - You look at it for a long time. It doesn't look back. You're nearly sure.
-      - Ten years ago there was a light in there you could see from here. Festival night. Then it went out and the stories
-        started. You look like you've heard them.
+            You read the line twice. You fold the letter away.']
+        - [You look at it for a long time. It doesn't look back. You're nearly sure.]
+      - Ten years ago there was a light in there you could see from here. Festival night. Then it went out and the stories started. You look like you've heard them.
       - raw:
         - 203
-        - - 2
-          - 9
-          - 3
-      - wait: 20
-      - script: pfm_set(:ch5_crownwall_view)
+        - [2, 9, 3]
+      - {wait: 20}
+      - {script: 'pfm_set(:ch5_crownwall_view)'}
       else: []
 - type: event
   name: First View of the Crownwall 2
-  at:
-  - 67
-  - 21
+  at: [67, 21]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: '!pfm?(:ch5_crownwall_view)'
       then:
-      - se: Anim/Wind1
-      - The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen
-        coloured pebbles and one clear one.
+      - {se: Anim/Wind1}
+      - The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one clear one.
       - raw:
         - 203
-        - - 8
-          - 9
-          - 2
-      - wait: 42
-      - On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on
-        its rim. Inside the ring, very small and very far away, the glint of towers.
+        - [8, 9, 2]
+      - {wait: 42}
+      - On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very small and
+        very far away, the glint of towers.
       - The Crownwall. Crownhaven's inside it.
       - Every road in Velmora goes round it and none of them go in. Not without eighteen badges, or a Sovereign's seal.
-      - se: Anim/HealBell
-      - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it
-        now.
-      - wait: 40
-      - choices:
-        - (Read Mum's letter.)
-        - (Look at the wall.)
+      - {se: Anim/HealBell}
+      - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.
+      - {wait: 40}
+      - choices: [(Read Mum's letter.), (Look at the wall.)]
         cancel: 2
         branches:
-        - - '"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
+        - ['"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
 
-            You read the line twice. You fold the letter away.'
-        - - You look at it for a long time. It doesn't look back. You're nearly sure.
-      - Ten years ago there was a light in there you could see from here. Festival night. Then it went out and the stories
-        started. You look like you've heard them.
+            You read the line twice. You fold the letter away.']
+        - [You look at it for a long time. It doesn't look back. You're nearly sure.]
+      - Ten years ago there was a light in there you could see from here. Festival night. Then it went out and the stories started. You look like you've heard them.
       - raw:
         - 203
-        - - 2
-          - 9
-          - 3
-      - wait: 20
-      - script: pfm_set(:ch5_crownwall_view)
+        - [2, 9, 3]
+      - {wait: 20}
+      - {script: 'pfm_set(:ch5_crownwall_view)'}
       else: []
 - type: event
   name: First View of the Crownwall 3
-  at:
-  - 68
-  - 21
+  at: [68, 21]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: '!pfm?(:ch5_crownwall_view)'
       then:
-      - se: Anim/Wind1
-      - The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen
-        coloured pebbles and one clear one.
+      - {se: Anim/Wind1}
+      - The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one clear one.
       - raw:
         - 203
-        - - 8
-          - 9
-          - 2
-      - wait: 42
-      - On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on
-        its rim. Inside the ring, very small and very far away, the glint of towers.
+        - [8, 9, 2]
+      - {wait: 42}
+      - On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very small and
+        very far away, the glint of towers.
       - The Crownwall. Crownhaven's inside it.
       - Every road in Velmora goes round it and none of them go in. Not without eighteen badges, or a Sovereign's seal.
-      - se: Anim/HealBell
-      - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it
-        now.
-      - wait: 40
-      - choices:
-        - (Read Mum's letter.)
-        - (Look at the wall.)
+      - {se: Anim/HealBell}
+      - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.
+      - {wait: 40}
+      - choices: [(Read Mum's letter.), (Look at the wall.)]
         cancel: 2
         branches:
-        - - '"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
+        - ['"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
 
-            You read the line twice. You fold the letter away.'
-        - - You look at it for a long time. It doesn't look back. You're nearly sure.
-      - Ten years ago there was a light in there you could see from here. Festival night. Then it went out and the stories
-        started. You look like you've heard them.
+            You read the line twice. You fold the letter away.']
+        - [You look at it for a long time. It doesn't look back. You're nearly sure.]
+      - Ten years ago there was a light in there you could see from here. Festival night. Then it went out and the stories started. You look like you've heard them.
       - raw:
         - 203
-        - - 2
-          - 9
-          - 3
-      - wait: 20
-      - script: pfm_set(:ch5_crownwall_view)
+        - [2, 9, 3]
+      - {wait: 20}
+      - {script: 'pfm_set(:ch5_crownwall_view)'}
       else: []
 - type: event
   name: Crownwall Pilgrim
-  at:
-  - 64
-  - 18
+  at: [64, 18]
   pages:
-  - graphic:
-      sprite: NPC 23
-      dir: up
+  - graphic: {sprite: NPC 23, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - Eighteen coloured pebbles for the eighteen types, and one clear stone for the centre. Nobody remembers who started leaving
-      the clear one.
+    commands: ['Eighteen coloured pebbles for the eighteen types, and one clear stone for the centre. Nobody remembers who started leaving the clear one.']
 - type: event
   name: Kingsferry Ferryman
-  at:
-  - 23
-  - 35
+  at: [23, 35]
   pages:
-  - graphic:
-      sprite: NPC 10
-      dir: right
+  - graphic: {sprite: NPC 10, dir: right}
     trigger: action
     move: fixed
     commands:
-    - 'Kingsferry Ferryman: Kingsferry. A copper a crossing. Nobody''s paid me in a copper since the Accord, but I still say
-      it.'
-    - choices:
-      - Cross east by punt
-      - I'll take the footbridge
+    - 'Kingsferry Ferryman: Kingsferry. A copper a crossing. Nobody''s paid me in a copper since the Accord, but I still say it.'
+    - choices: [Cross east by punt, I'll take the footbridge]
       cancel: 2
       branches:
-      - - se: Anim/Water1
-        - transfer:
-            map: 595
-            x: 35
-            y: 36
-            dir: right
+      - - {se: Anim/Water1}
+        - transfer: {map: 595, x: 35, y: 36, dir: right}
       - []
 - type: event
   name: Kingsferry Punt Hand
-  at:
-  - 35
-  - 35
+  at: [35, 35]
   pages:
-  - graphic:
-      sprite: NPC 04
-      dir: left
+  - graphic: {sprite: NPC 04, dir: left}
     trigger: action
     move: fixed
     commands:
     - Heading back west toward the Icefall Locks? Hop aboard and we'll pole you over the Ebb!
-    - choices:
-      - Cross west by punt
-      - Stay east
+    - choices: [Cross west by punt, Stay east]
       cancel: 2
       branches:
-      - - se: Anim/Water1
-        - transfer:
-            map: 595
-            x: 23
-            y: 36
-            dir: left
+      - - {se: Anim/Water1}
+        - transfer: {map: 595, x: 23, y: 36, dir: left}
       - []
 - type: event
   name: Coppice Woodward
-  at:
-  - 48
-  - 52
+  at: [48, 52]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: down
+  - graphic: {sprite: NPC 20, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Seven panels, seven ages. You cut one a year, and by the time you're back round to the first it's grown again.
-    - That's coppice. It's the only kind of forever I trust.
+    commands: ['Seven panels, seven ages. You cut one a year, and by the time you''re back round to the first it''s grown again.', That's coppice. It's the only kind
+        of forever I trust.]
 - type: trainer
-  at:
-  - 18
-  - 34
+  at: [18, 34]
   sight: 4
   dir: down
   sprite: trainer_GENTLEMAN
-  trainer:
-  - GENTLEMAN
-  - Osric
+  trainer: [GENTLEMAN, Osric]
   intro: 'Osric: Kingsferry takes a copper a crossing — and a gentleman''s wager takes a proper battle!'
   after: 'Osric: A copper a crossing, and worth every one.'
-  rules:
-  - setBattleRule("field", :MEADOW)
+  rules: ['setBattleRule("field", :MEADOW)']
 - type: trainer
-  at:
-  - 48
-  - 34
+  at: [48, 34]
   sight: 4
   dir: down
   sprite: trainer_POKEMONRANGER_F
-  trainer:
-  - POKEMONRANGER_F
-  - Hazel
+  trainer: [POKEMONRANGER_F, Hazel]
   intro: 'Hazel: Seven coppice panels, seven ages — and my five grass partners grew up right alongside them!'
   after: 'Hazel: Seven panels, seven ages. These five are the youngest.'
-  rules:
-  - setBattleRule("field", :MEADOW)
+  rules: ['setBattleRule("field", :MEADOW)']
 - type: trainer
-  at:
-  - 55
-  - 53
+  at: [55, 53]
   sight: 4
   dir: left
   sprite: trainer_CAMPER
-  trainer:
-  - CAMPER
-  - Wat
+  trainer: [CAMPER, Wat]
   intro: 'Wat: Tending a charcoal clamp teaches patience — and fiery focus! Battle me!'
   after: 'Wat: Clamp''s meant to smoulder, not blaze. Same goes for me.'
-  rules:
-  - setBattleRule("field", :MEADOW)
+  rules: ['setBattleRule("field", :MEADOW)']
 - type: trainer
-  at:
-  - 84
-  - 23
+  at: [84, 23]
   sight: 4
   dir: down
   sprite: trainer_BUGCATCHER
-  trainer:
-  - BUGCATCHER
-  - Perkin
+  trainer: [BUGCATCHER, Perkin]
   intro: 'Perkin: Wait till you see what''s hiding in the seven-year tall hazel! Let''s battle!'
   after: 'Perkin: The tall panel has the good ones. I got these.'
-  rules:
-  - setBattleRule("field", :MEADOW)
+  rules: ['setBattleRule("field", :MEADOW)']
 - type: trainer
-  at:
-  - 98
-  - 34
+  at: [98, 34]
   sight: 4
   dir: down
   sprite: trainer_PICNICKER
-  trainer:
-  - PICNICKER
-  - Tansy
+  trainer: [PICNICKER, Tansy]
   intro: 'Tansy: Just past this bend is Wallshadow Row and the Four Ways inn — battle me for the last mile!'
   after: 'Tansy: I''d offer you hazelnuts but they''ve eaten them.'
-  rules:
-  - setBattleRule("field", :MEADOW)
+  rules: ['setBattleRule("field", :MEADOW)']
 - type: item
-  at:
-  - 87
-  - 56
+  at: [87, 56]
   item: MIRACLESEED
   name: Miracle Seed
 - type: item
-  at:
-  - 17
-  - 52
+  at: [17, 52]
   item: GREATBALL
   name: Great Ball
 - type: item
-  at:
-  - 47
-  - 18
+  at: [47, 18]
   item: ENERGYROOT
   name: Energy Root
 - type: item
-  at:
-  - 88
-  - 19
+  at: [88, 19]
   item: SUPERPOTION
   name: Super Potion
 - type: item
-  at:
-  - 72
-  - 57
+  at: [72, 57]
   item: TINYMUSHROOM
   name: Hidden Tiny Mushroom
   hidden: true

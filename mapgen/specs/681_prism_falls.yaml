@@ -246,4 +246,40 @@ events:
   at: [30, 29]
   post: false
   text: THE RAINBOW STAIR — Ascend to The Briarway and Verdance's Kingsgate.
+- type: warp
+  name: NW Rainbow Stair to The Briarway 1 (wide 30,0)
+  at: [30, 0]
+  to: {map: 693, x: 36, y: 116, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: NW Rainbow Stair to The Briarway 1 (wide 31,0)
+  at: [31, 0]
+  to: {map: 693, x: 36, y: 116, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: NW Rainbow Stair to The Briarway 1 (wide 32,0)
+  at: [32, 0]
+  to: {map: 693, x: 36, y: 116, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: NW Rainbow Stair to The Briarway 1 (wide 33,0)
+  at: [33, 0]
+  to: {map: 693, x: 36, y: 116, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: NW Rainbow Stair to The Briarway 1 (wide 34,0)
+  at: [34, 0]
+  to: {map: 693, x: 36, y: 116, dir: up}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: NW Rainbow Stair to The Briarway 1 (wide 35,0)
+  at: [35, 0]
+  to: {map: 693, x: 36, y: 116, dir: up}
+  se: Door exit
+  story: door_fixes
 raw: data/raw/681.npy

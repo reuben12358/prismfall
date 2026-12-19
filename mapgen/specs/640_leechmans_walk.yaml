@@ -81,11 +81,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map648.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 648\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 648\n  $game_temp.player_new_x = 54\n  $game_temp.player_new_y\
+          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
       - 'Fen Lamplighter: Mist''s too thick on the southern plank-line to the Weeping Fen right now. Wait for the dusk bells.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: South-West to The Weeping Fen 2
   at: [19, 55]
@@ -95,11 +96,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map648.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 648\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 648\n  $game_temp.player_new_x = 54\n  $game_temp.player_new_y\
+          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
       - 'Fen Lamplighter: Mist''s too thick on the southern plank-line to the Weeping Fen right now. Wait for the dusk bells.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: South-West to The Weeping Fen 3
   at: [20, 55]
@@ -109,11 +111,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map648.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 648\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 648\n  $game_temp.player_new_x = 54\n  $game_temp.player_new_y\
+          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
       - 'Fen Lamplighter: Mist''s too thick on the southern plank-line to the Weeping Fen right now. Wait for the dusk bells.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: South-West to The Weeping Fen 4
   at: [21, 55]
@@ -123,11 +126,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map648.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 648\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 648\n  $game_temp.player_new_x = 54\n  $game_temp.player_new_y\
+          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
       - 'Fen Lamplighter: Mist''s too thick on the southern plank-line to the Weeping Fen right now. Wait for the dusk bells.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: South-West to The Weeping Fen 5
   at: [22, 55]
@@ -137,11 +141,12 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map648.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 648\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 648\n  $game_temp.player_new_x = 54\n  $game_temp.player_new_y\
+          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
       - 'Fen Lamplighter: Mist''s too thick on the southern plank-line to the Weeping Fen right now. Wait for the dusk bells.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+  story: door_fixes
 - type: event
   name: Larch (Ch8 Leechman's Walk)
   at: [11, 35]

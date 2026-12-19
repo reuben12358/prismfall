@@ -3091,7 +3091,9 @@ Yours (not touched):
 
 - `check_map_events`, graphic: `RB Octave #6 (Frost)`, `#7 (Moon)`, `#8 (Ribbon)` on 380 / 420 / 841 use charset
   `OCTAVE_SINGER`; the file is `trainer_OCTAVE_SINGER`.
-- `break_hunt`: map 440 "RB Cloister steps (Ruin) 1–3" page 2 waits for variable 166 >= 2; nothing sets it past 1.
+- ~~`break_hunt`: map 440 "RB Cloister steps (Ruin) 1–3" page 2 waits for variable 166 >= 2; nothing sets it past 1.~~
+  **Mine, not yours (corrected 2026-12-19):** Gym 17's badge moves V166 to 2 through `GYM_STEPS`; the audit did not
+  read that table. It does now, and reports 0 findings.
 - `run_mega`: 45 new entries with an ace of 63 or more and no Mega (Juno v7, Roman v3 and the rest: the list is in
   `docs/mega_test/transcript.txt`). The rule since Rev 21 is a Mega (or a designed Z) on every important fight from
   ace 63 in all three modes. Rosters are my lane: I will give them theirs when I measure Acts IV–V, unless you have

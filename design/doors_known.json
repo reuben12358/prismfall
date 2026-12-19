@@ -1,0 +1,85 @@
+{
+ "_": "Doors tools/audit/doors.py finds and that are meant to be as they are, or wait on a design call. `--strict` (run_checks.sh) ignores them; everything else it prints as stuck / noback / mismatch fails the check.",
+ "known": [
+  {
+   "kind": "noback",
+   "map": 195,
+   "pos": [
+    22,
+    12
+   ],
+   "event": "Meridian Spire",
+   "why": "the Spire District (195) is an older Lumen exterior: nothing leads to it and the Spire's lobby opens onto the Concourse. Gemini's call whether it comes back (REVIEW.md 2026-12-19)."
+  },
+  {
+   "kind": "noback",
+   "map": 198,
+   "pos": [
+    15,
+    18
+   ],
+   "event": "Executive Lift to Lobby",
+   "why": "the Executive Gallery and the Dark Stone Core (198, 199) have no lift from the Spire's lobby: nothing in either story goes there. Gemini's call."
+  },
+  {
+   "kind": "noback",
+   "map": 492,
+   "pos": [
+    2,
+    12
+   ],
+   "event": "West Wing to Throne Room 1",
+   "why": "the Accord Palace is a ring: Entrance Hall -> a wing -> the Court of Wardens -> Entrance Hall. The wings lead on, not back."
+  },
+  {
+   "kind": "noback",
+   "map": 492,
+   "pos": [
+    22,
+    12
+   ],
+   "event": "East Wing to Gallery of Plates 1",
+   "why": "the Accord Palace is a ring (see the west wing)."
+  },
+  {
+   "kind": "noback",
+   "map": 772,
+   "pos": [
+    71,
+    28
+   ],
+   "event": "East Bleed Arch to The Dreaming Quarter 1",
+   "why": "the bleed arch sets the player down on the Dreaming Quarter's south plaza, where no arch is drawn; the way on is the rim trail to Cragholm. One-way unless Gemini draws an arch there."
+  },
+  {
+   "kind": "noback",
+   "map": 910,
+   "pos": [
+    20,
+    40
+   ],
+   "event": "Exit Grave Glass 1",
+   "why": "the Distortion Core is entered by a scene; its exit puts the player back in the world."
+  },
+  {
+   "kind": "noback",
+   "map": 960,
+   "pos": [
+    16,
+    33
+   ],
+   "event": "Exit Bleed Veil 1",
+   "why": "the Ruin Route's maps (960-963) have exits and no way in: the old story's Altered Act IV was never wired. Gemini's call."
+  },
+  {
+   "kind": "noback",
+   "map": 963,
+   "pos": [
+    22,
+    41
+   ],
+   "event": "Exit Ruined Crown 1",
+   "why": "the Ruin Route (see 960)."
+  }
+ ]
+}

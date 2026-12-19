@@ -129,10 +129,12 @@ events:
   - trigger: action
     through: true
     commands:
+    - {script: 'pfm_set(:door_underveil_from_pier, false)'}
     - {script: "pbMessage(_INTL(\"An unnumbered iron lift cage hangs paused between floors on purpose — a brass plate inside reads: 'UNDERVEILED EXPRESS — DIRECT\
         \ TO LANTERN TIERS.'\"))\nif pbConfirmMessage(_INTL(\"Ride the hidden lift cage straight down to Underveil - Lantern Tiers?\"))\npbSEPlay(\"Door enter\",\
         \ 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 74\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
         \ = 2\n  $scene.transfer_player\nend\nend"}
+  story: door_fixes
 - type: event
   name: Glassfall Sliver 2 (Scrap-Tower)
   at: [14, 18]
@@ -226,6 +228,30 @@ events:
   at: [52, 62]
   item: STARPIECE
   hidden: true
+- type: warp
+  name: Gate to The Drownings 9 (wide 41,71)
+  at: [41, 71]
+  to: {map: 821, x: 42, y: 2, dir: down}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: Gate to The Drownings 9 (wide 42,71)
+  at: [42, 71]
+  to: {map: 821, x: 42, y: 2, dir: down}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: Gate to The Drownings 9 (wide 43,71)
+  at: [43, 71]
+  to: {map: 821, x: 42, y: 2, dir: down}
+  se: Door enter
+  story: door_fixes
+- type: warp
+  name: Gate to The Drownings 9 (wide 44,71)
+  at: [44, 71]
+  to: {map: 821, x: 42, y: 2, dir: down}
+  se: Door enter
+  story: door_fixes
 raw: data/raw/820.npy
 size:
 - 72

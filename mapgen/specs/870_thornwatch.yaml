@@ -216,4 +216,22 @@ events:
   at: [36, 10]
   item: BIGNUGGET
   hidden: true
+- type: warp
+  name: To Wyrmspine 5 (wide 47,24)
+  at: [47, 24]
+  to: {map: 872, x: 3, y: 47, dir: right}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: To Wyrmspine 5 (wide 47,25)
+  at: [47, 25]
+  to: {map: 872, x: 3, y: 47, dir: right}
+  se: Door exit
+  story: door_fixes
+- type: warp
+  name: To Wyrmspine 5 (wide 47,26)
+  at: [47, 26]
+  to: {map: 872, x: 3, y: 47, dir: right}
+  se: Door exit
+  story: door_fixes
 raw: data/raw/870.npy

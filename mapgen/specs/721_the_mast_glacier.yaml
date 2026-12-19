@@ -42,31 +42,86 @@ events:
   at: [0, 100]
   to: {map: 720, x: 137, y: 36, dir: left}
   se: Door exit
-- type: warp
+- type: event
   name: East War-Road to Skaldfast Outer Walls 1
   at: [71, 63]
-  to: {map: 921, x: 2, y: 35, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - if: $game_switches[195] && $game_variables[102] < 18
+      then:
+      - The war-road is closed. Isenmar's sentries wave you back from the wall.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      else:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 921\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 35\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East War-Road to Skaldfast Outer Walls 2
   at: [71, 64]
-  to: {map: 921, x: 2, y: 35, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - if: $game_switches[195] && $game_variables[102] < 18
+      then:
+      - The war-road is closed. Isenmar's sentries wave you back from the wall.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      else:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 921\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 35\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East War-Road to Skaldfast Outer Walls 3
   at: [71, 65]
-  to: {map: 921, x: 2, y: 35, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - if: $game_switches[195] && $game_variables[102] < 18
+      then:
+      - The war-road is closed. Isenmar's sentries wave you back from the wall.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      else:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 921\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 35\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East War-Road to Skaldfast Outer Walls 4
   at: [71, 66]
-  to: {map: 921, x: 2, y: 35, dir: right}
-  se: Door exit
-- type: warp
+  pages:
+  - commands:
+    - if: $game_switches[195] && $game_variables[102] < 18
+      then:
+      - The war-road is closed. Isenmar's sentries wave you back from the wall.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      else:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 921\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 35\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
+- type: event
   name: East War-Road to Skaldfast Outer Walls 5
   at: [71, 67]
-  to: {map: 921, x: 2, y: 35, dir: right}
-  se: Door exit
+  pages:
+  - commands:
+    - if: $game_switches[195] && $game_variables[102] < 18
+      then:
+      - The war-road is closed. Isenmar's sentries wave you back from the wall.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      else:
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 921\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 35\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    through: true
+  story: door_fixes
 - type: warp
   name: North Mooring Approach to Anchorhold 1
   at: [34, 1]
