@@ -282,6 +282,13 @@ class << DemoRun
         seen_maps[$game_map.map_id] = true
       elsif b_unstick(n, mid, sig, tried)
         next
+      elsif (again = acts_here.min_by { |label, _g| ever[[mid, label]] })
+        # a state seen before, with everything in it tried: a newcomer just does the least-tried thing again
+        ever[[mid, again[0]]] += 1
+        Act1.blind_pick = ever[[mid, again[0]]]
+        b_try("blind #{mid} again #{again[0]}", again[1])
+        Act1.blind_pick = nil
+        seen_maps[$game_map.map_id] = true
       else
         log("RESULT BLIND GYM #{n}: nothing left to try on map #{mid}")
         acts = [acts, ACTIONS].max if !skip
