@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""The old story's fights, scenes and standing cast, taken off reboot saves (Claude, 2026-12-19).
+
+Reuben, 2026-12-19: "we should make it so that none of the old fights and plot points are relevant for the story now".
+
+Core 053's RETIRED list was filled chapter by chapter with the events each reboot chapter replaces. What it leaves
+is everything the reboot never touched but a reboot player can still walk into: the old story's named fights, scenes
+that move its step variables, and its characters standing where its plot left them. This finds those in the BUILT
+maps and writes them to plugins/Prismfall Core/057_RebootOldStory.rb, which adds them to RETIRED. Nothing is deleted
+from a map: like RETIRED, the events are left out of a map only while S195 is on.
+
+  FIGHT   a battle a reboot save can start against an old-story trainer type (OLD_TYPES) or an old-story boss
+          (OLD_BOSSES). The Gym Leaders' own events are not old: the reboot fights Gyms 1-16 through them.
+  NAME    an event named for the old plot's own people (OLD_NAMES) that a reboot save can see
+  STEPS   an old scene a reboot save can start that sets an old step variable (tools/audit/reboot_moves.py)
+  CAST    a named character (own charset, first page unconditional) who stands there whatever the story says
+
+Kept, and listed with the reason: side-quest givers (they wait for their quest, Core 053), cameos, anything that
+hands over an item or a Pokemon, heals, sells, or moves the player, any event a reboot scene moves by id, the
+Wardens' "Familiar Face" appearances, and anyone standing in a Gym (the Gyms are the reboot's too).
+To put a character back in the new story, build them as an "RB ..." event in a reboot layer.
+
+    python3 -I tools/audit/reboot_retire.py            # report
+    python3 -I tools/audit/reboot_retire.py --write    # report and write Core 057
+    python3 -I tools/audit/reboot_retire.py --check    # exit 1 if Core 057 is out of date (tools/run_checks.sh)
+"""
+import collections
+import glob
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, 'mapgen'))
+import reboot_moves as RM  # noqa: E402
+import rmarshal as M  # noqa: E402
+
+OUT = os.path.join(ROOT, 'plugins', 'Prismfall Core', '057_RebootOldStory.rb')
+OLD_TYPES = {'HOLLOW_GRUNT_M', 'HOLLOW_GRUNT_F', 'PUNK_ZARA', 'SUMP_BARON', 'CANTOR', 'OCTAVE_SINGER'}
+OLD_BOSSES = {'PECHARUNT_DEEP'}
+KEEP_SHEETS = {'AMARIA', 'TITANIA', 'PLAYER_A'}                # cameos and curiosities (design/CAMEOS.md)
+OLD_NAMES = re.compile(r'Kestrel|Voss\b|Calla\b|Prism Choir|Choir |Bereaved|Thrall|Null scanner|Imprint')   # the old plot's own people
+KEEP_NAMES = re.compile(r'^Familiar Face ')                    # the Wardens seen on the road early: not plot
+BATTLE = re.compile(r'TrainerBattle\.start\(\s*:(\w+)|Bosses\.wild_battle\(:(\w+)')
+USEFUL = re.compile(r'pbReceiveItem|pbItemBall|pbAddPokemon|pbAddToParty|pf_gift|heal_party|pbPokemonMart|player_new_map_id|'
+                    r'pf_trial|Trials\.|pbHiddenMoveAnimation|pbPokeCenterPC|Relics\.')
+
+
+def text_of(ev):
+    out = []
+    for pg in ev.pages:
+        for c in pg.list:
+            if c.code in (355, 655, 111) and c.parameters: out.append(' '.join(str(p) for p in c.parameters))
+            elif c.code == 201: out.append('player_new_map_id (transfer)')
+            elif c.code in (125, 126, 302, 314): out.append({125: 'pbReceiveItem (gold)', 126: 'pbReceiveItem (item)',
+                                                              302: 'pbPokemonMart (shop)', 314: 'heal_party (recover)'}[c.code])
+    return '\n'.join(out)
+
+
+def reachable_battles(ev):
+    for pg in ev.pages:
+        c = pg.condition
+        if c.switch1_valid or c.switch2_valid or c.self_switch_valid: continue
+        if c.variable_valid and 121 <= c.variable_id <= 149 and c.variable_value > 0: continue
+        local = set()
+        for ln in RM.lines_of(pg):
+            al = re.match(r'(\w+)\s*=\s*\$game_variables\[1[2-4]\d\]', ln)
+            if al: local.add(al.group(1)); continue
+            if RM.COND.match(ln) and (RM.OLD_TEST.search(ln) or any(re.search(r'\b%s\b' % n, ln) for n in local)): break
+            for m in BATTLE.finditer(ln): yield m.group(1) or m.group(2)
+
+
+def scan():
+    ret = RM.retired(base_only=True)
+    steps = {(r[0], r[3]) for r in RM.scan(base_only=True)[1]}
+    retire = collections.defaultdict(dict)        # map id => {name: reason}
+    kept = []
+    mapname = {}                                  # from the spec's file name: 231_mirefen_gym_puzzle_room_1.yaml
+    for f in glob.glob(os.path.join(ROOT, 'mapgen', 'specs', '[0-9][0-9][0-9]_*.yaml')):
+        b = os.path.basename(f)
+        mapname[int(b[:3])] = b[4:-5].replace('_', ' ').title()
+    for f in sorted(glob.glob(os.path.join(ROOT, 'maps_out', 'Data', 'Map[0-9][0-9][0-9].rxdata'))):
+        mid = int(os.path.basename(f)[3:6])
+        m = M.load_file(f)
+        moved = set()                             # ids a reboot scene moves or shows
+        for ev in m.events.values():
+            if not (ev.name or '').startswith('RB '): continue
+            for pg in ev.pages:
+                for c in pg.list:
+                    if c.code in (209, 207, 208) and c.parameters and isinstance(c.parameters[0], int) and c.parameters[0] > 0:
+                        moved.add(c.parameters[0])
+                    elif c.code in (355, 655):
+                        moved.update(int(x) for x in re.findall(r'game_map\.events\[(\d+)\]|get_character\((\d+)\)', str(c.parameters[0]))
+                                     for x in x if x)
+        for ev in m.events.values():
+            nm = ev.name or ''
+            if nm.startswith('RB ') or nm in ret[mid] or not ev.pages: continue
+            why = None
+            foes = [b for b in reachable_battles(ev)]
+            old = [b for b in foes if b in OLD_TYPES or b in OLD_BOSSES]
+            seen = any(not (pg.condition.switch1_valid or pg.condition.switch2_valid or pg.condition.self_switch_valid or
+                            (pg.condition.variable_valid and 121 <= pg.condition.variable_id <= 149 and
+                             pg.condition.variable_value > 0)) and (pg.graphic.character_name or pg.list and len(pg.list) > 1)
+                       for pg in ev.pages)
+            if old: why = 'FIGHT ' + old[0]
+            elif (mid, nm) in steps: why = 'STEPS'
+            elif OLD_NAMES.search(nm) and seen: why = 'NAME'
+            else:
+                p0 = ev.pages[0]
+                c = p0.condition
+                sheet = p0.graphic.character_name or ''
+                if not (c.switch1_valid or c.switch2_valid or c.self_switch_valid or c.variable_valid) and \
+                        re.fullmatch(r'[A-Z][A-Z_]+', sheet) and not sheet.startswith('NPC') and p0.graphic.opacity != 0 and \
+                        'Gym' not in mapname.get(mid, ''):
+                    why = 'CAST ' + sheet
+            if not why: continue
+            txt = text_of(ev)
+            sheet = ev.pages[0].graphic.character_name or ''
+            reason = None
+            if ev.id in moved: reason = 'a reboot scene moves it'
+            elif KEEP_NAMES.search(nm): reason = 'a Warden on the road'
+            elif sheet in KEEP_SHEETS: reason = 'cameo'
+            elif why.split()[0] in ('CAST', 'NAME') and USEFUL.search(txt): reason = 'does something: ' + USEFUL.search(txt).group(0)
+            if reason: kept.append((mid, nm, why, reason))
+            else: retire[mid][nm] = why
+    return retire, kept
+
+
+def render(retire):
+    q = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
+    L = ['#===============================================================================',
+         '# Prismfall Core - 057 The old story, off reboot saves (GENERATED: tools/audit/reboot_retire.py --write)',
+         '#-------------------------------------------------------------------------------',
+         '# Reuben, 2026-12-19: "we should make it so that none of the old fights and plot points are relevant for the',
+         '# story now". Core 053\'s RETIRED holds what each reboot chapter replaces. This adds what the reboot never',
+         '# touched and a reboot player could still walk into: the old story\'s named fights (FIGHT), scenes that move',
+         '# its steps (STEPS), and its characters standing where its plot left them (CAST). Like RETIRED, an event here',
+         '# is left out of its map only while S195 is on; nothing is deleted. To put a character back, build them as an',
+         '# "RB ..." event in a reboot layer. Do not edit by hand: change the rules in the tool and run it again.',
+         '#===============================================================================',
+         'module Prismfall', '  module Reboot', '    OLD_STORY = {']
+    for mid in sorted(retire):
+        for nm in sorted(retire[mid]):
+            L.append('      [%d, %s] => %s,' % (mid, q(nm), q(retire[mid][nm])))
+    L += ['    }.freeze', '    OLD_STORY.each_key { |(map_id, name)| RETIRED[map_id] = (RETIRED[map_id] || []) | [name] }',
+          '  end', 'end', '']
+    return '\n'.join(L)
+
+
+def main():
+    retire, kept = scan()
+    n = sum(len(v) for v in retire.values())
+    kinds = collections.Counter(w.split()[0] for v in retire.values() for w in v.values())
+    print('== RETIRE (%d on %d maps): %s' % (n, len(retire), ', '.join('%s %d' % kv for kv in sorted(kinds.items()))))
+    if '--quiet' not in sys.argv:
+        for mid in sorted(retire):
+            for nm, why in sorted(retire[mid].items()): print('   %4d %-44s %s' % (mid, nm[:44], why))
+    print('== KEPT (%d)' % len(kept))
+    for r in kept: print('   %4d %-44s %-18s %s' % (r[0], r[1][:44], r[2], r[3]))
+    out = render(retire)
+    cur = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
+    if '--write' in sys.argv:
+        open(OUT, 'w', encoding='utf-8').write(out)
+        print('wrote', os.path.relpath(OUT, ROOT))
+    elif '--check' in sys.argv and cur != out:
+        print('Core 057 is out of date: run tools/audit/reboot_retire.py --write')
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

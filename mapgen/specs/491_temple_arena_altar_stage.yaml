@@ -1428,7 +1428,7 @@ events:
         - if: pf_chose?(:ch15_roman_deal, :clean)
           then:
           - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Eighteen badges—no excuses, \PN. Let''s settle this!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_ROMAN, "Roman", 95)
             then:
             - 'Narration: Roman pauses at the tunnel arch and gives one quiet nod of pure respect.'
             - '\pf[ROMAN,serious]Roman: ...Clean match. Don''t embarrass yourself against Harlan.'
@@ -1445,7 +1445,7 @@ events:
           - if: pf_chose?(:ch8_reids_bridge, :turn_in)
             then:
             - '\pf[REID,serious]Reid: Eighteen badges solo. Didn''t need your pity on the bridge, don''t need it now. Fight me!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - 'Narration: Reid finally exhales a tiny, genuine smile for the first time since Act II.'
               - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me. Go beat Harlan, \PN.'
@@ -1458,7 +1458,7 @@ events:
               - {wait: 18}
             else:
             - '\pf[REID,happy]Reid: Same pier, same two rookies—except now all seven kingdoms are watching! Full power, \PN!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - {script: $player.heal_party}
               - var: [RB_CH19_STEP, 4]
@@ -1565,7 +1565,7 @@ events:
         - if: pf_chose?(:ch15_roman_deal, :clean)
           then:
           - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Eighteen badges—no excuses, \PN. Let''s settle this!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_ROMAN, "Roman", 95)
             then:
             - 'Narration: Roman pauses at the tunnel arch and gives one quiet nod of pure respect.'
             - '\pf[ROMAN,serious]Roman: ...Clean match. Don''t embarrass yourself against Harlan.'
@@ -1582,7 +1582,7 @@ events:
           - if: pf_chose?(:ch8_reids_bridge, :turn_in)
             then:
             - '\pf[REID,serious]Reid: Eighteen badges solo. Didn''t need your pity on the bridge, don''t need it now. Fight me!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - 'Narration: Reid finally exhales a tiny, genuine smile for the first time since Act II.'
               - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me. Go beat Harlan, \PN.'
@@ -1595,7 +1595,7 @@ events:
               - {wait: 18}
             else:
             - '\pf[REID,happy]Reid: Same pier, same two rookies—except now all seven kingdoms are watching! Full power, \PN!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - {script: $player.heal_party}
               - var: [RB_CH19_STEP, 4]
@@ -1702,7 +1702,7 @@ events:
         - if: pf_chose?(:ch15_roman_deal, :clean)
           then:
           - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Eighteen badges—no excuses, \PN. Let''s settle this!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_ROMAN, "Roman", 95)
             then:
             - 'Narration: Roman pauses at the tunnel arch and gives one quiet nod of pure respect.'
             - '\pf[ROMAN,serious]Roman: ...Clean match. Don''t embarrass yourself against Harlan.'
@@ -1719,7 +1719,7 @@ events:
           - if: pf_chose?(:ch8_reids_bridge, :turn_in)
             then:
             - '\pf[REID,serious]Reid: Eighteen badges solo. Didn''t need your pity on the bridge, don''t need it now. Fight me!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - 'Narration: Reid finally exhales a tiny, genuine smile for the first time since Act II.'
               - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me. Go beat Harlan, \PN.'
@@ -1732,7 +1732,7 @@ events:
               - {wait: 18}
             else:
             - '\pf[REID,happy]Reid: Same pier, same two rookies—except now all seven kingdoms are watching! Full power, \PN!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - {script: $player.heal_party}
               - var: [RB_CH19_STEP, 4]
@@ -1812,7 +1812,7 @@ events:
           - {script: 'Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 2.6)'}
           - 'Narration: All seventeen stolen Plates lock forcefully into the Hollow Jewel Crucible—forcing ARCEUS down under eclipse skies!'
           - {script: 'Prismfall::StageTableau.hide'}
-          - if: Prismfall::Bosses.wild_battle(:ARCEUS_FINALE)
+          - if: Prismfall::Eighteen.battle
             then:
             - 'Narration: Arceus''s radiant wheel dims to silent white stone. The wind dies completely across Crownhaven.'
             - tone: [-255, -255, -255, 0, 18]
@@ -1851,7 +1851,6 @@ events:
           - '\pf[ORIN,happy]Director Orin: Before we raise a single Poké Ball, hear me once without masks.'
           - '\pf[ORIN,happy]Director Orin: Take the Champion''s seat beside me. Let us bind the Jewel together—no more dead tides, no more freezing winters, no more
             wars.'
-          - 'WARNING: Accepting Director Orin Vey''s Gilded Seat ends your journey in a gilded cage under the Bound Jewel (Earned Game Over)!'
           - choices: [Refuse Orin's seat — fight for Velmora's Open Sky, Accept Director Orin's Gilded Seat]
             branches:
             - - {script: 'pf_choose(:ch20_seat, :refuse)'}
@@ -1873,7 +1872,7 @@ events:
           - {script: 'Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 3.0)'}
           - 'Narration: All seventeen glowing Type Plates rise freely from the Crucible pillars, orbiting a radiant silhouette descending through the aurora: ARCEUS!'
           - {script: 'Prismfall::StageTableau.hide'}
-          - if: Prismfall::Bosses.wild_battle(:ARCEUS_FINALE)
+          - if: Prismfall::Eighteen.battle
             then:
             - 'Narration: Arceus lowers its golden wheel before you—offering the Bound Jewel freely into your choice.'
             - if: Prismfall::Tallies.seven_hearths?

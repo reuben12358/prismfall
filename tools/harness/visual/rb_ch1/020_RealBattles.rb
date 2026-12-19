@@ -44,7 +44,7 @@ module RealRun
   STYLE     = (ENV["RB_STYLE"] || "team")
   EXPALL    = ENV["RB_EXPALL"] == "1"         # force the Exp. All's effect on (Larch hands one over in the reboot's Chapter 1 now, so it is on anyway)
   TOWNS     = [100, 140, 120, 570, 160, 590, 180]        # a Pokémon Center and a Mart (Act I; later towns: town?)
-  BIG       = /LEADER_|RIVAL_|FIXER_|RADICAL_|COMMANDER_|DOCTOR_|CHAMPION_|DIRECTOR_|CAPTAIN_/   # the story's named fights: the best leads, the log is kept
+  BIG       = /LEADER_|RIVAL_|FIXER_|RADICAL_|COMMANDER_|DOCTOR_|CHAMPION_|DIRECTOR_|CAPTAIN_|ARCEUS_/   # the story's named fights: the best leads, the log is kept
   HEALS     = [:POTION, :SUPERPOTION, :HYPERPOTION]
   @seen = {}; @n = 0; @last_grass = nil; @own_wild = false; @catching = false; @battle = nil; @events = []
   @n = File.foreach(LOG).count if File.exist?(LOG) && !ENV["ACT1_FROM"].to_s.empty?   # a resumed walk goes on numbering
@@ -252,6 +252,8 @@ module RealRun
     def title(mod, args)
       flat = args.flatten
       return "wild " + flat.select { |a| a.is_a?(Symbol) || a.is_a?(Integer) }.each_slice(2).map { |s, l| "#{s} #{l}" }.join(" + ") if mod == WildBattle
+      staged = flat.select { |a| a.is_a?(NPCTrainer) }           # a fight in stages hands the battle its own trainers
+      return staged.map { |t| "#{t.trainer_type}/#{t.name}/stage:#{(Prismfall::RivalMemory.stage rescue nil) || t.party.length}" }.join(" + ") if !staged.empty?
       return flat.select { |a| a.is_a?(Symbol) || a.is_a?(String) || a.is_a?(Integer) }.join("/")
     end
 
@@ -277,7 +279,27 @@ module RealRun
       return n
     end
 
+    # RB_SEED_MEMORY=1: a save made before Bosses 123 has no record of the first fight with each rival. For a run that
+    # starts late, write the record a real playthrough makes in Chapter 1: the party's starter at level 5 against the
+    # rival's first team. A test fixture for the walker only; the game never does this.
+    def seed_memory
+      @seeded = true
+      return if !ENV["RB_SEED_MEMORY"] || !defined?(Prismfall::RivalMemory)
+      store = ($PokemonGlobal.pf_first_fights ||= {})
+      baby = $player.party.map { |pk| GameData::Species.get(pk.species).get_baby_species }
+      starter = baby.find { |sp| [:BULBASAUR, :CHARMANDER, :SQUIRTLE, :ROWLET, :LITTEN, :POPPLIO].include?(sp) } || baby.first
+      Prismfall::RivalMemory::RIVALS.each do |type|
+        next if store[type]
+        name = type.to_s.sub("RIVAL_", "").capitalize
+        first = (1..6).map { |v| (pbLoadTrainer(type, name, v) rescue nil) }.compact.min_by { |t| t.party.map(&:level).max }
+        next if !first
+        store[type] = { :player => [Marshal.dump(Pokemon.new(starter, 5))], :rival => first.party.map { |pk| Marshal.dump(pk) }, :chapter => 1 }
+        DemoRun.log("REAL seeded the first fight with #{name}: #{starter} 5 against #{first.party.map { |pk| "#{pk.species} #{pk.level}" }.join(', ')}")
+      end
+    end
+
     def fight(mod, args)
+      seed_memory if !@seeded
       rules0 = $game_temp.battle_rules.dup
       can_lose0 = !!rules0["canLose"]
       outvar = rules0["outcomeVar"] || 1
@@ -338,6 +360,18 @@ module RealRun
         res = { 1 => "WON", 2 => "LOST", 3 => "fled", 4 => "CAUGHT", 5 => "draw" }[outcome] || outcome.to_s
         DemoRun.log("REAL #{res} #{name} try #{tries} turns #{row[:turns]} faints #{pf}/#{before.length} | party #{party_text} | foes #{foes.map { |s, l| "#{s} #{l}" }.join(', ')}")
         break if [1, 3, 4].include?(outcome)
+        if can_lose0 && !own                               # a fight that is offered again after a loss (Core 058, Bosses 122)
+          @lost_again ||= Hash.new(0)
+          if (@lost_again[name] += 1) >= TRIES
+            note("wall", :title => name, :tries => @lost_again[name])
+            DemoRun.log("REAL WALL #{name}: lost #{@lost_again[name]} times; passed so the rest can be measured")
+            @lost_again[name] = 0
+            $player.heal_party
+            outcome = 1
+            $game_variables[outvar] = 1
+            break
+          end
+        end
         break if can_lose0 || own                          # the story goes on after this loss / a wild Pokémon: the Center
         lost = blackout_money
         if tries >= TRIES

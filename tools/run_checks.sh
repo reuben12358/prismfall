@@ -79,6 +79,7 @@ check break_hunt             300 "(^|[^0-9])[1-9][0-9]* finding" "$PY" -I tools/
 # every door as a pair: a way back, set down by the door you used, and somewhere to stand (design/DOORS.md)
 check doors                  300 ""         "$PY" -I tools/audit/doors.py --kind stuck noback mismatch --strict
 check reboot_moves           300 ""         "$PY" -I tools/audit/reboot_moves.py --strict
+check reboot_retire          300 ""         "$PY" -I tools/audit/reboot_retire.py --check --quiet
 check validate_trainers      120 "$NONZERO" "$PY" -I tools/validate_trainers.py
 check validate_fields        120 "$NONZERO" ruby tools/validate_fields.rb
 check validate_encounters    120 "$NONZERO" "$PY" -I tools/validate_encounters.py

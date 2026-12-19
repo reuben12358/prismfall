@@ -258,17 +258,8 @@ check("  the third road at Mirefen keeps the Toxic Plate", T.plates_lost.length 
 ledger[:ch6_mirefen_strike] = :convoy
 ledger[:ch1_tide_stone] = :turned_in
 check("  turned in at the Tide Stone: Splash lost too (7), and the next Plate choice warns", T.plates_lost.length == 7 && T.warn_plate? && !T.ignition?)
-check("  at seven, Reid's Bridge, the siege and the Ice Vault each warn; the Tide Stone and Mirefen can't be the eighth",
-      T.plate_risk?(:ch8_reids_bridge) && T.plate_risk?(:ch9_siege) && T.plate_risk?(:ch10_mila_split) &&
-        !T.plate_risk?(:ch1_tide_stone) && !T.plate_risk?(:ch6_mirefen_strike) && !T.plate_risk?(:ch10_standoff))
-ledger[:ch6_mirefen_strike] = :third_road
-check("  at six (the third road was taken) no choice warns", !T.plate_risk?(:ch8_reids_bridge) && !T.plate_risk?(:ch10_mila_split))
-ledger[:ch6_mirefen_strike] = nil
-check("  before Mirefen is decided the Toxic Plate isn't counted against a choice", !T.plate_risk?(:ch8_reids_bridge))
-ledger[:ch6_mirefen_strike] = :convoy
 ledger[:ch8_reids_bridge] = :let_cross
 check("  let Reid cross: 8 lost, the Premature Crucible Ignition", T.ignition?)
-check("  a choice already made the losing way doesn't count twice against itself", T.plate_risk?(:ch8_reids_bridge) && T.plate_risk?(:ch9_siege))
 ledger[:ch12_ruin_ponr] = :ruin
 check("  on the Ruin Route the ledger doesn't apply", !T.ignition? && !T.warn_plate?)
 ledger.delete(:ch12_ruin_ponr)
@@ -378,7 +369,8 @@ Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "*.yaml")].each do |f|
     spec_names[d["id"]] = (d["events"] || []).map { |e| e["name"] }.compact
   end
 end
-missing = RB::RETIRED.flat_map { |mid, names| names.reject { |n| (spec_names[mid] || []).include?(n) }.map { |n| "#{mid}:#{n}" } }
+# (a trainer the builder names "<name> Trainer(3)" is in the spec as "<name>": Core 057 lists the built name)
+missing = RB::RETIRED.flat_map { |mid, names| names.reject { |n| (spec_names[mid] || []).include?(n) || (spec_names[mid] || []).include?(n.sub(/ Trainer\(\d+\)\z/, "")) }.map { |n| "#{mid}:#{n}" } }
 check("every event 053 retires is on its map (#{RB::RETIRED.values.flatten.length} on #{RB::RETIRED.length} maps)",
       missing.empty?, missing.first(5).inspect)
 dupes = spec_names.flat_map { |mid, names| names.select { |n| n.start_with?("RB ") }.tally.select { |_n, c| c > 1 }.keys.map { |n| "#{mid}:#{n}" } }
@@ -837,15 +829,28 @@ check("every named trainer can see the player: its built event name carries the 
 gates = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "warden_gates.json")))["wardens"].map { |w| w["cap"] }
 check("design/warden_gates.json carries the level caps in force (it kept the curve of before 12-14)",
       gates == Prismfall::GYMS.first(18).map { |g| g[:cap] }, "#{gates.inspect} vs #{Prismfall::GYMS.first(18).map { |g| g[:cap] }.inspect}")
-# 2026-12-18, the fought walk of Acts II-III: the ordinary trainers of the Snowy Mountain roads won half their fights
-# (every other road's, 0-7%). The field gave Blizzard x1.5 as an Ice move and x1.3 again as a wind, and let it never
-# miss with no hail up.
+# Reuben, 2026-12-19: "please do not nerf fights, let the trainers be difficult". The Snowy Mountain field is as it
+# was built (wind moves x1.3 on top of Ice x1.5; Blizzard and Thunder never miss), and Styr, Eskil and the
+# Wyrmspine's teams are their own again.
 snow = FieldEffects.data(:SNOWY_MOUNTAIN) rescue (FieldEffects.get(:SNOWY_MOUNTAIN) rescue nil)
 snow_winds = ((snow && snow[:damage_mods]) || []).flat_map { |m| m[:moves] || [] }
-check("Snowy Mountain: Ice moves are boosted once (Blizzard, Icy Wind and Mountain Gale are not gale moves too), and Blizzard can miss without hail",
-      !snow.nil? && (snow_winds & [:BLIZZARD, :ICYWIND, :MOUNTAINGALE]).empty? && snow_winds.include?(:HURRICANE) &&
-      ((snow[:accuracy_mods] || []).none? { |m| (m[:moves] || []).include?(:BLIZZARD) }) && snow[:type_mods][:ICE] == 1.5,
+check("Snowy Mountain is not softened: Blizzard rides the gale and never misses",
+      !snow.nil? && snow_winds.include?(:BLIZZARD) &&
+      ((snow[:accuracy_mods] || []).any? { |m| (m[:moves] || []).include?(:BLIZZARD) }) && snow[:type_mods][:ICE] == 1.5,
       "winds #{snow_winds.inspect} accuracy #{snow && snow[:accuracy_mods].inspect}")
+# 2026-12-19, the Eighteen (Bosses 122): three teams of six Arceus forms, every one a boss with one break bar, and
+# between them all eighteen types once each.
+e18 = Prismfall::Eighteen::TEAMS.map { |nm| pbLoadTrainer(:ARCEUS_CHORUS, nm, 0) rescue nil }
+e18.compact.each { |t| EventHandlers.trigger(:on_trainer_load, t) }          # as a battle does
+e18_types = e18.compact.flat_map { |t| t.party.map { |p| GameData::Species.get_species_form(:ARCEUS, p.form).types.first } }
+check("the Eighteen: three teams of six Arceus, eighteen types once each, the last of all Arceus's own",
+      e18.compact.length == 3 && e18.all? { |t| t.party.length == 6 && t.party.all? { |p| p.isSpecies?(:ARCEUS) } } &&
+        e18_types.uniq.length == 18 && e18_types.last == :NORMAL, e18_types.inspect)
+check("  every one of them is a boss with one break bar",
+      e18.compact.all? { |t| t.party.all? { |p| p.prismfall_boss_id == :ARCEUS_ASPECT } } &&
+        Prismfall::Bosses.bars_for(Prismfall::Bosses.get(:ARCEUS_ASPECT)) == 2)
+e18_hard = (pbLoadTrainer(:ARCEUS_CHORUS, "the Dawn", 100) rescue nil)
+check("  Hard and Casual have their own teams", !e18_hard.nil? && !(pbLoadTrainer(:ARCEUS_CHORUS, "the Dawn", 200) rescue nil).nil?)
 # 2026-12-18: the engine's blackout fee (level x up to 120) left the fought walk at $0 from Chapter 6 on. It is capped
 # at a share of the money carried on Casual and Standard (Core 054); Hard keeps the engine's fee.
 fees = begin
@@ -867,6 +872,135 @@ rb_go = (defined?(Prismfall::Reboot::GAME_OVERS) ? Prismfall::Reboot::GAME_OVERS
 check("the reboot's earned game overs are in the registry the game-over screen reads (#{rb_go.length})",
       rb_go.length >= 3 && rb_go.all? { |id| d = Prismfall::Narrative::GAME_OVERS[id]; d && !d[:title].to_s.empty? && !d[:epitaph].to_s.empty? },
       rb_go.map { |id| (Prismfall::Narrative::GAME_OVERS[id] || {})[:title] }.inspect)
+
+# 2026-12-19, "none of the old fights and plot points are relevant for the story now": Core 057 (generated) adds the
+# old story's fights, scenes and standing cast to RETIRED. The Gyms are the reboot's too and must stay.
+old = (defined?(Prismfall::Reboot::OLD_STORY) ? Prismfall::Reboot::OLD_STORY : {})
+check("the old story's fights, scenes and cast are off reboot saves (#{old.size}), and every one is in RETIRED",
+      old.size > 100 && old.all? { |(mid, nm), _| Prismfall::Reboot::RETIRED[mid].to_a.include?(nm) } &&
+        Prismfall::Reboot::RETIRED[453].to_a.include?("Princess Lyra (Leafeon)") &&
+        Prismfall::Reboot::RETIRED[845].to_a.include?("Pecharunt (Lightless Deep Boss)"))
+check("  no Gym Leader, quest giver or Warden on the road is among them",
+      old.none? { |(mid, nm), why| why.include?("gym_battle") || nm.start_with?("Quest:") || nm.start_with?("Familiar Face") } &&
+        !Prismfall::Reboot::RETIRED[111].to_a.include?("Warden Kaito Ren") && !Prismfall::Reboot::RETIRED[131].to_a.include?("Tamsin"))
+
+# 2026-12-19, the rival's memory (Bosses 123): the Festival semifinal cuts to the first fight and back.
+rm = begin
+  RM = Prismfall::RivalMemory
+  s195 = $game_switches[195]; party0 = $player.party; store0 = $PokemonGlobal.pf_first_fights; v119 = $game_variables[119]
+  $game_switches[195] = true; $game_variables[119] = 0; $PokemonGlobal.pf_first_fights = nil
+  $player.party = [Pokemon.new(:ROWLET, 5)]
+  first = pbLoadTrainer(:RIVAL_REID, "Reid", 1)
+  EventHandlers.trigger(:on_trainer_load, first)                     # the first fight: recorded
+  rec1 = RM.record(:RIVAL_REID)
+  $player.party = [Pokemon.new(:DECIDUEYE, 95), Pokemon.new(:GARCHOMP, 95)]
+  EventHandlers.trigger(:on_trainer_load, pbLoadTrainer(:RIVAL_REID, "Reid", 95))   # a later fight: not recorded again
+  same = RM.record(:RIVAL_REID).equal?(rec1) && Marshal.load(rec1[:player][0]).species == :ROWLET
+  stages = []
+  class << TrainerBattle
+    alias __guard_start_core start_core
+    def start_core(*args)
+      t = args[0]
+      $guard_stages << [Prismfall::RivalMemory.stage, t.party.map(&:species), $player.party.map { |p| [p.species, p.level] },
+                        $game_temp.battle_rules.dup, t.party.map(&:level).max]
+      $game_temp.clear_battle_rules
+      return $guard_outcomes.shift
+    end
+  end
+  $guard_stages = stages
+  $guard_outcomes = [1, 2, 1]                                         # win now, lose then, win now
+  full = pbLoadTrainer(:RIVAL_REID, "Reid", 95).party.map(&:species)
+  setBattleRule("field", :PRISM_ARENA)
+  won = RM.duel(:RIVAL_REID, "Reid", 95)
+  after = $player.party.map { |p| [p.species, p.level] }
+  $guard_outcomes = [2]
+  lost_first = RM.duel(:RIVAL_REID, "Reid", 95)
+  n_after_loss = stages.length
+  $PokemonGlobal.pf_first_fights = nil                               # an old save: the plain fight
+  plain = nil
+  class << TrainerBattle
+    alias __guard_start start
+    def start(*args); $guard_plain = args; return true; end
+  end
+  RM.duel(:RIVAL_REID, "Reid", 95)
+  plain = $guard_plain
+  class << TrainerBattle
+    alias start __guard_start
+    alias start_core __guard_start_core
+  end
+  $player.party = party0; $PokemonGlobal.pf_first_fights = store0; $game_switches[195] = s195; $game_variables[119] = v119
+  { :rec => !rec1.nil?, :same => same, :won => won, :stages => stages, :after => after, :full => full,
+    :lost_first => lost_first, :n => n_after_loss, :plain => plain, :stage_end => RM.stage }
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message} #{e.backtrace.first(3).join(' | ')}" }
+end
+st = rm[:stages] || []
+check("the rival's memory: the first fight with Reid is recorded once, both parties as they were",
+      rm[:rec] && rm[:same], rm[:err].to_s)
+check("  the semifinal is three stages: his first three now, the first fight then, his last three now",
+      rm[:won] == true && st.length >= 3 && st[0][0] == :now_first && st[1][0] == :then && st[2][0] == :now_last &&
+        st[0][1] == rm[:full][0, 3] && st[2][1] == rm[:full][3..] && st[1][4] <= 12,
+      st.first(3).map { |x| [x[0], x[1], x[4]] }.inspect)
+check("  THEN is fought with the party of that day, can be lost, and gives no Exp or money; the present party comes back",
+      st.length >= 3 && st[1][2] == [[:ROWLET, 5]] && st[1][3]["canLose"] == true && st[1][3]["expGain"] == false && st[1][3]["moneyGain"] == false &&
+        st[0][2] == [[:DECIDUEYE, 95], [:GARCHOMP, 95]] && st[2][2] == st[0][2] && rm[:after] == st[0][2] &&
+        st[0][3]["field"] == :PRISM_ARENA && st[2][3]["field"] == :PRISM_ARENA && !st[1][3].key?("field") && st[0][3]["moneyGain"] == false,
+      [st[1] && st[1][2], st[1] && st[1][3], st[0] && st[0][3], rm[:after]].inspect)
+check("  losing the first stage ends it there, and a save with no record gets the plain fight",
+      rm[:lost_first] == false && rm[:n] == 4 && rm[:plain] == [:RIVAL_REID, "Reid", 95] && rm[:stage_end].nil?,
+      [rm[:lost_first], rm[:n], rm[:plain], rm[:stage_end]].inspect)
+
+# 2026-12-19, fights you may not lose (Core 058, Bosses 124) and the Game Over screen's "Stand again".
+ff = begin
+  FF = Prismfall::FatalFights
+  s195 = $game_switches[195]; $game_switches[195] = true
+  ids = FF::TRAINERS.values + FF::BOSSES.values + [FF::EIGHTEEN]
+  reg = ids.all? { |id| d = Prismfall::Narrative::GAME_OVERS[id]; d && !d[:title].to_s.empty? && !d[:epitaph].to_s.empty? }
+  known = FF::TRAINERS.keys.all? { |t, n, v| !(pbLoadTrainer(t, n, v) rescue nil).nil? } && FF::BOSSES.keys.all? { |b| Prismfall::Bosses.exists?(b) }
+  class << Prismfall
+    alias __guard_game_over game_over
+    def game_over(id, can_reload = true, again = false); $guard_go << [id, again]; return $guard_go_answers.shift; end
+  end
+  $guard_go = []; $guard_go_answers = [:retry, :retry]
+  tries = 0; rules = []
+  r1 = FF.fight(:GO_RB_GATES_SHUT) { tries += 1; rules << $game_temp.battle_rules["canLose"]; $game_temp.clear_battle_rules; tries == 3 }
+  $guard_go_answers = [true]
+  r2 = FF.fight(:GO_RB_GATES_SHUT) { $game_temp.clear_battle_rules; false }
+  n_go = $guard_go.length
+  setBattleRule("canLose")
+  r3 = FF.fight(:GO_RB_GATES_SHUT) { $game_temp.clear_battle_rules; false }           # the event lets the story go on
+  $game_switches[195] = false
+  r4 = FF.fight(:GO_RB_GATES_SHUT) { false }                                          # the old story: untouched
+  class << Prismfall
+    alias game_over __guard_game_over
+  end
+  $game_switches[195] = s195
+  d0 = Prismfall.state.difficulty
+  allow = [:CASUAL, :STANDARD, :HARD].map { |m| Prismfall.state.difficulty = m; Prismfall::GameOver.retry_allowed? }
+  Prismfall.state.difficulty = d0
+  { :reg => reg, :known => known, :r1 => r1, :tries => tries, :rules => rules, :r2 => r2, :n_go => n_go,
+    :go => $guard_go.dup, :r3 => r3, :r4 => r4, :allow => allow, :standing => FF.standing }
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message} #{e.backtrace.first(3).join(' | ')}" }
+end
+check("fights you may not lose: every one is a real trainer or boss with a game over in the registry (#{(Prismfall::FatalFights::TRAINERS.size + Prismfall::FatalFights::BOSSES.size + 1 rescue 0)})",
+      ff[:reg] && ff[:known], ff[:err].to_s)
+check("  a loss is a game over with no blackout; \"Stand again\" fights again until it is won",
+      ff[:r1] == true && ff[:tries] == 3 && ff[:rules] == [true, true, true] && ff[:go].first(2) == [[:GO_RB_GATES_SHUT, true]] * 2,
+      [ff[:r1], ff[:tries], ff[:rules], ff[:go]].inspect)
+check("  leaving the screen any other way ends the fight; a fight the story lets you lose, and the old story, are untouched",
+      ff[:r2] == false && ff[:n_go] == 3 && ff[:r3] == false && ff[:r4] == false && ff[:go].length == 3 && !ff[:standing],
+      [ff[:r2], ff[:n_go], ff[:r3], ff[:r4], ff[:go].length].inspect)
+check("  \"Stand again\" is offered on Casual and Standard, not on Hard", ff[:allow] == [true, true, false], ff[:allow].inspect)
+
+# 2026-12-19, chapter saves (Core 056): the way back from a game over earned chapters ago, now that nothing warns.
+cs = begin
+  CS = Prismfall::ChapterSaves
+  { :api => CS.respond_to?(:list) && CS.respond_to?(:off?) && CS.respond_to?(:update), :list => CS.list.is_a?(Array) }
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message}" }
+end
+check("chapter saves: the list the Game Over screen offers is there", cs[:api] && cs[:list], cs[:err].to_s)
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"

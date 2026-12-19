@@ -42,7 +42,8 @@ CHAPTER = re.compile(r'\$game_variables\[(10[12])\]\s*=(?!=)|Prismfall::Festival
 STEP = re.compile(r'\$game_variables\[(1[2-4]\d)\]\s*=(?!=)')
 
 
-def retired():
+def retired(base_only=False):
+    """map id => names left out of reboot saves: Core 053's RETIRED, plus Core 057's generated OLD_STORY."""
     src = open(os.path.join(ROOT, 'plugins', 'Prismfall Core', '053_StoryReboot.rb'), encoding='utf-8').read()
     blk = src[src.find('RETIRED = {'):]
     blk = blk[:blk.find('\n    }')]
@@ -51,6 +52,10 @@ def retired():
     for m in re.finditer(r'^\s+(\d+) => \[(.*?)\]', blk, re.S | re.M):
         for n in re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2)):
             out[int(m.group(1))].add(n.replace('\\"', '"'))
+    more = os.path.join(ROOT, 'plugins', 'Prismfall Core', '057_RebootOldStory.rb')
+    if not base_only and os.path.exists(more):
+        for m in re.finditer(r'^\s+\[(\d+), "((?:[^"\\]|\\.)*)"\] => ', open(more, encoding='utf-8').read(), re.M):
+            out[int(m.group(1))].add(m.group(2).replace('\\"', '"').replace('\\\\', '\\'))
     return out
 
 
@@ -68,8 +73,8 @@ def lines_of(pg):
             for v in range(c.parameters[0], c.parameters[1] + 1): yield '$game_variables[%d] = (set)' % v
 
 
-def scan():
-    ret = retired()
+def scan(base_only=False):
+    ret = retired(base_only)
     chapter, steps = [], []
     for f in sorted(glob.glob(os.path.join(ROOT, 'maps_out', 'Data', 'Map[0-9][0-9][0-9].rxdata'))):
         mid = int(os.path.basename(f)[3:6])
