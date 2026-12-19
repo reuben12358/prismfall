@@ -124,7 +124,11 @@ the gym's own field (Dragon ×1.5, Fire ×1.3, Dragons take ×0.83). The Ashkaar
 in front of Coalossal, Arcanine and Garchomp, beat the typical team 25 times in 30. That is a harder fight than most
 Wardens, from a trainer with no name.
 
-**Changed (rosters are mine):** the two maps get their own version of the five teams, as other shared families do
+**Undone on 2026-12-19** (Reuben: "please do not nerf fights, let the trainers be difficult"). The road versions
+below were removed the same day; the Wyrmspine and the Rift fight the families' own teams again, as measured in the
+first column. The rest of this section is the record of what was tried.
+
+**Tried and removed:** the two maps got their own version of the five teams, as other shared families do
 (`story_zzz_trainer_bands.py`, v81). Standard is two levels down; the Captain is three Pokémon (Camerupt, Arcanine,
 Garchomp) with no Drought and no Dragon attack on the Garchomp. Hard and Casual keep the family's teams. The family
 itself, and so Gym 18's floors and Sigrun, is untouched.
@@ -138,9 +142,8 @@ itself, and so Gym 18's floors and Sigrun, is untouched.
 | Hjal & Ama (the Wyrmscar Rift) | 76% | 87% |
 
 The field is the bigger half of it. The Captain's road team with the Dragon Claw back on its Garchomp wins 53% in the
-den and 90% on a Mountain field; the three riders' road versions win 83–100% on a Mountain field. A road is not a
-lair: I would give the Wyrmspine the Mountain field and keep the den for the gym. The map's field is set in Gemini's
-generator (`wyrmrest_frontier.py`), so that is a request in the review, not a change here.
+den and 90% on a Mountain field; the three riders' road versions win 83–100% on a Mountain field. The request to Gemini
+for a Mountain field there is withdrawn with the rest: the road stays as hard as it was built.
 
 ## Megas
 
@@ -151,7 +154,8 @@ Heracross, Tessa v95 an Ampharosite, Magnus v50 a Scizorite. Seven go without by
 
 ## What was not changed
 
-- No Warden, rival or story boss on Standard or Hard (Reuben: "they are meant to be hard").
+- No Warden, rival or story boss on Standard or Hard (Reuben: "they are meant to be hard"), and since 2026-12-19
+  no road trainer either ("please do not nerf fights").
 - The finale's levels, and the cap of 95 through it (above).
 - The Wyrmspine's field, the trainers on the road, the scenes: Gemini's.
 

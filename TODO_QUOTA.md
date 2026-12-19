@@ -38,22 +38,22 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
 - [x] **Acts II–III with every battle fought** (Reuben, 2026-12-18: "get to it!"): `RB_REAL=1 ACT1_FROM=act2`, four
   full playthroughs, `design/ACTS23_DIFFICULTY.md`. Found and fixed: the AI could not attack Wonder Guard (Base Fixes
   011); 208 named trainers never saw the player (`mapgen/build.py`, 79 maps; this was the level jump at each chapter's
-  first boss); the Snowy Mountain roads' ordinary trainers won half their fights (field: Ice moves boosted once,
-  Blizzard misses without hail; Styr and Eskil to four Pokémon); the blackout fee emptied the wallet (Core 054: the
+  first boss); the Snowy Mountain roads' ordinary trainers won half their fights (softened on 12-18 and restored on
+  12-19: "please do not nerf fights"); the blackout fee emptied the wallet (Core 054: the
   engine's fee or 10% of the money carried, 5% on Casual, Hard unchanged). Wardens and story bosses untouched.
 - [x] **One fought run from New Game to the ending, every fix in** (2026-12-19, run R: 1,356 battles):
   `design/ACTS45_DIFFICULTY.md`; Act I's own numbers are a section of `design/ACT1_DIFFICULTY.md`. Money never at $0.
 - [x] **Acts IV–V walked and fought** (2026-12-19): legs rb24–rb31 (`050_RebootActs45.rb`). The first walk ended in
-  the Act IV Game Over on its own ordinary picks: a `WARNING:` now stands before the pick that would be the eighth
-  Plate (`plate_risk?`, `story_zzz_plate_warnings.py`). An action door only answered when stood on (Core 055, ten
+  the Act IV Game Over on its own ordinary picks (the warning added for it was taken out on 12-19: no warnings before
+  a game over; chapter saves instead, Core 056). An action door only answered when stood on (Core 055, ten
   doors). Five old scenes moved the reboot's chapter or started the old Festival: retired, and
   `tools/audit/reboot_moves.py` is a check. The Wyrmspine's and the Rift's road trainers won 16–80% against the
-  typical team: road versions (v81), 80–100%. 15 late rival teams had no Mega: done (`run_mega` 93/93).
+  typical team (left so: the v81 road versions were removed on 12-19). 15 late rival teams had no Mega: done (`run_mega` 93/93).
 - [x] **Every door, stair and map exit checked** (Reuben, 2026-12-19): `design/DOORS.md`, `tools/audit/doors.py` (a
   check), `story_zzz_door_fixes.py` (44 maps).
 - [ ] The walker does not stop for Odessa's HM02 after Gym 8, so its flight from the Rimed Sands to Wyrmrest
   (Chapter 18 → 19) is done by hand and logged FORCED. Have rb19 take the gift.
-- [ ] Gym puzzle rooms 13–18 are not walked (the walk is set down in each arena).
+- [ ] Gym puzzle rooms 13–18 are not walked (the walk is set down in each arena). In progress 2026-12-19.
 - [ ] The shared-gate hop 594 → 690 was blocked for the walker in the Acts II–III walk of 12-19 (it read my gate's
   way back as a road). The walker's map graph is corrected; that chapter has not been run again.
 - [ ] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
@@ -97,8 +97,7 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
 - [x] The reboot's Acts IV–V: built by Gemini 2026-12-18, walked and fought 2026-12-19 (above).
 - [ ] **Waiting on Gemini from the 12-19 critique** (`gemini_recommends/REVIEW.md`): Acts IV–V staged as Act I is
   (82 narration boxes, the Festival and the finale on one tile each, three endings with one epilogue); Crownhaven
-  re-dressed for the reboot (36 old-story characters stand in it); the Wyrmspine's field (Mountain, not the Dragon's
-  Den); trainers on the road into Gyms 13 and 16; the way from the Rimed Sands to the Pilgrim Pass; Giratina's
+  re-dressed for the reboot (36 old-story characters stand in it); (the Wyrmspine's field: withdrawn 12-19);trainers on the road into Gyms 13 and 16; the way from the Rimed Sands to the Pilgrim Pass; Giratina's
   question read by something; Harlan's, Astrid's, Maren's and Daro's faces; the `OCTAVE_SINGER` charset; twelve
   placeholder lines (nine doors, three Plate warnings).
 - [ ] For Reuben: the finale is three fights in a row five levels over the cap of 95 (Solis and Ilana 98–100, Orin

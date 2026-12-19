@@ -1224,6 +1224,28 @@ check("  the chain grows on a win and breaks on a run; at chain 30 four IVs are 
 check("  running near the patch makes it slip away (the chain holds); left alone it goes still; a side story or a new map stops it",
       tk[:spook] == true && tk[:still] && tk[:side] && tk[:side_stops] && tk[:leave], tk.inspect)
 
+# 2026-12-19, roaming Pokemon (Core 061): the engine's sample list (Latias, Latios, Kyogre, Entei) is gone.
+ro = begin
+  RO = Prismfall::Roamers
+  s195 = $game_switches[195]; ch0 = $game_variables[102]; v119 = $game_variables[119]
+  list = Settings::ROAMING_SPECIES
+  legend = list.select { |r| sd = GameData::Species.get(r[0]); sd.has_flag?("Legendary") || sd.has_flag?("Mythical") }
+  maps_ok = list.all? { |r| r[5].is_a?(Hash) && r[5].keys.all? { |m| File.exist?(File.join(__dir__, "..", "..", "maps_out", "Data", format("Map%03d.rxdata", m))) } }
+  $game_switches[195] = true; $game_variables[119] = 0
+  $game_variables[102] = 9; RO.update; at9 = RO::SLATE.map { |r| $game_switches[r[2]] }
+  $game_variables[119] = 9; RO.update; side = RO::SLATE.map { |r| $game_switches[r[2]] }
+  $game_variables[119] = 0; $game_switches[195] = false; RO.update; old = RO::SLATE.map { |r| $game_switches[r[2]] }
+  $game_switches[195] = s195; $game_variables[102] = ch0; $game_variables[119] = v119; RO.update
+  { :n => list.length, :legend => legend.map(&:first), :maps => maps_ok, :at9 => at9, :side => side, :old => old,
+    :under => RO::SLATE.all? { |sp, lv, *_r, from| lv <= ([0, 25, 30, 35, 40, 44, 48, 52, 55, 59, 63, 67, 70, 74, 78, 82, 85, 88, 90][from] || 99) } }
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message}" }
+end
+check("roaming Pokemon: Prismfall's four, none legendary, on maps that exist, each under its chapter's cap",
+      ro[:err].nil? && ro[:n] == 4 && ro[:legend].empty? && ro[:maps] && ro[:under], ro.inspect)
+check("  they roam from their chapter on a reboot save, and pause in a side story and on an old-story save",
+      ro[:at9] == [true, true, false, false] && ro[:side] == [false] * 4 && ro[:old] == [false] * 4, ro.inspect)
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

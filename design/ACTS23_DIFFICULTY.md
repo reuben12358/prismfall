@@ -70,7 +70,8 @@ the Snowy Mountain roads; road trainers of Chapters 9 and 12 on other fields, 10
 or not. Every Ice Pokémon past Lv 55 learns it by level-up, so every ordinary trainer on Isenmar's roads carried a
 110-power move at ×1.95 that could not miss, on top of same-type bonus. Two trainers also had five heavy hitters.
 
-**Fixed (my lane: the field and the road teams; no boss fights on this field in Acts I–III):**
+**Undone on 2026-12-19** (Reuben: "please do not nerf fights, let the trainers be difficult"): the field and both
+teams are back as they were, so the first column of the table below is the game again. What was tried:
 
 - Snowy Mountain: the gale's ×1.3 is for wind moves that are not Ice (Blizzard, Icy Wind, Mountain Gale keep the Ice
   ×1.5 alone), and Blizzard no longer never-misses without hail. It still never misses in hail, and hail still lasts
@@ -85,7 +86,7 @@ or not. Every Ice Pokémon past Lv 55 learns it by level-up, so every ordinary t
 | Fought walk, first tries lost | 52% (68 fights) | 30% (30 fights: Chapters 10–11 fought again from the saves) |
 | Fought walk, walls | 17 | 1 |
 
-That puts the ice roads level with the other themed roads (Stormfront, Swamp) and still above the plain ones.
+That put the ice roads level with the other themed roads. It is reverted: the ice roads are meant to bite.
 
 ## The named fights
 
