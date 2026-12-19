@@ -19,13 +19,24 @@
 # Each gym gets ACTIONS tries (RB_BLIND_ACTIONS, 400). If it has not reached the arena by then, the player takes the
 # 'puzzleskip' password's way (the apprentices offer to solve a room) and goes on: the result says which gyms fell to
 # trial and error, which needed the skip, and which neither could open.
+#
+# RB_BLIND_NOSKIP=1 (Reuben, 2026-12-19: "no no we arent allowing them to do that, ensure all the puzzles work without
+# skips"): the Puzzle Skip is never taken, S301 is turned off, and no menu choice or thing that says "skip" is ever
+# picked. Every gym with a puzzle is covered (2-18; Gym 1 is a walk-through), in its one-gym mode (ACT1_GYM=n).
+# A newcomer also walks about when nothing new is left to poke: "walk about" goes to the farthest tile it can reach.
 #===============================================================================
 module Act1
   class << self; attr_accessor :blind_pick, :blind_len, :blind_skip_idx; end
-  BLIND_GYMS = {   # gym => [the rooms' maps, the arena]
+  BLIND_GYMS = {   # gym => [the rooms' maps, the arena, (what counts as through, when entering the arena does not)]
+    2 => [[130, 131], 131, proc { $player.badge_count >= 2 }],           # Tamsin waits on the Canopy's top ledge
+    3 => [[170, 171, 172, 173], 174], 4 => [[190, 191, 192, 193], 193, proc { $game_switches[422] }],   # the arena door
+    5 => [[210, 211, 212], 213], 6 => [[230, 231, 232], 233], 7 => [[250, 251, 252], 253], 8 => [[270, 271, 272, 273], 274],
+    9 => [[290, 291, 292], 293], 10 => [[310, 311, 312, 316], 313], 11 => [[330, 331, 332], 333],
+    12 => [[350, 351, 352, 353], 354],
     13 => [[370, 371, 372, 374], 373], 14 => [[390, 391, 392, 393], 394], 15 => [[410, 411, 412], 413],
     16 => [[430, 431, 432, 434], 433], 17 => [[450, 451, 452, 453], 454], 18 => [[470, 471, 472, 473], 474]
   }
+  NOSKIP = ENV["RB_BLIND_NOSKIP"] == "1"
 end
 
 # a menu asked during the blind walk: the choice the explorer is on for this thing in this state
@@ -36,6 +47,10 @@ def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
     si = commands.index { |c| c.to_s =~ /skip/i }
     Act1.blind_skip_idx = si if si
     pick = Act1.blind_pick % commands.length
+    if Act1::NOSKIP                                   # never the skip: the choices that remain, in turn
+      fair = (0...commands.length).reject { |i| commands[i].to_s =~ /skip/i }
+      pick = fair[Act1.blind_pick % fair.length] if !fair.empty?
+    end
     DemoRun.log("blind choice #{pick}: #{commands[pick].inspect} of #{commands.map(&:to_s).inspect} (map #{$game_map&.map_id})")
     12.times { Graphics.update }
     return pick
@@ -87,6 +102,26 @@ class << DemoRun
     return out.select { |_label, goals| w_plan(goals) }     # only what can be walked to from here
   end
 
+  # the farthest tile it can walk to from here (walking turns tides, wakes sleepers, moves wanderers)
+  def b_far
+    start = [$game_player.x, $game_player.y]
+    seen = { start => 0 }
+    q = [start]
+    until q.empty?
+      c = q.shift
+      W_DIRS.each do |d, (dx, dy)|
+        nx, ny = c[0] + dx, c[1] + dy
+        next if seen.key?([nx, ny]) || !$game_map.valid?(nx, ny)
+        next if !$game_player.passable?(c[0], c[1], d)
+        seen[[nx, ny]] = seen[c] + 1
+        q << [nx, ny]
+      end
+      break if seen.length > 4000
+    end
+    best = seen.max_by { |_k, v| v }
+    return best && best[1] > 3 ? best[0] : nil
+  end
+
   def b_exit?(e)
     return false if !e.list
     return e.list.any? do |c|
@@ -129,9 +164,12 @@ class << DemoRun
     skip = false
     acts = 0
     log("RESULT BLIND GYM #{n}: start on map #{$game_map.map_id} (rooms #{rooms.inspect}, arena #{arena})")
+    through = Act1::BLIND_GYMS[n][2] || proc { $game_map.map_id == arena }
+    $game_switches[301] = false if Act1::NOSKIP
     loop do
-      return [:blind, acts] if $game_map.map_id == arena && !skip
-      return [:skip, acts] if $game_map.map_id == arena
+      return [:blind, acts] if through.call && !skip
+      return [:skip, acts] if through.call
+      return [:stuck, acts] if Act1::NOSKIP && acts >= ACTIONS
       if acts >= ACTIONS && !skip
         skip = true
         $game_switches[301] = true                       # 'puzzleskip': what a stuck player can choose at a new game
@@ -182,6 +220,9 @@ class << DemoRun
           next
         end
       end
+      acts_here = acts_here.reject { |label, _g| label =~ /skip/i } if Act1::NOSKIP
+      far = b_far
+      acts_here << ["walk about", { far => [:here, nil] }] if far
       open_acts = acts_here.select { |label, _g| tried[[sig, label]] < menus[label] }
       pick = open_acts.min_by { |label, _g| [tried[[sig, label]], ever[[mid, label]]] }
       if pick
@@ -216,10 +257,10 @@ class << DemoRun
     end
   end
 
-  (13..18).each do |n|
+  Act1::BLIND_GYMS.each_key do |n|
     define_method("g_gym#{n}") do
       rooms, _arena = Act1::BLIND_GYMS[n]
-      w_go(rooms.first)                                  # the gym's own door, from the town
+      w_go(*({ 4 => [185, 180, 190] }[n] || [rooms.first]))   # the gym's own door, from where the chapter's save stands
       how, acts = b_gym(n)
       $game_switches[301] = false
       log("RESULT BLIND GYM #{n}: #{how.to_s.upcase} after #{acts} tries#{how == :stuck ? " (on map #{$game_map.map_id})" : ''}")

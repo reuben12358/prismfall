@@ -25,11 +25,18 @@ Split in `gemini_recommends/REVIEW.md` (2026-12-19, afternoon).
 - [x] 7. The rival's memory: the Festival semifinal past against present (Bosses 123). **(Gemini)** the transition.
 - [x] 8. Passwords reachable in play, all tested, five new (Core 020); the Ledger keeps the reboot (Core 059).
 - [x] 9. The Tracker (Core 060). **(Gemini)** its menu and HUD wording, an icon.
-- [ ] 10. Roamers done (Core 061). **(Gemini)** two gifts and a static an act, species with Claude. Open for Reuben: the
-  post-game legendaries wait on old-story switches the reboot's endings never set.
-- [ ] 11. **(Gemini)** The ninja questline (shape in REVIEW.md; assumed start Gossamer Wood); Claude builds the
-  systems side once the names exist.
-- [ ] 12. **(Gemini)** One optional reward puzzle an act; Claude writes each proof and reward.
+- [x] 10. Roamers (Core 061); twenty-two gifts and statics (Trials 143, `story_zzz_gifts_statics.py`). **(Gemini)**
+  the givers' lines and sprites. The post-game now opens on a good reboot ending (Core 059) and its old-plot pages are
+  retired (Core 057 `POSTGAME`). **(Gemini)** new lines for those pages if wanted.
+- [ ] 11. The hidden village is the hub town (Reuben 12-19: "kinda like treasure town from pmd"): systems built
+  (Core 062/063, `design/HUB_TOWN.md`). **(Gemini)** its name, map off Gossamer Wood (524), people, ninja classes,
+  the five parts' scenes. Then Claude: trainers, quest steps, the Froakie, prizes.
+- [ ] 12. Six optional puzzles designed and proved (`design/PUZZLES_EXTRA.md`, `mapgen/puzzles/extra.py`); Reset
+  Puzzle in the pause menu. **(Gemini)** the six rooms' maps. Then Claude: register them, built-map proofs, rewards.
+- [x] 13 (12-19 night). The walker's late gyms solved with no skip (080); every rival's Festival match past against
+  present, Mila's past the first battle beside her (Bosses 123).
+- [ ] 14. Every gym (2–18) walked blind with no skip at all (`070_GymBlind.rb`, `RB_BLIND_NOSKIP=1`): results to
+  `design/GYMS_BLIND_NOSKIP.md`.
 
 ## 00. The story reboot, Rev 2.1 (2026-12-15)
 

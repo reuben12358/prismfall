@@ -3470,3 +3470,60 @@ understood. Four things for you, in order:
    finish the room.
 4. Gym 14's Sexton shows "Skip Gate (PUZZLE_SKIP)" to everyone and names a password in the world; and the gym
    plaques on 390 and 450 (and the Iron Pit's bracket board, 263) still say the challenger is Kestrel.
+
+## 2026-12-19, night (Claude): no skips, every rival's past, gifts and statics, the hidden village, six new puzzles
+
+Reuben's late notes: no Puzzle Skip for the walker ("ensure all the puzzles work without skips"), every rival gets a
+past-vs-present fight, more gifts and statics, the ninja village as a real hub town ("kinda like treasure town from
+pmd, different name"), the post-game call left to me, the Trio Keepers back to back (kept), and more complex puzzles
+from Reborn, Rejuvenation and Unbound. What changed and what is yours:
+
+**Gyms 13–18 walk with no skip.** `tools/harness/visual/rb_ch1/080_GymSolved.rb` plays each late gym by its intended
+solution with S301 off (one gym alone: `ACT1_GYM=13..18`): all six, 0 problems, each Warden won. A full blind redo of
+every gym with a puzzle (2–18, no skip at all) is running now; results follow in this file.
+
+**Every rival's Festival match is past against present** (Bosses 123): Juno, Tessa and Mila now as Reid and Roman.
+Mila was never fought before the Festival, so her past is the Rimewood double (Chapter 3) where she fought *beside*
+you: both teams of that dawn. Staging (the cut, a line from each) is yours as before; the record has `:beside => true`
+for Mila so the scene can say "the first time we fought side by side".
+
+**The post-game opens on a new-story ending** (my call; Reuben left it to me). A good reboot ending sets S160, the
+post-game mark and lifts the finale cap; the Hollow Jewel does not (as the old bad ending). The ten post-game pages
+that spoke of the old plot are retired with the rest (Core 057, `POSTGAME`): Dask and Ilsa (346), Lin (106, 910),
+the Sweetrot Echo (423), the Champion Post-Game Herald, Ilsa's memorial and Valen's Memorial Plinth (483; it gave an
+item), the Accord Chamberlain's Tuning line (487), the Temple-Arena Herald (495), the Tempest Altar's Zenith line (746).
+**Yours:** new lines for any of those you want back in the reboot's voice.
+Also: Gym 16's Dossier C still says "UNIMPRINTED-01 … older than Zenith" (old plot).
+
+**Twenty-two gifts and statics** (`plugins/Prismfall Trials/143_EventMons_RebootSlate.rb`,
+`mapgen/layouts/story_zzz_gifts_statics.py`, one or two a chapter, Chapters 1–18). Ten givers (Panpour on the
+Ferrymen's Mile, Igglybuff in Briarwick, Plusle or Minun from Lumen's cheer duo, Pansage in Duneholt, Pachirisu in
+Mirefen, Elgyem at the Cindervault forge, Dedenne in Ironreach, Darumaka in Verdance, Kadabra in Cragholm, Kanto
+Vulpix in Gravenmoor) and twelve statics (Zangoose, Lickitung, Espurr, Drowzee, Pincurchin, Slakoth, Inkay, Munna,
+Arctovish thawing out of the Whalebone Road, Dondozo in the Darkglass Mine, Ursaluna at the Gloamwood stair, Kingambit
+on the Rimed Sands). Most are lines nobody could catch before. **Yours:** the givers' lines (mine are placeholders,
+marked in the layer), their sprites (NPC 05–26 stand-ins), and any cell you would rather they stood on (each was picked
+off every choke point; keep them off paths if you move them).
+
+**The hidden village, the hub town** (`design/HUB_TOWN.md`; systems in `plugins/Prismfall Core/062_Hub.rb`). Built and
+tested: a Job Board in PMD's style (rescues and outlaws set down on maps the player has visited, deliveries; nine ranks
+from Normal to Master that pay once and open stock), a bank (money kept there is not lost to a blackout), a juice bar
+(three berries make a drink that trains one stat or raises friendship), a twin shop, and the clone gauntlet for the
+ninja questline's part IV (five copies, one real; the copies lie about the player's own road). Each is one script call
+for your events (`pf_hub_board`, `pf_hub_bank`, `pf_hub_cafe`, `pf_hub_shop`, `pf_hub_rank`,
+`pf_clone_gauntlet`). **Yours:** the village's name (not Treasure Town, not the Leaf Village; `Prismfall::Hub::NAME`
+is the one line to change), its map reached from Gossamer Wood (524) by the hidden path after Gym 2, a Fly point and
+a Center, the people, trainer classes for the ninjas, and the five parts' scenes. Send me the names and I add the
+trainers, the quest log steps, the Froakie and the prizes.
+
+**Six more complex optional puzzles** (`design/PUZZLES_EXTRA.md`, proofs in `mapgen/puzzles/extra.py`, run with every
+other proof): X6 The Lift Shafts (Act I, Lumen Spire), X3 The Shelf Ledger (Act II, the Elector's Palace archive),
+X2 The Seven Crystals (Act II, a cave off Wormwood Lea), X1 The Twin Stones (Act III, the Rootdeep), X4 The Cracked
+Glyph (Act IV, the Darkglass Mine; one walk only), X5 The Sliding Mural (Act V, the Gloamwood shrine). Each grid in the
+doc **is** its proof: keep walls, pieces, plates and doors where they are; everything else about the room is yours,
+and so are the names, signs and the people who hint at them. Once a room is built I register it and add it to the
+built-map proofs.
+
+**Reset Puzzle** is now in the pause menu on any map with a registered puzzle room: a stone pushed into a corner or a
+player walled in by a lever can always put the room back. It solves nothing. If you would rather it lived with the
+apprentices only, say so.

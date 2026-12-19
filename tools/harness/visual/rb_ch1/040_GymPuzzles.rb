@@ -49,7 +49,8 @@ module Act1
     352 => "UUUUUULLLLLLLLLLLUUUUURDLDLLLUUULLLULLRUUURUURRRRR"
   }
   # one gym alone: [the chapter's step variable, the step at which the gym is open, where to stand in its town]
-  GYM_AT = { 5 => [154, 2, 200, 20, 40], 6 => [155, 3, 220, 37, 33], 7 => [156, 1, 240, 21, 6], 8 => [157, 1, 260, 33, 17],
+  GYM_AT = { 2 => [151, 4, nil, nil, nil], 3 => [152, 3, nil, nil, nil], 4 => [153, 1, nil, nil, nil],   # Act I: from the save
+             5 => [154, 2, 200, 20, 40], 6 => [155, 3, 220, 37, 33], 7 => [156, 1, 240, 21, 6], 8 => [157, 1, 260, 33, 17],
              9 => [158, 2, 280, 46, 54], 10 => [159, 1, 300, 37, 14], 11 => [160, 2, 320, 20, 16], 12 => [161, 0, 340, 34, 22],
              # Gyms 13-18 (080_GymSolved.rb): the step each gym opens at, and the town square before its door
              13 => [162, 1, 360, 64, 17], 14 => [163, 1, 380, 43, 18], 15 => [164, 3, 400, 40, 30],
@@ -386,10 +387,10 @@ class << DemoRun
   # one gym alone (ACT1_GYM=n with ACT1_FROM=the save at the start of its chapter)
   def g_only(n)
     var, step, map, x, y = Act1::GYM_AT[n]
-    $game_variables[var] = step
-    w_jump(map, x, y)
+    $game_variables[var] = step if $game_variables[var].to_i < step
+    w_jump(map, x, y) if map
     log("RESULT GYM #{n} alone: #{w_state23}")
-    arena, warden = { 5 => [213, "RB Sahar"], 6 => [233, "RB Corvin"], 7 => [253, "RB Brann"], 8 => [274, "RB Kaito"],
+    arena, warden = { 2 => [131, "Tamsin"], 3 => [174, "Marisol"], 4 => [193, "RB Rook"], 5 => [213, "RB Sahar"], 6 => [233, "RB Corvin"], 7 => [253, "RB Brann"], 8 => [274, "RB Kaito"],
                       9 => [293, "RB Juno"], 10 => [313, "RB Anja"], 11 => [333, "RB Odessa"], 12 => [354, "RB Ilsa"],
                       13 => [373, "RB Bastian"], 14 => [394, "RB Ysolde"], 15 => [413, "RB Magnus"], 16 => [433, "RB Nyx"],
                       17 => [454, "RB Celestine"], 18 => [474, "RB Sigrun"] }[n]
