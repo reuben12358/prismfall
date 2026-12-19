@@ -316,6 +316,9 @@ module RealRun
       outcome = 0
       loop do
         tries += 1
+        # a fight in stages hands the battle its own trainer objects: in the game a lost stage ends the event and the
+        # next try loads the team afresh; here the same objects are fought again, so they are healed first
+        args.flatten.each { |a| a.party.each(&:heal) if a.is_a?(NPCTrainer) }
         $game_temp.battle_rules.clear
         rules0.each { |k, v| $game_temp.battle_rules[k] = v }
         setBattleRule("canLose")

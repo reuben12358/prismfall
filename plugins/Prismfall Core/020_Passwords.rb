@@ -1,7 +1,8 @@
 #===============================================================================
 # Prismfall Core - 020 New-game passwords (Rejuvenation-style)
 #-------------------------------------------------------------------------------
-# Intro event (right after the difficulty choice):  Script: Prismfall::Passwords.prompt
+# The prompt follows the difficulty choice of a new game by itself (the hook at the end of this file): until
+# 2026-12-19 no event called it, so no password could be entered outside the debug menu.
 # The player types passwords one at a time (blank = done). Entry closes after
 # the prompt, so passwords are new-game only.
 #
@@ -23,8 +24,12 @@ module Prismfall
       "nocap"    => { :id => :NO_LEVEL_CAPS, :name => "No Level Caps", :aliases => ["nolevelcaps"],
                       :description => "Level caps are switched off for this save.",
                       :apply => proc { Prismfall::LevelCap.disable! } },
-      "fullivs"  => { :id => :FULL_IVS, :name => "Perfect IVs", :aliases => ["perfectivs"],
+      "fullivs"  => { :id => :FULL_IVS, :name => "Perfect IVs", :aliases => ["perfectivs"], :conflicts => [:EMPTY_IVS],
                       :description => "Your Pokémon use 31 for every IV." },
+      "emptyivs" => { :id => :EMPTY_IVS, :name => "Empty IVs", :aliases => ["0ivs", "zeroivs"], :conflicts => [:FULL_IVS],
+                      :description => "Your Pokémon use 0 for every IV." },
+      "stopgains" => { :id => :NO_EV_GAINS, :name => "Stop Gains", :aliases => ["noevs"],
+                       :description => "Your Pokémon gain no EVs from battles." },
       "noexpall" => { :id => :EXP_ALL_OFF, :name => "No Exp. All",
                       :description => "Only Pokémon that battle (or hold an Exp. Share) gain Exp." },
       "monotype" => { :id => :MONOTYPE, :name => "Monotype", :param => :type,
@@ -41,27 +46,62 @@ module Prismfall
       "setmode"  => { :id => :FORCE_SET_STYLE, :name => "Set Style Lock", :aliases => ["setstyle"],
                       :description => "Forces Set battle style on every difficulty.",
                       :overrides => { :force_set_style => true } },
+      # Starting kits (Reborn's and Rejuvenation's): handed over when the password is accepted. (No 'freeexpall':
+      # every save is given the Exp. All in Chapter 1.)
+      "mintyfresh" => { :id => :MINT_PACK, :name => "Mint Pack", :aliases => ["mintpack"],
+                        :description => "You start with one of every Mint.",
+                        :apply => proc { Prismfall::Passwords.mints.each { |m| $bag.add(m) } if $bag } },
+      "moneybags"  => { :id => :MONEYBAGS, :name => "Moneybags", :aliases => ["richboy"],
+                        :description => "You start with $50,000 more.",
+                        :apply => proc { $player.money += 50_000 if $player } },
+      "shinycharm" => { :id => :EARLY_SHINY_CHARM, :name => "Early Shiny Charm", :aliases => ["earlyshiny"],
+                        :description => "You start with the Shiny Charm.",
+                        :apply => proc { $bag.add(:SHINYCHARM) if $bag && !$bag.has?(:SHINYCHARM) } },
       # NARRATIVE_KEYS section 14
       "ledgerhints" => { :id => :LEDGER_HINTS, :name => "Ledger Hints",
                          :description => "The Ledger shows a hint for every game over you haven't found." },
       "nomercy"     => { :id => :NO_MERCY, :name => "No Mercy",
                          :description => "No checkpoints: a story game over sends you back to your last manual save." },
+      # Ties and Resonance are the old story's. The reboot keeps neither (it counts Tallies), so on a reboot save these
+      # two are refused instead of accepted and doing nothing. OPEN_BOOK never had its Ties page: it is refused always.
       "openbook"    => { :id => :OPEN_BOOK, :name => "Open Book",
-                         :description => "The Ties page shows numbers next to each tier." },
+                         :description => "The Ties page shows numbers next to each tier.",
+                         :requires => proc { false }, :refusal => "That book hasn't been written yet." },
       "colorless"   => { :id => :COLORLESS, :name => "Colorless",
-                         :description => "Every Resonance swing is halved. Harmony and Ruin are both harder to reach." },
+                         :description => "Every Resonance swing is halved. Harmony and Ruin are both harder to reach.",
+                         :requires => proc { !Prismfall::Passwords.reboot? }, :refusal => "That password belongs to an older road." },
       # GYM_PUZZLES section 4 item 12: apprentices offer "Skip this room" (Reborn's Puzzle Skip). Mirrors Game Switch 301.
       "puzzleskip"  => { :id => :PUZZLE_SKIP, :name => "Puzzle Skip", :aliases => ["skippuzzles"],
                          :description => "Gym apprentices can solve a puzzle room for you.",
                          :apply => proc { $game_switches[301] = true if $game_switches } },
+      # What crosses over is what the Ledger file already keeps for every save (game overs, endings, cameos, faces).
+      # This opens its hints from the start. Carrying anything else over (a Pokemon, items) is undecided:
+      # design/PASSWORDS.md.
       "secondferry" => { :id => :SECOND_FERRY, :name => "The Second Ferry",
-                         :description => "New Game+: carry over what the Ledger remembers.",
+                         :description => "New Game+: the Ledger shows a hint for every game over you haven't found.",
                          :requires => proc { !Prismfall::Ledger.endings_seen.empty? },
                          :refusal => "The ferry only sails for those who've reached an ending." }
     }
 
     def self.store
       return Prismfall.state.narrative[:passwords]
+    end
+
+    def self.reboot?
+      return ($game_switches && $game_switches[195]) ? true : false
+    end
+
+    def self.mints
+      ret = []
+      GameData::Item.each { |i| ret.push(i.id) if i.id.to_s.end_with?("MINT") }
+      return ret
+    end
+
+    # A new game: nothing entered yet, no badge, the first chapter. (The difficulty can be chosen again later; the
+    # passwords cannot.)
+    def self.new_game?
+      return false if closed? || !$player
+      return $player.badge_count == 0 && $game_variables[102].to_i <= 1
     end
 
     def self.closed?
@@ -208,6 +248,8 @@ class Pokemon
     ret = __prismfall_core_calcIV
     if Prismfall::Passwords.active?(:FULL_IVS) && Prismfall::Passwords.owned_by_player?(self)
       ret.each_key { |s| ret[s] = Pokemon::IV_STAT_LIMIT }
+    elsif Prismfall::Passwords.active?(:EMPTY_IVS) && Prismfall::Passwords.owned_by_player?(self)
+      ret.each_key { |s| ret[s] = 0 }
     end
     return ret
   end
@@ -235,5 +277,34 @@ class PokemonBag
   def has?(item, qty = 1)
     return false if item == :EXPALL && Prismfall::Passwords.active?(:EXP_ALL_OFF)
     return __prismfall_core_has?(item, qty)
+  end
+end
+
+class Battle
+  alias __prismfall_core_pbGainEVsOne pbGainEVsOne unless method_defined?(:__prismfall_core_pbGainEVsOne)
+
+  def pbGainEVsOne(idxParty, defeatedBattler)
+    return if Prismfall::Passwords.active?(:NO_EV_GAINS)       # 'stopgains'
+    return __prismfall_core_pbGainEVsOne(idxParty, defeatedBattler)
+  end
+end
+
+# 'ledgerhints' and 'secondferry' both open the Ledger's hints.
+module Prismfall
+  module Passwords
+    def self.ledger_hints?
+      return active?(:LEDGER_HINTS) || active?(:SECOND_FERRY)
+    end
+  end
+
+  # The new game's prompt: right after the difficulty is chosen for the first time.
+  class << self
+    alias __prismfall_pw_choose_difficulty choose_difficulty unless method_defined?(:__prismfall_pw_choose_difficulty)
+
+    def choose_difficulty(**kwargs)
+      ret = __prismfall_pw_choose_difficulty(**kwargs)
+      Prismfall::Passwords.prompt if Prismfall::Passwords.new_game?
+      return ret
+    end
   end
 end

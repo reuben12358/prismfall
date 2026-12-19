@@ -43,14 +43,14 @@ class PrismfallLedgerScene
   def entries(tab)
     if tab == 0
       reg = Prismfall::Narrative::GAME_OVERS
-      return reg.keys.map do |id|
+      return Prismfall::Ledger.game_over_ids.map do |id|      # this story's (Core 059)
         d = reg[id]
         [id, Prismfall::Ledger.game_over_found?(id), d[:title], d[:epitaph], d[:hint]]
       end
     end
     if tab == 1
       reg = Prismfall::Narrative::ENDINGS
-      return reg.keys.map do |id|
+      return Prismfall::Ledger.ending_ids.map do |id|         # this story's (Core 059)
         d = reg[id]
         [id, Prismfall::Ledger.ending_seen?(id), d[:name], _INTL("Kind: {1}", d[:kind].to_s.capitalize), nil]
       end

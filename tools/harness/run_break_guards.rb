@@ -1002,6 +1002,138 @@ rescue StandardError => e
 end
 check("chapter saves: the list the Game Over screen offers is there", cs[:api] && cs[:list], cs[:err].to_s)
 
+# 2026-12-19, the passwords (Core 020): "make sure the password system from reborn/rejuv/deso works as intended".
+# Until now no event called the prompt. Each password is entered on a blank state and its effect read back.
+pw = begin
+  PW = Prismfall::Passwords
+  n = Prismfall.state.narrative
+  store0 = n[:passwords]; closed0 = n[:passwords_closed]; d0 = Prismfall.state.difficulty; caps0 = Prismfall.state.level_caps_disabled
+  s195 = $game_switches[195]; s301 = $game_switches[301]; money0 = $player.money; party0 = $player.party; ch0 = $game_variables[102]
+  class << PW
+    alias __guard_choose_type choose_type
+    def choose_type; return :FIRE; end
+  end
+  enter = proc { |word| n[:passwords] = {}; dd = PW.find(word); dd ? PW.enable(dd, false) : nil }
+  out = {}
+  $game_switches[195] = true
+  out[:all_found] = PW::TABLE.keys.all? { |w| PW.find(w) && PW.find(w.upcase + " ") } && PW.find("nosuchword").nil?
+  out[:unique_ids] = PW::TABLE.values.map { |d| d[:id] }.uniq.length == PW::TABLE.length
+  out[:nocap] = (enter.call("nocap") && Prismfall::LevelCap.respond_to?(:disable!) && Prismfall.state.level_caps_disabled == true)
+  Prismfall.state.level_caps_disabled = caps0
+  mine = Pokemon.new(:EEVEE, 20, $player); theirs = Pokemon.new(:EEVEE, 20, NPCTrainer.new("X", :YOUNGSTER))
+  mine.iv.each_key { |k| mine.iv[k] = 12 }; theirs.iv.each_key { |k| theirs.iv[k] = 12 }
+  enter.call("fullivs");  out[:fullivs] = mine.calcIV.values.uniq == [31] && theirs.calcIV.values.uniq == [12]
+  enter.call("emptyivs"); out[:emptyivs] = mine.calcIV.values.uniq == [0] && theirs.calcIV.values.uniq == [12]
+  n[:passwords] = { :FULL_IVS => true }; out[:iv_clash] = PW.enable(PW.find("emptyivs"), false) == false
+  $bag.add(:EXPALL) if !$bag.has?(:EXPALL)
+  $player.has_exp_all = true if $player.respond_to?(:has_exp_all=)
+  n[:passwords] = {}; had = $player.has_exp_all
+  enter.call("noexpall"); out[:noexpall] = had && !$player.has_exp_all && !$bag.has?(:EXPALL)
+  n[:passwords] = {}
+  enter.call("monotype")
+  $game_temp.in_battle = true
+  fire = Pokemon.new(:CHARMANDER, 10, $player); water = Pokemon.new(:SQUIRTLE, 10, $player)
+  out[:monotype] = PW.param(:MONOTYPE) == :FIRE && fire.able? && !water.able?
+  $game_temp.in_battle = false
+  out[:monotype_out_of_battle] = water.able?
+  enter.call("hardonly"); out[:hardonly] = Prismfall.state.difficulty == :HARD && Prismfall::Difficulty.allowed_modes == [:HARD]
+  out[:hard_clash] = PW.enable(PW.find("litemode"), false) == false
+  Prismfall.state.difficulty = :STANDARD
+  enter.call("litemode"); out[:litemode] = PW.override(:exp_multiplier) == 2.0 && PW.override(:obedience) == false && PW.override(:ai_skill_max) == 32
+  enter.call("noitems");  out[:noitems] = PW.override(:trainer_bag_items) == false
+  enter.call("setmode");  out[:setmode] = PW.override(:force_set_style) == true
+  enter.call("ledgerhints"); out[:ledgerhints] = PW.ledger_hints?
+  enter.call("nomercy");  out[:nomercy] = Prismfall.checkpoint(false) == false && Prismfall::ChapterSaves.off? && !Prismfall::GameOver.retry_allowed?
+  n[:passwords] = {};     out[:mercy] = Prismfall::GameOver.retry_allowed?
+  $game_switches[301] = false
+  enter.call("puzzleskip"); out[:puzzleskip] = $game_switches[301] == true
+  $game_switches[301] = s301
+  mints = PW.mints; before = mints.map { |m| $bag.quantity(m) }
+  enter.call("mintyfresh"); out[:mintyfresh] = mints.length >= 21 && mints.each_with_index.all? { |m, i| $bag.quantity(m) == before[i] + 1 }
+  mints.each { |m| $bag.remove(m, 1) }
+  m0 = $player.money
+  enter.call("moneybags"); out[:moneybags] = $player.money == m0 + 50_000
+  $player.money = money0
+  sc0 = $bag.quantity(:SHINYCHARM); $bag.remove(:SHINYCHARM, sc0) if sc0 > 0
+  enter.call("shinycharm"); out[:shinycharm] = $bag.quantity(:SHINYCHARM) == 1
+  $bag.remove(:SHINYCHARM, 1) if sc0 == 0
+  enter.call("stopgains"); out[:stopgains] = Battle.instance_method(:pbGainEVsOne).owner == Battle &&
+                                             (Battle.allocate.pbGainEVsOne(0, nil).nil? rescue false)
+  # the two that are refused, and the ferry
+  out[:openbook] = enter.call("openbook") == false && !PW.active?(:OPEN_BOOK)
+  out[:colorless_reboot] = enter.call("colorless") == false
+  $game_switches[195] = false
+  out[:colorless_old] = enter.call("colorless") == true
+  $game_switches[195] = true
+  seen = Prismfall::Ledger.data[:endings].dup
+  Prismfall::Ledger.data[:endings].clear
+  out[:ferry_refused] = enter.call("secondferry") == false
+  Prismfall::Ledger.data[:endings][:END_RB_OPEN_SKY] = [0, 1]
+  out[:ferry] = enter.call("secondferry") == true && PW.ledger_hints?
+  Prismfall::Ledger.data[:endings].clear; seen.each { |k, v| Prismfall::Ledger.data[:endings][k] = v }
+  # the prompt belongs to a new game
+  n[:passwords] = {}; n[:passwords_closed] = false; $game_variables[102] = 1
+  badges0 = $player.badges.dup; $player.badges = [false] * $player.badges.length
+  out[:new_game] = PW.new_game?
+  $game_variables[102] = 5; out[:not_later] = !PW.new_game?
+  $game_variables[102] = 1; n[:passwords_closed] = true; out[:not_twice] = !PW.new_game?
+  $player.badges = badges0
+  hooked = Prismfall.method(:choose_difficulty).source_location[0].to_s
+  out[:hooked] = hooked.include?("020_Passwords") || Prismfall.singleton_class.method_defined?(:__prismfall_pw_choose_difficulty)
+  class << PW
+    alias choose_type __guard_choose_type
+  end
+  n[:passwords] = store0; n[:passwords_closed] = closed0; Prismfall.state.difficulty = d0; Prismfall.state.level_caps_disabled = caps0
+  $game_switches[195] = s195; $player.party = party0; $game_variables[102] = ch0
+  out
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message} #{e.backtrace.first(3).join(' | ')}" }
+end
+bad = pw.reject { |_k, v| v == true }
+check("the passwords: all #{(Prismfall::Passwords::TABLE.length rescue 0)} are found by their word, and each one does what it says (#{pw.length} effects read back)",
+      bad.empty? && pw.length >= 30, bad.inspect)
+check("  the prompt follows the difficulty choice of a new game, once", pw[:hooked] && pw[:new_game] && pw[:not_later] && pw[:not_twice],
+      [pw[:hooked], pw[:new_game], pw[:not_later], pw[:not_twice]].inspect)
+
+# 2026-12-19, the Ledger keeps the story being played (Core 059).
+lg = begin
+  s195 = $game_switches[195]
+  $game_switches[195] = true
+  rb_ids = Prismfall::Ledger.game_over_ids; rb_end = Prismfall::Ledger.ending_ids
+  prog = Prismfall::Ledger.game_over_progress
+  $game_switches[195] = false
+  old_ids = Prismfall::Ledger.game_over_ids; old_end = Prismfall::Ledger.ending_ids
+  ruin_total = Prismfall::Ledger.ruin_progress[1]
+  $game_switches[195] = true
+  seen = Prismfall::Ledger.data[:endings].dup
+  card = Prismfall::Reboot.ending_for_card(:PF_RB_ENDING_SEVEN_HEARTHS)
+  if !Object.private_method_defined?(:pfm_card) && !Object.method_defined?(:pfm_card)      # the Maps plugin is not loaded here
+    Object.class_eval { define_method(:pfm_card) { |scene, *lines| $guard_card = scene; true }; private :pfm_card }
+  end
+  Prismfall::Ledger.data[:endings].clear
+  wrapped = Prismfall::Reboot.wrap_ending_cards! && Prismfall::Reboot.wrap_ending_cards!
+  pfm_card(:PF_RB_ACT3_RUIN, "x")
+  none = Prismfall::Ledger.data[:endings].empty?
+  pfm_card(:PF_RB_ENDING_SEVEN_HEARTHS, "SEVEN HEARTHS")
+  wrapped &&= none && Prismfall::Ledger.ending_seen?(:END_RB_SEVEN_HEARTHS) && Prismfall.state.narrative[:ending] == :END_RB_SEVEN_HEARTHS
+  Prismfall.state.narrative[:ending] = nil; Prismfall.state.narrative[:endings].delete(:END_RB_SEVEN_HEARTHS)
+  Prismfall::Ledger.data[:endings].clear; seen.each { |k, v| Prismfall::Ledger.data[:endings][k] = v }
+  $game_switches[195] = s195
+  { :rb_ids => rb_ids, :rb_end => rb_end, :prog => prog, :old_ids => old_ids, :old_end => old_end, :ruin_total => ruin_total,
+    :card => card, :wrapped => wrapped }
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message} #{e.backtrace.first(2).join(' | ')}" }
+end
+check("the Ledger on a reboot save lists the reboot's game overs (#{(lg[:rb_ids] || []).length}: its choices, its fights, the world's) and its four endings",
+      lg[:err].nil? && lg[:rb_ids].length == 16 && lg[:rb_ids].include?(:GO_RB_FOUND_WANTING) && lg[:rb_ids].include?(:GO_SINKFIELD) &&
+        !lg[:rb_ids].include?(:GO_INTO_THE_LINE) && lg[:rb_end].length == 4 && lg[:prog][1] == 16,
+      lg[:err] || [lg[:rb_ids].length, lg[:rb_end], lg[:prog]].inspect)
+check("  an old-story save lists what it always did, and the old Ruin Route's count has not moved",
+      lg[:err].nil? && lg[:old_ids].none? { |id| id.to_s.start_with?("GO_RB_") } && lg[:old_ids].include?(:GO_INTO_THE_LINE) &&
+        lg[:old_end].none? { |id| id.to_s.start_with?("END_RB_") } && lg[:ruin_total] == lg[:old_ids].count { |id| !Prismfall::Narrative::GAME_OVERS[id][:ruin_exempt] },
+      [lg[:old_ids] && lg[:old_ids].length, lg[:ruin_total]].inspect)
+check("  a reboot ending is written down when its card is shown", lg[:card] == :END_RB_SEVEN_HEARTHS && lg[:wrapped], [lg[:card], lg[:wrapped]].inspect)
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

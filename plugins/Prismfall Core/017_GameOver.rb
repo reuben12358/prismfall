@@ -130,7 +130,7 @@ class PrismfallGameOverScene
     pbSetSystemFont(bmp)
     drawFormattedTextEx(bmp, 48, 160 - up, w - 96, "<ac>" + epitaph + "</ac>", gm::TEXT_COLOR, gm::SHADOW_COLOR) if !epitaph.empty?
     pbSetSmallFont(bmp)
-    found, total = Prismfall::Ledger.ruin_progress
+    found, total = Prismfall::Ledger.game_over_progress      # this story's game overs (Core 059)
     note = (@first_time) ? _INTL("A new entry was written in the Ledger. ({1}/{2})", found, total) :
                            _INTL("Ledger: {1}/{2}", found, total)
     pbDrawTextPositions(bmp, [[note, w / 2, (up > 0) ? 266 : 262, :center, gm::DIM_COLOR, gm::SHADOW_COLOR]])

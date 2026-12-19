@@ -28,6 +28,21 @@ module Act1
   end
 end
 
+# The new game's password prompt (Core 020) is typed text. The walk closes it without asking, or enters the words of
+# RB_PASSWORDS=fullivs,mintyfresh as a player would have.
+if defined?(Prismfall::Passwords)
+  class << Prismfall::Passwords
+    alias act1_pw_prompt prompt unless method_defined?(:act1_pw_prompt)
+    def prompt(force = false)
+      words = ENV["RB_PASSWORDS"].to_s.split(",").map(&:strip).reject(&:empty?)
+      got = words.map { |w| d = find(w); [w, d ? enable(d, false) : nil] }
+      close!
+      DemoRun.log("RESULT passwords at the new game: #{got.empty? ? 'none entered' : got.inspect}; active #{active_ids.inspect}")
+      return active_ids
+    end
+  end
+end
+
 if defined?(Prismfall::GameOver)
   class << Prismfall::GameOver
     alias act1_go_trigger trigger unless method_defined?(:act1_go_trigger)

@@ -102,7 +102,7 @@ module Prismfall
     def self.show_hints?
       return true if Prismfall::Narrative::LEDGER_SHOW_HINTS
       return true if !data[:endings].empty?
-      return defined?(Prismfall::Passwords) && Prismfall::Passwords.active?(:LEDGER_HINTS)
+      return defined?(Prismfall::Passwords) && (Prismfall::Passwords.active?(:LEDGER_HINTS) || Prismfall::Passwords.active?(:SECOND_FERRY))
     end
     def self.ending_seen?(id);     return data[:endings].has_key?(id.to_sym);    end
     def self.game_overs_found;     return data[:game_overs].keys;                 end

@@ -128,7 +128,31 @@ def scan():
     return retire, kept
 
 
-def render(retire):
+def world_game_overs(retire):
+    """Old game overs a reboot save can still earn: an event that is not retired, on a page that needs nothing of the
+    old story, calls them. The reboot's Ledger counts these beside its own (Core 059)."""
+    ret = RM.retired(base_only=True)
+    out = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'maps_out', 'Data', 'Map[0-9][0-9][0-9].rxdata'))):
+        mid = int(os.path.basename(f)[3:6])
+        m = M.load_file(f)
+        for ev in m.events.values():
+            nm = ev.name or ''
+            if nm.startswith('RB ') or nm in ret[mid] or nm in retire.get(mid, {}): continue
+            for pg in ev.pages:
+                c = pg.condition
+                if c.switch1_valid or c.switch2_valid: continue
+                if c.variable_valid and 121 <= c.variable_id <= 149 and c.variable_value > 0: continue
+                local = set()
+                for ln in RM.lines_of(pg):
+                    al = re.match(r'(\w+)\s*=\s*\$game_variables\[1[2-4]\d\]', ln)
+                    if al: local.add(al.group(1)); continue
+                    if RM.COND.match(ln) and (RM.OLD_TEST.search(ln) or any(re.search(r'\b%s\b' % n, ln) for n in local)): break
+                    for g in re.findall(r'game_over\(:(GO_(?!RB_)\w+)', ln): out.setdefault(g, (mid, nm))
+    return out
+
+
+def render(retire, world):
     q = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
     L = ['#===============================================================================',
          '# Prismfall Core - 057 The old story, off reboot saves (GENERATED: tools/audit/reboot_retire.py --write)',
@@ -144,8 +168,12 @@ def render(retire):
     for mid in sorted(retire):
         for nm in sorted(retire[mid]):
             L.append('      [%d, %s] => %s,' % (mid, q(nm), q(retire[mid][nm])))
-    L += ['    }.freeze', '    OLD_STORY.each_key { |(map_id, name)| RETIRED[map_id] = (RETIRED[map_id] || []) | [name] }',
-          '  end', 'end', '']
+    L += ['    }.freeze', '    OLD_STORY.each_key { |(map_id, name)| RETIRED[map_id] = (RETIRED[map_id] || []) | [name] }', '',
+          '    # Old game overs a reboot save can still earn out in the world (the event is not retired and needs nothing',
+          '    # of the old story). The reboot\'s Ledger counts these beside its own (Core 059).',
+          '    WORLD_GAME_OVERS = [']
+    for g in sorted(world): L.append('      :%s,%s# %d %s' % (g, ' ' * max(1, 22 - len(g)), world[g][0], world[g][1]))
+    L += ['    ].freeze', '  end', 'end', '']
     return '\n'.join(L)
 
 
@@ -159,7 +187,9 @@ def main():
             for nm, why in sorted(retire[mid].items()): print('   %4d %-44s %s' % (mid, nm[:44], why))
     print('== KEPT (%d)' % len(kept))
     for r in kept: print('   %4d %-44s %-18s %s' % (r[0], r[1][:44], r[2], r[3]))
-    out = render(retire)
+    world = world_game_overs(retire)
+    print('== WORLD GAME OVERS still earned on a reboot save (%d): %s' % (len(world), ', '.join(sorted(world))))
+    out = render(retire, world)
     cur = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
     if '--write' in sys.argv:
         open(OUT, 'w', encoding='utf-8').write(out)
