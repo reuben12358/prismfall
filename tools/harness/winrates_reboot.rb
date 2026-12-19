@@ -164,6 +164,59 @@ pov.call("R11MILA", 8, :FIXER_VEX, "Vex", 4, 10, :STORMFRONT, "Ch11 side story: 
   WR::FIGHTS[key] = WR4.story(tt, nm, 0, b, 0, field, "#{where}: road trainer #{nm} (#{field})")
 end
 
+# Acts IV-V (2026-12-19): every ordinary trainer the start-to-finish fought run met on the reboot's road from Chapter 13
+# on, each on their road's field with the badges the run had there: RT<chapter>_<name>. (The run's own party had
+# turned into three Ice types by then, so its losses to Ashkaar's fire roads say little; these cells are the measure.)
+# The five of the Wyrmspine and the Wyrmscar Rift are their road versions (v81, story_zzz_trainer_bands.py).
+[["RT13_BRACE82", :ENGINEER, "Brace", 82, 12, :MOUNTAIN, "Ch13 The Vertebrae"],
+ ["RT13_ANSELM81", :HIKER, "Anselm", 81, 12, :MOUNTAIN, "Ch13 The Vertebrae"],
+ ["RT13_OPALINE", :LADY, "Opaline", 0, 12, :DESERT, "Ch13 Cragholm"],
+ ["RT13_GRANE", :MERIDIAN_DIRECTORATE, "Grane", 0, 13, :DARK_CRYSTAL, "Ch13 Darkglass Mine"],
+ ["RT13_TULL", :MERIDIAN_DIRECTORATE, "Tull", 0, 13, :DARK_CRYSTAL, "Ch13 Darkglass Mine B1F"],
+ ["RT14_GUNNAR", :HIKER, "Gunnar", 0, 13, :SNOWY_MOUNTAIN, "Ch14 The Jawbone Ridge"],
+ ["RT14_ROSALIND", :COOLTRAINER_F, "Rosalind", 0, 13, :SNOWY_MOUNTAIN, "Ch14 The Jawbone Ridge"],
+ ["RT14_BRASK", :COOLTRAINER_M, "Brask", 0, 13, :SNOWY_MOUNTAIN, "Ch14 The Jawbone Ridge"],
+ ["RT14_WENNA", :CHANNELER, "Wenna", 0, 14, :INVERSE, "Ch14 The Noonless Road"],
+ ["RT14_ILSE", :CHANNELER, "Ilse", 0, 14, :INVERSE, "Ch14 The Noonless Road"],
+ ["RT14_FARADAY", :GENTLEMAN, "Faraday", 0, 14, :CAVE, "Ch14 Barrow of the Wardens"],
+ ["RT15_HALE", :SCIENTIST, "Hale", 0, 14, :WASTELAND, "Ch15 The Slag Mesa"],
+ ["RT15_VEX", :ROCKER, "Vex", 0, 14, :WASTELAND, "Ch15 The Slag Mesa"],
+ ["RT15_RATCHET", :BIKER, "Ratchet", 0, 14, :WASTELAND, "Ch15 The Slag Mesa"],
+ ["RT15_DOYLE", :ENGINEER, "Doyle", 0, 14, :WASTELAND, "Ch15 The Slag Mesa"],
+ ["RT15_MAEVE", :ENGINEER, "Maeve", 0, 14, :CITY, "Ch15 The Smokestack Parade"],
+ ["RT15_ILKLEY", :SCIENTIST, "Ilkley", 0, 14, :CITY, "Ch15 The Smokestack Parade"],
+ ["RT15_PENROSE", :MERIDIAN_DIRECTORATE, "Penrose", 0, 14, :CITY, "Ch15 The Smokestack Parade"],
+ ["RT15_CARDEW", :GENTLEMAN, "Cardew", 0, 14, :FACTORY, "Ch15 Cogsworth"],
+ ["RT15_DELPHINE", :COOLTRAINER_F, "Delphine", 0, 14, :FACTORY, "Ch15 Cogsworth"],
+ ["RT15_OYELARAN", :FOREMAN, "Oyelaran", 0, 14, :FACTORY, "Ch15 Strade Works - Foundry Floor"],
+ ["RT17_SILAS81", :MOON_BROKER, "Silas", 81, 16, :NEW_MOON, "Ch17 The Throat"],
+ ["RT17_OSRIC81", :LANTERN_ACOLYTE, "Osric", 81, 16, :NEW_MOON, "Ch17 The Throat"],
+ ["RT17_STEN", :HARPOONER, "Sten", 0, 16, :CAVE, "Ch17 The Blindwater"],
+ ["RT17_TANSY81", :LAMP_RUNNER, "Tansy", 81, 16, :CRYSTAL_CAVERN, "Ch17 The Blindwater"],
+ ["RT17_ALDOUS81", :WARDGUARD, "Aldous", 81, 16, :CAVE, "Ch17 The Blindwater"],
+ ["RT17_JASPER81", :BUGCATCHER, "Jasper", 81, 16, :CAVE, "Ch17 Mothwell"],
+ ["RT17_HATTIE81", :PICNICKER, "Hattie", 81, 16, :CAVE, "Ch17 Mothwell"],
+ ["RT17_BROME81", :THORNWATCH, "Brome", 81, 16, :SILKWOOD, "Ch17 The Gloamwood Verge"],
+ ["RT17_MALLORY", :MERIDIAN_DIRECTORATE, "Mallory", 0, 16, :WILDFIRE, "Ch17 The Gloamwood Verge"],
+ ["RT18_ISOLDE", :COOLTRAINER_F, "Isolde", 0, 17, :DRAGONS_DEN, "Ch18 The Gloamwood"],
+ ["RT18_SOLDIER", :ISENMAR_SOLDIER_F, "Soldier", 0, 17, :FAIRY_TALE, "Ch18 The Gloamwood"],
+ ["RT18_SOLDIER1", :ASHKAAR_SOLDIER_M, "Soldier", 1, 17, :SNOWY_MOUNTAIN, "Ch18 The Thornwar Marches"],
+ ["RT18_SOLDIER1_ERM", :ISENMAR_SOLDIER_M, "Soldier", 1, 17, :SNOWY_MOUNTAIN, "Ch18 The Thornwar Marches"],
+ ["RT18_SOLDIER1_ERF", :ASHKAAR_SOLDIER_F, "Soldier", 1, 17, :SNOWY_MOUNTAIN, "Ch18 The Thornwar Marches"],
+ ["RT18_GARROK", :ASHKAAR_SOLDIER, "Garrok", 0, 17, :SNOWY_MOUNTAIN, "Ch18 The Thornwar Marches"],
+ ["RT18_VHARN", :ASHKAAR_EMBER_RIDER, "Vharn", 81, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
+ ["RT18_ASHILD", :ASHKAAR_EMBER_RIDER, "Ashild", 81, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
+ ["RT18_KESSA", :ASHKAAR_EMBER_RIDER, "Kessa", 81, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
+ ["RT18_CAPTAIN", :ASHKAAR_OFFICER, "Captain", 81, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
+ ["RT18_HJALAMA", :COOLCOUPLE, "Hjal & Ama", 81, 18, :DEEP_EARTH, "Ch18 Wyrmscar Rift"],
+ ["RT18_SOLDIER2", :ASHKAAR_SOLDIER_M, "Soldier", 2, 18, :DEEP_EARTH, "Ch18 Wyrmscar Rift"],
+ ["RT18_EMBERMARSH", :ASHKAAR_OFFICER, "Ember-Marshal Kael", 0, 18, :GLASS_DUNES, "Ch18 The Rimed Sands"],
+ ["RT18_FLOODMARSH", :ISENMAR_OFFICER, "Flood-Marshal Yrsa", 0, 18, :WATER_SURFACE, "Ch18 The Rimed Sands"],
+ ["RT19_KIRI", :STREAMER, "Kiri", 0, 18, :GRAND_STAGE, "Ch19 The Coronation Road"]
+].each do |key, tt, nm, v, b, field, where|
+  WR::FIGHTS[key] = WR4.story(tt, nm, v, b, 0, field, "#{where}: road trainer #{nm} (#{field})")
+end
+
 # Acts II-V (winrates_r4.rb): its story, rival and boss fights carry the level caps of 2026-11-26. The caps were
 # redone on 2026-12-14 (design/LEVEL_CURVE.md), so each fight's challenger is re-keyed to the cap in force with that
 # many badges (the next gym's cap). With 18 badges: the Festival's bracket, final and hijack are fought under its

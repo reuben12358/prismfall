@@ -32094,6 +32094,78 @@ Pokemon = SALAMENCE,89
     Nature = NAIVE
     IV = 0
     EV = 0
+# v81/181/281 (2026-12-19): the road version for the Wyrmscar Rift (864). Standard is the family two levels down; Hard and Casual are the
+# family as it stands. The family itself is also Gym 18's floor and the war lines, which keep it.
+[COOLCOUPLE,Hjal & Ama,81]
+LoseText = Hjal: She'll hear of this. Ama: She'll be pleased.
+Pokemon = ALTARIA,87
+    Moves = DRAGONCLAW,BODYSLAM,STEELWING,ROOST
+    Ability = NATURALCURE
+    Nature = ADAMANT
+    IV = 8
+Pokemon = BAXCALIBUR,87
+    Moves = GLAIVERUSH,AVALANCHE,BRICKBREAK,ICESHARD
+    Ability = THERMALEXCHANGE
+    Nature = JOLLY
+    IV = 8
+Pokemon = DRAGAPULT,87
+    Moves = DRAGONDARTS,PHANTOMFORCE,DRAGONRUSH,UTURN
+    Ability = INFILTRATOR
+    Nature = JOLLY
+    IV = 8
+Pokemon = SALAMENCE,87
+    Moves = DRAGONCLAW,EARTHQUAKE,ROCKSLIDE,CRUNCH
+    Ability = INTIMIDATE
+    Nature = JOLLY
+    IV = 8
+[COOLCOUPLE,Hjal & Ama,181]
+LoseText = Hjal: She'll hear of this. Ama: She'll be pleased.
+Pokemon = ALTARIA,89
+    Moves = DRAGONRUSH,EARTHQUAKE,BODYSLAM,ROOST
+    Ability = NATURALCURE
+    Nature = ADAMANT
+    IV = 20
+Pokemon = BAXCALIBUR,89
+    Moves = GLAIVERUSH,ICICLECRASH,EARTHQUAKE,BODYPRESS
+    Ability = THERMALEXCHANGE
+    Nature = JOLLY
+    IV = 20
+Pokemon = DRAGAPULT,90
+    Moves = DRAGONDARTS,PHANTOMFORCE,DRAGONRUSH,UTURN
+    Ability = INFILTRATOR
+    Nature = JOLLY
+    IV = 20
+Pokemon = SALAMENCE,90
+    Moves = DRAGONCLAW,EARTHQUAKE,ROCKSLIDE,DRAGONDANCE
+    Ability = INTIMIDATE
+    Nature = JOLLY
+    IV = 20
+[COOLCOUPLE,Hjal & Ama,281]
+LoseText = Hjal: She'll hear of this. Ama: She'll be pleased.
+Pokemon = ALTARIA,88
+    Moves = DRAGONCLAW,BODYSLAM,STEELWING,ROOST
+    Ability = NATURALCURE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = BAXCALIBUR,88
+    Moves = GLAIVERUSH,AVALANCHE,BRICKBREAK,ICESHARD
+    Ability = THERMALEXCHANGE
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = DRAGAPULT,89
+    Moves = DRAGONDARTS,PHANTOMFORCE,SUCKERPUNCH,UTURN
+    Ability = INFILTRATOR
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = SALAMENCE,89
+    Moves = DRAGONCLAW,EARTHQUAKE,ROCKSLIDE,CRUNCH
+    Ability = INTIMIDATE
+    Nature = JOLLY
+    IV = 0
+    EV = 0
 #===============================================================================
 # VILLAIN ADMINS
 #===============================================================================
@@ -34949,6 +35021,82 @@ Pokemon = GARCHOMP,88
     Nature = JOLLY
     IV = 20
     EV = 0
+# v81/181/281 (2026-12-19): the road version for the Wyrmspine (872). Standard is three Pokemon (Camerupt, Arcanine, Garchomp), two levels down, no Drought and no
+# Dragon attack on the Garchomp (in the Dragon's Den its Dragon Claw alone took the fight from 100% to 53%); Hard and Casual are the
+# family as it stands. The family itself is also Gym 18's floor and the war lines, which keep it.
+[ASHKAAR_OFFICER,Captain,81]
+LoseText = Dragons bow to no Accord. ...I'm not a dragon. Go.
+Pokemon = CAMERUPT,86
+    Moves = FLAMETHROWER,EARTHQUAKE,ROCKSLIDE,YAWN
+    Ability = SOLIDROCK
+    Item = SITRUSBERRY
+    Nature = QUIET
+    IV = 20
+Pokemon = ARCANINE,87
+    Moves = FLAREBLITZ,WILDCHARGE,EXTREMESPEED,CRUNCH
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 20
+Pokemon = GARCHOMP,88
+    Moves = EARTHQUAKE,STONEEDGE,FIREFANG,SANDSTORM
+    Ability = ROUGHSKIN
+    Item = LUMBERRY
+    Nature = JOLLY
+    IV = 20
+[ASHKAAR_OFFICER,Captain,181]
+LoseText = Dragons bow to no Accord. ...I'm not a dragon. Go.
+Pokemon = TORKOAL,89
+    Moves = LAVAPLUME,EARTHPOWER,SOLARBEAM,WILLOWISP
+    Ability = DROUGHT
+    Item = SITRUSBERRY
+    Nature = BOLD
+    IV = 31
+    EV = 252,0,252,0,0,4
+Pokemon = COALOSSAL,89
+    Moves = HEATCRASH,STONEEDGE,TARSHOT,ROCKPOLISH
+    Ability = STEAMENGINE
+    Item = SITRUSBERRY
+    Nature = BRAVE
+    IV = 31
+    EV = 252,252,0,0,0,4
+Pokemon = ARCANINE,90
+    Moves = FLAREBLITZ,WILDCHARGE,EXTREMESPEED,CLOSECOMBAT
+    Ability = FLASHFIRE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = GARCHOMP,90
+    Moves = DRAGONCLAW,STONEEDGE,EARTHQUAKE,SWORDSDANCE
+    Ability = ROUGHSKIN
+    Item = LUMBERRY
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+[ASHKAAR_OFFICER,Captain,281]
+LoseText = Dragons bow to no Accord. ...I'm not a dragon. Go.
+Pokemon = TORKOAL,87
+    Moves = LAVAPLUME,EARTHPOWER,SOLARBEAM,WILLOWISP
+    Ability = DROUGHT
+    Item = SITRUSBERRY
+    Nature = BOLD
+    IV = 20
+    EV = 0
+Pokemon = COALOSSAL,87
+    Moves = HEATCRASH,STONEEDGE,TARSHOT,ROCKPOLISH
+    Ability = STEAMENGINE
+    Item = SITRUSBERRY
+    Nature = BRAVE
+    IV = 20
+    EV = 0
+Pokemon = GARCHOMP,88
+    Moves = DRAGONCLAW,STONEEDGE,EARTHQUAKE,SANDSTORM
+    Ability = ROUGHSKIN
+    Item = LUMBERRY
+    Nature = JOLLY
+    IV = 20
+    EV = 0
 # Ch19 war - the Glass Dunes, Ashkaar line (map 926, Desert; partner double with Captain 1)
 #-------------------------------
 [ASHKAAR_SOLDIER_M,Soldier,2]
@@ -36633,6 +36781,74 @@ Pokemon = TYRANITAR,88
     Nature = ADAMANT
     IV = 20
     EV = 0
+# v81/181/281 (2026-12-19): the road version for the Wyrmspine (872). Standard is the family two levels down; Hard and Casual are the
+# family as it stands. The family itself is also Gym 18's floor and the war lines, which keep it.
+[ASHKAAR_EMBER_RIDER,Vharn,81]
+LoseText = She brought the sea to a desert. ...And it stayed.
+Pokemon = CYCLIZAR,87
+    Moves = DOUBLEEDGE,DRAGONCLAW,KNOCKOFF,PROTECT
+    Ability = REGENERATOR
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 31
+Pokemon = CENTISKORCH,87
+    Moves = FIRELASH,POWERWHIP,KNOCKOFF,PROTECT
+    Ability = FLASHFIRE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+Pokemon = TYRANITAR,88
+    Moves = ROCKSLIDE,CRUNCH,LOWKICK,PROTECT
+    Ability = SANDSTREAM
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+[ASHKAAR_EMBER_RIDER,Vharn,181]
+LoseText = She brought the sea to a desert. ...And it stayed.
+Pokemon = CYCLIZAR,90
+    Moves = DOUBLEEDGE,DRAGONCLAW,KNOCKOFF,TAUNT
+    Ability = REGENERATOR
+    Item = SILKSCARF
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = CENTISKORCH,90
+    Moves = FIRELASH,POWERWHIP,LEECHLIFE,PROTECT
+    Ability = FLASHFIRE
+    Item = CHARCOAL
+    Nature = ADAMANT
+    IV = 31
+    EV = 252,252,0,0,0,4
+Pokemon = SCOVILLAIN,89
+    Moves = FLAMETHROWER,ENERGYBALL,RAGEPOWDER,PROTECT
+    Ability = CHLOROPHYLL
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = TYRANITAR,90
+    Moves = ROCKSLIDE,CRUNCH,FIREPUNCH,PROTECT
+    Ability = SANDSTREAM
+    Item = SMOOTHROCK
+    Nature = ADAMANT
+    IV = 31
+    EV = 252,252,0,0,0,4
+[ASHKAAR_EMBER_RIDER,Vharn,281]
+LoseText = She brought the sea to a desert. ...And it stayed.
+Pokemon = CYCLIZAR,88
+    Moves = BODYSLAM,DRAGONCLAW,KNOCKOFF,PROTECT
+    Ability = SHEDSKIN
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+Pokemon = TYRANITAR,88
+    Moves = ROCKSLIDE,CRUNCH,BRICKBREAK,PROTECT
+    Ability = UNNERVE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 20
+    EV = 0
 # Ch19 the lines - Ember-Rider Ashild, Vharn's tag partner (map 924, :DESERT). The engine: Sand Rush Dracozolt's Bolt Beak.
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Ashild]
@@ -36706,6 +36922,77 @@ Pokemon = ARCANINE,88
     Nature = ADAMANT
     IV = 20
     EV = 0
+# v81/181/281 (2026-12-19): the road version for the Wyrmspine (872). Standard is the family two levels down; Hard and Casual are the
+# family as it stands. The family itself is also Gym 18's floor and the war lines, which keep it.
+[ASHKAAR_EMBER_RIDER,Ashild,81]
+LoseText = My mount's still standing. I'm the one who fell off.
+Pokemon = DRACOZOLT,87
+    Moves = BOLTBEAK,DRAGONCLAW,FIREFANG,PROTECT
+    Ability = SANDRUSH
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+Pokemon = CERULEDGE,87
+    Moves = BITTERBLADE,SHADOWCLAW,PSYCHOCUT,PROTECT
+    Ability = FLASHFIRE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+Pokemon = ARCANINE,88
+    Form = 1
+    Moves = FLAREBLITZ,ROCKSLIDE,EXTREMESPEED,PROTECT
+    Ability = ROCKHEAD
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+[ASHKAAR_EMBER_RIDER,Ashild,181]
+LoseText = My mount's still standing. I'm the one who fell off.
+Pokemon = DRACOZOLT,90
+    Moves = BOLTBEAK,DRAGONCLAW,HIGHHORSEPOWER,PROTECT
+    Ability = SANDRUSH
+    Item = MAGNET
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = CERULEDGE,90
+    Moves = BITTERBLADE,POLTERGEIST,CLOSECOMBAT,PROTECT
+    Ability = FLASHFIRE
+    Item = LIFEORB
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = VOLCARONA,89
+    Moves = QUIVERDANCE,HEATWAVE,BUGBUZZ,PROTECT
+    Ability = FLAMEBODY
+    Item = SITRUSBERRY
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = ARCANINE,90
+    Form = 1
+    Moves = FLAREBLITZ,HEADSMASH,EXTREMESPEED,PROTECT
+    Ability = ROCKHEAD
+    Item = HARDSTONE
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+[ASHKAAR_EMBER_RIDER,Ashild,281]
+LoseText = My mount's still standing. I'm the one who fell off.
+Pokemon = DRACOZOLT,88
+    Moves = THUNDERPUNCH,DRAGONCLAW,FIREFANG,PROTECT
+    Ability = VOLTABSORB
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 20
+    EV = 0
+Pokemon = ARCANINE,88
+    Form = 1
+    Moves = FIREFANG,ROCKSLIDE,EXTREMESPEED,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 20
+    EV = 0
 # Ch19 the lines - Ember-Rider Kessa, the mixed pair: Hirdman Styr's tag partner on the Steamline (map 925, :BLEED; :stand_between).
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Kessa]
@@ -36761,6 +37048,74 @@ Pokemon = GOODRA,90
     EV = 252,0,4,0,252,0
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Kessa,200]
+LoseText = You stood between. So we both had something to aim at.
+Pokemon = RAPIDASH,88
+    Moves = FLAMEWHEEL,DRILLRUN,WILDCHARGE,PROTECT
+    Ability = FLASHFIRE
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+Pokemon = GOODRA,88
+    Moves = DRAGONPULSE,FLAMETHROWER,WATERPULSE,PROTECT
+    Ability = SAPSIPPER
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 20
+    EV = 0
+# v81/181/281 (2026-12-19): the road version for the Wyrmspine (872). Standard is the family two levels down; Hard and Casual are the
+# family as it stands. The family itself is also Gym 18's floor and the war lines, which keep it.
+[ASHKAAR_EMBER_RIDER,Kessa,81]
+LoseText = You stood between. So we both had something to aim at.
+Pokemon = RAPIDASH,87
+    Moves = FLAREBLITZ,DRILLRUN,WILDCHARGE,PROTECT
+    Ability = FLASHFIRE
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 31
+Pokemon = ALTARIA,87
+    Moves = DRAGONPULSE,DAZZLINGGLEAM,FLAMETHROWER,PROTECT
+    Ability = NATURALCURE
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+Pokemon = GOODRA,88
+    Moves = DRAGONPULSE,FLAMETHROWER,THUNDERBOLT,PROTECT
+    Ability = SAPSIPPER
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+[ASHKAAR_EMBER_RIDER,Kessa,181]
+LoseText = You stood between. So we both had something to aim at.
+Pokemon = RAPIDASH,90
+    Moves = FLAREBLITZ,HIGHHORSEPOWER,WILDCHARGE,PROTECT
+    Ability = FLASHFIRE
+    Item = LIFEORB
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = ALTARIA,90
+    Moves = DRAGONPULSE,DAZZLINGGLEAM,FLAMETHROWER,TAILWIND
+    Ability = CLOUDNINE
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+Pokemon = MAGMORTAR,89
+    Moves = HEATWAVE,THUNDERBOLT,FOCUSBLAST,PROTECT
+    Ability = FLAMEBODY
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = GOODRA,90
+    Moves = DRACOMETEOR,FLAMETHROWER,THUNDERBOLT,SLUDGEBOMB
+    Ability = SAPSIPPER
+    Item = ASSAULTVEST
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+[ASHKAAR_EMBER_RIDER,Kessa,281]
 LoseText = You stood between. So we both had something to aim at.
 Pokemon = RAPIDASH,88
     Moves = FLAMEWHEEL,DRILLRUN,WILDCHARGE,PROTECT

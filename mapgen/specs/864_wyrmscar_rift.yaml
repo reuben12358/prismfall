@@ -187,7 +187,7 @@ events:
   sight: 3
   dir: left
   sprite: trainer_WYRM_RIDER
-  trainer: [COOLCOUPLE, Hjal & Ama]
+  trainer: [COOLCOUPLE, Hjal & Ama, 81]
   intro: 'Riders Hjal & Ama: Lady Sigrun asked us to weigh every challenger walking down into the Wyrmscar! Ready for our dragons?'
   after: 'Riders Hjal & Ama: True mettle! Descend east into the Wyrmscar Depths — the white fire waits.'
   rules: ['setBattleRule("field", :DEEP_EARTH)']

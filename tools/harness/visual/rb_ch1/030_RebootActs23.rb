@@ -90,7 +90,14 @@ class << DemoRun
       m = load_data(sprintf("Data/Map%03d.rxdata", id)) rescue next
       m.events.each_value do |e|
         e.pages.each do |pg|
+          came = nil      # inside "if pfm?(:door_x_from_y)": a shared gate's way back, open only to who came that way
           pg.list.each do |c|
+            if c.code == 111 && c.parameters[0] == 12 && c.parameters[1].to_s =~ /\Apfm\?\(:door_\w+_from_\w+\)\z/
+              came = c.indent
+            elsif came && [411, 412].include?(c.code) && c.indent == came
+              came = nil
+            end
+            next if came && c.indent > came
             if c.code == 201 && c.parameters[0] == 0
               @w_graph[id][c.parameters[1]] ||= [c.parameters[2], c.parameters[3]]
             elsif c.code == 355 || c.code == 655

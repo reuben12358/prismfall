@@ -44,7 +44,7 @@ module RealRun
   STYLE     = (ENV["RB_STYLE"] || "team")
   EXPALL    = ENV["RB_EXPALL"] == "1"         # force the Exp. All's effect on (Larch hands one over in the reboot's Chapter 1 now, so it is on anyway)
   TOWNS     = [100, 140, 120, 570, 160, 590, 180]        # a Pokémon Center and a Mart (Act I; later towns: town?)
-  BIG       = /LEADER_|RIVAL_|FIXER_|RADICAL_|COMMANDER_|DOCTOR_/   # the story's named fights: the best leads, the log is kept
+  BIG       = /LEADER_|RIVAL_|FIXER_|RADICAL_|COMMANDER_|DOCTOR_|CHAMPION_|DIRECTOR_|CAPTAIN_/   # the story's named fights: the best leads, the log is kept
   HEALS     = [:POTION, :SUPERPOTION, :HYPERPOTION]
   @seen = {}; @n = 0; @last_grass = nil; @own_wild = false; @catching = false; @battle = nil; @events = []
   @n = File.foreach(LOG).count if File.exist?(LOG) && !ENV["ACT1_FROM"].to_s.empty?   # a resumed walk goes on numbering

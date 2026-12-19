@@ -116,6 +116,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     W_DIRS = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }
 
     def w_frame
+      raise Act1::GameOverStop, Act1.game_over.to_s if Act1.respond_to?(:game_over) && Act1.game_over
       Graphics.update; Input.update
       $scene.update
     end
@@ -559,14 +560,23 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
       end
       w_run(30) { false }
       order = %w[rb0 rb1 rb2 rb3 rb4 rb5 rb6 rb7 rb8 rb9 rb10 rb11 rb12 rb13 rb14 rb15]
-      more = (from == "act2" || from =~ /\Arb(1[6-9]|2\d)\z/) ? Act1::MORE_LEGS : []   # Acts II-III (030_RebootActs23.rb)
+      more = (from == "act2" || from =~ /\Arb(1[6-9]|[23]\d)\z/) ? Act1::MORE_LEGS : []   # Acts II-III (030), IV-V (050)
       order += more
       start = from.empty? ? 0 : ({ "ch2" => order.index("rb5"), "ch3" => order.index("rb9"), "ch4" => order.index("rb12"),
                                    "act2" => order.index("rb16") }[from] || order.index(from))
       upto = ENV["ACT1_UNTIL"].to_s          # ACT1_UNTIL=rb4: stop after that stretch (Chapter 1 only)
       last = upto.empty? ? order.length - 1 : order.index(upto)
       order[start..last].each do |c|
-        send("w_#{c}")
+        begin
+          send("w_#{c}")
+        rescue Act1::GameOverStop => e         # the story ended the game (050): the walk ends there, with its summary
+          log("RESULT THE WALK ENDS AT A GAME OVER (#{e.message}) in leg #{c}: #{w_state}")
+          w_done45 if respond_to?(:w_done45, true)
+          self.auto = false
+          stop
+          log("done")
+          return
+        end
         if c == "rb8" && (from.empty? || from == "ch2" || from =~ /\Arb[5-8]\z/) && !side? && ENV["RB_TESSA"].to_s.empty?
           log("RESULT REBOOT CH2 DONE: #{w_state} battles=#{Act1.battles.length} secs=#{(System.uptime - @t0).round}")
           ok = Game.save(Act1::CHAIN2_END)
@@ -1082,5 +1092,6 @@ end
 # Acts II-III's legs (rb16-rb23; ACT1_FROM=act2) and Gyms 5-12's puzzle rooms
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/030_RebootActs23.rb" if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/040_GymPuzzles.rb" if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
+load "/home/claude/prismfall/tools/harness/visual/rb_ch1/050_RebootActs45.rb" if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
 # RB_REAL=1: every battle is fought, not auto-won (the Act I difficulty walk)
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/020_RealBattles.rb" if ENV["RB_REAL"] == "1"
