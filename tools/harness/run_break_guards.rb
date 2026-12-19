@@ -1291,7 +1291,7 @@ check("  the Ruin Route's gauntlet: the Galarian birds and the six paradoxes in 
 slate = begin
   em = Prismfall::EventMons
   ids = em.ids.select { |i| i.to_s.start_with?("RB_") && File.read(File.join(__dir__, "..", "..", "plugins", "Prismfall Trials",
-                                                                        "142_EventMons_RebootSlate.rb")).include?(":#{i},") }
+                                                                        "143_EventMons_RebootSlate.rb")).include?(":#{i},") }
   floors = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "line_floors.json")))
   wardens = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "warden_gates.json")))["wardens"]
   probs = []
@@ -1335,6 +1335,62 @@ end
 check("the 12-19 gifts and statics (#{slate[:gifts]} gifts, #{slate[:statics]} statics): each placed once on its map, from its chapter, " \
       "within its line's floor, no legendary, no answer to an early Warden", slate[:n] >= 23 && slate[:probs].empty?,
       slate[:probs].first(5).join("; "))
+
+# ---- 2026-12-19: the hub town's systems (Core 062; the map is Gemini's): bank, juice bar, Job Board, clone gauntlet.
+hub = begin
+  H = Prismfall::Hub
+  $PokemonGlobal.pf_hub = nil
+  money0 = $player.money
+  $player.money = 5000
+  dep = H.deposit(3000); wd_over = H.withdraw(99_999)
+  bank = [dep, wd_over, $player.money, H.store[:bank]]
+  pk = $player.party.first
+  ev0 = pk.ev[:ATTACK]; $bag.add(:CHERIBERRY, 3)
+  H.drink(pk, :CHERIBERRY)
+  juice = [pk.ev[:ATTACK] - ev0, $bag.quantity(:CHERIBERRY)]
+  vis0 = $PokemonGlobal.visitedMaps.dup
+  $PokemonGlobal.visitedMaps[520] = true
+  H.refill(true)
+  board = H.store[:board].map { |j| j[:kind] }
+  placed = H.store[:board].select { |j| j[:map] }.all? { |j| j[:map] == 520 && H::SPOTS[520].include?([j[:x], j[:y]]) && j[:species] }
+  rj = H.store[:board].find { |j| j[:kind] == :rescue }
+  H.take(rj)
+  map = Struct.new(:events).new({ 1 => :a, 7 => :b })     # the headless RGSS stub cannot load a built map
+  n0 = map.events.length
+  H.inject(520, map)
+  inj = map.events.values.find { |e| !e.is_a?(Symbol) && e.name == "Hub job #{rj[:id]}" }
+  injected = inj && inj.x == rj[:x] && inj.y == rj[:y] && inj.pages[0].graphic.character_name == "Followers/#{rj[:species]}" && map.events.length == n0 + 1 && inj.id == 8
+  $game_map.events[inj.id] = nil if $game_map && $game_map.respond_to?(:events) && $game_map.events.is_a?(Hash)
+  H.meet(rj[:id], inj.id)
+  pts0 = H.store[:points]; m0 = $player.money
+  H.hand_in(rj)
+  paid = [rj[:state], H.store[:points] - pts0, $player.money - m0 == rj[:money]]
+  dj = { :id => 999, :kind => :deliver, :stars => 1, :item => :POTION, :qty => 2, :money => 100, :points => 50, :prize => nil, :state => :taken }
+  H.store[:taken] << dj
+  pot0 = $bag.quantity(:POTION); $bag.remove(:POTION, pot0) if pot0 > 0
+  early = H.ready?(dj)
+  $bag.add(:POTION, 2)
+  H.hand_in(dj)
+  rank = [early, $bag.quantity(:POTION), H.rank_index, H.store[:paid_ranks].include?(1)]
+  $bag.add(:POTION, pot0) if pot0 > 0
+  fakes_ok = (1..20).all? do |seed|
+    real, lines = Prismfall::CloneGauntlet.deal(Random.new(seed))
+    qs = Prismfall::CloneGauntlet.questions
+    lines.each_with_index.all? { |l, i| q = qs[i % qs.length]; (l == _INTL(q[0], q[1])) == (i == real) }
+  end
+  $PokemonGlobal.visitedMaps = vis0; $player.money = money0; $PokemonGlobal.pf_hub = nil
+  { :bank => bank, :juice => juice, :board => board, :placed => placed, :injected => injected, :paid => paid, :rank => rank,
+    :clones => fakes_ok, :spots => H::SPOTS.length }
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message} #{e.backtrace.first(3).join(' | ')}" }
+end
+check("the hub's bank keeps money apart (3000 in, the rest stays) and the juice bar trains one Pokemon for three berries",
+      hub[:bank] == [3000, 3000, 5000, 0] && hub[:juice] == [10, 0], hub.inspect[0, 300])
+check("  the Job Board: six jobs, rescues and outlaws only on visited maps at generated spots; a rescue is set down, met, " \
+      "handed in and paid; a delivery wants its items; points raise the rank and it pays once",
+      hub[:board].to_a.length == 6 && hub[:placed] && hub[:injected] && hub[:paid] == [:done, hub[:paid][1], true] &&
+        hub[:paid][1] > 0 && hub[:rank] == [false, 0, 1, true] && hub[:spots].to_i >= 100, hub.inspect[0, 400])
+check("  the clone gauntlet: of five copies only the real one says a true thing (20 deals)", hub[:clones] == true, hub[:err].to_s)
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"

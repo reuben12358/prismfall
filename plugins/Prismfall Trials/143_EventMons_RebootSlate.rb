@@ -1,5 +1,5 @@
 #===============================================================================
-# Prismfall Trials - 142 More gifts and statics for the story reboot, one or two a chapter
+# Prismfall Trials - 143 More gifts and statics for the story reboot, one or two a chapter
 # (Reuben, 2026-12-19: "need more of these!"). Claude, 2026-12-19.
 #-------------------------------------------------------------------------------
 # Placed by mapgen/layouts/story_zzz_gifts_statics.py as "RB ..." events (reboot saves only), each from its chapter on

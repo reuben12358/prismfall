@@ -238,9 +238,11 @@ module RPG
      Animation Actor Class Skill Item Weapon Armor Enemy Troop State].each do |n|
     const_set(n, Class.new(HeadlessObject)) unless const_defined?(n, false)
   end
-  class Event; Page = Class.new(HeadlessObject); end
-  class Animation; Frame = Class.new(HeadlessObject); Timing = Class.new(HeadlessObject); end
-  class System; Words = Class.new(HeadlessObject); TestBattler = Class.new(HeadlessObject); end
+  # ::Class: inside module RPG a bare Class is the RPG::Class container above, and RPG::Class.new makes an object
+  class Event; Page = ::Class.new(HeadlessObject); end
+  class Event::Page; Graphic = ::Class.new(HeadlessObject); Condition = ::Class.new(HeadlessObject); end
+  class Animation; Frame = ::Class.new(HeadlessObject); Timing = ::Class.new(HeadlessObject); end
+  class System; Words = ::Class.new(HeadlessObject); TestBattler = ::Class.new(HeadlessObject); end
 end
 
 class Win32API

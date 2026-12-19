@@ -2,7 +2,7 @@
 """More gifts and statics for the story reboot (Reuben, 2026-12-19: "gifts and statics / need more of these!").
 
 Ten givers (eleven Pokemon: Plusle or Minun) and twelve statics, one or two a chapter, on maps each chapter walks (Claude, 2026-12-19). The Pokemon are
-registered in plugins/Prismfall Trials/142_EventMons_RebootSlate.rb (species, levels, why each is allowed when it is).
+registered in plugins/Prismfall Trials/143_EventMons_RebootSlate.rb (species, levels, why each is allowed when it is).
 Every event is named "RB ..." (reboot saves only) and shows from its chapter on (V102 STORY_CHAPTER >= n); a gift's
 giver stays with a closing line, a static is gone once caught or knocked out.
 
