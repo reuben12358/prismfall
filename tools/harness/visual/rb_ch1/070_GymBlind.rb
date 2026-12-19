@@ -178,6 +178,7 @@ class << DemoRun
       end
       return [:stuck, acts] if acts >= ACTIONS + SKIP_ACTIONS
       acts += 1
+      log("RESULT BLIND GYM #{n}: progress #{acts} tries, on map #{$game_map.map_id}, rooms seen #{seen_maps.keys.sort.inspect}") if acts % 25 == 0
       g_idle
       mid = $game_map.map_id
       if !all.include?(mid)                              # out of the gym (a door back to town): go back in
@@ -243,7 +244,8 @@ class << DemoRun
         next
       end
       # 3. back through a door already used, to work the room from the other side
-      back = $game_map.events.values.select { |e| b_exit?(e) && (b_targets(e) & all).any? }.min_by { |e| used_exits[[mid, e.id]] }
+      back = $game_map.events.values.select { |e| b_exit?(e) && (b_targets(e) & all).any? && w_plan(w_exits((b_targets(e) & all).first, e.name)) }
+                       .min_by { |e| used_exits[[mid, e.id]] }
       if back
         used_exits[[mid, back.id]] += 1
         to = (b_targets(back) & all).first

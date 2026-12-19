@@ -446,10 +446,12 @@ module Prismfall
     # [fact text with {1}, the true value, decoys] the player can know
     def self.questions
       qs = []
-      st = (Prismfall.state.narrative[:starter] rescue nil) || ($player.party.first&.species rescue nil)
-      st = st[:species] if st.is_a?(Hash)
+      info = (Prismfall.state.starter rescue nil)
+      st = info.is_a?(Hash) ? info[:species] : nil
       if st
-        decoys = %i[CHARMANDER BULBASAUR SQUIRTLE TREECKO TORCHIC MUDKIP FROAKIE ROWLET LITTEN POPPLIO] - [st]
+        gen = info[:gen]
+        same = ((0..2).map { |s| (Prismfall::Rival.line(gen, s)[0] rescue nil) }.compact rescue [])   # the two it was not
+        decoys = (same + %i[CHARMANDER BULBASAUR SQUIRTLE TREECKO TORCHIC MUDKIP]).uniq - [st]
         qs << ["Your first partner was {1}.", species_name(st), decoys.first(4).map { |d| species_name(d) }]
       end
       facts.each do |k, v|
