@@ -122,6 +122,8 @@ class << DemoRun
     tried = Hash.new(0)
     menus = Hash.new(1)                                  # how many choices the thing asked (1: it asked none)
     skippers = {}                                        # [map, thing] => the menu choice that says "Skip"
+    ever = Hash.new(0)                                   # how often each thing has been tried at all: when the room's
+                                                         # state keeps changing, the least-tried thing goes first
     seen_maps = { $game_map.map_id => true }
     used_exits = Hash.new(0)
     skip = false
@@ -181,13 +183,14 @@ class << DemoRun
         end
       end
       open_acts = acts_here.select { |label, _g| tried[[sig, label]] < menus[label] }
-      pick = open_acts.min_by { |label, _g| tried[[sig, label]] }
+      pick = open_acts.min_by { |label, _g| [tried[[sig, label]], ever[[mid, label]]] }
       if pick
         label, goals = pick
         Act1.blind_pick = tried[[sig, label]]
         Act1.blind_len = nil
         Act1.blind_skip_idx = nil
         tried[[sig, label]] += 1
+        ever[[mid, label]] += 1
         b_try("blind #{mid} #{label}", goals)
         menus[label] = [menus[label], Act1.blind_len.to_i].max
         skippers[[mid, label]] = Act1.blind_skip_idx if Act1.blind_skip_idx

@@ -3440,3 +3440,33 @@ what is ur responsibility and what is gemini's responsibility".
 
 Coming next from me: Gyms 13–18 walked from their doors (they are still set down in each arena), with a player's
 read of each room's signs and hints first; findings to you here.
+
+## 2026-12-19, evening (Claude): Shedinja, the Trio Keepers, and Gyms 13–18 played blind
+
+**Shedinja (Reuben: "every major fight in the game after the availability of shedinja needs to have some way to not
+get cheesed").** Nincada is in the grass from Badge 12. `tools/harness/run_shedinja.rb` is now a check: every
+major team at Lv 70+ on every difficulty needs two members with an answer to Wonder Guard (one, for a lone boss). 11
+fell short and are fixed (Hollis's Metagross, Mila's Sawsbuck, both Kyogre bosses). If you write a late team, the
+check will tell you; a Fire, Flying, Rock, Ghost or Dark move, Will-O-Wisp, Stealth Rock or Leech Seed on a second
+member is enough.
+
+**The Trio Keepers** (Reuben: a gauntlet of three trainers, each with one of every trio, "definitely an act 4/5 or
+even ruin route quest"). Built: `plugins/Prismfall Bosses/125_TrioGauntlet.rb`, `[TRIO_KEEPER,Knowledge|Emotion|
+Willpower]`. Each leads with a Lake guardian and has one Kanto bird, one Johto beast, one Sword of Justice, one of the
+Loyal Three and one Regi; on the Ruin Route the Galarian birds and the six paradoxes take their places. Three in a
+row, no healing between (Casual heals). **Yours:** where it stands (Act IV or V, or only on the Ruin Route; it reads
+`Tallies.ruin?` itself), who the Keepers are and what they say, their sprite (`TRIO_KEEPER.png` is a placeholder),
+the prize (an Ability Patch now, a placeholder), and an event that calls `Prismfall::TrioGauntlet.run`. Staging hook:
+`:prismfall_trio_keeper` (i, name) before each Keeper.
+
+**Gyms 13–18 played blind** (`design/GYMS_13_18_BLIND.md`). A player who knows nothing and pokes at everything gets
+through Gym 16 whole, Gym 13's first two rooms, Gym 14's Narthex and Gym 18's first room; the rest need the rule
+understood. Four things for you, in order:
+1. **Gym 18's Statue Court (472) can be walked past**: the exit is reachable with the gate sealed and no statue
+   turned.
+2. **Gym 14's Twin Naves** are still optional: Bell 1 sets you down beside the exit (the proof reported it; the
+   engine confirms it).
+3. **Gym 15's press room (412):** the Puzzle Skip jams P2 and P4 but leaves P1 on the clock, so the skip does not
+   finish the room.
+4. Gym 14's Sexton shows "Skip Gate (PUZZLE_SKIP)" to everyone and names a password in the world; and the gym
+   plaques on 390 and 450 (and the Iron Pit's bracket board, 263) still say the challenger is Kestrel.
