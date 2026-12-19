@@ -31,11 +31,11 @@ end
 if defined?(Prismfall::GameOver)
   class << Prismfall::GameOver
     alias act1_go_trigger trigger unless method_defined?(:act1_go_trigger)
-    def trigger(id, can_reload = true)
+    def trigger(id, can_reload = true, again = false)
       DemoRun.log("RESULT GAME OVER #{id.inspect} on map #{$game_map&.map_id}: CH=#{$game_variables[102]} " \
                   "plates lost=#{(Prismfall::Tallies.plates_lost rescue []).inspect} choices=#{Act1.choices.last(3).inspect}")
-      r = act1_go_trigger(id, can_reload)       # the Game Over screen itself runs
-      Act1.game_over = id
+      r = act1_go_trigger(id, can_reload, again)       # the Game Over screen itself runs
+      Act1.game_over = id if r != :retry               # "Stand again" (Core 058): the fight goes on, and so does the walk
       return r
     end
   end

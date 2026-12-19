@@ -519,7 +519,6 @@ events:
           - var: [STORY_CHAPTER, 19]
           else:
           - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
-          - 'WARNING: Pushing blindly straight through both armies without a ceasefire will collapse the evacuation front (Game Over)!'
           - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
             branches:
             - - {script: 'pf_choose(:ch18_front, :hold_line)'}
@@ -573,7 +572,6 @@ events:
         - var: [STORY_CHAPTER, 19]
         else:
         - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
-        - 'WARNING: Pushing blindly straight through both armies without a ceasefire will collapse the evacuation front (Game Over)!'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
           branches:
           - - {script: 'pf_choose(:ch18_front, :hold_line)'}
@@ -629,7 +627,6 @@ events:
         - var: [STORY_CHAPTER, 19]
         else:
         - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
-        - 'WARNING: Pushing blindly straight through both armies without a ceasefire will collapse the evacuation front (Game Over)!'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
           branches:
           - - {script: 'pf_choose(:ch18_front, :hold_line)'}
@@ -685,7 +682,6 @@ events:
         - var: [STORY_CHAPTER, 19]
         else:
         - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
-        - 'WARNING: Pushing blindly straight through both armies without a ceasefire will collapse the evacuation front (Game Over)!'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
           branches:
           - - {script: 'pf_choose(:ch18_front, :hold_line)'}
@@ -741,7 +737,6 @@ events:
         - var: [STORY_CHAPTER, 19]
         else:
         - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
-        - 'WARNING: Pushing blindly straight through both armies without a ceasefire will collapse the evacuation front (Game Over)!'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
           branches:
           - - {script: 'pf_choose(:ch18_front, :hold_line)'}
@@ -797,7 +792,6 @@ events:
         - var: [STORY_CHAPTER, 19]
         else:
         - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
-        - 'WARNING: Pushing blindly straight through both armies without a ceasefire will collapse the evacuation front (Game Over)!'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
           branches:
           - - {script: 'pf_choose(:ch18_front, :hold_line)'}

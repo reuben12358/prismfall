@@ -8,8 +8,8 @@
 #   astrid_respect?  you didn't back Hollis at the Ch10 standoff, and the White Banner quest is done (the Ch18 ceasefire)
 #   outer_autonomy   choices for the outer towns; 3 or more opens The Seven Hearths ending
 #   tessa_splits?    she leaves for the outer resistance at the Ch10 standoff
-# Each choice whose Plate would be the eighth shows a WARNING box first (plate_risk?(key); wired 2026-12-19: until
-# then nothing called warn_plate? and the Game Over arrived unannounced).
+# No choice warns before it (Reuben, 2026-12-19: no warning before a game over). The Game Over this earns fires
+# chapters later, so the game keeps a save per chapter to go back to (Core 056).
 # On the Ruin Route (:ch12_ruin_ponr = :ruin) you hold the Plates yourself, so the ledger doesn't apply.
 # The keys aren't registered in 012_Narrative_Data.rb until the reboot's chapters are built; until then every tally reads
 # "no choice made".
@@ -61,18 +61,6 @@ module Prismfall
     # Before a choice that can lose a Plate: warn when this one would reach the Game Over.
     def self.warn_plate?
       return !ruin? && plates_lost.length >= IGNITION_AT - 1
-    end
-
-    # Before one choice (by its key): would its Plate-losing pick be the eighth? The WARNING box at Reid's Bridge, the
-    # siege of Verdance and the Ice Vault reads this (story_zzz_plate_warnings.py), so the Game Over at the end of
-    # Act IV is never a surprise six chapters after the pick that caused it. A choice not yet made loses nothing here.
-    def self.plate_risk?(key)
-      return false if ruin?
-      plate = (key == TOXIC_SAFE[0]) ? :TOXIC : PLATES_ON.keys.find { |p| PLATES_ON[p][0] == key }
-      return false if !plate
-      others = plates_lost - [plate]
-      others -= [:TOXIC] if choice(TOXIC_SAFE[0]).nil?
-      return others.length + 1 >= IGNITION_AT
     end
 
     def self.roman_clean?

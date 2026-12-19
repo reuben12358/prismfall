@@ -196,7 +196,6 @@ events:
       - {script: 'pbReceiveItem(:MEGARING) if !$bag.has?(:MEGARING)'}
       - if: Prismfall::Tallies.ignition?
         then:
-        - 'WARNING: Eight or more Type Plates have reached Crownhaven. The Bound Jewel is about to fire before you ever reach Gloaming—this is an Earned Game Over.'
         - {se: Anim/HyperBeam}
         - {wait: 20}
         - 'Narration: A blinding pillar of white-gold energy tears skyward from Crownhaven on the distant horizon—the Crucible fires early!'
