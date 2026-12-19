@@ -38,7 +38,8 @@ import reboot_moves as RM  # noqa: E402
 import rmarshal as M  # noqa: E402
 
 OUT = os.path.join(ROOT, 'plugins', 'Prismfall Core', '057_RebootOldStory.rb')
-OLD_TYPES = {'HOLLOW_GRUNT_M', 'HOLLOW_GRUNT_F', 'PUNK_ZARA', 'SUMP_BARON', 'CANTOR', 'OCTAVE_SINGER'}
+OLD_TYPES = {'HOLLOW_GRUNT_M', 'HOLLOW_GRUNT_F', 'PUNK_ZARA', 'SUMP_BARON', 'CANTOR'}
+# (OCTAVE_SINGER is not here: the reboot has its Travelling Octave, and Gym 17's princesses are its trainers)
 OLD_BOSSES = {'PECHARUNT_DEEP'}
 KEEP_SHEETS = {'AMARIA', 'TITANIA', 'PLAYER_A'}                # cameos and curiosities (design/CAMEOS.md)
 OLD_NAMES = re.compile(r'Kestrel|Voss\b|Calla\b|Prism Choir|Choir |Bereaved|Thrall|Null scanner|Imprint')   # the old plot's own people
@@ -97,6 +98,7 @@ def scan():
         for ev in m.events.values():
             nm = ev.name or ''
             if nm.startswith('RB ') or nm in ret[mid] or not ev.pages: continue
+            if 'Gym' in mapname.get(mid, ''): continue          # the Gyms are the reboot's: their rooms, trainers, staff
             why = None
             foes = [b for b in reachable_battles(ev)]
             old = [b for b in foes if b in OLD_TYPES or b in OLD_BOSSES]
@@ -112,8 +114,7 @@ def scan():
                 c = p0.condition
                 sheet = p0.graphic.character_name or ''
                 if not (c.switch1_valid or c.switch2_valid or c.self_switch_valid or c.variable_valid) and \
-                        re.fullmatch(r'[A-Z][A-Z_]+', sheet) and not sheet.startswith('NPC') and p0.graphic.opacity != 0 and \
-                        'Gym' not in mapname.get(mid, ''):
+                        re.fullmatch(r'[A-Z][A-Z_]+', sheet) and not sheet.startswith('NPC') and p0.graphic.opacity != 0:
                     why = 'CAST ' + sheet
             if not why: continue
             txt = text_of(ev)

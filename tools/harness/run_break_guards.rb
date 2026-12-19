@@ -878,10 +878,12 @@ check("the reboot's earned game overs are in the registry the game-over screen r
 old = (defined?(Prismfall::Reboot::OLD_STORY) ? Prismfall::Reboot::OLD_STORY : {})
 check("the old story's fights, scenes and cast are off reboot saves (#{old.size}), and every one is in RETIRED",
       old.size > 100 && old.all? { |(mid, nm), _| Prismfall::Reboot::RETIRED[mid].to_a.include?(nm) } &&
-        Prismfall::Reboot::RETIRED[453].to_a.include?("Princess Lyra (Leafeon)") &&
+        Prismfall::Reboot::RETIRED[220].to_a.include?("Zara") &&
         Prismfall::Reboot::RETIRED[845].to_a.include?("Pecharunt (Lightless Deep Boss)"))
-check("  no Gym Leader, quest giver or Warden on the road is among them",
-      old.none? { |(mid, nm), why| why.include?("gym_battle") || nm.start_with?("Quest:") || nm.start_with?("Familiar Face") } &&
+gym_maps = Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "*gym*.yaml")].map { |f| File.basename(f).to_i }
+check("  nothing in a Gym (rooms, trainers, staff), no quest giver, no Warden on the road is among them",
+      old.none? { |(mid, nm), why| gym_maps.include?(mid) || nm.start_with?("Quest:") || nm.start_with?("Familiar Face") } &&
+        !Prismfall::Reboot::RETIRED[453].to_a.include?("Princess Lyra (Leafeon)") && !Prismfall::Reboot::RETIRED[392].to_a.include?("Trainer(2)") &&
         !Prismfall::Reboot::RETIRED[111].to_a.include?("Warden Kaito Ren") && !Prismfall::Reboot::RETIRED[131].to_a.include?("Tamsin"))
 
 # 2026-12-19, the rival's memory (Bosses 123): the Festival semifinal cuts to the first fight and back.
