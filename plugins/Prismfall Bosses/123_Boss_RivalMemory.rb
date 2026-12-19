@@ -31,8 +31,8 @@ end
 module Prismfall
   module RivalMemory
     # Reuben, 2026-12-19: "i feel like all rivals need a proper past vs present fight". Every rival's Festival match
-    # is fought this way. Mila is first fought at the Festival, so she has no past yet: hers is the plain match until an
-    # earlier fight with her exists (gemini_recommends/REVIEW.md).
+    # is fought this way. Mila is first fought at the Festival; her past is the first time she fought BESIDE you (the
+    # Rimewood double, Chapter 3): THEN puts your team of that dawn against hers (remember_beside, :beside => true).
     RIVALS    = [:RIVAL_REID, :RIVAL_ROMAN, :RIVAL_JUNO, :RIVAL_TESSA, :RIVAL_MILA].freeze
     THEN_TONE = [48, 24, -48, 170]          # the past is the colour of an old photograph
 
@@ -58,6 +58,16 @@ module Prismfall
       return if mine.empty? || his.empty?
       store[type] = { :player => mine.map { |p| Marshal.dump(p) }, :rival => his.map { |p| Marshal.dump(p) },
                       :chapter => $game_variables[102].to_i }
+    end
+
+    # A rival at your side (a partner battle) with no first fight yet: that battle is the past (Mila's Rimewood double).
+    def self.remember_beside(partner)
+      return if !$PokemonGlobal || !partner.is_a?(Array) || !RIVALS.include?(partner[0]) || record(partner[0])
+      trainer = (pbLoadTrainer(*partner) rescue nil)
+      return if !trainer
+      remember_first_fight(trainer)
+      rec = record(partner[0])
+      rec[:beside] = true if rec
     end
 
     def self.staged(name, type, party, items = [], lose_text = "")

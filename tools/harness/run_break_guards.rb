@@ -953,6 +953,22 @@ rivals_ok = %i[RIVAL_REID RIVAL_ROMAN RIVAL_JUNO RIVAL_TESSA RIVAL_MILA].all? { 
             spec491.scan(/RivalMemory\.duel\(:RIVAL_(\w+)/).flatten.uniq.sort == %w[JUNO MILA REID ROMAN TESSA] &&
             spec491 !~ /TrainerBattle\.start\(:RIVAL_\w+, "\w+", 95\)/
 check("  every rival's Festival match is fought this way (Reid, Roman, Juno, Tessa, Mila)", rivals_ok)
+mila = begin
+  s195 = $game_switches[195]; v119 = $game_variables[119]; ff = $PokemonGlobal.pf_first_fights
+  $game_switches[195] = true; $game_variables[119] = 0; $PokemonGlobal.pf_first_fights = {}
+  Prismfall::RivalMemory.remember_beside([:RIVAL_MILA, "Mila", 1])
+  rec = Prismfall::RivalMemory.record(:RIVAL_MILA)
+  out = { :beside => rec && rec[:beside], :theirs => rec && rec[:rival].map { |d| Marshal.load(d).species },
+          :want => pbLoadTrainer(:RIVAL_MILA, "Mila", 1).party.map(&:species), :mine => rec && rec[:player].length }
+  Prismfall::RivalMemory.remember_beside([:RIVAL_MILA, "Mila", 1])
+  out[:once] = Prismfall::RivalMemory.record(:RIVAL_MILA).equal?(rec)
+  $game_switches[195] = s195; $game_variables[119] = v119; $PokemonGlobal.pf_first_fights = ff
+  out
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message}" }
+end
+check("  Mila's past is the first battle beside her (the Rimewood double): both teams of that dawn, recorded once",
+      mila[:beside] == true && mila[:theirs] == mila[:want] && mila[:mine].to_i > 0 && mila[:once], mila.inspect)
 check("  losing the first stage ends it there, and a save with no record gets the plain fight",
       rm[:lost_first] == false && rm[:n] == 4 && rm[:plain] == [:RIVAL_REID, "Reid", 95] && rm[:stage_end].nil?,
       [rm[:lost_first], rm[:n], rm[:plain], rm[:stage_end]].inspect)

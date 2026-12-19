@@ -370,6 +370,7 @@ module Prismfall
 
     # The same with a partner beside you (Ch3, the dawn ridge: Mila). partner: [trainer type, name, version].
     def self.partner_wild_pair(partner, pair, field = nil)
+      Prismfall::RivalMemory.remember_beside(partner) if defined?(Prismfall::RivalMemory)   # Mila's past (Bosses 123)
       pbRegisterPartner(*partner)
       return wild_pair(pair, field)
     ensure
@@ -379,6 +380,7 @@ module Prismfall
     # A tag battle with a rival beside you (Ch17 Ilana's ambush, Ch20 Solis + Ilana). partner: [type, name, version];
     # foes: TrainerBattle.start's own arguments (one or two trainers). True on a win.
     def self.partner_battle(partner, *foes)
+      Prismfall::RivalMemory.remember_beside(partner) if defined?(Prismfall::RivalMemory)
       pbRegisterPartner(*partner)
       return TrainerBattle.start(*foes)
     ensure
