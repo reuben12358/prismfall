@@ -50,7 +50,10 @@ module Act1
   }
   # one gym alone: [the chapter's step variable, the step at which the gym is open, where to stand in its town]
   GYM_AT = { 5 => [154, 2, 200, 20, 40], 6 => [155, 3, 220, 37, 33], 7 => [156, 1, 240, 21, 6], 8 => [157, 1, 260, 33, 17],
-             9 => [158, 2, 280, 46, 54], 10 => [159, 1, 300, 37, 14], 11 => [160, 2, 320, 20, 16], 12 => [161, 0, 340, 34, 22] }
+             9 => [158, 2, 280, 46, 54], 10 => [159, 1, 300, 37, 14], 11 => [160, 2, 320, 20, 16], 12 => [161, 0, 340, 34, 22],
+             # Gyms 13-18 (080_GymSolved.rb): the step each gym opens at, and the town square before its door
+             13 => [162, 1, 360, 64, 17], 14 => [163, 1, 380, 43, 18], 15 => [164, 3, 400, 40, 30],
+             16 => [165, 2, 420, 21, 22], 17 => [166, 1, 440, 23, 22], 18 => [167, 0, 460, 30, 30] }
 end
 
 # a route's menu choices, in order (a bench's fill / pour / tip menu, a crucible's aim / pour, a chute's "Drop down?")
@@ -387,7 +390,9 @@ class << DemoRun
     w_jump(map, x, y)
     log("RESULT GYM #{n} alone: #{w_state23}")
     arena, warden = { 5 => [213, "RB Sahar"], 6 => [233, "RB Corvin"], 7 => [253, "RB Brann"], 8 => [274, "RB Kaito"],
-                      9 => [293, "RB Juno"], 10 => [313, "RB Anja"], 11 => [333, "RB Odessa"], 12 => [354, "RB Ilsa"] }[n]
+                      9 => [293, "RB Juno"], 10 => [313, "RB Anja"], 11 => [333, "RB Odessa"], 12 => [354, "RB Ilsa"],
+                      13 => [373, "RB Bastian"], 14 => [394, "RB Ysolde"], 15 => [413, "RB Magnus"], 16 => [433, "RB Nyx"],
+                      17 => [454, "RB Celestine"], 18 => [474, "RB Sigrun"] }[n]
     w_gym(n, arena, warden) { $player.badges[n - 1] }
     if ENV["G_FENCE"] == "1" && pf_interlude?     # Gym 7 ends in Reid's side story: he must not be able to walk off it
       before = Act1.blocked.length
