@@ -6,12 +6,9 @@
 # (Helpers inside the lambda so they don't leak into TOPLEVEL_BINDING.)
 #===============================================================================
 FieldEffects.register(:SNOWY_MOUNTAIN, (lambda do
-  # The gale's x1.3 is for winds that are not Ice moves: Blizzard, Icy Wind and Mountain Gale already ride the
-  # blizzard (Ice x1.5), and with both a never-missing Blizzard hit at x1.95 (2026-12-18: the ordinary trainers of
-  # the Isenmar roads beat a typical team 50-67% of the time on that; every other road's trainers, 0-3%).
-  winds = [:GUST, :TWISTER, :RAZORWIND, :AIRCUTTER, :HURRICANE, :OMINOUSWIND, :SILVERWIND,
-           :FAIRYWIND, :HEATWAVE, :PETALBLIZZARD, :BLEAKWINDSTORM, :WILDBOLTSTORM,
-           :SANDSEARSTORM, :SPRINGTIDESTORM]
+  winds = [:GUST, :TWISTER, :RAZORWIND, :AIRCUTTER, :HURRICANE, :ICYWIND, :OMINOUSWIND, :SILVERWIND,
+           :FAIRYWIND, :HEATWAVE, :PETALBLIZZARD, :BLIZZARD, :BLEAKWINDSTORM, :WILDBOLTSTORM,
+           :SANDSEARSTORM, :SPRINGTIDESTORM, :MOUNTAINGALE]
   melt  = [:HEATWAVE, :LAVAPLUME, :FIREPLEDGE, :BLASTBURN, :INFERNO, :OVERHEAT, :SEARINGSHOT, :BLUEFLARE,
            :FUSIONFLARE, :MINDBLOWN, :BURNUP, :RAGINGFURY]
   {
@@ -20,10 +17,10 @@ FieldEffects.register(:SNOWY_MOUNTAIN, (lambda do
     :family        => :telluric,
     :intro_message => "A blizzard rages over the snowbound peak!",
     :description   => "Ice Pokemon ride the blizzard: snow abilities always work, boulders freeze, snowballs grow as they roll, Ice types shrug off blows. Big fire or sunlight melts it back to bare rock.",
-    :notes         => ["Ice x1.5, Rock and Flying x1.2, wind moves that are not Ice x1.3. Fire x0.75 (the cold dulls it).",
+    :notes         => ["Ice x1.5, Rock and Flying x1.2, wind moves x1.3. Fire x0.75 (the cold dulls it).",
                        "Rock moves come down frozen (also Ice).",
                        "Powder Snow x2; Icy Wind, Avalanche, Ice Ball, Rollout and throws (Vital/Circle/Storm Throw) x1.5; Glaciate, Mountain Gale, Bitter Malice x1.3.",
-                       "Ice types take less from physical attacks (x0.67).",
+                       "Ice types take less from physical attacks (x0.67). Blizzard and Thunder never miss.",
                        "Slush Rush, Snow Cloak and Ice Body work without hail. Hail lasts 3 turns longer; Aurora Veil works without hail. Tailwind lasts 2 turns longer.",
                        "On entry: Wind Rider +1 Attack, Wind Power charged. The deep snow soothes grounded Pokemon's burns each turn.",
                        "Sun, or 2 big fire moves (Heat Wave, Lava Plume, Blast Burn, Inferno, Overheat, Blue Flare, Fusion Flare...) -> Mountain. 2 of Eruption or Magma Storm -> Volcanic Field.",
@@ -50,8 +47,7 @@ FieldEffects.register(:SNOWY_MOUNTAIN, (lambda do
       { :moves => winds, :category => :damaging, :mult => 1.3, :message => "The freezing gale howled behind {2}!" },
       { :category => :physical, :target => { :types => [:ICE] }, :defense_mult => 1.5 }
     ],
-    # No :accuracy_mods (2026-12-18): Blizzard never missed here, hail or not, so every Ice Pokemon past Lv 55 carried
-    # a 110-power move that could not miss at x1.5. It never misses in hail, as anywhere (and hail lasts longer here).
+    :accuracy_mods => [{ :moves => [:BLIZZARD, :THUNDER], :always_hit => true }],
     :effect_durations => { :TAILWIND => [2, "The freezing gale strengthened the Tailwind!"] },
     :on_entry      => [
       { :battlers => { :abilities => [:WINDRIDER] }, :stats => { :ATTACK => 1 }, :also_on_change => true,

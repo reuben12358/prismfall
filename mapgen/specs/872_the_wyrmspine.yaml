@@ -139,7 +139,7 @@ events:
   sight: 3
   dir: left
   sprite: trainer_ASHKAAR_EMBER_RIDER
-  trainer: [ASHKAAR_EMBER_RIDER, Vharn, 81]
+  trainer: [ASHKAAR_EMBER_RIDER, Vharn]
   intro: 'Dragon Tamer Vharn: Stepping onto The Wyrmspine? Ashkaar''s vertebral ridge wakes the Dragon''s Den itself — let''s test your mettle!'
   after: 'Dragon Tamer Vharn: Blazing form! Climb the ridge stairs to the roost-poles.'
   rules: ['setBattleRule("field", :DRAGONS_DEN)']
@@ -149,7 +149,7 @@ events:
   sight: 3
   dir: down
   sprite: trainer_ASHKAAR_EMBER_RIDER
-  trainer: [ASHKAAR_EMBER_RIDER, Ashild, 81]
+  trainer: [ASHKAAR_EMBER_RIDER, Ashild]
   intro: 'Dragon Tamer Ashild: Every roost-pole along this spine has launched a hundred sky-riders! Show me you can weather Wyrmfire!'
   after: 'Dragon Tamer Ashild: Unshaken! Rest by the roost-fire ahead before tackling the upper crest.'
   rules: ['setBattleRule("field", :DRAGONS_DEN)']
@@ -159,7 +159,7 @@ events:
   sight: 3
   dir: left
   sprite: trainer_ASHKAAR_EMBER_RIDER
-  trainer: [ASHKAAR_EMBER_RIDER, Kessa, 81]
+  trainer: [ASHKAAR_EMBER_RIDER, Kessa]
   intro: 'Dragon Tamer Kessa: The air gets thin and the dragons get fierce near Wyrmrest! Ready for a high-altitude duel?'
   after: 'Dragon Tamer Kessa: Clean sweep! The Last Gate stair is just east.'
   rules: ['setBattleRule("field", :DRAGONS_DEN)']
@@ -169,7 +169,7 @@ events:
   sight: 3
   dir: right
   sprite: trainer_ASHKAAR_OFFICER
-  trainer: [ASHKAAR_OFFICER, Captain, 81]
+  trainer: [ASHKAAR_OFFICER, Captain]
   intro: 'Vanguard Captain: Before you walk beneath Wyrmrest''s portcullis, prove your team can stand against Ashkaar''s crest vanguard!'
   after: 'Vanguard Captain: Magnificent! Walk north — Wyrmrest''s Last Gate awaits you.'
   rules: ['setBattleRule("field", :DRAGONS_DEN)']

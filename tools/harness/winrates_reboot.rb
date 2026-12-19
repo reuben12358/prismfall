@@ -167,7 +167,6 @@ end
 # Acts IV-V (2026-12-19): every ordinary trainer the start-to-finish fought run met on the reboot's road from Chapter 13
 # on, each on their road's field with the badges the run had there: RT<chapter>_<name>. (The run's own party had
 # turned into three Ice types by then, so its losses to Ashkaar's fire roads say little; these cells are the measure.)
-# The five of the Wyrmspine and the Wyrmscar Rift are their road versions (v81, story_zzz_trainer_bands.py).
 [["RT13_BRACE82", :ENGINEER, "Brace", 82, 12, :MOUNTAIN, "Ch13 The Vertebrae"],
  ["RT13_ANSELM81", :HIKER, "Anselm", 81, 12, :MOUNTAIN, "Ch13 The Vertebrae"],
  ["RT13_OPALINE", :LADY, "Opaline", 0, 12, :DESERT, "Ch13 Cragholm"],
@@ -204,17 +203,23 @@ end
  ["RT18_SOLDIER1_ERM", :ISENMAR_SOLDIER_M, "Soldier", 1, 17, :SNOWY_MOUNTAIN, "Ch18 The Thornwar Marches"],
  ["RT18_SOLDIER1_ERF", :ASHKAAR_SOLDIER_F, "Soldier", 1, 17, :SNOWY_MOUNTAIN, "Ch18 The Thornwar Marches"],
  ["RT18_GARROK", :ASHKAAR_SOLDIER, "Garrok", 0, 17, :SNOWY_MOUNTAIN, "Ch18 The Thornwar Marches"],
- ["RT18_VHARN", :ASHKAAR_EMBER_RIDER, "Vharn", 81, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
- ["RT18_ASHILD", :ASHKAAR_EMBER_RIDER, "Ashild", 81, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
- ["RT18_KESSA", :ASHKAAR_EMBER_RIDER, "Kessa", 81, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
- ["RT18_CAPTAIN", :ASHKAAR_OFFICER, "Captain", 81, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
- ["RT18_HJALAMA", :COOLCOUPLE, "Hjal & Ama", 81, 18, :DEEP_EARTH, "Ch18 Wyrmscar Rift"],
+ ["RT18_VHARN", :ASHKAAR_EMBER_RIDER, "Vharn", 0, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
+ ["RT18_ASHILD", :ASHKAAR_EMBER_RIDER, "Ashild", 0, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
+ ["RT18_KESSA", :ASHKAAR_EMBER_RIDER, "Kessa", 0, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
+ ["RT18_CAPTAIN", :ASHKAAR_OFFICER, "Captain", 0, 17, :DRAGONS_DEN, "Ch18 The Wyrmspine"],
+ ["RT18_HJALAMA", :COOLCOUPLE, "Hjal & Ama", 0, 18, :DEEP_EARTH, "Ch18 Wyrmscar Rift"],
  ["RT18_SOLDIER2", :ASHKAAR_SOLDIER_M, "Soldier", 2, 18, :DEEP_EARTH, "Ch18 Wyrmscar Rift"],
  ["RT18_EMBERMARSH", :ASHKAAR_OFFICER, "Ember-Marshal Kael", 0, 18, :GLASS_DUNES, "Ch18 The Rimed Sands"],
  ["RT18_FLOODMARSH", :ISENMAR_OFFICER, "Flood-Marshal Yrsa", 0, 18, :WATER_SURFACE, "Ch18 The Rimed Sands"],
  ["RT19_KIRI", :STREAMER, "Kiri", 0, 18, :GRAND_STAGE, "Ch19 The Coronation Road"]
 ].each do |key, tt, nm, v, b, field, where|
   WR::FIGHTS[key] = WR4.story(tt, nm, v, b, 0, field, "#{where}: road trainer #{nm} (#{field})")
+end
+
+# The Eighteen (Bosses 122, 2026-12-19): the reboot's last fight, three teams of six Arceus forms, each a one-break
+# boss. The party is healed before each team, so each is its own cell.
+[["E18_TIDE", "the Tide"], ["E18_ECLIPSE", "the Eclipse"], ["E18_DAWN", "the Dawn"]].each do |key, nm|
+  WR::FIGHTS[key] = WR4.story(:ARCEUS_CHORUS, nm, 0, 18, 0, nil, "Ch20 the Eighteen: Arceus of #{nm} (no field)")
 end
 
 # Acts II-V (winrates_r4.rb): its story, rival and boss fights carry the level caps of 2026-11-26. The caps were

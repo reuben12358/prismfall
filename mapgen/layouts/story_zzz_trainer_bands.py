@@ -51,14 +51,6 @@ BANDS = {
     848: [('CANTOR', 'Anselm', 81)],
     850: [('BUGCATCHER', 'Jasper', 81), ('PICNICKER', 'Hattie', 81)],
     852: [('MOON_BROKER', 'Silas', 81), ('LANTERN_ACOLYTE', 'Osric', 81)],
-    # 2026-12-19, the last road before Gym 18. These five families are also Gym 18's floor trainers and the old war
-    # lines, at the cap with three and four fully evolved dragons, and on the Wyrmspine they fight in the Dragon's Den
-    # (Dragon x1.5). Against the typical team at the cap the road won 16% (the Captain) to 80%; every other road of
-    # Acts IV-V is 93-100%. The road versions are two levels down; the Captain's is three Pokemon with no Drought and
-    # no Dragon attack on his Garchomp: 80-100% (design/ACTS45_DIFFICULTY.md).
-    872: [('ASHKAAR_OFFICER', 'Captain', 81), ('ASHKAAR_EMBER_RIDER', 'Vharn', 81), ('ASHKAAR_EMBER_RIDER', 'Ashild', 81),
-          ('ASHKAAR_EMBER_RIDER', 'Kessa', 81)],
-    864: [('COOLCOUPLE', 'Hjal & Ama', 81)],
 }
 
 

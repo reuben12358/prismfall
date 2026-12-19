@@ -847,3 +847,10 @@ Name = Champion
 Gender = Male
 BaseMoney = 200
 SkillLevel = 100
+#-------------------------------
+# The Eighteen (Bosses 122): Arceus through six Plates at a time. "Arceus of the Tide sent out Arceus!"
+[ARCEUS_CHORUS]
+Name = Arceus of
+Gender = Unknown
+BaseMoney = 0
+SkillLevel = 100

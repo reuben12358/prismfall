@@ -243,9 +243,6 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - if: Prismfall::Tallies.plate_risk?(:ch10_mila_split)
-          then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Solis is left alone in the Vault, the Icicle Plate is the
-              eighth. It cannot be undone later.']
         - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
@@ -317,9 +314,6 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - if: Prismfall::Tallies.plate_risk?(:ch10_mila_split)
-          then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Solis is left alone in the Vault, the Icicle Plate is the
-              eighth. It cannot be undone later.']
         - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
@@ -411,9 +405,6 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - if: Prismfall::Tallies.plate_risk?(:ch10_mila_split)
-          then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Solis is left alone in the Vault, the Icicle Plate is the
-              eighth. It cannot be undone later.']
         - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
@@ -487,9 +478,6 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - if: Prismfall::Tallies.plate_risk?(:ch10_mila_split)
-          then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Solis is left alone in the Vault, the Icicle Plate is the
-              eighth. It cannot be undone later.']
         - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
@@ -563,9 +551,6 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - if: Prismfall::Tallies.plate_risk?(:ch10_mila_split)
-          then: ['WARNING: Seven Plates have reached Crownhaven. Eight are enough to light the Jewel. If Solis is left alone in the Vault, the Icicle Plate is the
-              eighth. It cannot be undone later.']
         - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
