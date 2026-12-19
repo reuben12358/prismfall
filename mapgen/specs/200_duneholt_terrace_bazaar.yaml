@@ -1126,3 +1126,32 @@ events:
       var: [RB_CH5_STEP, 2]
     through: true
   story: reboot_roads
+- type: event
+  name: RB Spice-Seller
+  at: [28, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Spice-Seller: This Pansage eats the basil off my stall faster than I can sell it.'
+    - 'Spice-Seller: Take it on the road before it bankrupts me. Please.'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:RB_BAZAAR_PANSAGE)
+          then:
+          - 'Spice-Seller: Off you go! And keep your hands off other people''s herbs!'
+          - selfswitch: [A, true]
+      - ['Spice-Seller: Oh—all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  - commands: ['Spice-Seller: Basil sales are up thirty percent. I hope it''s eating well, wherever it is.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+    cond: {self: A}
+  story: gifts_statics

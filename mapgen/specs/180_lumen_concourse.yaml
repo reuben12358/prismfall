@@ -1478,3 +1478,64 @@ events:
     move: fixed
     through: true
   story: door_fixes
+- type: event
+  name: RB Cheer Captain
+  at: [50, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Cheer Captain: Gimme a P! Gimme an M! Gimme a Trainer with a Badge clip!'
+    - 'Cheer Captain: We''re splitting up the act! Plusle''s going pro, Minun wants to see the world. One of them could go with you!'
+    - choices: [Take Plusle., Take Minun., Not now.]
+      branches:
+      - - if: pf_event_gift(:RB_CHEER_PLUSLE)
+          then:
+          - 'Cheer Captain: Plusle, give them everything you''ve got! Plus-power!'
+          - selfswitch: [A, true]
+      - - if: pf_event_gift(:RB_CHEER_MINUN)
+          then:
+          - 'Cheer Captain: Minun, keep them going when the crowd goes quiet!'
+          - selfswitch: [A, true]
+      - ['Cheer Captain: No rush! We rehearse here every day.']
+      cancel: 2
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  - commands: ['Cheer Captain: Lumen''s loudest duo, now touring Velmora in two directions at once!']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond: {self: A}
+  story: gifts_statics
+- type: event
+  name: RB Espurr
+  at: [74, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ESPURR}
+    - An Espurr stares at you from between the planters. Its ears are folded very tightly.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_CONCOURSE_ESPURR))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ESPURR, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics

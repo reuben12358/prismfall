@@ -1233,3 +1233,32 @@ events:
       var: [RB_CH7_STEP, 1]
     through: true
   story: reboot_roads
+- type: event
+  name: RB Slag-Sifter
+  at: [20, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Slag-Sifter: Found this Elgyem in the slag heap. Fell out of the sky, the smiths say.'
+    - 'Slag-Sifter: It keeps flashing its fingers at the furnaces. I think it wants to go somewhere else. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:RB_FORGE_ELGYEM)
+          then:
+          - 'Slag-Sifter: Safe travels, little star-thing.'
+          - selfswitch: [A, true]
+      - ['Slag-Sifter: Oh—all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  - commands: ['Slag-Sifter: No more lights over the slag heap at night. I almost miss them.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond: {self: A}
+  story: gifts_statics

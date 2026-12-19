@@ -1287,6 +1287,55 @@ check("the Trio Keepers: three teams of six, one of each of the six trios each, 
 check("  the Ruin Route's gauntlet: the Galarian birds and the six paradoxes in their counterparts' places; Hard has its own",
       tg[:twisted] && tg[:hard], tg.inspect)
 
+# ---- 2026-12-19: more gifts and statics (Reuben: "need more of these!"). Trials 142 + story_zzz_gifts_statics.py.
+slate = begin
+  em = Prismfall::EventMons
+  ids = em.ids.select { |i| i.to_s.start_with?("RB_") && File.read(File.join(__dir__, "..", "..", "plugins", "Prismfall Trials",
+                                                                        "142_EventMons_RebootSlate.rb")).include?(":#{i},") }
+  floors = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "line_floors.json")))
+  wardens = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "warden_gates.json")))["wardens"]
+  probs = []
+  specs = {}
+  ids.each do |id|
+    d = em.get(id)
+    probs << "#{id}: :badges #{d[:badges]} for Chapter #{d[:chapter]}" if d[:badges] != d[:chapter] - 1
+    pk = (em.build(id) rescue nil)
+    probs << "#{id}: does not build" if !pk || pk.species != d[:species] || pk.level < d[:level]
+    sp = GameData::Species.get_species_form(d[:species], d[:form] || 0)
+    probs << "#{id}: legendary" if (sp.flags & %w[Legendary Mythical UltraBeast Paradox]).any?
+    line = [d[:species]]
+    q = [d[:species]]
+    while (x = q.shift)
+      GameData::Species.get(x).get_evolutions(true).each { |e| next if line.include?(e[0]); line << e[0]; q << e[0] }
+    end
+    fl = line.map { |x| floors[x.to_s] || 0 }.max
+    probs << "#{id}: line floor #{fl} > #{d[:badges]} badges" if fl > d[:badges]
+    types = line.map { |x| GameData::Species.get(x).types }.flatten.uniq.map(&:to_s)
+    wardens.each_with_index do |w, i|
+      n = i + 1
+      next if n <= d[:badges] || !w["answers"]
+      hit = types & w["answers"]
+      probs << "#{id}: #{hit.join('/')} answers Warden #{n} (can be had from #{d[:badges]} badges)" if hit.any?
+    end
+    f = Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "#{d[:map]}_*.yaml")].first
+    specs[f] ||= YAML.load_stream(File.read(f)).select { |x| x.is_a?(Hash) }
+    doc = specs[f].find { |x| x["id"] == d[:map] }
+    evs = (doc && doc["events"] || []).select { |e| e["name"].to_s.start_with?("RB ") && e.to_s.include?("(:#{id})") }
+    if evs.length != 1
+      probs << "#{id}: #{evs.length} events on map #{d[:map]}"
+      next
+    end
+    pg = evs[0]["pages"].find { |pp| pp.to_s.include?("(:#{id})") }
+    probs << "#{id}: not gated to Chapter #{d[:chapter]} (#{pg['cond'].inspect})" if pg["cond"] != { "var" => ["STORY_CHAPTER", d[:chapter]] }
+  end
+  { :n => ids.length, :probs => probs, :gifts => ids.count { |i| em.get(i)[:kind] == :gift }, :statics => ids.count { |i| em.get(i)[:kind] == :battle } }
+rescue StandardError => e
+  { :n => 0, :probs => ["#{e.class}: #{e.message} #{e.backtrace.first(2).join(' | ')}"] }
+end
+check("the 12-19 gifts and statics (#{slate[:gifts]} gifts, #{slate[:statics]} statics): each placed once on its map, from its chapter, " \
+      "within its line's floor, no legendary, no answer to an early Warden", slate[:n] >= 23 && slate[:probs].empty?,
+      slate[:probs].first(5).join("; "))
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

@@ -705,3 +705,31 @@ events:
     move: fixed
     cond: {self: A}
   story: reboot_ch2
+- type: event
+  name: RB Zangoose
+  at: [35, 55]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ZANGOOSE}
+    - A Zangoose crouches on the salt crust, claws raised, sniffing for Seviper.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_SALTINGS_ZANGOOSE))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ZANGOOSE, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics

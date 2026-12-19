@@ -859,3 +859,31 @@ events:
       var: [RB_CH8_STEP, 3]
     through: true
   story: reboot_ch8
+- type: event
+  name: RB Inkay
+  at: [20, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/INKAY}
+    - An Inkay clings to the planks, its lights pulsing. Looking at it too long makes your head swim.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_OREBRIDGE_INKAY))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/INKAY, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics

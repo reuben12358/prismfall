@@ -527,3 +527,31 @@ events:
       var: [RB_CH5_STEP, 1]
     through: true
   story: reboot_ch5
+- type: event
+  name: RB Drowzee
+  at: [55, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/DROWZEE}
+    - A Drowzee dozes in the temple court, snout twitching as if it smells a good dream nearby.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_FLATS_DROWZEE))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/DROWZEE, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics

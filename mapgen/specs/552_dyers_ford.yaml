@@ -346,3 +346,31 @@ events:
     through: true
     step_anime: true
   story: reboot_ch2
+- type: event
+  name: RB Lickitung
+  at: [38, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/LICKITUNG}
+    - A Lickitung with a bright blue tongue has been at the dye vats. It doesn't look sorry.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_FORD_LICKITUNG))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/LICKITUNG, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics

@@ -34,63 +34,31 @@ tileset: 58
 events:
 - type: warp
   name: North to Wormwood Lea 1
-  at:
-  - 35
-  - 0
-  to:
-    map: 634
-    x: 38
-    y: 51
-    dir: up
+  at: [35, 0]
+  to: {map: 634, x: 38, y: 51, dir: up}
   se: Door exit
 - type: warp
   name: North to Wormwood Lea 2
-  at:
-  - 36
-  - 0
-  to:
-    map: 634
-    x: 38
-    y: 51
-    dir: up
+  at: [36, 0]
+  to: {map: 634, x: 38, y: 51, dir: up}
   se: Door exit
 - type: warp
   name: North to Wormwood Lea 3
-  at:
-  - 37
-  - 0
-  to:
-    map: 634
-    x: 38
-    y: 51
-    dir: up
+  at: [37, 0]
+  to: {map: 634, x: 38, y: 51, dir: up}
   se: Door exit
 - type: warp
   name: North to Wormwood Lea 4
-  at:
-  - 38
-  - 0
-  to:
-    map: 634
-    x: 38
-    y: 51
-    dir: up
+  at: [38, 0]
+  to: {map: 634, x: 38, y: 51, dir: up}
   se: Door exit
 - type: warp
   name: North to Wormwood Lea 5
-  at:
-  - 39
-  - 0
-  to:
-    map: 634
-    x: 38
-    y: 51
-    dir: up
+  at: [39, 0]
+  to: {map: 634, x: 38, y: 51, dir: up}
   se: Door exit
 - name: Gutterfall Lift Down to Mirefen 1
-  at:
-  - 38
-  - 93
+  at: [38, 93]
   type: event
   pages:
   - commands:
@@ -98,86 +66,63 @@ events:
       then:
       - raw:
         - 203
-        - - 8
-          - 14
-          - 4
-      - script: pbSEPlay("Anim/Water1", 60, 55)
-      - wait: 40
-      - script: pfm_glow(-20, 10, 50, 20, 14)
-      - script: pbSEPlay("Anim/Wind1", 55, 45)
-      - script: pfm_glow(26, 22, 18, 20, 14)
-      - script: pfm_pan_home(30)
-      - script: pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
       - move:
           who: Gutterfall Lift-Keeper (Ch7 Down)
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - Down's a copper. Up's a silver.
       - Don't ask why. Everybody asks why.
-      - script: pbSEPlay("Door slide", 70, 70)
-      - wait: 12
-      - script: pbSEPlay("Elevator moving", 80, 90)
-      - script: pfm_shake(2, 10, 30)
-      - script: pfm_tone(-24, -30, -10, 20, 40)
-      - script: pbSEPlay("Elevator moving", 80, 80)
-      - script: pfm_shake(2, 10, 20)
-      - script: pfm_tone(-62, -70, -58, 60, 50)
-      - script: pfm_shadow_pass(50, 90)
-      - script: 3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }
-      - script: pfm_flash(255, 120, 40, 6, 80)
-      - wait: 16
-      - script: pfm_flash(255, 120, 40, 6, 60)
-      - script: pbSEPlay("Slots coin", 60, 60)
-      - script: 'pf_emote(:player, :sweat, wait: true)'
-      - script: pbSEPlay("Elevator end", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
       - Welcome to Nadir. Mind the drips.
       - Rebreathers at the bottom, two bones.
       - Don't buy the cheap ones. The cheap ones are just masks.
-      - var:
-        - CH7_STEP
-        - 1
-      - script: pfm_fade_out(16)
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-      - script: pfm_fade_in(16)
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
       else:
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-          fade: true
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
     story: ch7
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH7_STEP
-      - 1
+      var: [CH7_STEP, 1]
     through: true
     story: ch7
 - name: Gutterfall Lift Down to Mirefen 2
-  at:
-  - 39
-  - 93
+  at: [39, 93]
   type: event
   pages:
   - commands:
@@ -185,86 +130,63 @@ events:
       then:
       - raw:
         - 203
-        - - 8
-          - 14
-          - 4
-      - script: pbSEPlay("Anim/Water1", 60, 55)
-      - wait: 40
-      - script: pfm_glow(-20, 10, 50, 20, 14)
-      - script: pbSEPlay("Anim/Wind1", 55, 45)
-      - script: pfm_glow(26, 22, 18, 20, 14)
-      - script: pfm_pan_home(30)
-      - script: pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
       - move:
           who: Gutterfall Lift-Keeper (Ch7 Down)
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - Down's a copper. Up's a silver.
       - Don't ask why. Everybody asks why.
-      - script: pbSEPlay("Door slide", 70, 70)
-      - wait: 12
-      - script: pbSEPlay("Elevator moving", 80, 90)
-      - script: pfm_shake(2, 10, 30)
-      - script: pfm_tone(-24, -30, -10, 20, 40)
-      - script: pbSEPlay("Elevator moving", 80, 80)
-      - script: pfm_shake(2, 10, 20)
-      - script: pfm_tone(-62, -70, -58, 60, 50)
-      - script: pfm_shadow_pass(50, 90)
-      - script: 3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }
-      - script: pfm_flash(255, 120, 40, 6, 80)
-      - wait: 16
-      - script: pfm_flash(255, 120, 40, 6, 60)
-      - script: pbSEPlay("Slots coin", 60, 60)
-      - script: 'pf_emote(:player, :sweat, wait: true)'
-      - script: pbSEPlay("Elevator end", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
       - Welcome to Nadir. Mind the drips.
       - Rebreathers at the bottom, two bones.
       - Don't buy the cheap ones. The cheap ones are just masks.
-      - var:
-        - CH7_STEP
-        - 1
-      - script: pfm_fade_out(16)
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-      - script: pfm_fade_in(16)
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
       else:
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-          fade: true
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
     story: ch7
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH7_STEP
-      - 1
+      var: [CH7_STEP, 1]
     through: true
     story: ch7
 - name: Gutterfall Lift Down to Mirefen 3
-  at:
-  - 40
-  - 93
+  at: [40, 93]
   type: event
   pages:
   - commands:
@@ -272,86 +194,63 @@ events:
       then:
       - raw:
         - 203
-        - - 8
-          - 14
-          - 4
-      - script: pbSEPlay("Anim/Water1", 60, 55)
-      - wait: 40
-      - script: pfm_glow(-20, 10, 50, 20, 14)
-      - script: pbSEPlay("Anim/Wind1", 55, 45)
-      - script: pfm_glow(26, 22, 18, 20, 14)
-      - script: pfm_pan_home(30)
-      - script: pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
       - move:
           who: Gutterfall Lift-Keeper (Ch7 Down)
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - Down's a copper. Up's a silver.
       - Don't ask why. Everybody asks why.
-      - script: pbSEPlay("Door slide", 70, 70)
-      - wait: 12
-      - script: pbSEPlay("Elevator moving", 80, 90)
-      - script: pfm_shake(2, 10, 30)
-      - script: pfm_tone(-24, -30, -10, 20, 40)
-      - script: pbSEPlay("Elevator moving", 80, 80)
-      - script: pfm_shake(2, 10, 20)
-      - script: pfm_tone(-62, -70, -58, 60, 50)
-      - script: pfm_shadow_pass(50, 90)
-      - script: 3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }
-      - script: pfm_flash(255, 120, 40, 6, 80)
-      - wait: 16
-      - script: pfm_flash(255, 120, 40, 6, 60)
-      - script: pbSEPlay("Slots coin", 60, 60)
-      - script: 'pf_emote(:player, :sweat, wait: true)'
-      - script: pbSEPlay("Elevator end", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
       - Welcome to Nadir. Mind the drips.
       - Rebreathers at the bottom, two bones.
       - Don't buy the cheap ones. The cheap ones are just masks.
-      - var:
-        - CH7_STEP
-        - 1
-      - script: pfm_fade_out(16)
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-      - script: pfm_fade_in(16)
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
       else:
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-          fade: true
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
     story: ch7
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH7_STEP
-      - 1
+      var: [CH7_STEP, 1]
     through: true
     story: ch7
 - name: Gutterfall Lift Down to Mirefen 4
-  at:
-  - 41
-  - 93
+  at: [41, 93]
   type: event
   pages:
   - commands:
@@ -359,86 +258,63 @@ events:
       then:
       - raw:
         - 203
-        - - 8
-          - 14
-          - 4
-      - script: pbSEPlay("Anim/Water1", 60, 55)
-      - wait: 40
-      - script: pfm_glow(-20, 10, 50, 20, 14)
-      - script: pbSEPlay("Anim/Wind1", 55, 45)
-      - script: pfm_glow(26, 22, 18, 20, 14)
-      - script: pfm_pan_home(30)
-      - script: pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
       - move:
           who: Gutterfall Lift-Keeper (Ch7 Down)
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - Down's a copper. Up's a silver.
       - Don't ask why. Everybody asks why.
-      - script: pbSEPlay("Door slide", 70, 70)
-      - wait: 12
-      - script: pbSEPlay("Elevator moving", 80, 90)
-      - script: pfm_shake(2, 10, 30)
-      - script: pfm_tone(-24, -30, -10, 20, 40)
-      - script: pbSEPlay("Elevator moving", 80, 80)
-      - script: pfm_shake(2, 10, 20)
-      - script: pfm_tone(-62, -70, -58, 60, 50)
-      - script: pfm_shadow_pass(50, 90)
-      - script: 3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }
-      - script: pfm_flash(255, 120, 40, 6, 80)
-      - wait: 16
-      - script: pfm_flash(255, 120, 40, 6, 60)
-      - script: pbSEPlay("Slots coin", 60, 60)
-      - script: 'pf_emote(:player, :sweat, wait: true)'
-      - script: pbSEPlay("Elevator end", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
       - Welcome to Nadir. Mind the drips.
       - Rebreathers at the bottom, two bones.
       - Don't buy the cheap ones. The cheap ones are just masks.
-      - var:
-        - CH7_STEP
-        - 1
-      - script: pfm_fade_out(16)
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-      - script: pfm_fade_in(16)
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
       else:
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-          fade: true
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
     story: ch7
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH7_STEP
-      - 1
+      var: [CH7_STEP, 1]
     through: true
     story: ch7
 - name: Gutterfall Lift Down to Mirefen 5
-  at:
-  - 42
-  - 93
+  at: [42, 93]
   type: event
   pages:
   - commands:
@@ -446,86 +322,63 @@ events:
       then:
       - raw:
         - 203
-        - - 8
-          - 14
-          - 4
-      - script: pbSEPlay("Anim/Water1", 60, 55)
-      - wait: 40
-      - script: pfm_glow(-20, 10, 50, 20, 14)
-      - script: pbSEPlay("Anim/Wind1", 55, 45)
-      - script: pfm_glow(26, 22, 18, 20, 14)
-      - script: pfm_pan_home(30)
-      - script: pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
       - move:
           who: Gutterfall Lift-Keeper (Ch7 Down)
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - Down's a copper. Up's a silver.
       - Don't ask why. Everybody asks why.
-      - script: pbSEPlay("Door slide", 70, 70)
-      - wait: 12
-      - script: pbSEPlay("Elevator moving", 80, 90)
-      - script: pfm_shake(2, 10, 30)
-      - script: pfm_tone(-24, -30, -10, 20, 40)
-      - script: pbSEPlay("Elevator moving", 80, 80)
-      - script: pfm_shake(2, 10, 20)
-      - script: pfm_tone(-62, -70, -58, 60, 50)
-      - script: pfm_shadow_pass(50, 90)
-      - script: 3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }
-      - script: pfm_flash(255, 120, 40, 6, 80)
-      - wait: 16
-      - script: pfm_flash(255, 120, 40, 6, 60)
-      - script: pbSEPlay("Slots coin", 60, 60)
-      - script: 'pf_emote(:player, :sweat, wait: true)'
-      - script: pbSEPlay("Elevator end", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
       - Welcome to Nadir. Mind the drips.
       - Rebreathers at the bottom, two bones.
       - Don't buy the cheap ones. The cheap ones are just masks.
-      - var:
-        - CH7_STEP
-        - 1
-      - script: pfm_fade_out(16)
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-      - script: pfm_fade_in(16)
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
       else:
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-          fade: true
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
     story: ch7
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH7_STEP
-      - 1
+      var: [CH7_STEP, 1]
     through: true
     story: ch7
 - name: Gutterfall Lift Down to Mirefen 6
-  at:
-  - 38
-  - 94
+  at: [38, 94]
   type: event
   pages:
   - commands:
@@ -533,86 +386,63 @@ events:
       then:
       - raw:
         - 203
-        - - 8
-          - 14
-          - 4
-      - script: pbSEPlay("Anim/Water1", 60, 55)
-      - wait: 40
-      - script: pfm_glow(-20, 10, 50, 20, 14)
-      - script: pbSEPlay("Anim/Wind1", 55, 45)
-      - script: pfm_glow(26, 22, 18, 20, 14)
-      - script: pfm_pan_home(30)
-      - script: pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
       - move:
           who: Gutterfall Lift-Keeper (Ch7 Down)
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - Down's a copper. Up's a silver.
       - Don't ask why. Everybody asks why.
-      - script: pbSEPlay("Door slide", 70, 70)
-      - wait: 12
-      - script: pbSEPlay("Elevator moving", 80, 90)
-      - script: pfm_shake(2, 10, 30)
-      - script: pfm_tone(-24, -30, -10, 20, 40)
-      - script: pbSEPlay("Elevator moving", 80, 80)
-      - script: pfm_shake(2, 10, 20)
-      - script: pfm_tone(-62, -70, -58, 60, 50)
-      - script: pfm_shadow_pass(50, 90)
-      - script: 3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }
-      - script: pfm_flash(255, 120, 40, 6, 80)
-      - wait: 16
-      - script: pfm_flash(255, 120, 40, 6, 60)
-      - script: pbSEPlay("Slots coin", 60, 60)
-      - script: 'pf_emote(:player, :sweat, wait: true)'
-      - script: pbSEPlay("Elevator end", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
       - Welcome to Nadir. Mind the drips.
       - Rebreathers at the bottom, two bones.
       - Don't buy the cheap ones. The cheap ones are just masks.
-      - var:
-        - CH7_STEP
-        - 1
-      - script: pfm_fade_out(16)
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-      - script: pfm_fade_in(16)
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
       else:
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-          fade: true
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
     story: ch7
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH7_STEP
-      - 1
+      var: [CH7_STEP, 1]
     through: true
     story: ch7
 - name: Gutterfall Lift Down to Mirefen 7
-  at:
-  - 39
-  - 94
+  at: [39, 94]
   type: event
   pages:
   - commands:
@@ -620,86 +450,63 @@ events:
       then:
       - raw:
         - 203
-        - - 8
-          - 14
-          - 4
-      - script: pbSEPlay("Anim/Water1", 60, 55)
-      - wait: 40
-      - script: pfm_glow(-20, 10, 50, 20, 14)
-      - script: pbSEPlay("Anim/Wind1", 55, 45)
-      - script: pfm_glow(26, 22, 18, 20, 14)
-      - script: pfm_pan_home(30)
-      - script: pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
       - move:
           who: Gutterfall Lift-Keeper (Ch7 Down)
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - Down's a copper. Up's a silver.
       - Don't ask why. Everybody asks why.
-      - script: pbSEPlay("Door slide", 70, 70)
-      - wait: 12
-      - script: pbSEPlay("Elevator moving", 80, 90)
-      - script: pfm_shake(2, 10, 30)
-      - script: pfm_tone(-24, -30, -10, 20, 40)
-      - script: pbSEPlay("Elevator moving", 80, 80)
-      - script: pfm_shake(2, 10, 20)
-      - script: pfm_tone(-62, -70, -58, 60, 50)
-      - script: pfm_shadow_pass(50, 90)
-      - script: 3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }
-      - script: pfm_flash(255, 120, 40, 6, 80)
-      - wait: 16
-      - script: pfm_flash(255, 120, 40, 6, 60)
-      - script: pbSEPlay("Slots coin", 60, 60)
-      - script: 'pf_emote(:player, :sweat, wait: true)'
-      - script: pbSEPlay("Elevator end", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
       - Welcome to Nadir. Mind the drips.
       - Rebreathers at the bottom, two bones.
       - Don't buy the cheap ones. The cheap ones are just masks.
-      - var:
-        - CH7_STEP
-        - 1
-      - script: pfm_fade_out(16)
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-      - script: pfm_fade_in(16)
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
       else:
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-          fade: true
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
     story: ch7
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH7_STEP
-      - 1
+      var: [CH7_STEP, 1]
     through: true
     story: ch7
 - name: Gutterfall Lift Down to Mirefen 8
-  at:
-  - 40
-  - 94
+  at: [40, 94]
   type: event
   pages:
   - commands:
@@ -707,86 +514,63 @@ events:
       then:
       - raw:
         - 203
-        - - 8
-          - 14
-          - 4
-      - script: pbSEPlay("Anim/Water1", 60, 55)
-      - wait: 40
-      - script: pfm_glow(-20, 10, 50, 20, 14)
-      - script: pbSEPlay("Anim/Wind1", 55, 45)
-      - script: pfm_glow(26, 22, 18, 20, 14)
-      - script: pfm_pan_home(30)
-      - script: pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
       - move:
           who: Gutterfall Lift-Keeper (Ch7 Down)
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - Down's a copper. Up's a silver.
       - Don't ask why. Everybody asks why.
-      - script: pbSEPlay("Door slide", 70, 70)
-      - wait: 12
-      - script: pbSEPlay("Elevator moving", 80, 90)
-      - script: pfm_shake(2, 10, 30)
-      - script: pfm_tone(-24, -30, -10, 20, 40)
-      - script: pbSEPlay("Elevator moving", 80, 80)
-      - script: pfm_shake(2, 10, 20)
-      - script: pfm_tone(-62, -70, -58, 60, 50)
-      - script: pfm_shadow_pass(50, 90)
-      - script: 3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }
-      - script: pfm_flash(255, 120, 40, 6, 80)
-      - wait: 16
-      - script: pfm_flash(255, 120, 40, 6, 60)
-      - script: pbSEPlay("Slots coin", 60, 60)
-      - script: 'pf_emote(:player, :sweat, wait: true)'
-      - script: pbSEPlay("Elevator end", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
       - Welcome to Nadir. Mind the drips.
       - Rebreathers at the bottom, two bones.
       - Don't buy the cheap ones. The cheap ones are just masks.
-      - var:
-        - CH7_STEP
-        - 1
-      - script: pfm_fade_out(16)
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-      - script: pfm_fade_in(16)
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
       else:
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-          fade: true
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
     story: ch7
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH7_STEP
-      - 1
+      var: [CH7_STEP, 1]
     through: true
     story: ch7
 - name: Gutterfall Lift Down to Mirefen 9
-  at:
-  - 41
-  - 94
+  at: [41, 94]
   type: event
   pages:
   - commands:
@@ -794,86 +578,63 @@ events:
       then:
       - raw:
         - 203
-        - - 8
-          - 14
-          - 4
-      - script: pbSEPlay("Anim/Water1", 60, 55)
-      - wait: 40
-      - script: pfm_glow(-20, 10, 50, 20, 14)
-      - script: pbSEPlay("Anim/Wind1", 55, 45)
-      - script: pfm_glow(26, 22, 18, 20, 14)
-      - script: pfm_pan_home(30)
-      - script: pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
       - move:
           who: Gutterfall Lift-Keeper (Ch7 Down)
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - Down's a copper. Up's a silver.
       - Don't ask why. Everybody asks why.
-      - script: pbSEPlay("Door slide", 70, 70)
-      - wait: 12
-      - script: pbSEPlay("Elevator moving", 80, 90)
-      - script: pfm_shake(2, 10, 30)
-      - script: pfm_tone(-24, -30, -10, 20, 40)
-      - script: pbSEPlay("Elevator moving", 80, 80)
-      - script: pfm_shake(2, 10, 20)
-      - script: pfm_tone(-62, -70, -58, 60, 50)
-      - script: pfm_shadow_pass(50, 90)
-      - script: 3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }
-      - script: pfm_flash(255, 120, 40, 6, 80)
-      - wait: 16
-      - script: pfm_flash(255, 120, 40, 6, 60)
-      - script: pbSEPlay("Slots coin", 60, 60)
-      - script: 'pf_emote(:player, :sweat, wait: true)'
-      - script: pbSEPlay("Elevator end", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
       - Welcome to Nadir. Mind the drips.
       - Rebreathers at the bottom, two bones.
       - Don't buy the cheap ones. The cheap ones are just masks.
-      - var:
-        - CH7_STEP
-        - 1
-      - script: pfm_fade_out(16)
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-      - script: pfm_fade_in(16)
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
       else:
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-          fade: true
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
     story: ch7
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH7_STEP
-      - 1
+      var: [CH7_STEP, 1]
     through: true
     story: ch7
 - name: Gutterfall Lift Down to Mirefen 10
-  at:
-  - 42
-  - 94
+  at: [42, 94]
   type: event
   pages:
   - commands:
@@ -881,239 +642,169 @@ events:
       then:
       - raw:
         - 203
-        - - 8
-          - 14
-          - 4
-      - script: pbSEPlay("Anim/Water1", 60, 55)
-      - wait: 40
-      - script: pfm_glow(-20, 10, 50, 20, 14)
-      - script: pbSEPlay("Anim/Wind1", 55, 45)
-      - script: pfm_glow(26, 22, 18, 20, 14)
-      - script: pfm_pan_home(30)
-      - script: pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
       - move:
           who: Gutterfall Lift-Keeper (Ch7 Down)
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - Down's a copper. Up's a silver.
       - Don't ask why. Everybody asks why.
-      - script: pbSEPlay("Door slide", 70, 70)
-      - wait: 12
-      - script: pbSEPlay("Elevator moving", 80, 90)
-      - script: pfm_shake(2, 10, 30)
-      - script: pfm_tone(-24, -30, -10, 20, 40)
-      - script: pbSEPlay("Elevator moving", 80, 80)
-      - script: pfm_shake(2, 10, 20)
-      - script: pfm_tone(-62, -70, -58, 60, 50)
-      - script: pfm_shadow_pass(50, 90)
-      - script: 3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }
-      - script: pfm_flash(255, 120, 40, 6, 80)
-      - wait: 16
-      - script: pfm_flash(255, 120, 40, 6, 60)
-      - script: pbSEPlay("Slots coin", 60, 60)
-      - script: 'pf_emote(:player, :sweat, wait: true)'
-      - script: pbSEPlay("Elevator end", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
       - Welcome to Nadir. Mind the drips.
       - Rebreathers at the bottom, two bones.
       - Don't buy the cheap ones. The cheap ones are just masks.
-      - var:
-        - CH7_STEP
-        - 1
-      - script: pfm_fade_out(16)
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-      - script: pfm_fade_in(16)
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
       else:
-      - se: Door enter
-      - transfer:
-          map: 220
-          x: 15
-          y: 6
-          dir: down
-          fade: true
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
     story: ch7
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH7_STEP
-      - 1
+      var: [CH7_STEP, 1]
     through: true
     story: ch7
 - type: event
   name: Gutterfall Lift-Keeper (Ch7 Down)
-  at:
-  - 43
-  - 90
+  at: [43, 90]
   pages:
-  - graphic:
-      sprite: trainer_FOREMAN
-      dir: left
+  - graphic: {sprite: trainer_FOREMAN, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Down's a copper. Up's a silver.
-    - Don't ask why. Everybody asks why.
+    commands: [Down's a copper. Up's a silver., Don't ask why. Everybody asks why.]
     story: ch7
 - type: event
   name: Rebreather Peddler
-  at:
-  - 36
-  - 90
+  at: [36, 90]
   pages:
-  - graphic:
-      sprite: NPC 21
-      dir: right
+  - graphic: {sprite: NPC 21, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - Charcoal-lined rebreathers! Two bones! Ignore the lift-keeper, mine filter out at least half the penny taste!
+    commands: ['Charcoal-lined rebreathers! Two bones! Ignore the lift-keeper, mine filter out at least half the penny taste!']
 - type: event
   name: Ladder-Town Medic
-  at:
-  - 22
-  - 33
+  at: [22, 33]
   pages:
-  - graphic:
-      sprite: NPC 06
-      dir: down
+  - graphic: {sprite: NPC 06, dir: down}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Ladder-Town Medic: Mist off the blue falls stings if your Pokémon aren't used to Nadir's\
-        \ air! Sit by the braziers and let me heal your team.\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and\
-        \ PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
-        Ladder-Town Medic: All cleared up! Mind your footing on the lower sluice grates.\"))\nend"
+    - {script: "pbMessage(_INTL(\"Ladder-Town Medic: Mist off the blue falls stings if your Pokémon aren't used to Nadir's air! Sit by the braziers and let me heal\
+        \ your team.\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party\
+        \ if $player\n  end\n  pbMessage(_INTL(\"Ladder-Town Medic: All cleared up! Mind your footing on the lower sluice grates.\"))\nend"}
 - type: event
   name: Mire Croagunk
-  at:
-  - 47
-  - 82
+  at: [47, 82]
   pages:
-  - graphic:
-      sprite: Followers/CROAGUNK
-      dir: left
+  - graphic: {sprite: Followers/CROAGUNK, dir: left}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/CROAGUNK
+    - {se: Cries/CROAGUNK}
     - Croagunk puffs its cheeks happily in the cool blue mist rolling off the plunge basin.
 - type: event
   name: Behind-the-Falls Lantern Shrine (Secret)
-  at:
-  - 43
-  - 51
+  at: [43, 51]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[797]\n  pbMessage(_INTL(\"Dozens of small oil lanterns burn softly behind the curtain of\
-        \ blue water, left by sump-folk for those Nadir lost.\"))\nelse\n  pbSEPlay(\"Anim/HealBell\", 60, 120) rescue nil\n\
-        \  pfm_flash(190, 215, 255, 10, 120)\n  pbMessage(_INTL(\"Tucked on a dry stone shelf right beside the roaring blue\
-        \ cascade sits a quiet row of sump-folk memorial lanterns.\"))\n  pbMessage(_INTL(\"Beside an unlit brass lantern\
-        \ rest a Dusk Stone and a Cleanse Tag — a quiet blessing for travellers descending into Nadir!\"))\n  pbReceiveItem(:DUSKSTONE)\n\
-        \  pbReceiveItem(:CLEANSETAG)\n  $game_switches[797] = true\nend"
+    - {script: "if $game_switches[797]\n  pbMessage(_INTL(\"Dozens of small oil lanterns burn softly behind the curtain of blue water, left by sump-folk for those\
+        \ Nadir lost.\"))\nelse\n  pbSEPlay(\"Anim/HealBell\", 60, 120) rescue nil\n  pfm_flash(190, 215, 255, 10, 120)\n  pbMessage(_INTL(\"Tucked on a dry stone\
+        \ shelf right beside the roaring blue cascade sits a quiet row of sump-folk memorial lanterns.\"))\n  pbMessage(_INTL(\"Beside an unlit brass lantern rest\
+        \ a Dusk Stone and a Cleanse Tag — a quiet blessing for travellers descending into Nadir!\"))\n  pbReceiveItem(:DUSKSTONE)\n  pbReceiveItem(:CLEANSETAG)\n\
+        \  $game_switches[797] = true\nend"}
 - type: trainer
   name: Biker Rudge
-  at:
-  - 20
-  - 12
+  at: [20, 12]
   sprite: trainer_BIKER
   dir: right
   sight: 4
-  trainer:
-  - BIKER
-  - Rudge
+  trainer: [BIKER, Rudge]
   intro: 'Biker Rudge: First time seeing Zenith''s outfall turn the River Leach glowing blue? Don''t ask questions — battle!'
   after: 'Biker Rudge: The falls run blue. Nobody asks why. Don''t you start.'
   field: CORROSIVE_MIRE
 - type: trainer
   name: Cue Ball Knox
-  at:
-  - 53
-  - 35
+  at: [53, 35]
   sprite: trainer_CUEBALL
   dir: left
   sight: 4
-  trainer:
-  - CUEBALL
-  - Knox
+  trainer: [CUEBALL, Knox]
   intro: 'Cue Ball Knox: Ladder-town rules on the mid bridge: winner takes the lift, loser climbs the wet rungs!'
   after: 'Cue Ball Knox: Ladder-town rules: loser climbs down. Long way down.'
   field: CORROSIVE_MIRE
 - type: trainer
   name: Youngster Tad
-  at:
-  - 24
-  - 58
+  at: [24, 58]
   sprite: trainer_YOUNGSTER
   dir: right
   sight: 4
-  trainer:
-  - YOUNGSTER
-  - Tad
+  trainer: [YOUNGSTER, Tad]
   intro: 'Youngster Tad: Bet I can hold my breath from the top ladder all the way to Mirefen — right after we battle!'
   after: 'Youngster Tad: I can hold my breath the whole ladder. Watch. ...Later.'
   field: CORROSIVE_MIRE
 - type: sign
   name: Gutterfall North Rim Sign
-  at:
-  - 41
-  - 4
+  at: [41, 4]
   post: false
   text: THE GUTTERFALL — Crownland Escarpment Drop into NADIR. ↑ Wormwood Lea · ↓ Ladder-Town & Mirefen Lift.
 - type: sign
   name: Gutterfall Lift Notice
-  at:
-  - 36
-  - 87
+  at: [36, 87]
   post: false
   text: GUTTERFALL LIFT CAGE → MIREFEN. "Down's a copper. Up's a silver. Stand clear of the counterweight!"
 - type: item
   name: Item 633 PoisonBarb
-  at:
-  - 59
-  - 10
+  at: [59, 10]
   item: POISONBARB
 - type: item
   name: Item 633 DuskBall
-  at:
-  - 55
-  - 62
+  at: [55, 62]
   item: DUSKBALL
 - type: item
   name: Item 633 HyperPotion
-  at:
-  - 11
-  - 77
+  at: [11, 77]
   item: HYPERPOTION
 - type: item
   name: Hidden 633 BalmMushroom
-  at:
-  - 58
-  - 77
+  at: [58, 77]
   item: BALMMUSHROOM
   hidden: true
 - type: event
   name: RB Filter Tower 1
-  at:
-  - 40
-  - 86
+  at: [40, 86]
   pages:
   - commands: []
     trigger: action
@@ -1122,219 +813,167 @@ events:
     - 'Bone-Char Filter Tower: Thick brass-sludge and a territorial Garbodor clog the north intake grate!'
     - if: Prismfall::Reboot.wild_pair([[:MUK, 45, 0], [:GARBODOR, 46, 0]], :CORROSIVE_MIRE)
       then:
-      - se: Switch
-      - script: pfm_add(:sq_mirefen_filters)
+      - {se: Switch}
+      - {script: 'pfm_add(:sq_mirefen_filters)'}
       - if: pfm_count(:sq_mirefen_filters) >= 3
         then:
-        - script: pfm_set(:sq_mirefen_filters_done)
-        - script: pbReceiveItem(:BLACKSLUDGE)
+        - {script: 'pfm_set(:sq_mirefen_filters_done)'}
+        - {script: 'pbReceiveItem(:BLACKSLUDGE)'}
         - 'Filter Gauge: All three Bone-Char Filter Towers are online! Corvin can broker the Third Road in Mirefen!'
-        else:
-        - 'Filter Gauge: Intake cleared! Clear the remaining clogged Filter Towers around Mirefen.'
-      - selfswitch:
-        - A
-        - true
+        else: ['Filter Gauge: Intake cleared! Clear the remaining clogged Filter Towers around Mirefen.']
+      - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: Followers/GARBODOR
-      dir: down
+    graphic: {sprite: Followers/GARBODOR, dir: down}
     cond:
-      var:
-      - RB_CH6_STEP
-      - 2
+      var: [RB_CH6_STEP, 2]
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH6_STEP
-      - 3
+      var: [RB_CH6_STEP, 3]
   story: reboot_ch6
 - type: event
   name: RB Gutterfall Lift Down to Mirefen 1
-  at:
-  - 38
-  - 93
+  at: [38, 93]
   pages:
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
   story: reboot_roads
 - type: event
   name: RB Gutterfall Lift Down to Mirefen 2
-  at:
-  - 39
-  - 93
+  at: [39, 93]
   pages:
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
   story: reboot_roads
 - type: event
   name: RB Gutterfall Lift Down to Mirefen 3
-  at:
-  - 40
-  - 93
+  at: [40, 93]
   pages:
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
   story: reboot_roads
 - type: event
   name: RB Gutterfall Lift Down to Mirefen 4
-  at:
-  - 41
-  - 93
+  at: [41, 93]
   pages:
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
   story: reboot_roads
 - type: event
   name: RB Gutterfall Lift Down to Mirefen 5
-  at:
-  - 42
-  - 93
+  at: [42, 93]
   pages:
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
   story: reboot_roads
 - type: event
   name: RB Gutterfall Lift Down to Mirefen 6
-  at:
-  - 38
-  - 94
+  at: [38, 94]
   pages:
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
   story: reboot_roads
 - type: event
   name: RB Gutterfall Lift Down to Mirefen 7
-  at:
-  - 39
-  - 94
+  at: [39, 94]
   pages:
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
   story: reboot_roads
 - type: event
   name: RB Gutterfall Lift Down to Mirefen 8
-  at:
-  - 40
-  - 94
+  at: [40, 94]
   pages:
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
   story: reboot_roads
 - type: event
   name: RB Gutterfall Lift Down to Mirefen 9
-  at:
-  - 41
-  - 94
+  at: [41, 94]
   pages:
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
   story: reboot_roads
 - type: event
   name: RB Gutterfall Lift Down to Mirefen 10
-  at:
-  - 42
-  - 94
+  at: [42, 94]
   pages:
   - commands:
-    - se: Door enter
-    - transfer:
-        map: 220
-        x: 15
-        y: 6
-        dir: down
-        fade: true
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
     trigger: touch
     move: fixed
     through: true
   story: reboot_roads
+- type: event
+  name: RB Pincurchin
+  at: [30, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/PINCURCHIN}
+    - A Pincurchin clings to the wet rock, its spines crackling in the spray.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_GUTTERFALL_PINCURCHIN))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/PINCURCHIN, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics
 raw: data/raw/633.npy

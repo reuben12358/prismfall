@@ -811,4 +811,32 @@ events:
       var: [RB_CH10_STEP, 1]
     through: true
   story: reboot_ch10
+- type: event
+  name: RB Arctovish
+  at: [35, 54]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ARCTOVISH}
+    - Something is thawing out of the road-ice. An Arctovish shakes its head free and snaps at the air!
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_WHALEBONE_ARCTOVISH))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ARCTOVISH, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics
 raw: data/raw/712.npy

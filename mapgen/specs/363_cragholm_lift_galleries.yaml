@@ -2160,4 +2160,33 @@ events:
       var: [RB_CH13_STEP, 1]
     through: true
   story: reboot_ch13
+- type: event
+  name: RB Gallery Scholar
+  at: [28, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Gallery Scholar: My Kadabra has read every book in the Lift Galleries twice. It''s bored with me.'
+    - 'Gallery Scholar: It wants to see what isn''t written down yet. Would you show it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:RB_CRAGHOLM_KADABRA)
+          then:
+          - 'Gallery Scholar: Go and learn something I can''t teach you.'
+          - selfswitch: [A, true]
+      - ['Gallery Scholar: Oh—all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: ['Gallery Scholar: I''ve started a third read of the galleries. Alone, this time.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond: {self: A}
+  story: gifts_statics
 raw: data/raw/363.npy

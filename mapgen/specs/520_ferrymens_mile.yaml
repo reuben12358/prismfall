@@ -1345,3 +1345,32 @@ events:
     move: fixed
     cond: {self: A}
   story: reboot_ch1
+- type: event
+  name: RB Ferryman's Daughter
+  at: [30, 54]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ferryman''s Daughter: This Panpour keeps hopping on Dad''s ferry to splash the passengers.'
+    - 'Ferryman''s Daughter: He needs someone who travels further than the far bank. Want him?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:RB_FERRY_PANPOUR)
+          then:
+          - 'Ferryman''s Daughter: Be good, Panpour! And don''t splash the Gym Leaders!'
+          - selfswitch: [A, true]
+      - ['Ferryman''s Daughter: Oh—all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  - commands: ['Ferryman''s Daughter: Dad says the ferry''s been dry since Panpour left. He misses the splashing, I think.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: down}
+    cond: {self: A}
+  story: gifts_statics

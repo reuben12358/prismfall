@@ -1610,4 +1610,32 @@ events:
     cond:
       var: [RB_CH9_STEP, 1]
   story: reboot_ch9
+- type: event
+  name: RB Munna
+  at: [36, 64]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/MUNNA}
+    - A Munna floats over the old flagstones, trailing pink mist.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_ROOTDEEP_MUNNA))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/MUNNA, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics
 raw: data/raw/680.npy

@@ -815,3 +815,32 @@ events:
       var: [RB_CH8_STEP, 1]
     through: true
   story: reboot_roads
+- type: event
+  name: RB Lamp Lineman
+  at: [14, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Lamp Lineman: This Dedenne keeps draining the street lamps. Half of Ironreach goes dark at supper.'
+    - 'Lamp Lineman: Take it before the council takes my job.'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:RB_IRONREACH_DEDENNE)
+          then:
+          - 'Lamp Lineman: There. Let there be light.'
+          - selfswitch: [A, true]
+      - ['Lamp Lineman: Oh—all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: ['Lamp Lineman: Every lamp''s burning on Ironreach. Thank you, Trainer.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond: {self: A}
+  story: gifts_statics

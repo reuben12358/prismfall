@@ -976,4 +976,33 @@ events:
       var: [RB_CH14_STEP, 1]
     through: true
   story: reboot_gyms45
+- type: event
+  name: RB Foxfire Lamplighter
+  at: [38, 33]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Foxfire Lamplighter: Gravenmoor''s lamps used to burn blue. This Vulpix lights them warm, the old way.'
+    - 'Foxfire Lamplighter: The town''s not ready for warm. Will you take it somewhere it''s wanted?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:RB_GRAVENMOOR_VULPIX)
+          then:
+          - 'Foxfire Lamplighter: Keep it close on cold nights.'
+          - selfswitch: [A, true]
+      - ['Foxfire Lamplighter: Oh—all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 07, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands: ['Foxfire Lamplighter: The lamps are blue again. The mourners prefer it, they say.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 07, dir: down}
+    cond: {self: A}
+  story: gifts_statics
 raw: data/raw/380.npy

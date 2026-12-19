@@ -688,4 +688,32 @@ events:
   to: {map: 640, x: 75, y: 28, dir: left}
   se: Door exit
   story: door_fixes
+- type: event
+  name: RB Slakoth
+  at: [37, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/SLAKOTH}
+    - A Slakoth is asleep on the jetty. It doesn't look like it's moved in days.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_SALLOW_SLAKOTH))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SLAKOTH, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics
 raw: data/raw/641.npy

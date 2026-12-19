@@ -464,4 +464,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: reboot_ch17
+- type: event
+  name: RB Ursaluna
+  at: [36, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/URSALUNA}
+    - An Ursaluna sits at the foot of the stair, sniffing the peat. It turns its scarred head toward you.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_GLOAMWOOD_URSALUNA))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/URSALUNA, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics
 raw: data/raw/841.npy

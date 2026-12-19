@@ -841,3 +841,31 @@ events:
   to: {map: 921, x: 77, y: 35, dir: left}
   se: Door exit
   story: door_fixes
+- type: event
+  name: RB Kingambit
+  at: [28, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/KINGAMBIT}
+    - A Kingambit stands across the mine road, blade-arms folded. It has been waiting for a challenger.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_RIMED_KINGAMBIT))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/KINGAMBIT, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 18]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics

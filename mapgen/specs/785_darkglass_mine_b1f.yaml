@@ -1978,4 +1978,32 @@ events:
       var: [RB_CH13_STEP, 3]
     through: true
   story: reboot_ch13
+- type: event
+  name: RB Dondozo
+  at: [24, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/DONDOZO}
+    - Something enormous fills the flooded chamber. A Dondozo opens one eye—and its jaw.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:RB_DARKGLASS_DONDOZO))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/DONDOZO, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: gifts_statics
 raw: data/raw/785.npy
