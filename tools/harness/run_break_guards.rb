@@ -1246,6 +1246,29 @@ check("roaming Pokemon: Prismfall's four, none legendary, on maps that exist, ea
 check("  they roam from their chapter on a reboot save, and pause in a side story and on an old-story save",
       ro[:at9] == [true, true, false, false] && ro[:side] == [false] * 4 && ro[:old] == [false] * 4, ro.inspect)
 
+# 2026-12-19, the Trio Keepers (Bosses 125): one of each legendary trio each, the Ruin Route's twisted versions.
+tg = begin
+  TG = Prismfall::TrioGauntlet
+  canon = TG::KEEPERS.map { |n| (pbLoadTrainer(:TRIO_KEEPER, n, 0) rescue nil) }
+  ruin  = TG::KEEPERS.map { |n| (pbLoadTrainer(:TRIO_KEEPER, n, 1) rescue nil) }
+  hard  = TG::KEEPERS.map { |n| (pbLoadTrainer(:TRIO_KEEPER, n, 101) rescue nil) }
+  trios = [%i[ARTICUNO ZAPDOS MOLTRES], %i[ENTEI RAIKOU SUICUNE], %i[UXIE MESPRIT AZELF], %i[COBALION TERRAKION VIRIZION],
+           %i[OKIDOGI MUNKIDORI FEZANDIPITI], %i[REGIROCK REGICE REGISTEEL]]
+  sp = canon.compact.map { |t| t.party.map(&:species) }
+  one_each = sp.length == 3 && sp.all? { |s| s.length == 6 && trios.all? { |tr| (s & tr).length == 1 } } && sp.flatten.uniq.length == 18
+  rs = ruin.compact.map { |t| t.party.map { |p| [p.species, p.form] } }.flatten(1)
+  twisted = %i[RAGINGBOLT GOUGINGFIRE WALKINGWAKE IRONBOULDER IRONCROWN IRONLEAVES].all? { |s| rs.any? { |x| x[0] == s } } &&
+            %i[ARTICUNO ZAPDOS MOLTRES].all? { |s| rs.include?([s, 1]) } && !rs.any? { |x| %i[ENTEI RAIKOU SUICUNE COBALION TERRAKION VIRIZION].include?(x[0]) }
+  { :one_each => one_each, :twisted => twisted, :hard => hard.compact.length == 3 && hard.compact.all? { |t| t.party.all? { |p| p.iv[:HP] == 31 } },
+    :lv => canon.compact.map { |t| t.party.map(&:level).max } }
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message}" }
+end
+check("the Trio Keepers: three teams of six, one of each of the six trios each, eighteen legendaries once",
+      tg[:err].nil? && tg[:one_each] && tg[:lv] == [85, 85, 85], tg.inspect)
+check("  the Ruin Route's gauntlet: the Galarian birds and the six paradoxes in their counterparts' places; Hard has its own",
+      tg[:twisted] && tg[:hard], tg.inspect)
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

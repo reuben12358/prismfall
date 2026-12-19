@@ -91,7 +91,7 @@ Prismfall::Bosses.register(:KYOGRE_GLASS_DUNES, {
   :ivs        => 31,
   :evs        => { :HP => 252, :SPECIAL_DEFENSE => 252, :DEFENSE => 4 },
   # Bar 1: Drizzle's rain soaks the dunes into the Superbloom (Grass x1.5 for the player's answers); Surf is a flood.
-  :moves      => [:SURF, :ICEBEAM, :THUNDER, :AQUARING],
+  :moves      => [:SURF, :ICEBEAM, :THUNDER, :ANCIENTPOWER],         # Ancient Power: Shedinja (run_shedinja.rb)
   :bars       => { :CASUAL => 2, :default => 3 },
   # Sp. Atk x1.05 on Hard stands in for the Ice x1.2 the Flooded Dunes gave its Ice Beam (run_war_legends.rb, 96
   # seeds, player wins on Hard: 62 before the field swap, 75 after it, 60 with this). x1.1 is already 53; x1.15 was

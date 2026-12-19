@@ -53,7 +53,7 @@ Prismfall::Bosses.register(:KYOGRE_WEATHER, {
   :nature     => :MODEST,
   :ivs        => 31,
   :evs        => { :HP => 252, :SPECIAL_ATTACK => 252, :SPECIAL_DEFENSE => 4 },
-  :moves      => [:ORIGINPULSE, :WATERSPOUT, :ICEBEAM, :THUNDER],
+  :moves      => [:ORIGINPULSE, :ANCIENTPOWER, :ICEBEAM, :THUNDER],   # Ancient Power: Shedinja (run_shedinja.rb)
   :bars       => { :default => 5 },
   :end_after_rounds => 1,          # one Primal-rain round, then the event's game over (10_CHOICES_ENDINGS)
   :field      => :WATER_SURFACE,

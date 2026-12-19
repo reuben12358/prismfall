@@ -854,3 +854,9 @@ Name = Arceus of
 Gender = Unknown
 BaseMoney = 0
 SkillLevel = 100
+
+[TRIO_KEEPER]
+Name = Keeper of
+Gender = Mixed
+BaseMoney = 120
+SkillLevel = 100
