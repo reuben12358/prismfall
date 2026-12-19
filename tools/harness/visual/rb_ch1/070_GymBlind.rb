@@ -104,6 +104,33 @@ class << DemoRun
     return out.select { |_label, goals| w_plan(goals) }     # only what can be walked to from here
   end
 
+  # Everything here has been tried and no door can be walked to. A stuck newcomer paces about (walking turns tides
+  # and moves wanderers), or puts the room back from the pause menu (Reset Puzzle, Puzzles 002) and tries the other
+  # branches of the earlier states. Neither solves anything.
+  def b_unstick(n, mid, sig, tried)
+    if tried[[sig, "pace"]] < 12
+      x, y = $game_player.x, $game_player.y
+      d = W_DIRS.keys.find { |dd| $game_player.passable?(x, y, dd) }
+      if d
+        tried[[sig, "pace"]] += 1
+        dx, dy = W_DIRS[d]
+        b_try("blind #{mid} pace", { [x + dx, y + dy] => [:here, nil] })
+        b_try("blind #{mid} pace back", { [x, y] => [:here, nil] })
+        return true
+      end
+    end
+    if defined?(PrismfallPuzzles) && PrismfallPuzzles.respond_to?(:rooms_here) && !PrismfallPuzzles.rooms_here.empty? &&
+       (@b_resets ||= Hash.new(0))[n] < 40
+      @b_resets[n] += 1
+      id = PrismfallPuzzles.rooms_here.first
+      log("RESULT BLIND GYM #{n}: Reset Puzzle (pause menu) on map #{mid}: #{id}")
+      PrismfallPuzzles.reset(id)
+      w_settle
+      return true
+    end
+    return false
+  end
+
   # the farthest tile it can walk to from here (walking turns tides, wakes sleepers, moves wanderers)
   def b_far
     start = [$game_player.x, $game_player.y]
@@ -121,7 +148,7 @@ class << DemoRun
       break if seen.length > 4000
     end
     best = seen.max_by { |_k, v| v }
-    return best && best[1] > 3 ? best[0] : nil
+    return best && best[1] >= 2 ? best[0] : nil
   end
 
   def b_exit?(e)
@@ -253,6 +280,8 @@ class << DemoRun
         to = (b_targets(back) & all).first
         b_try("blind back #{back.id}:#{back.name} -> #{to}", w_exits(to, back.name), 6000)
         seen_maps[$game_map.map_id] = true
+      elsif b_unstick(n, mid, sig, tried)
+        next
       else
         log("RESULT BLIND GYM #{n}: nothing left to try on map #{mid}")
         acts = [acts, ACTIONS].max if !skip
