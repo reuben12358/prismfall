@@ -209,3 +209,42 @@ def pfp_skip?;                   return PrismfallPuzzles.skip?;            end
 def pfp_check(id);               return PrismfallPuzzles.check(id);        end
 def pfp_check!(id);              return PrismfallPuzzles.check!(id);       end
 def pfp_fail(room_id, text);     return PrismfallPuzzles.fail!(room_id, text); end
+
+#===============================================================================
+# Reset Puzzle from the pause menu (Claude, 2026-12-19): a stone pushed into a corner, a lever thrown the wrong way
+# with the player walled in: any room on the map you stand on can be put back from the menu, so no room can trap the
+# player (design/PUZZLES_EXTRA.md). A reset is not a skip: the room starts again, nothing is solved for you.
+#===============================================================================
+module PrismfallPuzzles
+  module_function
+
+  def rooms_here
+    return [] if !$game_map
+    return ROOMS.select { |_id, r| r[:map] == $game_map.map_id && r[:reset] }.keys
+  end
+
+  def menu_reset
+    ids = rooms_here
+    return false if ids.empty?
+    id = ids.first
+    if ids.length > 1
+      c = pbMessage(_INTL("Which puzzle?"), ids.map { |i| _INTL(ROOMS[i][:name] || i.to_s) } + [_INTL("Cancel")], ids.length + 1)
+      return false if c < 0 || c >= ids.length
+      id = ids[c]
+    end
+    return false if !pbConfirmMessage(_INTL("Put {1} back the way it started?", _INTL(ROOMS[id][:name] || "this puzzle")))
+    return reset(id)
+  end
+end
+
+MenuHandlers.add(:pause_menu, :prismfall_puzzle_reset, {
+  "name"      => _INTL("Reset Puzzle"),
+  "order"     => 55,
+  "condition" => proc { next !PrismfallPuzzles.rooms_here.empty? },
+  "effect"    => proc { |menu|
+    pbPlayDecisionSE
+    menu.pbHideMenu if menu.respond_to?(:pbHideMenu)
+    PrismfallPuzzles.menu_reset
+    next true
+  }
+})

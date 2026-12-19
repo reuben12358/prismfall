@@ -1408,6 +1408,30 @@ check("  the Job Board: six jobs, rescues and outlaws only on visited maps at ge
         hub[:paid][1] > 0 && hub[:rank] == [false, 0, 1, true] && hub[:spots].to_i >= 100, hub.inspect[0, 400])
 check("  the clone gauntlet: of five copies only the real one says a true thing (20 deals)", hub[:clones] == true, hub[:err].to_s)
 
+# ---- 2026-12-19: Reset Puzzle in the pause menu (Puzzles 002): any registered room on the map you stand on.
+pr = begin
+  gm0 = $game_map
+  if !defined?(PrismfallPuzzles)        # this run folder does not link the Puzzles plugin: load its core and rooms
+    %w[001_Puzzles_Core.rb 002_Puzzles_Rooms.rb].each { |f| load File.join(__dir__, "..", "..", "plugins", "Prismfall Puzzles", f) }
+    PrismfallPuzzles.room(:guard_room, { :name => "Guard Room", :map => 4242, :reset => { :vars => {} } })
+  end
+  rid, room = PrismfallPuzzles::ROOMS.find { |_i, r| r[:map] && r[:reset] }
+  $game_map = Struct.new(:map_id).new(room ? room[:map] : -1)
+  here = PrismfallPuzzles.rooms_here
+  $game_map = Struct.new(:map_id).new(-12345)
+  none = PrismfallPuzzles.rooms_here
+  $game_map = gm0
+  ids = []
+  MenuHandlers.each(:pause_menu) { |id, *_rest| ids << id }
+  { :menu => ids.include?(:prismfall_puzzle_reset), :here => here.include?(rid), :none => none.empty?,
+    :rooms => PrismfallPuzzles::ROOMS.length }
+rescue StandardError => e
+  $game_map = gm0
+  { :err => "#{e.class}: #{e.message}" }
+end
+check("Reset Puzzle is in the pause menu on a map with a registered room, and only there (#{pr[:rooms]} rooms)",
+      pr[:menu] && pr[:here] && pr[:none], pr.inspect)
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)
