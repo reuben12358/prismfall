@@ -293,6 +293,7 @@ class << DemoRun
   Act1::BLIND_GYMS.each_key do |n|
     define_method("g_gym#{n}") do
       rooms, _arena = Act1::BLIND_GYMS[n]
+      w_path(283) if n == 9 && $game_map.map_id != 283    # Verdance's gym door stands on the market's upper terrace
       w_go(*({ 4 => [185, 180, 190] }[n] || [rooms.first]))   # the gym's own door, from where the chapter's save stands
       how, acts = b_gym(n)
       $game_switches[301] = false
