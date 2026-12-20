@@ -220,7 +220,7 @@ events:
   sight: 3
   dir: right
   sprite: trainer_ROCKER
-  trainer: [ROCKER, Bragi]
+  trainer: [ROCKER, Bragi, 81]
   intro: 'Rocker Bragi: Reaching for Dossier A already? Better check the walls — and better beat my team first!'
   after: 'Rocker Bragi: Killer tempo! Careful though: snatch Dossier A first and those steel doors slam right shut!'
   rules: ['setBattleRule("field", :NEW_MOON)']
@@ -230,7 +230,7 @@ events:
   sight: 3
   dir: left
   sprite: trainer_LADY
-  trainer: [LADY, Rosamund]
+  trainer: [LADY, Rosamund, 81]
   intro: 'Informant Rosamund: Everything in the East Vault has a price, darling. Let''s appraise your party!'
   after: 'Informant Rosamund: Worth every coin. Take Dossier B — you''ll like which doors it opens.'
   rules: ['setBattleRule("field", :NEW_MOON)']
@@ -240,7 +240,7 @@ events:
   sight: 2
   dir: right
   sprite: trainer_COOLTRAINER_F
-  trainer: [COOLTRAINER_F, Lucasta]
+  trainer: [COOLTRAINER_F, Lucasta, 81]
   intro: 'Defector Lucasta: Left the Hollow for Nyx''s New Moon court — and my Dark partners thrive in this vault!'
   after: 'Defector Lucasta: You cut straight through the illusion! Take Dossier C once you hold A and B.'
   rules: ['setBattleRule("field", :NEW_MOON)']

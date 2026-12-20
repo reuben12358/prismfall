@@ -340,7 +340,7 @@ events:
   sight: 2
   dir: right
   sprite: trainer_SCIENTIST
-  trainer: [SCIENTIST, Thora]
+  trainer: [SCIENTIST, Thora, 81]
   intro: 'Scientist Thora: Reversing Conveyor Lane 2? Show me your team handles high-voltage factory harmonics first!'
   after: 'Scientist Thora: Clean frequency! Flip Valve X and drop your crate on Beat 1.'
   rules: ['setBattleRule("field", :FACTORY)']
@@ -350,7 +350,7 @@ events:
   sight: 2
   dir: left
   sprite: trainer_SUPERNERD
-  trainer: [SUPERNERD, Nim]
+  trainer: [SUPERNERD, Nim, 81]
   intro: 'Technician Nim: You jammed Press P2 and made it to the East Valve deck? Let''s test your output!'
   after: 'Technician Nim: Full wattage! Flip Valve Y and drop Crate 2 on Beat 2.'
   rules: ['setBattleRule("field", :FACTORY)']
@@ -360,7 +360,7 @@ events:
   sight: 2
   dir: right
   sprite: trainer_COOLTRAINER_M
-  trainer: [COOLTRAINER_M, Galen]
+  trainer: [COOLTRAINER_M, Galen, 81]
   intro: 'Ace Engineer Galen: Halfway through the Crane Bay! Nobody reaches Magnus without passing mid-floor inspection!'
   after: 'Ace Engineer Galen: Within tolerance! Good luck against Meridian''s foreman on the east side.'
   rules: ['setBattleRule("field", :FACTORY)']

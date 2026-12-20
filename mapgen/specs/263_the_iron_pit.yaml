@@ -5,12 +5,23 @@ name: The Iron Pit
 parent: 260
 bgm: Cave
 field: COLOSSEUM
-map_audio: {bgm: Route - Nadir, bgs: Drip - Nadir, bgs_volume: 30, rain: false}
-tone: [-6, -8, -4, 8]
+map_audio:
+  bgm: Route - Nadir
+  bgs: Drip - Nadir
+  bgs_volume: 30
+  rain: false
+tone:
+- -6
+- -8
+- -4
+- 8
 metadata:
   Name: The Iron Pit
   SnapEdges: true
-  MapPosition: [0, 16, 13]
+  MapPosition:
+  - 0
+  - 16
+  - 13
   BattleBack: indoor3
 biome: interior
 tileset: 57
@@ -455,8 +466,8 @@ events:
   - graphic: {sprite: NPC 15, dir: left}
     trigger: action
     move: fixed
-    commands: ['Pit Announcer (megaphone echoing off the cavern ceiling): WELCOME TO THE IRON PIT, FOLKS! MINED OUT IN THE AUREL ERA, PACKED RED WITH HONEST SAND!',
-      'Pit Announcer: EIGHTEEN BANNERS ON THE NORTH DAIS FOR THE CONCLAVE, AND THREE IRONREACH OPEN STANDOUTS WAITING RIGHT INSIDE THE RAILS!']
+    commands: ['Pit Announcer: WELCOME TO THE IRON PIT, FOLKS! MINED OUT IN THE AUREL ERA, PACKED RED WITH HONEST SAND!', 'EIGHTEEN BANNERS ON THE NORTH DAIS FOR
+        THE CONCLAVE, AND THREE IRONREACH OPEN STANDOUTS WAITING RIGHT INSIDE THE RAILS!']
 - type: event
   name: Garret
   at: [35, 21]
@@ -3327,3 +3338,21 @@ events:
       var: [CH9_STEP, 7]
   at: [36, 10]
   story: ch9
+- type: event
+  name: 'Quest: Pit Ringer'
+  at: [19, 16]
+  pages:
+  - graphic: {sprite: NPC 14, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pf_trial_talk(:TRIAL_NA_PIT_RINGER)'}
+- type: event
+  name: 'Quest: Two Lucarios'
+  at: [21, 16]
+  pages:
+  - graphic: {sprite: LIN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pf_trial_talk(:TRIAL_NA_GARRET)'}
