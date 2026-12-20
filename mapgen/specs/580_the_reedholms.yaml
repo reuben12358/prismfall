@@ -42,392 +42,274 @@ tileset: 52
 events:
 - type: warp
   name: To Ebbmouth
-  at:
-  - 0
-  - 42
-  to:
-    map: 160
-    x: 57
-    y: 36
-    dir: left
+  at: [0, 42]
+  to: {map: 160, x: 57, y: 36, dir: left}
   se: Door exit
   story_fields: ch4
 - type: warp
   name: To Ebbmouth
-  at:
-  - 0
-  - 43
-  to:
-    map: 160
-    x: 57
-    y: 36
-    dir: left
+  at: [0, 43]
+  to: {map: 160, x: 57, y: 36, dir: left}
   se: Door exit
   story_fields: ch4
 - type: warp
   name: To Ebbmouth
-  at:
-  - 0
-  - 44
-  to:
-    map: 160
-    x: 57
-    y: 36
-    dir: left
+  at: [0, 44]
+  to: {map: 160, x: 57, y: 36, dir: left}
   se: Door exit
   story_fields: ch4
 - type: warp
   name: To Ebbmouth
-  at:
-  - 0
-  - 45
-  to:
-    map: 160
-    x: 57
-    y: 36
-    dir: left
+  at: [0, 45]
+  to: {map: 160, x: 57, y: 36, dir: left}
   se: Door exit
   story_fields: ch4
 - type: warp
   name: To Ebbmouth
-  at:
-  - 0
-  - 46
-  to:
-    map: 160
-    x: 57
-    y: 36
-    dir: left
+  at: [0, 46]
+  to: {map: 160, x: 57, y: 36, dir: left}
   se: Door exit
   story_fields: ch4
 - type: warp
   name: Voltaic Sluiceworks Door
-  at:
-  - 18
-  - 14
+  at: [18, 14]
   link: R7_SLUICE
-  arrive:
-  - 18
-  - 15
-  - down
+  arrive: [18, 15, down]
   se: Door exit
 - type: warp
   name: Bleed Veil to Ebb Hollow
-  at:
-  - 9
-  - 71
+  at: [9, 71]
   link: R7_HOLLOW
-  arrive:
-  - 10
-  - 71
-  - right
+  arrive: [10, 71, right]
   se: Door exit
 - type: sign
   name: Reedholms Road Sign
-  at:
-  - 8
-  - 43
+  at: [8, 43]
   post: false
-  text: THE REEDHOLMS — The Lock Road. ← Ebbmouth · → the Icecutters' Haul · ↑ the Sluiceworks dam. The boardwalks are re-laid
-    every spring. This spring they weren't.
+  text: THE REEDHOLMS — The Lock Road. ← Ebbmouth · → the Icecutters' Haul · ↑ the Sluiceworks dam. The boardwalks are re-laid every spring. This spring they weren't.
 - type: sign
   name: Sluiceworks Dam Sign
-  at:
-  - 15
-  - 19
+  at: [15, 19]
   post: false
   text: 'VOLTAIC SLUICEWORKS — MERIDIAN CONCORD — DECOMMISSIONED AF 291. DANGER: LIVE.
 
     Painted beside it in bright pink: "ROOK WAS HERE — EP. 112 ''HAUNTED HYDRO'' — STAY CHARGED!"'
 - type: event
   name: Eel-weir Keeper
-  at:
-  - 39
-  - 43
+  at: [39, 43]
   pages:
-  - graphic:
-      sprite: NPC 03
-      dir: down
+  - graphic: {sprite: NPC 03, dir: down}
     trigger: action
     move: fixed
     commands:
     - Weirs catch eels when the river runs.
     - When it stops, the eels just sit in them and look at you.
-    - selfswitch:
-      - A
-      - true
-  - cond:
-      self: A
-    graphic:
-      sprite: NPC 03
-      dir: down
+    - selfswitch: [A, true]
+  - cond: {self: A}
+    graphic: {sprite: NPC 03, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Since they blew the intake it's run like a clock.
-    - Directorate engineers are still tinkering with the sluice. I hope they take their time.
+    commands: [Since they blew the intake it's run like a clock., Directorate engineers are still tinkering with the sluice. I hope they take their time.]
 - type: event
   name: Fisher at the Veil
-  at:
-  - 12
-  - 71
+  at: [12, 71]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: left
+  - graphic: {sprite: NPC 20, dir: left}
     trigger: action
     commands:
     - if: defined?(pf_trial_ready?) && pf_trial_ready?(:VEIL_FISHER)
       then:
-      - script: pf_trial_talk(:VEIL_FISHER)
-      else:
-      - Holmsby. The Ebb took it in AF 296.
-      - Didn't flood it. Lifted the river clean off its bed and left it hanging.
-      - My sister's house is in there. Still dry, I'd bet.
-      - You'll go in? Nobody goes in.
+      - {script: 'pf_trial_talk(:VEIL_FISHER)'}
+      else: [Holmsby. The Ebb took it in AF 296., Didn't flood it. Lifted the river clean off its bed and left it hanging., 'My sister''s house is in there. Still
+          dry, I''d bet.', 'You''ll go in? Nobody goes in.']
 - type: event
   name: Teo on the Channel 1
-  at:
-  - 55
-  - 43
+  at: [55, 43]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: '!pfm?(:ch5_teo_reedholms) && (!defined?(pf_choice) || pf_choice(:ch4_teo) != :report)'
       then:
-      - se: Anim/Water1
-      - script: Pokemon.play_cry(:CARVANHA, 0, 75, 100) rescue nil
-      - A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along
-        beside the hull.
+      - {se: Anim/Water1}
+      - {script: 'Pokemon.play_cry(:CARVANHA, 0, 75, 100) rescue nil'}
+      - A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along beside the hull.
       - '\pf[TEO,smug]Teo: Don''t wave. You''ll make me look like I''ve got friends.'
       - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :confront
-        then:
-        - '\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like
-          that. Not even me. ...Thanks.'
-        else:
-        - '\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The
-          Hollow pay their debts. Eventually. In eels.'
+        then: ['\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like that. Not even me. ...Thanks.']
+        else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts. Eventually.
+            In eels.']
       - '\pf[TEO,sad]Teo: Tell her I''m eating. Don''t tell her where.'
-      - se: Anim/Water1
-      - wait: 12
+      - {se: Anim/Water1}
+      - {wait: 12}
       - The punt slides quietly back into the reeds.
-      - script: pfm_set(:ch5_teo_reedholms)
+      - {script: 'pfm_set(:ch5_teo_reedholms)'}
       else: []
 - type: event
   name: Teo on the Channel 2
-  at:
-  - 55
-  - 44
+  at: [55, 44]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: '!pfm?(:ch5_teo_reedholms) && (!defined?(pf_choice) || pf_choice(:ch4_teo) != :report)'
       then:
-      - se: Anim/Water1
-      - script: Pokemon.play_cry(:CARVANHA, 0, 75, 100) rescue nil
-      - A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along
-        beside the hull.
+      - {se: Anim/Water1}
+      - {script: 'Pokemon.play_cry(:CARVANHA, 0, 75, 100) rescue nil'}
+      - A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along beside the hull.
       - '\pf[TEO,smug]Teo: Don''t wave. You''ll make me look like I''ve got friends.'
       - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :confront
-        then:
-        - '\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like
-          that. Not even me. ...Thanks.'
-        else:
-        - '\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The
-          Hollow pay their debts. Eventually. In eels.'
+        then: ['\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like that. Not even me. ...Thanks.']
+        else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts. Eventually.
+            In eels.']
       - '\pf[TEO,sad]Teo: Tell her I''m eating. Don''t tell her where.'
-      - se: Anim/Water1
-      - wait: 12
+      - {se: Anim/Water1}
+      - {wait: 12}
       - The punt slides quietly back into the reeds.
-      - script: pfm_set(:ch5_teo_reedholms)
+      - {script: 'pfm_set(:ch5_teo_reedholms)'}
       else: []
 - type: event
   name: Teo on the Channel 3
-  at:
-  - 55
-  - 45
+  at: [55, 45]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: '!pfm?(:ch5_teo_reedholms) && (!defined?(pf_choice) || pf_choice(:ch4_teo) != :report)'
       then:
-      - se: Anim/Water1
-      - script: Pokemon.play_cry(:CARVANHA, 0, 75, 100) rescue nil
-      - A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along
-        beside the hull.
+      - {se: Anim/Water1}
+      - {script: 'Pokemon.play_cry(:CARVANHA, 0, 75, 100) rescue nil'}
+      - A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along beside the hull.
       - '\pf[TEO,smug]Teo: Don''t wave. You''ll make me look like I''ve got friends.'
       - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :confront
-        then:
-        - '\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like
-          that. Not even me. ...Thanks.'
-        else:
-        - '\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The
-          Hollow pay their debts. Eventually. In eels.'
+        then: ['\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like that. Not even me. ...Thanks.']
+        else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts. Eventually.
+            In eels.']
       - '\pf[TEO,sad]Teo: Tell her I''m eating. Don''t tell her where.'
-      - se: Anim/Water1
-      - wait: 12
+      - {se: Anim/Water1}
+      - {wait: 12}
       - The punt slides quietly back into the reeds.
-      - script: pfm_set(:ch5_teo_reedholms)
+      - {script: 'pfm_set(:ch5_teo_reedholms)'}
       else: []
 - type: event
   name: Smoke Hut Board
-  at:
-  - 44
-  - 42
+  at: [44, 42]
   pages:
   - trigger: action
     commands:
     - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :report
-      then:
-      - 'DIRECTORATE NOTICE: "CHANNEL SURVEY IN PROGRESS — KEEP PUNTS CLEAR OF REGULATOR INTAKES." Someone has chalked under it: "GIVE US BACK THE TIDE."'
-      else:
-      - 'A smoke-blackened tally board nailed to the reed hut: "SPRING BOARDWALK REPAIRS — DEFERRED UNTIL THE EBB SETTLES."'
+      then: ['DIRECTORATE NOTICE: "CHANNEL SURVEY IN PROGRESS — KEEP PUNTS CLEAR OF REGULATOR INTAKES." Someone has chalked under it: "GIVE US BACK THE TIDE."']
+      else: ['A smoke-blackened tally board nailed to the reed hut: "SPRING BOARDWALK REPAIRS — DEFERRED UNTIL THE EBB SETTLES."']
 - type: event
   name: Reed-cutter
-  at:
-  - 45
-  - 42
+  at: [45, 42]
   pages:
-  - graphic:
-      sprite: NPC 24
-      dir: left
+  - graphic: {sprite: NPC 24, dir: left}
     trigger: action
     commands:
     - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :report
-      then:
-      - Those went up on every hut from here to the Haul. They came down again on every hut, too. Wasn't me. Mostly.
-      else:
-      - The Ebb flips twice a day out here when the turbines aren't choking it. Leave a punt untied at dusk and it drifts clean down to the Sunk Holm.
+      then: ['Those went up on every hut from here to the Haul. They came down again on every hut, too. Wasn''t me. Mostly.']
+      else: [The Ebb flips twice a day out here when the turbines aren't choking it. Leave a punt untied at dusk and it drifts clean down to the Sunk Holm.]
 - type: event
   name: Heron Islet Wingull
-  at:
-  - 69
-  - 39
+  at: [69, 39]
   pages:
-  - graphic:
-      sprite: Followers/WINGULL
-      dir: down
+  - graphic: {sprite: Followers/WINGULL, dir: down}
     trigger: action
     move: random
     commands:
-    - se: Cries/WINGULL
+    - {se: Cries/WINGULL}
     - 'Wingull: Kree! (It guards a nest woven from silver river-reeds.)'
 - type: event
   name: Punt Poler
-  at:
-  - 64
-  - 49
+  at: [64, 49]
   pages:
-  - graphic:
-      sprite: NPC 10
-      dir: down
+  - graphic: {sprite: NPC 10, dir: down}
     trigger: action
     move: fixed
     commands:
     - Want a quick pole down the reed channel to the Sunk Holm? Mind your boots!
-    - choices:
-      - Pole me south
-      - I'll walk the boards
+    - choices: [Pole me south, I'll walk the boards]
       cancel: 2
       branches:
-      - - se: Anim/Water1
-        - transfer:
-            map: 580
-            x: 68
-            y: 71
-            dir: down
+      - - {se: Anim/Water1}
+        - transfer: {map: 580, x: 68, y: 71, dir: down}
       - []
 - type: trainer
-  at:
-  - 19
-  - 39
+  at: [19, 39]
   sight: 4
   dir: down
   sprite: trainer_YOUNGSTER
-  trainer:
-  - YOUNGSTER
-  - Jorun
+  trainer: [YOUNGSTER, Jorun]
   intro: 'Jorun: I cut reeds out here every morning before breakfast — bet my team''s just as quick!'
   after: 'Jorun: I cut reeds faster than I battle. Don''t tell my da.'
 - type: trainer
-  at:
-  - 42
-  - 22
+  at: [42, 22]
   sight: 2
   dir: down
   sprite: trainer_POKEMONBREEDER
-  trainer:
-  - POKEMONBREEDER
-  - Solveig
+  trainer: [POKEMONBREEDER, Solveig]
   intro: 'Solveig: All five of my water starters love the rain on the Reedholms! Come say hello!'
   after: 'Solveig: Hush, hush. You''ve set all five of them off.'
 - type: trainer
-  at:
-  - 44
-  - 52
+  at: [44, 52]
   sight: 4
   dir: left
   sprite: trainer_FISHERMAN
-  trainer:
-  - FISHERMAN
-  - Tarjei
+  trainer: [FISHERMAN, Tarjei]
   intro: 'Tarjei: The eels won''t bite while the boards are shaking — so you''ll have to do!'
   after: 'Tarjei: The eels just sat there and watched. Same as always.'
 - type: trainer
-  at:
-  - 86
-  - 42
+  at: [86, 42]
   sight: 4
   dir: down
   sprite: trainer_SAILOR
-  trainer:
-  - SAILOR
-  - Aksel
+  trainer: [SAILOR, Aksel]
   intro: 'Aksel: Pole''s jammed in the silt and my boots are soaked! Let''s settle this on the planks!'
   after: 'Aksel: Punt''s stuck, pole''s stuck, and now this.'
 - type: trainer
-  at:
-  - 70
-  - 45
+  at: [70, 45]
   sight: 4
   dir: up
   sprite: trainer_BIRDKEEPER
-  trainer:
-  - BIRDKEEPER
-  - Sunniva
+  trainer: [BIRDKEEPER, Sunniva]
   intro: 'Sunniva: You startled the birds on Heron Islet! My team''s already airborne!'
   after: 'Sunniva: They''ve gone back to the heron islet. I don''t blame them.'
 - type: item
-  at:
-  - 73
-  - 75
+  at: [73, 75]
   item: NETBALL
   name: Net Ball
 - type: item
-  at:
-  - 66
-  - 75
+  at: [66, 75]
   item: BIGPEARL
   name: Hidden Big Pearl
   hidden: true
 - type: item
-  at:
-  - 46
-  - 15
+  at: [46, 15]
   item: DAMPROCK
   name: Damp Rock
 - type: item
-  at:
-  - 93
-  - 19
+  at: [93, 19]
   item: SUPERPOTION
   name: Super Potion
 - type: item
-  at:
-  - 17
-  - 68
+  at: [17, 68]
   item: GREATBALL
   name: Great Ball
+- type: event
+  name: OA way in Reedholms Drift Hollow
+  at: [100, 54]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Reedholms Drift Hollow: a frost-rimed crack in the rock. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
+        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 589\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: optional_areas

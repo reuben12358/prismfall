@@ -39,6 +39,8 @@
 153	150	Pell Playhouse Backstage - The Trap Room
 154	150	Pell Playhouse - Auditorium
 155	149	Saltmere Sea-Cave - Deep Pool
+156	149	Saltmere Tidal Sea-Cave Fernhole
+157	155	Saltmere Sea-Cave Fernhole
 160	0	Ebbmouth
 161	160	Ebbmouth Pokémon Center
 162	160	Ebbmouth Mart
@@ -269,6 +271,11 @@
 497	480	Lower Crownhaven - Pilgrims' Quarter
 498	480	Concordance Spire - Exterior
 499	480	Festival Grounds - Court of Eight Pavilions
+515	524	Gossamer Wood Grotto
+516	524	Gossamer Wood Fernhole
+517	521	Windfall Row Hollow
+518	520	Ferrymen's Mile Grotto
+519	521	Windfall Row Burrow
 520	0	The Ferrymen's Mile
 521	0	Windfall Row
 522	521	The Glassed Orchard
@@ -281,15 +288,34 @@
 529	524	Tessa's Woodland Shrine
 530	524	Fernveil
 531	530	Fernveil - Healing Lodge
+532	528	Marram Down Rootway
+533	527	Lacecliff Walk Rootway
+534	528	Marram Down Hollow
+535	544	Brinecut Mine Den
+536	541	Grey Saltings Den
+537	540	Thistledown Lea Hollow
+538	541	Grey Saltings Rootway
+539	540	Thistledown Lea Burrow
 540	0	Thistledown Lea
 541	0	The Grey Saltings
 542	541	The Brinewife's Rest
+543	546	Thistledown Manor Fernhole
 544	540	Brinecut Mine 1F
 545	544	Brinecut Mine B1F
 546	540	Thistledown Manor
 547	546	Thistledown Manor - Attic
 548	540	Cocoonfall Hollow
+549	545	Brinecut Mine Hollow
+550	544	Brinecut Mine Grotto
+551	552	Dyers' Ford Burrow
 552	0	The Dyers' Ford
+553	546	Thistledown Manor Grotto
+554	545	Brinecut Mine Fernhole
+555	552	Dyers' Ford Den
+556	566	Spinners' Rise Fernhole
+557	561	Gullcry Cliffs Ice Hole
+558	565	Gullcry Caves Ice Hole
+559	562	Rimewood Burrow
 560	0	Frostflat Causeway
 561	0	Gullcry Cliffs
 562	0	The Rimewood
@@ -297,6 +323,7 @@
 564	561	Gullcry Caves
 565	564	Gullcry Caves B1F
 566	0	Spinners' Rise
+567	564	Gullcry Caves Icefall
 568	560	The Rehearsal
 569	570	Frostwick Storm Waystation
 570	0	Frostwick
@@ -312,9 +339,13 @@
 580	0	The Reedholms
 581	0	The Icefall Locks
 582	180	Lumen West Gate
+583	577	Frostwick Pass Fernhole
 584	580	Voltaic Sluiceworks
 585	584	Sluiceworks Turbine Hall
+586	578	Rimewood Path Burrow
+587	581	Icefall Locks Burrow
 588	580	Ebb Hollow
+589	580	Reedholms Drift Hollow
 590	0	Brassfall
 591	590	Brassfall Pokémon Center
 592	0	The Icecutters' Haul
@@ -322,6 +353,9 @@
 594	0	Wallshadow Row
 595	0	Coppice Ride
 596	590	Brassfall Union Hall
+597	593	Arc-Lamp Mile Den
+598	585	Sluiceworks Turbine Hall Burrow
+599	584	Voltaic Sluiceworks Burrow
 600	0	The Brass Dunes
 601	0	The Rib Road
 602	594	Candle Down
@@ -329,31 +363,59 @@
 604	600	Static Tunnels
 605	604	Static Tunnels Depths
 606	613	Temple of the Noon Sun
+607	581	Icefall Locks Den
 608	180	The Lowlight (Shattered)
+609	601	Rib Road Dune Grotto
 610	0	Copperdune
 611	610	Copperdune Pokémon Center
 612	0	The Meridian Mainline
 613	0	Sunbleach Flats
+614	605	Static Tunnels Rootway
+615	604	Static Tunnels Grotto
+616	600	Brass Dunes Rootway
+617	601	Rib Road Sunken Cellar
+618	605	Static Tunnels Den
+619	604	Static Tunnels Hollow
 620	0	The Marrow Road
 621	630	The Leach Canyons
+622	620	Marrow Road Sunken Cellar
+623	621	Leach Canyons Burrow
 624	620	Ossuary of Dunes
 625	624	Ossuary of Dunes - Script Vault
+626	624	Ossuary of Dunes Glyph Hollow
+627	620	Marrow Road Bone Hole
 628	620	Sinkfield
+629	621	Leach Canyons Rootway
 630	621	Charwell
 631	630	Charwell Pokémon Center
 632	620	The Kneeling Stones
 633	220	The Gutterfall
 634	630	Wormwood Lea
 635	661	The Ironway Ore-Bridge
+636	624	Ossuary of Dunes Dune Grotto
+637	620	Marrow Road Sand Den
+638	621	Leach Canyons Fernhole
+639	640	Leechman's Walk Sump
 640	220	Leechman's Walk
 641	650	Lake Sallow
+642	641	Lake Sallow Burrow
+643	644	Miasma Caverns Soot Cellar
 644	640	Miasma Caverns
 645	644	Miasma Caverns B1F
+646	645	Miasma Caverns Rust Hollow
+647	641	Lake Sallow Den
 648	220	The Weeping Fen
+649	644	Miasma Caverns Sump
 650	240	Scaldwater
 651	650	Scaldwater Pokémon Center
 652	243	The Pyre Road
+653	640	Leechman's Walk Rat Run
+654	645	Miasma Caverns Gutter Hole
+655	641	Lake Sallow Grotto
+656	661	Ironway Grotto
+657	663	Petrified Ashwood Sunken Cellar
 658	641	Lantern Isle
+659	664	Cinderhorn Ember Den
 660	243	The Ashmarch
 661	660	The Ironway
 662	670	The Cinderglass Barrens
@@ -361,34 +423,57 @@
 664	660	The Cinderhorn 1F
 665	664	The Cinderhorn 2F
 666	665	The Cinderhorn Caldera
+667	665	Cinderhorn Slag Grotto
 668	660	Emberfall
+669	666	Cinderhorn Caldera Brand Den
 670	240	Glasswake
 671	670	Glasswake Pokémon Center
 672	260	The Long Drop
 673	670	The Wyrmtongue
+674	662	Cinderglass Barrens Dune Grotto
+675	660	Ashmarch Brand Den
+676	665	Cinderhorn Brand Den
+677	682	Royal Chase Rootway
+678	681	Prism Falls Hollow
+679	680	Rootdeep Hollow
 680	690	The Rootdeep
 681	690	Prism Falls
 682	693	The Royal Chase
+683	684	Grudgestone Quarry Drain Den
 684	692	Grudgestone Quarry
 685	684	Grudgestone Quarry B1F
+686	685	Grudgestone Quarry Sump
+687	684	Grudgestone Quarry Rat Run
 688	692	Echo Coliseum
+689	701	Hoarwood Burrow
 690	680	Lanternroot
 691	690	Lanternroot Pokémon Center
 692	260	The Tailings
 693	280	The Briarway
+694	703	Gossamer Heartwood Burrow
+695	700	Hart's Run Burrow
+696	701	Hoarwood Rootway
+697	703	Gossamer Heartwood Rootway
 698	685	Hollow Sanctuary
 699	680	Meridian Black Site
 700	280	The Hart's Run
 701	710	The Hoarwood
+702	700	Hart's Run Fernhole
 703	525	Gossamer Heartwood
 704	701	Frostfang Pass
 705	704	Frostfang Pass 2F
+706	705	Frostfang Pass Icefall
+707	704	Frostfang Pass Ice Hole
 708	294	The Bride Grove
+709	705	Frostfang Pass Drift Hollow
 710	701	Snowbriar
 711	710	Snowbriar Pokémon Center
 712	303	The Whalebone Road
+713	704	Frostfang Pass Rime Grotto
+714	705	Frostfang Pass Frost Den
 720	304	The Thane's Sled-Road
 721	720	The Mast Glacier
+722	724	Cloudstair Cable Cut
 723	160	Ebbmouth Sea Grotto
 724	732	Cloudstair - Lower
 725	724	Cloudstair - Inner
@@ -398,6 +483,12 @@
 731	730	Anchorhold Pokémon Center
 732	323	The Tetherline
 733	730	Airship Windcutter - Deck
+734	743	Antumbra Threshold Den
+735	745	Stormwatch Spire Relay Pit
+736	744	Stormwatch Spire Cable Cut
+737	741	Wired Wood Hollow
+738	740	Conductors' Causeway Spark Hollow
+739	743	Antumbra Threshold Grotto
 740	324	Conductors' Causeway
 741	750	The Wired Wood
 742	753	Mirror Mere
@@ -405,7 +496,9 @@
 744	324	Stormwatch Spire 1F
 745	744	Stormwatch Spire 2F
 746	745	Stormwatch Spire Roof
+747	745	Stormwatch Spire Bolt Hole
 748	340	The Shattered Sky
+749	746	Stormwatch Spire Wire Den
 750	741	Verdigris
 751	750	Verdigris Pokémon Center
 752	753	The Looking-Glass Wood
@@ -413,57 +506,124 @@
 754	753	Glassmere Pokémon Center
 755	340	Widdershins Walk
 756	594	Kingsmead
+757	761	Spinefall Gorge Tomb Cut
+758	760	Obsidian Barrows Dune Grotto
+759	760	Obsidian Barrows Sand Den
 760	770	The Obsidian Barrows
 761	360	Spinefall Gorge
+762	761	Spinefall Gorge Glyph Hollow
+763	764	Geode Hollow Glyph Hollow
 764	761	Geode Hollow
 765	764	Geode Hollow B1F
+766	765	Geode Hollow Sand Den
+767	765	Geode Hollow Sunken Cellar
 768	360	The Dreaming Quarter
+769	764	Geode Hollow Dune Grotto
 770	360	Vigil
 771	770	Vigil Pokémon Center
 772	770	Yesterday's Road
 773	360	The Vertebrae
+774	781	Hindmoor Shade Grotto
+775	783	Duneholt Undersands Tomb Cut
+776	780	Jawbone Ridge Tomb Cut
+777	784	Darkglass Mine Tomb Cut
+778	781	Hindmoor Mirror Den
+779	780	Jawbone Ridge Sand Den
 780	360	The Jawbone Ridge
 781	770	Hindmoor
+782	781	Hindmoor Veil Hollow
 783	204	Duneholt Undersands
 784	360	Darkglass Mine
 785	784	Darkglass Mine B1F
+786	784	Darkglass Mine Dune Grotto
+787	783	Duneholt Undersands Sand Den
 788	360	Stonesleep
+789	785	Darkglass Mine Bone Hole
 790	380	Downflame Road
+791	785	Darkglass Mine Sunken Cellar
+792	784	Darkglass Mine Sand Den
+793	780	Jawbone Ridge Glyph Hollow
+794	783	Duneholt Undersands Glyph Hollow
+795	785	Darkglass Mine Glyph Hollow
+796	781	Hindmoor Gloam Cut
+797	784	Darkglass Mine Bone Hole 2
+798	780	Jawbone Ridge Dune Grotto
+799	783	Duneholt Undersands Sunken Cellar
 800	380	The Noonless Road
 801	400	The Slag Mesa
+802	785	Darkglass Mine Sand Den 2
+803	781	Hindmoor Dusk Hole
 804	380	Barrow of the Wardens
 805	804	Barrow Sanctum
 806	805	Giratina's Reverse Depths
+807	784	Darkglass Mine Glyph Hollow 2
 808	806	The Hush
+809	780	Jawbone Ridge Sunken Cellar
 810	200	The Dry Tide
 811	400	The Smokestack Parade
+812	783	Duneholt Undersands Dune Grotto
+813	785	Darkglass Mine Glyph Hollow 3
+814	781	Hindmoor Wraith Den
+815	784	Darkglass Mine Sunken Cellar 2
+816	806	Giratina's Reverse Dusk Hole
+817	801	Slag Mesa Burrow
+818	805	Barrow Sanctum Veil Hollow
+819	804	Barrow of the Wardens Shade Grotto
 820	832	The Hanging Stair
 821	820	The Drownings
 822	821	Under the Drownings
+823	800	Noonless Road Mirror Den
 824	822	Aurelia - Drowned Spires
 825	824	Aurelia - Air Halls
 826	825	Aurelia - Gilded Throne Vault
+827	806	Giratina's Reverse Shade Grotto
 828	832	Ironbloom
+829	801	Slag Mesa Grotto
 830	820	Midstair
 831	830	Midstair Pokémon Center
 832	400	The Brink
+833	805	Barrow Sanctum Gloam Cut
+834	804	Barrow of the Wardens Mirror Den
+835	800	Noonless Road Shade Grotto
+836	806	Giratina's Reverse Gloam Cut
+837	801	Slag Mesa Den
 838	821	Accord Archive
+839	805	Barrow Sanctum Wraith Den
 840	850	The Blindwater
 841	440	The Gloamwood Verge
+842	804	Barrow of the Wardens Dusk Hole
+843	800	Noonless Road Wraith Den
 844	840	Lightless Deep
 845	844	Lightless Deep B1F
+846	806	Giratina's Reverse Wraith Den
+847	801	Slag Mesa Fernhole
 848	840	The Inverted Ward
+849	845	Lightless Deep Soot Cellar
 850	440	Mothwell
 851	850	Mothwell Pokémon Center
 852	420	The Throat
+853	840	Blindwater Fernhole
+854	841	Gloamwood Verge Rootway
+855	844	Lightless Deep Gutter Hole
+856	845	Lightless Deep Drain Den
+857	840	Blindwater Burrow
+858	841	Gloamwood Verge Fernhole
+859	844	Lightless Deep Rat Run
 860	0	The Gloamwood
 861	0	The Thornwar Marches
+862	845	Lightless Deep Sump
+863	840	Blindwater Grotto
 864	0	Wyrmscar Rift
 865	0	Wyrmscar Depths
+866	841	Gloamwood Verge Den
+867	844	Lightless Deep Rust Hollow
 868	0	The Rainbow Scar
+869	865	Wyrmscar Ash Hollow
 870	0	Thornwatch
 871	870	Thornwatch Pokémon Center
 872	0	The Wyrmspine
+873	861	Thornwar Marches Hollow
+874	864	Wyrmscar Rift Brand Den
 880	0	The Pilgrim Pass
 884	0	Sovereign's Ascent 1F
 885	0	Sovereign's Ascent 2F

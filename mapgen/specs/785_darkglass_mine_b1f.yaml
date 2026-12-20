@@ -2196,4 +2196,89 @@ events:
     move: fixed
     graphic: {sprite: Object ball, dir: down}
   story: errands
+- type: event
+  name: OA way in Darkglass Mine Bone Hole
+  at: [33, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Bone Hole: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
+        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 789\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
+- type: event
+  name: OA way in Darkglass Mine Sunken Cellar
+  at: [8, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Sunken Cellar: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\
+        \ rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 791\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
+- type: event
+  name: OA way in Darkglass Mine Glyph Hollow
+  at: [43, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Glyph Hollow: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\
+        \ rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 795\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
+- type: event
+  name: OA way in Darkglass Mine Sand Den 2
+  at: [7, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Sand Den 2: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\
+        \ rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 802\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
+- type: event
+  name: OA way in Darkglass Mine Glyph Hollow 3
+  at: [44, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Glyph Hollow 3: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\
+        \ rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 813\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
 raw: data/raw/785.npy

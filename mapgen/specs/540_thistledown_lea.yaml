@@ -377,3 +377,37 @@ events:
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
+- type: event
+  name: OA way in Thistledown Lea Burrow
+  at: [104, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Thistledown Lea Burrow: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
+        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 539\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: optional_areas
+- type: event
+  name: OA way in Thistledown Lea Hollow
+  at: [80, 24]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Thistledown Lea Hollow: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
+        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 537\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: optional_areas

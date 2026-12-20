@@ -324,3 +324,37 @@ events:
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
+- type: event
+  name: OA way in Marram Down Rootway
+  at: [60, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Marram Down Rootway: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n \
+        \ pbFadeOutIn do\n    $game_temp.player_new_map_id = 532\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: optional_areas
+- type: event
+  name: OA way in Marram Down Hollow
+  at: [62, 45]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Marram Down Hollow: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn\
+        \ do\n    $game_temp.player_new_map_id = 534\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n\
+        \    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: optional_areas

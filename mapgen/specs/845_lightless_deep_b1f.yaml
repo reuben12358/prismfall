@@ -395,4 +395,55 @@ events:
     move: fixed
     graphic: {sprite: Object ball, dir: down}
   story: errands
+- type: event
+  name: OA way in Lightless Deep Soot Cellar
+  at: [10, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Lightless Deep Soot Cellar: a grated drain big enough to walk into. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
+        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 849\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: optional_areas
+- type: event
+  name: OA way in Lightless Deep Drain Den
+  at: [29, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Lightless Deep Drain Den: a grated drain big enough to walk into. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
+        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 856\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: optional_areas
+- type: event
+  name: OA way in Lightless Deep Sump
+  at: [17, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Lightless Deep Sump: a grated drain big enough to walk into. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
+        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 862\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: optional_areas
 raw: data/raw/845.npy

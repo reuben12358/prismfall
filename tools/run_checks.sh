@@ -78,6 +78,7 @@ check pokemon_by_badge       300 "out of date" "$PY" -I tools/availability/by_ba
 check hub_spots              300 "OUT OF DATE" "$PY" -I tools/audit/hub_spots.py --check
 check extra_rooms            300 "[1-9][0-9]* failure" "$PY" -I tools/audit/extra_rooms.py
 # side content per chapter against Reborn / Rejuvenation (design/CONTENT_BY_CHAPTER.md): never below what we had
+check optional_areas         300 "[1-9][0-9]* failure" "$PY" -I tools/audit/optional_areas.py
 check content_by_chapter     900 "^BELOW BASELINE" env PRISM_RUN_DIR="$RUN_DIR" "$PY" -I tools/audit/content_by_chapter.py --check
 check break_hunt             300 "(^|[^0-9])[1-9][0-9]* finding" "$PY" -I tools/audit/break_hunt.py
 # every door as a pair: a way back, set down by the door you used, and somewhere to stand (design/DOORS.md)

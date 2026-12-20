@@ -105,8 +105,7 @@ events:
       - {se: Door exit}
       - Both spillway breakers are live — the heavy iron Turbine Hall shutter grinds open!
       - selfswitch: [A, true]
-      else: [The iron blast shutter sealing the Turbine Hall is dead cold. Flip both the West and East Spillway Breakers downstairs to power the unlock
-          relay.]
+      else: [The iron blast shutter sealing the Turbine Hall is dead cold. Flip both the West and East Spillway Breakers downstairs to power the unlock relay.]
   - cond: {self: A}
     graphic: {tile: 25938}
     trigger: action
@@ -116,8 +115,8 @@ events:
   name: Turbine Builder Plate
   at: [20, 12]
   post: false
-  text: 'BUILDER''S PLATE (riveted to the dead turbine): "VOLTAIC SLUICE No. 1 — FIRST LIGHT, AF 289 — DESIGN: I. LARCH, CHIEF ENGINEER." Scratched underneath,
-    very small, in no particular hand: SORRY.'
+  text: 'BUILDER''S PLATE (riveted to the dead turbine): "VOLTAIC SLUICE No. 1 — FIRST LIGHT, AF 289 — DESIGN: I. LARCH, CHIEF ENGINEER." Scratched underneath, very
+    small, in no particular hand: SORRY.'
 - type: sign
   name: Rook Clapperboard
   at: [13, 24]
@@ -127,8 +126,7 @@ events:
   name: Hydro Telemetry Screen
   at: [18, 3]
   post: false
-  text: 'A cracked Meridian telemetry screen still flickering on trickle current: ''SPILLWAY FLOW: STALLED — TURBINE HALL: ISOLATED — CAUTION: STRAY ROTOM
-    ACTIVITY.'''
+  text: 'A cracked Meridian telemetry screen still flickering on trickle current: ''SPILLWAY FLOW: STALLED — TURBINE HALL: ISOLATED — CAUTION: STRAY ROTOM ACTIVITY.'''
 - type: trainer
   at: [10, 22]
   sight: 4
@@ -164,3 +162,20 @@ events:
   item: QUICKBALL
   name: Hidden Quick Ball
   hidden: true
+- type: event
+  name: OA way in Voltaic Sluiceworks Burrow
+  at: [24, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Voltaic Sluiceworks Burrow: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
+        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 599\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: optional_areas

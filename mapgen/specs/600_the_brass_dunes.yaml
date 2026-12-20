@@ -37,341 +37,245 @@ tileset: 56
 events:
 - type: warp
   name: To Static Tunnels (604)
-  at:
-  - 24
-  - 21
-  to:
-    map: 604
-    x: 38
-    y: 20
-    dir: left
+  at: [24, 21]
+  to: {map: 604, x: 38, y: 20, dir: left}
   se: Door enter
   fixed: true
 - type: warp
   name: West to The Meridian Mainline
-  at:
-  - 0
-  - 34
-  to:
-    map: 612
-    x: 127
-    y: 35
-    dir: left
+  at: [0, 34]
+  to: {map: 612, x: 127, y: 35, dir: left}
   se: Door exit
   fixed: true
 - type: warp
   name: 'West to The Meridian Mainline '
-  at:
-  - 0
-  - 35
-  to:
-    map: 612
-    x: 127
-    y: 35
-    dir: left
+  at: [0, 35]
+  to: {map: 612, x: 127, y: 35, dir: left}
   se: Door exit
   fixed: true
 - type: warp
   name: 'West to The Meridian Mainline  '
-  at:
-  - 0
-  - 36
-  to:
-    map: 612
-    x: 127
-    y: 35
-    dir: left
+  at: [0, 36]
+  to: {map: 612, x: 127, y: 35, dir: left}
   se: Door exit
   fixed: true
 - type: warp
   name: 'West to The Meridian Mainline   '
-  at:
-  - 0
-  - 37
-  to:
-    map: 612
-    x: 127
-    y: 35
-    dir: left
+  at: [0, 37]
+  to: {map: 612, x: 127, y: 35, dir: left}
   se: Door exit
   fixed: true
 - type: warp
   name: East to Copperdune
-  at:
-  - 129
-  - 35
-  to:
-    map: 610
-    x: 1
-    y: 19
-    dir: right
+  at: [129, 35]
+  to: {map: 610, x: 1, y: 19, dir: right}
   se: Door exit
   fixed: true
 - type: warp
   name: 'East to Copperdune '
-  at:
-  - 129
-  - 36
-  to:
-    map: 610
-    x: 1
-    y: 19
-    dir: right
+  at: [129, 36]
+  to: {map: 610, x: 1, y: 19, dir: right}
   se: Door exit
   fixed: true
 - type: warp
   name: 'East to Copperdune  '
-  at:
-  - 129
-  - 37
-  to:
-    map: 610
-    x: 1
-    y: 19
-    dir: right
+  at: [129, 37]
+  to: {map: 610, x: 1, y: 19, dir: right}
   se: Door exit
   fixed: true
 - type: event
   name: North to The Highwold
-  at:
-  - 52
-  - 0
+  at: [52, 0]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map603.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y\
-          \ = 78\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 78\n  $game_temp.player_new_direction\
+          \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - North across the chalk rise lies the Highwold and Elowen's Crown Road. Wind-drifted scree has narrowed the pass above
-        the broken viaduct.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - North across the chalk rise lies the Highwold and Elowen's Crown Road. Wind-drifted scree has narrowed the pass above the broken viaduct.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
   name: 'North to The Highwold '
-  at:
-  - 53
-  - 0
+  at: [53, 0]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map603.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y\
-          \ = 78\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 78\n  $game_temp.player_new_direction\
+          \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - North across the chalk rise lies the Highwold and Elowen's Crown Road. Wind-drifted scree has narrowed the pass above
-        the broken viaduct.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - North across the chalk rise lies the Highwold and Elowen's Crown Road. Wind-drifted scree has narrowed the pass above the broken viaduct.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
   name: 'North to The Highwold  '
-  at:
-  - 54
-  - 0
+  at: [54, 0]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map603.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y\
-          \ = 78\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 78\n  $game_temp.player_new_direction\
+          \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - North across the chalk rise lies the Highwold and Elowen's Crown Road. Wind-drifted scree has narrowed the pass above
-        the broken viaduct.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - North across the chalk rise lies the Highwold and Elowen's Crown Road. Wind-drifted scree has narrowed the pass above the broken viaduct.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
   name: 'North to The Highwold   '
-  at:
-  - 55
-  - 0
+  at: [55, 0]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map603.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y\
-          \ = 78\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 78\n  $game_temp.player_new_direction\
+          \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - script: pbSEPlay("Anim/Wind1", 65, 95) rescue nil
-      - North across the chalk rise lies the Highwold and Elowen's Crown Road. Wind-drifted scree has narrowed the pass above
-        the broken viaduct.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - North across the chalk rise lies the Highwold and Elowen's Crown Road. Wind-drifted scree has narrowed the pass above the broken viaduct.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: sign
   name: Engine Progress
-  at:
-  - 67
-  - 33
+  at: [67, 33]
   post: false
-  text: MERIDIAN LOCOMOTIVE 'PROGRESS' — Brass boiler buried axle-deep where the viaduct simply ended in drifting gold sand.
-    Three times Zenith laid rails to Duneholt; three times the dunes kept them.
+  text: MERIDIAN LOCOMOTIVE 'PROGRESS' — Brass boiler buried axle-deep where the viaduct simply ended in drifting gold sand. Three times Zenith laid rails to Duneholt;
+    three times the dunes kept them.
   fixed: true
 - type: event
   name: Buried Dining Car Hatch
-  at:
-  - 76
-  - 33
+  at: [76, 33]
   pages:
   - trigger: action
     commands:
-    - script: "if (pfm_get(:brass_dining_car) rescue false)\n  pbMessage(_INTL(\"Through the sand-choked carriage door you\
-        \ see brass teacups still stacked in mahogany racks — Lumen luxury, preserved dry beneath the Brass Dunes.\"))\nelse\n\
-        \  pbMessage(_INTL(\"Coupled half-buried behind Engine Progress sits a weathered timber carriage stamped: ZENITH EXPRESS\
-        \ — FIRST CLASS DINING CAR.\"))\n  pbSEPlay(\"Mining reveal\", 90, 100)\n  pbMessage(_INTL(\"You pry the brass carriage\
-        \ hatch open! Inside, untouched velvet booths gleam in the dust — and a sealed traveller's satchel holds fine golden\
-        \ Soft Sand!\"))\n  pbReceiveItem(:SOFTSAND, 1)\n  pbReceiveItem(:FRESHWATER, 1)\n  pfm_set(:brass_dining_car, true)\
-        \ rescue nil\nend"
+    - {script: "if (pfm_get(:brass_dining_car) rescue false)\n  pbMessage(_INTL(\"Through the sand-choked carriage door you see brass teacups still stacked in mahogany\
+        \ racks — Lumen luxury, preserved dry beneath the Brass Dunes.\"))\nelse\n  pbMessage(_INTL(\"Coupled half-buried behind Engine Progress sits a weathered\
+        \ timber carriage stamped: ZENITH EXPRESS — FIRST CLASS DINING CAR.\"))\n  pbSEPlay(\"Mining reveal\", 90, 100)\n  pbMessage(_INTL(\"You pry the brass carriage\
+        \ hatch open! Inside, untouched velvet booths gleam in the dust — and a sealed traveller's satchel holds fine golden Soft Sand!\"))\n  pbReceiveItem(:SOFTSAND,\
+        \ 1)\n  pbReceiveItem(:FRESHWATER, 1)\n  pfm_set(:brass_dining_car, true) rescue nil\nend"}
   fixed: true
 - type: sign
   name: Brass Dunes Road Sign
-  at:
-  - 10
-  - 34
+  at: [10, 34]
   post: false
-  text: THE BRASS DUNES — ← The Meridian Mainline · ↑ The Highwold (Elowen) · → Copperdune & The Rib Road (Ossaria). The railway
-    ends here. Ask the sand why.
+  text: THE BRASS DUNES — ← The Meridian Mainline · ↑ The Highwold (Elowen) · → Copperdune & The Rib Road (Ossaria). The railway ends here. Ask the sand why.
   fixed: true
 - type: sign
   name: Copperdune Approach Sign
-  at:
-  - 120
-  - 34
+  at: [120, 34]
   post: false
-  text: EAST TO COPPERDUNE — Rail-junction caravanserai & Pokémon Center straight ahead. Trade in fossils, copper, and Zenith
-    coal.
+  text: EAST TO COPPERDUNE — Rail-junction caravanserai & Pokémon Center straight ahead. Trade in fossils, copper, and Zenith coal.
   fixed: true
 - type: event
   name: Rail Ganger
-  at:
-  - 63
-  - 34
+  at: [63, 34]
   pages:
-  - graphic:
-      sprite: trainer_FOREMAN
-      dir: right
+  - graphic: {sprite: trainer_FOREMAN, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - They laid it to Duneholt. Three times.
-    - The sand moved the dunes over it three times.
-    - Meridian says they'll lay it a fourth. The sand says nothing. The sand doesn't have to.
+    commands: [They laid it to Duneholt. Three times., The sand moved the dunes over it three times., Meridian says they'll lay it a fourth. The sand says nothing.
+        The sand doesn't have to.]
   fixed: true
 - type: event
   name: Oasis Drover
-  at:
-  - 48
-  - 57
+  at: [48, 57]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: up
+  - graphic: {sprite: NPC 25, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - 'Oasis Drover: Rest your team''s feet at the desert spring before pushing into Copperdune — the eastern sand gets twice
-      as hot after noon!'
+    commands: ['Oasis Drover: Rest your team''s feet at the desert spring before pushing into Copperdune — the eastern sand gets twice as hot after noon!']
   fixed: true
 - type: trainer
   name: Trainer(4)
-  at:
-  - 66
-  - 42
+  at: [66, 42]
   sight: 4
   dir: down
   sprite: trainer_RUINMANIAC
-  trainer:
-  - RUINMANIAC
-  - Hadrian
-  intro: 'Ruin Maniac Hadrian: Half Zenith iron, half Ossarian bone — you''re standing right on the seam where empire meets
-    the sand!'
+  trainer: [RUINMANIAC, Hadrian]
+  intro: 'Ruin Maniac Hadrian: Half Zenith iron, half Ossarian bone — you''re standing right on the seam where empire meets the sand!'
   after: 'Ruin Maniac Hadrian: The rails end where the sand starts. Everything does.'
-  rules:
-  - setBattleRule("field", :DESERT)
+  rules: ['setBattleRule("field", :DESERT)']
   fixed: true
 - type: trainer
   name: Trainer(4)
-  at:
-  - 46
-  - 47
+  at: [46, 47]
   sight: 4
   dir: right
   sprite: trainer_CAMPER
-  trainer:
-  - CAMPER
-  - Idris
+  trainer: [CAMPER, Idris]
   intro: 'Camper Idris: Pitched my tent right beside the Brass Dunes oasis — fancy a warm-up battle before the tea boils?'
   after: 'Camper Idris: Sand in the kettle, sand in the tent. Sand in my eyes just now.'
-  rules:
-  - setBattleRule("field", :DESERT)
+  rules: ['setBattleRule("field", :DESERT)']
   fixed: true
 - type: trainer
   name: Trainer(4)
-  at:
-  - 98
-  - 33
+  at: [98, 33]
   sight: 4
   dir: down
   sprite: trainer_POKEMONRANGER_F
-  trainer:
-  - POKEMONRANGER_F
-  - Maren
-  intro: 'Pokémon Ranger Maren: Elowen''s heather ends behind you and Ossaria''s dunes open ahead — prove your team is ready
-    for the desert!'
+  trainer: [POKEMONRANGER_F, Maren]
+  intro: 'Pokémon Ranger Maren: Elowen''s heather ends behind you and Ossaria''s dunes open ahead — prove your team is ready for the desert!'
   after: 'Pokémon Ranger Maren: Green on one side, gold on the other. I guard the seam.'
-  rules:
-  - setBattleRule("field", :DESERT)
+  rules: ['setBattleRule("field", :DESERT)']
   fixed: true
 - type: item
-  at:
-  - 97
-  - 15
+  at: [97, 15]
   item: SMOOTHROCK
   fixed: true
   name: Survey Mesa Smooth Rock
 - type: item
-  at:
-  - 101
-  - 53
+  at: [101, 53]
   item: RAREBONE
   fixed: true
   name: Fossil Ridge Rare Bone
 - type: item
-  at:
-  - 24
-  - 54
+  at: [24, 54]
   item: ULTRABALL
   fixed: true
   name: SW Dune Ultra Ball
 - type: item
-  at:
-  - 66
-  - 20
+  at: [66, 20]
   item: HYPERPOTION
   fixed: true
   name: Viaduct Hyper Potion
 - type: item
-  at:
-  - 50
-  - 57
+  at: [50, 57]
   item: HEATROCK
   hidden: true
   name: HiddenItem (oasis rim)
   fixed: true
 - type: item
-  at:
-  - 85
-  - 29
+  at: [85, 29]
   item: STARPIECE
   hidden: true
   name: HiddenItem (viaduct drift)
   fixed: true
+- type: event
+  name: OA way in Brass Dunes Rootway
+  at: [11, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Brass Dunes Rootway: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n \
+        \ pbFadeOutIn do\n    $game_temp.player_new_map_id = 616\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: optional_areas

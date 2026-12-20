@@ -215,6 +215,20 @@ MapPosition = 0,6,18
 BattleBack = water
 SnapEdges = true
 #-------------------------------
+[156]   # Saltmere Tidal Sea-Cave Fernhole
+Name = Saltmere Tidal Sea-Cave Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[157]   # Saltmere Sea-Cave Fernhole
+Name = Saltmere Sea-Cave Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [160]   # Ebbmouth
 Name = Ebbmouth
 Outdoor = true
@@ -1590,6 +1604,41 @@ ShowArea = true
 Bicycle = true
 MapPosition = 0,14,9
 #-------------------------------
+[515]   # Gossamer Wood Grotto
+Name = Gossamer Wood Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[516]   # Gossamer Wood Fernhole
+Name = Gossamer Wood Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[517]   # Windfall Row Hollow
+Name = Windfall Row Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[518]   # Ferrymen's Mile Grotto
+Name = Ferrymen's Mile Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[519]   # Windfall Row Burrow
+Name = Windfall Row Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [520]   # The Ferrymen's Mile
 Name = The Ferrymen's Mile
 Outdoor = true
@@ -1671,6 +1720,62 @@ MapPosition = 0,8,15
 BattleBack = indoor1
 SnapEdges = true
 #-------------------------------
+[532]   # Marram Down Rootway
+Name = Marram Down Rootway
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[533]   # Lacecliff Walk Rootway
+Name = Lacecliff Walk Rootway
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[534]   # Marram Down Hollow
+Name = Marram Down Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[535]   # Brinecut Mine Den
+Name = Brinecut Mine Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[536]   # Grey Saltings Den
+Name = Grey Saltings Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[537]   # Thistledown Lea Hollow
+Name = Thistledown Lea Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[538]   # Grey Saltings Rootway
+Name = Grey Saltings Rootway
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[539]   # Thistledown Lea Burrow
+Name = Thistledown Lea Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [540]   # Thistledown Lea
 Name = Thistledown Lea
 Outdoor = true
@@ -1684,6 +1789,13 @@ Outdoor = true
 ShowArea = true
 BattleBack = field
 MapPosition = 0,6,17
+#-------------------------------
+[543]   # Thistledown Manor Fernhole
+Name = Thistledown Manor Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [544]   # Brinecut Mine 1F
 Name = Brinecut Mine
@@ -1706,12 +1818,82 @@ MapPosition = 0,9,14
 Name = Thistledown Manor - Attic
 MapPosition = 0,9,14
 #-------------------------------
+[549]   # Brinecut Mine Hollow
+Name = Brinecut Mine Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[550]   # Brinecut Mine Grotto
+Name = Brinecut Mine Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[551]   # Dyers' Ford Burrow
+Name = Dyers' Ford Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [552]   # The Dyers' Ford
 Name = The Dyers' Ford
 Outdoor = true
 ShowArea = true
 BattleBack = field
 MapPosition = 0,8,15
+#-------------------------------
+[553]   # Thistledown Manor Grotto
+Name = Thistledown Manor Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[554]   # Brinecut Mine Fernhole
+Name = Brinecut Mine Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[555]   # Dyers' Ford Den
+Name = Dyers' Ford Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[556]   # Spinners' Rise Fernhole
+Name = Spinners' Rise Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[557]   # Gullcry Cliffs Ice Hole
+Name = Gullcry Cliffs Ice Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[558]   # Gullcry Caves Ice Hole
+Name = Gullcry Caves Ice Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[559]   # Rimewood Burrow
+Name = Rimewood Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [560]   # Frostflat Causeway
 Name = Frostflat Causeway
@@ -1763,6 +1945,13 @@ Outdoor = true
 ShowArea = true
 BattleBack = field
 MapPosition = 0,10,12
+#-------------------------------
+[567]   # Gullcry Caves Icefall
+Name = Gullcry Caves Icefall
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [568]   # The Rehearsal
 Name = The Rehearsal
@@ -1862,6 +2051,13 @@ Name = Lumen West Gate
 MapPosition = 0,14,14
 SnapEdges = true
 #-------------------------------
+[583]   # Frostwick Pass Fernhole
+Name = Frostwick Pass Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [584]   # Voltaic Sluiceworks
 Name = Voltaic Sluiceworks
 MapPosition = 0,4,6
@@ -1874,12 +2070,33 @@ MapPosition = 0,4,6
 BattleBack = indoor3
 SnapEdges = true
 #-------------------------------
+[586]   # Rimewood Path Burrow
+Name = Rimewood Path Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[587]   # Icefall Locks Burrow
+Name = Icefall Locks Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [588]   # Ebb Hollow
 Name = Ebb Hollow
 Outdoor = true
 ShowArea = true
 MapPosition = 0,4,8
 BattleBack = water
+#-------------------------------
+[589]   # Reedholms Drift Hollow
+Name = Reedholms Drift Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [590]   # Brassfall
 Name = Brassfall
@@ -1926,6 +2143,27 @@ BattleBack = field
 Name = Brassfall
 MapPosition = 0,7,7
 BattleBack = indoor1
+#-------------------------------
+[597]   # Arc-Lamp Mile Den
+Name = Arc-Lamp Mile Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[598]   # Sluiceworks Turbine Hall Burrow
+Name = Sluiceworks Turbine Hall Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[599]   # Voltaic Sluiceworks Burrow
+Name = Voltaic Sluiceworks Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [600]   # The Brass Dunes
 Name = The Brass Dunes
@@ -1983,12 +2221,26 @@ ShowArea = true
 SnapEdges = true
 MapPosition = 0,15,4
 #-------------------------------
+[607]   # Icefall Locks Den
+Name = Icefall Locks Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [608]   # The Lowlight (Shattered)
 Name = The Lowlight
 Outdoor = true
 ShowArea = true
 SnapEdges = true
 MapPosition = 0,16,16
+#-------------------------------
+[609]   # Rib Road Dune Grotto
+Name = Rib Road Dune Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [610]   # Copperdune
 Name = Copperdune
@@ -2021,6 +2273,48 @@ Bicycle = true
 BattleBack = desert
 MapPosition = 0,16,3
 #-------------------------------
+[614]   # Static Tunnels Rootway
+Name = Static Tunnels Rootway
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[615]   # Static Tunnels Grotto
+Name = Static Tunnels Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[616]   # Brass Dunes Rootway
+Name = Brass Dunes Rootway
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[617]   # Rib Road Sunken Cellar
+Name = Rib Road Sunken Cellar
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[618]   # Static Tunnels Den
+Name = Static Tunnels Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[619]   # Static Tunnels Hollow
+Name = Static Tunnels Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [620]   # The Marrow Road
 Name = The Marrow Road
 Outdoor = true
@@ -2037,6 +2331,20 @@ Bicycle = true
 MapPosition = 0,19,5
 BattleBack = rocky
 #-------------------------------
+[622]   # Marrow Road Sunken Cellar
+Name = Marrow Road Sunken Cellar
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[623]   # Leach Canyons Burrow
+Name = Leach Canyons Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [624]   # Ossuary of Dunes
 Name = Ossuary of Dunes
 Outdoor = false
@@ -2051,12 +2359,33 @@ ShowArea = true
 BattleBack = cave1
 MapPosition = 0,16,5
 #-------------------------------
+[626]   # Ossuary of Dunes Glyph Hollow
+Name = Ossuary of Dunes Glyph Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[627]   # Marrow Road Bone Hole
+Name = Marrow Road Bone Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [628]   # Sinkfield
 Name = Sinkfield
 Outdoor = true
 ShowArea = true
 BattleBack = desert
 MapPosition = 0,18,3
+#-------------------------------
+[629]   # Leach Canyons Rootway
+Name = Leach Canyons Rootway
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [630]   # Charwell
 Name = Charwell
@@ -2106,6 +2435,34 @@ MapPosition = 0,19,8
 BattleBack = mountain
 SnapEdges = true
 #-------------------------------
+[636]   # Ossuary of Dunes Dune Grotto
+Name = Ossuary of Dunes Dune Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[637]   # Marrow Road Sand Den
+Name = Marrow Road Sand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[638]   # Leach Canyons Fernhole
+Name = Leach Canyons Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[639]   # Leechman's Walk Sump
+Name = Leechman's Walk Sump
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [640]   # Leechman's Walk
 Name = Leechman's Walk
 ShowArea = true
@@ -2121,6 +2478,20 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,22,10
 BattleBack = water
+#-------------------------------
+[642]   # Lake Sallow Burrow
+Name = Lake Sallow Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[643]   # Miasma Caverns Soot Cellar
+Name = Miasma Caverns Soot Cellar
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [644]   # Miasma Caverns
 Name = Miasma Caverns
@@ -2138,6 +2509,20 @@ Bicycle = false
 MapPosition = 0,22,13
 BattleBack = cave1
 #-------------------------------
+[646]   # Miasma Caverns Rust Hollow
+Name = Miasma Caverns Rust Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[647]   # Lake Sallow Den
+Name = Lake Sallow Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [648]   # The Weeping Fen
 Name = The Weeping Fen
 ShowArea = true
@@ -2145,6 +2530,13 @@ Outdoor = true
 Bicycle = false
 MapPosition = 0,19,12
 BattleBack = marsh
+#-------------------------------
+[649]   # Miasma Caverns Sump
+Name = Miasma Caverns Sump
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [650]   # Scaldwater
 Name = Scaldwater
@@ -2168,6 +2560,41 @@ Bicycle = true
 MapPosition = 0,24,9
 BattleBack = volcano
 #-------------------------------
+[653]   # Leechman's Walk Rat Run
+Name = Leechman's Walk Rat Run
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[654]   # Miasma Caverns Gutter Hole
+Name = Miasma Caverns Gutter Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[655]   # Lake Sallow Grotto
+Name = Lake Sallow Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[656]   # Ironway Grotto
+Name = Ironway Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[657]   # Petrified Ashwood Sunken Cellar
+Name = Petrified Ashwood Sunken Cellar
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [658]   # Lantern Isle
 Name = Lantern Isle
 ShowArea = true
@@ -2175,6 +2602,13 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,22,11
 BattleBack = beach
+#-------------------------------
+[659]   # Cinderhorn Ember Den
+Name = Cinderhorn Ember Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [660]   # The Ashmarch
 Name = The Ashmarch
@@ -2232,12 +2666,26 @@ Bicycle = true
 MapPosition = 0,25,10
 BattleBack = volcano
 #-------------------------------
+[667]   # Cinderhorn Slag Grotto
+Name = Cinderhorn Slag Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [668]   # Emberfall
 Name = Emberfall
 ShowArea = true
 Outdoor = true
 MapPosition = 0,25,7
 BattleBack = volcano
+#-------------------------------
+[669]   # Cinderhorn Caldera Brand Den
+Name = Cinderhorn Caldera Brand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [670]   # Glasswake
 Name = Glasswake
@@ -2269,6 +2717,48 @@ Bicycle = true
 MapPosition = 0,24,3
 BattleBack = volcano
 #-------------------------------
+[674]   # Cinderglass Barrens Dune Grotto
+Name = Cinderglass Barrens Dune Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[675]   # Ashmarch Brand Den
+Name = Ashmarch Brand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[676]   # Cinderhorn Brand Den
+Name = Cinderhorn Brand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[677]   # Royal Chase Rootway
+Name = Royal Chase Rootway
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[678]   # Prism Falls Hollow
+Name = Prism Falls Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[679]   # Rootdeep Hollow
+Name = Rootdeep Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [680]   # The Rootdeep
 Name = The Rootdeep
 ShowArea = true
@@ -2293,6 +2783,13 @@ Bicycle = true
 MapPosition = 0,8,11
 BattleBack = forest
 #-------------------------------
+[683]   # Grudgestone Quarry Drain Den
+Name = Grudgestone Quarry Drain Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [684]   # Grudgestone Quarry
 Name = Grudgestone Quarry
 ShowArea = true
@@ -2309,6 +2806,20 @@ Bicycle = false
 MapPosition = 0,15,14
 BattleBack = cave1
 #-------------------------------
+[686]   # Grudgestone Quarry Sump
+Name = Grudgestone Quarry Sump
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[687]   # Grudgestone Quarry Rat Run
+Name = Grudgestone Quarry Rat Run
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [688]   # Echo Coliseum
 Name = Echo Coliseum
 ShowArea = true
@@ -2316,6 +2827,13 @@ Outdoor = true
 Bicycle = false
 MapPosition = 0,17,14
 BattleBack = rocky
+#-------------------------------
+[689]   # Hoarwood Burrow
+Name = Hoarwood Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [690]   # Lanternroot
 Name = Lanternroot
@@ -2347,6 +2865,34 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,10,11
 BattleBack = forest
+#-------------------------------
+[694]   # Gossamer Heartwood Burrow
+Name = Gossamer Heartwood Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[695]   # Hart's Run Burrow
+Name = Hart's Run Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[696]   # Hoarwood Rootway
+Name = Hoarwood Rootway
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[697]   # Gossamer Heartwood Rootway
+Name = Gossamer Heartwood Rootway
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [698]   # Hollow Sanctuary
 Name = Hollow Sanctuary
@@ -2380,6 +2926,13 @@ Bicycle = true
 MapPosition = 0,6,9
 BattleBack = snow
 #-------------------------------
+[702]   # Hart's Run Fernhole
+Name = Hart's Run Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [703]   # Gossamer Heartwood
 Name = Gossamer Heartwood
 ShowArea = true
@@ -2404,6 +2957,20 @@ Bicycle = true
 MapPosition = 0,5,5
 BattleBack = snow
 #-------------------------------
+[706]   # Frostfang Pass Icefall
+Name = Frostfang Pass Icefall
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[707]   # Frostfang Pass Ice Hole
+Name = Frostfang Pass Ice Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [708]   # The Bride Grove
 Name = The Bride Grove
 ShowArea = true
@@ -2411,6 +2978,13 @@ Outdoor = true
 Bicycle = false
 MapPosition = 0,8,10
 BattleBack = forest
+#-------------------------------
+[709]   # Frostfang Pass Drift Hollow
+Name = Frostfang Pass Drift Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [710]   # Snowbriar
 Name = Snowbriar
@@ -2435,6 +3009,20 @@ Bicycle = true
 MapPosition = 0,4,4
 BattleBack = snow
 #-------------------------------
+[713]   # Frostfang Pass Rime Grotto
+Name = Frostfang Pass Rime Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[714]   # Frostfang Pass Frost Den
+Name = Frostfang Pass Frost Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [720]   # The Thane's Sled-Road
 Name = The Thane's Sled-Road
 ShowArea = true
@@ -2450,6 +3038,13 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,6,2
 BattleBack = snow
+#-------------------------------
+[722]   # Cloudstair Cable Cut
+Name = Cloudstair Cable Cut
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [723]   # Ebbmouth Sea Grotto
 Name = Ebbmouth Sea Grotto
@@ -2522,6 +3117,48 @@ MapPosition = 0,12,7
 BattleBack = sky
 SnapEdges = true
 #-------------------------------
+[734]   # Antumbra Threshold Den
+Name = Antumbra Threshold Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[735]   # Stormwatch Spire Relay Pit
+Name = Stormwatch Spire Relay Pit
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[736]   # Stormwatch Spire Cable Cut
+Name = Stormwatch Spire Cable Cut
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[737]   # Wired Wood Hollow
+Name = Wired Wood Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[738]   # Conductors' Causeway Spark Hollow
+Name = Conductors' Causeway Spark Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[739]   # Antumbra Threshold Grotto
+Name = Antumbra Threshold Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [740]   # Conductors' Causeway
 Name = Conductors' Causeway
 ShowArea = true
@@ -2575,12 +3212,26 @@ Weather = Storm,45
 MapPosition = 0,19,13
 BattleBack = city
 #-------------------------------
+[747]   # Stormwatch Spire Bolt Hole
+Name = Stormwatch Spire Bolt Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [748]   # The Shattered Sky
 Name = The Shattered Sky
 ShowArea = true
 Outdoor = true
 MapPosition = 0,18,14
 BattleBack = city
+#-------------------------------
+[749]   # Stormwatch Spire Wire Den
+Name = Stormwatch Spire Wire Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [750]   # Verdigris
 Name = Verdigris
@@ -2634,6 +3285,27 @@ Bicycle = true
 MapPosition = 0,12,7
 BattleBack = field
 #-------------------------------
+[757]   # Spinefall Gorge Tomb Cut
+Name = Spinefall Gorge Tomb Cut
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[758]   # Obsidian Barrows Dune Grotto
+Name = Obsidian Barrows Dune Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[759]   # Obsidian Barrows Sand Den
+Name = Obsidian Barrows Sand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [760]   # The Obsidian Barrows
 Name = The Obsidian Barrows
 ShowArea = true
@@ -2649,6 +3321,20 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,22,4
 BattleBack = rocky
+#-------------------------------
+[762]   # Spinefall Gorge Glyph Hollow
+Name = Spinefall Gorge Glyph Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[763]   # Geode Hollow Glyph Hollow
+Name = Geode Hollow Glyph Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [764]   # Geode Hollow
 Name = Geode Hollow
@@ -2666,12 +3352,33 @@ Bicycle = false
 MapPosition = 0,22,5
 BattleBack = cave1
 #-------------------------------
+[766]   # Geode Hollow Sand Den
+Name = Geode Hollow Sand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[767]   # Geode Hollow Sunken Cellar
+Name = Geode Hollow Sunken Cellar
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [768]   # The Dreaming Quarter
 Name = The Dreaming Quarter
 ShowArea = true
 Outdoor = true
 MapPosition = 0,29,16
 BattleBack = city
+#-------------------------------
+[769]   # Geode Hollow Dune Grotto
+Name = Geode Hollow Dune Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [770]   # Vigil
 Name = Vigil
@@ -2703,6 +3410,48 @@ Bicycle = true
 MapPosition = 0,21,3
 BattleBack = rocky
 #-------------------------------
+[774]   # Hindmoor Shade Grotto
+Name = Hindmoor Shade Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[775]   # Duneholt Undersands Tomb Cut
+Name = Duneholt Undersands Tomb Cut
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[776]   # Jawbone Ridge Tomb Cut
+Name = Jawbone Ridge Tomb Cut
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[777]   # Darkglass Mine Tomb Cut
+Name = Darkglass Mine Tomb Cut
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[778]   # Hindmoor Mirror Den
+Name = Hindmoor Mirror Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[779]   # Jawbone Ridge Sand Den
+Name = Jawbone Ridge Sand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [780]   # The Jawbone Ridge
 Name = The Jawbone Ridge
 ShowArea = true
@@ -2718,6 +3467,13 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,25,17
 BattleBack = city
+#-------------------------------
+[782]   # Hindmoor Veil Hollow
+Name = Hindmoor Veil Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [783]   # Duneholt Undersands
 Name = Duneholt Undersands
@@ -2743,6 +3499,20 @@ Bicycle = false
 MapPosition = 0,19,2
 BattleBack = cave1
 #-------------------------------
+[786]   # Darkglass Mine Dune Grotto
+Name = Darkglass Mine Dune Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[787]   # Duneholt Undersands Sand Den
+Name = Duneholt Undersands Sand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [788]   # Stonesleep
 Name = Stonesleep
 ShowArea = true
@@ -2751,6 +3521,13 @@ Bicycle = true
 MapPosition = 0,18,2
 BattleBack = rocky
 #-------------------------------
+[789]   # Darkglass Mine Bone Hole
+Name = Darkglass Mine Bone Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [790]   # Downflame Road
 Name = Downflame Road
 ShowArea = true
@@ -2758,6 +3535,69 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,26,18
 BattleBack = city
+#-------------------------------
+[791]   # Darkglass Mine Sunken Cellar
+Name = Darkglass Mine Sunken Cellar
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[792]   # Darkglass Mine Sand Den
+Name = Darkglass Mine Sand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[793]   # Jawbone Ridge Glyph Hollow
+Name = Jawbone Ridge Glyph Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[794]   # Duneholt Undersands Glyph Hollow
+Name = Duneholt Undersands Glyph Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[795]   # Darkglass Mine Glyph Hollow
+Name = Darkglass Mine Glyph Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[796]   # Hindmoor Gloam Cut
+Name = Hindmoor Gloam Cut
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[797]   # Darkglass Mine Bone Hole 2
+Name = Darkglass Mine Bone Hole 2
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[798]   # Jawbone Ridge Dune Grotto
+Name = Jawbone Ridge Dune Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[799]   # Duneholt Undersands Sunken Cellar
+Name = Duneholt Undersands Sunken Cellar
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [800]   # The Noonless Road
 Name = The Noonless Road
@@ -2774,6 +3614,20 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,21,14
 BattleBack = rocky
+#-------------------------------
+[802]   # Darkglass Mine Sand Den 2
+Name = Darkglass Mine Sand Den 2
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[803]   # Hindmoor Dusk Hole
+Name = Hindmoor Dusk Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [804]   # Barrow of the Wardens
 Name = Barrow of the Wardens
@@ -2795,12 +3649,26 @@ ShowArea = true
 MapPosition = 0,29,19
 BattleBack = cave1
 #-------------------------------
+[807]   # Darkglass Mine Glyph Hollow 2
+Name = Darkglass Mine Glyph Hollow 2
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [808]   # The Hush
 Name = The Hush
 ShowArea = true
 Outdoor = true
 MapPosition = 0,26,19
 BattleBack = forest
+#-------------------------------
+[809]   # Jawbone Ridge Sunken Cellar
+Name = Jawbone Ridge Sunken Cellar
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [810]   # The Dry Tide
 Name = The Dry Tide
@@ -2817,6 +3685,62 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,20,14
 BattleBack = city
+#-------------------------------
+[812]   # Duneholt Undersands Dune Grotto
+Name = Duneholt Undersands Dune Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[813]   # Darkglass Mine Glyph Hollow 3
+Name = Darkglass Mine Glyph Hollow 3
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[814]   # Hindmoor Wraith Den
+Name = Hindmoor Wraith Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[815]   # Darkglass Mine Sunken Cellar 2
+Name = Darkglass Mine Sunken Cellar 2
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[816]   # Giratina's Reverse Dusk Hole
+Name = Giratina's Reverse Dusk Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[817]   # Slag Mesa Burrow
+Name = Slag Mesa Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[818]   # Barrow Sanctum Veil Hollow
+Name = Barrow Sanctum Veil Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[819]   # Barrow of the Wardens Shade Grotto
+Name = Barrow of the Wardens Shade Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [820]   # The Hanging Stair
 Name = The Hanging Stair
@@ -2838,6 +3762,13 @@ ShowArea = true
 Underwater = true
 MapPosition = 0,17,19
 #-------------------------------
+[823]   # Noonless Road Mirror Den
+Name = Noonless Road Mirror Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [824]   # Aurelia - Drowned Spires
 Name = Aurelia - Drowned Spires
 ShowArea = true
@@ -2854,11 +3785,25 @@ Name = Aurelia - Gilded Throne Vault
 ShowArea = true
 MapPosition = 0,16,19
 #-------------------------------
+[827]   # Giratina's Reverse Shade Grotto
+Name = Giratina's Reverse Shade Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [828]   # Ironbloom
 Name = Ironbloom
 ShowArea = true
 Outdoor = true
 MapPosition = 0,21,16
+#-------------------------------
+[829]   # Slag Mesa Grotto
+Name = Slag Mesa Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [830]   # Midstair
 Name = Midstair
@@ -2880,12 +3825,54 @@ Outdoor = true
 Weather = Storm,40
 MapPosition = 0,20,16
 #-------------------------------
+[833]   # Barrow Sanctum Gloam Cut
+Name = Barrow Sanctum Gloam Cut
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[834]   # Barrow of the Wardens Mirror Den
+Name = Barrow of the Wardens Mirror Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[835]   # Noonless Road Shade Grotto
+Name = Noonless Road Shade Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[836]   # Giratina's Reverse Gloam Cut
+Name = Giratina's Reverse Gloam Cut
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[837]   # Slag Mesa Den
+Name = Slag Mesa Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [838]   # Accord Archive
 Name = Accord Archive
 ShowArea = true
 SnapEdges = true
 MapPosition = 0,14,10
 BattleBack = indoor3
+#-------------------------------
+[839]   # Barrow Sanctum Wraith Den
+Name = Barrow Sanctum Wraith Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [840]   # The Blindwater
 Name = The Blindwater
@@ -2903,6 +3890,20 @@ Bicycle = true
 MapPosition = 0,21,17
 BattleBack = forest
 #-------------------------------
+[842]   # Barrow of the Wardens Dusk Hole
+Name = Barrow of the Wardens Dusk Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[843]   # Noonless Road Wraith Den
+Name = Noonless Road Wraith Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [844]   # Lightless Deep
 Name = Lightless Deep
 ShowArea = true
@@ -2919,6 +3920,20 @@ Bicycle = false
 MapPosition = 0,20,17
 BattleBack = cave
 #-------------------------------
+[846]   # Giratina's Reverse Wraith Den
+Name = Giratina's Reverse Wraith Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[847]   # Slag Mesa Fernhole
+Name = Slag Mesa Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [848]   # The Inverted Ward
 Name = The Inverted Ward
 ShowArea = true
@@ -2926,6 +3941,13 @@ Outdoor = false
 Bicycle = false
 MapPosition = 0,18,17
 BattleBack = indoorc
+#-------------------------------
+[849]   # Lightless Deep Soot Cellar
+Name = Lightless Deep Soot Cellar
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [850]   # Mothwell
 Name = Mothwell
@@ -2950,6 +3972,55 @@ DarkMap = false
 MapPosition = 0,17,18
 BattleBack = cave
 #-------------------------------
+[853]   # Blindwater Fernhole
+Name = Blindwater Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[854]   # Gloamwood Verge Rootway
+Name = Gloamwood Verge Rootway
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[855]   # Lightless Deep Gutter Hole
+Name = Lightless Deep Gutter Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[856]   # Lightless Deep Drain Den
+Name = Lightless Deep Drain Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[857]   # Blindwater Burrow
+Name = Blindwater Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[858]   # Gloamwood Verge Fernhole
+Name = Gloamwood Verge Fernhole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[859]   # Lightless Deep Rat Run
+Name = Lightless Deep Rat Run
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [860]   # The Gloamwood
 Name = The Gloamwood
 Outdoor = true
@@ -2966,6 +4037,20 @@ Bicycle = true
 MapPosition = 0,23,16
 BattleBack = mountain
 #-------------------------------
+[862]   # Lightless Deep Sump
+Name = Lightless Deep Sump
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[863]   # Blindwater Grotto
+Name = Blindwater Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [864]   # Wyrmscar Rift
 Name = Wyrmscar Rift
 ShowArea = true
@@ -2980,6 +4065,20 @@ Bicycle = false
 MapPosition = 0,25,14
 BattleBack = cave1
 #-------------------------------
+[866]   # Gloamwood Verge Den
+Name = Gloamwood Verge Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[867]   # Lightless Deep Rust Hollow
+Name = Lightless Deep Rust Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [868]   # The Rainbow Scar
 Name = The Rainbow Scar
 Outdoor = true
@@ -2987,6 +4086,13 @@ ShowArea = true
 Bicycle = true
 MapPosition = 0,22,18
 BattleBack = distorted
+#-------------------------------
+[869]   # Wyrmscar Ash Hollow
+Name = Wyrmscar Ash Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [870]   # Thornwatch
 Name = Thornwatch
@@ -3010,6 +4116,20 @@ ShowArea = true
 Bicycle = true
 MapPosition = 0,24,14
 BattleBack = mountain
+#-------------------------------
+[873]   # Thornwar Marches Hollow
+Name = Thornwar Marches Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[874]   # Wyrmscar Rift Brand Den
+Name = Wyrmscar Rift Brand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [880]   # The Pilgrim Pass
 Name = The Pilgrim Pass

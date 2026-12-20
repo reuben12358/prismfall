@@ -3730,3 +3730,22 @@ lost. Each one is a real Trials quest with a quest-log entry, kingdom points and
 Side quests now meet the target in every chapter (228/227).
 - **For you:** please voice the lines and pick sprites (`sprite:` / `to_sprite:` per entry). Lost things use
   `Object ball`.
+
+### 5. Optional areas: an honest count, then 160 side caves
+- **The count.** `content_by_chapter.py` used to count every dungeon and Bleed map, including the ones the story
+  sends you through. It now counts a route, dungeon or Bleed map only when the chapter doesn't require it. A map is
+  required if it's on the walked road (the shortest chain of maps from the last gym to this one), if the chapter's
+  story step moves on it, or if any Main Quest line names it. That stricter count was 89 against a target of 248.
+- **The caves.** `design/content/optional_areas.yaml` (`tools/content/plan_areas.py`) plans one side cave per missing
+  area, 160 in all, each off a road or dungeon of its chapter. `gen_optional_areas.py` builds them with the cave kit on
+  tileset 57, painted the way your `_cave_grid_room` paints X2, and checks each with your `write_spec_and_raw`.
+  - Each cave has three to five chambers, two or three item balls and the host's own wild Pokémon, so it stays within
+    the host's band and floors.
+  - The way in (`OA way in …`, your portal pattern with an `Object rock` for now) is placed by
+    `story_zzz_optional_areas.py` and shows from the chapter. The way out returns you below it.
+  - Each cave is in maps.json (marked `"origin": "optional_areas"`) and has its own encounter table (between the
+    GENERATED markers in `pbs/encounters.txt`). `tools/audit/optional_areas.py` (in run_checks) checks every cave as built.
+- Optional areas now meet the target in every chapter (249/248), and all five columns are in the ratchet.
+- **For you:** these caves are procedural stand-ins. Redraw any of them, give them fields, set dressing or music, or
+  turn the stronger ones into proper dungeons. Keep the id, the arrival and the way out (both are listed in the yaml);
+  the audit will tell you if a link breaks. The way-in sprite needs real art: a cave mouth, a drain grate, a stair.

@@ -1,0 +1,6105 @@
+# Optional areas: side caves off each chapter's roads (tools/content/plan_areas.py; the layouts are
+# mapgen/layouts/gen_optional_areas.py, procedural stand-ins Gemini may redraw: keep ids, way in and way out).
+areas:
+- id: 519
+  chapter: 1
+  name: Windfall Row Burrow
+  host: 521
+  host_spec: 521_windfall_row.yaml
+  door:
+  - 98
+  - 7
+  kingdom: Elowen
+  seed: 7519
+  size:
+  - 30
+  - 26
+  encounters:
+  - 17,PIDOVE,5,7
+  - 10,GOSSIFLEUR,5,7
+  - 12,SMOLIV,5,8
+  - 9,FIDOUGH,5,7
+  - 5,PIDGEY,5,7
+  - 4,SHINX,5,7
+  - 3,LITLEO,6,8
+  - 10,HOOTHOOT,5,7
+  - 10,SPINARAK,5,7
+  - 10,SKWOVET,5,7
+  - 10,KRICKETOT,5,7
+  items:
+  - - GREATBALL
+    - 3
+  - - SUPERPOTION
+    - 2
+  - - MYSTICWATER
+    - 1
+  spec: 519_oa_windfall_row_burrow.yaml
+  arrive:
+  - 15
+  - 21
+- id: 532
+  chapter: 1
+  name: Marram Down Rootway
+  host: 528
+  host_spec: 528_marram_down.yaml
+  door:
+  - 60
+  - 31
+  kingdom: Elowen
+  seed: 7532
+  size:
+  - 30
+  - 34
+  encounters:
+  - 15,GOSSIFLEUR,9,12
+  - 11,SMOLIV,9,12
+  - 9,KRICKETOT,9,12
+  - 8,FIDOUGH,9,12
+  - 3,SILICOBRA,10,12
+  - 2,SANDYGAST,10,12
+  - 11,HOOTHOOT,9,12
+  - 11,SPINARAK,9,12
+  - 10,SKWOVET,9,12
+  - 10,LILLIPUP,9,12
+  - 10,MEOWTH,9,12
+  items:
+  - - GREATBALL
+    - 3
+  - - SUPERPOTION
+    - 2
+  - - ICESTONE
+    - 1
+  spec: 532_oa_marram_down_rootway.yaml
+  arrive:
+  - 15
+  - 29
+- id: 533
+  chapter: 1
+  name: Lacecliff Walk Rootway
+  host: 527
+  host_spec: 527_lacecliff_walk.yaml
+  door:
+  - 36
+  - 20
+  kingdom: Elowen
+  seed: 7533
+  size:
+  - 38
+  - 30
+  encounters:
+  - 15,PIKIPEK,7,10
+  - 12,SKWOVET,7,10
+  - 12,BUNEARY,7,10
+  - 9,SQUAWKABILLY,8,10
+  - 7,KRABBY,7,10
+  - 5,HOPPIP,7,10
+  - 10,HOOTHOOT,7,10
+  - 10,SPINARAK,7,10
+  - 10,KRICKETOT,7,10
+  - 10,FIDOUGH,7,10
+  items:
+  - - GREATBALL
+    - 3
+  - - SUPERPOTION
+    - 2
+  - - DRAGONFANG
+    - 1
+  spec: 533_oa_lacecliff_walk_rootway.yaml
+  arrive:
+  - 19
+  - 25
+- id: 518
+  chapter: 1
+  name: Ferrymen's Mile Grotto
+  host: 520
+  host_spec: 520_ferrymens_mile.yaml
+  door:
+  - 17
+  - 53
+  kingdom: Elowen
+  seed: 7518
+  size:
+  - 38
+  - 26
+  encounters:
+  - 20,SKWOVET,3,5
+  - 15,LECHONK,3,5
+  - 15,LILLIPUP,3,5
+  - 13,WOOLOO,4,6
+  - 13,PIKIPEK,4,6
+  - 9,YUNGOOS,3,5
+  - 3,ROLYCOLY,4,6
+  - 6,HOOTHOOT,3,6
+  - 6,SPINARAK,3,6
+  items:
+  - - GREATBALL
+    - 3
+  - - SUPERPOTION
+    - 2
+  - - MOONSTONE
+    - 1
+  spec: 518_oa_ferrymen_s_mile_grotto.yaml
+  arrive:
+  - 19
+  - 21
+- id: 156
+  chapter: 1
+  name: Saltmere Tidal Sea-Cave Fernhole
+  host: 149
+  host_spec: 149_saltmere_tidal_cave_1f.yaml
+  door:
+  - 18
+  - 15
+  kingdom: Elowen
+  seed: 7156
+  size:
+  - 38
+  - 30
+  encounters:
+  - 30,KRABBY,12,16
+  - 25,WIGLETT,12,16
+  - 25,WOOBAT,12,16
+  - 15,SPINARAK,12,16
+  - 5,SHUPPET,12,16
+  items:
+  - - GREATBALL
+    - 3
+  - - SUPERPOTION
+    - 2
+  - - FIRESTONE
+    - 1
+  spec: 156_oa_saltmere_tidal_sea_cave_fernhole.yaml
+  arrive:
+  - 19
+  - 25
+- id: 157
+  chapter: 1
+  name: Saltmere Sea-Cave Fernhole
+  host: 155
+  host_spec: 155_saltmere_tidal_cave_b1f.yaml
+  door:
+  - 15
+  - 20
+  kingdom: Elowen
+  seed: 7157
+  size:
+  - 30
+  - 34
+  encounters:
+  - 35,KRABBY,19,22
+  - 30,WIGLETT,19,22
+  - 30,WOOBAT,19,22
+  - 5,SHUPPET,19,22
+  items:
+  - - GREATBALL
+    - 3
+  - - SUPERPOTION
+    - 2
+  - - MUSCLEBAND
+    - 1
+  spec: 157_oa_saltmere_sea_cave_fernhole.yaml
+  arrive:
+  - 15
+  - 29
+- id: 517
+  chapter: 1
+  name: Windfall Row Hollow
+  host: 521
+  host_spec: 521_windfall_row.yaml
+  door:
+  - 109
+  - 63
+  kingdom: Elowen
+  seed: 7517
+  size:
+  - 34
+  - 34
+  encounters:
+  - 17,PIDOVE,5,7
+  - 10,GOSSIFLEUR,5,7
+  - 12,SMOLIV,5,8
+  - 9,FIDOUGH,5,7
+  - 5,PIDGEY,5,7
+  - 4,SHINX,5,7
+  - 3,LITLEO,6,8
+  - 10,HOOTHOOT,5,7
+  - 10,SPINARAK,5,7
+  - 10,SKWOVET,5,7
+  - 10,KRICKETOT,5,7
+  items:
+  - - GREATBALL
+    - 3
+  - - SUPERPOTION
+    - 2
+  - - DRAGONFANG
+    - 1
+  spec: 517_oa_windfall_row_hollow.yaml
+  arrive:
+  - 17
+  - 29
+- id: 534
+  chapter: 1
+  name: Marram Down Hollow
+  host: 528
+  host_spec: 528_marram_down.yaml
+  door:
+  - 62
+  - 45
+  kingdom: Elowen
+  seed: 7534
+  size:
+  - 30
+  - 26
+  encounters:
+  - 15,GOSSIFLEUR,9,12
+  - 11,SMOLIV,9,12
+  - 9,KRICKETOT,9,12
+  - 8,FIDOUGH,9,12
+  - 3,SILICOBRA,10,12
+  - 2,SANDYGAST,10,12
+  - 11,HOOTHOOT,9,12
+  - 11,SPINARAK,9,12
+  - 10,SKWOVET,9,12
+  - 10,LILLIPUP,9,12
+  - 10,MEOWTH,9,12
+  items:
+  - - GREATBALL
+    - 3
+  - - SUPERPOTION
+    - 2
+  - - FIRESTONE
+    - 1
+  spec: 534_oa_marram_down_hollow.yaml
+  arrive:
+  - 15
+  - 21
+- id: 543
+  chapter: 2
+  name: Thistledown Manor Fernhole
+  host: 546
+  host_spec: 546_thistledown_manor.yaml
+  door:
+  - 13
+  - 31
+  kingdom: Elowen
+  seed: 7543
+  size:
+  - 34
+  - 26
+  encounters:
+  - 20,SHUPPET,23,26
+  - 15,PHANTUMP,23,26
+  - 13,HOOTHOOT,23,27
+  - 13,MAWILE,23,27
+  - 13,SPINARAK,23,27
+  - 13,SKWOVET,23,27
+  - 13,KRICKETOT,23,27
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - MIRACLESEED
+    - 1
+  spec: 543_oa_thistledown_manor_fernhole.yaml
+  arrive:
+  - 17
+  - 21
+- id: 539
+  chapter: 2
+  name: Thistledown Lea Burrow
+  host: 540
+  host_spec: 540_thistledown_lea.yaml
+  door:
+  - 104
+  - 40
+  kingdom: Elowen
+  seed: 7539
+  size:
+  - 38
+  - 34
+  encounters:
+  - 12,DODUO,24,27
+  - 10,BIDOOF,25,27
+  - 10,SPEAROW,24,27
+  - 12,SENTRET,24,27
+  - 12,SUNKERN,24,27
+  - 4,PONYTA,25,28
+  - 4,BLITZLE,25,28
+  - 9,HOOTHOOT,24,28
+  - 9,SPINARAK,24,28
+  - 9,KRICKETOT,24,28
+  - 9,SKWOVET,24,28
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - SOFTSAND
+    - 1
+  spec: 539_oa_thistledown_lea_burrow.yaml
+  arrive:
+  - 19
+  - 29
+- id: 538
+  chapter: 2
+  name: Grey Saltings Rootway
+  host: 541
+  host_spec: 541_grey_saltings.yaml
+  door:
+  - 15
+  - 97
+  kingdom: Elowen
+  seed: 7538
+  size:
+  - 30
+  - 30
+  encounters:
+  - 12,CRABRAWLER,23,26
+  - 9,SURSKIT,23,26
+  - 12,SQUAWKABILLY,23,26
+  - 13,BUNEARY,23,26
+  - 4,SANDYGAST,23,26
+  - 10,HOOTHOOT,23,26
+  - 10,SPINARAK,23,26
+  - 10,SKWOVET,23,26
+  - 10,KRICKETOT,23,26
+  - 10,FIDOUGH,23,26
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - DRAGONFANG
+    - 1
+  spec: 538_oa_grey_saltings_rootway.yaml
+  arrive:
+  - 15
+  - 25
+- id: 516
+  chapter: 2
+  name: Gossamer Wood Fernhole
+  host: 524
+  host_spec: 524_gossamer_wood.yaml
+  door:
+  - 24
+  - 17
+  kingdom: Elowen
+  seed: 7516
+  size:
+  - 38
+  - 30
+  encounters:
+  - 12,CATERPIE,25,27
+  - 12,WEEDLE,25,27
+  - 10,SCATTERBUG,25,27
+  - 10,WURMPLE,25,27
+  - 8,BLIPBUG,25,28
+  - 8,SEWADDLE,26,28
+  - 5,SEEDOT,26,28
+  - 3,SIZZLIPEDE,26,28
+  - 7,HOOTHOOT,26,28
+  - 7,SPINARAK,26,28
+  - 6,KRICKETOT,26,28
+  - 6,SKWOVET,26,28
+  - 6,FIDOUGH,26,28
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - LEAFSTONE
+    - 1
+  spec: 516_oa_gossamer_wood_fernhole.yaml
+  arrive:
+  - 19
+  - 25
+- id: 549
+  chapter: 2
+  name: Brinecut Mine Hollow
+  host: 545
+  host_spec: 545_brinecut_mine_b1f.yaml
+  door:
+  - 30
+  - 25
+  kingdom: Borderland (Elowen/Ossaria)
+  seed: 7549
+  size:
+  - 34
+  - 34
+  encounters:
+  - 12,WOOBAT,25,28
+  - 12,MAWILE,26,28
+  - 16,PHANTUMP,25,28
+  - 15,SHUPPET,25,28
+  - 15,HOOTHOOT,25,28
+  - 15,SPINARAK,25,28
+  - 15,SKWOVET,25,28
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - THUNDERSTONE
+    - 1
+  spec: 549_oa_brinecut_mine_hollow.yaml
+  arrive:
+  - 17
+  - 29
+- id: 550
+  chapter: 2
+  name: Brinecut Mine Grotto
+  host: 544
+  host_spec: 544_brinecut_mine.yaml
+  door:
+  - 33
+  - 28
+  kingdom: Borderland (Elowen/Ossaria)
+  seed: 7550
+  size:
+  - 30
+  - 26
+  encounters:
+  - 13,WOOBAT,23,26
+  - 18,MAWILE,23,27
+  - 18,PHANTUMP,23,27
+  - 17,SHUPPET,23,27
+  - 17,HOOTHOOT,23,27
+  - 17,SPINARAK,23,27
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - MAGNET
+    - 1
+  spec: 550_oa_brinecut_mine_grotto.yaml
+  arrive:
+  - 15
+  - 21
+- id: 551
+  chapter: 2
+  name: Dyers' Ford Burrow
+  host: 552
+  host_spec: 552_dyers_ford.yaml
+  door:
+  - 16
+  - 68
+  kingdom: Elowen
+  seed: 7551
+  size:
+  - 38
+  - 34
+  encounters:
+  - 10,SENTRET,23,26
+  - 10,BIDOOF,23,26
+  - 8,SURSKIT,23,26
+  - 8,DUCKLETT,23,26
+  - 8,SKIDDO,23,26
+  - 8,SMOLIV,23,26
+  - 4,MAREEP,23,26
+  - 15,HOOTHOOT,23,26
+  - 15,SPINARAK,23,26
+  - 14,KRICKETOT,23,26
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - SILVERPOWDER
+    - 1
+  spec: 551_oa_dyers_ford_burrow.yaml
+  arrive:
+  - 19
+  - 29
+- id: 553
+  chapter: 2
+  name: Thistledown Manor Grotto
+  host: 546
+  host_spec: 546_thistledown_manor.yaml
+  door:
+  - 26
+  - 34
+  kingdom: Elowen
+  seed: 7553
+  size:
+  - 34
+  - 26
+  encounters:
+  - 20,SHUPPET,23,26
+  - 15,PHANTUMP,23,26
+  - 13,HOOTHOOT,23,27
+  - 13,MAWILE,23,27
+  - 13,SPINARAK,23,27
+  - 13,SKWOVET,23,27
+  - 13,KRICKETOT,23,27
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - ICESTONE
+    - 1
+  spec: 553_oa_thistledown_manor_grotto.yaml
+  arrive:
+  - 17
+  - 21
+- id: 537
+  chapter: 2
+  name: Thistledown Lea Hollow
+  host: 540
+  host_spec: 540_thistledown_lea.yaml
+  door:
+  - 80
+  - 24
+  kingdom: Elowen
+  seed: 7537
+  size:
+  - 38
+  - 30
+  encounters:
+  - 12,DODUO,24,27
+  - 10,BIDOOF,25,27
+  - 10,SPEAROW,24,27
+  - 12,SENTRET,24,27
+  - 12,SUNKERN,24,27
+  - 4,PONYTA,25,28
+  - 4,BLITZLE,25,28
+  - 9,HOOTHOOT,24,28
+  - 9,SPINARAK,24,28
+  - 9,KRICKETOT,24,28
+  - 9,SKWOVET,24,28
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - WISEGLASSES
+    - 1
+  spec: 537_oa_thistledown_lea_hollow.yaml
+  arrive:
+  - 19
+  - 25
+- id: 536
+  chapter: 2
+  name: Grey Saltings Den
+  host: 541
+  host_spec: 541_grey_saltings.yaml
+  door:
+  - 48
+  - 64
+  kingdom: Elowen
+  seed: 7536
+  size:
+  - 30
+  - 26
+  encounters:
+  - 12,CRABRAWLER,23,26
+  - 9,SURSKIT,23,26
+  - 12,SQUAWKABILLY,23,26
+  - 13,BUNEARY,23,26
+  - 4,SANDYGAST,23,26
+  - 10,HOOTHOOT,23,26
+  - 10,SPINARAK,23,26
+  - 10,SKWOVET,23,26
+  - 10,KRICKETOT,23,26
+  - 10,FIDOUGH,23,26
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - WEAKNESSPOLICY
+    - 1
+  spec: 536_oa_grey_saltings_den.yaml
+  arrive:
+  - 15
+  - 21
+- id: 515
+  chapter: 2
+  name: Gossamer Wood Grotto
+  host: 524
+  host_spec: 524_gossamer_wood.yaml
+  door:
+  - 74
+  - 64
+  kingdom: Elowen
+  seed: 7515
+  size:
+  - 34
+  - 26
+  encounters:
+  - 12,CATERPIE,25,27
+  - 12,WEEDLE,25,27
+  - 10,SCATTERBUG,25,27
+  - 10,WURMPLE,25,27
+  - 8,BLIPBUG,25,28
+  - 8,SEWADDLE,26,28
+  - 5,SEEDOT,26,28
+  - 3,SIZZLIPEDE,26,28
+  - 7,HOOTHOOT,26,28
+  - 7,SPINARAK,26,28
+  - 6,KRICKETOT,26,28
+  - 6,SKWOVET,26,28
+  - 6,FIDOUGH,26,28
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - SILVERPOWDER
+    - 1
+  spec: 515_oa_gossamer_wood_grotto.yaml
+  arrive:
+  - 17
+  - 21
+- id: 554
+  chapter: 2
+  name: Brinecut Mine Fernhole
+  host: 545
+  host_spec: 545_brinecut_mine_b1f.yaml
+  door:
+  - 12
+  - 24
+  kingdom: Borderland (Elowen/Ossaria)
+  seed: 7554
+  size:
+  - 38
+  - 30
+  encounters:
+  - 12,WOOBAT,25,28
+  - 12,MAWILE,26,28
+  - 16,PHANTUMP,25,28
+  - 15,SHUPPET,25,28
+  - 15,HOOTHOOT,25,28
+  - 15,SPINARAK,25,28
+  - 15,SKWOVET,25,28
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - QUICKCLAW
+    - 1
+  spec: 554_oa_brinecut_mine_fernhole.yaml
+  arrive:
+  - 19
+  - 25
+- id: 535
+  chapter: 2
+  name: Brinecut Mine Den
+  host: 544
+  host_spec: 544_brinecut_mine.yaml
+  door:
+  - 14
+  - 28
+  kingdom: Borderland (Elowen/Ossaria)
+  seed: 7535
+  size:
+  - 38
+  - 30
+  encounters:
+  - 13,WOOBAT,23,26
+  - 18,MAWILE,23,27
+  - 18,PHANTUMP,23,27
+  - 17,SHUPPET,23,27
+  - 17,HOOTHOOT,23,27
+  - 17,SPINARAK,23,27
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - ICESTONE
+    - 1
+  spec: 535_oa_brinecut_mine_den.yaml
+  arrive:
+  - 19
+  - 25
+- id: 555
+  chapter: 2
+  name: Dyers' Ford Den
+  host: 552
+  host_spec: 552_dyers_ford.yaml
+  door:
+  - 17
+  - 55
+  kingdom: Elowen
+  seed: 7555
+  size:
+  - 34
+  - 34
+  encounters:
+  - 10,SENTRET,23,26
+  - 10,BIDOOF,23,26
+  - 8,SURSKIT,23,26
+  - 8,DUCKLETT,23,26
+  - 8,SKIDDO,23,26
+  - 8,SMOLIV,23,26
+  - 4,MAREEP,23,26
+  - 15,HOOTHOOT,23,26
+  - 15,SPINARAK,23,26
+  - 14,KRICKETOT,23,26
+  items:
+  - - GREATBALL
+    - 3
+  - - EXPCANDYS
+    - 2
+  - - MOONSTONE
+    - 1
+  spec: 555_oa_dyers_ford_den.yaml
+  arrive:
+  - 17
+  - 29
+- id: 583
+  chapter: 3
+  name: Frostwick Pass Fernhole
+  host: 577
+  host_spec: 577_frostwick_pass.yaml
+  door:
+  - 61
+  - 17
+  kingdom: Borderland (Elowen/Isenmar)
+  seed: 7583
+  size:
+  - 38
+  - 34
+  encounters:
+  - 14,SNOM,28,31
+  - 14,CUBCHOO,28,32
+  - 12,DEERLING,28,32
+  - 10,DELIBIRD,28,32
+  - 10,BERGMITE,28,32
+  - 6,STANTLER,30,32
+  - 9,HOOTHOOT,28,32
+  - 9,SPINARAK,28,32
+  - 8,BUNEARY,28,32
+  - 8,MORELULL,28,32
+  items:
+  - - EXPCANDYS
+    - 3
+  - - HEARTSCALE
+    - 1
+  - - THUNDERSTONE
+    - 1
+  spec: 583_oa_frostwick_pass_fernhole.yaml
+  arrive:
+  - 19
+  - 29
+- id: 559
+  chapter: 3
+  name: Rimewood Burrow
+  host: 562
+  host_spec: 562_rimewood.yaml
+  door:
+  - 2
+  - 27
+  kingdom: Borderland (Elowen/Isenmar)
+  seed: 7559
+  size:
+  - 30
+  - 34
+  encounters:
+  - 12,SNOM,28,31
+  - 8,CUBCHOO,28,32
+  - 8,BERGMITE,28,32
+  - 8,DEERLING,28,32
+  - 3,STANTLER,30,32
+  - 6,TAROUNTULA,28,31
+  - 7,BUNEARY,28,32
+  - 8,DELIBIRD,28,32
+  - 8,HOOTHOOT,28,32
+  - 8,SPINARAK,28,32
+  - 8,MORELULL,28,32
+  - 8,DUNSPARCE,28,32
+  - 8,EISCUE,28,32
+  items:
+  - - EXPCANDYS
+    - 3
+  - - HEARTSCALE
+    - 1
+  - - SOFTSAND
+    - 1
+  spec: 559_oa_rimewood_burrow.yaml
+  arrive:
+  - 15
+  - 29
+- id: 567
+  chapter: 3
+  name: Gullcry Caves Icefall
+  host: 564
+  host_spec: 564_gullcry_caves.yaml
+  door:
+  - 17
+  - 8
+  kingdom: Isenmar
+  seed: 7567
+  size:
+  - 34
+  - 30
+  encounters:
+  - 12,SPHEAL,28,32
+  - 8,CLOBBOPUS,28,32
+  - 8,CORSOLA,28,32
+  - 10,KRABBY,28,32
+  - 10,SEEL,28,32
+  - 11,SNOM,28,32
+  - 11,CUBCHOO,28,32
+  - 10,DELIBIRD,28,32
+  - 10,BERGMITE,28,32
+  - 10,EISCUE,28,32
+  items:
+  - - EXPCANDYS
+    - 3
+  - - HEARTSCALE
+    - 1
+  - - SOFTSAND
+    - 1
+  spec: 567_oa_gullcry_caves_icefall.yaml
+  arrive:
+  - 17
+  - 25
+- id: 558
+  chapter: 3
+  name: Gullcry Caves Ice Hole
+  host: 565
+  host_spec: 565_gullcry_caves_b1f.yaml
+  door:
+  - 29
+  - 18
+  kingdom: Isenmar
+  seed: 7558
+  size:
+  - 34
+  - 34
+  encounters:
+  - 14,SPHEAL,30,33
+  - 8,CLOBBOPUS,30,33
+  - 10,SEEL,30,33
+  - 10,CORSOLA,30,33
+  - 12,BERGMITE,30,33
+  - 12,CUBCHOO,30,33
+  - 12,DELIBIRD,30,33
+  - 11,EISCUE,30,33
+  - 11,KRABBY,30,33
+  items:
+  - - EXPCANDYS
+    - 3
+  - - HEARTSCALE
+    - 1
+  - - POISONBARB
+    - 1
+  spec: 558_oa_gullcry_caves_ice_hole.yaml
+  arrive:
+  - 17
+  - 29
+- id: 557
+  chapter: 3
+  name: Gullcry Cliffs Ice Hole
+  host: 561
+  host_spec: 561_route6.yaml
+  door:
+  - 34
+  - 51
+  kingdom: Isenmar
+  seed: 7557
+  size:
+  - 30
+  - 30
+  encounters:
+  - 12,DUCKLETT,28,31
+  - 8,CRAMORANT,29,32
+  - 10,SURSKIT,28,31
+  - 9,BERGMITE,28,31
+  - 6,CHATOT,29,32
+  - 8,ORICORIO,29,32
+  - 10,SNOM,28,31
+  - 10,CUBCHOO,28,31
+  - 9,DELIBIRD,28,31
+  - 9,EISCUE,28,31
+  - 9,KRABBY,28,31
+  items:
+  - - EXPCANDYS
+    - 3
+  - - HEARTSCALE
+    - 1
+  - - WATERSTONE
+    - 1
+  spec: 557_oa_gullcry_cliffs_ice_hole.yaml
+  arrive:
+  - 15
+  - 25
+- id: 586
+  chapter: 3
+  name: Rimewood Path Burrow
+  host: 578
+  host_spec: 578_rimewood_path.yaml
+  door:
+  - 20
+  - 66
+  kingdom: Borderland (Elowen/Isenmar)
+  seed: 7586
+  size:
+  - 34
+  - 30
+  encounters:
+  - 14,CUBCHOO,28,32
+  - 12,DEERLING,28,32
+  - 12,BUNEARY,28,32
+  - 8,SNOM,28,31
+  - 6,SEWADDLE,28,31
+  - 6,SPINARAK,28,31
+  - 11,STANTLER,28,32
+  - 11,HOOTHOOT,28,32
+  - 10,MORELULL,28,32
+  - 10,DELIBIRD,28,32
+  items:
+  - - EXPCANDYS
+    - 3
+  - - HEARTSCALE
+    - 1
+  - - MIRACLESEED
+    - 1
+  spec: 586_oa_rimewood_path_burrow.yaml
+  arrive:
+  - 17
+  - 25
+- id: 556
+  chapter: 3
+  name: Spinners' Rise Fernhole
+  host: 566
+  host_spec: 566_spinners_rise.yaml
+  door:
+  - 43
+  - 31
+  kingdom: Elowen
+  seed: 7556
+  size:
+  - 30
+  - 30
+  encounters:
+  - 18,WOOLOO,27,30
+  - 15,SKIDDO,27,30
+  - 14,DEERLING,27,30
+  - 12,SEWADDLE,27,30
+  - 6,SNOM,28,30
+  - 5,TAUROS,29,31
+  - 4,MAREEP,27,30
+  - 7,HOOTHOOT,27,30
+  - 7,SPINARAK,27,30
+  - 6,KRICKETOT,27,30
+  - 6,SKWOVET,27,30
+  items:
+  - - EXPCANDYS
+    - 3
+  - - HEARTSCALE
+    - 1
+  - - FIRESTONE
+    - 1
+  spec: 556_oa_spinners_rise_fernhole.yaml
+  arrive:
+  - 15
+  - 25
+- id: 587
+  chapter: 4
+  name: Icefall Locks Burrow
+  host: 581
+  host_spec: 581_the_icefall_locks.yaml
+  door:
+  - 13
+  - 23
+  kingdom: Borderland (Isenmar/Elowen)
+  seed: 7587
+  size:
+  - 34
+  - 30
+  encounters:
+  - 8,VOLTORB,34,38
+  - 10,PAWMI,34,37
+  - 8,YAMPER,34,37
+  - 6,PACHIRISU,34,38
+  - 6,DEDENNE,34,38
+  - 10,WATTREL,34,37
+  - 6,TADBULB,34,38
+  - 6,BERGMITE,34,38
+  - 4,PLUSLE,34,38
+  - 4,MINUN,34,38
+  - 8,HOOTHOOT,34,38
+  - 8,SPINARAK,34,38
+  - 8,SKWOVET,34,38
+  - 8,KRICKETOT,34,38
+  items:
+  - - ULTRABALL
+    - 2
+  - - EXPCANDYM
+    - 2
+  - - METALCOAT
+    - 1
+  spec: 587_oa_icefall_locks_burrow.yaml
+  arrive:
+  - 17
+  - 25
+- id: 589
+  chapter: 4
+  name: Reedholms Drift Hollow
+  host: 580
+  host_spec: 580_the_reedholms.yaml
+  door:
+  - 100
+  - 54
+  kingdom: Isenmar
+  seed: 7589
+  size:
+  - 38
+  - 26
+  encounters:
+  - 14,PSYDUCK,32,36
+  - 12,BUIZEL,32,36
+  - 10,SURSKIT,32,36
+  - 8,WIGLETT,32,36
+  - 12,SNOM,32,37
+  - 11,CUBCHOO,32,37
+  - 11,DELIBIRD,32,37
+  - 11,BERGMITE,32,37
+  - 11,EISCUE,32,37
+  items:
+  - - ULTRABALL
+    - 2
+  - - EXPCANDYM
+    - 2
+  - - WISEGLASSES
+    - 1
+  spec: 589_oa_reedholms_drift_hollow.yaml
+  arrive:
+  - 19
+  - 21
+- id: 597
+  chapter: 4
+  name: Arc-Lamp Mile Den
+  host: 593
+  host_spec: 593_arc_lamp_mile.yaml
+  door:
+  - 37
+  - 35
+  kingdom: Borderland (Zenith/Elowen)
+  seed: 7597
+  size:
+  - 38
+  - 30
+  encounters:
+  - 20,YAMPER,34,37
+  - 20,SHINX,34,37
+  - 15,PAWMI,34,37
+  - 12,VOLTORB,34,38
+  - 11,HOOTHOOT,34,38
+  - 11,SPINARAK,34,38
+  - 11,SKWOVET,34,38
+  items:
+  - - ULTRABALL
+    - 2
+  - - EXPCANDYM
+    - 2
+  - - SILVERPOWDER
+    - 1
+  spec: 597_oa_arc_lamp_mile_den.yaml
+  arrive:
+  - 19
+  - 25
+- id: 598
+  chapter: 4
+  name: Sluiceworks Turbine Hall Burrow
+  host: 585
+  host_spec: 585_sluiceworks_turbine_hall.yaml
+  door:
+  - 18
+  - 17
+  kingdom: Borderland (Isenmar/Elowen)
+  seed: 7598
+  size:
+  - 34
+  - 26
+  encounters:
+  - 10,CUFANT,36,39
+  - 10,ORTHWORM,36,39
+  - 16,HOOTHOOT,36,39
+  - 16,MAWILE,36,39
+  - 16,PHANTUMP,36,39
+  - 16,GRIMER,36,39
+  - 16,TADBULB,36,39
+  items:
+  - - ULTRABALL
+    - 2
+  - - EXPCANDYM
+    - 2
+  - - NEVERMELTICE
+    - 1
+  spec: 598_oa_sluiceworks_turbine_hall_burrow.yaml
+  arrive:
+  - 17
+  - 21
+- id: 599
+  chapter: 4
+  name: Voltaic Sluiceworks Burrow
+  host: 584
+  host_spec: 584_voltaic_sluiceworks.yaml
+  door:
+  - 24
+  - 27
+  kingdom: Borderland (Isenmar/Elowen)
+  seed: 7599
+  size:
+  - 30
+  - 30
+  encounters:
+  - 8,GRIMER,34,38
+  - 10,VOLTORB,34,38
+  - 8,TRUBBISH,34,38
+  - 11,TADBULB,34,38
+  - 13,CUFANT,34,38
+  - 13,ORTHWORM,34,38
+  - 13,HOOTHOOT,34,38
+  - 12,MAWILE,34,38
+  - 12,PHANTUMP,34,38
+  items:
+  - - ULTRABALL
+    - 2
+  - - EXPCANDYM
+    - 2
+  - - DAWNSTONE
+    - 1
+  spec: 599_oa_voltaic_sluiceworks_burrow.yaml
+  arrive:
+  - 15
+  - 25
+- id: 607
+  chapter: 4
+  name: Icefall Locks Den
+  host: 581
+  host_spec: 581_the_icefall_locks.yaml
+  door:
+  - 59
+  - 26
+  kingdom: Borderland (Isenmar/Elowen)
+  seed: 7607
+  size:
+  - 30
+  - 34
+  encounters:
+  - 8,VOLTORB,34,38
+  - 10,PAWMI,34,37
+  - 8,YAMPER,34,37
+  - 6,PACHIRISU,34,38
+  - 6,DEDENNE,34,38
+  - 10,WATTREL,34,37
+  - 6,TADBULB,34,38
+  - 6,BERGMITE,34,38
+  - 4,PLUSLE,34,38
+  - 4,MINUN,34,38
+  - 8,HOOTHOOT,34,38
+  - 8,SPINARAK,34,38
+  - 8,SKWOVET,34,38
+  - 8,KRICKETOT,34,38
+  items:
+  - - ULTRABALL
+    - 2
+  - - EXPCANDYM
+    - 2
+  - - FIRESTONE
+    - 1
+  spec: 607_oa_icefall_locks_den.yaml
+  arrive:
+  - 15
+  - 29
+- id: 609
+  chapter: 5
+  name: Rib Road Dune Grotto
+  host: 601
+  host_spec: 601_the_rib_road.yaml
+  door:
+  - 65
+  - 28
+  kingdom: Ossaria
+  seed: 7609
+  size:
+  - 38
+  - 34
+  encounters:
+  - 12,TRAPINCH,38,42
+  - 10,SILICOBRA,38,42
+  - 10,SANDSHREW,38,42
+  - 10,BALTOY,38,42
+  - 6,KLAWF,38,42
+  - 6,ROCKRUFF,38,42
+  - 6,SIGILYPH,39,42
+  - 4,HEATMOR,39,42
+  - 12,GOLETT,38,42
+  - 12,DRIFLOON,38,42
+  - 12,FLAAFFY,38,42
+  items:
+  - - EXPCANDYM
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - SHELLBELL
+    - 1
+  spec: 609_oa_rib_road_dune_grotto.yaml
+  arrive:
+  - 19
+  - 29
+- id: 614
+  chapter: 5
+  name: Static Tunnels Rootway
+  host: 605
+  host_spec: 605_static_tunnels_depths.yaml
+  door:
+  - 14
+  - 22
+  kingdom: Borderland (Elowen/Ossaria)
+  seed: 7614
+  size:
+  - 30
+  - 30
+  encounters:
+  - 10,GOLETT,39,42
+  - 10,BRONZOR,39,42
+  - 8,KLINK,39,42
+  - 8,PAWMO,39,42
+  - 6,TYNAMO,39,42
+  - 12,BALTOY,39,42
+  - 12,DRIFLOON,39,42
+  - 12,FLAAFFY,39,42
+  - 11,ORTHWORM,39,42
+  - 11,PAWMI,39,42
+  items:
+  - - EXPCANDYM
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - QUICKCLAW
+    - 1
+  spec: 614_oa_static_tunnels_rootway.yaml
+  arrive:
+  - 15
+  - 25
+- id: 615
+  chapter: 5
+  name: Static Tunnels Grotto
+  host: 604
+  host_spec: 604_static_tunnels.yaml
+  door:
+  - 22
+  - 15
+  kingdom: Borderland (Elowen/Ossaria)
+  seed: 7615
+  size:
+  - 30
+  - 26
+  encounters:
+  - 10,KLINK,37,41
+  - 8,GOLETT,37,41
+  - 8,TYNAMO,37,41
+  - 7,PAWMI,37,41
+  - 10,ORTHWORM,37,41
+  - 12,BRONZOR,37,41
+  - 12,PAWMO,37,41
+  - 11,DRIFLOON,37,41
+  - 11,FLAAFFY,37,41
+  - 11,BALTOY,37,41
+  items:
+  - - EXPCANDYM
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - MAGNET
+    - 1
+  spec: 615_oa_static_tunnels_grotto.yaml
+  arrive:
+  - 15
+  - 21
+- id: 616
+  chapter: 5
+  name: Brass Dunes Rootway
+  host: 600
+  host_spec: 600_the_brass_dunes.yaml
+  door:
+  - 11
+  - 31
+  kingdom: Borderland (Elowen/Ossaria)
+  seed: 7616
+  size:
+  - 30
+  - 34
+  encounters:
+  - 10,SANDSHREW,36,40
+  - 8,CACNEA,36,40
+  - 10,SILICOBRA,36,40
+  - 8,TRAPINCH,36,40
+  - 10,RUFFLET,36,40
+  - 10,ELECTRIKE,36,40
+  - 6,FLAMIGO,37,40
+  - 8,WATTREL,36,40
+  - 6,ORTHWORM,37,40
+  - 8,BALTOY,36,40
+  - 8,DRIFLOON,36,40
+  - 8,FLAAFFY,36,40
+  items:
+  - - EXPCANDYM
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  spec: 616_oa_brass_dunes_rootway.yaml
+  arrive:
+  - 15
+  - 29
+- id: 617
+  chapter: 5
+  name: Rib Road Sunken Cellar
+  host: 601
+  host_spec: 601_the_rib_road.yaml
+  door:
+  - 51
+  - 69
+  kingdom: Ossaria
+  seed: 7617
+  size:
+  - 38
+  - 34
+  encounters:
+  - 12,TRAPINCH,38,42
+  - 10,SILICOBRA,38,42
+  - 10,SANDSHREW,38,42
+  - 10,BALTOY,38,42
+  - 6,KLAWF,38,42
+  - 6,ROCKRUFF,38,42
+  - 6,SIGILYPH,39,42
+  - 4,HEATMOR,39,42
+  - 12,GOLETT,38,42
+  - 12,DRIFLOON,38,42
+  - 12,FLAAFFY,38,42
+  items:
+  - - EXPCANDYM
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - MOONSTONE
+    - 1
+  spec: 617_oa_rib_road_sunken_cellar.yaml
+  arrive:
+  - 19
+  - 29
+- id: 618
+  chapter: 5
+  name: Static Tunnels Den
+  host: 605
+  host_spec: 605_static_tunnels_depths.yaml
+  door:
+  - 10
+  - 16
+  kingdom: Borderland (Elowen/Ossaria)
+  seed: 7618
+  size:
+  - 34
+  - 30
+  encounters:
+  - 10,GOLETT,39,42
+  - 10,BRONZOR,39,42
+  - 8,KLINK,39,42
+  - 8,PAWMO,39,42
+  - 6,TYNAMO,39,42
+  - 12,BALTOY,39,42
+  - 12,DRIFLOON,39,42
+  - 12,FLAAFFY,39,42
+  - 11,ORTHWORM,39,42
+  - 11,PAWMI,39,42
+  items:
+  - - EXPCANDYM
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - SHINYSTONE
+    - 1
+  spec: 618_oa_static_tunnels_den.yaml
+  arrive:
+  - 17
+  - 25
+- id: 619
+  chapter: 5
+  name: Static Tunnels Hollow
+  host: 604
+  host_spec: 604_static_tunnels.yaml
+  door:
+  - 28
+  - 20
+  kingdom: Borderland (Elowen/Ossaria)
+  seed: 7619
+  size:
+  - 34
+  - 26
+  encounters:
+  - 10,KLINK,37,41
+  - 8,GOLETT,37,41
+  - 8,TYNAMO,37,41
+  - 7,PAWMI,37,41
+  - 10,ORTHWORM,37,41
+  - 12,BRONZOR,37,41
+  - 12,PAWMO,37,41
+  - 11,DRIFLOON,37,41
+  - 11,FLAAFFY,37,41
+  - 11,BALTOY,37,41
+  items:
+  - - EXPCANDYM
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - SILVERPOWDER
+    - 1
+  spec: 619_oa_static_tunnels_hollow.yaml
+  arrive:
+  - 17
+  - 21
+- id: 622
+  chapter: 6
+  name: Marrow Road Sunken Cellar
+  host: 620
+  host_spec: 620_the_marrow_road.yaml
+  door:
+  - 121
+  - 8
+  kingdom: Ossaria
+  seed: 7622
+  size:
+  - 34
+  - 34
+  encounters:
+  - 10,MUDBRAY,40,44
+  - 10,SILICOBRA,40,44
+  - 8,CACNEA,40,44
+  - 8,TRAPINCH,40,44
+  - 8,SANDSHREW,40,44
+  - 6,SIGILYPH,41,44
+  - 6,KLAWF,40,44
+  - 4,MARACTUS,41,44
+  - 10,GOLETT,40,44
+  - 10,BALTOY,40,44
+  - 10,DIGLETT_1,40,44
+  - 10,DWEBBLE,40,44
+  items:
+  - - ULTRABALL
+    - 3
+  - - PPUP
+    - 1
+  - - SUNSTONE
+    - 1
+  spec: 622_oa_marrow_road_sunken_cellar.yaml
+  arrive:
+  - 17
+  - 29
+- id: 623
+  chapter: 6
+  name: Leach Canyons Burrow
+  host: 621
+  host_spec: 621_the_leach_canyons.yaml
+  door:
+  - 17
+  - 26
+  kingdom: Borderland (Ossaria/Elowen)
+  seed: 7623
+  size:
+  - 30
+  - 26
+  encounters:
+  - 8,EKANS,42,46
+  - 8,GULPIN,42,46
+  - 8,SHROODLE,42,46
+  - 8,MASCHIFF,42,46
+  - 8,TRUBBISH,42,46
+  - 6,MUDBRAY,42,46
+  - 8,GRIMER,42,46
+  - 10,BALTOY,42,46
+  - 9,DRIFLOON,42,46
+  - 9,FLAAFFY,42,46
+  - 9,GOLETT,42,46
+  - 9,SANDSHREW,42,46
+  items:
+  - - ULTRABALL
+    - 3
+  - - PPUP
+    - 1
+  - - SCOPELENS
+    - 1
+  spec: 623_oa_leach_canyons_burrow.yaml
+  arrive:
+  - 15
+  - 21
+- id: 626
+  chapter: 6
+  name: Ossuary of Dunes Glyph Hollow
+  host: 624
+  host_spec: 624_ossuary_of_dunes.yaml
+  door:
+  - 16
+  - 26
+  kingdom: Ossaria
+  seed: 7626
+  size:
+  - 38
+  - 30
+  encounters:
+  - 12,SANDYGAST,41,45
+  - 10,BALTOY,41,45
+  - 10,GOLETT,41,45
+  - 10,CUBONE,41,45
+  - 5,UNOWN,41,45
+  - 7,BRONZOR,41,45
+  - 10,ROLYCOLY,41,45
+  - 5,LUNATONE,41,45
+  - 8,CARKOL,41,45
+  - 8,SOLROCK,41,45
+  - 8,SANDSHREW,41,45
+  - 7,SILICOBRA,41,45
+  items:
+  - - ULTRABALL
+    - 3
+  - - PPUP
+    - 1
+  - - MUSCLEBAND
+    - 1
+  spec: 626_oa_ossuary_of_dunes_glyph_hollow.yaml
+  arrive:
+  - 19
+  - 25
+- id: 627
+  chapter: 6
+  name: Marrow Road Bone Hole
+  host: 620
+  host_spec: 620_the_marrow_road.yaml
+  door:
+  - 46
+  - 57
+  kingdom: Ossaria
+  seed: 7627
+  size:
+  - 38
+  - 26
+  encounters:
+  - 10,MUDBRAY,40,44
+  - 10,SILICOBRA,40,44
+  - 8,CACNEA,40,44
+  - 8,TRAPINCH,40,44
+  - 8,SANDSHREW,40,44
+  - 6,SIGILYPH,41,44
+  - 6,KLAWF,40,44
+  - 4,MARACTUS,41,44
+  - 10,GOLETT,40,44
+  - 10,BALTOY,40,44
+  - 10,DIGLETT_1,40,44
+  - 10,DWEBBLE,40,44
+  items:
+  - - ULTRABALL
+    - 3
+  - - PPUP
+    - 1
+  - - EVIOLITE
+    - 1
+  spec: 627_oa_marrow_road_bone_hole.yaml
+  arrive:
+  - 19
+  - 21
+- id: 629
+  chapter: 6
+  name: Leach Canyons Rootway
+  host: 621
+  host_spec: 621_the_leach_canyons.yaml
+  door:
+  - 23
+  - 24
+  kingdom: Borderland (Ossaria/Elowen)
+  seed: 7629
+  size:
+  - 34
+  - 34
+  encounters:
+  - 8,EKANS,42,46
+  - 8,GULPIN,42,46
+  - 8,SHROODLE,42,46
+  - 8,MASCHIFF,42,46
+  - 8,TRUBBISH,42,46
+  - 6,MUDBRAY,42,46
+  - 8,GRIMER,42,46
+  - 10,BALTOY,42,46
+  - 9,DRIFLOON,42,46
+  - 9,FLAAFFY,42,46
+  - 9,GOLETT,42,46
+  - 9,SANDSHREW,42,46
+  items:
+  - - ULTRABALL
+    - 3
+  - - PPUP
+    - 1
+  - - POISONBARB
+    - 1
+  spec: 629_oa_leach_canyons_rootway.yaml
+  arrive:
+  - 17
+  - 29
+- id: 636
+  chapter: 6
+  name: Ossuary of Dunes Dune Grotto
+  host: 624
+  host_spec: 624_ossuary_of_dunes.yaml
+  door:
+  - 23
+  - 32
+  kingdom: Ossaria
+  seed: 7636
+  size:
+  - 30
+  - 34
+  encounters:
+  - 12,SANDYGAST,41,45
+  - 10,BALTOY,41,45
+  - 10,GOLETT,41,45
+  - 10,CUBONE,41,45
+  - 5,UNOWN,41,45
+  - 7,BRONZOR,41,45
+  - 10,ROLYCOLY,41,45
+  - 5,LUNATONE,41,45
+  - 8,CARKOL,41,45
+  - 8,SOLROCK,41,45
+  - 8,SANDSHREW,41,45
+  - 7,SILICOBRA,41,45
+  items:
+  - - ULTRABALL
+    - 3
+  - - PPUP
+    - 1
+  - - LEAFSTONE
+    - 1
+  spec: 636_oa_ossuary_of_dunes_dune_grotto.yaml
+  arrive:
+  - 15
+  - 29
+- id: 637
+  chapter: 6
+  name: Marrow Road Sand Den
+  host: 620
+  host_spec: 620_the_marrow_road.yaml
+  door:
+  - 102
+  - 32
+  kingdom: Ossaria
+  seed: 7637
+  size:
+  - 30
+  - 26
+  encounters:
+  - 10,MUDBRAY,40,44
+  - 10,SILICOBRA,40,44
+  - 8,CACNEA,40,44
+  - 8,TRAPINCH,40,44
+  - 8,SANDSHREW,40,44
+  - 6,SIGILYPH,41,44
+  - 6,KLAWF,40,44
+  - 4,MARACTUS,41,44
+  - 10,GOLETT,40,44
+  - 10,BALTOY,40,44
+  - 10,DIGLETT_1,40,44
+  - 10,DWEBBLE,40,44
+  items:
+  - - ULTRABALL
+    - 3
+  - - PPUP
+    - 1
+  - - HARDSTONE
+    - 1
+  spec: 637_oa_marrow_road_sand_den.yaml
+  arrive:
+  - 15
+  - 21
+- id: 638
+  chapter: 6
+  name: Leach Canyons Fernhole
+  host: 621
+  host_spec: 621_the_leach_canyons.yaml
+  door:
+  - 9
+  - 44
+  kingdom: Borderland (Ossaria/Elowen)
+  seed: 7638
+  size:
+  - 38
+  - 34
+  encounters:
+  - 8,EKANS,42,46
+  - 8,GULPIN,42,46
+  - 8,SHROODLE,42,46
+  - 8,MASCHIFF,42,46
+  - 8,TRUBBISH,42,46
+  - 6,MUDBRAY,42,46
+  - 8,GRIMER,42,46
+  - 10,BALTOY,42,46
+  - 9,DRIFLOON,42,46
+  - 9,FLAAFFY,42,46
+  - 9,GOLETT,42,46
+  - 9,SANDSHREW,42,46
+  items:
+  - - ULTRABALL
+    - 3
+  - - PPUP
+    - 1
+  - - DRAGONFANG
+    - 1
+  spec: 638_oa_leach_canyons_fernhole.yaml
+  arrive:
+  - 19
+  - 29
+- id: 642
+  chapter: 7
+  name: Lake Sallow Burrow
+  host: 641
+  host_spec: 641_lake_sallow.yaml
+  door:
+  - 61
+  - 12
+  kingdom: Borderland (Elowen/Ashkaar)
+  seed: 7642
+  size:
+  - 38
+  - 30
+  encounters:
+  - 10,SALANDIT,45,49
+  - 10,NUMEL,45,49
+  - 8,PANSEAR,45,49
+  - 8,MASCHIFF,45,49
+  - 8,GRIMER,45,49
+  - 6,BUNEARY,45,49
+  - 8,CAPSAKID,45,49
+  - 9,BALTOY,45,49
+  - 9,SANDSHREW,45,49
+  - 8,DRIFLOON,45,49
+  - 8,FLAAFFY,45,49
+  - 8,GOLETT,45,49
+  items:
+  - - EXPCANDYM
+    - 3
+  - - HEARTSCALE
+    - 2
+  - - SHARPBEAK
+    - 1
+  spec: 642_oa_lake_sallow_burrow.yaml
+  arrive:
+  - 19
+  - 25
+- id: 643
+  chapter: 7
+  name: Miasma Caverns Soot Cellar
+  host: 644
+  host_spec: 644_miasma_caverns.yaml
+  door:
+  - 24
+  - 11
+  kingdom: Nadir
+  seed: 7643
+  size:
+  - 30
+  - 34
+  encounters:
+  - 10,GRIMER,45,50
+  - 10,TRUBBISH,45,50
+  - 16,ARIADOS,45,50
+  - 16,GARBODOR,45,50
+  - 16,GLOOM,45,50
+  - 16,MUK,45,50
+  - 16,SALANDIT,45,50
+  items:
+  - - EXPCANDYM
+    - 3
+  - - HEARTSCALE
+    - 2
+  - - SHINYSTONE
+    - 1
+  spec: 643_oa_miasma_caverns_soot_cellar.yaml
+  arrive:
+  - 15
+  - 29
+- id: 639
+  chapter: 7
+  name: Leechman's Walk Sump
+  host: 640
+  host_spec: 640_leechmans_walk.yaml
+  door:
+  - 68
+  - 29
+  kingdom: Nadir
+  seed: 7639
+  size:
+  - 30
+  - 34
+  encounters:
+  - 13,EKANS,44,48
+  - 8,GULPIN,44,48
+  - 8,STUNKY,44,48
+  - 8,SALANDIT,44,48
+  - 8,BELLSPROUT,44,48
+  - 8,SHROODLE,44,48
+  - 8,TOEDSCOOL,44,48
+  - 6,SEVIPER,44,48
+  - 6,ZANGOOSE,44,48
+  - 5,CARNIVINE,45,48
+  - 8,GLOOM,44,48
+  - 7,SKUNTANK,44,48
+  - 7,TOXEL,44,48
+  items:
+  - - EXPCANDYM
+    - 3
+  - - HEARTSCALE
+    - 2
+  - - WATERSTONE
+    - 1
+  spec: 639_oa_leechman_s_walk_sump.yaml
+  arrive:
+  - 15
+  - 29
+- id: 646
+  chapter: 7
+  name: Miasma Caverns Rust Hollow
+  host: 645
+  host_spec: 645_miasma_caverns_b1f.yaml
+  door:
+  - 9
+  - 18
+  kingdom: Nadir
+  seed: 7646
+  size:
+  - 30
+  - 26
+  encounters:
+  - 5,MUK,49,50
+  - 5,GARBODOR,49,50
+  - 10,SALANDIT,47,50
+  - 10,TOXEL,47,50
+  - 10,ARIADOS,47,50
+  - 10,GLOOM,47,50
+  - 10,GRIMER,47,50
+  - 10,TRUBBISH,47,50
+  - 10,PAWMO,47,50
+  - 10,SKUNTANK,47,50
+  - 10,EKANS,47,50
+  items:
+  - - EXPCANDYM
+    - 3
+  - - HEARTSCALE
+    - 2
+  - - SCOPELENS
+    - 1
+  spec: 646_oa_miasma_caverns_rust_hollow.yaml
+  arrive:
+  - 15
+  - 21
+- id: 647
+  chapter: 7
+  name: Lake Sallow Den
+  host: 641
+  host_spec: 641_lake_sallow.yaml
+  door:
+  - 48
+  - 48
+  kingdom: Borderland (Elowen/Ashkaar)
+  seed: 7647
+  size:
+  - 30
+  - 30
+  encounters:
+  - 10,SALANDIT,45,49
+  - 10,NUMEL,45,49
+  - 8,PANSEAR,45,49
+  - 8,MASCHIFF,45,49
+  - 8,GRIMER,45,49
+  - 6,BUNEARY,45,49
+  - 8,CAPSAKID,45,49
+  - 9,BALTOY,45,49
+  - 9,SANDSHREW,45,49
+  - 8,DRIFLOON,45,49
+  - 8,FLAAFFY,45,49
+  - 8,GOLETT,45,49
+  items:
+  - - EXPCANDYM
+    - 3
+  - - HEARTSCALE
+    - 2
+  - - WIDELENS
+    - 1
+  spec: 647_oa_lake_sallow_den.yaml
+  arrive:
+  - 15
+  - 25
+- id: 649
+  chapter: 7
+  name: Miasma Caverns Sump
+  host: 644
+  host_spec: 644_miasma_caverns.yaml
+  door:
+  - 21
+  - 41
+  kingdom: Nadir
+  seed: 7649
+  size:
+  - 34
+  - 26
+  encounters:
+  - 10,GRIMER,45,50
+  - 10,TRUBBISH,45,50
+  - 16,ARIADOS,45,50
+  - 16,GARBODOR,45,50
+  - 16,GLOOM,45,50
+  - 16,MUK,45,50
+  - 16,SALANDIT,45,50
+  items:
+  - - EXPCANDYM
+    - 3
+  - - HEARTSCALE
+    - 2
+  - - HARDSTONE
+    - 1
+  spec: 649_oa_miasma_caverns_sump.yaml
+  arrive:
+  - 17
+  - 21
+- id: 653
+  chapter: 7
+  name: Leechman's Walk Rat Run
+  host: 640
+  host_spec: 640_leechmans_walk.yaml
+  door:
+  - 46
+  - 40
+  kingdom: Nadir
+  seed: 7653
+  size:
+  - 38
+  - 26
+  encounters:
+  - 13,EKANS,44,48
+  - 8,GULPIN,44,48
+  - 8,STUNKY,44,48
+  - 8,SALANDIT,44,48
+  - 8,BELLSPROUT,44,48
+  - 8,SHROODLE,44,48
+  - 8,TOEDSCOOL,44,48
+  - 6,SEVIPER,44,48
+  - 6,ZANGOOSE,44,48
+  - 5,CARNIVINE,45,48
+  - 8,GLOOM,44,48
+  - 7,SKUNTANK,44,48
+  - 7,TOXEL,44,48
+  items:
+  - - EXPCANDYM
+    - 3
+  - - HEARTSCALE
+    - 2
+  - - SOFTSAND
+    - 1
+  spec: 653_oa_leechman_s_walk_rat_run.yaml
+  arrive:
+  - 19
+  - 21
+- id: 654
+  chapter: 7
+  name: Miasma Caverns Gutter Hole
+  host: 645
+  host_spec: 645_miasma_caverns_b1f.yaml
+  door:
+  - 9
+  - 32
+  kingdom: Nadir
+  seed: 7654
+  size:
+  - 38
+  - 30
+  encounters:
+  - 5,MUK,49,50
+  - 5,GARBODOR,49,50
+  - 10,SALANDIT,47,50
+  - 10,TOXEL,47,50
+  - 10,ARIADOS,47,50
+  - 10,GLOOM,47,50
+  - 10,GRIMER,47,50
+  - 10,TRUBBISH,47,50
+  - 10,PAWMO,47,50
+  - 10,SKUNTANK,47,50
+  - 10,EKANS,47,50
+  items:
+  - - EXPCANDYM
+    - 3
+  - - HEARTSCALE
+    - 2
+  - - MOONSTONE
+    - 1
+  spec: 654_oa_miasma_caverns_gutter_hole.yaml
+  arrive:
+  - 19
+  - 25
+- id: 655
+  chapter: 7
+  name: Lake Sallow Grotto
+  host: 641
+  host_spec: 641_lake_sallow.yaml
+  door:
+  - 72
+  - 5
+  kingdom: Borderland (Elowen/Ashkaar)
+  seed: 7655
+  size:
+  - 30
+  - 30
+  encounters:
+  - 10,SALANDIT,45,49
+  - 10,NUMEL,45,49
+  - 8,PANSEAR,45,49
+  - 8,MASCHIFF,45,49
+  - 8,GRIMER,45,49
+  - 6,BUNEARY,45,49
+  - 8,CAPSAKID,45,49
+  - 9,BALTOY,45,49
+  - 9,SANDSHREW,45,49
+  - 8,DRIFLOON,45,49
+  - 8,FLAAFFY,45,49
+  - 8,GOLETT,45,49
+  items:
+  - - EXPCANDYM
+    - 3
+  - - HEARTSCALE
+    - 2
+  - - TWISTEDSPOON
+    - 1
+  spec: 655_oa_lake_sallow_grotto.yaml
+  arrive:
+  - 15
+  - 25
+- id: 667
+  chapter: 8
+  name: Cinderhorn Slag Grotto
+  host: 665
+  host_spec: 665_the_cinderhorn_2f.yaml
+  door:
+  - 37
+  - 14
+  kingdom: Ashkaar
+  seed: 7667
+  size:
+  - 30
+  - 30
+  encounters:
+  - 10,MAGCARGO,51,54
+  - 8,CAMERUPT,51,54
+  - 8,MAGMAR,51,54
+  - 8,GRAVELER,51,54
+  - 8,HEATMOR,51,54
+  - 6,TURTONATOR,51,54
+  - 8,CENTISKORCH,51,54
+  - 9,COALOSSAL,51,54
+  - 6,DRUDDIGON,51,54
+  - 8,CARKOL,51,54
+  - 7,MAGBY,51,54
+  - 7,NUMEL,51,54
+  - 7,SLUGMA,51,54
+  items:
+  - - EXPCANDYM
+    - 3
+  - - PPUP
+    - 1
+  - - DUSKSTONE
+    - 1
+  spec: 667_oa_cinderhorn_slag_grotto.yaml
+  arrive:
+  - 15
+  - 25
+- id: 659
+  chapter: 8
+  name: Cinderhorn Ember Den
+  host: 664
+  host_spec: 664_the_cinderhorn_1f.yaml
+  door:
+  - 41
+  - 28
+  kingdom: Ashkaar
+  seed: 7659
+  size:
+  - 34
+  - 30
+  encounters:
+  - 15,SLUGMA,49,53
+  - 10,NUMEL,49,53
+  - 8,MAGBY,49,53
+  - 8,HEATMOR,49,53
+  - 8,GEODUDE,49,53
+  - 10,CARKOL,49,53
+  - 9,CAMERUPT,49,53
+  - 8,CENTISKORCH,49,53
+  - 8,COALOSSAL,49,53
+  - 8,DRUDDIGON,49,53
+  - 8,MAGCARGO,49,53
+  items:
+  - - EXPCANDYM
+    - 3
+  - - PPUP
+    - 1
+  - - METALCOAT
+    - 1
+  spec: 659_oa_cinderhorn_ember_den.yaml
+  arrive:
+  - 17
+  - 25
+- id: 657
+  chapter: 8
+  name: Petrified Ashwood Sunken Cellar
+  host: 663
+  host_spec: 663_the_petrified_ashwood.yaml
+  door:
+  - 47
+  - 28
+  kingdom: Borderland (Ashkaar/Ossaria)
+  seed: 7657
+  size:
+  - 30
+  - 34
+  encounters:
+  - 6,SUDOWOODO,50,54
+  - 8,CARKOL,50,54
+  - 4,COALOSSAL,50,54
+  - 8,SIZZLIPEDE,50,54
+  - 4,CENTISKORCH,50,54
+  - 6,GOLETT,50,54
+  - 6,SALANDIT,50,54
+  - 4,DRUDDIGON,51,54
+  - 11,TURTONATOR,50,54
+  - 11,HEATMOR,50,54
+  - 11,CAMERUPT,50,54
+  - 11,NUMEL,50,54
+  - 10,MAGCARGO,50,54
+  items:
+  - - EXPCANDYM
+    - 3
+  - - PPUP
+    - 1
+  - - WATERSTONE
+    - 1
+  spec: 657_oa_petrified_ashwood_sunken_cellar.yaml
+  arrive:
+  - 15
+  - 29
+- id: 656
+  chapter: 8
+  name: Ironway Grotto
+  host: 661
+  host_spec: 661_the_ironway.yaml
+  door:
+  - 26
+  - 32
+  kingdom: Borderland (Elowen/Ashkaar)
+  seed: 7656
+  size:
+  - 34
+  - 34
+  encounters:
+  - 6,THROH,50,54
+  - 6,SAWK,50,54
+  - 6,CYCLIZAR,50,54
+  - 4,DRUDDIGON,51,54
+  - 8,SALANDIT,50,54
+  - 8,FLAMIGO,50,54
+  - 13,BALTOY,50,54
+  - 13,SANDSHREW,50,54
+  - 12,DRIFLOON,50,54
+  - 12,GOLETT,50,54
+  - 12,FLAAFFY,50,54
+  items:
+  - - EXPCANDYM
+    - 3
+  - - PPUP
+    - 1
+  - - SILVERPOWDER
+    - 1
+  spec: 656_oa_ironway_grotto.yaml
+  arrive:
+  - 17
+  - 29
+- id: 669
+  chapter: 8
+  name: Cinderhorn Caldera Brand Den
+  host: 666
+  host_spec: 666_the_cinderhorn_caldera.yaml
+  door:
+  - 49
+  - 24
+  kingdom: Ashkaar
+  seed: 7669
+  size:
+  - 38
+  - 26
+  encounters:
+  - 6,DRUDDIGON,52,55
+  - 8,TURTONATOR,52,55
+  - 10,SALANDIT,52,55
+  - 10,MAGMAR,52,55
+  - 10,CAMERUPT,52,55
+  - 10,CENTISKORCH,52,55
+  - 10,MAGCARGO,52,55
+  - 6,CARKOL,52,55
+  - 8,HEATMOR,52,55
+  - 8,NUMEL,52,55
+  - 7,SIZZLIPEDE,52,55
+  - 7,DRAMPA,52,55
+  items:
+  - - EXPCANDYM
+    - 3
+  - - PPUP
+    - 1
+  - - LEAFSTONE
+    - 1
+  spec: 669_oa_cinderhorn_caldera_brand_den.yaml
+  arrive:
+  - 19
+  - 21
+- id: 674
+  chapter: 8
+  name: Cinderglass Barrens Dune Grotto
+  host: 662
+  host_spec: 662_the_cinderglass_barrens.yaml
+  door:
+  - 109
+  - 46
+  kingdom: Borderland (Ashkaar/Ossaria)
+  seed: 7674
+  size:
+  - 34
+  - 30
+  encounters:
+  - 16,NUMEL,49,53
+  - 10,CARKOL,49,53
+  - 8,VIBRAVA,49,54
+  - 6,CAMERUPT,49,54
+  - 6,HEATMOR,49,53
+  - 6,SANDACONDA,49,54
+  - 6,MAGCARGO,51,54
+  - 6,DRUDDIGON,50,54
+  - 5,TURTONATOR,49,54
+  - 7,SALANDIT,49,53
+  - 6,GOLETT,49,53
+  - 6,CENTISKORCH,49,53
+  - 6,SIZZLIPEDE,49,53
+  - 6,COALOSSAL,49,53
+  items:
+  - - EXPCANDYM
+    - 3
+  - - PPUP
+    - 1
+  - - BLACKBELT
+    - 1
+  spec: 674_oa_cinderglass_barrens_dune_grotto.yaml
+  arrive:
+  - 17
+  - 25
+- id: 675
+  chapter: 8
+  name: Ashmarch Brand Den
+  host: 660
+  host_spec: 660_the_ashmarch.yaml
+  door:
+  - 21
+  - 36
+  kingdom: Ashkaar
+  seed: 7675
+  size:
+  - 38
+  - 34
+  encounters:
+  - 12,SLUGMA,48,52
+  - 10,NUMEL,48,52
+  - 6,MAGBY,48,52
+  - 8,CARKOL,48,52
+  - 8,SIZZLIPEDE,48,52
+  - 6,HEATMOR,48,52
+  - 8,CAPSAKID,48,52
+  - 9,SALANDIT,48,52
+  - 9,TURTONATOR,48,52
+  - 8,MAGMAR,48,52
+  - 8,DRUDDIGON,48,52
+  - 8,CAMERUPT,48,52
+  items:
+  - - EXPCANDYM
+    - 3
+  - - PPUP
+    - 1
+  - - DAWNSTONE
+    - 1
+  spec: 675_oa_ashmarch_brand_den.yaml
+  arrive:
+  - 19
+  - 29
+- id: 676
+  chapter: 8
+  name: Cinderhorn Brand Den
+  host: 665
+  host_spec: 665_the_cinderhorn_2f.yaml
+  door:
+  - 18
+  - 26
+  kingdom: Ashkaar
+  seed: 7676
+  size:
+  - 30
+  - 34
+  encounters:
+  - 10,MAGCARGO,51,54
+  - 8,CAMERUPT,51,54
+  - 8,MAGMAR,51,54
+  - 8,GRAVELER,51,54
+  - 8,HEATMOR,51,54
+  - 6,TURTONATOR,51,54
+  - 8,CENTISKORCH,51,54
+  - 9,COALOSSAL,51,54
+  - 6,DRUDDIGON,51,54
+  - 8,CARKOL,51,54
+  - 7,MAGBY,51,54
+  - 7,NUMEL,51,54
+  - 7,SLUGMA,51,54
+  items:
+  - - EXPCANDYM
+    - 3
+  - - PPUP
+    - 1
+  - - SCOPELENS
+    - 1
+  spec: 676_oa_cinderhorn_brand_den.yaml
+  arrive:
+  - 15
+  - 29
+- id: 683
+  chapter: 9
+  name: Grudgestone Quarry Drain Den
+  host: 684
+  host_spec: 684_grudgestone_quarry.yaml
+  door:
+  - 34
+  - 40
+  kingdom: Nadir
+  seed: 7683
+  size:
+  - 30
+  - 26
+  encounters:
+  - 8,BOLDORE,53,57
+  - 8,GRAVELER,53,57
+  - 5,HARIYAMA,53,57
+  - 4,DRUDDIGON,53,57
+  - 8,PAWMO,53,57
+  - 5,STONJOURNER,54,57
+  - 13,MABOSSTIFF,53,57
+  - 13,SKUNTANK,53,57
+  - 12,DRAPION,53,57
+  - 12,LIEPARD,53,57
+  - 12,CRABOMINABLE,53,57
+  items:
+  - - EXPCANDYL
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - BLACKGLASSES
+    - 1
+  spec: 683_oa_grudgestone_quarry_drain_den.yaml
+  arrive:
+  - 15
+  - 21
+- id: 686
+  chapter: 9
+  name: Grudgestone Quarry Sump
+  host: 685
+  host_spec: 685_grudgestone_quarry_b1f.yaml
+  door:
+  - 30
+  - 29
+  kingdom: Nadir
+  seed: 7686
+  size:
+  - 30
+  - 30
+  encounters:
+  - 8,GRAVELER,55,58
+  - 6,ONIX,55,58
+  - 6,DRUDDIGON,55,58
+  - 4,BOLDORE,55,58
+  - 4,RHYHORN,55,58
+  - 8,MABOSSTIFF,55,58
+  - 6,SKUNTANK,55,58
+  - 12,DRAPION,55,58
+  - 12,HARIYAMA,55,58
+  - 12,LIEPARD,55,58
+  - 11,CRABOMINABLE,55,58
+  - 11,PAWMO,55,58
+  items:
+  - - EXPCANDYL
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - MIRACLESEED
+    - 1
+  spec: 686_oa_grudgestone_quarry_sump.yaml
+  arrive:
+  - 15
+  - 25
+- id: 679
+  chapter: 9
+  name: Rootdeep Hollow
+  host: 680
+  host_spec: 680_the_rootdeep.yaml
+  door:
+  - 29
+  - 41
+  kingdom: Borderland (Nadir/Elowen)
+  seed: 7679
+  size:
+  - 38
+  - 34
+  encounters:
+  - 8,PARASECT,52,56
+  - 8,SHIINOTIC,52,56
+  - 4,DRAPION,53,56
+  - 6,LIEPARD,52,56
+  - 6,TOEDSCRUEL,52,56
+  - 6,BRAMBLIN,52,56
+  - 4,MABOSSTIFF,52,56
+  - 12,BOLDORE,52,56
+  - 12,DRUDDIGON,52,56
+  - 12,GRAVELER,52,56
+  - 11,HARIYAMA,52,56
+  - 11,ONIX,52,56
+  items:
+  - - EXPCANDYL
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - SUNSTONE
+    - 1
+  spec: 679_oa_rootdeep_hollow.yaml
+  arrive:
+  - 19
+  - 29
+- id: 678
+  chapter: 9
+  name: Prism Falls Hollow
+  host: 681
+  host_spec: 681_prism_falls.yaml
+  door:
+  - 113
+  - 40
+  kingdom: Elowen
+  seed: 7678
+  size:
+  - 34
+  - 34
+  encounters:
+  - 8,SPRITZEE,54,58
+  - 6,MILCERY,54,58
+  - 8,JIGGLYPUFF,54,58
+  - 6,CHIMECHO,54,58
+  - 6,KLEFKI,54,58
+  - 6,GIRAFARIG,54,58
+  - 6,SAWSBUCK,54,58
+  - 8,ALTARIA,54,58
+  - 8,JUMPLUFF,54,58
+  - 6,RIBOMBEE,54,58
+  - 7,AUDINO,54,58
+  - 7,BOUFFALANT,54,58
+  - 6,DOLLIV,54,58
+  - 6,EXEGGCUTE,54,58
+  - 6,FARFETCHD,54,58
+  items:
+  - - EXPCANDYL
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - HARDSTONE
+    - 1
+  spec: 678_oa_prism_falls_hollow.yaml
+  arrive:
+  - 17
+  - 29
+- id: 677
+  chapter: 9
+  name: Royal Chase Rootway
+  host: 682
+  host_spec: 682_the_royal_chase.yaml
+  door:
+  - 44
+  - 16
+  kingdom: Elowen
+  seed: 7677
+  size:
+  - 34
+  - 30
+  encounters:
+  - 6,FARFETCHD_1,53,58
+  - 4,FARFETCHD,53,58
+  - 6,LICKITUNG,53,58
+  - 8,STANTLER,53,58
+  - 6,SAWSBUCK,53,58
+  - 8,SKIDDO,53,58
+  - 6,EXEGGCUTE,53,58
+  - 4,PINSIR,53,58
+  - 6,AUDINO,53,58
+  - 6,LOKIX,53,58
+  - 6,SPIDOPS,53,58
+  - 6,DOLLIV,53,58
+  - 5,OINKOLOGNE,53,58
+  - 6,BOUFFALANT,53,58
+  - 5,GIRAFARIG,53,58
+  - 4,JIGGLYPUFF,53,58
+  - 4,JUMPLUFF,53,58
+  - 4,KLEFKI,53,58
+  items:
+  - - EXPCANDYL
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - METALCOAT
+    - 1
+  spec: 677_oa_royal_chase_rootway.yaml
+  arrive:
+  - 17
+  - 25
+- id: 687
+  chapter: 9
+  name: Grudgestone Quarry Rat Run
+  host: 684
+  host_spec: 684_grudgestone_quarry.yaml
+  door:
+  - 33
+  - 32
+  kingdom: Nadir
+  seed: 7687
+  size:
+  - 30
+  - 34
+  encounters:
+  - 8,BOLDORE,53,57
+  - 8,GRAVELER,53,57
+  - 5,HARIYAMA,53,57
+  - 4,DRUDDIGON,53,57
+  - 8,PAWMO,53,57
+  - 5,STONJOURNER,54,57
+  - 13,MABOSSTIFF,53,57
+  - 13,SKUNTANK,53,57
+  - 12,DRAPION,53,57
+  - 12,LIEPARD,53,57
+  - 12,CRABOMINABLE,53,57
+  items:
+  - - EXPCANDYL
+    - 2
+  - - HEARTSCALE
+    - 2
+  - - QUICKCLAW
+    - 1
+  spec: 687_oa_grudgestone_quarry_rat_run.yaml
+  arrive:
+  - 15
+  - 29
+- id: 706
+  chapter: 10
+  name: Frostfang Pass Icefall
+  host: 705
+  host_spec: 705_frostfang_pass_2f.yaml
+  door:
+  - 34
+  - 29
+  kingdom: Isenmar
+  seed: 7706
+  size:
+  - 34
+  - 34
+  encounters:
+  - 10,SEALEO,60,63
+  - 10,VANILLISH,60,63
+  - 10,CRYOGONAL,60,63
+  - 6,BEARTIC,60,63
+  - 6,AVALUGG,60,63
+  - 4,MRMIME_1,60,63
+  - 8,JYNX,60,63
+  - 6,FROSMOTH,60,63
+  - 6,DELIBIRD,60,63
+  - 7,BERGMITE,60,63
+  - 7,EISCUE,60,63
+  - 7,CRABOMINABLE,60,63
+  - 7,CUBCHOO,60,63
+  - 6,SANDSHREW_1,60,63
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - MIRACLESEED
+    - 1
+  spec: 706_oa_frostfang_pass_icefall.yaml
+  arrive:
+  - 17
+  - 29
+- id: 702
+  chapter: 10
+  name: Hart's Run Fernhole
+  host: 700
+  host_spec: 700_the_harts_run.yaml
+  door:
+  - 63
+  - 35
+  kingdom: Elowen
+  seed: 7702
+  size:
+  - 30
+  - 34
+  encounters:
+  - 8,KRICKETUNE,56,60
+  - 6,LEAVANNY,56,60
+  - 6,LURANTIS,56,60
+  - 8,PUMPKABOO,56,60
+  - 6,APPLIN,56,60
+  - 4,VESPIQUEN,56,60
+  - 6,COMBEE,56,60
+  - 8,BRAMBLIN,56,60
+  - 6,TOEDSCOOL,56,60
+  - 6,CAPSAKID,56,60
+  - 6,DOLLIV,56,60
+  - 6,SPIDOPS,56,60
+  - 6,LOKIX,56,60
+  - 8,ARIADOS,56,60
+  - 5,SAWSBUCK,56,60
+  - 5,AUDINO,56,60
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - POISONBARB
+    - 1
+  spec: 702_oa_hart_s_run_fernhole.yaml
+  arrive:
+  - 15
+  - 29
+- id: 707
+  chapter: 10
+  name: Frostfang Pass Ice Hole
+  host: 704
+  host_spec: 704_frostfang_pass.yaml
+  door:
+  - 27
+  - 43
+  kingdom: Isenmar
+  seed: 7707
+  size:
+  - 30
+  - 30
+  encounters:
+  - 10,BERGMITE,58,62
+  - 8,CRYOGONAL,58,62
+  - 8,SEALEO,58,62
+  - 8,VANILLISH,58,62
+  - 8,JYNX,58,62
+  - 4,EISCUE,58,62
+  - 11,AVALUGG,58,62
+  - 11,BEARTIC,58,62
+  - 11,DELIBIRD,58,62
+  - 11,FROSMOTH,58,62
+  - 10,MRMIME_1,58,62
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - ROCKYHELMET
+    - 1
+  spec: 707_oa_frostfang_pass_ice_hole.yaml
+  arrive:
+  - 15
+  - 25
+- id: 697
+  chapter: 10
+  name: Gossamer Heartwood Rootway
+  host: 703
+  host_spec: 703_gossamer_heartwood.yaml
+  door:
+  - 56
+  - 60
+  kingdom: Elowen
+  seed: 7697
+  size:
+  - 34
+  - 30
+  encounters:
+  - 6,BUTTERFREE,57,62
+  - 6,BEEDRILL,57,62
+  - 5,BEAUTIFLY,57,62
+  - 5,DUSTOX,57,62
+  - 6,VIVILLON,57,62
+  - 4,ORBEETLE,57,62
+  - 6,CHARJABUG,57,62
+  - 6,LEAVANNY,57,62
+  - 4,CENTISKORCH,57,62
+  - 6,RIBOMBEE,57,62
+  - 6,SHIINOTIC,57,62
+  - 6,GALVANTULA,57,62
+  - 4,MASQUERAIN,57,62
+  - 6,PARASECT,57,62
+  - 6,SAWSBUCK,57,62
+  - 6,AUDINO,57,62
+  - 6,DOLLIV,57,62
+  - 6,LOKIX,57,62
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - SHINYSTONE
+    - 1
+  spec: 697_oa_gossamer_heartwood_rootway.yaml
+  arrive:
+  - 17
+  - 25
+- id: 696
+  chapter: 10
+  name: Hoarwood Rootway
+  host: 701
+  host_spec: 701_the_hoarwood.yaml
+  door:
+  - 36
+  - 49
+  kingdom: Borderland (Elowen/Isenmar)
+  seed: 7696
+  size:
+  - 30
+  - 30
+  encounters:
+  - 10,CUBCHOO,58,62
+  - 10,VANILLITE,58,62
+  - 10,BERGMITE,58,62
+  - 6,URSARING,58,62
+  - 8,SANDSHREW_1,58,62
+  - 4,STANTLER,58,62
+  - 4,SAWSBUCK,58,62
+  - 10,AUDINO,58,62
+  - 10,DOLLIV,58,62
+  - 10,LOKIX,58,62
+  - 9,BOUFFALANT,58,62
+  - 9,EXEGGCUTE,58,62
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - WEAKNESSPOLICY
+    - 1
+  spec: 696_oa_hoarwood_rootway.yaml
+  arrive:
+  - 15
+  - 25
+- id: 709
+  chapter: 10
+  name: Frostfang Pass Drift Hollow
+  host: 705
+  host_spec: 705_frostfang_pass_2f.yaml
+  door:
+  - 42
+  - 42
+  kingdom: Isenmar
+  seed: 7709
+  size:
+  - 30
+  - 26
+  encounters:
+  - 10,SEALEO,60,63
+  - 10,VANILLISH,60,63
+  - 10,CRYOGONAL,60,63
+  - 6,BEARTIC,60,63
+  - 6,AVALUGG,60,63
+  - 4,MRMIME_1,60,63
+  - 8,JYNX,60,63
+  - 6,FROSMOTH,60,63
+  - 6,DELIBIRD,60,63
+  - 7,BERGMITE,60,63
+  - 7,EISCUE,60,63
+  - 7,CRABOMINABLE,60,63
+  - 7,CUBCHOO,60,63
+  - 6,SANDSHREW_1,60,63
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - METALCOAT
+    - 1
+  spec: 709_oa_frostfang_pass_drift_hollow.yaml
+  arrive:
+  - 15
+  - 21
+- id: 695
+  chapter: 10
+  name: Hart's Run Burrow
+  host: 700
+  host_spec: 700_the_harts_run.yaml
+  door:
+  - 40
+  - 21
+  kingdom: Elowen
+  seed: 7695
+  size:
+  - 34
+  - 26
+  encounters:
+  - 8,KRICKETUNE,56,60
+  - 6,LEAVANNY,56,60
+  - 6,LURANTIS,56,60
+  - 8,PUMPKABOO,56,60
+  - 6,APPLIN,56,60
+  - 4,VESPIQUEN,56,60
+  - 6,COMBEE,56,60
+  - 8,BRAMBLIN,56,60
+  - 6,TOEDSCOOL,56,60
+  - 6,CAPSAKID,56,60
+  - 6,DOLLIV,56,60
+  - 6,SPIDOPS,56,60
+  - 6,LOKIX,56,60
+  - 8,ARIADOS,56,60
+  - 5,SAWSBUCK,56,60
+  - 5,AUDINO,56,60
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - WISEGLASSES
+    - 1
+  spec: 695_oa_hart_s_run_burrow.yaml
+  arrive:
+  - 17
+  - 21
+- id: 713
+  chapter: 10
+  name: Frostfang Pass Rime Grotto
+  host: 704
+  host_spec: 704_frostfang_pass.yaml
+  door:
+  - 34
+  - 36
+  kingdom: Isenmar
+  seed: 7713
+  size:
+  - 30
+  - 26
+  encounters:
+  - 10,BERGMITE,58,62
+  - 8,CRYOGONAL,58,62
+  - 8,SEALEO,58,62
+  - 8,VANILLISH,58,62
+  - 8,JYNX,58,62
+  - 4,EISCUE,58,62
+  - 11,AVALUGG,58,62
+  - 11,BEARTIC,58,62
+  - 11,DELIBIRD,58,62
+  - 11,FROSMOTH,58,62
+  - 10,MRMIME_1,58,62
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - MUSCLEBAND
+    - 1
+  spec: 713_oa_frostfang_pass_rime_grotto.yaml
+  arrive:
+  - 15
+  - 21
+- id: 694
+  chapter: 10
+  name: Gossamer Heartwood Burrow
+  host: 703
+  host_spec: 703_gossamer_heartwood.yaml
+  door:
+  - 52
+  - 41
+  kingdom: Elowen
+  seed: 7694
+  size:
+  - 38
+  - 30
+  encounters:
+  - 6,BUTTERFREE,57,62
+  - 6,BEEDRILL,57,62
+  - 5,BEAUTIFLY,57,62
+  - 5,DUSTOX,57,62
+  - 6,VIVILLON,57,62
+  - 4,ORBEETLE,57,62
+  - 6,CHARJABUG,57,62
+  - 6,LEAVANNY,57,62
+  - 4,CENTISKORCH,57,62
+  - 6,RIBOMBEE,57,62
+  - 6,SHIINOTIC,57,62
+  - 6,GALVANTULA,57,62
+  - 4,MASQUERAIN,57,62
+  - 6,PARASECT,57,62
+  - 6,SAWSBUCK,57,62
+  - 6,AUDINO,57,62
+  - 6,DOLLIV,57,62
+  - 6,LOKIX,57,62
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - FIRESTONE
+    - 1
+  spec: 694_oa_gossamer_heartwood_burrow.yaml
+  arrive:
+  - 19
+  - 25
+- id: 689
+  chapter: 10
+  name: Hoarwood Burrow
+  host: 701
+  host_spec: 701_the_hoarwood.yaml
+  door:
+  - 17
+  - 68
+  kingdom: Borderland (Elowen/Isenmar)
+  seed: 7689
+  size:
+  - 30
+  - 26
+  encounters:
+  - 10,CUBCHOO,58,62
+  - 10,VANILLITE,58,62
+  - 10,BERGMITE,58,62
+  - 6,URSARING,58,62
+  - 8,SANDSHREW_1,58,62
+  - 4,STANTLER,58,62
+  - 4,SAWSBUCK,58,62
+  - 10,AUDINO,58,62
+  - 10,DOLLIV,58,62
+  - 10,LOKIX,58,62
+  - 9,BOUFFALANT,58,62
+  - 9,EXEGGCUTE,58,62
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - QUICKCLAW
+    - 1
+  spec: 689_oa_hoarwood_burrow.yaml
+  arrive:
+  - 15
+  - 21
+- id: 714
+  chapter: 10
+  name: Frostfang Pass Frost Den
+  host: 705
+  host_spec: 705_frostfang_pass_2f.yaml
+  door:
+  - 26
+  - 34
+  kingdom: Isenmar
+  seed: 7714
+  size:
+  - 38
+  - 30
+  encounters:
+  - 10,SEALEO,60,63
+  - 10,VANILLISH,60,63
+  - 10,CRYOGONAL,60,63
+  - 6,BEARTIC,60,63
+  - 6,AVALUGG,60,63
+  - 4,MRMIME_1,60,63
+  - 8,JYNX,60,63
+  - 6,FROSMOTH,60,63
+  - 6,DELIBIRD,60,63
+  - 7,BERGMITE,60,63
+  - 7,EISCUE,60,63
+  - 7,CRABOMINABLE,60,63
+  - 7,CUBCHOO,60,63
+  - 6,SANDSHREW_1,60,63
+  items:
+  - - EXPCANDYL
+    - 2
+  - - PPUP
+    - 2
+  - - MUSCLEBAND
+    - 1
+  spec: 714_oa_frostfang_pass_frost_den.yaml
+  arrive:
+  - 19
+  - 25
+- id: 722
+  chapter: 11
+  name: Cloudstair Cable Cut
+  host: 724
+  host_spec: 724_cloudstair_lower.yaml
+  door:
+  - 49
+  - 34
+  kingdom: Zenith
+  seed: 7722
+  size:
+  - 30
+  - 30
+  encounters:
+  - 8,KILOWATTREL,62,66
+  - 6,BRAVIARY,67
+  - 6,MANDIBUZZ,67
+  - 8,NOIBAT,62,66
+  - 8,MURKROW,62,66
+  - 6,LYCANROC,62,66
+  - 6,BOMBIRDIER,62,66
+  - 4,FLAMIGO,62,66
+  - 10,ALTARIA,62,66
+  - 10,HONCHKROW,62,66
+  - 10,DODRIO,62,66
+  - 9,NOIVERN,62,66
+  - 9,SIGILYPH,62,66
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - DRAGONFANG
+    - 1
+  spec: 722_oa_cloudstair_cable_cut.yaml
+  arrive:
+  - 15
+  - 25
+- id: 747
+  chapter: 12
+  name: Stormwatch Spire Bolt Hole
+  host: 745
+  host_spec: 745_stormwatch_spire_2f.yaml
+  door:
+  - 19
+  - 13
+  kingdom: Zenith
+  seed: 7747
+  size:
+  - 38
+  - 30
+  encounters:
+  - 8,ELECTRODE,67,70
+  - 8,EELEKTRIK,67,70
+  - 6,KLINKLANG,67,70
+  - 10,KILOWATTREL,67,70
+  - 8,BRONZONG,67,70
+  - 8,GALVANTULA,67,70
+  - 6,PAWMOT,67,70
+  - 8,ZEBSTRIKA,67,70
+  - 10,VAROOM,67,70
+  - 7,DELIBIRD,67,70
+  - 7,PAWMO,67,70
+  - 7,KLANG,67,70
+  - 7,SANDSHREW_1,67,70
+  items:
+  - - EXPCANDYL
+    - 3
+  - - PPMAX
+    - 1
+  - - BLACKBELT
+    - 1
+  spec: 747_oa_stormwatch_spire_bolt_hole.yaml
+  arrive:
+  - 19
+  - 25
+- id: 739
+  chapter: 12
+  name: Antumbra Threshold Grotto
+  host: 743
+  host_spec: 743_antumbra_threshold.yaml
+  door:
+  - 73
+  - 12
+  kingdom: Borderland (Elowen/Antumbra)
+  seed: 7739
+  size:
+  - 30
+  - 26
+  encounters:
+  - 4,SPOINK,66,70
+  - 6,BRAMBLIN,66,70
+  - 8,MISDREAVUS,66,70
+  - 6,MEOWSTIC,66,70
+  - 6,MASCHIFF,66,70
+  - 8,INKAY,66,70
+  - 6,LIEPARD,66,70
+  - 6,BANETTE,66,70
+  - 10,SAWSBUCK,66,70
+  - 10,RIBOMBEE,66,70
+  - 10,SHIINOTIC,66,70
+  - 10,DUSTOX,66,70
+  - 10,FLOETTE,66,70
+  items:
+  - - EXPCANDYL
+    - 3
+  - - PPMAX
+    - 1
+  - - METALCOAT
+    - 1
+  spec: 739_oa_antumbra_threshold_grotto.yaml
+  arrive:
+  - 15
+  - 21
+- id: 738
+  chapter: 12
+  name: Conductors' Causeway Spark Hollow
+  host: 740
+  host_spec: 740_conductors_causeway.yaml
+  door:
+  - 27
+  - 26
+  kingdom: Zenith
+  seed: 7738
+  size:
+  - 38
+  - 30
+  encounters:
+  - 8,EMOLGA,64,68
+  - 6,ZEBSTRIKA,64,68
+  - 6,AMPHAROS,64,68
+  - 6,SWANNA,64,68
+  - 8,DRIFBLIM,64,68
+  - 6,ORICORIO_1,64,68
+  - 10,UNFEZANT,64,68
+  - 8,KILOWATTREL,64,68
+  - 8,ALTARIA,64,68
+  - 6,BOMBIRDIER,64,68
+  - 6,CRAMORANT,64,68
+  - 8,NOIVERN,64,68
+  - 7,BRAVIARY,64,68
+  - 7,SIGILYPH,64,68
+  items:
+  - - EXPCANDYL
+    - 3
+  - - PPMAX
+    - 1
+  - - HARDSTONE
+    - 1
+  spec: 738_oa_conductors_causeway_spark_hollow.yaml
+  arrive:
+  - 19
+  - 25
+- id: 749
+  chapter: 12
+  name: Stormwatch Spire Wire Den
+  host: 746
+  host_spec: 746_stormwatch_spire_roof.yaml
+  door:
+  - 19
+  - 9
+  kingdom: Zenith
+  seed: 7749
+  size:
+  - 34
+  - 26
+  encounters:
+  - 12,KILOWATTREL,68,69
+  - 8,BRAVIARY,68,69
+  - 8,EMOLGA,68,69
+  - 8,ORICORIO_1,68,69
+  - 8,DRIFBLIM,68,69
+  - 8,ALTARIA,68,69
+  - 6,NOIVERN,68,69
+  - 4,ARCHEN,68,69
+  - 8,SIGILYPH,68,69
+  - 8,BOMBIRDIER,68,69
+  - 8,HONCHKROW,68,69
+  - 7,DODRIO,68,69
+  - 7,FLAMIGO,68,69
+  items:
+  - - EXPCANDYL
+    - 3
+  - - PPMAX
+    - 1
+  - - THUNDERSTONE
+    - 1
+  spec: 749_oa_stormwatch_spire_wire_den.yaml
+  arrive:
+  - 17
+  - 21
+- id: 737
+  chapter: 12
+  name: Wired Wood Hollow
+  host: 741
+  host_spec: 741_the_wired_wood.yaml
+  door:
+  - 34
+  - 23
+  kingdom: Borderland (Zenith/Elowen)
+  seed: 7737
+  size:
+  - 34
+  - 26
+  encounters:
+  - 6,JIGGLYPUFF,66,70
+  - 8,GRANBULL,66,70
+  - 6,DACHSBUN,66,70
+  - 6,MAUSHOLD,66,70
+  - 6,OINKOLOGNE,66,70
+  - 8,FLOETTE,66,70
+  - 6,TINKATUFF,66,70
+  - 6,LUXRAY,66,70
+  - 6,MANECTRIC,66,70
+  - 6,BOLTUND,66,70
+  - 6,HELIOLISK,66,70
+  - 6,BRONZONG,66,70
+  - 6,KLANG,66,70
+  - 6,HERDIER,66,70
+  - 6,SAWSBUCK,66,70
+  - 6,AUDINO,66,70
+  items:
+  - - EXPCANDYL
+    - 3
+  - - PPMAX
+    - 1
+  - - WISEGLASSES
+    - 1
+  spec: 737_oa_wired_wood_hollow.yaml
+  arrive:
+  - 17
+  - 21
+- id: 736
+  chapter: 12
+  name: Stormwatch Spire Cable Cut
+  host: 744
+  host_spec: 744_stormwatch_spire_1f.yaml
+  door:
+  - 15
+  - 5
+  kingdom: Zenith
+  seed: 7736
+  size:
+  - 34
+  - 34
+  encounters:
+  - 8,ELECTRODE,65,69
+  - 8,EELEKTRIK,65,69
+  - 6,VIKAVOLT,65,69
+  - 8,GALVANTULA,65,69
+  - 8,DRIFBLIM,65,69
+  - 6,HONCHKROW,65,69
+  - 8,KLANG,65,69
+  - 6,BRONZONG,65,69
+  - 6,LUXRAY,65,69
+  - 6,MANECTRIC,65,69
+  - 6,BOLTUND,65,69
+  - 4,HELIOLISK,65,69
+  - 6,BELLIBOLT,65,69
+  - 7,DELIBIRD,65,69
+  - 7,PAWMO,65,69
+  items:
+  - - EXPCANDYL
+    - 3
+  - - PPMAX
+    - 1
+  - - NEVERMELTICE
+    - 1
+  spec: 736_oa_stormwatch_spire_cable_cut.yaml
+  arrive:
+  - 17
+  - 29
+- id: 735
+  chapter: 12
+  name: Stormwatch Spire Relay Pit
+  host: 745
+  host_spec: 745_stormwatch_spire_2f.yaml
+  door:
+  - 20
+  - 20
+  kingdom: Zenith
+  seed: 7735
+  size:
+  - 30
+  - 26
+  encounters:
+  - 8,ELECTRODE,67,70
+  - 8,EELEKTRIK,67,70
+  - 6,KLINKLANG,67,70
+  - 10,KILOWATTREL,67,70
+  - 8,BRONZONG,67,70
+  - 8,GALVANTULA,67,70
+  - 6,PAWMOT,67,70
+  - 8,ZEBSTRIKA,67,70
+  - 10,VAROOM,67,70
+  - 7,DELIBIRD,67,70
+  - 7,PAWMO,67,70
+  - 7,KLANG,67,70
+  - 7,SANDSHREW_1,67,70
+  items:
+  - - EXPCANDYL
+    - 3
+  - - PPMAX
+    - 1
+  - - FIRESTONE
+    - 1
+  spec: 735_oa_stormwatch_spire_relay_pit.yaml
+  arrive:
+  - 15
+  - 21
+- id: 734
+  chapter: 12
+  name: Antumbra Threshold Den
+  host: 743
+  host_spec: 743_antumbra_threshold.yaml
+  door:
+  - 50
+  - 14
+  kingdom: Borderland (Elowen/Antumbra)
+  seed: 7734
+  size:
+  - 34
+  - 26
+  encounters:
+  - 4,SPOINK,66,70
+  - 6,BRAMBLIN,66,70
+  - 8,MISDREAVUS,66,70
+  - 6,MEOWSTIC,66,70
+  - 6,MASCHIFF,66,70
+  - 8,INKAY,66,70
+  - 6,LIEPARD,66,70
+  - 6,BANETTE,66,70
+  - 10,SAWSBUCK,66,70
+  - 10,RIBOMBEE,66,70
+  - 10,SHIINOTIC,66,70
+  - 10,DUSTOX,66,70
+  - 10,FLOETTE,66,70
+  items:
+  - - EXPCANDYL
+    - 3
+  - - PPMAX
+    - 1
+  - - SCOPELENS
+    - 1
+  spec: 734_oa_antumbra_threshold_den.yaml
+  arrive:
+  - 17
+  - 21
+- id: 759
+  chapter: 13
+  name: Obsidian Barrows Sand Den
+  host: 760
+  host_spec: 760_the_obsidian_barrows.yaml
+  door:
+  - 8
+  - 25
+  kingdom: Borderland (Antumbra/Ossaria)
+  seed: 7759
+  size:
+  - 38
+  - 26
+  encounters:
+  - 8,XATU,68,72
+  - 6,PALOSSAND,68,72
+  - 6,BRONZONG,68,72
+  - 6,GOLURK,68,72
+  - 6,GOTHITELLE,68,72
+  - 6,MUSHARNA,68,72
+  - 8,INKAY,68,72
+  - 8,CLAYDOL,68,72
+  - 6,ABSOL,68,72
+  - 8,LIEPARD,68,72
+  - 8,MIGHTYENA,68,72
+  - 4,ZOROARK,68,72
+  - 8,MISDREAVUS,68,72
+  - 4,HOUNDSTONE,68,72
+  - 4,RUNERIGUS,68,72
+  - 4,GARDEVOIR,68,72
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - QUICKCLAW
+    - 1
+  spec: 759_oa_obsidian_barrows_sand_den.yaml
+  arrive:
+  - 19
+  - 21
+- id: 766
+  chapter: 13
+  name: Geode Hollow Sand Den
+  host: 765
+  host_spec: 765_geode_hollow_b1f.yaml
+  door:
+  - 5
+  - 29
+  kingdom: Ossaria
+  seed: 7766
+  size:
+  - 38
+  - 26
+  encounters:
+  - 6,PUPITAR,71,74
+  - 6,METANG,71,74
+  - 6,AGGRON,71,74
+  - 8,GRAVELER,71,74
+  - 10,CARBINK,71,74
+  - 6,BRONZONG,71,74
+  - 6,LUNATONE,71,74
+  - 6,SOLROCK,71,74
+  - 8,MINIOR,71,74
+  - 6,KLEFKI,71,74
+  - 8,CRUSTLE,71,74
+  - 6,SABLEYE,71,74
+  - 6,GARGANACL,71,74
+  - 4,DURALUDON,71,74
+  - 4,STEELIX,71,74
+  - 4,GLIMMORA,71,74
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - THUNDERSTONE
+    - 1
+  spec: 766_oa_geode_hollow_sand_den.yaml
+  arrive:
+  - 19
+  - 21
+- id: 762
+  chapter: 13
+  name: Spinefall Gorge Glyph Hollow
+  host: 761
+  host_spec: 761_spinefall_gorge.yaml
+  door:
+  - 38
+  - 87
+  kingdom: Ossaria
+  seed: 7762
+  size:
+  - 38
+  - 26
+  encounters:
+  - 10,DONPHAN,70,74
+  - 10,RHYDON,70,74
+  - 8,MUDSDALE,70,74
+  - 8,SANDSLASH,70,74
+  - 8,LYCANROC,70,74
+  - 6,GARGANACL,70,74
+  - 6,KLAWF,70,74
+  - 8,HIPPOWDON,70,74
+  - 6,FLYGON,70,74
+  - 8,KROOKODILE,70,74
+  - 6,GOGOAT,70,74
+  - 6,URSARING,70,74
+  - 4,ORTHWORM,70,74
+  - 6,SUDOWOODO,70,74
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - THUNDERSTONE
+    - 1
+  spec: 762_oa_spinefall_gorge_glyph_hollow.yaml
+  arrive:
+  - 19
+  - 21
+- id: 763
+  chapter: 13
+  name: Geode Hollow Glyph Hollow
+  host: 764
+  host_spec: 764_geode_hollow.yaml
+  door:
+  - 29
+  - 15
+  kingdom: Ossaria
+  seed: 7763
+  size:
+  - 34
+  - 34
+  encounters:
+  - 12,CARBINK,69,74
+  - 10,BOLDORE,69,74
+  - 8,SABLEYE,69,74
+  - 6,MAWILE,69,74
+  - 8,CRUSTLE,69,74
+  - 4,PROBOPASS,69,74
+  - 6,NOSEPASS,69,74
+  - 8,LAIRON,69,74
+  - 4,STEELIX,69,74
+  - 6,MINIOR,69,74
+  - 6,METANG,69,74
+  - 6,KLEFKI,69,74
+  - 6,SHUCKLE,69,74
+  - 4,GLIMMORA,69,74
+  - 6,NACLSTACK,69,74
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - SUNSTONE
+    - 1
+  spec: 763_oa_geode_hollow_glyph_hollow.yaml
+  arrive:
+  - 17
+  - 29
+- id: 758
+  chapter: 13
+  name: Obsidian Barrows Dune Grotto
+  host: 760
+  host_spec: 760_the_obsidian_barrows.yaml
+  door:
+  - 38
+  - 24
+  kingdom: Borderland (Antumbra/Ossaria)
+  seed: 7758
+  size:
+  - 30
+  - 34
+  encounters:
+  - 8,XATU,68,72
+  - 6,PALOSSAND,68,72
+  - 6,BRONZONG,68,72
+  - 6,GOLURK,68,72
+  - 6,GOTHITELLE,68,72
+  - 6,MUSHARNA,68,72
+  - 8,INKAY,68,72
+  - 8,CLAYDOL,68,72
+  - 6,ABSOL,68,72
+  - 8,LIEPARD,68,72
+  - 8,MIGHTYENA,68,72
+  - 4,ZOROARK,68,72
+  - 8,MISDREAVUS,68,72
+  - 4,HOUNDSTONE,68,72
+  - 4,RUNERIGUS,68,72
+  - 4,GARDEVOIR,68,72
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - METALCOAT
+    - 1
+  spec: 758_oa_obsidian_barrows_dune_grotto.yaml
+  arrive:
+  - 15
+  - 29
+- id: 767
+  chapter: 13
+  name: Geode Hollow Sunken Cellar
+  host: 765
+  host_spec: 765_geode_hollow_b1f.yaml
+  door:
+  - 13
+  - 32
+  kingdom: Ossaria
+  seed: 7767
+  size:
+  - 34
+  - 34
+  encounters:
+  - 6,PUPITAR,71,74
+  - 6,METANG,71,74
+  - 6,AGGRON,71,74
+  - 8,GRAVELER,71,74
+  - 10,CARBINK,71,74
+  - 6,BRONZONG,71,74
+  - 6,LUNATONE,71,74
+  - 6,SOLROCK,71,74
+  - 8,MINIOR,71,74
+  - 6,KLEFKI,71,74
+  - 8,CRUSTLE,71,74
+  - 6,SABLEYE,71,74
+  - 6,GARGANACL,71,74
+  - 4,DURALUDON,71,74
+  - 4,STEELIX,71,74
+  - 4,GLIMMORA,71,74
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - METALCOAT
+    - 1
+  spec: 767_oa_geode_hollow_sunken_cellar.yaml
+  arrive:
+  - 17
+  - 29
+- id: 757
+  chapter: 13
+  name: Spinefall Gorge Tomb Cut
+  host: 761
+  host_spec: 761_spinefall_gorge.yaml
+  door:
+  - 21
+  - 31
+  kingdom: Ossaria
+  seed: 7757
+  size:
+  - 30
+  - 26
+  encounters:
+  - 10,DONPHAN,70,74
+  - 10,RHYDON,70,74
+  - 8,MUDSDALE,70,74
+  - 8,SANDSLASH,70,74
+  - 8,LYCANROC,70,74
+  - 6,GARGANACL,70,74
+  - 6,KLAWF,70,74
+  - 8,HIPPOWDON,70,74
+  - 6,FLYGON,70,74
+  - 8,KROOKODILE,70,74
+  - 6,GOGOAT,70,74
+  - 6,URSARING,70,74
+  - 4,ORTHWORM,70,74
+  - 6,SUDOWOODO,70,74
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - DUSKSTONE
+    - 1
+  spec: 757_oa_spinefall_gorge_tomb_cut.yaml
+  arrive:
+  - 15
+  - 21
+- id: 769
+  chapter: 13
+  name: Geode Hollow Dune Grotto
+  host: 764
+  host_spec: 764_geode_hollow.yaml
+  door:
+  - 27
+  - 37
+  kingdom: Ossaria
+  seed: 7769
+  size:
+  - 30
+  - 26
+  encounters:
+  - 12,CARBINK,69,74
+  - 10,BOLDORE,69,74
+  - 8,SABLEYE,69,74
+  - 6,MAWILE,69,74
+  - 8,CRUSTLE,69,74
+  - 4,PROBOPASS,69,74
+  - 6,NOSEPASS,69,74
+  - 8,LAIRON,69,74
+  - 4,STEELIX,69,74
+  - 6,MINIOR,69,74
+  - 6,METANG,69,74
+  - 6,KLEFKI,69,74
+  - 6,SHUCKLE,69,74
+  - 4,GLIMMORA,69,74
+  - 6,NACLSTACK,69,74
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - SILKSCARF
+    - 1
+  spec: 769_oa_geode_hollow_dune_grotto.yaml
+  arrive:
+  - 15
+  - 21
+- id: 782
+  chapter: 14
+  name: Hindmoor Veil Hollow
+  host: 781
+  host_spec: 781_hindmoor.yaml
+  door:
+  - 37
+  - 57
+  kingdom: Antumbra
+  seed: 7782
+  size:
+  - 34
+  - 26
+  encounters:
+  - 8,MIGHTYENA,74,78
+  - 8,LIEPARD,74,78
+  - 6,HOUNDOOM,74,78
+  - 4,ZOROARK,74,78
+  - 6,HONCHKROW,74,78
+  - 6,MANDIBUZZ,74,78
+  - 6,SKUNTANK,74,78
+  - 6,DUSCLOPS,74,78
+  - 6,BANETTE,74,78
+  - 8,MISDREAVUS,74,78
+  - 6,GOURGEIST,74,78
+  - 4,TREVENANT,74,78
+  - 6,DRIFBLIM,74,78
+  - 6,THIEVUL,74,78
+  - 6,HOUNDSTONE,74,78
+  - 4,SNEASEL,74,78
+  - 4,LINOONE_1,74,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - WISEGLASSES
+    - 1
+  spec: 782_oa_hindmoor_veil_hollow.yaml
+  arrive:
+  - 17
+  - 21
+- id: 786
+  chapter: 14
+  name: Darkglass Mine Dune Grotto
+  host: 784
+  host_spec: 784_darkglass_mine.yaml
+  door:
+  - 16
+  - 29
+  kingdom: Ossaria
+  seed: 7786
+  size:
+  - 30
+  - 30
+  encounters:
+  - 8,SABLEYE,73,78
+  - 10,BOLDORE,73,78
+  - 10,CARBINK,73,78
+  - 8,ONIX,73,78
+  - 8,LAIRON,73,78
+  - 4,DEINO,73,77
+  - 2,ZWEILOUS,73,78
+  - 8,GOLURK,73,78
+  - 8,KROOKODILE,73,78
+  - 8,CRUSTLE,73,78
+  - 8,GLIMMORA,73,78
+  - 6,STEELIX,73,78
+  - 6,EXCADRILL,73,78
+  - 6,GARGANACL,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - QUICKCLAW
+    - 1
+  spec: 786_oa_darkglass_mine_dune_grotto.yaml
+  arrive:
+  - 15
+  - 25
+- id: 779
+  chapter: 14
+  name: Jawbone Ridge Sand Den
+  host: 780
+  host_spec: 780_the_jawbone_ridge.yaml
+  door:
+  - 18
+  - 3
+  kingdom: Ossaria
+  seed: 7779
+  size:
+  - 30
+  - 34
+  encounters:
+  - 6,RHYDON,72,76
+  - 6,GRAVELER,72,76
+  - 4,JANGMOO,72,76
+  - 8,LYCANROC,72,76
+  - 6,DONPHAN,72,76
+  - 4,STEELIX,72,76
+  - 6,SUDOWOODO,72,76
+  - 4,PUPITAR,72,76
+  - 6,SANDSLASH,72,76
+  - 6,KROOKODILE,72,76
+  - 6,COALOSSAL,72,76
+  - 6,DRAPION,72,76
+  - 4,GLIGAR,72,76
+  - 6,EXCADRILL,72,76
+  - 6,HIPPOWDON,72,76
+  - 4,FLYGON,72,76
+  - 6,SANDACONDA,72,76
+  - 6,GARGANACL,72,76
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - MOONSTONE
+    - 1
+  spec: 779_oa_jawbone_ridge_sand_den.yaml
+  arrive:
+  - 15
+  - 29
+- id: 787
+  chapter: 14
+  name: Duneholt Undersands Sand Den
+  host: 783
+  host_spec: 783_duneholt_undersands.yaml
+  door:
+  - 25
+  - 36
+  kingdom: Ossaria
+  seed: 7787
+  size:
+  - 38
+  - 26
+  encounters:
+  - 8,COFAGRIGUS,73,78
+  - 6,RUNERIGUS,73,78
+  - 8,PALOSSAND,73,78
+  - 8,GOLURK,73,78
+  - 8,CLAYDOL,73,78
+  - 8,SANDACONDA,73,78
+  - 8,HIPPOWDON,73,78
+  - 8,KROOKODILE,73,78
+  - 6,FLYGON,73,78
+  - 8,DUGTRIO,73,78
+  - 6,UNOWN,73,78
+  - 6,GARGANACL,73,78
+  - 6,MAROWAK,73,78
+  - 6,CARBINK,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - WEAKNESSPOLICY
+    - 1
+  spec: 787_oa_duneholt_undersands_sand_den.yaml
+  arrive:
+  - 19
+  - 21
+- id: 789
+  chapter: 14
+  name: Darkglass Mine Bone Hole
+  host: 785
+  host_spec: 785_darkglass_mine_b1f.yaml
+  door:
+  - 33
+  - 9
+  kingdom: Ossaria
+  seed: 7789
+  size:
+  - 38
+  - 30
+  encounters:
+  - 4,ZWEILOUS,75,77
+  - 4,DEINO,75,76
+  - 8,BISHARP,75,77
+  - 8,STEELIX,75,77
+  - 8,GOLURK,75,77
+  - 6,BOLDORE,75,77
+  - 8,CARBINK,75,77
+  - 8,KROOKODILE,75,77
+  - 8,GARGANACL,75,77
+  - 2,TYRANITAR,75,77
+  - 6,PUPITAR,75,77
+  - 8,RHYDON,75,77
+  - 6,GLIMMORA,75,77
+  - 6,SABLEYE,75,77
+  - 6,EXCADRILL,75,77
+  - 4,DUGTRIO,75,77
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - MYSTICWATER
+    - 1
+  spec: 789_oa_darkglass_mine_bone_hole.yaml
+  arrive:
+  - 19
+  - 25
+- id: 778
+  chapter: 14
+  name: Hindmoor Mirror Den
+  host: 781
+  host_spec: 781_hindmoor.yaml
+  door:
+  - 51
+  - 18
+  kingdom: Antumbra
+  seed: 7778
+  size:
+  - 34
+  - 34
+  encounters:
+  - 8,MIGHTYENA,74,78
+  - 8,LIEPARD,74,78
+  - 6,HOUNDOOM,74,78
+  - 4,ZOROARK,74,78
+  - 6,HONCHKROW,74,78
+  - 6,MANDIBUZZ,74,78
+  - 6,SKUNTANK,74,78
+  - 6,DUSCLOPS,74,78
+  - 6,BANETTE,74,78
+  - 8,MISDREAVUS,74,78
+  - 6,GOURGEIST,74,78
+  - 4,TREVENANT,74,78
+  - 6,DRIFBLIM,74,78
+  - 6,THIEVUL,74,78
+  - 6,HOUNDSTONE,74,78
+  - 4,SNEASEL,74,78
+  - 4,LINOONE_1,74,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - MIRACLESEED
+    - 1
+  spec: 778_oa_hindmoor_mirror_den.yaml
+  arrive:
+  - 17
+  - 29
+- id: 777
+  chapter: 14
+  name: Darkglass Mine Tomb Cut
+  host: 784
+  host_spec: 784_darkglass_mine.yaml
+  door:
+  - 34
+  - 8
+  kingdom: Ossaria
+  seed: 7777
+  size:
+  - 34
+  - 26
+  encounters:
+  - 8,SABLEYE,73,78
+  - 10,BOLDORE,73,78
+  - 10,CARBINK,73,78
+  - 8,ONIX,73,78
+  - 8,LAIRON,73,78
+  - 4,DEINO,73,77
+  - 2,ZWEILOUS,73,78
+  - 8,GOLURK,73,78
+  - 8,KROOKODILE,73,78
+  - 8,CRUSTLE,73,78
+  - 8,GLIMMORA,73,78
+  - 6,STEELIX,73,78
+  - 6,EXCADRILL,73,78
+  - 6,GARGANACL,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - POISONBARB
+    - 1
+  spec: 777_oa_darkglass_mine_tomb_cut.yaml
+  arrive:
+  - 17
+  - 21
+- id: 776
+  chapter: 14
+  name: Jawbone Ridge Tomb Cut
+  host: 780
+  host_spec: 780_the_jawbone_ridge.yaml
+  door:
+  - 34
+  - 23
+  kingdom: Ossaria
+  seed: 7776
+  size:
+  - 30
+  - 30
+  encounters:
+  - 6,RHYDON,72,76
+  - 6,GRAVELER,72,76
+  - 4,JANGMOO,72,76
+  - 8,LYCANROC,72,76
+  - 6,DONPHAN,72,76
+  - 4,STEELIX,72,76
+  - 6,SUDOWOODO,72,76
+  - 4,PUPITAR,72,76
+  - 6,SANDSLASH,72,76
+  - 6,KROOKODILE,72,76
+  - 6,COALOSSAL,72,76
+  - 6,DRAPION,72,76
+  - 4,GLIGAR,72,76
+  - 6,EXCADRILL,72,76
+  - 6,HIPPOWDON,72,76
+  - 4,FLYGON,72,76
+  - 6,SANDACONDA,72,76
+  - 6,GARGANACL,72,76
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - POISONBARB
+    - 1
+  spec: 776_oa_jawbone_ridge_tomb_cut.yaml
+  arrive:
+  - 15
+  - 25
+- id: 775
+  chapter: 14
+  name: Duneholt Undersands Tomb Cut
+  host: 783
+  host_spec: 783_duneholt_undersands.yaml
+  door:
+  - 27
+  - 39
+  kingdom: Ossaria
+  seed: 7775
+  size:
+  - 30
+  - 34
+  encounters:
+  - 8,COFAGRIGUS,73,78
+  - 6,RUNERIGUS,73,78
+  - 8,PALOSSAND,73,78
+  - 8,GOLURK,73,78
+  - 8,CLAYDOL,73,78
+  - 8,SANDACONDA,73,78
+  - 8,HIPPOWDON,73,78
+  - 8,KROOKODILE,73,78
+  - 6,FLYGON,73,78
+  - 8,DUGTRIO,73,78
+  - 6,UNOWN,73,78
+  - 6,GARGANACL,73,78
+  - 6,MAROWAK,73,78
+  - 6,CARBINK,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - CHARCOAL
+    - 1
+  spec: 775_oa_duneholt_undersands_tomb_cut.yaml
+  arrive:
+  - 15
+  - 29
+- id: 791
+  chapter: 14
+  name: Darkglass Mine Sunken Cellar
+  host: 785
+  host_spec: 785_darkglass_mine_b1f.yaml
+  door:
+  - 8
+  - 34
+  kingdom: Ossaria
+  seed: 7791
+  size:
+  - 34
+  - 26
+  encounters:
+  - 4,ZWEILOUS,75,77
+  - 4,DEINO,75,76
+  - 8,BISHARP,75,77
+  - 8,STEELIX,75,77
+  - 8,GOLURK,75,77
+  - 6,BOLDORE,75,77
+  - 8,CARBINK,75,77
+  - 8,KROOKODILE,75,77
+  - 8,GARGANACL,75,77
+  - 2,TYRANITAR,75,77
+  - 6,PUPITAR,75,77
+  - 8,RHYDON,75,77
+  - 6,GLIMMORA,75,77
+  - 6,SABLEYE,75,77
+  - 6,EXCADRILL,75,77
+  - 4,DUGTRIO,75,77
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - ICESTONE
+    - 1
+  spec: 791_oa_darkglass_mine_sunken_cellar.yaml
+  arrive:
+  - 17
+  - 21
+- id: 774
+  chapter: 14
+  name: Hindmoor Shade Grotto
+  host: 781
+  host_spec: 781_hindmoor.yaml
+  door:
+  - 34
+  - 8
+  kingdom: Antumbra
+  seed: 7774
+  size:
+  - 34
+  - 30
+  encounters:
+  - 8,MIGHTYENA,74,78
+  - 8,LIEPARD,74,78
+  - 6,HOUNDOOM,74,78
+  - 4,ZOROARK,74,78
+  - 6,HONCHKROW,74,78
+  - 6,MANDIBUZZ,74,78
+  - 6,SKUNTANK,74,78
+  - 6,DUSCLOPS,74,78
+  - 6,BANETTE,74,78
+  - 8,MISDREAVUS,74,78
+  - 6,GOURGEIST,74,78
+  - 4,TREVENANT,74,78
+  - 6,DRIFBLIM,74,78
+  - 6,THIEVUL,74,78
+  - 6,HOUNDSTONE,74,78
+  - 4,SNEASEL,74,78
+  - 4,LINOONE_1,74,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - MAGNET
+    - 1
+  spec: 774_oa_hindmoor_shade_grotto.yaml
+  arrive:
+  - 17
+  - 25
+- id: 792
+  chapter: 14
+  name: Darkglass Mine Sand Den
+  host: 784
+  host_spec: 784_darkglass_mine.yaml
+  door:
+  - 22
+  - 28
+  kingdom: Ossaria
+  seed: 7792
+  size:
+  - 30
+  - 30
+  encounters:
+  - 8,SABLEYE,73,78
+  - 10,BOLDORE,73,78
+  - 10,CARBINK,73,78
+  - 8,ONIX,73,78
+  - 8,LAIRON,73,78
+  - 4,DEINO,73,77
+  - 2,ZWEILOUS,73,78
+  - 8,GOLURK,73,78
+  - 8,KROOKODILE,73,78
+  - 8,CRUSTLE,73,78
+  - 8,GLIMMORA,73,78
+  - 6,STEELIX,73,78
+  - 6,EXCADRILL,73,78
+  - 6,GARGANACL,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - WISEGLASSES
+    - 1
+  spec: 792_oa_darkglass_mine_sand_den.yaml
+  arrive:
+  - 15
+  - 25
+- id: 793
+  chapter: 14
+  name: Jawbone Ridge Glyph Hollow
+  host: 780
+  host_spec: 780_the_jawbone_ridge.yaml
+  door:
+  - 4
+  - 22
+  kingdom: Ossaria
+  seed: 7793
+  size:
+  - 30
+  - 30
+  encounters:
+  - 6,RHYDON,72,76
+  - 6,GRAVELER,72,76
+  - 4,JANGMOO,72,76
+  - 8,LYCANROC,72,76
+  - 6,DONPHAN,72,76
+  - 4,STEELIX,72,76
+  - 6,SUDOWOODO,72,76
+  - 4,PUPITAR,72,76
+  - 6,SANDSLASH,72,76
+  - 6,KROOKODILE,72,76
+  - 6,COALOSSAL,72,76
+  - 6,DRAPION,72,76
+  - 4,GLIGAR,72,76
+  - 6,EXCADRILL,72,76
+  - 6,HIPPOWDON,72,76
+  - 4,FLYGON,72,76
+  - 6,SANDACONDA,72,76
+  - 6,GARGANACL,72,76
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - SHELLBELL
+    - 1
+  spec: 793_oa_jawbone_ridge_glyph_hollow.yaml
+  arrive:
+  - 15
+  - 25
+- id: 794
+  chapter: 14
+  name: Duneholt Undersands Glyph Hollow
+  host: 783
+  host_spec: 783_duneholt_undersands.yaml
+  door:
+  - 35
+  - 28
+  kingdom: Ossaria
+  seed: 7794
+  size:
+  - 38
+  - 26
+  encounters:
+  - 8,COFAGRIGUS,73,78
+  - 6,RUNERIGUS,73,78
+  - 8,PALOSSAND,73,78
+  - 8,GOLURK,73,78
+  - 8,CLAYDOL,73,78
+  - 8,SANDACONDA,73,78
+  - 8,HIPPOWDON,73,78
+  - 8,KROOKODILE,73,78
+  - 6,FLYGON,73,78
+  - 8,DUGTRIO,73,78
+  - 6,UNOWN,73,78
+  - 6,GARGANACL,73,78
+  - 6,MAROWAK,73,78
+  - 6,CARBINK,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - SOFTSAND
+    - 1
+  spec: 794_oa_duneholt_undersands_glyph_hollow.yaml
+  arrive:
+  - 19
+  - 21
+- id: 795
+  chapter: 14
+  name: Darkglass Mine Glyph Hollow
+  host: 785
+  host_spec: 785_darkglass_mine_b1f.yaml
+  door:
+  - 43
+  - 12
+  kingdom: Ossaria
+  seed: 7795
+  size:
+  - 30
+  - 26
+  encounters:
+  - 4,ZWEILOUS,75,77
+  - 4,DEINO,75,76
+  - 8,BISHARP,75,77
+  - 8,STEELIX,75,77
+  - 8,GOLURK,75,77
+  - 6,BOLDORE,75,77
+  - 8,CARBINK,75,77
+  - 8,KROOKODILE,75,77
+  - 8,GARGANACL,75,77
+  - 2,TYRANITAR,75,77
+  - 6,PUPITAR,75,77
+  - 8,RHYDON,75,77
+  - 6,GLIMMORA,75,77
+  - 6,SABLEYE,75,77
+  - 6,EXCADRILL,75,77
+  - 4,DUGTRIO,75,77
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - WISEGLASSES
+    - 1
+  spec: 795_oa_darkglass_mine_glyph_hollow.yaml
+  arrive:
+  - 15
+  - 21
+- id: 796
+  chapter: 14
+  name: Hindmoor Gloam Cut
+  host: 781
+  host_spec: 781_hindmoor.yaml
+  door:
+  - 50
+  - 21
+  kingdom: Antumbra
+  seed: 7796
+  size:
+  - 30
+  - 26
+  encounters:
+  - 8,MIGHTYENA,74,78
+  - 8,LIEPARD,74,78
+  - 6,HOUNDOOM,74,78
+  - 4,ZOROARK,74,78
+  - 6,HONCHKROW,74,78
+  - 6,MANDIBUZZ,74,78
+  - 6,SKUNTANK,74,78
+  - 6,DUSCLOPS,74,78
+  - 6,BANETTE,74,78
+  - 8,MISDREAVUS,74,78
+  - 6,GOURGEIST,74,78
+  - 4,TREVENANT,74,78
+  - 6,DRIFBLIM,74,78
+  - 6,THIEVUL,74,78
+  - 6,HOUNDSTONE,74,78
+  - 4,SNEASEL,74,78
+  - 4,LINOONE_1,74,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - SPELLTAG
+    - 1
+  spec: 796_oa_hindmoor_gloam_cut.yaml
+  arrive:
+  - 15
+  - 21
+- id: 797
+  chapter: 14
+  name: Darkglass Mine Bone Hole 2
+  host: 784
+  host_spec: 784_darkglass_mine.yaml
+  door:
+  - 16
+  - 8
+  kingdom: Ossaria
+  seed: 7797
+  size:
+  - 38
+  - 26
+  encounters:
+  - 8,SABLEYE,73,78
+  - 10,BOLDORE,73,78
+  - 10,CARBINK,73,78
+  - 8,ONIX,73,78
+  - 8,LAIRON,73,78
+  - 4,DEINO,73,77
+  - 2,ZWEILOUS,73,78
+  - 8,GOLURK,73,78
+  - 8,KROOKODILE,73,78
+  - 8,CRUSTLE,73,78
+  - 8,GLIMMORA,73,78
+  - 6,STEELIX,73,78
+  - 6,EXCADRILL,73,78
+  - 6,GARGANACL,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - DRAGONFANG
+    - 1
+  spec: 797_oa_darkglass_mine_bone_hole_2.yaml
+  arrive:
+  - 19
+  - 21
+- id: 798
+  chapter: 14
+  name: Jawbone Ridge Dune Grotto
+  host: 780
+  host_spec: 780_the_jawbone_ridge.yaml
+  door:
+  - 64
+  - 13
+  kingdom: Ossaria
+  seed: 7798
+  size:
+  - 30
+  - 30
+  encounters:
+  - 6,RHYDON,72,76
+  - 6,GRAVELER,72,76
+  - 4,JANGMOO,72,76
+  - 8,LYCANROC,72,76
+  - 6,DONPHAN,72,76
+  - 4,STEELIX,72,76
+  - 6,SUDOWOODO,72,76
+  - 4,PUPITAR,72,76
+  - 6,SANDSLASH,72,76
+  - 6,KROOKODILE,72,76
+  - 6,COALOSSAL,72,76
+  - 6,DRAPION,72,76
+  - 4,GLIGAR,72,76
+  - 6,EXCADRILL,72,76
+  - 6,HIPPOWDON,72,76
+  - 4,FLYGON,72,76
+  - 6,SANDACONDA,72,76
+  - 6,GARGANACL,72,76
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - MAGNET
+    - 1
+  spec: 798_oa_jawbone_ridge_dune_grotto.yaml
+  arrive:
+  - 15
+  - 25
+- id: 799
+  chapter: 14
+  name: Duneholt Undersands Sunken Cellar
+  host: 783
+  host_spec: 783_duneholt_undersands.yaml
+  door:
+  - 11
+  - 28
+  kingdom: Ossaria
+  seed: 7799
+  size:
+  - 30
+  - 26
+  encounters:
+  - 8,COFAGRIGUS,73,78
+  - 6,RUNERIGUS,73,78
+  - 8,PALOSSAND,73,78
+  - 8,GOLURK,73,78
+  - 8,CLAYDOL,73,78
+  - 8,SANDACONDA,73,78
+  - 8,HIPPOWDON,73,78
+  - 8,KROOKODILE,73,78
+  - 6,FLYGON,73,78
+  - 8,DUGTRIO,73,78
+  - 6,UNOWN,73,78
+  - 6,GARGANACL,73,78
+  - 6,MAROWAK,73,78
+  - 6,CARBINK,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - SHINYSTONE
+    - 1
+  spec: 799_oa_duneholt_undersands_sunken_cellar.yaml
+  arrive:
+  - 15
+  - 21
+- id: 802
+  chapter: 14
+  name: Darkglass Mine Sand Den 2
+  host: 785
+  host_spec: 785_darkglass_mine_b1f.yaml
+  door:
+  - 7
+  - 40
+  kingdom: Ossaria
+  seed: 7802
+  size:
+  - 34
+  - 30
+  encounters:
+  - 4,ZWEILOUS,75,77
+  - 4,DEINO,75,76
+  - 8,BISHARP,75,77
+  - 8,STEELIX,75,77
+  - 8,GOLURK,75,77
+  - 6,BOLDORE,75,77
+  - 8,CARBINK,75,77
+  - 8,KROOKODILE,75,77
+  - 8,GARGANACL,75,77
+  - 2,TYRANITAR,75,77
+  - 6,PUPITAR,75,77
+  - 8,RHYDON,75,77
+  - 6,GLIMMORA,75,77
+  - 6,SABLEYE,75,77
+  - 6,EXCADRILL,75,77
+  - 4,DUGTRIO,75,77
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - QUICKCLAW
+    - 1
+  spec: 802_oa_darkglass_mine_sand_den_2.yaml
+  arrive:
+  - 17
+  - 25
+- id: 803
+  chapter: 14
+  name: Hindmoor Dusk Hole
+  host: 781
+  host_spec: 781_hindmoor.yaml
+  door:
+  - 60
+  - 6
+  kingdom: Antumbra
+  seed: 7803
+  size:
+  - 30
+  - 30
+  encounters:
+  - 8,MIGHTYENA,74,78
+  - 8,LIEPARD,74,78
+  - 6,HOUNDOOM,74,78
+  - 4,ZOROARK,74,78
+  - 6,HONCHKROW,74,78
+  - 6,MANDIBUZZ,74,78
+  - 6,SKUNTANK,74,78
+  - 6,DUSCLOPS,74,78
+  - 6,BANETTE,74,78
+  - 8,MISDREAVUS,74,78
+  - 6,GOURGEIST,74,78
+  - 4,TREVENANT,74,78
+  - 6,DRIFBLIM,74,78
+  - 6,THIEVUL,74,78
+  - 6,HOUNDSTONE,74,78
+  - 4,SNEASEL,74,78
+  - 4,LINOONE_1,74,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - NEVERMELTICE
+    - 1
+  spec: 803_oa_hindmoor_dusk_hole.yaml
+  arrive:
+  - 15
+  - 25
+- id: 807
+  chapter: 14
+  name: Darkglass Mine Glyph Hollow 2
+  host: 784
+  host_spec: 784_darkglass_mine.yaml
+  door:
+  - 20
+  - 33
+  kingdom: Ossaria
+  seed: 7807
+  size:
+  - 30
+  - 26
+  encounters:
+  - 8,SABLEYE,73,78
+  - 10,BOLDORE,73,78
+  - 10,CARBINK,73,78
+  - 8,ONIX,73,78
+  - 8,LAIRON,73,78
+  - 4,DEINO,73,77
+  - 2,ZWEILOUS,73,78
+  - 8,GOLURK,73,78
+  - 8,KROOKODILE,73,78
+  - 8,CRUSTLE,73,78
+  - 8,GLIMMORA,73,78
+  - 6,STEELIX,73,78
+  - 6,EXCADRILL,73,78
+  - 6,GARGANACL,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - MUSCLEBAND
+    - 1
+  spec: 807_oa_darkglass_mine_glyph_hollow_2.yaml
+  arrive:
+  - 15
+  - 21
+- id: 809
+  chapter: 14
+  name: Jawbone Ridge Sunken Cellar
+  host: 780
+  host_spec: 780_the_jawbone_ridge.yaml
+  door:
+  - 34
+  - 42
+  kingdom: Ossaria
+  seed: 7809
+  size:
+  - 34
+  - 30
+  encounters:
+  - 6,RHYDON,72,76
+  - 6,GRAVELER,72,76
+  - 4,JANGMOO,72,76
+  - 8,LYCANROC,72,76
+  - 6,DONPHAN,72,76
+  - 4,STEELIX,72,76
+  - 6,SUDOWOODO,72,76
+  - 4,PUPITAR,72,76
+  - 6,SANDSLASH,72,76
+  - 6,KROOKODILE,72,76
+  - 6,COALOSSAL,72,76
+  - 6,DRAPION,72,76
+  - 4,GLIGAR,72,76
+  - 6,EXCADRILL,72,76
+  - 6,HIPPOWDON,72,76
+  - 4,FLYGON,72,76
+  - 6,SANDACONDA,72,76
+  - 6,GARGANACL,72,76
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - TWISTEDSPOON
+    - 1
+  spec: 809_oa_jawbone_ridge_sunken_cellar.yaml
+  arrive:
+  - 17
+  - 25
+- id: 812
+  chapter: 14
+  name: Duneholt Undersands Dune Grotto
+  host: 783
+  host_spec: 783_duneholt_undersands.yaml
+  door:
+  - 35
+  - 22
+  kingdom: Ossaria
+  seed: 7812
+  size:
+  - 30
+  - 30
+  encounters:
+  - 8,COFAGRIGUS,73,78
+  - 6,RUNERIGUS,73,78
+  - 8,PALOSSAND,73,78
+  - 8,GOLURK,73,78
+  - 8,CLAYDOL,73,78
+  - 8,SANDACONDA,73,78
+  - 8,HIPPOWDON,73,78
+  - 8,KROOKODILE,73,78
+  - 6,FLYGON,73,78
+  - 8,DUGTRIO,73,78
+  - 6,UNOWN,73,78
+  - 6,GARGANACL,73,78
+  - 6,MAROWAK,73,78
+  - 6,CARBINK,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - SOFTSAND
+    - 1
+  spec: 812_oa_duneholt_undersands_dune_grotto.yaml
+  arrive:
+  - 15
+  - 25
+- id: 813
+  chapter: 14
+  name: Darkglass Mine Glyph Hollow 3
+  host: 785
+  host_spec: 785_darkglass_mine_b1f.yaml
+  door:
+  - 44
+  - 8
+  kingdom: Ossaria
+  seed: 7813
+  size:
+  - 34
+  - 30
+  encounters:
+  - 4,ZWEILOUS,75,77
+  - 4,DEINO,75,76
+  - 8,BISHARP,75,77
+  - 8,STEELIX,75,77
+  - 8,GOLURK,75,77
+  - 6,BOLDORE,75,77
+  - 8,CARBINK,75,77
+  - 8,KROOKODILE,75,77
+  - 8,GARGANACL,75,77
+  - 2,TYRANITAR,75,77
+  - 6,PUPITAR,75,77
+  - 8,RHYDON,75,77
+  - 6,GLIMMORA,75,77
+  - 6,SABLEYE,75,77
+  - 6,EXCADRILL,75,77
+  - 4,DUGTRIO,75,77
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - QUICKCLAW
+    - 1
+  spec: 813_oa_darkglass_mine_glyph_hollow_3.yaml
+  arrive:
+  - 17
+  - 25
+- id: 814
+  chapter: 14
+  name: Hindmoor Wraith Den
+  host: 781
+  host_spec: 781_hindmoor.yaml
+  door:
+  - 37
+  - 45
+  kingdom: Antumbra
+  seed: 7814
+  size:
+  - 30
+  - 30
+  encounters:
+  - 8,MIGHTYENA,74,78
+  - 8,LIEPARD,74,78
+  - 6,HOUNDOOM,74,78
+  - 4,ZOROARK,74,78
+  - 6,HONCHKROW,74,78
+  - 6,MANDIBUZZ,74,78
+  - 6,SKUNTANK,74,78
+  - 6,DUSCLOPS,74,78
+  - 6,BANETTE,74,78
+  - 8,MISDREAVUS,74,78
+  - 6,GOURGEIST,74,78
+  - 4,TREVENANT,74,78
+  - 6,DRIFBLIM,74,78
+  - 6,THIEVUL,74,78
+  - 6,HOUNDSTONE,74,78
+  - 4,SNEASEL,74,78
+  - 4,LINOONE_1,74,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - SUNSTONE
+    - 1
+  spec: 814_oa_hindmoor_wraith_den.yaml
+  arrive:
+  - 15
+  - 25
+- id: 815
+  chapter: 14
+  name: Darkglass Mine Sunken Cellar 2
+  host: 784
+  host_spec: 784_darkglass_mine.yaml
+  door:
+  - 16
+  - 12
+  kingdom: Ossaria
+  seed: 7815
+  size:
+  - 34
+  - 34
+  encounters:
+  - 8,SABLEYE,73,78
+  - 10,BOLDORE,73,78
+  - 10,CARBINK,73,78
+  - 8,ONIX,73,78
+  - 8,LAIRON,73,78
+  - 4,DEINO,73,77
+  - 2,ZWEILOUS,73,78
+  - 8,GOLURK,73,78
+  - 8,KROOKODILE,73,78
+  - 8,CRUSTLE,73,78
+  - 8,GLIMMORA,73,78
+  - 6,STEELIX,73,78
+  - 6,EXCADRILL,73,78
+  - 6,GARGANACL,73,78
+  items:
+  - - EXPCANDYXL
+    - 1
+  - - PPMAX
+    - 1
+  - - SUNSTONE
+    - 1
+  spec: 815_oa_darkglass_mine_sunken_cellar_2.yaml
+  arrive:
+  - 17
+  - 29
+- id: 816
+  chapter: 15
+  name: Giratina's Reverse Dusk Hole
+  host: 806
+  host_spec: 806_giratinas_reverse_depths.yaml
+  door:
+  - 14
+  - 23
+  kingdom: Antumbra
+  seed: 7816
+  size:
+  - 34
+  - 34
+  encounters:
+  - 8,GOTHITELLE,78,80
+  - 8,REUNICLUS,78,80
+  - 8,MALAMAR,78,80
+  - 8,BRONZONG,78,80
+  - 8,CLAYDOL,78,80
+  - 8,BEHEEYEM,78,80
+  - 6,DUSKNOIR,78,80
+  - 8,DUSCLOPS,78,80
+  - 6,GENGAR,78,80
+  - 8,HYPNO,78,80
+  - 8,SIGILYPH,78,80
+  - 8,HOUNDSTONE,78,80
+  - 8,BANETTE,78,80
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - SILVERPOWDER
+    - 1
+  spec: 816_oa_giratina_s_reverse_dusk_hole.yaml
+  arrive:
+  - 17
+  - 29
+- id: 817
+  chapter: 15
+  name: Slag Mesa Burrow
+  host: 801
+  host_spec: 801_the_slag_mesa.yaml
+  door:
+  - 32
+  - 13
+  kingdom: Borderland (Zenith/Elowen)
+  seed: 7817
+  size:
+  - 38
+  - 26
+  encounters:
+  - 8,MUK,77,81
+  - 8,WEEZING,77,81
+  - 8,GARBODOR,77,81
+  - 6,SANDACONDA,77,81
+  - 6,HIPPOWDON,77,81
+  - 6,KROOKODILE,77,81
+  - 8,MAGNETON,77,81
+  - 8,KLANG,77,81
+  - 6,MEOWTH_2,77,81
+  - 6,COPPERAJAH,77,81
+  - 6,DURANT,77,81
+  - 6,FERROTHORN,77,81
+  - 6,STUNFISK_1,77,81
+  - 6,REVAVROOM,77,81
+  - 6,EXCADRILL,77,81
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - ICESTONE
+    - 1
+  spec: 817_oa_slag_mesa_burrow.yaml
+  arrive:
+  - 19
+  - 21
+- id: 818
+  chapter: 15
+  name: Barrow Sanctum Veil Hollow
+  host: 805
+  host_spec: 805_barrow_sanctum.yaml
+  door:
+  - 23
+  - 28
+  kingdom: Antumbra
+  seed: 7818
+  size:
+  - 38
+  - 34
+  encounters:
+  - 10,DUSCLOPS,78,80
+  - 10,LAMPENT,78,80
+  - 10,GOLURK,78,80
+  - 10,BANETTE,78,80
+  - 8,COFAGRIGUS,78,80
+  - 6,SINISTEA,78,80
+  - 6,MIMIKYU,78,80
+  - 8,SABLEYE,78,80
+  - 10,HAUNTER,78,80
+  - 6,PALOSSAND,78,80
+  - 8,KROOKODILE,78,80
+  - 8,RUNERIGUS,78,80
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - THUNDERSTONE
+    - 1
+  spec: 818_oa_barrow_sanctum_veil_hollow.yaml
+  arrive:
+  - 19
+  - 29
+- id: 819
+  chapter: 15
+  name: Barrow of the Wardens Shade Grotto
+  host: 804
+  host_spec: 804_barrow_of_the_wardens.yaml
+  door:
+  - 19
+  - 19
+  kingdom: Antumbra
+  seed: 7819
+  size:
+  - 30
+  - 30
+  encounters:
+  - 10,DUSCLOPS,76,81
+  - 8,GOLURK,76,81
+  - 8,BANETTE,76,81
+  - 6,COFAGRIGUS,76,81
+  - 4,RUNERIGUS,76,81
+  - 8,SABLEYE,76,81
+  - 8,LAMPENT,76,81
+  - 8,HAUNTER,76,81
+  - 6,PALOSSAND,76,81
+  - 4,MIMIKYU,76,81
+  - 10,GOLBAT,76,81
+  - 8,MISDREAVUS,76,81
+  - 6,SINISTEA,76,81
+  - 6,KROOKODILE,76,81
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - WEAKNESSPOLICY
+    - 1
+  spec: 819_oa_barrow_of_the_wardens_shade_grotto.yaml
+  arrive:
+  - 15
+  - 25
+- id: 823
+  chapter: 15
+  name: Noonless Road Mirror Den
+  host: 800
+  host_spec: 800_the_noonless_road.yaml
+  door:
+  - 71
+  - 3
+  kingdom: Antumbra
+  seed: 7823
+  size:
+  - 30
+  - 26
+  encounters:
+  - 6,MISDREAVUS,75,79
+  - 8,GOURGEIST,75,79
+  - 6,TREVENANT,75,79
+  - 6,MAROWAK_1,75,79
+  - 8,SINISTEA,75,79
+  - 6,MIMIKYU,75,79
+  - 6,DRIFBLIM,75,79
+  - 6,BANETTE,75,79
+  - 6,HONCHKROW,75,79
+  - 6,MANDIBUZZ,75,79
+  - 6,ABSOL,75,79
+  - 6,HOUNDSTONE,75,79
+  - 6,POLTCHAGEIST,75,79
+  - 6,LAMPENT,75,79
+  - 8,PHANTUMP,75,79
+  - 4,DUSCLOPS,75,79
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - THUNDERSTONE
+    - 1
+  spec: 823_oa_noonless_road_mirror_den.yaml
+  arrive:
+  - 15
+  - 21
+- id: 827
+  chapter: 15
+  name: Giratina's Reverse Shade Grotto
+  host: 806
+  host_spec: 806_giratinas_reverse_depths.yaml
+  door:
+  - 30
+  - 39
+  kingdom: Antumbra
+  seed: 7827
+  size:
+  - 34
+  - 26
+  encounters:
+  - 8,GOTHITELLE,78,80
+  - 8,REUNICLUS,78,80
+  - 8,MALAMAR,78,80
+  - 8,BRONZONG,78,80
+  - 8,CLAYDOL,78,80
+  - 8,BEHEEYEM,78,80
+  - 6,DUSKNOIR,78,80
+  - 8,DUSCLOPS,78,80
+  - 6,GENGAR,78,80
+  - 8,HYPNO,78,80
+  - 8,SIGILYPH,78,80
+  - 8,HOUNDSTONE,78,80
+  - 8,BANETTE,78,80
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - MIRACLESEED
+    - 1
+  spec: 827_oa_giratina_s_reverse_shade_grotto.yaml
+  arrive:
+  - 17
+  - 21
+- id: 829
+  chapter: 15
+  name: Slag Mesa Grotto
+  host: 801
+  host_spec: 801_the_slag_mesa.yaml
+  door:
+  - 56
+  - 46
+  kingdom: Borderland (Zenith/Elowen)
+  seed: 7829
+  size:
+  - 34
+  - 26
+  encounters:
+  - 8,MUK,77,81
+  - 8,WEEZING,77,81
+  - 8,GARBODOR,77,81
+  - 6,SANDACONDA,77,81
+  - 6,HIPPOWDON,77,81
+  - 6,KROOKODILE,77,81
+  - 8,MAGNETON,77,81
+  - 8,KLANG,77,81
+  - 6,MEOWTH_2,77,81
+  - 6,COPPERAJAH,77,81
+  - 6,DURANT,77,81
+  - 6,FERROTHORN,77,81
+  - 6,STUNFISK_1,77,81
+  - 6,REVAVROOM,77,81
+  - 6,EXCADRILL,77,81
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - MAGNET
+    - 1
+  spec: 829_oa_slag_mesa_grotto.yaml
+  arrive:
+  - 17
+  - 21
+- id: 833
+  chapter: 15
+  name: Barrow Sanctum Gloam Cut
+  host: 805
+  host_spec: 805_barrow_sanctum.yaml
+  door:
+  - 19
+  - 27
+  kingdom: Antumbra
+  seed: 7833
+  size:
+  - 30
+  - 30
+  encounters:
+  - 10,DUSCLOPS,78,80
+  - 10,LAMPENT,78,80
+  - 10,GOLURK,78,80
+  - 10,BANETTE,78,80
+  - 8,COFAGRIGUS,78,80
+  - 6,SINISTEA,78,80
+  - 6,MIMIKYU,78,80
+  - 8,SABLEYE,78,80
+  - 10,HAUNTER,78,80
+  - 6,PALOSSAND,78,80
+  - 8,KROOKODILE,78,80
+  - 8,RUNERIGUS,78,80
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - TWISTEDSPOON
+    - 1
+  spec: 833_oa_barrow_sanctum_gloam_cut.yaml
+  arrive:
+  - 15
+  - 25
+- id: 834
+  chapter: 15
+  name: Barrow of the Wardens Mirror Den
+  host: 804
+  host_spec: 804_barrow_of_the_wardens.yaml
+  door:
+  - 27
+  - 18
+  kingdom: Antumbra
+  seed: 7834
+  size:
+  - 38
+  - 26
+  encounters:
+  - 10,DUSCLOPS,76,81
+  - 8,GOLURK,76,81
+  - 8,BANETTE,76,81
+  - 6,COFAGRIGUS,76,81
+  - 4,RUNERIGUS,76,81
+  - 8,SABLEYE,76,81
+  - 8,LAMPENT,76,81
+  - 8,HAUNTER,76,81
+  - 6,PALOSSAND,76,81
+  - 4,MIMIKYU,76,81
+  - 10,GOLBAT,76,81
+  - 8,MISDREAVUS,76,81
+  - 6,SINISTEA,76,81
+  - 6,KROOKODILE,76,81
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - WEAKNESSPOLICY
+    - 1
+  spec: 834_oa_barrow_of_the_wardens_mirror_den.yaml
+  arrive:
+  - 19
+  - 21
+- id: 835
+  chapter: 15
+  name: Noonless Road Shade Grotto
+  host: 800
+  host_spec: 800_the_noonless_road.yaml
+  door:
+  - 34
+  - 16
+  kingdom: Antumbra
+  seed: 7835
+  size:
+  - 34
+  - 26
+  encounters:
+  - 6,MISDREAVUS,75,79
+  - 8,GOURGEIST,75,79
+  - 6,TREVENANT,75,79
+  - 6,MAROWAK_1,75,79
+  - 8,SINISTEA,75,79
+  - 6,MIMIKYU,75,79
+  - 6,DRIFBLIM,75,79
+  - 6,BANETTE,75,79
+  - 6,HONCHKROW,75,79
+  - 6,MANDIBUZZ,75,79
+  - 6,ABSOL,75,79
+  - 6,HOUNDSTONE,75,79
+  - 6,POLTCHAGEIST,75,79
+  - 6,LAMPENT,75,79
+  - 8,PHANTUMP,75,79
+  - 4,DUSCLOPS,75,79
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - SHARPBEAK
+    - 1
+  spec: 835_oa_noonless_road_shade_grotto.yaml
+  arrive:
+  - 17
+  - 21
+- id: 836
+  chapter: 15
+  name: Giratina's Reverse Gloam Cut
+  host: 806
+  host_spec: 806_giratinas_reverse_depths.yaml
+  door:
+  - 19
+  - 4
+  kingdom: Antumbra
+  seed: 7836
+  size:
+  - 34
+  - 26
+  encounters:
+  - 8,GOTHITELLE,78,80
+  - 8,REUNICLUS,78,80
+  - 8,MALAMAR,78,80
+  - 8,BRONZONG,78,80
+  - 8,CLAYDOL,78,80
+  - 8,BEHEEYEM,78,80
+  - 6,DUSKNOIR,78,80
+  - 8,DUSCLOPS,78,80
+  - 6,GENGAR,78,80
+  - 8,HYPNO,78,80
+  - 8,SIGILYPH,78,80
+  - 8,HOUNDSTONE,78,80
+  - 8,BANETTE,78,80
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - SILVERPOWDER
+    - 1
+  spec: 836_oa_giratina_s_reverse_gloam_cut.yaml
+  arrive:
+  - 17
+  - 21
+- id: 837
+  chapter: 15
+  name: Slag Mesa Den
+  host: 801
+  host_spec: 801_the_slag_mesa.yaml
+  door:
+  - 66
+  - 46
+  kingdom: Borderland (Zenith/Elowen)
+  seed: 7837
+  size:
+  - 38
+  - 26
+  encounters:
+  - 8,MUK,77,81
+  - 8,WEEZING,77,81
+  - 8,GARBODOR,77,81
+  - 6,SANDACONDA,77,81
+  - 6,HIPPOWDON,77,81
+  - 6,KROOKODILE,77,81
+  - 8,MAGNETON,77,81
+  - 8,KLANG,77,81
+  - 6,MEOWTH_2,77,81
+  - 6,COPPERAJAH,77,81
+  - 6,DURANT,77,81
+  - 6,FERROTHORN,77,81
+  - 6,STUNFISK_1,77,81
+  - 6,REVAVROOM,77,81
+  - 6,EXCADRILL,77,81
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - ABILITYCAPSULE
+    - 1
+  spec: 837_oa_slag_mesa_den.yaml
+  arrive:
+  - 19
+  - 21
+- id: 839
+  chapter: 15
+  name: Barrow Sanctum Wraith Den
+  host: 805
+  host_spec: 805_barrow_sanctum.yaml
+  door:
+  - 11
+  - 10
+  kingdom: Antumbra
+  seed: 7839
+  size:
+  - 30
+  - 34
+  encounters:
+  - 10,DUSCLOPS,78,80
+  - 10,LAMPENT,78,80
+  - 10,GOLURK,78,80
+  - 10,BANETTE,78,80
+  - 8,COFAGRIGUS,78,80
+  - 6,SINISTEA,78,80
+  - 6,MIMIKYU,78,80
+  - 8,SABLEYE,78,80
+  - 10,HAUNTER,78,80
+  - 6,PALOSSAND,78,80
+  - 8,KROOKODILE,78,80
+  - 8,RUNERIGUS,78,80
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - DRAGONFANG
+    - 1
+  spec: 839_oa_barrow_sanctum_wraith_den.yaml
+  arrive:
+  - 15
+  - 29
+- id: 842
+  chapter: 15
+  name: Barrow of the Wardens Dusk Hole
+  host: 804
+  host_spec: 804_barrow_of_the_wardens.yaml
+  door:
+  - 31
+  - 13
+  kingdom: Antumbra
+  seed: 7842
+  size:
+  - 34
+  - 26
+  encounters:
+  - 10,DUSCLOPS,76,81
+  - 8,GOLURK,76,81
+  - 8,BANETTE,76,81
+  - 6,COFAGRIGUS,76,81
+  - 4,RUNERIGUS,76,81
+  - 8,SABLEYE,76,81
+  - 8,LAMPENT,76,81
+  - 8,HAUNTER,76,81
+  - 6,PALOSSAND,76,81
+  - 4,MIMIKYU,76,81
+  - 10,GOLBAT,76,81
+  - 8,MISDREAVUS,76,81
+  - 6,SINISTEA,76,81
+  - 6,KROOKODILE,76,81
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - ROCKYHELMET
+    - 1
+  spec: 842_oa_barrow_of_the_wardens_dusk_hole.yaml
+  arrive:
+  - 17
+  - 21
+- id: 843
+  chapter: 15
+  name: Noonless Road Wraith Den
+  host: 800
+  host_spec: 800_the_noonless_road.yaml
+  door:
+  - 47
+  - 9
+  kingdom: Antumbra
+  seed: 7843
+  size:
+  - 34
+  - 26
+  encounters:
+  - 6,MISDREAVUS,75,79
+  - 8,GOURGEIST,75,79
+  - 6,TREVENANT,75,79
+  - 6,MAROWAK_1,75,79
+  - 8,SINISTEA,75,79
+  - 6,MIMIKYU,75,79
+  - 6,DRIFBLIM,75,79
+  - 6,BANETTE,75,79
+  - 6,HONCHKROW,75,79
+  - 6,MANDIBUZZ,75,79
+  - 6,ABSOL,75,79
+  - 6,HOUNDSTONE,75,79
+  - 6,POLTCHAGEIST,75,79
+  - 6,LAMPENT,75,79
+  - 8,PHANTUMP,75,79
+  - 4,DUSCLOPS,75,79
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - DUSKSTONE
+    - 1
+  spec: 843_oa_noonless_road_wraith_den.yaml
+  arrive:
+  - 17
+  - 21
+- id: 846
+  chapter: 15
+  name: Giratina's Reverse Wraith Den
+  host: 806
+  host_spec: 806_giratinas_reverse_depths.yaml
+  door:
+  - 26
+  - 41
+  kingdom: Antumbra
+  seed: 7846
+  size:
+  - 34
+  - 26
+  encounters:
+  - 8,GOTHITELLE,78,80
+  - 8,REUNICLUS,78,80
+  - 8,MALAMAR,78,80
+  - 8,BRONZONG,78,80
+  - 8,CLAYDOL,78,80
+  - 8,BEHEEYEM,78,80
+  - 6,DUSKNOIR,78,80
+  - 8,DUSCLOPS,78,80
+  - 6,GENGAR,78,80
+  - 8,HYPNO,78,80
+  - 8,SIGILYPH,78,80
+  - 8,HOUNDSTONE,78,80
+  - 8,BANETTE,78,80
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - CHARCOAL
+    - 1
+  spec: 846_oa_giratina_s_reverse_wraith_den.yaml
+  arrive:
+  - 17
+  - 21
+- id: 847
+  chapter: 15
+  name: Slag Mesa Fernhole
+  host: 801
+  host_spec: 801_the_slag_mesa.yaml
+  door:
+  - 49
+  - 12
+  kingdom: Borderland (Zenith/Elowen)
+  seed: 7847
+  size:
+  - 30
+  - 26
+  encounters:
+  - 8,MUK,77,81
+  - 8,WEEZING,77,81
+  - 8,GARBODOR,77,81
+  - 6,SANDACONDA,77,81
+  - 6,HIPPOWDON,77,81
+  - 6,KROOKODILE,77,81
+  - 8,MAGNETON,77,81
+  - 8,KLANG,77,81
+  - 6,MEOWTH_2,77,81
+  - 6,COPPERAJAH,77,81
+  - 6,DURANT,77,81
+  - 6,FERROTHORN,77,81
+  - 6,STUNFISK_1,77,81
+  - 6,REVAVROOM,77,81
+  - 6,EXCADRILL,77,81
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  - - LEAFSTONE
+    - 1
+  spec: 847_oa_slag_mesa_fernhole.yaml
+  arrive:
+  - 15
+  - 21
+- id: 849
+  chapter: 17
+  name: Lightless Deep Soot Cellar
+  host: 845
+  host_spec: 845_lightless_deep_b1f.yaml
+  door:
+  - 10
+  - 29
+  kingdom: Nadir
+  seed: 7849
+  size:
+  - 38
+  - 26
+  encounters:
+  - 4,HYDREIGON,82,84
+  - 8,ZWEILOUS,82,84
+  - 6,TYRANITAR,82,84
+  - 8,WEAVILE,82,84
+  - 8,HONCHKROW,82,84
+  - 8,MANDIBUZZ,82,84
+  - 6,SKUNTANK,82,84
+  - 8,KROOKODILE,82,84
+  - 6,SHIFTRY,82,84
+  - 6,CACTURNE,82,84
+  - 6,MIGHTYENA,82,84
+  - 6,OBSTAGOON,82,84
+  - 6,SCRAFTY,82,84
+  - 8,ABSOL,82,84
+  - 6,SABLEYE,82,84
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  spec: 849_oa_lightless_deep_soot_cellar.yaml
+  arrive:
+  - 19
+  - 21
+- id: 853
+  chapter: 17
+  name: Blindwater Fernhole
+  host: 840
+  host_spec: 840_the_blindwater.yaml
+  door:
+  - 65
+  - 28
+  kingdom: Borderland (Nadir/Elowen)
+  seed: 7853
+  size:
+  - 38
+  - 26
+  encounters:
+  - 10,GOLBAT,83,85
+  - 6,AMOONGUSS,83,85
+  - 4,BRELOOM,83,85
+  - 6,WEAVILE,83,85
+  - 6,MALAMAR,83,85
+  - 6,SABLEYE,83,85
+  - 6,DRAPION,83,85
+  - 6,KROOKODILE,83,85
+  - 6,ZWEILOUS,83,85
+  - 4,DEINO,83,85
+  - 6,HONCHKROW,83,85
+  - 6,ABSOL,83,85
+  - 6,ZOROARK,83,85
+  - 6,PARASECT,83,85
+  - 6,SHIINOTIC,83,85
+  - 4,OBSTAGOON,83,85
+  - 6,THIEVUL,83,85
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - QUICKCLAW
+    - 1
+  spec: 853_oa_blindwater_fernhole.yaml
+  arrive:
+  - 19
+  - 21
+- id: 854
+  chapter: 17
+  name: Gloamwood Verge Rootway
+  host: 841
+  host_spec: 841_the_gloamwood_verge.yaml
+  door:
+  - 37
+  - 62
+  kingdom: Elowen
+  seed: 7854
+  size:
+  - 30
+  - 30
+  encounters:
+  - 8,WHIMSICOTT,81,84
+  - 6,LILLIGANT,81,84
+  - 8,FLOETTE,81,84
+  - 6,AROMATISSE,81,84
+  - 6,SLURPUFF,81,84
+  - 4,ALCREMIE,81,84
+  - 4,CLEFABLE,81,84
+  - 4,WIGGLYTUFF,81,84
+  - 6,GRANBULL,81,84
+  - 6,AZUMARILL,81,84
+  - 2,TOGEKISS,81,84
+  - 6,RIBOMBEE,81,84
+  - 6,SHIINOTIC,81,84
+  - 6,COMFEY,81,84
+  - 4,DEDENNE,81,84
+  - 4,MIMIKYU,81,84
+  - 4,HATTERENE,81,84
+  - 4,GARDEVOIR,81,84
+  - 6,GRIMMSNARL,81,84
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - QUICKCLAW
+    - 1
+  spec: 854_oa_gloamwood_verge_rootway.yaml
+  arrive:
+  - 15
+  - 25
+- id: 855
+  chapter: 17
+  name: Lightless Deep Gutter Hole
+  host: 844
+  host_spec: 844_lightless_deep.yaml
+  door:
+  - 12
+  - 8
+  kingdom: Nadir
+  seed: 7855
+  size:
+  - 38
+  - 34
+  encounters:
+  - 6,ZWEILOUS,83,85
+  - 2,HYDREIGON,83,85
+  - 4,DEINO,83,85
+  - 8,WEAVILE,83,85
+  - 8,SABLEYE,83,85
+  - 6,CROBAT,83,85
+  - 8,MALAMAR,83,85
+  - 8,DRAPION,83,85
+  - 4,TYRANITAR,83,85
+  - 4,PUPITAR,83,85
+  - 6,GRIMMSNARL,83,85
+  - 8,BISHARP,83,85
+  - 6,HONCHKROW,83,85
+  - 6,NOIVERN,83,85
+  - 6,DUSCLOPS,83,85
+  - 4,MORPEKO,83,85
+  - 6,ZOROARK,83,85
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - DRAGONFANG
+    - 1
+  spec: 855_oa_lightless_deep_gutter_hole.yaml
+  arrive:
+  - 19
+  - 29
+- id: 856
+  chapter: 17
+  name: Lightless Deep Drain Den
+  host: 845
+  host_spec: 845_lightless_deep_b1f.yaml
+  door:
+  - 29
+  - 10
+  kingdom: Nadir
+  seed: 7856
+  size:
+  - 38
+  - 26
+  encounters:
+  - 4,HYDREIGON,82,84
+  - 8,ZWEILOUS,82,84
+  - 6,TYRANITAR,82,84
+  - 8,WEAVILE,82,84
+  - 8,HONCHKROW,82,84
+  - 8,MANDIBUZZ,82,84
+  - 6,SKUNTANK,82,84
+  - 8,KROOKODILE,82,84
+  - 6,SHIFTRY,82,84
+  - 6,CACTURNE,82,84
+  - 6,MIGHTYENA,82,84
+  - 6,OBSTAGOON,82,84
+  - 6,SCRAFTY,82,84
+  - 8,ABSOL,82,84
+  - 6,SABLEYE,82,84
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - SPELLTAG
+    - 1
+  spec: 856_oa_lightless_deep_drain_den.yaml
+  arrive:
+  - 19
+  - 21
+- id: 857
+  chapter: 17
+  name: Blindwater Burrow
+  host: 840
+  host_spec: 840_the_blindwater.yaml
+  door:
+  - 31
+  - 6
+  kingdom: Borderland (Nadir/Elowen)
+  seed: 7857
+  size:
+  - 30
+  - 34
+  encounters:
+  - 10,GOLBAT,83,85
+  - 6,AMOONGUSS,83,85
+  - 4,BRELOOM,83,85
+  - 6,WEAVILE,83,85
+  - 6,MALAMAR,83,85
+  - 6,SABLEYE,83,85
+  - 6,DRAPION,83,85
+  - 6,KROOKODILE,83,85
+  - 6,ZWEILOUS,83,85
+  - 4,DEINO,83,85
+  - 6,HONCHKROW,83,85
+  - 6,ABSOL,83,85
+  - 6,ZOROARK,83,85
+  - 6,PARASECT,83,85
+  - 6,SHIINOTIC,83,85
+  - 4,OBSTAGOON,83,85
+  - 6,THIEVUL,83,85
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - WEAKNESSPOLICY
+    - 1
+  spec: 857_oa_blindwater_burrow.yaml
+  arrive:
+  - 15
+  - 29
+- id: 858
+  chapter: 17
+  name: Gloamwood Verge Fernhole
+  host: 841
+  host_spec: 841_the_gloamwood_verge.yaml
+  door:
+  - 59
+  - 74
+  kingdom: Elowen
+  seed: 7858
+  size:
+  - 34
+  - 34
+  encounters:
+  - 8,WHIMSICOTT,81,84
+  - 6,LILLIGANT,81,84
+  - 8,FLOETTE,81,84
+  - 6,AROMATISSE,81,84
+  - 6,SLURPUFF,81,84
+  - 4,ALCREMIE,81,84
+  - 4,CLEFABLE,81,84
+  - 4,WIGGLYTUFF,81,84
+  - 6,GRANBULL,81,84
+  - 6,AZUMARILL,81,84
+  - 2,TOGEKISS,81,84
+  - 6,RIBOMBEE,81,84
+  - 6,SHIINOTIC,81,84
+  - 6,COMFEY,81,84
+  - 4,DEDENNE,81,84
+  - 4,MIMIKYU,81,84
+  - 4,HATTERENE,81,84
+  - 4,GARDEVOIR,81,84
+  - 6,GRIMMSNARL,81,84
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - ABILITYCAPSULE
+    - 1
+  spec: 858_oa_gloamwood_verge_fernhole.yaml
+  arrive:
+  - 17
+  - 29
+- id: 859
+  chapter: 17
+  name: Lightless Deep Rat Run
+  host: 844
+  host_spec: 844_lightless_deep.yaml
+  door:
+  - 32
+  - 10
+  kingdom: Nadir
+  seed: 7859
+  size:
+  - 34
+  - 26
+  encounters:
+  - 6,ZWEILOUS,83,85
+  - 2,HYDREIGON,83,85
+  - 4,DEINO,83,85
+  - 8,WEAVILE,83,85
+  - 8,SABLEYE,83,85
+  - 6,CROBAT,83,85
+  - 8,MALAMAR,83,85
+  - 8,DRAPION,83,85
+  - 4,TYRANITAR,83,85
+  - 4,PUPITAR,83,85
+  - 6,GRIMMSNARL,83,85
+  - 8,BISHARP,83,85
+  - 6,HONCHKROW,83,85
+  - 6,NOIVERN,83,85
+  - 6,DUSCLOPS,83,85
+  - 4,MORPEKO,83,85
+  - 6,ZOROARK,83,85
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - BLACKGLASSES
+    - 1
+  spec: 859_oa_lightless_deep_rat_run.yaml
+  arrive:
+  - 17
+  - 21
+- id: 862
+  chapter: 17
+  name: Lightless Deep Sump
+  host: 845
+  host_spec: 845_lightless_deep_b1f.yaml
+  door:
+  - 17
+  - 23
+  kingdom: Nadir
+  seed: 7862
+  size:
+  - 30
+  - 30
+  encounters:
+  - 4,HYDREIGON,82,84
+  - 8,ZWEILOUS,82,84
+  - 6,TYRANITAR,82,84
+  - 8,WEAVILE,82,84
+  - 8,HONCHKROW,82,84
+  - 8,MANDIBUZZ,82,84
+  - 6,SKUNTANK,82,84
+  - 8,KROOKODILE,82,84
+  - 6,SHIFTRY,82,84
+  - 6,CACTURNE,82,84
+  - 6,MIGHTYENA,82,84
+  - 6,OBSTAGOON,82,84
+  - 6,SCRAFTY,82,84
+  - 8,ABSOL,82,84
+  - 6,SABLEYE,82,84
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - FIRESTONE
+    - 1
+  spec: 862_oa_lightless_deep_sump.yaml
+  arrive:
+  - 15
+  - 25
+- id: 863
+  chapter: 17
+  name: Blindwater Grotto
+  host: 840
+  host_spec: 840_the_blindwater.yaml
+  door:
+  - 8
+  - 51
+  kingdom: Borderland (Nadir/Elowen)
+  seed: 7863
+  size:
+  - 38
+  - 26
+  encounters:
+  - 10,GOLBAT,83,85
+  - 6,AMOONGUSS,83,85
+  - 4,BRELOOM,83,85
+  - 6,WEAVILE,83,85
+  - 6,MALAMAR,83,85
+  - 6,SABLEYE,83,85
+  - 6,DRAPION,83,85
+  - 6,KROOKODILE,83,85
+  - 6,ZWEILOUS,83,85
+  - 4,DEINO,83,85
+  - 6,HONCHKROW,83,85
+  - 6,ABSOL,83,85
+  - 6,ZOROARK,83,85
+  - 6,PARASECT,83,85
+  - 6,SHIINOTIC,83,85
+  - 4,OBSTAGOON,83,85
+  - 6,THIEVUL,83,85
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - BLACKBELT
+    - 1
+  spec: 863_oa_blindwater_grotto.yaml
+  arrive:
+  - 19
+  - 21
+- id: 866
+  chapter: 17
+  name: Gloamwood Verge Den
+  host: 841
+  host_spec: 841_the_gloamwood_verge.yaml
+  door:
+  - 23
+  - 20
+  kingdom: Elowen
+  seed: 7866
+  size:
+  - 34
+  - 26
+  encounters:
+  - 8,WHIMSICOTT,81,84
+  - 6,LILLIGANT,81,84
+  - 8,FLOETTE,81,84
+  - 6,AROMATISSE,81,84
+  - 6,SLURPUFF,81,84
+  - 4,ALCREMIE,81,84
+  - 4,CLEFABLE,81,84
+  - 4,WIGGLYTUFF,81,84
+  - 6,GRANBULL,81,84
+  - 6,AZUMARILL,81,84
+  - 2,TOGEKISS,81,84
+  - 6,RIBOMBEE,81,84
+  - 6,SHIINOTIC,81,84
+  - 6,COMFEY,81,84
+  - 4,DEDENNE,81,84
+  - 4,MIMIKYU,81,84
+  - 4,HATTERENE,81,84
+  - 4,GARDEVOIR,81,84
+  - 6,GRIMMSNARL,81,84
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - NEVERMELTICE
+    - 1
+  spec: 866_oa_gloamwood_verge_den.yaml
+  arrive:
+  - 17
+  - 21
+- id: 867
+  chapter: 17
+  name: Lightless Deep Rust Hollow
+  host: 844
+  host_spec: 844_lightless_deep.yaml
+  door:
+  - 14
+  - 5
+  kingdom: Nadir
+  seed: 7867
+  size:
+  - 30
+  - 30
+  encounters:
+  - 6,ZWEILOUS,83,85
+  - 2,HYDREIGON,83,85
+  - 4,DEINO,83,85
+  - 8,WEAVILE,83,85
+  - 8,SABLEYE,83,85
+  - 6,CROBAT,83,85
+  - 8,MALAMAR,83,85
+  - 8,DRAPION,83,85
+  - 4,TYRANITAR,83,85
+  - 4,PUPITAR,83,85
+  - 6,GRIMMSNARL,83,85
+  - 8,BISHARP,83,85
+  - 6,HONCHKROW,83,85
+  - 6,NOIVERN,83,85
+  - 6,DUSCLOPS,83,85
+  - 4,MORPEKO,83,85
+  - 6,ZOROARK,83,85
+  items:
+  - - EXPCANDYXL
+    - 2
+  - - ABILITYCAPSULE
+    - 2
+  - - SHARPBEAK
+    - 1
+  spec: 867_oa_lightless_deep_rust_hollow.yaml
+  arrive:
+  - 15
+  - 25
+- id: 869
+  chapter: 18
+  name: Wyrmscar Ash Hollow
+  host: 865
+  host_spec: 865_wyrmscar_depths.yaml
+  door:
+  - 12
+  - 32
+  kingdom: Ashkaar
+  seed: 7869
+  size:
+  - 30
+  - 34
+  encounters:
+  - 6,HAXORUS,84,88
+  - 8,FRAXURE,84,88
+  - 4,GARCHOMP,84,88
+  - 8,GABITE,84,88
+  - 4,SALAMENCE,84,88
+  - 8,SHELGON,84,88
+  - 4,DRAGONITE,84,88
+  - 8,DRAGONAIR,84,88
+  - 4,HYDREIGON,84,88
+  - 6,ZWEILOUS,84,88
+  - 4,KOMMOO,84,88
+  - 6,HAKAMOO,84,88
+  - 4,GOODRA,84,88
+  - 6,SLIGGOO,84,88
+  - 4,DRAGAPULT,84,88
+  - 6,DRAKLOAK,84,88
+  - 6,DURALUDON,84,88
+  - 4,FLYGON,84,88
+  items:
+  - - EXPCANDYXL
+    - 3
+  - - ABILITYPATCH
+    - 1
+  - - POISONBARB
+    - 1
+  spec: 869_oa_wyrmscar_ash_hollow.yaml
+  arrive:
+  - 15
+  - 29
+- id: 873
+  chapter: 18
+  name: Thornwar Marches Hollow
+  host: 861
+  host_spec: 861_the_thornwar_marches.yaml
+  door:
+  - 16
+  - 48
+  kingdom: Borderland (Elowen/Ashkaar)
+  seed: 7873
+  size:
+  - 30
+  - 30
+  encounters:
+  - 6,TALONFLAME,85,87
+  - 8,FLYGON,85,87
+  - 6,DRAGONAIR,85,87
+  - 6,SHELGON,85,87
+  - 6,GABITE,85,87
+  - 8,FRAXURE,85,87
+  - 6,HAKAMOO,85,87
+  - 6,SCOVILLAIN,85,87
+  - 6,LEAVANNY,85,87
+  - 6,CENTISKORCH,85,87
+  - 6,NOIVERN,85,87
+  - 6,DRAMPA,85,87
+  - 4,VOLCARONA,85,87
+  - 4,FLAPPLE,85,87
+  - 4,APPLETUN,85,87
+  - 6,DRUDDIGON,85,87
+  - 6,CYCLIZAR,85,87
+  items:
+  - - EXPCANDYXL
+    - 3
+  - - ABILITYPATCH
+    - 1
+  - - SOFTSAND
+    - 1
+  spec: 873_oa_thornwar_marches_hollow.yaml
+  arrive:
+  - 15
+  - 25
+- id: 874
+  chapter: 18
+  name: Wyrmscar Rift Brand Den
+  host: 864
+  host_spec: 864_wyrmscar_rift.yaml
+  door:
+  - 9
+  - 25
+  kingdom: Ashkaar
+  seed: 7874
+  size:
+  - 34
+  - 26
+  encounters:
+  - 10,FRAXURE,85,88
+  - 8,GABITE,85,88
+  - 8,DRUDDIGON,85,88
+  - 6,SHELGON,85,88
+  - 6,ZWEILOUS,85,88
+  - 6,HAKAMOO,85,88
+  - 6,DRAGONAIR,85,88
+  - 6,SLIGGOO,85,88
+  - 6,DRAKLOAK,85,88
+  - 6,TURTONATOR,85,88
+  - 6,DURALUDON,85,88
+  - 2,GARCHOMP,85,88
+  - 2,DRAGONITE,85,88
+  - 6,NOIVERN,85,88
+  - 4,DRACOZOLT,85,88
+  - 4,DRACOVISH,85,88
+  - 2,FLYGON,85,88
+  - 6,CAMERUPT,85,88
+  items:
+  - - EXPCANDYXL
+    - 3
+  - - ABILITYPATCH
+    - 1
+  - - WIDELENS
+    - 1
+  spec: 874_oa_wyrmscar_rift_brand_den.yaml
+  arrive:
+  - 17
+  - 21

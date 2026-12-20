@@ -3,108 +3,126 @@
   "side_puzzles": 3,
   "side_quests": 17,
   "event_mons": 17,
-  "puzzle_mons": 2
+  "puzzle_mons": 2,
+  "optional_areas": 11
  },
  "2": {
   "side_puzzles": 9,
   "side_quests": 14,
   "event_mons": 27,
-  "puzzle_mons": 3
+  "puzzle_mons": 3,
+  "optional_areas": 17
  },
  "3": {
   "side_puzzles": 15,
   "side_quests": 18,
   "event_mons": 26,
-  "puzzle_mons": 2
+  "puzzle_mons": 2,
+  "optional_areas": 15
  },
  "4": {
   "side_puzzles": 7,
   "side_quests": 10,
   "event_mons": 11,
-  "puzzle_mons": 2
+  "puzzle_mons": 2,
+  "optional_areas": 10
  },
  "5": {
   "side_puzzles": 7,
   "side_quests": 15,
   "event_mons": 15,
-  "puzzle_mons": 3
+  "puzzle_mons": 3,
+  "optional_areas": 13
  },
  "6": {
   "side_puzzles": 8,
   "side_quests": 10,
   "event_mons": 15,
-  "puzzle_mons": 5
+  "puzzle_mons": 5,
+  "optional_areas": 10
  },
  "7": {
   "side_puzzles": 19,
   "side_quests": 14,
   "event_mons": 16,
-  "puzzle_mons": 4
+  "puzzle_mons": 4,
+  "optional_areas": 15
  },
  "8": {
   "side_puzzles": 12,
   "side_quests": 10,
   "event_mons": 26,
-  "puzzle_mons": 9
+  "puzzle_mons": 9,
+  "optional_areas": 15
  },
  "9": {
   "side_puzzles": 10,
   "side_quests": 11,
   "event_mons": 13,
-  "puzzle_mons": 2
+  "puzzle_mons": 2,
+  "optional_areas": 14
  },
  "10": {
   "side_puzzles": 10,
   "side_quests": 11,
   "event_mons": 17,
-  "puzzle_mons": 3
+  "puzzle_mons": 3,
+  "optional_areas": 13
  },
  "11": {
   "side_puzzles": 6,
   "side_quests": 6,
   "event_mons": 9,
-  "puzzle_mons": 2
+  "puzzle_mons": 2,
+  "optional_areas": 7
  },
  "12": {
   "side_puzzles": 13,
   "side_quests": 19,
   "event_mons": 26,
-  "puzzle_mons": 10
+  "puzzle_mons": 10,
+  "optional_areas": 16
  },
  "13": {
   "side_puzzles": 11,
   "side_quests": 9,
   "event_mons": 16,
-  "puzzle_mons": 8
+  "puzzle_mons": 8,
+  "optional_areas": 13
  },
  "14": {
   "side_puzzles": 10,
   "side_quests": 21,
   "event_mons": 11,
-  "puzzle_mons": 6
+  "puzzle_mons": 6,
+  "optional_areas": 31
  },
  "15": {
   "side_puzzles": 10,
   "side_quests": 13,
   "event_mons": 17,
-  "puzzle_mons": 5
+  "puzzle_mons": 5,
+  "optional_areas": 19
  },
  "16": {
   "side_puzzles": 10,
   "side_quests": 5,
   "event_mons": 7,
-  "puzzle_mons": 1
+  "puzzle_mons": 1,
+  "optional_areas": 8
  },
  "17": {
   "side_puzzles": 13,
   "side_quests": 16,
   "event_mons": 20,
-  "puzzle_mons": 6
+  "puzzle_mons": 6,
+  "optional_areas": 16
  },
  "18": {
   "side_puzzles": 7,
   "side_quests": 9,
   "event_mons": 6,
-  "puzzle_mons": 2
+  "puzzle_mons": 2,
+  "optional_areas": 6
  }
 }

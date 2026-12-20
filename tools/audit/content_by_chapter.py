@@ -13,7 +13,10 @@ What counts, and only if it is built and a reboot save can reach it:
   event_mons     event Pokemon (Trials 006): from a reachable quest, or placed on a built map by an event a reboot
                  save can see (an "RB ..." event, or a page with no old-story switch or variable)
   puzzle_mons    of those, the ones behind a puzzle (an event Pokemon with :puzzle, or one from a :puzzle quest)
-  optional_areas built dungeon and Bleed maps (design/maps.json kind), by segment (reported, not part of the check)
+  optional_areas routes, dungeons and Bleed maps of the chapter that the story does not take you through: not on the
+                 walked road (the shortest chain of maps from the last gym to this one), not where the chapter's story
+                 step moves (an RB event setting V102 or the chapter's V149+n), and not named by any Main Quest line
+                 (Trials 142); plus the optional areas registered in design/content/optional_areas.yaml (reported)
 
     python3 -I tools/audit/content_by_chapter.py            # write design/CONTENT_BY_CHAPTER.md, print the table
     python3 -I tools/audit/content_by_chapter.py --check    # exit 1 if any chapter fell below the committed baseline
@@ -39,8 +42,8 @@ BASE = os.path.join(ROOT, 'design', 'benchmarks', 'content_baseline.json')
 LEDGER = os.path.join(ROOT, 'design', 'content_ledger.yaml')
 OUT = os.path.join(ROOT, 'design', 'CONTENT_BY_CHAPTER.md')
 CHAPTERS = range(1, 19)
-CHECKED = ['side_puzzles', 'side_quests', 'event_mons', 'puzzle_mons']
-COLS = CHECKED + ['optional_areas']
+CHECKED = ['side_puzzles', 'side_quests', 'event_mons', 'puzzle_mons', 'optional_areas']
+COLS = CHECKED
 GIFT_CALL = re.compile(r'pf_event_(?:gift|battle|join|egg|trade)\(\s*:(\w+)')
 DIRECT = re.compile(r'(?:pbAddPokemon|pbAddToParty|pbAddPokemonSilent|pbStartTrade|pbGenerateEgg)\(\s*:?(\w+)')
 
@@ -123,6 +126,79 @@ def placed_mons(by, gone):
     return out
 
 
+GYM_ROOM = {1: 150, 2: 130, 3: 170, 4: 190, 5: 210, 6: 230, 7: 250, 8: 270, 9: 290, 10: 310, 11: 330, 12: 350, 13: 370,
+            14: 390, 15: 410, 16: 430, 17: 450, 18: 470}    # each gym's first room (the blind gym walk's table)
+AREA_KINDS = ('route', 'dungeon', 'bleed_zone')
+
+
+def map_graph(by):
+    """map id -> neighbours: every transfer on any page (code 201, scripted player_new_map_id) and every edge connection"""
+    from collections import defaultdict
+    adj = defaultdict(set)
+    ids = [int(re.search(r'Map(\d+)', f).group(1)) for f in glob.glob(os.path.join(ROOT, 'maps_out', 'Data', 'Map[0-9]*.rxdata'))]
+    for mid in ids:
+        for ev in built(mid).events.values():
+            for pg in ev.pages:
+                for c in (pg.list or []):
+                    tos = []
+                    if c.code == 201 and c.parameters[0] == 0: tos = [c.parameters[1]]
+                    elif c.code in (355, 655): tos = [int(t) for t in re.findall(r'player_new_map_id\s*=\s*(\d+)', s(c.parameters[0]))]
+                    for t in tos:
+                        if t in ids and t != mid: adj[mid].add(t); adj[t].add(mid)
+    for f in glob.glob(os.path.join(ROOT, 'mapgen', 'specs', '*.yaml')):
+        for sp in yaml.safe_load_all(open(f, encoding='utf-8')):
+            for c in ((sp or {}).get('connections') or []):
+                if c.get('to') in ids and sp['id'] in ids: adj[sp['id']].add(c['to']); adj[c['to']].add(sp['id'])
+    return adj
+
+
+def walked(adj, a, b):
+    from collections import deque
+    prev, q = {a: None}, deque([a])
+    while q:
+        x = q.popleft()
+        for y in sorted(adj[x]):
+            if y not in prev: prev[y] = x; q.append(y)
+    out = []
+    while b in prev and b is not None: out.append(b); b = prev[b]
+    return set(out)
+
+
+def story_step_maps(ch):
+    want = (102, 149 + ch)
+    out = set()
+    for f in glob.glob(os.path.join(ROOT, 'maps_out', 'Data', 'Map[0-9]*.rxdata')):
+        mid = int(re.search(r'Map(\d+)', f).group(1))
+        for ev in built(mid).events.values():
+            if not s(ev.name).startswith('RB '): continue
+            for pg in ev.pages:
+                for c in (pg.list or []):
+                    if c.code == 122 and any(c.parameters[0] <= v <= c.parameters[1] for v in want): out.add(mid)
+                    if c.code in (355, 655) and re.search(r'\$game_variables\[(%d|%d)\]\s*[+\-]?=' % want, s(c.parameters[0])): out.add(mid)
+    return out
+
+
+def optional_areas(by):
+    """(chapter, map id) for each optional area (see the header)"""
+    src = open(os.path.join(ROOT, 'plugins', 'Prismfall Trials', '142_MainQuest_Reboot.rb'), encoding='utf-8').read()
+    lines = ' '.join(re.findall(r'"([^"]*)"', src)).lower()
+    adj = map_graph(by)
+    out = []
+    for ch in CHAPTERS:
+        req = walked(adj, 109 if ch == 1 else GYM_ROOM[ch - 1], GYM_ROOM[ch]) | story_step_maps(ch)
+        for mid, m in by.items():
+            if m.get('segment') != ch - 1 or m.get('kind') not in AREA_KINDS or mid in req or built(mid) is None: continue
+            if m['name'].lower() in lines: continue
+            out.append((ch, mid))
+    reg = os.path.join(ROOT, 'design', 'content', 'optional_areas.yaml')
+    seen = {mid for _c, mid in out}
+    if os.path.exists(reg):
+        for a in (yaml.safe_load(open(reg, encoding='utf-8')) or {}).get('areas') or []:
+            mid = a.get('map', a.get('id'))
+            if mid not in seen and built(mid) is not None: out.append((a['chapter'], mid)); seen.add(mid)
+    return out
+
+
 def ledger_puzzles(by):
     led = yaml.safe_load(open(LEDGER, encoding='utf-8'))
     ok, missing = [], []
@@ -190,9 +266,8 @@ def count():
     led, led_missing = ledger_puzzles(by)
     for ch, pid in led: add(ch, 'side_puzzles', pid)
     for ch, bid, _mon in boxes: add(ch, 'side_puzzles', 'box:' + bid)
-    for mid, m in by.items():
-        if m.get('kind') in ('dungeon', 'bleed_zone') and built(mid) is not None:
-            add(chapter_of_map(by, mid), 'optional_areas', mid)
+    for ch, mid in optional_areas(by):
+        add(ch, 'optional_areas', mid)
     never = sorted(q for q, v in reach.items() if v['chapter'] is None and not v['stub'])
     return tab, led_missing + box_missing, never
 

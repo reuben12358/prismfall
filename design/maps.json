@@ -26093,6 +26093,5606 @@
     "optional puzzle room X5 the Sliding Mural (Life Orb) (design/PUZZLES_EXTRA.md; mapgen/puzzles/extra.py)"
    ],
    "added_by": "claude (registry entry for gemini's 2026-12-19 map)"
+  },
+  {
+   "origin": "optional_areas",
+   "id": 519,
+   "name": "Windfall Row Burrow",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 0,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 521,
+     "at": [
+      98,
+      7
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Windfall Row, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 532,
+   "name": "Marram Down Rootway",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 0,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 528,
+     "at": [
+      60,
+      31
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Marram Down, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 533,
+   "name": "Lacecliff Walk Rootway",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 0,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 527,
+     "at": [
+      36,
+      20
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Lacecliff Walk, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 518,
+   "name": "Ferrymen's Mile Grotto",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 0,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 520,
+     "at": [
+      17,
+      53
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Ferrymen's Mile, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 156,
+   "name": "Saltmere Tidal Sea-Cave Fernhole",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 0,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 149,
+     "at": [
+      18,
+      15
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Saltmere Tidal Sea-Cave 1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 157,
+   "name": "Saltmere Sea-Cave Fernhole",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 0,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 155,
+     "at": [
+      15,
+      20
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Saltmere Sea-Cave - Deep Pool, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 517,
+   "name": "Windfall Row Hollow",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 0,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 521,
+     "at": [
+      109,
+      63
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Windfall Row, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 534,
+   "name": "Marram Down Hollow",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 0,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 528,
+     "at": [
+      62,
+      45
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Marram Down, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 543,
+   "name": "Thistledown Manor Fernhole",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 546,
+     "at": [
+      13,
+      31
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Thistledown Manor, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 539,
+   "name": "Thistledown Lea Burrow",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 540,
+     "at": [
+      104,
+      40
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Thistledown Lea, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 538,
+   "name": "Grey Saltings Rootway",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 541,
+     "at": [
+      15,
+      97
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Grey Saltings, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 516,
+   "name": "Gossamer Wood Fernhole",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 524,
+     "at": [
+      24,
+      17
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Gossamer Wood, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 549,
+   "name": "Brinecut Mine Hollow",
+   "act": 1,
+   "kingdom": "Borderland (Elowen/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 545,
+     "at": [
+      30,
+      25
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Brinecut Mine B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 550,
+   "name": "Brinecut Mine Grotto",
+   "act": 1,
+   "kingdom": "Borderland (Elowen/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 544,
+     "at": [
+      33,
+      28
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Brinecut Mine 1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 551,
+   "name": "Dyers' Ford Burrow",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 552,
+     "at": [
+      16,
+      68
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Dyers' Ford, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 553,
+   "name": "Thistledown Manor Grotto",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 546,
+     "at": [
+      26,
+      34
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Thistledown Manor, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 537,
+   "name": "Thistledown Lea Hollow",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 540,
+     "at": [
+      80,
+      24
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Thistledown Lea, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 536,
+   "name": "Grey Saltings Den",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 541,
+     "at": [
+      48,
+      64
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Grey Saltings, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 515,
+   "name": "Gossamer Wood Grotto",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 524,
+     "at": [
+      74,
+      64
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Gossamer Wood, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 554,
+   "name": "Brinecut Mine Fernhole",
+   "act": 1,
+   "kingdom": "Borderland (Elowen/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 545,
+     "at": [
+      12,
+      24
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Brinecut Mine B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 535,
+   "name": "Brinecut Mine Den",
+   "act": 1,
+   "kingdom": "Borderland (Elowen/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 544,
+     "at": [
+      14,
+      28
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Brinecut Mine 1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 555,
+   "name": "Dyers' Ford Den",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 1,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 552,
+     "at": [
+      17,
+      55
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Dyers' Ford, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 583,
+   "name": "Frostwick Pass Fernhole",
+   "act": 1,
+   "kingdom": "Borderland (Elowen/Isenmar)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 2,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 577,
+     "at": [
+      61,
+      17
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Frostwick Pass, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 559,
+   "name": "Rimewood Burrow",
+   "act": 1,
+   "kingdom": "Borderland (Elowen/Isenmar)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 2,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 562,
+     "at": [
+      2,
+      27
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Rimewood, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 567,
+   "name": "Gullcry Caves Icefall",
+   "act": 1,
+   "kingdom": "Isenmar",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 2,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 564,
+     "at": [
+      17,
+      8
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Gullcry Caves 1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 558,
+   "name": "Gullcry Caves Ice Hole",
+   "act": 1,
+   "kingdom": "Isenmar",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 2,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 565,
+     "at": [
+      29,
+      18
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Gullcry Caves B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 557,
+   "name": "Gullcry Cliffs Ice Hole",
+   "act": 1,
+   "kingdom": "Isenmar",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 2,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 561,
+     "at": [
+      34,
+      51
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Gullcry Cliffs, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 586,
+   "name": "Rimewood Path Burrow",
+   "act": 1,
+   "kingdom": "Borderland (Elowen/Isenmar)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 2,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 578,
+     "at": [
+      20,
+      66
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Rimewood Path, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 556,
+   "name": "Spinners' Rise Fernhole",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 2,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 566,
+     "at": [
+      43,
+      31
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Spinners' Rise, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 587,
+   "name": "Icefall Locks Burrow",
+   "act": 1,
+   "kingdom": "Borderland (Isenmar/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 3,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 581,
+     "at": [
+      13,
+      23
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Icefall Locks, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 589,
+   "name": "Reedholms Drift Hollow",
+   "act": 1,
+   "kingdom": "Isenmar",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 3,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 580,
+     "at": [
+      100,
+      54
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Reedholms, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 597,
+   "name": "Arc-Lamp Mile Den",
+   "act": 1,
+   "kingdom": "Borderland (Zenith/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 3,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 593,
+     "at": [
+      37,
+      35
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Arc-Lamp Mile, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 598,
+   "name": "Sluiceworks Turbine Hall Burrow",
+   "act": 1,
+   "kingdom": "Borderland (Isenmar/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 3,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 585,
+     "at": [
+      18,
+      17
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Sluiceworks Turbine Hall, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 599,
+   "name": "Voltaic Sluiceworks Burrow",
+   "act": 1,
+   "kingdom": "Borderland (Isenmar/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 3,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 584,
+     "at": [
+      24,
+      27
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Voltaic Sluiceworks, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 607,
+   "name": "Icefall Locks Den",
+   "act": 1,
+   "kingdom": "Borderland (Isenmar/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 3,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 581,
+     "at": [
+      59,
+      26
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Icefall Locks, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 609,
+   "name": "Rib Road Dune Grotto",
+   "act": 2,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 4,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 601,
+     "at": [
+      65,
+      28
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Rib Road, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 614,
+   "name": "Static Tunnels Rootway",
+   "act": 2,
+   "kingdom": "Borderland (Elowen/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 4,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 605,
+     "at": [
+      14,
+      22
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Static Tunnels Depths, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 615,
+   "name": "Static Tunnels Grotto",
+   "act": 2,
+   "kingdom": "Borderland (Elowen/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 4,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 604,
+     "at": [
+      22,
+      15
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Static Tunnels, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 616,
+   "name": "Brass Dunes Rootway",
+   "act": 2,
+   "kingdom": "Borderland (Elowen/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 4,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 600,
+     "at": [
+      11,
+      31
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Brass Dunes, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 617,
+   "name": "Rib Road Sunken Cellar",
+   "act": 2,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 4,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 601,
+     "at": [
+      51,
+      69
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Rib Road, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 618,
+   "name": "Static Tunnels Den",
+   "act": 2,
+   "kingdom": "Borderland (Elowen/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 4,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 605,
+     "at": [
+      10,
+      16
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Static Tunnels Depths, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 619,
+   "name": "Static Tunnels Hollow",
+   "act": 2,
+   "kingdom": "Borderland (Elowen/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 4,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 604,
+     "at": [
+      28,
+      20
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Static Tunnels, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 622,
+   "name": "Marrow Road Sunken Cellar",
+   "act": 2,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 5,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 620,
+     "at": [
+      121,
+      8
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Marrow Road, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 623,
+   "name": "Leach Canyons Burrow",
+   "act": 2,
+   "kingdom": "Borderland (Ossaria/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 5,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 621,
+     "at": [
+      17,
+      26
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Leach Canyons, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 626,
+   "name": "Ossuary of Dunes Glyph Hollow",
+   "act": 2,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 5,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 624,
+     "at": [
+      16,
+      26
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Ossuary of Dunes, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 627,
+   "name": "Marrow Road Bone Hole",
+   "act": 2,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 5,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 620,
+     "at": [
+      46,
+      57
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Marrow Road, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 629,
+   "name": "Leach Canyons Rootway",
+   "act": 2,
+   "kingdom": "Borderland (Ossaria/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 5,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 621,
+     "at": [
+      23,
+      24
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Leach Canyons, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 636,
+   "name": "Ossuary of Dunes Dune Grotto",
+   "act": 2,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 5,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 624,
+     "at": [
+      23,
+      32
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Ossuary of Dunes, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 637,
+   "name": "Marrow Road Sand Den",
+   "act": 2,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 5,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 620,
+     "at": [
+      102,
+      32
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Marrow Road, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 638,
+   "name": "Leach Canyons Fernhole",
+   "act": 2,
+   "kingdom": "Borderland (Ossaria/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 5,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 621,
+     "at": [
+      9,
+      44
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Leach Canyons, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 642,
+   "name": "Lake Sallow Burrow",
+   "act": 2,
+   "kingdom": "Borderland (Elowen/Ashkaar)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 6,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 641,
+     "at": [
+      61,
+      12
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Lake Sallow, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 643,
+   "name": "Miasma Caverns Soot Cellar",
+   "act": 2,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 6,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 644,
+     "at": [
+      24,
+      11
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Miasma Caverns, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 639,
+   "name": "Leechman's Walk Sump",
+   "act": 2,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 6,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 640,
+     "at": [
+      68,
+      29
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Leechman's Walk, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 646,
+   "name": "Miasma Caverns Rust Hollow",
+   "act": 2,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 6,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 645,
+     "at": [
+      9,
+      18
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Miasma Caverns B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 647,
+   "name": "Lake Sallow Den",
+   "act": 2,
+   "kingdom": "Borderland (Elowen/Ashkaar)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 6,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 641,
+     "at": [
+      48,
+      48
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Lake Sallow, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 649,
+   "name": "Miasma Caverns Sump",
+   "act": 2,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 6,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 644,
+     "at": [
+      21,
+      41
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Miasma Caverns, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 653,
+   "name": "Leechman's Walk Rat Run",
+   "act": 2,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 6,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 640,
+     "at": [
+      46,
+      40
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Leechman's Walk, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 654,
+   "name": "Miasma Caverns Gutter Hole",
+   "act": 2,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 6,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 645,
+     "at": [
+      9,
+      32
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Miasma Caverns B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 655,
+   "name": "Lake Sallow Grotto",
+   "act": 2,
+   "kingdom": "Borderland (Elowen/Ashkaar)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 6,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 641,
+     "at": [
+      72,
+      5
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Lake Sallow, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 667,
+   "name": "Cinderhorn Slag Grotto",
+   "act": 2,
+   "kingdom": "Ashkaar",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 7,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 665,
+     "at": [
+      37,
+      14
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Cinderhorn 2F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 659,
+   "name": "Cinderhorn Ember Den",
+   "act": 2,
+   "kingdom": "Ashkaar",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 7,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 664,
+     "at": [
+      41,
+      28
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Cinderhorn 1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 657,
+   "name": "Petrified Ashwood Sunken Cellar",
+   "act": 2,
+   "kingdom": "Borderland (Ashkaar/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 7,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 663,
+     "at": [
+      47,
+      28
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Petrified Ashwood, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 656,
+   "name": "Ironway Grotto",
+   "act": 2,
+   "kingdom": "Borderland (Elowen/Ashkaar)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 7,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 661,
+     "at": [
+      26,
+      32
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Ironway, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 669,
+   "name": "Cinderhorn Caldera Brand Den",
+   "act": 2,
+   "kingdom": "Ashkaar",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 7,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 666,
+     "at": [
+      49,
+      24
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Cinderhorn Caldera, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 674,
+   "name": "Cinderglass Barrens Dune Grotto",
+   "act": 2,
+   "kingdom": "Borderland (Ashkaar/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 7,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 662,
+     "at": [
+      109,
+      46
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Cinderglass Barrens, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 675,
+   "name": "Ashmarch Brand Den",
+   "act": 2,
+   "kingdom": "Ashkaar",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 7,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 660,
+     "at": [
+      21,
+      36
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Ashmarch, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 676,
+   "name": "Cinderhorn Brand Den",
+   "act": 2,
+   "kingdom": "Ashkaar",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 7,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 665,
+     "at": [
+      18,
+      26
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Cinderhorn 2F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 683,
+   "name": "Grudgestone Quarry Drain Den",
+   "act": 3,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 8,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 684,
+     "at": [
+      34,
+      40
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Grudgestone Quarry, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 686,
+   "name": "Grudgestone Quarry Sump",
+   "act": 3,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 8,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 685,
+     "at": [
+      30,
+      29
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Grudgestone Quarry B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 679,
+   "name": "Rootdeep Hollow",
+   "act": 3,
+   "kingdom": "Borderland (Nadir/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 8,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 680,
+     "at": [
+      29,
+      41
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Rootdeep, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 678,
+   "name": "Prism Falls Hollow",
+   "act": 3,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 8,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 681,
+     "at": [
+      113,
+      40
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Prism Falls, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 677,
+   "name": "Royal Chase Rootway",
+   "act": 3,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 8,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 682,
+     "at": [
+      44,
+      16
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Royal Chase, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 687,
+   "name": "Grudgestone Quarry Rat Run",
+   "act": 3,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 8,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 684,
+     "at": [
+      33,
+      32
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Grudgestone Quarry, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 706,
+   "name": "Frostfang Pass Icefall",
+   "act": 3,
+   "kingdom": "Isenmar",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 705,
+     "at": [
+      34,
+      29
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Frostfang Pass 2F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 702,
+   "name": "Hart's Run Fernhole",
+   "act": 3,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 700,
+     "at": [
+      63,
+      35
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Hart's Run, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 707,
+   "name": "Frostfang Pass Ice Hole",
+   "act": 3,
+   "kingdom": "Isenmar",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 704,
+     "at": [
+      27,
+      43
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Frostfang Pass, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 697,
+   "name": "Gossamer Heartwood Rootway",
+   "act": 3,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 703,
+     "at": [
+      56,
+      60
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Gossamer Heartwood, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 696,
+   "name": "Hoarwood Rootway",
+   "act": 3,
+   "kingdom": "Borderland (Elowen/Isenmar)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 701,
+     "at": [
+      36,
+      49
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Hoarwood, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 709,
+   "name": "Frostfang Pass Drift Hollow",
+   "act": 3,
+   "kingdom": "Isenmar",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 705,
+     "at": [
+      42,
+      42
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Frostfang Pass 2F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 695,
+   "name": "Hart's Run Burrow",
+   "act": 3,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 700,
+     "at": [
+      40,
+      21
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Hart's Run, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 713,
+   "name": "Frostfang Pass Rime Grotto",
+   "act": 3,
+   "kingdom": "Isenmar",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 704,
+     "at": [
+      34,
+      36
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Frostfang Pass, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 694,
+   "name": "Gossamer Heartwood Burrow",
+   "act": 3,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 703,
+     "at": [
+      52,
+      41
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Gossamer Heartwood, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 689,
+   "name": "Hoarwood Burrow",
+   "act": 3,
+   "kingdom": "Borderland (Elowen/Isenmar)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 701,
+     "at": [
+      17,
+      68
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Hoarwood, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 714,
+   "name": "Frostfang Pass Frost Den",
+   "act": 3,
+   "kingdom": "Isenmar",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 9,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 705,
+     "at": [
+      26,
+      34
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Frostfang Pass 2F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 722,
+   "name": "Cloudstair Cable Cut",
+   "act": 3,
+   "kingdom": "Zenith",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 10,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 724,
+     "at": [
+      49,
+      34
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Cloudstair - Lower, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 747,
+   "name": "Stormwatch Spire Bolt Hole",
+   "act": 3,
+   "kingdom": "Zenith",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 11,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 745,
+     "at": [
+      19,
+      13
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Stormwatch Spire 2F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 739,
+   "name": "Antumbra Threshold Grotto",
+   "act": 3,
+   "kingdom": "Borderland (Elowen/Antumbra)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 11,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 743,
+     "at": [
+      73,
+      12
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Antumbra Threshold, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 738,
+   "name": "Conductors' Causeway Spark Hollow",
+   "act": 3,
+   "kingdom": "Zenith",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 11,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 740,
+     "at": [
+      27,
+      26
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Conductors' Causeway, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 749,
+   "name": "Stormwatch Spire Wire Den",
+   "act": 3,
+   "kingdom": "Zenith",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 11,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 746,
+     "at": [
+      19,
+      9
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Stormwatch Spire Roof, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 737,
+   "name": "Wired Wood Hollow",
+   "act": 3,
+   "kingdom": "Borderland (Zenith/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 11,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 741,
+     "at": [
+      34,
+      23
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Wired Wood, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 736,
+   "name": "Stormwatch Spire Cable Cut",
+   "act": 3,
+   "kingdom": "Zenith",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 11,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 744,
+     "at": [
+      15,
+      5
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Stormwatch Spire 1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 735,
+   "name": "Stormwatch Spire Relay Pit",
+   "act": 3,
+   "kingdom": "Zenith",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 11,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 745,
+     "at": [
+      20,
+      20
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Stormwatch Spire 2F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 734,
+   "name": "Antumbra Threshold Den",
+   "act": 3,
+   "kingdom": "Borderland (Elowen/Antumbra)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 11,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 743,
+     "at": [
+      50,
+      14
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Antumbra Threshold, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 759,
+   "name": "Obsidian Barrows Sand Den",
+   "act": 4,
+   "kingdom": "Borderland (Antumbra/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 760,
+     "at": [
+      8,
+      25
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Obsidian Barrows, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 766,
+   "name": "Geode Hollow Sand Den",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 765,
+     "at": [
+      5,
+      29
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Geode Hollow B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 762,
+   "name": "Spinefall Gorge Glyph Hollow",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 761,
+     "at": [
+      38,
+      87
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Spinefall Gorge, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 763,
+   "name": "Geode Hollow Glyph Hollow",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 764,
+     "at": [
+      29,
+      15
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Geode Hollow, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 758,
+   "name": "Obsidian Barrows Dune Grotto",
+   "act": 4,
+   "kingdom": "Borderland (Antumbra/Ossaria)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 760,
+     "at": [
+      38,
+      24
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Obsidian Barrows, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 767,
+   "name": "Geode Hollow Sunken Cellar",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 765,
+     "at": [
+      13,
+      32
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Geode Hollow B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 757,
+   "name": "Spinefall Gorge Tomb Cut",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 761,
+     "at": [
+      21,
+      31
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Spinefall Gorge, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 769,
+   "name": "Geode Hollow Dune Grotto",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 764,
+     "at": [
+      27,
+      37
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Geode Hollow, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 782,
+   "name": "Hindmoor Veil Hollow",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 781,
+     "at": [
+      37,
+      57
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Hindmoor, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 786,
+   "name": "Darkglass Mine Dune Grotto",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 784,
+     "at": [
+      16,
+      29
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 779,
+   "name": "Jawbone Ridge Sand Den",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 780,
+     "at": [
+      18,
+      3
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Jawbone Ridge, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 787,
+   "name": "Duneholt Undersands Sand Den",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 783,
+     "at": [
+      25,
+      36
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Duneholt Undersands, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 789,
+   "name": "Darkglass Mine Bone Hole",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    38,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 785,
+     "at": [
+      33,
+      9
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 778,
+   "name": "Hindmoor Mirror Den",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 781,
+     "at": [
+      51,
+      18
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Hindmoor, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 777,
+   "name": "Darkglass Mine Tomb Cut",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 784,
+     "at": [
+      34,
+      8
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 776,
+   "name": "Jawbone Ridge Tomb Cut",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 780,
+     "at": [
+      34,
+      23
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Jawbone Ridge, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 775,
+   "name": "Duneholt Undersands Tomb Cut",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 783,
+     "at": [
+      27,
+      39
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Duneholt Undersands, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 791,
+   "name": "Darkglass Mine Sunken Cellar",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 785,
+     "at": [
+      8,
+      34
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 774,
+   "name": "Hindmoor Shade Grotto",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 781,
+     "at": [
+      34,
+      8
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Hindmoor, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 792,
+   "name": "Darkglass Mine Sand Den",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 784,
+     "at": [
+      22,
+      28
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 793,
+   "name": "Jawbone Ridge Glyph Hollow",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 780,
+     "at": [
+      4,
+      22
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Jawbone Ridge, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 794,
+   "name": "Duneholt Undersands Glyph Hollow",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 783,
+     "at": [
+      35,
+      28
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Duneholt Undersands, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 795,
+   "name": "Darkglass Mine Glyph Hollow",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 785,
+     "at": [
+      43,
+      12
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 796,
+   "name": "Hindmoor Gloam Cut",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 781,
+     "at": [
+      50,
+      21
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Hindmoor, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 797,
+   "name": "Darkglass Mine Bone Hole 2",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 784,
+     "at": [
+      16,
+      8
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 798,
+   "name": "Jawbone Ridge Dune Grotto",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 780,
+     "at": [
+      64,
+      13
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Jawbone Ridge, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 799,
+   "name": "Duneholt Undersands Sunken Cellar",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 783,
+     "at": [
+      11,
+      28
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Duneholt Undersands, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 802,
+   "name": "Darkglass Mine Sand Den 2",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 785,
+     "at": [
+      7,
+      40
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 803,
+   "name": "Hindmoor Dusk Hole",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 781,
+     "at": [
+      60,
+      6
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Hindmoor, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 807,
+   "name": "Darkglass Mine Glyph Hollow 2",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 784,
+     "at": [
+      20,
+      33
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 809,
+   "name": "Jawbone Ridge Sunken Cellar",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 780,
+     "at": [
+      34,
+      42
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Jawbone Ridge, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 812,
+   "name": "Duneholt Undersands Dune Grotto",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 783,
+     "at": [
+      35,
+      22
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Duneholt Undersands, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 813,
+   "name": "Darkglass Mine Glyph Hollow 3",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    34,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 785,
+     "at": [
+      44,
+      8
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 814,
+   "name": "Hindmoor Wraith Den",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 781,
+     "at": [
+      37,
+      45
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Hindmoor, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 815,
+   "name": "Darkglass Mine Sunken Cellar 2",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 13,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 784,
+     "at": [
+      16,
+      12
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Darkglass Mine, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 816,
+   "name": "Giratina's Reverse Dusk Hole",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 806,
+     "at": [
+      14,
+      23
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Giratina's Reverse Depths, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 817,
+   "name": "Slag Mesa Burrow",
+   "act": 4,
+   "kingdom": "Borderland (Zenith/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 801,
+     "at": [
+      32,
+      13
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Slag Mesa, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 818,
+   "name": "Barrow Sanctum Veil Hollow",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 805,
+     "at": [
+      23,
+      28
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Barrow Sanctum, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 819,
+   "name": "Barrow of the Wardens Shade Grotto",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 804,
+     "at": [
+      19,
+      19
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Barrow of the Wardens, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 823,
+   "name": "Noonless Road Mirror Den",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 800,
+     "at": [
+      71,
+      3
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Noonless Road, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 827,
+   "name": "Giratina's Reverse Shade Grotto",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 806,
+     "at": [
+      30,
+      39
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Giratina's Reverse Depths, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 829,
+   "name": "Slag Mesa Grotto",
+   "act": 4,
+   "kingdom": "Borderland (Zenith/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 801,
+     "at": [
+      56,
+      46
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Slag Mesa, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 833,
+   "name": "Barrow Sanctum Gloam Cut",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 805,
+     "at": [
+      19,
+      27
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Barrow Sanctum, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 834,
+   "name": "Barrow of the Wardens Mirror Den",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 804,
+     "at": [
+      27,
+      18
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Barrow of the Wardens, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 835,
+   "name": "Noonless Road Shade Grotto",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 800,
+     "at": [
+      34,
+      16
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Noonless Road, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 836,
+   "name": "Giratina's Reverse Gloam Cut",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 806,
+     "at": [
+      19,
+      4
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Giratina's Reverse Depths, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 837,
+   "name": "Slag Mesa Den",
+   "act": 4,
+   "kingdom": "Borderland (Zenith/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 801,
+     "at": [
+      66,
+      46
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Slag Mesa, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 839,
+   "name": "Barrow Sanctum Wraith Den",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 805,
+     "at": [
+      11,
+      10
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Barrow Sanctum, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 842,
+   "name": "Barrow of the Wardens Dusk Hole",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 804,
+     "at": [
+      31,
+      13
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Barrow of the Wardens, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 843,
+   "name": "Noonless Road Wraith Den",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 800,
+     "at": [
+      47,
+      9
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Noonless Road, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 846,
+   "name": "Giratina's Reverse Wraith Den",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 806,
+     "at": [
+      26,
+      41
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Giratina's Reverse Depths, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 847,
+   "name": "Slag Mesa Fernhole",
+   "act": 4,
+   "kingdom": "Borderland (Zenith/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 14,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 801,
+     "at": [
+      49,
+      12
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Slag Mesa, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 849,
+   "name": "Lightless Deep Soot Cellar",
+   "act": 5,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 845,
+     "at": [
+      10,
+      29
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Lightless Deep B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 853,
+   "name": "Blindwater Fernhole",
+   "act": 5,
+   "kingdom": "Borderland (Nadir/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 840,
+     "at": [
+      65,
+      28
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Blindwater, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 854,
+   "name": "Gloamwood Verge Rootway",
+   "act": 5,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 841,
+     "at": [
+      37,
+      62
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Gloamwood Verge, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 855,
+   "name": "Lightless Deep Gutter Hole",
+   "act": 5,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 844,
+     "at": [
+      12,
+      8
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Lightless Deep, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 856,
+   "name": "Lightless Deep Drain Den",
+   "act": 5,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 845,
+     "at": [
+      29,
+      10
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Lightless Deep B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 857,
+   "name": "Blindwater Burrow",
+   "act": 5,
+   "kingdom": "Borderland (Nadir/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 840,
+     "at": [
+      31,
+      6
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Blindwater, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 858,
+   "name": "Gloamwood Verge Fernhole",
+   "act": 5,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 841,
+     "at": [
+      59,
+      74
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Gloamwood Verge, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 859,
+   "name": "Lightless Deep Rat Run",
+   "act": 5,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 844,
+     "at": [
+      32,
+      10
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Lightless Deep, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 862,
+   "name": "Lightless Deep Sump",
+   "act": 5,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 845,
+     "at": [
+      17,
+      23
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Lightless Deep B1F, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 863,
+   "name": "Blindwater Grotto",
+   "act": 5,
+   "kingdom": "Borderland (Nadir/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 840,
+     "at": [
+      8,
+      51
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Blindwater, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 866,
+   "name": "Gloamwood Verge Den",
+   "act": 5,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 841,
+     "at": [
+      23,
+      20
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Gloamwood Verge, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 867,
+   "name": "Lightless Deep Rust Hollow",
+   "act": 5,
+   "kingdom": "Nadir",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 16,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 844,
+     "at": [
+      14,
+      5
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Lightless Deep, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 869,
+   "name": "Wyrmscar Ash Hollow",
+   "act": 5,
+   "kingdom": "Ashkaar",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 17,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 865,
+     "at": [
+      12,
+      32
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Wyrmscar Depths, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 873,
+   "name": "Thornwar Marches Hollow",
+   "act": 5,
+   "kingdom": "Borderland (Elowen/Ashkaar)",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 17,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 861,
+     "at": [
+      16,
+      48
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Thornwar Marches, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 874,
+   "name": "Wyrmscar Rift Brand Den",
+   "act": 5,
+   "kingdom": "Ashkaar",
+   "kind": "dungeon",
+   "size": [
+    34,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 17,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 864,
+     "at": [
+      9,
+      25
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Wyrmscar Rift, 3 item balls"
+   ]
   }
  ]
 }

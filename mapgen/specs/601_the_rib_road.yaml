@@ -400,3 +400,37 @@ events:
     cond:
       var: [STORY_CHAPTER, 5]
   story: puzzle_boxes
+- type: event
+  name: OA way in Rib Road Dune Grotto
+  at: [65, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Rib Road Dune Grotto: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
+        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 609\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: optional_areas
+- type: event
+  name: OA way in Rib Road Sunken Cellar
+  at: [51, 69]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Rib Road Sunken Cellar: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
+        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 617\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: optional_areas

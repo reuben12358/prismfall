@@ -354,4 +354,106 @@ events:
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
+- type: event
+  name: OA way in Darkglass Mine Dune Grotto
+  at: [16, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Dune Grotto: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\
+        \ rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 786\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
+- type: event
+  name: OA way in Darkglass Mine Tomb Cut
+  at: [34, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Tomb Cut: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
+        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 777\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
+- type: event
+  name: OA way in Darkglass Mine Sand Den
+  at: [22, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Sand Den: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
+        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 792\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
+- type: event
+  name: OA way in Darkglass Mine Bone Hole 2
+  at: [16, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Bone Hole 2: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\
+        \ rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 797\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
+- type: event
+  name: OA way in Darkglass Mine Glyph Hollow 2
+  at: [20, 33]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Glyph Hollow 2: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\
+        \ rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 807\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
+- type: event
+  name: OA way in Darkglass Mine Sunken Cellar 2
+  at: [16, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Darkglass Mine Sunken Cellar 2: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80,\
+        \ 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 815\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: optional_areas
 raw: data/raw/784.npy
