@@ -10,34 +10,19 @@ The game enforces the floors (2026-12-14): a whole evolution line arrives in the
 
 | Act | Stages | S | A | B | C | D | of them Velmoran |
 |---|---|---|---|---|---|---|---|
-| Act I | 0-3 | 0 | 4 | 2 | 0 | 236 | 13 |
-| Act II | 4-7 | 0 | 1 | 0 | 37 | 104 | 15 |
-| Act III | 8-11 | 0 | 0 | 59 | 6 | 76 | 0 |
-| Act IV | 12-15 | 1 | 82 | 13 | 8 | 113 | 0 |
-| Act V | 16-18 | 15 | 6 | 3 | 1 | 20 | 0 |
+| Act I | 0-3 | 0 | 0 | 0 | 0 | 252 | 13 |
+| Act II | 4-7 | 0 | 0 | 0 | 39 | 123 | 15 |
+| Act III | 8-11 | 0 | 0 | 64 | 5 | 75 | 0 |
+| Act IV | 12-15 | 0 | 90 | 12 | 8 | 115 | 0 |
+| Act V | 16-18 | 16 | 8 | 3 | 1 | 20 | 0 |
 | post-game | 19-19 | 25 | 25 | 11 | 1 | 12 | 0 |
 
-The peak rule raised 218 Pokémon above their current band.
+The peak rule raised 219 Pokémon above their current band.
 
-## Pokémon that come before their act (15)
+## Pokémon that come before their act (0)
 
 | Pokémon | Band (now) | Peak singles | Peak doubles | Stage | Act | Floor | Early by | How | Where / from |
 |---|---|---|---|---|---|---|---|---|---|
-| Espeon | A (D) | (OU) BW | DOU BW | 0 | Act I | Act IV | 12 | evolution | from Eevee |
-| Sylveon | A (D) | UU SM | DOU XY | 0 | Act I | Act IV | 12 | evolution | from Eevee |
-| Umbreon | A (C) | (OU) DPP | (DUU) SV | 0 | Act I | Act IV | 12 | evolution | from Eevee |
-| Jolteon | A (D) | (OU) BW | DOU BW | 3 | Act I | Act IV | 9 | evolution | from Eevee |
-| Vaporeon | A (D) | (OU) BW | DOU BW | 4 | Act II | Act IV | 8 | evolution | from Eevee |
-| Leafeon | B (D) | UU DPP | (DUU) SV | 0 | Act I | Act III | 12 | evolution | from Eevee |
-| Maushold | B (B) | RU SV | DUU SV | 0 | Act I | Act III | 8 | evolution | from Tandemaus |
-| Eevee | D (D) | LC SV |   | 0 | Act I | Act I | 12 | gift | Pell Playhouse - Auditorium (story gift) |
-| Glaceon | D (D) | PU DPP | (DUU) SV | 0 | Act I | Act I | 12 | evolution | from Eevee |
-| Tandemaus | D (D) | LC SV |   | 0 | Act I | Act I | 8 | event | Ferrow's Landing quay (the crate came across on the last ferry; the mice hid by Crate 7-B) (gift, Lv 6; quest EL_STOWAWAYS) |
-| Sinistea | D (D) | LC SV |   | 1 | Act I | Act I | 11 | gift | Thistledown Manor - Attic (story gift) |
-| Flareon | D (D) | PU XY | (DUU) SV | 6 | Act II | Act I | 6 | evolution | from Eevee |
-| Arctibax | D (D) | NFE SV |   | 13 | Act IV | Act I | 3 | evolution | from Frigibax |
-| Frigibax | D (D) | LC SV |   | 13 | Act IV | Act I | 3 | event | the Rimed Sands trench-head (gift, Lv 35; quest None) |
-| Baxcalibur | S (S) | Uber SV | DUU SV | 13 | Act IV | Act V | 3 | evolution | from Arctibax |
 
 ## Mega Stones
 
@@ -108,7 +93,7 @@ Each fully evolved Velmoran form against the regular fully evolved Pokémon (no 
 | Seaking (Velmoran) | 450 | 3.02 | D | Garbodor D, Solrock D, Seaking D, Drednaw C, Mightyena D, Sawsbuck D | 2 |
 | Sunflora (Velmoran) | 425 | 2.87 | D | Sunflora D, Beheeyem D, Rabsca D, Drampa D, Aromatisse B, Shiinotic D | 4 |
 | Swanna (Velmoran) | 473 | 3.36 | D | Masquerain D, Lilligant C, Sigilyph C, Venomoth B, Thievul D, Cherrim D | 2 |
-| Swoobat (Velmoran) | 425 | 2.73 | D | Cherrim D, Venomoth B, Vivillon D, Oricorio D, Masquerain D, Dedenne D | 1 |
+| Swoobat (Velmoran) | 425 | 2.73 | D | Cherrim D, Venomoth B, Vivillon D, Oricorio D, Masquerain D, Dedenne D | 0 |
 | Tropius (Velmoran) | 460 | 3.41 | D | Stunfisk D, Aromatisse B, Musharna D, Bellibolt D, Tropius D, Jellicent A | 4 |
 
 ## Every rated Pokémon
