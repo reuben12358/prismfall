@@ -20,6 +20,11 @@ module PrismfallPMD
       :title => "D-Rank: The Lantern-Runner's Vow",
       :dungeon_name => "Bramble Hollow",
       :boss_name => "Rogue Linoone & Zigzagoon",
+      :boss_specs => [
+        { :species => :LINOONE,   :name => "Rogue Linoone", :hp => 210, :atk => 24, :is_boss => true },
+        { :species => :ZIGZAGOON, :name => "Scout Zigzagoon", :hp => 95, :atk => 16 },
+        { :species => :ZIGZAGOON, :name => "Scout Zigzagoon", :hp => 95, :atk => 16 }
+      ],
       :intro => [
         "Elder Shiftry: Welcome, young shinobi. Before you earn a D-Rank leaf crest, our Mission Ledger vanished toward Bramble Hollow.",
         "Chatot: Squawk! Eight floors of tangled brambles! Bring back that ledger and keep your partner safe!"
@@ -37,6 +42,11 @@ module PrismfallPMD
       :title => "C-Rank: Where the Mist Stops",
       :dungeon_name => "Sunken Cedar Marsh",
       :boss_name => "Shrouded Honchkrow",
+      :boss_specs => [
+        { :species => :HONCHKROW, :name => "Shrouded Honchkrow", :hp => 310, :atk => 30, :is_boss => true },
+        { :species => :CROAGUNK,  :name => "Marsh Croagunk", :hp => 125, :atk => 21 },
+        { :species => :CROAGUNK,  :name => "Marsh Croagunk", :hp => 125, :atk => 21 }
+      ],
       :intro => [
         "Green Kecleon: Help! My purple brother walked into Sunken Cedar Marsh after the perimeter lanterns went dark!",
         "Elder Shiftry: Twelve floors of mire and fog—bring Purple Kecleon home and discover what snuffed the lanterns."
@@ -54,6 +64,11 @@ module PrismfallPMD
       :title => "B-Rank: The Exiled Seventh",
       :dungeon_name => "Moonlit Bamboo Peak",
       :boss_name => "Six-Fang Weavile & Accelgor",
+      :boss_specs => [
+        { :species => :WEAVILE,  :name => "Six-Fang Weavile", :hp => 380, :atk => 36, :is_boss => true },
+        { :species => :SNEASEL,  :name => "Ridge Sneasel", :hp => 165, :atk => 26 },
+        { :species => :NINJASK,  :name => "Shadow Ninjask", :hp => 165, :atk => 26 }
+      ],
       :intro => [
         "Elder Shiftry: The exiled Six-Fang stole the Scroll of Dew and climbed Moonlit Bamboo Peak—fifteen floors up.",
         "Audino: I've set up a Relay Camp at 9F so you can rest your HP and PP before the final six-floor climb!"
@@ -71,6 +86,10 @@ module PrismfallPMD
       :title => "A-Rank: The Root That Remembers",
       :dungeon_name => "Crystal Root Abyss",
       :boss_name => "Corrupted Scolipede & Drapion",
+      :boss_specs => [
+        { :species => :SCOLIPEDE, :name => "Corrupted Scolipede", :hp => 460, :atk => 42, :is_boss => true },
+        { :species => :DRAPION,   :name => "Abyss Drapion", :hp => 360, :atk => 36, :is_boss => true }
+      ],
       :intro => [
         "Ninjask: Red prism-light is bleeding straight through Velmora's bedrock into the Heart-Root—eighteen floors down!",
         "Elder Shiftry: Every Pokémon in Fernveil will hold the perimeter. Reach 10F's Audino Relay, then purify the Abyss!"
@@ -89,6 +108,13 @@ module PrismfallPMD
       :title => "S-Rank Finale: Beyond the Canopy",
       :dungeon_name => "Sanctum of a Thousand Leaves",
       :boss_name => "Forest Guardian Zarude & Shadow-Spirit Mega Greninja",
+      :midboss_specs => [
+        { :species => :SHIFTRY, :name => "Elder Shiftry", :hp => 480, :atk => 42, :is_boss => true }
+      ],
+      :boss_specs => [
+        { :species => :ZARUDE,   :name => "Guardian Zarude", :hp => 560, :atk => 48, :is_boss => true },
+        { :species => :GRENINJA, :name => "Shadow-Spirit Greninja", :hp => 520, :atk => 48, :is_boss => true }
+      ],
       :intro => [
         "Every lantern in Fernveil burns gold as Chatot, Spinda, Audino, Ninjask, and Twin Kecleon line the trail to the Sanctum.",
         "Elder Shiftry: Twenty-two floors to the Heart of the Canopy. At 12F, I will test your bond myself before you face the Twin Guardians at 22F!"
@@ -146,10 +172,19 @@ module PrismfallPMD
     return if !pbConfirmMessage(_INTL("Depart for {1} ({2}F)?", m[:dungeon_name], m[:floors]))
 
     wp_cb = proc do |fl_num|
-      if m[:rank] == :S && fl_num == 12
+      if m[:rank] == :S && fl_num == 12 && m[:midboss_specs]
         pbMessage(_INTL("12F Sanctum Terrace — Elder Shiftry steps into the clearing with a proud grin!"))
-        pbMessage(_INTL("Elder Shiftry: Show me everything Fernveil taught you! ...Ha! Well fought, young shinobi!"))
-        pbMessage(_INTL("Audino Relay restored all HP & PP for the final 10 floors to the Twin Guardians!"))
+        pbMessage(_INTL("Elder Shiftry: Show me everything Fernveil taught you!"))
+        mid = DungeonScene.new(
+          theme_id: m[:theme], start_floor: 12, total_floors: 22,
+          title: "12F Mid-Boss: Elder Shiftry", boss_specs: m[:midboss_specs]
+        )
+        mres = mid.run
+        if mres != :cleared
+          next :escape
+        end
+        PrismfallPMD.heal_rentals!
+        pbMessage(_INTL("Elder Shiftry: Ha! Well fought, young shinobi! Audino Relay restored all HP & PP for the final 10 floors!"))
       else
         pbMessage(_INTL("Audino Relay Camp ({1}F): Full HP & PP restored! Ready for the deeper floors?", fl_num))
       end
@@ -161,8 +196,15 @@ module PrismfallPMD
       waypoint_floor: m[:waypoint], title: m[:dungeon_name], on_waypoint: wp_cb
     )
     res = sc.run
+    if res == :cleared && m[:boss_specs]
+      pbMessage(_INTL("BOSS CHAMBER — {1}!", m[:boss_name]))
+      boss_sc = DungeonScene.new(
+        theme_id: m[:theme], start_floor: m[:floors], total_floors: m[:floors],
+        title: m[:boss_name], boss_specs: m[:boss_specs]
+      )
+      res = boss_sc.run
+    end
     if res == :cleared
-      pbMessage(_INTL("BOSS CLASH — {1}!", m[:boss_name]))
       m[:clear].each { |line| pbMessage(_INTL(line)) }
       state[:main_stage] = state[:main_stage].to_i + 1
       state[:rank] = [rank_index, m[:rank_idx]].max

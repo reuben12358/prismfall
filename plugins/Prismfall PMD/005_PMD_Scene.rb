@@ -44,7 +44,7 @@ module PrismfallPMD
     end
 
     def initialize(theme_id: :BRAMBLE_HOLLOW, start_floor: 1, total_floors: 8, waypoint_floor: nil,
-                   title: nil, bounty_target: nil, on_waypoint: nil)
+                   title: nil, bounty_target: nil, on_waypoint: nil, boss_specs: nil)
       @theme_id       = theme_id
       @theme          = DungeonGen::THEMES[theme_id] || DungeonGen::THEMES[:BRAMBLE_HOLLOW]
       @floor_num      = start_floor
@@ -53,12 +53,16 @@ module PrismfallPMD
       @title          = title || @theme[:name]
       @bounty_target  = bounty_target
       @on_waypoint    = on_waypoint
+      @boss_specs     = boss_specs
+      @boss_mode      = !boss_specs.nil? && !boss_specs.empty?
+      @monster_triggered = false
       @show_grid      = false
       @leader_is_hero = true
       @atk_buff       = 1.0
       @turn_num       = 0
       @tick           = 0
       @logs           = []
+      @fx_list        = []
       @owned_bmps     = []
       @spr_cache      = {}
       @port_cache     = {}
@@ -114,6 +118,19 @@ module PrismfallPMD
       nil
     end
 
+    def measure_foot_y(bmp, fw, fh)
+      fy = fh - 1
+      while fy > 0
+        (0...fw).step(2) do |x|
+          return fy + 1 if bmp.get_pixel(x, fy).alpha > 40
+        end
+        fy -= 1
+      end
+      fh
+    rescue StandardError
+      fh
+    end
+
     def load_pmd_sprite(species)
       sp = species.to_sym
       return @spr_cache[sp] if @spr_cache.key?(sp)
@@ -125,14 +142,17 @@ module PrismfallPMD
         fh = b.height / rows
         cols = [b.width / [fh, 16].max, 1].max
         fw = b.width / cols
-        @spr_cache[sp] = { :bmp => b, :fw => fw, :fh => fh, :cols => cols, :eight_dir => true }
+        fy = measure_foot_y(b, fw, fh)
+        @spr_cache[sp] = { :bmp => b, :fw => fw, :fh => fh, :cols => cols, :foot_y => fy, :eight_dir => true }
         return @spr_cache[sp]
       end
       fpath = "Graphics/Characters/Followers/#{sp}"
       if defined?(pbResolveBitmap) && pbResolveBitmap(fpath)
         b = Bitmap.new(fpath)
         @owned_bmps << b
-        @spr_cache[sp] = { :bmp => b, :fw => b.width / 4, :fh => b.height / 4, :cols => 4, :eight_dir => false }
+        fw = b.width / 4; fh = b.height / 4
+        fy = measure_foot_y(b, fw, fh)
+        @spr_cache[sp] = { :bmp => b, :fw => fw, :fh => fh, :cols => 4, :foot_y => fy, :eight_dir => false }
         return @spr_cache[sp]
       end
       @spr_cache[sp] = nil
@@ -159,12 +179,19 @@ module PrismfallPMD
       @floor_num = num
       @turn_num  = 0
       @atk_buff  = 1.0
-      @fl = DungeonGen.generate(theme_id: @theme_id, layout: :RANDOM, floor_num: num, total_floors: @total_floors)
-      @explored = Array.new(DungeonGen::GH) { Array.new(DungeonGen::GW, false) }
+      @monster_triggered = false
+      @kecleon_visited   = false
+      @fx_list           = []
+      if @boss_mode
+        @fl = DungeonGen.generate_boss_chamber(theme_id: @theme_id, bosses: @boss_specs, floor_num: num, total_floors: @total_floors)
+      else
+        @fl = DungeonGen.generate(theme_id: @theme_id, layout: :RANDOM, floor_num: num, total_floors: @total_floors)
+      end
+      @explored = Array.new(DungeonGen::GH) { Array.new(DungeonGen::GW, @boss_mode) }
       @lead[:x], @lead[:y] = @fl.start
-      @lead[:dir] = [0, 1]
+      @lead[:dir] = @boss_mode ? [0, -1] : [0, 1]
       @part[:x], @part[:y] = @fl.start
-      @part[:dir] = [0, 1]
+      @part[:dir] = @lead[:dir]
       [[1, 0], [0, 1], [-1, 0], [0, -1]].each do |dx, dy|
         nx = @lead[:x] + dx; ny = @lead[:y] + dy
         if walkable?(nx, ny) && !foe_at(nx, ny)
@@ -173,7 +200,11 @@ module PrismfallPMD
         end
       end
       reveal_fog(@lead[:x], @lead[:y])
-      add_log("#{@title} B#{@floor_num}F (#{@fl.layout} · #{@fl.rooms.length} rooms)")
+      if @boss_mode
+        add_log("BOSS CHAMBER — #{@title}!")
+      else
+        add_log("#{@title} B#{@floor_num}F (#{@fl.layout} · #{@fl.rooms.length} rooms)")
+      end
       @floor_bmp_dirty = true
     end
 
@@ -255,8 +286,54 @@ module PrismfallPMD
         end
       end
 
-      # Stairs check!
-      if [l[:x], l[:y]] == @fl.stairs
+      # Monster House live ambush!
+      rid = @fl.room_id[l[:y]][l[:x]]
+      if !@boss_mode && !@monster_triggered && @fl.monster_room && rid == @fl.monster_room
+        @monster_triggered = true
+        rm = @fl.rooms[rid]
+        pool = @theme[:foes] || [:SEEDOT, :SHROOMISH]
+        spawned = 0
+        16.times do
+          break if spawned >= 3
+          fx = rand(rm[:x0]..rm[:x1]); fy = rand(rm[:y0]..rm[:y1])
+          next if !walkable?(fx, fy) || foe_at(fx, fy) || (fx == l[:x] && fy == l[:y]) || (fx == p[:x] && fy == p[:y])
+          sp = pool[rand(pool.length)]
+          hp = 38 + (@theme[:idx] * 18) + (@floor_num * 3)
+          atk = 10 + (@theme[:idx] * 4) + (@floor_num / 2)
+          @fl.foes << { :species => sp, :name => sp.to_s.capitalize, :x => fx, :y => fy, :dir => [0, 1],
+                        :hp => hp, :max_hp => hp, :atk => atk, :sleep => 0 }
+          spawned += 1
+        end
+        pbSEPlay("Battle damage super", 85, 115) rescue nil
+        add_log("MONSTER HOUSE!! #{spawned} wild Pokemon ambushed the room!")
+      end
+
+      # Kecleon Carpet live mid-dungeon shop!
+      if !@boss_mode && @fl.kecleon_room && rid == @fl.kecleon_room && !@kecleon_visited
+        @kecleon_visited = true
+        add_log("Kecleon's Dungeon Carpet! Rare supplies available.")
+        if defined?(pbMessage)
+          shop = [
+            [:ORAN_BERRY,   "Oran Berry (120P)",   120],
+            [:MAX_ELIXIR,   "Max Elixir (250P)",   250],
+            [:REVIVER_SEED, "Reviver Seed (400P)", 400]
+          ]
+          opts = shop.map { |s| s[1] } + ["Leave Carpet"]
+          pick = pbMessage(_INTL("Kecleon: Welcome! Browse my Dungeon Carpet? (Poké: {1}P)", PrismfallPMD.state[:poke]), opts, opts.length) rescue opts.length
+          if pick >= 0 && pick < shop.length
+            sym, lbl, cost = shop[pick]
+            if PrismfallPMD.state[:poke] >= cost && PrismfallPMD.add_toolbox_item(sym, 1)
+              PrismfallPMD.state[:poke] -= cost
+              add_log("Bought #{lbl} from Kecleon!")
+            else
+              add_log("Not enough Poké or Toolbox full!")
+            end
+          end
+        end
+      end
+
+      # Stairs check (disabled in boss chambers until bosses fall)
+      if !@boss_mode && [l[:x], l[:y]] == @fl.stairs
         on_reach_stairs
         return
       end
@@ -291,12 +368,17 @@ module PrismfallPMD
 
     def damage_foe(f, dmg, label)
       f[:hp] = [f[:hp] - dmg, 0].max
+      @fx_list << { :x => f[:x], :y => f[:y], :text => "-#{dmg}", :col => Color.new(255, 224, 96), :ttl => 26 }
       pbSEPlay("Battle damage normal", 78, 110) rescue nil
       if f[:hp] <= 0
-        PrismfallPMD.state[:poke] += 35 + (@theme[:idx] * 15)
-        exp = 90 + (@theme[:idx] * 60)
+        PrismfallPMD.state[:poke] += (f[:is_boss] ? 180 : 35) + (@theme[:idx] * 15)
+        exp = (f[:is_boss] ? 260 : 90) + (@theme[:idx] * 60)
         [@lead, @part].each { |u| PrismfallPMD.grant_rental_exp!(u[:pkmn], exp) }
         add_log("#{label} KO'd #{f[:name]}! (+#{exp} EXP)")
+        if @boss_mode && @fl.foes.all? { |fo| fo[:hp] <= 0 }
+          add_log("VICTORY! All bosses defeated!")
+          @result = :cleared
+        end
       else
         add_log("#{label} hit #{f[:name]} for #{dmg} (#{f[:hp]}/#{f[:max_hp]})")
       end
@@ -617,23 +699,63 @@ module PrismfallPMD
         cb.fill_rect(ix + 1, iy + 1, 8, 8, col)
       end
 
-      # Actors sorted by Y
+      # Actors sorted by Y (anchored precisely on underfoot ring via measured :foot_y!)
       actors = (@fl.foes.select { |f| f[:hp] > 0 }.map { |f| f.merge(:kind => :foe) } +
                 [p.merge(:kind => :part), l.merge(:kind => :lead)]).sort_by { |a| a[:y] }
       actors.each do |a|
         ax = a[:x] * TILE - cam_x + 16
-        ay = HUD_H + a[:y] * TILE - cam_y + 20
+        ay = HUD_H + a[:y] * TILE - cam_y + 22
         next if ax < -32 || ax > vw + 32 || ay < HUD_H - 32 || ay > HUD_H + vh + 32
-        ring_col = (a[:kind] == :lead) ? Color.new(253, 224, 71, 220) : (a[:kind] == :part ? Color.new(103, 232, 249, 220) : Color.new(0, 0, 0, 110))
-        cb.fill_rect(ax - 9, ay, 18, 5, ring_col)
+        ring_col = if a[:kind] == :lead
+                     Color.new(253, 224, 71, 225)
+                   elsif a[:kind] == :part
+                     Color.new(103, 232, 249, 225)
+                   elsif a[:is_boss]
+                     Color.new(248, 113, 113, 235)
+                   else
+                     Color.new(0, 0, 0, 115)
+                   end
+        cb.fill_rect(ax - 10, ay - 2, 20, 5, ring_col)
         sp = load_pmd_sprite(a[:species])
         if sp && sp[:bmp]
           row = sp[:eight_dir] ? (DIR_ROW[a[:dir]] || 0) : 0
           col = ((@tick / 8) % sp[:cols])
-          cb.blt(ax - sp[:fw] / 2, ay + 4 - sp[:fh], sp[:bmp], Rect.new(col * sp[:fw], row * sp[:fh], sp[:fw], sp[:fh]))
+          fy = sp[:foot_y] || sp[:fh]
+          cb.blt(ax - sp[:fw] / 2, ay + 1 - fy, sp[:bmp], Rect.new(col * sp[:fw], row * sp[:fh], sp[:fw], sp[:fh]))
         else
           cb.fill_rect(ax - 8, ay - 16, 16, 18, a[:kind] == :foe ? Color.new(239, 68, 68) : Color.new(92, 230, 154))
         end
+      end
+
+      # Floating damage popups
+      @fx_list.each do |fx|
+        fx[:ttl] -= 1
+        fx_x = fx[:x] * TILE - cam_x + 4
+        fx_y = HUD_H + fx[:y] * TILE - cam_y - (26 - fx[:ttl]) / 2
+        next if fx_x < -24 || fx_x > vw + 24 || fx_y < HUD_H || fx_y > HUD_H + vh
+        pbSetSystemFont(cb) if respond_to?(:pbSetSystemFont)
+        cb.font.size = 16; cb.font.bold = true
+        cb.font.color = Color.new(10, 12, 22)
+        cb.draw_text(fx_x + 1, fx_y + 1, 44, 18, fx[:text], 1)
+        cb.font.color = fx[:col] || Color.new(255, 224, 96)
+        cb.draw_text(fx_x, fx_y, 44, 18, fx[:text], 1)
+      end
+      @fx_list.reject! { |fx| fx[:ttl] <= 0 }
+
+      # Gold Boss HP Bar across top of viewport when in a Boss Chamber
+      if @boss_mode
+        bosses = @fl.foes.select { |f| f[:is_boss] }
+        bosses = @fl.foes if bosses.empty?
+        cur_b = bosses.sum { |f| [f[:hp], 0].max }
+        max_b = [bosses.sum { |f| f[:max_hp] }, 1].max
+        bw = 260; bx = (@w - bw) / 2; by = HUD_H + 6
+        cb.fill_rect(bx - 4, by - 2, bw + 8, 26, Color.new(12, 22, 46, 220))
+        cb.fill_rect(bx - 4, by - 2, bw + 8, 2, Color.new(245, 210, 107))
+        cb.fill_rect(bx, by + 13, bw, 8, Color.new(38, 18, 28))
+        cb.fill_rect(bx, by + 13, (bw * cur_b / max_b).round.clamp(0, bw), 8, Color.new(239, 68, 68))
+        pbSetSystemFont(cb) if respond_to?(:pbSetSystemFont)
+        cb.font.size = 14; cb.font.bold = true; cb.font.color = Color.new(253, 224, 71)
+        cb.draw_text(bx, by - 1, bw, 15, "BOSS: #{@title} (#{cur_b}/#{max_b})", 1)
       end
 
       # Cobalt-blue Explorers of Sky Top HUD + Minimap + Bottom Log

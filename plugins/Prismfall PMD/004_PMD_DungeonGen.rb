@@ -338,5 +338,44 @@ module PrismfallPMD
         monster_room: monster_room, kecleon_room: kecleon_room, floor_num: floor_num, total_floors: total_floors
       )
     end
+
+    # Generates a clean symmetrical PMD Boss Chamber (grand central sanctuary room with decorative
+    # corner water/pillars, player + partner on south entrance, Boss + minions facing south on north dais!)
+    def generate_boss_chamber(theme_id: :BRAMBLE_HOLLOW, bosses: [], floor_num: 8, total_floors: 8)
+      tiles   = Array.new(GH) { Array.new(GW, T_WALL) }
+      room_id = Array.new(GH) { Array.new(GW, -1) }
+      rx0, ry0, rx1, ry1 = 20, 9, 35, 22
+      rm = { :id => 0, :gx => 0, :gy => 0, :x0 => rx0, :y0 => ry0, :x1 => rx1, :y1 => ry1,
+             :cx => 27, :cy => 15, :monster => false }
+      (ry0..ry1).each do |y|
+        (rx0..rx1).each do |x|
+          tiles[y][x] = T_FLOOR
+          room_id[y][x] = 0
+        end
+      end
+      # Decorative corner water pools (leaves wide open 12x10 central arena!)
+      [[rx0, ry0], [rx1 - 1, ry0], [rx0, ry1 - 1], [rx1 - 1, ry1 - 1]].each do |wx, wy|
+        tiles[wy][wx] = T_WATER
+        tiles[wy][wx + 1] = T_WATER
+      end
+      # South approach corridor
+      (23..25).each { |y| tiles[y][27] = T_HALL; tiles[y][28] = T_HALL }
+
+      foes = bosses.each_with_index.map do |b, idx|
+        bx = 27 + (idx == 0 ? 0 : (idx.odd? ? -3 : 3))
+        by = (idx == 0) ? 12 : 13
+        {
+          :species => b[:species], :name => b[:name], :level => b[:level] || 35,
+          :x => bx, :y => by, :dir => [0, 1], :hp => b[:hp] || 220, :max_hp => b[:hp] || 220,
+          :atk => b[:atk] || 22, :sleep => 0, :boss => (idx == 0 || !!b[:boss])
+        }
+      end
+
+      Floor.new(
+        seed: 99999, theme_id: theme_id, layout: :BOSS_CHAMBER, tiles: tiles, room_id: room_id, rooms: [rm],
+        start: [27, 20], stairs: [-1, -1], bfs_dist: 10, foes: foes, items: [], traps: [],
+        monster_room: nil, kecleon_room: nil, floor_num: floor_num, total_floors: total_floors
+      )
+    end
   end
 end
