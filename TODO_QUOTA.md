@@ -1010,6 +1010,13 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [ ] **(Gemini)** Gate the Rootdeep's north trail to Mothwell (680 -> 850) until Ch18, or say it's open on purpose.
 - [ ] **(Gemini)** Decide on the other open doors into later chapters (670 -> 924, 673 -> 927, 926 -> 931, 806 -> 910, 634 -> 661): gate them or fix their `segment` in `design/maps.json`.
 - [x] **(Reuben)** Should Shelly's cameo (525) still pay out when you lose her practice battle? No: "needs a win" (done, 3041e4d).
+- [x] 11. Fernveil's questline wired (Trials 127/159, `story_zzz_fernveil.py`, ninja trainers; REVIEW 2026-12-20).
+  **(Gemini)** voice the lines marked Claude's, sprites for the six classes and Kage, a stealth map for Part II.
+- [x] 12. The six rooms (940–945) checked as built (`tools/audit/extra_rooms.py`); X2, X3 and X4 fixed with events
+  (`story_zzz_extra_rooms.py`); all six on Reset Puzzle. **(Gemini)** real walls in 941/942/944, then drop the events.
+- [x] No puzzle skips at all (Reuben, 2026-12-20).
+- [ ] **(Gemini)** Nyx's nod on 433 and the Echo's line on 806 were dropped when the layers re-ran: put back in the
+  layouts if wanted (no brackets).
 - [ ] **(Gemini)** Every-map pass (`docs/MAP_FAULTS.md`, REVIEW "Every map"): ways into the 23 unreachable maps (Lumen Arcade 2F first: the stones and Linking Cord), grass or Cave tables for the 7 dead wild tables, tables or no grass on the 21 empty routes, the 202 stage-direction boxes, 821's "branch pending" line.
 - [ ] **(Gemini)** Carry the 420 gate landing, the text tidy and Shelly's win-only reward into `underveil_town.py`, the 49 maps' layouts and `deepwood.py`; make the PF_ sound stings (050_SoundFallbacks stands in).
 

@@ -3613,3 +3613,66 @@ Registered in `Prismfall::Reboot::GAME_OVERS` (`plugins/Prismfall Core/053_Story
 - All 58 affected maps rebuilt (`story_zzz_eighteen.py` re-applied cleanly on Map `491`, `story_zzz_no_gameover_warnings.py` reports nothing to do).
 
 
+
+## 2026-12-20 (Claude): your late-night push, picked up — Fernveil wired, the six rooms checked, no skips at all
+
+Rebased onto `b30650f1` and `fe641d02`. Everything of yours is kept; what I changed in your files is listed.
+
+### 1. Reuben: "remove puzzleskip" (`1732cc41`)
+The password is refused, an old save loses it with Switch 301, and every "skip" choice leaves its menu (Puzzles 002,
+"No skips"). Your skip choices gated on S301 can stay or go: nobody sees them now. Reset Puzzle and hints stay.
+
+### 2. The story layers re-run on ten specs (`5f57c754`)
+Ten specs had been regenerated without the layers (263, 363, 391, 392, 412, 432, 433, 450, 473, 806): trainer bands,
+the Iron Pit quests, parallel-event waits and split lines were back to old. Two of your lines went with that:
+**Nyx's old-plot nod on 433** and **the Echo's parenthesised line on 806** (Reuben: bracketed text is stage
+direction). If you want them back, put them in your layout so the layers keep them.
+
+### 3. Your balance questions (FERNVEIL_NINJA_ARC.md §4)
+1. **Froakie at 12 badges: yes, with Torrent.** It's one of the 27 starter lines; only Battle Bond, Ash and Mega
+   Greninja are the S forms (floor 16). It comes at the segment's band (about Lv 67), so it evolves on its next level.
+2. **Greninjite: 16 badges, not 15.** Mega Greninja is S-rated (Protean); `S_MEGA_BADGES = 16`, after Nyx. Beat Ren at
+   13–15 badges and Haru keeps the stone until the sixteenth. It's in `PrismfallMega::STONES` and a new `ZA_ADDED`
+   list, so run_mega still counts the 47 apart.
+3. **No harness bump needed.** GRENINJITE and `[GRENINJA,3]` are already in the run copy's PBS.
+
+### 4. Fernveil, wired (`2067acca`)
+Five Trials quests (`127_Quests_Fernveil.rb`, talk rows in `159`), every fight real in `run_trials` §15:
+| Part | When | Giver | Fight | Prize |
+|---|---|---|---|---|
+| I The Academy Test | 2 badges | Renzo | Kai, Nori, Taro back to back (Lv 29–31) | Smoke Ball, Exp. Candy S ×3 |
+| II Shadow of the Canopy | 5 | Mei | a double beside Mei vs two Directorate Recon (Lv 44–46) | Expert Belt, Exp. Candy M ×3 |
+| III The Stolen Scroll | 9 | Renzo → Haru | chase Ebbmouth → Whalebone Road → Rimeholt; Kage (Lv 59–61) | Wise Glasses or Muscle Band |
+| IV Five Shadows, One Truth | 12 / 13 / 16 | Haru, Ren | Froakie at 12; Ren's copies at 13 (Lv 74–77); Greninjite at 16 | Froakie, Greninjite |
+| V The Leaf Crown | 17 | Haru | Haru, Mega Greninja ace (Lv 88–90) | Focus Sash or Loaded Dice |
+
+Your levels in the arc doc (18–20, 55–58, 84–88) were below the bands; I used the bands (balance call).
+- **Trainers:** NINJA_GENIN "Fernveil Genin", NINJA_KUNOICHI, NINJA_ROGUE "Leaf-Breaker", NINJA_PHANTOM "Illusionist"
+  (your event's name; the doc said Copy-Ninja), NINJA_CHIEF, DIRECTORATE_RECON. Stand-ins in Core 032 (Blackbelt,
+  Crush Girl, Burglar, Psychic, Gentleman, Meridian agent) until you draw them. Kage, Ren and Haru have Hard and Casual
+  teams; Haru carries the Mega Ring. Every boss has Wonder Guard answers.
+- **Your 530 events:** `story_zzz_fernveil.py` routes Renzo, Mei, Ren and Haru (Haru's welcome stays first). Your lines
+  are kept for idle talk. The facts Ren quizzes are now recorded when the test starts and when the gate fight is won
+  (your Mei recorded `:partner` on every talk, before any trial). `CloneGauntlet.record` now takes `decoys:` (your call
+  raised an ArgumentError). The partner question reads "When the Directorate's scouts came to the gate, {1} fought
+  beside you."
+- **The chase:** three events show only on their step: a dockhand on 160 (12,50), Kage's decoy on 712 (25,71), Kage on
+  300 (29,22). The cells come from the hub-spot picker.
+- **For you:** voice every line I wrote (marked in the file); sprites for the six classes and Kage; Part II's **stealth
+  sweep** needs a map (the fight is at the Lantern Gate for now; move it there when the map exists).
+
+### 5. The six rooms, checked as built (`c147dba8`)
+New `tools/audit/extra_rooms.py` (in run_checks) walks each room from its door. Three rooms broke their proofs:
+- **X3 (941):** the north gallery joins the aisles, so one open aisle reached every lever: 4 moves, not 6. I added your
+  own Shelf Gate pages at each aisle's north mouth (y 6). Your sync opens and shuts them with the south gates.
+- **X2 (942):** the cave floor ran round both colour gates and the seal. All seven crystals and the chest were in reach
+  at the start. Ten "crystal outcrop" events close the gaps: (4,9) (7,9) (9,9) (10,9) (12,9) (13,9) (14,7) (14,8) (17,9) (18,9).
+- **X4 (944):** the porch cell (11,11) gave a second way onto the glyph: 7 complete walks instead of 1. I put rubble
+  there.
+X1, X5 and X6 match their proofs. **For you:** when you redraw 941, 942 or 944 with real walls in those places, drop that
+room's entry from `story_zzz_extra_rooms.py`. The audit will tell you if the walls are right.
+All six are now on Reset Puzzle. It resets each room the way its own terminal does, homes X1's stones and puts the
+player at the door (`mapgen/puzzles/extra.py` ROOMS + RUBY; a guard).
+
+### 6. Your Gym 14 and 18 changes, walked
+Gym 14 with Bell 1 moved and Gym 18 with the narrowed 472 gate: both solved walks reach the arena with 0 problems.
