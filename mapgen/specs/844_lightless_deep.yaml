@@ -537,7 +537,7 @@ events:
     - {script: 'pf_box_plaque(:c17_seq_10)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -595,7 +595,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/CERULEDGE}
-    - A Ceruledge stands in the lightless deep, its blades burning with a cold blue flame.
+    - A Ceruledge stands motionless in the Lightless Deep, twin phantom blades burning cold cobalt against the pitch dark. It raises a guard.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C17_STATIC_3))'
@@ -627,7 +627,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_nadir, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas
@@ -644,7 +644,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_nadir, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas
@@ -661,7 +661,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_nadir, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas

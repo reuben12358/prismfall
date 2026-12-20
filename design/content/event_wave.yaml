@@ -1,7 +1,7 @@
 # Event Pokemon, wave 2 (tools/content/plan_events.py fills species, map and cell; the lines are written here).
-# Lines marked by Claude for Gemini to voice. kind: gift | static | trade | egg. A gift or egg giver says intro, then
-# offers; taken when handed over, after on later talks. A static shows look and fights. A trader says ask, then
-# done after the trade, after on later talks, and refuse when you say no.
+# Lines voiced with regional Velmoran character & verified NPC sprites. kind: gift | static | trade | egg.
+# A gift or egg giver says intro, then offers; taken when handed over, decline on no, after on later talks.
+# A static shows look and fights. A trader says ask, then done after the trade, after on later talks, and refuse on no.
 events:
 - id: EW_C01_GIFT_1
   kind: gift
@@ -13,12 +13,13 @@ events:
   - 53
   species: BIDOOF
   name: Net-Mender
-  sprite: NPC 06
+  sprite: trainer_FISHERMAN
   intro:
-  - This Bidoof's been chewing my mending twine since spring. Gnaws it into neat little stubs, mind—it's tidy about it.
-  - A traveller could use a lad who builds things out of nothing. Take him off my nets?
-  taken: Mind your tent pegs. He'll have them whittled into a dam by morning.
-  after: Nets have held all week. Quiet, though. I keep finding twine stubs I forgot to miss.
+  - This Bidoof's been whittling my mending twine into neat little toothpicks since April. Not a frayed end on 'em, mind.
+  - My herring nets can't survive another masterpiece, though. Reckon you could give this little carpenter a proper road?
+  taken: Keep an eye on your tent pegs—he'll turn 'em into a seawall before the kettle boils.
+  after: The nets held through three squalls. Still find neat little twine stubs in my boots and smile like a fool.
+  decline: Fair enough. Guess I'm buying hemp twine by the barrel again.
 - id: EW_C01_GIFT_2
   kind: gift
   chapter: 1
@@ -29,12 +30,13 @@ events:
   - 20
   species: BUNEARY
   name: Lamplighter
-  sprite: NPC 13
+  sprite: trainer_LAMP_RUNNER
   intro:
-  - Every evening I light the Old Town lamps, and every evening this Buneary hops ahead and sniffs each one first.
-  - She's after a longer road than mine. Will you take her?
-  taken: She'll curl her ears up when she's happy. Watch for it.
-  after: The lamps still get sniffed. Just by the cats now.
+  - Every dusk I make the Old Town lamp round, and every dusk this Buneary trots ahead to inspect every wick like a harbour magistrate.
+  - Saltmere's lanes are too short for feet that lively. Fancy taking a bright-eyed scout along?
+  taken: Watch her ears—when she's proud of herself, she curls both tips up like ribbon.
+  after: Only the alley cats sniff my lamp-posts now, and they don't look half as pleased with the flame.
+  decline: No rush, traveller. She's got six more lamp-posts to audit tonight anyway.
 - id: EW_C01_GIFT_3
   kind: gift
   chapter: 1
@@ -45,12 +47,13 @@ events:
   - 6
   species: CASTFORM
   name: Harbour Forecaster
-  sprite: NPC 17
+  sprite: trainer_SAILOR
   intro:
-  - My Castform turns into a raindrop an hour before the squalls hit. Better than any barometer on the breakwater.
-  - Saltmere's weather is too dull for it. It wants storms. Take it somewhere with real weather.
-  taken: Watch its face before you sail. If it goes grey, stay in port.
-  after: I'm back to tapping glass tubes. They're never as cheerful about it.
+  - My Castform shifts to raindrop an hour before any barometer on the breakwater even twitches. Saved three skiffs last autumn.
+  - Problem is, Saltmere's all polite drizzle. It's itching for real Velmoran weather—thunder, hail, the lot. Take it out yonder?
+  taken: Check its mug before you cast off. If it goes slate-grey, tie your hat to your chin.
+  after: Back to tapping brass mercury tubes. Never knew glass could look so smug about being slower.
+  decline: Suit yourself. It'll just sit here sulking at a perfectly decent drizzle.
 - id: EW_C01_GIFT_4
   kind: gift
   chapter: 1
@@ -61,12 +64,13 @@ events:
   - 10
   species: DUNSPARCE
   name: Ferry Porter
-  sprite: NPC 05
+  sprite: trainer_SAILOR
   intro:
-  - This Dunsparce came over on the last ferry in a crate of turnips. Nobody's claimed it, and it's eaten half the turnips.
-  - It's harmless, just stubborn. Will you give it a proper home?
-  taken: It digs when it's bored. Keep it busy.
-  after: The turnip crates come in whole now. I almost miss the bite marks.
+  - This Dunsparce came off the morning packet inside a crate of turnips. Ate half the cargo and blinked at the harbourmaster like he owed it rent.
+  - Nobody's claimed it, and my knees can't chase it under the pilings. Want a stubborn little stowaway?
+  taken: When it gets bored it tunnels straight down—keep it moving or you'll lose your camp-stool.
+  after: Crates come off the ferry untouched now. Funny how much I miss those tidy little tooth marks.
+  decline: All right then. Somebody tell the grocer his turnips are down to a dozen.
 - id: EW_C01_GIFT_5
   kind: gift
   chapter: 1
@@ -77,12 +81,13 @@ events:
   - 43
   species: FIDOUGH
   name: Baker
-  sprite: NPC 08
+  sprite: trainer_PICNICKER
   intro:
-  - This Fidough rolls itself into my proving trays when I'm not looking. I've sold it twice by accident.
-  - It needs a Trainer before it ends up in somebody's oven. Would you?
-  taken: Keep it warm and it'll keep you company. That's all a dough wants.
-  after: The loaves rise on their own now. Less barking, too.
+  - This Fidough curls up in my proving trays whenever my back's turned. Twice this week I've nearly boxed it up for a cob loaf.
+  - Before a customer tries to butter its ears, would you take the little rascal on a real adventure?
+  taken: Keep it dry and warm and it'll smell like Sunday morning for the whole trek.
+  after: The sourdough rises without wagging its tail now. Honestly? The kitchen feels half-empty.
+  decline: Well, if you hear a brioche barking down the lane, you'll know I slipped up.
 - id: EW_C01_STATIC_1
   kind: static
   chapter: 1
@@ -94,7 +99,7 @@ events:
   species: KRICKETUNE
   name: ''
   sprite: Followers/KRICKETUNE
-  look: A Kricketune is playing a slow, scraping tune in the long grass. It stops when it sees you, and starts again louder.
+  look: A Kricketune draws its blades in a slow, resonant cello drone through the Windfall grass. It catches your eye and doubles the tempo.
 - id: EW_C01_STATIC_2
   kind: static
   chapter: 1
@@ -106,7 +111,7 @@ events:
   species: ARIADOS
   name: ''
   sprite: Followers/ARIADOS
-  look: An Ariados hangs in a web strung between two marram tussocks, perfectly still, watching you with all six eyes.
+  look: An Ariados hangs motionless in a salt-beaded web slung between marram tussocks. All six eyes lock onto your boots at once.
 - id: EW_C01_STATIC_3
   kind: static
   chapter: 1
@@ -118,7 +123,7 @@ events:
   species: BEEDRILL
   name: ''
   sprite: Followers/BEEDRILL
-  look: A Beedrill hovers over the cliff path, buzzing hard. It has picked this stretch of the walk as its own.
+  look: A Beedrill hovers dead-centre over the cliff trail, twin lances humming with sharp warning. It has clearly declared toll-rights on this ledge.
 - id: EW_C01_TRADE_1
   kind: trade
   chapter: 1
@@ -130,13 +135,13 @@ events:
   species: GLAMEOW
   wants: ILLUMISE
   name: Dockside Busker
-  sprite: NPC 09
+  sprite: trainer_CANTOR
   ask:
-  - My Glameow keeps scratching the strings of my lute. I'd rather have an Illumise—it'd dance to the music instead of attacking it.
-  - Got an Illumise? I'll trade you my Glameow for it.
-  done: Look at her dance! Your Glameow's all yours. She bites when she's bored—don't let her get bored.
-  after: Every song has a light show now. Business is up.
-  refuse: Fair enough. My lute's got a few strings left.
+  - My Glameow thinks my lute strings are fishing wire—snap, snap, right in the middle of a sea shanty. An Illumise would actually dance to the beat.
+  - Got an Illumise to spare? I'll trade you this diva of a Glameow straight up.
+  done: Oh, look at that glow—now THAT'S a stage partner! Keep Glameow entertained or she'll shred your laces.
+  after: Illumise turns every dockside ballad into a lantern show. My hat's never jingled this loud!
+  refuse: No hard feelings. I've still got three strings left and a very thick thumb.
 - id: EW_C01_TRADE_2
   kind: trade
   chapter: 1
@@ -150,11 +155,11 @@ events:
   name: Market Grocer
   sprite: NPC 17
   ask:
-  - My Lechonk eats more stock than it guards. A Spinarak, though—a Spinarak would keep the moths off the flour sacks.
-  - Bring me a Spinarak and Lechonk's yours. It's a very good pig. It just has no restraint.
-  done: There. Lechonk's yours. Don't leave apples out.
-  after: Not a moth on the sacks. Not one.
-  refuse: Pity. The moths thank you.
+  - My Lechonk was hired to guard produce—instead it guards apples with its belly. A Spinarak would keep moths off the flour.
+  - Bring me a Spinarak and this well-fed Lechonk is yours. Heart of gold, zero impulse control.
+  done: Pleasure doing business! Hide your berries—Lechonk can sniff a pecha through oak planks.
+  after: Spinarak's strung a neat curtain across the rafters. Not one flour moth left in the stall!
+  refuse: Ah well. The moths will throw a banquet tonight.
 - id: EW_C01_EGG_1
   kind: egg
   chapter: 1
@@ -165,12 +170,13 @@ events:
   - 6
   species: LILLIPUP
   name: Harbour Kennel Hand
-  sprite: NPC 25
+  sprite: trainer_POKEMONBREEDER
   intro:
-  - The harbour's Herdier pair have had an Egg. A Lillipup Egg, we reckon.
-  - We can't take another pup. Would you carry the Egg until it hatches?
-  taken: Keep it walking. Eggs hatch for Trainers who keep moving.
-  after: The kennel's full enough. Thank you for taking the little one.
+  - The harbour's watch-Herdier pair just turned up proud as kings over a fresh Lillipup Egg. Problem is, our kennel's already bursting at the seams.
+  - Eggs hate sitting still on a cold pier. Could you carry this one down the road till it hatches?
+  taken: Keep your boots moving and it'll tap its shell in no time. Harbour pups love a brisk march.
+  after: The Herdier pair still peer down the quay looking for you. Reckon they approved of your stride.
+  decline: That's fine—I'll tuck it back by the stove till another pair of brisk boots walks by.
 - id: EW_C01_EGG_2
   kind: egg
   chapter: 1
@@ -181,12 +187,13 @@ events:
   - 21
   species: MEOWTH
   name: Coin-Counter
-  sprite: NPC 27
+  sprite: trainer_GENTLEMAN
   intro:
-  - A Meowth left this Egg on my counting table last night. Then it took three coins and ran.
-  - I don't want a coin thief raised under my roof. You have it.
-  taken: If it starts collecting shiny things, that's not my fault.
-  after: My coins stay where I count them now.
+  - A cheeky Meowth left this Egg smack on my ledger last night, pocketed three brass florins, and winked on its way out the transom.
+  - I run a tidy counting-house, not a nursery for future cutpurses. Take the Egg off my desk, please?
+  taken: If it starts appraising your buttons the minute it hatches, don't say I didn't warn you.
+  after: Every coin stays in its stack now, though I do check under the blotter out of habit.
+  decline: Splendid. Now I have to guard my inkwell from an unhatched felon.
 - id: EW_C02_GIFT_1
   kind: gift
   chapter: 2
@@ -197,12 +204,13 @@ events:
   - 29
   species: MAWILE
   name: Weaver
-  sprite: NPC 15
+  sprite: trainer_WEAVER
   intro:
-  - This Mawile got into the loom-house and wove its jaws into the warp threads. Took us an hour to free it.
-  - It looks sweet from the front. It is not sweet from the back. Will you take it?
-  taken: Keep it away from looms. And sleeves.
-  after: The cloth comes off the frames whole now. Mostly.
+  - This Mawile wandered into the loom-house and chomped straight through twelve yards of indigo warp. Sweet face in front, bear trap behind.
+  - My shuttle's still got tooth dents. Care to take a spirited little menace off the weaving floor?
+  taken: Keep your cloak hem clear of the back jaws—it gets affectionate with its teeth.
+  after: The broadcloth comes off the frame unchewed now. Almost looks too polite.
+  decline: Right then. Back to weaving with iron thimbles on both hands.
 - id: EW_C02_GIFT_2
   kind: gift
   chapter: 2
@@ -213,12 +221,13 @@ events:
   - 44
   species: MILCERY
   name: Confectioner
-  sprite: NPC 20
+  sprite: trainer_AROMALADY
   intro:
-  - This Milcery drifted in with the scent of sugar and refuses to leave. It smells like cream and it knows it.
-  - I can't sell sweets with it sitting on them. Take it somewhere it can grow up?
-  taken: Give it a spin now and then. They like to twirl.
-  after: My shop smells like sugar again, not like Milcery.
+  - This Milcery drifted in off the Briarwick lane smelling like fresh cream and parked itself right on my meringue tray.
+  - Customers keep trying to buy it by the ounce. Take the sweet little thing somewhere it can grow proper?
+  taken: Give it a good twirl now and then—nothing cheers a Milcery up faster than a spin.
+  after: My counter smells of burnt sugar again, not whipped cream. Still catch myself humming to the trays.
+  decline: Ah, stay put then, little dollop. Just stop winking at the butter knives.
 - id: EW_C02_GIFT_3
   kind: gift
   chapter: 2
@@ -229,12 +238,13 @@ events:
   - 15
   species: PATRAT
   name: Night Watchman
-  sprite: NPC 13
+  sprite: trainer_THORNGUARD
   intro:
-  - This Patrat stands sentry with me every night. Spots a fox at forty yards, never once fallen asleep.
-  - I'm retiring. It isn't. Take it on your rounds?
-  taken: It'll warn you before anything comes near. Trust it.
-  after: I sleep at night now. Patrat would be disgusted.
+  - This Patrat's walked the Briarwick night beat with me for four winters. Spots a stray thief at fifty paces and never blinks.
+  - My knees are retiring at month's end, and it refuses to hang up the lantern. Give it a sharper watch?
+  taken: When its tail goes stiff as a pike, don't argue—look where it's pointing.
+  after: Slept right through till sunrise for the first time in years. Patrat would've fined me for slacking.
+  decline: No worries. One more quiet patrol won't hurt either of us.
 - id: EW_C02_GIFT_4
   kind: gift
   chapter: 2
@@ -245,12 +255,13 @@ events:
   - 15
   species: RATTATA
   name: Salt-Rake
-  sprite: NPC 17
+  sprite: trainer_HIKER
   intro:
-  - The Rattata on these saltings are tough little things. This one's been living in my rake-shed since winter.
-  - It's too clever to stay a shed rat. Take it.
-  taken: It'll bite anything that bites you. Good lad.
-  after: The shed's tidier. I'll not say quieter.
+  - Saltings Rattata are forged out of brine and stubbornness. This lad's held my rake-shed against three coastal gales without flinching.
+  - Too sharp a scrapper to spend its life guarding wooden tines. Want it watching your flank?
+  taken: Don't let the size fool you—it'll chew through a ship's hawser if you give it the nod.
+  after: The rakes are straight and the salt-bags untouched, though the shed feels mighty dull without its chatter.
+  decline: Suit yourself. Shed's safer with it in the rafters anyway.
 - id: EW_C02_GIFT_5
   kind: gift
   chapter: 2
@@ -261,12 +272,13 @@ events:
   - 12
   species: RELLOR
   name: Dye-Ford Washer
-  sprite: NPC 22
+  sprite: trainer_WEAVER
   intro:
-  - This Rellor keeps rolling indigo mud into balls and leaving them on my drying cloths.
-  - It's patient work, rolling mud. It wants a bigger ball to push. Take it on your road?
-  taken: Let it roll. One day it'll roll something far bigger than mud.
-  after: Clean cloths at last. And not one mud ball.
+  - This Rellor keeps kneading our best indigo silt into tidy little spheres and stacking them on the drying sheets.
+  - That kind of patience deserves a grander road than a dye-trough. Will you take the little roller with you?
+  taken: Never rush it while it's rolling. One day that clay ball's going to hold something extraordinary.
+  after: Sheets dry spotless now, and nobody leaves little blue marbles lined up by my door.
+  decline: Fair enough—guess I'm rinsing indigo fingerprints off the linen again.
 - id: EW_C02_GIFT_6
   kind: gift
   chapter: 2
@@ -277,12 +289,13 @@ events:
   - 38
   species: SENTRET
   name: Shepherd
-  sprite: NPC 25
+  sprite: trainer_CAMPER
   intro:
-  - My Sentret keeps lookout on my tail—sorry, on its own tail—while the flock grazes. Sharp eyes.
-  - The flock's gone to market. Sentret's got nothing to watch. Would you take it?
-  taken: It'll stand on that tail and look out for you. Every time.
-  after: No lookout now. The sheep are very smug about it.
+  - My Sentret perches on its own tail like a lighthouse keeper while the ewes graze the Lea. Never lost a lamb on its watch.
+  - The flock's sold for the autumn fair, and it's pacing the fence posts bored stiff. Take it on your trail?
+  taken: Give it a high ridge and it'll map the whole valley for you before you lace your boots.
+  after: Nothing left to watch but thistles, and the crows know it. They've got positively cheekier.
+  decline: No bother. It can keep glaring at the crows a while longer.
 - id: EW_C02_GIFT_7
   kind: gift
   chapter: 2
@@ -293,12 +306,13 @@ events:
   - 6
   species: SHROODLE
   name: Herbalist
-  sprite: NPC 22
+  sprite: trainer_AROMALADY
   intro:
-  - This Shroodle got into my poisons and painted my whole hut purple. Then it painted itself.
-  - It's bright and clever and a menace. Please take it away from my medicines.
-  taken: Don't let it near your bag. Seriously.
-  after: The hut's still purple. I've decided I like it.
+  - This Shroodle uncorked my nightshade tincture and finger-painted my entire herb shack plum-violet. Even signed the porch in purple.
+  - Brilliant little artist, catastrophic apothecary assistant. Please take it before it redecorates my kettle!
+  taken: Check your satchel pockets—if your Poké Balls turn lilac, you'll know who's bored.
+  after: Never did scrub the purple off the shutters. Folk say it's the liveliest hut on the Lea now.
+  decline: Oh dear. Better lock the elderberry jars tonight.
 - id: EW_C02_STATIC_1
   kind: static
   chapter: 2
@@ -310,7 +324,7 @@ events:
   species: BIBAREL
   name: ''
   sprite: Followers/BIBAREL
-  look: A Bibarel is building a dam across the shrine's trickle of a stream, very seriously, one twig at a time.
+  look: A Bibarel packs twigs into a solemn, immaculate dam across the shrine's narrow brook. It pauses, tail raised, judging your footwork.
 - id: EW_C02_STATIC_2
   kind: static
   chapter: 2
@@ -322,7 +336,7 @@ events:
   species: DELCATTY
   name: ''
   sprite: Followers/DELCATTY
-  look: A Delcatty is curled on a dusty armchair in the abandoned hall, as if the manor still belonged to it.
+  look: A Delcatty lounges on a velvet armchair amid the ruined hall like the rightful heir to the manor. It yawns and flicks a paw your way.
 - id: EW_C02_STATIC_3
   kind: static
   chapter: 2
@@ -334,7 +348,7 @@ events:
   species: FURRET
   name: ''
   sprite: Followers/FURRET
-  look: A Furret is wound around an old mine-cart, asleep. Its tail twitches when your footsteps echo.
+  look: A Furret is coiled sleekly around a rusted ore-cart like a living scarf. At the scuff of your boot, both ears snap upright.
 - id: EW_C02_STATIC_4
   kind: static
   chapter: 2
@@ -346,7 +360,7 @@ events:
   species: GIRAFARIG
   name: ''
   sprite: Followers/GIRAFARIG
-  look: A Girafarig is browsing the high leaves of the Gossamer. Its tail turns to look at you before its head does.
+  look: A Girafarig strips high gossamer leaves in quiet rhythm. Before its main head even turns, the tail behind it fixes you with a knowing stare.
 - id: EW_C02_TRADE_1
   kind: trade
   chapter: 2
@@ -358,13 +372,13 @@ events:
   species: SKWOVET
   wants: PHANTUMP
   name: Saltings Forager
-  sprite: NPC 26
+  sprite: trainer_PICNICKER
   ask:
-  - My Skwovet hoards every berry I pick before I can sell any. A Phantump would be quieter company in the fog.
-  - Have you a Phantump? I'd trade Skwovet for it.
-  done: Skwovet's yours. Check your pockets now and then. Berries go missing.
-  after: Phantump keeps me company in the fog. Very quiet. Very nice.
-  refuse: No matter. I'll keep losing berries.
+  - My Skwovet stuffs my whole morning berry haul into its cheeks before I even reach the road. A Phantump would at least keep quiet in the fog.
+  - Got a Phantump on you? I'll gladly swap you this bottomless Skwovet.
+  done: Oh, bless that gentle little lantern-wood! Watch your snack pouch—Skwovet's already eyeing it.
+  after: Phantump drifts beside me through the salt-fog like a soft lantern. Best trade I've made all year.
+  refuse: Another basket of berries sacrificed to those cheeks, then.
 - id: EW_C02_TRADE_2
   kind: trade
   chapter: 2
@@ -376,13 +390,13 @@ events:
   species: SPINDA
   wants: CATERPIE
   name: Ford Painter
-  sprite: NPC 02
+  sprite: trainer_PAINTER
   ask:
-  - My Spinda's spots are the reason I started painting. I've painted it a hundred times. Now I want to paint a Caterpie.
-  - Bring me a Caterpie and Spinda's yours. No two Spinda are the same, you know—this one's unique.
-  done: Look after Spinda. It doesn't walk straight, but it gets where it's going.
-  after: I've painted Caterpie forty times now. Spinda was harder.
-  refuse: Another time. Spinda will wobble about until then.
+  - My Spinda's spots taught me everything I know about brushwork, but after a hundred portraits my eyes are spinning. I'm dying to paint a Caterpie.
+  - Bring me a Caterpie and this one-of-a-kind Spinda is yours!
+  done: Look at that crisp leaf-green! Take good care of Spinda—it zigzags, sure, but it always lands on its feet.
+  after: Forty Caterpie sketches in and not a single dizzy spell. Still miss Spinda's wobbling critique, though.
+  refuse: Fair enough. Portrait number one hundred and one it is.
 - id: EW_C02_TRADE_3
   kind: trade
   chapter: 2
@@ -394,13 +408,13 @@ events:
   species: WOOLOO
   wants: DODUO
   name: Wool-Carder
-  sprite: NPC 22
+  sprite: trainer_WEAVER
   ask:
-  - My Wooloo makes the softest wool on the saltings, but she won't sit still for the shears.
-  - A Doduo, now—two heads to keep watch while I card. Trade me a Doduo for Wooloo?
-  done: Wooloo's yours. Shear her in spring and she'll thank you.
-  after: Doduo keeps an eye out both ways. Very handy.
-  refuse: That's all right. Wooloo and I will keep wrestling.
+  - My Wooloo grows prime Saltings fleece, except shearing day is a wrestling match. A Doduo would keep two eyes on my drying racks.
+  - Trade me a Doduo and this bouncy Wooloo is all yours?
+  done: Two pairs of sharp eyes at last! Give Wooloo a good trim in spring—she'll strut like royalty.
+  after: Doduo watches both ends of the lane at once. Not a single gull dares touch my wool racks.
+  refuse: Back to chasing a runaway cloud of wool across the marsh, then.
 - id: EW_C02_EGG_1
   kind: egg
   chapter: 2
@@ -411,12 +425,13 @@ events:
   - 24
   species: YUNGOOS
   name: Ranger
-  sprite: NPC 05
+  sprite: trainer_POKEMONRANGER_M
   intro:
-  - We pulled this Egg out of a Yungoos burrow the floods ruined. The mother didn't come back for it.
-  - Will you carry it? It needs warmth and walking.
-  taken: Keep moving and it'll hatch. They're tough little things.
-  after: That burrow's dry again. Thank you for the Egg.
+  - Pulled this Yungoos Egg from a collapsed burrow after the Lea flooded. Waited two tides, but the pack moved on to higher ground.
+  - It needs a steady pair of hands and miles underfoot to hatch right. Can you carry it?
+  taken: Keep it warm and keep moving—those little scraps come out of the shell hungry for a trail.
+  after: The meadow drains clean again. Glad that little Egg got a better start than a mudslide.
+  decline: Understood. I'll keep it tucked inside my oilskin till another Ranger passes.
 - id: EW_C02_EGG_2
   kind: egg
   chapter: 2
@@ -427,12 +442,13 @@ events:
   - 50
   species: BUIZEL
   name: Ferryhand
-  sprite: NPC 15
+  sprite: trainer_SAILOR
   intro:
-  - A Buizel Egg washed up in the ford, wrapped in weed. We kept it warm by the stove.
-  - It'll want water when it hatches. Will you take it to the sea?
-  taken: Let it swim as soon as it can. It'll love you for it.
-  after: The stove's empty. I check it out of habit.
+  - Fished a Buizel Egg out of the ford reeds wrapped tight in river-moss. Been warming it by the ferry stove since dawn.
+  - Once it cracks, a muddy ford won't hold it—it'll want open water. Care to take it sea-ward?
+  taken: First clear pool you pass after it hatches, let it dive. You'll never see a prouder splash.
+  after: Still glance at the stove fender every morning expecting a speckled shell to wobble back.
+  decline: All right—back beside the kettle it goes for another watch.
 - id: EW_C02_EGG_3
   kind: egg
   chapter: 2
@@ -443,12 +459,13 @@ events:
   - 28
   species: CUFANT
   name: Circus Hand
-  sprite: NPC 20
+  sprite: trainer_JUGGLER
   intro:
-  - Our travelling show's old Copperajah left this Egg behind when she retired. A Cufant Egg.
-  - She was a fine performer. Will you raise her calf?
-  taken: Cufant are strong from the start. Treat it gently anyway.
-  after: The show's on the road again. I told them about you.
+  - Our troupe's grand old Copperajah laid this Cufant Egg the week before she hung up her brass bells. Finest performer on the circuit.
+  - A caravan life's too bumpy for a newborn calf. Would you raise her little one right?
+  taken: Cufant can lift a wagon wheel by lunch, so teach it gentle manners early!
+  after: The troupe rolled south at dawn. Told the ringmaster the calf landed in proper hands.
+  decline: No hard feelings—we'll pad the velvet crate a bit thicker till you're ready.
 - id: EW_C03_GIFT_1
   kind: gift
   chapter: 3
@@ -459,12 +476,13 @@ events:
   - 16
   species: CLAMPERL
   name: Pearl Diver
-  sprite: NPC 23
+  sprite: trainer_SWIMMER_F
   intro:
-  - I've been diving for pearls since I was nine. This Clamperl followed me up from the reef last week and won't go back down.
-  - It's got a pearl inside it, but it's not for sale. Will you take care of it?
-  taken: Keep it in water when you can. It sulks when it's dry.
-  after: I still dive every morning. It's lonely down there now.
+  - Been diving the Ebbmouth kelp beds since I was nine, and never had a Clamperl follow me right up the slipway before.
+  - Folk eye the pearl inside, but I'd rather it travel with someone who sees a partner, not a payday. Take it?
+  taken: Give it a dip in cold brine whenever you camp—it snaps shut and pouts if its hinge dries out.
+  after: The reef's quieter without a pair of shells clicking at my heels every morning.
+  decline: Fair enough. Back to the tide pool with you, little clam.
 - id: EW_C03_GIFT_2
   kind: gift
   chapter: 3
@@ -475,12 +493,13 @@ events:
   - 15
   species: CHATOT
   name: Fernveil Messenger
-  sprite: NPC 29
+  sprite: trainer_COOLTRAINER_M
   intro:
-  - This Chatot has learned every secret in Fernveil. It repeats them. Loudly. In the Chief's voice.
-  - The village needs it gone before it repeats something important. Take it far away?
-  taken: If it says anything about passwords, ignore it.
-  after: The village is quiet again. Too quiet, Ren says.
+  - This Chatot perched outside Fernveil's hall and memorized our village ciphers—worse, it squawks 'em in the elder's exact voice.
+  - Before it broadcasts the watch-words to the whole valley, please take this blabbermouth far away?
+  taken: If it starts reciting gate codes in your sleep, kindly clap a hat over its beak.
+  after: Fernveil's secrets are safe again, though half the trainees admit they miss the impressions.
+  decline: Wonderful. Now I have to change the village password again before dusk.
 - id: EW_C03_GIFT_3
   kind: gift
   chapter: 3
@@ -491,12 +510,13 @@ events:
   - 43
   species: COMBEE
   name: Frostwick Beekeeper
-  sprite: NPC 26
+  sprite: trainer_AROMALADY
   intro:
-  - My hives are failing in the cold, and this Combee is the last one left. It keeps trying to find a hive.
-  - Perhaps you'll find it a warmer meadow. Will you take it?
-  taken: Combee are hard workers. Give it something to do.
-  after: My hives are empty. Next spring, I'll start again.
+  - Frostwick's cold snap took every last hive on the ridge except this one stubborn Combee. Keeps buzzing out into the sleet looking for clover.
+  - You're bound for warmer roads than mine. Could you give it a meadow worth humming over?
+  taken: Keep it busy—a Combee with a job to do forgets the cold altogether.
+  after: The old hives stand empty under frost, so I'm glad one wingbeat made it south.
+  decline: I'll keep a saucer of honey by the hearth for it a little longer, then.
 - id: EW_C03_GIFT_4
   kind: gift
   chapter: 3
@@ -507,12 +527,13 @@ events:
   - 17
   species: DELIBIRD
   name: Mill Quay Porter
-  sprite: NPC 24
+  sprite: trainer_HARPOONER
   intro:
-  - This Delibird sneaks onto every boat that leaves the quay. It's trying to go somewhere.
-  - I don't know where. Maybe you'll find out. Take it along?
-  taken: It'll give you presents sometimes. Most of them are rocks.
-  after: The boats leave on time now.
+  - This Delibird stows away on every timber barge out of Mill Quay. Drag it off the gangplank and it's back in the hold before the rope clears.
+  - Clearly it wants a wider voyage than hauling logs to Ebbmouth. Take a born deckhand?
+  taken: It'll hand you mystery parcels from its tail—nine times out of ten it's a pebble, tenth time it's a treat.
+  after: Barges cast off right on the bell now. Dockhands still check the rigging out of habit.
+  decline: Right, back to checking the flour barrels for red feathers.
 - id: EW_C03_GIFT_5
   kind: gift
   chapter: 3
@@ -523,12 +544,13 @@ events:
   - 7
   species: PIDGEY
   name: Fernveil Genin
-  sprite: NPC 13
+  sprite: trainer_BLACKBELT
   intro:
-  - Master Renzo says my Pidgey is too loud for a ninja. Every time I sneak, it calls out to warn me.
-  - It wants a Trainer who isn't sneaking. Will you take it?
-  taken: Let it call out. It's trying to help.
-  after: I sneak better now. I miss being warned, though.
+  - Master Renzo says stealth is silence, which is awkward because my Pidgey screeches a warning the instant I step on a dry twig.
+  - Terrible shinobi, brilliant lookout. Think you could use a bird that hates sneaking?
+  taken: Let it call out loud and clear—it's only trying to keep your back clean.
+  after: Passed my shadow-step exam yesterday, though I half-expected a loud coo to ruin it.
+  decline: Back to failing silent-footwork drills together, I suppose.
 - id: EW_C03_GIFT_6
   kind: gift
   chapter: 3
@@ -539,12 +561,13 @@ events:
   - 19
   species: FINNEON
   name: Ebbmouth Fisher
-  sprite: NPC 02
+  sprite: trainer_FISHERMAN
   intro:
-  - This Finneon swims round my boat every night. Its fins glow, and the fish come up to see.
-  - I'd rather it shine for someone with a longer journey. Take it?
-  taken: At night, let it out near water. You'll see why I kept it.
-  after: The nights are darker on the water now.
+  - Every frost-clear night on Ebbmouth water, this Finneon traces lantern-rings round my hull till the whole cove shimmers blue.
+  - Too much grace for an old herring skiff. Take it somewhere its fins can light bigger waters?
+  taken: Let it out beside dark water after sunset—you'll forget the chill in your bones.
+  after: The black water looks plain again at midnight. Worth it, if it's swimming farther out.
+  decline: No rush. The tide's dark enough to use its glow another night.
 - id: EW_C03_GIFT_7
   kind: gift
   chapter: 3
@@ -555,12 +578,13 @@ events:
   - 12
   species: PIDOVE
   name: Frostwick Courier
-  sprite: NPC 10
+  sprite: trainer_BIRDKEEPER
   intro:
-  - My Pidove delivers letters across the border, but the cold's getting to it. It needs a southern road.
-  - Would you take it with you? It knows the way back if it ever needs it.
-  taken: It'll always find its way home. That's what Pidove do.
-  after: My letters go by sled now. It's slower.
+  - My Pidove's carried border dispatches through three Frostwick winters, and the sleet's finally biting too hard into its wings.
+  - It deserves a warmer road with a steady Trainer. Will you take it south?
+  taken: No matter how tangled the trail gets, trust its bearings—a Pidove never forgets north.
+  after: Running the post by dog-sled now. Twice as slow, and sled dogs don't coo at the doorstep.
+  decline: Fair enough. I'll warm its roost by the brazier tonight.
 - id: EW_C03_STATIC_1
   kind: static
   chapter: 3
@@ -572,7 +596,7 @@ events:
   species: LEDIAN
   name: ''
   sprite: Followers/LEDIAN
-  look: A Ledian is drifting between the deepwood trunks, glowing faintly. It circles you once, curious.
+  look: A Ledian drifts between mossy deepwood trunks, starlight speckles pulsing softly along its back. It loops closer in a bold, glittering arc.
 - id: EW_C03_STATIC_2
   kind: static
   chapter: 3
@@ -584,7 +608,7 @@ events:
   species: NOCTOWL
   name: ''
   sprite: Followers/NOCTOWL
-  look: A Noctowl is perched on the cliff edge, head turned all the way round to watch you approach.
+  look: A Noctowl grips the windswept cliff rim as snow eddies past its feathers. Its head swivels silently until golden eyes pin you in place.
 - id: EW_C03_STATIC_3
   kind: static
   chapter: 3
@@ -596,7 +620,7 @@ events:
   species: SWOOBAT
   name: ''
   sprite: Followers/SWOOBAT
-  look: A Swoobat hangs from a frosted branch, nose twitching. Its heart-shaped nose glows when you come near.
+  look: A Swoobat hangs from an ice-glazed bough, wings folded tight. Its heart-shaped nose flickers warmly as a low hum vibrates through the frost.
 - id: EW_C03_STATIC_4
   kind: static
   chapter: 3
@@ -608,7 +632,7 @@ events:
   species: PYUKUMUKU
   name: ''
   sprite: Followers/PYUKUMUKU
-  look: A Pyukumuku is lying in a tide pool in the cave. It wobbles indignantly when you get close.
+  look: A Pyukumuku sits plump and immovable in an icy cave pool. When your shadow falls across the rim, it quivers with fierce indignation.
 - id: EW_C03_STATIC_5
   kind: static
   chapter: 3
@@ -620,7 +644,7 @@ events:
   species: WUGTRIO
   name: ''
   sprite: Followers/WUGTRIO
-  look: A Wugtrio is poking its three heads out of the cave floor, one after another, never all at once.
+  look: A Wugtrio pops its three pale heads out of the cavern silt in shifting sequence, watching every step like nervous harbour lookouts.
 - id: EW_C03_TRADE_1
   kind: trade
   chapter: 3
@@ -632,13 +656,13 @@ events:
   species: KRABBY
   wants: SPEAROW
   name: Quay Crabber
-  sprite: NPC 10
+  sprite: trainer_FISHERMAN
   ask:
-  - My Krabby keeps snapping at the customers. A Spearow would keep the gulls off my catch instead.
-  - Have you a Spearow? I'll trade you Krabby.
-  done: Krabby's yours. Keep your fingers clear.
-  after: Not a gull on my catch all week.
-  refuse: Then the gulls win another day.
+  - My Krabby pinches half my buyers before they even pay for their crab pots. A Spearow would chase the pilfering gulls off the quay instead.
+  - Got a Spearow? Swap it for this feisty Krabby and save my fingertips.
+  done: That's a proper sky-guard! Mind Krabby's claws—he shakes hands the hard way.
+  after: Spearow cleared the whole breakwater before breakfast. Not a gull feather in sight!
+  refuse: All right, then the gulls feast and my customers keep hopping.
 - id: EW_C03_TRADE_2
   kind: trade
   chapter: 3
@@ -650,13 +674,13 @@ events:
   species: PIKIPEK
   wants: ORICORIO
   name: Fernveil Academy Student
-  sprite: NPC 26
+  sprite: trainer_LASS
   ask:
-  - My Pikipek pecks the training posts to splinters. Master Renzo says I need a quieter partner—an Oricorio, to dance in the shadows.
-  - If you've an Oricorio, I'll give you Pikipek for it.
-  done: Pikipek's yours. It'll knock on anything. Don't let it near your doors.
-  after: Oricorio dances in the shadows like Master Renzo said.
-  refuse: Then the posts get pecked a bit longer.
+  - My Pikipek drilled every cedar training post at the academy into sawdust. Master Renzo says I need an Oricorio to practice shadow-footwork.
+  - Trade me an Oricorio and this relentless little Pikipek is yours?
+  done: Oh, what grace! Keep Pikipek away from wooden signposts—it treats 'em like personal insults.
+  after: Oricorio matches every foot-feint without a whisper. Even Master Renzo cracked a smile.
+  refuse: Guess I'm buying another cartload of cedar posts, then.
 - id: EW_C03_TRADE_3
   kind: trade
   chapter: 3
@@ -668,13 +692,13 @@ events:
   species: LUVDISC
   wants: WISHIWASHI
   name: Quay Romantic
-  sprite: NPC 05
+  sprite: trainer_SAILOR
   ask:
-  - I've been trying to give my sweetheart a Luvdisc for a year. She wants a Wishiwashi instead—she says they're braver.
-  - Have you a Wishiwashi? I'll trade you my Luvdisc.
-  done: Luvdisc's yours. Give it to someone who'll appreciate it.
-  after: She loves the Wishiwashi. I'm a little jealous of it.
-  refuse: Another year of trying, then.
+  - Tried courting my sweetheart on Mill Quay with a Luvdisc all year. Turns out she wants a Wishiwashi—says small fish with grit win hearts.
+  - Have you a Wishiwashi? I'll trade you this lovelorn Luvdisc in a heartbeat.
+  done: Bless your compass! Pass Luvdisc along to someone who appreciates classic romance.
+  after: She named the Wishiwashi Captain and invited me to supper. I'm only slightly jealous of the fish.
+  refuse: Back to leaning dramatically against the mooring posts, then.
 - id: EW_C03_TRADE_4
   kind: trade
   chapter: 3
@@ -686,13 +710,13 @@ events:
   species: SQUAWKABILLY
   wants: WEEDLE
   name: Frostwick Trader
-  sprite: NPC 27
+  sprite: trainer_SIDE_CARTER
   ask:
-  - My Squawkabilly learned every rude word in the border taverns. My mother wants it gone.
-  - I'll trade it for a Weedle—quiet, and they don't swear.
-  done: Squawkabilly's yours. Don't take it anywhere polite.
-  after: Weedle hasn't said a single rude word.
-  refuse: My mother will be disappointed.
+  - My Squawkabilly learned every tavern swear in Frostwick, and Mother's threatening to disown us both. A Weedle at least keeps quiet.
+  - Got a Weedle on you? Trade it for this loudmouth Squawkabilly before supper?
+  done: Peace at the dinner table! Whatever you do, don't let Squawkabilly near a solemn ceremony.
+  after: Weedle munches mulberry leaves in total silence. Mother finally lowered the broom.
+  refuse: My mother's going to start putting soap in the birdseed.
 - id: EW_C03_EGG_1
   kind: egg
   chapter: 3
@@ -703,12 +727,13 @@ events:
   - 51
   species: PSYDUCK
   name: Ebbmouth Child
-  sprite: NPC 08
+  sprite: trainer_TUBER_F
   intro:
-  - We found an Egg in the reeds by the river. Gran says it's a Psyduck Egg because it's giving her a headache.
-  - Gran won't let me keep it. Will you take it?
-  taken: When it hatches, tell it Ebbmouth says hello.
-  after: Gran's headache went away. She says thank you.
+  - Found this Egg tucked in the Ebbmouth river reeds! Gran swears it's a Psyduck Egg because it's been giving her a dull throb behind the eyes.
+  - She won't let me keep it by the stove. Will you carry it till it pops?
+  taken: Tell it hello from Ebbmouth when it hatches—and maybe pack a mild tea!
+  after: Gran's head cleared the minute you left the quay. She even baked scones to celebrate!
+  decline: Okay... I'll hide it under my raincoat till Gran's headache clears.
 - id: EW_C03_EGG_2
   kind: egg
   chapter: 3
@@ -719,12 +744,13 @@ events:
   - 32
   species: SURSKIT
   name: Rimewood Trapper
-  sprite: NPC 09
+  sprite: trainer_CAMPER
   intro:
-  - I found this Egg in a frozen pond. A Surskit Egg, I think—it was sitting right on the ice.
-  - It'll want a warm pond. Take it south?
-  taken: Let it skate on puddles. It'll be happy.
-  after: I still check the pond. Nothing else has laid there.
+  - Spotted this Surskit Egg resting smack on the ice of a frozen Rimewood tarn. Tough little shell, though it belongs nowhere near sleet.
+  - Take it somewhere the puddles aren't frozen solid?
+  taken: First rain-puddle you pass after it hatches, watch it skate—pure joy on four pins.
+  after: Checked the tarn at daybreak. Just frost and quiet—glad that Egg got a warmer start.
+  decline: I'll keep it wrapped in my spare wool scarf till you're ready.
 - id: EW_C04_GIFT_1
   kind: gift
   chapter: 4
@@ -735,12 +761,13 @@ events:
   - 22
   species: BLITZLE
   name: Council Messenger
-  sprite: NPC 06
+  sprite: trainer_COOLTRAINER_M
   intro:
-  - This Blitzle runs the council's urgent messages, but it's faster than any of the councillors can write.
-  - It's wasted here. Take it where it can run?
-  taken: Let it run. It'll be miserable if it can't.
-  after: The messages are slower now, but the councillors are less flustered.
+  - This Blitzle runs urgent dispatches across Council Ward, except it laps the hall before the councillors finish arguing over a comma.
+  - It's burning through grid-tiles from sheer boredom. Give it a real horizon to gallop?
+  taken: Let it stretch its legs on open road—cooped-up Blitzle spark the floorboards.
+  after: Memos arrive ten minutes later now, and somehow nobody's hair is standing on end.
+  decline: Right, back to pacing the marble lobby at forty miles an hour.
 - id: EW_C05_GIFT_1
   kind: gift
   chapter: 5
@@ -751,12 +778,13 @@ events:
   - 6
   species: SANDSHREW
   name: Aquifer Digger
-  sprite: NPC 01
+  sprite: trainer_WELL_KEEPER
   intro:
-  - This Sandshrew keeps digging into the aquifer channels and flooding the quarter.
-  - We've given up fixing the walls. Take it somewhere drier?
-  taken: Let it dig in sand, not walls.
-  after: The channels hold now. The walls thank you.
+  - This Sandshrew keeps burrowing straight through the Aquifer Quarter's mortar and turning our side-alleys into surprise wading pools.
+  - We're out of lime plaster and patience. Take this enthusiastic digger somewhere with sand to spare?
+  taken: Point it at dunes, not cistern walls—it takes pride in a clean tunnel.
+  after: Not a single leak in the east channel all week. My masonry finally dried.
+  decline: Splendid. Somebody hand me another bucket before the cellar floats away.
 - id: EW_C05_GIFT_2
   kind: gift
   chapter: 5
@@ -767,12 +795,13 @@ events:
   - 19
   species: SMOOCHUM
   name: Sandgate Guard
-  sprite: NPC 05
+  sprite: trainer_WARDGUARD
   intro:
-  - This Smoochum kisses every traveller at the Sandgate. They all leave smiling.
-  - But it's distracting the guards. Will you take it with you?
-  taken: It means well. Mostly.
-  after: Fewer smiles at the Sandgate now.
+  - This Smoochum sneaks down to the Sandgate checkpoint and plants a frosty kiss on every caravan driver who rolls through.
+  - Folk love it, sure, except nobody's presenting their manifest straight. Will you take our little distraction?
+  taken: Don't flinch when it leans in—that's just how it sizes up new friends.
+  after: The gate line moves twice as fast now, though the drivers look twice as grumpy.
+  decline: Back to explaining to the Captain why every merchant leaves giggling.
 - id: EW_C05_GIFT_3
   kind: gift
   chapter: 5
@@ -783,12 +812,13 @@ events:
   - 27
   species: CHEWTLE
   name: Palace Gardener
-  sprite: NPC 28
+  sprite: trainer_AROMALADY
   intro:
-  - This Chewtle bit off half the Elector's prize roses. The Elector wants it banished.
-  - I'd rather it go to a Trainer than to the desert. Will you take it?
-  taken: Keep it away from roses. Keep it away from anything, really.
-  after: The roses are growing back. The Elector is calmer.
+  - This Chewtle chomped the Elector's prize amber roses down to thorny stumps, and the steward's already drafting an exile warrant.
+  - I'd rather hand it to a real Trainer than watch it tossed past the dunes. Take the little snapper?
+  taken: Keep fingers, sleeves, and priceless palace flora well clear of its jaws.
+  after: Fresh rosebuds are peeking out on the terrace, and the steward's blood pressure finally dropped.
+  decline: Hurry if you change your mind—the steward's sharpening his quill.
 - id: EW_C05_STATIC_1
   kind: static
   chapter: 5
@@ -800,7 +830,7 @@ events:
   species: ACCELGOR
   name: ''
   sprite: Followers/ACCELGOR
-  look: An Accelgor darts between the stones of the Highwold, so quick you only catch it when it stops.
+  look: An Accelgor flickers between Highwold boulders like a torn strip of banner in a gale. It freezes mid-stride, dares you to blink.
 - id: EW_C05_STATIC_2
   kind: static
   chapter: 5
@@ -812,7 +842,7 @@ events:
   species: SUNFLORA
   name: ''
   sprite: Followers/SUNFLORA
-  look: A Sunflora is basking in a shaft of light in the tunnel, turning its face to follow it.
+  look: A Sunflora basks motionless in a lone skylight shaft inside the humming tunnel, petals tilted upward like a stubborn summer memory.
 - id: EW_C05_STATIC_3
   kind: static
   chapter: 5
@@ -824,7 +854,7 @@ events:
   species: CLAYDOL
   name: ''
   sprite: Followers/CLAYDOL
-  look: A Claydol is floating beside the mainline track, spinning slowly, every eye on you at once.
+  look: A Claydol hovers beside the iron mainline rails in slow, hypnotic rotation. Every ringed eye around its clay crown opens onto you.
 - id: EW_C05_TRADE_1
   kind: trade
   chapter: 5
@@ -836,13 +866,13 @@ events:
   species: CLAUNCHER
   wants: TOXEL
   name: Bazaar Trader
-  sprite: NPC 18
+  sprite: trainer_MOON_BROKER
   ask:
-  - My Clauncher's water jets keep knocking the pots off my stall. I'd rather a Toxel—small, and it zaps pickpockets.
-  - Have you a Toxel? Clauncher's yours for it.
-  done: Clauncher's yours. Aim it away from pottery.
-  after: Not one pickpocket since Toxel came.
-  refuse: My pots and I will suffer, then.
+  - My Clauncher's water jets keep blasting glazed Duneholt amphorae clean off my awning. A Toxel would stay small and shock nimble fingers instead.
+  - Got a Toxel in your belt? I'll trade you this sharp-shooting Clauncher right here.
+  done: Deal sealed in desert sun! Aim Clauncher away from anything breakable—or expensive.
+  after: Toxel curled up by the cashbox and zapped two pickpockets before noon. Worth its weight in salt!
+  refuse: Another dozen clay jugs doomed to the wet cobbles, then.
 - id: EW_C05_TRADE_2
   kind: trade
   chapter: 5
@@ -854,13 +884,13 @@ events:
   species: CUTIEFLY
   wants: FOMANTIS
   name: Copperdune Florist
-  sprite: NPC 22
+  sprite: trainer_AROMALADY
   ask:
-  - My Cutiefly keeps flying off with my pollen. A Fomantis would guard the flowers instead.
-  - Have you a Fomantis? I'll trade Cutiefly for it.
-  done: Cutiefly's yours. It'll find flowers wherever you go.
-  after: Fomantis keeps the pollen thieves away.
-  refuse: Then my pollen keeps vanishing.
+  - My Cutiefly raids my Copperdune blossom trays faster than I can tie bouquets. A Fomantis would stand sentry among the stems instead.
+  - Have you a Fomantis? I'll gladly swap you my breezy little Cutiefly.
+  done: Oh, what crisp little sickles! Cutiefly's yours—watch it sniff out every wildflower for miles.
+  after: Fomantis naps right in the display bed and snaps at every thieving bug. Best guard in Copperdune.
+  refuse: Back to defending the marigold bins with a paper fan, then.
 - id: EW_C06_GIFT_1
   kind: gift
   chapter: 6
@@ -873,10 +903,11 @@ events:
   name: Charwell Cook
   sprite: NPC 07
   intro:
-  - This Farfetch'd keeps bringing me leeks. I didn't ask. I don't cook with leeks.
-  - It's proud of them, though. Take it to someone who'll appreciate it?
-  taken: Praise its leek. It matters to it.
-  after: No more leeks. My soups are worse for it.
+  - This Farfetch'd marches into my Charwell kitchen at dawn with a fresh leek and glares until I praise the stalks. I bake oatcakes—not leek soup!
+  - It's far too proud a knight to waste on my hearth. Will you give it a proper field?
+  taken: Compliment the leek early and often. Half its fighting spirit lives in that stalk.
+  after: No more unsolicited leeks on my chopping block. Tried leek broth once out of nostalgia—wasn't bad.
+  decline: Fine—I'll just keep pretending to inspect vegetables every morning at six.
 - id: EW_C06_GIFT_2
   kind: gift
   chapter: 6
@@ -887,12 +918,13 @@ events:
   - 9
   species: ODDISH
   name: Mirefen Bog-Warden
-  sprite: NPC 18
+  sprite: trainer_WELL_KEEPER
   intro:
-  - This Oddish plants itself in the bog every night and soaks up the muck.
-  - It's doing us a favour, but the bog's too much for one Oddish. Take it somewhere greener?
-  taken: Let it plant itself at night. It's how it rests.
-  after: The bog's still mucky. Oddish was right to leave.
+  - This tough little Oddish roots itself in the Mirefen silt every midnight and drinks the foulest bog-water clean like it's spring dew.
+  - It's got the grit of ten sump-wardens, but one small bulb shouldn't shoulder a whole swamp. Take it somewhere green?
+  taken: Let it tuck into decent soil after dark—it's earned a cleaner pillow than Mirefen mud.
+  after: The bog smells just as sour, which means Oddish is probably snoring in sweet clover right now.
+  decline: Suit yourself. Plenty more muck left for it to wrestle down here.
 - id: EW_C06_STATIC_1
   kind: static
   chapter: 6
@@ -904,7 +936,7 @@ events:
   species: DRIFBLIM
   name: ''
   sprite: Followers/DRIFBLIM
-  look: A Drifblim drifts down the gutterfall, swaying gently. It reaches out a ribbon arm towards you.
+  look: A Drifblim bobs down the mist of the Gutterfall like a stray festival lantern. A ribbon-thin arm drifts out toward your sleeve.
 - id: EW_C06_STATIC_2
   kind: static
   chapter: 6
@@ -916,7 +948,7 @@ events:
   species: FLYGON
   name: ''
   sprite: Followers/FLYGON
-  look: A Flygon is resting on the top of the Kneeling Stones, wings humming softly. It hasn't seen you yet.
+  look: A Flygon rests atop the sunlit Kneeling Stones, red-rimmed wings humming a low desert chord. It lifts its head cleanly at your approach.
 - id: EW_C06_TRADE_1
   kind: trade
   chapter: 6
@@ -928,13 +960,13 @@ events:
   species: ELECTRIKE
   wants: SNUBBULL
   name: Mirefen Tinker
-  sprite: NPC 04
+  sprite: trainer_ENGINEER
   ask:
-  - My Electrike keeps sparking near my fuel cans. A Snubbull would make a better guard dog.
-  - Trade you Electrike for a Snubbull?
-  done: Electrike's yours. Keep it away from anything that burns.
-  after: Snubbull scares off every thief.
-  refuse: Then I'll keep the fuel well away.
+  - My Electrike throws blue sparks beside my lamp-oil drums—one sneeze from redecorating Mirefen. A Snubbull guards without fireworks.
+  - Got a Snubbull to trade? Take this livewire Electrike before I lose my eyebrows.
+  done: My insurance rates just dropped in half! Keep Electrike clear of dry tinder and fuel cans.
+  after: Snubbull sits on the oil crate scowling at sump-rats. Not a spark or a thief all week.
+  refuse: Great. Back to storing lamp oil in the puddle outside.
 - id: EW_C06_TRADE_2
   kind: trade
   chapter: 6
@@ -946,13 +978,13 @@ events:
   species: MINCCINO
   wants: PETILIL
   name: Charwell Herbwife
-  sprite: NPC 05
+  sprite: trainer_AROMALADY
   ask:
-  - My Minccino sweeps my whole hut every morning. Wonderful, but it sweeps my herbs away too.
-  - A Petilil would grow herbs instead. Trade me one?
-  done: Minccino's yours. Your floors will be spotless.
-  after: Petilil grows my herbs better than I ever could.
-  refuse: Then I'll keep finding herbs in the dustpan.
+  - My Minccino dusts my Charwell hut so fiercely it sweeps my dried yarrow straight out the door. A Petilil would actually help the garden grow.
+  - Trade me a Petilil and this spotless Minccino is all yours?
+  done: Oh, what a sweet little leaf-crown! Your camp kit's about to be cleaner than a palace hall.
+  after: Petilil coaxed three stubborn herb beds into bloom overnight. Worth a little dust on the rafters!
+  refuse: Right, back to rescuing chamomile leaves from the dustpan.
 - id: EW_C07_GIFT_1
   kind: gift
   chapter: 7
@@ -963,12 +995,13 @@ events:
   - 25
   species: KLINK
   name: Slag Ward Smith
-  sprite: NPC 13
+  sprite: trainer_FOREMAN
   intro:
-  - This Klink got into my workshop and wedged itself in the bellows. I didn't have the heart to scrap it.
-  - It wants to turn something bigger than a bellows. Take it?
-  taken: Keep it oiled. It squeaks when it's sad.
-  after: The bellows work fine. Too fine. I miss the squeak.
+  - This Klink wedged itself into my Slag Ward bellows and spun the blast hot enough to melt my tongs. Couldn't bear to scrap the cheeky thing.
+  - It wants bigger machinery to turn than my little hearth. Give it a real battle-field?
+  taken: Drop a bit of forge-oil on its teeth now and then—it squeaks loud when it feels ignored.
+  after: The hearth runs steady as clockwork now. Too quiet, honestly—miss that stubborn metallic grin.
+  decline: Fair enough! Back to listening to my bellows clank in two-part harmony.
 - id: EW_C07_GIFT_2
   kind: gift
   chapter: 7
@@ -979,12 +1012,13 @@ events:
   - 29
   species: RUFFLET
   name: Scaldwater Bather
-  sprite: NPC 25
+  sprite: trainer_SWIMMER_M
   intro:
-  - This Rufflet fell into the hot springs and nearly cooked. I fished it out and it's followed me ever since.
-  - It needs a Trainer who'll let it fly. Will you?
-  taken: It'll take on anything. Even things it shouldn't.
-  after: The springs are quiet. I keep looking for feathers.
+  - Fished this Rufflet from the Scaldwater vents before it turned into roast fowl. Dry-eyed, puffed up, and eager to fight the steam itself.
+  - It's followed my sandals ever since, hunting for a proper sky. Want a fearless little scrapper?
+  taken: Point it at giants if you like—it doesn't believe in backing down anyway.
+  after: Steam's peaceful again. Keep spotting loose feathers on the boardwalk and grinning.
+  decline: All right, little hothead—stay off the boiling stones till you learn better.
 - id: EW_C07_GIFT_3
   kind: gift
   chapter: 7
@@ -995,12 +1029,13 @@ events:
   - 14
   species: MANTYKE
   name: Caldera Gate Sentry
-  sprite: NPC 18
+  sprite: trainer_ASHKAAR_SOLDIER_M
   intro:
-  - This Mantyke came up the hot river from the sea and got stuck in the caldera pools.
-  - It needs cold water. Take it back to the sea for me?
-  taken: Get it to water soon. It's been patient.
-  after: The caldera pools are empty again. Good.
+  - This Mantyke rode a freak uprush from the coast and got stuck in Caldera Gate's warm run-off. Built for cold waves, not Ashkaar soot.
+  - I can't leave post to haul it sea-ward. Will you carry it back to clean water?
+  taken: Get it into crisp surf soon—it's waited through Ashkaar heat without one complaint.
+  after: The gate basin's back to plain cinder-water. Feels good knowing that glider's back in open tide.
+  decline: I'll keep splashing cool bucket-water over its tank till you're ready.
 - id: EW_C07_STATIC_1
   kind: static
   chapter: 7
@@ -1012,7 +1047,7 @@ events:
   species: HONCHKROW
   name: ''
   sprite: Followers/HONCHKROW
-  look: A Honchkrow is perched on a stalagmite, surrounded by stolen trinkets. It caws as if you owe it something.
+  look: A Honchkrow lords over a stalagmite heap of tarnished coins and buttons. It caws down at you as if collecting back-taxes on the cavern.
 - id: EW_C07_STATIC_2
   kind: static
   chapter: 7
@@ -1024,7 +1059,7 @@ events:
   species: SWANNA
   name: ''
   sprite: Followers/SWANNA
-  look: A Swanna is floating on the underground lake, perfectly white in the gloom.
+  look: A Swanna glides across the ink-black subterranean lake, impossibly white against the miasma. Ripples fan out as it turns to meet your gaze.
 - id: EW_C07_STATIC_3
   kind: static
   chapter: 7
@@ -1036,7 +1071,7 @@ events:
   species: SALAZZLE
   name: ''
   sprite: Followers/SALAZZLE
-  look: A Salazzle is lounging on a warm rock by the walk, its tail flicking sparks into the leeches.
+  look: A Salazzle lounges along a warm basalt shelf above the walk, lazily flicking violet sparks down at the bog-leeches below.
 - id: EW_C07_TRADE_1
   kind: trade
   chapter: 7
@@ -1048,13 +1083,13 @@ events:
   species: TYMPOLE
   wants: MINIOR
   name: Dragon Roost Keeper
-  sprite: NPC 25
+  sprite: trainer_WYRM_RIDER
   ask:
-  - My Tympole keeps singing to the dragons at night. They don't sleep. Nobody sleeps.
-  - A Minior would glow quietly instead. Trade me one for Tympole?
-  done: Tympole's yours. Let it sing somewhere with fewer dragons.
-  after: Minior glows, the dragons sleep. Perfect.
-  refuse: Then the dragons and I stay awake.
+  - My Tympole serenades the Pyre Keep wyrms at two in the morning. Cranky dragons scorch the thatch! A Minior would just glow quiet.
+  - Got a Minior? Swap it for this midnight choirboy before the roost mutinies!
+  done: Silence at last! Let Tympole sing somewhere that doesn't breathe fire back.
+  after: Minior floats over the stalls like a quiet ember-star. Even the crankiest wyrms sleep straight through.
+  refuse: Great—another night of lullabies answered by roaring flamethrowers.
 - id: EW_C07_TRADE_2
   kind: trade
   chapter: 7
@@ -1066,13 +1101,13 @@ events:
   species: TYNAMO
   wants: PANSEAR
   name: Rampart Watch
-  sprite: NPC 10
+  sprite: trainer_ASHKAAR_SOLDIER_F
   ask:
-  - My Tynamo powers my lantern, but it keeps zapping the soldiers on patrol.
-  - A Pansear would light the lantern without the shocks. Trade me?
-  done: Tynamo's yours. Mind the zaps.
-  after: The soldiers don't scream any more. Morale is up.
-  refuse: Then the soldiers keep getting zapped.
+  - My Tynamo runs my rampart lamp fine, except it zaps passing sentries for sport. A Pansear would keep the wick lit without shrieking.
+  - Trade me a Pansear and this mischievous Tynamo is yours?
+  done: Proper flame, zero static! Watch your armour buckles around Tynamo—it aims for brass.
+  after: The rampart lamp stays lit and the patrol stopped swearing at me. Morale's never been higher!
+  refuse: Fine, let the night watch keep jumping three feet in the air.
 - id: EW_C07_TRADE_3
   kind: trade
   chapter: 7
@@ -1084,13 +1119,13 @@ events:
   species: VANILLITE
   wants: PASSIMIAN
   name: Forge Apprentice
-  sprite: NPC 28
+  sprite: trainer_FOREMAN
   ask:
-  - My Vanillite keeps melting in the forge heat. It's miserable and dripping.
-  - A Passimian would help me carry ore instead. Trade me one for Vanillite?
-  done: Vanillite's yours. Take it somewhere cold, please.
-  after: Passimian carries twice what I can.
-  refuse: Then poor Vanillite keeps dripping.
+  - Brought my Vanillite to the Forge Terraces like a fool—poor scoop's melting by the anvil. A Passimian would haul iron blooms instead.
+  - Got a Passimian? Trade it and get this poor Vanillite out of the furnace!
+  done: Ha! Now THOSE are ore-hauling shoulders! Take Vanillite somewhere crisp and breezy, yeah?
+  after: Passimian tosses pig-iron across the terrace like berries. Master finally stopped yelling at me!
+  refuse: Hold on, little icicle—I'll fan you with the leather apron a bit longer.
 - id: EW_C08_GIFT_1
   kind: gift
   chapter: 8
@@ -1101,12 +1136,13 @@ events:
   - 22
   species: WHISMUR
   name: Glasswake Glassblower
-  sprite: NPC 12
+  sprite: trainer_FOREMAN
   intro:
-  - This Whismur sits by my furnace and screams every time a pane cracks. Which is often.
-  - My nerves can't take it. Will you take it?
-  taken: It's only loud when it's scared. Don't scare it.
-  after: My panes still crack. At least it's quiet.
+  - This Whismur perches by my Glasswake kiln and lets out a shriek every time a pane cracks—which cracks three more panes. Vicious cycle.
+  - My ears are ringing like anvil bells. Please give this loud little critic a quieter trade?
+  taken: Keep your voice steady around it—it only screams when something startles it first.
+  after: Lost two stained panes yesterday and didn't lose my hearing over 'em. Progress.
+  decline: Right—where'd I put those wax earplugs?
 - id: EW_C08_GIFT_2
   kind: gift
   chapter: 8
@@ -1117,12 +1153,13 @@ events:
   - 23
   species: WIMPOD
   name: Ironreach Miner
-  sprite: NPC 11
+  sprite: trainer_HIKER
   intro:
-  - This Wimpod keeps scuttling off with my tools. It's not stealing, it just likes shiny things.
-  - It'll grow into something tough. Take it with you?
-  taken: It runs away from fights. Give it time.
-  after: My tools stay where I put them. Boring.
+  - This Wimpod scuttles off with every copper chisel I set down in Ironreach. Not mean, mind—just hoards anything with a polish on it.
+  - Folk laugh at 'em till they evolve into monsters. Want a nervous little scrap with huge promise?
+  taken: Don't scold it when it bolts from a tough fight—stick with it and watch what hatches out of that shell.
+  after: My chisels stay right where I drop 'em now. Ironreach feels weirdly orderly.
+  decline: Fair enough. Better tie my pry-bar to my belt then.
 - id: EW_C08_GIFT_3
   kind: gift
   chapter: 8
@@ -1133,12 +1170,13 @@ events:
   - 24
   species: BELLSPROUT
   name: Ironreach Gardener
-  sprite: NPC 10
+  sprite: trainer_AROMALADY
   intro:
-  - I tried to grow a garden in Ironreach. Only this Bellsprout survived the smoke.
-  - It deserves fresh air. Will you take it?
-  taken: Give it sun. It's had none.
-  after: The garden's gone. I'm glad Bellsprout isn't.
+  - Tried coaxing a window-box garden to grow through Ironreach's smelter-smoke. Every stem withered except this one stubborn Bellsprout.
+  - It fought too hard to spend its life choking on soot. Take it somewhere the sky's actually blue?
+  taken: Let it soak up real sunlight—it's never seen noon without a coal cloud over it.
+  after: Packed away the empty planter boxes. Knowing Bellsprout got clean air is harvest enough.
+  decline: I'll keep misting its leaves with rain-barrel water till you're ready.
 - id: EW_C08_GIFT_4
   kind: gift
   chapter: 8
@@ -1149,12 +1187,13 @@ events:
   - 6
   species: CUBONE
   name: Glasswake Orphan-Keeper
-  sprite: NPC 18
+  sprite: trainer_CHANNELER
   intro:
-  - This Cubone wandered into Glasswake alone. It wears its mother's skull and won't take it off.
-  - It needs someone to look after it. Will you?
-  taken: Be kind to it. It's been through a lot.
-  after: I think about that little Cubone every day.
+  - This little Cubone staggered off the glass dunes alone, clutching that worn skull like armour against the whole wide desert.
+  - It doesn't need pity—it needs a steady partner who won't walk away. Will you stand by it?
+  taken: Speak softly when the desert wind howls. It's braver than it thinks, just lonely.
+  after: Still glance up the dune road at dusk, picturing that small bone-club marching tall beside you.
+  decline: I'll keep a bowl of warm broth on the stoop till you come back.
 - id: EW_C08_GIFT_5
   kind: gift
   chapter: 8
@@ -1165,12 +1204,13 @@ events:
   - 14
   species: GEODUDE
   name: Glasswake Quarryman
-  sprite: NPC 22
+  sprite: trainer_HIKER
   intro:
-  - This Geodude keeps rolling into my quarry carts. It thinks it's helping.
-  - It'd be more help on the road. Take it?
-  taken: It's stronger than it looks. Which is saying something.
-  after: The carts run smooth now.
+  - This Geodude keeps bowling itself straight into my Glasswake quarry carts to help push—usually straight off the rails.
+  - All muscle, zero steering. Reckon you could aim all that granite enthusiasm on the road?
+  taken: Don't let it nap in your backpack—it's heavier than an anvil and twice as stubborn.
+  after: Carts stay on the iron track now, though my haul-crew misses having a cheering boulder.
+  decline: All right then, back to prying boulders out of the wheel spokes.
 - id: EW_C08_STATIC_1
   kind: static
   chapter: 8
@@ -1182,7 +1222,7 @@ events:
   species: BEWEAR
   name: ''
   sprite: Followers/BEWEAR
-  look: A Bewear is sitting in the Cinderhorn passage, arms open. It looks friendly. Bewear are not friendly.
+  look: A Bewear sits dead-centre in the Cinderhorn tunnel with both plush arms spread wide. Nothing about that eager hug looks survivable.
 - id: EW_C08_STATIC_2
   kind: static
   chapter: 8
@@ -1194,7 +1234,7 @@ events:
   species: MEDICHAM
   name: ''
   sprite: Followers/MEDICHAM
-  look: A Medicham is meditating in the middle of the path, floating a few inches above the ground.
+  look: A Medicham floats cross-legged inches above the scorched stone of the Wyrmtongue, breathing steady against waves of volcanic heat.
 - id: EW_C08_STATIC_3
   kind: static
   chapter: 8
@@ -1206,7 +1246,7 @@ events:
   species: BELLOSSOM
   name: ''
   sprite: Followers/BELLOSSOM
-  look: A Bellossom is dancing on the ore-bridge rail, petals swaying in the hot wind from below.
+  look: A Bellossom twirls fearlessly along the Ironway ore-bridge railing, bright petals catching the hot updraft from the ravine below.
 - id: EW_C08_STATIC_4
   kind: static
   chapter: 8
@@ -1218,7 +1258,7 @@ events:
   species: SIRFETCHD
   name: ''
   sprite: Followers/SIRFETCHD
-  look: A Sirfetch'd stands on the ash road with its leek raised like a lance. It's waiting for a worthy challenger.
+  look: A Sirfetch'd stands straight-backed on the Ashmarch road, leek tilted like a cavalry lance. Its fierce gaze measures your resolve.
 - id: EW_C08_STATIC_5
   kind: static
   chapter: 8
@@ -1230,7 +1270,7 @@ events:
   species: CAMERUPT
   name: ''
   sprite: Followers/CAMERUPT
-  look: A Camerupt is dozing in a hollow of warm ash, smoke rising from its humps.
+  look: A Camerupt dozes in a cradle of warm volcanic ash, twin humps venting lazy curls of cinder. One heavy eyelid cracks open at your step.
 - id: EW_C08_TRADE_1
   kind: trade
   chapter: 8
@@ -1242,13 +1282,13 @@ events:
   species: EKANS
   wants: CARNIVINE
   name: Ironreach Peddler
-  sprite: NPC 07
+  sprite: trainer_SUMP_BARON
   ask:
-  - My Ekans keeps scaring customers away from my stall. A Carnivine would at least eat the flies.
-  - Trade me a Carnivine for Ekans?
-  done: Ekans is yours. It's gentler than it looks.
-  after: Carnivine has eaten every fly in Ironreach.
-  refuse: Then the flies stay. So do the customers' screams.
+  - My Ekans coils on my Ironreach counter and sends half my buyers bolting down the lane. A Carnivine would at least swallow the sump-flies.
+  - Bring me a Carnivine and I'll swap you this misunderstood Ekans right now.
+  done: Now that's pest control with bite! Treat Ekans fair—it's all hiss and soft belly.
+  after: Carnivine snapped up every fly in three blocks. Folk actually stop to haggle now!
+  refuse: Fine, let the flies dine free and the customers keep sprinting.
 - id: EW_C08_TRADE_2
   kind: trade
   chapter: 8
@@ -1260,13 +1300,13 @@ events:
   species: GOLETT
   wants: DRUDDIGON
   name: Ashwood Hermit
-  sprite: NPC 19
+  sprite: trainer_RUINMANIAC
   ask:
-  - My Golett guards my hut, but it stands there for days without moving. I want something that moves.
-  - A Druddigon, maybe. Trade me one for Golett?
-  done: Golett's yours. It'll stand guard for you forever.
-  after: Druddigon moves. A lot. Maybe too much.
-  refuse: Then Golett and I stand still a while longer.
+  - My Golett stands sentry by my Ashwood shack five days straight without blinking—makes me feel like stone. I want a lively Druddigon.
+  - Got a Druddigon? Trade it for this tireless ancient Golett?
+  done: Ha! Look at those jagged wings! Golett's yours—it'll guard your camp till the stars go cold.
+  after: Druddigon knocks over my kettle twice a day. Loud, clumsy, and worth every dent.
+  refuse: Guess Golett and I will keep our staring contest going a while longer.
 - id: EW_C08_TRADE_3
   kind: trade
   chapter: 8
@@ -1278,13 +1318,13 @@ events:
   species: KLAWF
   wants: SAWK
   name: Barrens Prospector
-  sprite: NPC 03
+  sprite: trainer_HIKER
   ask:
-  - My Klawf clings to the cliffs and won't come down to help me dig.
-  - A Sawk would dig with me instead. Trade me one for Klawf?
-  done: Klawf's yours. Look up when you walk under cliffs.
-  after: Sawk digs like nobody's business.
-  refuse: Then I'll keep digging alone.
+  - My Klawf hangs upside down off the Cinderglass ledges glaring at lizards instead of helping me chip ore. A Sawk would split rock like butter.
+  - Got a Sawk to trade? This stubborn cliff-crab is all yours.
+  done: Look at that chop—clean through quartz! Keep an eye overhead around Klawf, it loves ceilings.
+  after: Sawk cleared three veins before lunch. My blisters finally got a holiday!
+  refuse: Back to swinging a rusty pick by myself under the glass sun, then.
 - id: EW_C08_TRADE_4
   kind: trade
   chapter: 8
@@ -1296,13 +1336,13 @@ events:
   species: APPLIN
   wants: CAPSAKID
   name: Ironway Signalman
-  sprite: NPC 24
+  sprite: trainer_ENGINEER
   ask:
-  - My Applin rolls off the signal box every time a train goes past. I spend all day catching it.
-  - A Capsakid wouldn't roll. Trade me one for Applin?
-  done: Applin's yours. Keep it off high places.
-  after: Capsakid stays put. I can do my job again.
-  refuse: Then I'll keep catching apples.
+  - My Applin rolls off the Ironway signal shelf every time an ore-car passes—spent half my shift diving for fruit. A Capsakid has feet!
+  - Trade me a Capsakid and this tumbling little Applin is yours?
+  done: Steady legs at last! Keep Applin off slanted tables unless you like chasing cider.
+  after: Capsakid sits bolted to the signal box like a little pepper-sentinel. Zero missed switches!
+  refuse: Great—here comes the afternoon freight and my daily acrobatic routine.
 - id: EW_C09_GIFT_1
   kind: gift
   chapter: 9
@@ -1313,12 +1353,13 @@ events:
   - 28
   species: KARRABLAST
   name: Glasshouse Keeper
-  sprite: NPC 24
+  sprite: trainer_AROMALADY
   intro:
-  - This Karrablast keeps chewing my orchids. It's after the snails that live in them.
-  - It needs somewhere with more snails. Will you take it?
-  taken: Introduce it to a Shelmet sometime. You'll see something.
-  after: My orchids are safe. The snails are smug.
+  - This Karrablast keeps nipping the stems off my prize Verdance orchids, hunting the tiny snails tucked inside the petals.
+  - All chivalry and appetite, zero respect for botany. Take this eager little beetle off the glasshouse beds?
+  taken: If you ever cross paths with a Shelmet, let those two trade notes—you'll see magic.
+  after: The orchids bloomed unscathed, and the snails look ridiculously pleased with themselves.
+  decline: Back to guarding the vanilla vines with a watering can, then.
 - id: EW_C09_STATIC_1
   kind: static
   chapter: 9
@@ -1330,7 +1371,7 @@ events:
   species: ESCAVALIER
   name: ''
   sprite: Followers/ESCAVALIER
-  look: An Escavalier stands among the roots, armour gleaming. It lowers its lances as you come near.
+  look: An Escavalier holds rigid watch amid the tangled Rootdeep arches, burnished steel gleaming in the dusk. It levels twin lances at your chest.
 - id: EW_C10_GIFT_1
   kind: gift
   chapter: 10
@@ -1341,12 +1382,13 @@ events:
   - 44
   species: MILTANK
   name: Snowbriar Dairy Farmer
-  sprite: NPC 29
+  sprite: trainer_POKEMONBREEDER
   intro:
-  - My Miltank gives the best milk in the north, but the winters are too hard on her now.
-  - Take her somewhere she can graze? She'll keep you fed.
-  taken: Milk her every morning. She likes the routine.
-  after: The barn's cold without her.
+  - My Miltank's poured the richest cream in Snowbriar for six seasons, but these Isenmar frosts are creeping deep into her joints now.
+  - She needs softer pastures and a Trainer who'll keep her moving warm. Will you take her?
+  taken: Keep her on a morning rhythm and she'll keep your whole team standing through any storm.
+  after: The byre feels chillier without her hum, but I know she's better off past the snowline.
+  decline: I'll pile extra straw by her stall till you're ready to take her south.
 - id: EW_C10_GIFT_2
   kind: gift
   chapter: 10
@@ -1357,12 +1399,13 @@ events:
   - 4
   species: CORPHISH
   name: Thane's Harbour Netter
-  sprite: NPC 18
+  sprite: trainer_HARPOONER
   intro:
-  - This Corphish got into my nets and pinched every fish in them.
-  - It's a born fighter. Take it somewhere it can fight something that isn't my catch?
-  taken: It'll pick a fight with anything. Point it the right way.
-  after: My nets come up full again.
+  - Hauled this Corphish out of Thane's Harbour inside a shredded cod net—pinched through hemp rope and three sea-boots before breakfast.
+  - Born scrapper with an Isenmar jaw. Take it somewhere it can pick fights worth winning?
+  taken: Aim it straight and stand clear—it doesn't believe in backing off from bigger claws.
+  after: Nets come up clean again, though the crew misses betting on what Corphish would pinch next.
+  decline: Right, back into the salt-barrel with you before you snip my coat.
 - id: EW_C10_GIFT_3
   kind: gift
   chapter: 10
@@ -1373,12 +1416,13 @@ events:
   - 18
   species: KABUTO
   name: Sled Market Fossil Seller
-  sprite: NPC 14
+  sprite: trainer_SIDE_CARTER
   intro:
-  - Nobody buys fossils in Rimeholt. This one hatched—revived—whatever it did, it's a Kabuto now.
-  - I can't feed it. Will you take it?
-  taken: It's older than the city. Treat it well.
-  after: I sell sleds now. Sleds don't wake up.
+  - Nobody on Sled Market wants old fossils—then this dome cracked open beside my charcoal brazier and out scuttled a live Kabuto!
+  - I sell pine runners, not prehistoric sea-crabs. Please give this ancient stowaway a real Trainer?
+  taken: Those shell-eyes have watched older oceans than ours—treat it with proper respect.
+  after: Sticking strictly to hickory sleds from now on. Hickory never wakes up and clicks at you.
+  decline: Great. Anybody know what an extinct crab eats for supper?
 - id: EW_C10_GIFT_4
   kind: gift
   chapter: 10
@@ -1389,12 +1433,13 @@ events:
   - 11
   species: OMANYTE
   name: Icewall Gate Scholar
-  sprite: NPC 08
+  sprite: trainer_SCIENTIST
   intro:
-  - I thawed this Omanyte out of the gate ice. It's been alive for a very long time.
-  - It should see the world before it's gone. Will you take it?
-  taken: Take it to the sea one day. It's been waiting.
-  after: I'm writing a paper about it. Nobody believes me.
+  - Chipped this Omanyte clean out of the blue shelf-ice beside Icewall Gate—centuries frozen, and it blinked right up at my lantern.
+  - A relic that stubborn deserves open horizons, not a chilly archive jar. Will you take it?
+  taken: Show it open surf when you can—it's waited an ice age to smell salt spray again.
+  after: Drafting my monograph on glacial revival. Half the Lucent council still thinks I made it up!
+  decline: Very well, I'll keep its brine-basin lukewarm till you reconsider.
 - id: EW_C10_GIFT_5
   kind: gift
   chapter: 10
@@ -1405,12 +1450,13 @@ events:
   - 26
   species: QWILFISH
   name: Sinking Quarter Diver
-  sprite: NPC 18
+  sprite: trainer_SWIMMER_M
   intro:
-  - This Qwilfish keeps puffing up in the flooded streets and stinging the people wading through.
-  - It needs open water. Take it?
-  taken: Don't squeeze it. You'll regret it.
-  after: Fewer stings in the Sinking Quarter now.
+  - This Qwilfish keeps puffing up to the size of a keg in the Sinking Quarter's flooded alleys, poking everyone wading past for groceries.
+  - It's cramped and cranky in waist-deep street slush. Take it out to real water?
+  taken: Handle it light—it's got a hair-trigger temper and spines to back it up.
+  after: Folks can wade to the baker without wearing iron greaves now. Small mercies in Rimeholt.
+  decline: Watch your shins on the next alley corner then, friend.
 - id: EW_C10_STATIC_1
   kind: static
   chapter: 10
@@ -1422,7 +1468,7 @@ events:
   species: AMBIPOM
   name: ''
   sprite: Followers/AMBIPOM
-  look: An Ambipom is swinging from branch to branch in the heartwood, hands and tails all busy at once.
+  look: An Ambipom vaults cleanly between ancient heartwood boughs, twin tail-palms drumming bark in rapid rhythm. It drops down grinning.
 - id: EW_C10_STATIC_2
   kind: static
   chapter: 10
@@ -1434,7 +1480,7 @@ events:
   species: ARAQUANID
   name: ''
   sprite: Followers/ARAQUANID
-  look: An Araquanid sits under a frozen bubble of water at the edge of the run, peering out at you.
+  look: An Araquanid rests beneath a frost-rimmed water dome beside the trail. Cool, unblinking eyes track your breath steaming in the air.
 - id: EW_C10_STATIC_3
   kind: static
   chapter: 10
@@ -1446,7 +1492,7 @@ events:
   species: CRAWDAUNT
   name: ''
   sprite: Followers/CRAWDAUNT
-  look: A Crawdaunt is guarding a crack in the pass's ice, claws snapping at anything that comes near.
+  look: A Crawdaunt braces beside a jagged fissure in the pass ice, scarlet claws snapping loud enough to echo off the glacier walls.
 - id: EW_C10_STATIC_4
   kind: static
   chapter: 10
@@ -1458,7 +1504,7 @@ events:
   species: KABUTOPS
   name: ''
   sprite: Followers/KABUTOPS
-  look: A Kabutops stands in the frozen pass, scythes raised. It must have thawed out of the ice.
+  look: A Kabutops stands motionless amid fresh meltwater in Frostfang Pass, scythes poised like an ancient hunter newly freed from the ice.
 - id: EW_C10_TRADE_1
   kind: trade
   chapter: 10
@@ -1470,13 +1516,13 @@ events:
   species: SKRELP
   wants: ZORUA
   name: Bailey Quartermaster
-  sprite: NPC 16
+  sprite: trainer_ISENMAR_OFFICER
   ask:
-  - My Skrelp poisons the water barrels. Not on purpose, but still.
-  - A Zorua would at least entertain the troops. Trade me one for Skrelp?
-  done: Skrelp's yours. Keep it away from drinking water.
-  after: The troops love Zorua. It does impressions of the Thane.
-  refuse: Then the barrels stay poisoned.
+  - My Skrelp keeps drifting into the Whalebone Keep water butts and turning our stew-water bitter. A Zorua would at least boost garrison morale.
+  - Got a Zorua? Swap it for this sneaky little Skrelp and save my cooks.
+  done: Ha! The lads are going to love this trickster! Keep Skrelp clear of your canteen.
+  after: Zorua shifted into the Thane during morning drill. Half the hirdmen saluted before catching on!
+  refuse: Back to boiling kelp tea out of melted snow, then.
 - id: EW_C10_TRADE_2
   kind: trade
   chapter: 10
@@ -1488,13 +1534,13 @@ events:
   species: MAKUHITA
   wants: TAILLOW
   name: Net Row Brawler
-  sprite: NPC 17
+  sprite: trainer_BLACKBELT
   ask:
-  - My Makuhita wants to fight every sailor on the Row. I'm tired of apologising.
-  - A Taillow would just fly about. Trade me?
-  done: Makuhita's yours. Find it someone to fight.
-  after: Taillow's no trouble at all.
-  refuse: Then I'll keep apologising.
+  - My Makuhita challenges every burly harpooner on Net Row to shove-matches. My apology-ale tab is killing me! A Taillow would just soar.
+  - Trade me a Taillow and this eager-fisted Makuhita is all yours?
+  done: Clean wings, zero broken ribs! Point Makuhita at a real opponent—it lives for the bell.
+  after: Taillow perches on the yardarm whistling at sea-hawks. Haven't paid a bar-tab fine all week!
+  refuse: Better go buy another round for the harbour crew, then.
 - id: EW_C10_TRADE_3
   kind: trade
   chapter: 10
@@ -1506,13 +1552,13 @@ events:
   species: NIDORANfE
   wants: ZIGZAGOON
   name: Net Row Breeder
-  sprite: NPC 09
+  sprite: trainer_POKEMONBREEDER
   ask:
-  - My Nidoran keeps headbutting the nets. I want a Zigzagoon—they sniff out things the nets miss.
-  - Trade me a Zigzagoon for Nidoran?
-  done: Nidoran's yours. Mind the horn.
-  after: Zigzagoon found three lost anchors already.
-  refuse: Then the nets keep getting headbutted.
+  - My Nidoran keeps ramming the drying nets on Net Row like they're rival bucks. A Zigzagoon would actually sniff out tackle lost in the snowdrifts.
+  - Have you a Zigzagoon? I'll trade you this spirited Nidoran♀ straight away.
+  done: Look at that keen nose! Mind Nidoran's horn—she plays rough till she trusts you.
+  after: Zigzagoon dug three brass grapnels and a silver coin out of the slush before noon!
+  refuse: Right, back to stitching net-holes with numb fingers.
 - id: EW_C10_TRADE_4
   kind: trade
   chapter: 10
@@ -1524,13 +1570,13 @@ events:
   species: NYMBLE
   wants: KLEFKI
   name: Snowbriar Locksmith
-  sprite: NPC 18
+  sprite: trainer_ENGINEER
   ask:
-  - My Nymble jumps through every window in the shop. A Klefki would at least help with the keys.
-  - Trade me a Klefki for Nymble?
-  done: Nymble's yours. Board up your windows.
-  after: Klefki keeps every key in the shop. And some that aren't.
-  refuse: Then my windows keep breaking.
+  - My Nymble springs straight through my Snowbriar shop panes every time a door clicks. A Klefki would at least help me sort brass blanks.
+  - Got a Klefki on you? Swap it for this spring-loaded Nymble before winter blows in!
+  done: Oh, music to a locksmith's ears! Keep Nymble away from glass unless you like drafts.
+  after: Klefki sorted every master key on my board—and added two mysterious ones I've never seen before.
+  refuse: Another sheet of oiled paper over the window frame, then.
 - id: EW_C11_GIFT_1
   kind: gift
   chapter: 11
@@ -1541,12 +1587,13 @@ events:
   - 18
   species: ONIX
   name: Siege Camp Engineer
-  sprite: NPC 24
+  sprite: trainer_ASHKAAR_OFFICER
   intro:
-  - This Onix keeps tunnelling under the camp walls. The commander thinks it's a spy.
-  - It isn't. It's just bored. Take it before they do something about it?
-  taken: Let it dig. It's how it thinks.
-  after: The walls stand. The commander still checks under them.
+  - This Onix keeps boring neat trenches straight under the siege palisade. Quartermaster swears it's sapping for Isenmar—I say it's just restless.
+  - Before someone orders a cannon aimed at it, take this granite tunneller off the front lines?
+  taken: Give it bedrock to chew on—an Onix thinks best when it's moving earth.
+  after: The earthworks stopped sinking, though the watch still stamps their boots checking for tunnels.
+  decline: Don't wait too long; the quartermaster's already measuring black powder.
 - id: EW_C11_GIFT_2
   kind: gift
   chapter: 11
@@ -1557,12 +1604,13 @@ events:
   - 13
   species: ROTOM
   name: Mast Ward Mechanic
-  sprite: NPC 07
+  sprite: trainer_ENGINEER
   intro:
-  - This Rotom lives in my workshop's radio. It plays music at three in the morning.
-  - I need sleep more than I need music. Take it?
-  taken: It'll get into anything with a plug. Keep that in mind.
-  after: I sleep through the night now. It's dull.
+  - This Rotom moved into my Mast Ward workshop radio and blasts Zenith dance-wire static at three in the morning. Every morning.
+  - I'm three double shifts past delirium. Please take this mischievous spark out of my wiring?
+  taken: Keep it away from your toaster, fan, and fridge—unless you like appliances with opinions.
+  after: Slept eight straight hours last night. Turned the radio on myself at breakfast—felt strangely lonely.
+  decline: Wonderful. Guess I'll learn to solder to high-voltage static.
 - id: EW_C11_STATIC_1
   kind: static
   chapter: 11
@@ -1574,7 +1622,7 @@ events:
   species: OMASTAR
   name: ''
   sprite: Followers/OMASTAR
-  look: An Omastar is frozen half into the glacier wall, tentacles moving slowly in the cold.
+  look: An Omastar juts half-free from the blue Mast Glacier face, coiled shell rimed with frost. Its pale tentacles uncurl slowly toward you.
 - id: EW_C11_STATIC_2
   kind: static
   chapter: 11
@@ -1586,7 +1634,7 @@ events:
   species: BARBARACLE
   name: ''
   sprite: Followers/BARBARACLE
-  look: A Barbaracle is clinging to a rock in the still water, all seven heads turning to look at you.
+  look: A Barbaracle grips a slick boulder in the dead-flat stillness of the lake. Every clawed head snaps round in chilling unison.
 - id: EW_C11_TRADE_1
   kind: trade
   chapter: 11
@@ -1598,13 +1646,13 @@ events:
   species: TINKATINK
   wants: PUMPKABOO
   name: Gantry Smuggler
-  sprite: NPC 11
+  sprite: trainer_BURGLAR
   ask:
-  - My Tinkatink keeps hammering on the crates. Very loud. Very bad for smuggling.
-  - A Pumpkaboo would light the gantry quietly. Trade me one?
-  done: Tinkatink's yours. It'll hammer anything. Anything.
-  after: Pumpkaboo lights the way and doesn't make a sound. Perfect.
-  refuse: Then the whole city hears my business.
+  - My Tinkatink rivets my contraband crates at full volume—nothing ruins a midnight Skyreach drop like clanging! A Pumpkaboo glides quiet.
+  - Got a Pumpkaboo? Trade it for this noisy little smith before the sky-watch hears us.
+  done: Quiet glow, zero clanging! Hide your steel gear—Tinkatink views scrap metal as art.
+  after: Pumpkaboo lights the lower gantries without a squeak. Best silent partner on the skyline.
+  refuse: Shhh! Great, now it's banging on the iron railing again.
 - id: EW_C12_GIFT_1
   kind: gift
   chapter: 12
@@ -1615,12 +1663,13 @@ events:
   - 47
   species: ORANGURU
   name: Glassmere Sage
-  sprite: NPC 15
+  sprite: trainer_CHANNELER
   intro:
-  - This Oranguru has been sitting by the mere longer than I have, giving advice to anyone who asks.
-  - It says it wants to travel. It told me. Will you take it?
-  taken: Listen to it. It knows more than either of us.
-  after: I sit by the mere alone now. I give worse advice.
+  - This Oranguru has sat beside Glassmere longer than I've had grey hair, handing quiet counsel to lost travellers with a flick of its leaf-fan.
+  - This morning it pointed down the road and looked square at me. It wants a Trainer—not a hermit. Take it?
+  taken: Listen when it tilts its head—it sees two turns ahead of most humans.
+  after: Folk still come to the mere asking for advice. I do my best, though Oranguru was wiser.
+  decline: It is patient. It will sit by the water until the right stride passes again.
 - id: EW_C12_GIFT_2
   kind: gift
   chapter: 12
@@ -1631,12 +1680,13 @@ events:
   - 32
   species: SANDILE
   name: Mirror City Busker
-  sprite: NPC 13
+  sprite: trainer_CANTOR
   intro:
-  - This Sandile hides in the sand under the mirrors and bites the ankles of anyone who stares too long.
-  - It's doing people a favour. But take it before it bites someone important?
-  taken: It means well. Its teeth don't.
-  after: People stare into the mirrors too long now.
+  - This Sandile lurks in the silver grit under the Mirror City arches and nips the ankles of anyone who stares into the glass too long.
+  - Honestly, it's doing Antumbra a public service—till it nips a Tribunal magistrate. Take the little realist?
+  taken: Sharp teeth, sharper instincts—never let it see you losing your nerve.
+  after: Folks stand mooning at their own reflections for hours again. Mirror City needed those teeth.
+  decline: All right, keep your boots high if you linger by the mirrors.
 - id: EW_C12_GIFT_3
   kind: gift
   chapter: 12
@@ -1647,12 +1697,13 @@ events:
   - 28
   species: SPIRITOMB
   name: Athenaeum Archivist
-  sprite: NPC 10
+  sprite: trainer_LANTERN_ACOLYTE
   intro:
-  - This Spiritomb was bound to a keystone in the archives. I found the stone and let it out.
-  - It needs a Trainer who won't put it back. Will you take it?
-  taken: It's made of a hundred and eight spirits. Be patient with all of them.
-  after: The archives are quieter. Not as quiet as you'd think.
+  - Found this Spiritomb bound inside a cracked keystone behind the Athenaeum shelves. Felt cruel leaving a hundred voices locked in dust.
+  - It needs a strong hand who won't flinch—or seal it back in the dark. Will you carry it?
+  taken: One hundred and eight restless spirits share that swirl. Show them steady resolve.
+  after: The back stacks feel calmer now, though I still hear a dry chuckle when the pages turn.
+  decline: I'll keep the lantern burning beside its stone till you're ready.
 - id: EW_C12_GIFT_4
   kind: gift
   chapter: 12
@@ -1663,12 +1714,13 @@ events:
   - 28
   species: VULLABY
   name: Tribunal Clerk
-  sprite: NPC 02
+  sprite: trainer_GENTLEMAN
   intro:
-  - This Vullaby has nested in the Tribunal's dome. It keeps dropping bones on the judges.
-  - The judges have ruled. It has to go. Will you take it?
-  taken: It'll be a great Mandibuzz one day. Give it time.
-  after: No more bones on the judges. They seem disappointed.
+  - This Vullaby built a nest in the Tribunal dome and keeps dropping bleached bone-scraps straight onto the wigs of the senior magistrates.
+  - A unanimous writ of expulsion was signed at noon. Care to adopt a tiny rebel?
+  taken: Give her open skies and she'll grow into a Mandibuzz no gavel could ever cow.
+  after: The docket runs spotless now, though the junior clerks secretly miss watching the judges duck.
+  decline: Then I shall fetch another umbrella for His Honour.
 - id: EW_C12_GIFT_5
   kind: gift
   chapter: 12
@@ -1679,12 +1731,13 @@ events:
   - 13
   species: SHUCKLE
   name: Verdigris Brewer
-  sprite: NPC 20
+  sprite: trainer_POKEMONBREEDER
   intro:
-  - This Shuckle has been fermenting berries in its shell for years. My best batches come from it.
-  - But I'm closing the brewery. Will you take it?
-  taken: Feed it berries. You'll see.
-  after: I miss that brew. Nobody else could make it.
+  - This Shuckle's been brewing sweet berry-nectar inside its shell for my Verdigris taproom for five good years. Best vintage in the valley.
+  - My joints say it's time to shutter the vats, and a shell that clever shouldn't sit idle. Take it?
+  taken: Tuck ripe berries into its shell on long marches—you'll thank me when it shares a sip.
+  after: Locked the cellar doors this morning. Nobody in Verdigris will ever match that shell's brew.
+  decline: No hurry, traveller. Good fermenting never rushes anyway.
 - id: EW_C12_GIFT_6
   kind: gift
   chapter: 12
@@ -1695,12 +1748,13 @@ events:
   - 18
   species: NIDORANmA
   name: Gate of Veils Warden
-  sprite: NPC 27
+  sprite: trainer_WARDGUARD
   intro:
-  - This Nidoran slipped through the veils and nobody knows where from.
-  - It needs a Trainer on this side. Will you?
-  taken: It's braver than it looks. Most are.
-  after: The veils are still. I check them every hour.
+  - This Nidoran slipped straight through the shimmer at the Gate of Veils with ears pinned back and zero fear of the shadow-mist.
+  - Whatever side of the veil it came from, it belongs with a Trainer who stands tall. Take him?
+  taken: Don't judge him by his height—he stared down the Gate's haze without blinking once.
+  after: The veils stay still as glass today. Still check the mist every hour out of habit.
+  decline: He'll keep pacing the flagstones beside my halberd until you change your mind.
 - id: EW_C12_STATIC_1
   kind: static
   chapter: 12
@@ -1712,7 +1766,7 @@ events:
   species: AGGRON
   name: ''
   sprite: Followers/AGGRON
-  look: An Aggron is standing on the storm-roof, lightning playing over its armour. It glares at you.
+  look: An Aggron plants iron feet on the Stormwatch roof as jagged arcs dance harmlessly off its horns. It lowers its brow with a metallic rumble.
 - id: EW_C12_STATIC_2
   kind: static
   chapter: 12
@@ -1724,7 +1778,7 @@ events:
   species: COFAGRIGUS
   name: ''
   sprite: Followers/COFAGRIGUS
-  look: A Cofagrigus lies across the sealed stacks, its golden arms reaching for anyone who opens the wrong book.
+  look: A Cofagrigus sprawls across the sealed Athenaeum aisles, gilded shadow-arms reaching slowly for any hand bold enough to touch the spines.
 - id: EW_C12_STATIC_3
   kind: static
   chapter: 12
@@ -1736,7 +1790,7 @@ events:
   species: GALVANTULA
   name: ''
   sprite: Followers/GALVANTULA
-  look: A Galvantula is spinning a crackling web across the causeway rails, humming with current.
+  look: A Galvantula strings a lattice of humming cobalt silk across the Causeway rails. Blue sparks snap along every strand as it turns to you.
 - id: EW_C12_STATIC_4
   kind: static
   chapter: 12
@@ -1748,7 +1802,7 @@ events:
   species: AROMATISSE
   name: ''
   sprite: Followers/AROMATISSE
-  look: An Aromatisse is drifting through the Wired Wood, trailing a scent so strong it makes your eyes water.
+  look: An Aromatisse drifts lazily between the copper-strung trees of the Wired Wood, trailing a dizzying perfume sharp enough to sting your eyes.
 - id: EW_C12_STATIC_5
   kind: static
   chapter: 12
@@ -1760,7 +1814,7 @@ events:
   species: HELIOLISK
   name: ''
   sprite: Followers/HELIOLISK
-  look: A Heliolisk is basking on the spire floor, frills spread to soak up the charge in the air.
+  look: A Heliolisk flattens itself across the Spire flagstones, wide frill flared wide to drink the ozone crackling through the air.
 - id: EW_C12_TRADE_1
   kind: trade
   chapter: 12
@@ -1772,13 +1826,13 @@ events:
   species: SKORUPI
   wants: SPOINK
   name: Verdigris Inventor
-  sprite: NPC 14
+  sprite: trainer_SCIENTIST
   ask:
-  - My Skorupi keeps clawing my blueprints. A Spoink would just bounce quietly.
-  - Trade me a Spoink for Skorupi?
-  done: Skorupi's yours. Watch your papers.
-  after: Spoink bounces and my blueprints survive.
-  refuse: Then my blueprints keep getting shredded.
+  - My Skorupi shreds every Verdigris dynamo blueprint I unroll with those pincers. A Spoink would just bounce politely in the corner while I draft.
+  - Got a Spoink? Trade it for this snippy Skorupi before my patent deadline!
+  done: Steady rhythm, intact parchment! Keep Skorupi's tail away from your map-scrolls.
+  after: Spoink bounces a calm metronome beside my drafting desk. Finished three inventions already!
+  refuse: Right—back to piecing schematics together with pine resin.
 - id: EW_C12_TRADE_2
   kind: trade
   chapter: 12
@@ -1790,13 +1844,13 @@ events:
   species: SWABLU
   wants: CRAMORANT
   name: Glassmere Fisher
-  sprite: NPC 25
+  sprite: trainer_FISHERMAN
   ask:
-  - My Swablu keeps getting tangled in my fishing lines. A Cramorant would catch the fish for me.
-  - Trade me a Cramorant for Swablu?
-  done: Swablu's yours. It'll sing you to sleep.
-  after: Cramorant catches more than I ever did.
-  refuse: Then I'll keep untangling Swablu.
+  - My Swablu naps straight on my Glassmere reels and tangles forty yards of silk line into a cloud. A Cramorant would actually dive for my supper.
+  - Have you a Cramorant? I'll trade you this fluffy little Swablu for it.
+  done: Now THAT'S a proper fishing beak! Let Swablu perch on your pack—it sings folk straight to sleep.
+  after: Cramorant hauls in trout twice as fast as my rod ever did—and occasionally a bewildered Pikachu.
+  refuse: Another afternoon untangling feathers from wet line, then.
 - id: EW_C12_TRADE_3
   kind: trade
   chapter: 12
@@ -1808,13 +1862,13 @@ events:
   species: PANCHAM
   wants: TAUROS
   name: Veil Gate Herdsman
-  sprite: NPC 21
+  sprite: trainer_WARDGUARD
   ask:
-  - My Pancham picks fights with the gate guards. A Tauros would at least guard the gate properly.
-  - Trade me a Tauros for Pancham?
-  done: Pancham's yours. Teach it some manners.
-  after: Tauros guards the gate better than the guards do.
-  refuse: Then Pancham and the guards keep brawling.
+  - My Pancham keeps challenging the Palace of Glass sentries to bare-knuckle bouts on duty. A Tauros would actually hold the Gate line proper.
+  - Trade me a Tauros and this swaggering Pancham is all yours?
+  done: Now that's a presence that keeps trespassers polite! Teach Pancham where to aim that grit.
+  after: Tauros snorts once and every loud pilgrim drops to a whisper. Best watchman at the Gate!
+  refuse: Fine—another afternoon breaking up brawls in the vestibule.
 - id: EW_C12_TRADE_4
   kind: trade
   chapter: 12
@@ -1826,13 +1880,13 @@ events:
   species: RHYHORN
   wants: DRAMPA
   name: Mirror City Sculptor
-  sprite: NPC 05
+  sprite: trainer_PAINTER
   ask:
-  - My Rhyhorn keeps charging its reflection in the mirrors. A Drampa would just sit and watch.
-  - Trade me a Drampa for Rhyhorn?
-  done: Rhyhorn's yours. Keep it away from mirrors.
-  after: Drampa sits and watches. Very restful.
-  refuse: Then the mirrors keep breaking.
+  - My Rhyhorn spots its own reflection in the Speculum walls and charges full tilt—cost me six silvered panels! A Drampa would just sit and admire.
+  - Got a Drampa to trade? Take this headstrong Rhyhorn before I'm fined into ruin!
+  done: Oh, what serene ancient eyes! Keep Rhyhorn far from mirrors—it never backs down from itself.
+  after: Drampa lounges in my studio watching me chisel. Best muse in Mirror City!
+  refuse: Better go order another crate of silvered glass, then.
 - id: EW_C13_GIFT_1
   kind: gift
   chapter: 13
@@ -1843,12 +1897,13 @@ events:
   - 27
   species: GLIMMET
   name: Cragholm Gem-Cutter
-  sprite: NPC 28
+  sprite: trainer_RUINMANIAC
   intro:
-  - This Glimmet came out of a geode I was cutting. It's been glittering on my bench ever since.
-  - It's too beautiful to keep in a workshop. Take it?
-  taken: Mind the poison. It's beautiful, not friendly.
-  after: My bench is dull without it.
+  - Split a Cragholm quartz geode clean in two last week and this Glimmet floated straight out, chiming like crystal petals.
+  - Too rare a bloom to sit on a dusty cutting bench. Will you take it out into the world?
+  taken: Admire the facets, mind the venom—beauty from deep rock always keeps an edge.
+  after: Plain agate looks mighty dull on my bench after watching that crystal flower spin.
+  decline: I'll keep it resting on black velvet till you change your mind.
 - id: EW_C13_STATIC_1
   kind: static
   chapter: 13
@@ -1860,7 +1915,7 @@ events:
   species: ALAKAZAM
   name: ''
   sprite: Followers/ALAKAZAM
-  look: An Alakazam is sitting cross-legged on the road, spoons hovering around it. It already knows you're here.
+  look: An Alakazam sits cross-legged on Yesterday's Road as twin silver spoons orbit its brow. Its calm gaze tells you it expected you hours ago.
 - id: EW_C13_TRADE_1
   kind: trade
   chapter: 13
@@ -1872,13 +1927,13 @@ events:
   species: HIPPOPOTAS
   wants: EEVEE
   name: Vigil Lamplighter
-  sprite: NPC 15
+  sprite: trainer_LAMP_RUNNER
   ask:
-  - My Hippopotas keeps blowing sand into the lamps. An Eevee would just sit by them and keep me company.
-  - Trade me an Eevee for Hippopotas?
-  done: Hippopotas is yours. It'll keep you warm in the cold.
-  after: Eevee sits by the lamps every night. It's lovely.
-  refuse: Then the lamps keep filling with sand.
+  - My Hippopotas sneezes dry Vigil sand straight into my watch-lanterns every dusk. An Eevee would curl quiet by the flame while I trim wicks.
+  - Have you an Eevee? I'll trade you this sturdy little Hippopotas right here.
+  done: Warm fur and zero grit! Hippopotas will keep you steady through any desert storm.
+  after: Eevee curls by the watch-fire every shift. Even the desert night feels gentler now.
+  refuse: Back to shaking sand out of the oil-wells again, then.
 - id: EW_C15_GIFT_1
   kind: gift
   chapter: 15
@@ -1889,12 +1944,13 @@ events:
   - 41
   species: DRACOZOLT
   name: Cogsworth Restorer
-  sprite: NPC 03
+  sprite: trainer_SCIENTIST
   intro:
-  - I rebuilt this Dracozolt from two fossils that didn't match. It works. It shouldn't, but it does.
-  - It needs a Trainer who won't ask too many questions. Will you take it?
-  taken: Don't think about it too hard. It doesn't.
-  after: I've stopped mixing fossils. Mostly.
+  - Rebuilt this Dracozolt in Cogsworth from two mismatched fossil crates. By all science it shouldn't walk—yet it's thrilled to be here!
+  - It needs a Trainer with an open mind and zero interest in committee hearings. Take it?
+  taken: Don't overthink the anatomy—it certainly doesn't, and it hits like a steam-hammer.
+  after: I've sworn off mixing fossil drawers. Mostly. Still proud of how cheerfully that lad runs!
+  decline: Fair enough. Just don't mention the mismatch to the Zenith Academy.
 - id: EW_C15_GIFT_2
   kind: gift
   chapter: 15
@@ -1905,12 +1961,13 @@ events:
   - 67
   species: ELEKID
   name: Cogsworth Electrician
-  sprite: NPC 16
+  sprite: trainer_ENGINEER
   intro:
-  - This Elekid keeps draining the city's power lines. It's growing fast.
-  - It needs a Trainer before it drains the whole city. Will you take it?
-  taken: Keep it charged. It's grumpy when it's empty.
-  after: The lights stay on now.
+  - This Elekid keeps latching onto Cogsworth's main flywheel busbars and browning out three blocks every time it gets excited.
+  - Chief's about to dock my whole month's pay. Please take this little battery on the road?
+  taken: Keep it battling and charged—an Elekid running low gets crankier than a shift boss.
+  after: Grid voltage held steady all shift! Still check the breaker box half expecting a cheeky grin.
+  decline: Hang on—the streetlamps just dimmed again. Hurry back if you reconsider!
 - id: EW_C15_GIFT_3
   kind: gift
   chapter: 15
@@ -1921,12 +1978,13 @@ events:
   - 30
   species: FERROSEED
   name: Cogsworth Clockmaker
-  sprite: NPC 12
+  sprite: trainer_FOREMAN
   intro:
-  - This Ferroseed got stuck in my clock tower gears. I pulled it out, but it keeps rolling back in.
-  - It needs somewhere else to roll. Take it?
-  taken: Mind the spikes. Always mind the spikes.
-  after: The clock keeps perfect time now.
+  - Prized this Ferroseed out of Cogsworth's main escapement gears three times this week. Keeps rolling right back in to gnaw brass teeth.
+  - It needs an arena, not a bell-tower. Take this spiky little gear-eater off my clockwork?
+  taken: Grab it with thick gloves—those iron burrs don't forgive careless palms.
+  after: The chime struck noon to the exact second today. Not a single scratch on the escapement!
+  decline: Right, back up the bell-tower ladder with a crowbar.
 - id: EW_C15_STATIC_1
   kind: static
   chapter: 15
@@ -1938,7 +1996,7 @@ events:
   species: ARMAROUGE
   name: ''
   sprite: Followers/ARMAROUGE
-  look: An Armarouge stands on the noonless road, its armour glowing like embers in the half-light.
+  look: An Armarouge stands sentinel on the Noonless Road, crimson plate glowing like forged coals in the perpetual twilight. It salutes sharply.
 - id: EW_C15_STATIC_2
   kind: static
   chapter: 15
@@ -1950,7 +2008,7 @@ events:
   species: SINISTCHA
   name: ''
   sprite: Followers/SINISTCHA
-  look: A Sinistcha is sitting in a cracked teacup on the mesa, steaming gently.
+  look: A Sinistcha sits poised inside a hairline-cracked bowl atop the Slag Mesa, emerald vapour curling up in a deceptive, inviting swirl.
 - id: EW_C15_TRADE_1
   kind: trade
   chapter: 15
@@ -1962,13 +2020,13 @@ events:
   species: AZURILL
   wants: WIGLETT
   name: Slag Mesa Prospector
-  sprite: NPC 10
+  sprite: trainer_HIKER
   ask:
-  - My Azurill keeps bouncing off into the slag pits. A Wiglett would stay buried and safe.
-  - Trade me a Wiglett for Azurill?
-  done: Azurill's yours. Keep it away from pits.
-  after: Wiglett stays buried. I can finally relax.
-  refuse: Then I keep fishing Azurill out of the slag.
+  - My Azurill keeps bouncing straight toward the Slag Mesa cinder-pits like a reckless rubber ball. A Wiglett would stay safely tucked underground.
+  - Got a Wiglett? Swap it for this bouncy Azurill before my heart gives out!
+  done: Safe and snug in the grit! Keep Azurill on level ground—it loves a downhill bounce.
+  after: Wiglett pops up to check the weather and ducks right back under. My nerves finally healed!
+  refuse: Great—time to tie a tether to my belt again.
 - id: EW_C15_TRADE_2
   kind: trade
   chapter: 15
@@ -1980,13 +2038,13 @@ events:
   species: SCRAGGY
   wants: POLTCHAGEIST
   name: Noonless Road Wanderer
-  sprite: NPC 28
+  sprite: trainer_CAMPER
   ask:
-  - My Scraggy picks fights with everything in the dark. A Poltchageist would just float about.
-  - Trade me a Poltchageist for Scraggy?
-  done: Scraggy's yours. Hold up its trousers.
-  after: Poltchageist floats about. Very peaceful.
-  refuse: Then Scraggy keeps picking fights.
+  - My Scraggy headbutts every shadow, milestone, and stray gust on the Noonless Road. A Poltchageist would drift calm beside my pack instead.
+  - Trade me a Poltchageist and this swaggering Scraggy is yours?
+  done: Ah, quiet emerald company! Keep Scraggy busy—and maybe hand it a belt for those trousers.
+  after: Poltchageist hovers silently over my shoulder. Even the Noonless Road feels serene now.
+  refuse: All right, guess it's fighting that milestone for round four.
 - id: EW_C17_GIFT_1
   kind: gift
   chapter: 17
@@ -1997,12 +2055,13 @@ events:
   - 20
   species: FINIZEN
   name: Mothwell Boatman
-  sprite: NPC 14
+  sprite: trainer_SAILOR
   intro:
-  - This Finizen pulled me out of the water when I fell off my boat. It's a hero. A small one.
-  - It wants to be a bigger hero. Will you help it?
-  taken: Let it swim with you. It'll surprise you.
-  after: I don't fall off my boat any more. Not much.
+  - Slipped off my Mothwell punt in choppy black water last month, and this tiny Finizen nose-bumped me straight back to the pilings.
+  - Got a hero's heart packed inside a flipper-sized frame. Will you help it grow into its legend?
+  taken: Let it swim beside you—when the chips are down, you won't believe what it becomes.
+  after: Haven't fallen overboard since, though I still scan the ripples hoping to spot a familiar fin.
+  decline: I'll keep tossing it silver sprats off the jetty till you're ready.
 - id: EW_C17_GIFT_2
   kind: gift
   chapter: 17
@@ -2013,12 +2072,13 @@ events:
   - 57
   species: HONEDGE
   name: Gloaming Swordsmith
-  sprite: NPC 19
+  sprite: trainer_FOREMAN
   intro:
-  - This Honedge was a sword I forged. Then it started moving on its own.
-  - It needs someone to wield it. Carefully. Will you take it?
-  taken: Don't hold it by the hilt. It doesn't like that.
-  after: I forge plain swords now. Plain is safer.
+  - Hammered this blade on a twilight Gloaming forge, quenched it in well-water—and the thing floated off the anvil wrapped in blue cloth!
+  - A living sword needs a fearless wielder, not an old smith with shaky hands. Will you carry Honedge?
+  taken: Never wrap bare fingers round that cloth hilt unless it offers first—it picks its own master.
+  after: Sticking to plain iron billhooks now. Plain iron stays put when you lay it down.
+  decline: Right—I'll set it back on the oak rack and try not to stare at it.
 - id: EW_C17_GIFT_3
   kind: gift
   chapter: 17
@@ -2029,12 +2089,13 @@ events:
   - 21
   species: SHELLDER
   name: Mothwell Shellfish Seller
-  sprite: NPC 16
+  sprite: trainer_FISHERMAN
   intro:
-  - This Shellder kept clamping onto my fingers. Now it won't let go of the counter.
-  - It needs a Trainer. Please. I need my counter back.
-  taken: Keep your fingers clear. I mean it.
-  after: I've got my counter back. And all my fingers.
+  - This Shellder clamped onto my Mothwell counter three days ago and refuses to let go till it gets a Trainer—already took my thumbnail!
+  - Please, take this stubborn bivalve before I have to saw my stall in half!
+  taken: Watch your knuckles when it sticks its tongue out—that snap hits like a bear trap.
+  after: Got my counter back in one piece, plus all ten fingers. Calling that a victory.
+  decline: Guess I'm selling mussels off an upturned barrel for another week.
 - id: EW_C17_GIFT_4
   kind: gift
   chapter: 17
@@ -2045,12 +2106,13 @@ events:
   - 17
   species: WYNAUT
   name: Gloaming Child
-  sprite: NPC 17
+  sprite: trainer_YOUNGSTER
   intro:
-  - This Wynaut follows me everywhere and says 'Wynaut' at everything. Mum says it's sweet.
-  - Mum says it's too sweet. Will you take it?
-  taken: It'll say 'Wynaut' a lot. Get used to it.
-  after: It's quiet now. Mum misses it too.
+  - This Wynaut trails behind me all over Gloaming answering every single question with a cheerful 'Wynaut!' Mum said it was adorable at first.
+  - Now Mum says it's agreeing me into too much trouble. Want a friend who's always game?
+  taken: Careful what you ask out loud—it'll back even your wildest plans with a huge grin!
+  after: The cottage is way too quiet now. Even Mum asked if I thought it was having fun with you.
+  decline: Aw, okay! Wanna go climb the rain-barrel anyway? Wynaut!
 - id: EW_C17_STATIC_1
   kind: static
   chapter: 17
@@ -2062,7 +2124,7 @@ events:
   species: SNEASLER
   name: ''
   sprite: Followers/SNEASLER
-  look: A Sneasler is clinging to the inverted ceiling, claws dug in, watching you upside down.
+  look: A Sneasler clings effortlessly upside down to the Inverted Ward ceiling, violet claws hooked deep in stone. It drops its gaze onto you.
 - id: EW_C17_STATIC_2
   kind: static
   chapter: 17
@@ -2074,7 +2136,7 @@ events:
   species: CLODSIRE
   name: ''
   sprite: Followers/CLODSIRE
-  look: A Clodsire is lying in the throat of the cave, blocking half the passage. It does not intend to move.
+  look: A Clodsire sprawls contentedly across half the Throat's damp passage like a mud-baked boulder. It blinks once with zero intention of moving.
 - id: EW_C17_STATIC_3
   kind: static
   chapter: 17
@@ -2086,7 +2148,7 @@ events:
   species: CERULEDGE
   name: ''
   sprite: Followers/CERULEDGE
-  look: A Ceruledge stands in the lightless deep, its blades burning with a cold blue flame.
+  look: A Ceruledge stands motionless in the Lightless Deep, twin phantom blades burning cold cobalt against the pitch dark. It raises a guard.
 - id: EW_C17_STATIC_4
   kind: static
   chapter: 17
@@ -2098,7 +2160,7 @@ events:
   species: POLITOED
   name: ''
   sprite: Followers/POLITOED
-  look: A Politoed is sitting on a stone in the Blindwater, croaking a slow, deep tune into the dark.
+  look: A Politoed perches on a moss-slick stone above the Blindwater, sending a resonant, unhurried baritone call rolling across the dark tide.
 - id: EW_C17_TRADE_1
   kind: trade
   chapter: 17
@@ -2110,13 +2172,13 @@ events:
   species: BOUNSWEET
   wants: DRACOVISH
   name: Gloaming Fruit-Seller
-  sprite: NPC 12
+  sprite: trainer_PICNICKER
   ask:
-  - My Bounsweet keeps kicking the fruit off my stall. A Dracovish would at least catch fish for me to sell.
-  - Trade me a Dracovish for Bounsweet?
-  done: Bounsweet's yours. It smells lovely and kicks hard.
-  after: Dracovish catches more fish than I can sell.
-  refuse: Then the fruit keeps flying.
+  - My Bounsweet punts Gloaming plums off my cart like it's chasing a stadium cup. A Dracovish would at least haul river-fish for market.
+  - Got a Dracovish? Swap it for this sweet-smelling little striker?
+  done: Oh my—look at the jaws on that fisher! Bounsweet's yours; lovely scent, wicked kick.
+  after: Dracovish hauled so many river-chub I had to borrow a second cart. Best stall in Gloaming!
+  refuse: Duck! There goes another bruised plum over the hedge.
 - id: EW_C17_TRADE_2
   kind: trade
   chapter: 17
@@ -2128,13 +2190,13 @@ events:
   species: BUNNELBY
   wants: SCATTERBUG
   name: Mothwell Gardener
-  sprite: NPC 01
+  sprite: trainer_AROMALADY
   ask:
-  - My Bunnelby digs up every plant I put in. A Scatterbug would at least pollinate them.
-  - Trade me a Scatterbug for Bunnelby?
-  done: Bunnelby's yours. Let it dig somewhere else.
-  after: Scatterbug pollinates everything. My garden's never been better.
-  refuse: Then my garden keeps getting dug up.
+  - My Bunnelby digs up every Mothwell turnip the morning after I plant it. A Scatterbug would actually pollinate my clover beds instead.
+  - Trade me a Scatterbug and this tireless Bunnelby is all yours?
+  done: Gentle little wings! Give Bunnelby loose earth far away from anyone's prize cabbages.
+  after: Scatterbug drifted over every blossom in the plot. Best harvest Mothwell's seen in years!
+  refuse: Back to replanting the same three rows of radishes, then.
 - id: EW_C17_TRADE_3
   kind: trade
   chapter: 17
@@ -2146,10 +2208,10 @@ events:
   species: COTTONEE
   wants: FLITTLE
   name: Gloamwood Weaver
-  sprite: NPC 18
+  sprite: trainer_WEAVER
   ask:
-  - My Cottonee keeps floating off with my cotton. A Flittle would at least stay put.
-  - Trade me a Flittle for Cottonee?
-  done: Cottonee's yours. Keep it out of the wind.
-  after: Flittle stays put. My cotton stays put. Bliss.
-  refuse: Then my cotton keeps drifting away.
+  - My Cottonee rides every Gloamwood draft out the loft with half my carded cotton stuck to it. A Flittle would stay inside the rafters.
+  - Have you a Flittle? I'll trade you this airy little Cottonee right away.
+  done: Steady hover, zero lost fleece! Keep Cottonee out of crosswinds or you'll chase it a mile.
+  after: Flittle bobs calmly above my spinning wheel while every ounce of cotton stays in the basket!
+  refuse: There goes another tuft of white cotton over the pines...

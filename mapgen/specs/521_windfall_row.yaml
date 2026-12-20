@@ -617,7 +617,7 @@ events:
     - {script: 'pf_box_plaque(:c01_dia_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: puzzle_boxes
@@ -632,7 +632,7 @@ events:
     - {script: 'pf_box(:c01_dia_2, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: puzzle_boxes
@@ -647,7 +647,7 @@ events:
     - {script: 'pf_box(:c01_dia_2, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: puzzle_boxes
@@ -662,7 +662,7 @@ events:
     - {script: 'pf_box(:c01_dia_2, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: puzzle_boxes
@@ -675,7 +675,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/KRICKETUNE}
-    - A Kricketune is playing a slow, scraping tune in the long grass. It stops when it sees you, and starts again louder.
+    - A Kricketune draws its blades in a slow, resonant cello drone through the Windfall grass. It catches your eye and doubles the tempo.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C01_STATIC_1))'
@@ -705,7 +705,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
@@ -721,7 +721,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_7_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 09, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
   story: errands
 - type: event
   name: OA way in Windfall Row Burrow
@@ -736,7 +736,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: optional_areas
@@ -753,7 +753,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: optional_areas

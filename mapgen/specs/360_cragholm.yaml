@@ -672,25 +672,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Cragholm Gem-Cutter: This Glimmet came out of a geode I was cutting. It''s been glittering on my bench ever since.'
-    - 'Cragholm Gem-Cutter: It''s too beautiful to keep in a workshop. Take it?'
+    - 'Cragholm Gem-Cutter: Split a Cragholm quartz geode clean in two last week and this Glimmet floated straight out, chiming like crystal petals.'
+    - 'Cragholm Gem-Cutter: Too rare a bloom to sit on a dusty cutting bench. Will you take it out into the world?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C13_GIFT_1)
           then:
-          - 'Cragholm Gem-Cutter: Mind the poison. It''s beautiful, not friendly.'
+          - 'Cragholm Gem-Cutter: Admire the facets, mind the venom—beauty from deep rock always keeps an edge.'
           - selfswitch: [A, true]
-      - ['Cragholm Gem-Cutter: That''s all right. I''ll be here if you change your mind.']
+      - ['Cragholm Gem-Cutter: I''ll keep it resting on black velvet till you change your mind.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_RUINMANIAC, dir: down}
     cond:
       var: [STORY_CHAPTER, 13]
-  - commands: ['Cragholm Gem-Cutter: My bench is dull without it.']
+  - commands: ['Cragholm Gem-Cutter: Plain agate looks mighty dull on my bench after watching that crystal flower spin.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_RUINMANIAC, dir: down}
     cond: {self: A}
   story: event_wave
 raw: data/raw/360.npy

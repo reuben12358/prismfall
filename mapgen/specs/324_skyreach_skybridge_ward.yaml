@@ -295,7 +295,7 @@ events:
     - {script: 'pf_box_plaque(:c11_swa_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -310,7 +310,7 @@ events:
     - {script: 'pf_box(:c11_swa_6, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -325,7 +325,7 @@ events:
     - {script: 'pf_box(:c11_swa_6, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -340,7 +340,7 @@ events:
     - {script: 'pf_box(:c11_swa_6, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -355,7 +355,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C11_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: errands

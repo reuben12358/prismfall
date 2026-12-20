@@ -1518,7 +1518,7 @@ events:
     - {script: 'pf_box_plaque(:c15_lev_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -1533,7 +1533,7 @@ events:
     - {script: 'pf_box(:c15_lev_7, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -1548,7 +1548,7 @@ events:
     - {script: 'pf_box(:c15_lev_7, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -1563,7 +1563,7 @@ events:
     - {script: 'pf_box(:c15_lev_7, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -1578,7 +1578,7 @@ events:
     - {script: 'pf_box(:c15_lev_7, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -1593,7 +1593,7 @@ events:
     - {script: 'pf_box(:c15_lev_7, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -1608,7 +1608,7 @@ events:
     - {script: 'pf_box(:c15_lev_7, 5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -1620,25 +1620,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Cogsworth Restorer: I rebuilt this Dracozolt from two fossils that didn''t match. It works. It shouldn''t, but it does.'
-    - 'Cogsworth Restorer: It needs a Trainer who won''t ask too many questions. Will you take it?'
+    - 'Cogsworth Restorer: Rebuilt this Dracozolt in Cogsworth from two mismatched fossil crates. By all science it shouldn''t walk—yet it''s thrilled to be here!'
+    - 'Cogsworth Restorer: It needs a Trainer with an open mind and zero interest in committee hearings. Take it?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C15_GIFT_1)
           then:
-          - 'Cogsworth Restorer: Don''t think about it too hard. It doesn''t.'
+          - 'Cogsworth Restorer: Don''t overthink the anatomy—it certainly doesn''t, and it hits like a steam-hammer.'
           - selfswitch: [A, true]
-      - ['Cogsworth Restorer: That''s all right. I''ll be here if you change your mind.']
+      - ['Cogsworth Restorer: Fair enough. Just don''t mention the mismatch to the Zenith Academy.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
-  - commands: ['Cogsworth Restorer: I''ve stopped mixing fossils. Mostly.']
+  - commands: ['Cogsworth Restorer: I''ve sworn off mixing fossil drawers. Mostly. Still proud of how cheerfully that lad runs!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1649,25 +1649,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Cogsworth Electrician: This Elekid keeps draining the city''s power lines. It''s growing fast.'
-    - 'Cogsworth Electrician: It needs a Trainer before it drains the whole city. Will you take it?'
+    - 'Cogsworth Electrician: This Elekid keeps latching onto Cogsworth''s main flywheel busbars and browning out three blocks every time it gets excited.'
+    - 'Cogsworth Electrician: Chief''s about to dock my whole month''s pay. Please take this little battery on the road?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C15_GIFT_2)
           then:
-          - 'Cogsworth Electrician: Keep it charged. It''s grumpy when it''s empty.'
+          - 'Cogsworth Electrician: Keep it battling and charged—an Elekid running low gets crankier than a shift boss.'
           - selfswitch: [A, true]
-      - ['Cogsworth Electrician: That''s all right. I''ll be here if you change your mind.']
+      - ['Cogsworth Electrician: Hang on—the streetlamps just dimmed again. Hurry back if you reconsider!']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 16, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
-  - commands: ['Cogsworth Electrician: The lights stay on now.']
+  - commands: ['Cogsworth Electrician: Grid voltage held steady all shift! Still check the breaker box half expecting a cheeky grin.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 16, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1678,25 +1678,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Cogsworth Clockmaker: This Ferroseed got stuck in my clock tower gears. I pulled it out, but it keeps rolling back in.'
-    - 'Cogsworth Clockmaker: It needs somewhere else to roll. Take it?'
+    - 'Cogsworth Clockmaker: Prized this Ferroseed out of Cogsworth''s main escapement gears three times this week. Keeps rolling right back in to gnaw brass teeth.'
+    - 'Cogsworth Clockmaker: It needs an arena, not a bell-tower. Take this spiky little gear-eater off my clockwork?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C15_GIFT_3)
           then:
-          - 'Cogsworth Clockmaker: Mind the spikes. Always mind the spikes.'
+          - 'Cogsworth Clockmaker: Grab it with thick gloves—those iron burrs don''t forgive careless palms.'
           - selfswitch: [A, true]
-      - ['Cogsworth Clockmaker: That''s all right. I''ll be here if you change your mind.']
+      - ['Cogsworth Clockmaker: Right, back up the bell-tower ladder with a crowbar.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
-  - commands: ['Cogsworth Clockmaker: The clock keeps perfect time now.']
+  - commands: ['Cogsworth Clockmaker: The chime struck noon to the exact second today. Not a single scratch on the escapement!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1710,7 +1710,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands
@@ -1725,7 +1725,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_BIRDKEEPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands
@@ -1740,7 +1740,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands
@@ -1755,7 +1755,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_10)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 08, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands

@@ -303,7 +303,7 @@ events:
     - {script: 'pf_box_plaque(:c10_tog_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -406,7 +406,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/AMBIPOM}
-    - An Ambipom is swinging from branch to branch in the heartwood, hands and tails all busy at once.
+    - An Ambipom vaults cleanly between ancient heartwood boughs, twin tail-palms drumming bark in rapid rhythm. It drops down grinning.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C10_STATIC_1))'
@@ -438,7 +438,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: optional_areas
@@ -455,7 +455,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: optional_areas

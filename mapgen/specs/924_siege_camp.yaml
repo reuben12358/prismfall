@@ -216,24 +216,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Siege Camp Engineer: This Onix keeps tunnelling under the camp walls. The commander thinks it''s a spy.'
-    - 'Siege Camp Engineer: It isn''t. It''s just bored. Take it before they do something about it?'
+    - 'Siege Camp Engineer: This Onix keeps boring neat trenches straight under the siege palisade. Quartermaster swears it''s sapping for Isenmar—I say it''s just
+      restless.'
+    - 'Siege Camp Engineer: Before someone orders a cannon aimed at it, take this granite tunneller off the front lines?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C11_GIFT_1)
           then:
-          - 'Siege Camp Engineer: Let it dig. It''s how it thinks.'
+          - 'Siege Camp Engineer: Give it bedrock to chew on—an Onix thinks best when it''s moving earth.'
           - selfswitch: [A, true]
-      - ['Siege Camp Engineer: That''s all right. I''ll be here if you change your mind.']
+      - ['Siege Camp Engineer: Don''t wait too long; the quartermaster''s already measuring black powder.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
-  - commands: ['Siege Camp Engineer: The walls stand. The commander still checks under them.']
+  - commands: ['Siege Camp Engineer: The earthworks stopped sinking, though the watch still stamps their boots checking for tunnels.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: down}
     cond: {self: A}
   story: event_wave

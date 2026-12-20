@@ -1127,7 +1127,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: errands
@@ -1143,7 +1143,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_10_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 01, dir: down}
+    graphic: {sprite: trainer_POKEMONRANGER_F, dir: down}
   story: errands
 - type: event
   name: OA way in Frostwick Pass Fernhole
@@ -1158,7 +1158,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: optional_areas

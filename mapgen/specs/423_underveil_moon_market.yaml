@@ -1572,7 +1572,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C16_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_MOON_BROKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: errands

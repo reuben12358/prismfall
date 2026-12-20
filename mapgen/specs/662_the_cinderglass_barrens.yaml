@@ -223,25 +223,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Barrens Prospector: My Klawf clings to the cliffs and won''t come down to help me dig.'
-    - 'Barrens Prospector: A Sawk would dig with me instead. Trade me one for Klawf?'
+    - 'Barrens Prospector: My Klawf hangs upside down off the Cinderglass ledges glaring at lizards instead of helping me chip ore. A Sawk would split rock like butter.'
+    - 'Barrens Prospector: Got a Sawk to trade? This stubborn cliff-crab is all yours.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C08_TRADE_3)
           then:
-          - 'Barrens Prospector: Klawf''s yours. Look up when you walk under cliffs.'
+          - 'Barrens Prospector: Look at that chop—clean through quartz! Keep an eye overhead around Klawf, it loves ceilings.'
           - selfswitch: [A, true]
-      - ['Barrens Prospector: Then I''ll keep digging alone.']
+      - ['Barrens Prospector: Back to swinging a rusty pick by myself under the glass sun, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
-  - commands: ['Barrens Prospector: Sawk digs like nobody''s business.']
+  - commands: ['Barrens Prospector: Sawk cleared three veins before lunch. My blisters finally got a holiday!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -255,7 +255,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C08_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 07, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: errands
@@ -272,7 +272,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ossaria, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: optional_areas

@@ -280,25 +280,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Net Row Brawler: My Makuhita wants to fight every sailor on the Row. I''m tired of apologising.'
-    - 'Net Row Brawler: A Taillow would just fly about. Trade me?'
+    - 'Net Row Brawler: My Makuhita challenges every burly harpooner on Net Row to shove-matches. My apology-ale tab is killing me! A Taillow would just soar.'
+    - 'Net Row Brawler: Trade me a Taillow and this eager-fisted Makuhita is all yours?'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C10_TRADE_2)
           then:
-          - 'Net Row Brawler: Makuhita''s yours. Find it someone to fight.'
+          - 'Net Row Brawler: Clean wings, zero broken ribs! Point Makuhita at a real opponent—it lives for the bell.'
           - selfswitch: [A, true]
-      - ['Net Row Brawler: Then I''ll keep apologising.']
+      - ['Net Row Brawler: Better go buy another round for the harbour crew, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
+    graphic: {sprite: trainer_BLACKBELT, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
-  - commands: ['Net Row Brawler: Taillow''s no trouble at all.']
+  - commands: ['Net Row Brawler: Taillow perches on the yardarm whistling at sea-hawks. Haven''t paid a bar-tab fine all week!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
+    graphic: {sprite: trainer_BLACKBELT, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -309,25 +309,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Net Row Breeder: My Nidoran keeps headbutting the nets. I want a Zigzagoon—they sniff out things the nets miss.'
-    - 'Net Row Breeder: Trade me a Zigzagoon for Nidoran?'
+    - 'Net Row Breeder: My Nidoran keeps ramming the drying nets on Net Row like they''re rival bucks. A Zigzagoon would actually sniff out tackle lost in the snowdrifts.'
+    - 'Net Row Breeder: Have you a Zigzagoon? I''ll trade you this spirited Nidoran♀ straight away.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C10_TRADE_3)
           then:
-          - 'Net Row Breeder: Nidoran''s yours. Mind the horn.'
+          - 'Net Row Breeder: Look at that keen nose! Mind Nidoran''s horn—she plays rough till she trusts you.'
           - selfswitch: [A, true]
-      - ['Net Row Breeder: Then the nets keep getting headbutted.']
+      - ['Net Row Breeder: Right, back to stitching net-holes with numb fingers.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 09, dir: down}
+    graphic: {sprite: trainer_POKEMONBREEDER, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
-  - commands: ['Net Row Breeder: Zigzagoon found three lost anchors already.']
+  - commands: ['Net Row Breeder: Zigzagoon dug three brass grapnels and a silver coin out of the slush before noon!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 09, dir: down}
+    graphic: {sprite: trainer_POKEMONBREEDER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -341,7 +341,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: errands

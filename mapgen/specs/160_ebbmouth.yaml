@@ -3034,25 +3034,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Pearl Diver: I''ve been diving for pearls since I was nine. This Clamperl followed me up from the reef last week and won''t go back down.'
-    - 'Pearl Diver: It''s got a pearl inside it, but it''s not for sale. Will you take care of it?'
+    - 'Pearl Diver: Been diving the Ebbmouth kelp beds since I was nine, and never had a Clamperl follow me right up the slipway before.'
+    - 'Pearl Diver: Folk eye the pearl inside, but I''d rather it travel with someone who sees a partner, not a payday. Take it?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C03_GIFT_1)
           then:
-          - 'Pearl Diver: Keep it in water when you can. It sulks when it''s dry.'
+          - 'Pearl Diver: Give it a dip in cold brine whenever you camp—it snaps shut and pouts if its hinge dries out.'
           - selfswitch: [A, true]
-      - ['Pearl Diver: That''s all right. I''ll be here if you change your mind.']
+      - ['Pearl Diver: Fair enough. Back to the tide pool with you, little clam.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 23, dir: down}
+    graphic: {sprite: trainer_SWIMMER_F, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
-  - commands: ['Pearl Diver: I still dive every morning. It''s lonely down there now.']
+  - commands: ['Pearl Diver: The reef''s quieter without a pair of shells clicking at my heels every morning.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 23, dir: down}
+    graphic: {sprite: trainer_SWIMMER_F, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -3063,25 +3063,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Ebbmouth Fisher: This Finneon swims round my boat every night. Its fins glow, and the fish come up to see.'
-    - 'Ebbmouth Fisher: I''d rather it shine for someone with a longer journey. Take it?'
+    - 'Ebbmouth Fisher: Every frost-clear night on Ebbmouth water, this Finneon traces lantern-rings round my hull till the whole cove shimmers blue.'
+    - 'Ebbmouth Fisher: Too much grace for an old herring skiff. Take it somewhere its fins can light bigger waters?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C03_GIFT_6)
           then:
-          - 'Ebbmouth Fisher: At night, let it out near water. You''ll see why I kept it.'
+          - 'Ebbmouth Fisher: Let it out beside dark water after sunset—you''ll forget the chill in your bones.'
           - selfswitch: [A, true]
-      - ['Ebbmouth Fisher: That''s all right. I''ll be here if you change your mind.']
+      - ['Ebbmouth Fisher: No rush. The tide''s dark enough to use its glow another night.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
-  - commands: ['Ebbmouth Fisher: The nights are darker on the water now.']
+  - commands: ['Ebbmouth Fisher: The black water looks plain again at midnight. Worth it, if it''s swimming farther out.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -3092,25 +3092,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Ebbmouth Child: We found an Egg in the reeds by the river. Gran says it''s a Psyduck Egg because it''s giving her a headache.'
-    - 'Ebbmouth Child: Gran won''t let me keep it. Will you take it?'
+    - 'Ebbmouth Child: Found this Egg tucked in the Ebbmouth river reeds! Gran swears it''s a Psyduck Egg because it''s been giving her a dull throb behind the eyes.'
+    - 'Ebbmouth Child: She won''t let me keep it by the stove. Will you carry it till it pops?'
     - choices: [Take the Egg., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C03_EGG_1)
           then:
-          - 'Ebbmouth Child: When it hatches, tell it Ebbmouth says hello.'
+          - 'Ebbmouth Child: Tell it hello from Ebbmouth when it hatches—and maybe pack a mild tea!'
           - selfswitch: [A, true]
           else: ['Ebbmouth Child: You''ve no room for it. Come back when you do.']
-      - ['Ebbmouth Child: That''s all right. I''ll be here if you change your mind.']
+      - ['Ebbmouth Child: Okay... I''ll hide it under my raincoat till Gran''s headache clears.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 08, dir: down}
+    graphic: {sprite: trainer_TUBER_F, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
-  - commands: ['Ebbmouth Child: Gran''s headache went away. She says thank you.']
+  - commands: ['Ebbmouth Child: Gran''s head cleared the minute you left the quay. She even baked scones to celebrate!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 08, dir: down}
+    graphic: {sprite: trainer_TUBER_F, dir: down}
     cond: {self: A}
   story: event_wave

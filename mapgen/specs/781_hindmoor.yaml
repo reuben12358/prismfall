@@ -480,7 +480,7 @@ events:
     - {script: 'pf_box_plaque(:c14_tog_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -600,7 +600,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 16, dir: down}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands
@@ -615,7 +615,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 21, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands
@@ -631,7 +631,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_14_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 09, dir: down}
+    graphic: {sprite: trainer_POKEMONRANGER_F, dir: down}
   story: errands
 - type: event
   name: OA way in Hindmoor Veil Hollow
@@ -646,7 +646,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_antumbra, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
@@ -663,7 +663,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_antumbra, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
@@ -680,7 +680,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_antumbra, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
@@ -697,7 +697,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_antumbra, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
@@ -714,7 +714,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_antumbra, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
@@ -731,7 +731,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_antumbra, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas

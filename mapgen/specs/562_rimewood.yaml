@@ -172,7 +172,7 @@ events:
     - {script: 'pf_box_plaque(:c03_tog_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: puzzle_boxes
@@ -244,26 +244,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Rimewood Trapper: I found this Egg in a frozen pond. A Surskit Egg, I think—it was sitting right on the ice.'
-    - 'Rimewood Trapper: It''ll want a warm pond. Take it south?'
+    - 'Rimewood Trapper: Spotted this Surskit Egg resting smack on the ice of a frozen Rimewood tarn. Tough little shell, though it belongs nowhere near sleet.'
+    - 'Rimewood Trapper: Take it somewhere the puddles aren''t frozen solid?'
     - choices: [Take the Egg., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C03_EGG_2)
           then:
-          - 'Rimewood Trapper: Let it skate on puddles. It''ll be happy.'
+          - 'Rimewood Trapper: First rain-puddle you pass after it hatches, watch it skate—pure joy on four pins.'
           - selfswitch: [A, true]
           else: ['Rimewood Trapper: You''ve no room for it. Come back when you do.']
-      - ['Rimewood Trapper: That''s all right. I''ll be here if you change your mind.']
+      - ['Rimewood Trapper: I''ll keep it wrapped in my spare wool scarf till you''re ready.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 09, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
-  - commands: ['Rimewood Trapper: I still check the pond. Nothing else has laid there.']
+  - commands: ['Rimewood Trapper: Checked the tarn at daybreak. Just frost and quiet—glad that Egg got a warmer start.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 09, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -277,7 +277,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 01, dir: down}
+    graphic: {sprite: trainer_PSYCHIC_F, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: errands
@@ -294,7 +294,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: optional_areas

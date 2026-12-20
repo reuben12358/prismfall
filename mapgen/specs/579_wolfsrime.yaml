@@ -236,7 +236,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: errands
@@ -251,7 +251,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: errands

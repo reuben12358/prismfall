@@ -114,7 +114,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/BARBARACLE}
-    - A Barbaracle is clinging to a rock in the still water, all seven heads turning to look at you.
+    - A Barbaracle grips a slick boulder in the dead-flat stillness of the lake. Every clawed head snaps round in chilling unison.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C11_STATIC_2))'

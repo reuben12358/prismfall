@@ -459,25 +459,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Verdigris Brewer: This Shuckle has been fermenting berries in its shell for years. My best batches come from it.'
-    - 'Verdigris Brewer: But I''m closing the brewery. Will you take it?'
+    - 'Verdigris Brewer: This Shuckle''s been brewing sweet berry-nectar inside its shell for my Verdigris taproom for five good years. Best vintage in the valley.'
+    - 'Verdigris Brewer: My joints say it''s time to shutter the vats, and a shell that clever shouldn''t sit idle. Take it?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C12_GIFT_5)
           then:
-          - 'Verdigris Brewer: Feed it berries. You''ll see.'
+          - 'Verdigris Brewer: Tuck ripe berries into its shell on long marches—you''ll thank me when it shares a sip.'
           - selfswitch: [A, true]
-      - ['Verdigris Brewer: That''s all right. I''ll be here if you change your mind.']
+      - ['Verdigris Brewer: No hurry, traveller. Good fermenting never rushes anyway.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_POKEMONBREEDER, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
-  - commands: ['Verdigris Brewer: I miss that brew. Nobody else could make it.']
+  - commands: ['Verdigris Brewer: Locked the cellar doors this morning. Nobody in Verdigris will ever match that shell''s brew.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_POKEMONBREEDER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -488,25 +488,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Verdigris Inventor: My Skorupi keeps clawing my blueprints. A Spoink would just bounce quietly.'
-    - 'Verdigris Inventor: Trade me a Spoink for Skorupi?'
+    - 'Verdigris Inventor: My Skorupi shreds every Verdigris dynamo blueprint I unroll with those pincers. A Spoink would just bounce politely in the corner while
+      I draft.'
+    - 'Verdigris Inventor: Got a Spoink? Trade it for this snippy Skorupi before my patent deadline!'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C12_TRADE_1)
           then:
-          - 'Verdigris Inventor: Skorupi''s yours. Watch your papers.'
+          - 'Verdigris Inventor: Steady rhythm, intact parchment! Keep Skorupi''s tail away from your map-scrolls.'
           - selfswitch: [A, true]
-      - ['Verdigris Inventor: Then my blueprints keep getting shredded.']
+      - ['Verdigris Inventor: Right—back to piecing schematics together with pine resin.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
-  - commands: ['Verdigris Inventor: Spoink bounces and my blueprints survive.']
+  - commands: ['Verdigris Inventor: Spoink bounces a calm metronome beside my drafting desk. Finished three inventions already!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -520,7 +521,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 21, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands
@@ -535,7 +536,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_15)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_BLACKBELT, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands

@@ -1673,7 +1673,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/ESCAVALIER}
-    - An Escavalier stands among the roots, armour gleaming. It lowers its lances as you come near.
+    - An Escavalier holds rigid watch amid the tangled Rootdeep arches, burnished steel gleaming in the dusk. It levels twin lances at your chest.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C09_STATIC_1))'
@@ -1705,7 +1705,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 9]
   story: optional_areas

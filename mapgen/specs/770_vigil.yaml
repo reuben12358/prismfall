@@ -753,25 +753,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Vigil Lamplighter: My Hippopotas keeps blowing sand into the lamps. An Eevee would just sit by them and keep me company.'
-    - 'Vigil Lamplighter: Trade me an Eevee for Hippopotas?'
+    - 'Vigil Lamplighter: My Hippopotas sneezes dry Vigil sand straight into my watch-lanterns every dusk. An Eevee would curl quiet by the flame while I trim wicks.'
+    - 'Vigil Lamplighter: Have you an Eevee? I''ll trade you this sturdy little Hippopotas right here.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C13_TRADE_1)
           then:
-          - 'Vigil Lamplighter: Hippopotas is yours. It''ll keep you warm in the cold.'
+          - 'Vigil Lamplighter: Warm fur and zero grit! Hippopotas will keep you steady through any desert storm.'
           - selfswitch: [A, true]
-      - ['Vigil Lamplighter: Then the lamps keep filling with sand.']
+      - ['Vigil Lamplighter: Back to shaking sand out of the oil-wells again, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
     cond:
       var: [STORY_CHAPTER, 13]
-  - commands: ['Vigil Lamplighter: Eevee sits by the lamps every night. It''s lovely.']
+  - commands: ['Vigil Lamplighter: Eevee curls by the watch-fire every shift. Even the desert night feels gentler now.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
     cond: {self: A}
   story: event_wave
 raw: data/raw/770.npy

@@ -727,7 +727,7 @@ events:
     - {script: 'pf_box_plaque(:c07_swa_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -742,7 +742,7 @@ events:
     - {script: 'pf_box(:c07_swa_6, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -757,7 +757,7 @@ events:
     - {script: 'pf_box(:c07_swa_6, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -772,7 +772,7 @@ events:
     - {script: 'pf_box(:c07_swa_6, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -787,7 +787,7 @@ events:
     - {script: 'pf_box_plaque(:c07_lev_14)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -802,7 +802,7 @@ events:
     - {script: 'pf_box(:c07_lev_14, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -817,7 +817,7 @@ events:
     - {script: 'pf_box(:c07_lev_14, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -832,7 +832,7 @@ events:
     - {script: 'pf_box(:c07_lev_14, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -847,7 +847,7 @@ events:
     - {script: 'pf_box(:c07_lev_14, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -862,7 +862,7 @@ events:
     - {script: 'pf_box(:c07_lev_14, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -879,7 +879,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: optional_areas
@@ -896,7 +896,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: optional_areas
@@ -913,7 +913,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: optional_areas

@@ -163,9 +163,9 @@ tr.quest(:ER_C01_1, {
   :steps => { :ask => "Show the harbour kid a Shinx." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_1_G, :neutral, "Grandad says Shinx glow in the dark when they're happy. I've never seen one up close."], [:ER_C01_1_G, :neutral, "Could you catch one and show me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:SHINX)", :then => [[:ER_C01_1_G, :neutral, "It's glowing! Grandad was right! Here—I saved this for whoever showed me."], { :complete => true }], :else => [[:ER_C01_1_G, :neutral, "No Shinx yet? They like long grass near the coast."]] }],
-    :after => [[:ER_C01_1_G, :neutral, "I've drawn your Shinx forty times. My best one is on the fridge."]]
+    :offer => [[:ER_C01_1_G, :neutral, "Grandad swears Shinx light up like harbour lanterns whenever they're proud of themselves, only I've never seen one up close."], [:ER_C01_1_G, :neutral, "If you catch a Shinx, would you bring it down to the breakwater so I can see?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_1_G, :neutral, "Brilliant! I'll keep my sketchpad dry right here by the pilings!"]]], ["Not now.", [[:ER_C01_1_G, :neutral, "Aw, fair enough—I'll just keep squinting at the tall grass from here."]]]] }],
+    :turnin => [{ :if => "party_has(:SHINX)", :then => [[:ER_C01_1_G, :neutral, "WHOA—its fur really does spark blue! Grandad wasn't spinning tall tales! Here, take my saved allowance!"], { :complete => true }], :else => [[:ER_C01_1_G, :neutral, "Still hunting that Shinx? Grandad says they prowled the coastal grass past Saltmere."]] }],
+    :after => [[:ER_C01_1_G, :neutral, "Sketched your Shinx forty times already. Mum pinned the sparkliest one straight over the hearth!"]]
   } })
 tr.quest(:ER_C01_2, {
   :trial => :ELOWEN, :title => "A Letter for Old Town", :giver => "Postmistress Orla", :map => 100, :where => "Ferrow's Landing", :rank => 1, :points => 1,
@@ -173,10 +173,10 @@ tr.quest(:ER_C01_2, {
   :steps => { :ask => "Take Orla's letter to Bess in Saltmere's Old Town.", :report => "Tell Postmistress Orla it was delivered." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_2_G, :neutral, "The ferry's late again and this letter's been sitting on my counter three days. It's for a lady in Saltmere's Old Town."], [:ER_C01_2_G, :neutral, "Would you carry it? You're going that way, I'd wager."], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C01_2_G, :neutral, "She got it? Oh, good. Three days late is better than never. Take this for your trouble."], { :complete => true }], :else => [[:ER_C01_2_G, :neutral, "Still got it? Old Town, by the lamps. She'll be watching for it."]] }],
-    :after => [[:ER_C01_2_G, :neutral, "The ferry came on time today. A miracle."]],
-    :handoff => [[:ER_C01_2_T, :neutral, "A letter from Ferrow's Landing? At last! I'd started to think the gulls ate it. Tell Orla thank you."], { :step => :report }]
+    :offer => [[:ER_C01_2_G, :neutral, "The Saltmere packet's delayed on the tide again, and this waxed letter for Bess in Saltmere's Old Town has been staring at me three days."], [:ER_C01_2_G, :neutral, "You've got brisker boots than our ferryman—could you run it over to Bess for me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_2_G, :neutral, "Bless your stride! Bess lives near the Old Town lamp-posts—can't miss her."]]], ["Not now.", [[:ER_C01_2_G, :neutral, "No bother, dear. Three days or four, the gulls won't steal it off my counter."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C01_2_G, :neutral, "Safe in Bess's hands? That's one less scowl on tomorrow's ferry. Here, earned every copper!"], { :complete => true }], :else => [[:ER_C01_2_G, :neutral, "Still tucking Bess's letter safe? Try Saltmere's Old Town by the streetlamps."]] }],
+    :after => [[:ER_C01_2_G, :neutral, "Miracle of miracles—the morning packet actually docked on the bell today!"]],
+    :handoff => [[:ER_C01_2_T, :neutral, "Post from Ferrow's Landing at last! I was halfway sure a Wingull ate it—tell Orla she's a saint!"], { :step => :report }]
   } })
 tr.quest(:ER_C01_3, {
   :trial => :ELOWEN, :title => "The Lost Lantern", :giver => "Ferryman Bryn", :map => 520, :where => "The Ferrymen's Mile", :rank => 1, :points => 1,
@@ -184,10 +184,10 @@ tr.quest(:ER_C01_3, {
   :steps => { :ask => "Find Bryn's ferry lantern in the Saltmere sea-cave.", :report => "Bring it back to Ferryman Bryn." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_3_G, :neutral, "I dropped my ferry lantern down in the Saltmere sea-cave chasing a Wingull that stole my lunch."], [:ER_C01_3_G, :neutral, "It's brass, with a blue glass. Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C01_3_G, :neutral, "My lantern! The blue glass isn't even cracked. You've saved my night crossings."], { :complete => true }], :else => [[:ER_C01_3_G, :neutral, "No lantern? Try the deep pool. Things sink there."]] }],
-    :after => [[:ER_C01_3_G, :neutral, "I tie my lunch to the boat now."]],
-    :found => ["Half-sunk by the pool: a brass ferry lantern with blue glass. Bryn's, for certain.", { :step => :report }]
+    :offer => [[:ER_C01_3_G, :neutral, "Chased a brazen Wingull down into the Saltmere sea-cave after it pinched my kipper roll, and dropped my brass ferry lantern."], [:ER_C01_3_G, :neutral, "It's fitted with blue harbour-glass. If you're brave enough for the deep pool, could you fish it out?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_3_G, :neutral, "Good lad! Check down by the Saltmere sea-cave's deep pool—brass sinks straight to the rim."]]], ["Not now.", [[:ER_C01_3_G, :neutral, "Fair enough. Guess I'm rowing tonight by moonlight and bad guesses."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C01_3_G, :neutral, "Not even a hairline crack in the blue glass! You've saved half a dozen night crossings—take this!"], { :complete => true }], :else => [[:ER_C01_3_G, :neutral, "No glint of blue glass yet? Look near the deep pool inside the Saltmere sea-cave."]] }],
+    :after => [[:ER_C01_3_G, :neutral, "Bolt my lunch tin straight to the gunwale now. Let the gulls try lifting oak planks!"]],
+    :found => ["Half-wedged in wet shingle beside the deep pool sits a stout brass ferry lantern with unbroken blue glass—Bryn's, no mistake.", { :step => :report }]
   } })
 tr.quest(:ER_C01_4, {
   :trial => :ELOWEN, :title => "Clay Underfoot", :giver => "Potter Hesk", :map => 521, :where => "Windfall Row", :rank => 1, :points => 1,
@@ -195,9 +195,9 @@ tr.quest(:ER_C01_4, {
   :steps => { :ask => "Show the potter a Ground-type Pokémon." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_4_G, :neutral, "I'm out of good clay, and I hear Ground-type Pokémon can smell it under the soil."], [:ER_C01_4_G, :neutral, "If you have one, would you let it sniff around my yard?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:GROUND)", :then => [[:ER_C01_4_G, :neutral, "Look at it dig! Right there—the best clay I've seen in years. Here, take this."], { :complete => true }], :else => [[:ER_C01_4_G, :neutral, "No Ground-type with you? Come back when you've one."]] }],
-    :after => [[:ER_C01_4_G, :neutral, "My new pots are the best I've ever thrown. Your Pokémon has a nose for it."]]
+    :offer => [[:ER_C01_4_G, :neutral, "My clay pit's gone dry as chalk, and old Windfall potters swear a Ground-type Pokémon can nose out fresh red seam straight through turf."], [:ER_C01_4_G, :neutral, "Got a Ground-type in your team willing to sniff round my yard?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_4_G, :neutral, "Splendid! Bring your Ground-type right back here whenever you've got one ready."]]], ["Not now.", [[:ER_C01_4_G, :neutral, "No hurry—bad clay makes crooked jugs, so I'd rather wait."]]]] }],
+    :turnin => [{ :if => "party_has_type(:GROUND)", :then => [[:ER_C01_4_G, :neutral, "Look at it paw that turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!"], { :complete => true }], :else => [[:ER_C01_4_G, :neutral, "No Ground-type travelling with you yet? Bring one by and we'll test the subsoil!"]] }],
+    :after => [[:ER_C01_4_G, :neutral, "Threw six pitchers off that new seam already. Even the Saltmere merchants stopped haggling to stare!"]]
   } })
 tr.quest(:ER_C01_5, {
   :trial => :ELOWEN, :title => "Stocking the Ferry", :giver => "Ferry Medic", :map => 520, :where => "The Ferrymen's Mile", :rank => 1, :points => 1,
@@ -205,9 +205,9 @@ tr.quest(:ER_C01_5, {
   :steps => { :ask => "Bring the ferry medic 3 Potions." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_5_G, :neutral, "Every crossing, somebody's Pokémon gets hurt on the rocks. I'm out of Potions and the mart's in town."], [:ER_C01_5_G, :neutral, "Could you bring me three?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_5_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_5_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:POTION) >= 3", :then => [{ :take => [:POTION, 3] }, [:ER_C01_5_G, :neutral, "Three Potions! That'll see us through the week. Thank you."], { :complete => true }], :else => [[:ER_C01_5_G, :neutral, "No Potions yet? The mart sells them."]] }],
-    :after => [[:ER_C01_5_G, :neutral, "Not one Pokémon has fainted on my crossings this week."]]
+    :offer => [[:ER_C01_5_G, :neutral, "Every rough crossing scrapes some poor traveller's Pokémon on the jetty shale, and I'm plumb out of 3 Potions with the ferry still tied up."], [:ER_C01_5_G, :neutral, "Could you fetch me 3 Potions from town before the evening tide rolls in?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_5_G, :neutral, "Lifesaver! Three regular Potions—I'll keep the splint-box open right here."]]], ["Not now.", [[:ER_C01_5_G, :neutral, "All right—fingers crossed the next crossing stays glassy smooth."]]]] }],
+    :turnin => [{ :if => "item_qty(:POTION) >= 3", :then => [{ :take => [:POTION, 3] }, [:ER_C01_5_G, :neutral, "Three fresh Potions! That'll patch up a whole week's worth of bruised knees. Here's your fee!"], { :complete => true }], :else => [[:ER_C01_5_G, :neutral, "Still short those 3 Potions? Any Poké Mart counter stocks 'em by the crate."]] }],
+    :after => [[:ER_C01_5_G, :neutral, "Not a single Pokémon limped off the gangplank all week. Best supply run I've ever called in."]]
   } })
 tr.quest(:ER_C01_6, {
   :trial => :ELOWEN, :title => "Cliffside Chorus", :giver => "Lacecliff Birdwatcher", :map => 527, :where => "Lacecliff Walk", :rank => 1, :points => 1,
@@ -215,9 +215,9 @@ tr.quest(:ER_C01_6, {
   :steps => { :ask => "Show the birdwatcher a Kricketot." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_6_G, :neutral, "I've been listening to Kricketot all night, but I've never actually seen one. They hide when I come close."], [:ER_C01_6_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_6_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_6_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:KRICKETOT)", :then => [[:ER_C01_6_G, :neutral, "Oh! It's so small. And it really does sound like a xylophone. Thank you."], { :complete => true }], :else => [[:ER_C01_6_G, :neutral, "No Kricketot yet? Listen for the clicking in the grass."]] }],
-    :after => [[:ER_C01_6_G, :neutral, "I recorded the cliff chorus last night. Your Kricketot was in it, I'm sure."]]
+    :offer => [[:ER_C01_6_G, :neutral, "Every twilight on Lacecliff Walk I hear Kricketot tapping out a sweet wooden rhythm, yet the little devils freeze silent whenever I peer in."], [:ER_C01_6_G, :neutral, "Could you catch a Kricketot and let me admire one up close?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_6_G, :neutral, "Delightful! I'll keep my notebook open on the cliff rail till you return."]]], ["Not now.", [[:ER_C01_6_G, :neutral, "Ah, patience is half of field-watching anyway. Another twilight, perhaps."]]]] }],
+    :turnin => [{ :if => "party_has(:KRICKETOT)", :then => [[:ER_C01_6_G, :neutral, "Oh, it's barely the size of a teacup—and those little collars really chime like rosewood! Take this with my thanks!"], { :complete => true }], :else => [[:ER_C01_6_G, :neutral, "No Kricketot yet? Listen for a crisp wooden rattle in the tall grass along the cliffs."]] }],
+    :after => [[:ER_C01_6_G, :neutral, "Noted down the whole cliffside evening chorus last night. Swear I recognized your Kricketot's tempo!"]]
   } })
 tr.quest(:ER_C01_7, {
   :trial => :ELOWEN, :title => "The Shepherd's Lunch", :giver => "Marram Shepherd", :map => 528, :where => "Marram Down", :rank => 1, :points => 1,
@@ -225,10 +225,10 @@ tr.quest(:ER_C01_7, {
   :steps => { :ask => "Take the shepherd's lunch to her brother on Windfall Row.", :report => "Tell Marram Shepherd it was delivered." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_7_G, :neutral, "My brother left for Windfall Row without his lunch again. He'll be grumpy by noon."], [:ER_C01_7_G, :neutral, "Would you take it to him?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_7_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_7_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C01_7_G, :neutral, "He got it? Did he say thank you? He didn't, did he. Here's something from me."], { :complete => true }], :else => [[:ER_C01_7_G, :neutral, "He's on Windfall Row, by the fences. You can't miss the grumbling."]] }],
-    :after => [[:ER_C01_7_G, :neutral, "He remembered his lunch today. I'm stunned."]],
-    :handoff => [[:ER_C01_7_T, :neutral, "My lunch! Bless her. I was about to eat the grass with the sheep. Tell her—tell her I said thanks."], { :step => :report }]
+    :offer => [[:ER_C01_7_G, :neutral, "My brother marched off to Windfall Row at dawn without his mutton pasty—by noon he'll be grumpy enough to chew wool."], [:ER_C01_7_G, :neutral, "Could you run this lunch bundle over to him on Windfall Row?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_7_G, :neutral, "You're a treasure! Just listen for stomach-growling by the Windfall fences."]]], ["Not now.", [[:ER_C01_7_G, :neutral, "Fair enough—let him chew marram grass till supper, see if I care."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C01_7_G, :neutral, "Bet he grumbled through a mouthful instead of thanking you properly, didn't he? Here, take this from me!"], { :complete => true }], :else => [[:ER_C01_7_G, :neutral, "Still carrying his pasty? He'll be sulking beside the fences on Windfall Row."]] }],
+    :after => [[:ER_C01_7_G, :neutral, "He actually packed his own lunch tin this morning. I checked the sky for falling stars."]],
+    :handoff => [[:ER_C01_7_T, :neutral, "My pasty! Bless her—I was ten minutes from fighting a Mareep for clover. Tell her... tell her cheers!"], { :step => :report }]
   } })
 tr.quest(:ER_C01_8, {
   :trial => :ELOWEN, :title => "A Hook in the Cave", :giver => "Fisher Tam", :map => 520, :where => "The Ferrymen's Mile", :rank => 1, :points => 1,
@@ -236,10 +236,10 @@ tr.quest(:ER_C01_8, {
   :steps => { :ask => "Find Tam's lucky hook in the Saltmere sea-cave.", :report => "Bring it back to Fisher Tam." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_8_G, :neutral, "I lost my lucky hook in the Tidal Sea-Cave. My grandfather carved it from whalebone."], [:ER_C01_8_G, :neutral, "Would you look for it? I'm too old for those rocks."], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_8_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_8_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C01_8_G, :neutral, "That's it! Grandfather's hook. I'll never take it in the caves again."], { :complete => true }], :else => [[:ER_C01_8_G, :neutral, "Not yet? It'll be on the first floor, near the water."]] }],
-    :after => [[:ER_C01_8_G, :neutral, "I've caught more fish this week than all last month."]],
-    :found => ["Wedged between two rocks: a carved whalebone fishing hook, smooth with age.", { :step => :report }]
+    :offer => [[:ER_C01_8_G, :neutral, "Snagged grandad's sixty-year whalebone hook inside Saltmere Tidal Sea-Cave 1F, and my old knees won't take wet slate."], [:ER_C01_8_G, :neutral, "Would you scout the cave's first floor and bring that old hook back to me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_8_G, :neutral, "Bless you! Check near the wet stones on the first floor of the Tidal Sea-Cave."]]], ["Not now.", [[:ER_C01_8_G, :neutral, "No rush, young'un. Whalebone's lasted sixty years; it'll wait a spell longer."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C01_8_G, :neutral, "Grandad's own whalebone! Not a chip off the barb! You've earned every silver piece in my tin—take it!"], { :complete => true }], :else => [[:ER_C01_8_G, :neutral, "No sign of grandad's hook? Search the first floor of the Saltmere Tidal Sea-Cave near the tide-edge."]] }],
+    :after => [[:ER_C01_8_G, :neutral, "Hauled three fat bass before breakfast. Retired the whalebone hook to my hatband where caves can't touch it."]],
+    :found => ["Wedged tight in a chalk cleft above the tide-line gleams a hand-carved whalebone hook, smooth as ivory.", { :step => :report }]
   } })
 tr.quest(:ER_C01_9, {
   :trial => :ELOWEN, :title => "Poison in the Patch", :giver => "Herb Gatherer", :map => 528, :where => "Marram Down", :rank => 1, :points => 1,
@@ -247,9 +247,9 @@ tr.quest(:ER_C01_9, {
   :steps => { :ask => "Show the herb gatherer a Poison-type Pokémon." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_9_G, :neutral, "Something's poisoning my herb patch, and I can't tell which plants are safe."], [:ER_C01_9_G, :neutral, "A Poison-type Pokémon could sniff out the bad ones. Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_9_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_9_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:POISON)", :then => [[:ER_C01_9_G, :neutral, "It went straight to the nightshade! I'd never have known. Thank you."], { :complete => true }], :else => [[:ER_C01_9_G, :neutral, "No Poison-type with you? Come back with one."]] }],
-    :after => [[:ER_C01_9_G, :neutral, "My herbs are safe again. I mark the bad ones with ribbons now."]]
+    :offer => [[:ER_C01_9_G, :neutral, "Something nasty's crept into my Marram Down herb beds, and half the leaves look identical to sweet sage till they blister your thumb."], [:ER_C01_9_G, :neutral, "A Poison-type Pokémon could scent the foul stems in two seconds. Have you got one to show me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_9_G, :neutral, "Oh, wonderful! Bring any Poison-type by whenever you've got one in your party."]]], ["Not now.", [[:ER_C01_9_G, :neutral, "I'll keep wearing thick leather gardening gloves till you swing back."]]]] }],
+    :turnin => [{ :if => "party_has_type(:POISON)", :then => [[:ER_C01_9_G, :neutral, "Straight to the hidden nightshade shoots without hesitating! You just saved my whole tea harvest—here!"], { :complete => true }], :else => [[:ER_C01_9_G, :neutral, "Haven't caught a Poison-type yet? Bring one along so we can weed out the blight!"]] }],
+    :after => [[:ER_C01_9_G, :neutral, "Tied bright red twine around every bad patch. My customers can drink chamomile in peace again!"]]
   } })
 tr.quest(:ER_C01_10, {
   :trial => :ELOWEN, :title => "Ranger Supplies", :giver => "Cliff Ranger", :map => 527, :where => "Lacecliff Walk", :rank => 1, :points => 1,
@@ -257,9 +257,9 @@ tr.quest(:ER_C01_10, {
   :steps => { :ask => "Bring the cliff ranger 4 Ultra Balls." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_10_G, :neutral, "Injured Pokémon wash up on the cliffs, and I need Ultra Balls to carry them to the Pokémon Center safely."], [:ER_C01_10_G, :neutral, "Could you bring me four?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_10_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_10_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:ULTRABALL) >= 4", :then => [{ :take => [:ULTRABALL, 4] }, [:ER_C01_10_G, :neutral, "Four Ultra Balls. That's four Pokémon I can get to safety. Here."], { :complete => true }], :else => [[:ER_C01_10_G, :neutral, "Still need those Ultra Balls. The mart has them."]] }],
-    :after => [[:ER_C01_10_G, :neutral, "I carried a hurt Wingull to the Center yesterday. Your Ultra Balls helped."]]
+    :offer => [[:ER_C01_10_G, :neutral, "Rough swells toss bruised sea-Pokémon onto Lacecliff ledges every storm, and plain Poké Balls snap open before I can haul 'em to the Center."], [:ER_C01_10_G, :neutral, "Could you fetch me 4 Ultra Balls so I can lift 'em off the rocks safely?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_10_G, :neutral, "Solid work—four Ultra Balls will keep the whole cliff beat covered."]]], ["Not now.", [[:ER_C01_10_G, :neutral, "Understood. I'll make do with splints and climbing rope till then."]]]] }],
+    :turnin => [{ :if => "item_qty(:ULTRABALL) >= 4", :then => [{ :take => [:ULTRABALL, 4] }, [:ER_C01_10_G, :neutral, "Four crisp Ultra Balls—that's four stranded Pokémon guaranteed a safe ride to Nurse Joy. Take this!"], { :complete => true }], :else => [[:ER_C01_10_G, :neutral, "Still looking for those 4 Ultra Balls? Grab four at a Poké Mart when you're in town."]] }],
+    :after => [[:ER_C01_10_G, :neutral, "Lifted a battered Wingull off the lower ledge yesterday. Your Ultra Ball snapped shut clean on the first toss."]]
   } })
 tr.quest(:ER_C01_11, {
   :trial => :ELOWEN, :title => "Who Haunts Old Town?", :giver => "Old Town Ghost-Hunter", :map => 147, :where => "Saltmere - Old Town", :rank => 1, :points => 1,
@@ -267,9 +267,9 @@ tr.quest(:ER_C01_11, {
   :steps => { :ask => "Show the ghost-hunter a Shuppet." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_11_G, :neutral, "I've been hunting the ghost of Old Town for years. I think it's a Shuppet, but I've never seen one."], [:ER_C01_11_G, :neutral, "Catch one and show me, so I know what I'm looking for?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_11_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_11_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:SHUPPET)", :then => [[:ER_C01_11_G, :neutral, "That's it! That's the shape I've seen in the windows. Thank you, truly."], { :complete => true }], :else => [[:ER_C01_11_G, :neutral, "No Shuppet yet? They come out at night."]] }],
-    :after => [[:ER_C01_11_G, :neutral, "Now I know what I'm hunting. It knows I know. We have an understanding."]]
+    :offer => [[:ER_C01_11_G, :neutral, "Spent three misty winters chasing Old Town's rattling shade. Folk swear it's a Shuppet, only I've never seen one up close!"], [:ER_C01_11_G, :neutral, "Could you catch a Shuppet and show me its silhouette?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_11_G, :neutral, "Aha! Show me a genuine Shuppet and we'll crack Old Town's spook wide open!"]]], ["Not now.", [[:ER_C01_11_G, :neutral, "Fair enough—the Old Town shutters will keep rattling a little longer."]]]] }],
+    :turnin => [{ :if => "party_has(:SHUPPET)", :then => [[:ER_C01_11_G, :neutral, "THAT'S the exact rag-doll outline I've glimpsed on the eaves! Mystery solved at last—take your finder's fee!"], { :complete => true }], :else => [[:ER_C01_11_G, :neutral, "No Shuppet in your party yet? Try poking around shadows once dusk settles."]] }],
+    :after => [[:ER_C01_11_G, :neutral, "Turns out our Old Town haunt just likes stealing dried lavender off sills. Left it a sachet—quiet ever since!"]]
   } })
 tr.quest(:ER_C01_12, {
   :trial => :ELOWEN, :title => "Fresh from the Market", :giver => "Market Fishmonger", :map => 140, :where => "Saltmere - Promenade & Market", :rank => 1, :points => 1,
@@ -277,10 +277,10 @@ tr.quest(:ER_C01_12, {
   :steps => { :ask => "Take the fishmonger's order to the harbour cook.", :report => "Tell Market Fishmonger it was delivered." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_12_G, :neutral, "The harbour cook ordered fresh fish and my runner's gone home sick."], [:ER_C01_12_G, :neutral, "Would you carry it down to the harbour for me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_12_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C01_12_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C01_12_G, :neutral, "Delivered? You're a lifesaver. Here, take this."], { :complete => true }], :else => [[:ER_C01_12_G, :neutral, "The harbour cook's on the breakwater. Hurry, before it stops being fresh."]] }],
-    :after => [[:ER_C01_12_G, :neutral, "My runner's back. I almost miss you."]],
-    :handoff => [[:ER_C01_12_T, :neutral, "Fresh fish! Just in time for supper. Tell the fishmonger it smells perfect."], { :step => :report }]
+    :offer => [[:ER_C01_12_G, :neutral, "The harbour cook ordered a crate of silver mackerel for the twilight stew, and my runner caught a sour stomach right before the bell."], [:ER_C01_12_G, :neutral, "Reckon you could hustle this fish basket down to the cook on Saltmere's Harbour & Breakwater?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_12_G, :neutral, "Brilliant—keep it out of the sun and hand it straight to the cook on the breakwater!"]]], ["Not now.", [[:ER_C01_12_G, :neutral, "Well, if the whole breakwater smells like boiled turnips tonight, don't blame me."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C01_12_G, :neutral, "Made it before the pot boiled dry? You've got quicker sea-legs than my whole crew—here!"], { :complete => true }], :else => [[:ER_C01_12_G, :neutral, "Still lugging that mackerel crate? Hurry down to the Harbour & Breakwater before it loses its shine!"]] }],
+    :after => [[:ER_C01_12_G, :neutral, "My runner's back on his feet, though the cook still asks when the fast Trainer's coming round."]],
+    :handoff => [[:ER_C01_12_T, :neutral, "Fresh silver mackerel still smelling of cold tide! Tell that fishmonger I'll name tonight's chowder after him!"], { :step => :report }]
   } })
 tr.quest(:ER_C02_1, {
   :trial => :ELOWEN, :title => "Salt for the Ford", :giver => "Salt-Rake Morwen", :map => 541, :where => "The Grey Saltings", :rank => 1, :points => 1,
@@ -288,10 +288,10 @@ tr.quest(:ER_C02_1, {
   :steps => { :ask => "Take Morwen's salt sack to the dyers at the ford.", :report => "Tell Salt-Rake Morwen it was delivered." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_1_G, :neutral, "The dyers at the ford need salt to fix their colours. I've raked a sack, but my back won't carry it."], [:ER_C02_1_G, :neutral, "Would you take it to them?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C02_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_1_G, :neutral, "Delivered? Good. They'll have their colours set by tonight. Here."], { :complete => true }], :else => [[:ER_C02_1_G, :neutral, "The Dyers' Ford is just south. They'll be waiting."]] }],
-    :after => [[:ER_C02_1_G, :neutral, "The dyers sent me a blue scarf. Salt-blue, they called it."]],
-    :handoff => [[:ER_C02_1_T, :neutral, "Morwen's salt! Now the indigo will hold. Tell her the next scarf is hers."], { :step => :report }]
+    :offer => [[:ER_C02_1_G, :neutral, "The dyers down at Dyers' Ford need a sack of coarse grey salt to lock their indigo vats, and my lower back's threatening mutiny."], [:ER_C02_1_G, :neutral, "Mind hauling this salt sack south to Dye-Master Hollis at the Dyers' Ford?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_1_G, :neutral, "Cheers, traveller! Take it straight south to Dye-Master Hollis at the Ford."]]], ["Not now.", [[:ER_C02_1_G, :neutral, "No worries—my lumbago and I will stare at the sack a while longer."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_1_G, :neutral, "Got it there dry as bone? They'll have the river running royal blue by dusk—here's your cut!"], { :complete => true }], :else => [[:ER_C02_1_G, :neutral, "Still carrying that grey salt? Dye-Master Hollis is waiting down at the Dyers' Ford."]] }],
+    :after => [[:ER_C02_1_G, :neutral, "Hollis sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud."]],
+    :handoff => [[:ER_C02_1_T, :neutral, "Morwen's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!"], { :step => :report }]
   } })
 tr.quest(:ER_C02_2, {
   :trial => :ELOWEN, :title => "The Lost Pickaxe", :giver => "Thistledown Miner", :map => 540, :where => "Thistledown Lea", :rank => 1, :points => 1,
@@ -299,10 +299,10 @@ tr.quest(:ER_C02_2, {
   :steps => { :ask => "Find the miner's pickaxe in the Brinecut Mine.", :report => "Bring it back to Thistledown Miner." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_2_G, :neutral, "I dropped my pickaxe in the Brinecut Mine when a Zubat flew at me."], [:ER_C02_2_G, :neutral, "It's got my initials on the handle. Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C02_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_2_G, :neutral, "My pickaxe! And the initials are still there. Thank you."], { :complete => true }], :else => [[:ER_C02_2_G, :neutral, "Not found it yet? It's down on the lower floor."]] }],
-    :after => [[:ER_C02_2_G, :neutral, "I carry a lantern in the mine now. For the Zubat."]],
-    :found => ["Leaning on the rock wall: a pickaxe with 'D.M.' carved into the handle.", { :step => :report }]
+    :offer => [[:ER_C02_2_G, :neutral, "A swooping Zubat clipped my hat inside Brinecut Mine B1F and I bolted clean out without my favourite ash-handled pickaxe."], [:ER_C02_2_G, :neutral, "It's got 'D.M.' burned into the haft. Think you could slip down to B1F and grab it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_2_G, :neutral, "Much obliged! Check the lower floor of Brinecut Mine—B1F—and watch your scalp for bats."]]], ["Not now.", [[:ER_C02_2_G, :neutral, "Fair enough. Guess I'm chipping brine-veins with a butter knife till then."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_2_G, :neutral, "Ha! Still sharp as the day I honed it! You saved my week's haul—take this for your trouble!"], { :complete => true }], :else => [[:ER_C02_2_G, :neutral, "No pickaxe yet? It'll be lying down on Brinecut Mine's lower floor, B1F."]] }],
+    :after => [[:ER_C02_2_G, :neutral, "Bought a hooded brass mine-lamp before going back down. Zubat can squeak all they like now."]],
+    :found => ["Propped neatly against damp shale on the lower floor rests a balanced miner's pickaxe with 'D.M.' branded on the ash handle.", { :step => :report }]
   } })
 tr.quest(:ER_C02_3, {
   :trial => :ELOWEN, :title => "Moles in the Garden", :giver => "Briarwick Gardener", :map => 120, :where => "Briarwick", :rank => 1, :points => 1,
@@ -310,9 +310,9 @@ tr.quest(:ER_C02_3, {
   :steps => { :ask => "Show the gardener a Ground-type Pokémon." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_3_G, :neutral, "Something's tunnelling under my garden and eating the roots."], [:ER_C02_3_G, :neutral, "A Ground-type Pokémon could follow the tunnels and find out what. Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C02_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:GROUND)", :then => [[:ER_C02_3_G, :neutral, "It found the tunnels straight away! Just a Diglett family. I'll move them gently. Thank you."], { :complete => true }], :else => [[:ER_C02_3_G, :neutral, "No Ground-type yet? Come back with one."]] }],
-    :after => [[:ER_C02_3_G, :neutral, "The Diglett moved to the meadow. My roots are growing again."]]
+    :offer => [[:ER_C02_3_G, :neutral, "Something cheeky's digging neat little tunnels clean under my Briarwick parsnips and nibbling the sweet tips off every last row."], [:ER_C02_3_G, :neutral, "A Ground-type Pokémon could trace the burrow without wrecking my beds. Got one with you?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_3_G, :neutral, "Oh, bless you! Bring a Ground-type back here and we'll peek under the soil gently."]]], ["Not now.", [[:ER_C02_3_G, :neutral, "Alright—guess the mystery burrower eats free parsnips one more night."]]]] }],
+    :turnin => [{ :if => "party_has_type(:GROUND)", :then => [[:ER_C02_3_G, :neutral, "Aha—a shy little Diglett brood! No harm done, we'll coax 'em out to the clover verge. Here's your reward!"], { :complete => true }], :else => [[:ER_C02_3_G, :neutral, "No Ground-type in your party yet? Swing by once you've got an earth-dweller along!"]] }],
+    :after => [[:ER_C02_3_G, :neutral, "The Diglett settled happily by the stone wall and my parsnips grew fat as turnips!"]]
   } })
 tr.quest(:ER_C02_4, {
   :trial => :ELOWEN, :title => "Bandages and Potions", :giver => "Ford Healer", :map => 552, :where => "The Dyers' Ford", :rank => 1, :points => 1,
@@ -320,9 +320,9 @@ tr.quest(:ER_C02_4, {
   :steps => { :ask => "Bring the ford healer 3 Super Potions." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_4_G, :neutral, "The dye vats are slippery, and somebody's Pokémon falls in every day."], [:ER_C02_4_G, :neutral, "Could you bring me three Super Potions?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C02_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:SUPERPOTION) >= 3", :then => [{ :take => [:SUPERPOTION, 3] }, [:ER_C02_4_G, :neutral, "Three Super Potions. That'll see us through the busy week. Thank you."], { :complete => true }], :else => [[:ER_C02_4_G, :neutral, "Still need those Super Potions. The mart sells them."]] }],
-    :after => [[:ER_C02_4_G, :neutral, "No one's fallen in the vats this week. Touch wood."]]
+    :offer => [[:ER_C02_4_G, :neutral, "Wet stone beside the Dyers' Ford vats is slicker than soap—some curious Pokémon tumbles in and bruises itself almost every afternoon."], [:ER_C02_4_G, :neutral, "Could you bring me 3 Super Potions so my clinic shelf isn't bare?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_4_G, :neutral, "Appreciate it! Three Super Potions—I'll keep the dry towels stacked right here."]]], ["Not now.", [[:ER_C02_4_G, :neutral, "No rush, just step wide around the indigo troughs on your way past!"]]]] }],
+    :turnin => [{ :if => "item_qty(:SUPERPOTION) >= 3", :then => [{ :take => [:SUPERPOTION, 3] }, [:ER_C02_4_G, :neutral, "Three Super Potions—now even the clumsiest dye-vat diver gets patched up quick. Here's your pay!"], { :complete => true }], :else => [[:ER_C02_4_G, :neutral, "Still short those 3 Super Potions? Check the Poké Mart counter next time you're near town."]] }],
+    :after => [[:ER_C02_4_G, :neutral, "Laid coarse reed mats round every vat rim. Not a single indigo-stained paw all week!"]]
   } })
 tr.quest(:ER_C02_5, {
   :trial => :ELOWEN, :title => "A Floating Flower", :giver => "Thistledown Botanist", :map => 540, :where => "Thistledown Lea", :rank => 1, :points => 1,
@@ -330,9 +330,9 @@ tr.quest(:ER_C02_5, {
   :steps => { :ask => "Show the botanist a Hoppip." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_5_G, :neutral, "I've been drawing every plant on Thistledown Lea. Every plant but one—the Hoppip. It floats away before I can finish."], [:ER_C02_5_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_5_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C02_5_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:HOPPIP)", :then => [[:ER_C02_5_G, :neutral, "Hold still—there! Finished. My collection is complete. Thank you."], { :complete => true }], :else => [[:ER_C02_5_G, :neutral, "No Hoppip yet? They drift over the meadow on windy days."]] }],
-    :after => [[:ER_C02_5_G, :neutral, "I've started a new collection. Clouds this time. They hold still even less."]]
+    :offer => [[:ER_C02_5_G, :neutral, "I'm sketching every flora species on Thistledown Lea for my field folio, except every wild Hoppip catches a breeze before I finish its ears!"], [:ER_C02_5_G, :neutral, "Could you bring a trained Hoppip here so I can draw one that holds still for ten seconds?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_5_G, :neutral, "Splendid! My charcoal sticks are sharpened and waiting right here on the Lea."]]], ["Not now.", [[:ER_C02_5_G, :neutral, "Ah, back to chasing pink specks across the meadow with an easel, then."]]]] }],
+    :turnin => [{ :if => "party_has(:HOPPIP)", :then => [[:ER_C02_5_G, :neutral, "Steady—just like that—DONE! Finest leaf-curls in the whole folio! Take this for your patience!"], { :complete => true }], :else => [[:ER_C02_5_G, :neutral, "No Hoppip travelling with you yet? Watch the breezy grass—they love drifting over the Lea."]] }],
+    :after => [[:ER_C02_5_G, :neutral, "Started a second folio of Elowen storm-clouds. Turns out clouds hold still even less than Hoppip."]]
   } })
 tr.quest(:ER_C02_6, {
   :trial => :ELOWEN, :title => "Salt for Briarwick", :giver => "Grey Saltings Trader", :map => 541, :where => "The Grey Saltings", :rank => 1, :points => 1,
@@ -340,10 +340,10 @@ tr.quest(:ER_C02_6, {
   :steps => { :ask => "Take the trader's salt to the Briarwick weaver.", :report => "Tell Grey Saltings Trader it was delivered." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_6_G, :neutral, "The Briarwick weavers ordered salt for their dye baths. I can't leave the stall."], [:ER_C02_6_G, :neutral, "Would you take it up to them?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_6_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C02_6_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_6_G, :neutral, "Delivered? Thank you. Here's a little something."], { :complete => true }], :else => [[:ER_C02_6_G, :neutral, "Briarwick's just north. The weaver's expecting it."]] }],
-    :after => [[:ER_C02_6_G, :neutral, "The weavers want twice as much next month. Business is good."]],
-    :handoff => [[:ER_C02_6_T, :neutral, "The salt from the Saltings! Perfect. Tell the trader we'll pay double next time."], { :step => :report }]
+    :offer => [[:ER_C02_6_G, :neutral, "The Briarwick Dyer ordered a cask of crystal salt for this week's mordant baths, and if I step off my Saltings stall the gulls rob me blind."], [:ER_C02_6_G, :neutral, "Could you carry this salt cask up to Briarwick for me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_6_G, :neutral, "Grand! Deliver it to the Briarwick Dyer up north and come right back for your silver."]]], ["Not now.", [[:ER_C02_6_G, :neutral, "Fair enough—hope their wool doesn't fade before another runner turns up."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_6_G, :neutral, "They want double next month? Ha—music to my ledger! Take your well-earned cut!"], { :complete => true }], :else => [[:ER_C02_6_G, :neutral, "Still hauling that salt cask? Head north to Briarwick and hand it to the Briarwick Dyer."]] }],
+    :after => [[:ER_C02_6_G, :neutral, "Already stacking twice as many barrels for Briarwick. Best errand runner on the marsh!"]],
+    :handoff => [[:ER_C02_6_T, :neutral, "Prime Grey Saltings crystal! Tell that trader we'll double our order next market day!"], { :step => :report }]
   } })
 tr.quest(:ER_C02_7, {
   :trial => :ELOWEN, :title => "The Lost Doll", :giver => "Thistledown Child", :map => 540, :where => "Thistledown Lea", :rank => 1, :points => 1,
@@ -351,10 +351,10 @@ tr.quest(:ER_C02_7, {
   :steps => { :ask => "Find the child's rag doll in the Brinecut Mine.", :report => "Bring it back to Thistledown Child." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_7_G, :neutral, "My big brother hid my rag doll in the mine to be mean. Now he can't find it either."], [:ER_C02_7_G, :neutral, "Please, could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_7_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C02_7_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_7_G, :neutral, "That's her! Thank you, thank you. My brother has to say sorry now."], { :complete => true }], :else => [[:ER_C02_7_G, :neutral, "Did you find her? She's got a red dress."]] }],
-    :after => [[:ER_C02_7_G, :neutral, "My brother said sorry. He also hid my shoes. We're working on it."]],
-    :found => ["Tucked behind a mine cart: a rag doll in a faded red dress.", { :step => :report }]
+    :offer => [[:ER_C02_7_G, :neutral, "My big brother hid my stitched rag doll inside Brinecut Mine B1F just to tease me, and now the big dummy got spooked and forgot where!"], [:ER_C02_7_G, :neutral, "She's wearing a faded red dress. Please, could you find her down in the mine?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_7_G, :neutral, "Thank you so much! Look on the lower floor of Brinecut Mine—B1F—she's tiny!"]]], ["Not now.", [[:ER_C02_7_G, :neutral, "Oh... okay. I'll keep glaring at my brother till somebody helps."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_7_G, :neutral, "MILLIE! Not even a loose button! Wait till Mum hears you had to rescue her from B1F—here, take my lucky coins!"], { :complete => true }], :else => [[:ER_C02_7_G, :neutral, "Found my doll yet? Look down on Brinecut Mine B1F—she's in a little red dress."]] }],
+    :after => [[:ER_C02_7_G, :neutral, "Brother had to wash dishes for a week AND apologize. Then he hid my left boot, so we're still negotiating."]],
+    :found => ["Tucked behind a rusted ore-cart wheel sits a stitched cloth doll in a faded red gingham dress, dusty but unharmed.", { :step => :report }]
   } })
 tr.quest(:ER_C02_8, {
   :trial => :ELOWEN, :title => "Bug Dye", :giver => "Ford Dyer", :map => 552, :where => "The Dyers' Ford", :rank => 1, :points => 1,
@@ -362,9 +362,9 @@ tr.quest(:ER_C02_8, {
   :steps => { :ask => "Show the dyer a Bug-type Pokémon." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_8_G, :neutral, "The best red dye comes from a powder some Bug-types shed."], [:ER_C02_8_G, :neutral, "If you've a Bug-type, could I brush a little powder off it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_8_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C02_8_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:BUG)", :then => [[:ER_C02_8_G, :neutral, "Just a pinch—there. That's the reddest red I've ever made. Thank you."], { :complete => true }], :else => [[:ER_C02_8_G, :neutral, "No Bug-type with you? Come back when you have one."]] }],
-    :after => [[:ER_C02_8_G, :neutral, "My red scarves sell faster than I can make them now."]]
+    :offer => [[:ER_C02_8_G, :neutral, "The truest crimson on the Dyers' Ford comes from a pinch of natural shimmer-dust brushed gently off a Bug-type Pokémon's scales."], [:ER_C02_8_G, :neutral, "Got a Bug-type in your party willing to spare a harmless dusting?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_8_G, :neutral, "Lovely! Just a feather-light brush—bring any Bug-type right back here."]]], ["Not now.", [[:ER_C02_8_G, :neutral, "No bother, my vat can simmer on madder-root till you're ready."]]]] }],
+    :turnin => [{ :if => "party_has_type(:BUG)", :then => [[:ER_C02_8_G, :neutral, "Just a whisper off the wing—oh, LOOK at that garnet flash in the vat! Here's your reward!"], { :complete => true }], :else => [[:ER_C02_8_G, :neutral, "Haven't got a Bug-type along yet? Bring one by and we'll make the brightest scarlet in Elowen!"]] }],
+    :after => [[:ER_C02_8_G, :neutral, "Sold out of crimson scarves before noon! Folk are asking if I bottled summer sunrise."]]
   } })
 tr.quest(:ER_C02_9, {
   :trial => :ELOWEN, :title => "Burns at the Salt Pans", :giver => "Salt-Boiler", :map => 541, :where => "The Grey Saltings", :rank => 1, :points => 1,
@@ -372,9 +372,9 @@ tr.quest(:ER_C02_9, {
   :steps => { :ask => "Bring the salt-boiler 4 Burn Heals." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_9_G, :neutral, "The salt pans boil all day, and my Pokémon keep burning their paws."], [:ER_C02_9_G, :neutral, "Could you bring me four Burn Heals?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_9_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C02_9_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:BURNHEAL) >= 4", :then => [{ :take => [:BURNHEAL, 4] }, [:ER_C02_9_G, :neutral, "Four Burn Heals. My Pokémon thank you. I thank you."], { :complete => true }], :else => [[:ER_C02_9_G, :neutral, "No Burn Heals yet? The mart sells them."]] }],
-    :after => [[:ER_C02_9_G, :neutral, "Not a single burned paw this week."]]
+    :offer => [[:ER_C02_9_G, :neutral, "Boiling brine-pans spit hot salt-scale all afternoon, and my haul-Pokémon keep scorching their pads stepping too close to the grates."], [:ER_C02_9_G, :neutral, "Could you fetch me 4 Burn Heals so I can cool their paws right?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_9_G, :neutral, "Good on you! Four Burn Heals—I'll keep the brine fires banked low till you're back."]]], ["Not now.", [[:ER_C02_9_G, :neutral, "Alright—guess we're wrapping paws in cold kelp leaves till then."]]]] }],
+    :turnin => [{ :if => "item_qty(:BURNHEAL) >= 4", :then => [{ :take => [:BURNHEAL, 4] }, [:ER_C02_9_G, :neutral, "Four Burn Heals—instant relief for the hardest-working crew on the Saltings! Take this!"], { :complete => true }], :else => [[:ER_C02_9_G, :neutral, "Still missing those 4 Burn Heals? Any Poké Mart stocks 'em on the front shelf."]] }],
+    :after => [[:ER_C02_9_G, :neutral, "Welded splash-guards onto the pan rims too. Not one blistered paw since Tuesday."]]
   } })
 tr.quest(:ER_C02_10, {
   :trial => :ELOWEN, :title => "A Pidove for the Loft", :giver => "Briarwick Pigeon-Fancier", :map => 120, :where => "Briarwick", :rank => 1, :points => 1,
@@ -382,9 +382,9 @@ tr.quest(:ER_C02_10, {
   :steps => { :ask => "Show the pigeon-fancier a Pidove." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_10_G, :neutral, "I keep pigeons, but I've never seen a wild Pidove up close. Is it true they come home from anywhere?"], [:ER_C02_10_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_10_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C02_10_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:PIDOVE)", :then => [[:ER_C02_10_G, :neutral, "What a fine bird! Look at those feathers. Thank you."], { :complete => true }], :else => [[:ER_C02_10_G, :neutral, "No Pidove yet? Look on the roads."]] }],
-    :after => [[:ER_C02_10_G, :neutral, "I've started training Pidove. They come home faster than my pigeons."]]
+    :offer => [[:ER_C02_10_G, :neutral, "I've bred Briarwick homing pigeons thirty years, yet I've never studied a real Trainer's Pidove up close. Folk swear they navigate through gales!"], [:ER_C02_10_G, :neutral, "Could you bring a Pidove by my loft so I can admire its wing-trim?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_10_G, :neutral, "Splendid! Show me a Pidove anytime—I'll put the kettle on."]]], ["Not now.", [[:ER_C02_10_G, :neutral, "No hurry, traveller. Good birds are worth waiting for."]]]] }],
+    :turnin => [{ :if => "party_has(:PIDOVE)", :then => [[:ER_C02_10_G, :neutral, "Look at that slate-grey wing bar and proud breastbone—nature's finest courier! Here, with my compliments!"], { :complete => true }], :else => [[:ER_C02_10_G, :neutral, "No Pidove perched on your shoulder yet? Keep an eye on the hedgerows along Elowen's roads."]] }],
+    :after => [[:ER_C02_10_G, :neutral, "Raised a Pidove pair of my own since then. They beat my old pigeons home from Saltmere by an hour!"]]
   } })
 tr.quest(:ER_C03_1, {
   :trial => :ELOWEN, :title => "The Lost Spindle", :giver => "Spinner Ilse", :map => 566, :where => "Spinners' Rise", :rank => 1, :points => 1,
@@ -392,10 +392,10 @@ tr.quest(:ER_C03_1, {
   :steps => { :ask => "Find Ilse's spindle at the Rehearsal.", :report => "Bring it back to Spinner Ilse." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_1_G, :neutral, "I left my spindle at the Rehearsal when I went to watch the players. Now it's gone."], [:ER_C03_1_G, :neutral, "It's carved with leaves. Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C03_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C03_1_G, :neutral, "My spindle! I'd know those leaves anywhere. Thank you."], { :complete => true }], :else => [[:ER_C03_1_G, :neutral, "Not found it? Look near the stage."]] }],
-    :after => [[:ER_C03_1_G, :neutral, "I don't go to the Rehearsal any more. The players were dreadful anyway."]],
-    :found => ["Under a bench: a wooden spindle carved with tiny leaves.", { :step => :report }]
+    :offer => [[:ER_C03_1_G, :neutral, "Slipped over to The Rehearsal to catch the travelling players and walked home without my ashwood drop-spindle—carved with tiny ivy leaves."], [:ER_C03_1_G, :neutral, "Can't spin winter yarn without it. Could you check around The Rehearsal for me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_1_G, :neutral, "Oh, bless you! Check under the benches and near the boards at The Rehearsal."]]], ["Not now.", [[:ER_C03_1_G, :neutral, "Well, my raw wool will just have to sit in a lump a while longer."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C03_1_G, :neutral, "My ivy spindle! Still balanced true to the grain! Take this, and thank you kindly!"], { :complete => true }], :else => [[:ER_C03_1_G, :neutral, "No carved spindle yet? Have a peek around the seating at The Rehearsal."]] }],
+    :after => [[:ER_C03_1_G, :neutral, "Staying clear of The Rehearsal from now on. Honestly, their third act dragged terribly anyway."]],
+    :found => ["Rolled beneath a rough-hewn rehearsal bench lies a smooth ashwood spindle etched with delicate ivy leaves.", { :step => :report }]
   } })
 tr.quest(:ER_C03_2, {
   :trial => :ELOWEN, :title => "Greening the Glade", :giver => "Glade Keeper", :map => 563, :where => "Rimewood Glade", :rank => 1, :points => 1,
@@ -403,9 +403,9 @@ tr.quest(:ER_C03_2, {
   :steps => { :ask => "Show the glade keeper a Grass-type Pokémon." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_2_G, :neutral, "The frost has killed half the glade. I've heard Grass-type Pokémon help plants recover."], [:ER_C03_2_G, :neutral, "Have you one that could walk the glade with me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C03_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:GRASS)", :then => [[:ER_C03_2_G, :neutral, "Look—the moss is greening where it walked. Thank you so much."], { :complete => true }], :else => [[:ER_C03_2_G, :neutral, "No Grass-type with you? Come back with one."]] }],
-    :after => [[:ER_C03_2_G, :neutral, "The glade's coming back. Slowly, but it's coming back."]]
+    :offer => [[:ER_C03_2_G, :neutral, "An early Isenmar freeze scorched half the ferns in Rimewood Glade black. Old woodsmen swear a Grass-type's presence wakes frost-shocked roots."], [:ER_C03_2_G, :neutral, "Have you a Grass-type Pokémon who'd walk the moss-ring with me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_2_G, :neutral, "Thank you—bring any Grass-type here and we'll give this glade a fighting chance."]]], ["Not now.", [[:ER_C03_2_G, :neutral, "The roots will sleep under rime a little longer, then."]]]] }],
+    :turnin => [{ :if => "party_has_type(:GRASS)", :then => [[:ER_C03_2_G, :neutral, "Look—fresh emerald shoots uncurling right behind its footprints! The glade remembers spring! Take this!"], { :complete => true }], :else => [[:ER_C03_2_G, :neutral, "No Grass-type with you yet? Come back when you've got one ready to wake the ferns!"]] }],
+    :after => [[:ER_C03_2_G, :neutral, "Half the moss-bank has turned green again. Winter doesn't always get the final word."]]
   } })
 tr.quest(:ER_C03_3, {
   :trial => :ELOWEN, :title => "Frostbite", :giver => "Wolfsrime Trapper", :map => 579, :where => "The Wolfsrime", :rank => 1, :points => 1,
@@ -413,9 +413,9 @@ tr.quest(:ER_C03_3, {
   :steps => { :ask => "Bring the trapper 3 Ice Heals." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_3_G, :neutral, "My Pokémon keep freezing in the Wolfsrime cold. I need Ice Heals."], [:ER_C03_3_G, :neutral, "Could you bring me three?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C03_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:ICEHEAL) >= 3", :then => [{ :take => [:ICEHEAL, 3] }, [:ER_C03_3_G, :neutral, "Three Ice Heals. That'll see us through the cold snap. Thank you."], { :complete => true }], :else => [[:ER_C03_3_G, :neutral, "Still need those Ice Heals. The mart sells them."]] }],
-    :after => [[:ER_C03_3_G, :neutral, "Not one of my Pokémon froze this week."]]
+    :offer => [[:ER_C03_3_G, :neutral, "Wind off the Wolfsrime bites sharp enough to glaze a hound's whiskers solid in five minutes, and my pack's shivering through my last scarf."], [:ER_C03_3_G, :neutral, "Could you haul 3 Ice Heals out here before the frostbite sets deep?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_3_G, :neutral, "Solid! Three Ice Heals—I'll keep the brazier fed till you swing back."]]], ["Not now.", [[:ER_C03_3_G, :neutral, "Right, back to thawing ears over birch twigs."]]]] }],
+    :turnin => [{ :if => "item_qty(:ICEHEAL) >= 3", :then => [{ :take => [:ICEHEAL, 3] }, [:ER_C03_3_G, :neutral, "Three Ice Heals—felt the chill lift off my pack straight away! Here's your pay, earned honest!"], { :complete => true }], :else => [[:ER_C03_3_G, :neutral, "Still need those 3 Ice Heals? Any Poké Mart keeps 'em stacked beside the Antidotes."]] }],
+    :after => [[:ER_C03_3_G, :neutral, "Stitched lined ear-flaps for the whole pack too. Frostbite hasn't touched us since."]]
   } })
 tr.quest(:ER_C03_4, {
   :trial => :ELOWEN, :title => "Pointing North", :giver => "Causeway Surveyor", :map => 560, :where => "Frostflat Causeway", :rank => 1, :points => 1,
@@ -423,9 +423,9 @@ tr.quest(:ER_C03_4, {
   :steps => { :ask => "Show the surveyor a Nosepass." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_4_G, :neutral, "My compass is broken. I've heard Nosepass always point north."], [:ER_C03_4_G, :neutral, "If you show me one, I can set my bearings by it."], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C03_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:NOSEPASS)", :then => [[:ER_C03_4_G, :neutral, "It points north! Perfect. My survey can continue. Thank you."], { :complete => true }], :else => [[:ER_C03_4_G, :neutral, "No Nosepass yet? They're in rocky places."]] }],
-    :after => [[:ER_C03_4_G, :neutral, "I've finished the causeway survey. I named a rock after your Nosepass."]]
+    :offer => [[:ER_C03_4_G, :neutral, "Dropped my brass transit compass on the Frostflat Causeway ice and snapped the pivot dead. Heard a Nosepass locks onto true north like iron!"], [:ER_C03_4_G, :neutral, "Show me a Nosepass so I can sight my surveyor stakes straight?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_4_G, :neutral, "Brilliant! Bring a Nosepass here and my stone-line won't drift into Isenmar by accident!"]]], ["Not now.", [[:ER_C03_4_G, :neutral, "Guess I'm eyeballing north by moss on freezing rocks, then."]]]] }],
+    :turnin => [{ :if => "party_has(:NOSEPASS)", :then => [[:ER_C03_4_G, :neutral, "Snapped due north without a hair's tremor! Best compass in Velmora—here's your surveyor's stipend!"], { :complete => true }], :else => [[:ER_C03_4_G, :neutral, "No Nosepass yet? Try scouting rocky ledges and caves—they hate drifting far from stone."]] }],
+    :after => [[:ER_C03_4_G, :neutral, "Finished the causeway ledger right on grade. Named mile-marker seven Nosepass Crag in your honour!"]]
   } })
 tr.quest(:ER_C03_5, {
   :trial => :ELOWEN, :title => "Wool for the Spinners", :giver => "Frostwick Pass Guide", :map => 577, :where => "Frostwick Pass", :rank => 1, :points => 1,
@@ -433,10 +433,10 @@ tr.quest(:ER_C03_5, {
   :steps => { :ask => "Take the guide's wool bundle to the spinners on Spinners' Rise.", :report => "Tell Frostwick Pass Guide it was delivered." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_5_G, :neutral, "The spinners on the Rise ordered wool from the border flocks. The pass is too dangerous for the shepherds."], [:ER_C03_5_G, :neutral, "Would you carry it to them?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_5_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C03_5_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C03_5_G, :neutral, "Delivered? Wonderful. Here's your pay."], { :complete => true }], :else => [[:ER_C03_5_G, :neutral, "The spinners are on Spinners' Rise. They're waiting."]] }],
-    :after => [[:ER_C03_5_G, :neutral, "The spinners sent me a scarf. It's very warm."]],
-    :handoff => [[:ER_C03_5_T, :neutral, "The wool! At last. We'll have the winter cloaks done by first snow. Tell the guide thank you."], { :step => :report }]
+    :offer => [[:ER_C03_5_G, :neutral, "The spinners up on Spinners' Rise are waiting on raw border fleece before first blizzard, and the shepherds won't risk the icy pass."], [:ER_C03_5_G, :neutral, "You look sure-footed—could you haul this wool bale over to Spinners' Rise?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_5_G, :neutral, "Grand! Deliver it to the Rise Spinner on Spinners' Rise and hurry back for your coin."]]], ["Not now.", [[:ER_C03_5_G, :neutral, "Fair enough—bundle's heavy, I'll grant you that."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C03_5_G, :neutral, "Made it over the ice dry? You've got mountain-goat ankles! Here's your courier pay!"], { :complete => true }], :else => [[:ER_C03_5_G, :neutral, "Still lugging that border fleece? Take it over to the Rise Spinner on Spinners' Rise."]] }],
+    :after => [[:ER_C03_5_G, :neutral, "The spinners knit me a scarf thick enough to stop sleet. Worth every cold mile."]],
+    :handoff => [[:ER_C03_5_T, :neutral, "Thick border fleece at last! Now half the ridge won't freeze in December—tell the guide we owe him warm sleeves!"], { :step => :report }]
   } })
 tr.quest(:ER_C03_6, {
   :trial => :ELOWEN, :title => "The Lost Horn", :giver => "Wolfsrime Hunter", :map => 579, :where => "The Wolfsrime", :rank => 1, :points => 1,
@@ -444,10 +444,10 @@ tr.quest(:ER_C03_6, {
   :steps => { :ask => "Find the hunter's horn in Cocoonfall Hollow.", :report => "Bring it back to Wolfsrime Hunter." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_6_G, :neutral, "I dropped my hunting horn in Cocoonfall Hollow. It was my father's."], [:ER_C03_6_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_6_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C03_6_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C03_6_G, :neutral, "Father's horn! Thank you. I'll keep it on a cord from now on."], { :complete => true }], :else => [[:ER_C03_6_G, :neutral, "Not yet? It's in the hollow, near the cocoons."]] }],
-    :after => [[:ER_C03_6_G, :neutral, "I blew the horn at dawn. The whole valley heard it."]],
-    :found => ["Among the cocoons: an old hunting horn, its brass gone green.", { :step => :report }]
+    :offer => [[:ER_C03_6_G, :neutral, "Slipped on wet silk inside Cocoonfall Hollow and dropped my father's battered brass hunting horn somewhere under the hanging husks."], [:ER_C03_6_G, :neutral, "Can't bear leaving his horn to rust in the dark. Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_6_G, :neutral, "I owe you one—search around the cocoons inside Cocoonfall Hollow."]]], ["Not now.", [[:ER_C03_6_G, :neutral, "Understood. I'll work up the nerve to climb back down myself later."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C03_6_G, :neutral, "Father's horn! Still rings clear as frosty air! Take this—means more than coin to me."], { :complete => true }], :else => [[:ER_C03_6_G, :neutral, "No sign of my father's brass horn? Check among the silk clusters in Cocoonfall Hollow."]] }],
+    :after => [[:ER_C03_6_G, :neutral, "Wound it once at sunrise from the ridge. Swear the whole Wolfsrime valley echoed back."]],
+    :found => ["Cradled between fallen silk cocoons rests a weathered brass hunting horn, verdigris green along the bell.", { :step => :report }]
   } })
 tr.quest(:ER_C03_7, {
   :trial => :ELOWEN, :title => "Reading the Future", :giver => "Rimewood Fortune-Teller", :map => 562, :where => "The Rimewood", :rank => 1, :points => 1,
@@ -455,9 +455,9 @@ tr.quest(:ER_C03_7, {
   :steps => { :ask => "Show the fortune-teller a Psychic-type Pokémon." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_7_G, :neutral, "My crystal ball has gone cloudy. A Psychic-type Pokémon could help me see clearly again."], [:ER_C03_7_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_7_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C03_7_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:PSYCHIC)", :then => [[:ER_C03_7_G, :neutral, "The fog clears! I see—I see you, travelling far. Thank you."], { :complete => true }], :else => [[:ER_C03_7_G, :neutral, "No Psychic-type with you? Come back with one."]] }],
-    :after => [[:ER_C03_7_G, :neutral, "I see good things in your future. And some battles. Lots of battles."]]
+    :offer => [[:ER_C03_7_G, :neutral, "Rimewood's cold mist has clouded my crystal globe milk-white—can't read a single omen past Tuesday without a Psychic-type's clarity."], [:ER_C03_7_G, :neutral, "Would you bring a Psychic-type Pokémon here to clear the glass?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_7_G, :neutral, "The threads already shimmer! Bring a Psychic-type by whenever fate guides you back."]]], ["Not now.", [[:ER_C03_7_G, :neutral, "Even fog has its season. Return when your aura feels sharp."]]]] }],
+    :turnin => [{ :if => "party_has_type(:PSYCHIC)", :then => [[:ER_C03_7_G, :neutral, "Ah—the milkiness parts like frost! I see a long, bright road ahead of your boots... take this token!"], { :complete => true }], :else => [[:ER_C03_7_G, :neutral, "No Psychic-type walking beside you yet? Bring one by so we can pierce this haze!"]] }],
+    :after => [[:ER_C03_7_G, :neutral, "My crystal stays clear as winter ice now. Mostly shows you winning stubborn battles!"]]
   } })
 tr.quest(:ER_C03_8, {
   :trial => :ISENMAR, :title => "Cliff Rescue", :giver => "Gullcry Rescuer", :map => 561, :where => "Gullcry Cliffs", :rank => 1, :points => 1,
@@ -465,9 +465,9 @@ tr.quest(:ER_C03_8, {
   :steps => { :ask => "Bring the rescuer 4 Ultra Balls." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_8_G, :neutral, "Pokémon fall from the Gullcry Cliffs, and I need Ultra Balls to catch them before they hit the rocks."], [:ER_C03_8_G, :neutral, "Could you bring me four?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_8_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C03_8_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:ULTRABALL) >= 4", :then => [{ :take => [:ULTRABALL, 4] }, [:ER_C03_8_G, :neutral, "Four Ultra Balls. That's four lives saved. Thank you."], { :complete => true }], :else => [[:ER_C03_8_G, :neutral, "Still need those Ultra Balls. The mart sells them."]] }],
-    :after => [[:ER_C03_8_G, :neutral, "I caught a falling Wingull yesterday. It nipped me. I didn't mind."]]
+    :offer => [[:ER_C03_8_G, :neutral, "Gullcry gales whip young Pokémon clean off the sea-stacks, and I need sturdy Ultra Balls to snag 'em before the surf hits."], [:ER_C03_8_G, :neutral, "Could you bring me 4 Ultra Balls before the evening squall blows in?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_8_G, :neutral, "Right on—four Ultra Balls, and I'll hold the rope-post right here."]]], ["Not now.", [[:ER_C03_8_G, :neutral, "Fair enough. Hope the gulls keep their claws tight till then."]]]] }],
+    :turnin => [{ :if => "item_qty(:ULTRABALL) >= 4", :then => [{ :take => [:ULTRABALL, 4] }, [:ER_C03_8_G, :neutral, "Four Ultra Balls—solid steel grip for rough Isenmar winds! Take your share, friend!"], { :complete => true }], :else => [[:ER_C03_8_G, :neutral, "Still chasing those 4 Ultra Balls? Grab four at a Poké Mart before the next gale hits."]] }],
+    :after => [[:ER_C03_8_G, :neutral, "Snagged a tumbling Wingull off a sheer drop yesterday. Bit my thumb to say thanks."]]
   } })
 tr.quest(:ER_C03_9, {
   :trial => :ELOWEN, :title => "A Round Pokémon", :giver => "Rimewood Child", :map => 578, :where => "Rimewood Path", :rank => 1, :points => 1,
@@ -475,9 +475,9 @@ tr.quest(:ER_C03_9, {
   :steps => { :ask => "Show the child a Spheal." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_9_G, :neutral, "My friend says there's a Pokémon that's perfectly round and rolls on the ice. I don't believe her."], [:ER_C03_9_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_9_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C03_9_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:SPHEAL)", :then => [[:ER_C03_9_G, :neutral, "It's so round! My friend was right. Don't tell her I said that."], { :complete => true }], :else => [[:ER_C03_9_G, :neutral, "No Spheal yet? They live near cold water."]] }],
-    :after => [[:ER_C03_9_G, :neutral, "I told my friend I saw a Spheal. She said 'told you'. I hate that."]]
+    :offer => [[:ER_C03_9_G, :neutral, "My best friend swears there's a real Pokémon called Spheal that's round as a cheese-wheel and rolls everywhere instead of walking. Sounds fake!"], [:ER_C03_9_G, :neutral, "If they're real, could you bring a Spheal here so I can poke—uh, look at it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_9_G, :neutral, "Deal! If it actually rolls, I owe her a whole berry-tart!"]]], ["Not now.", [[:ER_C03_9_G, :neutral, "See? Bet they're totally made up anyway!"]]]] }],
+    :turnin => [{ :if => "party_has(:SPHEAL)", :then => [[:ER_C03_9_G, :neutral, "IT'S COMPLETELY ROUND! Like a chubby blue snowball with whiskers! Don't tell her I gasped—here, take this!"], { :complete => true }], :else => [[:ER_C03_9_G, :neutral, "Still no Spheal? My friend says they splash round icy water, if she's not fibbing."]] }],
+    :after => [[:ER_C03_9_G, :neutral, "Admitted she was right and she did the smug 'told you' dance for five minutes straight. Worth it though."]]
   } })
 tr.quest(:ER_C03_10, {
   :trial => :ELOWEN, :title => "Herbs for the Pass", :giver => "Glade Herbalist", :map => 563, :where => "Rimewood Glade", :rank => 1, :points => 1,
@@ -485,10 +485,10 @@ tr.quest(:ER_C03_10, {
   :steps => { :ask => "Take the herbalist's cold-herbs to the guide at Frostwick Pass.", :report => "Tell Glade Herbalist it was delivered." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_10_G, :neutral, "The guide at Frostwick Pass needs my cold-herbs for travellers who get frostbitten."], [:ER_C03_10_G, :neutral, "Would you take them up?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_10_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C03_10_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C03_10_G, :neutral, "Delivered? Thank you. Here's something for your trouble."], { :complete => true }], :else => [[:ER_C03_10_G, :neutral, "The guide's at Frostwick Pass. Hurry, they're needed."]] }],
-    :after => [[:ER_C03_10_G, :neutral, "The guide says the herbs saved three travellers."]],
-    :handoff => [[:ER_C03_10_T, :neutral, "Cold-herbs from the glade! These will save lives up here. Tell the herbalist thank you."], { :step => :report }]
+    :offer => [[:ER_C03_10_G, :neutral, "Steeped a bundle of warming birch-bark and frost-mint for Pass Guide Edda up on Frostwick Pass—keeps frostbite off stranded travellers."], [:ER_C03_10_G, :neutral, "My boots aren't cleated for pass-ice. Could you run these cold-herbs up to Edda?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_10_G, :neutral, "Bless you! Find Pass Guide Edda up on Frostwick Pass—she'll know the scent straight off."]]], ["Not now.", [[:ER_C03_10_G, :neutral, "I'll keep the bundle wrapped in oilcloth till another sturdy climber passes."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C03_10_G, :neutral, "Edda got 'em dry and fragrant? Half my worry just melted off—here, take this!"], { :complete => true }], :else => [[:ER_C03_10_G, :neutral, "Still holding those cold-herbs? Pass Guide Edda's watching the trail up at Frostwick Pass."]] }],
+    :after => [[:ER_C03_10_G, :neutral, "Word came down the pass that my birch-mint warmed three lost merchants out of a drift."]],
+    :handoff => [[:ER_C03_10_T, :neutral, "Glade frost-mint! Smells strong enough to thaw stone—tell the herbalist she just saved three frozen toes!"], { :step => :report }]
   } })
 tr.quest(:ER_C05_1, {
   :trial => :OSSARIA, :title => "Sunstroke", :giver => "Sinkwell Medic", :map => 214, :where => "Duneholt - Sinkwells", :rank => 1, :points => 1,
@@ -496,9 +496,9 @@ tr.quest(:ER_C05_1, {
   :steps => { :ask => "Bring the Sinkwell medic 3 Hyper Potions." },
   :reward => { :money => 900, :items => [[:EXPCANDYM, 2]] },
   :scenes => {
-    :offer => [[:ER_C05_1_G, :neutral, "The heat in the Sinkwells is brutal. Pokémon collapse every day."], [:ER_C05_1_G, :neutral, "Could you bring me three Hyper Potions?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C05_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:HYPERPOTION) >= 3", :then => [{ :take => [:HYPERPOTION, 3] }, [:ER_C05_1_G, :neutral, "Three Hyper Potions. That'll see us through the hottest week. Thank you."], { :complete => true }], :else => [[:ER_C05_1_G, :neutral, "No Hyper Potions yet? The mart sells them."]] }],
-    :after => [[:ER_C05_1_G, :neutral, "Fewer Pokémon collapsing. The new shade-sails helped too."]]
+    :offer => [[:ER_C05_1_G, :neutral, "Noon sun bakes Duneholt's Sinkwells like a brick oven—weary Pokémon drop from sunstroke faster than cold cloths can help."], [:ER_C05_1_G, :neutral, "Could you bring me 3 Hyper Potions to stock the shade-post?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_1_G, :neutral, "Bless your canteens! Three Hyper Potions—I'll keep the shade-tent pitched right here."]]], ["Not now.", [[:ER_C05_1_G, :neutral, "Drink plenty of water yourself if you're heading deeper into the wells."]]]] }],
+    :turnin => [{ :if => "item_qty(:HYPERPOTION) >= 3", :then => [{ :take => [:HYPERPOTION, 3] }, [:ER_C05_1_G, :neutral, "Three Hyper Potions! That'll pull the worst sunstroke cases right back onto their feet—take this!"], { :complete => true }], :else => [[:ER_C05_1_G, :neutral, "Still short those 3 Hyper Potions? Any Poké Mart keeps 'em cool behind the counter."]] }],
+    :after => [[:ER_C05_1_G, :neutral, "Strung two fresh linen shade-sails over the well steps too. Hardly a dizzy Pokémon all week!"]]
   } })
 tr.quest(:ER_C05_2, {
   :trial => :ELOWEN, :title => "A Shell to Study", :giver => "Copperdune Collector", :map => 610, :where => "Copperdune", :rank => 1, :points => 1,
@@ -506,9 +506,9 @@ tr.quest(:ER_C05_2, {
   :steps => { :ask => "Show the collector a Shelmet." },
   :reward => { :money => 900, :items => [[:EXPCANDYM, 2]] },
   :scenes => {
-    :offer => [[:ER_C05_2_G, :neutral, "I study shells, and I've heard Shelmet's shell is unlike any other."], [:ER_C05_2_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C05_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:SHELMET)", :then => [[:ER_C05_2_G, :neutral, "Fascinating! The shell's ridges are perfect. Thank you."], { :complete => true }], :else => [[:ER_C05_2_G, :neutral, "No Shelmet yet? They live in damp places."]] }],
-    :after => [[:ER_C05_2_G, :neutral, "I'm writing a paper on Shelmet shells. You're in the acknowledgements."]]
+    :offer => [[:ER_C05_2_G, :neutral, "I catalogue spiral carapaces from Elowen to Ossaria, and Shelmet's visor-like helmet shell is the crown jewel missing from my sketchbook!"], [:ER_C05_2_G, :neutral, "Could you show me a Shelmet so I can measure those ridges?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_2_G, :neutral, "Magnificent! Bring a Shelmet right here—I won't even tap the shell, promise."]]], ["Not now.", [[:ER_C05_2_G, :neutral, "Back to sketching ordinary river-snails until you swing past, then."]]]] }],
+    :turnin => [{ :if => "party_has(:SHELMET)", :then => [[:ER_C05_2_G, :neutral, "Look at that hinged visor—pure natural engineering! You've made my whole treatise—take this!"], { :complete => true }], :else => [[:ER_C05_2_G, :neutral, "No Shelmet in your belt yet? Try damp hollows and marshy fringes—they love cool mud."]] }],
+    :after => [[:ER_C05_2_G, :neutral, "Sent my Shelmet shell monograph to the Athenaeum. Put your name right on the dedication page!"]]
   } })
 tr.quest(:ER_C05_3, {
   :trial => :OSSARIA, :title => "The Elector's Order", :giver => "Palace Steward", :map => 205, :where => "Elector's Palace - Courtyard", :rank => 1, :points => 1,
@@ -516,10 +516,10 @@ tr.quest(:ER_C05_3, {
   :steps => { :ask => "Take the steward's order to the spice merchant in the Terrace Bazaar.", :report => "Tell Palace Steward it was delivered." },
   :reward => { :money => 900, :items => [[:EXPCANDYM, 2]] },
   :scenes => {
-    :offer => [[:ER_C05_3_G, :neutral, "The Elector wants saffron for tonight's feast, and the bazaar won't deliver to the palace."], [:ER_C05_3_G, :neutral, "Would you take this order down?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C05_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C05_3_G, :neutral, "Delivered? The Elector will be pleased. Here."], { :complete => true }], :else => [[:ER_C05_3_G, :neutral, "The spice merchant's in the Terrace Bazaar. Quickly—the feast's tonight."]] }],
-    :after => [[:ER_C05_3_G, :neutral, "The feast was a success. The saffron was the talk of the court."]],
-    :handoff => [[:ER_C05_3_T, :neutral, "An order from the palace? Saffron, of course. Tell the steward it'll be there by sundown."], { :step => :report }]
+    :offer => [[:ER_C05_3_G, :neutral, "The Elector demands crimson saffron for tonight's feast, and Duneholt's proud Terrace Bazaar refuses to send runners up here."], [:ER_C05_3_G, :neutral, "Would you carry this sealed requisition down to the Spice Merchant in the Terrace Bazaar?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_3_G, :neutral, "Splendid—straight down to the Spice Merchant in the Terrace Bazaar, and do mind the wax seal."]]], ["Not now.", [[:ER_C05_3_G, :neutral, "Heaven help the kitchen staff if the Elector eats pale rice tonight..."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C05_3_G, :neutral, "Saffron secured before dusk! You've spared my ears a three-hour lecture—accept this purse!"], { :complete => true }], :else => [[:ER_C05_3_G, :neutral, "Still holding the palace order? The Spice Merchant is waiting down in the Terrace Bazaar."]] }],
+    :after => [[:ER_C05_3_G, :neutral, "The banquet rice gleamed like desert gold. Even the Elector paused to praise the seasoning."]],
+    :handoff => [[:ER_C05_3_T, :neutral, "Oh, the Elector's gold seal, is it? Tell the stiff-necked steward his saffron reaches the gate by sundown—for full price!"], { :step => :report }]
   } })
 tr.quest(:ER_C05_4, {
   :trial => :OSSARIA, :title => "The Lost Keys", :giver => "Sandgate Guard", :map => 203, :where => "Duneholt - Sandgate", :rank => 1, :points => 1,
@@ -527,10 +527,10 @@ tr.quest(:ER_C05_4, {
   :steps => { :ask => "Find the guard's keys in the Sinkwells.", :report => "Bring it back to Sandgate Guard." },
   :reward => { :money => 900, :items => [[:EXPCANDYM, 2]] },
   :scenes => {
-    :offer => [[:ER_C05_4_G, :neutral, "I dropped the Sandgate keys in the Sinkwells while chasing a thief. If my captain finds out, I'm done."], [:ER_C05_4_G, :neutral, "Could you look for them? Quietly?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C05_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C05_4_G, :neutral, "The keys! Thank you. My captain never needs to know."], { :complete => true }], :else => [[:ER_C05_4_G, :neutral, "Not found them? Try the Sinkwells' lower streets."]] }],
-    :after => [[:ER_C05_4_G, :neutral, "My captain asked why I looked so relieved. I said the weather."]],
-    :found => ["Glinting in the sand: a heavy ring of iron keys.", { :step => :report }]
+    :offer => [[:ER_C05_4_G, :neutral, "Chased a melon-thief into the Sinkwells and dropped the Sandgate postern keys! If the Captain finds out, I'm ruined."], [:ER_C05_4_G, :neutral, "Could you scout Duneholt's Sinkwells and fetch those keys back—quietly?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_4_G, :neutral, "You're a true friend! Check the lower alleys of the Sinkwells, and mum's the word!"]]], ["Not now.", [[:ER_C05_4_G, :neutral, "Keep your voice down, then—I'll try stalling lock-up with a bent copper nail."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C05_4_G, :neutral, "Every last ward-key accounted for! My stripe stays on my sleeve—take this, and we never spoke!"], { :complete => true }], :else => [[:ER_C05_4_G, :neutral, "No clink of iron yet? Try the sandy corners down in Duneholt's Sinkwells."]] }],
+    :after => [[:ER_C05_4_G, :neutral, "Captain asked why I looked ten pounds lighter this morning. Told him it was the dry Ossarian breeze."]],
+    :found => ["Half-buried in windblown grit lies a hefty iron ring strung with Sandgate postern keys.", { :step => :report }]
   } })
 tr.quest(:ER_C05_5, {
   :trial => :OSSARIA, :title => "Who Turns Out the Lamps?", :giver => "Aquifer Lamplighter", :map => 204, :where => "Duneholt - Aquifer Quarter", :rank => 1, :points => 1,
@@ -538,9 +538,9 @@ tr.quest(:ER_C05_5, {
   :steps => { :ask => "Show the lamplighter a Ghost-type Pokémon." },
   :reward => { :money => 900, :items => [[:EXPCANDYM, 2]] },
   :scenes => {
-    :offer => [[:ER_C05_5_G, :neutral, "Something keeps blowing out my lamps in the Aquifer Quarter. I think it's a ghost."], [:ER_C05_5_G, :neutral, "A Ghost-type Pokémon could talk to it. Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_5_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C05_5_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:GHOST)", :then => [[:ER_C05_5_G, :neutral, "It's talking to something I can't see. And—the lamps stay lit! Thank you."], { :complete => true }], :else => [[:ER_C05_5_G, :neutral, "No Ghost-type with you? Come back with one."]] }],
-    :after => [[:ER_C05_5_G, :neutral, "The lamps stay lit now. I leave a candle out for whatever it was."]]
+    :offer => [[:ER_C05_5_G, :neutral, "Every midnight in the Aquifer Quarter, something cold snuffs out six bronze lanterns in a row—not a breath of desert wind in the alley!"], [:ER_C05_5_G, :neutral, "Reckon a Ghost-type Pokémon could have a quiet word with our prankster. Got one with you?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_5_G, :neutral, "Grand! Bring a Ghost-type along and let's see who's hoarding the dark down here."]]], ["Not now.", [[:ER_C05_5_G, :neutral, "Back to carrying triple flint-tinders on my belt, then."]]]] }],
+    :turnin => [{ :if => "party_has_type(:GHOST)", :then => [[:ER_C05_5_G, :neutral, "Hear that quiet giggle? Whatever it was just bowed to your Ghost-type and drifted off! Here's your pay!"], { :complete => true }], :else => [[:ER_C05_5_G, :neutral, "No Ghost-type travelling with you yet? Bring one by so my lamps stop winking out!"]] }],
+    :after => [[:ER_C05_5_G, :neutral, "Not a single lamp snuffed all week—still leave one tiny tallow candle by the cistern out of respect."]]
   } })
 tr.quest(:ER_C05_6, {
   :trial => :ELOWEN, :title => "Mine Medicine", :giver => "Copperdune Miner", :map => 610, :where => "Copperdune", :rank => 1, :points => 1,
@@ -548,9 +548,9 @@ tr.quest(:ER_C05_6, {
   :steps => { :ask => "Bring the miner 3 Hyper Potions." },
   :reward => { :money => 900, :items => [[:EXPCANDYM, 2]] },
   :scenes => {
-    :offer => [[:ER_C05_6_G, :neutral, "The copper mines are dangerous, and my partner's Pokémon got hurt in a cave-in."], [:ER_C05_6_G, :neutral, "Could you bring me three Hyper Potions?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_6_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C05_6_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:HYPERPOTION) >= 3", :then => [{ :take => [:HYPERPOTION, 3] }, [:ER_C05_6_G, :neutral, "Three Hyper Potions. My partner's Pokémon will be fine. Thank you."], { :complete => true }], :else => [[:ER_C05_6_G, :neutral, "Still need those Hyper Potions. The mart sells them."]] }],
-    :after => [[:ER_C05_6_G, :neutral, "My partner's back at work. So is their Pokémon."]]
+    :offer => [[:ER_C05_6_G, :neutral, "A loose copper drift came down hard in the Copperdune shafts this morning, and my partner's haul-Pokémon took the brunt shielding our timbers."], [:ER_C05_6_G, :neutral, "Could you bring me 3 Hyper Potions so we can patch the brave lad up right?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_6_G, :neutral, "Appreciate it, friend! Three Hyper Potions—I'll stay right here keeping it off its legs."]]], ["Not now.", [[:ER_C05_6_G, :neutral, "No worries—we'll keep cold compresses on it till help comes."]]]] }],
+    :turnin => [{ :if => "item_qty(:HYPERPOTION) >= 3", :then => [{ :take => [:HYPERPOTION, 3] }, [:ER_C05_6_G, :neutral, "Three Hyper Potions—look at its eyes perk straight back up! Earned every coin of this!"], { :complete => true }], :else => [[:ER_C05_6_G, :neutral, "Still hunting those 3 Hyper Potions? Grab three from any Poké Mart when you can."]] }],
+    :after => [[:ER_C05_6_G, :neutral, "Both my partner and their Pokémon are back swinging picks—and we double-braced that ceiling!"]]
   } })
 tr.quest(:ER_C05_7, {
   :trial => :OSSARIA, :title => "The Dragon of the Palace", :giver => "Palace Storyteller", :map => 205, :where => "Elector's Palace - Courtyard", :rank => 1, :points => 1,
@@ -558,9 +558,9 @@ tr.quest(:ER_C05_7, {
   :steps => { :ask => "Show the storyteller a Drampa." },
   :reward => { :money => 900, :items => [[:EXPCANDYM, 2]] },
   :scenes => {
-    :offer => [[:ER_C05_7_G, :neutral, "There's an old story about a gentle dragon that lived in the palace gardens. I've always wondered if it was a Drampa."], [:ER_C05_7_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_7_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C05_7_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:DRAMPA)", :then => [[:ER_C05_7_G, :neutral, "It's just like the story! Gentle, and old, and kind. Thank you."], { :complete => true }], :else => [[:ER_C05_7_G, :neutral, "No Drampa yet? They live high up, near clouds."]] }],
-    :after => [[:ER_C05_7_G, :neutral, "I tell the story differently now. With a Drampa in it."]]
+    :offer => [[:ER_C05_7_G, :neutral, "Duneholt's oldest ballad sings of a gentle cloud-maned dragon in the palace palms. Always wondered if it meant Drampa!"], [:ER_C05_7_G, :neutral, "Could you bring a Drampa here so I can see the legend breathing?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_7_G, :neutral, "Ah, a story coming alive! Show me a Drampa whenever your path brings one close."]]], ["Not now.", [[:ER_C05_7_G, :neutral, "Legends are patient, traveller. Come back whenever the wind carries one near."]]]] }],
+    :turnin => [{ :if => "party_has(:DRAMPA)", :then => [[:ER_C05_7_G, :neutral, "Gentle eyes, storm-cloud mane—it's the ballad's guardian down to the last scale! Take this token!"], { :complete => true }], :else => [[:ER_C05_7_G, :neutral, "No Drampa yet? Old tales say they drift down from high peaks when the clouds sit low."]] }],
+    :after => [[:ER_C05_7_G, :neutral, "Rewrote the third verse to name Drampa proper. Even the palace guards pause to listen now."]]
   } })
 tr.quest(:ER_C05_8, {
   :trial => :OSSARIA, :title => "Water for the Bazaar", :giver => "Aquifer Water-Seller", :map => 204, :where => "Duneholt - Aquifer Quarter", :rank => 1, :points => 1,
@@ -568,10 +568,10 @@ tr.quest(:ER_C05_8, {
   :steps => { :ask => "Take the water-seller's jug to the bazaar's tea house.", :report => "Tell Aquifer Water-Seller it was delivered." },
   :reward => { :money => 900, :items => [[:EXPCANDYM, 2]] },
   :scenes => {
-    :offer => [[:ER_C05_8_G, :neutral, "The tea house in the Terrace Bazaar needs clean water for its tea."], [:ER_C05_8_G, :neutral, "Would you take this jug up for me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_8_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C05_8_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C05_8_G, :neutral, "Delivered? Wonderful. Here's your pay."], { :complete => true }], :else => [[:ER_C05_8_G, :neutral, "The tea house is in the Terrace Bazaar. They're waiting."]] }],
-    :after => [[:ER_C05_8_G, :neutral, "The tea house says it's the best tea they've ever made."]],
-    :handoff => [[:ER_C05_8_T, :neutral, "Clean aquifer water! The tea will be perfect. Tell the water-seller thank you."], { :step => :report }]
+    :offer => [[:ER_C05_8_G, :neutral, "The Terrace Bazaar tea house swears only sweet deep-aquifer water brews mint tea right, and my donkey threw a shoe halfway up the ramp."], [:ER_C05_8_G, :neutral, "Could you carry this sealed clay water-jug up to the Tea House Owner in Duneholt's Terrace Bazaar?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C05_8_G, :neutral, "Fine grip! Carry it steady to the Tea House Owner in the Terrace Bazaar—no spilling gold!"]]], ["Not now.", [[:ER_C05_8_G, :neutral, "Fair enough—donkey and I will sit in the shade till the farrier arrives."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C05_8_G, :neutral, "Delivered without a drop lost? In Ossaria that's higher praise than silver—take your pay!"], { :complete => true }], :else => [[:ER_C05_8_G, :neutral, "Still balancing that aquifer jug? The Tea House Owner's waiting in Duneholt's Terrace Bazaar."]] }],
+    :after => [[:ER_C05_8_G, :neutral, "Whole Bazaar's lining up for their evening mint pot. Good water always wins."]],
+    :handoff => [[:ER_C05_8_T, :neutral, "Cool, sweet aquifer spring water! Not a grain of alkali—tell that water-seller his cup's on the house!"], { :step => :report }]
   } })
 tr.quest(:ER_C07_1, {
   :trial => :ELOWEN, :title => "Salts for the Gate", :giver => "Scaldwater Bath-Keeper", :map => 650, :where => "Scaldwater", :rank => 1, :points => 1,
@@ -579,10 +579,10 @@ tr.quest(:ER_C07_1, {
   :steps => { :ask => "Take the bath-keeper's mineral salts to the Caldera Gate.", :report => "Tell Scaldwater Bath-Keeper it was delivered." },
   :reward => { :money => 1200, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C07_1_G, :neutral, "The guards at the Caldera Gate ordered my mineral salts for their sore feet."], [:ER_C07_1_G, :neutral, "Would you take them up?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C07_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C07_1_G, :neutral, "Delivered? Wonderful. Here."], { :complete => true }], :else => [[:ER_C07_1_G, :neutral, "The Caldera Gate is up in Cindervault. They're waiting."]] }],
-    :after => [[:ER_C07_1_G, :neutral, "The guards say their feet have never felt better."]],
-    :handoff => [[:ER_C07_1_T, :neutral, "Mineral salts from Scaldwater! My feet thank you. Tell the bath-keeper I said so."], { :step => :report }]
+    :offer => [[:ER_C07_1_G, :neutral, "Twelve-hour shifts in iron boots at the Caldera Gate turn heels raw, so the guards ordered my Scaldwater mineral salts."], [:ER_C07_1_G, :neutral, "Heading up to Cindervault? Could you deliver these mineral salts to the Caldera Gate Guard?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_1_G, :neutral, "Wonderful! Hand them to the Caldera Gate Guard up in Cindervault—they'll smell the sulphur!"]]], ["Not now.", [[:ER_C07_1_G, :neutral, "Alright—those poor soldiers' boots will just have to squeak another day."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C07_1_G, :neutral, "Bet you heard him sigh all the way down the slope! Here's your courier coin!"], { :complete => true }], :else => [[:ER_C07_1_G, :neutral, "Still carrying those mineral salts? Take 'em up to the Caldera Gate Guard in Cindervault."]] }],
+    :after => [[:ER_C07_1_G, :neutral, "Half the Caldera garrison placed standing monthly orders. Sore feet make loyal customers!"]],
+    :handoff => [[:ER_C07_1_T, :neutral, "Scaldwater soak-salts! Sweet ember above, my arches are weeping joy—tell the bath-keeper I salute her!"], { :step => :report }]
   } })
 tr.quest(:ER_C07_2, {
   :trial => :ASHKAAR, :title => "The Lost Whistle", :giver => "Dragon Roost Keeper", :map => 248, :where => "Pyre Keep - Dragon Roosts", :rank => 1, :points => 1,
@@ -590,10 +590,10 @@ tr.quest(:ER_C07_2, {
   :steps => { :ask => "Find the keeper's dragon whistle in the Slag Ward.", :report => "Bring it back to Dragon Roost Keeper." },
   :reward => { :money => 1200, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C07_2_G, :neutral, "I dropped my dragon whistle in the Slag Ward. Without it, the dragons won't come home at night."], [:ER_C07_2_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C07_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C07_2_G, :neutral, "My whistle! Now the dragons will come home. Thank you."], { :complete => true }], :else => [[:ER_C07_2_G, :neutral, "Not found it? It's in the Slag Ward, somewhere."]] }],
-    :after => [[:ER_C07_2_G, :neutral, "The dragons came home last night. All of them."]],
-    :found => ["In the slag, glinting: a small silver whistle carved like a dragon's head.", { :step => :report }]
+    :offer => [[:ER_C07_2_G, :neutral, "Snapped my lanyard over Cindervault's Slag Ward and lost my silver dragon-whistle! Without its note, the roost won't sleep."], [:ER_C07_2_G, :neutral, "Think you could poke through the Slag Ward and recover that whistle?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_2_G, :neutral, "Ha—brave soul! Search the Slag Ward; it's silver and shaped like a roaring wyrm head."]]], ["Not now.", [[:ER_C07_2_G, :neutral, "Well, hope you like hearing cranky dragons grumble across three districts tonight."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C07_2_G, :neutral, "MY WHISTLE! One crisp note and every drake drops straight to its perch! Here—earned with grit!"], { :complete => true }], :else => [[:ER_C07_2_G, :neutral, "No silver whistle yet? Check among the slag heaps down in Cindervault's Slag Ward."]] }],
+    :after => [[:ER_C07_2_G, :neutral, "Double-braided the lanyard with copper wire. Every wyrm tucked in before last bell!"]],
+    :found => ["Catching a coal-glow between dark clinkers lies a finely cast silver whistle shaped like a dragon's snout.", { :step => :report }]
   } })
 tr.quest(:ER_C07_3, {
   :trial => :ASHKAAR, :title => "A Steel Test", :giver => "Forge Master", :map => 240, :where => "Cindervault - Forge Terraces", :rank => 1, :points => 1,
@@ -601,9 +601,9 @@ tr.quest(:ER_C07_3, {
   :steps => { :ask => "Show the forge master a Steel-type Pokémon." },
   :reward => { :money => 1200, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C07_3_G, :neutral, "I'm forging a new alloy, and I need to test it against a Steel-type Pokémon's hide."], [:ER_C07_3_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C07_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:STEEL)", :then => [[:ER_C07_3_G, :neutral, "Not a scratch on either of them. The alloy holds! Thank you."], { :complete => true }], :else => [[:ER_C07_3_G, :neutral, "No Steel-type with you? Come back with one."]] }],
-    :after => [[:ER_C07_3_G, :neutral, "I'm forging armour from the new alloy. It's the best I've ever made."]]
+    :offer => [[:ER_C07_3_G, :neutral, "Just quenched a brand-new Ashkaar crucible alloy, and no hammer test beats ringing it once against a living Steel-type Pokémon's armour."], [:ER_C07_3_G, :neutral, "Got a Steel-type tough enough to test my steel?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_3_G, :neutral, "Now that's forge spirit! Bring a Steel-type right back to my anvil whenever you're ready."]]], ["Not now.", [[:ER_C07_3_G, :neutral, "Take your time—good steel never rushes the temper."]]]] }],
+    :turnin => [{ :if => "party_has_type(:STEEL)", :then => [[:ER_C07_3_G, :neutral, "CLANG—not a dent on the bar OR your Pokémon! Finest temper I've ever poured! Take your smith's share!"], { :complete => true }], :else => [[:ER_C07_3_G, :neutral, "No Steel-type in your belt yet? Bring one by so we can ring this ingot true!"]] }],
+    :after => [[:ER_C07_3_G, :neutral, "Beating that alloy into breastplates for Pyre Keep now. Rings like a cathedral bell!"]]
   } })
 tr.quest(:ER_C07_4, {
   :trial => :ASHKAAR, :title => "Keep the Wild Ones Out", :giver => "Rampart Sentry", :map => 245, :where => "Pyre Keep - Rampart", :rank => 1, :points => 1,
@@ -611,9 +611,9 @@ tr.quest(:ER_C07_4, {
   :steps => { :ask => "Bring the sentry 2 Super Repels." },
   :reward => { :money => 1200, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C07_4_G, :neutral, "Wild Pokémon keep climbing the rampart at night."], [:ER_C07_4_G, :neutral, "Could you bring me two Super Repels?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C07_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:SUPERREPEL) >= 2", :then => [{ :take => [:SUPERREPEL, 2] }, [:ER_C07_4_G, :neutral, "Two Super Repels. Peaceful nights at last. Thank you."], { :complete => true }], :else => [[:ER_C07_4_G, :neutral, "Still need those Super Repels. The mart sells them."]] }],
-    :after => [[:ER_C07_4_G, :neutral, "Not one wild Pokémon on the rampart all week."]]
+    :offer => [[:ER_C07_4_G, :neutral, "Bold wild Pokémon keep scaling Pyre Keep's rampart after our supper rations, tripping half the night watch in the smoke."], [:ER_C07_4_G, :neutral, "Could you fetch me 2 Super Repels so the rampart stays clear till dawn?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_4_G, :neutral, "Sharp work! Two Super Repels—I'll hold the battlements right here."]]], ["Not now.", [[:ER_C07_4_G, :neutral, "Fine—back to shooing sneaky wild Pokémon off the parapet with a broom."]]]] }],
+    :turnin => [{ :if => "item_qty(:SUPERREPEL) >= 2", :then => [{ :take => [:SUPERREPEL, 2] }, [:ER_C07_4_G, :neutral, "Two Super Repels—not a claw will crest these stones before sunrise! Here's your bounty!"], { :complete => true }], :else => [[:ER_C07_4_G, :neutral, "Still short those 2 Super Repels? Any Poké Mart keeps 'em stocked near the gear rack."]] }],
+    :after => [[:ER_C07_4_G, :neutral, "First quiet night shift all month. Even the ration tins stayed untouched!"]]
   } })
 tr.quest(:ER_C07_5, {
   :trial => :ASHKAAR, :title => "A Strong Back", :giver => "Roost Hand", :map => 248, :where => "Pyre Keep - Dragon Roosts", :rank => 1, :points => 1,
@@ -621,9 +621,9 @@ tr.quest(:ER_C07_5, {
   :steps => { :ask => "Show the roost hand a Mudsdale." },
   :reward => { :money => 1200, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C07_5_G, :neutral, "I need a Pokémon strong enough to haul dragon feed up the roost. I've heard Mudsdale can carry anything."], [:ER_C07_5_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_5_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C07_5_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:MUDSDALE)", :then => [[:ER_C07_5_G, :neutral, "Look at those legs! I'll get one of my own. Thank you."], { :complete => true }], :else => [[:ER_C07_5_G, :neutral, "No Mudsdale yet? They roam the open plains."]] }],
-    :after => [[:ER_C07_5_G, :neutral, "I caught a Mudsdale of my own. It hauls everything up the roost."]]
+    :offer => [[:ER_C07_5_G, :neutral, "Hauling five-hundred-pound dragon-feed sacks up Pyre Keep wrecks every cart axle. Folk swear a Mudsdale shrugs off ten tons!"], [:ER_C07_5_G, :neutral, "Could you show me a Mudsdale so I can see that stride myself?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_5_G, :neutral, "Ha! Bring a Mudsdale up here and let's judge those iron hooves!"]]], ["Not now.", [[:ER_C07_5_G, :neutral, "Back to greasing creaking wagon wheels by hand, then."]]]] }],
+    :turnin => [{ :if => "party_has(:MUDSDALE)", :then => [[:ER_C07_5_G, :neutral, "Look at those mud-armoured cannons for legs—built like a siege tower! I'm sold! Here's your coin!"], { :complete => true }], :else => [[:ER_C07_5_G, :neutral, "No Mudsdale yet? Try scouring dry flats and stony trails—they love hard ground."]] }],
+    :after => [[:ER_C07_5_G, :neutral, "Trained a Mudsdale of my own since then. Hauls three wyrm-rations up the ramp without breaking a sweat!"]]
   } })
 tr.quest(:ER_C07_6, {
   :trial => :ASHKAAR, :title => "Papers for Scaldwater", :giver => "Caldera Gate Clerk", :map => 243, :where => "Cindervault - Caldera Gate", :rank => 1, :points => 1,
@@ -631,10 +631,10 @@ tr.quest(:ER_C07_6, {
   :steps => { :ask => "Take the clerk's travel papers to the Scaldwater bath-keeper.", :report => "Tell Caldera Gate Clerk it was delivered." },
   :reward => { :money => 1200, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C07_6_G, :neutral, "The bath-keeper in Scaldwater needs travel papers stamped before they can cross the border."], [:ER_C07_6_G, :neutral, "Would you take them down?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_6_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C07_6_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C07_6_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C07_6_G, :neutral, "The bath-keeper's in Scaldwater. They need those papers."]] }],
-    :after => [[:ER_C07_6_G, :neutral, "The bath-keeper crossed the border safely. They sent a thank-you note."]],
-    :handoff => [[:ER_C07_6_T, :neutral, "My papers! Stamped and everything. Tell the clerk thank you."], { :step => :report }]
+    :offer => [[:ER_C07_6_G, :neutral, "Stamped the Ashkaar border transit writ for a Scaldwater traveller who forgot to wait for dry ink and bolted back down the hill."], [:ER_C07_6_G, :neutral, "Mind carrying these stamped papers down to the Scaldwater Traveller in Scaldwater?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_6_G, :neutral, "Much appreciated! Hand them to the Scaldwater Traveller down in Scaldwater."]]], ["Not now.", [[:ER_C07_6_G, :neutral, "Very well—they can sit in my pending tray till the border snows over."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C07_6_G, :neutral, "Delivered clean and dry? Ashkaar bureaucracy runs smoother with runners like you—here!"], { :complete => true }], :else => [[:ER_C07_6_G, :neutral, "Still holding those stamped papers? Look for the Scaldwater Traveller down in Scaldwater."]] }],
+    :after => [[:ER_C07_6_G, :neutral, "Received a postcard from across the border yesterday. Good to see paperwork actually help someone."]],
+    :handoff => [[:ER_C07_6_T, :neutral, "My border transit writ—wax stamp and all! Tell that Caldera Gate Clerk I owe him a hot-spring soak!"], { :step => :report }]
   } })
 tr.quest(:ER_C07_7, {
   :trial => :ASHKAAR, :title => "The Lost Hammer", :giver => "Forge Apprentice", :map => 240, :where => "Cindervault - Forge Terraces", :rank => 1, :points => 1,
@@ -642,10 +642,10 @@ tr.quest(:ER_C07_7, {
   :steps => { :ask => "Find the apprentice's hammer in the Slag Ward.", :report => "Bring it back to Forge Apprentice." },
   :reward => { :money => 1200, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C07_7_G, :neutral, "I left my master's hammer in the Slag Ward. If he finds out, I'm finished."], [:ER_C07_7_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_7_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C07_7_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C07_7_G, :neutral, "The hammer! My master will never know. Thank you."], { :complete => true }], :else => [[:ER_C07_7_G, :neutral, "Not found it? It's in the Slag Ward."]] }],
-    :after => [[:ER_C07_7_G, :neutral, "My master asked why I'm so careful with my tools now. I didn't tell him."]],
-    :found => ["Half-buried in the slag: a smith's hammer, the handle worn smooth.", { :step => :report }]
+    :offer => [[:ER_C07_7_G, :neutral, "Borrowed my master's prized smith hammer down in the Slag Ward and left it by a smelter! If he notices, I'm cinder!"], [:ER_C07_7_G, :neutral, "Please—could you slip down to Cindervault's Slag Ward and grab that hammer?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_7_G, :neutral, "You're saving my hide! Look around the Slag Ward—handle's polished dark from thirty years' grip."]]], ["Not now.", [[:ER_C07_7_G, :neutral, "Oh no... I hear his footsteps coming down the terrace right now!"]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C07_7_G, :neutral, "OH THANK THE FORGE! Slipped it straight back on the rack before he blinked—take all my lunch silver!"], { :complete => true }], :else => [[:ER_C07_7_G, :neutral, "Found my master's hammer yet? It's somewhere down in Cindervault's Slag Ward!"]] }],
+    :after => [[:ER_C07_7_G, :neutral, "Master praised me for oiling his tools every dusk now. Never borrowing a single tong without asking again!"]],
+    :found => ["Half-buried in warm grey clinker rests a heavy cross-peen smith's hammer, its oak grip worn glossy black.", { :step => :report }]
   } })
 tr.quest(:ER_C07_8, {
   :trial => :ASHKAAR, :title => "The Ghost on the Wall", :giver => "Rampart Watch", :map => 245, :where => "Pyre Keep - Rampart", :rank => 1, :points => 1,
@@ -653,9 +653,9 @@ tr.quest(:ER_C07_8, {
   :steps => { :ask => "Show the watch a Ghost-type Pokémon." },
   :reward => { :money => 1200, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C07_8_G, :neutral, "There's a ghost on the rampart at night. The soldiers won't stand watch."], [:ER_C07_8_G, :neutral, "A Ghost-type Pokémon could find out what it wants. Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_8_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C07_8_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:GHOST)", :then => [[:ER_C07_8_G, :neutral, "It's gone! Your Pokémon talked to it, and it just... left. Thank you."], { :complete => true }], :else => [[:ER_C07_8_G, :neutral, "No Ghost-type with you? Come back with one."]] }],
-    :after => [[:ER_C07_8_G, :neutral, "The soldiers stand watch again. They still whisper about it."]]
+    :offer => [[:ER_C07_8_G, :neutral, "A pale mist keeps drifting down Pyre Keep's rampart at midnight, and half my tough Ashkaar recruits won't stand watch alone."], [:ER_C07_8_G, :neutral, "Bring a Ghost-type Pokémon to parley with whatever's haunting our wall?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_8_G, :neutral, "Good soldier's grit! Bring a Ghost-type up here and let's settle this watch once and for all."]]], ["Not now.", [[:ER_C07_8_G, :neutral, "Then I'll double the torch-braziers and glare at the fog myself."]]]] }],
+    :turnin => [{ :if => "party_has_type(:GHOST)", :then => [[:ER_C07_8_G, :neutral, "Your Pokémon leaned in, whispered something chill—and the mist bowed and vanished! Take this commendation!"], { :complete => true }], :else => [[:ER_C07_8_G, :neutral, "No Ghost-type with you yet? Swing back once you've got one ready to face our midnight visitor!"]] }],
+    :after => [[:ER_C07_8_G, :neutral, "The recruits stand proud on the eastern wall again, though they still speak softer after midnight."]]
   } })
 tr.quest(:ER_C07_9, {
   :trial => :ASHKAAR, :title => "Snakebite", :giver => "Pyre Road Traveller", :map => 652, :where => "The Pyre Road", :rank => 1, :points => 1,
@@ -663,9 +663,9 @@ tr.quest(:ER_C07_9, {
   :steps => { :ask => "Bring the traveller 3 Antidotes." },
   :reward => { :money => 1200, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C07_9_G, :neutral, "The Pyre Road is full of poisonous Pokémon, and my party keeps getting bitten."], [:ER_C07_9_G, :neutral, "Could you bring me three Antidotes?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_9_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C07_9_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:ANTIDOTE) >= 3", :then => [{ :take => [:ANTIDOTE, 3] }, [:ER_C07_9_G, :neutral, "Three Antidotes. That'll see us to the end of the road. Thank you."], { :complete => true }], :else => [[:ER_C07_9_G, :neutral, "Still need those Antidotes. The mart sells them."]] }],
-    :after => [[:ER_C07_9_G, :neutral, "We made it to the end of the road. Barely."]]
+    :offer => [[:ER_C07_9_G, :neutral, "Every blister-fang creature on The Pyre Road seems to have a personal grudge against my ankles—and my team's burning through cures fast."], [:ER_C07_9_G, :neutral, "Could you bring me 3 Antidotes before the next ambush?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_9_G, :neutral, "Bless you! Three Antidotes—I'll stay parked on this high rock out of fang-reach."]]], ["Not now.", [[:ER_C07_9_G, :neutral, "Alright—guess I'm limping back to Cindervault one step at a time."]]]] }],
+    :turnin => [{ :if => "item_qty(:ANTIDOTE) >= 3", :then => [{ :take => [:ANTIDOTE, 3] }, [:ER_C07_9_G, :neutral, "Three Antidotes! That's the venom beat back to the rocks—here, earned every silver!"], { :complete => true }], :else => [[:ER_C07_9_G, :neutral, "Still looking for those 3 Antidotes? Grab three from any Poké Mart when you pass through."]] }],
+    :after => [[:ER_C07_9_G, :neutral, "Cleared the Pyre Road without a single fainted partner. Investing in shin-guards next town!"]]
   } })
 tr.quest(:ER_C08_1, {
   :trial => :OSSARIA, :title => "The Lost Locket", :giver => "Ashwood Hermit", :map => 663, :where => "The Petrified Ashwood", :rank => 1, :points => 1,
@@ -673,10 +673,10 @@ tr.quest(:ER_C08_1, {
   :steps => { :ask => "Find the hermit's locket in the Cinderhorn Caldera.", :report => "Bring it back to Ashwood Hermit." },
   :reward => { :money => 1350, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C08_1_G, :neutral, "I dropped my locket in the Cinderhorn Caldera. It has my wife's picture in it."], [:ER_C08_1_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C08_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C08_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C08_1_G, :neutral, "My locket! The picture's still there. Thank you. Thank you."], { :complete => true }], :else => [[:ER_C08_1_G, :neutral, "Not found it? It's in the caldera, near the heat."]] }],
-    :after => [[:ER_C08_1_G, :neutral, "I look at the picture every morning now."]],
-    :found => ["On a warm rock: a small silver locket, still closed.", { :step => :report }]
+    :offer => [[:ER_C08_1_G, :neutral, "Dropped my silver locket inside The Cinderhorn Caldera when a tremor shook the shelf—my late wife's painted portrait's tucked inside."], [:ER_C08_1_G, :neutral, "My lungs can't take caldera fumes a second time. Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C08_1_G, :neutral, "Kind soul... search the warm ledges inside The Cinderhorn Caldera."]]], ["Not now.", [[:ER_C08_1_G, :neutral, "I understand—the caldera's fierce. I'll wait by the ashwood."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C08_1_G, :neutral, "Clasp held fast—her smile isn't even smudged! Keep this purse; you've returned more than silver."], { :complete => true }], :else => [[:ER_C08_1_G, :neutral, "No gleam of silver yet? Check the warm rocks inside The Cinderhorn Caldera."]] }],
+    :after => [[:ER_C08_1_G, :neutral, "Open the locket each sunrise while the kettle sings. The Ashwood feels warmer now."]],
+    :found => ["Resting unbroken on a dark basalt ledge lies a small silver locket, its clasp still shut tight against the ash.", { :step => :report }]
   } })
 tr.quest(:ER_C08_2, {
   :trial => :OSSARIA, :title => "Testing the Ore", :giver => "Barrens Prospector", :map => 662, :where => "The Cinderglass Barrens", :rank => 1, :points => 1,
@@ -684,9 +684,9 @@ tr.quest(:ER_C08_2, {
   :steps => { :ask => "Show the prospector a Steel-type Pokémon." },
   :reward => { :money => 1350, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C08_2_G, :neutral, "I've found a new ore, and I need a Steel-type Pokémon to tell me if it's worth anything."], [:ER_C08_2_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C08_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C08_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:STEEL)", :then => [[:ER_C08_2_G, :neutral, "It likes the ore! That means it's good. Thank you."], { :complete => true }], :else => [[:ER_C08_2_G, :neutral, "No Steel-type with you? Come back with one."]] }],
-    :after => [[:ER_C08_2_G, :neutral, "I'm rich! Well, richer. The ore was worth it."]]
+    :offer => [[:ER_C08_2_G, :neutral, "Cracked a bright seam in the Cinderglass Barrens that looks like fool's pyrite—only a Steel-type Pokémon scents true iron."], [:ER_C08_2_G, :neutral, "Got a Steel-type willing to give my sample a sniff?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C08_2_G, :neutral, "Hot diggity! Bring any Steel-type right back here and we'll see if I'm buying a mule!"]]], ["Not now.", [[:ER_C08_2_G, :neutral, "Alright—back to squinting at shiny rocks under a blistering Ossarian sun."]]]] }],
+    :turnin => [{ :if => "party_has_type(:STEEL)", :then => [[:ER_C08_2_G, :neutral, "Look at its eyes light up—pure high-grade magnetite! I'm finally out of debt—take your assay cut!"], { :complete => true }], :else => [[:ER_C08_2_G, :neutral, "No Steel-type travelling with you yet? Bring one by to test my ore seam!"]] }],
+    :after => [[:ER_C08_2_G, :neutral, "Staked the claim proper and bought two sturdy pack-carts. Drinks are on me in Duneholt!"]]
   } })
 tr.quest(:ER_C08_3, {
   :trial => :ASHKAAR, :title => "Dragon Burns", :giver => "Wyrmtongue Medic", :map => 673, :where => "The Wyrmtongue", :rank => 1, :points => 1,
@@ -694,9 +694,9 @@ tr.quest(:ER_C08_3, {
   :steps => { :ask => "Bring the medic 4 Hyper Potions." },
   :reward => { :money => 1350, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C08_3_G, :neutral, "The dragons on the Wyrmtongue are vicious, and Trainers keep coming back hurt."], [:ER_C08_3_G, :neutral, "Could you bring me four Hyper Potions?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C08_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C08_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:HYPERPOTION) >= 4", :then => [{ :take => [:HYPERPOTION, 4] }, [:ER_C08_3_G, :neutral, "Four Hyper Potions. That'll see us through. Thank you."], { :complete => true }], :else => [[:ER_C08_3_G, :neutral, "Still need those Hyper Potions. The mart sells them."]] }],
-    :after => [[:ER_C08_3_G, :neutral, "Fewer Trainers coming back hurt. They're learning."]]
+    :offer => [[:ER_C08_3_G, :neutral, "Feral wyrms along The Wyrmtongue don't fight polite—Trainers stumble down off the ridge with charred packs and exhausted Pokémon every hour."], [:ER_C08_3_G, :neutral, "Could you fetch me 4 Hyper Potions to keep this field triage running?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C08_3_G, :neutral, "Thank you! Four Hyper Potions—I'll keep the cool-packs ready right here."]]], ["Not now.", [[:ER_C08_3_G, :neutral, "Watch your own cloak hem up on that ridge, then!"]]]] }],
+    :turnin => [{ :if => "item_qty(:HYPERPOTION) >= 4", :then => [{ :take => [:HYPERPOTION, 4] }, [:ER_C08_3_G, :neutral, "Four Hyper Potions—now nobody leaves The Wyrmtongue carrying a fainted partner! Here's your pay!"], { :complete => true }], :else => [[:ER_C08_3_G, :neutral, "Still short those 4 Hyper Potions? Pick up four at any Poké Mart when you swing into town."]] }],
+    :after => [[:ER_C08_3_G, :neutral, "Trainers started bringing fireproof cloaks too. Half as many singed eyebrows this week."]]
   } })
 tr.quest(:ER_C08_4, {
   :trial => :ELOWEN, :title => "A Living Furnace", :giver => "Ore-Bridge Engineer", :map => 635, :where => "The Ironway Ore-Bridge", :rank => 1, :points => 1,
@@ -704,9 +704,9 @@ tr.quest(:ER_C08_4, {
   :steps => { :ask => "Show the engineer a Turtonator." },
   :reward => { :money => 1350, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
-    :offer => [[:ER_C08_4_G, :neutral, "I need to heat the ore-bridge rivets, and I've heard a Turtonator's shell is hotter than any furnace."], [:ER_C08_4_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C08_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C08_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:TURTONATOR)", :then => [[:ER_C08_4_G, :neutral, "Feel that heat! I could forge rivets on its shell. Thank you."], { :complete => true }], :else => [[:ER_C08_4_G, :neutral, "No Turtonator yet? They live near volcanoes."]] }],
-    :after => [[:ER_C08_4_G, :neutral, "The bridge rivets are holding perfectly."]]
+    :offer => [[:ER_C08_4_G, :neutral, "Crosswinds on the Ore-Bridge snuff my rivet brazier every five seconds. Heard a Turtonator's shell burns hotter than coal!"], [:ER_C08_4_G, :neutral, "Could you bring a Turtonator here so I can gauge its radiant heat?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C08_4_G, :neutral, "Brilliant! Bring a Turtonator by—don't worry, I'll keep my wrench off its trigger-spikes!"]]], ["Not now.", [[:ER_C08_4_G, :neutral, "Back to shielding charcoal coals with my coat-tails, then."]]]] }],
+    :turnin => [{ :if => "party_has(:TURTONATOR)", :then => [[:ER_C08_4_G, :neutral, "WHOA—even from six feet back those rivets glow cherry-red! Pure engineering bliss—take this!"], { :complete => true }], :else => [[:ER_C08_4_G, :neutral, "No Turtonator in your belt yet? Try volcanic slopes—they bask right in the cinder-drafts."]] }],
+    :after => [[:ER_C08_4_G, :neutral, "Every girder on the Ore-Bridge rang tight on inspection. Built a wind-hood modeled right off that shell!"]]
   } })
 tr.quest(:ER_C09_1, {
   :trial => :ELOWEN, :title => "Sparring Partner", :giver => "Heartgarden Trainer", :map => 294, :where => "The Heartgarden", :rank => 1, :points => 1,
@@ -714,9 +714,9 @@ tr.quest(:ER_C09_1, {
   :steps => { :ask => "Show the Trainer a Fighting-type Pokémon." },
   :reward => { :money => 1500, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C09_1_G, :neutral, "I want to learn how Fighting-type Pokémon move. I've never seen one up close."], [:ER_C09_1_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C09_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C09_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:FIGHTING)", :then => [[:ER_C09_1_G, :neutral, "Look at that stance! I've learned so much. Thank you."], { :complete => true }], :else => [[:ER_C09_1_G, :neutral, "No Fighting-type with you? Come back with one."]] }],
-    :after => [[:ER_C09_1_G, :neutral, "I've been practising the stance. My Pokémon think I'm silly."]]
+    :offer => [[:ER_C09_1_G, :neutral, "Drilled katas in the Heartgarden all autumn, yet manuals can't teach balance like watching a real Fighting-type pivot."], [:ER_C09_1_G, :neutral, "Have you a Fighting-type Pokémon willing to run one crisp kata with me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C09_1_G, :neutral, "Awesome! Bring any Fighting-type back here—no bruises, strictly footwork!"]]], ["Not now.", [[:ER_C09_1_G, :neutral, "Fair enough—I'll keep shadow-boxing the rose trellises till you swing back."]]]] }],
+    :turnin => [{ :if => "party_has_type(:FIGHTING)", :then => [[:ER_C09_1_G, :neutral, "That pivot—not a wasted inch from heel to knuckle! Just broke through a six-month plateau—take this!"], { :complete => true }], :else => [[:ER_C09_1_G, :neutral, "No Fighting-type travelling with you yet? Bring one by so I can study a proper stance!"]] }],
+    :after => [[:ER_C09_1_G, :neutral, "Drilled that exact stance till dusk. My own Pokémon looked confused, then started copying me!"]]
   } })
 tr.quest(:ER_C09_2, {
   :trial => :ELOWEN, :title => "The Sleeping Court", :giver => "Briar Hall Night-Clerk", :map => 285, :where => "Briar Hall - Upper Court", :rank => 1, :points => 1,
@@ -724,9 +724,9 @@ tr.quest(:ER_C09_2, {
   :steps => { :ask => "Bring the night-clerk 2 Awakenings." },
   :reward => { :money => 1500, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C09_2_G, :neutral, "The court's Pokémon keep falling asleep during hearings. It's embarrassing."], [:ER_C09_2_G, :neutral, "Could you bring me two Awakenings?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C09_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C09_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:AWAKENING) >= 2", :then => [{ :take => [:AWAKENING, 2] }, [:ER_C09_2_G, :neutral, "Two Awakenings. The court will stay awake now. Thank you."], { :complete => true }], :else => [[:ER_C09_2_G, :neutral, "Still need those Awakenings. The mart sells them."]] }],
-    :after => [[:ER_C09_2_G, :neutral, "The court stayed awake through the whole hearing. A first."]]
+    :offer => [[:ER_C09_2_G, :neutral, "Night hearings at Briar Hall stretch past three in the morning, and half the council's attendant Pokémon are snoring louder than the petitioners."], [:ER_C09_2_G, :neutral, "Could you slip me 2 Awakenings before the magistrate bangs his gavel in fury?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C09_2_G, :neutral, "Discreet and swift—two Awakenings, right back here before the next recess!"]]], ["Not now.", [[:ER_C09_2_G, :neutral, "Then I shall brace myself for another round of rhythmic court-floor snoring."]]]] }],
+    :turnin => [{ :if => "item_qty(:AWAKENING) >= 2", :then => [{ :take => [:AWAKENING, 2] }, [:ER_C09_2_G, :neutral, "Two Awakenings! Crisp eyes on the bench at last—accept this clerk's gratuity!"], { :complete => true }], :else => [[:ER_C09_2_G, :neutral, "Still need those 2 Awakenings? Any Poké Mart carries 'em right by the status tonics."]] }],
+    :after => [[:ER_C09_2_G, :neutral, "Not a single snore through last night's four-hour tariff debate. Truly a golden age for Briar Hall."]]
   } })
 tr.quest(:ER_C10_1, {
   :trial => :ISENMAR, :title => "Shocked Sentries", :giver => "Icewall Gate Guard", :map => 303, :where => "Rimeholt - Icewall Gate", :rank => 1, :points => 1,
@@ -734,9 +734,9 @@ tr.quest(:ER_C10_1, {
   :steps => { :ask => "Bring the guard 3 Paralyze Heals." },
   :reward => { :money => 1650, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C10_1_G, :neutral, "The Electric-types near the Icewall Gate keep paralysing our Pokémon."], [:ER_C10_1_G, :neutral, "Could you bring me three Paralyze Heals?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C10_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:PARALYZEHEAL) >= 3", :then => [{ :take => [:PARALYZEHEAL, 3] }, [:ER_C10_1_G, :neutral, "Three Paralyze Heals. That'll keep us moving. Thank you."], { :complete => true }], :else => [[:ER_C10_1_G, :neutral, "Still need those Paralyze Heals. The mart sells them."]] }],
-    :after => [[:ER_C10_1_G, :neutral, "Our Pokémon are moving again. The Electric-types are annoyed."]]
+    :offer => [[:ER_C10_1_G, :neutral, "Wild Electric-types dart past Icewall Gate and lock our sentry-Pokémon stiff in the drifts. Bad enough freezing without static!"], [:ER_C10_1_G, :neutral, "Could you bring me 3 Paralyze Heals for the gate-house rack?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_1_G, :neutral, "Good grit! Three Paralyze Heals—I'll keep stamping boots right here till you're back."]]], ["Not now.", [[:ER_C10_1_G, :neutral, "Fine—hope the next static spark hits someone else's helmet."]]]] }],
+    :turnin => [{ :if => "item_qty(:PARALYZEHEAL) >= 3", :then => [{ :take => [:PARALYZEHEAL, 3] }, [:ER_C10_1_G, :neutral, "Three Paralyze Heals—watch our hounds shake off the static straight away! Here's your coin!"], { :complete => true }], :else => [[:ER_C10_1_G, :neutral, "Still missing those 3 Paralyze Heals? Grab three at a Poké Mart next time you warm up inside."]] }],
+    :after => [[:ER_C10_1_G, :neutral, "Wrapped our gate chains in dry wool too. Those cheeky sparks haven't slowed a patrol since."]]
   } })
 tr.quest(:ER_C10_2, {
   :trial => :ISENMAR, :title => "A Leaping Bug", :giver => "Sinking Quarter Scholar", :map => 309, :where => "Rimeholt - Sinking Quarter", :rank => 1, :points => 1,
@@ -744,9 +744,9 @@ tr.quest(:ER_C10_2, {
   :steps => { :ask => "Show the scholar a Lokix." },
   :reward => { :money => 1650, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C10_2_G, :neutral, "I'm studying Pokémon that can jump great distances. I've heard Lokix can leap over buildings."], [:ER_C10_2_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C10_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:LOKIX)", :then => [[:ER_C10_2_G, :neutral, "Look at those legs! Remarkable. Thank you."], { :complete => true }], :else => [[:ER_C10_2_G, :neutral, "No Lokix yet? Look in the grass."]] }],
-    :after => [[:ER_C10_2_G, :neutral, "My paper on Lokix is almost done. It jumps off the page."]]
+    :offer => [[:ER_C10_2_G, :neutral, "I'm calculating spring-tension biomechanics in Rimeholt, and every treatise claims a Lokix can clear a timber warehouse roof in a single bound."], [:ER_C10_2_G, :neutral, "Could you show me a Lokix so I can study those folded hind legs?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_2_G, :neutral, "Splendid! Bring a Lokix down to the Sinking Quarter—mind the icy flagstones!"]]], ["Not now.", [[:ER_C10_2_G, :neutral, "Back to sketching grasshoppers in frost-stiff ink, then."]]]] }],
+    :turnin => [{ :if => "party_has(:LOKIX)", :then => [[:ER_C10_2_G, :neutral, "The tendon leverage on those shins is pure poetry! Here's your research grant—well earned!"], { :complete => true }], :else => [[:ER_C10_2_G, :neutral, "No Lokix with you yet? Keep searching the wilds—they're unmistakable once they unfold."]] }],
+    :after => [[:ER_C10_2_G, :neutral, "My Lokix paper's already drawing letters from Zenith engineers. Truly leaps off the page!"]]
   } })
 tr.quest(:ER_C10_3, {
   :trial => :ISENMAR, :title => "Rations for the Market", :giver => "Bailey Quartermaster", :map => 305, :where => "Whalebone Keep - Bailey", :rank => 1, :points => 1,
@@ -754,10 +754,10 @@ tr.quest(:ER_C10_3, {
   :steps => { :ask => "Take the quartermaster's rations to the Sled Market.", :report => "Tell Bailey Quartermaster it was delivered." },
   :reward => { :money => 1650, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C10_3_G, :neutral, "The Sled Market traders need rations for the long haul north."], [:ER_C10_3_G, :neutral, "Would you take them down?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C10_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C10_3_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C10_3_G, :neutral, "The Sled Market is down in Rimeholt. They're waiting."]] }],
-    :after => [[:ER_C10_3_G, :neutral, "The traders made it north. They sent a thank-you note."]],
-    :handoff => [[:ER_C10_3_T, :neutral, "Rations from the Keep! Now we can make the haul. Tell the quartermaster thank you."], { :step => :report }]
+    :offer => [[:ER_C10_3_G, :neutral, "Sled Market drivers need smoked rations for the northern ice-haul, and Whalebone Keep's own runners are busy clearing drifts."], [:ER_C10_3_G, :neutral, "Could you haul these ration crates down to the Sled Trader in Rimeholt's Sled Market?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_3_G, :neutral, "Stout work! Deliver 'em to the Sled Trader down in Rimeholt's Sled Market."]]], ["Not now.", [[:ER_C10_3_G, :neutral, "Right—hope the sled teams pack extra patience with their snowshoes."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C10_3_G, :neutral, "Rations stowed on the runners? That's how Isenmar survives winter—take your pay!"], { :complete => true }], :else => [[:ER_C10_3_G, :neutral, "Still carrying those Keep rations? The Sled Trader's waiting down in Rimeholt's Sled Market."]] }],
+    :after => [[:ER_C10_3_G, :neutral, "Word came back the whole northern sled train cleared the ridge ahead of the blizzard."]],
+    :handoff => [[:ER_C10_3_T, :neutral, "Whalebone Keep smoked rations! That's three days' fuel over the white drifts—tell the Quartermaster skål!"], { :step => :report }]
   } })
 tr.quest(:ER_C10_4, {
   :trial => :ISENMAR, :title => "The Lost Seal", :giver => "Harbour Thane's Clerk", :map => 300, :where => "Rimeholt - Thane's Harbour", :rank => 1, :points => 1,
@@ -765,10 +765,10 @@ tr.quest(:ER_C10_4, {
   :steps => { :ask => "Find the Thane's seal in Snowbriar.", :report => "Bring it back to Harbour Thane's Clerk." },
   :reward => { :money => 1650, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C10_4_G, :neutral, "The Thane's seal went missing on the road to Snowbriar. Without it, no orders can be signed."], [:ER_C10_4_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C10_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C10_4_G, :neutral, "The seal! The Thane will be so relieved. Thank you."], { :complete => true }], :else => [[:ER_C10_4_G, :neutral, "Not found it? It's somewhere in Snowbriar."]] }],
-    :after => [[:ER_C10_4_G, :neutral, "The Thane signed a hundred orders yesterday. He was very behind."]],
-    :found => ["In the snow by a fence: a heavy bronze seal carved with a whale.", { :step => :report }]
+    :offer => [[:ER_C10_4_G, :neutral, "Disaster! The Thane's bronze whale-seal bounced off our sled somewhere in Snowbriar—zero harbour writs can sail unsigned!"], [:ER_C10_4_G, :neutral, "Please—comb Snowbriar and recover the Thane's seal before the ships miss tide!"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_4_G, :neutral, "Bless your haste! Search Snowbriar—it's solid bronze, carved with a leaping whale."]]], ["Not now.", [[:ER_C10_4_G, :neutral, "Every dockmaster in Rimeholt is going to camp on my porch by sundown..."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C10_4_G, :neutral, "THE THANE'S SEAL! Dry, unchipped, and just before harbour-bell! Take this—you saved my career!"], { :complete => true }], :else => [[:ER_C10_4_G, :neutral, "No sign of the Thane's bronze seal? Check along the snowy fences and lanes in Snowbriar."]] }],
+    :after => [[:ER_C10_4_G, :neutral, "The Thane stamped a hundred backlogged manifests in one sitting. His wrist is sore, but ships are sailing!"]],
+    :found => ["Half-sunk in packed snow beside a timber rail glints a heavy bronze seal engraved with Isenmar's whale crest.", { :step => :report }]
   } })
 tr.quest(:ER_C10_5, {
   :trial => :ISENMAR, :title => "Reading the Ice", :giver => "Harbour Seer", :map => 300, :where => "Rimeholt - Thane's Harbour", :rank => 1, :points => 1,
@@ -776,9 +776,9 @@ tr.quest(:ER_C10_5, {
   :steps => { :ask => "Show the seer a Psychic-type Pokémon." },
   :reward => { :money => 1650, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C10_5_G, :neutral, "The ice is cracking in strange patterns, and I can't read them alone."], [:ER_C10_5_G, :neutral, "A Psychic-type Pokémon could help me see. Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_5_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C10_5_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:PSYCHIC)", :then => [[:ER_C10_5_G, :neutral, "Now I see it! The ice will hold through winter. Thank you."], { :complete => true }], :else => [[:ER_C10_5_G, :neutral, "No Psychic-type with you? Come back with one."]] }],
-    :after => [[:ER_C10_5_G, :neutral, "The ice held, just like we saw."]]
+    :offer => [[:ER_C10_5_G, :neutral, "The sea-ice off Thane's Harbour is singing in strange hairline fractures I can't read by lantern alone—one wrong thaw and three berths buckle."], [:ER_C10_5_G, :neutral, "Bring a Psychic-type Pokémon so we can sense the deep stress-lines together?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_5_G, :neutral, "Wise heart. Return with any Psychic-type and we'll listen to the ice."]]], ["Not now.", [[:ER_C10_5_G, :neutral, "Then I shall listen with bare ears until the harbour groans."]]]] }],
+    :turnin => [{ :if => "party_has_type(:PSYCHIC)", :then => [[:ER_C10_5_G, :neutral, "There—feel the deep ring beneath the crust! Thick solid keel clear till April! Take this with my thanks!"], { :complete => true }], :else => [[:ER_C10_5_G, :neutral, "No Psychic-type walking beside you yet? Bring one by so we can read the harbour ice!"]] }],
+    :after => [[:ER_C10_5_G, :neutral, "Not one berth cracked through the midwinter gales. The harbour captains sleep easier now."]]
   } })
 tr.quest(:ER_C10_6, {
   :trial => :ISENMAR, :title => "Lost in the Ice Caves", :giver => "Net Row Climber", :map => 314, :where => "Rimeholt - Net Row", :rank => 1, :points => 1,
@@ -786,9 +786,9 @@ tr.quest(:ER_C10_6, {
   :steps => { :ask => "Bring the climber 3 Escape Ropes." },
   :reward => { :money => 1650, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C10_6_G, :neutral, "I keep getting lost in the ice caves. I need Escape Ropes to get out."], [:ER_C10_6_G, :neutral, "Could you bring me three?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_6_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C10_6_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:ESCAPEROPE) >= 3", :then => [{ :take => [:ESCAPEROPE, 3] }, [:ER_C10_6_G, :neutral, "Three Escape Ropes. Now I can explore without fear. Thank you."], { :complete => true }], :else => [[:ER_C10_6_G, :neutral, "Still need those Escape Ropes. The mart sells them."]] }],
-    :after => [[:ER_C10_6_G, :neutral, "I explored the deepest ice cave yesterday. I used one rope."]]
+    :offer => [[:ER_C10_6_G, :neutral, "Every frost-cavern outside Rimeholt twists into identical blue ice mirrors—took me four freezing hours to backtrack my own bootprints yesterday."], [:ER_C10_6_G, :neutral, "Could you fetch me 3 Escape Ropes before I try the deep fissures again?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_6_G, :neutral, "Smart gear saves frostbit toes! Three Escape Ropes—I'll be tightening my crampons right here."]]], ["Not now.", [[:ER_C10_6_G, :neutral, "Alright—guess I'll tie red yarn to stalagmites till you return."]]]] }],
+    :turnin => [{ :if => "item_qty(:ESCAPEROPE) >= 3", :then => [{ :take => [:ESCAPEROPE, 3] }, [:ER_C10_6_G, :neutral, "Three crisp Escape Ropes! Now I can chart the deep blue vents without becoming a glacier statue—here!"], { :complete => true }], :else => [[:ER_C10_6_G, :neutral, "Still need those 3 Escape Ropes? Any Poké Mart keeps 'em coiled right by the Repels."]] }],
+    :after => [[:ER_C10_6_G, :neutral, "Mapped two hidden crystal grottos yesterday and popped straight back out on a single rope!"]]
   } })
 tr.quest(:ER_C10_7, {
   :trial => :ISENMAR, :title => "The Bone-Keeper", :giver => "Icewall Gate Archaeologist", :map => 303, :where => "Rimeholt - Icewall Gate", :rank => 1, :points => 1,
@@ -796,9 +796,9 @@ tr.quest(:ER_C10_7, {
   :steps => { :ask => "Show the archaeologist a Marowak." },
   :reward => { :money => 1650, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C10_7_G, :neutral, "I've found ancient bones near the gate, and I've heard Marowak can tell which bones are old."], [:ER_C10_7_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_7_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C10_7_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:MAROWAK)", :then => [[:ER_C10_7_G, :neutral, "It's sniffing the bones! These are very old. Thank you."], { :complete => true }], :else => [[:ER_C10_7_G, :neutral, "No Marowak yet? They live in rocky places."]] }],
-    :after => [[:ER_C10_7_G, :neutral, "The bones are in the Rimeholt museum now."]]
+    :offer => [[:ER_C10_7_G, :neutral, "Dug up ancient bones beside Icewall Gate—lore says a Marowak can tell true relic-bone from plain sea-drift in one tap!"], [:ER_C10_7_G, :neutral, "Could you show me a Marowak to test my excavation?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_7_G, :neutral, "Extraordinary! Bring a Marowak right back to Icewall Gate whenever you catch one."]]], ["Not now.", [[:ER_C10_7_G, :neutral, "I'll keep brushing frost off the bone-bed gently until then."]]]] }],
+    :turnin => [{ :if => "party_has(:MAROWAK)", :then => [[:ER_C10_7_G, :neutral, "Listen to that solemn little tap—it bowed to the relics! Centuries older than Rimeholt itself! Take this!"], { :complete => true }], :else => [[:ER_C10_7_G, :neutral, "No Marowak yet? Try arid ridges and bone-strewn crags—they never stray far from stone."]] }],
+    :after => [[:ER_C10_7_G, :neutral, "The Rimeholt hall mounted those bones under glass. Half the schoolchildren come daily to stare!"]]
   } })
 tr.quest(:ER_C10_8, {
   :trial => :ISENMAR, :title => "Tools for the Market", :giver => "Keep Blacksmith", :map => 305, :where => "Whalebone Keep - Bailey", :rank => 1, :points => 1,
@@ -806,10 +806,10 @@ tr.quest(:ER_C10_8, {
   :steps => { :ask => "Take the blacksmith's sled-runners to the Sled Market.", :report => "Tell Keep Blacksmith it was delivered." },
   :reward => { :money => 1650, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C10_8_G, :neutral, "The Sled Market ordered new runners for their sleds."], [:ER_C10_8_G, :neutral, "Would you take them down?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_8_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C10_8_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C10_8_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C10_8_G, :neutral, "The Sled Market is in Rimeholt. They need those runners."]] }],
-    :after => [[:ER_C10_8_G, :neutral, "The traders say the new runners are the fastest they've had."]],
-    :handoff => [[:ER_C10_8_T, :neutral, "New runners! Now we'll win the race. Tell the blacksmith thank you."], { :step => :report }]
+    :offer => [[:ER_C10_8_G, :neutral, "Just tempered a mirror-slick pair of ash-and-steel sled runners for the Sled Market Racer—if I haul 'em down myself my forge fire goes cold."], [:ER_C10_8_G, :neutral, "Mind lugging these runners down to the Sled Market Racer in Rimeholt's Sled Market?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_8_G, :neutral, "Fine shoulders! Take 'em straight to the Sled Market Racer in Rimeholt's Sled Market."]]], ["Not now.", [[:ER_C10_8_G, :neutral, "Fair enough—hope they don't lose tomorrow's ice-cup on rusty iron."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C10_8_G, :neutral, "Runners bolted on tight? Bet they'll shave twenty seconds off the ridge run—here's your share!"], { :complete => true }], :else => [[:ER_C10_8_G, :neutral, "Still carrying those fresh sled runners? Drop 'em with the Sled Market Racer in Rimeholt's Sled Market."]] }],
+    :after => [[:ER_C10_8_G, :neutral, "Won the harbour sprint by three sled-lengths! Now every racer in Rimeholt wants my steel."]],
+    :handoff => [[:ER_C10_8_T, :neutral, "Mirror-ground Whalebone steel! We'll leave half the harbour eating snow-spray—tell the smith skål!"], { :step => :report }]
   } })
 tr.quest(:ER_C10_9, {
   :trial => :ISENMAR, :title => "The Lost Compass", :giver => "Sinking Quarter Sailor", :map => 309, :where => "Rimeholt - Sinking Quarter", :rank => 1, :points => 1,
@@ -817,10 +817,10 @@ tr.quest(:ER_C10_9, {
   :steps => { :ask => "Find the sailor's compass in the Hoarwood.", :report => "Bring it back to Sinking Quarter Sailor." },
   :reward => { :money => 1650, :items => [[:EXPCANDYL, 2]] },
   :scenes => {
-    :offer => [[:ER_C10_9_G, :neutral, "I dropped my compass in the Hoarwood. Without it, I can't sail."], [:ER_C10_9_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_9_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C10_9_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C10_9_G, :neutral, "My compass! Now I can sail again. Thank you."], { :complete => true }], :else => [[:ER_C10_9_G, :neutral, "Not found it? It's in the Hoarwood."]] }],
-    :after => [[:ER_C10_9_G, :neutral, "I sailed to the outer islands yesterday. Didn't get lost once."]],
-    :found => ["Frozen into a puddle: a brass compass, its needle still swinging.", { :step => :report }]
+    :offer => [[:ER_C10_9_G, :neutral, "Cut through The Hoarwood on a short-cut home to the Sinking Quarter, tripped on frost-root, and lost my brass pocket-compass in the drifts."], [:ER_C10_9_G, :neutral, "Can't steer through Isenmar whiteouts blind. Could you search The Hoarwood for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C10_9_G, :neutral, "Fair winds to you! Check the frozen puddles and trails through The Hoarwood."]]], ["Not now.", [[:ER_C10_9_G, :neutral, "Then my skiff stays iced to the piling till the spring thaw."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C10_9_G, :neutral, "Still swings true to the pole! You just gave an old sea-dog his eyes back—take this!"], { :complete => true }], :else => [[:ER_C10_9_G, :neutral, "No brass compass yet? Keep an eye on the icy hollows out in The Hoarwood."]] }],
+    :after => [[:ER_C10_9_G, :neutral, "Sailed clean out to the outer skerries in thick fog yesterday and hit the cove dead-centre!"]],
+    :found => ["Locked inside a thin glaze of puddle-ice gleams a dented brass sailor's compass, its blued needle still quivering north.", { :step => :report }]
   } })
 tr.quest(:ER_C11_1, {
   :trial => :ISENMAR, :title => "A Sand-Digger", :giver => "Anchorhold Trader", :map => 730, :where => "Anchorhold", :rank => 1, :points => 1,
@@ -828,9 +828,9 @@ tr.quest(:ER_C11_1, {
   :steps => { :ask => "Show the trader a Sandshrew." },
   :reward => { :money => 1800, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C11_1_G, :neutral, "I need a Pokémon to dig out the sand that blows into my warehouse. I've heard Sandshrew are good at it."], [:ER_C11_1_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C11_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C11_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:SANDSHREW)", :then => [[:ER_C11_1_G, :neutral, "Look at those claws! I'll get one of my own. Thank you."], { :complete => true }], :else => [[:ER_C11_1_G, :neutral, "No Sandshrew yet? They live in dry places."]] }],
-    :after => [[:ER_C11_1_G, :neutral, "I caught a Sandshrew. My warehouse is sand-free."]]
+    :offer => [[:ER_C11_1_G, :neutral, "Coastal gales blow ankle-deep grit clean under my Anchorhold warehouse doors every night. Folk swear a Sandshrew clears ten bushels an hour!"], [:ER_C11_1_G, :neutral, "Could you show me a Sandshrew so I can inspect those digging claws?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C11_1_G, :neutral, "Splendid! Bring a Sandshrew by my depot whenever you catch one."]]], ["Not now.", [[:ER_C11_1_G, :neutral, "Back to pushing a worn cedar broom till my wrists give out, then."]]]] }],
+    :turnin => [{ :if => "party_has(:SANDSHREW)", :then => [[:ER_C11_1_G, :neutral, "Curved like forged mattocks—and zero grit left on its paws! Sold! Here's your scout's pay!"], { :complete => true }], :else => [[:ER_C11_1_G, :neutral, "No Sandshrew yet? Check dry flats or sandy fringes—they curl tight when startled."]] }],
+    :after => [[:ER_C11_1_G, :neutral, "Partnered with a lively Sandshrew of my own. Floorboards shine clean enough to eat salt-cod off!"]]
   } })
 tr.quest(:ER_C11_2, {
   :trial => :ZENITH, :title => "Orders for Skaldfast", :giver => "Skybridge Courier", :map => 324, :where => "Skyreach - Skybridge Ward", :rank => 1, :points => 1,
@@ -838,10 +838,10 @@ tr.quest(:ER_C11_2, {
   :steps => { :ask => "Take the courier's orders to the Skaldfast walls.", :report => "Tell Skybridge Courier it was delivered." },
   :reward => { :money => 1800, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C11_2_G, :neutral, "The commander at Skaldfast needs these orders, and my airship's grounded."], [:ER_C11_2_G, :neutral, "Would you take them?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C11_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C11_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C11_2_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C11_2_G, :neutral, "The Skaldfast walls are past the Mast Glacier. They need those orders."]] }],
-    :after => [[:ER_C11_2_G, :neutral, "The commander sent a thank-you note. Very formal."]],
-    :handoff => [[:ER_C11_2_T, :neutral, "Orders from Skyreach! At last. Tell the courier the commander's grateful."], { :step => :report }]
+    :offer => [[:ER_C11_2_G, :neutral, "Ice jammed my Skyreach air-skiff's rudder cables, and Skaldfast's garrison is waiting on sealed Zenith dispatch orders before frost-change."], [:ER_C11_2_G, :neutral, "Could you carry these orders across the ice to the Skaldfast Sergeant at Skaldfast's Outer Walls?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C11_2_G, :neutral, "Life-saver! Hand the pouch straight to the Skaldfast Sergeant on Skaldfast's Outer Walls."]]], ["Not now.", [[:ER_C11_2_G, :neutral, "Right—back to thawing brass cables with a pocket-lantern, then."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C11_2_G, :neutral, "Delivered before shift-change? You beat a Zenith air-skiff on foot—here's your bonus!"], { :complete => true }], :else => [[:ER_C11_2_G, :neutral, "Still holding those sealed dispatches? Take 'em to the Skaldfast Sergeant at Skaldfast's Outer Walls."]] }],
+    :after => [[:ER_C11_2_G, :neutral, "Got an official wax-sealed commendation from Skaldfast this morning. Framed it right beside my wrench!"]],
+    :handoff => [[:ER_C11_2_T, :neutral, "Sealed Skyreach dispatches right before watch-change! Tell that courier the Commander owes him hot cider!"], { :step => :report }]
   } })
 tr.quest(:ER_C11_3, {
   :trial => :ISENMAR, :title => "The Lost Ledger", :giver => "Rime Keep Steward", :map => 922, :where => "Skaldfast - Rime Keep", :rank => 1, :points => 1,
@@ -849,10 +849,10 @@ tr.quest(:ER_C11_3, {
   :steps => { :ask => "Find the steward's ledger in the Lower Gantries.", :report => "Bring it back to Rime Keep Steward." },
   :reward => { :money => 1800, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C11_3_G, :neutral, "I dropped the Keep's ledger in Skyreach's Lower Gantries. Every coin we've spent is in it."], [:ER_C11_3_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C11_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C11_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C11_3_G, :neutral, "The ledger! Every number still there. Thank you."], { :complete => true }], :else => [[:ER_C11_3_G, :neutral, "Not found it? It's in the Lower Gantries."]] }],
-    :after => [[:ER_C11_3_G, :neutral, "The accounts balance for the first time in years."]],
-    :found => ["Caught on a gantry rail: a leather-bound ledger, damp but whole.", { :step => :report }]
+    :offer => [[:ER_C11_3_G, :neutral, "Tore my pocket in Skyreach's Lower Gantries, and Rime Keep's whole treasury ledger dropped clean onto the iron catwalks!"], [:ER_C11_3_G, :neutral, "Every single silver mark of Skaldfast's accounts is inside. Could you search Skyreach's Lower Gantries for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C11_3_G, :neutral, "Bless your nerve! Check the catwalks of Skyreach's Lower Gantries—thick dark leather binding."]]], ["Not now.", [[:ER_C11_3_G, :neutral, "If the Thane asks for the audit tonight, tell him I fell off the glacier."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C11_3_G, :neutral, "Not a single ink column smeared! Every silver piece still balances! Take this with my deepest gratitude!"], { :complete => true }], :else => [[:ER_C11_3_G, :neutral, "No leather ledger yet? Scout the iron walkways of Skyreach's Lower Gantries."]] }],
+    :after => [[:ER_C11_3_G, :neutral, "Closed the quarter's books to the exact copper—first spotless balance sheet Rime Keep's seen in four winters!"]],
+    :found => ["Snagged against a riveted wind-brace lies a heavy leather-bound ledger, damp with cloud-mist yet every page legible.", { :step => :report }]
   } })
 tr.quest(:ER_C12_1, {
   :trial => :ANTUMBRA, :title => "A Book for the Tribunal", :giver => "Athenaeum Librarian", :map => 340, :where => "Lucent - Athenaeum Quarter", :rank => 1, :points => 1,
@@ -860,10 +860,10 @@ tr.quest(:ER_C12_1, {
   :steps => { :ask => "Take the librarian's law book to the Tribunal clerk.", :report => "Tell Athenaeum Librarian it was delivered." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_1_G, :neutral, "The Tribunal needs this law book for tomorrow's hearing."], [:ER_C12_1_G, :neutral, "Would you take it to the clerk?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_1_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C12_1_G, :neutral, "The Tribunal Ward is just across Lucent. They need that book."]] }],
-    :after => [[:ER_C12_1_G, :neutral, "The hearing went well. The book helped."]],
-    :handoff => [[:ER_C12_1_T, :neutral, "The law book! Just in time. Tell the librarian thank you."], { :step => :report }]
+    :offer => [[:ER_C12_1_G, :neutral, "Tribunal Ward clerks need Volume Three of Velmoran Precedents before dawn's docket, and my gout won't climb those steps."], [:ER_C12_1_G, :neutral, "Could you carry this bound statute tome over to the Tribunal Archivist in Lucent's Tribunal Ward?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_1_G, :neutral, "Mind the vellum corners! Hand it straight to the Tribunal Archivist in Lucent's Tribunal Ward."]]], ["Not now.", [[:ER_C12_1_G, :neutral, "Then tomorrow's magistrates shall have to argue from memory—heaven help the defendants."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_1_G, :neutral, "Safe in the Tribunal vault? Precision deserves silver—accept your courier stipend!"], { :complete => true }], :else => [[:ER_C12_1_G, :neutral, "Still carrying that statute volume? Take it across Lucent to the Tribunal Archivist in Tribunal Ward."]] }],
+    :after => [[:ER_C12_1_G, :neutral, "The morning hearing settled in twenty minutes flat thanks to page forty-two."]],
+    :handoff => [[:ER_C12_1_T, :neutral, "Volume Three of Precedents—not even a dog-eared folio! Tell the librarian the docket's saved!"], { :step => :report }]
   } })
 tr.quest(:ER_C12_2, {
   :trial => :ANTUMBRA, :title => "The Lost Lens", :giver => "Mirror City Glazier", :map => 346, :where => "The Speculum - Mirror City", :rank => 1, :points => 1,
@@ -871,10 +871,10 @@ tr.quest(:ER_C12_2, {
   :steps => { :ask => "Find the glazier's lens in the Athenaeum Quarter.", :report => "Bring it back to Mirror City Glazier." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_2_G, :neutral, "I dropped my best lens in the Athenaeum Quarter. Without it, I can't grind mirrors."], [:ER_C12_2_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_2_G, :neutral, "My lens! Not a scratch. Thank you."], { :complete => true }], :else => [[:ER_C12_2_G, :neutral, "Not found it? It's somewhere in the Athenaeum Quarter."]] }],
-    :after => [[:ER_C12_2_G, :neutral, "I ground a perfect mirror yesterday. The best I've made."]],
-    :found => ["On a windowsill: a polished lens, catching the light.", { :step => :report }]
+    :offer => [[:ER_C12_2_G, :neutral, "Stopped by Lucent's Athenaeum Quarter to compare silvering formulas and walked out leaving my hand-ground crystal polishing lens on a bench."], [:ER_C12_2_G, :neutral, "Without that lens every Mirror City pane turns warped. Could you look around the Athenaeum Quarter for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_2_G, :neutral, "Splendid—search Lucent's Athenaeum Quarter; it catches candlelight like clear water."]]], ["Not now.", [[:ER_C12_2_G, :neutral, "Back to squinting at warped silver panes till you pass by again."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_2_G, :neutral, "Not a scratch across the bevel! Mirror City will gleam sharp as truth again—take your fee!"], { :complete => true }], :else => [[:ER_C12_2_G, :neutral, "No crystal lens yet? Check the stone ledges and alcoves in Lucent's Athenaeum Quarter."]] }],
+    :after => [[:ER_C12_2_G, :neutral, "Finished a six-foot hall glass yesterday with zero ripple. Best reflection I've ever silvered."]],
+    :found => ["Resting on a quiet stone sill gleams a hand-ground optical lens, throwing a crisp silver arc across the dust.", { :step => :report }]
   } })
 tr.quest(:ER_C12_3, {
   :trial => :ANTUMBRA, :title => "Dark Courtroom", :giver => "Tribunal Lamplighter", :map => 343, :where => "Lucent - Tribunal Ward", :rank => 1, :points => 1,
@@ -882,9 +882,9 @@ tr.quest(:ER_C12_3, {
   :steps => { :ask => "Show the lamplighter an Electric-type Pokémon." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_3_G, :neutral, "The Tribunal's lights keep failing, and the hearings run in the dark."], [:ER_C12_3_G, :neutral, "An Electric-type Pokémon could find the fault. Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:ELECTRIC)", :then => [[:ER_C12_3_G, :neutral, "It found the fault! The lights are back. Thank you."], { :complete => true }], :else => [[:ER_C12_3_G, :neutral, "No Electric-type with you? Come back with one."]] }],
-    :after => [[:ER_C12_3_G, :neutral, "The hearings run in the light now. The judges are less grumpy."]]
+    :offer => [[:ER_C12_3_G, :neutral, "The arc-lamps over Lucent's Tribunal floor keep dimming mid-verdict, and angry magistrates in pitch-dark wigs are nobody's idea of fun."], [:ER_C12_3_G, :neutral, "An Electric-type Pokémon could sense the shorted conduit through the marble. Have you got one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_3_G, :neutral, "Thank the grid! Bring any Electric-type here before the afternoon docket convenes."]]], ["Not now.", [[:ER_C12_3_G, :neutral, "Guess I'm handing out beeswax tapers to twelve furious judges, then."]]]] }],
+    :turnin => [{ :if => "party_has_type(:ELECTRIC)", :then => [[:ER_C12_3_G, :neutral, "Aha—hairline crack behind the third pillar! Arc-lamps blazed straight back on—here's your pay!"], { :complete => true }], :else => [[:ER_C12_3_G, :neutral, "No Electric-type in your team yet? Bring one by so we can trace this dead wire!"]] }],
+    :after => [[:ER_C12_3_G, :neutral, "The courtroom glows bright as noon now, and the judges haven't fined a clerk for squinting all week."]]
   } })
 tr.quest(:ER_C12_4, {
   :trial => :ELOWEN, :title => "Hot Work", :giver => "Verdigris Smelter", :map => 750, :where => "Verdigris", :rank => 1, :points => 1,
@@ -892,9 +892,9 @@ tr.quest(:ER_C12_4, {
   :steps => { :ask => "Bring the smelter 2 Burn Heals." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_4_G, :neutral, "The smelting furnaces are scorching my Pokémon."], [:ER_C12_4_G, :neutral, "Could you bring me two Burn Heals?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:BURNHEAL) >= 2", :then => [{ :take => [:BURNHEAL, 2] }, [:ER_C12_4_G, :neutral, "Two Burn Heals. My Pokémon thank you. Here."], { :complete => true }], :else => [[:ER_C12_4_G, :neutral, "Still need those Burn Heals. The mart sells them."]] }],
-    :after => [[:ER_C12_4_G, :neutral, "No burns this week. I put up a screen."]]
+    :offer => [[:ER_C12_4_G, :neutral, "Verdigris copper smelters run fierce enough to blister thick leather, and my haul-Pokémon keep catching stray furnace sparks on their flanks."], [:ER_C12_4_G, :neutral, "Could you fetch me 2 Burn Heals before the afternoon pour starts?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_4_G, :neutral, "Solid! Two Burn Heals—I'll keep the slag-taps closed right here."]]], ["Not now.", [[:ER_C12_4_G, :neutral, "Alright, guess we're dousing sparks with wet burlap till then."]]]] }],
+    :turnin => [{ :if => "item_qty(:BURNHEAL) >= 2", :then => [{ :take => [:BURNHEAL, 2] }, [:ER_C12_4_G, :neutral, "Two Burn Heals—instant cool relief for my forge crew! Here's your coin, earned fair!"], { :complete => true }], :else => [[:ER_C12_4_G, :neutral, "Still looking for those 2 Burn Heals? Grab two at any Poké Mart when you're in town."]] }],
+    :after => [[:ER_C12_4_G, :neutral, "Bolted a hinged copper splash-shield in front of the crucible too. Zero scorches since!"]]
   } })
 tr.quest(:ER_C12_5, {
   :trial => :ANTUMBRA, :title => "A Dancing Partner", :giver => "Gate of Veils Dancer", :map => 347, :where => "Palace of Glass - Gate of Veils", :rank => 1, :points => 1,
@@ -902,9 +902,9 @@ tr.quest(:ER_C12_5, {
   :steps => { :ask => "Show the dancer an Oricorio." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_5_G, :neutral, "I've heard Oricorio dance differently depending on the flowers they sip."], [:ER_C12_5_G, :neutral, "Could you show me one? I'd love to learn its dance."], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_5_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_5_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:ORICORIO)", :then => [[:ER_C12_5_G, :neutral, "Look at it dance! I've learned a new step. Thank you."], { :complete => true }], :else => [[:ER_C12_5_G, :neutral, "No Oricorio yet? Look near flowers."]] }],
-    :after => [[:ER_C12_5_G, :neutral, "I perform the Oricorio dance every night now. The crowds love it."]]
+    :offer => [[:ER_C12_5_G, :neutral, "They say Oricorio shifts its entire choreography depending on which blossom nectar it sips—my Gate of Veils recital needs that exact spark!"], [:ER_C12_5_G, :neutral, "Could you show me an Oricorio so I can watch its footwork?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_5_G, :neutral, "Oh, thrilling! Bring an Oricorio right here—I'll clear the flagstones for a spin!"]]], ["Not now.", [[:ER_C12_5_G, :neutral, "My slippers can wait for the right rhythm. Return whenever you've found one!"]]]] }],
+    :turnin => [{ :if => "party_has(:ORICORIO)", :then => [[:ER_C12_5_G, :neutral, "That flick of the wrist—that crisp turn on the half-beat! You just saved my whole recital! Take this!"], { :complete => true }], :else => [[:ER_C12_5_G, :neutral, "No Oricorio yet? Keep an eye on flower-lined verges—they follow sweet nectar wherever it blooms."]] }],
+    :after => [[:ER_C12_5_G, :neutral, "Debuted my Oricorio cadence beneath the Veil lanterns last night. Even the guards clapped!"]]
   } })
 tr.quest(:ER_C12_6, {
   :trial => :ELOWEN, :title => "Bait for the Wood", :giver => "Glassmere Fisher", :map => 753, :where => "Glassmere", :rank => 1, :points => 1,
@@ -912,10 +912,10 @@ tr.quest(:ER_C12_6, {
   :steps => { :ask => "Take the fisher's bait to the Looking-Glass Wood.", :report => "Tell Glassmere Fisher it was delivered." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_6_G, :neutral, "My friend in the Looking-Glass Wood needs bait for the mirror ponds."], [:ER_C12_6_G, :neutral, "Would you take it to her?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_6_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_6_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_6_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C12_6_G, :neutral, "The Looking-Glass Wood is just past Glassmere. She's waiting."]] }],
-    :after => [[:ER_C12_6_G, :neutral, "My friend caught a huge fish in the mirror ponds."]],
-    :handoff => [[:ER_C12_6_T, :neutral, "Bait! At last. Tell the fisher I'll share the catch."], { :step => :report }]
+    :offer => [[:ER_C12_6_G, :neutral, "Packed a tin of salted pond-grubs for my angling pal over in The Looking-Glass Wood—the mirror-pool trout won't touch plain bread."], [:ER_C12_6_G, :neutral, "Heading past Glassmere? Could you drop this bait tin off with the Mirror Pond Angler?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_6_G, :neutral, "Cheers, traveller! Hand it to the Mirror Pond Angler in The Looking-Glass Wood—lid's shut tight!"]]], ["Not now.", [[:ER_C12_6_G, :neutral, "No worries—the grubs won't go stale in salt till you're ready."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_6_G, :neutral, "Delivered without tipping the lid? That's worth silver on any pier—here you go!"], { :complete => true }], :else => [[:ER_C12_6_G, :neutral, "Still carrying that bait tin? Find the Mirror Pond Angler over in The Looking-Glass Wood."]] }],
+    :after => [[:ER_C12_6_G, :neutral, "She hauled a silver carp long as her arm out of the mirror pond and brought me two fillets!"]],
+    :handoff => [[:ER_C12_6_T, :neutral, "Salted Glassmere pond-grubs! Now those crafty mirror-trout are mine—tell him half the fry-pan's his!"], { :step => :report }]
   } })
 tr.quest(:ER_C12_7, {
   :trial => :ELOWEN, :title => "The Lost Map", :giver => "Looking-Glass Wood Ranger", :map => 752, :where => "The Looking-Glass Wood", :rank => 1, :points => 1,
@@ -923,10 +923,10 @@ tr.quest(:ER_C12_7, {
   :steps => { :ask => "Find the ranger's map at the Antumbra Threshold.", :report => "Bring it back to Looking-Glass Wood Ranger." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_7_G, :neutral, "I dropped my map at the Antumbra Threshold. Without it, travellers get lost in the wood."], [:ER_C12_7_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_7_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_7_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_7_G, :neutral, "My map! Now no one will get lost. Thank you."], { :complete => true }], :else => [[:ER_C12_7_G, :neutral, "Not found it? It's at the Threshold."]] }],
-    :after => [[:ER_C12_7_G, :neutral, "Not one traveller lost this week."]],
-    :found => ["Fluttering against a stone: a hand-drawn map of the Looking-Glass Wood.", { :step => :report }]
+    :offer => [[:ER_C12_7_G, :neutral, "A gust at Antumbra Threshold ripped my Looking-Glass Wood trail map straight out of my pack—without it, pilgrims walk in circles!"], [:ER_C12_7_G, :neutral, "Could you search Antumbra Threshold and bring my survey map back?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_7_G, :neutral, "Appreciate it! Look around Antumbra Threshold—rolled linen paper marked with blue ink."]]], ["Not now.", [[:ER_C12_7_G, :neutral, "Then I'll stay posted at the treeline shouting directions till my voice gives out."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_7_G, :neutral, "Every landmark still readable! Now nobody loses half a day chasing their own reflection—take this!"], { :complete => true }], :else => [[:ER_C12_7_G, :neutral, "No rolled trail map yet? Check around the stones over at Antumbra Threshold."]] }],
+    :after => [[:ER_C12_7_G, :neutral, "Copied three spare maps onto oiled canvas. Zero lost pilgrims in the wood all week!"]],
+    :found => ["Pinned against a mossy boundary stone flutters a linen trail map of The Looking-Glass Wood, inked in crisp cobalt.", { :step => :report }]
   } })
 tr.quest(:ER_C12_8, {
   :trial => :ZENITH, :title => "A Fighting Chance", :giver => "Causeway Brawler", :map => 740, :where => "Conductors' Causeway", :rank => 1, :points => 1,
@@ -934,9 +934,9 @@ tr.quest(:ER_C12_8, {
   :steps => { :ask => "Show the brawler a Fighting-type Pokémon." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_8_G, :neutral, "I want to learn real fighting moves. A Fighting-type Pokémon could show me."], [:ER_C12_8_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_8_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_8_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:FIGHTING)", :then => [[:ER_C12_8_G, :neutral, "What a stance! I've learned so much. Thank you."], { :complete => true }], :else => [[:ER_C12_8_G, :neutral, "No Fighting-type with you? Come back with one."]] }],
-    :after => [[:ER_C12_8_G, :neutral, "I won my first brawl yesterday. All thanks to your Pokémon."]]
+    :offer => [[:ER_C12_8_G, :neutral, "Causeway brawls teach grit, sure, but I want crisp technique—the kind only a true Fighting-type Pokémon carries in its guard."], [:ER_C12_8_G, :neutral, "Got a Fighting-type willing to show me proper form?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_8_G, :neutral, "Yeah! Bring a Fighting-type right back here—I'll keep my knuckles wrapped!"]]], ["Not now.", [[:ER_C12_8_G, :neutral, "No sweat—I'll keep shadow-punching the steel pylons till you swing back."]]]] }],
+    :turnin => [{ :if => "party_has_type(:FIGHTING)", :then => [[:ER_C12_8_G, :neutral, "Look how it drops its hip into the strike—pure snap, zero telegraph! Best lesson I've ever had—here!"], { :complete => true }], :else => [[:ER_C12_8_G, :neutral, "No Fighting-type in your belt yet? Bring one by so I can study a real guard!"]] }],
+    :after => [[:ER_C12_8_G, :neutral, "Took my first clean Causeway bout yesterday without even bruising my ribs. Your Pokémon taught me right!"]]
   } })
 tr.quest(:ER_C12_9, {
   :trial => :ELOWEN, :title => "Frozen Lines", :giver => "Wired Wood Lineman", :map => 741, :where => "The Wired Wood", :rank => 1, :points => 1,
@@ -944,9 +944,9 @@ tr.quest(:ER_C12_9, {
   :steps => { :ask => "Bring the lineman 3 Ice Heals." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_9_G, :neutral, "The power lines in the Wired Wood keep freezing, and my Pokémon freeze with them."], [:ER_C12_9_G, :neutral, "Could you bring me three Ice Heals?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_9_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_9_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:ICEHEAL) >= 3", :then => [{ :take => [:ICEHEAL, 3] }, [:ER_C12_9_G, :neutral, "Three Ice Heals. My Pokémon thank you. Here."], { :complete => true }], :else => [[:ER_C12_9_G, :neutral, "Still need those Ice Heals. The mart sells them."]] }],
-    :after => [[:ER_C12_9_G, :neutral, "The lines are thawed. So are my Pokémon."]]
+    :offer => [[:ER_C12_9_G, :neutral, "Rime-squalls in The Wired Wood glaze our copper lines solid—every time my crew climbs up, their Pokémon freeze stiff!"], [:ER_C12_9_G, :neutral, "Could you haul 3 Ice Heals out here so I can keep my linemen moving?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_9_G, :neutral, "Lifesaver! Three Ice Heals—I'll stay grounded by the junction box till you're back."]]], ["Not now.", [[:ER_C12_9_G, :neutral, "Right—guess we're waiting for noon sun to melt thirty feet of copper cable."]]]] }],
+    :turnin => [{ :if => "item_qty(:ICEHEAL) >= 3", :then => [{ :take => [:ICEHEAL, 3] }, [:ER_C12_9_G, :neutral, "Three Ice Heals! That's the frost off our crew AND the power back on the poles—take your pay!"], { :complete => true }], :else => [[:ER_C12_9_G, :neutral, "Still hunting those 3 Ice Heals? Pick up three at any Poké Mart when you stop in town."]] }],
+    :after => [[:ER_C12_9_G, :neutral, "Cleared every frosted insulator before dusk. Zenith grid didn't even register a blink!"]]
   } })
 tr.quest(:ER_C12_10, {
   :trial => :ELOWEN, :title => "The Dung-Roller", :giver => "Wired Wood Naturalist", :map => 741, :where => "The Wired Wood", :rank => 1, :points => 1,
@@ -954,9 +954,9 @@ tr.quest(:ER_C12_10, {
   :steps => { :ask => "Show the naturalist a Rabsca." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_10_G, :neutral, "I've heard Rabsca roll their eggs with psychic power. I've never seen it."], [:ER_C12_10_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_10_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_10_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:RABSCA)", :then => [[:ER_C12_10_G, :neutral, "It's floating! Fascinating. Thank you."], { :complete => true }], :else => [[:ER_C12_10_G, :neutral, "No Rabsca yet? Look in the deserts."]] }],
-    :after => [[:ER_C12_10_G, :neutral, "I'm writing a book about Rabsca. You're in chapter one."]]
+    :offer => [[:ER_C12_10_G, :neutral, "Desert naturalists swear Rabsca floats its mud-sphere with pure psychic lift instead of rolling it. I've waited years to see it!"], [:ER_C12_10_G, :neutral, "Could you show me a Rabsca right here in the Wired Wood?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_10_G, :neutral, "Extraordinary! Bring a Rabsca by anytime—my field notebook is wide open!"]]], ["Not now.", [[:ER_C12_10_G, :neutral, "Wonder takes patience. I'll be cataloguing moss-spores right here until then."]]]] }],
+    :turnin => [{ :if => "party_has(:RABSCA)", :then => [[:ER_C12_10_G, :neutral, "IT'S HOVERING HALF A FOOT CLEAR OF ITS CLAWS! Pure psychic suspension—here's your well-earned grant!"], { :complete => true }], :else => [[:ER_C12_10_G, :neutral, "No Rabsca yet? Rumour says a patient Rellor on a long trek grows into one."]] }],
+    :after => [[:ER_C12_10_G, :neutral, "Drafting my book on Velmoran insect psychics. Your Rabsca opens Chapter One!"]]
   } })
 tr.quest(:ER_C12_11, {
   :trial => :ZENITH, :title => "A Ticket for the Wood", :giver => "Causeway Conductor", :map => 740, :where => "Conductors' Causeway", :rank => 1, :points => 1,
@@ -964,10 +964,10 @@ tr.quest(:ER_C12_11, {
   :steps => { :ask => "Take the conductor's ticket bundle to the Looking-Glass Wood stop.", :report => "Tell Causeway Conductor it was delivered." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_11_G, :neutral, "The stationmaster at the Looking-Glass Wood ran out of tickets."], [:ER_C12_11_G, :neutral, "Would you take this bundle to him?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_11_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_11_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_11_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C12_11_G, :neutral, "The Looking-Glass Wood stop is past the causeway. He's waiting."]] }],
-    :after => [[:ER_C12_11_G, :neutral, "The trains run on time again. Mostly."]],
-    :handoff => [[:ER_C12_11_T, :neutral, "Tickets! At last. Tell the conductor thank you."], { :step => :report }]
+    :offer => [[:ER_C12_11_G, :neutral, "The stationmaster out at The Looking-Glass Wood burned through his whole roll of punched rail-tickets and can't clear the evening express."], [:ER_C12_11_G, :neutral, "Mind carrying this ticket sheaf over to the Wood Stationmaster in The Looking-Glass Wood?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_11_G, :neutral, "Right on schedule! Hand the sheaf straight to the Wood Stationmaster in The Looking-Glass Wood."]]], ["Not now.", [[:ER_C12_11_G, :neutral, "Then passengers are riding on hand-scribbled birch bark tonight..."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_11_G, :neutral, "Express cleared on the dot? You've got Zenith clockwork in your boots—take your fare!"], { :complete => true }], :else => [[:ER_C12_11_G, :neutral, "Still holding that ticket bundle? Take it to the Wood Stationmaster in The Looking-Glass Wood."]] }],
+    :after => [[:ER_C12_11_G, :neutral, "Not a single late rail bell all week. Even the chief dispatcher stopped scowling!"]],
+    :handoff => [[:ER_C12_11_T, :neutral, "Punched Zenith cardstock at last! Tell the Causeway Conductor the evening whistle blows right on time!"], { :step => :report }]
   } })
 tr.quest(:ER_C12_12, {
   :trial => :ANTUMBRA, :title => "The Lost Gavel", :giver => "Tribunal Bailiff", :map => 343, :where => "Lucent - Tribunal Ward", :rank => 1, :points => 1,
@@ -975,10 +975,10 @@ tr.quest(:ER_C12_12, {
   :steps => { :ask => "Find the bailiff's gavel in Stormwatch Spire.", :report => "Bring it back to Tribunal Bailiff." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_12_G, :neutral, "The chief judge's gavel was stolen and dropped somewhere in Stormwatch Spire."], [:ER_C12_12_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_12_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_12_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_12_G, :neutral, "The gavel! The judge will be so relieved. Thank you."], { :complete => true }], :else => [[:ER_C12_12_G, :neutral, "Not found it? It's in the spire, on the second floor."]] }],
-    :after => [[:ER_C12_12_G, :neutral, "The judge banged the gavel so hard it cracked. He was very happy."]],
-    :found => ["On the spire floor: a heavy wooden gavel, its head carved with scales.", { :step => :report }]
+    :offer => [[:ER_C12_12_G, :neutral, "A bold thief lifted the Chief Judge's carved gavel off the Lucent bench and dropped it fleeing up Stormwatch Spire 2F!"], [:ER_C12_12_G, :neutral, "Court can't adjourn properly with a candlestick. Could you check Stormwatch Spire 2F for that gavel?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_12_G, :neutral, "Justice salutes you! Search Stormwatch Spire 2F—heavy walnut head carved with twin scales."]]], ["Not now.", [[:ER_C12_12_G, :neutral, "Then His Honour keeps banging a brass inkwell till someone climbs that spire."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_12_G, :neutral, "The Chief's gavel—not even scorched by spire lightning! Accept the Tribunal's purse with thanks!"], { :complete => true }], :else => [[:ER_C12_12_G, :neutral, "No carved gavel yet? Search the second floor of Stormwatch Spire—2F."]] }],
+    :after => [[:ER_C12_12_G, :neutral, "His Honour slammed it down so joyfully on the first ruling he split the sound-block clean in half."]],
+    :found => ["Lying beside a scorched pillar on the spire's second floor is a heavy walnut gavel etched with judicial scales.", { :step => :report }]
   } })
 tr.quest(:ER_C12_13, {
   :trial => :ANTUMBRA, :title => "A Dragon to Sculpt", :giver => "Mirror City Sculptor", :map => 346, :where => "The Speculum - Mirror City", :rank => 1, :points => 1,
@@ -986,9 +986,9 @@ tr.quest(:ER_C12_13, {
   :steps => { :ask => "Show the sculptor a Dragon-type Pokémon." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_13_G, :neutral, "I'm carving a dragon for the Mirror City fountain, but I've never seen one up close."], [:ER_C12_13_G, :neutral, "Have you a Dragon-type?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_13_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_13_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:DRAGON)", :then => [[:ER_C12_13_G, :neutral, "Hold still—yes! I've got the shape. Thank you."], { :complete => true }], :else => [[:ER_C12_13_G, :neutral, "No Dragon-type with you? Come back with one."]] }],
-    :after => [[:ER_C12_13_G, :neutral, "The fountain dragon is finished. Come and see it."]]
+    :offer => [[:ER_C12_13_G, :neutral, "I'm carving a guardian for Mirror City's fountain, and every wing looks stiff because I've never studied a live Dragon-type!"], [:ER_C12_13_G, :neutral, "Have you a Dragon-type Pokémon who'd pose two minutes for my chisel?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_13_G, :neutral, "Ah, inspiration! Bring any Dragon-type back to Mirror City whenever you're ready."]]], ["Not now.", [[:ER_C12_13_G, :neutral, "My marble block won't wander off—return when you've a muse in tow!"]]]] }],
+    :turnin => [{ :if => "party_has_type(:DRAGON)", :then => [[:ER_C12_13_G, :neutral, "The arch of that neck—the proud weight in the shoulders! Now the marble breathes! Take this!"], { :complete => true }], :else => [[:ER_C12_13_G, :neutral, "No Dragon-type travelling with you yet? Bring one by so my fountain stops looking like a stone lizard!"]] }],
+    :after => [[:ER_C12_13_G, :neutral, "Unveiled the Mirror City fountain yesterday. Water gleams off those carved scales like liquid silver!"]]
   } })
 tr.quest(:ER_C12_14, {
   :trial => :ELOWEN, :title => "Glass Cuts", :giver => "Glassmere Healer", :map => 753, :where => "Glassmere", :rank => 1, :points => 1,
@@ -996,9 +996,9 @@ tr.quest(:ER_C12_14, {
   :steps => { :ask => "Bring the healer 2 Super Potions." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_14_G, :neutral, "The Pokémon around Glassmere keep cutting themselves on the broken glass."], [:ER_C12_14_G, :neutral, "Could you bring me two Super Potions?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_14_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_14_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:SUPERPOTION) >= 2", :then => [{ :take => [:SUPERPOTION, 2] }, [:ER_C12_14_G, :neutral, "Two Super Potions. That'll help. Thank you."], { :complete => true }], :else => [[:ER_C12_14_G, :neutral, "Still need those Super Potions. The mart sells them."]] }],
-    :after => [[:ER_C12_14_G, :neutral, "We swept up the glass. Fewer cuts now."]]
+    :offer => [[:ER_C12_14_G, :neutral, "Wave-tumbled mirror shards wash right up onto Glassmere's shallows, slicing paws before wild Pokémon or travellers even see the glint."], [:ER_C12_14_G, :neutral, "Could you bring me 2 Super Potions to keep my shore-clinic stocked?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_14_G, :neutral, "Thank you kindly! Two Super Potions—I'll keep clean bandages rolled right here."]]], ["Not now.", [[:ER_C12_14_G, :neutral, "Watch your own boot soles down by the mere's edge, then!"]]]] }],
+    :turnin => [{ :if => "item_qty(:SUPERPOTION) >= 2", :then => [{ :take => [:SUPERPOTION, 2] }, [:ER_C12_14_G, :neutral, "Two Super Potions—closes clean glass nicks in a heartbeat! Take this with my thanks!"], { :complete => true }], :else => [[:ER_C12_14_G, :neutral, "Still short those 2 Super Potions? Grab two at any Poké Mart when you stop in."]] }],
+    :after => [[:ER_C12_14_G, :neutral, "Organized a shore-sweep with heavy rakes too. Hauled out three buckets of glass shards!"]]
   } })
 tr.quest(:ER_C12_15, {
   :trial => :ELOWEN, :title => "A Punchy Pokémon", :giver => "Verdigris Coach", :map => 750, :where => "Verdigris", :rank => 1, :points => 1,
@@ -1006,9 +1006,9 @@ tr.quest(:ER_C12_15, {
   :steps => { :ask => "Show the coach a Pawmot." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_15_G, :neutral, "I've heard Pawmot can restart a fainted Pokémon's heart with an electric punch."], [:ER_C12_15_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_15_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_15_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:PAWMOT)", :then => [[:ER_C12_15_G, :neutral, "Look at those paws! Amazing. Thank you."], { :complete => true }], :else => [[:ER_C12_15_G, :neutral, "No Pawmot yet? Look in the fields."]] }],
-    :after => [[:ER_C12_15_G, :neutral, "I caught a Pawmot. It's the best coach I've ever had."]]
+    :offer => [[:ER_C12_15_G, :neutral, "Every Verdigris ring trainer talks about Pawmot—the fighter that sparks a fainted teammate straight back upright with one electric palm strike!"], [:ER_C12_15_G, :neutral, "Could you show me a Pawmot so I can study those lightning-charged pads?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_15_G, :neutral, "Fired up already! Bring a Pawmot right back here whenever you've got one!"]]], ["Not now.", [[:ER_C12_15_G, :neutral, "No rush—I'll keep hitting the heavy sandbag till you swing by."]]]] }],
+    :turnin => [{ :if => "party_has(:PAWMOT)", :then => [[:ER_C12_15_G, :neutral, "Look at the static snap between those knuckles—pure heart and voltage! Take your sparring purse!"], { :complete => true }], :else => [[:ER_C12_15_G, :neutral, "No Pawmot yet? Rumour says a Pawmo needs a good long walk beside its Trainer to bloom."]] }],
+    :after => [[:ER_C12_15_G, :neutral, "Raised a Pawmot of my own after meeting yours. Half my gym recruits train twice as hard now!"]]
   } })
 tr.quest(:ER_C12_16, {
   :trial => :ANTUMBRA, :title => "A Scroll for the Gate", :giver => "Athenaeum Scribe", :map => 340, :where => "Lucent - Athenaeum Quarter", :rank => 1, :points => 1,
@@ -1016,10 +1016,10 @@ tr.quest(:ER_C12_16, {
   :steps => { :ask => "Take the scribe's scroll to the Gate of Veils.", :report => "Tell Athenaeum Scribe it was delivered." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_16_G, :neutral, "The warden at the Gate of Veils needs this scroll to open the gate for the pilgrims."], [:ER_C12_16_G, :neutral, "Would you take it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_16_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_16_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_16_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C12_16_G, :neutral, "The Gate of Veils is in the Palace of Glass. They're waiting."]] }],
-    :after => [[:ER_C12_16_G, :neutral, "The pilgrims passed through the gate. They sent their thanks."]],
-    :handoff => [[:ER_C12_16_T, :neutral, "The scroll! Now the pilgrims can pass. Tell the scribe thank you."], { :step => :report }]
+    :offer => [[:ER_C12_16_G, :neutral, "Finished copying the twilight passage charter for the pilgrim convoy, and the Gate of Veils won't lift its silver chain without my wet seal."], [:ER_C12_16_G, :neutral, "Could you carry this charter scroll to the Veil Gatekeeper at the Palace of Glass's Gate of Veils?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_16_G, :neutral, "Swift feet! Deliver it straight to the Veil Gatekeeper at the Palace of Glass's Gate of Veils."]]], ["Not now.", [[:ER_C12_16_G, :neutral, "Then the pilgrims will have to share stories by the outer lanterns a while longer."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_16_G, :neutral, "Chains lifted before midnight? You've spared twenty weary travellers a chilly wait—here!"], { :complete => true }], :else => [[:ER_C12_16_G, :neutral, "Still holding that passage scroll? Take it to the Veil Gatekeeper at the Gate of Veils."]] }],
+    :after => [[:ER_C12_16_G, :neutral, "The pilgrim choir sent back a pressed glass-flower in thanks. Best ink I've spent all month."]],
+    :handoff => [[:ER_C12_16_T, :neutral, "Athenaeum charter, ribbon unbroken! Lifting the Veil chains right now—tell the scribe well done!"], { :step => :report }]
   } })
 tr.quest(:ER_C12_17, {
   :trial => :ZENITH, :title => "The Lost Wrench", :giver => "Causeway Engineer", :map => 740, :where => "Conductors' Causeway", :rank => 1, :points => 1,
@@ -1027,10 +1027,10 @@ tr.quest(:ER_C12_17, {
   :steps => { :ask => "Find the engineer's wrench at the Antumbra Threshold.", :report => "Bring it back to Causeway Engineer." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_17_G, :neutral, "I dropped my wrench near the Antumbra Threshold while fixing a signal."], [:ER_C12_17_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_17_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_17_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_17_G, :neutral, "My wrench! Now I can fix the signal. Thank you."], { :complete => true }], :else => [[:ER_C12_17_G, :neutral, "Not found it? It's at the Threshold."]] }],
-    :after => [[:ER_C12_17_G, :neutral, "The signal works perfectly now."]],
-    :found => ["By a signal post: a heavy iron wrench, cold to the touch.", { :step => :report }]
+    :offer => [[:ER_C12_17_G, :neutral, "Was tightening a jittery relay mast near Antumbra Threshold when a sudden gust nearly blew my cap off—and I dropped my heavy iron torque wrench!"], [:ER_C12_17_G, :neutral, "Nothing else fits those hexagonal nuts. Could you scout Antumbra Threshold for my wrench?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_17_G, :neutral, "Appreciate it! Look near the signal posts at Antumbra Threshold—big forged iron spanner."]]], ["Not now.", [[:ER_C12_17_G, :neutral, "Back to tapping stubborn bolts with my boot heel, then."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C12_17_G, :neutral, "My lucky twelve-inch spanner! One quarter-turn and that relay stops rattling—here's your pay!"], { :complete => true }], :else => [[:ER_C12_17_G, :neutral, "No heavy iron wrench yet? Check around the signal boundary at Antumbra Threshold."]] }],
+    :after => [[:ER_C12_17_G, :neutral, "Causeway signals blink crisp amber again, and I clipped a steel lanyard straight onto my wrench!"]],
+    :found => ["Half-hidden in cool grass beside a humming signal post lies a hefty forged torque wrench, ice-cold to the palm.", { :step => :report }]
   } })
 tr.quest(:ER_C12_18, {
   :trial => :ELOWEN, :title => "Shadows in the Wood", :giver => "Looking-Glass Wood Hermit", :map => 752, :where => "The Looking-Glass Wood", :rank => 1, :points => 1,
@@ -1038,9 +1038,9 @@ tr.quest(:ER_C12_18, {
   :steps => { :ask => "Show the hermit a Dark-type Pokémon." },
   :reward => { :money => 1950, :items => [[:EXPCANDYL, 3]] },
   :scenes => {
-    :offer => [[:ER_C12_18_G, :neutral, "Something lurks in the shadows of the wood. A Dark-type Pokémon could see it."], [:ER_C12_18_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_18_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C12_18_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:DARK)", :then => [[:ER_C12_18_G, :neutral, "It sees something—and it's gone. Just a Zorua playing tricks. Thank you."], { :complete => true }], :else => [[:ER_C12_18_G, :neutral, "No Dark-type with you? Come back with one."]] }],
-    :after => [[:ER_C12_18_G, :neutral, "The Zorua still plays tricks. I've started leaving it berries."]]
+    :offer => [[:ER_C12_18_G, :neutral, "Something sly keeps rearranging my tea tins and mimicking bird-calls from the dark pines of Looking-Glass Wood—slips clean past lantern light."], [:ER_C12_18_G, :neutral, "A Dark-type Pokémon sees straight through shadow-tricks. Have you got one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C12_18_G, :neutral, "Clever eye! Bring any Dark-type here and we'll unmask my cheeky neighbour."]]], ["Not now.", [[:ER_C12_18_G, :neutral, "Well, at least whoever's out there leaves my kettle uncracked."]]]] }],
+    :turnin => [{ :if => "party_has_type(:DARK)", :then => [[:ER_C12_18_G, :neutral, "Ha—your Dark-type stared right into the bush and out tumbled a grinning Zorua! Mystery solved—take this!"], { :complete => true }], :else => [[:ER_C12_18_G, :neutral, "No Dark-type walking with you yet? Bring one by so we can peek behind these pine shadows!"]] }],
+    :after => [[:ER_C12_18_G, :neutral, "Started leaving two Pecha Berries on my porch stump every dusk. The Zorua leaves me shiny pebbles in trade."]]
   } })
 tr.quest(:ER_C14_1, {
   :trial => :OSSARIA, :title => "Bugs in the Bones", :giver => "Bone-Carter", :map => 930, :where => "The Bone-Carters' Camp", :rank => 1, :points => 1,
@@ -1048,9 +1048,9 @@ tr.quest(:ER_C14_1, {
   :steps => { :ask => "Show the bone-carter a Bug-type Pokémon." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_1_G, :neutral, "Something's eating the old bones we carry. A Bug-type Pokémon could find out what."], [:ER_C14_1_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:BUG)", :then => [[:ER_C14_1_G, :neutral, "It found a nest of tiny beetles! I'll move them. Thank you."], { :complete => true }], :else => [[:ER_C14_1_G, :neutral, "No Bug-type with you? Come back with one."]] }],
-    :after => [[:ER_C14_1_G, :neutral, "The bones are safe now. The beetles moved to the dry tide."]]
+    :offer => [[:ER_C14_1_G, :neutral, "Something tiny is boring neat pinholes right through our dry relic-crates at Bone-Carters' Camp, and desert dust hides 'em clean from human eyes."], [:ER_C14_1_G, :neutral, "Bring a Bug-type Pokémon to flush out whatever's chewing our bones?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_1_G, :neutral, "Fair deal! Bring any Bug-type back to camp before my whole wagon turns to sawdust."]]], ["Not now.", [[:ER_C14_1_G, :neutral, "Back to rattling every bone-box by hand under the Ossarian sun, then."]]]] }],
+    :turnin => [{ :if => "party_has_type(:BUG)", :then => [[:ER_C14_1_G, :neutral, "Aha—a cluster of chalk-beetles tucked inside the ribs! Swept 'em clean into a jar—here's your silver!"], { :complete => true }], :else => [[:ER_C14_1_G, :neutral, "No Bug-type in your belt yet? Bring one by to sniff out our timber pests!"]] }],
+    :after => [[:ER_C14_1_G, :neutral, "Released those beetles out past the Dry Tide and sealed the wagon seams with pine tar. Zero pinholes!"]]
   } })
 tr.quest(:ER_C14_2, {
   :trial => :ANTUMBRA, :title => "Stung Diggers", :giver => "Gravenmoor Gravedigger", :map => 380, :where => "Gravenmoor", :rank => 1, :points => 1,
@@ -1058,9 +1058,9 @@ tr.quest(:ER_C14_2, {
   :steps => { :ask => "Bring the gravedigger 4 Paralyze Heals." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_2_G, :neutral, "The Electric-types around the graves keep paralysing my diggers."], [:ER_C14_2_G, :neutral, "Could you bring me four Paralyze Heals?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:PARALYZEHEAL) >= 4", :then => [{ :take => [:PARALYZEHEAL, 4] }, [:ER_C14_2_G, :neutral, "Four Paralyze Heals. My diggers thank you. Here."], { :complete => true }], :else => [[:ER_C14_2_G, :neutral, "Still need those Paralyze Heals. The mart sells them."]] }],
-    :after => [[:ER_C14_2_G, :neutral, "My diggers are moving again. The graves are dug on time."]]
+    :offer => [[:ER_C14_2_G, :neutral, "Static-sparking wild Pokémon keep skimming over Gravenmoor's headstones and zapping my sexton crew stiff right in the middle of a trench!"], [:ER_C14_2_G, :neutral, "Could you fetch me 4 Paralyze Heals before our spades fall behind schedule?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_2_G, :neutral, "Much obliged—four Paralyze Heals, right back here by the yew fence."]]], ["Not now.", [[:ER_C14_2_G, :neutral, "Nothing stranger than four gravediggers frozen upright like statues, I suppose."]]]] }],
+    :turnin => [{ :if => "item_qty(:PARALYZEHEAL) >= 4", :then => [{ :take => [:PARALYZEHEAL, 4] }, [:ER_C14_2_G, :neutral, "Four Paralyze Heals—got my lads' knuckles moving again in ten seconds flat! Here's your pay!"], { :complete => true }], :else => [[:ER_C14_2_G, :neutral, "Still looking for those 4 Paralyze Heals? Any Poké Mart keeps 'em stocked near the counter."]] }],
+    :after => [[:ER_C14_2_G, :neutral, "Wrapped all our spade handles in dry hemp cord too. Not a single frozen digger since!"]]
   } })
 tr.quest(:ER_C14_3, {
   :trial => :OSSARIA, :title => "A Healing Fish", :giver => "Camp Cook", :map => 930, :where => "The Bone-Carters' Camp", :rank => 1, :points => 1,
@@ -1068,9 +1068,9 @@ tr.quest(:ER_C14_3, {
   :steps => { :ask => "Show the cook an Alomomola." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_3_G, :neutral, "I've heard Alomomola can heal other Pokémon. The camp could use one."], [:ER_C14_3_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:ALOMOMOLA)", :then => [[:ER_C14_3_G, :neutral, "Look at it! So gentle. Thank you."], { :complete => true }], :else => [[:ER_C14_3_G, :neutral, "No Alomomola yet? They live in the sea."]] }],
-    :after => [[:ER_C14_3_G, :neutral, "I caught an Alomomola. It heals the whole camp."]]
+    :offer => [[:ER_C14_3_G, :neutral, "Every caravan doc out on the dunes swaps tales of Alomomola—a gentle sea-Pokémon whose touch mends bruised ribs faster than bone-broth."], [:ER_C14_3_G, :neutral, "Could you show me an Alomomola right here at the Bone-Carters' Camp?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_3_G, :neutral, "Would brighten the whole cook-fire! Bring an Alomomola by whenever you catch one."]]], ["Not now.", [[:ER_C14_3_G, :neutral, "I'll keep stirring my onion stew right here till you swing back."]]]] }],
+    :turnin => [{ :if => "party_has(:ALOMOMOLA)", :then => [[:ER_C14_3_G, :neutral, "Look how calm it floats—the whole camp's shoulders just dropped an inch! Take this with my thanks!"], { :complete => true }], :else => [[:ER_C14_3_G, :neutral, "No Alomomola yet? Sailors say they drift through warm open swells—worth casting a line!"]] }],
+    :after => [[:ER_C14_3_G, :neutral, "Made a coast trip after seeing yours and befriended an Alomomola myself. Best camp healer in Ossaria!"]]
   } })
 tr.quest(:ER_C14_4, {
   :trial => :ANTUMBRA, :title => "Lilies for the Camp", :giver => "Gravenmoor Undertaker", :map => 380, :where => "Gravenmoor", :rank => 1, :points => 1,
@@ -1078,10 +1078,10 @@ tr.quest(:ER_C14_4, {
   :steps => { :ask => "Take the undertaker's lilies to the Bone-Carters' Camp.", :report => "Tell Gravenmoor Undertaker it was delivered." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_4_G, :neutral, "The bone-carters are burying one of their own tonight, and they need lilies."], [:ER_C14_4_G, :neutral, "Would you take these to them?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_4_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C14_4_G, :neutral, "The Bone-Carters' Camp is just outside Gravenmoor. They're waiting."]] }],
-    :after => [[:ER_C14_4_G, :neutral, "The burial was peaceful. The lilies were beautiful."]],
-    :handoff => [[:ER_C14_4_T, :neutral, "Lilies from Gravenmoor. Thank you. Tell the undertaker we're grateful."], { :step => :report }]
+    :offer => [[:ER_C14_4_G, :neutral, "The Bone-Carters lost one of their eldest wagon-masters this morning, and Gravenmoor's white vigil-lilies are the only blooms fit to honour him."], [:ER_C14_4_G, :neutral, "Could you carry this wrapped lily sheaf out to the Camp Elder at the Bone-Carters' Camp?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_4_G, :neutral, "Handle the stems gently—bring them straight to the Camp Elder at the Bone-Carters' Camp."]]], ["Not now.", [[:ER_C14_4_G, :neutral, "I'll keep their stalks in cool rain-water until another quiet hand passes."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_4_G, :neutral, "Placed before the pyre in time? Quiet deeds carry the heaviest weight—accept this purse."], { :complete => true }], :else => [[:ER_C14_4_G, :neutral, "Still carrying those white lilies? The Camp Elder is waiting out at the Bone-Carters' Camp."]] }],
+    :after => [[:ER_C14_4_G, :neutral, "Heard their burial horn echo softly across the moor at dusk. Good to know the lilies reached him."]],
+    :handoff => [[:ER_C14_4_T, :neutral, "White Gravenmoor lilies... still cool with dew. Tell the undertaker our fire honours his craft tonight."], { :step => :report }]
   } })
 tr.quest(:ER_C14_5, {
   :trial => :ANTUMBRA, :title => "The Lost Ring", :giver => "Gravenmoor Widow", :map => 380, :where => "Gravenmoor", :rank => 1, :points => 1,
@@ -1089,10 +1089,10 @@ tr.quest(:ER_C14_5, {
   :steps => { :ask => "Find the widow's ring on the Dry Tide.", :report => "Bring it back to Gravenmoor Widow." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_5_G, :neutral, "I lost my wedding ring on the Dry Tide. It's all I have left of him."], [:ER_C14_5_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_5_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_5_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_5_G, :neutral, "My ring! Thank you. I'll never take it off again."], { :complete => true }], :else => [[:ER_C14_5_G, :neutral, "Not found it? It's on the Dry Tide."]] }],
-    :after => [[:ER_C14_5_G, :neutral, "I wear the ring every day. It feels like he's here."]],
-    :found => ["In the dry sand: a plain gold ring, worn thin.", { :step => :report }]
+    :offer => [[:ER_C14_5_G, :neutral, "Walked out onto The Dry Tide trying to clear my head, and my thin gold wedding band slipped straight off my cold knuckle into the pale sand."], [:ER_C14_5_G, :neutral, "It's the last piece of him I still carry. Please—could you search The Dry Tide for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_5_G, :neutral, "Oh, thank you... look in the pale sand out on The Dry Tide—plain gold, worn thin."]]], ["Not now.", [[:ER_C14_5_G, :neutral, "I'll wait by the Gravenmoor wall... I haven't the eyes to comb that glare myself."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_5_G, :neutral, "His ring... still warm from the sun! Forgive my tears—please take this, you've brought him back to my hand."], { :complete => true }], :else => [[:ER_C14_5_G, :neutral, "No glint of gold yet? Please keep looking across the dry sand out on The Dry Tide."]] }],
+    :after => [[:ER_C14_5_G, :neutral, "Had the smith tighten the band half a size. Never letting it slip into the sand again."]],
+    :found => ["Half-cupped in pale, wind-rippled salt sand catches the sun: a plain gold wedding ring, worn satin-thin by decades.", { :step => :report }]
   } })
 tr.quest(:ER_C14_6, {
   :trial => :ANTUMBRA, :title => "A Fairy Blessing", :giver => "Downflame Pilgrim", :map => 790, :where => "Downflame Road", :rank => 1, :points => 1,
@@ -1100,9 +1100,9 @@ tr.quest(:ER_C14_6, {
   :steps => { :ask => "Show the pilgrim a Fairy-type Pokémon." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_6_G, :neutral, "I've walked the Downflame Road for a blessing. They say a Fairy-type's touch is lucky."], [:ER_C14_6_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_6_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_6_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:FAIRY)", :then => [[:ER_C14_6_G, :neutral, "It touched my hand! I feel lucky already. Thank you."], { :complete => true }], :else => [[:ER_C14_6_G, :neutral, "No Fairy-type with you? Come back with one."]] }],
-    :after => [[:ER_C14_6_G, :neutral, "I've had good luck ever since. I found a coin yesterday."]]
+    :offer => [[:ER_C14_6_G, :neutral, "Trudged forty dusty leagues up Downflame Road chasing old shrine lore—they swear a single brush from a Fairy-type turns a pilgrim's luck bright."], [:ER_C14_6_G, :neutral, "Have you a Fairy-type Pokémon willing to spare an old walker a blessing?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_6_G, :neutral, "Bless your stride! Bring any Fairy-type right here when you've got one close."]]], ["Not now.", [[:ER_C14_6_G, :neutral, "Even a crooked road teaches patience. Come back whenever your path turns."]]]] }],
+    :turnin => [{ :if => "party_has_type(:FAIRY)", :then => [[:ER_C14_6_G, :neutral, "Warm as hearth-glow against my palm! Swear my aching knees just felt ten years lighter—take this!"], { :complete => true }], :else => [[:ER_C14_6_G, :neutral, "No Fairy-type walking with you yet? Bring one by so this tired pilgrim gets a spark of luck!"]] }],
+    :after => [[:ER_C14_6_G, :neutral, "Found a clean silver coin on the steps AND scored the warmest cot at the inn. Fairy luck is real!"]]
   } })
 tr.quest(:ER_C14_7, {
   :trial => :ANTUMBRA, :title => "Poisoned Moor", :giver => "Hindmoor Ranger", :map => 781, :where => "Hindmoor", :rank => 1, :points => 1,
@@ -1110,9 +1110,9 @@ tr.quest(:ER_C14_7, {
   :steps => { :ask => "Bring the ranger 4 Antidotes." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_7_G, :neutral, "The moor's full of poisonous Pokémon, and my patrols keep getting poisoned."], [:ER_C14_7_G, :neutral, "Could you bring me four Antidotes?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_7_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_7_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:ANTIDOTE) >= 4", :then => [{ :take => [:ANTIDOTE, 4] }, [:ER_C14_7_G, :neutral, "Four Antidotes. My patrols thank you. Here."], { :complete => true }], :else => [[:ER_C14_7_G, :neutral, "Still need those Antidotes. The mart sells them."]] }],
-    :after => [[:ER_C14_7_G, :neutral, "Fewer poisonings on patrol. The new boots help too."]]
+    :offer => [[:ER_C14_7_G, :neutral, "Bog-thorns and toxic stingers across Hindmoor have tagged three of my scout teams since dawn, and our trail satchels are scraped clean."], [:ER_C14_7_G, :neutral, "Could you bring me 4 Antidotes before the twilight sweep rolls out?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_7_G, :neutral, "Sharp work! Four Antidotes—I'll hold the moor marker right here."]]], ["Not now.", [[:ER_C14_7_G, :neutral, "Then we're marching slow and poking every heather tuft with long staves."]]]] }],
+    :turnin => [{ :if => "item_qty(:ANTIDOTE) >= 4", :then => [{ :take => [:ANTIDOTE, 4] }, [:ER_C14_7_G, :neutral, "Four Antidotes—every patrol back in full stride! Here's your ranger bounty!"], { :complete => true }], :else => [[:ER_C14_7_G, :neutral, "Still hunting those 4 Antidotes? Grab four at any Poké Mart when you swing through town."]] }],
+    :after => [[:ER_C14_7_G, :neutral, "Issued high-cuff leather gaiters alongside your cures. Not a single poisoned ankle all week!"]]
   } })
 tr.quest(:ER_C14_8, {
   :trial => :OSSARIA, :title => "A Salty Pokémon", :giver => "Jawbone Salt-Miner", :map => 780, :where => "The Jawbone Ridge", :rank => 1, :points => 1,
@@ -1120,9 +1120,9 @@ tr.quest(:ER_C14_8, {
   :steps => { :ask => "Show the salt-miner a Naclstack." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_8_G, :neutral, "I've heard Naclstack are made of salt. I mine salt. We should meet."], [:ER_C14_8_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_8_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_8_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:NACLSTACK)", :then => [[:ER_C14_8_G, :neutral, "It's pure salt! The best I've ever seen. Thank you."], { :complete => true }], :else => [[:ER_C14_8_G, :neutral, "No Naclstack yet? They live in rocky places."]] }],
-    :after => [[:ER_C14_8_G, :neutral, "I caught a Naclstack. It helps me find the best salt veins."]]
+    :offer => [[:ER_C14_8_G, :neutral, "I've mined salt on Jawbone Ridge twenty years, and caravan folk keep bragging about Naclstack—a Pokémon made of pure salt!"], [:ER_C14_8_G, :neutral, "Could you show me a Naclstack so I can see nature's own salt-block?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_8_G, :neutral, "Ha—now THAT'S a meeting of crafts! Bring a Naclstack up to the ridge anytime!"]]], ["Not now.", [[:ER_C14_8_G, :neutral, "Back to tapping plain white veins with my iron wedge, then."]]]] }],
+    :turnin => [{ :if => "party_has(:NACLSTACK)", :then => [[:ER_C14_8_G, :neutral, "Translucent, zero iron-grit, pure cubic crystal—puts my best pickaxe to shame! Take this!"], { :complete => true }], :else => [[:ER_C14_8_G, :neutral, "No Naclstack yet? Check rocky ridges and caverns—they look just like stacked mineral blocks!"]] }],
+    :after => [[:ER_C14_8_G, :neutral, "Befriended a Naclstack of my own last Tuesday. Sniffs out the cleanest salt pockets through six feet of limestone!"]]
   } })
 tr.quest(:ER_C14_9, {
   :trial => :ANTUMBRA, :title => "Wool for the Road", :giver => "Hindmoor Shepherd", :map => 781, :where => "Hindmoor", :rank => 1, :points => 1,
@@ -1130,10 +1130,10 @@ tr.quest(:ER_C14_9, {
   :steps => { :ask => "Take the shepherd's wool to the Downflame Road.", :report => "Tell Hindmoor Shepherd it was delivered." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_9_G, :neutral, "The pilgrims on the Downflame Road need warm wool for the cold nights."], [:ER_C14_9_G, :neutral, "Would you take this bundle to them?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_9_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_9_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_9_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C14_9_G, :neutral, "The Downflame Road is just past Hindmoor. They're waiting."]] }],
-    :after => [[:ER_C14_9_G, :neutral, "The pilgrims sent their thanks. And a blessing."]],
-    :handoff => [[:ER_C14_9_T, :neutral, "Warm wool! The nights are so cold here. Tell the shepherd thank you."], { :step => :report }]
+    :offer => [[:ER_C14_9_G, :neutral, "Once dusk hits Downflame Road, that ash-wind cuts through linen. Carded a thick bundle of Hindmoor fleece for the pilgrims."], [:ER_C14_9_G, :neutral, "Could you haul this wool bundle over to the Road Pilgrim on Downflame Road?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_9_G, :neutral, "Good heart! Carry it over to the Road Pilgrim along Downflame Road—keeps the chill off."]]], ["Not now.", [[:ER_C14_9_G, :neutral, "I'll keep the wool dry under my oilskin till another stout walker passes."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_9_G, :neutral, "Wrapped warm before nightfall? Nothing beats honest wool on a cold road—take your pay!"], { :complete => true }], :else => [[:ER_C14_9_G, :neutral, "Still lugging that warm Hindmoor fleece? Take it over to the Road Pilgrim on Downflame Road."]] }],
+    :after => [[:ER_C14_9_G, :neutral, "A passing pilgrim brought down a carved cedar charm from the road shrine. Best barter I've made."]],
+    :handoff => [[:ER_C14_9_T, :neutral, "Thick Hindmoor wool! My fingers were going blue holding my lantern—tell the shepherd peace walk with him!"], { :step => :report }]
   } })
 tr.quest(:ER_C14_10, {
   :trial => :OSSARIA, :title => "The Lost Rope", :giver => "Jawbone Climber", :map => 780, :where => "The Jawbone Ridge", :rank => 1, :points => 1,
@@ -1141,10 +1141,10 @@ tr.quest(:ER_C14_10, {
   :steps => { :ask => "Find the climber's rope in Stonesleep.", :report => "Bring it back to Jawbone Climber." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_10_G, :neutral, "I dropped my climbing rope in Stonesleep. Without it, I can't climb the ridge."], [:ER_C14_10_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_10_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_10_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_10_G, :neutral, "My rope! Now I can climb. Thank you."], { :complete => true }], :else => [[:ER_C14_10_G, :neutral, "Not found it? It's in Stonesleep."]] }],
-    :after => [[:ER_C14_10_G, :neutral, "I reached the top of the ridge yesterday. What a view."]],
-    :found => ["Coiled by a stone: a long climbing rope, knotted at the end.", { :step => :report }]
+    :offer => [[:ER_C14_10_G, :neutral, "Rested inside Stonesleep and marched back up Jawbone Ridge without my braided climbing rope—useless on sheer shale without it!"], [:ER_C14_10_G, :neutral, "Could you slip into Stonesleep and haul my coiled rope back?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_10_G, :neutral, "Much obliged! Search around Stonesleep—hemp coil with a heavy figure-eight knot at the tail."]]], ["Not now.", [[:ER_C14_10_G, :neutral, "Guess I'm admiring the ridge summit strictly from sea-level till then."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_10_G, :neutral, "Not a single frayed strand! Back up the north chimney before noon—here's your finder's silver!"], { :complete => true }], :else => [[:ER_C14_10_G, :neutral, "No coiled climbing rope yet? Check beside the still monoliths inside Stonesleep."]] }],
+    :after => [[:ER_C14_10_G, :neutral, "Topped Jawbone Crest at sunrise yesterday. Could see all the way to the salt flats from up there!"]],
+    :found => ["Coiled neatly beside a silent grey stone lies sixty feet of stout braided climbing rope, knotted tight at the end.", { :step => :report }]
   } })
 tr.quest(:ER_C14_11, {
   :trial => :OSSARIA, :title => "Eyes in the Dark", :giver => "Dry Tide Smuggler", :map => 810, :where => "The Dry Tide", :rank => 1, :points => 1,
@@ -1152,9 +1152,9 @@ tr.quest(:ER_C14_11, {
   :steps => { :ask => "Show the smuggler a Dark-type Pokémon." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_11_G, :neutral, "I need a Pokémon that can see in the dark to guide my boats at night."], [:ER_C14_11_G, :neutral, "Have you a Dark-type?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_11_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_11_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:DARK)", :then => [[:ER_C14_11_G, :neutral, "It sees everything! Perfect. Thank you."], { :complete => true }], :else => [[:ER_C14_11_G, :neutral, "No Dark-type with you? Come back with one."]] }],
-    :after => [[:ER_C14_11_G, :neutral, "My boats come in safe every night now."]]
+    :offer => [[:ER_C14_11_G, :neutral, "Guiding flat-skiffs across The Dry Tide's midnight shoals without lanterns takes eyes that read pitch-black silhouettes—and mine are getting old."], [:ER_C14_11_G, :neutral, "Have you a Dark-type Pokémon so I can see how steady they navigate the gloom?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_11_G, :neutral, "Keep it quiet and bring any Dark-type right back here—I pay clean coin."]]], ["Not now.", [[:ER_C14_11_G, :neutral, "Suit yourself. Plenty of jagged ribs out there to scrape a hull on."]]]] }],
+    :turnin => [{ :if => "party_has_type(:DARK)", :then => [[:ER_C14_11_G, :neutral, "Spotted every buried reef-rib through pitch ink without blinking! Now I know what partner to seek—take this!"], { :complete => true }], :else => [[:ER_C14_11_G, :neutral, "No Dark-type in your belt yet? Bring one by—just between us night-runners!"]] }],
+    :after => [[:ER_C14_11_G, :neutral, "Not a single scraped keel on three moonless runs. Quiet tides make tidy ledgers."]]
   } })
 tr.quest(:ER_C14_12, {
   :trial => :OSSARIA, :title => "Short on Poké Balls", :giver => "Dry Tide Catcher", :map => 810, :where => "The Dry Tide", :rank => 1, :points => 1,
@@ -1162,9 +1162,9 @@ tr.quest(:ER_C14_12, {
   :steps => { :ask => "Bring the catcher 4 Poké Balls." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_12_G, :neutral, "I've run out of Poké Balls, and the Dry Tide's full of Pokémon I want to catch."], [:ER_C14_12_G, :neutral, "Could you bring me four?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_12_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_12_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:POKEBALL) >= 4", :then => [{ :take => [:POKEBALL, 4] }, [:ER_C14_12_G, :neutral, "Four Poké Balls. Now I can catch them all. Thank you."], { :complete => true }], :else => [[:ER_C14_12_G, :neutral, "Still need those Poké Balls. The mart sells them."]] }],
-    :after => [[:ER_C14_12_G, :neutral, "I caught three new Pokémon yesterday. One got away."]]
+    :offer => [[:ER_C14_12_G, :neutral, "Rare desert scavengers are darting across The Dry Tide right past my boots, and I just threw my last Poké Ball into the wind!"], [:ER_C14_12_G, :neutral, "Could you run me 4 Poké Balls before this pack scatters back underground?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_12_G, :neutral, "Legend! Four plain Poké Balls—I'll stay crouched behind this driftwood watching 'em!"]]], ["Not now.", [[:ER_C14_12_G, :neutral, "Nooo—there goes a shiny beetle behind the dunes already!"]]]] }],
+    :turnin => [{ :if => "item_qty(:POKEBALL) >= 4", :then => [{ :take => [:POKEBALL, 4] }, [:ER_C14_12_G, :neutral, "Four crisp Poké Balls—BACK IN BUSINESS! Take this coin before I dive into that sand-bank!"], { :complete => true }], :else => [[:ER_C14_12_G, :neutral, "Still short those 4 Poké Balls? Grab four from any Poké Mart before the dunes go empty!"]] }],
+    :after => [[:ER_C14_12_G, :neutral, "Landed three brand-new species before sunset! Fourth one kicked sand in my eyes and bolted, fair play."]]
   } })
 tr.quest(:ER_C14_13, {
   :trial => :OSSARIA, :title => "A Strong Trunk", :giver => "Jawbone Herder", :map => 780, :where => "The Jawbone Ridge", :rank => 1, :points => 1,
@@ -1172,9 +1172,9 @@ tr.quest(:ER_C14_13, {
   :steps => { :ask => "Show the herder a Phanpy." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_13_G, :neutral, "I need a Pokémon to haul water up the ridge. I've heard Phanpy are strong for their size."], [:ER_C14_13_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_13_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_13_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:PHANPY)", :then => [[:ER_C14_13_G, :neutral, "Look at that trunk! I'll get one of my own. Thank you."], { :complete => true }], :else => [[:ER_C14_13_G, :neutral, "No Phanpy yet? Look in the mountains."]] }],
-    :after => [[:ER_C14_13_G, :neutral, "I caught a Phanpy. It hauls water up the ridge every day."]]
+    :offer => [[:ER_C14_13_G, :neutral, "Packing water casks up Jawbone Ridge wears out full-grown mules in a week, yet desert herders swear tiny Phanpy haul twice their weight grinning!"], [:ER_C14_13_G, :neutral, "Could you show me a Phanpy so I can see that trunk strength firsthand?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_13_G, :neutral, "Splendid! Bring a Phanpy up to the ridge whenever you've got one rolling along."]]], ["Not now.", [[:ER_C14_13_G, :neutral, "Back to slinging twin leather skins across my own shoulders, then."]]]] }],
+    :turnin => [{ :if => "party_has(:PHANPY)", :then => [[:ER_C14_13_G, :neutral, "Lifted my full oak water-cask one-handed like it was a gourd! Unbelievable! Here's your pay!"], { :complete => true }], :else => [[:ER_C14_13_G, :neutral, "No Phanpy yet? Try rocky foothills and dry slopes—they love rolling downhill fast."]] }],
+    :after => [[:ER_C14_13_G, :neutral, "Caught a lively Phanpy myself last week. Races me up Jawbone Ridge with two casks strapped on!"]]
   } })
 tr.quest(:ER_C14_14, {
   :trial => :ANTUMBRA, :title => "Bread for Hindmoor", :giver => "Downflame Innkeeper", :map => 790, :where => "Downflame Road", :rank => 1, :points => 1,
@@ -1182,10 +1182,10 @@ tr.quest(:ER_C14_14, {
   :steps => { :ask => "Take the innkeeper's bread to the Hindmoor ranger.", :report => "Tell Downflame Innkeeper it was delivered." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_14_G, :neutral, "The ranger in Hindmoor hasn't eaten in days. Patrols, patrols, patrols."], [:ER_C14_14_G, :neutral, "Would you take this bread to her?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_14_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_14_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_14_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C14_14_G, :neutral, "Hindmoor's just past the road. She's waiting."]] }],
-    :after => [[:ER_C14_14_G, :neutral, "The ranger came to the inn for supper. First time in months."]],
-    :handoff => [[:ER_C14_14_T, :neutral, "Bread! I'm starving. Tell the innkeeper thank you."], { :step => :report }]
+    :offer => [[:ER_C14_14_G, :neutral, "That stubborn Hindmoor Patrol Ranger hasn't set foot in my Downflame inn for four days straight—just marches the bog living off dried berries."], [:ER_C14_14_G, :neutral, "Pulled a warm rye loaf straight from the hearth. Could you run this bread over to her in Hindmoor?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_14_G, :neutral, "Bless you—make sure she eats a slice right in front of you! She's out patrolling Hindmoor."]]], ["Not now.", [[:ER_C14_14_G, :neutral, "I'll wrap the loaf in linen to stay soft till another kind soul passes."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_14_G, :neutral, "She actually promised to sit down for hot supper? Miracle! Take your courier silver!"], { :complete => true }], :else => [[:ER_C14_14_G, :neutral, "Still carrying that warm rye loaf? Find the Hindmoor Patrol Ranger over in Hindmoor."]] }],
+    :after => [[:ER_C14_14_G, :neutral, "She marched in at twilight, ate two bowls of lamb stew, and slept twelve hours straight."]],
+    :handoff => [[:ER_C14_14_T, :neutral, "Warm spiced rye straight from the Downflame hearth? My stomach just surrendered—tell the innkeeper I'm coming for stew!"], { :step => :report }]
   } })
 tr.quest(:ER_C14_15, {
   :trial => :OSSARIA, :title => "The Lost Spyglass", :giver => "Camp Lookout", :map => 930, :where => "The Bone-Carters' Camp", :rank => 1, :points => 1,
@@ -1193,10 +1193,10 @@ tr.quest(:ER_C14_15, {
   :steps => { :ask => "Find the lookout's spyglass in the Darkglass Mine.", :report => "Bring it back to Camp Lookout." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_15_G, :neutral, "I dropped my spyglass in the Darkglass Mine. Without it, I can't keep watch."], [:ER_C14_15_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_15_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_15_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_15_G, :neutral, "My spyglass! Now I can keep watch. Thank you."], { :complete => true }], :else => [[:ER_C14_15_G, :neutral, "Not found it? It's on the lower floor of the mine."]] }],
-    :after => [[:ER_C14_15_G, :neutral, "I spotted a storm coming yesterday. We were ready for it."]],
-    :found => ["On a mine cart: a brass spyglass, its lens still clear.", { :step => :report }]
+    :offer => [[:ER_C14_15_G, :neutral, "Was scouting dust-plumes above Darkglass Mine B1F when a rock-slide rattled my ledge—dropped my folding brass spyglass straight down the shaft!"], [:ER_C14_15_G, :neutral, "Can't spot desert squalls or raiders without that lens. Could you search Darkglass Mine B1F?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_15_G, :neutral, "Eagle eyes! Check the lower floor of Darkglass Mine—B1F—near the old ore-rails."]]], ["Not now.", [[:ER_C14_15_G, :neutral, "Guess I'm squinting into glare with cupped palms till then."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C14_15_G, :neutral, "Focuses crisp to the horizon! Saved the whole Bone-Carters' perimeter—take your bounty!"], { :complete => true }], :else => [[:ER_C14_15_G, :neutral, "No brass spyglass yet? Search down on Darkglass Mine B1F—watch your footing on the dark glass."]] }],
+    :after => [[:ER_C14_15_G, :neutral, "Spotted a white-out sandstorm three leagues out yesterday. Had every wagon lashed down before the first gust!"]],
+    :found => ["Balanced across the rim of an abandoned ore-cart gleams a collapsible brass spyglass, both glass lenses uncracked.", { :step => :report }]
   } })
 tr.quest(:ER_C14_16, {
   :trial => :ANTUMBRA, :title => "Voices from the Grave", :giver => "Gravenmoor Medium", :map => 380, :where => "Gravenmoor", :rank => 1, :points => 1,
@@ -1204,9 +1204,9 @@ tr.quest(:ER_C14_16, {
   :steps => { :ask => "Show the medium a Psychic-type Pokémon." },
   :reward => { :money => 2250, :items => [[:EXPCANDYXL, 1]] },
   :scenes => {
-    :offer => [[:ER_C14_16_G, :neutral, "The spirits of Gravenmoor are restless. A Psychic-type Pokémon could hear what they want."], [:ER_C14_16_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_16_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C14_16_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:PSYCHIC)", :then => [[:ER_C14_16_G, :neutral, "It hears them! They just want to be remembered. Thank you."], { :complete => true }], :else => [[:ER_C14_16_G, :neutral, "No Psychic-type with you? Come back with one."]] }],
-    :after => [[:ER_C14_16_G, :neutral, "I light candles for the spirits now. They're quieter."]]
+    :offer => [[:ER_C14_16_G, :neutral, "The twilight bells of Gravenmoor have been whispering with restless grief since the fog rolled in, and my old ears can't parse the words alone."], [:ER_C14_16_G, :neutral, "Bring a Psychic-type Pokémon so we can listen to what these spirits ask?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C14_16_G, :neutral, "Gentle courage. Bring any Psychic-type back to the churchyard when you can."]]], ["Not now.", [[:ER_C14_16_G, :neutral, "The dead know how to wait. Return when your mind is clear."]]]] }],
+    :turnin => [{ :if => "party_has_type(:PSYCHIC)", :then => [[:ER_C14_16_G, :neutral, "Ah... no malice at all—only forgotten names asking for a single warm wick. Thank you; take this offering."], { :complete => true }], :else => [[:ER_C14_16_G, :neutral, "No Psychic-type travelling with you yet? Bring one by so we can hear Gravenmoor's whispers."]] }],
+    :after => [[:ER_C14_16_G, :neutral, "Set seven beeswax tapers along the old stone wall each evening. The moor winds sing softly now."]]
   } })
 tr.quest(:ER_C15_1, {
   :trial => :ANTUMBRA, :title => "Patching Up", :giver => "Noonless Road Traveller", :map => 800, :where => "The Noonless Road", :rank => 1, :points => 1,
@@ -1214,9 +1214,9 @@ tr.quest(:ER_C15_1, {
   :steps => { :ask => "Bring the traveller 2 Potions." },
   :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C15_1_G, :neutral, "The Noonless Road is long, and my Pokémon are worn out."], [:ER_C15_1_G, :neutral, "Could you bring me two Potions?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C15_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:POTION) >= 2", :then => [{ :take => [:POTION, 2] }, [:ER_C15_1_G, :neutral, "Two Potions. That'll get us to Cogsworth. Thank you."], { :complete => true }], :else => [[:ER_C15_1_G, :neutral, "Still need those Potions. The mart sells them."]] }],
-    :after => [[:ER_C15_1_G, :neutral, "We made it to Cogsworth. Tired, but we made it."]]
+    :offer => [[:ER_C15_1_G, :neutral, "Marched ten leagues on The Noonless Road with no rest-post, and my team's limping on bruised paws with Cogsworth still ahead."], [:ER_C15_1_G, :neutral, "Could you spare 2 Potions so we can patch up and finish the march?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_1_G, :neutral, "You're a true road-friend! Two regular Potions—I'll rest my boots on this mile-stone."]]], ["Not now.", [[:ER_C15_1_G, :neutral, "No worries—we'll catch our breath in the dust a bit longer."]]]] }],
+    :turnin => [{ :if => "item_qty(:POTION) >= 2", :then => [{ :take => [:POTION, 2] }, [:ER_C15_1_G, :neutral, "Two crisp Potions—look at my partner bounce right back! Take this coin for saving our march!"], { :complete => true }], :else => [[:ER_C15_1_G, :neutral, "Still looking for those 2 Potions? Grab two from any Poké Mart when you swing past."]] }],
+    :after => [[:ER_C15_1_G, :neutral, "Rolled into Cogsworth before curfew, dusted our cloaks off, and slept like gears off-shift."]]
   } })
 tr.quest(:ER_C15_2, {
   :trial => :ELOWEN, :title => "A Straight Runner", :giver => "Slag Mesa Prospector", :map => 801, :where => "The Slag Mesa", :rank => 1, :points => 1,
@@ -1224,9 +1224,9 @@ tr.quest(:ER_C15_2, {
   :steps => { :ask => "Show the prospector a Linoone." },
   :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C15_2_G, :neutral, "I need a Pokémon to run messages across the mesa fast. I've heard Linoone run straight as an arrow."], [:ER_C15_2_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C15_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:LINOONE)", :then => [[:ER_C15_2_G, :neutral, "Look at it run! I'll get one of my own. Thank you."], { :complete => true }], :else => [[:ER_C15_2_G, :neutral, "No Linoone yet? Look in the grass."]] }],
-    :after => [[:ER_C15_2_G, :neutral, "I caught a Linoone. It runs my messages in half the time."]]
+    :offer => [[:ER_C15_2_G, :neutral, "Need a runner to carry claim-slips across the Slag Mesa before rivals jump my stake—folk swear Linoone bolt straight as arrows!"], [:ER_C15_2_G, :neutral, "Could you show me a Linoone so I can see that straight-line sprint?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_2_G, :neutral, "Right on! Bring a Linoone up to the Slag Mesa whenever you've got one ready."]]], ["Not now.", [[:ER_C15_2_G, :neutral, "Back to jogging across hot cinders in hobnail boots myself, then."]]]] }],
+    :turnin => [{ :if => "party_has(:LINOONE)", :then => [[:ER_C15_2_G, :neutral, "Zero drift, pure arrow-straight sprint—just hope my claim-office has a padded wall! Take this!"], { :complete => true }], :else => [[:ER_C15_2_G, :neutral, "No Linoone yet? Keep an eye on open brush and roadside grass—they flash past in a streak!"]] }],
+    :after => [[:ER_C15_2_G, :neutral, "Partnered with a Linoone last week. Cuts my assay run across the mesa from an hour down to six minutes!"]]
   } })
 tr.quest(:ER_C15_3, {
   :trial => :ZENITH, :title => "A Clock for the Road", :giver => "Cogsworth Clockmaker", :map => 400, :where => "Cogsworth", :rank => 1, :points => 1,
@@ -1234,10 +1234,10 @@ tr.quest(:ER_C15_3, {
   :steps => { :ask => "Take the clockmaker's clock to the Noonless Road innkeeper.", :report => "Tell Cogsworth Clockmaker it was delivered." },
   :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C15_3_G, :neutral, "The innkeeper on the Noonless Road ordered a clock. It's always noon there, she says, so she never knows the time."], [:ER_C15_3_G, :neutral, "Would you take it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C15_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C15_3_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C15_3_G, :neutral, "The innkeeper's on the Noonless Road. She's waiting."]] }],
-    :after => [[:ER_C15_3_G, :neutral, "The innkeeper says she's never been late since."]],
-    :handoff => [[:ER_C15_3_T, :neutral, "A clock! Now I'll know when it's actually noon. Tell the clockmaker thank you."], { :step => :report }]
+    :offer => [[:ER_C15_3_G, :neutral, "Built a brass clock for the Noonless Innkeeper—out under that endless twilight, she never knows when morning actually starts!"], [:ER_C15_3_G, :neutral, "Could you deliver this boxed timepiece to the Noonless Innkeeper on The Noonless Road?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_3_G, :neutral, "Keep it upright—brass mainsprings hate tumbles! Hand it to the Noonless Innkeeper on The Noonless Road."]]], ["Not now.", [[:ER_C15_3_G, :neutral, "I'll keep ticking the test-weight on my Cogsworth bench till you're ready."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C15_3_G, :neutral, "Chiming crisp out under the endless dusk? Best delivery in three shifts—here's your pay!"], { :complete => true }], :else => [[:ER_C15_3_G, :neutral, "Still carrying that boxed brass clock? Take it to the Noonless Innkeeper on The Noonless Road."]] }],
+    :after => [[:ER_C15_3_G, :neutral, "Got a note saying her scones come out right at seven sharp now. Zenith steel beats weird sky every time!"]],
+    :handoff => [[:ER_C15_3_T, :neutral, "A genuine Cogsworth tick-tock! Now I'll actually know breakfast from midnight—tell the clockmaker bless his gears!"], { :step => :report }]
   } })
 tr.quest(:ER_C15_4, {
   :trial => :ELOWEN, :title => "The Lost Bell", :giver => "Slag Mesa Hermit", :map => 801, :where => "The Slag Mesa", :rank => 1, :points => 1,
@@ -1245,10 +1245,10 @@ tr.quest(:ER_C15_4, {
   :steps => { :ask => "Find the hermit's bell in the Hush.", :report => "Bring it back to Slag Mesa Hermit." },
   :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C15_4_G, :neutral, "I dropped my prayer bell in the Hush. Without it, I can't pray."], [:ER_C15_4_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C15_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C15_4_G, :neutral, "My bell! Now I can pray again. Thank you."], { :complete => true }], :else => [[:ER_C15_4_G, :neutral, "Not found it? It's in the Hush."]] }],
-    :after => [[:ER_C15_4_G, :neutral, "I ring the bell every morning. The mesa is quieter for it."]],
-    :found => ["In the silence: a small brass bell. It doesn't ring until you lift it.", { :step => :report }]
+    :offer => [[:ER_C15_4_G, :neutral, "Walked too deep into The Hush at dawn and dropped my brass prayer-bell—where sound dies, you can't even hear metal strike stone."], [:ER_C15_4_G, :neutral, "Could you brave The Hush and bring my quiet prayer-bell back?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_4_G, :neutral, "Walk gently inside The Hush... look for a palm-sized brass bell with a worn cedar grip."]]], ["Not now.", [[:ER_C15_4_G, :neutral, "Silence keeps safe what it swallows. Return whenever you're steady."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C15_4_G, :neutral, "Hear that single clear chime? Even The Hush couldn't mute it forever—accept this token with thanks."], { :complete => true }], :else => [[:ER_C15_4_G, :neutral, "No tiny brass bell yet? Search quietly inside The Hush."]] }],
+    :after => [[:ER_C15_4_G, :neutral, "Ring three soft notes across the Slag Mesa every sunrise. Keeps the heart steady."]],
+    :found => ["Lying mute amid the breathless stillness of The Hush rests a small brass prayer-bell; only as your fingers lift it does a faint, pure note wake.", { :step => :report }]
   } })
 tr.quest(:ER_C15_5, {
   :trial => :ZENITH, :title => "Messages by Air", :giver => "Cogsworth Pigeon-Keeper", :map => 400, :where => "Cogsworth", :rank => 1, :points => 1,
@@ -1256,9 +1256,9 @@ tr.quest(:ER_C15_5, {
   :steps => { :ask => "Show the pigeon-keeper a Flying-type Pokémon." },
   :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C15_5_G, :neutral, "My messenger birds are getting old. I need to see a strong Flying-type to know what to look for."], [:ER_C15_5_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_5_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C15_5_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:FLYING)", :then => [[:ER_C15_5_G, :neutral, "Look at those wings! I know what to look for now. Thank you."], { :complete => true }], :else => [[:ER_C15_5_G, :neutral, "No Flying-type with you? Come back with one."]] }],
-    :after => [[:ER_C15_5_G, :neutral, "I caught a young flyer. It carries messages twice as fast."]]
+    :offer => [[:ER_C15_5_G, :neutral, "My Cogsworth post-birds are grey round the beak, and Zenith's chimney gales demand tougher wings than city doves carry."], [:ER_C15_5_G, :neutral, "Could you show me a strong Flying-type Pokémon so I know what wing-cut to look for?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_5_G, :neutral, "Brilliant! Bring any Flying-type right back to my Cogsworth loft!"]]], ["Not now.", [[:ER_C15_5_G, :neutral, "My old birds can manage one more breezy mail-run while I wait."]]]] }],
+    :turnin => [{ :if => "party_has_type(:FLYING)", :then => [[:ER_C15_5_G, :neutral, "Look at that clean camber and tail-spread—cuts chimney updrafts like shears! Here's your consultant fee!"], { :complete => true }], :else => [[:ER_C15_5_G, :neutral, "No Flying-type soaring with you yet? Bring one by so I can study proper air-craft!"]] }],
+    :after => [[:ER_C15_5_G, :neutral, "Recruited a brisk young flyer modeled right off yours. Cut my mail time to Lumen City in half!"]]
   } })
 tr.quest(:ER_C15_6, {
   :trial => :ANTUMBRA, :title => "Road Wounds", :giver => "Noonless Road Medic", :map => 800, :where => "The Noonless Road", :rank => 1, :points => 1,
@@ -1266,9 +1266,9 @@ tr.quest(:ER_C15_6, {
   :steps => { :ask => "Bring the medic 4 Super Potions." },
   :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C15_6_G, :neutral, "Trainers keep collapsing on the Noonless Road. The heat never ends."], [:ER_C15_6_G, :neutral, "Could you bring me four Super Potions?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_6_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C15_6_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:SUPERPOTION) >= 4", :then => [{ :take => [:SUPERPOTION, 4] }, [:ER_C15_6_G, :neutral, "Four Super Potions. That'll help. Thank you."], { :complete => true }], :else => [[:ER_C15_6_G, :neutral, "Still need those Super Potions. The mart sells them."]] }],
-    :after => [[:ER_C15_6_G, :neutral, "Fewer Trainers collapsing. I've started handing out hats."]]
+    :offer => [[:ER_C15_6_G, :neutral, "Travellers underestimate The Noonless Road because the sun stays hidden, yet the dry heat drains teams flat before they hit halfway."], [:ER_C15_6_G, :neutral, "Could you bring me 4 Super Potions for my wayside aid kit?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_6_G, :neutral, "Much appreciated! Four Super Potions—I'll keep the water skins cool right here."]]], ["Not now.", [[:ER_C15_6_G, :neutral, "Keep your own party hydrated out on that stretch, then!"]]]] }],
+    :turnin => [{ :if => "item_qty(:SUPERPOTION) >= 4", :then => [{ :take => [:SUPERPOTION, 4] }, [:ER_C15_6_G, :neutral, "Four Super Potions—every wilted partner on this road gets a clean second wind! Take your pay!"], { :complete => true }], :else => [[:ER_C15_6_G, :neutral, "Still hunting those 4 Super Potions? Pick up four from any Poké Mart when you stop in."]] }],
+    :after => [[:ER_C15_6_G, :neutral, "Started handing out woven straw hats alongside your potions. Half as many dizzy Trainers this week!"]]
   } })
 tr.quest(:ER_C15_7, {
   :trial => :ELOWEN, :title => "A Young Dragon", :giver => "Slag Mesa Duelist", :map => 801, :where => "The Slag Mesa", :rank => 1, :points => 1,
@@ -1276,9 +1276,9 @@ tr.quest(:ER_C15_7, {
   :steps => { :ask => "Show the duelist a Jangmo-o." },
   :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C15_7_G, :neutral, "I've heard Jangmo-o train by bashing their scales together. I want to see that."], [:ER_C15_7_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_7_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C15_7_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:JANGMOO)", :then => [[:ER_C15_7_G, :neutral, "Listen to those scales! What a fighter. Thank you."], { :complete => true }], :else => [[:ER_C15_7_G, :neutral, "No Jangmo-o yet? Look in the mountains."]] }],
-    :after => [[:ER_C15_7_G, :neutral, "I've started training like a Jangmo-o. My head hurts."]]
+    :offer => [[:ER_C15_7_G, :neutral, "Word on the Slag Mesa says Jangmo-o train by bashing their forehead scales like temple gongs—gotta see that grit myself!"], [:ER_C15_7_G, :neutral, "Could you bring a Jangmo-o here so I can hear that battle-clack?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_7_G, :neutral, "Now we're talking! Bring a Jangmo-o back to the mesa anytime!"]]], ["Not now.", [[:ER_C15_7_G, :neutral, "Alright—I'll keep sharpening my stance against the mesa wind till then."]]]] }],
+    :turnin => [{ :if => "party_has(:JANGMOO)", :then => [[:ER_C15_7_G, :neutral, "CLANG—rings loud as forged bronze, and look at that fearless glare! Respect! Take this purse!"], { :complete => true }], :else => [[:ER_C15_7_G, :neutral, "No Jangmo-o yet? Hunt high crags and rocky slopes—fighters like that love steep ground."]] }],
+    :after => [[:ER_C15_7_G, :neutral, "Tried banging my own forehead against a basalt block for spirit. Bad idea—sticking to sparring gloves."]]
   } })
 tr.quest(:ER_C15_8, {
   :trial => :ZENITH, :title => "Gears for the Mesa", :giver => "Cogsworth Engineer", :map => 400, :where => "Cogsworth", :rank => 1, :points => 1,
@@ -1286,10 +1286,10 @@ tr.quest(:ER_C15_8, {
   :steps => { :ask => "Take the engineer's gears to the Slag Mesa pump.", :report => "Tell Cogsworth Engineer it was delivered." },
   :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C15_8_G, :neutral, "The water pump on the Slag Mesa broke, and these gears will fix it."], [:ER_C15_8_G, :neutral, "Would you take them?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_8_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C15_8_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C15_8_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C15_8_G, :neutral, "The Slag Mesa pump is just past Cogsworth. They're waiting."]] }],
-    :after => [[:ER_C15_8_G, :neutral, "The pump works again. The mesa has water."]],
-    :handoff => [[:ER_C15_8_T, :neutral, "Gears! Now the pump will work. Tell the engineer thank you."], { :step => :report }]
+    :offer => [[:ER_C15_8_G, :neutral, "Milled a fresh pair of bronze bevel-gears for the Slag Mesa water pump—their old teeth stripped clean off last night and the whole camp's dry."], [:ER_C15_8_G, :neutral, "Could you carry these bronze gears out to the Mesa Pump-Keeper on The Slag Mesa?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_8_G, :neutral, "Solid hustle! Deliver 'em straight to the Mesa Pump-Keeper out on The Slag Mesa."]]], ["Not now.", [[:ER_C15_8_G, :neutral, "Better hurry if you change your mind—mesa cisterns empty quick in dry air."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C15_8_G, :neutral, "Pump clanking smooth again? Nothing beats clean Zenith brass—take your courier silver!"], { :complete => true }], :else => [[:ER_C15_8_G, :neutral, "Still lugging those bronze pump-gears? Take 'em to the Mesa Pump-Keeper on The Slag Mesa."]] }],
+    :after => [[:ER_C15_8_G, :neutral, "Water's brimming clean over the mesa trough again. Even sent back a jar of spiced cactus jam!"]],
+    :handoff => [[:ER_C15_8_T, :neutral, "Fresh Cogsworth bronze teeth—cut to the thousandth! Tell the engineer water's flowing again by dusk!"], { :step => :report }]
   } })
 tr.quest(:ER_C15_9, {
   :trial => :ANTUMBRA, :title => "The Lost Beads", :giver => "Noonless Road Pilgrim", :map => 800, :where => "The Noonless Road", :rank => 1, :points => 1,
@@ -1297,10 +1297,10 @@ tr.quest(:ER_C15_9, {
   :steps => { :ask => "Find the pilgrim's prayer beads in the Barrow Sanctum.", :report => "Bring it back to Noonless Road Pilgrim." },
   :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C15_9_G, :neutral, "I dropped my prayer beads in the Barrow Sanctum. They were my mother's."], [:ER_C15_9_G, :neutral, "Could you look for them?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_9_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C15_9_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C15_9_G, :neutral, "My mother's beads! Thank you. Thank you."], { :complete => true }], :else => [[:ER_C15_9_G, :neutral, "Not found them? They're in the Sanctum."]] }],
-    :after => [[:ER_C15_9_G, :neutral, "I pray with the beads every night now."]],
-    :found => ["On the sanctum floor: a string of wooden prayer beads, smooth with use.", { :step => :report }]
+    :offer => [[:ER_C15_9_G, :neutral, "Knelt to light incense inside Barrow Sanctum and somehow stood up leaving my mother's smoothed cedar prayer-beads behind on the cold flagstones."], [:ER_C15_9_G, :neutral, "Can't bear leaving her beads in the dark. Could you search Barrow Sanctum for them?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_9_G, :neutral, "Thank you from the heart... look across the flagstones inside Barrow Sanctum."]]], ["Not now.", [[:ER_C15_9_G, :neutral, "I'll stay here keeping vigil until a steady soul can walk back in."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C15_9_G, :neutral, "Mother's beads—not a single knot undone! Keep this purse; you've steadied an old pilgrim's hands."], { :complete => true }], :else => [[:ER_C15_9_G, :neutral, "No wooden prayer-beads yet? Check quietly along the stone floor of Barrow Sanctum."]] }],
+    :after => [[:ER_C15_9_G, :neutral, "Tell every bead beside my evening lamp now. Even the Noonless Road feels less lonely."]],
+    :found => ["Resting in an alcove of Barrow Sanctum lies a strung circle of dark cedar prayer-beads, worn satin-smooth by decades of thumbs.", { :step => :report }]
   } })
 tr.quest(:ER_C15_10, {
   :trial => :ZENITH, :title => "A Fiery Test", :giver => "Cogsworth Smith", :map => 400, :where => "Cogsworth", :rank => 1, :points => 1,
@@ -1308,9 +1308,9 @@ tr.quest(:ER_C15_10, {
   :steps => { :ask => "Show the smith a Fire-type Pokémon." },
   :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C15_10_G, :neutral, "My forge is too cold. I need to see how hot a Fire-type Pokémon burns."], [:ER_C15_10_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_10_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C15_10_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:FIRE)", :then => [[:ER_C15_10_G, :neutral, "Feel that heat! My forge will be hotter now. Thank you."], { :complete => true }], :else => [[:ER_C15_10_G, :neutral, "No Fire-type with you? Come back with one."]] }],
-    :after => [[:ER_C15_10_G, :neutral, "My forge burns hotter than ever."]]
+    :offer => [[:ER_C15_10_G, :neutral, "Cogsworth steam keeps dragging my hearth below white-heat—need to study a true Fire-type's flame-draft to tune my bellows."], [:ER_C15_10_G, :neutral, "Got a Fire-type in your belt willing to flare once by my flue?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_10_G, :neutral, "Ha—bring any Fire-type right back to my Cogsworth forge and let's wake these coals!"]]], ["Not now.", [[:ER_C15_10_G, :neutral, "Back to pumping squeaky leather bellows by hand till you return, then."]]]] }],
+    :turnin => [{ :if => "party_has_type(:FIRE)", :then => [[:ER_C15_10_G, :neutral, "WHOOSH—pure blue-white heat with zero smoke! Saw the exact airflow angle I missed—take this!"], { :complete => true }], :else => [[:ER_C15_10_G, :neutral, "No Fire-type travelling with you yet? Bring one by so we can wake this sluggish hearth!"]] }],
+    :after => [[:ER_C15_10_G, :neutral, "Rebuilt my chimney baffle off that flame-cone. Forged four crisp steel springs before lunch!"]]
   } })
 tr.quest(:ER_C16_1, {
   :trial => :NADIR, :title => "Red Steel", :giver => "Moon Market Collector", :map => 423, :where => "Underveil - Moon Market", :rank => 1, :points => 1,
@@ -1318,9 +1318,9 @@ tr.quest(:ER_C16_1, {
   :steps => { :ask => "Show the collector a Scizor." },
   :reward => { :money => 2550, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C16_1_G, :neutral, "I collect anything made of red steel. I've heard Scizor's body is red steel."], [:ER_C16_1_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C16_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C16_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:SCIZOR)", :then => [[:ER_C16_1_G, :neutral, "Red steel, living! The best piece I'll never own. Thank you."], { :complete => true }], :else => [[:ER_C16_1_G, :neutral, "No Scizor yet? Keep looking. It's worth it."]] }],
-    :after => [[:ER_C16_1_G, :neutral, "I've added a sketch of your Scizor to my collection. It's the centrepiece."]]
+    :offer => [[:ER_C16_1_G, :neutral, "In Underveil's Moon Market I collect crimson steel—and rumour says Scizor's carapace puts every forged blade to shame!"], [:ER_C16_1_G, :neutral, "Show me a live Scizor so I can feast my eyes on perfection?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C16_1_G, :neutral, "Oh, exquisite taste! Bring a Scizor by my Moon Market stall—strictly looking, no haggling!"]]], ["Not now.", [[:ER_C16_1_G, :neutral, "Rare steel waits for no rush. Swing back if you ever coat a Scyther in glory."]]]] }],
+    :turnin => [{ :if => "party_has(:SCIZOR)", :then => [[:ER_C16_1_G, :neutral, "That satin crimson gleam—the lethal snap of those pincers! Finest treasure I'll never own! Take this purse!"], { :complete => true }], :else => [[:ER_C16_1_G, :neutral, "No Scizor gleaming beside you yet? Keep searching—living crimson steel is worth the hunt!"]] }],
+    :after => [[:ER_C16_1_G, :neutral, "Commissioned a silverpoint sketch of your Scizor to hang dead-centre behind my velvet counter."]]
   } })
 tr.quest(:ER_C17_1, {
   :trial => :NADIR, :title => "Lamp Oil", :giver => "Throat Cave-Guide", :map => 852, :where => "The Throat", :rank => 1, :points => 1,
@@ -1328,10 +1328,10 @@ tr.quest(:ER_C17_1, {
   :steps => { :ask => "Take the guide's lamp oil to the Blindwater ferryman.", :report => "Tell Throat Cave-Guide it was delivered." },
   :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C17_1_G, :neutral, "The ferryman on the Blindwater needs lamp oil to cross the dark water."], [:ER_C17_1_G, :neutral, "Would you take it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C17_1_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C17_1_G, :neutral, "The Blindwater is just past the Throat. He's waiting."]] }],
-    :after => [[:ER_C17_1_G, :neutral, "The ferryman crosses safely every night now."]],
-    :handoff => [[:ER_C17_1_T, :neutral, "Lamp oil! Now I can see the water. Tell the guide thank you."], { :step => :report }]
+    :offer => [[:ER_C17_1_G, :neutral, "The Blindwater Ferryman's down to dry wick and damp soot—crossing ink-black cave water with no bow-lamp is a quick way to meet stalagmites."], [:ER_C17_1_G, :neutral, "Could you carry this sealed tin of clear lamp oil over to the Blindwater Ferryman at The Blindwater?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_1_G, :neutral, "Steady hands! Bring the tin straight to the Blindwater Ferryman over at The Blindwater."]]], ["Not now.", [[:ER_C17_1_G, :neutral, "Alright—hope he likes poling across pitch-black water by echo alone."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C17_1_G, :neutral, "Bow-lamp burning bright across the Blindwater? Good work in dark country—take your silver!"], { :complete => true }], :else => [[:ER_C17_1_G, :neutral, "Still carrying that tin of lamp oil? Deliver it to the Blindwater Ferryman at The Blindwater."]] }],
+    :after => [[:ER_C17_1_G, :neutral, "Not a single bumped hull since. Even the sump-merchants tip him extra for the bright lantern."]],
+    :handoff => [[:ER_C17_1_T, :neutral, "Clear, smokeless lamp oil! Now I can spot every sunken rock—tell that Throat guide he's a gem!"], { :step => :report }]
   } })
 tr.quest(:ER_C17_2, {
   :trial => :ELOWEN, :title => "The Lost Axe", :giver => "Gloamwood Woodcutter", :map => 841, :where => "The Gloamwood Verge", :rank => 1, :points => 1,
@@ -1339,10 +1339,10 @@ tr.quest(:ER_C17_2, {
   :steps => { :ask => "Find the woodcutter's axe in the Great Tree Roots.", :report => "Bring it back to Gloamwood Woodcutter." },
   :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C17_2_G, :neutral, "I dropped my axe in the Great Tree Roots. It was my grandfather's."], [:ER_C17_2_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C17_2_G, :neutral, "Grandfather's axe! Thank you."], { :complete => true }], :else => [[:ER_C17_2_G, :neutral, "Not found it? It's in the roots."]] }],
-    :after => [[:ER_C17_2_G, :neutral, "I don't cut near the Great Tree any more. It felt wrong."]],
-    :found => ["Wedged between two roots: an old axe, its blade still sharp.", { :step => :report }]
+    :offer => [[:ER_C17_2_G, :neutral, "Was clearing deadfall near the Great Tree Roots when a tangle snapped my grip and swallowed my grandfather's bearded felling axe whole."], [:ER_C17_2_G, :neutral, "My arms owe everything to that blade. Could you check the Great Tree Roots for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_2_G, :neutral, "Much obliged! Search between the gnarled trunks down in the Great Tree Roots."]]], ["Not now.", [[:ER_C17_2_G, :neutral, "Fair enough—the roots down there give me the shivers too."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C17_2_G, :neutral, "Grandad's axe—not even a spot of rust on the cheek! Take this silver with my deep thanks!"], { :complete => true }], :else => [[:ER_C17_2_G, :neutral, "No old felling axe yet? Check between the mossy arches inside the Great Tree Roots."]] }],
+    :after => [[:ER_C17_2_G, :neutral, "Sticking strictly to windfall branches out on the Verge now. Feels wrong swinging steel near the Great Tree."]],
+    :found => ["Wedged tight in the fork of two ancient pale roots rests a bearded woodcutter's axe, its steel edge still keen.", { :step => :report }]
   } })
 tr.quest(:ER_C17_3, {
   :trial => :ELOWEN, :title => "One Last Word", :giver => "Gloamwood Mourner", :map => 841, :where => "The Gloamwood Verge", :rank => 1, :points => 1,
@@ -1350,9 +1350,9 @@ tr.quest(:ER_C17_3, {
   :steps => { :ask => "Show the mourner a Ghost-type Pokémon." },
   :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C17_3_G, :neutral, "My sister passed last winter. A Ghost-type Pokémon might let me hear her one last time."], [:ER_C17_3_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_3_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_3_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:GHOST)", :then => [[:ER_C17_3_G, :neutral, "I... I felt her. Just for a moment. Thank you."], { :complete => true }], :else => [[:ER_C17_3_G, :neutral, "No Ghost-type with you? Come back with one."]] }],
-    :after => [[:ER_C17_3_G, :neutral, "I'm at peace now. Thank you."]]
+    :offer => [[:ER_C17_3_G, :neutral, "Lost my sister to frost last winter before I could say I forgave her. Gloamwood lore says a Ghost-type bridges one quiet breath."], [:ER_C17_3_G, :neutral, "If you carry a Ghost-type Pokémon, would you let me stand beside it a moment?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_3_G, :neutral, "Kind heart... bring any Ghost-type back to the Verge whenever you're able."]]], ["Not now.", [[:ER_C17_3_G, :neutral, "No need to hurry grief. I'll be watching the lantern-moths right here."]]]] }],
+    :turnin => [{ :if => "party_has_type(:GHOST)", :then => [[:ER_C17_3_G, :neutral, "I felt her laugh—just a warm brush against my sleeve, like summer dusk... thank you. Please take this."], { :complete => true }], :else => [[:ER_C17_3_G, :neutral, "No Ghost-type travelling with you yet? Come back when you've one willing to share a quiet minute."]] }],
+    :after => [[:ER_C17_3_G, :neutral, "Slept through the whole dark without waking once. Carrying less weight on the Verge now."]]
   } })
 tr.quest(:ER_C17_4, {
   :trial => :NADIR, :title => "Out of Great Balls", :giver => "Throat Hunter", :map => 852, :where => "The Throat", :rank => 1, :points => 1,
@@ -1360,9 +1360,9 @@ tr.quest(:ER_C17_4, {
   :steps => { :ask => "Bring the hunter 2 Great Balls." },
   :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C17_4_G, :neutral, "I've run out of Great Balls, and the Throat's full of Pokémon I want."], [:ER_C17_4_G, :neutral, "Could you bring me two?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_4_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_4_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:GREATBALL) >= 2", :then => [{ :take => [:GREATBALL, 2] }, [:ER_C17_4_G, :neutral, "Two Great Balls. Now I can hunt. Thank you."], { :complete => true }], :else => [[:ER_C17_4_G, :neutral, "Still need those Great Balls. The mart sells them."]] }],
-    :after => [[:ER_C17_4_G, :neutral, "I caught a rare one yesterday. Your Great Ball did it."]]
+    :offer => [[:ER_C17_4_G, :neutral, "Rare cave-dwellers are crawling right past my Throat ambush blind, and my satchel's clean out of Great Balls after three stubborn breakouts!"], [:ER_C17_4_G, :neutral, "Could you haul me 2 Great Balls before the best prize slips back into the fissures?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_4_G, :neutral, "Sharp deal! Two Great Balls—I'll keep my boots quiet behind this boulder."]]], ["Not now.", [[:ER_C17_4_G, :neutral, "Fine—guess that big cavern brute walks free another night."]]]] }],
+    :turnin => [{ :if => "item_qty(:GREATBALL) >= 2", :then => [{ :take => [:GREATBALL, 2] }, [:ER_C17_4_G, :neutral, "Two crisp Great Balls—now let's see what crawls out of the Throat next! Here's your cut!"], { :complete => true }], :else => [[:ER_C17_4_G, :neutral, "Still short those 2 Great Balls? Grab two at any Poké Mart when you surface!"]] }],
+    :after => [[:ER_C17_4_G, :neutral, "Snagged a wicked rare cavern-dweller on the very first toss. That second Great Ball's my lucky charm now."]]
   } })
 tr.quest(:ER_C17_5, {
   :trial => :ELOWEN, :title => "A Strong Arm", :giver => "Blindwater Boatwright", :map => 840, :where => "The Blindwater", :rank => 1, :points => 1,
@@ -1370,9 +1370,9 @@ tr.quest(:ER_C17_5, {
   :steps => { :ask => "Show the ferryman a Machoke." },
   :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C17_5_G, :neutral, "I build the ferries, and I need a strong Pokémon to test the oars. I've heard Machoke are strong enough."], [:ER_C17_5_G, :neutral, "Could you show me one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_5_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_5_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:MACHOKE)", :then => [[:ER_C17_5_G, :neutral, "Look at those arms! I'll get one of my own. Thank you."], { :complete => true }], :else => [[:ER_C17_5_G, :neutral, "No Machoke yet? Look in the mountains."]] }],
-    :after => [[:ER_C17_5_G, :neutral, "I caught a Machoke. It rows the ferry twice as fast."]]
+    :offer => [[:ER_C17_5_G, :neutral, "Planed twin ashwood oars for the Blindwater barge, and human wrists can't test their flex under real current—Machoke can!"], [:ER_C17_5_G, :neutral, "Could you show me a Machoke so we can test my oars' pull?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_5_G, :neutral, "Grand! Bring a Machoke down to the Blindwater slips—let's see if my joinery holds!"]]], ["Not now.", [[:ER_C17_5_G, :neutral, "My ashwood sweeps will dry on the trestles till you swing by."]]]] }],
+    :turnin => [{ :if => "party_has(:MACHOKE)", :then => [[:ER_C17_5_G, :neutral, "Bent both ash oars two inches without a single creak—certified Blindwater-proof! Take your test fee!"], { :complete => true }], :else => [[:ER_C17_5_G, :neutral, "No Machoke yet? Search steep mountain caves and stony passes—they train where rock is hardest."]] }],
+    :after => [[:ER_C17_5_G, :neutral, "Recruited a Machoke onto the barge crew myself. Cuts our dark-water crossing time right in half!"]]
   } })
 tr.quest(:ER_C17_6, {
   :trial => :ELOWEN, :title => "Bread for Gloaming", :giver => "Mothwell Baker", :map => 850, :where => "Mothwell", :rank => 1, :points => 1,
@@ -1380,10 +1380,10 @@ tr.quest(:ER_C17_6, {
   :steps => { :ask => "Take the baker's bread to the Gloaming innkeeper.", :report => "Tell Mothwell Baker it was delivered." },
   :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C17_6_G, :neutral, "The Gloaming inn ran out of bread, and the travellers are hungry."], [:ER_C17_6_G, :neutral, "Would you take this basket?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_6_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_6_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C17_6_G, :neutral, "Delivered? Thank you. Here."], { :complete => true }], :else => [[:ER_C17_6_G, :neutral, "The Gloaming inn is just past Mothwell. They're waiting."]] }],
-    :after => [[:ER_C17_6_G, :neutral, "The innkeeper ordered twice as much next week."]],
-    :handoff => [[:ER_C17_6_T, :neutral, "Bread from Mothwell! The travellers will be happy. Tell the baker thank you."], { :step => :report }]
+    :offer => [[:ER_C17_6_G, :neutral, "Baked a double basket of honey-oat loaves for the Gloaming Innkeeper—half the road-weary travellers over there are staring at empty trenchers!"], [:ER_C17_6_G, :neutral, "Could you carry this warm bread basket down to the Gloaming Innkeeper in Gloaming?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_6_G, :neutral, "Smells like heaven, doesn't it? Straight to the Gloaming Innkeeper in Gloaming—no nibbling crusts!"]]], ["Not now.", [[:ER_C17_6_G, :neutral, "I'll keep the cloth tucked warm over the basket till another brisk pair of feet passes."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C17_6_G, :neutral, "Still warm when the cloth lifted? You've got bakery-runner wings—take your silver!"], { :complete => true }], :else => [[:ER_C17_6_G, :neutral, "Still balancing that warm bread basket? Hand it to the Gloaming Innkeeper over in Gloaming."]] }],
+    :after => [[:ER_C17_6_G, :neutral, "The innkeeper doubled her standing order for next week. Firing up the second oven at dawn!"]],
+    :handoff => [[:ER_C17_6_T, :neutral, "Mothwell honey-oat still steaming! You just prevented a tavern riot—tell that baker she's pure gold!"], { :step => :report }]
   } })
 tr.quest(:ER_C17_7, {
   :trial => :NADIR, :title => "The Lost Journal", :giver => "Throat Explorer", :map => 852, :where => "The Throat", :rank => 1, :points => 1,
@@ -1391,10 +1391,10 @@ tr.quest(:ER_C17_7, {
   :steps => { :ask => "Find the explorer's journal in the Lightless Deep.", :report => "Bring it back to Throat Explorer." },
   :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C17_7_G, :neutral, "I dropped my journal in the Lightless Deep. Every map I've drawn is in it."], [:ER_C17_7_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_7_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_7_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C17_7_G, :neutral, "My journal! Every map still there. Thank you."], { :complete => true }], :else => [[:ER_C17_7_G, :neutral, "Not found it? It's on the lower floor."]] }],
-    :after => [[:ER_C17_7_G, :neutral, "I've finished mapping the Lightless Deep."]],
-    :found => ["In the dark: a leather journal, its pages full of careful maps.", { :step => :report }]
+    :offer => [[:ER_C17_7_G, :neutral, "Dodged falling stone in Lightless Deep B1F and dropped my survey journal—six months of cave bearings and safe ledges inside!"], [:ER_C17_7_G, :neutral, "If you're brave enough for Lightless Deep B1F, could you rescue my map-book?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_7_G, :neutral, "True explorer's nerve! Check Lightless Deep's lower floor—B1F—brown leather clasp."]]], ["Not now.", [[:ER_C17_7_G, :neutral, "Don't blame you—it's pitch ink down there. I'll wait by the Throat torches."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C17_7_G, :neutral, "Every bearing, every drop-shaft intact! You just saved six months of lantern-oil—take this bounty!"], { :complete => true }], :else => [[:ER_C17_7_G, :neutral, "No waxed survey journal yet? Search down on the lower floor, Lightless Deep B1F."]] }],
+    :after => [[:ER_C17_7_G, :neutral, "Finished the complete Lightless Deep atlas yesterday. Even marked the spot where you rescued my book!"]],
+    :found => ["Resting dry on a flat ledge in the gloom lies a leather-clasped field journal brimming with meticulous ink cave-maps.", { :step => :report }]
   } })
 tr.quest(:ER_C17_8, {
   :trial => :ELOWEN, :title => "Green in the Dark", :giver => "Blindwater Gardener", :map => 840, :where => "The Blindwater", :rank => 1, :points => 1,
@@ -1402,9 +1402,9 @@ tr.quest(:ER_C17_8, {
   :steps => { :ask => "Show the gardener a Grass-type Pokémon." },
   :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C17_8_G, :neutral, "Nothing grows by the Blindwater. A Grass-type Pokémon might help."], [:ER_C17_8_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_8_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_8_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:GRASS)", :then => [[:ER_C17_8_G, :neutral, "Look—moss! Something's growing. Thank you."], { :complete => true }], :else => [[:ER_C17_8_G, :neutral, "No Grass-type with you? Come back with one."]] }],
-    :after => [[:ER_C17_8_G, :neutral, "The moss is spreading. It's beautiful in the dark."]]
+    :offer => [[:ER_C17_8_G, :neutral, "Folk swear nothing green roots beside the sunless Blindwater, yet I know shade-moss would wake at a Grass-type's spark!"], [:ER_C17_8_G, :neutral, "Have you a Grass-type willing to coax these stones awake with me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_8_G, :neutral, "Oh, lovely! Bring any Grass-type down to the Blindwater edge when you can."]]], ["Not now.", [[:ER_C17_8_G, :neutral, "Even cold stones remember green. Come back whenever you have a leafy friend."]]]] }],
+    :turnin => [{ :if => "party_has_type(:GRASS)", :then => [[:ER_C17_8_G, :neutral, "Look—velvet emerald moss blooming right across the wet slate! Life always finds a seam—take this!"], { :complete => true }], :else => [[:ER_C17_8_G, :neutral, "No Grass-type travelling with you yet? Bring one by so we can prove the Blindwater wrong!"]] }],
+    :after => [[:ER_C17_8_G, :neutral, "A soft green ribbon hugs the whole Blindwater jetty now. Even the glum sump-ferrymen smile at it."]]
   } })
 tr.quest(:ER_C17_9, {
   :trial => :ELOWEN, :title => "Lost in the Roots", :giver => "Gloamwood Spelunker", :map => 841, :where => "The Gloamwood Verge", :rank => 1, :points => 1,
@@ -1412,9 +1412,9 @@ tr.quest(:ER_C17_9, {
   :steps => { :ask => "Bring the spelunker 4 Escape Ropes." },
   :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C17_9_G, :neutral, "I keep getting lost in the roots under the Gloamwood. I need Escape Ropes."], [:ER_C17_9_G, :neutral, "Could you bring me four?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_9_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_9_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "item_qty(:ESCAPEROPE) >= 4", :then => [{ :take => [:ESCAPEROPE, 4] }, [:ER_C17_9_G, :neutral, "Four Escape Ropes. Now I can explore. Thank you."], { :complete => true }], :else => [[:ER_C17_9_G, :neutral, "Still need those Escape Ropes. The mart sells them."]] }],
-    :after => [[:ER_C17_9_G, :neutral, "I explored the deepest roots yesterday. Used two ropes."]]
+    :offer => [[:ER_C17_9_G, :neutral, "The root-tunnels winding underneath Gloamwood twist back on themselves like woven wicker—burn through rope fast just finding daylight again!"], [:ER_C17_9_G, :neutral, "Could you fetch me 4 Escape Ropes so I can chart the deep hollows safe?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_9_G, :neutral, "Smart climbing! Four Escape Ropes—I'll keep my chalk-bag laced right here on the Verge."]]], ["Not now.", [[:ER_C17_9_G, :neutral, "Alright, guess I'm mapping strictly the top ten yards of root-tangle till then."]]]] }],
+    :turnin => [{ :if => "item_qty(:ESCAPEROPE) >= 4", :then => [{ :take => [:ESCAPEROPE, 4] }, [:ER_C17_9_G, :neutral, "Four stout Escape Ropes—now the deepest root-caves can't swallow me! Take your pay!"], { :complete => true }], :else => [[:ER_C17_9_G, :neutral, "Still looking for those 4 Escape Ropes? Grab four at any Poké Mart when you're in town."]] }],
+    :after => [[:ER_C17_9_G, :neutral, "Mapped three echoing amber chambers under the Gloamwood yesterday. Popped clean out on two ropes!"]]
   } })
 tr.quest(:ER_C18_1, {
   :trial => :ELOWEN, :title => "The Lost Banner", :giver => "Thornwatch Sentry", :map => 870, :where => "Thornwatch", :rank => 1, :points => 1,
@@ -1422,10 +1422,10 @@ tr.quest(:ER_C18_1, {
   :steps => { :ask => "Find the sentry's banner in Wyrmrest.", :report => "Bring it back to Thornwatch Sentry." },
   :reward => { :money => 2850, :items => [[:EXPCANDYXL, 3]] },
   :scenes => {
-    :offer => [[:ER_C18_1_G, :neutral, "Our banner blew away in a storm and landed somewhere in Wyrmrest."], [:ER_C18_1_G, :neutral, "Could you look for it?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C18_1_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C18_1_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C18_1_G, :neutral, "Our banner! Thornwatch thanks you."], { :complete => true }], :else => [[:ER_C18_1_G, :neutral, "Not found it? It's in Wyrmrest."]] }],
-    :after => [[:ER_C18_1_G, :neutral, "The banner flies over Thornwatch again."]],
-    :found => ["Snagged on a post: a torn green banner with a thorn crest.", { :step => :report }]
+    :offer => [[:ER_C18_1_G, :neutral, "A vicious ridge-squall snapped our green Thornwatch crest-banner right off the pike and whipped it clear over the border into Wyrmrest!"], [:ER_C18_1_G, :neutral, "Can't leave our watch colours lying in Ashkaar dust. Could you scout Wyrmrest and bring our banner home?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C18_1_G, :neutral, "Thornwatch honours your stride! Search Wyrmrest—forest green cloth bearing the thorn crest."]]], ["Not now.", [[:ER_C18_1_G, :neutral, "Then our flagstaff stands bare until another swift courier rides east."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C18_1_G, :neutral, "Torn at the hem, proud at the crest—our colours fly over Thornwatch again! Accept the garrison's purse!"], { :complete => true }], :else => [[:ER_C18_1_G, :neutral, "No green thorn-banner yet? Keep an eye on the timber posts and fences over in Wyrmrest."]] }],
+    :after => [[:ER_C18_1_G, :neutral, "Mended the hem with gold thread and ran it straight up the main pike. Every sentry stood taller."]],
+    :found => ["Snagged high against a weathered boundary post ripples a wind-frayed forest-green banner stitched with Thornwatch's crest.", { :step => :report }]
   } })
 tr.quest(:ER_C18_2, {
   :trial => :ASHKAAR, :title => "Seeds for Wyrmrest", :giver => "Wyrmrest Gardener", :map => 460, :where => "Wyrmrest", :rank => 1, :points => 1,
@@ -1433,9 +1433,9 @@ tr.quest(:ER_C18_2, {
   :steps => { :ask => "Show the gardener a Grass-type Pokémon." },
   :reward => { :money => 2850, :items => [[:EXPCANDYXL, 3]] },
   :scenes => {
-    :offer => [[:ER_C18_2_G, :neutral, "Wyrmrest's soil is scorched. A Grass-type Pokémon could help me plant again."], [:ER_C18_2_G, :neutral, "Have you one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C18_2_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C18_2_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has_type(:GRASS)", :then => [[:ER_C18_2_G, :neutral, "The seeds are sprouting! Thank you."], { :complete => true }], :else => [[:ER_C18_2_G, :neutral, "No Grass-type with you? Come back with one."]] }],
-    :after => [[:ER_C18_2_G, :neutral, "The garden's growing. Wyrmrest will be green again."]]
+    :offer => [[:ER_C18_2_G, :neutral, "Wyrmrest's terraces took years of cinder-fall and dragon-scorched soil—every clover seed I sow just sits stubborn and grey in the ash."], [:ER_C18_2_G, :neutral, "A Grass-type Pokémon could remind this scorched earth how to bloom. Have you got one?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C18_2_G, :neutral, "Ah, hope in ash! Bring any Grass-type right back to my Wyrmrest plot!"]]], ["Not now.", [[:ER_C18_2_G, :neutral, "Ash waits patiently for rain—I'll keep turning the clods till you return."]]]] }],
+    :turnin => [{ :if => "party_has_type(:GRASS)", :then => [[:ER_C18_2_G, :neutral, "LOOK—bright clover stems cracking straight through grey cinder! Even scorched stone yields to life! Take this!"], { :complete => true }], :else => [[:ER_C18_2_G, :neutral, "No Grass-type walking beside you yet? Bring one by so Wyrmrest sees green leaves again!"]] }],
+    :after => [[:ER_C18_2_G, :neutral, "Half the terrace is carpeted in sweet green shoots now. Even the old Ashkaar veterans stop to smile."]]
   } })
 tr.quest(:ER_C17_10, {
   :trial => :ELOWEN, :title => "Pink as Gorebyss", :giver => "Gloaming Lacemaker", :map => 440, :where => "Gloaming", :rank => 1, :points => 1,
@@ -1443,7 +1443,7 @@ tr.quest(:ER_C17_10, {
   :steps => { :ask => "Show the lacemaker a Gorebyss." },
   :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
   :scenes => {
-    :offer => [[:ER_C17_10_G, :neutral, "I'm dyeing lace for a wedding, and the bride wants it the exact pink of a Gorebyss."], [:ER_C17_10_G, :neutral, "I've never seen one. Could you show me?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_10_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_10_G, :neutral, "Another time, then."]]]] }],
-    :turnin => [{ :if => "party_has(:GOREBYSS)", :then => [[:ER_C17_10_G, :neutral, "That pink! I can match it now. The bride will be thrilled. Thank you."], { :complete => true }], :else => [[:ER_C17_10_G, :neutral, "No Gorebyss yet? They live in deep water."]] }],
-    :after => [[:ER_C17_10_G, :neutral, "The wedding lace was perfect. The bride cried. Happy tears."]]
+    :offer => [[:ER_C17_10_G, :neutral, "A Gloaming bride insists her wedding veil be dyed the exact sea-shell rose of a Gorebyss—not plain madder pink, not coral, ONLY Gorebyss rose!"], [:ER_C17_10_G, :neutral, "Could you show me a Gorebyss so I can match that shade to the thread?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_10_G, :neutral, "Oh, bless your needles! Bring a Gorebyss right here—my swatch-book is ready!"]]], ["Not now.", [[:ER_C17_10_G, :neutral, "Well, let's hope the groom doesn't mind waiting until my dye-pot guesses right."]]]] }],
+    :turnin => [{ :if => "party_has(:GOREBYSS)", :then => [[:ER_C17_10_G, :neutral, "OH—THAT pearl-soft sunrise pink! Got the exact pigment blend in my head now! Take this with my thanks!"], { :complete => true }], :else => [[:ER_C17_10_G, :neutral, "No Gorebyss yet? Sailors say Clamperl transformed by a Deep Sea Scale bloom that exact rose."]] }],
+    :after => [[:ER_C17_10_G, :neutral, "Delivered the finished lace veil this morning. The bride burst into happy tears on the first glance!"]]
   } })

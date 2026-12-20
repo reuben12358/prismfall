@@ -1385,7 +1385,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
@@ -1400,7 +1400,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
@@ -1415,7 +1415,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
@@ -1432,7 +1432,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: optional_areas

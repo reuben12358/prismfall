@@ -320,7 +320,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/BEEDRILL}
-    - A Beedrill hovers over the cliff path, buzzing hard. It has picked this stretch of the walk as its own.
+    - A Beedrill hovers dead-centre over the cliff trail, twin lances humming with sharp warning. It has clearly declared toll-rights on this ledge.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C01_STATIC_3))'
@@ -350,7 +350,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_BIRDKEEPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
@@ -365,7 +365,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_10)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
@@ -382,7 +382,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: optional_areas

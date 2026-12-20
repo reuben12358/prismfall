@@ -218,7 +218,7 @@ events:
     - {script: 'pf_box_plaque(:c17_swa_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -233,7 +233,7 @@ events:
     - {script: 'pf_box(:c17_swa_6, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -248,7 +248,7 @@ events:
     - {script: 'pf_box(:c17_swa_6, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -263,7 +263,7 @@ events:
     - {script: 'pf_box(:c17_swa_6, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -278,7 +278,7 @@ events:
     - {script: 'pf_box(:c17_swa_6, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -291,7 +291,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/CLODSIRE}
-    - A Clodsire is lying in the throat of the cave, blocking half the passage. It does not intend to move.
+    - A Clodsire sprawls contentedly across half the Throat's damp passage like a mud-baked boulder. It blinks once with zero intention of moving.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C17_STATIC_2))'
@@ -321,7 +321,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 26, dir: down}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: errands
@@ -336,7 +336,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 06, dir: down}
+    graphic: {sprite: trainer_SUMP_BARON, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: errands
@@ -351,7 +351,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 11, dir: down}
+    graphic: {sprite: trainer_RUINMANIAC, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: errands

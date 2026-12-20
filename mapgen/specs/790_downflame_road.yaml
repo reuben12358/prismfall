@@ -247,7 +247,7 @@ events:
     - {script: 'pf_box_plaque(:c14_seq_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -352,7 +352,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands
@@ -368,7 +368,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_9_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
   story: errands
 - type: event
   name: ER Downflame Innkeeper
@@ -381,7 +381,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_14)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: NPC 06, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands

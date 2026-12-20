@@ -320,7 +320,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 27, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: errands
@@ -336,7 +336,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_5_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 08, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
   story: errands
 - type: event
   name: OA way in Spinners' Rise Fernhole
@@ -351,7 +351,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: optional_areas

@@ -1613,25 +1613,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Weaver: This Mawile got into the loom-house and wove its jaws into the warp threads. Took us an hour to free it.'
-    - 'Weaver: It looks sweet from the front. It is not sweet from the back. Will you take it?'
+    - 'Weaver: This Mawile wandered into the loom-house and chomped straight through twelve yards of indigo warp. Sweet face in front, bear trap behind.'
+    - 'Weaver: My shuttle''s still got tooth dents. Care to take a spirited little menace off the weaving floor?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C02_GIFT_1)
           then:
-          - 'Weaver: Keep it away from looms. And sleeves.'
+          - 'Weaver: Keep your cloak hem clear of the back jaws—it gets affectionate with its teeth.'
           - selfswitch: [A, true]
-      - ['Weaver: That''s all right. I''ll be here if you change your mind.']
+      - ['Weaver: Right then. Back to weaving with iron thimbles on both hands.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Weaver: The cloth comes off the frames whole now. Mostly.']
+  - commands: ['Weaver: The broadcloth comes off the frame unchewed now. Almost looks too polite.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1642,25 +1642,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Confectioner: This Milcery drifted in with the scent of sugar and refuses to leave. It smells like cream and it knows it.'
-    - 'Confectioner: I can''t sell sweets with it sitting on them. Take it somewhere it can grow up?'
+    - 'Confectioner: This Milcery drifted in off the Briarwick lane smelling like fresh cream and parked itself right on my meringue tray.'
+    - 'Confectioner: Customers keep trying to buy it by the ounce. Take the sweet little thing somewhere it can grow proper?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C02_GIFT_2)
           then:
-          - 'Confectioner: Give it a spin now and then. They like to twirl.'
+          - 'Confectioner: Give it a good twirl now and then—nothing cheers a Milcery up faster than a spin.'
           - selfswitch: [A, true]
-      - ['Confectioner: That''s all right. I''ll be here if you change your mind.']
+      - ['Confectioner: Ah, stay put then, little dollop. Just stop winking at the butter knives.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Confectioner: My shop smells like sugar again, not like Milcery.']
+  - commands: ['Confectioner: My counter smells of burnt sugar again, not whipped cream. Still catch myself humming to the trays.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1671,25 +1671,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Night Watchman: This Patrat stands sentry with me every night. Spots a fox at forty yards, never once fallen asleep.'
-    - 'Night Watchman: I''m retiring. It isn''t. Take it on your rounds?'
+    - 'Night Watchman: This Patrat''s walked the Briarwick night beat with me for four winters. Spots a stray thief at fifty paces and never blinks.'
+    - 'Night Watchman: My knees are retiring at month''s end, and it refuses to hang up the lantern. Give it a sharper watch?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C02_GIFT_3)
           then:
-          - 'Night Watchman: It''ll warn you before anything comes near. Trust it.'
+          - 'Night Watchman: When its tail goes stiff as a pike, don''t argue—look where it''s pointing.'
           - selfswitch: [A, true]
-      - ['Night Watchman: That''s all right. I''ll be here if you change your mind.']
+      - ['Night Watchman: No worries. One more quiet patrol won''t hurt either of us.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_THORNGUARD, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Night Watchman: I sleep at night now. Patrat would be disgusted.']
+  - commands: ['Night Watchman: Slept right through till sunrise for the first time in years. Patrat would''ve fined me for slacking.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_THORNGUARD, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1700,26 +1700,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Circus Hand: Our travelling show''s old Copperajah left this Egg behind when she retired. A Cufant Egg.'
-    - 'Circus Hand: She was a fine performer. Will you raise her calf?'
+    - 'Circus Hand: Our troupe''s grand old Copperajah laid this Cufant Egg the week before she hung up her brass bells. Finest performer on the circuit.'
+    - 'Circus Hand: A caravan life''s too bumpy for a newborn calf. Would you raise her little one right?'
     - choices: [Take the Egg., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C02_EGG_3)
           then:
-          - 'Circus Hand: Cufant are strong from the start. Treat it gently anyway.'
+          - 'Circus Hand: Cufant can lift a wagon wheel by lunch, so teach it gentle manners early!'
           - selfswitch: [A, true]
           else: ['Circus Hand: You''ve no room for it. Come back when you do.']
-      - ['Circus Hand: That''s all right. I''ll be here if you change your mind.']
+      - ['Circus Hand: No hard feelings—we''ll pad the velvet crate a bit thicker till you''re ready.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_JUGGLER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Circus Hand: The show''s on the road again. I told them about you.']
+  - commands: ['Circus Hand: The troupe rolled south at dawn. Told the ringmaster the calf landed in proper hands.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_JUGGLER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1733,7 +1733,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
@@ -1749,7 +1749,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_6_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 23, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
   story: errands
 - type: event
   name: ER Briarwick Pigeon-Fancier
@@ -1762,7 +1762,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_10)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_BIRDKEEPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands

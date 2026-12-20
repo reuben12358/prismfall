@@ -529,7 +529,7 @@ events:
     - {script: 'pf_box_plaque(:c15_log_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -544,7 +544,7 @@ events:
     - {script: 'pf_box(:c15_log_5, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -559,7 +559,7 @@ events:
     - {script: 'pf_box(:c15_log_5, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -574,7 +574,7 @@ events:
     - {script: 'pf_box(:c15_log_5, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -589,7 +589,7 @@ events:
     - {script: 'pf_box(:c15_log_5, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes

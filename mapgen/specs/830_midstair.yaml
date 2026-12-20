@@ -226,7 +226,7 @@ events:
     - {script: 'pf_box_plaque(:c16_lev_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -241,7 +241,7 @@ events:
     - {script: 'pf_box(:c16_lev_7, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -256,7 +256,7 @@ events:
     - {script: 'pf_box(:c16_lev_7, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -271,7 +271,7 @@ events:
     - {script: 'pf_box(:c16_lev_7, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -286,7 +286,7 @@ events:
     - {script: 'pf_box(:c16_lev_7, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -301,7 +301,7 @@ events:
     - {script: 'pf_box(:c16_lev_7, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -316,7 +316,7 @@ events:
     - {script: 'pf_box(:c16_lev_7, 5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -331,7 +331,7 @@ events:
     - {script: 'pf_box(:c16_lev_7, 6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes

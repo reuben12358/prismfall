@@ -252,25 +252,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Shepherd: My Sentret keeps lookout on my tail—sorry, on its own tail—while the flock grazes. Sharp eyes.'
-    - 'Shepherd: The flock''s gone to market. Sentret''s got nothing to watch. Would you take it?'
+    - 'Shepherd: My Sentret perches on its own tail like a lighthouse keeper while the ewes graze the Lea. Never lost a lamb on its watch.'
+    - 'Shepherd: The flock''s sold for the autumn fair, and it''s pacing the fence posts bored stiff. Take it on your trail?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C02_GIFT_6)
           then:
-          - 'Shepherd: It''ll stand on that tail and look out for you. Every time.'
+          - 'Shepherd: Give it a high ridge and it''ll map the whole valley for you before you lace your boots.'
           - selfswitch: [A, true]
-      - ['Shepherd: That''s all right. I''ll be here if you change your mind.']
+      - ['Shepherd: No bother. It can keep glaring at the crows a while longer.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Shepherd: No lookout now. The sheep are very smug about it.']
+  - commands: ['Shepherd: Nothing left to watch but thistles, and the crows know it. They''ve got positively cheekier.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -281,25 +281,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Herbalist: This Shroodle got into my poisons and painted my whole hut purple. Then it painted itself.'
-    - 'Herbalist: It''s bright and clever and a menace. Please take it away from my medicines.'
+    - 'Herbalist: This Shroodle uncorked my nightshade tincture and finger-painted my entire herb shack plum-violet. Even signed the porch in purple.'
+    - 'Herbalist: Brilliant little artist, catastrophic apothecary assistant. Please take it before it redecorates my kettle!'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C02_GIFT_7)
           then:
-          - 'Herbalist: Don''t let it near your bag. Seriously.'
+          - 'Herbalist: Check your satchel pockets—if your Poké Balls turn lilac, you''ll know who''s bored.'
           - selfswitch: [A, true]
-      - ['Herbalist: That''s all right. I''ll be here if you change your mind.']
+      - ['Herbalist: Oh dear. Better lock the elderberry jars tonight.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Herbalist: The hut''s still purple. I''ve decided I like it.']
+  - commands: ['Herbalist: Never did scrub the purple off the shutters. Folk say it''s the liveliest hut on the Lea now.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -310,26 +310,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Ranger: We pulled this Egg out of a Yungoos burrow the floods ruined. The mother didn''t come back for it.'
-    - 'Ranger: Will you carry it? It needs warmth and walking.'
+    - 'Ranger: Pulled this Yungoos Egg from a collapsed burrow after the Lea flooded. Waited two tides, but the pack moved on to higher ground.'
+    - 'Ranger: It needs a steady pair of hands and miles underfoot to hatch right. Can you carry it?'
     - choices: [Take the Egg., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C02_EGG_1)
           then:
-          - 'Ranger: Keep moving and it''ll hatch. They''re tough little things.'
+          - 'Ranger: Keep it warm and keep moving—those little scraps come out of the shell hungry for a trail.'
           - selfswitch: [A, true]
           else: ['Ranger: You''ve no room for it. Come back when you do.']
-      - ['Ranger: That''s all right. I''ll be here if you change your mind.']
+      - ['Ranger: Understood. I''ll keep it tucked inside my oilskin till another Ranger passes.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Ranger: That burrow''s dry again. Thank you for the Egg.']
+  - commands: ['Ranger: The meadow drains clean again. Glad that little Egg got a better start than a mudslide.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -343,7 +343,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
@@ -358,7 +358,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_PAINTER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
@@ -373,7 +373,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic: {sprite: trainer_LASS, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
@@ -390,7 +390,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas
@@ -407,7 +407,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas

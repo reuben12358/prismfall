@@ -329,25 +329,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Gantry Smuggler: My Tinkatink keeps hammering on the crates. Very loud. Very bad for smuggling.'
-    - 'Gantry Smuggler: A Pumpkaboo would light the gantry quietly. Trade me one?'
+    - 'Gantry Smuggler: My Tinkatink rivets my contraband crates at full volume—nothing ruins a midnight Skyreach drop like clanging! A Pumpkaboo glides quiet.'
+    - 'Gantry Smuggler: Got a Pumpkaboo? Trade it for this noisy little smith before the sky-watch hears us.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C11_TRADE_1)
           then:
-          - 'Gantry Smuggler: Tinkatink''s yours. It''ll hammer anything. Anything.'
+          - 'Gantry Smuggler: Quiet glow, zero clanging! Hide your steel gear—Tinkatink views scrap metal as art.'
           - selfswitch: [A, true]
-      - ['Gantry Smuggler: Then the whole city hears my business.']
+      - ['Gantry Smuggler: Shhh! Great, now it''s banging on the iron railing again.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 11, dir: down}
+    graphic: {sprite: trainer_BURGLAR, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
-  - commands: ['Gantry Smuggler: Pumpkaboo lights the way and doesn''t make a sound. Perfect.']
+  - commands: ['Gantry Smuggler: Pumpkaboo lights the lower gantries without a squeak. Best silent partner on the skyline.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 11, dir: down}
+    graphic: {sprite: trainer_BURGLAR, dir: down}
     cond: {self: A}
   story: event_wave
 raw: data/raw/326.npy

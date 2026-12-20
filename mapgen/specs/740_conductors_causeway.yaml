@@ -325,7 +325,7 @@ events:
     - {script: 'pf_box_plaque(:c12_seq_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -428,7 +428,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/GALVANTULA}
-    - A Galvantula is spinning a crackling web across the causeway rails, humming with current.
+    - A Galvantula strings a lattice of humming cobalt silk across the Causeway rails. Blue sparks snap along every strand as it turns to you.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C12_STATIC_3))'
@@ -458,7 +458,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_CRUSHGIRL, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands
@@ -473,7 +473,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_11)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 26, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands
@@ -488,7 +488,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_17)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands
@@ -505,7 +505,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_zenith, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: optional_areas

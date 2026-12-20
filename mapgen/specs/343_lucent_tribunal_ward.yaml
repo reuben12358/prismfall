@@ -316,7 +316,7 @@ events:
     - {script: 'pf_box_plaque(:c12_log_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -331,7 +331,7 @@ events:
     - {script: 'pf_box(:c12_log_5, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -346,7 +346,7 @@ events:
     - {script: 'pf_box(:c12_log_5, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -361,7 +361,7 @@ events:
     - {script: 'pf_box(:c12_log_5, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -373,25 +373,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Tribunal Clerk: This Vullaby has nested in the Tribunal''s dome. It keeps dropping bones on the judges.'
-    - 'Tribunal Clerk: The judges have ruled. It has to go. Will you take it?'
+    - 'Tribunal Clerk: This Vullaby built a nest in the Tribunal dome and keeps dropping bleached bone-scraps straight onto the wigs of the senior magistrates.'
+    - 'Tribunal Clerk: A unanimous writ of expulsion was signed at noon. Care to adopt a tiny rebel?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C12_GIFT_4)
           then:
-          - 'Tribunal Clerk: It''ll be a great Mandibuzz one day. Give it time.'
+          - 'Tribunal Clerk: Give her open skies and she''ll grow into a Mandibuzz no gavel could ever cow.'
           - selfswitch: [A, true]
-      - ['Tribunal Clerk: That''s all right. I''ll be here if you change your mind.']
+      - ['Tribunal Clerk: Then I shall fetch another umbrella for His Honour.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: down}
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
-  - commands: ['Tribunal Clerk: No more bones on the judges. They seem disappointed.']
+  - commands: ['Tribunal Clerk: The docket runs spotless now, though the junior clerks secretly miss watching the judges duck.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: down}
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -406,7 +406,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_1_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
   story: errands
 - type: event
   name: ER Tribunal Lamplighter
@@ -419,7 +419,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands
@@ -434,7 +434,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_12)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_WARDGUARD, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands

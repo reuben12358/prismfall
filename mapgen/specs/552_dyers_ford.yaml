@@ -382,25 +382,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Dye-Ford Washer: This Rellor keeps rolling indigo mud into balls and leaving them on my drying cloths.'
-    - 'Dye-Ford Washer: It''s patient work, rolling mud. It wants a bigger ball to push. Take it on your road?'
+    - 'Dye-Ford Washer: This Rellor keeps kneading our best indigo silt into tidy little spheres and stacking them on the drying sheets.'
+    - 'Dye-Ford Washer: That kind of patience deserves a grander road than a dye-trough. Will you take the little roller with you?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C02_GIFT_5)
           then:
-          - 'Dye-Ford Washer: Let it roll. One day it''ll roll something far bigger than mud.'
+          - 'Dye-Ford Washer: Never rush it while it''s rolling. One day that clay ball''s going to hold something extraordinary.'
           - selfswitch: [A, true]
-      - ['Dye-Ford Washer: That''s all right. I''ll be here if you change your mind.']
+      - ['Dye-Ford Washer: Fair enough—guess I''m rinsing indigo fingerprints off the linen again.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Dye-Ford Washer: Clean cloths at last. And not one mud ball.']
+  - commands: ['Dye-Ford Washer: Sheets dry spotless now, and nobody leaves little blue marbles lined up by my door.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -411,25 +411,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Ford Painter: My Spinda''s spots are the reason I started painting. I''ve painted it a hundred times. Now I want to paint a Caterpie.'
-    - 'Ford Painter: Bring me a Caterpie and Spinda''s yours. No two Spinda are the same, you know—this one''s unique.'
+    - 'Ford Painter: My Spinda''s spots taught me everything I know about brushwork, but after a hundred portraits my eyes are spinning. I''m dying to paint a Caterpie.'
+    - 'Ford Painter: Bring me a Caterpie and this one-of-a-kind Spinda is yours!'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C02_TRADE_2)
           then:
-          - 'Ford Painter: Look after Spinda. It doesn''t walk straight, but it gets where it''s going.'
+          - 'Ford Painter: Look at that crisp leaf-green! Take good care of Spinda—it zigzags, sure, but it always lands on its feet.'
           - selfswitch: [A, true]
-      - ['Ford Painter: Another time. Spinda will wobble about until then.']
+      - ['Ford Painter: Fair enough. Portrait number one hundred and one it is.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: down}
+    graphic: {sprite: trainer_PAINTER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Ford Painter: I''ve painted Caterpie forty times now. Spinda was harder.']
+  - commands: ['Ford Painter: Forty Caterpie sketches in and not a single dizzy spell. Still miss Spinda''s wobbling critique, though.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: down}
+    graphic: {sprite: trainer_PAINTER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -440,26 +440,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Ferryhand: A Buizel Egg washed up in the ford, wrapped in weed. We kept it warm by the stove.'
-    - 'Ferryhand: It''ll want water when it hatches. Will you take it to the sea?'
+    - 'Ferryhand: Fished a Buizel Egg out of the ford reeds wrapped tight in river-moss. Been warming it by the ferry stove since dawn.'
+    - 'Ferryhand: Once it cracks, a muddy ford won''t hold it—it''ll want open water. Care to take it sea-ward?'
     - choices: [Take the Egg., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C02_EGG_2)
           then:
-          - 'Ferryhand: Let it swim as soon as it can. It''ll love you for it.'
+          - 'Ferryhand: First clear pool you pass after it hatches, let it dive. You''ll never see a prouder splash.'
           - selfswitch: [A, true]
           else: ['Ferryhand: You''ve no room for it. Come back when you do.']
-      - ['Ferryhand: That''s all right. I''ll be here if you change your mind.']
+      - ['Ferryhand: All right—back beside the kettle it goes for another watch.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Ferryhand: The stove''s empty. I check it out of habit.']
+  - commands: ['Ferryhand: Still glance at the stove fender every morning expecting a speckled shell to wobble back.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -474,7 +474,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_1_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 23, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
   story: errands
 - type: event
   name: ER Ford Healer
@@ -487,7 +487,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
@@ -502,7 +502,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
@@ -519,7 +519,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas
@@ -536,7 +536,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas

@@ -223,7 +223,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/SUNFLORA}
-    - A Sunflora is basking in a shaft of light in the tunnel, turning its face to follow it.
+    - A Sunflora basks motionless in a lone skylight shaft inside the humming tunnel, petals tilted upward like a stubborn summer memory.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C05_STATIC_2))'
@@ -255,7 +255,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: optional_areas
@@ -272,7 +272,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: optional_areas

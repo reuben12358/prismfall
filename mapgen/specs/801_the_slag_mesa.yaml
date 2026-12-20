@@ -350,7 +350,7 @@ events:
     - {script: 'pf_box_plaque(:c15_swa_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -365,7 +365,7 @@ events:
     - {script: 'pf_box(:c15_swa_6, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -380,7 +380,7 @@ events:
     - {script: 'pf_box(:c15_swa_6, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -395,7 +395,7 @@ events:
     - {script: 'pf_box(:c15_swa_6, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -410,7 +410,7 @@ events:
     - {script: 'pf_box(:c15_swa_6, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -423,7 +423,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/SINISTCHA}
-    - A Sinistcha is sitting in a cracked teacup on the mesa, steaming gently.
+    - A Sinistcha sits poised inside a hairline-cracked bowl atop the Slag Mesa, emerald vapour curling up in a deceptive, inviting swirl.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C15_STATIC_2))'
@@ -450,25 +450,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Slag Mesa Prospector: My Azurill keeps bouncing off into the slag pits. A Wiglett would stay buried and safe.'
-    - 'Slag Mesa Prospector: Trade me a Wiglett for Azurill?'
+    - 'Slag Mesa Prospector: My Azurill keeps bouncing straight toward the Slag Mesa cinder-pits like a reckless rubber ball. A Wiglett would stay safely tucked underground.'
+    - 'Slag Mesa Prospector: Got a Wiglett? Swap it for this bouncy Azurill before my heart gives out!'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C15_TRADE_1)
           then:
-          - 'Slag Mesa Prospector: Azurill''s yours. Keep it away from pits.'
+          - 'Slag Mesa Prospector: Safe and snug in the grit! Keep Azurill on level ground—it loves a downhill bounce.'
           - selfswitch: [A, true]
-      - ['Slag Mesa Prospector: Then I keep fishing Azurill out of the slag.']
+      - ['Slag Mesa Prospector: Great—time to tie a tether to my belt again.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
-  - commands: ['Slag Mesa Prospector: Wiglett stays buried. I can finally relax.']
+  - commands: ['Slag Mesa Prospector: Wiglett pops up to check the weather and ducks right back under. My nerves finally healed!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -482,7 +482,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands
@@ -497,7 +497,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands
@@ -512,7 +512,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 08, dir: down}
+    graphic: {sprite: trainer_COOLTRAINER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands
@@ -528,7 +528,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_8_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_WELL_KEEPER, dir: down}
   story: errands
 - type: event
   name: OA way in Slag Mesa Burrow
@@ -543,7 +543,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: optional_areas
@@ -560,7 +560,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: optional_areas
@@ -577,7 +577,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: optional_areas
@@ -594,7 +594,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: optional_areas

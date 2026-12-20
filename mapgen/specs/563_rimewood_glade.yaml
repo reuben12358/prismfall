@@ -93,7 +93,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 27, dir: down}
+    graphic: {sprite: trainer_POKEMONRANGER_F, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: errands
@@ -108,7 +108,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_10)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 23, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: errands

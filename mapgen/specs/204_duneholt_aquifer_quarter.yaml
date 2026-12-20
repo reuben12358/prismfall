@@ -2008,7 +2008,7 @@ events:
     - {script: 'pf_box_plaque(:c05_dia_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: puzzle_boxes
@@ -2023,7 +2023,7 @@ events:
     - {script: 'pf_box(:c05_dia_2, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: puzzle_boxes
@@ -2038,7 +2038,7 @@ events:
     - {script: 'pf_box(:c05_dia_2, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: puzzle_boxes
@@ -2053,7 +2053,7 @@ events:
     - {script: 'pf_box(:c05_dia_2, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: puzzle_boxes
@@ -2068,7 +2068,7 @@ events:
     - {script: 'pf_box(:c05_dia_2, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: puzzle_boxes
@@ -2080,25 +2080,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Aquifer Digger: This Sandshrew keeps digging into the aquifer channels and flooding the quarter.'
-    - 'Aquifer Digger: We''ve given up fixing the walls. Take it somewhere drier?'
+    - 'Aquifer Digger: This Sandshrew keeps burrowing straight through the Aquifer Quarter''s mortar and turning our side-alleys into surprise wading pools.'
+    - 'Aquifer Digger: We''re out of lime plaster and patience. Take this enthusiastic digger somewhere with sand to spare?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C05_GIFT_1)
           then:
-          - 'Aquifer Digger: Let it dig in sand, not walls.'
+          - 'Aquifer Digger: Point it at dunes, not cistern walls—it takes pride in a clean tunnel.'
           - selfswitch: [A, true]
-      - ['Aquifer Digger: That''s all right. I''ll be here if you change your mind.']
+      - ['Aquifer Digger: Splendid. Somebody hand me another bucket before the cellar floats away.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 01, dir: down}
+    graphic: {sprite: trainer_WELL_KEEPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
-  - commands: ['Aquifer Digger: The channels hold now. The walls thank you.']
+  - commands: ['Aquifer Digger: Not a single leak in the east channel all week. My masonry finally dried.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 01, dir: down}
+    graphic: {sprite: trainer_WELL_KEEPER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -2112,7 +2112,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C05_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: errands
@@ -2127,7 +2127,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C05_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_WELL_KEEPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: errands

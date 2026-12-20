@@ -2239,25 +2239,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Ferry Porter: This Dunsparce came over on the last ferry in a crate of turnips. Nobody''s claimed it, and it''s eaten half the turnips.'
-    - 'Ferry Porter: It''s harmless, just stubborn. Will you give it a proper home?'
+    - 'Ferry Porter: This Dunsparce came off the morning packet inside a crate of turnips. Ate half the cargo and blinked at the harbourmaster like he owed it rent.'
+    - 'Ferry Porter: Nobody''s claimed it, and my knees can''t chase it under the pilings. Want a stubborn little stowaway?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C01_GIFT_4)
           then:
-          - 'Ferry Porter: It digs when it''s bored. Keep it busy.'
+          - 'Ferry Porter: When it gets bored it tunnels straight down—keep it moving or you''ll lose your camp-stool.'
           - selfswitch: [A, true]
-      - ['Ferry Porter: That''s all right. I''ll be here if you change your mind.']
+      - ['Ferry Porter: All right then. Somebody tell the grocer his turnips are down to a dozen.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
-  - commands: ['Ferry Porter: The turnip crates come in whole now. I almost miss the bite marks.']
+  - commands: ['Ferry Porter: Crates come off the ferry untouched now. Funny how much I miss those tidy little tooth marks.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -2268,25 +2268,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Dockside Busker: My Glameow keeps scratching the strings of my lute. I''d rather have an Illumise—it''d dance to the music instead of attacking it.'
-    - 'Dockside Busker: Got an Illumise? I''ll trade you my Glameow for it.'
+    - 'Dockside Busker: My Glameow thinks my lute strings are fishing wire—snap, snap, right in the middle of a sea shanty. An Illumise would actually dance to the
+      beat.'
+    - 'Dockside Busker: Got an Illumise to spare? I''ll trade you this diva of a Glameow straight up.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C01_TRADE_1)
           then:
-          - 'Dockside Busker: Look at her dance! Your Glameow''s all yours. She bites when she''s bored—don''t let her get bored.'
+          - 'Dockside Busker: Oh, look at that glow—now THAT''S a stage partner! Keep Glameow entertained or she''ll shred your laces.'
           - selfswitch: [A, true]
-      - ['Dockside Busker: Fair enough. My lute''s got a few strings left.']
+      - ['Dockside Busker: No hard feelings. I''ve still got three strings left and a very thick thumb.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 09, dir: down}
+    graphic: {sprite: trainer_CANTOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
-  - commands: ['Dockside Busker: Every song has a light show now. Business is up.']
+  - commands: ['Dockside Busker: Illumise turns every dockside ballad into a lantern show. My hat''s never jingled this loud!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 09, dir: down}
+    graphic: {sprite: trainer_CANTOR, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -2300,7 +2301,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 27, dir: down}
+    graphic: {sprite: trainer_LADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands

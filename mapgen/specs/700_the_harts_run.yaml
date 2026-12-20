@@ -295,7 +295,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/ARAQUANID}
-    - An Araquanid sits under a frozen bubble of water at the edge of the run, peering out at you.
+    - An Araquanid rests beneath a frost-rimmed water dome beside the trail. Cool, unblinking eyes track your breath steaming in the air.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C10_STATIC_2))'
@@ -327,7 +327,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: optional_areas
@@ -344,7 +344,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: optional_areas

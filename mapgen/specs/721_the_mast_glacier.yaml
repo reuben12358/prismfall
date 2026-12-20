@@ -254,7 +254,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/OMASTAR}
-    - An Omastar is frozen half into the glacier wall, tentacles moving slowly in the cold.
+    - An Omastar juts half-free from the blue Mast Glacier face, coiled shell rimed with frost. Its pale tentacles uncurl slowly toward you.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C11_STATIC_1))'

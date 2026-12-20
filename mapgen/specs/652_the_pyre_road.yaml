@@ -1152,7 +1152,7 @@ events:
     - {script: 'pf_box_plaque(:c07_seq_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -1242,7 +1242,7 @@ events:
     - {script: 'pf_box_plaque(:c07_swa_13)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -1257,7 +1257,7 @@ events:
     - {script: 'pf_box(:c07_swa_13, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -1272,7 +1272,7 @@ events:
     - {script: 'pf_box(:c07_swa_13, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -1287,7 +1287,7 @@ events:
     - {script: 'pf_box(:c07_swa_13, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -1302,7 +1302,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C07_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 21, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: errands

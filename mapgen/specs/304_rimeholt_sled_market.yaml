@@ -375,25 +375,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Sled Market Fossil Seller: Nobody buys fossils in Rimeholt. This one hatched—revived—whatever it did, it''s a Kabuto now.'
-    - 'Sled Market Fossil Seller: I can''t feed it. Will you take it?'
+    - 'Sled Market Fossil Seller: Nobody on Sled Market wants old fossils—then this dome cracked open beside my charcoal brazier and out scuttled a live Kabuto!'
+    - 'Sled Market Fossil Seller: I sell pine runners, not prehistoric sea-crabs. Please give this ancient stowaway a real Trainer?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C10_GIFT_3)
           then:
-          - 'Sled Market Fossil Seller: It''s older than the city. Treat it well.'
+          - 'Sled Market Fossil Seller: Those shell-eyes have watched older oceans than ours—treat it with proper respect.'
           - selfswitch: [A, true]
-      - ['Sled Market Fossil Seller: That''s all right. I''ll be here if you change your mind.']
+      - ['Sled Market Fossil Seller: Great. Anybody know what an extinct crab eats for supper?']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: down}
+    graphic: {sprite: trainer_SIDE_CARTER, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
-  - commands: ['Sled Market Fossil Seller: I sell sleds now. Sleds don''t wake up.']
+  - commands: ['Sled Market Fossil Seller: Sticking strictly to hickory sleds from now on. Hickory never wakes up and clicks at you.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: down}
+    graphic: {sprite: trainer_SIDE_CARTER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -408,7 +408,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_3_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_SIDE_CARTER, dir: down}
   story: errands
 - type: event
   name: ER Sled Market Racer
@@ -422,5 +422,5 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_8_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 16, dir: down}
+    graphic: {sprite: trainer_ISENMAR_TRENCHER, dir: down}
   story: errands

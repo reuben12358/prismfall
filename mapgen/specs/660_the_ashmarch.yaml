@@ -1004,7 +1004,7 @@ events:
     - {script: 'pf_box_plaque(:c08_log_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -1019,7 +1019,7 @@ events:
     - {script: 'pf_box(:c08_log_5, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -1034,7 +1034,7 @@ events:
     - {script: 'pf_box(:c08_log_5, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -1049,7 +1049,7 @@ events:
     - {script: 'pf_box(:c08_log_5, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -1062,7 +1062,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/SIRFETCHD}
-    - A Sirfetch'd stands on the ash road with its leek raised like a lance. It's waiting for a worthy challenger.
+    - A Sirfetch'd stands straight-backed on the Ashmarch road, leek tilted like a cavalry lance. Its fierce gaze measures your resolve.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C08_STATIC_4))'
@@ -1094,7 +1094,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ashkaar, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: optional_areas

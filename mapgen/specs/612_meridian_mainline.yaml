@@ -611,7 +611,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/CLAYDOL}
-    - A Claydol is floating beside the mainline track, spinning slowly, every eye on you at once.
+    - A Claydol hovers beside the iron mainline rails in slow, hypnotic rotation. Every ringed eye around its clay crown opens onto you.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C05_STATIC_3))'

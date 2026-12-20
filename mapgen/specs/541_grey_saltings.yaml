@@ -744,7 +744,7 @@ events:
     - {script: 'pf_box_plaque(:c02_tog_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: puzzle_boxes
@@ -816,25 +816,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Salt-Rake: The Rattata on these saltings are tough little things. This one''s been living in my rake-shed since winter.'
-    - 'Salt-Rake: It''s too clever to stay a shed rat. Take it.'
+    - 'Salt-Rake: Saltings Rattata are forged out of brine and stubbornness. This lad''s held my rake-shed against three coastal gales without flinching.'
+    - 'Salt-Rake: Too sharp a scrapper to spend its life guarding wooden tines. Want it watching your flank?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C02_GIFT_4)
           then:
-          - 'Salt-Rake: It''ll bite anything that bites you. Good lad.'
+          - 'Salt-Rake: Don''t let the size fool you—it''ll chew through a ship''s hawser if you give it the nod.'
           - selfswitch: [A, true]
-      - ['Salt-Rake: That''s all right. I''ll be here if you change your mind.']
+      - ['Salt-Rake: Suit yourself. Shed''s safer with it in the rafters anyway.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Salt-Rake: The shed''s tidier. I''ll not say quieter.']
+  - commands: ['Salt-Rake: The rakes are straight and the salt-bags untouched, though the shed feels mighty dull without its chatter.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -845,25 +845,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Saltings Forager: My Skwovet hoards every berry I pick before I can sell any. A Phantump would be quieter company in the fog.'
-    - 'Saltings Forager: Have you a Phantump? I''d trade Skwovet for it.'
+    - 'Saltings Forager: My Skwovet stuffs my whole morning berry haul into its cheeks before I even reach the road. A Phantump would at least keep quiet in the fog.'
+    - 'Saltings Forager: Got a Phantump on you? I''ll gladly swap you this bottomless Skwovet.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C02_TRADE_1)
           then:
-          - 'Saltings Forager: Skwovet''s yours. Check your pockets now and then. Berries go missing.'
+          - 'Saltings Forager: Oh, bless that gentle little lantern-wood! Watch your snack pouch—Skwovet''s already eyeing it.'
           - selfswitch: [A, true]
-      - ['Saltings Forager: No matter. I''ll keep losing berries.']
+      - ['Saltings Forager: Another basket of berries sacrificed to those cheeks, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 26, dir: down}
+    graphic: {sprite: trainer_PICNICKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Saltings Forager: Phantump keeps me company in the fog. Very quiet. Very nice.']
+  - commands: ['Saltings Forager: Phantump drifts beside me through the salt-fog like a soft lantern. Best trade I''ve made all year.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 26, dir: down}
+    graphic: {sprite: trainer_PICNICKER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -874,25 +874,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Wool-Carder: My Wooloo makes the softest wool on the saltings, but she won''t sit still for the shears.'
-    - 'Wool-Carder: A Doduo, now—two heads to keep watch while I card. Trade me a Doduo for Wooloo?'
+    - 'Wool-Carder: My Wooloo grows prime Saltings fleece, except shearing day is a wrestling match. A Doduo would keep two eyes on my drying racks.'
+    - 'Wool-Carder: Trade me a Doduo and this bouncy Wooloo is all yours?'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C02_TRADE_3)
           then:
-          - 'Wool-Carder: Wooloo''s yours. Shear her in spring and she''ll thank you.'
+          - 'Wool-Carder: Two pairs of sharp eyes at last! Give Wooloo a good trim in spring—she''ll strut like royalty.'
           - selfswitch: [A, true]
-      - ['Wool-Carder: That''s all right. Wooloo and I will keep wrestling.']
+      - ['Wool-Carder: Back to chasing a runaway cloud of wool across the marsh, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Wool-Carder: Doduo keeps an eye out both ways. Very handy.']
+  - commands: ['Wool-Carder: Doduo watches both ends of the lane at once. Not a single gull dares touch my wool racks.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -906,7 +906,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 04, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
@@ -921,7 +921,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic: {sprite: trainer_SIDE_CARTER, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
@@ -936,7 +936,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C02_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 27, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
@@ -953,7 +953,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas
@@ -970,7 +970,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas

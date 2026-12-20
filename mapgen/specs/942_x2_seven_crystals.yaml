@@ -19,8 +19,8 @@ events:
   name: Crystal Hollow Plaque
   at: [9, 17]
   post: false
-  text: THE SEVEN CRYSTALS (X2) — Touching a crystal shifts it and its chained neighbors (Red -> Green -> Blue -> Red). Green Gate g2 opens while Crystal 2 is GREEN;
-    Blue Gate g1 opens while Crystal 4 is BLUE. Match all seven!
+  text: THE SEVEN CRYSTALS (X2) — Touching a crystal shifts it and its chained neighbors (Red -> Green -> Blue -> Red). Green Gate g2 opens while Crystal
+    2 is GREEN; Blue Gate g1 opens while Crystal 4 is BLUE. Match all seven!
 - type: event
   name: Crystal Reset Plinth
   at: [13, 17]
@@ -28,10 +28,11 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = st[:x2] = [1, 0, 0, 0, 2, 1, 2]\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942,\
-        \ eid, \"A\"]] = (c[3] == 2) if nm.start_with?(\"Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\"\
-        )\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length == 1) if nm == \"Crystal Seal\"\nend\n$game_map.need_refresh = true\npbSEPlay(\"Anim/HealBell\"\
-        , 80, 95) rescue nil\npbMessage(_INTL(\"All seven crystals reset: 1:G 2:R 3:R 4:R 5:B 6:G 7:B.\"))"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = st[:x2] = [1, 0, 0, 0, 2, 1, 2]\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n \
+        \ $game_self_switches[[942, eid, \"A\"]] = (c[3] == 2) if nm.start_with?(\"Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] ==\
+        \ 1) if nm.start_with?(\"Green Gate g2\")\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length == 1) if nm.start_with?(\"Crystal Seal\")\n\
+        end\n$game_map.need_refresh = true\npbSEPlay(\"Anim/HealBell\", 80, 95) rescue nil\npbMessage(_INTL(\"All seven crystals reset: 1:G 2:R 3:R 4:R\
+        \ 5:B 6:G 7:B.\"))"}
     graphic: {sprite: Object rock, dir: down}
 - type: event
   name: Green Gate g2_5
@@ -94,7 +95,22 @@ events:
     through: true
     commands: []
 - type: event
-  name: Crystal Seal
+  name: Crystal Seal_10
+  at: [10, 9]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])
+
+        pbMessage(_INTL("The Prismatic Seal holds until all seven crystals shine the exact same color!"))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Crystal Seal_11
   at: [11, 9]
   pages:
   - graphic: {sprite: Object boulder, dir: down}
@@ -115,12 +131,13 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[0,1,3].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"]] = (c[3] == 2) if nm.start_with?(\"\
-        Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\")\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length\
-        \ == 1) if nm == \"Crystal Seal\"\nend\n$game_map.need_refresh = true\ncols = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\"\
-        \ }.join(\"  \")\npbMessage(_INTL(\"Crystal 1 chimed (chained to 2, 4)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north\
-        \ Prismatic Seal shatters open!\")) if c.uniq.length == 1"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[0,1,3].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"\
+        Anim/HealBell\", 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"\
+        ]] = (c[3] == 2) if nm.start_with?(\"Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\"\
+        )\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length == 1) if nm.start_with?(\"Crystal Seal\")\nend\n$game_map.need_refresh = true\ncols\
+        \ = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\" }.join(\"  \")\npbMessage(_INTL(\"Crystal 1 chimed (chained\
+        \ to 2, 4)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north Prismatic Seal shatters open!\")) if c.uniq.length\
+        \ == 1"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Crystal 2
@@ -129,12 +146,13 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[1,0,2].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"]] = (c[3] == 2) if nm.start_with?(\"\
-        Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\")\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length\
-        \ == 1) if nm == \"Crystal Seal\"\nend\n$game_map.need_refresh = true\ncols = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\"\
-        \ }.join(\"  \")\npbMessage(_INTL(\"Crystal 2 chimed (chained to 1, 3)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north\
-        \ Prismatic Seal shatters open!\")) if c.uniq.length == 1"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[1,0,2].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"\
+        Anim/HealBell\", 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"\
+        ]] = (c[3] == 2) if nm.start_with?(\"Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\"\
+        )\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length == 1) if nm.start_with?(\"Crystal Seal\")\nend\n$game_map.need_refresh = true\ncols\
+        \ = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\" }.join(\"  \")\npbMessage(_INTL(\"Crystal 2 chimed (chained\
+        \ to 1, 3)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north Prismatic Seal shatters open!\")) if c.uniq.length\
+        \ == 1"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Crystal 3
@@ -143,12 +161,13 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[2,1,5].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"]] = (c[3] == 2) if nm.start_with?(\"\
-        Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\")\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length\
-        \ == 1) if nm == \"Crystal Seal\"\nend\n$game_map.need_refresh = true\ncols = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\"\
-        \ }.join(\"  \")\npbMessage(_INTL(\"Crystal 3 chimed (chained to 2, 6)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north\
-        \ Prismatic Seal shatters open!\")) if c.uniq.length == 1"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[2,1,5].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"\
+        Anim/HealBell\", 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"\
+        ]] = (c[3] == 2) if nm.start_with?(\"Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\"\
+        )\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length == 1) if nm.start_with?(\"Crystal Seal\")\nend\n$game_map.need_refresh = true\ncols\
+        \ = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\" }.join(\"  \")\npbMessage(_INTL(\"Crystal 3 chimed (chained\
+        \ to 2, 6)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north Prismatic Seal shatters open!\")) if c.uniq.length\
+        \ == 1"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Crystal 4
@@ -157,12 +176,13 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[3,0,4,6].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"]] = (c[3] == 2) if nm.start_with?(\"\
-        Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\")\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length\
-        \ == 1) if nm == \"Crystal Seal\"\nend\n$game_map.need_refresh = true\ncols = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\"\
-        \ }.join(\"  \")\npbMessage(_INTL(\"Crystal 4 chimed (chained to 1, 5, 7)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The\
-        \ north Prismatic Seal shatters open!\")) if c.uniq.length == 1"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[3,0,4,6].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"\
+        Anim/HealBell\", 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"\
+        ]] = (c[3] == 2) if nm.start_with?(\"Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\"\
+        )\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length == 1) if nm.start_with?(\"Crystal Seal\")\nend\n$game_map.need_refresh = true\ncols\
+        \ = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\" }.join(\"  \")\npbMessage(_INTL(\"Crystal 4 chimed (chained\
+        \ to 1, 5, 7)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north Prismatic Seal shatters open!\")) if c.uniq.length\
+        \ == 1"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Crystal 5
@@ -171,12 +191,13 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[4,3].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"]] = (c[3] == 2) if nm.start_with?(\"\
-        Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\")\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length\
-        \ == 1) if nm == \"Crystal Seal\"\nend\n$game_map.need_refresh = true\ncols = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\"\
-        \ }.join(\"  \")\npbMessage(_INTL(\"Crystal 5 chimed (chained to 4)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north\
-        \ Prismatic Seal shatters open!\")) if c.uniq.length == 1"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[4,3].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"\
+        Anim/HealBell\", 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"\
+        ]] = (c[3] == 2) if nm.start_with?(\"Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\"\
+        )\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length == 1) if nm.start_with?(\"Crystal Seal\")\nend\n$game_map.need_refresh = true\ncols\
+        \ = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\" }.join(\"  \")\npbMessage(_INTL(\"Crystal 5 chimed (chained\
+        \ to 4)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north Prismatic Seal shatters open!\")) if c.uniq.length\
+        \ == 1"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Crystal 6
@@ -185,12 +206,13 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[5,2,6].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"]] = (c[3] == 2) if nm.start_with?(\"\
-        Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\")\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length\
-        \ == 1) if nm == \"Crystal Seal\"\nend\n$game_map.need_refresh = true\ncols = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\"\
-        \ }.join(\"  \")\npbMessage(_INTL(\"Crystal 6 chimed (chained to 3, 7)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north\
-        \ Prismatic Seal shatters open!\")) if c.uniq.length == 1"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[5,2,6].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"\
+        Anim/HealBell\", 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"\
+        ]] = (c[3] == 2) if nm.start_with?(\"Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\"\
+        )\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length == 1) if nm.start_with?(\"Crystal Seal\")\nend\n$game_map.need_refresh = true\ncols\
+        \ = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\" }.join(\"  \")\npbMessage(_INTL(\"Crystal 6 chimed (chained\
+        \ to 3, 7)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north Prismatic Seal shatters open!\")) if c.uniq.length\
+        \ == 1"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Crystal 7
@@ -199,12 +221,13 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[6,3,5].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"]] = (c[3] == 2) if nm.start_with?(\"\
-        Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\")\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length\
-        \ == 1) if nm == \"Crystal Seal\"\nend\n$game_map.need_refresh = true\ncols = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\"\
-        \ }.join(\"  \")\npbMessage(_INTL(\"Crystal 7 chimed (chained to 4, 6)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north\
-        \ Prismatic Seal shatters open!\")) if c.uniq.length == 1"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\n[6,3,5].each { |idx| c[idx] = (c[idx] + 1) % 3 }\npbSEPlay(\"\
+        Anim/HealBell\", 85, 100 + c[0] * 10) rescue nil\n$game_map.events.each do |eid, ev|\n  nm = ev.name.to_s\n  $game_self_switches[[942, eid, \"A\"\
+        ]] = (c[3] == 2) if nm.start_with?(\"Blue Gate g1\")\n  $game_self_switches[[942, eid, \"A\"]] = (c[1] == 1) if nm.start_with?(\"Green Gate g2\"\
+        )\n  $game_self_switches[[942, eid, \"A\"]] = (c.uniq.length == 1) if nm.start_with?(\"Crystal Seal\")\nend\n$game_map.need_refresh = true\ncols\
+        \ = [\"Red\", \"Green\", \"Blue\"]\nline = (0..6).map { |i| \"#{i+1}:#{cols[c[i]][0]}\" }.join(\"  \")\npbMessage(_INTL(\"Crystal 7 chimed (chained\
+        \ to 4, 6)!\\n{1}\", line))\npbMessage(_INTL(\"All seven crystals resonate in one color! The north Prismatic Seal shatters open!\")) if c.uniq.length\
+        \ == 1"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: X2 Crystal Chest (4 Mints)
@@ -213,108 +236,8 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\nif pfm?(:x2_seven_crystals_done)\n  pbMessage(_INTL(\"The crystal\
-        \ chest is empty — you already claimed the four Nature Mints.\"))\nelsif c.uniq.length == 1\n  pbSEPlay(\"Mining found all\", 90, 105) rescue nil\n  pbReceiveItem(:ADAMANTMINT);\
-        \ pbReceiveItem(:MODESTMINT); pbReceiveItem(:JOLLYMINT); pbReceiveItem(:TIMIDMINT)\n  pfm_set(:x2_seven_crystals_done)\nelse\n  pbMessage(_INTL(\"Match all\
-        \ seven crystals to open this chest.\"))\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); c = (st[:x2] ||= [1, 0, 0, 0, 2, 1, 2])\nif pfm?(:x2_seven_crystals_done)\n  pbMessage(_INTL(\"\
+        The crystal chest is empty — you already claimed the four Nature Mints.\"))\nelsif c.uniq.length == 1\n  pbSEPlay(\"Mining found all\", 90, 105)\
+        \ rescue nil\n  pbReceiveItem(:ADAMANTMINT); pbReceiveItem(:MODESTMINT); pbReceiveItem(:JOLLYMINT); pbReceiveItem(:TIMIDMINT)\n  pfm_set(:x2_seven_crystals_done)\n\
+        else\n  pbMessage(_INTL(\"Match all seven crystals to open this chest.\"))\nend"}
     graphic: {sprite: Object ball, dir: down}
-- type: event
-  name: Crystal outcrop 4_9
-  at: [4, 9]
-  pages:
-  - commands:
-    - {script: 'pbMessage(_INTL("A crystal outcrop, too sharp to squeeze past."))'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Object rock, dir: down}
-  story: extra_rooms
-- type: event
-  name: Crystal outcrop 7_9
-  at: [7, 9]
-  pages:
-  - commands:
-    - {script: 'pbMessage(_INTL("A crystal outcrop, too sharp to squeeze past."))'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Object rock, dir: down}
-  story: extra_rooms
-- type: event
-  name: Crystal outcrop 9_9
-  at: [9, 9]
-  pages:
-  - commands:
-    - {script: 'pbMessage(_INTL("A crystal outcrop, too sharp to squeeze past."))'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Object rock, dir: down}
-  story: extra_rooms
-- type: event
-  name: Crystal outcrop 10_9
-  at: [10, 9]
-  pages:
-  - commands:
-    - {script: 'pbMessage(_INTL("A crystal outcrop, too sharp to squeeze past."))'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Object rock, dir: down}
-  story: extra_rooms
-- type: event
-  name: Crystal outcrop 12_9
-  at: [12, 9]
-  pages:
-  - commands:
-    - {script: 'pbMessage(_INTL("A crystal outcrop, too sharp to squeeze past."))'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Object rock, dir: down}
-  story: extra_rooms
-- type: event
-  name: Crystal outcrop 13_9
-  at: [13, 9]
-  pages:
-  - commands:
-    - {script: 'pbMessage(_INTL("A crystal outcrop, too sharp to squeeze past."))'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Object rock, dir: down}
-  story: extra_rooms
-- type: event
-  name: Crystal outcrop 14_7
-  at: [14, 7]
-  pages:
-  - commands:
-    - {script: 'pbMessage(_INTL("A crystal outcrop, too sharp to squeeze past."))'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Object rock, dir: down}
-  story: extra_rooms
-- type: event
-  name: Crystal outcrop 14_8
-  at: [14, 8]
-  pages:
-  - commands:
-    - {script: 'pbMessage(_INTL("A crystal outcrop, too sharp to squeeze past."))'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Object rock, dir: down}
-  story: extra_rooms
-- type: event
-  name: Crystal outcrop 17_9
-  at: [17, 9]
-  pages:
-  - commands:
-    - {script: 'pbMessage(_INTL("A crystal outcrop, too sharp to squeeze past."))'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Object rock, dir: down}
-  story: extra_rooms
-- type: event
-  name: Crystal outcrop 18_9
-  at: [18, 9]
-  pages:
-  - commands:
-    - {script: 'pbMessage(_INTL("A crystal outcrop, too sharp to squeeze past."))'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Object rock, dir: down}
-  story: extra_rooms

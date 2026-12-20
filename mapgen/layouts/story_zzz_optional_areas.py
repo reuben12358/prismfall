@@ -40,7 +40,7 @@ def way_in(a):
           '  end\n'
           'end' % (a['name'].replace('"', "'"), LOOK[king], a['id'], ax, ay))
     return ev('OA way in %s' % a['name'], a['door'], page([]),
-              page([S(rb)], 'Object rock', 'down', cond={'var': ['STORY_CHAPTER', a['chapter']]}))
+              page([S(rb)], 'pf_oa_' + king.lower(), 'down', cond={'var': ['STORY_CHAPTER', a['chapter']]}))
 
 
 def stale():

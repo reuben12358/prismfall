@@ -985,7 +985,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/DRIFBLIM}
-    - A Drifblim drifts down the gutterfall, swaying gently. It reaches out a ribbon arm towards you.
+    - A Drifblim bobs down the mist of the Gutterfall like a stray festival lantern. A ribbon-thin arm drifts out toward your sleeve.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C06_STATIC_1))'

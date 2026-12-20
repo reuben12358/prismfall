@@ -113,7 +113,7 @@ events:
     - {script: 'pf_box_plaque(:c18_dia_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 18]
   story: puzzle_boxes
@@ -128,7 +128,7 @@ events:
     - {script: 'pf_box(:c18_dia_2, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 18]
   story: puzzle_boxes
@@ -143,7 +143,7 @@ events:
     - {script: 'pf_box(:c18_dia_2, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 18]
   story: puzzle_boxes
@@ -158,7 +158,7 @@ events:
     - {script: 'pf_box(:c18_dia_2, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 18]
   story: puzzle_boxes

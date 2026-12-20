@@ -1076,25 +1076,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Mill Quay Porter: This Delibird sneaks onto every boat that leaves the quay. It''s trying to go somewhere.'
-    - 'Mill Quay Porter: I don''t know where. Maybe you''ll find out. Take it along?'
+    - 'Mill Quay Porter: This Delibird stows away on every timber barge out of Mill Quay. Drag it off the gangplank and it''s back in the hold before the rope clears.'
+    - 'Mill Quay Porter: Clearly it wants a wider voyage than hauling logs to Ebbmouth. Take a born deckhand?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C03_GIFT_4)
           then:
-          - 'Mill Quay Porter: It''ll give you presents sometimes. Most of them are rocks.'
+          - 'Mill Quay Porter: It''ll hand you mystery parcels from its tail—nine times out of ten it''s a pebble, tenth time it''s a treat.'
           - selfswitch: [A, true]
-      - ['Mill Quay Porter: That''s all right. I''ll be here if you change your mind.']
+      - ['Mill Quay Porter: Right, back to checking the flour barrels for red feathers.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_HARPOONER, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
-  - commands: ['Mill Quay Porter: The boats leave on time now.']
+  - commands: ['Mill Quay Porter: Barges cast off right on the bell now. Dockhands still check the rigging out of habit.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_HARPOONER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1105,25 +1105,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Quay Crabber: My Krabby keeps snapping at the customers. A Spearow would keep the gulls off my catch instead.'
-    - 'Quay Crabber: Have you a Spearow? I''ll trade you Krabby.'
+    - 'Quay Crabber: My Krabby pinches half my buyers before they even pay for their crab pots. A Spearow would chase the pilfering gulls off the quay instead.'
+    - 'Quay Crabber: Got a Spearow? Swap it for this feisty Krabby and save my fingertips.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C03_TRADE_1)
           then:
-          - 'Quay Crabber: Krabby''s yours. Keep your fingers clear.'
+          - 'Quay Crabber: That''s a proper sky-guard! Mind Krabby''s claws—he shakes hands the hard way.'
           - selfswitch: [A, true]
-      - ['Quay Crabber: Then the gulls win another day.']
+      - ['Quay Crabber: All right, then the gulls feast and my customers keep hopping.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
-  - commands: ['Quay Crabber: Not a gull on my catch all week.']
+  - commands: ['Quay Crabber: Spearow cleared the whole breakwater before breakfast. Not a gull feather in sight!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1134,24 +1134,24 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Quay Romantic: I''ve been trying to give my sweetheart a Luvdisc for a year. She wants a Wishiwashi instead—she says they''re braver.'
-    - 'Quay Romantic: Have you a Wishiwashi? I''ll trade you my Luvdisc.'
+    - 'Quay Romantic: Tried courting my sweetheart on Mill Quay with a Luvdisc all year. Turns out she wants a Wishiwashi—says small fish with grit win hearts.'
+    - 'Quay Romantic: Have you a Wishiwashi? I''ll trade you this lovelorn Luvdisc in a heartbeat.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C03_TRADE_3)
           then:
-          - 'Quay Romantic: Luvdisc''s yours. Give it to someone who''ll appreciate it.'
+          - 'Quay Romantic: Bless your compass! Pass Luvdisc along to someone who appreciates classic romance.'
           - selfswitch: [A, true]
-      - ['Quay Romantic: Another year of trying, then.']
+      - ['Quay Romantic: Back to leaning dramatically against the mooring posts, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
-  - commands: ['Quay Romantic: She loves the Wishiwashi. I''m a little jealous of it.']
+  - commands: ['Quay Romantic: She named the Wishiwashi Captain and invited me to supper. I''m only slightly jealous of the fish.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond: {self: A}
   story: event_wave

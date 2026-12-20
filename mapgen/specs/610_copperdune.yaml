@@ -422,25 +422,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Copperdune Florist: My Cutiefly keeps flying off with my pollen. A Fomantis would guard the flowers instead.'
-    - 'Copperdune Florist: Have you a Fomantis? I''ll trade Cutiefly for it.'
+    - 'Copperdune Florist: My Cutiefly raids my Copperdune blossom trays faster than I can tie bouquets. A Fomantis would stand sentry among the stems instead.'
+    - 'Copperdune Florist: Have you a Fomantis? I''ll gladly swap you my breezy little Cutiefly.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C05_TRADE_2)
           then:
-          - 'Copperdune Florist: Cutiefly''s yours. It''ll find flowers wherever you go.'
+          - 'Copperdune Florist: Oh, what crisp little sickles! Cutiefly''s yours—watch it sniff out every wildflower for miles.'
           - selfswitch: [A, true]
-      - ['Copperdune Florist: Then my pollen keeps vanishing.']
+      - ['Copperdune Florist: Back to defending the marigold bins with a paper fan, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
-  - commands: ['Copperdune Florist: Fomantis keeps the pollen thieves away.']
+  - commands: ['Copperdune Florist: Fomantis naps right in the display bed and snaps at every thieving bug. Best guard in Copperdune.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -454,7 +454,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C05_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_RUINMANIAC, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: errands
@@ -469,7 +469,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C05_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: errands

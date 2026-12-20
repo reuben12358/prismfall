@@ -306,7 +306,7 @@ events:
     - {script: 'pf_box_plaque(:c11_tog_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -321,7 +321,7 @@ events:
     - {script: 'pf_box(:c11_tog_1, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -336,7 +336,7 @@ events:
     - {script: 'pf_box(:c11_tog_1, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -351,7 +351,7 @@ events:
     - {script: 'pf_box(:c11_tog_1, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -366,7 +366,7 @@ events:
     - {script: 'pf_box(:c11_tog_1, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -381,7 +381,7 @@ events:
     - {script: 'pf_box(:c11_tog_1, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -396,7 +396,7 @@ events:
     - {script: 'pf_box(:c11_tog_1, 5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
@@ -412,6 +412,6 @@ events:
     - {script: 'pf_trial_talk(:ER_C11_2_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: down}
+    graphic: {sprite: trainer_ISENMAR_SOLDIER_F, dir: down}
   story: errands
 raw: data/raw/921.npy

@@ -422,7 +422,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_11)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 26, dir: down}
+    graphic: {sprite: trainer_BURGLAR, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands
@@ -437,7 +437,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_12)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 06, dir: down}
+    graphic: {sprite: trainer_BUGCATCHER, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands

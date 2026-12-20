@@ -1178,25 +1178,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Harbour Forecaster: My Castform turns into a raindrop an hour before the squalls hit. Better than any barometer on the breakwater.'
-    - 'Harbour Forecaster: Saltmere''s weather is too dull for it. It wants storms. Take it somewhere with real weather.'
+    - 'Harbour Forecaster: My Castform shifts to raindrop an hour before any barometer on the breakwater even twitches. Saved three skiffs last autumn.'
+    - 'Harbour Forecaster: Problem is, Saltmere''s all polite drizzle. It''s itching for real Velmoran weather—thunder, hail, the lot. Take it out yonder?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C01_GIFT_3)
           then:
-          - 'Harbour Forecaster: Watch its face before you sail. If it goes grey, stay in port.'
+          - 'Harbour Forecaster: Check its mug before you cast off. If it goes slate-grey, tie your hat to your chin.'
           - selfswitch: [A, true]
-      - ['Harbour Forecaster: That''s all right. I''ll be here if you change your mind.']
+      - ['Harbour Forecaster: Suit yourself. It''ll just sit here sulking at a perfectly decent drizzle.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
-  - commands: ['Harbour Forecaster: I''m back to tapping glass tubes. They''re never as cheerful about it.']
+  - commands: ['Harbour Forecaster: Back to tapping brass mercury tubes. Never knew glass could look so smug about being slower.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1207,26 +1207,27 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Harbour Kennel Hand: The harbour''s Herdier pair have had an Egg. A Lillipup Egg, we reckon.'
-    - 'Harbour Kennel Hand: We can''t take another pup. Would you carry the Egg until it hatches?'
+    - 'Harbour Kennel Hand: The harbour''s watch-Herdier pair just turned up proud as kings over a fresh Lillipup Egg. Problem is, our kennel''s already bursting
+      at the seams.'
+    - 'Harbour Kennel Hand: Eggs hate sitting still on a cold pier. Could you carry this one down the road till it hatches?'
     - choices: [Take the Egg., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C01_EGG_1)
           then:
-          - 'Harbour Kennel Hand: Keep it walking. Eggs hatch for Trainers who keep moving.'
+          - 'Harbour Kennel Hand: Keep your boots moving and it''ll tap its shell in no time. Harbour pups love a brisk march.'
           - selfswitch: [A, true]
           else: ['Harbour Kennel Hand: You''ve no room for it. Come back when you do.']
-      - ['Harbour Kennel Hand: That''s all right. I''ll be here if you change your mind.']
+      - ['Harbour Kennel Hand: That''s fine—I''ll tuck it back by the stove till another pair of brisk boots walks by.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_POKEMONBREEDER, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
-  - commands: ['Harbour Kennel Hand: The kennel''s full enough. Thank you for taking the little one.']
+  - commands: ['Harbour Kennel Hand: The Herdier pair still peer down the quay looking for you. Reckon they approved of your stride.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_POKEMONBREEDER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1240,7 +1241,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 01, dir: down}
+    graphic: {sprite: trainer_YOUNGSTER, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
@@ -1256,5 +1257,5 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_12_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 27, dir: down}
+    graphic: {sprite: NPC 07, dir: down}
   story: errands

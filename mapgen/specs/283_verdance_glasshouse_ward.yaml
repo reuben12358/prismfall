@@ -286,7 +286,7 @@ events:
     - {script: 'pf_box_plaque(:c09_rid_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 9]
   story: puzzle_boxes
@@ -313,24 +313,24 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Glasshouse Keeper: This Karrablast keeps chewing my orchids. It''s after the snails that live in them.'
-    - 'Glasshouse Keeper: It needs somewhere with more snails. Will you take it?'
+    - 'Glasshouse Keeper: This Karrablast keeps nipping the stems off my prize Verdance orchids, hunting the tiny snails tucked inside the petals.'
+    - 'Glasshouse Keeper: All chivalry and appetite, zero respect for botany. Take this eager little beetle off the glasshouse beds?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C09_GIFT_1)
           then:
-          - 'Glasshouse Keeper: Introduce it to a Shelmet sometime. You''ll see something.'
+          - 'Glasshouse Keeper: If you ever cross paths with a Shelmet, let those two trade notes—you''ll see magic.'
           - selfswitch: [A, true]
-      - ['Glasshouse Keeper: That''s all right. I''ll be here if you change your mind.']
+      - ['Glasshouse Keeper: Back to guarding the vanilla vines with a watering can, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 9]
-  - commands: ['Glasshouse Keeper: My orchids are safe. The snails are smug.']
+  - commands: ['Glasshouse Keeper: The orchids bloomed unscathed, and the snails look ridiculously pleased with themselves.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond: {self: A}
   story: event_wave

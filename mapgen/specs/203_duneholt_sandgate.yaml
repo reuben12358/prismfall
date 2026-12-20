@@ -249,25 +249,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Sandgate Guard: This Smoochum kisses every traveller at the Sandgate. They all leave smiling.'
-    - 'Sandgate Guard: But it''s distracting the guards. Will you take it with you?'
+    - 'Sandgate Guard: This Smoochum sneaks down to the Sandgate checkpoint and plants a frosty kiss on every caravan driver who rolls through.'
+    - 'Sandgate Guard: Folk love it, sure, except nobody''s presenting their manifest straight. Will you take our little distraction?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C05_GIFT_2)
           then:
-          - 'Sandgate Guard: It means well. Mostly.'
+          - 'Sandgate Guard: Don''t flinch when it leans in—that''s just how it sizes up new friends.'
           - selfswitch: [A, true]
-      - ['Sandgate Guard: That''s all right. I''ll be here if you change your mind.']
+      - ['Sandgate Guard: Back to explaining to the Captain why every merchant leaves giggling.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_WARDGUARD, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
-  - commands: ['Sandgate Guard: Fewer smiles at the Sandgate now.']
+  - commands: ['Sandgate Guard: The gate line moves twice as fast now, though the drivers look twice as grumpy.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_WARDGUARD, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -281,7 +281,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C05_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: down}
+    graphic: {sprite: trainer_WARDGUARD, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: errands

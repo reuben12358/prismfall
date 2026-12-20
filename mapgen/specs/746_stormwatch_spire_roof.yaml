@@ -528,7 +528,7 @@ events:
     - {script: 'pf_box_plaque(:c12_dia_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -543,7 +543,7 @@ events:
     - {script: 'pf_box(:c12_dia_9, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -558,7 +558,7 @@ events:
     - {script: 'pf_box(:c12_dia_9, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -573,7 +573,7 @@ events:
     - {script: 'pf_box(:c12_dia_9, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -588,7 +588,7 @@ events:
     - {script: 'pf_box(:c12_dia_9, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -601,7 +601,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/AGGRON}
-    - An Aggron is standing on the storm-roof, lightning playing over its armour. It glares at you.
+    - An Aggron plants iron feet on the Stormwatch roof as jagged arcs dance harmlessly off its horns. It lowers its brow with a metallic rumble.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C12_STATIC_1))'
@@ -633,7 +633,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_zenith, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: optional_areas

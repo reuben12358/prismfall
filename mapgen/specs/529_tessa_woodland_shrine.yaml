@@ -708,7 +708,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/BIBAREL}
-    - A Bibarel is building a dam across the shrine's trickle of a stream, very seriously, one twig at a time.
+    - A Bibarel packs twigs into a solemn, immaculate dam across the shrine's narrow brook. It pauses, tail raised, judging your footwork.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C02_STATIC_1))'

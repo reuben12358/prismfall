@@ -566,7 +566,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/SWOOBAT}
-    - A Swoobat hangs from a frosted branch, nose twitching. Its heart-shaped nose glows when you come near.
+    - A Swoobat hangs from an ice-glazed bough, wings folded tight. Its heart-shaped nose flickers warmly as a low hum vibrates through the frost.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C03_STATIC_3))'
@@ -596,7 +596,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 01, dir: down}
+    graphic: {sprite: trainer_TUBER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: errands
@@ -613,7 +613,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: optional_areas

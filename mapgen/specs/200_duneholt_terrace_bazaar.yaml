@@ -1164,25 +1164,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Bazaar Trader: My Clauncher''s water jets keep knocking the pots off my stall. I''d rather a Toxel—small, and it zaps pickpockets.'
-    - 'Bazaar Trader: Have you a Toxel? Clauncher''s yours for it.'
+    - 'Bazaar Trader: My Clauncher''s water jets keep blasting glazed Duneholt amphorae clean off my awning. A Toxel would stay small and shock nimble fingers instead.'
+    - 'Bazaar Trader: Got a Toxel in your belt? I''ll trade you this sharp-shooting Clauncher right here.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C05_TRADE_1)
           then:
-          - 'Bazaar Trader: Clauncher''s yours. Aim it away from pottery.'
+          - 'Bazaar Trader: Deal sealed in desert sun! Aim Clauncher away from anything breakable—or expensive.'
           - selfswitch: [A, true]
-      - ['Bazaar Trader: My pots and I will suffer, then.']
+      - ['Bazaar Trader: Another dozen clay jugs doomed to the wet cobbles, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_MOON_BROKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
-  - commands: ['Bazaar Trader: Not one pickpocket since Toxel came.']
+  - commands: ['Bazaar Trader: Toxel curled up by the cashbox and zapped two pickpockets before noon. Worth its weight in salt!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_MOON_BROKER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1197,7 +1197,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C05_3_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_MOON_BROKER, dir: down}
   story: errands
 - type: event
   name: ER Tea House Owner
@@ -1211,5 +1211,5 @@ events:
     - {script: 'pf_trial_talk(:ER_C05_8_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_LADY, dir: down}
   story: errands

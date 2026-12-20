@@ -1589,25 +1589,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Net-Mender: This Bidoof''s been chewing my mending twine since spring. Gnaws it into neat little stubs, mind—it''s tidy about it.'
-    - 'Net-Mender: A traveller could use a lad who builds things out of nothing. Take him off my nets?'
+    - 'Net-Mender: This Bidoof''s been whittling my mending twine into neat little toothpicks since April. Not a frayed end on ''em, mind.'
+    - 'Net-Mender: My herring nets can''t survive another masterpiece, though. Reckon you could give this little carpenter a proper road?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C01_GIFT_1)
           then:
-          - 'Net-Mender: Mind your tent pegs. He''ll have them whittled into a dam by morning.'
+          - 'Net-Mender: Keep an eye on your tent pegs—he''ll turn ''em into a seawall before the kettle boils.'
           - selfswitch: [A, true]
-      - ['Net-Mender: That''s all right. I''ll be here if you change your mind.']
+      - ['Net-Mender: Fair enough. Guess I''m buying hemp twine by the barrel again.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 06, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
-  - commands: ['Net-Mender: Nets have held all week. Quiet, though. I keep finding twine stubs I forgot to miss.']
+  - commands: ['Net-Mender: The nets held through three squalls. Still find neat little twine stubs in my boots and smile like a fool.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 06, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1618,22 +1618,22 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Market Grocer: My Lechonk eats more stock than it guards. A Spinarak, though—a Spinarak would keep the moths off the flour sacks.'
-    - 'Market Grocer: Bring me a Spinarak and Lechonk''s yours. It''s a very good pig. It just has no restraint.'
+    - 'Market Grocer: My Lechonk was hired to guard produce—instead it guards apples with its belly. A Spinarak would keep moths off the flour.'
+    - 'Market Grocer: Bring me a Spinarak and this well-fed Lechonk is yours. Heart of gold, zero impulse control.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C01_TRADE_2)
           then:
-          - 'Market Grocer: There. Lechonk''s yours. Don''t leave apples out.'
+          - 'Market Grocer: Pleasure doing business! Hide your berries—Lechonk can sniff a pecha through oak planks.'
           - selfswitch: [A, true]
-      - ['Market Grocer: Pity. The moths thank you.']
+      - ['Market Grocer: Ah well. The moths will throw a banquet tonight.']
       cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: NPC 17, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
-  - commands: ['Market Grocer: Not a moth on the sacks. Not one.']
+  - commands: ['Market Grocer: Spinarak''s strung a neat curtain across the rafters. Not one flour moth left in the stall!']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 17, dir: down}
@@ -1647,26 +1647,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Coin-Counter: A Meowth left this Egg on my counting table last night. Then it took three coins and ran.'
-    - 'Coin-Counter: I don''t want a coin thief raised under my roof. You have it.'
+    - 'Coin-Counter: A cheeky Meowth left this Egg smack on my ledger last night, pocketed three brass florins, and winked on its way out the transom.'
+    - 'Coin-Counter: I run a tidy counting-house, not a nursery for future cutpurses. Take the Egg off my desk, please?'
     - choices: [Take the Egg., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C01_EGG_2)
           then:
-          - 'Coin-Counter: If it starts collecting shiny things, that''s not my fault.'
+          - 'Coin-Counter: If it starts appraising your buttons the minute it hatches, don''t say I didn''t warn you.'
           - selfswitch: [A, true]
           else: ['Coin-Counter: You''ve no room for it. Come back when you do.']
-      - ['Coin-Counter: That''s all right. I''ll be here if you change your mind.']
+      - ['Coin-Counter: Splendid. Now I have to guard my inkwell from an unhatched felon.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 27, dir: down}
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
-  - commands: ['Coin-Counter: My coins stay where I count them now.']
+  - commands: ['Coin-Counter: Every coin stays in its stack now, though I do check under the blotter out of habit.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 27, dir: down}
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1680,7 +1680,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_12)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands

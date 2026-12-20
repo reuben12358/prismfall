@@ -2092,25 +2092,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Mirefen Bog-Warden: This Oddish plants itself in the bog every night and soaks up the muck.'
-    - 'Mirefen Bog-Warden: It''s doing us a favour, but the bog''s too much for one Oddish. Take it somewhere greener?'
+    - 'Mirefen Bog-Warden: This tough little Oddish roots itself in the Mirefen silt every midnight and drinks the foulest bog-water clean like it''s spring dew.'
+    - 'Mirefen Bog-Warden: It''s got the grit of ten sump-wardens, but one small bulb shouldn''t shoulder a whole swamp. Take it somewhere green?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C06_GIFT_2)
           then:
-          - 'Mirefen Bog-Warden: Let it plant itself at night. It''s how it rests.'
+          - 'Mirefen Bog-Warden: Let it tuck into decent soil after dark—it''s earned a cleaner pillow than Mirefen mud.'
           - selfswitch: [A, true]
-      - ['Mirefen Bog-Warden: That''s all right. I''ll be here if you change your mind.']
+      - ['Mirefen Bog-Warden: Suit yourself. Plenty more muck left for it to wrestle down here.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_WELL_KEEPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 6]
-  - commands: ['Mirefen Bog-Warden: The bog''s still mucky. Oddish was right to leave.']
+  - commands: ['Mirefen Bog-Warden: The bog smells just as sour, which means Oddish is probably snoring in sweet clover right now.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_WELL_KEEPER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -2121,24 +2121,24 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Mirefen Tinker: My Electrike keeps sparking near my fuel cans. A Snubbull would make a better guard dog.'
-    - 'Mirefen Tinker: Trade you Electrike for a Snubbull?'
+    - 'Mirefen Tinker: My Electrike throws blue sparks beside my lamp-oil drums—one sneeze from redecorating Mirefen. A Snubbull guards without fireworks.'
+    - 'Mirefen Tinker: Got a Snubbull to trade? Take this livewire Electrike before I lose my eyebrows.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C06_TRADE_1)
           then:
-          - 'Mirefen Tinker: Electrike''s yours. Keep it away from anything that burns.'
+          - 'Mirefen Tinker: My insurance rates just dropped in half! Keep Electrike clear of dry tinder and fuel cans.'
           - selfswitch: [A, true]
-      - ['Mirefen Tinker: Then I''ll keep the fuel well away.']
+      - ['Mirefen Tinker: Great. Back to storing lamp oil in the puddle outside.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 04, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond:
       var: [STORY_CHAPTER, 6]
-  - commands: ['Mirefen Tinker: Snubbull scares off every thief.']
+  - commands: ['Mirefen Tinker: Snubbull sits on the oil crate scowling at sump-rats. Not a spark or a thief all week.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 04, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond: {self: A}
   story: event_wave

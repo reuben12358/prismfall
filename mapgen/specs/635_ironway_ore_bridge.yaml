@@ -1099,7 +1099,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/BELLOSSOM}
-    - A Bellossom is dancing on the ore-bridge rail, petals swaying in the hot wind from below.
+    - A Bellossom twirls fearlessly along the Ironway ore-bridge railing, bright petals catching the hot updraft from the ravine below.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C08_STATIC_3))'
@@ -1129,7 +1129,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C08_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: errands

@@ -401,7 +401,7 @@ events:
     - {script: 'pf_box_plaque(:c07_tog_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -491,7 +491,7 @@ events:
     - {script: 'pf_box_plaque(:c07_dia_16)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -506,7 +506,7 @@ events:
     - {script: 'pf_box(:c07_dia_16, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -521,7 +521,7 @@ events:
     - {script: 'pf_box(:c07_dia_16, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -536,7 +536,7 @@ events:
     - {script: 'pf_box(:c07_dia_16, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -548,25 +548,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Scaldwater Bather: This Rufflet fell into the hot springs and nearly cooked. I fished it out and it''s followed me ever since.'
-    - 'Scaldwater Bather: It needs a Trainer who''ll let it fly. Will you?'
+    - 'Scaldwater Bather: Fished this Rufflet from the Scaldwater vents before it turned into roast fowl. Dry-eyed, puffed up, and eager to fight the steam itself.'
+    - 'Scaldwater Bather: It''s followed my sandals ever since, hunting for a proper sky. Want a fearless little scrapper?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C07_GIFT_2)
           then:
-          - 'Scaldwater Bather: It''ll take on anything. Even things it shouldn''t.'
+          - 'Scaldwater Bather: Point it at giants if you like—it doesn''t believe in backing down anyway.'
           - selfswitch: [A, true]
-      - ['Scaldwater Bather: That''s all right. I''ll be here if you change your mind.']
+      - ['Scaldwater Bather: All right, little hothead—stay off the boiling stones till you learn better.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_SWIMMER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
-  - commands: ['Scaldwater Bather: The springs are quiet. I keep looking for feathers.']
+  - commands: ['Scaldwater Bather: Steam''s peaceful again. Keep spotting loose feathers on the boardwalk and grinning.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_SWIMMER_M, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -580,7 +580,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C07_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 01, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: errands
@@ -596,6 +596,6 @@ events:
     - {script: 'pf_trial_talk(:ER_C07_6_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
   story: errands
 raw: data/raw/650.npy

@@ -122,7 +122,7 @@ events:
     - {script: 'pf_box_plaque(:c12_seq_10)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -195,7 +195,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/COFAGRIGUS}
-    - A Cofagrigus lies across the sealed stacks, its golden arms reaching for anyone who opens the wrong book.
+    - A Cofagrigus sprawls across the sealed Athenaeum aisles, gilded shadow-arms reaching slowly for any hand bold enough to touch the spines.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C12_STATIC_2))'

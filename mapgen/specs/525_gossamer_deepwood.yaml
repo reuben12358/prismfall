@@ -237,7 +237,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/LEDIAN}
-    - A Ledian is drifting between the deepwood trunks, glowing faintly. It circles you once, curious.
+    - A Ledian drifts between mossy deepwood trunks, starlight speckles pulsing softly along its back. It loops closer in a bold, glittering arc.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C03_STATIC_1))'

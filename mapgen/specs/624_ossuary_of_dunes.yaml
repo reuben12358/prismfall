@@ -613,7 +613,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ossaria, dir: down}
     cond:
       var: [STORY_CHAPTER, 6]
   story: optional_areas
@@ -630,7 +630,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ossaria, dir: down}
     cond:
       var: [STORY_CHAPTER, 6]
   story: optional_areas

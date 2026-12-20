@@ -576,7 +576,7 @@ events:
     - {script: 'pf_box_plaque(:c12_swa_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -591,7 +591,7 @@ events:
     - {script: 'pf_box(:c12_swa_6, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -606,7 +606,7 @@ events:
     - {script: 'pf_box(:c12_swa_6, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -621,7 +621,7 @@ events:
     - {script: 'pf_box(:c12_swa_6, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -633,25 +633,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Athenaeum Archivist: This Spiritomb was bound to a keystone in the archives. I found the stone and let it out.'
-    - 'Athenaeum Archivist: It needs a Trainer who won''t put it back. Will you take it?'
+    - 'Athenaeum Archivist: Found this Spiritomb bound inside a cracked keystone behind the Athenaeum shelves. Felt cruel leaving a hundred voices locked in dust.'
+    - 'Athenaeum Archivist: It needs a strong hand who won''t flinch—or seal it back in the dark. Will you carry it?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C12_GIFT_3)
           then:
-          - 'Athenaeum Archivist: It''s made of a hundred and eight spirits. Be patient with all of them.'
+          - 'Athenaeum Archivist: One hundred and eight restless spirits share that swirl. Show them steady resolve.'
           - selfswitch: [A, true]
-      - ['Athenaeum Archivist: That''s all right. I''ll be here if you change your mind.']
+      - ['Athenaeum Archivist: I''ll keep the lantern burning beside its stone till you''re ready.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: down}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
-  - commands: ['Athenaeum Archivist: The archives are quieter. Not as quiet as you''d think.']
+  - commands: ['Athenaeum Archivist: The back stacks feel calmer now, though I still hear a dry chuckle when the pages turn.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: down}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -665,7 +665,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 26, dir: down}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands
@@ -694,7 +694,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_16)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands

@@ -263,25 +263,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Mirror City Busker: This Sandile hides in the sand under the mirrors and bites the ankles of anyone who stares too long.'
-    - 'Mirror City Busker: It''s doing people a favour. But take it before it bites someone important?'
+    - 'Mirror City Busker: This Sandile lurks in the silver grit under the Mirror City arches and nips the ankles of anyone who stares into the glass too long.'
+    - 'Mirror City Busker: Honestly, it''s doing Antumbra a public service—till it nips a Tribunal magistrate. Take the little realist?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C12_GIFT_2)
           then:
-          - 'Mirror City Busker: It means well. Its teeth don''t.'
+          - 'Mirror City Busker: Sharp teeth, sharper instincts—never let it see you losing your nerve.'
           - selfswitch: [A, true]
-      - ['Mirror City Busker: That''s all right. I''ll be here if you change your mind.']
+      - ['Mirror City Busker: All right, keep your boots high if you linger by the mirrors.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_CANTOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
-  - commands: ['Mirror City Busker: People stare into the mirrors too long now.']
+  - commands: ['Mirror City Busker: Folks stand mooning at their own reflections for hours again. Mirror City needed those teeth.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_CANTOR, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -292,25 +292,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Mirror City Sculptor: My Rhyhorn keeps charging its reflection in the mirrors. A Drampa would just sit and watch.'
-    - 'Mirror City Sculptor: Trade me a Drampa for Rhyhorn?'
+    - 'Mirror City Sculptor: My Rhyhorn spots its own reflection in the Speculum walls and charges full tilt—cost me six silvered panels! A Drampa would just sit
+      and admire.'
+    - 'Mirror City Sculptor: Got a Drampa to trade? Take this headstrong Rhyhorn before I''m fined into ruin!'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C12_TRADE_4)
           then:
-          - 'Mirror City Sculptor: Rhyhorn''s yours. Keep it away from mirrors.'
+          - 'Mirror City Sculptor: Oh, what serene ancient eyes! Keep Rhyhorn far from mirrors—it never backs down from itself.'
           - selfswitch: [A, true]
-      - ['Mirror City Sculptor: Then the mirrors keep breaking.']
+      - ['Mirror City Sculptor: Better go order another crate of silvered glass, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_PAINTER, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
-  - commands: ['Mirror City Sculptor: Drampa sits and watches. Very restful.']
+  - commands: ['Mirror City Sculptor: Drampa lounges in my studio watching me chisel. Best muse in Mirror City!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_PAINTER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -324,7 +325,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_PAINTER, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands
@@ -339,7 +340,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_13)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_PAINTER, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands

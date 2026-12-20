@@ -692,7 +692,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/BEWEAR}
-    - A Bewear is sitting in the Cinderhorn passage, arms open. It looks friendly. Bewear are not friendly.
+    - A Bewear sits dead-centre in the Cinderhorn tunnel with both plush arms spread wide. Nothing about that eager hug looks survivable.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C08_STATIC_1))'
@@ -724,7 +724,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ashkaar, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: optional_areas
@@ -741,7 +741,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ashkaar, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: optional_areas

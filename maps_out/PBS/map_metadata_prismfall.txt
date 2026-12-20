@@ -1878,14 +1878,14 @@ SnapEdges = true
 Name = Gullcry Cliffs Ice Hole
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = ice
 SnapEdges = true
 #-------------------------------
 [558]   # Gullcry Caves Ice Hole
 Name = Gullcry Caves Ice Hole
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = ice
 SnapEdges = true
 #-------------------------------
 [559]   # Rimewood Burrow
@@ -1950,7 +1950,7 @@ MapPosition = 0,10,12
 Name = Gullcry Caves Icefall
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = ice
 SnapEdges = true
 #-------------------------------
 [568]   # The Rehearsal
@@ -2095,7 +2095,7 @@ BattleBack = water
 Name = Reedholms Drift Hollow
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = ice
 SnapEdges = true
 #-------------------------------
 [590]   # Brassfall
@@ -2239,7 +2239,7 @@ MapPosition = 0,16,16
 Name = Rib Road Dune Grotto
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [610]   # Copperdune
@@ -2298,7 +2298,7 @@ SnapEdges = true
 Name = Rib Road Sunken Cellar
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [618]   # Static Tunnels Den
@@ -2335,7 +2335,7 @@ BattleBack = rocky
 Name = Marrow Road Sunken Cellar
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [623]   # Leach Canyons Burrow
@@ -2363,14 +2363,14 @@ MapPosition = 0,16,5
 Name = Ossuary of Dunes Glyph Hollow
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [627]   # Marrow Road Bone Hole
 Name = Marrow Road Bone Hole
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [628]   # Sinkfield
@@ -2439,14 +2439,14 @@ SnapEdges = true
 Name = Ossuary of Dunes Dune Grotto
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [637]   # Marrow Road Sand Den
 Name = Marrow Road Sand Den
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [638]   # Leach Canyons Fernhole
@@ -2592,7 +2592,7 @@ SnapEdges = true
 Name = Petrified Ashwood Sunken Cellar
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [658]   # Lantern Isle
@@ -2721,7 +2721,7 @@ BattleBack = volcano
 Name = Cinderglass Barrens Dune Grotto
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [675]   # Ashmarch Brand Den
@@ -2961,14 +2961,14 @@ BattleBack = snow
 Name = Frostfang Pass Icefall
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = ice
 SnapEdges = true
 #-------------------------------
 [707]   # Frostfang Pass Ice Hole
 Name = Frostfang Pass Ice Hole
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = ice
 SnapEdges = true
 #-------------------------------
 [708]   # The Bride Grove
@@ -2983,7 +2983,7 @@ BattleBack = forest
 Name = Frostfang Pass Drift Hollow
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = ice
 SnapEdges = true
 #-------------------------------
 [710]   # Snowbriar
@@ -3013,14 +3013,14 @@ BattleBack = snow
 Name = Frostfang Pass Rime Grotto
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = ice
 SnapEdges = true
 #-------------------------------
 [714]   # Frostfang Pass Frost Den
 Name = Frostfang Pass Frost Den
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = ice
 SnapEdges = true
 #-------------------------------
 [720]   # The Thane's Sled-Road
@@ -3289,21 +3289,21 @@ BattleBack = field
 Name = Spinefall Gorge Tomb Cut
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [758]   # Obsidian Barrows Dune Grotto
 Name = Obsidian Barrows Dune Grotto
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [759]   # Obsidian Barrows Sand Den
 Name = Obsidian Barrows Sand Den
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [760]   # The Obsidian Barrows
@@ -3326,14 +3326,14 @@ BattleBack = rocky
 Name = Spinefall Gorge Glyph Hollow
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [763]   # Geode Hollow Glyph Hollow
 Name = Geode Hollow Glyph Hollow
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [764]   # Geode Hollow
@@ -3356,14 +3356,14 @@ BattleBack = cave1
 Name = Geode Hollow Sand Den
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [767]   # Geode Hollow Sunken Cellar
 Name = Geode Hollow Sunken Cellar
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [768]   # The Dreaming Quarter
@@ -3377,7 +3377,7 @@ BattleBack = city
 Name = Geode Hollow Dune Grotto
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [770]   # Vigil
@@ -3421,21 +3421,21 @@ SnapEdges = true
 Name = Duneholt Undersands Tomb Cut
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [776]   # Jawbone Ridge Tomb Cut
 Name = Jawbone Ridge Tomb Cut
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [777]   # Darkglass Mine Tomb Cut
 Name = Darkglass Mine Tomb Cut
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [778]   # Hindmoor Mirror Den
@@ -3449,7 +3449,7 @@ SnapEdges = true
 Name = Jawbone Ridge Sand Den
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [780]   # The Jawbone Ridge
@@ -3503,14 +3503,14 @@ BattleBack = cave1
 Name = Darkglass Mine Dune Grotto
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [787]   # Duneholt Undersands Sand Den
 Name = Duneholt Undersands Sand Den
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [788]   # Stonesleep
@@ -3525,7 +3525,7 @@ BattleBack = rocky
 Name = Darkglass Mine Bone Hole
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [790]   # Downflame Road
@@ -3540,35 +3540,35 @@ BattleBack = city
 Name = Darkglass Mine Sunken Cellar
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [792]   # Darkglass Mine Sand Den
 Name = Darkglass Mine Sand Den
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [793]   # Jawbone Ridge Glyph Hollow
 Name = Jawbone Ridge Glyph Hollow
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [794]   # Duneholt Undersands Glyph Hollow
 Name = Duneholt Undersands Glyph Hollow
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [795]   # Darkglass Mine Glyph Hollow
 Name = Darkglass Mine Glyph Hollow
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [796]   # Hindmoor Gloam Cut
@@ -3582,21 +3582,21 @@ SnapEdges = true
 Name = Darkglass Mine Bone Hole 2
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [798]   # Jawbone Ridge Dune Grotto
 Name = Jawbone Ridge Dune Grotto
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [799]   # Duneholt Undersands Sunken Cellar
 Name = Duneholt Undersands Sunken Cellar
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [800]   # The Noonless Road
@@ -3619,7 +3619,7 @@ BattleBack = rocky
 Name = Darkglass Mine Sand Den 2
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [803]   # Hindmoor Dusk Hole
@@ -3653,7 +3653,7 @@ BattleBack = cave1
 Name = Darkglass Mine Glyph Hollow 2
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [808]   # The Hush
@@ -3667,7 +3667,7 @@ BattleBack = forest
 Name = Jawbone Ridge Sunken Cellar
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [810]   # The Dry Tide
@@ -3690,14 +3690,14 @@ BattleBack = city
 Name = Duneholt Undersands Dune Grotto
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [813]   # Darkglass Mine Glyph Hollow 3
 Name = Darkglass Mine Glyph Hollow 3
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [814]   # Hindmoor Wraith Den
@@ -3711,7 +3711,7 @@ SnapEdges = true
 Name = Darkglass Mine Sunken Cellar 2
 Outdoor = false
 ShowArea = true
-BattleBack = cave
+BattleBack = rocky
 SnapEdges = true
 #-------------------------------
 [816]   # Giratina's Reverse Dusk Hole

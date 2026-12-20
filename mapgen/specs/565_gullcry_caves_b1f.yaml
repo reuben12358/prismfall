@@ -65,7 +65,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/WUGTRIO}
-    - A Wugtrio is poking its three heads out of the cave floor, one after another, never all at once.
+    - A Wugtrio pops its three pale heads out of the cavern silt in shifting sequence, watching every step like nervous harbour lookouts.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C03_STATIC_5))'
@@ -97,7 +97,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_isenmar, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: optional_areas

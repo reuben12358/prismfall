@@ -816,7 +816,7 @@ events:
     - {script: 'pf_box_plaque(:c08_dia_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -831,7 +831,7 @@ events:
     - {script: 'pf_box(:c08_dia_9, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -846,7 +846,7 @@ events:
     - {script: 'pf_box(:c08_dia_9, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -861,7 +861,7 @@ events:
     - {script: 'pf_box(:c08_dia_9, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -876,7 +876,7 @@ events:
     - {script: 'pf_box(:c08_dia_9, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -888,25 +888,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Glasswake Glassblower: This Whismur sits by my furnace and screams every time a pane cracks. Which is often.'
-    - 'Glasswake Glassblower: My nerves can''t take it. Will you take it?'
+    - 'Glasswake Glassblower: This Whismur perches by my Glasswake kiln and lets out a shriek every time a pane cracks—which cracks three more panes. Vicious cycle.'
+    - 'Glasswake Glassblower: My ears are ringing like anvil bells. Please give this loud little critic a quieter trade?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C08_GIFT_1)
           then:
-          - 'Glasswake Glassblower: It''s only loud when it''s scared. Don''t scare it.'
+          - 'Glasswake Glassblower: Keep your voice steady around it—it only screams when something startles it first.'
           - selfswitch: [A, true]
-      - ['Glasswake Glassblower: That''s all right. I''ll be here if you change your mind.']
+      - ['Glasswake Glassblower: Right—where''d I put those wax earplugs?']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
-  - commands: ['Glasswake Glassblower: My panes still crack. At least it''s quiet.']
+  - commands: ['Glasswake Glassblower: Lost two stained panes yesterday and didn''t lose my hearing over ''em. Progress.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -917,25 +917,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Glasswake Orphan-Keeper: This Cubone wandered into Glasswake alone. It wears its mother''s skull and won''t take it off.'
-    - 'Glasswake Orphan-Keeper: It needs someone to look after it. Will you?'
+    - 'Glasswake Orphan-Keeper: This little Cubone staggered off the glass dunes alone, clutching that worn skull like armour against the whole wide desert.'
+    - 'Glasswake Orphan-Keeper: It doesn''t need pity—it needs a steady partner who won''t walk away. Will you stand by it?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C08_GIFT_4)
           then:
-          - 'Glasswake Orphan-Keeper: Be kind to it. It''s been through a lot.'
+          - 'Glasswake Orphan-Keeper: Speak softly when the desert wind howls. It''s braver than it thinks, just lonely.'
           - selfswitch: [A, true]
-      - ['Glasswake Orphan-Keeper: That''s all right. I''ll be here if you change your mind.']
+      - ['Glasswake Orphan-Keeper: I''ll keep a bowl of warm broth on the stoop till you come back.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
-  - commands: ['Glasswake Orphan-Keeper: I think about that little Cubone every day.']
+  - commands: ['Glasswake Orphan-Keeper: Still glance up the dune road at dusk, picturing that small bone-club marching tall beside you.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -946,25 +946,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Glasswake Quarryman: This Geodude keeps rolling into my quarry carts. It thinks it''s helping.'
-    - 'Glasswake Quarryman: It''d be more help on the road. Take it?'
+    - 'Glasswake Quarryman: This Geodude keeps bowling itself straight into my Glasswake quarry carts to help push—usually straight off the rails.'
+    - 'Glasswake Quarryman: All muscle, zero steering. Reckon you could aim all that granite enthusiasm on the road?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C08_GIFT_5)
           then:
-          - 'Glasswake Quarryman: It''s stronger than it looks. Which is saying something.'
+          - 'Glasswake Quarryman: Don''t let it nap in your backpack—it''s heavier than an anvil and twice as stubborn.'
           - selfswitch: [A, true]
-      - ['Glasswake Quarryman: That''s all right. I''ll be here if you change your mind.']
+      - ['Glasswake Quarryman: All right then, back to prying boulders out of the wheel spokes.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
-  - commands: ['Glasswake Quarryman: The carts run smooth now.']
+  - commands: ['Glasswake Quarryman: Carts stay on the iron track now, though my haul-crew misses having a cheering boulder.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond: {self: A}
   story: event_wave
 raw: data/raw/670.npy

@@ -117,7 +117,7 @@ events:
     - {script: 'pf_box_plaque(:c07_tog_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -207,7 +207,7 @@ events:
     - {script: 'pf_box_plaque(:c07_dia_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -222,7 +222,7 @@ events:
     - {script: 'pf_box(:c07_dia_9, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -237,7 +237,7 @@ events:
     - {script: 'pf_box(:c07_dia_9, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -252,7 +252,7 @@ events:
     - {script: 'pf_box(:c07_dia_9, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -267,7 +267,7 @@ events:
     - {script: 'pf_box(:c07_dia_9, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -282,7 +282,7 @@ events:
     - {script: 'pf_box(:c07_dia_9, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -295,7 +295,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/SWANNA}
-    - A Swanna is floating on the underground lake, perfectly white in the gloom.
+    - A Swanna glides across the ink-black subterranean lake, impossibly white against the miasma. Ripples fan out as it turns to meet your gaze.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C07_STATIC_2))'
@@ -327,7 +327,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_nadir, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: optional_areas
@@ -344,7 +344,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_nadir, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: optional_areas

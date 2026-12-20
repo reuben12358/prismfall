@@ -1074,25 +1074,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Lamplighter: Every evening I light the Old Town lamps, and every evening this Buneary hops ahead and sniffs each one first.'
-    - 'Lamplighter: She''s after a longer road than mine. Will you take her?'
+    - 'Lamplighter: Every dusk I make the Old Town lamp round, and every dusk this Buneary trots ahead to inspect every wick like a harbour magistrate.'
+    - 'Lamplighter: Saltmere''s lanes are too short for feet that lively. Fancy taking a bright-eyed scout along?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C01_GIFT_2)
           then:
-          - 'Lamplighter: She''ll curl her ears up when she''s happy. Watch for it.'
+          - 'Lamplighter: Watch her ears—when she''s proud of herself, she curls both tips up like ribbon.'
           - selfswitch: [A, true]
-      - ['Lamplighter: That''s all right. I''ll be here if you change your mind.']
+      - ['Lamplighter: No rush, traveller. She''s got six more lamp-posts to audit tonight anyway.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
-  - commands: ['Lamplighter: The lamps still get sniffed. Just by the cats now.']
+  - commands: ['Lamplighter: Only the alley cats sniff my lamp-posts now, and they don''t look half as pleased with the flame.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1103,25 +1103,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Baker: This Fidough rolls itself into my proving trays when I''m not looking. I''ve sold it twice by accident.'
-    - 'Baker: It needs a Trainer before it ends up in somebody''s oven. Would you?'
+    - 'Baker: This Fidough curls up in my proving trays whenever my back''s turned. Twice this week I''ve nearly boxed it up for a cob loaf.'
+    - 'Baker: Before a customer tries to butter its ears, would you take the little rascal on a real adventure?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C01_GIFT_5)
           then:
-          - 'Baker: Keep it warm and it''ll keep you company. That''s all a dough wants.'
+          - 'Baker: Keep it dry and warm and it''ll smell like Sunday morning for the whole trek.'
           - selfswitch: [A, true]
-      - ['Baker: That''s all right. I''ll be here if you change your mind.']
+      - ['Baker: Well, if you hear a brioche barking down the lane, you''ll know I slipped up.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 08, dir: down}
+    graphic: {sprite: trainer_PICNICKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
-  - commands: ['Baker: The loaves rise on their own now. Less barking, too.']
+  - commands: ['Baker: The sourdough rises without wagging its tail now. Honestly? The kitchen feels half-empty.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 08, dir: down}
+    graphic: {sprite: trainer_PICNICKER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1149,7 +1149,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_11)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 11, dir: down}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands

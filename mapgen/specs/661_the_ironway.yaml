@@ -257,7 +257,7 @@ events:
     - {script: 'pf_box_plaque(:c08_dia_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -272,7 +272,7 @@ events:
     - {script: 'pf_box(:c08_dia_2, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -287,7 +287,7 @@ events:
     - {script: 'pf_box(:c08_dia_2, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -302,7 +302,7 @@ events:
     - {script: 'pf_box(:c08_dia_2, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -314,25 +314,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Ironway Signalman: My Applin rolls off the signal box every time a train goes past. I spend all day catching it.'
-    - 'Ironway Signalman: A Capsakid wouldn''t roll. Trade me one for Applin?'
+    - 'Ironway Signalman: My Applin rolls off the Ironway signal shelf every time an ore-car passes—spent half my shift diving for fruit. A Capsakid has feet!'
+    - 'Ironway Signalman: Trade me a Capsakid and this tumbling little Applin is yours?'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C08_TRADE_4)
           then:
-          - 'Ironway Signalman: Applin''s yours. Keep it off high places.'
+          - 'Ironway Signalman: Steady legs at last! Keep Applin off slanted tables unless you like chasing cider.'
           - selfswitch: [A, true]
-      - ['Ironway Signalman: Then I''ll keep catching apples.']
+      - ['Ironway Signalman: Great—here comes the afternoon freight and my daily acrobatic routine.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
-  - commands: ['Ironway Signalman: Capsakid stays put. I can do my job again.']
+  - commands: ['Ironway Signalman: Capsakid sits bolted to the signal box like a little pepper-sentinel. Zero missed switches!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -348,7 +348,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: optional_areas

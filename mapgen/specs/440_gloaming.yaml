@@ -1670,7 +1670,7 @@ events:
     - {script: 'pf_box_plaque(:c17_tog_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -1787,25 +1787,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Gloaming Swordsmith: This Honedge was a sword I forged. Then it started moving on its own.'
-    - 'Gloaming Swordsmith: It needs someone to wield it. Carefully. Will you take it?'
+    - 'Gloaming Swordsmith: Hammered this blade on a twilight Gloaming forge, quenched it in well-water—and the thing floated off the anvil wrapped in blue cloth!'
+    - 'Gloaming Swordsmith: A living sword needs a fearless wielder, not an old smith with shaky hands. Will you carry Honedge?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C17_GIFT_2)
           then:
-          - 'Gloaming Swordsmith: Don''t hold it by the hilt. It doesn''t like that.'
+          - 'Gloaming Swordsmith: Never wrap bare fingers round that cloth hilt unless it offers first—it picks its own master.'
           - selfswitch: [A, true]
-      - ['Gloaming Swordsmith: That''s all right. I''ll be here if you change your mind.']
+      - ['Gloaming Swordsmith: Right—I''ll set it back on the oak rack and try not to stare at it.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
-  - commands: ['Gloaming Swordsmith: I forge plain swords now. Plain is safer.']
+  - commands: ['Gloaming Swordsmith: Sticking to plain iron billhooks now. Plain iron stays put when you lay it down.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1816,25 +1816,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Gloaming Child: This Wynaut follows me everywhere and says ''Wynaut'' at everything. Mum says it''s sweet.'
-    - 'Gloaming Child: Mum says it''s too sweet. Will you take it?'
+    - 'Gloaming Child: This Wynaut trails behind me all over Gloaming answering every single question with a cheerful ''Wynaut!'' Mum said it was adorable at first.'
+    - 'Gloaming Child: Now Mum says it''s agreeing me into too much trouble. Want a friend who''s always game?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C17_GIFT_4)
           then:
-          - 'Gloaming Child: It''ll say ''Wynaut'' a lot. Get used to it.'
+          - 'Gloaming Child: Careful what you ask out loud—it''ll back even your wildest plans with a huge grin!'
           - selfswitch: [A, true]
-      - ['Gloaming Child: That''s all right. I''ll be here if you change your mind.']
+      - ['Gloaming Child: Aw, okay! Wanna go climb the rain-barrel anyway? Wynaut!']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
+    graphic: {sprite: trainer_YOUNGSTER, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
-  - commands: ['Gloaming Child: It''s quiet now. Mum misses it too.']
+  - commands: ['Gloaming Child: The cottage is way too quiet now. Even Mum asked if I thought it was having fun with you.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
+    graphic: {sprite: trainer_YOUNGSTER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1845,25 +1845,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Gloaming Fruit-Seller: My Bounsweet keeps kicking the fruit off my stall. A Dracovish would at least catch fish for me to sell.'
-    - 'Gloaming Fruit-Seller: Trade me a Dracovish for Bounsweet?'
+    - 'Gloaming Fruit-Seller: My Bounsweet punts Gloaming plums off my cart like it''s chasing a stadium cup. A Dracovish would at least haul river-fish for market.'
+    - 'Gloaming Fruit-Seller: Got a Dracovish? Swap it for this sweet-smelling little striker?'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C17_TRADE_1)
           then:
-          - 'Gloaming Fruit-Seller: Bounsweet''s yours. It smells lovely and kicks hard.'
+          - 'Gloaming Fruit-Seller: Oh my—look at the jaws on that fisher! Bounsweet''s yours; lovely scent, wicked kick.'
           - selfswitch: [A, true]
-      - ['Gloaming Fruit-Seller: Then the fruit keeps flying.']
+      - ['Gloaming Fruit-Seller: Duck! There goes another bruised plum over the hedge.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_PICNICKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
-  - commands: ['Gloaming Fruit-Seller: Dracovish catches more fish than I can sell.']
+  - commands: ['Gloaming Fruit-Seller: Dracovish hauled so many river-chub I had to borrow a second cart. Best stall in Gloaming!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_PICNICKER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1878,7 +1878,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_6_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
+    graphic: {sprite: NPC 06, dir: down}
   story: errands
 - type: event
   name: ER Gloaming Lacemaker
@@ -1891,7 +1891,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_10)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: errands

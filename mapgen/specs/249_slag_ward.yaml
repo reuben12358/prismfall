@@ -563,7 +563,7 @@ events:
     - {script: 'pf_box_plaque(:c07_rid_18)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -590,25 +590,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Slag Ward Smith: This Klink got into my workshop and wedged itself in the bellows. I didn''t have the heart to scrap it.'
-    - 'Slag Ward Smith: It wants to turn something bigger than a bellows. Take it?'
+    - 'Slag Ward Smith: This Klink wedged itself into my Slag Ward bellows and spun the blast hot enough to melt my tongs. Couldn''t bear to scrap the cheeky thing.'
+    - 'Slag Ward Smith: It wants bigger machinery to turn than my little hearth. Give it a real battle-field?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C07_GIFT_1)
           then:
-          - 'Slag Ward Smith: Keep it oiled. It squeaks when it''s sad.'
+          - 'Slag Ward Smith: Drop a bit of forge-oil on its teeth now and then—it squeaks loud when it feels ignored.'
           - selfswitch: [A, true]
-      - ['Slag Ward Smith: That''s all right. I''ll be here if you change your mind.']
+      - ['Slag Ward Smith: Fair enough! Back to listening to my bellows clank in two-part harmony.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
-  - commands: ['Slag Ward Smith: The bellows work fine. Too fine. I miss the squeak.']
+  - commands: ['Slag Ward Smith: The hearth runs steady as clockwork now. Too quiet, honestly—miss that stubborn metallic grin.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event

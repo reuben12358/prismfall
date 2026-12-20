@@ -1979,25 +1979,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Thane''s Harbour Netter: This Corphish got into my nets and pinched every fish in them.'
-    - 'Thane''s Harbour Netter: It''s a born fighter. Take it somewhere it can fight something that isn''t my catch?'
+    - 'Thane''s Harbour Netter: Hauled this Corphish out of Thane''s Harbour inside a shredded cod net—pinched through hemp rope and three sea-boots before breakfast.'
+    - 'Thane''s Harbour Netter: Born scrapper with an Isenmar jaw. Take it somewhere it can pick fights worth winning?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C10_GIFT_2)
           then:
-          - 'Thane''s Harbour Netter: It''ll pick a fight with anything. Point it the right way.'
+          - 'Thane''s Harbour Netter: Aim it straight and stand clear—it doesn''t believe in backing off from bigger claws.'
           - selfswitch: [A, true]
-      - ['Thane''s Harbour Netter: That''s all right. I''ll be here if you change your mind.']
+      - ['Thane''s Harbour Netter: Right, back into the salt-barrel with you before you snip my coat.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_HARPOONER, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
-  - commands: ['Thane''s Harbour Netter: My nets come up full again.']
+  - commands: ['Thane''s Harbour Netter: Nets come up clean again, though the crew misses betting on what Corphish would pinch next.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_HARPOONER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -2011,7 +2011,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: errands
@@ -2026,7 +2026,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 26, dir: down}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: errands

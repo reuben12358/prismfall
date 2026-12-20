@@ -264,7 +264,7 @@ events:
     - {script: 'pf_box_plaque(:c17_tog_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -384,7 +384,7 @@ events:
     - {script: 'pf_box_plaque(:c17_dia_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -399,7 +399,7 @@ events:
     - {script: 'pf_box(:c17_dia_9, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -414,7 +414,7 @@ events:
     - {script: 'pf_box(:c17_dia_9, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -429,7 +429,7 @@ events:
     - {script: 'pf_box(:c17_dia_9, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -444,7 +444,7 @@ events:
     - {script: 'pf_box(:c17_dia_9, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -459,7 +459,7 @@ events:
     - {script: 'pf_box(:c17_dia_9, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -472,7 +472,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/POLITOED}
-    - A Politoed is sitting on a stone in the Blindwater, croaking a slow, deep tune into the dark.
+    - A Politoed perches on a moss-slick stone above the Blindwater, sending a resonant, unhurried baritone call rolling across the dark tide.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C17_STATIC_4))'
@@ -503,7 +503,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_1_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
   story: errands
 - type: event
   name: ER Blindwater Boatwright
@@ -516,7 +516,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 21, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: errands
@@ -531,7 +531,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: errands
@@ -548,7 +548,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas
@@ -565,7 +565,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas
@@ -582,7 +582,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas

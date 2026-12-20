@@ -157,24 +157,24 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Council Messenger: This Blitzle runs the council''s urgent messages, but it''s faster than any of the councillors can write.'
-    - 'Council Messenger: It''s wasted here. Take it where it can run?'
+    - 'Council Messenger: This Blitzle runs urgent dispatches across Council Ward, except it laps the hall before the councillors finish arguing over a comma.'
+    - 'Council Messenger: It''s burning through grid-tiles from sheer boredom. Give it a real horizon to gallop?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C04_GIFT_1)
           then:
-          - 'Council Messenger: Let it run. It''ll be miserable if it can''t.'
+          - 'Council Messenger: Let it stretch its legs on open road—cooped-up Blitzle spark the floorboards.'
           - selfswitch: [A, true]
-      - ['Council Messenger: That''s all right. I''ll be here if you change your mind.']
+      - ['Council Messenger: Right, back to pacing the marble lobby at forty miles an hour.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 06, dir: down}
+    graphic: {sprite: trainer_COOLTRAINER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 4]
-  - commands: ['Council Messenger: The messages are slower now, but the councillors are less flustered.']
+  - commands: ['Council Messenger: Memos arrive ten minutes later now, and somehow nobody''s hair is standing on end.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 06, dir: down}
+    graphic: {sprite: trainer_COOLTRAINER_M, dir: down}
     cond: {self: A}
   story: event_wave

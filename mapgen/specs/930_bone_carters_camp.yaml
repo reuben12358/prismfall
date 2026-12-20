@@ -359,7 +359,7 @@ events:
     - {script: 'pf_box_plaque(:c14_lev_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -374,7 +374,7 @@ events:
     - {script: 'pf_box(:c14_lev_7, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -389,7 +389,7 @@ events:
     - {script: 'pf_box(:c14_lev_7, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -404,7 +404,7 @@ events:
     - {script: 'pf_box(:c14_lev_7, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -419,7 +419,7 @@ events:
     - {script: 'pf_box(:c14_lev_7, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -434,7 +434,7 @@ events:
     - {script: 'pf_box(:c14_lev_7, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -449,7 +449,7 @@ events:
     - {script: 'pf_box(:c14_lev_7, 5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -464,7 +464,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 07, dir: down}
+    graphic: {sprite: trainer_SIDE_CARTER, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands
@@ -479,7 +479,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: NPC 07, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands
@@ -495,7 +495,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_4_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
   story: errands
 - type: event
   name: ER Camp Lookout
@@ -508,7 +508,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C14_15)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands

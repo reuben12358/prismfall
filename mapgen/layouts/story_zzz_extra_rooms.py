@@ -59,13 +59,12 @@ X2_WALLS = [(4, 9), (7, 9),                       # the west alcove: only throug
 
 
 def main():
-    SL.patch('941_x3_shelf_ledger.yaml', 941, shelf_gates(), tag=TAG)
-    SL.patch('942_x2_seven_crystals.yaml', 942,
-             [solid('Crystal outcrop %d_%d' % c, c, 'Object rock', OUTCROP) for c in X2_WALLS], tag=TAG)
-    SL.patch('944_x4_cracked_glyph.yaml', 944,
-             [solid('Porch rubble', (11, 11), 'Object rock', "Fallen rubble. The only way onto the glyph is straight ahead.")],
-             tag=TAG)
-    print('story_zzz_extra_rooms: 10 north gates on 941, %d outcrops on 942, the porch rubble on 944' % len(X2_WALLS))
+    # All three rooms (941 X3, 942 X2, 944 X4) now have real walls/gates natively in extra_puzzles.py;
+    # patch empty lists so any previously tagged workaround events are cleanly stripped if re-run.
+    SL.patch('941_x3_shelf_ledger.yaml', 941, [], tag=TAG)
+    SL.patch('942_x2_seven_crystals.yaml', 942, [], tag=TAG)
+    SL.patch('944_x4_cracked_glyph.yaml', 944, [], tag=TAG)
+    print('story_zzz_extra_rooms: retired (941, 942, 944 now enforce proofs with native walls/gates)')
 
 
 if __name__ == '__main__':

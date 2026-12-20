@@ -295,25 +295,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Icewall Gate Scholar: I thawed this Omanyte out of the gate ice. It''s been alive for a very long time.'
-    - 'Icewall Gate Scholar: It should see the world before it''s gone. Will you take it?'
+    - 'Icewall Gate Scholar: Chipped this Omanyte clean out of the blue shelf-ice beside Icewall Gate—centuries frozen, and it blinked right up at my lantern.'
+    - 'Icewall Gate Scholar: A relic that stubborn deserves open horizons, not a chilly archive jar. Will you take it?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C10_GIFT_4)
           then:
-          - 'Icewall Gate Scholar: Take it to the sea one day. It''s been waiting.'
+          - 'Icewall Gate Scholar: Show it open surf when you can—it''s waited an ice age to smell salt spray again.'
           - selfswitch: [A, true]
-      - ['Icewall Gate Scholar: That''s all right. I''ll be here if you change your mind.']
+      - ['Icewall Gate Scholar: Very well, I''ll keep its brine-basin lukewarm till you reconsider.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 08, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
-  - commands: ['Icewall Gate Scholar: I''m writing a paper about it. Nobody believes me.']
+  - commands: ['Icewall Gate Scholar: Drafting my monograph on glacial revival. Half the Lucent council still thinks I made it up!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 08, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -327,7 +327,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: errands
@@ -342,7 +342,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_RUINMANIAC, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: errands

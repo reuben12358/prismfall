@@ -199,7 +199,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_zenith, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
   story: optional_areas

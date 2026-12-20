@@ -521,7 +521,7 @@ events:
     - {script: 'pf_box_plaque(:c17_seq_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -608,25 +608,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Gloamwood Weaver: My Cottonee keeps floating off with my cotton. A Flittle would at least stay put.'
-    - 'Gloamwood Weaver: Trade me a Flittle for Cottonee?'
+    - 'Gloamwood Weaver: My Cottonee rides every Gloamwood draft out the loft with half my carded cotton stuck to it. A Flittle would stay inside the rafters.'
+    - 'Gloamwood Weaver: Have you a Flittle? I''ll trade you this airy little Cottonee right away.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C17_TRADE_3)
           then:
-          - 'Gloamwood Weaver: Cottonee''s yours. Keep it out of the wind.'
+          - 'Gloamwood Weaver: Steady hover, zero lost fleece! Keep Cottonee out of crosswinds or you''ll chase it a mile.'
           - selfswitch: [A, true]
-      - ['Gloamwood Weaver: Then my cotton keeps drifting away.']
+      - ['Gloamwood Weaver: There goes another tuft of white cotton over the pines...']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
-  - commands: ['Gloamwood Weaver: Flittle stays put. My cotton stays put. Bliss.']
+  - commands: ['Gloamwood Weaver: Flittle bobs calmly above my spinning wheel while every ounce of cotton stays in the basket!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_WEAVER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -640,7 +640,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: errands
@@ -655,7 +655,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: errands
@@ -670,7 +670,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C17_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic: {sprite: trainer_HIKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: errands
@@ -687,7 +687,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas
@@ -704,7 +704,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas
@@ -721,7 +721,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas

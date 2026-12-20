@@ -282,7 +282,7 @@ events:
     - {script: 'pf_box_plaque(:c10_dia_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -297,7 +297,7 @@ events:
     - {script: 'pf_box(:c10_dia_2, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -312,7 +312,7 @@ events:
     - {script: 'pf_box(:c10_dia_2, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -327,7 +327,7 @@ events:
     - {script: 'pf_box(:c10_dia_2, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -342,7 +342,7 @@ events:
     - {script: 'pf_box(:c10_dia_2, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -357,7 +357,7 @@ events:
     - {script: 'pf_box(:c10_dia_2, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -369,25 +369,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Snowbriar Dairy Farmer: My Miltank gives the best milk in the north, but the winters are too hard on her now.'
-    - 'Snowbriar Dairy Farmer: Take her somewhere she can graze? She''ll keep you fed.'
+    - 'Snowbriar Dairy Farmer: My Miltank''s poured the richest cream in Snowbriar for six seasons, but these Isenmar frosts are creeping deep into her joints now.'
+    - 'Snowbriar Dairy Farmer: She needs softer pastures and a Trainer who''ll keep her moving warm. Will you take her?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C10_GIFT_1)
           then:
-          - 'Snowbriar Dairy Farmer: Milk her every morning. She likes the routine.'
+          - 'Snowbriar Dairy Farmer: Keep her on a morning rhythm and she''ll keep your whole team standing through any storm.'
           - selfswitch: [A, true]
-      - ['Snowbriar Dairy Farmer: That''s all right. I''ll be here if you change your mind.']
+      - ['Snowbriar Dairy Farmer: I''ll pile extra straw by her stall till you''re ready to take her south.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
+    graphic: {sprite: trainer_POKEMONBREEDER, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
-  - commands: ['Snowbriar Dairy Farmer: The barn''s cold without her.']
+  - commands: ['Snowbriar Dairy Farmer: The byre feels chillier without her hum, but I know she''s better off past the snowline.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
+    graphic: {sprite: trainer_POKEMONBREEDER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -398,25 +398,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Snowbriar Locksmith: My Nymble jumps through every window in the shop. A Klefki would at least help with the keys.'
-    - 'Snowbriar Locksmith: Trade me a Klefki for Nymble?'
+    - 'Snowbriar Locksmith: My Nymble springs straight through my Snowbriar shop panes every time a door clicks. A Klefki would at least help me sort brass blanks.'
+    - 'Snowbriar Locksmith: Got a Klefki on you? Swap it for this spring-loaded Nymble before winter blows in!'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C10_TRADE_4)
           then:
-          - 'Snowbriar Locksmith: Nymble''s yours. Board up your windows.'
+          - 'Snowbriar Locksmith: Oh, music to a locksmith''s ears! Keep Nymble away from glass unless you like drafts.'
           - selfswitch: [A, true]
-      - ['Snowbriar Locksmith: Then my windows keep breaking.']
+      - ['Snowbriar Locksmith: Another sheet of oiled paper over the window frame, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
-  - commands: ['Snowbriar Locksmith: Klefki keeps every key in the shop. And some that aren''t.']
+  - commands: ['Snowbriar Locksmith: Klefki sorted every master key on my board—and added two mysterious ones I''ve never seen before.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event

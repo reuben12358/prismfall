@@ -328,7 +328,7 @@ events:
     - {script: 'pf_box_plaque(:c06_seq_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 6]
   story: puzzle_boxes
@@ -385,22 +385,22 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Charwell Cook: This Farfetch''d keeps bringing me leeks. I didn''t ask. I don''t cook with leeks.'
-    - 'Charwell Cook: It''s proud of them, though. Take it to someone who''ll appreciate it?'
+    - 'Charwell Cook: This Farfetch''d marches into my Charwell kitchen at dawn with a fresh leek and glares until I praise the stalks. I bake oatcakes—not leek soup!'
+    - 'Charwell Cook: It''s far too proud a knight to waste on my hearth. Will you give it a proper field?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C06_GIFT_1)
           then:
-          - 'Charwell Cook: Praise its leek. It matters to it.'
+          - 'Charwell Cook: Compliment the leek early and often. Half its fighting spirit lives in that stalk.'
           - selfswitch: [A, true]
-      - ['Charwell Cook: That''s all right. I''ll be here if you change your mind.']
+      - ['Charwell Cook: Fine—I''ll just keep pretending to inspect vegetables every morning at six.']
       cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: NPC 07, dir: down}
     cond:
       var: [STORY_CHAPTER, 6]
-  - commands: ['Charwell Cook: No more leeks. My soups are worse for it.']
+  - commands: ['Charwell Cook: No more unsolicited leeks on my chopping block. Tried leek broth once out of nostalgia—wasn''t bad.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 07, dir: down}
@@ -414,25 +414,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Charwell Herbwife: My Minccino sweeps my whole hut every morning. Wonderful, but it sweeps my herbs away too.'
-    - 'Charwell Herbwife: A Petilil would grow herbs instead. Trade me one?'
+    - 'Charwell Herbwife: My Minccino dusts my Charwell hut so fiercely it sweeps my dried yarrow straight out the door. A Petilil would actually help the garden
+      grow.'
+    - 'Charwell Herbwife: Trade me a Petilil and this spotless Minccino is all yours?'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C06_TRADE_2)
           then:
-          - 'Charwell Herbwife: Minccino''s yours. Your floors will be spotless.'
+          - 'Charwell Herbwife: Oh, what a sweet little leaf-crown! Your camp kit''s about to be cleaner than a palace hall.'
           - selfswitch: [A, true]
-      - ['Charwell Herbwife: Then I''ll keep finding herbs in the dustpan.']
+      - ['Charwell Herbwife: Right, back to rescuing chamomile leaves from the dustpan.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 6]
-  - commands: ['Charwell Herbwife: Petilil grows my herbs better than I ever could.']
+  - commands: ['Charwell Herbwife: Petilil coaxed three stubborn herb beds into bloom overnight. Worth a little dust on the rafters!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond: {self: A}
   story: event_wave
 raw: data/raw/630.npy

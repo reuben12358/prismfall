@@ -305,7 +305,7 @@ events:
     - {script: 'pf_box_plaque(:c14_dia_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -320,7 +320,7 @@ events:
     - {script: 'pf_box(:c14_dia_2, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -335,7 +335,7 @@ events:
     - {script: 'pf_box(:c14_dia_2, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -350,7 +350,7 @@ events:
     - {script: 'pf_box(:c14_dia_2, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -367,7 +367,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ossaria, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
@@ -384,7 +384,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ossaria, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
@@ -401,7 +401,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ossaria, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
@@ -418,7 +418,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ossaria, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
@@ -435,7 +435,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ossaria, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
@@ -452,7 +452,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ossaria, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas

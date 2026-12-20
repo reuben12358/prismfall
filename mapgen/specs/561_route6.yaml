@@ -824,7 +824,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/NOCTOWL}
-    - A Noctowl is perched on the cliff edge, head turned all the way round to watch you approach.
+    - A Noctowl grips the windswept cliff rim as snow eddies past its feathers. Its head swivels silently until golden eyes pin you in place.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C03_STATIC_2))'
@@ -854,7 +854,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C03_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 21, dir: down}
+    graphic: {sprite: trainer_ISENMAR_HIRDMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: errands
@@ -871,7 +871,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_isenmar, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: optional_areas

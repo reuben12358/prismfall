@@ -141,7 +141,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/HELIOLISK}
-    - A Heliolisk is basking on the spire floor, frills spread to soak up the charge in the air.
+    - A Heliolisk flattens itself across the Spire flagstones, wide frill flared wide to drink the ozone crackling through the air.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C12_STATIC_5))'
@@ -173,7 +173,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_zenith, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: optional_areas

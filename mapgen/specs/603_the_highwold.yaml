@@ -328,7 +328,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/ACCELGOR}
-    - An Accelgor darts between the stones of the Highwold, so quick you only catch it when it stops.
+    - An Accelgor flickers between Highwold boulders like a torn strip of banner in a gale. It freezes mid-stride, dares you to blink.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C05_STATIC_1))'

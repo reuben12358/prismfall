@@ -147,7 +147,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C05_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 23, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: errands

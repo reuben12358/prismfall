@@ -1455,7 +1455,7 @@ events:
     - {script: 'pf_box_plaque(:c10_rid_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -1482,25 +1482,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Sinking Quarter Diver: This Qwilfish keeps puffing up in the flooded streets and stinging the people wading through.'
-    - 'Sinking Quarter Diver: It needs open water. Take it?'
+    - 'Sinking Quarter Diver: This Qwilfish keeps puffing up to the size of a keg in the Sinking Quarter''s flooded alleys, poking everyone wading past for groceries.'
+    - 'Sinking Quarter Diver: It''s cramped and cranky in waist-deep street slush. Take it out to real water?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C10_GIFT_5)
           then:
-          - 'Sinking Quarter Diver: Don''t squeeze it. You''ll regret it.'
+          - 'Sinking Quarter Diver: Handle it light—it''s got a hair-trigger temper and spines to back it up.'
           - selfswitch: [A, true]
-      - ['Sinking Quarter Diver: That''s all right. I''ll be here if you change your mind.']
+      - ['Sinking Quarter Diver: Watch your shins on the next alley corner then, friend.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_SWIMMER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
-  - commands: ['Sinking Quarter Diver: Fewer stings in the Sinking Quarter now.']
+  - commands: ['Sinking Quarter Diver: Folks can wade to the baker without wearing iron greaves now. Small mercies in Rimeholt.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_SWIMMER_M, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -1514,7 +1514,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 16, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: errands
@@ -1529,7 +1529,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
+    graphic: {sprite: trainer_SAILOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: errands

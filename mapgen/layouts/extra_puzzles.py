@@ -249,19 +249,20 @@ def build_941():
             'pbMessage(_INTL("Librarian: Every lever back up, and every shelf returned to its starting notch [2, 1, 2, 1, 1]."))'),
     ]
 
-    # Shelf Gate blockers at the mouth of each aisle (y=11) — Page 1 self A = through when shelf height == 3!
+    # Shelf Gate blockers at both ends of each aisle (south y=11, north y=6) — Page 1 self A = through when shelf height == 3!
     for i, ax in enumerate(aisle_x, 1):
         for dx in (0, 1):
-            events.append({
-                'type': 'event',
-                'name': f'Shelf Gate {i}_{dx}',
-                'at': [ax + dx, 11],
-                'pages': [
-                    {'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                     'commands': [{'script': init_rb + f'pbMessage(_INTL("Shelf {i} blocks Aisle {i} (height {{1}}/3 — needs 3 to open).", s[:h][{i - 1}]))'}]},
-                    {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
-                ],
-            })
+            for suf, gy in (('', 11), ('n', 6)):
+                events.append({
+                    'type': 'event',
+                    'name': f'Shelf Gate {i}_{suf}{dx}',
+                    'at': [ax + dx, gy],
+                    'pages': [
+                        {'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+                         'commands': [{'script': init_rb + f'pbMessage(_INTL("Shelf {i} blocks Aisle {i} (height {{1}}/3 — needs 3 to open).", s[:h][{i - 1}]))'}]},
+                        {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
+                    ],
+                })
 
     # Five reversible levers: (idx, key, pos, shelves_0idx, label)
     lever_defs = [
@@ -323,7 +324,7 @@ def build_941():
         '# 941: X3 The Shelf Ledger (Optional Puzzle, Act II, Reward: Ability Capsule)\n',
         start=(11, 16), allow_void_l0=True,
         extra_targets=[('Lever A', (5, 14), True), ('Lever B', (8, 14), True), ('Librarian', (18, 15), True)],
-        ignore_events=[f'Shelf Gate {i}_{dx}' for i in range(1, 6) for dx in (0, 1)],
+        ignore_events=[f'Shelf Gate {i}_{suf}{dx}' for i in range(1, 6) for suf in ('', 'n') for dx in (0, 1)],
     )
 
 
@@ -339,12 +340,15 @@ def build_942():
     # Main Crystal Chamber (x=4..18, y=10..17) + Exit throat (x=10..12, y=17..19)
     floor[10:18, 4:19] = True
     floor[17:20, 10:13] = True
-    # West alcove behind Gate g2 (Crystal 5): x=4..7, y=5..9 (gate at (5..6, 9))
-    floor[5:10, 4:8] = True
-    # East alcove behind Gate g1 (Crystals 6 & 7): x=14..18, y=5..9 (gate at (15..16, 9))
-    floor[5:10, 14:19] = True
-    # North Reward Sanctuary: x=9..13, y=3..8 (seal at (11, 9))
-    floor[3:10, 9:14] = True
+    # West alcove behind Gate g2 (Crystal 5): x=4..7, y=5..8 + gate throat ONLY at (5..6, 9)
+    floor[5:9, 4:8] = True
+    floor[9, 5:7] = True
+    # East alcove behind Gate g1 (Crystals 6 & 7): x=15..18, y=5..8 + gate throat ONLY at (15..16, 9)
+    floor[5:9, 15:19] = True
+    floor[9, 15:17] = True
+    # North Reward Sanctuary: x=9..13, y=3..8 + 2-tile walkable cave throat ONLY at (10..11, 9)
+    floor[3:9, 9:14] = True
+    floor[9, 10:12] = True
 
     L = _cave_grid_room(W, H, floor, seed=942)
 
@@ -354,7 +358,7 @@ def build_942():
         '  nm = ev.name.to_s\n'
         '  $game_self_switches[[942, eid, "A"]] = (c[3] == 2) if nm.start_with?("Blue Gate g1")\n'
         '  $game_self_switches[[942, eid, "A"]] = (c[1] == 1) if nm.start_with?("Green Gate g2")\n'
-        '  $game_self_switches[[942, eid, "A"]] = (c.uniq.length == 1) if nm == "Crystal Seal"\n'
+        '  $game_self_switches[[942, eid, "A"]] = (c.uniq.length == 1) if nm.start_with?("Crystal Seal")\n'
         'end\n'
         '$game_map.need_refresh = true\n'
     )
@@ -392,14 +396,15 @@ def build_942():
                 {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
             ],
         })
-    events.append({
-        'type': 'event', 'name': 'Crystal Seal', 'at': [11, 9],
-        'pages': [
-            {'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-             'commands': [{'script': init_rb + 'pbMessage(_INTL("The Prismatic Seal holds until all seven crystals shine the exact same color!"))'}]},
-            {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
-        ],
-    })
+    for sx_seal in (10, 11):
+        events.append({
+            'type': 'event', 'name': f'Crystal Seal_{sx_seal}', 'at': [sx_seal, 9],
+            'pages': [
+                {'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+                 'commands': [{'script': init_rb + 'pbMessage(_INTL("The Prismatic Seal holds until all seven crystals shine the exact same color!"))'}]},
+                {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
+            ],
+        })
 
     for k in range(1, 8):
         ch_list = [k] + list(chains[k])
@@ -447,7 +452,7 @@ def build_942():
         '# 942: X2 The Seven Crystals (Optional Puzzle, Act II, Reward: 4 Mints)\n',
         start=(11, 18),
         extra_targets=[('Crystal 1', (7, 14), True), ('Crystal 2', (11, 14), True), ('Crystal 4', (11, 11), True)],
-        ignore_events=['Green Gate g2_5', 'Green Gate g2_6', 'Blue Gate g1_15', 'Blue Gate g1_16', 'Crystal Seal'],
+        ignore_events=['Green Gate g2_5', 'Green Gate g2_6', 'Blue Gate g1_15', 'Blue Gate g1_16', 'Crystal Seal_10', 'Crystal Seal_11'],
     )
 
 
@@ -625,10 +630,10 @@ def build_944():
                     start_pos = (ox + c, oy + r)
                 elif ch == 'S':
                     seal_pos = (ox + c, oy + r)
-    # South entry porch below E and reward pocket below S
+    # South entry porch strictly below E (leaving (ex-1, ey) and (ex+1, ey) as real walls!) and reward pocket below S
     ex, ey = start_pos
     sx, sy = seal_pos
-    floor[ey:ey + 3, ex - 1:ex + 2] = True
+    floor[ey + 1:ey + 3, ex - 1:ex + 2] = True
     floor[sy:sy + 2, sx:sx + 1] = True
 
     L = _interior_room(W, H, floor, wall_style='stone', floor_style='slate', wall_rows=1)

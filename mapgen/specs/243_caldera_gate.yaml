@@ -469,7 +469,7 @@ events:
     - {script: 'pf_box_plaque(:c07_rid_11)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -496,25 +496,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Caldera Gate Sentry: This Mantyke came up the hot river from the sea and got stuck in the caldera pools.'
-    - 'Caldera Gate Sentry: It needs cold water. Take it back to the sea for me?'
+    - 'Caldera Gate Sentry: This Mantyke rode a freak uprush from the coast and got stuck in Caldera Gate''s warm run-off. Built for cold waves, not Ashkaar soot.'
+    - 'Caldera Gate Sentry: I can''t leave post to haul it sea-ward. Will you carry it back to clean water?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C07_GIFT_3)
           then:
-          - 'Caldera Gate Sentry: Get it to water soon. It''s been patient.'
+          - 'Caldera Gate Sentry: Get it into crisp surf soon—it''s waited through Ashkaar heat without one complaint.'
           - selfswitch: [A, true]
-      - ['Caldera Gate Sentry: That''s all right. I''ll be here if you change your mind.']
+      - ['Caldera Gate Sentry: I''ll keep splashing cool bucket-water over its tank till you''re ready.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
-  - commands: ['Caldera Gate Sentry: The caldera pools are empty again. Good.']
+  - commands: ['Caldera Gate Sentry: The gate basin''s back to plain cinder-water. Feels good knowing that glider''s back in open tide.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -529,7 +529,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C07_1_TO)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 09, dir: down}
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
   story: errands
 - type: event
   name: ER Caldera Gate Clerk
@@ -542,7 +542,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C07_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 01, dir: down}
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: errands

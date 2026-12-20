@@ -213,7 +213,7 @@ events:
     - {script: 'pf_box_plaque(:c10_seq_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -300,25 +300,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Bailey Quartermaster: My Skrelp poisons the water barrels. Not on purpose, but still.'
-    - 'Bailey Quartermaster: A Zorua would at least entertain the troops. Trade me one for Skrelp?'
+    - 'Bailey Quartermaster: My Skrelp keeps drifting into the Whalebone Keep water butts and turning our stew-water bitter. A Zorua would at least boost garrison
+      morale.'
+    - 'Bailey Quartermaster: Got a Zorua? Swap it for this sneaky little Skrelp and save my cooks.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C10_TRADE_1)
           then:
-          - 'Bailey Quartermaster: Skrelp''s yours. Keep it away from drinking water.'
+          - 'Bailey Quartermaster: Ha! The lads are going to love this trickster! Keep Skrelp clear of your canteen.'
           - selfswitch: [A, true]
-      - ['Bailey Quartermaster: Then the barrels stay poisoned.']
+      - ['Bailey Quartermaster: Back to boiling kelp tea out of melted snow, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 16, dir: down}
+    graphic: {sprite: trainer_ISENMAR_OFFICER, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
-  - commands: ['Bailey Quartermaster: The troops love Zorua. It does impressions of the Thane.']
+  - commands: ['Bailey Quartermaster: Zorua shifted into the Thane during morning drill. Half the hirdmen saluted before catching on!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 16, dir: down}
+    graphic: {sprite: trainer_ISENMAR_OFFICER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -332,7 +333,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: down}
+    graphic: {sprite: trainer_ISENMAR_OFFICER, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: errands
@@ -347,7 +348,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C10_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: errands

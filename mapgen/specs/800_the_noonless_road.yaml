@@ -209,7 +209,7 @@ events:
     - {script: 'pf_box_plaque(:c15_dia_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -224,7 +224,7 @@ events:
     - {script: 'pf_box(:c15_dia_2, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -239,7 +239,7 @@ events:
     - {script: 'pf_box(:c15_dia_2, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -254,7 +254,7 @@ events:
     - {script: 'pf_box(:c15_dia_2, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -269,7 +269,7 @@ events:
     - {script: 'pf_box(:c15_dia_2, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_dial, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
@@ -282,7 +282,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/ARMAROUGE}
-    - An Armarouge stands on the noonless road, its armour glowing like embers in the half-light.
+    - An Armarouge stands sentinel on the Noonless Road, crimson plate glowing like forged coals in the perpetual twilight. It salutes sharply.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C15_STATIC_1))'
@@ -309,25 +309,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Noonless Road Wanderer: My Scraggy picks fights with everything in the dark. A Poltchageist would just float about.'
-    - 'Noonless Road Wanderer: Trade me a Poltchageist for Scraggy?'
+    - 'Noonless Road Wanderer: My Scraggy headbutts every shadow, milestone, and stray gust on the Noonless Road. A Poltchageist would drift calm beside my pack instead.'
+    - 'Noonless Road Wanderer: Trade me a Poltchageist and this swaggering Scraggy is yours?'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C15_TRADE_2)
           then:
-          - 'Noonless Road Wanderer: Scraggy''s yours. Hold up its trousers.'
+          - 'Noonless Road Wanderer: Ah, quiet emerald company! Keep Scraggy busy—and maybe hand it a belt for those trousers.'
           - selfswitch: [A, true]
-      - ['Noonless Road Wanderer: Then Scraggy keeps picking fights.']
+      - ['Noonless Road Wanderer: All right, guess it''s fighting that milestone for round four.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
-  - commands: ['Noonless Road Wanderer: Poltchageist floats about. Very peaceful.']
+  - commands: ['Noonless Road Wanderer: Poltchageist hovers silently over my shoulder. Even the Noonless Road feels serene now.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -341,7 +341,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: down}
+    graphic: {sprite: trainer_CAMPER, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands
@@ -370,7 +370,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands
@@ -385,7 +385,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C15_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 04, dir: down}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands
@@ -402,7 +402,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_antumbra, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: optional_areas
@@ -419,7 +419,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_antumbra, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: optional_areas
@@ -436,7 +436,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_antumbra, dir: down}
     cond:
       var: [STORY_CHAPTER, 15]
   story: optional_areas

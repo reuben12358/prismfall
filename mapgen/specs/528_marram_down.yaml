@@ -275,7 +275,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/ARIADOS}
-    - An Ariados hangs in a web strung between two marram tussocks, perfectly still, watching you with all six eyes.
+    - An Ariados hangs motionless in a salt-beaded web slung between marram tussocks. All six eyes lock onto your boots at once.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C01_STATIC_2))'
@@ -305,7 +305,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
+    graphic: {sprite: trainer_PICNICKER, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
@@ -320,7 +320,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C01_9)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 04, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
@@ -337,7 +337,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: optional_areas
@@ -354,7 +354,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
   story: optional_areas

@@ -930,25 +930,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Mast Ward Mechanic: This Rotom lives in my workshop''s radio. It plays music at three in the morning.'
-    - 'Mast Ward Mechanic: I need sleep more than I need music. Take it?'
+    - 'Mast Ward Mechanic: This Rotom moved into my Mast Ward workshop radio and blasts Zenith dance-wire static at three in the morning. Every morning.'
+    - 'Mast Ward Mechanic: I''m three double shifts past delirium. Please take this mischievous spark out of my wiring?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C11_GIFT_2)
           then:
-          - 'Mast Ward Mechanic: It''ll get into anything with a plug. Keep that in mind.'
+          - 'Mast Ward Mechanic: Keep it away from your toaster, fan, and fridge—unless you like appliances with opinions.'
           - selfswitch: [A, true]
-      - ['Mast Ward Mechanic: That''s all right. I''ll be here if you change your mind.']
+      - ['Mast Ward Mechanic: Wonderful. Guess I''ll learn to solder to high-voltage static.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 07, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
-  - commands: ['Mast Ward Mechanic: I sleep through the night now. It''s dull.']
+  - commands: ['Mast Ward Mechanic: Slept eight straight hours last night. Turned the radio on myself at breakfast—felt strangely lonely.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 07, dir: down}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
     cond: {self: A}
   story: event_wave
 raw: data/raw/320.npy

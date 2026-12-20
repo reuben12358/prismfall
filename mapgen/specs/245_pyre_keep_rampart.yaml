@@ -142,7 +142,7 @@ events:
     - {script: 'pf_box_plaque(:c07_rid_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -169,25 +169,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Rampart Watch: My Tynamo powers my lantern, but it keeps zapping the soldiers on patrol.'
-    - 'Rampart Watch: A Pansear would light the lantern without the shocks. Trade me?'
+    - 'Rampart Watch: My Tynamo runs my rampart lamp fine, except it zaps passing sentries for sport. A Pansear would keep the wick lit without shrieking.'
+    - 'Rampart Watch: Trade me a Pansear and this mischievous Tynamo is yours?'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C07_TRADE_2)
           then:
-          - 'Rampart Watch: Tynamo''s yours. Mind the zaps.'
+          - 'Rampart Watch: Proper flame, zero static! Watch your armour buckles around Tynamo—it aims for brass.'
           - selfswitch: [A, true]
-      - ['Rampart Watch: Then the soldiers keep getting zapped.']
+      - ['Rampart Watch: Fine, let the night watch keep jumping three feet in the air.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: down}
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
-  - commands: ['Rampart Watch: The soldiers don''t scream any more. Morale is up.']
+  - commands: ['Rampart Watch: The rampart lamp stays lit and the patrol stopped swearing at me. Morale''s never been higher!']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: down}
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -201,7 +201,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C07_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 06, dir: down}
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: errands
@@ -216,7 +216,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C07_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
+    graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: errands

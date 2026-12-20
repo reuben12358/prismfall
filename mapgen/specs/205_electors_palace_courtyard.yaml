@@ -96,7 +96,7 @@ events:
     - {script: 'pf_box_plaque(:c05_seq_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: puzzle_boxes
@@ -183,25 +183,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Palace Gardener: This Chewtle bit off half the Elector''s prize roses. The Elector wants it banished.'
-    - 'Palace Gardener: I''d rather it go to a Trainer than to the desert. Will you take it?'
+    - 'Palace Gardener: This Chewtle chomped the Elector''s prize amber roses down to thorny stumps, and the steward''s already drafting an exile warrant.'
+    - 'Palace Gardener: I''d rather hand it to a real Trainer than watch it tossed past the dunes. Take the little snapper?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C05_GIFT_3)
           then:
-          - 'Palace Gardener: Keep it away from roses. Keep it away from anything, really.'
+          - 'Palace Gardener: Keep fingers, sleeves, and priceless palace flora well clear of its jaws.'
           - selfswitch: [A, true]
-      - ['Palace Gardener: That''s all right. I''ll be here if you change your mind.']
+      - ['Palace Gardener: Hurry if you change your mind—the steward''s sharpening his quill.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
-  - commands: ['Palace Gardener: The roses are growing back. The Elector is calmer.']
+  - commands: ['Palace Gardener: Fresh rosebuds are peeking out on the terrace, and the steward''s blood pressure finally dropped.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -215,7 +215,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C05_3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 06, dir: down}
+    graphic: {sprite: trainer_GENTLEMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: errands
@@ -230,7 +230,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C05_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
+    graphic: {sprite: trainer_CANTOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
   story: errands

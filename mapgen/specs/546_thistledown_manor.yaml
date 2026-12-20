@@ -329,7 +329,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/DELCATTY}
-    - A Delcatty is curled on a dusty armchair in the abandoned hall, as if the manor still belonged to it.
+    - A Delcatty lounges on a velvet armchair amid the ruined hall like the rightful heir to the manor. It yawns and flicks a paw your way.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C02_STATIC_2))'
@@ -361,7 +361,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas
@@ -378,7 +378,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas

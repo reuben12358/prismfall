@@ -181,7 +181,7 @@ events:
     - {script: 'pf_box_plaque(:c17_lev_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -196,7 +196,7 @@ events:
     - {script: 'pf_box(:c17_lev_7, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -211,7 +211,7 @@ events:
     - {script: 'pf_box(:c17_lev_7, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -226,7 +226,7 @@ events:
     - {script: 'pf_box(:c17_lev_7, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -241,7 +241,7 @@ events:
     - {script: 'pf_box(:c17_lev_7, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -256,7 +256,7 @@ events:
     - {script: 'pf_box(:c17_lev_7, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -271,7 +271,7 @@ events:
     - {script: 'pf_box(:c17_lev_7, 5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
@@ -284,7 +284,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/SNEASLER}
-    - A Sneasler is clinging to the inverted ceiling, claws dug in, watching you upside down.
+    - A Sneasler clings effortlessly upside down to the Inverted Ward ceiling, violet claws hooked deep in stone. It drops its gaze onto you.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C17_STATIC_1))'

@@ -200,25 +200,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Dragon Roost Keeper: My Tympole keeps singing to the dragons at night. They don''t sleep. Nobody sleeps.'
-    - 'Dragon Roost Keeper: A Minior would glow quietly instead. Trade me one for Tympole?'
+    - 'Dragon Roost Keeper: My Tympole serenades the Pyre Keep wyrms at two in the morning. Cranky dragons scorch the thatch! A Minior would just glow quiet.'
+    - 'Dragon Roost Keeper: Got a Minior? Swap it for this midnight choirboy before the roost mutinies!'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C07_TRADE_1)
           then:
-          - 'Dragon Roost Keeper: Tympole''s yours. Let it sing somewhere with fewer dragons.'
+          - 'Dragon Roost Keeper: Silence at last! Let Tympole sing somewhere that doesn''t breathe fire back.'
           - selfswitch: [A, true]
-      - ['Dragon Roost Keeper: Then the dragons and I stay awake.']
+      - ['Dragon Roost Keeper: Great—another night of lullabies answered by roaring flamethrowers.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
-  - commands: ['Dragon Roost Keeper: Minior glows, the dragons sleep. Perfect.']
+  - commands: ['Dragon Roost Keeper: Minior floats over the stalls like a quiet ember-star. Even the crankiest wyrms sleep straight through.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -232,7 +232,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C07_2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: errands
@@ -247,7 +247,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C07_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 09, dir: down}
+    graphic: {sprite: trainer_ASHKAAR_EMBER_RIDER, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: errands

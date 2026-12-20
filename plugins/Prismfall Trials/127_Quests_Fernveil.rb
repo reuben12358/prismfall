@@ -67,9 +67,9 @@ tr.quest(:FV_ACADEMY, FV_BASE.merge({
   :reward => { :items => [[:SMOKEBALL, 1], [:EXPCANDYS, 3]] },
   :scenes => {
     :offer => [
-      [:RENZO, :neutral, "Welcome to Fernveil Academy, \\PN. Every shinobi who walks under these ferns starts with three spars—Kai, Nori, and Taro."],
-      [:RENZO, :neutral, "One after another, and no Lodge between them. Win all three and you wear the Leaf Ribbon."],
-      { :choice => [:RENZO, :neutral, "Will you take the test?"], :cancel => 1, :options => [
+      [:RENZO, :neutral, "Welcome to Fernveil's cedar ring, \\PN. Every shinobi who walks under these fronds begins the same way—three spars: Kai, Nori, and Taro."],
+      [:RENZO, :neutral, "Back to back, no Healing Lodge between bouts, and no begging the ferns for mercy. Best all three and you tie on the Leaf Ribbon."],
+      { :choice => [:RENZO, :neutral, "Care to step onto the moss?"], :cancel => 1, :options => [
         ["I'm ready.", [
           { :accept => true },
           { :script => proc { |_ctx|
@@ -78,19 +78,19 @@ tr.quest(:FV_ACADEMY, FV_BASE.merge({
                 Prismfall::CloneGauntlet.record(:academy_badges, $player.badge_count)
               end
             } },
-          [:RENZO, :neutral, "Remember who led your team onto this ground today. Our illusionists have a habit of testing your memory later."],
+          [:RENZO, :neutral, "Keep a sharp eye on who leads your team onto this ground today. Our illusionists have a wicked habit of quizzing your memory later."],
           { :run => :spars }]],
-        ["Not yet.", [[:RENZO, :neutral, "The ferns will wait. So will the three of them."]]]] }
+        ["Not yet.", [[:RENZO, :neutral, "The ferns aren't going anywhere. Neither are those three, though Kai's already bouncing on his heels."]]]] }
     ],
     :spars => [
-      [:KAI, :happy, "First step of the Entrance Test! Speed beats steel if you read the wind first."],
+      [:KAI, :happy, "First blade of the Entrance Test! Speed beats steel every time—let's see if you can read the wind!"],
       { :gauntlet => [[:NINJA_GENIN, "Kai", 0], [:NINJA_GENIN, "Nori", 0], [:NINJA_GENIN, "Taro", 0]], :heal_between => false,
-        :won => [[:TARO, :surprised, "Three spars, three falls..."],
-                 [:RENZO, :happy, "Then it is settled. Tie this on, \\PN: the Leaf Ribbon. Fernveil's doors are yours, and so are its jobs."],
+        :won => [[:TARO, :surprised, "Wait—all three of us, in one breath? Not even a breather between spars?!"],
+                 [:RENZO, :happy, "Clean footwork, steadier nerve. Tie this on, \\PN—the Leaf Ribbon. Fernveil's hearth, bank, and job board stand open to you."],
                  { :flag => [:leaf_ribbon, true] }, { :complete => true }],
-        :lost => [[:RENZO, :neutral, "The test does not end when you fall. Rest, and come back to the courtyard."]] }
+        :lost => [[:RENZO, :neutral, "No shame in kissing the moss on your first try. Catch your breath at the Lodge and come back when your stance settles."]] }
     ],
-    :after => [[:RENZO, :neutral, "A Leaf Ribbon does not make a shinobi. What you do while wearing it does."]]
+    :after => [[:RENZO, :neutral, "A Leaf Ribbon never made a shinobi on its own—it's what you carry while wearing it that counts. Try not to let Kai hear you say that."]]
   }
 }))
 
@@ -103,25 +103,25 @@ tr.quest(:FV_CANOPY, FV_BASE.merge({
   :reward => { :items => [[:EXPERTBELT, 1], [:EXPCANDYM, 3]] },
   :scenes => {
     :offer => [
-      [:MEI, :serious, "Directorate timber-scouts have been sniffing near the Briarwick edge. Two of them read our leaf-marks this morning."],
-      [:MEI, :serious, "They're at the Lantern Gate now, mapping it. If that map leaves the wood, Fernveil stops being hidden."],
-      { :choice => [:MEI, :neutral, "Stay low, stay sharp, and cover my flank. Coming?"], :cancel => 1, :options => [
+      [:MEI, :serious, "Directorate timber-scouts have been sniffing along the Briarwick treeline since dawn. Two of them actually cracked our leaf-marks."],
+      [:MEI, :serious, "They're crouched outside the Lantern Gate right now with charcoal and parchment. If that sketch leaves Gossamer Wood, Fernveil stops being a secret."],
+      { :choice => [:MEI, :neutral, "Stay low, keep your voice down, and cover my left flank. Coming?"], :cancel => 1, :options => [
         ["Lead the way.", [{ :accept => true }, { :run => :gate }]],
-        ["Give me a moment.", [[:MEI, :neutral, "A moment. Not an hour."]]]] }
+        ["Give me a moment.", [[:MEI, :neutral, "A moment. Not half an afternoon—they draw fast."]]]] }
     ],
     :gate => [
-      "Two figures in Directorate grey crouch by the gate lanterns, a half-drawn map pinned under a stone.",
-      [:MEI, :serious, "Now!"],
+      "Two figures in Directorate slate-grey crouch beneath the gate lanterns, a half-drawn map of Fernveil pinned flat under a river stone.",
+      [:MEI, :serious, "Left flank, \\PN—now!"],
       { :partner_battle => [[:NINJA_KUNOICHI, "Mei", 0], [:DIRECTORATE_RECON, "Sorrel", 0], [:DIRECTORATE_RECON, "Tamar", 0]],
-        :won => ["The scouts leave the map and run. Mei holds it over a gate lantern until it curls into ash.",
+        :won => ["The scouts bolt for the fernline without looking back. Mei lifts their half-drawn map over a gate lantern until the paper curls into weightless ash.",
                  { :script => proc { |_ctx|
                      Prismfall::CloneGauntlet.record(:partner, "Kunoichi Mei", decoys: ["Genin Kai", "Genin Nori", "Master Renzo", "Chief Haru"])
                    } },
-                 [:MEI, :happy, "Good flank. Fernveil stays hidden another season."],
+                 [:MEI, :happy, "Clean flank, zero loose ink. Fernveil stays off the Directorate's ledgers another season—thank you, \\PN."],
                  { :complete => true }],
-        :lost => [[:MEI, :serious, "They got away with nothing, at least. Heal up. They'll be back, and so will we."]] }
+        :lost => [[:MEI, :serious, "They bolted empty-handed, at least—I tore the map in half while you pulled back. Heal up; Directorate scouts always double back."]] }
     ],
-    :after => [[:MEI, :neutral, "Directorate grey shows up a long way off in a green wood. Remember that."]]
+    :after => [[:MEI, :neutral, "Directorate grey sticks out a mile off against green moss. You'd think an empire with that many ledgers could afford green cloaks."]]
   }
 }))
 
@@ -137,40 +137,40 @@ tr.quest(:FV_SCROLL, FV_BASE.merge({
   :reward => { :money => 6000 },
   :scenes => {
     :offer => [
-      "A bell rings over Fernveil, three times and then once.",
-      [:RENZO, :angry, "The Scroll of Dew is gone from the shrine. Kage took it—one of mine, once. He left the Academy with a grudge and came back for the one thing we told him he could never read."],
-      [:RENZO, :serious, "He ran for the coast. Ebbmouth's docks see everyone who leaves Elowen by sea."],
-      { :choice => [:RENZO, :serious, "Will you bring it back?"], :cancel => 1, :options => [
-        ["I'll find him.", [{ :accept => true }, [:RENZO, :neutral, "Ask the dockhands. Kage was never good at being forgettable."]]],
-        ["Not now.", [[:RENZO, :neutral, "Every hour puts him a mile further north."]]]] }
+      "The iron watch-bell above Fernveil tolls—three sharp strikes, a breath, and one low note.",
+      [:RENZO, :angry, "The Scroll of Dew is gone from the Elder Shrine. Kage took it—one of my own students, years back. Left the ring with a bruised pride and came back for the one ink-roll we swore he'd never touch."],
+      [:RENZO, :serious, "He broke north toward the coast. Nobody slips out of Elowen by sea without Ebbmouth's dockhands seeing their boots."],
+      { :choice => [:RENZO, :serious, "Will you run him down and bring our scroll home?"], :cancel => 1, :options => [
+        ["I'll find him.", [{ :accept => true }, [:RENZO, :neutral, "Ask along Ebbmouth's wharves. For a boy trained in stealth, Kage could never resist making an exit people talk about."]]],
+        ["Not now.", [[:RENZO, :neutral, "Don't wait long. Every hour puts another league of salt and snow between us and that seal."]]]] }
     ],
     :ebbmouth => [
-      [:DOCKHAND, :neutral, "A hooded runner? Came over the warehouse roofs at dawn, jumping gaps no sane body would jump."],
-      [:DOCKHAND, :neutral, "Last I saw, he was on the snow road north. The Whalebone Road, toward Rimeholt."],
+      [:DOCKHAND, :neutral, "A hooded runner? Oh, you mean the show-off who vaulted three herring crates at sunrise just to avoid using the stairs like a normal person?"],
+      [:DOCKHAND, :neutral, "Took a coal barge's dinghy straight for the frostline—last I spotted his cloak, he was booking it up the Whalebone Road toward Rimeholt."],
       { :step => :whalebone }
     ],
     :whalebone => [
-      "A cloaked figure stands in the snow with its back to you...",
-      "...and bursts into a puff of smoke. A stuffed sack in a borrowed cloak drops into the drift.",
-      [:KAGE, :smug, "Fernveil sent a tourist? Turn back. Rimeholt's harbour freezes over faster than you'd think."],
+      "A dark-cloaked silhouette stands motionless in the swirling snow with its back turned to you...",
+      "...and pops into a theatrical cloud of cedar smoke! A weighted grain sack in a borrowed cloak flops unceremoniously into the drift.",
+      [:KAGE, :smug, "Ha! Renzo really sent an errand-runner to fetch his precious heirloom? Go home before your ears frost off—Rimeholt's harbour freezes faster than Fernveil's little tricks!"],
       { :step => :quay }
     ],
     :quay => [
-      [:KAGE, :angry, "They kept it locked in a shrine for a hundred years and told us it was too dangerous to read. I'm done being told."],
+      [:KAGE, :angry, "A hundred years locked behind cedar lattice, and all Renzo ever said was 'you aren't ready.' I'm done waiting for old men to hand out permission!"],
       { :trainer => [:NINJA_ROGUE, "Kage", 0],
-        :won => ["Kage drops the scroll case on the ice and is over the harbour wall before it stops rolling.",
-                 { :step => :return }, "You pick up the Scroll of Dew."],
-        :lost => [[:KAGE, :smug, "Go home. Tell Renzo the scroll's in better hands."]] }
+        :won => ["Kage's jaw tightens. He drops the lacquered scroll-case onto the frosted stone and vaults cleanly over the harbour seawall before the cylinder even stops rolling.",
+                 { :step => :return }, "You retrieve the Scroll of Dew—its silk knot still unbroken."],
+        :lost => [[:KAGE, :smug, "That's the best Fernveil's new favourite can muster? Walk back south and tell Renzo the Scroll of Dew finally found someone brave enough to carry it."]] }
     ],
     :return => [
-      [:HARU, :neutral, "The Scroll of Dew... still sealed. Kage never broke the knot."],
-      [:HARU, :neutral, "He thinks we hid it out of fear. We hid it because every hand that opened it wanted something from it. Choose something from the village, \\PN—you have earned it."],
+      [:HARU, :neutral, "The Scroll of Dew... and the silk knot is still untouched. Kage ran half the length of Velmora and still couldn't bring himself to break the seal."],
+      [:HARU, :neutral, "He thinks we locked it away out of fear. We locked it away because every hand that reaches for it in anger only reads back its own shadow. Choose a keepsake from the village, \\PN—you've earned it."],
       { :choice => [:HARU, :neutral, "Which will you take?"], :options => [
         ["Wise Glasses.", [{ :item => [:WISEGLASSES, 1] }]],
         ["Muscle Band.", [{ :item => [:MUSCLEBAND, 1] }]]] },
       { :complete => true }
     ],
-    :after => [[:RENZO, :sad, "Kage is still out there. Fernveil taught him to vanish. We never taught him where to stop."]]
+    :after => [[:RENZO, :sad, "Kage is still out there in the frost somewhere. We taught him how to vanish in six paces—we just never taught him when to stand still."]]
   }
 }))
 
@@ -183,21 +183,21 @@ tr.quest(:FV_SHADOWS, FV_BASE.merge({
   :reward => { :money => 8000 },
   :scenes => {
     :offer => [
-      [:HARU, :neutral, "The stream behind the shrine raises one Froakie a generation. This one has been watching you since you brought the scroll home."],
-      [:HARU, :neutral, "Take it. Ren will want to meet you both when you hold thirteen badges—he tests every shinobi who carries one of ours."],
+      [:HARU, :neutral, "The cold brook behind the Elder Shrine raises only one Froakie a generation. Ever since you brought the Scroll of Dew home, this little watcher hasn't taken its eyes off your boots."],
+      [:HARU, :neutral, "Take it with you, \\PN. Once you hold thirteen Badges, step into the square and face Illusionist Ren—he tests every shinobi who raises one of our brook-born."],
       { :accept => true },
       { :gift => :FV_FROAKIE },
-      [:HARU, :neutral, "Raise it well. A Froakie remembers who it chose."]
+      [:HARU, :neutral, "Look after it well. A Froakie never forgets the first hand it chose to jump into."]
     ],
     :copies => [
-      [:REN, :smug, "Five shadows, one truth—every copy I cast lies about your own road. Only I will tell it straight."],
-      "Five Illusionist Rens step out of the lantern light.",
+      [:REN, :smug, "Five shadows, one truth—and not a single coin-flip to save you. Every phantom I cast tells a neat, convincing lie about your own road; only the real me tells it straight."],
+      "Five identical Illusionist Rens step smoothly out of the lantern mist, every one wearing the exact same crooked smile.",
       { :clone_gauntlet => [:fernveil_copy, [:NINJA_PHANTOM, "Ren", 0]],
-        :won => [[:REN, :happy, "You found the one that was mine. Haru keeps a stone for those who do."],
+        :won => [[:REN, :happy, "Well, well—you spotted the real grin on the first cut! Go see Chief Haru when you're ready; he's been warming a very particular stone for anyone who sees through me."],
                  { :complete => true }],
-        :lost => [[:REN, :neutral, "The leaves scatter, and so do I. Come back to the square when your memory is sharper."]] }
+        :lost => [[:REN, :neutral, "Poof go the leaves, and poof goes your streak! Dust off your memory and meet me back in the square whenever you're sharp again."]] }
     ],
-    :after => [[:REN, :neutral, "Four lies and one honest memory. Most people trust the loudest copy."]]
+    :after => [[:REN, :neutral, "Four polished lies and one plain memory. You'd be amazed how often people pick whichever copy sounds the most dramatic."]]
   }
 }))
 
@@ -210,13 +210,13 @@ tr.quest(:FV_STONE, FV_BASE.merge({
   :reward => { :items => [[:GRENINJITE, 1]] },
   :scenes => {
     :offer => [
-      [:HARU, :neutral, "Ren tells me you saw through him. Then this is yours: a stone cut from the same heart as mine."],
+      [:HARU, :neutral, "Ren came by grinning like a Meowth that stole the cream—he says you cut right through his five shadows. Then this belongs in your palm, \\PN: a heartstone split from the same river-vein as mine."],
       { :accept => true },
       { :complete => true },
-      [:HARU, :neutral, "With a Mega Ring, your Greninja will remember everything it has ever been."]
+      [:HARU, :neutral, "Pair it with your Mega Ring, and your Greninja will answer with everything it has ever been."]
     ],
-    :waiting => [[:HARU, :neutral, "I am keeping a stone for you. Not yet—come back when you hold sixteen badges. Some power waits for the road to be ready."]],
-    :after => [[:HARU, :neutral, "It hums when your Greninja is near. It always did when mine was."]]
+    :waiting => [[:HARU, :neutral, "I am keeping a humming stone safe for you beneath the shrine. Not quite yet—bring me sixteen Badges first. Power like this asks for a road wide enough to hold it."]],
+    :after => [[:HARU, :neutral, "Feel that faint hum in your pocket whenever Greninja steps out? Mine still sings the exact same note."]]
   }
 }))
 
@@ -229,23 +229,23 @@ tr.quest(:FV_CROWN, FV_BASE.merge({
   :reward => { :money => 15000 },
   :scenes => {
     :offer => [
-      [:HARU, :neutral, "Seventeen Badges and a road longer than most lives. The succession lantern is lit, \\PN."],
-      [:HARU, :serious, "Every chief of Fernveil has had to beat the last one. I would rather lose to you than to anyone."],
-      { :choice => [:HARU, :serious, "Will you fight me for the Leaf Crown?"], :cancel => 1, :options => [
+      [:HARU, :neutral, "Seventeen Badges, and dust from every kingdom in Velmora on your hem. Look up, \\PN—the succession lantern is lit beneath the Elder Fern."],
+      [:HARU, :serious, "Every chief Fernveil has ever known had to outlast the one standing before them. If my time on this moss has to end, I'd rather lose to you than to anyone alive."],
+      { :choice => [:HARU, :serious, "Will you cross blades with me for the Leaf Crown?"], :cancel => 1, :options => [
         ["I will.", [{ :accept => true }, { :run => :duel }]],
-        ["Not yet.", [[:HARU, :neutral, "The lantern burns until you're ready."]]]] }
+        ["Not yet.", [[:HARU, :neutral, "Take your time. The succession lantern burns steady until you step back into the light."]]]] }
     ],
     :duel => [
       { :trainer => [:NINJA_CHIEF, "Haru", 0],
-        :won => [[:HARU, :happy, "The leaves have chosen. Fernveil is in your keeping, Shadow."],
-                 [:HARU, :neutral, "Every chief leaves the next one an heirloom. Take one of mine."],
-                 { :choice => [:HARU, :neutral, "Which heirloom?"], :options => [
+        :won => [[:HARU, :happy, "There it is—the wind turned, and the leaves chose. Fernveil rests in steady hands now, Shadow."],
+                 [:HARU, :neutral, "Every chief leaves their successor an heirloom from the cedar chest. Choose whichever serves your road best."],
+                 { :choice => [:HARU, :neutral, "Which heirloom will you carry?"], :options => [
                    ["Focus Sash.", [{ :item => [:FOCUSSASH, 1] }]],
                    ["Loaded Dice.", [{ :item => [:LOADEDDICE, 1] }]]] },
                  { :flag => [:shadow_of_fernveil, true] }, { :complete => true }],
-        :lost => [[:HARU, :neutral, "Not today. The lantern will still be lit tomorrow."]] }
+        :lost => [[:HARU, :neutral, "Not this evening—these old knees still have one sprint left in them! Rest at the Lodge; the lantern will still be waiting tomorrow."]] }
     ],
-    :after => [[:HARU, :happy, "Shadow of Fernveil. The ferns will bow when you walk under them. Ignore them; they'll get over it."]]
+    :after => [[:HARU, :happy, "Shadow of Fernveil. Half the fronds in the village dip when you walk past now—ignore them, it goes straight to their roots."]]
   }
 }))
 

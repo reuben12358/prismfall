@@ -140,7 +140,7 @@ events:
     - {script: 'pf_box_plaque(:c08_lev_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -155,7 +155,7 @@ events:
     - {script: 'pf_box(:c08_lev_7, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -170,7 +170,7 @@ events:
     - {script: 'pf_box(:c08_lev_7, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -185,7 +185,7 @@ events:
     - {script: 'pf_box(:c08_lev_7, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -200,7 +200,7 @@ events:
     - {script: 'pf_box(:c08_lev_7, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -215,7 +215,7 @@ events:
     - {script: 'pf_box(:c08_lev_7, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -227,25 +227,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Ashwood Hermit: My Golett guards my hut, but it stands there for days without moving. I want something that moves.'
-    - 'Ashwood Hermit: A Druddigon, maybe. Trade me one for Golett?'
+    - 'Ashwood Hermit: My Golett stands sentry by my Ashwood shack five days straight without blinking—makes me feel like stone. I want a lively Druddigon.'
+    - 'Ashwood Hermit: Got a Druddigon? Trade it for this tireless ancient Golett?'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C08_TRADE_2)
           then:
-          - 'Ashwood Hermit: Golett''s yours. It''ll stand guard for you forever.'
+          - 'Ashwood Hermit: Ha! Look at those jagged wings! Golett''s yours—it''ll guard your camp till the stars go cold.'
           - selfswitch: [A, true]
-      - ['Ashwood Hermit: Then Golett and I stand still a while longer.']
+      - ['Ashwood Hermit: Guess Golett and I will keep our staring contest going a while longer.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic: {sprite: trainer_RUINMANIAC, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
-  - commands: ['Ashwood Hermit: Druddigon moves. A lot. Maybe too much.']
+  - commands: ['Ashwood Hermit: Druddigon knocks over my kettle twice a day. Loud, clumsy, and worth every dent.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic: {sprite: trainer_RUINMANIAC, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -259,7 +259,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C08_1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: errands
@@ -276,7 +276,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_ossaria, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: optional_areas

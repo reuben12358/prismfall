@@ -293,7 +293,7 @@ events:
     - {script: 'pf_box_plaque(:c09_lev_7)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 9]
   story: puzzle_boxes
@@ -308,7 +308,7 @@ events:
     - {script: 'pf_box(:c09_lev_7, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 9]
   story: puzzle_boxes
@@ -323,7 +323,7 @@ events:
     - {script: 'pf_box(:c09_lev_7, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 9]
   story: puzzle_boxes
@@ -338,7 +338,7 @@ events:
     - {script: 'pf_box(:c09_lev_7, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 9]
   story: puzzle_boxes
@@ -353,7 +353,7 @@ events:
     - {script: 'pf_box(:c09_lev_7, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 9]
   story: puzzle_boxes
@@ -368,7 +368,7 @@ events:
     - {script: 'pf_box(:c09_lev_7, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 9]
   story: puzzle_boxes
@@ -385,7 +385,7 @@ events:
         \    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_elowen, dir: down}
     cond:
       var: [STORY_CHAPTER, 9]
   story: optional_areas

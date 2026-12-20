@@ -396,7 +396,7 @@ events:
     - {script: 'pf_box_plaque(:c10_log_5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -411,7 +411,7 @@ events:
     - {script: 'pf_box(:c10_log_5, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -426,7 +426,7 @@ events:
     - {script: 'pf_box(:c10_log_5, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -441,7 +441,7 @@ events:
     - {script: 'pf_box(:c10_log_5, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_statue, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
@@ -454,7 +454,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/CRAWDAUNT}
-    - A Crawdaunt is guarding a crack in the pass's ice, claws snapping at anything that comes near.
+    - A Crawdaunt braces beside a jagged fissure in the pass ice, scarlet claws snapping loud enough to echo off the glacier walls.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C10_STATIC_3))'
@@ -486,7 +486,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_isenmar, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: optional_areas
@@ -503,7 +503,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_isenmar, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: optional_areas
@@ -520,7 +520,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_isenmar, dir: down}
     cond:
       var: [STORY_CHAPTER, 10]
   story: optional_areas

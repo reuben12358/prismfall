@@ -183,7 +183,7 @@ events:
     - {script: 'pf_box_plaque(:c16_swa_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -198,7 +198,7 @@ events:
     - {script: 'pf_box(:c16_swa_6, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -213,7 +213,7 @@ events:
     - {script: 'pf_box(:c16_swa_6, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -228,7 +228,7 @@ events:
     - {script: 'pf_box(:c16_swa_6, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
@@ -243,7 +243,7 @@ events:
     - {script: 'pf_box(:c16_swa_6, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object boulder, dir: down}
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes

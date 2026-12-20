@@ -136,7 +136,7 @@ events:
     - {script: 'pf_box_plaque(:c08_rid_4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
@@ -164,7 +164,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/CAMERUPT}
-    - A Camerupt is dozing in a hollow of warm ash, smoke rising from its humps.
+    - A Camerupt dozes in a cradle of warm volcanic ash, twin humps venting lazy curls of cinder. One heavy eyelid cracks open at your step.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C08_STATIC_5))'

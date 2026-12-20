@@ -331,7 +331,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/PYUKUMUKU}
-    - A Pyukumuku is lying in a tide pool in the cave. It wobbles indignantly when you get close.
+    - A Pyukumuku sits plump and immovable in an icy cave pool. When your shadow falls across the rim, it quivers with fierce indignation.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C03_STATIC_4))'
@@ -363,7 +363,7 @@ events:
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_oa_isenmar, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
   story: optional_areas

@@ -305,7 +305,7 @@ events:
     - {script: 'pf_box_plaque(:c12_tog_8)'}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -407,25 +407,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Glassmere Sage: This Oranguru has been sitting by the mere longer than I have, giving advice to anyone who asks.'
-    - 'Glassmere Sage: It says it wants to travel. It told me. Will you take it?'
+    - 'Glassmere Sage: This Oranguru has sat beside Glassmere longer than I''ve had grey hair, handing quiet counsel to lost travellers with a flick of its leaf-fan.'
+    - 'Glassmere Sage: This morning it pointed down the road and looked square at me. It wants a Trainer—not a hermit. Take it?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C12_GIFT_1)
           then:
-          - 'Glassmere Sage: Listen to it. It knows more than either of us.'
+          - 'Glassmere Sage: Listen when it tilts its head—it sees two turns ahead of most humans.'
           - selfswitch: [A, true]
-      - ['Glassmere Sage: That''s all right. I''ll be here if you change your mind.']
+      - ['Glassmere Sage: It is patient. It will sit by the water until the right stride passes again.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
-  - commands: ['Glassmere Sage: I sit by the mere alone now. I give worse advice.']
+  - commands: ['Glassmere Sage: Folk still come to the mere asking for advice. I do my best, though Oranguru was wiser.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 15, dir: down}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -436,25 +436,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Glassmere Fisher: My Swablu keeps getting tangled in my fishing lines. A Cramorant would catch the fish for me.'
-    - 'Glassmere Fisher: Trade me a Cramorant for Swablu?'
+    - 'Glassmere Fisher: My Swablu naps straight on my Glassmere reels and tangles forty yards of silk line into a cloud. A Cramorant would actually dive for my supper.'
+    - 'Glassmere Fisher: Have you a Cramorant? I''ll trade you this fluffy little Swablu for it.'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C12_TRADE_2)
           then:
-          - 'Glassmere Fisher: Swablu''s yours. It''ll sing you to sleep.'
+          - 'Glassmere Fisher: Now THAT''S a proper fishing beak! Let Swablu perch on your pack—it sings folk straight to sleep.'
           - selfswitch: [A, true]
-      - ['Glassmere Fisher: Then I''ll keep untangling Swablu.']
+      - ['Glassmere Fisher: Another afternoon untangling feathers from wet line, then.']
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
-  - commands: ['Glassmere Fisher: Cramorant catches more than I ever did.']
+  - commands: ['Glassmere Fisher: Cramorant hauls in trout twice as fast as my rod ever did—and occasionally a bewildered Pikachu.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 25, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond: {self: A}
   story: event_wave
 - type: event
@@ -468,7 +468,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 28, dir: down}
+    graphic: {sprite: trainer_FISHERMAN, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands
@@ -483,7 +483,7 @@ events:
     - {script: 'pf_trial_talk(:ER_C12_14)'}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 11, dir: down}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands
