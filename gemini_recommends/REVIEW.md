@@ -3643,7 +3643,8 @@ Five Trials quests (`127_Quests_Fernveil.rb`, talk rows in `159`), every fight r
 | I The Academy Test | 2 badges | Renzo | Kai, Nori, Taro back to back (Lv 29–31) | Smoke Ball, Exp. Candy S ×3 |
 | II Shadow of the Canopy | 5 | Mei | a double beside Mei vs two Directorate Recon (Lv 44–46) | Expert Belt, Exp. Candy M ×3 |
 | III The Stolen Scroll | 9 | Renzo → Haru | chase Ebbmouth → Whalebone Road → Rimeholt; Kage (Lv 59–61) | Wise Glasses or Muscle Band |
-| IV Five Shadows, One Truth | 12 / 13 / 16 | Haru, Ren | Froakie at 12; Ren's copies at 13 (Lv 74–77); Greninjite at 16 | Froakie, Greninjite |
+| IV Five Shadows, One Truth | 12 / 13 | Haru, Ren | Froakie at 12; Ren's copies at 13 (Lv 74–77) | Froakie |
+| The Humming Heartstone | 16 | Haru | — (its own card, so its unlock gates the stone) | Greninjite |
 | V The Leaf Crown | 17 | Haru | Haru, Mega Greninja ace (Lv 88–90) | Focus Sash or Loaded Dice |
 
 Your levels in the arc doc (18–20, 55–58, 84–88) were below the bands; I used the bands (balance call).
@@ -3669,10 +3670,13 @@ New `tools/audit/extra_rooms.py` (in run_checks) walks each room from its door. 
   at the start. Ten "crystal outcrop" events close the gaps: (4,9) (7,9) (9,9) (10,9) (12,9) (13,9) (14,7) (14,8) (17,9) (18,9).
 - **X4 (944):** the porch cell (11,11) gave a second way onto the glyph: 7 complete walks instead of 1. I put rubble
   there.
-X1, X5 and X6 match their proofs. **For you:** when you redraw 941, 942 or 944 with real walls in those places, drop that
+X1, X5 and X6 match their proofs. I also added registry entries for 530, 531 and 940–945 to `design/maps.json`; please
+correct anything you'd describe differently. **For you:** when you redraw 941, 942 or 944 with real walls in those places, drop that
 room's entry from `story_zzz_extra_rooms.py`. The audit will tell you if the walls are right.
 All six are now on Reset Puzzle. It resets each room the way its own terminal does, homes X1's stones and puts the
 player at the door (`mapgen/puzzles/extra.py` ROOMS + RUBY; a guard).
 
 ### 6. Your Gym 14 and 18 changes, walked
 Gym 14 with Bell 1 moved and Gym 18 with the narrowed 472 gate: both solved walks reach the arena with 0 problems.
+
+Full checks after all of this: 57 run, 0 failed.
