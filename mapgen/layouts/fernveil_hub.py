@@ -132,117 +132,111 @@ def build_530():
         L[2, cy, cx] = 0
     _stamp_to_L(L, 'pf_signpost', 13, 17, TID53)  # Solid Cedar Job Board post at (13, 18)
 
-    # --- Hub Scripts ---
-    board_rb = (
-        'pbMessage(_INTL("FERNVEIL CEDAR JOB BOARD — {1}", pf_hub_rank))\n'
-        'pf_hub_board'
+    # --- 100% Pokémon-Only Fernveil PMD Hub Scripts ---
+    veil_enter_rb = (
+        'if defined?(PrismfallPMD) && !PrismfallPMD.active?\n'
+        '  pf_pmd_enter\n'
+        'end'
     )
-    hana_rb = (
-        'pbMessage(_INTL("Board Keeper Hana: Welcome back to Fernveil, \\\\PN! Your standing: {1}", pf_hub_rank))\n'
-        'if pbConfirmMessage(_INTL("Hana: Want to look over today\'s rescues, outlaws, and deliveries?"))\n'
+    veil_exit_rb = (
+        'pf_pmd_exit if defined?(PrismfallPMD)\n'
+        'pbFadeOutIn { $game_temp.player_new_map_id = 524; $game_temp.player_new_x = 75; $game_temp.player_new_y = 58; $game_temp.player_new_direction = 4; $scene.transfer_player }'
+    )
+    board_rb = (
+        'pbMessage(_INTL("FERNVEIL BOUNTY BOARD — {1}", defined?(PrismfallPMD) ? PrismfallPMD.rank_name : pf_hub_rank))\n'
+        'if defined?(PrismfallPMD)\n'
+        '  pf_pmd_board\n'
+        'else\n'
         '  pf_hub_board\n'
         'end'
     )
-    bram_rb = (
-        'pbMessage(_INTL("Old Bram (Hollow-Oak Bank): Money tucked in our oak stays safe even if your team blacks out on the road."))\n'
+    chatot_rb = (
+        'pbMessage(_INTL("Chatot: Squawk! Welcome to Fernveil, shinobi! Standing: {1}!", defined?(PrismfallPMD) ? PrismfallPMD.rank_name : pf_hub_rank))\n'
+        'if pbConfirmMessage(_INTL("Chatot: Ready to check today\'s Rescue & Fight Bounties?"))\n'
+        '  defined?(PrismfallPMD) ? pf_pmd_board : pf_hub_board\n'
+        'end'
+    )
+    duskull_rb = (
+        'pbMessage(_INTL("Duskull (Hollow-Oak Bank): Kee-hee-hee! Poké stored in my vault stays safe even if you faint in a dungeon!"))\n'
         'pf_hub_bank'
     )
-    pip_rb = (
-        'pbMessage(_INTL("Pip (Fern Press): Three berries, one wooden press, and a tonic your Pokémon won\'t forget!"))\n'
+    spinda_rb = (
+        'pbMessage(_INTL("Spinda (Fern Press): Spin-spin! Three berries make one fresh juice—+5 EVs, with a chance of a sparkling +10 EV Rare Drink!"))\n'
         'pf_hub_cafe'
     )
-    twin_rb = (
-        'pbMessage(_INTL("Tilo: Welcome to the Twin Canopy Stall!\\nMilo: Higher Job Board ranks and more Badges unlock our finest stock!"))\n'
+    kecleon_rb = (
+        'pbMessage(_INTL("Green Kecleon: Welcome to the Twin Canopy Stall!\\nPurple Kecleon: Higher shinobi ranks unlock rarer supplies!"))\n'
         'pf_hub_shop'
     )
-    kenji_rb = (
-        'if defined?(Prismfall::KaitoDojos)\n'
-        '  Prismfall::KaitoDojos.talk_envoy(530)\n'
+    shiftry_rb = (
+        'if defined?(PrismfallPMD)\n'
+        '  pf_pmd_shiftry\n'
         'else\n'
-        '  pbMessage(_INTL("Disciple Kenji: Warden Kaito sends his regards from Ironreach. Keep your stance sharp!"))\n'
+        '  pbMessage(_INTL("Elder Shiftry: Stand tall beneath the Veil of Leaves, young shinobi."))\n'
         'end'
     )
-    renzo_rb = (
-        'if defined?(Prismfall::CloneGauntlet) && $player && $player.party && $player.party[0]\n'
-        '  Prismfall::CloneGauntlet.record(:academy_lead, $player.party[0].species)\n'
-        '  Prismfall::CloneGauntlet.record(:academy_badges, $player.badge_count)\n'
-        'end\n'
-        'pbMessage(_INTL("Master Renzo: Welcome to Fernveil Academy, \\\\PN. Every shinobi who walks under these ferns starts with three spars—Kai, Nori, and Taro."))\n'
-        'pbMessage(_INTL("Master Renzo: Remember who led your team onto this ground today. Our illusionists have a habit of testing your memory later."))'
+    ninjask_rb = (
+        'pbMessage(_INTL("Ninjask (Dojo Master): Speed, positioning, and diagonal cuts! Remember: Z swings for 0 PP and reveals hidden traps!"))'
     )
-    mei_rb = (
-        'if defined?(Prismfall::CloneGauntlet)\n'
-        '  Prismfall::CloneGauntlet.record(:partner, "Kunoichi Mei", decoys: ["Genin Kai", "Genin Nori", "Master Renzo", "Chief Haru"])\n'
-        'end\n'
-        'if $player && $player.badge_count >= 5\n'
-        '  pbMessage(_INTL("Kunoichi Mei: Directorate timber-scouts have been sniffing near the Briarwick edge. Stay low, stay sharp, and cover my flank when we move!"))\n'
+    shedinja_rb = (
+        'if $player && $player.badge_count >= 16 && !pfm?(:fv_greninjite_given)\n'
+        '  pfm_set(:fv_greninjite_given)\n'
+        '  pbReceiveItem(:GRENINJITE) if defined?(GameData::Item) && GameData::Item.exists?(:GRENINJITE)\n'
+        '  pbMessage(_INTL("Shedinja: The Veil-Gate remembers sixteen Badges... accept the Shadow-Spirit\'s Greninjite."))\n'
+        'elsif $player && $player.badge_count >= 12 && !pfm?(:fv_froakie_given)\n'
+        '  pfm_set(:fv_froakie_given)\n'
+        '  pbAddPokemon(:FROAKIE, 45) if defined?(pbAddPokemon)\n'
+        '  pbMessage(_INTL("Shedinja: Twelve Badges earned across Velmora. A young Froakie steps from the mist to join your human journey."))\n'
         'else\n'
-        '  pbMessage(_INTL("Kunoichi Mei: Earn five Badges and come back to this courtyard. I\'ll have a real canopy mission ready for the two of us."))\n'
+        '  pbMessage(_INTL("Shedinja (Veil-Gate Keeper): Beyond this mist lies Velmora. Return with 12 Badges—and again with 16—for the Veil\'s ancient gift."))\n'
         'end'
     )
-    ren_rb = (
-        'if $player && $player.badge_count >= 13\n'
-        '  if defined?(pf_clone_gauntlet) && GameData::TrainerType.exists?(:NINJA_PHANTOM)\n'
-        '    pf_clone_gauntlet(:fernveil_copy, [:NINJA_PHANTOM, "Ren", 0])\n'
-        '  else\n'
-        '    pbMessage(_INTL("Illusionist Ren: Five shadows, one truth—every copy I cast lies about your own road. Come back when the five-lantern square is lit!"))\n'
-        '  end\n'
-        'else\n'
-        '  pbMessage(_INTL("Illusionist Ren: Patience, traveller. Four lies and one honest memory take thirteen Badges to read cleanly."))\n'
-        'end'
-    )
-    haru_rb = (
-        'if !pfm?(:fv_welcomed)\n'
-        '  pfm_set(:fv_welcomed)\n'
-        '  pbMessage(_INTL("Chief Haru: You read all five leaf-marks without losing the trail. Welcome to Fernveil, the village hidden beneath Gossamer\'s canopy."))\n'
-        '  pbMessage(_INTL("Chief Haru: The Job Board, Hollow-Oak Bank, Fern Press, Twin Stall, and our Healing Lodge are open to you from this hour—and your Flying Pokémon will remember this clearing."))\n'
-        'elsif $player && $player.badge_count >= 17\n'
-        '  pbMessage(_INTL("Chief Haru: Seventeen Badges and a road longer than most lives. Whenever the succession lantern is lit, I will meet you beneath this shrine."))\n'
-        'else\n'
-        '  pbMessage(_INTL("Chief Haru: Use Fernveil as your home on the road, \\\\PN. Take jobs from Hana, bank your coin with Bram, and stop by Master Renzo\'s courtyard between Acts."))\n'
-        'end'
+    electivire_rb = (
+        'pbMessage(_INTL("Electivire (Link Tutor): Need your moves sharp for the next rank? Visit Audino inside the Healing Lodge for Move Reminders and full rest!"))'
     )
 
     events = [
-        # South Hidden Footpath back to Gossamer Wood (524)
-        {'type': 'warp', 'name': 'Hidden Path to Gossamer Wood W', 'at': [18, 31],
-         'to': {'map': 524, 'x': 75, 'y': 58, 'dir': 'left'}, 'se': 'Door exit'},
-        {'type': 'warp', 'name': 'Hidden Path to Gossamer Wood E', 'at': [19, 31],
-         'to': {'map': 524, 'x': 75, 'y': 58, 'dir': 'left'}, 'se': 'Door exit'},
-        # Door into Fernveil Pokemon Center (Map 531)
+        # Veil-Gate Entry Trigger (auto-runs Personality Quiz on first step into Fernveil!)
+        {'type': 'event', 'name': 'Veil-Gate Entry W', 'at': [18, 30],
+         'pages': [{'trigger': 'touch', 'move': 'fixed', 'commands': [{'script': veil_enter_rb}]}]},
+        {'type': 'event', 'name': 'Veil-Gate Entry E', 'at': [19, 30],
+         'pages': [{'trigger': 'touch', 'move': 'fixed', 'commands': [{'script': veil_enter_rb}]}]},
+        # South Hidden Footpath back to Gossamer Wood (524) — restores human sprite cleanly!
+        {'type': 'event', 'name': 'Veil-Gate Exit to Gossamer W', 'at': [18, 31],
+         'pages': [{'trigger': 'touch', 'move': 'fixed', 'commands': [{'script': veil_exit_rb}]}]},
+        {'type': 'event', 'name': 'Veil-Gate Exit to Gossamer E', 'at': [19, 31],
+         'pages': [{'trigger': 'touch', 'move': 'fixed', 'commands': [{'script': veil_exit_rb}]}]},
+        # Door into Fernveil Healing Lodge (Map 531)
         {'type': 'warp', 'name': 'Fernveil Healing Lodge Door', 'at': [18, 15],
          'to': {'map': 531, 'x': 10, 'y': 14, 'dir': 'up'}, 'se': 'Door enter'},
         _sign('Fernveil Welcome Sign', (16, 26),
-              "FERNVEIL — THE HIDDEN VILLAGE BENEATH THE LEAVES. South: Gossamer Wood · Center: Healing Lodge & Job Board · North: Elder Fern Shrine · East: Shinobi Academy."),
+              "FERNVEIL — VILLAGE HIDDEN IN THE FOREST (Pokémon Only). South: Veil-Gate · Center: Audino's Lodge & Chatot's Board · North: Elder Shiftry's Shrine."),
         _sign('Healing Lodge Sign', (16, 15),
-              "FERNVEIL HEALING LODGE — Rest, PC Storage & Elder Suki's Move Reminder."),
-        # Cedar Job Board + Hana
+              "AUDINO'S HEALING LODGE — Full HP/PP Rest, Storage & Electivire Move Reminder."),
+        # Cedar Bounty Board + Chatot
         {'type': 'event', 'name': 'Fernveil Job Board', 'at': [13, 18],
-         'pages': [{'trigger': 'action', 'move': 'fixed',
-                    'commands': [{'script': board_rb}]}]},
-        _npc_script('Board Keeper Hana', (14, 18), 'NPC 09', 'down', hana_rb),
-        # Hollow-Oak Bank (Old Bram)
-        _npc_script('Bank Clerk Old Bram', (9, 17), 'NPC 18', 'right', bram_rb),
-        # Pip's Fern Press (Juice Bar)
-        _npc_script('Pip (Fern Press)', (24, 18), 'NPC 05', 'down', pip_rb),
-        # Twin Canopy Stall (Tilo & Milo)
-        _npc_script('Shopkeeper Tilo', (27, 20), 'NPC 15', 'left', twin_rb),
-        _npc_script('Shopkeeper Milo', (28, 20), 'NPC 16', 'left', twin_rb),
-        # Kaito Dojo Envoy (Disciple Kenji)
-        _npc_script('Dojo Envoy Kenji', (8, 24), 'NPC 19', 'right', kenji_rb),
-        # Academy Courtyard (Master Renzo, 3 Students, Kunoichi Mei)
-        _npc_script('Master Renzo', (27, 9), 'NPC 22', 'down', renzo_rb),
-        _npc_script('Genin Kai', (25, 11), 'NPC 07', 'down',
-                    'pbMessage(_INTL("Genin Kai: First step of the Entrance Test! Speed beats steel if you read the wind first."))'),
-        _npc_script('Genin Nori', (27, 11), 'NPC 10', 'down',
-                    'pbMessage(_INTL("Genin Nori: Second step! Watch the canopy shadows, not just the ground."))'),
-        _npc_script('Genin Taro', (29, 11), 'NPC 14', 'down',
-                    'pbMessage(_INTL("Genin Taro: Third step! Master Renzo says no outsider has cleared all three in one go for five years!"))'),
-        _npc_script('Kunoichi Mei', (23, 10), 'NPC 13', 'down', mei_rb),
-        # Illusionist Ren (Part IV Clone Gauntlet)
-        _npc_script('Illusionist Ren', (18, 21), 'NPC 25', 'down', ren_rb),
-        # Chief Haru (Elder Fern Shrine)
-        _npc_script('Chief Haru', (18, 7), 'NPC 26', 'down', haru_rb),
+         'pages': [{'trigger': 'action', 'move': 'fixed', 'commands': [{'script': board_rb}]}]},
+        _npc_script('Chatot (Bounty Board)', (14, 18), 'Followers/CHATOT', 'down', chatot_rb),
+        # Hollow-Oak Bank (Duskull)
+        _npc_script('Duskull (Hollow-Oak Bank)', (9, 17), 'Followers/DUSKULL', 'right', duskull_rb),
+        # Spinda's Fern Press (EV Juice Bar: +5 EV / 20% +10 EV Rare Drink!)
+        _npc_script('Spinda (Fern Press)', (24, 18), 'Followers/SPINDA', 'down', spinda_rb),
+        # Twin Canopy Stall (Green & Purple Kecleon)
+        _npc_script('Green Kecleon', (27, 20), 'Followers/KECLEON', 'left', kecleon_rb),
+        _npc_script('Purple Kecleon', (28, 20), 'Followers/KECLEON', 'left', kecleon_rb),
+        # Veil-Gate Shrine Keeper (Shedinja — Act IV Froakie @ 12 Badges & Greninjite @ 16 Badges!)
+        _npc_script('Shedinja (Veil-Gate Shrine)', (16, 24), 'Followers/SHEDINJA', 'down', shedinja_rb),
+        # Shinobi Training Courtyard (Ninjask + young shinobi Pokémon)
+        _npc_script('Ninjask (Dojo Master)', (27, 9), 'Followers/NINJASK', 'down', ninjask_rb),
+        _npc_script('Nincada (Genin Scout)', (25, 11), 'Followers/NINCADA', 'down',
+                    'pbMessage(_INTL("Nincada: Every dungeon floor shifts when you climb the stairs—keep an Escape Orb handy!"))'),
+        _npc_script('Seedot (Genin Scout)', (27, 11), 'Followers/SEEDOT', 'down',
+                    'pbMessage(_INTL("Seedot: Spinda\'s Fern Press gave my friend a sparkling +10 EV Rare Drink today!"))'),
+        _npc_script('Zorua (Genin Scout)', (29, 11), 'Followers/ZORUA', 'down',
+                    'pbMessage(_INTL("Zorua: Watch out for Warp Traps and Sticky Traps in deep rooms!"))'),
+        _npc_script('Electivire (Link Tutor)', (8, 24), 'Followers/ELECTIVIRE', 'right', electivire_rb),
+        # Elder Shiftry (Elder Fern Shrine — D/C/B/A/S Main Quests & 30F Endless Leaf Spire!)
+        _npc_script('Elder Shiftry', (18, 7), 'Followers/SHIFTRY', 'down', shiftry_rb),
     ]
 
     head = {
@@ -314,27 +308,27 @@ def build_531():
 
     heal_rb = (
         'pbSetPokemonCenter\n'
-        'if pbConfirmMessage(_INTL("Lodge Healer: Welcome to Fernveil\'s Healing Lodge. Shall I restore your Pokémon to full health?"))\n'
+        'if pbConfirmMessage(_INTL("Audino: Welcome to the Healing Lodge! Shall I restore your team\'s HP and PP completely?"))\n'
         '  pbSEPlay("Heal party", 85, 100) rescue nil\n'
-        '  pbFadeOutIn { $player.heal_party if $player }\n'
-        '  pbMessage(_INTL("Lodge Healer: All rested and ready for the road. Safe travels under the canopy!"))\n'
+        '  pbFadeOutIn { pf_pmd_heal if defined?(PrismfallPMD); $player.heal_party if $player }\n'
+        '  pbMessage(_INTL("Audino: All rested and sparkling! Safe travels into the dungeons!"))\n'
         'end'
     )
     pc_rb = (
         'pbSEPlay("PC access") rescue nil\n'
         'pbPokeCenterPC'
     )
-    suki_rb = (
+    electivire_move_rb = (
         'if !$bag.has?(:HEARTSCALE)\n'
-        '  pbMessage(_INTL("Elder Suki: Bring me a Heart Scale—Tilo and Milo carry them once you reach Gold Rank on the Job Board—and I can remind any Pokémon of a move it forgot."))\n'
+        '  pbMessage(_INTL("Electivire (Move Tutor): Bring me a Heart Scale from Chatot\'s Bounties and I\'ll remind your Pokémon of any move it forgot!"))\n'
         'else\n'
-        '  if pbConfirmMessage(_INTL("Elder Suki: Shall I spend one Heart Scale to remind one of your Pokémon of a forgotten move?"))\n'
+        '  if pbConfirmMessage(_INTL("Electivire: Spend one Heart Scale to relearn a forgotten move?"))\n'
         '    pbChoosePokemon(1, 2, proc { |pkmn| !pkmn.egg? && pkmn.respond_to?(:can_relearn_move?) && pkmn.can_relearn_move? })\n'
         '    idx = pbGet(1)\n'
         '    if idx >= 0 && defined?(pbRelearnMoveScreen)\n'
         '      if pbRelearnMoveScreen($player.party[idx])\n'
         '        $bag.remove(:HEARTSCALE)\n'
-        '        pbMessage(_INTL("Elder Suki: The old forms never truly fade beneath the ferns."))\n'
+        '        pbMessage(_INTL("Electivire: Sparks flying! That move is locked back in!"))\n'
         '      end\n'
         '    end\n'
         '  end\n'
@@ -346,11 +340,11 @@ def build_531():
          'to': {'map': 530, 'x': 18, 'y': 16, 'dir': 'down'}, 'se': 'Door exit'},
         {'type': 'warp', 'name': 'Exit to Fernveil E', 'at': [11, 14],
          'to': {'map': 530, 'x': 18, 'y': 16, 'dir': 'down'}, 'se': 'Door exit'},
-        _npc_script('Fernveil Healer', (10, 5), 'NPC 02', 'down', heal_rb),
-        {'type': 'event', 'name': 'Fernveil PC Terminal', 'at': [15, 5],
+        _npc_script('Audino (Healer)', (10, 5), 'Followers/AUDINO', 'down', heal_rb),
+        {'type': 'event', 'name': 'Kangaskhan Storage Chest', 'at': [15, 5],
          'pages': [{'trigger': 'action', 'move': 'fixed',
                     'commands': [{'script': pc_rb}]}]},
-        _npc_script('Elder Suki (Move Relearner)', (5, 6), 'NPC 13', 'down', suki_rb),
+        _npc_script('Electivire (Move Reminder)', (5, 6), 'Followers/ELECTIVIRE', 'down', electivire_move_rb),
     ]
 
     head = {

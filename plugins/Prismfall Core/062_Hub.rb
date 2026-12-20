@@ -72,14 +72,17 @@ module Prismfall
       [:ABILITYCAPSULE, 6, 12], [:EXPCANDYXL, 7, 16], [:PPMAX, 8, 16]
     ].freeze
 
-    # the juice bar: three of a berry -> [stat it trains, EVs, friendship]
+    # Spinda's Fern Press: three of a berry -> [stat it trains, base EVs (+5), friendship]
+    # 20% chance of a Rare Drink proc granting +10 EVs instead of +5 EVs!
     JUICES = {
-      :ORANBERRY   => [:HP, 10, 3],              :CHERIBERRY => [:ATTACK, 10, 3],
-      :ASPEARBERRY => [:DEFENSE, 10, 3],         :CHESTOBERRY => [:SPECIAL_ATTACK, 10, 3],
-      :RAWSTBERRY  => [:SPECIAL_DEFENSE, 10, 3], :PECHABERRY => [:SPEED, 10, 3],
+      :ORANBERRY   => [:HP, 5, 3],              :CHERIBERRY => [:ATTACK, 5, 3],
+      :ASPEARBERRY => [:DEFENSE, 5, 3],         :CHESTOBERRY => [:SPECIAL_ATTACK, 5, 3],
+      :RAWSTBERRY  => [:SPECIAL_DEFENSE, 5, 3], :PECHABERRY => [:SPEED, 5, 3],
       :SITRUSBERRY => [nil, 0, 20]
     }.freeze
     JUICE_COST = 3
+    JUICE_RARE_CHANCE = 20   # % chance for a sparkling Rare Drink (+10 EV!)
+    JUICE_RARE_EV     = 10
 
     def self.store
       return {} if !$PokemonGlobal
@@ -166,19 +169,27 @@ module Prismfall
       return pbMessageChooseNumber(text, params).to_i
     end
 
-    #--- the juice bar ------------------------------------------------------------------------------------------------
+    #--- the juice bar (Spinda's Fern Press: +5 EV base, 20% Rare Drink +10 EV!) -------------------------------------
     def self.cafe
       have = JUICES.keys.select { |b| $bag.quantity(b) >= JUICE_COST }
-      return pbMessage(_INTL("Three of a berry make one drink. Come back with three of a kind!")) if have.empty?
+      return pbMessage(_INTL("Spinda: Three of a berry make one juice! Bring three of a kind and I'll press it fresh!")) if have.empty?
       names = have.map do |b|
-        st, ev, joy = JUICES[b]
-        what = st ? _INTL("+{1} {2} training", ev, GameData::Stat.get(st).name) : _INTL("a big friendship boost")
+        st, ev, _joy = JUICES[b]
+        what = st ? _INTL("+{1} {2} EV (chance of +{3} Rare!)", ev, GameData::Stat.get(st).name, JUICE_RARE_EV) : _INTL("a big friendship boost")
         _INTL("{1} ({2})", GameData::Item.get(b).name, what)
       end
-      c = pbMessage(_INTL("Which berries go in?"), names + [_INTL("Never mind")], names.length + 1)
+      c = pbMessage(_INTL("Spinda: Which berries go into the Fern Press?"), names + [_INTL("Never mind")], names.length + 1)
       return if c < 0 || c >= have.length
       berry = have[c]
-      pbMessage(_INTL("Who drinks it?"))
+      # Inside Fernveil PMD mode, let the player juice their active Rental Squad directly!
+      if defined?(PrismfallPMD) && PrismfallPMD.active? && !PrismfallPMD.rental_party.empty?
+        squad = PrismfallPMD.rental_party
+        choices = squad.map { |p| _INTL("{1} (Lv. {2})", p.name, p.level) } + [_INTL("Cancel")]
+        pick = pbMessage(_INTL("Spinda: Who gets this cup?"), choices, choices.length)
+        return if pick < 0 || pick >= squad.length
+        return drink(squad[pick], berry)
+      end
+      pbMessage(_INTL("Spinda: Who drinks it?"))
       pbChooseNonEggPokemon(1, 3)
       idx = $game_variables[1]
       pkmn = idx.is_a?(Integer) && idx >= 0 ? $player.party[idx] : nil
@@ -186,20 +197,32 @@ module Prismfall
       drink(pkmn, berry)
     end
 
-    # the drink itself (headless tests call this)
-    def self.drink(pkmn, berry)
+    # the drink itself (headless tests call this; pass rare: true/false to deterministically test procs)
+    def self.drink(pkmn, berry, rare: nil)
       st, ev, joy = JUICES[berry]
       return false if !st && joy <= 0
       $bag.remove(berry, JUICE_COST)
+      is_rare = rare.nil? ? (st && rand(100) < JUICE_RARE_CHANCE) : (st && !!rare)
+      gain_ev = is_rare ? JUICE_RARE_EV : ev
+      add = 0
       if st
         total = pkmn.ev.values.sum
-        add = [ev, Pokemon::EV_STAT_LIMIT - pkmn.ev[st], Pokemon::EV_LIMIT - total].min
+        add = [gain_ev, Pokemon::EV_STAT_LIMIT - pkmn.ev[st], Pokemon::EV_LIMIT - total].min
         pkmn.ev[st] += add if add > 0
         pkmn.calc_stats
       end
       pkmn.happiness = [pkmn.happiness + joy, 255].min
-      pbMessage(_INTL("{1} drank it all!", pkmn.name))
-      return true
+      if is_rare && add > 0
+        pbSEPlay("Mining found all") rescue nil
+        pbMessage(_INTL("✨ RARE DRINK! Spinda's press struck pure nectar! {1} gained +{2} {3} EVs!",
+                        pkmn.name, add, GameData::Stat.get(st).name))
+      elsif st && add > 0
+        pbMessage(_INTL("{1} drank it all! Gained +{2} {3} EVs!",
+                        pkmn.name, add, GameData::Stat.get(st).name))
+      else
+        pbMessage(_INTL("{1} drank it all!", pkmn.name))
+      end
+      return is_rare ? :rare : true
     end
 
     #--- the twin shop ------------------------------------------------------------------------------------------------

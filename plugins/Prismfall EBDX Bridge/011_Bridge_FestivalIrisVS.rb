@@ -1,48 +1,53 @@
 #===============================================================================
-# Prismfall EBDX Bridge - 011 B2W2 Champion Iris 1:1 Pre-Battle Cut-In (v6.1)
+# Prismfall EBDX Bridge - 011 B2W2 Champion / Festival of Champions VS Cut-In
 #-------------------------------------------------------------------------------
-# True 1:1 Nintendo DS Pokemon Black 2 / White 2 Champion Iris VS cut-in rebuilt
-# on the exact real-DS 7.55s pre-battle timeline & audited side-by-side (v6.1):
+# Adapted from our verified 1:1 B2W2 Champion Iris cut-in for Pokémon Prismfall:
 #
-#   0.00 - 0.20s  Pure #FFFFFF encounter flash over overworld
-#   0.20 - 0.56s  Overworld hold
-#   0.56 - 0.82s  Fast bulging round black iris wipe -> 100% #000000
-#   0.82 - 1.10s  Crisp black suspense pause
-#   1.10 - 1.48s  Left velvety rose-crimson curtain + Player slides DOWN
-#                 (right side stays 100% pitch black through 1.46s!)
-#   1.48 - 2.04s  Subtle cobalt-violet right-edge glow + warm maroon-violet
-#                 shadowed Harlan slowly fading in stationary (1.56-2.02s)
-#   2.05 - 3.30s  Exact DS phase-locked V & S choreography:
-#                   * 2.05-2.22s: giant pure-white V & S plunge inward
-#                   * 2.22-2.40s: glossy blue diagonal rebound (2.30s peak)
-#                   * 2.40-2.58s: center clash + radiant white-cyan orb (2.50s!)
-#                   * 2.58-3.20s: wide horizontal cock-back hold + white seam
-#                                 slivers (2.95-3.20s)
-#                   * 3.20-3.29s: instantaneous 0.08s whip-slam into center
-#   3.28 - 3.42s  Exact 1-frame snap to #FFFFFF (drops cleanly to 0% by 3.42s!)
-#   3.38 - 5.62s  ALIVE 2.24s REAL-DS CHAMPION VS HOLD:
-#                   * Hyper-dense dusty Milky Way pixel starfield scrolling
-#                     diagonally down-left (Plane wrapping iris_space_tile.png)
-#                   * Soft organic billowing silvery-white vertical plasma column
-#                     (iris_bolt0..5.png at ~13fps, 0% cyan chain-link fence!)
-#                   * Upright 0-deg condensed blocky VS. with THICK 2px BLACK
-#                     OUTER OUTLINE + 1px WHITE INNER BEVEL
-#                   * Borderless horizontal-fade cyan->royal-blue->transparent
-#                     name ribbons at y=16..66 (top-left) & y=330..380 (bot-right)
-#                   * Soft rounded cloudy pure-white glow orb tightly behind VS.
-#                     (3.38-3.84s) + 7 drifting white 4-point diamond sparkles
-#                   * Mid-hold silvery cloud pulse (4.28-4.68s) + front spark
-#   5.62 - 5.84s  Smooth soft-halo blinding white center orb -> 100% #FFFFFF
-#   5.84 - 7.55s  Crisp white hold (5.84-6.08s) -> solid #000000 blackout into
-#                 EBDX Champion battle!
+#   * Triggers automatically for ALL Festival of Champions rounds on Map 491
+#     (Temple-Arena of the Blessing - Altar Stage: R16 Juno/Astrid, QF Tessa/Mila,
+#      SF Reid/Roman, Grand Final Champion Harlan, Crucible Climax Director Orin),
+#     plus Champion Harlan / Director Orin anywhere, or `force_next = true`.
+#   * Dynamically matches the post-reveal VS background (3.30 - 5.84s) to the
+#     EXACT real battle arena for the fight (`field_prism_arena_hd`, `field_colosseum`,
+#     `field_eclipse_finalis`, `field_mountain`, `field_grand_stage`, etc.) via
+#     `$game_temp.battle_rules["field"]` -> `FieldEffects` -> `PrismfallEBDX`.
+#   * Dynamically resolves ALL 6 protagonists (`PLAYER_A..F`) on the left and
+#     any Festival opponent (dedicated `iris_<CAST>_full.png` when present, else
+#     crisp Frame 0 from their `Graphics/Trainers/<TRAINER_TYPE>.png` full-body
+#     strip) on the right, preserving exact B2W2 Champion proportions & eye-lines.
+#   * Hands off seamlessly into `010_Bridge_VersusIntro.rb`'s B2W2 silhouette
+#     camera pullback & 16-frame pose on the exact same live EBDX battle arena.
 #===============================================================================
 module PrismfallFestivalVS
   ENABLED       = true
-  ALWAYS_TYPES  = [:CHAMPION_HARLAN]
+  ALWAYS_TYPES  = [:CHAMPION_HARLAN, :CHAMPION_VALEN, :DIRECTOR_ORIN]
+  FESTIVAL_MAPS = [491]   # Temple-Arena of the Blessing - Altar Stage
   TOTAL_SECONDS = 7.55
+
+  # Subtle opponent-side pre-reveal spotlight accent RGBs matching PrismfallVS::THEMES
+  CURTAIN_RGB = {
+    :gold   => [72, 54, 18],
+    :violet => [46, 22, 74],
+    :blue   => [16, 36, 76],
+    :teal   => [14, 58, 66],
+    :red    => [74, 20, 30],
+    :rose   => [72, 24, 52],
+    :green  => [18, 60, 36],
+    :grey   => [38, 42, 58]
+  }
+
+  # Fields where a subtle drifting starlight/prismatic shimmer complements the arena
+  SHIMMER_FIELDS = [:PRISM_ARENA, :STARLIGHT, :ECLIPSE_FINALIS, :MIRROR_ARENA, :CRYSTAL_CAVERN, :DARK_CRYSTAL]
 
   @force_next = false
   class << self; attr_accessor :force_next; end
+
+  def self.has_full_art?(trainer)
+    return false if !trainer
+    fid = (defined?(PrismfallVS) ? PrismfallVS.cast_id(trainer) : nil) || trainer.name.to_s.upcase
+    return true if pbResolveBitmap("Graphics/EBDX/VS/iris_#{fid.to_s.downcase}_full")
+    return false
+  end
 
   def self.applies?(battle_type, foe)
     return false if !ENABLED || !defined?(PrismfallVS) || !PrismfallVS::ENABLED
@@ -52,7 +57,51 @@ module PrismfallFestivalVS
       @force_next = false
       return true
     end
-    return ALWAYS_TYPES.include?(foe[0].trainer_type)
+    return false if !has_full_art?(foe[0])
+    return true if ALWAYS_TYPES.include?(foe[0].trainer_type)
+    map_id = ($game_map ? $game_map.map_id : nil)
+    return true if map_id && FESTIVAL_MAPS.include?(map_id)
+    return false
+  end
+
+  # Resolves [field_id, stage] for the upcoming battle before Battle::Scene starts.
+  def self.resolve_upcoming_field(trainer = nil)
+    rules = ($game_temp && $game_temp.respond_to?(:battle_rules) && $game_temp.battle_rules.is_a?(Hash)) ? $game_temp.battle_rules : {}
+    if rules.key?("field")
+      fid = rules["field"]
+      stg = rules["fieldStage"] || 1
+      return [fid, stg] if fid && fid != :NONE
+    end
+    map_id = ($game_map ? $game_map.map_id : nil)
+    if defined?(FieldEffects) && map_id
+      entry = FieldEffects::MAP_FIELDS[map_id] || FieldEffects::MAP_DEFAULT_FIELDS[map_id]
+      if FieldEffects::MAP_NIGHT_FIELDS[map_id] && (FieldEffects.night? rescue false)
+        ne = FieldEffects::MAP_NIGHT_FIELDS[map_id]
+        nid = FieldEffects.split_field_entry(ne)[0] rescue nil
+        entry = ne if nid && (FieldEffects.exists?(nid) rescue false)
+      end
+      fid, stg = (FieldEffects.split_field_entry(entry) rescue [entry, 1])
+      stg = rules["fieldStage"] if rules["fieldStage"]
+      return [fid, stg || 1] if fid && fid != :NONE
+    end
+    return [:PRISM_ARENA, 1] if map_id && FESTIVAL_MAPS.include?(map_id)
+    return [:PRISM_ARENA, 1] if trainer && ALWAYS_TYPES.include?(trainer.trainer_type)
+    return [:COLOSSEUM, 1]
+  end
+
+  # Resolves the exact EBDX battleback path matching the upcoming arena.
+  def self.resolve_arena_bitmap_path(field_id, stage = 1)
+    bd = nil
+    if defined?(PrismfallEBDX) && PrismfallEBDX.respond_to?(:backdrop_name)
+      bd = PrismfallEBDX.backdrop_name(field_id, stage)
+    end
+    bd = "field_#{field_id.to_s.downcase}" if (bd.nil? || bd.empty?) && field_id && field_id != :NONE
+    bd = "field_prism_arena" if bd.nil? || bd.empty?
+    base_dir = "Graphics/EBDX/Battlebacks/battlebg/"
+    ["#{base_dir}#{bd}_hd", "#{base_dir}#{bd}", "#{base_dir}field_prism_arena_hd", "#{base_dir}field_prism_arena"].each do |p|
+      return p if pbResolveBitmap(p)
+    end
+    return nil
   end
 
   #=============================================================================
@@ -82,6 +131,11 @@ module PrismfallFestivalVS
       @cy = @h / 2
       base_z = @vp.z
 
+      @pl_id  = (defined?(PrismfallVS) ? PrismfallVS.player_id : "PLAYER_A")
+      @foe_id = (defined?(PrismfallVS) ? PrismfallVS.cast_id(@trainer) : nil) || "HARLAN"
+      @foe_theme = (defined?(PrismfallVS) && PrismfallVS::THEMES[@foe_id]) || :violet
+      @field_id, @field_stage = PrismfallFestivalVS.resolve_upcoming_field(@trainer)
+
       # --- 0. Overworld snap + encounter flash + fast bulging round black iris wipe
       @s["world"] = Sprite.new(@vp)
       @s["world"].snap_screen
@@ -94,7 +148,7 @@ module PrismfallFestivalVS
       @s["iris_wipe"].zoom_x = @s["iris_wipe"].zoom_y = 0.0
       @s["iris_wipe"].z = 3
 
-      # --- 1. Solid black backdrop + pre-reveal rose-crimson / maroon-violet curtains
+      # --- 1. Solid black backdrop + pre-reveal rose-crimson / opponent-themed curtains
       @s["black_bg"] = Sprite.new(@vp)
       @s["black_bg"].bitmap = make_bmp(@w, @h)
       @s["black_bg"].bitmap.fill_rect(0, 0, @w, @h, Color.new(0, 0, 0))
@@ -105,24 +159,47 @@ module PrismfallFestivalVS
       @s["crimson_bg"].x = 0; @s["crimson_bg"].y = 0
       @s["crimson_bg"].opacity = 0; @s["crimson_bg"].visible = false; @s["crimson_bg"].z = 5
 
+      accent = PrismfallFestivalVS::CURTAIN_RGB[@foe_theme] || [38, 18, 68]
       @s["cobalt_bg"] = Sprite.new(@vp)
-      @s["cobalt_bg"].bitmap = build_cobalt_spotlight(@cx, @h)
+      @s["cobalt_bg"].bitmap = build_foe_spotlight(@cx, @h, accent)
       @s["cobalt_bg"].x = @cx; @s["cobalt_bg"].y = 0
       @s["cobalt_bg"].opacity = 0; @s["cobalt_bg"].visible = false; @s["cobalt_bg"].z = 5
 
-      # --- 2. Hyper-dense dusty Milky Way starfield Plane
+      # --- 2. EXACT ARENA-MATCHED POST-REVEAL BACKDROP (slow breathing zoom + vignette!)
+      arena_path = PrismfallFestivalVS.resolve_arena_bitmap_path(@field_id, @field_stage)
+      arena_bmp  = build_arena_backdrop(arena_path)
+      @s["arena_bg"] = Sprite.new(@vp)
+      @s["arena_bg"].bitmap = arena_bmp
+      @s["arena_bg"].ox = arena_bmp.width / 2
+      @s["arena_bg"].oy = arena_bmp.height / 2
+      @s["arena_bg"].x = @cx; @s["arena_bg"].y = @cy
+      @s["arena_bg"].tone = Tone.new(-62, -66, -54, 0)
+      @s["arena_bg"].visible = false
+      @s["arena_bg"].z = 6
+
+      # Subtle prismatic/starlight shimmer veil over cosmic/prism arenas (keeps arena 100% readable!)
+      @use_shimmer = PrismfallFestivalVS::SHIMMER_FIELDS.include?(@field_id)
       @space_plane = Plane.new(@vp)
       @space_plane.bitmap = load_ebdx_vs("iris_space_tile") || build_fallback_space(@w, @h)
+      @space_plane.blend_type = 1
+      @space_plane.opacity = @use_shimmer ? 54 : 0
       @space_plane.visible = false
-      @space_plane.z = 6
+      @space_plane.z = 7
 
-      # --- 3. Strict 50/50 clipped viewports for native 256x384 full-body VS illustrations
+      @s["arena_vig"] = Sprite.new(@vp)
+      @s["arena_vig"].bitmap = build_arena_vignette(@w, @h)
+      @s["arena_vig"].visible = false
+      @s["arena_vig"].z = 8
+
+      # --- 3. Strict 50/50 clipped viewports for full-body Player (A-F) & Opponent VS illustrations
       @left_vp  = Viewport.new(0, 0, @cx, @h);   @left_vp.z  = base_z + 10
       @right_vp = Viewport.new(@cx, 0, @cx, @h); @right_vp.z = base_z + 10
       @over     = Viewport.new(0, 0, @w, @h);    @over.z     = base_z + 20
 
-      pl_bmp  = load_ebdx_vs("iris_player_full")
-      foe_bmp = load_ebdx_vs("iris_harlan_full")
+      pl_bmp, pl_zoom, pl_y_off   = resolve_player_full_art(@pl_id)
+      foe_bmp, foe_zoom, foe_y_off = resolve_foe_full_art(@trainer, @foe_id)
+      @pl_base_y  = @h + pl_y_off
+      @foe_base_y = @h + foe_y_off
 
       @s["player"] = Sprite.new(@left_vp)
       @s["player"].bitmap = pl_bmp if pl_bmp
@@ -130,7 +207,7 @@ module PrismfallFestivalVS
         @s["player"].ox = pl_bmp.width / 2
         @s["player"].oy = pl_bmp.height
       end
-      @s["player"].zoom_x = @s["player"].zoom_y = 1.16
+      @s["player"].zoom_x = @s["player"].zoom_y = pl_zoom
       @s["player"].x = @cx / 2 + 4
       @s["player"].y = -@h
       @s["player"].visible = false
@@ -142,16 +219,15 @@ module PrismfallFestivalVS
         @s["foe"].ox = foe_bmp.width / 2
         @s["foe"].oy = foe_bmp.height
       end
-      @s["foe"].zoom_x = @s["foe"].zoom_y = 0.98
-      @s["foe"].x = @cx / 2 + 16
-      @s["foe"].y = @h + 8
-      # Warm shadowy maroon-violet dim before reveal (matching DS, NOT cold steel-blue!)
+      @s["foe"].zoom_x = @s["foe"].zoom_y = foe_zoom
+      @s["foe"].x = @cx / 2 + 12
+      @s["foe"].y = @foe_base_y
       @s["foe"].tone = Tone.new(-140, -172, -135, 30)
       @s["foe"].opacity = 0
       @s["foe"].visible = false
       @s["foe"].z = 10
 
-      # --- 4. Soft organic billowing silvery-white plasma column (0% cyan chain-link fence!)
+      # --- 4. Real-DS feathered plasma bolt column (iris_bolt0..5.png)
       6.times { |i| @bolts << load_ebdx_vs("iris_bolt#{i}") }
       @s["bolt"] = Sprite.new(@over)
       @s["bolt"].bitmap = @bolts[0] if @bolts[0]
@@ -163,7 +239,7 @@ module PrismfallFestivalVS
       @s["bolt"].blend_type = 1
       @s["bolt"].visible = false; @s["bolt"].z = 14
 
-      # --- 5. Crisp vertical pure-white seam slivers during wide cock-back (2.95 - 3.28s)
+      # --- 5. Pure-white vertical seam slivers during wide cock-back (2.95 - 3.28s)
       slv_bmp = build_seam_sliver(8, 190)
       @s["sliver_top"] = Sprite.new(@over)
       @s["sliver_top"].bitmap = slv_bmp
@@ -179,7 +255,7 @@ module PrismfallFestivalVS
       @s["sliver_bot"].blend_type = 1
       @s["sliver_bot"].visible = false; @s["sliver_bot"].z = 15
 
-      # --- 6. Soft rounded cloudy pure-white glow orb + mid-hold silvery cloud pulse
+      # --- 6. Reveal shockwave glow + mid-hold pulse ring
       sw_bmp = load_ebdx_vs("iris_shockwave")
       @s["shockwave"] = Sprite.new(@over)
       @s["shockwave"].bitmap = sw_bmp if sw_bmp
@@ -266,7 +342,7 @@ module PrismfallFestivalVS
         @flares << fl
       end
 
-      # --- 9. Borderless horizontal-fade DS name ribbons (y=16..66 top-left, y=330..380 bot-right!)
+      # --- 9. Vivid borderless slanted '/' electric-cyan DS name ribbons
       pl_name  = ($player && $player.name && !$player.name.empty?) ? $player.name : "Player"
       foe_name = (@trainer && @trainer.name && !@trainer.name.empty?) ? @trainer.name : "Harlan"
 
@@ -280,7 +356,7 @@ module PrismfallFestivalVS
       @s["ban_foe"].x = @w; @s["ban_foe"].y = 330
       @s["ban_foe"].visible = false; @s["ban_foe"].z = 24
 
-      # --- 10. Smooth soft-halo blinding pure-white exit orb (5.62-5.84s)
+      # --- 10. Smooth soft-halo blinding pure-white exit orb (5.62 - 5.84s)
       @s["exit_sphere"] = Sprite.new(@over)
       @s["exit_sphere"].bitmap = build_white_sphere(200)
       @s["exit_sphere"].ox = 100; @s["exit_sphere"].oy = 100
@@ -288,7 +364,7 @@ module PrismfallFestivalVS
       @s["exit_sphere"].zoom_x = @s["exit_sphere"].zoom_y = 0.0
       @s["exit_sphere"].visible = false; @s["exit_sphere"].z = 30
 
-      # --- 11. Pure #FFFFFF flash & #000000 blackout exit
+      # --- 11. Pure #FFFFFF flash & #000000 blackout exit into live arena battle!
       @s["flash"] = Sprite.new(@over)
       @s["flash"].bitmap = make_bmp(@w, @h)
       @s["flash"].bitmap.fill_rect(0, 0, @w, @h, Color.new(255, 255, 255))
@@ -316,8 +392,112 @@ module PrismfallFestivalVS
       nil
     end
 
+    # Extracts Frame 0 of a full-body 16-frame Graphics/Trainers/<ID>.png strip, trimmed to feet.
+    def load_trainer_frame0(trainer_key)
+      path = "Graphics/Trainers/#{trainer_key}"
+      return nil unless pbResolveBitmap(path)
+      raw = Bitmap.new(path)
+      begin
+        fh = raw.height
+        fw = (raw.width >= fh * 2) ? fh : raw.width
+        # Find bottom-most opaque pixel so the trainer aligns flush to exact B2W2 baseline!
+        foot_y = fh - 1
+        while foot_y > 0
+          found = false
+          (0...fw).step(2) do |x|
+            if raw.get_pixel(x, foot_y).alpha > 40
+              found = true
+              break
+            end
+          end
+          break if found
+          foot_y -= 1
+        end
+        crop_h = [foot_y + 1, 32].max
+        out = make_bmp(fw, crop_h)
+        out.blt(0, 0, raw, Rect.new(0, 0, fw, crop_h))
+        out
+      ensure
+        raw.dispose if raw && !raw.disposed?
+      end
+    rescue StandardError
+      nil
+    end
+
+    def resolve_player_full_art(pl_id)
+      key = pl_id.to_s.downcase
+      if (b = load_ebdx_vs("iris_#{key}_full"))
+        return [b, 1.16, 64]
+      end
+      if pl_id == "PLAYER_A" && (b = load_ebdx_vs("iris_player_full"))
+        return [b, 1.16, 64]
+      end
+      # Crisp full-body Frame 0 from Graphics/Trainers/PLAYER_B..F.png scaled flush to bottom edge
+      if (b = load_trainer_frame0(pl_id))
+        z = (372.0 / [b.height, 64].max).clamp(1.6, 2.8)
+        return [b, z, 52]
+      end
+      return [load_ebdx_vs("iris_player_full"), 1.16, 64]
+    end
+
+    def resolve_foe_full_art(trainer, foe_id)
+      key = foe_id.to_s.downcase
+      if (b = load_ebdx_vs("iris_#{key}_full"))
+        return [b, 0.98, 8]
+      end
+      tt = trainer ? trainer.trainer_type.to_s : foe_id.to_s
+      if (b = load_trainer_frame0(tt))
+        # Match Harlan's exact Champion eye-line (~346px tall anchored cleanly at @h + 8)
+        z = (346.0 / [b.height, 64].max).clamp(1.6, 2.75)
+        return [b, z, 12]
+      end
+      if (b = load_ebdx_vs(foe_id))
+        z = (280.0 / [b.height, 64].max).clamp(1.0, 2.2)
+        return [b, z, -24]
+      end
+      return [load_ebdx_vs("iris_harlan_full"), 0.98, 8]
+    end
+
+    # Builds a 512x384 cover-fitted backdrop directly from the fight's real EBDX battleback!
+    def build_arena_backdrop(path)
+      out = make_bmp(@w, @h)
+      out.fill_rect(0, 0, @w, @h, Color.new(8, 10, 24))
+      return out if !path
+      raw = Bitmap.new(path)
+      begin
+        # Cover-crop the upper/mid arena architecture (shows the stadium dome, floor ring & sky cleanly!)
+        scale = [@w.to_f / raw.width, @h.to_f / raw.height].max
+        sw = (@w / scale).round.clamp(1, raw.width)
+        sh = (@h / scale).round.clamp(1, raw.height)
+        sx = ((raw.width - sw) / 2.0).round.clamp(0, raw.width - sw)
+        sy = ((raw.height - sh) * 0.42).round.clamp(0, raw.height - sh)
+        out.stretch_blt(Rect.new(0, 0, @w, @h), raw, Rect.new(sx, sy, sw, sh))
+      ensure
+        raw.dispose if raw && !raw.disposed?
+      end
+      out
+    rescue StandardError
+      out
+    end
+
+    # Subtle top/bottom/center contrast frame so trainers & plasma seam pop cleanly over bright arenas!
+    def build_arena_vignette(w, h)
+      b = make_bmp(w, h)
+      (0...h).step(2) do |y|
+        edge_y = ((y - h * 0.5).abs / (h * 0.5)) ** 2.0
+        al_y = (96 * edge_y).round.clamp(0, 120)
+        b.fill_rect(0, y, w, 2, Color.new(6, 8, 22, al_y)) if al_y > 4
+      end
+      # Gentle center spine contrast band right behind the white-cyan plasma bolt & VS. emblem
+      ((w / 2 - 48)..(w / 2 + 48)).step(2) do |x|
+        u = 1.0 - ((x - w / 2.0).abs / 48.0)
+        al = (72 * (u ** 1.6)).round.clamp(0, 80)
+        b.fill_rect(x, 0, 2, h, Color.new(4, 10, 28, al)) if al > 4
+      end
+      b
+    end
+
     def build_bulging_iris_wipe(sz)
-      # Rounded bulging superellipse black iris matching real DS 0.56-0.82s wipe (NOT skinny 4-star!)
       b = make_bmp(sz, sz)
       c = sz / 2.0
       rx = sz * 0.49
@@ -335,7 +515,6 @@ module PrismfallFestivalVS
     end
 
     def build_crimson_spotlight(w, h)
-      # Velvety rose-crimson RGB(210,47,74) tight side curtains hugging x=0..32 & x=224..255 + warm-black center!
       b = make_bmp(w, h)
       (0...h).step(2) do |y|
         top_bias = 1.0 - ((y.to_f / h) ** 1.55) * 0.72
@@ -355,18 +534,18 @@ module PrismfallFestivalVS
       b
     end
 
-    def build_cobalt_spotlight(w, h)
-      # Subtle dark cobalt-violet bottom-edge shadow glow (pitch-black center!)
+    def build_foe_spotlight(w, h, accent)
       b = make_bmp(w, h)
+      ar, ag, ab = accent
       (0...h).step(2) do |y|
         bot_bias = (y.to_f / h) ** 1.85
         (0...w).step(4) do |x|
           nx = x.to_f / 2.0
           edge = (((nx - 86.0) / 42.0).clamp(0.0, 1.0) ** 1.9) * 0.75 + (((24.0 - nx) / 24.0).clamp(0.0, 1.0) ** 2.0) * 0.45
           k = (bot_bias * (0.14 + 0.86 * edge)).clamp(0.0, 1.0)
-          r  = (3 + 38 * k).round.clamp(0, 255)
-          g  = (1 + 18 * k).round.clamp(0, 255)
-          bl = (6 + 68 * k).round.clamp(0, 255)
+          r  = (3 + ar * k).round.clamp(0, 255)
+          g  = (1 + ag * k).round.clamp(0, 255)
+          bl = (6 + ab * k).round.clamp(0, 255)
           b.fill_rect(x, y, 4, 2, Color.new(r, g, bl))
         end
       end
@@ -393,7 +572,6 @@ module PrismfallFestivalVS
     end
 
     def build_clash_orb(sz)
-      # Radiant glowing white-cyan energy orb for the 2.50s V/S center clash
       b = make_bmp(sz, sz)
       c = sz / 2.0
       max_r = sz * 0.48
@@ -414,7 +592,6 @@ module PrismfallFestivalVS
     end
 
     def build_white_sphere(sz)
-      # Smooth soft-halo blinding pure-white exit orb (ZERO checker-dither!)
       b = make_bmp(sz, sz)
       c = sz / 2.0
       max_r = sz * 0.49
@@ -436,7 +613,6 @@ module PrismfallFestivalVS
     end
 
     def build_fade_banner(name, is_top_left)
-      # Vivid borderless slanted '/' electric-cyan fade ribbon matching real DS B2W2 (no white border strokes!)
       bw = 240
       bh = 46
       b = make_bmp(bw, bh)
@@ -562,7 +738,7 @@ module PrismfallFestivalVS
       @s["iris_wipe"].visible = false
       @s["black_bg"].visible = true
 
-      # --- 6.08 - 7.55s: Solid #000000 blackout pause before EBDX battle!
+      # --- 6.08 - 7.55s: Solid #000000 blackout pause into live EBDX arena battle!
       if t >= 6.08
         bo = (255 * e.prog(t, 6.08, 6.14)).round.clamp(0, 255)
         @s["flash"].opacity = 255
@@ -591,9 +767,10 @@ module PrismfallFestivalVS
         c_a = e.ease_out(e.prog(t, 1.10, 1.24))
         @s["crimson_bg"].visible = true
         @s["crimson_bg"].opacity = (255 * c_a).round
+        @s["arena_bg"].visible = false
+        @s["arena_vig"].visible = false
         @space_plane.visible = false
 
-        # Player: fast drop-in 1.10->1.38s, then continuous linear downward glide while bottom stays 100% flush!
         @s["player"].visible = true
         if t < 1.38
           pl_u = e.ease_out(e.prog(t, 1.10, 1.38))
@@ -602,9 +779,8 @@ module PrismfallFestivalVS
           pl_u = e.prog(t, 1.38, 3.30)
           pl_dy = (-56.0 + 56.0 * pl_u).round
         end
-        @s["player"].y = @h + 64 + pl_dy
+        @s["player"].y = @pl_base_y + pl_dy
 
-        # Right side stays 100% PITCH BLACK through 1.40s!
         if t >= 1.40
           b_a = e.ease_out(e.prog(t, 1.40, 1.68))
           @s["cobalt_bg"].visible = true
@@ -613,13 +789,12 @@ module PrismfallFestivalVS
           @s["cobalt_bg"].visible = false
         end
 
-        # Harlan: fades up 1.55->2.05s while continuously gliding UPWARD (-34px/s) all the way to 3.30s!
         if t >= 1.55
           hr_u = e.prog(t, 1.55, 2.05)
           hr_fade = hr_u < 0.5 ? (2 * hr_u * hr_u) : (1.0 - ((-2 * hr_u + 2) ** 2) / 2.0)
           hr_dy = (60.0 * (1.0 - e.prog(t, 1.55, 3.30))).round
           @s["foe"].visible = true
-          @s["foe"].y = @h + 8 + hr_dy
+          @s["foe"].y = @foe_base_y + hr_dy
           @s["foe"].opacity = (255 * hr_fade).round.clamp(0, 255)
           @s["foe"].tone = Tone.new(-140, -172, -135, 30)
         else
@@ -628,15 +803,27 @@ module PrismfallFestivalVS
       else
         @s["crimson_bg"].visible = false
         @s["cobalt_bg"].visible = false
-        @space_plane.visible = true
+
+        # Exact arena backdrop with slow cinematic pull-out zoom (1.14x -> 1.03x) so the stadium feels alive!
         dt_hold = t - 3.30
-        @space_plane.ox = ((dt_hold * 64.0).to_i / 2) * 2
-        @space_plane.oy = ((-dt_hold * 36.0).to_i / 2) * 2
+        hold_u = (dt_hold / 2.54).clamp(0.0, 1.0)
+        az = 1.14 - 0.11 * e.ease_out(hold_u)
+        @s["arena_bg"].visible = true
+        @s["arena_bg"].zoom_x = @s["arena_bg"].zoom_y = az
+        @s["arena_vig"].visible = true
+
+        if @use_shimmer
+          @space_plane.visible = true
+          @space_plane.ox = ((dt_hold * 52.0).to_i / 2) * 2
+          @space_plane.oy = ((-dt_hold * 28.0).to_i / 2) * 2
+        else
+          @space_plane.visible = false
+        end
 
         @s["player"].visible = true
-        @s["player"].y = @h + 64
+        @s["player"].y = @pl_base_y
         @s["foe"].visible = true
-        @s["foe"].y = @h + 8
+        @s["foe"].y = @foe_base_y
         @s["foe"].opacity = 255
         @s["foe"].tone = Tone.new(20, 18, 14, 0)
       end
@@ -653,7 +840,7 @@ module PrismfallFestivalVS
         @s["sliver_top"].visible = @s["sliver_bot"].visible = false
       end
 
-      # --- Exact DS phase-locked V & S choreography (glossy blue from 2.22s onward!)
+      # --- Exact DS phase-locked V & S choreography
       if t >= 2.05
         use_white = (t < 2.22)
         vx = @cx - 22; vy = @cy + 14
@@ -690,7 +877,6 @@ module PrismfallFestivalVS
           vx = (@cx - 92 + 70 * u).round; vy = @cy + 12
           sx = (@cx + 92 - 70 * u).round; sy = @cy + 12
         else
-          # Harder & longer B2W2 VS. vibration (+-8px at 512x384 from 3.36s through 4.52s!)
           if t >= 3.36 && t < 4.52
             amp = (t < 4.30) ? 8.0 : (8.0 * (1.0 - e.prog(t, 4.30, 4.52)))
             step = (t * 32.0).floor
@@ -808,13 +994,13 @@ module PrismfallFestivalVS
         @flares.each { |fl| fl.visible = false }
       end
 
-      # --- Exact 1-frame snap to pure #FFFFFF (3.28-3.38s pure white, drops straight to 0% by 3.42s!)
+      # --- Exact 1-frame snap to pure #FFFFFF (3.28-3.38s pure white -> 0% by 3.42s)
       wf = 0.0
       if t >= 3.28 && t < 3.42
         wf = t < 3.38 ? 1.0 : (1.0 - e.prog(t, 3.38, 3.42))
       end
 
-      # --- Smooth soft-halo blinding pure-white exit orb (5.62 - 5.84s -> 100% #FFFFFF through 6.08s!)
+      # --- Smooth soft-halo blinding pure-white exit orb (5.62 - 5.84s -> 100% #FFFFFF through 6.08s)
       if t >= 5.62
         eu = e.prog(t, 5.62, 5.84)
         if eu < 1.0
@@ -845,7 +1031,7 @@ module PrismfallFestivalVS
   end
 end
 
-# Priority 95 > standard PrismfallVS (90) -> Champion Harlan uses the exact 1:1 B2W2 Champion Iris intro
+# Priority 95 > standard PrismfallVS (90) -> Festival of Champions & Champion Climax fights
 SpecialBattleIntroAnimations.register("prismfall_festival_iris_vs", 95,
   proc { |battle_type, foe, location| next PrismfallFestivalVS.applies?(battle_type, foe) },
   proc { |viewport, battle_type, foe, location|

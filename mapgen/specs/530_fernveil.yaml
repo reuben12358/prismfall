@@ -18,16 +18,44 @@ biome: forest
 raw: data/raw/530.npy
 tileset: 53
 events:
-- type: warp
-  name: Hidden Path to Gossamer Wood W
+- type: event
+  name: Veil-Gate Entry W
+  at: [18, 30]
+  pages:
+  - trigger: touch
+    move: fixed
+    commands:
+    - {script: "if defined?(PrismfallPMD) && !PrismfallPMD.active?\n  pf_pmd_enter\nend"}
+- type: event
+  name: Veil-Gate Entry E
+  at: [19, 30]
+  pages:
+  - trigger: touch
+    move: fixed
+    commands:
+    - {script: "if defined?(PrismfallPMD) && !PrismfallPMD.active?\n  pf_pmd_enter\nend"}
+- type: event
+  name: Veil-Gate Exit to Gossamer W
   at: [18, 31]
-  to: {map: 524, x: 75, y: 58, dir: left}
-  se: Door exit
-- type: warp
-  name: Hidden Path to Gossamer Wood E
+  pages:
+  - trigger: touch
+    move: fixed
+    commands:
+    - {script: 'pf_pmd_exit if defined?(PrismfallPMD)
+
+        pbFadeOutIn { $game_temp.player_new_map_id = 524; $game_temp.player_new_x = 75; $game_temp.player_new_y = 58; $game_temp.player_new_direction =
+        4; $scene.transfer_player }'}
+- type: event
+  name: Veil-Gate Exit to Gossamer E
   at: [19, 31]
-  to: {map: 524, x: 75, y: 58, dir: left}
-  se: Door exit
+  pages:
+  - trigger: touch
+    move: fixed
+    commands:
+    - {script: 'pf_pmd_exit if defined?(PrismfallPMD)
+
+        pbFadeOutIn { $game_temp.player_new_map_id = 524; $game_temp.player_new_x = 75; $game_temp.player_new_y = 58; $game_temp.player_new_direction =
+        4; $scene.transfer_player }'}
 - type: warp
   name: Fernveil Healing Lodge Door
   at: [18, 15]
@@ -37,12 +65,13 @@ events:
   name: Fernveil Welcome Sign
   at: [16, 26]
   post: false
-  text: 'FERNVEIL — THE HIDDEN VILLAGE BENEATH THE LEAVES. South: Gossamer Wood · Center: Healing Lodge & Job Board · North: Elder Fern Shrine · East: Shinobi Academy.'
+  text: 'FERNVEIL — VILLAGE HIDDEN IN THE FOREST (Pokémon Only). South: Veil-Gate · Center: Audino''s Lodge & Chatot''s Board · North: Elder Shiftry''s
+    Shrine.'
 - type: sign
   name: Healing Lodge Sign
   at: [16, 15]
   post: false
-  text: FERNVEIL HEALING LODGE — Rest, PC Storage & Elder Suki's Move Reminder.
+  text: AUDINO'S HEALING LODGE — Full HP/PP Rest, Storage & Electivire Move Reminder.
 - type: event
   name: Fernveil Job Board
   at: [13, 18]
@@ -50,230 +79,130 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("FERNVEIL CEDAR JOB BOARD — {1}", pf_hub_rank))
-
-        pf_hub_board'}
+    - {script: "pbMessage(_INTL(\"FERNVEIL BOUNTY BOARD — {1}\", defined?(PrismfallPMD) ? PrismfallPMD.rank_name : pf_hub_rank))\nif defined?(PrismfallPMD)\n\
+        \  pf_pmd_board\nelse\n  pf_hub_board\nend"}
 - type: event
-  name: Board Keeper Hana
+  name: Chatot (Bounty Board)
   at: [14, 18]
   pages:
-  - graphic: {sprite: NPC 09, dir: down}
+  - graphic: {sprite: Followers/CHATOT, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"Board Keeper Hana: Welcome back to Fernveil, \\\\PN! Your standing: {1}\", pf_hub_rank))\nif pbConfirmMessage(_INTL(\"Hana: Want\
-        \ to look over today's rescues, outlaws, and deliveries?\"))\n  pf_hub_board\nend"}
+    - {script: "pbMessage(_INTL(\"Chatot: Squawk! Welcome to Fernveil, shinobi! Standing: {1}!\", defined?(PrismfallPMD) ? PrismfallPMD.rank_name : pf_hub_rank))\n\
+        if pbConfirmMessage(_INTL(\"Chatot: Ready to check today's Rescue & Fight Bounties?\"))\n  defined?(PrismfallPMD) ? pf_pmd_board : pf_hub_board\n\
+        end"}
 - type: event
-  name: Bank Clerk Old Bram
+  name: Duskull (Hollow-Oak Bank)
   at: [9, 17]
   pages:
-  - graphic: {sprite: NPC 18, dir: right}
+  - graphic: {sprite: Followers/DUSKULL, dir: right}
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Old Bram (Hollow-Oak Bank): Money tucked in our oak stays safe even if your team blacks out on the road."))
+    - {script: 'pbMessage(_INTL("Duskull (Hollow-Oak Bank): Kee-hee-hee! Poké stored in my vault stays safe even if you faint in a dungeon!"))
 
         pf_hub_bank'}
 - type: event
-  name: Pip (Fern Press)
+  name: Spinda (Fern Press)
   at: [24, 18]
   pages:
-  - graphic: {sprite: NPC 05, dir: down}
+  - graphic: {sprite: Followers/SPINDA, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Pip (Fern Press): Three berries, one wooden press, and a tonic your Pokémon won''t forget!"))
+    - {script: 'pbMessage(_INTL("Spinda (Fern Press): Spin-spin! Three berries make one fresh juice—+5 EVs, with a chance of a sparkling +10 EV Rare Drink!"))
 
         pf_hub_cafe'}
 - type: event
-  name: Shopkeeper Tilo
+  name: Green Kecleon
   at: [27, 20]
   pages:
-  - graphic: {sprite: NPC 15, dir: left}
+  - graphic: {sprite: Followers/KECLEON, dir: left}
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Tilo: Welcome to the Twin Canopy Stall!\nMilo: Higher Job Board ranks and more Badges unlock our finest stock!"))
+    - {script: 'pbMessage(_INTL("Green Kecleon: Welcome to the Twin Canopy Stall!\nPurple Kecleon: Higher shinobi ranks unlock rarer supplies!"))
 
         pf_hub_shop'}
 - type: event
-  name: Shopkeeper Milo
+  name: Purple Kecleon
   at: [28, 20]
   pages:
-  - graphic: {sprite: NPC 16, dir: left}
+  - graphic: {sprite: Followers/KECLEON, dir: left}
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Tilo: Welcome to the Twin Canopy Stall!\nMilo: Higher Job Board ranks and more Badges unlock our finest stock!"))
+    - {script: 'pbMessage(_INTL("Green Kecleon: Welcome to the Twin Canopy Stall!\nPurple Kecleon: Higher shinobi ranks unlock rarer supplies!"))
 
         pf_hub_shop'}
 - type: event
-  name: Dojo Envoy Kenji
-  at: [8, 24]
+  name: Shedinja (Veil-Gate Shrine)
+  at: [16, 24]
   pages:
-  - graphic: {sprite: NPC 19, dir: right}
+  - graphic: {sprite: Followers/SHEDINJA, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: "if defined?(Prismfall::KaitoDojos)\n  Prismfall::KaitoDojos.talk_envoy(530)\nelse\n  pbMessage(_INTL(\"Disciple Kenji: Warden Kaito sends his regards\
-        \ from Ironreach. Keep your stance sharp!\"))\nend"}
+    - {script: "if $player && $player.badge_count >= 16 && !pfm?(:fv_greninjite_given)\n  pfm_set(:fv_greninjite_given)\n  pbReceiveItem(:GRENINJITE) if\
+        \ defined?(GameData::Item) && GameData::Item.exists?(:GRENINJITE)\n  pbMessage(_INTL(\"Shedinja: The Veil-Gate remembers sixteen Badges... accept\
+        \ the Shadow-Spirit's Greninjite.\"))\nelsif $player && $player.badge_count >= 12 && !pfm?(:fv_froakie_given)\n  pfm_set(:fv_froakie_given)\n  pbAddPokemon(:FROAKIE,\
+        \ 45) if defined?(pbAddPokemon)\n  pbMessage(_INTL(\"Shedinja: Twelve Badges earned across Velmora. A young Froakie steps from the mist to join\
+        \ your human journey.\"))\nelse\n  pbMessage(_INTL(\"Shedinja (Veil-Gate Keeper): Beyond this mist lies Velmora. Return with 12 Badges—and again\
+        \ with 16—for the Veil's ancient gift.\"))\nend"}
 - type: event
-  name: Master Renzo
+  name: Ninjask (Dojo Master)
   at: [27, 9]
   pages:
-  - commands:
-    - {script: 'pf_trial_talk(:FV_RENZO)'}
+  - graphic: {sprite: Followers/NINJASK, dir: down}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
-    story: fernveil
+    commands:
+    - {script: 'pbMessage(_INTL("Ninjask (Dojo Master): Speed, positioning, and diagonal cuts! Remember: Z swings for 0 PP and reveals hidden traps!"))'}
 - type: event
-  name: Genin Kai
+  name: Nincada (Genin Scout)
   at: [25, 11]
   pages:
-  - graphic: {sprite: NPC 07, dir: down}
+  - graphic: {sprite: Followers/NINCADA, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Genin Kai: First step of the Entrance Test! Speed beats steel if you read the wind first."))'}
+    - {script: 'pbMessage(_INTL("Nincada: Every dungeon floor shifts when you climb the stairs—keep an Escape Orb handy!"))'}
 - type: event
-  name: Genin Nori
+  name: Seedot (Genin Scout)
   at: [27, 11]
   pages:
-  - graphic: {sprite: NPC 10, dir: down}
+  - graphic: {sprite: Followers/SEEDOT, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Genin Nori: Second step! Watch the canopy shadows, not just the ground."))'}
+    - {script: 'pbMessage(_INTL("Seedot: Spinda''s Fern Press gave my friend a sparkling +10 EV Rare Drink today!"))'}
 - type: event
-  name: Genin Taro
+  name: Zorua (Genin Scout)
   at: [29, 11]
   pages:
-  - graphic: {sprite: NPC 14, dir: down}
+  - graphic: {sprite: Followers/ZORUA, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Genin Taro: Third step! Master Renzo says no outsider has cleared all three in one go for five years!"))'}
+    - {script: 'pbMessage(_INTL("Zorua: Watch out for Warp Traps and Sticky Traps in deep rooms!"))'}
 - type: event
-  name: Kunoichi Mei
-  at: [23, 10]
+  name: Electivire (Link Tutor)
+  at: [8, 24]
   pages:
-  - commands:
-    - {script: "if pf_trial_ready?(:FV_MEI)\n  pf_trial_talk(:FV_MEI)\nelsif $player && $player.badge_count >= 5\n  pbMessage(_INTL(\"Kunoichi Mei: Pass Master Renzo's\
-        \ test first. I don't take anyone to a gate fight without a Leaf Ribbon.\"))\nelse\n  pbMessage(_INTL(\"Kunoichi Mei: Earn five Badges and come back to this\
-        \ courtyard. I'll have a real canopy mission ready for the two of us.\"))\nend"}
+  - graphic: {sprite: Followers/ELECTIVIRE, dir: right}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: down}
-    story: fernveil
+    commands:
+    - {script: 'pbMessage(_INTL("Electivire (Link Tutor): Need your moves sharp for the next rank? Visit Audino inside the Healing Lodge for Move Reminders
+        and full rest!"))'}
 - type: event
-  name: Illusionist Ren
-  at: [18, 21]
-  pages:
-  - commands:
-    - {script: "if pf_trial_ready?(:FV_REN)\n  pf_trial_talk(:FV_REN)\nelsif $player && $player.badge_count >= 13\n  pbMessage(_INTL(\"Illusionist Ren: Five shadows,\
-        \ one truth—every copy I cast lies about your own road. Chief Haru decides who I test.\"))\nelse\n  pbMessage(_INTL(\"Illusionist Ren: Patience, traveller.\
-        \ Four lies and one honest memory take thirteen Badges to read cleanly.\"))\nend"}
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 25, dir: down}
-    story: fernveil
-- type: event
-  name: Chief Haru
+  name: Elder Shiftry
   at: [18, 7]
   pages:
-  - commands:
-    - {script: "if !pfm?(:fv_welcomed)\n  pfm_set(:fv_welcomed)\n  pbMessage(_INTL(\"Chief Haru: You read all five leaf-marks without losing the trail. Welcome to\
-        \ Fernveil, the village hidden beneath Gossamer's canopy.\"))\n  pbMessage(_INTL(\"Chief Haru: The Job Board, Hollow-Oak Bank, Fern Press, Twin Stall, and\
-        \ our Healing Lodge are open to you from this hour—and your Flying Pokémon will remember this clearing.\"))\nelse\n  pf_trial_talk(:FV_HARU)\nend"}
+  - graphic: {sprite: Followers/SHIFTRY, dir: down}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 26, dir: down}
-    story: fernveil
-- type: event
-  name: EW Fernveil Messenger
-  at: [28, 15]
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - 'Fernveil Messenger: This Chatot perched outside Fernveil''s hall and memorized our village ciphers—worse, it squawks ''em in the elder''s exact voice.'
-    - 'Fernveil Messenger: Before it broadcasts the watch-words to the whole valley, please take this blabbermouth far away?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C03_GIFT_2)
-          then:
-          - 'Fernveil Messenger: If it starts reciting gate codes in your sleep, kindly clap a hat over its beak.'
-          - selfswitch: [A, true]
-      - ['Fernveil Messenger: Wonderful. Now I have to change the village password again before dusk.']
-      cancel: 1
-    trigger: action
-    move: fixed
-    graphic: {sprite: trainer_COOLTRAINER_M, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 3]
-  - commands: ['Fernveil Messenger: Fernveil''s secrets are safe again, though half the trainees admit they miss the impressions.']
-    trigger: action
-    move: fixed
-    graphic: {sprite: trainer_COOLTRAINER_M, dir: down}
-    cond: {self: A}
-  story: event_wave
-- type: event
-  name: EW Fernveil Genin
-  at: [23, 7]
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - 'Fernveil Genin: Master Renzo says stealth is silence, which is awkward because my Pidgey screeches a warning the instant I step on a dry twig.'
-    - 'Fernveil Genin: Terrible shinobi, brilliant lookout. Think you could use a bird that hates sneaking?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C03_GIFT_5)
-          then:
-          - 'Fernveil Genin: Let it call out loud and clear—it''s only trying to keep your back clean.'
-          - selfswitch: [A, true]
-      - ['Fernveil Genin: Back to failing silent-footwork drills together, I suppose.']
-      cancel: 1
-    trigger: action
-    move: fixed
-    graphic: {sprite: trainer_BLACKBELT, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 3]
-  - commands: ['Fernveil Genin: Passed my shadow-step exam yesterday, though I half-expected a loud coo to ruin it.']
-    trigger: action
-    move: fixed
-    graphic: {sprite: trainer_BLACKBELT, dir: down}
-    cond: {self: A}
-  story: event_wave
-- type: event
-  name: EW Fernveil Academy Student
-  at: [7, 14]
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - 'Fernveil Academy Student: My Pikipek drilled every cedar training post at the academy into sawdust. Master Renzo says I need an Oricorio to practice shadow-footwork.'
-    - 'Fernveil Academy Student: Trade me an Oricorio and this relentless little Pikipek is yours?'
-    - choices: [Trade., No thanks.]
-      branches:
-      - - if: pf_event_trade(:EW_C03_TRADE_2)
-          then:
-          - 'Fernveil Academy Student: Oh, what grace! Keep Pikipek away from wooden signposts—it treats ''em like personal insults.'
-          - selfswitch: [A, true]
-      - ['Fernveil Academy Student: Guess I''m buying another cartload of cedar posts, then.']
-      cancel: 1
-    trigger: action
-    move: fixed
-    graphic: {sprite: trainer_LASS, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 3]
-  - commands: ['Fernveil Academy Student: Oricorio matches every foot-feint without a whisper. Even Master Renzo cracked a smile.']
-    trigger: action
-    move: fixed
-    graphic: {sprite: trainer_LASS, dir: down}
-    cond: {self: A}
-  story: event_wave
+    commands:
+    - {script: "if defined?(PrismfallPMD)\n  pf_pmd_shiftry\nelse\n  pbMessage(_INTL(\"Elder Shiftry: Stand tall beneath the Veil of Leaves, young shinobi.\"\
+        ))\nend"}

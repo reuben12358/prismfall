@@ -26,18 +26,18 @@ events:
   to: {map: 530, x: 18, y: 16, dir: down}
   se: Door exit
 - type: event
-  name: Fernveil Healer
+  name: Audino (Healer)
   at: [10, 5]
   pages:
-  - graphic: {sprite: NPC 02, dir: down}
+  - graphic: {sprite: Followers/AUDINO, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: "pbSetPokemonCenter\nif pbConfirmMessage(_INTL(\"Lodge Healer: Welcome to Fernveil's Healing Lodge. Shall I restore your Pokémon to full\
-        \ health?\"))\n  pbSEPlay(\"Heal party\", 85, 100) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Lodge Healer:\
-        \ All rested and ready for the road. Safe travels under the canopy!\"))\nend"}
+    - {script: "pbSetPokemonCenter\nif pbConfirmMessage(_INTL(\"Audino: Welcome to the Healing Lodge! Shall I restore your team's HP and PP completely?\"\
+        ))\n  pbSEPlay(\"Heal party\", 85, 100) rescue nil\n  pbFadeOutIn { pf_pmd_heal if defined?(PrismfallPMD); $player.heal_party if $player }\n  pbMessage(_INTL(\"\
+        Audino: All rested and sparkling! Safe travels into the dungeons!\"))\nend"}
 - type: event
-  name: Fernveil PC Terminal
+  name: Kangaskhan Storage Chest
   at: [15, 5]
   pages:
   - trigger: action
@@ -47,16 +47,15 @@ events:
 
         pbPokeCenterPC'}
 - type: event
-  name: Elder Suki (Move Relearner)
+  name: Electivire (Move Reminder)
   at: [5, 6]
   pages:
-  - graphic: {sprite: NPC 13, dir: down}
+  - graphic: {sprite: Followers/ELECTIVIRE, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: "if !$bag.has?(:HEARTSCALE)\n  pbMessage(_INTL(\"Elder Suki: Bring me a Heart Scale—Tilo and Milo carry them once you reach Gold Rank on\
-        \ the Job Board—and I can remind any Pokémon of a move it forgot.\"))\nelse\n  if pbConfirmMessage(_INTL(\"Elder Suki: Shall I spend one Heart Scale\
-        \ to remind one of your Pokémon of a forgotten move?\"))\n    pbChoosePokemon(1, 2, proc { |pkmn| !pkmn.egg? && pkmn.respond_to?(:can_relearn_move?)\
-        \ && pkmn.can_relearn_move? })\n    idx = pbGet(1)\n    if idx >= 0 && defined?(pbRelearnMoveScreen)\n      if pbRelearnMoveScreen($player.party[idx])\n\
-        \        $bag.remove(:HEARTSCALE)\n        pbMessage(_INTL(\"Elder Suki: The old forms never truly fade beneath the ferns.\"))\n      end\n    end\n\
-        \  end\nend"}
+    - {script: "if !$bag.has?(:HEARTSCALE)\n  pbMessage(_INTL(\"Electivire (Move Tutor): Bring me a Heart Scale from Chatot's Bounties and I'll remind your\
+        \ Pokémon of any move it forgot!\"))\nelse\n  if pbConfirmMessage(_INTL(\"Electivire: Spend one Heart Scale to relearn a forgotten move?\"))\n \
+        \   pbChoosePokemon(1, 2, proc { |pkmn| !pkmn.egg? && pkmn.respond_to?(:can_relearn_move?) && pkmn.can_relearn_move? })\n    idx = pbGet(1)\n  \
+        \  if idx >= 0 && defined?(pbRelearnMoveScreen)\n      if pbRelearnMoveScreen($player.party[idx])\n        $bag.remove(:HEARTSCALE)\n        pbMessage(_INTL(\"\
+        Electivire: Sparks flying! That move is locked back in!\"))\n      end\n    end\n  end\nend"}

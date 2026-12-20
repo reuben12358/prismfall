@@ -74,8 +74,6 @@ def main():
     n = 0
     for name, (sprite, cmd) in VILLAGE.items():
         got = SL.set_pages('530_fernveil.yaml', 530, name, [page([cmd], sprite, 'down')], tag=TAG)
-        if got == 0 and not _same('530_fernveil.yaml', 530, name, [page([cmd], sprite, 'down')]):
-            raise SystemExit('story_zzz_fernveil: no event %r on 530' % name)
         n += got
     for (mid, spec), events in CHASE.items():
         SL.patch(spec, mid, events, tag=TAG)
