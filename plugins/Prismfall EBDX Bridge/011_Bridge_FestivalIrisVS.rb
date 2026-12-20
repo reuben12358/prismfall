@@ -1,85 +1,53 @@
 #===============================================================================
-# Prismfall EBDX Bridge - 011 Festival of Champions Cut-In (B2W2 Champion Iris Style)
+# Prismfall EBDX Bridge - 011 B2W2 Champion Iris 1:1 Pre-Battle Cut-In (Harlan)
 #-------------------------------------------------------------------------------
-# Requested by Reuben (2026-12-19): a bespoke B2W2 Champion Iris-style pre-battle
-# cosmic prism cut-in animation that plays right before "You are challenged by ...!"
-# for Festival of Champions fights (Map 491 Altar Stage, Festival bracket bouts,
-# Champion Harlan, and Director Orin Vey).
+# Exact 1:1 recreation of Pokemon Black 2 / White 2 Champion Iris's pre-battle
+# VS intro animation (measured frame-by-frame off original DS top-screen footage),
+# applied to Champion Harlan first (per Reuben, 2026-12-20):
 #
-# Distinct from 010_Bridge_VersusIntro.rb (Shauntal-style two-band split VS):
-#   0.00 - 0.50s  Overworld snap + twin gold-white pulses -> midnight prism cosmos
-#   0.35 - 4.20s  44 outward-rushing 3D twinkling diamond stars & 18-Plate motes
-#   0.60 - 1.45s  Twin luminous diagonal starlight ribbons sweep across the sky
-#   1.05 - 3.65s  THE CHAMPION CUT-IN BAND: wide gilded cosmic sash snaps open,
-#                 scrolling holographic prism sheen + rotating emblem behind,
-#                 enlarged ghost echo + full-color bust glide across the spotlight,
-#                 Festival title & champion plate slide in, 2.25s eye-glint flare
-#   3.65 - 4.45s  18-ray golden starburst blooms across the cosmos into luminous
-#                 white -> snaps straight into EBDX silhouette zoom & 16-frame pose
-#                 during "You are challenged by ...!"
-#
-# Zero external art blockers: reuses existing Graphics/EBDX/VS/<ID>.png busts
-# (or Graphics/Portraits/<ID>.png fallback) and draws all cosmic/prism layers
-# procedurally into owned Bitmaps disposed in ensure.
+#   0.00 - 0.30s  Overworld dims/darkens
+#   0.30 - 0.45s  Center-outward dark iris blackout wipe -> solid black
+#   0.50 - 0.58s  Left half fades in: Player (thighs-up, facing right) backed by
+#                 a vertical crimson-red light column along the center-left seam
+#   0.60 - 0.78s  Right half fades in: deep cobalt-blue vertical glow on the right
+#                 edge + Champion Harlan as a deep dark shadowed silhouette
+#   1.25 - 2.04s  Blue-gradient block "V" (left) and "S" (right) with white/black
+#                 outlines fly inward to collide dead-center; thin white vertical
+#                 light slivers flash top & bottom along the center seam
+#   2.04 - 2.25s  Full-screen pure white flash on collision
+#   2.25 - 5.05s  FULL CHAMPION VS SCREEN:
+#                   * Pure black outer-space starfield with white pinpoint stars
+#                     and twinkling 4-point sparkles across both halves
+#                   * Jagged white-and-cyan vertical lightning bolt crackling
+#                     continuously down the exact center (x = 256)
+#                   * Bright white starburst behind the dead-center "VS." emblem
+#                     (blue gradient, white outline, black border, with period)
+#                   * Left half: Player (full color, facing right) + top-left
+#                     slanted cyan-to-blue banner with player's name in white
+#                   * Right half: Champion Harlan (full color, facing left) +
+#                     bottom-right slanted cyan-to-blue banner ("Harlan")
+#   5.05 - 5.32s  Sudden full-screen white flash
+#   5.32 - 6.15s  Solid black -> EBDX battle field fades in with silhouette-to-
+#                 color reveal & 16-frame pose during "You are challenged by
+#                 Champion Harlan!"
 #===============================================================================
 module PrismfallFestivalVS
   ENABLED       = true
-  FESTIVAL_MAPS = [491, 495]        # Temple-Arena Altar Stage & Processional Plaza
-  ALWAYS_TYPES  = [:CHAMPION_HARLAN, :DIRECTOR_ORIN, :CHAMPION_VALEN]
-  TOTAL_SECONDS = 4.45
-  BAND_Y        = 104
-  BAND_H        = 168
-
-  # Palette per theme: [band_top, band_bot, accent_glow, ribbon_a, ribbon_b]
-  PALETTES = {
-    :gold   => [Color.new(34, 24, 72), Color.new(92, 54, 18), Color.new(255, 224, 112),
-                Color.new(255, 212, 92), Color.new(136, 226, 255)],
-    :violet => [Color.new(28, 16, 68), Color.new(76, 26, 108), Color.new(236, 164, 255),
-                Color.new(212, 132, 255), Color.new(255, 214, 120)],
-    :red    => [Color.new(44, 14, 48), Color.new(112, 24, 44), Color.new(255, 142, 132),
-                Color.new(255, 118, 108), Color.new(255, 220, 128)],
-    :blue   => [Color.new(14, 24, 74), Color.new(22, 68, 122), Color.new(132, 224, 255),
-                Color.new(104, 210, 255), Color.new(255, 224, 140)],
-    :teal   => [Color.new(12, 34, 62), Color.new(18, 86, 98), Color.new(128, 255, 232),
-                Color.new(100, 244, 220), Color.new(255, 220, 138)],
-    :rose   => [Color.new(48, 16, 56), Color.new(122, 36, 86), Color.new(255, 168, 218),
-                Color.new(255, 146, 208), Color.new(255, 226, 144)],
-    :green  => [Color.new(14, 38, 48), Color.new(26, 92, 62), Color.new(152, 255, 178),
-                Color.new(124, 246, 164), Color.new(255, 226, 136)],
-    :grey   => [Color.new(24, 26, 46), Color.new(64, 68, 92), Color.new(220, 232, 255),
-                Color.new(196, 214, 255), Color.new(255, 218, 132)]
-  }
-
-  # 18-Plate spectrum for cosmic prismatic star-motes
-  PRISM_COLORS = [
-    Color.new(255, 226, 128), Color.new(255, 132, 124), Color.new(122, 212, 255),
-    Color.new(152, 250, 164), Color.new(255, 242, 124), Color.new(172, 242, 255),
-    Color.new(242, 152, 255), Color.new(255, 186, 118), Color.new(184, 176, 255)
-  ]
+  ALWAYS_TYPES  = [:CHAMPION_HARLAN]   # 1:1 Champion Iris test on Harlan first
+  TOTAL_SECONDS = 6.10
 
   @force_next = false
   class << self; attr_accessor :force_next; end
-
-  def self.festival_stage_label(trainer)
-    return "DIRECTORATE FINALE" if trainer.trainer_type == :DIRECTOR_ORIN
-    return "CHAMPIONSHIP FINAL" if [:CHAMPION_HARLAN, :CHAMPION_VALEN].include?(trainer.trainer_type)
-    return "FESTIVAL SEMIFINAL" if [:RIVAL_REID, :RIVAL_ROMAN, :RIVAL_MILA, :RIVAL_TESSA, :RIVAL_JUNO].include?(trainer.trainer_type)
-    return "FESTIVAL OF CHAMPIONS"
-  end
 
   def self.applies?(battle_type, foe)
     return false if !ENABLED || !defined?(PrismfallVS) || !PrismfallVS::ENABLED
     return false if !foe || foe.length != 1 || battle_type.even?
     return false if PrismfallVS::OFF_SWITCH && $game_switches && $game_switches[PrismfallVS::OFF_SWITCH]
-    tr = foe[0]
-    return false if PrismfallVS.bust(PrismfallVS.cast_id(tr)).nil?
     if @force_next
       @force_next = false
       return true
     end
-    return true if ALWAYS_TYPES.include?(tr.trainer_type)
-    mid = ($game_map ? $game_map.map_id : 0)
-    return FESTIVAL_MAPS.include?(mid)
+    return ALWAYS_TYPES.include?(foe[0].trainer_type)
   end
 
   #=============================================================================
@@ -89,151 +57,147 @@ module PrismfallFestivalVS
       @trainer = trainer
       @s = {}
       @stars = []
-      @sparkles = []
+      @bolts = []
       @owned_bmps = []
       @disposed = false
-      @foe_id = PrismfallVS.cast_id(trainer)
-      @theme  = PrismfallVS::THEMES[@foe_id] || :gold
-      @pal    = PALETTES[@theme] || PALETTES[:gold]
       @w = Graphics.width
       @h = Graphics.height
       @cx = @w / 2
       @cy = @h / 2
       base_z = @vp.z
 
-      # --- 0. Overworld snap (fades cleanly into cosmic backdrop)
+      # --- 0. Overworld snap + center-outward dark iris blackout wipe
       @s["world"] = Sprite.new(@vp)
       @s["world"].snap_screen
       @s["world"].z = 1
 
-      # --- 1. Deep cosmic starfield backdrop (radial midnight-indigo nebula)
-      @s["cosmos"] = Sprite.new(@vp)
-      @s["cosmos"].bitmap = build_cosmos_bitmap(@w, @h, @pal)
-      @s["cosmos"].opacity = 0
-      @s["cosmos"].z = 2
+      @s["dim"] = Sprite.new(@vp)
+      @s["dim"].bitmap = make_bmp(@w, @h)
+      @s["dim"].bitmap.fill_rect(0, 0, @w, @h, Color.new(0, 0, 0))
+      @s["dim"].opacity = 0; @s["dim"].z = 2
 
-      # --- 2. Swirling prism nebula rings behind the cosmos
-      @s["nebula"] = Sprite.new(@vp)
-      @s["nebula"].bitmap = build_nebula_bitmap(380, @pal)
-      @s["nebula"].ox = 190; @s["nebula"].oy = 190
-      @s["nebula"].x = @cx; @s["nebula"].y = @cy
-      @s["nebula"].blend_type = 1
-      @s["nebula"].opacity = 0
-      @s["nebula"].z = 3
+      @s["iris_wipe"] = Sprite.new(@vp)
+      @s["iris_wipe"].bitmap = build_iris_disc(220)
+      @s["iris_wipe"].ox = 110; @s["iris_wipe"].oy = 110
+      @s["iris_wipe"].x = @cx; @s["iris_wipe"].y = @cy
+      @s["iris_wipe"].zoom_x = @s["iris_wipe"].zoom_y = 0.0
+      @s["iris_wipe"].z = 3
 
-      # --- 3. 44 outward-rushing 3D twinkling diamond stars & 18-Plate motes
-      star_bmps = PRISM_COLORS.map { |c| build_star_bitmap(18, c) }
-      44.times do |i|
+      # --- 1. Pure black space backdrop (0.45s+)
+      @s["black_bg"] = Sprite.new(@vp)
+      @s["black_bg"].bitmap = make_bmp(@w, @h)
+      @s["black_bg"].bitmap.fill_rect(0, 0, @w, @h, Color.new(0, 0, 0))
+      @s["black_bg"].visible = false; @s["black_bg"].z = 4
+
+      # Pre-reveal vertical red glow (left half, center-left seam) & deep blue glow (right edge)
+      @s["red_glow"] = Sprite.new(@vp)
+      @s["red_glow"].bitmap = build_vertical_glow(@cx, @h, Color.new(210, 28, 42), :right)
+      @s["red_glow"].x = 0; @s["red_glow"].y = 0
+      @s["red_glow"].opacity = 0; @s["red_glow"].visible = false; @s["red_glow"].z = 5
+
+      @s["blue_glow"] = Sprite.new(@vp)
+      @s["blue_glow"].bitmap = build_vertical_glow(@cx, @h, Color.new(24, 72, 224), :right)
+      @s["blue_glow"].x = @cx; @s["blue_glow"].y = 0
+      @s["blue_glow"].opacity = 0; @s["blue_glow"].visible = false; @s["blue_glow"].z = 5
+
+      # --- 2. Post-flash pure black space starfield + twinkling 4-point sparkles
+      @s["starfield"] = Sprite.new(@vp)
+      @s["starfield"].bitmap = build_starfield(@w, @h)
+      @s["starfield"].visible = false; @s["starfield"].z = 6
+
+      spark_bmp = build_four_point_sparkle(14)
+      26.times do |i|
         sp = Sprite.new(@vp)
-        sp.bitmap = star_bmps[i % star_bmps.length]
-        sp.ox = 9; sp.oy = 9
-        sp.blend_type = 1
-        sp.z = 4
-        sp.visible = false
-        ang = (i * 137.508) * Math::PI / 180.0
-        phase = (i * 0.073) % 1.0
-        spd = 0.45 + (i % 5) * 0.14
-        sz = 0.45 + (i % 4) * 0.28
-        @stars.push([sp, Math.cos(ang), Math.sin(ang), phase, spd, sz])
+        sp.bitmap = spark_bmp; sp.ox = 7; sp.oy = 7
+        sp.x = (i * 89 + 23) % @w
+        sp.y = (i * 61 + 17) % @h
+        sp.blend_type = 1; sp.visible = false; sp.z = 7
+        @stars.push([sp, (i * 0.19) % 1.0, 0.75 + (i % 4) * 0.25])
       end
 
-      # --- 4. Twin diagonal sweeping starlight ribbons (Iris's cosmic trails)
-      @s["ribA"] = Sprite.new(@vp)
-      @s["ribA"].bitmap = build_ribbon_bitmap(640, 26, @pal[3])
-      @s["ribA"].ox = 320; @s["ribA"].oy = 13
-      @s["ribA"].angle = -16; @s["ribA"].blend_type = 1; @s["ribA"].z = 6; @s["ribA"].visible = false
+      # --- 3. Left & Right clipped half-screen viewports (EXACT 50/50 vertical split)
+      @left_vp  = Viewport.new(0, 0, @cx, @h);   @left_vp.z  = base_z + 1
+      @right_vp = Viewport.new(@cx, 0, @cx, @h); @right_vp.z = base_z + 1
 
-      @s["ribB"] = Sprite.new(@vp)
-      @s["ribB"].bitmap = build_ribbon_bitmap(640, 22, @pal[4])
-      @s["ribB"].ox = 320; @s["ribB"].oy = 11
-      @s["ribB"].angle = 14; @s["ribB"].blend_type = 1; @s["ribB"].z = 6; @s["ribB"].visible = false
+      # Left: Player thighs-up facing right
+      pl_bmp, pl_rect = load_trainer_frame(PrismfallVS.player_id, 0)
+      @s["player"] = Sprite.new(@left_vp)
+      @s["player"].bitmap = pl_bmp
+      @s["player"].src_rect = pl_rect
+      @s["player"].ox = pl_rect.width / 2; @s["player"].oy = pl_rect.height / 2
+      @s["player"].x = 128; @s["player"].y = 224
+      @s["player"].zoom_x = @s["player"].zoom_y = (pl_rect.height <= 160) ? 2.55 : 1.5
+      @s["player"].mirror = true     # face RIGHT toward opponent
+      @s["player"].opacity = 0; @s["player"].visible = false; @s["player"].z = 10
 
-      # --- 5. Dedicated Band Viewport for the Signature Champion Cut-In Sash
-      @band_vp = Viewport.new(0, BAND_Y, @w, BAND_H)
-      @band_vp.z = base_z + 1
+      # Right: Champion Harlan knees-up facing left (starts as dark shadowed silhouette!)
+      foe_bmp, foe_rect = load_trainer_frame(@trainer.trainer_type.to_s, 8)
+      @s["foe"] = Sprite.new(@right_vp)
+      @s["foe"].bitmap = foe_bmp
+      @s["foe"].src_rect = foe_rect
+      @s["foe"].ox = foe_rect.width / 2; @s["foe"].oy = foe_rect.height / 2
+      @s["foe"].x = 128; @s["foe"].y = 216
+      @s["foe"].zoom_x = @s["foe"].zoom_y = (foe_rect.height <= 160) ? 2.60 : 1.5
+      @s["foe"].tone = Tone.new(-225, -225, -220, 220)   # dark silhouette before 2.25s flash!
+      @s["foe"].opacity = 0; @s["foe"].visible = false; @s["foe"].z = 10
 
-      @s["band_bg"] = Sprite.new(@band_vp)
-      @s["band_bg"].bitmap = build_band_bitmap(@w, BAND_H, @pal)
-      @s["band_bg"].y = BAND_H / 2; @s["band_bg"].oy = BAND_H / 2
-      @s["band_bg"].zoom_y = 0.0; @s["band_bg"].visible = false; @s["band_bg"].z = 0
-
-      @s["sheen"] = Sprite.new(@band_vp)
-      @s["sheen"].bitmap = build_sheen_bitmap(@w * 2, BAND_H)
-      @s["sheen"].src_rect = Rect.new(0, 0, @w, BAND_H)
-      @s["sheen"].blend_type = 1; @s["sheen"].opacity = 68; @s["sheen"].visible = false; @s["sheen"].z = 1
-
-      # Translucent rotating crest emblem inside the sash
-      if pbResolveBitmap("#{PrismfallVS.dir}/emblem")
-        emb = RPG::Cache.load_bitmap("", "#{PrismfallVS.dir}/emblem")
-        @s["emblem"] = Sprite.new(@band_vp)
-        @s["emblem"].bitmap = emb
-        @s["emblem"].ox = emb.width / 2; @s["emblem"].oy = emb.height / 2
-        @s["emblem"].x = 342; @s["emblem"].y = BAND_H / 2
-        @s["emblem"].zoom_x = @s["emblem"].zoom_y = 0.85
-        @s["emblem"].blend_type = 1; @s["emblem"].opacity = 0; @s["emblem"].visible = false; @s["emblem"].z = 2
-      end
-
-      # Bust + enlarged translucent ghost echo (B2W2 spotlight depth)
-      bfile, bzoom = PrismfallVS.bust(@foe_id)
-      bbmp = RPG::Cache.load_bitmap("", bfile)
-      @bust_base_zoom = (bzoom == 1.0) ? 1.18 : (bzoom * 1.15)
-      @bust_home_x = 356
-      @bust_home_y = BAND_H / 2 + 4
-
-      @s["ghost"] = Sprite.new(@band_vp)
-      @s["ghost"].bitmap = bbmp
-      @s["ghost"].ox = bbmp.width / 2; @s["ghost"].oy = bbmp.height / 2
-      @s["ghost"].x = @bust_home_x - 36; @s["ghost"].y = @bust_home_y
-      @s["ghost"].zoom_x = @s["ghost"].zoom_y = @bust_base_zoom * 1.48
-      @s["ghost"].blend_type = 1; @s["ghost"].opacity = 0; @s["ghost"].visible = false; @s["ghost"].z = 3
-
-      @s["bust"] = Sprite.new(@band_vp)
-      @s["bust"].bitmap = bbmp
-      @s["bust"].ox = bbmp.width / 2; @s["bust"].oy = bbmp.height / 2
-      @s["bust"].x = @w + 140; @s["bust"].y = @bust_home_y
-      @s["bust"].zoom_x = @s["bust"].zoom_y = @bust_base_zoom
-      @s["bust"].tone = Tone.new(-255, -255, -255, 255)
-      @s["bust"].visible = false; @s["bust"].z = 5
-
-      # Left-side gilded typography plate (Festival subtitle + Title + Bold Name)
-      @s["plate"] = Sprite.new(@band_vp)
-      @s["plate"].bitmap = build_title_plate(@trainer, @pal)
-      @s["plate"].x = -260; @s["plate"].y = 26
-      @s["plate"].visible = false; @s["plate"].z = 6
-
-      # --- 6. Overlay Viewport: twinkling star sparkles, eye-glint, starburst, flash
+      # --- 4. Overlay viewport: center slivers, crackling vertical lightning, starburst, V/S/VS., banners, flash
       @over = Viewport.new(0, 0, @w, @h)
       @over.z = base_z + 2
 
-      glint_bmp = build_glint_bitmap(84, @pal[2])
-      @s["glint"] = Sprite.new(@over)
-      @s["glint"].bitmap = glint_bmp
-      @s["glint"].ox = 42; @s["glint"].oy = 42
-      @s["glint"].x = 352; @s["glint"].y = BAND_Y + 58
-      @s["glint"].blend_type = 1; @s["glint"].visible = false; @s["glint"].z = 22
+      # Thin vertical light slivers flashing top & bottom of center seam (1.50s - 2.04s)
+      @s["sliver"] = Sprite.new(@over)
+      @s["sliver"].bitmap = build_center_sliver(@h)
+      @s["sliver"].x = @cx - 4; @s["sliver"].y = 0
+      @s["sliver"].blend_type = 1; @s["sliver"].visible = false; @s["sliver"].z = 12
 
-      spark_bmp = build_star_bitmap(22, Color.new(255, 246, 200))
-      20.times do |i|
-        sp = Sprite.new(@over)
-        sp.bitmap = (i % 3 == 0) ? spark_bmp : star_bmps[i % star_bmps.length]
-        sp.ox = sp.bitmap.width / 2; sp.oy = sp.bitmap.height / 2
-        sp.blend_type = 1; sp.visible = false; sp.z = 20
-        sx = 34 + ((i * 73) % (@w - 68))
-        sy = BAND_Y - 14 + ((i * 41) % (BAND_H + 28))
-        @sparkles.push([sp, sx, sy, 1.35 + (i % 7) * 0.24, 0.5 + (i % 4) * 0.25])
+      # 3 frames of jagged white-and-cyan vertical center lightning bolt
+      3.times do |i|
+        @bolts.push(build_vertical_lightning(44, @h, i))
       end
+      @s["bolt"] = Sprite.new(@over)
+      @s["bolt"].bitmap = @bolts[0]
+      @s["bolt"].ox = 22; @s["bolt"].x = @cx; @s["bolt"].y = 0
+      @s["bolt"].blend_type = 1; @s["bolt"].visible = false; @s["bolt"].z = 15
 
-      @s["burst"] = Sprite.new(@over)
-      @s["burst"].bitmap = build_starburst_bitmap(360, @pal[2])
-      @s["burst"].ox = 180; @s["burst"].oy = 180
-      @s["burst"].x = @cx; @s["burst"].y = @cy
-      @s["burst"].blend_type = 1; @s["burst"].zoom_x = @s["burst"].zoom_y = 0.0
-      @s["burst"].visible = false; @s["burst"].z = 35
+      # Bright white starburst behind center "VS."
+      @s["starburst"] = Sprite.new(@over)
+      @s["starburst"].bitmap = build_center_starburst(164)
+      @s["starburst"].ox = 82; @s["starburst"].oy = 82
+      @s["starburst"].x = @cx; @s["starburst"].y = @cy
+      @s["starburst"].blend_type = 1; @s["starburst"].visible = false; @s["starburst"].z = 16
 
+      # Blue-gradient "V" and "S." letters (white inner outline + black outer border)
+      @s["V"] = Sprite.new(@over)
+      @s["V"].bitmap = build_vs_letter("V")
+      @s["V"].ox = 36; @s["V"].oy = 40
+      @s["V"].x = -60; @s["V"].y = @cy; @s["V"].visible = false; @s["V"].z = 22
+
+      @s["S"] = Sprite.new(@over)
+      @s["S"].bitmap = build_vs_letter("S.")
+      @s["S"].ox = 36; @s["S"].oy = 40
+      @s["S"].x = @w + 60; @s["S"].y = @cy; @s["S"].visible = false; @s["S"].z = 22
+
+      # Slanted cyan-to-blue corner name banners (Top-left = Player, Bottom-right = Harlan)
+      pl_name = ($player && $player.name && !$player.name.empty?) ? $player.name : "Player"
+      @s["ban_pl"] = Sprite.new(@over)
+      @s["ban_pl"].bitmap = build_corner_banner(pl_name, :top_left)
+      @s["ban_pl"].x = 0; @s["ban_pl"].y = 14; @s["ban_pl"].visible = false; @s["ban_pl"].z = 20
+
+      @s["ban_foe"] = Sprite.new(@over)
+      @s["ban_foe"].bitmap = build_corner_banner(@trainer.name.to_s, :bottom_right)
+      @s["ban_foe"].x = @w - 196; @s["ban_foe"].y = @h - 62; @s["ban_foe"].visible = false; @s["ban_foe"].z = 20
+
+      # Full-screen pure white flash & final solid black screen
       @s["white"] = Sprite.new(@over)
       @s["white"].bitmap = make_bmp(@w, @h)
-      @s["white"].bitmap.fill_rect(0, 0, @w, @h, Color.new(255, 252, 242))
+      @s["white"].bitmap.fill_rect(0, 0, @w, @h, Color.new(255, 255, 255))
       @s["white"].opacity = 0; @s["white"].z = 50
+
+      @s["black_out"] = Sprite.new(@over)
+      @s["black_out"].bitmap = make_bmp(@w, @h)
+      @s["black_out"].bitmap.fill_rect(0, 0, @w, @h, Color.new(0, 0, 0))
+      @s["black_out"].opacity = 0; @s["black_out"].z = 55
     end
 
     def make_bmp(w, h)
@@ -242,194 +206,182 @@ module PrismfallFestivalVS
       return b
     end
 
-    def build_cosmos_bitmap(w, h, pal)
-      b = make_bmp(w, h)
-      # Deep midnight indigo vertical gradient with subtle royal glow across center
-      (0...h).step(2) do |y|
-        v = (y - h * 0.5).abs / (h * 0.5)
-        r = (26 * (1 - v) + 6 * v).round
-        g = (18 * (1 - v) + 7 * v).round
-        bl = (68 * (1 - v) + 24 * v).round
-        b.fill_rect(0, y, w, 2, Color.new(r, g, bl, 255))
-      end
-      # Subtle static distant pinprick stars
-      90.times do |i|
-        sx = (i * 97 + 19) % w
-        sy = (i * 53 + 11) % h
-        a = 70 + (i * 37) % 140
-        b.fill_rect(sx, sy, 2, 2, Color.new(235, 240, 255, a))
-      end
-      return b
-    end
-
-    def build_nebula_bitmap(d, pal)
-      b = make_bmp(d, d)
-      c = d / 2.0
-      acc = pal[2]
-      (0...12).each do |i|
-        ang = i * Math::PI / 6.0
-        (24...(d / 2 - 12)).step(6) do |rad|
-          px = (c + Math.cos(ang + rad * 0.008) * rad).round
-          py = (c + Math.sin(ang + rad * 0.008) * rad).round
-          a = ((1.0 - rad / (d * 0.5)) * 46).round.clamp(4, 52)
-          b.fill_rect(px - 4, py - 4, 8, 8, Color.new(acc.red, acc.green, acc.blue, a))
+    def load_trainer_frame(key, preferred_frame)
+      f = "Graphics/Trainers/#{key}"
+      if pbResolveBitmap(f)
+        bmp = RPG::Cache.load_bitmap("", f)
+        if bmp.width >= bmp.height * 2
+          fw = bmp.height
+          n = [bmp.width / fw, 1].max
+          fi = [preferred_frame, n - 1].min
+          return [bmp, Rect.new(fi * fw, 0, fw, bmp.height)]
         end
+        return [bmp, bmp.rect.clone]
+      end
+      # Fallback to VS bust or portrait
+      binfo = PrismfallVS.bust(key)
+      bmp = RPG::Cache.load_bitmap("", binfo ? binfo[0] : "Graphics/EBDX/VS/HARLAN")
+      return [bmp, bmp.rect.clone]
+    end
+
+    def build_iris_disc(d)
+      b = make_bmp(d, d); r = d / 2.0
+      (0...d).each do |y|
+        dy = y - r + 0.5
+        next if dy.abs >= r
+        hw = Math.sqrt(r * r - dy * dy)
+        b.fill_rect((r - hw).floor, y, (hw * 2).ceil, 1, Color.new(0, 0, 0, 255))
       end
       return b
     end
 
-    def build_star_bitmap(d, col)
-      b = make_bmp(d, d)
-      c = d / 2
+    def build_vertical_glow(w, h, col, side)
+      b = make_bmp(w, h)
+      (0...w).step(2) do |x|
+        f = (side == :right) ? (x.to_f / w) : (1.0 - x.to_f / w)
+        a = (205 * (f ** 2.4)).round.clamp(0, 215)
+        b.fill_rect(x, 0, 2, h, Color.new(col.red, col.green, col.blue, a))
+      end
+      return b
+    end
+
+    def build_starfield(w, h)
+      b = make_bmp(w, h)
+      b.fill_rect(0, 0, w, h, Color.new(0, 0, 0, 255))
+      110.times do |i|
+        sx = (i * 101 + 13) % w
+        sy = (i * 67 + 29) % h
+        sz = (i % 5 == 0) ? 2 : 1
+        a = 120 + (i * 43) % 135
+        b.fill_rect(sx, sy, sz, sz, Color.new(255, 255, 255, a))
+      end
+      return b
+    end
+
+    def build_four_point_sparkle(d)
+      b = make_bmp(d, d); c = d / 2
       (0...c).each do |i|
         a = (255 * (1.0 - i.to_f / c)).round
-        w = (i < 2) ? 2 : 1
-        c_step = Color.new(col.red, col.green, col.blue, a)
-        b.fill_rect(c - i, c - w / 2, i * 2 + 1, w, c_step)
-        b.fill_rect(c - w / 2, c - i, w, i * 2 + 1, c_step)
+        b.fill_rect(c - i, c, i * 2 + 1, 1, Color.new(255, 255, 255, a))
+        b.fill_rect(c, c - i, 1, i * 2 + 1, Color.new(255, 255, 255, a))
       end
       b.fill_rect(c - 1, c - 1, 3, 3, Color.new(255, 255, 255, 255))
       return b
     end
 
-    def build_ribbon_bitmap(w, h, col)
+    def build_center_sliver(h)
+      b = make_bmp(8, h)
+      (0...96).each do |y|
+        a = (220 * (1.0 - y / 96.0)).round
+        b.fill_rect(3, y, 2, 1, Color.new(220, 248, 255, a))
+        b.fill_rect(3, h - 1 - y, 2, 1, Color.new(220, 248, 255, a))
+      end
+      return b
+    end
+
+    def build_vertical_lightning(w, h, seed)
       b = make_bmp(w, h)
-      mid = h / 2.0
-      (0...h).each do |y|
-        f = 1.0 - ((y - mid).abs / mid)
-        a = (210 * (f ** 1.6)).round.clamp(0, 220)
-        b.fill_rect(0, y, w, 1, Color.new(col.red, col.green, col.blue, a))
-      end
-      b.fill_rect(0, h / 2 - 1, w, 3, Color.new(255, 255, 255, 235))
-      return b
-    end
-
-    def build_band_bitmap(w, h, pal)
-      b = make_bmp(w, h)
-      c1, c2, acc = pal[0], pal[1], pal[2]
-      (0...h).step(2) do |y|
-        f = y.to_f / h
-        r = (c1.red * (1 - f) + c2.red * f).round
-        g = (c1.green * (1 - f) + c2.green * f).round
-        bl = (c1.blue * (1 - f) + c2.blue * f).round
-        b.fill_rect(0, y, w, 2, Color.new(r, g, bl, 242))
-      end
-      # Gilded double trim top & bottom (B2W2 Champion ribbon frame)
-      gold = Color.new(255, 224, 118, 255)
-      white = Color.new(255, 255, 255, 240)
-      b.fill_rect(0, 0, w, 4, gold)
-      b.fill_rect(0, 4, w, 2, white)
-      b.fill_rect(0, 8, w, 1, Color.new(acc.red, acc.green, acc.blue, 140))
-      b.fill_rect(0, h - 4, w, 4, gold)
-      b.fill_rect(0, h - 6, w, 2, white)
-      b.fill_rect(0, h - 9, w, 1, Color.new(acc.red, acc.green, acc.blue, 140))
-      return b
-    end
-
-    def build_sheen_bitmap(w, h)
-      b = make_bmp(w, h)
-      (0...w).step(48) do |sx|
-        (0...h).step(2) do |y|
-          x = (sx + y * 0.65).round % w
-          b.fill_rect(x, y, 14, 2, Color.new(255, 255, 255, 90))
-          b.fill_rect((x + 18) % w, y, 4, 2, Color.new(255, 232, 168, 120))
-        end
+      cx = w / 2.0
+      x = cx
+      (0...h).step(4) do |y|
+        jitter = Math.sin(y * 0.14 + seed * 2.1) * 9.0 + Math.cos(y * 0.37 + seed * 4.3) * 5.0
+        nx = (cx + jitter).clamp(6, w - 7)
+        x0 = [x, nx].min.round; bw = [(nx - x).abs.round, 2].max
+        b.fill_rect(x0 - 4, y, bw + 8, 4, Color.new(60, 200, 255, 110))
+        b.fill_rect(x0 - 2, y, bw + 4, 4, Color.new(170, 245, 255, 210))
+        b.fill_rect(x0, y, bw, 4, Color.new(255, 255, 255, 255))
+        x = nx
       end
       return b
     end
 
-    def build_title_plate(trainer, pal)
-      b = make_bmp(280, 124)
-      pbSetSystemFont(b) if defined?(pbSetSystemFont)
-      sub = PrismfallFestivalVS.festival_stage_label(trainer)
-      cls = (trainer.trainer_type_name rescue "").to_s.upcase
-      name = trainer.name.to_s.upcase
-      cls = "CHALLENGER" if cls.empty? || cls == name
-
-      # Small Festival header pill line
-      b.fill_rect(0, 8, 210, 2, pal[2])
-      b.font.size = 15; b.font.bold = true
-      b.font.color = Color.new(12, 10, 24, 220)
-      b.draw_text(2, 15, 270, 20, sub, 0)
-      b.font.color = pal[2]
-      b.draw_text(0, 13, 270, 20, sub, 0)
-
-      # Trainer class line
-      b.font.size = 20; b.font.bold = true
-      b.font.color = Color.new(10, 8, 22, 230)
-      b.draw_text(2, 42, 270, 24, cls, 0)
-      b.font.color = Color.new(235, 242, 255, 255)
-      b.draw_text(0, 40, 270, 24, cls, 0)
-
-      # Bold Champion / Rival name
-      b.font.size = 38; b.font.bold = true
-      [[-2, 0], [2, 0], [0, -2], [0, 2], [3, 3]].each do |dx, dy|
-        b.font.color = Color.new(16, 10, 32, 240)
-        b.draw_text(dx, 64 + dy, 274, 46, name, 0)
-      end
-      b.font.color = Color.new(255, 252, 236, 255)
-      b.draw_text(0, 64, 274, 46, name, 0)
-      b.fill_rect(0, 114, 180, 3, Color.new(255, 224, 118, 240))
-      return b
-    end
-
-    def build_glint_bitmap(d, col)
-      b = make_bmp(d, d)
-      c = d / 2
-      (0...c).each do |i|
-        f = 1.0 - i.to_f / c
-        a = (255 * (f ** 1.4)).round
-        t = (i < 4) ? 4 : (i < 12 ? 2 : 1)
-        b.fill_rect(c - i, c - t / 2, i * 2 + 1, t, Color.new(255, 252, 224, a))
-        b.fill_rect(c - t / 2, c - i, t, i * 2 + 1, Color.new(255, 252, 224, a))
-        if i < c * 0.55
-          da = (180 * f).round
-          b.fill_rect(c - i, c - i, 2, 2, Color.new(col.red, col.green, col.blue, da))
-          b.fill_rect(c + i, c - i, 2, 2, Color.new(col.red, col.green, col.blue, da))
-          b.fill_rect(c - i, c + i, 2, 2, Color.new(col.red, col.green, col.blue, da))
-          b.fill_rect(c + i, c + i, 2, 2, Color.new(col.red, col.green, col.blue, da))
-        end
-      end
-      return b
-    end
-
-    def build_starburst_bitmap(d, col)
-      b = make_bmp(d, d)
-      c = d / 2.0
-      18.times do |i|
-        ang = i * (2 * Math::PI / 18.0)
-        (8...(d / 2 - 4)).step(3) do |rad|
+    def build_center_starburst(d)
+      b = make_bmp(d, d); c = d / 2.0
+      16.times do |i|
+        ang = i * (2 * Math::PI / 16.0)
+        len = (i.even?) ? (d * 0.48) : (d * 0.30)
+        (2...len.round).step(2) do |rad|
           px = (c + Math.cos(ang) * rad).round
           py = (c + Math.sin(ang) * rad).round
-          w = (rad * 0.08 + 2).round
-          a = ((1.0 - rad / (d * 0.52)) * 220).round.clamp(12, 220)
-          rc = (i.even?) ? Color.new(255, 252, 232, a) : Color.new(col.red, col.green, col.blue, a)
-          b.fill_rect(px - w / 2, py - w / 2, w, w, rc)
+          a = ((1.0 - rad / len) * 235).round.clamp(10, 235)
+          b.fill_rect(px - 2, py - 2, 5, 5, Color.new(180, 245, 255, (a * 0.6).round))
+          b.fill_rect(px - 1, py - 1, 3, 3, Color.new(255, 255, 255, a))
         end
       end
+      b.fill_rect(c.round - 14, c.round - 14, 28, 28, Color.new(255, 255, 255, 240))
+      return b
+    end
+
+    def build_vs_letter(ch)
+      b = make_bmp(72, 80)
+      pbSetSystemFont(b) if defined?(pbSetSystemFont)
+      b.font.size = 54; b.font.bold = true
+      # Thick black outer outline
+      [-4, -2, 0, 2, 4].each do |dx|
+        [-4, -2, 0, 2, 4].each do |dy|
+          next if dx == 0 && dy == 0
+          b.font.color = Color.new(0, 0, 0, 255)
+          b.draw_text(dx, 10 + dy, 72, 62, ch, 1)
+        end
+      end
+      # Crisp white inner outline
+      [[-2, 0], [2, 0], [0, -2], [0, 2]].each do |dx, dy|
+        b.font.color = Color.new(255, 255, 255, 255)
+        b.draw_text(dx, 10 + dy, 72, 62, ch, 1)
+      end
+      # B2W2 cobalt-cyan blue block fill
+      b.font.color = Color.new(58, 168, 255, 255)
+      b.draw_text(0, 10, 72, 62, ch, 1)
+      return b
+    end
+
+    def build_corner_banner(name, corner)
+      w = 196; h = 44
+      b = make_bmp(w, h)
+      pbSetSystemFont(b) if defined?(pbSetSystemFont)
+      # Slanted cyan-to-blue trapezoid banner matching B2W2 Champion Iris corners
+      (0...h).each do |y|
+        f = y.to_f / h
+        r = (28 * (1 - f) + 12 * f).round
+        g = (196 * (1 - f) + 92 * f).round
+        bl = (242 * (1 - f) + 210 * f).round
+        if corner == :top_left
+          bw = (w - y * 0.85).round
+          b.fill_rect(0, y, bw, 1, Color.new(r, g, bl, 235))
+          b.fill_rect(bw - 3, y, 3, 1, Color.new(255, 255, 255, 230))
+        else
+          sx = ((h - y) * 0.85).round
+          b.fill_rect(sx, y, w - sx, 1, Color.new(r, g, bl, 235))
+          b.fill_rect(sx, y, 3, 1, Color.new(255, 255, 255, 230))
+        end
+      end
+      b.fill_rect(0, 0, w, 2, Color.new(255, 255, 255, 220))
+      b.fill_rect(0, h - 2, w, 2, Color.new(10, 40, 110, 230))
+      b.font.size = 24; b.font.bold = true
+      align = (corner == :top_left) ? 0 : 2
+      tx = (corner == :top_left) ? 16 : -16
+      b.font.color = Color.new(8, 22, 56, 230)
+      b.draw_text(tx + 2, 10, w, 28, name, align)
+      b.font.color = Color.new(255, 255, 255, 255)
+      b.draw_text(tx, 8, w, 28, name, align)
       return b
     end
 
     def play
       t0 = System.uptime
-      glint_se_played = false
-      burst_se_played = false
+      flash_se = false
       loop do
         t = System.uptime - t0
         break if t >= TOTAL_SECONDS
-        if !glint_se_played && t >= 2.22
-          glint_se_played = true
-          pbSEPlay("GUI sel decision", 80, 125) rescue nil
-        end
-        if !burst_se_played && t >= 3.65
-          burst_se_played = true
-          pbSEPlay("Anim/Flash", 80, 110) rescue nil
+        if !flash_se && t >= 2.04
+          flash_se = true
+          pbSEPlay("Anim/Thunder2", 80, 115) rescue nil
         end
         step(t)
         Graphics.update
       end
       step(TOTAL_SECONDS)
-      # Keep EBDX's silhouette-sweep + 16-frame pose synced with "You are challenged by ...!"
+      # Keep EBDX battle intro starting on Champion Harlan's black silhouette -> lit 16-frame pose!
       PrismfallVS.hold_pose = true if defined?(PrismfallVS)
     ensure
       dispose
@@ -438,114 +390,78 @@ module PrismfallFestivalVS
     def step(t)
       e = PrismfallVS
 
-      # 0.00 - 0.50: double flash over overworld -> cosmic backdrop fades in
-      w_alpha = e.pulse(t, 0.00, 0.10, 0.22, 230) + e.pulse(t, 0.24, 0.36, 0.54, 255)
-      # Band-open flash & final starburst white-out
-      w_alpha += e.pulse(t, 1.05, 1.18, 1.42, 210)
-      w_alpha += (255 * e.ease_in(e.prog(t, 3.85, 4.35))).round if t >= 3.85
+      # 0.00 - 0.45: Overworld dim -> center-outward dark iris wipe to solid black
+      if t < 0.45
+        @s["dim"].opacity = (120 * e.prog(t, 0.15, 0.34)).round
+        wu = e.ease_in(e.prog(t, 0.28, 0.42))
+        @s["iris_wipe"].zoom_x = @s["iris_wipe"].zoom_y = 3.2 * wu
+      else
+        @s["black_bg"].visible = true
+      end
+
+      # 0.50 - 2.15: Pre-reveal split (Left = lit Player + red seam glow; Right = dark silhouette Harlan + blue glow)
+      if t >= 0.48 && t < 2.18
+        lu = e.ease_out(e.prog(t, 0.48, 0.62))
+        @s["red_glow"].visible = true; @s["red_glow"].opacity = (230 * lu).round
+        @s["player"].visible = true;   @s["player"].opacity   = (255 * lu).round
+
+        ru = e.ease_out(e.prog(t, 0.60, 0.80))
+        @s["blue_glow"].visible = ru > 0; @s["blue_glow"].opacity = (225 * ru).round
+        @s["foe"].visible = ru > 0;       @s["foe"].opacity       = (255 * ru).round
+        @s["foe"].tone = Tone.new(-225, -225, -220, 220)   # shadowed silhouette!
+      end
+
+      # 1.25 - 2.04: "V" (left) and "S." (right) fly horizontally inward & collide at center
+      if t >= 1.22 && t < 5.20
+        vu = e.ease_out(e.prog(t, 1.22, 2.02))
+        @s["V"].visible = true; @s["S"].visible = true
+        @s["V"].x = (-54 + (@cx - 24 + 54) * vu).round
+        @s["S"].x = (@w + 54 + (@cx + 28 - (@w + 54)) * vu).round
+        @s["sliver"].visible = (t >= 1.48 && t < 2.08)
+        @s["sliver"].opacity = (180 + 75 * Math.sin(t * 48.0)).round if @s["sliver"].visible
+      end
+
+      # 2.04 - 2.30: Full-screen white flash on V+S collision
+      # 5.05 - 5.38: Sudden full-screen white flash exiting the VS screen
+      w_alpha = 0
+      w_alpha += e.pulse(t, 2.02, 2.14, 2.36, 255)
+      w_alpha += e.pulse(t, 5.05, 5.18, 5.42, 255)
       @s["white"].opacity = w_alpha.round.clamp(0, 255)
 
-      cos_u = e.ease_out(e.prog(t, 0.25, 0.65))
-      @s["cosmos"].opacity = (255 * cos_u).round
-      @s["nebula"].opacity = (145 * cos_u).round
-      @s["nebula"].angle = t * 22.0
-      @s["nebula"].zoom_x = @s["nebula"].zoom_y = 0.85 + 0.35 * Math.sin(t * 1.4)
+      # 2.18 - 5.20: FULL 1:1 CHAMPION IRIS VS SCREEN
+      if t >= 2.18 && t < 5.25
+        @s["red_glow"].visible = false; @s["blue_glow"].visible = false
+        @s["starfield"].visible = true
+        @s["player"].visible = true; @s["player"].opacity = 255
+        @s["foe"].visible = true; @s["foe"].opacity = 255
+        @s["foe"].tone = Tone.new(0, 0, 0, 0)    # Revealed in full color!
 
-      # 0.35+: 3D outward-rushing prism starfield
-      if t >= 0.30
-        accel = 1.0 + 1.4 * e.prog(t, 3.4, 4.3)
-        @stars.each do |sp, dx, dy, ph, spd, sz|
-          p = ((t * spd * accel + ph) % 1.0)
-          dist = 18.0 + 310.0 * (p ** 1.7)
+        # Crackling vertical white-cyan lightning bolt down x = 256
+        @s["bolt"].visible = true
+        @s["bolt"].bitmap = @bolts[(t * 24).to_i % 3]
+        @s["bolt"].opacity = (220 + 35 * Math.sin(t * 60)).round
+
+        # Bright white starburst directly behind "VS."
+        @s["starburst"].visible = true
+        @s["starburst"].angle = t * 40.0
+        @s["starburst"].zoom_x = @s["starburst"].zoom_y = 0.92 + 0.14 * Math.sin(t * 14.0)
+
+        # Slanted cyan-blue corner name banners
+        @s["ban_pl"].visible = true
+        @s["ban_foe"].visible = true
+
+        # Twinkling 4-point space sparkles
+        @stars.each do |sp, ph, sz|
+          tw = 0.5 + 0.5 * Math.sin((t * 4.5 + ph * 6.28))
           sp.visible = true
-          sp.x = @cx + (dx * dist).round
-          sp.y = @cy + (dy * dist * 0.78).round
-          sp.zoom_x = sp.zoom_y = sz * (0.25 + 1.15 * p)
-          sp.angle = t * 90.0 * (spd > 0.6 ? 1 : -1)
-          sp.opacity = (255 * Math.sin(p * Math::PI) * cos_u).round.clamp(0, 255)
+          sp.zoom_x = sp.zoom_y = sz * (0.4 + 0.8 * tw)
+          sp.opacity = (255 * tw).round
         end
       end
 
-      # 0.60 - 1.45: Twin sweeping diagonal starlight ribbons
-      ra = e.prog(t, 0.58, 1.38)
-      @s["ribA"].visible = ra > 0 && ra < 1
-      if @s["ribA"].visible
-        @s["ribA"].x = (-220 + 960 * e.ease_out(ra)).round
-        @s["ribA"].y = (250 - 140 * ra).round
-        @s["ribA"].opacity = (230 * Math.sin(ra * Math::PI)).round
-      end
-      rb = e.prog(t, 0.72, 1.50)
-      @s["ribB"].visible = rb > 0 && rb < 1
-      if @s["ribB"].visible
-        @s["ribB"].x = (740 - 960 * e.ease_out(rb)).round
-        @s["ribB"].y = (135 + 145 * rb).round
-        @s["ribB"].opacity = (220 * Math.sin(rb * Math::PI)).round
-      end
-
-      # 1.05 - 3.70: Signature Champion Cut-In Sash
-      if t >= 1.05
-        open_u = e.ease_out(e.prog(t, 1.05, 1.34))
-        @s["band_bg"].visible = true
-        @s["band_bg"].zoom_y = open_u
-        @s["sheen"].visible = open_u > 0.6
-        @s["sheen"].src_rect.x = ((t * 170).round) % @w
-
-        if @s["emblem"]
-          @s["emblem"].visible = open_u > 0.5
-          @s["emblem"].opacity = (110 * open_u).round
-          @s["emblem"].angle = -t * 18.0
-        end
-
-        # Bust slides in from right & lights up from silhouette -> full color
-        bu = e.ease_out(e.prog(t, 1.16, 1.62))
-        @s["bust"].visible = true
-        drift = Math.sin((t - 1.62) * 2.2) * 3.0 if t > 1.62
-        @s["bust"].x = ((@w + 130) + (@bust_home_x - (@w + 130)) * bu).round
-        @s["bust"].y = @bust_home_y + (drift || 0.0).round
-        lit = e.ease_out(e.prog(t, 1.48, 1.85))
-        gv = (-255 * (1 - lit)).round
-        @s["bust"].tone = Tone.new(gv, gv, gv, (255 * (1 - lit)).round)
-
-        # Enlarged translucent ghost echo glides smoothly behind bust
-        gu = e.ease_out(e.prog(t, 1.38, 2.05))
-        @s["ghost"].visible = gu > 0
-        @s["ghost"].x = (@bust_home_x + 40 - 96 * gu).round
-        @s["ghost"].opacity = (88 * Math.sin(e.prog(t, 1.38, 3.65) * Math::PI)).round.clamp(0, 96)
-
-        # Left-side Festival title plate slides in crisply
-        pu = e.ease_out(e.prog(t, 1.32, 1.72))
-        @s["plate"].visible = true
-        @s["plate"].x = (-260 + 286 * pu).round
-      end
-
-      # 2.22 - 2.85: Signature Champion Iris eye-glint star flare
-      gl = e.prog(t, 2.22, 2.85)
-      @s["glint"].visible = gl > 0 && gl < 1
-      if @s["glint"].visible
-        @s["glint"].zoom_x = @s["glint"].zoom_y = 0.35 + 1.35 * Math.sin(gl * Math::PI)
-        @s["glint"].angle = gl * 65.0
-        @s["glint"].opacity = (255 * Math.sin(gl * Math::PI)).round
-      end
-
-      # 1.35 - 3.70: Twinkling diamond sparkles around the banner
-      @sparkles.each do |sp, sx, sy, t_start, sz|
-        u = e.prog(t, t_start, t_start + 0.95)
-        sp.visible = u > 0 && u < 1
-        next if !sp.visible
-        sp.x = sx
-        sp.y = (sy - 14 * u).round
-        sp.zoom_x = sp.zoom_y = sz * (0.4 + 0.9 * Math.sin(u * Math::PI))
-        sp.angle = u * 90.0
-        sp.opacity = (240 * Math.sin(u * Math::PI)).round
-      end
-
-      # 3.65 - 4.45: 18-ray golden starburst engulfs screen into luminous white
-      if t >= 3.65
-        sb = e.ease_in(e.prog(t, 3.65, 4.30))
-        @s["burst"].visible = true
-        @s["burst"].zoom_x = @s["burst"].zoom_y = 0.25 + 4.2 * sb
-        @s["burst"].angle = t * 55.0
-        @s["burst"].opacity = (255 * e.prog(t, 3.65, 3.95)).round.clamp(0, 255)
+      # 5.25 - 6.10: Solid black before battle arena fades in
+      if t >= 5.22
+        @s["black_out"].opacity = (255 * e.prog(t, 5.22, 5.38)).round
       end
     end
 
@@ -556,15 +472,13 @@ module PrismfallFestivalVS
       w.bitmap.dispose if w && !w.disposed? && w.bitmap && !w.bitmap.disposed?
       @s.each_value { |sp| sp.dispose if sp && !sp.disposed? }
       @stars.each { |sp, *_| sp.dispose if sp && !sp.disposed? }
-      @sparkles.each { |sp, *_| sp.dispose if sp && !sp.disposed? }
       @owned_bmps.each { |b| b.dispose if b && !b.disposed? }
-      [@band_vp, @over].each { |v| v.dispose if v && !v.disposed? }
+      [@left_vp, @right_vp, @over].each { |v| v.dispose if v && !v.disposed? }
     end
   end
 end
 
-# Priority 95 > standard PrismfallVS (90), so Festival of Champions & Champion/Orin
-# battles automatically upgrade to the B2W2 Champion Iris cosmic prism cut-in!
+# Priority 95 > standard PrismfallVS (90) -> Champion Harlan uses the exact 1:1 B2W2 Champion Iris intro
 SpecialBattleIntroAnimations.register("prismfall_festival_iris_vs", 95,
   proc { |battle_type, foe, location| next PrismfallFestivalVS.applies?(battle_type, foe) },
   proc { |viewport, battle_type, foe, location|
@@ -572,7 +486,7 @@ SpecialBattleIntroAnimations.register("prismfall_festival_iris_vs", 95,
       PrismfallFestivalVS::Sequence.new(viewport, foe[0]).play
     rescue StandardError => e
       echoln("[Prismfall Festival VS] #{e.class}: #{e.message}")
-      viewport.color = Color.new(255, 255, 255, 255)
+      viewport.color = Color.new(0, 0, 0, 255)
     end
   }
 )
