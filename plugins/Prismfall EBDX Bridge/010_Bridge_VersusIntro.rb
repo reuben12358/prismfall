@@ -558,13 +558,26 @@ class Battle::Scene
     if @battle.trainerBattle? && @battle.opponent && @vector
       PrismfallVS.hold_pose = true
       @pf_intro_dim_t0 = System.uptime
-      # Dramatic B2W2 spotlight dim while the camera sweeps back from the trainer silhouette
-      @viewport.tone = Tone.new(-72, -72, -56, 0) rescue nil
+      # Exact B2W2 battle-start: trainer stands 100% stationary on their disc as a pure-black
+      # silhouette (Frame 0 locked) while the 3D camera pulls smoothly back from close-up (2.25x -> 1.0x),
+      # lighting up to full color right as the camera locks — BEFORE the challenge pose fires!
+      @viewport.tone = Tone.new(-36, -36, -28, 0) rescue nil
+      pf_vs_set_trainer_silhouette(255)
       v = EliteBattle.get_vector(:ENEMY).dup    # dup: never write into EBDX's shared vector table
       v[4] = PrismfallVS::INTRO_ZOOM if v[4]
       @vector = Vector.new(*v[0, 6]); @vector.battle = @battle
     end
     pf_vs_startSceneAnimation
+  end
+
+  def pf_vs_set_trainer_silhouette(darkness)
+    return if !@battle || !@battle.opponent || !@sprites
+    d = darkness.round.clamp(0, 255)
+    @battle.opponent.each_index do |i|
+      sp = @sprites["trainer_#{i}"]
+      next if !sp || sp.disposed?
+      sp.tone = Tone.new(-d, -d, -d, 0) rescue nil
+    end
   end
 
   alias pf_vs_animateScene animateScene unless method_defined?(:pf_vs_animateScene)
@@ -579,18 +592,22 @@ class Battle::Scene
     elapsed = System.uptime - @pf_intro_dim_t0
     if !PrismfallVS.hold_pose
       @viewport.tone = Tone.new(0, 0, 0, 0) rescue nil
+      pf_vs_set_trainer_silhouette(0)
       @pf_intro_dim_t0 = nil
       return
     end
-    # Hold dark silhouette drama for ~0.55s, then smoothly illuminate over 0.45s as trainer colour returns
-    k = PrismfallVS.prog(elapsed, 0.55, 1.0)
-    @viewport.tone = Tone.new((-72 * (1 - k)).round, (-72 * (1 - k)).round, (-56 * (1 - k)).round, 0) rescue nil
+    # Exact B2W2 beat: pure opaque black silhouette during first 0.36s of camera pullback,
+    # smoothly lighting up to 100% full color over 0.36s..0.64s right as the wide shot locks!
+    k = PrismfallVS.prog(elapsed, 0.36, 0.64)
+    pf_vs_set_trainer_silhouette((255 * (1.0 - k)).round)
+    @viewport.tone = Tone.new((-36 * (1.0 - k)).round, (-36 * (1.0 - k)).round, (-28 * (1.0 - k)).round, 0) rescue nil
   end
 
   def pf_vs_start_pose
     return if @pf_pose_t0 || !@battle.opponent
     PrismfallVS.hold_pose = false
     @viewport.tone = Tone.new(0, 0, 0, 0) rescue nil
+    pf_vs_set_trainer_silhouette(0)
     @pf_intro_dim_t0 = nil
     @pf_pose_t0 = System.uptime
     @pf_pose_last = {}
@@ -635,12 +652,11 @@ module Input
   end
 end
 
-# The opening camera sweep runs slower than EBDX's default (~1 s back from the silhouette,
-# like the reference) while the pose is being held.
+# Exact B2W2 camera pull-back pacing (~0.60s crisp ease-out from silhouette close-up -> locked wide shot)
 class Vector
   alias pf_vs_set_inc inc= unless method_defined?(:pf_vs_set_inc)
   def inc=(val)
-    val = [val, 0.028].min if PrismfallVS.hold_pose
+    val = [val, 0.045].min if PrismfallVS.hold_pose
     pf_vs_set_inc(val)
   end
 end

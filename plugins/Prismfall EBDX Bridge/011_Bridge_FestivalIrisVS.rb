@@ -142,9 +142,9 @@ module PrismfallFestivalVS
         @s["foe"].ox = foe_bmp.width / 2
         @s["foe"].oy = foe_bmp.height
       end
-      @s["foe"].zoom_x = @s["foe"].zoom_y = 1.08
-      @s["foe"].x = @cx / 2 + 12
-      @s["foe"].y = @h + 24
+      @s["foe"].zoom_x = @s["foe"].zoom_y = 0.86
+      @s["foe"].x = @cx / 2 + 16
+      @s["foe"].y = @h + 4
       # Warm shadowy maroon-violet dim before reveal (matching DS, NOT cold steel-blue!)
       @s["foe"].tone = Tone.new(-140, -172, -135, 30)
       @s["foe"].opacity = 0
@@ -619,7 +619,7 @@ module PrismfallFestivalVS
           hr_fade = hr_u < 0.5 ? (2 * hr_u * hr_u) : (1.0 - ((-2 * hr_u + 2) ** 2) / 2.0)
           hr_dy = (60.0 * (1.0 - e.prog(t, 1.55, 3.30))).round
           @s["foe"].visible = true
-          @s["foe"].y = @h + 24 + hr_dy
+          @s["foe"].y = @h + 4 + hr_dy
           @s["foe"].opacity = (255 * hr_fade).round.clamp(0, 255)
           @s["foe"].tone = Tone.new(-140, -172, -135, 30)
         else
@@ -636,7 +636,7 @@ module PrismfallFestivalVS
         @s["player"].visible = true
         @s["player"].y = @h + 64
         @s["foe"].visible = true
-        @s["foe"].y = @h + 24
+        @s["foe"].y = @h + 4
         @s["foe"].opacity = 255
         @s["foe"].tone = Tone.new(20, 18, 14, 0)
       end
