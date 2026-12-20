@@ -117,7 +117,10 @@ Researched directly from Chunsoft's *Pokémon Mystery Dungeon: Explorers of Sky*
    - Spawn **Player + Partner** inside a random starting room.
    - Place **Stairs** in a *different* room weighted toward maximum BFS distance from Player.
    - Spawn `3–6` wild enemies (scaled to floor & Rank, never inside Player's starting room on turn 0), `3–6` floor items, and `3–5` hidden traps (`Poison`, `Sticky`, `Warp`).
-   - **Auto-Tile Wall Rendering:** 4-bit cardinal wall bitmask renders crisp raised forest canopies, marsh reeds, frost walls, crystal walls, and temple pillars cleanly using existing Prismfall tilesets!
+   - **Authentic *Explorers of Sky* 47-State Quarter-Tile Autotiler & Cohesive Tilesets (5.3):**
+    - Every `32×32` wall and water tile renders as **4 `16×16` quarter-tiles (`TL, TR, BL, BR`)** selected from 8-neighbor bitmasks (`OUTER_CORNER`, `H_EDGE`, `V_EDGE`, `INNER_CORNER`, `INTERIOR_FILL`), producing **smoothly rounded outer corners**, **filleted concave hallway joins**, **tall 2.5D south-facing vertical cliff/bark/crystal/temple front faces**, and **soft ground ambient occlusion** onto floor tiles below.
+    - **Zero Clashing Floor Cuts & Zero Repeating Canopy Blocks:** Rooms and corridors share **ONE cohesive floor palette** per dungeon theme (`Bramble Hollow` woodland moss, `Cedar Marsh` misty mire, `Bamboo Peak` alpine stone, `Crystal Abyss` gem cavern, `Leaf Sanctum` moss-draped temple flagstone) with 4 subtle organic tile variants, `>= 2`-tile solid wall thickness between rooms, and perpendicular dog-leg corridors + dead-end trimming.
+    - Dedicated crisp pixel-art autotile sheets (`graphics/PMD/tileset_<theme>.png`) + real 8-direction `PMDCollab/SpriteCollab` sprites (`Walk-Anim.png`) & `40×40` portraits.
 
 ---
 
