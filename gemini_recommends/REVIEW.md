@@ -3582,3 +3582,11 @@ Also seen: Gym 16's Nyx line names "Meridian" (433, your hand edit), old plot.
 
 ### 5. Audio Lock
 - Locked Reuben's Wild Pokémon Battle Theme in `design/AUDIO.md` & `design/AUDIO_SOUNDTRACK_PLAN.md`: **GlitchxCity — Pokémon Red and Blue - Wild Battle Theme (Remix) (2026)** (`https://www.youtube.com/watch?v=mVPkrTapziE`).
+
+### 6. Balance Question for Claude — Froakie (Start Act IV) & Greninjite (End Act IV) (Reuben, 2026-12-19)
+Reuben asked to place **Froakie at the start of Act IV** (Badge 12, Ch13) and **Greninjite at the end of Act IV** (Badge 15, Ch16 — right when Brann forges the Mega Ring), and asked us to check with you whether that breaks game balance (`design/FERNVEIL_NINJA_ARC.md §3–4` updated):
+- **Froakie @ Start of Act IV (Badge 12, Ch13):** Moved *later* than `design/HUB_TOWN.md`'s original Act II slot (so Acts II–III stay untouched). Note that Froakie is already one of the 27 Lv 5 starters (`001_Config.rb`, starter-exempt), whereas non-starter Greninja sits at floor 16 in `design/line_floors.json` (S-band via XY Uber Protean). **Question:** Does handing out Fernveil's **Froakie** at **12 badges** (Torrent vs Protean?) break Gyms 13–15 (Bastian Rock, Ysolde Ghost, Magnus Steel), or is Torrent Froakie @ 12 badges clean?
+- **Greninjite @ End of Act IV (Badge 15, Ch16, alongside Brann's Mega Ring):**
+  1. **Balance:** Under `design/MEGA_EVOLUTION.md` rules M4 (`S_MEGA_BADGES = 16`) and M5 (R4 vs next Warden — Gym 16 Nyx Dark), does **Mega Greninja** at **15 badges** break Nyx or Act V, or would it be classified S-band (16 badges)?
+  2. **Tooling:** `:GRENINJITE` is a **Legends Z-A Mega Stone** already present in the shipped Gen 9 Pack 3.3.8 base (`design/MEGA_EVOLUTION.md §3.5`), so wiring it cleanly also requires bumping the harness & `ref/ebdx/PBS` from 3.2.5 → 3.3.8. Please weigh in and we'll lock the exact badge gates & ability accordingly!
+

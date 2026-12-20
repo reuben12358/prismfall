@@ -61,7 +61,7 @@ Stand-in sprites (`NPC 05`–`NPC 26` / `trainer_NINJA_BOY` etc.) cover them unt
 - **Beat 2:** Cornered at the ridge, you and **Kunoichi Mei** fight a Doubles Battle against two Directorate Recon operatives.
   - **Gauntlet fact recorded:**
     - `Prismfall::CloneGauntlet.record(:partner, "Kunoichi Mei", decoys: ["Genin Kai", "Genin Nori", "Master Renzo", "Chief Haru"])`
-- **Reward (Claude):** **Chief Haru** entrusts a **Froakie** (`EventMons` gift) raised in Fernveil's stream!
+- **Reward (Claude):** Act II utility reward (e.g. **Expert Belt** or **Smoke Ball** + **Exp. Candy M ×3**; **Froakie moved to Start of Act IV per Reuben 2026-12-19**).
 
 ### Part III — The Stolen Scroll (Act III, after Gym 9 / Badge 9)
 - **Trigger:** Alarm bells ring in Fernveil (`$player.badge_count >= 9` and Part II done). **Master Renzo** reports that **Leaf-Breaker Kage**, a former student, stole the **Forbidden Scroll of Dew** and fled north into Isenmar.
@@ -69,14 +69,23 @@ Stand-in sprites (`NPC 05`–`NPC 26` / `trainer_NINJA_BOY` etc.) cover them unt
   1. **Ebbmouth Pier (160):** A dockhand saw a hooded runner leaping roof-to-roof toward the snow road.
   2. **The Whalebone Road (712):** Kage's smoke-bomb decoy triggers a brief ambush line and points east to Rimeholt.
   3. **Rimeholt Thane's Harbour (300):** Corner Kage on the ice quay — battle `[NINJA_ROGUE, "Kage", 0]`.
-- **Resolution:** Return the Scroll to Chief Haru in Fernveil. **Reward (Claude):** TM U-turn / Shadow Sneak or Expert Belt.
+- **Resolution:** Return the Scroll to Chief Haru in Fernveil. **Reward (Claude):** TM U-turn / Shadow Sneak or Wise Glasses / Muscle Band.
 
-### Part IV — Five Shadows, One Truth (Act IV, after Gym 13 / Badge 13)
-- **Trigger:** **Illusionist Ren** challenges the player in Fernveil's central square (`$player.badge_count >= 13` and Part III done).
+### Part IV — Five Shadows, One Truth (Act IV: Start → Badge 12, Finale → Badge 15)
+- **Opening Gift — Start of Act IV (`$player.badge_count >= 12` / Ch13, after Part III):** **Chief Haru** entrusts Fernveil's stream-raised **Froakie** (`EventMons` gift) as your Act IV partner before the Directorate's inner-circuit push begins *(moved from Act II per Reuben 2026-12-19 — pending Claude's balance sign-off on Torrent vs Protean at 12 badges)*.
+- **Trigger — Clone Gauntlet (`$player.badge_count >= 13` / Act IV, or Badge 15 finale):** **Illusionist Ren** challenges the player in Fernveil's central square (`$player.badge_count >= 13` and Part III done).
 - **Mechanic:** Calls `pf_clone_gauntlet(:fernveil_copy, [:NINJA_PHANTOM, "Ren", 0])` (already built in `062_Hub.rb`!). Five copies stand in the square; four lie about your own journey (first partner, Academy lead, Academy badges, Mei as stealth partner, current badges) while only the true Ren tells the truth.
-- **Reward (Claude):** Choice Scarf or Focus Sash + rank points bonus.
+- **Reward — End of Act IV (`$player.badge_count >= 15`, Ch16, alongside Brann's Mega Ring):** **Greninjite (`:GRENINJITE`)** + rank points bonus *(per Reuben 2026-12-19 — pending Claude's balance check vs `S_MEGA_BADGES = 16` / Gym 16 Nyx, plus bumping the harness/`ref/ebdx/PBS` to Gen 9 Pack 3.3.8 per `design/MEGA_EVOLUTION.md §3.5`)*. If Ren is beaten at Badges 13–14 before the Mega Ring is forged, Chief Haru holds the humming heartstone until Badge 15 (or Ren's gauntlet unlocks at Badge 15).
 
 ### Part V — The Leaf Crown (Act V / Post-game, after Gym 17 / Badge 17)
 - **Trigger:** **Chief Haru** waits beneath the Elder Fern Shrine at the north end of Fernveil (`$player.badge_count >= 17` and Part IV done).
-- **Fight:** Full 6v6 succession battle `[NINJA_CHIEF, "Haru", 0]` (boss-tuned ninja squad with Greninja ace + Shedinja coverage per `run_shedinja.rb`).
-- **Reward (Claude):** Fernveil's heirloom held item (e.g. **Focus Sash** / **Loaded Dice** / **Life Orb** or bespoke village charm) + title "Shadow of Fernveil" in Chief Haru's dialogue.
+- **Fight:** Full 6v6 succession battle `[NINJA_CHIEF, "Haru", 0]` (boss-tuned ninja squad with Greninja / Mega Greninja ace + Shedinja coverage per `run_shedinja.rb`).
+- **Reward (Claude):** Fernveil's heirloom held item (e.g. **Focus Sash** / **Loaded Dice** or bespoke village charm) + title "Shadow of Fernveil" in Chief Haru's dialogue.
+
+---
+
+## 4. Open Balance & Tooling Check for Claude (Reuben 2026-12-19)
+1. **Froakie at Start of Act IV (Badge 12, Ch13):** Froakie is already one of the 27 Lv 5 starters (`001_Config.rb`), while non-starter Greninja sits at floor 16 (`design/line_floors.json`, S-band via XY Uber Protean). Does giving **Froakie** (Torrent vs Protean?) at **12 badges** fit Act IV balance (Gyms 13 Bastian Rock, 14 Ysolde Ghost, 15 Magnus Steel)?
+2. **Greninjite at End of Act IV (Badge 15, Ch16, alongside Brann's Mega Ring):** Does **Mega Greninja** at 15 badges fit Act IV/V balance (against Gym 16 Nyx Dark and rule `S_MEGA_BADGES = 16`), or should it wait for 16 badges?
+3. **Gen 9 Pack 3.3.8 harness bump:** `:GRENINJITE` is a Legends Z-A stone already in the shipped 3.3.8 base (`design/MEGA_EVOLUTION.md §3.5`); confirm when the harness/`ref/ebdx/PBS` moves from 3.2.5 → 3.3.8 so `:GRENINJITE` compiles cleanly.
+
