@@ -12,6 +12,18 @@ Load this skill before ANY Prismfall task. Keep context lean: read the Top 25 La
 
 ---
 
+## ACTIVE STORY CANON & CAST ROSTER (STORY REBOOT REV 2.1 — ONLY CANON!)
+**HARD RULE (Reuben, 2026-12-20): Pre-reboot characters (`Kestrel`, `Valen`, `Morwen`, `Voss`, `Hesper`, `Meridian`, `Hollow`, `Octave`) are PERMANENTLY REMOVED FROM THE GAME. NEVER pitch, mention, or resurrect them in new quests, bosses, or memory!**
+
+- **Protagonists:** `PLAYER_A`–`PLAYER_F` (6 playable looks, A/C/F locked)
+- **Rivals & Core Allies:** **Reid**, **Tessa**, **Mila**, **Roman**, **Mina**, **Mentor Tove**, **Professor Larch**
+- **Antagonists (The Directorate):** **Director Orin Vey** + 4 Lieutenants: **Fixer Ilana**, **Fixer Vex**, **Commander Hollis**, **Dr. Solis**
+- **League & Vanguard:** **Champion Harlan** (Zygarde 10% → Complete), **Captain Astrid**, **Broker Maren**, **Radical Daro**
+- **Fernveil (Hidden Village Hub, Maps 530–531):** **Chief Haru** (Mega Greninja), **Master Renzo**, **Kunoichi Mei**, **Illusionist Ren**, **Kage**, **Genin Kai / Nori / Taro**, **Hana**, **Old Bram**, **Pip**, **Tilo & Milo**, **Elder Suki**, **Disciple Kenji**
+- **19 Wardens / Gym Leaders:** Kaito, Dorian, Tamsin, Marisol, Rook, Sahar, Corvin, Brann, Juno, Anja, Odessa, Ilsa, Bastian, Ysolde, Magnus, Nyx, Celestine, Sigrun, Rowan
+
+---
+
 ## Domain Reference Map (`references/`)
 
 | File | Load when working on… |

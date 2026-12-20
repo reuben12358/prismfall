@@ -74,6 +74,20 @@ module PrismfallEBDX
   DOUBLE_ALLY = { 0 => [106, 233], 2 => [163, 236] }
   DOUBLE_Z    = 1          # over the room and its sky-less cut-out (both z 1, drawn earlier), under every other layer
 
+  # Per-field foe anchor offsets [dx, dy] in room px (1 room px = 2.25 screen px) for ringed arenas
+  # whose painted opponent disc center sits slightly off EBDX's default (234, 152) / foot (368, 209).
+  # Keeps every HD backdrop and animated :art_extras overlay 100% intact while centering both the
+  # opponent Pokemon AND opponent Trainer squarely on the painted platform!
+  ROOM_FOE_OFFSET = {
+    :PRISM_ARENA    => [-8,  -2],  # disc center (350, 205) vs (368, 209)
+    :CRYSTAL_CAVERN => [ 6, -10],  # disc center (381, 185) vs (368, 209)
+    :DARK_CRYSTAL   => [ 6, -10],  # disc center (381, 185) vs (368, 209)
+    :FROZEN_LAKE    => [ 1,  -7],  # disc center (370, 191) vs (368, 209) -> matches B2W2 y=193
+    :STORMFRONT     => [ 9,  -2],  # disc center (388, 204) vs (368, 209)
+    :FACTORY        => [ 7,   0],  # disc center (384, 208) vs (368, 209)
+    :SCRAPYARD      => [ 7,   2]   # disc center (384, 214) vs (368, 209)
+  }
+
   @ground_cache = {}
 
   module_function
@@ -197,20 +211,34 @@ if defined?(DynamicPokemonSprite) && defined?(EliteBattle)
       return if !PrismfallEBDX::GROUND_SPRITES || !@battle
       is_pf_room = @data.is_a?(Hash) && @data["prismfall_field"] && @data["backdrop"].to_s.start_with?("field_")
       room_lift = is_pf_room ? PrismfallEBDX.room_player_raise(@data["prismfall_field"], @battle) : 0
+      foe_off = is_pf_room ? (PrismfallEBDX::ROOM_FOE_OFFSET[@data["prismfall_field"]] || [0, 0]) : [0, 0]
       if @battle.pbMaxSize == 2
-        prismfall_double_points(room_lift)
+        prismfall_double_points(room_lift, foe_off)
         return
       end
       return if @battle.pbMaxSize > 1
       lift = PrismfallEBDX::PLAYER_RAISE + room_lift
       b = @sprites["battler0"]
       b.ey -= lift if b && b.ey && lift != 0
+      if foe_off[0] != 0 || foe_off[1] != 0
+        f = @sprites["battler1"]
+        if f && f.ex && f.ey
+          f.ex += foe_off[0]
+          f.ey += foe_off[1]
+        end
+        # Keep opponent trainer standing squarely on the exact same painted disc as their Pokemon
+        t0 = @sprites["trainer_0"]
+        if t0 && t0.ex && t0.ey
+          t0.ex += foe_off[0]
+          t0.ey += foe_off[1]
+        end
+      end
     rescue StandardError => e
       PrismfallEBDX.log_error("BattleSceneRoom#adjustMetrics", e)
     end
 
     # Doubles: balanced side-by-side footing on the painted platform / natural ground (2v2, 2v1, 1v2 safe).
-    def prismfall_double_points(room_lift = 0)
+    def prismfall_double_points(room_lift = 0, foe_off = [0, 0])
       if @battle.pbSideSize(0) == 2
         PrismfallEBDX::DOUBLE_ALLY.each do |i, (x, y)|
           b = @sprites["battler#{i}"]
@@ -227,27 +255,28 @@ if defined?(DynamicPokemonSprite) && defined?(EliteBattle)
         end
       end
 
+      fdx, fdy = foe_off[0], foe_off[1]
       if @battle.pbSideSize(1) == 2
         PrismfallEBDX::DOUBLE_FOE.each do |i, (x, y)|
           b = @sprites["battler#{i}"]
           next if !b
-          b.ex = x
-          b.ey = y
+          b.ex = x + fdx
+          b.ey = y + fdy
         end
         if @battle.opponent && @battle.opponent.length >= 2
           PrismfallEBDX::DOUBLE_FOE.each do |i, (x, y)|
             t = @sprites["trainer_#{i}"]
             next if !t
-            t.ex = x
-            t.ey = y
+            t.ex = x + fdx
+            t.ey = y + fdy
           end
         end
       else
         # 2v1 battle: keep single opponent battler centered on the foe platform
         b = @sprites["battler1"]
         if b
-          b.ex = 234
-          b.ey = 152
+          b.ex = 234 + fdx
+          b.ey = 152 + fdy
         end
       end
     end
