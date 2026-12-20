@@ -16,14 +16,14 @@
 | Stage | Act | Badges held | Next Warden | Cap | New Pokémon | Of them evolutions | Total | Answers in total |
 |---|---|---|---|---|---|---|---|---|
 | 0 | Act I | 0 | Gym 1 Dorian Pell (Normal, Saltmere) | 25 | 131 | 56 | 131 | 5 |
-| 1 | Act I | 1 | Gym 2 Tamsin Loom (Bug, Briarwick) | 30 | 85 | 37 | 216 | 48 |
-| 2 | Act I | 2 | Gym 3 Marisol Reyes (Water, Ebbmouth) | 35 | 64 | 30 | 280 | 61 |
-| 3 | Act I | 3 | Gym 4 Rook Calder (Electric, Lumen City) | 40 | 59 | 39 | 339 | 11 |
-| 4 | Act II | 4 | Gym 5 Sahar Ostrand (Ground, Duneholt) | 44 | 88 | 38 | 427 | 204 |
-| 5 | Act II | 5 | Gym 6 Corvin Mott (Poison, Mirefen) | 48 | 24 | 8 | 451 | 71 |
-| 6 | Act II | 6 | Gym 7 Brann Holloway (Fire, Cindervault) | 52 | 32 | 12 | 483 | 133 |
-| 7 | Act II | 7 | Gym 8 Kaito Ren (Fighting, Ironreach) | 55 | 14 | 2 | 497 | 117 |
-| 8 | Act III | 8 | Gym 9 Juno Hale (Grass, Verdance) | 59 | 124 | 40 | 621 | 242 |
+| 1 | Act I | 1 | Gym 2 Tamsin Loom (Bug, Briarwick) | 30 | 86 | 38 | 217 | 48 |
+| 2 | Act I | 2 | Gym 3 Marisol Reyes (Water, Ebbmouth) | 35 | 64 | 30 | 281 | 62 |
+| 3 | Act I | 3 | Gym 4 Rook Calder (Electric, Lumen City) | 40 | 61 | 39 | 342 | 11 |
+| 4 | Act II | 4 | Gym 5 Sahar Ostrand (Ground, Duneholt) | 44 | 88 | 38 | 430 | 204 |
+| 5 | Act II | 5 | Gym 6 Corvin Mott (Poison, Mirefen) | 48 | 23 | 8 | 453 | 71 |
+| 6 | Act II | 6 | Gym 7 Brann Holloway (Fire, Cindervault) | 52 | 32 | 12 | 485 | 133 |
+| 7 | Act II | 7 | Gym 8 Kaito Ren (Fighting, Ironreach) | 55 | 13 | 2 | 498 | 117 |
+| 8 | Act III | 8 | Gym 9 Juno Hale (Grass, Verdance) | 59 | 123 | 39 | 621 | 242 |
 | 9 | Act III | 9 | Gym 10 Anja Sorrel (Ice, Rimeholt) | 63 | 15 | 4 | 636 | 163 |
 | 10 | Act III | 10 | Gym 11 Odessa Gale (Flying, Skyreach) | 67 | 0 | 0 | 636 | 133 |
 | 11 | Act III | 11 | Gym 12 Ilsa Marr (Psychic, Lucent) | 70 | 6 | 1 | 642 | 146 |
@@ -32,8 +32,8 @@
 | 14 | Act IV | 14 | Gym 15 Magnus Strade (Steel, Cogsworth) | 82 | 9 | 1 | 865 | 173 |
 | 15 | Act IV | 15 | Gym 16 Nyx Calloway (Dark, Underveil) | 85 | 6 | 1 | 871 | 192 |
 | 16 | Act V | 16 | Gym 17 Celestine Aubade (Fairy, Gloaming) | 88 | 38 | 8 | 909 | 132 |
-| 17 | Act V | 17 | Gym 18 Sigrun Ashfall (Dragon, Wyrmrest) | 90 | 2 | 0 | 911 | 152 |
-| 18 | Act V | 18 | Festival of Champions | 95 | 10 | 2 | 921 |  |
+| 17 | Act V | 17 | Gym 18 Sigrun Ashfall (Dragon, Wyrmrest) | 90 | 4 | 0 | 913 | 154 |
+| 18 | Act V | 18 | Festival of Champions | 95 | 8 | 0 | 921 |  |
 | 19 | post-game | 18 | post-game | 100 | 74 | 3 | 995 |  |
 
 ## Stage 0 (Act I, 0 badges) — before Gym 1: Dorian Pell (Normal), cap 25
@@ -252,6 +252,7 @@
 | Octillery | Water | 480 | evolution | from Remoraid | Lv 25 |  |
 | Orbeetle | Bug/Psychic | 505 | evolution | from Dottler | Lv 30 |  |
 | Persian | Normal | 440 | evolution | from Meowth | Lv 28 |  |
+| Shiftry | Grass/Dark | 480 | evolution | from Nuzleaf | Leafstone |  |
 | Shiinotic | Grass/Fairy | 405 | evolution | from Morelull | Lv 24 |  |
 | Spewpa | Bug | 213 | evolution | from Scatterbug | Lv 9 |  |
 | Swadloon | Bug/Grass | 380 | evolution | from Sewaddle | Lv 20 |  |
@@ -337,15 +338,17 @@
 |---|---|---|---|---|---|---|
 | Bombirdier | Flying/Dark | 485 | event | The egg ledges of the Gullcry Cliffs (boss, Lv 24; quest IS_EGG_THIEF) |  |  |
 | Corsola (form 1) | Ghost | 410 | event | Ebb Hollow, over the last boundary stone by the eel-weir (Bleed) (battle, Lv 24; quest IS_EBB_HOLLOW) |  |  |
+| Dedenne | Electric/Fairy | 431 | wild | Icefall Locks Burrow (cave, 6%, Lv 34-38) |  |  |
 | Espurr | Psychic | 355 | event | Lumen Concourse, the north planters (battle, Lv 34; quest None) |  |  |
 | Flamigo | Flying/Fighting | 500 | wild | Gullcry Cliffs (grass, 3%, Lv 21-24, after Badge 3) |  |  |
 | Fomantis | Grass | 250 | wild | Gossamer Deepwood (grass, 3%, Lv 21-24, after Badge 3) |  |  |
 | Grimer | Poison | 325 | wild | Voltaic Sluiceworks (cave, 8%, Lv 34-38) |  |  |
 | Maractus | Grass | 461 | wild | Marram Down (grass, 3%, Lv 21-24, after Badge 3) |  |  |
-| Minun | Electric | 405 | event | Lumen Concourse, the cheer duo (Plusle or Minun) (gift, Lv 32; quest None) |  |  |
+| Minun | Electric | 405 | wild | Icefall Locks Burrow (cave, 4%, Lv 34-38) |  |  |
 | Orthworm | Steel | 480 | wild | Voltaic Sluiceworks (cave, 13%, Lv 34-38) |  |  |
+| Pachirisu | Electric | 405 | wild | Icefall Locks Burrow (cave, 6%, Lv 34-38) |  |  |
 | Pawmi | Electric | 240 | wild | The Arc-Lamp Mile (grass, 15%, Lv 34-37) |  |  |
-| Plusle | Electric | 405 | event | Lumen Concourse, the cheer duo (Plusle or Minun) (gift, Lv 32; quest None) |  |  |
+| Plusle | Electric | 405 | wild | Icefall Locks Burrow (cave, 4%, Lv 34-38) |  |  |
 | Relicanth | Water/Rock | 485 | wild | Gullcry Cliffs (Good Rod, 25%, Lv 30-34) |  |  |
 | Shieldon | Rock/Steel | 350 | event | The Lumen City Dials, Lumen City - Lowlight (gift, Lv 32; quest None) |  |  |
 | Stunfisk | Ground/Electric | 471 | wild | The Reedholms (Good Rod, 5%, Lv 34-39) |  | hits+immune |
@@ -353,7 +356,7 @@
 | Toedscool | Ground/Grass | 335 | wild | Windfall Row (grass, 4%, Lv 21-24, after Badge 3) |  | hits+immune |
 | Trubbish | Poison | 329 | wild | Voltaic Sluiceworks (cave, 8%, Lv 34-38) |  |  |
 | Voltorb | Electric | 330 | wild | The Arc-Lamp Mile (grass, 12%, Lv 34-38) |  |  |
-| Wattrel | Electric/Flying | 280 | wild | Gullcry Cliffs (grass, 3%, Lv 21-24, after Badge 3) |  |  |
+| Wattrel | Electric/Flying | 280 | wild | Icefall Locks Burrow (cave, 10%, Lv 34-37) |  |  |
 | Yamper | Electric | 270 | wild | The Arc-Lamp Mile (grass, 20%, Lv 34-37) |  |  |
 | Armaldo | Rock/Bug | 495 | evolution | from Anorith | Lv 40 |  |
 | Avalugg | Ice | 514 | evolution | from Bergmite | Lv 37 |  |
@@ -455,6 +458,7 @@
 | Bewear | Normal/Fighting | 500 | evolution | from Stufful | Lv 27 |  |
 | Bronzong (Velmoran) | Ghost/Psychic | 500 | evolution | from Bronzor (Velmoran) | Lv 33 |  |
 | Cetitan | Ice | 521 | evolution | from Cetoddle | Icestone | hits |
+| Cinccino | Normal | 470 | evolution | from Minccino | Shinystone |  |
 | Clawitzer | Water | 500 | evolution | from Clauncher | Lv 37 | hits |
 | Crustle | Bug/Rock | 485 | evolution | from Dwebble | Lv 34 |  |
 | Drednaw | Water/Rock | 485 | evolution | from Chewtle | Lv 22 | hits |
@@ -480,7 +484,6 @@
 | Ribombee | Bug/Fairy | 464 | evolution | from Cutiefly | Lv 25 |  |
 | Sandslash | Ground | 450 | evolution | from Sandshrew | Lv 22 |  |
 | Seismitoad | Water/Ground | 509 | evolution | from Palpitoad | Lv 36 | hits |
-| Shiftry | Grass/Dark | 480 | evolution | from Nuzleaf | Leafstone | hits |
 | Simisage | Grass | 498 | evolution | from Pansage | Leafstone | hits |
 | Toxtricity | Electric/Poison | 502 | evolution | from Toxel | Lv 30 |  |
 | Vanillish | Ice | 395 | evolution | from Vanillite | Lv 35 | hits |
@@ -502,7 +505,6 @@
 | Maschiff | Dark | 340 | wild | The Leach Canyons (grass, 8%, Lv 42-46) |  |  |
 | Mudbray | Ground | 385 | wild | The Marrow Road (grass, 10%, Lv 40-44) |  | hits |
 | Mudsdale | Ground | 500 | wild | Sinkfield (grass, 5%, Lv 43-47) |  | hits |
-| Pachirisu | Electric | 405 | event | Mirefen boardwalk, the boatwright (gift, Lv 41; quest None) |  |  |
 | Pincurchin | Electric | 435 | event | The Gutterfall, on the rocks by the plunge pool (battle, Lv 42; quest None) |  |  |
 | Solrock | Rock/Psychic | 460 | wild | Ossuary of Dunes (cave, 8%, Lv 41-45) |  | hits |
 | Stunfisk (form 1) | Ground/Steel | 471 | wild | Sinkfield (grass, 10%, Lv 43-47) |  | hits+immune |
@@ -559,7 +561,6 @@
 | Pokémon | Types | BST | How | Where / from | Evolves by | Answers |
 |---|---|---|---|---|---|---|
 | Cyclizar | Dragon/Normal | 501 | wild | The Ironway (grass, 6%, Lv 50-54) |  |  |
-| Dedenne | Electric/Fairy | 431 | event | Ironreach boardwalk, the lamp lineman (gift, Lv 49; quest None) |  | hits |
 | Druddigon | Dragon | 485 | wild | The Ashmarch (grass, 8%, Lv 48-52) |  |  |
 | Falinks | Fighting | 470 | event | the Iron Pit, Ironreach (boss, Lv 38; quest NA_PIT_RINGER) |  |  |
 | Inkay | Dark/Psychic | 288 | event | The Ironway Ore-Bridge, clinging to the planks (battle, Lv 50; quest None) |  | hits |
@@ -664,7 +665,6 @@
 | Aggron | Steel/Rock | 530 | evolution | from Lairon | Lv 42 |  |
 | Ambipom | Normal | 482 | evolution | from Aipom | HasMove DOUBLEHIT |  |
 | Araquanid | Water/Bug | 454 | evolution | from Dewpider | Lv 22 | hits |
-| Cinccino | Normal | 470 | evolution | from Minccino | Shinystone |  |
 | Cofagrigus | Ghost | 483 | evolution | from Yamask | Lv 34 |  |
 | Cradily | Rock/Grass | 495 | evolution | from Lileep | Lv 40 |  |
 | Crawdaunt | Water/Dark | 468 | evolution | from Corphish | Lv 30 |  |
@@ -1029,6 +1029,8 @@
 
 | Pokémon | Types | BST | How | Where / from | Evolves by | Answers |
 |---|---|---|---|---|---|---|
+| Appletun | Grass/Dragon | 485 | wild | Thornwar Marches Hollow (cave, 4%, Lv 85-87) |  | hits |
+| Flapple | Grass/Dragon | 485 | wild | Thornwar Marches Hollow (cave, 4%, Lv 85-87) |  | hits |
 | Goomy | Dragon | 300 | gift | The Thornwar Marches (story gift) |  | hits |
 | Kingambit | Dark/Steel | 550 | event | The Rimed Sands, holding the mine road (battle, Lv 86; quest None) |  |  |
 
@@ -1044,8 +1046,6 @@
 | Magmortar | Fire | 540 | wild | The Glassfall Scar (grass, 6%, Lv 89-93) |  |  |
 | Porygon-Z | Normal | 535 | wild | The Glassfall Scar (grass, 6%, Lv 89-93) |  |  |
 | Rhyperior | Ground/Rock | 535 | wild | Sovereign's Ascent 2F (cave, 6%, Lv 87-92) |  |  |
-| Appletun | Grass/Dragon | 485 | evolution | from Applin | Sweetapple |  |
-| Flapple | Grass/Dragon | 485 | evolution | from Applin | Tartapple |  |
 
 ## Post-game
 
