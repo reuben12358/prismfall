@@ -1615,7 +1615,7 @@ check("Ren's copies at thirteen badges: a wrong pick pops a copy, the right one 
 otalk(:FV_HARU)
 check("Haru keeps the Greninjite before the sixteenth badge (S-rated Mega: PrismfallMega::S_MEGA_BADGES)",
       tr.state(:FV_STONE) == :locked && !$bag.has?(:GRENINJITE) && PrismfallMega::STONES[:GRENINJITE][:badges] == PrismfallMega::S_MEGA_BADGES &&
-      PrismfallMega::STONES[:GRENINJITE][:source] == :FV_STONE && TRANSCRIPT.last(6).any? { |l| l.include?("sixteen badges") })
+      PrismfallMega::STONES[:GRENINJITE][:source] == :FV_STONE && TRANSCRIPT.last(6).any? { |l| l.downcase.include?("sixteen badges") })
 badges9.call(16)
 otalk(:FV_HARU)
 check("with sixteen badges Haru hands over the Greninjite (the Humming Heartstone)", tr.done?(:FV_STONE) && $bag.has?(:GRENINJITE), tr.state(:FV_STONE).to_s)
