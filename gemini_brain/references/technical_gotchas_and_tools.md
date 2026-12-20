@@ -1,4 +1,5 @@
 # Technical Gotchas, QA Commands & Tool Inventory
+**Status:** `ACTIVE-REV2.1` | **Playbooks:** `playbooks/ruby_compile_and_api.md`, `playbooks/media_budget_and_subagents.md`
 
 Hard-won debugging lessons distilled from ~1,720 subagent task logs and repo integration audits. Read this BEFORE writing scripts or running QA so you never hit the same bug twice.
 

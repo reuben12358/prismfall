@@ -1,4 +1,5 @@
 # Maps, Tilesets, Puzzles & World Craft Standards
+**Status:** `ACTIVE-REV2.1` | **Playbook:** `playbooks/map_bugs_and_arrivals.md`
 
 > **Always load skill `prismfall-map-v2` alongside this file** for exact footprint budgets (`25×18` / `21×16` PCs), the 5 Depth Laws (`depthkit.py` cast shadows & AO, 1:2:3 tall skylines, 4–6 row cliffs, value-separated tiers, Panoramas), and 16×12 viewport framing.
 
@@ -24,8 +25,8 @@ This file captures the **operational & structural lessons** learned across 16 Ma
 ---
 
 ## 3. Story-Layer Coexistence Protocol (CRITICAL)
-Claude stages canon story beats on top of Gemini's maps via **story layers** (`mapgen/layouts/story_ch4.py` … `story_ch15.py`, `story_interlude1.py`, `story_interlude3.py`, `story_act1_walk.py`).
-- **Rule 1 — Never put paraphrased story blobs or spoilers in map layouts:** Claude had to strip/replace paraphrased dialogue, bracketed narration boxes, early spoilers (e.g. Zekrom visible on 746 before Ch16, Morwen's letter read before K5, gym doors open before the trigger step), and wrong trainer rosters from batch layouts. Keep Gemini map layouts focused on **world geometry, atmosphere, generic NPCs/signs, trainers from `routes.py`, and puzzle mechanics** — or quote `story/*.md` verbatim if placing a beat.
+Claude stages canon story beats on top of Gemini's maps via **story layers** (`mapgen/layouts/story_ch4.py` … `story_ch15.py`, `story_interlude1.py`, `story_interlude3.py`, `story_act1_walk.py`, `story_zzz_fernveil.py`).
+- **Rule 1 — Never put paraphrased story blobs or spoilers in map layouts:** Claude had to strip/replace paraphrased dialogue, bracketed narration boxes, early spoilers (e.g. Zekrom visible before its chapter, late-act letters readable early, gym doors open before the trigger step), and wrong trainer rosters from batch layouts. Keep Gemini map layouts focused on **world geometry, atmosphere, generic NPCs/signs, trainers from `routes.py`, and puzzle mechanics** — or quote `story/*.md` verbatim if placing a beat.
 - **Rule 2 — Re-run story layers after rebuilding maps:** Running a batch layout (e.g. `cindervault_town.py`, `skyreach_town.py`, `lucent_town.py`, `cragholm_town.py`, `batch6*.py`) **overwrites** the spec events added by Claude's story layer! Always check which `story_*.py` touches that map ID and re-run it before `build.py`.
 - **Rule 3 — Keep event names & arrival/actor tiles intact:** Story layers address Gemini events by exact **name** (not numeric ID) and place actors on exact coordinates. Never rename story-referenced events or block their coordinates without notifying Claude in `PROPOSAL.md`.
 - **Rule 4 — Don't regenerate stale legacy layouts blindly:** Some older layouts (e.g., `underveil_town.py` on `422`) no longer reproduce the committed `.npy` tiles cleanly. Check `git diff` / `verify.py` and restore `.npy` from committed `.rxdata` if a layout drifts.

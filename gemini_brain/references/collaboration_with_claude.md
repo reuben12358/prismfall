@@ -1,4 +1,5 @@
 # Claude Collaboration, File Ownership & Git Hygiene
+**Status:** `ACTIVE-REV2.1` | **Playbook:** `playbooks/git_push_triple_sync.md`
 
 Prismfall is co-built by **Gemini** (art, animation, portraits, battlebacks, UI reskins, world/map craft, review studios, audio auditions/mastering, proposals) and **Claude** (Ruby plugins, PBS data, story scripts, story layers, puzzle proofs, real-engine continuous walkthroughs, packaging).
 
