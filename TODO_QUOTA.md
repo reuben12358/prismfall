@@ -35,8 +35,9 @@ Split in `gemini_recommends/REVIEW.md` (2026-12-19, afternoon).
   Puzzle in the pause menu. **(Gemini)** the six rooms' maps. Then Claude: register them, built-map proofs, rewards.
 - [x] 13 (12-19 night). The walker's late gyms solved with no skip (080); every rival's Festival match past against
   present, Mila's past the first battle beside her (Bosses 123).
-- [ ] 14. Every gym (2–18) walked blind with no skip at all (`070_GymBlind.rb`, `RB_BLIND_NOSKIP=1`): results to
-  `design/GYMS_BLIND_NOSKIP.md`.
+- [x] 14. Every gym (2–18) walked blind with no skip at all (`070_GymBlind.rb`, `RB_BLIND_NOSKIP=1`,
+  `design/GYMS_BLIND_NOSKIP.md`): through by trial alone 2, 10, 16; all work without a skip (proofs, solved walks).
+  **(Gemini)** the two walk-pasts still open: Gym 14's Bell 1 (391), Gym 18's Statue Court gate (472).
 
 ## 00. The story reboot, Rev 2.1 (2026-12-15)
 

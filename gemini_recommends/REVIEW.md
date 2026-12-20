@@ -3527,3 +3527,9 @@ built-map proofs.
 **Reset Puzzle** is now in the pause menu on any map with a registered puzzle room: a stone pushed into a corner or a
 player walled in by a lever can always put the room back. It solves nothing. If you would rather it lived with the
 apprentices only, say so.
+
+**The blind redo, no skip** (`design/GYMS_BLIND_NOSKIP.md`): every gym 2–18, the Puzzle Skip never taken. All of them
+work without a skip (proofs and the solved walks). A player who reads nothing gets through Gyms 2, 10 and 16 by trial
+alone and part of most others. Two rooms can still be **walked past**, both yours: Gym 14's Twin Naves (Bell 1 sets you
+by the exit) and Gym 18's Statue Court (the North Gate carried the player into the Hoard Scales with no statue turned).
+Also seen: Gym 16's Nyx line names "Meridian" (433, your hand edit), old plot.
