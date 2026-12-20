@@ -131,6 +131,20 @@ module PrismfallPMD
       fh
     end
 
+    # Exact AnimData.xml [fw, fh, cols] for all 40 PMDCollab Walk-Anim sheets (verified 1:1 vs sprites_meta.json)
+    SPRITE_CELLS = {
+      :ACCELGOR => [32, 48, 6], :AUDINO => [32, 48, 4], :AXEW => [32, 40, 4], :CHATOT => [32, 48, 6],
+      :CROAGUNK => [24, 32, 4], :CUBONE => [32, 32, 4], :DRAPION => [48, 40, 4], :DUSKULL => [24, 48, 8],
+      :EEVEE => [40, 48, 7], :ELECTIVIRE => [40, 48, 4], :FENNEKIN => [40, 40, 7], :GRENINJA => [32, 48, 4],
+      :HONCHKROW => [32, 56, 7], :KECLEON => [32, 40, 4], :LINOONE => [40, 40, 6], :MUDKIP => [32, 40, 6],
+      :MURKROW => [32, 48, 6], :NINCADA => [24, 24, 4], :NINJASK => [40, 48, 4], :PAWNIARD => [24, 40, 4],
+      :PHANPY => [32, 32, 4], :PIKACHU => [32, 40, 4], :POOCHYENA => [32, 48, 5], :RIOLU => [24, 40, 4],
+      :ROWLET => [24, 32, 4], :SCOLIPEDE => [64, 72, 4], :SCORBUNNY => [24, 40, 4], :SEEDOT => [24, 40, 8],
+      :SHEDINJA => [24, 56, 16], :SHIFTRY => [40, 48, 8], :SHINX => [40, 48, 7], :SHROOMISH => [24, 24, 4],
+      :SKITTY => [40, 48, 7], :SNEASEL => [32, 48, 4], :SPINDA => [40, 48, 11], :TREECKO => [32, 32, 4],
+      :VULPIX => [32, 40, 5], :WEAVILE => [32, 48, 4], :ZIGZAGOON => [40, 40, 7], :ZORUA => [32, 40, 5]
+    }.freeze
+
     def load_pmd_sprite(species)
       sp = species.to_sym
       return @spr_cache[sp] if @spr_cache.key?(sp)
@@ -138,10 +152,13 @@ module PrismfallPMD
       if defined?(pbResolveBitmap) && pbResolveBitmap(path)
         b = Bitmap.new(path)
         @owned_bmps << b
-        rows = 8
-        fh = b.height / rows
-        cols = [b.width / [fh, 16].max, 1].max
-        fw = b.width / cols
+        if (spec = SPRITE_CELLS[sp]) && b.width == spec[0] * spec[2] && b.height == spec[1] * 8
+          fw, fh, cols = spec
+        else
+          fh = b.height / 8
+          cols = [b.width / [fh, 16].max, 1].max
+          fw = b.width / cols
+        end
         fy = measure_foot_y(b, fw, fh)
         @spr_cache[sp] = { :bmp => b, :fw => fw, :fh => fh, :cols => cols, :foot_y => fy, :eight_dir => true }
         return @spr_cache[sp]

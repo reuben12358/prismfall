@@ -74,21 +74,27 @@ module PrismfallEBDX
   DOUBLE_ALLY = { 0 => [106, 233], 2 => [163, 236] }
   DOUBLE_Z    = 1          # over the room and its sky-less cut-out (both z 1, drawn earlier), under every other layer
 
-  # Per-field foe anchor offsets [dx, dy] in room px (1 room px = 2.25 screen px) for ringed arenas
-  # whose painted opponent disc center sits slightly off EBDX's default (234, 152) / foot (368, 209).
-  # Keeps every HD backdrop and animated :art_extras overlay 100% intact while centering both the
-  # opponent Pokemon AND opponent Trainer squarely on the painted platform!
+  # Per-field foe anchor offsets [dx, dy] in room px (1 room px = 2.25 screen px) for all 17 ringed
+  # arenas (12 field symbols) whose painted opponent circle center sits off EBDX's default (368, 209).
+  # Verified across all 63 field_*_hd.png battlebacks at EBDX's exact :MAIN camera (VIEW = 158.5, 149.5):
+  # centers BOTH opponent Pokemon AND opponent Trainer dead-on the painted platform!
   ROOM_FOE_OFFSET = {
-    :PRISM_ARENA    => [-8,  -2],  # disc center (350, 205) vs (368, 209)
-    :CRYSTAL_CAVERN => [ 6, -10],  # disc center (381, 185) vs (368, 209)
-    :DARK_CRYSTAL   => [ 6, -10],  # disc center (381, 185) vs (368, 209)
-    :FROZEN_LAKE    => [ 1,  -7],  # disc center (370, 191) vs (368, 209) -> matches B2W2 y=193
-    :STORMFRONT     => [ 9,  -2],  # disc center (388, 204) vs (368, 209)
-    :FACTORY        => [ 7,   0],  # disc center (384, 208) vs (368, 209)
-    :SCRAPYARD      => [ 7,   2]   # disc center (384, 214) vs (368, 209)
+    :PRISM_ARENA    => [-9,   0],  # painted ivory pedestal center (348, 208) vs default (368, 209)
+    :DRAGONS_DEN    => [-1,  -8],  # stone dais center (366, 192) — covers base + wyrmfire
+    :NEON_GRID      => [-4,  -6],  # cyan Poke-Ball ring center (360, 195) — covers base + blackout
+    :STORMFRONT     => [ 2,  -6],  # metal deck center ring (372, 196)
+    :INVERSE        => [ 4,  -5],  # dark mirror pedestal center (376, 198)
+    :MINDSCAPE      => [ 4,  -4],  # floating ring platform center (377, 200) — covers base + nightmare
+    :SCRAPYARD      => [ 2,  -1],  # rusty gear platform center (373, 206)
+    :FACTORY        => [ 3,  -3],  # steel turntable center (374, 203)
+    :CRYSTAL_CAVERN => [ 4,  -7],  # glowing crystal oval center (376, 194)
+    :DARK_CRYSTAL   => [ 4,  -7],  # glowing crystal oval center (376, 194)
+    :FROZEN_LAKE    => [ 1,  -5],  # ice Poke-Ball center (370, 198) — covers day + night
+    :COLOSSEUM      => [ 3,  -2]   # stone ring center (374, 205) — covers base + frenzy
   }
 
   @ground_cache = {}
+  @trainer_ground_cache = {}
 
   module_function
 
@@ -108,6 +114,45 @@ module PrismfallEBDX
     feet = rows.empty? ? nil : rows[rows.length / 2] + 1
     @ground_cache[key] = feet if key
     return feet
+  end
+
+  # Pixel-measured [boot_cx, foot_y] on Frame 0 of a trainer sprite so asymmetric poses (e.g., extended
+  # Poke Ball arm on Champion Harlan / Gym Leaders) stand with their BOOTS centered dead-on the disc,
+  # matching DynamicPokemonSprite's exact FOOT_LINE[:front] vertical anchor across all 63 fields.
+  def trainer_ground_origin(anim)
+    return nil if !anim
+    file = anim.instance_variable_get(:@bitmapFile)
+    frames = anim.instance_variable_get(:@bitmaps) || []
+    bmp = frames[0] || (anim.respond_to?(:bitmap) ? anim.bitmap : nil)
+    return nil if !bmp || bmp.disposed?
+    key = file.is_a?(String) ? [file, bmp.width, bmp.height] : nil
+    return @trainer_ground_cache[key] if key && @trainer_ground_cache.key?(key)
+    step = (bmp.height >= 120) ? 2 : 1
+    row = lowest_row(bmp, step)
+    return nil if !row
+    foot_y = row + 1
+    band_h = [(bmp.height * 0.12).round, 6].max
+    y0 = [foot_y - band_h, 0].max
+    min_x = bmp.width; max_x = -1
+    y = y0
+    while y < foot_y
+      x = 0
+      while x < bmp.width
+        if bmp.get_pixel(x, y).alpha > 40
+          min_x = x if x < min_x
+          max_x = x if x > max_x
+        end
+        x += step
+      end
+      y += step
+    end
+    cx = (max_x >= min_x) ? ((min_x + max_x) / 2.0).round : (bmp.width / 2)
+    # Clamp horizontal boot shift cleanly within +-24px of bitmap center so odd poses never jump off-frame
+    mid = bmp.width / 2
+    cx = cx.clamp(mid - 24, mid + 24)
+    res = [cx, foot_y]
+    @trainer_ground_cache[key] = res if key
+    return res
   end
 
   def lowest_row(bmp, step)
@@ -200,6 +245,30 @@ if defined?(DynamicPokemonSprite) && defined?(EliteBattle)
       @sprite.ox = @ox
       @sprite.oy = @oy
       formatShadow
+    end
+  end
+
+  if defined?(DynamicTrainerSprite)
+    class DynamicTrainerSprite
+      alias prismfall_place_setTrainerBitmap setTrainerBitmap unless method_defined?(:prismfall_place_setTrainerBitmap)
+      def setTrainerBitmap(*args)
+        prismfall_place_setTrainerBitmap(*args)
+        return if !PrismfallEBDX::GROUND_SPRITES || !@bitmap || !@sprite || @sprite.disposed?
+        begin
+          # Opponent trainers face front (player back trainers keep EBDX's own origin)
+          return if defined?(@index) && @index.is_a?(Integer) && @index.even? && @sprite.bitmap && @sprite.bitmap.height <= 160 && @bitmap.instance_variable_get(:@bitmapFile).to_s.include?("_back")
+          orig = PrismfallEBDX.trainer_ground_origin(@bitmap)
+          return if !orig
+          boot_cx, foot_y = orig
+          oy = foot_y - PrismfallEBDX::FOOT_LINE[:front]
+          @sprite.ox = boot_cx
+          @ox = boot_cx
+          @sprite.oy = oy
+          @oy = oy
+        rescue StandardError => e
+          PrismfallEBDX.log_error("DynamicTrainerSprite#setTrainerBitmap", e)
+        end
+      end
     end
   end
 

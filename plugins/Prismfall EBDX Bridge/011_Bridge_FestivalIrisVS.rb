@@ -458,19 +458,26 @@ module PrismfallFestivalVS
       return [load_ebdx_vs("iris_harlan_full"), 0.98, 8]
     end
 
-    # Builds a 512x384 cover-fitted backdrop directly from the fight's real EBDX battleback!
+    # Builds a 512x384 backdrop using EBDX's EXACT :MAIN camera viewport (bblib.py:
+    # HD 864x693 -> VIEW=(158.5, 149.5), 512x384; SD 384x308 -> 70.4, 66.4, 227.6x170.7)
+    # so the VS-screen arena and live battle-start arena stay 100% locked with zero zoom jump!
     def build_arena_backdrop(path)
       out = make_bmp(@w, @h)
       out.fill_rect(0, 0, @w, @h, Color.new(8, 10, 24))
       return out if !path
       raw = Bitmap.new(path)
       begin
-        # Cover-crop the upper/mid arena architecture (shows the stadium dome, floor ring & sky cleanly!)
-        scale = [@w.to_f / raw.width, @h.to_f / raw.height].max
-        sw = (@w / scale).round.clamp(1, raw.width)
-        sh = (@h / scale).round.clamp(1, raw.height)
-        sx = ((raw.width - sw) / 2.0).round.clamp(0, raw.width - sw)
-        sy = ((raw.height - sh) * 0.42).round.clamp(0, raw.height - sh)
+        if (raw.width - 864).abs <= 4 && (raw.height - 693).abs <= 4
+          sx = 158; sy = 150; sw = 512; sh = 384
+        elsif (raw.width - 384).abs <= 4 && (raw.height - 308).abs <= 4
+          sx = 70; sy = 66; sw = 228; sh = 171
+        else
+          scale = [@w.to_f / raw.width, @h.to_f / raw.height].max
+          sw = (@w / scale).round.clamp(1, raw.width)
+          sh = (@h / scale).round.clamp(1, raw.height)
+          sx = ((raw.width - sw) / 2.0).round.clamp(0, raw.width - sw)
+          sy = ((raw.height - sh) * 0.42).round.clamp(0, raw.height - sh)
+        end
         out.stretch_blt(Rect.new(0, 0, @w, @h), raw, Rect.new(sx, sy, sw, sh))
       ensure
         raw.dispose if raw && !raw.disposed?

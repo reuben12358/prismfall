@@ -1,0 +1,242 @@
+{
+  "ACCELGOR": {
+    "cols": 6,
+    "fh": 48,
+    "fw": 32,
+    "rows": 8
+  },
+  "AUDINO": {
+    "cols": 4,
+    "fh": 48,
+    "fw": 32,
+    "rows": 8
+  },
+  "AXEW": {
+    "cols": 4,
+    "fh": 40,
+    "fw": 32,
+    "rows": 8
+  },
+  "CHATOT": {
+    "cols": 6,
+    "fh": 48,
+    "fw": 32,
+    "rows": 8
+  },
+  "CROAGUNK": {
+    "cols": 4,
+    "fh": 32,
+    "fw": 24,
+    "rows": 8
+  },
+  "CUBONE": {
+    "cols": 4,
+    "fh": 32,
+    "fw": 32,
+    "rows": 8
+  },
+  "DRAPION": {
+    "cols": 4,
+    "fh": 40,
+    "fw": 48,
+    "rows": 8
+  },
+  "DUSKULL": {
+    "cols": 8,
+    "fh": 48,
+    "fw": 24,
+    "rows": 8
+  },
+  "EEVEE": {
+    "cols": 7,
+    "fh": 48,
+    "fw": 40,
+    "rows": 8
+  },
+  "ELECTIVIRE": {
+    "cols": 4,
+    "fh": 48,
+    "fw": 40,
+    "rows": 8
+  },
+  "FENNEKIN": {
+    "cols": 7,
+    "fh": 40,
+    "fw": 40,
+    "rows": 8
+  },
+  "GRENINJA": {
+    "cols": 4,
+    "fh": 48,
+    "fw": 32,
+    "rows": 8
+  },
+  "HONCHKROW": {
+    "cols": 7,
+    "fh": 56,
+    "fw": 32,
+    "rows": 8
+  },
+  "KECLEON": {
+    "cols": 4,
+    "fh": 40,
+    "fw": 32,
+    "rows": 8
+  },
+  "LINOONE": {
+    "cols": 6,
+    "fh": 40,
+    "fw": 40,
+    "rows": 8
+  },
+  "MUDKIP": {
+    "cols": 6,
+    "fh": 40,
+    "fw": 32,
+    "rows": 8
+  },
+  "MURKROW": {
+    "cols": 6,
+    "fh": 48,
+    "fw": 32,
+    "rows": 8
+  },
+  "NINCADA": {
+    "cols": 4,
+    "fh": 24,
+    "fw": 24,
+    "rows": 8
+  },
+  "NINJASK": {
+    "cols": 4,
+    "fh": 48,
+    "fw": 40,
+    "rows": 8
+  },
+  "PAWNIARD": {
+    "cols": 4,
+    "fh": 40,
+    "fw": 24,
+    "rows": 8
+  },
+  "PHANPY": {
+    "cols": 4,
+    "fh": 32,
+    "fw": 32,
+    "rows": 8
+  },
+  "PIKACHU": {
+    "cols": 4,
+    "fh": 40,
+    "fw": 32,
+    "rows": 8
+  },
+  "POOCHYENA": {
+    "cols": 5,
+    "fh": 48,
+    "fw": 32,
+    "rows": 8
+  },
+  "RIOLU": {
+    "cols": 4,
+    "fh": 40,
+    "fw": 24,
+    "rows": 8
+  },
+  "ROWLET": {
+    "cols": 4,
+    "fh": 32,
+    "fw": 24,
+    "rows": 8
+  },
+  "SCOLIPEDE": {
+    "cols": 4,
+    "fh": 72,
+    "fw": 64,
+    "rows": 8
+  },
+  "SCORBUNNY": {
+    "cols": 4,
+    "fh": 40,
+    "fw": 24,
+    "rows": 8
+  },
+  "SEEDOT": {
+    "cols": 8,
+    "fh": 40,
+    "fw": 24,
+    "rows": 8
+  },
+  "SHEDINJA": {
+    "cols": 16,
+    "fh": 56,
+    "fw": 24,
+    "rows": 8
+  },
+  "SHIFTRY": {
+    "cols": 8,
+    "fh": 48,
+    "fw": 40,
+    "rows": 8
+  },
+  "SHINX": {
+    "cols": 7,
+    "fh": 48,
+    "fw": 40,
+    "rows": 8
+  },
+  "SHROOMISH": {
+    "cols": 4,
+    "fh": 24,
+    "fw": 24,
+    "rows": 8
+  },
+  "SKITTY": {
+    "cols": 7,
+    "fh": 48,
+    "fw": 40,
+    "rows": 8
+  },
+  "SNEASEL": {
+    "cols": 4,
+    "fh": 48,
+    "fw": 32,
+    "rows": 8
+  },
+  "SPINDA": {
+    "cols": 11,
+    "fh": 48,
+    "fw": 40,
+    "rows": 8
+  },
+  "TREECKO": {
+    "cols": 4,
+    "fh": 32,
+    "fw": 32,
+    "rows": 8
+  },
+  "VULPIX": {
+    "cols": 5,
+    "fh": 40,
+    "fw": 32,
+    "rows": 8
+  },
+  "WEAVILE": {
+    "cols": 4,
+    "fh": 48,
+    "fw": 32,
+    "rows": 8
+  },
+  "ZIGZAGOON": {
+    "cols": 7,
+    "fh": 40,
+    "fw": 40,
+    "rows": 8
+  },
+  "ZORUA": {
+    "cols": 5,
+    "fh": 40,
+    "fw": 32,
+    "rows": 8
+  }
+}
