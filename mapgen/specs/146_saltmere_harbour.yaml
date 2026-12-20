@@ -1229,3 +1229,32 @@ events:
     graphic: {sprite: NPC 25, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Harbour Kid
+  at: [32, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C01_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 01, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: errands
+- type: event
+  name: ER Harbour Cook
+  at: [5, 35]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C01_12) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C01_12_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+  story: errands

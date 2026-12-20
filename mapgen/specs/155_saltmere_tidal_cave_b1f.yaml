@@ -120,3 +120,17 @@ events:
     cond:
       var: [STORY_CHAPTER, 1]
   story: puzzle_boxes
+- type: event
+  name: ER lost ER_C01_3
+  at: [4, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C01_3) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C01_3_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands

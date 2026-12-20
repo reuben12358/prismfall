@@ -1892,3 +1892,18 @@ events:
     cond:
       var: [STORY_CHAPTER, 9]
   story: puzzle_boxes
+- type: event
+  name: ER Heartgarden Trainer
+  at: [13, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C09_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: errands

@@ -423,4 +423,62 @@ events:
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
+- type: event
+  name: ER Mirror Pond Angler
+  at: [25, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C12_6) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C12_6_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+  story: errands
+- type: event
+  name: ER Looking-Glass Wood Ranger
+  at: [20, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C12_7)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 04, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: errands
+- type: event
+  name: ER Wood Stationmaster
+  at: [55, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C12_11) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C12_11_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+  story: errands
+- type: event
+  name: ER Looking-Glass Wood Hermit
+  at: [15, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C12_18)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 26, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: errands
 raw: data/raw/752.npy

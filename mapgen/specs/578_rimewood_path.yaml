@@ -585,3 +585,18 @@ events:
     move: fixed
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Rimewood Child
+  at: [25, 60]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C03_9)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 01, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: errands

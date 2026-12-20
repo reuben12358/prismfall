@@ -310,4 +310,49 @@ events:
     move: fixed
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Throat Cave-Guide
+  at: [40, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C17_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 26, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: errands
+- type: event
+  name: ER Throat Hunter
+  at: [24, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C17_4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 06, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: errands
+- type: event
+  name: ER Throat Explorer
+  at: [22, 73]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C17_7)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 11, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: errands
 raw: data/raw/852.npy

@@ -491,4 +491,48 @@ events:
     move: fixed
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Blindwater Ferryman
+  at: [3, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C17_1) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C17_1_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: down}
+  story: errands
+- type: event
+  name: ER Blindwater Boatwright
+  at: [14, 35]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C17_5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: errands
+- type: event
+  name: ER Blindwater Gardener
+  at: [68, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C17_8)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: errands
 raw: data/raw/840.npy

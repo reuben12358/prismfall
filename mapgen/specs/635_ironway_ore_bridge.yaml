@@ -1118,3 +1118,18 @@ events:
     move: fixed
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Ore-Bridge Engineer
+  at: [13, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C08_4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: errands

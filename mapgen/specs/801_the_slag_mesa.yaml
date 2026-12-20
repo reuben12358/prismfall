@@ -471,4 +471,63 @@ events:
     graphic: {sprite: NPC 10, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Slag Mesa Prospector
+  at: [52, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C15_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: errands
+- type: event
+  name: ER Slag Mesa Hermit
+  at: [34, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C15_4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 24, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: errands
+- type: event
+  name: ER Slag Mesa Duelist
+  at: [12, 43]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C15_7)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 08, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: errands
+- type: event
+  name: ER Mesa Pump-Keeper
+  at: [77, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C15_8) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C15_8_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+  story: errands
 raw: data/raw/801.npy

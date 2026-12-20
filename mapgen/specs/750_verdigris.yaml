@@ -509,4 +509,34 @@ events:
     graphic: {sprite: NPC 14, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Verdigris Smelter
+  at: [47, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C12_4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: errands
+- type: event
+  name: ER Verdigris Coach
+  at: [35, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C12_15)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: errands
 raw: data/raw/750.npy

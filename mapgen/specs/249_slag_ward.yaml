@@ -611,3 +611,31 @@ events:
     graphic: {sprite: NPC 13, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER lost ER_C07_2
+  at: [24, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C07_2) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C07_2_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands
+- type: event
+  name: ER lost ER_C07_7
+  at: [12, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C07_7) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C07_7_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands

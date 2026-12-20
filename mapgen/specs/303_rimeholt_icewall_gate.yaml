@@ -316,3 +316,33 @@ events:
     graphic: {sprite: NPC 08, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Icewall Gate Guard
+  at: [34, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C10_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 24, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: errands
+- type: event
+  name: ER Icewall Gate Archaeologist
+  at: [31, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C10_7)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: errands

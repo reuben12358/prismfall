@@ -1374,3 +1374,48 @@ events:
     graphic: {sprite: NPC 09, dir: down}
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: ER Ferryman Bryn
+  at: [46, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C01_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: errands
+- type: event
+  name: ER Ferry Medic
+  at: [47, 102]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C01_5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: errands
+- type: event
+  name: ER Fisher Tam
+  at: [38, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C01_8)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: errands

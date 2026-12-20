@@ -847,7 +847,8 @@ events:
   at: [8, 36]
   pages:
   - trigger: action
-    commands: ['THE HANDFAST ARCH: half whale-jaw, half living briar, raised when the border was last agreed.', A brass Ecological Directorate plaque has been bolted across the keystone. The bolts are new and very shiny.]
+    commands: ['THE HANDFAST ARCH: half whale-jaw, half living briar, raised when the border was last agreed.', A brass Ecological Directorate plaque has been bolted
+        across the keystone. The bolts are new and very shiny.]
 - type: event
   name: Toll hut ledgers
   at: [36, 78]
@@ -1115,3 +1116,32 @@ events:
     through: true
   at: [8, 39]
   story: ch4
+- type: event
+  name: ER Frostwick Pass Guide
+  at: [21, 86]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C03_5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: errands
+- type: event
+  name: ER Pass Guide Edda
+  at: [27, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C03_10) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C03_10_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 01, dir: down}
+  story: errands

@@ -248,4 +248,19 @@ events:
     graphic: {sprite: NPC 19, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Ashwood Hermit
+  at: [11, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C08_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: errands
 raw: data/raw/663.npy

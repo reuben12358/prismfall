@@ -264,4 +264,19 @@ events:
     cond:
       var: [STORY_CHAPTER, 18]
   story: puzzle_boxes
+- type: event
+  name: ER Thornwatch Sentry
+  at: [6, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C18_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 26, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 18]
+  story: errands
 raw: data/raw/870.npy

@@ -453,4 +453,49 @@ events:
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
+- type: event
+  name: ER Jawbone Salt-Miner
+  at: [41, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C14_8)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: errands
+- type: event
+  name: ER Jawbone Climber
+  at: [90, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C14_10)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: errands
+- type: event
+  name: ER Jawbone Herder
+  at: [47, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C14_13)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: errands
 raw: data/raw/780.npy

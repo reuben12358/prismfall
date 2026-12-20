@@ -297,4 +297,18 @@ events:
       var: [RB_CH14_STEP, 2]
     through: true
   story: reboot_gyms45
+- type: event
+  name: ER lost ER_C15_9
+  at: [19, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C15_9) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C15_9_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands
 raw: data/raw/805.npy

@@ -390,4 +390,18 @@ events:
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
+- type: event
+  name: ER lost ER_C15_4
+  at: [24, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C15_4) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C15_4_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands
 raw: data/raw/808.npy

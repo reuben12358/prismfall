@@ -82,3 +82,33 @@ events:
   - graphic: {sprite: Followers/STANTLER, dir: down}
     trigger: action
     commands: [Zzz... The Stantler sleeps in the snow.]
+- type: event
+  name: ER Glade Keeper
+  at: [14, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C03_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: errands
+- type: event
+  name: ER Glade Herbalist
+  at: [28, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C03_10)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 23, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: errands

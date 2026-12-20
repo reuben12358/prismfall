@@ -1185,3 +1185,31 @@ events:
     graphic: {sprite: NPC 18, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Spice Merchant
+  at: [23, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C05_3) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C05_3_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+  story: errands
+- type: event
+  name: ER Tea House Owner
+  at: [39, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C05_8) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C05_8_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+  story: errands

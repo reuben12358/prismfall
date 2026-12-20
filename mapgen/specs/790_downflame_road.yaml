@@ -341,4 +341,48 @@ events:
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
+- type: event
+  name: ER Downflame Pilgrim
+  at: [12, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C14_6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: errands
+- type: event
+  name: ER Road Pilgrim
+  at: [63, 41]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C14_9) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C14_9_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+  story: errands
+- type: event
+  name: ER Downflame Innkeeper
+  at: [32, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C14_14)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: errands
 raw: data/raw/790.npy

@@ -240,6 +240,12 @@ end
 require "yaml"
 ev_errors = []
 spec = YAML.safe_load(File.read(File.expand_path("../../design/TRIAL_EVENTS.yaml", HARNESS_DIR)))
+# generated registries (tools/content/plan_errands.py writes design/content/trial_events_errands.yaml): same format
+Dir[File.expand_path("../../design/content/trial_events_*.yaml", HARNESS_DIR)].sort.each do |f|
+  (YAML.safe_load(File.read(f))["maps"] || {}).each do |mid, m|
+    ((spec["maps"][mid] ||= { "name" => m["name"], "events" => [] })["events"] ||= []).concat(m["events"] || [])
+  end
+end
 n_events = 0
 spec["maps"].each do |mid, m|
   (m["events"] || []).each do |e|

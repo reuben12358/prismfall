@@ -1291,4 +1291,19 @@ events:
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
+- type: event
+  name: ER Pyre Road Traveller
+  at: [10, 53]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C07_9)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: errands
 raw: data/raw/652.npy

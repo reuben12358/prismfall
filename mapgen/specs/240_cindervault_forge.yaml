@@ -1373,3 +1373,33 @@ events:
     graphic: {sprite: NPC 28, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Forge Master
+  at: [36, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C07_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 23, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: errands
+- type: event
+  name: ER Forge Apprentice
+  at: [12, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C07_7)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 08, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: errands

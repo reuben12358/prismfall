@@ -330,3 +330,18 @@ events:
     graphic: {sprite: NPC 09, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Net Row Climber
+  at: [37, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C10_6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: errands

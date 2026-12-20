@@ -304,4 +304,18 @@ events:
     through: true
   at: [16, 7]
   story: ch12
+- type: event
+  name: ER lost ER_C12_12
+  at: [30, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C12_12) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C12_12_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands
 raw: data/raw/745.npy

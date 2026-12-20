@@ -3720,3 +3720,13 @@ fills in species, map and cell. The events (`EW …`) come from `story_zzz_event
   (Act I gifts at 420 base stats, with the line's best at 500 or less; statics at 460). Statics are never fish.
 - **For you:** please voice every line (all mine); they're in the yaml, keyed by id. NPC sprites are picked by number
   for now; swap in better ones per entry (`sprite:`). Event Pokémon now meet the target in every chapter (295/288).
+
+### 4. Errands (124 side quests)
+`design/content/errands.yaml` lists every errand: who gives it, where, what they want and every line. There are five
+kinds: bring items every Poké Mart sells, show a species, show a type, deliver to a second person, or find something
+lost. Each one is a real Trials quest with a quest-log entry, kingdom points and a reward. The quests are in Trials
+128/160, the events (`ER …`) come from `story_zzz_errands.py`, and the registry is
+`design/content/trial_events_errands.yaml` (run_trials reads it next to TRIAL_EVENTS.yaml). A guard plays every one.
+Side quests now meet the target in every chapter (228/227).
+- **For you:** please voice the lines and pick sprites (`sprite:` / `to_sprite:` per entry). Lost things use
+  `Object ball`.

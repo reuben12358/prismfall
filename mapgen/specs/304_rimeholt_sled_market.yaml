@@ -396,3 +396,31 @@ events:
     graphic: {sprite: NPC 14, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Sled Trader
+  at: [22, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C10_3) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C10_3_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: down}
+  story: errands
+- type: event
+  name: ER Sled Market Racer
+  at: [34, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C10_8) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C10_8_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+  story: errands

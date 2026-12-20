@@ -1,0 +1,3429 @@
+# Errands: short side quests (tools/content/plan_errands.py fills maps, cells, items, species and rewards; the
+# lines are written here, by Claude, for Gemini to voice). kind: fetch | show | type | deliver | find.
+# offer: the ask (a list); waiting: if you come back without it; done: on turning it in; after: later talks;
+# handoff: the person you deliver to; found: what you see when you find the lost thing.
+errands:
+- id: ER_C01_1
+  kind: show
+  chapter: 1
+  giver_map: 146
+  giver_cell:
+  - 32
+  - 8
+  giver_spec: 146_saltmere_harbour.yaml
+  species: SHINX
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Harbour Kid
+  sprite: NPC 01
+  title: Sparks on the Breakwater
+  summary: Show the harbour kid a Shinx.
+  offer:
+  - Grandad says Shinx glow in the dark when they're happy. I've never seen one up close.
+  - Could you catch one and show me?
+  waiting: No Shinx yet? They like long grass near the coast.
+  done: It's glowing! Grandad was right! Here—I saved this for whoever showed me.
+  after: I've drawn your Shinx forty times. My best one is on the fridge.
+- id: ER_C01_2
+  kind: deliver
+  chapter: 1
+  giver_map: 100
+  giver_cell:
+  - 52
+  - 31
+  giver_spec: 100_ferrows_landing.yaml
+  to_map: 147
+  to_cell:
+  - 70
+  - 53
+  to_spec: 147_saltmere_oldtown.yaml
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Postmistress Orla
+  sprite: NPC 27
+  to: Bess
+  to_sprite: NPC 26
+  title: A Letter for Old Town
+  summary: Take Orla's letter to Bess in Saltmere's Old Town.
+  offer:
+  - The ferry's late again and this letter's been sitting on my counter three days. It's for a lady in Saltmere's Old Town.
+  - Would you carry it? You're going that way, I'd wager.
+  waiting: Still got it? Old Town, by the lamps. She'll be watching for it.
+  handoff: A letter from Ferrow's Landing? At last! I'd started to think the gulls ate it. Tell Orla thank you.
+  done: She got it? Oh, good. Three days late is better than never. Take this for your trouble.
+  after: The ferry came on time today. A miracle.
+- id: ER_C01_3
+  kind: find
+  chapter: 1
+  giver_map: 520
+  giver_cell:
+  - 46
+  - 16
+  giver_spec: 520_ferrymens_mile.yaml
+  lost_map: 155
+  lost_cell:
+  - 4
+  - 13
+  lost_spec: 155_saltmere_tidal_cave_b1f.yaml
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Ferryman Bryn
+  sprite: NPC 28
+  title: The Lost Lantern
+  summary: Find Bryn's ferry lantern in the Saltmere sea-cave.
+  offer:
+  - I dropped my ferry lantern down in the Saltmere sea-cave chasing a Wingull that stole my lunch.
+  - It's brass, with a blue glass. Could you look for it?
+  waiting: No lantern? Try the deep pool. Things sink there.
+  found: 'Half-sunk by the pool: a brass ferry lantern with blue glass. Bryn''s, for certain.'
+  done: My lantern! The blue glass isn't even cracked. You've saved my night crossings.
+  after: I tie my lunch to the boat now.
+- id: ER_C01_4
+  kind: type
+  chapter: 1
+  giver_map: 521
+  giver_cell:
+  - 36
+  - 40
+  giver_spec: 521_windfall_row.yaml
+  type: GROUND
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Potter Hesk
+  sprite: NPC 24
+  title: Clay Underfoot
+  summary: Show the potter a Ground-type Pokémon.
+  offer:
+  - I'm out of good clay, and I hear Ground-type Pokémon can smell it under the soil.
+  - If you have one, would you let it sniff around my yard?
+  waiting: No Ground-type with you? Come back when you've one.
+  done: Look at it dig! Right there—the best clay I've seen in years. Here, take this.
+  after: My new pots are the best I've ever thrown. Your Pokémon has a nose for it.
+- id: ER_C01_5
+  kind: fetch
+  chapter: 1
+  giver_map: 520
+  giver_cell:
+  - 47
+  - 102
+  giver_spec: 520_ferrymens_mile.yaml
+  item: POTION
+  qty: 3
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Ferry Medic
+  sprite: NPC 02
+  title: Stocking the Ferry
+  summary: Bring the ferry medic 3 Potions.
+  offer:
+  - Every crossing, somebody's Pokémon gets hurt on the rocks. I'm out of Potions and the mart's in town.
+  - Could you bring me three?
+  waiting: No Potions yet? The mart sells them.
+  done: Three Potions! That'll see us through the week. Thank you.
+  after: Not one Pokémon has fainted on my crossings this week.
+- id: ER_C01_6
+  kind: show
+  chapter: 1
+  giver_map: 527
+  giver_cell:
+  - 100
+  - 37
+  giver_spec: 527_lacecliff_walk.yaml
+  species: KRICKETOT
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Lacecliff Birdwatcher
+  sprite: NPC 15
+  title: Cliffside Chorus
+  summary: Show the birdwatcher a Kricketot.
+  offer:
+  - I've been listening to Kricketot all night, but I've never actually seen one. They hide when I come close.
+  - Could you show me one?
+  waiting: No Kricketot yet? Listen for the clicking in the grass.
+  done: Oh! It's so small. And it really does sound like a xylophone. Thank you.
+  after: I recorded the cliff chorus last night. Your Kricketot was in it, I'm sure.
+- id: ER_C01_7
+  kind: deliver
+  chapter: 1
+  giver_map: 528
+  giver_cell:
+  - 15
+  - 61
+  giver_spec: 528_marram_down.yaml
+  to_map: 521
+  to_cell:
+  - 93
+  - 17
+  to_spec: 521_windfall_row.yaml
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Marram Shepherd
+  sprite: NPC 29
+  to: Shepherd's Brother
+  to_sprite: NPC 09
+  title: The Shepherd's Lunch
+  summary: Take the shepherd's lunch to her brother on Windfall Row.
+  offer:
+  - My brother left for Windfall Row without his lunch again. He'll be grumpy by noon.
+  - Would you take it to him?
+  waiting: He's on Windfall Row, by the fences. You can't miss the grumbling.
+  handoff: My lunch! Bless her. I was about to eat the grass with the sheep. Tell her—tell her I said thanks.
+  done: He got it? Did he say thank you? He didn't, did he. Here's something from me.
+  after: He remembered his lunch today. I'm stunned.
+- id: ER_C01_8
+  kind: find
+  chapter: 1
+  giver_map: 520
+  giver_cell:
+  - 38
+  - 8
+  giver_spec: 520_ferrymens_mile.yaml
+  lost_map: 149
+  lost_cell:
+  - 15
+  - 23
+  lost_spec: 149_saltmere_tidal_cave_1f.yaml
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Fisher Tam
+  sprite: NPC 19
+  title: A Hook in the Cave
+  summary: Find Tam's lucky hook in the Saltmere sea-cave.
+  offer:
+  - I lost my lucky hook in the Tidal Sea-Cave. My grandfather carved it from whalebone.
+  - Would you look for it? I'm too old for those rocks.
+  waiting: Not yet? It'll be on the first floor, near the water.
+  found: 'Wedged between two rocks: a carved whalebone fishing hook, smooth with age.'
+  done: That's it! Grandfather's hook. I'll never take it in the caves again.
+  after: I've caught more fish this week than all last month.
+- id: ER_C01_9
+  kind: type
+  chapter: 1
+  giver_map: 528
+  giver_cell:
+  - 105
+  - 32
+  giver_spec: 528_marram_down.yaml
+  type: POISON
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Herb Gatherer
+  sprite: NPC 04
+  title: Poison in the Patch
+  summary: Show the herb gatherer a Poison-type Pokémon.
+  offer:
+  - Something's poisoning my herb patch, and I can't tell which plants are safe.
+  - A Poison-type Pokémon could sniff out the bad ones. Have you one?
+  waiting: No Poison-type with you? Come back with one.
+  done: It went straight to the nightshade! I'd never have known. Thank you.
+  after: My herbs are safe again. I mark the bad ones with ribbons now.
+- id: ER_C01_10
+  kind: fetch
+  chapter: 1
+  giver_map: 527
+  giver_cell:
+  - 29
+  - 50
+  giver_spec: 527_lacecliff_walk.yaml
+  item: ULTRABALL
+  qty: 4
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Cliff Ranger
+  sprite: NPC 12
+  title: Ranger Supplies
+  summary: Bring the cliff ranger 4 Ultra Balls.
+  offer:
+  - Injured Pokémon wash up on the cliffs, and I need Ultra Balls to carry them to the Pokémon Center safely.
+  - Could you bring me four?
+  waiting: Still need those Ultra Balls. The mart has them.
+  done: Four Ultra Balls. That's four Pokémon I can get to safety. Here.
+  after: I carried a hurt Wingull to the Center yesterday. Your Ultra Balls helped.
+- id: ER_C01_11
+  kind: show
+  chapter: 1
+  giver_map: 147
+  giver_cell:
+  - 18
+  - 49
+  giver_spec: 147_saltmere_oldtown.yaml
+  species: SHUPPET
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Old Town Ghost-Hunter
+  sprite: NPC 11
+  title: Who Haunts Old Town?
+  summary: Show the ghost-hunter a Shuppet.
+  offer:
+  - I've been hunting the ghost of Old Town for years. I think it's a Shuppet, but I've never seen one.
+  - Catch one and show me, so I know what I'm looking for?
+  waiting: No Shuppet yet? They come out at night.
+  done: That's it! That's the shape I've seen in the windows. Thank you, truly.
+  after: Now I know what I'm hunting. It knows I know. We have an understanding.
+- id: ER_C01_12
+  kind: deliver
+  chapter: 1
+  giver_map: 140
+  giver_cell:
+  - 26
+  - 37
+  giver_spec: 140_saltmere.yaml
+  to_map: 146
+  to_cell:
+  - 5
+  - 35
+  to_spec: 146_saltmere_harbour.yaml
+  trial: ELOWEN
+  reward:
+    money: 300
+    items:
+    - - GREATBALL
+      - 3
+  giver: Market Fishmonger
+  sprite: NPC 29
+  to: Harbour Cook
+  to_sprite: NPC 27
+  title: Fresh from the Market
+  summary: Take the fishmonger's order to the harbour cook.
+  offer:
+  - The harbour cook ordered fresh fish and my runner's gone home sick.
+  - Would you carry it down to the harbour for me?
+  waiting: The harbour cook's on the breakwater. Hurry, before it stops being fresh.
+  handoff: Fresh fish! Just in time for supper. Tell the fishmonger it smells perfect.
+  done: Delivered? You're a lifesaver. Here, take this.
+  after: My runner's back. I almost miss you.
+- id: ER_C02_1
+  kind: deliver
+  chapter: 2
+  giver_map: 541
+  giver_cell:
+  - 45
+  - 62
+  giver_spec: 541_grey_saltings.yaml
+  to_map: 552
+  to_cell:
+  - 20
+  - 18
+  to_spec: 552_dyers_ford.yaml
+  trial: ELOWEN
+  reward:
+    money: 450
+    items:
+    - - GREATBALL
+      - 3
+  giver: Salt-Rake Morwen
+  sprite: NPC 04
+  to: Dye-Master Hollis
+  to_sprite: NPC 23
+  title: Salt for the Ford
+  summary: Take Morwen's salt sack to the dyers at the ford.
+  offer:
+  - The dyers at the ford need salt to fix their colours. I've raked a sack, but my back won't carry it.
+  - Would you take it to them?
+  waiting: The Dyers' Ford is just south. They'll be waiting.
+  handoff: Morwen's salt! Now the indigo will hold. Tell her the next scarf is hers.
+  done: Delivered? Good. They'll have their colours set by tonight. Here.
+  after: The dyers sent me a blue scarf. Salt-blue, they called it.
+- id: ER_C02_2
+  kind: find
+  chapter: 2
+  giver_map: 540
+  giver_cell:
+  - 92
+  - 24
+  giver_spec: 540_thistledown_lea.yaml
+  lost_map: 545
+  lost_cell:
+  - 9
+  - 25
+  lost_spec: 545_brinecut_mine_b1f.yaml
+  trial: ELOWEN
+  reward:
+    money: 450
+    items:
+    - - GREATBALL
+      - 3
+  giver: Thistledown Miner
+  sprite: NPC 24
+  title: The Lost Pickaxe
+  summary: Find the miner's pickaxe in the Brinecut Mine.
+  offer:
+  - I dropped my pickaxe in the Brinecut Mine when a Zubat flew at me.
+  - It's got my initials on the handle. Could you look for it?
+  waiting: Not found it yet? It's down on the lower floor.
+  found: 'Leaning on the rock wall: a pickaxe with ''D.M.'' carved into the handle.'
+  done: My pickaxe! And the initials are still there. Thank you.
+  after: I carry a lantern in the mine now. For the Zubat.
+- id: ER_C02_3
+  kind: type
+  chapter: 2
+  giver_map: 120
+  giver_cell:
+  - 20
+  - 54
+  giver_spec: 120_briarwick.yaml
+  type: GROUND
+  trial: ELOWEN
+  reward:
+    money: 450
+    items:
+    - - GREATBALL
+      - 3
+  giver: Briarwick Gardener
+  sprite: NPC 20
+  title: Moles in the Garden
+  summary: Show the gardener a Ground-type Pokémon.
+  offer:
+  - Something's tunnelling under my garden and eating the roots.
+  - A Ground-type Pokémon could follow the tunnels and find out what. Have you one?
+  waiting: No Ground-type yet? Come back with one.
+  done: It found the tunnels straight away! Just a Diglett family. I'll move them gently. Thank you.
+  after: The Diglett moved to the meadow. My roots are growing again.
+- id: ER_C02_4
+  kind: fetch
+  chapter: 2
+  giver_map: 552
+  giver_cell:
+  - 44
+  - 15
+  giver_spec: 552_dyers_ford.yaml
+  item: SUPERPOTION
+  qty: 3
+  trial: ELOWEN
+  reward:
+    money: 450
+    items:
+    - - GREATBALL
+      - 3
+  giver: Ford Healer
+  sprite: NPC 24
+  title: Bandages and Potions
+  summary: Bring the ford healer 3 Super Potions.
+  offer:
+  - The dye vats are slippery, and somebody's Pokémon falls in every day.
+  - Could you bring me three Super Potions?
+  waiting: Still need those Super Potions. The mart sells them.
+  done: Three Super Potions. That'll see us through the busy week. Thank you.
+  after: No one's fallen in the vats this week. Touch wood.
+- id: ER_C02_5
+  kind: show
+  chapter: 2
+  giver_map: 540
+  giver_cell:
+  - 48
+  - 35
+  giver_spec: 540_thistledown_lea.yaml
+  species: HOPPIP
+  trial: ELOWEN
+  reward:
+    money: 450
+    items:
+    - - GREATBALL
+      - 3
+  giver: Thistledown Botanist
+  sprite: NPC 28
+  title: A Floating Flower
+  summary: Show the botanist a Hoppip.
+  offer:
+  - I've been drawing every plant on Thistledown Lea. Every plant but one—the Hoppip. It floats away before I can finish.
+  - Could you show me one?
+  waiting: No Hoppip yet? They drift over the meadow on windy days.
+  done: Hold still—there! Finished. My collection is complete. Thank you.
+  after: I've started a new collection. Clouds this time. They hold still even less.
+- id: ER_C02_6
+  kind: deliver
+  chapter: 2
+  giver_map: 541
+  giver_cell:
+  - 24
+  - 53
+  giver_spec: 541_grey_saltings.yaml
+  to_map: 120
+  to_cell:
+  - 63
+  - 56
+  to_spec: 120_briarwick.yaml
+  trial: ELOWEN
+  reward:
+    money: 450
+    items:
+    - - GREATBALL
+      - 3
+  giver: Grey Saltings Trader
+  sprite: NPC 19
+  to: Briarwick Dyer
+  to_sprite: NPC 23
+  title: Salt for Briarwick
+  summary: Take the trader's salt to the Briarwick weaver.
+  offer:
+  - The Briarwick weavers ordered salt for their dye baths. I can't leave the stall.
+  - Would you take it up to them?
+  waiting: Briarwick's just north. The weaver's expecting it.
+  handoff: The salt from the Saltings! Perfect. Tell the trader we'll pay double next time.
+  done: Delivered? Thank you. Here's a little something.
+  after: The weavers want twice as much next month. Business is good.
+- id: ER_C02_7
+  kind: find
+  chapter: 2
+  giver_map: 540
+  giver_cell:
+  - 101
+  - 38
+  giver_spec: 540_thistledown_lea.yaml
+  lost_map: 545
+  lost_cell:
+  - 9
+  - 22
+  lost_spec: 545_brinecut_mine_b1f.yaml
+  trial: ELOWEN
+  reward:
+    money: 450
+    items:
+    - - GREATBALL
+      - 3
+  giver: Thistledown Child
+  sprite: NPC 19
+  title: The Lost Doll
+  summary: Find the child's rag doll in the Brinecut Mine.
+  offer:
+  - My big brother hid my rag doll in the mine to be mean. Now he can't find it either.
+  - Please, could you look for it?
+  waiting: Did you find her? She's got a red dress.
+  found: 'Tucked behind a mine cart: a rag doll in a faded red dress.'
+  done: That's her! Thank you, thank you. My brother has to say sorry now.
+  after: My brother said sorry. He also hid my shoes. We're working on it.
+- id: ER_C02_8
+  kind: type
+  chapter: 2
+  giver_map: 552
+  giver_cell:
+  - 17
+  - 48
+  giver_spec: 552_dyers_ford.yaml
+  type: BUG
+  trial: ELOWEN
+  reward:
+    money: 450
+    items:
+    - - GREATBALL
+      - 3
+  giver: Ford Dyer
+  sprite: NPC 28
+  title: Bug Dye
+  summary: Show the dyer a Bug-type Pokémon.
+  offer:
+  - The best red dye comes from a powder some Bug-types shed.
+  - If you've a Bug-type, could I brush a little powder off it?
+  waiting: No Bug-type with you? Come back when you have one.
+  done: Just a pinch—there. That's the reddest red I've ever made. Thank you.
+  after: My red scarves sell faster than I can make them now.
+- id: ER_C02_9
+  kind: fetch
+  chapter: 2
+  giver_map: 541
+  giver_cell:
+  - 46
+  - 39
+  giver_spec: 541_grey_saltings.yaml
+  item: BURNHEAL
+  qty: 4
+  trial: ELOWEN
+  reward:
+    money: 450
+    items:
+    - - GREATBALL
+      - 3
+  giver: Salt-Boiler
+  sprite: NPC 27
+  title: Burns at the Salt Pans
+  summary: Bring the salt-boiler 4 Burn Heals.
+  offer:
+  - The salt pans boil all day, and my Pokémon keep burning their paws.
+  - Could you bring me four Burn Heals?
+  waiting: No Burn Heals yet? The mart sells them.
+  done: Four Burn Heals. My Pokémon thank you. I thank you.
+  after: Not a single burned paw this week.
+- id: ER_C02_10
+  kind: show
+  chapter: 2
+  giver_map: 120
+  giver_cell:
+  - 9
+  - 29
+  giver_spec: 120_briarwick.yaml
+  species: PIDOVE
+  trial: ELOWEN
+  reward:
+    money: 450
+    items:
+    - - GREATBALL
+      - 3
+  giver: Briarwick Pigeon-Fancier
+  sprite: NPC 13
+  title: A Pidove for the Loft
+  summary: Show the pigeon-fancier a Pidove.
+  offer:
+  - I keep pigeons, but I've never seen a wild Pidove up close. Is it true they come home from anywhere?
+  - Could you show me one?
+  waiting: No Pidove yet? Look on the roads.
+  done: What a fine bird! Look at those feathers. Thank you.
+  after: I've started training Pidove. They come home faster than my pigeons.
+- id: ER_C03_1
+  kind: find
+  chapter: 3
+  giver_map: 566
+  giver_cell:
+  - 42
+  - 41
+  giver_spec: 566_spinners_rise.yaml
+  lost_map: 568
+  lost_cell:
+  - 17
+  - 17
+  lost_spec: 568_the_rehearsal.yaml
+  trial: ELOWEN
+  reward:
+    money: 600
+    items:
+    - - EXPCANDYS
+      - 3
+  giver: Spinner Ilse
+  sprite: NPC 27
+  title: The Lost Spindle
+  summary: Find Ilse's spindle at the Rehearsal.
+  offer:
+  - I left my spindle at the Rehearsal when I went to watch the players. Now it's gone.
+  - It's carved with leaves. Could you look for it?
+  waiting: Not found it? Look near the stage.
+  found: 'Under a bench: a wooden spindle carved with tiny leaves.'
+  done: My spindle! I'd know those leaves anywhere. Thank you.
+  after: I don't go to the Rehearsal any more. The players were dreadful anyway.
+- id: ER_C03_2
+  kind: type
+  chapter: 3
+  giver_map: 563
+  giver_cell:
+  - 14
+  - 15
+  giver_spec: 563_rimewood_glade.yaml
+  type: GRASS
+  trial: ELOWEN
+  reward:
+    money: 600
+    items:
+    - - EXPCANDYS
+      - 3
+  giver: Glade Keeper
+  sprite: NPC 27
+  title: Greening the Glade
+  summary: Show the glade keeper a Grass-type Pokémon.
+  offer:
+  - The frost has killed half the glade. I've heard Grass-type Pokémon help plants recover.
+  - Have you one that could walk the glade with me?
+  waiting: No Grass-type with you? Come back with one.
+  done: Look—the moss is greening where it walked. Thank you so much.
+  after: The glade's coming back. Slowly, but it's coming back.
+- id: ER_C03_3
+  kind: fetch
+  chapter: 3
+  giver_map: 579
+  giver_cell:
+  - 41
+  - 42
+  giver_spec: 579_wolfsrime.yaml
+  item: ICEHEAL
+  qty: 3
+  trial: ELOWEN
+  reward:
+    money: 600
+    items:
+    - - EXPCANDYS
+      - 3
+  giver: Wolfsrime Trapper
+  sprite: NPC 29
+  title: Frostbite
+  summary: Bring the trapper 3 Ice Heals.
+  offer:
+  - My Pokémon keep freezing in the Wolfsrime cold. I need Ice Heals.
+  - Could you bring me three?
+  waiting: Still need those Ice Heals. The mart sells them.
+  done: Three Ice Heals. That'll see us through the cold snap. Thank you.
+  after: Not one of my Pokémon froze this week.
+- id: ER_C03_4
+  kind: show
+  chapter: 3
+  giver_map: 560
+  giver_cell:
+  - 57
+  - 14
+  giver_spec: 560_route5.yaml
+  species: NOSEPASS
+  trial: ELOWEN
+  reward:
+    money: 600
+    items:
+    - - EXPCANDYS
+      - 3
+  giver: Causeway Surveyor
+  sprite: NPC 12
+  title: Pointing North
+  summary: Show the surveyor a Nosepass.
+  offer:
+  - My compass is broken. I've heard Nosepass always point north.
+  - If you show me one, I can set my bearings by it.
+  waiting: No Nosepass yet? They're in rocky places.
+  done: It points north! Perfect. My survey can continue. Thank you.
+  after: I've finished the causeway survey. I named a rock after your Nosepass.
+- id: ER_C03_5
+  kind: deliver
+  chapter: 3
+  giver_map: 577
+  giver_cell:
+  - 21
+  - 86
+  giver_spec: 577_frostwick_pass.yaml
+  to_map: 566
+  to_cell:
+  - 53
+  - 13
+  to_spec: 566_spinners_rise.yaml
+  trial: ELOWEN
+  reward:
+    money: 600
+    items:
+    - - EXPCANDYS
+      - 3
+  giver: Frostwick Pass Guide
+  sprite: NPC 03
+  to: Rise Spinner
+  to_sprite: NPC 08
+  title: Wool for the Spinners
+  summary: Take the guide's wool bundle to the spinners on Spinners' Rise.
+  offer:
+  - The spinners on the Rise ordered wool from the border flocks. The pass is too dangerous for the shepherds.
+  - Would you carry it to them?
+  waiting: The spinners are on Spinners' Rise. They're waiting.
+  handoff: The wool! At last. We'll have the winter cloaks done by first snow. Tell the guide thank you.
+  done: Delivered? Wonderful. Here's your pay.
+  after: The spinners sent me a scarf. It's very warm.
+- id: ER_C03_6
+  kind: find
+  chapter: 3
+  giver_map: 579
+  giver_cell:
+  - 30
+  - 63
+  giver_spec: 579_wolfsrime.yaml
+  lost_map: 548
+  lost_cell:
+  - 17
+  - 16
+  lost_spec: 525_deepwood_cocoonfall.yaml
+  trial: ELOWEN
+  reward:
+    money: 600
+    items:
+    - - EXPCANDYS
+      - 3
+  giver: Wolfsrime Hunter
+  sprite: NPC 03
+  title: The Lost Horn
+  summary: Find the hunter's horn in Cocoonfall Hollow.
+  offer:
+  - I dropped my hunting horn in Cocoonfall Hollow. It was my father's.
+  - Could you look for it?
+  waiting: Not yet? It's in the hollow, near the cocoons.
+  found: 'Among the cocoons: an old hunting horn, its brass gone green.'
+  done: Father's horn! Thank you. I'll keep it on a cord from now on.
+  after: I blew the horn at dawn. The whole valley heard it.
+- id: ER_C03_7
+  kind: type
+  chapter: 3
+  giver_map: 562
+  giver_cell:
+  - 17
+  - 4
+  giver_spec: 562_rimewood.yaml
+  type: PSYCHIC
+  trial: ELOWEN
+  reward:
+    money: 600
+    items:
+    - - EXPCANDYS
+      - 3
+  giver: Rimewood Fortune-Teller
+  sprite: NPC 01
+  title: Reading the Future
+  summary: Show the fortune-teller a Psychic-type Pokémon.
+  offer:
+  - My crystal ball has gone cloudy. A Psychic-type Pokémon could help me see clearly again.
+  - Have you one?
+  waiting: No Psychic-type with you? Come back with one.
+  done: The fog clears! I see—I see you, travelling far. Thank you.
+  after: I see good things in your future. And some battles. Lots of battles.
+- id: ER_C03_8
+  kind: fetch
+  chapter: 3
+  giver_map: 561
+  giver_cell:
+  - 13
+  - 84
+  giver_spec: 561_route6.yaml
+  item: ULTRABALL
+  qty: 4
+  trial: ISENMAR
+  reward:
+    money: 600
+    items:
+    - - EXPCANDYS
+      - 3
+  giver: Gullcry Rescuer
+  sprite: NPC 21
+  title: Cliff Rescue
+  summary: Bring the rescuer 4 Ultra Balls.
+  offer:
+  - Pokémon fall from the Gullcry Cliffs, and I need Ultra Balls to catch them before they hit the rocks.
+  - Could you bring me four?
+  waiting: Still need those Ultra Balls. The mart sells them.
+  done: Four Ultra Balls. That's four lives saved. Thank you.
+  after: I caught a falling Wingull yesterday. It nipped me. I didn't mind.
+- id: ER_C03_9
+  kind: show
+  chapter: 3
+  giver_map: 578
+  giver_cell:
+  - 25
+  - 60
+  giver_spec: 578_rimewood_path.yaml
+  species: SPHEAL
+  trial: ELOWEN
+  reward:
+    money: 600
+    items:
+    - - EXPCANDYS
+      - 3
+  giver: Rimewood Child
+  sprite: NPC 01
+  title: A Round Pokémon
+  summary: Show the child a Spheal.
+  offer:
+  - My friend says there's a Pokémon that's perfectly round and rolls on the ice. I don't believe her.
+  - Could you show me one?
+  waiting: No Spheal yet? They live near cold water.
+  done: It's so round! My friend was right. Don't tell her I said that.
+  after: I told my friend I saw a Spheal. She said 'told you'. I hate that.
+- id: ER_C03_10
+  kind: deliver
+  chapter: 3
+  giver_map: 563
+  giver_cell:
+  - 28
+  - 5
+  giver_spec: 563_rimewood_glade.yaml
+  to_map: 577
+  to_cell:
+  - 27
+  - 11
+  to_spec: 577_frostwick_pass.yaml
+  trial: ELOWEN
+  reward:
+    money: 600
+    items:
+    - - EXPCANDYS
+      - 3
+  giver: Glade Herbalist
+  sprite: NPC 23
+  to: Pass Guide Edda
+  to_sprite: NPC 01
+  title: Herbs for the Pass
+  summary: Take the herbalist's cold-herbs to the guide at Frostwick Pass.
+  offer:
+  - The guide at Frostwick Pass needs my cold-herbs for travellers who get frostbitten.
+  - Would you take them up?
+  waiting: The guide's at Frostwick Pass. Hurry, they're needed.
+  handoff: Cold-herbs from the glade! These will save lives up here. Tell the herbalist thank you.
+  done: Delivered? Thank you. Here's something for your trouble.
+  after: The guide says the herbs saved three travellers.
+- id: ER_C05_1
+  kind: fetch
+  chapter: 5
+  giver_map: 214
+  giver_cell:
+  - 37
+  - 4
+  giver_spec: 214_duneholt_sinkwells.yaml
+  item: HYPERPOTION
+  qty: 3
+  trial: OSSARIA
+  reward:
+    money: 900
+    items:
+    - - EXPCANDYM
+      - 2
+  giver: Sinkwell Medic
+  sprite: NPC 23
+  title: Sunstroke
+  summary: Bring the Sinkwell medic 3 Hyper Potions.
+  offer:
+  - The heat in the Sinkwells is brutal. Pokémon collapse every day.
+  - Could you bring me three Hyper Potions?
+  waiting: No Hyper Potions yet? The mart sells them.
+  done: Three Hyper Potions. That'll see us through the hottest week. Thank you.
+  after: Fewer Pokémon collapsing. The new shade-sails helped too.
+- id: ER_C05_2
+  kind: show
+  chapter: 5
+  giver_map: 610
+  giver_cell:
+  - 32
+  - 14
+  giver_spec: 610_copperdune.yaml
+  species: SHELMET
+  trial: ELOWEN
+  reward:
+    money: 900
+    items:
+    - - EXPCANDYM
+      - 2
+  giver: Copperdune Collector
+  sprite: NPC 18
+  title: A Shell to Study
+  summary: Show the collector a Shelmet.
+  offer:
+  - I study shells, and I've heard Shelmet's shell is unlike any other.
+  - Could you show me one?
+  waiting: No Shelmet yet? They live in damp places.
+  done: Fascinating! The shell's ridges are perfect. Thank you.
+  after: I'm writing a paper on Shelmet shells. You're in the acknowledgements.
+- id: ER_C05_3
+  kind: deliver
+  chapter: 5
+  giver_map: 205
+  giver_cell:
+  - 17
+  - 23
+  giver_spec: 205_electors_palace_courtyard.yaml
+  to_map: 200
+  to_cell:
+  - 23
+  - 34
+  to_spec: 200_duneholt_terrace_bazaar.yaml
+  trial: OSSARIA
+  reward:
+    money: 900
+    items:
+    - - EXPCANDYM
+      - 2
+  giver: Palace Steward
+  sprite: NPC 06
+  to: Spice Merchant
+  to_sprite: NPC 18
+  title: The Elector's Order
+  summary: Take the steward's order to the spice merchant in the Terrace Bazaar.
+  offer:
+  - The Elector wants saffron for tonight's feast, and the bazaar won't deliver to the palace.
+  - Would you take this order down?
+  waiting: The spice merchant's in the Terrace Bazaar. Quickly—the feast's tonight.
+  handoff: An order from the palace? Saffron, of course. Tell the steward it'll be there by sundown.
+  done: Delivered? The Elector will be pleased. Here.
+  after: The feast was a success. The saffron was the talk of the court.
+- id: ER_C05_4
+  kind: find
+  chapter: 5
+  giver_map: 203
+  giver_cell:
+  - 32
+  - 17
+  giver_spec: 203_duneholt_sandgate.yaml
+  lost_map: 214
+  lost_cell:
+  - 23
+  - 7
+  lost_spec: 214_duneholt_sinkwells.yaml
+  trial: OSSARIA
+  reward:
+    money: 900
+    items:
+    - - EXPCANDYM
+      - 2
+  giver: Sandgate Guard
+  sprite: NPC 02
+  title: The Lost Keys
+  summary: Find the guard's keys in the Sinkwells.
+  offer:
+  - I dropped the Sandgate keys in the Sinkwells while chasing a thief. If my captain finds out, I'm done.
+  - Could you look for them? Quietly?
+  waiting: Not found them? Try the Sinkwells' lower streets.
+  found: 'Glinting in the sand: a heavy ring of iron keys.'
+  done: The keys! Thank you. My captain never needs to know.
+  after: My captain asked why I looked so relieved. I said the weather.
+- id: ER_C05_5
+  kind: type
+  chapter: 5
+  giver_map: 204
+  giver_cell:
+  - 23
+  - 6
+  giver_spec: 204_duneholt_aquifer_quarter.yaml
+  type: GHOST
+  trial: OSSARIA
+  reward:
+    money: 900
+    items:
+    - - EXPCANDYM
+      - 2
+  giver: Aquifer Lamplighter
+  sprite: NPC 19
+  title: Who Turns Out the Lamps?
+  summary: Show the lamplighter a Ghost-type Pokémon.
+  offer:
+  - Something keeps blowing out my lamps in the Aquifer Quarter. I think it's a ghost.
+  - A Ghost-type Pokémon could talk to it. Have you one?
+  waiting: No Ghost-type with you? Come back with one.
+  done: It's talking to something I can't see. And—the lamps stay lit! Thank you.
+  after: The lamps stay lit now. I leave a candle out for whatever it was.
+- id: ER_C05_6
+  kind: fetch
+  chapter: 5
+  giver_map: 610
+  giver_cell:
+  - 19
+  - 25
+  giver_spec: 610_copperdune.yaml
+  item: HYPERPOTION
+  qty: 3
+  trial: ELOWEN
+  reward:
+    money: 900
+    items:
+    - - EXPCANDYM
+      - 2
+  giver: Copperdune Miner
+  sprite: NPC 20
+  title: Mine Medicine
+  summary: Bring the miner 3 Hyper Potions.
+  offer:
+  - The copper mines are dangerous, and my partner's Pokémon got hurt in a cave-in.
+  - Could you bring me three Hyper Potions?
+  waiting: Still need those Hyper Potions. The mart sells them.
+  done: Three Hyper Potions. My partner's Pokémon will be fine. Thank you.
+  after: My partner's back at work. So is their Pokémon.
+- id: ER_C05_7
+  kind: show
+  chapter: 5
+  giver_map: 205
+  giver_cell:
+  - 7
+  - 27
+  giver_spec: 205_electors_palace_courtyard.yaml
+  species: DRAMPA
+  trial: OSSARIA
+  reward:
+    money: 900
+    items:
+    - - EXPCANDYM
+      - 2
+  giver: Palace Storyteller
+  sprite: NPC 12
+  title: The Dragon of the Palace
+  summary: Show the storyteller a Drampa.
+  offer:
+  - There's an old story about a gentle dragon that lived in the palace gardens. I've always wondered if it was a Drampa.
+  - Could you show me one?
+  waiting: No Drampa yet? They live high up, near clouds.
+  done: It's just like the story! Gentle, and old, and kind. Thank you.
+  after: I tell the story differently now. With a Drampa in it.
+- id: ER_C05_8
+  kind: deliver
+  chapter: 5
+  giver_map: 204
+  giver_cell:
+  - 22
+  - 26
+  giver_spec: 204_duneholt_aquifer_quarter.yaml
+  to_map: 200
+  to_cell:
+  - 39
+  - 22
+  to_spec: 200_duneholt_terrace_bazaar.yaml
+  trial: OSSARIA
+  reward:
+    money: 900
+    items:
+    - - EXPCANDYM
+      - 2
+  giver: Aquifer Water-Seller
+  sprite: NPC 05
+  to: Tea House Owner
+  to_sprite: NPC 22
+  title: Water for the Bazaar
+  summary: Take the water-seller's jug to the bazaar's tea house.
+  offer:
+  - The tea house in the Terrace Bazaar needs clean water for its tea.
+  - Would you take this jug up for me?
+  waiting: The tea house is in the Terrace Bazaar. They're waiting.
+  handoff: Clean aquifer water! The tea will be perfect. Tell the water-seller thank you.
+  done: Delivered? Wonderful. Here's your pay.
+  after: The tea house says it's the best tea they've ever made.
+- id: ER_C07_1
+  kind: deliver
+  chapter: 7
+  giver_map: 650
+  giver_cell:
+  - 24
+  - 44
+  giver_spec: 650_scaldwater.yaml
+  to_map: 243
+  to_cell:
+  - 4
+  - 13
+  to_spec: 243_caldera_gate.yaml
+  trial: ELOWEN
+  reward:
+    money: 1200
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Scaldwater Bath-Keeper
+  sprite: NPC 01
+  to: Caldera Gate Guard
+  to_sprite: NPC 09
+  title: Salts for the Gate
+  summary: Take the bath-keeper's mineral salts to the Caldera Gate.
+  offer:
+  - The guards at the Caldera Gate ordered my mineral salts for their sore feet.
+  - Would you take them up?
+  waiting: The Caldera Gate is up in Cindervault. They're waiting.
+  handoff: Mineral salts from Scaldwater! My feet thank you. Tell the bath-keeper I said so.
+  done: Delivered? Wonderful. Here.
+  after: The guards say their feet have never felt better.
+- id: ER_C07_2
+  kind: find
+  chapter: 7
+  giver_map: 248
+  giver_cell:
+  - 25
+  - 8
+  giver_spec: 248_pyre_keep_dragon_roosts.yaml
+  lost_map: 249
+  lost_cell:
+  - 24
+  - 22
+  lost_spec: 249_slag_ward.yaml
+  trial: ASHKAAR
+  reward:
+    money: 1200
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Dragon Roost Keeper
+  sprite: NPC 03
+  title: The Lost Whistle
+  summary: Find the keeper's dragon whistle in the Slag Ward.
+  offer:
+  - I dropped my dragon whistle in the Slag Ward. Without it, the dragons won't come home at night.
+  - Could you look for it?
+  waiting: Not found it? It's in the Slag Ward, somewhere.
+  found: 'In the slag, glinting: a small silver whistle carved like a dragon''s head.'
+  done: My whistle! Now the dragons will come home. Thank you.
+  after: The dragons came home last night. All of them.
+- id: ER_C07_3
+  kind: type
+  chapter: 7
+  giver_map: 240
+  giver_cell:
+  - 36
+  - 14
+  giver_spec: 240_cindervault_forge.yaml
+  type: STEEL
+  trial: ASHKAAR
+  reward:
+    money: 1200
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Forge Master
+  sprite: NPC 23
+  title: A Steel Test
+  summary: Show the forge master a Steel-type Pokémon.
+  offer:
+  - I'm forging a new alloy, and I need to test it against a Steel-type Pokémon's hide.
+  - Have you one?
+  waiting: No Steel-type with you? Come back with one.
+  done: Not a scratch on either of them. The alloy holds! Thank you.
+  after: I'm forging armour from the new alloy. It's the best I've ever made.
+- id: ER_C07_4
+  kind: fetch
+  chapter: 7
+  giver_map: 245
+  giver_cell:
+  - 8
+  - 21
+  giver_spec: 245_pyre_keep_rampart.yaml
+  item: SUPERREPEL
+  qty: 2
+  trial: ASHKAAR
+  reward:
+    money: 1200
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Rampart Sentry
+  sprite: NPC 06
+  title: Keep the Wild Ones Out
+  summary: Bring the sentry 2 Super Repels.
+  offer:
+  - Wild Pokémon keep climbing the rampart at night.
+  - Could you bring me two Super Repels?
+  waiting: Still need those Super Repels. The mart sells them.
+  done: Two Super Repels. Peaceful nights at last. Thank you.
+  after: Not one wild Pokémon on the rampart all week.
+- id: ER_C07_5
+  kind: show
+  chapter: 7
+  giver_map: 248
+  giver_cell:
+  - 23
+  - 5
+  giver_spec: 248_pyre_keep_dragon_roosts.yaml
+  species: MUDSDALE
+  trial: ASHKAAR
+  reward:
+    money: 1200
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Roost Hand
+  sprite: NPC 09
+  title: A Strong Back
+  summary: Show the roost hand a Mudsdale.
+  offer:
+  - I need a Pokémon strong enough to haul dragon feed up the roost. I've heard Mudsdale can carry anything.
+  - Could you show me one?
+  waiting: No Mudsdale yet? They roam the open plains.
+  done: Look at those legs! I'll get one of my own. Thank you.
+  after: I caught a Mudsdale of my own. It hauls everything up the roost.
+- id: ER_C07_6
+  kind: deliver
+  chapter: 7
+  giver_map: 243
+  giver_cell:
+  - 5
+  - 16
+  giver_spec: 243_caldera_gate.yaml
+  to_map: 650
+  to_cell:
+  - 16
+  - 29
+  to_spec: 650_scaldwater.yaml
+  trial: ASHKAAR
+  reward:
+    money: 1200
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Caldera Gate Clerk
+  sprite: NPC 01
+  to: Scaldwater Traveller
+  to_sprite: NPC 03
+  title: Papers for Scaldwater
+  summary: Take the clerk's travel papers to the Scaldwater bath-keeper.
+  offer:
+  - The bath-keeper in Scaldwater needs travel papers stamped before they can cross the border.
+  - Would you take them down?
+  waiting: The bath-keeper's in Scaldwater. They need those papers.
+  handoff: My papers! Stamped and everything. Tell the clerk thank you.
+  done: Delivered? Thank you. Here.
+  after: The bath-keeper crossed the border safely. They sent a thank-you note.
+- id: ER_C07_7
+  kind: find
+  chapter: 7
+  giver_map: 240
+  giver_cell:
+  - 12
+  - 31
+  giver_spec: 240_cindervault_forge.yaml
+  lost_map: 249
+  lost_cell:
+  - 12
+  - 18
+  lost_spec: 249_slag_ward.yaml
+  trial: ASHKAAR
+  reward:
+    money: 1200
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Forge Apprentice
+  sprite: NPC 08
+  title: The Lost Hammer
+  summary: Find the apprentice's hammer in the Slag Ward.
+  offer:
+  - I left my master's hammer in the Slag Ward. If he finds out, I'm finished.
+  - Could you look for it?
+  waiting: Not found it? It's in the Slag Ward.
+  found: 'Half-buried in the slag: a smith''s hammer, the handle worn smooth.'
+  done: The hammer! My master will never know. Thank you.
+  after: My master asked why I'm so careful with my tools now. I didn't tell him.
+- id: ER_C07_8
+  kind: type
+  chapter: 7
+  giver_map: 245
+  giver_cell:
+  - 11
+  - 22
+  giver_spec: 245_pyre_keep_rampart.yaml
+  type: GHOST
+  trial: ASHKAAR
+  reward:
+    money: 1200
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Rampart Watch
+  sprite: NPC 18
+  title: The Ghost on the Wall
+  summary: Show the watch a Ghost-type Pokémon.
+  offer:
+  - There's a ghost on the rampart at night. The soldiers won't stand watch.
+  - A Ghost-type Pokémon could find out what it wants. Have you one?
+  waiting: No Ghost-type with you? Come back with one.
+  done: It's gone! Your Pokémon talked to it, and it just... left. Thank you.
+  after: The soldiers stand watch again. They still whisper about it.
+- id: ER_C07_9
+  kind: fetch
+  chapter: 7
+  giver_map: 652
+  giver_cell:
+  - 10
+  - 53
+  giver_spec: 652_the_pyre_road.yaml
+  item: ANTIDOTE
+  qty: 3
+  trial: ASHKAAR
+  reward:
+    money: 1200
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Pyre Road Traveller
+  sprite: NPC 21
+  title: Snakebite
+  summary: Bring the traveller 3 Antidotes.
+  offer:
+  - The Pyre Road is full of poisonous Pokémon, and my party keeps getting bitten.
+  - Could you bring me three Antidotes?
+  waiting: Still need those Antidotes. The mart sells them.
+  done: Three Antidotes. That'll see us to the end of the road. Thank you.
+  after: We made it to the end of the road. Barely.
+- id: ER_C08_1
+  kind: find
+  chapter: 8
+  giver_map: 663
+  giver_cell:
+  - 11
+  - 17
+  giver_spec: 663_the_petrified_ashwood.yaml
+  lost_map: 666
+  lost_cell:
+  - 44
+  - 35
+  lost_spec: 666_the_cinderhorn_caldera.yaml
+  trial: OSSARIA
+  reward:
+    money: 1350
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Ashwood Hermit
+  sprite: NPC 15
+  title: The Lost Locket
+  summary: Find the hermit's locket in the Cinderhorn Caldera.
+  offer:
+  - I dropped my locket in the Cinderhorn Caldera. It has my wife's picture in it.
+  - Could you look for it?
+  waiting: Not found it? It's in the caldera, near the heat.
+  found: 'On a warm rock: a small silver locket, still closed.'
+  done: My locket! The picture's still there. Thank you. Thank you.
+  after: I look at the picture every morning now.
+- id: ER_C08_2
+  kind: type
+  chapter: 8
+  giver_map: 662
+  giver_cell:
+  - 57
+  - 72
+  giver_spec: 662_the_cinderglass_barrens.yaml
+  type: STEEL
+  trial: OSSARIA
+  reward:
+    money: 1350
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Barrens Prospector
+  sprite: NPC 07
+  title: Testing the Ore
+  summary: Show the prospector a Steel-type Pokémon.
+  offer:
+  - I've found a new ore, and I need a Steel-type Pokémon to tell me if it's worth anything.
+  - Have you one?
+  waiting: No Steel-type with you? Come back with one.
+  done: It likes the ore! That means it's good. Thank you.
+  after: I'm rich! Well, richer. The ore was worth it.
+- id: ER_C08_3
+  kind: fetch
+  chapter: 8
+  giver_map: 673
+  giver_cell:
+  - 31
+  - 26
+  giver_spec: 673_the_wyrmtongue.yaml
+  item: HYPERPOTION
+  qty: 4
+  trial: ASHKAAR
+  reward:
+    money: 1350
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Wyrmtongue Medic
+  sprite: NPC 02
+  title: Dragon Burns
+  summary: Bring the medic 4 Hyper Potions.
+  offer:
+  - The dragons on the Wyrmtongue are vicious, and Trainers keep coming back hurt.
+  - Could you bring me four Hyper Potions?
+  waiting: Still need those Hyper Potions. The mart sells them.
+  done: Four Hyper Potions. That'll see us through. Thank you.
+  after: Fewer Trainers coming back hurt. They're learning.
+- id: ER_C08_4
+  kind: show
+  chapter: 8
+  giver_map: 635
+  giver_cell:
+  - 13
+  - 16
+  giver_spec: 635_ironway_ore_bridge.yaml
+  species: TURTONATOR
+  trial: ELOWEN
+  reward:
+    money: 1350
+    items:
+    - - EXPCANDYM
+      - 3
+  giver: Ore-Bridge Engineer
+  sprite: NPC 14
+  title: A Living Furnace
+  summary: Show the engineer a Turtonator.
+  offer:
+  - I need to heat the ore-bridge rivets, and I've heard a Turtonator's shell is hotter than any furnace.
+  - Could you show me one?
+  waiting: No Turtonator yet? They live near volcanoes.
+  done: Feel that heat! I could forge rivets on its shell. Thank you.
+  after: The bridge rivets are holding perfectly.
+- id: ER_C09_1
+  kind: type
+  chapter: 9
+  giver_map: 294
+  giver_cell:
+  - 13
+  - 36
+  giver_spec: 294_the_heartgarden.yaml
+  type: FIGHTING
+  trial: ELOWEN
+  reward:
+    money: 1500
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Heartgarden Trainer
+  sprite: NPC 02
+  title: Sparring Partner
+  summary: Show the Trainer a Fighting-type Pokémon.
+  offer:
+  - I want to learn how Fighting-type Pokémon move. I've never seen one up close.
+  - Have you one?
+  waiting: No Fighting-type with you? Come back with one.
+  done: Look at that stance! I've learned so much. Thank you.
+  after: I've been practising the stance. My Pokémon think I'm silly.
+- id: ER_C09_2
+  kind: fetch
+  chapter: 9
+  giver_map: 285
+  giver_cell:
+  - 47
+  - 30
+  giver_spec: 285_briar_hall_court.yaml
+  item: AWAKENING
+  qty: 2
+  trial: ELOWEN
+  reward:
+    money: 1500
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Briar Hall Night-Clerk
+  sprite: NPC 09
+  title: The Sleeping Court
+  summary: Bring the night-clerk 2 Awakenings.
+  offer:
+  - The court's Pokémon keep falling asleep during hearings. It's embarrassing.
+  - Could you bring me two Awakenings?
+  waiting: Still need those Awakenings. The mart sells them.
+  done: Two Awakenings. The court will stay awake now. Thank you.
+  after: The court stayed awake through the whole hearing. A first.
+- id: ER_C10_1
+  kind: fetch
+  chapter: 10
+  giver_map: 303
+  giver_cell:
+  - 34
+  - 8
+  giver_spec: 303_rimeholt_icewall_gate.yaml
+  item: PARALYZEHEAL
+  qty: 3
+  trial: ISENMAR
+  reward:
+    money: 1650
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Icewall Gate Guard
+  sprite: NPC 24
+  title: Shocked Sentries
+  summary: Bring the guard 3 Paralyze Heals.
+  offer:
+  - The Electric-types near the Icewall Gate keep paralysing our Pokémon.
+  - Could you bring me three Paralyze Heals?
+  waiting: Still need those Paralyze Heals. The mart sells them.
+  done: Three Paralyze Heals. That'll keep us moving. Thank you.
+  after: Our Pokémon are moving again. The Electric-types are annoyed.
+- id: ER_C10_2
+  kind: show
+  chapter: 10
+  giver_map: 309
+  giver_cell:
+  - 6
+  - 20
+  giver_spec: 309_rimeholt_sinking_quarter.yaml
+  species: LOKIX
+  trial: ISENMAR
+  reward:
+    money: 1650
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Sinking Quarter Scholar
+  sprite: NPC 16
+  title: A Leaping Bug
+  summary: Show the scholar a Lokix.
+  offer:
+  - I'm studying Pokémon that can jump great distances. I've heard Lokix can leap over buildings.
+  - Could you show me one?
+  waiting: No Lokix yet? Look in the grass.
+  done: Look at those legs! Remarkable. Thank you.
+  after: My paper on Lokix is almost done. It jumps off the page.
+- id: ER_C10_3
+  kind: deliver
+  chapter: 10
+  giver_map: 305
+  giver_cell:
+  - 32
+  - 13
+  giver_spec: 305_whalebone_keep_bailey.yaml
+  to_map: 304
+  to_cell:
+  - 22
+  - 16
+  to_spec: 304_rimeholt_sled_market.yaml
+  trial: ISENMAR
+  reward:
+    money: 1650
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Bailey Quartermaster
+  sprite: NPC 20
+  to: Sled Trader
+  to_sprite: NPC 13
+  title: Rations for the Market
+  summary: Take the quartermaster's rations to the Sled Market.
+  offer:
+  - The Sled Market traders need rations for the long haul north.
+  - Would you take them down?
+  waiting: The Sled Market is down in Rimeholt. They're waiting.
+  handoff: Rations from the Keep! Now we can make the haul. Tell the quartermaster thank you.
+  done: Delivered? Thank you. Here.
+  after: The traders made it north. They sent a thank-you note.
+- id: ER_C10_4
+  kind: find
+  chapter: 10
+  giver_map: 300
+  giver_cell:
+  - 14
+  - 21
+  giver_spec: 300_rimeholt_thanes_harbour.yaml
+  lost_map: 710
+  lost_cell:
+  - 61
+  - 25
+  lost_spec: 710_snowbriar.yaml
+  trial: ISENMAR
+  reward:
+    money: 1650
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Harbour Thane's Clerk
+  sprite: NPC 28
+  title: The Lost Seal
+  summary: Find the Thane's seal in Snowbriar.
+  offer:
+  - The Thane's seal went missing on the road to Snowbriar. Without it, no orders can be signed.
+  - Could you look for it?
+  waiting: Not found it? It's somewhere in Snowbriar.
+  found: 'In the snow by a fence: a heavy bronze seal carved with a whale.'
+  done: The seal! The Thane will be so relieved. Thank you.
+  after: The Thane signed a hundred orders yesterday. He was very behind.
+- id: ER_C10_5
+  kind: type
+  chapter: 10
+  giver_map: 300
+  giver_cell:
+  - 20
+  - 8
+  giver_spec: 300_rimeholt_thanes_harbour.yaml
+  type: PSYCHIC
+  trial: ISENMAR
+  reward:
+    money: 1650
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Harbour Seer
+  sprite: NPC 26
+  title: Reading the Ice
+  summary: Show the seer a Psychic-type Pokémon.
+  offer:
+  - The ice is cracking in strange patterns, and I can't read them alone.
+  - A Psychic-type Pokémon could help me see. Have you one?
+  waiting: No Psychic-type with you? Come back with one.
+  done: Now I see it! The ice will hold through winter. Thank you.
+  after: The ice held, just like we saw.
+- id: ER_C10_6
+  kind: fetch
+  chapter: 10
+  giver_map: 314
+  giver_cell:
+  - 37
+  - 18
+  giver_spec: 314_rimeholt_net_row.yaml
+  item: ESCAPEROPE
+  qty: 3
+  trial: ISENMAR
+  reward:
+    money: 1650
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Net Row Climber
+  sprite: NPC 20
+  title: Lost in the Ice Caves
+  summary: Bring the climber 3 Escape Ropes.
+  offer:
+  - I keep getting lost in the ice caves. I need Escape Ropes to get out.
+  - Could you bring me three?
+  waiting: Still need those Escape Ropes. The mart sells them.
+  done: Three Escape Ropes. Now I can explore without fear. Thank you.
+  after: I explored the deepest ice cave yesterday. I used one rope.
+- id: ER_C10_7
+  kind: show
+  chapter: 10
+  giver_map: 303
+  giver_cell:
+  - 31
+  - 9
+  giver_spec: 303_rimeholt_icewall_gate.yaml
+  species: MAROWAK
+  trial: ISENMAR
+  reward:
+    money: 1650
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Icewall Gate Archaeologist
+  sprite: NPC 20
+  title: The Bone-Keeper
+  summary: Show the archaeologist a Marowak.
+  offer:
+  - I've found ancient bones near the gate, and I've heard Marowak can tell which bones are old.
+  - Could you show me one?
+  waiting: No Marowak yet? They live in rocky places.
+  done: It's sniffing the bones! These are very old. Thank you.
+  after: The bones are in the Rimeholt museum now.
+- id: ER_C10_8
+  kind: deliver
+  chapter: 10
+  giver_map: 305
+  giver_cell:
+  - 23
+  - 16
+  giver_spec: 305_whalebone_keep_bailey.yaml
+  to_map: 304
+  to_cell:
+  - 34
+  - 21
+  to_spec: 304_rimeholt_sled_market.yaml
+  trial: ISENMAR
+  reward:
+    money: 1650
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Keep Blacksmith
+  sprite: NPC 29
+  to: Sled Market Racer
+  to_sprite: NPC 16
+  title: Tools for the Market
+  summary: Take the blacksmith's sled-runners to the Sled Market.
+  offer:
+  - The Sled Market ordered new runners for their sleds.
+  - Would you take them down?
+  waiting: The Sled Market is in Rimeholt. They need those runners.
+  handoff: New runners! Now we'll win the race. Tell the blacksmith thank you.
+  done: Delivered? Thank you. Here.
+  after: The traders say the new runners are the fastest they've had.
+- id: ER_C10_9
+  kind: find
+  chapter: 10
+  giver_map: 309
+  giver_cell:
+  - 18
+  - 8
+  giver_spec: 309_rimeholt_sinking_quarter.yaml
+  lost_map: 701
+  lost_cell:
+  - 6
+  - 91
+  lost_spec: 701_the_hoarwood.yaml
+  trial: ISENMAR
+  reward:
+    money: 1650
+    items:
+    - - EXPCANDYL
+      - 2
+  giver: Sinking Quarter Sailor
+  sprite: NPC 29
+  title: The Lost Compass
+  summary: Find the sailor's compass in the Hoarwood.
+  offer:
+  - I dropped my compass in the Hoarwood. Without it, I can't sail.
+  - Could you look for it?
+  waiting: Not found it? It's in the Hoarwood.
+  found: 'Frozen into a puddle: a brass compass, its needle still swinging.'
+  done: My compass! Now I can sail again. Thank you.
+  after: I sailed to the outer islands yesterday. Didn't get lost once.
+- id: ER_C11_1
+  kind: show
+  chapter: 11
+  giver_map: 730
+  giver_cell:
+  - 8
+  - 39
+  giver_spec: 730_anchorhold.yaml
+  species: SANDSHREW
+  trial: ISENMAR
+  reward:
+    money: 1800
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Anchorhold Trader
+  sprite: NPC 15
+  title: A Sand-Digger
+  summary: Show the trader a Sandshrew.
+  offer:
+  - I need a Pokémon to dig out the sand that blows into my warehouse. I've heard Sandshrew are good at it.
+  - Could you show me one?
+  waiting: No Sandshrew yet? They live in dry places.
+  done: Look at those claws! I'll get one of my own. Thank you.
+  after: I caught a Sandshrew. My warehouse is sand-free.
+- id: ER_C11_2
+  kind: deliver
+  chapter: 11
+  giver_map: 324
+  giver_cell:
+  - 29
+  - 18
+  giver_spec: 324_skyreach_skybridge_ward.yaml
+  to_map: 921
+  to_cell:
+  - 61
+  - 13
+  to_spec: 921_skaldfast_outer_walls.yaml
+  trial: ZENITH
+  reward:
+    money: 1800
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Skybridge Courier
+  sprite: NPC 14
+  to: Skaldfast Sergeant
+  to_sprite: NPC 14
+  title: Orders for Skaldfast
+  summary: Take the courier's orders to the Skaldfast walls.
+  offer:
+  - The commander at Skaldfast needs these orders, and my airship's grounded.
+  - Would you take them?
+  waiting: The Skaldfast walls are past the Mast Glacier. They need those orders.
+  handoff: Orders from Skyreach! At last. Tell the courier the commander's grateful.
+  done: Delivered? Thank you. Here.
+  after: The commander sent a thank-you note. Very formal.
+- id: ER_C11_3
+  kind: find
+  chapter: 11
+  giver_map: 922
+  giver_cell:
+  - 47
+  - 39
+  giver_spec: 922_skaldfast_rime_keep.yaml
+  lost_map: 323
+  lost_cell:
+  - 16
+  - 35
+  lost_spec: 323_skyreach_lower_gantries.yaml
+  trial: ISENMAR
+  reward:
+    money: 1800
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Rime Keep Steward
+  sprite: NPC 14
+  title: The Lost Ledger
+  summary: Find the steward's ledger in the Lower Gantries.
+  offer:
+  - I dropped the Keep's ledger in Skyreach's Lower Gantries. Every coin we've spent is in it.
+  - Could you look for it?
+  waiting: Not found it? It's in the Lower Gantries.
+  found: 'Caught on a gantry rail: a leather-bound ledger, damp but whole.'
+  done: The ledger! Every number still there. Thank you.
+  after: The accounts balance for the first time in years.
+- id: ER_C12_1
+  kind: deliver
+  chapter: 12
+  giver_map: 340
+  giver_cell:
+  - 23
+  - 31
+  giver_spec: 340_lucent_athenaeum_quarter.yaml
+  to_map: 343
+  to_cell:
+  - 5
+  - 28
+  to_spec: 343_lucent_tribunal_ward.yaml
+  trial: ANTUMBRA
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Athenaeum Librarian
+  sprite: NPC 26
+  to: Tribunal Archivist
+  to_sprite: NPC 17
+  title: A Book for the Tribunal
+  summary: Take the librarian's law book to the Tribunal clerk.
+  offer:
+  - The Tribunal needs this law book for tomorrow's hearing.
+  - Would you take it to the clerk?
+  waiting: The Tribunal Ward is just across Lucent. They need that book.
+  handoff: The law book! Just in time. Tell the librarian thank you.
+  done: Delivered? Thank you. Here.
+  after: The hearing went well. The book helped.
+- id: ER_C12_2
+  kind: find
+  chapter: 12
+  giver_map: 346
+  giver_cell:
+  - 22
+  - 29
+  giver_spec: 346_speculum_mirror_city.yaml
+  lost_map: 340
+  lost_cell:
+  - 15
+  - 18
+  lost_spec: 340_lucent_athenaeum_quarter.yaml
+  trial: ANTUMBRA
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Mirror City Glazier
+  sprite: NPC 28
+  title: The Lost Lens
+  summary: Find the glazier's lens in the Athenaeum Quarter.
+  offer:
+  - I dropped my best lens in the Athenaeum Quarter. Without it, I can't grind mirrors.
+  - Could you look for it?
+  waiting: Not found it? It's somewhere in the Athenaeum Quarter.
+  found: 'On a windowsill: a polished lens, catching the light.'
+  done: My lens! Not a scratch. Thank you.
+  after: I ground a perfect mirror yesterday. The best I've made.
+- id: ER_C12_3
+  kind: type
+  chapter: 12
+  giver_map: 343
+  giver_cell:
+  - 6
+  - 5
+  giver_spec: 343_lucent_tribunal_ward.yaml
+  type: ELECTRIC
+  trial: ANTUMBRA
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Tribunal Lamplighter
+  sprite: NPC 20
+  title: Dark Courtroom
+  summary: Show the lamplighter an Electric-type Pokémon.
+  offer:
+  - The Tribunal's lights keep failing, and the hearings run in the dark.
+  - An Electric-type Pokémon could find the fault. Have you one?
+  waiting: No Electric-type with you? Come back with one.
+  done: It found the fault! The lights are back. Thank you.
+  after: The hearings run in the light now. The judges are less grumpy.
+- id: ER_C12_4
+  kind: fetch
+  chapter: 12
+  giver_map: 750
+  giver_cell:
+  - 47
+  - 25
+  giver_spec: 750_verdigris.yaml
+  item: BURNHEAL
+  qty: 2
+  trial: ELOWEN
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Verdigris Smelter
+  sprite: NPC 21
+  title: Hot Work
+  summary: Bring the smelter 2 Burn Heals.
+  offer:
+  - The smelting furnaces are scorching my Pokémon.
+  - Could you bring me two Burn Heals?
+  waiting: Still need those Burn Heals. The mart sells them.
+  done: Two Burn Heals. My Pokémon thank you. Here.
+  after: No burns this week. I put up a screen.
+- id: ER_C12_5
+  kind: show
+  chapter: 12
+  giver_map: 347
+  giver_cell:
+  - 27
+  - 21
+  giver_spec: 347_palace_of_glass_gate.yaml
+  species: ORICORIO
+  trial: ANTUMBRA
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Gate of Veils Dancer
+  sprite: NPC 24
+  title: A Dancing Partner
+  summary: Show the dancer an Oricorio.
+  offer:
+  - I've heard Oricorio dance differently depending on the flowers they sip.
+  - Could you show me one? I'd love to learn its dance.
+  waiting: No Oricorio yet? Look near flowers.
+  done: Look at it dance! I've learned a new step. Thank you.
+  after: I perform the Oricorio dance every night now. The crowds love it.
+- id: ER_C12_6
+  kind: deliver
+  chapter: 12
+  giver_map: 753
+  giver_cell:
+  - 20
+  - 40
+  giver_spec: 753_glassmere.yaml
+  to_map: 752
+  to_cell:
+  - 25
+  - 25
+  to_spec: 752_the_looking_glass_wood.yaml
+  trial: ELOWEN
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Glassmere Fisher
+  sprite: NPC 28
+  to: Mirror Pond Angler
+  to_sprite: NPC 15
+  title: Bait for the Wood
+  summary: Take the fisher's bait to the Looking-Glass Wood.
+  offer:
+  - My friend in the Looking-Glass Wood needs bait for the mirror ponds.
+  - Would you take it to her?
+  waiting: The Looking-Glass Wood is just past Glassmere. She's waiting.
+  handoff: Bait! At last. Tell the fisher I'll share the catch.
+  done: Delivered? Thank you. Here.
+  after: My friend caught a huge fish in the mirror ponds.
+- id: ER_C12_7
+  kind: find
+  chapter: 12
+  giver_map: 752
+  giver_cell:
+  - 20
+  - 30
+  giver_spec: 752_the_looking_glass_wood.yaml
+  lost_map: 743
+  lost_cell:
+  - 6
+  - 7
+  lost_spec: 743_antumbra_threshold.yaml
+  trial: ELOWEN
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Looking-Glass Wood Ranger
+  sprite: NPC 04
+  title: The Lost Map
+  summary: Find the ranger's map at the Antumbra Threshold.
+  offer:
+  - I dropped my map at the Antumbra Threshold. Without it, travellers get lost in the wood.
+  - Could you look for it?
+  waiting: Not found it? It's at the Threshold.
+  found: 'Fluttering against a stone: a hand-drawn map of the Looking-Glass Wood.'
+  done: My map! Now no one will get lost. Thank you.
+  after: Not one traveller lost this week.
+- id: ER_C12_8
+  kind: type
+  chapter: 12
+  giver_map: 740
+  giver_cell:
+  - 17
+  - 62
+  giver_spec: 740_conductors_causeway.yaml
+  type: FIGHTING
+  trial: ZENITH
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Causeway Brawler
+  sprite: NPC 15
+  title: A Fighting Chance
+  summary: Show the brawler a Fighting-type Pokémon.
+  offer:
+  - I want to learn real fighting moves. A Fighting-type Pokémon could show me.
+  - Have you one?
+  waiting: No Fighting-type with you? Come back with one.
+  done: What a stance! I've learned so much. Thank you.
+  after: I won my first brawl yesterday. All thanks to your Pokémon.
+- id: ER_C12_9
+  kind: fetch
+  chapter: 12
+  giver_map: 741
+  giver_cell:
+  - 69
+  - 43
+  giver_spec: 741_the_wired_wood.yaml
+  item: ICEHEAL
+  qty: 3
+  trial: ELOWEN
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Wired Wood Lineman
+  sprite: NPC 02
+  title: Frozen Lines
+  summary: Bring the lineman 3 Ice Heals.
+  offer:
+  - The power lines in the Wired Wood keep freezing, and my Pokémon freeze with them.
+  - Could you bring me three Ice Heals?
+  waiting: Still need those Ice Heals. The mart sells them.
+  done: Three Ice Heals. My Pokémon thank you. Here.
+  after: The lines are thawed. So are my Pokémon.
+- id: ER_C12_10
+  kind: show
+  chapter: 12
+  giver_map: 741
+  giver_cell:
+  - 14
+  - 16
+  giver_spec: 741_the_wired_wood.yaml
+  species: RABSCA
+  trial: ELOWEN
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Wired Wood Naturalist
+  sprite: NPC 26
+  title: The Dung-Roller
+  summary: Show the naturalist a Rabsca.
+  offer:
+  - I've heard Rabsca roll their eggs with psychic power. I've never seen it.
+  - Could you show me one?
+  waiting: No Rabsca yet? Look in the deserts.
+  done: It's floating! Fascinating. Thank you.
+  after: I'm writing a book about Rabsca. You're in chapter one.
+- id: ER_C12_11
+  kind: deliver
+  chapter: 12
+  giver_map: 740
+  giver_cell:
+  - 6
+  - 73
+  giver_spec: 740_conductors_causeway.yaml
+  to_map: 752
+  to_cell:
+  - 55
+  - 48
+  to_spec: 752_the_looking_glass_wood.yaml
+  trial: ZENITH
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Causeway Conductor
+  sprite: NPC 26
+  to: Wood Stationmaster
+  to_sprite: NPC 17
+  title: A Ticket for the Wood
+  summary: Take the conductor's ticket bundle to the Looking-Glass Wood stop.
+  offer:
+  - The stationmaster at the Looking-Glass Wood ran out of tickets.
+  - Would you take this bundle to him?
+  waiting: The Looking-Glass Wood stop is past the causeway. He's waiting.
+  handoff: Tickets! At last. Tell the conductor thank you.
+  done: Delivered? Thank you. Here.
+  after: The trains run on time again. Mostly.
+- id: ER_C12_12
+  kind: find
+  chapter: 12
+  giver_map: 343
+  giver_cell:
+  - 7
+  - 16
+  giver_spec: 343_lucent_tribunal_ward.yaml
+  lost_map: 745
+  lost_cell:
+  - 30
+  - 21
+  lost_spec: 745_stormwatch_spire_2f.yaml
+  trial: ANTUMBRA
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Tribunal Bailiff
+  sprite: NPC 05
+  title: The Lost Gavel
+  summary: Find the bailiff's gavel in Stormwatch Spire.
+  offer:
+  - The chief judge's gavel was stolen and dropped somewhere in Stormwatch Spire.
+  - Could you look for it?
+  waiting: Not found it? It's in the spire, on the second floor.
+  found: 'On the spire floor: a heavy wooden gavel, its head carved with scales.'
+  done: The gavel! The judge will be so relieved. Thank you.
+  after: The judge banged the gavel so hard it cracked. He was very happy.
+- id: ER_C12_13
+  kind: type
+  chapter: 12
+  giver_map: 346
+  giver_cell:
+  - 19
+  - 20
+  giver_spec: 346_speculum_mirror_city.yaml
+  type: DRAGON
+  trial: ANTUMBRA
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Mirror City Sculptor
+  sprite: NPC 05
+  title: A Dragon to Sculpt
+  summary: Show the sculptor a Dragon-type Pokémon.
+  offer:
+  - I'm carving a dragon for the Mirror City fountain, but I've never seen one up close.
+  - Have you a Dragon-type?
+  waiting: No Dragon-type with you? Come back with one.
+  done: Hold still—yes! I've got the shape. Thank you.
+  after: The fountain dragon is finished. Come and see it.
+- id: ER_C12_14
+  kind: fetch
+  chapter: 12
+  giver_map: 753
+  giver_cell:
+  - 27
+  - 42
+  giver_spec: 753_glassmere.yaml
+  item: SUPERPOTION
+  qty: 2
+  trial: ELOWEN
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Glassmere Healer
+  sprite: NPC 11
+  title: Glass Cuts
+  summary: Bring the healer 2 Super Potions.
+  offer:
+  - The Pokémon around Glassmere keep cutting themselves on the broken glass.
+  - Could you bring me two Super Potions?
+  waiting: Still need those Super Potions. The mart sells them.
+  done: Two Super Potions. That'll help. Thank you.
+  after: We swept up the glass. Fewer cuts now.
+- id: ER_C12_15
+  kind: show
+  chapter: 12
+  giver_map: 750
+  giver_cell:
+  - 35
+  - 9
+  giver_spec: 750_verdigris.yaml
+  species: PAWMOT
+  trial: ELOWEN
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Verdigris Coach
+  sprite: NPC 15
+  title: A Punchy Pokémon
+  summary: Show the coach a Pawmot.
+  offer:
+  - I've heard Pawmot can restart a fainted Pokémon's heart with an electric punch.
+  - Could you show me one?
+  waiting: No Pawmot yet? Look in the fields.
+  done: Look at those paws! Amazing. Thank you.
+  after: I caught a Pawmot. It's the best coach I've ever had.
+- id: ER_C12_16
+  kind: deliver
+  chapter: 12
+  giver_map: 340
+  giver_cell:
+  - 12
+  - 37
+  giver_spec: 340_lucent_athenaeum_quarter.yaml
+  to_map: 347
+  to_cell:
+  - 17
+  - 21
+  to_spec: 347_palace_of_glass_gate.yaml
+  trial: ANTUMBRA
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Athenaeum Scribe
+  sprite: NPC 15
+  to: Veil Gatekeeper
+  to_sprite: NPC 01
+  title: A Scroll for the Gate
+  summary: Take the scribe's scroll to the Gate of Veils.
+  offer:
+  - The warden at the Gate of Veils needs this scroll to open the gate for the pilgrims.
+  - Would you take it?
+  waiting: The Gate of Veils is in the Palace of Glass. They're waiting.
+  handoff: The scroll! Now the pilgrims can pass. Tell the scribe thank you.
+  done: Delivered? Thank you. Here.
+  after: The pilgrims passed through the gate. They sent their thanks.
+- id: ER_C12_17
+  kind: find
+  chapter: 12
+  giver_map: 740
+  giver_cell:
+  - 35
+  - 65
+  giver_spec: 740_conductors_causeway.yaml
+  lost_map: 743
+  lost_cell:
+  - 50
+  - 42
+  lost_spec: 743_antumbra_threshold.yaml
+  trial: ZENITH
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Causeway Engineer
+  sprite: NPC 19
+  title: The Lost Wrench
+  summary: Find the engineer's wrench at the Antumbra Threshold.
+  offer:
+  - I dropped my wrench near the Antumbra Threshold while fixing a signal.
+  - Could you look for it?
+  waiting: Not found it? It's at the Threshold.
+  found: 'By a signal post: a heavy iron wrench, cold to the touch.'
+  done: My wrench! Now I can fix the signal. Thank you.
+  after: The signal works perfectly now.
+- id: ER_C12_18
+  kind: type
+  chapter: 12
+  giver_map: 752
+  giver_cell:
+  - 15
+  - 15
+  giver_spec: 752_the_looking_glass_wood.yaml
+  type: DARK
+  trial: ELOWEN
+  reward:
+    money: 1950
+    items:
+    - - EXPCANDYL
+      - 3
+  giver: Looking-Glass Wood Hermit
+  sprite: NPC 26
+  title: Shadows in the Wood
+  summary: Show the hermit a Dark-type Pokémon.
+  offer:
+  - Something lurks in the shadows of the wood. A Dark-type Pokémon could see it.
+  - Have you one?
+  waiting: No Dark-type with you? Come back with one.
+  done: It sees something—and it's gone. Just a Zorua playing tricks. Thank you.
+  after: The Zorua still plays tricks. I've started leaving it berries.
+- id: ER_C14_1
+  kind: type
+  chapter: 14
+  giver_map: 930
+  giver_cell:
+  - 2
+  - 19
+  giver_spec: 930_bone_carters_camp.yaml
+  type: BUG
+  trial: OSSARIA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Bone-Carter
+  sprite: NPC 07
+  title: Bugs in the Bones
+  summary: Show the bone-carter a Bug-type Pokémon.
+  offer:
+  - Something's eating the old bones we carry. A Bug-type Pokémon could find out what.
+  - Have you one?
+  waiting: No Bug-type with you? Come back with one.
+  done: It found a nest of tiny beetles! I'll move them. Thank you.
+  after: The bones are safe now. The beetles moved to the dry tide.
+- id: ER_C14_2
+  kind: fetch
+  chapter: 14
+  giver_map: 380
+  giver_cell:
+  - 6
+  - 51
+  giver_spec: 380_gravenmoor.yaml
+  item: PARALYZEHEAL
+  qty: 4
+  trial: ANTUMBRA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Gravenmoor Gravedigger
+  sprite: NPC 02
+  title: Stung Diggers
+  summary: Bring the gravedigger 4 Paralyze Heals.
+  offer:
+  - The Electric-types around the graves keep paralysing my diggers.
+  - Could you bring me four Paralyze Heals?
+  waiting: Still need those Paralyze Heals. The mart sells them.
+  done: Four Paralyze Heals. My diggers thank you. Here.
+  after: My diggers are moving again. The graves are dug on time.
+- id: ER_C14_3
+  kind: show
+  chapter: 14
+  giver_map: 930
+  giver_cell:
+  - 2
+  - 7
+  giver_spec: 930_bone_carters_camp.yaml
+  species: ALOMOMOLA
+  trial: OSSARIA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Camp Cook
+  sprite: NPC 28
+  title: A Healing Fish
+  summary: Show the cook an Alomomola.
+  offer:
+  - I've heard Alomomola can heal other Pokémon. The camp could use one.
+  - Could you show me one?
+  waiting: No Alomomola yet? They live in the sea.
+  done: Look at it! So gentle. Thank you.
+  after: I caught an Alomomola. It heals the whole camp.
+- id: ER_C14_4
+  kind: deliver
+  chapter: 14
+  giver_map: 380
+  giver_cell:
+  - 7
+  - 8
+  giver_spec: 380_gravenmoor.yaml
+  to_map: 930
+  to_cell:
+  - 27
+  - 25
+  to_spec: 930_bone_carters_camp.yaml
+  trial: ANTUMBRA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Gravenmoor Undertaker
+  sprite: NPC 02
+  to: Camp Elder
+  to_sprite: NPC 18
+  title: Lilies for the Camp
+  summary: Take the undertaker's lilies to the Bone-Carters' Camp.
+  offer:
+  - The bone-carters are burying one of their own tonight, and they need lilies.
+  - Would you take these to them?
+  waiting: The Bone-Carters' Camp is just outside Gravenmoor. They're waiting.
+  handoff: Lilies from Gravenmoor. Thank you. Tell the undertaker we're grateful.
+  done: Delivered? Thank you. Here.
+  after: The burial was peaceful. The lilies were beautiful.
+- id: ER_C14_5
+  kind: find
+  chapter: 14
+  giver_map: 380
+  giver_cell:
+  - 22
+  - 17
+  giver_spec: 380_gravenmoor.yaml
+  lost_map: 810
+  lost_cell:
+  - 51
+  - 48
+  lost_spec: 810_the_dry_tide.yaml
+  trial: ANTUMBRA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Gravenmoor Widow
+  sprite: NPC 16
+  title: The Lost Ring
+  summary: Find the widow's ring on the Dry Tide.
+  offer:
+  - I lost my wedding ring on the Dry Tide. It's all I have left of him.
+  - Could you look for it?
+  waiting: Not found it? It's on the Dry Tide.
+  found: 'In the dry sand: a plain gold ring, worn thin.'
+  done: My ring! Thank you. I'll never take it off again.
+  after: I wear the ring every day. It feels like he's here.
+- id: ER_C14_6
+  kind: type
+  chapter: 14
+  giver_map: 790
+  giver_cell:
+  - 12
+  - 17
+  giver_spec: 790_downflame_road.yaml
+  type: FAIRY
+  trial: ANTUMBRA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Downflame Pilgrim
+  sprite: NPC 03
+  title: A Fairy Blessing
+  summary: Show the pilgrim a Fairy-type Pokémon.
+  offer:
+  - I've walked the Downflame Road for a blessing. They say a Fairy-type's touch is lucky.
+  - Have you one?
+  waiting: No Fairy-type with you? Come back with one.
+  done: It touched my hand! I feel lucky already. Thank you.
+  after: I've had good luck ever since. I found a coin yesterday.
+- id: ER_C14_7
+  kind: fetch
+  chapter: 14
+  giver_map: 781
+  giver_cell:
+  - 35
+  - 35
+  giver_spec: 781_hindmoor.yaml
+  item: ANTIDOTE
+  qty: 4
+  trial: ANTUMBRA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Hindmoor Ranger
+  sprite: NPC 16
+  title: Poisoned Moor
+  summary: Bring the ranger 4 Antidotes.
+  offer:
+  - The moor's full of poisonous Pokémon, and my patrols keep getting poisoned.
+  - Could you bring me four Antidotes?
+  waiting: Still need those Antidotes. The mart sells them.
+  done: Four Antidotes. My patrols thank you. Here.
+  after: Fewer poisonings on patrol. The new boots help too.
+- id: ER_C14_8
+  kind: show
+  chapter: 14
+  giver_map: 780
+  giver_cell:
+  - 41
+  - 15
+  giver_spec: 780_the_jawbone_ridge.yaml
+  species: NACLSTACK
+  trial: OSSARIA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Jawbone Salt-Miner
+  sprite: NPC 27
+  title: A Salty Pokémon
+  summary: Show the salt-miner a Naclstack.
+  offer:
+  - I've heard Naclstack are made of salt. I mine salt. We should meet.
+  - Could you show me one?
+  waiting: No Naclstack yet? They live in rocky places.
+  done: It's pure salt! The best I've ever seen. Thank you.
+  after: I caught a Naclstack. It helps me find the best salt veins.
+- id: ER_C14_9
+  kind: deliver
+  chapter: 14
+  giver_map: 781
+  giver_cell:
+  - 39
+  - 32
+  giver_spec: 781_hindmoor.yaml
+  to_map: 790
+  to_cell:
+  - 63
+  - 41
+  to_spec: 790_downflame_road.yaml
+  trial: ANTUMBRA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Hindmoor Shepherd
+  sprite: NPC 21
+  to: Road Pilgrim
+  to_sprite: NPC 15
+  title: Wool for the Road
+  summary: Take the shepherd's wool to the Downflame Road.
+  offer:
+  - The pilgrims on the Downflame Road need warm wool for the cold nights.
+  - Would you take this bundle to them?
+  waiting: The Downflame Road is just past Hindmoor. They're waiting.
+  handoff: Warm wool! The nights are so cold here. Tell the shepherd thank you.
+  done: Delivered? Thank you. Here.
+  after: The pilgrims sent their thanks. And a blessing.
+- id: ER_C14_10
+  kind: find
+  chapter: 14
+  giver_map: 780
+  giver_cell:
+  - 90
+  - 21
+  giver_spec: 780_the_jawbone_ridge.yaml
+  lost_map: 788
+  lost_cell:
+  - 23
+  - 7
+  lost_spec: 788_stonesleep.yaml
+  trial: OSSARIA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Jawbone Climber
+  sprite: NPC 14
+  title: The Lost Rope
+  summary: Find the climber's rope in Stonesleep.
+  offer:
+  - I dropped my climbing rope in Stonesleep. Without it, I can't climb the ridge.
+  - Could you look for it?
+  waiting: Not found it? It's in Stonesleep.
+  found: 'Coiled by a stone: a long climbing rope, knotted at the end.'
+  done: My rope! Now I can climb. Thank you.
+  after: I reached the top of the ridge yesterday. What a view.
+- id: ER_C14_11
+  kind: type
+  chapter: 14
+  giver_map: 810
+  giver_cell:
+  - 19
+  - 31
+  giver_spec: 810_the_dry_tide.yaml
+  type: DARK
+  trial: OSSARIA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Dry Tide Smuggler
+  sprite: NPC 26
+  title: Eyes in the Dark
+  summary: Show the smuggler a Dark-type Pokémon.
+  offer:
+  - I need a Pokémon that can see in the dark to guide my boats at night.
+  - Have you a Dark-type?
+  waiting: No Dark-type with you? Come back with one.
+  done: It sees everything! Perfect. Thank you.
+  after: My boats come in safe every night now.
+- id: ER_C14_12
+  kind: fetch
+  chapter: 14
+  giver_map: 810
+  giver_cell:
+  - 92
+  - 36
+  giver_spec: 810_the_dry_tide.yaml
+  item: POKEBALL
+  qty: 4
+  trial: OSSARIA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Dry Tide Catcher
+  sprite: NPC 06
+  title: Short on Poké Balls
+  summary: Bring the catcher 4 Poké Balls.
+  offer:
+  - I've run out of Poké Balls, and the Dry Tide's full of Pokémon I want to catch.
+  - Could you bring me four?
+  waiting: Still need those Poké Balls. The mart sells them.
+  done: Four Poké Balls. Now I can catch them all. Thank you.
+  after: I caught three new Pokémon yesterday. One got away.
+- id: ER_C14_13
+  kind: show
+  chapter: 14
+  giver_map: 780
+  giver_cell:
+  - 47
+  - 11
+  giver_spec: 780_the_jawbone_ridge.yaml
+  species: PHANPY
+  trial: OSSARIA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Jawbone Herder
+  sprite: NPC 20
+  title: A Strong Trunk
+  summary: Show the herder a Phanpy.
+  offer:
+  - I need a Pokémon to haul water up the ridge. I've heard Phanpy are strong for their size.
+  - Could you show me one?
+  waiting: No Phanpy yet? Look in the mountains.
+  done: Look at that trunk! I'll get one of my own. Thank you.
+  after: I caught a Phanpy. It hauls water up the ridge every day.
+- id: ER_C14_14
+  kind: deliver
+  chapter: 14
+  giver_map: 790
+  giver_cell:
+  - 32
+  - 36
+  giver_spec: 790_downflame_road.yaml
+  to_map: 781
+  to_cell:
+  - 43
+  - 48
+  to_spec: 781_hindmoor.yaml
+  trial: ANTUMBRA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Downflame Innkeeper
+  sprite: NPC 28
+  to: Hindmoor Patrol Ranger
+  to_sprite: NPC 09
+  title: Bread for Hindmoor
+  summary: Take the innkeeper's bread to the Hindmoor ranger.
+  offer:
+  - The ranger in Hindmoor hasn't eaten in days. Patrols, patrols, patrols.
+  - Would you take this bread to her?
+  waiting: Hindmoor's just past the road. She's waiting.
+  handoff: Bread! I'm starving. Tell the innkeeper thank you.
+  done: Delivered? Thank you. Here.
+  after: The ranger came to the inn for supper. First time in months.
+- id: ER_C14_15
+  kind: find
+  chapter: 14
+  giver_map: 930
+  giver_cell:
+  - 8
+  - 25
+  giver_spec: 930_bone_carters_camp.yaml
+  lost_map: 785
+  lost_cell:
+  - 15
+  - 15
+  lost_spec: 785_darkglass_mine_b1f.yaml
+  trial: OSSARIA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Camp Lookout
+  sprite: NPC 24
+  title: The Lost Spyglass
+  summary: Find the lookout's spyglass in the Darkglass Mine.
+  offer:
+  - I dropped my spyglass in the Darkglass Mine. Without it, I can't keep watch.
+  - Could you look for it?
+  waiting: Not found it? It's on the lower floor of the mine.
+  found: 'On a mine cart: a brass spyglass, its lens still clear.'
+  done: My spyglass! Now I can keep watch. Thank you.
+  after: I spotted a storm coming yesterday. We were ready for it.
+- id: ER_C14_16
+  kind: type
+  chapter: 14
+  giver_map: 380
+  giver_cell:
+  - 53
+  - 12
+  giver_spec: 380_gravenmoor.yaml
+  type: PSYCHIC
+  trial: ANTUMBRA
+  reward:
+    money: 2250
+    items:
+    - - EXPCANDYXL
+      - 1
+  giver: Gravenmoor Medium
+  sprite: NPC 12
+  title: Voices from the Grave
+  summary: Show the medium a Psychic-type Pokémon.
+  offer:
+  - The spirits of Gravenmoor are restless. A Psychic-type Pokémon could hear what they want.
+  - Have you one?
+  waiting: No Psychic-type with you? Come back with one.
+  done: It hears them! They just want to be remembered. Thank you.
+  after: I light candles for the spirits now. They're quieter.
+- id: ER_C15_1
+  kind: fetch
+  chapter: 15
+  giver_map: 800
+  giver_cell:
+  - 13
+  - 5
+  giver_spec: 800_the_noonless_road.yaml
+  item: POTION
+  qty: 2
+  trial: ANTUMBRA
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Noonless Road Traveller
+  sprite: NPC 02
+  title: Patching Up
+  summary: Bring the traveller 2 Potions.
+  offer:
+  - The Noonless Road is long, and my Pokémon are worn out.
+  - Could you bring me two Potions?
+  waiting: Still need those Potions. The mart sells them.
+  done: Two Potions. That'll get us to Cogsworth. Thank you.
+  after: We made it to Cogsworth. Tired, but we made it.
+- id: ER_C15_2
+  kind: show
+  chapter: 15
+  giver_map: 801
+  giver_cell:
+  - 52
+  - 13
+  giver_spec: 801_the_slag_mesa.yaml
+  species: LINOONE
+  trial: ELOWEN
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Slag Mesa Prospector
+  sprite: NPC 13
+  title: A Straight Runner
+  summary: Show the prospector a Linoone.
+  offer:
+  - I need a Pokémon to run messages across the mesa fast. I've heard Linoone run straight as an arrow.
+  - Could you show me one?
+  waiting: No Linoone yet? Look in the grass.
+  done: Look at it run! I'll get one of my own. Thank you.
+  after: I caught a Linoone. It runs my messages in half the time.
+- id: ER_C15_3
+  kind: deliver
+  chapter: 15
+  giver_map: 400
+  giver_cell:
+  - 75
+  - 36
+  giver_spec: 400_cogsworth.yaml
+  to_map: 800
+  to_cell:
+  - 14
+  - 10
+  to_spec: 800_the_noonless_road.yaml
+  trial: ZENITH
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Cogsworth Clockmaker
+  sprite: NPC 25
+  to: Noonless Innkeeper
+  to_sprite: NPC 06
+  title: A Clock for the Road
+  summary: Take the clockmaker's clock to the Noonless Road innkeeper.
+  offer:
+  - The innkeeper on the Noonless Road ordered a clock. It's always noon there, she says, so she never knows the time.
+  - Would you take it?
+  waiting: The innkeeper's on the Noonless Road. She's waiting.
+  handoff: A clock! Now I'll know when it's actually noon. Tell the clockmaker thank you.
+  done: Delivered? Thank you. Here.
+  after: The innkeeper says she's never been late since.
+- id: ER_C15_4
+  kind: find
+  chapter: 15
+  giver_map: 801
+  giver_cell:
+  - 34
+  - 48
+  giver_spec: 801_the_slag_mesa.yaml
+  lost_map: 808
+  lost_cell:
+  - 24
+  - 18
+  lost_spec: 808_the_hush.yaml
+  trial: ELOWEN
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Slag Mesa Hermit
+  sprite: NPC 24
+  title: The Lost Bell
+  summary: Find the hermit's bell in the Hush.
+  offer:
+  - I dropped my prayer bell in the Hush. Without it, I can't pray.
+  - Could you look for it?
+  waiting: Not found it? It's in the Hush.
+  found: 'In the silence: a small brass bell. It doesn''t ring until you lift it.'
+  done: My bell! Now I can pray again. Thank you.
+  after: I ring the bell every morning. The mesa is quieter for it.
+- id: ER_C15_5
+  kind: type
+  chapter: 15
+  giver_map: 400
+  giver_cell:
+  - 25
+  - 37
+  giver_spec: 400_cogsworth.yaml
+  type: FLYING
+  trial: ZENITH
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Cogsworth Pigeon-Keeper
+  sprite: NPC 22
+  title: Messages by Air
+  summary: Show the pigeon-keeper a Flying-type Pokémon.
+  offer:
+  - My messenger birds are getting old. I need to see a strong Flying-type to know what to look for.
+  - Have you one?
+  waiting: No Flying-type with you? Come back with one.
+  done: Look at those wings! I know what to look for now. Thank you.
+  after: I caught a young flyer. It carries messages twice as fast.
+- id: ER_C15_6
+  kind: fetch
+  chapter: 15
+  giver_map: 800
+  giver_cell:
+  - 55
+  - 25
+  giver_spec: 800_the_noonless_road.yaml
+  item: SUPERPOTION
+  qty: 4
+  trial: ANTUMBRA
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Noonless Road Medic
+  sprite: NPC 12
+  title: Road Wounds
+  summary: Bring the medic 4 Super Potions.
+  offer:
+  - Trainers keep collapsing on the Noonless Road. The heat never ends.
+  - Could you bring me four Super Potions?
+  waiting: Still need those Super Potions. The mart sells them.
+  done: Four Super Potions. That'll help. Thank you.
+  after: Fewer Trainers collapsing. I've started handing out hats.
+- id: ER_C15_7
+  kind: show
+  chapter: 15
+  giver_map: 801
+  giver_cell:
+  - 12
+  - 43
+  giver_spec: 801_the_slag_mesa.yaml
+  species: JANGMOO
+  trial: ELOWEN
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Slag Mesa Duelist
+  sprite: NPC 08
+  title: A Young Dragon
+  summary: Show the duelist a Jangmo-o.
+  offer:
+  - I've heard Jangmo-o train by bashing their scales together. I want to see that.
+  - Could you show me one?
+  waiting: No Jangmo-o yet? Look in the mountains.
+  done: Listen to those scales! What a fighter. Thank you.
+  after: I've started training like a Jangmo-o. My head hurts.
+- id: ER_C15_8
+  kind: deliver
+  chapter: 15
+  giver_map: 400
+  giver_cell:
+  - 21
+  - 30
+  giver_spec: 400_cogsworth.yaml
+  to_map: 801
+  to_cell:
+  - 77
+  - 7
+  to_spec: 801_the_slag_mesa.yaml
+  trial: ZENITH
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Cogsworth Engineer
+  sprite: NPC 28
+  to: Mesa Pump-Keeper
+  to_sprite: NPC 25
+  title: Gears for the Mesa
+  summary: Take the engineer's gears to the Slag Mesa pump.
+  offer:
+  - The water pump on the Slag Mesa broke, and these gears will fix it.
+  - Would you take them?
+  waiting: The Slag Mesa pump is just past Cogsworth. They're waiting.
+  handoff: Gears! Now the pump will work. Tell the engineer thank you.
+  done: Delivered? Thank you. Here.
+  after: The pump works again. The mesa has water.
+- id: ER_C15_9
+  kind: find
+  chapter: 15
+  giver_map: 800
+  giver_cell:
+  - 67
+  - 40
+  giver_spec: 800_the_noonless_road.yaml
+  lost_map: 805
+  lost_cell:
+  - 19
+  - 15
+  lost_spec: 805_barrow_sanctum.yaml
+  trial: ANTUMBRA
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Noonless Road Pilgrim
+  sprite: NPC 04
+  title: The Lost Beads
+  summary: Find the pilgrim's prayer beads in the Barrow Sanctum.
+  offer:
+  - I dropped my prayer beads in the Barrow Sanctum. They were my mother's.
+  - Could you look for them?
+  waiting: Not found them? They're in the Sanctum.
+  found: 'On the sanctum floor: a string of wooden prayer beads, smooth with use.'
+  done: My mother's beads! Thank you. Thank you.
+  after: I pray with the beads every night now.
+- id: ER_C15_10
+  kind: type
+  chapter: 15
+  giver_map: 400
+  giver_cell:
+  - 23
+  - 23
+  giver_spec: 400_cogsworth.yaml
+  type: FIRE
+  trial: ZENITH
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Cogsworth Smith
+  sprite: NPC 08
+  title: A Fiery Test
+  summary: Show the smith a Fire-type Pokémon.
+  offer:
+  - My forge is too cold. I need to see how hot a Fire-type Pokémon burns.
+  - Have you one?
+  waiting: No Fire-type with you? Come back with one.
+  done: Feel that heat! My forge will be hotter now. Thank you.
+  after: My forge burns hotter than ever.
+- id: ER_C16_1
+  kind: show
+  chapter: 16
+  giver_map: 423
+  giver_cell:
+  - 15
+  - 33
+  giver_spec: 423_underveil_moon_market.yaml
+  species: SCIZOR
+  trial: NADIR
+  reward:
+    money: 2550
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Moon Market Collector
+  sprite: NPC 12
+  title: Red Steel
+  summary: Show the collector a Scizor.
+  offer:
+  - I collect anything made of red steel. I've heard Scizor's body is red steel.
+  - Could you show me one?
+  waiting: No Scizor yet? Keep looking. It's worth it.
+  done: Red steel, living! The best piece I'll never own. Thank you.
+  after: I've added a sketch of your Scizor to my collection. It's the centrepiece.
+- id: ER_C17_1
+  kind: deliver
+  chapter: 17
+  giver_map: 852
+  giver_cell:
+  - 40
+  - 20
+  giver_spec: 852_the_throat.yaml
+  to_map: 840
+  to_cell:
+  - 3
+  - 30
+  to_spec: 840_the_blindwater.yaml
+  trial: NADIR
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Throat Cave-Guide
+  sprite: NPC 26
+  to: Blindwater Ferryman
+  to_sprite: NPC 13
+  title: Lamp Oil
+  summary: Take the guide's lamp oil to the Blindwater ferryman.
+  offer:
+  - The ferryman on the Blindwater needs lamp oil to cross the dark water.
+  - Would you take it?
+  waiting: The Blindwater is just past the Throat. He's waiting.
+  handoff: Lamp oil! Now I can see the water. Tell the guide thank you.
+  done: Delivered? Thank you. Here.
+  after: The ferryman crosses safely every night now.
+- id: ER_C17_2
+  kind: find
+  chapter: 17
+  giver_map: 841
+  giver_cell:
+  - 56
+  - 50
+  giver_spec: 841_the_gloamwood_verge.yaml
+  lost_map: 443
+  lost_cell:
+  - 24
+  - 23
+  lost_spec: 443_great_tree_roots.yaml
+  trial: ELOWEN
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Gloamwood Woodcutter
+  sprite: NPC 24
+  title: The Lost Axe
+  summary: Find the woodcutter's axe in the Great Tree Roots.
+  offer:
+  - I dropped my axe in the Great Tree Roots. It was my grandfather's.
+  - Could you look for it?
+  waiting: Not found it? It's in the roots.
+  found: 'Wedged between two roots: an old axe, its blade still sharp.'
+  done: Grandfather's axe! Thank you.
+  after: I don't cut near the Great Tree any more. It felt wrong.
+- id: ER_C17_3
+  kind: type
+  chapter: 17
+  giver_map: 841
+  giver_cell:
+  - 69
+  - 73
+  giver_spec: 841_the_gloamwood_verge.yaml
+  type: GHOST
+  trial: ELOWEN
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Gloamwood Mourner
+  sprite: NPC 12
+  title: One Last Word
+  summary: Show the mourner a Ghost-type Pokémon.
+  offer:
+  - My sister passed last winter. A Ghost-type Pokémon might let me hear her one last time.
+  - Have you one?
+  waiting: No Ghost-type with you? Come back with one.
+  done: I... I felt her. Just for a moment. Thank you.
+  after: I'm at peace now. Thank you.
+- id: ER_C17_4
+  kind: fetch
+  chapter: 17
+  giver_map: 852
+  giver_cell:
+  - 24
+  - 19
+  giver_spec: 852_the_throat.yaml
+  item: GREATBALL
+  qty: 2
+  trial: NADIR
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Throat Hunter
+  sprite: NPC 06
+  title: Out of Great Balls
+  summary: Bring the hunter 2 Great Balls.
+  offer:
+  - I've run out of Great Balls, and the Throat's full of Pokémon I want.
+  - Could you bring me two?
+  waiting: Still need those Great Balls. The mart sells them.
+  done: Two Great Balls. Now I can hunt. Thank you.
+  after: I caught a rare one yesterday. Your Great Ball did it.
+- id: ER_C17_5
+  kind: show
+  chapter: 17
+  giver_map: 840
+  giver_cell:
+  - 14
+  - 35
+  giver_spec: 840_the_blindwater.yaml
+  species: MACHOKE
+  trial: ELOWEN
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Blindwater Boatwright
+  sprite: NPC 21
+  title: A Strong Arm
+  summary: Show the ferryman a Machoke.
+  offer:
+  - I build the ferries, and I need a strong Pokémon to test the oars. I've heard Machoke are strong enough.
+  - Could you show me one?
+  waiting: No Machoke yet? Look in the mountains.
+  done: Look at those arms! I'll get one of my own. Thank you.
+  after: I caught a Machoke. It rows the ferry twice as fast.
+- id: ER_C17_6
+  kind: deliver
+  chapter: 17
+  giver_map: 850
+  giver_cell:
+  - 32
+  - 53
+  giver_spec: 850_mothwell.yaml
+  to_map: 440
+  to_cell:
+  - 41
+  - 53
+  to_spec: 440_gloaming.yaml
+  trial: ELOWEN
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Mothwell Baker
+  sprite: NPC 27
+  to: Gloaming Innkeeper
+  to_sprite: NPC 17
+  title: Bread for Gloaming
+  summary: Take the baker's bread to the Gloaming innkeeper.
+  offer:
+  - The Gloaming inn ran out of bread, and the travellers are hungry.
+  - Would you take this basket?
+  waiting: The Gloaming inn is just past Mothwell. They're waiting.
+  handoff: Bread from Mothwell! The travellers will be happy. Tell the baker thank you.
+  done: Delivered? Thank you. Here.
+  after: The innkeeper ordered twice as much next week.
+- id: ER_C17_7
+  kind: find
+  chapter: 17
+  giver_map: 852
+  giver_cell:
+  - 22
+  - 73
+  giver_spec: 852_the_throat.yaml
+  lost_map: 845
+  lost_cell:
+  - 20
+  - 24
+  lost_spec: 845_lightless_deep_b1f.yaml
+  trial: NADIR
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Throat Explorer
+  sprite: NPC 11
+  title: The Lost Journal
+  summary: Find the explorer's journal in the Lightless Deep.
+  offer:
+  - I dropped my journal in the Lightless Deep. Every map I've drawn is in it.
+  - Could you look for it?
+  waiting: Not found it? It's on the lower floor.
+  found: 'In the dark: a leather journal, its pages full of careful maps.'
+  done: My journal! Every map still there. Thank you.
+  after: I've finished mapping the Lightless Deep.
+- id: ER_C17_8
+  kind: type
+  chapter: 17
+  giver_map: 840
+  giver_cell:
+  - 68
+  - 29
+  giver_spec: 840_the_blindwater.yaml
+  type: GRASS
+  trial: ELOWEN
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Blindwater Gardener
+  sprite: NPC 15
+  title: Green in the Dark
+  summary: Show the gardener a Grass-type Pokémon.
+  offer:
+  - Nothing grows by the Blindwater. A Grass-type Pokémon might help.
+  - Have you one?
+  waiting: No Grass-type with you? Come back with one.
+  done: Look—moss! Something's growing. Thank you.
+  after: The moss is spreading. It's beautiful in the dark.
+- id: ER_C17_9
+  kind: fetch
+  chapter: 17
+  giver_map: 841
+  giver_cell:
+  - 55
+  - 32
+  giver_spec: 841_the_gloamwood_verge.yaml
+  item: ESCAPEROPE
+  qty: 4
+  trial: ELOWEN
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Gloamwood Spelunker
+  sprite: NPC 19
+  title: Lost in the Roots
+  summary: Bring the spelunker 4 Escape Ropes.
+  offer:
+  - I keep getting lost in the roots under the Gloamwood. I need Escape Ropes.
+  - Could you bring me four?
+  waiting: Still need those Escape Ropes. The mart sells them.
+  done: Four Escape Ropes. Now I can explore. Thank you.
+  after: I explored the deepest roots yesterday. Used two ropes.
+- id: ER_C18_1
+  kind: find
+  chapter: 18
+  giver_map: 870
+  giver_cell:
+  - 6
+  - 8
+  giver_spec: 870_thornwatch.yaml
+  lost_map: 460
+  lost_cell:
+  - 57
+  - 23
+  lost_spec: 460_wyrmrest.yaml
+  trial: ELOWEN
+  reward:
+    money: 2850
+    items:
+    - - EXPCANDYXL
+      - 3
+  giver: Thornwatch Sentry
+  sprite: NPC 26
+  title: The Lost Banner
+  summary: Find the sentry's banner in Wyrmrest.
+  offer:
+  - Our banner blew away in a storm and landed somewhere in Wyrmrest.
+  - Could you look for it?
+  waiting: Not found it? It's in Wyrmrest.
+  found: 'Snagged on a post: a torn green banner with a thorn crest.'
+  done: Our banner! Thornwatch thanks you.
+  after: The banner flies over Thornwatch again.
+- id: ER_C18_2
+  kind: type
+  chapter: 18
+  giver_map: 460
+  giver_cell:
+  - 68
+  - 5
+  giver_spec: 460_wyrmrest.yaml
+  type: GRASS
+  trial: ASHKAAR
+  reward:
+    money: 2850
+    items:
+    - - EXPCANDYXL
+      - 3
+  giver: Wyrmrest Gardener
+  sprite: NPC 06
+  title: Seeds for Wyrmrest
+  summary: Show the gardener a Grass-type Pokémon.
+  offer:
+  - Wyrmrest's soil is scorched. A Grass-type Pokémon could help me plant again.
+  - Have you one?
+  waiting: No Grass-type with you? Come back with one.
+  done: The seeds are sprouting! Thank you.
+  after: The garden's growing. Wyrmrest will be green again.
+- id: ER_C17_10
+  kind: show
+  chapter: 17
+  giver_map: 440
+  giver_cell:
+  - 8
+  - 17
+  giver_spec: 440_gloaming.yaml
+  species: GOREBYSS
+  trial: ELOWEN
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Gloaming Lacemaker
+  sprite: NPC 25
+  title: Pink as Gorebyss
+  summary: Show the lacemaker a Gorebyss.
+  offer:
+  - I'm dyeing lace for a wedding, and the bride wants it the exact pink of a Gorebyss.
+  - I've never seen one. Could you show me?
+  waiting: No Gorebyss yet? They live in deep water.
+  done: That pink! I can match it now. The bride will be thrilled. Thank you.
+  after: The wedding lace was perfect. The bride cried. Happy tears.

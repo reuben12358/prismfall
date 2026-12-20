@@ -167,3 +167,17 @@ events:
   intro: Hold it! Directorate survey clearance required past this shelf—step back or prove your rank!
   after: Noted. Survey suspended. Temporarily.
   story: reboot_ch1
+- type: event
+  name: ER lost ER_C01_8
+  at: [15, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C01_8) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C01_8_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands

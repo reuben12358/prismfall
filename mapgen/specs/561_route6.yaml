@@ -843,3 +843,18 @@ events:
     move: fixed
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Gullcry Rescuer
+  at: [13, 84]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C03_8)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: errands

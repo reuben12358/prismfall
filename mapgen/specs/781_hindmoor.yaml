@@ -589,4 +589,48 @@ events:
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
+- type: event
+  name: ER Hindmoor Ranger
+  at: [35, 35]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C14_7)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: errands
+- type: event
+  name: ER Hindmoor Shepherd
+  at: [39, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C14_9)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: errands
+- type: event
+  name: ER Hindmoor Patrol Ranger
+  at: [43, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C14_14) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C14_14_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: down}
+  story: errands
 raw: data/raw/781.npy

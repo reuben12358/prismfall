@@ -434,4 +434,19 @@ events:
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
+- type: event
+  name: ER Anchorhold Trader
+  at: [8, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C11_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: errands
 raw: data/raw/730.npy

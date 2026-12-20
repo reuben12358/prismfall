@@ -266,3 +266,18 @@ events:
     graphic: {sprite: NPC 09, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Rimewood Fortune-Teller
+  at: [17, 4]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C03_7)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 01, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: errands

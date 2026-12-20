@@ -1669,3 +1669,18 @@ events:
     graphic: {sprite: NPC 27, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Market Fishmonger
+  at: [26, 37]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C01_12)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 29, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: errands

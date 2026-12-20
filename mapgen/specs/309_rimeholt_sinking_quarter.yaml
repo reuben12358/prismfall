@@ -1503,3 +1503,33 @@ events:
     graphic: {sprite: NPC 18, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Sinking Quarter Scholar
+  at: [6, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C10_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: errands
+- type: event
+  name: ER Sinking Quarter Sailor
+  at: [18, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C10_9)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 29, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: errands

@@ -895,3 +895,48 @@ events:
     graphic: {sprite: NPC 22, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Salt-Rake Morwen
+  at: [45, 62]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C02_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 04, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: errands
+- type: event
+  name: ER Grey Saltings Trader
+  at: [24, 53]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C02_6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: errands
+- type: event
+  name: ER Salt-Boiler
+  at: [46, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C02_9)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: errands

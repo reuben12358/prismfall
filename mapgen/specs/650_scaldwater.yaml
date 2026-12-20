@@ -569,4 +569,33 @@ events:
     graphic: {sprite: NPC 25, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Scaldwater Bath-Keeper
+  at: [24, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C07_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 01, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: errands
+- type: event
+  name: ER Scaldwater Traveller
+  at: [16, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C07_6) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C07_6_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: down}
+  story: errands
 raw: data/raw/650.npy

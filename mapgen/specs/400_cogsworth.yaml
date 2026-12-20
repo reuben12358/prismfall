@@ -1699,4 +1699,64 @@ events:
     graphic: {sprite: NPC 12, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Cogsworth Clockmaker
+  at: [75, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C15_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: errands
+- type: event
+  name: ER Cogsworth Pigeon-Keeper
+  at: [25, 37]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C15_5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: errands
+- type: event
+  name: ER Cogsworth Engineer
+  at: [21, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C15_8)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: errands
+- type: event
+  name: ER Cogsworth Smith
+  at: [23, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C15_10)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 08, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: errands
 raw: data/raw/400.npy

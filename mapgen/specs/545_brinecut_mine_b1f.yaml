@@ -55,8 +55,7 @@ events:
         - tone: [0, 0, 0, 0, 20]
         - switch: [520, true]
         - The glowing brine sinks away down the sump. A ridge of white salt rises out of the lake, all the way to the islet.
-        else: ['You lean on the wheel. It spins free: the counterweight lever above is up.', 'Painted on the frame: CART ON THE LADDER LINE BEFORE PUMPING.
-            B.']
+        else: ['You lean on the wheel. It spins free: the counterweight lever above is up.', 'Painted on the frame: CART ON THE LADDER LINE BEFORE PUMPING. B.']
 - type: trainer
   at: [27, 25]
   sight: 4
@@ -291,3 +290,31 @@ events:
   - {}
   - cond: {switch: 520}
     graphic: {tile: 23662}
+- type: event
+  name: ER lost ER_C02_2
+  at: [9, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C02_2) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C02_2_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands
+- type: event
+  name: ER lost ER_C02_7
+  at: [9, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C02_7) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C02_7_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands

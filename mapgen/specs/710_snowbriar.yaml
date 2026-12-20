@@ -419,4 +419,18 @@ events:
     graphic: {sprite: NPC 18, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER lost ER_C10_4
+  at: [61, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C10_4) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C10_4_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands
 raw: data/raw/710.npy

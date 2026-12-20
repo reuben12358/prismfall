@@ -344,4 +344,19 @@ events:
     cond:
       var: [STORY_CHAPTER, 11]
   story: puzzle_boxes
+- type: event
+  name: ER Skybridge Courier
+  at: [29, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C11_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: errands
 raw: data/raw/324.npy

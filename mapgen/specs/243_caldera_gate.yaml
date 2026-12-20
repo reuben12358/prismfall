@@ -517,3 +517,32 @@ events:
     graphic: {sprite: NPC 18, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Caldera Gate Guard
+  at: [4, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C07_1) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C07_1_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: down}
+  story: errands
+- type: event
+  name: ER Caldera Gate Clerk
+  at: [5, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C07_6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 01, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: errands

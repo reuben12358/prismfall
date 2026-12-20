@@ -1686,6 +1686,63 @@ end
 check("event Pokemon wave 2 (#{ew[:n]}: #{ew[:kinds].inspect}): each builds, inside its floor and the Warden gates, once on its map " \
       "from its chapter; a trade takes only its species, once", ew[:n] >= 141 && ew[:probs].empty?, ew[:probs].first(6).join("; "))
 
+# ---- 2026-12-20: the errands (Trials 128/160 from design/content/errands.yaml; story_zzz_errands.py). Each one played
+# from its giver with that chapter's badges: offered, accepted, refused while the ask is unmet, done once it is met (the
+# item taken, the delivery made, the lost thing found), paid, and on its maps from its chapter.
+er = begin
+  tr = Prismfall::Trials
+  errs = YAML.load_file(File.join(__dir__, "..", "..", "design", "content", "errands.yaml"))["errands"]
+  msg0 = method(:pbMessage)
+  Object.send(:define_method, :pbMessage) { |_m, cmds = nil, *_r, &_b| cmds ? 0 : 0 }
+  party0 = $player.party.dup; badges0 = $player.badges.dup; money0 = $player.money
+  probs = []; done = 0; specs = {}
+  by_type = {}
+  GameData::Species.each_species { |sp| sp.types.each { |t| by_type[t] ||= sp.species } }
+  errs.each do |w|
+    q = w["id"].to_sym
+    next probs << "#{q}: not a quest" if !tr.get(q)
+    $player.badges = Array.new(18) { |i| i < w["chapter"] - 1 }
+    $game_variables[102] = w["chapter"]; $game_switches[195] = true
+    $player.party = [Pokemon.new(w["type"] == "NORMAL" || w["species"] == "MUNCHLAX" ? :MAGIKARP : :MUNCHLAX, 30)]   # meets no ask
+    $bag.remove(w["item"].to_sym, 999) if w["item"]
+    next probs << "#{q}: #{tr.state(q)} in Chapter #{w['chapter']}" if tr.state(q) != :available
+    pf_trial_talk(q)
+    next probs << "#{q}: not accepted" if !tr.active?(q)
+    pf_trial_talk(q)
+    next probs << "#{q}: done before the ask was met" if tr.done?(q)
+    case w["kind"]
+    when "fetch" then $bag.add(w["item"].to_sym, w["qty"])
+    when "show" then $player.party << Pokemon.new(w["species"].to_sym, 30)
+    when "type" then $player.party << Pokemon.new(by_type[w["type"].to_sym], 30)
+    when "deliver" then pf_trial_talk(:"#{q}_TO")
+    when "find" then pf_trial_talk(:"#{q}_LOST")
+    end
+    m0 = $player.money
+    pf_trial_talk(q)
+    next probs << "#{q}: not done after the ask was met (step #{tr.step(q).inspect})" if !tr.done?(q)
+    probs << "#{q}: #{w['item']} not taken" if w["kind"] == "fetch" && $bag.quantity(w["item"].to_sym) != 0
+    probs << "#{q}: paid #{$player.money - m0}" if $player.money - m0 != w["reward"]["money"]
+    done += 1
+    { "giver" => [w["giver_map"], w["giver_spec"], "ER #{w['giver']}"], "to" => [w["to_map"], w["to_spec"], "ER #{w['to']}"],
+      "lost" => [w["lost_map"], w["lost_spec"], "ER lost #{q}"] }.each do |k, (mid, spec, nm)|
+      next if !mid
+      f = File.join(__dir__, "..", "..", "mapgen", "specs", spec)
+      specs[f] ||= YAML.load_stream(File.read(f)).select { |x| x.is_a?(Hash) }
+      doc = specs[f].find { |x| x["id"] == mid }
+      n = (doc && doc["events"] || []).count { |e| e["name"] == nm && e.to_s.include?(q.to_s) }
+      probs << "#{q}: #{n} '#{nm}' events on map #{mid}" if n != 1
+    end
+  end
+  Object.send(:define_method, :pbMessage, msg0)
+  $player.party = party0; $player.badges = badges0; $player.money = money0
+  { :n => errs.length, :done => done, :kinds => errs.map { |w| w["kind"] }.tally, :probs => probs }
+rescue StandardError => e
+  Object.send(:define_method, :pbMessage, msg0) if msg0
+  { :n => 0, :done => 0, :probs => ["#{e.class}: #{e.message} #{e.backtrace.first(3).join(' | ')}"] }
+end
+check("the errands (#{er[:n]}: #{er[:kinds].inspect}): each offered in its chapter, refused until its ask is met, then done and paid; " \
+      "its people and lost things on their maps", er[:n] >= 123 && er[:done] == er[:n] && er[:probs].empty?, er[:probs].first(6).join("; "))
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

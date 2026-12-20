@@ -691,4 +691,19 @@ events:
     graphic: {sprite: NPC 01, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Mothwell Baker
+  at: [32, 53]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C17_6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: errands
 raw: data/raw/850.npy

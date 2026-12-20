@@ -443,3 +443,33 @@ events:
     graphic: {sprite: NPC 22, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Copperdune Collector
+  at: [32, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C05_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: errands
+- type: event
+  name: ER Copperdune Miner
+  at: [19, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C05_6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: errands

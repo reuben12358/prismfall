@@ -270,3 +270,18 @@ events:
     graphic: {sprite: NPC 05, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: ER Sandgate Guard
+  at: [32, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C05_4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: errands

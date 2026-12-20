@@ -413,4 +413,18 @@ events:
   to: {map: 704, x: 32, y: 61, dir: up}
   se: Door enter
   story: door_fixes
+- type: event
+  name: ER lost ER_C10_9
+  at: [6, 91]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C10_9) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C10_9_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands
 raw: data/raw/701.npy

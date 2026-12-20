@@ -40,150 +40,128 @@ tileset: 56
 events:
 - type: sign
   name: Door plate
-  at:
-  - 7
-  - 9
+  at: [7, 9]
   post: false
   text: SUBSIDING DWELLING. The doorframe leans two inches to the east — wedged open with sandstone shims.
   fixed: true
 - type: sign
   name: Door plate
-  at:
-  - 29
-  - 10
+  at: [29, 10]
   post: false
   text: WATER-CARRIER'S SHED. Empty canvas buckets stacked dry against the lime-stained wall.
   fixed: true
 - type: warp
   name: Up to Terrace Bazaar
-  at:
-  - 4
-  - 13
-  to:
-    map: 200
-    x: 41
-    y: 37
-    dir: up
+  at: [4, 13]
+  to: {map: 200, x: 41, y: 37, dir: up}
   se: Door exit
   fixed: true
 - type: sign
   name: Sinkwells Caution Sign
-  at:
-  - 16
-  - 6
+  at: [16, 6]
   post: false
-  text: 'DUNEHOLT — THE SINKWELLS. Caution: subsiding limestone ledges. Keep to the shored stairs! ↑ Aquifer Quarter · ← Shaft
-    to Terrace Bazaar.'
+  text: 'DUNEHOLT — THE SINKWELLS. Caution: subsiding limestone ledges. Keep to the shored stairs! ↑ Aquifer Quarter · ← Shaft to Terrace Bazaar.'
   fixed: true
 - type: event
   name: Sinkwells Woman
-  at:
-  - 10
-  - 10
+  at: [10, 10]
   pages:
-  - graphic:
-      sprite: NPC 23
-      dir: down
+  - graphic: {sprite: NPC 23, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Sinkwells Woman: Our well went in last month.'
-    - 'Sinkwells Woman: The whole street went down two feet in a night. We''re the lucky ones; we''re still above it.'
+    commands: ['Sinkwells Woman: Our well went in last month.', 'Sinkwells Woman: The whole street went down two feet in a night. We''re the lucky ones; we''re still
+        above it.']
   fixed: true
 - type: event
   name: Water-carrier
-  at:
-  - 19
-  - 18
+  at: [19, 18]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: right
+  - graphic: {sprite: NPC 25, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Water-carrier: Something in the Sinkfield''s been taking our Pokémon off the carrying-sledges.'
-    - 'Water-carrier: Something flat. It grins.'
+    commands: ['Water-carrier: Something in the Sinkfield''s been taking our Pokémon off the carrying-sledges.', 'Water-carrier: Something flat. It grins.']
   fixed: true
 - type: event
   name: Well-Shoring Mason
-  at:
-  - 26
-  - 11
+  at: [26, 11]
   pages:
-  - graphic:
-      sprite: trainer_HIKER
-      dir: down
+  - graphic: {sprite: trainer_HIKER, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Bracing the limestone lip with caravan timber while we still have rock left to brace.
-    - When Meridian's deep-works pull the aquifer down, everything under the Sinkwells goes hollow.
+    commands: [Bracing the limestone lip with caravan timber while we still have rock left to brace., 'When Meridian''s deep-works pull the aquifer down, everything
+        under the Sinkwells goes hollow.']
   fixed: true
 - type: event
   name: Sinkwells Kid
-  at:
-  - 6
-  - 19
+  at: [6, 19]
   pages:
-  - graphic:
-      sprite: NPC 05
-      dir: up
+  - graphic: {sprite: NPC 05, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - Drop a pebble down the dry well and count to six before it splashes!
-    - Last spring it only took three!
+    commands: [Drop a pebble down the dry well and count to six before it splashes!, Last spring it only took three!]
   fixed: true
 - type: item
-  at:
-  - 13
-  - 21
+  at: [13, 21]
   item: ESCAPEROPE
   fixed: true
 - type: item
-  at:
-  - 27
-  - 20
+  at: [27, 20]
   item: TELLURICSEED
   fixed: true
 - type: item
-  at:
-  - 23
-  - 17
+  at: [23, 17]
   item: SOFTSAND
   hidden: true
   name: HiddenItem (sinkwell rim)
   fixed: true
 - type: event
   name: Dry Sinkwell West (Ch14)
-  at:
-  - 15
-  - 19
+  at: [15, 19]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
+      var: [109, 1]
     trigger: action
-    commands:
-    - (Bone-dry down to the cracked limestone bed. Only a month ago this shaft still drew clear water.)
+    commands: [(Bone-dry down to the cracked limestone bed. Only a month ago this shaft still drew clear water.)]
   fixed: true
 - type: event
   name: Dry Sinkwell East (Ch14)
-  at:
-  - 24
-  - 19
+  at: [24, 19]
   pages:
   - trigger: action
     commands: []
   - cond:
-      var:
-      - 109
-      - 1
+      var: [109, 1]
     trigger: action
-    commands:
-    - (Another sinkwell gone completely dry since Chapter 6 — a chalk tally on the lip marks the last wet day.)
+    commands: [(Another sinkwell gone completely dry since Chapter 6 — a chalk tally on the lip marks the last wet day.)]
   fixed: true
+- type: event
+  name: ER Sinkwell Medic
+  at: [37, 4]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C05_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 23, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: errands
+- type: event
+  name: ER lost ER_C05_4
+  at: [23, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C05_4) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C05_4_LOST)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+  story: errands
