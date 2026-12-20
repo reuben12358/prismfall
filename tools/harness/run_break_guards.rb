@@ -1148,8 +1148,10 @@ rescue StandardError => e
   { :err => "#{e.class}: #{e.message} #{e.backtrace.first(2).join(' | ')}" }
 end
 check("the Ledger on a reboot save lists the reboot's game overs (#{(lg[:rb_ids] || []).length}: its choices, its fights, the world's) and its four endings",
-      lg[:err].nil? && lg[:rb_ids].length == 16 && lg[:rb_ids].include?(:GO_RB_FOUND_WANTING) && lg[:rb_ids].include?(:GO_SINKFIELD) &&
-        !lg[:rb_ids].include?(:GO_INTO_THE_LINE) && lg[:rb_end].length == 4 && lg[:prog][1] == 16,
+      # 16, and Gemini's six choice game overs for Acts I-III (2026-12-20, Core 053)
+      lg[:err].nil? && lg[:rb_ids].length == 22 && lg[:rb_ids].include?(:GO_RB_FOUND_WANTING) && lg[:rb_ids].include?(:GO_SINKFIELD) &&
+        %i[GO_RB_SHRINE_SURRENDER GO_RB_VAULT_ALONE GO_RB_ASHMARCH_SIGN GO_RB_BRIDGE_LEAP GO_RB_ICE_FALL GO_RB_ORIN_COMPACT].all? { |g| lg[:rb_ids].include?(g) } &&
+        !lg[:rb_ids].include?(:GO_INTO_THE_LINE) && lg[:rb_end].length == 4 && lg[:prog][1] == 22,
       lg[:err] || [lg[:rb_ids].length, lg[:rb_end], lg[:prog]].inspect)
 check("  an old-story save lists what it always did, and the old Ruin Route's count has not moved",
       lg[:err].nil? && lg[:old_ids].none? { |id| id.to_s.start_with?("GO_RB_") } && lg[:old_ids].include?(:GO_INTO_THE_LINE) &&
