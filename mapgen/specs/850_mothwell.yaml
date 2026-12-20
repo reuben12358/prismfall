@@ -604,4 +604,91 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
+- type: event
+  name: EW Mothwell Boatman
+  at: [65, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Mothwell Boatman: This Finizen pulled me out of the water when I fell off my boat. It''s a hero. A small one.'
+    - 'Mothwell Boatman: It wants to be a bigger hero. Will you help it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C17_GIFT_1)
+          then:
+          - 'Mothwell Boatman: Let it swim with you. It''ll surprise you.'
+          - selfswitch: [A, true]
+      - ['Mothwell Boatman: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  - commands: ['Mothwell Boatman: I don''t fall off my boat any more. Not much.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Mothwell Shellfish Seller
+  at: [46, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Mothwell Shellfish Seller: This Shellder kept clamping onto my fingers. Now it won''t let go of the counter.'
+    - 'Mothwell Shellfish Seller: It needs a Trainer. Please. I need my counter back.'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C17_GIFT_3)
+          then:
+          - 'Mothwell Shellfish Seller: Keep your fingers clear. I mean it.'
+          - selfswitch: [A, true]
+      - ['Mothwell Shellfish Seller: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  - commands: ['Mothwell Shellfish Seller: I''ve got my counter back. And all my fingers.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Mothwell Gardener
+  at: [24, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Mothwell Gardener: My Bunnelby digs up every plant I put in. A Scatterbug would at least pollinate them.'
+    - 'Mothwell Gardener: Trade me a Scatterbug for Bunnelby?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C17_TRADE_2)
+          then:
+          - 'Mothwell Gardener: Bunnelby''s yours. Let it dig somewhere else.'
+          - selfswitch: [A, true]
+      - ['Mothwell Gardener: Then my garden keeps getting dug up.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 01, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  - commands: ['Mothwell Gardener: Scatterbug pollinates everything. My garden''s never been better.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 01, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/850.npy

@@ -271,4 +271,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 6]
   story: puzzle_boxes
+- type: event
+  name: EW static FLYGON
+  at: [50, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/FLYGON}
+    - A Flygon is resting on the top of the Kneeling Stones, wings humming softly. It hasn't seen you yet.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C06_STATIC_2))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/FLYGON, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/632.npy

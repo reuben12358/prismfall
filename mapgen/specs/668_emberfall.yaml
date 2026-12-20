@@ -155,4 +155,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
+- type: event
+  name: EW static CAMERUPT
+  at: [27, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/CAMERUPT}
+    - A Camerupt is dozing in a hollow of warm ash, smoke rising from its humps.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C08_STATIC_5))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/CAMERUPT, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/668.npy

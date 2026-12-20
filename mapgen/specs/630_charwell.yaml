@@ -377,4 +377,62 @@ events:
     cond:
       var: [STORY_CHAPTER, 6]
   story: puzzle_boxes
+- type: event
+  name: EW Charwell Cook
+  at: [47, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Charwell Cook: This Farfetch''d keeps bringing me leeks. I didn''t ask. I don''t cook with leeks.'
+    - 'Charwell Cook: It''s proud of them, though. Take it to someone who''ll appreciate it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C06_GIFT_1)
+          then:
+          - 'Charwell Cook: Praise its leek. It matters to it.'
+          - selfswitch: [A, true]
+      - ['Charwell Cook: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 07, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+  - commands: ['Charwell Cook: No more leeks. My soups are worse for it.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 07, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Charwell Herbwife
+  at: [67, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Charwell Herbwife: My Minccino sweeps my whole hut every morning. Wonderful, but it sweeps my herbs away too.'
+    - 'Charwell Herbwife: A Petilil would grow herbs instead. Trade me one?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C06_TRADE_2)
+          then:
+          - 'Charwell Herbwife: Minccino''s yours. Your floors will be spotless.'
+          - selfswitch: [A, true]
+      - ['Charwell Herbwife: Then I''ll keep finding herbs in the dustpan.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+  - commands: ['Charwell Herbwife: Petilil grows my herbs better than I ever could.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/630.npy

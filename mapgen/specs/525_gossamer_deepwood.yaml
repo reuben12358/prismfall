@@ -228,3 +228,31 @@ events:
   pages:
   - trigger: action
     commands: ['RANGERS'' LOG. Glass at the Moth Tree: none. Glass at the camp: none. Glass at the Hollow: ringing. Do not touch the crystal silk.']
+- type: event
+  name: EW static LEDIAN
+  at: [19, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/LEDIAN}
+    - A Ledian is drifting between the deepwood trunks, glowing faintly. It circles you once, curious.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C03_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/LEDIAN, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

@@ -1344,3 +1344,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
+- type: event
+  name: EW Forge Apprentice
+  at: [14, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Forge Apprentice: My Vanillite keeps melting in the forge heat. It''s miserable and dripping.'
+    - 'Forge Apprentice: A Passimian would help me carry ore instead. Trade me one for Vanillite?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C07_TRADE_3)
+          then:
+          - 'Forge Apprentice: Vanillite''s yours. Take it somewhere cold, please.'
+          - selfswitch: [A, true]
+      - ['Forge Apprentice: Then poor Vanillite keeps dripping.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  - commands: ['Forge Apprentice: Passimian carries twice what I can.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond: {self: A}
+  story: event_wave

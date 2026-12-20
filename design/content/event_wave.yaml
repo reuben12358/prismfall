@@ -1,0 +1,2155 @@
+# Event Pokemon, wave 2 (tools/content/plan_events.py fills species, map and cell; the lines are written here).
+# Lines marked by Claude for Gemini to voice. kind: gift | static | trade | egg. A gift or egg giver says intro, then
+# offers; taken when handed over, after on later talks. A static shows look and fights. A trader says ask, then
+# done after the trade, after on later talks, and refuse when you say no.
+events:
+- id: EW_C01_GIFT_1
+  kind: gift
+  chapter: 1
+  map: 140
+  spec: 140_saltmere.yaml
+  cell:
+  - 15
+  - 53
+  species: BIDOOF
+  name: Net-Mender
+  sprite: NPC 06
+  intro:
+  - This Bidoof's been chewing my mending twine since spring. Gnaws it into neat little stubs, mind—it's tidy about it.
+  - A traveller could use a lad who builds things out of nothing. Take him off my nets?
+  taken: Mind your tent pegs. He'll have them whittled into a dam by morning.
+  after: Nets have held all week. Quiet, though. I keep finding twine stubs I forgot to miss.
+- id: EW_C01_GIFT_2
+  kind: gift
+  chapter: 1
+  map: 147
+  spec: 147_saltmere_oldtown.yaml
+  cell:
+  - 54
+  - 20
+  species: BUNEARY
+  name: Lamplighter
+  sprite: NPC 13
+  intro:
+  - Every evening I light the Old Town lamps, and every evening this Buneary hops ahead and sniffs each one first.
+  - She's after a longer road than mine. Will you take her?
+  taken: She'll curl her ears up when she's happy. Watch for it.
+  after: The lamps still get sniffed. Just by the cats now.
+- id: EW_C01_GIFT_3
+  kind: gift
+  chapter: 1
+  map: 146
+  spec: 146_saltmere_harbour.yaml
+  cell:
+  - 75
+  - 6
+  species: CASTFORM
+  name: Harbour Forecaster
+  sprite: NPC 17
+  intro:
+  - My Castform turns into a raindrop an hour before the squalls hit. Better than any barometer on the breakwater.
+  - Saltmere's weather is too dull for it. It wants storms. Take it somewhere with real weather.
+  taken: Watch its face before you sail. If it goes grey, stay in port.
+  after: I'm back to tapping glass tubes. They're never as cheerful about it.
+- id: EW_C01_GIFT_4
+  kind: gift
+  chapter: 1
+  map: 100
+  spec: 100_ferrows_landing.yaml
+  cell:
+  - 17
+  - 10
+  species: DUNSPARCE
+  name: Ferry Porter
+  sprite: NPC 05
+  intro:
+  - This Dunsparce came over on the last ferry in a crate of turnips. Nobody's claimed it, and it's eaten half the turnips.
+  - It's harmless, just stubborn. Will you give it a proper home?
+  taken: It digs when it's bored. Keep it busy.
+  after: The turnip crates come in whole now. I almost miss the bite marks.
+- id: EW_C01_GIFT_5
+  kind: gift
+  chapter: 1
+  map: 147
+  spec: 147_saltmere_oldtown.yaml
+  cell:
+  - 51
+  - 43
+  species: FIDOUGH
+  name: Baker
+  sprite: NPC 08
+  intro:
+  - This Fidough rolls itself into my proving trays when I'm not looking. I've sold it twice by accident.
+  - It needs a Trainer before it ends up in somebody's oven. Would you?
+  taken: Keep it warm and it'll keep you company. That's all a dough wants.
+  after: The loaves rise on their own now. Less barking, too.
+- id: EW_C01_STATIC_1
+  kind: static
+  chapter: 1
+  map: 521
+  spec: 521_windfall_row.yaml
+  cell:
+  - 9
+  - 57
+  species: KRICKETUNE
+  name: ''
+  sprite: Followers/KRICKETUNE
+  look: A Kricketune is playing a slow, scraping tune in the long grass. It stops when it sees you, and starts again louder.
+- id: EW_C01_STATIC_2
+  kind: static
+  chapter: 1
+  map: 528
+  spec: 528_marram_down.yaml
+  cell:
+  - 79
+  - 35
+  species: ARIADOS
+  name: ''
+  sprite: Followers/ARIADOS
+  look: An Ariados hangs in a web strung between two marram tussocks, perfectly still, watching you with all six eyes.
+- id: EW_C01_STATIC_3
+  kind: static
+  chapter: 1
+  map: 527
+  spec: 527_lacecliff_walk.yaml
+  cell:
+  - 119
+  - 29
+  species: BEEDRILL
+  name: ''
+  sprite: Followers/BEEDRILL
+  look: A Beedrill hovers over the cliff path, buzzing hard. It has picked this stretch of the walk as its own.
+- id: EW_C01_TRADE_1
+  kind: trade
+  chapter: 1
+  map: 100
+  spec: 100_ferrows_landing.yaml
+  cell:
+  - 45
+  - 9
+  species: GLAMEOW
+  wants: ILLUMISE
+  name: Dockside Busker
+  sprite: NPC 09
+  ask:
+  - My Glameow keeps scratching the strings of my lute. I'd rather have an Illumise—it'd dance to the music instead of attacking it.
+  - Got an Illumise? I'll trade you my Glameow for it.
+  done: Look at her dance! Your Glameow's all yours. She bites when she's bored—don't let her get bored.
+  after: Every song has a light show now. Business is up.
+  refuse: Fair enough. My lute's got a few strings left.
+- id: EW_C01_TRADE_2
+  kind: trade
+  chapter: 1
+  map: 140
+  spec: 140_saltmere.yaml
+  cell:
+  - 79
+  - 46
+  species: LECHONK
+  wants: SPINARAK
+  name: Market Grocer
+  sprite: NPC 17
+  ask:
+  - My Lechonk eats more stock than it guards. A Spinarak, though—a Spinarak would keep the moths off the flour sacks.
+  - Bring me a Spinarak and Lechonk's yours. It's a very good pig. It just has no restraint.
+  done: There. Lechonk's yours. Don't leave apples out.
+  after: Not a moth on the sacks. Not one.
+  refuse: Pity. The moths thank you.
+- id: EW_C01_EGG_1
+  kind: egg
+  chapter: 1
+  map: 146
+  spec: 146_saltmere_harbour.yaml
+  cell:
+  - 78
+  - 6
+  species: LILLIPUP
+  name: Harbour Kennel Hand
+  sprite: NPC 25
+  intro:
+  - The harbour's Herdier pair have had an Egg. A Lillipup Egg, we reckon.
+  - We can't take another pup. Would you carry the Egg until it hatches?
+  taken: Keep it walking. Eggs hatch for Trainers who keep moving.
+  after: The kennel's full enough. Thank you for taking the little one.
+- id: EW_C01_EGG_2
+  kind: egg
+  chapter: 1
+  map: 140
+  spec: 140_saltmere.yaml
+  cell:
+  - 71
+  - 21
+  species: MEOWTH
+  name: Coin-Counter
+  sprite: NPC 27
+  intro:
+  - A Meowth left this Egg on my counting table last night. Then it took three coins and ran.
+  - I don't want a coin thief raised under my roof. You have it.
+  taken: If it starts collecting shiny things, that's not my fault.
+  after: My coins stay where I count them now.
+- id: EW_C02_GIFT_1
+  kind: gift
+  chapter: 2
+  map: 120
+  spec: 120_briarwick.yaml
+  cell:
+  - 32
+  - 29
+  species: MAWILE
+  name: Weaver
+  sprite: NPC 15
+  intro:
+  - This Mawile got into the loom-house and wove its jaws into the warp threads. Took us an hour to free it.
+  - It looks sweet from the front. It is not sweet from the back. Will you take it?
+  taken: Keep it away from looms. And sleeves.
+  after: The cloth comes off the frames whole now. Mostly.
+- id: EW_C02_GIFT_2
+  kind: gift
+  chapter: 2
+  map: 120
+  spec: 120_briarwick.yaml
+  cell:
+  - 20
+  - 44
+  species: MILCERY
+  name: Confectioner
+  sprite: NPC 20
+  intro:
+  - This Milcery drifted in with the scent of sugar and refuses to leave. It smells like cream and it knows it.
+  - I can't sell sweets with it sitting on them. Take it somewhere it can grow up?
+  taken: Give it a spin now and then. They like to twirl.
+  after: My shop smells like sugar again, not like Milcery.
+- id: EW_C02_GIFT_3
+  kind: gift
+  chapter: 2
+  map: 120
+  spec: 120_briarwick.yaml
+  cell:
+  - 61
+  - 15
+  species: PATRAT
+  name: Night Watchman
+  sprite: NPC 13
+  intro:
+  - This Patrat stands sentry with me every night. Spots a fox at forty yards, never once fallen asleep.
+  - I'm retiring. It isn't. Take it on your rounds?
+  taken: It'll warn you before anything comes near. Trust it.
+  after: I sleep at night now. Patrat would be disgusted.
+- id: EW_C02_GIFT_4
+  kind: gift
+  chapter: 2
+  map: 541
+  spec: 541_grey_saltings.yaml
+  cell:
+  - 59
+  - 15
+  species: RATTATA
+  name: Salt-Rake
+  sprite: NPC 17
+  intro:
+  - The Rattata on these saltings are tough little things. This one's been living in my rake-shed since winter.
+  - It's too clever to stay a shed rat. Take it.
+  taken: It'll bite anything that bites you. Good lad.
+  after: The shed's tidier. I'll not say quieter.
+- id: EW_C02_GIFT_5
+  kind: gift
+  chapter: 2
+  map: 552
+  spec: 552_dyers_ford.yaml
+  cell:
+  - 34
+  - 12
+  species: RELLOR
+  name: Dye-Ford Washer
+  sprite: NPC 22
+  intro:
+  - This Rellor keeps rolling indigo mud into balls and leaving them on my drying cloths.
+  - It's patient work, rolling mud. It wants a bigger ball to push. Take it on your road?
+  taken: Let it roll. One day it'll roll something far bigger than mud.
+  after: Clean cloths at last. And not one mud ball.
+- id: EW_C02_GIFT_6
+  kind: gift
+  chapter: 2
+  map: 540
+  spec: 540_thistledown_lea.yaml
+  cell:
+  - 107
+  - 38
+  species: SENTRET
+  name: Shepherd
+  sprite: NPC 25
+  intro:
+  - My Sentret keeps lookout on my tail—sorry, on its own tail—while the flock grazes. Sharp eyes.
+  - The flock's gone to market. Sentret's got nothing to watch. Would you take it?
+  taken: It'll stand on that tail and look out for you. Every time.
+  after: No lookout now. The sheep are very smug about it.
+- id: EW_C02_GIFT_7
+  kind: gift
+  chapter: 2
+  map: 540
+  spec: 540_thistledown_lea.yaml
+  cell:
+  - 28
+  - 6
+  species: SHROODLE
+  name: Herbalist
+  sprite: NPC 22
+  intro:
+  - This Shroodle got into my poisons and painted my whole hut purple. Then it painted itself.
+  - It's bright and clever and a menace. Please take it away from my medicines.
+  taken: Don't let it near your bag. Seriously.
+  after: The hut's still purple. I've decided I like it.
+- id: EW_C02_STATIC_1
+  kind: static
+  chapter: 2
+  map: 529
+  spec: 529_tessa_woodland_shrine.yaml
+  cell:
+  - 25
+  - 21
+  species: BIBAREL
+  name: ''
+  sprite: Followers/BIBAREL
+  look: A Bibarel is building a dam across the shrine's trickle of a stream, very seriously, one twig at a time.
+- id: EW_C02_STATIC_2
+  kind: static
+  chapter: 2
+  map: 546
+  spec: 546_thistledown_manor.yaml
+  cell:
+  - 27
+  - 16
+  species: DELCATTY
+  name: ''
+  sprite: Followers/DELCATTY
+  look: A Delcatty is curled on a dusty armchair in the abandoned hall, as if the manor still belonged to it.
+- id: EW_C02_STATIC_3
+  kind: static
+  chapter: 2
+  map: 544
+  spec: 544_brinecut_mine.yaml
+  cell:
+  - 28
+  - 11
+  species: FURRET
+  name: ''
+  sprite: Followers/FURRET
+  look: A Furret is wound around an old mine-cart, asleep. Its tail twitches when your footsteps echo.
+- id: EW_C02_STATIC_4
+  kind: static
+  chapter: 2
+  map: 524
+  spec: 524_gossamer_wood.yaml
+  cell:
+  - 63
+  - 47
+  species: GIRAFARIG
+  name: ''
+  sprite: Followers/GIRAFARIG
+  look: A Girafarig is browsing the high leaves of the Gossamer. Its tail turns to look at you before its head does.
+- id: EW_C02_TRADE_1
+  kind: trade
+  chapter: 2
+  map: 541
+  spec: 541_grey_saltings.yaml
+  cell:
+  - 38
+  - 41
+  species: SKWOVET
+  wants: PHANTUMP
+  name: Saltings Forager
+  sprite: NPC 26
+  ask:
+  - My Skwovet hoards every berry I pick before I can sell any. A Phantump would be quieter company in the fog.
+  - Have you a Phantump? I'd trade Skwovet for it.
+  done: Skwovet's yours. Check your pockets now and then. Berries go missing.
+  after: Phantump keeps me company in the fog. Very quiet. Very nice.
+  refuse: No matter. I'll keep losing berries.
+- id: EW_C02_TRADE_2
+  kind: trade
+  chapter: 2
+  map: 552
+  spec: 552_dyers_ford.yaml
+  cell:
+  - 49
+  - 64
+  species: SPINDA
+  wants: CATERPIE
+  name: Ford Painter
+  sprite: NPC 02
+  ask:
+  - My Spinda's spots are the reason I started painting. I've painted it a hundred times. Now I want to paint a Caterpie.
+  - Bring me a Caterpie and Spinda's yours. No two Spinda are the same, you know—this one's unique.
+  done: Look after Spinda. It doesn't walk straight, but it gets where it's going.
+  after: I've painted Caterpie forty times now. Spinda was harder.
+  refuse: Another time. Spinda will wobble about until then.
+- id: EW_C02_TRADE_3
+  kind: trade
+  chapter: 2
+  map: 541
+  spec: 541_grey_saltings.yaml
+  cell:
+  - 19
+  - 58
+  species: WOOLOO
+  wants: DODUO
+  name: Wool-Carder
+  sprite: NPC 22
+  ask:
+  - My Wooloo makes the softest wool on the saltings, but she won't sit still for the shears.
+  - A Doduo, now—two heads to keep watch while I card. Trade me a Doduo for Wooloo?
+  done: Wooloo's yours. Shear her in spring and she'll thank you.
+  after: Doduo keeps an eye out both ways. Very handy.
+  refuse: That's all right. Wooloo and I will keep wrestling.
+- id: EW_C02_EGG_1
+  kind: egg
+  chapter: 2
+  map: 540
+  spec: 540_thistledown_lea.yaml
+  cell:
+  - 74
+  - 24
+  species: YUNGOOS
+  name: Ranger
+  sprite: NPC 05
+  intro:
+  - We pulled this Egg out of a Yungoos burrow the floods ruined. The mother didn't come back for it.
+  - Will you carry it? It needs warmth and walking.
+  taken: Keep moving and it'll hatch. They're tough little things.
+  after: That burrow's dry again. Thank you for the Egg.
+- id: EW_C02_EGG_2
+  kind: egg
+  chapter: 2
+  map: 552
+  spec: 552_dyers_ford.yaml
+  cell:
+  - 50
+  - 50
+  species: BUIZEL
+  name: Ferryhand
+  sprite: NPC 15
+  intro:
+  - A Buizel Egg washed up in the ford, wrapped in weed. We kept it warm by the stove.
+  - It'll want water when it hatches. Will you take it to the sea?
+  taken: Let it swim as soon as it can. It'll love you for it.
+  after: The stove's empty. I check it out of habit.
+- id: EW_C02_EGG_3
+  kind: egg
+  chapter: 2
+  map: 120
+  spec: 120_briarwick.yaml
+  cell:
+  - 41
+  - 28
+  species: CUFANT
+  name: Circus Hand
+  sprite: NPC 20
+  intro:
+  - Our travelling show's old Copperajah left this Egg behind when she retired. A Cufant Egg.
+  - She was a fine performer. Will you raise her calf?
+  taken: Cufant are strong from the start. Treat it gently anyway.
+  after: The show's on the road again. I told them about you.
+- id: EW_C03_GIFT_1
+  kind: gift
+  chapter: 3
+  map: 160
+  spec: 160_ebbmouth.yaml
+  cell:
+  - 57
+  - 16
+  species: CLAMPERL
+  name: Pearl Diver
+  sprite: NPC 23
+  intro:
+  - I've been diving for pearls since I was nine. This Clamperl followed me up from the reef last week and won't go back down.
+  - It's got a pearl inside it, but it's not for sale. Will you take care of it?
+  taken: Keep it in water when you can. It sulks when it's dry.
+  after: I still dive every morning. It's lonely down there now.
+- id: EW_C03_GIFT_2
+  kind: gift
+  chapter: 3
+  map: 530
+  spec: 530_fernveil.yaml
+  cell:
+  - 28
+  - 15
+  species: CHATOT
+  name: Fernveil Messenger
+  sprite: NPC 29
+  intro:
+  - This Chatot has learned every secret in Fernveil. It repeats them. Loudly. In the Chief's voice.
+  - The village needs it gone before it repeats something important. Take it far away?
+  taken: If it says anything about passwords, ignore it.
+  after: The village is quiet again. Too quiet, Ren says.
+- id: EW_C03_GIFT_3
+  kind: gift
+  chapter: 3
+  map: 570
+  spec: 570_frostwick.yaml
+  cell:
+  - 51
+  - 43
+  species: COMBEE
+  name: Frostwick Beekeeper
+  sprite: NPC 26
+  intro:
+  - My hives are failing in the cold, and this Combee is the last one left. It keeps trying to find a hive.
+  - Perhaps you'll find it a warmer meadow. Will you take it?
+  taken: Combee are hard workers. Give it something to do.
+  after: My hives are empty. Next spring, I'll start again.
+- id: EW_C03_GIFT_4
+  kind: gift
+  chapter: 3
+  map: 167
+  spec: 167_ebbmouth_mill_quay.yaml
+  cell:
+  - 36
+  - 17
+  species: DELIBIRD
+  name: Mill Quay Porter
+  sprite: NPC 24
+  intro:
+  - This Delibird sneaks onto every boat that leaves the quay. It's trying to go somewhere.
+  - I don't know where. Maybe you'll find out. Take it along?
+  taken: It'll give you presents sometimes. Most of them are rocks.
+  after: The boats leave on time now.
+- id: EW_C03_GIFT_5
+  kind: gift
+  chapter: 3
+  map: 530
+  spec: 530_fernveil.yaml
+  cell:
+  - 23
+  - 7
+  species: PIDGEY
+  name: Fernveil Genin
+  sprite: NPC 13
+  intro:
+  - Master Renzo says my Pidgey is too loud for a ninja. Every time I sneak, it calls out to warn me.
+  - It wants a Trainer who isn't sneaking. Will you take it?
+  taken: Let it call out. It's trying to help.
+  after: I sneak better now. I miss being warned, though.
+- id: EW_C03_GIFT_6
+  kind: gift
+  chapter: 3
+  map: 160
+  spec: 160_ebbmouth.yaml
+  cell:
+  - 49
+  - 19
+  species: FINNEON
+  name: Ebbmouth Fisher
+  sprite: NPC 02
+  intro:
+  - This Finneon swims round my boat every night. Its fins glow, and the fish come up to see.
+  - I'd rather it shine for someone with a longer journey. Take it?
+  taken: At night, let it out near water. You'll see why I kept it.
+  after: The nights are darker on the water now.
+- id: EW_C03_GIFT_7
+  kind: gift
+  chapter: 3
+  map: 570
+  spec: 570_frostwick.yaml
+  cell:
+  - 40
+  - 12
+  species: PIDOVE
+  name: Frostwick Courier
+  sprite: NPC 10
+  intro:
+  - My Pidove delivers letters across the border, but the cold's getting to it. It needs a southern road.
+  - Would you take it with you? It knows the way back if it ever needs it.
+  taken: It'll always find its way home. That's what Pidove do.
+  after: My letters go by sled now. It's slower.
+- id: EW_C03_STATIC_1
+  kind: static
+  chapter: 3
+  map: 525
+  spec: 525_gossamer_deepwood.yaml
+  cell:
+  - 19
+  - 29
+  species: LEDIAN
+  name: ''
+  sprite: Followers/LEDIAN
+  look: A Ledian is drifting between the deepwood trunks, glowing faintly. It circles you once, curious.
+- id: EW_C03_STATIC_2
+  kind: static
+  chapter: 3
+  map: 561
+  spec: 561_route6.yaml
+  cell:
+  - 48
+  - 4
+  species: NOCTOWL
+  name: ''
+  sprite: Followers/NOCTOWL
+  look: A Noctowl is perched on the cliff edge, head turned all the way round to watch you approach.
+- id: EW_C03_STATIC_3
+  kind: static
+  chapter: 3
+  map: 578
+  spec: 578_rimewood_path.yaml
+  cell:
+  - 46
+  - 61
+  species: SWOOBAT
+  name: ''
+  sprite: Followers/SWOOBAT
+  look: A Swoobat hangs from a frosted branch, nose twitching. Its heart-shaped nose glows when you come near.
+- id: EW_C03_STATIC_4
+  kind: static
+  chapter: 3
+  map: 564
+  spec: 564_gullcry_caves.yaml
+  cell:
+  - 9
+  - 14
+  species: PYUKUMUKU
+  name: ''
+  sprite: Followers/PYUKUMUKU
+  look: A Pyukumuku is lying in a tide pool in the cave. It wobbles indignantly when you get close.
+- id: EW_C03_STATIC_5
+  kind: static
+  chapter: 3
+  map: 565
+  spec: 565_gullcry_caves_b1f.yaml
+  cell:
+  - 3
+  - 22
+  species: WUGTRIO
+  name: ''
+  sprite: Followers/WUGTRIO
+  look: A Wugtrio is poking its three heads out of the cave floor, one after another, never all at once.
+- id: EW_C03_TRADE_1
+  kind: trade
+  chapter: 3
+  map: 167
+  spec: 167_ebbmouth_mill_quay.yaml
+  cell:
+  - 36
+  - 21
+  species: KRABBY
+  wants: SPEAROW
+  name: Quay Crabber
+  sprite: NPC 10
+  ask:
+  - My Krabby keeps snapping at the customers. A Spearow would keep the gulls off my catch instead.
+  - Have you a Spearow? I'll trade you Krabby.
+  done: Krabby's yours. Keep your fingers clear.
+  after: Not a gull on my catch all week.
+  refuse: Then the gulls win another day.
+- id: EW_C03_TRADE_2
+  kind: trade
+  chapter: 3
+  map: 530
+  spec: 530_fernveil.yaml
+  cell:
+  - 7
+  - 14
+  species: PIKIPEK
+  wants: ORICORIO
+  name: Fernveil Academy Student
+  sprite: NPC 26
+  ask:
+  - My Pikipek pecks the training posts to splinters. Master Renzo says I need a quieter partner—an Oricorio, to dance in the shadows.
+  - If you've an Oricorio, I'll give you Pikipek for it.
+  done: Pikipek's yours. It'll knock on anything. Don't let it near your doors.
+  after: Oricorio dances in the shadows like Master Renzo said.
+  refuse: Then the posts get pecked a bit longer.
+- id: EW_C03_TRADE_3
+  kind: trade
+  chapter: 3
+  map: 167
+  spec: 167_ebbmouth_mill_quay.yaml
+  cell:
+  - 37
+  - 24
+  species: LUVDISC
+  wants: WISHIWASHI
+  name: Quay Romantic
+  sprite: NPC 05
+  ask:
+  - I've been trying to give my sweetheart a Luvdisc for a year. She wants a Wishiwashi instead—she says they're braver.
+  - Have you a Wishiwashi? I'll trade you my Luvdisc.
+  done: Luvdisc's yours. Give it to someone who'll appreciate it.
+  after: She loves the Wishiwashi. I'm a little jealous of it.
+  refuse: Another year of trying, then.
+- id: EW_C03_TRADE_4
+  kind: trade
+  chapter: 3
+  map: 570
+  spec: 570_frostwick.yaml
+  cell:
+  - 26
+  - 28
+  species: SQUAWKABILLY
+  wants: WEEDLE
+  name: Frostwick Trader
+  sprite: NPC 27
+  ask:
+  - My Squawkabilly learned every rude word in the border taverns. My mother wants it gone.
+  - I'll trade it for a Weedle—quiet, and they don't swear.
+  done: Squawkabilly's yours. Don't take it anywhere polite.
+  after: Weedle hasn't said a single rude word.
+  refuse: My mother will be disappointed.
+- id: EW_C03_EGG_1
+  kind: egg
+  chapter: 3
+  map: 160
+  spec: 160_ebbmouth.yaml
+  cell:
+  - 23
+  - 51
+  species: PSYDUCK
+  name: Ebbmouth Child
+  sprite: NPC 08
+  intro:
+  - We found an Egg in the reeds by the river. Gran says it's a Psyduck Egg because it's giving her a headache.
+  - Gran won't let me keep it. Will you take it?
+  taken: When it hatches, tell it Ebbmouth says hello.
+  after: Gran's headache went away. She says thank you.
+- id: EW_C03_EGG_2
+  kind: egg
+  chapter: 3
+  map: 562
+  spec: 562_rimewood.yaml
+  cell:
+  - 4
+  - 32
+  species: SURSKIT
+  name: Rimewood Trapper
+  sprite: NPC 09
+  intro:
+  - I found this Egg in a frozen pond. A Surskit Egg, I think—it was sitting right on the ice.
+  - It'll want a warm pond. Take it south?
+  taken: Let it skate on puddles. It'll be happy.
+  after: I still check the pond. Nothing else has laid there.
+- id: EW_C04_GIFT_1
+  kind: gift
+  chapter: 4
+  map: 194
+  spec: 194_lumen_council_ward.yaml
+  cell:
+  - 19
+  - 22
+  species: BLITZLE
+  name: Council Messenger
+  sprite: NPC 06
+  intro:
+  - This Blitzle runs the council's urgent messages, but it's faster than any of the councillors can write.
+  - It's wasted here. Take it where it can run?
+  taken: Let it run. It'll be miserable if it can't.
+  after: The messages are slower now, but the councillors are less flustered.
+- id: EW_C05_GIFT_1
+  kind: gift
+  chapter: 5
+  map: 204
+  spec: 204_duneholt_aquifer_quarter.yaml
+  cell:
+  - 33
+  - 6
+  species: SANDSHREW
+  name: Aquifer Digger
+  sprite: NPC 01
+  intro:
+  - This Sandshrew keeps digging into the aquifer channels and flooding the quarter.
+  - We've given up fixing the walls. Take it somewhere drier?
+  taken: Let it dig in sand, not walls.
+  after: The channels hold now. The walls thank you.
+- id: EW_C05_GIFT_2
+  kind: gift
+  chapter: 5
+  map: 203
+  spec: 203_duneholt_sandgate.yaml
+  cell:
+  - 3
+  - 19
+  species: SMOOCHUM
+  name: Sandgate Guard
+  sprite: NPC 05
+  intro:
+  - This Smoochum kisses every traveller at the Sandgate. They all leave smiling.
+  - But it's distracting the guards. Will you take it with you?
+  taken: It means well. Mostly.
+  after: Fewer smiles at the Sandgate now.
+- id: EW_C05_GIFT_3
+  kind: gift
+  chapter: 5
+  map: 205
+  spec: 205_electors_palace_courtyard.yaml
+  cell:
+  - 27
+  - 27
+  species: CHEWTLE
+  name: Palace Gardener
+  sprite: NPC 28
+  intro:
+  - This Chewtle bit off half the Elector's prize roses. The Elector wants it banished.
+  - I'd rather it go to a Trainer than to the desert. Will you take it?
+  taken: Keep it away from roses. Keep it away from anything, really.
+  after: The roses are growing back. The Elector is calmer.
+- id: EW_C05_STATIC_1
+  kind: static
+  chapter: 5
+  map: 603
+  spec: 603_the_highwold.yaml
+  cell:
+  - 96
+  - 57
+  species: ACCELGOR
+  name: ''
+  sprite: Followers/ACCELGOR
+  look: An Accelgor darts between the stones of the Highwold, so quick you only catch it when it stops.
+- id: EW_C05_STATIC_2
+  kind: static
+  chapter: 5
+  map: 604
+  spec: 604_static_tunnels.yaml
+  cell:
+  - 15
+  - 5
+  species: SUNFLORA
+  name: ''
+  sprite: Followers/SUNFLORA
+  look: A Sunflora is basking in a shaft of light in the tunnel, turning its face to follow it.
+- id: EW_C05_STATIC_3
+  kind: static
+  chapter: 5
+  map: 612
+  spec: 612_meridian_mainline.yaml
+  cell:
+  - 10
+  - 21
+  species: CLAYDOL
+  name: ''
+  sprite: Followers/CLAYDOL
+  look: A Claydol is floating beside the mainline track, spinning slowly, every eye on you at once.
+- id: EW_C05_TRADE_1
+  kind: trade
+  chapter: 5
+  map: 200
+  spec: 200_duneholt_terrace_bazaar.yaml
+  cell:
+  - 30
+  - 36
+  species: CLAUNCHER
+  wants: TOXEL
+  name: Bazaar Trader
+  sprite: NPC 18
+  ask:
+  - My Clauncher's water jets keep knocking the pots off my stall. I'd rather a Toxel—small, and it zaps pickpockets.
+  - Have you a Toxel? Clauncher's yours for it.
+  done: Clauncher's yours. Aim it away from pottery.
+  after: Not one pickpocket since Toxel came.
+  refuse: My pots and I will suffer, then.
+- id: EW_C05_TRADE_2
+  kind: trade
+  chapter: 5
+  map: 610
+  spec: 610_copperdune.yaml
+  cell:
+  - 36
+  - 14
+  species: CUTIEFLY
+  wants: FOMANTIS
+  name: Copperdune Florist
+  sprite: NPC 22
+  ask:
+  - My Cutiefly keeps flying off with my pollen. A Fomantis would guard the flowers instead.
+  - Have you a Fomantis? I'll trade Cutiefly for it.
+  done: Cutiefly's yours. It'll find flowers wherever you go.
+  after: Fomantis keeps the pollen thieves away.
+  refuse: Then my pollen keeps vanishing.
+- id: EW_C06_GIFT_1
+  kind: gift
+  chapter: 6
+  map: 630
+  spec: 630_charwell.yaml
+  cell:
+  - 47
+  - 27
+  species: FARFETCHD
+  name: Charwell Cook
+  sprite: NPC 07
+  intro:
+  - This Farfetch'd keeps bringing me leeks. I didn't ask. I don't cook with leeks.
+  - It's proud of them, though. Take it to someone who'll appreciate it?
+  taken: Praise its leek. It matters to it.
+  after: No more leeks. My soups are worse for it.
+- id: EW_C06_GIFT_2
+  kind: gift
+  chapter: 6
+  map: 220
+  spec: 220_mirefen.yaml
+  cell:
+  - 19
+  - 9
+  species: ODDISH
+  name: Mirefen Bog-Warden
+  sprite: NPC 18
+  intro:
+  - This Oddish plants itself in the bog every night and soaks up the muck.
+  - It's doing us a favour, but the bog's too much for one Oddish. Take it somewhere greener?
+  taken: Let it plant itself at night. It's how it rests.
+  after: The bog's still mucky. Oddish was right to leave.
+- id: EW_C06_STATIC_1
+  kind: static
+  chapter: 6
+  map: 633
+  spec: 633_the_gutterfall.yaml
+  cell:
+  - 29
+  - 65
+  species: DRIFBLIM
+  name: ''
+  sprite: Followers/DRIFBLIM
+  look: A Drifblim drifts down the gutterfall, swaying gently. It reaches out a ribbon arm towards you.
+- id: EW_C06_STATIC_2
+  kind: static
+  chapter: 6
+  map: 632
+  spec: 632_the_kneeling_stones.yaml
+  cell:
+  - 50
+  - 28
+  species: FLYGON
+  name: ''
+  sprite: Followers/FLYGON
+  look: A Flygon is resting on the top of the Kneeling Stones, wings humming softly. It hasn't seen you yet.
+- id: EW_C06_TRADE_1
+  kind: trade
+  chapter: 6
+  map: 220
+  spec: 220_mirefen.yaml
+  cell:
+  - 8
+  - 22
+  species: ELECTRIKE
+  wants: SNUBBULL
+  name: Mirefen Tinker
+  sprite: NPC 04
+  ask:
+  - My Electrike keeps sparking near my fuel cans. A Snubbull would make a better guard dog.
+  - Trade you Electrike for a Snubbull?
+  done: Electrike's yours. Keep it away from anything that burns.
+  after: Snubbull scares off every thief.
+  refuse: Then I'll keep the fuel well away.
+- id: EW_C06_TRADE_2
+  kind: trade
+  chapter: 6
+  map: 630
+  spec: 630_charwell.yaml
+  cell:
+  - 67
+  - 10
+  species: MINCCINO
+  wants: PETILIL
+  name: Charwell Herbwife
+  sprite: NPC 05
+  ask:
+  - My Minccino sweeps my whole hut every morning. Wonderful, but it sweeps my herbs away too.
+  - A Petilil would grow herbs instead. Trade me one?
+  done: Minccino's yours. Your floors will be spotless.
+  after: Petilil grows my herbs better than I ever could.
+  refuse: Then I'll keep finding herbs in the dustpan.
+- id: EW_C07_GIFT_1
+  kind: gift
+  chapter: 7
+  map: 249
+  spec: 249_slag_ward.yaml
+  cell:
+  - 19
+  - 25
+  species: KLINK
+  name: Slag Ward Smith
+  sprite: NPC 13
+  intro:
+  - This Klink got into my workshop and wedged itself in the bellows. I didn't have the heart to scrap it.
+  - It wants to turn something bigger than a bellows. Take it?
+  taken: Keep it oiled. It squeaks when it's sad.
+  after: The bellows work fine. Too fine. I miss the squeak.
+- id: EW_C07_GIFT_2
+  kind: gift
+  chapter: 7
+  map: 650
+  spec: 650_scaldwater.yaml
+  cell:
+  - 43
+  - 29
+  species: RUFFLET
+  name: Scaldwater Bather
+  sprite: NPC 25
+  intro:
+  - This Rufflet fell into the hot springs and nearly cooked. I fished it out and it's followed me ever since.
+  - It needs a Trainer who'll let it fly. Will you?
+  taken: It'll take on anything. Even things it shouldn't.
+  after: The springs are quiet. I keep looking for feathers.
+- id: EW_C07_GIFT_3
+  kind: gift
+  chapter: 7
+  map: 243
+  spec: 243_caldera_gate.yaml
+  cell:
+  - 19
+  - 14
+  species: MANTYKE
+  name: Caldera Gate Sentry
+  sprite: NPC 18
+  intro:
+  - This Mantyke came up the hot river from the sea and got stuck in the caldera pools.
+  - It needs cold water. Take it back to the sea for me?
+  taken: Get it to water soon. It's been patient.
+  after: The caldera pools are empty again. Good.
+- id: EW_C07_STATIC_1
+  kind: static
+  chapter: 7
+  map: 644
+  spec: 644_miasma_caverns.yaml
+  cell:
+  - 14
+  - 40
+  species: HONCHKROW
+  name: ''
+  sprite: Followers/HONCHKROW
+  look: A Honchkrow is perched on a stalagmite, surrounded by stolen trinkets. It caws as if you owe it something.
+- id: EW_C07_STATIC_2
+  kind: static
+  chapter: 7
+  map: 645
+  spec: 645_miasma_caverns_b1f.yaml
+  cell:
+  - 17
+  - 17
+  species: SWANNA
+  name: ''
+  sprite: Followers/SWANNA
+  look: A Swanna is floating on the underground lake, perfectly white in the gloom.
+- id: EW_C07_STATIC_3
+  kind: static
+  chapter: 7
+  map: 640
+  spec: 640_leechmans_walk.yaml
+  cell:
+  - 40
+  - 37
+  species: SALAZZLE
+  name: ''
+  sprite: Followers/SALAZZLE
+  look: A Salazzle is lounging on a warm rock by the walk, its tail flicking sparks into the leeches.
+- id: EW_C07_TRADE_1
+  kind: trade
+  chapter: 7
+  map: 248
+  spec: 248_pyre_keep_dragon_roosts.yaml
+  cell:
+  - 5
+  - 9
+  species: TYMPOLE
+  wants: MINIOR
+  name: Dragon Roost Keeper
+  sprite: NPC 25
+  ask:
+  - My Tympole keeps singing to the dragons at night. They don't sleep. Nobody sleeps.
+  - A Minior would glow quietly instead. Trade me one for Tympole?
+  done: Tympole's yours. Let it sing somewhere with fewer dragons.
+  after: Minior glows, the dragons sleep. Perfect.
+  refuse: Then the dragons and I stay awake.
+- id: EW_C07_TRADE_2
+  kind: trade
+  chapter: 7
+  map: 245
+  spec: 245_pyre_keep_rampart.yaml
+  cell:
+  - 22
+  - 18
+  species: TYNAMO
+  wants: PANSEAR
+  name: Rampart Watch
+  sprite: NPC 10
+  ask:
+  - My Tynamo powers my lantern, but it keeps zapping the soldiers on patrol.
+  - A Pansear would light the lantern without the shocks. Trade me?
+  done: Tynamo's yours. Mind the zaps.
+  after: The soldiers don't scream any more. Morale is up.
+  refuse: Then the soldiers keep getting zapped.
+- id: EW_C07_TRADE_3
+  kind: trade
+  chapter: 7
+  map: 240
+  spec: 240_cindervault_forge.yaml
+  cell:
+  - 14
+  - 14
+  species: VANILLITE
+  wants: PASSIMIAN
+  name: Forge Apprentice
+  sprite: NPC 28
+  ask:
+  - My Vanillite keeps melting in the forge heat. It's miserable and dripping.
+  - A Passimian would help me carry ore instead. Trade me one for Vanillite?
+  done: Vanillite's yours. Take it somewhere cold, please.
+  after: Passimian carries twice what I can.
+  refuse: Then poor Vanillite keeps dripping.
+- id: EW_C08_GIFT_1
+  kind: gift
+  chapter: 8
+  map: 670
+  spec: 670_glasswake.yaml
+  cell:
+  - 23
+  - 22
+  species: WHISMUR
+  name: Glasswake Glassblower
+  sprite: NPC 12
+  intro:
+  - This Whismur sits by my furnace and screams every time a pane cracks. Which is often.
+  - My nerves can't take it. Will you take it?
+  taken: It's only loud when it's scared. Don't scare it.
+  after: My panes still crack. At least it's quiet.
+- id: EW_C08_GIFT_2
+  kind: gift
+  chapter: 8
+  map: 260
+  spec: 260_ironreach.yaml
+  cell:
+  - 25
+  - 23
+  species: WIMPOD
+  name: Ironreach Miner
+  sprite: NPC 11
+  intro:
+  - This Wimpod keeps scuttling off with my tools. It's not stealing, it just likes shiny things.
+  - It'll grow into something tough. Take it with you?
+  taken: It runs away from fights. Give it time.
+  after: My tools stay where I put them. Boring.
+- id: EW_C08_GIFT_3
+  kind: gift
+  chapter: 8
+  map: 260
+  spec: 260_ironreach.yaml
+  cell:
+  - 29
+  - 24
+  species: BELLSPROUT
+  name: Ironreach Gardener
+  sprite: NPC 10
+  intro:
+  - I tried to grow a garden in Ironreach. Only this Bellsprout survived the smoke.
+  - It deserves fresh air. Will you take it?
+  taken: Give it sun. It's had none.
+  after: The garden's gone. I'm glad Bellsprout isn't.
+- id: EW_C08_GIFT_4
+  kind: gift
+  chapter: 8
+  map: 670
+  spec: 670_glasswake.yaml
+  cell:
+  - 18
+  - 6
+  species: CUBONE
+  name: Glasswake Orphan-Keeper
+  sprite: NPC 18
+  intro:
+  - This Cubone wandered into Glasswake alone. It wears its mother's skull and won't take it off.
+  - It needs someone to look after it. Will you?
+  taken: Be kind to it. It's been through a lot.
+  after: I think about that little Cubone every day.
+- id: EW_C08_GIFT_5
+  kind: gift
+  chapter: 8
+  map: 670
+  spec: 670_glasswake.yaml
+  cell:
+  - 73
+  - 14
+  species: GEODUDE
+  name: Glasswake Quarryman
+  sprite: NPC 22
+  intro:
+  - This Geodude keeps rolling into my quarry carts. It thinks it's helping.
+  - It'd be more help on the road. Take it?
+  taken: It's stronger than it looks. Which is saying something.
+  after: The carts run smooth now.
+- id: EW_C08_STATIC_1
+  kind: static
+  chapter: 8
+  map: 665
+  spec: 665_the_cinderhorn_2f.yaml
+  cell:
+  - 37
+  - 20
+  species: BEWEAR
+  name: ''
+  sprite: Followers/BEWEAR
+  look: A Bewear is sitting in the Cinderhorn passage, arms open. It looks friendly. Bewear are not friendly.
+- id: EW_C08_STATIC_2
+  kind: static
+  chapter: 8
+  map: 673
+  spec: 673_the_wyrmtongue.yaml
+  cell:
+  - 64
+  - 16
+  species: MEDICHAM
+  name: ''
+  sprite: Followers/MEDICHAM
+  look: A Medicham is meditating in the middle of the path, floating a few inches above the ground.
+- id: EW_C08_STATIC_3
+  kind: static
+  chapter: 8
+  map: 635
+  spec: 635_ironway_ore_bridge.yaml
+  cell:
+  - 40
+  - 15
+  species: BELLOSSOM
+  name: ''
+  sprite: Followers/BELLOSSOM
+  look: A Bellossom is dancing on the ore-bridge rail, petals swaying in the hot wind from below.
+- id: EW_C08_STATIC_4
+  kind: static
+  chapter: 8
+  map: 660
+  spec: 660_the_ashmarch.yaml
+  cell:
+  - 44
+  - 24
+  species: SIRFETCHD
+  name: ''
+  sprite: Followers/SIRFETCHD
+  look: A Sirfetch'd stands on the ash road with its leek raised like a lance. It's waiting for a worthy challenger.
+- id: EW_C08_STATIC_5
+  kind: static
+  chapter: 8
+  map: 668
+  spec: 668_emberfall.yaml
+  cell:
+  - 27
+  - 50
+  species: CAMERUPT
+  name: ''
+  sprite: Followers/CAMERUPT
+  look: A Camerupt is dozing in a hollow of warm ash, smoke rising from its humps.
+- id: EW_C08_TRADE_1
+  kind: trade
+  chapter: 8
+  map: 260
+  spec: 260_ironreach.yaml
+  cell:
+  - 32
+  - 8
+  species: EKANS
+  wants: CARNIVINE
+  name: Ironreach Peddler
+  sprite: NPC 07
+  ask:
+  - My Ekans keeps scaring customers away from my stall. A Carnivine would at least eat the flies.
+  - Trade me a Carnivine for Ekans?
+  done: Ekans is yours. It's gentler than it looks.
+  after: Carnivine has eaten every fly in Ironreach.
+  refuse: Then the flies stay. So do the customers' screams.
+- id: EW_C08_TRADE_2
+  kind: trade
+  chapter: 8
+  map: 663
+  spec: 663_the_petrified_ashwood.yaml
+  cell:
+  - 34
+  - 33
+  species: GOLETT
+  wants: DRUDDIGON
+  name: Ashwood Hermit
+  sprite: NPC 19
+  ask:
+  - My Golett guards my hut, but it stands there for days without moving. I want something that moves.
+  - A Druddigon, maybe. Trade me one for Golett?
+  done: Golett's yours. It'll stand guard for you forever.
+  after: Druddigon moves. A lot. Maybe too much.
+  refuse: Then Golett and I stand still a while longer.
+- id: EW_C08_TRADE_3
+  kind: trade
+  chapter: 8
+  map: 662
+  spec: 662_the_cinderglass_barrens.yaml
+  cell:
+  - 26
+  - 48
+  species: KLAWF
+  wants: SAWK
+  name: Barrens Prospector
+  sprite: NPC 03
+  ask:
+  - My Klawf clings to the cliffs and won't come down to help me dig.
+  - A Sawk would dig with me instead. Trade me one for Klawf?
+  done: Klawf's yours. Look up when you walk under cliffs.
+  after: Sawk digs like nobody's business.
+  refuse: Then I'll keep digging alone.
+- id: EW_C08_TRADE_4
+  kind: trade
+  chapter: 8
+  map: 661
+  spec: 661_the_ironway.yaml
+  cell:
+  - 60
+  - 42
+  species: APPLIN
+  wants: CAPSAKID
+  name: Ironway Signalman
+  sprite: NPC 24
+  ask:
+  - My Applin rolls off the signal box every time a train goes past. I spend all day catching it.
+  - A Capsakid wouldn't roll. Trade me one for Applin?
+  done: Applin's yours. Keep it off high places.
+  after: Capsakid stays put. I can do my job again.
+  refuse: Then I'll keep catching apples.
+- id: EW_C09_GIFT_1
+  kind: gift
+  chapter: 9
+  map: 283
+  spec: 283_verdance_glasshouse_ward.yaml
+  cell:
+  - 14
+  - 28
+  species: KARRABLAST
+  name: Glasshouse Keeper
+  sprite: NPC 24
+  intro:
+  - This Karrablast keeps chewing my orchids. It's after the snails that live in them.
+  - It needs somewhere with more snails. Will you take it?
+  taken: Introduce it to a Shelmet sometime. You'll see something.
+  after: My orchids are safe. The snails are smug.
+- id: EW_C09_STATIC_1
+  kind: static
+  chapter: 9
+  map: 680
+  spec: 680_the_rootdeep.yaml
+  cell:
+  - 21
+  - 35
+  species: ESCAVALIER
+  name: ''
+  sprite: Followers/ESCAVALIER
+  look: An Escavalier stands among the roots, armour gleaming. It lowers its lances as you come near.
+- id: EW_C10_GIFT_1
+  kind: gift
+  chapter: 10
+  map: 710
+  spec: 710_snowbriar.yaml
+  cell:
+  - 54
+  - 44
+  species: MILTANK
+  name: Snowbriar Dairy Farmer
+  sprite: NPC 29
+  intro:
+  - My Miltank gives the best milk in the north, but the winters are too hard on her now.
+  - Take her somewhere she can graze? She'll keep you fed.
+  taken: Milk her every morning. She likes the routine.
+  after: The barn's cold without her.
+- id: EW_C10_GIFT_2
+  kind: gift
+  chapter: 10
+  map: 300
+  spec: 300_rimeholt_thanes_harbour.yaml
+  cell:
+  - 30
+  - 4
+  species: CORPHISH
+  name: Thane's Harbour Netter
+  sprite: NPC 18
+  intro:
+  - This Corphish got into my nets and pinched every fish in them.
+  - It's a born fighter. Take it somewhere it can fight something that isn't my catch?
+  taken: It'll pick a fight with anything. Point it the right way.
+  after: My nets come up full again.
+- id: EW_C10_GIFT_3
+  kind: gift
+  chapter: 10
+  map: 304
+  spec: 304_rimeholt_sled_market.yaml
+  cell:
+  - 33
+  - 18
+  species: KABUTO
+  name: Sled Market Fossil Seller
+  sprite: NPC 14
+  intro:
+  - Nobody buys fossils in Rimeholt. This one hatched—revived—whatever it did, it's a Kabuto now.
+  - I can't feed it. Will you take it?
+  taken: It's older than the city. Treat it well.
+  after: I sell sleds now. Sleds don't wake up.
+- id: EW_C10_GIFT_4
+  kind: gift
+  chapter: 10
+  map: 303
+  spec: 303_rimeholt_icewall_gate.yaml
+  cell:
+  - 35
+  - 11
+  species: OMANYTE
+  name: Icewall Gate Scholar
+  sprite: NPC 08
+  intro:
+  - I thawed this Omanyte out of the gate ice. It's been alive for a very long time.
+  - It should see the world before it's gone. Will you take it?
+  taken: Take it to the sea one day. It's been waiting.
+  after: I'm writing a paper about it. Nobody believes me.
+- id: EW_C10_GIFT_5
+  kind: gift
+  chapter: 10
+  map: 309
+  spec: 309_rimeholt_sinking_quarter.yaml
+  cell:
+  - 12
+  - 26
+  species: QWILFISH
+  name: Sinking Quarter Diver
+  sprite: NPC 18
+  intro:
+  - This Qwilfish keeps puffing up in the flooded streets and stinging the people wading through.
+  - It needs open water. Take it?
+  taken: Don't squeeze it. You'll regret it.
+  after: Fewer stings in the Sinking Quarter now.
+- id: EW_C10_STATIC_1
+  kind: static
+  chapter: 10
+  map: 703
+  spec: 703_gossamer_heartwood.yaml
+  cell:
+  - 51
+  - 50
+  species: AMBIPOM
+  name: ''
+  sprite: Followers/AMBIPOM
+  look: An Ambipom is swinging from branch to branch in the heartwood, hands and tails all busy at once.
+- id: EW_C10_STATIC_2
+  kind: static
+  chapter: 10
+  map: 700
+  spec: 700_the_harts_run.yaml
+  cell:
+  - 109
+  - 23
+  species: ARAQUANID
+  name: ''
+  sprite: Followers/ARAQUANID
+  look: An Araquanid sits under a frozen bubble of water at the edge of the run, peering out at you.
+- id: EW_C10_STATIC_3
+  kind: static
+  chapter: 10
+  map: 705
+  spec: 705_frostfang_pass_2f.yaml
+  cell:
+  - 11
+  - 25
+  species: CRAWDAUNT
+  name: ''
+  sprite: Followers/CRAWDAUNT
+  look: A Crawdaunt is guarding a crack in the pass's ice, claws snapping at anything that comes near.
+- id: EW_C10_STATIC_4
+  kind: static
+  chapter: 10
+  map: 704
+  spec: 704_frostfang_pass.yaml
+  cell:
+  - 9
+  - 39
+  species: KABUTOPS
+  name: ''
+  sprite: Followers/KABUTOPS
+  look: A Kabutops stands in the frozen pass, scythes raised. It must have thawed out of the ice.
+- id: EW_C10_TRADE_1
+  kind: trade
+  chapter: 10
+  map: 305
+  spec: 305_whalebone_keep_bailey.yaml
+  cell:
+  - 19
+  - 13
+  species: SKRELP
+  wants: ZORUA
+  name: Bailey Quartermaster
+  sprite: NPC 16
+  ask:
+  - My Skrelp poisons the water barrels. Not on purpose, but still.
+  - A Zorua would at least entertain the troops. Trade me one for Skrelp?
+  done: Skrelp's yours. Keep it away from drinking water.
+  after: The troops love Zorua. It does impressions of the Thane.
+  refuse: Then the barrels stay poisoned.
+- id: EW_C10_TRADE_2
+  kind: trade
+  chapter: 10
+  map: 314
+  spec: 314_rimeholt_net_row.yaml
+  cell:
+  - 20
+  - 9
+  species: MAKUHITA
+  wants: TAILLOW
+  name: Net Row Brawler
+  sprite: NPC 17
+  ask:
+  - My Makuhita wants to fight every sailor on the Row. I'm tired of apologising.
+  - A Taillow would just fly about. Trade me?
+  done: Makuhita's yours. Find it someone to fight.
+  after: Taillow's no trouble at all.
+  refuse: Then I'll keep apologising.
+- id: EW_C10_TRADE_3
+  kind: trade
+  chapter: 10
+  map: 314
+  spec: 314_rimeholt_net_row.yaml
+  cell:
+  - 29
+  - 17
+  species: NIDORANfE
+  wants: ZIGZAGOON
+  name: Net Row Breeder
+  sprite: NPC 09
+  ask:
+  - My Nidoran keeps headbutting the nets. I want a Zigzagoon—they sniff out things the nets miss.
+  - Trade me a Zigzagoon for Nidoran?
+  done: Nidoran's yours. Mind the horn.
+  after: Zigzagoon found three lost anchors already.
+  refuse: Then the nets keep getting headbutted.
+- id: EW_C10_TRADE_4
+  kind: trade
+  chapter: 10
+  map: 710
+  spec: 710_snowbriar.yaml
+  cell:
+  - 51
+  - 44
+  species: NYMBLE
+  wants: KLEFKI
+  name: Snowbriar Locksmith
+  sprite: NPC 18
+  ask:
+  - My Nymble jumps through every window in the shop. A Klefki would at least help with the keys.
+  - Trade me a Klefki for Nymble?
+  done: Nymble's yours. Board up your windows.
+  after: Klefki keeps every key in the shop. And some that aren't.
+  refuse: Then my windows keep breaking.
+- id: EW_C11_GIFT_1
+  kind: gift
+  chapter: 11
+  map: 924
+  spec: 924_siege_camp.yaml
+  cell:
+  - 51
+  - 18
+  species: ONIX
+  name: Siege Camp Engineer
+  sprite: NPC 24
+  intro:
+  - This Onix keeps tunnelling under the camp walls. The commander thinks it's a spy.
+  - It isn't. It's just bored. Take it before they do something about it?
+  taken: Let it dig. It's how it thinks.
+  after: The walls stand. The commander still checks under them.
+- id: EW_C11_GIFT_2
+  kind: gift
+  chapter: 11
+  map: 320
+  spec: 320_skyreach_mast_ward.yaml
+  cell:
+  - 25
+  - 13
+  species: ROTOM
+  name: Mast Ward Mechanic
+  sprite: NPC 07
+  intro:
+  - This Rotom lives in my workshop's radio. It plays music at three in the morning.
+  - I need sleep more than I need music. Take it?
+  taken: It'll get into anything with a plug. Keep that in mind.
+  after: I sleep through the night now. It's dull.
+- id: EW_C11_STATIC_1
+  kind: static
+  chapter: 11
+  map: 721
+  spec: 721_the_mast_glacier.yaml
+  cell:
+  - 22
+  - 117
+  species: OMASTAR
+  name: ''
+  sprite: Followers/OMASTAR
+  look: An Omastar is frozen half into the glacier wall, tentacles moving slowly in the cold.
+- id: EW_C11_STATIC_2
+  kind: static
+  chapter: 11
+  map: 728
+  spec: 728_stillwater.yaml
+  cell:
+  - 45
+  - 41
+  species: BARBARACLE
+  name: ''
+  sprite: Followers/BARBARACLE
+  look: A Barbaracle is clinging to a rock in the still water, all seven heads turning to look at you.
+- id: EW_C11_TRADE_1
+  kind: trade
+  chapter: 11
+  map: 326
+  spec: 326_skyreach_smugglers_gantry.yaml
+  cell:
+  - 26
+  - 20
+  species: TINKATINK
+  wants: PUMPKABOO
+  name: Gantry Smuggler
+  sprite: NPC 11
+  ask:
+  - My Tinkatink keeps hammering on the crates. Very loud. Very bad for smuggling.
+  - A Pumpkaboo would light the gantry quietly. Trade me one?
+  done: Tinkatink's yours. It'll hammer anything. Anything.
+  after: Pumpkaboo lights the way and doesn't make a sound. Perfect.
+  refuse: Then the whole city hears my business.
+- id: EW_C12_GIFT_1
+  kind: gift
+  chapter: 12
+  map: 753
+  spec: 753_glassmere.yaml
+  cell:
+  - 34
+  - 47
+  species: ORANGURU
+  name: Glassmere Sage
+  sprite: NPC 15
+  intro:
+  - This Oranguru has been sitting by the mere longer than I have, giving advice to anyone who asks.
+  - It says it wants to travel. It told me. Will you take it?
+  taken: Listen to it. It knows more than either of us.
+  after: I sit by the mere alone now. I give worse advice.
+- id: EW_C12_GIFT_2
+  kind: gift
+  chapter: 12
+  map: 346
+  spec: 346_speculum_mirror_city.yaml
+  cell:
+  - 8
+  - 32
+  species: SANDILE
+  name: Mirror City Busker
+  sprite: NPC 13
+  intro:
+  - This Sandile hides in the sand under the mirrors and bites the ankles of anyone who stares too long.
+  - It's doing people a favour. But take it before it bites someone important?
+  taken: It means well. Its teeth don't.
+  after: People stare into the mirrors too long now.
+- id: EW_C12_GIFT_3
+  kind: gift
+  chapter: 12
+  map: 340
+  spec: 340_lucent_athenaeum_quarter.yaml
+  cell:
+  - 33
+  - 28
+  species: SPIRITOMB
+  name: Athenaeum Archivist
+  sprite: NPC 10
+  intro:
+  - This Spiritomb was bound to a keystone in the archives. I found the stone and let it out.
+  - It needs a Trainer who won't put it back. Will you take it?
+  taken: It's made of a hundred and eight spirits. Be patient with all of them.
+  after: The archives are quieter. Not as quiet as you'd think.
+- id: EW_C12_GIFT_4
+  kind: gift
+  chapter: 12
+  map: 343
+  spec: 343_lucent_tribunal_ward.yaml
+  cell:
+  - 31
+  - 28
+  species: VULLABY
+  name: Tribunal Clerk
+  sprite: NPC 02
+  intro:
+  - This Vullaby has nested in the Tribunal's dome. It keeps dropping bones on the judges.
+  - The judges have ruled. It has to go. Will you take it?
+  taken: It'll be a great Mandibuzz one day. Give it time.
+  after: No more bones on the judges. They seem disappointed.
+- id: EW_C12_GIFT_5
+  kind: gift
+  chapter: 12
+  map: 750
+  spec: 750_verdigris.yaml
+  cell:
+  - 31
+  - 13
+  species: SHUCKLE
+  name: Verdigris Brewer
+  sprite: NPC 20
+  intro:
+  - This Shuckle has been fermenting berries in its shell for years. My best batches come from it.
+  - But I'm closing the brewery. Will you take it?
+  taken: Feed it berries. You'll see.
+  after: I miss that brew. Nobody else could make it.
+- id: EW_C12_GIFT_6
+  kind: gift
+  chapter: 12
+  map: 347
+  spec: 347_palace_of_glass_gate.yaml
+  cell:
+  - 15
+  - 18
+  species: NIDORANmA
+  name: Gate of Veils Warden
+  sprite: NPC 27
+  intro:
+  - This Nidoran slipped through the veils and nobody knows where from.
+  - It needs a Trainer on this side. Will you?
+  taken: It's braver than it looks. Most are.
+  after: The veils are still. I check them every hour.
+- id: EW_C12_STATIC_1
+  kind: static
+  chapter: 12
+  map: 746
+  spec: 746_stormwatch_spire_roof.yaml
+  cell:
+  - 22
+  - 5
+  species: AGGRON
+  name: ''
+  sprite: Followers/AGGRON
+  look: An Aggron is standing on the storm-roof, lightning playing over its armour. It glares at you.
+- id: EW_C12_STATIC_2
+  kind: static
+  chapter: 12
+  map: 345
+  spec: 345_lucent_athenaeum_sealed_stacks.yaml
+  cell:
+  - 12
+  - 7
+  species: COFAGRIGUS
+  name: ''
+  sprite: Followers/COFAGRIGUS
+  look: A Cofagrigus lies across the sealed stacks, its golden arms reaching for anyone who opens the wrong book.
+- id: EW_C12_STATIC_3
+  kind: static
+  chapter: 12
+  map: 740
+  spec: 740_conductors_causeway.yaml
+  cell:
+  - 52
+  - 71
+  species: GALVANTULA
+  name: ''
+  sprite: Followers/GALVANTULA
+  look: A Galvantula is spinning a crackling web across the causeway rails, humming with current.
+- id: EW_C12_STATIC_4
+  kind: static
+  chapter: 12
+  map: 741
+  spec: 741_the_wired_wood.yaml
+  cell:
+  - 38
+  - 46
+  species: AROMATISSE
+  name: ''
+  sprite: Followers/AROMATISSE
+  look: An Aromatisse is drifting through the Wired Wood, trailing a scent so strong it makes your eyes water.
+- id: EW_C12_STATIC_5
+  kind: static
+  chapter: 12
+  map: 744
+  spec: 744_stormwatch_spire_1f.yaml
+  cell:
+  - 4
+  - 11
+  species: HELIOLISK
+  name: ''
+  sprite: Followers/HELIOLISK
+  look: A Heliolisk is basking on the spire floor, frills spread to soak up the charge in the air.
+- id: EW_C12_TRADE_1
+  kind: trade
+  chapter: 12
+  map: 750
+  spec: 750_verdigris.yaml
+  cell:
+  - 5
+  - 7
+  species: SKORUPI
+  wants: SPOINK
+  name: Verdigris Inventor
+  sprite: NPC 14
+  ask:
+  - My Skorupi keeps clawing my blueprints. A Spoink would just bounce quietly.
+  - Trade me a Spoink for Skorupi?
+  done: Skorupi's yours. Watch your papers.
+  after: Spoink bounces and my blueprints survive.
+  refuse: Then my blueprints keep getting shredded.
+- id: EW_C12_TRADE_2
+  kind: trade
+  chapter: 12
+  map: 753
+  spec: 753_glassmere.yaml
+  cell:
+  - 35
+  - 9
+  species: SWABLU
+  wants: CRAMORANT
+  name: Glassmere Fisher
+  sprite: NPC 25
+  ask:
+  - My Swablu keeps getting tangled in my fishing lines. A Cramorant would catch the fish for me.
+  - Trade me a Cramorant for Swablu?
+  done: Swablu's yours. It'll sing you to sleep.
+  after: Cramorant catches more than I ever did.
+  refuse: Then I'll keep untangling Swablu.
+- id: EW_C12_TRADE_3
+  kind: trade
+  chapter: 12
+  map: 347
+  spec: 347_palace_of_glass_gate.yaml
+  cell:
+  - 18
+  - 17
+  species: PANCHAM
+  wants: TAUROS
+  name: Veil Gate Herdsman
+  sprite: NPC 21
+  ask:
+  - My Pancham picks fights with the gate guards. A Tauros would at least guard the gate properly.
+  - Trade me a Tauros for Pancham?
+  done: Pancham's yours. Teach it some manners.
+  after: Tauros guards the gate better than the guards do.
+  refuse: Then Pancham and the guards keep brawling.
+- id: EW_C12_TRADE_4
+  kind: trade
+  chapter: 12
+  map: 346
+  spec: 346_speculum_mirror_city.yaml
+  cell:
+  - 9
+  - 25
+  species: RHYHORN
+  wants: DRAMPA
+  name: Mirror City Sculptor
+  sprite: NPC 05
+  ask:
+  - My Rhyhorn keeps charging its reflection in the mirrors. A Drampa would just sit and watch.
+  - Trade me a Drampa for Rhyhorn?
+  done: Rhyhorn's yours. Keep it away from mirrors.
+  after: Drampa sits and watches. Very restful.
+  refuse: Then the mirrors keep breaking.
+- id: EW_C13_GIFT_1
+  kind: gift
+  chapter: 13
+  map: 360
+  spec: 360_cragholm.yaml
+  cell:
+  - 29
+  - 27
+  species: GLIMMET
+  name: Cragholm Gem-Cutter
+  sprite: NPC 28
+  intro:
+  - This Glimmet came out of a geode I was cutting. It's been glittering on my bench ever since.
+  - It's too beautiful to keep in a workshop. Take it?
+  taken: Mind the poison. It's beautiful, not friendly.
+  after: My bench is dull without it.
+- id: EW_C13_STATIC_1
+  kind: static
+  chapter: 13
+  map: 772
+  spec: 772_yesterdays_road.yaml
+  cell:
+  - 36
+  - 28
+  species: ALAKAZAM
+  name: ''
+  sprite: Followers/ALAKAZAM
+  look: An Alakazam is sitting cross-legged on the road, spoons hovering around it. It already knows you're here.
+- id: EW_C13_TRADE_1
+  kind: trade
+  chapter: 13
+  map: 770
+  spec: 770_vigil.yaml
+  cell:
+  - 69
+  - 28
+  species: HIPPOPOTAS
+  wants: EEVEE
+  name: Vigil Lamplighter
+  sprite: NPC 15
+  ask:
+  - My Hippopotas keeps blowing sand into the lamps. An Eevee would just sit by them and keep me company.
+  - Trade me an Eevee for Hippopotas?
+  done: Hippopotas is yours. It'll keep you warm in the cold.
+  after: Eevee sits by the lamps every night. It's lovely.
+  refuse: Then the lamps keep filling with sand.
+- id: EW_C15_GIFT_1
+  kind: gift
+  chapter: 15
+  map: 400
+  spec: 400_cogsworth.yaml
+  cell:
+  - 62
+  - 41
+  species: DRACOZOLT
+  name: Cogsworth Restorer
+  sprite: NPC 03
+  intro:
+  - I rebuilt this Dracozolt from two fossils that didn't match. It works. It shouldn't, but it does.
+  - It needs a Trainer who won't ask too many questions. Will you take it?
+  taken: Don't think about it too hard. It doesn't.
+  after: I've stopped mixing fossils. Mostly.
+- id: EW_C15_GIFT_2
+  kind: gift
+  chapter: 15
+  map: 400
+  spec: 400_cogsworth.yaml
+  cell:
+  - 13
+  - 67
+  species: ELEKID
+  name: Cogsworth Electrician
+  sprite: NPC 16
+  intro:
+  - This Elekid keeps draining the city's power lines. It's growing fast.
+  - It needs a Trainer before it drains the whole city. Will you take it?
+  taken: Keep it charged. It's grumpy when it's empty.
+  after: The lights stay on now.
+- id: EW_C15_GIFT_3
+  kind: gift
+  chapter: 15
+  map: 400
+  spec: 400_cogsworth.yaml
+  cell:
+  - 54
+  - 30
+  species: FERROSEED
+  name: Cogsworth Clockmaker
+  sprite: NPC 12
+  intro:
+  - This Ferroseed got stuck in my clock tower gears. I pulled it out, but it keeps rolling back in.
+  - It needs somewhere else to roll. Take it?
+  taken: Mind the spikes. Always mind the spikes.
+  after: The clock keeps perfect time now.
+- id: EW_C15_STATIC_1
+  kind: static
+  chapter: 15
+  map: 800
+  spec: 800_the_noonless_road.yaml
+  cell:
+  - 26
+  - 12
+  species: ARMAROUGE
+  name: ''
+  sprite: Followers/ARMAROUGE
+  look: An Armarouge stands on the noonless road, its armour glowing like embers in the half-light.
+- id: EW_C15_STATIC_2
+  kind: static
+  chapter: 15
+  map: 801
+  spec: 801_the_slag_mesa.yaml
+  cell:
+  - 69
+  - 43
+  species: SINISTCHA
+  name: ''
+  sprite: Followers/SINISTCHA
+  look: A Sinistcha is sitting in a cracked teacup on the mesa, steaming gently.
+- id: EW_C15_TRADE_1
+  kind: trade
+  chapter: 15
+  map: 801
+  spec: 801_the_slag_mesa.yaml
+  cell:
+  - 55
+  - 33
+  species: AZURILL
+  wants: WIGLETT
+  name: Slag Mesa Prospector
+  sprite: NPC 10
+  ask:
+  - My Azurill keeps bouncing off into the slag pits. A Wiglett would stay buried and safe.
+  - Trade me a Wiglett for Azurill?
+  done: Azurill's yours. Keep it away from pits.
+  after: Wiglett stays buried. I can finally relax.
+  refuse: Then I keep fishing Azurill out of the slag.
+- id: EW_C15_TRADE_2
+  kind: trade
+  chapter: 15
+  map: 800
+  spec: 800_the_noonless_road.yaml
+  cell:
+  - 64
+  - 29
+  species: SCRAGGY
+  wants: POLTCHAGEIST
+  name: Noonless Road Wanderer
+  sprite: NPC 28
+  ask:
+  - My Scraggy picks fights with everything in the dark. A Poltchageist would just float about.
+  - Trade me a Poltchageist for Scraggy?
+  done: Scraggy's yours. Hold up its trousers.
+  after: Poltchageist floats about. Very peaceful.
+  refuse: Then Scraggy keeps picking fights.
+- id: EW_C17_GIFT_1
+  kind: gift
+  chapter: 17
+  map: 850
+  spec: 850_mothwell.yaml
+  cell:
+  - 65
+  - 20
+  species: FINIZEN
+  name: Mothwell Boatman
+  sprite: NPC 14
+  intro:
+  - This Finizen pulled me out of the water when I fell off my boat. It's a hero. A small one.
+  - It wants to be a bigger hero. Will you help it?
+  taken: Let it swim with you. It'll surprise you.
+  after: I don't fall off my boat any more. Not much.
+- id: EW_C17_GIFT_2
+  kind: gift
+  chapter: 17
+  map: 440
+  spec: 440_gloaming.yaml
+  cell:
+  - 38
+  - 57
+  species: HONEDGE
+  name: Gloaming Swordsmith
+  sprite: NPC 19
+  intro:
+  - This Honedge was a sword I forged. Then it started moving on its own.
+  - It needs someone to wield it. Carefully. Will you take it?
+  taken: Don't hold it by the hilt. It doesn't like that.
+  after: I forge plain swords now. Plain is safer.
+- id: EW_C17_GIFT_3
+  kind: gift
+  chapter: 17
+  map: 850
+  spec: 850_mothwell.yaml
+  cell:
+  - 46
+  - 21
+  species: SHELLDER
+  name: Mothwell Shellfish Seller
+  sprite: NPC 16
+  intro:
+  - This Shellder kept clamping onto my fingers. Now it won't let go of the counter.
+  - It needs a Trainer. Please. I need my counter back.
+  taken: Keep your fingers clear. I mean it.
+  after: I've got my counter back. And all my fingers.
+- id: EW_C17_GIFT_4
+  kind: gift
+  chapter: 17
+  map: 440
+  spec: 440_gloaming.yaml
+  cell:
+  - 16
+  - 17
+  species: WYNAUT
+  name: Gloaming Child
+  sprite: NPC 17
+  intro:
+  - This Wynaut follows me everywhere and says 'Wynaut' at everything. Mum says it's sweet.
+  - Mum says it's too sweet. Will you take it?
+  taken: It'll say 'Wynaut' a lot. Get used to it.
+  after: It's quiet now. Mum misses it too.
+- id: EW_C17_STATIC_1
+  kind: static
+  chapter: 17
+  map: 848
+  spec: 848_the_inverted_ward.yaml
+  cell:
+  - 30
+  - 21
+  species: SNEASLER
+  name: ''
+  sprite: Followers/SNEASLER
+  look: A Sneasler is clinging to the inverted ceiling, claws dug in, watching you upside down.
+- id: EW_C17_STATIC_2
+  kind: static
+  chapter: 17
+  map: 852
+  spec: 852_the_throat.yaml
+  cell:
+  - 15
+  - 27
+  species: CLODSIRE
+  name: ''
+  sprite: Followers/CLODSIRE
+  look: A Clodsire is lying in the throat of the cave, blocking half the passage. It does not intend to move.
+- id: EW_C17_STATIC_3
+  kind: static
+  chapter: 17
+  map: 844
+  spec: 844_lightless_deep.yaml
+  cell:
+  - 5
+  - 27
+  species: CERULEDGE
+  name: ''
+  sprite: Followers/CERULEDGE
+  look: A Ceruledge stands in the lightless deep, its blades burning with a cold blue flame.
+- id: EW_C17_STATIC_4
+  kind: static
+  chapter: 17
+  map: 840
+  spec: 840_the_blindwater.yaml
+  cell:
+  - 56
+  - 14
+  species: POLITOED
+  name: ''
+  sprite: Followers/POLITOED
+  look: A Politoed is sitting on a stone in the Blindwater, croaking a slow, deep tune into the dark.
+- id: EW_C17_TRADE_1
+  kind: trade
+  chapter: 17
+  map: 440
+  spec: 440_gloaming.yaml
+  cell:
+  - 21
+  - 51
+  species: BOUNSWEET
+  wants: DRACOVISH
+  name: Gloaming Fruit-Seller
+  sprite: NPC 12
+  ask:
+  - My Bounsweet keeps kicking the fruit off my stall. A Dracovish would at least catch fish for me to sell.
+  - Trade me a Dracovish for Bounsweet?
+  done: Bounsweet's yours. It smells lovely and kicks hard.
+  after: Dracovish catches more fish than I can sell.
+  refuse: Then the fruit keeps flying.
+- id: EW_C17_TRADE_2
+  kind: trade
+  chapter: 17
+  map: 850
+  spec: 850_mothwell.yaml
+  cell:
+  - 24
+  - 36
+  species: BUNNELBY
+  wants: SCATTERBUG
+  name: Mothwell Gardener
+  sprite: NPC 01
+  ask:
+  - My Bunnelby digs up every plant I put in. A Scatterbug would at least pollinate them.
+  - Trade me a Scatterbug for Bunnelby?
+  done: Bunnelby's yours. Let it dig somewhere else.
+  after: Scatterbug pollinates everything. My garden's never been better.
+  refuse: Then my garden keeps getting dug up.
+- id: EW_C17_TRADE_3
+  kind: trade
+  chapter: 17
+  map: 841
+  spec: 841_the_gloamwood_verge.yaml
+  cell:
+  - 46
+  - 50
+  species: COTTONEE
+  wants: FLITTLE
+  name: Gloamwood Weaver
+  sprite: NPC 18
+  ask:
+  - My Cottonee keeps floating off with my cotton. A Flittle would at least stay put.
+  - Trade me a Flittle for Cottonee?
+  done: Cottonee's yours. Keep it out of the wind.
+  after: Flittle stays put. My cotton stays put. Bliss.
+  refuse: Then my cotton keeps drifting away.

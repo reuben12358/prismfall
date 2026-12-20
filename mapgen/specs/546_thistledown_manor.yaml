@@ -43,9 +43,9 @@ events:
   at: [33, 33]
   sprite: NPC 03
   dir: left
-  commands: ['Fenwick, the butler (a ghost): *(bows)* The Players are rehearsing. Do come in. Do not, under any circumstances, do anything you are asked.',
-    'Fenwick: And mind the furniture. It moves when it thinks nobody is looking. Look at it, and it remembers its manners.', 'Fenwick: If you must pass
-      a chair, give it a wide berth: step aside early, while it''s still far off, and keep a clear pace between you.']
+  commands: ['Fenwick, the butler (a ghost): *(bows)* The Players are rehearsing. Do come in. Do not, under any circumstances, do anything you are asked.', 'Fenwick:
+      And mind the furniture. It moves when it thinks nobody is looking. Look at it, and it remembers its manners.', 'Fenwick: If you must pass a chair, give it a
+      wide berth: step aside early, while it''s still far off, and keep a clear pace between you.']
 - type: sign
   name: Portrait L
   at: [25, 29]
@@ -60,14 +60,14 @@ events:
   name: Rosamund's diary
   at: [17, 19]
   post: false
-  text: 'A diary on the side table, in a looping hand: "Hal always said the curtain call is the truest scene in any play. We bow in order of billing, smallest
-    part first: the Fool, then dear young Laertes, then I, and my Hal last of all."'
+  text: 'A diary on the side table, in a looping hand: "Hal always said the curtain call is the truest scene in any play. We bow in order of billing, smallest part
+    first: the Fool, then dear young Laertes, then I, and my Hal last of all."'
 - type: sign
   name: Gallery note
   at: [19, 8]
   post: false
-  text: 'A note pinned by the door, in a butler''s tidy hand: "Mistress, the chairs will not stay out of the alcoves. Once one backs in under a case it
-    cannot get out, so long as one keeps to the portrait side. - F."'
+  text: 'A note pinned by the door, in a butler''s tidy hand: "Mistress, the chairs will not stay out of the alcoves. Once one backs in under a case it cannot get
+    out, so long as one keeps to the portrait side. - F."'
 - type: sign
   name: Nook card
   at: [48, 26]
@@ -264,11 +264,11 @@ events:
   - graphic: {sprite: NPC 28, dir: down, opacity: 180}
     commands:
     - if: pfm?(:manor_scene_1) && pfm?(:manor_scene_2) && pfm?(:manor_scene_3)
-      then: ['Dame Rosamund: Three scenes, three triumphs! Darling, the second act is UPSTAIRS. The attic. The company is waiting.', 'Dame Rosamund: Through
-          the dining room and up the back stair. Mind the furniture. It is terribly jealous of the talent.']
-      else: ['Dame Rosamund: A visitor! An AUDIENCE! No - better! An ACTOR! We''re one short for the second act. Our Laertes passed on. Again.', 'Dame Rosamund:
-          Three scenes, darling. Hit your marks, say your lines. Miss them, and the company gets... restless.', 'Dame Rosamund: We heard there was trouble
-          at the Lantern two nights ago. Somebody stopped the show. (A shudder blows out three candles.) Unthinkable. Nobody stops the show.']
+      then: ['Dame Rosamund: Three scenes, three triumphs! Darling, the second act is UPSTAIRS. The attic. The company is waiting.', 'Dame Rosamund: Through the dining
+          room and up the back stair. Mind the furniture. It is terribly jealous of the talent.']
+      else: ['Dame Rosamund: A visitor! An AUDIENCE! No - better! An ACTOR! We''re one short for the second act. Our Laertes passed on. Again.', 'Dame Rosamund: Three
+          scenes, darling. Hit your marks, say your lines. Miss them, and the company gets... restless.', 'Dame Rosamund: We heard there was trouble at the Lantern
+          two nights ago. Somebody stopped the show. (A shudder blows out three candles.) Unthinkable. Nobody stops the show.']
   - cond: {switch: THISTLEDOWN_CLEARED}
     commands: ['The parlour is quiet. On the mantel, a playbill: THE THISTLEDOWN PLAYERS - FINAL SEASON.']
 - type: event
@@ -320,3 +320,31 @@ events:
     - {comment: 'Condition: quest_step(:EL_DOLL_WHO_WAITED) == :buttons'}
     - {script: 'pf_trial_talk(:DOLL_BUTTON)'}
   at: [24, 9]
+- type: event
+  name: EW static DELCATTY
+  at: [27, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/DELCATTY}
+    - A Delcatty is curled on a dusty armchair in the abandoned hall, as if the manor still belonged to it.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C02_STATIC_2))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/DELCATTY, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

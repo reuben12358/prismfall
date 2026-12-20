@@ -1612,4 +1612,91 @@ events:
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
+- type: event
+  name: EW Cogsworth Restorer
+  at: [62, 41]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Cogsworth Restorer: I rebuilt this Dracozolt from two fossils that didn''t match. It works. It shouldn''t, but it does.'
+    - 'Cogsworth Restorer: It needs a Trainer who won''t ask too many questions. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C15_GIFT_1)
+          then:
+          - 'Cogsworth Restorer: Don''t think about it too hard. It doesn''t.'
+          - selfswitch: [A, true]
+      - ['Cogsworth Restorer: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: ['Cogsworth Restorer: I''ve stopped mixing fossils. Mostly.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Cogsworth Electrician
+  at: [13, 67]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Cogsworth Electrician: This Elekid keeps draining the city''s power lines. It''s growing fast.'
+    - 'Cogsworth Electrician: It needs a Trainer before it drains the whole city. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C15_GIFT_2)
+          then:
+          - 'Cogsworth Electrician: Keep it charged. It''s grumpy when it''s empty.'
+          - selfswitch: [A, true]
+      - ['Cogsworth Electrician: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: ['Cogsworth Electrician: The lights stay on now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Cogsworth Clockmaker
+  at: [54, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Cogsworth Clockmaker: This Ferroseed got stuck in my clock tower gears. I pulled it out, but it keeps rolling back in.'
+    - 'Cogsworth Clockmaker: It needs somewhere else to roll. Take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C15_GIFT_3)
+          then:
+          - 'Cogsworth Clockmaker: Mind the spikes. Always mind the spikes.'
+          - selfswitch: [A, true]
+      - ['Cogsworth Clockmaker: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 12, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: ['Cogsworth Clockmaker: The clock keeps perfect time now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 12, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/400.npy

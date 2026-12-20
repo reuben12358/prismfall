@@ -586,4 +586,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
+- type: event
+  name: EW static CERULEDGE
+  at: [5, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/CERULEDGE}
+    - A Ceruledge stands in the lightless deep, its blades burning with a cold blue flame.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C17_STATIC_3))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/CERULEDGE, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/844.npy

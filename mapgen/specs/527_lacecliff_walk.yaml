@@ -311,3 +311,31 @@ events:
     move: fixed
     cond: {self: A}
   story: reboot_ch1
+- type: event
+  name: EW static BEEDRILL
+  at: [119, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/BEEDRILL}
+    - A Beedrill hovers over the cliff path, buzzing hard. It has picked this stretch of the walk as its own.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C01_STATIC_3))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/BEEDRILL, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

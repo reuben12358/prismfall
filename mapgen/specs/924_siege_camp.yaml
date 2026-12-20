@@ -208,3 +208,32 @@ events:
   to: {map: 670, x: 2, y: 29, dir: right}
   se: Door exit
   story: door_fixes
+- type: event
+  name: EW Siege Camp Engineer
+  at: [51, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Siege Camp Engineer: This Onix keeps tunnelling under the camp walls. The commander thinks it''s a spy.'
+    - 'Siege Camp Engineer: It isn''t. It''s just bored. Take it before they do something about it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C11_GIFT_1)
+          then:
+          - 'Siege Camp Engineer: Let it dig. It''s how it thinks.'
+          - selfswitch: [A, true]
+      - ['Siege Camp Engineer: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 24, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  - commands: ['Siege Camp Engineer: The walls stand. The commander still checks under them.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 24, dir: down}
+    cond: {self: A}
+  story: event_wave

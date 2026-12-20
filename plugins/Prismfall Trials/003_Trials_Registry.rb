@@ -82,7 +82,9 @@ module Prismfall
     KEYS = [
       :species, :level, :form, :gender, :shiny, :nature, :ability, :ability_index, :item, :moves,
       :ivs, :evs, :nickname, :ball, :happiness, :obtain_text, :ot_name,
-      :kind,       # :battle (wild, catchable), :gift, :egg, :boss (boss battle, then :joins/:reward)
+      :kind,       # :battle (wild, catchable), :gift, :egg, :boss (boss battle, then :joins/:reward), :trade
+      :wants,      # :trade: the species the trader takes from your party (006)
+      :floor, :promise, :arrives,   # a gift whose line comes later: the seals it waits for, said at the hand-over, said on arrival (006)
       :field,      # field for the battle (Symbol) or nil = map default
       :can_run,    # default false for :battle and :boss
       :catchable,  # default true for :battle

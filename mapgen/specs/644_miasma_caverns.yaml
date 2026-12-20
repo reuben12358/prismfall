@@ -1159,4 +1159,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
+- type: event
+  name: EW static HONCHKROW
+  at: [14, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/HONCHKROW}
+    - A Honchkrow is perched on a stalagmite, surrounded by stolen trinkets. It caws as if you owe it something.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C07_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/HONCHKROW, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/644.npy

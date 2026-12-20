@@ -40,260 +40,171 @@ raw: data/raw/303.npy
 events:
 - type: warp
   name: North to Thanes Harbour 15
-  at:
-  - 15
-  - 6
-  to:
-    map: 300
-    x: 23
-    y: 38
-    dir: up
+  at: [15, 6]
+  to: {map: 300, x: 23, y: 38, dir: up}
   se: Door enter
 - type: warp
   name: North to Thanes Harbour 16
-  at:
-  - 16
-  - 6
-  to:
-    map: 300
-    x: 23
-    y: 38
-    dir: up
+  at: [16, 6]
+  to: {map: 300, x: 23, y: 38, dir: up}
   se: Door enter
 - type: warp
   name: North to Thanes Harbour 17
-  at:
-  - 17
-  - 6
-  to:
-    map: 300
-    x: 23
-    y: 38
-    dir: up
+  at: [17, 6]
+  to: {map: 300, x: 23, y: 38, dir: up}
   se: Door enter
 - type: warp
   name: North to Thanes Harbour 18
-  at:
-  - 18
-  - 6
-  to:
-    map: 300
-    x: 23
-    y: 38
-    dir: up
+  at: [18, 6]
+  to: {map: 300, x: 23, y: 38, dir: up}
   se: Door enter
 - type: warp
   name: North to Thanes Harbour 19
-  at:
-  - 19
-  - 6
-  to:
-    map: 300
-    x: 23
-    y: 38
-    dir: up
+  at: [19, 6]
+  to: {map: 300, x: 23, y: 38, dir: up}
   se: Door enter
 - type: warp
   name: North to Thanes Harbour 20
-  at:
-  - 20
-  - 6
-  to:
-    map: 300
-    x: 23
-    y: 38
-    dir: up
+  at: [20, 6]
+  to: {map: 300, x: 23, y: 38, dir: up}
   se: Door enter
 - type: event
   name: South to Whalebone Road 16
-  at:
-  - 16
-  - 22
+  at: [16, 22]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map712.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone
-        Road toward Frostfang Pass.'
+      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass.'
       - 'Icewall Watchman: Sled-crews are digging a track through; step north into Thane''s Harbour for now.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South to Whalebone Road 17
-  at:
-  - 17
-  - 22
+  at: [17, 22]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map712.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone
-        Road toward Frostfang Pass.'
+      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass.'
       - 'Icewall Watchman: Sled-crews are digging a track through; step north into Thane''s Harbour for now.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South to Whalebone Road 18
-  at:
-  - 18
-  - 22
+  at: [18, 22]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map712.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone
-        Road toward Frostfang Pass.'
+      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass.'
       - 'Icewall Watchman: Sled-crews are digging a track through; step north into Thane''s Harbour for now.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South to Whalebone Road 19
-  at:
-  - 19
-  - 22
+  at: [19, 22]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map712.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 712\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone
-        Road toward Frostfang Pass.'
+      - 'Icewall Watchman: Hold there, traveller — blizzard squalls have buried the whale-rib arches south along the Whalebone Road toward Frostfang Pass.'
       - 'Icewall Watchman: Sled-crews are digging a track through; step north into Thane''s Harbour for now.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gate Skald
-  at:
-  - 14
-  - 15
+  at: [14, 15]
   pages:
-  - graphic:
-      sprite: NPC 21
-      dir: right
+  - graphic: {sprite: NPC 21, dir: right}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[128]\n  pbMessage(_INTL(\"Gate Skald: I told them the ice past the towers was thin. They\
-        \ had a machine that said it was fine. The lake didn't read the machine.\"))\nelse\n  pbMessage(_INTL(\"Gate Skald:\
-        \ Mind the ice past the towers inside the city. It's thin.\"))\n  pbMessage(_INTL(\"Gate Skald: It's been thin since\
-        \ the summer. They say it's fine. They've got a machine that says it's fine.\"))\nend"
+    - {script: "if $game_switches[128]\n  pbMessage(_INTL(\"Gate Skald: I told them the ice past the towers was thin. They had a machine that said it was fine. The\
+        \ lake didn't read the machine.\"))\nelse\n  pbMessage(_INTL(\"Gate Skald: Mind the ice past the towers inside the city. It's thin.\"))\n  pbMessage(_INTL(\"\
+        Gate Skald: It's been thin since the summer. They say it's fine. They've got a machine that says it's fine.\"))\nend"}
 - type: event
   name: Icewall Captain
-  at:
-  - 14
-  - 9
+  at: [14, 9]
   pages:
-  - graphic:
-      sprite: trainer_ISENMAR_OFFICER
-      dir: down
+  - graphic: {sprite: trainer_ISENMAR_OFFICER, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_variables[132] >= 7 || $game_switches[128]\n  pbMessage(_INTL(\"Icewall Captain: By order of Thane\
-        \ Eirik, south-bound family sleds have right of way through the Icewall Gate.\"))\n  pbMessage(_INTL(\"Icewall Captain:\
-        \ Keep your lantern lit — the road south over Frostfang is crowded tonight.\"))\nelse\n  pbMessage(_INTL(\"Icewall\
-        \ Captain: Welcome to Rimeholt. Warden Anja's down on Thane's Harbour drilling the schoolkids — and arguing with a\
-        \ very determined girl from Verdance.\"))\n  pbMessage(_INTL(\"Icewall Captain: Follow the north arch straight out\
-        \ onto the harbour flats.\"))\nend"
+    - {script: "if $game_variables[132] >= 7 || $game_switches[128]\n  pbMessage(_INTL(\"Icewall Captain: By order of Thane Eirik, south-bound family sleds have right\
+        \ of way through the Icewall Gate.\"))\n  pbMessage(_INTL(\"Icewall Captain: Keep your lantern lit — the road south over Frostfang is crowded tonight.\"))\n\
+        else\n  pbMessage(_INTL(\"Icewall Captain: Welcome to Rimeholt. Warden Anja's down on Thane's Harbour drilling the schoolkids — and arguing with a very determined\
+        \ girl from Verdance.\"))\n  pbMessage(_INTL(\"Icewall Captain: Follow the north arch straight out onto the harbour flats.\"))\nend"}
 - type: event
   name: Icewall Sentry
-  at:
-  - 21
-  - 9
+  at: [21, 9]
   pages:
-  - graphic:
-      sprite: trainer_ISENMAR_SOLDIER_M
-      dir: down
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Icewall Sentry: Packed glacial stone, cut whale-ribs, and Meridian''s shiny brass scanner arch bolted straight on top
-      of it.'
-    - 'Icewall Sentry: Funny how the old ice never needed a power bill to stay standing.'
+    commands: ['Icewall Sentry: Packed glacial stone, cut whale-ribs, and Meridian''s shiny brass scanner arch bolted straight on top of it.', 'Icewall Sentry: Funny
+        how the old ice never needed a power bill to stay standing.']
 - type: event
   name: Ice-Climber Halvor
-  at:
-  - 28
-  - 12
+  at: [28, 12]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: up
+  - graphic: {sprite: NPC 18, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - 'Ice-Climber Halvor: We test pitons along the east curtain of the Icewall every morning before the sun hits it.'
-    - 'Ice-Climber Halvor: Once you''ve got Warden Anja''s Sounding Badge, ask around the wall — a good Rock Climb harness
-      gets you down sheer faces as cleanly as up.'
+    commands: ['Ice-Climber Halvor: We test pitons along the east curtain of the Icewall every morning before the sun hits it.', 'Ice-Climber Halvor: Once you''ve
+        got Warden Anja''s Sounding Badge, ask around the wall — a good Rock Climb harness gets you down sheer faces as cleanly as up.']
   - commands:
     - 'Ice-Climber Halvor: We''re climbing down today, not up. Same rope.'
-    - script: pbReceiveItem(:TM100)
-    - selfswitch:
-      - A
-      - true
+    - {script: 'pbReceiveItem(:TM100)'}
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 18
-      dir: up
+    graphic: {sprite: NPC 18, dir: up}
     cond:
-      var:
-      - CH11_STEP
-      - 7
+      var: [CH11_STEP, 7]
     story: ch11
-  - commands:
-    - 'Ice-Climber Halvor: We''re climbing down today, not up. Same rope.'
+  - commands: ['Ice-Climber Halvor: We''re climbing down today, not up. Same rope.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 18
-      dir: up
-    cond:
-      self: A
+    graphic: {sprite: NPC 18, dir: up}
+    cond: {self: A}
     story: ch11
 - type: sign
   name: Icewall Gate Sign
-  at:
-  - 12
-  - 15
+  at: [12, 15]
   post: false
   text: 'RIMEHOLT — ICEWALL GATE
 
     ↑ Thane''s Harbour & Whalebone Keep · ↓ The Whalebone Road & Frostfang Pass'
 - type: sign
   name: Meridian Scanner Plaque
-  at:
-  - 22
-  - 15
+  at: [22, 15]
   post: false
   text: ◆ PRIORITY GUEST ◆ Welcome to Rimeholt. Warmth is a right. — Meridian Heat Services.
 - type: item
   name: Item (Hyper Potion)
-  at:
-  - 8
-  - 17
+  at: [8, 17]
   item: HYPERPOTION
   hidden: false
 - type: item
   name: HiddenItem (Snowball)
-  at:
-  - 30
-  - 17
+  at: [30, 17]
   item: SNOWBALL
   hidden: true
 - type: event
@@ -305,100 +216,103 @@ events:
   - commands:
     - move:
         who: player
-        route:
-        - up
-        - up
+        route: [up, up]
         wait: true
-    - script: 'pbSEPlay("Mining ping", 60, 130)
+    - {script: 'pbSEPlay("Mining ping", 60, 130)
 
         pbWait(0.12)
 
-        pbSEPlay("Mining ping", 60, 110)'
+        pbSEPlay("Mining ping", 60, 110)'}
     - ◆ PRIORITY GUEST ◆ Welcome to Rimeholt, \PN. Warmth is a right. Meridian Heat Services.
-    - script: pfm_face("Gate Skald", :player)
+    - {script: 'pfm_face("Gate Skald", :player)'}
     - Mind the ice past the towers. It's thin.
     - It's been thin since the summer. They say it's fine.
     - They've got a machine that says it's fine.
     - move:
         who: Gate Skald
-        route:
-        - turn_right
+        route: [turn_right]
         wait: true
     - move:
         who: player
-        route:
-        - turn_right
+        route: [turn_right]
         wait: true
     - raw:
       - 203
-      - - 6
-        - 12
-        - 4
-    - wait: 50
+      - [6, 12, 4]
+    - {wait: 50}
     - raw:
       - 203
-      - - 8
-        - 3
-        - 4
-    - wait: 24
-    - script: pbSEPlay("Anim/Water1", 50, 60)
-    - wait: 30
-    - script: pbSEPlay("Anim/Water1", 40, 55)
-    - wait: 50
-    - script: pfm_pan_home(24)
+      - [8, 3, 4]
+    - {wait: 24}
+    - {script: 'pbSEPlay("Anim/Water1", 50, 60)'}
+    - {wait: 30}
+    - {script: 'pbSEPlay("Anim/Water1", 40, 55)'}
+    - {wait: 50}
+    - {script: pfm_pan_home(24)}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - var:
-      - CH11_STEP
-      - 2
-    - script: $PokemonGlobal.pf_quests.delete(:ch11_eighteen_roads) rescue nil
-    - script: pfm_quest(:ch11_eighteen_roads, "Eighteen Roads", "Find Warden Anja Sorrel. The Lake Hall is on the ice past
-        the harbour.")
-    - selfswitch:
-      - A
-      - true
+    - var: [CH11_STEP, 2]
+    - {script: '$PokemonGlobal.pf_quests.delete(:ch11_eighteen_roads) rescue nil'}
+    - {script: 'pfm_quest(:ch11_eighteen_roads, "Eighteen Roads", "Find Warden Anja Sorrel. The Lake Hall is on the ice past the harbour.")'}
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 1
+      var: [CH11_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      self: A
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var:
-      - CH11_STEP
-      - 2
-  at:
-  - 0
-  - 0
+      var: [CH11_STEP, 2]
+  at: [0, 0]
   story: ch11
 - type: event
   name: Rimeholt Door (8,13)
-  at:
-  - 8
-  - 13
+  at: [8, 13]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - se: GUI sel buzzer
+    - {se: GUI sel buzzer}
     - The heavy whalebone-ribbed door is barred against the fjord gale. Peat smoke curls steadily from the chimney.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: acts2_5_overhaul
+- type: event
+  name: EW Icewall Gate Scholar
+  at: [35, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Icewall Gate Scholar: I thawed this Omanyte out of the gate ice. It''s been alive for a very long time.'
+    - 'Icewall Gate Scholar: It should see the world before it''s gone. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C10_GIFT_4)
+          then:
+          - 'Icewall Gate Scholar: Take it to the sea one day. It''s been waiting.'
+          - selfswitch: [A, true]
+      - ['Icewall Gate Scholar: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 08, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  - commands: ['Icewall Gate Scholar: I''m writing a paper about it. Nobody believes me.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 08, dir: down}
+    cond: {self: A}
+  story: event_wave

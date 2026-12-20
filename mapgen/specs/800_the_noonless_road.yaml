@@ -273,4 +273,61 @@ events:
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
+- type: event
+  name: EW static ARMAROUGE
+  at: [26, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ARMAROUGE}
+    - An Armarouge stands on the noonless road, its armour glowing like embers in the half-light.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C15_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ARMAROUGE, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Noonless Road Wanderer
+  at: [64, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Noonless Road Wanderer: My Scraggy picks fights with everything in the dark. A Poltchageist would just float about.'
+    - 'Noonless Road Wanderer: Trade me a Poltchageist for Scraggy?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C15_TRADE_2)
+          then:
+          - 'Noonless Road Wanderer: Scraggy''s yours. Hold up its trousers.'
+          - selfswitch: [A, true]
+      - ['Noonless Road Wanderer: Then Scraggy keeps picking fights.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: ['Noonless Road Wanderer: Poltchageist floats about. Very peaceful.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/800.npy

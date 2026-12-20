@@ -463,4 +463,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
+- type: event
+  name: EW static POLITOED
+  at: [56, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/POLITOED}
+    - A Politoed is sitting on a stone in the Blindwater, croaking a slow, deep tune into the dark.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C17_STATIC_4))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/POLITOED, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/840.npy

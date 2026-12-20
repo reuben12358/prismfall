@@ -1612,6 +1612,80 @@ check("the puzzle boxes (#{bx[:n]}): the engine solves each with its proof, a wr
       "puts it back, it pays once (#{bx[:mons]}/#{bx[:want]} Pokemon), every gift inside its floor, every box on its map from its chapter",
       bx[:n] >= 121 && bx[:solved] == bx[:n] && bx[:mons] == bx[:want] && bx[:probs].empty?, bx[:probs].first(6).join("; "))
 
+# ---- 2026-12-20: event Pokemon wave 2 (Trials 145 from design/content/event_wave.yaml; story_zzz_event_wave.py).
+# Every gift, egg, static and trade: builds, within its line's floor and the Warden gates, on its map from its chapter;
+# a trade takes only the species it wants, once, and hands over its own Pokemon.
+ew = begin
+  em = Prismfall::EventMons
+  wave = YAML.load_file(File.join(__dir__, "..", "..", "design", "content", "event_wave.yaml"))["events"]
+  floors = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "line_floors.json")))
+  wardens = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "warden_gates.json")))["wardens"]
+  probs = []; specs = {}
+  wave.each do |w|
+    id = w["id"].to_sym
+    d = em.get(id)
+    next probs << "#{id}: not registered" if !d
+    probs << "#{id}: :badges #{d[:badges]} for Chapter #{d[:chapter]}" if d[:badges] != d[:chapter] - 1 || d[:chapter] != w["chapter"]
+    probs << "#{id}: kind #{d[:kind]} for #{w['kind']}" if d[:kind] != { "gift" => :gift, "egg" => :egg, "static" => :battle, "trade" => :trade }[w["kind"]]
+    pk = (em.build(id) rescue nil)
+    probs << "#{id}: does not build" if !pk || pk.species != d[:species]
+    sp = GameData::Species.get_species_form(d[:species], d[:form] || 0)
+    probs << "#{id}: legendary" if (sp.flags & %w[Legendary Mythical UltraBeast Paradox]).any?
+    line = [d[:species]]; q = [d[:species]]
+    while (x = q.shift)
+      GameData::Species.get(x).get_evolutions(true).each { |e| next if line.include?(e[0]); line << e[0]; q << e[0] }
+    end
+    fl = line.map { |x| floors[x.to_s] || 0 }.max
+    probs << "#{id}: line floor #{fl} > #{d[:badges]} badges" if fl > d[:badges]
+    types = line.map { |x| GameData::Species.get(x).types }.flatten.uniq.map(&:to_s)
+    wardens.each_with_index do |wd, i|
+      next if i + 1 <= d[:badges] || !wd["answers"]
+      hit = types & wd["answers"]
+      probs << "#{id}: #{hit.join('/')} answers Warden #{i + 1}" if hit.any?
+    end
+    probs << "#{id}: wants #{d[:wants].inspect}" if d[:kind] == :trade && !GameData::Species.exists?(d[:wants])
+    f = File.join(__dir__, "..", "..", "mapgen", "specs", w["spec"])
+    specs[f] ||= YAML.load_stream(File.read(f)).select { |x| x.is_a?(Hash) }
+    doc = specs[f].find { |x| x["id"] == w["map"] }
+    evs = (doc && doc["events"] || []).select { |e| e["name"].to_s.start_with?("EW ") && e.to_s.include?("(:#{id})") }
+    next probs << "#{id}: #{evs.length} events on map #{w['map']}" if evs.length != 1
+    pg = evs[0]["pages"].find { |pp| pp.to_s.include?("(:#{id})") }
+    probs << "#{id}: not gated to Chapter #{w['chapter']}" if pg["cond"] != { "var" => ["STORY_CHAPTER", w["chapter"]] }
+  end
+  # a trade, played: without the species it refuses; with it, it swaps once
+  t = wave.find { |w| w["kind"] == "trade" }
+  tid = t["id"].to_sym; td = em.get(tid)
+  party0 = $player.party.dup; msg0 = method(:pbMessage)
+  said = []
+  Object.send(:define_method, :pbMessage) { |m, cmds = nil, *_r, &_b| said << m.to_s; cmds ? 0 : 0 }
+  choose0 = method(:pbChoosePokemon); trade0 = method(:pbStartTrade)
+  Object.send(:define_method, :pbChoosePokemon) do |var, _nv, able = nil, *_r|
+    $game_variables[var] = $player.party.index { |pk| able.nil? || able.call(pk) } || -1
+  end
+  Object.send(:define_method, :pbStartTrade) do |idx, newpoke, nick, trainer, *_r|
+    newpoke.owner = Pokemon::Owner.new_foreign(trainer, 0); newpoke.name = nick; newpoke.obtain_method = 2
+    $player.party[idx] = newpoke
+  end
+  em.set_status(tid, nil)
+  $player.party = [Pokemon.new(:PIKACHU, 30)]
+  none = em.trade(tid)
+  $player.party = [Pokemon.new(:PIKACHU, 30), Pokemon.new(td[:wants], 30)]
+  did = em.trade(tid)
+  got = $player.party.map(&:species)
+  again = em.trade(tid)
+  Object.send(:define_method, :pbMessage, msg0); Object.send(:define_method, :pbChoosePokemon, choose0)
+  Object.send(:define_method, :pbStartTrade, trade0)
+  $player.party = party0
+  probs << "trade #{tid}: none #{none.inspect}, did #{did.inspect}, party #{got.inspect}, again #{again.inspect}" if
+    none || !did || got != [:PIKACHU, td[:species]] || again || em.status(tid) != :traded
+  em.set_status(tid, nil)
+  { :n => wave.length, :kinds => wave.map { |w| w["kind"] }.tally, :probs => probs }
+rescue StandardError => e
+  { :n => 0, :probs => ["#{e.class}: #{e.message} #{e.backtrace.first(3).join(' | ')}"] }
+end
+check("event Pokemon wave 2 (#{ew[:n]}: #{ew[:kinds].inspect}): each builds, inside its floor and the Warden gates, once on its map " \
+      "from its chapter; a trade takes only its species, once", ew[:n] >= 141 && ew[:probs].empty?, ew[:probs].first(6).join("; "))
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

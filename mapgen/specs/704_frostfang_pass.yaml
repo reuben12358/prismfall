@@ -496,4 +496,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
+- type: event
+  name: EW static KABUTOPS
+  at: [9, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/KABUTOPS}
+    - A Kabutops stands in the frozen pass, scythes raised. It must have thawed out of the ice.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C10_STATIC_4))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/KABUTOPS, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/704.npy

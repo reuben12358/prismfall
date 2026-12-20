@@ -2072,3 +2072,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 5]
   story: puzzle_boxes
+- type: event
+  name: EW Aquifer Digger
+  at: [33, 6]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Aquifer Digger: This Sandshrew keeps digging into the aquifer channels and flooding the quarter.'
+    - 'Aquifer Digger: We''ve given up fixing the walls. Take it somewhere drier?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C05_GIFT_1)
+          then:
+          - 'Aquifer Digger: Let it dig in sand, not walls.'
+          - selfswitch: [A, true]
+      - ['Aquifer Digger: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 01, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  - commands: ['Aquifer Digger: The channels hold now. The walls thank you.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 01, dir: down}
+    cond: {self: A}
+  story: event_wave

@@ -683,4 +683,32 @@ events:
   at: [43, 22]
   item: HEATROCK
   hidden: true
+- type: event
+  name: EW static BEWEAR
+  at: [37, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/BEWEAR}
+    - A Bewear is sitting in the Cinderhorn passage, arms open. It looks friendly. Bewear are not friendly.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C08_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/BEWEAR, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/665.npy

@@ -324,4 +324,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 13]
   story: puzzle_boxes
+- type: event
+  name: EW static ALAKAZAM
+  at: [36, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ALAKAZAM}
+    - An Alakazam is sitting cross-legged on the road, spoons hovering around it. It already knows you're here.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C13_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ALAKAZAM, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/772.npy

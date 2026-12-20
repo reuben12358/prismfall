@@ -3026,3 +3026,91 @@ events:
     move: fixed
     graphic: {sprite: NPC 20, dir: up}
   story: fernveil
+- type: event
+  name: EW Pearl Diver
+  at: [57, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Pearl Diver: I''ve been diving for pearls since I was nine. This Clamperl followed me up from the reef last week and won''t go back down.'
+    - 'Pearl Diver: It''s got a pearl inside it, but it''s not for sale. Will you take care of it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C03_GIFT_1)
+          then:
+          - 'Pearl Diver: Keep it in water when you can. It sulks when it''s dry.'
+          - selfswitch: [A, true]
+      - ['Pearl Diver: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 23, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Pearl Diver: I still dive every morning. It''s lonely down there now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 23, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Ebbmouth Fisher
+  at: [49, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ebbmouth Fisher: This Finneon swims round my boat every night. Its fins glow, and the fish come up to see.'
+    - 'Ebbmouth Fisher: I''d rather it shine for someone with a longer journey. Take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C03_GIFT_6)
+          then:
+          - 'Ebbmouth Fisher: At night, let it out near water. You''ll see why I kept it.'
+          - selfswitch: [A, true]
+      - ['Ebbmouth Fisher: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Ebbmouth Fisher: The nights are darker on the water now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Ebbmouth Child
+  at: [23, 51]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ebbmouth Child: We found an Egg in the reeds by the river. Gran says it''s a Psyduck Egg because it''s giving her a headache.'
+    - 'Ebbmouth Child: Gran won''t let me keep it. Will you take it?'
+    - choices: [Take the Egg., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C03_EGG_1)
+          then:
+          - 'Ebbmouth Child: When it hatches, tell it Ebbmouth says hello.'
+          - selfswitch: [A, true]
+          else: ['Ebbmouth Child: You''ve no room for it. Come back when you do.']
+      - ['Ebbmouth Child: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 08, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Ebbmouth Child: Gran''s headache went away. She says thank you.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 08, dir: down}
+    cond: {self: A}
+  story: event_wave

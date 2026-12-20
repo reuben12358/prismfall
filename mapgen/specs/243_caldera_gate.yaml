@@ -488,3 +488,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
+- type: event
+  name: EW Caldera Gate Sentry
+  at: [19, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Caldera Gate Sentry: This Mantyke came up the hot river from the sea and got stuck in the caldera pools.'
+    - 'Caldera Gate Sentry: It needs cold water. Take it back to the sea for me?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C07_GIFT_3)
+          then:
+          - 'Caldera Gate Sentry: Get it to water soon. It''s been patient.'
+          - selfswitch: [A, true]
+      - ['Caldera Gate Sentry: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  - commands: ['Caldera Gate Sentry: The caldera pools are empty again. Good.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond: {self: A}
+  story: event_wave

@@ -592,4 +592,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
+- type: event
+  name: EW static AGGRON
+  at: [22, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/AGGRON}
+    - An Aggron is standing on the storm-roof, lightning playing over its armour. It glares at you.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C12_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/AGGRON, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/746.npy

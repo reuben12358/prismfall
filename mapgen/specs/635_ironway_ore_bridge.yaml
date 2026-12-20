@@ -1090,3 +1090,31 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: EW static BELLOSSOM
+  at: [40, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/BELLOSSOM}
+    - A Bellossom is dancing on the ore-bridge rail, petals swaying in the hot wind from below.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C08_STATIC_3))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/BELLOSSOM, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

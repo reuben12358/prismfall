@@ -36,316 +36,299 @@ tileset: 53
 events:
 - type: warp
   name: Mine mouth
-  at:
-  - 9
-  - 25
+  at: [9, 25]
   link: R3_MINE
-  arrive:
-  - 9
-  - 26
-  - down
+  arrive: [9, 26, down]
   se: Door exit
 - type: sign
   name: Road sign
-  at:
-  - 25
-  - 44
-  text: THISTLEDOWN LEA -- The lands of House Thistledown (extinct). v The Dyers' Ford - -> Gossamer Wood & Briarwick - ^
-    Thistledown Manor (PRIVATE. DECEASED.)
+  at: [25, 44]
+  text: THISTLEDOWN LEA -- The lands of House Thistledown (extinct). v The Dyers' Ford - -> Gossamer Wood & Briarwick - ^ Thistledown Manor (PRIVATE. DECEASED.)
   post: false
 - type: event
   name: The Lea
-  at:
-  - 22
-  - 46
+  at: [22, 46]
   pages:
   - trigger: touch
     commands:
-    - '\pf[JUNO,happy]Juno: Mum says the Thistledowns were actors. All of them. Even the dog. They played Saltmere for a hundred
-      years and then they all died in the same winter.'
-    - '\pf[JUNO,neutral]Juno: People say they''re still up there. Rehearsing. I''d like to see that. From a distance. A long
-      distance.'
-    - selfswitch:
-      - A
-      - true
-  - cond:
-      self: A
+    - '\pf[JUNO,happy]Juno: Mum says the Thistledowns were actors. All of them. Even the dog. They played Saltmere for a hundred years and then they all died in the
+      same winter.'
+    - '\pf[JUNO,neutral]Juno: People say they''re still up there. Rehearsing. I''d like to see that. From a distance. A long distance.'
+    - selfswitch: [A, true]
+  - cond: {self: A}
     commands: []
 - type: sign
   name: Manor sign
-  at:
-  - 61
-  - 24
+  at: [61, 24]
   text: 'THISTLEDOWN MANOR
 
     Home of the Thistledown Players. Closed since AF 211.'
   post: false
 - type: event
   name: Drover
-  at:
-  - 40
-  - 26
+  at: [40, 26]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: down
+  - graphic: {sprite: NPC 25, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Race you to the fence!
-    - He wins. He always wins. He has a Ponyta.
+    commands: [Race you to the fence!, He wins. He always wins. He has a Ponyta.]
 - type: event
   name: Ponyta
-  at:
-  - 36
-  - 22
+  at: [36, 22]
   pages:
-  - graphic:
-      sprite: Followers/PONYTA
-      dir: down
+  - graphic: {sprite: Followers/PONYTA, dir: down}
     trigger: action
     move: random
     commands:
-    - script: Pokemon.play_cry(:PONYTA, 0, 80, 105) rescue nil
+    - {script: 'Pokemon.play_cry(:PONYTA, 0, 80, 105) rescue nil'}
     - It tosses its mane. Show-off.
 - type: event
   name: Fisherman on the bridge
-  at:
-  - 25
-  - 47
+  at: [25, 47]
   pages:
-  - graphic:
-      sprite: trainer_FISHERMAN
-      dir: left
+  - graphic: {sprite: trainer_FISHERMAN, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Bridge toll's a copper. Nobody's collected it since the house died. I just tell people. Habit.
+    commands: [Bridge toll's a copper. Nobody's collected it since the house died. I just tell people. Habit.]
 - type: item
-  at:
-  - 26
-  - 59
+  at: [26, 59]
   item: GREATBALL
   hidden: true
   name: HiddenItem (under the bridge)
 - type: event
   name: Mower
-  at:
-  - 80
-  - 40
+  at: [80, 40]
   pages:
-  - graphic:
-      sprite: NPC 03
-      dir: down
+  - graphic: {sprite: NPC 03, dir: down}
     trigger: action
     commands:
     - Nobody's mown the Lea in sixty years. You can't buy land off a dead family. They won't come to the door.
     - Sit by the fire a bit. Kettle's on.
-    - se: Anim/HealBell
-    - script: pfm_flash(255, 245, 210, 10, 120)
-    - heal: true
+    - {se: Anim/HealBell}
+    - {script: 'pfm_flash(255, 245, 210, 10, 120)'}
+    - {heal: true}
     - Your party is rested.
-  - cond:
-      switch: CH2_THISTLE_DONE
-    graphic:
-      sprite: NPC 03
-      dir: down
+  - cond: {switch: CH2_THISTLE_DONE}
+    graphic: {sprite: NPC 03, dir: down}
     trigger: action
     commands:
     - Pair of Directorate surveyors came through at dawn with brass cages. Nodded to me. Mannerly. Went toward Gossamer Wood.
     - Kettle's still on if you need a rest.
-    - se: Anim/HealBell
-    - script: pfm_flash(255, 245, 210, 10, 120)
-    - heal: true
+    - {se: Anim/HealBell}
+    - {script: 'pfm_flash(255, 245, 210, 10, 120)'}
+    - {heal: true}
     - Your party is rested.
 - type: trainer
-  at:
-  - 52
-  - 38
+  at: [52, 38]
   sight: 4
   dir: down
   sprite: trainer_PICNICKER
-  trainer:
-  - PICNICKER
-  - Edie
+  trainer: [PICNICKER, Edie]
   intro: Ada beat me on Windfall Row last year. I've been training on the Lea all spring.
   after: '...I''ll write to Ada. I''ll lie.'
 - type: trainer
-  at:
-  - 36
-  - 32
+  at: [36, 32]
   sight: 4
   dir: down
   sprite: trainer_PICNICKER
-  trainer:
-  - PICNICKER
-  - Bryony
+  trainer: [PICNICKER, Bryony]
   intro: Meadow picnic! Battle before the sandwiches, not after!
   after: The river's lovely from the bridge.
 - type: trainer
-  at:
-  - 74
-  - 46
+  at: [74, 46]
   sight: 4
   dir: down
   sprite: trainer_FISHERMAN
-  trainer:
-  - FISHERMAN
-  - Hale
+  trainer: [FISHERMAN, Hale]
   intro: You scared the fish! Now you owe me a battle.
   after: Reeled in a loss. Happens.
 - type: trainer
-  at:
-  - 92
-  - 28
+  at: [92, 28]
   sight: 4
   dir: down
   sprite: trainer_TWINS
-  trainer:
-  - TWINS
-  - Bel & Bea
+  trainer: [TWINS, Bel & Bea]
   intro: 'Twins: We battle together! Always together!'
   after: 'Twins: Saltmere''s south. They do plays there!'
-  rules:
-  - setBattleRule("double")
+  rules: [setBattleRule("double")]
 - type: trainer
-  at:
-  - 112
-  - 34
+  at: [112, 34]
   sight: 4
   dir: left
   sprite: trainer_YOUNGSTER
-  trainer:
-  - YOUNGSTER
-  - Corin
+  trainer: [YOUNGSTER, Corin]
   intro: Saltmere badge? Prove it!
   after: My team's the coolest! ...Was.
 - type: event
   name: Broken mill
-  at:
-  - 96
-  - 46
+  at: [96, 46]
   pages:
   - trigger: action
-    commands:
-    - The broken mill. The wheel is stuck half in the race. Someone has fished it clean of Magikarp.
+    commands: [The broken mill. The wheel is stuck half in the race. Someone has fished it clean of Magikarp.]
 - type: event
   name: Bamboo stand
-  at:
-  - 112
-  - 23
+  at: [112, 23]
   pages:
   - trigger: action
-    commands:
-    - A bamboo stand, planted by a Thistledown who wanted "something foreign". The Pancham agree.
+    commands: ['A bamboo stand, planted by a Thistledown who wanted "something foreign". The Pancham agree.']
 - type: event
   name: Pancham
-  at:
-  - 108
-  - 23
+  at: [108, 23]
   pages:
-  - graphic:
-      sprite: Followers/PANCHAM
-      dir: down
+  - graphic: {sprite: Followers/PANCHAM, dir: down}
     trigger: action
     move: random
     commands:
-    - script: Pokemon.play_cry(:PANCHAM, 0, 80, 100) rescue nil
+    - {script: 'Pokemon.play_cry(:PANCHAM, 0, 80, 100) rescue nil'}
     - It glares at you over a bamboo shoot. Respect.
 - type: event
   name: Road Stone II-b
-  at:
-  - 122
-  - 29
+  at: [122, 29]
   pages:
   - trigger: action
-    commands:
-    - ROAD STONE II-b. THE WEAVERS' ROAD. "Briarwick 1." The '1' has been scratched to a '2' and back again.
+    commands: [ROAD STONE II-b. THE WEAVERS' ROAD. "Briarwick 1." The '1' has been scratched to a '2' and back again.]
 - type: event
   name: Gateposts
-  at:
-  - 64
-  - 18
+  at: [64, 18]
   pages:
   - trigger: action
-    commands:
-    - Two stone gateposts with the Thistledown thistle carved on them. No gate. Gates are for people who expect visitors.
+    commands: [Two stone gateposts with the Thistledown thistle carved on them. No gate. Gates are for people who expect visitors.]
 - type: event
   name: The Ha-ha
-  at:
-  - 85
-  - 3
+  at: [85, 3]
   pages:
   - trigger: action
-    commands:
-    - The sunken wall's ditch runs round the back of the hill to an overgrown garden. A cellar door, barred from inside. Something
-      is digging behind it.
+    commands: ['The sunken wall''s ditch runs round the back of the hill to an overgrown garden. A cellar door, barred from inside. Something is digging behind it.']
 - type: event
   name: Greavard
-  at:
-  - 80
-  - 6
+  at: [80, 6]
   pages:
-  - graphic:
-      sprite: Followers/GREAVARD
-      dir: down
+  - graphic: {sprite: Followers/GREAVARD, dir: down}
     trigger: action
     move: random
     commands:
-    - script: Pokemon.play_cry(:GREAVARD, 0, 80, 105) rescue nil
+    - {script: 'Pokemon.play_cry(:GREAVARD, 0, 80, 105) rescue nil'}
     - It is digging very seriously. It does not want to be interrupted. It wags anyway.
 - type: item
-  at:
-  - 86
-  - 3
+  at: [86, 3]
   item: RAREBONE
   hidden: true
   name: HiddenItem (the Ha-ha)
 - type: event
   name: Topiary
-  at:
-  - 58
-  - 14
+  at: [58, 14]
   pages:
   - trigger: action
-    commands:
-    - A topiary garden gone wild. One bush was a Ponyta once. Now it is a Ponyta that has seen things.
+    commands: [A topiary garden gone wild. One bush was a Ponyta once. Now it is a Ponyta that has seen things.]
 - type: berry
-  at:
-  - 30
-  - 34
+  at: [30, 34]
   berry: CHERIBERRY
 - type: item
-  at:
-  - 118
-  - 27
+  at: [118, 27]
   item: SUPERPOTION
 - type: item
-  at:
-  - 4
-  - 34
+  at: [4, 34]
   item: FIDDLEBOW
   name: Relic Fiddle Bow
   story: relics
 - type: item
-  at:
-  - 70
-  - 52
+  at: [70, 52]
   item: GREATBALL
 - type: sign
   name: Locked door
-  at:
-  - 61
-  - 9
+  at: [61, 9]
   post: false
   text: The door is barred from the inside.
 - type: door
-  at:
-  - 66
-  - 9
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [66, 9]
+  gfx: ['', 0, 2]
   name: Manor door
   link: R3_MANOR
+- type: event
+  name: EW Shepherd
+  at: [107, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Shepherd: My Sentret keeps lookout on my tail—sorry, on its own tail—while the flock grazes. Sharp eyes.'
+    - 'Shepherd: The flock''s gone to market. Sentret''s got nothing to watch. Would you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C02_GIFT_6)
+          then:
+          - 'Shepherd: It''ll stand on that tail and look out for you. Every time.'
+          - selfswitch: [A, true]
+      - ['Shepherd: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  - commands: ['Shepherd: No lookout now. The sheep are very smug about it.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Herbalist
+  at: [28, 6]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Herbalist: This Shroodle got into my poisons and painted my whole hut purple. Then it painted itself.'
+    - 'Herbalist: It''s bright and clever and a menace. Please take it away from my medicines.'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C02_GIFT_7)
+          then:
+          - 'Herbalist: Don''t let it near your bag. Seriously.'
+          - selfswitch: [A, true]
+      - ['Herbalist: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  - commands: ['Herbalist: The hut''s still purple. I''ve decided I like it.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Ranger
+  at: [74, 24]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ranger: We pulled this Egg out of a Yungoos burrow the floods ruined. The mother didn''t come back for it.'
+    - 'Ranger: Will you carry it? It needs warmth and walking.'
+    - choices: [Take the Egg., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C02_EGG_1)
+          then:
+          - 'Ranger: Keep moving and it''ll hatch. They''re tough little things.'
+          - selfswitch: [A, true]
+          else: ['Ranger: You''ve no room for it. Come back when you do.']
+      - ['Ranger: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  - commands: ['Ranger: That burrow''s dry again. Thank you for the Egg.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond: {self: A}
+  story: event_wave

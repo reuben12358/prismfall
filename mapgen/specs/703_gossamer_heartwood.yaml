@@ -397,4 +397,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
+- type: event
+  name: EW static AMBIPOM
+  at: [51, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/AMBIPOM}
+    - An Ambipom is swinging from branch to branch in the heartwood, hands and tails all busy at once.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C10_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/AMBIPOM, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/703.npy

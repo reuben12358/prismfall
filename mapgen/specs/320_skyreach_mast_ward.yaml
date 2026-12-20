@@ -922,4 +922,33 @@ events:
     cond:
       var: [RB_CH11_STEP, 2]
   story: reboot_ch11
+- type: event
+  name: EW Mast Ward Mechanic
+  at: [25, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Mast Ward Mechanic: This Rotom lives in my workshop''s radio. It plays music at three in the morning.'
+    - 'Mast Ward Mechanic: I need sleep more than I need music. Take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C11_GIFT_2)
+          then:
+          - 'Mast Ward Mechanic: It''ll get into anything with a plug. Keep that in mind.'
+          - selfswitch: [A, true]
+      - ['Mast Ward Mechanic: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 07, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  - commands: ['Mast Ward Mechanic: I sleep through the night now. It''s dull.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 07, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/320.npy

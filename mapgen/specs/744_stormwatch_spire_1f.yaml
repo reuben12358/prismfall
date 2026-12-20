@@ -132,4 +132,32 @@ events:
     move: fixed
     cond: {self: A}
   story: reboot_ch11
+- type: event
+  name: EW static HELIOLISK
+  at: [4, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/HELIOLISK}
+    - A Heliolisk is basking on the spire floor, frills spread to soak up the charge in the air.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C12_STATIC_5))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/HELIOLISK, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/744.npy

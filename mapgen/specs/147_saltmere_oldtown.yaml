@@ -1066,3 +1066,61 @@ events:
     move: fixed
     cond: {self: A}
   story: reboot_ch1
+- type: event
+  name: EW Lamplighter
+  at: [54, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Lamplighter: Every evening I light the Old Town lamps, and every evening this Buneary hops ahead and sniffs each one first.'
+    - 'Lamplighter: She''s after a longer road than mine. Will you take her?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C01_GIFT_2)
+          then:
+          - 'Lamplighter: She''ll curl her ears up when she''s happy. Watch for it.'
+          - selfswitch: [A, true]
+      - ['Lamplighter: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  - commands: ['Lamplighter: The lamps still get sniffed. Just by the cats now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Baker
+  at: [51, 43]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Baker: This Fidough rolls itself into my proving trays when I''m not looking. I''ve sold it twice by accident.'
+    - 'Baker: It needs a Trainer before it ends up in somebody''s oven. Would you?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C01_GIFT_5)
+          then:
+          - 'Baker: Keep it warm and it''ll keep you company. That''s all a dough wants.'
+          - selfswitch: [A, true]
+      - ['Baker: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 08, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  - commands: ['Baker: The loaves rise on their own now. Less barking, too.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 08, dir: down}
+    cond: {self: A}
+  story: event_wave

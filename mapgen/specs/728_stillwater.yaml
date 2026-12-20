@@ -105,4 +105,32 @@ events:
   at: [38, 15]
   item: STARPIECE
   hidden: true
+- type: event
+  name: EW static BARBARACLE
+  at: [45, 41]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/BARBARACLE}
+    - A Barbaracle is clinging to a rock in the still water, all seven heads turning to look at you.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C11_STATIC_2))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/BARBARACLE, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/728.npy

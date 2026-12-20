@@ -40,269 +40,233 @@ tileset: 56
 events:
 - type: sign
   name: Door plate
-  at:
-  - 7
-  - 10
+  at: [7, 10]
   post: false
   text: SANDGATE GUARDHOUSE. Chalked roster of caravan water-tolls.
   fixed: true
 - type: sign
   name: Door plate
-  at:
-  - 30
-  - 10
+  at: [30, 10]
   post: false
   text: CARAVAN WAYSTATION. Smells of roasted dates, saddle-oil, and desert sage.
   fixed: true
 - type: event
   name: South to Sunbleach Flats
-  at:
-  - 17
-  - 23
+  at: [17, 23]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map613.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y\
-          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
-      else:
-      - (Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are
-        still clearing a fresh dune-slide outside the outer arch.)
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
+      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.)]
   fixed: true
 - type: event
   name: 'South to Sunbleach Flats '
-  at:
-  - 18
-  - 23
+  at: [18, 23]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map613.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y\
-          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
-      else:
-      - (Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are
-        still clearing a fresh dune-slide outside the outer arch.)
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
+      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.)]
   fixed: true
 - type: event
   name: 'South to Sunbleach Flats  '
-  at:
-  - 19
-  - 23
+  at: [19, 23]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map613.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y\
-          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
-      else:
-      - (Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are
-        still clearing a fresh dune-slide outside the outer arch.)
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
+      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.)]
   fixed: true
 - type: event
   name: 'South to Sunbleach Flats   '
-  at:
-  - 20
-  - 23
+  at: [20, 23]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map613.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y\
-          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
-      else:
-      - (Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are
-        still clearing a fresh dune-slide outside the outer arch.)
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
+      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.)]
   fixed: true
 - type: event
   name: 'South to Sunbleach Flats    '
-  at:
-  - 21
-  - 23
+  at: [21, 23]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map613.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y\
-          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
-      else:
-      - (Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are
-        still clearing a fresh dune-slide outside the outer arch.)
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
+      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.)]
   fixed: true
 - type: event
   name: 'South to Sunbleach Flats     '
-  at:
-  - 22
-  - 23
+  at: [22, 23]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map613.rxdata")
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y\
-          \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
-      else:
-      - (Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are
-        still clearing a fresh dune-slide outside the outer arch.)
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
+      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.)]
   fixed: true
 - type: event
   name: Elector Kassan's Notice
-  at:
-  - 16
-  - 11
+  at: [16, 11]
   pages:
   - trigger: action
-    commands:
-    - 'NOTICE ON THE GATE: "By license of His Excellency Idris Kassan, Prince-Elector of Ossaria, the Concord deep-works are
-      a protected enterprise. Interference is an offence against the Elector."'
+    commands: ['NOTICE ON THE GATE: "By license of His Excellency Idris Kassan, Prince-Elector of Ossaria, the Concord deep-works are a protected enterprise. Interference
+        is an offence against the Elector."']
   - cond:
-      var:
-      - 135
-      - 10
+      var: [135, 10]
     trigger: action
-    commands:
-    - 'FRESHLY PASTED OVER THE OLDER DRILLING NOTICES: "NOTICE OF NEUTRALITY — By decree of Prince-Elector Idris Kassan, Ossaria
-      takes no part in the northern hostilities. Meridian charters are suspended pending aquifer review."'
+    commands: ['FRESHLY PASTED OVER THE OLDER DRILLING NOTICES: "NOTICE OF NEUTRALITY — By decree of Prince-Elector Idris Kassan, Ossaria takes no part in the northern
+        hostilities. Meridian charters are suspended pending aquifer review."']
   fixed: true
 - type: sign
   name: Mandate Notice
-  at:
-  - 23
-  - 11
+  at: [23, 11]
   post: false
-  text: 'NEWER NOTICE (pasted over a corner): "BY MANDATE OF THE ACCORD: MERIDIAN SECURITY DIRECTORATE OPERATES IN DUNEHOLT
-    FOR THE PROTECTION OF LATTICE ASSETS."'
+  text: 'NEWER NOTICE (pasted over a corner): "BY MANDATE OF THE ACCORD: MERIDIAN SECURITY DIRECTORATE OPERATES IN DUNEHOLT FOR THE PROTECTION OF LATTICE ASSETS."'
   fixed: true
 - type: event
   name: Sandgate Arrival (Ch6)
-  at:
-  - 0
-  - 0
+  at: [0, 0]
   pages:
   - commands: []
     trigger: action
     move: fixed
     story: ch6
   - commands:
-    - script: pbSEPlay("Anim/Wind1", 50, 70)
+    - {script: 'pbSEPlay("Anim/Wind1", 50, 70)'}
     - raw:
       - 203
-      - - 8
-        - 6
-        - 3
-    - wait: 40
-    - script: pfm_pan_home(30)
+      - [8, 6, 3]
+    - {wait: 40}
+    - {script: pfm_pan_home(30)}
     - move:
         who: Caravan-mother
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - wait: 12
-    - script: pbSEPlay("Water1", 40, 150)
-    - wait: 10
+    - {wait: 12}
+    - {script: 'pbSEPlay("Water1", 40, 150)'}
+    - {wait: 10}
     - move:
         who: Caravan-mother
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - 'Caravan-mother: Two notices. One from a man we elected for life and can''t get rid of.'
     - 'Caravan-mother: One from a company we never elected at all.'
     - 'Caravan-mother: And the western wells have changed hands twice this year.'
     - 'Caravan-mother: Both times the new owners had an accent.'
-    - script: pfm_face("Gate Guard", :player)
+    - {script: 'pfm_face("Gate Guard", :player)'}
     - 'Gate Guard: Welcome to Duneholt. Water''s a bone a cup.'
     - 'Gate Guard: It was free last year.'
-    - script: $PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil
-    - script: pfm_quest(:ch6_eighteen_roads, "Eighteen Roads", "Earn the fifth badge at the Dig, Duneholt's gym.")
-    - var:
-      - CH6_STEP
-      - 3
+    - {script: '$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil'}
+    - {script: 'pfm_quest(:ch6_eighteen_roads, "Eighteen Roads", "Earn the fifth badge at the Dig, Duneholt''s gym.")'}
+    - var: [CH6_STEP, 3]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH6_STEP
-      - 2
+      var: [CH6_STEP, 2]
     story: ch6
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH6_STEP
-      - 3
+      var: [CH6_STEP, 3]
     story: ch6
   fixed: true
 - type: event
   name: Caravan-mother
-  at:
-  - 15
-  - 13
+  at: [15, 13]
   pages:
-  - commands:
-    - Two notices. One from a man we elected for life and can't get rid of.
-    - One from a company we never elected at all.
-    - And the western wells have changed hands twice this year.
-    - Both times the new owners had an accent.
+  - commands: [Two notices. One from a man we elected for life and can't get rid of., One from a company we never elected at all., And the western wells have changed
+        hands twice this year., Both times the new owners had an accent.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 04
-      dir: down
+    graphic: {sprite: NPC 04, dir: down}
     story: ch6
   fixed: true
 - type: event
   name: Gate Guard
-  at:
-  - 24
-  - 13
+  at: [24, 13]
   pages:
-  - graphic:
-      sprite: trainer_WARDGUARD
-      dir: left
+  - graphic: {sprite: trainer_WARDGUARD, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Welcome to Duneholt. Water's a bone a cup.
-    - It was free last year.
+    commands: [Welcome to Duneholt. Water's a bone a cup., It was free last year.]
   fixed: true
 - type: event
   name: Caravan Drover
-  at:
-  - 11
-  - 14
+  at: [11, 14]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: up
+  - graphic: {sprite: NPC 25, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - 'Caravan Drover: Came up the Rib Road out of Copperdune before the sandstorm closed in.'
-    - 'Caravan Drover: Keep heading north through the yard and you''re straight into the Terrace Bazaar.'
+    commands: ['Caravan Drover: Came up the Rib Road out of Copperdune before the sandstorm closed in.', 'Caravan Drover: Keep heading north through the yard and
+        you''re straight into the Terrace Bazaar.']
   fixed: true
 - type: item
-  at:
-  - 29
-  - 11
+  at: [29, 11]
   item: SUPERREPEL
   fixed: true
 - type: item
-  at:
-  - 8
-  - 12
+  at: [8, 12]
   item: RAREBONE
   hidden: true
   name: HiddenItem (sandgate tent)
   fixed: true
+- type: event
+  name: EW Sandgate Guard
+  at: [3, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Sandgate Guard: This Smoochum kisses every traveller at the Sandgate. They all leave smiling.'
+    - 'Sandgate Guard: But it''s distracting the guards. Will you take it with you?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C05_GIFT_2)
+          then:
+          - 'Sandgate Guard: It means well. Mostly.'
+          - selfswitch: [A, true]
+      - ['Sandgate Guard: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  - commands: ['Sandgate Guard: Fewer smiles at the Sandgate now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond: {self: A}
+  story: event_wave

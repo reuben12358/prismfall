@@ -540,4 +540,33 @@ events:
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
+- type: event
+  name: EW Scaldwater Bather
+  at: [43, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Scaldwater Bather: This Rufflet fell into the hot springs and nearly cooked. I fished it out and it''s followed me ever since.'
+    - 'Scaldwater Bather: It needs a Trainer who''ll let it fly. Will you?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C07_GIFT_2)
+          then:
+          - 'Scaldwater Bather: It''ll take on anything. Even things it shouldn''t.'
+          - selfswitch: [A, true]
+      - ['Scaldwater Bather: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  - commands: ['Scaldwater Bather: The springs are quiet. I keep looking for feathers.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/650.npy

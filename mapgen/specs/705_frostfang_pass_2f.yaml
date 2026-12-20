@@ -445,4 +445,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
+- type: event
+  name: EW static CRAWDAUNT
+  at: [11, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/CRAWDAUNT}
+    - A Crawdaunt is guarding a crack in the pass's ice, claws snapping at anything that comes near.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C10_STATIC_3))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/CRAWDAUNT, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/705.npy

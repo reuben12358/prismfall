@@ -582,3 +582,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
+- type: event
+  name: EW Slag Ward Smith
+  at: [19, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Slag Ward Smith: This Klink got into my workshop and wedged itself in the bellows. I didn''t have the heart to scrap it.'
+    - 'Slag Ward Smith: It wants to turn something bigger than a bellows. Take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C07_GIFT_1)
+          then:
+          - 'Slag Ward Smith: Keep it oiled. It squeaks when it''s sad.'
+          - selfswitch: [A, true]
+      - ['Slag Ward Smith: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  - commands: ['Slag Ward Smith: The bellows work fine. Too fine. I miss the squeak.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: down}
+    cond: {self: A}
+  story: event_wave

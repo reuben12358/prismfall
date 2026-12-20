@@ -219,4 +219,33 @@ events:
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
+- type: event
+  name: EW Ashwood Hermit
+  at: [34, 33]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ashwood Hermit: My Golett guards my hut, but it stands there for days without moving. I want something that moves.'
+    - 'Ashwood Hermit: A Druddigon, maybe. Trade me one for Golett?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C08_TRADE_2)
+          then:
+          - 'Ashwood Hermit: Golett''s yours. It''ll stand guard for you forever.'
+          - selfswitch: [A, true]
+      - ['Ashwood Hermit: Then Golett and I stand still a while longer.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: ['Ashwood Hermit: Druddigon moves. A lot. Maybe too much.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/663.npy

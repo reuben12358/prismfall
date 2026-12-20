@@ -602,3 +602,31 @@ events:
     move: fixed
     through: true
   story: reboot_roads
+- type: event
+  name: EW static CLAYDOL
+  at: [10, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/CLAYDOL}
+    - A Claydol is floating beside the mainline track, spinning slowly, every eye on you at once.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C05_STATIC_3))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/CLAYDOL, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

@@ -600,4 +600,33 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
+- type: event
+  name: EW Gloamwood Weaver
+  at: [46, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Gloamwood Weaver: My Cottonee keeps floating off with my cotton. A Flittle would at least stay put.'
+    - 'Gloamwood Weaver: Trade me a Flittle for Cottonee?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C17_TRADE_3)
+          then:
+          - 'Gloamwood Weaver: Cottonee''s yours. Keep it out of the wind.'
+          - selfswitch: [A, true]
+      - ['Gloamwood Weaver: Then my cotton keeps drifting away.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  - commands: ['Gloamwood Weaver: Flittle stays put. My cotton stays put. Bliss.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/841.npy

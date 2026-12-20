@@ -282,4 +282,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
+- type: event
+  name: EW static CLODSIRE
+  at: [15, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/CLODSIRE}
+    - A Clodsire is lying in the throat of the cave, blocking half the passage. It does not intend to move.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C17_STATIC_2))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/CLODSIRE, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/852.npy

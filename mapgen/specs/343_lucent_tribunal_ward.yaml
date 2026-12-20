@@ -365,4 +365,33 @@ events:
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
+- type: event
+  name: EW Tribunal Clerk
+  at: [31, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Tribunal Clerk: This Vullaby has nested in the Tribunal''s dome. It keeps dropping bones on the judges.'
+    - 'Tribunal Clerk: The judges have ruled. It has to go. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C12_GIFT_4)
+          then:
+          - 'Tribunal Clerk: It''ll be a great Mandibuzz one day. Give it time.'
+          - selfswitch: [A, true]
+      - ['Tribunal Clerk: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: ['Tribunal Clerk: No more bones on the judges. They seem disappointed.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/343.npy

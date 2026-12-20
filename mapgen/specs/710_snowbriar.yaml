@@ -361,4 +361,62 @@ events:
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
+- type: event
+  name: EW Snowbriar Dairy Farmer
+  at: [54, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Snowbriar Dairy Farmer: My Miltank gives the best milk in the north, but the winters are too hard on her now.'
+    - 'Snowbriar Dairy Farmer: Take her somewhere she can graze? She''ll keep you fed.'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C10_GIFT_1)
+          then:
+          - 'Snowbriar Dairy Farmer: Milk her every morning. She likes the routine.'
+          - selfswitch: [A, true]
+      - ['Snowbriar Dairy Farmer: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 29, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  - commands: ['Snowbriar Dairy Farmer: The barn''s cold without her.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 29, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Snowbriar Locksmith
+  at: [51, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Snowbriar Locksmith: My Nymble jumps through every window in the shop. A Klefki would at least help with the keys.'
+    - 'Snowbriar Locksmith: Trade me a Klefki for Nymble?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C10_TRADE_4)
+          then:
+          - 'Snowbriar Locksmith: Nymble''s yours. Board up your windows.'
+          - selfswitch: [A, true]
+      - ['Snowbriar Locksmith: Then my windows keep breaking.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  - commands: ['Snowbriar Locksmith: Klefki keeps every key in the shop. And some that aren''t.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/710.npy

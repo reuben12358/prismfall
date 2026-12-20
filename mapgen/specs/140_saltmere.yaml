@@ -1581,3 +1581,91 @@ events:
     trigger: action
     move: fixed
   story: reboot_ch1
+- type: event
+  name: EW Net-Mender
+  at: [15, 53]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Net-Mender: This Bidoof''s been chewing my mending twine since spring. Gnaws it into neat little stubs, mind—it''s tidy about it.'
+    - 'Net-Mender: A traveller could use a lad who builds things out of nothing. Take him off my nets?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C01_GIFT_1)
+          then:
+          - 'Net-Mender: Mind your tent pegs. He''ll have them whittled into a dam by morning.'
+          - selfswitch: [A, true]
+      - ['Net-Mender: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 06, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  - commands: ['Net-Mender: Nets have held all week. Quiet, though. I keep finding twine stubs I forgot to miss.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 06, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Market Grocer
+  at: [79, 46]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Market Grocer: My Lechonk eats more stock than it guards. A Spinarak, though—a Spinarak would keep the moths off the flour sacks.'
+    - 'Market Grocer: Bring me a Spinarak and Lechonk''s yours. It''s a very good pig. It just has no restraint.'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C01_TRADE_2)
+          then:
+          - 'Market Grocer: There. Lechonk''s yours. Don''t leave apples out.'
+          - selfswitch: [A, true]
+      - ['Market Grocer: Pity. The moths thank you.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  - commands: ['Market Grocer: Not a moth on the sacks. Not one.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Coin-Counter
+  at: [71, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Coin-Counter: A Meowth left this Egg on my counting table last night. Then it took three coins and ran.'
+    - 'Coin-Counter: I don''t want a coin thief raised under my roof. You have it.'
+    - choices: [Take the Egg., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C01_EGG_2)
+          then:
+          - 'Coin-Counter: If it starts collecting shiny things, that''s not my fault.'
+          - selfswitch: [A, true]
+          else: ['Coin-Counter: You''ve no room for it. Come back when you do.']
+      - ['Coin-Counter: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  - commands: ['Coin-Counter: My coins stay where I count them now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond: {self: A}
+  story: event_wave

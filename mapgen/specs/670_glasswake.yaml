@@ -880,4 +880,91 @@ events:
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
+- type: event
+  name: EW Glasswake Glassblower
+  at: [23, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Glasswake Glassblower: This Whismur sits by my furnace and screams every time a pane cracks. Which is often.'
+    - 'Glasswake Glassblower: My nerves can''t take it. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C08_GIFT_1)
+          then:
+          - 'Glasswake Glassblower: It''s only loud when it''s scared. Don''t scare it.'
+          - selfswitch: [A, true]
+      - ['Glasswake Glassblower: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 12, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: ['Glasswake Glassblower: My panes still crack. At least it''s quiet.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 12, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Glasswake Orphan-Keeper
+  at: [18, 6]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Glasswake Orphan-Keeper: This Cubone wandered into Glasswake alone. It wears its mother''s skull and won''t take it off.'
+    - 'Glasswake Orphan-Keeper: It needs someone to look after it. Will you?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C08_GIFT_4)
+          then:
+          - 'Glasswake Orphan-Keeper: Be kind to it. It''s been through a lot.'
+          - selfswitch: [A, true]
+      - ['Glasswake Orphan-Keeper: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: ['Glasswake Orphan-Keeper: I think about that little Cubone every day.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Glasswake Quarryman
+  at: [73, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Glasswake Quarryman: This Geodude keeps rolling into my quarry carts. It thinks it''s helping.'
+    - 'Glasswake Quarryman: It''d be more help on the road. Take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C08_GIFT_5)
+          then:
+          - 'Glasswake Quarryman: It''s stronger than it looks. Which is saying something.'
+          - selfswitch: [A, true]
+      - ['Glasswake Quarryman: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: ['Glasswake Quarryman: The carts run smooth now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/670.npy

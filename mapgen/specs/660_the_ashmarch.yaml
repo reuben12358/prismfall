@@ -1053,4 +1053,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
+- type: event
+  name: EW static SIRFETCHD
+  at: [44, 24]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/SIRFETCHD}
+    - A Sirfetch'd stands on the ash road with its leek raised like a lance. It's waiting for a worthy challenger.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C08_STATIC_4))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SIRFETCHD, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/660.npy

@@ -4,7 +4,7 @@
 # Prismfall::EventMons.register(:ID, {
 #   :species => :NICKIT, :level => 6, :ability => :STAKEOUT, :moves => [...],
 #   :nature => :JOLLY, :ivs => 20 (or Hash), :item => :ORANBERRY, :nickname => "...",
-#   :kind => :battle | :gift | :egg | :boss,
+#   :kind => :battle | :gift | :egg | :boss | :trade (with :wants => :SPECIES),
 #   :field => :MEADOW, :can_run => false, :catchable => true, :on_ko => :retry,
 #   :boss => { :bars => 2, :stat_mults => {...}, :breaks => {...} },   # :kind :boss
 #   :joins => { :level => 12 },  # after a boss win the (stripped) Pokemon joins
@@ -24,6 +24,7 @@
 #   pf_event_battle(:ID)  -> :caught / :won / :lost / :fled   (also stores status)
 #   pf_event_gift(:ID[, :variant])  -> true if added
 #   pf_event_mon(:ID)     -> status Symbol or nil
+#   pf_event_trade(:ID)   -> true if traded (:kind :trade, :wants a species from the party)
 #===============================================================================
 module Prismfall
   module EventMons
@@ -153,6 +154,38 @@ module Prismfall
     end
 
     #---------------------------------------------------------------------------
+    # Trades (Claude, 2026-12-20; Reuben: more content than Reborn / Rejuvenation at every point). The trader wants
+    # one species (:wants, any form, not an egg or a Shadow Pokemon) from the party and gives the registered Pokemon,
+    # named :nickname and owned by :ot_name. Once only. -> true if traded
+    #---------------------------------------------------------------------------
+    def self.trade_candidates(id)
+      d = get(id)
+      return [] if !$player || !d
+      return $player.party.each_index.select do |i|
+        pk = $player.party[i]
+        !pk.egg? && pk.species == d[:wants] && !(pk.respond_to?(:shadowPokemon?) && pk.shadowPokemon?)
+      end
+    end
+
+    def self.trade(id)
+      d = get(id)
+      raise ArgumentError, "Unknown event mon #{id.inspect}" if !d
+      return false if status(id) == :traded
+      can = trade_candidates(id)
+      if can.empty?
+        pbMessage(_INTL("You don't have a {1} with you.", GameData::Species.get(d[:wants]).name))
+        return false
+      end
+      pbChoosePokemon(1, 2, proc { |pk| can.include?($player.party.index(pk)) })
+      idx = pbGet(1)
+      return false if idx.nil? || idx < 0 || !can.include?(idx)
+      pkmn = build(id)
+      pbStartTrade(idx, pkmn, d[:nickname] ? _INTL(d[:nickname]) : pkmn.name, _INTL(d[:ot_name] || "Trader"))
+      set_status(id, :traded)
+      return true
+    end
+
+    #---------------------------------------------------------------------------
     # Battles
     #---------------------------------------------------------------------------
     def self.battle(id)
@@ -244,6 +277,7 @@ end
 def pf_event_battle(id);              return Prismfall::EventMons.battle(id);        end
 def pf_event_gift(id, variant = nil); return Prismfall::EventMons.gift(id, variant); end
 def pf_event_mon(id);                 return Prismfall::EventMons.status(id);        end
+def pf_event_trade(id);               return Prismfall::EventMons.trade(id);         end
 
 # A promised gift arrives with the seal that allows it.
 EventHandlers.add(:prismfall_badge_awarded, :promised_event_mons,

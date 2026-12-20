@@ -1157,3 +1157,31 @@ events:
     cond:
       var: [STORY_CHAPTER, 2]
   story: puzzle_boxes
+- type: event
+  name: EW static GIRAFARIG
+  at: [63, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/GIRAFARIG}
+    - A Girafarig is browsing the high leaves of the Gossamer. Its tail turns to look at you before its head does.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C02_STATIC_4))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/GIRAFARIG, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

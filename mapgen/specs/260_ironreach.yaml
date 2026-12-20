@@ -959,3 +959,90 @@ events:
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
+- type: event
+  name: EW Ironreach Miner
+  at: [25, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ironreach Miner: This Wimpod keeps scuttling off with my tools. It''s not stealing, it just likes shiny things.'
+    - 'Ironreach Miner: It''ll grow into something tough. Take it with you?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C08_GIFT_2)
+          then:
+          - 'Ironreach Miner: It runs away from fights. Give it time.'
+          - selfswitch: [A, true]
+      - ['Ironreach Miner: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 11, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: ['Ironreach Miner: My tools stay where I put them. Boring.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 11, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Ironreach Gardener
+  at: [29, 24]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ironreach Gardener: I tried to grow a garden in Ironreach. Only this Bellsprout survived the smoke.'
+    - 'Ironreach Gardener: It deserves fresh air. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C08_GIFT_3)
+          then:
+          - 'Ironreach Gardener: Give it sun. It''s had none.'
+          - selfswitch: [A, true]
+      - ['Ironreach Gardener: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: ['Ironreach Gardener: The garden''s gone. I''m glad Bellsprout isn''t.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Ironreach Peddler
+  at: [32, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ironreach Peddler: My Ekans keeps scaring customers away from my stall. A Carnivine would at least eat the flies.'
+    - 'Ironreach Peddler: Trade me a Carnivine for Ekans?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C08_TRADE_1)
+          then:
+          - 'Ironreach Peddler: Ekans is yours. It''s gentler than it looks.'
+          - selfswitch: [A, true]
+      - ['Ironreach Peddler: Then the flies stay. So do the customers'' screams.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 07, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: ['Ironreach Peddler: Carnivine has eaten every fly in Ironreach.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 07, dir: down}
+    cond: {self: A}
+  story: event_wave

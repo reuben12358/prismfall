@@ -399,4 +399,62 @@ events:
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
+- type: event
+  name: EW Glassmere Sage
+  at: [34, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Glassmere Sage: This Oranguru has been sitting by the mere longer than I have, giving advice to anyone who asks.'
+    - 'Glassmere Sage: It says it wants to travel. It told me. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C12_GIFT_1)
+          then:
+          - 'Glassmere Sage: Listen to it. It knows more than either of us.'
+          - selfswitch: [A, true]
+      - ['Glassmere Sage: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: ['Glassmere Sage: I sit by the mere alone now. I give worse advice.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Glassmere Fisher
+  at: [35, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Glassmere Fisher: My Swablu keeps getting tangled in my fishing lines. A Cramorant would catch the fish for me.'
+    - 'Glassmere Fisher: Trade me a Cramorant for Swablu?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C12_TRADE_2)
+          then:
+          - 'Glassmere Fisher: Swablu''s yours. It''ll sing you to sleep.'
+          - selfswitch: [A, true]
+      - ['Glassmere Fisher: Then I''ll keep untangling Swablu.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: ['Glassmere Fisher: Cramorant catches more than I ever did.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/753.npy

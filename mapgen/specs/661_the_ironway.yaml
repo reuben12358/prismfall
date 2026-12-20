@@ -306,4 +306,33 @@ events:
     cond:
       var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
+- type: event
+  name: EW Ironway Signalman
+  at: [60, 42]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ironway Signalman: My Applin rolls off the signal box every time a train goes past. I spend all day catching it.'
+    - 'Ironway Signalman: A Capsakid wouldn''t roll. Trade me one for Applin?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C08_TRADE_4)
+          then:
+          - 'Ironway Signalman: Applin''s yours. Keep it off high places.'
+          - selfswitch: [A, true]
+      - ['Ironway Signalman: Then I''ll keep catching apples.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 24, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: ['Ironway Signalman: Capsakid stays put. I can do my job again.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 24, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/661.npy

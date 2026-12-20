@@ -286,4 +286,32 @@ events:
     through: true
   at: [1, 1]
   story: ch11
+- type: event
+  name: EW static ARAQUANID
+  at: [109, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ARAQUANID}
+    - An Araquanid sits under a frozen bubble of water at the edge of the run, peering out at you.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C10_STATIC_2))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ARAQUANID, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/700.npy

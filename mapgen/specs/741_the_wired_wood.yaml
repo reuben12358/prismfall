@@ -277,4 +277,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
+- type: event
+  name: EW static AROMATISSE
+  at: [38, 46]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/AROMATISSE}
+    - An Aromatisse is drifting through the Wired Wood, trailing a scent so strong it makes your eyes water.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C12_STATIC_4))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/AROMATISSE, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/741.npy

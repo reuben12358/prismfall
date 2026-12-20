@@ -161,3 +161,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
+- type: event
+  name: EW Rampart Watch
+  at: [22, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Rampart Watch: My Tynamo powers my lantern, but it keeps zapping the soldiers on patrol.'
+    - 'Rampart Watch: A Pansear would light the lantern without the shocks. Trade me?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C07_TRADE_2)
+          then:
+          - 'Rampart Watch: Tynamo''s yours. Mind the zaps.'
+          - selfswitch: [A, true]
+      - ['Rampart Watch: Then the soldiers keep getting zapped.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  - commands: ['Rampart Watch: The soldiers don''t scream any more. Morale is up.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond: {self: A}
+  story: event_wave

@@ -186,4 +186,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
+- type: event
+  name: EW static COFAGRIGUS
+  at: [12, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/COFAGRIGUS}
+    - A Cofagrigus lies across the sealed stacks, its golden arms reaching for anyone who opens the wrong book.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C12_STATIC_2))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/COFAGRIGUS, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/345.npy

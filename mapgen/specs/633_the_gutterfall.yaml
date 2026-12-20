@@ -976,4 +976,32 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: EW static DRIFBLIM
+  at: [29, 65]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/DRIFBLIM}
+    - A Drifblim drifts down the gutterfall, swaying gently. It reaches out a ribbon arm towards you.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C06_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/DRIFBLIM, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/633.npy

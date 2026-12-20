@@ -1664,4 +1664,32 @@ events:
     graphic: {sprite: Object rock, dir: down}
     cond: {switch: 195}
   story: reboot_extra_puzzles
+- type: event
+  name: EW static ESCAVALIER
+  at: [21, 35]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ESCAVALIER}
+    - An Escavalier stands among the roots, armour gleaming. It lowers its lances as you come near.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C09_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ESCAVALIER, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/680.npy

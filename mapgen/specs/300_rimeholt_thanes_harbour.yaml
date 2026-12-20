@@ -1971,3 +1971,32 @@ events:
     move: fixed
     graphic: {sprite: NPC 21, dir: down}
   story: fernveil
+- type: event
+  name: EW Thane's Harbour Netter
+  at: [30, 4]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Thane''s Harbour Netter: This Corphish got into my nets and pinched every fish in them.'
+    - 'Thane''s Harbour Netter: It''s a born fighter. Take it somewhere it can fight something that isn''t my catch?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C10_GIFT_2)
+          then:
+          - 'Thane''s Harbour Netter: It''ll pick a fight with anything. Point it the right way.'
+          - selfswitch: [A, true]
+      - ['Thane''s Harbour Netter: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  - commands: ['Thane''s Harbour Netter: My nets come up full again.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond: {self: A}
+  story: event_wave

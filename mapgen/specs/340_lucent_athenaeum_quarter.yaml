@@ -625,4 +625,33 @@ events:
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
+- type: event
+  name: EW Athenaeum Archivist
+  at: [33, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Athenaeum Archivist: This Spiritomb was bound to a keystone in the archives. I found the stone and let it out.'
+    - 'Athenaeum Archivist: It needs a Trainer who won''t put it back. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C12_GIFT_3)
+          then:
+          - 'Athenaeum Archivist: It''s made of a hundred and eight spirits. Be patient with all of them.'
+          - selfswitch: [A, true]
+      - ['Athenaeum Archivist: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: ['Athenaeum Archivist: The archives are quieter. Not as quiet as you''d think.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/340.npy

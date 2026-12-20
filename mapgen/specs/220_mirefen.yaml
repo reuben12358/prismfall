@@ -2084,3 +2084,61 @@ events:
     graphic: {sprite: NPC 10, dir: down}
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: EW Mirefen Bog-Warden
+  at: [19, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Mirefen Bog-Warden: This Oddish plants itself in the bog every night and soaks up the muck.'
+    - 'Mirefen Bog-Warden: It''s doing us a favour, but the bog''s too much for one Oddish. Take it somewhere greener?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C06_GIFT_2)
+          then:
+          - 'Mirefen Bog-Warden: Let it plant itself at night. It''s how it rests.'
+          - selfswitch: [A, true]
+      - ['Mirefen Bog-Warden: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+  - commands: ['Mirefen Bog-Warden: The bog''s still mucky. Oddish was right to leave.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Mirefen Tinker
+  at: [8, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Mirefen Tinker: My Electrike keeps sparking near my fuel cans. A Snubbull would make a better guard dog.'
+    - 'Mirefen Tinker: Trade you Electrike for a Snubbull?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C06_TRADE_1)
+          then:
+          - 'Mirefen Tinker: Electrike''s yours. Keep it away from anything that burns.'
+          - selfswitch: [A, true]
+      - ['Mirefen Tinker: Then I''ll keep the fuel well away.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 04, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+  - commands: ['Mirefen Tinker: Snubbull scares off every thief.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 04, dir: down}
+    cond: {self: A}
+  story: event_wave

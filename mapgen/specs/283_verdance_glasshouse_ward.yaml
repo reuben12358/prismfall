@@ -305,3 +305,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 9]
   story: puzzle_boxes
+- type: event
+  name: EW Glasshouse Keeper
+  at: [14, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Glasshouse Keeper: This Karrablast keeps chewing my orchids. It''s after the snails that live in them.'
+    - 'Glasshouse Keeper: It needs somewhere with more snails. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C09_GIFT_1)
+          then:
+          - 'Glasshouse Keeper: Introduce it to a Shelmet sometime. You''ll see something.'
+          - selfswitch: [A, true]
+      - ['Glasshouse Keeper: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 24, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  - commands: ['Glasshouse Keeper: My orchids are safe. The snails are smug.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 24, dir: down}
+    cond: {self: A}
+  story: event_wave

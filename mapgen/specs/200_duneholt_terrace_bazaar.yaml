@@ -1156,3 +1156,32 @@ events:
     graphic: {sprite: NPC 15, dir: down}
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: EW Bazaar Trader
+  at: [30, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Bazaar Trader: My Clauncher''s water jets keep knocking the pots off my stall. I''d rather a Toxel—small, and it zaps pickpockets.'
+    - 'Bazaar Trader: Have you a Toxel? Clauncher''s yours for it.'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C05_TRADE_1)
+          then:
+          - 'Bazaar Trader: Clauncher''s yours. Aim it away from pottery.'
+          - selfswitch: [A, true]
+      - ['Bazaar Trader: My pots and I will suffer, then.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  - commands: ['Bazaar Trader: Not one pickpocket since Toxel came.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond: {self: A}
+  story: event_wave

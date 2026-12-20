@@ -292,3 +292,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
+- type: event
+  name: EW Bailey Quartermaster
+  at: [19, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Bailey Quartermaster: My Skrelp poisons the water barrels. Not on purpose, but still.'
+    - 'Bailey Quartermaster: A Zorua would at least entertain the troops. Trade me one for Skrelp?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C10_TRADE_1)
+          then:
+          - 'Bailey Quartermaster: Skrelp''s yours. Keep it away from drinking water.'
+          - selfswitch: [A, true]
+      - ['Bailey Quartermaster: Then the barrels stay poisoned.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  - commands: ['Bailey Quartermaster: The troops love Zorua. It does impressions of the Thane.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+    cond: {self: A}
+  story: event_wave

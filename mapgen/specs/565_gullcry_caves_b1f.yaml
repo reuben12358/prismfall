@@ -56,3 +56,31 @@ events:
   at: [4, 15]
   item: HEARTSCALE
   name: Heart Scale
+- type: event
+  name: EW static WUGTRIO
+  at: [3, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/WUGTRIO}
+    - A Wugtrio is poking its three heads out of the cave floor, one after another, never all at once.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C03_STATIC_5))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/WUGTRIO, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

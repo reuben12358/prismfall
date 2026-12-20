@@ -557,3 +557,31 @@ events:
     cond:
       var: [RB_CH3_STEP, 2]
   story: reboot_ch3
+- type: event
+  name: EW static SWOOBAT
+  at: [46, 61]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/SWOOBAT}
+    - A Swoobat hangs from a frosted branch, nose twitching. Its heart-shaped nose glows when you come near.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C03_STATIC_3))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SWOOBAT, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

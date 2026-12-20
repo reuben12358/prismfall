@@ -666,3 +666,31 @@ events:
     cond:
       var: [STORY_CHAPTER, 1]
   story: puzzle_boxes
+- type: event
+  name: EW static KRICKETUNE
+  at: [9, 57]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/KRICKETUNE}
+    - A Kricketune is playing a slow, scraping tune in the long grass. It stops when it sees you, and starts again louder.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C01_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/KRICKETUNE, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

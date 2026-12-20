@@ -451,4 +451,62 @@ events:
   to: {map: 741, x: 3, y: 18, dir: right}
   se: Door exit
   story: door_fixes
+- type: event
+  name: EW Verdigris Brewer
+  at: [31, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Verdigris Brewer: This Shuckle has been fermenting berries in its shell for years. My best batches come from it.'
+    - 'Verdigris Brewer: But I''m closing the brewery. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C12_GIFT_5)
+          then:
+          - 'Verdigris Brewer: Feed it berries. You''ll see.'
+          - selfswitch: [A, true]
+      - ['Verdigris Brewer: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: ['Verdigris Brewer: I miss that brew. Nobody else could make it.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Verdigris Inventor
+  at: [5, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Verdigris Inventor: My Skorupi keeps clawing my blueprints. A Spoink would just bounce quietly.'
+    - 'Verdigris Inventor: Trade me a Spoink for Skorupi?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C12_TRADE_1)
+          then:
+          - 'Verdigris Inventor: Skorupi''s yours. Watch your papers.'
+          - selfswitch: [A, true]
+      - ['Verdigris Inventor: Then my blueprints keep getting shredded.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: ['Verdigris Inventor: Spoink bounces and my blueprints survive.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/750.npy

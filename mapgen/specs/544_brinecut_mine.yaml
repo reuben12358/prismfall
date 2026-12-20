@@ -287,3 +287,31 @@ events:
     cond:
       var: [STORY_CHAPTER, 2]
   story: puzzle_boxes
+- type: event
+  name: EW static FURRET
+  at: [28, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/FURRET}
+    - A Furret is wound around an old mine-cart, asleep. Its tail twitches when your footsteps echo.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C02_STATIC_3))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/FURRET, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

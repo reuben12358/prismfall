@@ -10,14 +10,14 @@ The game enforces the floors (2026-12-14): a whole evolution line arrives in the
 
 | Act | Stages | S | A | B | C | D | of them Velmoran |
 |---|---|---|---|---|---|---|---|
-| Act I | 0-3 | 0 | 0 | 0 | 0 | 252 | 13 |
-| Act II | 4-7 | 0 | 0 | 0 | 39 | 123 | 15 |
-| Act III | 8-11 | 0 | 0 | 64 | 5 | 75 | 0 |
-| Act IV | 12-15 | 0 | 90 | 12 | 8 | 115 | 0 |
-| Act V | 16-18 | 16 | 8 | 3 | 1 | 20 | 0 |
+| Act I | 0-3 | 0 | 0 | 0 | 0 | 258 | 13 |
+| Act II | 4-7 | 0 | 0 | 0 | 41 | 117 | 15 |
+| Act III | 8-11 | 0 | 0 | 66 | 4 | 75 | 0 |
+| Act IV | 12-15 | 0 | 93 | 13 | 8 | 115 | 0 |
+| Act V | 16-18 | 17 | 10 | 2 | 1 | 20 | 0 |
 | post-game | 19-19 | 25 | 25 | 11 | 1 | 12 | 0 |
 
-The peak rule raised 219 Pokémon above their current band.
+The peak rule raised 223 Pokémon above their current band.
 
 ## Pokémon that come before their act (0)
 

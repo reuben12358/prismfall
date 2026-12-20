@@ -808,3 +808,90 @@ events:
     cond:
       var: [STORY_CHAPTER, 2]
   story: puzzle_boxes
+- type: event
+  name: EW Salt-Rake
+  at: [59, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Salt-Rake: The Rattata on these saltings are tough little things. This one''s been living in my rake-shed since winter.'
+    - 'Salt-Rake: It''s too clever to stay a shed rat. Take it.'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C02_GIFT_4)
+          then:
+          - 'Salt-Rake: It''ll bite anything that bites you. Good lad.'
+          - selfswitch: [A, true]
+      - ['Salt-Rake: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  - commands: ['Salt-Rake: The shed''s tidier. I''ll not say quieter.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Saltings Forager
+  at: [38, 41]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Saltings Forager: My Skwovet hoards every berry I pick before I can sell any. A Phantump would be quieter company in the fog.'
+    - 'Saltings Forager: Have you a Phantump? I''d trade Skwovet for it.'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C02_TRADE_1)
+          then:
+          - 'Saltings Forager: Skwovet''s yours. Check your pockets now and then. Berries go missing.'
+          - selfswitch: [A, true]
+      - ['Saltings Forager: No matter. I''ll keep losing berries.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 26, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  - commands: ['Saltings Forager: Phantump keeps me company in the fog. Very quiet. Very nice.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 26, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Wool-Carder
+  at: [19, 58]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Wool-Carder: My Wooloo makes the softest wool on the saltings, but she won''t sit still for the shears.'
+    - 'Wool-Carder: A Doduo, now—two heads to keep watch while I card. Trade me a Doduo for Wooloo?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C02_TRADE_3)
+          then:
+          - 'Wool-Carder: Wooloo''s yours. Shear her in spring and she''ll thank you.'
+          - selfswitch: [A, true]
+      - ['Wool-Carder: That''s all right. Wooloo and I will keep wrestling.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  - commands: ['Wool-Carder: Doduo keeps an eye out both ways. Very handy.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond: {self: A}
+  story: event_wave

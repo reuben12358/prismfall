@@ -414,4 +414,61 @@ events:
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
+- type: event
+  name: EW static SINISTCHA
+  at: [69, 43]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/SINISTCHA}
+    - A Sinistcha is sitting in a cracked teacup on the mesa, steaming gently.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C15_STATIC_2))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SINISTCHA, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Slag Mesa Prospector
+  at: [55, 33]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Slag Mesa Prospector: My Azurill keeps bouncing off into the slag pits. A Wiglett would stay buried and safe.'
+    - 'Slag Mesa Prospector: Trade me a Wiglett for Azurill?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C15_TRADE_1)
+          then:
+          - 'Slag Mesa Prospector: Azurill''s yours. Keep it away from pits.'
+          - selfswitch: [A, true]
+      - ['Slag Mesa Prospector: Then I keep fishing Azurill out of the slag.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: ['Slag Mesa Prospector: Wiglett stays buried. I can finally relax.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/801.npy

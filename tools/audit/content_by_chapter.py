@@ -41,7 +41,7 @@ OUT = os.path.join(ROOT, 'design', 'CONTENT_BY_CHAPTER.md')
 CHAPTERS = range(1, 19)
 CHECKED = ['side_puzzles', 'side_quests', 'event_mons', 'puzzle_mons']
 COLS = CHECKED + ['optional_areas']
-GIFT_CALL = re.compile(r'pf_event_(?:gift|battle|join|egg)\(\s*:(\w+)')
+GIFT_CALL = re.compile(r'pf_event_(?:gift|battle|join|egg|trade)\(\s*:(\w+)')
 DIRECT = re.compile(r'(?:pbAddPokemon|pbAddToParty|pbAddPokemonSilent|pbStartTrade|pbGenerateEgg)\(\s*:?(\w+)')
 
 

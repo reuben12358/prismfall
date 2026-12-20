@@ -236,3 +236,33 @@ events:
     cond:
       var: [STORY_CHAPTER, 3]
   story: puzzle_boxes
+- type: event
+  name: EW Rimewood Trapper
+  at: [4, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Rimewood Trapper: I found this Egg in a frozen pond. A Surskit Egg, I think—it was sitting right on the ice.'
+    - 'Rimewood Trapper: It''ll want a warm pond. Take it south?'
+    - choices: [Take the Egg., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C03_EGG_2)
+          then:
+          - 'Rimewood Trapper: Let it skate on puddles. It''ll be happy.'
+          - selfswitch: [A, true]
+          else: ['Rimewood Trapper: You''ve no room for it. Come back when you do.']
+      - ['Rimewood Trapper: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Rimewood Trapper: I still check the pond. Nothing else has laid there.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: down}
+    cond: {self: A}
+  story: event_wave

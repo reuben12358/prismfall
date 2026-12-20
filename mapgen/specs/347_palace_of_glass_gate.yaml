@@ -175,4 +175,62 @@ events:
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
+- type: event
+  name: EW Gate of Veils Warden
+  at: [15, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Gate of Veils Warden: This Nidoran slipped through the veils and nobody knows where from.'
+    - 'Gate of Veils Warden: It needs a Trainer on this side. Will you?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C12_GIFT_6)
+          then:
+          - 'Gate of Veils Warden: It''s braver than it looks. Most are.'
+          - selfswitch: [A, true]
+      - ['Gate of Veils Warden: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: ['Gate of Veils Warden: The veils are still. I check them every hour.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Veil Gate Herdsman
+  at: [18, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Veil Gate Herdsman: My Pancham picks fights with the gate guards. A Tauros would at least guard the gate properly.'
+    - 'Veil Gate Herdsman: Trade me a Tauros for Pancham?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C12_TRADE_3)
+          then:
+          - 'Veil Gate Herdsman: Pancham''s yours. Teach it some manners.'
+          - selfswitch: [A, true]
+      - ['Veil Gate Herdsman: Then Pancham and the guards keep brawling.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: ['Veil Gate Herdsman: Tauros guards the gate better than the guards do.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/347.npy

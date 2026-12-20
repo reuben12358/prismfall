@@ -374,3 +374,91 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: EW Dye-Ford Washer
+  at: [34, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Dye-Ford Washer: This Rellor keeps rolling indigo mud into balls and leaving them on my drying cloths.'
+    - 'Dye-Ford Washer: It''s patient work, rolling mud. It wants a bigger ball to push. Take it on your road?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C02_GIFT_5)
+          then:
+          - 'Dye-Ford Washer: Let it roll. One day it''ll roll something far bigger than mud.'
+          - selfswitch: [A, true]
+      - ['Dye-Ford Washer: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  - commands: ['Dye-Ford Washer: Clean cloths at last. And not one mud ball.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Ford Painter
+  at: [49, 64]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ford Painter: My Spinda''s spots are the reason I started painting. I''ve painted it a hundred times. Now I want to paint a Caterpie.'
+    - 'Ford Painter: Bring me a Caterpie and Spinda''s yours. No two Spinda are the same, you know—this one''s unique.'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C02_TRADE_2)
+          then:
+          - 'Ford Painter: Look after Spinda. It doesn''t walk straight, but it gets where it''s going.'
+          - selfswitch: [A, true]
+      - ['Ford Painter: Another time. Spinda will wobble about until then.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  - commands: ['Ford Painter: I''ve painted Caterpie forty times now. Spinda was harder.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Ferryhand
+  at: [50, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ferryhand: A Buizel Egg washed up in the ford, wrapped in weed. We kept it warm by the stove.'
+    - 'Ferryhand: It''ll want water when it hatches. Will you take it to the sea?'
+    - choices: [Take the Egg., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C02_EGG_2)
+          then:
+          - 'Ferryhand: Let it swim as soon as it can. It''ll love you for it.'
+          - selfswitch: [A, true]
+          else: ['Ferryhand: You''ve no room for it. Come back when you do.']
+      - ['Ferryhand: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  - commands: ['Ferryhand: The stove''s empty. I check it out of habit.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 15, dir: down}
+    cond: {self: A}
+  story: event_wave

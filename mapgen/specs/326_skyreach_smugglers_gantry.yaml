@@ -26,73 +26,43 @@ rubric: true
 events:
 - type: warp
   name: To Lower Gantries 14
-  at:
-  - 29
-  - 14
-  to:
-    map: 323
-    x: 1
-    y: 37
-    dir: right
+  at: [29, 14]
+  to: {map: 323, x: 1, y: 37, dir: right}
   se: Door enter
 - type: warp
   name: To Lower Gantries 15
-  at:
-  - 29
-  - 15
-  to:
-    map: 323
-    x: 1
-    y: 37
-    dir: right
+  at: [29, 15]
+  to: {map: 323, x: 1, y: 37, dir: right}
   se: Door enter
 - type: warp
   name: To Lower Gantries 16
-  at:
-  - 29
-  - 16
-  to:
-    map: 323
-    x: 1
-    y: 37
-    dir: right
+  at: [29, 16]
+  to: {map: 323, x: 1, y: 37, dir: right}
   se: Door enter
 - type: event
   name: Flight Safety Placard
-  at:
-  - 6
-  - 11
+  at: [6, 11]
   post: false
-  text: 'ODESSA''S GALE POST SKIFF — FLIGHT SAFETY BRIEFING: ''There is one rope. Hold it. (P.S. Professor Larch did six feet
-    without letting go!)'''
+  text: 'ODESSA''S GALE POST SKIFF — FLIGHT SAFETY BRIEFING: ''There is one rope. Hold it. (P.S. Professor Larch did six feet without letting go!)'''
   pages:
-  - commands:
-    - 'ODESSA''S GALE POST SKIFF — FLIGHT SAFETY BRIEFING: ''There is one rope. Hold it.'''
+  - commands: ['ODESSA''S GALE POST SKIFF — FLIGHT SAFETY BRIEFING: ''There is one rope. Hold it.''']
     trigger: action
     move: fixed
     story: ch12
-  - commands:
-    - 'ODESSA''S GALE POST SKIFF — FLIGHT SAFETY BRIEFING: ''There is one rope. Hold it. (P.S. Professor Larch did six feet
-      without letting go!)'''
+  - commands: ['ODESSA''S GALE POST SKIFF — FLIGHT SAFETY BRIEFING: ''There is one rope. Hold it. (P.S. Professor Larch did six feet without letting go!)''']
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 4
+      var: [CH12_STEP, 4]
     story: ch12
 - type: sign
   name: Lower Gantries Return Sign
-  at:
-  - 26
-  - 13
+  at: [26, 13]
   post: false
   text: → LOWER GANTRIES. Keep lanterns shaded past the bend.
 - type: event
   name: Gantry Rain Puddle
-  at:
-  - 14
-  - 17
+  at: [14, 17]
   pages:
   - commands: []
     trigger: touch
@@ -101,107 +71,67 @@ events:
     story: ch12
 - type: event
   name: Kit the Courier
-  at:
-  - 8
-  - 13
+  at: [8, 13]
   pages:
-  - commands:
-    - 'Kit: That''s Captain Odessa''s emergency skiff right off the rail! Just a wing, a wicker basket, and one good rope.'
+  - commands: ['Kit: That''s Captain Odessa''s emergency skiff right off the rail! Just a wing, a wicker basket, and one good rope.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 05
-      dir: left
+    graphic: {sprite: NPC 05, dir: left}
     story: ch12
-  - commands:
-    - 'Kit: That''s Captain Odessa''s emergency skiff right off the rail! Just a wing, a wicker basket, and one good rope.'
-    - 'Kit: Professor Larch yelled ''LECTURE FOURTEEN'' when it dropped six feet on the tether. Captain laughed so hard she
-      had to sit down!'
+  - commands: ['Kit: That''s Captain Odessa''s emergency skiff right off the rail! Just a wing, a wicker basket, and one good rope.', 'Kit: Professor Larch yelled
+        ''LECTURE FOURTEEN'' when it dropped six feet on the tether. Captain laughed so hard she had to sit down!']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 05
-      dir: left
+    graphic: {sprite: NPC 05, dir: left}
     cond:
-      var:
-      - CH12_STEP
-      - 4
+      var: [CH12_STEP, 4]
     story: ch12
 - type: event
   name: Smuggler Quartermaster
-  at:
-  - 17
-  - 19
+  at: [17, 19]
   pages:
-  - graphic:
-      sprite: trainer_SAILOR
-      dir: down
+  - graphic: {sprite: trainer_SAILOR, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Keep your voice low, kid. Half the berths down here move medicine and Isenmar refugees past Directorate customs.
-    - The other half hold mail sacks stamped 'Undeliverable' that Odessa refuses to burn. Dead letters are the last thing
-      some people ever said.
+    commands: ['Keep your voice low, kid. Half the berths down here move medicine and Isenmar refugees past Directorate customs.', The other half hold mail sacks
+        stamped 'Undeliverable' that Odessa refuses to burn. Dead letters are the last thing some people ever said.]
 - type: event
   name: Rimeholt Refugee
-  at:
-  - 18
-  - 22
+  at: [18, 22]
   pages:
-  - graphic:
-      sprite: NPC 17
-      dir: right
+  - graphic: {sprite: NPC 17, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - When Rimeholt's lower town went under during the Thaw, Meridian's airships turned us away at Anchorhold. Odessa's mail-ships
-      didn't.
+    commands: ['When Rimeholt''s lower town went under during the Thaw, Meridian''s airships turned us away at Anchorhold. Odessa''s mail-ships didn''t.']
 - type: event
   name: Berth Watch
-  at:
-  - 23
-  - 16
+  at: [23, 16]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: left
+  - graphic: {sprite: NPC 25, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Berth Watch: Lantern''s shuttered, line''s taut. Nobody official climbs down under the Lower Gantries unless they''ve
-      lost a hat.'
+    commands: ['Berth Watch: Lantern''s shuttered, line''s taut. Nobody official climbs down under the Lower Gantries unless they''ve lost a hat.']
 - type: event
   name: Smuggler Drifblim
-  at:
-  - 8
-  - 22
+  at: [8, 22]
   pages:
-  - graphic:
-      sprite: Followers/DRIFBLIM
-      dir: right
+  - graphic: {sprite: Followers/DRIFBLIM, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - Drifblim bobs silently on a hempen mooring line, acting as a living buoyancy balloon for the hidden berth!
+    commands: ['Drifblim bobs silently on a hempen mooring line, acting as a living buoyancy balloon for the hidden berth!']
 - type: item
   name: Item
-  at:
-  - 7
-  - 23
+  at: [7, 23]
   item: RARECANDY
   hidden: false
 - type: item
   name: Item
-  at:
-  - 21
-  - 24
+  at: [21, 24]
   item: DUSKBALL
   hidden: false
 - type: item
   name: HiddenItem
-  at:
-  - 19
-  - 13
+  at: [19, 13]
   item: NUGGET
   hidden: true
 - type: event
@@ -211,40 +141,32 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_fade_out(8)
+    - {script: pfm_fade_out(8)}
     - move:
         who: player
         route:
-        - script: moveto(7, 12)
+        - {script: 'moveto(7, 12)'}
         - turn_left
         wait: true
     - move:
         who: Odessa (skiff)
         route:
-        - graphic:
-          - ODESSA
-          - 0
-          - 6
-          - 0
-        - opacity: 255
+        - graphic: [ODESSA, 0, 6, 0]
+        - {opacity: 255}
         - through_on
-        - script: moveto(3, 12)
+        - {script: 'moveto(3, 12)'}
         - step_anime_on
         wait: false
     - move:
         who: Larch (rope)
         route:
-        - graphic:
-          - LARCH
-          - 0
-          - 4
-          - 0
-        - opacity: 255
-        - script: moveto(5, 12)
+        - graphic: [LARCH, 0, 4, 0]
+        - {opacity: 255}
+        - {script: 'moveto(5, 12)'}
         wait: true
-    - script: pfm_fade_in(16)
-    - script: pbSEPlay("Anim/Wind1", 60, 80)
-    - wait: 20
+    - {script: pfm_fade_in(16)}
+    - {script: 'pbSEPlay("Anim/Wind1", 60, 80)'}
+    - {wait: 20}
     - '\pf[ODESSA,happy,,Odessa (skiff)]Odessa: Drill! If it goes wrong tonight, this is your door.'
     - 'Odessa: Safety briefing! There''s one rope. Hold it.'
     - '\pf[LARCH,panic,question,Larch (rope)]Larch: Where is the rest of the briefing?'
@@ -253,118 +175,82 @@ events:
     - '\pf[ODESSA,happy,,Odessa (skiff)]Odessa: Professor, you invented the thing that''s eating the country.'
     - 'Odessa: You don''t get to be scared of a kite.'
     - '\pf[LARCH,deadpan,,Larch (rope)]Larch: ...That''s fair. I hate that that''s fair.'
-    - choices:
-      - (Let go of the rope)
+    - choices: [(Let go of the rope)]
       branches:
       - []
       cancel: 1
     - '\pf[LARCH,panic,exclaim,Larch (rope)]Larch: LECTURE FOURTEEN STARTS NOW—'
-    - script: pbSEPlay("Anim/Wind5", 80, 110)
+    - {script: 'pbSEPlay("Anim/Wind5", 80, 110)'}
     - move:
         who: Odessa (skiff)
         route:
         - dir_fix_on
-        - speed: 6
+        - {speed: 6}
         - down
         wait: false
     - move:
         who: Larch (rope)
         route:
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
         wait: true
-    - waitmove: true
-    - wait: 10
+    - {waitmove: true}
+    - {wait: 10}
     - move:
         who: Odessa (skiff)
         route:
-        - jump:
-          - 0
-          - 0
-        - speed: 2
+        - jump: [0, 0]
+        - {speed: 2}
         - up
         - dir_fix_off
         wait: true
-    - script: pf_emote("Odessa (skiff)", :music)
+    - {script: 'pf_emote("Odessa (skiff)", :music)'}
     - move:
         who: Odessa (skiff)
-        route:
-        - turn_down
-        - wait 5
-        - turn_right
-        - wait 5
-        - turn_down
-        - wait 5
-        - turn_right
+        route: [turn_down, wait 5, turn_right, wait 5, turn_down, wait 5, turn_right]
         wait: true
     - '\pf[ODESSA,happy,,Odessa (skiff)]Odessa: Six feet! She did six feet!'
-    - script: pfm_face(:player, "Odessa (skiff)")
+    - {script: 'pfm_face(:player, "Odessa (skiff)")'}
     - 'Odessa: You heard her. Lecture fourteen. Don''t let me forget.'
-    - var:
-      - CH12_STEP
-      - 4
+    - var: [CH12_STEP, 4]
     - move:
         who: player
-        route:
-        - right
-        - right
-        - right
-        - down
-        - down
-        - down
-        - right
-        - down
-        - right
-        - right
-        - right
-        - down
-        - turn_down
+        route: [right, right, right, down, down, down, right, down, right, right, right, down, turn_down]
         wait: true
-    - script: "e = pfm_event(\"Reflection (puddle)\")\nif e\n  e.character_name = $game_player.character_name\n  e.direction\
-        \ = 2\n  e.opacity = 0\nend"
+    - {script: "e = pfm_event(\"Reflection (puddle)\")\nif e\n  e.character_name = $game_player.character_name\n  e.direction = 2\n  e.opacity = 0\nend"}
     - move:
         who: Reflection (puddle)
         route:
-        - opacity: 130
+        - {opacity: 130}
         - step_anime_on
         - wait 24
         wait: true
-    - script: pbSEPlay("Player bump", 50, 140)
+    - {script: 'pbSEPlay("Player bump", 50, 140)'}
     - move:
         who: Reflection (puddle)
-        route:
-        - step_anime_off
-        - turn_up
+        route: [step_anime_off, turn_up]
         wait: true
-    - script: pf_emote(:player, :question)
-    - script: pfm_face("Kit the Courier", :player)
-    - script: pf_emote("Kit the Courier", :exclaim)
+    - {script: 'pf_emote(:player, :question)'}
+    - {script: 'pfm_face("Kit the Courier", :player)'}
+    - {script: 'pf_emote("Kit the Courier", :exclaim)'}
     - 'Kit: Do it again!'
-    - wait: 50
+    - {wait: 50}
     - move:
         who: Reflection (puddle)
         route:
-        - opacity: 70
+        - {opacity: 70}
         - wait 6
-        - opacity: 0
+        - {opacity: 0}
         wait: true
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 3
+      var: [CH12_STEP, 3]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 4
-  at:
-  - 0
-  - 0
+      var: [CH12_STEP, 4]
+  at: [0, 0]
   story: ch12
 - type: event
   name: Odessa (skiff)
@@ -373,9 +259,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 3
-  - 12
+  at: [3, 12]
   story: ch12
 - type: event
   name: Larch (rope)
@@ -384,9 +268,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 5
-  - 12
+  at: [5, 12]
   story: ch12
 - type: event
   name: Reflection (puddle)
@@ -395,9 +277,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 14
-  - 18
+  at: [14, 18]
   story: ch12
 - type: event
   name: Curfew night
@@ -408,47 +288,66 @@ events:
   - commands:
     - if: '[2, 5, 6, 7].include?($game_variables[@@CH12_STEP])'
       then:
-      - script: pfm_tone(-58, -62, -6, 50, 0)
-    - erase: true
+      - {script: 'pfm_tone(-58, -62, -6, 50, 0)'}
+    - {erase: true}
     trigger: parallel
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 2
+      var: [CH12_STEP, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH12_STEP
-      - 8
-  at:
-  - 1
-  - 0
+      var: [CH12_STEP, 8]
+  at: [1, 0]
   story: ch12
 - type: event
   name: Skyreach Door (23,14)
-  at:
-  - 23
-  - 14
+  at: [23, 14]
   pages:
   - trigger: action
     move: fixed
     commands:
-    - se: GUI sel buzzer
+    - {se: GUI sel buzzer}
     - 'The riveted brass hatch is bolted. A stenciled plate reads: ''GALE POST RIGGING LOCKER — CREW ONLY.'''
   story: acts2_5_overhaul
 - type: event
   name: Skyreach Door (14,15)
-  at:
-  - 14
-  - 15
+  at: [14, 15]
   pages:
   - trigger: action
     move: fixed
     commands:
-    - se: GUI sel buzzer
+    - {se: GUI sel buzzer}
     - Locked tight. Wind whistles loudly around the weather-stripped steel door frame.
   story: acts2_5_overhaul
+- type: event
+  name: EW Gantry Smuggler
+  at: [26, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Gantry Smuggler: My Tinkatink keeps hammering on the crates. Very loud. Very bad for smuggling.'
+    - 'Gantry Smuggler: A Pumpkaboo would light the gantry quietly. Trade me one?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C11_TRADE_1)
+          then:
+          - 'Gantry Smuggler: Tinkatink''s yours. It''ll hammer anything. Anything.'
+          - selfswitch: [A, true]
+      - ['Gantry Smuggler: Then the whole city hears my business.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 11, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  - commands: ['Gantry Smuggler: Pumpkaboo lights the way and doesn''t make a sound. Perfect.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 11, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/326.npy

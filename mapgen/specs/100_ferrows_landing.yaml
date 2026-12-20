@@ -2231,3 +2231,61 @@ events:
     move: fixed
     graphic: {sprite: NPC 06, dir: up}
   story: reboot_ch1
+- type: event
+  name: EW Ferry Porter
+  at: [17, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Ferry Porter: This Dunsparce came over on the last ferry in a crate of turnips. Nobody''s claimed it, and it''s eaten half the turnips.'
+    - 'Ferry Porter: It''s harmless, just stubborn. Will you give it a proper home?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C01_GIFT_4)
+          then:
+          - 'Ferry Porter: It digs when it''s bored. Keep it busy.'
+          - selfswitch: [A, true]
+      - ['Ferry Porter: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  - commands: ['Ferry Porter: The turnip crates come in whole now. I almost miss the bite marks.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Dockside Busker
+  at: [45, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Dockside Busker: My Glameow keeps scratching the strings of my lute. I''d rather have an Illumise—it''d dance to the music instead of attacking it.'
+    - 'Dockside Busker: Got an Illumise? I''ll trade you my Glameow for it.'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C01_TRADE_1)
+          then:
+          - 'Dockside Busker: Look at her dance! Your Glameow''s all yours. She bites when she''s bored—don''t let her get bored.'
+          - selfswitch: [A, true]
+      - ['Dockside Busker: Fair enough. My lute''s got a few strings left.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  - commands: ['Dockside Busker: Every song has a light show now. Business is up.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: down}
+    cond: {self: A}
+  story: event_wave

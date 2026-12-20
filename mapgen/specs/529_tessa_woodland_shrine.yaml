@@ -699,3 +699,31 @@ events:
       var: [RB_CH2_STEP, 4]
     through: true
   story: reboot_ch2
+- type: event
+  name: EW static BIBAREL
+  at: [25, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/BIBAREL}
+    - A Bibarel is building a dam across the shrine's trickle of a stream, very seriously, one twig at a time.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C02_STATIC_1))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/BIBAREL, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

@@ -192,3 +192,32 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_AS_EGG_RUN)'}
+- type: event
+  name: EW Dragon Roost Keeper
+  at: [5, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Dragon Roost Keeper: My Tympole keeps singing to the dragons at night. They don''t sleep. Nobody sleeps.'
+    - 'Dragon Roost Keeper: A Minior would glow quietly instead. Trade me one for Tympole?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C07_TRADE_1)
+          then:
+          - 'Dragon Roost Keeper: Tympole''s yours. Let it sing somewhere with fewer dragons.'
+          - selfswitch: [A, true]
+      - ['Dragon Roost Keeper: Then the dragons and I stay awake.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  - commands: ['Dragon Roost Keeper: Minior glows, the dragons sleep. Perfect.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond: {self: A}
+  story: event_wave

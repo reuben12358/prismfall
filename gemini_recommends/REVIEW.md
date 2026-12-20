@@ -3710,3 +3710,13 @@ Side puzzles 180/151 and puzzle-gated Pokémon 75/75 now meet the target in ever
 (systems and placement mine; I'll mark every line I write for you to voice). **Optional areas are maps, so they're
 yours:** the per-chapter gaps are in the "optional areas" column of `design/CONTENT_BY_CHAPTER.md`. Chapters 14
 (5/31), 15 (5/19), 2 (5/17), 12 (7/16) and 17 (5/16) are furthest behind.
+
+### 3. Event Pokémon, wave 2 (141): gifts, eggs, statics and the game's first trades
+`design/content/event_wave.yaml` lists each one: who it is, where, the Pokémon and every line. `tools/content/plan_events.py`
+fills in species, map and cell. The events (`EW …`) come from `story_zzz_event_wave.py` and appear from their chapter.
+- **Trades are new** (Trials 006 `pf_event_trade`, `:kind => :trade, :wants => :SPECIES`). The trader takes one
+  species from your party and gives theirs, once. A trader never asks for a line stronger than the one it gives.
+- Every Pokémon is within its line's floor and the Warden gates, as before. On top of that, I capped strength by act
+  (Act I gifts at 420 base stats, with the line's best at 500 or less; statics at 460). Statics are never fish.
+- **For you:** please voice every line (all mine); they're in the yaml, keyed by id. NPC sprites are picked by number
+  for now; swap in better ones per entry (`sprite:`). Event Pokémon now meet the target in every chapter (295/288).

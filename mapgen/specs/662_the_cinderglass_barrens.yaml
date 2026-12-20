@@ -215,4 +215,33 @@ events:
   at: [61, 46]
   post: false
   text: 'WAR ROAD JUNCTION: ↑ Glasswake Furnace Town · → The Petrified Ashwood · ← Legion Drilling Mesa · ↓ The Ashmarch.'
+- type: event
+  name: EW Barrens Prospector
+  at: [26, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Barrens Prospector: My Klawf clings to the cliffs and won''t come down to help me dig.'
+    - 'Barrens Prospector: A Sawk would dig with me instead. Trade me one for Klawf?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C08_TRADE_3)
+          then:
+          - 'Barrens Prospector: Klawf''s yours. Look up when you walk under cliffs.'
+          - selfswitch: [A, true]
+      - ['Barrens Prospector: Then I''ll keep digging alone.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: ['Barrens Prospector: Sawk digs like nobody''s business.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/662.npy

@@ -1779,4 +1779,91 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: puzzle_boxes
+- type: event
+  name: EW Gloaming Swordsmith
+  at: [38, 57]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Gloaming Swordsmith: This Honedge was a sword I forged. Then it started moving on its own.'
+    - 'Gloaming Swordsmith: It needs someone to wield it. Carefully. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C17_GIFT_2)
+          then:
+          - 'Gloaming Swordsmith: Don''t hold it by the hilt. It doesn''t like that.'
+          - selfswitch: [A, true]
+      - ['Gloaming Swordsmith: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  - commands: ['Gloaming Swordsmith: I forge plain swords now. Plain is safer.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Gloaming Child
+  at: [16, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Gloaming Child: This Wynaut follows me everywhere and says ''Wynaut'' at everything. Mum says it''s sweet.'
+    - 'Gloaming Child: Mum says it''s too sweet. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C17_GIFT_4)
+          then:
+          - 'Gloaming Child: It''ll say ''Wynaut'' a lot. Get used to it.'
+          - selfswitch: [A, true]
+      - ['Gloaming Child: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  - commands: ['Gloaming Child: It''s quiet now. Mum misses it too.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Gloaming Fruit-Seller
+  at: [21, 51]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Gloaming Fruit-Seller: My Bounsweet keeps kicking the fruit off my stall. A Dracovish would at least catch fish for me to sell.'
+    - 'Gloaming Fruit-Seller: Trade me a Dracovish for Bounsweet?'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C17_TRADE_1)
+          then:
+          - 'Gloaming Fruit-Seller: Bounsweet''s yours. It smells lovely and kicks hard.'
+          - selfswitch: [A, true]
+      - ['Gloaming Fruit-Seller: Then the fruit keeps flying.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 12, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  - commands: ['Gloaming Fruit-Seller: Dracovish catches more fish than I can sell.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 12, dir: down}
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/440.npy

@@ -45,70 +45,38 @@ raw: data/raw/570.npy
 tileset: 52
 events:
 - type: door
-  at:
-  - 5
-  - 9
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [5, 9]
+  gfx: ['', 0, 2]
   name: Loft door
   link: FW_LOFT
 - type: door
-  at:
-  - 19
-  - 21
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [19, 21]
+  gfx: ['', 0, 2]
   name: Two Hearths door
   link: FW_INN
 - type: door
-  at:
-  - 40
-  - 21
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [40, 21]
+  gfx: ['', 0, 2]
   name: Exchange door
   link: FW_EXCH
 - type: door
-  at:
-  - 48
-  - 21
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [48, 21]
+  gfx: ['', 0, 2]
   name: Border House door
   link: FW_BORDER
 - type: door
-  at:
-  - 6
-  - 34
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [6, 34]
+  gfx: ['', 0, 2]
   name: Poke Center door
   link: FW_PC
 - type: door
-  at:
-  - 55
-  - 34
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [55, 34]
+  gfx: ['', 0, 2]
   name: Smokehouse door
   link: FW_SMOKE
 - type: sign
   name: Hearth Stone
-  at:
-  - 23
-  - 25
+  at: [23, 25]
   text: 'THE HEARTH STONE
 
     Carved twice: once in Elowen''s knotwork, once in Isenmar''s runes.
@@ -117,333 +85,210 @@ events:
   post: false
 - type: sign
   name: Town sign
-  at:
-  - 53
-  - 26
+  at: [53, 26]
   text: 'FROSTWICK
 
     Where the Rimewood meets the salt.'
   post: false
 - type: sign
   name: PC sign
-  at:
-  - 10
-  - 36
+  at: [10, 36]
   text: POKEMON CENTER
   post: false
 - type: sign
   name: Exchange sign
-  at:
-  - 43
-  - 22
+  at: [43, 22]
   text: 'THE EXCHANGE
 
     In the hollow of the Hearth Elder. Honey for furs. Silk for oil. Coin if you must.'
   post: false
 - type: sign
   name: Inn sign
-  at:
-  - 22
-  - 22
+  at: [22, 22]
   text: 'THE TWO HEARTHS
 
     Applewood on the left. Whale oil on the right. Sit where you like.'
   post: false
 - type: event
   name: Brannagh
-  at:
-  - 20
-  - 23
+  at: [20, 23]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: down
+  - graphic: {sprite: NPC 25, dir: down}
     trigger: action
     move: fixed
     commands:
     - Brannagh, Elowen side of the Two Hearths. Applewood fire, honey cakes, no shouting.
     - Halvard's lot burn whale oil on the other hearth. Smells like a shipwreck. We get on fine.
-    - selfswitch:
-      - A
-      - true
-  - cond:
-      self: A
-    graphic:
-      sprite: NPC 25
-      dir: down
+    - selfswitch: [A, true]
+  - cond: {self: A}
+    graphic: {sprite: NPC 25, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Find me an applewood log in the Rimewood and I'll show that whale-oil man what a fire is.
+    commands: [Find me an applewood log in the Rimewood and I'll show that whale-oil man what a fire is.]
 - type: event
   name: Halvard
-  at:
-  - 17
-  - 23
+  at: [17, 23]
   pages:
-  - graphic:
-      sprite: NPC 28
-      dir: down
+  - graphic: {sprite: NPC 28, dir: down}
     trigger: action
     move: fixed
     commands:
     - Halvard. Sealer. Isenmar side of the Two Hearths.
     - Brannagh's applewood smells like a pudding. A man can't think by a pudding.
-    - selfswitch:
-      - A
-      - true
-  - cond:
-      self: A
-    graphic:
-      sprite: NPC 28
-      dir: down
+    - selfswitch: [A, true]
+  - cond: {self: A}
+    graphic: {sprite: NPC 28, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Ask her about the log. Go on. I want to watch her face.
+    commands: [Ask her about the log. Go on. I want to watch her face.]
 - type: event
   name: Honey-seller
-  at:
-  - 14
-  - 27
+  at: [14, 27]
   pages:
-  - graphic:
-      sprite: NPC 06
-      dir: down
+  - graphic: {sprite: NPC 06, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Rimewood honey! The bees sleep all winter, so every jar is a summer someone saved.
-    - Isenmar folk pay in eel. I've learned to like eel. Mostly.
+    commands: ['Rimewood honey! The bees sleep all winter, so every jar is a summer someone saved.', Isenmar folk pay in eel. I've learned to like eel. Mostly.]
 - type: event
   name: Fishmonger
-  at:
-  - 40
-  - 28
+  at: [40, 28]
   pages:
   - commands:
     - Lagoon char, smoked eel, a Spheal-fat candle if your nights are long.
     - The Elowen lot haggle in poetry. I haggle in fish. We both go home happy.
-    - selfswitch:
-      - A
-      - true
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
+    graphic: {sprite: NPC 20, dir: down}
     story: ch4
-  - commands:
-    - A sharp-eyed girl with a field notebook bought two smoked eels and asked about frost-shrine tremors.
-    - I told her, in Frostwick? The ice groans every Thawfeast, love.
-    - She wrote three pages about it without blinking, then bought a third eel for the road.
+  - commands: [A sharp-eyed girl with a field notebook bought two smoked eels and asked about frost-shrine tremors., 'I told her, in Frostwick? The ice groans every
+        Thawfeast, love.', 'She wrote three pages about it without blinking, then bought a third eel for the road.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
+    graphic: {sprite: NPC 20, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
       self: A
     story: ch4
-  - commands:
-    - Lagoon char, smoked eel, a Spheal-fat candle if your nights are long.
-    - The Elowen lot haggle in poetry. I haggle in fish. We both go home happy.
+  - commands: ['Lagoon char, smoked eel, a Spheal-fat candle if your nights are long.', The Elowen lot haggle in poetry. I haggle in fish. We both go home happy.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
+    graphic: {sprite: NPC 20, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 5
+      var: [STORY_CHAPTER, 5]
       self: A
     story: ch4
 - type: event
   name: Girl in ogre mask
-  at:
-  - 9
-  - 26
+  at: [9, 26]
   pages:
-  - graphic:
-      sprite: NPC 07
-      dir: down
+  - graphic: {sprite: NPC 07, dir: down}
     trigger: action
     move: random
-    commands:
-    - We're playing Kingdoms! I'm Elowen! RAAAH! Briar curse!
+    commands: [We're playing Kingdoms! I'm Elowen! RAAAH! Briar curse!]
 - type: event
   name: Boy in whale mask
-  at:
-  - 9
-  - 27
+  at: [9, 27]
   pages:
-  - graphic:
-      sprite: NPC 03
-      dir: down
+  - graphic: {sprite: NPC 03, dir: down}
     trigger: action
     move: random
-    commands:
-    - I'm Isenmar! Whale curse! ...There's no whale curse. I'm making it up.
+    commands: [I'm Isenmar! Whale curse! ...There's no whale curse. I'm making it up.]
 - type: event
   name: Huscarl
-  at:
-  - 57
-  - 26
+  at: [57, 26]
   pages:
-  - graphic:
-      sprite: NPC 11
-      dir: left
+  - graphic: {sprite: NPC 11, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Gate's open. Wipe your boots. Declare any honey.
+    commands: [Gate's open. Wipe your boots. Declare any honey.]
 - type: event
   name: Forester
-  at:
-  - 56
-  - 23
+  at: [56, 23]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: left
+  - graphic: {sprite: NPC 14, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Elowen's watch. Isenmar's watch. Same gate, same cold. We split the shifts.
+    commands: ['Elowen''s watch. Isenmar''s watch. Same gate, same cold. We split the shifts.']
 - type: event
   name: Ice-fisher
-  at:
-  - 32
-  - 17
+  at: [32, 17]
   pages:
-  - graphic:
-      sprite: trainer_FISHERMAN
-      dir: down
+  - graphic: {sprite: trainer_FISHERMAN, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - See the dark holes in the brook ice? Fish come up to breathe.
-    - Face the open water and use a rod. Even an Old Rod works here.
+    commands: ['See the dark holes in the brook ice? Fish come up to breathe.', Face the open water and use a rod. Even an Old Rod works here.]
 - type: event
   name: Old woman by the brazier
-  at:
-  - 30
-  - 33
+  at: [30, 33]
   pages:
   - commands:
     - Lights in the Glade after dark. Flying squirrels, my gran said. Shocking little things.
-    - selfswitch:
-      - A
-      - true
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 28
-      dir: down
+    graphic: {sprite: NPC 28, dir: down}
     story: ch4
   - commands:
     - The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That's why it's still got squirrels.
-    - selfswitch:
-      - B
-      - true
+    - selfswitch: [B, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 28
-      dir: down
-    cond:
-      self: A
+    graphic: {sprite: NPC 28, dir: down}
+    cond: {self: A}
     story: ch4
-  - commands:
-    - The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That's why it's still got squirrels.
+  - commands: ['The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That''s why it''s still got squirrels.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 28
-      dir: down
+    graphic: {sprite: NPC 28, dir: down}
+    cond: {self: B}
+    story: ch4
+  - commands: [A pair of snow-runners warmed their boots by my brazier two nights back., One carried an old brass compass that spun like crazy near the north ridge.,
+      'Before they left, they stacked my whole firewood pile waist-high.', Didn't ask a coin for it. Just said the winter's turning early., 'Mila''s scouts, the harbour
+        folk reckon.', 'Whoever they are, they keep warmer fires than the tax-men.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
     cond:
+      var: [STORY_CHAPTER, 4]
       self: B
     story: ch4
-  - commands:
-    - A pair of snow-runners warmed their boots by my brazier two nights back.
-    - One carried an old brass compass that spun like crazy near the north ridge.
-    - Before they left, they stacked my whole firewood pile waist-high.
-    - Didn't ask a coin for it. Just said the winter's turning early.
-    - Mila's scouts, the harbour folk reckon.
-    - Whoever they are, they keep warmer fires than the tax-men.
+  - commands: ['The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That''s why it''s still got squirrels.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 28
-      dir: down
+    graphic: {sprite: NPC 28, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
-      self: B
-    story: ch4
-  - commands:
-    - The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That's why it's still got squirrels.
-    trigger: action
-    move: fixed
-    graphic:
-      sprite: NPC 28
-      dir: down
-    cond:
-      var:
-      - STORY_CHAPTER
-      - 5
+      var: [STORY_CHAPTER, 5]
       self: B
     story: ch4
 - type: event
   name: Swinub herder
-  at:
-  - 50
-  - 39
+  at: [50, 39]
   pages:
-  - graphic:
-      sprite: NPC 17
-      dir: down
+  - graphic: {sprite: NPC 17, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - The sled-Swinub. Mamoswine by spring if they eat their greens.
-    - They don't eat greens. They eat everything else.
+    commands: [The sled-Swinub. Mamoswine by spring if they eat their greens., They don't eat greens. They eat everything else.]
 - type: event
   name: Rime-silk weaver
-  at:
-  - 7
-  - 10
+  at: [7, 10]
   pages:
-  - graphic:
-      sprite: NPC 09
-      dir: down
+  - graphic: {sprite: NPC 09, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Up here we weave the silk that froze in the Rimewood. It never thaws, so it never frays.
-    - The walkways? Elowen children learn to cross them before they learn to read.
+    commands: ['Up here we weave the silk that froze in the Rimewood. It never thaws, so it never frays.', 'The walkways? Elowen children learn to cross them before
+        they learn to read.']
 - type: item
-  at:
-  - 40
-  - 41
+  at: [40, 41]
   item: SNOWBALL
   hidden: true
 - type: item
-  at:
-  - 22
-  - 10
+  at: [22, 10]
   item: NEVERMELTICE
   hidden: true
 - type: sign
   name: South Gate sign
-  at:
-  - 8
-  - 44
+  at: [8, 44]
   text: SOUTH GATE - The Frostflat Causeway to Saltmere. Unhook the customs chain at the Border Stones on your way.
   post: false
 - type: event
@@ -456,34 +301,26 @@ events:
   - commands:
     - if: '!pfm_get(:ch4_frostwick_gate)'
       then:
-      - script: pfm_set(:ch4_frostwick_gate)
+      - {script: 'pfm_set(:ch4_frostwick_gate)'}
       - if: pfm_cutscene(:CH4_FROSTWICK_GATE)
         then: []
         else:
         - raw:
           - 203
-          - - 4
-            - 8
-            - 4
-        - wait: 30
+          - [4, 8, 4]
+        - {wait: 30}
         - raw:
           - 203
-          - - 6
-            - 8
-            - 4
+          - [6, 8, 4]
         - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
         - 'Forester at the gate: He means welcome. We both mean welcome.'
         - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
     through: true
-  at:
-  - 58
-  - 22
+  at: [58, 22]
   story: ch4
 - type: event
   name: Frostwick East Gate 2
@@ -495,34 +332,26 @@ events:
   - commands:
     - if: '!pfm_get(:ch4_frostwick_gate)'
       then:
-      - script: pfm_set(:ch4_frostwick_gate)
+      - {script: 'pfm_set(:ch4_frostwick_gate)'}
       - if: pfm_cutscene(:CH4_FROSTWICK_GATE)
         then: []
         else:
         - raw:
           - 203
-          - - 4
-            - 8
-            - 4
-        - wait: 30
+          - [4, 8, 4]
+        - {wait: 30}
         - raw:
           - 203
-          - - 6
-            - 8
-            - 4
+          - [6, 8, 4]
         - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
         - 'Forester at the gate: He means welcome. We both mean welcome.'
         - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
     through: true
-  at:
-  - 58
-  - 23
+  at: [58, 23]
   story: ch4
 - type: event
   name: Frostwick East Gate 3
@@ -534,34 +363,26 @@ events:
   - commands:
     - if: '!pfm_get(:ch4_frostwick_gate)'
       then:
-      - script: pfm_set(:ch4_frostwick_gate)
+      - {script: 'pfm_set(:ch4_frostwick_gate)'}
       - if: pfm_cutscene(:CH4_FROSTWICK_GATE)
         then: []
         else:
         - raw:
           - 203
-          - - 4
-            - 8
-            - 4
-        - wait: 30
+          - [4, 8, 4]
+        - {wait: 30}
         - raw:
           - 203
-          - - 6
-            - 8
-            - 4
+          - [6, 8, 4]
         - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
         - 'Forester at the gate: He means welcome. We both mean welcome.'
         - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
     through: true
-  at:
-  - 58
-  - 24
+  at: [58, 24]
   story: ch4
 - type: event
   name: Frostwick East Gate 4
@@ -573,34 +394,26 @@ events:
   - commands:
     - if: '!pfm_get(:ch4_frostwick_gate)'
       then:
-      - script: pfm_set(:ch4_frostwick_gate)
+      - {script: 'pfm_set(:ch4_frostwick_gate)'}
       - if: pfm_cutscene(:CH4_FROSTWICK_GATE)
         then: []
         else:
         - raw:
           - 203
-          - - 4
-            - 8
-            - 4
-        - wait: 30
+          - [4, 8, 4]
+        - {wait: 30}
         - raw:
           - 203
-          - - 6
-            - 8
-            - 4
+          - [6, 8, 4]
         - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
         - 'Forester at the gate: He means welcome. We both mean welcome.'
         - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
     through: true
-  at:
-  - 58
-  - 25
+  at: [58, 25]
   story: ch4
 - type: event
   name: Frostwick East Gate 5
@@ -612,91 +425,65 @@ events:
   - commands:
     - if: '!pfm_get(:ch4_frostwick_gate)'
       then:
-      - script: pfm_set(:ch4_frostwick_gate)
+      - {script: 'pfm_set(:ch4_frostwick_gate)'}
       - if: pfm_cutscene(:CH4_FROSTWICK_GATE)
         then: []
         else:
         - raw:
           - 203
-          - - 4
-            - 8
-            - 4
-        - wait: 30
+          - [4, 8, 4]
+        - {wait: 30}
         - raw:
           - 203
-          - - 6
-            - 8
-            - 4
+          - [6, 8, 4]
         - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
         - 'Forester at the gate: He means welcome. We both mean welcome.'
         - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 4
+      var: [STORY_CHAPTER, 4]
     through: true
-  at:
-  - 58
-  - 26
+  at: [58, 26]
   story: ch4
 - type: event
   name: Frostwick West Cabin Door
-  at:
-  - 16
-  - 34
+  at: [16, 34]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - The heavy oak door is barred against the frost wind. Smoke curls warmly from the chimney.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: event
   name: Frostwick East Cabin Door
-  at:
-  - 48
-  - 35
+  at: [48, 35]
   pages:
   - trigger: touch
     through: true
     move: fixed
     commands:
-    - script: pbSEPlay("Door exit", 55) rescue nil
+    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - The door is latched tight — a pair of snowshoes leans quietly beside the frame.
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: act1_overhaul
 - type: warp
   name: Frostwick Hearth Lodge Door
-  at:
-  - 40
-  - 34
-  to:
-    map: 569
-    x: 10
-    y: 13
-    dir: up
+  at: [40, 34]
+  to: {map: 569, x: 10, y: 13, dir: up}
   se: Door enter
 - type: event
   name: RB Hail on the pass
-  at:
-  - 2
-  - 2
+  at: [2, 2]
   pages:
   - commands: []
     trigger: action
@@ -704,187 +491,223 @@ events:
   - commands:
     - if: $game_variables[152] == 0
       then:
-      - se: Weather/Hail
+      - {se: Weather/Hail}
       - '\pf[MILA,angry,exclaim,RB Mila (lantern)]Mila: Hey! Idiot on the pass! Get inside before your ears snap off!'
       - move:
           who: RB Mila (lantern)
-          route:
-          - right
+          route: [right]
           wait: true
-      - tone:
-        - -255
-        - -255
-        - -255
-        - 0
-        - 16
-      - wait: 16
-      - se: Door enter
-      - transfer:
-          map: 569
-          x: 10
-          y: 13
-          dir: up
+      - tone: [-255, -255, -255, 0, 16]
+      - {wait: 16}
+      - {se: Door enter}
+      - transfer: {map: 569, x: 10, y: 13, dir: up}
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 3
+      var: [STORY_CHAPTER, 3]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH3_STEP
-      - 1
+      var: [RB_CH3_STEP, 1]
   story: reboot_ch3
 - type: event
   name: RB Mila (lantern)
-  at:
-  - 56
-  - 25
+  at: [56, 25]
   pages:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: MILA
-      dir: right
+    graphic: {sprite: MILA, dir: right}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 3
+      var: [STORY_CHAPTER, 3]
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH3_STEP
-      - 1
+      var: [RB_CH3_STEP, 1]
   story: reboot_ch3
 - type: event
   name: RB Stray Snom 1
-  at:
-  - 19
-  - 35
+  at: [19, 35]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:sq14_started)'
-    - se: Cries/SNOM
+    - {comment: 'Condition: map_flag(:sq14_started)'}
+    - {se: Cries/SNOM}
     - move:
         who: self
         route:
         - through_on
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
         - left
         - left
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - script: pfm_add(:sq14_snom_home)
-    - selfswitch:
-      - A
-      - true
+    - {script: 'pfm_add(:sq14_snom_home)'}
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: Followers/SNOM
-      dir: down
+    graphic: {sprite: Followers/SNOM, dir: down}
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   story: reboot_ch3
 - type: event
   name: RB Stray Snom 2
-  at:
-  - 34
-  - 25
+  at: [34, 25]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:sq14_started)'
-    - se: Cries/SNOM
+    - {comment: 'Condition: map_flag(:sq14_started)'}
+    - {se: Cries/SNOM}
     - move:
         who: self
         route:
         - through_on
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
         - left
         - left
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - script: pfm_add(:sq14_snom_home)
-    - selfswitch:
-      - A
-      - true
+    - {script: 'pfm_add(:sq14_snom_home)'}
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: Followers/SNOM
-      dir: down
+    graphic: {sprite: Followers/SNOM, dir: down}
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   story: reboot_ch3
 - type: event
   name: RB Stray Snom 3
-  at:
-  - 46
-  - 29
+  at: [46, 29]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: map_flag(:sq14_started)'
-    - se: Cries/SNOM
-    - choices:
-      - Battle the stray.
-      - Let it be.
+    - {comment: 'Condition: map_flag(:sq14_started)'}
+    - {se: Cries/SNOM}
+    - choices: [Battle the stray., Let it be.]
       branches:
       - - 'Snom: Snom-snom!'
-        - script: WildBattle.start(:SNOM, 30)
+        - {script: 'WildBattle.start(:SNOM, 30)'}
       - []
       cancel: 1
     - move:
         who: self
         route:
         - through_on
-        - jump:
-          - 0
-          - 0
+        - jump: [0, 0]
         - left
         - left
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - script: pfm_add(:sq14_snom_home)
-    - selfswitch:
-      - A
-      - true
+    - {script: 'pfm_add(:sq14_snom_home)'}
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: Followers/SNOM
-      dir: down
+    graphic: {sprite: Followers/SNOM, dir: down}
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   story: reboot_ch3
+- type: event
+  name: EW Frostwick Beekeeper
+  at: [51, 43]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Frostwick Beekeeper: My hives are failing in the cold, and this Combee is the last one left. It keeps trying to find a hive.'
+    - 'Frostwick Beekeeper: Perhaps you''ll find it a warmer meadow. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C03_GIFT_3)
+          then:
+          - 'Frostwick Beekeeper: Combee are hard workers. Give it something to do.'
+          - selfswitch: [A, true]
+      - ['Frostwick Beekeeper: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 26, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Frostwick Beekeeper: My hives are empty. Next spring, I''ll start again.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 26, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Frostwick Courier
+  at: [40, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Frostwick Courier: My Pidove delivers letters across the border, but the cold''s getting to it. It needs a southern road.'
+    - 'Frostwick Courier: Would you take it with you? It knows the way back if it ever needs it.'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C03_GIFT_7)
+          then:
+          - 'Frostwick Courier: It''ll always find its way home. That''s what Pidove do.'
+          - selfswitch: [A, true]
+      - ['Frostwick Courier: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Frostwick Courier: My letters go by sled now. It''s slower.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Frostwick Trader
+  at: [26, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Frostwick Trader: My Squawkabilly learned every rude word in the border taverns. My mother wants it gone.'
+    - 'Frostwick Trader: I''ll trade it for a Weedle—quiet, and they don''t swear.'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C03_TRADE_4)
+          then:
+          - 'Frostwick Trader: Squawkabilly''s yours. Don''t take it anywhere polite.'
+          - selfswitch: [A, true]
+      - ['Frostwick Trader: My mother will be disappointed.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Frostwick Trader: Weedle hasn''t said a single rude word.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond: {self: A}
+  story: event_wave

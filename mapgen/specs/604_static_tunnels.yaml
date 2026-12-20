@@ -72,14 +72,14 @@ events:
   name: Tram Car No. 9
   at: [20, 18]
   post: false
-  text: 'TRAM CAR No. 9 — An abandoned Meridian subterranean tram car half-choked with drifted sand. Destination board: DUNEHOLT. Underneath, someone has
-    scratched: ''EVENTUALLY.'''
+  text: 'TRAM CAR No. 9 — An abandoned Meridian subterranean tram car half-choked with drifted sand. Destination board: DUNEHOLT. Underneath, someone has scratched:
+    ''EVENTUALLY.'''
 - type: sign
   name: Static Tunnels Conduit Plaque
   at: [7, 22]
   post: false
-  text: 'MERIDIAN SUB-DUNE CONDUIT 04 — High-voltage tram feeder. WARNING: Static build-up attracts Joltik & Magnemite in the dark. Auxiliary Relay 04 controls
-    the NW Supply Locker; Deep Vault breaker sits one level down.'
+  text: 'MERIDIAN SUB-DUNE CONDUIT 04 — High-voltage tram feeder. WARNING: Static build-up attracts Joltik & Magnemite in the dark. Auxiliary Relay 04 controls the
+    NW Supply Locker; Deep Vault breaker sits one level down.'
 - type: event
   name: Conduit Relay Lever (S578)
   at: [21, 7]
@@ -87,20 +87,20 @@ events:
   - graphic: {tile: 23910}
     trigger: action
     commands:
-    - {script: "s = !$game_switches[578]\n$game_switches[578] = s\npbSEPlay(\"Strength push\", 85, 105)\npfm_shake(1, 6, 8)\n$game_map.need_refresh = true\n\
-        if s\n  pbMessage(_INTL(\"CLACK-BZZT! Auxiliary Conduit Relay 04 engages! A cyan surge races west along the bus-bar — unsealing the Northwest Relay\
-        \ Supply Locker!\"))\n  if !$game_switches[579]\n    pbMessage(_INTL(\"(A red indicator still blinks on the monitor bank: SOUTH CONDUIT VAULT LOCKED\
-        \ — RESET DEEP BREAKER ON B1F DEPTHS.)\"))\n  end\nelse\n  pbMessage(_INTL(\"CLACK! You disengage Auxiliary Conduit Relay 04; the Northwest Relay\
-        \ Supply Locker shutter drops shut again.\"))\nend"}
+    - {script: "s = !$game_switches[578]\n$game_switches[578] = s\npbSEPlay(\"Strength push\", 85, 105)\npfm_shake(1, 6, 8)\n$game_map.need_refresh = true\nif s\n\
+        \  pbMessage(_INTL(\"CLACK-BZZT! Auxiliary Conduit Relay 04 engages! A cyan surge races west along the bus-bar — unsealing the Northwest Relay Supply Locker!\"\
+        ))\n  if !$game_switches[579]\n    pbMessage(_INTL(\"(A red indicator still blinks on the monitor bank: SOUTH CONDUIT VAULT LOCKED — RESET DEEP BREAKER ON\
+        \ B1F DEPTHS.)\"))\n  end\nelse\n  pbMessage(_INTL(\"CLACK! You disengage Auxiliary Conduit Relay 04; the Northwest Relay Supply Locker shutter drops shut\
+        \ again.\"))\nend"}
   - cond: {switch: 578}
     graphic: {tile: 23911}
     trigger: action
     commands:
-    - {script: "s = !$game_switches[578]\n$game_switches[578] = s\npbSEPlay(\"Strength push\", 85, 105)\npfm_shake(1, 6, 8)\n$game_map.need_refresh = true\n\
-        if s\n  pbMessage(_INTL(\"CLACK-BZZT! Auxiliary Conduit Relay 04 engages! A cyan surge races west along the bus-bar — unsealing the Northwest Relay\
-        \ Supply Locker!\"))\n  if !$game_switches[579]\n    pbMessage(_INTL(\"(A red indicator still blinks on the monitor bank: SOUTH CONDUIT VAULT LOCKED\
-        \ — RESET DEEP BREAKER ON B1F DEPTHS.)\"))\n  end\nelse\n  pbMessage(_INTL(\"CLACK! You disengage Auxiliary Conduit Relay 04; the Northwest Relay\
-        \ Supply Locker shutter drops shut again.\"))\nend"}
+    - {script: "s = !$game_switches[578]\n$game_switches[578] = s\npbSEPlay(\"Strength push\", 85, 105)\npfm_shake(1, 6, 8)\n$game_map.need_refresh = true\nif s\n\
+        \  pbMessage(_INTL(\"CLACK-BZZT! Auxiliary Conduit Relay 04 engages! A cyan surge races west along the bus-bar — unsealing the Northwest Relay Supply Locker!\"\
+        ))\n  if !$game_switches[579]\n    pbMessage(_INTL(\"(A red indicator still blinks on the monitor bank: SOUTH CONDUIT VAULT LOCKED — RESET DEEP BREAKER ON\
+        \ B1F DEPTHS.)\"))\n  end\nelse\n  pbMessage(_INTL(\"CLACK! You disengage Auxiliary Conduit Relay 04; the Northwest Relay Supply Locker shutter drops shut\
+        \ again.\"))\nend"}
 - type: event
   name: Relay Supply Locker Shutter
   at: [9, 8]
@@ -118,8 +118,8 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [CONDUIT VAULT BULKHEAD — Locked tight by an electromagnetic latch. The red copper bus-bar runs north toward the ladder descending into Static
-        Tunnels Depths.]
+    commands: [CONDUIT VAULT BULKHEAD — Locked tight by an electromagnetic latch. The red copper bus-bar runs north toward the ladder descending into Static Tunnels
+        Depths.]
   - cond: {switch: 579}
     graphic: {tile: 25936}
     through: true
@@ -130,8 +130,8 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [CONDUIT VAULT BULKHEAD — Locked tight by an electromagnetic latch. The red copper bus-bar runs north toward the ladder descending into Static
-        Tunnels Depths.]
+    commands: [CONDUIT VAULT BULKHEAD — Locked tight by an electromagnetic latch. The red copper bus-bar runs north toward the ladder descending into Static Tunnels
+        Depths.]
   - cond: {switch: 579}
     graphic: {tile: 25936}
     through: true
@@ -143,10 +143,9 @@ events:
   - graphic: {sprite: trainer_ENGINEER, dir: up}
     trigger: action
     move: fixed
-    commands: ['Linesman: Watch your step in the dark — Flash helps a lot down here, and the live floor cables hum loud enough to make your hair stand up!',
-      'Linesman: Meridian dug these tram tunnels straight under the Brass Dunes, then abandoned Car No. 9 when the sand broke through the roof vents.',
-      'Linesman: Throw the Relay Lever up on the north deck for the supply locker, or climb down the northeast ladder to the Depths for the South Vault
-        breaker!']
+    commands: ['Linesman: Watch your step in the dark — Flash helps a lot down here, and the live floor cables hum loud enough to make your hair stand up!', 'Linesman:
+        Meridian dug these tram tunnels straight under the Brass Dunes, then abandoned Car No. 9 when the sand broke through the roof vents.', 'Linesman: Throw the
+        Relay Lever up on the north deck for the supply locker, or climb down the northeast ladder to the Depths for the South Vault breaker!']
 - type: trainer
   name: Trainer(3)
   at: [15, 23]
@@ -180,8 +179,8 @@ events:
     dir_fix: true
     commands:
     - {script: "if $PokemonMap && $PokemonMap.strengthUsed\n  if defined?(pbPushThisEvent)\n    pbPushThisEvent\n  elsif defined?(pfp_push)\n    pfp_push(true)\n\
-        \  end\nelsif defined?(pbStrength) && pbStrength\n  pbPushThisEvent if defined?(pbPushThisEvent)\nelse\n  pbMessage(_INTL(\"A heavy sandstone boulder\
-        \ blocks the side passage. A Pokémon using Strength could shove it aside.\"))\nend"}
+        \  end\nelsif defined?(pbStrength) && pbStrength\n  pbPushThisEvent if defined?(pbPushThisEvent)\nelse\n  pbMessage(_INTL(\"A heavy sandstone boulder blocks\
+        \ the side passage. A Pokémon using Strength could shove it aside.\"))\nend"}
 - type: item
   at: [5, 7]
   item: METALCOAT
@@ -215,3 +214,31 @@ events:
   item: STARPIECE
   hidden: true
   name: HiddenItem (cistern rubble)
+- type: event
+  name: EW static SUNFLORA
+  at: [15, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/SUNFLORA}
+    - A Sunflora is basking in a shaft of light in the tunnel, turning its face to follow it.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C05_STATIC_2))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SUNFLORA, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave

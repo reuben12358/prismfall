@@ -190,3 +190,90 @@ events:
     move: fixed
     graphic: {sprite: NPC 26, dir: down}
     story: fernveil
+- type: event
+  name: EW Fernveil Messenger
+  at: [28, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Fernveil Messenger: This Chatot has learned every secret in Fernveil. It repeats them. Loudly. In the Chief''s voice.'
+    - 'Fernveil Messenger: The village needs it gone before it repeats something important. Take it far away?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C03_GIFT_2)
+          then:
+          - 'Fernveil Messenger: If it says anything about passwords, ignore it.'
+          - selfswitch: [A, true]
+      - ['Fernveil Messenger: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 29, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Fernveil Messenger: The village is quiet again. Too quiet, Ren says.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 29, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Fernveil Genin
+  at: [23, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Fernveil Genin: Master Renzo says my Pidgey is too loud for a ninja. Every time I sneak, it calls out to warn me.'
+    - 'Fernveil Genin: It wants a Trainer who isn''t sneaking. Will you take it?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C03_GIFT_5)
+          then:
+          - 'Fernveil Genin: Let it call out. It''s trying to help.'
+          - selfswitch: [A, true]
+      - ['Fernveil Genin: That''s all right. I''ll be here if you change your mind.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Fernveil Genin: I sneak better now. I miss being warned, though.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: down}
+    cond: {self: A}
+  story: event_wave
+- type: event
+  name: EW Fernveil Academy Student
+  at: [7, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Fernveil Academy Student: My Pikipek pecks the training posts to splinters. Master Renzo says I need a quieter partner—an Oricorio, to dance in the shadows.'
+    - 'Fernveil Academy Student: If you''ve an Oricorio, I''ll give you Pikipek for it.'
+    - choices: [Trade., No thanks.]
+      branches:
+      - - if: pf_event_trade(:EW_C03_TRADE_2)
+          then:
+          - 'Fernveil Academy Student: Pikipek''s yours. It''ll knock on anything. Don''t let it near your doors.'
+          - selfswitch: [A, true]
+      - ['Fernveil Academy Student: Then the posts get pecked a bit longer.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 26, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Fernveil Academy Student: Oricorio dances in the shadows like Master Renzo said.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 26, dir: down}
+    cond: {self: A}
+  story: event_wave
