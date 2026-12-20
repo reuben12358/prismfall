@@ -791,7 +791,7 @@ events:
   at: [14, 23]
   pages:
   - commands:
-    - 'Gym attendant: Rook''s up at the Lumen Spire for the Exhibition preview! Circuit Gym''s locked till he''s back.'
+    - Rook's up at the Lumen Spire for the Exhibition preview! Circuit Gym's locked till he's back.
     - {script: 'pfm_set(:rb_ch4_gym_shut)'}
     - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch

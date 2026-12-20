@@ -138,13 +138,14 @@ events:
           route: [turn_up, wait 10, turn_down]
           wait: true
       - '\pf[YSOLDE,panic,exclaim,RB Ysolde]Ysolde: He''s started. Come on.'
-      - 'Ysolde: No Directorate troops can cross into the Reverse Depths. Only Giratina watches over the Spooky Plate there—and it judges every visitor by heart.'
+      - '\pf[YSOLDE,serious,,RB Ysolde]Ysolde: No Directorate troops can cross into the Reverse Depths. Only Giratina watches over the Spooky Plate there—and it judges
+        every visitor by heart.'
       - selfswitch: [A, true]
   - trigger: action
     move: fixed
     graphic: {sprite: YSOLDE, dir: down}
-    commands: ['Ysolde: No Directorate troops can cross into the Reverse Depths. Only Giratina watches over the Spooky Plate there—and it judges every visitor by
-        heart.']
+    commands: ['\pf[YSOLDE,serious,,RB Ysolde]Ysolde: No Directorate troops can cross into the Reverse Depths. Only Giratina watches over the Spooky Plate there—and
+        it judges every visitor by heart.']
     cond: {self: A}
   story: reboot_gyms45
 raw: data/raw/394.npy

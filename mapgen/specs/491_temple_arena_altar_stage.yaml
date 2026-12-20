@@ -1376,7 +1376,7 @@ events:
           - 'Stadium Announcer: Entering the south ring—Verdance''s own Warden, JUNO HALE!'
           - '\pf[JUNO,happy]Juno: From Windfall Row''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
           - '\pf[JUNO,serious]Juno: Whole orchard''s watching on the crystal screens—so don''t hold back a single move!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_JUNO, "Juno", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
             then:
             - '\pf[JUNO,happy]Juno: Ha! What a rush! Keep climbing, \PN—I''ll be screaming from the front row!'
             - {script: $player.heal_party}
@@ -1408,7 +1408,7 @@ events:
           - 'Stadium Announcer: From Ferrow''s Landing and the Outer Resistance—challenger TESSA!'
           - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.'
           - '\pf[TESSA,angry]Tessa: We started on the same salt road. Now prove your conviction can beat mine face-to-face!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
             then:
             - '\pf[TESSA,neutral]Tessa: ...Alright. You didn''t flinch once.'
             - '\pf[TESSA,serious]Tessa: We''re still not even—but don''t you dare waste that win before you reach Harlan.'
@@ -1425,7 +1425,7 @@ events:
             then:
             - '\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I can''t just forget that.'
             - '\pf[MILA,serious]Mila: I HAVE to know—right here in front of everyone—if your Open Sky is strong enough to hold!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
               then:
               - '\pf[MILA,sad]Mila: ...Okay. Okay, I felt it in every turn you played.'
               - '\pf[MILA,happy]Mila: Go show Crownhaven what we''re made of, \PN. Frostwick''s behind you!'
@@ -1439,7 +1439,7 @@ events:
             else:
             - '\pf[MILA,happy]Mila: Hear that racket in the upper stands?! Frostwick''s whole sled-crew brought cowbells!'
             - '\pf[MILA,serious]Mila: We survived a blizzard, a flood, and an airship raid—now let''s give ''em a storm to remember!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
               then:
               - '\pf[MILA,happy]Mila: WHOA—what a match! Go take the whole trophy, \PN—drinks are on Frostwick!'
               - {script: $player.heal_party}
@@ -1458,7 +1458,7 @@ events:
           - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Rigged crowns are for amateurs.'
           - '\pf[ROMAN,serious]Roman: Remember Lumen''s morning after? I told you not to bring speeches—bring six real Pokémon.'
           - '\pf[ROMAN,smug]Roman: Eighteen badges. Zero excuses, \PN. Let''s settle this!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_ROMAN, "Roman", 95)
             then:
             - 'Narration: Roman recalls his ace without a word, pauses at the tunnel arch, and glances back once.'
             - 'Narration: He gives a single quiet nod of pure, unvarnished respect.'
@@ -1479,7 +1479,7 @@ events:
             then:
             - '\pf[REID,serious]Reid: Eighteen badges solo. Every bruise since the Ore-Bridge, carried on my own back.'
             - '\pf[REID,angry]Reid: Didn''t need your pity on that bridge, and I don''t need it under these lights. Fight me!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II.'
               - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me.'
@@ -1494,7 +1494,7 @@ events:
             else:
             - '\pf[REID,happy]Reid: Same two rookies from Ferrow''s pier—except now all seven kingdoms are on their feet!'
             - '\pf[REID,happy]Reid: Mina''s up in row three holding a sign she painted at two in the morning. Full power, \PN!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - '\pf[REID,happy]Reid: Best battle of my life! Go take that crown—and save me the first rematch!'
               - {script: $player.heal_party}
@@ -1556,7 +1556,7 @@ events:
           - 'Stadium Announcer: Entering the south ring—Verdance''s own Warden, JUNO HALE!'
           - '\pf[JUNO,happy]Juno: From Windfall Row''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
           - '\pf[JUNO,serious]Juno: Whole orchard''s watching on the crystal screens—so don''t hold back a single move!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_JUNO, "Juno", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
             then:
             - '\pf[JUNO,happy]Juno: Ha! What a rush! Keep climbing, \PN—I''ll be screaming from the front row!'
             - {script: $player.heal_party}
@@ -1588,7 +1588,7 @@ events:
           - 'Stadium Announcer: From Ferrow''s Landing and the Outer Resistance—challenger TESSA!'
           - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.'
           - '\pf[TESSA,angry]Tessa: We started on the same salt road. Now prove your conviction can beat mine face-to-face!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
             then:
             - '\pf[TESSA,neutral]Tessa: ...Alright. You didn''t flinch once.'
             - '\pf[TESSA,serious]Tessa: We''re still not even—but don''t you dare waste that win before you reach Harlan.'
@@ -1605,7 +1605,7 @@ events:
             then:
             - '\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I can''t just forget that.'
             - '\pf[MILA,serious]Mila: I HAVE to know—right here in front of everyone—if your Open Sky is strong enough to hold!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
               then:
               - '\pf[MILA,sad]Mila: ...Okay. Okay, I felt it in every turn you played.'
               - '\pf[MILA,happy]Mila: Go show Crownhaven what we''re made of, \PN. Frostwick''s behind you!'
@@ -1619,7 +1619,7 @@ events:
             else:
             - '\pf[MILA,happy]Mila: Hear that racket in the upper stands?! Frostwick''s whole sled-crew brought cowbells!'
             - '\pf[MILA,serious]Mila: We survived a blizzard, a flood, and an airship raid—now let''s give ''em a storm to remember!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
               then:
               - '\pf[MILA,happy]Mila: WHOA—what a match! Go take the whole trophy, \PN—drinks are on Frostwick!'
               - {script: $player.heal_party}
@@ -1638,7 +1638,7 @@ events:
           - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Rigged crowns are for amateurs.'
           - '\pf[ROMAN,serious]Roman: Remember Lumen''s morning after? I told you not to bring speeches—bring six real Pokémon.'
           - '\pf[ROMAN,smug]Roman: Eighteen badges. Zero excuses, \PN. Let''s settle this!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_ROMAN, "Roman", 95)
             then:
             - 'Narration: Roman recalls his ace without a word, pauses at the tunnel arch, and glances back once.'
             - 'Narration: He gives a single quiet nod of pure, unvarnished respect.'
@@ -1659,7 +1659,7 @@ events:
             then:
             - '\pf[REID,serious]Reid: Eighteen badges solo. Every bruise since the Ore-Bridge, carried on my own back.'
             - '\pf[REID,angry]Reid: Didn''t need your pity on that bridge, and I don''t need it under these lights. Fight me!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II.'
               - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me.'
@@ -1674,7 +1674,7 @@ events:
             else:
             - '\pf[REID,happy]Reid: Same two rookies from Ferrow''s pier—except now all seven kingdoms are on their feet!'
             - '\pf[REID,happy]Reid: Mina''s up in row three holding a sign she painted at two in the morning. Full power, \PN!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - '\pf[REID,happy]Reid: Best battle of my life! Go take that crown—and save me the first rematch!'
               - {script: $player.heal_party}
@@ -1736,7 +1736,7 @@ events:
           - 'Stadium Announcer: Entering the south ring—Verdance''s own Warden, JUNO HALE!'
           - '\pf[JUNO,happy]Juno: From Windfall Row''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
           - '\pf[JUNO,serious]Juno: Whole orchard''s watching on the crystal screens—so don''t hold back a single move!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_JUNO, "Juno", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
             then:
             - '\pf[JUNO,happy]Juno: Ha! What a rush! Keep climbing, \PN—I''ll be screaming from the front row!'
             - {script: $player.heal_party}
@@ -1768,7 +1768,7 @@ events:
           - 'Stadium Announcer: From Ferrow''s Landing and the Outer Resistance—challenger TESSA!'
           - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.'
           - '\pf[TESSA,angry]Tessa: We started on the same salt road. Now prove your conviction can beat mine face-to-face!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
             then:
             - '\pf[TESSA,neutral]Tessa: ...Alright. You didn''t flinch once.'
             - '\pf[TESSA,serious]Tessa: We''re still not even—but don''t you dare waste that win before you reach Harlan.'
@@ -1785,7 +1785,7 @@ events:
             then:
             - '\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I can''t just forget that.'
             - '\pf[MILA,serious]Mila: I HAVE to know—right here in front of everyone—if your Open Sky is strong enough to hold!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
               then:
               - '\pf[MILA,sad]Mila: ...Okay. Okay, I felt it in every turn you played.'
               - '\pf[MILA,happy]Mila: Go show Crownhaven what we''re made of, \PN. Frostwick''s behind you!'
@@ -1799,7 +1799,7 @@ events:
             else:
             - '\pf[MILA,happy]Mila: Hear that racket in the upper stands?! Frostwick''s whole sled-crew brought cowbells!'
             - '\pf[MILA,serious]Mila: We survived a blizzard, a flood, and an airship raid—now let''s give ''em a storm to remember!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
               then:
               - '\pf[MILA,happy]Mila: WHOA—what a match! Go take the whole trophy, \PN—drinks are on Frostwick!'
               - {script: $player.heal_party}
@@ -1818,7 +1818,7 @@ events:
           - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Rigged crowns are for amateurs.'
           - '\pf[ROMAN,serious]Roman: Remember Lumen''s morning after? I told you not to bring speeches—bring six real Pokémon.'
           - '\pf[ROMAN,smug]Roman: Eighteen badges. Zero excuses, \PN. Let''s settle this!'
-          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 95)
+          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_ROMAN, "Roman", 95)
             then:
             - 'Narration: Roman recalls his ace without a word, pauses at the tunnel arch, and glances back once.'
             - 'Narration: He gives a single quiet nod of pure, unvarnished respect.'
@@ -1839,7 +1839,7 @@ events:
             then:
             - '\pf[REID,serious]Reid: Eighteen badges solo. Every bruise since the Ore-Bridge, carried on my own back.'
             - '\pf[REID,angry]Reid: Didn''t need your pity on that bridge, and I don''t need it under these lights. Fight me!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II.'
               - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me.'
@@ -1854,7 +1854,7 @@ events:
             else:
             - '\pf[REID,happy]Reid: Same two rookies from Ferrow''s pier—except now all seven kingdoms are on their feet!'
             - '\pf[REID,happy]Reid: Mina''s up in row three holding a sign she painted at two in the morning. Full power, \PN!'
-            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
               - '\pf[REID,happy]Reid: Best battle of my life! Go take that crown—and save me the first rematch!'
               - {script: $player.heal_party}
