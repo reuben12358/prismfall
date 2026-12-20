@@ -145,6 +145,37 @@ end
 pov.call("R7REID", 7, :RADICAL_DARO, "Radical Squad", 2, 7, :VOLCANIC, "Ch7 side story: Reid's five (Lv 49) and Daro's squad (Volcanic; scripted to go on either way)")
 pov.call("R11MILA", 8, :FIXER_VEX, "Vex", 4, 10, :STORMFRONT, "Ch11 side story: Mila's five (Lv 64) and Vex on the Spire roof (Stormfront; goes on either way)")
 
+# Acts IV-V (story_reboot_ch13-20.py, 2026-12-20): the boss and rival fights, each on the field its scene sets, with
+# the badges held when it comes (the chapter's gym comes after it). Two foes at once is a double, as in the game.
+# The finale's tag battle is measured with Reid beside you (Prismfall::Reboot.finale_partner's first pick).
+duo = lambda do |key, foes, b, field, label|
+  WR::FIGHTS[key] = { :label => label, :cap => 0, :badges => b, :size => 6, :field => field, :double => true,
+                      :foe => proc { foes[0, 3] }, :r4 => true,
+                      :start => proc {
+                        setBattleRule("canLose"); setBattleRule("double"); setBattleRule("field", field) if field
+                        TrainerBattle.start(*foes)
+                      } }
+end
+[["R13ILA", :FIXER_ILANA, "Ilana", 2, 12, :VOLCANIC, "Ch13 Ilana at the Forge (Volcanic)"],
+ ["R14JUN", :RIVAL_JUNO, "Juno", 7, 13, :HOLLOW_CATHEDRAL, "Ch14 Juno in the Hollow Cathedral"],
+ ["R15ROM", :RIVAL_ROMAN, "Roman", 3, 14, :FACTORY, "Ch15 Roman at the Cogworks (Factory; the story goes on if you lose)"],
+ ["R16VEX", :FIXER_VEX, "Vex", 5, 15, :NEW_MOON, "Ch16 Vex in the Drowned Cathedral (New Moon)"],
+ ["R18KAEL", :ASHKAAR_OFFICER, "Ember-Marshal Kael", 0, 17, :GLASS_DUNES, "Ch18 Ember-Marshal Kael (Glass Dunes)"],
+ ["R18YRSA", :ISENMAR_OFFICER, "Flood-Marshal Yrsa", 0, 17, :GLASS_DUNES, "Ch18 Flood-Marshal Yrsa (Glass Dunes)"],
+ ["R20ORIN", :DIRECTOR_ORIN, "Orin", 1, 18, :PRISM_ARENA, "Ch20 Director Orin (Prism Arena)"],
+ ["R20ORIN_R", :DIRECTOR_ORIN, "Orin", 2, 18, :PRISM_ARENA, "Ch20 Director Orin, Ruin Route (Prism Arena)"]
+].each do |key, tt, nm, v, b, field, label|
+  WR::FIGHTS[key] = WR4.story(tt, nm, v, b, 0, field, label)
+end
+duo.call("R15HOLROM", [:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4], 14, :FACTORY, "Ch15 Hollis and Roman (Factory, double)")
+duo.call("R15HOLMAG", [:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50], 14, :FACTORY, "Ch15 Hollis and Magnus (Factory, double)")
+duo.call("R16ROMTES", [:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3], 15, :NEW_MOON, "Ch16 Roman and Tessa (New Moon, double)")
+duo.call("R16REIMIL", [:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2], 15, :NEW_MOON, "Ch16 Reid and Mila (New Moon, double)")
+duo.call("R20TESMIL", [:RIVAL_TESSA, "Tessa", 4, :RIVAL_MILA, "Mila", 4], 18, :PRISM_ARENA, "Ch20 Ruin Route: Tessa and Mila (Prism Arena, double)")
+duo.call("R20REIROM", [:RIVAL_REID, "Reid", 6, :RIVAL_ROMAN, "Roman", 6], 18, :PRISM_ARENA, "Ch20 Ruin Route: Reid and Roman (Prism Arena, double)")
+WR::FIGHTS["R20TAG"] = WR4.tag(:RIVAL_REID, "Reid", 98, [:DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA, "Ilana", 4], 18, 0,
+                               :PRISM_ARENA, "Ch20 the tag battle: Reid beside you vs Dr. Solis and Ilana (Prism Arena)")
+
 # Ordinary road trainers (2026-12-18). The fought walk of Acts II-III (020_RealBattles.rb) lost 52% of its first tries
 # against the ordinary trainers of the Snowy Mountain roads and 0-7% on most other fields, with the party above them
 # in level. These cells put the same trainers in front of the test's typical team at the cap in force, on their road's

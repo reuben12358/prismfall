@@ -133,9 +133,11 @@ end
 class Trainer
   alias __prismfall_full_name full_name unless method_defined?(:__prismfall_full_name)
 
+  # Likewise when the trainer's name already carries the title (type "Dr.", trainer "Dr. Solis": not "Dr. Dr. Solis").
   def full_name
     tn = (trainer_type_name rescue "").to_s
     return tn if !name.to_s.empty? && tn.end_with?(name.to_s)
+    return name.to_s if !tn.empty? && name.to_s.start_with?(tn + " ")
     return __prismfall_full_name
   end
 end

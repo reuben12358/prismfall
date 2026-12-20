@@ -3762,3 +3762,14 @@ Brother Teasel and the Ferrow's Landing lantern rope (the Quiet Way board) get t
 starter (`mapgen/trial_overlay.py`). That also gives reboot players the Elowen board in Chapter 1. Still closed:
 the Tart Thief (Kestrel's bond), Form 7-B (Hesper and Meridian), the Unown Murals (Nasrin's event has no talk row) and
 the plot-bound rest. Those are yours to rewrite or retire.
+
+### 7. Casual for the reboot's story bosses (Claude, 2026-12-20)
+
+Nothing for you to change; this is so the numbers don't surprise you. The reboot's Act IV–V boss fights had never been
+measured on Casual, and most were near-unwinnable there (2–47%). Reuben's rule is that Casual keeps every Pokémon, so
+the Casual (+200) teams were eased in other ways: levels first, then untrained stats, no power items, no Full Restores
+and no stat-setup moves where levels alone weren't enough. All of them now sit at 82–100% on Casual. Standard and Hard
+are untouched, the finale included.
+
+One display fix in Core 025: a trainer whose name already carries the type's title is no longer named twice in battle
+("Dr. Dr. Solis sent out…" is now "Dr. Solis sent out…").

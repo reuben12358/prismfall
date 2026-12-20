@@ -82,11 +82,15 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   typical team (left so: the v81 road versions were removed on 12-19). 15 late rival teams had no Mega: done (`run_mega` 93/93).
 - [x] **Every door, stair and map exit checked** (Reuben, 2026-12-19): `design/DOORS.md`, `tools/audit/doors.py` (a
   check), `story_zzz_door_fixes.py` (44 maps).
-- [ ] The walker does not stop for Odessa's HM02 after Gym 8, so its flight from the Rimed Sands to Wyrmrest
-  (Chapter 18 → 19) is done by hand and logged FORCED. Have rb19 take the gift.
+- [x] The walker does not stop for Odessa's HM02 after Gym 8, so its flight from the Rimed Sands to Wyrmrest
+  (Chapter 18 → 19) is done by hand and logged FORCED. Have rb19 take the gift. **Done 2026-12-20:** rb19 steps off
+  the Pit door before the hop to 270 and takes HM02 ("in the Bag"); the walk from rb21 to rb31 logged "RESULT FLY to
+  map 460" and ended "0 problem(s)". (That walk took the Ch10 Vault road, `RB_PICK="Stay in the Vault to stop Solis"`:
+  always picking the first choice loses all eight Plates and earns the Ch16 Game Over GO_RB_CRUCIBLE_EARLY, as built.)
+  Gym 11's crash in the walker is fixed too (080's push helper is `s_push`, no longer replacing 040's `g_push`).
 - [x] Gym puzzle rooms 13–18 walked blind, no skip (`design/GYMS_13_18_BLIND.md`, `design/GYMS_BLIND_NOSKIP.md`, 2026-12-19).
-- [ ] The shared-gate hop 594 → 690 was blocked for the walker in the Acts II–III walk of 12-19 (it read my gate's
-  way back as a road). The walker's map graph is corrected; that chapter has not been run again.
+- [x] The shared-gate hop 594 → 690 was blocked for the walker in the Acts II–III walk of 12-19 (it read my gate's
+  way back as a road). The walker's map graph is corrected; walked again 2026-12-20 (rb20/rb21), no block.
 - [ ] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
   sit between this floor and the win-rate test's typical team.
 - [x] A blind playthrough of Act I (Reuben, 2026-12-16: "play thru it as if u had 0 knowledge"): `RB_BLIND=1` on the
@@ -109,6 +113,7 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   (`WRB.rekey`), the Festival to its rule of 95. Changed: Casual Odessa, Ilsa, Bastian, Magnus, Nyx −2 levels; the
   Casual orchard Heracross (Attack ×0.55, HP ×0.8); Reid's first partner is a Lillipup; Chapter 1's road is a ramp.
 - [x] **2026-12-20, later: every Casual boss team has its Standard team's count** (Reuben: "maintain consistency of 6 mons rather than nerfing the fight by taking out mons"). 152 Pokemon added back to 94 Casual teams (at the team's own Casual levels, level-up moves, its IVs, no EVs, no item); `tools/audit/casual_counts.py` in run_checks. Then `tools/content/tune_casual.py` lowered levels only, all six together, until each Warden's Casual rate was 85%+ over 60 fights; checked over 90: Gyms 1-18 83-100% (Rook, Corvin, Celestine and Anja 83), Zekrom 84. Level shifts: Tamsin, Marisol, Rook -3; Sahar, Brann, Celestine -4; Nyx -5; Sigrun -6; Odessa, Bastian -2; Anja -3; Ilsa, Ysolde, Magnus -1. Then the Mega check caught that the first retune had taken the Mega Ring and stone off Magnus, Nyx and Sigrun on Casual: both are back (Metagrossite, Absolite, Salamencite) so the Mega stays part of the fight in every mode; Magnus a further -3 for it (83% over 60), Nyx 83% and Sigrun 89% unchanged.
+- [x] **2026-12-20, the reboot's story bosses on Casual** (Acts II–V, measured for the first time: 18 new cells in `tools/harness/winrates_reboot.rb` for Chapters 13–20, doubles as doubles, the finale's tag battle with Reid beside you). Before: Act IV–V bosses won 2–47% on Casual (Ilana Ch13 2, the tag battle 2, Orin 2, the Eighteen 12–33, the Trio Keepers 20–43). Full teams kept; eased only on Casual by level (`tools/content/tune_casual.py`, now with a STORY table), and where levels alone would have gone more than 15 under, by untrained stats (IV 20, EV 0), Sitrus Berries in place of power items, Super Potions in place of Full Restores (Orin), and no stat-setup moves (a legal attack in their place): Ilana Ch13 and Ch20, Solis Ch20, Orin, Roman and Tessa Ch16, Reid and Roman Ch20. After, over 90 fights each: every one 82–100% (Kael 82, Hollis and Magnus 82, the tag battle 83). Standard and Hard untouched, the finale included ("keep it hard!"). `casual_counts` now also covers Orin, the Eighteen and the Trio.
 - [x] **2026-12-20, Casual retuned (reboot fights, 60-90 fights each):** Magnus 71 → 87%, Nyx 82 → 90%, Sigrun 42 → 86%, Kyogre 77 → 87%, Groudon 69 → 88%, Zekrom 81 → 88%. Casual only: no Full Restore for Magnus, Nyx and Sigrun (the Mega taken off here was put back, line above; Kommo-o is back too); the three legends' Casual stat multipliers lower. Standard and Hard untouched.
 - [ ] Casual still under 82% (old story only): ~~Tamsin 73~~ (86% over 180 fights, 2026-12-18: the 73 was a 30-fight sample), Magnus 73, Nyx 73, Sigrun 53; Kyogre 77, Groudon 63,
   Zekrom 77; Festival K8 77, K9 60, Valen 67, Voss 40, the Gilded King 53, Quent 27. Sigrun's is the matchup, not her
