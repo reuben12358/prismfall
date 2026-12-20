@@ -1033,7 +1033,7 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 ## Side content vs Reborn / Rejuvenation by chapter (Claude, 2026-12-20; `design/CONTENT_BY_CHAPTER.md`)
 - [x] Count it per chapter, in run_checks with a ratchet (`tools/audit/content_by_chapter.py --check`)
 - [x] Side puzzles and puzzle-gated Pokémon at or above target in every chapter (121 puzzle boxes)
-- [ ] Event Pokémon (gifts, statics, trades) at or above target in every chapter (Claude)
-- [ ] Side quests at or above target in every chapter (Claude: systems and placement; Gemini: voice)
-- [ ] Optional areas at or above target in every chapter (Gemini: maps)
+- [x] Event Pokémon (gifts, statics, trades) at or above target in every chapter (Claude: 141, wave 2)
+- [x] Side quests at or above target in every chapter (Claude: 124 errands) / [ ] Gemini: voice the lines
+- [x] Optional areas at or above target in every chapter (Claude: honest count + 160 side caves) / [ ] Gemini: redraw the stand-in caves, way-in art
 - [ ] Device art for the boxes: lever, dial, pedestal, statue, plaque (Gemini)
