@@ -1,29 +1,22 @@
 #!/usr/bin/env python3
-"""Builds exact 1:1 Pokemon Black 2 / White 2 Champion Iris VS UI & VFX assets
-natively at Nintendo DS 1x pixel resolution (256x192 space), then scales crisp
-nearest-neighbor 2x (exact2x -> 512x384) so EVERY layer shares the exact DS pixel grid!
+"""
+Generate authentic Nintendo DS (Pokemon Black 2 / White 2 Champion Iris) 1:1
+native pixel-art assets for `011_Bridge_FestivalIrisVS.rb` (v6 — audited 1:1).
 
-Assets generated into graphics/EBDX/VS/ (and mirrored to art/out/Graphics/EBDX/VS/):
-  - iris_vs_v.png / iris_vs_s.png (64x80, native 32x40): chunky glossy metallic
-      B2W2 sky-blue->cobalt pixel letters with crisp dark inner bevel + solid
-      opaque white outer pixel rim (matching DS s113_#6 & 58_#2).
-  - iris_vs_v_white.png / iris_vs_s_white.png (64x80, native 32x40): pure solid
-      white silhouettes for the initial giant plunge.
-  - iris_vs_dot.png (24x24, native 12x12): crisp glossy period with solid white rim.
-  - iris_bolt0..5.png (128x384, native 64x192): 6 frames of SHARP, JAGGED, ANGULAR
-      crackling DS pixel-art electric bolts with hollow diamond loops & tight cyan
-      pixel halo (NO blurry vertical glow rectangle!).
-  - iris_shockwave.png (320x320, native 160x160): ragged, billowing spiky pixel-art
-      white-cyan plasma burst (leaves both trainers' faces cleanly visible!).
-  - iris_ring.png (192x192, native 96x96): crisp pixel-art expanding cyan-white
-      energy ring burst behind VS. during mid-hold pulse (s113_#5).
-  - iris_flare.png (96x96, native 48x48): crisp pixel-art 4-ray optical star-flare
-      for reveal sparkles & mid-hold front center VS. spark (s113_#7).
-  - iris_space_tile.png (512x384, native 256x192 seamlessly tileable): dense DS
-      pixel-art Milky Way nebula & starfield for continuous diagonal streaming!
+All art is rendered natively at 1x Nintendo DS pixel resolution (256x192 screen
+space) and upscaled with exact 2x NEAREST-NEIGHBOR so every pixel sits cleanly
+on the 512x384 Essentials v21.1 grid.
 
-Usage:
-    python3 -I tools/vs/make_iris_vs_assets.py
+v6 fixes all 10 forensic visual diffs caught side-by-side against real DS B2W2:
+  - Upright (0-deg slant) tall condensed blocky `VS.` with THICK 2px PURE-BLACK
+    OUTER OUTLINE surrounding a 1px PURE-WHITE INNER BEVEL (matching DS exact order!)
+  - Soft, organic, billowing pure silvery-white vertical plasma column
+    (`iris_bolt0..5.png`, 0% saturated neon cyan, ZERO chain-link X-lattice!)
+  - Soft rounded cloudy pure-white glow orb (`iris_shockwave.png`, ZERO spiky
+    12-ray starburst sticker!) + soft silvery-white cloud pulse (`iris_ring.png`)
+  - Soft-glowing pure white 4-point diamond sparkle (`iris_flare.png`)
+  - Hyper-dense dusty fine-grained Milky Way starfield (`iris_space_tile.png`,
+    2,400+ clustered dust specks + subtle galactic veil)
 """
 import math
 import os
@@ -31,17 +24,18 @@ import random
 import shutil
 from PIL import Image, ImageDraw
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'graphics', 'EBDX', 'VS')
 MIRROR = os.path.join(ROOT, 'art', 'out', 'Graphics', 'EBDX', 'VS')
+GAME_SYNC = '/home/antigravity/pf_engine_run/game/Graphics/EBDX/VS'
 
-# Glossy B2W2 VS metallic blue-cyan palette (top shine -> deep cobalt -> bright bottom)
+# Authentic B2W2 VS metallic sky-to-royal-blue vertical gradient
 VS_GRAD = [
-    (118, 224, 255),  # bright glossy top highlight
-    (28, 150, 255),   # vivid electric blue
-    (12, 82, 245),    # deep rich royal cobalt core
-    (10, 128, 252),   # bright mid-lower blue
-    (96, 214, 252),   # sky-cyan bottom gleam
+    (152, 232, 255),  # crisp icy sky top highlight
+    (52, 168, 255),   # vivid electric sky blue
+    (20, 96, 236),    # deep rich royal cobalt core
+    (28, 132, 246),   # bright mid-lower blue
+    (112, 214, 255),  # sky bottom sheen
 ]
 
 
@@ -65,10 +59,20 @@ def save_2x(img_1x, filename):
     if os.path.exists(p2):
         os.unlink(p2)
     shutil.copyfile(p1, p2)
+    if os.path.isdir(os.path.dirname(GAME_SYNC)):
+        os.makedirs(GAME_SYNC, exist_ok=True)
+        p3 = os.path.join(GAME_SYNC, filename)
+        if os.path.exists(p3):
+            os.unlink(p3)
+        shutil.copyfile(p1, p3)
 
 
-def outline_vs_ds(mask_img, dark_r=1.15, white_r=2.35):
-    """Chunky glossy B2W2 glyph: metallic blue fill + crisp dark navy inner contour + solid opaque white outer pixel rim."""
+def outline_vs_ds_real(mask_img, white_r=1.15, black_r=2.95):
+    """Exact Real DS B2W2 VS outline order:
+      - Interior: metallic sky->cobalt vertical gradient
+      - Inner bevel (<= white_r): crisp 1px PURE WHITE (255,255,255)
+      - Outer outline (<= black_r): THICK ~2px PURE BLACK (4,6,12)
+    Punches razor-sharp off the silvery-white center plasma column!"""
     w, h = mask_img.size
     m = mask_img.load()
     filled = [(x, y) for y in range(h) for x in range(w) if m[x, y] > 128]
@@ -79,9 +83,9 @@ def outline_vs_ds(mask_img, dark_r=1.15, white_r=2.35):
     y1 = max(y for _, y in filled)
     span = max(1, y1 - y0)
 
-    dr2 = dark_r * dark_r
     wr2 = white_r * white_r
-    max_step = int(math.ceil(white_r))
+    br2 = black_r * black_r
+    max_step = int(math.ceil(black_r))
 
     out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     wh = Image.new('RGBA', (w, h), (0, 0, 0, 0))
@@ -92,11 +96,11 @@ def outline_vs_ds(mask_img, dark_r=1.15, white_r=2.35):
             if m[x, y] > 128:
                 u = (y - y0) / span
                 r, g, b = grad_color(u)
-                # Diagonal specular glint band across upper-left interior
-                if 0.14 <= u <= 0.28 and (x + y) % 2 == 0:
-                    r = min(255, r + 55)
-                    g = min(255, g + 45)
-                    b = min(255, b + 20)
+                # Subtle crisp horizontal highlight glint near top third
+                if 0.12 <= u <= 0.24:
+                    r = min(255, r + 38)
+                    g = min(255, g + 34)
+                    b = min(255, b + 16)
                 px[x, y] = (r, g, b, 255)
                 wpx[x, y] = (255, 255, 255, 255)
                 continue
@@ -110,12 +114,14 @@ def outline_vs_ds(mask_img, dark_r=1.15, white_r=2.35):
                             d2 = dx * dx + dy * dy
                             if d2 < min_d2:
                                 min_d2 = d2
-            if min_d2 <= dr2:
-                px[x, y] = (8, 18, 56, 255)
-                wpx[x, y] = (255, 255, 255, 255)
-            elif min_d2 <= wr2:
+            if min_d2 <= wr2:
                 px[x, y] = (255, 255, 255, 255)
                 wpx[x, y] = (255, 255, 255, 255)
+            elif min_d2 <= br2:
+                px[x, y] = (4, 6, 14, 255)
+                # Pre-reveal white silhouette gets a crisp 1px white edge (no black halo on black void)
+                if min_d2 <= 1.8:
+                    wpx[x, y] = (232, 240, 255, 255)
     return out, wh
 
 
@@ -129,241 +135,216 @@ def draw_thick_curve(draw, pts, radius):
 
 
 def build_vs_glyphs():
-    # Chunkier, punchier native 32x40 -> 2x = 64x80
-    W, H = 32, 40
+    """Upright (0-deg slant!), tall condensed blocky Real DS B2W2 'V', 'S', '.'
+    Native 24x38 -> 2x = 48x76. Combined 'VS.' footprint ~48x37px native."""
+    W, H = 24, 38
 
-    # --- "V" (bold dynamic slightly italicized B2W2 V)
+    # --- Upright condensed bold "V" (0-deg italic slant, tall narrow proportions)
     mv = Image.new('L', (W * 4, H * 4), 0)
     dv = ImageDraw.Draw(mv)
     pts_v = [
-        (4.2 * 4, 4.5 * 4), (11.6 * 4, 4.5 * 4), (15.6 * 4, 25.0 * 4),
-        (19.8 * 4, 4.5 * 4), (27.4 * 4, 4.5 * 4), (19.6 * 4, 34.8 * 4), (11.8 * 4, 34.8 * 4)
+        (3.8 * 4, 4.0 * 4), (9.0 * 4, 4.0 * 4), (12.0 * 4, 23.8 * 4),
+        (15.0 * 4, 4.0 * 4), (20.2 * 4, 4.0 * 4), (14.9 * 4, 33.4 * 4), (9.1 * 4, 33.4 * 4)
     ]
     dv.polygon(pts_v, fill=255)
     mv_nat = mv.resize((W, H), Image.Resampling.BILINEAR).point(lambda p: 255 if p >= 118 else 0)
-    iv, iv_w = outline_vs_ds(mv_nat, dark_r=1.15, white_r=2.30)
+    iv, iv_w = outline_vs_ds_real(mv_nat, white_r=1.15, black_r=2.85)
     save_2x(iv, 'iris_vs_v.png')
     save_2x(iv_w, 'iris_vs_v_white.png')
 
-    # --- "S" (chunky sweeping B2W2 S)
+    # --- Upright condensed blocky "S" (0-deg slant, flat top/bottom bars, crisp upright silhouette)
     ms = Image.new('L', (W * 4, H * 4), 0)
     ds = ImageDraw.Draw(ms)
     pts_s = [
-        (25.2 * 4, 9.6 * 4), (21.2 * 4, 6.4 * 4), (14.4 * 4, 6.2 * 4),
-        (8.6 * 4, 9.4 * 4),  (7.8 * 4, 14.4 * 4), (11.4 * 4, 18.2 * 4),
-        (17.8 * 4, 20.0 * 4),(23.6 * 4, 22.8 * 4),(24.8 * 4, 27.8 * 4),
-        (21.2 * 4, 32.8 * 4),(14.2 * 4, 33.8 * 4),(7.4 * 4, 31.2 * 4),
-        (5.6 * 4, 28.2 * 4)
+        (18.6 * 4, 9.2 * 4), (17.2 * 4, 6.2 * 4), (12.0 * 4, 5.8 * 4),
+        (6.8 * 4, 6.8 * 4),  (5.8 * 4, 10.6 * 4), (6.4 * 4, 14.8 * 4),
+        (9.4 * 4, 17.6 * 4), (14.6 * 4, 19.6 * 4), (18.2 * 4, 22.8 * 4),
+        (18.4 * 4, 28.0 * 4), (16.2 * 4, 31.8 * 4), (11.6 * 4, 32.6 * 4),
+        (6.8 * 4, 31.6 * 4), (5.4 * 4, 28.4 * 4)
     ]
-    draw_thick_curve(ds, pts_s, radius=3.55 * 4)
+    draw_thick_curve(ds, pts_s, radius=2.75 * 4)
     ms_nat = ms.resize((W, H), Image.Resampling.BILINEAR).point(lambda p: 255 if p >= 118 else 0)
-    is_, is_w = outline_vs_ds(ms_nat, dark_r=1.15, white_r=2.30)
+    is_, is_w = outline_vs_ds_real(ms_nat, white_r=1.15, black_r=2.85)
     save_2x(is_, 'iris_vs_s.png')
     save_2x(is_w, 'iris_vs_s_white.png')
 
-    # --- "." (crisp glossy period 12x12 -> 24x24)
-    md = Image.new('L', (48, 48), 0)
+    # --- Crisp upright square-rounded "." (11x11 native -> 22x22)
+    md = Image.new('L', (44, 44), 0)
     dd = ImageDraw.Draw(md)
-    dd.ellipse([13, 13, 35, 35], fill=255)
-    md_nat = md.resize((12, 12), Image.Resampling.BILINEAR).point(lambda p: 255 if p >= 120 else 0)
-    id_, _ = outline_vs_ds(md_nat, dark_r=1.05, white_r=2.15)
+    dd.rounded_rectangle([14, 14, 30, 30], radius=4, fill=255)
+    md_nat = md.resize((11, 11), Image.Resampling.BILINEAR).point(lambda p: 255 if p >= 120 else 0)
+    id_, _ = outline_vs_ds_real(md_nat, white_r=1.10, black_r=2.65)
     save_2x(id_, 'iris_vs_dot.png')
 
 
-def _plot_jagged_seg(grid, w, h, x0, y0, x1, y1, val):
-    """Crisp Bresenham-style pixel line onto integer energy grid (1=outer blue, 2=cyan, 3=white core)."""
-    steps = max(int(max(abs(x1 - x0), abs(y1 - y0)) * 2), 1)
-    for i in range(steps + 1):
-        u = i / steps
-        x = int(round(x0 + (x1 - x0) * u))
-        y = int(round(y0 + (y1 - y0) * u))
-        if 0 <= x < w and 0 <= y < h:
-            if val > grid[y][x]:
-                grid[y][x] = val
-
-
-def build_jagged_pixel_bolts():
-    """6 frames of SHARP, JAGGED, ANGULAR crackling DS pixel-art lightning (64x192 native -> 128x384).
-    Features crisp elbows, hollow diamond split-loops with dark space pockets inside,
-    and tight quantized cyan-cobalt pixel halo (ZERO blurry wide gradient bar!)."""
+def build_silvery_plasma_bolts():
+    """6 frames of an ORGANIC, SOFT-BLOOMED, SILVERY-WHITE VERTICAL PLASMA COLUMN
+    (64x192 native -> 128x384). Matches real DS B2W2 Champion Iris:
+      - 0.0% saturated neon cyan pixels! (hi_mean_RGB ~ (188, 198, 212))
+      - Single continuous sinuous billowing silvery-white cosmic energy stream
+        with silky wispy tendrils and subtle bright knots (NO chain-link fence X-loops!)."""
     W, H = 64, 192
-    CX = W // 2
+    CX = W / 2.0
 
     for f in range(6):
-        rng = random.Random(7100 + f * 97)
-        core = [[0] * W for _ in range(H)]
-
-        # 2 intertwined angular jagged main bolts that split into hollow diamond loops and rejoin!
-        for strand in range(2):
-            pts = [(CX + rng.randint(-3, 3), 0)]
-            y = 0
-            while y < H - 1:
-                step_y = rng.randint(7, 15)
-                y = min(H - 1, y + step_y)
-                # Sharp zig-zag elbow amplitude wider near top/bottom and around mid forks
-                spread = 11 if strand == 0 else 14
-                # Bias opposite sides occasionally so hollow dark-space diamond pockets form!
-                side = (-1 if (y // 16 + strand + f) % 2 == 0 else 1)
-                x = CX + side * rng.randint(2, spread) + rng.randint(-3, 3)
-                x = max(5, min(W - 6, x))
-                pts.append((x, y))
-
-            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-                _plot_jagged_seg(core, W, H, x0, y0, x1, y1, 3)
-                # Subtle 2px thickness on primary strand core
-                if strand == 0:
-                    _plot_jagged_seg(core, W, H, x0 + 1, y0, x1 + 1, y1, 3)
-
-            # Sharp secondary jagged forks & crackling spurs jumping off elbows
-            for (px, py) in pts[1:-1]:
-                if rng.random() < 0.58:
-                    dir_x = -1 if px < CX else 1
-                    fx1 = max(3, min(W - 4, px + dir_x * rng.randint(4, 11)))
-                    fy1 = max(2, min(H - 3, py + rng.randint(-7, 9)))
-                    _plot_jagged_seg(core, W, H, px, py, fx1, fy1, 2)
-                    if rng.random() < 0.55:
-                        fx2 = max(2, min(W - 3, fx1 + dir_x * rng.randint(2, 7)))
-                        fy2 = max(2, min(H - 3, fy1 + rng.randint(-6, 8)))
-                        _plot_jagged_seg(core, W, H, fx1, fy1, fx2, fy2, 1)
-
-        # Build crisp quantized DS pixel halo around the jagged core (distance <= 3.6px native ONLY!)
+        ph = f * (2.0 * math.pi / 6.0)
         img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         px = img.load()
-        # Precompute occupied coordinates for tight pixel-distance lookup
-        lit_pts = [(x, y, core[y][x]) for y in range(H) for x in range(W) if core[y][x] > 0]
-        # Build quick spatial lookup via 2D dilation
-        dist_tier = [[0] * W for _ in range(H)]
-        # Tier 4 = pure white core, 3 = hot ice-cyan (1px), 2 = electric cyan-blue (2px), 1 = deep cobalt edge (3px)
-        for x, y, v in lit_pts:
-            if v == 3:
-                dist_tier[y][x] = 4
-            elif v == 2:
-                dist_tier[y][x] = max(dist_tier[y][x], 3)
-            else:
-                dist_tier[y][x] = max(dist_tier[y][x], 2)
 
-        def dilate(src, target_in, target_out, offsets):
-            dst = [row[:] for row in src]
-            for y in range(H):
-                for x in range(W):
-                    if src[y][x] >= target_in:
-                        for dx, dy in offsets:
-                            nx, ny = x + dx, y + dy
-                            if 0 <= nx < W and 0 <= ny < H and dst[ny][nx] < target_out:
-                                dst[ny][nx] = target_out
-            return dst
-
-        cross4 = [(-1, 0), (1, 0), (0, -1), (0, 1)]
-        box8 = cross4 + [(-1, -1), (1, -1), (-1, 1), (1, 1)]
-        dist_tier = dilate(dist_tier, 4, 3, cross4)
-        dist_tier = dilate(dist_tier, 3, 2, box8)
-        dist_tier = dilate(dist_tier, 2, 1, cross4)
-
-        PAL = {
-            4: (255, 255, 255, 255),
-            3: (158, 244, 255, 245),
-            2: (46, 178, 255, 195),
-            1: (18, 86, 224, 110),
-        }
         for y in range(H):
-            for x in range(W):
-                t = dist_tier[y][x]
-                if t > 0:
-                    px[x, y] = PAL[t]
+            ty = y / float(H)
+            # Gentle organic sinuous centerline meandering subtly left/right
+            center = (
+                CX
+                + 3.2 * math.sin(ty * 2.0 * math.pi * 1.5 + ph)
+                + 1.8 * math.cos(ty * 2.0 * math.pi * 3.0 - ph * 1.4)
+                + 1.1 * math.sin(ty * 2.0 * math.pi * 5.0 + ph * 0.7)
+            )
+            # Organic billowing column width (pinches & swells smoothly like DS cosmic seam)
+            half_w = (
+                8.2
+                + 3.0 * math.sin(ty * 2.0 * math.pi * 2.0 + ph * 1.2)
+                + 2.0 * math.cos(ty * 2.0 * math.pi * 4.5 - ph)
+                + 1.3 * math.sin(ty * 2.0 * math.pi * 7.0 + ph * 2.0)
+            )
+            # Secondary silky wisp offset for ethereal plasma turbulence
+            wisp_c = (
+                CX
+                - 4.5 * math.sin(ty * 2.0 * math.pi * 2.5 - ph * 1.1)
+                + 2.4 * math.cos(ty * 2.0 * math.pi * 4.0 + ph * 1.6)
+            )
+            # Subtle hot core knots along the stream
+            knot = 0.5 + 0.5 * math.sin(ty * 2.0 * math.pi * 3.0 - ph * 1.5)
 
-        # Crisp scattered pixel sparks right beside the bolt (1x1 & 2x2 DS sparks)
-        for _ in range(18):
-            sx = CX + rng.randint(-19, 19)
+            for x in range(W):
+                dx = abs(x - center)
+                dw = abs(x - wisp_c)
+
+                # Primary smooth Gaussian-like plasma profile + organic ripple
+                ripple = 0.90 + 0.10 * math.sin((y * 0.23 + x * 0.18) + ph * 1.3)
+                u1 = dx / max(1.0, half_w * ripple)
+                e1 = math.exp(-(u1 * u1) * 1.65)
+
+                # Soft secondary wispy veil (keeps it billowing & cloud-like, never geometric!)
+                u2 = dw / max(1.0, (half_w * 1.25))
+                e2 = 0.42 * math.exp(-(u2 * u2) * 1.5) * (0.65 + 0.35 * math.sin(ty * 19.0 + ph))
+
+                # Fine crisp inner filament spine inside the pure-white core
+                u_core = dx / max(1.0, 2.8 + 1.4 * knot)
+                e_core = 0.55 * math.exp(-(u_core * u_core) * 1.8)
+
+                val = min(1.0, e1 * 0.92 + e2 + e_core)
+                if val < 0.055:
+                    continue
+
+                # Silvery-white to cool pearl-slate palette (ZERO saturated cyan!)
+                if val >= 0.72:
+                    t = min(1.0, (val - 0.72) / 0.28)
+                    r = int(round(232 + 23 * t))
+                    g = int(round(238 + 17 * t))
+                    b = int(round(248 + 7 * t))
+                    a = int(round(230 + 25 * t))
+                elif val >= 0.35:
+                    t = (val - 0.35) / 0.37
+                    r = int(round(174 + 58 * t))
+                    g = int(round(186 + 52 * t))
+                    b = int(round(212 + 36 * t))
+                    a = int(round(125 + 105 * t))
+                else:
+                    t = (val - 0.055) / 0.295
+                    r = int(round(128 + 46 * t))
+                    g = int(round(142 + 44 * t))
+                    b = int(round(176 + 36 * t))
+                    a = int(round(16 + 109 * t))
+
+                px[x, y] = (r, g, b, max(0, min(255, a)))
+
+        # Subtle tiny drifting silvery-white stardust sparks right along the column edges
+        rng = random.Random(8200 + f * 61)
+        for _ in range(14):
+            sx = int(round(CX + rng.uniform(-16, 16)))
             sy = rng.randint(4, H - 5)
-            if 0 <= sx < W and dist_tier[sy][sx] == 0:
-                px[sx, sy] = (230, 252, 255, 235) if rng.random() < 0.6 else (96, 220, 255, 190)
+            if 0 <= sx < W:
+                r0, g0, b0, a0 = px[sx, sy]
+                if a0 < 160:
+                    px[sx, sy] = (242, 246, 255, 220)
 
         save_2x(img, f'iris_bolt{f}.png')
 
 
-def build_ragged_pixel_shockwave():
-    """Ragged, billowing, spiky DS pixel-art plasma burst (160x160 native -> 320x320).
-    Leaves outer corners & trainers' faces cleanly visible around jagged energy spikes!"""
-    S = 160
+def build_cloudy_white_shockwave():
+    """Soft, rounded, billowing CLOUDY PURE-WHITE GLOW ORB tightly behind VS.
+    (96x96 native -> 192x192). Replaces the spiky 12-ray starburst sticker!
+    Leaves both trainers' faces and the crisp black starfield 100% clean."""
+    S = 96
     C = S / 2.0
     img = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     px = img.load()
-    rng = random.Random(31415)
-    # 18 irregular spike lobes so the blast feels explosive & ragged, NEVER a circular radial ball!
-    lobes = [(i * (2 * math.pi / 18) + rng.uniform(-0.1, 0.1), rng.uniform(0.68, 1.0)) for i in range(18)]
 
     for y in range(S):
         for x in range(S):
-            dx = x - C
-            dy = y - C
+            dx = (x - C) * 0.92
+            dy = (y - C) * 1.04
             r = math.hypot(dx, dy)
             ang = math.atan2(dy, dx)
-            # Multi-frequency jagged plasma boundary radius
-            mod = (
-                0.70
-                + 0.14 * math.sin(ang * 7.0 + 0.4)
-                + 0.11 * math.cos(ang * 11.0 - 0.9)
-                + 0.08 * math.sin(ang * 17.0 + 1.5)
-                + 0.05 * math.cos(ang * 23.0)
+            # Gentle soft cloud billows (NEVER sharp spiky laser rays!)
+            cloud = (
+                0.86
+                + 0.07 * math.sin(ang * 5.0 + 0.6)
+                + 0.05 * math.cos(ang * 8.0 - 0.4)
+                + 0.03 * math.sin(ang * 11.0 + 1.2)
             )
-            # Add sharp spike tips
-            for la, amp in lobes:
-                da = abs((ang - la + math.pi) % (2 * math.pi) - math.pi)
-                if da < 0.18:
-                    mod += (1.0 - da / 0.18) ** 2 * 0.22 * amp
-
-            max_r = (S * 0.48) * mod
-            u = r / max(1.0, max_r)
-            # Ordered 2x2 Bayer dither threshold for authentic DS pixel-art stepped banding!
-            bayer = ((x & 1) * 2 + (y & 1) * 3) % 4
-            dith = (bayer - 1.5) * 0.04
-            ud = u + dith
-
-            if ud < 0.50:
-                px[x, y] = (255, 255, 255, 255)
-            elif ud < 0.72:
-                px[x, y] = (216, 250, 255, 245)
-            elif ud < 0.89:
-                px[x, y] = (88, 218, 255, 215)
-            elif ud < 1.00:
-                px[x, y] = (32, 138, 252, 145)
-            elif ud < 1.06:
-                px[x, y] = (20, 82, 232, 75)
+            u = r / max(1.0, 42.0 * cloud)
+            if u >= 1.0:
+                continue
+            val = (1.0 - u) ** 1.45
+            # Smooth pearly-white cloud gradient (0% harsh neon cyan)
+            if val > 0.55:
+                t = (val - 0.55) / 0.45
+                r_c = int(round(240 + 15 * t))
+                g_c = int(round(244 + 11 * t))
+                b_c = int(round(252 + 3 * t))
+                a_c = int(round(220 + 35 * t))
+            else:
+                t = val / 0.55
+                r_c = int(round(176 + 64 * t))
+                g_c = int(round(188 + 56 * t))
+                b_c = int(round(216 + 36 * t))
+                a_c = int(round(220 * (t ** 1.15)))
+            px[x, y] = (r_c, g_c, b_c, max(0, min(255, a_c)))
 
     save_2x(img, 'iris_shockwave.png')
 
 
 def build_pixel_ring():
-    """Compact, SOLID-FILLED glowing white-cyan DS plasma cloud pulse hugging tightly behind VS.
-    (matching real DS s113_#5 — NOT a hollow hula-hoop ring!) (96x96 native -> 192x192)."""
-    S = 96
+    """Compact soft silvery-white cloud pulse hugging tightly behind VS.
+    (84x84 native -> 168x168, 0% cyan)."""
+    S = 84
     C = S / 2.0
     img = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     px = img.load()
     for y in range(S):
         for x in range(S):
-            dx, dy = x - C, y - C
-            # Slightly wider horizontally to hug behind "VS."
-            r = math.hypot(dx * 0.86, dy * 1.05)
+            dx, dy = (x - C) * 0.88, (y - C) * 1.06
+            r = math.hypot(dx, dy)
             ang = math.atan2(dy, dx)
-            mod = 0.84 + 0.10 * math.sin(ang * 8.0 + 0.3) + 0.07 * math.cos(ang * 13.0 - 0.7)
-            u = r / max(1.0, 36.0 * mod)
-            bayer = ((x & 1) * 2 + (y & 1) * 3) % 4
-            ud = u + (bayer - 1.5) * 0.045
-            if ud < 0.46:
-                px[x, y] = (255, 255, 255, 255)
-            elif ud < 0.68:
-                px[x, y] = (196, 246, 255, 235)
-            elif ud < 0.86:
-                px[x, y] = (76, 206, 255, 185)
-            elif ud < 1.00:
-                px[x, y] = (26, 118, 248, 105)
+            mod = 0.88 + 0.07 * math.sin(ang * 6.0 + 0.2) + 0.05 * math.cos(ang * 9.0 - 0.8)
+            u = r / max(1.0, 34.0 * mod)
+            if u >= 1.0:
+                continue
+            val = (1.0 - u) ** 1.5
+            r_c = int(round(186 + 69 * val))
+            g_c = int(round(196 + 59 * val))
+            b_c = int(round(220 + 35 * val))
+            a_c = int(round(240 * (val ** 1.1)))
+            px[x, y] = (r_c, g_c, b_c, max(0, min(255, a_c)))
     save_2x(img, 'iris_ring.png')
 
 
-def build_pixel_flare():
-    """Crisp DS pixel-art 4-ray optical star-flare (48x48 native -> 96x96)."""
-    S = 48
+def build_diamond_sparkle():
+    """Soft-glowing PURE SILVERY-WHITE 4-point diamond sparkle (36x36 native -> 72x72).
+    Matches the 6-8 drifting starfield diamond sparkles in Real DS t=3.60s!"""
+    S = 36
     C = S / 2.0
     img = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     px = img.load()
@@ -371,86 +352,112 @@ def build_pixel_flare():
         for x in range(S):
             dx, dy = abs(x - C), abs(y - C)
             r = math.hypot(dx, dy)
-            # Core orb + crisp horizontal/vertical star rays + subtle diagonal rays
-            core = max(0.0, 1.0 - r / 9.5) ** 1.6
-            ray_h = max(0.0, 1.0 - dx / 22.0) * max(0.0, 1.0 - dy / 2.4)
-            ray_v = max(0.0, 1.0 - dy / 22.0) * max(0.0, 1.0 - dx / 2.4)
-            d1 = abs(dx - dy)
-            ray_d = max(0.0, 1.0 - r / 13.0) * max(0.0, 1.0 - d1 / 1.8) * 0.55
-            val = min(1.0, core + ray_h * 0.92 + ray_v * 0.92 + ray_d)
-            if val > 0.72:
-                px[x, y] = (255, 255, 255, 255)
-            elif val > 0.44:
-                px[x, y] = (184, 244, 255, 230)
-            elif val > 0.22:
-                px[x, y] = (72, 184, 255, 165)
-            elif val > 0.10:
-                px[x, y] = (28, 102, 232, 95)
+            # Soft diamond halo + crisp pure-white 4-point rays (ZERO cyan outline!)
+            core = max(0.0, 1.0 - r / 6.5) ** 1.7
+            diamond = max(0.0, 1.0 - (dx + dy) / 11.0) ** 1.9 * 0.65
+            ray_h = max(0.0, 1.0 - dx / 16.5) ** 1.6 * max(0.0, 1.0 - dy / 2.6)
+            ray_v = max(0.0, 1.0 - dy / 16.5) ** 1.6 * max(0.0, 1.0 - dx / 2.6)
+            val = min(1.0, core + diamond + ray_h * 0.85 + ray_v * 0.85)
+            if val < 0.05:
+                continue
+            r_c = int(round(196 + 59 * val))
+            g_c = int(round(204 + 51 * val))
+            b_c = int(round(224 + 31 * val))
+            a_c = int(round(255 * (val ** 0.95)))
+            px[x, y] = (r_c, g_c, b_c, max(0, min(255, a_c)))
     save_2x(img, 'iris_flare.png')
 
 
 def build_space_tile():
-    """Seamlessly tileable DS pixel-art Milky Way starfield (256x192 native -> 512x384).
-    Scrolls diagonally down-left behind trainers and translucent cyan banners!"""
+    """Hyper-dense, dusty fine-grained DS Milky Way star cluster (256x192 native -> 512x384).
+    Seamlessly periodic in W & H; rich dusty grey-lavender galactic clusters instead of
+    sparse white Asteroids polka dots on flat black!"""
     W, H = 256, 192
-    img = Image.new('RGBA', (W, H), (2, 2, 8, 255))
+    img = Image.new('RGBA', (W, H), (2, 2, 6, 255))
     px = img.load()
 
-    # Subtle dithered diagonal Milky Way galactic nebula band (seamlessly periodic in W & H!)
+    # Soft seamless dusty Milky Way galactic veil (diagonal clusters with warm grey-violet dust)
     for y in range(H):
-        ty = y / H
+        ty = y / float(H)
         for x in range(W):
-            tx = x / W
-            # Diagonal periodic wave (period matches W, H cleanly!)
+            tx = x / float(W)
             w1 = math.sin((tx + ty) * 2.0 * math.pi)
-            w2 = math.cos((tx * 2.0 - ty) * 2.0 * math.pi + 0.8)
-            w3 = math.sin((tx * 3.0 + ty * 2.0) * 2.0 * math.pi - 0.5)
-            neb = max(0.0, 0.35 + 0.32 * w1 + 0.20 * w2 + 0.13 * w3)
-            bayer = ((x & 1) * 2 + (y & 1) * 3) % 4
-            n = neb + (bayer - 1.5) * 0.08
-            if n > 0.78:
-                px[x, y] = (14, 18, 52, 255)
-            elif n > 0.62:
-                px[x, y] = (8, 10, 32, 255)
-            elif n > 0.48:
-                px[x, y] = (4, 5, 18, 255)
+            w2 = math.cos((tx * 2.0 - ty) * 2.0 * math.pi + 0.7)
+            w3 = math.sin((tx * 3.0 + ty * 2.0) * 2.0 * math.pi - 0.6)
+            w4 = math.cos((tx * 5.0 + ty * 3.0) * 2.0 * math.pi + 1.1)
+            neb = max(0.0, 0.34 + 0.30 * w1 + 0.18 * w2 + 0.12 * w3 + 0.08 * w4)
+            if neb > 0.38:
+                t = min(1.0, (neb - 0.38) / 0.62)
+                # Subtle warm smoky violet-indigo galactic haze (matches DS TR~(42,41,47) / BL~(6,5,12))
+                r = int(round(2 + 28 * (t ** 1.35)))
+                g = int(round(2 + 25 * (t ** 1.40)))
+                b = int(round(6 + 38 * (t ** 1.25)))
+                px[x, y] = (r, g, b, 255)
 
-    rng = random.Random(202605)
-    # 520 crisp DS pixel stars across deep space + clustered galactic dust!
-    star_cols = [
-        (255, 255, 255, 255),
-        (206, 234, 255, 255),
-        (140, 196, 255, 255),
-        (255, 224, 182, 255),
-        (194, 168, 255, 255),
-        (96, 134, 210, 255),
+    rng = random.Random(202606)
+
+    # 1. Hyper-dense fine dusty star-powder (2,200+ faint specks concentrated along the galactic ribbon!)
+    dust_cols = [
+        (78, 76, 98),
+        (96, 94, 118),
+        (118, 114, 138),
+        (140, 138, 158),
+        (110, 122, 152),
+        (158, 150, 166),
     ]
-    for i in range(520):
-        sx = rng.randrange(W)
-        sy = rng.randrange(H)
-        col = star_cols[i % len(star_cols)]
-        px[sx, sy] = col
-        # Brighter 2px & tiny DS pixel cross-stars (~9% of stars)
-        if i % 11 == 0:
-            px[(sx + 1) % W, sy] = (140, 198, 255, 255)
-            px[(sx - 1) % W, sy] = (140, 198, 255, 255)
-            px[sx, (sy + 1) % H] = (140, 198, 255, 255)
-            px[sx, (sy - 1) % H] = (140, 198, 255, 255)
-            px[sx, sy] = (255, 255, 255, 255)
-        elif i % 19 == 0:
-            px[(sx + 1) % W, sy] = col
+    for _ in range(2200):
+        # 75% concentrated into diagonal Milky Way dust lanes, 25% field dust
+        if rng.random() < 0.75:
+            u = rng.random()
+            band_spread = rng.gauss(0.0, 0.14)
+            x = int((u * W) % W)
+            y = int(((1.0 - u + band_spread) * H) % H)
+        else:
+            x = rng.randrange(W)
+            y = rng.randrange(H)
+        c = rng.choice(dust_cols)
+        r0, g0, b0, _ = px[x, y]
+        px[x, y] = (max(r0, c[0]), max(g0, c[1]), max(b0, c[2]), 255)
+
+    # 2. Medium dusty star knots (340 brighter silver-white / warm-lavender / soft-blue stars)
+    mid_cols = [
+        (188, 188, 206),
+        (214, 210, 224),
+        (180, 198, 228),
+        (232, 224, 216),
+    ]
+    for _ in range(340):
+        x = rng.randrange(W)
+        y = rng.randrange(H)
+        c = rng.choice(mid_cols)
+        px[x, y] = (c[0], c[1], c[2], 255)
+        if rng.random() < 0.30:
+            # Tiny 1px soft halo neighbor for dusty cluster texture
+            nx = (x + rng.choice([-1, 1])) % W
+            r0, g0, b0, _ = px[nx, y]
+            px[nx, y] = (max(r0, c[0] // 2), max(g0, c[1] // 2), max(b0, c[2] // 2), 255)
+
+    # 3. ~42 crisp pinpoint highlight stars (small & restrained, NOT huge Asteroids polka dots!)
+    for _ in range(42):
+        x = rng.randrange(W)
+        y = rng.randrange(H)
+        px[x, y] = (248, 250, 255, 255)
+        for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            nx, ny = (x + dx) % W, (y + dy) % H
+            r0, g0, b0, _ = px[nx, ny]
+            px[nx, ny] = (max(r0, 132), max(g0, 138), max(b0, 162), 255)
 
     save_2x(img, 'iris_space_tile.png')
 
 
 def main():
     build_vs_glyphs()
-    build_jagged_pixel_bolts()
-    build_ragged_pixel_shockwave()
+    build_silvery_plasma_bolts()
+    build_cloudy_white_shockwave()
     build_pixel_ring()
-    build_pixel_flare()
+    build_diamond_sparkle()
     build_space_tile()
-    print("Generated and dual-mirrored ALL native DS 1x->exact2x iris_* VFX assets!")
+    print('v6 native 1x->2x B2W2 Champion Iris VS assets built & synced:', OUT)
 
 
 if __name__ == '__main__':
