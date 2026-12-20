@@ -230,4 +230,158 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_CR_EIGHTEEN_SHRINES)'}
+- type: event
+  name: RB Keeper Vael (Knowledge)
+  at: [31, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::TrioGauntlet.done?
+      then:
+      - 'Keeper Vael: You already answered the Triune Cairn once, \PN. Care to face Knowledge, Emotion, and Willpower back to back again?'
+      - choices: [Challenge the Three Keepers again, Not right now]
+        branches:
+        - - if: Prismfall::TrioGauntlet.run
+            then:
+            - if: '!pfm?(:rb_trio_keepers_bonus)'
+              then:
+              - 'Keeper Orson: Six trios met and answered without a step back. Take these along with our Patch—you earned every mark on the cairn.'
+              - {script: 'pbReceiveItem(:PPMAX, 3)'}
+              - {script: 'pfm_set(:rb_trio_keepers_bonus)'}
+              else: ['Keeper Vael: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
+            else: ['Keeper Vael: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
+        - ['Keeper Vael: The wind up here is patient. We will be waiting.']
+        cancel: 1
+      else:
+      - if: Prismfall::TrioGauntlet.ruin?
+        then: ['Keeper Vael: The air up here went cold the hour you took the Mind Plate. Even the old trios answered crooked.', 'Keeper Vael: Three Keepers, back
+            to back—Knowledge, Emotion, and Willpower. Six trios twisted by your wake: Galarian wings, ancient beasts, iron blades.', 'Keeper Mira: No healing between
+            the stones unless you walk the Casual road. Will you step into the Triune Cairn?']
+        else: ['Keeper Vael: Welcome to the Triune Cairn, traveller. Every pillar of Velmora''s old legends stands in threes.', 'Keeper Vael: Three Keepers, back
+            to back—Knowledge, Emotion, and Willpower. Between us stand six trios of the old world: birds, beasts, blades, retainers, titans, and the Lake.', 'Keeper
+            Mira: No healing between our three bouts unless you walk the Casual road. Beat all three in one climb and the cairn''s hoard is yours.']
+      - choices: [Face the Three Keepers (3-battle gauntlet), Prepare first]
+        branches:
+        - - if: Prismfall::TrioGauntlet.run
+            then:
+            - if: '!pfm?(:rb_trio_keepers_bonus)'
+              then:
+              - 'Keeper Orson: Six trios met and answered without a step back. Take these along with our Patch—you earned every mark on the cairn.'
+              - {script: 'pbReceiveItem(:PPMAX, 3)'}
+              - {script: 'pfm_set(:rb_trio_keepers_bonus)'}
+              else: ['Keeper Vael: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
+            else: ['Keeper Vael: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
+        - ['Keeper Vael: Wise. Pilgrim''s Rest has a healer right down the steps.']
+        cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: reboot_trio_keepers
+- type: event
+  name: RB Keeper Mira (Emotion)
+  at: [33, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::TrioGauntlet.done?
+      then:
+      - 'Keeper Mira: You already answered the Triune Cairn once, \PN. Care to face Knowledge, Emotion, and Willpower back to back again?'
+      - choices: [Challenge the Three Keepers again, Not right now]
+        branches:
+        - - if: Prismfall::TrioGauntlet.run
+            then:
+            - if: '!pfm?(:rb_trio_keepers_bonus)'
+              then:
+              - 'Keeper Orson: Six trios met and answered without a step back. Take these along with our Patch—you earned every mark on the cairn.'
+              - {script: 'pbReceiveItem(:PPMAX, 3)'}
+              - {script: 'pfm_set(:rb_trio_keepers_bonus)'}
+              else: ['Keeper Mira: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
+            else: ['Keeper Mira: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
+        - ['Keeper Mira: The wind up here is patient. We will be waiting.']
+        cancel: 1
+      else:
+      - if: Prismfall::TrioGauntlet.ruin?
+        then: ['Keeper Mira: You walked all the way up here alone. Let''s see if your heart is still beating under all that iron.', 'Keeper Vael: Three Keepers, back
+            to back—Knowledge, Emotion, and Willpower. Six trios twisted by your wake: Galarian wings, ancient beasts, iron blades.', 'Keeper Mira: No healing between
+            the stones unless you walk the Casual road. Will you step into the Triune Cairn?']
+        else: ['Keeper Mira: Most pilgrims stop at the hostel below and never climb to the eastern terrace. We test the ones who do.', 'Keeper Vael: Three Keepers,
+            back to back—Knowledge, Emotion, and Willpower. Between us stand six trios of the old world: birds, beasts, blades, retainers, titans, and the Lake.',
+          'Keeper Mira: No healing between our three bouts unless you walk the Casual road. Beat all three in one climb and the cairn''s hoard is yours.']
+      - choices: [Face the Three Keepers (3-battle gauntlet), Prepare first]
+        branches:
+        - - if: Prismfall::TrioGauntlet.run
+            then:
+            - if: '!pfm?(:rb_trio_keepers_bonus)'
+              then:
+              - 'Keeper Orson: Six trios met and answered without a step back. Take these along with our Patch—you earned every mark on the cairn.'
+              - {script: 'pbReceiveItem(:PPMAX, 3)'}
+              - {script: 'pfm_set(:rb_trio_keepers_bonus)'}
+              else: ['Keeper Mira: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
+            else: ['Keeper Mira: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
+        - ['Keeper Mira: Wise. Pilgrim''s Rest has a healer right down the steps.']
+        cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: reboot_trio_keepers
+- type: event
+  name: RB Keeper Orson (Willpower)
+  at: [35, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::TrioGauntlet.done?
+      then:
+      - 'Keeper Orson: You already answered the Triune Cairn once, \PN. Care to face Knowledge, Emotion, and Willpower back to back again?'
+      - choices: [Challenge the Three Keepers again, Not right now]
+        branches:
+        - - if: Prismfall::TrioGauntlet.run
+            then:
+            - if: '!pfm?(:rb_trio_keepers_bonus)'
+              then:
+              - 'Keeper Orson: Six trios met and answered without a step back. Take these along with our Patch—you earned every mark on the cairn.'
+              - {script: 'pbReceiveItem(:PPMAX, 3)'}
+              - {script: 'pfm_set(:rb_trio_keepers_bonus)'}
+              else: ['Keeper Orson: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
+            else: ['Keeper Orson: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
+        - ['Keeper Orson: The wind up here is patient. We will be waiting.']
+        cancel: 1
+      else:
+      - if: Prismfall::TrioGauntlet.ruin?
+        then: ['Keeper Orson: Every Warden down the mountain tried to stop you. Now try three Keepers and eighteen legends in a row!', 'Keeper Vael: Three Keepers,
+            back to back—Knowledge, Emotion, and Willpower. Six trios twisted by your wake: Galarian wings, ancient beasts, iron blades.', 'Keeper Mira: No healing
+            between the stones unless you walk the Casual road. Will you step into the Triune Cairn?']
+        else: ['Keeper Orson: If you''re climbing toward Crownhaven''s Eighteen Gates, prove you can weather three Keepers without catching your breath!', 'Keeper
+            Vael: Three Keepers, back to back—Knowledge, Emotion, and Willpower. Between us stand six trios of the old world: birds, beasts, blades, retainers, titans,
+            and the Lake.', 'Keeper Mira: No healing between our three bouts unless you walk the Casual road. Beat all three in one climb and the cairn''s hoard is
+            yours.']
+      - choices: [Face the Three Keepers (3-battle gauntlet), Prepare first]
+        branches:
+        - - if: Prismfall::TrioGauntlet.run
+            then:
+            - if: '!pfm?(:rb_trio_keepers_bonus)'
+              then:
+              - 'Keeper Orson: Six trios met and answered without a step back. Take these along with our Patch—you earned every mark on the cairn.'
+              - {script: 'pbReceiveItem(:PPMAX, 3)'}
+              - {script: 'pfm_set(:rb_trio_keepers_bonus)'}
+              else: ['Keeper Orson: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
+            else: ['Keeper Orson: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
+        - ['Keeper Orson: Wise. Pilgrim''s Rest has a healer right down the steps.']
+        cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: reboot_trio_keepers
 raw: data/raw/890.npy

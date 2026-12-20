@@ -23,7 +23,7 @@ end
 
 module Prismfall
   module Hub
-    NAME = "the hidden village"        # Gemini names it (design/HUB_TOWN.md); the board and the bank say this
+    NAME = "Fernveil"                  # Hidden village hub (design/FERNVEIL_NINJA_ARC.md)
     BOARD_SIZE = 6
     TAKEN_MAX = 4
     BANK_MAX = 9_999_999

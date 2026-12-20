@@ -1791,10 +1791,16 @@ end'''
         }],
     })
 
-    events.append(_sign(
-        'Open Bracket Slate', (15, 27),
-        "IRONREACH OPEN — CHALK BRACKET BOARD (in Nell's neatest hand): Round 1: Dunmore · Round 2: Ysa · Semifinal: Old Gristle · Final: Kestrel Vane (TEAM COMPOST — crossed out twice and rewritten neatly)."
-    ))
+    events.append({
+        'type': 'event', 'name': 'Open Bracket Slate', 'at': [15, 27],
+        'pages': [{'trigger': 'action', 'commands': [{'script': (
+            'if $game_switches && $game_switches[195]\n'
+            '  pbMessage(_INTL("IRONREACH OPEN — CHALK BRACKET BOARD (in Nell\'s neatest hand): Round 1: Dunmore · Round 2: Ysa · Semifinal: Old Gristle · Final: Roman Vance (underlined twice in red chalk)."))\n'
+            'else\n'
+            '  pbMessage(_INTL("IRONREACH OPEN — CHALK BRACKET BOARD (in Nell\'s neatest hand): Round 1: Dunmore · Round 2: Ysa · Semifinal: Old Gristle · Final: Kestrel Vane (TEAM COMPOST — crossed out twice and rewritten neatly)."))\n'
+            'end'
+        )}]}],
+    })
     events.append(_sign(
         'Conclave Dais Plaque West', (11, 5),
         "THE CONCLAVE OF AF 300 — 'Eighteen Plates, eighteen Wardens, one hole in the ground.' Inscribed in iron beside the Conclave long table's west rail."

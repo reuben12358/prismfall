@@ -65,7 +65,19 @@ def wardens():
     for n in sorted(GYMS):
         spec, mid, old_name, name, idx, sfile, heading = GYMS[n]
         G.GYMS[n] = (spec, mid, old_name, name, idx, sfile or ('EXTRA', n), heading)
-        out.append(G.warden(n))
+        res = G.warden(n)
+        if n == 16:
+            # Remove old-plot "Meridian" reference copied from old Warden Nyx's intro
+            def _scrub(obj):
+                if isinstance(obj, str):
+                    return obj.replace("Meridian's house-call", "the Directorate's house-call")
+                if isinstance(obj, list):
+                    return [_scrub(x) for x in obj]
+                if isinstance(obj, dict):
+                    return {k: _scrub(v) for k, v in obj.items()}
+                return obj
+            res = (res[0], res[1], _scrub(res[2]))
+        out.append(res)
         del G.GYMS[n]
     G.script_lines = _script_lines
     return out

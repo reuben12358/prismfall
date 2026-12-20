@@ -796,7 +796,7 @@ events:
         cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: OCTAVE_SINGER, dir: down}
+    graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
     cond:
       var: [STORY_CHAPTER, 16]
   story: reboot_ch16

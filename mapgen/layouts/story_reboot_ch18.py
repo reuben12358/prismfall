@@ -79,6 +79,12 @@ def wyrmscar():
 
 # ---- 920: Rimed Sands — Tessa's POV & the Battle of the Glass Dunes (Scenes 18.2-18.3) ------------------------------
 def rimed_sands():
+    fly_offer = [
+        P('SIGRUN', 'serious', "My Salamence can carry us straight south to the Coronation Road below Crownhaven's Eighteen Gates—or we can stay here a while if you have business on the front."),
+        CH(['Fly with Sigrun to the Coronation Road (Crownhaven)', 'Stay on the Rimed Sands for now'],
+           [BLACK + [{'transfer': {'map': 893, 'x': 52, 'y': 50, 'dir': 'up'}}] + FADEIN,
+            [P('SIGRUN', 'neutral', "I'll wait by the glass ridge whenever you're ready to fly south.")]], cancel=1),
+    ]
     battle_of_dunes = [IF('$game_variables[167] == 3 && !' + RUIN, [
         N('Narration', "Reshiram's white-gold torrent meets Kyogre's receding flood-sea across the canyon floor, fusing miles of soaked sand into gleaming bottle-green glass!"),
         IF('Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))', [
@@ -86,9 +92,8 @@ def rimed_sands():
             P('ASTRID', 'happy', "Look at the glass beneath your boots, Hrothgar! You and I aren't bleeding our people for Orin's Crucible!"),
             P('BRANN', 'serious', "Lower your lances, Ashkaar! Both kingdoms march on Crownhaven's Festival—NOT on each other!"),
             P('SIGRUN', 'happy', "...They actually stopped. You saved thousands of lives today, \\PN—not just by winning battles, by earning their trust!"),
-        ] + DONE, [
+        ] + DONE + fly_offer, [
             N('Narration', "Without Astrid's respect and the Bone-Carters' White Banner, neither line lowers its weapons!"),
-            'WARNING: Pushing blindly straight through both armies without a ceasefire will collapse the evacuation front (Game Over)!',
             CH(['Hold the evacuation line with Tessa and Sigrun', 'Push straight through the center line to Crownhaven'],
                [[S('pf_choose(:ch18_front, :hold_line)'),
                  IF('!pfm?(:rb_ch18_kael_done)', [
@@ -98,7 +103,7 @@ def rimed_sands():
                  IF('pfm?(:rb_ch18_kael_done)', [
                      IF('setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ISENMAR_OFFICER, "Flood-Marshal Yrsa")', [
                          N('Narration', "The evacuation sleds clear the ridge. Both armies fall back across the glass."),
-                     ] + DONE),
+                     ] + DONE + fly_offer),
                  ])],
                 [S('pf_choose(:ch18_front, :push_through)'),
                  S('Prismfall.game_over(:GO_RB_WARFRONT)')]], cancel=0),
@@ -124,6 +129,8 @@ def rimed_sands():
         ev('RB Tessa POV (Rimed Sands)', (20, 20), page([]),
            page(tessa, cond=INTER10, trigger='autorun'),
            page(HIDE, cond=AT(3))),
+        ev('RB Sigrun (Flight)', (21, 21), page([]),
+           page(fly_offer, 'SIGRUN', 'down', cond=AT(4))),
     ] + t
 
 

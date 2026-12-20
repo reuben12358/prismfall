@@ -517,6 +517,17 @@ events:
           - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
+          - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
+            if you have business on the front.'
+          - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+            branches:
+            - - tone: [-255, -255, -255, 0, 18]
+              - {wait: 18}
+              - transfer: {map: 893, x: 52, y: 50, dir: up}
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+            - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+            cancel: 1
           else:
           - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
           - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
@@ -535,6 +546,17 @@ events:
                   - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
                   - var: [RB_CH18_STEP, 4]
                   - var: [STORY_CHAPTER, 19]
+                  - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay
+                    here a while if you have business on the front.'
+                  - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+                    branches:
+                    - - tone: [-255, -255, -255, 0, 18]
+                      - {wait: 18}
+                      - transfer: {map: 893, x: 52, y: 50, dir: up}
+                      - tone: [0, 0, 0, 0, 18]
+                      - {wait: 18}
+                    - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+                    cancel: 1
             - - {script: 'pf_choose(:ch18_front, :push_through)'}
               - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
             cancel: 0
@@ -570,6 +592,17 @@ events:
         - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
+        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
+          if you have business on the front.'
+        - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+          branches:
+          - - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - transfer: {map: 893, x: 52, y: 50, dir: up}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+          - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+          cancel: 1
         else:
         - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
@@ -588,6 +621,17 @@ events:
                 - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
+                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here
+                  a while if you have business on the front.'
+                - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+                  branches:
+                  - - tone: [-255, -255, -255, 0, 18]
+                    - {wait: 18}
+                    - transfer: {map: 893, x: 52, y: 50, dir: up}
+                    - tone: [0, 0, 0, 0, 18]
+                    - {wait: 18}
+                  - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+                  cancel: 1
           - - {script: 'pf_choose(:ch18_front, :push_through)'}
             - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
           cancel: 0
@@ -625,6 +669,17 @@ events:
         - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
+        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
+          if you have business on the front.'
+        - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+          branches:
+          - - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - transfer: {map: 893, x: 52, y: 50, dir: up}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+          - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+          cancel: 1
         else:
         - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
@@ -643,6 +698,17 @@ events:
                 - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
+                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here
+                  a while if you have business on the front.'
+                - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+                  branches:
+                  - - tone: [-255, -255, -255, 0, 18]
+                    - {wait: 18}
+                    - transfer: {map: 893, x: 52, y: 50, dir: up}
+                    - tone: [0, 0, 0, 0, 18]
+                    - {wait: 18}
+                  - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+                  cancel: 1
           - - {script: 'pf_choose(:ch18_front, :push_through)'}
             - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
           cancel: 0
@@ -680,6 +746,17 @@ events:
         - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
+        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
+          if you have business on the front.'
+        - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+          branches:
+          - - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - transfer: {map: 893, x: 52, y: 50, dir: up}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+          - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+          cancel: 1
         else:
         - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
@@ -698,6 +775,17 @@ events:
                 - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
+                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here
+                  a while if you have business on the front.'
+                - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+                  branches:
+                  - - tone: [-255, -255, -255, 0, 18]
+                    - {wait: 18}
+                    - transfer: {map: 893, x: 52, y: 50, dir: up}
+                    - tone: [0, 0, 0, 0, 18]
+                    - {wait: 18}
+                  - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+                  cancel: 1
           - - {script: 'pf_choose(:ch18_front, :push_through)'}
             - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
           cancel: 0
@@ -735,6 +823,17 @@ events:
         - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
+        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
+          if you have business on the front.'
+        - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+          branches:
+          - - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - transfer: {map: 893, x: 52, y: 50, dir: up}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+          - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+          cancel: 1
         else:
         - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
@@ -753,6 +852,17 @@ events:
                 - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
+                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here
+                  a while if you have business on the front.'
+                - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+                  branches:
+                  - - tone: [-255, -255, -255, 0, 18]
+                    - {wait: 18}
+                    - transfer: {map: 893, x: 52, y: 50, dir: up}
+                    - tone: [0, 0, 0, 0, 18]
+                    - {wait: 18}
+                  - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+                  cancel: 1
           - - {script: 'pf_choose(:ch18_front, :push_through)'}
             - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
           cancel: 0
@@ -790,6 +900,17 @@ events:
         - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
+        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
+          if you have business on the front.'
+        - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+          branches:
+          - - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - transfer: {map: 893, x: 52, y: 50, dir: up}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+          - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+          cancel: 1
         else:
         - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
@@ -808,6 +929,17 @@ events:
                 - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
+                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here
+                  a while if you have business on the front.'
+                - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+                  branches:
+                  - - tone: [-255, -255, -255, 0, 18]
+                    - {wait: 18}
+                    - transfer: {map: 893, x: 52, y: 50, dir: up}
+                    - tone: [0, 0, 0, 0, 18]
+                    - {wait: 18}
+                  - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+                  cancel: 1
           - - {script: 'pf_choose(:ch18_front, :push_through)'}
             - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
           cancel: 0
@@ -869,3 +1001,28 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: RB Sigrun (Flight)
+  at: [21, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while if
+      you have business on the front.'
+    - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
+      branches:
+      - - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - transfer: {map: 893, x: 52, y: 50, dir: up}
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
+      - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: down}
+    cond:
+      var: [RB_CH18_STEP, 4]
+  story: reboot_ch18

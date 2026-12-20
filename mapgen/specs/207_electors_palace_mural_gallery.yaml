@@ -294,3 +294,19 @@ events:
       var: [RB_CH5_STEP, 2]
     through: true
   story: reboot_ch5
+- type: event
+  name: RB Archive Door (X3)
+  at: [12, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A brass-bound archive door marked 'THE SHELF LEDGER — ABILITY CAPSULE'. Enter the archive?\"))\n  pbSEPlay(\"Door enter\"\
+        , 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 941\n    $game_temp.player_new_x = 11\n    $game_temp.player_new_y = 16\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond: {switch: 195}
+  story: reboot_extra_puzzles

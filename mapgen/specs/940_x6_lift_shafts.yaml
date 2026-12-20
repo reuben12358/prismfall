@@ -1,0 +1,335 @@
+# 940: X6 The Lift Shafts (Optional Puzzle, Act I, Reward: Eviolite)
+id: 940
+name: Lumen Spire - Service Shafts
+parent: 185
+bgm: Dungeon - Deep
+map_audio:
+  bgm: Dungeon - Deep
+  bgs: ''
+metadata:
+  Name: Service Shafts
+  Outdoor: false
+  ShowArea: true
+  BattleBack: indoor1
+  SnapEdges: true
+biome: interior
+tileset: 34
+events:
+- type: warp
+  name: Exit to Lumen Spire
+  at:
+  - 10
+  - 24
+  to:
+    map: 185
+    x: 20
+    y: 9
+    dir: down
+  se: Door exit
+- type: sign
+  name: Lift Shafts Plaque
+  at:
+  - 9
+  - 22
+  post: false
+  text: 'SERVICE SHAFT X6 — Four lifts: A(F0-F1), B(F1-F2), C(F2-F3), D(F0-F3). Each floor''s Relay Bulb sends two lifts to
+    their other stops. Reach Floor 3 with Lift C waiting at Floor 3 to unlock the Vault!'
+- type: event
+  name: Shaft Reset Terminal
+  at:
+  - 4
+  - 22
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: 'st = ($PokemonGlobal.pf_puzzle ||= {}); st[:x6] = [true, false, true, true]
+
+        pbSEPlay("PC close", 80, 100) rescue nil
+
+        pbMessage(_INTL("All four lifts reset to start: A=F1, B=F1, C=F3, D=F3."))'
+    graphic:
+      sprite: Object boulder
+      dir: down
+- type: event
+  name: Relay Bulb F0 (C+D)
+  at:
+  - 17
+  - 20
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: 'st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])
+
+        up[2] = !up[2]; up[3] = !up[3]
+
+        pbSEPlay("Anim/Switch", 85, 110) rescue nil
+
+        st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])
+
+        lbl = ["A(0-1):" + (up[0] ? "F1" : "F0"), "B(1-2):" + (up[1] ? "F2" : "F1"), "C(2-3):" + (up[2] ? "F3" : "F2"), "D(0-3):"
+        + (up[3] ? "F3" : "F0")].join("  ")
+
+        pbMessage(_INTL("Floor 0 Relay Bulb pulsed! Sent Lifts C and D to their opposite stops.\n{1}", lbl))'
+    graphic:
+      sprite: Object ball
+      dir: down
+- type: event
+  name: Lift A (F0 to F1)
+  at:
+  - 5
+  - 19
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: "st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\nif up[0] == false\n \
+        \ up[0] = !up[0]\n  pbSEPlay(\"Door enter\", 85, 100) rescue nil\n  pbFadeOutIn do\n    $game_player.moveto(5, 16)\n\
+        \    $game_player.turn_down\n  end\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true,\
+        \ true])\nlbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2]\
+        \ ? \"F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift A arrives on\
+        \ Floor 1.\\n{1}\", lbl))\nelse\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift A is currently waiting\
+        \ on Floor 1. Use a Relay Bulb to call it.\\n{1}\", lbl))\nend"
+    graphic:
+      sprite: Object rock
+      dir: down
+- type: event
+  name: Lift D (F0 to F3)
+  at:
+  - 15
+  - 19
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: "st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\nif up[3] == false\n \
+        \ up[3] = !up[3]\n  pbSEPlay(\"Door enter\", 85, 100) rescue nil\n  pbFadeOutIn do\n    $game_player.moveto(15, 6)\n\
+        \    $game_player.turn_down\n  end\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true,\
+        \ true])\nlbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2]\
+        \ ? \"F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift D arrives on\
+        \ Floor 3.\\n{1}\", lbl))\nelse\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift D is currently waiting\
+        \ on Floor 3. Use a Relay Bulb to call it.\\n{1}\", lbl))\nend"
+    graphic:
+      sprite: Object rock
+      dir: down
+- type: event
+  name: Relay Bulb F1 (B+C)
+  at:
+  - 17
+  - 15
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: 'st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])
+
+        up[1] = !up[1]; up[2] = !up[2]
+
+        pbSEPlay("Anim/Switch", 85, 110) rescue nil
+
+        st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])
+
+        lbl = ["A(0-1):" + (up[0] ? "F1" : "F0"), "B(1-2):" + (up[1] ? "F2" : "F1"), "C(2-3):" + (up[2] ? "F3" : "F2"), "D(0-3):"
+        + (up[3] ? "F3" : "F0")].join("  ")
+
+        pbMessage(_INTL("Floor 1 Relay Bulb pulsed! Sent Lifts B and C to their opposite stops.\n{1}", lbl))'
+    graphic:
+      sprite: Object ball
+      dir: down
+- type: event
+  name: Lift A (F1 to F0)
+  at:
+  - 5
+  - 14
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: "st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\nif up[0] == true\n  up[0]\
+        \ = !up[0]\n  pbSEPlay(\"Door enter\", 85, 100) rescue nil\n  pbFadeOutIn do\n    $game_player.moveto(5, 21)\n   \
+        \ $game_player.turn_down\n  end\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift A arrives on Floor\
+        \ 0.\\n{1}\", lbl))\nelse\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift A is currently waiting\
+        \ on Floor 0. Use a Relay Bulb to call it.\\n{1}\", lbl))\nend"
+    graphic:
+      sprite: Object rock
+      dir: down
+- type: event
+  name: Lift B (F1 to F2)
+  at:
+  - 8
+  - 14
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: "st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\nif up[1] == false\n \
+        \ up[1] = !up[1]\n  pbSEPlay(\"Door enter\", 85, 100) rescue nil\n  pbFadeOutIn do\n    $game_player.moveto(8, 11)\n\
+        \    $game_player.turn_down\n  end\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true,\
+        \ true])\nlbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2]\
+        \ ? \"F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift B arrives on\
+        \ Floor 2.\\n{1}\", lbl))\nelse\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift B is currently waiting\
+        \ on Floor 2. Use a Relay Bulb to call it.\\n{1}\", lbl))\nend"
+    graphic:
+      sprite: Object rock
+      dir: down
+- type: event
+  name: Relay Bulb F2 (A+D)
+  at:
+  - 17
+  - 10
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: 'st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])
+
+        up[0] = !up[0]; up[3] = !up[3]
+
+        pbSEPlay("Anim/Switch", 85, 110) rescue nil
+
+        st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])
+
+        lbl = ["A(0-1):" + (up[0] ? "F1" : "F0"), "B(1-2):" + (up[1] ? "F2" : "F1"), "C(2-3):" + (up[2] ? "F3" : "F2"), "D(0-3):"
+        + (up[3] ? "F3" : "F0")].join("  ")
+
+        pbMessage(_INTL("Floor 2 Relay Bulb pulsed! Sent Lifts A and D to their opposite stops.\n{1}", lbl))'
+    graphic:
+      sprite: Object ball
+      dir: down
+- type: event
+  name: Lift B (F2 to F1)
+  at:
+  - 8
+  - 9
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: "st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\nif up[1] == true\n  up[1]\
+        \ = !up[1]\n  pbSEPlay(\"Door enter\", 85, 100) rescue nil\n  pbFadeOutIn do\n    $game_player.moveto(8, 16)\n   \
+        \ $game_player.turn_down\n  end\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift B arrives on Floor\
+        \ 1.\\n{1}\", lbl))\nelse\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift B is currently waiting\
+        \ on Floor 1. Use a Relay Bulb to call it.\\n{1}\", lbl))\nend"
+    graphic:
+      sprite: Object rock
+      dir: down
+- type: event
+  name: Lift C (F2 to F3)
+  at:
+  - 12
+  - 9
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: "st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\nif up[2] == false\n \
+        \ up[2] = !up[2]\n  pbSEPlay(\"Door enter\", 85, 100) rescue nil\n  pbFadeOutIn do\n    $game_player.moveto(12, 6)\n\
+        \    $game_player.turn_down\n  end\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true,\
+        \ true])\nlbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2]\
+        \ ? \"F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift C arrives on\
+        \ Floor 3.\\n{1}\", lbl))\nelse\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift C is currently waiting\
+        \ on Floor 3. Use a Relay Bulb to call it.\\n{1}\", lbl))\nend"
+    graphic:
+      sprite: Object rock
+      dir: down
+- type: event
+  name: Relay Bulb F3 (A+B)
+  at:
+  - 17
+  - 5
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: 'st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])
+
+        up[0] = !up[0]; up[1] = !up[1]
+
+        pbSEPlay("Anim/Switch", 85, 110) rescue nil
+
+        st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])
+
+        lbl = ["A(0-1):" + (up[0] ? "F1" : "F0"), "B(1-2):" + (up[1] ? "F2" : "F1"), "C(2-3):" + (up[2] ? "F3" : "F2"), "D(0-3):"
+        + (up[3] ? "F3" : "F0")].join("  ")
+
+        pbMessage(_INTL("Floor 3 Relay Bulb pulsed! Sent Lifts A and B to their opposite stops.\n{1}", lbl))'
+    graphic:
+      sprite: Object ball
+      dir: down
+- type: event
+  name: Lift C (F3 to F2)
+  at:
+  - 12
+  - 4
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: "st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\nif up[2] == true\n  up[2]\
+        \ = !up[2]\n  pbSEPlay(\"Door enter\", 85, 100) rescue nil\n  pbFadeOutIn do\n    $game_player.moveto(12, 11)\n  \
+        \  $game_player.turn_down\n  end\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift C arrives on Floor\
+        \ 2.\\n{1}\", lbl))\nelse\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift C is currently waiting\
+        \ on Floor 2. Use a Relay Bulb to call it.\\n{1}\", lbl))\nend"
+    graphic:
+      sprite: Object rock
+      dir: down
+- type: event
+  name: Lift D (F3 to F0)
+  at:
+  - 15
+  - 4
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: "st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\nif up[3] == true\n  up[3]\
+        \ = !up[3]\n  pbSEPlay(\"Door enter\", 85, 100) rescue nil\n  pbFadeOutIn do\n    $game_player.moveto(15, 21)\n  \
+        \  $game_player.turn_down\n  end\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift D arrives on Floor\
+        \ 0.\\n{1}\", lbl))\nelse\nst = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\n\
+        lbl = [\"A(0-1):\" + (up[0] ? \"F1\" : \"F0\"), \"B(1-2):\" + (up[1] ? \"F2\" : \"F1\"), \"C(2-3):\" + (up[2] ? \"\
+        F3\" : \"F2\"), \"D(0-3):\" + (up[3] ? \"F3\" : \"F0\")].join(\"  \")\n  pbMessage(_INTL(\"Lift D is currently waiting\
+        \ on Floor 0. Use a Relay Bulb to call it.\\n{1}\", lbl))\nend"
+    graphic:
+      sprite: Object rock
+      dir: down
+- type: event
+  name: X6 Vault Lockbox (Eviolite)
+  at:
+  - 12
+  - 3
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - script: "st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\nif pfm?(:x6_lift_shafts_done)\n\
+        \  pbMessage(_INTL(\"The service lockbox is empty — you already claimed the Eviolite.\"))\nelsif up[2]\n  pbSEPlay(\"\
+        Mining found all\", 90, 105) rescue nil\n  pbMessage(_INTL(\"Lift C holds steady at Floor 3 — the top safety interlock\
+        \ releases!\"))\n  pbReceiveItem(:EVIOLITE)\n  pfm_set(:x6_lift_shafts_done)\nelse\n  pbMessage(_INTL(\"The Floor\
+        \ 3 vault interlock is red! Lift C must be waiting at Floor 3 to open it.\"))\nend"
+    graphic:
+      sprite: Object ball
+      dir: down
+raw: data/raw/940.npy

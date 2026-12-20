@@ -78,7 +78,7 @@ def gravenmoor():
         ev('RB Hospice door (barred)', (65, 37),
            page([], through=True),
            page(barred, cond=CH14, trigger='touch', through=True)),
-        ev('RB Octave #6 (Frost)', (31, 34), page([]), page(octave, 'OCTAVE_SINGER', 'down', cond=CH14)),
+        ev('RB Octave #6 (Frost)', (31, 34), page([]), page(octave, 'trainer_OCTAVE_SINGER', 'down', cond=CH14)),
     ]
 
 

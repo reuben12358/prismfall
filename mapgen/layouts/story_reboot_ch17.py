@@ -127,7 +127,7 @@ def gloamwood_verge():
                           [N('Octave Singer (Ribbon)', "The ribbons slipped this time. Breathe, and try again.")])],
                       []], cancel=1)])]
     return [
-        ev('RB Octave #8 (Ribbon)', (36, 24), page([]), page(octave, 'OCTAVE_SINGER', 'down', cond=CH17)),
+        ev('RB Octave #8 (Ribbon)', (36, 24), page([]), page(octave, 'trainer_OCTAVE_SINGER', 'down', cond=CH17)),
     ]
 
 

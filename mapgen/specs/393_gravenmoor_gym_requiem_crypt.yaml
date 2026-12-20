@@ -540,19 +540,19 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "ch = pbMessage(_INTL(\"Crypt Acolyte: Three plates, two phases, and one faithful echo. How may I assist?\"), [_INTL(\"Reset Crypt Pews & Echo\"),\
-        \ _INTL(\"Ask for a hint\"), _INTL(\"Skip Gate (PUZZLE_SKIP)\"), _INTL(\"Keep trying\")], 4)\nif ch == 0\n  $game_switches[374] = false\n  p1 = pfp_ev(\"\
-        CryptPew1\"); p1.moveto(8, 15) if p1\n  p2 = pfp_ev(\"CryptPew2\"); p2.moveto(12, 13) if p2\n  pfp_forget(:g14_crypt_pews) if defined?(pfp_forget)\n  pf_echo_follow(:clear,\
-        \ \"Morwen's echo\", self_switch: \"A\") if defined?(pf_echo_follow)\n  $game_screen.start_tone_change(Tone.new(-14, -18, 10, 14), 12) if $game_screen\np1\
-        \ = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok = (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow)\
-        \ && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc\
-        \ = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id,\
-        \ \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n  pbMessage(_INTL(\"\
-        Crypt Acolyte: Pews restored, echo cleared, and Living Phase resumed.\"))\nelsif ch == 1\n  pbMessage(_INTL(\"Crypt Acolyte: In the Living Phase: (1) Push\
-        \ West Pew onto Plate B, (2) Push Center Pew onto the north crack at the center aisle, (3) Ring the east Hand-Bell and walk onto Plate C in <= 12 steps so\
-        \ Morwen's echo stays there. Then ring the Sanctum Bell into Dead Phase and cross to Plate A!\"))\nelsif ch == 2\n  if $game_switches[301]\n    $game_switches[371]\
-        \ = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Crypt Acolyte: The High Chancel Gate stands open for you.\"))\n  else\n    pbMessage(_INTL(\"\
-        Crypt Acolyte: Only challengers carrying the PUZZLE_SKIP password may unlock the gate directly.\"))\n  end\nend"}
+    - {script: "opts = [_INTL(\"Reset Crypt Pews & Echo\"), _INTL(\"Ask for a hint\"), _INTL(\"Keep trying\")]\nopts.insert(2, _INTL(\"Unbar the High Chancel Gate\"\
+        )) if $game_switches[301]\nch = pbMessage(_INTL(\"Crypt Acolyte: Three plates, two phases, and one faithful echo. How may I assist?\"), opts, opts.length)\n\
+        if ch == 0\n  $game_switches[374] = false\n  p1 = pfp_ev(\"CryptPew1\"); p1.moveto(8, 15) if p1\n  p2 = pfp_ev(\"CryptPew2\"); p2.moveto(12, 13) if p2\n \
+        \ pfp_forget(:g14_crypt_pews) if defined?(pfp_forget)\n  pf_echo_follow(:clear, \"Morwen's echo\", self_switch: \"A\") if defined?(pf_echo_follow)\n  $game_screen.start_tone_change(Tone.new(-14,\
+        \ -18, 10, 14), 12) if $game_screen\np1 = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok = (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x\
+        \ == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393,\
+        \ ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"\
+        ); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n\
+        $game_map.need_refresh = true\n  pbMessage(_INTL(\"Crypt Acolyte: Pews restored, echo cleared, and Living Phase resumed.\"))\nelsif ch == 1\n  pbMessage(_INTL(\"\
+        Crypt Acolyte: In the Living Phase: (1) Push West Pew onto Plate B, (2) Push Center Pew onto the north crack at the center aisle, (3) Ring the east Hand-Bell\
+        \ and walk onto Plate C in <= 12 steps so Morwen's echo stays there. Then ring the Sanctum Bell into Dead Phase and cross to Plate A!\"))\nelsif $game_switches[301]\
+        \ && ch == 2\n  $game_switches[371] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Crypt Acolyte: The High Chancel Gate stands open for you.\"\
+        ))\nend"}
 - type: trainer
   name: Trainer(2)
   at: [7, 19]

@@ -121,11 +121,10 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "ev = pfp_ev(\"Pew_Teach\")\nch = pbMessage(_INTL(\"Cathedral Sexton: Need a hand with the narthex pew?\"), [_INTL(\"Reset the pew\"), _INTL(\"Skip\
-        \ Gate (PUZZLE_SKIP)\"), _INTL(\"I'm fine\")], 3)\nif ch == 0\n  ev.moveto(11, 10) if ev\n  pbSEPlay(\"Anim/HealBell\", 70, 95) rescue nil\n  pbMessage(_INTL(\"\
-        Sexton: Back where it belongs. Stand west of it and push it right onto the stone plate.\"))\nelsif ch == 1\n  if $game_switches[301]\n    $game_switches[373]\
-        \ = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Sexton: Very well — the Nave Arch is unbarred.\"))\n  else\n    pbMessage(_INTL(\"Sexton:\
-        \ Only challengers carrying the PUZZLE_SKIP password may bypass the bell-catch. Just one push east on the pew opens it!\"))\n  end\nend"}
+    - {script: "ev = pfp_ev(\"Pew_Teach\")\nopts = [_INTL(\"Reset the pew\"), _INTL(\"I'm fine\")]\nopts.insert(1, _INTL(\"Unbar the Nave Arch\")) if $game_switches[301]\n\
+        ch = pbMessage(_INTL(\"Cathedral Sexton: Need a hand with the narthex pew?\"), opts, opts.length)\nif ch == 0\n  ev.moveto(11, 10) if ev\n  pbSEPlay(\"Anim/HealBell\"\
+        , 70, 95) rescue nil\n  pbMessage(_INTL(\"Sexton: Back where it belongs. Stand west of it and push it right onto the stone plate.\"))\nelsif $game_switches[301]\
+        \ && ch == 1\n  $game_switches[373] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Sexton: Very well — the Nave Arch is unbarred.\"))\nend"}
 - type: event
   name: Narthex Rest Pew 5
   at: [5, 15]
@@ -360,16 +359,16 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"GRAVENMOOR GYM — THE HOLLOW CATHEDRAL\\nWarden: YSOLDE ASHGRAVE (Ghost · Double Battle)\"))\nif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n\
-        \  pbMessage(_INTL(\"Certified Challengers: Kestrel Vane, \" + ($player ? $player.name : \"You\") + \".\"))\nelse\n  pbMessage(_INTL(\"Certified Challengers:\
-        \ Kestrel Vane.\"))\nend"}
+    - {script: "pbMessage(_INTL(\"GRAVENMOOR GYM — THE HOLLOW CATHEDRAL\\nWarden: YSOLDE ASHGRAVE (Ghost · Double Battle)\"))\nprev = ($game_switches && $game_switches[195])\
+        \ ? \"Reid, Roman\" : \"Kestrel Vane\"\nif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n  pbMessage(_INTL(\"Certified Challengers: \" + prev\
+        \ + \", \" + ($player ? $player.name : \"You\") + \".\"))\nelse\n  pbMessage(_INTL(\"Certified Challengers: \" + prev + \".\"))\nend"}
 - type: event
   name: Gym Statue East
   at: [15, 15]
   pages:
   - trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"GRAVENMOOR GYM — THE HOLLOW CATHEDRAL\\nWarden: YSOLDE ASHGRAVE (Ghost · Double Battle)\"))\nif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n\
-        \  pbMessage(_INTL(\"Certified Challengers: Kestrel Vane, \" + ($player ? $player.name : \"You\") + \".\"))\nelse\n  pbMessage(_INTL(\"Certified Challengers:\
-        \ Kestrel Vane.\"))\nend"}
+    - {script: "pbMessage(_INTL(\"GRAVENMOOR GYM — THE HOLLOW CATHEDRAL\\nWarden: YSOLDE ASHGRAVE (Ghost · Double Battle)\"))\nprev = ($game_switches && $game_switches[195])\
+        \ ? \"Reid, Roman\" : \"Kestrel Vane\"\nif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n  pbMessage(_INTL(\"Certified Challengers: \" + prev\
+        \ + \", \" + ($player ? $player.name : \"You\") + \".\"))\nelse\n  pbMessage(_INTL(\"Certified Challengers: \" + prev + \".\"))\nend"}
 raw: data/raw/390.npy

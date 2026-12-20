@@ -175,7 +175,7 @@ class Battle
     return if rm.stage != :now_last || !rm.edge
     b = @battlers.find { |x| x && !x.fainted? && ((rm.edge == :player) ? !x.opposes? : x.opposes?) }
     return if !b || !b.pbCanRaiseStatStage?(:SPEED, b)
-    pbDisplay((rm.edge == :player) ? _INTL("{1} remembers winning that day!", b.pbThis) : _INTL("{1} remembers winning that day!", b.pbThis))
+    pbDisplay((rm.edge == :player) ? _INTL("{1} carries the spark of that first victory!", b.pbThis) : _INTL("{1} remembers taking that day!", b.pbThis))
     b.pbRaiseStatStage(:SPEED, 1, b)
   end
 end

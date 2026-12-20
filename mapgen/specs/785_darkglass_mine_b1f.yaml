@@ -2006,4 +2006,20 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: RB Glyph Gallery Arch (X4)
+  at: [30, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A single unbroken glyph is etched beside a dark basalt doorway ('THE CRACKED GLYPH'). Enter?\"))\n  pbSEPlay(\"Door enter\"\
+        , 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 944\n    $game_temp.player_new_x = 12\n    $game_temp.player_new_y = 12\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond: {switch: 195}
+  story: reboot_extra_puzzles
 raw: data/raw/785.npy

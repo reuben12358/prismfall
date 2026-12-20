@@ -56,7 +56,7 @@ def lift_galleries():
                  P('BASTIAN', 'angry', "...Go. My miners are already running for the lifts.")],
                 [P('BASTIAN', 'serious', "Hard as bedrock. And brace yourself—seismic bells just tripped beneath Darkglass Mine!"),
                  P('BASTIAN', 'serious', "Someone's drilling straight into the Stone Plate vein. Take the seam passage down to B1F—hurry!")])]
-    t = strips('RB Lift landing', [(x, 11) for x in (23, 24, 25)], CH13, scene)
+    t = strips('RB Lift landing', [(x, 9) for x in (23, 24, 25)], CH13, scene)
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
     return [

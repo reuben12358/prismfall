@@ -1,0 +1,62 @@
+# 531: Fernveil Healing Lodge (Pokemon Center, PC Storage & Elder Suki Move Relearner)
+id: 531
+name: Fernveil - Healing Lodge
+parent: 530
+bgm: Town - Elowen
+map_audio: {bgm: Town - Elowen, bgs: ''}
+metadata:
+  Name: Fernveil Healing Lodge
+  Outdoor: false
+  ShowArea: false
+  MapPosition: [0, 8, 15]
+  BattleBack: indoor1
+  SnapEdges: true
+biome: interior
+raw: data/raw/531.npy
+tileset: 34
+events:
+- type: warp
+  name: Exit to Fernveil W
+  at: [10, 14]
+  to: {map: 530, x: 18, y: 16, dir: down}
+  se: Door exit
+- type: warp
+  name: Exit to Fernveil E
+  at: [11, 14]
+  to: {map: 530, x: 18, y: 16, dir: down}
+  se: Door exit
+- type: event
+  name: Fernveil Healer
+  at: [10, 5]
+  pages:
+  - graphic: {sprite: NPC 02, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbSetPokemonCenter\nif pbConfirmMessage(_INTL(\"Lodge Healer: Welcome to Fernveil's Healing Lodge. Shall I restore your Pokémon to full\
+        \ health?\"))\n  pbSEPlay(\"Heal party\", 85, 100) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Lodge Healer:\
+        \ All rested and ready for the road. Safe travels under the canopy!\"))\nend"}
+- type: event
+  name: Fernveil PC Terminal
+  at: [15, 5]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbSEPlay("PC access") rescue nil
+
+        pbPokeCenterPC'}
+- type: event
+  name: Elder Suki (Move Relearner)
+  at: [5, 6]
+  pages:
+  - graphic: {sprite: NPC 13, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if !$bag.has?(:HEARTSCALE)\n  pbMessage(_INTL(\"Elder Suki: Bring me a Heart Scale—Tilo and Milo carry them once you reach Gold Rank on\
+        \ the Job Board—and I can remind any Pokémon of a move it forgot.\"))\nelse\n  if pbConfirmMessage(_INTL(\"Elder Suki: Shall I spend one Heart Scale\
+        \ to remind one of your Pokémon of a forgotten move?\"))\n    pbChoosePokemon(1, 2, proc { |pkmn| !pkmn.egg? && pkmn.respond_to?(:can_relearn_move?)\
+        \ && pkmn.can_relearn_move? })\n    idx = pbGet(1)\n    if idx >= 0 && defined?(pbRelearnMoveScreen)\n      if pbRelearnMoveScreen($player.party[idx])\n\
+        \        $bag.remove(:HEARTSCALE)\n        pbMessage(_INTL(\"Elder Suki: The old forms never truly fade beneath the ferns.\"))\n      end\n    end\n\
+        \  end\nend"}

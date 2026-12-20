@@ -1638,4 +1638,20 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: RB Chained Chamber Door (X1)
+  at: [51, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Carved stone reads: 'What is bound moves as one, until the world holds one back.' Enter the Chained Chamber?\"))\n  pbSEPlay(\"\
+        Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 943\n    $game_temp.player_new_x = 8\n    $game_temp.player_new_y\
+        \ = 14\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond: {switch: 195}
+  story: reboot_extra_puzzles
 raw: data/raw/680.npy

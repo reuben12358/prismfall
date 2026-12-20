@@ -1,0 +1,197 @@
+# 530: Fernveil — The Hidden Village Hub Town (Job Board, Bank, Juice Bar, Twin Shop, Dojo Envoy, Ninja Arc)
+id: 530
+name: Fernveil
+parent: 524
+bgm: Town - Elowen
+map_audio: {bgm: Town - Elowen, bgs: Gossamer Deepwood, bgs_volume: 35}
+field: SILKWOOD
+tone: [-12, -4, -10, 8]
+metadata:
+  Name: Fernveil
+  Outdoor: true
+  ShowArea: true
+  MapPosition: [0, 8, 15]
+  HealingSpot: [530, 18, 17]
+  BattleBack: forest
+  SnapEdges: true
+biome: forest
+raw: data/raw/530.npy
+tileset: 53
+events:
+- type: warp
+  name: Hidden Path to Gossamer Wood W
+  at: [18, 31]
+  to: {map: 524, x: 75, y: 58, dir: left}
+  se: Door exit
+- type: warp
+  name: Hidden Path to Gossamer Wood E
+  at: [19, 31]
+  to: {map: 524, x: 75, y: 58, dir: left}
+  se: Door exit
+- type: warp
+  name: Fernveil Healing Lodge Door
+  at: [18, 15]
+  to: {map: 531, x: 10, y: 14, dir: up}
+  se: Door enter
+- type: sign
+  name: Fernveil Welcome Sign
+  at: [16, 26]
+  post: false
+  text: 'FERNVEIL — THE HIDDEN VILLAGE BENEATH THE LEAVES. South: Gossamer Wood · Center: Healing Lodge & Job Board · North: Elder Fern Shrine · East: Shinobi
+    Academy.'
+- type: sign
+  name: Healing Lodge Sign
+  at: [16, 15]
+  post: false
+  text: FERNVEIL HEALING LODGE — Rest, PC Storage & Elder Suki's Move Reminder.
+- type: event
+  name: Fernveil Job Board
+  at: [13, 18]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("FERNVEIL CEDAR JOB BOARD — {1}", pf_hub_rank))
+
+        pf_hub_board'}
+- type: event
+  name: Board Keeper Hana
+  at: [14, 18]
+  pages:
+  - graphic: {sprite: NPC 09, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Board Keeper Hana: Welcome back to Fernveil, \\\\PN! Your standing: {1}\", pf_hub_rank))\nif pbConfirmMessage(_INTL(\"\
+        Hana: Want to look over today's rescues, outlaws, and deliveries?\"))\n  pf_hub_board\nend"}
+- type: event
+  name: Bank Clerk Old Bram
+  at: [9, 17]
+  pages:
+  - graphic: {sprite: NPC 18, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("Old Bram (Hollow-Oak Bank): Money tucked in our oak stays safe even if your team blacks out on the road."))
+
+        pf_hub_bank'}
+- type: event
+  name: Pip (Fern Press)
+  at: [24, 18]
+  pages:
+  - graphic: {sprite: NPC 05, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("Pip (Fern Press): Three berries, one wooden press, and a tonic your Pokémon won''t forget!"))
+
+        pf_hub_cafe'}
+- type: event
+  name: Shopkeeper Tilo
+  at: [27, 20]
+  pages:
+  - graphic: {sprite: NPC 15, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("Tilo: Welcome to the Twin Canopy Stall!\nMilo: Higher Job Board ranks and more Badges unlock our finest stock!"))
+
+        pf_hub_shop'}
+- type: event
+  name: Shopkeeper Milo
+  at: [28, 20]
+  pages:
+  - graphic: {sprite: NPC 16, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("Tilo: Welcome to the Twin Canopy Stall!\nMilo: Higher Job Board ranks and more Badges unlock our finest stock!"))
+
+        pf_hub_shop'}
+- type: event
+  name: Dojo Envoy Kenji
+  at: [8, 24]
+  pages:
+  - graphic: {sprite: NPC 19, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if defined?(Prismfall::KaitoDojos)\n  Prismfall::KaitoDojos.talk_envoy(530)\nelse\n  pbMessage(_INTL(\"Disciple Kenji: Warden Kaito sends\
+        \ his regards from Ironreach. Keep your stance sharp!\"))\nend"}
+- type: event
+  name: Master Renzo
+  at: [27, 9]
+  pages:
+  - graphic: {sprite: NPC 22, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if defined?(Prismfall::CloneGauntlet) && $player && $player.party && $player.party[0]\n  Prismfall::CloneGauntlet.record(:academy_lead,\
+        \ $player.party[0].species)\n  Prismfall::CloneGauntlet.record(:academy_badges, $player.badge_count)\nend\npbMessage(_INTL(\"Master Renzo: Welcome\
+        \ to Fernveil Academy, \\\\PN. Every shinobi who walks under these ferns starts with three spars—Kai, Nori, and Taro.\"))\npbMessage(_INTL(\"Master\
+        \ Renzo: Remember who led your team onto this ground today. Our illusionists have a habit of testing your memory later.\"))"}
+- type: event
+  name: Genin Kai
+  at: [25, 11]
+  pages:
+  - graphic: {sprite: NPC 07, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("Genin Kai: First step of the Entrance Test! Speed beats steel if you read the wind first."))'}
+- type: event
+  name: Genin Nori
+  at: [27, 11]
+  pages:
+  - graphic: {sprite: NPC 10, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("Genin Nori: Second step! Watch the canopy shadows, not just the ground."))'}
+- type: event
+  name: Genin Taro
+  at: [29, 11]
+  pages:
+  - graphic: {sprite: NPC 14, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("Genin Taro: Third step! Master Renzo says no outsider has cleared all three in one go for five years!"))'}
+- type: event
+  name: Kunoichi Mei
+  at: [23, 10]
+  pages:
+  - graphic: {sprite: NPC 13, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if defined?(Prismfall::CloneGauntlet)\n  Prismfall::CloneGauntlet.record(:partner, \"Kunoichi Mei\", decoys: [\"Genin Kai\", \"Genin Nori\"\
+        , \"Master Renzo\", \"Chief Haru\"])\nend\nif $player && $player.badge_count >= 5\n  pbMessage(_INTL(\"Kunoichi Mei: Directorate timber-scouts have\
+        \ been sniffing near the Briarwick edge. Stay low, stay sharp, and cover my flank when we move!\"))\nelse\n  pbMessage(_INTL(\"Kunoichi Mei: Earn\
+        \ five Badges and come back to this courtyard. I'll have a real canopy mission ready for the two of us.\"))\nend"}
+- type: event
+  name: Illusionist Ren
+  at: [18, 21]
+  pages:
+  - graphic: {sprite: NPC 25, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if $player && $player.badge_count >= 13\n  if defined?(pf_clone_gauntlet) && GameData::TrainerType.exists?(:NINJA_PHANTOM)\n    pf_clone_gauntlet(:fernveil_copy,\
+        \ [:NINJA_PHANTOM, \"Ren\", 0])\n  else\n    pbMessage(_INTL(\"Illusionist Ren: Five shadows, one truth—every copy I cast lies about your own road.\
+        \ Come back when the five-lantern square is lit!\"))\n  end\nelse\n  pbMessage(_INTL(\"Illusionist Ren: Patience, traveller. Four lies and one honest\
+        \ memory take thirteen Badges to read cleanly.\"))\nend"}
+- type: event
+  name: Chief Haru
+  at: [18, 7]
+  pages:
+  - graphic: {sprite: NPC 26, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if !pfm?(:fv_welcomed)\n  pfm_set(:fv_welcomed)\n  pbMessage(_INTL(\"Chief Haru: You read all five leaf-marks without losing the trail.\
+        \ Welcome to Fernveil, the village hidden beneath Gossamer's canopy.\"))\n  pbMessage(_INTL(\"Chief Haru: The Job Board, Hollow-Oak Bank, Fern Press,\
+        \ Twin Stall, and our Healing Lodge are open to you from this hour—and your Flying Pokémon will remember this clearing.\"))\nelsif $player && $player.badge_count\
+        \ >= 17\n  pbMessage(_INTL(\"Chief Haru: Seventeen Badges and a road longer than most lives. Whenever the succession lantern is lit, I will meet\
+        \ you beneath this shrine.\"))\nelse\n  pbMessage(_INTL(\"Chief Haru: Use Fernveil as your home on the road, \\\\PN. Take jobs from Hana, bank your\
+        \ coin with Bram, and stop by Master Renzo's courtyard between Acts.\"))\nend"}

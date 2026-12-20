@@ -279,6 +279,8 @@
 527	0	Lacecliff Walk
 528	0	Marram Down
 529	524	Tessa's Woodland Shrine
+530	524	Fernveil
+531	530	Fernveil - Healing Lodge
 540	0	Thistledown Lea
 541	0	The Grey Saltings
 542	541	The Brinewife's Rest
@@ -487,6 +489,12 @@
 929	0	The Observers' Mesa
 930	0	The Bone-Carters' Camp
 931	926	The Caravan Well
+940	185	Lumen Spire - Service Shafts
+941	207	Elector's Palace - Shelf Archive
+942	634	Wormwood - Crystal Hollow
+943	680	Rootdeep - Chained Chamber
+944	785	Darkglass - Glyph Gallery
+945	841	Gloamwood Verge - Mural Shrine
 951	185	Meridian Spire - Service Lifts
 952	185	Lumen Spire - Plate Vault
 953	343	Lucent Athenaeum - The Glass Court

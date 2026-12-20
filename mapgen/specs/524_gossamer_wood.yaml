@@ -952,3 +952,133 @@ events:
   post: false
   text: TRAIL CLOSED — WARDEN ORDER. Silk-moth broods disturbed on the Gossamer road. Stay clear.
   story: reboot_ch2
+- type: event
+  name: RB Sealed Leaf Scroll
+  at: [44, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if $player && $player.badge_count < 2\n  pbMessage(_INTL(\"A weathered bit of bark is wedged into the hollow. Nothing else seems unusual yet.\"))\n\
+        else\n  found = (1..5).count { |i| pfm?(:\"fv_mark_#{i}\") }\n  if found >= 5\n    pbMessage(_INTL(\"Sealed Leaf Scroll: 'Five marks answered. Follow the\
+        \ eastern hollow past Woodward's path—the brambles part for those who read the leaves.'\"))\n  else\n    pbMessage(_INTL(\"A wax-sealed cedar scroll hangs\
+        \ from a silver-birch twig! Inside, neat brush-strokes read:\"))\n    pbMessage(_INTL(\"'To any traveller carrying two Badges: five leaf-marks are carved\
+        \ into Gossamer Wood's trees. Read all five, and the eastern bramble curtain will open onto Fernveil.'\"))\n    pbMessage(_INTL(\"(Leaf-marks found so far:\
+        \ {1} of 5.)\", found))\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: reboot_fernveil
+- type: event
+  name: RB Hidden Path to Fernveil
+  at: [76, 58]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "found = (1..5).count { |i| pfm?(:\"fv_mark_#{i}\") }\nif ($player && $player.badge_count >= 2 && found >= 5) || pfm?(:fv_welcomed)\n  pbSEPlay(\"\
+        Anim/HealBell\", 80, 115) rescue nil\n  pbMessage(_INTL(\"The dense fern-brambles whisper apart, revealing a lantern-lit footpath beneath the canopy!\"))\n\
+        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 530\n    $game_temp.player_new_x = 18\n    $game_temp.player_new_y = 30\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nelsif $player && $player.badge_count >= 2\n  pbMessage(_INTL(\"A thick curtain of woven ferns seals a narrow east\
+        \ hollow. Five small leaf-notches are scored into the trunk beside it ({1} of 5 marks read in Gossamer Wood).\", found))\nelse\n  pbMessage(_INTL(\"A tangle\
+        \ of thick ferns blocks a narrow gap in the eastern trees.\"))\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: reboot_fernveil
+- type: event
+  name: 'RB Leaf-Mark #1'
+  at: [20, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pfm?(:fv_mark_1)\n  pbMessage(_INTL(\"Leaf-Mark #1 (North-west canopy) — already traced into your notebook.\"))\nelse\n  pfm_set(:fv_mark_1)\n\
+        \  pbSEPlay(\"Mining reveal\", 80, 115) rescue nil\n  found = (1..5).count { |i| pfm?(:\"fv_mark_#{i}\") }\n  pbMessage(_INTL(\"A crisp five-veined leaf is\
+        \ carved beneath the moss! (Leaf-Mark #1 — {1} of 5 found.)\", found))\n  pbMessage(_INTL(\"All five leaf-marks read! A warm rustle drifts from the eastern\
+        \ fern-curtain!\")) if found >= 5\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: reboot_fernveil
+- type: event
+  name: 'RB Leaf-Mark #2'
+  at: [33, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pfm?(:fv_mark_2)\n  pbMessage(_INTL(\"Leaf-Mark #2 (Upper bridle-path) — already traced into your notebook.\"))\nelse\n  pfm_set(:fv_mark_2)\n\
+        \  pbSEPlay(\"Mining reveal\", 80, 115) rescue nil\n  found = (1..5).count { |i| pfm?(:\"fv_mark_#{i}\") }\n  pbMessage(_INTL(\"A crisp five-veined leaf is\
+        \ carved beneath the moss! (Leaf-Mark #2 — {1} of 5 found.)\", found))\n  pbMessage(_INTL(\"All five leaf-marks read! A warm rustle drifts from the eastern\
+        \ fern-curtain!\")) if found >= 5\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: reboot_fernveil
+- type: event
+  name: 'RB Leaf-Mark #3'
+  at: [28, 42]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pfm?(:fv_mark_3)\n  pbMessage(_INTL(\"Leaf-Mark #3 (Central glade) — already traced into your notebook.\"))\nelse\n  pfm_set(:fv_mark_3)\n  pbSEPlay(\"\
+        Mining reveal\", 80, 115) rescue nil\n  found = (1..5).count { |i| pfm?(:\"fv_mark_#{i}\") }\n  pbMessage(_INTL(\"A crisp five-veined leaf is carved beneath\
+        \ the moss! (Leaf-Mark #3 — {1} of 5 found.)\", found))\n  pbMessage(_INTL(\"All five leaf-marks read! A warm rustle drifts from the eastern fern-curtain!\"\
+        )) if found >= 5\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: reboot_fernveil
+- type: event
+  name: 'RB Leaf-Mark #4'
+  at: [23, 58]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pfm?(:fv_mark_4)\n  pbMessage(_INTL(\"Leaf-Mark #4 (Lower fern-hollow) — already traced into your notebook.\"))\nelse\n  pfm_set(:fv_mark_4)\n\
+        \  pbSEPlay(\"Mining reveal\", 80, 115) rescue nil\n  found = (1..5).count { |i| pfm?(:\"fv_mark_#{i}\") }\n  pbMessage(_INTL(\"A crisp five-veined leaf is\
+        \ carved beneath the moss! (Leaf-Mark #4 — {1} of 5 found.)\", found))\n  pbMessage(_INTL(\"All five leaf-marks read! A warm rustle drifts from the eastern\
+        \ fern-curtain!\")) if found >= 5\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: reboot_fernveil
+- type: event
+  name: 'RB Leaf-Mark #5'
+  at: [75, 74]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pfm?(:fv_mark_5)\n  pbMessage(_INTL(\"Leaf-Mark #5 (South-east timberline) — already traced into your notebook.\"))\nelse\n  pfm_set(:fv_mark_5)\n\
+        \  pbSEPlay(\"Mining reveal\", 80, 115) rescue nil\n  found = (1..5).count { |i| pfm?(:\"fv_mark_#{i}\") }\n  pbMessage(_INTL(\"A crisp five-veined leaf is\
+        \ carved beneath the moss! (Leaf-Mark #5 — {1} of 5 found.)\", found))\n  pbMessage(_INTL(\"All five leaf-marks read! A warm rustle drifts from the eastern\
+        \ fern-curtain!\")) if found >= 5\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  story: reboot_fernveil

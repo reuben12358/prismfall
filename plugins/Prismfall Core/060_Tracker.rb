@@ -237,7 +237,7 @@ module Prismfall
 
     def self.menu
       if !tracking? && candidates.empty?
-        pbMessage(_INTL("Nothing lives in the grass here."))
+        pbMessage(_INTL("The brush is still—no wild Pokémon range this ground."))
         return
       end
       list = candidates.sort_by { |c| GameData::Species.get(c[0]).name }
@@ -251,7 +251,7 @@ module Prismfall
         best = data[:best][sp].to_i
         if $player.seen?(sp)
           label = _INTL("{1}  Lv. {2}-{3}", GameData::Species.get(sp).name, lo, hi)
-          label += _INTL("  (best chain {1})", best) if best > 0
+          label += _INTL("  (best {1})", best) if best > 0
           cmds.push(label)
           ids.push(sp)
         else
@@ -262,7 +262,7 @@ module Prismfall
       cmds.push(_INTL("Cancel"))
       ids.push(:cancel)
       loop do
-        i = pbMessage(_INTL("Which Pokemon will you track?"), cmds, cmds.length - 1)
+        i = pbMessage(_INTL("Which Pokémon will you track?"), cmds, cmds.length - 1)
         pick = ids[i]
         return if pick == :cancel
         if pick == :stop
@@ -270,13 +270,13 @@ module Prismfall
           return
         end
         if pick.nil?
-          pbMessage(_INTL("You haven't seen that one yet."))
+          pbMessage(_INTL("You haven't spotted that species in the wild yet."))
           next
         end
         start(pick)
-        pbMessage(_INTL("Somewhere close, the grass stirs...")) if spot && !cave?
-        pbMessage(_INTL("Somewhere close, dust is falling...")) if spot && cave?
-        pbMessage(_INTL("It's quiet here. Try somewhere with more room.")) if !spot
+        pbMessage(_INTL("Close by, a tuft of grass rustles...")) if spot && !cave?
+        pbMessage(_INTL("Close by, loose pebbles shift in the dark...")) if spot && cave?
+        pbMessage(_INTL("Nothing stirs within reach. Step into clearer ground and try again.")) if !spot
         return
       end
     end

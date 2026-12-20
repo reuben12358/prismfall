@@ -1,0 +1,301 @@
+# 941: X3 The Shelf Ledger (Optional Puzzle, Act II, Reward: Ability Capsule)
+id: 941
+name: Elector's Palace - Shelf Archive
+parent: 207
+bgm: Dungeon - Ruins
+map_audio: {bgm: Dungeon - Ruins, bgs: ''}
+metadata: {Name: Shelf Archive, Outdoor: false, ShowArea: true, BattleBack: indoor1, SnapEdges: true}
+biome: interior
+raw: data/raw/941.npy
+tileset: 34
+events:
+- type: warp
+  name: Exit to Mural Gallery
+  at: [11, 17]
+  to: {map: 207, x: 12, y: 9, dir: down}
+  se: Door exit
+- type: sign
+  name: Archive Ledger Plaque
+  at: [14, 15]
+  post: false
+  text: THE SHELF LEDGER (X3) — Pull a lever down to raise its shelves (+1); push it back up to lower them (-1). A shelf at height 3 opens its aisle! Open
+    all five aisles to unlock the Ledger Vault.
+- type: event
+  name: Archive Librarian (Reset)
+  at: [18, 15]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {})\ns = st[:x3] = { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] }\n$game_map.events.each\
+        \ do |eid, ev|\n  if ev.name.to_s =~ /^Shelf Gate (\\d)/\n    idx = $1.to_i - 1\n    $game_self_switches[[941, eid, \"A\"]] = (s[:h][idx] >= 3)\n\
+        \  elsif ev.name.to_s == \"Ledger Vault Door\"\n    $game_self_switches[[941, eid, \"A\"]] = s[:h].all? { |x| x >= 3 }\n  end\nend\n$game_map.need_refresh\
+        \ = true\npbSEPlay(\"PC close\", 80, 100) rescue nil\npbMessage(_INTL(\"Librarian: Every lever back up, and every shelf returned to its starting\
+        \ notch [2, 1, 2, 1, 1].\"))"}
+    graphic: {sprite: NPC 18, dir: left}
+- type: event
+  name: Shelf Gate 1_0
+  at: [4, 11]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {})
+
+        s = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })
+
+        pbMessage(_INTL("Shelf 1 blocks Aisle 1 (height {1}/3 — needs 3 to open).", s[:h][0]))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Shelf Gate 1_1
+  at: [5, 11]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {})
+
+        s = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })
+
+        pbMessage(_INTL("Shelf 1 blocks Aisle 1 (height {1}/3 — needs 3 to open).", s[:h][0]))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Shelf Gate 2_0
+  at: [7, 11]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {})
+
+        s = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })
+
+        pbMessage(_INTL("Shelf 2 blocks Aisle 2 (height {1}/3 — needs 3 to open).", s[:h][1]))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Shelf Gate 2_1
+  at: [8, 11]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {})
+
+        s = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })
+
+        pbMessage(_INTL("Shelf 2 blocks Aisle 2 (height {1}/3 — needs 3 to open).", s[:h][1]))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Shelf Gate 3_0
+  at: [10, 11]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {})
+
+        s = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })
+
+        pbMessage(_INTL("Shelf 3 blocks Aisle 3 (height {1}/3 — needs 3 to open).", s[:h][2]))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Shelf Gate 3_1
+  at: [11, 11]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {})
+
+        s = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })
+
+        pbMessage(_INTL("Shelf 3 blocks Aisle 3 (height {1}/3 — needs 3 to open).", s[:h][2]))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Shelf Gate 4_0
+  at: [13, 11]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {})
+
+        s = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })
+
+        pbMessage(_INTL("Shelf 4 blocks Aisle 4 (height {1}/3 — needs 3 to open).", s[:h][3]))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Shelf Gate 4_1
+  at: [14, 11]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {})
+
+        s = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })
+
+        pbMessage(_INTL("Shelf 4 blocks Aisle 4 (height {1}/3 — needs 3 to open).", s[:h][3]))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Shelf Gate 5_0
+  at: [16, 11]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {})
+
+        s = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })
+
+        pbMessage(_INTL("Shelf 5 blocks Aisle 5 (height {1}/3 — needs 3 to open).", s[:h][4]))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Shelf Gate 5_1
+  at: [17, 11]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'st = ($PokemonGlobal.pf_puzzle ||= {})
+
+        s = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })
+
+        pbMessage(_INTL("Shelf 5 blocks Aisle 5 (height {1}/3 — needs 3 to open).", s[:h][4]))'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Lever A
+  at: [5, 14]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {})\ns = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })\ndown = s[:d][0]\n\
+        delta = down ? -1 : 1\nts = [0,1,3]\nif ts.any? { |k| s[:h][k] + delta < 0 || s[:h][k] + delta > 3 }\n  pbSEPlay(\"Player bump\", 80, 80) rescue\
+        \ nil\n  pbMessage(_INTL(\"Lever A (Shelves 1, 2, 4) jams — one of its shelves is already at its limit! Heights: {1}\", s[:h].inspect))\nelse\n\
+        \  ts.each { |k| s[:h][k] += delta }\n  s[:d][0] = !down\n  pbSEPlay(\"Anim/Switch\", 85, down ? 90 : 115) rescue nil\n$game_map.events.each do\
+        \ |eid, ev|\n  if ev.name.to_s =~ /^Shelf Gate (\\d)/\n    idx = $1.to_i - 1\n    $game_self_switches[[941, eid, \"A\"]] = (s[:h][idx] >= 3)\n \
+        \ elsif ev.name.to_s == \"Ledger Vault Door\"\n    $game_self_switches[[941, eid, \"A\"]] = s[:h].all? { |x| x >= 3 }\n  end\nend\n$game_map.need_refresh\
+        \ = true\n  pbMessage(_INTL(\"Lever A ({1}) {2}! Shelves [1..5] = {3}\", \"Shelves 1, 2, 4\", down ? \"pushed UP (-1)\" : \"pulled DOWN (+1)\",\
+        \ s[:h].inspect))\n  pbMessage(_INTL(\"All five aisles stand open! The Ledger Vault in the north gallery is unlocked!\")) if s[:h].all? { |x| x\
+        \ >= 3 }\nend"}
+    graphic: {sprite: Object ball, dir: down}
+- type: event
+  name: Lever B
+  at: [8, 14]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {})\ns = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })\ndown = s[:d][1]\n\
+        delta = down ? -1 : 1\nts = [1,3]\nif ts.any? { |k| s[:h][k] + delta < 0 || s[:h][k] + delta > 3 }\n  pbSEPlay(\"Player bump\", 80, 80) rescue nil\n\
+        \  pbMessage(_INTL(\"Lever B (Shelves 2, 4) jams — one of its shelves is already at its limit! Heights: {1}\", s[:h].inspect))\nelse\n  ts.each\
+        \ { |k| s[:h][k] += delta }\n  s[:d][1] = !down\n  pbSEPlay(\"Anim/Switch\", 85, down ? 90 : 115) rescue nil\n$game_map.events.each do |eid, ev|\n\
+        \  if ev.name.to_s =~ /^Shelf Gate (\\d)/\n    idx = $1.to_i - 1\n    $game_self_switches[[941, eid, \"A\"]] = (s[:h][idx] >= 3)\n  elsif ev.name.to_s\
+        \ == \"Ledger Vault Door\"\n    $game_self_switches[[941, eid, \"A\"]] = s[:h].all? { |x| x >= 3 }\n  end\nend\n$game_map.need_refresh = true\n\
+        \  pbMessage(_INTL(\"Lever B ({1}) {2}! Shelves [1..5] = {3}\", \"Shelves 2, 4\", down ? \"pushed UP (-1)\" : \"pulled DOWN (+1)\", s[:h].inspect))\n\
+        \  pbMessage(_INTL(\"All five aisles stand open! The Ledger Vault in the north gallery is unlocked!\")) if s[:h].all? { |x| x >= 3 }\nend"}
+    graphic: {sprite: Object ball, dir: down}
+- type: event
+  name: Lever C
+  at: [7, 8]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {})\ns = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })\ndown = s[:d][2]\n\
+        delta = down ? -1 : 1\nts = [2,4]\nif ts.any? { |k| s[:h][k] + delta < 0 || s[:h][k] + delta > 3 }\n  pbSEPlay(\"Player bump\", 80, 80) rescue nil\n\
+        \  pbMessage(_INTL(\"Lever C (Shelves 3, 5 (Aisle 2)) jams — one of its shelves is already at its limit! Heights: {1}\", s[:h].inspect))\nelse\n\
+        \  ts.each { |k| s[:h][k] += delta }\n  s[:d][2] = !down\n  pbSEPlay(\"Anim/Switch\", 85, down ? 90 : 115) rescue nil\n$game_map.events.each do\
+        \ |eid, ev|\n  if ev.name.to_s =~ /^Shelf Gate (\\d)/\n    idx = $1.to_i - 1\n    $game_self_switches[[941, eid, \"A\"]] = (s[:h][idx] >= 3)\n \
+        \ elsif ev.name.to_s == \"Ledger Vault Door\"\n    $game_self_switches[[941, eid, \"A\"]] = s[:h].all? { |x| x >= 3 }\n  end\nend\n$game_map.need_refresh\
+        \ = true\n  pbMessage(_INTL(\"Lever C ({1}) {2}! Shelves [1..5] = {3}\", \"Shelves 3, 5 (Aisle 2)\", down ? \"pushed UP (-1)\" : \"pulled DOWN (+1)\"\
+        , s[:h].inspect))\n  pbMessage(_INTL(\"All five aisles stand open! The Ledger Vault in the north gallery is unlocked!\")) if s[:h].all? { |x| x\
+        \ >= 3 }\nend"}
+    graphic: {sprite: Object ball, dir: down}
+- type: event
+  name: Lever D
+  at: [10, 8]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {})\ns = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })\ndown = s[:d][3]\n\
+        delta = down ? -1 : 1\nts = [1]\nif ts.any? { |k| s[:h][k] + delta < 0 || s[:h][k] + delta > 3 }\n  pbSEPlay(\"Player bump\", 80, 80) rescue nil\n\
+        \  pbMessage(_INTL(\"Lever D (Shelf 2 (Aisle 3)) jams — one of its shelves is already at its limit! Heights: {1}\", s[:h].inspect))\nelse\n  ts.each\
+        \ { |k| s[:h][k] += delta }\n  s[:d][3] = !down\n  pbSEPlay(\"Anim/Switch\", 85, down ? 90 : 115) rescue nil\n$game_map.events.each do |eid, ev|\n\
+        \  if ev.name.to_s =~ /^Shelf Gate (\\d)/\n    idx = $1.to_i - 1\n    $game_self_switches[[941, eid, \"A\"]] = (s[:h][idx] >= 3)\n  elsif ev.name.to_s\
+        \ == \"Ledger Vault Door\"\n    $game_self_switches[[941, eid, \"A\"]] = s[:h].all? { |x| x >= 3 }\n  end\nend\n$game_map.need_refresh = true\n\
+        \  pbMessage(_INTL(\"Lever D ({1}) {2}! Shelves [1..5] = {3}\", \"Shelf 2 (Aisle 3)\", down ? \"pushed UP (-1)\" : \"pulled DOWN (+1)\", s[:h].inspect))\n\
+        \  pbMessage(_INTL(\"All five aisles stand open! The Ledger Vault in the north gallery is unlocked!\")) if s[:h].all? { |x| x >= 3 }\nend"}
+    graphic: {sprite: Object ball, dir: down}
+- type: event
+  name: Lever E
+  at: [8, 7]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {})\ns = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })\ndown = s[:d][4]\n\
+        delta = down ? -1 : 1\nts = [3,4]\nif ts.any? { |k| s[:h][k] + delta < 0 || s[:h][k] + delta > 3 }\n  pbSEPlay(\"Player bump\", 80, 80) rescue nil\n\
+        \  pbMessage(_INTL(\"Lever E (Shelves 4, 5 (Aisle 2)) jams — one of its shelves is already at its limit! Heights: {1}\", s[:h].inspect))\nelse\n\
+        \  ts.each { |k| s[:h][k] += delta }\n  s[:d][4] = !down\n  pbSEPlay(\"Anim/Switch\", 85, down ? 90 : 115) rescue nil\n$game_map.events.each do\
+        \ |eid, ev|\n  if ev.name.to_s =~ /^Shelf Gate (\\d)/\n    idx = $1.to_i - 1\n    $game_self_switches[[941, eid, \"A\"]] = (s[:h][idx] >= 3)\n \
+        \ elsif ev.name.to_s == \"Ledger Vault Door\"\n    $game_self_switches[[941, eid, \"A\"]] = s[:h].all? { |x| x >= 3 }\n  end\nend\n$game_map.need_refresh\
+        \ = true\n  pbMessage(_INTL(\"Lever E ({1}) {2}! Shelves [1..5] = {3}\", \"Shelves 4, 5 (Aisle 2)\", down ? \"pushed UP (-1)\" : \"pulled DOWN (+1)\"\
+        , s[:h].inspect))\n  pbMessage(_INTL(\"All five aisles stand open! The Ledger Vault in the north gallery is unlocked!\")) if s[:h].all? { |x| x\
+        \ >= 3 }\nend"}
+    graphic: {sprite: Object ball, dir: down}
+- type: event
+  name: X3 Ledger Vault (Ability Capsule)
+  at: [11, 3]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {})\ns = (st[:x3] ||= { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] })\nif pfm?(:x3_shelf_ledger_done)\n\
+        \  pbMessage(_INTL(\"The Ledger Vault is empty — you already claimed the Ability Capsule.\"))\nelsif s[:h].all? { |x| x >= 3 }\n  pbSEPlay(\"Mining\
+        \ found all\", 90, 105) rescue nil\n  pbMessage(_INTL(\"All five shelves stand clear! The brass Ledger Vault opens.\"))\n  pbReceiveItem(:ABILITYCAPSULE)\n\
+        \  pfm_set(:x3_shelf_ledger_done)\nelse\n  pbMessage(_INTL(\"The Ledger Vault stays sealed until all five shelves stand at height 3. Current: {1}\"\
+        , s[:h].inspect))\nend"}
+    graphic: {sprite: Object ball, dir: down}

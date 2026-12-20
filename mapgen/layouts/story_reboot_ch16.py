@@ -88,7 +88,7 @@ def underveil():
     return [
         ev('RB Maren (Lantern tiers)', (20, 16), page([]), page(scene, 'MAREN', 'down', cond=CH16), page(HIDE, cond=AT(1))),
         ev('RB Nyx (Lantern tiers)', (22, 16), page([]), page(scene, 'NYX', 'down', cond=CH16), page(HIDE, cond=AT(1))),
-        ev('RB Octave #7 (Moon)', (28, 30), page([]), page(octave, 'OCTAVE_SINGER', 'down', cond=CH16)),
+        ev('RB Octave #7 (Moon)', (28, 30), page([]), page(octave, 'trainer_OCTAVE_SINGER', 'down', cond=CH16)),
     ] + t
 
 
@@ -127,7 +127,6 @@ def underveil_gym():
         S('Prismfall::Trials.complete(:AS_FORGE_REMEMBERS, nil, false) rescue nil'),
         S('pbReceiveItem(:MEGARING) if !$bag.has?(:MEGARING)'),
         IF('Prismfall::Tallies.ignition?', [
-            'WARNING: Eight or more Type Plates have reached Crownhaven. The Bound Jewel is about to fire before you ever reach Gloaming—this is an Earned Game Over.',
             SE('Anim/HyperBeam'), {'wait': 20},
             N('Narration', "A blinding pillar of white-gold energy tears skyward from Crownhaven on the distant horizon—the Crucible fires early!"),
             S('Prismfall.game_over(:GO_RB_CRUCIBLE_EARLY)'),

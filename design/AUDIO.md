@@ -108,7 +108,7 @@ it exists on the channel, or swap for any remix of the named source theme. Stand
 
 | Slot | File (Audio/…) | Target track | Stand-in we have now |
 |---|---|---|---|
-| Wild | `BGM/Battle - Wild.mid` | GlitchxCity - Wild Battle remix (DPPt or BW) ([link](https://www.youtube.com/@GlitchxCity)) (confirm title) | `nmm_lequietriot/mus_vs_wild_sinnoh.mid` |
+| Wild | `BGM/Battle - Wild.mid` | GlitchxCity - Pokémon Red and Blue - Wild Battle Theme (Remix) (2026) ([link](https://www.youtube.com/watch?v=mVPkrTapziE)) ✔ | `nmm_lequietriot/mus_vs_wild_sinnoh.mid` |
 | Trainer | `BGM/Battle - Trainer.mid` | GlitchxCity - Trainer Battle remix ([link](https://www.youtube.com/@GlitchxCity)) (confirm title) | `nmm_lequietriot/mus_vs_trainer_sinnoh.mid` |
 | Rival Kestrel | `BGM/Battle - Kestrel.mid` | GlitchxCity - Rival Battle remix (Silver / Hugh) ([link](https://www.youtube.com/@GlitchxCity)) (confirm title) | `nmm_lequietriot/mus_vs_rival.mid` |
 | Rival Juno | `BGM/Battle - Juno.mid` | GlitchxCity - Hop / Hau / Wally battle remix ([link](https://www.youtube.com/@GlitchxCity)) (confirm title) | `team_aquas_misc/nico/mus_vs_champion_nemona.mid` |

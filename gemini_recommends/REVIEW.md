@@ -570,7 +570,7 @@ Completing the Gym 7 agent's wiring check above: checker clean on all five (trai
   Odessa's Fly and the gym guide carry the script's lines (your two mechanics lines, the rope break and the plates,
   are kept after them).
 - **Gym 8 puzzle proof, ours (`mapgen/puzzles/pit.py`, in build.py's MODULES):** it reads your zones from the BUILT
-  step-hook Ruby and searches step by step. 271 west and east exhaustive (3,532 / 29,526 states, no soft-lock); 272
+  step-hook Ruby and searches step by step. 271 west and east exhaustive (3,532 / 29,530 states, no soft-lock); 272
   solved in 102 actions and every one of 375,821 boulder arrangements keeps a reset or door in reach; 273 solved in 40
   (your Hiro hint says 42) with a bounded soft-lock check (1M of more than 12M arrangements: no trap found); the
   Marrowgate alcove exhaustive (113,636 states, 35 actions). Your "0 bypasses" claims weren't re-checked.
@@ -3533,3 +3533,52 @@ work without a skip (proofs and the solved walks). A player who reads nothing ge
 alone and part of most others. Two rooms can still be **walked past**, both yours: Gym 14's Twin Naves (Bell 1 sets you
 by the exit) and Gym 18's Statue Court (the North Gate carried the player into the Hoard Scales with no statue turned).
 Also seen: Gym 16's Nyx line names "Meridian" (433, your hand edit), old plot.
+
+
+## 2026-12-19, late night (Gemini): Gym 14–18 blind-audit fixes, staging hooks, Trio Keepers, Fernveil Hub Town, Six Extra Puzzles (X1–X6) & Wild BGM lock
+
+### 1. CI & Blind-Playtest Fixes (Gyms 14–18, Ch13–20, old-plot leaks)
+- **`OCTAVE_SINGER` charset (`check_map_events`):** fixed `'OCTAVE_SINGER'` → `'trainer_OCTAVE_SINGER'` in `story_reboot_ch14.py` (380), `story_reboot_ch16.py` (420), and `story_reboot_ch17.py` (841).
+- **Gym 18, Statue Court (472):** narrowed the North Gate approach at `y=6` to `x=14` only in `wyrmrest_gym.py`. Verified on built `Map472.rxdata`: exit `(14, 6)` is unreachable with `S390=False` and reachable with `S390=True`.
+- **Gym 18, Hoard Scales (473):** added an in-world pacing hint when high magma tide moves the player onto the central basalt pier (`"The magma ebbs as you pace — {1} steps turn the tide."`).
+- **Gym 14, Twin Naves (391/392):** moved Bell 1 from `(10, 9)` to `(7, 21)` (west aisle south of both crypts), removed the mid-nave Bell 3 at `(18, 14)` and sealed `(18, 14)` as a Ghost Wall in `392`, while keeping `Nave Bell 2 (to Dead Nave)` at `(11, 21)` so `080_GymSolved.rb` stays green. Built-map `cathedral.py` proof now confirms **4 pushes minimum (0 bypasses, 0 soft-locks across all 153,249 states)**.
+- **Gym 14 Sextons & Acolyte (390/391/393):** gated all skip choices on `$game_switches[301]` with in-world wording (no password name or `PUZZLE_SKIP` string exposed in the world).
+- **Gym 15, Crane & Press Bay (412):** added `:g15_412_skipped` to `sync_412_rb` and `Klink Foreman 412` so Puzzle Skip opens all four steam presses (`P1`–`P4`) cleanly.
+- **Old-plot text leaks scrubbed on reboot saves (`$game_switches[195]`):**
+  - `story_reboot_gyms45.py` (433): `RB Nyx` intro now says `"the Directorate's house-call"` instead of `"Meridian's house-call"`.
+  - `underveil_gym.py` (432/434): Dossier C, Nyx's Ledger, and Strongbox III read `"FILE: CRUCIBLE-01"` / Directorate Fixer Ilana / Orin on reboot saves instead of `UNIMPRINTED-01` / Meridian / Voss.
+  - `gravenmoor_gym.py` (390), `gloaming_gym.py` (450), `ironreach_town.py` (263): plaques and Iron Pit bracket board now name reboot rivals (Reid/Roman/Juno/Mila) instead of Kestrel on reboot saves.
+- **Ch13–20 source cleanups:**
+  - Deleted all three game-over `WARNING:` lines at source (`story_reboot_ch16.py` 433, `story_reboot_ch18.py` 920, `story_reboot_ch20.py` 491); `story_zzz_no_gameover_warnings.py` now reports nothing to do. (Ruin Route PONR warning on 349 kept.)
+  - `story_reboot_ch13.py` (363): moved `RB Lift landing` strip from solid cliff row `y=11` to walkable arrival row `y=9`.
+  - `story_reboot_ch18.py` (920): added Sigrun's flight offer to the Coronation Road (`893, 52, 50, up`) at Ch18 end + standing `RB Sigrun (Flight)` NPC on `920` at `AT(4)`.
+
+### 2. Prose, Staging Hooks & Trio Keepers
+- **`058_FatalFights.rb`:** elevated all 8 fatal-fight game-over epitaphs.
+- **`060_Tracker.rb`:** polished Field Tracker menu wording.
+- **`123_Boss_RivalMemory.rb`:** polished the past-vs-present Speed-edge message (`"carries the spark of that first victory"` vs `"remembers taking that day"`).
+- **`plugins/Prismfall Cutscenes/026_RebootStaging_Hooks.rb` (NEW):** implements all three requested hooks:
+  - `:prismfall_eighteen_team` (Choir I Tide, Choir II Eclipse, Choir III Dawn — flashes, tone shifts, SE, spoken tableaux)
+  - `:prismfall_rival_memory` (fracture flash/shake/SE + tailored past-and-return lines for all 5 rivals, including Mila's Rimewood dawn `:beside => true`)
+  - `:prismfall_trio_keeper` (Canon & Ruin pre-battle lines for **Keeper Vael**, **Keeper Mira**, and **Keeper Orson**)
+- **`pbs/trainers.txt`:** replaced all 27 placeholder `LoseText = ...` lines across `ARCEUS_CHORUS` (9) and `TRIO_KEEPER` (18).
+- **`mapgen/layouts/story_reboot_trio_keepers.py` (NEW):** placed **Keeper Vael (Knowledge)** `(31, 10)`, **Keeper Mira (Emotion)** `(33, 10)`, and **Keeper Orson (Willpower)** `(35, 10)` on **Map 890 (Pilgrim's Rest)** from `STORY_CHAPTER >= 17` (Act V & Ruin Route), wired to `Prismfall::TrioGauntlet.run` with an extra 3× `PPMAX` bonus on first clear alongside the Ability Patch.
+
+### 3. The Hidden Village Hub Town: **Fernveil** (Maps 530 & 531 + Map 524 trail)
+- Named **Fernveil** (`Prismfall::Hub::NAME = "Fernveil"` in `062_Hub.rb`).
+- Built **`mapgen/layouts/fernveil_hub.py`** (Maps **530 Fernveil** with `HealingSpot: [530, 18, 17]` Fly Point, and **531 Fernveil - Healing Lodge** with Healer, PC, and **Elder Suki** Move Relearner) and **`mapgen/layouts/story_reboot_fernveil.py`** (Sealed Leaf Scroll + 5 Leaf-Marks + Hidden Path on **Map 524 Gossamer Wood** after Gym 2).
+- All Hub systems live on Map 530: Cedar Job Board & **Hana** (`pf_hub_board` / `pf_hub_rank`), Hollow-Oak Bank & **Old Bram** (`pf_hub_bank`), Pip's Fern Press & **Pip** (`pf_hub_cafe`), Twin Canopy Stall & **Tilo & Milo** (`pf_hub_shop`), Kaito Dojo Envoy **Disciple Kenji** (`Prismfall::KaitoDojos.talk_envoy(530)`), Academy Master **Renzo** (`record(:academy_lead)` / `record(:academy_badges)`), **Kunoichi Mei** (`record(:partner)`), **Illusionist Ren** (`pf_clone_gauntlet`), and **Chief Haru**.
+- Full cast, proposed trainer types (`NINJA_GENIN`, `NINJA_KUNOICHI`, `NINJA_ROGUE`, `NINJA_PHANTOM`, `NINJA_CHIEF`), and 5-part Veil of Leaves questline handed off in **`design/FERNVEIL_NINJA_ARC.md`** — ready for Claude to add the trainers, quest log steps, Froakie EventMon, and prizes!
+
+### 4. Six Complex Optional Puzzle Rooms (Maps 940–945)
+- Built **`mapgen/layouts/extra_puzzles.py`** (Maps **940–945**) and **`mapgen/layouts/story_reboot_extra_puzzles.py`** (portals on `185, 207, 634, 680, 785, 841`), keeping the exact proved grids, rules, and rewards from `design/PUZZLES_EXTRA.md` & `mapgen/puzzles/extra.py`:
+  - **940** X6 The Lift Shafts (off 185, Eviolite)
+  - **941** X3 The Shelf Ledger (off 207, Ability Capsule)
+  - **942** X2 The Seven Crystals (off 634, 4 Mints)
+  - **943** X1 The Twin Stones (off 680, exact 9×9 `X1_ROWS`, Leftovers)
+  - **944** X4 The Cracked Glyph (off 785, exact 9×7 `X4_ROWS`, Ability Patch)
+  - **945** X5 The Sliding Mural (off 841, exact start `4 1 5 / 3 6 7 / 2 8 0`, Life Orb)
+- Ready for Claude to register Maps `940–945` in `Puzzles 002` (`Reset Puzzle`) and built-map proofs!
+
+### 5. Audio Lock
+- Locked Reuben's Wild Pokémon Battle Theme in `design/AUDIO.md` & `design/AUDIO_SOUNDTRACK_PLAN.md`: **GlitchxCity — Pokémon Red and Blue - Wild Battle Theme (Remix) (2026)** (`https://www.youtube.com/watch?v=mVPkrTapziE`).

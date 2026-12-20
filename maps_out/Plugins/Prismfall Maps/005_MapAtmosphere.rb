@@ -278,6 +278,7 @@ module PrismfallMaps
     527 => [6, 4, -6, 0],   # Lacecliff Walk
     528 => [8, 4, -8, 0],   # Marram Down
     529 => [-26, -8, -24, 20],   # Tessa's Woodland Shrine
+    530 => [-12, -4, -10, 8],   # Fernveil
     540 => [6, 4, -2, 0],   # Thistledown Lea
     541 => [0, 0, 4, 18],   # The Grey Saltings
     544 => [-6, -8, 2, 10],   # Brinecut Mine 1F

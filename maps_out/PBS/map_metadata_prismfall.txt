@@ -1654,6 +1654,23 @@ MapPosition = 0,10,14
 BattleBack = forest
 SnapEdges = true
 #-------------------------------
+[530]   # Fernveil
+Name = Fernveil
+Outdoor = true
+ShowArea = true
+MapPosition = 0,8,15
+HealingSpot = 530,18,17
+BattleBack = forest
+SnapEdges = true
+#-------------------------------
+[531]   # Fernveil - Healing Lodge
+Name = Fernveil Healing Lodge
+Outdoor = false
+ShowArea = false
+MapPosition = 0,8,15
+BattleBack = indoor1
+SnapEdges = true
+#-------------------------------
 [540]   # Thistledown Lea
 Name = Thistledown Lea
 Outdoor = true
@@ -3170,6 +3187,48 @@ ShowArea = true
 Outdoor = true
 MapPosition = 0,14,15
 BattleBack = desert
+#-------------------------------
+[940]   # Lumen Spire - Service Shafts
+Name = Service Shafts
+Outdoor = false
+ShowArea = true
+BattleBack = indoor1
+SnapEdges = true
+#-------------------------------
+[941]   # Elector's Palace - Shelf Archive
+Name = Shelf Archive
+Outdoor = false
+ShowArea = true
+BattleBack = indoor1
+SnapEdges = true
+#-------------------------------
+[942]   # Wormwood - Crystal Hollow
+Name = Crystal Hollow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[943]   # Rootdeep - Chained Chamber
+Name = Chained Chamber
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[944]   # Darkglass - Glyph Gallery
+Name = Glyph Gallery
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[945]   # Gloamwood Verge - Mural Shrine
+Name = Mural Shrine
+Outdoor = false
+ShowArea = true
+BattleBack = indoor1
+SnapEdges = true
 #-------------------------------
 [951]   # Meridian Spire - Service Lifts
 Name = Meridian Spire - Service Lifts

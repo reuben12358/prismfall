@@ -161,7 +161,7 @@
 ### Wild & Trainers (6 tracks)
 | # | Slot | Track | Artist | Style |
 |---:|---|---|---|---|
-| 88 | Battle — Wild Encounter (Early / Mid) | Pokémon Red & Blue — Wild Battle Theme (Remix) | GlitchxCity | Pokémon Remix |
+| 88 | Battle — Wild Encounter (Early / Mid) | Pokémon Red and Blue — Wild Battle Theme (Remix) (2026, [YouTube](https://www.youtube.com/watch?v=mVPkrTapziE)) ✔ | GlitchxCity | Pokémon Remix (Locked — Reuben 2026-12-19) |
 | 89 | Battle — Bleed & Rift Wild Encounter (Late / Antumbra) | Battle! Wild Theta Pokémon | CatchDalgo | Rejuv / CatchDalgo |
 | 90 | Battle — Trainer (Early & Mid — Elowen to Nadir) | Pokémon Diamond & Pearl — Trainer Battle Theme (Remix) | GlitchxCity | Pokémon Remix |
 | 91 | Battle — Trainer (Late / Act III+ — Ashkaar & Antumbra) | Pokémon Legends: Z-A — Battle! Trainer (Remix) | CatchDalgo | Rejuv / CatchDalgo |

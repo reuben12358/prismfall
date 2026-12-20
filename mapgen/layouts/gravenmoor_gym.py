@@ -119,7 +119,7 @@ NAVE_PILLARS = frozenset({
     (8, 7), (8, 8), (8, 11), (8, 12), (8, 13), (8, 14), (8, 17), (8, 18), (8, 19), (8, 22),
     (20, 7), (20, 8), (20, 11), (20, 12), (20, 13), (20, 14), (20, 17), (20, 18), (20, 19), (20, 22),
 })
-NAVE_BELLS = frozenset({(11, 21), (18, 14), (10, 9)})
+NAVE_BELLS = frozenset({(7, 21), (11, 21)})
 NAVE_CRYPT_SOUTH = frozenset({(x, 17) for x in range(9, 20)})   # South Crypt Chasm in 392 (y=17)
 NAVE_CRYPT_NORTH = frozenset({(x, 11) for x in range(9, 20)})   # North Crypt Chasm in 392 (y=11)
 NAVE_CRYPTS = NAVE_CRYPT_SOUTH | NAVE_CRYPT_NORTH
@@ -129,7 +129,7 @@ NAVE_GHOST_WALLS_392 = frozenset(
     {(x, 17) for x in range(3, 8)} | {(x, 17) for x in range(21, 26)}
     | {(x, 11) for x in range(3, 8)} | {(x, 11) for x in range(21, 26)}
     # Central choke in 392 at y=14 leaving ONLY x=13..14 open (blocked at start by Pew 2!)
-    | {(x, 14) for x in (9, 10, 11, 12, 15, 16, 17, 19)}
+    | {(x, 14) for x in (9, 10, 11, 12, 15, 16, 17, 18, 19)}
     # Seal South Exit vestibule in 392 (must return to 391 to leave)
     | {(13, 23), (14, 23), (15, 23)}
 )
@@ -884,22 +884,20 @@ def build_390():
         "Gym Guide: Better still — Ysolde fights a DOUBLE BATTLE! Bring a partner who can cover Shadow Ball and Ghost priority, and use the candlelit Rest Pew in the west cloister whenever you need a heal!",
     ]))
 
-    # Apprentice Sexton (Reset Teach Pew + PUZZLE_SKIP!)
+    # Apprentice Sexton (Reset Teach Pew + S301 in-world unbar)
     sexton_390_ruby = (
         'ev = pfp_ev("Pew_Teach")\n'
-        'ch = pbMessage(_INTL("Cathedral Sexton: Need a hand with the narthex pew?"), [_INTL("Reset the pew"), _INTL("Skip Gate (PUZZLE_SKIP)"), _INTL("I\'m fine")], 3)\n'
+        'opts = [_INTL("Reset the pew"), _INTL("I\'m fine")]\n'
+        f'opts.insert(1, _INTL("Unbar the Nave Arch")) if $game_switches[{S_PUZZLE_SKIP}]\n'
+        'ch = pbMessage(_INTL("Cathedral Sexton: Need a hand with the narthex pew?"), opts, opts.length)\n'
         'if ch == 0\n'
         '  ev.moveto(11, 10) if ev\n'
         '  pbSEPlay("Anim/HealBell", 70, 95) rescue nil\n'
         '  pbMessage(_INTL("Sexton: Back where it belongs. Stand west of it and push it right onto the stone plate."))\n'
-        'elsif ch == 1\n'
-        f'  if $game_switches[{S_PUZZLE_SKIP}]\n'
-        f'    $game_switches[{S_TEACH_DONE}] = true\n'
-        '    $game_map.need_refresh = true\n'
-        '    pbMessage(_INTL("Sexton: Very well — the Nave Arch is unbarred."))\n'
-        '  else\n'
-        '    pbMessage(_INTL("Sexton: Only challengers carrying the PUZZLE_SKIP password may bypass the bell-catch. Just one push east on the pew opens it!"))\n'
-        '  end\n'
+        f'elsif $game_switches[{S_PUZZLE_SKIP}] && ch == 1\n'
+        f'  $game_switches[{S_TEACH_DONE}] = true\n'
+        '  $game_map.need_refresh = true\n'
+        '  pbMessage(_INTL("Sexton: Very well — the Nave Arch is unbarred."))\n'
         'end'
     )
     E.append({
@@ -984,10 +982,11 @@ def build_390():
     # Gym Statue Plaques (solid mn_statue bases at (9,15) & (15,15))
     statue_ruby = (
         'pbMessage(_INTL("GRAVENMOOR GYM — THE HOLLOW CATHEDRAL\\nWarden: YSOLDE ASHGRAVE (Ghost · Double Battle)"))\n'
+        'prev = ($game_switches && $game_switches[195]) ? "Reid, Roman" : "Kestrel Vane"\n'
         'if (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n'
-        '  pbMessage(_INTL("Certified Challengers: Kestrel Vane, " + ($player ? $player.name : "You") + "."))\n'
+        '  pbMessage(_INTL("Certified Challengers: " + prev + ", " + ($player ? $player.name : "You") + "."))\n'
         'else\n'
-        '  pbMessage(_INTL("Certified Challengers: Kestrel Vane."))\n'
+        '  pbMessage(_INTL("Certified Challengers: " + prev + "."))\n'
         'end'
     )
     for sx, lbl in ((9, 'West'), (15, 'East')):
@@ -1187,10 +1186,11 @@ def build_391():
             }],
         })
 
-    # Apprentice Sexton in 391 (Resets all 3 pews + Progressive Hints + PUZZLE_SKIP -> 393!)
+    # Apprentice Sexton in 391 (Resets all 3 pews + Progressive Hints + S301 in-world passage)
     sexton_391_rb = (
-        'ch = pbMessage(_INTL("Nave Sexton: Whatever oak you move here stands fixed in the Dead Nave. Need a hand?"), '
-        '[_INTL("Reset all 3 pews"), _INTL("Ask for a hint"), _INTL("Skip to Crypt (PUZZLE_SKIP)"), _INTL("Keep trying")], 4)\n'
+        'opts = [_INTL("Reset all 3 pews"), _INTL("Ask for a hint"), _INTL("Keep trying")]\n'
+        f'opts.insert(2, _INTL("Ask for passage to the Crypt")) if $game_switches[{S_PUZZLE_SKIP}]\n'
+        'ch = pbMessage(_INTL("Nave Sexton: Whatever oak you move here stands fixed in the Dead Nave. Need a hand?"), opts, opts.length)\n'
         'if ch == 0\n'
         '  homes = {"Pew1L"=>[13,19],"Pew1R"=>[14,19],"Pew2L"=>[13,14],"Pew2R"=>[14,14],"Pew3L"=>[16,12],"Pew3R"=>[17,12]}\n'
         '  homes.each { |nm, (hx, hy)| ev = pfp_ev(nm); ev.moveto(hx, hy) if ev }\n'
@@ -1199,18 +1199,14 @@ def build_391():
         '  pbMessage(_INTL("Nave Sexton: All three pews are back at their marks."))\n'
         'elsif ch == 1\n'
         '  pbMessage(_INTL("Nave Sexton: Push the south pew straight north onto the cracked crypt grate, push the middle pew sideways out of the ghost-wall choke, and slide the northern pew west then north onto the upper grate — then ring the bell!"))\n'
-        'elsif ch == 2\n'
-        f'  if $game_switches[{S_PUZZLE_SKIP}]\n'
-        f'    $game_switches[{S_NAVE_DONE}] = true\n'
-        '    pbFadeOutIn do\n'
-        '      $game_temp.player_new_map_id = 393\n'
-        '      $game_temp.player_new_x = 14\n'
-        '      $game_temp.player_new_y = 22\n'
-        '      $game_temp.player_new_direction = 8\n'
-        '      $scene.transfer_player\n'
-        '    end\n'
-        '  else\n'
-        '    pbMessage(_INTL("Nave Sexton: Only challengers with PUZZLE_SKIP active may bypass the Twin Naves."))\n'
+        f'elsif $game_switches[{S_PUZZLE_SKIP}] && ch == 2\n'
+        f'  $game_switches[{S_NAVE_DONE}] = true\n'
+        '  pbFadeOutIn do\n'
+        '    $game_temp.player_new_map_id = 393\n'
+        '    $game_temp.player_new_x = 14\n'
+        '    $game_temp.player_new_y = 22\n'
+        '    $game_temp.player_new_direction = 8\n'
+        '    $scene.transfer_player\n'
         '  end\n'
         'end'
     )
@@ -1888,10 +1884,11 @@ def build_393():
                   'pages': [{'graphic': {'sprite': 'pf_g14_candle', 'dir': 'left'}, 'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
                              'commands': [{'script': 'pbSEPlay("Anim/HealBell", 45, 140) rescue nil\n$game_screen.start_flash(Color.new(155, 210, 255, 75), 8) if $game_screen'}]}]})
 
-    # Reset Acolyte at (18, 21) (Resets pews + echo + phase, gives clear hints & PUZZLE_SKIP!)
+    # Reset Acolyte at (18, 21) (Resets pews + echo + phase, gives clear hints & S301 in-world unbar)
     acolyte_393_rb = (
-        'ch = pbMessage(_INTL("Crypt Acolyte: Three plates, two phases, and one faithful echo. How may I assist?"), '
-        '[_INTL("Reset Crypt Pews & Echo"), _INTL("Ask for a hint"), _INTL("Skip Gate (PUZZLE_SKIP)"), _INTL("Keep trying")], 4)\n'
+        'opts = [_INTL("Reset Crypt Pews & Echo"), _INTL("Ask for a hint"), _INTL("Keep trying")]\n'
+        f'opts.insert(2, _INTL("Unbar the High Chancel Gate")) if $game_switches[{S_PUZZLE_SKIP}]\n'
+        'ch = pbMessage(_INTL("Crypt Acolyte: Three plates, two phases, and one faithful echo. How may I assist?"), opts, opts.length)\n'
         'if ch == 0\n'
         f'  $game_switches[{S_CRYPT_DEAD}] = false\n'
         '  p1 = pfp_ev("CryptPew1"); p1.moveto(8, 15) if p1\n'
@@ -1903,14 +1900,10 @@ def build_393():
         '  pbMessage(_INTL("Crypt Acolyte: Pews restored, echo cleared, and Living Phase resumed."))\n'
         'elsif ch == 1\n'
         '  pbMessage(_INTL("Crypt Acolyte: In the Living Phase: (1) Push West Pew onto Plate B, (2) Push Center Pew onto the north crack at the center aisle, (3) Ring the east Hand-Bell and walk onto Plate C in <= 12 steps so Morwen\'s echo stays there. Then ring the Sanctum Bell into Dead Phase and cross to Plate A!"))\n'
-        'elsif ch == 2\n'
-        f'  if $game_switches[{S_PUZZLE_SKIP}]\n'
-        f'    $game_switches[{S_CRYPT_DONE}] = true\n'
-        '    $game_map.need_refresh = true\n'
-        '    pbMessage(_INTL("Crypt Acolyte: The High Chancel Gate stands open for you."))\n'
-        '  else\n'
-        '    pbMessage(_INTL("Crypt Acolyte: Only challengers carrying the PUZZLE_SKIP password may unlock the gate directly."))\n'
-        '  end\n'
+        f'elsif $game_switches[{S_PUZZLE_SKIP}] && ch == 2\n'
+        f'  $game_switches[{S_CRYPT_DONE}] = true\n'
+        '  $game_map.need_refresh = true\n'
+        '  pbMessage(_INTL("Crypt Acolyte: The High Chancel Gate stands open for you."))\n'
         'end'
     )
     E.append({

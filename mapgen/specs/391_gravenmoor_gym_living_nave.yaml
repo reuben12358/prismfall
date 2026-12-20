@@ -50,9 +50,7 @@ events:
     commands:
     - {script: "if !$game_temp.instance_variable_get(:@g14_391_synced)\n  $game_temp.instance_variable_set(:@g14_391_synced, true)\nif defined?(PrismfallPuzzles)\
         \ && PrismfallPuzzles.store[:g14_pews]\n  PrismfallPuzzles.store[:g14_pews].each do |nm, (px, py)|\n    ev = pfp_ev(nm)\n    ev.moveto(px, py) if ev && (ev.x\
-        \ != px || ev.y != py)\n  end\nend\n$game_map.need_refresh = true\nend\n"}
-    - {wait: 4}
-    story: fixes
+        \ != px || ev.y != py)\n  end\nend\n$game_map.need_refresh = true\npbWait(0.25)\nend\npbWait(1.0)\n"}
 - type: event
   name: Pew1L
   at: [13, 19]
@@ -121,7 +119,7 @@ events:
     story: ch15
 - type: event
   name: Nave Bell 1 (to Dead Nave)
-  at: [10, 9]
+  at: [7, 21]
   pages:
   - graphic: {sprite: pf_g14_bell, dir: down}
     trigger: action
@@ -150,21 +148,6 @@ events:
         \ = 392\n    $game_temp.player_new_x = $game_player.x\n    $game_temp.player_new_y = $game_player.y\n    $game_temp.player_new_direction = $game_player.direction\n\
         \    $scene.transfer_player(false)\n  end\nend"}
 - type: event
-  name: Nave Bell 3 (to Dead Nave)
-  at: [18, 14]
-  pages:
-  - graphic: {sprite: pf_g14_bell, dir: down}
-    trigger: action
-    move: fixed
-    dir_fix: true
-    commands:
-    - {script: "if defined?(PrismfallPuzzles)\n  h = {}\n  %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R].each do |nm|\n    ev = pfp_ev(nm)\n    h[nm] = [ev.x, ev.y] if\
-        \ ev\n  end\n  PrismfallPuzzles.store[:g14_pews] = h\n  pfp_save(:g14_pews_391, %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R])\nend\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 80) rescue nil\n$game_screen.start_flash(Color.new(165, 180, 255, 145), 14) if $game_screen\n$game_temp.instance_variable_set(:@g14_bell_seen, true)\n\
-        $game_temp.instance_variable_set(:@g14_392_synced, false)\nif defined?(pfp_swap_map)\n  pfp_swap_map(392)\nelse\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
-        \ = 392\n    $game_temp.player_new_x = $game_player.x\n    $game_temp.player_new_y = $game_player.y\n    $game_temp.player_new_direction = $game_player.direction\n\
-        \    $scene.transfer_player(false)\n  end\nend"}
-- type: event
   name: Nave Sexton (Reset/Hint)
   at: [18, 21]
   pages:
@@ -172,15 +155,15 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "ch = pbMessage(_INTL(\"Nave Sexton: Whatever oak you move here stands fixed in the Dead Nave. Need a hand?\"), [_INTL(\"Reset all 3 pews\"), _INTL(\"\
-        Ask for a hint\"), _INTL(\"Skip to Crypt (PUZZLE_SKIP)\"), _INTL(\"Keep trying\")], 4)\nif ch == 0\n  homes = {\"Pew1L\"=>[13,19],\"Pew1R\"=>[14,19],\"Pew2L\"\
-        =>[13,14],\"Pew2R\"=>[14,14],\"Pew3L\"=>[16,12],\"Pew3R\"=>[17,12]}\n  homes.each { |nm, (hx, hy)| ev = pfp_ev(nm); ev.moveto(hx, hy) if ev }\n  PrismfallPuzzles.store[:g14_pews]\
-        \ = homes if defined?(PrismfallPuzzles)\n  pbSEPlay(\"Anim/HealBell\", 75, 100) rescue nil\n  pbMessage(_INTL(\"Nave Sexton: All three pews are back at their\
-        \ marks.\"))\nelsif ch == 1\n  pbMessage(_INTL(\"Nave Sexton: Push the south pew straight north onto the cracked crypt grate, push the middle pew sideways\
-        \ out of the ghost-wall choke, and slide the northern pew west then north onto the upper grate — then ring the bell!\"))\nelsif ch == 2\n  if $game_switches[301]\n\
-        \    $game_switches[370] = true\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 393\n      $game_temp.player_new_x = 14\n      $game_temp.player_new_y\
-        \ = 22\n      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  else\n    pbMessage(_INTL(\"Nave Sexton: Only challengers with\
-        \ PUZZLE_SKIP active may bypass the Twin Naves.\"))\n  end\nend"}
+    - {script: "opts = [_INTL(\"Reset all 3 pews\"), _INTL(\"Ask for a hint\"), _INTL(\"Keep trying\")]\nopts.insert(2, _INTL(\"Ask for passage to the Crypt\")) if\
+        \ $game_switches[301]\nch = pbMessage(_INTL(\"Nave Sexton: Whatever oak you move here stands fixed in the Dead Nave. Need a hand?\"), opts, opts.length)\n\
+        if ch == 0\n  homes = {\"Pew1L\"=>[13,19],\"Pew1R\"=>[14,19],\"Pew2L\"=>[13,14],\"Pew2R\"=>[14,14],\"Pew3L\"=>[16,12],\"Pew3R\"=>[17,12]}\n  homes.each {\
+        \ |nm, (hx, hy)| ev = pfp_ev(nm); ev.moveto(hx, hy) if ev }\n  PrismfallPuzzles.store[:g14_pews] = homes if defined?(PrismfallPuzzles)\n  pbSEPlay(\"Anim/HealBell\"\
+        , 75, 100) rescue nil\n  pbMessage(_INTL(\"Nave Sexton: All three pews are back at their marks.\"))\nelsif ch == 1\n  pbMessage(_INTL(\"Nave Sexton: Push\
+        \ the south pew straight north onto the cracked crypt grate, push the middle pew sideways out of the ghost-wall choke, and slide the northern pew west then\
+        \ north onto the upper grate — then ring the bell!\"))\nelsif $game_switches[301] && ch == 2\n  $game_switches[370] = true\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
+        \ = 393\n    $game_temp.player_new_x = 14\n    $game_temp.player_new_y = 22\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
+        end"}
 - type: trainer
   name: Trainer(2)
   at: [5, 14]

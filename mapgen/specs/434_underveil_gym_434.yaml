@@ -149,19 +149,21 @@ events:
     commands:
     - {script: "pick = $game_variables[966].to_i\nif pick == 1\n  pbMessage(_INTL(\"Nyx's Ledger lies open to a crossed-out entry: \\\"Guard Rotas — Returned.\\\"\
         \ The WEST strongbox (TMs) is unlocked.\"))\nelsif pick == 2\n  pbMessage(_INTL(\"Nyx's Ledger lies open to a crossed-out entry: \\\"Sump Barons' Tithe —\
-        \ Returned.\\\" The CENTER strongbox (Field Seeds) is unlocked.\"))\nelsif pick == 3\n  pbMessage(_INTL(\"Nyx's Ledger lies open to a crossed-out entry: \\\
-        \"UNIMPRINTED-01 — Returned.\\\" The EAST strongbox (Gilded Chain Lore) is unlocked.\"))\nelse\n  pbMessage(_INTL(\"Nyx's velvet-bound Ledger rests under\
-        \ a brass lamp. A neat brass note sits atop the pages:\"))\n  pbMessage(_INTL(\"\\\"Everything has a price, sweetheart. Return ONE of the three dossiers you\
-        \ lifted from my Vault, and its matching strongbox clicks open.\\\"\"))\n  cmd = pbMessage(_INTL(\"Which dossier will you sell back to Nyx? (You may only\
-        \ choose ONE!)\"), [\n    _INTL(\"Guard Rotas (unlocks West TM Strongbox)\"),\n    _INTL(\"Sump Barons' Tithe (unlocks Center Seed Strongbox)\"),\n    _INTL(\"\
-        Your Own File (unlocks East Lore Strongbox)\"),\n    _INTL(\"Step away for now\")\n  ], 4)\n  if cmd == 0\n    pbSEPlay(\"Mining found all\", 85, 100) rescue\
-        \ nil\n    $game_variables[966] = 1\n    pfm_set(:g16_ledger, :rotas) if defined?(pfm_set)\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"You slide\
-        \ the Guard Rotas dossier into the Ledger's brass clasp. A sharp click echoes from the WEST strongbox!\"))\n  elsif cmd == 1\n    pbSEPlay(\"Mining found\
-        \ all\", 85, 100) rescue nil\n    $game_variables[966] = 2\n    pfm_set(:g16_ledger, :tithe) if defined?(pfm_set)\n    $game_map.need_refresh = true\n   \
-        \ pbMessage(_INTL(\"You slide the Sump Barons' Tithe dossier into the Ledger's brass clasp. A sharp click echoes from the CENTER strongbox!\"))\n  elsif cmd\
-        \ == 2\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 3\n    pfm_set(:g16_ledger, :file) if defined?(pfm_set)\n    $game_map.need_refresh\
-        \ = true\n    pbMessage(_INTL(\"You slide your own file — UNIMPRINTED-01 — into the Ledger's brass clasp. A heavy iron latch unlocks in the EAST strongbox!\"\
-        ))\n  end\nend"}
+        \ Returned.\\\" The CENTER strongbox (Field Seeds) is unlocked.\"))\nelsif pick == 3\n  if $game_switches && $game_switches[195]\n    pbMessage(_INTL(\"Nyx's\
+        \ Ledger lies open to a crossed-out entry: \\\"CRUCIBLE-01 — Returned.\\\" The EAST strongbox (Directorate Lore) is unlocked.\"))\n  else\n    pbMessage(_INTL(\"\
+        Nyx's Ledger lies open to a crossed-out entry: \\\"UNIMPRINTED-01 — Returned.\\\" The EAST strongbox (Gilded Chain Lore) is unlocked.\"))\n  end\nelse\n \
+        \ pbMessage(_INTL(\"Nyx's velvet-bound Ledger rests under a brass lamp. A neat brass note sits atop the pages:\"))\n  pbMessage(_INTL(\"\\\"Everything has\
+        \ a price, sweetheart. Return ONE of the three dossiers you lifted from my Vault, and its matching strongbox clicks open.\\\"\"))\n  cmd = pbMessage(_INTL(\"\
+        Which dossier will you sell back to Nyx? (You may only choose ONE!)\"), [\n    _INTL(\"Guard Rotas (unlocks West TM Strongbox)\"),\n    _INTL(\"Sump Barons'\
+        \ Tithe (unlocks Center Seed Strongbox)\"),\n    _INTL(\"Your Own File (unlocks East Lore Strongbox)\"),\n    _INTL(\"Step away for now\")\n  ], 4)\n  if\
+        \ cmd == 0\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 1\n    pfm_set(:g16_ledger, :rotas) if defined?(pfm_set)\n\
+        \    $game_map.need_refresh = true\n    pbMessage(_INTL(\"You slide the Guard Rotas dossier into the Ledger's brass clasp. A sharp click echoes from the WEST\
+        \ strongbox!\"))\n  elsif cmd == 1\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 2\n    pfm_set(:g16_ledger, :tithe)\
+        \ if defined?(pfm_set)\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"You slide the Sump Barons' Tithe dossier into the Ledger's brass clasp. A\
+        \ sharp click echoes from the CENTER strongbox!\"))\n  elsif cmd == 2\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] =\
+        \ 3\n    pfm_set(:g16_ledger, :file) if defined?(pfm_set)\n    $game_map.need_refresh = true\n    if $game_switches && $game_switches[195]\n      pbMessage(_INTL(\"\
+        You slide the Crucible file — CRUCIBLE-01 — into the Ledger's brass clasp. A heavy iron latch unlocks in the EAST strongbox!\"))\n    else\n      pbMessage(_INTL(\"\
+        You slide your own file — UNIMPRINTED-01 — into the Ledger's brass clasp. A heavy iron latch unlocks in the EAST strongbox!\"))\n    end\n  end\nend"}
 - type: event
   name: Nyx's Ledger
   at: [8, 5]
@@ -170,19 +172,21 @@ events:
     commands:
     - {script: "pick = $game_variables[966].to_i\nif pick == 1\n  pbMessage(_INTL(\"Nyx's Ledger lies open to a crossed-out entry: \\\"Guard Rotas — Returned.\\\"\
         \ The WEST strongbox (TMs) is unlocked.\"))\nelsif pick == 2\n  pbMessage(_INTL(\"Nyx's Ledger lies open to a crossed-out entry: \\\"Sump Barons' Tithe —\
-        \ Returned.\\\" The CENTER strongbox (Field Seeds) is unlocked.\"))\nelsif pick == 3\n  pbMessage(_INTL(\"Nyx's Ledger lies open to a crossed-out entry: \\\
-        \"UNIMPRINTED-01 — Returned.\\\" The EAST strongbox (Gilded Chain Lore) is unlocked.\"))\nelse\n  pbMessage(_INTL(\"Nyx's velvet-bound Ledger rests under\
-        \ a brass lamp. A neat brass note sits atop the pages:\"))\n  pbMessage(_INTL(\"\\\"Everything has a price, sweetheart. Return ONE of the three dossiers you\
-        \ lifted from my Vault, and its matching strongbox clicks open.\\\"\"))\n  cmd = pbMessage(_INTL(\"Which dossier will you sell back to Nyx? (You may only\
-        \ choose ONE!)\"), [\n    _INTL(\"Guard Rotas (unlocks West TM Strongbox)\"),\n    _INTL(\"Sump Barons' Tithe (unlocks Center Seed Strongbox)\"),\n    _INTL(\"\
-        Your Own File (unlocks East Lore Strongbox)\"),\n    _INTL(\"Step away for now\")\n  ], 4)\n  if cmd == 0\n    pbSEPlay(\"Mining found all\", 85, 100) rescue\
-        \ nil\n    $game_variables[966] = 1\n    pfm_set(:g16_ledger, :rotas) if defined?(pfm_set)\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"You slide\
-        \ the Guard Rotas dossier into the Ledger's brass clasp. A sharp click echoes from the WEST strongbox!\"))\n  elsif cmd == 1\n    pbSEPlay(\"Mining found\
-        \ all\", 85, 100) rescue nil\n    $game_variables[966] = 2\n    pfm_set(:g16_ledger, :tithe) if defined?(pfm_set)\n    $game_map.need_refresh = true\n   \
-        \ pbMessage(_INTL(\"You slide the Sump Barons' Tithe dossier into the Ledger's brass clasp. A sharp click echoes from the CENTER strongbox!\"))\n  elsif cmd\
-        \ == 2\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 3\n    pfm_set(:g16_ledger, :file) if defined?(pfm_set)\n    $game_map.need_refresh\
-        \ = true\n    pbMessage(_INTL(\"You slide your own file — UNIMPRINTED-01 — into the Ledger's brass clasp. A heavy iron latch unlocks in the EAST strongbox!\"\
-        ))\n  end\nend"}
+        \ Returned.\\\" The CENTER strongbox (Field Seeds) is unlocked.\"))\nelsif pick == 3\n  if $game_switches && $game_switches[195]\n    pbMessage(_INTL(\"Nyx's\
+        \ Ledger lies open to a crossed-out entry: \\\"CRUCIBLE-01 — Returned.\\\" The EAST strongbox (Directorate Lore) is unlocked.\"))\n  else\n    pbMessage(_INTL(\"\
+        Nyx's Ledger lies open to a crossed-out entry: \\\"UNIMPRINTED-01 — Returned.\\\" The EAST strongbox (Gilded Chain Lore) is unlocked.\"))\n  end\nelse\n \
+        \ pbMessage(_INTL(\"Nyx's velvet-bound Ledger rests under a brass lamp. A neat brass note sits atop the pages:\"))\n  pbMessage(_INTL(\"\\\"Everything has\
+        \ a price, sweetheart. Return ONE of the three dossiers you lifted from my Vault, and its matching strongbox clicks open.\\\"\"))\n  cmd = pbMessage(_INTL(\"\
+        Which dossier will you sell back to Nyx? (You may only choose ONE!)\"), [\n    _INTL(\"Guard Rotas (unlocks West TM Strongbox)\"),\n    _INTL(\"Sump Barons'\
+        \ Tithe (unlocks Center Seed Strongbox)\"),\n    _INTL(\"Your Own File (unlocks East Lore Strongbox)\"),\n    _INTL(\"Step away for now\")\n  ], 4)\n  if\
+        \ cmd == 0\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 1\n    pfm_set(:g16_ledger, :rotas) if defined?(pfm_set)\n\
+        \    $game_map.need_refresh = true\n    pbMessage(_INTL(\"You slide the Guard Rotas dossier into the Ledger's brass clasp. A sharp click echoes from the WEST\
+        \ strongbox!\"))\n  elsif cmd == 1\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 2\n    pfm_set(:g16_ledger, :tithe)\
+        \ if defined?(pfm_set)\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"You slide the Sump Barons' Tithe dossier into the Ledger's brass clasp. A\
+        \ sharp click echoes from the CENTER strongbox!\"))\n  elsif cmd == 2\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] =\
+        \ 3\n    pfm_set(:g16_ledger, :file) if defined?(pfm_set)\n    $game_map.need_refresh = true\n    if $game_switches && $game_switches[195]\n      pbMessage(_INTL(\"\
+        You slide the Crucible file — CRUCIBLE-01 — into the Ledger's brass clasp. A heavy iron latch unlocks in the EAST strongbox!\"))\n    else\n      pbMessage(_INTL(\"\
+        You slide your own file — UNIMPRINTED-01 — into the Ledger's brass clasp. A heavy iron latch unlocks in the EAST strongbox!\"))\n    end\n  end\nend"}
 - type: event
   name: Strongbox I (TMs)
   at: [4, 3]
@@ -216,14 +220,20 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_self_switches[[434, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Strongbox III (Gilded Chain Bill of Sale) lies open — a single wax seal marked\
-        \ \\\"VOSS\\\" remains in the corner.\"))\nelsif $game_variables[966].to_i == 3\n  pbSEPlay(\"Mining found all\", 90, 105) rescue nil\n  pbMessage(_INTL(\"\
-        Strongbox III clicks open. Beneath a pouch of New Moon keepsakes lies a folded parchment stamped with Meridian's wax seal:\"))\n  pbMessage(_INTL(\"\\\"BILL\
-        \ OF SALE — THE GILDED CHAIN. Transfer of one Undercity broker's ledger, thirty-nine informant routes, and silent passage beneath Zenith Plate. Counter-signed:\
-        \ NYX CALLOWAY — Buyer: DIRECTOR VOSS.\\\"\"))\n  pbMessage(_INTL(\"Margin note in Nyx's crisp ink: \\\"He paid for Nadir's breathing room with my name. When\
-        \ the Festival comes due, remember who held the chain — and who broke it.\\\"\"))\n  pbReceiveItem(:MAGICALSEED, 2)\n  pbReceiveItem(:BLACKGLASSES, 1)\n \
-        \ pbReceiveItem(:DARKGEM, 2)\n  pbReceiveItem(:DUSKSTONE, 1)\n  pfm_set(:g16_ledger_bill, true) if defined?(pfm_set)\n  $game_self_switches[[434, @event_id,\
-        \ \"A\"]] = true\n  $game_map.need_refresh = true\nelsif $game_variables[966].to_i > 0\n  pbMessage(_INTL(\"Strongbox III (The Gilded Chain) is deadbolted\
-        \ shut. Only your own file (UNIMPRINTED-01) would have opened it.\"))\nelse\n  pbMessage(_INTL(\"Strongbox III — engraved with a broken link. Locked tight.\
-        \ Check Nyx's Ledger desk to strike a bargain.\"))\nend"}
+    - {script: "if $game_self_switches[[434, @event_id, \"A\"]]\n  if $game_switches && $game_switches[195]\n    pbMessage(_INTL(\"Strongbox III (The Silent Conduit)\
+        \ lies open — a single wax seal marked \\\"ORIN\\\" remains in the corner.\"))\n  else\n    pbMessage(_INTL(\"Strongbox III (Gilded Chain Bill of Sale) lies\
+        \ open — a single wax seal marked \\\"VOSS\\\" remains in the corner.\"))\n  end\nelsif $game_variables[966].to_i == 3\n  pbSEPlay(\"Mining found all\", 90,\
+        \ 105) rescue nil\n  if $game_switches && $game_switches[195]\n    pbMessage(_INTL(\"Strongbox III clicks open. Beneath a pouch of New Moon keepsakes lies\
+        \ a folded parchment stamped with the Directorate's wax seal:\"))\n    pbMessage(_INTL(\"\\\"CONTRACT — THE SILENT CONDUIT. Transfer of thirty-nine undercity\
+        \ courier routes beneath Zenith Plate and Crownhaven's Altar Stage. Counter-signed: NYX CALLOWAY — Buyer: DIRECTORATE FIXER ILANA.\\\"\"))\n    pbMessage(_INTL(\"\
+        Margin note in Nyx's crisp ink: \\\"Orin bought Nadir's silence with my routes. When the Festival comes due, remember who held the lantern — and who cut the\
+        \ wick.\\\"\"))\n  else\n    pbMessage(_INTL(\"Strongbox III clicks open. Beneath a pouch of New Moon keepsakes lies a folded parchment stamped with Meridian's\
+        \ wax seal:\"))\n    pbMessage(_INTL(\"\\\"BILL OF SALE — THE GILDED CHAIN. Transfer of one Undercity broker's ledger, thirty-nine informant routes, and silent\
+        \ passage beneath Zenith Plate. Counter-signed: NYX CALLOWAY — Buyer: DIRECTOR VOSS.\\\"\"))\n    pbMessage(_INTL(\"Margin note in Nyx's crisp ink: \\\"He\
+        \ paid for Nadir's breathing room with my name. When the Festival comes due, remember who held the chain — and who broke it.\\\"\"))\n  end\n  pbReceiveItem(:MAGICALSEED,\
+        \ 2)\n  pbReceiveItem(:BLACKGLASSES, 1)\n  pbReceiveItem(:DARKGEM, 2)\n  pbReceiveItem(:DUSKSTONE, 1)\n  pfm_set(:g16_ledger_bill, true) if defined?(pfm_set)\n\
+        \  $game_self_switches[[434, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelsif $game_variables[966].to_i > 0\n  if $game_switches && $game_switches[195]\n\
+        \    pbMessage(_INTL(\"Strongbox III (The Silent Conduit) is deadbolted shut. Only the Crucible file (CRUCIBLE-01) would have opened it.\"))\n  else\n   \
+        \ pbMessage(_INTL(\"Strongbox III (The Gilded Chain) is deadbolted shut. Only your own file (UNIMPRINTED-01) would have opened it.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        Strongbox III — engraved with a broken link. Locked tight. Check Nyx's Ledger desk to strike a bargain.\"))\nend"}
 raw: data/raw/434.npy

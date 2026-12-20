@@ -277,6 +277,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[527] = :BEACH   # Lacecliff Walk
   FieldEffects::MAP_FIELDS[528] = :BEACH   # Marram Down
   FieldEffects::MAP_FIELDS[529] = :SILKWOOD   # Tessa's Woodland Shrine
+  FieldEffects::MAP_FIELDS[530] = :SILKWOOD   # Fernveil
   FieldEffects::MAP_FIELDS[540] = :MEADOW   # Thistledown Lea
   FieldEffects::MAP_FIELDS[541] = :SWAMP   # The Grey Saltings
   FieldEffects::MAP_FIELDS[542] = :NONE   # The Brinewife's Rest
@@ -483,6 +484,9 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[929] = :DESERT   # The Observers' Mesa
   FieldEffects::MAP_FIELDS[930] = :DESERT   # The Bone-Carters' Camp
   FieldEffects::MAP_FIELDS[931] = :DESERT   # The Caravan Well
+  FieldEffects::MAP_FIELDS[942] = :CRYSTAL_CAVERN   # Wormwood - Crystal Hollow
+  FieldEffects::MAP_FIELDS[943] = :CAVE   # Rootdeep - Chained Chamber
+  FieldEffects::MAP_FIELDS[944] = :CAVE   # Darkglass - Glyph Gallery
   FieldEffects::MAP_FIELDS[951] = :NEON_GRID   # Meridian Spire - Service Lifts
   FieldEffects::MAP_FIELDS[952] = :NEON_GRID   # Lumen Spire - Plate Vault
   FieldEffects::MAP_FIELDS[953] = :MINDSCAPE   # Lucent Athenaeum - The Glass Court

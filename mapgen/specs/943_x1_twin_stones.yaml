@@ -1,0 +1,128 @@
+# 943: X1 The Twin Stones (Optional Puzzle, Act III, Exact 9x9 Proved Grid, Reward: Leftovers)
+id: 943
+name: Rootdeep - Chained Chamber
+parent: 680
+bgm: Dungeon - Ruins
+map_audio: {bgm: Dungeon - Ruins, bgs: ''}
+field: CAVE
+metadata: {Name: Chained Chamber, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
+biome: cave
+raw: data/raw/943.npy
+tileset: 34
+events:
+- type: warp
+  name: Exit to Rootdeep
+  at: [8, 16]
+  to: {map: 680, x: 51, y: 32, dir: down}
+  se: Door exit
+- type: sign
+  name: Twin Stones Inscription
+  at: [7, 15]
+  post: false
+  text: THE TWIN STONES (X1) — 'What is bound moves as one, until the world holds one back.' Push Chained Stones A & B onto the two plates to lower the
+    gate. The loose stone moves alone.
+- type: event
+  name: Twin Stones Reset Rune
+  at: [9, 15]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "[[\"Chained Stone A\", 10, 12], [\"Chained Stone B\", 9, 7], [\"Loose Stone L\", 11, 11]].each do |nm, hx, hy|\n  ev = $game_map.events.values.find\
+        \ { |e| e.name == nm }; ev.moveto(hx, hy) if ev\nend\ngd = $game_map.events.values.find { |e| e.name == \"Chained Chamber Gate\" }\n$game_self_switches[[943,\
+        \ gd.id, \"A\"]] = false if gd\n$game_map.need_refresh = true\npbSEPlay(\"Anim/HealBell\", 80, 95) rescue nil\npbMessage(_INTL(\"All three stones\
+        \ return to their carved starting marks.\"))"}
+    graphic: {sprite: Object rock, dir: down}
+- type: event
+  name: Chained Stone A
+  at: [10, 12]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "valid = [[6,8],[6,9],[6,11],[6,12],[7,8],[7,9],[7,10],[7,11],[7,12],[8,7],[8,8],[8,10],[8,11],[8,12],[8,13],[9,7],[9,9],[9,10],[9,12],[10,7],[10,8],[10,9],[10,10],[10,11],[10,12],[11,8],[11,9],[11,10],[11,11],[11,12],[12,7],[12,8],[12,9],[12,10],[12,11],[12,12]]\n\
+        plates = [[7,8],[8,10]]\nea = $game_map.events.values.find { |e| e.name == \"Chained Stone A\" }\neb = $game_map.events.values.find { |e| e.name\
+        \ == \"Chained Stone B\" }\nel = $game_map.events.values.find { |e| e.name == \"Loose Stone L\" }\ndx, dy = {2 => [0,1], 4 => [-1,0], 6 => [1,0],\
+        \ 8 => [0,-1]}[$game_player.direction] || [0,0]\ns = ea; nx = s.x + dx; ny = s.y + dy\nocc = [[eb.x, eb.y], [el.x, el.y]]\nif valid.include?([nx,\
+        \ ny]) && !occ.include?([nx, ny])\n  old_s = [s.x, s.y]; s.moveto(nx, ny)\n  pbSEPlay(\"Strength push\", 80, 100) rescue nil\n  tw = eb; tx = tw.x\
+        \ + dx; ty = tw.y + dy\n  occ2 = [[s.x, s.y], [el.x, el.y], [$game_player.x, $game_player.y], old_s]\n  tw.moveto(tx, ty) if valid.include?([tx,\
+        \ ty]) && !occ2.include?([tx, ty])\n  done = plates.include?([ea.x, ea.y]) && plates.include?([eb.x, eb.y])\n  gd = $game_map.events.values.find\
+        \ { |e| e.name == \"Chained Chamber Gate\" }\n  $game_self_switches[[943, gd.id, \"A\"]] = done if gd\n  $game_map.need_refresh = true\n  if done\n\
+        \    pbSEPlay(\"Mining reveal full\", 90, 100) rescue nil\n    pbMessage(_INTL(\"Both chained stones lock onto the plates! The north gate lowers!\"\
+        ))\n  end\nelse\n  pbSEPlay(\"Player bump\", 75, 80) rescue nil\nend"}
+    graphic: {sprite: Object boulder, dir: down}
+- type: event
+  name: Chained Stone B
+  at: [9, 7]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "valid = [[6,8],[6,9],[6,11],[6,12],[7,8],[7,9],[7,10],[7,11],[7,12],[8,7],[8,8],[8,10],[8,11],[8,12],[8,13],[9,7],[9,9],[9,10],[9,12],[10,7],[10,8],[10,9],[10,10],[10,11],[10,12],[11,8],[11,9],[11,10],[11,11],[11,12],[12,7],[12,8],[12,9],[12,10],[12,11],[12,12]]\n\
+        plates = [[7,8],[8,10]]\nea = $game_map.events.values.find { |e| e.name == \"Chained Stone A\" }\neb = $game_map.events.values.find { |e| e.name\
+        \ == \"Chained Stone B\" }\nel = $game_map.events.values.find { |e| e.name == \"Loose Stone L\" }\ndx, dy = {2 => [0,1], 4 => [-1,0], 6 => [1,0],\
+        \ 8 => [0,-1]}[$game_player.direction] || [0,0]\ns = eb; nx = s.x + dx; ny = s.y + dy\nocc = [[ea.x, ea.y], [el.x, el.y]]\nif valid.include?([nx,\
+        \ ny]) && !occ.include?([nx, ny])\n  old_s = [s.x, s.y]; s.moveto(nx, ny)\n  pbSEPlay(\"Strength push\", 80, 100) rescue nil\n  tw = ea; tx = tw.x\
+        \ + dx; ty = tw.y + dy\n  occ2 = [[s.x, s.y], [el.x, el.y], [$game_player.x, $game_player.y], old_s]\n  tw.moveto(tx, ty) if valid.include?([tx,\
+        \ ty]) && !occ2.include?([tx, ty])\n  done = plates.include?([ea.x, ea.y]) && plates.include?([eb.x, eb.y])\n  gd = $game_map.events.values.find\
+        \ { |e| e.name == \"Chained Chamber Gate\" }\n  $game_self_switches[[943, gd.id, \"A\"]] = done if gd\n  $game_map.need_refresh = true\n  if done\n\
+        \    pbSEPlay(\"Mining reveal full\", 90, 100) rescue nil\n    pbMessage(_INTL(\"Both chained stones lock onto the plates! The north gate lowers!\"\
+        ))\n  end\nelse\n  pbSEPlay(\"Player bump\", 75, 80) rescue nil\nend"}
+    graphic: {sprite: Object boulder, dir: down}
+- type: event
+  name: Loose Stone L
+  at: [11, 11]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "valid = [[6,8],[6,9],[6,11],[6,12],[7,8],[7,9],[7,10],[7,11],[7,12],[8,7],[8,8],[8,10],[8,11],[8,12],[8,13],[9,7],[9,9],[9,10],[9,12],[10,7],[10,8],[10,9],[10,10],[10,11],[10,12],[11,8],[11,9],[11,10],[11,11],[11,12],[12,7],[12,8],[12,9],[12,10],[12,11],[12,12]]\n\
+        plates = [[7,8],[8,10]]\nea = $game_map.events.values.find { |e| e.name == \"Chained Stone A\" }\neb = $game_map.events.values.find { |e| e.name\
+        \ == \"Chained Stone B\" }\nel = $game_map.events.values.find { |e| e.name == \"Loose Stone L\" }\ndx, dy = {2 => [0,1], 4 => [-1,0], 6 => [1,0],\
+        \ 8 => [0,-1]}[$game_player.direction] || [0,0]\ns = el; nx = s.x + dx; ny = s.y + dy\nocc = [[ea.x, ea.y], [eb.x, eb.y]]\nif valid.include?([nx,\
+        \ ny]) && !occ.include?([nx, ny])\n  old_s = [s.x, s.y]; s.moveto(nx, ny)\n  pbSEPlay(\"Strength push\", 80, 100) rescue nil\n  done = plates.include?([ea.x,\
+        \ ea.y]) && plates.include?([eb.x, eb.y])\n  gd = $game_map.events.values.find { |e| e.name == \"Chained Chamber Gate\" }\n  $game_self_switches[[943,\
+        \ gd.id, \"A\"]] = done if gd\n  $game_map.need_refresh = true\n  if done\n    pbSEPlay(\"Mining reveal full\", 90, 100) rescue nil\n    pbMessage(_INTL(\"\
+        Both chained stones lock onto the plates! The north gate lowers!\"))\n  end\nelse\n  pbSEPlay(\"Player bump\", 75, 80) rescue nil\nend"}
+    graphic: {sprite: Object rock, dir: down}
+- type: event
+  name: Chained Chamber Gate
+  at: [10, 6]
+  pages:
+  - graphic: {sprite: Object boulder, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("The stone gate holds until BOTH Chained Stones A and B rest on the two floor plates."))}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: X1 Chamber Chest (Leftovers)
+  at: [10, 5]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "if pfm?(:x1_twin_stones_done)\n  pbMessage(_INTL(\"The ancient alcove is empty — you already claimed the Leftovers.\"))\nelse\n  pbSEPlay(\"\
+        Mining found all\", 90, 105) rescue nil\n  pbReceiveItem(:LEFTOVERS)\n  pfm_set(:x1_twin_stones_done)\nend"}
+    graphic: {sprite: Object ball, dir: down}
+- type: event
+  name: Twin Plate 1
+  at: [7, 8]
+  pages:
+  - trigger: touch
+    move: fixed
+    commands:
+    - {script: ''}
+    through: true
+- type: event
+  name: Twin Plate 2
+  at: [8, 10]
+  pages:
+  - trigger: touch
+    move: fixed
+    commands:
+    - {script: ''}
+    through: true

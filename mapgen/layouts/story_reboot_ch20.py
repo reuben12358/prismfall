@@ -70,8 +70,7 @@ def canon():
         P('ORIN', 'neutral', "Congratulations, Champion \\PN. You survived every trial I set in your path—and proved your heart on every road."),
         P('ORIN', 'happy', "Before we raise a single Poké Ball, hear me once without masks."),
         P('ORIN', 'happy', "Take the Champion's seat beside me. Let us bind the Jewel together—no more dead tides, no more freezing winters, no more wars."),
-        "WARNING: Accepting Director Orin Vey's Gilded Seat ends your journey in a gilded cage under the Bound Jewel (Earned Game Over)!",
-        CH(["Refuse Orin's seat — fight for Velmora's Open Sky", "Accept Director Orin's Gilded Seat"],
+        CH(["Refuse Orin's seat — fight for Velmora's Open Sky", "Accept Director Orin Vey's Gilded Seat"],
            [[S('pf_choose(:ch20_seat, :refuse)')],
             [S('pf_choose(:ch20_seat, :accept)'), S('Prismfall.game_over(:GO_RB_GILDED_SEAT)')]], cancel=0),
     ])]

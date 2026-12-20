@@ -37,21 +37,21 @@ module Prismfall
 
     GAME_OVERS = {
       :GO_RB_CRUCIBLE_HOLDS => { :title => "The Crucible Holds",
-        :epitaph => "Orin's team stood and yours did not. The Crucible closed over the last Plate, and Velmora's weather has kept office hours ever since." },
+        :epitaph => "Orin's line held where yours broke. The clamps closed over the last Plate, and Velmora's tides have kept office hours ever since." },
       :GO_RB_GATES_SHUT => { :title => "The Gates Stay Shut",
-        :epitaph => "Hollis held the Eighteen Gates. The Festival went on behind them without you, and so did everything it was hiding." },
+        :epitaph => "Hollis kept the Eighteen Gates. Behind the iron, the Festival went on to polite applause—and so did everything beneath the floor." },
       :GO_RB_SANDS_RISE => { :title => "The Sands Rise",
-        :epitaph => "Groudon was not stopped under the sands. By morning the dunes had no roads on them, and by the week's end no wells." },
+        :epitaph => "Groudon was not answered under Darkglass. By morning the dunes had swallowed every mile-post, and by week's end every well." },
       :GO_RB_TIDE_TAKES => { :title => "The Tide Takes Its Due",
-        :epitaph => "Kyogre was not stopped off Isenmar. The harbour bells rang once, under water." },
+        :epitaph => "Kyogre was not answered off Isenmar. The harbour bells of Rimeholt rang once, thirty fathoms down." },
       :GO_RB_ENGINE_RUNS => { :title => "The Engine Runs",
-        :epitaph => "Zekrom was not stopped in the Engine. The city's lights have not gone out since, and nobody has slept." },
+        :epitaph => "Zekrom was not answered in the Engine. Every lamp in Zenith still burns white at midnight, and nobody has slept since." },
       :GO_RB_DEPTHS_OPEN => { :title => "The Depths Open",
-        :epitaph => "Giratina was not stopped in the depths. The lanterns of the undercity burn the wrong way up now." },
+        :epitaph => "Giratina was not answered beneath the Barrow. The lanterns of Gravenmoor burn upside down now, and no shadow keeps its owner." },
       :GO_RB_WYRMREST_BURNS => { :title => "Wyrmrest Burns",
-        :epitaph => "Reshiram was not stopped over Wyrmrest. The snow on the Wyrmspine melted in a night, and the river below it boiled." },
+        :epitaph => "Reshiram was not answered over the Caldera. The snow on the Wyrmspine vanished in a single breath, and the river below it ran as steam." },
       :GO_RB_FOUND_WANTING => { :title => "Found Wanting",
-        :epitaph => "Eighteen judges, and not one of them spoke for you. Arceus took the Plates back, and the sky it left was very quiet." }
+        :epitaph => "Eighteen facets looked down and found no answer. Arceus drew the Plates back into the vault of heaven, and left Velmora a very quiet sky." }
     }
 
     class << self

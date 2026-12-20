@@ -26,9 +26,7 @@ events:
         \  covered = {}\n  pews.each_value { |xy| covered[xy] = true }\n  $game_map.events.each_value do |ev|\n    if ev.name.start_with?(\"CryptPit_\")\n      $game_self_switches[[392,\
         \ ev.id, \"A\"]] = covered[[ev.x, ev.y]] ? true : false\n    elsif pews.key?(ev.name)\n      px, py = pews[ev.name]\n      on_pit = (py == 17 || py == 11)\
         \ && (px >= 9 && px <= 19)\n      if on_pit\n        $game_self_switches[[392, ev.id, \"A\"]] = true\n        ev.moveto(0, 1)\n      else\n        $game_self_switches[[392,\
-        \ ev.id, \"A\"]] = false\n        ev.moveto(px, py)\n      end\n    end\n  end\n  $game_map.need_refresh = true\nend\n"}
-    - {wait: 4}
-    story: fixes
+        \ ev.id, \"A\"]] = false\n        ev.moveto(px, py)\n      end\n    end\n  end\n  $game_map.need_refresh = true\nend\npbWait(0.75)"}
 - type: event
   name: Door to Requiem Crypt (393)
   at: [14, 5]
@@ -824,6 +822,20 @@ events:
 
         $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
+  name: GhostWall_18_14
+  at: [18, 14]
+  pages:
+  - graphic: {sprite: pf_g14_ghostwall, dir: down}
+    trigger: action
+    move: fixed
+    dir_fix: true
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
+- type: event
   name: GhostWall_19_14
   at: [19, 14]
   pages:
@@ -979,7 +991,7 @@ events:
         $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: Nave Bell 1 (to Living Nave)
-  at: [10, 9]
+  at: [7, 21]
   pages:
   - graphic: {sprite: pf_g14_bell, dir: left}
     trigger: action
@@ -992,18 +1004,6 @@ events:
 - type: event
   name: Nave Bell 2 (to Living Nave)
   at: [11, 21]
-  pages:
-  - graphic: {sprite: pf_g14_bell, dir: left}
-    trigger: action
-    move: fixed
-    dir_fix: true
-    commands:
-    - {script: "pbSEPlay(\"Anim/HealBell\", 85, 110) rescue nil\n$game_temp.instance_variable_set(:@g14_391_synced, false)\nif defined?(pfp_swap_map)\n  pfp_swap_map(391)\n\
-        else\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 391\n    $game_temp.player_new_x = $game_player.x\n    $game_temp.player_new_y = $game_player.y\n\
-        \    $game_temp.player_new_direction = $game_player.direction\n    $scene.transfer_player(false)\n  end\nend"}
-- type: event
-  name: Nave Bell 3 (to Living Nave)
-  at: [18, 14]
   pages:
   - graphic: {sprite: pf_g14_bell, dir: left}
     trigger: action

@@ -746,8 +746,7 @@ events:
     - '\pf[LARCH,happy,,Professor Larch]Larch: There you are. Odessa said you''d be "along when you''re along".'
     - 'Larch: She was right, which she''ll be insufferable about.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: You''ll want to know what I''ve been doing. Hiding, mostly, and reading my own papers back to myself on the screens
-      down here.'
-    - '\pf[LARCH,neutral,,Professor Larch]Larch: They''ve cut it to pieces. I sound like a lunatic. I sound like a lunatic with excellent posture.'
+      down here. They''ve cut it to pieces. I sound like a lunatic. I sound like a lunatic with excellent posture.'
     - '\pf[LARCH,sad,,Professor Larch]Larch: One thing. Before anybody else gets to you, and they will try.'
     - 'Larch: If anyone from Meridian ever offers to "check you over", a Fellowship medical, a scan, a nice doctor with warm hands...'
     - 'Larch: no. Never, ever let them examine you.'
@@ -2069,7 +2068,7 @@ events:
   story: reboot_ch13
 - type: event
   name: RB Lift landing 1
-  at: [23, 11]
+  at: [23, 9]
   pages:
   - commands: []
     trigger: action
@@ -2100,7 +2099,7 @@ events:
   story: reboot_ch13
 - type: event
   name: RB Lift landing 2
-  at: [24, 11]
+  at: [24, 9]
   pages:
   - commands: []
     trigger: action
@@ -2131,7 +2130,7 @@ events:
   story: reboot_ch13
 - type: event
   name: RB Lift landing 3
-  at: [25, 11]
+  at: [25, 9]
   pages:
   - commands: []
     trigger: action

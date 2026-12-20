@@ -283,6 +283,8 @@ module PrismfallMaps
     527 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 50, :rain => true },   # Lacecliff Walk
     528 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 45, :rain => true },   # Marram Down
     529 => { :bgm => "Route - Elowen", :bgs => "Gossamer Deepwood", :bgs_volume => 55, :rain => true },   # Tessa's Woodland Shrine
+    530 => { :bgm => "Town - Elowen", :bgs => "Gossamer Deepwood", :bgs_volume => 35, :rain => true },   # Fernveil
+    531 => { :bgm => "Town - Elowen", :bgs => "" },   # Fernveil - Healing Lodge
     540 => { :bgm => "Route - Elowen", :bgs => "" },   # Thistledown Lea
     541 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 55, :rain => true },   # The Grey Saltings
     542 => { :bgm => "Town - Elowen", :bgs => "" },   # The Brinewife's Rest
@@ -491,6 +493,12 @@ module PrismfallMaps
     929 => { :bgm => "War - March", :bgs => "War - Distant Battle", :bgs_volume => 55, :rain => true },   # The Observers' Mesa
     930 => { :bgm => "Route - Ossaria", :bgs => "War - Distant Battle", :bgs_volume => 40, :rain => true },   # The Bone-Carters' Camp
     931 => { :bgm => "Route - Ossaria", :bgs => "" },   # The Caravan Well
+    940 => { :bgm => "Dungeon - Deep", :bgs => "" },   # Lumen Spire - Service Shafts
+    941 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Elector's Palace - Shelf Archive
+    942 => { :bgm => "Dungeon - Cave", :bgs => "" },   # Wormwood - Crystal Hollow
+    943 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Rootdeep - Chained Chamber
+    944 => { :bgm => "Dungeon - Deep", :bgs => "" },   # Darkglass - Glyph Gallery
+    945 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Gloamwood Verge - Mural Shrine
     951 => { :bgm => "Route - Nadir", :bgs => "Machinery - Zenith", :bgs_volume => 65 },   # Meridian Spire - Service Lifts
     952 => { :bgm => "Mood - Tension", :bgs => "Glassfall Bleed", :bgs_volume => 55 },   # Lumen Spire - Plate Vault
     953 => { :bgm => "Theme - Accord", :bgs => "" },   # Lucent Athenaeum - The Glass Court

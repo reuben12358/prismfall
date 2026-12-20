@@ -1851,7 +1851,7 @@ events:
           - '\pf[ORIN,happy]Director Orin: Before we raise a single Poké Ball, hear me once without masks.'
           - '\pf[ORIN,happy]Director Orin: Take the Champion''s seat beside me. Let us bind the Jewel together—no more dead tides, no more freezing winters, no more
             wars.'
-          - choices: [Refuse Orin's seat — fight for Velmora's Open Sky, Accept Director Orin's Gilded Seat]
+          - choices: [Refuse Orin's seat — fight for Velmora's Open Sky, Accept Director Orin Vey's Gilded Seat]
             branches:
             - - {script: 'pf_choose(:ch20_seat, :refuse)'}
             - - {script: 'pf_choose(:ch20_seat, :accept)'}

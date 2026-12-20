@@ -1389,17 +1389,17 @@ def build_472():
     m.box(3, 3, 25, 23, FLOOR, 'w')
     m.box(5, 7, 23, 22, FLOOR, '.')           # Main Statue Court Floor
     m.box(13, 22, 15, 24, FLOOR, '.')         # South 3-wide Return -> 471!
-    m.box(13, 3, 15, 7, FLOOR, '.')           # North Gate Approach -> 473!
+    m.box(14, 3, 14, 7, FLOOR, '.')           # North Gate Approach (1-wide so gate at 14,7 seals exit 14,6!)
     m.box(13, 12, 15, 14, FLOOR, '.')         # Central Altar Pedestal Zone
 
     m.plan_cliffs(rows=4)
 
     m.floor_zone(5, 7, 23, 22, 'obsidian')
     m.floor_zone(10, 10, 18, 17, 'slate')     # Central Chained Ring Floor
-    m.floor_zone(13, 6, 15, 7, 'ash')
+    m.floor_zone(14, 6, 14, 7, 'ash')
     m.inlay_box(9, 9, 19, 18)
     m.add_rug('R', 13, 19, 15, 24, medallion=False)
-    m.add_rug('R', 13, 6, 15, 9, medallion=False)
+    m.add_rug('R', 13, 7, 15, 9, medallion=False)
 
     # Central Dragon Altar Fire-Ring (`wr_firering` at (14, 13)) + Glowing Crossed Chain Floor Inlays!
     m.late.append((1, 14, 13, T_FIRERING))
@@ -1663,7 +1663,7 @@ def build_473():
         '        $game_player.moveto(11, 15)\n'
         '        @pf_t3_last = [11, 15]\n'
         '      elsif phase == 1 && (py == 15 || py == 16) && (px == 18 || px == 20)\n'
-        '        pbMessage(_INTL("High magma tide! You step onto the central basalt pier!"))\n'
+        '        pbMessage(_INTL("High magma tide! You step onto the central basalt pier! The magma ebbs as you pace — {1} steps turn the tide.", win))\n'
         '        $game_player.moveto(19, 15)\n'
         '        @pf_t3_last = [19, 15]\n'
         '      end\n'

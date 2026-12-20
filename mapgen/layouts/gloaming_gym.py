@@ -811,8 +811,13 @@ def build_450():
     ]))
 
     # Gym Statues (solid bases (9,15) and (15,15) -> 0 over_trigger!)
-    E.append(_sign('Gym Statue West', (9, 15),
-                   "GLOAMING GYM 17 — STORYBOOK CLOISTER. Warden: Celestine Aubade (Fairy). Certified Challengers: Kestrel, Juno."))
+    E.append({
+        'type': 'event', 'name': 'Gym Statue West', 'at': [9, 15],
+        'pages': [{'trigger': 'action', 'commands': [{'script': (
+            'prev = ($game_switches && $game_switches[195]) ? "Juno, Mila" : "Kestrel, Juno"\n'
+            'pbMessage(_INTL("GLOAMING GYM 17 — STORYBOOK CLOISTER. Warden: Celestine Aubade (Fairy). Certified Challengers: " + prev + "."))'
+        )}]}],
+    })
     E.append(_sign('Gym Statue East', (15, 15),
                    "CLOISTER RULE — 'None who speak within these walls may utter a falsehood. Mind what they leave unsaid.'"))
 
