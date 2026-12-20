@@ -1432,6 +1432,43 @@ end
 check("Reset Puzzle is in the pause menu on a map with a registered room, and only there (#{pr[:rooms]} rooms)",
       pr[:menu] && pr[:here] && pr[:none], pr.inspect)
 
+# ---- 2026-12-20: the six optional rooms (Gemini's 940-945) are registered for Reset Puzzle; the reset puts each
+# room's state back as its own terminal does (mapgen/puzzles/extra.py RUBY), gates and seals shut.
+xr = begin
+  gm0 = $game_map; ss0 = $game_self_switches; pg0 = $PokemonGlobal.instance_variable_get(:@pf_puzzle)
+  if !defined?(PrismfallPuzzles) || !PrismfallPuzzles::ROOMS[:x6]
+    %w[001_Puzzles_Core.rb 002_Puzzles_Rooms.rb].each { |f| load File.join(__dir__, "..", "..", "plugins", "Prismfall Puzzles", f) } if !defined?(PrismfallPuzzles)
+    load File.join(__dir__, "..", "..", "maps_out", "Plugins", "Prismfall Maps", "007_PuzzleRooms.rb")
+  end
+  $PokemonGlobal.class.send(:attr_accessor, :pf_puzzle) if !$PokemonGlobal.respond_to?(:pf_puzzle)
+  fake_ev = Struct.new(:name)
+  out = {}
+  { :x6 => [940, []], :x3 => [941, ["Shelf Gate 2_0", "Shelf Gate 2_n0", "Lever C"]],
+    :x2 => [942, ["Blue Gate g1_15", "Green Gate g2_5", "Crystal Seal", "Crystal 4"]], :x1 => [943, ["Chained Chamber Gate"]],
+    :x4 => [944, ["Cracked_7_6", "Cracked_12_10"]], :x5 => [945, []] }.each do |id, (mid, names)|
+    r = PrismfallPuzzles::ROOMS[id]
+    evs = {}; names.each_with_index { |n, i| evs[i + 1] = fake_ev.new(n) }
+    $game_map = Struct.new(:map_id, :events, :need_refresh).new(mid, evs, false)
+    $game_self_switches = {}
+    evs.each_key { |eid| $game_self_switches[[mid, eid, "A"]] = true }
+    $PokemonGlobal.pf_puzzle = { id => :scrambled }
+    r[:reset][:proc].call
+    st = $PokemonGlobal.pf_puzzle[id]
+    opened = evs.select { |eid, e| $game_self_switches[[mid, eid, "A"]] && !e.name.start_with?("Lever", "Crystal 4") }.map { |_i, e| e.name }
+    out[id] = [r[:map] == mid, PrismfallPuzzles.rooms_here.include?(id), st, opened]
+  end
+  out
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message} #{e.backtrace.first}" }
+ensure
+  $game_map = gm0; $game_self_switches = ss0; $PokemonGlobal.instance_variable_set(:@pf_puzzle, pg0)
+end
+want = { :x6 => [true, false, true, true], :x3 => { :h => [2, 1, 2, 1, 1], :d => [false] * 5 }, :x2 => [1, 0, 0, 0, 2, 1, 2],
+         :x1 => :scrambled, :x4 => {}, :x5 => [4, 1, 5, 3, 6, 7, 2, 8, 0] }
+check("the six optional rooms (940-945) are on Reset Puzzle: each reset is its terminal's start state, every gate, " \
+      "seal and cracked tile shut again", !xr[:err] && want.all? { |id, w| xr[id] && xr[id][0] && xr[id][1] && xr[id][2] == w && xr[id][3].empty? },
+      xr.inspect[0, 500])
+
 # ---- 2026-12-20: no puzzle skips at all (Reuben: "we want people to experience our puzzles, no matter how bullshit
 # they are"). The password is refused (above); an old save loses it; every skip choice leaves its menu, and the menu
 # still answers with the index its event expects.

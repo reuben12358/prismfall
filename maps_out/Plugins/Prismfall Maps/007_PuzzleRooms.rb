@@ -556,4 +556,75 @@ if defined?(PrismfallPuzzles)
     :solved => { :switches => { 391 => true } },
     :hints => ["Balance Scale Pan A and Scale Pan B to the exact target tonnage carved on Sigrun's lintel.", "Use the smaller ingot weights to offset the heavy dragon-gold bars across both pans.", "Match both pans to the exact required sum to drop the final basalt bridge into Sigrun's Dragon's Den."],
   })
+  PrismfallPuzzles.room(:x6, {
+    :name => "the Lift Shafts",
+    :map => 940,
+    :start => [10, 23, 8],
+    :reset => {  },
+    :home => false,
+  })
+  PrismfallPuzzles.room(:x3, {
+    :name => "the Shelf Ledger",
+    :map => 941,
+    :start => [11, 16, 8],
+    :reset => {  },
+    :home => false,
+  })
+  PrismfallPuzzles.room(:x2, {
+    :name => "the Seven Crystals",
+    :map => 942,
+    :start => [11, 18, 8],
+    :reset => {  },
+    :home => false,
+  })
+  PrismfallPuzzles.room(:x1, {
+    :name => "the Twin Stones",
+    :map => 943,
+    :start => [8, 15, 8],
+    :reset => {  },
+    :home => ["Chained Stone", "Loose Stone"],
+  })
+  PrismfallPuzzles.room(:x4, {
+    :name => "the Cracked Glyph",
+    :map => 944,
+    :start => [12, 12, 8],
+    :reset => {  },
+    :home => false,
+  })
+  PrismfallPuzzles.room(:x5, {
+    :name => "the Sliding Mural",
+    :map => 945,
+    :start => [9, 14, 8],
+    :reset => {  },
+    :home => false,
+  })
+  # X1-X6 (maps 940-945): each room's reset terminal state, for Reset Puzzle (the terminals' own scripts, without the message).
+  module PrismfallPuzzles
+    def self.x_selfs(map_id)
+      return if !$game_map || $game_map.map_id != map_id
+      $game_map.events.each do |eid, ev|
+        v = yield(ev.name.to_s)
+        $game_self_switches[[map_id, eid, "A"]] = v if !v.nil?
+      end
+      $game_map.need_refresh = true
+    end
+    X_RESETS = {
+      :x6 => proc { ($PokemonGlobal.pf_puzzle ||= {})[:x6] = [true, false, true, true] },
+      :x3 => proc {
+        ($PokemonGlobal.pf_puzzle ||= {})[:x3] = { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] }
+        x_selfs(941) { |n| n =~ /^Shelf Gate \d/ ? false : nil }
+      },
+      :x2 => proc {
+        c = ($PokemonGlobal.pf_puzzle ||= {})[:x2] = [1, 0, 0, 0, 2, 1, 2]
+        x_selfs(942) { |n| n.start_with?("Blue Gate g1") ? (c[3] == 2) : n.start_with?("Green Gate g2") ? (c[1] == 1) : n == "Crystal Seal" ? (c.uniq.length == 1) : nil }
+      },
+      :x1 => proc { x_selfs(943) { |n| n == "Chained Chamber Gate" ? false : nil } },
+      :x4 => proc {
+        ($PokemonGlobal.pf_puzzle ||= {})[:x4] = {}
+        x_selfs(944) { |n| n.start_with?("Cracked_") ? false : nil }
+      },
+      :x5 => proc { ($PokemonGlobal.pf_puzzle ||= {})[:x5] = [4, 1, 5, 3, 6, 7, 2, 8, 0] }
+    }
+    X_RESETS.each { |id, pr| ROOMS[id][:reset][:proc] = pr if ROOMS[id] }
+  end
 end

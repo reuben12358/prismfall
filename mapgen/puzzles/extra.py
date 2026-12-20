@@ -276,7 +276,48 @@ def x6(bulbs=X6_BULBS, start=X6_START, moves=8):
 
 CHECKS = []
 EXTRA = [x1, x2, x3, x4, x4_unique, x5, x6]
-ROOMS = {}      # the rooms are registered for the engine once Gemini has built them (Reset Puzzle, hints)
+# Gemini's rooms (layouts/extra_puzzles.py, maps 940-945), registered for Reset Puzzle in the pause menu (Puzzles 002):
+# the reset is the room's own reset terminal's (RUBY below, without its message), the stones go home and the player to
+# the door. tools/audit/extra_rooms.py checks the built floors against these proofs.
+ROOMS = {
+    'x6': {'name': 'the Lift Shafts', 'map': 940, 'start': [10, 23, 8], 'reset': {}, 'home': False},
+    'x3': {'name': 'the Shelf Ledger', 'map': 941, 'start': [11, 16, 8], 'reset': {}, 'home': False},
+    'x2': {'name': 'the Seven Crystals', 'map': 942, 'start': [11, 18, 8], 'reset': {}, 'home': False},
+    'x1': {'name': 'the Twin Stones', 'map': 943, 'start': [8, 15, 8], 'reset': {}, 'home': ['Chained Stone', 'Loose Stone']},
+    'x4': {'name': 'the Cracked Glyph', 'map': 944, 'start': [12, 12, 8], 'reset': {}, 'home': False},
+    'x5': {'name': 'the Sliding Mural', 'map': 945, 'start': [9, 14, 8], 'reset': {}, 'home': False},
+}
+RUBY = """
+# X1-X6 (maps 940-945): each room's reset terminal state, for Reset Puzzle (the terminals' own scripts, without the message).
+module PrismfallPuzzles
+  def self.x_selfs(map_id)
+    return if !$game_map || $game_map.map_id != map_id
+    $game_map.events.each do |eid, ev|
+      v = yield(ev.name.to_s)
+      $game_self_switches[[map_id, eid, "A"]] = v if !v.nil?
+    end
+    $game_map.need_refresh = true
+  end
+  X_RESETS = {
+    :x6 => proc { ($PokemonGlobal.pf_puzzle ||= {})[:x6] = [true, false, true, true] },
+    :x3 => proc {
+      ($PokemonGlobal.pf_puzzle ||= {})[:x3] = { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] }
+      x_selfs(941) { |n| n =~ /^Shelf Gate \\d/ ? false : nil }
+    },
+    :x2 => proc {
+      c = ($PokemonGlobal.pf_puzzle ||= {})[:x2] = [1, 0, 0, 0, 2, 1, 2]
+      x_selfs(942) { |n| n.start_with?("Blue Gate g1") ? (c[3] == 2) : n.start_with?("Green Gate g2") ? (c[1] == 1) : n == "Crystal Seal" ? (c.uniq.length == 1) : nil }
+    },
+    :x1 => proc { x_selfs(943) { |n| n == "Chained Chamber Gate" ? false : nil } },
+    :x4 => proc {
+      ($PokemonGlobal.pf_puzzle ||= {})[:x4] = {}
+      x_selfs(944) { |n| n.start_with?("Cracked_") ? false : nil }
+    },
+    :x5 => proc { ($PokemonGlobal.pf_puzzle ||= {})[:x5] = [4, 1, 5, 3, 6, 7, 2, 8, 0] }
+  }
+  X_RESETS.each { |id, pr| ROOMS[id][:reset][:proc] = pr if ROOMS[id] }
+end
+"""
 
 
 def main():
