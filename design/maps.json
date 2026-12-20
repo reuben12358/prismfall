@@ -25906,6 +25906,193 @@
     "Brass gangway rails & iron cargo hull"
    ],
    "added_by": "story-reboot-rev3 (gemini)"
+  },
+  {
+   "id": 530,
+   "name": "Fernveil",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "town",
+   "size": [
+    38,
+    32
+   ],
+   "tileset": "Outside",
+   "bgm": "Town - Elowen",
+   "field": "SILKWOOD",
+   "segment": 2,
+   "detail": "built",
+   "connections_outline": [
+    "S: the hidden path to Gossamer Wood (524 [75, 58]), opened by the five leaf-marks after Gym 2",
+    "Healing Lodge (531)"
+   ],
+   "key_features": [
+    "the hidden ninja village (design/FERNVEIL_NINJA_ARC.md, design/HUB_TOWN.md)",
+    "Job Board, Hollow-Oak Bank, Fern Press, Twin Canopy Stall, Kaito dojo envoy",
+    "Master Renzo's Academy courtyard; Chief Haru's Elder Fern Shrine"
+   ],
+   "added_by": "claude (registry entry for gemini's 2026-12-19 map)"
+  },
+  {
+   "id": 531,
+   "name": "Fernveil - Healing Lodge",
+   "act": 1,
+   "kingdom": "Elowen",
+   "kind": "interior",
+   "size": [
+    22,
+    16
+   ],
+   "tileset": "Interior",
+   "bgm": "Town - Elowen",
+   "field": null,
+   "segment": 2,
+   "detail": "built",
+   "connections_outline": [
+    "S: Fernveil (530 [18, 15])"
+   ],
+   "key_features": [
+    "healer, PC, Elder Suki the move relearner"
+   ],
+   "added_by": "claude (registry entry for gemini's 2026-12-19 map)"
+  },
+  {
+   "id": 940,
+   "name": "Lumen Spire - Service Shafts",
+   "act": 1,
+   "kingdom": "Zenith",
+   "kind": "dungeon",
+   "size": [
+    21,
+    26
+   ],
+   "tileset": "Interior",
+   "bgm": null,
+   "field": null,
+   "segment": 3,
+   "detail": "built",
+   "connections_outline": [
+    "the door back to 185"
+   ],
+   "key_features": [
+    "optional puzzle room X6 the Lift Shafts (Eviolite) (design/PUZZLES_EXTRA.md; mapgen/puzzles/extra.py)"
+   ],
+   "added_by": "claude (registry entry for gemini's 2026-12-19 map)"
+  },
+  {
+   "id": 941,
+   "name": "Elector's Palace - Shelf Archive",
+   "act": 2,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    23,
+    19
+   ],
+   "tileset": "Interior",
+   "bgm": null,
+   "field": null,
+   "segment": 4,
+   "detail": "built",
+   "connections_outline": [
+    "the door back to 207"
+   ],
+   "key_features": [
+    "optional puzzle room X3 the Shelf Ledger (Ability Capsule) (design/PUZZLES_EXTRA.md; mapgen/puzzles/extra.py)"
+   ],
+   "added_by": "claude (registry entry for gemini's 2026-12-19 map)"
+  },
+  {
+   "id": 942,
+   "name": "Wormwood - Crystal Hollow",
+   "act": 2,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    23,
+    21
+   ],
+   "tileset": "Interior",
+   "bgm": null,
+   "field": null,
+   "segment": 5,
+   "detail": "built",
+   "connections_outline": [
+    "the door back to 634"
+   ],
+   "key_features": [
+    "optional puzzle room X2 the Seven Crystals (four Mints) (design/PUZZLES_EXTRA.md; mapgen/puzzles/extra.py)"
+   ],
+   "added_by": "claude (registry entry for gemini's 2026-12-19 map)"
+  },
+  {
+   "id": 943,
+   "name": "Rootdeep - Chained Chamber",
+   "act": 3,
+   "kingdom": "Borderland (Nadir/Elowen)",
+   "kind": "dungeon",
+   "size": [
+    19,
+    19
+   ],
+   "tileset": "Interior",
+   "bgm": null,
+   "field": null,
+   "segment": 8,
+   "detail": "built",
+   "connections_outline": [
+    "the door back to 680"
+   ],
+   "key_features": [
+    "optional puzzle room X1 the Twin Stones (Leftovers) (design/PUZZLES_EXTRA.md; mapgen/puzzles/extra.py)"
+   ],
+   "added_by": "claude (registry entry for gemini's 2026-12-19 map)"
+  },
+  {
+   "id": 944,
+   "name": "Darkglass - Glyph Gallery",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    19,
+    17
+   ],
+   "tileset": "Interior",
+   "bgm": null,
+   "field": null,
+   "segment": 13,
+   "detail": "built",
+   "connections_outline": [
+    "the door back to 785"
+   ],
+   "key_features": [
+    "optional puzzle room X4 the Cracked Glyph (Ability Patch) (design/PUZZLES_EXTRA.md; mapgen/puzzles/extra.py)"
+   ],
+   "added_by": "claude (registry entry for gemini's 2026-12-19 map)"
+  },
+  {
+   "id": 945,
+   "name": "Gloamwood Verge - Mural Shrine",
+   "act": 5,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    19,
+    17
+   ],
+   "tileset": "Interior",
+   "bgm": null,
+   "field": null,
+   "segment": 16,
+   "detail": "built",
+   "connections_outline": [
+    "the door back to 841"
+   ],
+   "key_features": [
+    "optional puzzle room X5 the Sliding Mural (Life Orb) (design/PUZZLES_EXTRA.md; mapgen/puzzles/extra.py)"
+   ],
+   "added_by": "claude (registry entry for gemini's 2026-12-19 map)"
   }
  ]
 }

@@ -1529,7 +1529,7 @@ section("15. Fernveil, the hidden village (127_Quests_Fernveil.rb): five parts t
 #-------------------------------------------------------------------------------
 # Every fight is a real battle (the Lv 100 test team: a logic test of the chain, not a balance test). Ren's copies are
 # dealt with a fixed real copy (the deal is random in play): one wrong pick, then the right one.
-fv_q = [:FV_ACADEMY, :FV_CANOPY, :FV_SCROLL, :FV_SHADOWS, :FV_CROWN]
+fv_q = [:FV_ACADEMY, :FV_CANOPY, :FV_SCROLL, :FV_SHADOWS, :FV_STONE, :FV_CROWN]
 fv_q.each { |q| tr.reset(q) }
 cg = Prismfall::CloneGauntlet
 cg.facts.clear
@@ -1556,7 +1556,7 @@ fv_fight = lambda do |quest, key, answers, tries = 4|
   log
 end
 $player.party = gauntlet_team.call
-check("the five Fernveil quests are wired (no stubs), keyed to Gemini's four ninjas and the three chase stops",
+check("the six Fernveil quests are wired (no stubs), keyed to Gemini's four ninjas and the three chase stops",
       fv_q.all? { |q| tr.get(q) && !tr.get(q)[:stub] } && %i[FV_RENZO FV_MEI FV_REN FV_HARU FV_DOCKHAND FV_KAGE_ROAD FV_KAGE_QUAY].all? { |k| tr::TALK[k] })
 badges9.call(1)
 check("Part I waits for the second badge (the village opens at two)", tr.state(:FV_ACADEMY) == :locked && !tr.talk_ready?(:FV_RENZO))
@@ -1603,15 +1603,16 @@ deal_orig = cg.method(:deal)
 cg.define_singleton_method(:deal) { |rng = Random.new| real, lines = deal_orig.call(rng); want = deals.shift || 0; [want, lines] }
 lg = fv_fight.call(:FV_SHADOWS, :FV_REN, [], 1)
 cg.define_singleton_method(:deal, deal_orig)
-check("Ren's copies at thirteen badges: a wrong pick pops a copy, the right one is a real fight; won, step :stone, no stone yet",
-      tr.at?(:FV_SHADOWS, :stone) && !$bag.has?(:GRENINJITE) && lg && lg.text.include?("Ren") &&
-      TRANSCRIPT.last(80).any? { |l| l.include?("was a fake") }, tr.step(:FV_SHADOWS))
+check("Ren's copies at thirteen badges: a wrong pick pops a copy, the right one is a real fight; won, Part IV done, no stone yet",
+      tr.done?(:FV_SHADOWS) && !$bag.has?(:GRENINJITE) && lg && lg.text.include?("Ren") &&
+      TRANSCRIPT.last(80).any? { |l| l.include?("was a fake") }, tr.state(:FV_SHADOWS).to_s)
 otalk(:FV_HARU)
 check("Haru keeps the Greninjite before the sixteenth badge (S-rated Mega: PrismfallMega::S_MEGA_BADGES)",
-      tr.at?(:FV_SHADOWS, :stone) && !$bag.has?(:GRENINJITE) && PrismfallMega::STONES[:GRENINJITE][:badges] == PrismfallMega::S_MEGA_BADGES)
+      tr.state(:FV_STONE) == :locked && !$bag.has?(:GRENINJITE) && PrismfallMega::STONES[:GRENINJITE][:badges] == PrismfallMega::S_MEGA_BADGES &&
+      PrismfallMega::STONES[:GRENINJITE][:source] == :FV_STONE && TRANSCRIPT.last(6).any? { |l| l.include?("sixteen badges") })
 badges9.call(16)
 otalk(:FV_HARU)
-check("with sixteen badges the Greninjite: Part IV done", tr.done?(:FV_SHADOWS) && $bag.has?(:GRENINJITE), tr.state(:FV_SHADOWS))
+check("with sixteen badges Haru hands over the Greninjite (the Humming Heartstone)", tr.done?(:FV_STONE) && $bag.has?(:GRENINJITE), tr.state(:FV_STONE).to_s)
 check("Part V waits for seventeen badges", tr.state(:FV_CROWN) == :locked)
 badges9.call(17)
 $player.party = gauntlet_team.call

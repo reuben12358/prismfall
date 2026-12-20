@@ -8,7 +8,8 @@
 #   I    The Academy test   (after Gym 2)  Master Renzo: Kai, Nori and Taro back to back      Lv 29-31 (cap 35)
 #   II   Lantern Gate        (after Gym 5)  Kunoichi Mei beside you: two Directorate scouts     Lv 44-46 (cap 48)
 #   III  The Stolen Scroll   (after Gym 9)  a chase Ebbmouth -> Whalebone Road -> Rimeholt: Kage Lv 59-61 (cap 63)
-#   IV   Five Shadows        (12 badges: Froakie; 13: Ren's copies; 16: Greninjite)          Lv 74-77 (cap 78)
+#   IV   Five Shadows        (12 badges: Froakie; 13: Ren's copies)                          Lv 74-77 (cap 78)
+#        The Humming Heartstone (16 badges): Haru's Greninjite, once Ren is beaten
 #   V    The Leaf Crown      (after Gym 17) Chief Haru, Mega Greninja                          Lv 88-90 (cap 90)
 # Balance (Claude's call, design/FERNVEIL_NINJA_ARC.md 4): Froakie is one of the 27 starter lines, so 12 badges is
 # fine; it comes with Torrent (not Protean). Mega Greninja is S-rated, so the stone waits for the sixteenth badge
@@ -35,6 +36,8 @@ tr::SPEAKERS.merge!({
 #       Prismfall::CloneGauntlet (Core 062): pick the real copy, then fight it; three wrong picks count as a loss
 module Prismfall
   module Trials
+    # (tools/trials_docs.rb loads the quest files without the script engine)
+    if const_defined?(:Script) && Script.const_defined?(:COMMANDS)
     Script::COMMANDS[:partner_battle] = proc { |e, ctx|
       partner, *foes = e[:partner_battle]
       setBattleRule("canLose")
@@ -49,6 +52,7 @@ module Prismfall
       $player.heal_party if !won && $player
       Script.exec(won ? (e[:won] || []) : (e[:lost] || []), ctx)
     }
+    end
   end
 end
 
@@ -175,8 +179,7 @@ tr.quest(:FV_SHADOWS, FV_BASE.merge({
   :title => "Five Shadows, One Truth", :giver => "Chief Haru", :where => "Fernveil, the village square",
   :points => 5, :rec_level => 75, :chapter => 13, :unlock => "badges >= 12", :requires => [:FV_SCROLL],
   :summary => "Chief Haru gives you a stream-raised Froakie. Illusionist Ren will test what you remember of your own road.",
-  :steps => { :copies => "With thirteen badges, find the real Illusionist Ren among his copies in the square.",
-              :stone  => "Chief Haru keeps the stone until you have sixteen badges." },
+  :steps => { :copies => "With thirteen badges, find the real Illusionist Ren among his copies in the square." },
   :reward => { :money => 8000 },
   :scenes => {
     :offer => [
@@ -191,18 +194,29 @@ tr.quest(:FV_SHADOWS, FV_BASE.merge({
       "Five Illusionist Rens step out of the lantern light.",
       { :clone_gauntlet => [:fernveil_copy, [:NINJA_PHANTOM, "Ren", 0]],
         :won => [[:REN, :happy, "You found the one that was mine. Haru keeps a stone for those who do."],
-                 { :step => :stone }, { :run => :stone }],
+                 { :complete => true }],
         :lost => [[:REN, :neutral, "The leaves scatter, and so do I. Come back to the square when your memory is sharper."]] }
     ],
-    :stone => [
-      { :if => "badges >= 16",
-        :then => [[:HARU, :neutral, "Ren tells me you saw through him. Then this is yours: a stone cut from the same heart as mine."],
-                  { :item => [:GRENINJITE, 1] },
-                  [:HARU, :neutral, "With a Mega Ring, your Greninja will remember everything it has ever been."],
-                  { :complete => true }],
-        :else => [[:HARU, :neutral, "I am keeping Ren's stone for you. Not yet—come back when you hold sixteen badges. Some power waits for the road to be ready."]] }
-    ],
     :after => [[:REN, :neutral, "Four lies and one honest memory. Most people trust the loudest copy."]]
+  }
+}))
+
+# The stone: S-rated Mega Greninja waits for Act V (PrismfallMega::S_MEGA_BADGES = 16); Haru keeps it until then.
+tr.quest(:FV_STONE, FV_BASE.merge({
+  :title => "The Humming Heartstone", :giver => "Chief Haru", :where => "Fernveil, the Elder Fern Shrine",
+  :points => 2, :rec_level => 85, :chapter => 17, :unlock => "badges >= 16", :requires => [:FV_SHADOWS],
+  :summary => "Chief Haru has kept a stone for the shinobi who saw through Ren's copies.",
+  :steps => { :take => "Take the stone from Chief Haru." },
+  :reward => { :items => [[:GRENINJITE, 1]] },
+  :scenes => {
+    :offer => [
+      [:HARU, :neutral, "Ren tells me you saw through him. Then this is yours: a stone cut from the same heart as mine."],
+      { :accept => true },
+      { :complete => true },
+      [:HARU, :neutral, "With a Mega Ring, your Greninja will remember everything it has ever been."]
+    ],
+    :waiting => [[:HARU, :neutral, "I am keeping a stone for you. Not yet—come back when you hold sixteen badges. Some power waits for the road to be ready."]],
+    :after => [[:HARU, :neutral, "It hums when your Greninja is near. It always did when mine was."]]
   }
 }))
 

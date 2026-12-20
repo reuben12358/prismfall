@@ -117,7 +117,7 @@ module PrismfallMega
     :LOPUNNITE     => { :badges => 16, :how => :quest,  :map => 154, :where => "Pell Playhouse, the Grand Stage: Dorian's encore", :source => :EL_ENCORE },
     :KANGASKHANITE => { :badges => 16, :how => :boss,   :map => 560, :where => "Frostflat Causeway: the Causeway Matriarch", :source => :IS_CAUSEWAY_MATRIARCH },
     # The one Legends Z-A stone in the game (ZA_ADDED): Mega Greninja is S-rated (Protean), so Act V like the rest
-    :GRENINJITE    => { :badges => 16, :how => :quest,  :map => 530, :where => "Fernveil, Chief Haru: the stone Ren's copies were guarding (Five Shadows, One Truth)", :source => :FV_SHADOWS },
+    :GRENINJITE    => { :badges => 16, :how => :quest,  :map => 530, :where => "Fernveil, Chief Haru: the Humming Heartstone, after Ren's copies", :source => :FV_STONE },
     # 17 badges (after Celestine): Steel and Poison no longer answer the next Warden (Sigrun, Dragon)
     :BEEDRILLITE   => { :badges => 17, :how => :hidden, :map => 703, :where => "Gossamer Heartwood, inside the old hive", :source => :MEGA_STONE_BEEDRILLITE },
     :SCIZORITE     => { :badges => 17, :how => :item,   :map => 383, :where => "Vane Hall, Gravenmoor: Morwen Vane's trophy case", :source => :MEGA_STONE_SCIZORITE },
