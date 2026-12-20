@@ -38,7 +38,7 @@ Reuben confirmed that **Fernveil (`Map 530` & `Map 531`) itself** should be conv
 ## 2. Clean Division of Ownership
 
 ### Gemini Owns (Ready to Build Immediately on Go-Ahead)
-- **Map Conversion (`mapgen/layouts/fernveil_hub.py`):** Convert `Map 530` & `Map 531` NPCs from human sprites to 100% Pokémon `Followers/` cast (`SHIFTRY`, `CHATOT`, `DUSKULL`, `KECLEON` ×2, `SPINDA`, `AUDINO`, `ELECTIVIRE`, `NINJASK`, `SHEDINJA`), add Veil-Gate entrance/exit trigger & village ambiance, rebuild & visually QA `530`/`531`.
+- **Map Conversion (`mapgen/layouts/fernveil_hub.py`):** Convert `Map 530` & `Map 531` NPCs from human sprites to 100% Pokémon `Followers/` cast (`SHIFTRY`, `CHATOT`, `DUSKULL`, `KECLEON` ×2, `SPINDA`, `AUDINO`, `ELECTIVIRE`, `NINJASK`, `SHEDINJA`), add Veil-Gate entrance/exit trigger & village ambiance, rebuild & visually QA `530`/`531`. *(Note: coordinate with Claude to retire/replace the human hooks in `mapgen/layouts/story_zzz_fernveil.py` and `plugins/Prismfall Trials/127_Quests_Fernveil.rb`, moving the separate Act IV Froakie 12-badge + Greninjite 16-badge milestones cleanly onto Shedinja at the Veil-Gate Shrine!)*
 - **Full Dialogue & Story Scripting:** All 8 Personality Quiz questions + 12 result speeches, 6 Baby Ninja Partner introductions, every dialogue beat of all 5 multi-beat Rank Main Quests (`D → C → B → A → S`), Chatot's Rank-Tiered Bounty flavor lines, and Spinda's normal vs. Rare Drink banter.
 - **Boss Chamber & Dungeon Theme Palettes:** Reusing existing verified Prismfall tilesets (Woodland, Mist Marsh, Frost Tunnel, Crystal Abyss, Leaf Sanctum) — zero heavy art bloat.
 
