@@ -355,3 +355,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 3]
   story: optional_areas
+- type: event
+  name: EW Fernveil Genin
+  at: [22, 93]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Fernveil Genin: Master Renzo says stealth is silence, which is awkward because my Pidgey screeches a warning the instant I step on a dry twig.'
+    - 'Fernveil Genin: Terrible shinobi, brilliant lookout. Think you could use a bird that hates sneaking?'
+    - choices: [Take it., Not now.]
+      branches:
+      - - if: pf_event_gift(:EW_C03_GIFT_5)
+          then:
+          - 'Fernveil Genin: Let it call out loud and clear—it''s only trying to keep your back clean.'
+          - selfswitch: [A, true]
+      - ['Fernveil Genin: Back to failing silent-footwork drills together, I suppose.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_BLACKBELT, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: ['Fernveil Genin: Passed my shadow-step exam yesterday, though I half-expected a loud coo to ruin it.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_BLACKBELT, dir: down}
+    cond: {self: A}
+  story: event_wave

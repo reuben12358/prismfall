@@ -486,11 +486,6 @@ events:
 - id: EW_C03_GIFT_2
   kind: gift
   chapter: 3
-  map: 530
-  spec: 530_fernveil.yaml
-  cell:
-  - 28
-  - 15
   species: CHATOT
   name: Fernveil Messenger
   sprite: trainer_COOLTRAINER_M
@@ -500,6 +495,11 @@ events:
   taken: If it starts reciting gate codes in your sleep, kindly clap a hat over its beak.
   after: Fernveil's secrets are safe again, though half the trainees admit they miss the impressions.
   decline: Wonderful. Now I have to change the village password again before dusk.
+  map: 560
+  spec: 560_route5.yaml
+  cell:
+  - 12
+  - 20
 - id: EW_C03_GIFT_3
   kind: gift
   chapter: 3
@@ -537,11 +537,6 @@ events:
 - id: EW_C03_GIFT_5
   kind: gift
   chapter: 3
-  map: 530
-  spec: 530_fernveil.yaml
-  cell:
-  - 23
-  - 7
   species: PIDGEY
   name: Fernveil Genin
   sprite: trainer_BLACKBELT
@@ -551,6 +546,11 @@ events:
   taken: Let it call out loud and clear—it's only trying to keep your back clean.
   after: Passed my shadow-step exam yesterday, though I half-expected a loud coo to ruin it.
   decline: Back to failing silent-footwork drills together, I suppose.
+  map: 566
+  spec: 566_spinners_rise.yaml
+  cell:
+  - 22
+  - 93
 - id: EW_C03_GIFT_6
   kind: gift
   chapter: 3
@@ -666,11 +666,6 @@ events:
 - id: EW_C03_TRADE_2
   kind: trade
   chapter: 3
-  map: 530
-  spec: 530_fernveil.yaml
-  cell:
-  - 7
-  - 14
   species: PIKIPEK
   wants: ORICORIO
   name: Fernveil Academy Student
@@ -681,6 +676,11 @@ events:
   done: Oh, what grace! Keep Pikipek away from wooden signposts—it treats 'em like personal insults.
   after: Oricorio matches every foot-feint without a whisper. Even Master Renzo cracked a smile.
   refuse: Guess I'm buying another cartload of cedar posts, then.
+  map: 579
+  spec: 579_wolfsrime.yaml
+  cell:
+  - 25
+  - 47
 - id: EW_C03_TRADE_3
   kind: trade
   chapter: 3

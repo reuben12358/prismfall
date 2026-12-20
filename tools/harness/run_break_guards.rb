@@ -1363,9 +1363,12 @@ hub = begin
   dep = H.deposit(3000); wd_over = H.withdraw(99_999)
   bank = [dep, wd_over, $player.money, H.store[:bank]]
   pk = $player.party.first
-  ev0 = pk.ev[:ATTACK]; $bag.add(:CHERIBERRY, 3)
-  H.drink(pk, :CHERIBERRY)
-  juice = [pk.ev[:ATTACK] - ev0, $bag.quantity(:CHERIBERRY)]
+  # Spinda's Fern Press (Gemini's PMD contract, 2026-12-20): +5 EV a drink, +10 on a Rare Drink
+  ev0 = pk.ev[:ATTACK]; $bag.add(:CHERIBERRY, 6)
+  H.drink(pk, :CHERIBERRY, rare: false)
+  ev1 = pk.ev[:ATTACK]
+  r = H.drink(pk, :CHERIBERRY, rare: true)
+  juice = [ev1 - ev0, pk.ev[:ATTACK] - ev1, r, $bag.quantity(:CHERIBERRY)]
   vis0 = $PokemonGlobal.visitedMaps.dup
   $PokemonGlobal.visitedMaps[520] = true
   H.refill(true)
@@ -1402,8 +1405,8 @@ hub = begin
 rescue StandardError => e
   { :err => "#{e.class}: #{e.message} #{e.backtrace.first(3).join(' | ')}" }
 end
-check("the hub's bank keeps money apart (3000 in, the rest stays) and the juice bar trains one Pokemon for three berries",
-      hub[:bank] == [3000, 3000, 5000, 0] && hub[:juice] == [10, 0], hub.inspect[0, 300])
+check("the hub's bank keeps money apart (3000 in, the rest stays) and the juice bar trains one Pokemon for three berries (+5 EV, +10 on a Rare Drink)",
+      hub[:bank] == [3000, 3000, 5000, 0] && hub[:juice] == [5, 10, :rare, 0], hub.inspect[0, 300])
 check("  the Job Board: six jobs, rescues and outlaws only on visited maps at generated spots; a rescue is set down, met, " \
       "handed in and paid; a delivery wants its items; points raise the rank and it pays once",
       hub[:board].to_a.length == 6 && hub[:placed] && hub[:injected] && hub[:paid] == [:done, hub[:paid][1], true] &&

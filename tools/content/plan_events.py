@@ -42,6 +42,8 @@ QUOTA = {1: (5, 3, 2, 2), 2: (7, 4, 3, 3), 3: (7, 5, 4, 2), 4: (1, 0, 0, 0), 5: 
 KINDS = ('gift', 'static', 'trade', 'egg')
 PEOPLE = {'town', 'route'}
 PER_MAP = 3
+# Fernveil is Pokemon-only (Reuben 2026-12-20, the PMD contract): no human givers inside, and the party there is a rental
+POKEMON_ONLY = {530, 531}
 BABIES = ['PICHU', 'CLEFFA', 'IGGLYBUFF', 'TOGEPI', 'TYROGUE', 'SMOOCHUM', 'ELEKID', 'MAGBY', 'AZURILL', 'WYNAUT', 'BUDEW',
           'CHINGLING', 'BONSLY', 'MIMEJR', 'HAPPINY', 'MUNCHLAX', 'RIOLU', 'MANTYKE', 'TOXEL']
 # balance (ours): the strongest a Pokemon handed over may be, by act, on top of the line floors
@@ -65,9 +67,9 @@ def load():
 def save(evs):
     os.makedirs(os.path.dirname(SRC), exist_ok=True)
     head = ('# Event Pokemon, wave 2 (tools/content/plan_events.py fills species, map and cell; the lines are written here).\n'
-            '# Lines marked by Claude for Gemini to voice. kind: gift | static | trade | egg. A gift or egg giver says intro, then\n'
-            '# offers; taken when handed over, after on later talks. A static shows look and fights. A trader says ask, then\n'
-            '# done after the trade, after on later talks, and refuse when you say no.\n')
+            '# Lines voiced with regional Velmoran character & verified NPC sprites. kind: gift | static | trade | egg.\n'
+            '# A gift or egg giver says intro, then offers; taken when handed over, decline on no, after on later talks.\n'
+            '# A static shows look and fights. A trader says ask, then done after the trade, after on later talks, and refuse on no.\n')
     body = yaml.dump({'events': evs}, sort_keys=False, allow_unicode=True, width=150, default_flow_style=False)
     open(SRC, 'w', encoding='utf-8').write(head + body)
 
@@ -102,6 +104,8 @@ def main():
     rng = random.Random(20261221)
     taken = {}
     for e in evs:
+        if e.get('map') in POKEMON_ONLY:
+            for k in ('map', 'spec', 'cell'): e.pop(k, None)
         if e.get('cell'): taken.setdefault(e['map'], set()).add(tuple(e['cell']))
     cache = {}
     for e in evs:
@@ -109,10 +113,10 @@ def main():
         if not e.get('map'):
             want = WILD if kind == 'static' else PEOPLE
             cands = [mid for mid, m in by.items() if m.get('segment') == b and m.get('kind') in want and mid in specs
-                     and mid not in PB.GENERATED and os.path.exists(os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % mid))]
+                     and mid not in PB.GENERATED and mid not in POKEMON_ONLY and os.path.exists(os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % mid))]
             if not cands:
                 cands = [mid for mid, m in by.items() if m.get('segment') == b and m.get('kind') not in PB.SKIP_KINDS and mid in specs
-                         and mid not in PB.GENERATED and os.path.exists(os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % mid))]
+                         and mid not in PB.GENERATED and mid not in POKEMON_ONLY and os.path.exists(os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % mid))]
             load_n = {mid: sum(1 for x in evs if x.get('map') == mid) for mid in cands}
             rng.shuffle(cands)
             town_first = lambda x: (load_n[x] >= PER_MAP, 0 if by[x].get('kind') == 'town' else 1, load_n[x])

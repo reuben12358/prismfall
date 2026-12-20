@@ -13,8 +13,8 @@ The game enforces the floors (2026-12-14): a whole evolution line arrives in the
 | Act I | 0-3 | 0 | 0 | 0 | 0 | 261 | 13 |
 | Act II | 4-7 | 0 | 0 | 0 | 42 | 114 | 15 |
 | Act III | 8-11 | 0 | 0 | 66 | 3 | 75 | 0 |
-| Act IV | 12-15 | 0 | 93 | 13 | 8 | 115 | 0 |
-| Act V | 16-18 | 17 | 10 | 2 | 1 | 20 | 0 |
+| Act IV | 12-15 | 0 | 94 | 13 | 8 | 115 | 0 |
+| Act V | 16-18 | 17 | 9 | 2 | 1 | 20 | 0 |
 | post-game | 19-19 | 25 | 25 | 11 | 1 | 12 | 0 |
 
 The peak rule raised 223 Pokémon above their current band.

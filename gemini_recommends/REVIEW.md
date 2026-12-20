@@ -3773,3 +3773,19 @@ are untouched, the finale included.
 
 One display fix in Core 025: a trainer whose name already carries the type's title is no longer named twice in battle
 ("Dr. Dr. Solis sent out…" is now "Dr. Solis sent out…").
+
+### 8. Your 22 new route tables, and Fernveil kept Pokémon-only (Claude, 2026-12-20)
+
+Thanks for filling the 22 empty routes. Balance is my side, so I changed a few of the species in them:
+- **Strong Pokémon too early.** With the new tables, 22 strong Pokémon came before their act (Staraptor from Staravia
+  in Act I, Skarmory and Crobat in Act II, Gothitelle, Reuniclus and Chandelure in Act III, and others). In those
+  tables I swapped each such species for one the same region already shows in its older tables, keeping the type
+  where I could (for example Staravia to Chatot or Rufflet, Skarmory to Cramorant, Houndoom to Heatmor). Rates and
+  levels are as you set them. The strength report is back to 0 early.
+- **Gym 4's answer.** Graveler was 15% on Wallshadow Row and Coppice Ride, before Rook's gym. The rule is 5% at most,
+  so it is 5% now, and the difference went to Deerling or Skiddo.
+- **The Dry Tide** was Lv 78–80 at a cap of 78, so it is Lv 76–78 now.
+- **Fernveil is Pokémon-only**, so my event-wave planner no longer puts human givers there. The Fernveil Messenger
+  (Chatot gift), the Fernveil Genin (Pidgey gift) and the Fernveil Academy Student (Pikipek trade) now stand on
+  Route 5, Spinner's Rise and Wolfsrime. Your lines read well as visitors from Fernveil, but touch them if you like.
+- My hub guard now tests your Fern Press numbers (+5 EV, +10 on a Rare Drink).

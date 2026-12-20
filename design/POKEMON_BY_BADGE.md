@@ -19,21 +19,21 @@
 | 1 | Act I | 1 | Gym 2 Tamsin Loom (Bug, Briarwick) | 30 | 86 | 38 | 217 | 48 |
 | 2 | Act I | 2 | Gym 3 Marisol Reyes (Water, Ebbmouth) | 35 | 64 | 30 | 281 | 62 |
 | 3 | Act I | 3 | Gym 4 Rook Calder (Electric, Lumen City) | 40 | 61 | 39 | 342 | 11 |
-| 4 | Act II | 4 | Gym 5 Sahar Ostrand (Ground, Duneholt) | 44 | 88 | 38 | 430 | 204 |
+| 4 | Act II | 4 | Gym 5 Sahar Ostrand (Ground, Duneholt) | 44 | 88 | 36 | 430 | 204 |
 | 5 | Act II | 5 | Gym 6 Corvin Mott (Poison, Mirefen) | 48 | 23 | 8 | 453 | 71 |
-| 6 | Act II | 6 | Gym 7 Brann Holloway (Fire, Cindervault) | 52 | 32 | 12 | 485 | 133 |
-| 7 | Act II | 7 | Gym 8 Kaito Ren (Fighting, Ironreach) | 55 | 13 | 2 | 498 | 117 |
-| 8 | Act III | 8 | Gym 9 Juno Hale (Grass, Verdance) | 59 | 123 | 39 | 621 | 242 |
+| 6 | Act II | 6 | Gym 7 Brann Holloway (Fire, Cindervault) | 52 | 35 | 13 | 488 | 134 |
+| 7 | Act II | 7 | Gym 8 Kaito Ren (Fighting, Ironreach) | 55 | 10 | 2 | 498 | 117 |
+| 8 | Act III | 8 | Gym 9 Juno Hale (Grass, Verdance) | 59 | 123 | 37 | 621 | 242 |
 | 9 | Act III | 9 | Gym 10 Anja Sorrel (Ice, Rimeholt) | 63 | 15 | 4 | 636 | 163 |
 | 10 | Act III | 10 | Gym 11 Odessa Gale (Flying, Skyreach) | 67 | 0 | 0 | 636 | 133 |
 | 11 | Act III | 11 | Gym 12 Ilsa Marr (Psychic, Lucent) | 70 | 6 | 1 | 642 | 146 |
-| 12 | Act IV | 12 | Gym 13 Bastian Ore (Rock, Cragholm) | 74 | 204 | 45 | 846 | 377 |
-| 13 | Act IV | 13 | Gym 14 Ysolde Ashgrave (Ghost, Gravenmoor) | 78 | 10 | 4 | 856 | 225 |
-| 14 | Act IV | 14 | Gym 15 Magnus Strade (Steel, Cogsworth) | 82 | 9 | 1 | 865 | 173 |
-| 15 | Act IV | 15 | Gym 16 Nyx Calloway (Dark, Underveil) | 85 | 6 | 1 | 871 | 192 |
-| 16 | Act V | 16 | Gym 17 Celestine Aubade (Fairy, Gloaming) | 88 | 38 | 8 | 909 | 132 |
-| 17 | Act V | 17 | Gym 18 Sigrun Ashfall (Dragon, Wyrmrest) | 90 | 4 | 0 | 913 | 154 |
-| 18 | Act V | 18 | Festival of Champions | 95 | 8 | 0 | 921 |  |
+| 12 | Act IV | 12 | Gym 13 Bastian Ore (Rock, Cragholm) | 74 | 206 | 42 | 848 | 378 |
+| 13 | Act IV | 13 | Gym 14 Ysolde Ashgrave (Ghost, Gravenmoor) | 78 | 9 | 4 | 857 | 225 |
+| 14 | Act IV | 14 | Gym 15 Magnus Strade (Steel, Cogsworth) | 82 | 9 | 1 | 866 | 174 |
+| 15 | Act IV | 15 | Gym 16 Nyx Calloway (Dark, Underveil) | 85 | 6 | 1 | 872 | 192 |
+| 16 | Act V | 16 | Gym 17 Celestine Aubade (Fairy, Gloaming) | 88 | 38 | 8 | 910 | 132 |
+| 17 | Act V | 17 | Gym 18 Sigrun Ashfall (Dragon, Wyrmrest) | 90 | 4 | 0 | 914 | 154 |
+| 18 | Act V | 18 | Festival of Champions | 95 | 7 | 0 | 921 |  |
 | 19 | post-game | 18 | post-game | 100 | 74 | 3 | 995 |  |
 
 ## Stage 0 (Act I, 0 badges) — before Gym 1: Dorian Pell (Normal), cap 25
@@ -407,7 +407,7 @@
 | Baltoy (Velmoran) | Rock/Ghost | 300 | wild | The Brass Dunes (grass, 8%, Lv 36-40) |  |  |
 | Barboach (Velmoran) | Water/Electric | 288 | wild | Duneholt - Terrace Bazaar (Old Rod, 40%, Lv 35-41) |  | hits |
 | Binacle | Rock/Water | 306 | wild | Lacecliff Walk (grass, 3%, Lv 41-44, after Badge 4) |  | hits |
-| Bouffalant | Normal | 490 | wild | Thistledown Lea (grass, 3%, Lv 25-28, after Badge 4) |  |  |
+| Bouffalant | Normal | 490 | wild | Candle Down (grass, 10%, Lv 37-39) |  |  |
 | Bramblin | Grass/Ghost | 275 | wild | Gossamer Wood (grass, 3%, Lv 25-28, after Badge 4) |  | hits |
 | Bronzor (Velmoran) | Ghost/Psychic | 300 | wild | Static Tunnels (cave, 12%, Lv 37-41) |  |  |
 | Cetoddle | Ice | 334 | wild | Frostwick Pass (grass, 2%, Lv 25-28, after Badge 4) |  | hits |
@@ -425,6 +425,7 @@
 | Golett | Ground/Ghost | 303 | wild | The Rib Road (grass, 12%, Lv 38-42) |  |  |
 | Heatmor | Fire | 484 | wild | The Rib Road (grass, 4%, Lv 39-42) |  |  |
 | Klink | Steel | 300 | wild | Static Tunnels (cave, 10%, Lv 37-41) |  |  |
+| Lycanroc | Rock | 487 | wild | The Meridian Mainline (grass, 10%, Lv 39-41) |  |  |
 | Mantyke | Water/Flying | 345 | wild | Saltmere - Promenade & Market (Good Rod, 3%, Lv 41-44, after Badge 4) |  | hits+immune |
 | Meditite | Fighting/Psychic | 280 | wild | Brinecut Mine 1F (cave, 4%, Lv 41-44, after Badge 4) |  |  |
 | Minccino | Normal | 300 | wild | Lacecliff Walk (grass, 4%, Lv 41-44, after Badge 4) |  |  |
@@ -435,6 +436,7 @@
 | Rockruff | Rock | 280 | wild | The Rib Road (grass, 6%, Lv 38-42) |  |  |
 | Rufflet | Normal/Flying | 350 | wild | The Brass Dunes (grass, 10%, Lv 36-40) |  | immune |
 | Sandshrew | Ground | 300 | wild | The Brass Dunes (grass, 10%, Lv 36-40) |  |  |
+| Sandslash | Ground | 450 | wild | Sunbleach Flats (grass, 20%, Lv 40-42) |  |  |
 | Shelmet | Bug | 305 | wild | Gossamer Wood (Headbutt, 5%, Lv 41-44, after Badge 4) |  |  |
 | Sigilyph | Psychic/Flying | 490 | wild | The Rib Road (grass, 6%, Lv 39-42) |  | immune |
 | Smoochum | Ice/Psychic | 305 | wild | Frostwick Pass (grass (night), 5%, Lv 41-44, after Badge 4) |  | hits |
@@ -475,14 +477,12 @@
 | Klang | Steel | 440 | evolution | from Klink | Lv 38 |  |
 | Lilligant | Grass | 480 | evolution | from Petilil | Sunstone | hits |
 | Loudred | Normal | 360 | evolution | from Whismur | Lv 20 |  |
-| Lycanroc | Rock | 487 | evolution | from Rockruff | Lv 25 |  |
 | Manectric | Electric | 475 | evolution | from Electrike | Lv 26 |  |
 | Mantine | Water/Flying | 485 | evolution | from Mantyke | HasInParty REMORAID | hits+immune |
 | Medicham | Fighting/Psychic | 410 | evolution | from Meditite | Lv 37 |  |
 | Palossand | Ghost/Ground | 480 | evolution | from Sandygast | Lv 42 |  |
 | Palpitoad | Water/Ground | 384 | evolution | from Tympole | Lv 25 | hits |
 | Ribombee | Bug/Fairy | 464 | evolution | from Cutiefly | Lv 25 |  |
-| Sandslash | Ground | 450 | evolution | from Sandshrew | Lv 22 |  |
 | Seismitoad | Water/Ground | 509 | evolution | from Palpitoad | Lv 36 | hits |
 | Simisage | Grass | 498 | evolution | from Pansage | Leafstone | hits |
 | Toxtricity | Electric/Poison | 502 | evolution | from Toxel | Lv 30 |  |
@@ -532,6 +532,7 @@
 | Exeggutor (form 1) | Grass/Dragon | 530 | wild | Lantern Isle (grass, 5%, Lv 47-50) |  |  |
 | Komala | Normal | 480 | wild | Lantern Isle (grass, 5%, Lv 46-50) |  |  |
 | Lapras | Water/Ice | 535 | static | Lantern Isle (one-off wild battle) |  | hits |
+| Magmar | Fire | 495 | wild | The Pyre Road (grass, 15%, Lv 48-50) |  |  |
 | Minior | Rock/Flying | 440 | wild | Lantern Isle (grass, 6%, Lv 46-50) |  | hits |
 | Numel | Fire/Ground | 305 | wild | Lake Sallow (grass, 10%, Lv 45-49) |  | hits |
 | Pansear | Fire | 316 | wild | Lake Sallow (grass, 8%, Lv 45-49) |  |  |
@@ -540,6 +541,7 @@
 | Salazzle | Poison/Fire | 480 | event | Leechman's Walk (battle, Lv 45; quest None) |  |  |
 | Seviper | Poison | 458 | wild | Leechman's Walk (grass, 6%, Lv 44-48) |  |  |
 | Slakoth | Normal | 280 | event | Lake Sallow, asleep on the jetty (battle, Lv 46; quest None) |  |  |
+| Slugma | Fire | 250 | wild | The Pyre Road (grass, 15%, Lv 48-50) |  |  |
 | Tirtouga | Water/Rock | 355 | event | The Pyre Keep Riddle Stone, Pyre Keep - Rampart (gift, Lv 45; quest None) |  | hits |
 | Turtonator | Fire/Dragon | 485 | wild | Lantern Isle (grass, 3%, Lv 47-50) |  |  |
 | Weezing (form 1) | Poison/Fairy | 490 | wild | The Weeping Fen (grass, 6%, Lv 48-51) |  |  |
@@ -548,6 +550,7 @@
 | Camerupt | Fire/Ground | 460 | evolution | from Numel | Lv 33 | hits |
 | Carracosta | Water/Rock | 495 | evolution | from Tirtouga | Lv 37 | hits |
 | Klinklang | Steel | 520 | evolution | from Klang | Lv 49 |  |
+| Magcargo | Fire/Rock | 430 | evolution | from Slugma | Lv 38 | hits |
 | Rampardos | Rock | 495 | evolution | from Cranidos | Lv 30 | hits |
 | Scovillain | Grass/Fire | 486 | evolution | from Capsakid | Firestone |  |
 | Simisear | Fire | 498 | evolution | from Pansear | Firestone |  |
@@ -565,11 +568,8 @@
 | Falinks | Fighting | 470 | event | the Iron Pit, Ironreach (boss, Lv 38; quest NA_PIT_RINGER) |  |  |
 | Inkay | Dark/Psychic | 288 | event | The Ironway Ore-Bridge, clinging to the planks (battle, Lv 50; quest None) |  | hits |
 | Magby | Fire | 365 | wild | The Ashmarch (grass, 6%, Lv 48-52) |  |  |
-| Magcargo | Fire/Rock | 430 | wild | The Cinderglass Barrens (grass, 6%, Lv 51-54) |  |  |
-| Magmar | Fire | 495 | wild | The Ashmarch (grass, 8%, Lv 48-52) |  |  |
 | Sawk | Fighting | 465 | wild | The Ironway (grass, 6%, Lv 50-54) |  |  |
 | Sirfetch'd | Fighting | 507 | event | The Ashmarch (battle, Lv 49; quest None) |  |  |
-| Slugma | Fire | 250 | wild | The Ashmarch (grass, 12%, Lv 48-52) |  |  |
 | Throh | Fighting | 465 | wild | The Ironway (grass, 6%, Lv 50-54) |  |  |
 | Braviary | Normal/Flying | 510 | evolution | from Rufflet | Lv 54 | hits |
 | Malamar | Dark/Psychic | 482 | evolution | from Inkay | Lv 30 | hits |
@@ -598,6 +598,7 @@
 | Exeggcute | Grass/Psychic | 325 | wild | Prism Falls (grass, 6%, Lv 54-58) |  |  |
 | Farfetch'd (form 1) | Fighting | 377 | wild | The Royal Chase (grass, 6%, Lv 53-58) |  |  |
 | Flabébé | Fairy | 303 | wild | Thistledown Lea (grass, 4%, Lv 54-57, after Badge 8) |  |  |
+| Floette | Fairy | 371 | wild | The Briarway (grass, 15%, Lv 54-56) |  |  |
 | Floette (form 4) | Fairy | 371 | event | the Heartgarden, Verdance (gift, Lv 44; quest EL_EVER_BLOOM) |  |  |
 | Greavard | Ghost | 290 | wild | Thistledown Manor (cave, 5%, Lv 54-57, after Badge 8) |  |  |
 | Grimer (form 1) | Poison/Dark | 325 | wild | Miasma Caverns B1F (cave, 4%, Lv 54-57, after Badge 8) |  | hits |
@@ -618,6 +619,7 @@
 | Lairon | Steel/Rock | 430 | wild | The Cinderhorn Caldera (grass, 5%, Lv 54-57, after Badge 8) |  |  |
 | Lanturn | Water/Electric | 460 | wild | Prism Falls (Good Rod, 20%, Lv 53-58) |  |  |
 | Lileep | Rock/Grass | 355 | event | The Briar Hall Dials, Briar Hall - Upper Court (gift, Lv 52; quest None) |  |  |
+| Linoone | Normal | 420 | wild | The Briarway (grass, 20%, Lv 54-56) |  |  |
 | Lokix | Bug/Dark | 450 | wild | The Royal Chase (grass, 6%, Lv 53-58) |  | hits |
 | Makuhita | Fighting | 237 | wild | The Leach Canyons (grass, 4%, Lv 54-57, after Badge 8) |  |  |
 | Mankey | Fighting | 305 | wild | Thistledown Lea (grass, 4%, Lv 54-57, after Badge 8) |  |  |
@@ -671,7 +673,6 @@
 | Darmanitan | Fire | 480 | evolution | from Darumaka | Lv 35 | hits |
 | Dragalge | Poison/Dragon | 494 | evolution | from Skrelp | Lv 48 | hits |
 | Exeggutor | Grass/Psychic | 530 | evolution | from Exeggcute | Leafstone |  |
-| Floette | Fairy | 371 | evolution | from Flabébé | Lv 19 |  |
 | Florges | Fairy | 552 | evolution | from Floette | Shinystone |  |
 | Florges (form 4) | Fairy | 552 | evolution | from Floette (form 4) | Shinystone |  |
 | Galvantula | Bug/Electric | 472 | evolution | from Joltik | Lv 36 | hits |
@@ -681,7 +682,6 @@
 | Hydrapple | Grass/Dragon | 540 | evolution | from Dipplin | HasMove DRAGONCHEER |  |
 | Kabutops | Rock/Water | 495 | evolution | from Kabuto | Lv 40 |  |
 | Krookodile | Ground/Dark | 519 | evolution | from Krokorok | Lv 40 |  |
-| Linoone | Normal | 420 | evolution | from Zigzagoon | Lv 20 |  |
 | Mandibuzz | Dark/Flying | 510 | evolution | from Vullaby | Lv 54 | hits |
 | Maushold | Normal | 470 | evolution | from Tandemaus | Lv 25 |  |
 | Mismagius | Ghost | 495 | evolution | from Misdreavus | Duskstone |  |
@@ -753,6 +753,7 @@
 | Breloom | Grass/Fighting | 460 | wild | The Rootdeep (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
 | Budew | Grass/Poison | 280 | wild | Gossamer Wood (grass, 3%, Lv 70-73, after Badge 12) |  | hits |
 | Bunnelby | Normal | 237 | wild | Marram Down (grass, 3%, Lv 70-73, after Badge 12) |  |  |
+| Chandelure | Ghost/Fire | 520 | wild | Yesterday's Road (grass, 10%, Lv 71-73) |  |  |
 | Chansey | Normal | 450 | wild | The Royal Chase (grass, 3%, Lv 70-73, after Badge 12) |  |  |
 | Charcadet | Fire | 255 | wild | Lake Sallow (grass, 4%, Lv 70-73, after Badge 12) |  |  |
 | Clefairy | Fairy | 323 | wild | Prism Falls (grass, 4%, Lv 70-73, after Badge 12) |  |  |
@@ -772,6 +773,7 @@
 | Duskull | Ghost | 295 | wild | Thistledown Manor (cave, 4%, Lv 70-73, after Badge 12) |  |  |
 | Eevee | Normal | 325 | wild | Windfall Row (grass, 4%, Lv 70-73, after Badge 12) |  |  |
 | Elekid | Electric | 360 | wild | Sluiceworks Turbine Hall (cave, 4%, Lv 70-73, after Badge 12) |  |  |
+| Excadrill | Ground/Steel | 508 | wild | The Vertebrae (grass, 10%, Lv 72-74) |  | hits |
 | Farigiraf | Normal/Psychic | 520 | event | The Dreaming Quarter Lamps, The Dreaming Quarter (gift, Lv 67; quest None) |  |  |
 | Feebas | Water | 200 | wild | Ebbmouth (Good Rod, 2%, Lv 70-73, after Badge 12) |  | hits |
 | Ferroseed | Grass/Steel | 305 | wild | Voltaic Sluiceworks (cave, 5%, Lv 70-73, after Badge 12) |  | hits |
@@ -786,11 +788,13 @@
 | Garganacl | Rock | 500 | wild | Spinefall Gorge (grass, 6%, Lv 70-74) |  |  |
 | Gastly | Ghost/Poison | 310 | wild | Thistledown Manor (cave, 4%, Lv 70-73, after Badge 12) |  |  |
 | Gastrodon | Water/Ground | 475 | wild | The Grey Saltings (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
+| Gigalith | Rock | 515 | wild | The Vertebrae (grass, 20%, Lv 72-74) |  |  |
 | Gimmighoul | Ghost | 300 | wild | Antumbra Threshold (grass, 3%, Lv 70-73, after Badge 12) |  |  |
 | Glalie | Ice | 480 | wild | Frostfang Pass 2F (cave, 4%, Lv 70-73, after Badge 12) |  |  |
 | Gligar | Ground/Flying | 430 | wild | The Ironway (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
 | Glimmet | Rock/Poison | 350 | wild | Brinecut Mine 1F (cave, 2%, Lv 70-73, after Badge 12) |  |  |
 | Glimmora | Rock/Poison | 525 | wild | Geode Hollow (cave, 4%, Lv 69-74) |  |  |
+| Gliscor | Ground/Flying | 510 | wild | The Vertebrae (grass, 15%, Lv 72-74) |  | hits |
 | Golbat | Poison/Flying | 455 | wild | Static Tunnels Depths (cave, 4%, Lv 70-73, after Badge 12) |  |  |
 | Gothita | Psychic | 290 | event | The Yesterday's Road Dials, Yesterday's Road (gift, Lv 67; quest None) |  |  |
 | Gothitelle | Psychic | 490 | wild | The Obsidian Barrows (grass, 6%, Lv 68-72) |  |  |
@@ -803,7 +807,7 @@
 | Hatenna | Psychic | 265 | wild | Rimewood Glade (grass, 2%, Lv 70-73, after Badge 12) |  |  |
 | Hatterene | Psychic/Fairy | 510 | wild | The Dreaming Quarter (grass, 4%, Lv 72-73) |  |  |
 | Hattrem | Psychic | 370 | wild | Antumbra Threshold (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Haunter | Ghost/Poison | 405 | wild | Miasma Caverns (cave, 4%, Lv 70-73, after Badge 12) |  |  |
+| Haunter | Ghost/Poison | 405 | wild | Yesterday's Road (grass, 10%, Lv 71-73) |  |  |
 | Hawlucha | Fighting/Flying | 500 | wild | The Ferrymen's Mile (grass, 2%, Lv 70-73, after Badge 12) |  | hits |
 | Heracross | Bug/Fighting | 500 | wild | Gossamer Wood (Headbutt, 3%, Lv 70-73, after Badge 12) |  | hits |
 | Hippopotas | Ground | 330 | wild | The Brass Dunes (grass, 5%, Lv 70-73, after Badge 12) |  | hits |
@@ -823,7 +827,7 @@
 | Lucario | Fighting/Steel | 525 | wild | Echo Coliseum (grass, 3%, Lv 70-73, after Badge 12) |  | hits |
 | Magikarp | Water | 200 | wild | Spinefall Gorge (Old Rod, 60%, Lv 43-53) |  | hits |
 | Magnemite | Electric/Steel | 325 | wild | Voltaic Sluiceworks (cave, 5%, Lv 70-73, after Badge 12) |  | hits |
-| Magneton | Electric/Steel | 465 | wild | Static Tunnels Depths (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
+| Magneton | Electric/Steel | 465 | wild | Yesterday's Road (grass, 10%, Lv 71-73) |  | hits |
 | Magnezone | Electric/Steel | 535 | wild | Stormwatch Spire 2F (cave, 2%, Lv 70-73, after Badge 12) |  | hits |
 | Mareanie | Poison/Water | 305 | wild | Mirefen (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
 | Marill | Water/Fairy | 250 | wild | Thistledown Lea (surfing, 5%, Lv 70-73, after Badge 12) |  | hits |
@@ -861,7 +865,7 @@
 | Shellos | Water | 325 | wild | Lacecliff Walk (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
 | Shroomish | Grass | 295 | wild | Gossamer Wood (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
 | Sinistea | Ghost | 308 | wild | Thistledown Manor (cave, 4%, Lv 70-73, after Badge 12) |  |  |
-| Skarmory | Steel/Flying | 465 | wild | Lacecliff Walk (grass, 2%, Lv 70-73, after Badge 12) |  | hits |
+| Skarmory | Steel/Flying | 465 | wild | The Vertebrae (grass, 15%, Lv 72-74) |  | hits |
 | Slowking | Water/Psychic | 490 | wild | The Dreaming Quarter (grass, 6%, Lv 72-73) |  | hits |
 | Slowpoke | Water/Psychic | 315 | wild | Gullcry Caves 1F (cave, 5%, Lv 70-73, after Badge 12) |  | hits |
 | Slowpoke (form 1) | Psychic | 315 | wild | The Dreaming Quarter (grass, 6%, Lv 72-73) |  |  |
@@ -888,6 +892,7 @@
 | Toxapex | Poison/Water | 495 | wild | Mirefen (Super Rod, 5%, Lv 70-73, after Badge 12) |  | hits |
 | Toxicroak | Poison/Fighting | 490 | wild | The Rootdeep (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
 | Tsareena | Grass | 510 | wild | The Hart's Run (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
+| Tyranitar | Rock/Dark | 600 | wild | The Vertebrae (grass, 10%, Lv 72-74) |  |  |
 | Tyrogue | Fighting | 210 | event | The Obsidian Barrows Levers, The Obsidian Barrows (gift, Lv 67; quest None) |  | hits |
 | Venipede | Bug/Poison | 260 | wild | Gossamer Wood (grass, 3%, Lv 70-73, after Badge 12) |  |  |
 | Vulpix (form 1) | Ice | 299 | wild | Emberfall (grass, 4%, Lv 70-73, after Badge 12) |  |  |
@@ -899,7 +904,6 @@
 | Arcanine | Fire | 555 | evolution | from Growlithe | Firestone |  |
 | Bisharp | Dark/Steel | 490 | evolution | from Pawniard | Lv 52 | hits |
 | Blissey | Normal | 540 | evolution | from Chansey | Happiness |  |
-| Chandelure | Ghost/Fire | 520 | evolution | from Lampent | Duskstone |  |
 | Clefable | Fairy | 483 | evolution | from Clefairy | Moonstone |  |
 | Corviknight | Flying/Steel | 495 | evolution | from Corvisquire | Lv 38 | hits |
 | Crobat | Poison/Flying | 535 | evolution | from Golbat | Happiness |  |
@@ -908,7 +912,6 @@
 | Dugtrio | Ground | 425 | evolution | from Diglett | Lv 26 | hits |
 | Electabuzz | Electric | 490 | evolution | from Elekid | Lv 30 |  |
 | Espeon | Psychic | 525 | evolution | from Eevee | HappinessDay |  |
-| Excadrill | Ground/Steel | 508 | evolution | from Drilbur | Lv 31 | hits |
 | Flareon | Fire | 525 | evolution | from Eevee | Firestone |  |
 | Fraxure | Dragon | 410 | evolution | from Axew | Lv 38 |  |
 | Gallade | Psychic/Fighting | 518 | evolution | from Kirlia | Dawnstone | hits |
@@ -935,7 +938,6 @@
 | Tangrowth | Grass | 535 | evolution | from Tangela | HasMove ANCIENTPOWER | hits |
 | Togekiss | Fairy/Flying | 545 | evolution | from Togetic | Shinystone |  |
 | Togetic | Fairy/Flying | 405 | evolution | from Togepi | Happiness |  |
-| Tyranitar | Rock/Dark | 600 | evolution | from Pupitar | Lv 55 |  |
 | Umbreon | Dark | 525 | evolution | from Eevee | HappinessNight |  |
 | Vaporeon | Water | 525 | evolution | from Eevee | Waterstone | hits |
 | Whimsicott | Grass/Fairy | 480 | evolution | from Cottonee | Sunstone | hits |
@@ -947,7 +949,6 @@
 | Pokémon | Types | BST | How | Where / from | Evolves by | Answers |
 |---|---|---|---|---|---|---|
 | Dondozo | Water | 530 | event | Darkglass Mine B1F, the flooded chamber (battle, Lv 69; quest None) |  |  |
-| Gigalith | Rock | 515 | wild | Stonesleep (grass, 6%, Lv 76-77) |  |  |
 | Jangmo-o | Dragon | 300 | wild | The Jawbone Ridge (grass, 4%, Lv 72-76) |  |  |
 | Linoone (form 1) | Dark/Normal | 420 | wild | Hindmoor (grass, 4%, Lv 74-78) |  | hits+immune |
 | Sinistea (form 1) | Ghost | 308 | event | Vane Hall's music room (battle, Lv 64; quest None) |  | hits |
@@ -1040,7 +1041,6 @@
 |---|---|---|---|---|---|---|
 | Conkeldurr | Fighting | 505 | wild | Sovereign's Ascent 1F (cave, 4%, Lv 86-91) |  |  |
 | Electivire | Electric | 540 | wild | The Glassfall Scar (grass, 6%, Lv 89-93) |  |  |
-| Gliscor | Ground/Flying | 510 | wild | The Glassfall Scar (grass, 6%, Lv 89-93) |  |  |
 | Golem | Rock/Ground | 495 | wild | Sovereign's Ascent 2F (cave, 6%, Lv 87-92) |  |  |
 | Machamp | Fighting | 505 | wild | Sovereign's Ascent 1F (cave, 4%, Lv 86-91) |  |  |
 | Magmortar | Fire | 540 | wild | The Glassfall Scar (grass, 6%, Lv 89-93) |  |  |
