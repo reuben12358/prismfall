@@ -108,6 +108,7 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   79 fights' win rates (`tools/audit/boss_table.py`). Acts II–V's story fights are re-keyed to the caps in force
   (`WRB.rekey`), the Festival to its rule of 95. Changed: Casual Odessa, Ilsa, Bastian, Magnus, Nyx −2 levels; the
   Casual orchard Heracross (Attack ×0.55, HP ×0.8); Reid's first partner is a Lillipup; Chapter 1's road is a ramp.
+- [x] **2026-12-20, later: every Casual boss team has its Standard team's count** (Reuben: "maintain consistency of 6 mons rather than nerfing the fight by taking out mons"). 152 Pokemon added back to 94 Casual teams (at the team's own Casual levels, level-up moves, its IVs, no EVs, no item); `tools/audit/casual_counts.py` in run_checks. Then `tools/content/tune_casual.py` lowered levels only, all six together, until each Warden's Casual rate was 85%+ over 60 fights; checked over 90: Gyms 1-18 83-100% (Rook, Corvin, Celestine and Anja 83), Zekrom 84. Level shifts: Tamsin, Marisol, Rook -3; Sahar, Brann, Celestine -4; Nyx -5; Sigrun -6; Odessa, Bastian -2; Anja -3; Ilsa, Ysolde, Magnus -1.
 - [x] **2026-12-20, Casual retuned (reboot fights, 60-90 fights each):** Magnus 71 → 87%, Nyx 82 → 90%, Sigrun 42 → 86%, Kyogre 77 → 87%, Groudon 69 → 88%, Zekrom 81 → 88%. Casual only: no Full Restore and no Mega for Magnus, Nyx and Sigrun; Sigrun four Pokémon (no Kommo-o), 3 levels off; the three legends' Casual stat multipliers lower. Standard and Hard untouched.
 - [ ] Casual still under 82% (old story only): ~~Tamsin 73~~ (86% over 180 fights, 2026-12-18: the 73 was a 30-fight sample), Magnus 73, Nyx 73, Sigrun 53; Kyogre 77, Groudon 63,
   Zekrom 77; Festival K8 77, K9 60, Valen 67, Voss 40, the Gilded King 53, Quent 27. Sigrun's is the matchup, not her
@@ -132,8 +133,8 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   re-dressed for the reboot (36 old-story characters stand in it); (the Wyrmspine's field: withdrawn 12-19);trainers on the road into Gyms 13 and 16; the way from the Rimed Sands to the Pilgrim Pass; Giratina's
   question read by something; Harlan's, Astrid's, Maren's and Daro's faces; the `OCTAVE_SINGER` charset; twelve
   placeholder lines (nine doors, three Plate warnings).
-- [ ] For Reuben: the finale is three fights in a row five levels over the cap of 95 (Solis and Ilana 98–100, Orin
-  six at 100, Arceus 100). Left as built.
+- [x] The finale is three fights in a row five levels over the cap of 95 (Solis and Ilana 98–100, Orin six at 100,
+  Arceus 100). Reuben, 2026-12-20: "keep it hard!" Left as built.
 - [ ] Waiting on Gemini: Juno's pre-battle lines, the 741 → 742 road (or Odessa's line), the Mainline plaza's south
   side, old flavour live on reboot saves. From 12-18: a spoken line from Skyreach to Lucent, Odessa's news said
   twice, the two `:stay_line` placeholders, the Wardens' second-visit lines, Ironreach's townsfolk for Chapter 8,

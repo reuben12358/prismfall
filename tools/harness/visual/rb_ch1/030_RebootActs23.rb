@@ -316,6 +316,13 @@ class << DemoRun
     # Odessa waits in the Pit's foyer with HM02 once Kaito is beaten (story_reboot_gyms.py); Chapter 18 flies with it
     if !$bag.has?(:HM02)
       w_try("Ch8 Odessa's HM02 in the Pit's foyer") do
+        # leaving the Pit sets you down on its door (21,35): a player steps off it and back on to go in again
+        [[4, -1, 0], [6, 1, 0], [2, 0, 1]].each do |d, dx, dy|
+          next if !$game_player.passable?($game_player.x, $game_player.y, d)
+          $game_player.send({ 4 => :move_left, 6 => :move_right, 2 => :move_down }[d])
+          w_run(40, 8) { !$game_player.moving? }
+          break
+        end
         w_go(270)
         w_do("RB Odessa (HM02 Fly)")
         w_go(260)

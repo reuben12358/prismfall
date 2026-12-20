@@ -86,6 +86,7 @@ check doors                  300 ""         "$PY" -I tools/audit/doors.py --kind
 check reboot_moves           300 ""         "$PY" -I tools/audit/reboot_moves.py --strict
 check reboot_retire          300 ""         "$PY" -I tools/audit/reboot_retire.py --check --quiet
 check validate_trainers      120 "$NONZERO" "$PY" -I tools/validate_trainers.py
+check casual_counts          60 "[1-9][0-9]* short" "$PY" -I tools/audit/casual_counts.py
 check validate_fields        120 "$NONZERO" ruby tools/validate_fields.rb
 check validate_encounters    120 "$NONZERO" "$PY" -I tools/validate_encounters.py
 check validate_map_trainers  120 "$NONZERO" "$PY" -I tools/validate_map_trainers.py
