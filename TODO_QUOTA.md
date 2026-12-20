@@ -84,7 +84,7 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   check), `story_zzz_door_fixes.py` (44 maps).
 - [ ] The walker does not stop for Odessa's HM02 after Gym 8, so its flight from the Rimed Sands to Wyrmrest
   (Chapter 18 → 19) is done by hand and logged FORCED. Have rb19 take the gift.
-- [ ] Gym puzzle rooms 13–18 are not walked (the walk is set down in each arena). In progress 2026-12-19.
+- [x] Gym puzzle rooms 13–18 walked blind, no skip (`design/GYMS_13_18_BLIND.md`, `design/GYMS_BLIND_NOSKIP.md`, 2026-12-19).
 - [ ] The shared-gate hop 594 → 690 was blocked for the walker in the Acts II–III walk of 12-19 (it read my gate's
   way back as a road). The walker's map graph is corrected; that chapter has not been run again.
 - [ ] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
@@ -108,7 +108,8 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   79 fights' win rates (`tools/audit/boss_table.py`). Acts II–V's story fights are re-keyed to the caps in force
   (`WRB.rekey`), the Festival to its rule of 95. Changed: Casual Odessa, Ilsa, Bastian, Magnus, Nyx −2 levels; the
   Casual orchard Heracross (Attack ×0.55, HP ×0.8); Reid's first partner is a Lillipup; Chapter 1's road is a ramp.
-- [ ] Casual still under 82%: ~~Tamsin 73~~ (86% over 180 fights, 2026-12-18: the 73 was a 30-fight sample), Magnus 73, Nyx 73, Sigrun 53; Kyogre 77, Groudon 63,
+- [x] **2026-12-20, Casual retuned (reboot fights, 60-90 fights each):** Magnus 71 → 87%, Nyx 82 → 90%, Sigrun 42 → 86%, Kyogre 77 → 87%, Groudon 69 → 88%, Zekrom 81 → 88%. Casual only: no Full Restore and no Mega for Magnus, Nyx and Sigrun; Sigrun four Pokémon (no Kommo-o), 3 levels off; the three legends' Casual stat multipliers lower. Standard and Hard untouched.
+- [ ] Casual still under 82% (old story only): ~~Tamsin 73~~ (86% over 180 fights, 2026-12-18: the 73 was a 30-fight sample), Magnus 73, Nyx 73, Sigrun 53; Kyogre 77, Groudon 63,
   Zekrom 77; Festival K8 77, K9 60, Valen 67, Voss 40, the Gilded King 53, Quent 27. Sigrun's is the matchup, not her
   levels (−3 moved it 53 → 57). Retune the old story's bosses when the reboot's Acts II–V are built.
 - [x] The reboot's Acts II–III walked in the engine (Reuben, 2026-12-17): `design/REBOOT_ACTS23_PLAYTEST.md`. Legs

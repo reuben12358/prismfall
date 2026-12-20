@@ -18,7 +18,7 @@ Prismfall::Bosses.register(:GROUDON_UNDERSANDS, {
   :moves      => { :CASUAL => [:EARTHQUAKE, :STONEEDGE, :FIREPUNCH, :ROCKTOMB], :default => [:EARTHQUAKE, :STONEEDGE, :FIREPUNCH, :BULKUP] },
   :bars       => { :CASUAL => 2, :default => 3 },
   # Casual only (2026-11-24): eased offence and HP and no setup move; Standard and Hard are as designed (hard on purpose).
-  :stat_mults => { :CASUAL => { :HP => 0.75, :ATTACK => 0.6, :SPECIAL_ATTACK => 0.6 }, :HARD => { :DEFENSE => 1.15, :SPECIAL_DEFENSE => 1.15 } },
+  :stat_mults => { :CASUAL => { :HP => 0.65, :ATTACK => 0.5, :SPECIAL_ATTACK => 0.5 }, :HARD => { :DEFENSE => 1.15, :SPECIAL_DEFENSE => 1.15 } },
   :field      => :DESERT,
   :catch      => false,
   :intro      => ["The red rock opens one eye... Groudon has awoken beneath the dry well!",

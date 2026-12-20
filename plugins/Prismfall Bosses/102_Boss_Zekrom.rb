@@ -16,7 +16,7 @@ Prismfall::Bosses.register(:ZEKROM_ENGINE, {
   :moves         => [:FUSIONBOLT, :DRAGONCLAW, :CRUNCH, :HONECLAWS],
   :bars          => { :CASUAL => 2, :STANDARD => 3, :HARD => 4 },
   # Casual only (2026-11-24): eased offence and HP and no setup move; Standard and Hard are as designed (hard on purpose).
-  :stat_mults    => { :CASUAL => { :HP => 0.7, :ATTACK => 0.5, :SPECIAL_ATTACK => 0.5 }, :HARD => { :DEFENSE => 1.15, :SPECIAL_DEFENSE => 1.15 } },
+  :stat_mults    => { :CASUAL => { :HP => 0.65, :ATTACK => 0.47, :SPECIAL_ATTACK => 0.5 }, :HARD => { :DEFENSE => 1.15, :SPECIAL_DEFENSE => 1.15 } },
   :field         => :FACTORY,
   :catch         => false,
   :intro         => ["Zekrom strains against the golden cables of the Engine core!"],

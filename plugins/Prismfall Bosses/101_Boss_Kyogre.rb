@@ -18,7 +18,7 @@ Prismfall::Bosses.register(:KYOGRE_ISENMAR, {
                    :default  => [:MUDDYWATER, :ICEBEAM, :CALMMIND, :AQUARING] },
   :bars       => { :CASUAL => 2, :default => 3 },
   # Standard drops Bar-1 Calm Mind (still learns Calm Mind on Bar-3 Primal); Hard keeps full setup from Bar 1.
-  :stat_mults => { :CASUAL => { :HP => 0.7, :ATTACK => 0.5, :SPECIAL_ATTACK => 0.5 }, :HARD => { :DEFENSE => 1.15, :SPECIAL_DEFENSE => 1.15 } },
+  :stat_mults => { :CASUAL => { :HP => 0.65, :ATTACK => 0.5, :SPECIAL_ATTACK => 0.46 }, :HARD => { :DEFENSE => 1.15, :SPECIAL_DEFENSE => 1.15 } },   # Casual (2026-12-20: 77% -> 82%+)
   :field      => :FROZEN_LAKE,
   :catch      => false,
   :intro      => ["The frozen sea heaves... Kyogre has awoken beneath the ice!"],
