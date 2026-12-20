@@ -198,4 +198,79 @@ events:
   at: [31, 46]
   item: SPELLTAG
   hidden: true
+- type: event
+  name: Box c15_dia_2 plaque
+  at: [27, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c15_dia_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_dia_2 0
+  at: [29, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_dia_2, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_dia_2 1
+  at: [31, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_dia_2, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_dia_2 2
+  at: [33, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_dia_2, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_dia_2 3
+  at: [35, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_dia_2, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
 raw: data/raw/800.npy

@@ -716,4 +716,154 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: Box c07_swa_6 plaque
+  at: [54, 3]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c07_swa_6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_swa_6 0
+  at: [56, 3]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_swa_6, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_swa_6 1
+  at: [58, 3]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_swa_6, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_swa_6 2
+  at: [60, 3]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_swa_6, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_lev_14 plaque
+  at: [36, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c07_lev_14)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_lev_14 0
+  at: [38, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_lev_14, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_lev_14 1
+  at: [40, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_lev_14, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_lev_14 2
+  at: [42, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_lev_14, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_lev_14 3
+  at: [44, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_lev_14, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_lev_14 4
+  at: [46, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_lev_14, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
 raw: data/raw/641.npy

@@ -233,4 +233,79 @@ events:
   at: [56, 39]
   item: STARPIECE
   hidden: true
+- type: event
+  name: Box c08_seq_3 plaque
+  at: [55, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c08_seq_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_seq_3 0
+  at: [57, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_seq_3, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_seq_3 1
+  at: [59, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_seq_3, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_seq_3 2
+  at: [61, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_seq_3, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_seq_3 3
+  at: [63, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_seq_3, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
 raw: data/raw/673.npy

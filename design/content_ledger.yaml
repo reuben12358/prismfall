@@ -1,0 +1,66 @@
+# Prismfall's side puzzles, for tools/audit/content_by_chapter.py (Claude, 2026-12-20).
+# One entry is one optional puzzle a player can solve outside a gym's own route (a dungeon room, a mastery room, a
+# secret room, a puzzle box). Every entry names its map and at least one event it is built from: the audit finds them
+# in the built map or the entry does not count. Chapter = the map's segment + 1 (design/maps.json) unless `chapter`
+# says otherwise (a later gate). Side quests and event Pokemon are not listed here: the audit counts them from the
+# quest data (a reboot save, tools/harness/run_content_reach.rb) and the built maps. Puzzle boxes generated from
+# mapgen/puzzles/boxes.py add themselves (they are not listed here).
+puzzles:
+  # ---- Act I
+  - {id: d1_chime, name: "The Glassed Orchard: the chime rows", map: 522, events: ["Chime post"]}
+  - {id: d4_points, name: "Brinecut Mine: the points", map: 544, events: ["Points P1"]}
+  - {id: d4_lamps, name: "Brinecut Mine B1F: lamps and the pump", map: 545, events: ["Lamp 1", "Pump wheel"]}
+  - {id: d5_gallery, name: "Thistledown Manor: the portrait gallery", map: 546, events: ["Portrait 1"]}
+  - {id: d5_dining, name: "Thistledown Manor: the dining room", map: 546, events: ["Armchair d1"]}
+  - {id: d5_dolls, name: "Thistledown Manor: the doll buttons", map: 546, events: ["Doll button 1"]}
+  - {id: d5_attic, name: "Thistledown Manor: the attic stage", map: 547, events: ["Attic stage"]}
+  - {id: d2_curtains, name: "Gossamer Deepwood: the silk curtains", map: 525, events: ["Silk curtain 1"]}
+  - {id: d2_lanterns, name: "Gossamer Deepwood: the lantern hollow", map: 525, events: ["Anchor post alpha"]}
+  - {id: d3_anchors, name: "Cocoonfall Hollow: the crystal-silk anchors", map: 548, events: ["Anchor 1", "Bridge a 1"]}
+  - {id: d6_tide, name: "Gullcry Caves: the tide counts your steps", map: 564, events: ["Tide clock"]}
+  - {id: d7_loom, name: "The Rimewood: the Frost Loom", map: 562, events: ["Frozen thread (left)"]}
+  - {id: d8_frames, name: "The Rehearsal: between the frames", map: 568, events: ["Frame clock"]}
+  - {id: d9_revolve, name: "Pell Backstage: the old revolve", map: 151, events: ["Rope 1"]}
+  - {id: d9_loft, name: "Pell Backstage: the Fly Loft", map: 152, events: ["Loft rope 1 L"]}
+  - {id: d9_trap, name: "Pell Backstage: the Trap Room", map: 153, events: ["Crank"]}
+  - {id: g2_knot, name: "Granny's Knot (Gym 2 mastery)", map: 134, events: ["Treadle 1"]}
+  - {id: frostwick_gusts, name: "Frostwick Pass: the gusts", map: 577, events: ["Gust 0"]}
+  - {id: fv_marks, name: "Gossamer Wood: Fernveil's five leaf-marks", map: 524, events: ["RB Leaf-Mark #1"], chapter: 3}
+  - {id: x6, name: "X6 the Lift Shafts", map: 940, events: ["Lift A (F0 to F1)"]}
+  - {id: sluice_breakers, name: "Voltaic Sluiceworks: the breakers", map: 584, events: ["West Breaker Console"]}
+  - {id: sluice_turbine, name: "Voltaic Sluiceworks: the turbine hall", map: 585, events: ["Turbine Log Console"]}
+  - {id: g4_core, name: "Circuit Gym core: the empty Plate socket (mastery)", map: 193, events: ["Splice node"]}
+  # ---- Act II
+  - {id: x3, name: "X3 the Shelf Ledger", map: 941, events: ["Lever A"]}
+  - {id: static_tunnels, name: "Static Tunnels: the boulders", map: 604, events: ["Tunnel Boulder"]}
+  - {id: static_depths, name: "Static Tunnels Depths: the boulder", map: 605, events: ["Depths Boulder"]}
+  - {id: g5_mural, name: "Duneholt: the Mural Gallery (Gym 5 mastery)", map: 212, events: ["Elector Glyph A (Wave)"]}
+  - {id: x2, name: "X2 the Seven Crystals", map: 942, events: ["Crystal 1"]}
+  - {id: ossuary, name: "Ossuary of Dunes: write the word", map: 624, events: ["Ossuary Boulder E"]}
+  - {id: script_vault, name: "Ossuary Script Vault: the Aurel ciphers", map: 625, events: ["West Tablet — Aurel Cipher I"]}
+  - {id: g7_mould, name: "Cindervault: the cracked-mould vault (Gym 7 mastery)", map: 252, events: ["Cracked-Mould Mastery Hoard"]}
+  - {id: cinderhorn_1f, name: "The Cinderhorn 1F: vent valves", map: 664, events: ["1F Vent Valve B1"]}
+  - {id: cinderhorn_2f, name: "The Cinderhorn 2F: pressure and pools", map: 665, events: ["2F Vent Valve C1"]}
+  - {id: cinderhorn_caldera, name: "The Cinderhorn Caldera: the last pool", map: 666, events: ["Bridge Caldera C1 1"]}
+  # ---- Act III
+  - {id: x1, name: "X1 the Twin Stones", map: 943, events: ["Chained Stone A"]}
+  - {id: heartwood_loom, name: "Gossamer Heartwood: the silk-loom anchors", map: 703, events: ["Silk-Loom Anchor West"]}
+  - {id: ice_vault, name: "The Ice Vault: whalesong", map: 308, events: ["Whalesong Monolith I (Low)"]}
+  - {id: vault_depths, name: "The Vault Depths: the song pillars", map: 318, events: ["Song Pillar I (Low - Wavy)"], chapter: 10}
+  - {id: mirror_mere, name: "Mirror Mere: the three cracks", map: 742, events: ["Crack 1 (West)"]}
+  - {id: hall_of_mirrors, name: "The Palace of Glass: the Hall of Mirrors", map: 348, events: ["HallOfMirrorsRuntime"]}
+  - {id: g12_quiet, name: "Lucent: the Quiet Room (Gym 12 mastery)", map: 353, events: ["Reader A"]}
+  # ---- Act IV
+  - {id: g13_seams, name: "Cragholm: the seam receptors (Gym 13 mastery)", map: 374, events: ["Receptor SeamRed"], chapter: 13}
+  - {id: x4, name: "X4 the Cracked Glyph", map: 944, events: ["Cracked_7_6"]}
+  - {id: depths_trials, name: "Reverse Depths: the mirror trials", map: 806, events: ["RB Mirror trial 1"]}
+  - {id: depths_plates, name: "Reverse Depths: the mirror-stone plates", map: 806, events: ["West Mirror-Stone Plate"]}
+  - {id: aurelia_bells, name: "Drowned Spires: the air bells", map: 824, events: ["West Air Bell Rope (S571)"]}
+  - {id: aurelia_sluices, name: "Air Halls: the floodgate sluices", map: 825, events: ["Floodgate Sluice 1 (S572)"]}
+  - {id: aurelia_manifold, name: "Gilded Throne Vault: the floodgate manifold", map: 826, events: ["Sun Court Floodgate Manifold"]}
+  # ---- Act V (the Mega Stone puzzles wait for their stones' badges)
+  - {id: x5, name: "X5 the Sliding Mural", map: 945, events: ["Mural Slot 1"]}
+  - {id: sealed_stacks, name: "Lucent Athenaeum: the Unread Shelf", map: 345, events: ["Unread Shelf Plaque"], chapter: 17}
+  - {id: mirror_maze, name: "The Looking-Glass Wood: the mirror maze", map: 752, events: ["Mirror Heart Veil 41"], chapter: 17}
+  - {id: sorting_line, name: "Strade Works: the sorting line", map: 403, events: ["Diverter A"], chapter: 18}
+  - {id: g18_heir, name: "Wyrmrest: the Great Heir Scale (Gym 18 mastery)", map: 470, events: ["Great Heir Scale Pan (Mastery)"]}

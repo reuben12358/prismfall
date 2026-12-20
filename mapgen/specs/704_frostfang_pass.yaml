@@ -406,4 +406,94 @@ events:
     through: true
   at: [34, 61]
   story: ch11
+- type: event
+  name: Box c10_lev_7 plaque
+  at: [37, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c10_lev_7)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: puzzle_boxes
+- type: event
+  name: Box c10_lev_7 0
+  at: [39, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c10_lev_7, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: puzzle_boxes
+- type: event
+  name: Box c10_lev_7 1
+  at: [41, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c10_lev_7, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: puzzle_boxes
+- type: event
+  name: Box c10_lev_7 2
+  at: [43, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c10_lev_7, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: puzzle_boxes
+- type: event
+  name: Box c10_lev_7 3
+  at: [45, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c10_lev_7, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: puzzle_boxes
+- type: event
+  name: Box c10_lev_7 4
+  at: [47, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c10_lev_7, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: puzzle_boxes
 raw: data/raw/704.npy

@@ -404,4 +404,34 @@ events:
   to: {map: 721, x: 36, y: 3, dir: down}
   se: Door exit
   story: door_fixes
+- type: event
+  name: Box c11_rid_4 plaque
+  at: [48, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c11_rid_4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
+- type: event
+  name: Box c11_rid_4 0
+  at: [50, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c11_rid_4, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
 raw: data/raw/730.npy

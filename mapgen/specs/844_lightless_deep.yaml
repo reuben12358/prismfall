@@ -526,4 +526,64 @@ events:
   name: Item MAXREVIVE
   at: [29, 10]
   item: MAXREVIVE
+- type: event
+  name: Box c17_seq_10 plaque
+  at: [26, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c17_seq_10)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
+- type: event
+  name: Box c17_seq_10 0
+  at: [28, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c17_seq_10, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
+- type: event
+  name: Box c17_seq_10 1
+  at: [30, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c17_seq_10, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
+- type: event
+  name: Box c17_seq_10 2
+  at: [32, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c17_seq_10, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
 raw: data/raw/844.npy

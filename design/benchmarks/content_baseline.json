@@ -1,0 +1,110 @@
+{
+ "1": {
+  "side_puzzles": 3,
+  "side_quests": 5,
+  "event_mons": 5,
+  "puzzle_mons": 2
+ },
+ "2": {
+  "side_puzzles": 9,
+  "side_quests": 4,
+  "event_mons": 10,
+  "puzzle_mons": 3
+ },
+ "3": {
+  "side_puzzles": 15,
+  "side_quests": 8,
+  "event_mons": 8,
+  "puzzle_mons": 2
+ },
+ "4": {
+  "side_puzzles": 7,
+  "side_quests": 10,
+  "event_mons": 10,
+  "puzzle_mons": 2
+ },
+ "5": {
+  "side_puzzles": 7,
+  "side_quests": 7,
+  "event_mons": 7,
+  "puzzle_mons": 3
+ },
+ "6": {
+  "side_puzzles": 8,
+  "side_quests": 10,
+  "event_mons": 9,
+  "puzzle_mons": 5
+ },
+ "7": {
+  "side_puzzles": 19,
+  "side_quests": 5,
+  "event_mons": 7,
+  "puzzle_mons": 4
+ },
+ "8": {
+  "side_puzzles": 12,
+  "side_quests": 6,
+  "event_mons": 12,
+  "puzzle_mons": 9
+ },
+ "9": {
+  "side_puzzles": 10,
+  "side_quests": 9,
+  "event_mons": 11,
+  "puzzle_mons": 2
+ },
+ "10": {
+  "side_puzzles": 10,
+  "side_quests": 2,
+  "event_mons": 4,
+  "puzzle_mons": 3
+ },
+ "11": {
+  "side_puzzles": 6,
+  "side_quests": 3,
+  "event_mons": 4,
+  "puzzle_mons": 2
+ },
+ "12": {
+  "side_puzzles": 13,
+  "side_quests": 1,
+  "event_mons": 11,
+  "puzzle_mons": 10
+ },
+ "13": {
+  "side_puzzles": 11,
+  "side_quests": 9,
+  "event_mons": 13,
+  "puzzle_mons": 8
+ },
+ "14": {
+  "side_puzzles": 10,
+  "side_quests": 4,
+  "event_mons": 11,
+  "puzzle_mons": 6
+ },
+ "15": {
+  "side_puzzles": 10,
+  "side_quests": 3,
+  "event_mons": 10,
+  "puzzle_mons": 5
+ },
+ "16": {
+  "side_puzzles": 10,
+  "side_quests": 4,
+  "event_mons": 7,
+  "puzzle_mons": 1
+ },
+ "17": {
+  "side_puzzles": 13,
+  "side_quests": 7,
+  "event_mons": 9,
+  "puzzle_mons": 6
+ },
+ "18": {
+  "side_puzzles": 7,
+  "side_quests": 7,
+  "event_mons": 6,
+  "puzzle_mons": 2
+ }
+}

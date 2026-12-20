@@ -295,4 +295,109 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_IS_SAGA_OF_THE_ICE)'}
+- type: event
+  name: Box c11_tog_1 plaque
+  at: [38, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c11_tog_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
+- type: event
+  name: Box c11_tog_1 0
+  at: [40, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c11_tog_1, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
+- type: event
+  name: Box c11_tog_1 1
+  at: [42, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c11_tog_1, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
+- type: event
+  name: Box c11_tog_1 2
+  at: [44, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c11_tog_1, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
+- type: event
+  name: Box c11_tog_1 3
+  at: [46, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c11_tog_1, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
+- type: event
+  name: Box c11_tog_1 4
+  at: [48, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c11_tog_1, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
+- type: event
+  name: Box c11_tog_1 5
+  at: [50, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c11_tog_1, 5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
 raw: data/raw/921.npy

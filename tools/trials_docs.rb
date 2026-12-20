@@ -57,7 +57,7 @@ if ARGV.include?("--json")
     end,
     "talk" => TR::TALK.map { |k, t| [k, { "board" => t[:board], "rows" => t[:rows].map { |r| r.map(&:to_s) } }] }.to_h,
     "mons" => EM.ids.map { |id| d = EM.get(id); { "id" => id, "species" => d[:species], "form" => d[:form], "kind" => d[:kind], "chapter" => d[:chapter],
-                                                 "badges" => d[:badges], "map" => d[:map], "quest" => d[:quest], "stub" => !!d[:stub],
+                                                 "badges" => d[:badges], "map" => d[:map], "quest" => d[:quest], "stub" => !!d[:stub], "puzzle" => d[:puzzle],
                                                  "level" => d[:level], "ability" => d[:ability], "where" => d[:where],
                                                  "catchable" => (d[:kind] == :battle && d[:catchable] == false) ? false : true } }
   }

@@ -131,3 +131,33 @@ events:
   at: [4, 11]
   item: DRAGONFANG
   name: Rampart Dragon Fang
+- type: event
+  name: Box c07_rid_4 plaque
+  at: [7, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c07_rid_4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_rid_4 0
+  at: [9, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_rid_4, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes

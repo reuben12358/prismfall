@@ -473,3 +473,63 @@ events:
     through: true
   at: [11, 0]
   story: ch15
+- type: event
+  name: Box c11_seq_3 plaque
+  at: [45, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c11_seq_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
+- type: event
+  name: Box c11_seq_3 0
+  at: [47, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c11_seq_3, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
+- type: event
+  name: Box c11_seq_3 1
+  at: [49, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c11_seq_3, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes
+- type: event
+  name: Box c11_seq_3 2
+  at: [51, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c11_seq_3, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  story: puzzle_boxes

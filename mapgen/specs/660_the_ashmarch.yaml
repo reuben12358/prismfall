@@ -993,4 +993,64 @@ events:
       var: [RB_CH7_STEP, 2]
     through: true
   story: reboot_ch7
+- type: event
+  name: Box c08_log_5 plaque
+  at: [74, 51]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c08_log_5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_log_5 0
+  at: [76, 51]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_log_5, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_log_5 1
+  at: [78, 51]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_log_5, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_log_5 2
+  at: [80, 51]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_log_5, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
 raw: data/raw/660.npy

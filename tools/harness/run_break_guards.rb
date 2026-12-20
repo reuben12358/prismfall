@@ -1506,6 +1506,112 @@ check("no puzzle skips: every skip choice (Casual's too) leaves its menu, the me
       ns[:hidden] && ns[:shown] == ["Check pan weight", "Leave"] && ns[:keep] == [0, 2] && ns[:heard] == 2 &&
         ns[:calls].first == [2, 2] && ns[:plain] == 1 && ns[:old] == [false, false] && ns[:skip] == false, ns.inspect)
 
+# ---- 2026-12-20: the puzzle boxes (Reuben: "at every point i would love for us to have more content than reborn/rejuv at
+# their respective peaks"). mapgen/puzzles/boxes.py proves each box; here the engine (Puzzles 009) plays the proved
+# solution, a wrong answer hurts, Reset Puzzle puts the board back, the reward comes once, every gift is inside its
+# line's floor and answers no Warden still ahead, and each box's events are on its map from its chapter.
+bx = begin
+  pz = File.join(__dir__, "..", "..", "plugins", "Prismfall Puzzles")
+  %w[001_Puzzles_Core.rb 002_Puzzles_Rooms.rb].each { |f| load File.join(pz, f) } if !defined?(PrismfallPuzzles) || !PrismfallPuzzles.respond_to?(:reset)
+  load File.join(pz, "009_Puzzles_Boxes.rb") if !defined?(PrismfallPuzzles::Box)
+  load File.join(__dir__, "..", "..", "maps_out", "Plugins", "Prismfall Maps", "007_PuzzleRooms.rb") if PrismfallPuzzles::BOXES.empty?
+  plan = JSON.parse(File.read(File.join(__dir__, "..", "..", "mapgen", "puzzles", "boxes_plan.json")))["boxes"]
+  floors = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "line_floors.json")))
+  wardens = JSON.parse(File.read(File.join(__dir__, "..", "..", "design", "warden_gates.json")))["wardens"]
+  em = Prismfall::EventMons
+  bx_pick = 0
+  $game_map.define_singleton_method(:refresh) { nil } if $game_map && !$game_map.respond_to?(:refresh)   # the harness map
+  msg0 = method(:pbMessage); conf0 = method(:pbConfirmMessage)
+  Object.send(:define_method, :pbMessage) { |_m, cmds = nil, *_r, &_b| cmds ? bx_pick : 0 }
+  Object.send(:define_method, :pbConfirmMessage) { |*_a, &_b| true }
+  probs = []; specs = {}; solved = 0; mons = 0
+  party0 = $player.party.dup; badges0 = $player.badges.dup
+  nick0 = $PokemonSystem.givenicknames; $PokemonSystem.givenicknames = 1   # no naming screen in the harness
+  plan.each do |b|
+    id = b["id"].to_sym
+    box = PrismfallPuzzles::BOXES[id]
+    if !box
+      probs << "#{id}: not in BOXES (Prismfall Maps 007)"; next
+    end
+    PrismfallPuzzles::Box.store.delete(:"box_#{id}")
+    $player.party = [Pokemon.new(:PIKACHU, 50)]
+    $player.badges = Array.new(18) { |i| i < b["chapter"] - 1 }
+    hp = $player.party[0].totalhp
+    items = Array(box[:reward][:items]).map { |it, q| [it.to_sym, $bag.quantity(it.to_sym), q] }
+    case b["family"]
+    when "logic"
+      wrong = (0...b["params"]["statements"].length).find { |i| i != b["params"]["answer"] }
+      PrismfallPuzzles::Box.use(id, wrong)
+      probs << "#{id}: a wrong statue did not hurt" if $player.party[0].hp >= hp
+      probs << "#{id}: a wrong statue solved it" if PrismfallPuzzles::Box.solved?(id)
+    when "riddle"
+      bx_pick = (b["params"]["answer"] + 1) % b["params"]["choices"].length
+      PrismfallPuzzles::Box.use(id, 0)
+      probs << "#{id}: a wrong answer did not hurt" if $player.party[0].hp >= hp
+      bx_pick = b["params"]["answer"]
+    when "sequence"
+      first = b["params"]["order"][0]
+      PrismfallPuzzles::Box.use(id, (first + 1) % b["params"]["order"].length)
+      probs << "#{id}: a wrong bell did not start it again" if PrismfallPuzzles::Box.st(id)[:s] != [0]
+    else
+      PrismfallPuzzles::Box.use(id, 0)
+      PrismfallPuzzles.reset(:"box_#{id}", false, false)
+      probs << "#{id}: Reset Puzzle did not put the board back" if PrismfallPuzzles::Box.st(id)[:s] != b["params"]["start"]
+    end
+    b["solution"].each { |n| PrismfallPuzzles::Box.use(id, n) }
+    if !PrismfallPuzzles::Box.solved?(id)
+      probs << "#{id}: the proved solution #{b['solution'].inspect} does not solve it in the engine"; next
+    end
+    solved += 1
+    items.each { |it, before, q| probs << "#{id}: #{it} not given (#{before} -> #{$bag.quantity(it)})" if $bag.quantity(it) != before + (q || 1) }
+    if (mon = box[:reward][:mon])
+      d = em.get(mon.to_sym)
+      got = $player.party.any? { |pk| pk.species == d[:species] } || ($PokemonStorage && $PokemonStorage.boxes.any? { |bb| bb.pokemon.compact.any? { |pk| pk.species == d[:species] } })
+      probs << "#{id}: #{mon} not given" if !got
+      mons += 1 if got
+      probs << "#{mon}: :badges #{d[:badges]} for Chapter #{d[:chapter]}" if d[:badges] != d[:chapter] - 1 || d[:chapter] != b["chapter"]
+      sp = GameData::Species.get_species_form(d[:species], d[:form] || 0)
+      probs << "#{mon}: legendary" if (sp.flags & %w[Legendary Mythical UltraBeast Paradox]).any?
+      line = [d[:species]]; q = [d[:species]]
+      while (x = q.shift)
+        GameData::Species.get(x).get_evolutions(true).each { |e| next if line.include?(e[0]); line << e[0]; q << e[0] }
+      end
+      fl = line.map { |x| floors[x.to_s] || 0 }.max
+      probs << "#{mon}: line floor #{fl} > #{d[:badges]} badges" if fl > d[:badges]
+      types = line.map { |x| GameData::Species.get(x).types }.flatten.uniq.map(&:to_s)
+      wardens.each_with_index do |w, i|
+        next if i + 1 <= d[:badges] || !w["answers"]
+        hit = types & w["answers"]
+        probs << "#{mon}: #{hit.join('/')} answers Warden #{i + 1}" if hit.any?
+      end
+    end
+    again = $bag.quantity(items[0][0])
+    PrismfallPuzzles::Box.win(id)
+    probs << "#{id}: paid twice" if $bag.quantity(items[0][0]) != again
+    f = File.join(__dir__, "..", "..", "mapgen", "specs", b["spec"])
+    specs[f] ||= YAML.load_stream(File.read(f)).select { |x| x.is_a?(Hash) }
+    doc = specs[f].find { |x| x["id"] == b["map"] }
+    names = ["Box #{id} plaque"] + (0...(b["cells"].length - 1)).map { |n| "Box #{id} #{n}" }
+    names.each do |nm|
+      e = (doc && doc["events"] || []).select { |x| x["name"] == nm }
+      next probs << "#{nm}: #{e.length} events on map #{b['map']}" if e.length != 1
+      pg = e[0]["pages"]
+      probs << "#{nm}: not hidden before Chapter #{b['chapter']}" if pg.length != 2 || !pg[0]["commands"].empty? ||
+                                                                    pg[1]["cond"] != { "var" => ["STORY_CHAPTER", b["chapter"]] }
+    end
+  end
+  Object.send(:define_method, :pbMessage, msg0); Object.send(:define_method, :pbConfirmMessage, conf0)
+  $player.party = party0; $player.badges = badges0; $PokemonSystem.givenicknames = nick0
+  { :n => plan.length, :solved => solved, :mons => mons, :want => plan.count { |b| b["mon"] }, :probs => probs }
+rescue StandardError => e
+  Object.send(:define_method, :pbMessage, msg0) if msg0
+  Object.send(:define_method, :pbConfirmMessage, conf0) if conf0
+  { :n => 0, :probs => ["#{e.class}: #{e.message} #{e.backtrace.first(3).join(' | ')}"] }
+end
+check("the puzzle boxes (#{bx[:n]}): the engine solves each with its proof, a wrong answer hurts or starts it again, Reset Puzzle " \
+      "puts it back, it pays once (#{bx[:mons]}/#{bx[:want]} Pokemon), every gift inside its floor, every box on its map from its chapter",
+      bx[:n] >= 121 && bx[:solved] == bx[:n] && bx[:mons] == bx[:want] && bx[:probs].empty?, bx[:probs].first(6).join("; "))
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

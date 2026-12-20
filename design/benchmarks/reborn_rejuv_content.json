@@ -1,0 +1,267 @@
+{
+ "about": "Side content per badge stretch in Pokemon Reborn (E19) and Pokemon Rejuvenation (V13.5), the bar Prismfall must beat at every point (Reuben, 2026-12-20: 'at every point i would love for us to have more content than reborn/rejuv at their respective peaks, ensure this is happening'). Badge n's stretch is the content reachable before earning badge n (Prismfall: Chapter n).",
+ "method": "Counted from BIGJRA's 100% walkthroughs (bigjra.github.io/reborn and bigjra.github.io/rejuvenation), read section by section on 2026-12-20. side_puzzles: optional puzzles outside the gym's own (sidequest puzzles, dungeon puzzles, secret rooms); side_quests: named side quests and help requests; event_mons: gift, event, static, trade and egg Pokemon sources (one per species or choice); puzzle_mons: those behind a puzzle; optional_areas: optional maps and dungeons. Where a walkthrough section spans two badges the content was split by where it sits; where two readings differed the larger was kept. Rejuvenation's badges 14-18 follow its level caps (Normality/Allen, Pyramid Point, Forgery, Voltaic, Fairy Tale). Approximate by nature: the check uses the higher of the two games and asks for strictly more.",
+ "columns": [
+  "side_puzzles",
+  "side_quests",
+  "event_mons",
+  "puzzle_mons",
+  "optional_areas"
+ ],
+ "reborn": {
+  "1": {
+   "side_puzzles": 0,
+   "side_quests": 8,
+   "event_mons": 16,
+   "puzzle_mons": 1,
+   "optional_areas": 4
+  },
+  "2": {
+   "side_puzzles": 2,
+   "side_quests": 13,
+   "event_mons": 26,
+   "puzzle_mons": 1,
+   "optional_areas": 10
+  },
+  "3": {
+   "side_puzzles": 4,
+   "side_quests": 17,
+   "event_mons": 25,
+   "puzzle_mons": 1,
+   "optional_areas": 14
+  },
+  "4": {
+   "side_puzzles": 6,
+   "side_quests": 9,
+   "event_mons": 10,
+   "puzzle_mons": 1,
+   "optional_areas": 8
+  },
+  "5": {
+   "side_puzzles": 4,
+   "side_quests": 6,
+   "event_mons": 8,
+   "puzzle_mons": 2,
+   "optional_areas": 7
+  },
+  "6": {
+   "side_puzzles": 5,
+   "side_quests": 9,
+   "event_mons": 14,
+   "puzzle_mons": 2,
+   "optional_areas": 7
+  },
+  "7": {
+   "side_puzzles": 0,
+   "side_quests": 3,
+   "event_mons": 0,
+   "puzzle_mons": 0,
+   "optional_areas": 2
+  },
+  "8": {
+   "side_puzzles": 3,
+   "side_quests": 8,
+   "event_mons": 6,
+   "puzzle_mons": 0,
+   "optional_areas": 9
+  },
+  "9": {
+   "side_puzzles": 3,
+   "side_quests": 9,
+   "event_mons": 10,
+   "puzzle_mons": 0,
+   "optional_areas": 13
+  },
+  "10": {
+   "side_puzzles": 4,
+   "side_quests": 4,
+   "event_mons": 4,
+   "puzzle_mons": 2,
+   "optional_areas": 6
+  },
+  "11": {
+   "side_puzzles": 4,
+   "side_quests": 4,
+   "event_mons": 3,
+   "puzzle_mons": 0,
+   "optional_areas": 6
+  },
+  "12": {
+   "side_puzzles": 4,
+   "side_quests": 7,
+   "event_mons": 5,
+   "puzzle_mons": 1,
+   "optional_areas": 9
+  },
+  "13": {
+   "side_puzzles": 4,
+   "side_quests": 0,
+   "event_mons": 6,
+   "puzzle_mons": 2,
+   "optional_areas": 5
+  },
+  "14": {
+   "side_puzzles": 9,
+   "side_quests": 19,
+   "event_mons": 7,
+   "puzzle_mons": 5,
+   "optional_areas": 30
+  },
+  "15": {
+   "side_puzzles": 9,
+   "side_quests": 11,
+   "event_mons": 13,
+   "puzzle_mons": 4,
+   "optional_areas": 11
+  },
+  "16": {
+   "side_puzzles": 0,
+   "side_quests": 4,
+   "event_mons": 0,
+   "puzzle_mons": 0,
+   "optional_areas": 3
+  },
+  "17": {
+   "side_puzzles": 12,
+   "side_quests": 15,
+   "event_mons": 15,
+   "puzzle_mons": 5,
+   "optional_areas": 15
+  },
+  "18": {
+   "side_puzzles": 3,
+   "side_quests": 6,
+   "event_mons": 1,
+   "puzzle_mons": 1,
+   "optional_areas": 3
+  }
+ },
+ "rejuvenation": {
+  "1": {
+   "side_puzzles": 1,
+   "side_quests": 16,
+   "event_mons": 12,
+   "puzzle_mons": 1,
+   "optional_areas": 10
+  },
+  "2": {
+   "side_puzzles": 6,
+   "side_quests": 13,
+   "event_mons": 23,
+   "puzzle_mons": 2,
+   "optional_areas": 16
+  },
+  "3": {
+   "side_puzzles": 6,
+   "side_quests": 5,
+   "event_mons": 2,
+   "puzzle_mons": 1,
+   "optional_areas": 5
+  },
+  "4": {
+   "side_puzzles": 5,
+   "side_quests": 6,
+   "event_mons": 10,
+   "puzzle_mons": 1,
+   "optional_areas": 9
+  },
+  "5": {
+   "side_puzzles": 6,
+   "side_quests": 14,
+   "event_mons": 14,
+   "puzzle_mons": 1,
+   "optional_areas": 12
+  },
+  "6": {
+   "side_puzzles": 3,
+   "side_quests": 7,
+   "event_mons": 12,
+   "puzzle_mons": 4,
+   "optional_areas": 9
+  },
+  "7": {
+   "side_puzzles": 18,
+   "side_quests": 13,
+   "event_mons": 15,
+   "puzzle_mons": 3,
+   "optional_areas": 14
+  },
+  "8": {
+   "side_puzzles": 4,
+   "side_quests": 9,
+   "event_mons": 25,
+   "puzzle_mons": 8,
+   "optional_areas": 14
+  },
+  "9": {
+   "side_puzzles": 9,
+   "side_quests": 10,
+   "event_mons": 12,
+   "puzzle_mons": 1,
+   "optional_areas": 10
+  },
+  "10": {
+   "side_puzzles": 9,
+   "side_quests": 10,
+   "event_mons": 16,
+   "puzzle_mons": 1,
+   "optional_areas": 12
+  },
+  "11": {
+   "side_puzzles": 5,
+   "side_quests": 5,
+   "event_mons": 8,
+   "puzzle_mons": 1,
+   "optional_areas": 6
+  },
+  "12": {
+   "side_puzzles": 3,
+   "side_quests": 18,
+   "event_mons": 25,
+   "puzzle_mons": 9,
+   "optional_areas": 15
+  },
+  "13": {
+   "side_puzzles": 9,
+   "side_quests": 8,
+   "event_mons": 15,
+   "puzzle_mons": 7,
+   "optional_areas": 12
+  },
+  "14": {
+   "side_puzzles": 2,
+   "side_quests": 3,
+   "event_mons": 6,
+   "puzzle_mons": 1,
+   "optional_areas": 4
+  },
+  "15": {
+   "side_puzzles": 8,
+   "side_quests": 12,
+   "event_mons": 16,
+   "puzzle_mons": 3,
+   "optional_areas": 18
+  },
+  "16": {
+   "side_puzzles": 9,
+   "side_quests": 4,
+   "event_mons": 4,
+   "puzzle_mons": 0,
+   "optional_areas": 6
+  },
+  "17": {
+   "side_puzzles": 6,
+   "side_quests": 11,
+   "event_mons": 19,
+   "puzzle_mons": 4,
+   "optional_areas": 12
+  },
+  "18": {
+   "side_puzzles": 6,
+   "side_quests": 8,
+   "event_mons": 3,
+   "puzzle_mons": 0,
+   "optional_areas": 5
+  }
+ }
+}

@@ -1029,3 +1029,11 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] **(Reuben / trainers)** Corvin, Magnus and Sigrun are hard with or without the floors: "they are meant to be hard". No tuning.
 - [ ] **(Gemini)** Voice Blacksmith's Pride, the Ring-Day's split and The Forge Remembers; `Graphics/Items/SPLITRING.png`; optional staging for the split and the forge; carry the stone gates into the 12 layouts; regenerate the walkthrough; settle S179 `WENLOW_ALIVE` (never set).
 - [ ] **(Gemini)** Voice the 108 new badge-tier rumours and the 17 trimmed ones, Brush's return and the paint loft's new ending, the Fossil Tech's amber line and the Hallowed Stone's cold line; carry 181/209/585/625/685 into your layouts; regenerate `pbs/encounters.txt` from the moved tables.
+
+## Side content vs Reborn / Rejuvenation by chapter (Claude, 2026-12-20; `design/CONTENT_BY_CHAPTER.md`)
+- [x] Count it per chapter, in run_checks with a ratchet (`tools/audit/content_by_chapter.py --check`)
+- [x] Side puzzles and puzzle-gated Pokémon at or above target in every chapter (121 puzzle boxes)
+- [ ] Event Pokémon (gifts, statics, trades) at or above target in every chapter (Claude)
+- [ ] Side quests at or above target in every chapter (Claude: systems and placement; Gemini: voice)
+- [ ] Optional areas at or above target in every chapter (Gemini: maps)
+- [ ] Device art for the boxes: lever, dial, pedestal, statue, plaque (Gemini)

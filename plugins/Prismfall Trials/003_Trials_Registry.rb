@@ -95,6 +95,7 @@ module Prismfall
       # design info (shown by the doc tool, not used by the engine)
       :where, :map, :chapter, :quest, :why, :trigger,
       :badges,     # fewest badges with which it can be obtained (SPINE Rev 16; the headless test checks it)
+      :puzzle,     # the puzzle you solve to get it (an id: tools/audit/content_by_chapter.py counts it as puzzle-gated)
       :stub,       # true = designed only (not placed yet)
       :special_moves # moves it knows by design though it can't normally learn them (event moves)
     ].freeze

@@ -211,4 +211,109 @@ events:
     through: true
   at: [1, 1]
   story: ch10
+- type: event
+  name: Box c09_tog_8 plaque
+  at: [12, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c09_tog_8)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_tog_8 0
+  at: [14, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_tog_8, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_tog_8 1
+  at: [16, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_tog_8, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_tog_8 2
+  at: [18, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_tog_8, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_tog_8 3
+  at: [20, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_tog_8, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_tog_8 4
+  at: [22, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_tog_8, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_tog_8 5
+  at: [24, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_tog_8, 5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
 raw: data/raw/698.npy

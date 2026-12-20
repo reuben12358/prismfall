@@ -294,4 +294,64 @@ events:
   at: [21, 13]
   item: BLACKGLASSES
   hidden: true
+- type: event
+  name: Box c14_dia_2 plaque
+  at: [21, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c14_dia_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_dia_2 0
+  at: [23, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_dia_2, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_dia_2 1
+  at: [25, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_dia_2, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_dia_2 2
+  at: [27, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_dia_2, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
 raw: data/raw/784.npy

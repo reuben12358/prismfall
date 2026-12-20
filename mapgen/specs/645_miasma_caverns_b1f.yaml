@@ -106,4 +106,184 @@ events:
   at: [27, 33]
   item: STARPIECE
   hidden: true
+- type: event
+  name: Box c07_tog_1 plaque
+  at: [38, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c07_tog_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_tog_1 0
+  at: [40, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_tog_1, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_tog_1 1
+  at: [42, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_tog_1, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_tog_1 2
+  at: [44, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_tog_1, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_tog_1 3
+  at: [46, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_tog_1, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_tog_1 4
+  at: [48, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_tog_1, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_dia_9 plaque
+  at: [10, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c07_dia_9)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_dia_9 0
+  at: [12, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_dia_9, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_dia_9 1
+  at: [14, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_dia_9, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_dia_9 2
+  at: [16, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_dia_9, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_dia_9 3
+  at: [18, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_dia_9, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_dia_9 4
+  at: [20, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_dia_9, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
 raw: data/raw/645.npy

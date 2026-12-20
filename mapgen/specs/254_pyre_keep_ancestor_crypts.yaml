@@ -49,8 +49,8 @@ events:
   - graphic: {sprite: NPC 28, dir: right}
     trigger: action
     move: fixed
-    commands: ['Crypt Keeper: Ashfall dead lie in basalt niches along both cloisters — rulers to the west, their dragon-riders to the east.', 'Crypt Keeper:
-        The subterranean magma keeps the stone dry and warm. We never bury our dead in cold earth.']
+    commands: ['Crypt Keeper: Ashfall dead lie in basalt niches along both cloisters — rulers to the west, their dragon-riders to the east.', 'Crypt Keeper: The subterranean
+        magma keeps the stone dry and warm. We never bury our dead in cold earth.']
 - type: event
   name: Crypt Litwick
   at: [26, 16]
@@ -88,3 +88,138 @@ events:
   at: [19, 7]
   item: STARPIECE
   name: Sanctum Star Piece
+- type: event
+  name: Box c07_seq_10 plaque
+  at: [12, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c07_seq_10)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_10 0
+  at: [14, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_10, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_10 1
+  at: [16, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_10, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_10 2
+  at: [18, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_10, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_10 3
+  at: [20, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_10, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_17 plaque
+  at: [12, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c07_seq_17)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_17 0
+  at: [14, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_17, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_17 1
+  at: [16, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_17, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_17 2
+  at: [18, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_17, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes

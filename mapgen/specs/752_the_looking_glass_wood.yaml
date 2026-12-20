@@ -363,4 +363,64 @@ events:
   at: [57, 41]
   item: STARPIECE
   hidden: true
+- type: event
+  name: Box c12_dia_2 plaque
+  at: [22, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c12_dia_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
+- type: event
+  name: Box c12_dia_2 0
+  at: [24, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c12_dia_2, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
+- type: event
+  name: Box c12_dia_2 1
+  at: [26, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c12_dia_2, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
+- type: event
+  name: Box c12_dia_2 2
+  at: [28, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c12_dia_2, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
 raw: data/raw/752.npy

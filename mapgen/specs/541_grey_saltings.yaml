@@ -733,3 +733,78 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: Box c02_tog_1 plaque
+  at: [24, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c02_tog_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: puzzle_boxes
+- type: event
+  name: Box c02_tog_1 0
+  at: [26, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c02_tog_1, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: puzzle_boxes
+- type: event
+  name: Box c02_tog_1 1
+  at: [28, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c02_tog_1, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: puzzle_boxes
+- type: event
+  name: Box c02_tog_1 2
+  at: [30, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c02_tog_1, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: puzzle_boxes
+- type: event
+  name: Box c02_tog_1 3
+  at: [32, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c02_tog_1, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: puzzle_boxes

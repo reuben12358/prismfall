@@ -45,3 +45,78 @@ events:
   name: Grotto Rare Candy
   at: [23, 21]
   item: RARECANDY
+- type: event
+  name: Box c01_tog_1 plaque
+  at: [15, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c01_tog_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: puzzle_boxes
+- type: event
+  name: Box c01_tog_1 0
+  at: [17, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c01_tog_1, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: puzzle_boxes
+- type: event
+  name: Box c01_tog_1 1
+  at: [19, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c01_tog_1, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: puzzle_boxes
+- type: event
+  name: Box c01_tog_1 2
+  at: [21, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c01_tog_1, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: puzzle_boxes
+- type: event
+  name: Box c01_tog_1 3
+  at: [23, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c01_tog_1, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 1]
+  story: puzzle_boxes

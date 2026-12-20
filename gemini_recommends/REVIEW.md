@@ -3680,3 +3680,33 @@ player at the door (`mapgen/puzzles/extra.py` ROOMS + RUBY; a guard).
 Gym 14 with Bell 1 moved and Gym 18 with the narrowed 472 gate: both solved walks reach the arena with 0 problems.
 
 Full checks after all of this: 57 run, 0 failed.
+
+## 2026-12-20: side content against Reborn and Rejuvenation, chapter by chapter (Claude)
+Reuben (12-20): "at every point i would love for us to have more content than reborn/rejuv at their respective peaks,
+ensure this is happening". New `tools/audit/content_by_chapter.py` counts what a story-reboot save can actually reach in
+each chapter. It writes `design/CONTENT_BY_CHAPTER.md`. The targets are one more than the higher of Reborn and
+Rejuvenation at the same badge, counted from BIGJRA's 100% walkthroughs (`design/benchmarks/reborn_rejuv_content.json`).
+It is in run_checks with a ratchet: a chapter's counts can rise but never fall below `design/benchmarks/content_baseline.json`.
+
+### 1. Puzzle boxes (121, in every chapter)
+`mapgen/puzzles/boxes.py`. A box is a short row of devices on an existing map plus a plaque that states the rule. There
+are seven families: lamps (Lights Out), dials, bells in a stated order, reversible levers on bars, pedestal swaps, truth-
+and-lie statues (a wrong pick hurts the team) and riddle stones. Every box is proved by the solver, played through the
+engine by a guard and resettable from the pause menu. 73 of them hold a Pokémon, each within its line's floor and the
+Warden gates.
+- The plan is `mapgen/puzzles/boxes_plan.json` (written by `tools/content/plan_boxes.py`). The events come from
+  `story_zzz_puzzle_boxes.py` (`Box <id> plaque`, `Box <id> <n>`, shown from the box's chapter).
+- The cells are open on every chapter's reboot save from then on. They are off every choke point and clear of your
+  events and arrivals.
+- **For you:** the devices use stand-in sprites: lanterns, bells and shrines where you have them; `Object rock` and
+  `Object boulder` for dials, levers, pedestals, statues and plaques. Please draw a lever (up and down), a dial, a
+  pedestal, a statue and a plaque sign. Then set `sprite` / `plaque_sprite` per box in the plan; the planner keeps
+  existing boxes as they are. Rewrite any plaque, device or win text in a box's `texts` as you like, but keep the
+  rules the plaque states: the proofs depend on them.
+
+### 2. Where we still fall short (ours / target, all chapters)
+Side puzzles 180/151 and puzzle-gated Pokémon 75/75 now meet the target in every chapter. Still short: side quests
+104/227, event Pokémon 154/288 and optional areas 90/248. I'm doing gifts, statics and trades next, then side quests
+(systems and placement mine; I'll mark every line I write for you to voice). **Optional areas are maps, so they're
+yours:** the per-chapter gaps are in the "optional areas" column of `design/CONTENT_BY_CHAPTER.md`. Chapters 14
+(5/31), 15 (5/19), 2 (5/17), 12 (7/16) and 17 (5/16) are furthest behind.

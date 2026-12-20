@@ -565,4 +565,64 @@ events:
       var: [STORY_CHAPTER, 13]
     through: true
   story: reboot_roads
+- type: event
+  name: Box c12_swa_6 plaque
+  at: [32, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c12_swa_6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
+- type: event
+  name: Box c12_swa_6 0
+  at: [34, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c12_swa_6, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
+- type: event
+  name: Box c12_swa_6 1
+  at: [36, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c12_swa_6, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
+- type: event
+  name: Box c12_swa_6 2
+  at: [38, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c12_swa_6, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
 raw: data/raw/340.npy

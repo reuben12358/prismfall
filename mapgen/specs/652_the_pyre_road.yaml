@@ -33,317 +33,192 @@ tileset: 61
 events:
 - type: warp
   name: North to Cindervault Caldera Gate 1
-  at:
-  - 63
-  - 0
-  to:
-    map: 243
-    x: 19
-    y: 21
-    dir: up
+  at: [63, 0]
+  to: {map: 243, x: 19, y: 21, dir: up}
   se: Door exit
 - type: warp
   name: North to Cindervault Caldera Gate 2
-  at:
-  - 64
-  - 0
-  to:
-    map: 243
-    x: 19
-    y: 21
-    dir: up
+  at: [64, 0]
+  to: {map: 243, x: 19, y: 21, dir: up}
   se: Door exit
 - type: warp
   name: North to Cindervault Caldera Gate 3
-  at:
-  - 65
-  - 0
-  to:
-    map: 243
-    x: 19
-    y: 21
-    dir: up
+  at: [65, 0]
+  to: {map: 243, x: 19, y: 21, dir: up}
   se: Door exit
 - type: warp
   name: North to Cindervault Caldera Gate 4
-  at:
-  - 66
-  - 0
-  to:
-    map: 243
-    x: 19
-    y: 21
-    dir: up
+  at: [66, 0]
+  to: {map: 243, x: 19, y: 21, dir: up}
   se: Door exit
 - type: warp
   name: North to Cindervault Caldera Gate 5
-  at:
-  - 67
-  - 0
-  to:
-    map: 243
-    x: 19
-    y: 21
-    dir: up
+  at: [67, 0]
+  to: {map: 243, x: 19, y: 21, dir: up}
   se: Door exit
 - type: warp
   name: West to Scaldwater 1
-  at:
-  - 0
-  - 44
-  to:
-    map: 650
-    x: 71
-    y: 30
-    dir: left
+  at: [0, 44]
+  to: {map: 650, x: 71, y: 30, dir: left}
   se: Door exit
 - type: warp
   name: West to Scaldwater 2
-  at:
-  - 0
-  - 45
-  to:
-    map: 650
-    x: 71
-    y: 30
-    dir: left
+  at: [0, 45]
+  to: {map: 650, x: 71, y: 30, dir: left}
   se: Door exit
 - type: warp
   name: West to Scaldwater 3
-  at:
-  - 0
-  - 46
-  to:
-    map: 650
-    x: 71
-    y: 30
-    dir: left
+  at: [0, 46]
+  to: {map: 650, x: 71, y: 30, dir: left}
   se: Door exit
 - type: warp
   name: West to Scaldwater 4
-  at:
-  - 0
-  - 47
-  to:
-    map: 650
-    x: 71
-    y: 30
-    dir: left
+  at: [0, 47]
+  to: {map: 650, x: 71, y: 30, dir: left}
   se: Door exit
 - type: warp
   name: West to Scaldwater 5
-  at:
-  - 0
-  - 48
-  to:
-    map: 650
-    x: 71
-    y: 30
-    dir: left
+  at: [0, 48]
+  to: {map: 650, x: 71, y: 30, dir: left}
   se: Door exit
 - type: event
   name: Ashkaar Oath-Gate Guard
-  at:
-  - 39
-  - 28
+  at: [39, 28]
   pages:
   - commands:
     - if: $game_variables[@@CH8_STEP] >= 3
-      then:
-      - True. Walk on.
-      else:
-      - Hand on the bronze. Say true or say nothing.
+      then: [True. Walk on.]
+      else: [Hand on the bronze. Say true or say nothing.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_ASHKAAR_SOLDIER_M
-      dir: down
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     story: ch8
 - type: event
   name: Oath-Gate Guard II
-  at:
-  - 41
-  - 28
+  at: [41, 28]
   pages:
-  - graphic:
-      sprite: trainer_ASHKAAR_SOLDIER_M
-      dir: down
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Every legionary lights an oath-pyre along this road before first posting. Not one of them is ever let go out.
+    commands: [Every legionary lights an oath-pyre along this road before first posting. Not one of them is ever let go out.]
 - type: event
   name: Legion Recruit Tamm
-  at:
-  - 49
-  - 31
+  at: [49, 31]
   pages:
-  - graphic:
-      sprite: trainer_ASHKAAR_SOLDIER_M
-      dir: down
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Legion Recruit: I''m a dragon-rider.'
-    - 'Legion Recruit: They gave me a Trapinch until I''m ready.'
-    - 'Legion Recruit: I''m afraid of heights. They don''t know. Don''t tell them.'
-    - 'Legion Recruit: ...I just told you. I can''t lie. It''s the law. It''s awful.'
+    commands: ['Legion Recruit: I''m a dragon-rider.', 'Legion Recruit: They gave me a Trapinch until I''m ready.', 'Legion Recruit: I''m afraid of heights. They
+        don''t know. Don''t tell them.', 'Legion Recruit: ...I just told you. I can''t lie. It''s the law. It''s awful.']
     story: ch8
 - type: event
   name: Tamm's Trapinch
-  at:
-  - 50
-  - 31
+  at: [50, 31]
   pages:
-  - graphic:
-      sprite: Followers/TRAPINCH
-      dir: down
+  - graphic: {sprite: Followers/TRAPINCH, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/TRAPINCH
+    - {se: Cries/TRAPINCH}
     - Trapinch snaps cheerfully from Recruit Tamm's arms, entirely unbothered by altitude.
 - type: event
   name: Pilgrim Smith
-  at:
-  - 61
-  - 24
+  at: [61, 24]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: left
+  - graphic: {sprite: NPC 25, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Pilgrim Smith: Cindervault''s bells used to ring the hours. Now they ring the heat.'
-    - 'Pilgrim Smith: Three bells, you take your Pokémon off the forges.'
-    - 'Pilgrim Smith: Four, you take yourself.'
+    commands: ['Pilgrim Smith: Cindervault''s bells used to ring the hours. Now they ring the heat.', 'Pilgrim Smith: Three bells, you take your Pokémon off the forges.',
+      'Pilgrim Smith: Four, you take yourself.']
     story: ch8
 - type: event
   name: Pyre Road Legion Medic
-  at:
-  - 26
-  - 30
+  at: [26, 30]
   pages:
-  - graphic:
-      sprite: NPC 06
-      dir: down
+  - graphic: {sprite: NPC 06, dir: down}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Legion Medic: Long climb up from Scaldwater's steam! Warm your feet by the watch-fire while\
-        \ I tend your Pokémon.\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\"\
-        , 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Legion Medic: Ready for\
-        \ the Caldera Gate! Mind the oath-braziers on the upper stair.\"))\nend"
+    - {script: "pbMessage(_INTL(\"Legion Medic: Long climb up from Scaldwater's steam! Warm your feet by the watch-fire while I tend your Pokémon.\"))\nif pbConfirmMessage(_INTL(\"\
+        Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
+        Legion Medic: Ready for the Caldera Gate! Mind the oath-braziers on the upper stair.\"))\nend"}
 - type: event
   name: The Cold Oath-Pyre (Secret)
-  at:
-  - 13
-  - 9
+  at: [13, 9]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[779]\n  pbMessage(_INTL(\"The relit oath-pyre burns a clear, steady amber against the dark\
-        \ basalt overlook.\"))\nelse\n  pbMessage(_INTL(\"Unlike every other brazier along the Pyre Road, this lonely stone\
-        \ pyre stands stone-cold and dusted with ash.\"))\n  if pbConfirmMessage(_INTL(\"Strike a spark and relight the cold\
-        \ oath-pyre?\"))\n    pbSEPlay(\"Anim/Fire2\", 85, 100) rescue nil\n    pfm_flash(255, 215, 120, 14, 180)\n    pbMessage(_INTL(\"\
-        Golden flame leaps up! For a heartbeat, a translucent figure in old Dominion lacquer salutes silently from the ridge...\"\
-        ))\n    pbMessage(_INTL(\"At the base of the warm plinth rest a Spell Tag and a glowing Fire Gem!\"))\n    pbReceiveItem(:SPELLTAG)\n\
-        \    pbReceiveItem(:FIREGEM)\n    $game_switches[779] = true\n  end\nend"
+    - {script: "if $game_switches[779]\n  pbMessage(_INTL(\"The relit oath-pyre burns a clear, steady amber against the dark basalt overlook.\"))\nelse\n  pbMessage(_INTL(\"\
+        Unlike every other brazier along the Pyre Road, this lonely stone pyre stands stone-cold and dusted with ash.\"))\n  if pbConfirmMessage(_INTL(\"Strike a\
+        \ spark and relight the cold oath-pyre?\"))\n    pbSEPlay(\"Anim/Fire2\", 85, 100) rescue nil\n    pfm_flash(255, 215, 120, 14, 180)\n    pbMessage(_INTL(\"\
+        Golden flame leaps up! For a heartbeat, a translucent figure in old Dominion lacquer salutes silently from the ridge...\"))\n    pbMessage(_INTL(\"At the\
+        \ base of the warm plinth rest a Spell Tag and a glowing Fire Gem!\"))\n    pbReceiveItem(:SPELLTAG)\n    pbReceiveItem(:FIREGEM)\n    $game_switches[779]\
+        \ = true\n  end\nend"}
 - type: trainer
   name: Tamer Kael
-  at:
-  - 22
-  - 46
+  at: [22, 46]
   sprite: trainer_TAMER
   dir: down
   sight: 4
-  trainer:
-  - TAMER
-  - Kael
+  trainer: [TAMER, Kael]
   intro: 'Tamer Kael: Every oath-pyre on this highway stands for a house''s dead! Let''s see if your Pokémon carry true fire!'
   after: 'Tamer Kael: Every pyre''s a house''s dead. Mine''ll hear about this.'
   field: ASHEN_WASTE
 - type: trainer
   name: Burglar Scorch
-  at:
-  - 46
-  - 46
+  at: [46, 46]
   sprite: trainer_BURGLAR
   dir: up
   sight: 4
-  trainer:
-  - BURGLAR
-  - Scorch
+  trainer: [BURGLAR, Scorch]
   intro: 'Burglar Scorch: Ash hides footprints on the lower switchback, kid — let''s test what it can''t hide!'
   after: 'Burglar Scorch: Ash hides footprints. Doesn''t hide a loss.'
   field: ASHEN_WASTE
 - type: trainer
   name: Lass Asha
-  at:
-  - 30
-  - 29
+  at: [30, 29]
   sprite: trainer_LASS
   dir: down
   sight: 4
-  trainer:
-  - LASS
-  - Asha
+  trainer: [LASS, Asha]
   intro: 'Lass Asha: I walked all the way up from Scaldwater to light a pyre for Gran — care to honor her with a real battle?'
   after: 'Lass Asha: I came to light a pyre for Gran. She''d have laughed at this.'
   field: ASHEN_WASTE
 - type: trainer
   name: Cooltrainer Varro
-  at:
-  - 65
-  - 22
+  at: [65, 22]
   sprite: trainer_COOLTRAINER_M
   dir: down
   sight: 4
-  trainer:
-  - COOLTRAINER_M
-  - Varro
+  trainer: [COOLTRAINER_M, Varro]
   intro: 'Cooltrainer Varro: One more stair to Cindervault''s Caldera Gate! Prove you''re tempered for Brann''s Foundry!'
   after: 'Cooltrainer Varro: The Caldera Gate''s ahead. Brann''s no gentler than I was.'
   field: ASHEN_WASTE
 - type: sign
   name: Road Stone VII
-  at:
-  - 11
-  - 50
+  at: [11, 50]
   post: false
   text: ROAD STONE VII — THE SULFUR ROAD. "From Mirefen's peat-stilts through Scaldwater's steam up the Pyre Road to Cindervault."
 - type: sign
   name: Pyre Road Border Sign
-  at:
-  - 7
-  - 48
+  at: [7, 48]
   post: false
-  text: THE PYRE ROAD — Ashkaar, the Dragonfire Dominion. ← Lake Sallow (Elowen) · ↑ Cindervault. At the gate, say true or
-    say nothing.
+  text: THE PYRE ROAD — Ashkaar, the Dragonfire Dominion. ← Lake Sallow (Elowen) · ↑ Cindervault. At the gate, say true or say nothing.
 - type: sign
   name: Caldera Gate Approach Sign
-  at:
-  - 61
-  - 11
+  at: [61, 11]
   post: false
   text: NORTH TO CINDERVAULT — CALDERA GATE. Keep hands clear of eternal braziers.
 - type: item
   name: Item 652 Charcoal
-  at:
-  - 58
-  - 46
+  at: [58, 46]
   item: CHARCOAL
 - type: item
   name: Item 652 HeatRock
-  at:
-  - 24
-  - 12
+  at: [24, 12]
   item: HEATROCK
 - type: item
   name: Hidden 652 HyperPotion
-  at:
-  - 71
-  - 28
+  at: [71, 28]
   item: HYPERPOTION
   hidden: true
 - type: event
@@ -354,53 +229,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -409,29 +275,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 18
-  - 37
+  at: [18, 37]
   story: ch8
 - type: event
   name: Oath-gate 1
@@ -441,53 +299,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -496,29 +345,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 19
-  - 37
+  at: [19, 37]
   story: ch8
 - type: event
   name: Oath-gate 2
@@ -528,53 +369,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -583,29 +415,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 20
-  - 37
+  at: [20, 37]
   story: ch8
 - type: event
   name: Oath-gate 3
@@ -615,53 +439,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -670,29 +485,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 21
-  - 37
+  at: [21, 37]
   story: ch8
 - type: event
   name: Oath-gate 4
@@ -702,53 +509,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -757,29 +555,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 22
-  - 37
+  at: [22, 37]
   story: ch8
 - type: event
   name: Oath-gate 5
@@ -789,53 +579,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -844,29 +625,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 54
-  - 37
+  at: [54, 37]
   story: ch8
 - type: event
   name: Oath-gate 6
@@ -876,53 +649,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -931,29 +695,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 55
-  - 37
+  at: [55, 37]
   story: ch8
 - type: event
   name: Oath-gate 7
@@ -963,53 +719,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -1018,29 +765,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 56
-  - 37
+  at: [56, 37]
   story: ch8
 - type: event
   name: Oath-gate 8
@@ -1050,53 +789,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -1105,29 +835,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 57
-  - 37
+  at: [57, 37]
   story: ch8
 - type: event
   name: Oath-gate 9
@@ -1137,53 +859,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -1192,29 +905,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 58
-  - 37
+  at: [58, 37]
   story: ch8
 - type: event
   name: Oath-gate 10
@@ -1224,53 +929,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -1279,29 +975,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 77
-  - 37
+  at: [77, 37]
   story: ch8
 - type: event
   name: Oath-gate 11
@@ -1311,53 +999,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -1366,29 +1045,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 78
-  - 37
+  at: [78, 37]
   story: ch8
 - type: event
   name: Oath-gate 12
@@ -1398,53 +1069,44 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_shadow_pass(70, 60)
-    - script: pfm_walk_to(:player, 40, 29)
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - script: pfm_approach("Larch (oath-gate)", 2, 1)
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - script: pbSEPlay("Anim/Fire2", 50, 70)
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
     - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
     - 'Oath-Guard: Are you here to do harm in the Dominion?'
-    - choices:
-      - (Hand on the bronze.) No.
-      - (Say nothing.)
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
       branches:
-      - - script: pfm_glow(30, 14, -10, 16, 24)
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
         - move:
             who: Ashkaar Oath-Gate Guard
-            route:
-            - turn_left
-            - wait 4
-            - turn_down
+            route: [turn_left, wait 4, turn_down]
             wait: true
         - 'Oath-Guard: True. Walk on.'
       - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
         - 'Oath-Guard: Walk on, and be watched.'
-        - script: pfm_set(:ashkaar_watched)
+        - {script: 'pfm_set(:ashkaar_watched)'}
       cancel: 2
-    - script: pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
     - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
     - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
-    - wait: 20
+    - {wait: 20}
     - 'Oath-Guard: ...True. Walk on.'
     - move:
         who: Ashkaar Oath-Gate Guard
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - move:
         who: Larch (oath-gate)
@@ -1453,29 +1115,21 @@ events:
         - up
         - up
         - up
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH8_STEP
-      - 3
+    - var: [CH8_STEP, 3]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 2
+      var: [CH8_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH8_STEP
-      - 3
+      var: [CH8_STEP, 3]
     through: true
-  at:
-  - 79
-  - 37
+  at: [79, 37]
   story: ch8
 - type: event
   name: Larch (oath-gate)
@@ -1483,13 +1137,158 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: LARCH
-      dir: up
-      opacity: 0
+    graphic: {sprite: LARCH, dir: up, opacity: 0}
     through: true
-  at:
-  - 37
-  - 31
+  at: [37, 31]
   story: ch8
+- type: event
+  name: Box c07_seq_3 plaque
+  at: [57, 52]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c07_seq_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_3 0
+  at: [59, 52]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_3, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_3 1
+  at: [61, 52]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_3, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_3 2
+  at: [63, 52]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_3, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_3 3
+  at: [65, 52]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_3, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_seq_3 4
+  at: [67, 52]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_seq_3, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_swa_13 plaque
+  at: [12, 4]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c07_swa_13)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_swa_13 0
+  at: [14, 4]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_swa_13, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_swa_13 1
+  at: [16, 4]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_swa_13, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
+- type: event
+  name: Box c07_swa_13 2
+  at: [18, 4]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c07_swa_13, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 7]
+  story: puzzle_boxes
 raw: data/raw/652.npy

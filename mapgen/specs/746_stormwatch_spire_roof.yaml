@@ -517,4 +517,79 @@ events:
     move: fixed
     cond: {switch: 160}
   story: reboot_postgame
+- type: event
+  name: Box c12_dia_9 plaque
+  at: [6, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c12_dia_9)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
+- type: event
+  name: Box c12_dia_9 0
+  at: [8, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c12_dia_9, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
+- type: event
+  name: Box c12_dia_9 1
+  at: [10, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c12_dia_9, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
+- type: event
+  name: Box c12_dia_9 2
+  at: [12, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c12_dia_9, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
+- type: event
+  name: Box c12_dia_9 3
+  at: [14, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c12_dia_9, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: puzzle_boxes
 raw: data/raw/746.npy

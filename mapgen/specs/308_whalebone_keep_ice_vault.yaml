@@ -682,3 +682,63 @@ events:
       var: [RB_CH10_STEP, 3]
     through: true
   story: reboot_ch10
+- type: event
+  name: Box c10_swa_6 plaque
+  at: [11, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c10_swa_6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: puzzle_boxes
+- type: event
+  name: Box c10_swa_6 0
+  at: [13, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c10_swa_6, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: puzzle_boxes
+- type: event
+  name: Box c10_swa_6 1
+  at: [15, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c10_swa_6, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: puzzle_boxes
+- type: event
+  name: Box c10_swa_6 2
+  at: [17, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c10_swa_6, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: puzzle_boxes

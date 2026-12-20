@@ -275,3 +275,33 @@ events:
       var: [RB_CH9_STEP, 2]
     through: true
   story: reboot_gyms
+- type: event
+  name: Box c09_rid_4 plaque
+  at: [36, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c09_rid_4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_rid_4 0
+  at: [38, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_rid_4, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes

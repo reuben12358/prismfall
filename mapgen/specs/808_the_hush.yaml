@@ -285,4 +285,109 @@ events:
   name: Item 808 CleanseTag
   at: [55, 11]
   item: CLEANSETAG
+- type: event
+  name: Box c15_seq_3 plaque
+  at: [27, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c15_seq_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_seq_3 0
+  at: [29, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_seq_3, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_seq_3 1
+  at: [31, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_seq_3, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_seq_3 2
+  at: [33, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_seq_3, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_seq_3 3
+  at: [35, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_seq_3, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_seq_3 4
+  at: [37, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_seq_3, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_seq_3 5
+  at: [39, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_seq_3, 5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
 raw: data/raw/808.npy

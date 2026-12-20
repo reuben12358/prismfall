@@ -125,4 +125,34 @@ events:
   at: [54, 10]
   item: FLAMEORB
   hidden: true
+- type: event
+  name: Box c08_rid_4 plaque
+  at: [18, 41]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c08_rid_4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_rid_4 0
+  at: [20, 41]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_rid_4, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
 raw: data/raw/668.npy

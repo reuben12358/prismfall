@@ -525,4 +525,34 @@ events:
       var: [RB_CH14_STEP, 3]
     through: true
   story: reboot_ch14
+- type: event
+  name: Box c15_rid_4 plaque
+  at: [27, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c15_rid_4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
+- type: event
+  name: Box c15_rid_4 0
+  at: [29, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c15_rid_4, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: puzzle_boxes
 raw: data/raw/806.npy

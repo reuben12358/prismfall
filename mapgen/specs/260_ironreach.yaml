@@ -869,3 +869,93 @@ events:
     graphic: {sprite: NPC 19, dir: down}
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: Box c08_tog_1 plaque
+  at: [5, 6]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c08_tog_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_tog_1 0
+  at: [7, 6]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_tog_1, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_tog_1 1
+  at: [9, 6]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_tog_1, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_tog_1 2
+  at: [11, 6]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_tog_1, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_tog_1 3
+  at: [13, 6]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_tog_1, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes
+- type: event
+  name: Box c08_tog_1 4
+  at: [15, 6]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c08_tog_1, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: puzzle_boxes

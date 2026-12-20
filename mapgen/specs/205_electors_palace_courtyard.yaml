@@ -85,3 +85,93 @@ events:
   hidden: true
   name: HiddenItem (palace colonnade)
   fixed: true
+- type: event
+  name: Box c05_seq_3 plaque
+  at: [18, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c05_seq_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: puzzle_boxes
+- type: event
+  name: Box c05_seq_3 0
+  at: [20, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c05_seq_3, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: puzzle_boxes
+- type: event
+  name: Box c05_seq_3 1
+  at: [22, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c05_seq_3, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: puzzle_boxes
+- type: event
+  name: Box c05_seq_3 2
+  at: [24, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c05_seq_3, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: puzzle_boxes
+- type: event
+  name: Box c05_seq_3 3
+  at: [26, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c05_seq_3, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: puzzle_boxes
+- type: event
+  name: Box c05_seq_3 4
+  at: [28, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c05_seq_3, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  story: puzzle_boxes

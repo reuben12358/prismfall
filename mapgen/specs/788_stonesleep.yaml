@@ -280,4 +280,79 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:PG_REGI_GIGAS)'}
+- type: event
+  name: Box c14_log_5 plaque
+  at: [46, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c14_log_5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_log_5 0
+  at: [48, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_log_5, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_log_5 1
+  at: [50, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_log_5, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_log_5 2
+  at: [52, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_log_5, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_log_5 3
+  at: [54, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_log_5, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object boulder, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
 raw: data/raw/788.npy

@@ -56,11 +56,101 @@ events:
   name: Turbine Log Console
   at: [12, 3]
   post: false
-  text: 'COMMISSIONING LOG (AF 291): ''Sluiceworks decommissioned ahead of Icefall Lattice No. 4 switch-on. All spare Cell Batteries requisitioned to Brassfall
-    lift-works — except one jammed behind the NE breaker.'''
+  text: 'COMMISSIONING LOG (AF 291): ''Sluiceworks decommissioned ahead of Icefall Lattice No. 4 switch-on. All spare Cell Batteries requisitioned to Brassfall lift-works
+    — except one jammed behind the NE breaker.'''
 - type: sign
   name: Rook Camera Note
   at: [18, 3]
   post: false
-  text: 'A battered camera tripod taped to the console with neon tape: ''EP. 112 — BATTERY DEAD — SOMETHING INSIDE THE VOLTMETER JUST ATE MY SCRIPT CARDS.
-    WE ARE LEAVING. — R.C.'''
+  text: 'A battered camera tripod taped to the console with neon tape: ''EP. 112 — BATTERY DEAD — SOMETHING INSIDE THE VOLTMETER JUST ATE MY SCRIPT CARDS. WE ARE
+    LEAVING. — R.C.'''
+- type: event
+  name: Box c04_tog_1 plaque
+  at: [8, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c04_tog_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: puzzle_boxes
+- type: event
+  name: Box c04_tog_1 0
+  at: [10, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c04_tog_1, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: puzzle_boxes
+- type: event
+  name: Box c04_tog_1 1
+  at: [12, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c04_tog_1, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: puzzle_boxes
+- type: event
+  name: Box c04_tog_1 2
+  at: [14, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c04_tog_1, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: puzzle_boxes
+- type: event
+  name: Box c04_tog_1 3
+  at: [16, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c04_tog_1, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: puzzle_boxes
+- type: event
+  name: Box c04_tog_1 4
+  at: [18, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c04_tog_1, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: puzzle_boxes

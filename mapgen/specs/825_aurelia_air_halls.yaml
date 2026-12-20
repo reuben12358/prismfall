@@ -27,164 +27,100 @@ tileset: 59
 events:
 - type: warp
   name: Exit to Drowned Spires 1
-  at:
-  - 23
-  - 52
-  to:
-    map: 824
-    x: 38
-    y: 16
-    dir: down
+  at: [23, 52]
+  to: {map: 824, x: 38, y: 16, dir: down}
   se: Door exit
 - type: warp
   name: Exit to Drowned Spires 2
-  at:
-  - 24
-  - 52
-  to:
-    map: 824
-    x: 38
-    y: 16
-    dir: down
+  at: [24, 52]
+  to: {map: 824, x: 38, y: 16, dir: down}
   se: Door exit
 - type: warp
   name: Exit to Drowned Spires 3
-  at:
-  - 25
-  - 52
-  to:
-    map: 824
-    x: 38
-    y: 16
-    dir: down
+  at: [25, 52]
+  to: {map: 824, x: 38, y: 16, dir: down}
   se: Door exit
 - type: warp
   name: Portal to Gilded Throne Vault 1
-  at:
-  - 23
-  - 7
-  to:
-    map: 826
-    x: 22
-    y: 45
-    dir: up
+  at: [23, 7]
+  to: {map: 826, x: 22, y: 45, dir: up}
   se: Door enter
 - type: warp
   name: Portal to Gilded Throne Vault 2
-  at:
-  - 24
-  - 7
-  to:
-    map: 826
-    x: 22
-    y: 45
-    dir: up
+  at: [24, 7]
+  to: {map: 826, x: 22, y: 45, dir: up}
   se: Door enter
 - type: warp
   name: Portal to Gilded Throne Vault 3
-  at:
-  - 25
-  - 7
-  to:
-    map: 826
-    x: 22
-    y: 45
-    dir: up
+  at: [25, 7]
+  to: {map: 826, x: 22, y: 45, dir: up}
   se: Door enter
 - type: event
   name: Floodgate Sluice 1 (S572)
-  at:
-  - 7
-  - 23
+  at: [7, 23]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "cur = $game_switches[572]\npbMessage(_INTL(\"Floodgate 1 (West Basin) — Drains West Hall into 824 Drowned Spires\
-        \ (Air Pocket 1) and opens Sun Court Light Shaft 1!\"))\npbMessage(_INTL(\"Current status: #{cur ? 'OPEN (Drained)'\
-        \ : 'CLOSED (Sealed)'}.\"))\nif pbConfirmMessage(_INTL(\"#{cur ? 'Close' : 'Open'} Floodgate 1?\"))\n  pbSEPlay(\"\
-        Mining reveal\", 85, 90) rescue nil\n  $game_switches[572] = !cur\n  pbMessage(_INTL(\"Bronze gears thunder behind\
-        \ the glass vaults! Floodgate 1 is now #{$game_switches[572] ? 'OPEN' : 'CLOSED'}.\"))\nend"
+    - {script: "cur = $game_switches[572]\npbMessage(_INTL(\"Floodgate 1 (West Basin) — Drains West Hall into 824 Drowned Spires (Air Pocket 1) and opens Sun Court\
+        \ Light Shaft 1!\"))\npbMessage(_INTL(\"Current status: #{cur ? 'OPEN (Drained)' : 'CLOSED (Sealed)'}.\"))\nif pbConfirmMessage(_INTL(\"#{cur ? 'Close' :\
+        \ 'Open'} Floodgate 1?\"))\n  pbSEPlay(\"Mining reveal\", 85, 90) rescue nil\n  $game_switches[572] = !cur\n  pbMessage(_INTL(\"Bronze gears thunder behind\
+        \ the glass vaults! Floodgate 1 is now #{$game_switches[572] ? 'OPEN' : 'CLOSED'}.\"))\nend"}
 - type: event
   name: Floodgate Sluice 2 (S573)
-  at:
-  - 24
-  - 26
+  at: [24, 26]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "cur = $game_switches[573]\npbMessage(_INTL(\"Floodgate 2 (Central Basin) — Drains Central Hall (Air Pocket\
-        \ 2) and opens Light Shaft 2, BUT floods Alcove 3's stair in the Throne Vault!\"))\npbMessage(_INTL(\"Current status:\
-        \ #{cur ? 'OPEN (Drained)' : 'CLOSED (Sealed)'}.\"))\nif pbConfirmMessage(_INTL(\"#{cur ? 'Close' : 'Open'} Floodgate\
-        \ 2?\"))\n  pbSEPlay(\"Mining reveal\", 85, 90) rescue nil\n  $game_switches[573] = !cur\n  pbMessage(_INTL(\"Bronze\
-        \ gears thunder behind the glass vaults! Floodgate 2 is now #{$game_switches[573] ? 'OPEN' : 'CLOSED'}.\"))\nend"
+    - {script: "cur = $game_switches[573]\npbMessage(_INTL(\"Floodgate 2 (Central Basin) — Drains Central Hall (Air Pocket 2) and opens Light Shaft 2, BUT floods\
+        \ Alcove 3's stair in the Throne Vault!\"))\npbMessage(_INTL(\"Current status: #{cur ? 'OPEN (Drained)' : 'CLOSED (Sealed)'}.\"))\nif pbConfirmMessage(_INTL(\"\
+        #{cur ? 'Close' : 'Open'} Floodgate 2?\"))\n  pbSEPlay(\"Mining reveal\", 85, 90) rescue nil\n  $game_switches[573] = !cur\n  pbMessage(_INTL(\"Bronze gears\
+        \ thunder behind the glass vaults! Floodgate 2 is now #{$game_switches[573] ? 'OPEN' : 'CLOSED'}.\"))\nend"}
 - type: event
   name: Floodgate Sluice 3 (S574)
-  at:
-  - 41
-  - 23
+  at: [41, 23]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "cur = $game_switches[574]\npbMessage(_INTL(\"Floodgate 3 (East Basin) — Drains East Hall into 824 Drowned Spires\
-        \ (Air Pocket 3) and opens Sun Court Light Shaft 3!\"))\npbMessage(_INTL(\"Current status: #{cur ? 'OPEN (Drained)'\
-        \ : 'CLOSED (Sealed)'}.\"))\nif pbConfirmMessage(_INTL(\"#{cur ? 'Close' : 'Open'} Floodgate 3?\"))\n  pbSEPlay(\"\
-        Mining reveal\", 85, 90) rescue nil\n  $game_switches[574] = !cur\n  pbMessage(_INTL(\"Bronze gears thunder behind\
-        \ the glass vaults! Floodgate 3 is now #{$game_switches[574] ? 'OPEN' : 'CLOSED'}.\"))\nend"
+    - {script: "cur = $game_switches[574]\npbMessage(_INTL(\"Floodgate 3 (East Basin) — Drains East Hall into 824 Drowned Spires (Air Pocket 3) and opens Sun Court\
+        \ Light Shaft 3!\"))\npbMessage(_INTL(\"Current status: #{cur ? 'OPEN (Drained)' : 'CLOSED (Sealed)'}.\"))\nif pbConfirmMessage(_INTL(\"#{cur ? 'Close' :\
+        \ 'Open'} Floodgate 3?\"))\n  pbSEPlay(\"Mining reveal\", 85, 90) rescue nil\n  $game_switches[574] = !cur\n  pbMessage(_INTL(\"Bronze gears thunder behind\
+        \ the glass vaults! Floodgate 3 is now #{$game_switches[574] ? 'OPEN' : 'CLOSED'}.\"))\nend"}
 - type: event
   name: The Calloway Iron Door
-  at:
-  - 11
-  - 8
+  at: [11, 8]
   pages:
   - trigger: action
     through: true
-    commands:
-    - A plain iron door set in the golden palace wall, with no handle and no lock — only a crescent moon scratched deep into
-      the iron.
-    - 'It stands propped open. Beyond lies a short dry stone stair leading down from Underveil: the Calloway family secret
-      Nyx sold to Voss.'
+    commands: ['A plain iron door set in the golden palace wall, with no handle and no lock — only a crescent moon scratched deep into the iron.', 'It stands propped
+        open. Beyond lies a short dry stone stair leading down from Underveil: the Calloway family secret Nyx sold to Voss.']
 - type: event
   name: Klefki Doorkeeper
-  at:
-  - 12
-  - 9
+  at: [12, 9]
   pages:
-  - graphic:
-      sprite: Followers/KLEFKI
-      dir: down
+  - graphic: {sprite: Followers/KLEFKI, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[728]\n  pbMessage(_INTL(\"The Calloway door's iron hinge swings silently without its tiny\
-        \ jingling guardian.\"))\nelse\n  pbMessage(_INTL(\"A solitary Klefki hangs patiently from the hinge of the unlocked\
-        \ Calloway door.\"))\n  pbMessage(_INTL(\"\\\\pf[SAHAR,sad]Sahar: It's been holding the keys to a door with no lock\
-        \ for three hundred years. It doesn't understand that either.\"))\n  if pbConfirmMessage(_INTL(\"Approach Doorkeeper\
-        \ (Klefki Lv 72)?\"))\n    setBattleRule(\"field\", :CAVE)\n    WildBattle.start(:KLEFKI, 72)\n    $game_switches[728]\
-        \ = true\n    $game_map.need_refresh = true\n  end\nend"
-  - if:
-      switch: 728
+    - {script: "if $game_switches[728]\n  pbMessage(_INTL(\"The Calloway door's iron hinge swings silently without its tiny jingling guardian.\"))\nelse\n  pbMessage(_INTL(\"\
+        A solitary Klefki hangs patiently from the hinge of the unlocked Calloway door.\"))\n  pbMessage(_INTL(\"\\\\pf[SAHAR,sad]Sahar: It's been holding the keys\
+        \ to a door with no lock for three hundred years. It doesn't understand that either.\"))\n  if pbConfirmMessage(_INTL(\"Approach Doorkeeper (Klefki Lv 72)?\"\
+        ))\n    setBattleRule(\"field\", :CAVE)\n    WildBattle.start(:KLEFKI, 72)\n    $game_switches[728] = true\n    $game_map.need_refresh = true\n  end\nend"}
+  - if: {switch: 728}
     trigger: action
     through: true
-    commands:
-    - The iron hinge swings quietly in the dry three-hundred-year air.
+    commands: [The iron hinge swings quietly in the dry three-hundred-year air.]
 - type: event
   name: Nyx (Air Halls Guide)
-  at:
-  - 21
-  - 47
+  at: [21, 47]
   pages:
-  - graphic:
-      sprite: NYX
-      dir: right
+  - graphic: {sprite: NYX, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - '\pf[NYX,neutral]Nyx: Smells like three hundred years of dry marble, doesn''t it? Watch those three sluice wheels —
-      every floodgate you pull shifts the water down in the Spires and the light up in the Sun Court.'
-    - '\pf[NYX,sad]Nyx: And up on the northwest gallery... you''ll see a plain iron door with a crescent scratch. That''s
-      mine. Go on ahead to the Throne Vault.'
+    commands: ['\pf[NYX,neutral]Nyx: Smells like three hundred years of dry marble, doesn''t it? Watch those three sluice wheels — every floodgate you pull shifts
+        the water down in the Spires and the light up in the Sun Court.', '\pf[NYX,sad]Nyx: And up on the northwest gallery... you''ll see a plain iron door with
+        a crescent scratch. That''s mine. Go on ahead to the Throne Vault.']
 - type: event
   name: Floodgate Dive Hatch
   at: [24, 34]
@@ -197,110 +133,168 @@ events:
         \  $game_temp.player_new_x = 39\n  $game_temp.player_new_y = 47\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend\nend"}
 - type: event
   name: Amaria
-  at:
-  - 9
-  - 32
+  at: [9, 32]
   pages:
-  - graphic:
-      sprite: AMARIA
-      dir: down
+  - graphic: {sprite: AMARIA, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[186]\n  pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: Look after Deliverer's calf for me.\
-        \ She'll carry you out of a flood someday.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: The water down\
-        \ here remembers too much. Don't let it keep you.\"))\n  if $game_switches[160] && pbConfirmMessage(_INTL(\"Challenge\
-        \ Amaria & Titania to a Lv. 100 post-game Double Rematch?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"\
-        field\", :WATER_SURFACE) if defined?(FieldEffects)\n    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 2,\
-        \ :FESTIVAL_TITANIA, \"Titania\", 2)\n    if won\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: Stronger than\
-        \ ever! Deliverer is singing again.\"))\n      pbMessage(_INTL(\"\\\\pf[TITANIA,happy]Titania: Sharp blade, steady\
-        \ footing. Worth crossing the Glass twice for.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\
-        \\\\pf[TITANIA,neutral]Titania: Stand up. Breathe. We'll hold the bridge till you're ready for another clash.\"))\n\
-        \    end\n  end\nelsif $player && $player.badge_count >= 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: I followed\
-        \ a city under a city through the Glass. Drowned places call to me... and Aurelia isn't dead. It's waiting.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[TITANIA,angry]Titania: And I followed her before she forgot how to surface. If you're\
-        \ the one who can walk through walls, prove the way back is safe.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria\
-        \ & Titania's Double Battle on the flooded basin?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"field\"\
-        , :WATER_SURFACE) if defined?(FieldEffects)\n    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
-        \ \"Titania\", 1)\n    if won\n      if defined?(Prismfall::Ledger)\n        f1 = Prismfall::Ledger.record_cameo(:FESTIVAL_AMARIA)\n\
-        \        f2 = Prismfall::Ledger.record_cameo(:FESTIVAL_TITANIA)\n        if f1 || f2\n          pbMessage(_INTL(\"\
-        \\\\se[]New names were written in the Ledger: Amaria & Titania.\"))\n        end\n      end\n      pbMessage(_INTL(\"\
-        \\\\pf[TITANIA,neutral]Titania: ...Fine. You can hold your ground even when the floor is water. Take a knight's spare.\"\
-        ))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:TM99)\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria:\
-        \ And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pk = Pokemon.new(:LAPRAS,\
-        \ 50)\n      pk.name = \"Deliverer\"\n      pk.calc_stats\n      pbAddPokemon(pk)\n      $game_switches[186] = true\n\
-        \      $game_variables[123] = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n    else\n     \
-        \ $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Easy now — let me dry your team\
-        \ off. The tide will wait until you're ready to try again.\"))\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria:\
-        \ Listen to the water under these arches... a whole drowned kingdom holding its breath.\"))\n  pbMessage(_INTL(\"\\\
-        \\pf[TITANIA,neutral]Titania: Come back once you've settled Underveil's sixteenth badge. Until then, let her listen\
-        \ in peace.\"))\nend"
+    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: Look after Deliverer's calf for me. She'll carry you out of a flood someday.\"\
+        ))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: The water down here remembers too much. Don't let it keep you.\"))\n  if $game_switches[160] && pbConfirmMessage(_INTL(\"\
+        Challenge Amaria & Titania to a Lv. 100 post-game Double Rematch?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"field\", :WATER_SURFACE) if defined?(FieldEffects)\n\
+        \    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 2, :FESTIVAL_TITANIA, \"Titania\", 2)\n    if won\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria:\
+        \ Stronger than ever! Deliverer is singing again.\"))\n      pbMessage(_INTL(\"\\\\pf[TITANIA,happy]Titania: Sharp blade, steady footing. Worth crossing the\
+        \ Glass twice for.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stand up. Breathe. We'll hold\
+        \ the bridge till you're ready for another clash.\"))\n    end\n  end\nelsif $player && $player.badge_count >= 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria:\
+        \ I followed a city under a city through the Glass. Drowned places call to me... and Aurelia isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,angry]Titania:\
+        \ And I followed her before she forgot how to surface. If you're the one who can walk through walls, prove the way back is safe.\"))\n  if pbConfirmMessage(_INTL(\"\
+        Accept Amaria & Titania's Double Battle on the flooded basin?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"field\", :WATER_SURFACE) if defined?(FieldEffects)\n\
+        \    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n    if won\n      if defined?(Prismfall::Ledger)\n   \
+        \     f1 = Prismfall::Ledger.record_cameo(:FESTIVAL_AMARIA)\n        f2 = Prismfall::Ledger.record_cameo(:FESTIVAL_TITANIA)\n        if f1 || f2\n       \
+        \   pbMessage(_INTL(\"\\\\se[]New names were written in the Ledger: Amaria & Titania.\"))\n        end\n      end\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
+        \ ...Fine. You can hold your ground even when the floor is water. Take a knight's spare.\"))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:TM99)\n\
+        \      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pk = Pokemon.new(:LAPRAS,\
+        \ 50)\n      pk.name = \"Deliverer\"\n      pk.calc_stats\n      pbAddPokemon(pk)\n      $game_switches[186] = true\n      $game_variables[123] = $game_variables[123].to_i\
+        \ + 1\n      $game_map.need_refresh = true\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Easy now — let\
+        \ me dry your team off. The tide will wait until you're ready to try again.\"))\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Listen\
+        \ to the water under these arches... a whole drowned kingdom holding its breath.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Come back once you've\
+        \ settled Underveil's sixteenth badge. Until then, let her listen in peace.\"))\nend"}
 - type: event
   name: Titania
-  at:
-  - 10
-  - 32
+  at: [10, 32]
   pages:
-  - graphic:
-      sprite: TITANIA
-      dir: down
+  - graphic: {sprite: TITANIA, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[186]\n  pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: Look after Deliverer's calf for me.\
-        \ She'll carry you out of a flood someday.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: The water down\
-        \ here remembers too much. Don't let it keep you.\"))\n  if $game_switches[160] && pbConfirmMessage(_INTL(\"Challenge\
-        \ Amaria & Titania to a Lv. 100 post-game Double Rematch?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"\
-        field\", :WATER_SURFACE) if defined?(FieldEffects)\n    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 2,\
-        \ :FESTIVAL_TITANIA, \"Titania\", 2)\n    if won\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: Stronger than\
-        \ ever! Deliverer is singing again.\"))\n      pbMessage(_INTL(\"\\\\pf[TITANIA,happy]Titania: Sharp blade, steady\
-        \ footing. Worth crossing the Glass twice for.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\
-        \\\\pf[TITANIA,neutral]Titania: Stand up. Breathe. We'll hold the bridge till you're ready for another clash.\"))\n\
-        \    end\n  end\nelsif $player && $player.badge_count >= 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: I followed\
-        \ a city under a city through the Glass. Drowned places call to me... and Aurelia isn't dead. It's waiting.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[TITANIA,angry]Titania: And I followed her before she forgot how to surface. If you're\
-        \ the one who can walk through walls, prove the way back is safe.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria\
-        \ & Titania's Double Battle on the flooded basin?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"field\"\
-        , :WATER_SURFACE) if defined?(FieldEffects)\n    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
-        \ \"Titania\", 1)\n    if won\n      if defined?(Prismfall::Ledger)\n        f1 = Prismfall::Ledger.record_cameo(:FESTIVAL_AMARIA)\n\
-        \        f2 = Prismfall::Ledger.record_cameo(:FESTIVAL_TITANIA)\n        if f1 || f2\n          pbMessage(_INTL(\"\
-        \\\\se[]New names were written in the Ledger: Amaria & Titania.\"))\n        end\n      end\n      pbMessage(_INTL(\"\
-        \\\\pf[TITANIA,neutral]Titania: ...Fine. You can hold your ground even when the floor is water. Take a knight's spare.\"\
-        ))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:TM99)\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria:\
-        \ And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pk = Pokemon.new(:LAPRAS,\
-        \ 50)\n      pk.name = \"Deliverer\"\n      pk.calc_stats\n      pbAddPokemon(pk)\n      $game_switches[186] = true\n\
-        \      $game_variables[123] = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n    else\n     \
-        \ $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Easy now — let me dry your team\
-        \ off. The tide will wait until you're ready to try again.\"))\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria:\
-        \ Listen to the water under these arches... a whole drowned kingdom holding its breath.\"))\n  pbMessage(_INTL(\"\\\
-        \\pf[TITANIA,neutral]Titania: Come back once you've settled Underveil's sixteenth badge. Until then, let her listen\
-        \ in peace.\"))\nend"
+    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: Look after Deliverer's calf for me. She'll carry you out of a flood someday.\"\
+        ))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: The water down here remembers too much. Don't let it keep you.\"))\n  if $game_switches[160] && pbConfirmMessage(_INTL(\"\
+        Challenge Amaria & Titania to a Lv. 100 post-game Double Rematch?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"field\", :WATER_SURFACE) if defined?(FieldEffects)\n\
+        \    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 2, :FESTIVAL_TITANIA, \"Titania\", 2)\n    if won\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria:\
+        \ Stronger than ever! Deliverer is singing again.\"))\n      pbMessage(_INTL(\"\\\\pf[TITANIA,happy]Titania: Sharp blade, steady footing. Worth crossing the\
+        \ Glass twice for.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stand up. Breathe. We'll hold\
+        \ the bridge till you're ready for another clash.\"))\n    end\n  end\nelsif $player && $player.badge_count >= 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria:\
+        \ I followed a city under a city through the Glass. Drowned places call to me... and Aurelia isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,angry]Titania:\
+        \ And I followed her before she forgot how to surface. If you're the one who can walk through walls, prove the way back is safe.\"))\n  if pbConfirmMessage(_INTL(\"\
+        Accept Amaria & Titania's Double Battle on the flooded basin?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"field\", :WATER_SURFACE) if defined?(FieldEffects)\n\
+        \    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n    if won\n      if defined?(Prismfall::Ledger)\n   \
+        \     f1 = Prismfall::Ledger.record_cameo(:FESTIVAL_AMARIA)\n        f2 = Prismfall::Ledger.record_cameo(:FESTIVAL_TITANIA)\n        if f1 || f2\n       \
+        \   pbMessage(_INTL(\"\\\\se[]New names were written in the Ledger: Amaria & Titania.\"))\n        end\n      end\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
+        \ ...Fine. You can hold your ground even when the floor is water. Take a knight's spare.\"))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:TM99)\n\
+        \      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pk = Pokemon.new(:LAPRAS,\
+        \ 50)\n      pk.name = \"Deliverer\"\n      pk.calc_stats\n      pbAddPokemon(pk)\n      $game_switches[186] = true\n      $game_variables[123] = $game_variables[123].to_i\
+        \ + 1\n      $game_map.need_refresh = true\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Easy now — let\
+        \ me dry your team off. The tide will wait until you're ready to try again.\"))\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Listen\
+        \ to the water under these arches... a whole drowned kingdom holding its breath.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Come back once you've\
+        \ settled Underveil's sixteenth badge. Until then, let her listen in peace.\"))\nend"}
 - type: sign
   name: Air Halls Inscription
-  at:
-  - 20
-  - 42
+  at: [20, 42]
   post: false
   text: THE PRESSURIZED AIR HALLS OF AURELIA — "Built by the Gilders so the Court might walk dry beneath the Hallow Strait."
 - type: item
   name: Item 825 RelicGold
-  at:
-  - 8
-  - 21
+  at: [8, 21]
   item: RELICGOLD
 - type: item
   name: Item 825 FullRestore
-  at:
-  - 40
-  - 21
+  at: [40, 21]
   item: FULLRESTORE
 - type: item
   name: Hidden 825 StarPiece
-  at:
-  - 35
-  - 11
+  at: [35, 11]
   item: STARPIECE
   hidden: true
+- type: event
+  name: Box c16_seq_3 plaque
+  at: [19, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c16_seq_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 16]
+  story: puzzle_boxes
+- type: event
+  name: Box c16_seq_3 0
+  at: [21, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c16_seq_3, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 16]
+  story: puzzle_boxes
+- type: event
+  name: Box c16_seq_3 1
+  at: [23, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c16_seq_3, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 16]
+  story: puzzle_boxes
+- type: event
+  name: Box c16_seq_3 2
+  at: [25, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c16_seq_3, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 16]
+  story: puzzle_boxes
+- type: event
+  name: Box c16_seq_3 3
+  at: [27, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c16_seq_3, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 16]
+  story: puzzle_boxes
+- type: event
+  name: Box c16_seq_3 4
+  at: [29, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c16_seq_3, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_bell, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 16]
+  story: puzzle_boxes
 raw: data/raw/825.npy
 size:
 - 48

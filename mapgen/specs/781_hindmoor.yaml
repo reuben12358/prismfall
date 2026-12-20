@@ -469,4 +469,124 @@ events:
     through: true
   at: [42, 63]
   story: ch14
+- type: event
+  name: Box c14_tog_1 plaque
+  at: [3, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c14_tog_1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_tog_1 0
+  at: [5, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_tog_1, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_tog_1 1
+  at: [7, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_tog_1, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_tog_1 2
+  at: [9, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_tog_1, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_tog_1 3
+  at: [11, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_tog_1, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_tog_1 4
+  at: [13, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_tog_1, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_tog_1 5
+  at: [15, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_tog_1, 5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
+- type: event
+  name: Box c14_tog_1 6
+  at: [17, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c14_tog_1, 6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_veil_shrine, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: puzzle_boxes
 raw: data/raw/781.npy

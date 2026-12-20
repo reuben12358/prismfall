@@ -102,3 +102,63 @@ events:
   item: STARDUST
   hidden: true
   name: HiddenItem (mesa)
+- type: event
+  name: Box c18_dia_2 plaque
+  at: [14, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c18_dia_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 18]
+  story: puzzle_boxes
+- type: event
+  name: Box c18_dia_2 0
+  at: [16, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c18_dia_2, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 18]
+  story: puzzle_boxes
+- type: event
+  name: Box c18_dia_2 1
+  at: [18, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c18_dia_2, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 18]
+  story: puzzle_boxes
+- type: event
+  name: Box c18_dia_2 2
+  at: [20, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c18_dia_2, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 18]
+  story: puzzle_boxes

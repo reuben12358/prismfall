@@ -54,3 +54,93 @@ events:
 - type: warp
   at: [27, 63]
   to: {map: 280, x: 71, y: 11, dir: down}
+- type: event
+  name: Box c09_dia_2 plaque
+  at: [62, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c09_dia_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_dia_2 0
+  at: [64, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_dia_2, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_dia_2 1
+  at: [66, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_dia_2, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_dia_2 2
+  at: [68, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_dia_2, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_dia_2 3
+  at: [70, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_dia_2, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes
+- type: event
+  name: Box c09_dia_2 4
+  at: [72, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c09_dia_2, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: puzzle_boxes

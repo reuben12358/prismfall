@@ -1659,4 +1659,124 @@ events:
       var: [RB_CH17_STEP, 2]
     through: true
   story: reboot_ch17
+- type: event
+  name: Box c17_tog_8 plaque
+  at: [34, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box_plaque(:c17_tog_8)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object rock, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
+- type: event
+  name: Box c17_tog_8 0
+  at: [36, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c17_tog_8, 0)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
+- type: event
+  name: Box c17_tog_8 1
+  at: [38, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c17_tog_8, 1)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
+- type: event
+  name: Box c17_tog_8 2
+  at: [40, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c17_tog_8, 2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
+- type: event
+  name: Box c17_tog_8 3
+  at: [42, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c17_tog_8, 3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
+- type: event
+  name: Box c17_tog_8 4
+  at: [44, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c17_tog_8, 4)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
+- type: event
+  name: Box c17_tog_8 5
+  at: [46, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c17_tog_8, 5)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
+- type: event
+  name: Box c17_tog_8 6
+  at: [48, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_box(:c17_tog_8, 6)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: puzzle_boxes
 raw: data/raw/440.npy
