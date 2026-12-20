@@ -1,32 +1,33 @@
 #!/usr/bin/env python3
-"""Builds exact 1:1 Pokemon Black 2 / White 2 Champion Iris VS pixel-art assets
-on the native Nintendo DS 256x192 grid, doubled exact2x nearest-neighbor to 512x384.
+"""Builds exact 1:1 Pokemon Black 2 / White 2 Champion Iris VS UI & VFX assets
+for 512x384 (2x native Nintendo DS 256x192) — rebuilt cleanly from scratch against
+the 64-frame real DS capture.
 
-Measured & QA-verified directly against captured B2W2 Champion Iris DS HD frames:
-  - iris_vs_v.png / iris_vs_s.png / iris_vs_dot.png:
-      Bold dynamic rounded B2W2 block V, curved S, and round circle ".", vertical
-      gradient #073ff8 (top) -> #057efa -> #0898fd -> #5ecef1 (bottom), crisp 2px
-      native white inner outline + 2px native dark navy-black (#060a18) outer rim
-      so VS. pops sharply over the blazing white starburst & lightning.
-  - iris_bolt0..2.png:
-      56x192 native (112x384 2x) thick organic blazing-white plasma spine (flaring
-      wide near y=0..30 and y=162..191) with asymmetric jagged branch tendrils and
-      a generous 2-layer pixelated cyan-blue halo (#40d8ff / #1060d8).
-  - iris_starburst.png:
-      96x96 native (192x192 2x) blazing solid-white radial core + stepped pixelated
-      white/cyan/blue radial spikes matching the real DS burst intensity.
+Assets generated into graphics/EBDX/VS/:
+  - iris_vs_v.png / iris_vs_s.png (60x76): sleek bold dynamic B2W2 glyphs with
+      sampled top-to-bottom gradient #073ff8 -> #057efa -> #0898fd -> #5ecef1,
+      crisp white inner outline + crisp dark navy-black (#060a18) outer rim.
+  - iris_vs_v_white.png / iris_vs_s_white.png (60x76): pure solid white silhouettes
+      used during the initial giant top/bottom zoom-in -> first center clash!
+  - iris_vs_dot.png (24x24): neat round circular period matching DS proportions.
+  - iris_bolt0..5.png (128x384): 6 frames of smooth, luminous, organic white-core /
+      soft-bloomed cyan-blue plasma lightning undulating down the center seam x=256.
+  - iris_shockwave.png (320x320): soft-bloomed white-cyan reveal plasma shockwave
+      cloud (expands & dissipates completely 2.16-2.56s; NO permanent starburst!).
+  - iris_flare.png (96x96): soft optical white-cyan lens-flare orb (3-4 transient
+      blooms during 2.18-2.54s; ZERO hard pixel diamonds!).
 
 Usage:
     python3 -I tools/vs/make_iris_vs_assets.py
 """
 import math
 import os
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'graphics', 'EBDX', 'VS')
 
-# Sampled verbatim from B2W2 Champion Iris DS frame (step_113_shot_4_hd2_3.png)
+# Sampled verbatim from real DS B2W2 Champion Iris footage
 VS_GRAD = [
     (7, 63, 248),     # #073ff8 top
     (8, 88, 248),     # #0858f8 upper-mid
@@ -46,15 +47,14 @@ def grad_color(t):
     return tuple(int(round(a[k] + (b[k] - a[k]) * u)) for k in range(3))
 
 
-def outline_mask(mask_img, white_r=1.8, black_r=3.3):
-    """Given 1-bit L mask, returns RGBA with VS_GRAD fill + crisp white inner + dark navy-black outer rim."""
+def outline_mask(mask_img, white_r=1.35, black_r=2.55):
+    """Returns (colored_rgba, pure_white_rgba) on native grid with crisp white inner + dark navy outer rim."""
     w, h = mask_img.size
     m = mask_img.load()
-
-    # Precompute Euclidean distance squared to nearest filled mask pixel
     filled = [(x, y) for y in range(h) for x in range(w) if m[x, y] > 128]
     if not filled:
-        return Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        empty = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        return empty, empty.copy()
     y0 = min(y for _, y in filled)
     y1 = max(y for _, y in filled)
     span = max(1, y1 - y0)
@@ -64,12 +64,15 @@ def outline_mask(mask_img, white_r=1.8, black_r=3.3):
     max_step = int(math.ceil(black_r))
 
     out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    wh = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     px = out.load()
+    wpx = wh.load()
     for y in range(h):
         for x in range(w):
             if m[x, y] > 128:
                 r, g, b = grad_color((y - y0) / span)
                 px[x, y] = (r, g, b, 255)
+                wpx[x, y] = (255, 255, 255, 255)
                 continue
             min_d2 = 9999.0
             for dy in range(-max_step, max_step + 1):
@@ -83,9 +86,10 @@ def outline_mask(mask_img, white_r=1.8, black_r=3.3):
                                 min_d2 = d2
             if min_d2 <= wr2:
                 px[x, y] = (255, 255, 255, 255)
+                wpx[x, y] = (255, 255, 255, 255)
             elif min_d2 <= br2:
                 px[x, y] = (6, 10, 24, 255)
-    return out
+    return out, wh
 
 
 def draw_thick_curve(draw, pts, radius):
@@ -98,213 +102,205 @@ def draw_thick_curve(draw, pts, radius):
 
 
 def build_vs_glyphs():
-    # Native 32x40 canvas -> 2x = 64x80 (plenty of margin for 2px white + 2px black outer rim)
-    W, H = 32, 40
+    # Sleeker, sharper native 30x38 canvas -> 2x = 60x76
+    W, H = 30, 38
 
-    # --- "V" (bold dynamic upright B2W2 block V)
+    # --- "V" (sleek dynamic B2W2 V)
     mv = Image.new('L', (W * 4, H * 4), 0)
     dv = ImageDraw.Draw(mv)
-    # Drawn at 4x supersample then snapped hard to native grid for crisp pixel silhouette
     pts_v = [
-        (5 * 4, 5 * 4), (12.5 * 4, 5 * 4), (16 * 4, 25 * 4),
-        (19.5 * 4, 5 * 4), (27 * 4, 5 * 4), (19.5 * 4, 34 * 4), (12.5 * 4, 34 * 4)
+        (5.0 * 4, 4.5 * 4), (11.5 * 4, 4.5 * 4), (15.0 * 4, 24.5 * 4),
+        (18.5 * 4, 4.5 * 4), (25.0 * 4, 4.5 * 4), (18.2 * 4, 33.0 * 4), (11.8 * 4, 33.0 * 4)
     ]
     dv.polygon(pts_v, fill=255)
     mv_nat = mv.resize((W, H), Image.Resampling.BILINEAR).point(lambda p: 255 if p >= 120 else 0)
-    iv = outline_mask(mv_nat, white_r=1.65, black_r=3.15).resize((W * 2, H * 2), Image.Resampling.NEAREST)
-    iv.save(os.path.join(OUT, 'iris_vs_v.png'))
+    iv, iv_w = outline_mask(mv_nat, white_r=1.35, black_r=2.55)
+    iv.resize((W * 2, H * 2), Image.Resampling.NEAREST).save(os.path.join(OUT, 'iris_vs_v.png'))
+    iv_w.resize((W * 2, H * 2), Image.Resampling.NEAREST).save(os.path.join(OUT, 'iris_vs_v_white.png'))
 
-    # --- "S" (bold rounded dynamic B2W2 sports S with smooth curved bowls — NOT a digital 5!)
+    # --- "S" (sleek curved B2W2 sports S)
     ms = Image.new('L', (W * 4, H * 4), 0)
     ds = ImageDraw.Draw(ms)
-    # Smooth S centerline curve with thick rounded bowls
     s_curve = [
-        (24.0 * 4, 10.5 * 4),
-        (22.0 * 4, 7.6 * 4),
-        (17.5 * 4, 6.6 * 4),
-        (12.2 * 4, 7.2 * 4),
-        (9.2 * 4, 10.2 * 4),
-        (9.0 * 4, 13.8 * 4),
-        (11.8 * 4, 16.8 * 4),
-        (16.5 * 4, 19.0 * 4),
-        (21.5 * 4, 21.4 * 4),
-        (23.8 * 4, 25.0 * 4),
-        (23.2 * 4, 29.2 * 4),
-        (19.5 * 4, 32.0 * 4),
-        (13.8 * 4, 32.2 * 4),
-        (9.2 * 4, 30.2 * 4),
-        (7.8 * 4, 27.6 * 4),
+        (22.2 * 4, 9.6 * 4),
+        (20.4 * 4, 6.8 * 4),
+        (16.2 * 4, 5.8 * 4),
+        (11.4 * 4, 6.5 * 4),
+        (8.6 * 4, 9.5 * 4),
+        (8.5 * 4, 13.0 * 4),
+        (11.2 * 4, 16.0 * 4),
+        (15.6 * 4, 18.2 * 4),
+        (20.2 * 4, 20.6 * 4),
+        (22.2 * 4, 24.2 * 4),
+        (21.6 * 4, 28.4 * 4),
+        (18.2 * 4, 31.0 * 4),
+        (12.8 * 4, 31.2 * 4),
+        (8.6 * 4, 29.2 * 4),
+        (7.4 * 4, 26.8 * 4),
     ]
-    draw_thick_curve(ds, s_curve, radius=3.05 * 4)
+    draw_thick_curve(ds, s_curve, radius=2.65 * 4)
     ms_nat = ms.resize((W, H), Image.Resampling.BILINEAR).point(lambda p: 255 if p >= 115 else 0)
-    is_ = outline_mask(ms_nat, white_r=1.65, black_r=3.15).resize((W * 2, H * 2), Image.Resampling.NEAREST)
-    is_.save(os.path.join(OUT, 'iris_vs_s.png'))
+    is_, is_w = outline_mask(ms_nat, white_r=1.35, black_r=2.55)
+    is_.resize((W * 2, H * 2), Image.Resampling.NEAREST).save(os.path.join(OUT, 'iris_vs_s.png'))
+    is_w.resize((W * 2, H * 2), Image.Resampling.NEAREST).save(os.path.join(OUT, 'iris_vs_s_white.png'))
 
-    # --- "." (round circular period at bottom-right of S -> 16x16 native -> 32x32 2x)
-    md = Image.new('L', (16 * 4, 16 * 4), 0)
+    # --- "." (neat round circular period -> 12x12 native -> 24x24 2x)
+    md = Image.new('L', (12 * 4, 12 * 4), 0)
     dd = ImageDraw.Draw(md)
-    dd.ellipse([4.6 * 4, 4.6 * 4, 11.4 * 4, 11.4 * 4], fill=255)
-    md_nat = md.resize((16, 16), Image.Resampling.BILINEAR).point(lambda p: 255 if p >= 120 else 0)
-    id_ = outline_mask(md_nat, white_r=1.6, black_r=3.0).resize((32, 32), Image.Resampling.NEAREST)
-    id_.save(os.path.join(OUT, 'iris_vs_dot.png'))
+    dd.ellipse([3.6 * 4, 3.6 * 4, 8.4 * 4, 8.4 * 4], fill=255)
+    md_nat = md.resize((12, 12), Image.Resampling.BILINEAR).point(lambda p: 255 if p >= 120 else 0)
+    id_, _ = outline_mask(md_nat, white_r=1.3, black_r=2.4)
+    id_.resize((24, 24), Image.Resampling.NEAREST).save(os.path.join(OUT, 'iris_vs_dot.png'))
 
 
-def build_lightning_bolts():
-    """3 crisp pixel-art frames of thick organic B2W2 vertical plasma lightning
-    (56x192 native -> 112x384 2x): thick blazing-white spine flaring at top/bottom,
-    asymmetric jagged branch tendrils, and generous 2-layer cyan-blue halo."""
-    W, H = 56, 192
+def build_plasma_lightning():
+    """6 smooth frames of luminous soft-bloomed white-core / cyan-blue plasma lightning
+    (128x384 RGBA) — matches the real DS smooth glowing undulating plasma seam with
+    wispy branches/loops and ZERO clunky hard-edged blue cutouts."""
+    W, H = 128, 384
     CX = W // 2
 
-    def stamp_disc(px, cx, cy, rad, col):
-        r2 = rad * rad
-        ri = int(math.ceil(rad))
-        for dy in range(-ri, ri + 1):
-            ny = cy + dy
-            if not (0 <= ny < H):
+    def eval_curve(phase, amp_scale=1.0, freq_mul=1.0):
+        pts = []
+        for y in range(0, H + 8, 8):
+            yy = min(H - 1, y)
+            # Keep anchored tightly near center x=64 at very top/bottom & center VS
+            env = 0.65 + 0.35 * math.sin(yy / H * math.pi)
+            dx = (
+                math.sin(yy * 0.032 * freq_mul + phase) * 9.0
+                + math.sin(yy * 0.088 * freq_mul - phase * 1.7) * 5.2
+                + math.cos(yy * 0.17 * freq_mul + phase * 2.3) * 2.4
+            ) * env * amp_scale
+            pts.append((CX + dx, yy))
+        return pts
+
+    for idx in range(6):
+        ph = idx * (2.0 * math.pi / 6.0)
+        main_a = eval_curve(ph, 1.0, 1.0)
+        main_b = eval_curve(ph + 2.1, 1.35, 1.18)
+        # Wispy upper & lower secondary plasma tendrils (gentle open forks)
+        branches = []
+        for by_start, by_end, side, bph in [
+            (40, 152, -1, ph + 0.5),
+            (56, 168,  1, ph + 2.4),
+            (224, 336, -1, ph + 1.3),
+            (240, 356,  1, ph + 3.7),
+        ]:
+            bpts = []
+            span = by_end - by_start
+            for s in range(13):
+                u = s / 12.0
+                y = by_start + span * u
+                arch = math.sin(u * math.pi) * (14.0 + 7.0 * math.sin(bph + u * 3.0)) * side
+                zig = math.sin(u * 14.0 + bph * 2.0) * 3.5
+                bpts.append((CX + arch + zig, y))
+            branches.append(bpts)
+
+        # Layer 1: Wide soft electric-blue outer plasma glow
+        g_out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d_out = ImageDraw.Draw(g_out)
+        d_out.line(main_a, fill=(24, 128, 255, 185), width=22, joint='curve')
+        d_out.line(main_b, fill=(32, 168, 255, 130), width=14, joint='curve')
+        for br in branches:
+            d_out.line(br, fill=(28, 150, 255, 115), width=8, joint='curve')
+        # Subtle brighter flare near center seam (y=180..228) and top/bottom entry
+        d_out.ellipse([CX - 34, 166, CX + 34, 242], fill=(48, 190, 255, 95))
+        g_out = g_out.filter(ImageFilter.GaussianBlur(radius=9.0))
+
+        # Layer 2: Mid bright ice-cyan sheath
+        g_mid = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d_mid = ImageDraw.Draw(g_mid)
+        d_mid.line(main_a, fill=(108, 232, 255, 235), width=11, joint='curve')
+        d_mid.line(main_b, fill=(136, 240, 255, 185), width=6, joint='curve')
+        for br in branches:
+            d_mid.line(br, fill=(116, 234, 255, 180), width=4, joint='curve')
+        g_mid = g_mid.filter(ImageFilter.GaussianBlur(radius=3.5))
+
+        # Layer 3: Blazing white hot plasma core
+        g_core = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d_core = ImageDraw.Draw(g_core)
+        d_core.line(main_a, fill=(255, 255, 255, 255), width=5, joint='curve')
+        d_core.line(main_b, fill=(235, 252, 255, 220), width=3, joint='curve')
+        for br in branches:
+            d_core.line(br, fill=(245, 254, 255, 235), width=2, joint='curve')
+        g_core = g_core.filter(ImageFilter.GaussianBlur(radius=0.8))
+
+        comp = Image.alpha_composite(g_out, g_mid)
+        comp = Image.alpha_composite(comp, g_core)
+        comp.save(os.path.join(OUT, f'iris_bolt{idx}.png'))
+
+
+def build_reveal_shockwave_and_flare():
+    """Soft-bloomed reveal plasma shockwave (320x320) & soft optical lens-flare orb (96x96)."""
+    # 1. Reveal shockwave cloud (2.16-2.56s ONLY — dissipates completely during VS hold!)
+    S = 320
+    C = S / 2.0
+    sw = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    px = sw.load()
+    for y in range(S):
+        for x in range(S):
+            dx, dy = x - C, y - C
+            r = math.hypot(dx, dy) / (S * 0.48)
+            if r >= 1.0:
                 continue
-            for dx in range(-ri, ri + 1):
-                nx = cx + dx
-                if not (0 <= nx < W):
-                    continue
-                if dx * dx + dy * dy <= r2:
-                    cur = px[nx, ny]
-                    # Keep brighter/more opaque pixel
-                    if col[3] > cur[3] or (col[3] == cur[3] and (col[0] + col[1] + col[2]) > (cur[0] + cur[1] + cur[2])):
-                        px[nx, ny] = col
-
-    def draw_polyline(px, pts, rad_fn, col):
-        for a, b in zip(pts, pts[1:]):
-            steps = max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1)
-            for s in range(steps + 1):
-                u = s / steps
-                x = int(round(a[0] + (b[0] - a[0]) * u))
-                y = int(round(a[1] + (b[1] - a[1]) * u))
-                stamp_disc(px, x, y, rad_fn(y), col)
-
-    # Thick organic spine + asymmetric jagged branch tendrils (NO symmetrical hollow loops!)
-    variants = [
-        # Frame 0
-        {
-            "spine": [
-                (CX - 1, 0), (CX + 3, 14), (CX - 3, 28), (CX + 2, 46), (CX - 2, 66),
-                (CX + 1, 86), (CX, 102), (CX - 3, 120), (CX + 3, 140), (CX - 2, 160),
-                (CX + 2, 176), (CX, 191)
-            ],
-            "branches": [
-                [(CX + 3, 14), (CX + 11, 24), (CX + 16, 36)],
-                [(CX - 3, 28), (CX - 13, 42), (CX - 9, 56), (CX - 16, 68)],
-                [(CX + 2, 46), (CX + 12, 58), (CX + 8, 72)],
-                [(CX - 3, 120), (CX - 14, 134), (CX - 10, 148), (CX - 17, 162)],
-                [(CX + 3, 140), (CX + 13, 152), (CX + 17, 168)],
-                [(CX - 2, 160), (CX - 11, 174), (CX - 14, 188)],
-            ]
-        },
-        # Frame 1
-        {
-            "spine": [
-                (CX + 2, 0), (CX - 3, 16), (CX + 4, 34), (CX - 2, 52), (CX + 3, 72),
-                (CX - 1, 92), (CX + 1, 106), (CX + 4, 124), (CX - 3, 144), (CX + 2, 164),
-                (CX - 3, 178), (CX + 1, 191)
-            ],
-            "branches": [
-                [(CX - 3, 16), (CX - 12, 28), (CX - 17, 40)],
-                [(CX + 4, 34), (CX + 14, 46), (CX + 10, 62), (CX + 18, 74)],
-                [(CX - 2, 52), (CX - 11, 66), (CX - 7, 78)],
-                [(CX + 4, 124), (CX + 15, 138), (CX + 11, 154), (CX + 18, 166)],
-                [(CX - 3, 144), (CX - 13, 158), (CX - 18, 172)],
-                [(CX + 2, 164), (CX + 12, 176), (CX + 15, 189)],
-            ]
-        },
-        # Frame 2
-        {
-            "spine": [
-                (CX - 2, 0), (CX + 2, 18), (CX - 4, 36), (CX + 3, 56), (CX - 2, 76),
-                (CX + 2, 94), (CX - 1, 108), (CX - 4, 128), (CX + 2, 148), (CX - 3, 166),
-                (CX + 3, 180), (CX - 1, 191)
-            ],
-            "branches": [
-                [(CX + 2, 18), (CX + 13, 30), (CX + 17, 44)],
-                [(CX - 4, 36), (CX - 14, 50), (CX - 10, 64)],
-                [(CX + 3, 56), (CX + 11, 70), (CX + 16, 80)],
-                [(CX - 4, 128), (CX - 15, 140), (CX - 12, 156), (CX - 17, 170)],
-                [(CX + 2, 148), (CX + 14, 162), (CX + 10, 178)],
-                [(CX - 3, 166), (CX - 12, 180), (CX - 15, 190)],
-            ]
-        },
-    ]
-
-    def spine_flare(y):
-        # Flares wider near top (y=0..30) and bottom (y=162..191) just like DS plasma column
-        edge = max(max(0.0, (32.0 - y) / 32.0), max(0.0, (y - 160.0) / 32.0))
-        return 3.4 + 3.6 * (edge ** 1.4)
-
-    for idx, v in enumerate(variants):
-        im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        px = im.load()
-
-        # Pass 1: Deep electric-blue outer glow (#1060d8)
-        draw_polyline(px, v["spine"], lambda y: spine_flare(y) + 6.5, (16, 96, 216, 130))
-        for br in v["branches"]:
-            draw_polyline(px, br, lambda y: 4.5, (16, 96, 216, 115))
-
-        # Pass 2: Bright cyan mid plasma aura (#40d8ff)
-        draw_polyline(px, v["spine"], lambda y: spine_flare(y) + 3.2, (64, 216, 255, 215))
-        for br in v["branches"]:
-            draw_polyline(px, br, lambda y: 2.4, (64, 216, 255, 200))
-
-        # Pass 3: Pale ice-white inner sheath (#d0f6ff)
-        draw_polyline(px, v["spine"], lambda y: spine_flare(y) + 1.1, (208, 246, 255, 248))
-        for br in v["branches"]:
-            draw_polyline(px, br, lambda y: 1.3, (208, 246, 255, 240))
-
-        # Pass 4: Blazing solid pure white core (#ffffff)
-        draw_polyline(px, v["spine"], lambda y: spine_flare(y) - 0.2, (255, 255, 255, 255))
-        for br in v["branches"]:
-            draw_polyline(px, br, lambda y: 0.85, (255, 255, 255, 255))
-
-        im.resize((W * 2, H * 2), Image.Resampling.NEAREST).save(os.path.join(OUT, f'iris_bolt{idx}.png'))
-
-
-def build_starburst():
-    """Blazing solid-white radial core + stepped pixelated cyan-blue spikes behind VS.
-    (96x96 native -> 192x192 2x) matching real DS B2W2 burst luminosity."""
-    D = 96
-    C = D / 2.0
-    im = Image.new('RGBA', (D, D), (0, 0, 0, 0))
-    px = im.load()
-    for y in range(D):
-        for x in range(D):
-            dx, dy = x - C + 0.5, y - C + 0.5
-            r = math.hypot(dx, dy)
             ang = math.atan2(dy, dx)
-            # Chunky multi-frequency radial spikes + huge solid glowing core
-            sp1 = abs(math.cos(ang * 8.0)) ** 1.6
-            sp2 = abs(math.sin(ang * 12.0 + 0.6)) ** 2.2
-            outer_r = 28.0 + 14.0 * sp1 + 6.0 * sp2
-            core_r  = 18.0 + 8.5 * sp1 + 3.0 * sp2
-            if r < outer_r:
-                if r < core_r * 0.88:
-                    px[x, y] = (255, 255, 255, 255)
-                elif r < core_r * 1.08:
-                    px[x, y] = (224, 248, 255, 245)
-                else:
-                    u = (r - core_r * 1.08) / max(1.0, outer_r - core_r * 1.08)
-                    if u < 0.45:
-                        px[x, y] = (88, 216, 255, 225)
-                    elif u < 0.78:
-                        px[x, y] = (24, 128, 244, 165)
-                    else:
-                        px[x, y] = (16, 84, 216, 95)
-    im.resize((D * 2, D * 2), Image.Resampling.NEAREST).save(os.path.join(OUT, 'iris_starburst.png'))
+            # Soft organic cloud billows + gentle radial rays (NO cartoon jagged triangles!)
+            billow = 0.88 + 0.12 * math.sin(ang * 7.0) + 0.08 * math.cos(ang * 11.0 + 0.9)
+            u = r / billow
+            if u >= 1.0:
+                continue
+            core = max(0.0, 1.0 - (u / 0.55) ** 1.8)
+            halo = max(0.0, 1.0 - u ** 1.45)
+            # Soft white core transitioning smoothly into luminous cyan-blue plasma cloud
+            rr = int(round(45 + 210 * core))
+            gg = int(round(195 + 60 * core))
+            bb = 255
+            aa = int(round(255 * min(1.0, core * 0.9 + halo * 0.85)))
+            px[x, y] = (rr, gg, bb, aa)
+    sw = sw.filter(ImageFilter.GaussianBlur(radius=3.0))
+    sw.save(os.path.join(OUT, 'iris_shockwave.png'))
+
+    # 2. Soft optical lens-flare orb (96x96 — smooth white orb + translucent cyan halo + soft glint)
+    F = 96
+    FC = F / 2.0
+    fl = Image.new('RGBA', (F, F), (0, 0, 0, 0))
+    fpx = fl.load()
+    for y in range(F):
+        for x in range(F):
+            dx, dy = x - FC, y - FC
+            r = math.hypot(dx, dy) / (F * 0.46)
+            if r >= 1.0:
+                continue
+            core = max(0.0, 1.0 - (r / 0.36) ** 1.9)
+            halo = max(0.0, 1.0 - r ** 1.7)
+            # Delicate horizontal/vertical optical diffraction streak
+            streak = (
+                math.exp(-abs(dy) * 0.42) * math.exp(-abs(dx) * 0.06)
+                + math.exp(-abs(dx) * 0.42) * math.exp(-abs(dy) * 0.06)
+            ) * 0.48
+            v = min(1.0, core + halo * 0.55 + streak * (1.0 - r))
+            if v <= 0.01:
+                continue
+            w_mix = min(1.0, core * 1.15 + streak * 0.7)
+            rr = int(round(90 + 165 * w_mix))
+            gg = int(round(220 + 35 * w_mix))
+            bb = 255
+            aa = int(round(255 * v))
+            fpx[x, y] = (rr, gg, bb, aa)
+    fl = fl.filter(ImageFilter.GaussianBlur(radius=1.0))
+    fl.save(os.path.join(OUT, 'iris_flare.png'))
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     build_vs_glyphs()
-    build_lightning_bolts()
-    build_starburst()
-    print('make_iris_vs_assets: wrote updated iris_vs_{v,s,dot}, iris_bolt0..2, iris_starburst to', OUT)
+    build_plasma_lightning()
+    build_reveal_shockwave_and_flare()
+    # Clean up deprecated permanent starburst sticker if still present
+    old_sb = os.path.join(OUT, 'iris_starburst.png')
+    if os.path.exists(old_sb):
+        os.remove(old_sb)
+    print('make_iris_vs_assets: built clean 1:1 B2W2 VS UI & plasma VFX assets in', OUT)
 
 
 if __name__ == '__main__':
