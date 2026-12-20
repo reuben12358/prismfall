@@ -70,10 +70,12 @@ module Prismfall
       "colorless"   => { :id => :COLORLESS, :name => "Colorless",
                          :description => "Every Resonance swing is halved. Harmony and Ruin are both harder to reach.",
                          :requires => proc { !Prismfall::Passwords.reboot? }, :refusal => "That password belongs to an older road." },
-      # GYM_PUZZLES section 4 item 12: apprentices offer "Skip this room" (Reborn's Puzzle Skip). Mirrors Game Switch 301.
+      # Removed (Reuben, 2026-12-20: "remove puzzleskip, we want people to experience our puzzles, no matter how
+      # bullshit they are"). The word is still known so it gets an answer, but nothing can turn it on; a save that had
+      # it loses it (Puzzles 002, no_skip), and every skip choice in a puzzle room is hidden.
       "puzzleskip"  => { :id => :PUZZLE_SKIP, :name => "Puzzle Skip", :aliases => ["skippuzzles"],
-                         :description => "Gym apprentices can solve a puzzle room for you.",
-                         :apply => proc { $game_switches[301] = true if $game_switches } },
+                         :description => "Every puzzle in Velmora is meant to be solved.",
+                         :requires => proc { false }, :refusal => "No puzzle here can be skipped." },
       # What crosses over is what the Ledger file already keeps for every save (game overs, endings, cameos, faces).
       # This opens its hints from the start. Carrying anything else over (a Pokemon, items) is undecided:
       # design/PASSWORDS.md.

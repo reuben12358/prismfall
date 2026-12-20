@@ -117,7 +117,7 @@ find events by name, never by ID.
 1. **Reset the room**: restore the room's start state, fade, put the player on the room's start tile.
 2. **Hint**: tier 1 (a nudge) → tier 2 (the key fact) → tier 3 (a full walkthrough). Each later tier unlocks after one
    more reset or failed check. Counter: `pfm_add(:g<N>_<room>_hint)`.
-3. **Skip**: only with the `puzzleskip` password. It applies the room's solved state.
+3. **Skip**: removed (Reuben, 2026-12-20: "we want people to experience our puzzles"). The `puzzleskip` password is refused, Switch 301 is turned off on every map, and every skip choice is taken out of its menu (Puzzles 002). Hints and Reset Puzzle stay.
 4. *Leave it.*
 Apprentices are characters (a Warden's apprentice, a stagehand, a lock-keeper's kid). Their hint lines are written in
 voice; the tier 3 text is the "Solution" paragraph of each room.
@@ -143,7 +143,7 @@ below needs a name in `system_prismfall.txt`, and the installer must raise the m
 
 | IDs (S and V) | Owner |
 |---|---|
-| 301 | `PUZZLE_SKIP`: S = Core-written mirror of the `puzzleskip` password. V301 = scratch X |
+| 301 | `PUZZLE_SKIP`: S = retired with the password (always off since 2026-12-20). V301 = scratch X |
 | 302 | `PUZZLE_ASSIST`: S = "hints on" option. V302 = scratch Y |
 | 303–304 | spare (global) |
 | **305–394** | gym n **primary** block = 300+5n … +4 (unchanged) |

@@ -1069,7 +1069,7 @@ pw = begin
   enter.call("nomercy");  out[:nomercy] = Prismfall.checkpoint(false) == false && Prismfall::ChapterSaves.off? && !Prismfall::GameOver.retry_allowed?
   n[:passwords] = {};     out[:mercy] = Prismfall::GameOver.retry_allowed?
   $game_switches[301] = false
-  enter.call("puzzleskip"); out[:puzzleskip] = $game_switches[301] == true
+  enter.call("puzzleskip"); out[:puzzleskip] = $game_switches[301] != true && !Prismfall::Passwords.active?(:PUZZLE_SKIP)   # refused (12-20)
   $game_switches[301] = s301
   mints = PW.mints; before = mints.map { |m| $bag.quantity(m) }
   enter.call("mintyfresh"); out[:mintyfresh] = mints.length >= 21 && mints.each_with_index.all? { |m, i| $bag.quantity(m) == before[i] + 1 }
@@ -1431,6 +1431,41 @@ rescue StandardError => e
 end
 check("Reset Puzzle is in the pause menu on a map with a registered room, and only there (#{pr[:rooms]} rooms)",
       pr[:menu] && pr[:here] && pr[:none], pr.inspect)
+
+# ---- 2026-12-20: no puzzle skips at all (Reuben: "we want people to experience our puzzles, no matter how bullshit
+# they are"). The password is refused (above); an old save loses it; every skip choice leaves its menu, and the menu
+# still answers with the index its event expects.
+ns = begin
+  if !defined?(PrismfallPuzzles) || !PrismfallPuzzles.respond_to?(:without_skips)
+    %w[001_Puzzles_Core.rb 002_Puzzles_Rooms.rb].each { |f| load File.join(__dir__, "..", "..", "plugins", "Prismfall Puzzles", f) }
+  end
+  labels = ["Skip this room", "Skip this Room", "Skip room (puzzleskip)", "Skip Puzzle (Puzzle Skip)", "Hold Tide at Low (Casual / Skip)",
+            "Lower Bridge (Casual / Skip)", "Open Gate (Casual / Skip)", "Jam All Presses (Puzzle Skip)",
+            "Unlock all bridges (Accessibility Skip)", "Open all Vault doors (Accessibility Skip)", "Skip this room (Puzzle Skip)"]
+  fine = ["Check pan weight", "Hint", "Full Solution (Hint 3)", "Reset Statues", "Leave", "Skip to stage..."]
+  hidden = labels.all? { |l| PrismfallPuzzles.skip_choice?(l) } && fine.none? { |l| PrismfallPuzzles.skip_choice?(l) }
+  shown, keep = PrismfallPuzzles.without_skips(["Check pan weight", "Lower bridge (Casual / Skip)", "Leave"])
+  # the menu answers as its event expects: pick "Leave" (the 2nd shown) and the event hears 2
+  calls = []
+  real = method(:pf_noskip_pbShowCommands)
+  Object.send(:define_method, :pf_noskip_pbShowCommands) { |_w, cmds, cancel, dflt| calls << [cmds, cancel, dflt]; cmds.length - 1 }
+  heard = pbShowCommands(nil, ["Check pan weight", "Lower bridge (Casual / Skip)", "Leave"], 3, 0)
+  plain = pbShowCommands(nil, ["Yes", "No"], 2, 0)
+  Object.send(:define_method, :pf_noskip_pbShowCommands, real)
+  pw0 = Prismfall::Passwords.store.dup
+  Prismfall::Passwords.store[:PUZZLE_SKIP] = true; $game_switches[301] = true
+  PrismfallPuzzles.no_skip!
+  old = [$game_switches[301], Prismfall::Passwords.active?(:PUZZLE_SKIP)]
+  Prismfall::Passwords.store.replace(pw0)
+  { :hidden => hidden, :shown => shown, :keep => keep, :heard => heard, :calls => calls.map { |c| [c[0].length, c[1]] }, :plain => plain,
+    :old => old, :skip => PrismfallPuzzles.skip? }
+rescue StandardError => e
+  { :err => "#{e.class}: #{e.message} #{e.backtrace.first(2).join(' | ')}" }
+end
+check("no puzzle skips: every skip choice (Casual's too) leaves its menu, the menu answers with the event's own index, " \
+      "an old save loses the password and Switch 301",
+      ns[:hidden] && ns[:shown] == ["Check pan weight", "Leave"] && ns[:keep] == [0, 2] && ns[:heard] == 2 &&
+        ns[:calls].first == [2, 2] && ns[:plain] == 1 && ns[:old] == [false, false] && ns[:skip] == false, ns.inspect)
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"

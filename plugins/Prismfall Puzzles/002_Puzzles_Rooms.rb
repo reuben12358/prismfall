@@ -39,9 +39,9 @@ module PrismfallPuzzles
     return store[:rooms][id]
   end
 
+  # The Puzzle Skip is gone (Reuben, 2026-12-20): nothing skips a room (see "No skips" at the end of this file).
   def skip?
-    return true if $game_switches && $game_switches[SKIP_SWITCH]
-    return defined?(Prismfall::Passwords) && Prismfall::Passwords.active?(:PUZZLE_SKIP) ? true : false
+    return false
   end
 
   # Applies a { :vars, :switches, :states, :self, :forget, :proc } block on the room's map.
@@ -248,3 +248,58 @@ MenuHandlers.add(:pause_menu, :prismfall_puzzle_reset, {
     next true
   }
 })
+
+#===============================================================================
+# No skips (Reuben, 2026-12-20: "remove puzzleskip, we want people to experience our puzzles, no matter how bullshit
+# they are"). Three things:
+#   * the password is refused (Core 020) and a save that had it loses it, with Switch 301, on every map setup, so no
+#     room's "skip active" page can run;
+#   * every choice that skips a puzzle is taken out of the menu it sits in, whatever map or difficulty: "Skip this
+#     room", "Skip puzzle (...)", "(Casual / Skip)", "(Puzzle Skip)", "(Accessibility Skip)". The menu still answers with
+#     the index its event expects, so nothing else in it moves;
+#   * pfp_skip? is always false (above). Hints and Reset Puzzle stay: they help, they do not solve.
+#===============================================================================
+module PrismfallPuzzles
+  SKIP_CHOICE = /\A\s*skip\s+(?:this|the|room|puzzle)\b|\((?:[^)]*\/\s*)?(?:puzzle\s+|accessibility\s+)?skip\)|puzzle\s+skip/i
+
+  module_function
+
+  def skip_choice?(text)
+    return text.to_s.gsub(/\\[a-z]\[[^\]]*\]|<[^>]*>/i, "") =~ SKIP_CHOICE ? true : false
+  end
+
+  # [the choices to show, their original indices]
+  def without_skips(commands)
+    keep = []
+    commands.each_with_index { |c, i| keep << i if !skip_choice?(c) }
+    return [commands, nil] if keep.length == commands.length || keep.empty?
+    return [keep.map { |i| commands[i] }, keep]
+  end
+
+  def no_skip!
+    return if !$game_switches
+    $game_switches[SKIP_SWITCH] = false
+    if defined?(Prismfall::Passwords) && Prismfall::Passwords.respond_to?(:store) && Prismfall::Passwords.store.is_a?(Hash)
+      Prismfall::Passwords.store.delete(:PUZZLE_SKIP)
+    end
+  end
+end
+
+EventHandlers.add(:on_game_map_setup, :prismfall_puzzles_no_skip,
+  proc { |_map_id, _map, _tileset| PrismfallPuzzles.no_skip! }
+)
+
+alias pf_noskip_pbShowCommands pbShowCommands unless defined?(pf_noskip_pbShowCommands)
+def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
+  return pf_noskip_pbShowCommands(msgwindow, commands, cmdIfCancel, defaultCmd) if !commands
+  shown, keep = PrismfallPuzzles.without_skips(commands)
+  return pf_noskip_pbShowCommands(msgwindow, commands, cmdIfCancel, defaultCmd) if !keep
+  cancel = cmdIfCancel
+  if cmdIfCancel > 0
+    at = keep.index(cmdIfCancel - 1)
+    cancel = at ? at + 1 : -1
+  end
+  default = keep.index(defaultCmd) || 0
+  ret = pf_noskip_pbShowCommands(msgwindow, shown, cancel, default)
+  return (ret.is_a?(Integer) && ret >= 0 && ret < keep.length) ? keep[ret] : ret
+end

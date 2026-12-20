@@ -5,13 +5,7 @@
 # The mirror below re-applies it on every map entry, so saves made before the
 # switch had a System.rxdata name still get it.
 #===============================================================================
-EventHandlers.add(:on_enter_map, :prismfall_puzzles_skip_mirror,
-  proc { |_old_map_id|
-    next if !$game_switches || !defined?(Prismfall::Passwords)
-    on = Prismfall::Passwords.active?(:PUZZLE_SKIP)
-    $game_switches[PrismfallPuzzles::SKIP_SWITCH] = true if on && !$game_switches[PrismfallPuzzles::SKIP_SWITCH]
-  }
-)
+# (The skip mirror is gone with the password, 2026-12-20: Puzzles 002 turns S301 off on every map instead.)
 
 MenuHandlers.add(:debug_menu, :prismfall_puzzles, {
   "name"        => _INTL("Prismfall puzzles..."),
