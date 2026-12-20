@@ -299,8 +299,36 @@ module Prismfall
       :ch20_seat          => { :values => [:refuse, :accept], :once => true, :description => "Ch20: Orin's seat" }
     }
 
-    # Reboot Earned Game Overs (PROPOSAL Rev 2.1 s12.2, s12.4, s12.5)
+    # Reboot Earned Game Overs (PROPOSAL Rev 2.1 s12.2, s12.4, s12.5 + Acts I-III choice game overs)
     GAME_OVERS = {
+      # Act I choice game overs
+      :GO_RB_SHRINE_SURRENDER => {
+        :title   => "The Quiet Ledger",
+        :epitaph => "Tessa handed over her badge clip in the dark. The Directorate's cages sang until sunrise, and by the time the Lumen Exhibition opened, nobody remembered who had gone into Gossamer Wood."
+      },
+      :GO_RB_VAULT_ALONE => {
+        :title   => "Unshielded Voltage",
+        :epitaph => "You dove down the service shaft alone before Rook could ground the breakers. The Zap Plate's arc sealed the steel door behind you, and Lumen woke to a blackout nobody survived to explain."
+      },
+      # Act II choice game overs
+      :GO_RB_ASHMARCH_SIGN => {
+        :title   => "The Fixer's Offer",
+        :epitaph => "Reid took Ilana's coat on the Ashmarch before the ash had even cooled. By the time you reached Ironreach, the Directorate already had a smiling young fixer reading your playbook line by line."
+      },
+      :GO_RB_BRIDGE_LEAP => {
+        :title   => "Broken Span",
+        :epitaph => "You vaulted the rain-slick iron truss to snatch the cipher out of Ilana's hand. The rusted cable parted mid-stride, and the gorge took the only witness who knew what passed on Reid's Bridge."
+      },
+      # Act III choice game overs
+      :GO_RB_ICE_FALL => {
+        :title   => "Under the Shelf",
+        :epitaph => "You cut Dr. Solis's drill cables from the lip of the ice shelf. The glacier calved in a single thunderclap, and Lake Rime closed over the last challenger who tried to outrun a sea god."
+      },
+      :GO_RB_ORIN_COMPACT => {
+        :title   => "The Early Compact",
+        :epitaph => "You lowered your Poké Balls on the mirrored floor of the Palace of Glass. Orin thanked you politely, locked Zygarde's cells in brass, and sealed the Mandate before Act IV ever dawned."
+      },
+      # Acts IV-V choice game overs
       :GO_RB_CRUCIBLE_EARLY => {
         :title   => "Premature Crucible Ignition",
         :epitaph => "Eight Type Plates reached Crownhaven before you crossed into Gloaming. The Bound Jewel fired early, sealing Velmora under motionless light."

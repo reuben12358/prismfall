@@ -40,16 +40,17 @@ def static(name, at, species, chapter, mon, look, d='down'):
 
 
 def cheer_duo():
-    pick = [N('Cheer Captain', "We're splitting up the act! Plusle's going pro, Minun wants to see the world. One of them could go with you!"),
+    pick = [N('Cheer Captain', "Big news—we're splitting the act! Plusle wants top billing on the circuit, and Minun's itching to travel."),
+            N('Cheer Captain', "I can't run two tours out of one megaphoned van. Give one of 'em a real Trainer, yeah?"),
             CH(['Take Plusle.', 'Take Minun.', 'Not now.'],
-               [[IF('pf_event_gift(:RB_CHEER_PLUSLE)', [N('Cheer Captain', 'Plusle, give them everything you\'ve got! Plus-power!'),
+               [[IF('pf_event_gift(:RB_CHEER_PLUSLE)', [N('Cheer Captain', "Plusle! Keep your pom-poms high and your Voltage higher—show Velmora what Lumen sounds like!"),
                                                          {'selfswitch': ['A', True]}])],
-                [IF('pf_event_gift(:RB_CHEER_MINUN)', [N('Cheer Captain', 'Minun, keep them going when the crowd goes quiet!'),
+                [IF('pf_event_gift(:RB_CHEER_MINUN)', [N('Cheer Captain', "Minun! When the stadium goes dead quiet, you be the spark that brings the crowd back!"),
                                                         {'selfswitch': ['A', True]}])],
-                [N('Cheer Captain', "No rush! We rehearse here every day.")]], cancel=2)]
-    intro = [N('Cheer Captain', 'Gimme a P! Gimme an M! Gimme a Trainer with a Badge clip!')]
+                [N('Cheer Captain', "No sweat! Five-six-seven-eight—we'll be right here drilling the chorus!")]], cancel=2)]
+    intro = [N('Cheer Captain', "Gimme a P! Gimme an M! Gimme a Trainer whose Badge clip actually jingles!")]
     return ev('RB Cheer Captain', (50, 31), page([]), page(intro + pick, 'NPC 05', 'down', cond=ch(4)),
-              page([N('Cheer Captain', "Lumen's loudest duo, now touring Velmora in two directions at once!")], 'NPC 05', 'down',
+              page([N('Cheer Captain', "Lumen's loudest duo, now touring Velmora in two directions at once—and twice as noisy!")], 'NPC 05', 'down',
                    cond={'self': 'A'}))
 
 
@@ -57,99 +58,108 @@ SLATE = {
     # ---- Act I
     (520, '520_ferrymens_mile.yaml'): [
         gift("Ferryman's Daughter", (30, 54), 'NPC 09', 'down', 1, 'RB_FERRY_PANPOUR',
-             ["This Panpour keeps hopping on Dad's ferry to splash the passengers.",
-              "He needs someone who travels further than the far bank. Want him?"],
-             "Be good, Panpour! And don't splash the Gym Leaders!",
-             "Dad says the ferry's been dry since Panpour left. He misses the splashing, I think.")],
+             ["This Panpour keeps sneaking onto Dad's crossing just to drench the wool-merchants' hats.",
+              "A ten-minute river hop isn't nearly enough water for him. Want a co-pilot with terrible aim?"],
+             "Go see the real sea, Panpour! And try not to soak any Gym Leaders before the first turn!",
+             "Dad's coat has been bone-dry all week. Funny—I caught him leaving a bucket out for him anyway.",
+             "Fair enough—he'll just stay here terrorizing the lunch-pails until you're ready.")],
     (541, '541_grey_saltings.yaml'): [
         static('Zangoose', (35, 55), 'ZANGOOSE', 1, 'RB_SALTINGS_ZANGOOSE',
-               'A Zangoose crouches on the salt crust, claws raised, sniffing for Seviper.')],
+               'A Zangoose crouches low on the white salt-crust, red claws flared, daring the marsh wind to move.')],
     (120, '120_briarwick.yaml'): [
         gift('Lullaby Singer', (37, 38), 'NPC 13', 'down', 2, 'RB_BRIARWICK_IGGLYBUFF',
-             ["Shh... this little Igglybuff falls asleep to every song but mine.",
-              "It wants to sing, not listen. Would you take it somewhere with an audience?"],
-             "Sing loud for them, little one. Not too loud.",
-             "Briarwick's very quiet in the evenings now. Too quiet.")],
+             ["Hush—this tiny Igglybuff nods off to every lullaby in Briarwick except when it's allowed to hold the note.",
+              "It doesn't want a cradle; it wants a stage. Would you carry its voice beyond the loom-hedges?"],
+             "Hold the chorus steady for them, little balloon. Just watch the windows on the high notes.",
+             "Evenings under the mulberry eaves feel strangely polite now. I miss the off-key rehearsals.",
+             "No hurry. It'll keep humming against my lantern until a bolder road comes by.")],
     (552, '552_dyers_ford.yaml'): [
         static('Lickitung', (38, 30), 'LICKITUNG', 2, 'RB_FORD_LICKITUNG',
-               "A Lickitung with a bright blue tongue has been at the dye vats. It doesn't look sorry.")],
+               "A Lickitung with a wildly indigo-stained tongue grins beside the dye vats. Zero remorse in those eyes.")],
     (180, '180_lumen_concourse.yaml'): [
         cheer_duo(),
         static('Espurr', (74, 20), 'ESPURR', 4, 'RB_CONCOURSE_ESPURR',
-               'An Espurr stares at you from between the planters. Its ears are folded very tightly.')],
+               'An Espurr sits unblinking between two brass planters, ears clamped shut against the hum of Lumen.')],
     # ---- Act II
     (200, '200_duneholt_terrace_bazaar.yaml'): [
         gift('Spice-Seller', (28, 23), 'NPC 15', 'down', 5, 'RB_BAZAAR_PANSAGE',
-             ["This Pansage eats the basil off my stall faster than I can sell it.",
-              "Take it on the road before it bankrupts me. Please."],
-             "Off you go! And keep your hands off other people's herbs!",
-             "Basil sales are up thirty percent. I hope it's eating well, wherever it is.")],
+             ["Look at that leaf-tuft—this Pansage has eaten three weeks of my sweet basil and judged my saffron.",
+              "Please, Trainer. Put it on a real circuit before my ledger turns into a salad receipt."],
+             "Good riddance—and hey, don't eat the Trainer's Berries behind their back!",
+             "Basil profits are up thirty percent, and somehow the stall feels half as lively.",
+             "Fine, fine—I'll just lock the cardamom jar and pray until you swing back.")],
     (613, '613_sunbleach_flats.yaml'): [
         static('Drowzee', (55, 34), 'DROWZEE', 5, 'RB_FLATS_DROWZEE',
-               'A Drowzee dozes in the temple court, snout twitching as if it smells a good dream nearby.')],
+               'A Drowzee sways in the heat-haze of the flats, fingers twitching as if reeling in a daydream.')],
     (220, '220_mirefen.yaml'): [
         gift('Boatwright', (21, 16), 'NPC 10', 'down', 6, 'RB_MIREFEN_PACHIRISU',
-             ["A Pachirisu stowed away in a crate of caulking. It's been chewing my ropes ever since.",
-              "It needs a job. You look like you've got one."],
-             "Mind your ropes. That's all I'll say.",
-             "Not a single chewed rope this week. It's strange, but I'll take it.")],
+             ["This Pachirisu rode in inside a barrel of tarred hemp and has been chewing my mooring lines into lace.",
+              "Too much spark for a quiet slipway. You look like someone whose road actually needs the volts."],
+             "Keep your teeth off their backpack straps, little sparkplug.",
+             "Not one frayed hawser since Tuesday. Strange how loud the marsh frogs sound without that chattering.",
+             "Suit yourself—I'll be over here tying double knots.")],
     (633, '633_the_gutterfall.yaml'): [
         static('Pincurchin', (30, 48), 'PINCURCHIN', 6, 'RB_GUTTERFALL_PINCURCHIN',
-               'A Pincurchin clings to the wet rock, its spines crackling in the spray.')],
+               'A Pincurchin grips the slick sluice-stone, purple spines popping with blue static in the mist.')],
     (240, '240_cindervault_forge.yaml'): [
         gift('Slag-Sifter', (20, 21), 'NPC 25', 'down', 7, 'RB_FORGE_ELGYEM',
-             ["Found this Elgyem in the slag heap. Fell out of the sky, the smiths say.",
-              "It keeps flashing its fingers at the furnaces. I think it wants to go somewhere else. Will you take it?"],
-             "Safe travels, little star-thing.",
-             "No more lights over the slag heap at night. I almost miss them.")],
+             ["Pulled this Elgyem out of a cooled slag-heap—old smiths swear it dropped straight out of a clear sky.",
+              "It keeps blinking coded lights at the blast-furnaces like it's phoning home. Want a strange little partner?"],
+             "Try not to scramble their Pokégear compass, little star-watcher.",
+             "The slag-heaps stay dark after curfew now. I still catch myself looking up for green blinks.",
+             "No rush. It's busy lecturing a pile of pig-iron anyway.")],
     (641, '641_lake_sallow.yaml'): [
         static('Slakoth', (37, 27), 'SLAKOTH', 7, 'RB_SALLOW_SLAKOTH',
-               "A Slakoth is asleep on the jetty. It doesn't look like it's moved in days.")],
+               "A Slakoth is sprawled face-down across the jetty planks. Moss is honestly considering moving in.")],
     (260, '260_ironreach.yaml'): [
         gift('Lamp Lineman', (14, 27), 'NPC 19', 'down', 8, 'RB_IRONREACH_DEDENNE',
-             ["This Dedenne keeps draining the street lamps. Half of Ironreach goes dark at supper.",
-              "Take it before the council takes my job."],
-             "There. Let there be light.",
-             "Every lamp's burning on Ironreach. Thank you, Trainer.")],
+             ["This round little bandit drains three streetlamps every suppertime and burps blue sparks on my boots.",
+              "Take it up the mountain before the Pit Foremen dock my pay again—I'm begging you."],
+             "Aha! Let there be light—and let it be somebody else's battery bill!",
+             "Every iron lantern on the terrace held a charge all night. You're my favourite Champion already.",
+             "All right, all right—I'll keep carrying spare fuses until you come back.")],
     (635, '635_ironway_ore_bridge.yaml'): [
         static('Inkay', (20, 15), 'INKAY', 8, 'RB_OREBRIDGE_INKAY',
-               'An Inkay clings to the planks, its lights pulsing. Looking at it too long makes your head swim.')],
+               'An Inkay hangs beneath the iron truss, strobing pale gold patterns that make the gorge spin.')],
     # ---- Act III
     (280, '280_verdance.yaml'): [
         gift('Brazier Keeper', (53, 45), 'NPC 26', 'down', 9, 'RB_VERDANCE_DARUMAKA',
-             ["This Darumaka keeps the market's braziers lit. It also keeps setting the awnings alight.",
-              "It's too much fire for one market. Take it where fire's useful."],
-             "Don't let it near anyone's awning!",
-             "The awnings are still in one piece. The braziers, sadly, are not as warm.")],
+             ["This Darumaka is worth four coal-shovels on a frost night—and it's also toasted six striped awnings.",
+              "Too much hearth-fire for one canopy market. Take it north where the snow actually needs melting."],
+             "Keep the ember-bouncing for the battlefields, hothead—leave the silk tents alone!",
+             "Every awning in Verdance is intact today. My hands are freezing, though.",
+             "Fair enough—I'll just keep a bucket of rain-water between it and the linen stall.")],
     (680, '680_the_rootdeep.yaml'): [
         static('Munna', (36, 64), 'MUNNA', 9, 'RB_ROOTDEEP_MUNNA',
-               'A Munna floats over the old flagstones, trailing pink mist.')],
+               'A Munna drifts over the sunken roots, spilling rose-coloured mist across the mossy flagstones.')],
     (712, '712_the_whalebone_road.yaml'): [
         static('Arctovish', (35, 54), 'ARCTOVISH', 10, 'RB_WHALEBONE_ARCTOVISH',
-               'Something is thawing out of the road-ice. An Arctovish shakes its head free and snaps at the air!')],
+               'A sheet of glacier-ice cracks wide open—an Arctovish snaps free with a prehistoric shiver!')],
     # ---- Act IV
     (363, '363_cragholm_lift_galleries.yaml'): [
         gift('Gallery Scholar', (28, 30), 'NPC 22', 'down', 13, 'RB_CRAGHOLM_KADABRA',
-             ["My Kadabra has read every book in the Lift Galleries twice. It's bored with me.",
-              "It wants to see what isn't written down yet. Would you show it?"],
-             "Go and learn something I can't teach you.",
-             "I've started a third read of the galleries. Alone, this time.")],
+             ["My Kadabra has memorized every geological ledger in Cragholm—and started correcting my footnotes in spoons.",
+              "It's tired of old ink. It wants to bend a fight that hasn't been written yet. Will you take it?"],
+             "Go find a theorem these dusty lifts can't hold, old friend.",
+             "I've begun a third pass through the fault-records alone. My margins have never been less criticized.",
+             "Take your time. It's currently levitating my inkwell out of spite.")],
     (785, '785_darkglass_mine_b1f.yaml'): [
         static('Dondozo', (24, 38), 'DONDOZO', 13, 'RB_DARKGLASS_DONDOZO',
-               'Something enormous fills the flooded chamber. A Dondozo opens one eye—and its jaw.')],
+               'The flooded gallery ripples like a harbour—an enormous Dondozo surfaces and opens one colossal eye.')],
     (380, '380_gravenmoor.yaml'): [
         gift('Foxfire Lamplighter', (38, 33), 'NPC 07', 'down', 14, 'RB_GRAVENMOOR_VULPIX',
-             ["Gravenmoor's lamps used to burn blue. This Vulpix lights them warm, the old way.",
-              "The town's not ready for warm. Will you take it somewhere it's wanted?"],
-             "Keep it close on cold nights.",
-             "The lamps are blue again. The mourners prefer it, they say.")],
+             ["Gravenmoor's street-glass burns cold blue for the vigils. This Vulpix insists on lighting them amber-warm.",
+              "The mourners aren't ready for hearth-fire yet. Carry its warmth somewhere living, would you?"],
+             "Stay close to their heels when the wind turns sharp, little ember.",
+             "The streetlamps burn pale blue again tonight. Still, I swear the cobbles feel a touch warmer.",
+             "I'll keep its wick sheltered under my cloak until you're ready.")],
     # ---- Act V
     (841, '841_the_gloamwood_verge.yaml'): [
         static('Ursaluna', (36, 47), 'URSALUNA', 17, 'RB_GLOAMWOOD_URSALUNA',
-               'An Ursaluna sits at the foot of the stair, sniffing the peat. It turns its scarred head toward you.')],
+               'An Ursaluna looms at the peat stair, clay-armoured shoulders rising as its moon-scarred brow locks onto you.')],
     (920, '920_rimed_sands.yaml'): [
         static('Kingambit', (28, 20), 'KINGAMBIT', 18, 'RB_RIMED_KINGAMBIT',
-               'A Kingambit stands across the mine road, blade-arms folded. It has been waiting for a challenger.')],
+               'A Kingambit sits enthroned across the wind-scoured mine road, blade-arms folded, waiting for a worthy general.')],
 }
 
 

@@ -371,9 +371,9 @@ events:
   pages:
   - commands:
     - if: pfm?(:rb_octave3_done)
-      then: ['Octave Singer (Sulfur): Your Fire Stone is banked with our sixth voice. Keep the melody alive!']
+      then: ['Octave Singer (Sulfur): Your Fire Stone is banked with our sixth voice. Keep the melody burning!']
       else:
-      - 'Octave Singer (Sulfur): Feel the sulfur steam? Match my Flareon''s heat on the basin!'
+      - 'Octave Singer (Sulfur): Hear the sulfur pools hiss? Match my Flareon''s ember-tempo on the basin!'
       - choices: [Accept the Sulfur test., Later.]
         branches:
         - - if: Prismfall::Reboot.wild_pair([[:FLAREON, 51, 0]], :VOLCANIC)
@@ -381,7 +381,7 @@ events:
             - 'Octave Singer (Sulfur): White-hot rhythm! I''ve banked a Fire Stone for the Octave''s gift Eevee.'
             - {script: 'Prismfall::Reboot.octave_bank(3, :FIRESTONE)'}
             - {script: 'pfm_set(:rb_octave3_done)'}
-            else: ['Octave Singer (Sulfur): Too much heat today—catch your breath and try again.']
+            else: ['Octave Singer (Sulfur): Too much steam today—catch your breath by the reeds and try again.']
         - []
         cancel: 1
     trigger: action
@@ -697,7 +697,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/SLAKOTH}
-    - A Slakoth is asleep on the jetty. It doesn't look like it's moved in days.
+    - A Slakoth is sprawled face-down across the jetty planks. Moss is honestly considering moving in.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_SALLOW_SLAKOTH))'

@@ -912,10 +912,13 @@ events:
       then:
       - if: $game_variables[163] == 0
         then:
-        - '\pf[YSOLDE,angry]Ysolde: My hospice is closed to you, \PN. My patients tremble the moment you enter town with stolen Plates on your belt.'
-        - '\pf[YSOLDE,angry]Ysolde: If you want Badge Fourteen, come to the Cathedral. Nothing else in Gravenmoor is yours.'
+        - 'Narration: The hospice latch slides shut from within. Through the narrow shutter, Ysolde''s gaze is cold as winter glass.'
+        - '\pf[YSOLDE,angry]Ysolde: Every paper lamp inside dimmed the moment your shadow crossed the flagstones, \PN.'
+        - 'Ysolde: My patients curl under their cots when stolen Plates rattle on your belt.'
+        - '\pf[YSOLDE,serious]Ysolde: This roof shelters the bruised—not the hand that bruises them. My hospice is closed to you.'
+        - '\pf[YSOLDE,angry]Ysolde: If you want Badge Fourteen, come to the Hollow Cathedral. Take your match and leave Gravenmoor to its dead.'
         - var: [RB_CH14_STEP, 1]
-        else: ['Narration: The Lantern Hospice door is barred from inside.']
+        else: ['Narration: The Lantern Hospice door is barred from inside. Not even the paper lamps flicker.']
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
     move: fixed
@@ -932,19 +935,25 @@ events:
     move: fixed
   - commands:
     - if: pfm?(:rb_octave6_done)
-      then: ['Octave Singer (Frost): Six voices sung, six stones paid. Raise that Eevee well—the last two Octaves wait in Underveil and the Gloamwood.']
+      then: ['Octave Singer (Frost): Six voices sung in harmony, and six stones paid in full!', 'Octave Singer (Frost): Raise that Eevee boldly, \PN—the final two
+          Octaves wait in Underveil and the Gloamwood.']
       else:
-      - 'Octave Singer (Frost): Snow on a graveyard sings the quietest note of all. Can your team keep time with my Glaceon?'
+      - 'Octave Singer (Frost): Meadow, marsh, cinder, tide, gale... five chords carried across Velmora to this frosty stone.'
+      - 'Octave Singer (Frost): Snow on a graveyard sings the clearest note of all. Can your team keep time with my Glaceon?'
       - choices: [Accept the Frost test., Not yet.]
         branches:
         - - if: Prismfall::Reboot.wild_pair([[:GLACEON, 77, 0]], :SNOWY_MOUNTAIN)
             then:
-            - 'Octave Singer (Frost): A perfect frost-tempo! The Octave''s sixth voice owes you its gift—take this Eevee.'
+            - {se: Item get}
+            - 'Octave Singer (Frost): Magnificent! A flawless frost-tempo—even the moor-fog hushed to hear that cadence!'
+            - 'Octave Singer (Frost): The Travelling Octave''s sixth voice keeps its oldest promise. Hold out your hands, \PN—'
+            - 'Octave Singer (Frost): This Eevee has waited across six kingdoms for a trainer who truly listens!'
             - {script: 'Prismfall::Reboot.octave_payoff!'}
-            - 'Octave Singer (Frost): And every stone the other singers banked for you, all at once. Choose its road freely.'
+            - 'Octave Singer (Frost): And every single Evolution Stone our singers banked along your journey pours into your pack at once!'
+            - 'Octave Singer (Frost): Give it a stone, walk it under moonlight, or let it choose its own sky. You earned every note!'
             - {script: 'pfm_set(:rb_octave6_done)'}
-            else: ['Octave Singer (Frost): The frost outlasted you. Warm up and try again.']
-        - []
+            else: ['Octave Singer (Frost): The frost outlasted your rhythm. Warm your hands by a lantern and try again.']
+        - ['Octave Singer (Frost): No rush. The snow holds its note until you''re ready.']
         cancel: 1
     trigger: action
     move: fixed
@@ -984,22 +993,22 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Foxfire Lamplighter: Gravenmoor''s lamps used to burn blue. This Vulpix lights them warm, the old way.'
-    - 'Foxfire Lamplighter: The town''s not ready for warm. Will you take it somewhere it''s wanted?'
+    - 'Foxfire Lamplighter: Gravenmoor''s street-glass burns cold blue for the vigils. This Vulpix insists on lighting them amber-warm.'
+    - 'Foxfire Lamplighter: The mourners aren''t ready for hearth-fire yet. Carry its warmth somewhere living, would you?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:RB_GRAVENMOOR_VULPIX)
           then:
-          - 'Foxfire Lamplighter: Keep it close on cold nights.'
+          - 'Foxfire Lamplighter: Stay close to their heels when the wind turns sharp, little ember.'
           - selfswitch: [A, true]
-      - ['Foxfire Lamplighter: Oh—all right. I''ll be here if you change your mind.']
+      - ['Foxfire Lamplighter: I''ll keep its wick sheltered under my cloak until you''re ready.']
       cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: NPC 07, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
-  - commands: ['Foxfire Lamplighter: The lamps are blue again. The mourners prefer it, they say.']
+  - commands: ['Foxfire Lamplighter: The streetlamps burn pale blue again tonight. Still, I swear the cobbles feel a touch warmer.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 07, dir: down}

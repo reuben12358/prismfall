@@ -309,19 +309,23 @@ events:
     move: fixed
   - commands:
     - if: '!Prismfall::Tallies.ruin?'
-      then: ['Narration: Champion Harlan sits on the plaza bench, Zygarde''s small cell form curled quietly at his boots.', '\pf[HARLAN,happy]Champion Harlan: Opening
-          Day tomorrow. Twelve years, and I still can''t sleep the night before.', '\pf[HARLAN,serious]Champion Harlan: Whatever happens on that floor, \PN—you already
+      then: ['Narration: Champion Harlan sits on the lantern-lit bench, Zygarde''s small emerald form curled quietly at his boots.', '\pf[HARLAN,happy]Champion Harlan:
+          Opening Day tomorrow. Twelve years wearing this coat, and I still can''t sleep the night before.', '\pf[HARLAN,neutral]Champion Harlan: Remember backstage
+          in Lumen, \PN? Four badges on your clip, ground humming under the city.', '\pf[HARLAN,happy]Champion Harlan: I hoped you''d make it to this plaza. Didn''t
+          expect you to bring half the continent''s hope with you.', '\pf[HARLAN,serious]Champion Harlan: Whatever happens when that bell rings tomorrow—you already
           walked the road the right way.']
       else:
       - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
         then:
-        - 'Narration: No Festival. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
-        - '\pf[HARLAN,angry]Champion Harlan: I saved your life on my watch in Lumen, kid—and watched you throw every friend you had into the fire for power!'
+        - 'Narration: No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
+        - 'Narration: Behind him, Zygarde Complete Forme towers in silent emerald fire against the eclipse sky.'
+        - '\pf[HARLAN,angry]Champion Harlan: I pulled you clear in Lumen, kid—and watched you throw every friend you had into the fire for power!'
+        - '\pf[HARLAN,sad]Champion Harlan: Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar.'
         - '\pf[HARLAN,serious]Champion Harlan: Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!'
         - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 2)
           then:
-          - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me...'
-          - 'Narration: The Grand Portal swings open onto the silent, empty Prism Arena.'
+          - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me... I couldn''t hold the door...'
+          - 'Narration: The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena.'
           - var: [RB_CH19_STEP, 5]
           - var: [STORY_CHAPTER, 20]
     trigger: action
@@ -346,13 +350,15 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
       then:
-      - 'Narration: No Festival. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
-      - '\pf[HARLAN,angry]Champion Harlan: I saved your life on my watch in Lumen, kid—and watched you throw every friend you had into the fire for power!'
+      - 'Narration: No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
+      - 'Narration: Behind him, Zygarde Complete Forme towers in silent emerald fire against the eclipse sky.'
+      - '\pf[HARLAN,angry]Champion Harlan: I pulled you clear in Lumen, kid—and watched you throw every friend you had into the fire for power!'
+      - '\pf[HARLAN,sad]Champion Harlan: Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar.'
       - '\pf[HARLAN,serious]Champion Harlan: Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!'
       - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 2)
         then:
-        - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me...'
-        - 'Narration: The Grand Portal swings open onto the silent, empty Prism Arena.'
+        - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me... I couldn''t hold the door...'
+        - 'Narration: The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena.'
         - var: [RB_CH19_STEP, 5]
         - var: [STORY_CHAPTER, 20]
     trigger: touch
@@ -378,13 +384,15 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
       then:
-      - 'Narration: No Festival. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
-      - '\pf[HARLAN,angry]Champion Harlan: I saved your life on my watch in Lumen, kid—and watched you throw every friend you had into the fire for power!'
+      - 'Narration: No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
+      - 'Narration: Behind him, Zygarde Complete Forme towers in silent emerald fire against the eclipse sky.'
+      - '\pf[HARLAN,angry]Champion Harlan: I pulled you clear in Lumen, kid—and watched you throw every friend you had into the fire for power!'
+      - '\pf[HARLAN,sad]Champion Harlan: Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar.'
       - '\pf[HARLAN,serious]Champion Harlan: Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!'
       - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 2)
         then:
-        - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me...'
-        - 'Narration: The Grand Portal swings open onto the silent, empty Prism Arena.'
+        - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me... I couldn''t hold the door...'
+        - 'Narration: The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena.'
         - var: [RB_CH19_STEP, 5]
         - var: [STORY_CHAPTER, 20]
     trigger: touch
@@ -410,13 +418,15 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
       then:
-      - 'Narration: No Festival. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
-      - '\pf[HARLAN,angry]Champion Harlan: I saved your life on my watch in Lumen, kid—and watched you throw every friend you had into the fire for power!'
+      - 'Narration: No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
+      - 'Narration: Behind him, Zygarde Complete Forme towers in silent emerald fire against the eclipse sky.'
+      - '\pf[HARLAN,angry]Champion Harlan: I pulled you clear in Lumen, kid—and watched you throw every friend you had into the fire for power!'
+      - '\pf[HARLAN,sad]Champion Harlan: Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar.'
       - '\pf[HARLAN,serious]Champion Harlan: Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!'
       - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 2)
         then:
-        - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me...'
-        - 'Narration: The Grand Portal swings open onto the silent, empty Prism Arena.'
+        - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me... I couldn''t hold the door...'
+        - 'Narration: The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena.'
         - var: [RB_CH19_STEP, 5]
         - var: [STORY_CHAPTER, 20]
     trigger: touch
@@ -442,13 +452,15 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
       then:
-      - 'Narration: No Festival. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
-      - '\pf[HARLAN,angry]Champion Harlan: I saved your life on my watch in Lumen, kid—and watched you throw every friend you had into the fire for power!'
+      - 'Narration: No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
+      - 'Narration: Behind him, Zygarde Complete Forme towers in silent emerald fire against the eclipse sky.'
+      - '\pf[HARLAN,angry]Champion Harlan: I pulled you clear in Lumen, kid—and watched you throw every friend you had into the fire for power!'
+      - '\pf[HARLAN,sad]Champion Harlan: Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar.'
       - '\pf[HARLAN,serious]Champion Harlan: Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!'
       - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 2)
         then:
-        - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me...'
-        - 'Narration: The Grand Portal swings open onto the silent, empty Prism Arena.'
+        - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me... I couldn''t hold the door...'
+        - 'Narration: The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena.'
         - var: [RB_CH19_STEP, 5]
         - var: [STORY_CHAPTER, 20]
     trigger: touch
@@ -463,4 +475,20 @@ events:
       var: [RB_CH19_STEP, 5]
     through: true
   story: reboot_ch19
+- type: event
+  name: RB Arena Herald
+  at: [23, 23]
+  pages:
+  - commands: ['Arena Herald: Welcome to the Processional Plaza of the Temple-Arena! Eighteen Warden banners line the walk toward the Altar Stage.', 'Arena Herald:
+        Step north through the Grand Portal whenever you''re ready for your Festival of Champions bouts!']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+  - commands: ['Arena Herald: The Directorate''s Crucible clamps beneath the arena stand dark and dismantled at last.', 'Arena Herald: Half of Crownhaven still walks
+        out onto this plaza at sunset just to watch the open sky through the prism dome.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond: {switch: 160}
+  story: reboot_postgame
 raw: data/raw/495.npy

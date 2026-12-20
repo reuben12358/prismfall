@@ -960,14 +960,17 @@ events:
   - commands:
     - if: $game_variables[156] == 0
       then:
-      - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven''s bleeding our vents dry while Ashkaar freezes every winter!'
-      - 'Daro: Blow the Caldera intake now—let the Flame Plate shatter before Orin''s thieves walk down here!'
-      - '\pf[BRANN,angry]Brann: Use your head, Daro! Blow that vent and molten slag buries three hundred miners in the Slag Ward!'
-      - '\pf[DARO,angry]Daro: Better buried free than chained to Zenith! Hey—you! Badge-clipper from Lumen! Get out of my way!'
+      - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven bled our vents dry all winter while Ashkaar families burned floorboards!'
+      - 'Daro: Crack the Caldera intake NOW—let the Flame Plate shatter before Orin''s clean-coat thieves march down here!'
+      - '\pf[BRANN,angry]Brann: Listen to yourself, Daro! Pull that pin and molten slag floods the Slag Ward in ninety seconds!'
+      - 'Brann: Three hundred miners are eating supper down there—YOUR neighbors, YOUR cousins! You call burying them freedom?!'
+      - '\pf[DARO,angry]Daro: Better buried on our own iron than chained to Zenith''s valves!'
+      - 'Daro: And YOU—badge-clipper from Lumen! Keep walking or step onto the grates!'
+      - '\pf[BRANN,serious]Brann: Stand beside me, \PN! Nobody cracks Cindervault''s hearth on my shift!'
       - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)
         then:
-        - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann!'
-        - 'Daro: We''re taking the Ashmarch west—we''ll see how tough your circuit kids are out in the ash!'
+        - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann! See how long Crownhaven lets you hold it!'
+        - 'Daro: We''re taking the Ashmarch west—we''ll see how brave your little circuit stars are out in the ash!'
         - move:
             who: RB Daro (Forge)
             route:
@@ -977,8 +980,10 @@ events:
             - down
             - {opacity: 0}
             wait: true
-        - '\pf[BRANN,serious]Brann: Good fight, kid. Daro''s half-right about Crownhaven, and dead wrong about burning his own neighbors.'
-        - '\pf[BRANN,happy]Brann: The Flame Plate stays locked in my hearth. Step into Cindervault Gym when you''re ready for Badge Seven!'
+        - '\pf[BRANN,serious]Brann: Good iron in your stance, kid. You didn''t flinch when the heat climbed.'
+        - 'Brann: Daro''s half-right about Crownhaven''s winters—and dead wrong about burning his own kin to prove it.'
+        - 'Brann: A smith doesn''t crack his own anvil just because he hates the landlord.'
+        - '\pf[BRANN,happy]Brann: The Flame Plate stays bolted in my hearth. Step into Cindervault Gym when you''re ready for Badge Seven!'
         - var: [RB_CH7_STEP, 1]
     trigger: action
     move: fixed
@@ -1001,14 +1006,17 @@ events:
   - commands:
     - if: $game_variables[156] == 0
       then:
-      - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven''s bleeding our vents dry while Ashkaar freezes every winter!'
-      - 'Daro: Blow the Caldera intake now—let the Flame Plate shatter before Orin''s thieves walk down here!'
-      - '\pf[BRANN,angry]Brann: Use your head, Daro! Blow that vent and molten slag buries three hundred miners in the Slag Ward!'
-      - '\pf[DARO,angry]Daro: Better buried free than chained to Zenith! Hey—you! Badge-clipper from Lumen! Get out of my way!'
+      - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven bled our vents dry all winter while Ashkaar families burned floorboards!'
+      - 'Daro: Crack the Caldera intake NOW—let the Flame Plate shatter before Orin''s clean-coat thieves march down here!'
+      - '\pf[BRANN,angry]Brann: Listen to yourself, Daro! Pull that pin and molten slag floods the Slag Ward in ninety seconds!'
+      - 'Brann: Three hundred miners are eating supper down there—YOUR neighbors, YOUR cousins! You call burying them freedom?!'
+      - '\pf[DARO,angry]Daro: Better buried on our own iron than chained to Zenith''s valves!'
+      - 'Daro: And YOU—badge-clipper from Lumen! Keep walking or step onto the grates!'
+      - '\pf[BRANN,serious]Brann: Stand beside me, \PN! Nobody cracks Cindervault''s hearth on my shift!'
       - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)
         then:
-        - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann!'
-        - 'Daro: We''re taking the Ashmarch west—we''ll see how tough your circuit kids are out in the ash!'
+        - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann! See how long Crownhaven lets you hold it!'
+        - 'Daro: We''re taking the Ashmarch west—we''ll see how brave your little circuit stars are out in the ash!'
         - move:
             who: RB Daro (Forge)
             route:
@@ -1018,8 +1026,10 @@ events:
             - down
             - {opacity: 0}
             wait: true
-        - '\pf[BRANN,serious]Brann: Good fight, kid. Daro''s half-right about Crownhaven, and dead wrong about burning his own neighbors.'
-        - '\pf[BRANN,happy]Brann: The Flame Plate stays locked in my hearth. Step into Cindervault Gym when you''re ready for Badge Seven!'
+        - '\pf[BRANN,serious]Brann: Good iron in your stance, kid. You didn''t flinch when the heat climbed.'
+        - 'Brann: Daro''s half-right about Crownhaven''s winters—and dead wrong about burning his own kin to prove it.'
+        - 'Brann: A smith doesn''t crack his own anvil just because he hates the landlord.'
+        - '\pf[BRANN,happy]Brann: The Flame Plate stays bolted in my hearth. Step into Cindervault Gym when you''re ready for Badge Seven!'
         - var: [RB_CH7_STEP, 1]
     trigger: action
     move: fixed
@@ -1038,6 +1048,7 @@ events:
   pages:
   - commands:
     - 'Foundry Guard: Warden Brann''s holding the south terrace against Ashkaar radicals right now!'
+    - 'Foundry Guard: Heat''s already flaring down by the vent-locks—head south before Daro blows a valve!'
     - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
     move: fixed
@@ -1062,7 +1073,8 @@ events:
     - {comment: 'Condition: map_flag(:rb_ch7_gym_won)'}
     - if: pfm?(:rb_ch7_gym_won) && $game_variables[156] == 1 && !pf_interlude?
       then:
-      - '\pf[BRANN,serious]Brann: Wait, \PN—a miner just ran in from the Ashmarch. A kid in a red scarf walked straight into Daro''s ambush alone!'
+      - '\pf[BRANN,serious]Brann: Hold it, \PN—a miner just ran in off the Ashmarch gasping for air!'
+      - 'Brann: Says a kid in a red scarf marched straight into Daro''s ambush alone, shouting he didn''t need backup!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: 'pfm_card(:PF_RB_REID_CARD, "SIDE STORY — THE ASHMARCH", "REID")'}
@@ -1089,14 +1101,17 @@ events:
   - commands:
     - if: $game_variables[156] == 0
       then:
-      - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven''s bleeding our vents dry while Ashkaar freezes every winter!'
-      - 'Daro: Blow the Caldera intake now—let the Flame Plate shatter before Orin''s thieves walk down here!'
-      - '\pf[BRANN,angry]Brann: Use your head, Daro! Blow that vent and molten slag buries three hundred miners in the Slag Ward!'
-      - '\pf[DARO,angry]Daro: Better buried free than chained to Zenith! Hey—you! Badge-clipper from Lumen! Get out of my way!'
+      - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven bled our vents dry all winter while Ashkaar families burned floorboards!'
+      - 'Daro: Crack the Caldera intake NOW—let the Flame Plate shatter before Orin''s clean-coat thieves march down here!'
+      - '\pf[BRANN,angry]Brann: Listen to yourself, Daro! Pull that pin and molten slag floods the Slag Ward in ninety seconds!'
+      - 'Brann: Three hundred miners are eating supper down there—YOUR neighbors, YOUR cousins! You call burying them freedom?!'
+      - '\pf[DARO,angry]Daro: Better buried on our own iron than chained to Zenith''s valves!'
+      - 'Daro: And YOU—badge-clipper from Lumen! Keep walking or step onto the grates!'
+      - '\pf[BRANN,serious]Brann: Stand beside me, \PN! Nobody cracks Cindervault''s hearth on my shift!'
       - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)
         then:
-        - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann!'
-        - 'Daro: We''re taking the Ashmarch west—we''ll see how tough your circuit kids are out in the ash!'
+        - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann! See how long Crownhaven lets you hold it!'
+        - 'Daro: We''re taking the Ashmarch west—we''ll see how brave your little circuit stars are out in the ash!'
         - move:
             who: RB Daro (Forge)
             route:
@@ -1106,8 +1121,10 @@ events:
             - down
             - {opacity: 0}
             wait: true
-        - '\pf[BRANN,serious]Brann: Good fight, kid. Daro''s half-right about Crownhaven, and dead wrong about burning his own neighbors.'
-        - '\pf[BRANN,happy]Brann: The Flame Plate stays locked in my hearth. Step into Cindervault Gym when you''re ready for Badge Seven!'
+        - '\pf[BRANN,serious]Brann: Good iron in your stance, kid. You didn''t flinch when the heat climbed.'
+        - 'Brann: Daro''s half-right about Crownhaven''s winters—and dead wrong about burning his own kin to prove it.'
+        - 'Brann: A smith doesn''t crack his own anvil just because he hates the landlord.'
+        - '\pf[BRANN,happy]Brann: The Flame Plate stays bolted in my hearth. Step into Cindervault Gym when you''re ready for Badge Seven!'
         - var: [RB_CH7_STEP, 1]
     trigger: touch
     move: fixed
@@ -1132,14 +1149,17 @@ events:
   - commands:
     - if: $game_variables[156] == 0
       then:
-      - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven''s bleeding our vents dry while Ashkaar freezes every winter!'
-      - 'Daro: Blow the Caldera intake now—let the Flame Plate shatter before Orin''s thieves walk down here!'
-      - '\pf[BRANN,angry]Brann: Use your head, Daro! Blow that vent and molten slag buries three hundred miners in the Slag Ward!'
-      - '\pf[DARO,angry]Daro: Better buried free than chained to Zenith! Hey—you! Badge-clipper from Lumen! Get out of my way!'
+      - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven bled our vents dry all winter while Ashkaar families burned floorboards!'
+      - 'Daro: Crack the Caldera intake NOW—let the Flame Plate shatter before Orin''s clean-coat thieves march down here!'
+      - '\pf[BRANN,angry]Brann: Listen to yourself, Daro! Pull that pin and molten slag floods the Slag Ward in ninety seconds!'
+      - 'Brann: Three hundred miners are eating supper down there—YOUR neighbors, YOUR cousins! You call burying them freedom?!'
+      - '\pf[DARO,angry]Daro: Better buried on our own iron than chained to Zenith''s valves!'
+      - 'Daro: And YOU—badge-clipper from Lumen! Keep walking or step onto the grates!'
+      - '\pf[BRANN,serious]Brann: Stand beside me, \PN! Nobody cracks Cindervault''s hearth on my shift!'
       - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)
         then:
-        - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann!'
-        - 'Daro: We''re taking the Ashmarch west—we''ll see how tough your circuit kids are out in the ash!'
+        - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann! See how long Crownhaven lets you hold it!'
+        - 'Daro: We''re taking the Ashmarch west—we''ll see how brave your little circuit stars are out in the ash!'
         - move:
             who: RB Daro (Forge)
             route:
@@ -1149,8 +1169,10 @@ events:
             - down
             - {opacity: 0}
             wait: true
-        - '\pf[BRANN,serious]Brann: Good fight, kid. Daro''s half-right about Crownhaven, and dead wrong about burning his own neighbors.'
-        - '\pf[BRANN,happy]Brann: The Flame Plate stays locked in my hearth. Step into Cindervault Gym when you''re ready for Badge Seven!'
+        - '\pf[BRANN,serious]Brann: Good iron in your stance, kid. You didn''t flinch when the heat climbed.'
+        - 'Brann: Daro''s half-right about Crownhaven''s winters—and dead wrong about burning his own kin to prove it.'
+        - 'Brann: A smith doesn''t crack his own anvil just because he hates the landlord.'
+        - '\pf[BRANN,happy]Brann: The Flame Plate stays bolted in my hearth. Step into Cindervault Gym when you''re ready for Badge Seven!'
         - var: [RB_CH7_STEP, 1]
     trigger: touch
     move: fixed
@@ -1241,22 +1263,22 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Slag-Sifter: Found this Elgyem in the slag heap. Fell out of the sky, the smiths say.'
-    - 'Slag-Sifter: It keeps flashing its fingers at the furnaces. I think it wants to go somewhere else. Will you take it?'
+    - 'Slag-Sifter: Pulled this Elgyem out of a cooled slag-heap—old smiths swear it dropped straight out of a clear sky.'
+    - 'Slag-Sifter: It keeps blinking coded lights at the blast-furnaces like it''s phoning home. Want a strange little partner?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:RB_FORGE_ELGYEM)
           then:
-          - 'Slag-Sifter: Safe travels, little star-thing.'
+          - 'Slag-Sifter: Try not to scramble their Pokégear compass, little star-watcher.'
           - selfswitch: [A, true]
-      - ['Slag-Sifter: Oh—all right. I''ll be here if you change your mind.']
+      - ['Slag-Sifter: No rush. It''s busy lecturing a pile of pig-iron anyway.']
       cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: NPC 25, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
-  - commands: ['Slag-Sifter: No more lights over the slag heap at night. I almost miss them.']
+  - commands: ['Slag-Sifter: The slag-heaps stay dark after curfew now. I still catch myself looking up for green blinks.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 25, dir: down}

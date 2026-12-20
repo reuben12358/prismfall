@@ -9,8 +9,8 @@ Steps (V159 RB_CH10_STEP, Cap 63, Anja Gym 10):
     :ch10_standoff (:astrid / :mediate / :hollis)                                                  -> 1 (Rimeholt opens)
   1 Rimeholt Gym 10 (313, Anja): badge hook in 053_StoryReboot.rb                                   -> 2
   2 Whalebone Keep Ice Vault (308): StageTableau("pf_stage_ch10_kyogre"), Reid's unannounced
-    redemption return if :cover (auto :reid_returns) else :ch10_mila_split (:save_frostwick / :stop_solis),
-    Kyogre boss (:KYOGRE_ISENMAR)                                                                   -> 3 (V102 = 11)
+    redemption return if :cover (auto :reid_returns) else :ch10_mila_split (:save_frostwick / :stop_solis /
+    choice game over :GO_RB_ICE_FALL), Kyogre boss (:KYOGRE_ISENMAR)                                -> 3 (V102 = 11)
 
 Side content:
   - Travelling Octave #4 (Vaporeon Specialist, Map 300 Rimeholt Harbour) -> banks :WATERSTONE.
@@ -40,30 +40,42 @@ SPLIT_COND = ('pf_chose?(:ch8_reids_bridge, :cover) || '
 # ---- 712: Whalebone Road — Border Standoff & Tessa Split Check (Scene 10.1) ----------------------------------------
 def whalebone_road():
     tessa_split = [
-        P('TESSA', 'angry', "Wait—why am I even asking you?!"),
-        P('TESSA', 'sad', "You covered up Reid's theft to my face—or signed every outer town over to Crownhaven whenever it got messy!"),
-        P('TESSA', 'angry', "Captain Astrid—I'm standing with Isenmar's outer resistance. And \\PN, if you step forward, I'm not stepping aside!"),
+        P('TESSA', 'shocked', "...Wait. Stop. Why am I even looking at you to answer that?!"),
+        P('TESSA', 'sad', "We patched up a bruised Wingull together on the Strand Road, \\PN. I thought we were on the same side."),
+        P('TESSA', 'angry', "Then you covered up Reid's theft to my face—or signed outer towns over to Crownhaven whenever it got ugly!"),
+        P('TESSA', 'sad', "I kept telling myself you had a plan. That if I just kept running beside you, you'd stop compromising."),
+        P('TESSA', 'angry', "Captain Astrid—if Isenmar's outer resistance has room for one more trainer, I'm done making excuses for them!"),
+        N('Tessa', "And \\PN—I'm not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!"),
         IF('setBattleRule("field", :SNOWY_MOUNTAIN); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 2)', [], []),
-        P('TESSA', 'sad', "...Go ahead into Rimeholt. We're not traveling together anymore."),
+        P('TESSA', 'sad', "...That's it, then. I'm not even angry anymore, \\PN. Just tired of guessing which version of you shows up."),
+        N('Tessa', "Go ahead into Rimeholt. You walk your road—I'll hold the line for the towns you keep leaving behind."),
         S('pfm_set(:rb_tessa_split)'),
         MV('RB Tessa (Standoff)', ['left', 'left', 'up', {'opacity': 0}]),
     ]
     standoff = [IF('$game_variables[159] == 0', [
-        P('ASTRID', 'angry', "One more boot past the whale-rib arch, Hollis, and Isenmar answers with steel!"),
-        P('HOLLIS', 'neutral', "The Mandate covers Lake Rime's Icicle Plate, Captain. Lower your shields."),
-        P('TESSA', 'serious', "Stop—both of you! \\PN, tell them what we found in the Ossuary—tell them where you stand!"),
+        P('ASTRID', 'angry', "One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!"),
+        P('ASTRID', 'serious', "We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!"),
+        P('HOLLIS', 'neutral', "Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime's bedrock together."),
+        P('HOLLIS', 'deadpan', "Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place."),
+        P('ASTRID', 'angry', "Funny how every Crownhaven 'inspection' leaves an outer town emptier and your glass vaults heavier!"),
+        P('TESSA', 'serious', "Stop—both of you! Pulling steel under this arch won't fix a thing—listen to what we found in the Ossuary!"),
+        N('Tessa', "\\PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!"),
         IF(SPLIT_COND, tessa_split),
         CH(["Stand beside Captain Astrid's outer line",
             "Step between both lines for Anja's League arbitration",
             "Back Hollis's Mandate inspection order"],
            [[S('pf_choose(:ch10_standoff, :astrid)'),
-             P('ASTRID', 'happy', "Hah! Good backbone, rookie. Hollis—read the room and fall back!")],
+             P('ASTRID', 'happy', "Hah! Now THERE'S a circuit kid with iron in their spine instead of Crownhaven polish!"),
+             P('HOLLIS', 'deadpan', "Noted, \\PN. I will add your name to the obstruction ledger—right beneath Captain Astrid's.")],
             [S('pf_choose(:ch10_standoff, :mediate)'),
-             P('ASTRID', 'neutral', "League arbitration... fine. Warden Anja's word holds on Isenmar ice.")],
+             P('ASTRID', 'angry', "League arbitration... tch. Fine. Warden Anja's word still means bedrock on Isenmar ice."),
+             P('HOLLIS', 'neutral', "Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.")],
             [S('pf_choose(:ch10_standoff, :hollis)'),
-             P('HOLLIS', 'neutral', "Sensible. Captain Astrid, stand your column down."),
-             P('ASTRID', 'angry', "Remember this day when the thaw hits, \\PN.")]], cancel=1),
-        P('ANJA', 'serious', "Enough. Both columns lower your arms—\\PN, step into Rimeholt's Lake Hall and earn Badge Ten."),
+             P('HOLLIS', 'neutral', "Sensible. Finally, someone on this road understands chain of command. Stand down, Captain."),
+             P('ASTRID', 'angry', "Carry Crownhaven's banner across our ribs, \\PN. Just remember who you backed when the shelf breaks.")]],
+           cancel=1),
+        P('ANJA', 'angry', "Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt's whale-ribs!"),
+        P('ANJA', 'serious', "The road stays under League peace until dawn. \\PN, bring your boots to Lake Hall and earn Badge Ten."),
         MV('RB Hollis (Standoff)', ['down', 'down', {'opacity': 0}]),
         MV('RB Astrid (Standoff)', ['up', 'up', {'opacity': 0}]),
         SETV(1),
@@ -82,14 +94,14 @@ def whalebone_road():
 # ---- 300: Rimeholt — Travelling Octave #4 (Vaporeon Specialist) ----------------------------------------------------
 def rimeholt():
     talk = [IF('pfm?(:rb_octave4_done)',
-               [N('Octave Singer (Tide)', "Your Water Stone is banked with our sixth voice. Sail safe, challenger!")],
-               [N('Octave Singer (Tide)', "Cold rain sharpens the current. Test your squad against my Vaporeon?"),
+               [N('Octave Singer (Tide)', "Your Water Stone is banked with our sixth voice. Sail clear of the pack ice, challenger!")],
+               [N('Octave Singer (Tide)', "Cold rain sharpens the current and exposes stiff footwork. Care to test your squad against my Vaporeon?"),
                 CH(['Accept the Tide test.', 'Maybe later.'],
                    [[IF('Prismfall::Reboot.wild_pair([[:VAPOREON, 62, 0]], :WATER_SURFACE)',
-                        [N('Octave Singer (Tide)', "Fluid timing! I've banked a Water Stone for the Octave's gift Eevee."),
+                        [N('Octave Singer (Tide)', "Fluid timing! You rode every swell cleanly—I've banked a Water Stone for the Octave's Eevee."),
                          S('Prismfall::Reboot.octave_bank(4, :WATERSTONE)'),
                          S('pfm_set(:rb_octave4_done)')],
-                        [N('Octave Singer (Tide)', "The swell caught you off balance—warm up and try again.")])],
+                        [N('Octave Singer (Tide)', "The swell caught you off balance—warm your gloves by the hearth and try again.")])],
                     []], cancel=1)])]
     return [ev('RB Octave #4 (Tide)', (29, 27), page(talk, 'trainer_OCTAVE_SINGER', 'down'))]
 
@@ -100,31 +112,52 @@ def ice_vault():
         S('pf_choose(:ch10_mila_split, :reid_returns)'),
         SE('Anim/Thunderbolt'), {'wait': 16},
         MV('RB Reid (IceVault)', [{'opacity': 255}, 'down', 'down']),
-        P('REID', 'serious', "Don't look so surprised! Told you I owed you one, \\PN!"),
-        P('MILA', 'shocked', "Reid?! Where on earth did you come from?!"),
-        P('REID', 'happy', "Me and Frostwick's sled-pack are holding the Hoarwood pass! You and Mila stop Solis and calm Kyogre—GO!"),
+        P('REID', 'happy', "Don't look like you've seen a ghost! Told you on that bridge I'd pay you back in full, \\PN!"),
+        P('MILA', 'shocked', "Reid?! Where on earth did you drop out of?!"),
+        P('REID', 'serious', "Tracked Solis's drill freight north from the Ironway—and rode ahead to bolt Gran's shutters myself!"),
+        P('REID', 'happy', "Me and Frostwick's sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!"),
+        N('Reid', "Guess covering for me wasn't such a bad bet after all, huh? Tear Solis's rig apart and calm that sea god—GO!"),
         MV('RB Reid (IceVault)', ['up', 'up', 'up', {'opacity': 0}]),
+    ]
+    ice_fall_go = [
+        SE('Earthquake'), {'wait': 16},
+        P('MILA', 'panic', "\\PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!"),
+        SE('Earth4'), {'wait': 14},
+        P('SOLIS', 'serious', "Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome."),
+        P('SOLIS', 'neutral', "A regrettable loss of field telemetry... and of a remarkably stubborn challenger."),
+        S('Prismfall.game_over(:GO_RB_ICE_FALL)'),
     ]
     hard_choice = [
         CH(["Ride the sled-run to save Frostwick",
-            "Stay in the Vault to stop Solis"],
+            "Stay in the Vault to stop Solis",
+            "Cut Dr. Solis's drill cables right on the ice lip"],
            [[S('pf_choose(:ch10_mila_split, :save_frostwick)'),
-             P('MILA', 'happy', "Thank you, \\PN—Gran and the waystation come first! Hold on, we're taking Kyogre down first!")],
+             P('MILA', 'happy', "Thank you, \\PN—Gran and the waystation come first, every single time!"),
+             P('SOLIS', 'happy', "Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven."),
+             P('MILA', 'serious', "Let him run—we beat back Kyogre's surge right now and ride straight down the Hoarwood!")],
             [S('pf_choose(:ch10_mila_split, :stop_solis)'),
-             P('MILA', 'sad', "Gran... hang on in there! Let's end Solis's drill and calm Kyogre right now!")]], cancel=0),
+             P('MILA', 'sad', "Gran... bolt the stove door and hang on in there! Please!"),
+             P('MILA', 'angry', "If Solis escapes with that Plate, the whole coast drowns. Let's smash his drill and calm Kyogre NOW!")],
+            ice_fall_go], cancel=0),
     ]
     kyogre_scene = [IF('$game_variables[159] == 2', [
         SE('Earthquake'), {'wait': 18},
         S('Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'),
-        P('SOLIS', 'serious', "Fascinating... Lake Rime's shelf was acting as Kyogre's tidal counter-weight. Extracting the Icicle Plate wakes it!"),
-        P('MILA', 'panic', "\\PN! Look at the north ridge—Kyogre's blizzard-front is pouring straight down the Hoarwood toward FROSTWICK!"),
-        P('MILA', 'angry', "Gran's still in the Waystation! We can't be in two places at once!"),
+        P('MILA', 'shocked', "The whole glacier's screaming—\\PN, look UNDER the ice! That shadow's bigger than Rimeholt's pier!"),
+        P('SOLIS', 'serious', "Extraordinary... Lake Rime's shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!"),
+        P('SOLIS', 'happy', "Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!"),
+        P('MILA', 'panic', "\\PN! Look through the north gallery—Kyogre's storm-front is roaring straight down the Hoarwood toward FROSTWICK!"),
+        P('MILA', 'angry', "Gran won't leave the waystation! She keeps that stove lit for lost travellers—she'll never evacuate in time!"),
+        P('MILA', 'sad', "We can't save Frostwick AND stop Solis down here... \\PN, we can't be in two places at once!"),
         S('Prismfall::StageTableau.hide'),
         IF('pf_chose?(:ch8_reids_bridge, :cover)', reid_return, hard_choice),
         S('Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'),
+        P('SOLIS', 'shocked', "Tidal pressure collapsing—aborting extraction rig! This data set is already priceless."),
         MV('RB Solis (IceVault)', ['up', 'up', {'opacity': 0}]),
-        P('ANJA', 'serious', "The shelf just broke clean into Ossaria's dunes... Ashkaar's border forts will think Isenmar attacked!"),
-        P('MILA', 'serious', "The Mast Glacier road is already mobilizing war-sleds! We have to reach Anchorhold and fly to Skyreach!"),
+        SE('Earth4'), {'wait': 14},
+        P('ANJA', 'shocked', "Kyogre's parting wake just sheared Isenmar's southern shelf clean across the strait into Ossaria's dunes!"),
+        P('ANJA', 'serious', "Ashkaar's border forts won't see a sea god—they'll think Isenmar just struck first!"),
+        P('MILA', 'serious', "War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!"),
         SETV(3),
         {'var': ['STORY_CHAPTER', 11]},
     ])]

@@ -355,7 +355,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/LICKITUNG}
-    - A Lickitung with a bright blue tongue has been at the dye vats. It doesn't look sorry.
+    - A Lickitung with a wildly indigo-stained tongue grins beside the dye vats. Zero remorse in those eyes.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_FORD_LICKITUNG))'

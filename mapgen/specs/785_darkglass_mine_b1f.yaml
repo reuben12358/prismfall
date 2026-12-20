@@ -1572,11 +1572,14 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: You fire the mining bore into the Stone Plate cradle yourself! Ilana AND Bastian''s miners rush in together to stop you!'
-        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what''s under there!'
-        - '\pf[BASTIAN,angry]Bastian: Back off that drill, \PN!'
+        - 'Narration: You shove the mining bore''s throttle past the redline yourself, driving steel straight into the Stone Plate cradle!'
+        - 'Narration: Ilana and Bastian''s miners rush into the chamber from opposite tunnels—enemies forced onto the same side to stop you!'
+        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what sleeps beneath Darkglass!'
+        - '\pf[BASTIAN,angry]Bastian: Back off that throttle, \PN! You''ll drop the whole mountain on those refugees!'
+        - '\pf[ILANA,angry]Ilana: I won''t let a fanatic bury this entire seam! Out of my way!'
         - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
           then:
+          - '\pf[ILANA,shocked]Ilana: Tch—get the miners back up the shaft! The shelf is shearing!'
           - move:
               who: RB Ilana (Darkglass)
               route:
@@ -1587,31 +1590,40 @@ events:
           - {se: Earth4}
           - {wait: 12}
           - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.4)'}
+          - 'Narration: Obsidian splits wide! GROUDON erupts from the magma floor to defend the deep seam!'
           - {script: 'Prismfall::StageTableau.hide'}
           - {wait: 10}
           - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
             then:
-            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - 'Narration: With a deep, subterranean groan, Groudon sinks back into the cooling obsidian cauldron.'
+            - 'Narration: The blinding heat ebbs from the chamber walls as the fractured basalt settles into silence.'
             - if: Prismfall::Tallies.ruin?
-              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
-              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+              then: ['Narration: You pry the Stone Plate free from its steaming basalt cradle and drop it into your pack.', 'Narration: Above you, the empty lift
+                  cables swing in the dark.']
+              else: ['Narration: Bastian''s miners pour down the seam with iron jacks and wet-cloth lanterns, cheering as they brace the arch.', 'Narration: The Stone
+                  Plate rests intact in Cragholm''s keeping—beyond Orin''s reach.']
             - var: [RB_CH13_STEP, 3]
             - var: [STORY_CHAPTER, 14]
         else:
-        - 'Narration: Ilana stands above a roaring magma fissure as Directorate drills bite into the basalt cradle of the Stone Plate.'
+        - 'Narration: Air thick with sulfur and hot copper pours through Darkglass B1F as Directorate diamond-bores scream into the rock.'
+        - 'Narration: Ilana stands coolly above a glowing magma fissure, timing the drills biting around the Stone Plate''s basalt cradle.'
+        - '\pf[ILANA,neutral]Ilana: Right on schedule, \PN. Lucent''s glass barely cooled and you''re already climbing into the next shaft.'
+        - 'Ilana: Tell me honestly—do you think you''re saving Velmora, or only dragging out the winter?'
         - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-          then: ['Narration: Reid stands stiffly by the upper refugee bulkhead, horrified as falling slag nearly strikes two miners!', '\pf[REID,panic]Reid: Ilana—STOP
-              THE DRILL! The refugee lift gallery is right above that seam!', '\pf[ILANA,serious]Ilana: Hold your post, Reid. One more minute and the Stone Plate
-              is clear—']
+          then: ['Narration: Up by the refugee bulkhead, Reid goes pale as a slab of hot slag shears loose—missing two miners by inches!', '\pf[REID,panic]Reid: Ilana—CUT
+              THE BORE! Those aren''t empty galleries—there are kids on the lift deck right above us!', '\pf[ILANA,serious]Ilana: Structural tolerance holds for ninety
+              more seconds, Reid. Hold your post and stop shouting.', '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!']
         - {se: Earth4}
         - {wait: 12}
+        - 'Narration: A sound deeper than any drill rolls up from beneath the mountain—like an entire continent turning in its sleep.'
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.5)'}
-        - 'Narration: GROUDON rises out of the magma cauldron in blinding volcanic heat!'
+        - 'Narration: Molten crimson fissures split the vault floor! GROUDON rises out of the magma cauldron in blinding volcanic heat!'
         - {script: 'Prismfall::StageTableau.hide'}
-        - '\pf[ILANA,shocked]Ilana: ...That tremor isn''t our drill. Stand back—\PN!'
+        - '\pf[ILANA,shocked]Ilana: ...Impossible. Dr. Solis''s readings swore this caldera had been dormant for three centuries!'
+        - '\pf[ILANA,serious]Ilana: That tremor isn''t our drill. Stand back, \PN—we''re settling this before the vault drops!'
         - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
           then:
-          - '\pf[ILANA,angry]Ilana: ...Fine! Leave the Stone Plate—pull every unit out before the ceiling drops!'
+          - '\pf[ILANA,angry]Ilana: ...Enough! Abort extraction! Leave the Stone Plate—every unit up the north shaft before the ceiling goes!'
           - move:
               who: RB Ilana (Darkglass)
               route:
@@ -1620,15 +1632,20 @@ events:
               - {opacity: 0}
               wait: true
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid stares at Ilana''s retreating back, shaking with disgust.', '\pf[REID,angry]Reid: She didn''t even check if those miners made
-                it out... Never again.']
+            then: ['Narration: Reid stares at the empty tunnel where Ilana vanished, his fists shaking at his sides.', '\pf[REID,angry]Reid: She didn''t even look
+                up to see if those miners got clear... Not a single word.', '\pf[REID,sad]Reid: I bought her whole speech on the Ironway Bridge. Never again. Tell
+                Tessa I''m done.']
+          - 'Narration: Above the glowing chasm, Groudon roars—turning its blazing gaze straight onto you!'
           - {wait: 10}
           - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
             then:
-            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - 'Narration: With a deep, subterranean groan, Groudon sinks back into the cooling obsidian cauldron.'
+            - 'Narration: The blinding heat ebbs from the chamber walls as the fractured basalt settles into silence.'
             - if: Prismfall::Tallies.ruin?
-              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
-              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+              then: ['Narration: You pry the Stone Plate free from its steaming basalt cradle and drop it into your pack.', 'Narration: Above you, the empty lift
+                  cables swing in the dark.']
+              else: ['Narration: Bastian''s miners pour down the seam with iron jacks and wet-cloth lanterns, cheering as they brace the arch.', 'Narration: The Stone
+                  Plate rests intact in Cragholm''s keeping—beyond Orin''s reach.']
             - var: [RB_CH13_STEP, 3]
             - var: [STORY_CHAPTER, 14]
     trigger: action
@@ -1655,11 +1672,14 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: You fire the mining bore into the Stone Plate cradle yourself! Ilana AND Bastian''s miners rush in together to stop you!'
-        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what''s under there!'
-        - '\pf[BASTIAN,angry]Bastian: Back off that drill, \PN!'
+        - 'Narration: You shove the mining bore''s throttle past the redline yourself, driving steel straight into the Stone Plate cradle!'
+        - 'Narration: Ilana and Bastian''s miners rush into the chamber from opposite tunnels—enemies forced onto the same side to stop you!'
+        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what sleeps beneath Darkglass!'
+        - '\pf[BASTIAN,angry]Bastian: Back off that throttle, \PN! You''ll drop the whole mountain on those refugees!'
+        - '\pf[ILANA,angry]Ilana: I won''t let a fanatic bury this entire seam! Out of my way!'
         - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
           then:
+          - '\pf[ILANA,shocked]Ilana: Tch—get the miners back up the shaft! The shelf is shearing!'
           - move:
               who: RB Ilana (Darkglass)
               route:
@@ -1670,31 +1690,40 @@ events:
           - {se: Earth4}
           - {wait: 12}
           - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.4)'}
+          - 'Narration: Obsidian splits wide! GROUDON erupts from the magma floor to defend the deep seam!'
           - {script: 'Prismfall::StageTableau.hide'}
           - {wait: 10}
           - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
             then:
-            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - 'Narration: With a deep, subterranean groan, Groudon sinks back into the cooling obsidian cauldron.'
+            - 'Narration: The blinding heat ebbs from the chamber walls as the fractured basalt settles into silence.'
             - if: Prismfall::Tallies.ruin?
-              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
-              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+              then: ['Narration: You pry the Stone Plate free from its steaming basalt cradle and drop it into your pack.', 'Narration: Above you, the empty lift
+                  cables swing in the dark.']
+              else: ['Narration: Bastian''s miners pour down the seam with iron jacks and wet-cloth lanterns, cheering as they brace the arch.', 'Narration: The Stone
+                  Plate rests intact in Cragholm''s keeping—beyond Orin''s reach.']
             - var: [RB_CH13_STEP, 3]
             - var: [STORY_CHAPTER, 14]
         else:
-        - 'Narration: Ilana stands above a roaring magma fissure as Directorate drills bite into the basalt cradle of the Stone Plate.'
+        - 'Narration: Air thick with sulfur and hot copper pours through Darkglass B1F as Directorate diamond-bores scream into the rock.'
+        - 'Narration: Ilana stands coolly above a glowing magma fissure, timing the drills biting around the Stone Plate''s basalt cradle.'
+        - '\pf[ILANA,neutral]Ilana: Right on schedule, \PN. Lucent''s glass barely cooled and you''re already climbing into the next shaft.'
+        - 'Ilana: Tell me honestly—do you think you''re saving Velmora, or only dragging out the winter?'
         - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-          then: ['Narration: Reid stands stiffly by the upper refugee bulkhead, horrified as falling slag nearly strikes two miners!', '\pf[REID,panic]Reid: Ilana—STOP
-              THE DRILL! The refugee lift gallery is right above that seam!', '\pf[ILANA,serious]Ilana: Hold your post, Reid. One more minute and the Stone Plate
-              is clear—']
+          then: ['Narration: Up by the refugee bulkhead, Reid goes pale as a slab of hot slag shears loose—missing two miners by inches!', '\pf[REID,panic]Reid: Ilana—CUT
+              THE BORE! Those aren''t empty galleries—there are kids on the lift deck right above us!', '\pf[ILANA,serious]Ilana: Structural tolerance holds for ninety
+              more seconds, Reid. Hold your post and stop shouting.', '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!']
         - {se: Earth4}
         - {wait: 12}
+        - 'Narration: A sound deeper than any drill rolls up from beneath the mountain—like an entire continent turning in its sleep.'
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.5)'}
-        - 'Narration: GROUDON rises out of the magma cauldron in blinding volcanic heat!'
+        - 'Narration: Molten crimson fissures split the vault floor! GROUDON rises out of the magma cauldron in blinding volcanic heat!'
         - {script: 'Prismfall::StageTableau.hide'}
-        - '\pf[ILANA,shocked]Ilana: ...That tremor isn''t our drill. Stand back—\PN!'
+        - '\pf[ILANA,shocked]Ilana: ...Impossible. Dr. Solis''s readings swore this caldera had been dormant for three centuries!'
+        - '\pf[ILANA,serious]Ilana: That tremor isn''t our drill. Stand back, \PN—we''re settling this before the vault drops!'
         - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
           then:
-          - '\pf[ILANA,angry]Ilana: ...Fine! Leave the Stone Plate—pull every unit out before the ceiling drops!'
+          - '\pf[ILANA,angry]Ilana: ...Enough! Abort extraction! Leave the Stone Plate—every unit up the north shaft before the ceiling goes!'
           - move:
               who: RB Ilana (Darkglass)
               route:
@@ -1703,15 +1732,20 @@ events:
               - {opacity: 0}
               wait: true
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid stares at Ilana''s retreating back, shaking with disgust.', '\pf[REID,angry]Reid: She didn''t even check if those miners made
-                it out... Never again.']
+            then: ['Narration: Reid stares at the empty tunnel where Ilana vanished, his fists shaking at his sides.', '\pf[REID,angry]Reid: She didn''t even look
+                up to see if those miners got clear... Not a single word.', '\pf[REID,sad]Reid: I bought her whole speech on the Ironway Bridge. Never again. Tell
+                Tessa I''m done.']
+          - 'Narration: Above the glowing chasm, Groudon roars—turning its blazing gaze straight onto you!'
           - {wait: 10}
           - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
             then:
-            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - 'Narration: With a deep, subterranean groan, Groudon sinks back into the cooling obsidian cauldron.'
+            - 'Narration: The blinding heat ebbs from the chamber walls as the fractured basalt settles into silence.'
             - if: Prismfall::Tallies.ruin?
-              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
-              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+              then: ['Narration: You pry the Stone Plate free from its steaming basalt cradle and drop it into your pack.', 'Narration: Above you, the empty lift
+                  cables swing in the dark.']
+              else: ['Narration: Bastian''s miners pour down the seam with iron jacks and wet-cloth lanterns, cheering as they brace the arch.', 'Narration: The Stone
+                  Plate rests intact in Cragholm''s keeping—beyond Orin''s reach.']
             - var: [RB_CH13_STEP, 3]
             - var: [STORY_CHAPTER, 14]
     trigger: touch
@@ -1739,11 +1773,14 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: You fire the mining bore into the Stone Plate cradle yourself! Ilana AND Bastian''s miners rush in together to stop you!'
-        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what''s under there!'
-        - '\pf[BASTIAN,angry]Bastian: Back off that drill, \PN!'
+        - 'Narration: You shove the mining bore''s throttle past the redline yourself, driving steel straight into the Stone Plate cradle!'
+        - 'Narration: Ilana and Bastian''s miners rush into the chamber from opposite tunnels—enemies forced onto the same side to stop you!'
+        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what sleeps beneath Darkglass!'
+        - '\pf[BASTIAN,angry]Bastian: Back off that throttle, \PN! You''ll drop the whole mountain on those refugees!'
+        - '\pf[ILANA,angry]Ilana: I won''t let a fanatic bury this entire seam! Out of my way!'
         - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
           then:
+          - '\pf[ILANA,shocked]Ilana: Tch—get the miners back up the shaft! The shelf is shearing!'
           - move:
               who: RB Ilana (Darkglass)
               route:
@@ -1754,31 +1791,40 @@ events:
           - {se: Earth4}
           - {wait: 12}
           - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.4)'}
+          - 'Narration: Obsidian splits wide! GROUDON erupts from the magma floor to defend the deep seam!'
           - {script: 'Prismfall::StageTableau.hide'}
           - {wait: 10}
           - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
             then:
-            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - 'Narration: With a deep, subterranean groan, Groudon sinks back into the cooling obsidian cauldron.'
+            - 'Narration: The blinding heat ebbs from the chamber walls as the fractured basalt settles into silence.'
             - if: Prismfall::Tallies.ruin?
-              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
-              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+              then: ['Narration: You pry the Stone Plate free from its steaming basalt cradle and drop it into your pack.', 'Narration: Above you, the empty lift
+                  cables swing in the dark.']
+              else: ['Narration: Bastian''s miners pour down the seam with iron jacks and wet-cloth lanterns, cheering as they brace the arch.', 'Narration: The Stone
+                  Plate rests intact in Cragholm''s keeping—beyond Orin''s reach.']
             - var: [RB_CH13_STEP, 3]
             - var: [STORY_CHAPTER, 14]
         else:
-        - 'Narration: Ilana stands above a roaring magma fissure as Directorate drills bite into the basalt cradle of the Stone Plate.'
+        - 'Narration: Air thick with sulfur and hot copper pours through Darkglass B1F as Directorate diamond-bores scream into the rock.'
+        - 'Narration: Ilana stands coolly above a glowing magma fissure, timing the drills biting around the Stone Plate''s basalt cradle.'
+        - '\pf[ILANA,neutral]Ilana: Right on schedule, \PN. Lucent''s glass barely cooled and you''re already climbing into the next shaft.'
+        - 'Ilana: Tell me honestly—do you think you''re saving Velmora, or only dragging out the winter?'
         - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-          then: ['Narration: Reid stands stiffly by the upper refugee bulkhead, horrified as falling slag nearly strikes two miners!', '\pf[REID,panic]Reid: Ilana—STOP
-              THE DRILL! The refugee lift gallery is right above that seam!', '\pf[ILANA,serious]Ilana: Hold your post, Reid. One more minute and the Stone Plate
-              is clear—']
+          then: ['Narration: Up by the refugee bulkhead, Reid goes pale as a slab of hot slag shears loose—missing two miners by inches!', '\pf[REID,panic]Reid: Ilana—CUT
+              THE BORE! Those aren''t empty galleries—there are kids on the lift deck right above us!', '\pf[ILANA,serious]Ilana: Structural tolerance holds for ninety
+              more seconds, Reid. Hold your post and stop shouting.', '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!']
         - {se: Earth4}
         - {wait: 12}
+        - 'Narration: A sound deeper than any drill rolls up from beneath the mountain—like an entire continent turning in its sleep.'
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.5)'}
-        - 'Narration: GROUDON rises out of the magma cauldron in blinding volcanic heat!'
+        - 'Narration: Molten crimson fissures split the vault floor! GROUDON rises out of the magma cauldron in blinding volcanic heat!'
         - {script: 'Prismfall::StageTableau.hide'}
-        - '\pf[ILANA,shocked]Ilana: ...That tremor isn''t our drill. Stand back—\PN!'
+        - '\pf[ILANA,shocked]Ilana: ...Impossible. Dr. Solis''s readings swore this caldera had been dormant for three centuries!'
+        - '\pf[ILANA,serious]Ilana: That tremor isn''t our drill. Stand back, \PN—we''re settling this before the vault drops!'
         - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
           then:
-          - '\pf[ILANA,angry]Ilana: ...Fine! Leave the Stone Plate—pull every unit out before the ceiling drops!'
+          - '\pf[ILANA,angry]Ilana: ...Enough! Abort extraction! Leave the Stone Plate—every unit up the north shaft before the ceiling goes!'
           - move:
               who: RB Ilana (Darkglass)
               route:
@@ -1787,15 +1833,20 @@ events:
               - {opacity: 0}
               wait: true
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid stares at Ilana''s retreating back, shaking with disgust.', '\pf[REID,angry]Reid: She didn''t even check if those miners made
-                it out... Never again.']
+            then: ['Narration: Reid stares at the empty tunnel where Ilana vanished, his fists shaking at his sides.', '\pf[REID,angry]Reid: She didn''t even look
+                up to see if those miners got clear... Not a single word.', '\pf[REID,sad]Reid: I bought her whole speech on the Ironway Bridge. Never again. Tell
+                Tessa I''m done.']
+          - 'Narration: Above the glowing chasm, Groudon roars—turning its blazing gaze straight onto you!'
           - {wait: 10}
           - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
             then:
-            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - 'Narration: With a deep, subterranean groan, Groudon sinks back into the cooling obsidian cauldron.'
+            - 'Narration: The blinding heat ebbs from the chamber walls as the fractured basalt settles into silence.'
             - if: Prismfall::Tallies.ruin?
-              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
-              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+              then: ['Narration: You pry the Stone Plate free from its steaming basalt cradle and drop it into your pack.', 'Narration: Above you, the empty lift
+                  cables swing in the dark.']
+              else: ['Narration: Bastian''s miners pour down the seam with iron jacks and wet-cloth lanterns, cheering as they brace the arch.', 'Narration: The Stone
+                  Plate rests intact in Cragholm''s keeping—beyond Orin''s reach.']
             - var: [RB_CH13_STEP, 3]
             - var: [STORY_CHAPTER, 14]
     trigger: touch
@@ -1823,11 +1874,14 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: You fire the mining bore into the Stone Plate cradle yourself! Ilana AND Bastian''s miners rush in together to stop you!'
-        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what''s under there!'
-        - '\pf[BASTIAN,angry]Bastian: Back off that drill, \PN!'
+        - 'Narration: You shove the mining bore''s throttle past the redline yourself, driving steel straight into the Stone Plate cradle!'
+        - 'Narration: Ilana and Bastian''s miners rush into the chamber from opposite tunnels—enemies forced onto the same side to stop you!'
+        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what sleeps beneath Darkglass!'
+        - '\pf[BASTIAN,angry]Bastian: Back off that throttle, \PN! You''ll drop the whole mountain on those refugees!'
+        - '\pf[ILANA,angry]Ilana: I won''t let a fanatic bury this entire seam! Out of my way!'
         - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
           then:
+          - '\pf[ILANA,shocked]Ilana: Tch—get the miners back up the shaft! The shelf is shearing!'
           - move:
               who: RB Ilana (Darkglass)
               route:
@@ -1838,31 +1892,40 @@ events:
           - {se: Earth4}
           - {wait: 12}
           - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.4)'}
+          - 'Narration: Obsidian splits wide! GROUDON erupts from the magma floor to defend the deep seam!'
           - {script: 'Prismfall::StageTableau.hide'}
           - {wait: 10}
           - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
             then:
-            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - 'Narration: With a deep, subterranean groan, Groudon sinks back into the cooling obsidian cauldron.'
+            - 'Narration: The blinding heat ebbs from the chamber walls as the fractured basalt settles into silence.'
             - if: Prismfall::Tallies.ruin?
-              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
-              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+              then: ['Narration: You pry the Stone Plate free from its steaming basalt cradle and drop it into your pack.', 'Narration: Above you, the empty lift
+                  cables swing in the dark.']
+              else: ['Narration: Bastian''s miners pour down the seam with iron jacks and wet-cloth lanterns, cheering as they brace the arch.', 'Narration: The Stone
+                  Plate rests intact in Cragholm''s keeping—beyond Orin''s reach.']
             - var: [RB_CH13_STEP, 3]
             - var: [STORY_CHAPTER, 14]
         else:
-        - 'Narration: Ilana stands above a roaring magma fissure as Directorate drills bite into the basalt cradle of the Stone Plate.'
+        - 'Narration: Air thick with sulfur and hot copper pours through Darkglass B1F as Directorate diamond-bores scream into the rock.'
+        - 'Narration: Ilana stands coolly above a glowing magma fissure, timing the drills biting around the Stone Plate''s basalt cradle.'
+        - '\pf[ILANA,neutral]Ilana: Right on schedule, \PN. Lucent''s glass barely cooled and you''re already climbing into the next shaft.'
+        - 'Ilana: Tell me honestly—do you think you''re saving Velmora, or only dragging out the winter?'
         - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-          then: ['Narration: Reid stands stiffly by the upper refugee bulkhead, horrified as falling slag nearly strikes two miners!', '\pf[REID,panic]Reid: Ilana—STOP
-              THE DRILL! The refugee lift gallery is right above that seam!', '\pf[ILANA,serious]Ilana: Hold your post, Reid. One more minute and the Stone Plate
-              is clear—']
+          then: ['Narration: Up by the refugee bulkhead, Reid goes pale as a slab of hot slag shears loose—missing two miners by inches!', '\pf[REID,panic]Reid: Ilana—CUT
+              THE BORE! Those aren''t empty galleries—there are kids on the lift deck right above us!', '\pf[ILANA,serious]Ilana: Structural tolerance holds for ninety
+              more seconds, Reid. Hold your post and stop shouting.', '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!']
         - {se: Earth4}
         - {wait: 12}
+        - 'Narration: A sound deeper than any drill rolls up from beneath the mountain—like an entire continent turning in its sleep.'
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.5)'}
-        - 'Narration: GROUDON rises out of the magma cauldron in blinding volcanic heat!'
+        - 'Narration: Molten crimson fissures split the vault floor! GROUDON rises out of the magma cauldron in blinding volcanic heat!'
         - {script: 'Prismfall::StageTableau.hide'}
-        - '\pf[ILANA,shocked]Ilana: ...That tremor isn''t our drill. Stand back—\PN!'
+        - '\pf[ILANA,shocked]Ilana: ...Impossible. Dr. Solis''s readings swore this caldera had been dormant for three centuries!'
+        - '\pf[ILANA,serious]Ilana: That tremor isn''t our drill. Stand back, \PN—we''re settling this before the vault drops!'
         - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
           then:
-          - '\pf[ILANA,angry]Ilana: ...Fine! Leave the Stone Plate—pull every unit out before the ceiling drops!'
+          - '\pf[ILANA,angry]Ilana: ...Enough! Abort extraction! Leave the Stone Plate—every unit up the north shaft before the ceiling goes!'
           - move:
               who: RB Ilana (Darkglass)
               route:
@@ -1871,15 +1934,20 @@ events:
               - {opacity: 0}
               wait: true
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid stares at Ilana''s retreating back, shaking with disgust.', '\pf[REID,angry]Reid: She didn''t even check if those miners made
-                it out... Never again.']
+            then: ['Narration: Reid stares at the empty tunnel where Ilana vanished, his fists shaking at his sides.', '\pf[REID,angry]Reid: She didn''t even look
+                up to see if those miners got clear... Not a single word.', '\pf[REID,sad]Reid: I bought her whole speech on the Ironway Bridge. Never again. Tell
+                Tessa I''m done.']
+          - 'Narration: Above the glowing chasm, Groudon roars—turning its blazing gaze straight onto you!'
           - {wait: 10}
           - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
             then:
-            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - 'Narration: With a deep, subterranean groan, Groudon sinks back into the cooling obsidian cauldron.'
+            - 'Narration: The blinding heat ebbs from the chamber walls as the fractured basalt settles into silence.'
             - if: Prismfall::Tallies.ruin?
-              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
-              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+              then: ['Narration: You pry the Stone Plate free from its steaming basalt cradle and drop it into your pack.', 'Narration: Above you, the empty lift
+                  cables swing in the dark.']
+              else: ['Narration: Bastian''s miners pour down the seam with iron jacks and wet-cloth lanterns, cheering as they brace the arch.', 'Narration: The Stone
+                  Plate rests intact in Cragholm''s keeping—beyond Orin''s reach.']
             - var: [RB_CH13_STEP, 3]
             - var: [STORY_CHAPTER, 14]
     trigger: touch
@@ -1907,11 +1975,14 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: You fire the mining bore into the Stone Plate cradle yourself! Ilana AND Bastian''s miners rush in together to stop you!'
-        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what''s under there!'
-        - '\pf[BASTIAN,angry]Bastian: Back off that drill, \PN!'
+        - 'Narration: You shove the mining bore''s throttle past the redline yourself, driving steel straight into the Stone Plate cradle!'
+        - 'Narration: Ilana and Bastian''s miners rush into the chamber from opposite tunnels—enemies forced onto the same side to stop you!'
+        - '\pf[ILANA,shocked]Ilana: Stop—you''re over-pressurizing the caldera shelf! Even Orin wouldn''t wake what sleeps beneath Darkglass!'
+        - '\pf[BASTIAN,angry]Bastian: Back off that throttle, \PN! You''ll drop the whole mountain on those refugees!'
+        - '\pf[ILANA,angry]Ilana: I won''t let a fanatic bury this entire seam! Out of my way!'
         - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
           then:
+          - '\pf[ILANA,shocked]Ilana: Tch—get the miners back up the shaft! The shelf is shearing!'
           - move:
               who: RB Ilana (Darkglass)
               route:
@@ -1922,31 +1993,40 @@ events:
           - {se: Earth4}
           - {wait: 12}
           - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.4)'}
+          - 'Narration: Obsidian splits wide! GROUDON erupts from the magma floor to defend the deep seam!'
           - {script: 'Prismfall::StageTableau.hide'}
           - {wait: 10}
           - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
             then:
-            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - 'Narration: With a deep, subterranean groan, Groudon sinks back into the cooling obsidian cauldron.'
+            - 'Narration: The blinding heat ebbs from the chamber walls as the fractured basalt settles into silence.'
             - if: Prismfall::Tallies.ruin?
-              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
-              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+              then: ['Narration: You pry the Stone Plate free from its steaming basalt cradle and drop it into your pack.', 'Narration: Above you, the empty lift
+                  cables swing in the dark.']
+              else: ['Narration: Bastian''s miners pour down the seam with iron jacks and wet-cloth lanterns, cheering as they brace the arch.', 'Narration: The Stone
+                  Plate rests intact in Cragholm''s keeping—beyond Orin''s reach.']
             - var: [RB_CH13_STEP, 3]
             - var: [STORY_CHAPTER, 14]
         else:
-        - 'Narration: Ilana stands above a roaring magma fissure as Directorate drills bite into the basalt cradle of the Stone Plate.'
+        - 'Narration: Air thick with sulfur and hot copper pours through Darkglass B1F as Directorate diamond-bores scream into the rock.'
+        - 'Narration: Ilana stands coolly above a glowing magma fissure, timing the drills biting around the Stone Plate''s basalt cradle.'
+        - '\pf[ILANA,neutral]Ilana: Right on schedule, \PN. Lucent''s glass barely cooled and you''re already climbing into the next shaft.'
+        - 'Ilana: Tell me honestly—do you think you''re saving Velmora, or only dragging out the winter?'
         - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-          then: ['Narration: Reid stands stiffly by the upper refugee bulkhead, horrified as falling slag nearly strikes two miners!', '\pf[REID,panic]Reid: Ilana—STOP
-              THE DRILL! The refugee lift gallery is right above that seam!', '\pf[ILANA,serious]Ilana: Hold your post, Reid. One more minute and the Stone Plate
-              is clear—']
+          then: ['Narration: Up by the refugee bulkhead, Reid goes pale as a slab of hot slag shears loose—missing two miners by inches!', '\pf[REID,panic]Reid: Ilana—CUT
+              THE BORE! Those aren''t empty galleries—there are kids on the lift deck right above us!', '\pf[ILANA,serious]Ilana: Structural tolerance holds for ninety
+              more seconds, Reid. Hold your post and stop shouting.', '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!']
         - {se: Earth4}
         - {wait: 12}
+        - 'Narration: A sound deeper than any drill rolls up from beneath the mountain—like an entire continent turning in its sleep.'
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch13_groudon", 2.5)'}
-        - 'Narration: GROUDON rises out of the magma cauldron in blinding volcanic heat!'
+        - 'Narration: Molten crimson fissures split the vault floor! GROUDON rises out of the magma cauldron in blinding volcanic heat!'
         - {script: 'Prismfall::StageTableau.hide'}
-        - '\pf[ILANA,shocked]Ilana: ...That tremor isn''t our drill. Stand back—\PN!'
+        - '\pf[ILANA,shocked]Ilana: ...Impossible. Dr. Solis''s readings swore this caldera had been dormant for three centuries!'
+        - '\pf[ILANA,serious]Ilana: That tremor isn''t our drill. Stand back, \PN—we''re settling this before the vault drops!'
         - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:FIXER_ILANA, "Ilana", 2)
           then:
-          - '\pf[ILANA,angry]Ilana: ...Fine! Leave the Stone Plate—pull every unit out before the ceiling drops!'
+          - '\pf[ILANA,angry]Ilana: ...Enough! Abort extraction! Leave the Stone Plate—every unit up the north shaft before the ceiling goes!'
           - move:
               who: RB Ilana (Darkglass)
               route:
@@ -1955,15 +2035,20 @@ events:
               - {opacity: 0}
               wait: true
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid stares at Ilana''s retreating back, shaking with disgust.', '\pf[REID,angry]Reid: She didn''t even check if those miners made
-                it out... Never again.']
+            then: ['Narration: Reid stares at the empty tunnel where Ilana vanished, his fists shaking at his sides.', '\pf[REID,angry]Reid: She didn''t even look
+                up to see if those miners got clear... Not a single word.', '\pf[REID,sad]Reid: I bought her whole speech on the Ironway Bridge. Never again. Tell
+                Tessa I''m done.']
+          - 'Narration: Above the glowing chasm, Groudon roars—turning its blazing gaze straight onto you!'
           - {wait: 10}
           - if: Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)
             then:
-            - 'Narration: Groudon subsides into the cooling obsidian deep.'
+            - 'Narration: With a deep, subterranean groan, Groudon sinks back into the cooling obsidian cauldron.'
+            - 'Narration: The blinding heat ebbs from the chamber walls as the fractured basalt settles into silence.'
             - if: Prismfall::Tallies.ruin?
-              then: ['Narration: You tear the Stone Plate free of its basalt cradle and into your own pack.']
-              else: ['Narration: Bastian''s miners rush down the seam to shore up the Stone Plate—safe in Cragholm''s keeping.']
+              then: ['Narration: You pry the Stone Plate free from its steaming basalt cradle and drop it into your pack.', 'Narration: Above you, the empty lift
+                  cables swing in the dark.']
+              else: ['Narration: Bastian''s miners pour down the seam with iron jacks and wet-cloth lanterns, cheering as they brace the arch.', 'Narration: The Stone
+                  Plate rests intact in Cragholm''s keeping—beyond Orin''s reach.']
             - var: [RB_CH13_STEP, 3]
             - var: [STORY_CHAPTER, 14]
     trigger: touch
@@ -1987,7 +2072,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/DONDOZO}
-    - Something enormous fills the flooded chamber. A Dondozo opens one eye—and its jaw.
+    - The flooded gallery ripples like a harbour—an enormous Dondozo surfaces and opens one colossal eye.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_DARKGLASS_DONDOZO))'

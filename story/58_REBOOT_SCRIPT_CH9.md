@@ -12,69 +12,117 @@
 
 ### EV "RB Mandate Proclamation & Arcade Rotom Call" (Autorun on arrival · `RB_CH9_STEP == 0` → `1` · Scene 9.1)
 ```
-(SE: phone_ring — Your Pokégear buzzes with a crackling neon jingle; Rook's Arcade Rotom pops onto the screen!)
+(SE: Phone, Cries/ROTOM — Your Pokégear buzzes with a crackling neon jingle; Rook's Arcade Rotom hijacks the mic!)
+[portrait: ROOK, panic]
+[name: Rook] Hey—get off the mic, little gremlin! \PN, can you hear me through the static?!
 [portrait: ROOK, serious]
-[name: Rook] \PN—keep moving! Orin just pushed an Emergency Containment Mandate through the Festival Council!
+[name: Rook] Keep moving—don't stop to catch your breath! Orin just rammed an Emergency Mandate through the Council!
 [portrait: ROOK, angry]
-[name: Rook] Directorate troops walked straight into Briarwick this morning and boxed up Tamsin's Insect Plate!
-[name: Rook] Commander Hollis is already marching into Verdance for the Meadow Plate—and Roman's riding flank!
+[name: Rook] Called a dawn quorum while half the outer delegates were still on the sleepers. Didn't even let them vote!
+[name: Rook] Directorate troops walked straight into Briarwick at sunrise and crated up Tamsin's Insect Plate.
+[portrait: ROOK, sad]
+[name: Rook] Didn't even break a lock—just handed Tamsin a stamped receipt and called it protective custody.
+[portrait: ROOK, serious]
+[name: Rook] Worse: Commander Hollis is already crossing the Root Road into Verdance for the Meadow Plate!
+[name: Rook] And get this—Roman's riding flank on his east column. I don't think he's there for the scenery.
 [portrait: ROOK, happy]
-[name: Rook] Oh—and I beamed the Rotom Catalog over your signal! My Arcade buddy wants to help out!
+[name: Rook] Oh—before my Arcade buddy hijacks the speaker again, I beamed the Rotom Catalog over your signal!
+[name: Rook] That third plasma gremlin from Lumen kept pinging your Pokédex. Figure you need the backup more than my tills!
 (RECEIVE KEY ITEM: `:ROTOMCATALOG`.)
+[portrait: ROOK, serious]
+[name: Rook] Give Hollis hell for me, \PN. And tell Juno Lumen's keeping a lantern lit for Verdance.
+[portrait: TESSA, angry]
+[name: Tessa] Tamsin didn't even get a warning... Orin's done pretending the Festival Council is a partnership.
 [portrait: TESSA, serious]
-[name: Tessa] Briarwick's Insect Plate is gone... and Juno's holding Verdance right now! Let's run!
+[name: Tessa] Juno just stepped into Verdance's mantle, and Hollis is already on her bridge. No detours—let's run!
 (SET `RB_CH9_STEP = 1`.)
 ```
 
 ---
 
-## Map 280 — Verdance - Market Terraces (Bridge Warden `[45, 48]` · Gate Serjeant `[73, 11]` · Cathedral `[16, 25]`)
+## Map 280 — Verdance - Market Terraces (Bridge Warden `[46, 48]` · Gate Serjeant `[73, 11]` · Cathedral `[16, 25]`)
 
 ### EV "RB Two-Front Siege Choice" (Touch `[44..47, 50]` · `RB_CH9_STEP == 1` → `2` · Scene 9.2 · Action & Consequence)
 ```
-(Verdance's bells clang across the terraces. Juno sprints onto the central bridge at [45, 48] beside her Tsareena.)
+(Verdance's bells clang across the terraces. Juno plants her boots squarely on the central bridge facing Commander Hollis and Roman.)
 [portrait: JUNO, angry]
-[name: Juno] \PN! Hollis split his column—HE'S pushing into the Rootdeep vault for our Meadow Plate!
+[name: Juno] Not one step further across this bridge, Hollis! Verdance doesn't sign its roots over to a clipboard!
+[portrait: HOLLIS, neutral]
+[name: Commander Hollis] Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.
+[portrait: HOLLIS, deadpan]
+[name: Commander Hollis] My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.
+[portrait: ROMAN, smug]
+[name: Roman] Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?
 [portrait: JUNO, panic]
-[name: Juno] And Roman's leading the Directorate vanguard right against the east Market Gates at [73, 11]!
+[name: Juno] \PN! Hollis split his column on purpose—he's pushing into the Rootdeep vault for our Meadow Plate!
+[portrait: JUNO, angry]
+[name: Juno] And Roman's leading the Directorate vanguard straight against the east Market Gates!
 [portrait: JUNO, serious]
-[name: Juno] I can hold one front, you take the other—which one are you holding?!
-(If Plates Lost Ledger == 7, display `WARNING: Letting Hollis take the Meadow Plate will give Orin 8 Plates and trigger Premature Crucible Ignition at the end of Act IV!`)
+[name: Juno] I can hold one front with Tsareena, you hold the other. Call your line—and don't look back!
 
-> Hold the Rootdeep Vault against Commander Hollis (`:vault` · Meadow Plate SAVED · Verdance gates take damage)
+> Hold the Rootdeep Vault against Hollis (`:vault` · Meadow Plate SAVED · Verdance gates take damage)
 > Hold the Market Gates against Roman (`:gates` · Verdance spared · Hollis takes the Meadow Plate)
 
 --- IF :vault ---
-(You rush south back to Rootdeep `[34, 24]` where Commander Hollis stands before the mossy Meadow Plate vault.)
+[portrait: JUNO, serious]
+[name: Juno] Then the Market Gates are mine! Hold the roots, \PN—don't let him set one boot on that stone!
+[portrait: ROMAN, smug]
+[name: Roman] Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.
 [portrait: HOLLIS, neutral]
-[name: Commander Hollis] Stand aside, \PN. Under Emergency Mandate Four, this Plate transfers to Crownhaven custody.
+[name: Commander Hollis] Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.
 [portrait: HOLLIS, serious]
-[name: Commander Hollis] ...Very well. Show me what eight badges look like.
+[name: Commander Hollis] Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.
+[name: Commander Hollis] I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.
+[portrait: HOLLIS, deadpan]
+[name: Commander Hollis] ...Very well. Let us see what eight badges look like against a standing column.
 
-BATTLE: [:COMMANDER_HOLLIS, "Hollis", 1] — Field: :FOREST · 6 mons at Lv 57–60 (Braviary 57, Arcanine 57, Magnezone 58, Empoleon 58, Aggron 59, Metagross 60; canLose = false)
+BATTLE: [:COMMANDER_HOLLIS, "Hollis", 1] — Field: :MEADOW · 6 mons at Lv 57–60 (canLose = false)
 
 [portrait: HOLLIS, deadpan]
-[name: Commander Hollis] Impressive discipline. Mandate units—withdraw from the vault. We do not waste lives on a stalemate.
-(Hollis salutes crisply and withdraws. Juno arrives breathless—smoke rises faintly from the east gate.)
+[name: Commander Hollis] Impressive discipline. Four minutes past schedule, and your line still hasn't buckled.
+[portrait: HOLLIS, neutral]
+[name: Commander Hollis] Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.
+[name: Commander Hollis] Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.
+(Hollis salutes crisply and withdraws. Juno arrives soot-streaked from the east gate.)
 [portrait: JUNO, sad]
-[name: Juno] The east gate stonework took a beating from Roman's squad, \PN... but the Meadow Plate is SAFE!
+[name: Juno] Hah... you actually pushed him back! Sorry—I'm covered in gate soot.
+[portrait: JUNO, angry]
+[name: Juno] Roman's squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...
+[portrait: JUNO, happy]
+[name: Juno] ...but the Meadow Plate is STILL rooted in Verdance's earth! You held the vault, \PN!
+[portrait: JUNO, serious]
+[name: Juno] No tears, no favours. I'm Verdance's Warden now—meet me inside Verdance Gym and earn Badge Nine cleanly!
 
 --- IF :gates ---
-(You sprint to Market Gates `[73, 11]` where Roman waits in front of Mandate lines.)
+[portrait: JUNO, serious]
+[name: Juno] Keep Roman off the market stalls, \PN! I'm diving south to the Rootdeep—he's NOT getting our Plate!
+[portrait: HOLLIS, neutral]
+[name: Commander Hollis] Predictable. Proceed to the Rootdeep vault—maintain formation.
 [portrait: ROMAN, smug]
-[name: Roman] Look who chose the crowd over the stone. Fine by me—let's see if you learned anything since Duneholt!
+[name: Roman] Look who sprinted straight for the crowd over the stone. Eight badges and you still can't help yourself.
+[portrait: ROMAN, deadpan]
+[name: Roman] Relax—I'm not wearing Orin's badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.
+[portrait: ROMAN, serious]
+[name: Roman] You want to play hero for the fruit stalls, \PN? Fine. Show me you're more than speeches!
 
-BATTLE: [:RIVAL_ROMAN, "Roman", 2] — Field: :CITY · 6 mons at Lv 58–60 (Weavile 58, Electivire 58, Gliscor 59, Drapion 59, Magmortar 59, Bisharp 60; canLose = false)
+BATTLE: [:RIVAL_ROMAN, "Roman", 2] — Field: :CITY · 6 mons at Lv 58–60 (canLose = false)
 
+[portrait: ROMAN, shocked]
+[name: Roman] ...Tch. Alright—that switch-in was actually sharp.
 [portrait: ROMAN, angry]
-[name: Roman] Tch! Fine—the gate's yours! Hold your breath and look toward the Rootdeep!
-(Distant horn sounds from the Rootdeep—a Directorate cargo skiff lifts through the canopy carrying the Meadow Plate.)
+[name: Roman] Fine, fine—the gate's yours! Vanguard, fall back—nobody's touching their precious lanterns.
+[portrait: ROMAN, smug]
+[name: Roman] Catch your breath and listen toward the Rootdeep, hero. Hollis doesn't miss appointments.
+(Roman withdraws as a distant cargo horn sounds from the Rootdeep canopy.)
 [portrait: JUNO, sad]
-[name: Juno] Not a single civilian hurt at the gates, \PN... but Hollis got past me to the Meadow Plate.
+[name: Juno] \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.
+[portrait: JUNO, angry]
+[name: Juno] I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.
+[portrait: JUNO, serious]
+[name: Juno] It burns, \PN. It really burns. But Verdance didn't fold today, and neither am I.
+[name: Juno] I'm Verdance's Warden now—not the nervous kid from Saltmere. Meet me inside Verdance Gym for Badge Nine!
 --- END ---
 
-[portrait: JUNO, serious]
-[name: Juno] Either way, I'm Verdance's Warden now. Meet me inside Verdance Gym (`293`)—earn Badge Nine cleanly!
 (SET `RB_CH9_STEP = 2`. Verdance Gym 9 opens.)
 ```
 

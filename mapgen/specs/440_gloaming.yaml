@@ -904,62 +904,113 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Celestine looks at the Plates on your belt, then turns her back on you without a single word.'
+        - 'Narration: The luminous petals stop drifting as you step beneath the Great Tree.'
+        - 'Narration: Celestine looks once at the stolen Plates humming cold on your belt—no fairytale wit, no welcome.'
+        - 'Narration: She closes her eyes in quiet sorrow, then turns her back on you without a single word.'
         - var: [RB_CH17_STEP, 1]
         else:
         - if: '!pfm?(:rb_ch17_proof_seen)'
           then:
-          - 'Narration: Luminous petals drift beneath the Great Tree where Warden Celestine waits calmly beside the untouched Pixie Plate.'
-          - '\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, \PN. The Blindwater carried news of Underveil before your boat even docked.'
-          - '\pf[CELESTINE,neutral]Celestine: Saltmere''s quieted Tide Stone. Juno''s wild moss on Wormwood Lea. Look at the roots beneath this tree.'
-          - '\pf[CELESTINE,neutral]Celestine: The Pixie Plate has been resting quieter every year for a century—and our forest didn''t wither. It learned to breathe
-            on its own.'
-          - '\pf[CELESTINE,serious]Celestine: Director Orin believes Velmora must be chained to permanent miracles or die. He is wrong.'
-          - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations—never breaking overnight.'
+          - 'Narration: Luminous petals drift beneath the Great Tree where Warden Celestine waits beside the untouched Pixie Plate.'
+          - '\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, \PN. The Blindwater carried news of Underveil before your boat even tied up.'
+          - '\pf[CELESTINE,neutral]Celestine: I do hope you''ll forgive the noise. Crownhaven sent a very loud clerk to collect our roots.'
+          - 'Directorate Officer: Halt! By Emergency Mandate Sub-Clause 14-B, this tree''s Pixie Plate is hereby requisitioned!'
+          - 'Directorate Officer: Step aside, barefoot woman, or my three-squad checkpoint will be forced to cite you for—'
+          - if: Prismfall::Tallies.tessa_splits?
+            then:
+            - '\pf[MILA,deadpan]Mila: Twelve pages of fine print, and he still forgot to wipe his boots on the moss.'
+            - '\pf[CELESTINE,happy]Celestine: Oh, how terribly thorough. Tell me, Miss Mila—do you prefer the front row, or the speech?'
+            - '\pf[MILA,smug]Mila: Front row. You handle the paperwork.'
+            - 'Narration: Celestine and Mila share one calm, wordless glance beneath the drifting petals.'
+            - {se: Anim/Psychic}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - 'Narration: One chime of moonlight, one brisk Frostwick sweep—and three troopers sit politely in a daisy ring.'
+            - 'Directorate Officer: M-my laminated warrant! My brass whistle! We didn''t even finish paragraph two!'
+            - '\pf[CELESTINE,happy]Celestine: Not a single tassel creased, Captain. Do mind the roots on your walk back to the dock.'
+            - '\pf[MILA,deadpan]Mila: Snow-sleds have better brakes than those guys. Sorry for interrupting your tea, Warden.'
+            - '\pf[CELESTINE,happy]Celestine: Never apologize for tidy housework, dear. Now—come look beneath the Great Tree with me.'
+            else:
+            - '\pf[TESSA,deadpan]Tessa: Sub-Clause 14-B. Look at that—he even brought a brass clipboard into a fairy wood.'
+            - '\pf[CELESTINE,happy]Celestine: Oh, how terribly thorough. Tell me, Miss Tessa—do you prefer the left flank, or the speech?'
+            - '\pf[TESSA,smug]Tessa: Left flank. You handle the clipboard.'
+            - 'Narration: Celestine and Tessa share one serene, unhurried glance beneath the silver boughs.'
+            - {se: Anim/Psychic}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - 'Narration: One bell-chime of moonlight, one crisp gale—and three Directorate troopers sit neatly in the clover.'
+            - 'Directorate Officer: M-my regulation warrant! My brass whistle! We didn''t even finish paragraph two!'
+            - '\pf[CELESTINE,happy]Celestine: Not a single ribbon mussed, Captain. Do mind the moss on your walk back to the ferry.'
+            - '\pf[TESSA,smug]Tessa: And tell Orin Gloaming''s paperwork is filed under ''no''.'
+            - '\pf[CELESTINE,happy]Celestine: What splendid company you keep, \PN. Now—before the mist brings someone with sharper manners...'
+          - '\pf[CELESTINE,neutral]Celestine: Saltmere''s quieted Tide Stone. Juno''s wild moss on Wormwood Lea. Now look at the roots at our feet.'
+          - '\pf[CELESTINE,neutral]Celestine: Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered.'
+          - '\pf[CELESTINE,happy]Celestine: Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own.'
+          - '\pf[CELESTINE,serious]Celestine: Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong.'
+          - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations.'
+          - '\pf[CELESTINE,neutral]Celestine: Nothing breaks overnight. Only cages break when they''re pulled too tight.'
           - {script: 'pfm_set(:rb_ch17_proof_seen)'}
         - {se: Anim/HyperBeam}
         - {wait: 12}
+        - 'Narration: A razor arc of white light shears cleanly through the drifting petals—stopping an inch from the roots.'
         - move:
             who: RB Ilana (Great Tree)
             route:
             - {opacity: 255}
             wait: true
-        - '\pf[ILANA,serious]Ilana: Touching botany lesson, Warden. Step away from the Pixie Plate—Director Orin requires the outer pair before dusk.'
+        - '\pf[ILANA,serious]Ilana: Lovely bedtime story, Warden. Tell it to a mountain town when the winter lamps flicker out.'
+        - '\pf[CELESTINE,deadpan]Celestine: Ah. Now *here* is a guest who remembers to knock—even if she uses a beam to do it.'
+        - '\pf[ILANA,serious]Ilana: Step away from the Pixie Plate, Celestine. Director Orin requires the outer pair before dusk.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
-          then: ['Narration: Reid leaps between Celestine and Ilana, Mega-band gleaming on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s vault, Ilana?! Six-nothing,
-              right? Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You''ve grown, Reid. Show me!']
+          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s
+              vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!', '\pf[REID,serious]Reid: You told me standing in a doorway wasn''t enough.
+              Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing blindly through doorways, Reid. Show me what you built!']
           else:
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid steps out beside Ilana—then turns his Stoutland squarely between Ilana and Celestine!', '\pf[ILANA,shocked]Ilana: Reid?! Stand
-                down—that''s an order!', '\pf[REID,angry]Reid: I watched you nearly drop a roof on Cragholm''s refugees, Ilana! I''m done taking orders!', '\pf[REID,serious]Reid:
-                \PN—let''s end this together!']
-            else: ['Narration: Mila steps up beside you instead.', '\pf[MILA,serious]Mila: Heard Reid tore straight to Crownhaven alone with eighteen badges—he won''t
-                talk to anyone.', '\pf[MILA,angry]Mila: That''s fine—YOU and ME are taking Ilana right here!']
+            then: ['Narration: Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!', '\pf[ILANA,shocked]Ilana:
+                Reid?! Stand down—that is a direct order!', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s refugees, Ilana! I''m done
+                taking orders!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the lecture for after we beat her.', '\pf[REID,serious]Reid:
+                Right now, let''s end this together!']
+            else: ['Narration: Mila plants her boots firmly beside you, scarf snapping in the moonlit wind.', '\pf[MILA,serious]Mila: Heard Reid tore straight toward
+                Crownhaven alone—eighteen badges and wouldn''t look anyone in the eye.', '\pf[MILA,angry]Mila: Fine by me! He can brood all the way to the gates—YOU
+                and ME are taking Ilana right here!', '\pf[ILANA,neutral]Ilana: Frostwick''s stubborn streak, right to the last mile. Come on, then.']
         - {script: 'setBattleRule("field", :FAIRY_TALE)'}
         - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
           then:
           - if: Prismfall::Reboot.partner_battle([:RIVAL_REID, "Reid", 5], :FIXER_ILANA, "Ilana", 3)
             then:
-            - '\pf[ILANA,sad]Ilana: ...Even with everything we prepared, you kept standing up.'
-            - '\pf[ILANA,neutral]Ilana: Keep your Pixie Plate. If you reach Crownhaven, tell Orin I held the line as long as I could.'
+            - '\pf[ILANA,sad]Ilana: ...Sixteen badges, seventeen—even with everything we prepared, you kept standing back up.'
+            - '\pf[ILANA,neutral]Ilana: I watched you step off that ferry in Ferrow''s Landing like any other kid with scuffed boots.'
+            - '\pf[ILANA,serious]Ilana: Keep your Pixie Plate. If you reach Crownhaven''s floor, tell Orin I held every line he drew.'
+            - '\pf[ILANA,sad]Ilana: ...Until you walked straight over them.'
             - move:
                 who: RB Ilana (Great Tree)
                 route:
                 - {opacity: 0}
                 wait: true
-            - 'Narration: Ilana withdraws quietly into the mist. Gloaming Gym is open—Warden Celestine is waiting.'
+            - 'Narration: Ilana slips quietly back into the silver mist, leaving the Great Tree''s clearing undisturbed.'
+            - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
             - var: [RB_CH17_STEP, 1]
           else:
           - if: Prismfall::Reboot.partner_battle([:RIVAL_MILA, "Mila", 3], :FIXER_ILANA, "Ilana", 3)
             then:
-            - '\pf[ILANA,sad]Ilana: ...Even with everything we prepared, you kept standing up.'
-            - '\pf[ILANA,neutral]Ilana: Keep your Pixie Plate. If you reach Crownhaven, tell Orin I held the line as long as I could.'
+            - '\pf[ILANA,sad]Ilana: ...Sixteen badges, seventeen—even with everything we prepared, you kept standing back up.'
+            - '\pf[ILANA,neutral]Ilana: I watched you step off that ferry in Ferrow''s Landing like any other kid with scuffed boots.'
+            - '\pf[ILANA,serious]Ilana: Keep your Pixie Plate. If you reach Crownhaven''s floor, tell Orin I held every line he drew.'
+            - '\pf[ILANA,sad]Ilana: ...Until you walked straight over them.'
             - move:
                 who: RB Ilana (Great Tree)
                 route:
                 - {opacity: 0}
                 wait: true
-            - 'Narration: Ilana withdraws quietly into the mist. Gloaming Gym is open—Warden Celestine is waiting.'
+            - 'Narration: Ilana slips quietly back into the silver mist, leaving the Great Tree''s clearing undisturbed.'
+            - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
             - var: [RB_CH17_STEP, 1]
     trigger: action
     move: fixed
@@ -1005,62 +1056,113 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Celestine looks at the Plates on your belt, then turns her back on you without a single word.'
+        - 'Narration: The luminous petals stop drifting as you step beneath the Great Tree.'
+        - 'Narration: Celestine looks once at the stolen Plates humming cold on your belt—no fairytale wit, no welcome.'
+        - 'Narration: She closes her eyes in quiet sorrow, then turns her back on you without a single word.'
         - var: [RB_CH17_STEP, 1]
         else:
         - if: '!pfm?(:rb_ch17_proof_seen)'
           then:
-          - 'Narration: Luminous petals drift beneath the Great Tree where Warden Celestine waits calmly beside the untouched Pixie Plate.'
-          - '\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, \PN. The Blindwater carried news of Underveil before your boat even docked.'
-          - '\pf[CELESTINE,neutral]Celestine: Saltmere''s quieted Tide Stone. Juno''s wild moss on Wormwood Lea. Look at the roots beneath this tree.'
-          - '\pf[CELESTINE,neutral]Celestine: The Pixie Plate has been resting quieter every year for a century—and our forest didn''t wither. It learned to breathe
-            on its own.'
-          - '\pf[CELESTINE,serious]Celestine: Director Orin believes Velmora must be chained to permanent miracles or die. He is wrong.'
-          - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations—never breaking overnight.'
+          - 'Narration: Luminous petals drift beneath the Great Tree where Warden Celestine waits beside the untouched Pixie Plate.'
+          - '\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, \PN. The Blindwater carried news of Underveil before your boat even tied up.'
+          - '\pf[CELESTINE,neutral]Celestine: I do hope you''ll forgive the noise. Crownhaven sent a very loud clerk to collect our roots.'
+          - 'Directorate Officer: Halt! By Emergency Mandate Sub-Clause 14-B, this tree''s Pixie Plate is hereby requisitioned!'
+          - 'Directorate Officer: Step aside, barefoot woman, or my three-squad checkpoint will be forced to cite you for—'
+          - if: Prismfall::Tallies.tessa_splits?
+            then:
+            - '\pf[MILA,deadpan]Mila: Twelve pages of fine print, and he still forgot to wipe his boots on the moss.'
+            - '\pf[CELESTINE,happy]Celestine: Oh, how terribly thorough. Tell me, Miss Mila—do you prefer the front row, or the speech?'
+            - '\pf[MILA,smug]Mila: Front row. You handle the paperwork.'
+            - 'Narration: Celestine and Mila share one calm, wordless glance beneath the drifting petals.'
+            - {se: Anim/Psychic}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - 'Narration: One chime of moonlight, one brisk Frostwick sweep—and three troopers sit politely in a daisy ring.'
+            - 'Directorate Officer: M-my laminated warrant! My brass whistle! We didn''t even finish paragraph two!'
+            - '\pf[CELESTINE,happy]Celestine: Not a single tassel creased, Captain. Do mind the roots on your walk back to the dock.'
+            - '\pf[MILA,deadpan]Mila: Snow-sleds have better brakes than those guys. Sorry for interrupting your tea, Warden.'
+            - '\pf[CELESTINE,happy]Celestine: Never apologize for tidy housework, dear. Now—come look beneath the Great Tree with me.'
+            else:
+            - '\pf[TESSA,deadpan]Tessa: Sub-Clause 14-B. Look at that—he even brought a brass clipboard into a fairy wood.'
+            - '\pf[CELESTINE,happy]Celestine: Oh, how terribly thorough. Tell me, Miss Tessa—do you prefer the left flank, or the speech?'
+            - '\pf[TESSA,smug]Tessa: Left flank. You handle the clipboard.'
+            - 'Narration: Celestine and Tessa share one serene, unhurried glance beneath the silver boughs.'
+            - {se: Anim/Psychic}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - 'Narration: One bell-chime of moonlight, one crisp gale—and three Directorate troopers sit neatly in the clover.'
+            - 'Directorate Officer: M-my regulation warrant! My brass whistle! We didn''t even finish paragraph two!'
+            - '\pf[CELESTINE,happy]Celestine: Not a single ribbon mussed, Captain. Do mind the moss on your walk back to the ferry.'
+            - '\pf[TESSA,smug]Tessa: And tell Orin Gloaming''s paperwork is filed under ''no''.'
+            - '\pf[CELESTINE,happy]Celestine: What splendid company you keep, \PN. Now—before the mist brings someone with sharper manners...'
+          - '\pf[CELESTINE,neutral]Celestine: Saltmere''s quieted Tide Stone. Juno''s wild moss on Wormwood Lea. Now look at the roots at our feet.'
+          - '\pf[CELESTINE,neutral]Celestine: Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered.'
+          - '\pf[CELESTINE,happy]Celestine: Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own.'
+          - '\pf[CELESTINE,serious]Celestine: Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong.'
+          - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations.'
+          - '\pf[CELESTINE,neutral]Celestine: Nothing breaks overnight. Only cages break when they''re pulled too tight.'
           - {script: 'pfm_set(:rb_ch17_proof_seen)'}
         - {se: Anim/HyperBeam}
         - {wait: 12}
+        - 'Narration: A razor arc of white light shears cleanly through the drifting petals—stopping an inch from the roots.'
         - move:
             who: RB Ilana (Great Tree)
             route:
             - {opacity: 255}
             wait: true
-        - '\pf[ILANA,serious]Ilana: Touching botany lesson, Warden. Step away from the Pixie Plate—Director Orin requires the outer pair before dusk.'
+        - '\pf[ILANA,serious]Ilana: Lovely bedtime story, Warden. Tell it to a mountain town when the winter lamps flicker out.'
+        - '\pf[CELESTINE,deadpan]Celestine: Ah. Now *here* is a guest who remembers to knock—even if she uses a beam to do it.'
+        - '\pf[ILANA,serious]Ilana: Step away from the Pixie Plate, Celestine. Director Orin requires the outer pair before dusk.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
-          then: ['Narration: Reid leaps between Celestine and Ilana, Mega-band gleaming on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s vault, Ilana?! Six-nothing,
-              right? Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You''ve grown, Reid. Show me!']
+          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s
+              vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!', '\pf[REID,serious]Reid: You told me standing in a doorway wasn''t enough.
+              Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing blindly through doorways, Reid. Show me what you built!']
           else:
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid steps out beside Ilana—then turns his Stoutland squarely between Ilana and Celestine!', '\pf[ILANA,shocked]Ilana: Reid?! Stand
-                down—that''s an order!', '\pf[REID,angry]Reid: I watched you nearly drop a roof on Cragholm''s refugees, Ilana! I''m done taking orders!', '\pf[REID,serious]Reid:
-                \PN—let''s end this together!']
-            else: ['Narration: Mila steps up beside you instead.', '\pf[MILA,serious]Mila: Heard Reid tore straight to Crownhaven alone with eighteen badges—he won''t
-                talk to anyone.', '\pf[MILA,angry]Mila: That''s fine—YOU and ME are taking Ilana right here!']
+            then: ['Narration: Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!', '\pf[ILANA,shocked]Ilana:
+                Reid?! Stand down—that is a direct order!', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s refugees, Ilana! I''m done
+                taking orders!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the lecture for after we beat her.', '\pf[REID,serious]Reid:
+                Right now, let''s end this together!']
+            else: ['Narration: Mila plants her boots firmly beside you, scarf snapping in the moonlit wind.', '\pf[MILA,serious]Mila: Heard Reid tore straight toward
+                Crownhaven alone—eighteen badges and wouldn''t look anyone in the eye.', '\pf[MILA,angry]Mila: Fine by me! He can brood all the way to the gates—YOU
+                and ME are taking Ilana right here!', '\pf[ILANA,neutral]Ilana: Frostwick''s stubborn streak, right to the last mile. Come on, then.']
         - {script: 'setBattleRule("field", :FAIRY_TALE)'}
         - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
           then:
           - if: Prismfall::Reboot.partner_battle([:RIVAL_REID, "Reid", 5], :FIXER_ILANA, "Ilana", 3)
             then:
-            - '\pf[ILANA,sad]Ilana: ...Even with everything we prepared, you kept standing up.'
-            - '\pf[ILANA,neutral]Ilana: Keep your Pixie Plate. If you reach Crownhaven, tell Orin I held the line as long as I could.'
+            - '\pf[ILANA,sad]Ilana: ...Sixteen badges, seventeen—even with everything we prepared, you kept standing back up.'
+            - '\pf[ILANA,neutral]Ilana: I watched you step off that ferry in Ferrow''s Landing like any other kid with scuffed boots.'
+            - '\pf[ILANA,serious]Ilana: Keep your Pixie Plate. If you reach Crownhaven''s floor, tell Orin I held every line he drew.'
+            - '\pf[ILANA,sad]Ilana: ...Until you walked straight over them.'
             - move:
                 who: RB Ilana (Great Tree)
                 route:
                 - {opacity: 0}
                 wait: true
-            - 'Narration: Ilana withdraws quietly into the mist. Gloaming Gym is open—Warden Celestine is waiting.'
+            - 'Narration: Ilana slips quietly back into the silver mist, leaving the Great Tree''s clearing undisturbed.'
+            - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
             - var: [RB_CH17_STEP, 1]
           else:
           - if: Prismfall::Reboot.partner_battle([:RIVAL_MILA, "Mila", 3], :FIXER_ILANA, "Ilana", 3)
             then:
-            - '\pf[ILANA,sad]Ilana: ...Even with everything we prepared, you kept standing up.'
-            - '\pf[ILANA,neutral]Ilana: Keep your Pixie Plate. If you reach Crownhaven, tell Orin I held the line as long as I could.'
+            - '\pf[ILANA,sad]Ilana: ...Sixteen badges, seventeen—even with everything we prepared, you kept standing back up.'
+            - '\pf[ILANA,neutral]Ilana: I watched you step off that ferry in Ferrow''s Landing like any other kid with scuffed boots.'
+            - '\pf[ILANA,serious]Ilana: Keep your Pixie Plate. If you reach Crownhaven''s floor, tell Orin I held every line he drew.'
+            - '\pf[ILANA,sad]Ilana: ...Until you walked straight over them.'
             - move:
                 who: RB Ilana (Great Tree)
                 route:
                 - {opacity: 0}
                 wait: true
-            - 'Narration: Ilana withdraws quietly into the mist. Gloaming Gym is open—Warden Celestine is waiting.'
+            - 'Narration: Ilana slips quietly back into the silver mist, leaving the Great Tree''s clearing undisturbed.'
+            - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
             - var: [RB_CH17_STEP, 1]
     trigger: touch
     move: fixed
@@ -1087,62 +1189,113 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Celestine looks at the Plates on your belt, then turns her back on you without a single word.'
+        - 'Narration: The luminous petals stop drifting as you step beneath the Great Tree.'
+        - 'Narration: Celestine looks once at the stolen Plates humming cold on your belt—no fairytale wit, no welcome.'
+        - 'Narration: She closes her eyes in quiet sorrow, then turns her back on you without a single word.'
         - var: [RB_CH17_STEP, 1]
         else:
         - if: '!pfm?(:rb_ch17_proof_seen)'
           then:
-          - 'Narration: Luminous petals drift beneath the Great Tree where Warden Celestine waits calmly beside the untouched Pixie Plate.'
-          - '\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, \PN. The Blindwater carried news of Underveil before your boat even docked.'
-          - '\pf[CELESTINE,neutral]Celestine: Saltmere''s quieted Tide Stone. Juno''s wild moss on Wormwood Lea. Look at the roots beneath this tree.'
-          - '\pf[CELESTINE,neutral]Celestine: The Pixie Plate has been resting quieter every year for a century—and our forest didn''t wither. It learned to breathe
-            on its own.'
-          - '\pf[CELESTINE,serious]Celestine: Director Orin believes Velmora must be chained to permanent miracles or die. He is wrong.'
-          - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations—never breaking overnight.'
+          - 'Narration: Luminous petals drift beneath the Great Tree where Warden Celestine waits beside the untouched Pixie Plate.'
+          - '\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, \PN. The Blindwater carried news of Underveil before your boat even tied up.'
+          - '\pf[CELESTINE,neutral]Celestine: I do hope you''ll forgive the noise. Crownhaven sent a very loud clerk to collect our roots.'
+          - 'Directorate Officer: Halt! By Emergency Mandate Sub-Clause 14-B, this tree''s Pixie Plate is hereby requisitioned!'
+          - 'Directorate Officer: Step aside, barefoot woman, or my three-squad checkpoint will be forced to cite you for—'
+          - if: Prismfall::Tallies.tessa_splits?
+            then:
+            - '\pf[MILA,deadpan]Mila: Twelve pages of fine print, and he still forgot to wipe his boots on the moss.'
+            - '\pf[CELESTINE,happy]Celestine: Oh, how terribly thorough. Tell me, Miss Mila—do you prefer the front row, or the speech?'
+            - '\pf[MILA,smug]Mila: Front row. You handle the paperwork.'
+            - 'Narration: Celestine and Mila share one calm, wordless glance beneath the drifting petals.'
+            - {se: Anim/Psychic}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - 'Narration: One chime of moonlight, one brisk Frostwick sweep—and three troopers sit politely in a daisy ring.'
+            - 'Directorate Officer: M-my laminated warrant! My brass whistle! We didn''t even finish paragraph two!'
+            - '\pf[CELESTINE,happy]Celestine: Not a single tassel creased, Captain. Do mind the roots on your walk back to the dock.'
+            - '\pf[MILA,deadpan]Mila: Snow-sleds have better brakes than those guys. Sorry for interrupting your tea, Warden.'
+            - '\pf[CELESTINE,happy]Celestine: Never apologize for tidy housework, dear. Now—come look beneath the Great Tree with me.'
+            else:
+            - '\pf[TESSA,deadpan]Tessa: Sub-Clause 14-B. Look at that—he even brought a brass clipboard into a fairy wood.'
+            - '\pf[CELESTINE,happy]Celestine: Oh, how terribly thorough. Tell me, Miss Tessa—do you prefer the left flank, or the speech?'
+            - '\pf[TESSA,smug]Tessa: Left flank. You handle the clipboard.'
+            - 'Narration: Celestine and Tessa share one serene, unhurried glance beneath the silver boughs.'
+            - {se: Anim/Psychic}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - 'Narration: One bell-chime of moonlight, one crisp gale—and three Directorate troopers sit neatly in the clover.'
+            - 'Directorate Officer: M-my regulation warrant! My brass whistle! We didn''t even finish paragraph two!'
+            - '\pf[CELESTINE,happy]Celestine: Not a single ribbon mussed, Captain. Do mind the moss on your walk back to the ferry.'
+            - '\pf[TESSA,smug]Tessa: And tell Orin Gloaming''s paperwork is filed under ''no''.'
+            - '\pf[CELESTINE,happy]Celestine: What splendid company you keep, \PN. Now—before the mist brings someone with sharper manners...'
+          - '\pf[CELESTINE,neutral]Celestine: Saltmere''s quieted Tide Stone. Juno''s wild moss on Wormwood Lea. Now look at the roots at our feet.'
+          - '\pf[CELESTINE,neutral]Celestine: Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered.'
+          - '\pf[CELESTINE,happy]Celestine: Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own.'
+          - '\pf[CELESTINE,serious]Celestine: Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong.'
+          - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations.'
+          - '\pf[CELESTINE,neutral]Celestine: Nothing breaks overnight. Only cages break when they''re pulled too tight.'
           - {script: 'pfm_set(:rb_ch17_proof_seen)'}
         - {se: Anim/HyperBeam}
         - {wait: 12}
+        - 'Narration: A razor arc of white light shears cleanly through the drifting petals—stopping an inch from the roots.'
         - move:
             who: RB Ilana (Great Tree)
             route:
             - {opacity: 255}
             wait: true
-        - '\pf[ILANA,serious]Ilana: Touching botany lesson, Warden. Step away from the Pixie Plate—Director Orin requires the outer pair before dusk.'
+        - '\pf[ILANA,serious]Ilana: Lovely bedtime story, Warden. Tell it to a mountain town when the winter lamps flicker out.'
+        - '\pf[CELESTINE,deadpan]Celestine: Ah. Now *here* is a guest who remembers to knock—even if she uses a beam to do it.'
+        - '\pf[ILANA,serious]Ilana: Step away from the Pixie Plate, Celestine. Director Orin requires the outer pair before dusk.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
-          then: ['Narration: Reid leaps between Celestine and Ilana, Mega-band gleaming on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s vault, Ilana?! Six-nothing,
-              right? Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You''ve grown, Reid. Show me!']
+          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s
+              vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!', '\pf[REID,serious]Reid: You told me standing in a doorway wasn''t enough.
+              Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing blindly through doorways, Reid. Show me what you built!']
           else:
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid steps out beside Ilana—then turns his Stoutland squarely between Ilana and Celestine!', '\pf[ILANA,shocked]Ilana: Reid?! Stand
-                down—that''s an order!', '\pf[REID,angry]Reid: I watched you nearly drop a roof on Cragholm''s refugees, Ilana! I''m done taking orders!', '\pf[REID,serious]Reid:
-                \PN—let''s end this together!']
-            else: ['Narration: Mila steps up beside you instead.', '\pf[MILA,serious]Mila: Heard Reid tore straight to Crownhaven alone with eighteen badges—he won''t
-                talk to anyone.', '\pf[MILA,angry]Mila: That''s fine—YOU and ME are taking Ilana right here!']
+            then: ['Narration: Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!', '\pf[ILANA,shocked]Ilana:
+                Reid?! Stand down—that is a direct order!', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s refugees, Ilana! I''m done
+                taking orders!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the lecture for after we beat her.', '\pf[REID,serious]Reid:
+                Right now, let''s end this together!']
+            else: ['Narration: Mila plants her boots firmly beside you, scarf snapping in the moonlit wind.', '\pf[MILA,serious]Mila: Heard Reid tore straight toward
+                Crownhaven alone—eighteen badges and wouldn''t look anyone in the eye.', '\pf[MILA,angry]Mila: Fine by me! He can brood all the way to the gates—YOU
+                and ME are taking Ilana right here!', '\pf[ILANA,neutral]Ilana: Frostwick''s stubborn streak, right to the last mile. Come on, then.']
         - {script: 'setBattleRule("field", :FAIRY_TALE)'}
         - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
           then:
           - if: Prismfall::Reboot.partner_battle([:RIVAL_REID, "Reid", 5], :FIXER_ILANA, "Ilana", 3)
             then:
-            - '\pf[ILANA,sad]Ilana: ...Even with everything we prepared, you kept standing up.'
-            - '\pf[ILANA,neutral]Ilana: Keep your Pixie Plate. If you reach Crownhaven, tell Orin I held the line as long as I could.'
+            - '\pf[ILANA,sad]Ilana: ...Sixteen badges, seventeen—even with everything we prepared, you kept standing back up.'
+            - '\pf[ILANA,neutral]Ilana: I watched you step off that ferry in Ferrow''s Landing like any other kid with scuffed boots.'
+            - '\pf[ILANA,serious]Ilana: Keep your Pixie Plate. If you reach Crownhaven''s floor, tell Orin I held every line he drew.'
+            - '\pf[ILANA,sad]Ilana: ...Until you walked straight over them.'
             - move:
                 who: RB Ilana (Great Tree)
                 route:
                 - {opacity: 0}
                 wait: true
-            - 'Narration: Ilana withdraws quietly into the mist. Gloaming Gym is open—Warden Celestine is waiting.'
+            - 'Narration: Ilana slips quietly back into the silver mist, leaving the Great Tree''s clearing undisturbed.'
+            - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
             - var: [RB_CH17_STEP, 1]
           else:
           - if: Prismfall::Reboot.partner_battle([:RIVAL_MILA, "Mila", 3], :FIXER_ILANA, "Ilana", 3)
             then:
-            - '\pf[ILANA,sad]Ilana: ...Even with everything we prepared, you kept standing up.'
-            - '\pf[ILANA,neutral]Ilana: Keep your Pixie Plate. If you reach Crownhaven, tell Orin I held the line as long as I could.'
+            - '\pf[ILANA,sad]Ilana: ...Sixteen badges, seventeen—even with everything we prepared, you kept standing back up.'
+            - '\pf[ILANA,neutral]Ilana: I watched you step off that ferry in Ferrow''s Landing like any other kid with scuffed boots.'
+            - '\pf[ILANA,serious]Ilana: Keep your Pixie Plate. If you reach Crownhaven''s floor, tell Orin I held every line he drew.'
+            - '\pf[ILANA,sad]Ilana: ...Until you walked straight over them.'
             - move:
                 who: RB Ilana (Great Tree)
                 route:
                 - {opacity: 0}
                 wait: true
-            - 'Narration: Ilana withdraws quietly into the mist. Gloaming Gym is open—Warden Celestine is waiting.'
+            - 'Narration: Ilana slips quietly back into the silver mist, leaving the Great Tree''s clearing undisturbed.'
+            - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
             - var: [RB_CH17_STEP, 1]
     trigger: touch
     move: fixed
@@ -1169,62 +1322,113 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Celestine looks at the Plates on your belt, then turns her back on you without a single word.'
+        - 'Narration: The luminous petals stop drifting as you step beneath the Great Tree.'
+        - 'Narration: Celestine looks once at the stolen Plates humming cold on your belt—no fairytale wit, no welcome.'
+        - 'Narration: She closes her eyes in quiet sorrow, then turns her back on you without a single word.'
         - var: [RB_CH17_STEP, 1]
         else:
         - if: '!pfm?(:rb_ch17_proof_seen)'
           then:
-          - 'Narration: Luminous petals drift beneath the Great Tree where Warden Celestine waits calmly beside the untouched Pixie Plate.'
-          - '\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, \PN. The Blindwater carried news of Underveil before your boat even docked.'
-          - '\pf[CELESTINE,neutral]Celestine: Saltmere''s quieted Tide Stone. Juno''s wild moss on Wormwood Lea. Look at the roots beneath this tree.'
-          - '\pf[CELESTINE,neutral]Celestine: The Pixie Plate has been resting quieter every year for a century—and our forest didn''t wither. It learned to breathe
-            on its own.'
-          - '\pf[CELESTINE,serious]Celestine: Director Orin believes Velmora must be chained to permanent miracles or die. He is wrong.'
-          - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations—never breaking overnight.'
+          - 'Narration: Luminous petals drift beneath the Great Tree where Warden Celestine waits beside the untouched Pixie Plate.'
+          - '\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, \PN. The Blindwater carried news of Underveil before your boat even tied up.'
+          - '\pf[CELESTINE,neutral]Celestine: I do hope you''ll forgive the noise. Crownhaven sent a very loud clerk to collect our roots.'
+          - 'Directorate Officer: Halt! By Emergency Mandate Sub-Clause 14-B, this tree''s Pixie Plate is hereby requisitioned!'
+          - 'Directorate Officer: Step aside, barefoot woman, or my three-squad checkpoint will be forced to cite you for—'
+          - if: Prismfall::Tallies.tessa_splits?
+            then:
+            - '\pf[MILA,deadpan]Mila: Twelve pages of fine print, and he still forgot to wipe his boots on the moss.'
+            - '\pf[CELESTINE,happy]Celestine: Oh, how terribly thorough. Tell me, Miss Mila—do you prefer the front row, or the speech?'
+            - '\pf[MILA,smug]Mila: Front row. You handle the paperwork.'
+            - 'Narration: Celestine and Mila share one calm, wordless glance beneath the drifting petals.'
+            - {se: Anim/Psychic}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - 'Narration: One chime of moonlight, one brisk Frostwick sweep—and three troopers sit politely in a daisy ring.'
+            - 'Directorate Officer: M-my laminated warrant! My brass whistle! We didn''t even finish paragraph two!'
+            - '\pf[CELESTINE,happy]Celestine: Not a single tassel creased, Captain. Do mind the roots on your walk back to the dock.'
+            - '\pf[MILA,deadpan]Mila: Snow-sleds have better brakes than those guys. Sorry for interrupting your tea, Warden.'
+            - '\pf[CELESTINE,happy]Celestine: Never apologize for tidy housework, dear. Now—come look beneath the Great Tree with me.'
+            else:
+            - '\pf[TESSA,deadpan]Tessa: Sub-Clause 14-B. Look at that—he even brought a brass clipboard into a fairy wood.'
+            - '\pf[CELESTINE,happy]Celestine: Oh, how terribly thorough. Tell me, Miss Tessa—do you prefer the left flank, or the speech?'
+            - '\pf[TESSA,smug]Tessa: Left flank. You handle the clipboard.'
+            - 'Narration: Celestine and Tessa share one serene, unhurried glance beneath the silver boughs.'
+            - {se: Anim/Psychic}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - 'Narration: One bell-chime of moonlight, one crisp gale—and three Directorate troopers sit neatly in the clover.'
+            - 'Directorate Officer: M-my regulation warrant! My brass whistle! We didn''t even finish paragraph two!'
+            - '\pf[CELESTINE,happy]Celestine: Not a single ribbon mussed, Captain. Do mind the moss on your walk back to the ferry.'
+            - '\pf[TESSA,smug]Tessa: And tell Orin Gloaming''s paperwork is filed under ''no''.'
+            - '\pf[CELESTINE,happy]Celestine: What splendid company you keep, \PN. Now—before the mist brings someone with sharper manners...'
+          - '\pf[CELESTINE,neutral]Celestine: Saltmere''s quieted Tide Stone. Juno''s wild moss on Wormwood Lea. Now look at the roots at our feet.'
+          - '\pf[CELESTINE,neutral]Celestine: Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered.'
+          - '\pf[CELESTINE,happy]Celestine: Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own.'
+          - '\pf[CELESTINE,serious]Celestine: Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong.'
+          - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations.'
+          - '\pf[CELESTINE,neutral]Celestine: Nothing breaks overnight. Only cages break when they''re pulled too tight.'
           - {script: 'pfm_set(:rb_ch17_proof_seen)'}
         - {se: Anim/HyperBeam}
         - {wait: 12}
+        - 'Narration: A razor arc of white light shears cleanly through the drifting petals—stopping an inch from the roots.'
         - move:
             who: RB Ilana (Great Tree)
             route:
             - {opacity: 255}
             wait: true
-        - '\pf[ILANA,serious]Ilana: Touching botany lesson, Warden. Step away from the Pixie Plate—Director Orin requires the outer pair before dusk.'
+        - '\pf[ILANA,serious]Ilana: Lovely bedtime story, Warden. Tell it to a mountain town when the winter lamps flicker out.'
+        - '\pf[CELESTINE,deadpan]Celestine: Ah. Now *here* is a guest who remembers to knock—even if she uses a beam to do it.'
+        - '\pf[ILANA,serious]Ilana: Step away from the Pixie Plate, Celestine. Director Orin requires the outer pair before dusk.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
-          then: ['Narration: Reid leaps between Celestine and Ilana, Mega-band gleaming on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s vault, Ilana?! Six-nothing,
-              right? Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You''ve grown, Reid. Show me!']
+          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s
+              vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!', '\pf[REID,serious]Reid: You told me standing in a doorway wasn''t enough.
+              Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing blindly through doorways, Reid. Show me what you built!']
           else:
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid steps out beside Ilana—then turns his Stoutland squarely between Ilana and Celestine!', '\pf[ILANA,shocked]Ilana: Reid?! Stand
-                down—that''s an order!', '\pf[REID,angry]Reid: I watched you nearly drop a roof on Cragholm''s refugees, Ilana! I''m done taking orders!', '\pf[REID,serious]Reid:
-                \PN—let''s end this together!']
-            else: ['Narration: Mila steps up beside you instead.', '\pf[MILA,serious]Mila: Heard Reid tore straight to Crownhaven alone with eighteen badges—he won''t
-                talk to anyone.', '\pf[MILA,angry]Mila: That''s fine—YOU and ME are taking Ilana right here!']
+            then: ['Narration: Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!', '\pf[ILANA,shocked]Ilana:
+                Reid?! Stand down—that is a direct order!', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s refugees, Ilana! I''m done
+                taking orders!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the lecture for after we beat her.', '\pf[REID,serious]Reid:
+                Right now, let''s end this together!']
+            else: ['Narration: Mila plants her boots firmly beside you, scarf snapping in the moonlit wind.', '\pf[MILA,serious]Mila: Heard Reid tore straight toward
+                Crownhaven alone—eighteen badges and wouldn''t look anyone in the eye.', '\pf[MILA,angry]Mila: Fine by me! He can brood all the way to the gates—YOU
+                and ME are taking Ilana right here!', '\pf[ILANA,neutral]Ilana: Frostwick''s stubborn streak, right to the last mile. Come on, then.']
         - {script: 'setBattleRule("field", :FAIRY_TALE)'}
         - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
           then:
           - if: Prismfall::Reboot.partner_battle([:RIVAL_REID, "Reid", 5], :FIXER_ILANA, "Ilana", 3)
             then:
-            - '\pf[ILANA,sad]Ilana: ...Even with everything we prepared, you kept standing up.'
-            - '\pf[ILANA,neutral]Ilana: Keep your Pixie Plate. If you reach Crownhaven, tell Orin I held the line as long as I could.'
+            - '\pf[ILANA,sad]Ilana: ...Sixteen badges, seventeen—even with everything we prepared, you kept standing back up.'
+            - '\pf[ILANA,neutral]Ilana: I watched you step off that ferry in Ferrow''s Landing like any other kid with scuffed boots.'
+            - '\pf[ILANA,serious]Ilana: Keep your Pixie Plate. If you reach Crownhaven''s floor, tell Orin I held every line he drew.'
+            - '\pf[ILANA,sad]Ilana: ...Until you walked straight over them.'
             - move:
                 who: RB Ilana (Great Tree)
                 route:
                 - {opacity: 0}
                 wait: true
-            - 'Narration: Ilana withdraws quietly into the mist. Gloaming Gym is open—Warden Celestine is waiting.'
+            - 'Narration: Ilana slips quietly back into the silver mist, leaving the Great Tree''s clearing undisturbed.'
+            - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
             - var: [RB_CH17_STEP, 1]
           else:
           - if: Prismfall::Reboot.partner_battle([:RIVAL_MILA, "Mila", 3], :FIXER_ILANA, "Ilana", 3)
             then:
-            - '\pf[ILANA,sad]Ilana: ...Even with everything we prepared, you kept standing up.'
-            - '\pf[ILANA,neutral]Ilana: Keep your Pixie Plate. If you reach Crownhaven, tell Orin I held the line as long as I could.'
+            - '\pf[ILANA,sad]Ilana: ...Sixteen badges, seventeen—even with everything we prepared, you kept standing back up.'
+            - '\pf[ILANA,neutral]Ilana: I watched you step off that ferry in Ferrow''s Landing like any other kid with scuffed boots.'
+            - '\pf[ILANA,serious]Ilana: Keep your Pixie Plate. If you reach Crownhaven''s floor, tell Orin I held every line he drew.'
+            - '\pf[ILANA,sad]Ilana: ...Until you walked straight over them.'
             - move:
                 who: RB Ilana (Great Tree)
                 route:
                 - {opacity: 0}
                 wait: true
-            - 'Narration: Ilana withdraws quietly into the mist. Gloaming Gym is open—Warden Celestine is waiting.'
+            - 'Narration: Ilana slips quietly back into the silver mist, leaving the Great Tree''s clearing undisturbed.'
+            - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
             - var: [RB_CH17_STEP, 1]
     trigger: touch
     move: fixed
@@ -1251,62 +1455,113 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Celestine looks at the Plates on your belt, then turns her back on you without a single word.'
+        - 'Narration: The luminous petals stop drifting as you step beneath the Great Tree.'
+        - 'Narration: Celestine looks once at the stolen Plates humming cold on your belt—no fairytale wit, no welcome.'
+        - 'Narration: She closes her eyes in quiet sorrow, then turns her back on you without a single word.'
         - var: [RB_CH17_STEP, 1]
         else:
         - if: '!pfm?(:rb_ch17_proof_seen)'
           then:
-          - 'Narration: Luminous petals drift beneath the Great Tree where Warden Celestine waits calmly beside the untouched Pixie Plate.'
-          - '\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, \PN. The Blindwater carried news of Underveil before your boat even docked.'
-          - '\pf[CELESTINE,neutral]Celestine: Saltmere''s quieted Tide Stone. Juno''s wild moss on Wormwood Lea. Look at the roots beneath this tree.'
-          - '\pf[CELESTINE,neutral]Celestine: The Pixie Plate has been resting quieter every year for a century—and our forest didn''t wither. It learned to breathe
-            on its own.'
-          - '\pf[CELESTINE,serious]Celestine: Director Orin believes Velmora must be chained to permanent miracles or die. He is wrong.'
-          - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations—never breaking overnight.'
+          - 'Narration: Luminous petals drift beneath the Great Tree where Warden Celestine waits beside the untouched Pixie Plate.'
+          - '\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, \PN. The Blindwater carried news of Underveil before your boat even tied up.'
+          - '\pf[CELESTINE,neutral]Celestine: I do hope you''ll forgive the noise. Crownhaven sent a very loud clerk to collect our roots.'
+          - 'Directorate Officer: Halt! By Emergency Mandate Sub-Clause 14-B, this tree''s Pixie Plate is hereby requisitioned!'
+          - 'Directorate Officer: Step aside, barefoot woman, or my three-squad checkpoint will be forced to cite you for—'
+          - if: Prismfall::Tallies.tessa_splits?
+            then:
+            - '\pf[MILA,deadpan]Mila: Twelve pages of fine print, and he still forgot to wipe his boots on the moss.'
+            - '\pf[CELESTINE,happy]Celestine: Oh, how terribly thorough. Tell me, Miss Mila—do you prefer the front row, or the speech?'
+            - '\pf[MILA,smug]Mila: Front row. You handle the paperwork.'
+            - 'Narration: Celestine and Mila share one calm, wordless glance beneath the drifting petals.'
+            - {se: Anim/Psychic}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - 'Narration: One chime of moonlight, one brisk Frostwick sweep—and three troopers sit politely in a daisy ring.'
+            - 'Directorate Officer: M-my laminated warrant! My brass whistle! We didn''t even finish paragraph two!'
+            - '\pf[CELESTINE,happy]Celestine: Not a single tassel creased, Captain. Do mind the roots on your walk back to the dock.'
+            - '\pf[MILA,deadpan]Mila: Snow-sleds have better brakes than those guys. Sorry for interrupting your tea, Warden.'
+            - '\pf[CELESTINE,happy]Celestine: Never apologize for tidy housework, dear. Now—come look beneath the Great Tree with me.'
+            else:
+            - '\pf[TESSA,deadpan]Tessa: Sub-Clause 14-B. Look at that—he even brought a brass clipboard into a fairy wood.'
+            - '\pf[CELESTINE,happy]Celestine: Oh, how terribly thorough. Tell me, Miss Tessa—do you prefer the left flank, or the speech?'
+            - '\pf[TESSA,smug]Tessa: Left flank. You handle the clipboard.'
+            - 'Narration: Celestine and Tessa share one serene, unhurried glance beneath the silver boughs.'
+            - {se: Anim/Psychic}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - {se: Battle recall}
+            - {wait: 8}
+            - 'Narration: One bell-chime of moonlight, one crisp gale—and three Directorate troopers sit neatly in the clover.'
+            - 'Directorate Officer: M-my regulation warrant! My brass whistle! We didn''t even finish paragraph two!'
+            - '\pf[CELESTINE,happy]Celestine: Not a single ribbon mussed, Captain. Do mind the moss on your walk back to the ferry.'
+            - '\pf[TESSA,smug]Tessa: And tell Orin Gloaming''s paperwork is filed under ''no''.'
+            - '\pf[CELESTINE,happy]Celestine: What splendid company you keep, \PN. Now—before the mist brings someone with sharper manners...'
+          - '\pf[CELESTINE,neutral]Celestine: Saltmere''s quieted Tide Stone. Juno''s wild moss on Wormwood Lea. Now look at the roots at our feet.'
+          - '\pf[CELESTINE,neutral]Celestine: Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered.'
+          - '\pf[CELESTINE,happy]Celestine: Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own.'
+          - '\pf[CELESTINE,serious]Celestine: Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong.'
+          - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations.'
+          - '\pf[CELESTINE,neutral]Celestine: Nothing breaks overnight. Only cages break when they''re pulled too tight.'
           - {script: 'pfm_set(:rb_ch17_proof_seen)'}
         - {se: Anim/HyperBeam}
         - {wait: 12}
+        - 'Narration: A razor arc of white light shears cleanly through the drifting petals—stopping an inch from the roots.'
         - move:
             who: RB Ilana (Great Tree)
             route:
             - {opacity: 255}
             wait: true
-        - '\pf[ILANA,serious]Ilana: Touching botany lesson, Warden. Step away from the Pixie Plate—Director Orin requires the outer pair before dusk.'
+        - '\pf[ILANA,serious]Ilana: Lovely bedtime story, Warden. Tell it to a mountain town when the winter lamps flicker out.'
+        - '\pf[CELESTINE,deadpan]Celestine: Ah. Now *here* is a guest who remembers to knock—even if she uses a beam to do it.'
+        - '\pf[ILANA,serious]Ilana: Step away from the Pixie Plate, Celestine. Director Orin requires the outer pair before dusk.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
-          then: ['Narration: Reid leaps between Celestine and Ilana, Mega-band gleaming on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s vault, Ilana?! Six-nothing,
-              right? Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You''ve grown, Reid. Show me!']
+          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s
+              vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!', '\pf[REID,serious]Reid: You told me standing in a doorway wasn''t enough.
+              Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing blindly through doorways, Reid. Show me what you built!']
           else:
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid steps out beside Ilana—then turns his Stoutland squarely between Ilana and Celestine!', '\pf[ILANA,shocked]Ilana: Reid?! Stand
-                down—that''s an order!', '\pf[REID,angry]Reid: I watched you nearly drop a roof on Cragholm''s refugees, Ilana! I''m done taking orders!', '\pf[REID,serious]Reid:
-                \PN—let''s end this together!']
-            else: ['Narration: Mila steps up beside you instead.', '\pf[MILA,serious]Mila: Heard Reid tore straight to Crownhaven alone with eighteen badges—he won''t
-                talk to anyone.', '\pf[MILA,angry]Mila: That''s fine—YOU and ME are taking Ilana right here!']
+            then: ['Narration: Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!', '\pf[ILANA,shocked]Ilana:
+                Reid?! Stand down—that is a direct order!', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s refugees, Ilana! I''m done
+                taking orders!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the lecture for after we beat her.', '\pf[REID,serious]Reid:
+                Right now, let''s end this together!']
+            else: ['Narration: Mila plants her boots firmly beside you, scarf snapping in the moonlit wind.', '\pf[MILA,serious]Mila: Heard Reid tore straight toward
+                Crownhaven alone—eighteen badges and wouldn''t look anyone in the eye.', '\pf[MILA,angry]Mila: Fine by me! He can brood all the way to the gates—YOU
+                and ME are taking Ilana right here!', '\pf[ILANA,neutral]Ilana: Frostwick''s stubborn streak, right to the last mile. Come on, then.']
         - {script: 'setBattleRule("field", :FAIRY_TALE)'}
         - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
           then:
           - if: Prismfall::Reboot.partner_battle([:RIVAL_REID, "Reid", 5], :FIXER_ILANA, "Ilana", 3)
             then:
-            - '\pf[ILANA,sad]Ilana: ...Even with everything we prepared, you kept standing up.'
-            - '\pf[ILANA,neutral]Ilana: Keep your Pixie Plate. If you reach Crownhaven, tell Orin I held the line as long as I could.'
+            - '\pf[ILANA,sad]Ilana: ...Sixteen badges, seventeen—even with everything we prepared, you kept standing back up.'
+            - '\pf[ILANA,neutral]Ilana: I watched you step off that ferry in Ferrow''s Landing like any other kid with scuffed boots.'
+            - '\pf[ILANA,serious]Ilana: Keep your Pixie Plate. If you reach Crownhaven''s floor, tell Orin I held every line he drew.'
+            - '\pf[ILANA,sad]Ilana: ...Until you walked straight over them.'
             - move:
                 who: RB Ilana (Great Tree)
                 route:
                 - {opacity: 0}
                 wait: true
-            - 'Narration: Ilana withdraws quietly into the mist. Gloaming Gym is open—Warden Celestine is waiting.'
+            - 'Narration: Ilana slips quietly back into the silver mist, leaving the Great Tree''s clearing undisturbed.'
+            - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
             - var: [RB_CH17_STEP, 1]
           else:
           - if: Prismfall::Reboot.partner_battle([:RIVAL_MILA, "Mila", 3], :FIXER_ILANA, "Ilana", 3)
             then:
-            - '\pf[ILANA,sad]Ilana: ...Even with everything we prepared, you kept standing up.'
-            - '\pf[ILANA,neutral]Ilana: Keep your Pixie Plate. If you reach Crownhaven, tell Orin I held the line as long as I could.'
+            - '\pf[ILANA,sad]Ilana: ...Sixteen badges, seventeen—even with everything we prepared, you kept standing back up.'
+            - '\pf[ILANA,neutral]Ilana: I watched you step off that ferry in Ferrow''s Landing like any other kid with scuffed boots.'
+            - '\pf[ILANA,serious]Ilana: Keep your Pixie Plate. If you reach Crownhaven''s floor, tell Orin I held every line he drew.'
+            - '\pf[ILANA,sad]Ilana: ...Until you walked straight over them.'
             - move:
                 who: RB Ilana (Great Tree)
                 route:
                 - {opacity: 0}
                 wait: true
-            - 'Narration: Ilana withdraws quietly into the mist. Gloaming Gym is open—Warden Celestine is waiting.'
+            - 'Narration: Ilana slips quietly back into the silver mist, leaving the Great Tree''s clearing undisturbed.'
+            - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
             - var: [RB_CH17_STEP, 1]
     trigger: touch
     move: fixed
@@ -1331,12 +1586,17 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[166] >= 2 && !pfm?(:rb_ruin_ilana_done)
       then:
+      - {se: Anim/HyperBeam}
+      - {wait: 10}
       - 'Narration: Ilana drops out of the mist onto the Cloister steps, blades of light already drawn.'
-      - '\pf[ILANA,angry]Ilana: Orin wanted to mend Velmora—you''re just hollowing it out!'
+      - '\pf[ILANA,angry]Ilana: Stop right there, \PN. For once I''m not standing here on Orin''s orders.'
+      - '\pf[ILANA,angry]Ilana: Orin at least wanted to mend Velmora—you''re just hollowing it out piece by piece!'
+      - '\pf[ILANA,serious]Ilana: If you want the Pixie Plate, you''re going through me first!'
       - if: setBattleRule("field", :FAIRY_TALE); TrainerBattle.start(:FIXER_ILANA, "Ilana", 3)
         then:
         - {script: 'pfm_set(:rb_ruin_ilana_done)'}
-        - 'Narration: Ilana falls. You walk back to the Great Tree and seize the Pixie Plate from beneath its roots.'
+        - '\pf[ILANA,sad]Ilana: ...Not even a hesitation. Gods help whatever''s left at Wyrmrest...'
+        - 'Narration: Ilana falls. You walk back to the Great Tree and tear the Pixie Plate from beneath its roots.'
     trigger: touch
     move: fixed
     cond:
@@ -1354,12 +1614,17 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[166] >= 2 && !pfm?(:rb_ruin_ilana_done)
       then:
+      - {se: Anim/HyperBeam}
+      - {wait: 10}
       - 'Narration: Ilana drops out of the mist onto the Cloister steps, blades of light already drawn.'
-      - '\pf[ILANA,angry]Ilana: Orin wanted to mend Velmora—you''re just hollowing it out!'
+      - '\pf[ILANA,angry]Ilana: Stop right there, \PN. For once I''m not standing here on Orin''s orders.'
+      - '\pf[ILANA,angry]Ilana: Orin at least wanted to mend Velmora—you''re just hollowing it out piece by piece!'
+      - '\pf[ILANA,serious]Ilana: If you want the Pixie Plate, you''re going through me first!'
       - if: setBattleRule("field", :FAIRY_TALE); TrainerBattle.start(:FIXER_ILANA, "Ilana", 3)
         then:
         - {script: 'pfm_set(:rb_ruin_ilana_done)'}
-        - 'Narration: Ilana falls. You walk back to the Great Tree and seize the Pixie Plate from beneath its roots.'
+        - '\pf[ILANA,sad]Ilana: ...Not even a hesitation. Gods help whatever''s left at Wyrmrest...'
+        - 'Narration: Ilana falls. You walk back to the Great Tree and tear the Pixie Plate from beneath its roots.'
     trigger: touch
     move: fixed
     cond:
@@ -1377,12 +1642,17 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[166] >= 2 && !pfm?(:rb_ruin_ilana_done)
       then:
+      - {se: Anim/HyperBeam}
+      - {wait: 10}
       - 'Narration: Ilana drops out of the mist onto the Cloister steps, blades of light already drawn.'
-      - '\pf[ILANA,angry]Ilana: Orin wanted to mend Velmora—you''re just hollowing it out!'
+      - '\pf[ILANA,angry]Ilana: Stop right there, \PN. For once I''m not standing here on Orin''s orders.'
+      - '\pf[ILANA,angry]Ilana: Orin at least wanted to mend Velmora—you''re just hollowing it out piece by piece!'
+      - '\pf[ILANA,serious]Ilana: If you want the Pixie Plate, you''re going through me first!'
       - if: setBattleRule("field", :FAIRY_TALE); TrainerBattle.start(:FIXER_ILANA, "Ilana", 3)
         then:
         - {script: 'pfm_set(:rb_ruin_ilana_done)'}
-        - 'Narration: Ilana falls. You walk back to the Great Tree and seize the Pixie Plate from beneath its roots.'
+        - '\pf[ILANA,sad]Ilana: ...Not even a hesitation. Gods help whatever''s left at Wyrmrest...'
+        - 'Narration: Ilana falls. You walk back to the Great Tree and tear the Pixie Plate from beneath its roots.'
     trigger: touch
     move: fixed
     cond:

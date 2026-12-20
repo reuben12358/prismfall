@@ -1087,8 +1087,9 @@ events:
   at: [8, 39]
   pages:
   - commands:
-    - 'Sahar''s Aide: Warden Sahar''s reviewing Mural Gallery reports inside the Elector''s Palace right now.'
-    - 'Sahar''s Aide: Check in with your friend Tessa at the Mural Gallery first—the Dig opens right after.'
+    - 'Sahar''s Aide: Easy, challenger! Warden Sahar''s still sorting Mural Gallery reports inside the Elector''s Palace.'
+    - 'Sahar''s Aide: She said if a trainer with Lumen dust on their boots turns up, send ''em to Tessa in the Gallery first.'
+    - 'Sahar''s Aide: Sand waits for nobody—check the Mural Gallery, and the Dig opens right after!'
     - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
     move: fixed
@@ -1134,22 +1135,22 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Spice-Seller: This Pansage eats the basil off my stall faster than I can sell it.'
-    - 'Spice-Seller: Take it on the road before it bankrupts me. Please.'
+    - 'Spice-Seller: Look at that leaf-tuft—this Pansage has eaten three weeks of my sweet basil and judged my saffron.'
+    - 'Spice-Seller: Please, Trainer. Put it on a real circuit before my ledger turns into a salad receipt.'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:RB_BAZAAR_PANSAGE)
           then:
-          - 'Spice-Seller: Off you go! And keep your hands off other people''s herbs!'
+          - 'Spice-Seller: Good riddance—and hey, don''t eat the Trainer''s Berries behind their back!'
           - selfswitch: [A, true]
-      - ['Spice-Seller: Oh—all right. I''ll be here if you change your mind.']
+      - ['Spice-Seller: Fine, fine—I''ll just lock the cardamom jar and pray until you swing back.']
       cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: NPC 15, dir: down}
     cond:
       var: [STORY_CHAPTER, 5]
-  - commands: ['Spice-Seller: Basil sales are up thirty percent. I hope it''s eating well, wherever it is.']
+  - commands: ['Spice-Seller: Basil profits are up thirty percent, and somehow the stall feels half as lively.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 15, dir: down}

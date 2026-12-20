@@ -93,13 +93,18 @@ events:
   - commands:
     - if: $game_variables[154] == 1
       then:
-      - '\pf[TESSA,shocked]Tessa: Hold on—those brass calipers! You''re with Director Orin''s Directorate!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Dr. Solis. Ecological Directorate—Field Archivist. And you must be the two from Lumen.'
-      - '\pf[SOLIS,happy]Dr. Solis: Breathe, child. I''m copying sandstone, not stealing it. Look at the third panel.'
-      - 'Dr. Solis: Eighteen facets—seventeen elemental Plates and one blank keystone. The Jewel of Life.'
-      - '\pf[TESSA,angry]Tessa: You stole Lumen''s Zap Plate last week!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Stabilized an unstable municipal drain, Miss Tessa. There is a difference.'
-      - 'Dr. Solis: When Warden Sahar finishes testing you in the arena, tell her the dunes are already shifting.'
+      - '\pf[TESSA,shocked]Tessa: Hold it right there! Those brass calipers—that''s the Directorate''s crest!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.'
+      - 'Dr. Solis: And you two must be the persistent pair from Lumen''s concourse.'
+      - '\pf[SOLIS,happy]Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.'
+      - 'Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.'
+      - '\pf[TESSA,angry]Tessa: Save the museum tour! Your people stole Lumen''s Zap Plate and left half a million citizens in the dark!'
+      - '\pf[SOLIS,neutral]Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.'
+      - 'Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.'
+      - '\pf[TESSA,deadpan]Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.'
+      - '\pf[SOLIS,happy]Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.'
+      - '\pf[SOLIS,neutral]Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.'
       - move:
           who: RB Dr. Solis
           route:
@@ -109,9 +114,12 @@ events:
           - right
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: \PN—look at the wax stamp she dropped by the plinth.'
-      - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES." Dated SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
-      - '\pf[TESSA,angry]Tessa: Orin didn''t improvise a single thing! Beat Sahar first—then we''re going into that Ossuary!'
+      - '\pf[TESSA,angry]Tessa: Unbelievable! She talks about robbing a city like she''s shelving dusty notebooks!'
+      - '\pf[TESSA,shocked]Tessa: ...Wait a second. \PN—look by the base of the plinth. She dropped a red-wax archive tag!'
+      - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'
+      - '\pf[TESSA,serious]Tessa: Look at the date stamp, \PN. SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
+      - 'Tessa: Orin didn''t improvise that relief airship—they''ve been charting every Plate since last autumn!'
+      - '\pf[TESSA,angry]Tessa: Beat Warden Sahar first so we earn her dig seal—then we''re marching straight into that Ossuary!'
       - var: [RB_CH5_STEP, 2]
     trigger: action
     move: fixed
@@ -134,13 +142,18 @@ events:
   - commands:
     - if: $game_variables[154] == 1
       then:
-      - '\pf[TESSA,shocked]Tessa: Hold on—those brass calipers! You''re with Director Orin''s Directorate!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Dr. Solis. Ecological Directorate—Field Archivist. And you must be the two from Lumen.'
-      - '\pf[SOLIS,happy]Dr. Solis: Breathe, child. I''m copying sandstone, not stealing it. Look at the third panel.'
-      - 'Dr. Solis: Eighteen facets—seventeen elemental Plates and one blank keystone. The Jewel of Life.'
-      - '\pf[TESSA,angry]Tessa: You stole Lumen''s Zap Plate last week!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Stabilized an unstable municipal drain, Miss Tessa. There is a difference.'
-      - 'Dr. Solis: When Warden Sahar finishes testing you in the arena, tell her the dunes are already shifting.'
+      - '\pf[TESSA,shocked]Tessa: Hold it right there! Those brass calipers—that''s the Directorate''s crest!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.'
+      - 'Dr. Solis: And you two must be the persistent pair from Lumen''s concourse.'
+      - '\pf[SOLIS,happy]Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.'
+      - 'Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.'
+      - '\pf[TESSA,angry]Tessa: Save the museum tour! Your people stole Lumen''s Zap Plate and left half a million citizens in the dark!'
+      - '\pf[SOLIS,neutral]Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.'
+      - 'Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.'
+      - '\pf[TESSA,deadpan]Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.'
+      - '\pf[SOLIS,happy]Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.'
+      - '\pf[SOLIS,neutral]Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.'
       - move:
           who: RB Dr. Solis
           route:
@@ -150,9 +163,12 @@ events:
           - right
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: \PN—look at the wax stamp she dropped by the plinth.'
-      - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES." Dated SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
-      - '\pf[TESSA,angry]Tessa: Orin didn''t improvise a single thing! Beat Sahar first—then we''re going into that Ossuary!'
+      - '\pf[TESSA,angry]Tessa: Unbelievable! She talks about robbing a city like she''s shelving dusty notebooks!'
+      - '\pf[TESSA,shocked]Tessa: ...Wait a second. \PN—look by the base of the plinth. She dropped a red-wax archive tag!'
+      - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'
+      - '\pf[TESSA,serious]Tessa: Look at the date stamp, \PN. SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
+      - 'Tessa: Orin didn''t improvise that relief airship—they''ve been charting every Plate since last autumn!'
+      - '\pf[TESSA,angry]Tessa: Beat Warden Sahar first so we earn her dig seal—then we''re marching straight into that Ossuary!'
       - var: [RB_CH5_STEP, 2]
     trigger: action
     move: fixed
@@ -176,13 +192,18 @@ events:
   - commands:
     - if: $game_variables[154] == 1
       then:
-      - '\pf[TESSA,shocked]Tessa: Hold on—those brass calipers! You''re with Director Orin''s Directorate!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Dr. Solis. Ecological Directorate—Field Archivist. And you must be the two from Lumen.'
-      - '\pf[SOLIS,happy]Dr. Solis: Breathe, child. I''m copying sandstone, not stealing it. Look at the third panel.'
-      - 'Dr. Solis: Eighteen facets—seventeen elemental Plates and one blank keystone. The Jewel of Life.'
-      - '\pf[TESSA,angry]Tessa: You stole Lumen''s Zap Plate last week!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Stabilized an unstable municipal drain, Miss Tessa. There is a difference.'
-      - 'Dr. Solis: When Warden Sahar finishes testing you in the arena, tell her the dunes are already shifting.'
+      - '\pf[TESSA,shocked]Tessa: Hold it right there! Those brass calipers—that''s the Directorate''s crest!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.'
+      - 'Dr. Solis: And you two must be the persistent pair from Lumen''s concourse.'
+      - '\pf[SOLIS,happy]Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.'
+      - 'Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.'
+      - '\pf[TESSA,angry]Tessa: Save the museum tour! Your people stole Lumen''s Zap Plate and left half a million citizens in the dark!'
+      - '\pf[SOLIS,neutral]Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.'
+      - 'Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.'
+      - '\pf[TESSA,deadpan]Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.'
+      - '\pf[SOLIS,happy]Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.'
+      - '\pf[SOLIS,neutral]Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.'
       - move:
           who: RB Dr. Solis
           route:
@@ -192,9 +213,12 @@ events:
           - right
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: \PN—look at the wax stamp she dropped by the plinth.'
-      - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES." Dated SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
-      - '\pf[TESSA,angry]Tessa: Orin didn''t improvise a single thing! Beat Sahar first—then we''re going into that Ossuary!'
+      - '\pf[TESSA,angry]Tessa: Unbelievable! She talks about robbing a city like she''s shelving dusty notebooks!'
+      - '\pf[TESSA,shocked]Tessa: ...Wait a second. \PN—look by the base of the plinth. She dropped a red-wax archive tag!'
+      - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'
+      - '\pf[TESSA,serious]Tessa: Look at the date stamp, \PN. SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
+      - 'Tessa: Orin didn''t improvise that relief airship—they''ve been charting every Plate since last autumn!'
+      - '\pf[TESSA,angry]Tessa: Beat Warden Sahar first so we earn her dig seal—then we''re marching straight into that Ossuary!'
       - var: [RB_CH5_STEP, 2]
     trigger: touch
     move: fixed
@@ -219,13 +243,18 @@ events:
   - commands:
     - if: $game_variables[154] == 1
       then:
-      - '\pf[TESSA,shocked]Tessa: Hold on—those brass calipers! You''re with Director Orin''s Directorate!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Dr. Solis. Ecological Directorate—Field Archivist. And you must be the two from Lumen.'
-      - '\pf[SOLIS,happy]Dr. Solis: Breathe, child. I''m copying sandstone, not stealing it. Look at the third panel.'
-      - 'Dr. Solis: Eighteen facets—seventeen elemental Plates and one blank keystone. The Jewel of Life.'
-      - '\pf[TESSA,angry]Tessa: You stole Lumen''s Zap Plate last week!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Stabilized an unstable municipal drain, Miss Tessa. There is a difference.'
-      - 'Dr. Solis: When Warden Sahar finishes testing you in the arena, tell her the dunes are already shifting.'
+      - '\pf[TESSA,shocked]Tessa: Hold it right there! Those brass calipers—that''s the Directorate''s crest!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.'
+      - 'Dr. Solis: And you two must be the persistent pair from Lumen''s concourse.'
+      - '\pf[SOLIS,happy]Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.'
+      - 'Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.'
+      - '\pf[TESSA,angry]Tessa: Save the museum tour! Your people stole Lumen''s Zap Plate and left half a million citizens in the dark!'
+      - '\pf[SOLIS,neutral]Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.'
+      - 'Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.'
+      - '\pf[TESSA,deadpan]Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.'
+      - '\pf[SOLIS,happy]Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.'
+      - '\pf[SOLIS,neutral]Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.'
       - move:
           who: RB Dr. Solis
           route:
@@ -235,9 +264,12 @@ events:
           - right
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: \PN—look at the wax stamp she dropped by the plinth.'
-      - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES." Dated SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
-      - '\pf[TESSA,angry]Tessa: Orin didn''t improvise a single thing! Beat Sahar first—then we''re going into that Ossuary!'
+      - '\pf[TESSA,angry]Tessa: Unbelievable! She talks about robbing a city like she''s shelving dusty notebooks!'
+      - '\pf[TESSA,shocked]Tessa: ...Wait a second. \PN—look by the base of the plinth. She dropped a red-wax archive tag!'
+      - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'
+      - '\pf[TESSA,serious]Tessa: Look at the date stamp, \PN. SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
+      - 'Tessa: Orin didn''t improvise that relief airship—they''ve been charting every Plate since last autumn!'
+      - '\pf[TESSA,angry]Tessa: Beat Warden Sahar first so we earn her dig seal—then we''re marching straight into that Ossuary!'
       - var: [RB_CH5_STEP, 2]
     trigger: touch
     move: fixed
@@ -262,13 +294,18 @@ events:
   - commands:
     - if: $game_variables[154] == 1
       then:
-      - '\pf[TESSA,shocked]Tessa: Hold on—those brass calipers! You''re with Director Orin''s Directorate!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Dr. Solis. Ecological Directorate—Field Archivist. And you must be the two from Lumen.'
-      - '\pf[SOLIS,happy]Dr. Solis: Breathe, child. I''m copying sandstone, not stealing it. Look at the third panel.'
-      - 'Dr. Solis: Eighteen facets—seventeen elemental Plates and one blank keystone. The Jewel of Life.'
-      - '\pf[TESSA,angry]Tessa: You stole Lumen''s Zap Plate last week!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Stabilized an unstable municipal drain, Miss Tessa. There is a difference.'
-      - 'Dr. Solis: When Warden Sahar finishes testing you in the arena, tell her the dunes are already shifting.'
+      - '\pf[TESSA,shocked]Tessa: Hold it right there! Those brass calipers—that''s the Directorate''s crest!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.'
+      - 'Dr. Solis: And you two must be the persistent pair from Lumen''s concourse.'
+      - '\pf[SOLIS,happy]Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.'
+      - 'Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.'
+      - '\pf[TESSA,angry]Tessa: Save the museum tour! Your people stole Lumen''s Zap Plate and left half a million citizens in the dark!'
+      - '\pf[SOLIS,neutral]Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.'
+      - 'Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.'
+      - '\pf[TESSA,deadpan]Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.'
+      - '\pf[SOLIS,happy]Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.'
+      - '\pf[SOLIS,neutral]Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.'
       - move:
           who: RB Dr. Solis
           route:
@@ -278,9 +315,12 @@ events:
           - right
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: \PN—look at the wax stamp she dropped by the plinth.'
-      - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES." Dated SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
-      - '\pf[TESSA,angry]Tessa: Orin didn''t improvise a single thing! Beat Sahar first—then we''re going into that Ossuary!'
+      - '\pf[TESSA,angry]Tessa: Unbelievable! She talks about robbing a city like she''s shelving dusty notebooks!'
+      - '\pf[TESSA,shocked]Tessa: ...Wait a second. \PN—look by the base of the plinth. She dropped a red-wax archive tag!'
+      - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'
+      - '\pf[TESSA,serious]Tessa: Look at the date stamp, \PN. SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
+      - 'Tessa: Orin didn''t improvise that relief airship—they''ve been charting every Plate since last autumn!'
+      - '\pf[TESSA,angry]Tessa: Beat Warden Sahar first so we earn her dig seal—then we''re marching straight into that Ossuary!'
       - var: [RB_CH5_STEP, 2]
     trigger: touch
     move: fixed

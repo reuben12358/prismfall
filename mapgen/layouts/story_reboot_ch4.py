@@ -145,7 +145,9 @@ def concourse():
         MV('RB Tessa (night)', ['through_on', 'right', 'right', 'right', {'opacity': 0}]),
         P('ROOK', 'serious', "I need ONE trainer down in Plate Vault 952 with me right now—and ONE holding Mina's side of the square!"),
         P('REID', 'serious', "You call it, \\PN! Whichever post you don't take, I've got covered!"),
-        CH(["Hold Mina's square with the civilians.", 'Rush Plate Vault 952 with Rook.'],
+        CH(["Hold Mina's square with the civilians.",
+            'Rush Plate Vault 952 with Rook.',
+            'Dive down the service shaft alone before Rook grounds the grid.'],
            [[S('pf_choose(:ch4_lumen_split, :hold_square)'),
              P('REID', 'serious', "Got it! Stay with \\PN, Mina—I'll beat those thieves straight to the vault door!"),
              N('Mina', "Reid, wait for Warden Rook! Don't run ahead by yourself!"),
@@ -154,7 +156,11 @@ def concourse():
             [S('pf_choose(:ch4_lumen_split, :rush_vault)'),
              P('REID', 'serious', "Good! Go shut 'em down with Rook—I'm not letting a single thing touch Mina or this square!"),
              N('Mina', 'Be careful, \\PN! Bring the lights back on!'),
-             P('ROOK', 'serious', "On my heel, \\PN! Service lift's still running on backup cells—MOVE!")]], cancel=None),
+             P('ROOK', 'serious', "On my heel, \\PN! Service lift's still running on backup cells—MOVE!")],
+            [P('ROOK', 'shocked', "\\PN—WAIT! I haven't grounded the secondary busbars yet—the Zap Plate's live!"),
+             SE('Anim/Thunderbolt'),
+             P('ILANA', 'neutral', 'Seal the service hatch, Vex. Nobody survives a raw Plate arc in an ungrounded shaft.'),
+             S('Prismfall.game_over(:GO_RB_VAULT_ALONE)')]], cancel=0),
         MV('RB Rook (night)', ['through_on', 'up', 'up', 'up', 'up', {'opacity': 0}]),
         SETV(3)]
     # 4.4 -> the Spire's service lift (85,12): the Medic on the plaza heals on the way (the script's anchor)

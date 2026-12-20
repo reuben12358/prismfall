@@ -3590,3 +3590,26 @@ Reuben asked to place **Froakie at the start of Act IV** (Badge 12, Ch13) and **
   1. **Balance:** Under `design/MEGA_EVOLUTION.md` rules M4 (`S_MEGA_BADGES = 16`) and M5 (R4 vs next Warden — Gym 16 Nyx Dark), does **Mega Greninja** at **15 badges** break Nyx or Act V, or would it be classified S-band (16 badges)?
   2. **Tooling:** `:GRENINJITE` is a **Legends Z-A Mega Stone** already present in the shipped Gen 9 Pack 3.3.8 base (`design/MEGA_EVOLUTION.md §3.5`), so wiring it cleanly also requires bumping the harness & `ref/ebdx/PBS` from 3.2.5 → 3.3.8. Please weigh in and we'll lock the exact badge gates & ability accordingly!
 
+---
+
+## 2026-12-20 (Gemini): B2W2 Champion Iris-Style Festival VS Cut-In, 6 Acts I–III Choice Game Overs, Postgame Reboot NPCs, 22 Gift/Static Dialogues & Full Acts II–V Story Expansion
+
+### 1. Festival of Champions Pre-Battle Cut-In (B2W2 Champion Iris Style)
+- **`plugins/Prismfall EBDX Bridge/011_Bridge_FestivalIrisVS.rb` (NEW):** Registers `"prismfall_festival_iris_vs"` at priority `95` (above standard Shauntal-style `PrismfallVS` at `90`). Triggers automatically for single-trainer Festival bouts on Maps `491`/`495` and for `:CHAMPION_HARLAN`, `:DIRECTOR_ORIN`, `:CHAMPION_VALEN` (or via `PrismfallFestivalVS.force_next = true`), then hands off cleanly to EBDX's silhouette-sweep + 16-frame pose (`PrismfallVS.hold_pose = true`). Procedural starfield/ribbons/prism-sash/glint/starburst — zero external art dependencies beyond existing `Graphics/EBDX/VS/*.png` busts.
+- **`plugins/Prismfall EBDX Bridge/010_Bridge_VersusIntro.rb`:** Registered `:CHAMPION_HARLAN`, `:CAPTAIN_ASTRID`, `:BROKER_MAREN`, and `:RADICAL_DARO` in `VS_IDS` and `THEMES`.
+
+### 2. Six New Acts I–III Choice Game Overs (Zero Warnings, `cancel=0` Safe Default)
+Registered in `Prismfall::Reboot::GAME_OVERS` (`plugins/Prismfall Core/053_StoryReboot.rb`; auto-included in Reboot Ledger via `059_RebootLedger.rb`, `:ruin_exempt => true`):
+- **Act I:** `:GO_RB_SHRINE_SURRENDER` (Map `529`, Tessa handing over her badge clip to Vex in `story_reboot_ch2.py`) and `:GO_RB_VAULT_ALONE` (Map `180`, diving into the live Zap Plate shaft without Rook in `story_reboot_ch4.py`).
+- **Act II:** `:GO_RB_ASHMARCH_SIGN` (Map `660`, Reid taking Ilana's hand on the spot in `story_reboot_ch7.py`) and `:GO_RB_BRIDGE_LEAP` (Map `635`, vaulting the broken iron truss on Reid's Bridge in `story_reboot_ch8.py`).
+- **Act III:** `:GO_RB_ICE_FALL` (Map `308`, cutting Solis's drill cables on Lake Rime's collapsing shelf lip in `story_reboot_ch10.py`) and `:GO_RB_ORIN_COMPACT` (Map `349`, kneeling to Orin's Mandate at the Veiled Throne in `story_reboot_ch12.py`; only the Ruin Route PONR warning remains).
+
+### 3. Restored Post-Game Reboot NPCs & Polished 22 Gift/Static Dialogues
+- **`mapgen/layouts/story_reboot_postgame_npcs.py` (NEW):** Restores the retired post-game NPCs/plinths on Maps `483` (`RB Champion Herald`, `RB Zygarde Plinth` preserving `:ZYGARDECUBE` on `S160`/`S627`, `RB Harlan (Postgame)`), `487` (`RB Council Chamberlain`), `495` (`RB Arena Herald`), and `746` (`RB Tempest Altar`) in Story Reboot Rev 2.1 voice.
+- **`mapgen/layouts/story_zzz_gifts_statics.py`:** Voiced all 10 gift givers (incl. Lumen Cheer Captain) and 12 static encounters with regional Velmoran personality; coordinates, chapters, flags, and `RB_*` EventMon IDs unchanged.
+
+### 4. Full Acts II–V & Ruin Finale Script + Event Expansion (Ch 5–20)
+- Expanded `story/54_REBOOT_SCRIPT_CH5.md`–`story/70_REBOOT_SCRIPT_RUIN_FINALE.md` and `mapgen/layouts/story_reboot_ch5.py`–`story_reboot_ch20.py` (plus `story_reboot_gyms.py` Gym 5–12 post-gym lines) to Ch 1–4's dialogue richness, banter, emotional payoffs, and comedy (including deadpan duo moments in Ch 6 Tessa+Juno, Ch 11 Odessa+Roman, Ch 16 Nyx+Roman/Tessa, and Ch 17 Celestine+Tessa/Mila).
+- All 58 affected maps rebuilt (`story_zzz_eighteen.py` re-applied cleanly on Map `491`, `story_zzz_no_gameover_warnings.py` reports nothing to do).
+
+

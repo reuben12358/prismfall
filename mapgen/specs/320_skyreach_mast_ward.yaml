@@ -502,10 +502,52 @@ events:
   - commands:
     - if: $game_variables[160] == 1 && !pf_interlude?
       then:
-      - '\pf[ODESSA,serious]Odessa: Mandate warrants are coming up the Tetherline—I''m scrambling evacuation skiffs for civilians right now.'
-      - '\pf[MILA,serious]Mila: Warden Odessa, give me access to Stormwatch Spire! I''ll broadcast Tessa''s Ossuary proof across all seven kingdoms while \PN challenges
-        you!'
-      - '\pf[ODESSA,happy]Odessa: Bold kid. Take my roof switchboard key—and watch out, Vex''s crew was spotted near the Skybridge lift!'
+      - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
+      - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
+      - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
+      - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
+      - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
+      - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
+      - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
+      - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
+      - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
+      - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
+      - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
+      - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
+      - {se: Fly}
+      - {se: Cries/KILOWATTREL}
+      - {wait: 10}
+      - {se: Cries/WEAVILE}
+      - {wait: 12}
+      - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
+      - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - through_on
+          - down
+          - down
+          - left
+          - down
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - through_on
+          - down
+          - down
+          - right
+          - down
+          - {opacity: 0}
+          wait: true
+      - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
+      - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
+      - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
+      - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
+      - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
+      - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
@@ -532,10 +574,52 @@ events:
   - commands:
     - if: $game_variables[160] == 1 && !pf_interlude?
       then:
-      - '\pf[ODESSA,serious]Odessa: Mandate warrants are coming up the Tetherline—I''m scrambling evacuation skiffs for civilians right now.'
-      - '\pf[MILA,serious]Mila: Warden Odessa, give me access to Stormwatch Spire! I''ll broadcast Tessa''s Ossuary proof across all seven kingdoms while \PN challenges
-        you!'
-      - '\pf[ODESSA,happy]Odessa: Bold kid. Take my roof switchboard key—and watch out, Vex''s crew was spotted near the Skybridge lift!'
+      - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
+      - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
+      - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
+      - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
+      - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
+      - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
+      - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
+      - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
+      - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
+      - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
+      - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
+      - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
+      - {se: Fly}
+      - {se: Cries/KILOWATTREL}
+      - {wait: 10}
+      - {se: Cries/WEAVILE}
+      - {wait: 12}
+      - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
+      - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - through_on
+          - down
+          - down
+          - left
+          - down
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - through_on
+          - down
+          - down
+          - right
+          - down
+          - {opacity: 0}
+          wait: true
+      - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
+      - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
+      - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
+      - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
+      - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
+      - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
@@ -559,10 +643,52 @@ events:
   - commands:
     - if: $game_variables[160] == 1 && !pf_interlude?
       then:
-      - '\pf[ODESSA,serious]Odessa: Mandate warrants are coming up the Tetherline—I''m scrambling evacuation skiffs for civilians right now.'
-      - '\pf[MILA,serious]Mila: Warden Odessa, give me access to Stormwatch Spire! I''ll broadcast Tessa''s Ossuary proof across all seven kingdoms while \PN challenges
-        you!'
-      - '\pf[ODESSA,happy]Odessa: Bold kid. Take my roof switchboard key—and watch out, Vex''s crew was spotted near the Skybridge lift!'
+      - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
+      - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
+      - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
+      - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
+      - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
+      - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
+      - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
+      - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
+      - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
+      - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
+      - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
+      - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
+      - {se: Fly}
+      - {se: Cries/KILOWATTREL}
+      - {wait: 10}
+      - {se: Cries/WEAVILE}
+      - {wait: 12}
+      - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
+      - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - through_on
+          - down
+          - down
+          - left
+          - down
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - through_on
+          - down
+          - down
+          - right
+          - down
+          - {opacity: 0}
+          wait: true
+      - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
+      - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
+      - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
+      - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
+      - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
+      - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
@@ -579,5 +705,221 @@ events:
     cond:
       var: [RB_CH11_STEP, 2]
     through: true
+  story: reboot_ch11
+- type: event
+  name: RB Roman (Evac)
+  at: [21, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[160] == 1 && !pf_interlude?
+      then:
+      - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
+      - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
+      - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
+      - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
+      - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
+      - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
+      - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
+      - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
+      - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
+      - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
+      - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
+      - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
+      - {se: Fly}
+      - {se: Cries/KILOWATTREL}
+      - {wait: 10}
+      - {se: Cries/WEAVILE}
+      - {wait: 12}
+      - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
+      - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - through_on
+          - down
+          - down
+          - left
+          - down
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - through_on
+          - down
+          - down
+          - right
+          - down
+          - {opacity: 0}
+          wait: true
+      - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
+      - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
+      - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
+      - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
+      - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
+      - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
+      - {script: pf_interlude_start(8)}
+      - transfer: {map: 744, x: 10, y: 22, dir: up}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROMAN, dir: left}
+    cond:
+      var: [RB_CH11_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+  story: reboot_ch11
+- type: event
+  name: RB Air-Marshal A
+  at: [19, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[160] == 1 && !pf_interlude?
+      then:
+      - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
+      - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
+      - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
+      - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
+      - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
+      - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
+      - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
+      - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
+      - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
+      - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
+      - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
+      - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
+      - {se: Fly}
+      - {se: Cries/KILOWATTREL}
+      - {wait: 10}
+      - {se: Cries/WEAVILE}
+      - {wait: 12}
+      - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
+      - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - through_on
+          - down
+          - down
+          - left
+          - down
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - through_on
+          - down
+          - down
+          - right
+          - down
+          - {opacity: 0}
+          wait: true
+      - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
+      - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
+      - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
+      - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
+      - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
+      - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
+      - {script: pf_interlude_start(8)}
+      - transfer: {map: 744, x: 10, y: 22, dir: up}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: up}
+    cond:
+      var: [RB_CH11_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+  story: reboot_ch11
+- type: event
+  name: RB Air-Marshal B
+  at: [21, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[160] == 1 && !pf_interlude?
+      then:
+      - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
+      - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
+      - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
+      - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
+      - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
+      - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
+      - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
+      - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
+      - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
+      - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
+      - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
+      - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
+      - {se: Fly}
+      - {se: Cries/KILOWATTREL}
+      - {wait: 10}
+      - {se: Cries/WEAVILE}
+      - {wait: 12}
+      - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
+      - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - through_on
+          - down
+          - down
+          - left
+          - down
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - through_on
+          - down
+          - down
+          - right
+          - down
+          - {opacity: 0}
+          wait: true
+      - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
+      - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
+      - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
+      - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
+      - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
+      - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
+      - {script: pf_interlude_start(8)}
+      - transfer: {map: 744, x: 10, y: 22, dir: up}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: up}
+    cond:
+      var: [RB_CH11_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
   story: reboot_ch11
 raw: data/raw/320.npy

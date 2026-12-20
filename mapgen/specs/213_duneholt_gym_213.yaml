@@ -169,14 +169,18 @@ events:
       - 'Sahar: My excavators will teach yours Strength.'
       - 'Sahar: They''ve been waiting for an excuse.'
       - {script: pfm_fade_in(20)}
-      - '\pf[SAHAR,serious,,RB Sahar]Sahar: Tessa told me about that Directorate archivist in the Mural Gallery.'
-      - 'Sahar: My canyon runners heard bone-sand humming beneath the Ossuary off Marrow Road all morning.'
-      - 'Sahar: Take my seal to the Ossuary of Dunes. Find out what she dug up down there.'
+      - 'Sahar: Most challengers try to bully the dunes instead of reading the wind. Come back anytime for mint tea.'
+      - '\pf[SAHAR,serious,,RB Sahar]Sahar: Now let''s drop the pleasantries. Tessa brought me that Directorate wax tag from the Mural Gallery.'
+      - 'Sahar: Crownhaven archivists only get that polite when they''re already packing someone else''s silverware.'
+      - 'Sahar: My canyon runners heard bone-sand humming beneath the Ossuary off Marrow Road since before dawn.'
+      - '\pf[SAHAR,neutral,,RB Sahar]Sahar: Take my seal to the Ossuary of Dunes. Find out what Dr. Solis dug up down there.'
       - selfswitch: [A, true]
   - trigger: action
     move: fixed
     graphic: {sprite: SAHAR, dir: down}
-    commands: ['\pf[SAHAR,serious,,RB Sahar]Sahar: Tessa told me about that Directorate archivist in the Mural Gallery.', 'Sahar: My canyon runners heard bone-sand
-        humming beneath the Ossuary off Marrow Road all morning.', 'Sahar: Take my seal to the Ossuary of Dunes. Find out what she dug up down there.']
+    commands: ['Sahar: Most challengers try to bully the dunes instead of reading the wind. Come back anytime for mint tea.', '\pf[SAHAR,serious,,RB Sahar]Sahar:
+        Now let''s drop the pleasantries. Tessa brought me that Directorate wax tag from the Mural Gallery.', 'Sahar: Crownhaven archivists only get that polite when
+        they''re already packing someone else''s silverware.', 'Sahar: My canyon runners heard bone-sand humming beneath the Ossuary off Marrow Road since before
+        dawn.', '\pf[SAHAR,neutral,,RB Sahar]Sahar: Take my seal to the Ossuary of Dunes. Find out what Dr. Solis dug up down there.']
     cond: {self: A}
   story: reboot_gyms

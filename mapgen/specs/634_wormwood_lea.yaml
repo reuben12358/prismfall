@@ -373,18 +373,40 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
-      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
-      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
-      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
-      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
-      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
+      - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
+      - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - {se: Player bump}
+      - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
+      - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
+      - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
+      - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
+      - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
+      - {se: Switch}
+      - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
+      - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
+      - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
+      - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
+      - {se: Door exit}
+      - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
+      - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
-        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
+            let him talk you into tasting his tea.']
         else:
-        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - '\pf[JUNO,neutral]Juno: Swamp footing trips everybody up at first! Hold still—let me patch your partners up.'
         - {se: Heal}
         - {heal: true}
-      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+        - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
+      - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
+      - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
       - var: [RB_CH6_STEP, 1]
     trigger: action
     move: fixed
@@ -408,18 +430,40 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
-      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
-      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
-      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
-      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
-      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
+      - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
+      - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - {se: Player bump}
+      - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
+      - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
+      - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
+      - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
+      - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
+      - {se: Switch}
+      - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
+      - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
+      - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
+      - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
+      - {se: Door exit}
+      - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
+      - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
-        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
+            let him talk you into tasting his tea.']
         else:
-        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - '\pf[JUNO,neutral]Juno: Swamp footing trips everybody up at first! Hold still—let me patch your partners up.'
         - {se: Heal}
         - {heal: true}
-      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+        - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
+      - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
+      - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
       - var: [RB_CH6_STEP, 1]
     trigger: touch
     move: fixed
@@ -444,18 +488,40 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
-      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
-      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
-      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
-      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
-      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
+      - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
+      - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - {se: Player bump}
+      - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
+      - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
+      - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
+      - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
+      - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
+      - {se: Switch}
+      - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
+      - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
+      - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
+      - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
+      - {se: Door exit}
+      - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
+      - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
-        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
+            let him talk you into tasting his tea.']
         else:
-        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - '\pf[JUNO,neutral]Juno: Swamp footing trips everybody up at first! Hold still—let me patch your partners up.'
         - {se: Heal}
         - {heal: true}
-      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+        - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
+      - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
+      - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
       - var: [RB_CH6_STEP, 1]
     trigger: touch
     move: fixed
@@ -480,18 +546,40 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
-      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
-      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
-      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
-      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
-      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
+      - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
+      - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - {se: Player bump}
+      - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
+      - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
+      - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
+      - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
+      - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
+      - {se: Switch}
+      - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
+      - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
+      - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
+      - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
+      - {se: Door exit}
+      - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
+      - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
-        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
+            let him talk you into tasting his tea.']
         else:
-        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - '\pf[JUNO,neutral]Juno: Swamp footing trips everybody up at first! Hold still—let me patch your partners up.'
         - {se: Heal}
         - {heal: true}
-      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+        - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
+      - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
+      - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
       - var: [RB_CH6_STEP, 1]
     trigger: touch
     move: fixed
@@ -516,18 +604,40 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
-      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
-      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
-      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
-      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
-      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
+      - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
+      - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - {se: Player bump}
+      - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
+      - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
+      - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
+      - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
+      - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
+      - {se: Switch}
+      - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
+      - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
+      - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
+      - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
+      - {se: Door exit}
+      - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
+      - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
-        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
+            let him talk you into tasting his tea.']
         else:
-        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - '\pf[JUNO,neutral]Juno: Swamp footing trips everybody up at first! Hold still—let me patch your partners up.'
         - {se: Heal}
         - {heal: true}
-      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+        - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
+      - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
+      - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
       - var: [RB_CH6_STEP, 1]
     trigger: touch
     move: fixed
@@ -552,18 +662,40 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
-      - '\pf[JUNO,happy]Juno: \PN! Tessa! Look at this—Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall...'
-      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!'
-      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate powering it? Just on its own?'
-      - '\pf[JUNO,happy]Juno: Slowly, yes! That proves Orin''s half-truth wrong: Velmora doesn''t die if the Plates rest!'
-      - 'Juno: Before you head into Mirefen—let me test how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
+      - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
+      - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
+      - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - {se: Player bump}
+      - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
+      - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
+      - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
+      - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
+      - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
+      - {se: Switch}
+      - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
+      - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
+      - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
+      - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
+      - {se: Door exit}
+      - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
+      - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
-        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink at the marsh terrain! Corvin''s gonna love fighting you.']
+        then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
+            let him talk you into tasting his tea.']
         else:
-        - '\pf[JUNO,neutral]Juno: Swamp slows everybody down at first! Let me patch your team up before Mirefen.'
+        - '\pf[JUNO,neutral]Juno: Swamp footing trips everybody up at first! Hold still—let me patch your partners up.'
         - {se: Heal}
         - {heal: true}
-      - '\pf[JUNO,serious]Juno: Careful down at the Mirefen lift-docks—Maren''s Nadir crew is on strike and Vex was spotted sniffing around.'
+        - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
+      - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
+      - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
       - var: [RB_CH6_STEP, 1]
     trigger: touch
     move: fixed

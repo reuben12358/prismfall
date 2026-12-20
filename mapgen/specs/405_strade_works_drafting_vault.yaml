@@ -493,26 +493,40 @@ events:
       then:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - 'Narration: In the Drafting Vault, Roman finds Dr. Solis''s red-ink schematic wired into Magnus''s Crucible relays.'
-      - '\pf[ROMAN,shocked]Roman: ...Wait. This secondary bypass isn''t stabilizing Cogsworth—it vents lethal overload straight into the lower foundry wards!'
-      - 'Narration: Director Orin steps quietly out of the upper shadow.'
-      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The wards can be evacuated in twenty minutes—once the Jewel is bound, nobody freezes again.'
-      - '\pf[ORIN,happy]Director Orin: Harlan failed the test in Lucent. Velmora needs a Champion with backbone, not sentiment. Stand with me, and the seat is yours.'
+      - 'Narration: Inside the oil-scented Drafting Vault, Roman pulls back a canvas tarp over Dr. Solis''s red-ink Crucible annex.'
+      - '\pf[ROMAN,shocked]Roman: ...Hold on. Page four isn''t a load-balancer at all!'
+      - 'Roman: This secondary bypass vents lethal thermal overload straight into Cogsworth''s lower foundry wards!'
+      - 'Narration: Quiet footsteps echo from the upper catwalk as Director Orin steps out of the iron shadow.'
+      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The lower blocks clear in twenty minutes.'
+      - 'Director Orin: Once the Bound Jewel locks, no Velmoran furnace will ever starve through winter again.'
+      - '\pf[ORIN,serious]Director Orin: Harlan failed the test in Lucent because he mistook sentiment for stewardship. Velmora needs spine, not apologies.'
+      - '\pf[ORIN,happy]Director Orin: You have clarity and zero illusions. Stand with the Mandate, and the Champion''s seat is yours before the Equinox.'
       - if: pf_chose?(:ch15_roman_deal, :clean)
         then:
+        - 'Narration: Roman studies the red-ink annex for one silent beat—then snaps the binder shut.'
         - '\pf[ROMAN,deadpan]Roman: ...Pass.'
         - '\pf[ORIN,shocked]Director Orin: Excuse me?'
-        - '\pf[ROMAN,smug]Roman: You heard me. I don''t want a throne handed over on rigged blueprints—and I don''t need you clearing \PN out of my bracket.'
-        - '\pf[ROMAN,serious]Roman: Look at page four, Magnus. Your "partner" wired your own city to fry.'
-        - '\pf[MAGNUS,angry]Magnus: ...So she did. Thank you, boy. I''ll handle the secondary relays myself when the time comes.'
+        - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
+        - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
+        - 'Narration: Roman slides the steel-clipped folder across the table straight to Warden Magnus in the doorway.'
+        - '\pf[ROMAN,serious]Roman: Read page four, Magnus. Your shiny new partner wired your own city to fry.'
+        - '\pf[MAGNUS,angry]Magnus: ...Well, well. Dr. Solis swore up and down she only touched the main busbar.'
+        - '\pf[MAGNUS,deadpan]Magnus: Never trust a shiny theorist with a soldering iron. You call this ''stabilizing'' my wards, Director?'
+        - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
+        - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
+        - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
+        - '\pf[MAGNUS,serious]Magnus: Thank you, boy. Keep walking straight—you''ve got sharper eyes than half my foremen.'
         - move:
             who: RB Orin (Vault)
             route:
             - up
             - {opacity: 0}
             wait: true
-        else: ['\pf[ROMAN,serious]Roman: \PN cut corners on that bridge when it got hard. If nobody else has the spine to finish this, I''ll take the seat.', '\pf[ORIN,happy]Director
-            Orin: Wise. Commander Hollis will keep the Foundry Floor clear of interruptions.']
+        else: ['Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.', '\pf[ROMAN,serious]Roman: I watched \PN
+            bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.', '\pf[ROMAN,deadpan]Roman: If nobody else on this
+            circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.', '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics.
+            Commander Hollis will keep the Foundry Floor clear of interruptions.', '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director.
+            Just keep my turbines standing.']
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}
@@ -538,7 +552,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[MAGNUS,serious]Magnus: These are my relays, boy. Speak plainly.']
+  - commands: ['\pf[MAGNUS,serious]Magnus: Touch my calipers without asking, boy, and I''ll weld your boots down. These are my relays—speak plainly.']
     trigger: action
     move: fixed
     graphic: {sprite: MAGNUS, dir: down}
@@ -563,26 +577,40 @@ events:
       then:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - 'Narration: In the Drafting Vault, Roman finds Dr. Solis''s red-ink schematic wired into Magnus''s Crucible relays.'
-      - '\pf[ROMAN,shocked]Roman: ...Wait. This secondary bypass isn''t stabilizing Cogsworth—it vents lethal overload straight into the lower foundry wards!'
-      - 'Narration: Director Orin steps quietly out of the upper shadow.'
-      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The wards can be evacuated in twenty minutes—once the Jewel is bound, nobody freezes again.'
-      - '\pf[ORIN,happy]Director Orin: Harlan failed the test in Lucent. Velmora needs a Champion with backbone, not sentiment. Stand with me, and the seat is yours.'
+      - 'Narration: Inside the oil-scented Drafting Vault, Roman pulls back a canvas tarp over Dr. Solis''s red-ink Crucible annex.'
+      - '\pf[ROMAN,shocked]Roman: ...Hold on. Page four isn''t a load-balancer at all!'
+      - 'Roman: This secondary bypass vents lethal thermal overload straight into Cogsworth''s lower foundry wards!'
+      - 'Narration: Quiet footsteps echo from the upper catwalk as Director Orin steps out of the iron shadow.'
+      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The lower blocks clear in twenty minutes.'
+      - 'Director Orin: Once the Bound Jewel locks, no Velmoran furnace will ever starve through winter again.'
+      - '\pf[ORIN,serious]Director Orin: Harlan failed the test in Lucent because he mistook sentiment for stewardship. Velmora needs spine, not apologies.'
+      - '\pf[ORIN,happy]Director Orin: You have clarity and zero illusions. Stand with the Mandate, and the Champion''s seat is yours before the Equinox.'
       - if: pf_chose?(:ch15_roman_deal, :clean)
         then:
+        - 'Narration: Roman studies the red-ink annex for one silent beat—then snaps the binder shut.'
         - '\pf[ROMAN,deadpan]Roman: ...Pass.'
         - '\pf[ORIN,shocked]Director Orin: Excuse me?'
-        - '\pf[ROMAN,smug]Roman: You heard me. I don''t want a throne handed over on rigged blueprints—and I don''t need you clearing \PN out of my bracket.'
-        - '\pf[ROMAN,serious]Roman: Look at page four, Magnus. Your "partner" wired your own city to fry.'
-        - '\pf[MAGNUS,angry]Magnus: ...So she did. Thank you, boy. I''ll handle the secondary relays myself when the time comes.'
+        - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
+        - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
+        - 'Narration: Roman slides the steel-clipped folder across the table straight to Warden Magnus in the doorway.'
+        - '\pf[ROMAN,serious]Roman: Read page four, Magnus. Your shiny new partner wired your own city to fry.'
+        - '\pf[MAGNUS,angry]Magnus: ...Well, well. Dr. Solis swore up and down she only touched the main busbar.'
+        - '\pf[MAGNUS,deadpan]Magnus: Never trust a shiny theorist with a soldering iron. You call this ''stabilizing'' my wards, Director?'
+        - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
+        - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
+        - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
+        - '\pf[MAGNUS,serious]Magnus: Thank you, boy. Keep walking straight—you''ve got sharper eyes than half my foremen.'
         - move:
             who: RB Orin (Vault)
             route:
             - up
             - {opacity: 0}
             wait: true
-        else: ['\pf[ROMAN,serious]Roman: \PN cut corners on that bridge when it got hard. If nobody else has the spine to finish this, I''ll take the seat.', '\pf[ORIN,happy]Director
-            Orin: Wise. Commander Hollis will keep the Foundry Floor clear of interruptions.']
+        else: ['Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.', '\pf[ROMAN,serious]Roman: I watched \PN
+            bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.', '\pf[ROMAN,deadpan]Roman: If nobody else on this
+            circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.', '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics.
+            Commander Hollis will keep the Foundry Floor clear of interruptions.', '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director.
+            Just keep my turbines standing.']
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}
@@ -615,26 +643,40 @@ events:
       then:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - 'Narration: In the Drafting Vault, Roman finds Dr. Solis''s red-ink schematic wired into Magnus''s Crucible relays.'
-      - '\pf[ROMAN,shocked]Roman: ...Wait. This secondary bypass isn''t stabilizing Cogsworth—it vents lethal overload straight into the lower foundry wards!'
-      - 'Narration: Director Orin steps quietly out of the upper shadow.'
-      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The wards can be evacuated in twenty minutes—once the Jewel is bound, nobody freezes again.'
-      - '\pf[ORIN,happy]Director Orin: Harlan failed the test in Lucent. Velmora needs a Champion with backbone, not sentiment. Stand with me, and the seat is yours.'
+      - 'Narration: Inside the oil-scented Drafting Vault, Roman pulls back a canvas tarp over Dr. Solis''s red-ink Crucible annex.'
+      - '\pf[ROMAN,shocked]Roman: ...Hold on. Page four isn''t a load-balancer at all!'
+      - 'Roman: This secondary bypass vents lethal thermal overload straight into Cogsworth''s lower foundry wards!'
+      - 'Narration: Quiet footsteps echo from the upper catwalk as Director Orin steps out of the iron shadow.'
+      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The lower blocks clear in twenty minutes.'
+      - 'Director Orin: Once the Bound Jewel locks, no Velmoran furnace will ever starve through winter again.'
+      - '\pf[ORIN,serious]Director Orin: Harlan failed the test in Lucent because he mistook sentiment for stewardship. Velmora needs spine, not apologies.'
+      - '\pf[ORIN,happy]Director Orin: You have clarity and zero illusions. Stand with the Mandate, and the Champion''s seat is yours before the Equinox.'
       - if: pf_chose?(:ch15_roman_deal, :clean)
         then:
+        - 'Narration: Roman studies the red-ink annex for one silent beat—then snaps the binder shut.'
         - '\pf[ROMAN,deadpan]Roman: ...Pass.'
         - '\pf[ORIN,shocked]Director Orin: Excuse me?'
-        - '\pf[ROMAN,smug]Roman: You heard me. I don''t want a throne handed over on rigged blueprints—and I don''t need you clearing \PN out of my bracket.'
-        - '\pf[ROMAN,serious]Roman: Look at page four, Magnus. Your "partner" wired your own city to fry.'
-        - '\pf[MAGNUS,angry]Magnus: ...So she did. Thank you, boy. I''ll handle the secondary relays myself when the time comes.'
+        - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
+        - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
+        - 'Narration: Roman slides the steel-clipped folder across the table straight to Warden Magnus in the doorway.'
+        - '\pf[ROMAN,serious]Roman: Read page four, Magnus. Your shiny new partner wired your own city to fry.'
+        - '\pf[MAGNUS,angry]Magnus: ...Well, well. Dr. Solis swore up and down she only touched the main busbar.'
+        - '\pf[MAGNUS,deadpan]Magnus: Never trust a shiny theorist with a soldering iron. You call this ''stabilizing'' my wards, Director?'
+        - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
+        - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
+        - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
+        - '\pf[MAGNUS,serious]Magnus: Thank you, boy. Keep walking straight—you''ve got sharper eyes than half my foremen.'
         - move:
             who: RB Orin (Vault)
             route:
             - up
             - {opacity: 0}
             wait: true
-        else: ['\pf[ROMAN,serious]Roman: \PN cut corners on that bridge when it got hard. If nobody else has the spine to finish this, I''ll take the seat.', '\pf[ORIN,happy]Director
-            Orin: Wise. Commander Hollis will keep the Foundry Floor clear of interruptions.']
+        else: ['Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.', '\pf[ROMAN,serious]Roman: I watched \PN
+            bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.', '\pf[ROMAN,deadpan]Roman: If nobody else on this
+            circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.', '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics.
+            Commander Hollis will keep the Foundry Floor clear of interruptions.', '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director.
+            Just keep my turbines standing.']
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}
@@ -667,26 +709,40 @@ events:
       then:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - 'Narration: In the Drafting Vault, Roman finds Dr. Solis''s red-ink schematic wired into Magnus''s Crucible relays.'
-      - '\pf[ROMAN,shocked]Roman: ...Wait. This secondary bypass isn''t stabilizing Cogsworth—it vents lethal overload straight into the lower foundry wards!'
-      - 'Narration: Director Orin steps quietly out of the upper shadow.'
-      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The wards can be evacuated in twenty minutes—once the Jewel is bound, nobody freezes again.'
-      - '\pf[ORIN,happy]Director Orin: Harlan failed the test in Lucent. Velmora needs a Champion with backbone, not sentiment. Stand with me, and the seat is yours.'
+      - 'Narration: Inside the oil-scented Drafting Vault, Roman pulls back a canvas tarp over Dr. Solis''s red-ink Crucible annex.'
+      - '\pf[ROMAN,shocked]Roman: ...Hold on. Page four isn''t a load-balancer at all!'
+      - 'Roman: This secondary bypass vents lethal thermal overload straight into Cogsworth''s lower foundry wards!'
+      - 'Narration: Quiet footsteps echo from the upper catwalk as Director Orin steps out of the iron shadow.'
+      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The lower blocks clear in twenty minutes.'
+      - 'Director Orin: Once the Bound Jewel locks, no Velmoran furnace will ever starve through winter again.'
+      - '\pf[ORIN,serious]Director Orin: Harlan failed the test in Lucent because he mistook sentiment for stewardship. Velmora needs spine, not apologies.'
+      - '\pf[ORIN,happy]Director Orin: You have clarity and zero illusions. Stand with the Mandate, and the Champion''s seat is yours before the Equinox.'
       - if: pf_chose?(:ch15_roman_deal, :clean)
         then:
+        - 'Narration: Roman studies the red-ink annex for one silent beat—then snaps the binder shut.'
         - '\pf[ROMAN,deadpan]Roman: ...Pass.'
         - '\pf[ORIN,shocked]Director Orin: Excuse me?'
-        - '\pf[ROMAN,smug]Roman: You heard me. I don''t want a throne handed over on rigged blueprints—and I don''t need you clearing \PN out of my bracket.'
-        - '\pf[ROMAN,serious]Roman: Look at page four, Magnus. Your "partner" wired your own city to fry.'
-        - '\pf[MAGNUS,angry]Magnus: ...So she did. Thank you, boy. I''ll handle the secondary relays myself when the time comes.'
+        - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
+        - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
+        - 'Narration: Roman slides the steel-clipped folder across the table straight to Warden Magnus in the doorway.'
+        - '\pf[ROMAN,serious]Roman: Read page four, Magnus. Your shiny new partner wired your own city to fry.'
+        - '\pf[MAGNUS,angry]Magnus: ...Well, well. Dr. Solis swore up and down she only touched the main busbar.'
+        - '\pf[MAGNUS,deadpan]Magnus: Never trust a shiny theorist with a soldering iron. You call this ''stabilizing'' my wards, Director?'
+        - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
+        - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
+        - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
+        - '\pf[MAGNUS,serious]Magnus: Thank you, boy. Keep walking straight—you''ve got sharper eyes than half my foremen.'
         - move:
             who: RB Orin (Vault)
             route:
             - up
             - {opacity: 0}
             wait: true
-        else: ['\pf[ROMAN,serious]Roman: \PN cut corners on that bridge when it got hard. If nobody else has the spine to finish this, I''ll take the seat.', '\pf[ORIN,happy]Director
-            Orin: Wise. Commander Hollis will keep the Foundry Floor clear of interruptions.']
+        else: ['Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.', '\pf[ROMAN,serious]Roman: I watched \PN
+            bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.', '\pf[ROMAN,deadpan]Roman: If nobody else on this
+            circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.', '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics.
+            Commander Hollis will keep the Foundry Floor clear of interruptions.', '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director.
+            Just keep my turbines standing.']
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}

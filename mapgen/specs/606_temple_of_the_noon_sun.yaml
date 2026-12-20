@@ -134,17 +134,17 @@ events:
   pages:
   - commands:
     - if: pfm?(:rb_octave2_done)
-      then: ['Octave Singer (Noon): Your Sun Stone is banked with our sixth voice. Seek the rest of the Octave!']
+      then: ['Octave Singer (Noon): Your Sun Stone rests safely with our sixth voice. Seek the rest of the Octave, traveller!']
       else:
-      - 'Octave Singer (Noon): Noon sun sharpens every mind. Test your lead against my Espeon''s rhythm?'
+      - 'Octave Singer (Noon): High sun burns away every shadow. Care to test your lead against my Espeon''s noon rhythm?'
       - choices: [Accept the Noon test., Another time.]
         branches:
         - - if: Prismfall::Reboot.wild_pair([[:ESPEON, 43, 0]], :MINDSCAPE)
             then:
-            - 'Octave Singer (Noon): Clean focus! I''ve banked a Sun Stone for the Octave''s gift Eevee.'
+            - 'Octave Singer (Noon): Clear as desert glass! I''ve banked a Sun Stone for the Octave''s gift Eevee.'
             - {script: 'Prismfall::Reboot.octave_bank(2, :SUNSTONE)'}
             - {script: 'pfm_set(:rb_octave2_done)'}
-            else: ['Octave Singer (Noon): The glare threw you off—regroup and come back whenever you''re ready.']
+            else: ['Octave Singer (Noon): The noon glare threw off your timing—step into the shade and try again whenever you''re ready.']
         - []
         cancel: 1
     trigger: action

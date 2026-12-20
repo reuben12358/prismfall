@@ -1500,15 +1500,20 @@ events:
   - commands:
     - if: $game_variables[155] == 1
       then:
+      - '\pf[CORVIN,deadpan]Corvin: If you two keep shouting on my clinic porch, I''m billing both factions for ear-drops.'
       - '\pf[CORVIN,serious]Corvin: Keep your voices down—my patients are breathing Zenith''s blackout runoff!'
-      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" come with Directorate inspectors counting every crate in Nadir!'
-      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights!'
-      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift locked all night—makes my job under the marsh way quieter.'
-      - '\pf[CORVIN,angry]Corvin: Vex! Stay away from the marsh intakes—the Toxic Plate vein is holding the bog stable!'
-      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s rookie can swim in poison!'
+      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" docked with Directorate inspectors counting every crate in Nadir!'
+      - 'Maren: Funny how Crownhaven only finds the stairs to the bottom floor when there''s a padlock in their pocket.'
+      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights in ink!'
+      - '\pf[CORVIN,neutral]Corvin: I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can''t breathe principles.'
+      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter.'
+      - '\pf[CORVIN,angry]Corvin: Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!'
+      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s shiny rookie can swim in corrosive sludge!'
       - if: setBattleRule("field", :CORROSIVE_MIRE); TrainerBattle.start(:FIXER_VEX, "Vex", 3)
         then:
-        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour. Once the town splits, I walk right back in!'
+        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour!'
+        - 'Vex: Soon as Nadir and Zenith finish chewing each other''s throats, I walk right back in!'
         - move:
             who: RB Vex (Mirefen)
             route:
@@ -1518,10 +1523,12 @@ events:
             - left
             - {opacity: 0}
             wait: true
-        - '\pf[CORVIN,serious]Corvin: Thank you, \PN. But Vex is right about one thing—if Maren and the Zenith convoy don''t settle by dusk...'
-        - 'Corvin: ...the runoff overwhelms the intake and the Toxic Plate fractures right into Orin''s lap.'
-        - '\pf[CORVIN,neutral]Corvin: If you clear the three clogged Bone-Char Filter Towers around Mirefen first, I can broker a Third Road.'
-        - 'Corvin: Otherwise, come back to me when you''re ready to call who gets the docks.'
+        - '\pf[CORVIN,serious]Corvin: Much obliged, \PN. Clean dosing under pressure.'
+        - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
+        - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
+        - '\pf[CORVIN,neutral]Corvin: There IS a remedy, if you''ve got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen.'
+        - 'Corvin: Flush all three grates, and I can broker a Third Road—clean water without Zenith''s collars.'
+        - '\pf[CORVIN,deadpan]Corvin: Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple.'
         - var: [RB_CH6_STEP, 2]
     trigger: action
     move: fixed
@@ -1529,25 +1536,29 @@ events:
     cond:
       var: [RB_CH6_STEP, 1]
   - commands:
-    - '\pf[CORVIN,serious]Corvin: The tide''s turning, \PN. How do we break this deadlock?'
+    - '\pf[CORVIN,serious]Corvin: The tide''s turning and my tonic kettle''s nearly dry, \PN. How do we break this deadlock?'
     - if: pfm?(:sq_mirefen_filters_done)
       then:
       - choices: [Open the Bone-Char Filter Towers, Back Maren's dock strike, Back Zenith's relief convoy, Wait—I need a moment.]
         branches:
         - - {script: 'pf_choose(:ch6_mirefen_strike, :third_road)'}
-          - '\pf[CORVIN,happy]Corvin: The filter towers are running clean! Neither Zenith''s inspectors nor Vex''s raiders have a foothold left!'
-          - '\pf[MAREN,happy]Maren: Huh. Clean water AND no Crownhaven collars? Alright, rookie—you earned Nadir''s door-key too.'
-          - '\pf[CORVIN,neutral]Corvin: My Gym doors are open at the east boardwalk. Step onto the mire and earn Badge Six!'
+          - '\pf[CORVIN,happy]Corvin: Hear that hum? All three bone-char towers are pulling crystal-clear!'
+          - '\pf[CORVIN,deadpan]Corvin: I just handed Zenith''s lead inspector a cup of filtered mire water to sign our receipt. He forgot his umbrella.'
+          - '\pf[MAREN,happy]Maren: Clean water, open lifts, AND zero Crownhaven collars? Hah—you''ve got sharper hands than half my brokers!'
+          - 'Maren: Alright, rookie—you earned Nadir''s door-key too. Neither Zenith nor Vex has a foothold left here!'
+          - '\pf[CORVIN,neutral]Corvin: The Toxic Plate rests undisturbed below. My Gym doors are open on the east boardwalk—earn Badge Six!'
           - var: [RB_CH6_STEP, 3]
         - - {script: 'pf_choose(:ch6_mirefen_strike, :strike)'}
           - '\pf[MAREN,happy]Maren: You stood with the bottom floor when it counted, \PN. Nadir doesn''t forget a debt.'
-          - '\pf[CORVIN,sad]Corvin: The docks hold—but while we argued, Vex''s team tapped the south vein. The Toxic Plate is gone.'
-          - '\pf[CORVIN,neutral]Corvin: My Gym doors are open at the east boardwalk. Step onto the mire and earn Badge Six!'
+          - 'Maren: Flash our chalk-marks when you hit Underveil later—doors open for folks who don''t sell us out.'
+          - '\pf[CORVIN,sad]Corvin: The docks stay free—and while we held the steps, Vex''s crew tapped the south vein. The Toxic Plate is gone.'
+          - '\pf[CORVIN,neutral]Corvin: Bitter medicine, \PN. My Gym doors are open on the east boardwalk—come earn Badge Six.'
           - var: [RB_CH6_STEP, 3]
         - - {script: 'pf_choose(:ch6_mirefen_strike, :convoy)'}
-          - '\pf[MAREN,angry]Maren: Figures! Another Crownhaven badge-clipper signing away our lifts. Don''t come begging in Underveil!'
-          - '\pf[CORVIN,sad]Corvin: The convoy flushed the marsh—and Directorate inspectors sealed the Toxic Plate into their crate.'
-          - '\pf[CORVIN,neutral]Corvin: My Gym doors are open at the east boardwalk. Step onto the mire and earn Badge Six!'
+          - '\pf[MAREN,angry]Maren: Figures! Another Crownhaven badge-clipper signing away our lifts for a pat on the head!'
+          - 'Maren: Remember this dock if you ever come begging in Underveil, rookie—you just torched the bridge.'
+          - '\pf[CORVIN,sad]Corvin: The convoy flushed the basin in an hour—and Directorate inspectors crated the Toxic Plate before the foam settled.'
+          - '\pf[CORVIN,deadpan]Corvin: Efficient, tidy, and permanently expensive. My Gym doors are open on the east boardwalk.'
           - var: [RB_CH6_STEP, 3]
         - []
         cancel: 3
@@ -1556,15 +1567,17 @@ events:
         branches:
         - - {script: 'pf_choose(:ch6_mirefen_strike, :strike)'}
           - '\pf[MAREN,happy]Maren: You stood with the bottom floor when it counted, \PN. Nadir doesn''t forget a debt.'
-          - '\pf[CORVIN,sad]Corvin: The docks hold—but while we argued, Vex''s team tapped the south vein. The Toxic Plate is gone.'
-          - '\pf[CORVIN,neutral]Corvin: My Gym doors are open at the east boardwalk. Step onto the mire and earn Badge Six!'
+          - 'Maren: Flash our chalk-marks when you hit Underveil later—doors open for folks who don''t sell us out.'
+          - '\pf[CORVIN,sad]Corvin: The docks stay free—and while we held the steps, Vex''s crew tapped the south vein. The Toxic Plate is gone.'
+          - '\pf[CORVIN,neutral]Corvin: Bitter medicine, \PN. My Gym doors are open on the east boardwalk—come earn Badge Six.'
           - var: [RB_CH6_STEP, 3]
         - - {script: 'pf_choose(:ch6_mirefen_strike, :convoy)'}
-          - '\pf[MAREN,angry]Maren: Figures! Another Crownhaven badge-clipper signing away our lifts. Don''t come begging in Underveil!'
-          - '\pf[CORVIN,sad]Corvin: The convoy flushed the marsh—and Directorate inspectors sealed the Toxic Plate into their crate.'
-          - '\pf[CORVIN,neutral]Corvin: My Gym doors are open at the east boardwalk. Step onto the mire and earn Badge Six!'
+          - '\pf[MAREN,angry]Maren: Figures! Another Crownhaven badge-clipper signing away our lifts for a pat on the head!'
+          - 'Maren: Remember this dock if you ever come begging in Underveil, rookie—you just torched the bridge.'
+          - '\pf[CORVIN,sad]Corvin: The convoy flushed the basin in an hour—and Directorate inspectors crated the Toxic Plate before the foam settled.'
+          - '\pf[CORVIN,deadpan]Corvin: Efficient, tidy, and permanently expensive. My Gym doors are open on the east boardwalk.'
           - var: [RB_CH6_STEP, 3]
-        - ['\pf[CORVIN,neutral]Corvin: One intake is up at the Gutterfall lift; the other two sit along Mirefen''s west and south wharves.']
+        - ['\pf[CORVIN,neutral]Corvin: Good instinct. One intake sits up by the Gutterfall lift; two more line Mirefen''s west and south wharves.']
         cancel: 2
     trigger: action
     move: fixed
@@ -1587,15 +1600,20 @@ events:
   - commands:
     - if: $game_variables[155] == 1
       then:
+      - '\pf[CORVIN,deadpan]Corvin: If you two keep shouting on my clinic porch, I''m billing both factions for ear-drops.'
       - '\pf[CORVIN,serious]Corvin: Keep your voices down—my patients are breathing Zenith''s blackout runoff!'
-      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" come with Directorate inspectors counting every crate in Nadir!'
-      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights!'
-      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift locked all night—makes my job under the marsh way quieter.'
-      - '\pf[CORVIN,angry]Corvin: Vex! Stay away from the marsh intakes—the Toxic Plate vein is holding the bog stable!'
-      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s rookie can swim in poison!'
+      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" docked with Directorate inspectors counting every crate in Nadir!'
+      - 'Maren: Funny how Crownhaven only finds the stairs to the bottom floor when there''s a padlock in their pocket.'
+      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights in ink!'
+      - '\pf[CORVIN,neutral]Corvin: I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can''t breathe principles.'
+      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter.'
+      - '\pf[CORVIN,angry]Corvin: Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!'
+      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s shiny rookie can swim in corrosive sludge!'
       - if: setBattleRule("field", :CORROSIVE_MIRE); TrainerBattle.start(:FIXER_VEX, "Vex", 3)
         then:
-        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour. Once the town splits, I walk right back in!'
+        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour!'
+        - 'Vex: Soon as Nadir and Zenith finish chewing each other''s throats, I walk right back in!'
         - move:
             who: RB Vex (Mirefen)
             route:
@@ -1605,17 +1623,20 @@ events:
             - left
             - {opacity: 0}
             wait: true
-        - '\pf[CORVIN,serious]Corvin: Thank you, \PN. But Vex is right about one thing—if Maren and the Zenith convoy don''t settle by dusk...'
-        - 'Corvin: ...the runoff overwhelms the intake and the Toxic Plate fractures right into Orin''s lap.'
-        - '\pf[CORVIN,neutral]Corvin: If you clear the three clogged Bone-Char Filter Towers around Mirefen first, I can broker a Third Road.'
-        - 'Corvin: Otherwise, come back to me when you''re ready to call who gets the docks.'
+        - '\pf[CORVIN,serious]Corvin: Much obliged, \PN. Clean dosing under pressure.'
+        - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
+        - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
+        - '\pf[CORVIN,neutral]Corvin: There IS a remedy, if you''ve got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen.'
+        - 'Corvin: Flush all three grates, and I can broker a Third Road—clean water without Zenith''s collars.'
+        - '\pf[CORVIN,deadpan]Corvin: Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple.'
         - var: [RB_CH6_STEP, 2]
     trigger: action
     move: fixed
     graphic: {sprite: MAREN, dir: right}
     cond:
       var: [RB_CH6_STEP, 1]
-  - commands: ['\pf[MAREN,angry]Maren: Talk to Corvin when you''re ready to choose a side, rookie.']
+  - commands: ['\pf[MAREN,neutral]Maren: Corvin''s got a decent spine, even if he smells like boiled hemlock.', '\pf[MAREN,angry]Maren: Talk to him when you''ve got
+        the nerve to call who runs these docks, rookie.']
     trigger: action
     move: fixed
     graphic: {sprite: MAREN, dir: right}
@@ -1637,15 +1658,20 @@ events:
   - commands:
     - if: $game_variables[155] == 1
       then:
+      - '\pf[CORVIN,deadpan]Corvin: If you two keep shouting on my clinic porch, I''m billing both factions for ear-drops.'
       - '\pf[CORVIN,serious]Corvin: Keep your voices down—my patients are breathing Zenith''s blackout runoff!'
-      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" come with Directorate inspectors counting every crate in Nadir!'
-      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights!'
-      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift locked all night—makes my job under the marsh way quieter.'
-      - '\pf[CORVIN,angry]Corvin: Vex! Stay away from the marsh intakes—the Toxic Plate vein is holding the bog stable!'
-      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s rookie can swim in poison!'
+      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" docked with Directorate inspectors counting every crate in Nadir!'
+      - 'Maren: Funny how Crownhaven only finds the stairs to the bottom floor when there''s a padlock in their pocket.'
+      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights in ink!'
+      - '\pf[CORVIN,neutral]Corvin: I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can''t breathe principles.'
+      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter.'
+      - '\pf[CORVIN,angry]Corvin: Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!'
+      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s shiny rookie can swim in corrosive sludge!'
       - if: setBattleRule("field", :CORROSIVE_MIRE); TrainerBattle.start(:FIXER_VEX, "Vex", 3)
         then:
-        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour. Once the town splits, I walk right back in!'
+        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour!'
+        - 'Vex: Soon as Nadir and Zenith finish chewing each other''s throats, I walk right back in!'
         - move:
             who: RB Vex (Mirefen)
             route:
@@ -1655,10 +1681,12 @@ events:
             - left
             - {opacity: 0}
             wait: true
-        - '\pf[CORVIN,serious]Corvin: Thank you, \PN. But Vex is right about one thing—if Maren and the Zenith convoy don''t settle by dusk...'
-        - 'Corvin: ...the runoff overwhelms the intake and the Toxic Plate fractures right into Orin''s lap.'
-        - '\pf[CORVIN,neutral]Corvin: If you clear the three clogged Bone-Char Filter Towers around Mirefen first, I can broker a Third Road.'
-        - 'Corvin: Otherwise, come back to me when you''re ready to call who gets the docks.'
+        - '\pf[CORVIN,serious]Corvin: Much obliged, \PN. Clean dosing under pressure.'
+        - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
+        - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
+        - '\pf[CORVIN,neutral]Corvin: There IS a remedy, if you''ve got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen.'
+        - 'Corvin: Flush all three grates, and I can broker a Third Road—clean water without Zenith''s collars.'
+        - '\pf[CORVIN,deadpan]Corvin: Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple.'
         - var: [RB_CH6_STEP, 2]
     trigger: action
     move: fixed
@@ -1773,15 +1801,20 @@ events:
   - commands:
     - if: $game_variables[155] == 1
       then:
+      - '\pf[CORVIN,deadpan]Corvin: If you two keep shouting on my clinic porch, I''m billing both factions for ear-drops.'
       - '\pf[CORVIN,serious]Corvin: Keep your voices down—my patients are breathing Zenith''s blackout runoff!'
-      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" come with Directorate inspectors counting every crate in Nadir!'
-      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights!'
-      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift locked all night—makes my job under the marsh way quieter.'
-      - '\pf[CORVIN,angry]Corvin: Vex! Stay away from the marsh intakes—the Toxic Plate vein is holding the bog stable!'
-      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s rookie can swim in poison!'
+      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" docked with Directorate inspectors counting every crate in Nadir!'
+      - 'Maren: Funny how Crownhaven only finds the stairs to the bottom floor when there''s a padlock in their pocket.'
+      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights in ink!'
+      - '\pf[CORVIN,neutral]Corvin: I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can''t breathe principles.'
+      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter.'
+      - '\pf[CORVIN,angry]Corvin: Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!'
+      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s shiny rookie can swim in corrosive sludge!'
       - if: setBattleRule("field", :CORROSIVE_MIRE); TrainerBattle.start(:FIXER_VEX, "Vex", 3)
         then:
-        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour. Once the town splits, I walk right back in!'
+        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour!'
+        - 'Vex: Soon as Nadir and Zenith finish chewing each other''s throats, I walk right back in!'
         - move:
             who: RB Vex (Mirefen)
             route:
@@ -1791,10 +1824,12 @@ events:
             - left
             - {opacity: 0}
             wait: true
-        - '\pf[CORVIN,serious]Corvin: Thank you, \PN. But Vex is right about one thing—if Maren and the Zenith convoy don''t settle by dusk...'
-        - 'Corvin: ...the runoff overwhelms the intake and the Toxic Plate fractures right into Orin''s lap.'
-        - '\pf[CORVIN,neutral]Corvin: If you clear the three clogged Bone-Char Filter Towers around Mirefen first, I can broker a Third Road.'
-        - 'Corvin: Otherwise, come back to me when you''re ready to call who gets the docks.'
+        - '\pf[CORVIN,serious]Corvin: Much obliged, \PN. Clean dosing under pressure.'
+        - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
+        - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
+        - '\pf[CORVIN,neutral]Corvin: There IS a remedy, if you''ve got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen.'
+        - 'Corvin: Flush all three grates, and I can broker a Third Road—clean water without Zenith''s collars.'
+        - '\pf[CORVIN,deadpan]Corvin: Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple.'
         - var: [RB_CH6_STEP, 2]
     trigger: touch
     move: fixed
@@ -1819,15 +1854,20 @@ events:
   - commands:
     - if: $game_variables[155] == 1
       then:
+      - '\pf[CORVIN,deadpan]Corvin: If you two keep shouting on my clinic porch, I''m billing both factions for ear-drops.'
       - '\pf[CORVIN,serious]Corvin: Keep your voices down—my patients are breathing Zenith''s blackout runoff!'
-      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" come with Directorate inspectors counting every crate in Nadir!'
-      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights!'
-      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift locked all night—makes my job under the marsh way quieter.'
-      - '\pf[CORVIN,angry]Corvin: Vex! Stay away from the marsh intakes—the Toxic Plate vein is holding the bog stable!'
-      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s rookie can swim in poison!'
+      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" docked with Directorate inspectors counting every crate in Nadir!'
+      - 'Maren: Funny how Crownhaven only finds the stairs to the bottom floor when there''s a padlock in their pocket.'
+      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights in ink!'
+      - '\pf[CORVIN,neutral]Corvin: I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can''t breathe principles.'
+      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter.'
+      - '\pf[CORVIN,angry]Corvin: Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!'
+      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s shiny rookie can swim in corrosive sludge!'
       - if: setBattleRule("field", :CORROSIVE_MIRE); TrainerBattle.start(:FIXER_VEX, "Vex", 3)
         then:
-        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour. Once the town splits, I walk right back in!'
+        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour!'
+        - 'Vex: Soon as Nadir and Zenith finish chewing each other''s throats, I walk right back in!'
         - move:
             who: RB Vex (Mirefen)
             route:
@@ -1837,10 +1877,12 @@ events:
             - left
             - {opacity: 0}
             wait: true
-        - '\pf[CORVIN,serious]Corvin: Thank you, \PN. But Vex is right about one thing—if Maren and the Zenith convoy don''t settle by dusk...'
-        - 'Corvin: ...the runoff overwhelms the intake and the Toxic Plate fractures right into Orin''s lap.'
-        - '\pf[CORVIN,neutral]Corvin: If you clear the three clogged Bone-Char Filter Towers around Mirefen first, I can broker a Third Road.'
-        - 'Corvin: Otherwise, come back to me when you''re ready to call who gets the docks.'
+        - '\pf[CORVIN,serious]Corvin: Much obliged, \PN. Clean dosing under pressure.'
+        - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
+        - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
+        - '\pf[CORVIN,neutral]Corvin: There IS a remedy, if you''ve got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen.'
+        - 'Corvin: Flush all three grates, and I can broker a Third Road—clean water without Zenith''s collars.'
+        - '\pf[CORVIN,deadpan]Corvin: Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple.'
         - var: [RB_CH6_STEP, 2]
     trigger: touch
     move: fixed
@@ -1865,15 +1907,20 @@ events:
   - commands:
     - if: $game_variables[155] == 1
       then:
+      - '\pf[CORVIN,deadpan]Corvin: If you two keep shouting on my clinic porch, I''m billing both factions for ear-drops.'
       - '\pf[CORVIN,serious]Corvin: Keep your voices down—my patients are breathing Zenith''s blackout runoff!'
-      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" come with Directorate inspectors counting every crate in Nadir!'
-      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights!'
-      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift locked all night—makes my job under the marsh way quieter.'
-      - '\pf[CORVIN,angry]Corvin: Vex! Stay away from the marsh intakes—the Toxic Plate vein is holding the bog stable!'
-      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s rookie can swim in poison!'
+      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" docked with Directorate inspectors counting every crate in Nadir!'
+      - 'Maren: Funny how Crownhaven only finds the stairs to the bottom floor when there''s a padlock in their pocket.'
+      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights in ink!'
+      - '\pf[CORVIN,neutral]Corvin: I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can''t breathe principles.'
+      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter.'
+      - '\pf[CORVIN,angry]Corvin: Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!'
+      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s shiny rookie can swim in corrosive sludge!'
       - if: setBattleRule("field", :CORROSIVE_MIRE); TrainerBattle.start(:FIXER_VEX, "Vex", 3)
         then:
-        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour. Once the town splits, I walk right back in!'
+        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour!'
+        - 'Vex: Soon as Nadir and Zenith finish chewing each other''s throats, I walk right back in!'
         - move:
             who: RB Vex (Mirefen)
             route:
@@ -1883,10 +1930,12 @@ events:
             - left
             - {opacity: 0}
             wait: true
-        - '\pf[CORVIN,serious]Corvin: Thank you, \PN. But Vex is right about one thing—if Maren and the Zenith convoy don''t settle by dusk...'
-        - 'Corvin: ...the runoff overwhelms the intake and the Toxic Plate fractures right into Orin''s lap.'
-        - '\pf[CORVIN,neutral]Corvin: If you clear the three clogged Bone-Char Filter Towers around Mirefen first, I can broker a Third Road.'
-        - 'Corvin: Otherwise, come back to me when you''re ready to call who gets the docks.'
+        - '\pf[CORVIN,serious]Corvin: Much obliged, \PN. Clean dosing under pressure.'
+        - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
+        - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
+        - '\pf[CORVIN,neutral]Corvin: There IS a remedy, if you''ve got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen.'
+        - 'Corvin: Flush all three grates, and I can broker a Third Road—clean water without Zenith''s collars.'
+        - '\pf[CORVIN,deadpan]Corvin: Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple.'
         - var: [RB_CH6_STEP, 2]
     trigger: touch
     move: fixed
@@ -1911,15 +1960,20 @@ events:
   - commands:
     - if: $game_variables[155] == 1
       then:
+      - '\pf[CORVIN,deadpan]Corvin: If you two keep shouting on my clinic porch, I''m billing both factions for ear-drops.'
       - '\pf[CORVIN,serious]Corvin: Keep your voices down—my patients are breathing Zenith''s blackout runoff!'
-      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" come with Directorate inspectors counting every crate in Nadir!'
-      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights!'
-      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift locked all night—makes my job under the marsh way quieter.'
-      - '\pf[CORVIN,angry]Corvin: Vex! Stay away from the marsh intakes—the Toxic Plate vein is holding the bog stable!'
-      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s rookie can swim in poison!'
+      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" docked with Directorate inspectors counting every crate in Nadir!'
+      - 'Maren: Funny how Crownhaven only finds the stairs to the bottom floor when there''s a padlock in their pocket.'
+      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights in ink!'
+      - '\pf[CORVIN,neutral]Corvin: I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can''t breathe principles.'
+      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter.'
+      - '\pf[CORVIN,angry]Corvin: Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!'
+      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s shiny rookie can swim in corrosive sludge!'
       - if: setBattleRule("field", :CORROSIVE_MIRE); TrainerBattle.start(:FIXER_VEX, "Vex", 3)
         then:
-        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour. Once the town splits, I walk right back in!'
+        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour!'
+        - 'Vex: Soon as Nadir and Zenith finish chewing each other''s throats, I walk right back in!'
         - move:
             who: RB Vex (Mirefen)
             route:
@@ -1929,10 +1983,12 @@ events:
             - left
             - {opacity: 0}
             wait: true
-        - '\pf[CORVIN,serious]Corvin: Thank you, \PN. But Vex is right about one thing—if Maren and the Zenith convoy don''t settle by dusk...'
-        - 'Corvin: ...the runoff overwhelms the intake and the Toxic Plate fractures right into Orin''s lap.'
-        - '\pf[CORVIN,neutral]Corvin: If you clear the three clogged Bone-Char Filter Towers around Mirefen first, I can broker a Third Road.'
-        - 'Corvin: Otherwise, come back to me when you''re ready to call who gets the docks.'
+        - '\pf[CORVIN,serious]Corvin: Much obliged, \PN. Clean dosing under pressure.'
+        - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
+        - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
+        - '\pf[CORVIN,neutral]Corvin: There IS a remedy, if you''ve got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen.'
+        - 'Corvin: Flush all three grates, and I can broker a Third Road—clean water without Zenith''s collars.'
+        - '\pf[CORVIN,deadpan]Corvin: Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple.'
         - var: [RB_CH6_STEP, 2]
     trigger: touch
     move: fixed
@@ -1957,15 +2013,20 @@ events:
   - commands:
     - if: $game_variables[155] == 1
       then:
+      - '\pf[CORVIN,deadpan]Corvin: If you two keep shouting on my clinic porch, I''m billing both factions for ear-drops.'
       - '\pf[CORVIN,serious]Corvin: Keep your voices down—my patients are breathing Zenith''s blackout runoff!'
-      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" come with Directorate inspectors counting every crate in Nadir!'
-      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights!'
-      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift locked all night—makes my job under the marsh way quieter.'
-      - '\pf[CORVIN,angry]Corvin: Vex! Stay away from the marsh intakes—the Toxic Plate vein is holding the bog stable!'
-      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s rookie can swim in poison!'
+      - '\pf[MAREN,angry]Maren: And Zenith''s "relief barges" docked with Directorate inspectors counting every crate in Nadir!'
+      - 'Maren: Funny how Crownhaven only finds the stairs to the bottom floor when there''s a padlock in their pocket.'
+      - 'Maren: My dockers aren''t hauling a single barrel until Crownhaven signs clean-water rights in ink!'
+      - '\pf[CORVIN,neutral]Corvin: I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can''t breathe principles.'
+      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[VEX,smug]Vex: Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter.'
+      - '\pf[CORVIN,angry]Corvin: Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!'
+      - '\pf[VEX,smug]Vex: Too late, doc! Let''s see if Lumen''s shiny rookie can swim in corrosive sludge!'
       - if: setBattleRule("field", :CORROSIVE_MIRE); TrainerBattle.start(:FIXER_VEX, "Vex", 3)
         then:
-        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour. Once the town splits, I walk right back in!'
+        - '\pf[VEX,angry]Vex: Tch! Fine—keep your stinking bog for an hour!'
+        - 'Vex: Soon as Nadir and Zenith finish chewing each other''s throats, I walk right back in!'
         - move:
             who: RB Vex (Mirefen)
             route:
@@ -1975,10 +2036,12 @@ events:
             - left
             - {opacity: 0}
             wait: true
-        - '\pf[CORVIN,serious]Corvin: Thank you, \PN. But Vex is right about one thing—if Maren and the Zenith convoy don''t settle by dusk...'
-        - 'Corvin: ...the runoff overwhelms the intake and the Toxic Plate fractures right into Orin''s lap.'
-        - '\pf[CORVIN,neutral]Corvin: If you clear the three clogged Bone-Char Filter Towers around Mirefen first, I can broker a Third Road.'
-        - 'Corvin: Otherwise, come back to me when you''re ready to call who gets the docks.'
+        - '\pf[CORVIN,serious]Corvin: Much obliged, \PN. Clean dosing under pressure.'
+        - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
+        - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
+        - '\pf[CORVIN,neutral]Corvin: There IS a remedy, if you''ve got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen.'
+        - 'Corvin: Flush all three grates, and I can broker a Third Road—clean water without Zenith''s collars.'
+        - '\pf[CORVIN,deadpan]Corvin: Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple.'
         - var: [RB_CH6_STEP, 2]
     trigger: touch
     move: fixed
@@ -2000,22 +2063,22 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Boatwright: A Pachirisu stowed away in a crate of caulking. It''s been chewing my ropes ever since.'
-    - 'Boatwright: It needs a job. You look like you''ve got one.'
+    - 'Boatwright: This Pachirisu rode in inside a barrel of tarred hemp and has been chewing my mooring lines into lace.'
+    - 'Boatwright: Too much spark for a quiet slipway. You look like someone whose road actually needs the volts.'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:RB_MIREFEN_PACHIRISU)
           then:
-          - 'Boatwright: Mind your ropes. That''s all I''ll say.'
+          - 'Boatwright: Keep your teeth off their backpack straps, little sparkplug.'
           - selfswitch: [A, true]
-      - ['Boatwright: Oh—all right. I''ll be here if you change your mind.']
+      - ['Boatwright: Suit yourself—I''ll be over here tying double knots.']
       cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: NPC 10, dir: down}
     cond:
       var: [STORY_CHAPTER, 6]
-  - commands: ['Boatwright: Not a single chewed rope this week. It''s strange, but I''ll take it.']
+  - commands: ['Boatwright: Not one frayed hawser since Tuesday. Strange how loud the marsh frogs sound without that chattering.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 10, dir: down}

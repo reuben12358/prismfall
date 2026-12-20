@@ -41,14 +41,19 @@ FADEIN = [{'tone': [0, 0, 0, 0, 18]}, {'wait': 18}]
 # ---- 400: Cogsworth — Roman's Crucible Clash (Scene 15.1) -----------------------------------------------------------
 def cogsworth():
     canon = [
-        N('Narration', "Commander Hollis's iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed."),
-        P('ROMAN', 'serious', "Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin's Crucible core to Cogsworth's Iron Plate inside."),
-        P('ROMAN', 'smug', "Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I'm weighing."),
-        P('ROMAN', 'serious', "Show me what you're actually fighting for, \\PN. No speeches. Full six-on-six right here!"),
+        N('Narration', "Commander Hollis's iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass."),
+        N('Narration', "Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring."),
+        P('ROMAN', 'serious', "Look who finally crawled out of Antumbra's fog. Thought Ysolde's ghosts might've slowed you down."),
+        N('Roman', "Magnus let Dr. Solis bolt Orin's Crucible core straight onto Cogsworth's Iron Plate inside."),
+        P('ROMAN', 'smug', "Don't look shocked—Magnus doesn't love Crownhaven. He just loves furnaces that don't starve for a century."),
+        P('ROMAN', 'neutral', "And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch."),
+        P('ROMAN', 'serious', "Before I walk in there and give him my answer, I want one honest metric—not Tessa's notes or Reid's guilt."),
+        N('Roman', "Show me what you're actually fighting for, \\PN. No speeches. Full six-on-six right here on the iron!"),
         IF('setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)',
            [S('pfm_set(:rb_ch15_beat_roman)'),
-            P('ROMAN', 'deadpan', "...Huh. Fine. You actually mean it.")],
-           [P('ROMAN', 'smug', "That's what I thought. Don't follow me in.")]),
+            P('ROMAN', 'deadpan', "...Huh. Not a single wasted turn. Fine—you actually mean every word of it."),
+            P('ROMAN', 'smug', "Wait outside the gate, \\PN. I've got an appointment upstairs to ruin.")],
+           [P('ROMAN', 'smug', "All conviction, half a tempo too slow. That's what I thought—stay behind the barricades.")]),
         S('pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'),
         S('$player.heal_party'),
     ] + BLACK + [
@@ -58,11 +63,13 @@ def cogsworth():
         {'transfer': {'map': 405, 'x': 12, 'y': 16, 'dir': 'up'}},
     ] + FADEIN
     ruin = [
-        N('Narration', "Commander Hollis AND Roman block Strade Works together—side by side against you!"),
+        N('Narration', "Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!"),
         P('HOLLIS', 'angry', "Cogsworth is sealed against you, \\PN. You aren't tearing another Plate out of Velmora!"),
-        P('ROMAN', 'angry', "Never thought I'd stand next to a Mandate officer... but you left me no choice!"),
+        P('ROMAN', 'angry', "Never thought I'd share a barricade with a Mandate brass-hat..."),
+        P('ROMAN', 'deadpan', "Congratulations, \\PN. You actually managed to make Hollis the reasonable option!"),
         IF('setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)', [
-            N('Narration', "You force your way past the barricades into Strade Works."),
+            P('HOLLIS', 'angry', "Tch—barricade's breached! Alert the Foundry Floor!"),
+            N('Narration', "You force your way past both downed teams straight into Strade Works."),
             SETV(2),
         ] + BLACK + [{'transfer': {'map': 403, 'x': 22, 'y': 31, 'dir': 'up'}}] + FADEIN),
     ]
@@ -78,23 +85,37 @@ def cogsworth():
 # ---- 405: Strade Works - Drafting Vault — Roman POV (Scene 15.2) ----------------------------------------------------
 def drafting_vault():
     clean = [
+        N('Narration', "Roman studies the red-ink annex for one silent beat—then snaps the binder shut."),
         P('ROMAN', 'deadpan', "...Pass."),
         P('ORIN', 'shocked', "Excuse me?"),
-        P('ROMAN', 'smug', "You heard me. I don't want a throne handed over on rigged blueprints—and I don't need you clearing \\PN out of my bracket."),
-        P('ROMAN', 'serious', "Look at page four, Magnus. Your \"partner\" wired your own city to fry."),
-        P('MAGNUS', 'angry', "...So she did. Thank you, boy. I'll handle the secondary relays myself when the time comes."),
+        P('ROMAN', 'smug', "You heard me. If I want the Champion's chair, I'll take it on the bracket—not after you clear \\PN out of my lane."),
+        P('ROMAN', 'serious', "And more than that—I despise sloppy math. Anyone writing off three housing blocks as 'thermal margin' is a hack."),
+        N('Narration', "Roman slides the steel-clipped folder across the table straight to Warden Magnus in the doorway."),
+        P('ROMAN', 'serious', "Read page four, Magnus. Your shiny new partner wired your own city to fry."),
+        P('MAGNUS', 'angry', "...Well, well. Dr. Solis swore up and down she only touched the main busbar."),
+        P('MAGNUS', 'deadpan', "Never trust a shiny theorist with a soldering iron. You call this 'stabilizing' my wards, Director?"),
+        P('ORIN', 'neutral', "Careful, Warden. Strade Works already signed the Mandate charter."),
+        P('MAGNUS', 'smug', "And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded."),
+        N('Magnus', "Good luck guessing which secondary breaker I 'accidentally' cross-wire when the real test comes."),
+        P('MAGNUS', 'serious', "Thank you, boy. Keep walking straight—you've got sharper eyes than half my foremen."),
         MV('RB Orin (Vault)', ['up', {'opacity': 0}]),
     ]
     backs = [
-        P('ROMAN', 'serious', "\\PN cut corners on that bridge when it got hard. If nobody else has the spine to finish this, I'll take the seat."),
-        P('ORIN', 'happy', "Wise. Commander Hollis will keep the Foundry Floor clear of interruptions."),
+        N('Narration', "Roman's jaw tightens as he stares down at the red-ink schematics, closing the folder slowly."),
+        P('ROMAN', 'serious', "I watched \\PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts."),
+        P('ROMAN', 'deadpan', "If nobody else on this circuit has the spine to finish the job, fine. Evacuate those blocks—and I'll take the seat."),
+        P('ORIN', 'happy', "A refreshing lack of theatrics. Commander Hollis will keep the Foundry Floor clear of interruptions."),
+        P('MAGNUS', 'serious', "...Hmph. Don't mistake my silence for applause, Director. Just keep my turbines standing."),
     ]
     scene = [IF('$game_variables[164] == 1 && pf_interlude?(9)', FADEIN + [
-        N('Narration', "In the Drafting Vault, Roman finds Dr. Solis's red-ink schematic wired into Magnus's Crucible relays."),
-        P('ROMAN', 'shocked', "...Wait. This secondary bypass isn't stabilizing Cogsworth—it vents lethal overload straight into the lower foundry wards!"),
-        N('Narration', "Director Orin steps quietly out of the upper shadow."),
-        P('ORIN', 'neutral', "Acceptable thermal margin, Roman. The wards can be evacuated in twenty minutes—once the Jewel is bound, nobody freezes again."),
-        P('ORIN', 'happy', "Harlan failed the test in Lucent. Velmora needs a Champion with backbone, not sentiment. Stand with me, and the seat is yours."),
+        N('Narration', "Inside the oil-scented Drafting Vault, Roman pulls back a canvas tarp over Dr. Solis's red-ink Crucible annex."),
+        P('ROMAN', 'shocked', "...Hold on. Page four isn't a load-balancer at all!"),
+        N('Roman', "This secondary bypass vents lethal thermal overload straight into Cogsworth's lower foundry wards!"),
+        N('Narration', "Quiet footsteps echo from the upper catwalk as Director Orin steps out of the iron shadow."),
+        P('ORIN', 'neutral', "Acceptable thermal margin, Roman. The lower blocks clear in twenty minutes."),
+        N('Director Orin', "Once the Bound Jewel locks, no Velmoran furnace will ever starve through winter again."),
+        P('ORIN', 'serious', "Harlan failed the test in Lucent because he mistook sentiment for stewardship. Velmora needs spine, not apologies."),
+        P('ORIN', 'happy', "You have clarity and zero illusions. Stand with the Mandate, and the Champion's seat is yours before the Equinox."),
         IF('pf_chose?(:ch15_roman_deal, :clean)', clean, backs),
     ] + BLACK + [
         S('pf_interlude_end'),
@@ -106,7 +127,10 @@ def drafting_vault():
         e['pages'].append(page([], cond=AT(2), through=True))
     return [
         ev('RB Orin (Vault)', (13, 8), page([]), page(scene, 'ORIN', 'down', cond=INTER9), page(HIDE, cond=AT(2))),
-        ev('RB Magnus (Vault)', (11, 8), page([]), page([P('MAGNUS', 'serious', "These are my relays, boy. Speak plainly.")], 'MAGNUS', 'down', cond=INTER9), page(HIDE, cond=AT(2))),
+        ev('RB Magnus (Vault)', (11, 8), page([]),
+           page([P('MAGNUS', 'serious', "Touch my calipers without asking, boy, and I'll weld your boots down. These are my relays—speak plainly.")],
+                'MAGNUS', 'down', cond=INTER9),
+           page(HIDE, cond=AT(2))),
     ] + t
 
 
@@ -114,29 +138,35 @@ def drafting_vault():
 def foundry_floor():
     tag_needed = 'pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)'
     tag = [
-        P('HOLLIS', 'serious', "Orders from the Director, \\PN. The Foundry Floor is closed until the Crucible test-fire is complete."),
-        P('MAGNUS', 'serious', "Roman made his choice. My city runs on that Crucible—I won't let you wreck it."),
+        P('HOLLIS', 'serious', "Orders from the Director, \\PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire."),
+        P('MAGNUS', 'serious', "Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed."),
+        P('MAGNUS', 'angry', "I won't let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!"),
         IF('setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)', [
             S('pfm_set(:rb_ch15_tag_done)'),
-            P('MAGNUS', 'angry', "...Fine. Then see for yourself what Solis built under my roof."),
+            P('MAGNUS', 'deadpan', "...Hmph. Built like an anvil, aren't you? Fine—go see what Solis actually bolted under my roof."),
         ]),
     ]
     zekrom = [
         IF(RUIN, [
-            N('Narration', "Roman watches from the catwalk as you rip the Iron Plate straight out of the Crucible frame."),
-            P('ROMAN', 'serious', "...Look at what you turned into. Fine. Tell Reid and the others I'm meeting them in Underveil."),
+            N('Narration', "High on the iron catwalk, Roman watches in grim disgust as you tear the Iron Plate straight out of the Crucible frame."),
+            P('ROMAN', 'serious', "...Look at what you turned into. Not a Champion—just a louder Orin."),
+            P('ROMAN', 'angry', "Fine. I'm done waiting on miracles. Tell Reid and the others I'm meeting them in Underveil."),
         ]),
         SE('Thunder1'), {'wait': 12},
+        N('Narration', "Every transformer in Strade Works screams—cobalt arcs whipping across the rafters as the Iron Plate shears loose!"),
         S('Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'),
-        N('Narration', "ZEKROM roars across the storm-lit skylight, cobalt tail-turbine igniting the foundry!"),
+        N('Narration', "Glass shatters overhead! ZEKROM crashes into the storm-lit foundry, cobalt tail-turbine roaring over the furnaces!"),
         S('Prismfall::StageTableau.hide'),
-        IF('!' + RUIN, [P('SOLIS', 'shocked', "The Iron Plate core is resonating with the Dragon of Ideals! Contain the arc—NOW!")]),
+        IF('!' + RUIN, [
+            P('SOLIS', 'shocked', "Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!"),
+            P('SOLIS', 'panic', "Someone ground that arc before it melts the entire Crucible housing—NOW!"),
+        ]),
         IF('Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)', [
-            N('Narration', "Zekrom bursts upward through the shattered glass roof into the storm sky."),
+            N('Narration', "With a thunderclap rattling every rivet in Cogsworth, Zekrom blasts up through the broken skylight into the storm!"),
             IF(RUIN,
-               [N('Narration', "You pocket the Iron Plate.")],
-               [N('Narration', "In the smoke, Dr. Solis escapes with the Iron Plate."),
-                N('Narration', "Cogsworth Gym 15 is open. Warden Magnus is waiting.")]),
+               [N('Narration', "You pry the white-hot Iron Plate free of the scorched cradle and drop it into your pack.")],
+               [N('Narration', "Through the ozone haze, Dr. Solis snatches the cooling Iron Plate into a lead case and bolts for the freight lift."),
+                N('Narration', "Across the smoking floor, Warden Magnus leans on a bent girder, grim-faced and waiting. Cogsworth Gym 15 is open.")]),
             SETV(3),
         ]),
     ]

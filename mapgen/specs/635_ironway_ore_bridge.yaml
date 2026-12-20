@@ -116,16 +116,24 @@ events:
       - tone: [-72, -72, -48, 32, 16]
       - {script: '$game_screen.weather(:Rain, 6, 12)'}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch08_ore_bridge", 2.4)'}
-      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! It''s not what it looks like—'
-      - '\pf[ILANA,neutral]Ilana: Calm down, Reid. Let your friend decide whether they care more about rules or Lumen''s grid.'
-      - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
-      - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
+      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! Take your hand off your belt—it''s not what it looks like!'
+      - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
+      - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
+      - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
+      - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
+      - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
+      - '\pf[REID,sad]Reid: Please... don''t look at me like a stranger. Tell me what you''re going to do.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana, Vault the broken iron truss to snatch the cipher
+            yourself]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
-          - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
-          - '\pf[ILANA,neutral]Ilana: Pity. Keep the codes, Warden''s pet.'
+          - '\pf[REID,shocked]Reid: ...You''re really flagging Kaito''s lanterns? On ME?'
+          - '\pf[REID,angry]Reid: Yeah. Should''ve known. Golden rookie never bends—not even for the guy off Ferrow''s ferry!'
+          - '\pf[REID,sad]Reid: Fine. Keep your precious rail key. Keep your clean hands and your eight shiny badges.'
+          - '\pf[ILANA,neutral]Ilana: Pity. Miners'' lanterns on the east span—we''re out of time. Keep the codes, Warden''s pet.'
+          - 'Ilana: Remember this rain the next time Lumen''s south clinics go dark.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -143,10 +151,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,sad]Tessa: That hurt to watch, \PN... but you didn''t lie to save a friend''s pride. I respect that.'
+          - '\pf[TESSA,sad]Tessa: ...I heard every word from the treeline, \PN. That must have felt like swallowing glass.'
+          - '\pf[TESSA,serious]Tessa: You kept Ironreach''s Fist Plate out of Orin''s hands—and you didn''t lie to save a friend''s pride.'
+          - 'Tessa: I respect what that cost you tonight. Come on—Verdance is north, and the Mandate''s already moving.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :cover)'}
-          - '\pf[REID,shocked]Reid: You''re—covering for me?! Why?!'
-          - '\pf[REID,sad]Reid: ...I owe you everything, \PN. Next time you see me, I''ll earn it back. I swear!'
+          - {se: Switch}
+          - '\pf[REID,shocked]Reid: You knocked the key clear—and you''re shoving ME into the fog?! Why?!'
+          - '\pf[ILANA,smug]Ilana: How touching. Loyalty without conviction—Director Orin will enjoy hearing about this bridge.'
+          - '\pf[REID,sad]Reid: ...\PN, I swear on Mina''s name—I won''t waste this. Next time you see me, I''ll earn it back!'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -164,11 +176,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s scarf from the treeline.'
-          - '\pf[TESSA,serious]Tessa: We''ll keep moving north to Verdance. But don''t think I''m forgetting you hid that from me.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
+          - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
-          - '\pf[ILANA,happy]Ilana: Pragmatic. Lumen''s south wards will have light by sunrise. Come, Reid.'
-          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. I''ll fix this from inside.'
+          - '\pf[REID,shocked]Reid: ...You''re lowering your hand? You''re not stopping me?'
+          - '\pf[ILANA,happy]Ilana: Pragmatic. Even you can read a failing grid when it''s staring you in the face, \PN.'
+          - 'Ilana: Lumen''s south wards will have steady light by sunrise. Come, Reid—we have work up north.'
+          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. Tell her I''m fixing this from inside—even if you hate me for it.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -185,7 +200,21 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: You just let her walk off with Ironreach''s Fist Plate codes?! What is WRONG with you?!'
+          - '\pf[TESSA,angry]Tessa: You just stood there?! You let her walk off with Ironreach''s Fist Plate codes?!'
+          - '\pf[TESSA,shocked]Tessa: And Reid crossed over WITH her?! What is WRONG with you, \PN?!'
+          - '\pf[TESSA,serious]Tessa: I''m heading north to Verdance to warn Juno myself. Catch up if you remember whose side you''re on!'
+        - - {se: Player jump}
+          - '\pf[REID,panic]Reid: \PN—NO! That outer iron truss is rusted clean through—!'
+          - '\pf[ILANA,shocked]Ilana: Step back from the stay-cable—!'
+          - {se: Anim/Thunder1}
+          - {wait: 12}
+          - {se: Earth4}
+          - {wait: 10}
+          - {se: Player fall}
+          - '\pf[TESSA,panic]Tessa: \PN!! Grab the rail—HOLD ON—!'
+          - {script: '$game_screen.weather(:None, 0, 16)'}
+          - tone: [0, 0, 0, 0, 20]
+          - {script: 'Prismfall.game_over(:GO_RB_BRIDGE_LEAP)'}
         cancel: 0
       - {script: '$game_screen.weather(:None, 0, 16)'}
       - tone: [0, 0, 0, 0, 20]
@@ -217,16 +246,24 @@ events:
       - tone: [-72, -72, -48, 32, 16]
       - {script: '$game_screen.weather(:Rain, 6, 12)'}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch08_ore_bridge", 2.4)'}
-      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! It''s not what it looks like—'
-      - '\pf[ILANA,neutral]Ilana: Calm down, Reid. Let your friend decide whether they care more about rules or Lumen''s grid.'
-      - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
-      - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
+      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! Take your hand off your belt—it''s not what it looks like!'
+      - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
+      - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
+      - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
+      - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
+      - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
+      - '\pf[REID,sad]Reid: Please... don''t look at me like a stranger. Tell me what you''re going to do.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana, Vault the broken iron truss to snatch the cipher
+            yourself]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
-          - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
-          - '\pf[ILANA,neutral]Ilana: Pity. Keep the codes, Warden''s pet.'
+          - '\pf[REID,shocked]Reid: ...You''re really flagging Kaito''s lanterns? On ME?'
+          - '\pf[REID,angry]Reid: Yeah. Should''ve known. Golden rookie never bends—not even for the guy off Ferrow''s ferry!'
+          - '\pf[REID,sad]Reid: Fine. Keep your precious rail key. Keep your clean hands and your eight shiny badges.'
+          - '\pf[ILANA,neutral]Ilana: Pity. Miners'' lanterns on the east span—we''re out of time. Keep the codes, Warden''s pet.'
+          - 'Ilana: Remember this rain the next time Lumen''s south clinics go dark.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -244,10 +281,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,sad]Tessa: That hurt to watch, \PN... but you didn''t lie to save a friend''s pride. I respect that.'
+          - '\pf[TESSA,sad]Tessa: ...I heard every word from the treeline, \PN. That must have felt like swallowing glass.'
+          - '\pf[TESSA,serious]Tessa: You kept Ironreach''s Fist Plate out of Orin''s hands—and you didn''t lie to save a friend''s pride.'
+          - 'Tessa: I respect what that cost you tonight. Come on—Verdance is north, and the Mandate''s already moving.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :cover)'}
-          - '\pf[REID,shocked]Reid: You''re—covering for me?! Why?!'
-          - '\pf[REID,sad]Reid: ...I owe you everything, \PN. Next time you see me, I''ll earn it back. I swear!'
+          - {se: Switch}
+          - '\pf[REID,shocked]Reid: You knocked the key clear—and you''re shoving ME into the fog?! Why?!'
+          - '\pf[ILANA,smug]Ilana: How touching. Loyalty without conviction—Director Orin will enjoy hearing about this bridge.'
+          - '\pf[REID,sad]Reid: ...\PN, I swear on Mina''s name—I won''t waste this. Next time you see me, I''ll earn it back!'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -265,11 +306,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s scarf from the treeline.'
-          - '\pf[TESSA,serious]Tessa: We''ll keep moving north to Verdance. But don''t think I''m forgetting you hid that from me.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
+          - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
-          - '\pf[ILANA,happy]Ilana: Pragmatic. Lumen''s south wards will have light by sunrise. Come, Reid.'
-          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. I''ll fix this from inside.'
+          - '\pf[REID,shocked]Reid: ...You''re lowering your hand? You''re not stopping me?'
+          - '\pf[ILANA,happy]Ilana: Pragmatic. Even you can read a failing grid when it''s staring you in the face, \PN.'
+          - 'Ilana: Lumen''s south wards will have steady light by sunrise. Come, Reid—we have work up north.'
+          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. Tell her I''m fixing this from inside—even if you hate me for it.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -286,7 +330,21 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: You just let her walk off with Ironreach''s Fist Plate codes?! What is WRONG with you?!'
+          - '\pf[TESSA,angry]Tessa: You just stood there?! You let her walk off with Ironreach''s Fist Plate codes?!'
+          - '\pf[TESSA,shocked]Tessa: And Reid crossed over WITH her?! What is WRONG with you, \PN?!'
+          - '\pf[TESSA,serious]Tessa: I''m heading north to Verdance to warn Juno myself. Catch up if you remember whose side you''re on!'
+        - - {se: Player jump}
+          - '\pf[REID,panic]Reid: \PN—NO! That outer iron truss is rusted clean through—!'
+          - '\pf[ILANA,shocked]Ilana: Step back from the stay-cable—!'
+          - {se: Anim/Thunder1}
+          - {wait: 12}
+          - {se: Earth4}
+          - {wait: 10}
+          - {se: Player fall}
+          - '\pf[TESSA,panic]Tessa: \PN!! Grab the rail—HOLD ON—!'
+          - {script: '$game_screen.weather(:None, 0, 16)'}
+          - tone: [0, 0, 0, 0, 20]
+          - {script: 'Prismfall.game_over(:GO_RB_BRIDGE_LEAP)'}
         cancel: 0
       - {script: '$game_screen.weather(:None, 0, 16)'}
       - tone: [0, 0, 0, 0, 20]
@@ -358,16 +416,24 @@ events:
       - tone: [-72, -72, -48, 32, 16]
       - {script: '$game_screen.weather(:Rain, 6, 12)'}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch08_ore_bridge", 2.4)'}
-      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! It''s not what it looks like—'
-      - '\pf[ILANA,neutral]Ilana: Calm down, Reid. Let your friend decide whether they care more about rules or Lumen''s grid.'
-      - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
-      - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
+      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! Take your hand off your belt—it''s not what it looks like!'
+      - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
+      - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
+      - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
+      - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
+      - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
+      - '\pf[REID,sad]Reid: Please... don''t look at me like a stranger. Tell me what you''re going to do.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana, Vault the broken iron truss to snatch the cipher
+            yourself]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
-          - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
-          - '\pf[ILANA,neutral]Ilana: Pity. Keep the codes, Warden''s pet.'
+          - '\pf[REID,shocked]Reid: ...You''re really flagging Kaito''s lanterns? On ME?'
+          - '\pf[REID,angry]Reid: Yeah. Should''ve known. Golden rookie never bends—not even for the guy off Ferrow''s ferry!'
+          - '\pf[REID,sad]Reid: Fine. Keep your precious rail key. Keep your clean hands and your eight shiny badges.'
+          - '\pf[ILANA,neutral]Ilana: Pity. Miners'' lanterns on the east span—we''re out of time. Keep the codes, Warden''s pet.'
+          - 'Ilana: Remember this rain the next time Lumen''s south clinics go dark.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -385,10 +451,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,sad]Tessa: That hurt to watch, \PN... but you didn''t lie to save a friend''s pride. I respect that.'
+          - '\pf[TESSA,sad]Tessa: ...I heard every word from the treeline, \PN. That must have felt like swallowing glass.'
+          - '\pf[TESSA,serious]Tessa: You kept Ironreach''s Fist Plate out of Orin''s hands—and you didn''t lie to save a friend''s pride.'
+          - 'Tessa: I respect what that cost you tonight. Come on—Verdance is north, and the Mandate''s already moving.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :cover)'}
-          - '\pf[REID,shocked]Reid: You''re—covering for me?! Why?!'
-          - '\pf[REID,sad]Reid: ...I owe you everything, \PN. Next time you see me, I''ll earn it back. I swear!'
+          - {se: Switch}
+          - '\pf[REID,shocked]Reid: You knocked the key clear—and you''re shoving ME into the fog?! Why?!'
+          - '\pf[ILANA,smug]Ilana: How touching. Loyalty without conviction—Director Orin will enjoy hearing about this bridge.'
+          - '\pf[REID,sad]Reid: ...\PN, I swear on Mina''s name—I won''t waste this. Next time you see me, I''ll earn it back!'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -406,11 +476,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s scarf from the treeline.'
-          - '\pf[TESSA,serious]Tessa: We''ll keep moving north to Verdance. But don''t think I''m forgetting you hid that from me.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
+          - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
-          - '\pf[ILANA,happy]Ilana: Pragmatic. Lumen''s south wards will have light by sunrise. Come, Reid.'
-          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. I''ll fix this from inside.'
+          - '\pf[REID,shocked]Reid: ...You''re lowering your hand? You''re not stopping me?'
+          - '\pf[ILANA,happy]Ilana: Pragmatic. Even you can read a failing grid when it''s staring you in the face, \PN.'
+          - 'Ilana: Lumen''s south wards will have steady light by sunrise. Come, Reid—we have work up north.'
+          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. Tell her I''m fixing this from inside—even if you hate me for it.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -427,7 +500,21 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: You just let her walk off with Ironreach''s Fist Plate codes?! What is WRONG with you?!'
+          - '\pf[TESSA,angry]Tessa: You just stood there?! You let her walk off with Ironreach''s Fist Plate codes?!'
+          - '\pf[TESSA,shocked]Tessa: And Reid crossed over WITH her?! What is WRONG with you, \PN?!'
+          - '\pf[TESSA,serious]Tessa: I''m heading north to Verdance to warn Juno myself. Catch up if you remember whose side you''re on!'
+        - - {se: Player jump}
+          - '\pf[REID,panic]Reid: \PN—NO! That outer iron truss is rusted clean through—!'
+          - '\pf[ILANA,shocked]Ilana: Step back from the stay-cable—!'
+          - {se: Anim/Thunder1}
+          - {wait: 12}
+          - {se: Earth4}
+          - {wait: 10}
+          - {se: Player fall}
+          - '\pf[TESSA,panic]Tessa: \PN!! Grab the rail—HOLD ON—!'
+          - {script: '$game_screen.weather(:None, 0, 16)'}
+          - tone: [0, 0, 0, 0, 20]
+          - {script: 'Prismfall.game_over(:GO_RB_BRIDGE_LEAP)'}
         cancel: 0
       - {script: '$game_screen.weather(:None, 0, 16)'}
       - tone: [0, 0, 0, 0, 20]
@@ -461,16 +548,24 @@ events:
       - tone: [-72, -72, -48, 32, 16]
       - {script: '$game_screen.weather(:Rain, 6, 12)'}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch08_ore_bridge", 2.4)'}
-      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! It''s not what it looks like—'
-      - '\pf[ILANA,neutral]Ilana: Calm down, Reid. Let your friend decide whether they care more about rules or Lumen''s grid.'
-      - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
-      - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
+      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! Take your hand off your belt—it''s not what it looks like!'
+      - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
+      - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
+      - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
+      - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
+      - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
+      - '\pf[REID,sad]Reid: Please... don''t look at me like a stranger. Tell me what you''re going to do.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana, Vault the broken iron truss to snatch the cipher
+            yourself]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
-          - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
-          - '\pf[ILANA,neutral]Ilana: Pity. Keep the codes, Warden''s pet.'
+          - '\pf[REID,shocked]Reid: ...You''re really flagging Kaito''s lanterns? On ME?'
+          - '\pf[REID,angry]Reid: Yeah. Should''ve known. Golden rookie never bends—not even for the guy off Ferrow''s ferry!'
+          - '\pf[REID,sad]Reid: Fine. Keep your precious rail key. Keep your clean hands and your eight shiny badges.'
+          - '\pf[ILANA,neutral]Ilana: Pity. Miners'' lanterns on the east span—we''re out of time. Keep the codes, Warden''s pet.'
+          - 'Ilana: Remember this rain the next time Lumen''s south clinics go dark.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -488,10 +583,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,sad]Tessa: That hurt to watch, \PN... but you didn''t lie to save a friend''s pride. I respect that.'
+          - '\pf[TESSA,sad]Tessa: ...I heard every word from the treeline, \PN. That must have felt like swallowing glass.'
+          - '\pf[TESSA,serious]Tessa: You kept Ironreach''s Fist Plate out of Orin''s hands—and you didn''t lie to save a friend''s pride.'
+          - 'Tessa: I respect what that cost you tonight. Come on—Verdance is north, and the Mandate''s already moving.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :cover)'}
-          - '\pf[REID,shocked]Reid: You''re—covering for me?! Why?!'
-          - '\pf[REID,sad]Reid: ...I owe you everything, \PN. Next time you see me, I''ll earn it back. I swear!'
+          - {se: Switch}
+          - '\pf[REID,shocked]Reid: You knocked the key clear—and you''re shoving ME into the fog?! Why?!'
+          - '\pf[ILANA,smug]Ilana: How touching. Loyalty without conviction—Director Orin will enjoy hearing about this bridge.'
+          - '\pf[REID,sad]Reid: ...\PN, I swear on Mina''s name—I won''t waste this. Next time you see me, I''ll earn it back!'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -509,11 +608,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s scarf from the treeline.'
-          - '\pf[TESSA,serious]Tessa: We''ll keep moving north to Verdance. But don''t think I''m forgetting you hid that from me.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
+          - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
-          - '\pf[ILANA,happy]Ilana: Pragmatic. Lumen''s south wards will have light by sunrise. Come, Reid.'
-          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. I''ll fix this from inside.'
+          - '\pf[REID,shocked]Reid: ...You''re lowering your hand? You''re not stopping me?'
+          - '\pf[ILANA,happy]Ilana: Pragmatic. Even you can read a failing grid when it''s staring you in the face, \PN.'
+          - 'Ilana: Lumen''s south wards will have steady light by sunrise. Come, Reid—we have work up north.'
+          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. Tell her I''m fixing this from inside—even if you hate me for it.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -530,7 +632,21 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: You just let her walk off with Ironreach''s Fist Plate codes?! What is WRONG with you?!'
+          - '\pf[TESSA,angry]Tessa: You just stood there?! You let her walk off with Ironreach''s Fist Plate codes?!'
+          - '\pf[TESSA,shocked]Tessa: And Reid crossed over WITH her?! What is WRONG with you, \PN?!'
+          - '\pf[TESSA,serious]Tessa: I''m heading north to Verdance to warn Juno myself. Catch up if you remember whose side you''re on!'
+        - - {se: Player jump}
+          - '\pf[REID,panic]Reid: \PN—NO! That outer iron truss is rusted clean through—!'
+          - '\pf[ILANA,shocked]Ilana: Step back from the stay-cable—!'
+          - {se: Anim/Thunder1}
+          - {wait: 12}
+          - {se: Earth4}
+          - {wait: 10}
+          - {se: Player fall}
+          - '\pf[TESSA,panic]Tessa: \PN!! Grab the rail—HOLD ON—!'
+          - {script: '$game_screen.weather(:None, 0, 16)'}
+          - tone: [0, 0, 0, 0, 20]
+          - {script: 'Prismfall.game_over(:GO_RB_BRIDGE_LEAP)'}
         cancel: 0
       - {script: '$game_screen.weather(:None, 0, 16)'}
       - tone: [0, 0, 0, 0, 20]
@@ -564,16 +680,24 @@ events:
       - tone: [-72, -72, -48, 32, 16]
       - {script: '$game_screen.weather(:Rain, 6, 12)'}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch08_ore_bridge", 2.4)'}
-      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! It''s not what it looks like—'
-      - '\pf[ILANA,neutral]Ilana: Calm down, Reid. Let your friend decide whether they care more about rules or Lumen''s grid.'
-      - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
-      - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
+      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! Take your hand off your belt—it''s not what it looks like!'
+      - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
+      - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
+      - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
+      - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
+      - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
+      - '\pf[REID,sad]Reid: Please... don''t look at me like a stranger. Tell me what you''re going to do.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana, Vault the broken iron truss to snatch the cipher
+            yourself]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
-          - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
-          - '\pf[ILANA,neutral]Ilana: Pity. Keep the codes, Warden''s pet.'
+          - '\pf[REID,shocked]Reid: ...You''re really flagging Kaito''s lanterns? On ME?'
+          - '\pf[REID,angry]Reid: Yeah. Should''ve known. Golden rookie never bends—not even for the guy off Ferrow''s ferry!'
+          - '\pf[REID,sad]Reid: Fine. Keep your precious rail key. Keep your clean hands and your eight shiny badges.'
+          - '\pf[ILANA,neutral]Ilana: Pity. Miners'' lanterns on the east span—we''re out of time. Keep the codes, Warden''s pet.'
+          - 'Ilana: Remember this rain the next time Lumen''s south clinics go dark.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -591,10 +715,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,sad]Tessa: That hurt to watch, \PN... but you didn''t lie to save a friend''s pride. I respect that.'
+          - '\pf[TESSA,sad]Tessa: ...I heard every word from the treeline, \PN. That must have felt like swallowing glass.'
+          - '\pf[TESSA,serious]Tessa: You kept Ironreach''s Fist Plate out of Orin''s hands—and you didn''t lie to save a friend''s pride.'
+          - 'Tessa: I respect what that cost you tonight. Come on—Verdance is north, and the Mandate''s already moving.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :cover)'}
-          - '\pf[REID,shocked]Reid: You''re—covering for me?! Why?!'
-          - '\pf[REID,sad]Reid: ...I owe you everything, \PN. Next time you see me, I''ll earn it back. I swear!'
+          - {se: Switch}
+          - '\pf[REID,shocked]Reid: You knocked the key clear—and you''re shoving ME into the fog?! Why?!'
+          - '\pf[ILANA,smug]Ilana: How touching. Loyalty without conviction—Director Orin will enjoy hearing about this bridge.'
+          - '\pf[REID,sad]Reid: ...\PN, I swear on Mina''s name—I won''t waste this. Next time you see me, I''ll earn it back!'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -612,11 +740,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s scarf from the treeline.'
-          - '\pf[TESSA,serious]Tessa: We''ll keep moving north to Verdance. But don''t think I''m forgetting you hid that from me.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
+          - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
-          - '\pf[ILANA,happy]Ilana: Pragmatic. Lumen''s south wards will have light by sunrise. Come, Reid.'
-          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. I''ll fix this from inside.'
+          - '\pf[REID,shocked]Reid: ...You''re lowering your hand? You''re not stopping me?'
+          - '\pf[ILANA,happy]Ilana: Pragmatic. Even you can read a failing grid when it''s staring you in the face, \PN.'
+          - 'Ilana: Lumen''s south wards will have steady light by sunrise. Come, Reid—we have work up north.'
+          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. Tell her I''m fixing this from inside—even if you hate me for it.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -633,7 +764,21 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: You just let her walk off with Ironreach''s Fist Plate codes?! What is WRONG with you?!'
+          - '\pf[TESSA,angry]Tessa: You just stood there?! You let her walk off with Ironreach''s Fist Plate codes?!'
+          - '\pf[TESSA,shocked]Tessa: And Reid crossed over WITH her?! What is WRONG with you, \PN?!'
+          - '\pf[TESSA,serious]Tessa: I''m heading north to Verdance to warn Juno myself. Catch up if you remember whose side you''re on!'
+        - - {se: Player jump}
+          - '\pf[REID,panic]Reid: \PN—NO! That outer iron truss is rusted clean through—!'
+          - '\pf[ILANA,shocked]Ilana: Step back from the stay-cable—!'
+          - {se: Anim/Thunder1}
+          - {wait: 12}
+          - {se: Earth4}
+          - {wait: 10}
+          - {se: Player fall}
+          - '\pf[TESSA,panic]Tessa: \PN!! Grab the rail—HOLD ON—!'
+          - {script: '$game_screen.weather(:None, 0, 16)'}
+          - tone: [0, 0, 0, 0, 20]
+          - {script: 'Prismfall.game_over(:GO_RB_BRIDGE_LEAP)'}
         cancel: 0
       - {script: '$game_screen.weather(:None, 0, 16)'}
       - tone: [0, 0, 0, 0, 20]
@@ -667,16 +812,24 @@ events:
       - tone: [-72, -72, -48, 32, 16]
       - {script: '$game_screen.weather(:Rain, 6, 12)'}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch08_ore_bridge", 2.4)'}
-      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! It''s not what it looks like—'
-      - '\pf[ILANA,neutral]Ilana: Calm down, Reid. Let your friend decide whether they care more about rules or Lumen''s grid.'
-      - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
-      - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
+      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! Take your hand off your belt—it''s not what it looks like!'
+      - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
+      - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
+      - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
+      - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
+      - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
+      - '\pf[REID,sad]Reid: Please... don''t look at me like a stranger. Tell me what you''re going to do.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana, Vault the broken iron truss to snatch the cipher
+            yourself]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
-          - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
-          - '\pf[ILANA,neutral]Ilana: Pity. Keep the codes, Warden''s pet.'
+          - '\pf[REID,shocked]Reid: ...You''re really flagging Kaito''s lanterns? On ME?'
+          - '\pf[REID,angry]Reid: Yeah. Should''ve known. Golden rookie never bends—not even for the guy off Ferrow''s ferry!'
+          - '\pf[REID,sad]Reid: Fine. Keep your precious rail key. Keep your clean hands and your eight shiny badges.'
+          - '\pf[ILANA,neutral]Ilana: Pity. Miners'' lanterns on the east span—we''re out of time. Keep the codes, Warden''s pet.'
+          - 'Ilana: Remember this rain the next time Lumen''s south clinics go dark.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -694,10 +847,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,sad]Tessa: That hurt to watch, \PN... but you didn''t lie to save a friend''s pride. I respect that.'
+          - '\pf[TESSA,sad]Tessa: ...I heard every word from the treeline, \PN. That must have felt like swallowing glass.'
+          - '\pf[TESSA,serious]Tessa: You kept Ironreach''s Fist Plate out of Orin''s hands—and you didn''t lie to save a friend''s pride.'
+          - 'Tessa: I respect what that cost you tonight. Come on—Verdance is north, and the Mandate''s already moving.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :cover)'}
-          - '\pf[REID,shocked]Reid: You''re—covering for me?! Why?!'
-          - '\pf[REID,sad]Reid: ...I owe you everything, \PN. Next time you see me, I''ll earn it back. I swear!'
+          - {se: Switch}
+          - '\pf[REID,shocked]Reid: You knocked the key clear—and you''re shoving ME into the fog?! Why?!'
+          - '\pf[ILANA,smug]Ilana: How touching. Loyalty without conviction—Director Orin will enjoy hearing about this bridge.'
+          - '\pf[REID,sad]Reid: ...\PN, I swear on Mina''s name—I won''t waste this. Next time you see me, I''ll earn it back!'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -715,11 +872,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s scarf from the treeline.'
-          - '\pf[TESSA,serious]Tessa: We''ll keep moving north to Verdance. But don''t think I''m forgetting you hid that from me.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
+          - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
-          - '\pf[ILANA,happy]Ilana: Pragmatic. Lumen''s south wards will have light by sunrise. Come, Reid.'
-          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. I''ll fix this from inside.'
+          - '\pf[REID,shocked]Reid: ...You''re lowering your hand? You''re not stopping me?'
+          - '\pf[ILANA,happy]Ilana: Pragmatic. Even you can read a failing grid when it''s staring you in the face, \PN.'
+          - 'Ilana: Lumen''s south wards will have steady light by sunrise. Come, Reid—we have work up north.'
+          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. Tell her I''m fixing this from inside—even if you hate me for it.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -736,7 +896,21 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: You just let her walk off with Ironreach''s Fist Plate codes?! What is WRONG with you?!'
+          - '\pf[TESSA,angry]Tessa: You just stood there?! You let her walk off with Ironreach''s Fist Plate codes?!'
+          - '\pf[TESSA,shocked]Tessa: And Reid crossed over WITH her?! What is WRONG with you, \PN?!'
+          - '\pf[TESSA,serious]Tessa: I''m heading north to Verdance to warn Juno myself. Catch up if you remember whose side you''re on!'
+        - - {se: Player jump}
+          - '\pf[REID,panic]Reid: \PN—NO! That outer iron truss is rusted clean through—!'
+          - '\pf[ILANA,shocked]Ilana: Step back from the stay-cable—!'
+          - {se: Anim/Thunder1}
+          - {wait: 12}
+          - {se: Earth4}
+          - {wait: 10}
+          - {se: Player fall}
+          - '\pf[TESSA,panic]Tessa: \PN!! Grab the rail—HOLD ON—!'
+          - {script: '$game_screen.weather(:None, 0, 16)'}
+          - tone: [0, 0, 0, 0, 20]
+          - {script: 'Prismfall.game_over(:GO_RB_BRIDGE_LEAP)'}
         cancel: 0
       - {script: '$game_screen.weather(:None, 0, 16)'}
       - tone: [0, 0, 0, 0, 20]
@@ -770,16 +944,24 @@ events:
       - tone: [-72, -72, -48, 32, 16]
       - {script: '$game_screen.weather(:Rain, 6, 12)'}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch08_ore_bridge", 2.4)'}
-      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! It''s not what it looks like—'
-      - '\pf[ILANA,neutral]Ilana: Calm down, Reid. Let your friend decide whether they care more about rules or Lumen''s grid.'
-      - '\pf[REID,sad]Reid: Look, Ilana promised the Fist Plate power restores Lumen''s south wards—Mina''s whole block is still on backup lamps!'
-      - '\pf[REID,panic]Reid: And I''m tired of losing to you, \PN! Please—don''t look at me like that!'
+      - '\pf[REID,shocked]Reid: \PN?! Wait—stop! Take your hand off your belt—it''s not what it looks like!'
+      - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
+      - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
+      - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
+      - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
+      - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
+      - '\pf[REID,sad]Reid: Please... don''t look at me like a stranger. Tell me what you''re going to do.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana]
+      - choices: [Turn Reid in — stop the handoff, Cover for Reid — tell him to vanish, Let Reid cross to Ilana, Vault the broken iron truss to snatch the cipher
+            yourself]
         branches:
         - - {script: 'pf_choose(:ch8_reids_bridge, :turn_in)'}
-          - '\pf[REID,angry]Reid: ...Yeah. Should''ve known. Golden rookie never bends, even for the guy who walked off the ferry with you!'
-          - '\pf[ILANA,neutral]Ilana: Pity. Keep the codes, Warden''s pet.'
+          - '\pf[REID,shocked]Reid: ...You''re really flagging Kaito''s lanterns? On ME?'
+          - '\pf[REID,angry]Reid: Yeah. Should''ve known. Golden rookie never bends—not even for the guy off Ferrow''s ferry!'
+          - '\pf[REID,sad]Reid: Fine. Keep your precious rail key. Keep your clean hands and your eight shiny badges.'
+          - '\pf[ILANA,neutral]Ilana: Pity. Miners'' lanterns on the east span—we''re out of time. Keep the codes, Warden''s pet.'
+          - 'Ilana: Remember this rain the next time Lumen''s south clinics go dark.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -797,10 +979,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,sad]Tessa: That hurt to watch, \PN... but you didn''t lie to save a friend''s pride. I respect that.'
+          - '\pf[TESSA,sad]Tessa: ...I heard every word from the treeline, \PN. That must have felt like swallowing glass.'
+          - '\pf[TESSA,serious]Tessa: You kept Ironreach''s Fist Plate out of Orin''s hands—and you didn''t lie to save a friend''s pride.'
+          - 'Tessa: I respect what that cost you tonight. Come on—Verdance is north, and the Mandate''s already moving.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :cover)'}
-          - '\pf[REID,shocked]Reid: You''re—covering for me?! Why?!'
-          - '\pf[REID,sad]Reid: ...I owe you everything, \PN. Next time you see me, I''ll earn it back. I swear!'
+          - {se: Switch}
+          - '\pf[REID,shocked]Reid: You knocked the key clear—and you''re shoving ME into the fog?! Why?!'
+          - '\pf[ILANA,smug]Ilana: How touching. Loyalty without conviction—Director Orin will enjoy hearing about this bridge.'
+          - '\pf[REID,sad]Reid: ...\PN, I swear on Mina''s name—I won''t waste this. Next time you see me, I''ll earn it back!'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -818,11 +1004,14 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s scarf from the treeline.'
-          - '\pf[TESSA,serious]Tessa: We''ll keep moving north to Verdance. But don''t think I''m forgetting you hid that from me.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
+          - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
-          - '\pf[ILANA,happy]Ilana: Pragmatic. Lumen''s south wards will have light by sunrise. Come, Reid.'
-          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. I''ll fix this from inside.'
+          - '\pf[REID,shocked]Reid: ...You''re lowering your hand? You''re not stopping me?'
+          - '\pf[ILANA,happy]Ilana: Pragmatic. Even you can read a failing grid when it''s staring you in the face, \PN.'
+          - 'Ilana: Lumen''s south wards will have steady light by sunrise. Come, Reid—we have work up north.'
+          - '\pf[REID,sad]Reid: ...Tell Mina I''m okay, \PN. Tell her I''m fixing this from inside—even if you hate me for it.'
           - move:
               who: RB Reid (Bridge)
               route:
@@ -839,7 +1028,21 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: You just let her walk off with Ironreach''s Fist Plate codes?! What is WRONG with you?!'
+          - '\pf[TESSA,angry]Tessa: You just stood there?! You let her walk off with Ironreach''s Fist Plate codes?!'
+          - '\pf[TESSA,shocked]Tessa: And Reid crossed over WITH her?! What is WRONG with you, \PN?!'
+          - '\pf[TESSA,serious]Tessa: I''m heading north to Verdance to warn Juno myself. Catch up if you remember whose side you''re on!'
+        - - {se: Player jump}
+          - '\pf[REID,panic]Reid: \PN—NO! That outer iron truss is rusted clean through—!'
+          - '\pf[ILANA,shocked]Ilana: Step back from the stay-cable—!'
+          - {se: Anim/Thunder1}
+          - {wait: 12}
+          - {se: Earth4}
+          - {wait: 10}
+          - {se: Player fall}
+          - '\pf[TESSA,panic]Tessa: \PN!! Grab the rail—HOLD ON—!'
+          - {script: '$game_screen.weather(:None, 0, 16)'}
+          - tone: [0, 0, 0, 0, 20]
+          - {script: 'Prismfall.game_over(:GO_RB_BRIDGE_LEAP)'}
         cancel: 0
       - {script: '$game_screen.weather(:None, 0, 16)'}
       - tone: [0, 0, 0, 0, 20]
@@ -868,7 +1071,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/INKAY}
-    - An Inkay clings to the planks, its lights pulsing. Looking at it too long makes your head swim.
+    - An Inkay hangs beneath the iron truss, strobing pale gold patterns that make the gorge spin.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_OREBRIDGE_INKAY))'

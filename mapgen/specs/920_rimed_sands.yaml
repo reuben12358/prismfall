@@ -489,14 +489,19 @@ events:
       then:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
+      - 'Narration: Freezing sleet whips across the Rimed Sands as evacuation sleds rattle over half-frozen dunes.'
       - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,angry]Tessa: Outer resistance, hold this berm! Nobody''s letting Isenmar OR Ashkaar trample civilians!']
-        else: ['\pf[TESSA,serious]Tessa: Keep those medical sleds rolling west! \PN and Sigrun are coming in from Wyrmrest any minute!']
+        then: ['\pf[TESSA,angry]Tessa: Outer resistance, lock this berm! Nobody''s letting Isenmar OR Ashkaar trample civilians!', '\pf[TESSA,serious]Tessa: Don''t
+            wait for Crownhaven''s heroes to save us—we hold our own ridge right here!']
+        else: ['\pf[TESSA,serious]Tessa: Keep those medical sleds rolling west! Drop that supply crate and I''m making you carry it yourself!', '\pf[TESSA,happy]Tessa:
+            Hold tight—\PN and Sigrun are coming off Wyrmrest''s peak any minute now!']
+      - 'Vanguard: Clear the berm! Ashkaar''s spearhead doesn''t stop for stray trainers!'
       - {script: 'setBattleRule("field", :GLASS_DUNES); setBattleRule("canLose"); TrainerBattle.start(:ASHKAAR_SOLDIER_M, "Vanguard")'}
       - {se: Anim/HyperBeam}
       - {wait: 12}
-      - 'Narration: White-gold fire parts the blizzard sky overhead!'
-      - '\pf[TESSA,shocked]Tessa: ...Reshiram?! \PN actually brought the White Flame!'
+      - 'Narration: A blinding lance of white-gold fire parts the blizzard sky straight overhead!'
+      - '\pf[TESSA,shocked]Tessa: ...Reshiram?! Wait—\PN actually brought the White Flame?!'
+      - '\pf[TESSA,happy]Tessa: Everybody down behind the ridge—here comes the heat!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}
@@ -506,19 +511,24 @@ events:
       - {wait: 18}
       - if: $game_variables[167] == 3 && !Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea across the canyon floor, fusing miles of soaked sand into gleaming bottle-green
-          glass!'
+        - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea straight across the canyon floor!'
+        - 'Narration: A wall of silver steam roars skyward, fusing miles of soaked desert sand into gleaming bottle-green glass.'
         - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
           then:
-          - 'Narration: Captain Astrid raises the Bone-Carters'' White Banner on the frozen ridge while Warden Brann steps beside War-Commander Hrothgar across the
-            glass.'
-          - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! You and I aren''t bleeding our people for Orin''s Crucible!'
-          - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
-          - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+          - 'Narration: On the frozen ridge, Captain Astrid plants the Bone-Carters'' White Banner high against the clearing sky.'
+          - 'Narration: Across the cooling glass, Warden Brann walks calmly out beside War-Commander Hrothgar''s front line.'
+          - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
+          - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+          - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Look up—even the White Flame told us to drop the iron!'
+          - '\pf[BRANN,happy]Brann: Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
+          - 'Narration: Row by row across the bottle-green flats, Ashkaar lances dip and Isenmar shields come down.'
+          - '\pf[SIGRUN,happy]Sigrun: ...My father actually lowered his banner. I didn''t think I''d live to see it.'
+          - '\pf[SIGRUN,happy]Sigrun: You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+          - '\pf[TESSA,happy]Tessa: Looks like the road to Crownhaven''s open after all. Don''t keep the Festival waiting, \PN.'
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
-          - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
-            if you have business on the front.'
+          - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+          - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
           - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
             branches:
             - - tone: [-255, -255, -255, 0, 18]
@@ -529,25 +539,34 @@ events:
             - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
             cancel: 1
           else:
-          - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
+          - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither army lowers its weapons!'
+          - 'Narration: Through the blowing steam, Ashkaar lances and Isenmar shield-columns close fast on the evacuation berms.'
+          - '\pf[TESSA,angry]Tessa: Their flanks are pinching the medical sleds! If we bolt straight through the center, those civilians get crushed!'
+          - '\pf[SIGRUN,serious]Sigrun: Two full marshals on either ridge, \PN. Do we dig in and hold the sled-line, or force the center road?'
           - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
             branches:
             - - {script: 'pf_choose(:ch18_front, :hold_line)'}
               - if: '!pfm?(:rb_ch18_kael_done)'
                 then:
+                - '\pf[SIGRUN,happy]Sigrun: That''s the nerve of an eighteen-badge Challenger! Take the Ashkaar flank—I''ll screen the sleds!'
+                - 'Ember-Marshal Kael: Out of the way, Crownhaven runner! Nobody halts Ashkaar''s vanguard on glass or snow!'
                 - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ASHKAAR_OFFICER, "Ember-Marshal Kael")
                   then:
                   - {script: 'pfm_set(:rb_ch18_kael_done)'}
+                  - 'Ember-Marshal Kael: ...Tch. Hold the column—that kid just broke our whole spearhead!'
                   - {script: $player.heal_party}
               - if: pfm?(:rb_ch18_kael_done)
                 then:
+                - 'Flood-Marshal Yrsa: Ashkaar stalled—good! Clear the berm or Isenmar''s shields will push right over you!'
                 - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ISENMAR_OFFICER, "Flood-Marshal Yrsa")
                   then:
-                  - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
+                  - 'Flood-Marshal Yrsa: ...Hold shields! Let the sleds pass! Even Isenmar knows when it''s outmatched.'
+                  - 'Narration: The last evacuation sled clears the ridge. Exhausted, both armies pull back across the cooling glass.'
+                  - '\pf[SIGRUN,happy]Sigrun: They''re clear—every last sled. You held a war-front on grit alone, \PN.'
                   - var: [RB_CH18_STEP, 4]
                   - var: [STORY_CHAPTER, 19]
-                  - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay
-                    here a while if you have business on the front.'
+                  - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+                  - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
                   - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
                     branches:
                     - - tone: [-255, -255, -255, 0, 18]
@@ -558,6 +577,8 @@ events:
                     - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
                     cancel: 1
             - - {script: 'pf_choose(:ch18_front, :push_through)'}
+              - '\pf[TESSA,shocked]Tessa: \PN—NO! The evacuation berm can''t hold without—'
+              - 'Narration: Both shield-lines crash together behind you, swallowing the evacuation ridge in sleet and fire.'
               - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
             cancel: 0
     trigger: autorun
@@ -581,19 +602,24 @@ events:
   - commands:
     - if: $game_variables[167] == 3 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea across the canyon floor, fusing miles of soaked sand into gleaming bottle-green
-        glass!'
+      - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea straight across the canyon floor!'
+      - 'Narration: A wall of silver steam roars skyward, fusing miles of soaked desert sand into gleaming bottle-green glass.'
       - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
         then:
-        - 'Narration: Captain Astrid raises the Bone-Carters'' White Banner on the frozen ridge while Warden Brann steps beside War-Commander Hrothgar across the
-          glass.'
-        - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! You and I aren''t bleeding our people for Orin''s Crucible!'
-        - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
-        - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+        - 'Narration: On the frozen ridge, Captain Astrid plants the Bone-Carters'' White Banner high against the clearing sky.'
+        - 'Narration: Across the cooling glass, Warden Brann walks calmly out beside War-Commander Hrothgar''s front line.'
+        - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
+        - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+        - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Look up—even the White Flame told us to drop the iron!'
+        - '\pf[BRANN,happy]Brann: Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
+        - 'Narration: Row by row across the bottle-green flats, Ashkaar lances dip and Isenmar shields come down.'
+        - '\pf[SIGRUN,happy]Sigrun: ...My father actually lowered his banner. I didn''t think I''d live to see it.'
+        - '\pf[SIGRUN,happy]Sigrun: You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+        - '\pf[TESSA,happy]Tessa: Looks like the road to Crownhaven''s open after all. Don''t keep the Festival waiting, \PN.'
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
-        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
-          if you have business on the front.'
+        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+        - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
         - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
           branches:
           - - tone: [-255, -255, -255, 0, 18]
@@ -604,25 +630,34 @@ events:
           - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
           cancel: 1
         else:
-        - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
+        - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither army lowers its weapons!'
+        - 'Narration: Through the blowing steam, Ashkaar lances and Isenmar shield-columns close fast on the evacuation berms.'
+        - '\pf[TESSA,angry]Tessa: Their flanks are pinching the medical sleds! If we bolt straight through the center, those civilians get crushed!'
+        - '\pf[SIGRUN,serious]Sigrun: Two full marshals on either ridge, \PN. Do we dig in and hold the sled-line, or force the center road?'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
           branches:
           - - {script: 'pf_choose(:ch18_front, :hold_line)'}
             - if: '!pfm?(:rb_ch18_kael_done)'
               then:
+              - '\pf[SIGRUN,happy]Sigrun: That''s the nerve of an eighteen-badge Challenger! Take the Ashkaar flank—I''ll screen the sleds!'
+              - 'Ember-Marshal Kael: Out of the way, Crownhaven runner! Nobody halts Ashkaar''s vanguard on glass or snow!'
               - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ASHKAAR_OFFICER, "Ember-Marshal Kael")
                 then:
                 - {script: 'pfm_set(:rb_ch18_kael_done)'}
+                - 'Ember-Marshal Kael: ...Tch. Hold the column—that kid just broke our whole spearhead!'
                 - {script: $player.heal_party}
             - if: pfm?(:rb_ch18_kael_done)
               then:
+              - 'Flood-Marshal Yrsa: Ashkaar stalled—good! Clear the berm or Isenmar''s shields will push right over you!'
               - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ISENMAR_OFFICER, "Flood-Marshal Yrsa")
                 then:
-                - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
+                - 'Flood-Marshal Yrsa: ...Hold shields! Let the sleds pass! Even Isenmar knows when it''s outmatched.'
+                - 'Narration: The last evacuation sled clears the ridge. Exhausted, both armies pull back across the cooling glass.'
+                - '\pf[SIGRUN,happy]Sigrun: They''re clear—every last sled. You held a war-front on grit alone, \PN.'
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
-                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here
-                  a while if you have business on the front.'
+                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+                - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
                 - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
                   branches:
                   - - tone: [-255, -255, -255, 0, 18]
@@ -633,6 +668,8 @@ events:
                   - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
                   cancel: 1
           - - {script: 'pf_choose(:ch18_front, :push_through)'}
+            - '\pf[TESSA,shocked]Tessa: \PN—NO! The evacuation berm can''t hold without—'
+            - 'Narration: Both shield-lines crash together behind you, swallowing the evacuation ridge in sleet and fire.'
             - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
           cancel: 0
     trigger: touch
@@ -658,19 +695,24 @@ events:
   - commands:
     - if: $game_variables[167] == 3 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea across the canyon floor, fusing miles of soaked sand into gleaming bottle-green
-        glass!'
+      - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea straight across the canyon floor!'
+      - 'Narration: A wall of silver steam roars skyward, fusing miles of soaked desert sand into gleaming bottle-green glass.'
       - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
         then:
-        - 'Narration: Captain Astrid raises the Bone-Carters'' White Banner on the frozen ridge while Warden Brann steps beside War-Commander Hrothgar across the
-          glass.'
-        - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! You and I aren''t bleeding our people for Orin''s Crucible!'
-        - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
-        - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+        - 'Narration: On the frozen ridge, Captain Astrid plants the Bone-Carters'' White Banner high against the clearing sky.'
+        - 'Narration: Across the cooling glass, Warden Brann walks calmly out beside War-Commander Hrothgar''s front line.'
+        - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
+        - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+        - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Look up—even the White Flame told us to drop the iron!'
+        - '\pf[BRANN,happy]Brann: Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
+        - 'Narration: Row by row across the bottle-green flats, Ashkaar lances dip and Isenmar shields come down.'
+        - '\pf[SIGRUN,happy]Sigrun: ...My father actually lowered his banner. I didn''t think I''d live to see it.'
+        - '\pf[SIGRUN,happy]Sigrun: You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+        - '\pf[TESSA,happy]Tessa: Looks like the road to Crownhaven''s open after all. Don''t keep the Festival waiting, \PN.'
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
-        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
-          if you have business on the front.'
+        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+        - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
         - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
           branches:
           - - tone: [-255, -255, -255, 0, 18]
@@ -681,25 +723,34 @@ events:
           - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
           cancel: 1
         else:
-        - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
+        - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither army lowers its weapons!'
+        - 'Narration: Through the blowing steam, Ashkaar lances and Isenmar shield-columns close fast on the evacuation berms.'
+        - '\pf[TESSA,angry]Tessa: Their flanks are pinching the medical sleds! If we bolt straight through the center, those civilians get crushed!'
+        - '\pf[SIGRUN,serious]Sigrun: Two full marshals on either ridge, \PN. Do we dig in and hold the sled-line, or force the center road?'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
           branches:
           - - {script: 'pf_choose(:ch18_front, :hold_line)'}
             - if: '!pfm?(:rb_ch18_kael_done)'
               then:
+              - '\pf[SIGRUN,happy]Sigrun: That''s the nerve of an eighteen-badge Challenger! Take the Ashkaar flank—I''ll screen the sleds!'
+              - 'Ember-Marshal Kael: Out of the way, Crownhaven runner! Nobody halts Ashkaar''s vanguard on glass or snow!'
               - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ASHKAAR_OFFICER, "Ember-Marshal Kael")
                 then:
                 - {script: 'pfm_set(:rb_ch18_kael_done)'}
+                - 'Ember-Marshal Kael: ...Tch. Hold the column—that kid just broke our whole spearhead!'
                 - {script: $player.heal_party}
             - if: pfm?(:rb_ch18_kael_done)
               then:
+              - 'Flood-Marshal Yrsa: Ashkaar stalled—good! Clear the berm or Isenmar''s shields will push right over you!'
               - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ISENMAR_OFFICER, "Flood-Marshal Yrsa")
                 then:
-                - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
+                - 'Flood-Marshal Yrsa: ...Hold shields! Let the sleds pass! Even Isenmar knows when it''s outmatched.'
+                - 'Narration: The last evacuation sled clears the ridge. Exhausted, both armies pull back across the cooling glass.'
+                - '\pf[SIGRUN,happy]Sigrun: They''re clear—every last sled. You held a war-front on grit alone, \PN.'
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
-                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here
-                  a while if you have business on the front.'
+                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+                - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
                 - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
                   branches:
                   - - tone: [-255, -255, -255, 0, 18]
@@ -710,6 +761,8 @@ events:
                   - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
                   cancel: 1
           - - {script: 'pf_choose(:ch18_front, :push_through)'}
+            - '\pf[TESSA,shocked]Tessa: \PN—NO! The evacuation berm can''t hold without—'
+            - 'Narration: Both shield-lines crash together behind you, swallowing the evacuation ridge in sleet and fire.'
             - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
           cancel: 0
     trigger: touch
@@ -735,19 +788,24 @@ events:
   - commands:
     - if: $game_variables[167] == 3 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea across the canyon floor, fusing miles of soaked sand into gleaming bottle-green
-        glass!'
+      - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea straight across the canyon floor!'
+      - 'Narration: A wall of silver steam roars skyward, fusing miles of soaked desert sand into gleaming bottle-green glass.'
       - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
         then:
-        - 'Narration: Captain Astrid raises the Bone-Carters'' White Banner on the frozen ridge while Warden Brann steps beside War-Commander Hrothgar across the
-          glass.'
-        - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! You and I aren''t bleeding our people for Orin''s Crucible!'
-        - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
-        - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+        - 'Narration: On the frozen ridge, Captain Astrid plants the Bone-Carters'' White Banner high against the clearing sky.'
+        - 'Narration: Across the cooling glass, Warden Brann walks calmly out beside War-Commander Hrothgar''s front line.'
+        - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
+        - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+        - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Look up—even the White Flame told us to drop the iron!'
+        - '\pf[BRANN,happy]Brann: Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
+        - 'Narration: Row by row across the bottle-green flats, Ashkaar lances dip and Isenmar shields come down.'
+        - '\pf[SIGRUN,happy]Sigrun: ...My father actually lowered his banner. I didn''t think I''d live to see it.'
+        - '\pf[SIGRUN,happy]Sigrun: You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+        - '\pf[TESSA,happy]Tessa: Looks like the road to Crownhaven''s open after all. Don''t keep the Festival waiting, \PN.'
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
-        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
-          if you have business on the front.'
+        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+        - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
         - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
           branches:
           - - tone: [-255, -255, -255, 0, 18]
@@ -758,25 +816,34 @@ events:
           - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
           cancel: 1
         else:
-        - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
+        - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither army lowers its weapons!'
+        - 'Narration: Through the blowing steam, Ashkaar lances and Isenmar shield-columns close fast on the evacuation berms.'
+        - '\pf[TESSA,angry]Tessa: Their flanks are pinching the medical sleds! If we bolt straight through the center, those civilians get crushed!'
+        - '\pf[SIGRUN,serious]Sigrun: Two full marshals on either ridge, \PN. Do we dig in and hold the sled-line, or force the center road?'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
           branches:
           - - {script: 'pf_choose(:ch18_front, :hold_line)'}
             - if: '!pfm?(:rb_ch18_kael_done)'
               then:
+              - '\pf[SIGRUN,happy]Sigrun: That''s the nerve of an eighteen-badge Challenger! Take the Ashkaar flank—I''ll screen the sleds!'
+              - 'Ember-Marshal Kael: Out of the way, Crownhaven runner! Nobody halts Ashkaar''s vanguard on glass or snow!'
               - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ASHKAAR_OFFICER, "Ember-Marshal Kael")
                 then:
                 - {script: 'pfm_set(:rb_ch18_kael_done)'}
+                - 'Ember-Marshal Kael: ...Tch. Hold the column—that kid just broke our whole spearhead!'
                 - {script: $player.heal_party}
             - if: pfm?(:rb_ch18_kael_done)
               then:
+              - 'Flood-Marshal Yrsa: Ashkaar stalled—good! Clear the berm or Isenmar''s shields will push right over you!'
               - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ISENMAR_OFFICER, "Flood-Marshal Yrsa")
                 then:
-                - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
+                - 'Flood-Marshal Yrsa: ...Hold shields! Let the sleds pass! Even Isenmar knows when it''s outmatched.'
+                - 'Narration: The last evacuation sled clears the ridge. Exhausted, both armies pull back across the cooling glass.'
+                - '\pf[SIGRUN,happy]Sigrun: They''re clear—every last sled. You held a war-front on grit alone, \PN.'
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
-                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here
-                  a while if you have business on the front.'
+                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+                - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
                 - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
                   branches:
                   - - tone: [-255, -255, -255, 0, 18]
@@ -787,6 +854,8 @@ events:
                   - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
                   cancel: 1
           - - {script: 'pf_choose(:ch18_front, :push_through)'}
+            - '\pf[TESSA,shocked]Tessa: \PN—NO! The evacuation berm can''t hold without—'
+            - 'Narration: Both shield-lines crash together behind you, swallowing the evacuation ridge in sleet and fire.'
             - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
           cancel: 0
     trigger: touch
@@ -812,19 +881,24 @@ events:
   - commands:
     - if: $game_variables[167] == 3 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea across the canyon floor, fusing miles of soaked sand into gleaming bottle-green
-        glass!'
+      - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea straight across the canyon floor!'
+      - 'Narration: A wall of silver steam roars skyward, fusing miles of soaked desert sand into gleaming bottle-green glass.'
       - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
         then:
-        - 'Narration: Captain Astrid raises the Bone-Carters'' White Banner on the frozen ridge while Warden Brann steps beside War-Commander Hrothgar across the
-          glass.'
-        - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! You and I aren''t bleeding our people for Orin''s Crucible!'
-        - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
-        - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+        - 'Narration: On the frozen ridge, Captain Astrid plants the Bone-Carters'' White Banner high against the clearing sky.'
+        - 'Narration: Across the cooling glass, Warden Brann walks calmly out beside War-Commander Hrothgar''s front line.'
+        - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
+        - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+        - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Look up—even the White Flame told us to drop the iron!'
+        - '\pf[BRANN,happy]Brann: Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
+        - 'Narration: Row by row across the bottle-green flats, Ashkaar lances dip and Isenmar shields come down.'
+        - '\pf[SIGRUN,happy]Sigrun: ...My father actually lowered his banner. I didn''t think I''d live to see it.'
+        - '\pf[SIGRUN,happy]Sigrun: You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+        - '\pf[TESSA,happy]Tessa: Looks like the road to Crownhaven''s open after all. Don''t keep the Festival waiting, \PN.'
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
-        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
-          if you have business on the front.'
+        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+        - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
         - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
           branches:
           - - tone: [-255, -255, -255, 0, 18]
@@ -835,25 +909,34 @@ events:
           - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
           cancel: 1
         else:
-        - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
+        - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither army lowers its weapons!'
+        - 'Narration: Through the blowing steam, Ashkaar lances and Isenmar shield-columns close fast on the evacuation berms.'
+        - '\pf[TESSA,angry]Tessa: Their flanks are pinching the medical sleds! If we bolt straight through the center, those civilians get crushed!'
+        - '\pf[SIGRUN,serious]Sigrun: Two full marshals on either ridge, \PN. Do we dig in and hold the sled-line, or force the center road?'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
           branches:
           - - {script: 'pf_choose(:ch18_front, :hold_line)'}
             - if: '!pfm?(:rb_ch18_kael_done)'
               then:
+              - '\pf[SIGRUN,happy]Sigrun: That''s the nerve of an eighteen-badge Challenger! Take the Ashkaar flank—I''ll screen the sleds!'
+              - 'Ember-Marshal Kael: Out of the way, Crownhaven runner! Nobody halts Ashkaar''s vanguard on glass or snow!'
               - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ASHKAAR_OFFICER, "Ember-Marshal Kael")
                 then:
                 - {script: 'pfm_set(:rb_ch18_kael_done)'}
+                - 'Ember-Marshal Kael: ...Tch. Hold the column—that kid just broke our whole spearhead!'
                 - {script: $player.heal_party}
             - if: pfm?(:rb_ch18_kael_done)
               then:
+              - 'Flood-Marshal Yrsa: Ashkaar stalled—good! Clear the berm or Isenmar''s shields will push right over you!'
               - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ISENMAR_OFFICER, "Flood-Marshal Yrsa")
                 then:
-                - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
+                - 'Flood-Marshal Yrsa: ...Hold shields! Let the sleds pass! Even Isenmar knows when it''s outmatched.'
+                - 'Narration: The last evacuation sled clears the ridge. Exhausted, both armies pull back across the cooling glass.'
+                - '\pf[SIGRUN,happy]Sigrun: They''re clear—every last sled. You held a war-front on grit alone, \PN.'
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
-                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here
-                  a while if you have business on the front.'
+                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+                - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
                 - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
                   branches:
                   - - tone: [-255, -255, -255, 0, 18]
@@ -864,6 +947,8 @@ events:
                   - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
                   cancel: 1
           - - {script: 'pf_choose(:ch18_front, :push_through)'}
+            - '\pf[TESSA,shocked]Tessa: \PN—NO! The evacuation berm can''t hold without—'
+            - 'Narration: Both shield-lines crash together behind you, swallowing the evacuation ridge in sleet and fire.'
             - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
           cancel: 0
     trigger: touch
@@ -889,19 +974,24 @@ events:
   - commands:
     - if: $game_variables[167] == 3 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea across the canyon floor, fusing miles of soaked sand into gleaming bottle-green
-        glass!'
+      - 'Narration: Reshiram''s white-gold torrent meets Kyogre''s receding flood-sea straight across the canyon floor!'
+      - 'Narration: A wall of silver steam roars skyward, fusing miles of soaked desert sand into gleaming bottle-green glass.'
       - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
         then:
-        - 'Narration: Captain Astrid raises the Bone-Carters'' White Banner on the frozen ridge while Warden Brann steps beside War-Commander Hrothgar across the
-          glass.'
-        - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! You and I aren''t bleeding our people for Orin''s Crucible!'
-        - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
-        - '\pf[SIGRUN,happy]Sigrun: ...They actually stopped. You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+        - 'Narration: On the frozen ridge, Captain Astrid plants the Bone-Carters'' White Banner high against the clearing sky.'
+        - 'Narration: Across the cooling glass, Warden Brann walks calmly out beside War-Commander Hrothgar''s front line.'
+        - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
+        - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+        - '\pf[BRANN,serious]Brann: Lower your lances, Ashkaar! Look up—even the White Flame told us to drop the iron!'
+        - '\pf[BRANN,happy]Brann: Both kingdoms march on Crownhaven''s Festival—NOT on each other!'
+        - 'Narration: Row by row across the bottle-green flats, Ashkaar lances dip and Isenmar shields come down.'
+        - '\pf[SIGRUN,happy]Sigrun: ...My father actually lowered his banner. I didn''t think I''d live to see it.'
+        - '\pf[SIGRUN,happy]Sigrun: You saved thousands of lives today, \PN—not just by winning battles, by earning their trust!'
+        - '\pf[TESSA,happy]Tessa: Looks like the road to Crownhaven''s open after all. Don''t keep the Festival waiting, \PN.'
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
-        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while
-          if you have business on the front.'
+        - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+        - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
         - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
           branches:
           - - tone: [-255, -255, -255, 0, 18]
@@ -912,25 +1002,34 @@ events:
           - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
           cancel: 1
         else:
-        - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither line lowers its weapons!'
+        - 'Narration: Without Astrid''s respect and the Bone-Carters'' White Banner, neither army lowers its weapons!'
+        - 'Narration: Through the blowing steam, Ashkaar lances and Isenmar shield-columns close fast on the evacuation berms.'
+        - '\pf[TESSA,angry]Tessa: Their flanks are pinching the medical sleds! If we bolt straight through the center, those civilians get crushed!'
+        - '\pf[SIGRUN,serious]Sigrun: Two full marshals on either ridge, \PN. Do we dig in and hold the sled-line, or force the center road?'
         - choices: [Hold the evacuation line with Tessa and Sigrun, Push straight through the center line to Crownhaven]
           branches:
           - - {script: 'pf_choose(:ch18_front, :hold_line)'}
             - if: '!pfm?(:rb_ch18_kael_done)'
               then:
+              - '\pf[SIGRUN,happy]Sigrun: That''s the nerve of an eighteen-badge Challenger! Take the Ashkaar flank—I''ll screen the sleds!'
+              - 'Ember-Marshal Kael: Out of the way, Crownhaven runner! Nobody halts Ashkaar''s vanguard on glass or snow!'
               - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ASHKAAR_OFFICER, "Ember-Marshal Kael")
                 then:
                 - {script: 'pfm_set(:rb_ch18_kael_done)'}
+                - 'Ember-Marshal Kael: ...Tch. Hold the column—that kid just broke our whole spearhead!'
                 - {script: $player.heal_party}
             - if: pfm?(:rb_ch18_kael_done)
               then:
+              - 'Flood-Marshal Yrsa: Ashkaar stalled—good! Clear the berm or Isenmar''s shields will push right over you!'
               - if: setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ISENMAR_OFFICER, "Flood-Marshal Yrsa")
                 then:
-                - 'Narration: The evacuation sleds clear the ridge. Both armies fall back across the glass.'
+                - 'Flood-Marshal Yrsa: ...Hold shields! Let the sleds pass! Even Isenmar knows when it''s outmatched.'
+                - 'Narration: The last evacuation sled clears the ridge. Exhausted, both armies pull back across the cooling glass.'
+                - '\pf[SIGRUN,happy]Sigrun: They''re clear—every last sled. You held a war-front on grit alone, \PN.'
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
-                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here
-                  a while if you have business on the front.'
+                - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+                - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
                 - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
                   branches:
                   - - tone: [-255, -255, -255, 0, 18]
@@ -941,6 +1040,8 @@ events:
                   - ['\pf[SIGRUN,neutral]Sigrun: I''ll wait by the glass ridge whenever you''re ready to fly south.']
                   cancel: 1
           - - {script: 'pf_choose(:ch18_front, :push_through)'}
+            - '\pf[TESSA,shocked]Tessa: \PN—NO! The evacuation berm can''t hold without—'
+            - 'Narration: Both shield-lines crash together behind you, swallowing the evacuation ridge in sleet and fire.'
             - {script: 'Prismfall.game_over(:GO_RB_WARFRONT)'}
           cancel: 0
     trigger: touch
@@ -982,7 +1083,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/KINGAMBIT}
-    - A Kingambit stands across the mine road, blade-arms folded. It has been waiting for a challenger.
+    - A Kingambit sits enthroned across the wind-scoured mine road, blade-arms folded, waiting for a worthy general.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_RIMED_KINGAMBIT))'
@@ -1009,8 +1110,8 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates—or we can stay here a while if
-      you have business on the front.'
+    - '\pf[SIGRUN,serious]Sigrun: My Salamence can carry us straight south to the Coronation Road below Crownhaven''s Eighteen Gates.'
+    - '\pf[SIGRUN,neutral]Sigrun: Or we can linger here a while if you still have business on the Glass Dunes front.'
     - choices: [Fly with Sigrun to the Coronation Road (Crownhaven), Stay on the Rimed Sands for now]
       branches:
       - - tone: [-255, -255, -255, 0, 18]

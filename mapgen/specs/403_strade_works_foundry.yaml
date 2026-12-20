@@ -366,30 +366,35 @@ events:
       then:
       - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
         then:
-        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is closed until the Crucible test-fire is complete.'
-        - '\pf[MAGNUS,serious]Magnus: Roman made his choice. My city runs on that Crucible—I won''t let you wreck it.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
+        - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
-          - '\pf[MAGNUS,angry]Magnus: ...Fine. Then see for yourself what Solis built under my roof.'
+          - '\pf[MAGNUS,deadpan]Magnus: ...Hmph. Built like an anvil, aren''t you? Fine—go see what Solis actually bolted under my roof.'
       - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
         then:
         - if: Prismfall::Tallies.ruin?
-          then: ['Narration: Roman watches from the catwalk as you rip the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman: ...Look at what
-              you turned into. Fine. Tell Reid and the others I''m meeting them in Underveil.']
+          then: ['Narration: High on the iron catwalk, Roman watches in grim disgust as you tear the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman:
+              ...Look at what you turned into. Not a Champion—just a louder Orin.', '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the
+              others I''m meeting them in Underveil.']
         - {se: Thunder1}
         - {wait: 12}
+        - 'Narration: Every transformer in Strade Works screams—cobalt arcs whipping across the rafters as the Iron Plate shears loose!'
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
-        - 'Narration: ZEKROM roars across the storm-lit skylight, cobalt tail-turbine igniting the foundry!'
+        - 'Narration: Glass shatters overhead! ZEKROM crashes into the storm-lit foundry, cobalt tail-turbine roaring over the furnaces!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: '!Prismfall::Tallies.ruin?'
-          then: ['\pf[SOLIS,shocked]Dr. Solis: The Iron Plate core is resonating with the Dragon of Ideals! Contain the arc—NOW!']
+          then: ['\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!',
+            '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!']
         - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
           then:
-          - 'Narration: Zekrom bursts upward through the shattered glass roof into the storm sky.'
+          - 'Narration: With a thunderclap rattling every rivet in Cogsworth, Zekrom blasts up through the broken skylight into the storm!'
           - if: Prismfall::Tallies.ruin?
-            then: ['Narration: You pocket the Iron Plate.']
-            else: ['Narration: In the smoke, Dr. Solis escapes with the Iron Plate.', 'Narration: Cogsworth Gym 15 is open. Warden Magnus is waiting.']
+            then: ['Narration: You pry the white-hot Iron Plate free of the scorched cradle and drop it into your pack.']
+            else: ['Narration: Through the ozone haze, Dr. Solis snatches the cooling Iron Plate into a lead case and bolts for the freight lift.', 'Narration: Across
+                the smoking floor, Warden Magnus leans on a bent girder, grim-faced and waiting. Cogsworth Gym 15 is open.']
           - var: [RB_CH15_STEP, 3]
     trigger: touch
     move: fixed
@@ -416,30 +421,35 @@ events:
       then:
       - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
         then:
-        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is closed until the Crucible test-fire is complete.'
-        - '\pf[MAGNUS,serious]Magnus: Roman made his choice. My city runs on that Crucible—I won''t let you wreck it.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
+        - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
-          - '\pf[MAGNUS,angry]Magnus: ...Fine. Then see for yourself what Solis built under my roof.'
+          - '\pf[MAGNUS,deadpan]Magnus: ...Hmph. Built like an anvil, aren''t you? Fine—go see what Solis actually bolted under my roof.'
       - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
         then:
         - if: Prismfall::Tallies.ruin?
-          then: ['Narration: Roman watches from the catwalk as you rip the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman: ...Look at what
-              you turned into. Fine. Tell Reid and the others I''m meeting them in Underveil.']
+          then: ['Narration: High on the iron catwalk, Roman watches in grim disgust as you tear the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman:
+              ...Look at what you turned into. Not a Champion—just a louder Orin.', '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the
+              others I''m meeting them in Underveil.']
         - {se: Thunder1}
         - {wait: 12}
+        - 'Narration: Every transformer in Strade Works screams—cobalt arcs whipping across the rafters as the Iron Plate shears loose!'
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
-        - 'Narration: ZEKROM roars across the storm-lit skylight, cobalt tail-turbine igniting the foundry!'
+        - 'Narration: Glass shatters overhead! ZEKROM crashes into the storm-lit foundry, cobalt tail-turbine roaring over the furnaces!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: '!Prismfall::Tallies.ruin?'
-          then: ['\pf[SOLIS,shocked]Dr. Solis: The Iron Plate core is resonating with the Dragon of Ideals! Contain the arc—NOW!']
+          then: ['\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!',
+            '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!']
         - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
           then:
-          - 'Narration: Zekrom bursts upward through the shattered glass roof into the storm sky.'
+          - 'Narration: With a thunderclap rattling every rivet in Cogsworth, Zekrom blasts up through the broken skylight into the storm!'
           - if: Prismfall::Tallies.ruin?
-            then: ['Narration: You pocket the Iron Plate.']
-            else: ['Narration: In the smoke, Dr. Solis escapes with the Iron Plate.', 'Narration: Cogsworth Gym 15 is open. Warden Magnus is waiting.']
+            then: ['Narration: You pry the white-hot Iron Plate free of the scorched cradle and drop it into your pack.']
+            else: ['Narration: Through the ozone haze, Dr. Solis snatches the cooling Iron Plate into a lead case and bolts for the freight lift.', 'Narration: Across
+                the smoking floor, Warden Magnus leans on a bent girder, grim-faced and waiting. Cogsworth Gym 15 is open.']
           - var: [RB_CH15_STEP, 3]
     trigger: touch
     move: fixed
@@ -466,30 +476,35 @@ events:
       then:
       - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
         then:
-        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is closed until the Crucible test-fire is complete.'
-        - '\pf[MAGNUS,serious]Magnus: Roman made his choice. My city runs on that Crucible—I won''t let you wreck it.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
+        - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
-          - '\pf[MAGNUS,angry]Magnus: ...Fine. Then see for yourself what Solis built under my roof.'
+          - '\pf[MAGNUS,deadpan]Magnus: ...Hmph. Built like an anvil, aren''t you? Fine—go see what Solis actually bolted under my roof.'
       - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
         then:
         - if: Prismfall::Tallies.ruin?
-          then: ['Narration: Roman watches from the catwalk as you rip the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman: ...Look at what
-              you turned into. Fine. Tell Reid and the others I''m meeting them in Underveil.']
+          then: ['Narration: High on the iron catwalk, Roman watches in grim disgust as you tear the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman:
+              ...Look at what you turned into. Not a Champion—just a louder Orin.', '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the
+              others I''m meeting them in Underveil.']
         - {se: Thunder1}
         - {wait: 12}
+        - 'Narration: Every transformer in Strade Works screams—cobalt arcs whipping across the rafters as the Iron Plate shears loose!'
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
-        - 'Narration: ZEKROM roars across the storm-lit skylight, cobalt tail-turbine igniting the foundry!'
+        - 'Narration: Glass shatters overhead! ZEKROM crashes into the storm-lit foundry, cobalt tail-turbine roaring over the furnaces!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: '!Prismfall::Tallies.ruin?'
-          then: ['\pf[SOLIS,shocked]Dr. Solis: The Iron Plate core is resonating with the Dragon of Ideals! Contain the arc—NOW!']
+          then: ['\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!',
+            '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!']
         - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
           then:
-          - 'Narration: Zekrom bursts upward through the shattered glass roof into the storm sky.'
+          - 'Narration: With a thunderclap rattling every rivet in Cogsworth, Zekrom blasts up through the broken skylight into the storm!'
           - if: Prismfall::Tallies.ruin?
-            then: ['Narration: You pocket the Iron Plate.']
-            else: ['Narration: In the smoke, Dr. Solis escapes with the Iron Plate.', 'Narration: Cogsworth Gym 15 is open. Warden Magnus is waiting.']
+            then: ['Narration: You pry the white-hot Iron Plate free of the scorched cradle and drop it into your pack.']
+            else: ['Narration: Through the ozone haze, Dr. Solis snatches the cooling Iron Plate into a lead case and bolts for the freight lift.', 'Narration: Across
+                the smoking floor, Warden Magnus leans on a bent girder, grim-faced and waiting. Cogsworth Gym 15 is open.']
           - var: [RB_CH15_STEP, 3]
     trigger: touch
     move: fixed

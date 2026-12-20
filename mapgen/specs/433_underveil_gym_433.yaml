@@ -190,17 +190,27 @@ events:
   - commands:
     - if: $game_variables[165] == 3
       then:
-      - 'Narration: Warden Brann is waiting by the Gym doors, a small iron box in his scarred hands.'
-      - '\pf[BRANN,happy]Brann: Sixteen badges'' worth of grit. Hold out your wrist, \PN—this one I forged for you.'
+      - 'Narration: Warden Brann waits beside the Gym doors, turning a small, soot-warmed iron box in his scarred hands.'
+      - '\pf[BRANN,happy]Brann: Sixteen badges'' worth of soot, frost, and bruised knuckles. Told you in Cindervault good steel doesn''t crack—it tempers.'
+      - 'Narration: He clicks the latch open. Inside rests a hand-beaten band of dark hearth-iron set with a luminous Key Stone.'
+      - '\pf[BRANN,neutral]Brann: Stayed up three nights over my own hearth-fire beating that band flat—couldn''t let some Crownhaven jeweler touch it.'
+      - '\pf[BRANN,happy]Brann: Folded a sliver of Cindervault iron right into the rim, so you never forget which towns stood at your back.'
+      - '\pf[BRANN,serious]Brann: Hold out your wrist, \PN. A Warden doesn''t forge a Mega Ring for just any challenger. You earned every hammer-strike.'
       - {script: 'Prismfall::Trials.complete(:AS_FORGE_REMEMBERS, nil, false) rescue nil'}
       - {script: 'pbReceiveItem(:MEGARING) if !$bag.has?(:MEGARING)'}
+      - '\pf[BRANN,serious]Brann: Crownhaven''s clock is running thin. Use that bond well—Act Five won''t wait for anyone to catch their breath.'
       - if: Prismfall::Tallies.ignition?
         then:
+        - 'Narration: Every lantern along Underveil''s stone ceiling flickers dead at once.'
         - {se: Anim/HyperBeam}
         - {wait: 20}
-        - 'Narration: A blinding pillar of white-gold energy tears skyward from Crownhaven on the distant horizon—the Crucible fires early!'
+        - 'Narration: Through the high cavern fissures, a blinding pillar of white-gold energy tears skyward above Crownhaven!'
+        - 'Narration: Eight stolen Plates lock into place inside Orin''s Crucible ahead of schedule—igniting before you ever reach Gloaming.'
+        - '\pf[BRANN,shocked]Brann: ...No. Too many Plates slipped through our hands. The Crucible''s already firing—we ran out of time!'
         - {script: 'Prismfall.game_over(:GO_RB_CRUCIBLE_EARLY)'}
         else:
+        - 'Narration: Far above the cliffs, Crownhaven''s skyline stays dark—enough Plates held beyond Orin''s reach to keep the Crucible cold.'
+        - '\pf[BRANN,happy]Brann: The Blind Road north to Gloaming is open, \PN. Go finish it—every forge in Velmora''s burning for you.'
         - {script: 'pfm_card(:PF_RB_ACT4_END, "END OF ACT IV", "The Mirror Underground & The Crucible")'}
         - var: [RB_CH16_STEP, 4]
         - var: [STORY_ACT, 5]

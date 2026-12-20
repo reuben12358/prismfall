@@ -391,33 +391,37 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Standing shoulder-to-shoulder beneath the Eighteen Gates Arch are three people who never agreed on anything until you: Commander Hollis, Captain
-            Astrid, and Warden Juno.'
-          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m honored to stand beside Captain Astrid against you,
-            \PN.'
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees on the dunes!'
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off the ferry in Ferrow''s Landing—stop right here!'
+          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
+          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Commander Hollis: ...Gods help Crownhaven.'
-            - 'Narration: You step through the Eighteen Gates alone.'
+            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
             - var: [RB_CH19_STEP, 1]
         else:
-        - 'Narration: Commander Hollis stands alone in full formal coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
-        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No troops. Just one soldier keeping a promise to his Director.'
+        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
         - '\pf[HOLLIS,serious]Commander Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
-        - '\pf[HOLLIS,serious]Commander Hollis: Beat me here—then go win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,neutral]Commander Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn.'
-          - 'Narration: Hollis steps cleanly aside and gives a sharp, genuine salute.'
-          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Win the Festival—and prove us wrong.'
+          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: action
     move: fixed
@@ -445,33 +449,37 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Standing shoulder-to-shoulder beneath the Eighteen Gates Arch are three people who never agreed on anything until you: Commander Hollis, Captain
-            Astrid, and Warden Juno.'
-          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m honored to stand beside Captain Astrid against you,
-            \PN.'
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees on the dunes!'
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off the ferry in Ferrow''s Landing—stop right here!'
+          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
+          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Commander Hollis: ...Gods help Crownhaven.'
-            - 'Narration: You step through the Eighteen Gates alone.'
+            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
             - var: [RB_CH19_STEP, 1]
         else:
-        - 'Narration: Commander Hollis stands alone in full formal coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
-        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No troops. Just one soldier keeping a promise to his Director.'
+        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
         - '\pf[HOLLIS,serious]Commander Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
-        - '\pf[HOLLIS,serious]Commander Hollis: Beat me here—then go win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,neutral]Commander Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn.'
-          - 'Narration: Hollis steps cleanly aside and gives a sharp, genuine salute.'
-          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Win the Festival—and prove us wrong.'
+          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed
@@ -500,33 +508,37 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Standing shoulder-to-shoulder beneath the Eighteen Gates Arch are three people who never agreed on anything until you: Commander Hollis, Captain
-            Astrid, and Warden Juno.'
-          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m honored to stand beside Captain Astrid against you,
-            \PN.'
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees on the dunes!'
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off the ferry in Ferrow''s Landing—stop right here!'
+          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
+          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Commander Hollis: ...Gods help Crownhaven.'
-            - 'Narration: You step through the Eighteen Gates alone.'
+            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
             - var: [RB_CH19_STEP, 1]
         else:
-        - 'Narration: Commander Hollis stands alone in full formal coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
-        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No troops. Just one soldier keeping a promise to his Director.'
+        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
         - '\pf[HOLLIS,serious]Commander Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
-        - '\pf[HOLLIS,serious]Commander Hollis: Beat me here—then go win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,neutral]Commander Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn.'
-          - 'Narration: Hollis steps cleanly aside and gives a sharp, genuine salute.'
-          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Win the Festival—and prove us wrong.'
+          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed
@@ -555,33 +567,37 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Standing shoulder-to-shoulder beneath the Eighteen Gates Arch are three people who never agreed on anything until you: Commander Hollis, Captain
-            Astrid, and Warden Juno.'
-          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m honored to stand beside Captain Astrid against you,
-            \PN.'
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees on the dunes!'
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off the ferry in Ferrow''s Landing—stop right here!'
+          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
+          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Commander Hollis: ...Gods help Crownhaven.'
-            - 'Narration: You step through the Eighteen Gates alone.'
+            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
             - var: [RB_CH19_STEP, 1]
         else:
-        - 'Narration: Commander Hollis stands alone in full formal coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
-        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No troops. Just one soldier keeping a promise to his Director.'
+        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
         - '\pf[HOLLIS,serious]Commander Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
-        - '\pf[HOLLIS,serious]Commander Hollis: Beat me here—then go win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,neutral]Commander Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn.'
-          - 'Narration: Hollis steps cleanly aside and gives a sharp, genuine salute.'
-          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Win the Festival—and prove us wrong.'
+          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed
@@ -610,33 +626,37 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Standing shoulder-to-shoulder beneath the Eighteen Gates Arch are three people who never agreed on anything until you: Commander Hollis, Captain
-            Astrid, and Warden Juno.'
-          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m honored to stand beside Captain Astrid against you,
-            \PN.'
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees on the dunes!'
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off the ferry in Ferrow''s Landing—stop right here!'
+          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
+          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Commander Hollis: ...Gods help Crownhaven.'
-            - 'Narration: You step through the Eighteen Gates alone.'
+            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
             - var: [RB_CH19_STEP, 1]
         else:
-        - 'Narration: Commander Hollis stands alone in full formal coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
-        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No troops. Just one soldier keeping a promise to his Director.'
+        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
         - '\pf[HOLLIS,serious]Commander Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
-        - '\pf[HOLLIS,serious]Commander Hollis: Beat me here—then go win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,neutral]Commander Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn.'
-          - 'Narration: Hollis steps cleanly aside and gives a sharp, genuine salute.'
-          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Win the Festival—and prove us wrong.'
+          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed
@@ -665,33 +685,37 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Standing shoulder-to-shoulder beneath the Eighteen Gates Arch are three people who never agreed on anything until you: Commander Hollis, Captain
-            Astrid, and Warden Juno.'
-          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m honored to stand beside Captain Astrid against you,
-            \PN.'
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees on the dunes!'
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off the ferry in Ferrow''s Landing—stop right here!'
+          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
+          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Commander Hollis: ...Gods help Crownhaven.'
-            - 'Narration: You step through the Eighteen Gates alone.'
+            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
             - var: [RB_CH19_STEP, 1]
         else:
-        - 'Narration: Commander Hollis stands alone in full formal coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
-        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No troops. Just one soldier keeping a promise to his Director.'
+        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
         - '\pf[HOLLIS,serious]Commander Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
-        - '\pf[HOLLIS,serious]Commander Hollis: Beat me here—then go win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,neutral]Commander Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn.'
-          - 'Narration: Hollis steps cleanly aside and gives a sharp, genuine salute.'
-          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Win the Festival—and prove us wrong.'
+          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed
@@ -720,33 +744,37 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Standing shoulder-to-shoulder beneath the Eighteen Gates Arch are three people who never agreed on anything until you: Commander Hollis, Captain
-            Astrid, and Warden Juno.'
-          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m honored to stand beside Captain Astrid against you,
-            \PN.'
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees on the dunes!'
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off the ferry in Ferrow''s Landing—stop right here!'
+          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
+          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - '\pf[HOLLIS,serious]Commander Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - '\pf[ASTRID,angry]Captain Astrid: You stole seventeen kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Commander Hollis: ...Gods help Crownhaven.'
-            - 'Narration: You step through the Eighteen Gates alone.'
+            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
             - var: [RB_CH19_STEP, 1]
         else:
-        - 'Narration: Commander Hollis stands alone in full formal coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
-        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No troops. Just one soldier keeping a promise to his Director.'
+        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
         - '\pf[HOLLIS,serious]Commander Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
-        - '\pf[HOLLIS,serious]Commander Hollis: Beat me here—then go win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,neutral]Commander Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,serious]Commander Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn.'
-          - 'Narration: Hollis steps cleanly aside and gives a sharp, genuine salute.'
-          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Win the Festival—and prove us wrong.'
+          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - '\pf[HOLLIS,happy]Commander Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed

@@ -120,7 +120,8 @@ events:
   - commands:
     - tone: [0, 0, 0, 0, 18]
     - {wait: 18}
-    - '\pf[MILA,serious]Mila: Alright—Stormwatch Spire''s roof switchboard is two flights up. Stay sharp, Frosmoth!'
+    - '\pf[MILA,serious]Mila: Alright... Tessa''s rubbings tucked dry, Gran''s stove pin on my collar. Two flights to the roof switchboard.'
+    - '\pf[MILA,happy]Mila: Hear that gale outside, Frosmoth? Feels just like Frostwick''s ridge. Stay sharp—let''s climb!'
     - selfswitch: [A, true]
     trigger: autorun
     move: fixed

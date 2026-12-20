@@ -819,8 +819,8 @@ events:
         then:
         - {script: 'pfm_set(:sq_mirefen_filters_done)'}
         - {script: 'pbReceiveItem(:BLACKSLUDGE)'}
-        - 'Filter Gauge: All three Bone-Char Filter Towers are online! Corvin can broker the Third Road in Mirefen!'
-        else: ['Filter Gauge: Intake cleared! Clear the remaining clogged Filter Towers around Mirefen.']
+        - 'Filter Gauge: All three Bone-Char Filter Towers are humming clean! Corvin can broker the Third Road in Mirefen!'
+        else: ['Filter Gauge: North intake cleared! Clear the remaining clogged Filter Towers around Mirefen.']
       - selfswitch: [A, true]
     trigger: action
     move: fixed
@@ -957,7 +957,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/PINCURCHIN}
-    - A Pincurchin clings to the wet rock, its spines crackling in the spray.
+    - A Pincurchin grips the slick sluice-stone, purple spines popping with blue static in the mist.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_GUTTERFALL_PINCURCHIN))'

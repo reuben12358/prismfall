@@ -129,17 +129,32 @@ events:
   - commands:
     - if: $game_variables[163] == 0
       then:
-      - 'Narration: Warm paper lanterns glow beside quiet cots where wild Ghost and Ice Pokémon rest, bruised from recent Plate tremors.'
-      - '\pf[YSOLDE,neutral]Ysolde: Step softly, \PN. Every tremor from Lake Rime and Darkglass echoes straight through Antumbra''s spirits.'
-      - '\pf[YSOLDE,sad]Ysolde: People speak of the seventeen Plates like weapons or batteries. Here, we sit beside the creatures who feel them crack.'
-      - '\pf[YSOLDE,happy]Ysolde: Meet me inside the Hollow Cathedral. Show me whether you fight with anger—or with care.'
+      - 'Narration: Paper lanterns drift softly beside low cots where wild Ghost and Ice Pokémon rest, shivering in quiet warmth.'
+      - 'Narration: Warden Ysolde lowers a brass censer, her voice as unhurried as candlelight in a stone nave.'
+      - '\pf[YSOLDE,neutral]Ysolde: Step softly, \PN. Leave the iron clamor of Cragholm on the threshold.'
+      - 'Ysolde: Every tremor from Lake Rime and Darkglass rings through Antumbra like a cracked bell.'
+      - '\pf[YSOLDE,sad]Ysolde: Crownhaven speaks of the seventeen Plates like weapons, or fuel, or crowns.'
+      - 'Ysolde: Here, we sit in the dark beside the creatures who feel each seam tear open.'
+      - '\pf[YSOLDE,neutral]Ysolde: Another traveller wandered in out of the moor mist an hour ago—stubborn boots, ink-stained sleeves.'
+      - if: pfm?(:rb_tessa_split)
+        then: ['Narration: By the misty doorway, Tessa shakes rain from her notebook, looking up with cool, unblinking grit.', '\pf[TESSA,serious]Tessa: Don''t look
+            surprised, \PN. We don''t have to walk together to chase the same ghosts through this fog.', 'Tessa: Directorate scouts turned back from the Barrow steps
+            an hour ago. Whatever''s down there rattled them badly.', '\pf[TESSA,neutral]Tessa: Earn Ysolde''s badge and see for yourself. Just don''t expect me to
+            cover your flank on the way out.']
+        else: ['Narration: By the misty doorway, Tessa wrings cold moor-fog from her scarf, boots caked in pale peat.', '\pf[TESSA,neutral]Tessa: Glad you made it
+            through the fog, \PN. Half the trail-markers out on Downflame Road vanished overnight.', '\pf[TESSA,serious]Tessa: I followed Orin''s survey flags all
+            the way to the Barrow steps—and found out his teams won''t go near the arch.', 'Tessa: Whatever sleeps beneath Gravenmoor actually scares the Directorate.
+            Which tells me we''re in the right place.', '\pf[TESSA,happy]Tessa: Win Ysolde''s badge and steady your squad. I''ll keep an eye on the moor road till
+            you''re back.']
+      - '\pf[YSOLDE,happy]Ysolde: The living always hurry so loudly through fog. Meet me inside the Hollow Cathedral when your lantern is steady.'
+      - 'Ysolde: Let the quiet test whether you carry anger, \PN—or care.'
       - var: [RB_CH14_STEP, 1]
     trigger: autorun
     move: fixed
     graphic: {sprite: YSOLDE, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
-  - commands: ['\pf[YSOLDE,neutral]Ysolde: The Hollow Cathedral is north of the plaza. I''ll be waiting, \PN.']
+  - commands: ['\pf[YSOLDE,neutral]Ysolde: The Hollow Cathedral waits north of the plaza, \PN. Listen to the bells before you knock.']
     trigger: action
     move: fixed
     graphic: {sprite: YSOLDE, dir: down}

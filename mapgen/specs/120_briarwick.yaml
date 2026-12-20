@@ -1584,22 +1584,22 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Lullaby Singer: Shh... this little Igglybuff falls asleep to every song but mine.'
-    - 'Lullaby Singer: It wants to sing, not listen. Would you take it somewhere with an audience?'
+    - 'Lullaby Singer: Hush—this tiny Igglybuff nods off to every lullaby in Briarwick except when it''s allowed to hold the note.'
+    - 'Lullaby Singer: It doesn''t want a cradle; it wants a stage. Would you carry its voice beyond the loom-hedges?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:RB_BRIARWICK_IGGLYBUFF)
           then:
-          - 'Lullaby Singer: Sing loud for them, little one. Not too loud.'
+          - 'Lullaby Singer: Hold the chorus steady for them, little balloon. Just watch the windows on the high notes.'
           - selfswitch: [A, true]
-      - ['Lullaby Singer: Oh—all right. I''ll be here if you change your mind.']
+      - ['Lullaby Singer: No hurry. It''ll keep humming against my lantern until a bolder road comes by.']
       cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: NPC 13, dir: down}
     cond:
       var: [STORY_CHAPTER, 2]
-  - commands: ['Lullaby Singer: Briarwick''s very quiet in the evenings now. Too quiet.']
+  - commands: ['Lullaby Singer: Evenings under the mulberry eaves feel strangely polite now. I miss the off-key rehearsals.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 13, dir: down}

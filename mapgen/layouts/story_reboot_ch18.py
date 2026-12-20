@@ -14,7 +14,7 @@ Steps (V167 RB_CH18_STEP, Cap 90 -> 95, Sigrun Gym 18):
   2 Rimed Sands (920, Tessa POV, autorun): loyal / split line (Prismfall::Tallies.tessa_splits?) -> the
     Vanguard patrol (canLose) -> "Reshiram?!" -> interlude ends                                           -> 3
   3 Rimed Sands (920, the Battle of the Glass Dunes): Astrid's respect + the Bone-Carters' White Banner
-    (Prismfall::Tallies.astrid_respect?) -> the live ceasefire; otherwise WARNING + :ch18_front
+    (Prismfall::Tallies.astrid_respect?) -> the live ceasefire; otherwise :ch18_front
     (:hold_line -> Ember-Marshal Kael, then Flood-Marshal Yrsa / :push_through -> Earned Game Over
     :GO_RB_WARFRONT)                                                                 -> 4 (STORY_CHAPTER 19)
 
@@ -44,12 +44,21 @@ DONE = [SETV(4), {'var': ['STORY_CHAPTER', 19]}]
 # ---- 865: Wyrmscar Depths — Reshiram awakens over the Draco Plate (Scene 18.1) --------------------------------------
 def wyrmscar():
     canon = [
+        N('Narration', "Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash."),
+        P('SIGRUN', 'serious', "Ancient Ashkaar lords swore their oaths on this stone, \\PN—because the White Flame burns every lie away."),
+        P('SIGRUN', 'neutral', "My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let's wake an older judge."),
+        SE('Anim/HyperBeam'), {'wait': 10},
         S('Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'),
-        N('Narration', "Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!"),
+        N('Narration', "Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!"),
+        N('Narration', "The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver."),
         P('SIGRUN', 'happy', "Truth doesn't burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!"),
+        P('SIGRUN', 'serious', "Stand your ground, Challenger! Answer the White Flame with everything you carried here!"),
         S('Prismfall::StageTableau.hide'),
         IF('Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)', [
-            N('Narration', "Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria's war-front."),
+            N('Narration', "The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect."),
+            P('SIGRUN', 'happy', "...Not a single step back. Even my father would've dropped his lance watching that."),
+            P('SIGRUN', 'serious', "Climb aboard, \\PN! Reshiram's wings can carry us straight south over Ossaria's war-front!"),
+            N('Narration', "Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky."),
             SETV(2),
         ] + BLACK + [
             S('pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'),
@@ -58,14 +67,17 @@ def wyrmscar():
         ] + FADEIN),
     ]
     ruin = [
-        N('Narration', "Sigrun plants herself before the White-Flame altar in grim silence."),
-        N('Narration', "The canyon ignites around her, and she is forced back from the altar."),
+        N('Narration', "Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat."),
+        P('SIGRUN', 'angry', "Sixteen stolen Plates wasn't enough for you. Even a dragon knows when a hunter has lost their soul."),
+        N('Narration', "The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone."),
+        SE('Anim/HyperBeam'), {'wait': 10},
         S('Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'),
-        N('Narration', "RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!"),
+        N('Narration', "RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!"),
         S('Prismfall::StageTableau.hide'),
         IF('Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)', [
-            N('Narration', "You claim the final Draco Plate and turn your back on the burning Glass Dunes below."),
-            N('Narration', "All seventeen Plates. The Pilgrim Pass is open."),
+            N('Narration', "Reshiram's golden flame splinters into drifting ash. You pry the final Draco Plate from the stone."),
+            N('Narration', "Far below Wyrmscar's rim, smoke climbs off the burning Glass Dunes. You don't even glance down."),
+            N('Narration', "All seventeen Plates hang heavy at your side. The Pilgrim Pass is open."),
         ] + DONE),
     ]
     scene = [IF('$game_variables[167] == 1', [IF(RUIN, ruin, canon)])]
@@ -80,43 +92,69 @@ def wyrmscar():
 # ---- 920: Rimed Sands — Tessa's POV & the Battle of the Glass Dunes (Scenes 18.2-18.3) ------------------------------
 def rimed_sands():
     fly_offer = [
-        P('SIGRUN', 'serious', "My Salamence can carry us straight south to the Coronation Road below Crownhaven's Eighteen Gates—or we can stay here a while if you have business on the front."),
+        P('SIGRUN', 'serious', "My Salamence can carry us straight south to the Coronation Road below Crownhaven's Eighteen Gates."),
+        P('SIGRUN', 'neutral', "Or we can linger here a while if you still have business on the Glass Dunes front."),
         CH(['Fly with Sigrun to the Coronation Road (Crownhaven)', 'Stay on the Rimed Sands for now'],
            [BLACK + [{'transfer': {'map': 893, 'x': 52, 'y': 50, 'dir': 'up'}}] + FADEIN,
             [P('SIGRUN', 'neutral', "I'll wait by the glass ridge whenever you're ready to fly south.")]], cancel=1),
     ]
     battle_of_dunes = [IF('$game_variables[167] == 3 && !' + RUIN, [
-        N('Narration', "Reshiram's white-gold torrent meets Kyogre's receding flood-sea across the canyon floor, fusing miles of soaked sand into gleaming bottle-green glass!"),
+        N('Narration', "Reshiram's white-gold torrent meets Kyogre's receding flood-sea straight across the canyon floor!"),
+        N('Narration', "A wall of silver steam roars skyward, fusing miles of soaked desert sand into gleaming bottle-green glass."),
         IF('Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))', [
-            N('Narration', "Captain Astrid raises the Bone-Carters' White Banner on the frozen ridge while Warden Brann steps beside War-Commander Hrothgar across the glass."),
-            P('ASTRID', 'happy', "Look at the glass beneath your boots, Hrothgar! You and I aren't bleeding our people for Orin's Crucible!"),
-            P('BRANN', 'serious', "Lower your lances, Ashkaar! Both kingdoms march on Crownhaven's Festival—NOT on each other!"),
-            P('SIGRUN', 'happy', "...They actually stopped. You saved thousands of lives today, \\PN—not just by winning battles, by earning their trust!"),
+            N('Narration', "On the frozen ridge, Captain Astrid plants the Bone-Carters' White Banner high against the clearing sky."),
+            N('Narration', "Across the cooling glass, Warden Brann walks calmly out beside War-Commander Hrothgar's front line."),
+            P('ASTRID', 'happy', "Look at the glass beneath your boots, Hrothgar! That's what our stubborn pride bought us!"),
+            P('ASTRID', 'serious', "You and I aren't bleeding our people in the sleet just to keep Orin's Crucible fed!"),
+            P('BRANN', 'serious', "Lower your lances, Ashkaar! Look up—even the White Flame told us to drop the iron!"),
+            P('BRANN', 'happy', "Both kingdoms march on Crownhaven's Festival—NOT on each other!"),
+            N('Narration', "Row by row across the bottle-green flats, Ashkaar lances dip and Isenmar shields come down."),
+            P('SIGRUN', 'happy', "...My father actually lowered his banner. I didn't think I'd live to see it."),
+            P('SIGRUN', 'happy', "You saved thousands of lives today, \\PN—not just by winning battles, by earning their trust!"),
+            P('TESSA', 'happy', "Looks like the road to Crownhaven's open after all. Don't keep the Festival waiting, \\PN."),
         ] + DONE + fly_offer, [
-            N('Narration', "Without Astrid's respect and the Bone-Carters' White Banner, neither line lowers its weapons!"),
+            N('Narration', "Without Astrid's respect and the Bone-Carters' White Banner, neither army lowers its weapons!"),
+            N('Narration', "Through the blowing steam, Ashkaar lances and Isenmar shield-columns close fast on the evacuation berms."),
+            P('TESSA', 'angry', "Their flanks are pinching the medical sleds! If we bolt straight through the center, those civilians get crushed!"),
+            P('SIGRUN', 'serious', "Two full marshals on either ridge, \\PN. Do we dig in and hold the sled-line, or force the center road?"),
             CH(['Hold the evacuation line with Tessa and Sigrun', 'Push straight through the center line to Crownhaven'],
                [[S('pf_choose(:ch18_front, :hold_line)'),
                  IF('!pfm?(:rb_ch18_kael_done)', [
-                     IF('setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ASHKAAR_OFFICER, "Ember-Marshal Kael")',
-                        [S('pfm_set(:rb_ch18_kael_done)'), S('$player.heal_party')]),
+                     P('SIGRUN', 'happy', "That's the nerve of an eighteen-badge Challenger! Take the Ashkaar flank—I'll screen the sleds!"),
+                     N('Ember-Marshal Kael', "Out of the way, Crownhaven runner! Nobody halts Ashkaar's vanguard on glass or snow!"),
+                     IF('setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ASHKAAR_OFFICER, "Ember-Marshal Kael")', [
+                         S('pfm_set(:rb_ch18_kael_done)'),
+                         N('Ember-Marshal Kael', "...Tch. Hold the column—that kid just broke our whole spearhead!"),
+                         S('$player.heal_party'),
+                     ]),
                  ]),
                  IF('pfm?(:rb_ch18_kael_done)', [
+                     N('Flood-Marshal Yrsa', "Ashkaar stalled—good! Clear the berm or Isenmar's shields will push right over you!"),
                      IF('setBattleRule("field", :GLASS_DUNES); TrainerBattle.start(:ISENMAR_OFFICER, "Flood-Marshal Yrsa")', [
-                         N('Narration', "The evacuation sleds clear the ridge. Both armies fall back across the glass."),
+                         N('Flood-Marshal Yrsa', "...Hold shields! Let the sleds pass! Even Isenmar knows when it's outmatched."),
+                         N('Narration', "The last evacuation sled clears the ridge. Exhausted, both armies pull back across the cooling glass."),
+                         P('SIGRUN', 'happy', "They're clear—every last sled. You held a war-front on grit alone, \\PN."),
                      ] + DONE + fly_offer),
                  ])],
                 [S('pf_choose(:ch18_front, :push_through)'),
+                 P('TESSA', 'shocked', "\\PN—NO! The evacuation berm can't hold without—"),
+                 N('Narration', "Both shield-lines crash together behind you, swallowing the evacuation ridge in sleet and fire."),
                  S('Prismfall.game_over(:GO_RB_WARFRONT)')]], cancel=0),
         ]),
     ])]
     tessa = [IF('$game_variables[167] == 2 && pf_interlude?(10)', FADEIN + [
+        N('Narration', "Freezing sleet whips across the Rimed Sands as evacuation sleds rattle over half-frozen dunes."),
         IF('Prismfall::Tallies.tessa_splits?',
-           [P('TESSA', 'angry', "Outer resistance, hold this berm! Nobody's letting Isenmar OR Ashkaar trample civilians!")],
-           [P('TESSA', 'serious', "Keep those medical sleds rolling west! \\PN and Sigrun are coming in from Wyrmrest any minute!")]),
+           [P('TESSA', 'angry', "Outer resistance, lock this berm! Nobody's letting Isenmar OR Ashkaar trample civilians!"),
+            P('TESSA', 'serious', "Don't wait for Crownhaven's heroes to save us—we hold our own ridge right here!")],
+           [P('TESSA', 'serious', "Keep those medical sleds rolling west! Drop that supply crate and I'm making you carry it yourself!"),
+            P('TESSA', 'happy', "Hold tight—\\PN and Sigrun are coming off Wyrmrest's peak any minute now!")]),
+        N('Vanguard', "Clear the berm! Ashkaar's spearhead doesn't stop for stray trainers!"),
         S('setBattleRule("field", :GLASS_DUNES); setBattleRule("canLose"); TrainerBattle.start(:ASHKAAR_SOLDIER_M, "Vanguard")'),
         SE('Anim/HyperBeam'), {'wait': 12},
-        N('Narration', "White-gold fire parts the blizzard sky overhead!"),
-        P('TESSA', 'shocked', "...Reshiram?! \\PN actually brought the White Flame!"),
+        N('Narration', "A blinding lance of white-gold fire parts the blizzard sky straight overhead!"),
+        P('TESSA', 'shocked', "...Reshiram?! Wait—\\PN actually brought the White Flame?!"),
+        P('TESSA', 'happy', "Everybody down behind the ridge—here comes the heat!"),
     ] + BLACK + [
         S('pf_interlude_end'),
         S('$player.heal_party'),

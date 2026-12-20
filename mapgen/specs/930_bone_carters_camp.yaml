@@ -312,25 +312,35 @@ events:
     move: fixed
   - commands:
     - if: pfm?(:sq_bone_carters_banner_done)
-      then: ['Caravan-mother: The White Banner flies over every sled we run now. Isenmar and Ashkaar both know what it means—because of you.']
+      then: ['Caravan-mother: The White Banner flies over every sled we run now, patched canvas and all.', 'Caravan-mother: Isenmar spears dip when they see it, and
+          even Ashkaar''s raiders think twice—thanks to you.']
       else:
-      - 'Caravan-mother: Medical sleds, three of them, and a no-man''s-land between the shield-lines. Ashkaar sled-raiders hit anything that moves.'
-      - 'Caravan-mother: Ride escort to the far dune and the White Banner is yours. Captain Astrid honours it. So do the carters.'
+      - 'Caravan-mother: Three medical sleds, two whining axles, and a cratered strip of sand between Isenmar and Ashkaar.'
+      - 'Caravan-mother: Normally folks respect a red-cross tarp, except Ashkaar sled-raiders shoot first and learn to read after lunch.'
+      - 'Caravan-mother: Ride escort to the far dune, keep the raiders off our splints, and the White Banner is yours.'
+      - 'Caravan-mother: Captain Astrid honours it without blinking. Half of Ashkaar''s medics do too, when their captains aren''t looking.'
       - choices: [Escort the medical sleds., Not yet.]
         branches:
-        - - {se: Door enter}
+        - - 'Caravan-mother: Hah—now that''s good sense! Grab a rail, keep your head low, and hang on when we hit the ridge!'
+          - {se: Door enter}
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
-          - 'Ashkaar Sled-Raider: Turn those sleds around! Everything on this sand belongs to the Ember Host!'
+          - 'Narration: Halfway across the shell-pocked dunes, heat-haze splits open around a charging Ashkaar outrider!'
+          - 'Ashkaar Sled-Raider: Halt those runners! Everything crossing the Dry Tide pays toll to the Ember Host!'
+          - 'Caravan-mother: Try reading the white cross on the tarp, genius—half the boys on sled two are *yours*!'
+          - 'Ashkaar Sled-Raider: Save the speeches, carter! Drop the crates or watch your wheels burn!'
           - if: setBattleRule("field", :DESERT); TrainerBattle.start(:ASHKAAR_SOLDIER_M, "Sled-Raider")
             then:
-            - 'Caravan-mother: Sleds through, every patient breathing! Here—take the White Banner. Fly it where the armies meet.'
+            - 'Ashkaar Sled-Raider: Gah—fine! Pull back! Tell the quartermaster those carters hired a monster!'
+            - 'Caravan-mother: Sleds through, axles intact, every patient still breathing—and that boy''s gonna hear it from his own medic!'
+            - 'Caravan-mother: Here—take the White Banner, \PN. Fly it where the armies meet, and folks will actually stop to listen.'
             - {script: 'pfm_set(:sq_bone_carters_banner_done)'}
             - {se: Item get}
-            else: ['Caravan-mother: We turned back in time. Patch your team up—the sleds will wait.']
-        - []
+            else: ['Caravan-mother: Easy—we swung the runners wide and made it back to camp in one piece.', 'Caravan-mother: Patch your team up and grab some tea.
+                The sleds will wait for you.']
+        - ['Caravan-mother: Fair enough. Check your potions first—the sand out there isn''t forgiving.']
         cancel: 1
     trigger: action
     move: fixed

@@ -1345,7 +1345,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[HARLAN,happy]Champion Harlan: I''ll be waiting at the end of the bracket, \PN.']
+  - commands: ['\pf[HARLAN,happy]Champion Harlan: I''ll be waiting at the end of the bracket, \PN. Give Crownhaven a show.']
     trigger: action
     move: fixed
     graphic: {sprite: HARLAN, dir: down}
@@ -1370,12 +1370,15 @@ events:
       then:
       - if: $game_variables[168] == 1
         then:
-        - 'Narration: ROUND OF SIXTEEN. The Prism Arena''s stands roar as your opponent steps onto the far ring.'
+        - 'Narration: ROUND OF SIXTEEN! Sunlight floods the Prism Arena as seven kingdoms'' banners roar in the rafters.'
         - if: Prismfall::Tallies.outer_autonomy < 3
           then:
-          - '\pf[JUNO,happy]Juno: From Windfall Row all the way to Crownhaven''s spotlights! Don''t hold back a single move, \PN!'
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
+          - 'Stadium Announcer: Entering the south ring—Verdance''s own Warden, JUNO HALE!'
+          - '\pf[JUNO,happy]Juno: From Windfall Row''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
+          - '\pf[JUNO,serious]Juno: Whole orchard''s watching on the crystal screens—so don''t hold back a single move!'
+          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_JUNO, "Juno", 95)
             then:
+            - '\pf[JUNO,happy]Juno: Ha! What a rush! Keep climbing, \PN—I''ll be screaming from the front row!'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 2]
             - tone: [-255, -255, -255, 0, 18]
@@ -1384,9 +1387,12 @@ events:
             - tone: [0, 0, 0, 0, 18]
             - {wait: 18}
           else:
+          - 'Stadium Announcer: Entering the south ring under the Northern Charter—CAPTAIN ASTRID of Isenmar!'
           - '\pf[ASTRID,happy]Captain Astrid: If the outer kingdoms are writing the new charter, let''s test the champion who''ll sign it!'
+          - '\pf[ASTRID,serious]Captain Astrid: No truce flags on this floor, \PN! Show Crownhaven what survived the Glass Dunes!'
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CAPTAIN_ASTRID, "Astrid", 1)
             then:
+            - '\pf[ASTRID,happy]Captain Astrid: Ha! Good steel! Carry our banner all the way to Harlan''s dais!'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 2]
             - tone: [-255, -255, -255, 0, 18]
@@ -1396,12 +1402,16 @@ events:
             - {wait: 18}
       - if: $game_variables[168] == 2
         then:
-        - 'Narration: QUARTERFINALS.'
+        - 'Narration: QUARTERFINALS! The stadium floor thrums as the prism spotlights snap onto the center ring.'
         - if: Prismfall::Tallies.tessa_splits?
           then:
-          - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your happy ending. Show me who you really are!'
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
+          - 'Stadium Announcer: From Ferrow''s Landing and the Outer Resistance—challenger TESSA!'
+          - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.'
+          - '\pf[TESSA,angry]Tessa: We started on the same salt road. Now prove your conviction can beat mine face-to-face!'
+          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 95)
             then:
+            - '\pf[TESSA,neutral]Tessa: ...Alright. You didn''t flinch once.'
+            - '\pf[TESSA,serious]Tessa: We''re still not even—but don''t you dare waste that win before you reach Harlan.'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 3]
             - tone: [-255, -255, -255, 0, 18]
@@ -1410,28 +1420,49 @@ events:
             - tone: [0, 0, 0, 0, 18]
             - {wait: 18}
           else:
+          - 'Stadium Announcer: From Frostwick''s snow-tracks—challenger MILA!'
           - if: pf_chose?(:ch10_mila_split, :stop_solis)
-            then: ['\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I HAVE to know if your way is stronger!']
-            else: ['\pf[MILA,happy]Mila: Frostwick''s whole sled-crew is yelling from the upper stands! Let''s give ''em a storm to remember!']
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
             then:
-            - {script: $player.heal_party}
-            - var: [RB_CH19_STEP, 3]
-            - tone: [-255, -255, -255, 0, 18]
-            - {wait: 18}
-            - transfer: {map: 491, x: 12, y: 17, dir: up}
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
+            - '\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I can''t just forget that.'
+            - '\pf[MILA,serious]Mila: I HAVE to know—right here in front of everyone—if your Open Sky is strong enough to hold!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+              then:
+              - '\pf[MILA,sad]Mila: ...Okay. Okay, I felt it in every turn you played.'
+              - '\pf[MILA,happy]Mila: Go show Crownhaven what we''re made of, \PN. Frostwick''s behind you!'
+              - {script: $player.heal_party}
+              - var: [RB_CH19_STEP, 3]
+              - tone: [-255, -255, -255, 0, 18]
+              - {wait: 18}
+              - transfer: {map: 491, x: 12, y: 17, dir: up}
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+            else:
+            - '\pf[MILA,happy]Mila: Hear that racket in the upper stands?! Frostwick''s whole sled-crew brought cowbells!'
+            - '\pf[MILA,serious]Mila: We survived a blizzard, a flood, and an airship raid—now let''s give ''em a storm to remember!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+              then:
+              - '\pf[MILA,happy]Mila: WHOA—what a match! Go take the whole trophy, \PN—drinks are on Frostwick!'
+              - {script: $player.heal_party}
+              - var: [RB_CH19_STEP, 3]
+              - tone: [-255, -255, -255, 0, 18]
+              - {wait: 18}
+              - transfer: {map: 491, x: 12, y: 17, dir: up}
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
       - if: $game_variables[168] == 3
         then:
-        - 'Narration: SEMIFINALS.'
+        - 'Narration: SEMIFINALS! The crowd hushes to a razor edge as your oldest rival steps out of the tunnel.'
         - if: pf_chose?(:ch15_roman_deal, :clean)
           then:
-          - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Eighteen badges—no excuses, \PN. Let''s settle this!'
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_ROMAN, "Roman", 95)
+          - 'Stadium Announcer: Undefeated across eighteen Gyms—challenger ROMAN!'
+          - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Rigged crowns are for amateurs.'
+          - '\pf[ROMAN,serious]Roman: Remember Lumen''s morning after? I told you not to bring speeches—bring six real Pokémon.'
+          - '\pf[ROMAN,smug]Roman: Eighteen badges. Zero excuses, \PN. Let''s settle this!'
+          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 95)
             then:
-            - 'Narration: Roman pauses at the tunnel arch and gives one quiet nod of pure respect.'
-            - '\pf[ROMAN,serious]Roman: ...Clean match. Don''t embarrass yourself against Harlan.'
+            - 'Narration: Roman recalls his ace without a word, pauses at the tunnel arch, and glances back once.'
+            - 'Narration: He gives a single quiet nod of pure, unvarnished respect.'
+            - '\pf[ROMAN,serious]Roman: ...Clean match. Six real Pokémon. Don''t embarrass yourself against Harlan.'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 4]
             - tone: [-255, -255, -255, 0, 18]
@@ -1440,15 +1471,19 @@ events:
             - tone: [0, 0, 0, 0, 18]
             - {wait: 18}
           else:
+          - 'Stadium Announcer: From Ferrow''s Landing—challenger REID!'
           - if: pfm?(:sq_mina_lucky_charm)
-            then: ['\pf[REID,happy]Reid: Mina really gave you her spare charm? ...Alright. Then let''s settle this like ferried rookies.']
+            then: ['Narration: Reid catches sight of Mina''s spare lucky charm clipped to your bag. His shoulders soften.', '\pf[REID,happy]Reid: Mina really gave
+                you her spare charm? ...Alright. Then let''s settle this like ferried rookies.']
           - if: pf_chose?(:ch8_reids_bridge, :turn_in)
             then:
-            - '\pf[REID,serious]Reid: Eighteen badges solo. Didn''t need your pity on the bridge, don''t need it now. Fight me!'
-            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
+            - '\pf[REID,serious]Reid: Eighteen badges solo. Every bruise since the Ore-Bridge, carried on my own back.'
+            - '\pf[REID,angry]Reid: Didn''t need your pity on that bridge, and I don''t need it under these lights. Fight me!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
               then:
-              - 'Narration: Reid finally exhales a tiny, genuine smile for the first time since Act II.'
-              - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me. Go beat Harlan, \PN.'
+              - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II.'
+              - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me.'
+              - '\pf[REID,serious]Reid: Don''t waste it, \PN. Go beat Harlan—for both of us.'
               - {script: $player.heal_party}
               - var: [RB_CH19_STEP, 4]
               - tone: [-255, -255, -255, 0, 18]
@@ -1457,9 +1492,11 @@ events:
               - tone: [0, 0, 0, 0, 18]
               - {wait: 18}
             else:
-            - '\pf[REID,happy]Reid: Same pier, same two rookies—except now all seven kingdoms are watching! Full power, \PN!'
-            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
+            - '\pf[REID,happy]Reid: Same two rookies from Ferrow''s pier—except now all seven kingdoms are on their feet!'
+            - '\pf[REID,happy]Reid: Mina''s up in row three holding a sign she painted at two in the morning. Full power, \PN!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
               then:
+              - '\pf[REID,happy]Reid: Best battle of my life! Go take that crown—and save me the first rematch!'
               - {script: $player.heal_party}
               - var: [RB_CH19_STEP, 4]
               - tone: [-255, -255, -255, 0, 18]
@@ -1469,16 +1506,22 @@ events:
               - {wait: 18}
       - if: $game_variables[168] == 4
         then:
-        - 'Narration: GRAND FINAL. Champion Harlan steps onto the sunlit dais as his Zygarde surges into its full emerald Complete Forme!'
-        - '\pf[HARLAN,happy]Champion Harlan: Twelve years I held this floor waiting for a challenger who saw past the crown.'
-        - '\pf[HARLAN,serious]Champion Harlan: Orin is waiting under this arena the second this bell rings. Prove to every soul in Velmora that the Open Sky is strong
-          enough to stand!'
+        - 'Narration: GRAND FINAL! The entire Prism Arena rises in a thunderous wave as Champion Harlan steps onto the dais.'
+        - {se: Cries/ZYGARDE}
+        - {wait: 12}
+        - 'Narration: Beside him, Zygarde surges in blazing emerald light into its full Complete Forme!'
+        - '\pf[HARLAN,happy]Champion Harlan: Twelve years I held this floor waiting for a challenger who looked past the crown.'
+        - '\pf[HARLAN,neutral]Champion Harlan: Every road you walked—Saltmere, Frostwick, Underveil, the Glass Dunes—brought the whole region into these stands.'
+        - '\pf[HARLAN,serious]Champion Harlan: Orin is waiting directly beneath this floor the second the final bell rings.'
+        - '\pf[HARLAN,serious]Champion Harlan: Prove to every soul in Velmora that the Open Sky is strong enough to stand!'
         - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 1)
           then:
-          - '\pf[HARLAN,happy]Champion Harlan: ...Magnificent! Velmora has a new Champion—'
+          - '\pf[HARLAN,happy]Champion Harlan: ...Magnificent! Every single turn earned cleanly!'
+          - '\pf[HARLAN,happy]Champion Harlan: Crownhaven, rise to your feet! Velmora has a new Champion—'
           - {se: Earth4}
           - {wait: 6}
-          - 'Narration: A blinding fracture splits the Altar Stage floor! Crimson sirens blare as Dr. Solis triggers the Crucible vault beneath the Prism Arena!'
+          - 'Narration: A blinding fracture splits the Altar Stage floor right beneath your boots!'
+          - 'Narration: Crimson sirens wail across the prism dome as Dr. Solis triggers the Crucible vault below!'
           - {script: $player.heal_party}
           - var: [RB_CH19_STEP, 5]
           - var: [STORY_CHAPTER, 20]
@@ -1507,12 +1550,15 @@ events:
       then:
       - if: $game_variables[168] == 1
         then:
-        - 'Narration: ROUND OF SIXTEEN. The Prism Arena''s stands roar as your opponent steps onto the far ring.'
+        - 'Narration: ROUND OF SIXTEEN! Sunlight floods the Prism Arena as seven kingdoms'' banners roar in the rafters.'
         - if: Prismfall::Tallies.outer_autonomy < 3
           then:
-          - '\pf[JUNO,happy]Juno: From Windfall Row all the way to Crownhaven''s spotlights! Don''t hold back a single move, \PN!'
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
+          - 'Stadium Announcer: Entering the south ring—Verdance''s own Warden, JUNO HALE!'
+          - '\pf[JUNO,happy]Juno: From Windfall Row''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
+          - '\pf[JUNO,serious]Juno: Whole orchard''s watching on the crystal screens—so don''t hold back a single move!'
+          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_JUNO, "Juno", 95)
             then:
+            - '\pf[JUNO,happy]Juno: Ha! What a rush! Keep climbing, \PN—I''ll be screaming from the front row!'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 2]
             - tone: [-255, -255, -255, 0, 18]
@@ -1521,9 +1567,12 @@ events:
             - tone: [0, 0, 0, 0, 18]
             - {wait: 18}
           else:
+          - 'Stadium Announcer: Entering the south ring under the Northern Charter—CAPTAIN ASTRID of Isenmar!'
           - '\pf[ASTRID,happy]Captain Astrid: If the outer kingdoms are writing the new charter, let''s test the champion who''ll sign it!'
+          - '\pf[ASTRID,serious]Captain Astrid: No truce flags on this floor, \PN! Show Crownhaven what survived the Glass Dunes!'
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CAPTAIN_ASTRID, "Astrid", 1)
             then:
+            - '\pf[ASTRID,happy]Captain Astrid: Ha! Good steel! Carry our banner all the way to Harlan''s dais!'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 2]
             - tone: [-255, -255, -255, 0, 18]
@@ -1533,12 +1582,16 @@ events:
             - {wait: 18}
       - if: $game_variables[168] == 2
         then:
-        - 'Narration: QUARTERFINALS.'
+        - 'Narration: QUARTERFINALS! The stadium floor thrums as the prism spotlights snap onto the center ring.'
         - if: Prismfall::Tallies.tessa_splits?
           then:
-          - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your happy ending. Show me who you really are!'
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
+          - 'Stadium Announcer: From Ferrow''s Landing and the Outer Resistance—challenger TESSA!'
+          - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.'
+          - '\pf[TESSA,angry]Tessa: We started on the same salt road. Now prove your conviction can beat mine face-to-face!'
+          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 95)
             then:
+            - '\pf[TESSA,neutral]Tessa: ...Alright. You didn''t flinch once.'
+            - '\pf[TESSA,serious]Tessa: We''re still not even—but don''t you dare waste that win before you reach Harlan.'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 3]
             - tone: [-255, -255, -255, 0, 18]
@@ -1547,28 +1600,49 @@ events:
             - tone: [0, 0, 0, 0, 18]
             - {wait: 18}
           else:
+          - 'Stadium Announcer: From Frostwick''s snow-tracks—challenger MILA!'
           - if: pf_chose?(:ch10_mila_split, :stop_solis)
-            then: ['\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I HAVE to know if your way is stronger!']
-            else: ['\pf[MILA,happy]Mila: Frostwick''s whole sled-crew is yelling from the upper stands! Let''s give ''em a storm to remember!']
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
             then:
-            - {script: $player.heal_party}
-            - var: [RB_CH19_STEP, 3]
-            - tone: [-255, -255, -255, 0, 18]
-            - {wait: 18}
-            - transfer: {map: 491, x: 12, y: 17, dir: up}
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
+            - '\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I can''t just forget that.'
+            - '\pf[MILA,serious]Mila: I HAVE to know—right here in front of everyone—if your Open Sky is strong enough to hold!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+              then:
+              - '\pf[MILA,sad]Mila: ...Okay. Okay, I felt it in every turn you played.'
+              - '\pf[MILA,happy]Mila: Go show Crownhaven what we''re made of, \PN. Frostwick''s behind you!'
+              - {script: $player.heal_party}
+              - var: [RB_CH19_STEP, 3]
+              - tone: [-255, -255, -255, 0, 18]
+              - {wait: 18}
+              - transfer: {map: 491, x: 12, y: 17, dir: up}
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+            else:
+            - '\pf[MILA,happy]Mila: Hear that racket in the upper stands?! Frostwick''s whole sled-crew brought cowbells!'
+            - '\pf[MILA,serious]Mila: We survived a blizzard, a flood, and an airship raid—now let''s give ''em a storm to remember!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+              then:
+              - '\pf[MILA,happy]Mila: WHOA—what a match! Go take the whole trophy, \PN—drinks are on Frostwick!'
+              - {script: $player.heal_party}
+              - var: [RB_CH19_STEP, 3]
+              - tone: [-255, -255, -255, 0, 18]
+              - {wait: 18}
+              - transfer: {map: 491, x: 12, y: 17, dir: up}
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
       - if: $game_variables[168] == 3
         then:
-        - 'Narration: SEMIFINALS.'
+        - 'Narration: SEMIFINALS! The crowd hushes to a razor edge as your oldest rival steps out of the tunnel.'
         - if: pf_chose?(:ch15_roman_deal, :clean)
           then:
-          - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Eighteen badges—no excuses, \PN. Let''s settle this!'
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_ROMAN, "Roman", 95)
+          - 'Stadium Announcer: Undefeated across eighteen Gyms—challenger ROMAN!'
+          - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Rigged crowns are for amateurs.'
+          - '\pf[ROMAN,serious]Roman: Remember Lumen''s morning after? I told you not to bring speeches—bring six real Pokémon.'
+          - '\pf[ROMAN,smug]Roman: Eighteen badges. Zero excuses, \PN. Let''s settle this!'
+          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 95)
             then:
-            - 'Narration: Roman pauses at the tunnel arch and gives one quiet nod of pure respect.'
-            - '\pf[ROMAN,serious]Roman: ...Clean match. Don''t embarrass yourself against Harlan.'
+            - 'Narration: Roman recalls his ace without a word, pauses at the tunnel arch, and glances back once.'
+            - 'Narration: He gives a single quiet nod of pure, unvarnished respect.'
+            - '\pf[ROMAN,serious]Roman: ...Clean match. Six real Pokémon. Don''t embarrass yourself against Harlan.'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 4]
             - tone: [-255, -255, -255, 0, 18]
@@ -1577,15 +1651,19 @@ events:
             - tone: [0, 0, 0, 0, 18]
             - {wait: 18}
           else:
+          - 'Stadium Announcer: From Ferrow''s Landing—challenger REID!'
           - if: pfm?(:sq_mina_lucky_charm)
-            then: ['\pf[REID,happy]Reid: Mina really gave you her spare charm? ...Alright. Then let''s settle this like ferried rookies.']
+            then: ['Narration: Reid catches sight of Mina''s spare lucky charm clipped to your bag. His shoulders soften.', '\pf[REID,happy]Reid: Mina really gave
+                you her spare charm? ...Alright. Then let''s settle this like ferried rookies.']
           - if: pf_chose?(:ch8_reids_bridge, :turn_in)
             then:
-            - '\pf[REID,serious]Reid: Eighteen badges solo. Didn''t need your pity on the bridge, don''t need it now. Fight me!'
-            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
+            - '\pf[REID,serious]Reid: Eighteen badges solo. Every bruise since the Ore-Bridge, carried on my own back.'
+            - '\pf[REID,angry]Reid: Didn''t need your pity on that bridge, and I don''t need it under these lights. Fight me!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
               then:
-              - 'Narration: Reid finally exhales a tiny, genuine smile for the first time since Act II.'
-              - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me. Go beat Harlan, \PN.'
+              - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II.'
+              - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me.'
+              - '\pf[REID,serious]Reid: Don''t waste it, \PN. Go beat Harlan—for both of us.'
               - {script: $player.heal_party}
               - var: [RB_CH19_STEP, 4]
               - tone: [-255, -255, -255, 0, 18]
@@ -1594,9 +1672,11 @@ events:
               - tone: [0, 0, 0, 0, 18]
               - {wait: 18}
             else:
-            - '\pf[REID,happy]Reid: Same pier, same two rookies—except now all seven kingdoms are watching! Full power, \PN!'
-            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
+            - '\pf[REID,happy]Reid: Same two rookies from Ferrow''s pier—except now all seven kingdoms are on their feet!'
+            - '\pf[REID,happy]Reid: Mina''s up in row three holding a sign she painted at two in the morning. Full power, \PN!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
               then:
+              - '\pf[REID,happy]Reid: Best battle of my life! Go take that crown—and save me the first rematch!'
               - {script: $player.heal_party}
               - var: [RB_CH19_STEP, 4]
               - tone: [-255, -255, -255, 0, 18]
@@ -1606,16 +1686,22 @@ events:
               - {wait: 18}
       - if: $game_variables[168] == 4
         then:
-        - 'Narration: GRAND FINAL. Champion Harlan steps onto the sunlit dais as his Zygarde surges into its full emerald Complete Forme!'
-        - '\pf[HARLAN,happy]Champion Harlan: Twelve years I held this floor waiting for a challenger who saw past the crown.'
-        - '\pf[HARLAN,serious]Champion Harlan: Orin is waiting under this arena the second this bell rings. Prove to every soul in Velmora that the Open Sky is strong
-          enough to stand!'
+        - 'Narration: GRAND FINAL! The entire Prism Arena rises in a thunderous wave as Champion Harlan steps onto the dais.'
+        - {se: Cries/ZYGARDE}
+        - {wait: 12}
+        - 'Narration: Beside him, Zygarde surges in blazing emerald light into its full Complete Forme!'
+        - '\pf[HARLAN,happy]Champion Harlan: Twelve years I held this floor waiting for a challenger who looked past the crown.'
+        - '\pf[HARLAN,neutral]Champion Harlan: Every road you walked—Saltmere, Frostwick, Underveil, the Glass Dunes—brought the whole region into these stands.'
+        - '\pf[HARLAN,serious]Champion Harlan: Orin is waiting directly beneath this floor the second the final bell rings.'
+        - '\pf[HARLAN,serious]Champion Harlan: Prove to every soul in Velmora that the Open Sky is strong enough to stand!'
         - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 1)
           then:
-          - '\pf[HARLAN,happy]Champion Harlan: ...Magnificent! Velmora has a new Champion—'
+          - '\pf[HARLAN,happy]Champion Harlan: ...Magnificent! Every single turn earned cleanly!'
+          - '\pf[HARLAN,happy]Champion Harlan: Crownhaven, rise to your feet! Velmora has a new Champion—'
           - {se: Earth4}
           - {wait: 6}
-          - 'Narration: A blinding fracture splits the Altar Stage floor! Crimson sirens blare as Dr. Solis triggers the Crucible vault beneath the Prism Arena!'
+          - 'Narration: A blinding fracture splits the Altar Stage floor right beneath your boots!'
+          - 'Narration: Crimson sirens wail across the prism dome as Dr. Solis triggers the Crucible vault below!'
           - {script: $player.heal_party}
           - var: [RB_CH19_STEP, 5]
           - var: [STORY_CHAPTER, 20]
@@ -1644,12 +1730,15 @@ events:
       then:
       - if: $game_variables[168] == 1
         then:
-        - 'Narration: ROUND OF SIXTEEN. The Prism Arena''s stands roar as your opponent steps onto the far ring.'
+        - 'Narration: ROUND OF SIXTEEN! Sunlight floods the Prism Arena as seven kingdoms'' banners roar in the rafters.'
         - if: Prismfall::Tallies.outer_autonomy < 3
           then:
-          - '\pf[JUNO,happy]Juno: From Windfall Row all the way to Crownhaven''s spotlights! Don''t hold back a single move, \PN!'
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
+          - 'Stadium Announcer: Entering the south ring—Verdance''s own Warden, JUNO HALE!'
+          - '\pf[JUNO,happy]Juno: From Windfall Row''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
+          - '\pf[JUNO,serious]Juno: Whole orchard''s watching on the crystal screens—so don''t hold back a single move!'
+          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_JUNO, "Juno", 95)
             then:
+            - '\pf[JUNO,happy]Juno: Ha! What a rush! Keep climbing, \PN—I''ll be screaming from the front row!'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 2]
             - tone: [-255, -255, -255, 0, 18]
@@ -1658,9 +1747,12 @@ events:
             - tone: [0, 0, 0, 0, 18]
             - {wait: 18}
           else:
+          - 'Stadium Announcer: Entering the south ring under the Northern Charter—CAPTAIN ASTRID of Isenmar!'
           - '\pf[ASTRID,happy]Captain Astrid: If the outer kingdoms are writing the new charter, let''s test the champion who''ll sign it!'
+          - '\pf[ASTRID,serious]Captain Astrid: No truce flags on this floor, \PN! Show Crownhaven what survived the Glass Dunes!'
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CAPTAIN_ASTRID, "Astrid", 1)
             then:
+            - '\pf[ASTRID,happy]Captain Astrid: Ha! Good steel! Carry our banner all the way to Harlan''s dais!'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 2]
             - tone: [-255, -255, -255, 0, 18]
@@ -1670,12 +1762,16 @@ events:
             - {wait: 18}
       - if: $game_variables[168] == 2
         then:
-        - 'Narration: QUARTERFINALS.'
+        - 'Narration: QUARTERFINALS! The stadium floor thrums as the prism spotlights snap onto the center ring.'
         - if: Prismfall::Tallies.tessa_splits?
           then:
-          - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your happy ending. Show me who you really are!'
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
+          - 'Stadium Announcer: From Ferrow''s Landing and the Outer Resistance—challenger TESSA!'
+          - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.'
+          - '\pf[TESSA,angry]Tessa: We started on the same salt road. Now prove your conviction can beat mine face-to-face!'
+          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 95)
             then:
+            - '\pf[TESSA,neutral]Tessa: ...Alright. You didn''t flinch once.'
+            - '\pf[TESSA,serious]Tessa: We''re still not even—but don''t you dare waste that win before you reach Harlan.'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 3]
             - tone: [-255, -255, -255, 0, 18]
@@ -1684,28 +1780,49 @@ events:
             - tone: [0, 0, 0, 0, 18]
             - {wait: 18}
           else:
+          - 'Stadium Announcer: From Frostwick''s snow-tracks—challenger MILA!'
           - if: pf_chose?(:ch10_mila_split, :stop_solis)
-            then: ['\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I HAVE to know if your way is stronger!']
-            else: ['\pf[MILA,happy]Mila: Frostwick''s whole sled-crew is yelling from the upper stands! Let''s give ''em a storm to remember!']
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_MILA, "Mila", 95)
             then:
-            - {script: $player.heal_party}
-            - var: [RB_CH19_STEP, 3]
-            - tone: [-255, -255, -255, 0, 18]
-            - {wait: 18}
-            - transfer: {map: 491, x: 12, y: 17, dir: up}
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
+            - '\pf[MILA,sad]Mila: Orin''s airships rebuilt Gran''s roof while my town froze, \PN... I can''t just forget that.'
+            - '\pf[MILA,serious]Mila: I HAVE to know—right here in front of everyone—if your Open Sky is strong enough to hold!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+              then:
+              - '\pf[MILA,sad]Mila: ...Okay. Okay, I felt it in every turn you played.'
+              - '\pf[MILA,happy]Mila: Go show Crownhaven what we''re made of, \PN. Frostwick''s behind you!'
+              - {script: $player.heal_party}
+              - var: [RB_CH19_STEP, 3]
+              - tone: [-255, -255, -255, 0, 18]
+              - {wait: 18}
+              - transfer: {map: 491, x: 12, y: 17, dir: up}
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+            else:
+            - '\pf[MILA,happy]Mila: Hear that racket in the upper stands?! Frostwick''s whole sled-crew brought cowbells!'
+            - '\pf[MILA,serious]Mila: We survived a blizzard, a flood, and an airship raid—now let''s give ''em a storm to remember!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_MILA, "Mila", 95)
+              then:
+              - '\pf[MILA,happy]Mila: WHOA—what a match! Go take the whole trophy, \PN—drinks are on Frostwick!'
+              - {script: $player.heal_party}
+              - var: [RB_CH19_STEP, 3]
+              - tone: [-255, -255, -255, 0, 18]
+              - {wait: 18}
+              - transfer: {map: 491, x: 12, y: 17, dir: up}
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
       - if: $game_variables[168] == 3
         then:
-        - 'Narration: SEMIFINALS.'
+        - 'Narration: SEMIFINALS! The crowd hushes to a razor edge as your oldest rival steps out of the tunnel.'
         - if: pf_chose?(:ch15_roman_deal, :clean)
           then:
-          - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Eighteen badges—no excuses, \PN. Let''s settle this!'
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_ROMAN, "Roman", 95)
+          - 'Stadium Announcer: Undefeated across eighteen Gyms—challenger ROMAN!'
+          - '\pf[ROMAN,smug]Roman: Told Orin I didn''t need him clearing you out of my bracket. Rigged crowns are for amateurs.'
+          - '\pf[ROMAN,serious]Roman: Remember Lumen''s morning after? I told you not to bring speeches—bring six real Pokémon.'
+          - '\pf[ROMAN,smug]Roman: Eighteen badges. Zero excuses, \PN. Let''s settle this!'
+          - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 95)
             then:
-            - 'Narration: Roman pauses at the tunnel arch and gives one quiet nod of pure respect.'
-            - '\pf[ROMAN,serious]Roman: ...Clean match. Don''t embarrass yourself against Harlan.'
+            - 'Narration: Roman recalls his ace without a word, pauses at the tunnel arch, and glances back once.'
+            - 'Narration: He gives a single quiet nod of pure, unvarnished respect.'
+            - '\pf[ROMAN,serious]Roman: ...Clean match. Six real Pokémon. Don''t embarrass yourself against Harlan.'
             - {script: $player.heal_party}
             - var: [RB_CH19_STEP, 4]
             - tone: [-255, -255, -255, 0, 18]
@@ -1714,15 +1831,19 @@ events:
             - tone: [0, 0, 0, 0, 18]
             - {wait: 18}
           else:
+          - 'Stadium Announcer: From Ferrow''s Landing—challenger REID!'
           - if: pfm?(:sq_mina_lucky_charm)
-            then: ['\pf[REID,happy]Reid: Mina really gave you her spare charm? ...Alright. Then let''s settle this like ferried rookies.']
+            then: ['Narration: Reid catches sight of Mina''s spare lucky charm clipped to your bag. His shoulders soften.', '\pf[REID,happy]Reid: Mina really gave
+                you her spare charm? ...Alright. Then let''s settle this like ferried rookies.']
           - if: pf_chose?(:ch8_reids_bridge, :turn_in)
             then:
-            - '\pf[REID,serious]Reid: Eighteen badges solo. Didn''t need your pity on the bridge, don''t need it now. Fight me!'
-            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
+            - '\pf[REID,serious]Reid: Eighteen badges solo. Every bruise since the Ore-Bridge, carried on my own back.'
+            - '\pf[REID,angry]Reid: Didn''t need your pity on that bridge, and I don''t need it under these lights. Fight me!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
               then:
-              - 'Narration: Reid finally exhales a tiny, genuine smile for the first time since Act II.'
-              - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me. Go beat Harlan, \PN.'
+              - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II.'
+              - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me.'
+              - '\pf[REID,serious]Reid: Don''t waste it, \PN. Go beat Harlan—for both of us.'
               - {script: $player.heal_party}
               - var: [RB_CH19_STEP, 4]
               - tone: [-255, -255, -255, 0, 18]
@@ -1731,9 +1852,11 @@ events:
               - tone: [0, 0, 0, 0, 18]
               - {wait: 18}
             else:
-            - '\pf[REID,happy]Reid: Same pier, same two rookies—except now all seven kingdoms are watching! Full power, \PN!'
-            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
+            - '\pf[REID,happy]Reid: Same two rookies from Ferrow''s pier—except now all seven kingdoms are on their feet!'
+            - '\pf[REID,happy]Reid: Mina''s up in row three holding a sign she painted at two in the morning. Full power, \PN!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 95)
               then:
+              - '\pf[REID,happy]Reid: Best battle of my life! Go take that crown—and save me the first rematch!'
               - {script: $player.heal_party}
               - var: [RB_CH19_STEP, 4]
               - tone: [-255, -255, -255, 0, 18]
@@ -1743,16 +1866,22 @@ events:
               - {wait: 18}
       - if: $game_variables[168] == 4
         then:
-        - 'Narration: GRAND FINAL. Champion Harlan steps onto the sunlit dais as his Zygarde surges into its full emerald Complete Forme!'
-        - '\pf[HARLAN,happy]Champion Harlan: Twelve years I held this floor waiting for a challenger who saw past the crown.'
-        - '\pf[HARLAN,serious]Champion Harlan: Orin is waiting under this arena the second this bell rings. Prove to every soul in Velmora that the Open Sky is strong
-          enough to stand!'
+        - 'Narration: GRAND FINAL! The entire Prism Arena rises in a thunderous wave as Champion Harlan steps onto the dais.'
+        - {se: Cries/ZYGARDE}
+        - {wait: 12}
+        - 'Narration: Beside him, Zygarde surges in blazing emerald light into its full Complete Forme!'
+        - '\pf[HARLAN,happy]Champion Harlan: Twelve years I held this floor waiting for a challenger who looked past the crown.'
+        - '\pf[HARLAN,neutral]Champion Harlan: Every road you walked—Saltmere, Frostwick, Underveil, the Glass Dunes—brought the whole region into these stands.'
+        - '\pf[HARLAN,serious]Champion Harlan: Orin is waiting directly beneath this floor the second the final bell rings.'
+        - '\pf[HARLAN,serious]Champion Harlan: Prove to every soul in Velmora that the Open Sky is strong enough to stand!'
         - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 1)
           then:
-          - '\pf[HARLAN,happy]Champion Harlan: ...Magnificent! Velmora has a new Champion—'
+          - '\pf[HARLAN,happy]Champion Harlan: ...Magnificent! Every single turn earned cleanly!'
+          - '\pf[HARLAN,happy]Champion Harlan: Crownhaven, rise to your feet! Velmora has a new Champion—'
           - {se: Earth4}
           - {wait: 6}
-          - 'Narration: A blinding fracture splits the Altar Stage floor! Crimson sirens blare as Dr. Solis triggers the Crucible vault beneath the Prism Arena!'
+          - 'Narration: A blinding fracture splits the Altar Stage floor right beneath your boots!'
+          - 'Narration: Crimson sirens wail across the prism dome as Dr. Solis triggers the Crucible vault below!'
           - {script: $player.heal_party}
           - var: [RB_CH19_STEP, 5]
           - var: [STORY_CHAPTER, 20]
@@ -1782,26 +1911,34 @@ events:
         then:
         - if: '!pfm?(:rb_ch20_ruin_f1)'
           then:
-          - 'Narration: Inside the empty amphitheater beneath the eclipse sky, five figures stand before the Crucible plinth—Director Orin Vey side-by-side with Reid,
-            Tessa, Mila, and Roman.'
+          - 'Narration: Inside the empty amphitheater beneath the eclipse sky, five figures stand before the Crucible plinth.'
+          - 'Narration: Director Orin Vey stands shoulder-to-shoulder with Reid, Tessa, Mila, and Roman.'
           - '\pf[ORIN,serious]Director Orin: Funny how history rhymes, \PN. All five of us spent a year at each other''s throats...'
           - '\pf[ORIN,angry]Director Orin: ...until you showed us what a real tyrant looks like.'
           - '\pf[REID,sad]Reid: I gave up everything chasing your shadow—and I''d still rather lose beside them than win like you!'
-          - '\pf[TESSA,angry]Tessa: You aren''t touching the Jewel!'
-          - '\pf[MILA,serious]Mila: Not while any of us can still stand!'
+          - '\pf[TESSA,angry]Tessa: You aren''t touching the Jewel! Not while one of us can still throw a Poké Ball!'
+          - '\pf[MILA,serious]Mila: We started this circuit together—and we''re ending it together if that''s what it takes!'
           - '\pf[ROMAN,angry]Roman: Shut up and battle, \PN! Let''s finish this!'
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 4, :RIVAL_MILA, "Mila", 4)
             then:
             - {script: 'pfm_set(:rb_ch20_ruin_f1)'}
+            - '\pf[TESSA,sad]Tessa: ...Don''t let them past you, Reid...'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch20_ruin_f1) && !pfm?(:rb_ch20_ruin_f2)
           then:
+          - 'Narration: Roman steps in front of Tessa and Mila''s fallen line, coat torn, eyes burning cold.'
+          - '\pf[ROMAN,angry]Roman: Told you back in Lumen to bring six real Pokémon. Never thought I''d wish you hadn''t.'
+          - '\pf[REID,angry]Reid: One last push, Roman—shoulder to shoulder! For Ferrow''s Landing!'
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 6, :RIVAL_ROMAN, "Roman", 6)
             then:
             - {script: 'pfm_set(:rb_ch20_ruin_f2)'}
+            - '\pf[REID,sad]Reid: ...Mina... I''m sorry...'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch20_ruin_f2) && !pfm?(:rb_ch20_ruin_f3)
           then:
+          - 'Narration: Director Orin Vey steps out alone over the fractured marble—no Mandate behind him, only quiet resolve.'
+          - '\pf[ORIN,serious]Director Orin: Every road they walked, every dream they carried—and you emptied them all to fill a belt.'
+          - '\pf[ORIN,angry]Director Orin: If there is one ounce of mercy left in Velmora, it stops you right here!'
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:DIRECTOR_ORIN, "Orin", 2)
             then:
             - {script: 'pfm_set(:rb_ch20_ruin_f3)'}
@@ -1810,47 +1947,59 @@ events:
         - if: pfm?(:rb_ch20_ruin_f3)
           then:
           - {script: 'Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 2.6)'}
-          - 'Narration: All seventeen stolen Plates lock forcefully into the Hollow Jewel Crucible—forcing ARCEUS down under eclipse skies!'
+          - 'Narration: All seventeen stolen Plates slam forcefully into the Hollow Jewel Crucible with a shriek of fractured glass!'
+          - 'Narration: Under bruised eclipse skies, ARCEUS—The Eighteen—is dragged down to face the usurper alone!'
           - {script: 'Prismfall::StageTableau.hide'}
           - if: Prismfall::Eighteen.battle
             then:
-            - 'Narration: Arceus''s radiant wheel dims to silent white stone. The wind dies completely across Crownhaven.'
+            - 'Narration: The eighteen choruses fracture into white silence. Arceus''s radiant wheel dims to cold, unmoving stone.'
+            - 'Narration: The wind dies completely across Crownhaven.'
             - tone: [-255, -255, -255, 0, 18]
             - {wait: 18}
             - {script: 'pfm_card(:PF_RB_ENDING_RUIN, "RUIN ENDING — THE HOLLOW JEWEL")'}
             - tone: [0, 0, 0, 0, 18]
             - {wait: 18}
-            - 'Narration: You sit alone on the stone throne beneath a motionless, cloudless sky. No rivals. No music—only distant wind over empty marble.'
+            - 'Narration: No banners stir on the Coronation Plinth. No ferry bell rings down at Ferrow''s Landing.'
+            - 'Narration: Seventeen Plates hum cold inside the stone at your feet—obedient, airless, and forever still.'
+            - 'Narration: You sit alone on the stone throne beneath a motionless, cloudless sky.'
+            - 'Narration: No rivals. No music—only distant wind over empty marble.'
             - {script: 'pfm_set(:ruin_ending_clear)'}
             - var: [RB_CH20_STEP, 1]
         else:
         - if: '!pfm?(:rb_ch20_tag_done)'
           then:
-          - 'Narration: Seventeen crystalline Type Plate pillars rise out of the fractured marble floor, channeling converging prismatic beams toward the center dais.'
-          - '\pf[SOLIS,serious]Dr. Solis: All Crucible conduits hot! Initiating secondary overload—'
+          - 'Narration: Seventeen crystalline Type Plate pillars erupt from the fractured marble, driving prismatic beams onto the dais.'
+          - '\pf[SOLIS,serious]Dr. Solis: All Crucible conduits hot! Containment rings locked! Initiating secondary overload—'
           - {se: PC close}
           - {wait: 8}
           - if: pf_chose?(:ch15_roman_deal, :clean)
             then:
-            - 'Narration: Half the secondary relays abruptly drop offline with a sharp mechanical clunk!'
-            - '\pf[SOLIS,shocked]Dr. Solis: What?! Who cut the Cogsworth secondary bypass?!'
-            - '\pf[MAGNUS,smug]Magnus: Told your fixer I''d handle my own relays, Doctor! Keep the crowd safe, \PN!'
+            - 'Narration: Half the secondary relays slam offline with a thunderous mechanical clunk!'
+            - '\pf[SOLIS,shocked]Dr. Solis: What?! Who cut the Cogsworth secondary bypass?! My thermal ceiling just halved!'
+            - 'Narration: The arena''s overhead PA crackles to life over the whine of dying turbines.'
+            - '\pf[MAGNUS,smug]Magnus: Check page four of my own blueprints, Doctor! Told your fixer I''d handle my own relays!'
+            - '\pf[MAGNUS,happy]Magnus: Stadium safety shields are locked up tight, \PN! Go wreck that machine for Cogsworth!'
             - {script: 'pfm_set(:magnus_crucible_weakened)'}
-          - 'Narration: Your closest rival vaults onto the marble dais beside you as Dr. Solis and Ilana block the Crucible!'
-          - '\pf[ILANA,serious]Ilana: One last wall before Director Orin, Champion. We finish this together, Doctor!'
-          - '\pf[SOLIS,serious]Dr. Solis: Agreed. Full tactical output!'
+          - 'Narration: Your closest rival vaults onto the cracked marble beside you as Dr. Solis and Ilana step before the core!'
+          - '\pf[ILANA,serious]Ilana: One last wall before Director Orin, Champion. No tricks left—just the finish line.'
+          - '\pf[ILANA,neutral]Ilana: We hold this dais together, Doctor!'
+          - '\pf[SOLIS,serious]Dr. Solis: Agreed. Dropping safety governors—full tactical output!'
           - if: setBattleRule("field", :PRISM_ARENA); Prismfall::Reboot.partner_battle(Prismfall::Reboot.finale_partner, :DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA,
               "Ilana", 4)
             then:
             - {script: 'pfm_set(:rb_ch20_tag_done)'}
+            - '\pf[SOLIS,shocked]Dr. Solis: ...Output zero. Impossible—even the Prism Arena resonance couldn''t hold them...'
+            - '\pf[ILANA,sad]Ilana: ...Step back, Doctor. They earned the right to speak to Orin alone.'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch20_tag_done) && !pf_chose?(:ch20_seat, :refuse)
           then:
-          - 'Narration: Director Orin Vey steps calmly through the prismatic haze—ivory coat spotless, voice unshaken to the very last turn.'
-          - '\pf[ORIN,neutral]Director Orin: Congratulations, Champion \PN. You survived every trial I set in your path—and proved your heart on every road.'
-          - '\pf[ORIN,happy]Director Orin: Before we raise a single Poké Ball, hear me once without masks.'
-          - '\pf[ORIN,happy]Director Orin: Take the Champion''s seat beside me. Let us bind the Jewel together—no more dead tides, no more freezing winters, no more
-            wars.'
+          - 'Narration: Director Orin Vey steps calmly through the prismatic haze—ivory coat spotless, voice unshaken to the last.'
+          - '\pf[ORIN,neutral]Director Orin: Congratulations, Champion \PN. You survived every trial I set—and proved your heart on every road.'
+          - '\pf[ORIN,sad]Director Orin: Before we raise a single Poké Ball, hear me once without a Directorate mask.'
+          - '\pf[ORIN,neutral]Director Orin: I watched Saltmere''s tides die. I watched Frostwick''s winter clinics go dark while the Council argued.'
+          - '\pf[ORIN,neutral]Director Orin: I watched Ashkaar and Isenmar bury their young over shrinking miracles. I swore I would end that hunger.'
+          - '\pf[ORIN,happy]Director Orin: Take the Champion''s seat beside me, \PN. Bind the Jewel with me—no more dead tides, no more freezing roofs.'
+          - '\pf[ORIN,happy]Director Orin: Your heart, my discipline. Seven kingdoms kept warm forever.'
           - choices: [Refuse Orin's seat — fight for Velmora's Open Sky, Accept Director Orin Vey's Gilded Seat]
             branches:
             - - {script: 'pf_choose(:ch20_seat, :refuse)'}
@@ -1859,52 +2008,135 @@ events:
             cancel: 0
         - if: pf_chose?(:ch20_seat, :refuse) && !pfm?(:rb_ch20_orin_done)
           then:
-          - '\pf[ORIN,serious]Director Orin: ...I knew you''d say that. And part of me is glad you did.'
-          - '\pf[ORIN,serious]Director Orin: Come, then—show me whether seven ordinary kingdoms can outlast a god''s miracle!'
+          - '\pf[ORIN,happy]Director Orin: ...I knew you''d say that. And a quiet part of me is glad you did.'
+          - '\pf[ORIN,serious]Director Orin: Then let there be no regrets between us, Champion.'
+          - '\pf[ORIN,serious]Director Orin: Come—show me whether seven ordinary kingdoms can outlast a god''s miracle!'
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:DIRECTOR_ORIN, "Orin", 1)
             then:
             - {script: 'pfm_set(:rb_ch20_orin_done)'}
-            - '\pf[ORIN,sad]Director Orin: ...Even my best work falls short of what you built on the road.'
-            - 'Narration: Orin lowers his hand peacefully as the Crucible clamps unlock—and the sky above the Prism Arena opens into a vaulted twilight cosmos!'
+            - '\pf[ORIN,sad]Director Orin: ...Even ten years of my finest work falls short of what you built on the road.'
+            - '\pf[ORIN,neutral]Director Orin: You didn''t just win eighteen badges, \PN. You reminded Velmora it can walk without a leash.'
+            - 'Narration: Orin lowers his hand peacefully and releases the Crucible clamps himself.'
+            - 'Narration: Above the Prism Arena, the vaulted roof parts into a boundless, living twilight cosmos!'
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch20_orin_done)
           then:
           - {script: 'Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 3.0)'}
-          - 'Narration: All seventeen glowing Type Plates rise freely from the Crucible pillars, orbiting a radiant silhouette descending through the aurora: ARCEUS!'
+          - 'Narration: All seventeen glowing Type Plates rise freely from the pillars, orbiting an eighteenth blank radiance!'
+          - 'Narration: Through the parting aurora descends ARCEUS—answering in three harmonized choirs of six: The Eighteen!'
+          - 'Narration: The Tide. The Eclipse. The Dawn. Every face of Velmora''s creation weighs the Champion before it!'
           - {script: 'Prismfall::StageTableau.hide'}
           - if: Prismfall::Eighteen.battle
             then:
+            - 'Narration: All eighteen facets quiet into one clear, radiant chord across the vault of heaven.'
             - 'Narration: Arceus lowers its golden wheel before you—offering the Bound Jewel freely into your choice.'
             - if: Prismfall::Tallies.seven_hearths?
               then:
               - choices: [The Open Sky — return the Jewel freely to Arceus, The Quiet Vigil — stand guard beside Harlan & Zygarde, The Seven Hearths — divide the
                     grace across seven hearths]
                 branches:
-                - - {script: 'pfm_set(:rb_ending_open_sky)'}
+                - - 'Narration: You raise your hand and let the Bound Jewel go—returning all seventeen Plates freely to the sky.'
+                  - 'Narration: Warm seasonal light drifts down over Saltmere''s coves, Frostwick''s pines, and Gloaming''s deep roots.'
+                  - tone: [-255, -255, -255, 0, 18]
+                  - {wait: 18}
+                  - {script: 'pfm_set(:rb_ending_open_sky)'}
                   - {script: 'pfm_card(:PF_RB_ENDING_OPEN_SKY, "OPEN SKY")'}
-                - - {script: 'pfm_set(:rb_ending_quiet_vigil)'}
+                  - tone: [0, 0, 0, 0, 18]
+                  - {wait: 18}
+                  - 'Narration: Sunlight warms the salt breeze over Ferrow''s Landing.'
+                  - 'Narration: On the weathered porch, Tessa''s brother clicks open his dusty 6-Ball case for the first time in years.'
+                  - 'Narration: He smiles quietly as Tessa leans against the rail, blaming the sea-wind for her eyes.'
+                  - {se: Cries/LAPRAS}
+                  - {wait: 16}
+                  - 'Narration: Down on Ferrow''s pier, Reid, Tessa, Mila, Roman, and Juno watch a pod of Lapras cross an unchained tide.'
+                  - '\pf[JUNO,happy]Juno: Look at that water. Not a chain or a pylon in sight—just tide and open wind.'
+                  - '\pf[MILA,happy]Mila: And Gran says Frostwick''s chimneys finally smell like pinewood again instead of ozone.'
+                  - '\pf[TESSA,happy]Tessa: Don''t get too misty-eyed. Half of Velmora''s still waiting for our new Champion to buy lunch.'
+                  - '\pf[REID,happy]Reid: Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!'
+                  - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. I called first crack at the title.'
+                  - '\pf[REID,shocked]Reid: Hey—I met them on this pier first!'
+                  - 'Narration: Laughter carries out across Ferrow''s harbor beneath an open sky stretching gold from shore to shore.'
+                - - 'Narration: You step beside Champion Harlan and Zygarde on Crownhaven''s high terrace—accepting the Quiet Vigil.'
+                  - '\pf[HARLAN,happy]Champion Harlan: Heavy coat to share, Champion. Glad I don''t have to watch the horizon alone anymore.'
+                  - tone: [-255, -255, -255, 0, 18]
+                  - {wait: 18}
+                  - {script: 'pfm_set(:rb_ending_quiet_vigil)'}
                   - {script: 'pfm_card(:PF_RB_ENDING_QUIET_VIGIL, "QUIET VIGIL")'}
-                - - {script: 'pfm_set(:rb_ending_seven_hearths)'}
+                  - tone: [0, 0, 0, 0, 18]
+                  - {wait: 18}
+                  - 'Narration: Seasons turn gently as Velmora learns to stand without its old crutches. On your first leave south...'
+                  - 'Narration: On Ferrow''s sunlit porch, Tessa''s brother clicks open his dusty 6-Ball case, nodding toward Crownhaven''s peaks.'
+                  - {se: Cries/LAPRAS}
+                  - {wait: 16}
+                  - 'Narration: Down on Ferrow''s pier, Reid, Tessa, Mila, Roman, and Juno have kept your exact spot facing the bay.'
+                  - '\pf[MILA,happy]Mila: Every time your watch rotates, Champion, these pilings stay reserved for you.'
+                  - '\pf[TESSA,happy]Tessa: Knew you''d keep the sky steady for us. Don''t forget how to take a day off.'
+                  - '\pf[REID,happy]Reid: Eighteen badges, a whole region on your watch... and I STILL owe you a rematch, Champion!'
+                  - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. Champions don''t dodge challengers.'
+                  - 'Narration: Far above the harbor, Crownhaven''s prism dome catches the last sunset gold—steady and unbroken.'
+                - - 'Narration: You divide the waning grace cleanly across seven small, independent hearths—one for every kingdom.'
+                  - 'Narration: Seven distant fires answer across the horizon—warm, unchained, and answering to no single Crown.'
+                  - tone: [-255, -255, -255, 0, 18]
+                  - {wait: 18}
+                  - {script: 'pfm_set(:rb_ending_seven_hearths)'}
                   - {script: 'pfm_card(:PF_RB_ENDING_SEVEN_HEARTHS, "SEVEN HEARTHS")'}
+                  - tone: [0, 0, 0, 0, 18]
+                  - {wait: 18}
+                  - 'Narration: Salt wind sweeps bright over Ferrow''s Landing as seven harbor pennants snap free along the quay.'
+                  - 'Narration: On the porch, Tessa''s brother clicks open his dusty 6-Ball case with a quiet laugh as Tessa wipes her eyes.'
+                  - {se: Cries/LAPRAS}
+                  - {wait: 16}
+                  - 'Narration: Down on Ferrow''s pier, Juno, Tessa, Mila, Reid, and Roman watch Lapras glide across the unchained bay.'
+                  - '\pf[JUNO,happy]Juno: Seven hearths, seven charters—and nobody signing anyone else''s future ever again.'
+                  - '\pf[TESSA,smug]Tessa: Took a region of stubborn Wardens, one runaway ferry rookie, and zero gilded thrones.'
+                  - '\pf[MILA,happy]Mila: Next Festival''s gonna be loud enough to wake Wyrmspine!'
+                  - '\pf[REID,happy]Reid: Eighteen badges, seven free roads... and I STILL owe you a rematch, Champion!'
+                  - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy.'
+                  - 'Narration: Seven hearth-fires kindle across the evening coast as the tide rolls home free.'
                 cancel: 0
               else:
               - choices: [The Open Sky — return the Jewel freely to Arceus, The Quiet Vigil — stand guard beside Harlan & Zygarde]
                 branches:
-                - - {script: 'pfm_set(:rb_ending_open_sky)'}
+                - - 'Narration: You raise your hand and let the Bound Jewel go—returning all seventeen Plates freely to the sky.'
+                  - 'Narration: Warm seasonal light drifts down over Saltmere''s coves, Frostwick''s pines, and Gloaming''s deep roots.'
+                  - tone: [-255, -255, -255, 0, 18]
+                  - {wait: 18}
+                  - {script: 'pfm_set(:rb_ending_open_sky)'}
                   - {script: 'pfm_card(:PF_RB_ENDING_OPEN_SKY, "OPEN SKY")'}
-                - - {script: 'pfm_set(:rb_ending_quiet_vigil)'}
+                  - tone: [0, 0, 0, 0, 18]
+                  - {wait: 18}
+                  - 'Narration: Sunlight warms the salt breeze over Ferrow''s Landing.'
+                  - 'Narration: On the weathered porch, Tessa''s brother clicks open his dusty 6-Ball case for the first time in years.'
+                  - 'Narration: He smiles quietly as Tessa leans against the rail, blaming the sea-wind for her eyes.'
+                  - {se: Cries/LAPRAS}
+                  - {wait: 16}
+                  - 'Narration: Down on Ferrow''s pier, Reid, Tessa, Mila, Roman, and Juno watch a pod of Lapras cross an unchained tide.'
+                  - '\pf[JUNO,happy]Juno: Look at that water. Not a chain or a pylon in sight—just tide and open wind.'
+                  - '\pf[MILA,happy]Mila: And Gran says Frostwick''s chimneys finally smell like pinewood again instead of ozone.'
+                  - '\pf[TESSA,happy]Tessa: Don''t get too misty-eyed. Half of Velmora''s still waiting for our new Champion to buy lunch.'
+                  - '\pf[REID,happy]Reid: Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!'
+                  - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. I called first crack at the title.'
+                  - '\pf[REID,shocked]Reid: Hey—I met them on this pier first!'
+                  - 'Narration: Laughter carries out across Ferrow''s harbor beneath an open sky stretching gold from shore to shore.'
+                - - 'Narration: You step beside Champion Harlan and Zygarde on Crownhaven''s high terrace—accepting the Quiet Vigil.'
+                  - '\pf[HARLAN,happy]Champion Harlan: Heavy coat to share, Champion. Glad I don''t have to watch the horizon alone anymore.'
+                  - tone: [-255, -255, -255, 0, 18]
+                  - {wait: 18}
+                  - {script: 'pfm_set(:rb_ending_quiet_vigil)'}
                   - {script: 'pfm_card(:PF_RB_ENDING_QUIET_VIGIL, "QUIET VIGIL")'}
+                  - tone: [0, 0, 0, 0, 18]
+                  - {wait: 18}
+                  - 'Narration: Seasons turn gently as Velmora learns to stand without its old crutches. On your first leave south...'
+                  - 'Narration: On Ferrow''s sunlit porch, Tessa''s brother clicks open his dusty 6-Ball case, nodding toward Crownhaven''s peaks.'
+                  - {se: Cries/LAPRAS}
+                  - {wait: 16}
+                  - 'Narration: Down on Ferrow''s pier, Reid, Tessa, Mila, Roman, and Juno have kept your exact spot facing the bay.'
+                  - '\pf[MILA,happy]Mila: Every time your watch rotates, Champion, these pilings stay reserved for you.'
+                  - '\pf[TESSA,happy]Tessa: Knew you''d keep the sky steady for us. Don''t forget how to take a day off.'
+                  - '\pf[REID,happy]Reid: Eighteen badges, a whole region on your watch... and I STILL owe you a rematch, Champion!'
+                  - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. Champions don''t dodge challengers.'
+                  - 'Narration: Far above the harbor, Crownhaven''s prism dome catches the last sunset gold—steady and unbroken.'
                 cancel: 0
-            - tone: [-255, -255, -255, 0, 18]
-            - {wait: 18}
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - 'Narration: Sunlight warms the salt breeze over Ferrow''s Landing. On the porch, Tessa''s brother clicks open his dusty 6-Ball case for the first time
-              in years.'
-            - 'Narration: Down on Ferrow''s pier, Reid, Tessa, Mila, Roman, and Juno lean against the pilings, watching a pod of Lapras glide across an unchained
-              tide.'
-            - '\pf[REID,happy]Reid: Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!'
-            - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy.'
             - {script: 'pfm_set(:rb_finale_clear)'}
             - var: [RB_CH20_STEP, 1]
     trigger: autorun

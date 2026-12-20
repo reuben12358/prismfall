@@ -791,7 +791,7 @@ events:
   at: [14, 23]
   pages:
   - commands:
-    - Rook's up at the Lumen Spire for the Exhibition preview! Circuit Gym's locked till he's back.
+    - 'Gym attendant: Rook''s up at the Lumen Spire for the Exhibition preview! Circuit Gym''s locked till he''s back.'
     - {script: 'pfm_set(:rb_ch4_gym_shut)'}
     - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
@@ -853,7 +853,7 @@ events:
         wait: true
     - '\pf[ROOK,serious]Rook: I need ONE trainer down in Plate Vault 952 with me right now—and ONE holding Mina''s side of the square!'
     - '\pf[REID,serious]Reid: You call it, \PN! Whichever post you don''t take, I''ve got covered!'
-    - choices: [Hold Mina's square with the civilians., Rush Plate Vault 952 with Rook.]
+    - choices: [Hold Mina's square with the civilians., Rush Plate Vault 952 with Rook., Dive down the service shaft alone before Rook grounds the grid.]
       branches:
       - - {script: 'pf_choose(:ch4_lumen_split, :hold_square)'}
         - '\pf[REID,serious]Reid: Got it! Stay with \PN, Mina—I''ll beat those thieves straight to the vault door!'
@@ -873,7 +873,11 @@ events:
         - '\pf[REID,serious]Reid: Good! Go shut ''em down with Rook—I''m not letting a single thing touch Mina or this square!'
         - 'Mina: Be careful, \PN! Bring the lights back on!'
         - '\pf[ROOK,serious]Rook: On my heel, \PN! Service lift''s still running on backup cells—MOVE!'
-      cancel: 1
+      - - '\pf[ROOK,shocked]Rook: \PN—WAIT! I haven''t grounded the secondary busbars yet—the Zap Plate''s live!'
+        - {se: Anim/Thunderbolt}
+        - '\pf[ILANA,neutral]Ilana: Seal the service hatch, Vex. Nobody survives a raw Plate arc in an ungrounded shaft.'
+        - {script: 'Prismfall.game_over(:GO_RB_VAULT_ALONE)'}
+      cancel: 0
     - move:
         who: RB Rook (night)
         route:
@@ -1486,26 +1490,27 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Cheer Captain: Gimme a P! Gimme an M! Gimme a Trainer with a Badge clip!'
-    - 'Cheer Captain: We''re splitting up the act! Plusle''s going pro, Minun wants to see the world. One of them could go with you!'
+    - 'Cheer Captain: Gimme a P! Gimme an M! Gimme a Trainer whose Badge clip actually jingles!'
+    - 'Cheer Captain: Big news—we''re splitting the act! Plusle wants top billing on the circuit, and Minun''s itching to travel.'
+    - 'Cheer Captain: I can''t run two tours out of one megaphoned van. Give one of ''em a real Trainer, yeah?'
     - choices: [Take Plusle., Take Minun., Not now.]
       branches:
       - - if: pf_event_gift(:RB_CHEER_PLUSLE)
           then:
-          - 'Cheer Captain: Plusle, give them everything you''ve got! Plus-power!'
+          - 'Cheer Captain: Plusle! Keep your pom-poms high and your Voltage higher—show Velmora what Lumen sounds like!'
           - selfswitch: [A, true]
       - - if: pf_event_gift(:RB_CHEER_MINUN)
           then:
-          - 'Cheer Captain: Minun, keep them going when the crowd goes quiet!'
+          - 'Cheer Captain: Minun! When the stadium goes dead quiet, you be the spark that brings the crowd back!'
           - selfswitch: [A, true]
-      - ['Cheer Captain: No rush! We rehearse here every day.']
+      - ['Cheer Captain: No sweat! Five-six-seven-eight—we''ll be right here drilling the chorus!']
       cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 05, dir: down}
     cond:
       var: [STORY_CHAPTER, 4]
-  - commands: ['Cheer Captain: Lumen''s loudest duo, now touring Velmora in two directions at once!']
+  - commands: ['Cheer Captain: Lumen''s loudest duo, now touring Velmora in two directions at once—and twice as noisy!']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 05, dir: down}
@@ -1520,7 +1525,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/ESPURR}
-    - An Espurr stares at you from between the planters. Its ears are folded very tightly.
+    - An Espurr sits unblinking between two brass planters, ears clamped shut against the hum of Lumen.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_CONCOURSE_ESPURR))'

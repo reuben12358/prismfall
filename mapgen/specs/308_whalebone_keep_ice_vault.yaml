@@ -215,9 +215,12 @@ events:
       - {se: Earthquake}
       - {wait: 18}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'}
-      - '\pf[SOLIS,serious]Dr. Solis: Fascinating... Lake Rime''s shelf was acting as Kyogre''s tidal counter-weight. Extracting the Icicle Plate wakes it!'
-      - '\pf[MILA,panic]Mila: \PN! Look at the north ridge—Kyogre''s blizzard-front is pouring straight down the Hoarwood toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran''s still in the Waystation! We can''t be in two places at once!'
+      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s pier!'
+      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
+      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
+      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
+      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
+      - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
@@ -231,9 +234,11 @@ events:
             - down
             - down
             wait: true
-        - '\pf[REID,serious]Reid: Don''t look so surprised! Told you I owed you one, \PN!'
-        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you come from?!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass! You and Mila stop Solis and calm Kyogre—GO!'
+        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
+        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
+        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
+        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
+        - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
             route:
@@ -243,14 +248,26 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
-            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first! Hold on, we''re taking Kyogre down first!'
+            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
+            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
+            - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
           - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[MILA,sad]Mila: Gran... hang on in there! Let''s end Solis''s drill and calm Kyogre right now!'
+            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
+            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
+          - - {se: Earthquake}
+            - {wait: 16}
+            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
+            - {se: Earth4}
+            - {wait: 14}
+            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
+            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
+            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
+      - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
       - move:
           who: RB Solis (IceVault)
           route:
@@ -258,8 +275,11 @@ events:
           - up
           - {opacity: 0}
           wait: true
-      - '\pf[ANJA,serious]Anja: The shelf just broke clean into Ossaria''s dunes... Ashkaar''s border forts will think Isenmar attacked!'
-      - '\pf[MILA,serious]Mila: The Mast Glacier road is already mobilizing war-sleds! We have to reach Anchorhold and fly to Skyreach!'
+      - {se: Earth4}
+      - {wait: 14}
+      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+      - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
+      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
       - var: [RB_CH10_STEP, 3]
       - var: [STORY_CHAPTER, 11]
     trigger: action
@@ -286,9 +306,12 @@ events:
       - {se: Earthquake}
       - {wait: 18}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'}
-      - '\pf[SOLIS,serious]Dr. Solis: Fascinating... Lake Rime''s shelf was acting as Kyogre''s tidal counter-weight. Extracting the Icicle Plate wakes it!'
-      - '\pf[MILA,panic]Mila: \PN! Look at the north ridge—Kyogre''s blizzard-front is pouring straight down the Hoarwood toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran''s still in the Waystation! We can''t be in two places at once!'
+      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s pier!'
+      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
+      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
+      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
+      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
+      - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
@@ -302,9 +325,11 @@ events:
             - down
             - down
             wait: true
-        - '\pf[REID,serious]Reid: Don''t look so surprised! Told you I owed you one, \PN!'
-        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you come from?!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass! You and Mila stop Solis and calm Kyogre—GO!'
+        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
+        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
+        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
+        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
+        - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
             route:
@@ -314,14 +339,26 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
-            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first! Hold on, we''re taking Kyogre down first!'
+            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
+            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
+            - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
           - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[MILA,sad]Mila: Gran... hang on in there! Let''s end Solis''s drill and calm Kyogre right now!'
+            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
+            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
+          - - {se: Earthquake}
+            - {wait: 16}
+            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
+            - {se: Earth4}
+            - {wait: 14}
+            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
+            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
+            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
+      - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
       - move:
           who: RB Solis (IceVault)
           route:
@@ -329,8 +366,11 @@ events:
           - up
           - {opacity: 0}
           wait: true
-      - '\pf[ANJA,serious]Anja: The shelf just broke clean into Ossaria''s dunes... Ashkaar''s border forts will think Isenmar attacked!'
-      - '\pf[MILA,serious]Mila: The Mast Glacier road is already mobilizing war-sleds! We have to reach Anchorhold and fly to Skyreach!'
+      - {se: Earth4}
+      - {wait: 14}
+      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+      - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
+      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
       - var: [RB_CH10_STEP, 3]
       - var: [STORY_CHAPTER, 11]
     trigger: action
@@ -377,9 +417,12 @@ events:
       - {se: Earthquake}
       - {wait: 18}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'}
-      - '\pf[SOLIS,serious]Dr. Solis: Fascinating... Lake Rime''s shelf was acting as Kyogre''s tidal counter-weight. Extracting the Icicle Plate wakes it!'
-      - '\pf[MILA,panic]Mila: \PN! Look at the north ridge—Kyogre''s blizzard-front is pouring straight down the Hoarwood toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran''s still in the Waystation! We can''t be in two places at once!'
+      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s pier!'
+      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
+      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
+      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
+      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
+      - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
@@ -393,9 +436,11 @@ events:
             - down
             - down
             wait: true
-        - '\pf[REID,serious]Reid: Don''t look so surprised! Told you I owed you one, \PN!'
-        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you come from?!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass! You and Mila stop Solis and calm Kyogre—GO!'
+        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
+        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
+        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
+        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
+        - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
             route:
@@ -405,14 +450,26 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
-            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first! Hold on, we''re taking Kyogre down first!'
+            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
+            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
+            - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
           - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[MILA,sad]Mila: Gran... hang on in there! Let''s end Solis''s drill and calm Kyogre right now!'
+            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
+            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
+          - - {se: Earthquake}
+            - {wait: 16}
+            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
+            - {se: Earth4}
+            - {wait: 14}
+            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
+            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
+            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
+      - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
       - move:
           who: RB Solis (IceVault)
           route:
@@ -420,8 +477,11 @@ events:
           - up
           - {opacity: 0}
           wait: true
-      - '\pf[ANJA,serious]Anja: The shelf just broke clean into Ossaria''s dunes... Ashkaar''s border forts will think Isenmar attacked!'
-      - '\pf[MILA,serious]Mila: The Mast Glacier road is already mobilizing war-sleds! We have to reach Anchorhold and fly to Skyreach!'
+      - {se: Earth4}
+      - {wait: 14}
+      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+      - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
+      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
       - var: [RB_CH10_STEP, 3]
       - var: [STORY_CHAPTER, 11]
     trigger: touch
@@ -450,9 +510,12 @@ events:
       - {se: Earthquake}
       - {wait: 18}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'}
-      - '\pf[SOLIS,serious]Dr. Solis: Fascinating... Lake Rime''s shelf was acting as Kyogre''s tidal counter-weight. Extracting the Icicle Plate wakes it!'
-      - '\pf[MILA,panic]Mila: \PN! Look at the north ridge—Kyogre''s blizzard-front is pouring straight down the Hoarwood toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran''s still in the Waystation! We can''t be in two places at once!'
+      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s pier!'
+      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
+      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
+      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
+      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
+      - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
@@ -466,9 +529,11 @@ events:
             - down
             - down
             wait: true
-        - '\pf[REID,serious]Reid: Don''t look so surprised! Told you I owed you one, \PN!'
-        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you come from?!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass! You and Mila stop Solis and calm Kyogre—GO!'
+        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
+        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
+        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
+        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
+        - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
             route:
@@ -478,14 +543,26 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
-            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first! Hold on, we''re taking Kyogre down first!'
+            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
+            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
+            - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
           - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[MILA,sad]Mila: Gran... hang on in there! Let''s end Solis''s drill and calm Kyogre right now!'
+            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
+            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
+          - - {se: Earthquake}
+            - {wait: 16}
+            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
+            - {se: Earth4}
+            - {wait: 14}
+            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
+            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
+            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
+      - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
       - move:
           who: RB Solis (IceVault)
           route:
@@ -493,8 +570,11 @@ events:
           - up
           - {opacity: 0}
           wait: true
-      - '\pf[ANJA,serious]Anja: The shelf just broke clean into Ossaria''s dunes... Ashkaar''s border forts will think Isenmar attacked!'
-      - '\pf[MILA,serious]Mila: The Mast Glacier road is already mobilizing war-sleds! We have to reach Anchorhold and fly to Skyreach!'
+      - {se: Earth4}
+      - {wait: 14}
+      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+      - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
+      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
       - var: [RB_CH10_STEP, 3]
       - var: [STORY_CHAPTER, 11]
     trigger: touch
@@ -523,9 +603,12 @@ events:
       - {se: Earthquake}
       - {wait: 18}
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'}
-      - '\pf[SOLIS,serious]Dr. Solis: Fascinating... Lake Rime''s shelf was acting as Kyogre''s tidal counter-weight. Extracting the Icicle Plate wakes it!'
-      - '\pf[MILA,panic]Mila: \PN! Look at the north ridge—Kyogre''s blizzard-front is pouring straight down the Hoarwood toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran''s still in the Waystation! We can''t be in two places at once!'
+      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s pier!'
+      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
+      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
+      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
+      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
+      - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
@@ -539,9 +622,11 @@ events:
             - down
             - down
             wait: true
-        - '\pf[REID,serious]Reid: Don''t look so surprised! Told you I owed you one, \PN!'
-        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you come from?!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass! You and Mila stop Solis and calm Kyogre—GO!'
+        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
+        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
+        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
+        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
+        - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
             route:
@@ -551,14 +636,26 @@ events:
             - {opacity: 0}
             wait: true
         else:
-        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis]
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
           branches:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
-            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first! Hold on, we''re taking Kyogre down first!'
+            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
+            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
+            - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
           - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[MILA,sad]Mila: Gran... hang on in there! Let''s end Solis''s drill and calm Kyogre right now!'
+            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
+            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
+          - - {se: Earthquake}
+            - {wait: 16}
+            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
+            - {se: Earth4}
+            - {wait: 14}
+            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
+            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
+            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
+      - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
       - move:
           who: RB Solis (IceVault)
           route:
@@ -566,8 +663,11 @@ events:
           - up
           - {opacity: 0}
           wait: true
-      - '\pf[ANJA,serious]Anja: The shelf just broke clean into Ossaria''s dunes... Ashkaar''s border forts will think Isenmar attacked!'
-      - '\pf[MILA,serious]Mila: The Mast Glacier road is already mobilizing war-sleds! We have to reach Anchorhold and fly to Skyreach!'
+      - {se: Earth4}
+      - {wait: 14}
+      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+      - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
+      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
       - var: [RB_CH10_STEP, 3]
       - var: [STORY_CHAPTER, 11]
     trigger: touch

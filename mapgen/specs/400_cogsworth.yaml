@@ -1201,12 +1201,14 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Commander Hollis AND Roman block Strade Works together—side by side against you!'
+        - 'Narration: Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!'
         - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
-        - '\pf[ROMAN,angry]Roman: Never thought I''d stand next to a Mandate officer... but you left me no choice!'
+        - '\pf[ROMAN,angry]Roman: Never thought I''d share a barricade with a Mandate brass-hat...'
+        - '\pf[ROMAN,deadpan]Roman: Congratulations, \PN. You actually managed to make Hollis the reasonable option!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
           then:
-          - 'Narration: You force your way past the barricades into Strade Works.'
+          - '\pf[HOLLIS,angry]Commander Hollis: Tch—barricade''s breached! Alert the Foundry Floor!'
+          - 'Narration: You force your way past both downed teams straight into Strade Works.'
           - var: [RB_CH15_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -1214,15 +1216,20 @@ events:
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
         else:
-        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed.'
-        - '\pf[ROMAN,serious]Roman: Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin''s Crucible core to Cogsworth''s Iron Plate inside.'
-        - '\pf[ROMAN,smug]Roman: Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I''m weighing.'
-        - '\pf[ROMAN,serious]Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here!'
+        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass.'
+        - 'Narration: Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring.'
+        - '\pf[ROMAN,serious]Roman: Look who finally crawled out of Antumbra''s fog. Thought Ysolde''s ghosts might''ve slowed you down.'
+        - 'Roman: Magnus let Dr. Solis bolt Orin''s Crucible core straight onto Cogsworth''s Iron Plate inside.'
+        - '\pf[ROMAN,smug]Roman: Don''t look shocked—Magnus doesn''t love Crownhaven. He just loves furnaces that don''t starve for a century.'
+        - '\pf[ROMAN,neutral]Roman: And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch.'
+        - '\pf[ROMAN,serious]Roman: Before I walk in there and give him my answer, I want one honest metric—not Tessa''s notes or Reid''s guilt.'
+        - 'Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here on the iron!'
         - if: setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)
           then:
           - {script: 'pfm_set(:rb_ch15_beat_roman)'}
-          - '\pf[ROMAN,deadpan]Roman: ...Huh. Fine. You actually mean it.'
-          else: ['\pf[ROMAN,smug]Roman: That''s what I thought. Don''t follow me in.']
+          - '\pf[ROMAN,deadpan]Roman: ...Huh. Not a single wasted turn. Fine—you actually mean every word of it.'
+          - '\pf[ROMAN,smug]Roman: Wait outside the gate, \PN. I''ve got an appointment upstairs to ruin.'
+          else: ['\pf[ROMAN,smug]Roman: All conviction, half a tempo too slow. That''s what I thought—stay behind the barricades.']
         - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -1257,12 +1264,14 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Commander Hollis AND Roman block Strade Works together—side by side against you!'
+        - 'Narration: Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!'
         - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
-        - '\pf[ROMAN,angry]Roman: Never thought I''d stand next to a Mandate officer... but you left me no choice!'
+        - '\pf[ROMAN,angry]Roman: Never thought I''d share a barricade with a Mandate brass-hat...'
+        - '\pf[ROMAN,deadpan]Roman: Congratulations, \PN. You actually managed to make Hollis the reasonable option!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
           then:
-          - 'Narration: You force your way past the barricades into Strade Works.'
+          - '\pf[HOLLIS,angry]Commander Hollis: Tch—barricade''s breached! Alert the Foundry Floor!'
+          - 'Narration: You force your way past both downed teams straight into Strade Works.'
           - var: [RB_CH15_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -1270,15 +1279,20 @@ events:
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
         else:
-        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed.'
-        - '\pf[ROMAN,serious]Roman: Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin''s Crucible core to Cogsworth''s Iron Plate inside.'
-        - '\pf[ROMAN,smug]Roman: Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I''m weighing.'
-        - '\pf[ROMAN,serious]Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here!'
+        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass.'
+        - 'Narration: Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring.'
+        - '\pf[ROMAN,serious]Roman: Look who finally crawled out of Antumbra''s fog. Thought Ysolde''s ghosts might''ve slowed you down.'
+        - 'Roman: Magnus let Dr. Solis bolt Orin''s Crucible core straight onto Cogsworth''s Iron Plate inside.'
+        - '\pf[ROMAN,smug]Roman: Don''t look shocked—Magnus doesn''t love Crownhaven. He just loves furnaces that don''t starve for a century.'
+        - '\pf[ROMAN,neutral]Roman: And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch.'
+        - '\pf[ROMAN,serious]Roman: Before I walk in there and give him my answer, I want one honest metric—not Tessa''s notes or Reid''s guilt.'
+        - 'Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here on the iron!'
         - if: setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)
           then:
           - {script: 'pfm_set(:rb_ch15_beat_roman)'}
-          - '\pf[ROMAN,deadpan]Roman: ...Huh. Fine. You actually mean it.'
-          else: ['\pf[ROMAN,smug]Roman: That''s what I thought. Don''t follow me in.']
+          - '\pf[ROMAN,deadpan]Roman: ...Huh. Not a single wasted turn. Fine—you actually mean every word of it.'
+          - '\pf[ROMAN,smug]Roman: Wait outside the gate, \PN. I''ve got an appointment upstairs to ruin.'
+          else: ['\pf[ROMAN,smug]Roman: All conviction, half a tempo too slow. That''s what I thought—stay behind the barricades.']
         - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -1314,12 +1328,14 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Commander Hollis AND Roman block Strade Works together—side by side against you!'
+        - 'Narration: Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!'
         - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
-        - '\pf[ROMAN,angry]Roman: Never thought I''d stand next to a Mandate officer... but you left me no choice!'
+        - '\pf[ROMAN,angry]Roman: Never thought I''d share a barricade with a Mandate brass-hat...'
+        - '\pf[ROMAN,deadpan]Roman: Congratulations, \PN. You actually managed to make Hollis the reasonable option!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
           then:
-          - 'Narration: You force your way past the barricades into Strade Works.'
+          - '\pf[HOLLIS,angry]Commander Hollis: Tch—barricade''s breached! Alert the Foundry Floor!'
+          - 'Narration: You force your way past both downed teams straight into Strade Works.'
           - var: [RB_CH15_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -1327,15 +1343,20 @@ events:
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
         else:
-        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed.'
-        - '\pf[ROMAN,serious]Roman: Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin''s Crucible core to Cogsworth''s Iron Plate inside.'
-        - '\pf[ROMAN,smug]Roman: Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I''m weighing.'
-        - '\pf[ROMAN,serious]Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here!'
+        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass.'
+        - 'Narration: Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring.'
+        - '\pf[ROMAN,serious]Roman: Look who finally crawled out of Antumbra''s fog. Thought Ysolde''s ghosts might''ve slowed you down.'
+        - 'Roman: Magnus let Dr. Solis bolt Orin''s Crucible core straight onto Cogsworth''s Iron Plate inside.'
+        - '\pf[ROMAN,smug]Roman: Don''t look shocked—Magnus doesn''t love Crownhaven. He just loves furnaces that don''t starve for a century.'
+        - '\pf[ROMAN,neutral]Roman: And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch.'
+        - '\pf[ROMAN,serious]Roman: Before I walk in there and give him my answer, I want one honest metric—not Tessa''s notes or Reid''s guilt.'
+        - 'Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here on the iron!'
         - if: setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)
           then:
           - {script: 'pfm_set(:rb_ch15_beat_roman)'}
-          - '\pf[ROMAN,deadpan]Roman: ...Huh. Fine. You actually mean it.'
-          else: ['\pf[ROMAN,smug]Roman: That''s what I thought. Don''t follow me in.']
+          - '\pf[ROMAN,deadpan]Roman: ...Huh. Not a single wasted turn. Fine—you actually mean every word of it.'
+          - '\pf[ROMAN,smug]Roman: Wait outside the gate, \PN. I''ve got an appointment upstairs to ruin.'
+          else: ['\pf[ROMAN,smug]Roman: All conviction, half a tempo too slow. That''s what I thought—stay behind the barricades.']
         - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -1371,12 +1392,14 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Commander Hollis AND Roman block Strade Works together—side by side against you!'
+        - 'Narration: Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!'
         - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
-        - '\pf[ROMAN,angry]Roman: Never thought I''d stand next to a Mandate officer... but you left me no choice!'
+        - '\pf[ROMAN,angry]Roman: Never thought I''d share a barricade with a Mandate brass-hat...'
+        - '\pf[ROMAN,deadpan]Roman: Congratulations, \PN. You actually managed to make Hollis the reasonable option!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
           then:
-          - 'Narration: You force your way past the barricades into Strade Works.'
+          - '\pf[HOLLIS,angry]Commander Hollis: Tch—barricade''s breached! Alert the Foundry Floor!'
+          - 'Narration: You force your way past both downed teams straight into Strade Works.'
           - var: [RB_CH15_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -1384,15 +1407,20 @@ events:
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
         else:
-        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed.'
-        - '\pf[ROMAN,serious]Roman: Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin''s Crucible core to Cogsworth''s Iron Plate inside.'
-        - '\pf[ROMAN,smug]Roman: Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I''m weighing.'
-        - '\pf[ROMAN,serious]Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here!'
+        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass.'
+        - 'Narration: Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring.'
+        - '\pf[ROMAN,serious]Roman: Look who finally crawled out of Antumbra''s fog. Thought Ysolde''s ghosts might''ve slowed you down.'
+        - 'Roman: Magnus let Dr. Solis bolt Orin''s Crucible core straight onto Cogsworth''s Iron Plate inside.'
+        - '\pf[ROMAN,smug]Roman: Don''t look shocked—Magnus doesn''t love Crownhaven. He just loves furnaces that don''t starve for a century.'
+        - '\pf[ROMAN,neutral]Roman: And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch.'
+        - '\pf[ROMAN,serious]Roman: Before I walk in there and give him my answer, I want one honest metric—not Tessa''s notes or Reid''s guilt.'
+        - 'Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here on the iron!'
         - if: setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)
           then:
           - {script: 'pfm_set(:rb_ch15_beat_roman)'}
-          - '\pf[ROMAN,deadpan]Roman: ...Huh. Fine. You actually mean it.'
-          else: ['\pf[ROMAN,smug]Roman: That''s what I thought. Don''t follow me in.']
+          - '\pf[ROMAN,deadpan]Roman: ...Huh. Not a single wasted turn. Fine—you actually mean every word of it.'
+          - '\pf[ROMAN,smug]Roman: Wait outside the gate, \PN. I''ve got an appointment upstairs to ruin.'
+          else: ['\pf[ROMAN,smug]Roman: All conviction, half a tempo too slow. That''s what I thought—stay behind the barricades.']
         - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -1428,12 +1456,14 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Commander Hollis AND Roman block Strade Works together—side by side against you!'
+        - 'Narration: Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!'
         - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
-        - '\pf[ROMAN,angry]Roman: Never thought I''d stand next to a Mandate officer... but you left me no choice!'
+        - '\pf[ROMAN,angry]Roman: Never thought I''d share a barricade with a Mandate brass-hat...'
+        - '\pf[ROMAN,deadpan]Roman: Congratulations, \PN. You actually managed to make Hollis the reasonable option!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
           then:
-          - 'Narration: You force your way past the barricades into Strade Works.'
+          - '\pf[HOLLIS,angry]Commander Hollis: Tch—barricade''s breached! Alert the Foundry Floor!'
+          - 'Narration: You force your way past both downed teams straight into Strade Works.'
           - var: [RB_CH15_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -1441,15 +1471,20 @@ events:
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
         else:
-        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while Roman steps out from the gantry, arms crossed.'
-        - '\pf[ROMAN,serious]Roman: Look who crawled out of Antumbra. Magnus let Dr. Solis anchor Orin''s Crucible core to Cogsworth''s Iron Plate inside.'
-        - '\pf[ROMAN,smug]Roman: Magnus figures a working Crucible keeps his foundries running for a century. And Orin just made me an offer I''m weighing.'
-        - '\pf[ROMAN,serious]Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here!'
+        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass.'
+        - 'Narration: Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring.'
+        - '\pf[ROMAN,serious]Roman: Look who finally crawled out of Antumbra''s fog. Thought Ysolde''s ghosts might''ve slowed you down.'
+        - 'Roman: Magnus let Dr. Solis bolt Orin''s Crucible core straight onto Cogsworth''s Iron Plate inside.'
+        - '\pf[ROMAN,smug]Roman: Don''t look shocked—Magnus doesn''t love Crownhaven. He just loves furnaces that don''t starve for a century.'
+        - '\pf[ROMAN,neutral]Roman: And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch.'
+        - '\pf[ROMAN,serious]Roman: Before I walk in there and give him my answer, I want one honest metric—not Tessa''s notes or Reid''s guilt.'
+        - 'Roman: Show me what you''re actually fighting for, \PN. No speeches. Full six-on-six right here on the iron!'
         - if: setBattleRule("field", :FACTORY); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 3)
           then:
           - {script: 'pfm_set(:rb_ch15_beat_roman)'}
-          - '\pf[ROMAN,deadpan]Roman: ...Huh. Fine. You actually mean it.'
-          else: ['\pf[ROMAN,smug]Roman: That''s what I thought. Don''t follow me in.']
+          - '\pf[ROMAN,deadpan]Roman: ...Huh. Not a single wasted turn. Fine—you actually mean every word of it.'
+          - '\pf[ROMAN,smug]Roman: Wait outside the gate, \PN. I''ve got an appointment upstairs to ruin.'
+          else: ['\pf[ROMAN,smug]Roman: All conviction, half a tempo too slow. That''s what I thought—stay behind the barricades.']
         - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]

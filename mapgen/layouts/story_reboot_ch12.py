@@ -6,8 +6,8 @@ Every event here is named "RB ..." and only exists on a save with S195 REBOOT_AC
 Steps (V161 RB_CH12_STEP, Cap 70, Ilsa Gym 12):
   0 Lucent Gym 12 (354, Ilsa): badge hook in 053_StoryReboot.rb                                     -> 1
   1 Palace of Glass Veiled Throne (349): StageTableau("pf_stage_ch12_glass_palace"), Orin Unmasked
-    vs Champion Harlan & Zygarde 50%, WARNING confirmation box, :ch12_ruin_ponr (:canon / :ruin),
-    END OF ACT III card                                                                             -> 2 (V101=4, V102=13)
+    vs Champion Harlan & Zygarde 50%, WARNING confirmation box, :ch12_ruin_ponr (:canon / :ruin /
+    choice game over :GO_RB_ORIN_COMPACT), END OF ACT III card                                      -> 2 (V101=4, V102=13)
 
     python3 -I layouts/story_reboot_ch12.py && python3 -I build.py 340 349 --no-preview
 """
@@ -31,7 +31,10 @@ CH12 = {'var': ['STORY_CHAPTER', 12]}
 # ---- 340: Lucent — Ilsa Post-Gym Directive to Palace of Glass ------------------------------------------------------
 def lucent():
     note = [
-        P('ILSA', 'serious', "Hurry to the Palace of Glass, \\PN. Champion Harlan arrived ten minutes ago—and Director Orin walked right behind him without an escort."),
+        P('ILSA', 'serious', "Do not linger in the courtyard, \\PN. The glass bells of Lucent have been humming out of key for an hour."),
+        P('ILSA', 'neutral', "Champion Harlan crossed the Gate of Veils ten minutes ago—with Zygarde's emerald light trailing his heels."),
+        P('ILSA', 'serious', "And Director Orin Vey walked right behind him... without a single escort, clerk, or guard."),
+        N('Ilsa', "When two old colleagues who held the same sky for twelve years meet alone, someone is about to break the glass. Go!"),
     ]
     return [
         ev('RB Ilsa (Palace Cue)', (34, 18),
@@ -45,34 +48,53 @@ def lucent():
 def veiled_throne():
     canon_branch = [
         S('pf_choose(:ch12_ruin_ponr, :canon)'),
-        P('ORIN', 'neutral', "Still choosing people over arithmetic, \\PN? Keep running south to Ossaria. The Crucible finishes either way."),
+        SE('Cries/ZYGARDE'), {'wait': 12},
+        P('HARLAN', 'shocked', "Whoa—\\PN! You stepped straight under that falling mirror arch—!"),
+        P('ORIN', 'neutral', "Still choosing one battered man over the arithmetic of a whole continent, \\PN?"),
+        P('ORIN', 'serious', "I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way."),
         MV('RB Orin (Throne)', ['up', 'up', {'opacity': 0}]),
-        P('HARLAN', 'serious', "You saved Zygarde's core, kid..."),
-        N('Champion Harlan', "Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!"),
+        P('HARLAN', 'sad', "...Hah. You saved Zygarde's core, kid. If that dampener had finished its cycle, it would've stayed split."),
+        P('HARLAN', 'serious', "Orin's got the Mind Plate now—and once he carries it south, his Crucible moves into endgame."),
+        N('Champion Harlan', "Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!"),
         S('pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'),
     ]
     ruin_branch = [
         S('pf_choose(:ch12_ruin_ponr, :ruin)'),
         S('Prismfall.start_ruin_route(true)'),
-        P('HARLAN', 'shocked', "\\PN—?! What are you DOING?! That resonance will tear Velmora apart!"),
-        P('ORIN', 'shocked', "...No. You're not trying to save them OR rebuild the Jewel. You want the throne for yourself!"),
-        P('MILA', 'panic', "\\PN—stop! Drop the Plate—that's NOT you!"),
+        SE('Anim/Psychic'), {'wait': 14},
+        P('HARLAN', 'shocked', "\\PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!"),
+        P('ORIN', 'shocked', "...No. That isn't mercy, and it isn't order. You don't want to save them OR rebuild the Jewel."),
+        P('ORIN', 'angry', "You're shattering both of our hands... because you want the throne for yourself!"),
+        P('MILA', 'panic', "\\PN—STOP! Look at me—drop the Plate! That's NOT the trainer I walked out of Frostwick with!"),
+        P('HARLAN', 'angry', "...Hear me, \\PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on."),
         S('pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'),
+    ]
+    orin_compact_go = [
+        P('HARLAN', 'shocked', "...\\PN? No—stand up! Twelve badges of storm and snow, and you're laying your belt at his feet?!"),
+        P('HARLAN', 'sad', "I thought you were the one who wouldn't trade Velmora's voice for a quiet cage..."),
+        P('ORIN', 'happy', "A remarkably wise surrender, \\PN. Few challengers recognize the shape of history before it crushes them."),
+        P('ORIN', 'neutral', "Rise. Seal Zygarde's cells in brass—the Mandate holds, and Act Four will never need to dawn."),
+        S('Prismfall.game_over(:GO_RB_ORIN_COMPACT)'),
     ]
 
     climax = [IF('$game_variables[161] == 1', [
         S('Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'),
-        P('HARLAN', 'angry', "That's enough, Orin! Twelve years we held the balance without stripping a single town bare!"),
-        P('ORIN', 'neutral', "Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care."),
-        P('ORIN', 'serious', "I didn't come to argue. I came for the Mind Plate."),
+        P('HARLAN', 'angry', "That's enough, Orin! Twelve years we held the balance together without stripping a single town bare!"),
+        P('ORIN', 'neutral', "You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that's why I came alone."),
+        P('ORIN', 'serious', "Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care."),
+        P('HARLAN', 'serious', "So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!"),
+        P('ORIN', 'neutral', "A cage keeps people breathing until spring. Pride won't warm a drowned harbour, old friend."),
+        P('ORIN', 'serious', "I didn't walk up these glass stairs to win an argument. I came for the Mind Plate."),
         SE('Anim/HyperBeam'), {'wait': 20},
-        P('HARLAN', 'shocked', "Zygarde—! No, its cells are splitting—!"),
-        P('ORIN', 'neutral', "Even the Guardian of Order answers to the full Jewel. Step aside, old friend."),
+        SE('Cries/ZYGARDE'), {'wait': 12},
+        P('HARLAN', 'shocked', "Zygarde—! No, that dampener's tearing its cells apart—hold together!!"),
+        P('ORIN', 'neutral', "Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don't make me break you too."),
         S('Prismfall::StageTableau.hide'),
         'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director Orin against you across Acts IV–V!',
         CH(["Pull Champion Harlan clear and retreat",
-            "Shatter both barriers and SEIZE the Mind Plate"],
-           [canon_branch, ruin_branch], cancel=0),
+            "Shatter both barriers and SEIZE the Mind Plate",
+            "Lower your Poké Balls and kneel to Orin's Mandate"],
+           [canon_branch, ruin_branch, orin_compact_go], cancel=0),
         SETV(2),
         {'var': ['STORY_ACT', 4]},
         {'var': ['STORY_CHAPTER', 13]},

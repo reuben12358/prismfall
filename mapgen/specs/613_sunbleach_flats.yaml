@@ -242,19 +242,31 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
+      - {se: Cries/WEAVILE}
       - {script: 'pfm_face("RB Roman", :player) rescue nil'}
-      - '\pf[ROMAN,smug]Roman: Took you long enough. Your red-scarf friend beat you here by twelve hours.'
-      - '\pf[ROMAN,deadpan]Roman: Walked into my six-on-six swinging like Lumen never happened. Didn''t take down two of mine.'
-      - 'Roman: He didn''t even heal before bolting south toward the canyon road.'
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
       - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
       - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
-        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Good. At least one person from Ferrow''s boat belongs
-            on this circuit.', 'Roman: Duneholt''s ahead. Tell Sahar the canyons are humming—her caravans are already rattled.']
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
         else:
         - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
-        - 'Roman: Heal up in Duneholt, sharpen your team, and earn Badge Five. Next time I won''t stop early.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
         - {se: Heal}
         - {heal: true}
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
       - move:
           who: RB Roman
           route:
@@ -308,19 +320,31 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
+      - {se: Cries/WEAVILE}
       - {script: 'pfm_face("RB Roman", :player) rescue nil'}
-      - '\pf[ROMAN,smug]Roman: Took you long enough. Your red-scarf friend beat you here by twelve hours.'
-      - '\pf[ROMAN,deadpan]Roman: Walked into my six-on-six swinging like Lumen never happened. Didn''t take down two of mine.'
-      - 'Roman: He didn''t even heal before bolting south toward the canyon road.'
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
       - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
       - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
-        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Good. At least one person from Ferrow''s boat belongs
-            on this circuit.', 'Roman: Duneholt''s ahead. Tell Sahar the canyons are humming—her caravans are already rattled.']
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
         else:
         - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
-        - 'Roman: Heal up in Duneholt, sharpen your team, and earn Badge Five. Next time I won''t stop early.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
         - {se: Heal}
         - {heal: true}
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
       - move:
           who: RB Roman
           route:
@@ -354,19 +378,31 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
+      - {se: Cries/WEAVILE}
       - {script: 'pfm_face("RB Roman", :player) rescue nil'}
-      - '\pf[ROMAN,smug]Roman: Took you long enough. Your red-scarf friend beat you here by twelve hours.'
-      - '\pf[ROMAN,deadpan]Roman: Walked into my six-on-six swinging like Lumen never happened. Didn''t take down two of mine.'
-      - 'Roman: He didn''t even heal before bolting south toward the canyon road.'
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
       - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
       - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
-        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Good. At least one person from Ferrow''s boat belongs
-            on this circuit.', 'Roman: Duneholt''s ahead. Tell Sahar the canyons are humming—her caravans are already rattled.']
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
         else:
         - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
-        - 'Roman: Heal up in Duneholt, sharpen your team, and earn Badge Five. Next time I won''t stop early.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
         - {se: Heal}
         - {heal: true}
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
       - move:
           who: RB Roman
           route:
@@ -400,19 +436,31 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
+      - {se: Cries/WEAVILE}
       - {script: 'pfm_face("RB Roman", :player) rescue nil'}
-      - '\pf[ROMAN,smug]Roman: Took you long enough. Your red-scarf friend beat you here by twelve hours.'
-      - '\pf[ROMAN,deadpan]Roman: Walked into my six-on-six swinging like Lumen never happened. Didn''t take down two of mine.'
-      - 'Roman: He didn''t even heal before bolting south toward the canyon road.'
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
       - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
       - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
-        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Good. At least one person from Ferrow''s boat belongs
-            on this circuit.', 'Roman: Duneholt''s ahead. Tell Sahar the canyons are humming—her caravans are already rattled.']
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
         else:
         - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
-        - 'Roman: Heal up in Duneholt, sharpen your team, and earn Badge Five. Next time I won''t stop early.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
         - {se: Heal}
         - {heal: true}
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
       - move:
           who: RB Roman
           route:
@@ -446,19 +494,31 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
+      - {se: Cries/WEAVILE}
       - {script: 'pfm_face("RB Roman", :player) rescue nil'}
-      - '\pf[ROMAN,smug]Roman: Took you long enough. Your red-scarf friend beat you here by twelve hours.'
-      - '\pf[ROMAN,deadpan]Roman: Walked into my six-on-six swinging like Lumen never happened. Didn''t take down two of mine.'
-      - 'Roman: He didn''t even heal before bolting south toward the canyon road.'
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
       - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
       - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
-        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Good. At least one person from Ferrow''s boat belongs
-            on this circuit.', 'Roman: Duneholt''s ahead. Tell Sahar the canyons are humming—her caravans are already rattled.']
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
         else:
         - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
-        - 'Roman: Heal up in Duneholt, sharpen your team, and earn Badge Five. Next time I won''t stop early.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
         - {se: Heal}
         - {heal: true}
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
       - move:
           who: RB Roman
           route:
@@ -492,19 +552,31 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
+      - {se: Cries/WEAVILE}
       - {script: 'pfm_face("RB Roman", :player) rescue nil'}
-      - '\pf[ROMAN,smug]Roman: Took you long enough. Your red-scarf friend beat you here by twelve hours.'
-      - '\pf[ROMAN,deadpan]Roman: Walked into my six-on-six swinging like Lumen never happened. Didn''t take down two of mine.'
-      - 'Roman: He didn''t even heal before bolting south toward the canyon road.'
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
       - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
       - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
-        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Good. At least one person from Ferrow''s boat belongs
-            on this circuit.', 'Roman: Duneholt''s ahead. Tell Sahar the canyons are humming—her caravans are already rattled.']
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
         else:
         - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
-        - 'Roman: Heal up in Duneholt, sharpen your team, and earn Badge Five. Next time I won''t stop early.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
         - {se: Heal}
         - {heal: true}
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
       - move:
           who: RB Roman
           route:
@@ -536,7 +608,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/DROWZEE}
-    - A Drowzee dozes in the temple court, snout twitching as if it smells a good dream nearby.
+    - A Drowzee sways in the heat-haze of the flats, fingers twitching as if reeling in a daydream.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_FLATS_DROWZEE))'

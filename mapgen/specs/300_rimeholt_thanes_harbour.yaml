@@ -1917,17 +1917,17 @@ events:
   pages:
   - commands:
     - if: pfm?(:rb_octave4_done)
-      then: ['Octave Singer (Tide): Your Water Stone is banked with our sixth voice. Sail safe, challenger!']
+      then: ['Octave Singer (Tide): Your Water Stone is banked with our sixth voice. Sail clear of the pack ice, challenger!']
       else:
-      - 'Octave Singer (Tide): Cold rain sharpens the current. Test your squad against my Vaporeon?'
+      - 'Octave Singer (Tide): Cold rain sharpens the current and exposes stiff footwork. Care to test your squad against my Vaporeon?'
       - choices: [Accept the Tide test., Maybe later.]
         branches:
         - - if: Prismfall::Reboot.wild_pair([[:VAPOREON, 62, 0]], :WATER_SURFACE)
             then:
-            - 'Octave Singer (Tide): Fluid timing! I''ve banked a Water Stone for the Octave''s gift Eevee.'
+            - 'Octave Singer (Tide): Fluid timing! You rode every swell cleanly—I''ve banked a Water Stone for the Octave''s Eevee.'
             - {script: 'Prismfall::Reboot.octave_bank(4, :WATERSTONE)'}
             - {script: 'pfm_set(:rb_octave4_done)'}
-            else: ['Octave Singer (Tide): The swell caught you off balance—warm up and try again.']
+            else: ['Octave Singer (Tide): The swell caught you off balance—warm your gloves by the hearth and try again.']
         - []
         cancel: 1
     trigger: action

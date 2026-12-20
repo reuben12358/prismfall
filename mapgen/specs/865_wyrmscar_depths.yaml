@@ -194,25 +194,39 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
-        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
-          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
+          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
+          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
         else:
+        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
+        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
           - var: [RB_CH18_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -245,25 +259,39 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
-        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
-          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
+          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
+          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
         else:
+        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
+        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
           - var: [RB_CH18_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -297,25 +325,39 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
-        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
-          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
+          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
+          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
         else:
+        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
+        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
           - var: [RB_CH18_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -349,25 +391,39 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
-        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
-          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
+          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
+          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
         else:
+        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
+        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
           - var: [RB_CH18_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -401,25 +457,39 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
-        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
-          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
+          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
+          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
         else:
+        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
+        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
           - var: [RB_CH18_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -453,25 +523,39 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
-        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
-          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
+          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
+          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
         else:
+        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
+        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
           - var: [RB_CH18_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
@@ -505,25 +589,39 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in grim silence.'
-        - 'Narration: The canyon ignites around her, and she is forced back from the altar.'
+        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its golden fire turned on you!'
+        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: You claim the final Draco Plate and turn your back on the burning Glass Dunes below.'
-          - 'Narration: All seventeen Plates. The Pilgrim Pass is open.'
+          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
+          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
+          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
         else:
+        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
+        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - {se: Anim/HyperBeam}
+        - {wait: 10}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing indigo-gold Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
+        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
+        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram bows its radiant crest, letting you and Sigrun climb aboard for the flight south to Ossaria''s war-front.'
+          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
           - var: [RB_CH18_STEP, 2]
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}

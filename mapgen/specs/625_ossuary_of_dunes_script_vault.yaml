@@ -131,20 +131,28 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
-      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
-      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
-      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
+      - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
+      - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
+      - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
+      - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
       - move:
           who: RB Dr. Solis (Vault)
           route:
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
-      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
+      - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
+      - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
       - var: [RB_CH5_STEP, 4]
       - var: [STORY_CHAPTER, 6]
     trigger: action
@@ -168,20 +176,28 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
-      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
-      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
-      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
+      - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
+      - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
+      - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
+      - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
       - move:
           who: RB Dr. Solis (Vault)
           route:
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
-      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
+      - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
+      - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
       - var: [RB_CH5_STEP, 4]
       - var: [STORY_CHAPTER, 6]
     trigger: action
@@ -206,20 +222,28 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
-      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
-      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
-      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
+      - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
+      - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
+      - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
+      - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
       - move:
           who: RB Dr. Solis (Vault)
           route:
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
-      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
+      - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
+      - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
       - var: [RB_CH5_STEP, 4]
       - var: [STORY_CHAPTER, 6]
     trigger: touch
@@ -245,20 +269,28 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
-      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
-      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
-      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
+      - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
+      - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
+      - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
+      - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
       - move:
           who: RB Dr. Solis (Vault)
           route:
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
-      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
+      - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
+      - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
       - var: [RB_CH5_STEP, 4]
       - var: [STORY_CHAPTER, 6]
     trigger: touch
@@ -284,20 +316,28 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
-      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
-      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
-      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
+      - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
+      - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
+      - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
+      - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
       - move:
           who: RB Dr. Solis (Vault)
           route:
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
-      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
+      - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
+      - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
       - var: [RB_CH5_STEP, 4]
       - var: [STORY_CHAPTER, 6]
     trigger: touch
@@ -323,20 +363,28 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
-      - '\pf[TESSA,angry]Tessa: Got you! Six-month-old Directorate survey seals—you''ve been mapping every buried Plate in Velmora!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Correct. Because Velmora''s seventeen buried Plates are fracturing faster than any Warden admits.'
-      - 'Dr. Solis: Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade.'
-      - '\pf[SOLIS,serious]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures. Even if the Wardens hate us.'
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven kingdoms and call it rescue!'
-      - '\pf[SOLIS,neutral]Dr. Solis: Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there.'
+      - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
+      - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
+      - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
+      - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
+      - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
       - move:
           who: RB Dr. Solis (Vault)
           route:
           - {opacity: 0}
           wait: true
-      - '\pf[TESSA,serious]Tessa: She left her survey folio behind—wait, no, she WANTED us to read the coordinates.'
-      - 'Tessa: \PN, Juno''s sampling soil on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
+      - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
+      - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
+      - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
       - var: [RB_CH5_STEP, 4]
       - var: [STORY_CHAPTER, 6]
     trigger: touch

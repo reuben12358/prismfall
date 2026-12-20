@@ -445,17 +445,19 @@ events:
     move: fixed
   - commands:
     - if: pfm?(:rb_octave8_done)
-      then: ['Octave Singer (Ribbon): All eight voices sung. When the Festival''s over, Crownhaven will want to hear the whole Octave at once.']
+      then: ['Octave Singer (Ribbon): All eight voices sung cleanly across Velmora.', 'Octave Singer (Ribbon): When the Festival''s over, Crownhaven will want to
+          hear the whole Octave at once.']
       else:
-      - 'Octave Singer (Ribbon): The last voice of the Octave is the gentlest—and the hardest to keep time with. Will you dance with my Sylveon?'
+      - 'Octave Singer (Ribbon): The eighth voice of the Octave is the gentlest—and the hardest to keep time with.'
+      - 'Octave Singer (Ribbon): Every ribbon answers a heartbeat. Will you dance the final measure with my Sylveon?'
       - choices: [Accept the Ribbon test., Not yet.]
         branches:
         - - if: Prismfall::Reboot.wild_pair([[:SYLVEON, 86, 0]], :FAIRY_TALE)
             then:
-            - 'Octave Singer (Ribbon): A flawless final tempo! That''s all eight Kingdom Octaves complete.'
-            - 'Octave Singer (Ribbon): Remember this song. After the Festival, the Crownhaven Gauntlet will open for those who sang it all.'
+            - 'Octave Singer (Ribbon): A flawless final tempo! Not a single note dropped across all eight kingdoms.'
+            - 'Octave Singer (Ribbon): Hold that song close. After the Festival, the Crownhaven Gauntlet will open for you.'
             - {script: 'pfm_set(:rb_octave8_done)'}
-            else: ['Octave Singer (Ribbon): The ribbons slipped this time. Breathe, and try again.']
+            else: ['Octave Singer (Ribbon): The ribbons slipped this time. Catch your breath under the trees and try again.']
         - []
         cancel: 1
     trigger: action
@@ -473,7 +475,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/URSALUNA}
-    - An Ursaluna sits at the foot of the stair, sniffing the peat. It turns its scarred head toward you.
+    - An Ursaluna looms at the peat stair, clay-armoured shoulders rising as its moon-scarred brow locks onto you.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_GLOAMWOOD_URSALUNA))'

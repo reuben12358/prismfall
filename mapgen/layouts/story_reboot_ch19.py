@@ -49,30 +49,38 @@ def fight(call, field='PRISM_ARENA'):
 # ---- 893: The Coronation Road — Hollis's final honorable stand / the Last Alliance of Wardens ------------------------
 def coronation_road():
     canon = [
-        N('Narration', "Commander Hollis stands alone in full formal coat before the Eighteen Gates Arch—no Mandate troopers behind him."),
-        P('HOLLIS', 'neutral', "Alone this time, \\PN. No emergency charter. No troops. Just one soldier keeping a promise to his Director."),
+        N('Narration', "Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him."),
+        P('HOLLIS', 'neutral', "Alone this time, \\PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director."),
+        P('HOLLIS', 'serious', "Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit."),
         P('HOLLIS', 'serious', "Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own."),
-        P('HOLLIS', 'serious', "Beat me here—then go win the Festival so every kingdom sees you earned the right to speak!"),
+        P('HOLLIS', 'neutral', "I won't hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here."),
+        P('HOLLIS', 'serious', "Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!"),
         IF(fight(':COMMANDER_HOLLIS, "Hollis", 3', 'MOUNTAIN'), [
-            P('HOLLIS', 'deadpan', "...Clean victory. Not a single wasted turn."),
-            N('Narration', "Hollis steps cleanly aside and gives a sharp, genuine salute."),
-            P('HOLLIS', 'happy', "The Eighteen Gates are open, Challenger. Win the Festival—and prove us wrong."),
+            P('HOLLIS', 'deadpan', "...Clean victory. Not a single wasted turn, and not one move thrown out of anger."),
+            N('Narration', "Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute."),
+            P('HOLLIS', 'happy', "The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong."),
             SETV(1),
         ]),
     ]
     ruin = [
         IF('!pfm?(:rb_ch19_ruin_tag_done)', [
-            N('Narration', "Standing shoulder-to-shoulder beneath the Eighteen Gates Arch are three people who never agreed on anything until you: Commander Hollis, Captain Astrid, and Warden Juno."),
-            P('HOLLIS', 'serious', "I spent ten years fighting Isenmar's shields—and today I'm honored to stand beside Captain Astrid against you, \\PN."),
-            P('ASTRID', 'angry', "You stole seventeen kingdoms' lifeblood and didn't even blink at the refugees on the dunes!"),
-            P('JUNO', 'sad', "...Please, \\PN. For the kid who stepped off the ferry in Ferrow's Landing—stop right here!"),
-            IF(fight(':COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2', 'MOUNTAIN'),
-               [S('pfm_set(:rb_ch19_ruin_tag_done)'), S('$player.heal_party')]),
+            N('Narration', "Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:"),
+            N('Narration', "Commander Hollis, Captain Astrid, and Warden Juno."),
+            P('HOLLIS', 'serious', "I spent ten years fighting Isenmar's shields—and today I'm proud to stand beside Captain Astrid against you."),
+            P('ASTRID', 'angry', "You stole seventeen kingdoms' lifeblood and didn't even blink at the refugees burning on the dunes!"),
+            P('JUNO', 'sad', "...Please, \\PN. For the kid who stepped off Edda's ferry in Ferrow's Landing—stop right here!"),
+            IF(fight(':COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2', 'MOUNTAIN'), [
+                S('pfm_set(:rb_ch19_ruin_tag_done)'),
+                P('ASTRID', 'sad', "...Hold the arch, Juno... don't let them pass..."),
+                S('$player.heal_party'),
+            ]),
         ]),
         IF('pfm?(:rb_ch19_ruin_tag_done)', [
+            P('JUNO', 'angry', "You broke every road we walked together. If nobody else can stop you—then I have to try!"),
             IF(fight(':RIVAL_JUNO, "Juno", 8', 'MOUNTAIN'), [
+                P('JUNO', 'sad', "...I'm sorry, Velmora..."),
                 P('HOLLIS', 'deadpan', "...Gods help Crownhaven."),
-                N('Narration', "You step through the Eighteen Gates alone."),
+                N('Narration', "No horn sounds. You step through the Eighteen Gates alone."),
                 SETV(1),
             ]),
         ]),
@@ -89,18 +97,22 @@ def coronation_road():
 # ---- 495: Processional Plaza — Harlan's eve bench (Canon) / Harlan & Zygarde Complete on the Basilica steps (Ruin) --
 def processional_plaza():
     ruin = [IF(RUIN + ' && $game_variables[168] == 1', [
-        N('Narration', "No Festival. No cheering crowd. Champion Harlan stands alone at the top of the marble steps."),
-        P('HARLAN', 'angry', "I saved your life on my watch in Lumen, kid—and watched you throw every friend you had into the fire for power!"),
+        N('Narration', "No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps."),
+        N('Narration', "Behind him, Zygarde Complete Forme towers in silent emerald fire against the eclipse sky."),
+        P('HARLAN', 'angry', "I pulled you clear in Lumen, kid—and watched you throw every friend you had into the fire for power!"),
+        P('HARLAN', 'sad', "Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar."),
         P('HARLAN', 'serious', "Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!"),
         IF(fight(':CHAMPION_HARLAN, "Harlan", 2'), [
-            P('HARLAN', 'sad', "...Zygarde... forgive me..."),
-            N('Narration', "The Grand Portal swings open onto the silent, empty Prism Arena."),
+            P('HARLAN', 'sad', "...Zygarde... forgive me... I couldn't hold the door..."),
+            N('Narration', "The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena."),
         ] + TO_CHAPTER_20),
     ])]
     eve = [IF('!' + RUIN, [
-        N('Narration', "Champion Harlan sits on the plaza bench, Zygarde's small cell form curled quietly at his boots."),
-        P('HARLAN', 'happy', "Opening Day tomorrow. Twelve years, and I still can't sleep the night before."),
-        P('HARLAN', 'serious', "Whatever happens on that floor, \\PN—you already walked the road the right way."),
+        N('Narration', "Champion Harlan sits on the lantern-lit bench, Zygarde's small emerald form curled quietly at his boots."),
+        P('HARLAN', 'happy', "Opening Day tomorrow. Twelve years wearing this coat, and I still can't sleep the night before."),
+        P('HARLAN', 'neutral', "Remember backstage in Lumen, \\PN? Four badges on your clip, ground humming under the city."),
+        P('HARLAN', 'happy', "I hoped you'd make it to this plaza. Didn't expect you to bring half the continent's hope with you."),
+        P('HARLAN', 'serious', "Whatever happens when that bell rings tomorrow—you already walked the road the right way."),
     ], ruin)]
     t = strips('RB Basilica steps (Ruin)', [(x, 17) for x in (23, 24, 25, 26)], AT(1), ruin)
     for e in t:
@@ -117,58 +129,100 @@ def festival():
             {'transfer': {'map': 491, 'x': 12, 'y': 17, 'dir': 'up'}}] + FADEIN
 
     r16 = [
-        N('Narration', "ROUND OF SIXTEEN. The Prism Arena's stands roar as your opponent steps onto the far ring."),
+        N('Narration', "ROUND OF SIXTEEN! Sunlight floods the Prism Arena as seven kingdoms' banners roar in the rafters."),
         IF('Prismfall::Tallies.outer_autonomy < 3', [
-            P('JUNO', 'happy', "From Windfall Row all the way to Crownhaven's spotlights! Don't hold back a single move, \\PN!"),
-            IF(fight(':RIVAL_JUNO, "Juno", 95'), next_round(2)),
+            N('Stadium Announcer', "Entering the south ring—Verdance's own Warden, JUNO HALE!"),
+            P('JUNO', 'happy', "From Windfall Row's mossy paths all the way to Crownhaven's spotlights! Look at us, \\PN!"),
+            P('JUNO', 'serious', "Whole orchard's watching on the crystal screens—so don't hold back a single move!"),
+            IF(fight(':RIVAL_JUNO, "Juno", 95'), [
+                P('JUNO', 'happy', "Ha! What a rush! Keep climbing, \\PN—I'll be screaming from the front row!"),
+            ] + next_round(2)),
         ], [
+            N('Stadium Announcer', "Entering the south ring under the Northern Charter—CAPTAIN ASTRID of Isenmar!"),
             P('ASTRID', 'happy', "If the outer kingdoms are writing the new charter, let's test the champion who'll sign it!"),
-            IF(fight(':CAPTAIN_ASTRID, "Astrid", 1'), next_round(2)),
+            P('ASTRID', 'serious', "No truce flags on this floor, \\PN! Show Crownhaven what survived the Glass Dunes!"),
+            IF(fight(':CAPTAIN_ASTRID, "Astrid", 1'), [
+                P('ASTRID', 'happy', "Ha! Good steel! Carry our banner all the way to Harlan's dais!"),
+            ] + next_round(2)),
         ]),
     ]
     qf = [
-        N('Narration', "QUARTERFINALS."),
+        N('Narration', "QUARTERFINALS! The stadium floor thrums as the prism spotlights snap onto the center ring."),
         IF('Prismfall::Tallies.tessa_splits?', [
-            P('TESSA', 'serious', "You broke my trust on that bridge, \\PN—so I'm not stepping aside for your happy ending. Show me who you really are!"),
-            IF(fight(':RIVAL_TESSA, "Tessa", 95'), next_round(3)),
+            N('Stadium Announcer', "From Ferrow's Landing and the Outer Resistance—challenger TESSA!"),
+            P('TESSA', 'serious', "You broke my trust on that bridge, \\PN—so I'm not stepping aside for your tidy happy ending."),
+            P('TESSA', 'angry', "We started on the same salt road. Now prove your conviction can beat mine face-to-face!"),
+            IF(fight(':RIVAL_TESSA, "Tessa", 95'), [
+                P('TESSA', 'neutral', "...Alright. You didn't flinch once."),
+                P('TESSA', 'serious', "We're still not even—but don't you dare waste that win before you reach Harlan."),
+            ] + next_round(3)),
         ], [
-            IF('pf_chose?(:ch10_mila_split, :stop_solis)',
-               [P('MILA', 'sad', "Orin's airships rebuilt Gran's roof while my town froze, \\PN... I HAVE to know if your way is stronger!")],
-               [P('MILA', 'happy', "Frostwick's whole sled-crew is yelling from the upper stands! Let's give 'em a storm to remember!")]),
-            IF(fight(':RIVAL_MILA, "Mila", 95'), next_round(3)),
+            N('Stadium Announcer', "From Frostwick's snow-tracks—challenger MILA!"),
+            IF('pf_chose?(:ch10_mila_split, :stop_solis)', [
+                P('MILA', 'sad', "Orin's airships rebuilt Gran's roof while my town froze, \\PN... I can't just forget that."),
+                P('MILA', 'serious', "I HAVE to know—right here in front of everyone—if your Open Sky is strong enough to hold!"),
+                IF(fight(':RIVAL_MILA, "Mila", 95'), [
+                    P('MILA', 'sad', "...Okay. Okay, I felt it in every turn you played."),
+                    P('MILA', 'happy', "Go show Crownhaven what we're made of, \\PN. Frostwick's behind you!"),
+                ] + next_round(3)),
+            ], [
+                P('MILA', 'happy', "Hear that racket in the upper stands?! Frostwick's whole sled-crew brought cowbells!"),
+                P('MILA', 'serious', "We survived a blizzard, a flood, and an airship raid—now let's give 'em a storm to remember!"),
+                IF(fight(':RIVAL_MILA, "Mila", 95'), [
+                    P('MILA', 'happy', "WHOA—what a match! Go take the whole trophy, \\PN—drinks are on Frostwick!"),
+                ] + next_round(3)),
+            ]),
         ]),
     ]
     semi = [
-        N('Narration', "SEMIFINALS."),
+        N('Narration', "SEMIFINALS! The crowd hushes to a razor edge as your oldest rival steps out of the tunnel."),
         IF('pf_chose?(:ch15_roman_deal, :clean)', [
-            P('ROMAN', 'smug', "Told Orin I didn't need him clearing you out of my bracket. Eighteen badges—no excuses, \\PN. Let's settle this!"),
+            N('Stadium Announcer', "Undefeated across eighteen Gyms—challenger ROMAN!"),
+            P('ROMAN', 'smug', "Told Orin I didn't need him clearing you out of my bracket. Rigged crowns are for amateurs."),
+            P('ROMAN', 'serious', "Remember Lumen's morning after? I told you not to bring speeches—bring six real Pokémon."),
+            P('ROMAN', 'smug', "Eighteen badges. Zero excuses, \\PN. Let's settle this!"),
             IF(fight(':RIVAL_ROMAN, "Roman", 95'), [
-                N('Narration', "Roman pauses at the tunnel arch and gives one quiet nod of pure respect."),
-                P('ROMAN', 'serious', "...Clean match. Don't embarrass yourself against Harlan."),
+                N('Narration', "Roman recalls his ace without a word, pauses at the tunnel arch, and glances back once."),
+                N('Narration', "He gives a single quiet nod of pure, unvarnished respect."),
+                P('ROMAN', 'serious', "...Clean match. Six real Pokémon. Don't embarrass yourself against Harlan."),
             ] + next_round(4)),
         ], [
-            IF('pfm?(:sq_mina_lucky_charm)',
-               [P('REID', 'happy', "Mina really gave you her spare charm? ...Alright. Then let's settle this like ferried rookies.")]),
+            N('Stadium Announcer', "From Ferrow's Landing—challenger REID!"),
+            IF('pfm?(:sq_mina_lucky_charm)', [
+                N('Narration', "Reid catches sight of Mina's spare lucky charm clipped to your bag. His shoulders soften."),
+                P('REID', 'happy', "Mina really gave you her spare charm? ...Alright. Then let's settle this like ferried rookies."),
+            ]),
             IF('pf_chose?(:ch8_reids_bridge, :turn_in)', [
-                P('REID', 'serious', "Eighteen badges solo. Didn't need your pity on the bridge, don't need it now. Fight me!"),
+                P('REID', 'serious', "Eighteen badges solo. Every bruise since the Ore-Bridge, carried on my own back."),
+                P('REID', 'angry', "Didn't need your pity on that bridge, and I don't need it under these lights. Fight me!"),
                 IF(fight(':RIVAL_REID, "Reid", 95'), [
-                    N('Narration', "Reid finally exhales a tiny, genuine smile for the first time since Act II."),
-                    P('REID', 'happy', "...Heh. Still half a step faster than me. Go beat Harlan, \\PN."),
+                    N('Narration', "Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II."),
+                    P('REID', 'happy', "...Heh. Still half a step faster than me."),
+                    P('REID', 'serious', "Don't waste it, \\PN. Go beat Harlan—for both of us."),
                 ] + next_round(4)),
             ], [
-                P('REID', 'happy', "Same pier, same two rookies—except now all seven kingdoms are watching! Full power, \\PN!"),
-                IF(fight(':RIVAL_REID, "Reid", 95'), next_round(4)),
+                P('REID', 'happy', "Same two rookies from Ferrow's pier—except now all seven kingdoms are on their feet!"),
+                P('REID', 'happy', "Mina's up in row three holding a sign she painted at two in the morning. Full power, \\PN!"),
+                IF(fight(':RIVAL_REID, "Reid", 95'), [
+                    P('REID', 'happy', "Best battle of my life! Go take that crown—and save me the first rematch!"),
+                ] + next_round(4)),
             ]),
         ]),
     ]
     final = [
-        N('Narration', "GRAND FINAL. Champion Harlan steps onto the sunlit dais as his Zygarde surges into its full emerald Complete Forme!"),
-        P('HARLAN', 'happy', "Twelve years I held this floor waiting for a challenger who saw past the crown."),
-        P('HARLAN', 'serious', "Orin is waiting under this arena the second this bell rings. Prove to every soul in Velmora that the Open Sky is strong enough to stand!"),
+        N('Narration', "GRAND FINAL! The entire Prism Arena rises in a thunderous wave as Champion Harlan steps onto the dais."),
+        SE('Cries/ZYGARDE'), {'wait': 12},
+        N('Narration', "Beside him, Zygarde surges in blazing emerald light into its full Complete Forme!"),
+        P('HARLAN', 'happy', "Twelve years I held this floor waiting for a challenger who looked past the crown."),
+        P('HARLAN', 'neutral', "Every road you walked—Saltmere, Frostwick, Underveil, the Glass Dunes—brought the whole region into these stands."),
+        P('HARLAN', 'serious', "Orin is waiting directly beneath this floor the second the final bell rings."),
+        P('HARLAN', 'serious', "Prove to every soul in Velmora that the Open Sky is strong enough to stand!"),
         IF(fight(':CHAMPION_HARLAN, "Harlan", 1'), [
-            P('HARLAN', 'happy', "...Magnificent! Velmora has a new Champion—"),
+            P('HARLAN', 'happy', "...Magnificent! Every single turn earned cleanly!"),
+            P('HARLAN', 'happy', "Crownhaven, rise to your feet! Velmora has a new Champion—"),
             SE('Earth4'), {'wait': 6},
-            N('Narration', "A blinding fracture splits the Altar Stage floor! Crimson sirens blare as Dr. Solis triggers the Crucible vault beneath the Prism Arena!"),
+            N('Narration', "A blinding fracture splits the Altar Stage floor right beneath your boots!"),
+            N('Narration', "Crimson sirens wail across the prism dome as Dr. Solis triggers the Crucible vault below!"),
             S('$player.heal_party'),
         ] + TO_CHAPTER_20),
     ]
@@ -183,7 +237,7 @@ def festival():
         e['pages'].append(page([], cond=AT(5), through=True))
     return [
         ev('RB Harlan (Festival dais)', (12, 13), page([]),
-           page([P('HARLAN', 'happy', "I'll be waiting at the end of the bracket, \\PN.")], 'HARLAN', 'down', cond=AT(1)),
+           page([P('HARLAN', 'happy', "I'll be waiting at the end of the bracket, \\PN. Give Crownhaven a show.")], 'HARLAN', 'down', cond=AT(1)),
            page(HIDE, cond=AT(5))),
     ] + t
 

@@ -132,20 +132,29 @@ events:
     - if: $game_variables[161] == 1
       then:
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'}
-      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance without stripping a single town bare!'
-      - '\pf[ORIN,neutral]Director Orin: Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care.'
-      - '\pf[ORIN,serious]Director Orin: I didn''t come to argue. I came for the Mind Plate.'
+      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance together without stripping a single town bare!'
+      - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
+      - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
+      - '\pf[HARLAN,serious]Champion Harlan: So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!'
+      - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
+      - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
       - {wait: 20}
-      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, its cells are splitting—!'
-      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, old friend.'
+      - {se: Cries/ZYGARDE}
+      - {wait: 12}
+      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, that dampener''s tearing its cells apart—hold together!!'
+      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don''t make me break you too.'
       - {script: 'Prismfall::StageTableau.hide'}
       - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
         Orin against you across Acts IV–V!'
-      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate]
+      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate, Lower your Poké Balls and kneel to Orin's Mandate]
         branches:
         - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
-          - '\pf[ORIN,neutral]Director Orin: Still choosing people over arithmetic, \PN? Keep running south to Ossaria. The Crucible finishes either way.'
+          - {se: Cries/ZYGARDE}
+          - {wait: 12}
+          - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+          - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+          - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
           - move:
               who: RB Orin (Throne)
               route:
@@ -153,15 +162,25 @@ events:
               - up
               - {opacity: 0}
               wait: true
-          - '\pf[HARLAN,serious]Champion Harlan: You saved Zygarde''s core, kid...'
-          - 'Champion Harlan: Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!'
+          - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+          - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+          - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
           - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
         - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
           - {script: Prismfall.start_ruin_route(true)}
-          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! That resonance will tear Velmora apart!'
-          - '\pf[ORIN,shocked]Director Orin: ...No. You''re not trying to save them OR rebuild the Jewel. You want the throne for yourself!'
-          - '\pf[MILA,panic]Mila: \PN—stop! Drop the Plate—that''s NOT you!'
+          - {se: Anim/Psychic}
+          - {wait: 14}
+          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
+          - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
+          - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
+          - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+          - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
           - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+        - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+          - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+          - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+          - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+          - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
         cancel: 0
       - var: [RB_CH12_STEP, 2]
       - var: [STORY_ACT, 4]
@@ -208,20 +227,29 @@ events:
     - if: $game_variables[161] == 1
       then:
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'}
-      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance without stripping a single town bare!'
-      - '\pf[ORIN,neutral]Director Orin: Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care.'
-      - '\pf[ORIN,serious]Director Orin: I didn''t come to argue. I came for the Mind Plate.'
+      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance together without stripping a single town bare!'
+      - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
+      - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
+      - '\pf[HARLAN,serious]Champion Harlan: So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!'
+      - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
+      - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
       - {wait: 20}
-      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, its cells are splitting—!'
-      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, old friend.'
+      - {se: Cries/ZYGARDE}
+      - {wait: 12}
+      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, that dampener''s tearing its cells apart—hold together!!'
+      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don''t make me break you too.'
       - {script: 'Prismfall::StageTableau.hide'}
       - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
         Orin against you across Acts IV–V!'
-      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate]
+      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate, Lower your Poké Balls and kneel to Orin's Mandate]
         branches:
         - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
-          - '\pf[ORIN,neutral]Director Orin: Still choosing people over arithmetic, \PN? Keep running south to Ossaria. The Crucible finishes either way.'
+          - {se: Cries/ZYGARDE}
+          - {wait: 12}
+          - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+          - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+          - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
           - move:
               who: RB Orin (Throne)
               route:
@@ -229,15 +257,25 @@ events:
               - up
               - {opacity: 0}
               wait: true
-          - '\pf[HARLAN,serious]Champion Harlan: You saved Zygarde''s core, kid...'
-          - 'Champion Harlan: Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!'
+          - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+          - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+          - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
           - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
         - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
           - {script: Prismfall.start_ruin_route(true)}
-          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! That resonance will tear Velmora apart!'
-          - '\pf[ORIN,shocked]Director Orin: ...No. You''re not trying to save them OR rebuild the Jewel. You want the throne for yourself!'
-          - '\pf[MILA,panic]Mila: \PN—stop! Drop the Plate—that''s NOT you!'
+          - {se: Anim/Psychic}
+          - {wait: 14}
+          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
+          - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
+          - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
+          - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+          - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
           - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+        - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+          - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+          - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+          - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+          - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
         cancel: 0
       - var: [RB_CH12_STEP, 2]
       - var: [STORY_ACT, 4]
@@ -265,20 +303,29 @@ events:
     - if: $game_variables[161] == 1
       then:
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'}
-      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance without stripping a single town bare!'
-      - '\pf[ORIN,neutral]Director Orin: Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care.'
-      - '\pf[ORIN,serious]Director Orin: I didn''t come to argue. I came for the Mind Plate.'
+      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance together without stripping a single town bare!'
+      - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
+      - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
+      - '\pf[HARLAN,serious]Champion Harlan: So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!'
+      - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
+      - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
       - {wait: 20}
-      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, its cells are splitting—!'
-      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, old friend.'
+      - {se: Cries/ZYGARDE}
+      - {wait: 12}
+      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, that dampener''s tearing its cells apart—hold together!!'
+      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don''t make me break you too.'
       - {script: 'Prismfall::StageTableau.hide'}
       - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
         Orin against you across Acts IV–V!'
-      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate]
+      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate, Lower your Poké Balls and kneel to Orin's Mandate]
         branches:
         - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
-          - '\pf[ORIN,neutral]Director Orin: Still choosing people over arithmetic, \PN? Keep running south to Ossaria. The Crucible finishes either way.'
+          - {se: Cries/ZYGARDE}
+          - {wait: 12}
+          - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+          - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+          - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
           - move:
               who: RB Orin (Throne)
               route:
@@ -286,15 +333,25 @@ events:
               - up
               - {opacity: 0}
               wait: true
-          - '\pf[HARLAN,serious]Champion Harlan: You saved Zygarde''s core, kid...'
-          - 'Champion Harlan: Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!'
+          - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+          - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+          - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
           - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
         - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
           - {script: Prismfall.start_ruin_route(true)}
-          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! That resonance will tear Velmora apart!'
-          - '\pf[ORIN,shocked]Director Orin: ...No. You''re not trying to save them OR rebuild the Jewel. You want the throne for yourself!'
-          - '\pf[MILA,panic]Mila: \PN—stop! Drop the Plate—that''s NOT you!'
+          - {se: Anim/Psychic}
+          - {wait: 14}
+          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
+          - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
+          - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
+          - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+          - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
           - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+        - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+          - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+          - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+          - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+          - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
         cancel: 0
       - var: [RB_CH12_STEP, 2]
       - var: [STORY_ACT, 4]
@@ -323,20 +380,29 @@ events:
     - if: $game_variables[161] == 1
       then:
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'}
-      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance without stripping a single town bare!'
-      - '\pf[ORIN,neutral]Director Orin: Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care.'
-      - '\pf[ORIN,serious]Director Orin: I didn''t come to argue. I came for the Mind Plate.'
+      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance together without stripping a single town bare!'
+      - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
+      - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
+      - '\pf[HARLAN,serious]Champion Harlan: So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!'
+      - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
+      - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
       - {wait: 20}
-      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, its cells are splitting—!'
-      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, old friend.'
+      - {se: Cries/ZYGARDE}
+      - {wait: 12}
+      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, that dampener''s tearing its cells apart—hold together!!'
+      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don''t make me break you too.'
       - {script: 'Prismfall::StageTableau.hide'}
       - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
         Orin against you across Acts IV–V!'
-      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate]
+      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate, Lower your Poké Balls and kneel to Orin's Mandate]
         branches:
         - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
-          - '\pf[ORIN,neutral]Director Orin: Still choosing people over arithmetic, \PN? Keep running south to Ossaria. The Crucible finishes either way.'
+          - {se: Cries/ZYGARDE}
+          - {wait: 12}
+          - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+          - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+          - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
           - move:
               who: RB Orin (Throne)
               route:
@@ -344,15 +410,25 @@ events:
               - up
               - {opacity: 0}
               wait: true
-          - '\pf[HARLAN,serious]Champion Harlan: You saved Zygarde''s core, kid...'
-          - 'Champion Harlan: Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!'
+          - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+          - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+          - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
           - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
         - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
           - {script: Prismfall.start_ruin_route(true)}
-          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! That resonance will tear Velmora apart!'
-          - '\pf[ORIN,shocked]Director Orin: ...No. You''re not trying to save them OR rebuild the Jewel. You want the throne for yourself!'
-          - '\pf[MILA,panic]Mila: \PN—stop! Drop the Plate—that''s NOT you!'
+          - {se: Anim/Psychic}
+          - {wait: 14}
+          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
+          - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
+          - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
+          - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+          - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
           - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+        - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+          - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+          - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+          - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+          - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
         cancel: 0
       - var: [RB_CH12_STEP, 2]
       - var: [STORY_ACT, 4]
@@ -381,20 +457,29 @@ events:
     - if: $game_variables[161] == 1
       then:
       - {script: 'Prismfall::StageTableau.show("pf_stage_ch12_glass_palace", 2.6)'}
-      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance without stripping a single town bare!'
-      - '\pf[ORIN,neutral]Director Orin: Twelve years of watching the Plates bleed slower every winter, Harlan. You call that balance—I call it hospice care.'
-      - '\pf[ORIN,serious]Director Orin: I didn''t come to argue. I came for the Mind Plate.'
+      - '\pf[HARLAN,angry]Champion Harlan: That''s enough, Orin! Twelve years we held the balance together without stripping a single town bare!'
+      - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
+      - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
+      - '\pf[HARLAN,serious]Champion Harlan: So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!'
+      - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
+      - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
       - {wait: 20}
-      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, its cells are splitting—!'
-      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, old friend.'
+      - {se: Cries/ZYGARDE}
+      - {wait: 12}
+      - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, that dampener''s tearing its cells apart—hold together!!'
+      - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don''t make me break you too.'
       - {script: 'Prismfall::StageTableau.hide'}
       - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
         Orin against you across Acts IV–V!'
-      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate]
+      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate, Lower your Poké Balls and kneel to Orin's Mandate]
         branches:
         - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
-          - '\pf[ORIN,neutral]Director Orin: Still choosing people over arithmetic, \PN? Keep running south to Ossaria. The Crucible finishes either way.'
+          - {se: Cries/ZYGARDE}
+          - {wait: 12}
+          - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+          - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+          - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
           - move:
               who: RB Orin (Throne)
               route:
@@ -402,15 +487,25 @@ events:
               - up
               - {opacity: 0}
               wait: true
-          - '\pf[HARLAN,serious]Champion Harlan: You saved Zygarde''s core, kid...'
-          - 'Champion Harlan: Orin has the Mind Plate now. Take Antumbra Gate B south into Cragholm—stop his Crucible before he binds all seventeen!'
+          - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+          - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+          - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
           - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
         - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
           - {script: Prismfall.start_ruin_route(true)}
-          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! That resonance will tear Velmora apart!'
-          - '\pf[ORIN,shocked]Director Orin: ...No. You''re not trying to save them OR rebuild the Jewel. You want the throne for yourself!'
-          - '\pf[MILA,panic]Mila: \PN—stop! Drop the Plate—that''s NOT you!'
+          - {se: Anim/Psychic}
+          - {wait: 14}
+          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
+          - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
+          - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
+          - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+          - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
           - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+        - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+          - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+          - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+          - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+          - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
         cancel: 0
       - var: [RB_CH12_STEP, 2]
       - var: [STORY_ACT, 4]

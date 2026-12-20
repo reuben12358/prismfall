@@ -346,7 +346,8 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Windcutter Captain: Skyreach flight''s cast off and engines are hot! Ready to board the Windcutter, \PN?'
+    - 'Windcutter Captain: War-sleds are already clanking down the glacier behind you! Odessa''s clipper is the last hull flying out.'
+    - 'Windcutter Captain: Lines are hot and the gale''s holding—ready to board the Windcutter for Skyreach, \PN?'
     - choices: [Board the Windcutter for Skyreach., Give me a minute.]
       branches:
       - - {se: Door enter}
@@ -360,7 +361,7 @@ events:
     graphic: {sprite: NPC 10, dir: down}
     cond:
       var: [STORY_CHAPTER, 11]
-  - commands: ['Windcutter Captain: Skyreach ferries are running on Odessa''s courier schedule.']
+  - commands: ['Windcutter Captain: Skyreach ferries are running on Odessa''s courier schedule. Keep your goggles strapped!']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 10, dir: down}

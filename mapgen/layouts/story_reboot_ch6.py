@@ -31,21 +31,43 @@ CH6 = {'var': ['STORY_CHAPTER', 6]}
 # ---- 634: Wormwood Lea — Juno J1 Field Proof (Scene 6.1) -----------------------------------------------------------
 def wormwood_lea():
     win = [
-        P('JUNO', 'happy', "Whoa—you didn't even blink at the marsh terrain! Corvin's gonna love fighting you."),
+        P('JUNO', 'happy', "Whoa—you didn't even blink when the mire slowed your switches!"),
+        N('Juno', "Corvin's going to have a field day with you—just don't let him talk you into tasting his tea."),
     ]
     lose = [
-        P('JUNO', 'neutral', "Swamp slows everybody down at first! Let me patch your team up before Mirefen."),
+        P('JUNO', 'neutral', "Swamp footing trips everybody up at first! Hold still—let me patch your partners up."),
         SE('Heal'), {'heal': True},
+        P('JUNO', 'happy', "There! Fresh moss salve and clean wraps. You're ready for Mirefen's boardwalks."),
     ]
     scene = [IF('$game_variables[155] == 0', [
-        P('JUNO', 'happy', "\\PN! Tessa! Look at this—Lumen's blackout surge dumped brass-sludge straight down the Gutterfall..."),
-        P('JUNO', 'neutral', "...and right beside the dead Plate vein, wild moss and Surskit are ALREADY rebuilding the marsh!"),
-        P('TESSA', 'shocked', "Wait—without a Plate powering it? Just on its own?"),
-        P('JUNO', 'happy', "Slowly, yes! That proves Orin's half-truth wrong: Velmora doesn't die if the Plates rest!"),
-        N('Juno', "Before you head into Mirefen—let me test how sharp your team got since Windfall Row!"),
+        P('JUNO', 'happy', "\\PN! Tessa! Don't step on the creek bank—you HAVE to see these silt cores!"),
+        N('Juno', "Lumen's blackout surge dumped brass-sludge straight down the Gutterfall into this basin..."),
+        P('JUNO', 'neutral', "...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!"),
+        P('TESSA', 'shocked', "Wait—without a Plate humming underneath it? Living soil is knitting itself back together?"),
+        P('JUNO', 'happy', "Slowly, messily, and stubbornly—YES! That tears Dr. Solis's neat little chart in half!"),
+        N('Juno', "Velmora doesn't wither and die if the Plates rest. The land remembers how to heal itself!"),
+        SE('Player bump'),
+        N('Directorate Surveyor', "Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!"),
+        N('Junior Surveyor', "Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels."),
+        N('Directorate Surveyor', "Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!"),
+        P('TESSA', 'deadpan', "...Juno. Do you want the clipboard, or should I handle the boots?"),
+        P('JUNO', 'deadpan', "You take the boots, Tessa. I'd hate to rush the hydrology lecture."),
+        P('JUNO', 'neutral', "First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip."),
+        P('TESSA', 'deadpan', "Second, that 'clinically dead silt' you're posing in is a live Grimer nesting bed. You're ankle-deep."),
+        SE('Switch'),
+        N('Junior Surveyor', "W-wait—that's not marsh peat?! My pressed trousers—it's bubbling!!"),
+        P('JUNO', 'happy', "Third, this 'jam jar' holds spore-moss neutralizing Lumen's copper runoff as we speak. Do keep up."),
+        P('TESSA', 'smug', "Also, your lapel pin is upside down. Try the boardwalk next time—less squelching."),
+        N('Directorate Surveyor', "Tch—w-we're logging an obstruction memo! Move it, Vance, before it eats through your heels!"),
+        SE('Door exit'),
+        P('JUNO', 'happy', "...Okay, that felt way too good. Remind me never to get on your bad side, Tessa."),
+        P('TESSA', 'happy', "Please. You delivered the dust-cap line without blinking. I barely had to lift a finger."),
+        P('JUNO', 'neutral', "Now—before you drop down to Mirefen, let's see how sharp your team got since Windfall Row!"),
+        N('Juno', "Marsh grass rewards patience, \\PN. Show me what five badges taught you!"),
         IF('setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)',
            win, lose),
-        P('JUNO', 'serious', "Careful down at the Mirefen lift-docks—Maren's Nadir crew is on strike and Vex was spotted sniffing around."),
+        P('JUNO', 'serious', "Watch your step at Mirefen's lift-docks—Maren's Nadir crew is on strike and Vex was spotted in the fog."),
+        N('Juno', "Corvin's holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!"),
         SETV(1),
     ])]
     t = strips('RB Juno J1 trigger', [(x, 28) for x in range(22, 27)], CH6, scene)
@@ -66,9 +88,9 @@ def gutterfall():
             IF('pfm_count(:sq_mirefen_filters) >= 3', [
                 S('pfm_set(:sq_mirefen_filters_done)'),
                 S('pbReceiveItem(:BLACKSLUDGE)'),
-                N('Filter Gauge', "All three Bone-Char Filter Towers are online! Corvin can broker the Third Road in Mirefen!"),
+                N('Filter Gauge', "All three Bone-Char Filter Towers are humming clean! Corvin can broker the Third Road in Mirefen!"),
             ], [
-                N('Filter Gauge', "Intake cleared! Clear the remaining clogged Filter Towers around Mirefen."),
+                N('Filter Gauge', "North intake cleared! Clear the remaining clogged Filter Towers around Mirefen."),
             ]),
             {'selfswitch': ['A', True]},
         ]),
@@ -85,19 +107,26 @@ def gutterfall():
 # ---- 220: Mirefen — Infirmary Standoff, Filter Towers #2/#3, Strike Choice, Gym Gate -------------------------------
 def mirefen():
     standoff = [IF('$game_variables[155] == 1', [
+        P('CORVIN', 'deadpan', "If you two keep shouting on my clinic porch, I'm billing both factions for ear-drops."),
         P('CORVIN', 'serious', "Keep your voices down—my patients are breathing Zenith's blackout runoff!"),
-        P('MAREN', 'angry', 'And Zenith\'s "relief barges" come with Directorate inspectors counting every crate in Nadir!'),
-        N('Maren', "My dockers aren't hauling a single barrel until Crownhaven signs clean-water rights!"),
-        P('VEX', 'smug', "Real touching speech, Maren. Keep the lift locked all night—makes my job under the marsh way quieter."),
-        P('CORVIN', 'angry', "Vex! Stay away from the marsh intakes—the Toxic Plate vein is holding the bog stable!"),
-        P('VEX', 'smug', "Too late, doc! Let's see if Lumen's rookie can swim in poison!"),
+        P('MAREN', 'angry', 'And Zenith\'s "relief barges" docked with Directorate inspectors counting every crate in Nadir!'),
+        N('Maren', "Funny how Crownhaven only finds the stairs to the bottom floor when there's a padlock in their pocket."),
+        N('Maren', "My dockers aren't hauling a single barrel until Crownhaven signs clean-water rights in ink!"),
+        P('CORVIN', 'neutral', "I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can't breathe principles."),
+        P('MAREN', 'angry', "And my crews can't eat polite promises, doc! Lock stays on the lift till they blink!"),
+        P('VEX', 'smug', "Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter."),
+        P('CORVIN', 'angry', "Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!"),
+        P('VEX', 'smug', "Too late, doc! Let's see if Lumen's shiny rookie can swim in corrosive sludge!"),
         IF('setBattleRule("field", :CORROSIVE_MIRE); TrainerBattle.start(:FIXER_VEX, "Vex", 3)', [
-            P('VEX', 'angry', "Tch! Fine—keep your stinking bog for an hour. Once the town splits, I walk right back in!"),
+            P('VEX', 'angry', "Tch! Fine—keep your stinking bog for an hour!"),
+            N('Vex', "Soon as Nadir and Zenith finish chewing each other's throats, I walk right back in!"),
             MV('RB Vex (Mirefen)', ['down', 'down', 'left', 'left', {'opacity': 0}]),
-            P('CORVIN', 'serious', "Thank you, \\PN. But Vex is right about one thing—if Maren and the Zenith convoy don't settle by dusk..."),
-            N('Corvin', "...the runoff overwhelms the intake and the Toxic Plate fractures right into Orin's lap."),
-            P('CORVIN', 'neutral', "If you clear the three clogged Bone-Char Filter Towers around Mirefen first, I can broker a Third Road."),
-            N('Corvin', "Otherwise, come back to me when you're ready to call who gets the docks."),
+            P('CORVIN', 'serious', "Much obliged, \\PN. Clean dosing under pressure."),
+            N('Corvin', "Annoyingly, Vex's diagnosis is right—if Maren and the Zenith convoy don't settle by dusk..."),
+            N('Corvin', "...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin's lap."),
+            P('CORVIN', 'neutral', "There IS a remedy, if you've got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen."),
+            N('Corvin', "Flush all three grates, and I can broker a Third Road—clean water without Zenith's collars."),
+            P('CORVIN', 'deadpan', "Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple."),
             SETV(2),
         ]),
     ])]
@@ -105,27 +134,31 @@ def mirefen():
     strike_branch = [
         S('pf_choose(:ch6_mirefen_strike, :strike)'),
         P('MAREN', 'happy', "You stood with the bottom floor when it counted, \\PN. Nadir doesn't forget a debt."),
-        P('CORVIN', 'sad', "The docks hold—but while we argued, Vex's team tapped the south vein. The Toxic Plate is gone."),
-        P('CORVIN', 'neutral', "My Gym doors are open at the east boardwalk. Step onto the mire and earn Badge Six!"),
+        N('Maren', "Flash our chalk-marks when you hit Underveil later—doors open for folks who don't sell us out."),
+        P('CORVIN', 'sad', "The docks stay free—and while we held the steps, Vex's crew tapped the south vein. The Toxic Plate is gone."),
+        P('CORVIN', 'neutral', "Bitter medicine, \\PN. My Gym doors are open on the east boardwalk—come earn Badge Six."),
         SETV(3),
     ]
     convoy_branch = [
         S('pf_choose(:ch6_mirefen_strike, :convoy)'),
-        P('MAREN', 'angry', "Figures! Another Crownhaven badge-clipper signing away our lifts. Don't come begging in Underveil!"),
-        P('CORVIN', 'sad', "The convoy flushed the marsh—and Directorate inspectors sealed the Toxic Plate into their crate."),
-        P('CORVIN', 'neutral', "My Gym doors are open at the east boardwalk. Step onto the mire and earn Badge Six!"),
+        P('MAREN', 'angry', "Figures! Another Crownhaven badge-clipper signing away our lifts for a pat on the head!"),
+        N('Maren', "Remember this dock if you ever come begging in Underveil, rookie—you just torched the bridge."),
+        P('CORVIN', 'sad', "The convoy flushed the basin in an hour—and Directorate inspectors crated the Toxic Plate before the foam settled."),
+        P('CORVIN', 'deadpan', "Efficient, tidy, and permanently expensive. My Gym doors are open on the east boardwalk."),
         SETV(3),
     ]
     third_branch = [
         S('pf_choose(:ch6_mirefen_strike, :third_road)'),
-        P('CORVIN', 'happy', "The filter towers are running clean! Neither Zenith's inspectors nor Vex's raiders have a foothold left!"),
-        P('MAREN', 'happy', "Huh. Clean water AND no Crownhaven collars? Alright, rookie—you earned Nadir's door-key too."),
-        P('CORVIN', 'neutral', "My Gym doors are open at the east boardwalk. Step onto the mire and earn Badge Six!"),
+        P('CORVIN', 'happy', "Hear that hum? All three bone-char towers are pulling crystal-clear!"),
+        P('CORVIN', 'deadpan', "I just handed Zenith's lead inspector a cup of filtered mire water to sign our receipt. He forgot his umbrella."),
+        P('MAREN', 'happy', "Clean water, open lifts, AND zero Crownhaven collars? Hah—you've got sharper hands than half my brokers!"),
+        N('Maren', "Alright, rookie—you earned Nadir's door-key too. Neither Zenith nor Vex has a foothold left here!"),
+        P('CORVIN', 'neutral', "The Toxic Plate rests undisturbed below. My Gym doors are open on the east boardwalk—earn Badge Six!"),
         SETV(3),
     ]
 
     corvin_choice = [
-        P('CORVIN', 'serious', "The tide's turning, \\PN. How do we break this deadlock?"),
+        P('CORVIN', 'serious', "The tide's turning and my tonic kettle's nearly dry, \\PN. How do we break this deadlock?"),
         IF('pfm?(:sq_mirefen_filters_done)',
            [CH(["Open the Bone-Char Filter Towers",
                 "Back Maren's dock strike",
@@ -136,7 +169,7 @@ def mirefen():
                 "Back Zenith's relief convoy",
                 "Wait—I'll check the 3 Filter Towers first."],
                [strike_branch, convoy_branch,
-                [P('CORVIN', 'neutral', "One intake is up at the Gutterfall lift; the other two sit along Mirefen's west and south wharves.")]],
+                [P('CORVIN', 'neutral', "Good instinct. One intake sits up by the Gutterfall lift; two more line Mirefen's west and south wharves.")]],
                cancel=2)]),
     ]
 
@@ -179,7 +212,9 @@ def mirefen():
         ev('RB Maren (Infirmary)', (28, 13),
            page([]),
            page(standoff, 'MAREN', 'right', cond=AT(1)),
-           page([P('MAREN', 'angry', "Talk to Corvin when you're ready to choose a side, rookie.")], 'MAREN', 'right', cond=AT(2)),
+           page([P('MAREN', 'neutral', "Corvin's got a decent spine, even if he smells like boiled hemlock."),
+                 P('MAREN', 'angry', "Talk to him when you've got the nerve to call who runs these docks, rookie.")],
+                'MAREN', 'right', cond=AT(2)),
            page(HIDE, cond=AT(3))),
         ev('RB Vex (Mirefen)', (34, 13),
            page([]),

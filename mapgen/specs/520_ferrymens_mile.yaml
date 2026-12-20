@@ -1353,22 +1353,22 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Ferryman''s Daughter: This Panpour keeps hopping on Dad''s ferry to splash the passengers.'
-    - 'Ferryman''s Daughter: He needs someone who travels further than the far bank. Want him?'
+    - 'Ferryman''s Daughter: This Panpour keeps sneaking onto Dad''s crossing just to drench the wool-merchants'' hats.'
+    - 'Ferryman''s Daughter: A ten-minute river hop isn''t nearly enough water for him. Want a co-pilot with terrible aim?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:RB_FERRY_PANPOUR)
           then:
-          - 'Ferryman''s Daughter: Be good, Panpour! And don''t splash the Gym Leaders!'
+          - 'Ferryman''s Daughter: Go see the real sea, Panpour! And try not to soak any Gym Leaders before the first turn!'
           - selfswitch: [A, true]
-      - ['Ferryman''s Daughter: Oh—all right. I''ll be here if you change your mind.']
+      - ['Ferryman''s Daughter: Fair enough—he''ll just stay here terrorizing the lunch-pails until you''re ready.']
       cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: NPC 09, dir: down}
     cond:
       var: [STORY_CHAPTER, 1]
-  - commands: ['Ferryman''s Daughter: Dad says the ferry''s been dry since Panpour left. He misses the splashing, I think.']
+  - commands: ['Ferryman''s Daughter: Dad''s coat has been bone-dry all week. Funny—I caught him leaving a bucket out for him anyway.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 09, dir: down}

@@ -287,16 +287,22 @@ events:
   - commands:
     - if: pf_interlude?(8) && $game_variables[160] == 1
       then:
-      - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
-      - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
+      - '\pf[VEX,smug]Vex: Well, well—the frost-kid from the ridge! All by yourself without your shiny circuit escort?'
+      - '\pf[VEX,smug]Vex: Figured I''d clamp a siphon onto Skyreach''s Sky Plate relay while Odessa''s busy playing ferry captain!'
+      - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
+      - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
+      - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
       - {se: Anim/Blizzard}
       - {wait: 16}
+      - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
       - {se: Phone}
-      - 'Broadcast Relay: Tessa''s Ossuary survey proofs surge live across every Velmora receiver!'
-      - '\pf[VEX,angry]Vex: Crazy frost-brat! You just fried my siphon! Wait till Orin spins this—you''re ALL wanted fugitives!'
+      - {wait: 10}
+      - 'Broadcast Relay: Tessa''s Ossuary proofs surge live across every Velmora receiver—from Ferrow''s docks to Ashkaar''s forts!'
+      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
+      - '\pf[VEX,angry]Vex: Laugh while you can! Orin''s already hijacking the carrier wave—by midnight you''re ALL wanted fugitives!'
       - move:
           who: RB Vex (Spire)
           route:
@@ -311,7 +317,9 @@ events:
       - transfer: {map: 320, x: 20, y: 14, dir: up}
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - '\pf[ODESSA,serious]Odessa: Mila''s broadcast went through—and Orin already branded our whole crew fugitives. Step inside Skyreach Gym for Badge Eleven!'
+      - '\pf[ODESSA,happy]Odessa: Mila''s broadcast hit every mast in Velmora like a thunderclap! Half the region''s finally wide awake.'
+      - '\pf[ODESSA,serious]Odessa: Of course, Orin stole the frequency thirty seconds later to brand our whole crew Mandate fugitives.'
+      - '\pf[ODESSA,smug]Odessa: Good thing you fly well under pressure. Step inside Skyreach Gym—you still owe me a Doubles match for Badge Eleven!'
     trigger: action
     move: fixed
     graphic: {sprite: VEX, dir: down}
@@ -334,16 +342,22 @@ events:
   - commands:
     - if: pf_interlude?(8) && $game_variables[160] == 1
       then:
-      - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
-      - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
+      - '\pf[VEX,smug]Vex: Well, well—the frost-kid from the ridge! All by yourself without your shiny circuit escort?'
+      - '\pf[VEX,smug]Vex: Figured I''d clamp a siphon onto Skyreach''s Sky Plate relay while Odessa''s busy playing ferry captain!'
+      - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
+      - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
+      - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
       - {se: Anim/Blizzard}
       - {wait: 16}
+      - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
       - {se: Phone}
-      - 'Broadcast Relay: Tessa''s Ossuary survey proofs surge live across every Velmora receiver!'
-      - '\pf[VEX,angry]Vex: Crazy frost-brat! You just fried my siphon! Wait till Orin spins this—you''re ALL wanted fugitives!'
+      - {wait: 10}
+      - 'Broadcast Relay: Tessa''s Ossuary proofs surge live across every Velmora receiver—from Ferrow''s docks to Ashkaar''s forts!'
+      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
+      - '\pf[VEX,angry]Vex: Laugh while you can! Orin''s already hijacking the carrier wave—by midnight you''re ALL wanted fugitives!'
       - move:
           who: RB Vex (Spire)
           route:
@@ -358,7 +372,9 @@ events:
       - transfer: {map: 320, x: 20, y: 14, dir: up}
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - '\pf[ODESSA,serious]Odessa: Mila''s broadcast went through—and Orin already branded our whole crew fugitives. Step inside Skyreach Gym for Badge Eleven!'
+      - '\pf[ODESSA,happy]Odessa: Mila''s broadcast hit every mast in Velmora like a thunderclap! Half the region''s finally wide awake.'
+      - '\pf[ODESSA,serious]Odessa: Of course, Orin stole the frequency thirty seconds later to brand our whole crew Mandate fugitives.'
+      - '\pf[ODESSA,smug]Odessa: Good thing you fly well under pressure. Step inside Skyreach Gym—you still owe me a Doubles match for Badge Eleven!'
     trigger: touch
     move: fixed
     cond:
@@ -382,16 +398,22 @@ events:
   - commands:
     - if: pf_interlude?(8) && $game_variables[160] == 1
       then:
-      - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
-      - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
+      - '\pf[VEX,smug]Vex: Well, well—the frost-kid from the ridge! All by yourself without your shiny circuit escort?'
+      - '\pf[VEX,smug]Vex: Figured I''d clamp a siphon onto Skyreach''s Sky Plate relay while Odessa''s busy playing ferry captain!'
+      - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
+      - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
+      - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
       - {se: Anim/Blizzard}
       - {wait: 16}
+      - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
       - {se: Phone}
-      - 'Broadcast Relay: Tessa''s Ossuary survey proofs surge live across every Velmora receiver!'
-      - '\pf[VEX,angry]Vex: Crazy frost-brat! You just fried my siphon! Wait till Orin spins this—you''re ALL wanted fugitives!'
+      - {wait: 10}
+      - 'Broadcast Relay: Tessa''s Ossuary proofs surge live across every Velmora receiver—from Ferrow''s docks to Ashkaar''s forts!'
+      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
+      - '\pf[VEX,angry]Vex: Laugh while you can! Orin''s already hijacking the carrier wave—by midnight you''re ALL wanted fugitives!'
       - move:
           who: RB Vex (Spire)
           route:
@@ -406,7 +428,9 @@ events:
       - transfer: {map: 320, x: 20, y: 14, dir: up}
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - '\pf[ODESSA,serious]Odessa: Mila''s broadcast went through—and Orin already branded our whole crew fugitives. Step inside Skyreach Gym for Badge Eleven!'
+      - '\pf[ODESSA,happy]Odessa: Mila''s broadcast hit every mast in Velmora like a thunderclap! Half the region''s finally wide awake.'
+      - '\pf[ODESSA,serious]Odessa: Of course, Orin stole the frequency thirty seconds later to brand our whole crew Mandate fugitives.'
+      - '\pf[ODESSA,smug]Odessa: Good thing you fly well under pressure. Step inside Skyreach Gym—you still owe me a Doubles match for Badge Eleven!'
     trigger: touch
     move: fixed
     cond:
@@ -430,16 +454,22 @@ events:
   - commands:
     - if: pf_interlude?(8) && $game_variables[160] == 1
       then:
-      - '\pf[VEX,smug]Vex: Well well—the frost-kid from the ridge! Thought I''d snag Skyreach''s Sky Plate while Odessa''s busy!'
-      - '\pf[MILA,angry]Mila: Get your hands off that relay, Vex! Every kingdom in Velmora is about to hear what Orin''s really doing!'
+      - '\pf[VEX,smug]Vex: Well, well—the frost-kid from the ridge! All by yourself without your shiny circuit escort?'
+      - '\pf[VEX,smug]Vex: Figured I''d clamp a siphon onto Skyreach''s Sky Plate relay while Odessa''s busy playing ferry captain!'
+      - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
+      - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
+      - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
       - {se: Anim/Blizzard}
       - {wait: 16}
+      - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
       - {se: Phone}
-      - 'Broadcast Relay: Tessa''s Ossuary survey proofs surge live across every Velmora receiver!'
-      - '\pf[VEX,angry]Vex: Crazy frost-brat! You just fried my siphon! Wait till Orin spins this—you''re ALL wanted fugitives!'
+      - {wait: 10}
+      - 'Broadcast Relay: Tessa''s Ossuary proofs surge live across every Velmora receiver—from Ferrow''s docks to Ashkaar''s forts!'
+      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
+      - '\pf[VEX,angry]Vex: Laugh while you can! Orin''s already hijacking the carrier wave—by midnight you''re ALL wanted fugitives!'
       - move:
           who: RB Vex (Spire)
           route:
@@ -454,7 +484,9 @@ events:
       - transfer: {map: 320, x: 20, y: 14, dir: up}
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - '\pf[ODESSA,serious]Odessa: Mila''s broadcast went through—and Orin already branded our whole crew fugitives. Step inside Skyreach Gym for Badge Eleven!'
+      - '\pf[ODESSA,happy]Odessa: Mila''s broadcast hit every mast in Velmora like a thunderclap! Half the region''s finally wide awake.'
+      - '\pf[ODESSA,serious]Odessa: Of course, Orin stole the frequency thirty seconds later to brand our whole crew Mandate fugitives.'
+      - '\pf[ODESSA,smug]Odessa: Good thing you fly well under pressure. Step inside Skyreach Gym—you still owe me a Doubles match for Badge Eleven!'
     trigger: touch
     move: fixed
     cond:
@@ -467,4 +499,22 @@ events:
       var: [RB_CH11_STEP, 2]
     through: true
   story: reboot_ch11
+- type: event
+  name: RB Tempest Altar
+  at: [16, 7]
+  pages:
+  - commands:
+    - {se: Thunder9}
+    - STORMWATCH TEMPEST ALTAR — Heavy ozone crackles across the brass astrolabe. Far below the grating, storm-charged coils answer every lightning flash.
+    - 'An old carved plaque reads: ''IDEALS CHARGE THE SKY; ONLY ONE WHO HAS WALKED THE FESTIVAL MAY CALL THE DRAGON OF LIGHTNING.'''
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ZEKROM}
+    - {script: '$game_screen.start_flash(Color.new(120, 180, 255, 200), 18)'}
+    - STORMWATCH TEMPEST ALTAR — Blue lightning coils cleanly around the brass astrolabe! Zekrom's ideal answers the Champion of the Open Sky.
+    trigger: action
+    move: fixed
+    cond: {switch: 160}
+  story: reboot_postgame
 raw: data/raw/746.npy

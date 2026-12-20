@@ -117,11 +117,13 @@ events:
       - 'Corvin: It''s the bedside manner I was never taught.'
       - 'Corvin: The ferrymen will teach yours Surf. Lake Sallow''s that way.'
       - 'Corvin: Cindervault''s past it. Don''t drink the lake either.'
-      - '\pf[CORVIN,serious,,RB Corvin]Corvin: Word from Ashkaar says radicals are massing outside Cindervault. Take the Sulfur Road east.'
+      - '\pf[CORVIN,deadpan,,RB Corvin]Corvin: Most challengers swing harder once the venom sets in. You actually measured the dose.'
+      - '\pf[CORVIN,serious,,RB Corvin]Corvin: Word from Ashkaar says radicals are massing outside Cindervault''s vents. Take the Sulfur Road east—and pack Burn Heals.'
       - selfswitch: [A, true]
   - trigger: action
     move: fixed
     graphic: {sprite: CORVIN, dir: down}
-    commands: ['\pf[CORVIN,serious,,RB Corvin]Corvin: Word from Ashkaar says radicals are massing outside Cindervault. Take the Sulfur Road east.']
+    commands: ['\pf[CORVIN,deadpan,,RB Corvin]Corvin: Most challengers swing harder once the venom sets in. You actually measured the dose.', '\pf[CORVIN,serious,,RB
+        Corvin]Corvin: Word from Ashkaar says radicals are massing outside Cindervault''s vents. Take the Sulfur Road east—and pack Burn Heals.']
     cond: {self: A}
   story: reboot_gyms

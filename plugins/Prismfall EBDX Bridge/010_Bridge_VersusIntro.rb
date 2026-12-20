@@ -35,6 +35,7 @@ module PrismfallVS
     :RIVAL_REID => "REID", :RIVAL_TESSA => "TESSA", :RIVAL_MILA => "MILA", :RIVAL_ROMAN => "ROMAN",   # the story reboot's cast
     :FIXER_ILANA => "ILANA", :FIXER_VEX => "VEX", :COMMANDER_HOLLIS => "HOLLIS",
     :DOCTOR_SOLIS => "SOLIS", :DIRECTOR_ORIN => "ORIN",
+    :CHAMPION_HARLAN => "HARLAN", :CAPTAIN_ASTRID => "ASTRID", :BROKER_MAREN => "MAREN", :RADICAL_DARO => "DARO",
     :LEADER_TAMSIN  => "TAMSIN",
     :LEADER_MARISOL => "MARISOL",
     :HOLLOW_SABLE   => "SABLE",      # her undercover Hollow-cloak bust: no Meridian-suit spoiler before Ch13
@@ -77,6 +78,7 @@ module PrismfallVS
     "LARCH" => :grey, "MARISOL" => :blue, "BRANN" => :red, "CELESTINE" => :violet,
     "REID" => :gold, "TESSA" => :red, "MILA" => :teal, "ROMAN" => :blue, "ILANA" => :violet, "VEX" => :green,
     "HOLLIS" => :red, "SOLIS" => :teal, "ORIN" => :gold,
+    "HARLAN" => :gold, "ASTRID" => :teal, "MAREN" => :rose, "DARO" => :red,
     "VOSS" => :grey, "MARCHETTI" => :red, "KROLL" => :red, "ROWAN" => :green,
     "VALEN" => :gold, "MOURNER" => :green, "ROOK" => :blue, "SAHAR" => :gold,
     # Art Drops 11-12 (Gemini wiring proposal 2026-11-22)

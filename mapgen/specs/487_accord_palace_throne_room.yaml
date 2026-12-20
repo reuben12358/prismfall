@@ -209,4 +209,20 @@ events:
     through: true
   at: [15, 16]
   story: ch20
+- type: event
+  name: RB Council Chamberlain
+  at: [14, 15]
+  pages:
+  - commands: ['Council Chamberlain: Welcome to the Accord Hall. Representatives from all seven kingdoms gather here between Festival heats.', 'Council Chamberlain:
+        Director Orin Vey''s Emergency Mandate sits on the docket this week—half the seats haven''t stopped arguing since Lumen.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+  - commands: ['Council Chamberlain: With the Crucible dismantled and the Mandate repealed, this chamber serves as an equal council for all seven kingdoms.', 'Council
+        Chamberlain: Elowen, Isenmar, Ashkaar, Ossaria, Nadir, Zenith, and Crownhaven—not one seat stands higher than another anymore.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond: {switch: 160}
+  story: reboot_postgame
 raw: data/raw/487.npy

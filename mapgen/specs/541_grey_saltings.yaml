@@ -714,7 +714,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/ZANGOOSE}
-    - A Zangoose crouches on the salt crust, claws raised, sniffing for Seviper.
+    - A Zangoose crouches low on the white salt-crust, red claws flared, daring the marsh wind to move.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_SALTINGS_ZANGOOSE))'

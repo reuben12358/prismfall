@@ -1593,12 +1593,22 @@ events:
     - if: $game_variables[158] == 0
       then:
       - {se: Phone}
-      - '\pf[ROOK,serious]Rook: \PN—keep moving! Orin just pushed an Emergency Containment Mandate through the Festival Council!'
-      - '\pf[ROOK,angry]Rook: Directorate troops walked straight into Briarwick this morning and boxed up Tamsin''s Insect Plate!'
-      - 'Rook: Commander Hollis is already marching into Verdance for the Meadow Plate—and Roman''s riding flank!'
-      - '\pf[ROOK,happy]Rook: Oh—and I beamed the Rotom Catalog over your signal! My Arcade buddy wants to help out!'
+      - {wait: 10}
+      - {se: Cries/ROTOM}
+      - {wait: 12}
+      - '\pf[ROOK,panic]Rook: Hey—get off the mic, little gremlin! \PN, can you hear me through the static?!'
+      - '\pf[ROOK,serious]Rook: Keep moving—don''t stop to catch your breath! Orin just rammed an Emergency Mandate through the Council!'
+      - '\pf[ROOK,angry]Rook: Called a dawn quorum while half the outer delegates were still on the sleepers. Didn''t even let them vote!'
+      - 'Rook: Directorate troops walked straight into Briarwick at sunrise and crated up Tamsin''s Insect Plate.'
+      - '\pf[ROOK,sad]Rook: Didn''t even break a lock—just handed Tamsin a stamped receipt and called it protective custody.'
+      - '\pf[ROOK,serious]Rook: Worse: Commander Hollis is already crossing the Root Road into Verdance for the Meadow Plate!'
+      - 'Rook: And get this—Roman''s riding flank on his east column. I don''t think he''s there for the scenery.'
+      - '\pf[ROOK,happy]Rook: Oh—before my Arcade buddy hijacks the speaker again, I beamed the Rotom Catalog over your signal!'
+      - 'Rook: That third plasma gremlin from Lumen kept pinging your Pokédex. Figure you need the backup more than my tills!'
       - {script: 'pbReceiveItem(:ROTOMCATALOG) if !$bag.has?(:ROTOMCATALOG)'}
-      - '\pf[TESSA,serious]Tessa: Briarwick''s Insect Plate is gone... and Juno''s holding Verdance right now! Let''s run!'
+      - '\pf[ROOK,serious]Rook: Give Hollis hell for me, \PN. And tell Juno Lumen''s keeping a lantern lit for Verdance.'
+      - '\pf[TESSA,angry]Tessa: Tamsin didn''t even get a warning... Orin''s done pretending the Festival Council is a partnership.'
+      - '\pf[TESSA,serious]Tessa: Juno just stepped into Verdance''s mantle, and Hollis is already on her bridge. No detours—let''s run!'
       - var: [RB_CH9_STEP, 1]
     trigger: autorun
     move: fixed
@@ -1619,7 +1629,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/MUNNA}
-    - A Munna floats over the old flagstones, trailing pink mist.
+    - A Munna drifts over the sunken roots, spilling rose-coloured mist across the mossy flagstones.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:RB_ROOTDEEP_MUNNA))'

@@ -56,12 +56,18 @@ events:
       then:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - '\pf[SOLIS,neutral]Dr. Solis: Good afternoon, \PN. Director Orin would prefer Tessa''s Ossuary rubbings didn''t reach Skyreach''s broadcast tower.'
-      - '\pf[SOLIS,serious]Dr. Solis: Hand over the folio peacefully, and we''ll escort your ship safely into Zenith airspace.'
-      - '\pf[MILA,angry]Mila: Not a chance! You just cracked half of Isenmar''s coast—you''re not shutting us up in mid-air!'
+      - '\pf[MILA,shocked]Mila: Hold the rail—Directorate interceptor off starboard! Who flies into a sixty-knot crosswind like that?!'
+      - '\pf[SOLIS,neutral]Dr. Solis: Good afternoon, \PN. Excuse the unscheduled boarding—the turbulence at this ceiling is quite bracing.'
+      - '\pf[SOLIS,serious]Dr. Solis: Director Orin would prefer Tessa''s incomplete Ossuary rubbings did not reach Skyreach''s broadcast tower.'
+      - 'Dr. Solis: Broadcast half-understood ruin texts to seven frightened kingdoms, and you will ignite a border war by dusk.'
+      - '\pf[SOLIS,neutral]Dr. Solis: Hand over the folio peacefully, and my escort will guide your clipper safely into Zenith airspace.'
+      - '\pf[MILA,angry]Mila: Ignite a war?! You just woke a sea god under Lake Rime and wrote it down as FIELD DATA!'
+      - '\pf[MILA,serious]Mila: Not a chance, Doc! Crownhaven''s spent ten years burying the truth—you''re not shutting us up in mid-air!'
+      - '\pf[SOLIS,serious]Dr. Solis: Pity. I had hoped reason might prevail at altitude. Very well—let us collect a second dataset.'
       - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 1)
         then:
-        - '\pf[SOLIS,shocked]Dr. Solis: ...Remarkable tactical adaptation at altitude. My thrusters are icing over—retreating!'
+        - '\pf[SOLIS,shocked]Dr. Solis: ...Fascinating. Your team''s oxygen-thin adaptation exceeds every projection in my ledger.'
+        - '\pf[SOLIS,serious]Dr. Solis: My propulsion fins are icing over—retreating. Enjoy the clouds while Skyreach''s airspace remains open.'
         - move:
             who: RB Solis (Deck)
             route:
@@ -70,6 +76,7 @@ events:
             - up
             - {opacity: 0}
             wait: true
+        - '\pf[MILA,happy]Mila: Ha! Let him chew on that dataset! Look ahead, \PN—Skyreach''s brass masts are breaking through the fog!'
         - var: [RB_CH11_STEP, 1]
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}

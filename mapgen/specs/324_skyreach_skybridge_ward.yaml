@@ -267,17 +267,17 @@ events:
   pages:
   - commands:
     - if: pfm?(:rb_octave5_done)
-      then: ['Octave Singer (Gale): Your Thunder Stone is banked with our sixth voice. Fly fast!']
+      then: ['Octave Singer (Gale): Your Thunder Stone is banked with our sixth voice. Fly fast and stay ahead of the squall!']
       else:
-      - 'Octave Singer (Gale): Up here the static sings. Can your squad outpace my Jolteon?'
+      - 'Octave Singer (Gale): Up on the skybridge the static hums in your teeth. Think your squad can outpace my Jolteon?'
       - choices: [Accept the Gale test., Not yet.]
         branches:
         - - if: Prismfall::Reboot.wild_pair([[:JOLTEON, 66, 0]], :STORMFRONT)
             then:
-            - 'Octave Singer (Gale): Lightning tempo! I''ve banked a Thunder Stone for the Octave''s gift Eevee.'
+            - 'Octave Singer (Gale): Lightning tempo! Not a wasted beat—I''ve banked a Thunder Stone for the Octave''s gift Eevee.'
             - {script: 'Prismfall::Reboot.octave_bank(5, :THUNDERSTONE)'}
             - {script: 'pfm_set(:rb_octave5_done)'}
-            else: ['Octave Singer (Gale): Too fast in the crosswind—regroup and try again.']
+            else: ['Octave Singer (Gale): Too quick in the crosswind—catch your footing and try again.']
         - []
         cancel: 1
     trigger: action

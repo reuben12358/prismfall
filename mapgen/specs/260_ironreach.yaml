@@ -559,10 +559,13 @@ events:
   - commands:
     - if: $game_variables[157] == 0
       then:
-      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Crownhaven''s Emergency Charter authorizes Directorate inspection of all deep-shaft Plates.'
-      - '\pf[KAITO,serious]Kaito: My miners dug these shafts with their own backs, Commander. No outside boots go down without my seal.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Your seal answers to the Festival Council, Warden. You have forty-eight hours to reconsider.'
-      - 'Commander Hollis: Ah—\PN. Good form in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
       - move:
           who: RB Hollis (Ironreach)
           route:
@@ -571,8 +574,9 @@ events:
           - down
           - {opacity: 0}
           wait: true
-      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind. They never raise their voice while they lock the gate.'
-      - '\pf[KAITO,happy]Kaito: Come into the Iron Pit, \PN. Let''s see if your stance holds better than Hollis''s paperwork!'
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
       - var: [RB_CH8_STEP, 1]
     trigger: action
     move: fixed
@@ -595,10 +599,13 @@ events:
   - commands:
     - if: $game_variables[157] == 0
       then:
-      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Crownhaven''s Emergency Charter authorizes Directorate inspection of all deep-shaft Plates.'
-      - '\pf[KAITO,serious]Kaito: My miners dug these shafts with their own backs, Commander. No outside boots go down without my seal.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Your seal answers to the Festival Council, Warden. You have forty-eight hours to reconsider.'
-      - 'Commander Hollis: Ah—\PN. Good form in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
       - move:
           who: RB Hollis (Ironreach)
           route:
@@ -607,8 +614,9 @@ events:
           - down
           - {opacity: 0}
           wait: true
-      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind. They never raise their voice while they lock the gate.'
-      - '\pf[KAITO,happy]Kaito: Come into the Iron Pit, \PN. Let''s see if your stance holds better than Hollis''s paperwork!'
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
       - var: [RB_CH8_STEP, 1]
     trigger: action
     move: fixed
@@ -626,7 +634,8 @@ events:
   at: [21, 36]
   pages:
   - commands:
-    - 'Pit Foreman: Warden Kaito''s dealing with a Crownhaven Commander by the Pit Forecourt right now.'
+    - 'Pit Foreman: Warden Kaito''s standing toe-to-toe with a Crownhaven Commander by the Pit Forecourt right now.'
+    - 'Pit Foreman: Head north to the Pit Arch first—the Iron Pit opens as soon as that brass-coat clears out.'
     - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
     move: fixed
@@ -651,10 +660,13 @@ events:
   - commands:
     - if: $game_variables[157] == 0
       then:
-      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Crownhaven''s Emergency Charter authorizes Directorate inspection of all deep-shaft Plates.'
-      - '\pf[KAITO,serious]Kaito: My miners dug these shafts with their own backs, Commander. No outside boots go down without my seal.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Your seal answers to the Festival Council, Warden. You have forty-eight hours to reconsider.'
-      - 'Commander Hollis: Ah—\PN. Good form in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
       - move:
           who: RB Hollis (Ironreach)
           route:
@@ -663,8 +675,9 @@ events:
           - down
           - {opacity: 0}
           wait: true
-      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind. They never raise their voice while they lock the gate.'
-      - '\pf[KAITO,happy]Kaito: Come into the Iron Pit, \PN. Let''s see if your stance holds better than Hollis''s paperwork!'
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
       - var: [RB_CH8_STEP, 1]
     trigger: touch
     move: fixed
@@ -689,10 +702,13 @@ events:
   - commands:
     - if: $game_variables[157] == 0
       then:
-      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Crownhaven''s Emergency Charter authorizes Directorate inspection of all deep-shaft Plates.'
-      - '\pf[KAITO,serious]Kaito: My miners dug these shafts with their own backs, Commander. No outside boots go down without my seal.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Your seal answers to the Festival Council, Warden. You have forty-eight hours to reconsider.'
-      - 'Commander Hollis: Ah—\PN. Good form in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
       - move:
           who: RB Hollis (Ironreach)
           route:
@@ -701,8 +717,9 @@ events:
           - down
           - {opacity: 0}
           wait: true
-      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind. They never raise their voice while they lock the gate.'
-      - '\pf[KAITO,happy]Kaito: Come into the Iron Pit, \PN. Let''s see if your stance holds better than Hollis''s paperwork!'
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
       - var: [RB_CH8_STEP, 1]
     trigger: touch
     move: fixed
@@ -727,10 +744,13 @@ events:
   - commands:
     - if: $game_variables[157] == 0
       then:
-      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Crownhaven''s Emergency Charter authorizes Directorate inspection of all deep-shaft Plates.'
-      - '\pf[KAITO,serious]Kaito: My miners dug these shafts with their own backs, Commander. No outside boots go down without my seal.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Your seal answers to the Festival Council, Warden. You have forty-eight hours to reconsider.'
-      - 'Commander Hollis: Ah—\PN. Good form in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
       - move:
           who: RB Hollis (Ironreach)
           route:
@@ -739,8 +759,9 @@ events:
           - down
           - {opacity: 0}
           wait: true
-      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind. They never raise their voice while they lock the gate.'
-      - '\pf[KAITO,happy]Kaito: Come into the Iron Pit, \PN. Let''s see if your stance holds better than Hollis''s paperwork!'
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
       - var: [RB_CH8_STEP, 1]
     trigger: touch
     move: fixed
@@ -765,10 +786,13 @@ events:
   - commands:
     - if: $game_variables[157] == 0
       then:
-      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Crownhaven''s Emergency Charter authorizes Directorate inspection of all deep-shaft Plates.'
-      - '\pf[KAITO,serious]Kaito: My miners dug these shafts with their own backs, Commander. No outside boots go down without my seal.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Your seal answers to the Festival Council, Warden. You have forty-eight hours to reconsider.'
-      - 'Commander Hollis: Ah—\PN. Good form in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
       - move:
           who: RB Hollis (Ironreach)
           route:
@@ -777,8 +801,9 @@ events:
           - down
           - {opacity: 0}
           wait: true
-      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind. They never raise their voice while they lock the gate.'
-      - '\pf[KAITO,happy]Kaito: Come into the Iron Pit, \PN. Let''s see if your stance holds better than Hollis''s paperwork!'
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
       - var: [RB_CH8_STEP, 1]
     trigger: touch
     move: fixed
@@ -823,22 +848,22 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Lamp Lineman: This Dedenne keeps draining the street lamps. Half of Ironreach goes dark at supper.'
-    - 'Lamp Lineman: Take it before the council takes my job.'
+    - 'Lamp Lineman: This round little bandit drains three streetlamps every suppertime and burps blue sparks on my boots.'
+    - 'Lamp Lineman: Take it up the mountain before the Pit Foremen dock my pay again—I''m begging you.'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:RB_IRONREACH_DEDENNE)
           then:
-          - 'Lamp Lineman: There. Let there be light.'
+          - 'Lamp Lineman: Aha! Let there be light—and let it be somebody else''s battery bill!'
           - selfswitch: [A, true]
-      - ['Lamp Lineman: Oh—all right. I''ll be here if you change your mind.']
+      - ['Lamp Lineman: All right, all right—I''ll keep carrying spare fuses until you come back.']
       cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: NPC 19, dir: down}
     cond:
       var: [STORY_CHAPTER, 8]
-  - commands: ['Lamp Lineman: Every lamp''s burning on Ironreach. Thank you, Trainer.']
+  - commands: ['Lamp Lineman: Every iron lantern on the terrace held a charge all night. You''re my favourite Champion already.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 19, dir: down}

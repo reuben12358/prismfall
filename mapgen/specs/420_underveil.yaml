@@ -684,30 +684,64 @@ events:
         then:
         - if: '!pfm?(:rb_ch16_ruin_g1)'
           then:
-          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
-            cleanly in front of the other three!'
+          - 'Narration: Lantern-light ripples across the flooded steps. Four silhouettes block the arch shoulder-to-shoulder:'
+          - 'Narration: Reid, Tessa, Mila, and Roman—with Roman stepping cleanly in front of the other three!'
           - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
-          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
-          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of who we were on that ferry!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch16_ruin_g1)
           then:
+          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
-            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
-            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
+            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
             - var: [RB_CH16_STEP, 2]
         else:
-        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
+        - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
+        - 'Ledger Enforcer: Halt! By Emergency Mandate Section Twelve, Underveil''s shadow-markets and lanterns are hereby impounded!'
+        - 'Junior Auditor: Step aside, locals! We have *triple-stamped* Directorate ink and a very strict timetable!'
+        - if: pf_chose?(:ch15_roman_deal, :clean)
+          then:
+          - 'Narration: Nyx and Roman—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
+          - 'Ledger Enforcer: W-what?! That warrant was verified by—wait, what trapdoor—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The one over the brackish canal, sweetheart. Though if you prefer the stairs, they''re right behind your ego.'
+          - '\pf[ROMAN,smug]Roman: I''ll count to three. One. Two—'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Roman, we should charge admission. Shame you didn''t visit Nadir sooner.'
+          - '\pf[ROMAN,deadpan]Roman: Don''t get sentimental, Nyx. Your canal smells terrible.'
+          else:
+          - 'Narration: Nyx and Tessa—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
+          - 'Ledger Enforcer: W-what?! Impossible—who even are you two—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The Warden whose trapdoor you''re standing on, sweetheart. And the girl holding the receipts.'
+          - '\pf[TESSA,smug]Tessa: The brackish canal''s twenty feet straight down, by the way. Lovely swim this time of night.'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Tessa, we should charge admission. Crisp footwork with that counterfeit stamp.'
+          - '\pf[TESSA,neutral]Tessa: Wasn''t even hard. Orin''s auditors never read their own footnotes.'
         - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
-          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
-          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
-        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
-        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+          then: ['\pf[MAREN,happy]Maren: Hah! Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN.', 'Maren: You stood by Mirefen when it
+              counted—beds, hot soup, and dry boots are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you.', 'Maren: Mirefen remembers who signed
+              our lifts over to Zenith. Keep your hands where I can see ''em.']
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
+        - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
+        - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
         - var: [RB_CH16_STEP, 1]
     trigger: action
     move: fixed
@@ -734,30 +768,64 @@ events:
         then:
         - if: '!pfm?(:rb_ch16_ruin_g1)'
           then:
-          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
-            cleanly in front of the other three!'
+          - 'Narration: Lantern-light ripples across the flooded steps. Four silhouettes block the arch shoulder-to-shoulder:'
+          - 'Narration: Reid, Tessa, Mila, and Roman—with Roman stepping cleanly in front of the other three!'
           - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
-          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
-          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of who we were on that ferry!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch16_ruin_g1)
           then:
+          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
-            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
-            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
+            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
             - var: [RB_CH16_STEP, 2]
         else:
-        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
+        - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
+        - 'Ledger Enforcer: Halt! By Emergency Mandate Section Twelve, Underveil''s shadow-markets and lanterns are hereby impounded!'
+        - 'Junior Auditor: Step aside, locals! We have *triple-stamped* Directorate ink and a very strict timetable!'
+        - if: pf_chose?(:ch15_roman_deal, :clean)
+          then:
+          - 'Narration: Nyx and Roman—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
+          - 'Ledger Enforcer: W-what?! That warrant was verified by—wait, what trapdoor—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The one over the brackish canal, sweetheart. Though if you prefer the stairs, they''re right behind your ego.'
+          - '\pf[ROMAN,smug]Roman: I''ll count to three. One. Two—'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Roman, we should charge admission. Shame you didn''t visit Nadir sooner.'
+          - '\pf[ROMAN,deadpan]Roman: Don''t get sentimental, Nyx. Your canal smells terrible.'
+          else:
+          - 'Narration: Nyx and Tessa—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
+          - 'Ledger Enforcer: W-what?! Impossible—who even are you two—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The Warden whose trapdoor you''re standing on, sweetheart. And the girl holding the receipts.'
+          - '\pf[TESSA,smug]Tessa: The brackish canal''s twenty feet straight down, by the way. Lovely swim this time of night.'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Tessa, we should charge admission. Crisp footwork with that counterfeit stamp.'
+          - '\pf[TESSA,neutral]Tessa: Wasn''t even hard. Orin''s auditors never read their own footnotes.'
         - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
-          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
-          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
-        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
-        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+          then: ['\pf[MAREN,happy]Maren: Hah! Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN.', 'Maren: You stood by Mirefen when it
+              counted—beds, hot soup, and dry boots are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you.', 'Maren: Mirefen remembers who signed
+              our lifts over to Zenith. Keep your hands where I can see ''em.']
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
+        - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
+        - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
         - var: [RB_CH16_STEP, 1]
     trigger: action
     move: fixed
@@ -779,20 +847,21 @@ events:
     move: fixed
   - commands:
     - if: pfm?(:rb_octave7_done)
-      then: ['Octave Singer (Moon): Seven voices sung. The last Octave waits where the Gloamwood thins—listen for it.']
+      then: ['Octave Singer (Moon): Seven voices sung beneath the stone. Only the final Octave remains—where the Gloamwood thins.']
       else:
-      - 'Octave Singer (Moon): Under the city the moon never sets. Can your team keep time with my Umbreon in the dark?'
+      - 'Octave Singer (Moon): Down here beneath the cliffs, the moon never rises—yet Umbreon''s rings still keep perfect time.'
+      - 'Octave Singer (Moon): Can your squad match our seventh chord in the dark?'
       - choices: [Accept the Moon test., Not yet.]
         branches:
         - - if: Prismfall::Reboot.wild_pair([[:UMBREON, 84, 0]], :NEW_MOON)
             then:
-            - 'Octave Singer (Moon): A perfect moonlit tempo! The Octave''s seventh voice owes you its stone.'
+            - 'Octave Singer (Moon): A luminous, moonlit tempo! The Octave''s seventh voice owes you its Moon Stone.'
             - {script: 'PrismfallMaps.flags[:octave_eevee_awarded] ? pbReceiveItem(:MOONSTONE) : Prismfall::Reboot.octave_bank(7, :MOONSTONE)'}
             - if: '!PrismfallMaps.flags[:octave_eevee_awarded]'
               then: ['Octave Singer (Moon): I''ve banked it with the Frost singer in Gravenmoor. Finish the sixth voice and it''s yours.']
             - {script: 'pfm_set(:rb_octave7_done)'}
-            else: ['Octave Singer (Moon): The dark outlasted you. Rest your team and try again.']
-        - []
+            else: ['Octave Singer (Moon): The shadows outlasted your cadence. Rest beneath the lanterns and try again.']
+        - ['Octave Singer (Moon): The dark is patient. Return when you wish to sing.']
         cancel: 1
     trigger: action
     move: fixed
@@ -815,30 +884,64 @@ events:
         then:
         - if: '!pfm?(:rb_ch16_ruin_g1)'
           then:
-          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
-            cleanly in front of the other three!'
+          - 'Narration: Lantern-light ripples across the flooded steps. Four silhouettes block the arch shoulder-to-shoulder:'
+          - 'Narration: Reid, Tessa, Mila, and Roman—with Roman stepping cleanly in front of the other three!'
           - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
-          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
-          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of who we were on that ferry!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch16_ruin_g1)
           then:
+          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
-            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
-            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
+            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
             - var: [RB_CH16_STEP, 2]
         else:
-        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
+        - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
+        - 'Ledger Enforcer: Halt! By Emergency Mandate Section Twelve, Underveil''s shadow-markets and lanterns are hereby impounded!'
+        - 'Junior Auditor: Step aside, locals! We have *triple-stamped* Directorate ink and a very strict timetable!'
+        - if: pf_chose?(:ch15_roman_deal, :clean)
+          then:
+          - 'Narration: Nyx and Roman—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
+          - 'Ledger Enforcer: W-what?! That warrant was verified by—wait, what trapdoor—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The one over the brackish canal, sweetheart. Though if you prefer the stairs, they''re right behind your ego.'
+          - '\pf[ROMAN,smug]Roman: I''ll count to three. One. Two—'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Roman, we should charge admission. Shame you didn''t visit Nadir sooner.'
+          - '\pf[ROMAN,deadpan]Roman: Don''t get sentimental, Nyx. Your canal smells terrible.'
+          else:
+          - 'Narration: Nyx and Tessa—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
+          - 'Ledger Enforcer: W-what?! Impossible—who even are you two—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The Warden whose trapdoor you''re standing on, sweetheart. And the girl holding the receipts.'
+          - '\pf[TESSA,smug]Tessa: The brackish canal''s twenty feet straight down, by the way. Lovely swim this time of night.'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Tessa, we should charge admission. Crisp footwork with that counterfeit stamp.'
+          - '\pf[TESSA,neutral]Tessa: Wasn''t even hard. Orin''s auditors never read their own footnotes.'
         - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
-          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
-          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
-        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
-        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+          then: ['\pf[MAREN,happy]Maren: Hah! Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN.', 'Maren: You stood by Mirefen when it
+              counted—beds, hot soup, and dry boots are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you.', 'Maren: Mirefen remembers who signed
+              our lifts over to Zenith. Keep your hands where I can see ''em.']
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
+        - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
+        - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
         - var: [RB_CH16_STEP, 1]
     trigger: touch
     move: fixed
@@ -867,30 +970,64 @@ events:
         then:
         - if: '!pfm?(:rb_ch16_ruin_g1)'
           then:
-          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
-            cleanly in front of the other three!'
+          - 'Narration: Lantern-light ripples across the flooded steps. Four silhouettes block the arch shoulder-to-shoulder:'
+          - 'Narration: Reid, Tessa, Mila, and Roman—with Roman stepping cleanly in front of the other three!'
           - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
-          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
-          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of who we were on that ferry!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch16_ruin_g1)
           then:
+          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
-            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
-            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
+            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
             - var: [RB_CH16_STEP, 2]
         else:
-        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
+        - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
+        - 'Ledger Enforcer: Halt! By Emergency Mandate Section Twelve, Underveil''s shadow-markets and lanterns are hereby impounded!'
+        - 'Junior Auditor: Step aside, locals! We have *triple-stamped* Directorate ink and a very strict timetable!'
+        - if: pf_chose?(:ch15_roman_deal, :clean)
+          then:
+          - 'Narration: Nyx and Roman—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
+          - 'Ledger Enforcer: W-what?! That warrant was verified by—wait, what trapdoor—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The one over the brackish canal, sweetheart. Though if you prefer the stairs, they''re right behind your ego.'
+          - '\pf[ROMAN,smug]Roman: I''ll count to three. One. Two—'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Roman, we should charge admission. Shame you didn''t visit Nadir sooner.'
+          - '\pf[ROMAN,deadpan]Roman: Don''t get sentimental, Nyx. Your canal smells terrible.'
+          else:
+          - 'Narration: Nyx and Tessa—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
+          - 'Ledger Enforcer: W-what?! Impossible—who even are you two—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The Warden whose trapdoor you''re standing on, sweetheart. And the girl holding the receipts.'
+          - '\pf[TESSA,smug]Tessa: The brackish canal''s twenty feet straight down, by the way. Lovely swim this time of night.'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Tessa, we should charge admission. Crisp footwork with that counterfeit stamp.'
+          - '\pf[TESSA,neutral]Tessa: Wasn''t even hard. Orin''s auditors never read their own footnotes.'
         - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
-          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
-          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
-        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
-        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+          then: ['\pf[MAREN,happy]Maren: Hah! Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN.', 'Maren: You stood by Mirefen when it
+              counted—beds, hot soup, and dry boots are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you.', 'Maren: Mirefen remembers who signed
+              our lifts over to Zenith. Keep your hands where I can see ''em.']
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
+        - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
+        - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
         - var: [RB_CH16_STEP, 1]
     trigger: touch
     move: fixed
@@ -919,30 +1056,64 @@ events:
         then:
         - if: '!pfm?(:rb_ch16_ruin_g1)'
           then:
-          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
-            cleanly in front of the other three!'
+          - 'Narration: Lantern-light ripples across the flooded steps. Four silhouettes block the arch shoulder-to-shoulder:'
+          - 'Narration: Reid, Tessa, Mila, and Roman—with Roman stepping cleanly in front of the other three!'
           - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
-          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
-          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of who we were on that ferry!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch16_ruin_g1)
           then:
+          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
-            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
-            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
+            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
             - var: [RB_CH16_STEP, 2]
         else:
-        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
+        - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
+        - 'Ledger Enforcer: Halt! By Emergency Mandate Section Twelve, Underveil''s shadow-markets and lanterns are hereby impounded!'
+        - 'Junior Auditor: Step aside, locals! We have *triple-stamped* Directorate ink and a very strict timetable!'
+        - if: pf_chose?(:ch15_roman_deal, :clean)
+          then:
+          - 'Narration: Nyx and Roman—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
+          - 'Ledger Enforcer: W-what?! That warrant was verified by—wait, what trapdoor—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The one over the brackish canal, sweetheart. Though if you prefer the stairs, they''re right behind your ego.'
+          - '\pf[ROMAN,smug]Roman: I''ll count to three. One. Two—'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Roman, we should charge admission. Shame you didn''t visit Nadir sooner.'
+          - '\pf[ROMAN,deadpan]Roman: Don''t get sentimental, Nyx. Your canal smells terrible.'
+          else:
+          - 'Narration: Nyx and Tessa—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
+          - 'Ledger Enforcer: W-what?! Impossible—who even are you two—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The Warden whose trapdoor you''re standing on, sweetheart. And the girl holding the receipts.'
+          - '\pf[TESSA,smug]Tessa: The brackish canal''s twenty feet straight down, by the way. Lovely swim this time of night.'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Tessa, we should charge admission. Crisp footwork with that counterfeit stamp.'
+          - '\pf[TESSA,neutral]Tessa: Wasn''t even hard. Orin''s auditors never read their own footnotes.'
         - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
-          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
-          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
-        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
-        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+          then: ['\pf[MAREN,happy]Maren: Hah! Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN.', 'Maren: You stood by Mirefen when it
+              counted—beds, hot soup, and dry boots are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you.', 'Maren: Mirefen remembers who signed
+              our lifts over to Zenith. Keep your hands where I can see ''em.']
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
+        - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
+        - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
         - var: [RB_CH16_STEP, 1]
     trigger: touch
     move: fixed
@@ -971,30 +1142,64 @@ events:
         then:
         - if: '!pfm?(:rb_ch16_ruin_g1)'
           then:
-          - 'Narration: The flooded stone steps are lit by four opposing silhouettes standing shoulder-to-shoulder: Reid, Tessa, Mila, and Roman—with Roman stepping
-            cleanly in front of the other three!'
+          - 'Narration: Lantern-light ripples across the flooded steps. Four silhouettes block the arch shoulder-to-shoulder:'
+          - 'Narration: Reid, Tessa, Mila, and Roman—with Roman stepping cleanly in front of the other three!'
           - '\pf[ROMAN,serious]Roman: Hold the line behind me, all three of you. If \PN wants the Dread Plate, they''re carving through us first.'
-          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of us to save!'
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they aren''t listening anymore!'
-          - '\pf[MILA,serious]Mila: Together, then. Just like we should''ve fought from the start!'
+          - '\pf[REID,sad]Reid: \PN... please. One last time—stop before there''s nothing left of who we were on that ferry!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch16_ruin_g1)
           then:
+          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
-            - '\pf[ROMAN,angry]Roman: ...Get back to Crownhaven... warn Harlan and Orin...'
-            - 'Narration: You walk past all four fallen rivals into the Drowned Cathedral and claim the Dread Plate!'
+            - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
+            - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
+            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
             - var: [RB_CH16_STEP, 2]
         else:
-        - 'Narration: Maren stands beneath the bioluminescent lantern-tier archway alongside Warden Nyx.'
+        - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
+        - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
+        - 'Ledger Enforcer: Halt! By Emergency Mandate Section Twelve, Underveil''s shadow-markets and lanterns are hereby impounded!'
+        - 'Junior Auditor: Step aside, locals! We have *triple-stamped* Directorate ink and a very strict timetable!'
+        - if: pf_chose?(:ch15_roman_deal, :clean)
+          then:
+          - 'Narration: Nyx and Roman—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
+          - 'Ledger Enforcer: W-what?! That warrant was verified by—wait, what trapdoor—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The one over the brackish canal, sweetheart. Though if you prefer the stairs, they''re right behind your ego.'
+          - '\pf[ROMAN,smug]Roman: I''ll count to three. One. Two—'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Roman, we should charge admission. Shame you didn''t visit Nadir sooner.'
+          - '\pf[ROMAN,deadpan]Roman: Don''t get sentimental, Nyx. Your canal smells terrible.'
+          else:
+          - 'Narration: Nyx and Tessa—leaning against opposite lantern-pillars—share one slow, deeply unbothered glance.'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
+          - 'Ledger Enforcer: W-what?! Impossible—who even are you two—?!'
+          - {se: Switch}
+          - '\pf[NYX,smug]Nyx: The Warden whose trapdoor you''re standing on, sweetheart. And the girl holding the receipts.'
+          - '\pf[TESSA,smug]Tessa: The brackish canal''s twenty feet straight down, by the way. Lovely swim this time of night.'
+          - {se: Door exit}
+          - 'Junior Auditor: RETREAT! THE STATUTE DOESN''T COVER CANALS! BACK TO THE LIFT!'
+          - '\pf[NYX,happy]Nyx: Honestly, Tessa, we should charge admission. Crisp footwork with that counterfeit stamp.'
+          - '\pf[TESSA,neutral]Tessa: Wasn''t even hard. Orin''s auditors never read their own footnotes.'
         - if: pf_chose?(:ch6_mirefen_strike, :strike) || pf_chose?(:ch6_mirefen_strike, :third_road)
-          then: ['\pf[MAREN,happy]Maren: Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN—beds and supplies are on the house!']
-          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you. Don''t push it.']
-        - '\pf[NYX,serious]Nyx: Save the history lesson—we''ve got a live break-in at the Drowned Cathedral!'
-        - '\pf[NYX,angry]Nyx: Vex cut ties with Orin''s Directorate an hour ago. He''s raiding our Dread Plate to buy his own way out of Velmora!'
+          then: ['\pf[MAREN,happy]Maren: Hah! Look who dropped down the Hanging Stair! Welcome to Nadir''s safe-house, \PN.', 'Maren: You stood by Mirefen when it
+              counted—beds, hot soup, and dry boots are on the house!']
+          else: ['\pf[MAREN,angry]Maren: Only reason I''m letting a Crownhaven lapdog past my lanterns is Nyx vouched for you.', 'Maren: Mirefen remembers who signed
+              our lifts over to Zenith. Keep your hands where I can see ''em.']
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
+        - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
+        - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
         - var: [RB_CH16_STEP, 1]
     trigger: touch
     move: fixed

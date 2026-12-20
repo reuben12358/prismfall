@@ -551,4 +551,52 @@ events:
     - {script: 'pf_trial_talk(:TRIAL_RUIN_CT_VEIL_REMNANT)'}
   type: event
   at: [37, 28]
+- type: event
+  name: RB Champion Herald
+  at: [29, 28]
+  pages:
+  - commands: ['Festival Herald: Crownhaven''s bells are strung for the Festival of Champions. Eighteen Wardens, one open sky!', 'Festival Herald: Step east toward
+        the Processional Plaza when you''re ready to take your place on the bracket.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down}
+  - commands: ['Festival Herald: Hail Velmora''s Champion, \PN! Your League Level Cap is permanently unlocked to Level 100!', 'Festival Herald: Every Warden awaits
+        a full-strength rematch, the Concordance Spire has opened its doors, and Fernveil''s Master Board is buzzing with post-game trials!']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down}
+    cond: {switch: 160}
+  story: reboot_postgame
+- type: event
+  name: RB Zygarde Plinth
+  at: [61, 16]
+  pages:
+  - commands: ['A white-marble plinth overlooking the eastern clouds, carved with eighteen linked facets and a hollow crest.']
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if $game_switches[627]\n  pbMessage(_INTL(\"Harlan's Vigil Plinth — a ring of plain forged iron set into white stone, warm where the green Cell once\
+        \ rested.\"))\nelse\n  pbMessage(_INTL(\"A plain ring of forged iron sits on the marble plinth—left by Champion Harlan after the Crucible fell quiet.\"))\n\
+        \  pbMessage(_INTL(\"Resting inside the ring is a single glowing green Zygarde Cell, pulsing in slow, steady rhythm.\"))\n  pbMessage(_INTL(\"The Cell lifts\
+        \ off the stone and settles warmly against your palm in quiet recognition.\"))\n  pbReceiveItem(:ZYGARDECUBE) if GameData::Item.exists?(:ZYGARDECUBE)\n  $game_switches[627]\
+        \ = true\n  $game_variables[143] = 3 if $game_variables[143].to_i < 3\nend"}
+    trigger: action
+    move: fixed
+    cond: {switch: 160}
+  story: reboot_postgame
+- type: event
+  name: RB Harlan (Postgame)
+  at: [60, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: ['\pf[HARLAN,happy]Champion Harlan: Quiet up here once the spotlights cool down, isn''t it, \PN?', 'Champion Harlan: Twelve years I watched this square
+        wait for someone to keep the sky open without breaking the towns underneath.', '\pf[HARLAN,neutral]Champion Harlan: Zygarde''s cells are resting easy across
+        all seven kingdoms for the first time in a decade. Whatever road you walk next—you earned it.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: HARLAN, dir: right}
+    cond: {switch: 160}
+  story: reboot_postgame
 raw: data/raw/483.npy

@@ -35,19 +35,30 @@ CH5 = {'var': ['STORY_CHAPTER', 5]}
 def sunbleach():
     win = [
         P('ROMAN', 'serious', "...Hmph. You actually read the switch-ins instead of panicking."),
-        N('Roman', "Good. At least one person from Ferrow's boat belongs on this circuit."),
-        N('Roman', "Duneholt's ahead. Tell Sahar the canyons are humming—her caravans are already rattled."),
+        N('Roman', "Even baited Weavile without burning your anchor. Not bad for a coast rookie."),
+        P('ROMAN', 'neutral', "Good. At least one person off Ferrow's ferry actually belongs on this circuit."),
+        N('Roman', "Duneholt's just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled."),
+        P('ROMAN', 'smug', "Oh—and don't let the Elector's pretty tiles lull you to sleep. Someone in a clean coat beat us both here."),
     ]
     lose = [
         P('ROMAN', 'smug', "Told you. Lumen wasn't a fluke—you're still half a step slow for the inner circuit."),
-        N('Roman', "Heal up in Duneholt, sharpen your team, and earn Badge Five. Next time I won't stop early."),
+        N('Roman', "Here. Patch your roster up—I want a real match next time, not a charity sweep."),
         SE('Heal'), {'heal': True},
+        P('ROMAN', 'neutral', "Go earn Badge Five off Sahar and figure out what your sixth slot is actually for."),
+        N('Roman', "Next time we cross paths, I'm not pulling punches early."),
     ]
     scene = [IF('$game_variables[154] == 0', [
+        SE('Cries/WEAVILE'),
         S('pfm_face("RB Roman", :player) rescue nil'),
-        P('ROMAN', 'smug', "Took you long enough. Your red-scarf friend beat you here by twelve hours."),
-        P('ROMAN', 'deadpan', "Walked into my six-on-six swinging like Lumen never happened. Didn't take down two of mine."),
-        N('Roman', "He didn't even heal before bolting south toward the canyon road."),
+        P('ROMAN', 'smug', "Took you long enough. Even the sand-crabs crossed the Brass Road faster than you."),
+        N('Roman', "Your red-scarf friend beat you to this ridge by twelve hours, by the way."),
+        P('ROMAN', 'deadpan', "Marched into my six-on-six swinging like Lumen never happened. Didn't even take two of mine."),
+        N('Roman', "Didn't heal, didn't speak—just bolted south toward the canyon road with smoke in his eyes."),
+        CH(["Where did Reid go?", "Then stop talking and send them out."],
+           [[P('ROMAN', 'neutral', "South toward Mirefen, probably. Chasing something he can punch until his pride stops aching."),
+             N('Roman', "Relax—I didn't hurt his team. I just refused to pretend enthusiasm beats math.")],
+            [P('ROMAN', 'smug', "Ha. Now THAT'S an attitude I can actually respect. Saves us both five minutes of sermon.")]],
+           cancel=0),
         P('ROMAN', 'smug', "Let's see if you're made of sturdier brick than he is, \\PN. Full six. No excuses."),
         IF('setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)',
            win, lose),
@@ -67,17 +78,25 @@ def sunbleach():
 # ---- 207: Elector's Palace Mural Gallery — Dr. Solis & Tessa at Mural III (Scene 5.2) ------------------------------
 def mural_gallery():
     scene = [IF('$game_variables[154] == 1', [
-        P('TESSA', 'shocked', "Hold on—those brass calipers! You're with Director Orin's Directorate!"),
-        P('SOLIS', 'neutral', "Dr. Solis. Ecological Directorate—Field Archivist. And you must be the two from Lumen."),
-        P('SOLIS', 'happy', "Breathe, child. I'm copying sandstone, not stealing it. Look at the third panel."),
-        N('Dr. Solis', "Eighteen facets—seventeen elemental Plates and one blank keystone. The Jewel of Life."),
-        P('TESSA', 'angry', "You stole Lumen's Zap Plate last week!"),
-        P('SOLIS', 'neutral', "Stabilized an unstable municipal drain, Miss Tessa. There is a difference."),
-        N('Dr. Solis', "When Warden Sahar finishes testing you in the arena, tell her the dunes are already shifting."),
+        P('TESSA', 'shocked', "Hold it right there! Those brass calipers—that's the Directorate's crest!"),
+        P('SOLIS', 'neutral', "Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist."),
+        N('Dr. Solis', "And you two must be the persistent pair from Lumen's concourse."),
+        P('SOLIS', 'happy', "Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall."),
+        N('Dr. Solis', "Since you ran all the way up the stairs, do at least look at Mural Three."),
+        P('SOLIS', 'neutral', "Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life."),
+        P('TESSA', 'angry', "Save the museum tour! Your people stole Lumen's Zap Plate and left half a million citizens in the dark!"),
+        P('SOLIS', 'neutral', "We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference."),
+        N('Dr. Solis', "A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice."),
+        P('TESSA', 'deadpan', "Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning."),
+        P('SOLIS', 'happy', "Touché. You really should consider archival law after the Festival, Miss Tessa."),
+        P('SOLIS', 'neutral', "When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping."),
         MV('RB Dr. Solis', ['right', 'right', 'right', 'right', {'opacity': 0}]),
-        P('TESSA', 'serious', "\\PN—look at the wax stamp she dropped by the plinth."),
-        N('Tessa', '"DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES." Dated SIX MONTHS BEFORE LUMEN\'S BLACKOUT.'),
-        P('TESSA', 'angry', "Orin didn't improvise a single thing! Beat Sahar first—then we're going into that Ossuary!"),
+        P('TESSA', 'angry', "Unbelievable! She talks about robbing a city like she's shelving dusty notebooks!"),
+        P('TESSA', 'shocked', "...Wait a second. \\PN—look by the base of the plinth. She dropped a red-wax archive tag!"),
+        N('Tessa', '"DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'),
+        P('TESSA', 'serious', "Look at the date stamp, \\PN. SIX MONTHS BEFORE LUMEN'S BLACKOUT."),
+        N('Tessa', "Orin didn't improvise that relief airship—they've been charting every Plate since last autumn!"),
+        P('TESSA', 'angry', "Beat Warden Sahar first so we earn her dig seal—then we're marching straight into that Ossuary!"),
         SETV(2),
     ])]
     t = strips('RB Mural III trigger', [(x, 6) for x in (24, 25, 26)], AT(1), scene)
@@ -92,8 +111,9 @@ def mural_gallery():
 # ---- 200: Duneholt — Soft gate note before Mural III ---------------------------------------------------------------
 def duneholt():
     note = [
-        N("Sahar's Aide", "Warden Sahar's reviewing Mural Gallery reports inside the Elector's Palace right now."),
-        N("Sahar's Aide", "Check in with your friend Tessa at the Mural Gallery first—the Dig opens right after."),
+        N("Sahar's Aide", "Easy, challenger! Warden Sahar's still sorting Mural Gallery reports inside the Elector's Palace."),
+        N("Sahar's Aide", "She said if a trainer with Lumen dust on their boots turns up, send 'em to Tessa in the Gallery first."),
+        N("Sahar's Aide", "Sand waits for nobody—check the Mural Gallery, and the Dig opens right after!"),
         BACK,
     ]
     return [
@@ -106,16 +126,24 @@ def duneholt():
 # ---- 625: Ossuary of Dunes Script Vault — Unown Frieze & Solis's Proof (Scene 5.3) ---------------------------------
 def script_vault():
     scene = [IF('$game_variables[154] == 3', [
-        P('TESSA', 'angry', "Got you! Six-month-old Directorate survey seals—you've been mapping every buried Plate in Velmora!"),
-        P('SOLIS', 'neutral', "Correct. Because Velmora's seventeen buried Plates are fracturing faster than any Warden admits."),
-        N('Dr. Solis', "Leave them scattered, and the sea-caves, dunes, and glaciers fail one by one within a decade."),
-        P('SOLIS', 'serious', "Rebind the Jewel at Crownhaven's Crucible, and Velmora endures. Even if the Wardens hate us."),
-        P('TESSA', 'shocked', "You can't rip the climate anchors out of seven kingdoms and call it rescue!"),
-        P('SOLIS', 'neutral', "Watch the Leach Road south toward Mirefen, children. The blackout runoff is already there."),
+        P('TESSA', 'angry', "Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar's dunes!"),
+        N('Tessa', "You've been mapping every buried Plate in Velmora since before the Festival even opened!"),
+        P('SOLIS', 'neutral', "Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze."),
+        N('Dr. Solis', "They are not greeting us, Miss Tessa. They are mourning a cracked foundation."),
+        P('SOLIS', 'serious', "Velmora's seventeen buried Plates are fracturing faster than any proud Warden cares to admit."),
+        N('Dr. Solis', "Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade."),
+        P('SOLIS', 'neutral', "Rebind the Jewel at Crownhaven's Crucible, and Velmora endures—even if every Warden curses our name."),
+        P('TESSA', 'shocked', "You can't rip the climate anchors out of seven living kingdoms and call it rescue!"),
+        P('TESSA', 'angry', "If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!"),
+        P('SOLIS', 'serious', "If we do nothing, all seven fall together—and nobody remains to grade our manners."),
+        P('SOLIS', 'neutral', "Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen."),
+        N('Dr. Solis', "Measure the water yourself. Then tell me the old ward-lines are still holding."),
         SE('Anim/Teleport'),
         MV('RB Dr. Solis (Vault)', [{'opacity': 0}]),
-        P('TESSA', 'serious', "She left her survey folio behind—wait, no, she WANTED us to read the coordinates."),
-        N('Tessa', "\\PN, Juno's sampling soil on Wormwood Lea south of here. Let's bring this straight to Mirefen!"),
+        P('TESSA', 'shocked', "...She left her survey folio right on the stone! No—she didn't drop it."),
+        P('TESSA', 'serious', "She WANTED us to read the coordinates. That's what scares me, \\PN—she actually believes her own math."),
+        N('Tessa', "If anyone in Velmora can catch a half-truth buried in soil readings, it's Juno."),
+        P('TESSA', 'neutral', "She's sampling runoff on Wormwood Lea south of here. Let's bring this straight to Mirefen!"),
         SETV(4),
         {'var': ['STORY_CHAPTER', 6]},
     ])]
@@ -131,14 +159,14 @@ def script_vault():
 # ---- 606: Temple of the Noon Sun — Travelling Octave #2 (Espeon Specialist) ----------------------------------------
 def noon_temple():
     talk = [IF('pfm?(:rb_octave2_done)',
-               [N('Octave Singer (Noon)', "Your Sun Stone is banked with our sixth voice. Seek the rest of the Octave!")],
-               [N('Octave Singer (Noon)', "Noon sun sharpens every mind. Test your lead against my Espeon's rhythm?"),
+               [N('Octave Singer (Noon)', "Your Sun Stone rests safely with our sixth voice. Seek the rest of the Octave, traveller!")],
+               [N('Octave Singer (Noon)', "High sun burns away every shadow. Care to test your lead against my Espeon's noon rhythm?"),
                 CH(['Accept the Noon test.', 'Another time.'],
                    [[IF('Prismfall::Reboot.wild_pair([[:ESPEON, 43, 0]], :MINDSCAPE)',
-                        [N('Octave Singer (Noon)', "Clean focus! I've banked a Sun Stone for the Octave's gift Eevee."),
+                        [N('Octave Singer (Noon)', "Clear as desert glass! I've banked a Sun Stone for the Octave's gift Eevee."),
                          S('Prismfall::Reboot.octave_bank(2, :SUNSTONE)'),
                          S('pfm_set(:rb_octave2_done)')],
-                        [N('Octave Singer (Noon)', "The glare threw you off—regroup and come back whenever you're ready.")])],
+                        [N('Octave Singer (Noon)', "The noon glare threw off your timing—step into the shade and try again whenever you're ready.")])],
                     []], cancel=1)])]
     return [ev('RB Octave #2 (Noon)', (8, 10), page(talk, 'trainer_OCTAVE_SINGER', 'down'))]
 
