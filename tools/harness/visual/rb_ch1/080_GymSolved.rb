@@ -9,7 +9,7 @@
 #===============================================================================
 class << DemoRun
   # stand behind (bx, by) facing d and use: a push, a turn of a wheel from one side
-  def g_push(label, map, bx, by, d, picks = [])
+  def s_push(label, map, bx, by, d, picks = [])   # not g_push: 040 has its own (Gym 11), and this one replaced it
     w_fail("#{label}: on map #{$game_map.map_id}, not #{map}") if $game_map.map_id != map
     dx, dy = W_DIRS[d]
     Act1.queue = picks.dup
@@ -45,13 +45,13 @@ class << DemoRun
     q = g_ev_at("Mirror Q1")
     2.times { |i| g_step("13 372 Mirror Q1 (#{i + 1})", 372, q.x, q.y, :use) }
     b1 = g_ev_at("Boulder 1")
-    g_push("13 372 Boulder 1 up (1)", 372, b1.x, b1.y, 8)
-    g_push("13 372 Boulder 1 up (2)", 372, b1.x, b1.y, 8)
+    s_push("13 372 Boulder 1 up (1)", 372, b1.x, b1.y, 8)
+    s_push("13 372 Boulder 1 up (2)", 372, b1.x, b1.y, 8)
     lv = g_ev_at("Reset Quarry Boulders")
     g_step("13 372 the winch (boulders back)", 372, lv.x, lv.y, :use)
     b3 = g_ev_at("Boulder 3")
-    g_push("13 372 Boulder 3 up (1)", 372, b3.x, b3.y, 8)
-    g_push("13 372 Boulder 3 up (2)", 372, b3.x, b3.y, 8)
+    s_push("13 372 Boulder 3 up (1)", 372, b3.x, b3.y, 8)
+    s_push("13 372 Boulder 3 up (2)", 372, b3.x, b3.y, 8)
     g_step("13 372 north gate", 372, 15, 5, :touch, [], 373)
   end
 
@@ -59,7 +59,7 @@ class << DemoRun
   def g_shove(label, map, name, d, n = 1, picks = [])
     n.times do |i|
       e = g_ev_at(name)
-      g_push("#{label} #{name} #{{ 2 => 'down', 4 => 'left', 6 => 'right', 8 => 'up' }[d]} (#{i + 1}/#{n})", map, e.x, e.y, d, picks)
+      s_push("#{label} #{name} #{{ 2 => 'down', 4 => 'left', 6 => 'right', 8 => 'up' }[d]} (#{i + 1}/#{n})", map, e.x, e.y, d, picks)
     end
   end
 
