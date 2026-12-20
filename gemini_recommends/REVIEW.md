@@ -3749,3 +3749,16 @@ Side quests now meet the target in every chapter (228/227).
 - **For you:** these caves are procedural stand-ins. Redraw any of them, give them fields, set dressing or music, or
   turn the stronger ones into proper dungeons. Keep the id, the arrival and the way out (both are listed in the yaml);
   the audit will tell you if a link breaks. The way-in sprite needs real art: a cave mouth, a drain grate, a stair.
+
+### 6. Eight old side quests opened to reboot saves
+These quests waited on old-story flags a reboot save never sets: First Lesson, the Scarecrow, the Lanterns and the
+Sound of Saltmere, Field Survey, Eleven Years, the Harpoon Rite, and the Glass Foal. None of them tells old-plot story;
+I checked every line for Kestrel, Meridian and Hesper. Their unlocks now also accept the reboot's own progress:
+- S195 with RB_CH1_STEP >= 3 (after the first partner);
+- Rimeholt's S195 with STORY_CHAPTER >= 11;
+- the Glass Foal's S195.
+
+Brother Teasel and the Ferrow's Landing lantern rope (the Quiet Way board) get the same page on S195 after the
+starter (`mapgen/trial_overlay.py`). That also gives reboot players the Elowen board in Chapter 1. Still closed:
+the Tart Thief (Kestrel's bond), Form 7-B (Hesper and Meridian), the Unown Murals (Nasrin's event has no talk row) and
+the plot-bound rest. Those are yours to rewrite or retire.

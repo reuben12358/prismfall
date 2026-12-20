@@ -104,7 +104,7 @@ tr.quest(:ZE_FORM_7B, {
 tr.quest(:ZE_FIELD_SURVEY, {
   :trial => :ZENITH, :title => "Field Survey: Coastal", :giver => "Grant Kiosk P-3NNY", :map => 108,
   :where => "any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth)", :rank => 1, :points => 2, :rec_level => 10, :chapter => 2,
-  :unlock => "switch(103)", :requires => [], :board => true, :tags => [:data, :fields],
+  :unlock => "switch(103) or (switch(195) and var(150) >= 3)", :requires => [], :board => true, :tags => [:data, :fields],
   :summary => "CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY.",
   :steps => { :ask => "Battle on three different fields (your Field Notes count them), then report to any P-3NNY kiosk." },
   :reward => { :items => [[:EXPCANDYS, 3]] },

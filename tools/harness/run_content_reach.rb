@@ -16,6 +16,7 @@ first = {}
   $game_switches[195] = true
   $game_variables[101] = act_of.call(ch)
   $game_variables[102] = ch
+  (1..ch).each { |c| $game_variables[149 + c] = 99 }   # the reboot's chapter steps (V150 + n - 1): this chapter at any point
   $player.badges = Array.new(18) { |i| i < [ch - 1, 18].min }
   4.times do
     tr.quest_ids.each do |qid|

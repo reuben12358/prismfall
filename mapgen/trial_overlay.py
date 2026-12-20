@@ -18,6 +18,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TALK = lambda key: {'script': 'pf_trial_talk(:%s)' % key}
 
 
+def reboot_too(e):
+    """the same page again for a story-reboot save (S195), after its first partner (RB_CH1_STEP >= 3): the reboot
+    never sets the old S103, and these givers carry side quests that tell no old-plot story (Claude, 2026-12-20; the
+    quests' unlocks take the same condition, Trials 110/112)"""
+    pg = dict(e['pages'][-1]); pg['cond'] = {'switch': 195, 'var': [150, 3]}
+    e['pages'].append(pg)
+    return e
+
+
 def ev(name, near, key=None, sprite=None, tile=None, cond=None, condition=None, trigger='action', cmds=None, d='down', move='fixed', through=False):
     pg = {'trigger': trigger, 'commands': ([{'comment': 'Condition: ' + condition}] if condition else []) + (cmds or [TALK(key)])}
     if sprite: pg['graphic'] = {'sprite': sprite, 'dir': d}
@@ -50,8 +59,8 @@ def item_once(name, near, item, condition):
 ST = {'switch': 'CH1_STARTER_GOT'}
 KIOSK = 4787            # tileset 34 (Tectonic Inside) console: the brass Grant Kiosk P-3NNY
 EVENTS = {
-    100: [ev('Brother Teasel', '@Accord plaque', 'TEASEL', 'NPC 23', cond=ST),
-          ev('Lantern rope', '@Accord plaque', cond=ST, cmds=[{'script': 'pf_trial_board(:ELOWEN)'}], sprite='Object ball'),
+    100: [reboot_too(ev('Brother Teasel', '@Accord plaque', 'TEASEL', 'NPC 23', cond=ST)),
+          reboot_too(ev('Lantern rope', '@Accord plaque', cond=ST, cmds=[{'script': 'pf_trial_board(:ELOWEN)'}], sprite='Object ball')),
           ev('Tart stall (thief)', '@Wenna Hale', 'TART_STALL', 'Followers/NICKIT', condition='quest_step(:EL_TART_THIEF) == :ask', trigger='touch'),
           ev('Nickit (kelp racks)', '@Kelp-drier', 'NICKIT_SIGHTING', 'Followers/NICKIT', trigger='touch',
              condition='quest_step(:EL_TART_THIEF) == :chase && chase(:EL_TART_THIEF) == 1'),

@@ -27,7 +27,7 @@ tr::SPEAKERS.merge!({
 tr.quest(:EL_FIRST_LESSON, {
   :trial => :ELOWEN, :title => "The First Lesson", :giver => "Brother Teasel", :map => 100,
   :where => "the wayshrine by the Accord plaque", :rank => 1, :points => 2, :rec_level => 5, :chapter => 1,
-  :unlock => "switch(103)", :board => false, :tags => [:kindness, :tutorial],
+  :unlock => "switch(103) or (switch(195) and var(150) >= 3)", :board => false, :tags => [:kindness, :tutorial],
   :summary => "Do one kind thing in Ferrow's Landing that nobody asked you to do. Then go back to Brother Teasel.",
   :steps => { :listen => "Do one kind thing nobody asks of you. Don't tell Brother Teasel what it was.",
               :return => "You did something. Go back to the wayshrine." },
@@ -195,7 +195,7 @@ tr.quest(:EL_TART_THIEF, {
 tr.quest(:EL_SCARECROW, {
   :trial => :ELOWEN, :title => "The Scarecrow Walks", :giver => "Coll Hale", :map => 523,
   :where => "the Hale farmhouse", :rank => 1, :points => 2, :rec_level => 9, :chapter => 1,
-  :unlock => "switch(103)", :board => true, :tags => [:mystery, :event_mon, :comedy],
+  :unlock => "switch(103) or (switch(195) and var(150) >= 3)", :board => true, :tags => [:mystery, :event_mon, :comedy],
   :summary => "Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow.",
   # Revision 16: the Sudowoodo is a Rock type (an answer to Tamsin), so in Chapter 1 it is only a spar; it can be
   # caught from Badge 2 on, in the :rematch scene (EL_SUDOWOODO), like Reborn's Pinsir/Heracross you can't catch yet.
@@ -385,7 +385,7 @@ tr.quest(:EL_TIDE_POOL_FEUD, {
 tr.quest(:EL_LANTERNS, {
   :trial => :ELOWEN, :title => "The Borrowed Lanterns", :giver => "Sister Hollin", :map => 140,
   :where => "the Saltmere Lantern House", :rank => 1, :points => 3, :rec_level => 12, :chapter => 2,
-  :unlock => "switch(103)", :board => true, :tags => [:search, :event_mon, :comedy, :kindness],
+  :unlock => "switch(103) or (switch(195) and var(150) >= 3)", :board => true, :tags => [:search, :event_mon, :comedy, :kindness],
   :summary => "The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating.",
   :steps => { :search => "Find the five borrowed lanterns around Saltmere.",
               :return => "Take the lanterns back to Sister Hollin." },
@@ -586,7 +586,7 @@ tr.quest(:EL_SOUND_OF_SALTMERE, {
 tr.quest(:EL_GLASS_FOAL, {
   :trial => :ELOWEN, :title => "The Orchard Sings", :giver => "Brother Teasel", :map => 100,
   :where => "the Ferrow's Landing wayshrine", :rank => 1, :points => 3, :rec_level => 15, :chapter => 2,
-  :unlock => "badges >= 1 && switch(105)", :board => true, :tags => [:spiritual, :chase, :event_mon, :bleed],
+  :unlock => "badges >= 1 && (switch(105) or switch(195))", :board => true, :tags => [:spiritual, :chase, :event_mon, :bleed],
   :summary => "Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass.",
   :steps => { :ask => "Go into the Glassed Orchard (only you can) and follow the chiming.",
               :follow => "Follow the glass hoofprints deeper into the Orchard.",
