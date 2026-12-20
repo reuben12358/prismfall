@@ -938,4 +938,18 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: 'Fernveil: Kage''s decoy'
+  at: [25, 71]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:FV_SCROLL) == :whalebone'}
+    - {script: 'pf_trial_talk(:FV_KAGE_ROAD)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: up}
+  story: fernveil
 raw: data/raw/712.npy

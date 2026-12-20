@@ -515,6 +515,13 @@ maps:
   160:
     name: Ebbmouth
     events:
+    - name: "Fernveil: Dockhand"
+      key: FV_DOCKHAND
+      near: "the south quay (12,50)"
+      sprite: "NPC 20"
+      trigger: action
+      condition: "quest_step(:FV_SCROLL) == :ebbmouth"
+      note: "The Stolen Scroll (127_Quests_Fernveil.rb), stop 1 of the chase; placed by mapgen/layouts/story_zzz_fernveil.py."
     - name: Net Loft door
       request: an interior 'the Net Loft' for skald Bersi Gullsong (suggest map 168);
         tally mast, nets, a feast table
@@ -1001,6 +1008,13 @@ maps:
   300:
     name: Rimeholt - Thane's Harbour
     events:
+    - name: "Fernveil: Kage"
+      key: FV_KAGE_QUAY
+      near: "the ice quay (29,22)"
+      sprite: "NPC 21"
+      trigger: action
+      condition: "quest_step(:FV_SCROLL) == :quay"
+      note: "The Stolen Scroll, stop 3: Kage (NINJA_ROGUE). story_zzz_fernveil.py."
     - name: Old Torstein
       key: TORSTEIN
       patch: 'Gemini''s ''Old Torstein'' (his pages are layouts/story_ch11.py''s:
@@ -2292,3 +2306,40 @@ maps:
       key: TRIAL_RUIN_CT_GRID_LEAK
       sprite: NPC 07
       trigger: action
+  712:
+    name: The Whalebone Road
+    events:
+    - name: "Fernveil: Kage's decoy"
+      key: FV_KAGE_ROAD
+      near: "mid-road, south of the arch (25,71)"
+      sprite: "NPC 21"
+      trigger: action
+      condition: "quest_step(:FV_SCROLL) == :whalebone"
+      note: "The Stolen Scroll, stop 2: Kage's smoke-bomb decoy. story_zzz_fernveil.py."
+  530:
+    name: Fernveil
+    events:
+    - name: "Master Renzo"
+      key: FV_RENZO
+      near: "the Academy courtyard (27,9)"
+      sprite: "NPC 22"
+      trigger: action
+      note: "Gemini's event; story_zzz_fernveil.py routes it. Parts I and III."
+    - name: "Kunoichi Mei"
+      key: FV_MEI
+      near: "the Academy courtyard (23,10)"
+      sprite: "NPC 13"
+      trigger: action
+      note: "Gemini's event, routed. Part II; Gemini's lines when no row runs."
+    - name: "Illusionist Ren"
+      key: FV_REN
+      near: "the village square (18,21)"
+      sprite: "NPC 25"
+      trigger: action
+      note: "Gemini's event, routed. Part IV, the clone gauntlet."
+    - name: "Chief Haru"
+      key: FV_HARU
+      near: "the Elder Fern Shrine (18,7)"
+      sprite: "NPC 26"
+      trigger: action
+      note: "Gemini's event: his welcome first, then Parts III-V."

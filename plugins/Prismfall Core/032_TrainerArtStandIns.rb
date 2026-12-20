@@ -17,6 +17,13 @@ module Prismfall
     :MERIDIAN_AGENT      => :MERIDIAN_AGENT_M,
     :ASHKAAR_SOLDIER     => :ASHKAAR_SOLDIER_M,
     :ISENMAR_SOLDIER     => :ISENMAR_SOLDIER_M,
+    # Fernveil's ninjas and the Directorate's recon pair (2026-12-20) until Gemini draws them
+    :NINJA_GENIN         => :BLACKBELT,
+    :NINJA_KUNOICHI      => :CRUSHGIRL,
+    :NINJA_ROGUE         => :BURGLAR,
+    :NINJA_PHANTOM       => :PSYCHIC_M,
+    :NINJA_CHIEF         => :GENTLEMAN,
+    :DIRECTORATE_RECON   => :MERIDIAN_AGENT_M,
     # The 17 Act III-V and Grounds Ladder rows retired 2026-11-26: Gemini delivered their front strips and overworld
     # sheets (gemini_recommends/2026-11-26_claude-integration-handoff §3). Add a row here for any new artless class.
     # The story reboot's nine cast classes stood in here until Gemini's art wave (2026-12-16) gave each its own front

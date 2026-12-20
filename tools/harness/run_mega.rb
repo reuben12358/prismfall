@@ -162,18 +162,23 @@ stones = []
 GameData::Item.each { |it| stones << it.id if it.is_mega_stone? }
 # Option A of docs/SETUP.md (the playable base) also ships the Legends Z-A Megas: more forms and stones than the 47
 # of Gen 6/7. Prismfall's Megas are the 47; the rest exist in the data and nothing in the game hands them out.
+# PrismfallMega::ZA_ADDED lists the Z-A stones brought in on purpose (Greninjite, the Fernveil questline).
+za      = (defined?(pm::ZA_ADDED) ? pm::ZA_ADDED : [])
 covered = pm::STONES.keys + pm::UNPLACED
+classic = covered - za
 extra   = stones - covered
-ours    = megas.select { |s| s.mega_stone && covered.include?(s.mega_stone) }
+ours    = megas.select { |s| s.mega_stone && classic.include?(s.mega_stone) }
 check("Gen 6/7 Mega forms: 47 with a stone + Rayquaza's Dragon Ascent (the data holds #{megas.length} Mega forms)",
       ours.length == 47 && megas.any? { |s| s.species == :RAYQUAZA && s.mega_move == :DRAGONASCENT },
       ours.map { |s| "#{s.species}_#{s.form}" }.first(6).join(","))
-check("47 Mega Stone items, each the stone of a form", (stones & covered).length == 47 &&
-      (stones & covered).all? { |s| megas.any? { |m| m.mega_stone == s } }, "#{(stones & covered).length}")
+check("47 Mega Stone items, each the stone of a form", (stones & classic).length == 47 &&
+      (stones & classic).all? { |s| megas.any? { |m| m.mega_stone == s } }, "#{(stones & classic).length}")
+check("the Z-A stones added on purpose (#{za.inspect}) are real stones of a form and placed in STONES",
+      za.all? { |s| stones.include?(s) && megas.any? { |m| m.mega_stone == s } && pm::STONES[s] }, za.inspect)
 ring = GameData::Item.try_get(pm::RING)
 check("the Mega Ring is a key item with the MegaRing flag", ring && ring.is_key_item? && ring.has_flag?("MegaRing"))
 check("every one of the 47 stones is placed (#{pm::STONES.length}) or listed as unplaced (#{pm::UNPLACED.length})",
-      (covered - stones).empty? && covered.uniq.length == covered.length && covered.length == 47,
+      (covered - stones).empty? && covered.uniq.length == covered.length && classic.length == 47,
       "unknown #{(covered - stones).inspect}")
 held = []
 GameData::Trainer.each { |t| t.pokemon.each { |pk| held << "#{t.trainer_type} #{t.real_name}: #{pk[:item]}" if extra.include?(pk[:item]) } }

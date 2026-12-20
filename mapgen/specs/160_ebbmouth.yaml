@@ -3012,3 +3012,17 @@ events:
     trigger: action
     move: fixed
   story: door_fixes
+- type: event
+  name: 'Fernveil: Dockhand'
+  at: [12, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:FV_SCROLL) == :ebbmouth'}
+    - {script: 'pf_trial_talk(:FV_DOCKHAND)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: up}
+  story: fernveil

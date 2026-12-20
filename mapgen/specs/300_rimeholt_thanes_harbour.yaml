@@ -1957,3 +1957,17 @@ events:
       var: [RB_CH10_STEP, 1]
     through: true
   story: reboot_roads
+- type: event
+  name: 'Fernveil: Kage'
+  at: [29, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:FV_SCROLL) == :quay'}
+    - {script: 'pf_trial_talk(:FV_KAGE_QUAY)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: down}
+  story: fernveil

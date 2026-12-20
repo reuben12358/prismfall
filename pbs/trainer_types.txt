@@ -860,3 +860,41 @@ Name = Keeper of
 Gender = Mixed
 BaseMoney = 120
 SkillLevel = 100
+#-------------------------------
+# Fernveil, the hidden village (design/FERNVEIL_NINJA_ARC.md; names Gemini's, teams Claude's, 2026-12-20).
+# Stand-in art until drawn: plugins/Prismfall Core/032_TrainerArtStandIns.rb.
+[NINJA_GENIN]
+Name = Fernveil Genin
+Gender = Mixed
+BaseMoney = 40
+SkillLevel = 48
+#-------------------------------
+[NINJA_KUNOICHI]
+Name = Fernveil Kunoichi
+Gender = Female
+BaseMoney = 60
+SkillLevel = 64
+#-------------------------------
+[NINJA_ROGUE]
+Name = Leaf-Breaker
+Gender = Male
+BaseMoney = 90
+SkillLevel = 100
+#-------------------------------
+[NINJA_PHANTOM]
+Name = Illusionist
+Gender = Male
+BaseMoney = 100
+SkillLevel = 100
+#-------------------------------
+[NINJA_CHIEF]
+Name = Fernveil Chief
+Gender = Male
+BaseMoney = 150
+SkillLevel = 100
+#-------------------------------
+[DIRECTORATE_RECON]
+Name = Directorate Recon
+Gender = Mixed
+BaseMoney = 50
+SkillLevel = 64

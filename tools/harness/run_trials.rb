@@ -176,6 +176,10 @@ walk = lambda do |qid, list, path|
       elsif e[:beauty_contest]
         cmd_errors << "#{path}: unknown Beauty Contest #{e[:beauty_contest]}" if !Prismfall::BeautyContest.exists?(e[:beauty_contest])
         walk.call(qid, e[:won], path + ">won"); walk.call(qid, e[:lost], path + ">lost")
+      elsif e[:partner_battle] || e[:clone_gauntlet]   # 127 (Fernveil): a double beside a partner; Ren's copies
+        specs = e[:partner_battle] || [e[:clone_gauntlet][1]]
+        specs.each { |t| cmd_errors << "#{path}: no trainer #{t.inspect}" if !GameData::Trainer.exists?(t[0], t[1], t[2] || 0) }
+        walk.call(qid, e[:won], path + ">won"); walk.call(qid, e[:lost], path + ">lost")
       elsif e[:trainer] || e[:gauntlet]
         (e[:gauntlet] || [e[:trainer]]).each do |t|
           cmd_errors << "#{path}: no trainer #{t.inspect}" if !GameData::Trainer.exists?(t[0], t[1], t[2] || 0)
@@ -1519,6 +1523,105 @@ rotom = mk(:ROTOM, 30, [:THUNDERSHOCK, :ASTONISH])   # room for the appliance mo
 used = ItemHandlers.triggerUseOnPokemon(:ROTOMCATALOG, 1, rotom, catalog_scene)
 check("the Catalog turns a Rotom into Wash Rotom (Electric/Water) and it learns Hydro Pump", used && rotom.form == 2 && rotom.types == [:ELECTRIC, :WATER] && rotom.hasMove?(:HYDROPUMP),
       "#{used.inspect} form #{rotom.form} #{rotom.types.inspect}")
+
+#-------------------------------------------------------------------------------
+section("15. Fernveil, the hidden village (127_Quests_Fernveil.rb): five parts through the 530 / 160 / 712 / 300 events")
+#-------------------------------------------------------------------------------
+# Every fight is a real battle (the Lv 100 test team: a logic test of the chain, not a balance test). Ren's copies are
+# dealt with a fixed real copy (the deal is random in play): one wrong pick, then the right one.
+fv_q = [:FV_ACADEMY, :FV_CANOPY, :FV_SCROLL, :FV_SHADOWS, :FV_CROWN]
+fv_q.each { |q| tr.reset(q) }
+cg = Prismfall::CloneGauntlet
+cg.facts.clear
+fv_fight = lambda do |quest, key, answers, tries = 4|
+  log = nil
+  tries.times do |i|
+    break if !tr.talk_ready?(key) || (i > 0 && !tr.active?(quest))
+    $player.heal_party
+    srand(9300 + i)
+    # a lost fight leaves the after-win answers unused: no "used every answer" check here (the outcome checks say it)
+    Prismfall::Trials.answers = (i == 0 ? answers : answers.drop(1)).dup
+    TRANSCRIPT << "-- talk #{key}"
+    log = Harness::BattleLog.new("talk #{key}")
+    Harness.current_log = log
+    begin
+      pf_trial_talk(key)
+    ensure
+      Harness.current_log = nil
+      Prismfall::Trials.answers = []
+    end
+    TRANSCRIPT << log.text.lines.map { |l| "    | #{l.rstrip}" }.join("\n") if log.battle || !log.errors.empty?
+    log.errors.each { |e| check("no engine error in talk #{key}", false, e.inspect[0, 300]) }
+  end
+  log
+end
+$player.party = gauntlet_team.call
+check("the five Fernveil quests are wired (no stubs), keyed to Gemini's four ninjas and the three chase stops",
+      fv_q.all? { |q| tr.get(q) && !tr.get(q)[:stub] } && %i[FV_RENZO FV_MEI FV_REN FV_HARU FV_DOCKHAND FV_KAGE_ROAD FV_KAGE_QUAY].all? { |k| tr::TALK[k] })
+badges9.call(1)
+check("Part I waits for the second badge (the village opens at two)", tr.state(:FV_ACADEMY) == :locked && !tr.talk_ready?(:FV_RENZO))
+badges9.call(2)
+check("with two badges Master Renzo offers the Academy test", tr.state(:FV_ACADEMY) == :available && tr.talk_ready?(:FV_RENZO))
+lg = fv_fight.call(:FV_ACADEMY, :FV_RENZO, ["I'm ready."])
+check("the Academy test: Kai, Nori and Taro back to back; the Leaf Ribbon, a Smoke Ball, Exp. Candy S; the lead and the badges recorded for Ren",
+      tr.done?(:FV_ACADEMY) && tr.flag(:FV_ACADEMY, :leaf_ribbon) && $bag.has?(:SMOKEBALL) && $bag.has?(:EXPCANDYS) &&
+      cg.facts[:academy_lead] == :SNORLAX && cg.facts[:academy_badges] == 2 && lg && lg.text.include?("Taro"),
+      "#{tr.state(:FV_ACADEMY)} #{cg.facts.inspect}")
+badges9.call(4)
+check("Part II waits for five badges (Mei keeps Gemini's line)", tr.state(:FV_CANOPY) == :locked && !tr.talk_ready?(:FV_MEI))
+badges9.call(5)
+lg = fv_fight.call(:FV_CANOPY, :FV_MEI, ["Lead the way."])
+check("the Lantern Gate: a double beside Mei against Sorrel and Tamar, won; the Expert Belt; Mei recorded as the partner, with four decoys",
+      tr.done?(:FV_CANOPY) && $bag.has?(:EXPERTBELT) && $bag.has?(:EXPCANDYM) && cg.facts[:partner] == "Kunoichi Mei" &&
+      cg.facts[:partner_decoys].length == 4 && lg && lg.text.include?("Sorrel") && lg.text.include?("Tamar"),
+      "#{tr.state(:FV_CANOPY)} #{cg.facts[:partner].inspect}")
+badges9.call(9)
+otalk(:FV_RENZO, ["I'll find him."])
+check("Part III: Renzo sends you after Kage (step :ebbmouth); only the Ebbmouth dockhand's row is live",
+      tr.at?(:FV_SCROLL, :ebbmouth) && tr.talk_ready?(:FV_DOCKHAND) && !tr.talk_ready?(:FV_KAGE_ROAD) && !tr.talk_ready?(:FV_KAGE_QUAY), tr.step(:FV_SCROLL))
+otalk(:FV_DOCKHAND)
+check("the dockhand points up the Whalebone Road (step :whalebone)", tr.at?(:FV_SCROLL, :whalebone) && !tr.talk_ready?(:FV_DOCKHAND), tr.step(:FV_SCROLL))
+otalk(:FV_KAGE_ROAD)
+check("the decoy on the Whalebone Road: step :quay", tr.at?(:FV_SCROLL, :quay) && tr.talk_ready?(:FV_KAGE_QUAY), tr.step(:FV_SCROLL))
+fv_fight.call(:FV_SCROLL, :FV_KAGE_QUAY, [])
+check("Kage beaten on Rimeholt's quay: step :return", tr.at?(:FV_SCROLL, :return), tr.step(:FV_SCROLL))
+otalk(:FV_HARU, ["Muscle Band."])
+check("the scroll back to Haru: done; the Muscle Band of the two", tr.done?(:FV_SCROLL) && $bag.has?(:MUSCLEBAND) && !$bag.has?(:WISEGLASSES), tr.state(:FV_SCROLL))
+badges9.call(11)
+check("Part IV waits for twelve badges", tr.state(:FV_SHADOWS) == :locked)
+badges9.call(12)
+$player.party = $player.party.first(5)
+otalk(:FV_HARU)
+fro = all_mons9.call.find { |pk| pk.isSpecies?(:FROAKIE) }
+check("at twelve badges Haru gives the Froakie: Torrent (not Protean), at the segment's band; step :copies, Ren not yet live",
+      fro && fro.ability_id == :TORRENT && fro.level >= 60 && em.status(:FV_FROAKIE) == :gifted && tr.at?(:FV_SHADOWS, :copies) &&
+      !tr.talk_ready?(:FV_REN), fro ? "Lv #{fro.level} #{fro.ability_id}" : "no Froakie")
+$player.party.delete(fro)
+badges9.call(13)
+deals = [2, 0]
+deal_orig = cg.method(:deal)
+cg.define_singleton_method(:deal) { |rng = Random.new| real, lines = deal_orig.call(rng); want = deals.shift || 0; [want, lines] }
+lg = fv_fight.call(:FV_SHADOWS, :FV_REN, [], 1)
+cg.define_singleton_method(:deal, deal_orig)
+check("Ren's copies at thirteen badges: a wrong pick pops a copy, the right one is a real fight; won, step :stone, no stone yet",
+      tr.at?(:FV_SHADOWS, :stone) && !$bag.has?(:GRENINJITE) && lg && lg.text.include?("Ren") &&
+      TRANSCRIPT.last(80).any? { |l| l.include?("was a fake") }, tr.step(:FV_SHADOWS))
+otalk(:FV_HARU)
+check("Haru keeps the Greninjite before the sixteenth badge (S-rated Mega: PrismfallMega::S_MEGA_BADGES)",
+      tr.at?(:FV_SHADOWS, :stone) && !$bag.has?(:GRENINJITE) && PrismfallMega::STONES[:GRENINJITE][:badges] == PrismfallMega::S_MEGA_BADGES)
+badges9.call(16)
+otalk(:FV_HARU)
+check("with sixteen badges the Greninjite: Part IV done", tr.done?(:FV_SHADOWS) && $bag.has?(:GRENINJITE), tr.state(:FV_SHADOWS))
+check("Part V waits for seventeen badges", tr.state(:FV_CROWN) == :locked)
+badges9.call(17)
+$player.party = gauntlet_team.call
+fv_fight.call(:FV_CROWN, :FV_HARU, ["I will.", "Loaded Dice."])
+check("the Leaf Crown: Chief Haru beaten; the Loaded Dice; Shadow of Fernveil",
+      tr.done?(:FV_CROWN) && $bag.has?(:LOADEDDICE) && tr.flag(:FV_CROWN, :shadow_of_fernveil), tr.state(:FV_CROWN))
+fv_types = %i[NINJA_ROGUE NINJA_PHANTOM NINJA_CHIEF]
+check("Kage, Ren and Haru have Hard (+100) and Casual (+200) teams; Haru holds the Mega Ring and Greninjite in every mode",
+      [["Kage", :NINJA_ROGUE], ["Ren", :NINJA_PHANTOM], ["Haru", :NINJA_CHIEF]].all? { |n, t| [0, 100, 200].all? { |v| GameData::Trainer.exists?(t, n, v) } } &&
+      [0, 100, 200].all? { |v| h = GameData::Trainer.get(:NINJA_CHIEF, "Haru", v); h.items.include?(:MEGARING) && h.pokemon.any? { |pk| pk[:item] == :GRENINJITE } })
 
 #-------------------------------------------------------------------------------
 fails = RESULTS.reject { |r| r[1] }

@@ -439,8 +439,10 @@ module Prismfall
       return (h[:facts] ||= {})
     end
 
-    def self.record(key, value)
+    # decoys: the wrong answers the copies may claim for this fact (Mei's scene passes the other ninjas' names)
+    def self.record(key, value, decoys: nil)
       facts[key.to_sym] = value
+      facts[:"#{key}_decoys"] = Array(decoys).map(&:to_s) if decoys && !Array(decoys).empty?
     end
 
     # [fact text with {1}, the true value, decoys] the player can know
@@ -463,7 +465,7 @@ module Prismfall
         when :academy_badges
           qs << ["You held {1} badges when you came to the Academy.", v.to_s, ((0..8).to_a - [v]).first(4).map(&:to_s)]
         when :partner
-          qs << ["Your partner in the stealth trial was {1}.", v.to_s, (facts[:partner_decoys] || %w[Hana Ren Sora Kai])]
+          qs << ["When the Directorate's scouts came to the gate, {1} fought beside you.", v.to_s, (facts[:partner_decoys] || %w[Hana Ren Sora Kai])]
         end
       end
       qs << ["You have {1} badges now.", Prismfall.badge_count.to_s,

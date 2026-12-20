@@ -116,6 +116,8 @@ module PrismfallMega
     :HERACRONITE   => { :badges => 16, :how => :hidden, :map => 524, :where => "Gossamer Wood, the old sap tree", :source => :MEGA_STONE_HERACRONITE },
     :LOPUNNITE     => { :badges => 16, :how => :quest,  :map => 154, :where => "Pell Playhouse, the Grand Stage: Dorian's encore", :source => :EL_ENCORE },
     :KANGASKHANITE => { :badges => 16, :how => :boss,   :map => 560, :where => "Frostflat Causeway: the Causeway Matriarch", :source => :IS_CAUSEWAY_MATRIARCH },
+    # The one Legends Z-A stone in the game (ZA_ADDED): Mega Greninja is S-rated (Protean), so Act V like the rest
+    :GRENINJITE    => { :badges => 16, :how => :quest,  :map => 530, :where => "Fernveil, Chief Haru: the stone Ren's copies were guarding (Five Shadows, One Truth)", :source => :FV_SHADOWS },
     # 17 badges (after Celestine): Steel and Poison no longer answer the next Warden (Sigrun, Dragon)
     :BEEDRILLITE   => { :badges => 17, :how => :hidden, :map => 703, :where => "Gossamer Heartwood, inside the old hive", :source => :MEGA_STONE_BEEDRILLITE },
     :SCIZORITE     => { :badges => 17, :how => :item,   :map => 383, :where => "Vane Hall, Gravenmoor: Morwen Vane's trophy case", :source => :MEGA_STONE_SCIZORITE },
@@ -165,6 +167,9 @@ module PrismfallMega
 
   # In the base data but not placed: their species are not in Velmora (POKEMON_AVAILABILITY.md section 4).
   UNPLACED = [:MEWTWONITEX, :MEWTWONITEY, :DIANCITE].freeze
+  # Prismfall's Megas are the 47 of Gen 6/7, plus the Legends Z-A ones listed here on purpose (the Fernveil questline,
+  # Reuben 2026-12-19: Froakie at 12 badges and its stone after Nyx). Every other Z-A stone stays in nobody's hands.
+  ZA_ADDED = [:GRENINJITE].freeze
 
   #-----------------------------------------------------------------------------
   # Mega showpieces on Prismfall fields (design/MEGA_EVOLUTION.md section 3).
