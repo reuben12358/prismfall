@@ -140,9 +140,11 @@ def cliff_kit(prefix, glass):
             s = nz(x, 0, seed)
             v = (2 if y < 20 else 1) + (1 if s > 0.7 else 0)
             if y > 34: v = max(0, v - 1)
-            if (x + seed) % 7 == 0 and nz(x, y, seed + 2) > 0.4: v = 3
-            if (x + seed) % 11 == 4 and nz(x, y // 6, seed + 5) > 0.35: return FACE[4] if y % 9 else GLASS[6]   # vertical sheen
-            if nz(x, y, seed + 9) > 0.997: return EMBER[2]
+            if ((x + y // 2) + seed) % 9 == 0 and nz(x, y, seed + 2) > 0.45:
+                return GLASS[3]
+            if ((x + y // 3) + seed) % 13 == 4 and nz(x // 2, y // 4, seed + 5) > 0.55:
+                return GLASS[4]
+            if nz(x, y, seed + 9) > 0.997: return EMBER[1]
             return FACE[min(v, 3)]
         band = (y + int(2 * math.sin((x + seed) / 3.0))) // 3
         c = STRATA[1 + (band % 3)]

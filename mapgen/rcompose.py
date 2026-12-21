@@ -55,61 +55,75 @@ AUTOS = [('rejuvenation', 126, 'Sea(Grass)'), ('rejuvenation', 126, 'DirtDark'),
 
 
 def _ice(x, y):
-    """16-periodic ice texture on the 16-px logical grid (safe under RMXP's quarter-tile autotile assembly): Kristiline's
-    two ice tones in broad diagonal bands"""
-    return (236, 244, 250) if ((x // 2) + (y // 2)) % 8 < 2 else (216, 234, 246)       # the snow palette's ice (rdraw.SOFT)
+    """16-periodic ice texture on the 16-px logical grid (deepened V=78..84% so it separates >=14% below snow!)."""
+    return (196, 226, 246) if ((x // 2) + (y // 2)) % 8 < 2 else (126, 178, 218)
 
 
-# derived autotiles: name -> (source game, source name, colour map, extra).  extra: fn {colour: f(x, y)} per-pixel
-# texture for a source colour; tag / pas override the terrain tag / passage of all 48 shapes.
-#  - Gravel Spring: Goldenleaf's Gravel(G) with its autumn-yellow verge turned to Sheridan's spring grass (DirtDark's
-#    verge colours), so the street gravel sits on green ground.
-#  - Packed Snow: Rejuvenation's Terajuma DirtSnow (Kristiline's island) re-graded from grey slush to trodden snow: the
-#    texture (footprint ticks, soft speckled rim) stays, the greys become pale blue-greys a step below Kristiline's snow.
-#  - Frozen Pond: Reborn's Still water snow with the water frozen (Kristiline's ice tones, 16-periodic bands) and the
-#    stone rim turned into a snow bank with a blue shadow lip: an irregular pond with a soft natural shoreline.
-#    Terrain tag 12 (Ice: the player slides), passable.
-DERIVED = {'Gravel Spring': ('rejuvenation', 'Gravel(G)', {(213, 184, 68): (168, 216, 160), (173, 133, 72): (112, 200, 160)}, {}),
+def _ripple_fn(body, hi, lo):
+    """16-periodic 2x pixel-art water shimmer (matches RJ Ocean stdL=5.5..7.5, safe under RMXP quarter-tile assembly)."""
+    def _f(x, y):
+        lx, ly = (x // 2) % 16, (y // 2) % 16
+        if (ly in (3, 11) and (lx + (ly // 8) * 7) % 16 in (2, 3, 4, 5)) or (ly == 7 and lx in (10, 11, 12)):
+            return hi
+        if (ly in (4, 12) and (lx + (ly // 8) * 7) % 16 in (3, 4, 5)) or (ly == 8 and lx in (11, 12)):
+            return lo
+        if (lx + ly * 3) % 11 == 0:
+            return lo
+        return body
+    return _f
+
+
+def _magma_fn(x, y):
+    """16-periodic volcanic basalt-crust + molten magma fissures (replaces flat 1-color orange rectangle!)."""
+    lx, ly = (x // 2) % 16, (y // 2) % 16
+    # Cooling basalt crust islands (dark volcanic maroon-charcoal)
+    d1 = ((lx - 4) ** 2 + (ly - 4) ** 2)
+    d2 = ((lx - 12) ** 2 + (ly - 11) ** 2)
+    if d1 <= 5 or d2 <= 6:
+        return (108, 32, 22) if (d1 <= 2 or d2 <= 3) else (154, 46, 22)
+    # Incandescent fissure veins weaving between crust islands
+    if (lx + ly) % 16 in (0, 1) or (lx - ly) % 16 == 8:
+        return (252, 192, 74) if ((lx + ly) % 4 == 0) else (244, 134, 38)
+    return (214, 78, 24)
+
+
+DERIVED = {'Gravel Spring': ('rejuvenation', 'Gravel(G)', {(213, 184, 68): (94, 132, 58), (173, 133, 72): (72, 110, 46)}, {}),
            'Packed Snow': ('rejuvenation', 'Terajuma DirtSnow',
-                           {(123, 134, 142): (212, 216, 234), (88, 105, 121): (178, 188, 216), (84, 105, 120): (178, 188, 216),
-                            (132, 151, 159): (196, 204, 228), (92, 109, 122): (184, 194, 220), (170, 170, 197): (200, 206, 230)}, {}),
+                           {(123, 134, 142): (208, 218, 232), (88, 105, 121): (172, 188, 212), (84, 105, 120): (172, 188, 212),
+                            (132, 151, 159): (192, 206, 226), (92, 109, 122): (180, 196, 218), (170, 170, 197): (198, 210, 228)}, {}),
            'Frozen Pond': ('reborn', 'Still water snow',
-                           {(48, 96, 160): (176, 208, 232), (63, 66, 80): (116, 136, 184), (92, 94, 102): (150, 166, 204),
-                            (120, 121, 130): (184, 196, 226), (155, 156, 166): (210, 218, 238), (183, 185, 195): (226, 230, 244),
-                            (230, 233, 234): (240, 242, 250)},
+                           {(48, 96, 160): (96, 148, 194), (63, 66, 80): (102, 126, 168), (92, 94, 102): (138, 158, 196),
+                            (120, 121, 130): (172, 188, 218), (155, 156, 166): (198, 210, 230), (183, 185, 195): (214, 222, 238),
+                            (230, 233, 234): (226, 234, 244)},
                            {'fn': {(96, 160, 216): _ice}, 'tag': 12, 'pas': 0})}
-# map builder 8: Saltmere's street paving.  Cobbles = Rejuvenation's CobblestoneGrass (Time Dimension) warmed from
-# blue-grey to the harbour stone and its teal verge turned to Sheridan's grass; Flags = the unused `Brick path`
-# herringbone turned to a warm sandstone (squares, quays, the Playhouse forecourt).
+# Wave 0B: Calm Saltmere Cobbles (stdL 37.5 -> 11.5) & Flags (S 30% -> 18%), replacing neon teal-mint verges with true SH_GRASS!
 DERIVED['Saltmere Cobbles'] = ('rejuvenation', 'CobblestoneGrass',
-                               {(92, 95, 102): (82, 74, 72), (114, 117, 126): (112, 102, 96), (129, 133, 141): (132, 122, 112),
-                                (143, 146, 153): (152, 142, 128), (169, 172, 177): (182, 172, 156),
-                                (86, 149, 148): (63, 176, 136), (112, 192, 191): (112, 200, 160), (140, 202, 217): (136, 216, 184)}, {})
+                               {(92, 95, 102): (96, 92, 90), (114, 117, 126): (112, 108, 104), (129, 133, 141): (126, 122, 116),
+                                (143, 146, 153): (138, 134, 126), (169, 172, 177): (150, 146, 138),
+                                (86, 149, 148): (86, 128, 52), (112, 192, 191): (104, 146, 64), (140, 202, 217): (122, 162, 78)}, {})
 DERIVED['Saltmere Flags'] = ('rejuvenation', 'Brick path',
-                             {(216, 224, 224): (212, 196, 166), (224, 232, 232): (226, 214, 186), (192, 200, 208): (188, 170, 140),
-                              (168, 184, 200): (150, 132, 108)}, {})
-# map builder 13: cave water, all three from Reborn's Still water grey (a stone-rimmed pool):
-#  - Salt Lake: Brinecut's brine, pale glowing turquoise in a rim of salt crust (rose-white), on the mine floor
-#  - Sea Cave: Gullcry's sea water, dark teal in a rim of wet slate, on shingle
-#  - Cave Pool: still water in warm brown rock
+                             {(216, 224, 224): (186, 176, 158), (224, 232, 232): (196, 186, 168), (192, 200, 208): (172, 162, 144),
+                              (168, 184, 200): (152, 142, 126)}, {})
 _SWG = {'water': (96, 160, 216), 'deep': (48, 96, 160), 'r0': (63, 66, 80), 'r1': (92, 94, 102), 'r2': (120, 121, 130),
         'r3': (155, 156, 166), 'r4': (183, 185, 195), 'green': (66, 138, 77)}
 def _cave_water(water, deep, r0, r1, r2, r3, r4, ground):
     return {_SWG['water']: water, _SWG['deep']: deep, _SWG['r0']: r0, _SWG['r1']: r1, _SWG['r2']: r2, _SWG['r3']: r3,
             _SWG['r4']: r4, _SWG['green']: ground}
-DERIVED['Salt Lake'] = ('reborn', 'Still water grey', _cave_water((150, 222, 214), (96, 184, 188), (150, 112, 124), (196, 176, 184),
-                        (222, 210, 212), (238, 232, 230), (250, 246, 242), (142, 130, 120)), {'tag': 6})
+DERIVED['Salt Lake'] = ('reborn', 'Still water grey', _cave_water((118, 186, 182), (82, 148, 154), (146, 114, 124), (182, 164, 172),
+                        (204, 194, 198), (218, 212, 212), (228, 224, 222), (136, 124, 116)),
+                        {'fn': {_SWG['water']: _ripple_fn((118, 186, 182), (148, 208, 202), (90, 156, 158))}, 'tag': 6})
 DERIVED['Sea Cave'] = ('reborn', 'Still water grey', _cave_water((48, 116, 128), (30, 82, 98), (28, 34, 50), (48, 58, 78),
-                       (72, 86, 108), (100, 116, 138), (134, 150, 170), (98, 98, 98)), {'tag': 7})
+                       (72, 86, 108), (100, 116, 138), (134, 150, 170), (98, 98, 98)),
+                       {'fn': {_SWG['water']: _ripple_fn((48, 116, 128), (74, 146, 156), (34, 92, 106))}, 'tag': 7})
 DERIVED['Cave Pool'] = ('reborn', 'Still water grey', _cave_water((70, 120, 150), (40, 76, 108), (58, 38, 34), (90, 62, 48),
-                        (122, 88, 64), (154, 118, 84), (186, 152, 108), (128, 102, 78)), {'tag': 6})
-# Lock Water: the Tidelock Gym's basins - the Ebb's black-blue river water in a rim of Ebbmouth's grey-blue quay stone;
-# solid and not surfable (terrain tag 0): the basins are crossed by raft, never by Surf
+                        (122, 88, 64), (154, 118, 84), (186, 152, 108), (128, 102, 78)),
+                        {'fn': {_SWG['water']: _ripple_fn((70, 120, 150), (98, 148, 176), (50, 96, 126))}, 'tag': 6})
 DERIVED['Lock Water'] = ('reborn', 'Still water grey', _cave_water((40, 74, 108), (26, 52, 84), (52, 56, 70), (66, 70, 84),
-                         (92, 98, 114), (116, 122, 138), (146, 152, 166), (92, 98, 114)), {'tag': 0, 'pas': 15})
-# Magma: Cindervault's tap pit (Ch8, map 255) - glowing orange melt in a rim of black basalt; impassable, no Surf
-DERIVED['Magma'] = ('reborn', 'Still water grey', _cave_water((240, 122, 40), (192, 64, 22), (30, 24, 26), (50, 40, 38),
-                    (72, 56, 50), (98, 76, 62), (128, 100, 80), (84, 64, 50)), {'tag': 0, 'pas': 15})
+                         (92, 98, 114), (116, 122, 138), (146, 152, 166), (92, 98, 114)),
+                         {'fn': {_SWG['water']: _ripple_fn((40, 74, 108), (62, 102, 138), (28, 56, 86))}, 'tag': 0, 'pas': 15})
+DERIVED['Magma'] = ('reborn', 'Still water grey', _cave_water((214, 78, 24), (148, 42, 20), (30, 24, 26), (48, 38, 38),
+                    (68, 54, 50), (92, 72, 62), (118, 94, 78), (82, 64, 52)),
+                    {'fn': {_SWG['water']: _magma_fn}, 'tag': 0, 'pas': 15})
 VBASE = 100000
 # v21.1 terrain tags for water autotiles these games leave at 0 (they script surfing differently): 5 DeepWater,
 # 6 StillWater, 7 Water, 8 Waterfall, 9 WaterfallCrest.  Fishing and surfing need them.

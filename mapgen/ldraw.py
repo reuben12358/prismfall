@@ -103,8 +103,13 @@ def glow(im, cx, cy, r, c, a=0.5):
             if d <= r: blend(im, x, y, c, a * (1 - d / r) ** 1.5)
 
 
+# Calm ground ramps (Wave 0B, matching RJ White path2 stdL=6.7 & Neo Gearen road ΔL=50..74):
+PAVE_MARBLE = [(164, 162, 158), (174, 171, 166), (184, 181, 175), (194, 191, 184), (202, 199, 192)]
+PAVE_CREAM = [(166, 156, 138), (178, 168, 148), (188, 178, 158), (198, 188, 168), (206, 198, 178)]
+BASALT_ROAD = [(88, 92, 106), (104, 108, 122), (118, 122, 136), (130, 134, 146), (142, 146, 158)]
+
 # ================================================================== ground
-def pave(v, ramp=MARBLE, seed=0):
+def pave(v, ramp=PAVE_MARBLE, seed=0):
     """big marble slabs, two staggered courses per tile (8 px), seams on fixed lines so every variant tiles"""
     im = new()
     for y in range(16):
@@ -119,9 +124,9 @@ def pave(v, ramp=MARBLE, seed=0):
     for x, y0, y1 in ((0, 0, 6), (8, 8, 14)):
         Vl(im, x, y0, y1, A(ramp[1])); Vl(im, (x + 1) % 16, y0, y1, A(ramp[4]))
     r = random.Random(v * 13 + seed)
-    for _ in range(2 + v):                          # veins and wear
+    for _ in range(2 + v):                          # subtle veins and wear
         x, y = r.randrange(16), r.randrange(16)
-        for k in range(r.randrange(2, 5)):
+        for k in range(r.randrange(2, 4)):
             if 0 <= x < 16 and 0 <= y < 16 and y not in (7, 15): P(im, x, y, A(ramp[1] if v % 2 else ramp[2]))
             x += r.choice((-1, 0, 1)); y += 1
     if v == 3:                                       # a brass survey stud
@@ -129,8 +134,8 @@ def pave(v, ramp=MARBLE, seed=0):
     return im
 
 
-def setts(v, ramp=BASALT, seed=0, wet=False):
-    """square-cut setts (the tram roadway / the Lowlight), 4x4 px, mortar lines"""
+def setts(v, ramp=BASALT_ROAD, seed=0, wet=False):
+    """square-cut setts (the tram roadway / the Lowlight), 4x4 px, calm mortar lines"""
     im = new()
     for y in range(16):
         for x in range(16):
@@ -1759,7 +1764,7 @@ def pieces():
         out['lm_low%d' % v] = (setts(v, SOOT, seed=7, wet=(v == 3)), ['G'], None)
     for v in range(2):
         out['lm_road%d' % v] = (setts(v), ['G'], None)
-        out['lm_plaza%d' % v] = (pave(v + 1, CREAM, seed=5), ['G'], None)
+        out['lm_plaza%d' % v] = (pave(v + 1, PAVE_CREAM, seed=5), ['G'], None)
     for k in ('h', 'v', 'x'): out['lm_track_%s' % k] = (track(k), ['G'], None)
     for s in 'NSWE': out['lm_kerb%s' % s] = (kerb(s), ['G'], None)
     for k in ('h', 'v', 'x', 'ne', 'nw', 'se', 'sw'): out['lm_inlay_%s' % k] = (inlay(k), ['G'], None)

@@ -56,13 +56,14 @@ def snowify(im, mode):
             r, g, b, a = px[xx, yy]
             if not a: continue
             h, s_, v = colorsys.rgb_to_hsv(r / 255., g / 255., b / 255.)
-            if 0.17 < h < 0.5 and s_ > 0.15:                      # foliage / grass -> snow
+            if 0.17 < h < 0.5 and s_ > 0.15:                      # foliage / grass -> cool periwinkle snow (V<=0.90)
                 if mode == 'tree':
-                    v2 = min(1.0, 0.45 + v * 0.62); col = colorsys.hsv_to_rgb(0.58, 0.10 + 0.25 * (1 - v), v2)
+                    v2 = min(0.92, 0.45 + v * 0.52); col = colorsys.hsv_to_rgb(0.58, 0.10 + 0.22 * (1 - v), v2)
                 else:
-                    v2 = min(1.0, 0.62 + v * 0.42); col = colorsys.hsv_to_rgb(0.60, 0.06 + 0.12 * (1 - v), v2)
-            elif (h < 0.13 or h > 0.92) and s_ > 0.12:               # earth / bark -> slate blue-grey
-                col = colorsys.hsv_to_rgb(0.62, 0.16 + 0.1 * s_, v * (0.92 if mode == 'cliff' else 0.98))
+                    v2 = min(0.90, 0.56 + v * 0.34); col = colorsys.hsv_to_rgb(0.59, 0.08 + 0.14 * (1 - v), v2)
+            elif (h < 0.13 or h > 0.92) and s_ > 0.12:               # earth / bark -> lifted slate blue-grey (prevents stdL=87 cliff!)
+                v_rock = (0.24 + v * 0.58) if mode == 'cliff' else (0.12 + v * 0.84)
+                col = colorsys.hsv_to_rgb(0.61, 0.14 + 0.10 * s_, min(0.92, v_rock))
             else:
                 continue
             px[xx, yy] = tuple(int(c * 255) for c in col) + (a,)
@@ -151,19 +152,25 @@ def dyegrass(im, col):
     return im
 
 
-def chalkify(im, ramp=None, greens=False):
-    """recolour a cliff tile: browns / mauves -> the chalk ramp (dark crevices stay a cool grey); grass caps untouched
-    (greens=True, map builder 12: moss and grass go to the ramp too, for the war desert)"""
+def chalkify(im, ramp=None, greens=False, is_face=False):
+    """recolour a cliff tile: browns / mauves -> the chalk ramp (dark crevices stay a cool grey);
+    overhanging grass tufts are desaturated toward coastal sage (and removed on lower chalk face rows)."""
     px = im.load()
+    ramp_ = ramp or CHALK_RAMP
     for yy in range(im.height):
         for xx in range(im.width):
             r, g, b, a = px[xx, yy]
             if not a: continue
             h, s_, v = colorsys.rgb_to_hsv(r / 255., g / 255., b / 255.)
-            if (h < 0.14 or h > 0.85) and s_ > 0.08 or (greens and 0.14 <= h <= 0.6 and s_ > 0.12):
+            is_green = (0.14 <= h <= 0.6 and s_ > 0.12)
+            if (h < 0.14 or h > 0.85) and s_ > 0.08 or (is_green and (greens or (is_face and yy >= 14))):
                 t = max(0.0, min(0.999, (v - 0.20) / 0.50))
-                ramp_ = ramp or CHALK_RAMP
                 px[xx, yy] = ramp_[int(t * len(ramp_))] + (a,)
+            elif is_green and not greens:
+                # Calm vivid olive overhang toward subtle coastal sage
+                h2 = h * 0.65 + (105.0 / 360.0) * 0.35
+                col = colorsys.hsv_to_rgb(h2, s_ * 0.72, min(0.84, v * 0.96))
+                px[xx, yy] = tuple(int(c * 255) for c in col) + (a,)
     return im
 
 

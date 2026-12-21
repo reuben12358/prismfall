@@ -13,28 +13,36 @@ module Prismfall
       # Ferrow's Landing & Dovetail Deck (Dawn Sea Horizon)
       100 => "pano_ferrow_coast",
       109 => "pano_ferrow_coast",
-      # Saltmere Coastal Promenade, Harbour & Old Town (Golden Theatre Cliffs)
+      # Saltmere Coastal Promenade, Harbour, Old Town & Coast Roads (Golden Theatre Cliffs / Ocean Horizon)
       140 => "pano_saltmere_cliffs",
       146 => "pano_saltmere_cliffs",
       147 => "pano_saltmere_cliffs",
+      527 => "pf_pano_ocean_horizon",
+      528 => "pf_pano_ocean_horizon",
+      541 => "pf_pano_ocean_horizon",
       # Briarwick & Gossamer Canopy (Sunlit Silk-Canopy Forest)
       120 => "pano_briarwick_canopy",
       131 => "pano_briarwick_canopy",
       524 => "pano_briarwick_canopy",
       525 => "pano_briarwick_canopy",
-      # Lumen City Harbor & Lowlight (Neon Night Skyline)
-      180 => "pano_lumen_harbor_night",
+      # Lumen City Concourse, Lowlight, Council, Spire & Skyport Terrace (Twilight/Night Skyline)
+      180 => "pf_pano_lumen_skyline",
+      181 => "pf_pano_lumen_skyline",
       184 => "pano_lumen_harbor_night",
+      194 => "pf_pano_lumen_skyline",
+      195 => "pf_pano_lumen_skyline",
+      196 => "pf_pano_lumen_skyline",
       608 => "pano_lumen_harbor_night",
-      # Duneholt, Brass/Glass Dunes & Sunbleach Flats (Golden Sandstone Dunes)
+      # Duneholt, Brass/Glass Dunes & Sunbleach Flats (Golden Sandstone Dunes / Glass Mirage Veil)
       200 => "pano_duneholt_dunes",
       600 => "pano_duneholt_dunes",
       601 => "pano_duneholt_dunes",
       613 => "pano_duneholt_dunes",
-      926 => "pano_duneholt_dunes",
-      # Cindervault, Pyre Keep & Cinderhorn Caldera (Volcanic Magma Caldera)
+      926 => "pf_pano_glass_veil",
+      # Cindervault, Tap Chamber, Pyre Keep & Cinderhorn Caldera (Volcanic Magma Caldera)
       240 => "pano_cindervault_caldera",
       248 => "pano_cindervault_caldera",
+      255 => "pf_pano_volcanic_caldera",
       652 => "pano_cindervault_caldera",
       666 => "pano_cindervault_caldera",
       # Verdance, Heartgarden, Prism Falls & Bride Grove (Blossoming Canopy)
@@ -49,16 +57,26 @@ module Prismfall
       720 => "pano_rimeholt_fjord",
       721 => "pano_rimeholt_fjord",
       730 => "pano_rimeholt_fjord",
-      # Skyreach Cloud-City & Cloudstair (Stratospheric Cloud Sea)
+      # Skyreach Cloud-City, Cloudstair, Smugglers' Gantry, Sky Gym & Airship Windcutter (Stratospheric Cloud Sea)
       320 => "pano_skyreach_clouds",
       323 => "pano_skyreach_clouds",
       324 => "pano_skyreach_clouds",
+      326 => "pf_pano_cloudsea",
+      330 => "pf_pano_cloudsea",
+      331 => "pf_pano_cloudsea",
+      332 => "pf_pano_cloudsea",
+      333 => "pf_pano_cloudsea",
       732 => "pano_skyreach_clouds",
-      # Lucent Athenaeum & Antumbra Spires (Twilight Mirror Horizon)
+      733 => "pf_pano_cloudsea",
+      # Lucent Athenaeum & Antumbra Spires / Threshold / Looking-Glass / Reverse Depths (Twilight Mirror Horizon)
       340 => "pano_lucent_spires",
       341 => "pano_lucent_spires",
       343 => "pano_lucent_spires",
+      743 => "pf_pano_twilight_abyss",
       748 => "pano_lucent_spires",
+      752 => "pf_pano_twilight_abyss",
+      753 => "pf_pano_twilight_abyss",
+      806 => "pf_pano_twilight_abyss",
       # Gravenmoor, Jawbone Ridge, Downflame, Noonless Road & Hush (Cathedral Twilight)
       380 => "pano_gravenmoor_twilight",
       780 => "pano_gravenmoor_twilight",
@@ -82,18 +100,25 @@ module Prismfall
       870 => "pano_wyrmrest_crater",
       872 => "pano_wyrmrest_crater",
       880 => "pano_wyrmrest_crater",
-      # Crownhaven Grand Capital & Sovereign Ascent (Radiant Prism Horizon)
+      # Crownhaven Grand Capital, Basilica Close, Sovereign Ascent & Coronation Road (Radiant Prism Horizon)
       480 => "pano_crownhaven_horizon",
       481 => "pano_crownhaven_horizon",
       482 => "pano_crownhaven_horizon",
+      483 => "pf_pano_crownhaven_horizon",
+      486 => "pf_pano_crownhaven_horizon",
       489 => "pano_crownhaven_horizon",
       495 => "pano_crownhaven_horizon",
+      496 => "pf_pano_crownhaven_horizon",
+      497 => "pf_pano_crownhaven_horizon",
       498 => "pano_crownhaven_horizon",
       499 => "pano_crownhaven_horizon",
       884 => "pano_crownhaven_horizon",
       885 => "pano_crownhaven_horizon",
       886 => "pano_crownhaven_horizon",
-      # Shardfall Isles Post-Game Tropical Prism Archipelago
+      888 => "pf_pano_crownhaven_horizon",
+      893 => "pf_pano_crownhaven_horizon",
+      # Shardfall Isles & Hallow Strait Post-Game Prism Archipelago
+      900 => "pf_pano_ocean_horizon",
       905 => "pano_shardfall_isles",
       # Antumbra Distortion Core & Ruin Route Vistas (Shattered Gold Eclipse)
       910 => "pano_ruin_eclipse",

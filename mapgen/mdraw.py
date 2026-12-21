@@ -227,36 +227,38 @@ def wall_kit(p):
 # ------------------------------------------------------------------ floors
 def floor(p, v):
     im = new(); r = random.Random(ord(p) * 10 + v)
-    if p == 'F':                                           # checker marble, 8-px squares, veined
+    if p == 'F':                                           # calm aged checker stone, 8-px squares (stdL<=28, DR<=75)
         for y in range(16):
             for x in range(16):
                 dark = ((x // 8) + (y // 8)) % 2 == 0
                 if dark:
-                    c = (46, 46, 56) if nz(x, y, 40 + v) > 0.3 else (58, 58, 70)
-                    if abs(smooth(x * 1.0, y * 1.0, 41 + v, 4.0) - 0.5) < 0.05: c = (92, 92, 104)
+                    c = (102, 100, 108) if nz(x, y, 40 + v) > 0.3 else (112, 110, 118)
+                    if abs(smooth(x * 1.0, y * 1.0, 41 + v, 4.0) - 0.5) < 0.05: c = (126, 124, 132)
                 else:
-                    c = (220, 212, 194) if nz(x, y, 42 + v) > 0.25 else (232, 226, 212)
-                    if abs(smooth(x * 1.0, y * 1.0, 43 + v, 4.0) - 0.5) < 0.04: c = (184, 176, 162)
-                if x % 8 == 7 or y % 8 == 7: c = tuple(max(0, k - 18) for k in c)
-                if x % 8 == 0 or y % 8 == 0: c = tuple(min(255, k + 10) for k in c)
+                    c = (164, 158, 146) if nz(x, y, 42 + v) > 0.25 else (172, 166, 154)
+                    if abs(smooth(x * 1.0, y * 1.0, 43 + v, 4.0) - 0.5) < 0.04: c = (150, 144, 134)
+                if x % 8 == 7 or y % 8 == 7: c = tuple(max(0, k - 10) for k in c)
+                if x % 8 == 0 or y % 8 == 0: c = tuple(min(255, k + 6) for k in c)
                 im.putpixel((x, y), A(c))
         if v == 3:
-            for i in range(5): P(im, 2 + i, 9 + (i % 2), (30, 30, 36, 255))      # a hairline crack
+            for i in range(5): P(im, 2 + i, 9 + (i % 2), (76, 74, 82, 255))      # subtle hairline crack
         return im
-    if p in 'HP':                                          # basket-weave parquet, 8-px squares of four slats
+    if p in 'HP':                                          # calm basket-weave parquet, 8-px squares of four slats
         W_ = OAK if p == 'P' else WAL
+        mortar = (82, 54, 40) if p == 'H' else W_[1]
+        slat_edge = (96, 64, 46) if p == 'H' else W_[2]
         for y in range(16):
             for x in range(16):
                 horiz = ((x // 8) + (y // 8)) % 2 == 0
                 k = (y % 8) // 2 if horiz else (x % 8) // 2
-                c = W_[3 + (k % 2)] if p == 'P' else W_[3 + (k % 2)]
+                c = W_[3 + (k % 2)]
                 edge = (y % 8) % 2 == 1 if horiz else (x % 8) % 2 == 1
-                if edge: c = W_[2]
-                if x % 8 == 7 or y % 8 == 7: c = W_[1]
-                if nz(x, y, 50 + v) > 0.9: c = W_[2]
+                if edge: c = slat_edge
+                if x % 8 == 7 or y % 8 == 7: c = mortar
+                if nz(x, y, 50 + v) > 0.9: c = slat_edge
                 im.putpixel((x, y), A(c))
         if v >= 2:
-            for _ in range(v): P(im, r.randrange(1, 15), r.randrange(1, 15), A(W_[5]))
+            for _ in range(v): P(im, r.randrange(1, 15), r.randrange(1, 15), A(W_[4]))
         return im
     if p in 'NA':                                          # boards: dark polished walnut / pale dusty attic deal
         W_ = WAL if p == 'N' else [(84, 74, 66), (108, 96, 84), (132, 118, 102), (152, 138, 120), (172, 160, 142), (194, 184, 166)]
