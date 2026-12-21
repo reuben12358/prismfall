@@ -5,7 +5,7 @@ parent: 400
 bgm: Gym
 field: FACTORY
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-4, -4, 0, 6]
+tone: [4, 0, -4, 6]
 metadata:
   Name: Cogsworth Gym - Entrance
   SnapEdges: true
@@ -126,3 +126,4 @@ events:
   item: SYNTHETICSEED
   hidden: false
 raw: data/raw/410.npy
+fog: {name: prismfall_gutterfall_pipes, opacity: 18, blend: 1, zoom: 160, sx: -1, sy: 0}

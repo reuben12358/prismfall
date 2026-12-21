@@ -22,7 +22,6 @@ module Prismfall
       541 => "pf_pano_ocean_horizon",
       # Briarwick & Gossamer Canopy (Sunlit Silk-Canopy Forest)
       120 => "pano_briarwick_canopy",
-      131 => "pano_briarwick_canopy",
       524 => "pano_briarwick_canopy",
       525 => "pano_briarwick_canopy",
       # Lumen City Concourse, Lowlight, Council, Spire & Skyport Terrace (Twilight/Night Skyline)
@@ -124,7 +123,25 @@ module Prismfall
       910 => "pano_ruin_eclipse",
       961 => "pano_ruin_eclipse",
       962 => "pano_ruin_eclipse",
-      963 => "pano_ruin_eclipse"
+      963 => "pano_ruin_eclipse",
+      # Wave 2 Gym Abyss & Canopy Panoramas
+      131 => "pf_pano_loom_mill",
+      132 => "pf_pano_loom_mill",
+      199 => "pf_pano_twilight_abyss",
+      410 => "pf_pano_clockwork_depths",
+      411 => "pf_pano_clockwork_depths",
+      412 => "pf_pano_clockwork_depths",
+      413 => "pf_pano_clockwork_depths",
+      430 => "pf_pano_twilight_abyss",
+      431 => "pf_pano_twilight_abyss",
+      432 => "pf_pano_twilight_abyss",
+      433 => "pf_pano_twilight_abyss",
+      434 => "pf_pano_twilight_abyss",
+      470 => "pf_pano_volcanic_caldera",
+      471 => "pf_pano_volcanic_caldera",
+      472 => "pf_pano_volcanic_caldera",
+      473 => "pf_pano_volcanic_caldera",
+      474 => "pf_pano_volcanic_caldera"
     }.freeze
 
     def self.apply_for(map_id)

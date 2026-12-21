@@ -5,7 +5,7 @@ parent: 350
 bgm: Gym
 field: MINDSCAPE
 map_audio: {bgm: Gym - Warden Hall, bgs: Glassfall Bleed, bgs_volume: 30, rain: false}
-tone: [-14, -12, 22, 12]
+tone: [-18, -14, 18, 12]
 metadata:
   Name: Lucent Gym - Warden Arena
   SnapEdges: true
@@ -136,3 +136,4 @@ events:
         right behind him without an escort.']
     cond: {self: A}
   story: reboot_gyms
+fog: {name: prismfall_glass, opacity: 20, blend: 1, zoom: 150, sx: 1, sy: 0}

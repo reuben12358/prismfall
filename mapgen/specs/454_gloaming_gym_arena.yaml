@@ -3,21 +3,12 @@ name: Gloaming Gym - Warden Arena
 parent: 450
 bgm: Gym
 field: FAIRY_TALE
-map_audio:
-  bgm: Gym - Warden Hall
-  bgs: ''
-tone:
-- -14
-- -18
-- 18
-- 12
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
+tone: [-18, -20, 20, 10]
 metadata:
   Name: Gloaming Gym - Warden Arena
   SnapEdges: true
-  MapPosition:
-  - 0
-  - 22
-  - 17
+  MapPosition: [0, 22, 17]
   BattleBack: indoor1
 biome: interior
 tileset: 59
@@ -142,3 +133,4 @@ events:
     cond: {self: A}
   story: reboot_gyms45
 raw: data/raw/454.npy
+fog: {name: prismfall_spores, opacity: 28, blend: 1, zoom: 160, sx: 1, sy: 0}

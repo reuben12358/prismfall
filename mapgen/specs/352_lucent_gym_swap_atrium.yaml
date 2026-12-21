@@ -5,7 +5,7 @@ parent: 350
 bgm: Gym
 field: MINDSCAPE
 map_audio: {bgm: Gym - Warden Hall, bgs: Glassfall Bleed, bgs_volume: 30, rain: false}
-tone: [-14, -10, 22, 12]
+tone: [-18, -14, 18, 12]
 gates:
 - name: Swap Atrium Gate 352 (North + P Pocket)
   from:
@@ -383,3 +383,4 @@ events:
   name: Quiet Room Door Plaque
   at: [24, 19]
   text: 'EAST DOOR: THE QUIET ROOM (MASTERY) — Optional chamber of five Athenaeum readers and the truth Ilsa kept sheathed.'
+fog: {name: prismfall_glass, opacity: 20, blend: 1, zoom: 150, sx: 1, sy: 0}

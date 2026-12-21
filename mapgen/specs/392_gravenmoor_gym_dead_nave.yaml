@@ -5,7 +5,7 @@ parent: 390
 bgm: Gym
 field: HOLLOW_CATHEDRAL
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-30, -26, 28, 34]
+tone: [-24, -22, 22, 24]
 metadata:
   Name: Gravenmoor Gym - Puzzle Room 2
   SnapEdges: true
@@ -1094,3 +1094,4 @@ events:
 
         $game_screen.start_flash(Color.new(155, 210, 255, 75), 8) if $game_screen'}
 raw: data/raw/392.npy
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

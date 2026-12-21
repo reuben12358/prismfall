@@ -5,7 +5,7 @@ parent: 390
 bgm: Gym
 field: HOLLOW_CATHEDRAL
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-14, -18, 10, 14]
+tone: [-24, -22, 22, 24]
 metadata:
   Name: Gravenmoor Gym - Puzzle Room 3
   SnapEdges: true
@@ -600,3 +600,4 @@ events:
         \  pbSEPlay(\"Anim/HealBell\", 85, 105) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Your party is fully restored and\
         \ ready for Ysolde's Double Battle!\"))\nend"}
 raw: data/raw/393.npy
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

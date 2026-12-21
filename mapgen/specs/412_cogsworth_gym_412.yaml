@@ -5,7 +5,7 @@ parent: 410
 bgm: Gym
 field: FACTORY
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-4, -4, 0, 6]
+tone: [4, 0, -4, 6]
 metadata:
   Name: Cogsworth Gym - Puzzle Room 2
   SnapEdges: true
@@ -375,3 +375,4 @@ events:
   after: 'Meridian Foreman Mallory: ...Hmph. You''ve earned the right to face Magnus Strade. Heal up on the north landing.'
   rules: ['setBattleRule("field", :FACTORY)']
 raw: data/raw/412.npy
+fog: {name: prismfall_gutterfall_pipes, opacity: 18, blend: 1, zoom: 160, sx: -1, sy: 0}

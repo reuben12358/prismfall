@@ -5,7 +5,7 @@ parent: 380
 bgm: Gym
 field: HOLLOW_CATHEDRAL
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-16, -20, 12, 18]
+tone: [-24, -22, 22, 24]
 metadata:
   Name: Gravenmoor Gym - Entrance
   ShowArea: true
@@ -372,3 +372,4 @@ events:
         \ ? \"Reid, Roman\" : \"Kestrel Vane\"\nif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n  pbMessage(_INTL(\"Certified Challengers: \" + prev\
         \ + \", \" + ($player ? $player.name : \"You\") + \".\"))\nelse\n  pbMessage(_INTL(\"Certified Challengers: \" + prev + \".\"))\nend"}
 raw: data/raw/390.npy
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

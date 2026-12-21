@@ -5,7 +5,7 @@ parent: 470
 bgm: Gym
 field: DRAGONS_DEN
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [12, -4, -12, 4]
+tone: [14, -4, -14, 6]
 metadata:
   Name: Wyrmrest Gym - Puzzle Room 1
   SnapEdges: true
@@ -272,3 +272,4 @@ events:
         \ \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Ember-Rider Vharn: Worthy of the climb! Ascend the steaming waterfall right behind\
         \ me to reach the summit crest.\"))\n  end\nend"}
 raw: data/raw/471.npy
+fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}

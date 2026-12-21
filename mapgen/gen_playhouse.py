@@ -19,6 +19,11 @@ M = {'MapPosition': [0, 10, 25]}
 
 def head(mid, name, parent, extra=None):
     d = {'id': mid, 'name': name, 'parent': parent, 'biome': 'interior', 'bgm': 'Gym', 'field': 'GRAND_STAGE', 'metadata': M}
+    if mid == 154:
+        d['tone'] = [-16, -16, -6, 8]
+        d['fog'] = {'name': 'prismfall_glass', 'opacity': 20, 'blend': 1, 'zoom': 150, 'sx': 1, 'sy': 0}
+    else:
+        d['tone'] = [-14, -14, -6, 6]
     d.update(extra or {})
     return d
 

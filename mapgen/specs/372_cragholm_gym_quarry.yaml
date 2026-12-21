@@ -5,7 +5,7 @@ parent: 370
 bgm: Gym
 field: CRYSTAL_CAVERN
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-14, -12, 12, 8]
+tone: [-10, -10, 8, 8]
 metadata:
   Name: Cragholm Gym - Quarry
   SnapEdges: true
@@ -1546,3 +1546,4 @@ events:
   intro: 'Ruin Maniac Petra: Bastian waited seventy-four years for this quarry to cut clean! Show me you''re worth his time!'
   after: 'Ruin Maniac Petra: That cut right to the vein! Bastian''s arena lies straight north!'
 raw: data/raw/372.npy
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

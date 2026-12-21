@@ -11,7 +11,7 @@ metadata:
   SnapEdges: true
   MapPosition: [0, 20, 13]
   BattleBack: water
-tone: [-12, 2, -8, 12]
+tone: [-16, 4, -8, 12]
 raw: data/raw/230.npy
 tileset: 58
 events:
@@ -179,3 +179,4 @@ events:
   name: Item Hyper Potion
   at: [17, 11]
   item: HYPERPOTION
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

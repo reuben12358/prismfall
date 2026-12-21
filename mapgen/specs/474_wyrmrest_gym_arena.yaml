@@ -3,21 +3,12 @@ name: Wyrmrest Gym - Warden Arena
 parent: 470
 bgm: Gym
 field: DRAGONS_DEN
-map_audio:
-  bgm: Gym - Warden Hall
-  bgs: ''
-tone:
-- 12
-- -6
-- -12
-- 4
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
+tone: [14, -4, -14, 6]
 metadata:
   Name: Wyrmrest Gym - Warden Arena
   SnapEdges: true
-  MapPosition:
-  - 0
-  - 25
-  - 13
+  MapPosition: [0, 25, 13]
   BattleBack: indoor1
 biome: interior
 tileset: 61
@@ -143,3 +134,4 @@ events:
     cond: {self: A}
   story: reboot_gyms45
 raw: data/raw/474.npy
+fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}

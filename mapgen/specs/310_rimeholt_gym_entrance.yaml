@@ -5,7 +5,7 @@ parent: 300
 bgm: Gym
 field: FROZEN_LAKE
 map_audio: {bgm: Gym - Warden Hall, bgs: Wind - Isenmar, bgs_volume: 25, rain: false}
-tone: [-10, -2, 16, 8]
+tone: [-16, -6, 14, 10]
 gates:
 - name: Boathouse Pond 310 (F->E)
   from:
@@ -163,3 +163,4 @@ events:
   text: 'RIMEHOLT LAKE HALL — GYM 10
 
     Warden: ANJA SORREL · ''Ice remembers.'''
+fog: {name: prismfall_seamist, opacity: 22, blend: 1, zoom: 160, sx: -1, sy: 0}

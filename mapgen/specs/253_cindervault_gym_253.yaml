@@ -11,7 +11,7 @@ metadata:
   SnapEdges: true
   MapPosition: [0, 24, 8]
   BattleBack: cave1
-tone: [26, 4, -20, 12]
+tone: [18, 2, -16, 8]
 raw: data/raw/253.npy
 tileset: 61
 events:
@@ -136,3 +136,4 @@ events:
     commands: ['Brann: You stood right in the furnace draft and never once lost your footing—that''s real craft.']
     cond: {self: A}
   story: reboot_gyms
+fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}

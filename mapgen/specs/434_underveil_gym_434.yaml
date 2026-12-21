@@ -5,7 +5,7 @@ parent: 433
 bgm: Gym
 field: NEW_MOON
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-24, -22, 18, 10]
+tone: [-26, -24, 16, 14]
 metadata:
   Name: Underveil Gym - The Ledger
   SnapEdges: true
@@ -237,3 +237,4 @@ events:
         \ pbMessage(_INTL(\"Strongbox III (The Gilded Chain) is deadbolted shut. Only your own file (UNIMPRINTED-01) would have opened it.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
         Strongbox III — engraved with a broken link. Locked tight. Check Nyx's Ledger desk to strike a bargain.\"))\nend"}
 raw: data/raw/434.npy
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

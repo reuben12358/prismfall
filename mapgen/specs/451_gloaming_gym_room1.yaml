@@ -5,7 +5,7 @@ parent: 450
 bgm: Gym
 field: FAIRY_TALE
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-12, -16, 12, 10]
+tone: [-18, -20, 20, 10]
 metadata:
   Name: Gloaming Gym - Puzzle Room 1
   SnapEdges: true
@@ -233,9 +233,9 @@ events:
     commands:
     - {script: "if $game_self_switches[[451, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Lady Rosamund: Very well — the northeast climb leads to the Knight and Dragon\
         \ pedestal. Mind the false red stones above!\"))\nelse\n  pbMessage(_INTL(\"Lady Rosamund: One does not wander off the Red Path without paying court to its\
-        \ keepers!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:LADY, \"Rosamund\", 82)\n    $game_self_switches[[451, @event_id, \"A\"]] =\
-        \ true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Lady Rosamund: Very well — the northeast climb leads to the Knight and Dragon pedestal. Mind\
-        \ the false red stones above!\"))\n  end\nend"}
+        \ keepers!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:LADY, \"Rosamund\", 82)\n    $game_self_switches[[451, @event_id, \"A\"\
+        ]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Lady Rosamund: Very well — the northeast climb leads to the Knight and Dragon pedestal.\
+        \ Mind the false red stones above!\"))\n  end\nend"}
 - type: event
   name: Twins Hans & Gretl
   at: [9, 11]
@@ -249,3 +249,4 @@ events:
         field\", :FAIRY_TALE)\n  if TrainerBattle.start(:TWINS, \"Hans & Gretl\", 81)\n    $game_self_switches[[451, @event_id, \"A\"]] = true\n    $game_map.need_refresh\
         \ = true\n    pbMessage(_INTL(\"Hans & Gretl: Heehee! The eastern stone is real moss-stone — the other two are just red paint!\"))\n  end\nend"}
 raw: data/raw/451.npy
+fog: {name: prismfall_spores, opacity: 28, blend: 1, zoom: 160, sx: 1, sy: 0}

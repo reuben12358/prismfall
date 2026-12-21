@@ -5,7 +5,7 @@ parent: 450
 bgm: Gym
 field: FAIRY_TALE
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-14, -18, 16, 12]
+tone: [-18, -20, 20, 10]
 metadata:
   Name: Gloaming Gym - Puzzle Room 2
   SnapEdges: true
@@ -203,3 +203,4 @@ events:
         field\", :FAIRY_TALE)\n  if TrainerBattle.start(:BEAUTY, \"Celandine\", 81)\n    $game_self_switches[[452, @event_id, \"A\"]] = true\n    $game_map.need_refresh\
         \ = true\n    pbMessage(_INTL(\"Beauty Celandine: A true hint for the victor: all that glitters on the east wall is just paint!\"))\n  end\nend"}
 raw: data/raw/452.npy
+fog: {name: prismfall_spores, opacity: 28, blend: 1, zoom: 160, sx: 1, sy: 0}

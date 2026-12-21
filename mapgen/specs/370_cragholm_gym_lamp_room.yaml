@@ -5,7 +5,7 @@ parent: 360
 bgm: Gym
 field: CRYSTAL_CAVERN
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-10, -12, 6, 8]
+tone: [-10, -10, 8, 8]
 metadata:
   Name: Cragholm Gym - Lamp Room
   SnapEdges: true
@@ -751,3 +751,4 @@ events:
 
     ''Bastian''s story IS the code.'''
 raw: data/raw/370.npy
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

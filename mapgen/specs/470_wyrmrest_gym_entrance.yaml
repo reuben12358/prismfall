@@ -5,7 +5,7 @@ parent: 460
 bgm: Gym
 field: DRAGONS_DEN
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [8, -4, -10, 4]
+tone: [14, -4, -14, 6]
 metadata:
   Name: Wyrmrest Gym - Entrance
   SnapEdges: true
@@ -307,3 +307,4 @@ events:
         \    $game_switches[392] = true\n    $game_map.need_refresh = true\n  else\n    pbMessage(_INTL(\"The Great Heir Pan groans under your boots (reads {{1}}\
         \ / 8 tons; statues aligned: {{2}}). Load the 3-ton pile and turn all three statues North!\", w, (h == [0, 0, 0]) ? \"YES\" : \"NO\"))\n  end\nend"}
 raw: data/raw/470.npy
+fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}

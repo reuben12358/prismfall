@@ -5,7 +5,7 @@ parent: 310
 bgm: Gym
 field: FROZEN_LAKE
 map_audio: {bgm: Gym - Warden Hall, bgs: Drip - Nadir, bgs_volume: 35, rain: false}
-tone: [-18, -4, 22, 10]
+tone: [-16, -6, 14, 10]
 gates:
 - name: The Sounding 315 (F->E)
   from:
@@ -419,3 +419,4 @@ events:
     graphic: {sprite: '', dir: down, tile: 20298}
   at: [4, 11]
   story: ch11
+fog: {name: prismfall_seamist, opacity: 22, blend: 1, zoom: 160, sx: -1, sy: 0}

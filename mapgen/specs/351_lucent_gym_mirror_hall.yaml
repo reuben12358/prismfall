@@ -5,7 +5,7 @@ parent: 350
 bgm: Gym
 field: MINDSCAPE
 map_audio: {bgm: Gym - Warden Hall, bgs: Glassfall Bleed, bgs_volume: 25, rain: false}
-tone: [-12, -10, 20, 12]
+tone: [-18, -14, 18, 12]
 gates:
 - name: Mirror Hall Gate 351
   from:
@@ -249,3 +249,4 @@ events:
   name: Mirror Hall Plaque
   at: [7, 19]
   text: MIRROR HALL — 'Your pane and your reflection's pane do not share the same walls. Press into a wall to let your reflection walk ahead.'
+fog: {name: prismfall_glass, opacity: 20, blend: 1, zoom: 150, sx: 1, sy: 0}

@@ -5,7 +5,7 @@ parent: 310
 bgm: Gym
 field: FROZEN_LAKE
 map_audio: {bgm: Gym - Warden Hall, bgs: Wind - Isenmar, bgs_volume: 30, rain: false}
-tone: [-14, -4, 20, 8]
+tone: [-16, -6, 14, 10]
 metadata:
   Name: Rimeholt Lake Hall
   SnapEdges: true
@@ -136,3 +136,4 @@ events:
     commands: ['\pf[ANJA,serious,,RB Anja]Anja: Come quickly—my ward-bell just rang from the Whalebone Keep Ice Vault. Someone''s drilling into Lake Rime!']
     cond: {self: A}
   story: reboot_gyms
+fog: {name: prismfall_seamist, opacity: 22, blend: 1, zoom: 160, sx: -1, sy: 0}

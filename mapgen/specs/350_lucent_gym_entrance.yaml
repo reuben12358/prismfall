@@ -5,7 +5,7 @@ parent: 340
 bgm: Gym
 field: MINDSCAPE
 map_audio: {bgm: Gym - Warden Hall, bgs: Glassfall Bleed, bgs_volume: 20, rain: false}
-tone: [-10, -8, 18, 10]
+tone: [-18, -14, 18, 12]
 gates:
 - name: Reading Room Gate 350
   from:
@@ -225,3 +225,4 @@ events:
   text: 'LUCENT GYM — THE READING ROOM (GYM 12)
 
     Warden: PROVOST ILSA MARR · ''Your reflection keeps you honest.'''
+fog: {name: prismfall_glass, opacity: 20, blend: 1, zoom: 150, sx: 1, sy: 0}

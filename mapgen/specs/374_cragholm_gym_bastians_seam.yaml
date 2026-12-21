@@ -5,7 +5,7 @@ parent: 370
 bgm: Mood - Mystery
 field: CRYSTAL_CAVERN
 map_audio: {bgm: Mood - Mystery, bgs: ''}
-tone: [-14, -14, 14, 12]
+tone: [-10, -10, 8, 8]
 metadata:
   Name: Cragholm Gym - Bastian's Seam
   SnapEdges: true
@@ -709,3 +709,4 @@ events:
 
     ''To whoever knows an old miner''s story by heart — thank you for keeping a lamp lit for fugitives. Tell Bastian the kelp tea ruined his kettle. — I.L.'''
 raw: data/raw/374.npy
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

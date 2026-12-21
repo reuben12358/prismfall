@@ -11,6 +11,11 @@ metadata:
   - 10
   - 25
   SnapEdges: true
+tone:
+- -14
+- -14
+- -6
+- 6
 raw: data/raw/150.npy
 tileset: 54
 events:
@@ -171,6 +176,18 @@ metadata:
   - 10
   - 25
   SnapEdges: true
+tone:
+- -16
+- -16
+- -6
+- 8
+fog:
+  name: prismfall_glass
+  opacity: 20
+  blend: 1
+  zoom: 150
+  sx: 1
+  sy: 0
 raw: data/raw/154.npy
 tileset: 54
 events:
@@ -3446,6 +3463,11 @@ metadata:
   - 0
   - 10
   - 25
+tone:
+- -14
+- -14
+- -6
+- 6
 raw: data/raw/151.npy
 tileset: 54
 events:
@@ -4404,6 +4426,11 @@ metadata:
   - 0
   - 10
   - 25
+tone:
+- -14
+- -14
+- -6
+- 6
 raw: data/raw/152.npy
 tileset: 54
 events:
@@ -4676,6 +4703,11 @@ metadata:
   - 0
   - 10
   - 25
+tone:
+- -14
+- -14
+- -6
+- 6
 raw: data/raw/153.npy
 tileset: 54
 events:

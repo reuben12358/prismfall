@@ -5,8 +5,8 @@ parent: 310
 bgm: Cave
 field: FROZEN_LAKE
 map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir, bgs_volume: 50, rain: false}
-tone: [-24, -8, 22, 14]
-fog: {name: prismfall_cave, opacity: 24, blend: 1, zoom: 100, sx: 1, sy: 0}
+tone: [-16, -6, 14, 10]
+fog: {name: prismfall_seamist, opacity: 22, blend: 1, zoom: 160, sx: -1, sy: 0}
 metadata:
   Name: Under-Ice Grotto
   Outdoor: false

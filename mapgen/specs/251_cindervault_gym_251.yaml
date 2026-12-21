@@ -11,7 +11,7 @@ metadata:
   SnapEdges: true
   MapPosition: [0, 24, 8]
   BattleBack: cave1
-tone: [24, 4, -18, 10]
+tone: [18, 2, -16, 8]
 raw: data/raw/251.npy
 tileset: 61
 events:
@@ -827,3 +827,4 @@ events:
   at: [23, 14]
   item: FULLHEAL
   name: Pour Floor Full Heal
+fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}

@@ -5,7 +5,7 @@ parent: 350
 bgm: Mood - Mystery
 field: MINDSCAPE
 map_audio: {bgm: Mood - Mystery, bgs: '', rain: false}
-tone: [-18, -14, 16, 18]
+tone: [-18, -14, 18, 12]
 metadata:
   Name: Lucent Gym - The Quiet Room
   SnapEdges: true
@@ -175,3 +175,4 @@ events:
   text: 'RULE OF THE FIVE READERS: ''Exactly two readers lie.''
 
     A: Door 2 or 4 · B: C lies · C: Door 5 · D: A & C honest · E: Not door 2.'
+fog: {name: prismfall_glass, opacity: 20, blend: 1, zoom: 150, sx: 1, sy: 0}

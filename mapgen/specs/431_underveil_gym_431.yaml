@@ -5,7 +5,7 @@ parent: 420
 bgm: Gym
 field: NEW_MOON
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-24, -22, 16, 10]
+tone: [-26, -24, 16, 14]
 metadata:
   Name: Underveil Gym - Puzzle Room 1
   SnapEdges: true
@@ -265,3 +265,4 @@ events:
   item: BLACKGLASSES
   hidden: false
 raw: data/raw/431.npy
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

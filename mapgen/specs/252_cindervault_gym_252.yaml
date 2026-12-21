@@ -11,7 +11,7 @@ metadata:
   SnapEdges: true
   MapPosition: [0, 24, 8]
   BattleBack: cave1
-tone: [10, -6, -24, 16]
+tone: [18, 2, -16, 8]
 raw: data/raw/252.npy
 tileset: 61
 events:
@@ -402,3 +402,4 @@ events:
   at: [11, 22]
   post: false
   text: 'MOULD FLOOR (SUB-LEVEL): Mould M1 links to Ladder H (west) · Mould M2 opens Brann''s Cracked-Mould Vault · Mould M3 crosses from Chute C2 to the North Ladder.'
+fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}

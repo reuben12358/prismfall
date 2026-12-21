@@ -5,7 +5,7 @@ parent: 270
 bgm: Gym
 field: COLOSSEUM
 map_audio: {bgm: Gym - Warden Hall, bgs: Drip - Nadir, bgs_volume: 25, rain: false}
-tone: [-6, -8, -4, 8]
+tone: [-4, -6, -4, 6]
 metadata:
   Name: Ironreach Gym
   SnapEdges: true

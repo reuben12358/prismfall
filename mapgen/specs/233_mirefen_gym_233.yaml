@@ -11,7 +11,7 @@ metadata:
   SnapEdges: true
   MapPosition: [0, 20, 13]
   BattleBack: water
-tone: [-10, 6, -12, 12]
+tone: [-16, 4, -8, 12]
 raw: data/raw/233.npy
 tileset: 58
 events:
@@ -127,3 +127,4 @@ events:
         Corvin]Corvin: Word from Ashkaar says radicals are massing outside Cindervault''s vents. Take the Sulfur Road east—and pack Burn Heals.']
     cond: {self: A}
   story: reboot_gyms
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

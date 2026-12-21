@@ -5,7 +5,7 @@ parent: 470
 bgm: Gym
 field: DRAGONS_DEN
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [8, -6, -8, 4]
+tone: [14, -4, -14, 6]
 metadata:
   Name: Wyrmrest Gym - Puzzle Room 2
   SnapEdges: true
@@ -189,3 +189,4 @@ events:
         \ = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Wyrm-Rider Kessa: Impressive! Ingrid told me S2 doesn't even need a turn of its own from\
         \ the start.\"))\n  end\nend"}
 raw: data/raw/472.npy
+fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}

@@ -5,7 +5,7 @@ parent: 470
 bgm: Gym
 field: DRAGONS_DEN
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [10, -4, -10, 4]
+tone: [14, -4, -14, 6]
 metadata:
   Name: Wyrmrest Gym - Puzzle Room 3
   SnapEdges: true
@@ -610,3 +610,4 @@ events:
         \ Badge 18?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Warm wyrm-brazier light steadies your team. Your Pokémon are completely\
         \ restored and ready for the eighteenth Seal!\"))\nend"}
 raw: data/raw/473.npy
+fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}

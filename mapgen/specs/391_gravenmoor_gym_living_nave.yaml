@@ -5,7 +5,7 @@ parent: 390
 bgm: Gym
 field: HOLLOW_CATHEDRAL
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-12, -16, 4, 10]
+tone: [-24, -22, 22, 24]
 metadata:
   Name: Gravenmoor Gym - Puzzle Room 1
   SnapEdges: true
@@ -618,3 +618,4 @@ events:
   at: [4, 0]
   story: ch15
 raw: data/raw/391.npy
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

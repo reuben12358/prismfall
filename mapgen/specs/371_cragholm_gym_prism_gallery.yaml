@@ -5,7 +5,7 @@ parent: 370
 bgm: Gym
 field: CRYSTAL_CAVERN
 map_audio: {bgm: Gym - Warden Hall, bgs: ''}
-tone: [-12, -12, 10, 8]
+tone: [-10, -10, 8, 8]
 metadata:
   Name: Cragholm Gym - Prism Gallery
   SnapEdges: true
@@ -2124,3 +2124,4 @@ events:
   intro: 'Gemcutter Jacinth: The shortest beam path misses the sapphire crystal completely — just like your guard!'
   after: 'Gemcutter Jacinth: Splendid! Go light the Blue Gate and head up into the Quarry.'
 raw: data/raw/371.npy
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}
