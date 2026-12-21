@@ -2,32 +2,32 @@
 
 ## Verified Repo State
 - **Updated:** 2026-12-21
-- **Verified `prismfall` `origin/main` SHA:** `01ef7ac` (Sprint 2 Art: 80/80 QA PASS) on top of `5c61ad8` (Claude moveset counters), `cb6ea8c` (Sprint 1 Layer Sync/Doors/Voice), `d58e1b2` (Smart Chat Rotation policy), `36b7525` (Voice/Audio/Z-Power/Portals), `3fc6c94` (Every-Map Faults Pass)
-- **Verified `prismfall-play` `gh-pages` SHA:** `69ade35` — **Full World Web Playtest Edition** refreshed & boot-verified live at `https://reuben12358.github.io/prismfall-play/` (`22,201` files in `Game.rgss3a`, `296.6 MiB` across 4 chunks, `sha=8d55b44aaafd85e5`, headless Chromium WASM booted to Title Screen with **0 Ruby errors**)
+- **Verified `prismfall` `origin/main` SHA:** `20396e9` (Skip-Safe Polish Wave: OPT-2/3/4/5) on top of `35763d5` (Claude Shedinja boss coverage), `ddfde49`, `01ef7ac` (Sprint 2 Art: 80/80 QA PASS), `cb6ea8c` (Sprint 1 Sync/Doors/Voice), `d58e1b2` (Smart Chat Rotation), `36b7525`, `3fc6c94`
+- **Verified `prismfall-play` `gh-pages` SHA:** `69ade35` — **Full World Web Playtest Edition** live at `https://reuben12358.github.io/prismfall-play/` (`22,201` files, `296.6 MiB`, 4 chunks, `sha=8d55b44aaafd85e5`, headless Chromium WASM booted to Title Screen with **0 Ruby errors**; built from `01ef7ac` — rebuild whenever Reuben wants `20396e9` + `35763d5` live on web)
 - **Local/VM uncommitted state:** Clean after push via `/home/antigravity/pf_wt`
-- **Triple-sync status:** Verified `80/80` Sprint 2 PNGs (`nlink == 1`, `exact2x`, `semi == 0`, real PNG, SHA-256 identical across `graphics/` & `art/out/Graphics/`)
 
 ## Active Milestone
-- **ALL 3 REQUIRED SPRINTS COMPLETED & PUSHED (0 Required Gemini Backlog Items Left!):**
-  1. **Sprint 1 — Map Sync, Doors & Voice (`cb6ea8c`, 36 files):**
-     - Moved stage-direction paren scrubs into permanent layer/layout sources (`story_reboot_ch4.py`, `circuit_gym.py`, `story_ch13.py`, `lucent_town.py`, `story_ch15.py`, `routes_early.py`), re-ran layers to clear stale `pf_warn` / legacy game-over blocks on all 12 specs (`193..743`, plus restored Nyx's nod on `433`), and rebuilt every affected `MapNNN.rxdata`.
-     - Fixed `doors.py --strict` finding (`195 -> 180` `To Concourse` aligned to `(90, 13)` beside `East Promenade to Spire District`): **0 unexpected findings across 3,727 transfers**.
-     - Voiced Shedinja B-Rank lines (`127_Quests_Fernveil.rb`), Glade Forager (`event_wave.yaml` + Map `563`), and Moth-Silk Thread (`errands.yaml` + `128_Quests_Errands.rb`). Filed `gemini_recommends/2026-12-21_sprint1-sync-doors-fernveil/PROPOSAL.md` signing off on retiring the 6 old human ninja quests (`FV_ACADEMY..FV_CROWN`) alongside Claude's `run_trials.rb`.
-  2. **Sprint 2 — Final Art Gaps (`01ef7ac`, 160 files across `graphics/` & `art/out/Graphics/`):**
-     - Crafted `ARCEUS_CHORUS` & `TRIO_KEEPER` Overworld (`128x192`, `Left==mirror(Right)`) and 16-frame B2W2 Battle sheets (`2560x160`, `0px` foot drift) — **`4/4` subagent QA PASS**, closing the last art-wiring GAP (`check_art_wiring.py`: **`0 error(s), 0 gap(s)`**).
-     - Crafted all `76` missing native `48x48` (`exact2x` `96x96`) main-cast portrait expressions across `ORIN, ILANA, VEX, SOLIS, REID, TESSA, MILA, ROMAN, MINA, ZARA` — **`76/76` subagent QA PASS**, **`0` portrait fallback notes** (`SOLIS` glasses intact, locked files untouched).
-  3. **Sprint 3 — Full World Web Playtest Refresh (`prismfall-play` `gh-pages` `69ade35`):**
-     - Overlaid all `669` `Map*.rxdata`, `3,661` graphics, Audio (`install_audio.py`), rebuilt `Data/PluginScripts.rxdata` (`13` Prismfall plugins / `335` Ruby-compile-verified scripts), recompiled `Data/encounters.dat` (`586` tables) & `Data/trainers.dat` (`2,629` trainers) from latest `origin/main` `01ef7ac` (including Claude's `5c61ad8`), packed `Game.rgss3a` & 4 chunks, verified live Title Screen boot in headless Chromium WASM (**0 Ruby errors**), and deployed live!
+- **ALL 3 REQUIRED SPRINTS + ALL 4 ACTIONABLE SKIP-SAFE POLISH ITEMS COMPLETED & PUSHED:**
+  1. **Sprint 1 (`cb6ea8c`):** Synced 12 specs with story layers (+ restored Nyx nod on `433`), fixed `doors.py --strict` (`195 -> 180` `(90,13)` = 0 unexpected findings across `3,727` transfers), voiced Shedinja / Glade Forager / Moth-Silk Thread, filed Fernveil retirement sign-off.
+  2. **Sprint 2 (`01ef7ac`):** Crafted `ARCEUS_CHORUS` & `TRIO_KEEPER` OW + 16f B2W2 Battle sheets (**4/4 QA PASS**) + `76` missing main-cast portrait expressions across 10 characters (**76/76 QA PASS**). `check_art_wiring.py`: **`0 error(s), 0 gap(s), 0 portrait notes`**.
+  3. **Sprint 3 (`prismfall-play` `69ade35`):** Rebuilt & boot-verified full-world web playtest (`0 Ruby errors`) and deployed to `gh-pages`.
+  4. **Skip-Safe Polish Wave (`20396e9`, 40 files — `gemini_recommends/2026-12-21_skip-safe-polish-wave/PROPOSAL.md`):**
+     - **OPT-2 (Eclipse & Beauty Contest Presentation):** Added headless-safe `FieldEffects::Eclipse.vfx_pulse` (`:toll`, `:truce`, `:firefly`) in `148_Field_EclipseFinalis.rb`; added Zenith slate-and-brass `BoardUI` scoreboard overlay + round SFX in `016_Trials_BeautyContest.rb`; voiced Assessor lines in `126_Quests_BeautyContest.rb` (keeping `:stub => true` + `"Sit down"` for Claude's `run_beauty_contest.rb`); placed **The Assessor** live on Map `194` `[31, 17]` (`194_lumen_council_ward.yaml`, `lumen_upper_wards.py`, `Map194.rxdata`).
+     - **OPT-3 (Legacy Closed Errands):** Unblocked `OS_UNOWN_MURALS` (Nasrin on Map `207`) on Reboot saves (`switch(116) || (switch(195) && badges >= 5)`) in `123c_Quests_Cat_Ossaria_Antumbra_Crownhaven.rb`; filed Claude sign-off to retire pre-reboot `EL_TART_THIEF` & `ZE_FORM_7B` alongside `run_trials.rb`.
+     - **OPT-4 (8 Bespoke Flagship Regional Side Caves):** Upgraded 1 flagship side cave per kingdom in `gen_optional_areas.py` (`519, 549, 567, 609, 643, 667, 722, 782` + `.npy` + `.yaml` + `MapXXX.rxdata`) with 3-row sculpted cliffs, raised north terraces + flush stairs, regional pools / rails / volcanic chasm, wall lamps, props, and discovery lore plaques — **8/8 Visual QA PASS**, `0` warnings, `0` REACH errors, zero `arrive` desyncs.
+     - **OPT-5 (Break-Hunt Fixes Folded Permanently):** Folded all 6 `story_zzz_break_fixes.py` overrides permanently into `wyrmrest_frontier.py`, `story_ch19.py`, `batch6h_meridian_hart_hoarwood.py`, `ruin_route.py`, `crownhaven_capital.py`, `crownhaven_palace.py`, and `underveil_town.py` (`story_zzz_break_fixes.py`: `0 event(s) changed`).
 - **In progress / partial:** None.
 
 ## Exact Technical State
-- **Checks verified:** `check_art_wiring.py` = **`0 error(s), 0 gap(s), 0 portrait notes`**; `doors.py --strict` = **0 unexpected findings**; `reach.py` = **0 REACH errors**; `RubyVM::InstructionSequence.compile` = **335/335 plugin scripts PASS**; `check_brain.py --check` = **PASS**; headless Chromium WASM boot = **Title Screen PASS, 0 Ruby errors**.
+- **Checks verified:** `RubyVM::InstructionSequence.compile` = **4/4 edited plugins PASS** + headless & BoardUI graphical `BeautyContest.play` + `Eclipse.vfx_pulse` smoke PASS; `build.py --strict` = **9/9 maps, 0 warnings**; `reach.py` = **0 REACH errors**; `doors.py --strict` = **0 unexpected findings across 3,727 transfers**; `story_zzz_break_fixes.py` = **0 event(s) changed**; `check_art_wiring.py` = **`0 error(s), 0 gap(s), 0 portrait notes`**; 8-cave Visual QA = **8/8 PASS**; `check_brain.py --check` = **PASS**.
 - **Active locks & preferences:**
   - **Law 29 (updated 2026-12-21, `d58e1b2`):** Stay in the same chat across multiple milestones (quietly checkpoint `CURRENT_HANDOFF.md` after pushes) and warn to rotate ONLY when approaching compaction.
-  - **Reuben holds (2026-12-21):** Open characters (7 Wardens + `PLAYER_B/D/E`) wait for now; Gym 18 Sigrun vs. Fairy Kingdom is being discussed with Claude (ignore for now).
-  - `GEMINI_API_KEY` is **UNSET** in this VM (remind before any NB3 batch, Law 26). Rev 2.1 cast ONLY (`BANNED` pre-reboot cast & `Venam/Melia/Alexandra`). Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or partial `trainers_needed.txt`.
+  - **Reuben holds (2026-12-21):** Open characters (`OPT-1`: 7 Wardens + `PLAYER_B/D/E`) wait for now; Gym 18 Sigrun vs. Fairy Kingdom (`DEC-1`) is being discussed with Claude (ignore for now).
+  - `GEMINI_API_KEY` is **UNSET** in this VM (remind before any NB3 batch, Law 26). Rev 2.1 cast ONLY. Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or partial `trainers_needed.txt`.
 
 ## Next Milestone
-- **Required Gemini backlog is ZERO!** Next work is strictly user-driven optional polish or feedback from playing the refreshed web playtest (`https://reuben12358.github.io/prismfall-play/`):
-  - Optional polish menu: Eclipse/Beauty Contest polish, retiring/rewriting 3 closed pre-reboot errands (`Tart Thief`, `Form 7-B`, `Unown Murals`), top stand-in side-cave redraws, folding `story_zzz_break_fixes.py` into layouts, or open-character redraws once Reuben picks any.
+- **ALL Required Sprints AND ALL Actionable Skip-Safe Polish Items are COMPLETE!**
+- Next work is purely up to Reuben:
+  - Optional: Refresh `prismfall-play` web build to include `20396e9` (Beauty Contest UI + Map 194 Assessor + 8 bespoke caves) and Claude's `35763d5`.
+  - Playtest feedback, or whenever Reuben un-parks open characters (`OPT-1`) or wants more side caves bespoke-sculpted.
 - **Exact files to read first:** `gemini_brain/index.jsonl`, `gemini_brain/CURRENT_HANDOFF.md`, and tail of `gemini_recommends/REVIEW.md`.
