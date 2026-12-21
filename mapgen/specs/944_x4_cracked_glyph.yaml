@@ -19,8 +19,8 @@ events:
   name: Carved Glyph Plaque
   at: [11, 12]
   post: false
-  text: THE CRACKED GLYPH (X4) — Twenty-nine cracked tiles, two solid stone corners, ONE unbroken walk! Step on every cracked tile exactly once and reach
-    the west Seal without crossing your own trail.
+  text: THE CRACKED GLYPH (X4) — Twenty-nine cracked tiles, two solid stone corners, ONE unbroken walk! Step on every cracked tile exactly once and reach the west
+    Seal without crossing your own trail.
 - type: event
   name: Glyph Reset Marker
   at: [13, 12]
@@ -28,9 +28,8 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false\
-        \ if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\npbMessage(_INTL(\"The cracked gallery floor knits itself whole\
-        \ again.\"))"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"\
+        Cracked_\")\nend\n$game_map.need_refresh = true\npbMessage(_INTL(\"The cracked gallery floor knits itself whole again.\"))"}
     graphic: {sprite: Object rock, dir: down}
 - type: event
   name: Cracked_7_6
@@ -39,22 +38,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"7_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"7_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_8_6
   at: [8, 6]
@@ -62,22 +61,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"8_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"8_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"8_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"8_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_9_6
   at: [9, 6]
@@ -85,22 +84,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"9_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"9_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_10_6
   at: [10, 6]
@@ -109,21 +108,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"10_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"10_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_11_6
   at: [11, 6]
@@ -132,21 +131,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"11_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"11_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_12_6
   at: [12, 6]
@@ -155,21 +154,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"12_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"12_6\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_6\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_7_7
   at: [7, 7]
@@ -177,22 +176,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"7_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"7_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_9_7
   at: [9, 7]
@@ -200,22 +199,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"9_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"9_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_10_7
   at: [10, 7]
@@ -224,21 +223,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"10_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"10_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_11_7
   at: [11, 7]
@@ -247,21 +246,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"11_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"11_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_12_7
   at: [12, 7]
@@ -270,21 +269,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"12_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"12_7\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_7\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_7_8
   at: [7, 8]
@@ -292,22 +291,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"7_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"7_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_8_8
   at: [8, 8]
@@ -315,22 +314,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"8_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"8_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"8_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"8_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_9_8
   at: [9, 8]
@@ -338,22 +337,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"9_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"9_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_11_8
   at: [11, 8]
@@ -362,21 +361,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"11_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"11_8\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_8\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_6_9
   at: [6, 9]
@@ -384,22 +383,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"6_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"6_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"6_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"6_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"6_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"6_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"6_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"6_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_7_9
   at: [7, 9]
@@ -407,22 +406,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"7_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"7_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_8_9
   at: [8, 9]
@@ -430,22 +429,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"8_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"8_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"8_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"8_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_9_9
   at: [9, 9]
@@ -453,22 +452,22 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"9_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"The\
+        \ twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n$game_map.events.each\
+        \ do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh = true\n  $game_player.moveto(12,\
+        \ 12); $game_player.turn_up\nelse\n  m[\"9_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"Player bump\", 45, 130) rescue\
+        \ nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles crossed! The west Seal flares\
+        \ open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_10_9
   at: [10, 9]
@@ -477,21 +476,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"10_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"10_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_11_9
   at: [11, 9]
@@ -500,21 +499,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"11_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"11_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_12_9
   at: [12, 9]
@@ -523,21 +522,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"12_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"12_9\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_9\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_6_10
   at: [6, 10]
@@ -546,21 +545,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"6_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"6_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"6_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"6_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"6_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"6_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_7_10
   at: [7, 10]
@@ -569,21 +568,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"7_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"7_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_8_10
   at: [8, 10]
@@ -592,21 +591,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"8_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"8_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"8_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"8_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"8_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_9_10
   at: [9, 10]
@@ -615,21 +614,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"9_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"9_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_10_10
   at: [10, 10]
@@ -638,21 +637,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"10_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"10_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"10_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_11_10
   at: [11, 10]
@@ -661,21 +660,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"11_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"11_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"11_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: Cracked_12_10
   at: [12, 10]
@@ -684,21 +683,21 @@ events:
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"12_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
   - cond: {self: A}
     trigger: touch
     through: true
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif m[\"12_10\"]\n  pbSEPlay(\"Anim/Rock2\", 85, 80) rescue nil\n  pbMessage(_INTL(\"\
-        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4]\
-        \ = {}\n$game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
-        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n\
-        \  pbSEPlay(\"Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"\
-        All 29 cracked tiles crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
+        The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets.\"))\nst = ($PokemonGlobal.pf_puzzle ||= {}); st[:x4] = {}\n\
+        $game_map.events.each do |eid, ev|\n  $game_self_switches[[944, eid, \"A\"]] = false if ev.name.to_s.start_with?(\"Cracked_\")\nend\n$game_map.need_refresh\
+        \ = true\n  $game_player.moveto(12, 12); $game_player.turn_up\nelse\n  m[\"12_10\"] = true\n  $game_self_switches[[944, @event_id, \"A\"]] = true\n  pbSEPlay(\"\
+        Player bump\", 45, 130) rescue nil\n  if m.length >= 29\n    pbSEPlay(\"Mining reveal full\", 90, 105) rescue nil\n    pbMessage(_INTL(\"All 29 cracked tiles\
+        \ crossed! The west Seal flares open — step onto it now!\"))\n  end\nend"}
 - type: event
   name: X4 Glyph Seal (Ability Patch)
   at: [6, 12]
@@ -706,8 +705,9 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif pfm?(:x4_cracked_glyph_done)\n  pbMessage(_INTL(\"The Glyph Seal rests\
-        \ open — you already claimed the Ability Patch.\"))\nelsif m.length >= 29\n  pbSEPlay(\"Mining found all\", 95, 105) rescue nil\n  pbMessage(_INTL(\"\
-        Every cracked tile answered in one unbroken walk! The Seal yields its prize!\"))\n  pbReceiveItem(:ABILITYPATCH)\n  pfm_set(:x4_cracked_glyph_done)\n\
-        else\n  pbMessage(_INTL(\"The Seal refuses to yield — {1} of 29 cracked tiles crossed so far!\", m.length))\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif pfm?(:x4_cracked_glyph_done)\n  pbMessage(_INTL(\"The Glyph Seal rests open — you\
+        \ already claimed the Ability Patch.\"))\nelsif m.length >= 29\n  pbSEPlay(\"Mining found all\", 95, 105) rescue nil\n  pbMessage(_INTL(\"Every cracked tile\
+        \ answered in one unbroken walk! The Seal yields its prize!\"))\n  pbReceiveItem(:ABILITYPATCH)\n  pfm_set(:x4_cracked_glyph_done)\nelse\n  pbMessage(_INTL(\"\
+        The Seal refuses to yield — {1} of 29 cracked tiles crossed so far!\", m.length))\nend"}
     graphic: {sprite: Object ball, dir: down}
+tone: [-14, -10, 12, 12]

@@ -33,9 +33,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbSetPokemonCenter\nif pbConfirmMessage(_INTL(\"Audino: Welcome to the Healing Lodge! Shall I restore your team's HP and PP completely?\"\
-        ))\n  pbSEPlay(\"Heal party\", 85, 100) rescue nil\n  pbFadeOutIn { pf_pmd_heal if defined?(PrismfallPMD); $player.heal_party if $player }\n  pbMessage(_INTL(\"\
-        Audino: All rested and sparkling! Safe travels into the dungeons!\"))\nend"}
+    - {script: "pbSetPokemonCenter\nif pbConfirmMessage(_INTL(\"Audino: Welcome to the Healing Lodge! Shall I restore your team's HP and PP completely?\"))\n  pbSEPlay(\"\
+        Heal party\", 85, 100) rescue nil\n  pbFadeOutIn { pf_pmd_heal if defined?(PrismfallPMD); $player.heal_party if $player }\n  pbMessage(_INTL(\"Audino: All\
+        \ rested and sparkling! Safe travels into the dungeons!\"))\nend"}
 - type: event
   name: Kangaskhan Storage Chest
   at: [15, 5]
@@ -54,8 +54,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if !$bag.has?(:HEARTSCALE)\n  pbMessage(_INTL(\"Electivire (Move Tutor): Bring me a Heart Scale from Chatot's Bounties and I'll remind your\
-        \ Pokémon of any move it forgot!\"))\nelse\n  if pbConfirmMessage(_INTL(\"Electivire: Spend one Heart Scale to relearn a forgotten move?\"))\n \
-        \   pbChoosePokemon(1, 2, proc { |pkmn| !pkmn.egg? && pkmn.respond_to?(:can_relearn_move?) && pkmn.can_relearn_move? })\n    idx = pbGet(1)\n  \
-        \  if idx >= 0 && defined?(pbRelearnMoveScreen)\n      if pbRelearnMoveScreen($player.party[idx])\n        $bag.remove(:HEARTSCALE)\n        pbMessage(_INTL(\"\
-        Electivire: Sparks flying! That move is locked back in!\"))\n      end\n    end\n  end\nend"}
+    - {script: "if !$bag.has?(:HEARTSCALE)\n  pbMessage(_INTL(\"Electivire (Move Tutor): Bring me a Heart Scale from Chatot's Bounties and I'll remind your Pokémon\
+        \ of any move it forgot!\"))\nelse\n  if pbConfirmMessage(_INTL(\"Electivire: Spend one Heart Scale to relearn a forgotten move?\"))\n    pbChoosePokemon(1,\
+        \ 2, proc { |pkmn| !pkmn.egg? && pkmn.respond_to?(:can_relearn_move?) && pkmn.can_relearn_move? })\n    idx = pbGet(1)\n    if idx >= 0 && defined?(pbRelearnMoveScreen)\n\
+        \      if pbRelearnMoveScreen($player.party[idx])\n        $bag.remove(:HEARTSCALE)\n        pbMessage(_INTL(\"Electivire: Sparks flying! That move is locked\
+        \ back in!\"))\n      end\n    end\n  end\nend"}
+tone: [8, 6, -6, 0]

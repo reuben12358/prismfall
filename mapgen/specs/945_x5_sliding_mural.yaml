@@ -47,14 +47,14 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 0; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map\
-        \ { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel\
-        \ to slide it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i];\
-        \ b[g] = val; b[i] = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"\
-        [#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2,\
-        \ 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting!\
-        \ The north alcove opens!\"))\n    end\n  else\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
-        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 0; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map {\
+        \ |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel to slide\
+        \ it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i]; b[g] = val; b[i]\
+        \ = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
+        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining\
+        \ reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting! The north alcove opens!\"))\n    end\n  else\n \
+        \   grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide\
+        \ — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Mural Slot 2
@@ -63,14 +63,14 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 1; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map\
-        \ { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel\
-        \ to slide it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i];\
-        \ b[g] = val; b[i] = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"\
-        [#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2,\
-        \ 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting!\
-        \ The north alcove opens!\"))\n    end\n  else\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
-        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 1; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map {\
+        \ |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel to slide\
+        \ it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i]; b[g] = val; b[i]\
+        \ = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
+        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining\
+        \ reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting! The north alcove opens!\"))\n    end\n  else\n \
+        \   grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide\
+        \ — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Mural Slot 3
@@ -79,14 +79,14 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 2; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map\
-        \ { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel\
-        \ to slide it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i];\
-        \ b[g] = val; b[i] = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"\
-        [#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2,\
-        \ 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting!\
-        \ The north alcove opens!\"))\n    end\n  else\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
-        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 2; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map {\
+        \ |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel to slide\
+        \ it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i]; b[g] = val; b[i]\
+        \ = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
+        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining\
+        \ reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting! The north alcove opens!\"))\n    end\n  else\n \
+        \   grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide\
+        \ — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Mural Slot 4
@@ -95,14 +95,14 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 3; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map\
-        \ { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel\
-        \ to slide it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i];\
-        \ b[g] = val; b[i] = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"\
-        [#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2,\
-        \ 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting!\
-        \ The north alcove opens!\"))\n    end\n  else\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
-        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 3; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map {\
+        \ |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel to slide\
+        \ it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i]; b[g] = val; b[i]\
+        \ = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
+        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining\
+        \ reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting! The north alcove opens!\"))\n    end\n  else\n \
+        \   grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide\
+        \ — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Mural Slot 5
@@ -111,14 +111,14 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 4; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map\
-        \ { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel\
-        \ to slide it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i];\
-        \ b[g] = val; b[i] = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"\
-        [#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2,\
-        \ 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting!\
-        \ The north alcove opens!\"))\n    end\n  else\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
-        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 4; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map {\
+        \ |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel to slide\
+        \ it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i]; b[g] = val; b[i]\
+        \ = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
+        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining\
+        \ reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting! The north alcove opens!\"))\n    end\n  else\n \
+        \   grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide\
+        \ — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Mural Slot 6
@@ -127,14 +127,14 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 5; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map\
-        \ { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel\
-        \ to slide it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i];\
-        \ b[g] = val; b[i] = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"\
-        [#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2,\
-        \ 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting!\
-        \ The north alcove opens!\"))\n    end\n  else\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
-        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 5; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map {\
+        \ |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel to slide\
+        \ it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i]; b[g] = val; b[i]\
+        \ = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
+        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining\
+        \ reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting! The north alcove opens!\"))\n    end\n  else\n \
+        \   grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide\
+        \ — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Mural Slot 7
@@ -143,14 +143,14 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 6; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map\
-        \ { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel\
-        \ to slide it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i];\
-        \ b[g] = val; b[i] = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"\
-        [#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2,\
-        \ 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting!\
-        \ The north alcove opens!\"))\n    end\n  else\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
-        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 6; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map {\
+        \ |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel to slide\
+        \ it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i]; b[g] = val; b[i]\
+        \ = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
+        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining\
+        \ reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting! The north alcove opens!\"))\n    end\n  else\n \
+        \   grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide\
+        \ — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Mural Slot 8
@@ -159,14 +159,14 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 7; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map\
-        \ { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel\
-        \ to slide it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i];\
-        \ b[g] = val; b[i] = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"\
-        [#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2,\
-        \ 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting!\
-        \ The north alcove opens!\"))\n    end\n  else\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
-        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 7; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map {\
+        \ |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel to slide\
+        \ it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i]; b[g] = val; b[i]\
+        \ = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
+        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining\
+        \ reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting! The north alcove opens!\"))\n    end\n  else\n \
+        \   grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide\
+        \ — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Mural Slot 9
@@ -175,14 +175,14 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 8; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map\
-        \ { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel\
-        \ to slide it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i];\
-        \ b[g] = val; b[i] = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"\
-        [#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2,\
-        \ 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting!\
-        \ The north alcove opens!\"))\n    end\n  else\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
-        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\ni = 8; g = b.index(0)\nif b[i] == 0\n  grid = [0,3,6].map {\
+        \ |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n  pbMessage(_INTL(\"Empty Gap Slot — touch an adjacent panel to slide\
+        \ it here!\\n{1}\", grid))\nelse\n  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n  if (ix - gx).abs + (iy - gy).abs == 1\n    val = b[i]; b[g] = val; b[i]\
+        \ = 0\n    pbSEPlay(\"Strength push\", 80, 105) rescue nil\n    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\
+        \\n\")\n    pbMessage(_INTL(\"Panel [{1}] slides cleanly into the gap!\\n{2}\", val, grid))\n    if b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n      pbSEPlay(\"Mining\
+        \ reveal full\", 95, 105) rescue nil\n      pbMessage(_INTL(\"The mural locks into one seamless painting! The north alcove opens!\"))\n    end\n  else\n \
+        \   grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? \"[_]\" : \"[#{v}]\" }.join(\" \") }.join(\"\\n\")\n    pbMessage(_INTL(\"Panel [{1}] cannot slide\
+        \ — it is not beside the empty gap.\\n{2}\", b[i], grid))\n  end\nend"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: X5 Shrine Alcove (Life Orb)
@@ -191,8 +191,9 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\nif pfm?(:x5_sliding_mural_done)\n  pbMessage(_INTL(\"\
-        The shrine alcove is empty — you already claimed the Life Orb.\"))\nelsif b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n  pbSEPlay(\"Mining found all\", 95,\
-        \ 105) rescue nil\n  pbMessage(_INTL(\"The completed mural parts the shrine alcove!\"))\n  pbReceiveItem(:LIFEORB)\n  pfm_set(:x5_sliding_mural_done)\n\
-        else\n  pbMessage(_INTL(\"The shrine alcove stays sealed until all eight mural panels stand in order 1..8.\"))\nend"}
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); b = (st[:x5] ||= [4, 1, 5, 3, 6, 7, 2, 8, 0])\nif pfm?(:x5_sliding_mural_done)\n  pbMessage(_INTL(\"The shrine\
+        \ alcove is empty — you already claimed the Life Orb.\"))\nelsif b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n  pbSEPlay(\"Mining found all\", 95, 105) rescue nil\n\
+        \  pbMessage(_INTL(\"The completed mural parts the shrine alcove!\"))\n  pbReceiveItem(:LIFEORB)\n  pfm_set(:x5_sliding_mural_done)\nelse\n  pbMessage(_INTL(\"\
+        The shrine alcove stays sealed until all eight mural panels stand in order 1..8.\"))\nend"}
     graphic: {sprite: Object ball, dir: down}
+tone: [-6, 2, 10, 4]
