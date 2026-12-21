@@ -3893,8 +3893,9 @@ story bosses and the wild bosses (every trainer type at SkillLevel 100), on Stan
 trainers and partners keep Essentials' AI. Nothing for you to change. Two things are worth knowing if you script a
 boss fight:
 
-- A boss now always takes its top-scoring move, and only exact ties are settled at random. On Hard it takes its
-  next-best move about a quarter of the time, when that move is close to the best and isn't giving up a knockout.
+- A boss now always takes its top-scoring move, and only exact ties are settled at random. On Standard it takes its
+  next-best move about a quarter of the time, when that move is close to the best and isn't giving up a knockout
+  (it was Hard's at first; Reuben swapped it: "put the random into standard"). Hard always takes the best.
 - It uses priority attacks when it is slower and about to faint. After a faint it sends in whichever reserve is faster
   and can KO the Pokémon in front of it. On Hard, in single battles, it sometimes attacks the Pokémon it expects the
   player to switch to. It learns how often to do that from what the player has actually done in that battle.

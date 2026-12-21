@@ -7,7 +7,9 @@ rate of every Warden, rival, villain, wild boss, Festival and finale fight.
 **2026-12-21: every fight re-run with the boss AI** (`plugins/Prismfall Bosses/010_Bosses_TrainerAI.rb`; Reuben:
 "yep go for it"). On Standard and Hard, Wardens, story bosses and wild bosses now always take their top-scoring move,
 think one turn ahead, use priority when they are about to faint, and pick replacements by speed and knockouts. Hard
-adds a random second-best move a quarter of the time and switch prediction. Casual keeps Essentials' AI. The reboot's
+adds switch prediction. Casual keeps Essentials' AI. **Later the same day the random second-best move (a quarter of the
+time) moved from Hard to Standard** (Reuben: "put the random into standard"); the tables below were measured before
+that, with the random pick on Hard, so the Standard and Hard prepared columns want a re-run. The reboot's
 Act IV–V story fights are in the tables now, and a **Hard, prepared** column is new.
 
 ## What could and could not be measured
@@ -256,8 +258,7 @@ hard").
 (Sahar 43 → 0%, Brann 57 → 3%, Corvin 83 → 30%, Odessa 80 → 33%, Ilsa 63 → 13%, Nyx 77 → 23%, Celestine 83 → 33%) and
 Chapter 19's first line (97 → 17%). Three fights come out easier on Hard than on Standard, by 10–17 points, near the
 edge of the noise: the Gilded King (3 → 13%), Orin on the Ruin Route (10 → 27%) and Reid's side story in Chapter 7
-(70 → 83%). The Hard-only second-best pick is one possible reason (Standard's boss never gives that opening); they
-are worth a re-measure over more fights.
+(70 → 83%). The second-best pick, on Hard when this was measured, is one possible reason; it is Standard's now.
 
 **Against the 2026-12-16 numbers** (the old AI): the fights measured both times average 2 points lower with a
 prepared team (66 fights) and 1 point lower with a typical one (79). Most cells moved inside the noise. The biggest drops are the
@@ -284,9 +285,8 @@ not change, so these are its teams.
 - **Casual, clearly under 82%:** the hijacks (Voss, Voss with the conduit, Quent, the Gilded King), Marchetti (Ch12),
   Kroll and Quent at the Sun Court, Hollis and Magnus, Kael, Kestrel K9, Valen. Re-measure each over 60–90 fights
   before changing a team (15-fight cells move about ±12 points; Kael was 82% over 90 fights on 2026-12-20).
-- **Hard's second-best pick** may be why the Gilded King and the Ruin Route Orin measure easier on Hard than on
-  Standard. Re-measure them over 60–90 fights; if it holds, a tighter margin for the second pick (95% of the best
-  instead of 85%), or none in a boss's last two Pokémon.
+- **Re-run the Standard and Hard prepared columns** now that the random second-best pick is Standard's and Hard
+  always takes the best.
 - **Trainers over the cap:** Darkglass Mine B1F, Cogsworth, the Foundry Floor, the Gloaming, the Coronation Road, the
   Temple-Arena (the level ramp above): which are story set-pieces and which are road trainers to bring down.
 - The simulator's typical teams for Acts II–V still come from the old story's pools.

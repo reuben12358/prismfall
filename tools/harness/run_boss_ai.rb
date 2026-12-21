@@ -4,9 +4,9 @@
 #
 # Real trainer battles through the real battle code; the player's side is scripted, the boss's side is the AI.
 # Every turn the boss's scored choices and its pick are recorded. Checks:
-#   pick         Standard: the boss's pick is a top-scoring choice on every turn (v21.1 draws among the top ~5%).
-#   second       Hard: when the next-best move scores within the margin, it is used about SECOND_PICK_CHANCE % of
-#                the time; never when it is out of the margin.
+#   pick         Hard: the boss's pick is a top-scoring choice on every turn (v21.1 draws among the top ~5%).
+#   second       Standard: when the next-best move scores within the margin, it is used about SECOND_PICK_CHANCE % of
+#                the time; never when it is out of the margin. (Reuben: "put the random into standard".)
 #   priority     a boss that is slower and KO'd this turn uses its priority attack; not when the hit wouldn't KO it.
 #   replacement  after a faint the boss sends in the reserve that is faster and KOs, not the slower one with the bigger
 #                super-effective moves that can't KO (v21.1's choice; still made on Casual).
@@ -116,7 +116,7 @@ off = 0
 stand = { :turns => 0, :top => 0 }
 casual = { :turns => 0, :top => 0 }
 12.times do |s|
-  r = boss_battle("pick standard #{s}", :mode => :STANDARD, :party => player_snorlax, :foe => foe_chomp,
+  r = boss_battle("pick hard #{s}", :mode => :HARD, :party => player_snorlax, :foe => foe_chomp,
                   :script => [:SPLASH] * 6, :seed => 100 + s)
   note_errors(r)
   r[:turns].each { |t| stand[:turns] += 1; stand[:top] += 1 if best_of(t).include?(t[:pick]) }
@@ -126,7 +126,7 @@ casual = { :turns => 0, :top => 0 }
   r[:turns].each { |t| casual[:turns] += 1; casual[:top] += 1 if best_of(t).include?(t[:pick]) }
 end
 check("pick", stand[:turns] > 30 && stand[:top] == stand[:turns],
-      "Standard boss took a top-scoring move #{stand[:top]}/#{stand[:turns]} turns " \
+      "Hard boss took a top-scoring move #{stand[:top]}/#{stand[:turns]} turns " \
       "(Casual, v21.1's draw: #{casual[:top]}/#{casual[:turns]})")
 
 #-------------------------------------------------------------------------------
@@ -134,7 +134,7 @@ check("pick", stand[:turns] > 30 && stand[:top] == stand[:turns],
 #-------------------------------------------------------------------------------
 elig = 0; second = 0; out_of_margin_bad = 0; hard_turns = 0
 100.times do |s|
-  r = boss_battle("second hard #{s}", :mode => :HARD, :party => player_snorlax, :foe => foe_chomp,
+  r = boss_battle("second standard #{s}", :mode => :STANDARD, :party => player_snorlax, :foe => foe_chomp,
                   :script => [:SPLASH] * 6, :seed => 300 + s)
   note_errors(r)
   r[:turns].each do |t|
@@ -155,7 +155,7 @@ elig = 0; second = 0; out_of_margin_bad = 0; hard_turns = 0
 end
 share = elig > 0 ? 100.0 * second / elig : 0
 check("second", elig >= 120 && share >= 15 && share <= 35 && out_of_margin_bad == 0,
-      "Hard: next-best move on #{second}/#{elig} eligible turns (#{share.round}%, aim #{Prismfall::BossAI::SECOND_PICK_CHANCE}%), " \
+      "Standard: next-best move on #{second}/#{elig} eligible turns (#{share.round}%, aim #{Prismfall::BossAI::SECOND_PICK_CHANCE}%), " \
       "#{out_of_margin_bad} out-of-margin picks, #{hard_turns} turns")
 
 #-------------------------------------------------------------------------------
@@ -165,7 +165,7 @@ def foe_azu; [mk(:AZUMARILL, 40, :moves => %i[PLAYROUGH AQUAJET], :ability => :H
 pri = { :std => 0, :cas => 0, :ctrl => 0, :n => 0 }
 10.times do |s|
   # Lv 100 Dragapult outspeeds and its Shadow Ball KOs the Lv 40 Azumarill from full HP
-  r = boss_battle("priority std #{s}", :mode => :STANDARD, :foe => foe_azu, :seed => 500 + s, :script => [:SHADOWBALL],
+  r = boss_battle("priority hard #{s}", :mode => :HARD, :foe => foe_azu, :seed => 500 + s, :script => [:SHADOWBALL],
                   :party => [mk(:DRAGAPULT, 100, :moves => %i[SHADOWBALL])])
   note_errors(r)
   pri[:n] += 1
@@ -175,7 +175,7 @@ pri = { :std => 0, :cas => 0, :ctrl => 0, :n => 0 }
   note_errors(r)
   pri[:cas] += 1 if r[:turns][0] && r[:turns][0][:pick] == :AQUAJET
   # control: a Lv 30 Dragapult with Splash can't KO, so Play Rough
-  r = boss_battle("priority control #{s}", :mode => :STANDARD, :foe => foe_azu, :seed => 500 + s, :script => [:SPLASH],
+  r = boss_battle("priority control #{s}", :mode => :HARD, :foe => foe_azu, :seed => 500 + s, :script => [:SPLASH],
                   :party => [mk(:DRAGAPULT, 50, :moves => %i[SPLASH])])
   note_errors(r)
   pri[:ctrl] += 1 if r[:turns][0] && r[:turns][0][:pick] == :PLAYROUGH
@@ -298,12 +298,12 @@ setup = { :safe => 0, :threat => 0, :n => 0, :safe_off => 0, :threat_off => 0 }
 8.times do |s|
   [false, true].each do |off|
     $prismfall_lookahead_off = off
-    r = boss_battle("setup safe #{s}", :mode => :STANDARD, :foe => foe_dnite, :seed => 1300 + s, :script => [:SPLASH, nil],
+    r = boss_battle("setup safe #{s}", :mode => :HARD, :foe => foe_dnite, :seed => 1300 + s, :script => [:SPLASH, nil],
                     :party => [mk(:SNORLAX, 100, :moves => %i[SPLASH])])
     note_errors(r)
     setup[off ? :safe_off : :safe] += 1 if r[:turns][0] && r[:turns][0][:pick] == :DRAGONDANCE
     # a slower Mamoswine whose Icicle Crash KOs Dragonite after it moves: boosting first is a waste
-    r = boss_battle("setup threat #{s}", :mode => :STANDARD, :foe => foe_dnite, :seed => 1300 + s, :script => [:ICICLECRASH, nil],
+    r = boss_battle("setup threat #{s}", :mode => :HARD, :foe => foe_dnite, :seed => 1300 + s, :script => [:ICICLECRASH, nil],
                     :party => [mk(:MAMOSWINE, 55, :moves => %i[ICICLECRASH])])
     note_errors(r)
     setup[off ? :threat_off : :threat] += 1 if r[:turns][0] && r[:turns][0][:pick] == :DRAGONDANCE

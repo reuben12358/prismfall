@@ -1,7 +1,9 @@
 #===============================================================================
 # Prismfall Bosses - boss trainer AI
 # Reuben 2026-12-21: "build this ai upgrade" / "for hard, make it so that at
-# random, it picks the 2nd most optimal move to make the AI unpredictable"
+# random, it picks the 2nd most optimal move to make the AI unpredictable",
+# then: "can u swap the standard vs hard restrictions? put the random into
+# standard ig" (the random second-best is Standard's; Hard always takes the best)
 #-------------------------------------------------------------------------------
 # Who: foe-side battlers whose AI is at its best skill (every Warden and story
 # boss class has SkillLevel 100, and so do wild bosses), on Standard and Hard.
@@ -10,10 +12,11 @@
 #
 #  * The pick. v21.1 draws at random among the moves scoring within ~5% of the
 #    best. A boss takes its top-scoring move every time; only exact ties are
-#    settled by chance. Hard: SECOND_PICK_CHANCE % of turns it uses the next
-#    best move instead, when that move scores at least SECOND_PICK_MARGIN of
-#    the best (a real option, never a dud) and the best doesn't KO where the
+#    settled by chance. Standard: SECOND_PICK_CHANCE % of turns it uses the
+#    next best move instead, when that move scores at least SECOND_PICK_MARGIN
+#    of the best (a real option, never a dud) and the best doesn't KO where the
 #    other wouldn't (unpredictable, but it never throws a knockout away).
+#    Hard never does: it takes the best every turn.
 #  * Damage. Every estimate here is the AI's own rough_damage: the real damage
 #    formula (stats and stages, abilities, items, weather, terrain, STAB, type
 #    chart, burn, screens) with the field effects hooked in
@@ -49,7 +52,7 @@
 #===============================================================================
 module Prismfall
   module BossAI
-    SECOND_PICK_CHANCE   = 25     # Hard: % of turns the second-best move is used
+    SECOND_PICK_CHANCE   = 25     # Standard: % of turns the second-best move is used
     SECOND_PICK_MARGIN   = 0.85   # ...only if it scores at least this share of the best
     PREDICT_CHANCE       = 50     # Hard: % of the time a likely switch is acted on, before the player is read
     DYING_PRIORITY_BONUS = 30     # priority attack when slower and KO'd this turn
@@ -172,10 +175,12 @@ module Prismfall
       top = sorted[0][1]
       tied = sorted.select { |c| c[1] == top }
       best = tied[ai.pbAIRandom(tied.length)]
-      return [best, nil] if !hard?
-      pred = predicted_choice(ai, choices, best)
-      return [pred, "predicts a switch"] if pred
-      if ai.pbAIRandom(100) < SECOND_PICK_CHANCE
+      if hard?   # the best every turn, or the move for the Pokémon it expects you to switch to
+        pred = predicted_choice(ai, choices, best)
+        return [pred, "predicts a switch"] if pred
+        return [best, nil]
+      end
+      if ai.pbAIRandom(100) < SECOND_PICK_CHANCE   # Standard: sometimes the next best
         second = sorted.find { |c| c[0] != best[0] }
         if second && second[1] >= Battle::AI::MOVE_BASE_SCORE && second[1] >= top * SECOND_PICK_MARGIN &&
            !(knocks_out?(ai, best) && !knocks_out?(ai, second))

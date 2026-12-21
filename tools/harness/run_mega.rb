@@ -367,12 +367,22 @@ anchor = mk(:METAGROSS, 80, [:METEORMASH, :BULLETPUNCH, :ZENHEADBUTT, :EARTHQUAK
 anchor.define_singleton_method(:calc_stats) { super(); @totalhp = 60_000 }
 anchor.calc_stats
 anchor.heal
-$player.party = [anchor] + strong.call
-n0 = MEGAS.length
-log = run("AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)", :seed => 11) do
-  Prismfall.gym_battle(10, can_lose: true)
+# Glalie has to get a turn: the bosses' AI (Bosses 010) can switch it in mid-turn, into a hit it doesn't survive,
+# and then it never acts. Up to six seeds, until one where Glalie is still standing after the turn it comes in.
+k = {}; log = nil
+6.times do |i|
+  $player.party = [anchor] + strong.call
+  anchor.heal
+  n0 = MEGAS.length
+  log = run("AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)", :seed => 11 + i) do
+    Prismfall.gym_battle(10, can_lose: true)
+  end
+  k = MEGAS[n0..].find { |x| x[:side] == 1 } || {}
+  out_at = log.lines.index { |l| l =~ />> sent out \(foe\): .*@GLALITITE/ }
+  dead_at = log.lines.index { |l| l =~ /fainted: Glalie \(foe\)/ }
+  acted = out_at && (!dead_at || log.lines[out_at..dead_at].count { |l| l.start_with?("--- Turn") } >= 1)
+  break if acted || !k.empty?
 end
-k = MEGAS[n0..].find { |x| x[:side] == 1 } || {}
 # The challenger's Fire moves can break the lake before the ace comes out: it is then the Water Surface under it.
 check("Anja's Glalie Mega Evolved on Standard (AI, MEGARING in her items)",
       k[:species] == :GLALIE && k[:form] == 1 && [:FROZEN_LAKE, :WATER_SURFACE].include?(k[:field]), k.inspect[0, 200])
