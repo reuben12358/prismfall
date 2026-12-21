@@ -11,7 +11,7 @@
 # PRISM_PLAYER_SKILL (default 100: the AI's best play, i.e. sensible moves and switches) and, on Casual and Standard,
 # uses the few healing items a player carries (BAG below; Hard forbids the Bag in trainer battles).
 #
-#   PRISM_MODES=CASUAL,STANDARD,HARD   PRISM_FIGHTS=K1,J1,G1,G2,G3,K2   PRISM_SEEDS=20 (per starter)
+#   PRISM_MODES=CASUAL,STANDARD,HARD   PRISM_FIGHTS=RG1,RG2,RG3,RG4   PRISM_SEEDS=20 (per starter)
 #   PRISM_SEED_OFFSET=20 runs seeds 21-40 instead (add fights to an earlier run without repeating its seeds)
 #   PRISM_STARTERS=Fire (only those starters)   PRISM_FORCE=SPECIES (the first catch is that species: "a player who
 #   found it"; a fight's own :force list does the same for every run of that fight)
@@ -32,7 +32,7 @@ load File.join(HARNESS_DIR, "log_scene.rb")
 OUT_DIR = ENV["PRISM_OUT"] || File.expand_path("../../docs/battle_captures/winrates", HARNESS_DIR)
 FileUtils.mkdir_p(File.join(OUT_DIR, "logs"))
 MODES  = (ENV["PRISM_MODES"] || "CASUAL,STANDARD,HARD").split(",").map { |s| s.strip.upcase.to_sym }
-FIGHTS = (ENV["PRISM_FIGHTS"] || "K1,J1,G1,G2,G3,K2").split(",").map { |s| s.strip.upcase }
+FIGHTS = (ENV["PRISM_FIGHTS"] || "RG1,RG2,RG3,RG4").split(",").map { |s| s.strip.upcase }   # the reboot's Act I gyms (winrates_reboot.rb)
 SEEDS  = (ENV["PRISM_SEEDS"] || "20").to_i
 SEED_OFFSET = (ENV["PRISM_SEED_OFFSET"] || "0").to_i   # seeds 1+offset .. SEEDS+offset (more fights without re-running the first)
 KEEP_LOGS = ENV["PRISM_KEEP_LOGS"] == "1"
@@ -206,6 +206,8 @@ module WR
     "ADA1" => { :label => "Picnicker Ada, the starter alone (Lv 9)", :cap => 9, :lvcap => 15, :badges => 0, :size => 1,
                 :pool => :ch1a, :bag => :ch1, :stage => 0,
                 :start => proc { setBattleRule("field", :MEADOW); setBattleRule("canLose"); TrainerBattle.start(:PICNICKER, "Ada") } },
+    # K1, J1, G1-G3, K2: the OLD story's Act I (S195 off), on the pre-12-14 caps (15/19/23). The reboot measures its
+    # gyms as RG1-RG4 on the current caps (25/30/35/40); these stay only to read the old Act I until the cut-over.
     "K1" => { :label => "K1 Kestrel (intro, Lv 5 starter alone)", :cap => 5, :lvcap => 15, :badges => 0, :size => 1, :pool => :ch1_2,
               :bag => :none, :stage => 0, :start => proc { Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 1, :can_lose => true) } },
     "J1" => { :label => "J1 Juno (Saltmere green, before Gym 1)", :cap => 15, :badges => 0, :size => 6, :pool => :ch1_2,

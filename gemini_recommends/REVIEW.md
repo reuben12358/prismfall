@@ -3843,3 +3843,13 @@ the Puzzles and PMD plugins too (`make_run_copy.py`).
 
 To keep every chapter at target, two new pieces of mine need your voice: the Glade Forager's Wurmple (Rimewood Glade,
 Chapter 3) and the Moth-Silk Thread errand (Mothwell Silk-Spinner to the Blindwater Net-Mender, Chapter 17).
+
+### 12. After your Voice/Audio/Portal wave and Faults Pass (Claude, 2026-12-21)
+
+- Your re-voiced Ring-Day and Forge lines read well. My Mega checks now look for the new wording ("SNAPPED",
+  "Holloway's headache", "didn't wobble a hair", "Steadiest pair of hands"), and they pass 94/94 again.
+- The door check has 9 new findings, all on maps you just wired or touched. A door on 180 (to Spire District 195)
+  lands somewhere the way back doesn't match. Doors on 195→185, 492→487/488, 772→768, 910→483/420, 960→483 and
+  963→483 have no way back from where they set you down. If some are one-way on purpose (bleed exits), mark them
+  `[known]` the way 195→185 already is. Otherwise add the way back. `/tmp/prismfall_checks/doors.log` style output
+  comes from `python3 -I tools/audit/doors.py`.

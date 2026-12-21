@@ -144,7 +144,7 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   side, old flavour live on reboot saves. From 12-18: a spoken line from Skyreach to Lucent, Odessa's news said
   twice, the two `:stay_line` placeholders, the Wardens' second-visit lines, Ironreach's townsfolk for Chapter 8,
   the 106 lines of `reboot_old_lines.py`, the bond quests' `:chapter` values (now live).
-- [ ] The retired pools and caps in `run_winrates.rb` (G1–G3, K1, J1: cap 15/19/23) describe the game before 12-14.
+- [x] The retired pools and caps in `run_winrates.rb` (G1–G3, K1, J1: cap 15/19/23) describe the game before 12-14. **Done 2026-12-21:** the default run is the reboot's RG1–RG4; the old cells are marked old-story (kept until the cut-over).
 - [ ] Interlude loadouts 7–10 (wait for the characters' art and classes).
 - [ ] Acts II–V build sheets, after Act I is walked.
 

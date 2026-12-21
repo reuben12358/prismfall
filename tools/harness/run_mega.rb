@@ -713,8 +713,8 @@ check("Bastian gives the split ring and the Aggronite, not the Mega Ring; the qu
       $bag.has?(:SPLITRING) && $bag.has?(:AGGRONITE) && !$bag.has?(:MEGARING) && !pm.ring? &&
       tr.done?(:OS_RING_DAY) && TRANSCRIPT[t0..].none? { |l| l.include?("Wall of the Proven") })
 lines = TRANSCRIPT[t0..].join("\n")
-check("the ring sings, Pip hears it, and it sings its band in half", lines.include?("sings") && lines.include?("SINGING") &&
-      lines.include?("BROKE") && lines.include?("Holloway's business"))
+check("the ring sings, Pip hears it, and it sings its band in half", lines.include?("sang") && lines.include?("SINGING") &&
+      lines.include?("SNAPPED") && lines.include?("Holloway's headache"))
 check("no early reveal: Bastian never says 'reset' or names the Legend Plate", lines !~ /reset|Legend Plate/i)
 # story_ch14.py plays the scene in four parts (mapgen/ruby/026_Cragholm.rb: each top-level string ends a part)
 check("the Ring-Day's scene still splits into the four parts story_ch14.py plays",
@@ -726,14 +726,14 @@ t0 = TRANSCRIPT.length
 pf_trial_talk(:BRANN_HEARTHGUILD)
 lines = TRANSCRIPT[t0..].join("\n")
 check("Brann: his band split, he cuts a new one, his tongs shake on the chip, and he sends you to Wenlow",
-      tr.step(:AS_BLACKSMITHS_PRIDE) == :setter && lines.include?("Split. My band") && lines.include?("Wenlow") && !pm.ring?)
+      tr.step(:AS_BLACKSMITHS_PRIDE) == :setter && lines.include?("Split clean through") && lines.include?("Wenlow") && !pm.ring?)
 check("while Wenlow is on his rounds, Brann only points you to Mirefen", (pf_trial_talk(:BRANN_HEARTHGUILD); tr.step(:AS_BLACKSMITHS_PRIDE) == :setter))
 t0 = TRANSCRIPT.length
 check("Wenlow (Mirefen Infirmary) has the Blacksmith's Pride row before the Sump Purge", pf_trial_ready?(:WENLOW_INFIRMARY))
 pf_trial_talk(:WENLOW_INFIRMARY)
 lines = TRANSCRIPT[t0..].join("\n")
-check("Wenlow sets the chip ('It didn't even wobble'), still no ring", tr.step(:AS_BLACKSMITHS_PRIDE) == :return &&
-      lines.include?("didn't even wobble") && !pm.ring?)
+check("Wenlow sets the chip ('it didn't wobble a hair'), still no ring", tr.step(:AS_BLACKSMITHS_PRIDE) == :return &&
+      lines.include?("didn't wobble a hair") && !pm.ring?)
 t0 = TRANSCRIPT.length
 pf_trial_talk(:BRANN_HEARTHGUILD)
 lines = TRANSCRIPT[t0..].join("\n")
@@ -751,7 +751,7 @@ lines = TRANSCRIPT[t0..].join("\n")
 check("at 15 badges Brann hands over the Ring and the Cameruptite, takes the split ring, is hurt about the Light Stone, " \
       "and the stones in the Bag wake",
       pm.ring? && $bag.has?(:CAMERUPTITE) && !$bag.has?(:SPLITRING) && tr.done?(:AS_FORGE_REMEMBERS) &&
-      lines.include?("Light Stone") && lines.include?("Mott's boy") && lines.include?("woke up"))
+      lines.include?("Light Stone") && lines.include?("Mott's apprentice") && lines.include?("woke up"))
 # The other road: the Sump Purge has begun (S146) before Wenlow set the chip, so Brann sets it alone.
 tr.reset(:AS_BLACKSMITHS_PRIDE)
 tr.start(:AS_BLACKSMITHS_PRIDE, false)
@@ -762,7 +762,7 @@ check("after the Sump Purge Wenlow's row is gone", !(pf_trial_ready?(:WENLOW_INF
 t0 = TRANSCRIPT.length
 pf_trial_talk(:BRANN_HEARTHGUILD)
 lines = TRANSCRIPT[t0..].join("\n")
-check("...and Brann sets the chip himself, for the lad", tr.done?(:AS_BLACKSMITHS_PRIDE) && lines.include?("Steadiest hands") &&
+check("...and Brann sets the chip himself, for the lad", tr.done?(:AS_BLACKSMITHS_PRIDE) && lines.include?("Steadiest pair of hands") &&
       lines.include?("Magnus"))
 $game_switches[146] = false
 set_badges(16)   # the Old Pincer waits for 16 badges since the Ring moved to 15 (Bug answers Nyx); Lv 78 like the Matriarch
