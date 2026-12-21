@@ -89,6 +89,7 @@ Ysolde to Celestine, +4 Sigrun).
 
 Win rate, then the wins for the Grass, Fire and Water starter (of 10 on Standard and Hard, of 5 on Casual). "Cap" is
 the level cap the fight is fought under, "Foe ace" the foe's highest level (blank for a wild boss).
+Standard here is from before the Wardens' and the story's aces became bosses on Standard (see "What was changed").
 
 ### Act I (Gyms 1-4; caps 25, 30, 35, 40)
 
@@ -273,6 +274,10 @@ not change, so these are its teams.
 
 ## What was changed
 
+- 2026-12-21, later: the Wardens' aces from Gym 5 and the rivals' and villains' aces from Act II are two-bar bosses on
+  Standard too (Bosses 104 / 126; REVIEW 16). The tables above are from before that. Re-measured on a sample, Standard
+  with a prepared team, 18 runs each (before → after): Sahar 43% → 28%, Corvin 83% → 67%, Kaito 7% → 11%, Anja
+  43% → **0%**, Bastian 77% → 50%, Nyx 77% → 61%. No team was changed ("keep it hard!").
 - 2026-12-21: nothing in any team. The boss AI above (Standard and Hard), and the fix for doubles with no version
   numbers.
 - 2026-12-20: Casual teams for the reboot's Act IV–V story bosses (TODO_QUOTA.md: untrained stats, a few levels, no
