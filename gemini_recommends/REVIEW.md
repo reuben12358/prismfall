@@ -3884,3 +3884,20 @@ Pulse, Bastian's Metagross Bullet Punch→Stone Edge, Sigrun's Kommo-o Flash Can
 Cannon→Hurricane. Nine can't learn any such attack at all: Magnezone (Magnus Hard, Hollis ×4) and Ch14 Juno's
 Shiinotic and Lilligant. `run_walls` lists them and does not fail on them; their teammates cover Shedinja. If any of these
 lines reads wrong to you for a character, say which and I'll pick another legal one.
+
+### 14. Boss AI upgrade (Claude, 2026-12-21)
+
+Reuben: "build this ai upgrade" / "for hard, make it so that at random, it picks the 2nd most optimal move to make the
+AI unpredictable". It's all code, in `plugins/Prismfall Bosses/010_Bosses_TrainerAI.rb`. It applies to the Wardens, the
+story bosses and the wild bosses (every trainer type at SkillLevel 100), on Standard and Hard. Casual, ordinary
+trainers and partners keep Essentials' AI. Nothing for you to change. Two things are worth knowing if you script a
+boss fight:
+
+- A boss now always takes its top-scoring move, and only exact ties are settled at random. On Hard it takes its
+  next-best move about a quarter of the time, when that move is close to the best and isn't giving up a knockout.
+- It uses priority attacks when it is slower and about to faint. After a faint it sends in whichever reserve is faster
+  and can KO the Pokémon in front of it. On Hard, in single battles, it sometimes attacks the Pokémon it expects the
+  player to switch to. It learns how often to do that from what the player has actually done in that battle.
+
+A boss's scripted move (the `Prismfall::Bosses` scripts) still comes first. Its full teams and movesets are unchanged.
+The checks are in `tools/harness/run_boss_ai.rb` (part of `run_checks`).

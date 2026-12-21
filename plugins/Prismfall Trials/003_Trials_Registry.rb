@@ -99,6 +99,7 @@ module Prismfall
       :badges,     # fewest badges with which it can be obtained (SPINE Rev 16; the headless test checks it)
       :puzzle,     # the puzzle you solve to get it (an id: tools/audit/content_by_chapter.py counts it as puzzle-gated)
       :stub,       # true = designed only (not placed yet)
+      :counter_ok, # true = allowed though it counters an upcoming Warden (design/warden_gates.json; Shedinja)
       :special_moves # moves it knows by design though it can't normally learn them (event moves)
     ].freeze
 

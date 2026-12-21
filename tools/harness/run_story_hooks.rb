@@ -311,7 +311,8 @@ check("main-game Gym 16 (Nyx v0): no overlay, the plain chart", rows.first && !r
       !log.text.include?("inside out"), rows.first)
 strong_team
 setBattleRule("field", :PRISM_ARENA)
-log, rows = inv_run.call("Hijack Aurelius", 8) { setBattleRule("canLose"); TrainerBattle.start(:GILDED_AURELIUS, "Aurelius", 0) }
+# 16 rounds: with the bosses' AI (Bosses 010) the knockouts that bring in the Plates' fields come more slowly
+log, rows = inv_run.call("Hijack Aurelius", 16) { setBattleRule("canLose"); TrainerBattle.start(:GILDED_AURELIUS, "Aurelius", 0) }
 check("the Hijack (Aurelius v0): :PRISM_ARENA running Inverse from turn 1 (Normal on Golurk x2, not immune)",
       # the oracle is the plain chart inverted: it holds until a Plate ascends, since the gym field a knockout brings
       # may have type rules of its own (the old timer only ever brought Volcanic and Water Surface in eight rounds)
@@ -389,7 +390,7 @@ idx = R.board_rows.index { |r| r[1] == :PG_MELOETTA }
 tr.answers = [idx, "Yes", -1]
 R.board
 check("a card taken from the board; the giver briefs once", tr.active?(:PG_MELOETTA) && tr.talk_ready?(:PG_DORIAN) && tr.talk(:PG_DORIAN) && tr.step(:PG_MELOETTA) == :encore)
-3.times do |i|
+10.times do |i|   # up to ten tries: with the bosses' AI (Bosses 010) Dorian's post-game team wins most of the first five
   break if tr.done?(:PG_MELOETTA)
   strong_team
   log = Harness.run_battle("encore #{i}", seed: 11 + i) { tr.talk(:PG_OPERA_STAGE); $game_variables[1] }

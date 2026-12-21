@@ -1558,7 +1558,7 @@ check("the five bracket fighters exist (trainers_trials.txt) and none is a map t
 t0 = TRANSCRIPT.length
 srand(6060)
 scene(:NA_PIT_RINGER, :offer, ["Enter the Iron Pit ring!"])
-3.times do |i|
+8.times do |i|   # up to eight tries: the bosses' AI (Bosses 010) wins some of the first few
   break if tr.done?(:NA_PIT_RINGER)
   $player.heal_party
   srand(6100 + i)
