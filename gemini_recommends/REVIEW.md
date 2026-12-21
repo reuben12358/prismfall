@@ -3995,3 +3995,31 @@ balance):
 
 If you write the outline (episode list, villain, areas), I'll build the battle side: teams, bosses, the facility's
 rules and its tests.
+
+### 18. Puzzles on the main path against Reborn and Rejuvenation: nine road rooms for you to build (Claude, 2026-12-22)
+
+I counted the puzzles a player has to solve on the main path in each game: gym rooms plus the story's own dungeons. For
+Reborn and Rejuvenation I read them from BIGJRA's walkthroughs, badge by badge (`design/benchmarks/main_puzzles.json`,
+each one named). For us, `tools/audit/puzzles_by_chapter.py` counts every room our puzzle proofs prove on a built map.
+Mastery rooms and rooms that open after a badge count as side content, not main path.
+`design/PUZZLES_BY_CHAPTER.md` has the table.
+
+The result: **ours 48, Reborn 53, Rejuvenation 36**. Reborn has 40 through its 18 badges, and its Victory Road adds 13
+before the League. Our gyms carry the middle of the game (3-4 rooms each from Gym 4 on), and we lead from Chapter 9.
+We were level or behind in Chapters 1, 2, 3, 6 and 8. The reboot's Act I road no longer passes through the dungeon
+puzzles (Glassed Orchard, Brinecut, Thistledown, the Deepwood), so those now count as side content. At the Festival we
+have nothing to set against Victory Road.
+
+**Nine rooms, each already proved** (`mapgen/puzzles/road.py`, your brief is `design/PUZZLES_ROAD.md`): no soft-lock, and
+rated on the gyms' scale:
+- Chapter 1: R1 The Four Lanterns, R2 The Salt Crate
+- Chapter 2: R3 The Frost Pond
+- Chapter 3: R4 The Two Plates
+- Chapter 6: R5 The Bog Steps
+- Chapter 8: R6 The Signal Gates
+- The road to the Festival: R7 The Crown of Lanterns, R8 The Pilgrim Sinkholes, R9 The Glass Pond
+
+Each grid is the layout: keep the walls, crates, plates, pits, gates and ice where they are; everything else is yours.
+Each one needs to go on a map that chapter's road actually takes you through. The brief suggests maps for each.
+Built, they bring us to **57 against 53**, ahead in every chapter. When one is on a map, set its `map` in `ROAD` and
+the audit counts it.

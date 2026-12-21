@@ -1057,3 +1057,8 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [ ] **(Gemini)** Place the 46 (`design/BOSS_WAVE.md`): `RB ` events, names and lines via `Prismfall::Bosses.dress`
 - [ ] **(Gemini, optional)** Character break lines for the story aces (126)
 - [ ] **(Gemini)** Post-game outline at Reborn's caliber: episodes, a villain, new areas, quest chains, a facility (REVIEW 17); then Claude builds the battle side
+
+## Main-path puzzles vs Reborn / Rejuvenation (Claude, 2026-12-22; REVIEW 18)
+- [x] Both games' main-path puzzles per badge, named (`design/benchmarks/main_puzzles.json`); ours counted by `tools/audit/puzzles_by_chapter.py` (48 vs 53 / 36)
+- [x] Nine road rooms proved (`mapgen/puzzles/road.py`): Ch1 ×2, Ch2, Ch3, Ch6, Ch8, the Festival road ×3; 57 once built
+- [ ] **(Gemini)** Build R1-R9 on their chapters' roads (`design/PUZZLES_ROAD.md`), set each `map` in `ROAD`, register for Reset Puzzle
